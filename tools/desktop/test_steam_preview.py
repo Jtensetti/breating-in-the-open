@@ -32,6 +32,16 @@ class SteamPreview(unittest.TestCase):
             self.assertIn(f'"{depot}" "{name}"', files["preview.vdf"])
             self.assertIn((self.root / platform).resolve().as_posix(), files[name])
 
+    def test_detached_private_profile_files_are_excluded(self):
+        for name in ("Nyckel.txt", "Beryl.traveller", "min.varld-wal", "installningar.cfg",
+                     "VEYR.sha256", "PLAYER.bin", "settings.cfg"):
+            with self.subTest(name=name):
+                private = self.root / "linux" / name
+                private.touch()
+                with self.assertRaises(ValueError):
+                    steam_preview.render(self.root, "900", self.ids)
+                private.unlink()
+
     def test_incomplete_or_dirty(self):
         with self.assertRaises(ValueError):
             steam_preview.render(self.root, "900", {**self.ids, "windows": "901"})

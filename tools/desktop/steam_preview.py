@@ -5,6 +5,12 @@ import re
 import sys
 
 import check
+import offline_world
+
+# A detached profile fragment can carry the identity even without a database.
+PRIVATE = {name.casefold() for name in (
+    *offline_world.FILES, *offline_world.FILES.values(), offline_world.MANIFEST,
+)}
 
 
 def render(root, app, depot_ids):
@@ -28,8 +34,9 @@ def render(root, app, depot_ids):
         if errors:
             raise ValueError(platform + " – " + ", ".join(errors))
         for p in folder.rglob("*"):
-            if (p.is_symlink() or p.name.startswith(".") or
-                    p.suffix.lower() in {".varld", ".log", ".key", ".sqlite", ".pem", ".db"}):
+            if (p.is_symlink() or p.name.startswith(".") or p.name.casefold() in PRIVATE or
+                    p.suffix.lower() in {".varld", ".log", ".key", ".sqlite", ".pem", ".db",
+                                         ".varld-wal", ".varld-shm", ".varld-journal", ".las", ".traveller"}):
                 raise ValueError(f"Review the contents first. Found {p.relative_to(root)}.")
         if platform == "macos" and set(folder.iterdir()) != {package}:
             raise ValueError("Use a macos directory containing only the app.")

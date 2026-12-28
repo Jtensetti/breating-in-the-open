@@ -1,5 +1,6 @@
 """Launch two Mac archives in a temporary home and follow a returning character."""
 import argparse
+import filecmp
 from contextlib import closing, nullcontext
 import json
 import os
@@ -65,6 +66,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("gammalt", metavar="OLD_ARCHIVE", type=Path, help="Old archive with a supported client test.")
     parser.add_argument("nytt", metavar="NEW_ARCHIVE", type=Path, help="New archive with the return test.")
+    parser.add_argument("--restore", action="store_true",
+                        help="Back up the closed old world and play the restored copy in a fresh home.")
     args = parser.parse_args()
     if sys.platform != "darwin":
         parser.error("This test requires macOS.")
@@ -76,17 +79,36 @@ def main():
         nytt = packa(args.nytt, rot / "nytt")
         starta(gammalt, hem, ["klient"], OLD_RESULTS)
         fil, = hem.rglob("min.varld")
-        fore, (x, _, z) = las(fil)
         val = fil.with_name("installningar.cfg")
         if "[tangenter]" in val.read_text(encoding="utf-8"):
             raise ValueError("Unexpected custom key bindings in the old test.")
         with val.open("a", encoding="utf-8") as cfg:
             cfg.write('\n[tangenter]\nin=[["t", 74], ["a", 4, 1]]\nut=[["t", 75], ["a", 5, 1]]\n')
+        if args.restore:
+            import offline_world
+            old = fil.parent
+            previous = hem
+            hem = rot / "recovery"
+            fil = hem / fil.relative_to(previous)
+            fil.parent.parent.mkdir(mode=0o700, parents=True)
+            snapshot = rot / "snapshot"
+            offline_world.transfer("snapshot", old, snapshot)
+            offline_world.transfer("restore", snapshot, fil.parent)
+            for name in offline_world.FILES:
+                if not filecmp.cmp(old / name, fil.parent / name, shallow=False):
+                    raise ValueError(f"{name} changed during recovery.")
+            print("Closed profile matches the recovered world, identity and settings byte for byte.")
+        fore, (x, _, z) = las(fil)
         starta(nytt, hem, ["aterbesok", f"id={fore[0]}", f"x={x}", f"z={z}"],
                RETURN_RESULTS)
         efter, _ = las(fil)
         if fore != efter or list(hem.rglob("min.varld")) != [fil]:
             raise ValueError("World, character, seeds or balances changed on return.")
+        if args.restore:
+            for name, copy in offline_world.FILES.items():
+                if not filecmp.cmp(old / name, snapshot / copy, shallow=False):
+                    raise ValueError(f"The original {name} changed during the return journey.")
+            print("The original profile remains unchanged after playing the restored copy.")
         print("Same world, character, seeds and balances. Both integrity checks passed.")
 
 
