@@ -27,8 +27,7 @@ fn main() {
             let s = evigt.clone();
             let publik = arg("--publik").unwrap_or_default();
             std::thread::spawn(move || nod::Nod::ny(&format!("127.0.0.1:{}", tal("--nodport", port)), port.wrapping_add(1), &publik, "127.0.0.1").kor(s));
-            println!("REDO {port}");
-            h.kor(evigt);
+            h.kor(evigt, Some(port));
         }
         // Hjärtat och flera processer på samma maskin. Dör en process startas en ny.
         "varld" => {
@@ -41,10 +40,9 @@ fn main() {
                 std::thread::sleep(std::time::Duration::from_millis(500));
             } });
             let mut h = hjarta::Hjarta::ny(val(port, fil)).expect("hjärtat startar");
-            println!("REDO {port}");
-            h.kor(evigt);
+            h.kor(evigt, Some(port));
         }
-        "hjarta" => { let mut h = hjarta::Hjarta::ny(val(port, fil)).expect("hjärtat startar"); println!("REDO {port}"); h.kor(evigt); }
+        "hjarta" => { let mut h = hjarta::Hjarta::ny(val(port, fil)).expect("hjärtat startar"); println!("REDO {port}"); h.kor(evigt, None); }
         "nod" => nod::Nod::ny(&arg("--hjarta").expect("--hjarta adress:port"), tal("--port", 0), &arg("--publik").unwrap_or_default(), &arg("--intern").unwrap_or("127.0.0.1".into())).kor(evigt),
         "revision" => { let db = rusqlite::Connection::open(&fil).unwrap(); match bok::Bok::revision(&db) { Ok((n, k)) => println!("Boken stämmer: {n} händelser, {k} konton"), Err(e) => { println!("FEL: {e}"); std::process::exit(1) } } }
         "robot" => robot::huvud(),

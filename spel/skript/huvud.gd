@@ -189,7 +189,8 @@ func fangad() -> bool:
 	return inne and not menyer.oppen()
 func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventMouseMotion and fangad() and mus_last:
-		var k := 0.0026 * float(Val.v.kanslighet)
+		# Godot räknar om rörelsen till menyernas mått. Räkna tillbaka, så att musen är lika snabb i alla fönster
+		var k := 0.0026 * float(Val.v.kanslighet) * get_viewport().get_screen_transform().get_scale().x
 		yaw -= e.relative.x * k
 		pitch = clampf(pitch - e.relative.y * k * (-1.0 if Val.v.vand_y else 1.0), -1.35, 1.2)
 	elif e is InputEventMouseButton and e.pressed and fangad() and e.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:

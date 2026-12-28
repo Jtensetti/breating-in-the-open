@@ -79,11 +79,13 @@ impl Hjarta {
     }
     fn op(&mut self) -> u64 { self.nr += 1; slump64() }
 
-    pub fn kor(&mut self, slut: Arc<AtomicBool>) {
+    /// `redo`: skriv REDO först när en process har tagit hand om världen. Innan dess finns inget att logga in i.
+    pub fn kor(&mut self, slut: Arc<AtomicBool>, mut redo: Option<u16>) {
         let (mut sek, mut lang) = (Instant::now(), Instant::now());
         while !slut.load(Ordering::Relaxed) {
             let mut n = 0;
             if let Ok(m) = self.ko.recv_timeout(Duration::from_millis(8)) { self.ta(m); n += 1; while n < 4000 { match self.ko.try_recv() { Ok(m) => { self.ta(m); n += 1; } Err(_) => break } } }
+            if !self.agare.is_empty() && let Some(p) = redo.take() { println!("REDO {p}"); }
             if sek.elapsed().as_millis() >= 1000 { let dt = sek.elapsed().as_secs_f32() * self.val.tempo as f32; sek = Instant::now(); self.sekund(dt); }
             if lang.elapsed().as_secs() >= 5 { lang = Instant::now(); self.balansera(false); let t = self.tid(); self.bok.spara("tid", &t.to_string()); self.andrat.insert("samhalle"); }
             self.spola();

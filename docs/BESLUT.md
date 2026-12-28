@@ -21,6 +21,9 @@ Val som gjordes under bygget och som går att ändra. Kravet finns i GOAL.md, in
 | Klienten använder Godots enklare grafikläge | Ska gå på äldre datorer. Inte provat på riktigt grafikkort |
 | En världsfil är låst medan den är öppen | Två servrar på samma fil skulle skriva över varandra |
 | Din egen blixt kan kedja tillbaka till dig om du är blöt | Så står det i SPELET.md. Hjärnan för följeslagare och robotar undviker det |
+| Den som reser försvarar sig men jagar inte, och springer med halva livet kvar | Hjärnan kunde fastna i en strid på vägen |
+| Servern säger REDO först när en process har tagit hand om världen | Annars nekades den som loggade in snabbast |
+| Musens känslighet är densamma i alla fönsterstorlekar | Godot räknar annars om rörelsen till menyernas mått |
 | Träffblixten på en boss tänds högst en gång i sekunden | Annars är den vit hela tiden när många slår |
 
 ## Karaktärsfiler och fusk

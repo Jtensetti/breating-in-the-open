@@ -20,7 +20,7 @@ pub enum Mal { Vila, Folj(u64), Ga(Vec3), /** Ta sig fram till slutet av rummet.
 pub struct Hjarna {
     pub roll: u8, pub mal: Mal, slump: Slump, vag: Vec<Vec2>, vagmal: Vec3, vagt: f32,
     forra: Vec3, fast: f32, sido: f32, sidodir: Vec2, tid: f32, blinka: bool, slot: f32,
-    pub sikte: Vec2, lat: f32, undvek: f32, ge_upp: Vec<(u64, f32)>, puffat: f32,
+    pub sikte: Vec2, lat: f32, undvek: f32, ge_upp: Vec<(u64, f32)>, puffat: f32, uppehall: f32,
 }
 
 const fn el_for(sparr: Sort) -> El { match sparr { Sort::IsKnut | Sort::Ranka => El::Eld, Sort::GnistKnut => El::Blixt, _ => El::Vatten } }
@@ -29,7 +29,7 @@ fn duger(behov: El, har: El) -> bool { behov == har || (behov == El::Vatten && h
 
 impl Hjarna {
     pub fn ny(roll: u8, fro: u64) -> Self {
-        Hjarna { roll, mal: Mal::Vila, slump: Slump(fro), vag: vec![], vagmal: Vec3::ZERO, vagt: 0.0, forra: Vec3::ZERO, fast: 0.0, sido: 0.0, sidodir: Vec2::X, tid: 0.0, blinka: false, slot: 0.0, sikte: Vec2::ZERO, lat: 0.0, undvek: 0.0, ge_upp: vec![], puffat: 0.0 }
+        Hjarna { roll, mal: Mal::Vila, slump: Slump(fro), vag: vec![], vagmal: Vec3::ZERO, vagt: 0.0, forra: Vec3::ZERO, fast: 0.0, sido: 0.0, sidodir: Vec2::X, tid: 0.0, blinka: false, slot: 0.0, sikte: Vec2::ZERO, lat: 0.0, undvek: 0.0, ge_upp: vec![], puffat: 0.0, uppehall: 0.0 }
     }
     /// Tänk en gång. `dt` är tiden sedan förra tanken.
     pub fn tank(&mut self, s: &Sinnen, dt: f32) -> Indata {
@@ -56,7 +56,12 @@ impl Hjarna {
         let mal = self.malpos(s);
         if j.hp < j.maxhp * 0.45 && self.laka(s, &mut i, dt) { return i; }
         if self.losa(s, &mut i, dt) { return i; }
-        if self.slass(s, &mut i, dt, mal) { return i; }
+        // Den som är på väg försvarar sig men jagar inte. Efter tolv sekunders strid, eller med halva livet kvar, springer hen vidare i åtta
+        let resa = matches!(self.mal, Mal::Ga(_)) && matches!(s.o.rum, Rum::Varld);
+        if resa && self.uppehall >= 0.0 && j.hp < j.maxhp * 0.5 && s.sedda.iter().any(|x| x.fiende && x.r.hp > 0.0 && x.r.pos.distance(p) < 12.0) { self.uppehall = -8.0; }
+        if self.uppehall < 0.0 { self.uppehall = (self.uppehall + dt).min(0.0); }
+        if !(resa && self.uppehall < 0.0) && self.slass(s, &mut i, dt, mal) { if resa { self.uppehall += dt; if self.uppehall > 12.0 { self.uppehall = -8.0; } } return i; }
+        if self.uppehall > 0.0 { self.uppehall = (self.uppehall - dt).max(0.0); }
         if j.hp < j.maxhp * 0.75 && j.matt <= 0.0 && j.ater <= 0.0 { i.knappar |= self.tryck(knapp::ATA); }
         if let Some((m, nog)) = mal { if vec2(m.x - p.x, m.z - p.z).length() > nog { self.ga(s, m, &mut i, dt); if p.distance(m) > 14.0 && j.kropp.ork > 35.0 { i.knappar |= knapp::SPRING; } } else { self.lat = 0.5; } } else { self.lat = 0.5; }
         i
@@ -199,7 +204,7 @@ impl Hjarna {
 
     fn slass(&mut self, s: &Sinnen, i: &mut Indata, dt: f32, mal: Option<(Vec3, f32)>) -> bool {
         let p = s.jag.kropp.pos;
-        let rack = if matches!(s.o.rum, Rum::Instans(_)) { 32.0 } else { 20.0 };
+        let rack = if matches!(s.o.rum, Rum::Instans(_)) { 32.0 } else if matches!(self.mal, Mal::Ga(_)) { 9.0 } else { 20.0 };
         let kan = |x: &&Sedd| x.fiende && x.r.hp > 0.0 && x.r.pos.distance(p) < rack && !matches!(x.sort, Sort::Fro) && (x.r.pos.y - p.y).abs() < 12.0;
         let mut v: Vec<&Sedd> = s.sedda.iter().filter(kan).collect();
         // Frusna mål först: de krossas. Sedan de närmaste.
