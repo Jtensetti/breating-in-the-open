@@ -115,6 +115,19 @@ godot --path spel -- coast foundry rolling
 
 The report at the end separates game loop intervals from completed draws. Gaps over 100 ms include the window focus when work resumes. A hidden window can suppress presentation. Keep unavailable legs out of frame statistics and investigate stalls against both clocks. A post-draw interval includes waiting and scheduling as well as rendering.
 
+The optional `--route crew` package test starts a new traveller at Old Kettle. It follows the four workers, uses Talk once per person, checks the actual words and the journal after each meeting, then walks into The Bellfoundry. It also runs with `--all`.
+
+### Record the trip in either direction
+
+Use `coast foundry reverse` for the way back. Give both runs an empty writeable output folder with `ut=` and identify the revision with `build=`. In a headless client the two runs record twenty camera poses apiece, with no rendered frames. Check the [recorded trial](../../docs/REFERENCE_STUDY.md) from the repository root with
+
+```sh
+python3 -B tools/desktop/survey_camera.py docs/stage2/foundry-camera.jsonl docs/stage2/reverse-camera.jsonl
+godot --headless --path spel res://prov/rigging.tscn
+```
+
+The second command requires an imported project with the native client library. It builds the workshop and measures the tied edges, pressure response at minimum flutter and sampled terrain clearance. The pressure calculation applies the shader displacement formula on the CPU. Review the rendered result separately.
+
 ### Flight with the game camera
 
 The `norr hearth` route leaves Kite’s End with the standard wing, finds the fire on Reedwake and waits for the grates to fall quiet. The player has to climb at least 14.5 metres in the heat and land safely on the eastern outcrop before the wind returns. No quest is required.
@@ -149,6 +162,23 @@ python3 -B tools/desktop/prova_aterbesok.py build/old/Veyr-Etapp-2-macOS.zip bui
 ```
 
 The program unpacks, checks and runs both apps. A single temporary home is used for the two launches. The first client creates Knappen and a saved world. The test selects J and K in the old settings format. The new client returns to the save location and tries the bellows. The program compares identity, seeds and balances and runs an integrity check on the database after each exit. Run the test on its own, because the old client test also uses a fixed test port.
+
+## Back up a closed offline world
+
+Close the client and local server. On a Mac or Linux machine, choose an existing private directory on a local disk with POSIX permissions and hard links. Keep it outside source control, cloud sync and build folders. In this example, `PROFILE` points to the game data directory containing `min.varld`, and `PRIVATE` points to the private directory. Both output names must be new.
+
+```sh
+python3 -B tools/desktop/offline_world.py snapshot "${PROFILE:?}" "${PRIVATE:?}/evening"
+python3 -B tools/desktop/offline_world.py restore "${PRIVATE:?}/evening" "${PRIVATE:?}/recovered"
+```
+
+[The tool](offline_world.py) copies the world database, the local player identity and any saved controls and appearance settings. It leaves out logs, caches, locks and separate character exports. **Keep both copies private.** They are unencrypted and can contain the world signing key. Only restore a trusted local snapshot. The checksums detect accidental changes.
+
+The tool checks the server lock, refuses pending SQLite files, verifies each copy and checks database integrity and the local identity against a saved character. If `-wal`, `-shm` or `-journal` files remain, leave them intact and allow the server to recover and close normally. Some SQLite viewers leave sidecars even after reading. Take the snapshot before inspecting a profile with another program.
+
+Recovery creates a separate data directory. It leaves the original and the game's active profile selection unchanged. Test the recovered copy in an isolated home, check the [ledger](../../docs/SERVER.md#back-up-and-check-a-world) there and verify that the same traveller can return. A clean database alone cannot confirm a successful return.
+
+Add `--restore` to the return visit command to test a complete recovery. This creates a fresh character in the old package, snapshots the closed profile and restores it into another temporary home. The new build plays the recovered copy. The test compares identity, world and settings byte for byte before return, checks the saved character on login and verifies that the original profile remains unchanged.
 
 ## Local preview ahead of Steam
 

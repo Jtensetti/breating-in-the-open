@@ -1,6 +1,6 @@
 //! Run with cargo test --frozen -p klient sightlines -- --nocapture.
-//! A surface-area survey at native terrain resolution. This deliberately
-//! excludes vegetation, other props, atmospheric effects and camera framing.
+//! A surface-area survey at native terrain resolution. The viewport module
+//! also measures framing. Both omit vegetation, other props and atmosphere.
 use crate::{
     bygg::{B, Nat},
     modeller, rita,
@@ -10,6 +10,8 @@ use karna::{
     varld::{BIT, Obj, Objekt, RAST, Varld, by, dungeon, foundry},
     vec2, vec3,
 };
+
+mod viewport;
 
 const SAMPLES: usize = 8192;
 const STEP: f32 = BIT / RAST as f32;
