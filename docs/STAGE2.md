@@ -6,11 +6,23 @@
 
 ## Spela på Mac
 
-Packa upp `Veyr-Etapp-2-macOS.zip` lokalt och öppna **Breathing in the open.app**. Skriv ett namn. Under **Utseende** kan du vrida resenären och välja sjal. Välj **Spela på egen dator**. Världen sparas på datorn. Välj samma namn i samma värld när du kommer tillbaka. En lokal Mac-signatur är avsedd för utvecklingsprovet. Distribution och notarisering återstår.
+Packa upp `Veyr-Etapp-2-macOS.zip` i Hämtade filer och öppna **Breathing in the open.app**. Skriv ett namn. Under **Utseende** kan du vrida resenären och välja sjal. Välj **Spela på egen dator**. Världen sparas på datorn. Välj samma namn i samma värld när du kommer tillbaka. En lokal Mac-signatur är avsedd för utvecklingsprovet. Distribution och notarisering återstår.
 
-Titta på vad Pibble gör om du flyttar en sten. Prova att få kläppen att röra sig. Gå åt ett annat håll om du vill. Vid kanten kan du välja folk. Hoppa och tryck igen i luften för att fälla ut vingen. Öppna kartan och markera Old Kettle om du vill ha ett riktmärke. Från byn når du både Little Kettle och The Flour Vault. Fler knappar och vägar finns i [spelarhjälpen](HJALP.md).
+Titta på vad Pibble gör om du flyttar en sten. När löven stannar, se efter vad som händer i vattenskålen vid bron. Prova att få kläppen att röra sig. Gå åt ett annat håll om du vill. Vid kanten kan du välja folk. Hoppa och tryck igen i luften för att fälla ut vingen. Öppna kartan och markera Old Kettle om du vill ha ett riktmärke. Från byn når du både Little Kettle och The Flour Vault. Fler knappar och vägar finns i [spelarhjälpen](HJALP.md).
 
-[Bygg från källkod på Mac](../tools/desktop/README.md) · [Gränssnitt och speltest](STAGE2_UI.md) · [Regler och gruppförsök](STAGE2_SIM.md) · [Modeller](STAGE2_MODELS.md) · [Långa resor](STAGE2_DISTANCE.md)
+[Bygg från källkod på Mac](../tools/desktop/README.md) · [Gränssnitt och speltest](STAGE2_UI.md) · [Regler och gruppförsök](STAGE2_SIM.md) · [Modeller](STAGE2_MODELS.md) · [Långa resor](STAGE2_DISTANCE.md) · [Belastning och återkomst](STAGE2_LOAD.md)
+
+### Det provade arkivet
+
+Bygget från [ae514ee](https://github.com/Jtensetti/breating-in-the-open/tree/ae514eeb96e63beb8f8197083439e0f5d12370c1) innehåller klient, tillägg och server. Arkivet ligger på utvecklingsdatorn. Den lokala signaturen, paketets struktur och körning ur en ny uppackning har provats på Apple Silicon. [Logg från det uppackade spelet](stage2/mac-20261228.txt) · [Kör samma prov](../tools/desktop/README.md#startprov-av-det-egna-mac-arkivet)
+
+| Prov | Kontroller | Observation |
+|---|---:|---|
+| Klient | 1 132 / 1 132 | Ny testprofil, två språk, inmatning, menyfokus, placering av fem vattenskålar och rensning vid namnbyte. |
+| Gruppresa | 20 / 20 | Tre lager, omstart, visslingar och båda grupprummen med följeslagare. |
+| Leth | 27 / 27 | Ett bär på marknaden, byte av karaktär, förtjänst i The Bellfoundry, köp och kontroll hos den återvändande säljaren. |
+
+SHA-256 för just den här lokala zipfilen är `ec49488c1b94dde29caef7e4b628d17761276de08a5263e92d3abc4675c4c0bf`. Testprogrammet använde tre separata sparvärldar, automatisk inmatning och inget grafikfönster. De två resorna gick i dubbelt tempo. Källkoden efter paketet har förtydligade variabelnamn för bromsgrepp och byggnadshöjder.
 
 ## Jämför samma startö
 
@@ -29,7 +41,7 @@ Bilderna kommer direkt ur Godot 4.8 i 1 280 × 720 på en Mac med Apple A18 Pro.
 | ![Övre stationen på Little Kettle](stage2/resa_little_kettle.png) | ![Skyddad luft vid den nedre stationen](stage2/resa_kaj.png) |
 | ![Gruppen vid gjuteriets ingång](stage2/resa_order_0.png) | ![Order vid ingången till degeln](stage2/resa_order_4.png) |
 
-Bilderna ovan är från samma automatiserade resa med nya identitetsfiler och en riktig lokal server. Omstarten ledde tillbaka till Old Kettle. Kameran hamnade för nära spelarens rygg vid ingångarna. Bakom en schaktvägg syntes livmätare. Efter bildserien fick fiendemätarna en siktkontroll. Den permanenta raden med två andningsknappar togs bort och knapphjälpen i siktet följer nu inställningen för spelråd. De sista ändringarna saknar ny grafisk fångst.
+Bilderna ovan är från samma automatiserade resa med nya identitetsfiler och en riktig lokal server. Omstarten ledde tillbaka till Old Kettle. Kameran hamnade för nära spelarens rygg vid ingångarna. Bakom en schaktvägg syntes livmätare. Efter bildserien fick fiendemätarna en siktkontroll. Den permanenta raden med två andningsknappar togs bort och knapphjälpen i siktet följer nu inställningen för spelråd. Skålen på brostolpen, ändringarna av mätarna och handeln saknar ny grafisk fångst.
 
 ### Fria kameror och uppställda figurer
 
@@ -39,7 +51,13 @@ Bilderna ovan är från samma automatiserade resa med nya identitetsfiler och en
 | ![Basalt och glöd vid Mount Orrek](stage2/orrek.png) | ![Pibble uppställd i modellprovet](stage2/kit_pibble.png) |
 | ![Bromsen och vagnen i gjuteriet](stage2/kit_k1.png) | ![Luftluckan med lina och handtag](stage2/kit_valve.png) |
 
-Dessa sex bilder visar plats eller form. De ger inget belägg för en genomförd färd. Leth har fått sin handelsplats och kan nås på marken. En sammanhängande speltestad avstickare dit med handelslast återstår. Gjuteriet och degeln har fortfarande enkla rum och behöver ljus, inredning, mer läsbara hot och hela sina tänkta förlopp. Vissa invånare delar ansikte med spelaren. Nästa konstprov bör lägga störst vikt vid den första levande minuten, avsatsernas silhuetter på glidflykten och avståndet till gruppen under strid.
+Dessa sex bilder visar plats eller form. De ger inget belägg för en genomförd färd. En separat resa med två karaktärer i samma lokala värld prövar vägen från Old Kettle till Leth, en annons, ett köp efter omstart och betalning under säljarens frånvaro. Den resan körs utan bildtagning. Gjuteriet och degeln har fortfarande enkla rum och behöver ljus, inredning, mer läsbara hot och hela sina tänkta förlopp. Vissa invånare delar ansikte med spelaren. Nästa konstprov bör lägga störst vikt vid den första levande minuten, avsatsernas silhuetter på glidflykten och avståndet till gruppen under strid.
+
+## Vad är det som andas?
+
+[L-01 och L-02](LORE.md) beskriver kretsloppet mellan lagren och hur invånarna läser av vattnet i skålar. När vinden mojnar vid bron på Kite’s End och vid de fyra stationerna föregår en ring nästa vindvändning. En utåtgående ring förebådar vind från Gapet. En inåtgående ring förebådar vind mot Gapet. Den som valt **Lugnare bild** får en stilla ring vid den yttre respektive inre kanten. Det förloppet följer världens klocka även när man byter karaktär. Riktningen på ringarna är ett förslag i detta bygge. Skålarna är avläsare, ännu inga flyttbara kärl.
+
+[Stridsreglerna](COMBAT.md) och [progressionen](PROGRESSION.md) beskriver en annan sak. Spelaren kan lagra element i lungor från början. Detta är en befintlig mekanik. Vilket stöd den har i folkens historia och om varje ny spelare alls ska ha den är öppet. Ett [nätprov](../server/tests/kites_end.rs) bekräftar att en spelare kan få klockan att slå i vindstilla med endast rörelse och två tryck på Använd. Den andra klienten får samma tid för anslaget. Provet lyckades också i tre nya provvärldar. Ingen behöver välja folk eller använda ett element. Prova detta med en ny spelare utan ledning. Anteckna vad spelaren prövar först. Fråga efteråt ”Vad är det som andas här, och hur märkte du det?”
 
 ## Tekniska val
 
@@ -54,17 +72,19 @@ Följande delresultat hör till etappens olika byggen. De ersätter inte [GOAL](
 
 | Krav | Utfall och kvarstående prov |
 |---|---|
-| A | Efter rättningen av brandordningen klarade `cargo test --frozen --release --workspace` 66 kärnprov, 5 klientprov, 25 serverprov och ett separat nätprov för två klienter och omstart. Full kemitäckning behöver granskas. |
+| A | Efter rättningen av brandordningen klarade `cargo test --frozen --release --workspace` 67 kärnprov, 5 klientprov, 25 serverprov och två nätprov med två klienter. De provar varsin väg till klockslaget, den ena också sparning och omstart. Full kemitäckning behöver granskas. |
 | B | I en isolerad Mac-profil med Godot utan grafikfönster nådde `genomspelning tempo=4` The First Breath efter 477 sekunder. Karaktären valde folk, klarade The Bellfoundry, föll, kom tillbaka, klarade fyra pelare, högg ved, smidde, öppnade Gapet och nådde slutet. Servern körde lokalt. Det här var före ändringen av brandordningen. |
-| C–E | Ingen verifiering av hela protokollets gränser, tusen samtidiga spelare, 200 deltagare i samma strid eller haveri under handel i det här Mac-provet. |
+| C | 29 kodträffar förklarade. Karaktär 100 001 skapad. En full genomgång av hela protokollet återstår. |
+| D | I ett 35-sekundersprov körde fyra världsprocesser 1 100 samtidiga robotspelare utan tappade steg. Medianen var 252 levande deltagare nära stridsplatsen. Se [belastningsproven](STAGE2_LOAD.md) för gränser och underkända körningar. |
+| E | Efter fem processavbrott under spel och handel stämde 600 av 600 väskor med bokföringen. Som lägst var 425 av 600 anslutna. Längsta tystnad var 2,545 sekunder. |
 | F | Alla 14 kombinationer i gruppmatrisen och två extra med följeslagare klarade [nätproven](STAGE2_SIM.md). En separat grafisk resa i normal klient med automatiska inmatningar och bildtagning klarade 20 av 20 kontroller vid dubbel spelhastighet. Bildritningen pausades mellan bilder under långa förflyttningar. |
 | G–H | Kontroller av grepp, position och tillstånd har tillkommit. Helhetskraven på alla MMO-system och manipulerade klienter är öppna. |
-| I | Språkprovet fann 361 texter och 53 namn på svenska och engelska utan fel i kontrollerade nycklar. Spelprovet prövar knapphändelser, fokus och skalning. Fysisk handkontroll, uppläsning och mänsklig språkgranskning återstår. |
-| J | Lokalt universellt paket med klient, tillägg och server. 19 Pythonprov för paketeringen. Kontroll av strukturen och den lokala signaturen efter uppackning. Testmaskinen är Apple Silicon. Inget nytt resultat för Windows, Linux, Intel-Mac eller Steam. |
+| I | Språkprovet fann 362 texter och 53 namn på svenska och engelska utan fel i kontrollerade nycklar. Spelprovet prövar knapphändelser, fokus och skalning. Fysisk handkontroll, uppläsning och mänsklig språkgranskning återstår. |
+| J | Lokalt universellt paket med klient, tillägg och server. 22 Pythonprov för paketeringen och provverktyget. Kontroll av strukturen och den lokala signaturen efter uppackning. Testmaskinen är Apple Silicon. Inget nytt resultat för Windows, Linux, Intel-Mac eller Steam. |
 | K–Q | Inget godkänt mänskligt prov. Först behöver vi se om en ny spelare väljer både att stanna på ön och att lämna den utan anvisningar. |
 
 ## Fortsätt här
 
 1. Kontrollera entrékameran, fri sikt till vänner och bromsar, livmätare bakom väggar, partikelstorlek och spelråd. Jämför samma vy med både tangentbord och handkontroll. Mät bildtider vid färd, inte bara stillastående.
-2. Gör en riktig handelsresa till Leth med last och medspelare. Pröva Pibbles väg förbi hinder, ett främmande föremål i linan, vind som flyttar ånga och följder av en släckt ugn. Jämför med EC-01–03.
+2. Res till Leth med last och två samtidiga mänskliga spelare. Pröva köp i samma ögonblick som säljaren drar tillbaka annonsen. Pröva Pibbles väg förbi hinder, ett främmande föremål i linan, vind som flyttar ånga och följder av en släckt ugn. Jämför med EC-01–03.
 3. Bevara inga genvägar till godkännande. Granska säkra återvägar, fler spelare och sparade världar innan kustprovet ansluts till den levande kartan.

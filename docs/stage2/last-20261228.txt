@@ -1,0 +1,249 @@
+--- last-1100-4 ---
+nej: 27
+nej: 112
+nej: 106
+hjärta: process 1 försvann, 3 kvar
+hjärta: process 3 försvann, 2 kvar
+hjärta: process 2 försvann, 1 kvar
+hjärta: process 4 försvann, 0 kvar
+  process 1: 4.2 ms per steg (högst 12), tappade varv 0, 280 spelare, 423 varelser
+  process 2: 8.8 ms per steg (högst 19), tappade varv 0, 487 spelare, 549 varelser
+  process 3: 3.8 ms per steg (högst 12), tappade varv 0, 169 spelare, 263 varelser
+  process 4: 3.7 ms per steg (högst 10), tappade varv 0, 162 spelare, 233 varelser
+  robotar inne 1100 av 1100; i samma strid 252 (median), 64 (minst)
+  6496849 träffhändelser sedda av robotarna, 346 direktbyten, 844 torgbesök, 161.4 km gång, 2072 cellbyten mellan processer, 7 ominloggningar, längsta tystnad 560 ms
+  robotarnas egen tid 5.9 ms per varv, 103 kbit/s per robot
+  väskor: 1100 spelare ser exakt det boken säger, 0 ser något annat
+  revision: Ok((3774, 1290)) (före: (1100, 1101))
+  processorkärnor i snitt: världsprocesser 0.00, hjärtat 0.00, robotarna 0.00, av 6 på maskinen
+KLARAD last: 1100 robotar, 4 processer, 560 stridande, 0 dödade processer
+
+--- krasch-600 ---
+hjärta: process 1 försvann, 2 kvar
+  process 0 dödad och ersatt
+hjärta: process 3 försvann, 2 kvar
+  process 1 dödad och ersatt
+hjärta: process 2 försvann, 2 kvar
+  process 2 dödad och ersatt
+hjärta: process 4 försvann, 2 kvar
+  process 0 dödad och ersatt
+hjärta: process 5 försvann, 2 kvar
+  process 1 dödad och ersatt
+nej: 56
+nej: 22
+hjärta: process 8 försvann, 2 kvar
+hjärta: process 6 försvann, 1 kvar
+hjärta: process 7 försvann, 0 kvar
+  process 2: 4.2 ms per steg (högst 13), tappade varv 0, 173 spelare, 410 varelser
+  process 3: 3.5 ms per steg (högst 7), tappade varv 0, 237 spelare, 365 varelser
+  process 4: 4.1 ms per steg (högst 22), tappade varv 0, 180 spelare, 367 varelser
+  process 5: 3.4 ms per steg (högst 13), tappade varv 0, 192 spelare, 399 varelser
+  process 6: 3.6 ms per steg (högst 8), tappade varv 0, 196 spelare, 380 varelser
+  process 7: 4.9 ms per steg (högst 12), tappade varv 0, 257 spelare, 320 varelser
+  process 8: 2.9 ms per steg (högst 4), tappade varv 0, 153 spelare, 244 varelser
+  robotar inne 425 av 600; i samma strid 135 (median), 85 (minst)
+  1893676 träffhändelser sedda av robotarna, 266 direktbyten, 674 torgbesök, 110.0 km gång, 3270 cellbyten mellan processer, 966 ominloggningar, längsta tystnad 2545 ms
+  robotarnas egen tid 5.0 ms per varv, 81 kbit/s per robot
+  väskor: 600 spelare ser exakt det boken säger, 0 ser något annat
+  revision: Ok((2169, 751)) (före: (600, 601))
+  processorkärnor i snitt: världsprocesser 0.00, hjärtat 0.00, robotarna 0.00, av 6 på maskinen
+KLARAD last: 600 robotar, 3 processer, 260 stridande, 5 dödade processer
+
+--- 1 processer, 1000 robotar ---
+nej: 89
+nej: 111
+nej: 103
+hjärta: process 1 försvann, 0 kvar
+  process 1: 12.1 ms per steg (högst 18), tappade varv 0, 1000 spelare, 1465 varelser
+  robotar inne 1000 av 1000; i samma strid 75 (median), 47 (minst)
+  1629877 träffhändelser sedda av robotarna, 232 direktbyten, 673 torgbesök, 102.0 km gång, 0 cellbyten mellan processer, 5 ominloggningar, längsta tystnad 109 ms
+  robotarnas egen tid 4.6 ms per varv, 93 kbit/s per robot
+  väskor: 1000 spelare ser exakt det boken säger, 0 ser något annat
+  revision: Ok((2356, 1149)) (före: (1000, 1001))
+  processorkärnor i snitt: världsprocesser 0.00, hjärtat 0.00, robotarna 0.00, av 6 på maskinen
+KAPACITET noder 1 robotar 1000 HINNER ms 12.1 tappade 0 server 0.00 robotar 0.00 hjarta 0.00 karnor 6
+
+--- 1 processer, 1400 robotar ---
+  process 1: 16.6 ms per steg (högst 87), tappade varv 0, 1400 spelare, 1871 varelser
+  robotar inne 1400 av 1400; i samma strid 74 (median), 40 (minst)
+  1810553 träffhändelser sedda av robotarna, 368 direktbyten, 1076 torgbesök, 147.2 km gång, 0 cellbyten mellan processer, 8 ominloggningar, längsta tystnad 143 ms
+  robotarnas egen tid 5.5 ms per varv, 95 kbit/s per robot
+  väskor: 1400 spelare ser exakt det boken säger, 0 ser något annat
+  revision: Ok((3444, 1642)) (före: (1400, 1401))
+  processorkärnor i snitt: världsprocesser 0.00, hjärtat 0.00, robotarna 0.00, av 6 på maskinen
+KAPACITET noder 1 robotar 1400 HINNER ms 16.6 tappade 0 server 0.00 robotar 0.00 hjarta 0.00 karnor 6
+nej: 140
+nej: 159
+nej: 120
+nej: 137
+nej: 100
+hjärta: process 1 försvann, 0 kvar
+
+--- 1 processer, 1800 robotar ---
+  process 1: 23.6 ms per steg (högst 43), tappade varv 0, 1800 spelare, 2282 varelser
+  robotar inne 1800 av 1800; i samma strid 75 (median), 45 (minst)
+  2068220 träffhändelser sedda av robotarna, 504 direktbyten, 1441 torgbesök, 195.1 km gång, 0 cellbyten mellan processer, 12 ominloggningar, längsta tystnad 113 ms
+  robotarnas egen tid 5.6 ms per varv, 98 kbit/s per robot
+  väskor: 1800 spelare ser exakt det boken säger, 0 ser något annat
+  revision: Ok((4370, 2120)) (före: (1800, 1801))
+  processorkärnor i snitt: världsprocesser 0.00, hjärtat 0.00, robotarna 0.00, av 6 på maskinen
+KAPACITET noder 1 robotar 1800 HINNER ms 23.6 tappade 0 server 0.00 robotar 0.00 hjarta 0.00 karnor 6
+nej: 36
+nej: 182
+nej: 180
+nej: 186
+nej: 188
+nej: 143
+nej: 190
+hjärta: process 1 försvann, 0 kvar
+
+--- 1 processer, 2200 robotar ---
+  process 1: 35.7 ms per steg (högst 79), tappade varv 5, 2200 spelare, 2690 varelser
+  robotar inne 2200 av 2200; i samma strid 98 (median), 68 (minst)
+  2109277 träffhändelser sedda av robotarna, 632 direktbyten, 1768 torgbesök, 217.0 km gång, 0 cellbyten mellan processer, 12 ominloggningar, längsta tystnad 208 ms
+  robotarnas egen tid 6.9 ms per varv, 88 kbit/s per robot
+  väskor: 2200 spelare ser exakt det boken säger, 0 ser något annat
+  revision: Ok((4777, 2630)) (före: (2200, 2201))
+  processorkärnor i snitt: världsprocesser 0.00, hjärtat 0.00, robotarna 0.00, av 6 på maskinen
+KAPACITET noder 1 robotar 2200 HINNER_INTE ms 35.7 tappade 5 server 0.00 robotar 0.00 hjarta 0.00 karnor 6
+nej: 201
+nej: 187
+nej: 191
+nej: 184
+nej: 189
+nej: 143
+nej: 148
+nej: 179
+hjärta: process 1 försvann, 0 kvar
+
+--- 2 processer, 1000 robotar ---
+nej: 91
+nej: 85
+nej: 81
+hjärta: process 1 försvann, 1 kvar
+hjärta: process 2 försvann, 0 kvar
+  process 1: 7.3 ms per steg (högst 24), tappade varv 0, 540 spelare, 804 varelser
+  process 2: 6.0 ms per steg (högst 12), tappade varv 0, 460 spelare, 670 varelser
+  robotar inne 1000 av 1000; i samma strid 77 (median), 41 (minst)
+  1150323 träffhändelser sedda av robotarna, 244 direktbyten, 651 torgbesök, 101.8 km gång, 696 cellbyten mellan processer, 3 ominloggningar, längsta tystnad 299 ms
+  robotarnas egen tid 4.3 ms per varv, 93 kbit/s per robot
+  väskor: 1000 spelare ser exakt det boken säger, 0 ser något annat
+  revision: Ok((2351, 1138)) (före: (1000, 1001))
+  processorkärnor i snitt: världsprocesser 0.00, hjärtat 0.00, robotarna 0.00, av 6 på maskinen
+KAPACITET noder 2 robotar 1000 HINNER ms 7.3 tappade 0 server 0.00 robotar 0.00 hjarta 0.00 karnor 6
+
+--- 2 processer, 1800 robotar ---
+  process 1: 12.4 ms per steg (högst 22), tappade varv 0, 846 spelare, 1112 varelser
+  process 2: 16.5 ms per steg (högst 26), tappade varv 0, 954 spelare, 1167 varelser
+  robotar inne 1800 av 1800; i samma strid 80 (median), 46 (minst)
+  2023459 träffhändelser sedda av robotarna, 500 direktbyten, 1442 torgbesök, 194.1 km gång, 873 cellbyten mellan processer, 6 ominloggningar, längsta tystnad 301 ms
+  robotarnas egen tid 5.3 ms per varv, 98 kbit/s per robot
+  väskor: 1800 spelare ser exakt det boken säger, 0 ser något annat
+  revision: Ok((4379, 2120)) (före: (1800, 1801))
+  processorkärnor i snitt: världsprocesser 0.00, hjärtat 0.00, robotarna 0.00, av 6 på maskinen
+KAPACITET noder 2 robotar 1800 HINNER ms 16.5 tappade 0 server 0.00 robotar 0.00 hjarta 0.00 karnor 6
+nej: 183
+nej: 42
+nej: 147
+nej: 183
+nej: 188
+nej: 184
+nej: 183
+hjärta: process 1 försvann, 1 kvar
+hjärta: process 2 försvann, 0 kvar
+
+--- 2 processer, 2400 robotar ---
+  process 1: 26.7 ms per steg (högst 62), tappade varv 0, 1188 spelare, 1457 varelser
+  process 2: 33.2 ms per steg (högst 80), tappade varv 3, 1212 spelare, 1427 varelser
+  robotar inne 2400 av 2400; i samma strid 96 (median), 72 (minst)
+  2340145 träffhändelser sedda av robotarna, 700 direktbyten, 1937 torgbesök, 253.7 km gång, 1114 cellbyten mellan processer, 17 ominloggningar, längsta tystnad 434 ms
+  robotarnas egen tid 7.6 ms per varv, 97 kbit/s per robot
+  väskor: 2400 spelare ser exakt det boken säger, 0 ser något annat
+  revision: Ok((5554, 2888)) (före: (2400, 2401))
+  processorkärnor i snitt: världsprocesser 0.00, hjärtat 0.00, robotarna 0.00, av 6 på maskinen
+KAPACITET noder 2 robotar 2400 HINNER_INTE ms 33.2 tappade 3 server 0.00 robotar 0.00 hjarta 0.00 karnor 6
+nej: 197
+nej: 197
+nej: 152
+nej: 187
+nej: 185
+nej: 193
+nej: 118
+nej: 180
+nej: 198
+hjärta: process 1 försvann, 1 kvar
+hjärta: process 2 försvann, 0 kvar
+
+--- 4 processer, 1000 robotar ---
+nej: 104
+nej: 79
+nej: 106
+hjärta: process 2 försvann, 3 kvar
+hjärta: process 3 försvann, 2 kvar
+hjärta: process 1 försvann, 1 kvar
+hjärta: process 4 försvann, 0 kvar
+  process 1: 4.7 ms per steg (högst 12), tappade varv 0, 272 spelare, 426 varelser
+  process 2: 6.2 ms per steg (högst 12), tappade varv 0, 263 spelare, 359 varelser
+  process 3: 4.9 ms per steg (högst 10), tappade varv 0, 264 spelare, 398 varelser
+  process 4: 4.3 ms per steg (högst 10), tappade varv 0, 201 spelare, 279 varelser
+  robotar inne 1000 av 1000; i samma strid 67 (median), 39 (minst)
+  1118450 träffhändelser sedda av robotarna, 236 direktbyten, 681 torgbesök, 101.4 km gång, 990 cellbyten mellan processer, 9 ominloggningar, längsta tystnad 400 ms
+  robotarnas egen tid 5.2 ms per varv, 93 kbit/s per robot
+  väskor: 1000 spelare ser exakt det boken säger, 0 ser något annat
+  revision: Ok((2382, 1156)) (före: (1000, 1001))
+  processorkärnor i snitt: världsprocesser 0.00, hjärtat 0.00, robotarna 0.00, av 6 på maskinen
+KAPACITET noder 4 robotar 1000 HINNER ms 6.2 tappade 0 server 0.00 robotar 0.00 hjarta 0.00 karnor 6
+
+--- 4 processer, 2500 robotar ---
+  process 1: 14.8 ms per steg (högst 92), tappade varv 0, 581 spelare, 704 varelser
+  process 2: 17.4 ms per steg (högst 95), tappade varv 0, 677 spelare, 820 varelser
+  process 3: 18.1 ms per steg (högst 97), tappade varv 0, 561 spelare, 702 varelser
+  process 4: 20.7 ms per steg (högst 119), tappade varv 1, 679 spelare, 759 varelser
+  robotar inne 2500 av 2500; i samma strid 78 (median), 0 (minst)
+  2139704 träffhändelser sedda av robotarna, 744 direktbyten, 1982 torgbesök, 273.6 km gång, 2233 cellbyten mellan processer, 13 ominloggningar, längsta tystnad 506 ms
+  robotarnas egen tid 7.5 ms per varv, 101 kbit/s per robot
+  väskor: 2500 spelare ser exakt det boken säger, 0 ser något annat
+  revision: Ok((5854, 2986)) (före: (2500, 2501))
+  processorkärnor i snitt: världsprocesser 0.00, hjärtat 0.00, robotarna 0.00, av 6 på maskinen
+KAPACITET noder 4 robotar 2500 HINNER ms 20.7 tappade 1 server 0.00 robotar 0.00 hjarta 0.00 karnor 6
+nej: 191
+nej: 188
+nej: 185
+nej: 191
+nej: 195
+nej: 193
+nej: 187
+nej: 152
+nej: 179
+hjärta: process 1 försvann, 3 kvar
+hjärta: process 3 försvann, 2 kvar
+hjärta: process 2 försvann, 1 kvar
+hjärta: process 4 försvann, 0 kvar
+
+--- 4 processer, 3000 robotar ---
+  process 1: 29.6 ms per steg (högst 112), tappade varv 1, 694 spelare, 818 varelser
+  process 2: 32.6 ms per steg (högst 116), tappade varv 3, 816 spelare, 962 varelser
+  process 3: 37.5 ms per steg (högst 129), tappade varv 8, 740 spelare, 886 varelser
+  process 4: 41.4 ms per steg (högst 111), tappade varv 8, 753 spelare, 836 varelser
+  robotar inne 3000 av 3000; i samma strid 125 (median), 11 (minst)
+  2523825 träffhändelser sedda av robotarna, 920 direktbyten, 2256 torgbesök, 277.1 km gång, 2379 cellbyten mellan processer, 26 ominloggningar, längsta tystnad 764 ms
+  robotarnas egen tid 8.9 ms per varv, 90 kbit/s per robot
+  väskor: 3000 spelare ser exakt det boken säger, 0 ser något annat
+  revision: Ok((6596, 3580)) (före: (3000, 3001))
+  processorkärnor i snitt: världsprocesser 0.00, hjärtat 0.00, robotarna 0.00, av 6 på maskinen
+KAPACITET noder 4 robotar 3000 HINNER_INTE ms 41.4 tappade 20 server 0.00 robotar 0.00 hjarta 0.00 karnor 6
+nej: 183
+nej: 148
+nej: 189
+nej: 181
+nej: 191
+nej: 188
+nej: 179
+nej: 185
+nej: 191
+nej: 177
+nej: 191
+hjärta: process 3 försvann, 3 kvar
+hjärta: process 1 försvann, 2 kvar
+hjärta: process 2 försvann, 1 kvar
+hjärta: process 4 försvann, 0 kvar

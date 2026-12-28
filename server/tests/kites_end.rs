@@ -132,3 +132,40 @@ fn tva_spelare_ser_samma_sten_och_samma_slag() {
     drop(ny);
     std::fs::remove_dir_all(dir).unwrap();
 }
+
+/// Vänta tills vinden stannar, häng en av strandens tunga stenar i linan.
+/// Enda indata är rörelse och två tryck på Använd. Ingen luftpuff eller dos.
+#[test]
+fn klockan_ringer_med_bara_sten_och_lina() {
+    let dir = std::env::temp_dir().join(format!("veyr-lina-{}-{}", std::process::id(), fri_port()));
+    std::fs::create_dir(&dir).unwrap();
+    let mut v = Varv::ny(&dir.join("prov.varld"));
+    let id = v.par[0].id;
+    let sten = v.par[0].back.unwrap().stenar[2];
+    v.ga(vec2(sten.x, sten.z));
+    let grepp = |s: &Session| s.back.unwrap().grepp(id, s.jag.kropp.pos);
+    assert_eq!(grepp(&v.par[0]), Some(Grepp::Ta(2)));
+    v.steg(Vec2::ZERO, knapp::ANVAND);
+    v.tills(3., |p| p.iter().all(|s| s.back.unwrap().bar_sten(id)));
+    v.ga(vec2(116.3, 298.3));
+    // Precis när skålen börjar visa en ny riktning. Ingen vind i pendeln.
+    v.tills(35., |p| {
+        let signal = karna::varld::vindvarsel(p[0].tid()).abs();
+        (0.12..0.24).contains(&signal)
+    });
+    let t = v.par[0].tid();
+    assert_eq!(karna::varld::andning(t), 0.);
+    assert_eq!(grepp(&v.par[0]), Some(Grepp::Hang(2)));
+    let fore = v.par[0].back.unwrap().slag;
+    v.steg(Vec2::ZERO, knapp::ANVAND);
+    v.tills(2.5, |p| p.iter().all(|s| {
+        let b = s.back.unwrap();
+        b.vikt == Some(2) && b.slag > fore && b.styrka > 0.
+    }));
+    let slag = v.par[0].back.unwrap().tid_slag;
+    assert!(slag >= t && slag - t < 2.5);
+    assert_eq!(karna::varld::andning(slag), 0.);
+    assert_eq!(v.par[1].back.unwrap().tid_slag, slag);
+    drop(v);
+    std::fs::remove_dir_all(dir).unwrap();
+}
