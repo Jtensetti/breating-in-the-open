@@ -38,7 +38,7 @@ pub struct Sp {
 pub struct Varelse {
     pub id: u64, pub sort: Sort, pub rum: u32, pub k: Kropp, pub yaw: f32, pub hp: f32, pub maxhp: f32, pub st: Tillstand, pub stat: Arc<Stat>, pub ind: Indata,
     pub attack: Option<(u8, f32)>, pub vila: f32, pub mal: u64, pub hem: Vec3, pub sparr: Option<u8>, pub sparr_st: Tillstand, pub oppen: f32, pub skala: f32,
-    pub bidrag: Vec<(u64, f32)>, pub agare: u64, pub liv: f32, pub vakt: f32, pub sista: Vec3, pub strid: f32, pub knutar: u8, pub avd: u8, pub vag: Vec<Vec2>, pub till: u8, pub sp: Option<Box<Sp>>, pub nr: u16,
+    pub bidrag: Vec<(u64, f32)>, pub agare: u64, pub liv: f32, pub vakt: f32, pub sista: Vec3, pub strid: f32, pub knutar: u8, pub avd: u8, pub vag: Vec<Vec2>, pub till: u8, pub sp: Option<Box<Sp>>, pub nr: u16, /** När senaste kedjeblixten träffade. */ pub kedjad: f64,
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Effekt { pub mal: u64, pub av: u64, pub part: Option<Part>, pub sort: Sort, pub skada: f32, pub tyngd: f32, pub el: Option<El>, pub knuff: Vec3, pub kraft: f32, pub knut: bool, pub hopp: u8, /** Lyft en fallen vän. */ pub lyft: bool }
@@ -71,7 +71,7 @@ impl Varelse {
     pub fn ny(id: u64, sort: Sort, rum: u32, pos: Vec3) -> Self {
         let d = sort.def();
         let stat = Arc::new(Stat { namn: String::new(), drakt: 0, vapen: 0, rider: None, klan: String::new(), klanid: 0, part: None, lag: d.lag, ver: 0 });
-        Varelse { id, sort, rum, k: Kropp { pos, ork: 100.0, ..Default::default() }, yaw: 0.0, hp: d.hp, maxhp: d.hp, st: Default::default(), stat, ind: Default::default(), attack: None, vila: 1.0, mal: 0, hem: pos, sparr: None, sparr_st: Default::default(), oppen: 0.0, skala: 1.0, bidrag: vec![], agare: 0, liv: f32::INFINITY, vakt: 0.0, sista: pos, strid: 0.0, knutar: 0, avd: 0, vag: vec![], till: 0, sp: None, nr: 0 }
+        Varelse { id, sort, rum, kedjad: -9.0, k: Kropp { pos, ork: 100.0, ..Default::default() }, yaw: 0.0, hp: d.hp, maxhp: d.hp, st: Default::default(), stat, ind: Default::default(), attack: None, vila: 1.0, mal: 0, hem: pos, sparr: None, sparr_st: Default::default(), oppen: 0.0, skala: 1.0, bidrag: vec![], agare: 0, liv: f32::INFINITY, vakt: 0.0, sista: pos, strid: 0.0, knutar: 0, avd: 0, vag: vec![], till: 0, sp: None, nr: 0 }
     }
     pub fn nystat(&mut self, nu: f64) {
         let Some(sp) = &self.sp else { return };
@@ -773,6 +773,8 @@ impl Sim {
         let d = e.sort.def();
         let p = e.k.pos;
         if f.hopp == 8 { e.sista = f.knuff; e.vakt = if f.kraft == -1.0 { 14.0 } else { e.vakt.max(5.0) }; return; }
+        // En blixt som hoppar träffar varje mål högst en gång. Annars studsar den mellan blöta vänner tills de dör.
+        if f.el == Some(El::Blixt) && f.hopp < 4 { let nyss = self.tid - e.kedjad < 0.6; if f.hopp > 0 && nyss { return; } e.kedjad = self.tid; }
         if f.hopp == 7 {
             let (tid, r) = (self.tid, f.sort.def().rid);
             if let (Some(s), Some(r)) = (e.sp.as_mut(), r) { s.rider = Some((f.sort, f.skada)); s.ridork = r.ork; s.tamjer = if r.tam && s.mer.tam != Some(f.sort) { 5.0 } else { 0.0 }; e.nystat(tid); }
@@ -980,6 +982,16 @@ fn knutmaterial(b: u8) -> Material { [IS, GLODKNUT, SLAGG, GNISTKNUT][b as usize
 mod test {
     use super::*;
     use crate::ipc::Mesh;
+    #[test]
+    fn blixten_traffar_var_och_en_hogst_en_gang() {
+        let mut s = Sim::ny(0);
+        let p = vec3(500.0, karna::varld::hojd(500.0, 200.0), 200.0);
+        for i in 0..6u64 { let mut e = Varelse::ny(100 + i, Sort::Buse, 0, p + vec3(i as f32 * 1.5, 0.0, 0.0)); e.st.blot = 9.0; e.hp = 1000.0; e.maxhp = 1000.0; s.lagg_till(e); }
+        s.steg();
+        let mut a = s.v[0].clone(); a.id = 9; a.sort = Sort::Stralare; let mut f = Effekt::ny(100, &a); f.el = Some(El::Blixt); f.hopp = 0; s.eff.push(f);
+        for _ in 0..15 { s.steg(); }
+        for e in &s.v { let t = 1000.0 - e.hp; assert!(t > 1.0 && t < 23.0, "{} fick {t}", e.id); }
+    }
     #[test]
     fn varelsen_overlever_overlamningen() {
         let mut e = Varelse::ny(7, Sort::Spelare, 0, vec3(1.0, 2.0, 3.0));

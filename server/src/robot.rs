@@ -116,7 +116,7 @@ fn resa() -> bool {
 const STRIDSPLATS: usize = 0;
 /// Vad robot nummer i håller på med: 0 strid, 1 handel, 2 resa och strid mot världen.
 fn syssla(i: usize, strid: usize) -> u8 { if i < strid { 0 } else if i % 5 == 0 { 1 } else { 2 } }
-fn lastfigurer(n: usize, strid: usize) -> Vec<Figur> {
+pub fn lastfigurer(n: usize, strid: usize) -> Vec<Figur> {
     let mut s = Slump(11);
     let v = vagar();
     (0..n).map(|i| {
@@ -183,6 +183,9 @@ fn skara() -> bool {
     let _ = i_strid;
     let hz = varv as f64 / start.elapsed().as_secs_f64();
     let tyst = rs.iter().map(|r| r.s.max_tyst).max().unwrap_or(0);
+    // Släpp allt i tre sekunder och säg sedan vad varje robot tror att den äger. Det ska stämma med boken.
+    let slut = Instant::now(); while slut.elapsed().as_secs_f32() < 3.0 { for r in rs.iter_mut() { r.s.las(); r.s.steg(Default::default()); } std::thread::sleep(Duration::from_millis(33)); }
+    for r in rs.iter().filter(|r| r.s.fas == Fas::Inne) { let mut v: Vec<String> = r.s.mer.saker.iter().filter(|x| x.1 > 0).map(|x| format!("{}:{}", x.0.0, x.1)).collect(); v.sort(); println!("I {} {}", r.s.id, v.join(",")); }
     println!("R {} {} {} {} {} {:.0} {} {} {:.1} {} {:.2} {}", rs.len(), rs.iter().filter(|r| r.s.fas == Fas::Inne).count(), traffar, byten, kop, gang, rs.iter().map(|r| r.s.byten).sum::<u32>(), rs.iter().map(|r| r.s.omlogg).sum::<u32>(), hz, tyst, egen[0].0.as_secs_f64() * 1000.0 / egen[0].1 as f64, rs.iter().map(|r| r.s.bytes_in).sum::<u64>());
     if slask > 0 { eprintln!("nej: {slask}"); }
     // Säg hej då: hjärtat ska hinna bokföra klart innan provet reviderar
@@ -225,11 +228,19 @@ fn lastprov() -> bool {
     println!("  robotar inne {inne_min} av {n}; i samma strid {} (median), {} (minst)", storst.get(storst.len() / 2).unwrap_or(&0), storst.first().unwrap_or(&0));
     println!("  {:.0} träffhändelser sedda av robotarna, {:.0} direktbyten, {:.0} torgbesök, {:.1} km gång, {:.0} cellbyten mellan processer, {:.0} ominloggningar, längsta tystnad {:.0} ms", r[2], r[3], r[4], r[5] / 1000.0, r[6], r[7], r[9]);
     println!("  robotarnas egen tid {:.1} ms per varv, {:.0} kbit/s per robot", r[10], r[11] * 8.0 / 1000.0 / n as f64 / sek as f64);
+    let (mut lika, mut olika) = (0, 0);
+    for u in &ut { for l in u.lines().filter(|l| l.starts_with("I ")) {
+        let mut d = l.split(' ').skip(1); let id: i64 = d.next().unwrap().parse().unwrap(); let tror = d.next().unwrap_or("");
+        let mut q = db.prepare_cached("SELECT sak, antal FROM saldo WHERE konto=? AND antal>0").unwrap();
+        let mut v: Vec<String> = q.query_map([id], |r| Ok(format!("{}:{}", r.get::<_, i64>(0)?, r.get::<_, i64>(1)?))).unwrap().map(|x| x.unwrap()).collect(); v.sort();
+        if v.join(",") == tror { lika += 1; } else { olika += 1; if olika < 4 { println!("  skillnad för {id}: spelaren ser {tror}, boken säger {}", v.join(",")); } }
+    } }
+    println!("  väskor: {lika} spelare ser exakt det boken säger, {olika} ser något annat");
     println!("  revision: {rev:?} (före: {fore:?})");
-    let ok_bok = rev.as_ref().is_ok_and(|x| x.0 > fore.0 + 50);
+    let ok_bok = rev.as_ref().is_ok_and(|x| x.0 > fore.0 + 50) && olika == 0 && lika >= n * 97 / 100;
     let ok = if doda > 0 { ok_bok && r[1] as usize >= n * 98 / 100 && r[6] > 0.0 && r[3] > 0.0 && r[2] > 0.0 } else { ok_bok && inne_min >= n * 99 / 100 && storst.get(storst.len() / 2).copied().unwrap_or(0) >= 200.min(strid) && varsta < 25.0 && efter <= 2.0 && r[2] > 0.0 && r[3] > 0.0 };
     println!("{} last: {n} robotar, {noder} processer, {strid} stridande, {doda} dödade processer", if ok { "KLARAD" } else { "EJ KLARAD" });
     ok
 }
-pub fn huvud() { let ok = match std::env::args().nth(2).as_deref() { Some("rum") => rumprov(), Some("resa") => resa(), Some("prov") => crate::prov::kor(&arg("--del").unwrap_or_default(), tal("--port", 8100)), Some("skara") => skara(), Some("last") => lastprov(), _ => false }; std::process::exit(!ok as i32) }
+pub fn huvud() { let ok = match std::env::args().nth(2).as_deref() { Some("rum") => rumprov(), Some("resa") => resa(), Some("scen") => crate::prov::scen(&arg("--vad").unwrap_or_default(), tal("--port", 8100), tal("--tid", 60.0)), Some("prov") => crate::prov::kor(&arg("--del").unwrap_or_default(), tal("--port", 8100)), Some("skara") => skara(), Some("last") => lastprov(), _ => false }; std::process::exit(!ok as i32) }
 #[allow(dead_code)] fn _x() -> Vec2 { vec2(0.0, 0.0) }

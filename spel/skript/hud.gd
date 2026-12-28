@@ -157,10 +157,18 @@ func _draw() -> void:
 		if g.namn != "":
 			var n: String = ("▲ " if g.fiende and Val.v.farger else "") + g.namn + (" <%s>" % g.klan if g.klan != "" else "")
 			skriv(Vector2(q.x, y), n, 13, f, null, 1)
-			if g.markt: skriv(Vector2(q.x, y - 15), "✖ " + ("märkt" if sp == 0 else "marked"), 12, Color(1, 0.3, 0.3, a), fet, 1)
-	for s in siffror:
+			if g.markt: skriv(Vector2(q.x, y - 15), "✖ " + Text.t("markt_kort"), 12, Color(1, 0.3, 0.3, a), fet, 1)
+	var upptaget: Array[Rect2] = []   # siffrorna läggs bredvid varandra, inte ovanpå
+	for i in range(siffror.size() - 1, -1, -1):
+		var s: Array = siffror[i]
 		if kam.is_position_behind(s[0]): continue
 		var q := kam.unproject_position(s[0] + Vector3.UP * (0.9 - s[3]) * 1.3)
+		var r := Rect2(q - Vector2(18, 16), Vector2(36, 20)); var krock := true; var varv := 0
+		while krock and varv < 4:   # högst fyra på höjden, annars blir ett stort slag ett siffertorn
+			krock = false; varv += 1
+			for u in upptaget: if u.intersects(r): r.position.y = u.position.y - 20.5; krock = true
+		if krock or q.y - r.position.y > 80.0: continue
+		upptaget.append(r); q = r.position + Vector2(18, 16)
 		skriv(q, s[1], 26 if s[4] else 18, Color(s[2], clampf(s[3] * 3.0, 0, 1)), fet, 1)
 	# --- Hjärtan ---
 	var per := 20.0
@@ -283,7 +291,7 @@ func _kompass(c: Vector2, p: Vector3) -> void:
 	for i in 24:
 		var x: float = pos.call(i * TAU / 24.0)
 		if absf(x) < 0.97: draw_line(Vector2(c.x + x * b / 2, c.y + 4), Vector2(c.x + x * b / 2, c.y + 9), Color(LJUS, 0.35), 1.5)
-	var vs := [["S", 0.0], ["Ö" if Text.sprak == 0 else "E", PI / 2], ["N", PI], ["V" if Text.sprak == 0 else "W", -PI / 2]]
+	var vs := [["S", 0.0], [Text.t("oster"), PI / 2], ["N", PI], [Text.t("vaster"), -PI / 2]]
 	for v in vs:
 		var x: float = pos.call(v[1])
 		if absf(x) < 0.93: skriv(Vector2(c.x + x * b / 2, c.y + 5), v[0], 14, LJUS, fet, 1)

@@ -190,6 +190,14 @@ mod test {
         assert!(l.andra.iter().zip(&r).all(|(a, b)| a.alias == b.alias && a.pos.distance(b.pos) < 0.06 && (a.yaw - b.yaw).abs() < 0.03));
         assert_eq!((l.andra[0].lage(), l.andra[0].attack(), l.andra[0].sparr()), (Lage::Klattra, Some((0, 0.3)), Some(1)));
     }
+    /// Inget i protokollet tar slut när många spelar: nummer rymmer miljarder.
+    #[test]
+    fn protokollet_har_inget_tak_for_antalet_spelare() {
+        for id in [1u64, 70_000, 5_000_000_000, 1 << 61] {
+            let m = vec![TillKlient::Valkommen { id, adress: "a:1".into(), token: 1 }, TillKlient::Har { id, tid: 1.0 }];
+            assert_eq!(packa_upp::<Vec<TillKlient>>(&pack(&m)).unwrap(), m);
+        }
+    }
     #[test]
     fn indata_gar_inte_att_blasa_upp() {
         let i = avkvantisera(&[127, 127, 0, 0, 127, 255, 255]);

@@ -451,7 +451,7 @@ impl Nod {
         for e in self.sim.v.iter().filter(|e| e.spelare() && e.id % 5 == sek % 5) { self.punkt(e); }
         // Märkning går ut med tiden
         if sek % 10 == 0 { let t = self.sim.tid; for e in self.sim.v.iter_mut().filter(|e| e.stat.part.is_some_and(|p| p.markt) && e.spelare()) { e.nystat(t); } }
-        let mut celler: HashMap<Cell, u16> = HashMap::new(); let mut narvaro = [[0u32; 4]; 5]; let mut rum: HashMap<u32, u16> = self.sim.rum.keys().map(|r| (*r, 0)).collect(); let mut n = 0;
+        let mut celler: HashMap<Cell, u32> = HashMap::new(); let mut narvaro = [[0u32; 4]; 5]; let mut rum: HashMap<u32, u16> = self.sim.rum.keys().map(|r| (*r, 0)).collect(); let mut n = 0;
         for e in self.sim.v.iter().filter(|e| e.spelare()) {
             n += 1;
             if e.rum != 0 { *rum.entry(e.rum).or_default() += 1; continue; }

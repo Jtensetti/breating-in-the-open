@@ -317,7 +317,7 @@ impl Varldsvy {
         if self.rumsmall != i.mall as i32 {
             self.rensa_rum(); self.rumsmall = i.mall as i32;
             let mut rot = Node3D::new_alloc(); let mall = i.mall;
-            let (vagg, topp, golv) = [(0x9a8a72, 0xb8a684, 0xb5a383), (0x7d8a72, 0x97a884, 0x9a9c86), (0x54506a, 0x6d6788, 0x68637c), (0x44504a, 0x586a58, 0x5a5f54), (0x4a3a38, 0x63504a, 0x57484a), (0x4f7f86, 0x74a8a6, 0x9fb8ae), (0x7f9ab8, 0xbcd4e8, 0xb8cbdc), (0x6d5a8a, 0x9478b4, 0x8a7ba0), (0x3a3852, 0x4f4c70, 0x47445f)][mall];
+            let (vagg, topp, golv) = [(0x9a8a72, 0xb8a684, 0xb5a383), (0x7d8a72, 0x97a884, 0x9a9c86), (0x54506a, 0x6d6788, 0x68637c), (0x44504a, 0x586a58, 0x5a5f54), (0x4a3a38, 0x63504a, 0x57484a), (0x4f7f86, 0x74a8a6, 0x9fb8ae), (0x6d88a6, 0x9fb8cf, 0x7f95aa), (0x6d5a8a, 0x9478b4, 0x8a7ba0), (0x3a3852, 0x4f4c70, 0x47445f)][mall];
             let mut b = bygg::B::ny(); b.ton = 0.07; let (mut vp, mut vf) = (vec![], vec![]); let (mut gp, mut gn, mut gf) = (vec![], vec![], vec![]);
             for j in 0..i.h { for k in 0..i.w {
                 let c = i.ruta(k, j); let (x, z) = (k as f32 * T, j as f32 * T); let m = vec3(x + T / 2.0, 0.0, z + T / 2.0);

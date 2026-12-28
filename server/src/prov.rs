@@ -245,7 +245,36 @@ fn fusk(port: u16) -> bool {
     p.kor(1.0); p.krav("skräp på den interna porten stör ingen", p.rs.iter().all(|r| r.s.fas == Fas::Inne && r.s.tyst_ms() < 600));
     p.slut()
 }
+/// Punkt C: hundratusen karaktärer i boken, och nästa person kommer ändå in. Utan --tak finns ingen gräns.
+fn tak(port: u16) -> bool {
+    let fil = provfil("tak"); let v: Vec<Figur> = (0..100_000).map(|i| figur(&format!("Nr{i}"), (i % 4) as u8, LA, 1)).collect(); forbered(&fil, &v); drop(v);
+    let mut p = Prov { tempo: 1, rs: vec![], fil, port, s: None, fel: 0, antal: 0, varld: Rc::new(Varld::ny()), namn: ["Nr0", "Nr50000", "Nr99999"].map(String::from).to_vec() };
+    p.starta(""); let id = p.rs[2].s.id; p.krav(&format!("spelare nummer {id} kommer in"), id == 100_000);
+    let a = format!("127.0.0.1:{port}"); let v = p.varld.clone(); let mut r = Robot::ny(&a, "Allra nyast", v, 1); r.hand = Some(Indata::default()); p.rs.push(r);
+    let ok = p.tills(5.0, |r| r[3].s.fas == Fas::Inne); let id = p.rs[3].s.id; p.krav(&format!("en ny karaktär får nummer {id}"), ok && id == 100_001);
+    p.slut()
+}
+/// Håller ett slag eller en klanbas igång så att den går att fotografera från klienten.
+pub fn scen(del: &str, port: u16, sek: f32) -> bool {
+    let fil = provfil("scen"); let bas = del == "bas"; let q = basplats(3);
+    let platser: Vec<(Sort, Vec2, f32)> = { let mut v = vec![]; for k in 0..20 { let a = k as f32 * std::f32::consts::TAU / 20.0; let s = if k == 4 { Sort::Byggport } else if k % 5 == 1 { Sort::Byggtorn } else { Sort::Byggmur }; v.push((s, vec2(a.cos(), a.sin()) * 11.5, std::f32::consts::FRAC_PI_2 + a)); } v.push((Sort::Byggsmedja, vec2(-5.0, 4.0), 0.6)); v };
+    let mut fig: Vec<Figur> = if bas { (0..10).map(|i| Figur { utr: Some((i as u8 % 4, i as u8 % 3)), ..figur(["Alva", "Bo", "Cia", "Dan", "Ek", "Fia", "Gry", "Hav", "Ida", "Jon"][i], 0, if i == 0 { q } else { kring(q, i) }, 900) }).collect() } else { lastfigurer(130, 130) };
+    fig.push(Figur { utr: Some((0, 2)), fron: 60, ..figur("Kamera", 0, if bas { q + vec2(16.0, 16.0) } else { vindpelare(0) + vec2(48.0, 0.0) }, 10) });
+    forbered(&fil, &fig);
+    let _s = starta(&sv(&format!("varld --port {port} --fil {fil} --med-foralder --starttid 1000000")));
+    let a = format!("127.0.0.1:{port}"); let v = Rc::new(Varld::ny());
+    let mut rs: Vec<Robot> = fig[..fig.len() - 1].iter().enumerate().map(|(i, f)| { let mut r = Robot::ny(&a, &f.namn, v.clone(), (i / 4 % 4) as u8); if bas { r.hand = Some(Indata::default()); } else { r.h.mal = Mal::Hall(hojdpunkt(vindpelare(0)), 14.0); } r }).collect();
+    vanta(&mut rs, 10.0, |r| r.iter().all(|r| r.s.fas == Fas::Inne && r.s.mer.valt)); vanta(&mut rs, 0.5, |_| false);
+    if bas {
+        rs[0].s.kmd(Kmd::KlanGrunda("Glöden".into())); vanta(&mut rs, 0.5, |_| false); rs[0].s.kmd(Kmd::BasGrunda); vanta(&mut rs, 0.5, |_| false);
+        for i in 1..10 { let n = fig[i].namn.clone(); rs[0].s.kmd(Kmd::KlanBjud(n)); vanta(&mut rs, 0.3, |_| false); rs[i].s.kmd(Kmd::KlanJa); vanta(&mut rs, 0.3, |_| false); }
+        for (s, d, rot) in &platser { let w = q + *d; let i = (0..10).min_by_key(|&i| (vec2(rs[i].s.jag.kropp.pos.x, rs[i].s.jag.kropp.pos.z).distance(w) * 100.0) as i32).unwrap(); rs[i].s.kmd(Kmd::Bygg { sort: *s, x: w.x, z: w.y, rot: *rot }); vanta(&mut rs, 0.15, |_| false); }
+        for i in 1..10 { let a = i as f32 * 0.7; rs[i].hand = Some(Indata { yaw: a, dir: vec2(a.sin(), a.cos()) * 0.5, ..Default::default() }); } vanta(&mut rs, 1.2, |_| false); for r in &mut rs { r.hand.as_mut().unwrap().dir = Vec2::ZERO; }
+    }
+    println!("REDO plats {:?} byggen {}", if bas { q } else { vindpelare(0) }, rs[0].s.andra.values().filter(|g| g.ser.sort.bygge()).count()); use std::io::Write; let _ = std::io::stdout().flush();
+    vanta(&mut rs, sek, |_| false); true
+}
 pub fn kor(del: &str, port: u16) -> bool {
     println!("{del}:");
-    match del { "handel" => handel(port), "klan" => klan(port), "strid" => strid(port), "krig" => krig(port), "karavan" => karavan(port), "chatt" => chatt(port), "fusk" => fusk(port), _ => false }
+    match del { "tak" => tak(port), "handel" => handel(port), "klan" => klan(port), "strid" => strid(port), "krig" => krig(port), "karavan" => karavan(port), "chatt" => chatt(port), "fusk" => fusk(port), _ => false }
 }

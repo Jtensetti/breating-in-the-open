@@ -9,7 +9,7 @@ fn tal<T: std::str::FromStr>(namn: &str, annars: T) -> T { arg(namn).and_then(|s
 
 /// En karaktärsfil går att ändra, så att ta emot den är att lita på den som kommer. I din egen värld är det på.
 /// Så snart världen är öppen för andra (--publik, flera processer) måste ägaren välja det med --import.
-fn import_tillaten() -> bool { let egen = std::env::args().nth(1).is_none_or(|l| l == "varld") && tal("--noder", 1) == 1 && arg("--publik").is_none(); !flagga("--ingen-import") && (egen || flagga("--import")) }
+fn import_tillaten() -> bool { let egen = std::env::args().nth(1).is_none_or(|l| l == "varld") && tal("--noder", 1) == 1 && !flagga("--publik"); !flagga("--ingen-import") && (egen || flagga("--import")) }
 
 pub fn val(port: u16, fil: String) -> hjarta::Val { hjarta::Val { port, nodport: tal("--nodport", port), fil, tempo: tal("--tempo", 1.0), importera: import_tillaten(), tak: arg("--tak").and_then(|s| s.parse().ok()), intern: arg("--intern").unwrap_or("127.0.0.1".into()), starttid: arg("--starttid").and_then(|s| s.parse().ok()), matt: arg("--matt") } }
 

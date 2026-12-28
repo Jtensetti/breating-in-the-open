@@ -373,7 +373,7 @@ func _ljussatt(dt: float) -> void:
 		amb = Color(0.42, 0.72, 0.82); ae = 1.15; ens = 0.3; sf = Color(0.4, 0.85, 0.95); kant = Color(0.04, 0.12, 0.15); topp = Color(0.02, 0.035, 0.08); dis = 0.0075; sd = Vector3(0.2, 1, 0.3).normalized()
 	elif mall >= 0:
 		var fm: Color = [Color(0.95, 0.8, 0.6), Color(0.7, 0.85, 0.65), Color(0.5, 0.52, 0.85), Color(0.35, 0.5, 0.42), Color(1.0, 0.62, 0.42), Color(0.55, 0.9, 0.95), Color(0.75, 0.88, 1.0), Color(0.82, 0.65, 1.0), Color(0.5, 0.75, 0.85)][mall]
-		amb = fm.lerp(Color.WHITE, 0.25); ae = [0.55, 0.55, 0.3, 0.1, 0.5, 0.5, 0.55, 0.45, 0.42][mall]; ens = [1.0, 0.85, 0.22, 0.04, 0.75, 0.75, 0.85, 0.65, 0.5][mall]
+		amb = fm.lerp(Color.WHITE, 0.25); ae = [0.55, 0.55, 0.3, 0.1, 0.5, 0.5, 0.42, 0.45, 0.42][mall]; ens = [1.0, 0.85, 0.22, 0.04, 0.75, 0.75, 0.6, 0.65, 0.5][mall]
 		sf = fm.lerp(Color(1, 0.95, 0.85), 0.5); kant = fm * 0.42; kant.a = 1.0; topp = fm * 0.2; topp.a = 1.0; dis = [0.006, 0.007, 0.012, 0.02, 0.006, 0.006, 0.006, 0.006, 0.004][mall]; sd = Vector3(0.45, 0.85, -0.3).normalized()
 	var k := 1.0 - exp(-dt * 1.6)
 	if skarm_ljus > 0.99: k = 1.0; skarm_ljus = 0.0

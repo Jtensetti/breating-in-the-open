@@ -6,6 +6,7 @@ var sprak := 0
 
 const T := {
 	# Meny
+	"markt_kort": ["märkt", "marked"], "oster": ["Ö", "E"], "vaster": ["V", "W"],
 	"titel": ["Breathing in the open", "Breathing in the open"],
 	"undertitel": ["Världen håller andan. Lär den att andas igen.", "The world is holding its breath. Teach it to breathe again."],
 	"spela_ensam": ["Spela på egen dator", "Play on this computer"],

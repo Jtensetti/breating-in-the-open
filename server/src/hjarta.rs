@@ -29,7 +29,7 @@ struct Klan { id: u32, namn: String, ledare: u64, folk: u8, medlemmar: Vec<u64>,
 struct Bud0 { id: u64, sak: Sak, antal: u32, pris: u32, saljare: u64 }
 #[derive(Clone, Serialize, Deserialize)]
 struct Vagn0 { id: u64, agare: u64, folk: u8, fran: u8, till: u8, varde: u32, start: f64 }
-struct NodI { ror: Ror, udp: String, mesh: String, spelare: u32, ms: f32, celler: Vec<(Cell, u16)>, narvaro: [[u32; 4]; 5], sedd: Instant }
+struct NodI { ror: Ror, udp: String, mesh: String, spelare: u32, ms: f32, celler: Vec<(Cell, u32)>, narvaro: [[u32; 4]; 5], sedd: Instant }
 struct Inst { nod: u32, mall: u8, n: u8, fyll: u8, grupp: u32, skapad: Instant, medlemmar: Vec<u64> }
 enum H { Nod(u32, Option<TillHjarta>), NyNod(u32, Ror), Udp(SocketAddr, Vec<u8>) }
 

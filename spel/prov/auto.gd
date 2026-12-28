@@ -16,6 +16,8 @@ func _ready() -> void:
 		"bilder": bilder.call_deferred()
 		"meny": meny.call_deferred()
 		"lek": lek.call_deferred()
+		"titta": titta.call_deferred()
+		"klient": klientprov.call_deferred()
 		"genomspelning": genomspelning.call_deferred()
 func bild(namn: String) -> void:
 	# Utan grafikkort är det ritandet som tar tid. Därför ritas bara bilderna strax före varje kort.
@@ -51,6 +53,22 @@ func bilder() -> void:
 		spel.fast_kamera = [fr, ti]
 		await vanta(float(val.get("t", "8")))
 		await bild(d[0])
+	spel.avsluta()
+
+## Fotografera ett pågående slag eller en bas på en server som redan kör (server robot scen).
+func titta() -> void:
+	var adress: String = val.adress
+	spel.menyer.stang_allt(); spel.menyer.visa_laddar()
+	spel.anslutning = [adress, "Kamera"]; spel.varld.anslut(adress, "Kamera", "hemlig-Kamera")
+	while not spel.inne: await get_tree().process_frame
+	spel.klocka = 0.42; spel.hud.modulate.a = 1.0
+	await vanta(float(val.get("t", "6")))
+	for r in FileAccess.get_file_as_string(val.lista).split("\n", false):
+		var d := r.split(" ", false); var f := []
+		for i in range(1, 7): f.append(float(d[i]))
+		if d.size() > 7: f[1] += spel.varld.hojd(f[0], f[2]); f[4] += spel.varld.hojd(f[3], f[5])
+		spel.fast_kamera = [Vector3(f[0], f[1], f[2]), Vector3(f[3], f[4], f[5])]
+		await vanta(1.5); await bild(d[0])
 	spel.avsluta()
 
 # ---- Riktiga inmatningar ----
@@ -274,3 +292,101 @@ func genomspelning() -> void:
 	logg("URANDAN ÄR FRI. Suckar %d, hjärtan %d. Kvar av nätet: bara 127.0.0.1" % [spel.mer.suckar.size(), int(spel.forut.maxhp / 20)])
 	print("GENOMSPELNING KLAR")
 	spel.avsluta(0)
+
+# ---- Punkt I: menyer, språk, tangentbord, mus och handkontroll ----
+var antal_fel := 0
+var antal_krav := 0
+func krav(namn: String, ok: bool) -> void:
+	antal_krav += 1
+	if not ok: antal_fel += 1
+	if not ok or not val.has("tyst"): print("  ok  " if ok else "  FEL ", namn)
+func skicka(b: Array, ned: bool) -> void:
+	var e: InputEvent = Val.handelse(b)
+	if e is InputEventJoypadMotion: e.axis_value = float(b[2]) if ned else 0.0
+	else: e.pressed = ned
+	if e is InputEventKey: e.keycode = b[1]
+	if not e is InputEventKey: e.device = 0
+	if e is InputEventMouseButton: e.position = Vector2(5, 5); e.global_position = e.position
+	Input.parse_input_event(e); Input.flush_buffered_events()
+func filer(mapp: String, slut: String) -> PackedStringArray:
+	var ut := PackedStringArray()
+	for f in ResourceLoader.list_directory(mapp):
+		if f.ends_with(slut): ut.append(mapp.path_join(f))
+	return ut
+func klientprov() -> void:
+	var sk := filer("res://skuggor", ".gdshader")
+	for f in sk: (load(f) as Shader).get_shader_uniform_list()   # ett skuggfel skrivs i loggen, som provet läser
+	krav("%d skuggprogram laddade" % sk.size(), sk.size() >= 5)
+	# Varje handling går att göra med både tangentbord/mus och handkontroll, och ingen knapp har två jobb
+	Val.aterstall_tangenter()
+	var sett := {}
+	for h in Val.HANDLINGAR:
+		for plats in 2:
+			var b: Array = Val.bindningar[h][plats]
+			krav("%s har egen %s" % [h, "tangent" if plats == 0 else "knapp på handkontrollen"], not sett.has(b) and (b[0] in ["t", "m"]) == (plats == 0)); sett[b] = h
+			skicka(b, true); krav("%s svarar på %s" % [h, Val.bindnamn(b)], Input.is_action_pressed(h))
+			skicka(b, false); krav("%s släpps" % h, not Input.is_action_pressed(h))
+			Val.kontroll = plats == 1; krav("%s visar rätt knapp" % h, Val.knappnamn(h) == Val.bindnamn(b))
+	spel.menyer.visa_huvud(); await get_tree().process_frame
+	# Alla går att binda om, och byter plats om knappen är upptagen
+	var fria := [KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9, KEY_0, KEY_Z, KEY_X, KEY_B, KEY_N, KEY_G, KEY_H, KEY_J, KEY_K, KEY_L, KEY_U, KEY_O, KEY_P, KEY_Y, KEY_T]
+	for i in Val.HANDLINGAR.size():
+		var h: String = Val.HANDLINGAR[i]
+		Val.bind_om(h, ["t", fria[i]]); skicka(["t", fria[i]], true); krav("%s ombunden" % h, Input.is_action_pressed(h)); skicka(["t", fria[i]], false)
+	var andra: String = Val.HANDLINGAR[1]; var forr: Array = Val.bindningar["fram"][0].duplicate(); var deras: Array = Val.bindningar[andra][0].duplicate()
+	krav("upptagen tangent byter plats", Val.bind_om("fram", deras) == andra and Val.bindningar[andra][0] == forr)
+	Val.bind_om("hopp", ["k", JOY_BUTTON_B]); skicka(["k", JOY_BUTTON_B], true); krav("handkontrollen går att binda om", Input.is_action_pressed("hopp") and not Input.is_action_pressed("rulla")); skicka(["k", JOY_BUTTON_B], false)
+	var c := ConfigFile.new(); c.load(Val.FIL); krav("bindningarna sparas", c.get_value("tangenter", "hopp", [[], []])[1] == ["k", JOY_BUTTON_B])
+	# Samma sak genom menyn, som en spelare gör det
+	Val.aterstall_tangenter(); spel.menyer.visa_kontroller(); await vanta(0.2)
+	var kn: Button = null
+	for b in spel.menyer.find_children("*", "Button", true, false): if b.is_visible_in_tree() and b.text == Val.bindnamn(Val.bindningar["surf"][0]): kn = b; break
+	krav("menyn visar tangenten", kn != null)
+	if kn: kn.grab_focus(); kn.pressed.emit(); await vanta(0.2); skicka(["t", KEY_G], true); skicka(["t", KEY_G], false); await vanta(0.2)
+	krav("ombunden i menyn", Val.bindningar["surf"][0] == ["t", KEY_G]); Val.aterstall_tangenter()
+	# Menyn går att styra med bara handkontroll
+	spel.menyer.stang_allt(); spel.menyer.visa_huvud(); await vanta(0.2)
+	var f0 := get_viewport().gui_get_focus_owner(); krav("menyn har fokus när den öppnas", f0 != null)
+	skicka(["k", JOY_BUTTON_DPAD_DOWN], true); skicka(["k", JOY_BUTTON_DPAD_DOWN], false); await vanta(0.1)
+	krav("styrkorset flyttar fokus", get_viewport().gui_get_focus_owner() != f0)
+	# Spela: gå med spaken, med piltangent och med en ombunden tangent
+	spel.menyer.stang_allt(); spel.menyer.visa_huvud(); await vanta(0.2); await borja("Knappen"); await vanta(3.0)
+	for sort in [["spaken", Val.STANDARD["fram"][1]], ["tangentbordet", Val.STANDARD["fram"][0]], ["ombunden tangent", ["t", KEY_U]]]:
+		if sort[0] == "ombunden tangent": Val.bind_om("fram", sort[1])
+		var p: Vector3 = spel.varld.pos(); skicka(sort[1], true); await vanta(0.8); skicka(sort[1], false); await vanta(0.3)
+		krav("går framåt med " + sort[0], platt(p, spel.varld.pos()) > 1.5)
+	Val.aterstall_tangenter()
+	var y0: float = spel.yaw; skicka(Val.bindningar["titta_h"][1], true); await vanta(0.4); skicka(Val.bindningar["titta_h"][1], false); krav("högra spaken vrider blicken", absf(spel.yaw - y0) > 0.1)
+	mus(Vector2(40, 0)); await vanta(0.2)   # första rörelsen byter från handkontroll till mus
+	y0 = spel.yaw; mus(Vector2(120, 0)); await vanta(0.1); krav("musen vrider blicken", absf(spel.yaw - y0) > 0.05)
+	# Alla menyer, båda språken, olika skärmar: allt ska synas och gå att nå
+	for storlek in [Vector2i(1280, 720), Vector2i(1720, 720), Vector2i(1280, 960)]:
+		get_window().content_scale_size = storlek; get_window().size = storlek
+		for sp in 2:
+			Val.satt("sprak", sp)
+			for text in [1.0, 1.4]:
+				Val.satt("textstorlek", text)
+				var alla := {"huvud": spel.menyer.visa_huvud, "paus": spel.menyer.visa_paus, "inst": spel.menyer.visa_installningar, "kontroller": spel.menyer.visa_kontroller, "folk": spel.menyer.visa_valj_folk, "om": spel.menyer.visa_om, "ingang": spel.menyer.visa_ingang.bind(5)}
+				for fl in spel.menyer.FLIKAR: alla[fl] = spel.menyer.visa_flikar.bind(fl)
+				for m in alla:
+					spel.menyer.stang_allt(); alla[m].call()
+					for i in 4: await get_tree().process_frame
+					var ram := Rect2(Vector2.ZERO, spel.menyer.get_viewport_rect().size).grow(1.0); var ute := ""; var tomt := 0
+					for b in spel.menyer.find_children("*", "Control", true, false):
+						if not b.is_visible_in_tree(): continue
+						if b is Label and b.text.begins_with("["): ute += " saknad text " + b.text
+						var q: Node = b.get_parent(); var rullar := false
+						while q and q != spel.menyer: rullar = rullar or q is ScrollContainer; q = q.get_parent()
+						if b is Button or b is Label: tomt += 1
+						if not rullar and not ram.encloses(b.get_global_rect()): ute += " %s %s" % [b.get_class(), b.get_global_rect()]
+					krav("%s får plats, %s, språk %d, text %.1f%s" % [m, storlek, sp, text, ute.left(200)], ute == "" and tomt > 1)
+					if m != "karta": krav("%s går att nå med handkontroll" % m, get_viewport().gui_get_focus_owner() != null)
+	Val.satt("textstorlek", 1.0); Val.satt("sprak", 0)
+	# Ljud och musik
+	krav("alla ljud finns", Ljud.ljud.size() == Ljudverk.namn().size() and Ljud.ljud.size() >= 30)
+	for i in 100: if Ljud.spelar < 0: await vanta(0.2)
+	krav("musiken spelar", Ljud.spelar >= 0 and Ljud.musik[0].playing and Ljud.musik[0].bus == &"Musik")
+	krav("knappar låter", Ljud.spelade.size() > 0)
+	Val.satt("musik", 0.0); krav("musiken går att stänga av", AudioServer.is_bus_mute(AudioServer.get_bus_index("Musik"))); Val.satt("musik", 0.6)
+	print("KLIENTPROV %s: %d av %d krav" % ["KLART" if antal_fel == 0 else "MISSLYCKAT", antal_krav - antal_fel, antal_krav])
+	spel.avsluta(0 if antal_fel == 0 else 1)
