@@ -366,6 +366,66 @@ func _strand() -> void:
 		if absf(p.z-307)>1.65: bit("lov",p,Vector3(0.068,0.014,0.037),BRASS.lerp(TILE,f(0,1)),Basis(Y,f(0,6)))
 	bygg_del("Blommor",68,false)
 
+# L-02. Samma skål vid bäcken och vid hissarna. En profilerad kant i
+# ärgad mässing omger vattenytan. Höjden räknas från skålens fot.
+var skalvatten := ShaderMaterial.new()
+var skalar: Array[MeshInstance3D] = []
+func _vattenskalar() -> void:
+	var profil := [Vector2(0.086,0.0), Vector2(0.112,0.0), Vector2(0.123,0.025),
+		Vector2(0.092,0.049), Vector2(0.16,0.065), Vector2(0.233,0.104),
+		Vector2(0.315,0.180), Vector2(0.332,0.208), Vector2(0.360,0.214),
+		Vector2(0.360,0.232), Vector2(0.324,0.237), Vector2(0.305,0.19),
+		Vector2(0.218,0.118), Vector2(0.070,0.062), Vector2(0.0,0.062)]
+	var svarv := SurfaceTool.new()
+	svarv.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in 40:
+		var d := radie(i * TAU / 40.0)
+		for j in profil.size():
+			var f: Vector2 = profil[j]
+			var c := Color("54847c") if j in [3,4,7,11] else Color("da984d")
+			svarv.set_color(c.lightened(0.12) if i % 10 == 0 else c)
+			svarv.add_vertex(d * f.x + Y * f.y)
+	for i in 40:
+		for j in range(1,profil.size()):
+			var a := i*profil.size()+j-1
+			var b := ((i+1)%40)*profil.size()+j-1
+			for k in [a,b,a+1,a+1,b,b+1]: svarv.add_index(k)
+	svarv.generate_normals()
+	var met := _metall(Color.WHITE,0.39,0.58)
+	met.vertex_color_use_as_albedo = true
+	svarv.set_material(met)
+	var nat := svarv.commit()
+	var vatten := PlaneMesh.new()
+	vatten.size = Vector2(0.62,0.62)
+	vatten.subdivide_width = 32
+	vatten.subdivide_depth = 32
+	# Omforma rutnätet till en skiva med obruten kant.
+	var ar := vatten.get_mesh_arrays()
+	var punkter: PackedVector3Array = ar[Mesh.ARRAY_VERTEX]
+	for i in punkter.size():
+		var q := punkter[i] / 0.31
+		punkter[i] = Vector3(q.x*sqrt(maxf(0.,1.-0.5*q.z*q.z))*0.31,
+			0.202,q.z*sqrt(maxf(0.,1.-0.5*q.x*q.x))*0.31)
+	ar[Mesh.ARRAY_VERTEX] = punkter
+	nat.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, ar)
+	skalvatten.shader = preload("res://skuggor/vattenskal.gdshader")
+	nat.surface_set_material(1,skalvatten)
+	plats(O)
+	var fotter := [Vector3(111.19,330.98,308.9)]
+	for q in varld.stationer():
+		var fot: Vector3 = q + Vector3(2.0,0.96,0.62)
+		bit("box",fot-Y*0.059-Z*0.31,Vector3(0.34,0.118,0.9),SHADE)
+		stav(fot-Y*0.12,fot-Y*0.69-Z*0.62,0.06,BRASS,"stav",2)
+		fotter.append(fot)
+	for fot: Vector3 in fotter:
+		var skal := MeshInstance3D.new()
+		skal.mesh = nat
+		skal.position = fot
+		skal.visibility_range_end = 48.0
+		add_child(skal)
+		skalar.append(skal)
+	bygg_del("Skalstod",48.0)
+
 func _schakt() -> void:
 	for q in varld.stationer():
 		var p: Vector3 = q
@@ -420,6 +480,7 @@ func bygg(v: Varldsvy) -> void:
 		nr += 1
 	bygg_del("Gard",490)
 	_schakt()
+	_vattenskalar()
 	add_child(blad)
 	blad.position = Vector3(115,334,306)
 	blad.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
@@ -451,6 +512,7 @@ func bygg(v: Varldsvy) -> void:
 	blad.mesh = lov
 
 func steg(dt: float, inne: bool, p: Vector3, tid: float, vind: Vector2) -> void:
+	skalvatten.set_shader_parameter("varsel", varld.vindvarsel() if inne else 0.0)
 	var nara := p.distance_squared_to(Vector3(115,330,306))<6400.0
 	blad.visible = nara and not Val.v.mindre_rorelse and int(Val.v.grafik)>0
 	blad.gravity = Vector3(vind.x*0.66,-0.43,vind.y*0.66)

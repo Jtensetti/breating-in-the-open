@@ -5,6 +5,7 @@ Skriv ett namn med 2–16 tecken. Använd bokstäver, siffror, bindestreck och e
 Du börjar på **Kite's End** i The High Drift. Prova vad du vill först.
 
 * Följ stigen till bäcken. Titta vem som flyttar stenarna. Med **E** kan du själv ta en sten, lägga ner den eller fästa den i linan vid The Tuning Gate.
+* Bredvid bron står en skål med vatten. Titta på ytan när vinden lägger sig. Jämför med löven när de börjar röra sig igen.
 * Leta upp lägerelden. Tryck **Q** nära elden. När en låga syns i lungan har du fått med dig eld. Sikta mot torrt gräs och **högerklicka**. Lägg märke till vinden.
 * Hoppa med **mellanslag** och tryck igen i luften för att fälla ut vingen. Pröva vad som händer ovanför varm luft.
 * Öppna kartan med **M**. Välj ett namn för att visa riktning och avstånd på kompassen. Välj samma namn igen för att ta bort märket. Vill du ha fler ledtrådar kan du slå på **Visa råd och vägvisning** i inställningarna.
@@ -27,6 +28,10 @@ Prata med bybor med **E**. Det finns fyra Breath Pillars att väcka. Om en fiend
 | Ta dig över en sjö | Andas in köld ur snö. Frys vattnet framför dig och gå ut på isen. |
 | Krossa en fiende | Blöt ner den, frys den och slå till med ett tungt slag. |
 | Träffa flera med blixt | Blöt ner dem först. Se till att själv stå torrt innan du blåser ut. |
+
+## Handla i Leth
+
+Markera **Leth** på kartan. Öppna **I → Handel** när du kommer till torget. Välj en vara ur väskan, antal och pris per styck i **Breeze**. När du trycker på **Sälj** läggs varorna på torget. En köpare tar en i taget. Använd **Dra tillbaka** för att få tillbaka det som är kvar. Torget tar var tjugonde Breeze av varje köp. Du kan få betalt när du själv är borta, så länge någon spelar i samma värld.
 
 ## Mat och utrustning
 

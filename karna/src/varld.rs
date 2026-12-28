@@ -431,6 +431,11 @@ pub fn andning(t: f64) -> f32 {
     let f = (t.rem_euclid(ANDETAG)) as f32;
     if f < 26.0 { mjuk(0.0, 4.0, f) * mjuk(26.0, 22.0, f) } else if f < 30.0 { 0.0 } else if f < 56.0 { -mjuk(30.0, 34.0, f) * mjuk(56.0, 52.0, f) } else { 0.0 }
 }
+/// Under vindstilla når nästa tryckvåg först vattnet i skålarna (L-02).
+/// Tecknet anger nästa vindriktning. Samma klocka även efter återanslutning.
+pub fn vindvarsel(t: f64) -> f32 {
+    if andning(t) == 0.0 { andning(t + 4.0) } else { 0.0 }
+}
 /// Vindens riktning och styrka: ut från Gapet vid utandning, in mot det vid inandning.
 pub fn vind(p: Vec3, t: f64) -> Vec2 { vec2(p.x, p.z).normalize_or(Vec2::X) * andning(t) }
 
@@ -471,6 +476,24 @@ pub fn vandrar_hinder(p: Vec3, t: f64, ut: &mut Vec<Hinder>) {
 #[cfg(test)]
 mod test {
     use super::*;
+    #[test]
+    fn skalens_ring_foregar_vindens_vandning() {
+        for start in [-60.0, 0.0, 1_798_459_200.0] {
+            for i in 0..600 {
+                let t = start + i as f64 / 10.0;
+                let v = vindvarsel(t);
+                if (261..=300).contains(&i) || (561..=599).contains(&i) || i == 0 {
+                    assert_eq!(andning(t), 0.0);
+                    assert!(v.abs() > 0.0 && v.abs() <= 1.0);
+                    assert_eq!(v.signum(), vind(vec3(1., 0., 0.), t + 5.0).x.signum());
+                    assert!(v.abs() > vindvarsel(t - 0.1).abs());
+                } else {
+                    assert_eq!(v, 0.0);
+                }
+            }
+        }
+    }
+
     #[test]
     fn varlden_ar_deterministisk_och_farbar() {
         let v = Varld::ny();

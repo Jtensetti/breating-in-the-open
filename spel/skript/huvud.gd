@@ -185,6 +185,9 @@ func lamna_varlden() -> void:
 	varld.koppla_fran()
 	stoppa_server()
 	mer = {}; varldmer = {}; forut = {}
+	spring_lage = false
+	parera_lage = false
+	menyer.rensa_session()
 	hud.rensa()
 	meny_kamera = true
 	menyer.visa_huvud()

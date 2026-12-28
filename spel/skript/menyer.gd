@@ -10,6 +10,10 @@ var innehall: VBoxContainer
 var vantar_pa := []    # [handling, plats] när en ny tangent väljs
 var knapp_vantar: Button
 var bud := []
+var bud_laddade := false
+var budlista: VBoxContainer
+var saldo: Label
+var varuval: OptionButton
 var bytet = null
 var bild: ImageTexture
 var chattrad: LineEdit
@@ -70,6 +74,19 @@ func tacker() -> bool: return skarm in ["huvud", "laddar"]
 func stang_allt() -> void:
 	skarm = ""; vantar_pa = []
 	if rot: rot.queue_free(); rot = null
+# En annons är märkt med ägarskap för just den inloggade resenären.
+# Chattfält och inbjudningar ligger också utanför den vanliga menypanelen.
+func rensa_session() -> void:
+	stang_allt()
+	_stang_chatt()
+	kanal = "Nara"
+	viskar = ""
+	fraga.clear()
+	_visa_fraga()
+	bud = []
+	bud_laddade = false
+	bytet = null
+	flik = "vaska"
 func fel(t: String) -> void:
 	if is_instance_valid(besked):
 		besked.text = t
@@ -620,9 +637,13 @@ func visa_flikar(f: String) -> void:
 	var x := _knapp("✕", stang_allt); r.add_child(x)
 	innehall = VBoxContainer.new(); innehall.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	v.add_child(innehall)
-	if f == "handel" and Vector2(spel.varld.pos().x, spel.varld.pos().z).distance_to(spel.tabeller.la) < 130: spel.kmd("SeMarknad")
+	if f == "handel":
+		bud = []
+		bud_laddade = false
+		spel.kmd("SeMarknad")
 	_fyll()
 func uppdatera() -> void:
+	if skarm == "flikar" and flik == "handel": _uppdatera_varor()
 	if skarm == "flikar" and flik in ["vaska", "tillverka", "grupp", "klan", "folken"] and not (get_viewport().gui_get_focus_owner() is LineEdit): _fyll()
 func _fyll() -> void:
 	if not innehall or not is_instance_valid(innehall): return
@@ -776,20 +797,46 @@ func _flik_handel() -> void:
 	var r := HFlowContainer.new(); innehall.add_child(r)
 	for i in 4: r.add_child(_knapp(spel.tabeller.regioner[i].namn[Text.sprak], func(): spel.kmd({"Karavan": i})))
 	innehall.add_child(_text(Text.t("karavan_om"), 13, Color(LJUS, 0.65)))
-	innehall.add_child(_hrad([_text(Text.t("marknad"), 18, TURKOS), _text("%s: %d" % [Text.t("bris"), antal(0)]), _knapp(Text.t("uppdatera"), func(): spel.kmd("SeMarknad"))]))
+	saldo = _text("")
+	innehall.add_child(_hrad([_text(Text.t("marknad"), 18, TURKOS), saldo, _knapp(Text.t("uppdatera"), func(): spel.kmd("SeMarknad"))]))
 	var o := OptionButton.new()
-	for s in spel.mer.get("saker", []):
-		if int(s[0]) != 0 and int(s[0]) != 12 and int(s[1]) > 0: o.add_item("%s (%d)" % [saknamn(int(s[0])), int(s[1])], int(s[0]))
+	varuval = o
+	_uppdatera_varor()
 	var a := _falt("1", Text.t("antal"), 5); var p := _falt("5", Text.t("pris"), 6)
 	a.custom_minimum_size.x = 70; p.custom_minimum_size.x = 70
 	innehall.add_child(_hrad([o, _text(Text.t("antal"), 14), a, _text(Text.t("pris"), 14), p, _knapp(Text.t("salj"), func():
-		if o.item_count > 0 and int(a.text) > 0 and int(p.text) > 0: spel.kmd({"Salj": {"sak": o.get_selected_id(), "antal": int(a.text), "pris": int(p.text)}}))]))
-	var l := _rulle(220); innehall.add_child(l.get_meta("rulle"))
+		if o.selected >= 0 and int(a.text) > 0 and int(p.text) > 0: spel.kmd({"Salj": {"sak": o.get_selected_id(), "antal": int(a.text), "pris": int(p.text)}}))]))
+	budlista = _rulle(220)
+	innehall.add_child(budlista.get_meta("rulle"))
+	_visa_bud()
+
+# Saldo och annonser kan komma i olika bildrutor. Bevara pris och antal
+# under tiden, även när en annan spelare köper en vara.
+func _uppdatera_varor() -> void:
+	saldo.text = "%s: %d" % [Text.t("bris"), antal(0)]
+	var valt := varuval.get_selected_id()
+	var varor: Array = spel.mer.get("saker", []).filter(func(s): return int(s[0]) not in [0, 12] and int(s[1]) > 0)
+	if varuval.has_meta("varor") and varuval.get_meta("varor") == varor: return
+	varuval.set_meta("varor", varor.duplicate(true))
+	varuval.clear()
+	for s in varor:
+		var id := int(s[0])
+		varuval.add_item("%s (%d)" % [saknamn(id), int(s[1])], id)
+		if id == valt: varuval.select(varuval.item_count - 1)
+	if valt >= 0 and valt != varuval.get_selected_id(): varuval.select(-1)
+
+func _visa_bud() -> void:
+	var l := budlista
+	for barn in l.get_children():
+		l.remove_child(barn)
+		barn.queue_free()
+	if not bud_laddade: return
 	if bud.is_empty(): l.add_child(_text(Text.t("inga_bud"), 15, Color(LJUS, 0.6)))
-	for b in bud: l.add_child(_hrad([Bilder.sak(int(b.sak)), _text("%s × %d" % [saknamn(int(b.sak)), int(b.antal)]), _text(str(b.saljare), 14, Color(LJUS, 0.6)), _text("%d %s" % [int(b.pris), Text.t("bris")], 15, Color("ffd98a")), _knapp(Text.t("kop") if not b.egen else Text.t("ta_av"), func(): spel.kmd({"Kop": {"id": b.id, "antal": 1 if not b.egen else int(b.antal)}}))]))
+	for b in bud: l.add_child(_hrad([Bilder.sak(int(b.sak)), _text("%s × %d" % [saknamn(int(b.sak)), int(b.antal)]), _text(str(b.saljare), 14, Color(LJUS, 0.6)), _text("%d %s" % [int(b.pris), Text.t("bris")], 15, Color("ffd98a")), _knapp(Text.t("kop") if not b.egen else Text.t("dra_tillbaka"), func(): spel.kmd({"Kop": {"id": b.id, "antal": 1 if not b.egen else int(b.antal)}}))]))
 func marknad(b) -> void:
 	bud = b if b is Array else []
-	if skarm == "flikar" and flik == "handel": _fyll()
+	bud_laddade = true
+	if skarm == "flikar" and flik == "handel": _visa_bud()
 func _flik_folken() -> void:
 	if not spel.mer.get("valt", false): innehall.add_child(_knapp(Text.t("g_valj_folk"), visa_valj_folk))
 	innehall.add_child(_text(Text.t("fortroende"), 14, Color(LJUS, 0.75)))

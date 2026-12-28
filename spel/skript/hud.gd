@@ -27,6 +27,7 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 func rensa() -> void:
+	hpvisad = 0.0; skadad = 0.0; status = ""
 	siffror = []; rader = []; boss = {}; pratare = ["", "", 0.0]; plats = ""; riktmarke = []; gjort = {}; sist_zon = -1; skylt = ["", "", 0.0]
 func rad(t: String, f := LJUS) -> void:
 	rader.append([t, f, 9.0])

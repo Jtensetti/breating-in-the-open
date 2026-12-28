@@ -352,6 +352,61 @@ func _prov_salar() -> void:
 	await vanta(1.5)
 	krav("pelaren i Kharoven vaknade", spel.varldmer.vackta[0])
 
+# Två namn i samma lokala värld. Inga insatta pengar, inga skapade varor.
+func _till_leth(kort: String) -> void:
+	var la: Vector2 = spel.tabeller.la
+	await ga_till(Vector3(la.x, spel.varld.hojd(la.x, la.y), la.y), "Leth", 7.5)
+	await vanta(0.5)
+	await bild("resa_leth_" + kort)
+	await flik("vaska")
+	await klicka(knapp(Text.t("handel")))
+	for i in 40:
+		await vanta(0.1)
+		if spel.menyer.bud_laddade: return
+	await fel("fick inget svar från marknaden")
+
+func _prov_leth(saljare: String) -> void:
+	var bar: int = spel.menyer.antal(7)
+	krav("bär i packningen vid avfärd", bar > 0)
+	await _till_leth("saljare")
+	krav("lasten nådde Leth", spel.menyer.antal(7) == bar)
+	if spel.menyer.varuval.get_selected_id() != 7: await fel("förväntade bär i en ny resenärs väska")
+	var kassa: int = spel.menyer.antal(0)
+	await klicka(knapp(Text.t("salj"))); await vanta(0.8)
+	var utbud: Array = spel.menyer.bud
+	if utbud.size() != 1: await fel("annons saknas i Leth")
+	var post: Dictionary = utbud[0]
+	krav("en vara på torget för fem Breeze", post.egen and int(post.sak) == 7 and int(post.pris) == 5 and int(post.antal) == 1 and spel.menyer.antal(7) == bar - 1)
+	krav("bara säljaren får dra tillbaka", knapp(Text.t("dra_tillbaka")) != null and knapp(Text.t("kop")) == null)
+	await bild("resa_annons")
+	logg("lade ut ett bär i Leth")
+	spel.lamna_varlden(); await vanta(0.5)
+	krav("säljarens annonser rensade före namnbyte", spel.menyer.bud.is_empty() and not spel.menyer.bud_laddade)
+	await borja("Handel " + str(Time.get_ticks_usec() % 1000000)); await vanta(1.0)
+	await spela_mot("ga", Vector3(112, 330, 288), func(): return spel.mer.get("valt", false), 60)
+	if not spel.mer.valt: await fel("köparen kunde inte välja folk")
+	await _till_hembyn(spel.varld.stationer()[2])
+	var d: Vector2 = spel.tabeller.dungeons[0]
+	await ga_till(Vector3(d.x, spel.varld.hojd(d.x, d.y), d.y), "The Bellfoundry", 4.5)
+	await rensa(0)
+	await _till_leth("kopare")
+	var bris: int = spel.menyer.antal(0)
+	var fore: int = spel.menyer.antal(7)
+	var bud: Array = spel.menyer.bud
+	if bud.size() != 1 or not knapp(Text.t("kop")): await fel("köparen hittar inte annonsen")
+	krav("bara köpknappen visas för köparen", knapp(Text.t("dra_tillbaka")) == null)
+	krav("samma annons efter omstart", not bud[0].egen and bud[0].id == post.id and bud[0].saljare == saljare and bris >= 5)
+	await klicka(knapp(Text.t("kop"))); await vanta(0.9)
+	krav("köparen fick bäret och betalade", spel.menyer.antal(0) == bris - 5 and spel.menyer.antal(7) == fore + 1 and spel.menyer.bud.is_empty())
+	krav("nytt saldo syns direkt", spel.menyer.saldo.text == "%s: %d" % [Text.t("bris"), bris - 5])
+	logg("köpte säljarens bär")
+	spel.lamna_varlden(); await vanta(0.5)
+	await borja(saljare); await vanta(1.0)
+	krav("säljaren fick betalt under frånvaron", spel.menyer.antal(0) == kassa + 5 and spel.menyer.antal(7) == bar - 1)
+	await _till_leth("ater")
+	krav("såld vara borta även efter ny omstart", spel.menyer.bud.is_empty())
+	spel.menyer.stang_allt()
+
 func resa() -> void:
 	resprov = true
 	start_ms = Time.get_ticks_msec()
@@ -411,6 +466,7 @@ func resa() -> void:
 	logg("position efter omstart " + str(spel.varld.pos()))
 	var hemma: bool = spel.varld.pos().distance_to(station[2]) < 4
 	krav("rätt lager efter omstart", hemma)
+	if hemma and val.has("leth"): await _prov_leth(resenar)
 	if hemma and val.has("sal"): await _prov_salar()
 	print("RESEPROV %s: %d av %d krav" % ["KLART" if antal_fel == 0 else "MISSLYCKAT", antal_krav - antal_fel, antal_krav])
 	spel.avsluta(0 if antal_fel == 0 else 1)
@@ -476,6 +532,13 @@ func klientprov() -> void:
 	var sk := filer("res://skuggor", ".gdshader")
 	for f in sk: (load(f) as Shader).get_shader_uniform_list()   # ett skuggfel skrivs i loggen, som provet läser
 	krav("%d skuggprogram laddade" % sk.size(), sk.size() >= 5)
+	var skalar: Array = spel.gard.skalar
+	krav("en vattenskål vid bron och en vid varje station", skalar.size() == 1 + spel.varld.stationer().size())
+	var skal: MeshInstance3D = skalar[0]
+	krav("skål och vatten har skilda ytor", skal.mesh.get_surface_count() == 2 and skal.mesh.surface_get_material(1) == spel.gard.skalvatten)
+	for i in skalar.size():
+		var bas: Vector3 = Vector3(111.19,330.98,308.9) if i == 0 else spel.varld.stationer()[i-1] + Vector3(2,0.96,0.62)
+		krav("vattenskål %d på sitt stöd" % i, skalar[i].mesh == skal.mesh and skalar[i].global_position.is_equal_approx(bas))
 	# Varje handling går att göra med både tangentbord/mus och handkontroll, och ingen knapp har två jobb
 	Val.aterstall_tangenter()
 	# Styrkorset och Enter skulle annars välja Spela med ett tidigare namn.
@@ -572,8 +635,17 @@ func klientprov() -> void:
 	krav("musiken spelar", Ljud.spelar >= 0 and Ljud.musik[0].playing and Ljud.musik[0].bus == &"Musik")
 	krav("knappar låter", Ljud.spelade.size() > 0)
 	Val.satt("musik", 0.0); krav("musiken går att stänga av", AudioServer.is_bus_mute(AudioServer.get_bus_index("Musik"))); Val.satt("musik", 0.6)
-	# Är världen redan öppen någon annanstans ska spelaren få veta det, inte vänta för alltid
+	# Bryt med pågående konversation och inbjudan.
+	spel.menyer.stang_allt()
+	spel.menyer.inbjudan("bjuden_grupp", "Alva")
+	spel.menyer.viskar = "Alva"
+	spel.menyer.visa_chatt("Viska")
+	spel.menyer.chattrad.text = "Ett oskickat meddelande"
+	await vanta(0.1)
 	spel.lamna_varlden(); await vanta(0.3)
+	krav("ingen gammal konversation efter utloggning", spel.menyer.chattrad == null and spel.menyer.kanal == "Nara" and spel.menyer.viskar == "")
+	krav("inga gamla inbjudningar efter utloggning", spel.menyer.fraga.is_empty() and spel.menyer.fragruta == null)
+	# Är världen redan öppen någon annanstans ska spelaren få veta det, inte vänta för alltid
 	var annan := OS.execute_with_pipe(spel.serverfil(), ["varld", "--port", "19555", "--fil", OS.get_user_data_dir().path_join("min.varld"), "--med-foralder"], false); await vanta(1.0)
 	spel.starta_server(false); spel.menyer.visa_laddar(); spel.anslut("127.0.0.1:%d" % spel.port, "Knappen"); await vanta(2.5)
 	krav("en värld som redan är öppen ger ett besked", spel.menyer.skarm == "huvud" and spel.menyer.besked.text == Text.t("varlden_upptagen"))

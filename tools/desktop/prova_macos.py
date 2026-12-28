@@ -1,0 +1,76 @@
+"""Packa upp och startprova ett lokalt Mac-bygge från build_macos.py."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import hashlib
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+
+import check
+from build_macos import APP
+
+# Ett gammalt paket kan ignorera en ny resparameter. Kräv även rätt slutvillkor.
+PROV = {
+    "klient": (["klient"], 1132, "inga gamla inbjudningar efter utloggning"),
+    "sal": (["resa", "tempo=2", "sal"], 20, "pelaren i Kharoven vaknade"),
+    "leth": (["resa", "tempo=2", "leth"], 27, "såld vara borta även efter ny omstart"),
+}
+
+
+def godkant(namn, logg):
+    _, minst, slut = PROV[namn]
+    typ = "KLIENTPROV" if namn == "klient" else "RESEPROV"
+    resultat = re.findall(rf"^{typ} KLART: (\d+) av (\d+) krav$", logg, re.M)
+    return (len(resultat) == 1 and int(resultat[0][0]) == int(resultat[0][1]) >= minst
+            and "  ok  " + slut in logg
+            and not re.search(r"ERROR:|MISSLYCK|^\s*FEL ", logg, re.M))
+
+
+def kor(program, hem, namn):
+    katalog = hem / namn
+    katalog.mkdir()
+    env = dict(os.environ, HOME=str(katalog), CFFIXED_USER_HOME=str(katalog))
+    kommando = [program, "--headless", "--audio-driver", "Dummy", "--", *PROV[namn][0]]
+    svar = subprocess.run(kommando, cwd=katalog, env=env, text=True, timeout=1200,
+                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    logg = svar.stdout
+    print(f"\n--- {namn} ---\n{logg}", flush=True)
+    profil = any(katalog.rglob("min.varld"))
+    if not profil:
+        print(f"{namn} saknar egen sparfil.", file=sys.stderr)
+    return svar.returncode == 0 and profil and godkant(namn, logg)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("arkiv", type=Path, help="En egen lokal Veyr-Etapp-2-macOS.zip. Spelet körs.")
+    parser.add_argument("--parallellt", action="store_true", help="Kör tre klienter samtidigt.")
+    args = parser.parse_args()
+    if sys.platform != "darwin":
+        parser.error("Mac-provet behöver macOS.")
+    with tempfile.TemporaryDirectory(prefix="veyr-prov-") as temp:
+        rot = Path(temp).resolve()
+        app = rot / "paket" / APP
+        print("SHA256", hashlib.sha256(args.arkiv.read_bytes()).hexdigest(), flush=True)
+        subprocess.run(["ditto", "-x", "-k", args.arkiv, app.parent], check=True)
+        subprocess.run(["codesign", "--verify", "--deep", "--strict", app], check=True)
+        fel = check.check("macos", app)
+        if fel:
+            raise ValueError("\n".join(fel))
+        program = app / "Contents" / "MacOS" / check.mac_name(app)
+        with ThreadPoolExecutor(max_workers=3 if args.parallellt else 1) as pool:
+            jobb = {n: pool.submit(kor, program, rot, n) for n in PROV}
+            utfall = {n: jobb[n].result() for n in PROV}
+        for n, ok in utfall.items():
+            print(n, "OK" if ok else "FEL")
+        return 0 if all(utfall.values()) else 1
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        sys.exit(f"Fel vid paketprov. {exc}")

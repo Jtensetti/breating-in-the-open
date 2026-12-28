@@ -93,6 +93,7 @@ impl Varldsvy {
     #[func] fn daligt_nat(&mut self, ms: i32, forlust: f32) { if let Some(s) = &mut self.s { s.daligt_nat(ms as u64, forlust); } }
     #[func] fn tid(&self) -> f64 { self.s.as_ref().map_or(0.0, |s| s.tid()) }
     #[func] fn andning(&self) -> f32 { karna::varld::andning(self.tid()) }
+    #[func] fn vindvarsel(&self) -> f32 { karna::varld::vindvarsel(self.tid()) }
     #[func] fn natlage(&self) -> VarDictionary { self.s.as_ref().map_or(VarDictionary::new(), |s| vdict! { "rtt" => s.rtt(), "tyst" => s.tyst_ms() as i64, "synliga" => s.andra.len() as i64, "ritade" => self.antal_figurer, "byten" => s.byten as i64 }) }
 
     /// Ett bildsteg: läs nätet, räkna framåt i fasta steg, rita.
