@@ -31,6 +31,8 @@ const T := {
 	"ledare_5": ["Mara Finch · segelmakare", "Mara Finch · sailmaker"],
 	"flera": ["Spela tillsammans", "Play together"],
 	"utseende": ["Utseende", "Appearance"],
+	"vrid_v": ["Vrid åt vänster", "Turn left"],
+	"vrid_h": ["Vrid åt höger", "Turn right"],
 	"byt_sjal": ["Sjal", "Scarf"],
 	"sjal_0": ["Ringblomma", "Marigold"],
 	"sjal_1": ["Rönnbär", "Rowan"],

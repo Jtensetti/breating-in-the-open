@@ -311,6 +311,27 @@ func visa_nat() -> void:
 	v.add_child(_knapp(Text.t("tillbaka"), visa_huvud))
 	(adr if Val.v.namn != "" else namn).grab_focus()
 
+class Provfot extends Control:
+	func _draw() -> void:
+		draw_set_transform(Vector2(size.x * 0.5, size.y * 0.932), 0.0, Vector2(1.0, 0.17))
+		for i in 12:
+			draw_circle(Vector2.ZERO, 86.0 - i * 4.0, Color("07191d", 0.075), true, -1, true)
+		draw_arc(Vector2.ZERO, 89.0, 0, TAU, 88, Color("eabd76", 0.42), 1.5, true)
+
+func _vridknapp(fot: Control, scen: MultiMeshInstance3D, hoger: bool) -> void:
+	var vinkel := PI / 4.0 if hoger else -PI / 4.0
+	var b := _knapp("›" if hoger else "‹", func(): scen.rotate_y(vinkel))
+	b.tooltip_text = Text.t("vrid_h" if hoger else "vrid_v")
+	b.accessibility_name = b.tooltip_text
+	b.flat = true
+	b.add_theme_font_size_override("font_size", 36)
+	b.add_theme_color_override("font_color", Color("f4d296"))
+	fot.add_child(b)
+	b.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT if hoger else Control.PRESET_CENTER_LEFT)
+	b.custom_minimum_size = Vector2(52, 64)
+	b.grow_horizontal = Control.GROW_DIRECTION_BEGIN if hoger else Control.GROW_DIRECTION_END
+	b.grow_vertical = Control.GROW_DIRECTION_BOTH
+
 # Samma nät och material som den spelade resenären. Inget extra spelobjekt.
 func visa_utseende() -> void:
 	var v := _startpanel("utseende")
@@ -346,9 +367,14 @@ func visa_utseende() -> void:
 	vy.add_child(sol)
 	sol.light_color = Color("fff0d4")
 	sol.look_at_from_position(Vector3(-2, 3, 2), Vector3.ZERO)
+	var fot := Provfot.new()
+	fot.custom_minimum_size.y = 350
+	v.add_child(fot)
 	var modell := Bilder.bild(vy.get_texture(), 0)
-	modell.custom_minimum_size.y = 350
-	v.add_child(modell)
+	fot.add_child(modell)
+	modell.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_vridknapp(fot, scen, false)
+	_vridknapp(fot, scen, true)
 	var namn := _text("", 21, LJUS, true)
 	namn.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(namn)

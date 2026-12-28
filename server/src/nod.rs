@@ -96,6 +96,11 @@ impl Nod {
         if self.id == 0 { return; }
         self.indata();
         self.sim.steg();
+        // Bekräfta ankomst till en ny station före eventuell
+        // cellöverlämning. Vänta inte på nästa femsekundersprov.
+        for id in std::mem::take(&mut self.sim.spara_nu) {
+            if let Some(&i) = self.sim.ix.get(&id) { self.punkt(&self.sim.v[i]); }
+        }
         if !self.sim.beror.is_empty() {
             let v = std::mem::take(&mut self.sim.beror);
             self.till_h(TillHjarta::Back(v));

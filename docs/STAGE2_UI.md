@@ -1,0 +1,49 @@
+# Etapp 2 · Från namn till spelbar värld
+
+Utgångspunkten var `design/veyr-kit-1.5.1` på `1ac5c26`. [Spelguiden](HJALP.md) beskriver kontrollerna. [Simuleringen](STAGE2_SIM.md) beskriver regler, platser och nätprov.
+
+## Vad som har ändrats
+
+* Startvyn visar den verkliga ön. Skriv ett namn och starta. **Spela tillsammans** öppnar adressfältet och valet att öppna den egna världen. Språket kan bytas direkt på startskärmen.
+* **Utseende** visar resenärens spelmodell med samma material som i världen. Figuren kan vridas i åttondelsvarv och fyra sjalfärger kan provas. Valet sparas lokalt per namn i inställningsfilen. Färgen delas ännu inte med andra spelare och följer inte med en exporterad karaktär.
+* Folkvalet sker via **E**, **Esc** eller fliken **De fyra folken**. Ingen ruta avbryter ett språng. **Välj senare** har fokus på första sidan och **Tillbaka** på sista sidan. Först ett aktivt **Bekräfta mitt val** skickar valet till servern. Den nedre hissen kräver folkval.
+* Kartan har valfria kompassmärken. Klicka igen för att ta bort ett märke. Avståndet avser kartplanet. Vid större nivåskillnader visas också höjdskillnaden till platsen på ytan. Platsrubriken och kartan läser samma adress. Riskzonen kommer från spelreglerna. En diagonal skåra visar hjärtan förseglade av trycket. Mörker visas separat.
+* Råd och automatisk vägvisning kan slås på i inställningarna. Rörelseoskärpa börjar på noll. **Lugnare bild** stänger av effekten utan att radera reglagets värde.
+* Gruppen kan begära följeslagare vid ingången till en dungeon eller raid. En ny dungeon får högst fyra följeslagare, en raid högst åtta. Servern begränsar antalet till lediga platser. En existerande grupp i samma instans fortsätter sitt försök. I The Bellfoundry och The Crucible of Kharoven anger tangenten för vissling vad en följeslagare kan göra.
+* Rust-tabellerna behåller befintliga id:n för regioner, föremål, utrustning, fiender och instanser. Egennamn och etablerade speltermer följer N-01 och I-01 på båda språken. Dialog och reglage finns på svenska och engelska. Nellas repliker efter en leverans följer SC-06d/e. Flera andra rum har fortfarande äldre banor och regler. Ett nytt namn säger inget om hur långt ett rum är byggt.
+
+## Reproducera
+
+Bygg klient och server tillsammans. Importera Godot-projektet och kör i en **separat provprofil** med tom användarmapp. Proven skriver inställningar, spelaridentitet och lokal värld. Kör varje fristående prov i en egen profil. Återanvändning av `Knappen` från flera tidigare kontrollprov kan ställa spelaren intill en vägg. Rörelseprovet kräver fortfarande mer än 1,5 m för varje inmatning.
+
+```sh
+python3 tools/textprov.py
+cargo test --locked -p karna veyr_namn
+godot --path spel --headless --audio-driver Dummy -- klient
+godot --path spel --headless --audio-driver Dummy -- resa tempo=1
+godot --path spel --headless --audio-driver Dummy -- resa tempo=2 sal
+```
+
+För bildgranskning kör samma resa med grafisk visning och en befintlig utmatningsmapp, exempelvis `godot --path spel -- resa tempo=1 ut=/tmp/veyr-bilder`. Då sparas riktiga bildrutor från Godot. I skärmlöst läge sparar reseprovet inga bilder.
+
+* `klient` prövar verkliga inmatningshändelser, ombindning, menyfokus, flikarna, kartmärken, båda språken, textskalorna 0,8, 1,0, 1,4 och 1,6 samt tre fönsterformat. Det är ett maskinellt prov av gränser och navigering. En skärmläsare, en fysisk handkontroll och mänsklig läsbarhet behöver prövas separat.
+* `resa` väljer sjal, skriver namn, skapar en spelare, backar ur folkvalet, besöker bäcken och porten, väljer folk vid kanten och markerar Old Kettle. Spelaren når byn, åker hissarna åt båda håll, lämnar den skyddade kajen och återvänder. Den lokala servern stängs, startar igen och provet jämför id, folkval och position. Om spelaren landar på Little Kettle under inflygningen måste en verklig hissfärd ta spelaren ner till byn. Rätt X/Z räcker inte längre för att räknas som framme.
+* `sal` fortsätter från den återöppnade världen till The Bellfoundry och The Crucible of Kharoven. Vid varje ingång väljs följeslagare. Två visslingar ska ge svar från servern. Varje rum måste ge den befintliga belöningssignalen. Till sist ska pelaren i Kharoven vara vaken. Provet använder samma knappar som spelaren och skriver aldrig positioner.
+
+## Kontrolläge på macOS arm64
+
+Godot 4.8 och GDExtension mot API 4.6. I separata körningar passerade språkgranskningen med 361 texter och 53 namn, Rust-provet för samma namn på båda språken och klientprovet med 1 123 av 1 123 krav. En version av reseprovet avslöjade att ett hållet E ibland skickade spelaren tillbaka med hissen. En annan körning återställde en gammal position i djupet vid omstart. Efter ändrad inmatning och omedelbar positionsuppdatering vid ankomst passerade 13 av 13 krav med tempo 2.
+
+En sammanhängande körning av `resa tempo=2 sal` med den korrigerade servern klarade **20 av 20 krav**. Servern körde i dubbelt tempo. Tiderna gäller just den här automatiserade körningen och säger inget om avsedd speltid.
+
+| Förfluten tid | Observation i spelet |
+| --- | --- |
+| 32 s | Spelaren landade på Little Kettle och tog hissen till byn. |
+| 43 s | Efter en ny tur till ön och tillbaka, nedstigning till The Flour Vault och en promenad utanför skyddet återvände spelaren till ytan. |
+| 46 s | Samma spelare återkom efter omstart på (12, 10, 562) i Old Kettle. |
+| 73–119 s | Gruppen gick in i The Bellfoundry. Brage och Alva svarade på visslingarna. Gruppen fick belöningen. |
+| 170–190 s | Gruppen gick in i The Crucible of Kharoven. Embla svarade på båda visslingarna. Gruppen fick belöningen och servern bekräftade att pelaren vaknat. |
+
+Proven använde genererade tangent-, mus- och handkontrollhändelser. Ett separat lokalt prov av figurens vridning, reglaget för rörelseoskärpa och färgvalet per namn klarade 12 av 12 kontroller. Den tillfälliga provkoden för de tolv kontrollerna ingår inte i repot. Den sammanhängande resan gjordes före tillägget av knapparna för vridning. Klientprovet och språkgranskningen kördes också efter det tillägget.
+
+Grafiska fångster från en paketerad Mac-app granskades separat för start, utseende, karta, folkval, hissar och tryck. En tidig bild visade ett kvarliggande anslutningsfel trots lyckad anslutning. Kontrollera även detta efter en lokal serveromstart. Bildgranskning och automatiska prov räcker inte för att godkänna de mänskliga upplevelsekraven eller kalla regionen färdig.

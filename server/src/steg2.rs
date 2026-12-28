@@ -40,6 +40,7 @@ fn stationerna_stammer_med_terrangen_och_e_ar_en_handling() {
         hall(&mut s, knapp::ANVAND, 12);
         if ar_under(mal.y) {
             assert!(s.v[0].k.pos.distance(by) < 0.05);
+            assert!(s.spara_nu.is_empty());
             assert!(matches!(s.till.last(), Some((7, TillKlient::Sag { nyckel, .. })) if nyckel == "g_valj_folk"));
             s.v[0].sp.as_mut().unwrap().mer.valt = true;
             s.v[0].nystat(s.tid);
@@ -48,10 +49,12 @@ fn stationerna_stammer_med_terrangen_och_e_ar_en_handling() {
         }
         assert!(s.v[0].k.pos.distance(mal) < 0.05, "{:?} / {:?}", s.v[0].k.pos, mal);
         assert_eq!(s.v[0].sp.as_ref().unwrap().utepos, s.v[0].k.pos);
+        assert_eq!(std::mem::take(&mut s.spara_nu), vec![7]);
         hall(&mut s, 0, 1);
         hall(&mut s, knapp::ANVAND, 15);
         assert!(s.v[0].k.pos.distance(by) < 0.05);
         assert_eq!(s.v[0].k.lage, Lage::Mark);
+        assert_eq!(s.spara_nu, vec![7]);
     }
 }
 

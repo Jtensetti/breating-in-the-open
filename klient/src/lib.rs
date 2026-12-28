@@ -65,7 +65,23 @@ impl INode3D for Varldsvy {
 }
 #[godot_api]
 impl Varldsvy {
-    #[func] fn anslut(&mut self, adress: GString, namn: GString, nyckel: GString) -> bool { self.varld.gap_oppet.set(false); self.visade.clear(); match Session::ny(&adress.to_string(), &namn.to_string(), &nyckel.to_string(), self.varld.clone()) { Ok(s) => { self.s = Some(s); true } Err(_) => false } }
+    #[func]
+    fn anslut(&mut self, adress: GString, namn: GString, nyckel: GString) -> bool {
+        let Ok(s) = Session::ny(&adress.to_string(), &namn.to_string(), &nyckel.to_string(), self.varld.clone()) else { return false };
+        // Ett automatiskt nytt försök får aldrig visa det första försökets
+        // nekande eller en annan karaktärs senaste rörelse på skärmen.
+        self.hander = VarArray::new();
+        self.varld.gap_oppet.set(false);
+        self.visade.clear();
+        self.varld_forra = None;
+        self.jag = Default::default();
+        self.ack = 0.0;
+        self.mjukfel = Vec3::ZERO;
+        self.forra = START;
+        self.nu = START;
+        self.s = Some(s);
+        true
+    }
     #[func] fn importera(&mut self, data: PackedByteArray) { if let Some(s) = &mut self.s { s.importera(data.to_vec()); } }
     #[func] fn koppla_fran(&mut self) {
         self.s = None; self.rensa_rum(); self.visade.clear(); self.pibble_steg = None;

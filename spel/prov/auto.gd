@@ -7,6 +7,9 @@ var flygbild := false
 var hort := {}   # nycklar servern sagt sedan sist
 func handelse(h: Dictionary) -> void:
 	if h.typ == "sag": hort[h.nyckel] = true
+	elif h.typ == "tal" and resprov:
+		hort[h.nyckel] = true
+		if h.nyckel.begins_with("order_"): logg("%s · %s" % [Text.namn(h.vem), Text.t(h.nyckel)])
 	elif h.typ == "traff" and h.jag and val.has("prat"): print("träffad ", h.skada, " vad ", h.vad, " vid ", spel.varld.pos(), " mark ", spel.varld.marktyp())
 	elif h.typ == "nej": print("NEJ ", h.nyckel)
 func _ready() -> void:
@@ -23,7 +26,7 @@ func _ready() -> void:
 		"resa": resa.call_deferred()
 		"genomspelning": genomspelning.call_deferred()
 func bild(namn: String) -> void:
-	if resprov and (DisplayServer.get_name() == "headless" or not val.has("ut")): return
+	if DisplayServer.get_name() == "headless" or (resprov and not val.has("ut")): return
 	# Utan grafikkort är det ritandet som tar tid. Därför ritas bara bilderna strax före varje kort.
 	RenderingServer.render_loop_enabled = true
 	for i in 4: await RenderingServer.frame_post_draw
@@ -248,6 +251,7 @@ func rensa(mall: int) -> void:
 		if spel.forut.mall == mall: break
 		await vanta(0.1)
 	if spel.forut.mall != mall: await fel("kom inte in i " + namn)
+	if resprov: await _prov_vissla(mall)
 	hort.erase("starkare")
 	if not await spela_mot("rensa", Vector3.ZERO, func(): return hort.has("starkare"), 600, "rum_%d" % mall): await fel("klarade inte " + namn)
 	logg("klarade " + namn)
@@ -315,9 +319,38 @@ func _hiss(fran: Vector3, till: Vector3, nyckel: String) -> void:
 	for i in 30:
 		await vanta(0.1)
 		if spel.varld.pos().distance_to(till) < 1.5: break
-	krav("hiss " + nyckel, spel.varld.pos().distance_to(till) < 1.5)
+	var framme: bool = spel.varld.pos().distance_to(till) < 1.5
+	krav("hiss " + nyckel, framme)
+	if not framme: await fel("hissen nådde inte " + nyckel)
 	logg("hiss " + nyckel + " " + str(spel.varld.pos()))
 	await vanta(0.3)
+
+# Vid entrén står spelaren med fri sikt till följeslagarna.
+# Prova den verkliga visslingen och svaret i dialogen innan gruppen rör sig.
+func _prov_vissla(mall: int) -> void:
+	await vanta(0.8)
+	var order: String = spel.varld.order_nu()
+	krav("order vid ingång %d" % mall, order != "" and Text.finns("o_" + order))
+	await bild("resa_order_%d" % mall)
+	for par in [["order_fanga", "order_hall"], ["order_folj", "order_slapp"]]:
+		for svar in par: hort.erase(svar)
+		tryck("vissla", true); await vanta(0.08); tryck("vissla", false)
+		for i in 20:
+			await vanta(0.1)
+			if hort.has(par[0]) or hort.has(par[1]): break
+		krav("svar på vissling " + str(par), hort.has(par[0]) or hort.has(par[1]))
+		await vanta(0.3)
+
+func _prov_salar() -> void:
+	var d: Vector2 = spel.tabeller.dungeons[0]
+	await ga_till(Vector3(d.x, spel.varld.hojd(d.x, d.y), d.y), "The Bellfoundry", 4.5)
+	await rensa(0)
+	var m: Vector2 = spel.tabeller.regioner[0].mitt
+	m -= m.normalized() * 9.0
+	await ga_till(Vector3(m.x, spel.varld.hojd(m.x, m.y), m.y), "The Crucible of Kharoven", 4.5)
+	await rensa(4)
+	await vanta(1.5)
+	krav("pelaren i Kharoven vaknade", spel.varldmer.vackta[0])
 
 func resa() -> void:
 	resprov = true
@@ -375,7 +408,10 @@ func resa() -> void:
 	spel.lamna_varlden(); await vanta(0.4)
 	await borja(resenar); await vanta(1.0)
 	krav("folk och id efter omstart", spel.mer.get("valt", false) and id == spel.varld.jag().id)
-	krav("rätt lager efter omstart", spel.varld.pos().distance_to(station[2]) < 4)
+	logg("position efter omstart " + str(spel.varld.pos()))
+	var hemma: bool = spel.varld.pos().distance_to(station[2]) < 4
+	krav("rätt lager efter omstart", hemma)
+	if hemma and val.has("sal"): await _prov_salar()
 	print("RESEPROV %s: %d av %d krav" % ["KLART" if antal_fel == 0 else "MISSLYCKAT", antal_krav - antal_fel, antal_krav])
 	spel.avsluta(0 if antal_fel == 0 else 1)
 

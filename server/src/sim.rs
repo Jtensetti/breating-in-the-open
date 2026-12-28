@@ -59,7 +59,7 @@ pub struct F { pub f: Falt, pub till: f64, pub av: Option<Part> }
 pub struct RumI { eldar: Vec<moten::Lagereld>, sista_eld: Option<usize>, pub rum: Rum, pub mall: usize, pub klar: bool, pub tom: f32, pub har_haft: bool, pub mote: Option<Mote>, pub order: HashMap<u64, Order>, deltagare: usize }
 
 pub struct Sim {
-    pub back: Option<karna::back::Back>, pub beror: Vec<crate::ipc::Beroring>,
+    pub back: Option<karna::back::Back>, pub beror: Vec<crate::ipc::Beroring>, pub spara_nu: Vec<u64>,
     pub nod: u32, pub varld: Varld, pub utom: Rum, pub tid: f64, pub tick: u64, pub v: Vec<Varelse>, pub ix: HashMap<u64, usize>, pub spoken: HashMap<u64, (Spoke, u32, f64)>,
     pub syn: Vec<Syn>, pub grid: HashMap<(u32, bool, i16, i16), Vec<u32>>, hgrid: HashMap<(u32, bool, i16, i16), Vec<Hinder>>,
     pub falt: HashMap<(u32, u8, i32, i32), F>, pub falt_nytt: Vec<Faltdelta>, pub borta: HashMap<u32, f64>, pub borta_nytt: Vec<(u32, f32)>,
@@ -132,7 +132,7 @@ pub fn fiender(a: Lag, ap: Option<&Part>, b: Lag, bp: Option<&Part>, z: Zon, par
 
 impl Sim {
     pub fn ny(nod: u32) -> Self {
-        Sim { back: None, beror: vec![], nod, varld: Varld::ny(), utom: Rum::Varld, tid: 0.0, tick: 0, v: vec![], ix: HashMap::new(), spoken: HashMap::new(), syn: vec![], grid: HashMap::new(), hgrid: HashMap::new(), falt: HashMap::new(), falt_nytt: vec![], borta: HashMap::new(), borta_nytt: vec![], rum: HashMap::new(), puffar: vec![], eff: vec![], eff_ut: vec![], hande: vec![], op: vec![], till: vec![], saml: Samhalle::default(), par: Samhalle::default().par, slump: Slump(nod as u64 * 7919 + 3), tankar: HashMap::new(), baser: vec![], dod_till: HashMap::new(), nytt: vec![], nummer: 0 }
+        Sim { back: None, beror: vec![], spara_nu: vec![], nod, varld: Varld::ny(), utom: Rum::Varld, tid: 0.0, tick: 0, v: vec![], ix: HashMap::new(), spoken: HashMap::new(), syn: vec![], grid: HashMap::new(), hgrid: HashMap::new(), falt: HashMap::new(), falt_nytt: vec![], borta: HashMap::new(), borta_nytt: vec![], rum: HashMap::new(), puffar: vec![], eff: vec![], eff_ut: vec![], hande: vec![], op: vec![], till: vec![], saml: Samhalle::default(), par: Samhalle::default().par, slump: Slump(nod as u64 * 7919 + 3), tankar: HashMap::new(), baser: vec![], dod_till: HashMap::new(), nytt: vec![], nummer: 0 }
     }
     pub fn nytt_id(&mut self) -> u64 { self.nummer += 1; 1 << 62 | (self.nod as u64 & 0xffff) << 40 | (self.slump.nasta() & 0xff) << 32 | self.nummer & 0xffff_ffff }
     pub fn lagg_till(&mut self, e: Varelse) { if let Some(&i) = self.ix.get(&e.id) { self.v[i] = e; } else { self.ix.insert(e.id, self.v.len()); self.spoken.remove(&e.id); self.v.push(e); } }
@@ -477,6 +477,7 @@ impl Sim {
                 // ett försenat paket får inte utlösa en andra färd.
                 e.k = Kropp { pos: mal, ork: e.k.ork, yaw: e.k.yaw, trott: e.k.trott, ..Default::default() };
                 s.utepos = mal;
+                self.spara_nu.push(e.id);
                 return;
             }
             if let Some(b) = self.back && let Some(grepp) = b.grepp(e.id, p) {
