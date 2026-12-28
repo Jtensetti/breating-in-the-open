@@ -61,7 +61,7 @@ Två nätprov går genom vanliga Session-klienter. I det ena hänger spelaren en
 
 `karna/src/mote.rs` provar mjuk ankomst, kylning, brand, fastkilning, återhämtning och luftbehov vid fyra gruppstorlekar. `server/src/sim/moten.rs` provar skydd, sköldvinkel, order, räckvidd, läger och en serie med 900 steg av eld och mycket hög skada. `server/src/hjarta.rs` provar att ett gammalt samhällstillstånd fortfarande går att läsa, att kläppen består, att dubbla transaktioner avvisas och att cykelbytet återställer byns klocka.
 
-### Nätprov med grupper
+### Nätprov med grupper före verktygsbytet
 
 Alla 14 gruppstorlekar i F och två extra försök med följeslagare nådde utgången med `--ms 100 --forlust 0.02 --tid 600 --arbete`. Uppmätt RTT var 160–180 ms. Tabellen visar sekunder till seger och antal fall för en körning per grupp på macOS arm64. Den här serien kördes före den sista ändringen av sparpunkten vid hissfärd. Kör om med rätt mallnummer och antal klienter enligt kommandona ovan.
 
@@ -78,6 +78,33 @@ Alla 14 gruppstorlekar i F och två extra försök med följeslagare nådde utg�
 | 8 The Last Exhalation | – | 77 s / 7 | 73 s / 5 | – |
 
 Fem klienter fick vagnen i mål utan fastkilning. Gruppen med fyra följeslagare fick i stället bända loss den. Vid Orrek höll en följeslagare och spelaren varsin lucka från sekund 27 till 35. Proven visar vad datorstyrda deltagare klarar. Läsbarhet, trivsel och svårighetsgrad för människor behöver utvärderas vid spelbordet.
+
+### Gruppspel med verktygen
+
+I `9b2f36f` fastnade fem provspelare i The House That Walks. Gruppen hade vatten kvar men slaggen och porten var fortfarande kvar efter 600 sekunder. En separat grupp hann igenom på 69 sekunder. Utifrån den första loggen går det inte att avgöra exakt varför gruppen fastnade. [Två riktade prov](../karna/src/hjarna.rs) avslöjade fel som kunde återskapas.
+
+* En fiende sex meter bort bakom en stängd port fick följet att avbryta arbetet med att öppna den. Följet kontrollerar nu om det går att nå fienden. När porten öppnas ska samma fiende kunna avbryta arbetet igen. Efter ändringen i `ec378e0` klarade samtliga 16 grupper provet. Ytterligare fyra försök med fem spelare i The House That Walks tog 77, 91, 88 och 86 sekunder.
+* När handen visades tre beslut för sent kunde gruppmedlemmen gå förbi flaskan och använda en tom skopa. Följet väntar nu in det valda verktyget. Om valet uteblir försöker det igen efter 0,6 sekunder. Provet omfattar både marken och Urandans rygg, fyra fördröjningar från 0,1 till 0,5 sekunder samt förlust av det första bytet i hälften av fallen. Varje försök måste använda vatten ur rätt flaska.
+
+Den nya serien på servern ur `cd4a1c3` klarade alla 16 prov med samma nätvillkor (`--ms 100 --forlust 0.02 --tid 600 --arbete`). Varje ruta visar sekunder och fall. De 16 fallen i två grupper med 16 deltagare motiverar en ny kontroll av hur väl det går att läsa varningar och hitta tillbaka efter ett fall. [Resultat för samtliga grupper och det tidigare stoppet](stage2/mac-grupper-20261228.txt)
+
+| Mall och plats | 5 klienter | 8 klienter | 16 klienter | En med följe |
+|---|---:|---:|---:|---:|
+| 0 The Bellfoundry | 87 s / 0 | – | – | 77 s / 0 (+4) |
+| 1 The House That Walks | 75 s / 0 | – | – | – |
+| 2 The Blind Menagerie | 43 s / 0 | – | – | – |
+| 3 The Last Lantern | 58 s / 1 | – | – | – |
+| 4 The Crucible of Kharoven | – | 49 s / 1 | 63 s / 16 | 47 s / 0 (+8) |
+| 5 The Sea That Swallowed Heaven | – | 37 s / 2 | 39 s / 1 | – |
+| 6 The Court of Hollow Kings | – | 25 s / 1 | 36 s / 5 | – |
+| 7 The Mother of Thunder | – | 34 s / 0 | 36 s / 2 | – |
+| 8 The Last Exhalation | – | 81 s / 9 | 83 s / 16 | – |
+
+### En skvätt på två spelare
+
+I [nätprovet på Kite’s End](../server/tests/kites_end.rs) fyller Aster flaskan i bäcken, går till det torra gräset och häller ut en portion. Briar går fram till samma pöl. När båda klienterna ser samma våta ruta begär de vatten i samma inmatningssteg. En enda portion ska gå att ta upp. Båda ska se den försvinna och summan ska stanna på tre trots upprepade försök. Det spelar ingen roll vem som hinner först. Provet klarades fem gånger i olika lokala världar. Det säger inget om två processer som just då byter ägare till rutan.
+
+I ett andra försök hämtar Aster vatten från bäcken. Briar tar glöd vid lägerelden. Aster häller ut en portion på en torr gräsplätt och väljer bälgen. Briar kastar en glödbit på den våta fläcken. Aster riktar bälgen mot ångan. Båda klienterna måste se en våt ruta, sedan ånga och till sist samma ånga två meter bort medan ursprungsrutan är tom. Aster har då två portioner vatten kvar i flaskan och Briar två glödbitar i tången. Provet startar en vanlig server i en ny värld. Båda spelarna går till källorna från startpunkten med vanliga knapptryckningar. Inga föremål eller positioner sätts av provprogrammet. Försöket klarades i fyra nya världar med utvecklingsbygget och en med det optimerade bygget.
 
 ## Kvar för kontrakten
 

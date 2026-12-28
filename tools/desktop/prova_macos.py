@@ -21,6 +21,29 @@ PROV = {
 }
 
 
+# Detta är provspelarens valda väg. Vanliga spelare kan välja en annan ordning.
+RESMAL = (
+    "väljer folk", "framme vid Old Kettle", "klarade The Bellfoundry",
+    "klarade The Crucible of Kharoven", "klarade The Sea That Swallowed Heaven",
+    "klarade The Court of Hollow Kings", "klarade The Mother of Thunder",
+    "framme vid smedjan", "smidde och tog på sig Plain Ward Armour",
+    "smidde och tog på sig Plain Ward Hammer", "smidde och tog på sig Fine Ward Armour",
+    "Gapet är öppet", "nere i Underlandet", "klarade The Last Exhalation",
+    "URANDAN ÄR FRI.",
+)
+
+
+def hel_resa(logg):
+    if re.search(r"ERROR:|MISSLYCK|^\s*FEL |tappade anslutningen|panicked", logg, re.M):
+        return False
+    if logg.splitlines().count("GENOMSPELNING KLAR") != 1:
+        return False
+    fore = logg.split("GENOMSPELNING KLAR", 1)[0]
+    steg = re.findall(r"^\[ *[0-9]+ s\] (.+)$", fore, re.M)
+    return (len(steg) >= len(RESMAL) and steg[-1].startswith(RESMAL[-1])
+            and [rad for rad in steg if rad in RESMAL] == list(RESMAL[:-1]))
+
+
 def godkant(namn, logg):
     _, minst, slut = PROV[namn]
     typ = {"klient": "KLIENTPROV", "lek": "LEKPROV"}.get(namn, "RESEPROV")
@@ -34,7 +57,9 @@ def kor(program, hem, namn):
     katalog = hem / namn
     katalog.mkdir()
     env = dict(os.environ, HOME=str(katalog), CFFIXED_USER_HOME=str(katalog))
-    kommando = [program, "--headless", "--audio-driver", "Dummy", "--", *PROV[namn][0]]
+    hela = namn == "genomspelning"
+    argument = [namn, "tempo=4"] if hela else PROV[namn][0]
+    kommando = [program, "--headless", "--audio-driver", "Dummy", "--", *argument]
     svar = subprocess.run(kommando, cwd=katalog, env=env, text=True, timeout=1200,
                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     logg = svar.stdout
@@ -42,13 +67,14 @@ def kor(program, hem, namn):
     profil = any(katalog.rglob("min.varld"))
     if not profil:
         print(f"{namn} saknar egen sparfil.", file=sys.stderr)
-    return svar.returncode == 0 and profil and godkant(namn, logg)
+    return svar.returncode == 0 and profil and (hel_resa(logg) if hela else godkant(namn, logg))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("arkiv", type=Path, help="En egen lokal Veyr-Etapp-2-macOS.zip. Spelet körs.")
     parser.add_argument("--parallellt", action="store_true", help="Kör proven samtidigt.")
+    parser.add_argument("--bara-genomspelning", action="store_true", help="Kör bara den långa resan med fyra pelare i fyrdubbelt tempo.")
     args = parser.parse_args()
     if sys.platform != "darwin":
         parser.error("Mac-provet behöver macOS.")
@@ -62,6 +88,8 @@ def main():
         if fel:
             raise ValueError("\n".join(fel))
         program = app / "Contents" / "MacOS" / check.mac_name(app)
+        if args.bara_genomspelning:
+            return 0 if kor(program, rot, "genomspelning") else 1
         with ThreadPoolExecutor(max_workers=3 if args.parallellt else 1) as pool:
             jobb = {n: pool.submit(kor, program, rot, n) for n in PROV}
             utfall = {n: jobb[n].result() for n in PROV}

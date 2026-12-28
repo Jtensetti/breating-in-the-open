@@ -71,6 +71,14 @@ python3 -B tools/desktop/prova_macos.py build/macos/Veyr-Etapp-2-macOS.zip
 
 Varje körning får ett eget tillfälligt hem med både `HOME` och `CFFIXED_USER_HOME`. Verktyget kontrollerar att en egen värld har skapats där. Det skriver ut arkivets SHA-256 och motorns loggar för klient, verktyg vid bäcken, gruppresa och handel. Standardläget kör proven i följd. Med `--parallellt` körs högst tre Godot-processer på samma gång. Ingen av körningarna kan ersätta en grafisk granskning. Kör mätning av kapacitet separat.
 
+### Långt prov med ny resenär
+
+```sh
+python3 -B tools/desktop/prova_macos.py --bara-genomspelning build/macos/Veyr-Etapp-2-macOS.zip
+```
+
+Det här provet tar flera minuter. Den automatiska spelaren går från Kite’s End genom The Bellfoundry till de fyra pelarna och vidare till smedjan, Gapet och The Last Exhalation. Spelet går i fyrdubbelt tempo. Resultatet kräver ett normalt avslut, egen sparfil, alla delmål längs provvägen och en enda slutmarkering utan motorfel. Ordningen gäller bara denna provspelare. De fyra separata startproven och återbesöket körs med sina egna kommandon.
+
 ## Återbesök med en äldre karaktär
 
 Bygg först ett eget lokalt arkiv från revision `ae514ee` och ett från den nya versionen. Ange de två sökvägarna i den ordningen.

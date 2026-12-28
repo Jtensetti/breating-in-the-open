@@ -218,3 +218,46 @@ fn tva_flaskor_delar_en_skvatt() {
     drop(v);
     std::fs::remove_dir_all(dir).unwrap();
 }
+
+/// Två olika händer och tre redskap. Båda deltagarna ska se vattnet
+/// bli ånga och plymen lämna den gamla rutan när bälgen flyttar den.
+#[test]
+fn vatten_och_glod_fran_olika_spelare_ger_flyttbar_anga() {
+    use karna::kemi::{El, Falt};
+    let dir = std::env::temp_dir().join(format!("veyr-anga-{}-{}", std::process::id(), fri_port()));
+    std::fs::create_dir(&dir).unwrap();
+    let mut v = Varv::ny(&dir.join("prov.varld"));
+    let vatten = |s: &Session| s.jag.kit.mangd[El::Vatten as usize];
+    let glod = |s: &Session| s.jag.kit.mangd[El::Eld as usize];
+    let a = (57, 159);
+    let b = (57, 160);
+    v.ga(vec2(115., 307.));
+    v.steg(Vec2::ZERO, knapp::FYLL);
+    v.tills(3., |p| vatten(&p[0]) == 3 && p[0].jag.kit.valt == 3);
+    v.ga(vec2(115., 317.45));
+    v.par.swap(0, 1);
+    v.ga(vec2(121., 307.));
+    v.ga(vec2(126., 297.5));
+    v.steg(Vec2::ZERO, knapp::FYLL);
+    v.tills(3., |p| glod(&p[0]) == 3 && p[0].jag.kit.valt == 2);
+    v.ga(vec2(121., 307.));
+    v.ga(vec2(115., 320.55));
+    v.par.swap(0, 1);
+    assert!(v.par.iter().all(|s| !s.falt.contains_key(&a) && !s.falt.contains_key(&b)));
+    let ned = Indata { knappar: knapp::BRUKA, pitch: -1.2, ..Default::default() };
+    v.steg_par([ned, Indata::default()]);
+    v.tills(3., |p| vatten(&p[0]) == 2 && p.iter().all(|s| s.falt.get(&a) == Some(&Falt::Blott)));
+    for valt in [4, 5, 0, 1] {
+        v.steg(Vec2::ZERO, knapp::BYT);
+        v.tills(2., |p| p[0].jag.kit.valt == valt);
+    }
+    v.steg_par([Indata::default(), Indata { yaw: std::f32::consts::PI, ..ned }]);
+    v.tills(3., |p| glod(&p[1]) == 2 && p.iter().all(|s| s.falt.get(&a) == Some(&Falt::Anga)));
+    v.tills(2., |p| p[0].jag.kit.vila <= 0.);
+    v.steg_par([Indata { knappar: knapp::BRUKA, ..Default::default() }, Indata::default()]);
+    v.tills(3., |p| p.iter().all(|s| !s.falt.contains_key(&a) && s.falt.get(&b) == Some(&Falt::Anga)));
+    assert_eq!((vatten(&v.par[0]), glod(&v.par[0])), (2, 0));
+    assert_eq!((vatten(&v.par[1]), glod(&v.par[1])), (0, 2));
+    drop(v);
+    std::fs::remove_dir_all(dir).unwrap();
+}

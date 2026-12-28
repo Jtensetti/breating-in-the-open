@@ -26,7 +26,7 @@ Du börjar med tomma händer. Tryck **Tab** en gång för att ta fram handbälge
 
 **Får du fel verktyg?** Sikta nedåt på vattnet eller snön för att välja det du ser på marken. Höj blicken för att ta glöd från en närliggande eld. Du behöver fria händer.
 
-De fyra verktyg som går att fylla rymmer tre portioner var från början. En liten fläck på marken ger högst en portion. Bäcken fyller flaskan helt. Du kan inte fylla den med ånga. När du fallit i strid och vaknar igen är verktygen tomma.
+De fyra verktyg som går att fylla rymmer tre portioner var från början. En liten fläck på marken ger högst en portion. Bäcken fyller flaskan helt. Du kan inte fylla den med ånga. När du vaknar efter ett fall i strid eller loggar in på nytt är behållarna tomma.
 
 ## När du landar
 
@@ -41,6 +41,7 @@ Prata med bybor med **E**. Det finns fyra Breath Pillars att väcka. Om en fiend
 | Om du vill … | Prova att … |
 | --- | --- |
 | Läka en vän | Häll vatten ur flaskan på en eld. Gå in i ångan tillsammans. Även fiender där inne läks. |
+| Flytta ånga | Ställ dig på ena sidan av ångan och rikta bälgen mot den. Nästa fläck måste vara fri. |
 | Ta dig över en sjö | Skopa upp snö. Frys vattnet framför dig och gå ut på isen. |
 | Krossa en fiende | Blöt ner den, frys den och slå till med ett tungt slag. |
 | Träffa flera med blixt | Blöt ner dem först. Gå nära med kondensatorn och stå själv torrt när du laddar ur den. |
