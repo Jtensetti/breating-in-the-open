@@ -21,10 +21,10 @@ Du börjar med tomma händer. Tryck **Tab** en gång för att ta fram handbälge
 | Handbälg | Fri luft. Välj med Tab. | Sätt kläppen i rörelse. |
 | Glödtång | Lägereld | Lys upp en mörk gång med glöd i tången. |
 | Vattenflaska | Bäck eller sjö | Släck en brand. |
-| Isskopa | Snö | Frys en vattenyta. |
+| Isskopa | Snö, is eller en köldkristall | Frys en vattenyta. |
 | Kondensator | Åskväxt | Ladda ur mot ett vått mål. |
 
-**Får du fel verktyg?** Lägerelden eller en annan fast källa inom räckhåll går före det du står på. Ta ett steg bort och vänd dig mot det du vill hämta. Du behöver fria händer.
+**Får du fel verktyg?** Sikta nedåt på vattnet eller snön för att välja det du ser på marken. Höj blicken för att ta glöd från en närliggande eld. Du behöver fria händer.
 
 De fyra verktyg som går att fylla rymmer tre portioner var från början. En liten fläck på marken ger högst en portion. Bäcken fyller flaskan helt. Du kan inte fylla den med ånga. När du fallit i strid och vaknar igen är verktygen tomma.
 

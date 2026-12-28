@@ -381,10 +381,13 @@ impl Sim {
                     self.handelse(e.rum, har, e.id, Hande::Fyllde { alias: 0, el: Some(el) });
                 }
             } else if tryck(ny, forra, knapp::BRUKA) {
-                let fran = verktyg::grepp(har, sikte);
-                if s.kit.i_hand().is_some_and(|el| s.kit.har(el)) &&
-                    (s.fast != 0 || self.med(e.rum, har, |o| inom_rackhall(o, har + Vec3::Y, fran)))
-                    && let Some(el) = s.kit.bruka(eg.handlag) {
+                let spets = verktyg::grepp(har, sikte);
+                let stopp = if s.fast != 0 { None } else {
+                    self.med(e.rum, har, |o| forsta_stopp(o, har + Vec3::Y, spets))
+                };
+                let fran = stopp.unwrap_or(spets);
+                let kontakt = stopp.and_then(|p| self.fast_mal(e.rum, p));
+                if (stopp.is_none() || kontakt.is_some()) && let Some(el) = s.kit.bruka(eg.handlag) {
                     if s.fast != 0 {
                         let mut f = Effekt::ny(s.fast, e);
                         f.el = Some(el);
@@ -395,10 +398,18 @@ impl Sim {
                         let vel = sikte * fart;
                         let kraft = eg.verkanskraft;
                         let nr = self.tick as u32;
-                        self.puffar.push(Puff { nr, rum: e.rum, pos: fran, vel, kvar,
-                            el: Some(el), av: e.id, part: e.part(), sort: e.sort,
-                            skada: 1.0, kraft, lakning: eg.lakning, fien: false });
                         self.handelse(e.rum, har, e.id, Hande::Puff { alias: 0, nr, fran, vel, el, kraft, kvar });
+                        if let Some(id) = kontakt {
+                            let mut f = Effekt::ny(id, e);
+                            f.el = Some(el);
+                            f.kraft = kraft;
+                            self.eff.push(f);
+                            self.handelse(e.rum, fran, e.id, Hande::Stopp { alias: 0, nr, pos: fran });
+                        } else {
+                            self.puffar.push(Puff { nr, rum: e.rum, pos: fran, vel, kvar,
+                                el: Some(el), av: e.id, part: e.part(), sort: e.sort,
+                                skada: 1.0, kraft, lakning: eg.lakning, fien: false });
+                        }
                     }
                     e.strid = e.strid.max(1.0);
                 }
@@ -873,6 +884,19 @@ impl Sim {
         self.puffar = puffar;
     }
 
+    /// Samma yta för kontakt med handen och för ett kast i rörelse.
+    fn fast_mal(&self, rum: u32, p: Vec3) -> Option<u64> {
+        let mut traff: Option<(f32, u64)> = None;
+        self.nara(rum, p, 7., |x| {
+            if x.s.hp <= 0. { return; }
+            let Some(h) = hinder_av(x.s.sort, x.s.pos, x.s.yaw) else { return };
+            let avst = h.avst(p.x, p.z).0;
+            if avst < 0.065 && p.y > h.y0 && p.y < h.y1
+                && traff.is_none_or(|t| (avst, x.s.id) < t) { traff = Some((avst, x.s.id)); }
+        });
+        traff.map(|(_, id)| id)
+    }
+
     fn fortsatt_kast(&mut self, u: &mut Puff) -> bool {
         let fran = u.pos;
         let dt = u.kvar.min(DT);
@@ -887,16 +911,23 @@ impl Sim {
             let golv = o.mark(u.pos);
             let vatten = o.vatten(u.pos);
             let slut = u.pos.with_y(u.pos.y.max(golv + 0.02));
-            let stopp = if u.fien { !o.fri_sikt(fran, u.pos + u.vel.normalize_or_zero() * 0.6) }
-                else { !inom_rackhall(o, fran, slut) };
+            let stopp = if u.fien {
+                (!o.fri_sikt(fran, u.pos + u.vel.normalize_or_zero() * 0.6)).then_some(u.pos)
+            } else { forsta_stopp(o, fran, slut) };
             (golv, vatten, stopp)
         });
-        if vagg && !u.fien {
-            u.pos = fran;
+        // Om det första hindret självt är en port, ranka eller byggnad
+        // ska dess material prövas. Ett mål bakom väggen får ingen träff.
+        if let Some(stopp) = vagg && !u.fien {
+            u.pos = stopp;
+            if let Some(id) = self.fast_mal(u.rum, stopp) {
+                self.eff.push(Effekt { mal: id, av: u.av, part: u.part, sort: u.sort, skada: 0.,
+                    tyngd: 1., el: u.el, knuff: Vec3::ZERO, kraft: u.kraft, knut: false, hopp: 0, lyft: false });
+            }
             self.ljud(u);
             return false;
         }
-        if !u.fien && u.el == Some(El::Luft) && u.pos.y - mark.max(vat) < 2.2
+        if vagg.is_none() && !u.fien && u.el == Some(El::Luft) && u.pos.y - mark.max(vat) < 2.2
             && self.flytta_anga(u.rum, u.pos, u.vel) { return false; }
         let mut traff: Option<(f32, u64)> = None;
         self.nara(u.rum, u.pos, 7.0, |x| {
@@ -918,11 +949,11 @@ impl Sim {
             return false;
         }
         if u.rum != 0 && let Some(el) = u.el && self.mote_element(u.rum, fran, u.pos, 1.15, el) { self.ljud(u); return false; }
-        if !vagg && u.rum == 0 && u.el == Some(El::Luft)
+        if vagg.is_none() && u.rum == 0 && u.el == Some(El::Luft)
             && u.pos.distance_squared(karna::back::AXEL) < 3. * 3. {
             self.beror.push(crate::ipc::Beroring::Luft(fran, u.pos, u.kraft));
         }
-        if u.pos.y < mark.max(vat) + 0.15 || vagg || u.kvar <= 0.0 {
+        if u.pos.y < mark.max(vat) + 0.15 || vagg.is_some() || u.kvar <= 0.0 {
             let nara = u.pos.y - mark.max(vat) < if u.fien || u.el == Some(El::Luft) { 3.5 } else { 0.3 };
             if let (Some(el), true) = (u.el, nara && (!u.fien || el_tander(u.el))) { self.element_pa_mark(u.rum, u.pos, el, 0, u.part, u.lakning); }
             self.ljud(u);

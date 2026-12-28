@@ -43,18 +43,25 @@ pub fn pvp_faktor(a: &Part, b: &Part) -> f32 {
 /// Är detta att jaga nybörjare?
 pub fn ar_overgrepp(a: &Part, b: &Part, z: Zon) -> bool { !b.markt && z == Zon::Ytan && a.styrka - b.styrka > SKYDD_GRANS }
 
+const HANDRADIE: f32 = 0.065;
+
 /// Kontroll med korta steg så att även en tunn port stoppar en hand.
 /// Målet får ligga precis på en yta, exempelvis ett stycke is.
 pub fn inom_rackhall(o: &Omgivning, a: Vec3, b: Vec3) -> bool {
+    forsta_stopp(o, a, b).is_none()
+}
+
+/// Även ett hinder som stoppar kastet kan själv vara brännbart.
+pub fn forsta_stopp(o: &Omgivning, a: Vec3, b: Vec3) -> Option<Vec3> {
     let n = (a.distance(b) / 0.12).ceil().max(1.) as i32;
     let mut hinder = vec![];
     for i in 1..=n {
         let q = a.lerp(b, i as f32 / n as f32);
-        if q.y < o.mark(q) { return false; }
-        o.hinder(q, 0.065, &mut hinder);
-        if hinder.iter().any(|h| q.y > h.y0 && q.y < h.y1) { return false; }
+        if q.y < o.mark(q) { return Some(q); }
+        o.hinder(q, HANDRADIE, &mut hinder);
+        if hinder.iter().any(|h| q.y > h.y0 && q.y < h.y1) { return Some(q); }
     }
-    true
+    None
 }
 
 /// Både spelarens hand och följarens måste nå en verklig källa.
@@ -65,7 +72,11 @@ pub fn hamta_material(o: &Omgivning, p: Vec3, sikte: Vec3) -> Option<(El, Option
     let mut prova = |q: Vec3, el: El, radie: f32| {
         let d = q.distance(p);
         if d > 1.65 + radie || fast.is_some_and(|f| d >= f.0) { return; }
-        let kant = q + Vec3::Y * 0.7 + (p - q).normalize_or_zero() * radie.min(d);
+        // Kristallens kollisionsyta är lodrät. Mät till ytan i markplanet
+        // så att handen tangerar kristallen även på en sluttning.
+        let mot = (p - q).with_y(0.);
+        let yta = if el == El::Kold { radie + HANDRADIE + 0.001 } else { radie };
+        let kant = q + Vec3::Y * 0.7 + mot.normalize_or_zero() * yta.min(mot.length());
         if inom_rackhall(o, hand, kant) { fast = Some((d, el)); }
     };
     match o.rum {
@@ -80,9 +91,16 @@ pub fn hamta_material(o: &Omgivning, p: Vec3, sikte: Vec3) -> Option<(El, Option
         }),
         crate::instans::Rum::Instans(i) => for (el, q) in i.kallor() { prova(q, el, 0.75) },
     }
-    if let Some((_, el)) = fast { return Some((el, None)); }
+    // Rikta ner handen mot ett markfält för att välja det framför
+    // en lägereld eller åskväxt som råkar stå bakom ryggen.
+    let ner = sikte.y < -0.3;
+    if !ner && let Some((_, el)) = fast { return Some((el, None)); }
     let fram = Vec3::new(sikte.x, 0., sikte.z).normalize_or_zero();
-    for d in [0., 0.75, 1.5] {
+    let avstand = if ner {
+        let d = ((1. - sikte.y * sikte.y).max(0.).sqrt() / -sikte.y).min(1.5);
+        [d, 0.75, 0.]
+    } else { [0., 0.75, 1.5] };
+    for d in avstand {
         let q = p + fram * d;
         let y = o.mark(q).max(o.vatten(q));
         if (p.y - y).abs() > 1.35 { continue; }
@@ -92,7 +110,7 @@ pub fn hamta_material(o: &Omgivning, p: Vec3, sikte: Vec3) -> Option<(El, Option
         let Some(el) = rest.or_else(|| o.marktyp(q).material()) else { continue };
         if inom_rackhall(o, hand, q.with_y(y + 0.1)) { return Some((el, rest.map(|_| r))); }
     }
-    None
+    fast.map(|(_, el)| (el, None))
 }
 
 /// Kroppens gränser just nu, med eller utan riddjur. Samma svar i klient och server.

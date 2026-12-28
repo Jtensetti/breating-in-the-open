@@ -238,11 +238,11 @@ impl Hjarna {
         i.yaw = d.x.atan2(d.z); i.pitch = (d.y / d.length().max(0.1)).asin(); self.sikte = vec2(i.yaw, i.pitch);
         // Sikta över målet för att kompensera fallet. En urladdning
         // kräver att spetsen kommer ända fram.
-        let avstand = match el { El::Blixt => 1.4, El::Vatten => 4.8, _ => 7.5 };
+        let avstand = match el { El::Blixt => 1.4, El::Vatten | El::Luft => 4.8, _ => 7.5 };
         if l > avstand || !fri { self.ga(s, mal, i, dt); i.yaw = self.sikte.x; return false; }
         self.lat = 0.4;
         if !s.jag.kit.i_hand().is_some_and(|e| duger(el, e) && s.jag.kit.har(e)) { i.knappar |= self.tryck(knapp::BYT); return false; }
-        if let Some(e) = s.jag.kit.i_hand() && e != El::Blixt {
+        if let Some(e) = s.jag.kit.i_hand() && !matches!(e, El::Blixt | El::Luft) {
             let (fart, _) = crate::verktyg::bana(e, 1.);
             let tid = (d.length() - 0.68).max(0.) / fart;
             i.pitch = (d.y + 0.5 * crate::kropp::G * tid * tid).atan2((vec2(d.x, d.z).length() - 0.68).max(0.1));

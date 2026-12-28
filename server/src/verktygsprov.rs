@@ -299,3 +299,57 @@ fn tunn_vagg_stoppar_bade_hand_och_kort_flygsteg() {
         assert_eq!(hamta_material(&o, p, Vec3::Z).is_some(), fri);
     }
 }
+
+#[test]
+fn titta_ner_for_att_valja_vatten_vid_elden() {
+    let p = vec3(126., 330., 297.5);
+    let mut s = varld(p, TOM, [0; 5]);
+    s.element_pa_mark(0, p + Vec3::Z, El::Vatten, 0, None, 1.);
+    sikta(&mut s, PI, 0.);
+    hall(&mut s, knapp::FYLL, 1);
+    assert_eq!(valt(&s), 2);
+    hall(&mut s, 0, 1);
+    sikta(&mut s, 0., -0.7);
+    hall(&mut s, knapp::FYLL, 1);
+    assert_eq!(valt(&s), FLASKA);
+    assert_eq!(mangd(&s), [0, 3, 1, 0, 0]);
+}
+
+#[test]
+fn glod_tander_rankan_utan_att_traffa_bakom_den() {
+    for d in [1.65, 2.9, 5.] {
+        let mut s = varld(TORRT, 2, [0, 1, 0, 0, 0]);
+        let p = TORRT + Vec3::Z * d;
+        let mut ranka = Varelse::ny(8, Sort::Ranka, 0, p);
+        ranka.yaw = std::f32::consts::FRAC_PI_2;
+        s.lagg_till(ranka);
+        s.lagg_till(Varelse::ny(9, Sort::Ranka, 0, p + Vec3::Z * 2.8));
+        hall(&mut s, knapp::BRUKA, 11);
+        assert!(s.v[1].st.brand > 0., "avstånd {d}");
+        assert_eq!(s.v[2].st.brand, 0.);
+        assert_eq!(kast(&s), [El::Eld]);
+    }
+}
+
+#[test]
+fn skopa_vid_kristallens_yta_men_inte_genom_vaggen() {
+    use karna::varld::{Hinder, NEDRE, hojd_under};
+    use karna::kropp::Omgivning;
+    use karna::strid::hamta_material;
+    // Den nordöstra kristallen i The Flour Vault utanför hissens tryckficka.
+    let a = std::f32::consts::FRAC_PI_3;
+    let v = karna::vec2(a.sin(), -a.cos());
+    let plats = NEDRE + v * 13.35;
+    let p = vec3(plats.x, hojd_under(plats.x, plats.y), plats.y);
+    let fram = vec3(v.x, 0., v.y);
+    let mut s = varld(p, TOM, [0; 5]);
+    let q = p + fram * 0.5;
+    let h = [Hinder::cyl(q.x, q.z, 0.12, p.y - 2., p.y + 2.)];
+    let o = Omgivning { varld: &s.varld, rum: s.rum_av(0), tid: 0.,
+        extra: &h, falt: &|_, _| None, borta: &|_| false };
+    assert_ne!(hamta_material(&o, p, fram), Some((El::Kold, None)));
+    sikta(&mut s, std::f32::consts::PI - a, 0.);
+    hall(&mut s, knapp::FYLL, 1);
+    assert_eq!(valt(&s), SKOPA);
+    assert_eq!(mangd(&s)[El::Kold as usize], 3);
+}

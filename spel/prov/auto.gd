@@ -23,6 +23,7 @@ func _ready() -> void:
 		"lek": lek.call_deferred()
 		"titta": titta.call_deferred()
 		"klient": klientprov.call_deferred()
+		"aterbesok": aterbesok.call_deferred()
 		"resa": resa.call_deferred()
 		"genomspelning": genomspelning.call_deferred()
 func bild(namn: String) -> void:
@@ -166,6 +167,25 @@ func _handprov() -> void:
 			await _verktygstryck("bruka")
 			krav("tom glödtång förblir tom", spel.forut.mangd == tomt and spel.forut.vila <= 0 and ljud == int(Ljud.spelade.get("bruka", 0)))
 
+# Bara ett återbesök i en separat provvärld skapad av klientprovet.
+func aterbesok() -> void:
+	if not FileAccess.file_exists("user://min.varld") or not val.has("id") or not val.has("x") or not val.has("z"):
+		spel.avsluta(1)
+		return
+	await borja("Knappen")
+	await vanta(2.0)
+	var pos: Vector3 = spel.varld.pos()
+	var sparad := Vector2(float(val.x), float(val.z))
+	krav("samma spelare efter byte av version", spel.forut.id == int(val.id))
+	krav("sparad position vid återkomst", Vector2(pos.x, pos.z).distance_to(sparad) < 0.2)
+	krav("inget lagrat i verktygen vid ny inloggning", spel.forut.verktyg == 0 and spel.forut.mangd == [0, 0, 0, 0, 0])
+	krav("gamla bindningar för Q och höger mus följer med", Val.bindningar.hamta[0] == ["t", KEY_J] and Val.bindningar.bruka[0] == ["t", KEY_K])
+	await _verktygstryck("byt")
+	await _verktygstryck("bruka")
+	krav("återvändaren kan använda bälgen", spel.forut.verktyg == 1 and spel.forut.vila > 0 and Ljud.spelade.has("puff_luft"))
+	print("ÅTERBESÖK %s: %d av %d krav" % ["KLART" if antal_fel == 0 else "MISSLYCKAT", antal_krav - antal_fel, antal_krav])
+	spel.avsluta(0 if antal_fel == 0 else 1)
+
 func lek() -> void:
 	start_ms = Time.get_ticks_msec()
 	tempo = 1.0
@@ -224,9 +244,16 @@ func fel(t: String) -> void:
 func spela_mot(mal: String, plats: Vector3, klart: Callable, max_s: float, kort := "", valj_folk := true) -> bool:
 	RenderingServer.render_loop_enabled = false
 	var t0 := Time.get_ticks_msec(); var sist := 0.0; var kort_t := t0 + 5000; var nr := 0; var bosskort := false
+	var nasta_logg := t0 + 15000
 	while Time.get_ticks_msec() - t0 < max_s * 1000.0 / tempo * 2.0:
 		await get_tree().process_frame
-		if not spel.inne: continue
+		if not spel.inne:
+			slapp()
+			logg("tappade anslutningen på väg mot %s" % plats)
+			return false
+		if Time.get_ticks_msec() >= nasta_logg:
+			nasta_logg += 15000
+			logg("%s mot %s · vid %s · rum %s · läge %s · meny %s" % [mal, plats, spel.varld.pos(), spel.forut.mall, spel.forut.lage, spel.menyer.skarm])
 		if klart.call(): slapp(); return true
 		var j: Dictionary = spel.forut
 		if resprov and not flygbild and j.lage == 2 and j.pos.y < 300.0:
@@ -320,6 +347,7 @@ func rensa(mall: int) -> void:
 			await vanta(0.1)
 	else: spel.menyer.stang_allt()
 	await vanta(1.0)
+	if spel.forut.mall >= 0: await fel("kom inte ut ur " + namn)
 ## Knappen på samma rad som en text i en lista, framrullad så att musen når den.
 func radknapp(text: String, t: String) -> Button:
 	for b in spel.menyer.innehall.find_children("*", "Button", true, false):

@@ -71,6 +71,16 @@ python3 -B tools/desktop/prova_macos.py build/macos/Veyr-Etapp-2-macOS.zip
 
 Varje körning får ett eget tillfälligt hem med både `HOME` och `CFFIXED_USER_HOME`. Verktyget kontrollerar att en egen värld har skapats där. Det skriver ut arkivets SHA-256 och motorns loggar för klient, verktyg vid bäcken, gruppresa och handel. Standardläget kör proven i följd. Med `--parallellt` körs högst tre Godot-processer på samma gång. Ingen av körningarna kan ersätta en grafisk granskning. Kör mätning av kapacitet separat.
 
+## Återbesök med en äldre karaktär
+
+Bygg först ett eget lokalt arkiv från revision `ae514ee` och ett från den nya versionen. Ange de två sökvägarna i den ordningen.
+
+```sh
+python3 -B tools/desktop/prova_aterbesok.py build/gammal/Veyr-Etapp-2-macOS.zip build/ny/Veyr-Etapp-2-macOS.zip
+```
+
+Programmet packar upp, kontrollerar och kör båda apparna. Ett enda tillfälligt hem används för de båda starterna. Den första klienten skapar Knappen och en sparvärld. Provet väljer J och K i det gamla inställningsformatet. Den nya klienten återvänder till sparplatsen och provar bälgen. Programmet jämför identitet, frön och saldon och kör integritetskontroll på databasen efter varje avslut. Kör provet för sig eftersom det gamla klientprovet också använder en bestämd testport.
+
 ## Lokal förhandsgranskning inför Steam
 
 [steam_preview.py](steam_preview.py) skriver fyra VDF-filer för lokal granskning. Ge skriptet en ren byggrot med katalogerna `linux/`, `windows/` och `macos/`. Lägg den önskade appkopian i `macos/Breathing in the open.app`. Använd ett POSIX-system som bevarar körbitarna. Följande exempel förutsätter att miljövariablerna innehåller de numeriska ID:n som hör till spelet och de tre depåerna i Steamworks.
