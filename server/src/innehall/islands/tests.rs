@@ -1,0 +1,227 @@
+use super::*;
+use crate::sim::Sp;
+use karna::kropp::{Lage, knapp};
+use std::{collections::HashSet, time::Instant};
+
+#[test]
+fn island_rounds_have_safe_footing_and_one_cell_owner() {
+    let start = Instant::now();
+    let mut ids = HashSet::new();
+    let mut cells = HashSet::new();
+    let traders = OAR.len();
+    let mut animals = 0;
+    for i in 0..OAR.len() {
+        let merchant = routes(i)
+            .first()
+            .unwrap_or_else(|| panic!("no worker on island {i}"));
+        assert_eq!(merchant.sort, Sort::Folk);
+        let stall = landmarks(i)
+            .iter()
+            .find(|o| o.sort == Objekt::Trade && (o.id >> 8 & 255) == i as u32)
+            .unwrap_or_else(|| panic!("missing trade prop {i}"));
+        assert!(
+            merchant.start.distance(stall.pos) <= 4.3,
+            "worker too far from stall {i}"
+        );
+        // Spindle Reach has bare stone, a vent, a stall and no safe pasture.
+        if i != 14 {
+            assert!(
+                routes(i).iter().any(|a| a.sort == island_story(i).wildlife),
+                "no grazing on island {i}"
+            );
+        }
+        let yard = Yard::new(i);
+        let (x, z, _, _) = OAR[i];
+        for (slot, round) in routes(i).iter().enumerate() {
+            let key = id(i, slot);
+            assert!(ids.insert(key));
+            if round.sort != Sort::Folk {
+                assert_eq!(round.sort, island_story(i).wildlife);
+                animals += 1;
+            }
+            let cell = Cell::vid(0, round.start);
+            cells.insert(cell);
+            for k in 0..=40 {
+                let p = round.start.lerp(round.end, k as f32 / 40.);
+                let q = xz(p) - vec2(x, z);
+                assert_eq!(Cell::vid(0, p), cell, "{i}/{slot} at {p}");
+                assert!(yard.clear(q, round.sort.def().r), "{i}/{slot} at {p}");
+                assert!(
+                    o_yta(p.x, p.z).is_some_and(|h| (h - (OAR[i].2 + o_relief(i, q))).abs() < 0.01)
+                );
+            }
+        }
+    }
+    let mut loaded = HashSet::new();
+    for cell in &cells {
+        let mut profiles = vec![];
+        populate(*cell, &mut profiles);
+        for b in profiles {
+            assert!(loaded.insert(b.id));
+        }
+    }
+    assert_eq!(ids, loaded);
+    println!(
+        "{} traders, {} other workers and {} grazing animals, {} cells in {:?}",
+        traders,
+        ids.len() - traders - animals,
+        animals,
+        cells.len(),
+        start.elapsed()
+    );
+    assert!(animals >= 165);
+}
+
+fn spawn(sim: &mut Sim, island: usize, slot: usize) -> u64 {
+    let path = &routes(island)[slot];
+    let key = id(island, slot);
+    let b = Bo {
+        id: key,
+        sort: path.sort,
+        pos: path.start,
+        nr: 0,
+        folk: None,
+    };
+    let e = super::super::ny_bo(sim, &b);
+    sim.lagg_till(e);
+    key
+}
+
+fn visitor(sim: &mut Sim, pos: Vec3) {
+    let mut player = Varelse::ny(7, Sort::Spelare, 0, pos);
+    player.sp = Some(Box::new(Sp::ny(Default::default(), 1, 1, 1)));
+    player.nystat(sim.tid);
+    sim.lagg_till(player);
+}
+
+#[test]
+fn island_offer_requires_a_live_conversation_near_the_right_worker() {
+    let mut sim = Sim::ny(1);
+    let trader = spawn(&mut sim, 23, 0);
+    let p = sim.v[sim.ix[&trader]].k.pos;
+    visitor(&mut sim, p + Vec3::X);
+    let mut offer = Offer::default();
+    assert!(!offer.accept(23, &sim, 7));
+    sim.v[1].ind.knappar = knapp::ANVAND;
+    sim.steg();
+    let reply = sim.till.iter().find(|(to,m)| *to == 7 && matches!(m,
+            TillKlient::Tal{vem,nyckel} if vem == island_story(23).worker && nyckel == "island_23"
+        )).expect("a real Use input must open the named worker's offer").1.clone();
+    assert_eq!(sim.v[0].stat.namn, island_story(23).worker);
+    let stock = || TillKlient::Tal {
+        vem: "Ash".into(),
+        nyckel: "tal_folk_0".into(),
+    };
+    offer.hear(&reply);
+    assert!(offer.accept(23, &sim, 7));
+    assert!(!offer.accept(23, &sim, 7), "duplicate in the same tick");
+    offer.hear(&reply);
+    assert!(!offer.accept(24, &sim, 7));
+    offer.hear(&reply);
+    offer.hear(&stock());
+    assert!(!offer.accept(23, &sim, 7));
+    offer.hear(&reply);
+    sim.v[1].k.pos -= Vec3::Y * 200.;
+    assert!(
+        !offer.accept(23, &sim, 7),
+        "same map position on the ground"
+    );
+    sim.v[1].k.pos = p + Vec3::X;
+    assert!(
+        !offer.accept(23, &sim, 7),
+        "failed attempts consume the offer"
+    );
+    offer.hear(&reply);
+    sim.v[1].sp.as_mut().unwrap().nere = 3.;
+    assert!(!offer.accept(23, &sim, 7), "incapacitated");
+    sim.v[1].sp.as_mut().unwrap().nere = 0.;
+    offer.hear(&reply);
+    sim.v[0].hp = 0.;
+    assert!(!offer.accept(23, &sim, 7), "worker gone");
+}
+
+#[test]
+fn island_trade_survives_a_cell_boundary_but_requires_recent_sight() {
+    let mut owner = Sim::ny(1);
+    let key = spawn(&mut owner, 23, 0);
+    owner.bygg_syn();
+    let speaker = owner.syn[0].s.clone();
+    let mut neighbour = Sim::ny(2);
+    visitor(&mut neighbour, speaker.pos + Vec3::X);
+    neighbour.spoken.insert(key, (speaker, 1, neighbour.tid));
+    neighbour.v[0].ind.knappar = knapp::ANVAND;
+    neighbour.steg();
+    let mut offer = Offer::default();
+    for (to, message) in &neighbour.till {
+        if *to == 7 {
+            offer.hear(message);
+        }
+    }
+    let mut stale = Offer(offer.0);
+    assert!(offer.accept(23, &neighbour, 7));
+    neighbour.tid += 2.;
+    assert!(!stale.accept(23, &neighbour, 7));
+}
+
+#[test]
+fn island_spring_extinguishes_a_burning_animal() {
+    let mut sim = Sim::ny(1);
+    let spring = island_spring(23).unwrap();
+    let p = surface(23, spring.line(0.61));
+    assert!(spring_water(p).is_some_and(|y| y > p.y + 0.04));
+    let mut e = Varelse::ny(9, Sort::Flotare, 0, p);
+    e.st.brand = 4.;
+    sim.lagg_till(e);
+    sim.steg();
+    assert_eq!(sim.v[0].st.brand, 0.);
+    assert!(sim.v[0].st.blot > 5.);
+}
+
+#[test]
+fn island_simulation_walks_and_grazes_without_leaving_the_ground() {
+    let mut sim = Sim::ny(1);
+    for i in 0..OAR.len() {
+        for slot in 0..routes(i).len() {
+            spawn(&mut sim, i, slot);
+        }
+    }
+    let start = sim.v.iter().map(|e| e.k.pos).collect::<Vec<_>>();
+    let mut moved = vec![0f32; start.len()];
+    let mut slowest = vec![];
+    let mut faults = vec![];
+    for tick in 0..900 {
+        let time = Instant::now();
+        sim.steg();
+        if tick > 30 {
+            slowest.push(time.elapsed().as_secs_f64() * 1000.);
+        }
+        assert_eq!(sim.v.len(), start.len());
+        for (j, e) in sim.v.iter().enumerate() {
+            let p = e.k.pos;
+            moved[j] = moved[j].max(xz(start[j]).distance(xz(p)));
+            if (e.k.lage != Lage::Mark
+                || Cell::vid(0, p) != Cell::vid(0, e.hem)
+                || o_hojd(p).is_none_or(|ground| (p.y - ground).abs() > 0.03))
+                && faults.len() < 5
+            {
+                faults.push((identity(e), e.sort, tick, p, e.k.lage));
+            }
+        }
+    }
+    slowest.sort_by(f64::total_cmp);
+    let idle: Vec<_> = moved
+        .iter()
+        .enumerate()
+        .filter(|(_, m)| **m < 1.)
+        .map(|(j, _)| identity(&sim.v[j]))
+        .collect();
+    println!(
+        "{} simultaneous island bodies, {} mobile, 900 ticks (30 s), median {:.3} ms, p95 {:.3} ms",
+        start.len(),
+        start.len() - idle.len(),
+        slowest[slowest.len() / 2],
+        slowest[slowest.len() * 95 / 100]
+    );
+    assert!(faults.is_empty(), "lost footing: {faults:?}");
+    assert!(idle.is_empty(), "idle: {idle:?}");
+}

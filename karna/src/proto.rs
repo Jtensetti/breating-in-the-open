@@ -40,6 +40,22 @@ pub enum Kmd {
     /// Klienten är redo att byta till den nya servern.
     Framme,
     Arbete { nr: u8, svar: crate::uppdrag::Svar },
+    /// Accept the current worker's offer. Only the island index comes from the client.
+    Barter(u16),
+}
+
+/// The UI and the ledger both quote one unit of the worker's local material.
+/// A timber-to-berries round trip always costs more than it returns.
+pub fn barter_terms(island: usize) -> Option<(Sak, u16, Sak)> {
+    crate::varld::OAR.get(island)?;
+    let reward = crate::island_life::island_story(island).material;
+    let (price, count) = match reward {
+        Sak::Bar => (Sak::Tra, 1),
+        Sak::Tra | Sak::Sten | Sak::Vass => (Sak::Bar, 2),
+        Sak::Malm | Sak::Frostglas => (Sak::Bar, 4),
+        _ => return None,
+    };
+    Some((price, count, reward))
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]

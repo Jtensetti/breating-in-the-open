@@ -29,6 +29,8 @@ static func _flyg(prov: Node, brunn: Vector3, mal: Vector3, namn: String, hearth
 	var topp: float = maxf(brunn.y + 13., mal.y + 16. + 0.23 * prov.platt(brunn, mal))
 	if hearth: topp = brunn.y + 14.5
 	var stiger := true
+	var diving := false
+	var final_approach := false
 	var glid := false
 	var foto := false
 	var hogst := brunn.y
@@ -52,11 +54,22 @@ static func _flyg(prov: Node, brunn: Vector3, mal: Vector3, namn: String, hearth
 		var sikte := brunn if stiger else mal
 		var d := Vector2(sikte.x - p.x, sikte.z - p.z)
 		# Release directional input early to give the wing room to slow down.
-		var styr := d - Vector2(fart.x, fart.z) * 0.43
+		var travel := Vector2(fart.x, fart.z)
+		var styr := d - travel * 0.43
 		if styr.length() < 0.85: styr = Vector2.ZERO
-		var dyk := not stiger and d.length() < 5. and p.y > mal.y + 17.
+		# Brake over the landing before folding the wing. At diving speed
+		# leave half a second of descent plus clearance for the flare.
+		var height := p.y - mal.y
+		var pull_up := maxf(17., 5. - 0.5 * fart.y)
+		if diving and (height <= pull_up or d.length() > 3.5):
+			diving = false
+			final_approach = true
+			if prov.val.has("trace"): prov.logg("opening wing at %s, velocity %s" % [p, fart])
+		elif not diving and not final_approach and not stiger and height > pull_up and d.length() < 3. and travel.length() < 4.:
+			diving = true
+			if prov.val.has("trace"): prov.logg("folding wing at %s, velocity %s" % [p, fart])
 		var pitch := -0.15 if stiger else clampf(atan2(mal.y - p.y, d.length()), -0.8, 0.12)
-		prov.styr({"dir": styr, "yaw": riktning, "pitch": pitch, "knappar": 0 if dyk else 1})
+		prov.styr({"dir": styr, "yaw": riktning, "pitch": pitch, "knappar": 0 if diving else 1})
 		if not foto and not stiger and d.length() < (45. if hearth else 88.) and spel.forut.lage == 2:
 			foto = true
 			prov._boka_flygkort("hav_" + namn + "_glide")
@@ -147,6 +160,27 @@ static func kor(prov: Node) -> void:
 		await _detour(prov, start)
 		return
 	await _flyg(prov, start, Vector3(-60.3,352,318.28), "23")
+	if prov.val.has("harbours"):
+		var game: Node = prov.spel
+		prov.styr({"dir":Vector2.ZERO,"yaw":2.76,"pitch":-0.18,"knappar":0})
+		await prov.vanta(0.65)
+		await prov.bild("sawtooth")
+		var west := Vector3(-55.,352.,296.)
+		await prov._walk_square(west,1.3,18.)
+		prov.styr({"dir":Vector2.ZERO,"yaw":2.02,"pitch":-0.25,"knappar":0})
+		await prov.vanta(0.55)
+		await prov.bild("spring")
+		await prov._walk_square(Vector3(-54.,352.,293.8),0.7)
+		await prov._walk_square(Vector3(-50.44,352.,293.8),0.65)
+		prov.krav("standing on the bridge above the spring",game.forut.lage==0 and game.varld.pos().y>353.)
+		prov.styr({"dir":Vector2.ZERO,"yaw":3.14,"pitch":-0.25,"knappar":0})
+		await prov.vanta(0.55)
+		await prov.bild("springhead")
+		await prov._walk_square(Vector3(-46.6,352.,293.8),0.85)
+		prov.krav("reached the eastern bank",game.forut.lage==0 and prov.fall==0)
+		prov.styr({"dir":Vector2.ZERO,"yaw":-1.42,"pitch":-0.19,"knappar":0})
+		await prov.vanta(0.55)
+		await prov.bild("return_bank")
 	if prov.val.has("harvest") or prov.val.has("skord"): await _bryt(prov)
 	if prov.val.has("onward") or prov.val.has("vidare"):
 		var byte := Vector3(-60.7,352,299.9)

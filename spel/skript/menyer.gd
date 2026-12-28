@@ -684,6 +684,30 @@ func antal(sak: int) -> int:
 		if int(s[0]) == sak: return int(s[1])
 	return 0
 func saknamn(s: int) -> String: return spel.tabeller.saker[s].namn[Text.EN] if spel.tabeller.saker.has(s) else "?"
+# Local stories carry no marker or journal obligation. Trade is a separate
+# choice. The server verifies this conversation and the worker's distance.
+func island_visit(index: int, name_tag: String) -> void:
+	var islands: Array = spel.tabeller.atlas.oar
+	if index < 0 or index >= islands.size() or not spel.inne: return
+	var island: Array = islands[index]
+	var terms: Dictionary = island[5]
+	if terms.worker != name_tag: return
+	var v := _panel("island",500,name_tag)
+	v.get_parent().size_flags_horizontal = Control.SIZE_SHRINK_END
+	v.add_child(_text("%s · %s" % [terms.work,island[0]],16,Color("f1c97e"),true))
+	var lines := _rulle(134.)
+	v.add_child(lines.get_meta("rulle"))
+	lines.add_child(_text(terms.line,19,LJUS,true))
+	var options := HFlowContainer.new()
+	v.add_child(options)
+	var trade := _knapp(Text.t("island_deal",[terms.count,saknamn(terms.give),saknamn(terms.receive)]),func():
+		stang_allt()
+		spel.kmd({"Barter":index}))
+	trade.disabled = antal(terms.give) < terms.count
+	options.add_child(_knapp(Text.t("ar_hej"),stang_allt))
+	options.add_child(trade)
+	_fokus.call_deferred(options)
+
 # Speaking to a resident never accepts a job or places a marker.
 const TEACHERS := [0,1,2,3,4,5,6,7,8,9]
 func _point_ahead(v: Container, nr: int) -> void:

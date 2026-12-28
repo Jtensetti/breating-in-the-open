@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check English game copy, format arguments, controls and server messages."""
+"""Check English game copy, island stories, format arguments, controls and server messages."""
 import json
 import re
 import sys
@@ -156,6 +156,53 @@ def check_names():
     return len(pairs)
 
 
+def check_stories():
+    # Follow the same book order and row boundaries as island_story(). A
+    # directory glob would put the east coast before the starting islands.
+    source = rust("karna/src/island_life.rs")
+    books = extract(r"const BOOKS:.*?=\s*\[(.*?)\];", source, "island story books")
+    paths = re.findall(r'include_str!\(\s*' + STRING + r'\s*\)', books)
+    if not paths:
+        raise ValueError("No island story books included")
+    motifs = extract(r"match motif\s*\{(.*?)\b_\s*=>", source, "island scenes")
+    scenes = set(re.findall(STRING + r'\s*=>', motifs))
+    chart = rust("karna/src/varld/skargard.rs")
+    total = int(extract(r"const OAR:\s*\[[^;]+;\s*(\d+)\s*\]", chart, "island count"))
+    if total < 176:
+        errors.append(f"Expected at least 176 charted islands, found {total}")
+
+    seen = {key: {} for key in ("name", "worker", "line")}
+    count = 0
+    for path in paths:
+        for number, row in enumerate(read(Path("karna/src") / path).splitlines(), 1):
+            place = f"{path}:{number} (island {count})"
+            fields = row.split("|")
+            if len(fields) != 7:
+                errors.append(f"{place} needs seven fields, found {len(fields)}")
+            else:
+                index, name, worker, work, motif, tint, line = fields
+                if index != str(count):
+                    errors.append(f"{place} has out-of-order ID {index!r}")
+                for key, value in (("name", name), ("worker", worker), ("work", work), ("line", line)):
+                    english(f"{place} {key}", value)
+                    if value != value.strip():
+                        errors.append(f"{place} {key} has leading or trailing whitespace")
+                    if key in seen:
+                        first = seen[key].setdefault(value.casefold(), place)
+                        if first != place:
+                            errors.append(f"{place} repeats the {key} from {first}")
+                if not 45 <= len(line) <= 165:
+                    errors.append(f"{place} dialogue needs 45–165 characters, found {len(line)}")
+                if motif not in scenes:
+                    errors.append(f"{place} has unknown scene {motif!r}")
+                if not re.fullmatch(r"[a-fA-F0-9]{6}", tint):
+                    errors.append(f"{place} needs a six-digit RGB colour, found {tint!r}")
+            count += 1
+    if count != total:
+        errors.append(f"Expected {total} island stories in chart order, found {count}")
+    return count
+
+
 def check_jobs(labels, keys):
     # Residents use add(&mut v, number, ...). The twelve ports add ordered tuples.
     source = rust("karna/src/uppdrag.rs")
@@ -208,13 +255,15 @@ def main():
     keys.update(server_keys())
     names = check_names()
     jobs = check_jobs(labels, keys)
+    stories = check_stories()
     for key in sorted(keys - labels.keys()):
         if key.endswith("_") and any(k.startswith(key) for k in labels):
             continue
         errors.append(f"Missing English label {key}")
     for error in errors:
         print(f"ERROR {error}")
-    print(f"English game copy · {len(labels)} labels · {names} paired names · {jobs} jobs · {len(errors)} errors")
+    print(f"English game copy · {len(labels)} labels · {names} paired names · {jobs} jobs · "
+          f"{stories} island stories · {len(errors)} errors")
     return int(bool(errors))
 
 

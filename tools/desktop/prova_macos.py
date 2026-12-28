@@ -27,7 +27,22 @@ PROV = {
 }
 
 
+ISLAND_ROUTES = {
+    "islander": [
+        "all 176 islands have distinct names", "the worker offers an optional trade",
+        "listening costs nothing", "the worker offers an optional trade",
+        "one exchange at the displayed rate", "no pledge, job or bearing",
+        "crossed the mill threshold", "reopened indoors with the traded goods",
+        "left the same doorway on foot",
+    ],
+    "harbours": [
+        "gained altitude on the wing", "landed without taking damage",
+        "standing on the bridge above the spring", "reached the eastern bank",
+    ],
+}
 EXPEDITIONS = {
+    "islander": (["islander"], 9, ISLAND_ROUTES["islander"][-1]),
+    "harbours": (["hav", "harbours"], 4, ISLAND_ROUTES["harbours"][-1]),
     "coast": (["coast", "tempo=4"], 12, "cold ground retires outside the active set"),
     "revisit": (["norr", "hearth", "revisit"], 9, "returned unpledged to the same bridge"),
     "south": (["hav", "south", "tempo=2"], 35, "Joby paid the same traveller"),
@@ -60,7 +75,8 @@ def hel_resa(logg):
 def godkant(namn, logg):
     _, minst, slut = CASES[namn]
     typ = {"klient": "CLIENT", "hav": "HAV", "arbete": "JOURNAL", "origins": "ORIGINS", "lek": "TOOLS", "norr": "NORTH", "hearth": "HEARTH",
-           "coast": "COAST", "revisit": "HEARTH", "south": "DETOUR"}.get(namn, "JOURNEY")
+           "coast": "COAST", "revisit": "HEARTH", "south": "DETOUR",
+           "islander": "ISLANDER", "harbours": "HAV"}.get(namn, "JOURNEY")
     resultat = re.findall(rf"^{typ} DONE: (\d+) of (\d+) checks$", logg, re.M)
     mandatory = {
         "lek": ["a fire teaches lift before meeting Orla", "the cooking fire lifts a wing before an ember is thrown"],
@@ -76,7 +92,10 @@ def godkant(namn, logg):
         labels = [line[6:] for line in logg.splitlines() if line.startswith("  ok  ")]
         if len(labels) != minst or labels[-1] != slut or "lost connection" in logg:
             return False
-        if namn == "coast":
+        if namn in ISLAND_ROUTES:
+            if labels != ISLAND_ROUTES[namn] or resultat != [(str(minst), str(minst))]:
+                return False
+        elif namn == "coast":
             ports = ["Greasewater", "Ladles", "Greasewater return"]
             if [x.removeprefix("arrived on foot at ") for x in labels if x.startswith("arrived on foot at ")] != ports:
                 return False
@@ -109,7 +128,7 @@ def godkant(namn, logg):
             return False
     return (len(resultat) == 1 and int(resultat[0][0]) == int(resultat[0][1]) >= minst
             and "  ok  " + slut in logg
-            and not re.search(r"ERROR:|FAILED|^\s*FAIL ", logg, re.M))
+            and not re.search(r"ERROR:|FAILED|^\s*FAIL |panicked|lost connection", logg, re.M))
 
 
 def langkorning(kommando, katalog, env, starttid=45, maxtid=1200):
@@ -172,7 +191,7 @@ def main():
     parser.add_argument("arkiv", metavar="archive", type=Path, help="A local Veyr-Stage-2-macOS.zip. This runs the game.")
     parser.add_argument("--parallellt", action="store_true", help="Run tests in parallel.")
     route = parser.add_mutually_exclusive_group()
-    route.add_argument("--expeditions", action="store_true", help="Run the coast and two return flights with fresh saves.")
+    route.add_argument("--expeditions", action="store_true", help="Run the coast, return flights, trade, indoor save and spring crossing with fresh saves.")
     route.add_argument("--bara-genomspelning", action="store_true", help="Run only the complete four-pillar journey at four times speed.")
     args = parser.parse_args()
     if sys.platform != "darwin":
@@ -191,7 +210,7 @@ def main():
             return 0 if kor(program, rot, "genomspelning") else 1
         with ThreadPoolExecutor(max_workers=3 if args.parallellt else 1) as pool:
             jobb = {n: pool.submit(kor, program, rot, n) for n in (EXPEDITIONS if args.expeditions else PROV)}
-            utfall = {n: jobb[n].result() for n in PROV}
+            utfall = {n: task.result() for n, task in jobb.items()}
         for n, ok in utfall.items():
             print(n, "OK" if ok else "FAIL")
         return 0 if all(utfall.values()) else 1

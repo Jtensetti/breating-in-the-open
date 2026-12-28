@@ -1,47 +1,86 @@
 # The High Drift in Stage 2
 
-## From Reedwake to The Hem
-
-The first landing north of Kite’s End offers two kinds of lift. While the grates are quiet, stand beside Fen’s cooking pot, jump and keep the wing open. Stay above the coals until you can see across The Hem. Turn east and aim for open grass, away from the hearth. For the climb to Cinder Fold, use the pressure wave through the grate.
-
-A tended fire produces a narrow column of hot air. At the centre of a standard hearth the air rises at 7.6 metres per second. A glider sinks relative to that air. Lift fades towards the rim at 2.6 metres and the top at 18 metres. Smaller fires have shorter columns. Walking over the same ground leaves both feet down. An island fire has no effect on a traveller below it.
+**For a first trip west, launch from the east side of Kite’s End.** The grate beside the orchard gives you room to climb above the village before you turn towards Sawtooth Quarry. You can make the crossing with your starting wing, without choosing a people or accepting a job.
 
 ## First flight west
 
-From Kite's End, pass the brook and the campfire to reach the grate on the east side of the village. Wait for the updraft. Hold jump to deploy the wing and steer back towards the grate as you gain altitude. At about 420 meters, turn west and glide over the village towards the quarry. Aim for the southern shore, clear of the next updraft. If you approach too high, fold the wing for a steeper descent and give yourself room to open it again before landing.
+1. Choose **Kite’s End** as the starting point for a new traveller. Press **M** and select **Isles**. The list starts with the nearest islands. Hover over **Sawtooth Quarry** to see the local occupation and elevation. Select the name for a compass bearing, or select it again to clear the bearing.
+2. Follow the path north from the market and cross the brook. On the far bank, turn right past the cooking fire. Look for a round grate on the eastern side of the island, about 23 metres east and 5 metres north of the island centre. On the chart, zoom in until the span is 1,000 metres or less. Arrows mark grates and stitches suggest crossings.
+3. Rest over the grate until the air starts rising. Jump with **Space** and keep it held in the air. Make small corrections to stay over the grate as you climb. The pressure cycle lasts a minute. If the gust is already fading, let the next one build.
+4. Climb roughly 90 metres above the village, to about 420 metres elevation. Turn west and slightly south. The landing is about 205 metres away. Aim for open ground on the **south side** of the quarry, between the southern grate and the centre. Ease off the direction keys before you reach it. If you are too high, release **Space** briefly to descend and hold it again well clear of the ground.
+5. Walk north from the landing, staying just east of the central grate. The lower pool lies on your right. Follow its western bank uphill to a timber footbridge. Cross to the eastern bank and face north to see where the water emerges from the rocks.
 
-The quarry has a working forge. The next island to the northwest has a beacon with a brass ring around its lens. From there the route continues past Lark's Bench to the coast. You can also start from any of the twelve coastal harbors. Look for a grate 18 meters north of the center of the square.
+For the next crossing, return to the central grate west of the lower pool and fly northwest to **The Brass Eye**. From there, the western route follows **Lark’s Bench**, **Basket Ferry**, **The Dip**, **Frogwater**, **The Bobbin** and **The Upper Belfry** before continuing towards the coast.
 
-## What's in the sky
+## What to try at the quarry
 
-- The 176 islands have fixed positions. Their outermost centers span 5,376 meters on each axis, including open air.
-- Twelve main routes and twelve connecting routes share 184 distinct legs. Players can leave a charted route at any point.
-- Cooking fires on 107 islands give steady lift. Sparks, pale ash and curling air rise above the same hearth that supplies embers and heat for cooking. These are tended, permanent fires. A fire you light in grass can spread or be put out.
-- Every island has at least one vent. Another 103 grates sit near the southern shores of larger islands. The pressure wave drives the wind. Pilots have to balance altitude, stamina and crosswinds.
-- Quarry stone at Spindle Reach. Gather timber and berries at Pearfall. Cinder Fold has Frostglass and Far Loom has copper ore. The northern and southern routes also supply these materials for forges and cooking fires. The 31 Frostglass deposits and 29 ore deposits use the same strike sequence, harvest and regeneration rules as stone.
-- Ridges, snow, ash, moss and sand share elevation and material data across rendering, footing and downhill sliding. Buildings have solid walls and climbable roofs. The forge works from outside.
+The spring runs about 18 metres from the north shoulder to the lower basin, dropping 2.45 metres along the way. Try crossing it three ways.
 
-## Implementation notes
+- **Walk over the channel.** The timber deck is just over 6.6 metres long and 2.1 metres wide. The wood supports your weight while water runs underneath. Both ends are open.
+- **Wade through the shallows.** Step in downstream of the bridge. Pause in the narrow channel and feel the current carry you towards the basin. It slackens along the banks and in the broad pools. You walk more slowly in the deeper parts of the pools. Wading can put out burning creatures.
+- **Make a crossing.** Fill the ice scoop with **Q** at snow or a cold crystal. Aim at exposed water and **right-click** to freeze a patch. The ice supports your feet above the current. To fill the water bottle instead, step off the deck, look down at open water and press **Q**. Try the bottle on burning grass.
 
-[The island registry](../karna/src/varld/skargard.rs) defines routes, landforms, vent positions and stable object IDs. The first 19 islands keep their indices. Existing objects retain their save keys. New structures and deposits have separate ID ranges. The server and chart read the same coordinates.
+Beck, the stone dresser, keeps a pile of cut blocks with a gap the width of his father’s saw. Ask him about it with **E**. He offers one **Stone** for two **Berries**. You can also strike a loose quarry rock with the left mouse button until it breaks. The harvest gives two stones. The quarry has a working smithy.
 
-[Movement](../karna/src/kropp.rs) looks up nearby islands in a spatial grid. [Terrain workers](../klient/src/skargard.rs) prepare an island when the client requests the tile containing its center. The island unloads with its tile. A change in detail level replaces the meshes. Distant islands omit grass. [Beacons, stables, forges and houses](../klient/src/modeller/luftgard.rs) share meshes across instances.
+## Other ways out of Kite’s End
 
-The server now looks up the height of the burning island when fire spreads. Previously, a fixed elevation of 330 meters stopped fire spreading at the western quarry. A regression test reproduces this at 352 meters and checks that the ground below stays clear.
+The [chart](../spel/skript/karta.gd) covers **176 named islands**. Twelve harbour routes and twelve shorter connections share 184 distinct crossings. The outermost island centres span 5,376 metres on each axis, including the open air between them. You can leave a route at any point.
 
-## Verification
+| First stop | A reason to land | Harbour islands reached along this branch |
+|---|---|---|
+| Reedwake | Ask Renn why the loose threads on Fen’s apron stood straight up over her pot. | Sailmaker’s Loft, Fern Basket, The Snow Sieve |
+| The Hem | Mim left a hole in a torn sail until a rook’s chicks could fly. | Bowstring, Rain Jar, Stone Kite |
+| Dumpling | Kitto learned what happens to a sealed dumpling on the climb from Old Kettle. | Painted Lip, Soot Garden, Cistern Nine |
+| Sawtooth Quarry | Follow the spring uphill, then ask Rilla at The Brass Eye where the beacon’s brass ring came from. | The Wicker Ark, The Upper House, Sun Lens |
+
+**Short flight in still air.** From Reedwake, stand beside Fen’s cooking pot and open the wing just above the coals. Stay with the rising sparks, then turn east towards The Hem. At a standard hearth the air rises at 7.6 metres per second in the centre. Lift fades towards a radius of 2.6 metres and a height of 18 metres. Smaller fires have shorter columns. For the higher climb north to Cinder Fold, wait for the pressure wave at the grate.
+
+**From the ground.** Each [coastal harbour](STAGE2_DISTANCE.md) has a launch grate 18 metres north of the square’s centre. At Old Kettle the western lift takes you to Little Kettle. The eastern lift goes down to The Flour Vault once you’ve chosen a people. Use **E** at a station.
+
+## Local work and promises
+
+Every island has a named worker, a short account of something that happened there and a physical clue to the trade. A worker may be walking a short round near the stall. Approach and press **E**. Choose **See you** to leave, or take the displayed offer while you are close. Listening costs nothing and leaves your journal and compass alone.
+
+| Worker | What they remember | What you can exchange |
+|---|---|---|
+| Hollis, Kite’s End | A bell made with the last bronze in a ladle | 4 Berries for 1 Ore |
+| Lettie, Pearfall | Fruit left on the last tree for the crows | 1 Timber for a portion of Berries |
+| Nolan, Pigment Well | The rust-red cloth that coloured the spring | 2 Berries for 1 Mere Reed |
+| Rilla, The Brass Eye | A family wedding gift fitted to the beacon | 4 Berries for 1 Frostglass |
+| Della, Lark’s Bench | A cart too wide for its owner’s front door | 2 Berries for 1 Timber |
+
+Other residents have optional [journal requests](../karna/src/uppdrag.rs). At Mothwake, Orris Flax wants news from both The Widow’s Comb and Pearl Button. Sal Veer at Pip will take evidence from either Salt Pan or The Pin as part of a wager. For **A pie for nobody**, meet Joby Wren at Turnspit. Inspect the place setting on Breadboard, then visit the roost at Briar Hook or speak to June Crabtree at Pearfall. You can discover clues before anyone asks.
+
+## Terrain and settlements
+
+- The [island registry](../karna/src/varld/skargard.rs) preserves the first 19 indices. Ridges rise behind Kite’s End’s orchard, leaving the brook, market and launch approaches clear. Later islands have sheltered valleys, broken ridges and exposed rock. Snow, ash, sand, moss and grass affect footing and downhill sliding.
+- Every island has a grate. Another 103 grates sit near southern shores. Tended cooking fires give steady lift on 148 islands. Grass fires can spread and go out.
+- **37 islands** have [flowing springs and bridges](../karna/src/varld/skargard/springs.rs), including all twelve harbour islands. Flour Run, Pigment Well and Frogwater are other early places to look. Kite’s End has its own brook. The [client](../klient/src/skargard/springs.rs) refines the terrain mesh along the banks, draws split boards and brass bindings up close, and places wind-responsive sedges and low stones around the pools.
+- The [building survey](../karna/src/varld/sky_houses.rs) covers 368 houses, 124 stables, 81 smithies and 131 towers, plus the six [mills at Kite’s End](../karna/src/gard.rs). You can walk through their doorways, turn inside and come back out. Floors, walls, counters and lintels share the playable space with the outside world.
+- The [story collection](../karna/src/island_life.rs) uses 16 kinds of [workplace scenery](../klient/src/modeller/island_trades.rs). Brindlehorns, Copperjaws, Gullumps and Skerricks share the islands with the workers. Spindle Reach has a stone heap and no grazing area. Cinder Fold has Frostglass and Far Loom has Ore. Across the archipelago there are 31 Frostglass deposits and 29 ore deposits.
+- [Terrain workers](../klient/src/skargard.rs) load each island with the tile holding its centre. Distant meshes simplify banks and bridges and omit grass. The [server](../server/src/innehall/islands.rs) uses world time to resume local rounds as cells wake. It simulates nearby movement and reactions, including animals fleeing along a safe path. The chart has a finite extent and the settlements reuse building plans.
+
+## Reproducing the checks
+
+Run the Rust checks from the repository root.
 
 ```sh
-cargo test --locked -p karna --lib skargard
-cargo test --locked -p klient --lib skargard
+cargo test --locked -p karna --lib skargard -- --nocapture
+cargo test --locked -p karna --lib island_life -- --nocapture
+cargo test --locked -p karna --lib sky_houses -- --nocapture
+cargo test --locked -p klient --lib skargard -- --nocapture
+cargo test --locked -p server --bin server island_ -- --nocapture
 cargo test --locked -p server --bin server eld_vid_stenbrottet
-godot --path spel -- hav harvest onward ut=/existing/screenshot/directory
 ```
 
-The Godot test needs a built client and server and a fresh local profile. Omit `onward` to stop after the first leg. The `harvest` option requires the pilot to break a rock and receive two stones. The test starts from the menu, uses keyboard and mouse events, measures altitude and verifies that the pilot lands on the correct island without taking damage.
+The individual flight checks cover 380 departures, including all 184 charted crossings in both directions and twelve launches from coastal towns. The [continuous journey test](../karna/src/varld/skargard/journeys.rs) keeps the same traveller and clock for twelve return trips from Kite’s End, totalling 542 flight legs with shared stretches repeated. A separate diversion misses The Rookery and turns towards lower Salt Lantern. These tests run the movement simulation at 30 steps per second. They do not measure graphics performance or the behaviour of a crowded server.
 
-On December 28, 2026, the [western route test](stage2/mac-hav-20261228.txt) ran on macOS with a fresh profile, a local server and Godot 4.8 in headless mode. Both landings and the quarry harvest passed all six checks. The original northern route passed all three of its checks. Headless runs provide no screenshots or frame timings.
+For the Godot checks, use a matching client and server build, a fresh local profile for each run and an existing screenshot directory.
 
-The movement test simulates **380 flights** at 30 steps per second with the standard wing. It covers every charted leg in both directions and the twelve ascents from the coastal harbors. Each leg starts with full stamina, four seconds into the pressure wave. These results establish the range of individual flights. Continuous journeys along all routes under different weather and equipment conditions still need testing. Separate checks cover clearance at quest givers, building sites and vents, resource IDs, mesh seams, elevation and streaming.
+```sh
+godot --path spel -- hav harbours ut=/existing/screenshot/directory
+godot --path spel -- hav harvest onward ut=/existing/screenshot/directory
+godot --path spel -- islander ut=/existing/screenshot/directory
+```
 
-Some outer islands share worksite layouts. They need more local stories, residents, events and distinctive silhouettes. Buildings have no interiors yet. The islands form a finite, authored area. Further work includes longer continuous flights, performance measurements on more machines and a closer visual match to the [Kite's End concept](art/kites-end.webp).
+The [western flight test](../spel/prov/hav.gd) with `harbours` takes the pilot across the bridge on foot to the east bank. With `harvest onward` it breaks a quarry rock, checks the inventory and continues to The Brass Eye. The [earlier six-check Mac log](stage2/mac-hav-20261228.txt) covers the harvest and both landings. The [market visit](../spel/prov/islander.gd) checks the option to leave, a barter with Hollis, entry into a mill and a return to the same traveller indoors with the goods. For the rest of the controls, see the [player guide](HJALP.md).

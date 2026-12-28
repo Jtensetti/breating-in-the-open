@@ -28,8 +28,9 @@ use std::rc::Rc;
 // annan ö ska inte se ut att öppna samma meny. Hissar hanteras för sig.
 fn vid_avfard(p: Vec3) -> bool {
     let (x, z, y, r) = OAR[0];
-    let avstand = vec2(p.x - x, p.z - z).length_squared();
-    (p.y - y).abs() < 1.0 && ((r - 7.).powi(2)..=r*r).contains(&avstand)
+    let q = vec2(p.x - x, p.z - z);
+    ((r - 7.).powi(2)..=r*r).contains(&q.length_squared())
+        && (p.y - (y + o_relief(0, q))).abs() < 1.0
 }
 
 #[test]
@@ -37,6 +38,16 @@ fn folkval_vid_avfard_och_inte_vid_vindbrunnen() {
     assert!(!vid_avfard(START));
     assert!(!vid_avfard(vec3(112., 330., 288.)));
     assert!(vid_avfard(vec3(108., 330., 271.)));
+    for z in 270..=272 {
+        for x in 107..=109 {
+            let at = vec3(x as f32, 330., z as f32);
+            assert_eq!(o_hojd(at), Some(at.y), "the departure apron must be clear");
+            assert!(vid_avfard(at));
+        }
+    }
+    let slope = vec3(139., o_yta(139., 280.).unwrap(), 280.);
+    assert!(slope.y > 331. && vid_avfard(slope));
+    assert!(!vid_avfard(slope + Vec3::Y * 2.));
     assert!(vid_avfard(vec3(120., 330., 333.)));
     assert!(!vid_avfard(vec3(120., 330., 335.)));
     assert!(!vid_avfard(vec3(120., 10., 333.)));
@@ -57,6 +68,7 @@ struct Bricka { lod: u8, rot: Gd<Node3D>, obj: Vec<Obj>, borta: usize }
 pub struct Varldsvy {
     base: Base<Node3D>,
     s: Option<Session>, varld: Rc<Varld>, fabrik: Option<Fabrik>, brickor: HashMap<Nyckel, Bricka>, bestallda: HashMap<Nyckel, u8>,
+    spring_mat: Option<Gd<Material>>,
     #[export] mark_mat: Option<Gd<Material>>, #[export] vatten_mat: Option<Gd<Material>>, #[export] gras_mat: Option<Gd<Material>>, #[export] figur_mat: Option<Gd<Material>>, #[export] moln_mat: Option<Gd<Material>>, #[export] ljus_mat: Option<Gd<Material>>, #[export] varning_mat: Option<Gd<Material>>, #[export] is_mat: Option<Gd<Material>>, #[export] gras_mesh: Option<Gd<ArrayMesh>>,
     /// 0 låg, 1 mellan, 2 hög
     #[export] kvalitet: i32,
@@ -74,7 +86,7 @@ fn json_heltal(v: serde_json::Value) -> serde_json::Value { use serde_json::Valu
 #[godot_api]
 impl INode3D for Varldsvy {
     fn init(base: Base<Node3D>) -> Self {
-        Varldsvy { base, s: None, varld: Rc::new(Varld::ny()), fabrik: None, brickor: HashMap::new(), bestallda: HashMap::new(), mark_mat: None, vatten_mat: None, gras_mat: None, figur_mat: None, moln_mat: None, ljus_mat: None, varning_mat: None, is_mat: None, gras_mesh: None, kvalitet: 1, sjal: 0, pibble_steg: None, rackvidd: 1700.0,
+        Varldsvy { base, s: None, varld: Rc::new(Varld::ny()), fabrik: None, brickor: HashMap::new(), bestallda: HashMap::new(), mark_mat: None, vatten_mat: None, spring_mat: None, gras_mat: None, figur_mat: None, moln_mat: None, ljus_mat: None, varning_mat: None, is_mat: None, gras_mesh: None, kvalitet: 1, sjal: 0, pibble_steg: None, rackvidd: 1700.0,
             grupper: HashMap::new(), obj_mesh: HashMap::new(), visade: HashMap::new(), moln: Moln::default(), partiklar: None, lampor: vec![], varning: None, faltyta: None, isyta: None, falt_sum: 0, rumsrot: None, rumsmall: -1, vaggar: vec![], statiska: vec![],
             ack: 0.0, forra: START, nu: START, mjukfel: Vec3::ZERO, jag: Default::default(), sista_yaw: 0.0, hander: VarArray::new(), mer_json: GString::new(), varld_json: GString::new(), mer_ny: false, varld_ny: false, varld_forra: None, hjarna: None, tid: 0.0, steg_ljud: 0.0, antal_figurer: 0, sista_ind: Default::default(), forra_lage: Lage::Mark }
     }
@@ -440,22 +452,23 @@ impl Varldsvy {
         let mut per: HashMap<(u8, u8), Vec<&Obj>> = HashMap::new();
         let borta = |id: u32| self.s.as_ref().is_some_and(|s| s.borta.contains(&id));
         for o in obj {
-            if borta(o.id) || (lod == 2 && matches!(o.sort, Objekt::Sten | Objekt::Askvaxt | Objekt::Ring | Objekt::Kristall | Objekt::Glodlok | Objekt::Lager)) { continue; }
+            if borta(o.id) || (lod == 2 && matches!(o.sort, Objekt::Sten | Objekt::Askvaxt | Objekt::Ring | Objekt::Kristall | Objekt::Glodlok | Objekt::Lager | Objekt::Trade)) { continue; }
             let himmel = o.pos.y > 150. && (matches!(o.sort, Objekt::Lov | Objekt::Hydda | Objekt::Stall | Objekt::Smedja | Objekt::Torn) || o.ger()==Some(Sak::Malm));
-            let stil = if himmel { 2 } else { modeller::hometowns::style(o).unwrap_or_else(|| modeller::hamnhus::stil(o)) };
+            let stil = if o.sort == Objekt::Trade { (o.id >> 8) as u8 } else if himmel { 2 } else { modeller::hometowns::style(o).unwrap_or_else(|| modeller::hamnhus::stil(o)) };
             per.entry((o.sort as u8, stil)).or_default().push(o);
         }
         for ((_, stil), v) in per {
             let sort = v[0].sort;
             let fin = lod == 0 || matches!(sort, Objekt::Pelare | Objekt::Hydda | Objekt::Vindpelare);
-            let mesh = self.obj_mesh(sort, if stil == 0 { fin as u32 } else { stil as u32 + (lod < 2) as u32 });
+            let mesh = self.obj_mesh(sort, if sort == Objekt::Trade { stil as u32 } else if stil == 0 { fin as u32 } else { stil as u32 + (lod < 2) as u32 });
             let mut mm = godot::classes::MultiMesh::new_gd(); mm.set_transform_format(godot::classes::multi_mesh::TransformFormat::TRANSFORM_3D); mm.set_use_colors(true); mm.set_use_custom_data(true); mm.set_mesh(&mesh); mm.set_instance_count(v.len() as i32);
             let mitt = v[0].pos; let mut b = vec![];
             for o in v {
-                let yaw = if stil >= modeller::hometowns::FIRST { modeller::hometowns::facing(stil, o) } else { -o.rot };
+                let yaw = if sort != Objekt::Trade && stil >= modeller::hometowns::FIRST { modeller::hometowns::facing(stil, o) } else { -o.rot };
                 plats(&mut b, o.pos - mitt, yaw, o.s);
                 let p = vec2(o.pos.x, o.pos.z);
                 let f = match sort {
+                    Objekt::Trade => [1., 1., 1.],
                     _ if stil >= modeller::hometowns::FIRST => farg(FOLKFARG[modeller::hometowns::town(stil)]),
                     _ if stil >= 4 => farg(modeller::hamnhus::garn(p)),
                     Objekt::Lov if stil == 2 => [1., 0.8 + 0.25 * hash(o.id as i32, 5), 0.92],
@@ -825,23 +838,19 @@ fn okort(i: usize) -> VarDictionary {
 /// Only public destinations. Preserve elevation when a town lies below
 /// an island. Draw each shared stretch of an air route once.
 fn kartografi() -> VarDictionary {
-    let fasta = [
-        "Kite's End", "The Hem", "Sweetheel", "Tailwind Dock", "Lark's Bench", "Dewglass", "The Latch",
-        "Shard Five", "The Upper Belfry", "A Parliament of One", "The Kite Hospital", "Little Kettle",
-    ];
-    let mut namn = vec![""; OAR.len()];
-    namn[..12].copy_from_slice(&fasta);
-    namn[12..19].copy_from_slice(&karna::uppdrag::O_NAMN);
-    namn[19] = "The Tiller";
-    for (i, label) in karna::uppdrag::WAYSTOPS { namn[i as usize] = label; }
     let mut streck = std::collections::BTreeSet::new();
-    for (i, led) in FLYGLEDER.iter().enumerate() {
-        if i < REDERIER.len() { namn[*led.last().unwrap()] = REDERIER[i]; }
+    for led in FLYGLEDER {
         for par in led.windows(2) { streck.insert((par[0].min(par[1]), par[0].max(par[1]))); }
     }
     let leder: VarArray = streck.into_iter().map(|(a, b)| varray![a as i32, b as i32].to_variant()).collect();
     let oar: VarArray = OAR.iter().enumerate().map(|(i, &(x, z, y, r))| {
-        varray![namn[i], Vector2::new(x, z), y, r, &okort(i)].to_variant()
+        let story = karna::island_life::island_story(i);
+        let (cost, count, goods) = karna::proto::barter_terms(i).expect("charted trade");
+        let account = vdict! {
+            "worker" => story.worker, "work" => story.work, "line" => story.line,
+            "give" => cost.0 as i32, "count" => count as i32, "receive" => goods.0 as i32,
+        };
+        varray![story.name, Vector2::new(x, z), y, r, &okort(i), &account].to_variant()
     }).collect();
     let kust: VarArray = YTTRE.iter().map(|ort| {
         let q = |p: Vec2| Vector2::new(p.x, p.y);

@@ -22,6 +22,7 @@ func _ready() -> void:
 		"meny": meny.call_deferred()
 		"hav": hav.call_deferred()
 		"coast": _coast.call_deferred()
+		"islander": _islander.call_deferred()
 		"arbete": arbete.call_deferred()
 		"origins": origins.call_deferred()
 		"lek": lek.call_deferred()
@@ -636,6 +637,12 @@ func origins() -> void:
 	krav("returning traveller keeps their identity", int(spel.forut.id) == first_id and not spel.mer.valt)
 	krav("birthplace cannot move an existing character", platt(spel.varld.pos(),centres[0])<24 and (_jobb(0).klar if val.has("practice") else _jobb(0).aktiv) and not _jobb(2).aktiv)
 	print("ORIGINS %s: %d of %d checks" % ["DONE" if antal_fel == 0 else "FAILED",antal_krav-antal_fel,antal_krav])
+	if val.has("harbours") and antal_fel == 0:
+		spel.lamna_varlden()
+		await _choose_origin(0)
+		antal_krav = 0
+		await _islander()
+		return
 	spel.avsluta(0 if antal_fel == 0 else 1)
 
 func lek() -> void:
@@ -1205,3 +1212,6 @@ func klientprov() -> void:
 	annan.stdio.close(); await vanta(1.0)
 	print("CLIENT %s: %d of %d checks" % ["DONE" if antal_fel == 0 else "FAILED", antal_krav - antal_fel, antal_krav])
 	spel.avsluta(0 if antal_fel == 0 else 1)
+
+func _islander() -> void:
+	await load("res://prov/islander.gd").visit(self)

@@ -7,6 +7,7 @@ use karna::strid::{Part, Zon, zon};
 use karna::varld::*;
 use karna::{Vec2, Vec3, vec2, vec3};
 use std::sync::Arc;
+pub(crate) mod islands;
 
 pub struct Bo { pub id: u64, pub sort: Sort, pub pos: Vec3, pub folk: Option<u8>, pub nr: u16 }
 
@@ -95,36 +96,29 @@ pub fn befolkning(c: Cell) -> Vec<Bo> {
             let q = ort.mitt + vec2(-6.,-3.);
             if inne(q) { v.push(([Sort::Stenbagge,Sort::Ragbock,Sort::Vindlopare,Sort::Flotare][i%4],vec3(q.x,8.2,q.y),None,0)); }
         }
-        // Resande på de större öarna har egna färder, också utan ett arbete.
-        for (i,(x,z)) in [(102.,305.),(118.,318.),(132.,311.),(113.,289.),(133.,297.)].into_iter().enumerate() {
-            if inne(vec2(x,z)) { v.push((Sort::Folk,vec3(x,330.2,z),None,i as u16)); }
-        }
-        for &(x,z,y,r) in &OAR[19..] {
-            if r < 24. { continue; }
-            let p = vec3(x+r*0.05,y+0.2,z+r*0.42);
-            if inne(vec2(p.x,p.z)) { v.push((Sort::Folk,p,None,0)); }
-        }
     }
-    v.into_iter().enumerate().filter(|(_, x)| !matches!(x.0.def().lag, Lag::Kvav) || (zon(0, x.1) != Zon::Fred && (!c.under || vec2(x.1.x, x.1.z).distance(NEDRE) > VALV_R + 1.))).map(|(n, (sort, pos, folk, nr))| {
+    let mut homes = v.into_iter().enumerate().filter(|(_, x)| !matches!(x.0.def().lag, Lag::Kvav) || (zon(0, x.1) != Zon::Fred && (!c.under || vec2(x.1.x, x.1.z).distance(NEDRE) > VALV_R + 1.))).map(|(n, (sort, pos, folk, nr))| {
         let id = 1 << 63 | (c.under as u64) << 48 | ((c.x as u16) as u64) << 24 | ((c.z as u16) as u64) << 8 | n as u64;
         Bo { id, sort, pos, folk, nr }
-    }).collect()
+    }).collect();
+    if !c.under { islands::populate(c, &mut homes); }
+    homes
 }
 
 const FOLKNAMN: [&str; 16] = ["Tess", "Ash", "Robin", "Barlow", "Winn", "Ellis", "May", "Tobin", "Sage", "Briar", "Ivy", "Ned", "Pip", "Clay", "Vera", "Arden"];
 pub fn ny_bo(s: &Sim, b: &Bo) -> Varelse {
     let mut e = Varelse::ny(b.id, b.sort, 0, b.pos);
     e.nr = b.nr;
-    let _ = s;
-    let d = b.sort.def();
     if matches!(b.sort, Sort::Folk | Sort::Vakt | Sort::Ledare) {
         let part = b.folk.map(|f| Part { folk: f, grupp: 0, klan: 0, styrka: 6.0, markt: false, duell: 0, id: b.id });
-        let namn = if b.sort == Sort::Ledare { karna::uppdrag::alla()[b.nr as usize].servernamn() } else if b.sort == Sort::Folk { FOLKNAMN[(b.id % 97) as usize % 16] } else { "" };
+        let namn = if b.sort == Sort::Ledare { karna::uppdrag::alla()[b.nr as usize].servernamn() }
+            else if let Some(i) = islands::worker(e.id) { karna::island_life::island_story(i).worker }
+            else if b.sort == Sort::Folk { FOLKNAMN[(b.id % 97) as usize % 16] } else { "" };
         // Vakterna i Lä skyddar alla mot Kvavet, men tar aldrig parti
         e.stat = Arc::new(Stat { namn: namn.into(), drakt: 0, vapen: 0, rider: None, klan: String::new(), klanid: 0, part, lag: Lag::Folk(b.folk.unwrap_or(4)), ver: 1 });
     }
     e.yaw = (b.id % 628) as f32 / 100.0;
-    let _ = d;
+    islands::resume(&mut e, s.tid);
     e
 }
 #[cfg(test)]

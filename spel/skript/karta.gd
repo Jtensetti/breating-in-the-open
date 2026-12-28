@@ -96,18 +96,14 @@ func visa(n: int) -> void:
 			for ort in a.kust:
 				for k in [3, 5]: punkter.append([ort[k], ort[k + 1]])
 		Blad.OAR:
-			var rast := []
 			for i in a.oar.size():
 				var o: Array = a.oar[i]
-				var plats := [Text.o_namn(a.oar, i), o[1], o[2]]
-				if o[0] == "": rast.append(plats)
-				else: punkter.append(plats)
+				punkter.append([Text.o_namn(a.oar,i),o[1],o[2]])
 			var har := _plats()
 			var narmast := func(b, c): return har.distance_squared_to(b[1]) < har.distance_squared_to(c[1])
 			punkter.sort_custom(narmast)
-			namngivna = punkter.size()
-			rast.sort_custom(narmast)
-			punkter.append_array(rast)
+			# Show nearby labels first. The list still includes every landing.
+			namngivna = mini(24,punkter.size())
 		Blad.DJUP:
 			punkter.append([Text.FORRAD, Vector2(a.kaj.x, a.kaj.z), a.kaj.y])
 			if spel.varldmer.get("gap", false) or spel.varld.pos().y < -340:
@@ -133,6 +129,10 @@ func _bygg_lista() -> void:
 	rulle.scroll_vertical = 0
 	var grupp := ButtonGroup.new()
 	grupp.allow_unpress = true
+	var work_by_point := {}
+	if blad == Blad.OAR:
+		for island in spel.tabeller.atlas.oar:
+			work_by_point[island[1]] = island[5].work
 	for i in punkter.size():
 		var punkt: Array = punkter[i]
 		var b := Button.new()
@@ -144,6 +144,8 @@ func _bygg_lista() -> void:
 		b.clip_text = true
 		b.add_theme_color_override("font_pressed_color", GULD)
 		b.tooltip_text = punkt[0]
+		if blad == Blad.OAR:
+			b.tooltip_text += " · " + work_by_point[punkt[1]]
 		if blad == Blad.KUST:
 			var kust: Array = spel.tabeller.atlas.kust
 			var nr := i if i < kust.size() else (i - kust.size()) / 2
@@ -325,7 +327,7 @@ func _draw() -> void:
 		if not ram.grow(-4).has_point(q): continue
 		var viktig := i == valt or i == pekad
 		if blad == Blad.KUST and i >= tb.atlas.kust.size() and bredd > 2400 and not viktig: continue
-		if blad == Blad.OAR and i >= namngivna and not viktig: continue
+		if blad == Blad.OAR and bredd > 1000. and i >= namngivna and not viktig: continue
 		if blad == Blad.HEM and i >= 2 and (i - 2) % 3 == 2:
 			var land := (i - 2) / 3
 			var vaken: bool = v.has("vackta") and v.vackta[land]

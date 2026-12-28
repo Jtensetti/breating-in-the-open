@@ -402,7 +402,9 @@ func _handelse(h: Dictionary) -> void:
 		"sag": hud.sag(h.nyckel, h.arg)
 		"tal":
 			var namn := str(h.nyckel)
-			if namn.begins_with("arbete_") or namn.begins_with("tack_"):
+			if namn.begins_with("island_"):
+				menyer.island_visit(int(namn.trim_prefix("island_")),h.vem)
+			elif namn.begins_with("arbete_") or namn.begins_with("tack_"):
 				menyer.arbetsrad(int(namn.get_slice("_",1)),namn.begins_with("tack_"),h.vem)
 			else: hud.tal(h.vem, Text.t(namn))
 		"journal":

@@ -9,6 +9,7 @@ pub mod hjarna;
 pub mod horisont;
 pub mod kust;
 pub mod instans;
+pub mod island_life;
 pub mod kemi;
 pub mod kropp;
 pub mod mote;

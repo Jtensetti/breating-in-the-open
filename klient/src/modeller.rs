@@ -1,5 +1,6 @@
 //! Alla figurer, djur, fiender och ting. En funktion per form.
 mod luftgard;
+mod island_trades;
 pub(crate) mod hamnhus;
 pub(crate) mod hometowns;
 use crate::bygg::*;
@@ -413,6 +414,10 @@ pub fn objekt(o: Objekt, detalj: u32) -> Nat {
     let d = detalj;
     b.kropp();
     match o {
+        Trade => {
+            let story = karna::island_life::island_story(d as usize);
+            island_trades::build(&mut b, story.scene, story.accent);
+        }
         Hydda | Stall | Smedja | Torn if d >= hometowns::FIRST as u32 => hometowns::build(&mut b, o, d),
         Hydda | Stall | Smedja | Torn if d>=4 => hamnhus::bygg(&mut b,o,d),
         Hydda | Stall | Smedja | Torn if d>=2 => luftgard::bygg(&mut b,o,d==3),

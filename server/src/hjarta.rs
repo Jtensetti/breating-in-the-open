@@ -283,6 +283,11 @@ impl Hjarta {
     fn udp_in(&mut self, a: SocketAddr, p: Vec<u8>) {
         let Some(t) = token_ur(&p) else { return };
         let nu = self.ms();
+        // On cold starts the coordinator binds before the worker has loaded
+        // its islands. Leave the first reliable hello unacknowledged until
+        // there is a destination. The normal retry then carries the original
+        // origin (or import) exactly once. Keep the error for a missing world.
+        if self.agare.is_empty() && nu < 5_000 { return; }
         if !self.lankar.contains_key(&t) && self.lankar.len() > 20_000 { return; } // skydd mot översvämning av halvöppna inloggningar
         let l = self.lankar.entry(t).or_insert_with(|| (Lank::ny(t, nu), a, None));
         l.1 = a;
@@ -483,6 +488,20 @@ impl Hjarta {
         let i_la = pl.rum == 0 && p2.distance(LA) < LA_FRED && !ar_under(pl.pos.y);
         macro_rules! nej { ($s:expr) => {{ self.till(id, TillKlient::Nej($s.into())); return; }} }
         match k {
+            Kmd::Barter(i) => {
+                let i = usize::from(i);
+                let Some((cost, count, local)) = barter_terms(i) else { nej!("fel_plats") };
+                if pl.rum != 0 || !crate::innehall::islands::near_worker_path(i, pl.pos) { nej!("for_langt") }
+                if pl.strid { nej!("i_strid") }
+                let n = i64::from(count);
+                let op = self.op();
+                if !self.bok.flytta(op, "island barter", &[
+                    (id as i64, cost, -n), (VARLDEN, cost, n),
+                    (VARLDEN, local, -1), (id as i64, local, 1),
+                ]) { nej!("har_inte") }
+                self.andra(id);
+                self.sag(id, "byte_klart", &[]);
+            }
             Kmd::Arbete { nr, svar } => {
                 if let Err(fel) = self.svara(id, nr, svar, &pl) { nej!(fel) }
             }
@@ -684,6 +703,64 @@ fn ohex<const N: usize>(s: &str) -> Option<[u8; N]> { if s.len() != N * 2 || !s.
 #[cfg(test)]
 mod test {
     use super::*;
+    #[test]
+    fn island_barter_balances_once_and_refuses_a_stale_location() {
+        let mut h = Hjarta::ny(crate::val(0, ":memory:".into())).unwrap();
+        h.lagg_kar(7, Data::default());
+        let (x,z,y,_) = OAR[23];
+        let cell = Cell::vid(0,vec3(x,y,z));
+        let worker = (-1..=1).flat_map(|u| (-1..=1).map(move |v| Cell {
+            x: cell.x + u, z: cell.z + v, ..cell
+        })).flat_map(crate::innehall::befolkning)
+            .find(|b| b.sort == Sort::Folk && crate::innehall::islands::near_worker_path(23, b.pos))
+            .expect("resident on the island");
+        let (payment,n,product) = barter_terms(23).unwrap();
+        let n = i64::from(n);
+        let here = Plats { pos: worker.pos, ..Default::default() };
+        let balances = |h: &Hjarta| (h.bok.har(7,payment),h.bok.har(7,product),h.bok.antal);
+        h.kmd(7,Kmd::Barter(23),here);
+        assert_eq!(balances(&h),(0,0,0));
+        assert!(h.bok.flytta(1,"supplies",&[(7,payment,n), (VARLDEN,payment,-n)]));
+        for stale in [
+            Plats { pos: here.pos - Vec3::Y * 180., ..here },
+            Plats { pos: here.pos + Vec3::Z * 16., ..here },
+            Plats { rum: 1, ..here }, Plats { strid: true, ..here },
+        ] {
+            h.kmd(7,Kmd::Barter(23),stale);
+            assert_eq!(balances(&h),(n,0,1));
+        }
+        h.kmd(7,Kmd::Barter(u16::MAX),here);
+        assert_eq!(balances(&h),(n,0,1));
+        h.kmd(7,Kmd::Barter(23),here);
+        assert_eq!(balances(&h),(0,1,2));
+        assert!(h.kar[&7].andrad);
+        h.kmd(7,Kmd::Barter(23),here);
+        assert_eq!(balances(&h),(0,1,2));
+        h.bok.klar();
+        assert_eq!(Bok::revision(&h.bok.db),Ok((2,2)));
+    }
+
+    #[test]
+    fn early_login_retries_without_creating_a_stranded_character() {
+        let mut h = Hjarta::ny(crate::val(0, ":memory:".into())).unwrap();
+        let addr = "127.0.0.1:12345".parse().unwrap();
+        let mut client = Lank::ny(17, 1);
+        client.skicka(&pack(&FranKlient::StartAt {
+            namn: "Amber".into(), nyckel: "test-world".into(), version: VERSION, origin: 2,
+        }));
+        let mut packets = vec![];
+        client.paket(20, &[], &mut packets);
+        assert!(!packets.is_empty());
+        for packet in packets.drain(..) { h.udp_in(addr, packet); }
+        assert!(h.lankar.is_empty() && h.kar.is_empty());
+        // If no worker ever arrives, the existing explicit error still applies.
+        h.start -= Duration::from_secs(6);
+        client.paket(6_050, &[], &mut packets);
+        for packet in packets { h.udp_in(addr, packet); }
+        assert_eq!(h.kar.len(), 1);
+        assert_eq!(h.kar[&h.hitta("Amber").unwrap()].d.pos, karna::uppdrag::start(2).unwrap());
+    }
+
     #[test]
     fn previous_cliff_prediction_cannot_join_new_physics() {
         let mut h = Hjarta::ny(crate::val(0, ":memory:".into())).unwrap();

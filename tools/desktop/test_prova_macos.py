@@ -11,6 +11,34 @@ from prova_macos import godkant, hel_resa, langkorning, PROV, RESMAL
 class Provlogg(unittest.TestCase):
     logg = "  ok  sold item still absent after another restart\nJOURNEY DONE: 27 of 27 checks\n"
 
+    def test_island_routes_require_every_step_in_order(self):
+        for route, typ, checks in [
+            ("islander", "ISLANDER", [
+                "all 176 islands have distinct names", "the worker offers an optional trade",
+                "listening costs nothing", "the worker offers an optional trade",
+                "one exchange at the displayed rate", "no pledge, job or bearing",
+                "crossed the mill threshold", "reopened indoors with the traded goods",
+                "left the same doorway on foot",
+            ]),
+            ("harbours", "HAV", [
+                "gained altitude on the wing", "landed without taking damage",
+                "standing on the bridge above the spring", "reached the eastern bank",
+            ]),
+        ]:
+            with self.subTest(route=route):
+                n = len(checks)
+                rows = [f"  ok  {step}\n" for step in checks]
+                summary = f"{typ} DONE: {n} of {n} checks\n"
+                log = "".join(rows) + summary
+                self.assertTrue(godkant(route, log))
+                for row in rows:
+                    self.assertFalse(godkant(route, log.replace(row, "", 1)))
+                self.assertFalse(godkant(route, "".join(rows[::-1]) + summary))
+                self.assertFalse(godkant(route, log.replace(rows[1], rows[0], 1)))
+                self.assertFalse(godkant(route, log.replace(f"{n} of {n}", "15 of 15")))
+                for extra in ("ERROR: test", "lost connection", "panicked", summary):
+                    self.assertFalse(godkant(route, log + extra))
+
     def test_slutvillkor_och_alla_krav(self):
         self.assertTrue(godkant("leth", self.logg))
         self.assertFalse(godkant("leth", self.logg.splitlines()[1]))

@@ -45,10 +45,7 @@ pub fn hinder(p: Vec3, r: f32, ut: &mut Vec<Hinder>) {
         }
         let cylinder = |rad: f32, top: f32| Hinder::cyl(x, z, rad * s, 329.8, 330. + top * s);
         match typ {
-            "mill" => {
-                add(cylinder(2.42, 3.8));
-                add(cylinder(1.48, 5.25));
-            }
+            "mill" => mill(x, z, a, s, &mut add),
             "orchard" => add(cylinder(0.42, 3.8)),
             "market" => add(Hinder::lada(x, z, 1.24 * s, 0.62 * s, a, 329.8, 330. + s)),
             "sail" => add(cylinder(0.1, 3.4)),
@@ -70,6 +67,48 @@ pub fn hinder(p: Vec3, r: f32, ut: &mut Vec<Hinder>) {
             330.24,
         ));
     }
+}
+
+pub(crate) const MILL_CEILING: f32 = 3.12;
+
+/// Keep Kite's End's original round tile roofs, mill positions and headings.
+/// The script uses Basis(UP, angle) directly. +Z points towards the street.
+fn mill(x: f32, z: f32, angle: f32, scale: f32, add: &mut impl FnMut(Hinder)) {
+    let up = |height| 330. + height * scale;
+    let floor = up(crate::varld::sky_houses::FLOOR);
+    add(Hinder::cyl(x, z, 2.45 * scale, 329.8, floor));
+    add(Hinder::cyl(x, z, 2.42 * scale, up(MILL_CEILING), up(3.8)));
+    add(Hinder::cyl(x, z, 1.48 * scale, up(3.8), up(5.25)));
+    let mut panel = |yaw: f32, dx, dz, hx, hz, low, high| {
+        let (s, c) = (angle + yaw).sin_cos();
+        add(Hinder::lada(
+            x + (dx * c + dz * s) * scale,
+            z + (dz * c - dx * s) * scale,
+            hx * scale,
+            hz * scale,
+            -angle - yaw,
+            low,
+            high,
+        ));
+    };
+    // The three omitted facets leave the entry open. The rear counter
+    // and both jambs stay outside the walking lane.
+    for i in 2..=18 {
+        panel(
+            i as f32 * std::f32::consts::TAU / 20.,
+            0.,
+            2.30,
+            0.38,
+            0.12,
+            floor,
+            up(MILL_CEILING),
+        );
+    }
+    for side in [-1., 1.] {
+        panel(0., 1.05 * side, 2.26, 0.12, 0.24, floor, up(MILL_CEILING));
+    }
+    panel(0., 0., 2.26, 0.93, 0.24, up(2.54), up(MILL_CEILING));
+    panel(0., 0., -1.60, 0.95, 0.38, floor, up(0.98));
 }
 
 #[cfg(test)]

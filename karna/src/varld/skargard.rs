@@ -1,5 +1,6 @@
 //! Fixed islands and rest stops in The High Drift. Each index persists.
 //! The chart suggests routes. Players can always leave them.
+pub mod springs;
 use super::{Mark, Obj, Objekt};
 use crate::brus::mjuk;
 use crate::data::Sak;
@@ -337,31 +338,84 @@ pub fn strandradie(i: usize, q: Vec2) -> f32 {
     r * (0.85 + 0.078 * (2. * u * u - 1.) + 0.046 * v * (4. * v * v - 3.) + 0.026 * a.x)
 }
 
-/// Low ridges flank an open valley. Ground near the vents stays
-/// level and the terrain remains fixed throughout each flight.
+/// The oldest quays, market and brook on Kite's End follow surveyed
+/// ground. Rise behind them in broken ridges, keeping their feet level.
+fn orchard_ridges(q: Vec2) -> f32 {
+    let knoll = |x, z, width| mjuk(width, 0., q.distance(vec2(x, z)));
+    let mut h = knoll(-13., -23., 13.) * 5.2
+        + knoll(-25., -12., 10.) * 3.8
+        + knoll(19., -20., 13.) * 5.7
+        + knoll(25., 14., 10.) * 4.1
+        + knoll(11., 25., 10.) * 2.8;
+    if h <= 0. { return 0.; }
+    h *= mjuk(3., 7., (q.y - 7.).abs()) * mjuk(3.4, 6., q.distance(vec2(23., -5.)));
+    // The path forks beyond the bell. One branch runs due north to the
+    // bridge, the other west of the orchard to the departure shelf.
+    if q.y < -3. {
+        let fork = (q.y + 3.) * (5. / 19.);
+        let lane = ((q.x + 5.).abs() - fork.abs()).abs();
+        h *= mjuk(2.3, 7.5, lane);
+    }
+    for &(kind, x, z, _, size) in crate::gard::PLATS {
+        let d = q - vec2(x - 120., z - 300.);
+        if d.length_squared() > 49. { continue; }
+        let foot = size * match kind { "mill" => 2.65, "market" => 1.65, _ => 0.8 };
+        h *= mjuk(foot, foot + 3.4, d.length());
+    }
+    h
+}
+
+/// Wind-scoured spines, saddles and shelves rise either side of the
+/// landing. The same profile serves footsteps, sight lines and drawing.
 pub fn o_relief(i: usize, q: Vec2) -> f32 {
     let r = OAR[i].3;
-    if i <= 13 || q.length_squared() <= 7.0 * 7.0 {
-        return 0.;
-    }
+    if q.length_squared() <= 49. { return 0.; }
     let a = q / r;
-    let d = a.length();
-    let kr = |x, z, bredd| 1. - mjuk(0., bredd, a.distance(vec2(x, z)));
-    let kant = strandradie(i, q) / r;
-    let fot = mjuk((6.9 / r).max(0.23), (10.4 / r).max(0.46), d) * mjuk(kant, kant - 0.20, d);
-    let sida = if i % 2 == 0 { 1. } else { -1. };
-    let topp = match i % 3 {
-        0 => kr(0.48 * sida, -0.23, 0.52) + kr(-0.49 * sida, -0.27, 0.46) * 0.68,
-        1 => kr(-0.45 * sida, -0.36, 0.5) + kr(0.49 * sida, 0.26, 0.47) * 0.82,
-        _ => kr(-0.46 * sida, 0.18, 0.58) + kr(0.13, -0.54, 0.4) * 0.7,
+    let d = q.length();
+    let rim = strandradie(i, q) - d;
+    if rim <= 0. { return 0.; }
+    let hill = |x, z, width| mjuk(width, 0., a.distance(vec2(x, z)));
+    let side = if i % 2 == 0 { 1. } else { -1. };
+    let high = if i == 0 {
+        orchard_ridges(q)
+    } else if i <= 13 {
+        let flank = if i == 11 { -1. } else { side };
+        let crown = hill(0.50 * flank, -0.44, 0.49)
+            + hill(-0.56, 0.29, 0.42) * 0.66
+            + hill(-0.27 * flank, -0.68, 0.32) * 0.75;
+        // Little Kettle has a surveyed lift platform west of its bell.
+        let path = if i == 11 {
+            mjuk(0., -0.20, a.x) * mjuk(1.9, 5.2, q.y.abs())
+        } else { 1. };
+        r * 0.205 * crown * path
+    } else {
+        let crown = match i % 6 {
+            0 => hill(0.48, -0.23, 0.52) + hill(-0.49, -0.27, 0.46) * 0.68,
+            1 => hill(0.45, -0.36, 0.50) + hill(-0.49, 0.26, 0.47) * 0.82,
+            2 => hill(-0.46, 0.18, 0.58) + hill(0.13, -0.54, 0.40) * 0.70,
+            3 => hill(-0.46, -0.34, 0.48) + hill(-0.53, 0.15, 0.39) * 0.76,
+            4 => hill(-0.14, -0.51, 0.49) + hill(0.49, 0.08, 0.41) * 0.84,
+            _ => hill(-0.39, -0.24, 0.52) + hill(0.45, 0.31, 0.48) * 0.70,
+        };
+        // Leave the entire southern path clear between the two vents.
+        let path = mjuk(0.155, 0.365, (a.x - 0.07).abs().max(0.1 - a.y));
+        let shoulder = hill(-0.18 * side, -0.61, 0.32) + hill(-0.50, 0.03, 0.45);
+        (r * 0.207).min(12.5) * (crown + 0.24 * shoulder) * path
     };
-    // Clear path from the southern shore past the courier to the vent.
-    let stig = mjuk(0.155, 0.365, (a.x - 0.07).abs().max(0.1 - a.y));
-    (r * 0.153).min(9.4) * fot * topp * stig
+    let mut land = 0.;
+    if high > 0. {
+        let vein = crate::brus::brus(a.x * 5.3 + i as f32 * 2.1, a.y * 6.7);
+        let shelf = (vein - 0.5).abs() * 0.54 + 0.85;
+        land = high * shelf * mjuk(7., (r * 0.42).max(10.3), d) * mjuk(0., r * 0.21, rim);
+    }
+    if let Some(s) = springs::island_spring(i) {
+        land = s.carve(q, land) * mjuk(7., 8., d) * mjuk(0., 1.35, rim);
+    }
+    land
 }
 
 pub fn o_normal(i: usize, q: Vec2) -> Vec3 {
-    let h = |x, z| o_relief(i, q + vec2(x, z));
+    let h = |x, z| super::o_relief(i, q + vec2(x, z));
     vec3(h(-0.25, 0.) - h(0.25, 0.), 0.5, h(0., -0.25) - h(0., 0.25)).normalize()
 }
 
@@ -369,8 +423,14 @@ pub fn o_normal(i: usize, q: Vec2) -> Vec3 {
 /// follows the coast below, with sheltered greenery at rest stops.
 pub fn o_marktyp(i: usize, q: Vec2) -> Mark {
     let (x, z, _, r) = OAR[i];
+    if let Some(s) = springs::island_spring(i) {
+        if s.wet(q) { return Mark::Vatten; }
+        if s.bank(q) < 0.78 || s.crossing(q) { return Mark::Sten; }
+    }
     if i <= 13 {
-        return Mark::Gras;
+        let height = o_relief(i, q);
+        return if height > r * 0.126 { Mark::Sten }
+            else if height > r * 0.066 { Mark::Ljung } else { Mark::Gras };
     }
     let d = q.length();
     if d < 3. || d < r * 0.24 {
@@ -482,9 +542,10 @@ fn ader(i: usize) -> Option<Obj> {
 
 /// The original harvestable trees retain their IDs in platsobjekt.
 /// New IDs depend on the island and slot, independent of other islands.
-pub(super) fn utrusta(v: &mut Vec<(bool, Obj)>) {
+pub(crate) fn utrusta(v: &mut Vec<(bool, Obj)>) {
     use Objekt::*;
     for (i, &(x, z, y, r)) in OAR.iter().enumerate() {
+        let first = v.len();
         if let Some(obj) = ader(i) {
             v.push((false, obj));
         }
@@ -676,6 +737,7 @@ pub(super) fn utrusta(v: &mut Vec<(bool, Obj)>) {
                 }
             }
         }
+        crate::island_life::dress(i, first, v);
     }
 }
 

@@ -19,6 +19,7 @@ pub fn slump64() -> u64 { let mut b = [0u8; 8]; getrandom::fill(&mut b).unwrap()
 
 struct K { alias: u32, ver: u32, prio: f32, sedd: u64 }
 struct Klient {
+    offer: crate::innehall::islands::Offer,
     lank: Lank, adr: Option<SocketAddr>, id: u64, ko: VecDeque<Indata>, sist: u32, kredit: f32, kand: HashMap<u64, K>, alias: u32, bort: Option<u64>, ut: Vec<TillKlient>,
     mote: Option<karna::mote::Mote>, chatt: f32, faltplats: Vec3, rum: Option<u32>, merver: u32, vver: u32, ny: bool, sedd_input: u64,
 }
@@ -163,7 +164,12 @@ impl Nod {
                 if let Some(&i) = self.sim.ix.get(&id) { let tid = self.sim.tid; let e = &mut self.sim.v[i]; let s = e.sp.as_mut().unwrap(); if ver > s.merver { s.merver = ver; s.mer = *mer; e.nystat(tid); } }
                 else { self.skicka_vidare(id, FranHjarta::Mer { id, ver, mer }); }
             }
-            FranHjarta::Till { id, m } => { if let Some(k) = self.token.get(&id).and_then(|t| self.klienter.get_mut(t)) { k.ut.extend(m); } else { self.skicka_vidare(id, FranHjarta::Till { id, m }); } }
+            FranHjarta::Till { id, m } => {
+                if let Some(k) = self.token.get(&id).and_then(|t| self.klienter.get_mut(t)) {
+                    for message in &m { k.offer.hear(message); }
+                    k.ut.extend(m);
+                } else { self.skicka_vidare(id, FranHjarta::Till { id, m }); }
+            }
             FranHjarta::Klar { op, ok } => {
                 if let Some(Op::At { id, .. }) = self.ops.remove(&op) && ok && let Some(&i) = self.sim.ix.get(&id) && let Some(s) = self.sim.v[i].sp.as_mut() { s.tuggat = true; }
             }
@@ -190,7 +196,7 @@ impl Nod {
         if self.kasta.get(&id).is_some_and(|k| *k > s.epok) { return; }
         let nu = self.nu();
         if let Some(t) = self.token.remove(&id) { self.klienter.remove(&t); }
-        let mut k = Klient { lank: Lank::ny(s.token, nu), adr: None, id, ko: VecDeque::new(), sist: s.ack, kredit: 6.0, kand: HashMap::new(), alias: 0, bort: None, ut: vec![], mote: None, chatt: 5.0, faltplats: Vec3::splat(1e9), rum: None, merver: u32::MAX, vver: 0, ny: true, sedd_input: nu };
+        let mut k = Klient { offer: Default::default(), lank: Lank::ny(s.token, nu), adr: None, id, ko: VecDeque::new(), sist: s.ack, kredit: 6.0, kand: HashMap::new(), alias: 0, bort: None, ut: vec![], mote: None, chatt: 5.0, faltplats: Vec3::splat(1e9), rum: None, merver: u32::MAX, vver: 0, ny: true, sedd_input: nu };
         k.ut.push(TillKlient::Har { id, tid: self.sim.tid });
         self.token.insert(id, s.token); self.klienter.insert(s.token, k); self.vidare.remove(&id);
         self.till_h(TillHjarta::Framme { id, epok: s.epok });
@@ -375,6 +381,13 @@ impl Nod {
     }
     fn kmd(&mut self, t: u64, id: u64, c: Kmd) {
         let Some(plats) = self.plats(id) else { return };
+        if let Kmd::Barter(i) = &c {
+            let Some(k) = self.klienter.get_mut(&t) else { return };
+            if !k.offer.accept(*i, &self.sim, id) {
+                k.ut.push(TillKlient::Nej("for_langt".into()));
+                return;
+            }
+        }
         // Ett menyval kan komma efter att man vandrat vidare. Pröva avstånd,
         // kropp och rätt person på nytt på noden som äger spelaren.
         if let Kmd::Arbete { nr, svar } = &c && *svar != karna::uppdrag::Svar::Avsta {

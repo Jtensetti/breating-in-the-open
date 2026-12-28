@@ -214,29 +214,45 @@ func hus() -> void:
 	var accent := Color("ae4238").lerp(Color("e3923b"),f(0.0,0.94))
 	var fog := Color("9a7962")
 	var puts := STONE.lerp(IVORY,f(0.0,0.86))
-	bit("rund",Y*1.6,Vector3(2.42,3.3,2.42),puts)
-	bit("rund",Y*0.28,Vector3(2.45,0.58,2.45),fog)
-	# Förskjutna skift med fri tröskel vid ekporten.
+	# Match the 20-sided shell in karna/src/gard.rs. Keep the three
+	# street-facing facets open between the jambs and below the lintel.
+	bit("rund",Y*0.06,Vector3(2.45,0.24,2.45),fog)
+	bit("rund",Y*3.23,Vector3(2.42,0.22,2.42),SHADE)
+	for i in range(2,19):
+		var face := Basis(Y,TAU*i/20.0)
+		bit("box",face.z*2.30+Y*1.65,Vector3(0.76,2.94,0.24),puts,face)
+		bit("box",face.z*2.17+Y*0.36,Vector3(0.72,0.22,0.06),SHADE,face)
+	for side in [-1,1]:
+		bit("box",Vector3(1.05*side,1.65,2.26),Vector3(0.24,2.94,0.48),puts)
+	bit("box",Vector3(0,2.83,2.26),Vector3(1.86,0.58,0.48),puts)
+	bit("box",Vector3(0,2.63,2.51),Vector3(1.9,0.18,0.08),SHADE)
+	bit("box",Vector3(0,0.185,2.22),Vector3(1.86,0.018,0.18),BRASS,Basis.IDENTITY,2)
+	# Staggered courses leave the threshold clear.
 	for j in 2:
 		for i in 24:
-			var b := Basis(Y,0.42+(TAU-0.84)*(i+0.5)/24.0+0.049*j)
+			var b := Basis(Y,0.50+(TAU-1.0)*(i+0.5)/24.0+0.039*j)
 			var ton := Color("b18c74").lerp(Color("e7ccab"),f(0.0,1.0))
 			bit("box",b.z*2.43+Y*(0.14+j*0.29),Vector3(0.55,0.275,0.15),ton,b)
 	for i in 8:
 		var a := i*PI/4.0
 		var b := Basis(Y,a)
 		var d := b.z
-		var w := 0.48 if i > 0 else 0.79
-		var sill := 1.17 if i > 0 else 0.0
+		var w := 0.48 if i > 0 else 1.05
+		var sill := 1.17 if i > 0 else 0.18
 		var glas := Color("383540") if i%3 else Color("503637")
-		bit("box",d*2.37+Y*(1.15+sill*0.5),Vector3(w*2.,2.3-sill,0.19),SHADE,b)
-		bit("box",d*2.46+Y*(1.15+sill*0.5),Vector3(w*1.74,2.16-sill,0.08),glas,b)
-		bit("rund",d*2.425+Y*2.21,Vector3(w*0.92,0.08,w*0.9),glas,b*Basis(X,PI/2))
-		for j in 5:
-			var v := (j+1)*PI/6
-			var nedre := d*2.49+Y*2.22
-			stav(nedre,nedre+(b.x*cos(v)+Y*sin(v))*w*0.94,0.022,BRASS,"stav",2)
-		bit("box",d*2.49+Y*2.22,Vector3(1.96*w,0.093,0.115),SHADE,b)
+		if i > 0:
+			bit("box",d*2.37+Y*(1.15+sill*0.5),Vector3(w*2.,2.3-sill,0.19),SHADE,b)
+			bit("box",d*2.46+Y*(1.15+sill*0.5),Vector3(w*1.74,2.16-sill,0.08),glas,b)
+			bit("rund",d*2.425+Y*2.21,Vector3(w*0.92,0.08,w*0.9),glas,b*Basis(X,PI/2))
+			for j in 5:
+				var v := (j+1)*PI/6
+				var nedre := d*2.49+Y*2.22
+				stav(nedre,nedre+(b.x*cos(v)+Y*sin(v))*w*0.94,0.022,BRASS,"stav",2)
+			bit("box",d*2.49+Y*2.22,Vector3(1.96*w,0.093,0.115),SHADE,b)
+			bit("box",d*2.15+Y*1.76,Vector3(0.98,1.19,0.085),SHADE,b)
+			bit("box",d*2.09+Y*1.76,Vector3(0.78,1.01,0.052),Color("ffcc83"),b,3)
+			bit("box",d*2.05+Y*1.76,Vector3(0.055,1.01,0.05),SHADE,b)
+			bit("box",d*2.05+Y*1.76,Vector3(0.83,0.055,0.05),SHADE,b)
 		for j in 11:
 			var t := j*PI/10.
 			var c := puts.lerp(fog,f(0.01,0.32))
@@ -259,15 +275,21 @@ func hus() -> void:
 					bit("sten",punkt,Vector3(0.14,0.11,0.14),Color("688036"))
 					if k%2: bit("sten",punkt+Y*0.095,Vector3.ONE*0.094,accent)
 		else:
+			# Reuse the seven seeded oak boards inside. Later flowers and
+			# chimney placements retain the original random sequence.
 			for j in 7:
 				var ek := Color("683822").lerp(Color("a46232"),f(0.25,1.0))
-				bit("box",Z*2.506+X*(j-3.0)*0.196+Y*1.09,Vector3(0.186,2.16,0.025),ek)
-			for hj in [0.28,1.91]:
-				bit("box",Z*2.535-X*0.39+Y*hj,Vector3(0.6,0.086,0.044),Color("4b3131"))
-				for k in 3:
-					bit("sten",Z*2.56-X*(0.19+k*0.21)+Y*hj,Vector3.ONE*0.028,BRASS,Basis.IDENTITY,2)
-			bit("box",Z*2.536+X*0.35+Y*1.15,Vector3(0.15,0.15,0.044),SHADE,Basis(Z,PI/4))
-			ring(Z*2.583+X*0.35+Y*1.05,0.113,BRASS,Basis(X,PI/2))
+				bit("box",Z*0.28+X*(j-3.0)*0.4+Y*0.186,Vector3(0.39,0.018,3.18),ek)
+			bit("box",Vector3(0,0.205,0.64),Vector3(1.19,0.018,2.42),accent)
+			for side in [-1,1]:
+				bit("box",Vector3(side*0.49,0.22,0.64),Vector3(0.04,0.012,2.42),IVORY)
+			bit("box",Vector3(0,0.58,-1.60),Vector3(1.9,0.80,0.76),SHADE)
+			bit("box",Vector3(0,0.96,-1.60),Vector3(1.98,0.08,0.80),Color("bd7650"))
+			for k in 3:
+				var jar := Vector3((k-1)*0.51,1.14,-1.60)
+				bit("rund",jar,Vector3(0.16,0.28,0.16),BLUE if k==1 else accent)
+				bit("rund",jar+Y*0.16,Vector3(0.11,0.07,0.11),BRASS,Basis.IDENTITY,2)
+			ring(Z*2.56+Y*2.9,0.18,BRASS,Basis(X,PI/2))
 		# En kort sträva vid varje sparre, förankrad mellan fönstren.
 		var sparre := Basis(Y,a+PI/8.0)
 		var takfot := _takpunkt(a+PI/8.0,0.025)-Y*0.16

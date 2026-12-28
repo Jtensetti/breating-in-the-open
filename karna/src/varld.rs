@@ -41,7 +41,10 @@ pub const VINDPELARE: usize = 5;
 pub const BY_FRED: f32 = 190.0;
 
 pub(crate) mod skargard;
-pub use skargard::{OAR, REDERIER, FLYGLEDER, vindbrunn, bryggbrunn, o_marktyp, o_relief, o_normal, strandradie};
+pub mod sky_houses;
+pub use skargard::springs::{Spring, island_spring, spring_clear, spring_water};
+pub use skargard::{OAR, REDERIER, FLYGLEDER, vindbrunn, bryggbrunn, o_normal, strandradie};
+pub use sky_houses::{o_marktyp, o_relief};
 
 /// Klippans köl. Samma skala och frö för kollision och bild.
 pub fn klippdjup(r: f32, i: usize) -> f32 {
@@ -162,6 +165,13 @@ pub fn o_yta(x: f32, z: f32) -> Option<f32> {
     o_hojd(vec3(x, f32::MAX, z))
 }
 
+/// Read fixed landmarks for island footpaths without loading terrain below them.
+pub fn fixed_island_objects() -> Vec<Obj> {
+    platsobjekt().into_iter()
+        .filter_map(|(under, o)| (!under && o.pos.y > 150.).then_some(o))
+        .collect()
+}
+
 /// Vägnätet, som par av punkter.
 pub fn vagar() -> Vec<(Vec2, Vec2)> {
     let ring: Vec<Vec2> = (0..8).map(|i| { let a = i as f32 * std::f32::consts::TAU / 8.0; vec2(a.cos(), a.sin()) * 150.0 }).collect();
@@ -181,7 +191,7 @@ fn segavst(p: Vec2, a: Vec2, b: Vec2) -> f32 { let ab = b - a; let t = ((p - a).
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 #[repr(u8)]
-pub enum Objekt { Lov, Gran, Sten, Dod, Svamptrad, Palm, Hydda, Pelare, Vindpelare, Port, Ring, Stubbe, Glodlok, Kristall, Askvaxt, Lager, Mur, Stall, Smedja, Andhal, Torn, Obelisk }
+pub enum Objekt { Lov, Gran, Sten, Dod, Svamptrad, Palm, Hydda, Pelare, Vindpelare, Port, Ring, Stubbe, Glodlok, Kristall, Askvaxt, Lager, Mur, Stall, Smedja, Andhal, Torn, Obelisk, Trade }
 #[derive(Clone, Copy, Debug)]
 pub struct Obj { pub sort: Objekt, pub pos: Vec3, pub s: f32, pub rot: f32, pub id: u32 }
 
@@ -209,6 +219,7 @@ impl Obj {
         let (p, s) = (self.pos, self.s);
         let c = |r: f32, h: f32| Some(Hinder { id: self.id, ..Hinder::cyl(p.x, p.z, r * s, p.y - 1.5, p.y + h * s) });
         match self.sort {
+            Trade => c(0.86, crate::island_life::island_story((self.id >> 8 & 255) as usize).scene.height()),
             Lov => c(0.45, 3.0), Gran => c(0.42, 6.0), Dod => c(0.35, 4.0), Palm => c(0.35, 6.0), Svamptrad => c(0.5, 4.4), Sten => c(1.05, 1.15),
             Hydda | Smedja | Stall => c(2.6, 3.4), Pelare => c(6.0, 34.0), Vindpelare => c(1.6, 11.0), Kristall => c(0.8, 2.0), Obelisk => c(0.9, 6.0), Torn => c(2.2, 9.0),
             Mur if ar_under(p.y) => Some(Hinder { id: self.id, klattra: false, ..Hinder::lada(p.x, p.z, 3. * s, 0.6 * s, self.rot, p.y - 2. * s, p.y + 3.2 * s) }),
@@ -528,7 +539,9 @@ fn platsobjekt() -> Vec<(bool, Obj)> {
         if i % 2 == 1 { satt(Objekt::Lov, -0.28, -0.58, 0.86); }
         if i == 1 { satt(Objekt::Lager, 0.47, 0.39, 1.); }
     }
+    let first = v.len();
     skargard::utrusta(&mut v);
+    sky_houses::seat_props(&mut v[first..]);
     v
 }
 

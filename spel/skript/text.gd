@@ -85,6 +85,7 @@ const T := {
 	"ar_ta": "I’ll help",
 	"ar_sen": "Another time",
 	"ar_hej": "See you",
+	"island_deal": "Give %d %s for %s",
 	"ar_pagar": "In progress",
 	"ar_mott": "People I’ve met",
 	"ar_klara": "Completed",

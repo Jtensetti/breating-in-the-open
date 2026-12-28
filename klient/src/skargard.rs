@@ -1,6 +1,7 @@
 //! Each island belongs to the tile containing its center. Workers
 //! prepare the cliffs, turf and flowers before Godot receives the meshes.
 mod cliffs;
+mod springs;
 use crate::modeller::{SEGMENT, radial};
 use crate::terrang::{Order, RUTA, markfarg};
 use crate::{
@@ -26,6 +27,7 @@ pub struct Himmelo {
     f: Vec<[f32; 4]>,
     ix: Vec<i32>,
     gras: Vec<f32>,
+    spring: Option<springs::Run>,
 }
 
 pub fn bygg(order: Order) -> Vec<Himmelo> {
@@ -48,7 +50,14 @@ pub fn bygg(order: Order) -> Vec<Himmelo> {
         .get(&(tx, tz))
         .into_iter()
         .flatten()
-        .map(|&i| form(i, order.lod == 2))
+        .map(|&i| {
+            let far = order.lod == 2;
+            let mut island = form(i, far);
+            if let Some(s) = island_spring(i) {
+                springs::append(&mut island, i, s, far);
+            }
+            island
+        })
         .collect()
 }
 
@@ -63,6 +72,7 @@ fn form(i: usize, fjarr: bool) -> Himmelo {
         f: Vec::with_capacity(n),
         ix: Vec::with_capacity(3 * SEGMENT * (2 * ringar - 1)),
         gras: vec![],
+        spring: None,
     };
     // The center vertex is shared. The outer ring always shares angle,
     // radius and height with the cliff edge across detail levels.
@@ -144,7 +154,7 @@ fn ang(i: usize) -> Vec<f32> {
 }
 
 impl Varldsvy {
-    pub(super) fn himmelo(&self, rot: &mut Gd<Node3D>, o: Himmelo, lod: u8) {
+    pub(super) fn himmelo(&mut self, rot: &mut Gd<Node3D>, o: Himmelo, lod: u8) {
         let p = o.mitt;
         // The turf and the cliff share one static mesh, material and bound.
         let mut m = MeshInstance3D::new_alloc();
@@ -155,6 +165,15 @@ impl Varldsvy {
             m.set_cast_shadows_setting(ShadowCastingSetting::OFF);
         }
         rot.add_child(&m);
+        if let Some(run) = o.spring {
+            let material = self.spring_mat.get_or_insert_with(springs::material);
+            let mut water = MeshInstance3D::new_alloc();
+            water.set_mesh(&rita::yta(&run.p, None, &run.f, Some(&run.ix)));
+            water.set_material_override(&*material);
+            water.set_position(v3(p));
+            water.set_cast_shadows_setting(ShadowCastingSetting::OFF);
+            rot.add_child(&water);
+        }
         if o.gras.is_empty() {
             return;
         }

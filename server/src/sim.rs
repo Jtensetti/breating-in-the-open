@@ -620,6 +620,13 @@ impl Sim {
             return;
         }
         let Some((_, id, sort, nere, _)) = bast else { return };
+        // Open the conversation on the player's node, even when the worker
+        // belongs to the neighbouring cell. Acceptance rechecks both bodies.
+        if sort == Sort::Folk && e.rum == 0 && let Some(i) = crate::innehall::islands::worker(id) {
+            let vem = karna::island_life::island_story(i).worker.into();
+            self.till.push((e.id, TillKlient::Tal { vem, nyckel: format!("island_{i}") }));
+            return;
+        }
         match sort {
             Sort::Urandan => { s.fast = id; }
             Sort::Spelare | Sort::Foljare if nere => { let mut f = Effekt::ny(id, e); f.lyft = true; self.eff.push(f); }
@@ -765,7 +772,9 @@ impl Sim {
         if ind.dir == Vec2::ZERO && k.vel.length_squared() < 0.01 && k.lage == Lage::Mark && (self.tick + e.id) % 15 != 0 { return; }
         let fore = k.pos;
         self.med(e.rum, k.pos, |o| kropp::steg(&mut k, &fy, &ind, o, last, dt));
-        if ind.dir != Vec2::ZERO && k.pos.distance(fore) < dt * 0.6 && (self.tick + e.id) % 12 == 0 { e.ind.knappar ^= knapp::HOPP; }
+        // The slow first step after a grazing stop is not a blocked path.
+        if ind.dir != Vec2::ZERO && k.pos.distance(fore) < dt * 0.6 && (self.tick + e.id) % 12 == 0
+            && !crate::innehall::islands::on_round(e) { e.ind.knappar ^= knapp::HOPP; }
         e.k = k;
         if ind.dir != Vec2::ZERO && e.attack.is_none() { e.yaw = k.yaw; }
         if k.pos.y < -80.0 && !ar_under(k.pos.y) { e.k.pos = e.hem; }
@@ -786,10 +795,12 @@ impl Sim {
                 self.eff.push(Effekt { mal: e.id, av: f.av.map_or(0, |a| a.id), part: f.av, sort: Sort::Spelare, skada: 0.0, tyngd: 0.0, el: Some(el), knuff: Vec3::ZERO, kraft: 0.0, knut: false, hopp: 9, lyft: false });
             }
         }
-        if e.rum == 0 && !ar_under(p.y) && (p.y < -0.3 || (karna::back::i_backen(p) && p.y < 330.07)) { e.st.brand = 0.0; e.st.blot = 6.0; }
+        if e.rum == 0 && !ar_under(p.y) && (p.y < -0.3 || (karna::back::i_backen(p) && p.y < 330.07)
+            || spring_water(p).is_some_and(|y| p.y < y - 0.04)) { e.st.brand = 0.0; e.st.blot = 6.0; }
     }
 
     fn tank_mob(&mut self, e: &mut Varelse) {
+        if crate::innehall::islands::steer(self, e) { return; }
         let d = e.sort.def();
         let p = e.k.pos;
         let hem = vec2(e.hem.x - p.x, e.hem.z - p.z);

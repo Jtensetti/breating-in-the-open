@@ -63,7 +63,7 @@ pub struct Omgivning<'a> {
 }
 impl Omgivning<'_> {
     pub fn falt_vid(&self, x: f32, z: f32) -> Option<Falt> { (self.falt)((x / RUTA).floor() as i32, (z / RUTA).floor() as i32) }
-    pub fn vatten(&self, p: Vec3) -> f32 { match self.rum { Rum::Varld => if crate::back::i_backen(p) { 330.12 } else if ar_under(p.y) || p.y > 60.0 || (self.varld.gap_oppet.get() && vec2(p.x, p.z).length() < GAP_R) { -1e6 } else { 0.0 }, Rum::Instans(i) => i.vatten(p.x, p.z) } }
+    pub fn vatten(&self, p: Vec3) -> f32 { match self.rum { Rum::Varld => if crate::back::i_backen(p) { 330.12 } else if p.y>150. { spring_water(p).unwrap_or(-1e6) } else if ar_under(p.y) || p.y > 60.0 || (self.varld.gap_oppet.get() && vec2(p.x, p.z).length() < GAP_R) { -1e6 } else { 0.0 }, Rum::Instans(i) => i.vatten(p.x, p.z) } }
     pub fn mark(&self, p: Vec3) -> f32 {
         let h = match self.rum {
             Rum::Varld if let Some(y) = o_hojd(p) => y,
@@ -77,6 +77,7 @@ impl Omgivning<'_> {
         match self.rum {
             Rum::Varld if let Some((i,q))=skargard::fot(p) => {
                 if i==0 && crate::back::i_backen(vec3(p.x,OAR[i].2,p.z)) {Mark::Vatten}
+                else if island_spring(i).is_some_and(|s| s.crossing(q) && p.y >= OAR[i].2+s.deck()-0.05) { Mark::Tra }
                 else {o_marktyp(i,q)}
             }
             Rum::Varld => self.varld.mark(p.x, p.z, ar_under(p.y)),
@@ -85,7 +86,10 @@ impl Omgivning<'_> {
     }
     pub fn normal(&self, p: Vec3) -> Vec3 {
         match self.rum {
-            Rum::Varld if let Some((i,q))=skargard::fot(p) => o_normal(i,q),
+            Rum::Varld if let Some((i,q))=skargard::fot(p) => {
+                if island_spring(i).is_some_and(|s| s.crossing(q) && p.y >= OAR[i].2+s.deck()-0.05) { Vec3::Y }
+                else { o_normal(i,q) }
+            }
             Rum::Varld => self.varld.normal(p.x,p.z,ar_under(p.y)),
             _ => Vec3::Y
         }
@@ -100,12 +104,25 @@ impl Omgivning<'_> {
                 if ar_under(p.y) && vec2(p.x, p.z).distance_squared(NEDRE) <= (VALV_R + r).powi(2) {
                     ut.push(Hinder { klattra: false, ..Hinder::cyl(NEDRE.x, NEDRE.y, VALV_R, -590., -588.) });
                 }
-                self.varld.objekt_nara(p, r + 7.0, |o| if !(self.varld.gap_oppet.get() && SLUSS.contains(&o.id)) && let Some(h) = o.hinder() { if h.avst(p.x, p.z).0 < r && !(self.borta)(o.id) { ut.push(h); } });
+                self.varld.objekt_nara(p, r + 7.0, |o| {
+                    if self.varld.gap_oppet.get() && SLUSS.contains(&o.id) { return; }
+                    let Some(h) = o.hinder() else { return };
+                    if h.avst(p.x, p.z).0 >= r || (self.borta)(o.id) { return; }
+                    if sky_houses::is_house(o) {
+                        sky_houses::obstacles(o, p, r, ut);
+                    } else {
+                        ut.push(h);
+                    }
+                });
                 if p.y > 120.0 {
                     skargard::nara(p,r,|i| {
                         let (x,z,y,rr)=OAR[i];
                         let q=vec2(p.x-x,p.z-z);
                         if q.length_squared() >= (rr+r).powi(2) {return;}
+                        if let Some(s) = island_spring(i) {
+                            let deck = s.bridge(i);
+                            if deck.avst(p.x, p.z).0 < r { ut.push(deck); }
+                        }
                         // The head meets the widest part of the cliff first.
                         // A sight line samples the profile at the intersection.
                         let h = klippdjup(rr, i);
@@ -165,7 +182,9 @@ impl Omgivning<'_> {
     }
     /// Fri sikt mellan två punkter (för vakter och strålar).
     pub fn fri_sikt(&self, a: Vec3, b: Vec3) -> bool {
-        let n = (a.distance(b) / 1.2).ceil().max(1.0);
+        // A timber partition can be thinner than the old outdoor ray step.
+        let step = if a.y.max(b.y) > 150. && matches!(self.rum, Rum::Varld) { 0.12 } else { 1.2 };
+        let n = (a.distance(b) / step).ceil().max(1.0);
         let mut buf = vec![];
         for i in 1..n as i32 {
             let p = a.lerp(b, i as f32 / n);
@@ -239,7 +258,13 @@ fn steg_inre(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, 
             if spring { kostnad = 11.0 * mild; }
             let trog = if o.falt_vid(k.pos.x, k.pos.z) == Some(Falt::Is) { 1.2 } else { 13.0 };
             let vad = if vat - mark > 0.4 && !f.simmar { 0.6 } else { 1.0 };
-            plan = plan.lerp(dir * if spring { f.spring } else { f.ga } * vad, 1.0 - (-trog * dt).exp());
+            let mut desired = dir * if spring { f.spring } else { f.ga } * vad;
+            if k.pos.y < vat && mark < vat && matches!(o.rum, Rum::Varld)
+                && let Some((i, q)) = skargard::fot(k.pos) && let Some(s) = island_spring(i)
+            {
+                desired += s.current(q);
+            }
+            plan = plan.lerp(desired, 1.0 - (-trog * dt).exp());
             // Branter: klättra uppför eller hasa ner
             let n = o.normal(k.pos);
             if n.y < BRANT && mark <= o.mark(k.pos) + 0.01 {
