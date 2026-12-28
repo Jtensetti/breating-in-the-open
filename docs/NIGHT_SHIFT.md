@@ -1,10 +1,20 @@
 # Veyr · continuation notes
 
-28 December 2026 · [Milestones](ETAPPER.md) · [Current evidence](STAGE2_ACCEPTANCE.md) · [Desktop tests](../tools/desktop/README.md)
+29 December 2026 · [Milestones](ETAPPER.md) · [Current evidence](STAGE2_ACCEPTANCE.md) · [Desktop tests](../tools/desktop/README.md)
 
 Work on `development/veyr-stage-2` only. Fetch the tip before starting, preserve other changes and use a normal fast-forward push. The [reference study](REFERENCE_STUDY.md) covers the 397 images on `docs/wow-botw-spatial-references` at `ab71ded` and the follow-up at `c334cd7`. Check for new revisions. Use the images for composition only. Keep the game original.
 
 The current overnight session uses command-line tools and headless tests only. Leave desktop apps alone. No external costs, release, store changes or merges to main. Work in English. A traveller uses tools and the physics of the world. The pressure cycle belongs to Veyr.
+
+## Cloud follow-up · 29 December, 00:39 Stockholm time
+
+[People I’ve met](ATLAS.md#finding-someone-again) builds on `1b57533`. The journal reads personal meetings separately from shared lights. A declined or dropped job leaves a way back. Only **Find** sets a bearing. No new save fields, network commands or changes to archives 31–34.
+
+Reference heads unchanged. Reviewed [W035](https://github.com/Jtensetti/breating-in-the-open/blob/c334cd73aa81018f206b012e38c05f8fb2e70327/design/world-reference/wow/W035.jpg) for the crossing as a landmark and [Iven’s stall](https://github.com/Jtensetti/breating-in-the-open/blob/1b57533a4bcc75569c67442692f3877dd129001a/docs/stage2/iven-pike.png) for the teal hood and brass cage. Iven’s bridge clue sits beside a new drawn signal lamp. The lit lamp gains a flame and a line of text.
+
+- Godot 4.8 Linux, `godot --headless --audio-driver Dummy --path spel res://prov/people.tscn` passed 53/53 in an isolated source subset with the real menu, fonts and input pilot, fixture job records and stub audio. The standalone script check lacked autoloads. The pilot also needed an audio stub for the native class. The first test compared an integer to JSON’s float inside an array. The exact height remains 330 m. A reverse focus jump failed at 160% text until the entry alone controlled scrolling.
+- A separate temporary layout test used all 31 names and replies from `uppdrag.rs`, synthetic port labels, both completion states and both scroll directions at 1280 × 720 and 160% text. All 124 rows fit. The `textprov` table, client key and job checks covered 492 labels and 31 jobs in this subset. `python3 -B -m unittest discover -s tools/desktop` passed 64 tests. The full text and Rust suites remain unverified.
+- Mac status logs 31–34 unavailable. No worlds started. Check the four queues below first. Keep the 32 → 34 → 32 rehearsal pending. On a later build, decline Iven’s offer, relaunch, find him from another layer and check a second character after lighting the lamp. Verify the lamp, text and focus visually on Mac. Headless layout checks cannot establish legibility.
 
 ## Cloud follow-up · 28 December, 23:47 Stockholm time
 

@@ -9,4 +9,10 @@ Drag with the left mouse button to pan. Scroll to zoom around the pointer, or us
 - **Isles** shows possible crossings in The High Drift. Zoom in for the updraft arrows. Check the wind before leaving the edge. All 176 islands have names. Hover over one to check its height and the work done there.
 - **Depths** shows the sheltered air around the dock in The Underfold. Beyond the ring, pressure can seal hearts.
 
-Open **I → Journal** to revisit people you have met and jobs you have accepted. Choose **Show the way** on an available clue to replace your current bearing. Use **Clear bearing** in the journal to remove it.
+## Finding someone again
+
+After you’ve spoken to someone who offers work, open **I → Journal → People I’ve met**. Even if you said **Another time** or dropped the job, you can still find them by town. At Kite’s End, look for Iven Pike’s note about the water under the bridge.
+
+A flame means someone has lit the lamp at that workplace. The words beside it tell you whether you’ve finished your own job there. Each traveller keeps their own list.
+
+Reading leaves your compass alone. Choose **Find Iven Pike** to mark his stall, or **Show the way** on a job clue to follow that clue instead. Use **Clear bearing** in the journal to remove the mark.

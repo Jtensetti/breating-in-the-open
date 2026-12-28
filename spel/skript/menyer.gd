@@ -98,6 +98,7 @@ func _rita_om() -> void:
 	match skarm:
 		"huvud": visa_huvud()
 		"flikar": visa_flikar(flik)
+		"people": _people()
 		"installningar": visa_installningar()
 		"kontroller": visa_kontroller()
 		"paus": visa_paus()
@@ -586,6 +587,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		return
 	if e.is_action_pressed("meny") or (skarm != "" and e.is_action_pressed("ui_cancel")):
 		if skarm == "": visa_paus()
+		elif skarm == "people": visa_flikar("journal")
 		elif skarm in ["installningar", "kontroller", "bok"]: _bakat()
 		else: stang_allt()
 	elif e.is_action_pressed("vaska"): _vaxla("vaska")
@@ -726,13 +728,16 @@ func _point_ahead(v: Container, nr: int) -> void:
 	var target := Text.t("next_%d" % nr)
 	v.add_child(_knapp(Text.t("local_tip",[target]), _peka_arbete.bind(target,destination)))
 
+func _local_line(nr: int) -> String:
+	return Text.t("tal_ledare_%d" % nr) if nr < 5 else Text.t("local_%d" % nr)
+
 func _conversation(a: Dictionary, lesson := false) -> void:
 	var nr := int(a.nr)
 	var title: String = Text.namn("@ledare_%d" % nr) if nr < 6 else a.namn
 	var v := _panel("arbete", 490, title)
 	speaker = Vector3(a.pos[0],a.pos[1],a.pos[2])
 	v.get_parent().size_flags_horizontal = Control.SIZE_SHRINK_END
-	var voice := Text.t("tal_ledare_%d" % nr) if nr < 5 else Text.t("local_%d" % nr)
+	var voice := _local_line(nr)
 	if nr == 0 and spel.varldmer.get("klapp") != null:
 		voice = Text.t("tal_klapp_hel" if spel.varldmer.klapp else "tal_klapp_monster")
 	if lesson: voice = Val.fyll(Text.t("lesson_%d" % nr))
@@ -836,11 +841,77 @@ func _visa_arbete(a: Dictionary, samtal: bool) -> void:
 	v.add_child(val)
 	_fokus.call_deferred(val)
 
+# The flared hood and brass cage match the signal lamp beside the worker.
+class JournalLamp extends Control:
+	var lit: bool
+
+	func _init(burning: bool) -> void:
+		lit = burning
+		custom_minimum_size = Vector2(32, 40) * float(Val.v.textstorlek)
+		size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _draw() -> void:
+		var brass := Color("eabd76")
+		draw_set_transform(Vector2.ZERO, 0, size / Vector2(32, 40))
+		draw_arc(Vector2(16, 8), 4, PI, TAU, 12, brass, 1.6, true)
+		draw_colored_polygon(PackedVector2Array([Vector2(4, 15), Vector2(13, 8),
+			Vector2(19, 8), Vector2(28, 15)]), Color("218487"))
+		draw_circle(Vector2(16, 24), 9, Color("ffaf48" if lit else "155962"), true, -1, true)
+		if lit:
+			draw_colored_polygon(PackedVector2Array([Vector2(17, 16), Vector2(20, 26),
+				Vector2(16, 31), Vector2(12, 26)]), Color("fff5be"))
+		for x in [-1, 1]:
+			draw_polyline(PackedVector2Array([Vector2(16 + x * 7, 15), Vector2(16 + x * 10, 24),
+				Vector2(16 + x * 7, 33)]), brass, 1.5, true)
+		draw_line(Vector2(3, 15), Vector2(29, 15), brass, 1.5, true)
+		draw_line(Vector2(8, 34), Vector2(24, 34), brass, 2, true)
+
+func _met(a: Dictionary) -> bool:
+	# A shared light or a task solved in advance is not a personal meeting.
+	return a.get("kand", false)
+
+func _people() -> void:
+	var v := _panel("people", 690, Text.t("ar_mott"))
+	var rows := _rulle(380)
+	var scroll: ScrollContainer = rows.get_meta("rulle")
+	# Scroll the whole entry once. Button-only focus scrolling would also move it.
+	scroll.follow_focus = false
+	v.add_child(scroll)
+	var people := arbeten().filter(_met)
+	people.sort_custom(func(a, b):
+		if a.ort == b.ort: return a.namn.naturalnocasecmp_to(b.namn) < 0
+		return a.ort.naturalnocasecmp_to(b.ort) < 0)
+	var place := ""
+	for a in people:
+		var row := VBoxContainer.new()
+		rows.add_child(row)
+		if place != a.ort:
+			place = a.ort
+			row.add_child(_text(place, 22, Color("f5c187"), true))
+		var entry := VBoxContainer.new()
+		entry.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(_hrad([JournalLamp.new(a.tand), entry]))
+		var find := _knapp(Text.t("ar_hitta", [a.namn]), _peka_arbete.bind(a.namn, a.pos))
+		find.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		find.accessibility_description = a.ort
+		find.focus_entered.connect(scroll.ensure_control_visible.bind(row))
+		entry.add_child(find)
+		entry.add_child(_text(a.svar if a.klar else _local_line(int(a.nr)), 17, LJUS, true))
+		if a.tand:
+			entry.add_child(_text(Text.t("ar_tand" if a.klar else "ar_granne"), 14, Color("ffce70")))
+	v.add_child(_knapp(Text.t("journal"), visa_flikar.bind("journal")))
+	_fokus.call_deferred(v)
+
 func _flik_journal() -> void:
-	innehall.add_child(_hrad([_knapp(Text.t("notes"),_notes)]))
+	var alla := arbeten()
+	var links := HFlowContainer.new()
+	innehall.add_child(links)
+	links.add_child(_knapp(Text.t("notes"), _notes))
+	if alla.any(_met):
+		links.add_child(_knapp(Text.t("ar_mott"), _people))
 	var r := _rulle(300.0)
 	innehall.add_child(r.get_meta("rulle"))
-	var alla := arbeten()
 	var tom := true
 	for del in ["ar_pagar","ar_klara"]:
 		var rubrik := false
