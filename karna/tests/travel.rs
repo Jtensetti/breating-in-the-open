@@ -1,6 +1,6 @@
 //! Speed is measured from the moving body after network input quantisation.
 use karna::{
-    DT, Vec2, Vec3,
+    DT, Vec2,
     data::Sort,
     instans::Rum,
     kropp::*,
@@ -20,7 +20,7 @@ fn profile(rider: Option<Sort>) -> Fysik {
 }
 
 #[test]
-fn actual_ground_speeds_include_every_mount_and_enforced_rest() {
+fn actual_ground_speeds_include_every_mount() {
     use Sort::*;
     let v = Varld::ny();
     let o = Omgivning {

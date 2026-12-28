@@ -331,7 +331,18 @@ pub fn mark_typ(x: f32, z: f32, h: f32, ny: f32) -> Mark {
     if h < 1.5 { return Mark::Sand; }
     if p.length_squared() > HEM_R*HEM_R { return ytter::mark(p, h); }
     let w = pragel(p);
-    if w[0] > 0.5 { return if h < 5.4 && p.distance(REGION[0].mitt) < 340.0 { Mark::Lava } else { Mark::Aska }; }
+    if w[0] > 0.5 {
+        let reach = p.distance(REGION[0].mitt);
+        if h < 5.4 && reach < 340. { return Mark::Lava; }
+        // The caldera stays bare. Fireweed colonises sheltered folds
+        // towards the village. The cart lane is a real break in the fuel.
+        if reach > 135. && h >= 5.9 && p.distance_squared(by(0)) > 22.*22.
+            && p.distance_squared(dungeon(0)) > 18.*18.
+            && brus(x*0.037+11.,z*0.037)*0.63 + brus(x*0.106,z*0.106+7.)*0.37
+                > lerp(0.69,0.36,mjuk(135.,335.,reach))
+            && vag_avst(p) > 3.6 { return Mark::Ljung; }
+        return Mark::Aska;
+    }
     if w[2] > 0.3 && h > 26.0 + brus(x * 0.05, z * 0.05) * 9.0 { return Mark::Sno; }
     if w[3] > 0.5 { return Mark::Ljung; }
     if p.length() < GAP_R + 8.0 { return Mark::Sten; }
@@ -450,7 +461,10 @@ fn vaxt(under: bool, x: f32, z: f32, b: &Bit, s: f32, t: f32) -> Option<Objekt> 
     let w = pragel(p);
     let lund = brus(x * 0.012 + 50.0, z * 0.012);
     if w[2] > 0.3 { return (t < 0.55).then_some(Objekt::Gran); }
-    if w[0] > 0.5 { return (t < 0.25).then_some(Objekt::Dod); }
+    if w[0] > 0.5 {
+        if mark == Mark::Ljung && t < 0.48 { return Some(Objekt::Lov); }
+        return (t < 0.25).then_some(Objekt::Dod);
+    }
     if w[3] > 0.5 { return if t < 0.14 { Some(Objekt::Svamptrad) } else if t < 0.24 { Some(Objekt::Askvaxt) } else { None }; }
     if w[1] > 0.4 { return (t < 0.4).then_some(Objekt::Palm); }
     if lund > 0.56 { (t < 0.85).then_some(Objekt::Lov) } else { (t < 0.07).then_some(Objekt::Lov) }

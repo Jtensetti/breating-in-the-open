@@ -2,6 +2,7 @@
 mod ljud;
 mod arbete;
 mod skargard;
+mod streaming;
 mod kit;
 mod smedja;
 mod verktyg;
@@ -21,7 +22,7 @@ use karna::proto::*;
 use karna::session::{Fas, Session};
 use karna::varld::*;
 use karna::{Vec2, Vec3, vec2, vec3};
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 use std::rc::Rc;
 
 // Folkvalet hör till avfärden från Kite’s End. En vindbrunn på en
@@ -406,23 +407,40 @@ impl Varldsvy {
         let r = if under { self.rackvidd.min(520.0) } else { self.rackvidd };
         let nr = (r / terrang::RUTA).ceil() as i32; let (cx, cz) = ((p.x / terrang::RUTA).floor() as i32, (p.z / terrang::RUTA).floor() as i32);
         let hog = if p.y > hojd(p.x, p.z) + 90.0 && !under { 0.0 } else { [150.0, 200.0, 290.0][self.kvalitet.clamp(0, 2) as usize] };
-        let mut onskan: Vec<(f32, Order)> = vec![]; let mut behall = HashSet::new();
+        let horizon = streaming::Horizon::new(p, self.jag.kropp.vel, hog);
+        let mut requests = Vec::new();
+        let mut wanted = HashMap::with_capacity(self.brickor.len());
         for dz in -nr..=nr { for dx in -nr..=nr {
-            // En vy runt spelaren, även på andra sidan det gamla kartbladet.
-            let (tx, tz) = (cx + dx, cz + dz);
-            let m = vec2((tx as f32 + 0.5) * terrang::RUTA, (tz as f32 + 0.5) * terrang::RUTA); let d = m.distance(vec2(p.x, p.z)); if d > r + 90.0 { continue; }
-            let k = (under, tx, tz); behall.insert(k);
-            let har = self.brickor.get(&k).map(|b| b.lod);
-            let trog = if har == Some(0) { 40.0 } else { 0.0 };
-            let lod = if d < hog + trog { 0 } else if d < 620.0 + trog { 1 } else { 2 };
-            if har != Some(lod) && self.bestallda.get(&k) != Some(&lod) { onskan.push((d - if har.is_none() { 400.0 } else { 0.0 }, Order { nyckel: k, lod })); }
+            let key = (under, cx + dx, cz + dz);
+            let current = self.brickor.get(&key).map(|b| b.lod);
+            let Some((lod, priority)) = horizon.request(key.1,key.2,current,r) else { continue };
+            wanted.insert(key,lod);
+            if current != Some(lod) && !self.bestallda.contains_key(&key) {
+                requests.push((priority, Order { nyckel: key, lod }));
+            }
         } }
-        onskan.sort_by(|a, b| a.0.total_cmp(&b.0));
+        requests.sort_by(|a, b| a.0.total_cmp(&b.0));
         let f = self.fabrik.as_mut().unwrap();
-        for (_, o) in onskan { if f.vantar >= 12 { break; } f.vantar += 1; self.bestallda.insert(o.nyckel, o.lod); let _ = f.order.send(o); }
-        let bort: Vec<Nyckel> = self.brickor.keys().filter(|k| !behall.contains(k)).copied().collect();
-        for k in bort { if let Some(mut b) = self.brickor.remove(&k) { b.rot.queue_free(); } }
-        for _ in 0..3 { let Ok(k) = self.fabrik.as_ref().unwrap().klara.try_recv() else { break }; self.fabrik.as_mut().unwrap().vantar -= 1; if self.bestallda.get(&k.nyckel) == Some(&k.lod) { self.bestallda.remove(&k.nyckel); } if behall.contains(&k.nyckel) { self.bricka(k); } }
+        for (_, order) in requests {
+            if f.vantar >= streaming::JOBS || f.order.send(order).is_err() { break; }
+            self.bestallda.insert(order.nyckel, order.lod);
+            f.vantar += 1;
+        }
+        let retired: Vec<Nyckel> = self.brickor.keys().filter(|k| !wanted.contains_key(k)).copied().collect();
+        for k in retired { if let Some(mut b) = self.brickor.remove(&k) { b.rot.queue_free(); } }
+        // GPU submission must stay on the main thread. A heavy tile may
+        // finish over budget, but a second one then waits for another frame.
+        let start = std::time::Instant::now();
+        for n in 0..streaming::INSTALLS {
+            if n>0 && start.elapsed().as_micros() >= streaming::INSTALL_BUDGET_US { break; }
+            let f = self.fabrik.as_mut().unwrap();
+            let Ok(k) = f.klara.try_recv() else { break };
+            f.vantar -= 1;
+            self.bestallda.remove(&k.nyckel);
+            if streaming::install(wanted.get(&k.nyckel).copied(),k.lod,self.brickor.get(&k.nyckel).map(|b|b.lod)) {
+                self.bricka(k);
+            }
+        }
         // Träd som fällts eller vuxit upp igen
         if let Some(k) = self.brickor.iter().find(|b| b.1.lod < 2 && b.1.borta != borta_n && b.0.0 == under).map(|b| *b.0) { let b = self.brickor.get(&k).unwrap(); let (mut rot, obj, lod) = (b.rot.clone(), b.obj.clone(), b.lod); if let Some(mut g) = rot.get_node_or_null("obj") { g.set_name("gammal"); g.queue_free(); } self.ting(&mut rot, &obj, lod); self.brickor.get_mut(&k).unwrap().borta = borta_n; }
         self.varld.glom(p, 260.0);
@@ -454,21 +472,25 @@ impl Varldsvy {
         for o in obj {
             if borta(o.id) || (lod == 2 && matches!(o.sort, Objekt::Sten | Objekt::Askvaxt | Objekt::Ring | Objekt::Kristall | Objekt::Glodlok | Objekt::Lager | Objekt::Trade)) { continue; }
             let himmel = o.pos.y > 150. && (matches!(o.sort, Objekt::Lov | Objekt::Hydda | Objekt::Stall | Objekt::Smedja | Objekt::Torn) || o.ger()==Some(Sak::Malm));
-            let stil = if o.sort == Objekt::Waypost { karna::varld::roadside::cargo(o) as u8 } else if o.sort == Objekt::Trade { (o.id >> 8) as u8 } else if himmel { 2 } else { modeller::hometowns::style(o).unwrap_or_else(|| modeller::hamnhus::stil(o)) };
+            let stil = if o.sort == Objekt::Lov && !himmel && o.pos.y > 0.
+                && vec2(o.pos.x, o.pos.z).distance_squared(REGION[0].mitt) < 380.*380. { 240 }
+                else if o.sort == Objekt::Waypost { karna::varld::roadside::cargo(o) as u8 } else if o.sort == Objekt::Trade { (o.id >> 8) as u8 } else if himmel { 2 } else { modeller::hometowns::style(o).unwrap_or_else(|| modeller::hamnhus::stil(o)) };
             per.entry((o.sort as u8, stil)).or_default().push(o);
         }
         for ((_, stil), v) in per {
             let sort = v[0].sort;
             let fin = lod == 0 || matches!(sort, Objekt::Pelare | Objekt::Hydda | Objekt::Vindpelare);
-            let mesh = self.obj_mesh(sort, if matches!(sort, Objekt::Trade | Objekt::Waypost) { stil as u32 } else if stil == 0 { fin as u32 } else { stil as u32 + (lod < 2) as u32 });
+            let mesh = self.obj_mesh(sort, if sort == Objekt::Waypost { stil as u32 + if fin {16} else {0} }
+                else if sort == Objekt::Trade { stil as u32 } else if stil == 0 { fin as u32 } else { stil as u32 + (lod < 2) as u32 });
             let mut mm = godot::classes::MultiMesh::new_gd(); mm.set_transform_format(godot::classes::multi_mesh::TransformFormat::TRANSFORM_3D); mm.set_use_colors(true); mm.set_use_custom_data(true); mm.set_mesh(&mesh); mm.set_instance_count(v.len() as i32);
             let mitt = v[0].pos; let mut b = vec![];
             for o in v {
-                let yaw = if !matches!(sort, Objekt::Trade | Objekt::Waypost) && stil >= modeller::hometowns::FIRST { modeller::hometowns::facing(stil, o) } else { -o.rot };
+                let yaw = if !matches!(sort, Objekt::Lov | Objekt::Trade | Objekt::Waypost) && stil >= modeller::hometowns::FIRST { modeller::hometowns::facing(stil, o) } else { -o.rot };
                 plats(&mut b, o.pos - mitt, yaw, o.s);
                 let p = vec2(o.pos.x, o.pos.z);
                 let f = match sort {
                     Objekt::Trade | Objekt::Waypost => [1., 1., 1.],
+                    Objekt::Lov if stil == 240 => [1., 0.84 + 0.22 * hash(o.id as i32, 7), 0.92],
                     _ if stil >= modeller::hometowns::FIRST => farg(FOLKFARG[modeller::hometowns::town(stil)]),
                     _ if stil >= 4 => farg(modeller::hamnhus::garn(p)),
                     Objekt::Lov if stil == 2 => [1., 0.8 + 0.25 * hash(o.id as i32, 5), 0.92],

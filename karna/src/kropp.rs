@@ -114,6 +114,14 @@ impl Omgivning<'_> {
                 }
                 self.varld.objekt_nara(p, r + 7.0, |o| {
                     if self.varld.gap_oppet.get() && SLUSS.contains(&o.id) { return; }
+                    if o.sort == Objekt::Waypost {
+                        let post = Hinder {
+                            id:o.id,
+                            ..Hinder::cyl(o.pos.x + o.rot.sin()*0.52*o.s, o.pos.z - o.rot.cos()*0.52*o.s,
+                                0.13*o.s, o.pos.y - 0.48*o.s,o.pos.y + 4.85*o.s)
+                        };
+                        if post.avst(p.x,p.z).0 < r { ut.push(post); }
+                    }
                     let Some(h) = o.hinder() else { return };
                     if h.avst(p.x, p.z).0 >= r || (self.borta)(o.id) { return; }
                     if sky_houses::is_house(o) {

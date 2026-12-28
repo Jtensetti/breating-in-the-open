@@ -216,7 +216,8 @@ fn menu_close_keeps_the_last_walk_between_checkpoints() {
 
 #[test]
 fn menu_close_keeps_sub_metre_movement() {
-    close_after_walking(-0.2, 12, 0.2..1.0);
+    // Aim for 0.43 m. Twelve ticks at the revised jog land on the open lower boundary.
+    close_after_walking(-0.2, 26, 0.2..1.0);
 }
 
 // The first client acts. All others keep running and see the same server ticks.

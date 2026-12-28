@@ -230,11 +230,35 @@ func borja(namn: String) -> void:
 	while not spel.inne: await get_tree().process_frame
 	print("Joined as ", spel.varld.jag().id)
 ## En tur på Kite's End med riktiga inmatningar och serverns egna materialmängder.
-func _verktygstryck(h: String) -> void:
+func _verktygstryck(h: String, job := -1) -> void:
+	# A timer may expire in the same frame that queued the input. Flush
+	# both edges and hold across a client update before starting the timer.
+	if not spel.fangad(): await fel("gameplay controls unavailable for " + h)
+	var expected := -1
+	if h == "byt": expected = (int(spel.forut.verktyg) + 1) % 6
+	elif h == "hamta":
+		var source: int = spel.varld.material_nu()
+		if source > 0: expected = source + 1
 	tryck(h, true)
-	await vanta(0.13)
+	Input.flush_buffered_events()
+	await get_tree().process_frame
+	await vanta(0.25 if h == "hamta" else 0.13)
 	tryck(h, false)
+	Input.flush_buffered_events()
 	await vanta(0.23)
+	# The menu and journal travel independently. Wait for one request to
+	# arrive, never repeat a key press to repair a missed interaction.
+	if expected < 0 and h != "anvand": return
+	var deadline := Time.get_ticks_msec() + 2500
+	while spel.inne and Time.get_ticks_msec() < deadline:
+		if expected >= 0:
+			if spel.forut.verktyg == expected: return
+		elif spel.menyer.skarm != "" and (job < 0 or _jobb(job).get("kand", false)):
+			return
+		await get_tree().process_frame
+	if not spel.inne: await fel("lost connection after " + h)
+	await fel("no response to %s · expected slot %d, job %d · menu '%s' · nearest %s" % [
+		h,expected,job,spel.menyer.skarm,spel.varld.anvand_nu()])
 
 func _handprov() -> void:
 	var tomt := [0, 0, 0, 0, 0]
@@ -404,7 +428,7 @@ func _traffa_iven() -> void:
 	await vanta(0.35)
 	var vem: Array = spel.varld.anvand_nu()
 	if vem.size() < 2 or vem[1] != "Iven Pike": await fel("wrong neighbour " + str(vem))
-	await _verktygstryck("anvand")
+	await _verktygstryck("anvand",6)
 	if spel.menyer.skarm != "arbete": await fel("no conversation with Iven")
 	krav("talked to Iven", _jobb().kand)
 
@@ -613,12 +637,7 @@ func _solve_home(i: int, centre: Vector3, elder: Vector3) -> void:
 		await vanta(0.25)
 		if spel.varld.material_nu() != item[1]-1:
 			await fel("supply outside reach at " + str(item))
-		# Hold one Q press across several network updates. Never retry a shot.
-		tryck("hamta",true)
-		Input.flush_buffered_events()
-		await vanta(0.25)
-		tryck("hamta",false)
-		await vanta(0.25)
+		await _verktygstryck("hamta")
 		if spel.forut.verktyg != item[1]: await fel("missing supply " + str(item))
 		if i == 0 and item[1] == 2:
 			await flik("vaska")
@@ -641,7 +660,7 @@ func _solve_home(i: int, centre: Vector3, elder: Vector3) -> void:
 	await bild("result_%d" % i)
 	if not _jobb(i).redo: await fel("missing reaction at " + str(tile) + " · " + str(_jobb(i).mal))
 	await _walk_square(elder,1.5)
-	await _verktygstryck("anvand")
+	await _verktygstryck("anvand",i)
 	await _val(_jobb(i).lon)
 	krav("resident settles the debt", _jobb(i).klar and _jobb(i).tand and not _jobb(i).aktiv)
 
@@ -667,7 +686,10 @@ func origins() -> void:
 		if not await spela_mot("ga",elder,func(): return platt(spel.varld.pos(),elder)<1.55,12,"",false):
 			await fel("could not approach " + _jobb(i).namn)
 		await vanta(0.4)
-		await _verktygstryck("anvand")
+		var target: Array = spel.varld.anvand_nu()
+		if target.size() < 2 or target[0] != "prata" or target[1] != "@ledare_%d" % i:
+			await fel("wrong neighbour at " + str(target))
+		await _verktygstryck("anvand",i)
 		if spel.menyer.skarm != "arbete": await fel("wrong interaction " + str(spel.varld.anvand_nu()))
 		krav("a neighbour greets you without a prompt to accept", _jobb(i).kand and not _jobb(i).aktiv and knapp(Text.t("ar_ta")) == null)
 		await _val(Text.t("ask_%d" % i))

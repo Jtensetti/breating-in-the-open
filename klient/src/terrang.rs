@@ -37,6 +37,13 @@ pub fn markfarg(m: Mark, x: f32, z: f32) -> [f32; 4] {
 fn jordfarg(under: bool, m: Mark, x: f32, z: f32) -> [f32; 4] {
     let mut f = markfarg(m, x, z);
     let p = vec2(x, z);
+    if !under && m == Mark::Ljung && p.distance_squared(REGION[0].mitt) < 405.*405. {
+        let dye = brus(x*0.079 + 6.,z*0.079) * 0.73 + brus(x*0.31,z*0.31)*0.27;
+        let a = rgb(0x743c4c);
+        let b = rgb(0xe5a34d);
+        for i in 0..3 { f[i] = lerp(a[i], b[i], dye); }
+        return f;
+    }
     if under || p.length_squared() <= HEM_R * HEM_R || m == Mark::Vatten { return f; }
     let ton = match (jordbygd(p), m) {
         (0, Mark::Sno) => 0xb8e6e5, // glacier
@@ -86,7 +93,7 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
             let v = vagar[j * k + i] + (brus(x * 0.3, z * 0.3) - 0.5) * 2.2;
             let torg = (0..4).map(|i| p.distance(by(i)) - 22.0).chain([p.distance(LA) - 34.0]).fold(1e9, f32::min) + (brus(x * 0.2, z * 0.2) - 0.5) * 8.0;
             let t = mjuk(3.6, 1.6, v).max(mjuk(5.0, -3.0, torg)) * if y > 0.4 { 1.0 } else { 0.0 };
-            if t > 0.0 && m != Mark::Lava { let j = if m == Mark::Sno { rgb(0xc9ccd4) } else if m == Mark::Aska { rgb(0x7a6358) } else { rgb(0xc2a273) }; for q in 0..3 { f[q] = lerp(f[q], j[q], t * 0.85); } }
+            if t > 0.0 && m != Mark::Lava { let j = if m == Mark::Sno { rgb(0xc9ccd4) } else if m == Mark::Aska { rgb(0xb3825b) } else { rgb(0xc2a273) }; for q in 0..3 { f[q] = lerp(f[q], j[q], t * 0.85); } }
         }
         r.p.push(vec3(x, y, z)); r.n.push(no); r.f.push(f);
     } }
@@ -121,10 +128,12 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
                 let (u, v) = ((x - x0) / 2.0, (z - z0) / 2.0); let (a, b, c, d) = (hh(ci, cj), hh(ci + 1, cj), hh(ci, cj + 1), hh(ci + 1, cj + 1));
                 let y = if u + v < 1.0 { a + (b - a) * u + (c - a) * v } else { d + (c - d) * (1.0 - u) + (b - d) * (1.0 - v) };
                 let mut f = jordfarg(under, m, x, z);
+                let bloom = !under && m == Mark::Ljung && vec2(x,z).distance_squared(REGION[0].mitt) < 405.*405.;
+                if bloom { f[0] = (f[0]+0.18).min(1.); f[1] *= 0.92; }
                 let l = 1.02 + s(3) * 0.28; for q in 0..3 { f[q] = (f[q] * l).min(1.0); }
                 // Zero means no flower. Other values select the petal colour.
-                f[3] = if s(4) < if under { 0.12 } else { 0.05 } { 0.25 + (s(5) * 3.0).floor() * 0.25 } else { 0.0 };
-                g.push((vec3(x, y, z), f, 0.65 + s(6) * 0.75));
+                f[3] = if s(4) < if bloom { 0.32 } else if under { 0.12 } else { 0.05 } { 0.25 + (s(5) * 3.0).floor() * 0.25 } else { 0.0 };
+                g.push((vec3(x, y, z), f, if bloom { 1.07+s(6)*1.12 } else { 0.65 + s(6) * 0.75 }));
             }
         } }
         r.gras.push(g);

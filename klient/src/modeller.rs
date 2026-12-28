@@ -1,6 +1,8 @@
 //! Alla figurer, djur, fiender och ting. En funktion per form.
+mod ember_tree;
 mod luftgard;
 mod island_trades;
+mod road_rig;
 pub(crate) mod hamnhus;
 pub(crate) mod hometowns;
 use crate::bygg::*;
@@ -415,7 +417,8 @@ pub fn objekt(o: Objekt, detalj: u32) -> Nat {
     b.kropp();
     match o {
         Waypost => {
-            let cargo = d as usize;
+            let cargo = d as usize % 16;
+            road_rig::build(&mut b, cargo, d >= 16);
             let colour = [0xbb4829,0x268e9d,0x406692,0x9a4772][cargo/4];
             island_trades::build(&mut b, karna::varld::roadside::LOADS[cargo], colour, usize::MAX);
         }
@@ -440,6 +443,7 @@ pub fn objekt(o: Objekt, detalj: u32) -> Nat {
             }
         }
         // Öarnas fällbara träd. Samma instans och rot i båda detaljgraderna.
+        Lov if d == 240 || d == 241 => ember_tree::build(&mut b, d == 241),
         Lov if d >= 2 => {
             use karna::brus::hash;
             // Tvärsnitten följer böjen hela vägen ut till nästa klyka.
