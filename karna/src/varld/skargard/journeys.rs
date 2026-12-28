@@ -78,7 +78,7 @@ impl Journey {
     }
 
     fn walk(&mut self, island: usize, target: Vec3) {
-        for _ in 0..15 * HZ {
+        for _ in 0..33 * HZ {
             let d = xz(target) - xz(self.body.pos);
             if d.length() < 0.2 && self.body.vel.length() < 0.1 {
                 return;
@@ -179,7 +179,7 @@ impl Journey {
             let drift = if fold {
                 Vec2::ZERO
             } else {
-                vind(p, self.environment().tid) * (2. / 10.5)
+                vind(p, self.environment().tid) * (2. / crate::kropp::WING)
             };
             self.step(d * 0.36 - drift, !fold);
             self.stats.airborne += 1;

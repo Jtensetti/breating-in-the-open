@@ -21,7 +21,7 @@ func _ready() -> void:
 		"bilder": bilder.call_deferred()
 		"meny": meny.call_deferred()
 		"hav": hav.call_deferred()
-		"coast": _coast.call_deferred()
+		"coast", "pace": _coast.call_deferred()
 		"islander": _islander.call_deferred()
 		"arbete": arbete.call_deferred()
 		"origins": origins.call_deferred()
@@ -172,7 +172,7 @@ func tryck(h: String, ned: bool, plats := 0) -> void:
 	if nere.get(h, false) == ned:
 		# macOS releases held keys when the test window loses focus.
 		# Restore only continuous steering, never repeat an interaction.
-		if not ned or h not in ["fram", "bak", "hoger", "vanster", "hopp"] or Input.is_action_pressed(h): return
+		if not ned or h not in ["fram", "bak", "hoger", "vanster", "hopp", "spring"] or Input.is_action_pressed(h): return
 	nere[h] = ned
 	var e: InputEvent = Val.handelse(Val.bindningar[h][plats])
 	if e is InputEventJoypadMotion: e.axis_value = e.axis_value if ned else 0.0
@@ -208,6 +208,10 @@ func skriv(t: String) -> void:
 func styr(i: Dictionary) -> void:
 	var k: float = 0.0026 * float(Val.v.kanslighet)
 	mus(Vector2(-wrapf(i.yaw - spel.yaw, -PI, PI) / k, -(clampf(i.pitch, -1.3, 1.15) - spel.pitch) / k))
+	# X toggles walking and wing trim. Send a key edge only when the desired
+	# gait differs, then release on the next frame. Never write the game state.
+	var walk := (int(i.knappar) & 4096) != 0
+	tryck("walk", not nere.get("walk",false) and walk != spel.walking)
 	var d: Vector2 = i.dir
 	var f := d.dot(Vector2(sin(i.yaw), cos(i.yaw))); var h := d.dot(Vector2(-cos(i.yaw), sin(i.yaw)))
 	var t := 0.38 * d.length() if d.length() > 0.1 else 9.0
@@ -359,7 +363,9 @@ func norr() -> void:
 			else: d.y += 8.
 			var rikt := d if d.length() > (1.3 if ute else 0.7) else Vector2.ZERO
 			var sikte := atan2(d.x,d.y) if ute and d.length() > 3. else 3.34
-			styr({"dir": rikt, "yaw": sikte, "pitch": -0.26 if ute else 0.07, "knappar": 0 if landa else 1})
+			# Feather the wing near the rising air and during the final turn.
+			var wing := 4097 if not ute or d.length() < 30. else 1
+			styr({"dir": rikt, "yaw": sikte, "pitch": -0.26 if ute else 0.07, "knappar": 0 if landa else wing})
 			if not kort and lyfte and ute and q.z < (206. if lyft else 261.):
 				kort = true
 				_boka_flygkort("norr_flykt" if lyft else "norr_glid")
@@ -533,23 +539,29 @@ func _choose_origin(index: int) -> void:
 	await _val(Text.t("tillbaka"))
 
 func _walk_square(point: Vector3, tolerance := 1.15, max_s := 8.0) -> void:
-	# Include the final steps in the same time budget as the approach.
-	var deadline := Time.get_ticks_msec() + max_s * 1000.0 / tempo * 2.0
-	if not await spela_mot("ga",point,func(): return platt(spel.varld.pos(),point)<1.75,max_s,"",false):
+	# Allow the entire approach at ordinary jogging speed plus a stop and turn.
+	# Long legs may need more time than the original local interaction budget.
+	var budget := maxf(max_s, platt(spel.varld.pos(), point) / 2.5 + 3.0)
+	var deadline := Time.get_ticks_msec() + budget * 2000.0 / tempo
+	if not await spela_mot("ga",point,func(): return platt(spel.varld.pos(),point)<1.75,budget,"",false):
 		await fel("could not approach " + str(point))
 	await vanta(0.28)
-	# The travel controller stops within 1.5 m. Step closer using ordinary movement.
-	for step in range(6):
-		if not spel.inne or Time.get_ticks_msec() >= deadline: break
+	# Move the last metre at a walk. Check the resting position after letting go.
+	while spel.inne and Time.get_ticks_msec() < deadline:
 		var d: Vector3 = point - spel.varld.pos()
 		if Vector2(d.x,d.z).length() < tolerance: break
-		styr({"dir":Vector2(d.x,d.z).normalized(),"yaw":atan2(d.x,d.z),"pitch":-0.15,"knappar":0})
-		await vanta(0.095)
+		styr({"dir":Vector2(d.x,d.z).normalized(),"yaw":atan2(d.x,d.z),"pitch":-0.15,"knappar":4096})
+		while spel.inne and Time.get_ticks_msec() < deadline:
+			await get_tree().process_frame
+			if platt(spel.varld.pos(), point) < tolerance: break
+			var to_goal: Vector3 = point - spel.varld.pos()
+			if Vector2(d.x,d.z).dot(Vector2(to_goal.x,to_goal.z)) <= 0.: break
 		slapp()
-		await vanta(0.18)
+		await vanta(0.24)
+	slapp()
 	if not spel.inne: await fel("lost connection approaching " + str(point))
 	if Time.get_ticks_msec() >= deadline or platt(spel.varld.pos(),point) >= tolerance:
-		await fel("missed footing at " + str(point))
+		await fel("unable to reach %s on foot from %s" % [point,spel.varld.pos()])
 
 func _aim_at_worksite(tool: int, point: Vector3) -> void:
 	# A live window can deliver more mouse motion between aiming and firing.
@@ -596,10 +608,17 @@ func _solve_home(i: int, centre: Vector3, elder: Vector3) -> void:
 	var sources := [[site[0],3],[centre,2],[site[1],4]]
 	for item in sources:
 		if (i < 2 and item[1] == 4) or (i == 2 and item[1] == 2): continue
-		await _walk_square(item[0],1.65)
+		await _walk_square(item[0],1.1)
 		styr({"dir":Vector2.ZERO, "yaw":PI, "pitch":0.0, "knappar":0})
 		await vanta(0.25)
-		await _verktygstryck("hamta")
+		if spel.varld.material_nu() != item[1]-1:
+			await fel("supply outside reach at " + str(item))
+		# Hold one Q press across several network updates. Never retry a shot.
+		tryck("hamta",true)
+		Input.flush_buffered_events()
+		await vanta(0.25)
+		tryck("hamta",false)
+		await vanta(0.25)
 		if spel.forut.verktyg != item[1]: await fel("missing supply " + str(item))
 		if i == 0 and item[1] == 2:
 			await flik("vaska")
@@ -659,8 +678,7 @@ func origins() -> void:
 		krav("local challenge needs a real solution", _jobb(i).aktiv and not _jobb(i).redo and not spel.varld.worksite_done(i))
 		var site: Vector3 = spel.varld.worksites()[i][2]
 		var approach := site + Vector3(0,0,4)
-		if not await spela_mot("ga",approach,func(): return platt(spel.varld.pos(),approach)<1.2,15,"",false):
-			await fel("unable to reach the square")
+		await _walk_square(approach,1.2,15.)
 		await vanta(0.4)
 		krav("arrival alone does not count", not _jobb(i).redo and not spel.varld.worksite_done(i))
 		await bild("worksite_%d" % i)
@@ -1150,7 +1168,7 @@ func klientprov() -> void:
 	krav("no server running before start", spel.hjalpserver.is_empty() and not spel.inne)
 	spel.menyer.visa_huvud(); await get_tree().process_frame
 	# Alla går att binda om, och byter plats om knappen är upptagen
-	var fria := [KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9, KEY_0, KEY_Z, KEY_X, KEY_B, KEY_N, KEY_G, KEY_H, KEY_J, KEY_K, KEY_L, KEY_U, KEY_O, KEY_P, KEY_Y, KEY_T]
+	var fria := [KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9, KEY_0, KEY_Z, KEY_F1, KEY_F2, KEY_B, KEY_N, KEY_G, KEY_H, KEY_J, KEY_K, KEY_L, KEY_U, KEY_O, KEY_P, KEY_Y, KEY_T]
 	for i in Val.HANDLINGAR.size():
 		var h: String = Val.HANDLINGAR[i]
 		Val.bind_om(h, ["t", fria[i]]); skicka(["t", fria[i]], true); krav("%s rebound" % h, Input.is_action_pressed(h)); skicka(["t", fria[i]], false)
@@ -1175,7 +1193,7 @@ func klientprov() -> void:
 	await _handprov()
 	for sort in [["stick", Val.STANDARD["fram"][1]], ["keyboard", Val.STANDARD["fram"][0]], ["remapped key", ["t", KEY_U]]]:
 		if sort[0] == "remapped key": Val.bind_om("fram", sort[1])
-		var p: Vector3 = spel.varld.pos(); skicka(sort[1], true); await vanta(0.8); skicka(sort[1], false); await vanta(0.3)
+		var p: Vector3 = spel.varld.pos(); skicka(sort[1], true); await vanta(1.0); skicka(sort[1], false); await vanta(0.3)
 		krav("walk forward using " + sort[0], platt(p, spel.varld.pos()) > 1.5)
 	Val.aterstall_tangenter()
 	var y0: float = spel.yaw; skicka(Val.bindningar["titta_h"][1], true); await vanta(0.4); skicka(Val.bindningar["titta_h"][1], false); krav("right stick rotates the camera", absf(spel.yaw - y0) > 0.1)

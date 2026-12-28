@@ -9,13 +9,15 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 
 import check
 from build_macos import APP
 
 # Older builds can ignore new flags. Check that the expected outcome was reached.
 PROV = {
-    "klient": (["klient"], 1196, "no stale invitations after logout"),
+    "klient": (["klient"], 1205, "no stale invitations after logout"),
+    "pace": (["pace", "tempo=2"], 8, "fully recovered on the road"),
     "origins": (["origins", "practice"], 39, "birthplace cannot move an existing character"),
     "arbete": (["arbete"], 22, "receipt and payment persisted"),
     "hav": (["hav", "harvest", "onward"], 6, "harvested rock removed from the world"),
@@ -48,6 +50,22 @@ EXPEDITIONS = {
     "south": (["hav", "south", "tempo=2"], 35, "Joby paid the same traveller"),
 }
 CASES = {**PROV, **EXPEDITIONS}
+# Wall-clock ceilings, including process startup and world reloads.
+# Acceleration changes only the number of fixed simulation steps per second.
+LONG_LIMIT = 2700
+TIMEOUT = {"coast": 2100, "leth": 1800, "sal": 1800}
+
+
+def routes(args):
+    if args.all:
+        # Start long cases first. Keep three independent worlds at most.
+        first = ["genomspelning", "coast", "leth", "sal", "south"]
+        return first + [name for name in CASES if name not in first]
+    if args.route:
+        return [args.route]
+    if args.bara_genomspelning:
+        return ["genomspelning"]
+    return list(EXPEDITIONS if args.expeditions else PROV)
 
 # This route belongs to the test traveller. Players can choose another order.
 RESMAL = (
@@ -74,11 +92,16 @@ def hel_resa(logg):
 
 def godkant(namn, logg):
     _, minst, slut = CASES[namn]
-    typ = {"klient": "CLIENT", "hav": "HAV", "arbete": "JOURNAL", "origins": "ORIGINS", "lek": "TOOLS", "norr": "NORTH", "hearth": "HEARTH",
+    typ = {"klient": "CLIENT", "pace": "PACE", "hav": "HAV", "arbete": "JOURNAL", "origins": "ORIGINS", "lek": "TOOLS", "norr": "NORTH", "hearth": "HEARTH",
            "coast": "COAST", "revisit": "HEARTH", "south": "DETOUR",
            "islander": "ISLANDER", "harbours": "HAV"}.get(namn, "JOURNEY")
     resultat = re.findall(rf"^{typ} DONE: (\d+) of (\d+) checks$", logg, re.M)
     mandatory = {
+        "klient": ["walk rebound", "walk forward using stick", "walk forward using keyboard",
+                   "walk forward using remapped key"],
+        "pace": ["unpledged arrival at Old Kettle", "walk steady speed", "jog steady speed",
+                 "sprint steady speed", "sprint exhausts a fresh traveller", "held sprint slows to a jog",
+                 "rest restores stamina gradually", "fully recovered on the road"],
         "lek": ["a fire teaches lift before meeting Orla", "the cooking fire lifts a wing before an ember is thrown"],
         "hearth": ["glide to (107.0, 324.0, 235.0)", "embers within reach at Reedwake",
                    "steady lift beside the pot", "gained altitude on the wing",
@@ -86,6 +109,16 @@ def godkant(namn, logg):
     }
     if any(logg.splitlines().count("  ok  " + label) != 1 for label in mandatory.get(namn, [])):
         return False
+    if namn == "pace":
+        measures = re.findall(
+            r"^\[ *[0-9]+ s\] PACE (walk|jog|sprint) ([0-9]+\.[0-9]+) km/h "
+            r"over ([0-9]+\.[0-9]+) m in ([0-9]+\.[0-9]+) game s$", logg, re.M)
+        if [row[0] for row in measures] != ["walk", "jog", "sprint"]:
+            return False
+        for (_, speed, metres, duration), target, window in zip(measures, [5, 9, 24], [6, 6, 2.5]):
+            if (float(duration) < window or abs(float(speed) - target) >= target * 0.1
+                    or abs(float(metres) * 3.6 / float(duration) - float(speed)) > 0.1):
+                return False
     if namn == "arbete" and "  ok  a fresh local world starts in morning light" not in logg.splitlines():
         return False
     if namn in EXPEDITIONS:
@@ -96,6 +129,14 @@ def godkant(namn, logg):
             if labels != ISLAND_ROUTES[namn] or resultat != [(str(minst), str(minst))]:
                 return False
         elif namn == "coast":
+            travel = re.findall(
+                r"^COAST travel ([0-9]+\.[0-9]+) m in ([0-9]+\.[0-9]+) game s "
+                r"and ([0-9]+\.[0-9]+) wall s over 77 legs$", logg, re.M)
+            if len(travel) != 1:
+                return False
+            metres, simulated, wall = map(float, travel[0])
+            if metres <= 5400 or simulated < metres / 6.7 or wall <= 0:
+                return False
             ports = ["Greasewater", "Ladles", "Greasewater return"]
             if [x.removeprefix("arrived on foot at ") for x in labels if x.startswith("arrived on foot at ")] != ports:
                 return False
@@ -131,7 +172,7 @@ def godkant(namn, logg):
             and not re.search(r"ERROR:|FAILED|^\s*FAIL |panicked|lost connection", logg, re.M))
 
 
-def langkorning(kommando, katalog, env, starttid=45, maxtid=1200):
+def langkorning(kommando, katalog, env, starttid=45, maxtid=LONG_LIMIT):
     """A fixed random seed can make two long tests share a local server port."""
     import fcntl
     las = katalog.parent.parent / "veyr-genomspelning.lock"
@@ -172,14 +213,15 @@ def kor(program, hem, namn):
     hela = namn == "genomspelning"
     argument = [namn, "tempo=4"] if hela else CASES[namn][0]
     kommando = [program, "--headless", "--audio-driver", "Dummy", "--", *argument]
+    began = time.monotonic()
     if hela:
         svar = langkorning(kommando, katalog, env)
     else:
         with client_probe() if namn == "klient" else nullcontext():
-            svar = subprocess.run(kommando, cwd=katalog, env=env, text=True, timeout=1200,
+            svar = subprocess.run(kommando, cwd=katalog, env=env, text=True, timeout=TIMEOUT.get(namn, 1200),
                                   stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     logg = svar.stdout
-    print(f"\n--- {namn} ---\n{logg}", flush=True)
+    print(f"\n--- {namn} ({time.monotonic() - began:.1f} wall s) ---\n{logg}", flush=True)
     profil = any(katalog.rglob("min.varld"))
     if not profil:
         print(f"{namn} did not create its own save file.", file=sys.stderr)
@@ -191,6 +233,8 @@ def main():
     parser.add_argument("arkiv", metavar="archive", type=Path, help="A local Veyr-Stage-2-macOS.zip. This runs the game.")
     parser.add_argument("--parallellt", action="store_true", help="Run tests in parallel.")
     route = parser.add_mutually_exclusive_group()
+    route.add_argument("--all", action="store_true", help="Run the default tests, expeditions and entire four-pillar journey.")
+    route.add_argument("--route", choices=[*CASES, "genomspelning"], help="Run one named route with its usual checks.")
     route.add_argument("--expeditions", action="store_true", help="Run the coast, return flights, trade, indoor save and spring crossing with fresh saves.")
     route.add_argument("--bara-genomspelning", action="store_true", help="Run only the complete four-pillar journey at four times speed.")
     args = parser.parse_args()
@@ -206,10 +250,8 @@ def main():
         if fel:
             raise ValueError("\n".join(fel))
         program = app / "Contents" / "MacOS" / check.mac_name(app)
-        if args.bara_genomspelning:
-            return 0 if kor(program, rot, "genomspelning") else 1
         with ThreadPoolExecutor(max_workers=3 if args.parallellt else 1) as pool:
-            jobb = {n: pool.submit(kor, program, rot, n) for n in (EXPEDITIONS if args.expeditions else PROV)}
+            jobb = {n: pool.submit(kor, program, rot, n) for n in routes(args)}
             utfall = {n: task.result() for n, task in jobb.items()}
         for n, ok in utfall.items():
             print(n, "OK" if ok else "FAIL")

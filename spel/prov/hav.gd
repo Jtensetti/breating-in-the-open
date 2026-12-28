@@ -4,7 +4,7 @@ extends RefCounted
 ## Run "hav harvest onward" to work the quarry and reach the next island.
 
 static func _ga(prov: Node, mal: Vector3) -> void:
-	await prov._walk_square(mal, 1.1, 12.)
+	await prov._walk_square(mal, 1.1, 27.)
 
 static func _flyg(prov: Node, brunn: Vector3, mal: Vector3, namn: String, hearth := false) -> void:
 	var spel: Node = prov.spel
@@ -57,25 +57,25 @@ static func _flyg(prov: Node, brunn: Vector3, mal: Vector3, namn: String, hearth
 		var d := Vector2(sikte.x - p.x, sikte.z - p.z)
 		# Release directional input early to give the wing room to slow down.
 		var travel := Vector2(fart.x, fart.z)
-		var styr := d - travel * 0.43
+		var styr := d - travel * 0.46
 		if styr.length() < 0.85: styr = Vector2.ZERO
 		# A 2.6/s wing response uses nearly 0.4 seconds of vertical travel
 		# to arrest a dive. Reserve a further input and network margin,
 		# especially on accelerated test worlds. The player gets no assists.
 		var height := p.y - mal.y
-		var pull_up := maxf(19., 6. - (0.55 + 0.1 * prov.tempo) * fart.y)
+		var pull_up := maxf(32., 12. - (0.72 + 0.15 * prov.tempo) * fart.y)
 		if diving and (height <= pull_up or d.length() > 3.5):
 			diving = false
 			final_approach = true
 			if prov.val.has("trace"): prov.logg("opening wing at %s, velocity %s" % [p, fart])
-		elif not diving and not final_approach and not stiger and height > pull_up and d.length() < 3. and travel.length() < 4.:
+		elif not diving and not final_approach and not stiger and height > pull_up + 9. and d.length() < 3. and travel.length() < 4.:
 			diving = true
 			if prov.val.has("trace"): prov.logg("folding wing at %s, velocity %s" % [p, fart])
 		var pitch := -0.15 if stiger else clampf(atan2(mal.y - p.y, d.length()), -0.8, 0.12)
 		# Release jump a step above the ground on a slow final approach.
 		# Reasserting a held key after losing focus can otherwise jump again.
 		var step_down := not stiger and height < 0.55 and fart.y < 0. and fart.y > -4. and d.length() < 2.
-		prov.styr({"dir": styr, "yaw": riktning, "pitch": pitch, "knappar": 0 if diving or step_down else 1})
+		prov.styr({"dir": styr, "yaw": riktning, "pitch": pitch, "knappar": 0 if diving or step_down else (4097 if d.length() < 15. else 1)})
 		if not foto and not stiger and d.length() < (45. if hearth else 88.) and spel.forut.lage == 2:
 			foto = true
 			prov._boka_flygkort("hav_" + namn + "_glide")
@@ -89,6 +89,7 @@ static func _flyg(prov: Node, brunn: Vector3, mal: Vector3, namn: String, hearth
 	if not glid or not foto or spel.forut.lage != 0 or slut.distance_to(mal) >= 4.:
 		await prov.fel("unsafe landing near " + str(mal))
 	prov.krav("gained altitude on the wing", hogst >= topp)
+	if spel.forut.hp < hp: prov.logg("lost health on " + namn + " from " + str(hp) + " to " + str(spel.forut.hp))
 	prov.krav("landed without taking damage", spel.forut.hp >= hp)
 	# Look towards the buildings from the landing site.
 	prov.styr({"dir": Vector2.ZERO, "yaw": 3.25, "pitch": -0.13, "knappar": 0})

@@ -31,6 +31,22 @@ impl Bok {
     /// Skriv allt sedan sist till disken. Inget svar får lämna hjärtat före detta.
     pub fn klar(&mut self) { if self.i_tx { self.db.execute_batch("COMMIT").unwrap(); self.i_tx = false; if self.nyss.len() > 200_000 { self.nyss.clear(); } } }
     pub fn gjord(&self, op: u64) -> bool { self.nyss.contains(&op) || self.db.prepare_cached("SELECT 1 FROM op WHERE id=?").unwrap().exists([op as i64]).unwrap() }
+    /// A worker taking over an unfinished meal can repeat the request.
+    /// The indexed operation row records the outcome in the same transaction
+    /// as the debit. A reused ID for a different person or food never heals.
+    pub fn meal(&mut self, op: u64, player: u64, food: Sak) -> bool {
+        let account = player as i64;
+        if account <= 0 || !food.mat() { return false; }
+        let receipt = format!("meal {player} {}", food.0);
+        if self.flytta(op, &receipt, &[(account, food, -1), (VARLDEN, food, 1)]) {
+            return true;
+        }
+        // Reserve a declined number without moving any items. Receiving
+        // food later must not let an old request spend it on replay.
+        if self.flytta(op, "meal declined", &[]) { return false; }
+        self.db.prepare_cached("SELECT 1 FROM op WHERE id=? AND orsak=?").unwrap()
+            .exists(params![op as i64, receipt]).unwrap()
+    }
     /// Bokför allt eller inget. Falskt om den redan är gjord, inte går jämnt ut eller om någon inte har råd.
     pub fn flytta(&mut self, op: u64, orsak: &str, rader: &[(i64, Sak, i64)]) -> bool {
         if self.gjord(op) { return false; }
@@ -65,6 +81,23 @@ impl Bok {
 #[cfg(test)]
 mod test {
     use super::*;
+    #[test]
+    fn meal_receipts_are_bound_to_the_original_food_player_and_decision() {
+        let mut b = Bok::oppna(":memory:").unwrap();
+        assert!(!b.meal(1, 7, Sak::Soppa));
+        assert!(b.flytta(2, "stock", &[(0, Sak::Soppa, -3), (7, Sak::Soppa, 2), (8, Sak::Soppa, 1)]));
+        assert!(!b.meal(1, 7, Sak::Soppa), "a refusal cannot spend a later delivery");
+        assert!(!b.meal(2, 7, Sak::Soppa), "an unrelated operation is not a meal");
+        assert!(b.meal(3, 7, Sak::Soppa));
+        b.klar();
+        b.nyss.clear();
+        assert!(b.meal(3, 7, Sak::Soppa));
+        assert!(!b.meal(3, 8, Sak::Soppa));
+        assert!(!b.meal(3, 7, Sak::Bar));
+        assert_eq!((b.har(7, Sak::Soppa), b.har(8, Sak::Soppa)), (1, 1));
+        assert_eq!(Bok::revision(&b.db), Ok((3, 3)));
+    }
+
     #[test]
     fn inget_skapas_dubbelt_eller_ur_intet() {
         let mut b = Bok::oppna(":memory:").unwrap();

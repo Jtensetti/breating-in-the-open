@@ -394,7 +394,14 @@ impl Hjarta {
         match op {
             Op::Minne { id, spar } => self.notera(id, spar),
             Op::Fynd { till, saker, orsak } => self.ge(nr, till, &saker, &orsak),
-            Op::At { id, sak } => { if !sak.mat() || !self.kar.contains_key(&id) { return false; } let ok = self.bok.flytta(nr, "åt", &[(id as i64, sak, -1), (VARLDEN, sak, 1)]); if ok { self.andra(id); } ok }
+            Op::At { id, sak } => {
+                if !sak.mat() || !self.kar.contains_key(&id) { return false; }
+                let paid = self.bok.meal(nr, id, sak);
+                // Refresh even on replay or refusal. The new worker may still
+                // have the pre-bite quantity transferred from its predecessor.
+                self.andra(id);
+                paid
+            }
             Op::Suck { id, nr: n } => {
                 if n as usize >= crate::innehall::suckar().len() { return false; }
                 let Some(k) = self.kar.get_mut(&id) else { return false };
@@ -703,6 +710,24 @@ fn ohex<const N: usize>(s: &str) -> Option<[u8; N]> { if s.len() != N * 2 || !s.
 #[cfg(test)]
 mod test {
     use super::*;
+    #[test]
+    fn meal_replay_refreshes_the_new_owner_after_one_debit() {
+        let mut h = Hjarta::ny(crate::val(0, ":memory:".into())).unwrap();
+        h.lagg_kar(7, Data::default());
+        assert!(h.bok.flytta(1, "stock", &[(0,Sak::Soppa,-2), (7,Sak::Soppa,2)]));
+        for owner in [1, 2] {
+            h.fran_nod(owner, TillHjarta::Framme { id: 7, epok: 0 });
+            h.fran_nod(owner, TillHjarta::Op(2, Op::At { id: 7, sak: Sak::Soppa }));
+            assert!(h.ut.iter().any(|(n, m)| *n == owner
+                && matches!(m, FranHjarta::Klar { op: 2, ok: true })));
+            assert!(h.kar[&7].andrad);
+            h.spola();
+            assert_eq!(h.kar[&7].nod, Some(owner));
+            assert_eq!(h.mer(7).antal(Sak::Soppa), 1);
+        }
+        assert_eq!(Bok::revision(&h.bok.db), Ok((2,2)));
+    }
+
     #[test]
     fn island_barter_balances_once_and_refuses_a_stale_location() {
         let mut h = Hjarta::ny(crate::val(0, ":memory:".into())).unwrap();

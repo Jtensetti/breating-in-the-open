@@ -6,11 +6,11 @@ const FIL := "user://installningar.cfg"
 var v := {"volym": 0.8, "musik": 0.6, "kanslighet": 1.0, "vand_y": false, "grafik": 1, "sikt": 1, "helskarm": false, "vsync": true, "textstorlek": 1.0, "mindre_rorelse": false, "rorelseoskarpa": 0.0, "farger": false, "vaxla_spring": false, "vaxla_parera": false, "visa_natlage": false, "visa_rad": false, "sjal": 0, "sjalar": {}, "namn": "", "adress": "127.0.0.1:7777"}
 var kontroll := false   # senaste inmatningen kom från handkontroll
 
-const HANDLINGAR := ["fram", "bak", "vanster", "hoger", "hopp", "spring", "slag", "hamta", "bruka", "parera", "rulla", "anvand", "byt", "surf", "vissla", "ata", "vaska", "karta", "chatt", "meny", "titta_v", "titta_h", "titta_u", "titta_n"]
+const HANDLINGAR := ["fram", "bak", "vanster", "hoger", "hopp", "spring", "walk", "slag", "hamta", "bruka", "parera", "rulla", "anvand", "byt", "surf", "vissla", "ata", "vaska", "karta", "chatt", "meny", "titta_v", "titta_h", "titta_u", "titta_n"]
 # t = tangent, m = musknapp, k = kontrollknapp, a = kontrollaxel [axel, riktning]
 const STANDARD := {
 	"fram": [["t", KEY_W], ["a", JOY_AXIS_LEFT_Y, -1]], "bak": [["t", KEY_S], ["a", JOY_AXIS_LEFT_Y, 1]], "vanster": [["t", KEY_A], ["a", JOY_AXIS_LEFT_X, -1]], "hoger": [["t", KEY_D], ["a", JOY_AXIS_LEFT_X, 1]],
-	"hopp": [["t", KEY_SPACE], ["k", JOY_BUTTON_A]], "spring": [["t", KEY_SHIFT], ["k", JOY_BUTTON_LEFT_STICK]], "slag": [["m", MOUSE_BUTTON_LEFT], ["k", JOY_BUTTON_X]], "hamta": [["t", KEY_Q], ["a", JOY_AXIS_TRIGGER_LEFT, 1]], "bruka": [["m", MOUSE_BUTTON_RIGHT], ["a", JOY_AXIS_TRIGGER_RIGHT, 1]],
+	"hopp": [["t", KEY_SPACE], ["k", JOY_BUTTON_A]], "spring": [["t", KEY_SHIFT], ["k", JOY_BUTTON_LEFT_STICK]], "walk": [["t", KEY_X], ["k", JOY_BUTTON_MISC1]], "slag": [["m", MOUSE_BUTTON_LEFT], ["k", JOY_BUTTON_X]], "hamta": [["t", KEY_Q], ["a", JOY_AXIS_TRIGGER_LEFT, 1]], "bruka": [["m", MOUSE_BUTTON_RIGHT], ["a", JOY_AXIS_TRIGGER_RIGHT, 1]],
 	"parera": [["t", KEY_F], ["k", JOY_BUTTON_LEFT_SHOULDER]], "rulla": [["t", KEY_CTRL], ["k", JOY_BUTTON_B]], "anvand": [["t", KEY_E], ["k", JOY_BUTTON_Y]], "byt": [["t", KEY_TAB], ["k", JOY_BUTTON_RIGHT_SHOULDER]], "surf": [["t", KEY_C], ["k", JOY_BUTTON_RIGHT_STICK]], "vissla": [["t", KEY_V], ["k", JOY_BUTTON_DPAD_DOWN]], "ata": [["t", KEY_R], ["k", JOY_BUTTON_DPAD_UP]],
 	"vaska": [["t", KEY_I], ["k", JOY_BUTTON_DPAD_RIGHT]], "karta": [["t", KEY_M], ["k", JOY_BUTTON_BACK]], "chatt": [["t", KEY_ENTER], ["k", JOY_BUTTON_DPAD_LEFT]], "meny": [["t", KEY_ESCAPE], ["k", JOY_BUTTON_START]],
 	"titta_v": [["t", KEY_LEFT], ["a", JOY_AXIS_RIGHT_X, -1]], "titta_h": [["t", KEY_RIGHT], ["a", JOY_AXIS_RIGHT_X, 1]], "titta_u": [["t", KEY_UP], ["a", JOY_AXIS_RIGHT_Y, -1]], "titta_n": [["t", KEY_DOWN], ["a", JOY_AXIS_RIGHT_Y, 1]],
@@ -134,7 +134,7 @@ func bindnamn(b: Array) -> String:
 		"m":
 			return {1: "Left mouse", 2: "Right mouse", 3: "Middle mouse"}.get(b[1], "Mouse %d" % b[1])
 		"k":
-			return {0: "A", 1: "B", 2: "X", 3: "Y", 4: "Back", 6: "Start", 7: "L3", 8: "R3", 9: "LB", 10: "RB", 11: "D↑", 12: "D↓", 13: "D←", 14: "D→"}.get(b[1], "K%d" % b[1])
+			return {0: "A", 1: "B", 2: "X", 3: "Y", 4: "Back", 6: "Start", 7: "L3", 8: "R3", 9: "LB", 10: "RB", 11: "D↑", 12: "D↓", 13: "D←", 14: "D→", 15: "Misc"}.get(b[1], "K%d" % b[1])
 	if b[1] in [4, 5]:
 		return "LT" if b[1] == 4 else "RT"
 	return ("L" if b[1] < 2 else "R") + (["←", "→"] if b[1] % 2 == 0 else ["↑", "↓"])[0 if b[2] < 0 else 1]

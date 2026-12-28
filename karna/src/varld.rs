@@ -17,6 +17,7 @@ pub const HEM_R: f32 = 1450.0;
 /// Outermost charted coast. The sea beyond remains navigable.
 pub const VARLD_R: f32 = 3800.0;
 mod ytter;
+pub mod roadside;
 pub use ytter::{Ort, STIG as INLAND_TRAIL, YTTRE, bygd, jordbygd};
 
 /// World-space centreline on the stretch from settlement i to the next.
@@ -196,7 +197,7 @@ fn segavst(p: Vec2, a: Vec2, b: Vec2) -> f32 { let ab = b - a; let t = ((p - a).
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 #[repr(u8)]
-pub enum Objekt { Lov, Gran, Sten, Dod, Svamptrad, Palm, Hydda, Pelare, Vindpelare, Port, Ring, Stubbe, Glodlok, Kristall, Askvaxt, Lager, Mur, Stall, Smedja, Andhal, Torn, Obelisk, Trade }
+pub enum Objekt { Lov, Gran, Sten, Dod, Svamptrad, Palm, Hydda, Pelare, Vindpelare, Port, Ring, Stubbe, Glodlok, Kristall, Askvaxt, Lager, Mur, Stall, Smedja, Andhal, Torn, Obelisk, Trade, Waypost }
 #[derive(Clone, Copy, Debug)]
 pub struct Obj { pub sort: Objekt, pub pos: Vec3, pub s: f32, pub rot: f32, pub id: u32 }
 
@@ -224,6 +225,7 @@ impl Obj {
         let (p, s) = (self.pos, self.s);
         let c = |r: f32, h: f32| Some(Hinder { id: self.id, ..Hinder::cyl(p.x, p.z, r * s, p.y - 1.5, p.y + h * s) });
         match self.sort {
+            Waypost => c(0.88, roadside::LOADS[roadside::cargo(self)].height()),
             Trade => c(0.86, crate::island_life::island_story((self.id >> 8 & 255) as usize).scene.height()),
             Lov => c(0.45, 3.0), Gran => c(0.42, 6.0), Dod => c(0.35, 4.0), Palm => c(0.35, 6.0), Svamptrad => c(0.5, 4.4), Sten => c(1.05, 1.15),
             Hydda | Smedja | Stall => c(2.6, 3.4), Pelare => c(6.0, 34.0), Vindpelare => c(1.6, 11.0), Kristall => c(0.8, 2.0), Obelisk => c(0.9, 6.0), Torn => c(2.2, 9.0),
@@ -351,7 +353,9 @@ impl Varld {
             if o.id == 0 { o.id = 0x8000_0000 | i as u32; }
             platser.entry((under, (o.pos.x / BIT).floor() as i32, (o.pos.z / BIT).floor() as i32)).or_default().push(o);
         }
-        Varld { bitar: Default::default(), platser, gap_oppet: Cell::new(false) }
+        let mut world = Varld { bitar: Default::default(), platser, gap_oppet: Cell::new(false) };
+        roadside::set_up(&mut world);
+        world
     }
     /// Glöm bitar långt bort. Klienten behåller bara det som är nära.
     pub fn glom(&self, mitt: Vec3, radie: f32) {

@@ -14,6 +14,11 @@ var game: Node
 var trace: String
 var previous := HOME
 var length := 0.
+var ground_metres := 0.
+var travel_seconds := 0.
+var wall_ms := 0
+var legs := 0
+var sprinting := false
 var largest := Vector3i.ZERO
 var loaded := {}
 var sid := 0
@@ -44,17 +49,33 @@ func _walk(point: Vector2, radius := 4.) -> void:
 		var p: Vector3 = game.varld.pos()
 		return pilot.platt(p,target) < radius and absf(p.y-target.y) < 4. and game.forut.lage == 0 and game.forut.hp > 0.
 	var distance := point.distance_to(previous)
-	# Keep walking past hostile patrols instead of chasing them off the trail.
-	var deadline := Time.get_ticks_msec() + int((60.+distance/3.)*2000./pilot.tempo)
+	# Sum the actual displacement of each leg separately. Do not count
+	# joining the world, loading a save, or the gap between two sessions.
+	var start: Vector3 = game.varld.pos()
+	var departed: float = game.varld.tid()
+	var started := Time.get_ticks_msec()
+	var deadline := started + int((60.+distance/2.5)*2000./pilot.tempo)
 	while not arrived.call():
 		if not game.inne or game.forut.nere > 0. or Time.get_ticks_msec() > deadline:
 			pilot.slapp()
 			await pilot.fel("road blocked towards %s at %s" % [target, game.varld.pos()])
 		var d: Vector3 = target - game.varld.pos()
-		var sprint: bool = game.forut.ork > 24. and d.length() > 8.
-		pilot.styr({"dir":Vector2(d.x,d.z).normalized(),"yaw":atan2(d.x,d.z),"pitch":-0.12,"knappar":2 if sprint else 0})
+		if game.forut.id != sid or game.forut.rider >= 0 or game.forut.fast or game.forut.lage not in [0,1]:
+			await pilot.fel("left the trail on a mount, wing or different character")
+		# Save short bursts for the open road. Jog while recovering naturally.
+		if game.forut.trott or game.forut.ork < 18. or d.length() < 8.: sprinting = false
+		elif game.forut.ork > 85. and d.length() > 16.: sprinting = true
+		pilot.styr({"dir":Vector2(d.x,d.z).normalized(),"yaw":atan2(d.x,d.z),"pitch":-0.12,"knappar":2 if sprinting else 0})
 		await pilot.get_tree().process_frame
 	pilot.slapp()
+	var elapsed: float = game.varld.tid() - departed
+	var moved: float = pilot.platt(start,game.varld.pos())
+	if elapsed <= 0. or moved > elapsed * 6.7 + 1.:
+		await pilot.fel("implausible road leg %.1f m in %.2f game seconds" % [moved,elapsed])
+	ground_metres += moved
+	travel_seconds += elapsed
+	wall_ms += Time.get_ticks_msec() - started
+	legs += 1
 	length += distance
 	previous = point
 
@@ -91,6 +112,9 @@ func run(prov: Node) -> void:
 	await pilot.vanta(2.)
 	sid = game.forut.id
 	pilot.krav("unpledged arrival at Old Kettle",not game.mer.valt and game.varld.pos().distance_to(Vector3(4.,10.,578.))<1.6)
+	if OS.get_cmdline_user_args()[0] == "pace":
+		await _pace()
+		return
 	var watch := Timer.new()
 	pilot.add_child(watch)
 	watch.timeout.connect(_sample)
@@ -116,11 +140,61 @@ func run(prov: Node) -> void:
 			peak = peak.max(Vector3i(int(fields[1]),int(fields[2]),int(fields[3])))
 			samples += 1
 	print("COAST route %.0f m · %d distinct 128 m squares · %d server samples" % [length,loaded.size(),samples])
+	print("COAST travel %.1f m in %.1f game s and %.1f wall s over %d legs" % [ground_metres,travel_seconds,wall_ms/1000.,legs])
 	print("CLIENT peak tiles %d · collision chunks %d · pending jobs %d" % [largest.x,largest.y,largest.z])
 	print("SERVER peak active cells %d · populated cells %d · collision chunks %d" % [peak.x,peak.y,peak.z])
-	pilot.krav("continuous road and both crossings of the district boundary",length > 5400. and loaded.size() >= 26)
+	pilot.krav("continuous road and both crossings of the district boundary",length > 5400. and ground_metres > 5400. and loaded.size() >= 26 and legs == TURN.size()+2*road.size())
 	pilot.krav("resident client terrain stays local",largest.x > 0 and largest.y > 0 and largest.y < 260 and largest.z <= 12)
 	pilot.krav("server samples include active and populated cells",samples > 100 and peak.x > 0 and peak.y > 0 and peak.z > 0)
 	pilot.krav("cold ground retires outside the active set",peak.z <= peak.x*4+128)
 	print("COAST %s: %d of %d checks" % ["DONE" if pilot.antal_fel == 0 else "FAILED",pilot.antal_krav-pilot.antal_fel,pilot.antal_krav])
+	game.avsluta(0 if pilot.antal_fel == 0 else 1)
+
+# Measure only steady strides on the first stretch of the real road.
+# The same forward input stays down across the three changes of pace.
+func _pace() -> void:
+	var start: Vector3 = game.varld.pos()
+	var direction: Vector2 = (TURN[0] - Vector2(start.x,start.z)).normalized()
+	var aim := atan2(direction.x,direction.y)
+	var deadline := Time.get_ticks_msec() + 60000
+	var sprint_start := 0.
+	for gait in [["walk",4096,5.,6.],["jog",0,9.,6.],["sprint",2,24.,2.5]]:
+		var began: float = game.varld.tid()
+		if gait[0] == "sprint": sprint_start = began
+		var sampling := false
+		var at := Vector3.ZERO
+		var time := 0.
+		while true:
+			if not game.inne or Time.get_ticks_msec() >= deadline: await pilot.fel("lost the road measuring " + str(gait[0]))
+			pilot.styr({"dir":direction,"yaw":aim,"pitch":-0.12,"knappar":gait[1]})
+			await pilot.get_tree().process_frame
+			if game.forut.lage != 0 or game.forut.rider >= 0: await pilot.fel("expected a grounded traveller")
+			if not sampling and game.varld.tid()-began >= 0.75:
+				at = game.varld.pos()
+				time = game.varld.tid()
+				sampling = true
+			if pilot.val.has("trace") and sampling:
+				pilot.logg("pace trace %.3f %s %s walk=%s" % [game.varld.tid()-time,game.varld.pos(),game.forut.fart,game.walking])
+			if sampling and game.varld.tid()-time >= gait[3]: break
+		var duration: float = game.varld.tid()-time
+		var metres: float = pilot.platt(at,game.varld.pos())
+		var speed := metres * 3.6 / duration
+		pilot.logg("PACE %s %.2f km/h over %.2f m in %.2f game s" % [gait[0],speed,metres,duration])
+		pilot.krav("%s steady speed" % gait[0], absf(speed-float(gait[2])) < float(gait[2])*0.1)
+	while game.inne and not game.forut.trott and game.varld.tid()-sprint_start < 10.:
+		if Time.get_ticks_msec() > deadline: await pilot.fel("sprint never exhausted")
+		await pilot.get_tree().process_frame
+	if not game.inne: await pilot.fel("lost connection during sprint")
+	var burst: float = game.varld.tid()-sprint_start
+	pilot.logg("PACE exhaustion after %.2f game s at %s" % [burst,game.varld.pos()])
+	pilot.krav("sprint exhausts a fresh traveller",game.forut.trott and game.forut.ork < 5. and burst > 4. and burst < 8.)
+	await pilot.vanta(0.7/pilot.tempo)
+	var velocity: Vector3 = game.forut.fart
+	pilot.krav("held sprint slows to a jog",Vector2(velocity.x,velocity.z).length() < 2.8 and game.forut.ork < 10.)
+	pilot.slapp()
+	await pilot.vanta(1./pilot.tempo)
+	pilot.krav("rest restores stamina gradually",game.forut.ork > 10. and game.forut.ork < game.forut.maxork * 0.5)
+	await pilot.vanta(4./pilot.tempo)
+	pilot.krav("fully recovered on the road",game.forut.ork == game.forut.maxork and pilot.platt(start,game.varld.pos()) > 44. and game.forut.id == sid)
+	print("PACE %s: %d of %d checks" % ["DONE" if pilot.antal_fel == 0 else "FAILED",pilot.antal_krav-pilot.antal_fel,pilot.antal_krav])
 	game.avsluta(0 if pilot.antal_fel == 0 else 1)

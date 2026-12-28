@@ -1,15 +1,62 @@
 """Check that each packaged journey actually reaches its required outcomes."""
 import os
 from pathlib import Path
+from types import SimpleNamespace
 import sys
 import tempfile
 import unittest
 
-from prova_macos import godkant, hel_resa, langkorning, PROV, RESMAL
+from prova_macos import CASES, EXPEDITIONS, PROV, RESMAL, godkant, hel_resa, langkorning, routes
 
 
 class Provlogg(unittest.TestCase):
     logg = "  ok  sold item still absent after another restart\nJOURNEY DONE: 27 of 27 checks\n"
+
+    def test_combined_run_and_individual_rechecks(self):
+        def selected(**options):
+            args = dict(all=False, expeditions=False, bara_genomspelning=False, route=None)
+            return routes(SimpleNamespace(**{**args, **options}))
+
+        self.assertEqual(selected(), list(PROV))
+        self.assertEqual(selected(expeditions=True), list(EXPEDITIONS))
+        self.assertEqual(selected(bara_genomspelning=True), ["genomspelning"])
+        self.assertCountEqual(selected(all=True), [*CASES, "genomspelning"])
+        for name in selected(all=True):
+            self.assertEqual(selected(route=name), [name])
+
+    def test_pace_needs_real_measurements_and_recovery(self):
+        labels = ["unpledged arrival at Old Kettle", "walk steady speed",
+                  "jog steady speed", "sprint steady speed",
+                  "sprint exhausts a fresh traveller", "held sprint slows to a jog",
+                  "rest restores stamina gradually", "fully recovered on the road"]
+        report = ("[  10 s] PACE walk 5.00 km/h over 8.33 m in 6.00 game s\n"
+                  "[  13 s] PACE jog 9.00 km/h over 15.00 m in 6.00 game s\n"
+                  "[  15 s] PACE sprint 24.00 km/h over 16.67 m in 2.50 game s\n")
+        log = report + "".join(f"  ok  {n}\n" for n in labels) + "PACE DONE: 8 of 8 checks\n"
+        self.assertTrue(godkant("pace", log))
+        for line in log.splitlines():
+            self.assertFalse(godkant("pace", log.replace(line, "")))
+        for original, wrong in [("8.33 m", "6.00 m"), ("9.00 km/h", "11.00 km/h"),
+                                ("2.50 game s", "0.00 game s"), ("PACE jog", "PACE sprint")]:
+            self.assertFalse(godkant("pace", log.replace(original, wrong)))
+
+    def test_coastal_clock_excludes_reload_and_requires_every_leg(self):
+        restart = ["same traveller and position after server restart",
+                   "no pledge or objective imposed on return"]
+        labels = ["unpledged arrival at Old Kettle", "arrived on foot at Greasewater",
+                  "arrived on foot at Ladles", *restart, "arrived on foot at Greasewater return",
+                  *restart, "continuous road and both crossings of the district boundary",
+                  "resident client terrain stays local",
+                  "server samples include active and populated cells",
+                  "cold ground retires outside the active set"]
+        travel = "COAST travel 5595.0 m in 1723.0 game s and 431.0 wall s over 77 legs\n"
+        log = travel + "".join(f"  ok  {n}\n" for n in labels) + "COAST DONE: 12 of 12 checks\n"
+        self.assertTrue(godkant("coast", log))
+        for line in log.splitlines():
+            self.assertFalse(godkant("coast", log.replace(line, "", 1)))
+        for original, wrong in [("5595.0", "5300.0"), ("1723.0", "500.0"),
+                                ("431.0", "0.0"), ("77 legs", "76 legs")]:
+            self.assertFalse(godkant("coast", log.replace(original, wrong)))
 
     def test_island_routes_require_every_step_in_order(self):
         for route, typ, checks in [

@@ -1,7 +1,7 @@
 //! En process som äger en del av världen: spelarnas anslutningar, överlämningar och intressestyrning.
 use crate::innehall::{Bo, befolkning, ny_bo};
 use crate::ipc::*;
-use crate::sim::{Sim, Sp, Stat, Varelse};
+use crate::sim::{Meal, Sim, Sp, Stat, Varelse};
 use karna::data::{Lag, Sort};
 use karna::kropp::{Indata, knapp};
 use karna::nat::{Lank, token_ur};
@@ -121,6 +121,8 @@ impl Nod {
             self.till_h(TillHjarta::Back(v));
         }
         let t = self.sim.tick;
+        // Give any first bite its original ledger number before the body moves.
+        self.submit_meals();
         self.lamna_over();
         if t % 3 == 0 { self.dela_spoken(); }
         self.till_grannar();
@@ -171,7 +173,10 @@ impl Nod {
                 } else { self.skicka_vidare(id, FranHjarta::Till { id, m }); }
             }
             FranHjarta::Klar { op, ok } => {
-                if let Some(Op::At { id, .. }) = self.ops.remove(&op) && ok && let Some(&i) = self.sim.ix.get(&id) && let Some(s) = self.sim.v[i].sp.as_mut() { s.tuggat = true; }
+                if let Some(Op::At { id, .. }) = self.ops.remove(&op)
+                    && let Some(&i) = self.sim.ix.get(&id) {
+                    self.sim.v[i].meal_receipt(op, ok);
+                }
             }
             FranHjarta::Samhalle(s, v) => {
                 self.sim.varld.gap_oppet.set(v.gap);
@@ -200,6 +205,12 @@ impl Nod {
         k.ut.push(TillKlient::Har { id, tid: self.sim.tid });
         self.token.insert(id, s.token); self.klienter.insert(s.token, k); self.vidare.remove(&id);
         self.till_h(TillHjarta::Framme { id, epok: s.epok });
+        // The original worker may have received the receipt after handoff.
+        // Ask for the same operation again, never a new debit. Registration
+        // precedes the request so the inventory refresh reaches this worker.
+        if let Meal::Awaiting(op) | Meal::Finished(op) = s.meal {
+            self.send_op(op, Op::At { id, sak: karna::data::Sak(s.atersak) });
+        }
         self.sim.lagg_till(e);
     }
 
@@ -316,6 +327,27 @@ impl Nod {
         let bort: Vec<u64> = self.sim.v.iter().filter(|e| e.sort.bygge() && !finns.contains(&e.id)).map(|e| e.id).collect();
         for id in bort { self.sim.ta_bort(id); }
     }
+    fn send_op(&mut self, number: u64, op: Op) {
+        self.till_h(TillHjarta::Op(number, op.clone()));
+        self.ops.insert(number, op);
+    }
+
+    fn submit_meals(&mut self) {
+        let meals: Vec<_> = self.sim.op.extract_if(.., |o| matches!(o, Op::At { .. })).collect();
+        for meal in meals {
+            let Op::At { id, .. } = meal else { unreachable!() };
+            self.opnr += 1;
+            // An interruption on the bite tick spends the food but cancels
+            // the benefit. Do not attach this receipt to a later attempt.
+            if let Some(&i) = self.sim.ix.get(&id)
+                && let Some(s) = self.sim.v[i].sp.as_mut()
+                && s.ater > 0. {
+                s.meal = Meal::Awaiting(self.opnr);
+            }
+            self.send_op(self.opnr, meal);
+        }
+    }
+
     fn egna_op(&mut self) {
         // Skador på byggen sparas hos hjärtat
         if self.sim.tick % 15 == 0 { let mut v = vec![]; for e in self.sim.v.iter().filter(|e| e.sort.bygge()) { let g = self.bashp.entry(e.id).or_insert(e.hp); if (*g - e.hp).abs() > 0.5 { *g = e.hp; v.push(Op::ByggeHp { klan: e.stat.klanid, id: e.id, hp: e.hp.max(0.0), av: e.bidrag.last().map_or(0, |b| b.0 as u32) }); } } self.sim.op.extend(v); }
@@ -324,8 +356,7 @@ impl Nod {
             let id = match &o { Op::Fynd { till, .. } => *till, Op::Minne { id, .. } | Op::At { id, .. } | Op::Suck { id, .. } | Op::Tamjd { id, .. } => *id, Op::Dod { offer, .. } => *offer, _ => 0 };
             if id >> 62 != 0 { continue; }
             self.opnr += 1;
-            self.till_h(TillHjarta::Op(self.opnr, o.clone()));
-            self.ops.insert(self.opnr, o);
+            self.send_op(self.opnr, o);
         }
         for (id, m) in std::mem::take(&mut self.sim.till) { self.fran_hjarta(FranHjarta::Till { id, m: vec![m] }); }
     }
@@ -548,6 +579,110 @@ fn prune_ground(world: &karna::varld::Varld, active: &HashSet<Cell>) {
     world.retain_ground(|under, p| active.contains(&Cell {
         rum: 0, under, x: (p.x / CELL).floor() as i16, z: (p.y / CELL).floor() as i16,
     }));
+}
+
+#[cfg(test)]
+mod meal_tests {
+    use super::*;
+    use karna::data::Sak;
+    use karna::strid::MATT;
+
+    fn worker(id: u32) -> Nod {
+        let mut n = Nod::ny("127.0.0.1:0", 0, "", "127.0.0.1");
+        n.fran_hjarta(FranHjarta::Du { nod: id });
+        n
+    }
+
+    fn before_first_bite() -> Nod {
+        let mut n = worker(1);
+        let mut e = Varelse::ny(7, Sort::Spelare, 0, karna::varld::START);
+        let stock = JagMer { saker: vec![(Sak::Soppa, 2)], ..Default::default() };
+        e.sp = Some(Box::new(Sp::ny(stock, 1, 1, 11)));
+        e.hp = 10.;
+        e.strid = 30.; // No passive healing during the observation.
+        n.ny_spelare(e);
+        n.sim.v[0].ind.knappar = knapp::ATA;
+        n.sim.steg();
+        n.sim.v[0].ind = Indata::default();
+        for _ in 0..2 * HZ {
+            let remaining = n.sim.v[0].sp.as_ref().unwrap().ater;
+            if remaining > 2. && remaining - karna::DT <= 2. { return n; }
+            n.sim.steg();
+        }
+        panic!("Meal never reached the first bite");
+    }
+
+    #[test]
+    fn first_bite_handoff_keeps_the_receipt_even_after_the_animation() {
+        let mut from = before_first_bite();
+        let mut to = worker(2);
+        let client = UdpSocket::bind("127.0.0.1:0").unwrap();
+        from.klienter.get_mut(&11).unwrap().adr = Some(client.local_addr().unwrap());
+        let cell = from.sim.v[0].cell();
+        from.sim.agare.insert(agarfack(cell), 2);
+        let socket = TcpStream::connect(&to.meshadr).unwrap();
+        let link = koppla::<Mesh, H>(socket, from.tx.clone(), |m| H::Mesh(2, m));
+        link.skicka(&Mesh::Hej(1));
+        from.roren.insert(2, (to.meshadr.clone(), link));
+        // Run the real first-bite tick, including operation assignment and
+        // transfer over the workers' normal TCP connection.
+        from.varv();
+        assert!(!from.sim.ix.contains_key(&7));
+        let (&ticket, request) = from.ops.iter().find(|(_, o)| matches!(o, Op::At { .. })).unwrap();
+        assert!(matches!(request, Op::At { id: 7, sak: Sak::Soppa }));
+        let reply = FranHjarta::Klar { op: ticket, ok: true };
+        from.fran_hjarta(reply.clone());
+        assert!(matches!(to.ko.recv_timeout(Duration::from_secs(3)), Ok(H::Mesh(1, Some(Mesh::Hej(1))))));
+        let H::Mesh(1, Some(message @ Mesh::Overlamna(_))) =
+            to.ko.recv_timeout(Duration::from_secs(3)).unwrap() else { panic!("Missing handoff") };
+        to.fran_mesh(1, message);
+        assert!(matches!(to.ops.get(&ticket), Some(Op::At { id: 7, sak: Sak::Soppa })));
+        for _ in 0..70 { to.sim.steg(); }
+        let e = &to.sim.v[0];
+        assert_eq!(e.sp.as_ref().unwrap().meal, Meal::Finished(ticket));
+        assert_eq!(e.hp, 10.);
+        to.fran_hjarta(reply.clone());
+        let e = &to.sim.v[0];
+        assert_eq!((e.hp, e.sp.as_ref().unwrap().matt), (80., MATT));
+        to.fran_hjarta(reply);
+        assert_eq!(to.sim.v[0].hp, 80., "duplicate confirmation healed twice");
+    }
+
+    #[test]
+    fn early_meal_receipt_waits_for_the_animation() {
+        let mut n = before_first_bite();
+        n.sim.steg();
+        n.submit_meals();
+        n.fran_hjarta(FranHjarta::Klar { op: n.opnr, ok: true });
+        assert_eq!(n.sim.v[0].sp.as_ref().unwrap().meal, Meal::Paid);
+        assert_eq!(n.sim.v[0].hp, 10.);
+        for _ in 0..70 { n.sim.steg(); }
+        assert_eq!(n.sim.v[0].hp, 80.);
+        assert!(n.sim.v[0].sp.as_ref().unwrap().matt > 29.);
+    }
+
+    #[test]
+    fn interrupted_meal_cannot_pay_for_a_later_attempt() {
+        let mut n = before_first_bite();
+        n.sim.steg();
+        n.submit_meals();
+        let first = n.opnr;
+        n.sim.v[0].ind.knappar = knapp::BRUKA;
+        n.sim.steg();
+        n.sim.v[0].ind.knappar = knapp::ATA;
+        n.sim.steg();
+        n.sim.v[0].ind = Indata::default();
+        for _ in 0..35 { n.sim.steg(); }
+        n.submit_meals();
+        let second = n.opnr;
+        assert_ne!(first, second);
+        n.fran_hjarta(FranHjarta::Klar { op: first, ok: true });
+        assert_eq!(n.sim.v[0].sp.as_ref().unwrap().meal, Meal::Awaiting(second));
+        n.fran_hjarta(FranHjarta::Klar { op: second, ok: false });
+        for _ in 0..65 { n.sim.steg(); }
+        let s = n.sim.v[0].sp.as_ref().unwrap();
+        assert_eq!((s.meal, s.matt, n.sim.v[0].hp), (Meal::Idle, 0., 10.));
+    }
 }
 
 #[test]

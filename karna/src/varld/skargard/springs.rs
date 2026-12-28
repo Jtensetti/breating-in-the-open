@@ -307,9 +307,11 @@ mod tests {
                 };
                 let walk = Indata {
                     dir: Vec2::X * direction,
+                    knappar: crate::kropp::knapp::WALK,
                     ..Default::default()
                 };
-                for _ in 0..100 {
+                let ticks = ((2. * s.span() + 1.5) / crate::kropp::WALK / DT).ceil() as usize;
+                for _ in 0..ticks {
                     steg(&mut k, &MANNISKA, &walk, &o, false, DT);
                     let d = (k.pos.x - mid.x) * direction;
                     if d > s.span() + 0.42 {

@@ -37,13 +37,23 @@ pub fn lager(rum: u32, p: Vec3) -> Lager { (rum, rum == 0 && ar_under(p.y)) }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Stat { pub namn: String, pub drakt: u16, pub vapen: u16, pub rider: Option<Sort>, pub klan: String, pub klanid: u32, pub part: Option<Part>, pub lag: Lag, pub ver: u32 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
-pub struct Spoke { pub id: u64, pub sort: Sort, pub rum: u32, pub pos: Vec3, pub yaw: f32, pub hp: f32, pub flaggor: u16, pub fas: u8, pub stat: Arc<Stat>, pub blick: f32 }
+pub struct Spoke { pub id: u64, pub sort: Sort, pub rum: u32, pub pos: Vec3, pub yaw: f32, pub hp: f32, pub flaggor: u16, pub fas: u8, pub stat: Arc<Stat>, pub blick: f32, pub quiet: bool }
 pub struct Syn { pub s: Spoke, pub egen: bool }
+
+// The worker transfers the receipt with the body. Only the matching
+// ledger operation can complete this meal, even if an earlier reply was late.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub(crate) enum Meal {
+    Idle,
+    Awaiting(u64),
+    Paid,
+    Finished(u64),
+}
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Sp {
     sedda: Vec<Spar>,
-    pub mer: JagMer, pub merver: u32, pub epok: u32, pub token: u64, pub kit: Faltkit, pub matt: f32, pub ater: f32, pub atersak: u16, pub tuggat: bool,
+    pub mer: JagMer, pub merver: u32, pub epok: u32, pub token: u64, pub kit: Faltkit, pub matt: f32, pub ater: f32, pub atersak: u16, pub(crate) meal: Meal,
     pub nere: f32, pub rider: Option<(Sort, f32)>, pub ridork: f32, pub tamjer: f32, pub fast: u64, pub forra: u16, pub kombo: u8, pub slagvila: f32, pub slagkvar: f32, pub slagidag: f32,
     pub parera: f32, pub motslag: f32, pub ack: u32, pub utepos: Vec3, pub morker: f32, pub roll: u8, pub lyft: f32, pub skord: (u32, u8), pub varme: f32, pub svalka: f32,
 }
@@ -78,13 +88,41 @@ fn gk(l: Lager, p: Vec3) -> (u32, bool, i16, i16) { (l.0, l.1, (p.x / GR).floor(
 pub fn tryck(ny: u16, forra: u16, k: u16) -> bool { ny & k != 0 && forra & k == 0 }
 
 impl Sp {
+    fn interrupt_meal(&mut self) {
+        if self.ater > 0. {
+            self.ater = 0.;
+            self.meal = Meal::Idle;
+        }
+    }
+
     pub fn ny(mer: JagMer, merver: u32, epok: u32, token: u64) -> Self {
         let kit = Faltkit { kapacitet: 2 + av_fron(mer.fron).1 as u8, ..Default::default() };
-        Sp { sedda: Vec::new(), mer, merver, epok, token, kit, matt: 0.0, ater: 0.0, atersak: 0, tuggat: false, nere: 0.0, rider: None, ridork: 0.0, tamjer: 0.0, fast: 0, forra: 0, kombo: 0, slagvila: 0.0, slagkvar: 0.0, slagidag: 0.0, parera: 0.0, motslag: 0.0, ack: 0, utepos: START, morker: 0.0, roll: 1, lyft: 0.0, skord: (0, 0), varme: 0.0, svalka: 0.0 }
+        Sp { sedda: Vec::new(), mer, merver, epok, token, kit, matt: 0.0, ater: 0.0, atersak: 0, meal: Meal::Idle, nere: 0.0, rider: None, ridork: 0.0, tamjer: 0.0, fast: 0, forra: 0, kombo: 0, slagvila: 0.0, slagkvar: 0.0, slagidag: 0.0, parera: 0.0, motslag: 0.0, ack: 0, utepos: START, morker: 0.0, roll: 1, lyft: 0.0, skord: (0, 0), varme: 0.0, svalka: 0.0 }
     }
     pub fn eg(&self) -> Egenskaper { egenskaper(self.mer.drakt, self.mer.vapen) }
 }
 impl Varelse {
+    pub(crate) fn meal_receipt(&mut self, op: u64, ok: bool) {
+        let Some(s) = self.sp.as_mut() else { return };
+        match s.meal {
+            Meal::Awaiting(ticket) if ticket == op => {
+                if ok && s.ater > 0. {
+                    s.meal = Meal::Paid;
+                } else {
+                    s.ater = 0.;
+                    s.meal = Meal::Idle;
+                }
+            }
+            Meal::Finished(ticket) if ticket == op => {
+                s.meal = Meal::Idle;
+                if ok && self.hp > 0. && s.nere <= 0. {
+                    matverkan(&mut self.hp, self.maxhp, s);
+                }
+            }
+            _ => {}
+        }
+    }
+
     pub fn ny(id: u64, sort: Sort, rum: u32, pos: Vec3) -> Self {
         let d = sort.def();
         let stat = Arc::new(Stat { namn: String::new(), drakt: 0, vapen: 0, rider: None, klan: String::new(), klanid: 0, part: None, lag: d.lag, ver: 0 });
@@ -121,7 +159,8 @@ impl Varelse {
         }
         (f, fas)
     }
-    fn spoke(&self) -> Spoke { let (flaggor, fas) = self.flaggor(); Spoke { id: self.id, sort: self.sort, rum: self.rum, pos: self.k.pos, yaw: self.yaw, hp: (self.hp / self.maxhp).clamp(0.0, 1.0), flaggor, fas, stat: self.stat.clone(), blick: self.sp.as_ref().map_or(1.0, |s| if s.nere > 0.0 { 0.01 } else { s.eg().blick }) } }
+    fn spoke(&self) -> Spoke { let (flaggor, fas) = self.flaggor(); Spoke { id: self.id, sort: self.sort, rum: self.rum, pos: self.k.pos, yaw: self.yaw, hp: (self.hp / self.maxhp).clamp(0.0, 1.0), flaggor, fas, stat: self.stat.clone(), quiet: self.k.lage == Lage::Mark && self.attack.is_none()
+        && self.k.vel.length_squared() < 1.6 * 1.6 && self.st.brand <= 0., blick: self.sp.as_ref().map_or(1.0, |s| if s.nere > 0.0 { 0.01 } else { s.eg().blick }) } }
     pub fn jaglage(&self) -> JagLage {
         let s = self.sp.as_ref().unwrap();
         let (_, _, maxork) = av_fron(s.mer.fron);
@@ -396,18 +435,33 @@ impl Sim {
             self.faltverkan(e, &mut s, dt * 10.0);
             if !ar_under(e.k.pos.y) && e.strid <= 0.0 && s.nere <= 0.0 && e.hp > 0.0 && s.morker < 0.5 { e.hp = (e.hp + 0.7).min(e.maxhp); }
         }
-        if last { s.slagkvar = 0.0; s.ater = 0.0; if e.st.frusen > 0.0 { s.parera = 0.0; } e.sp = Some(s); return; }
+        if last { s.slagkvar = 0.0; s.interrupt_meal(); if e.st.frusen > 0.0 { s.parera = 0.0; } e.sp = Some(s); return; }
 
-        // Äta: tre sekunder, och bara var trettionde
+        // Spend the food on the first bite. Healing requires both a completed
+        // animation and a confirmed debit, in either order. A late reply
+        // holds up only the next meal, never movement or other controls.
         if s.ater > 0.0 {
-            // Maten går åt vid första tuggan. Verkan kommer när måltiden är klar, så den som blir avbruten står utan båda
             let fore = s.ater; s.ater -= dt;
-            if fore > TUGGA && s.ater <= TUGGA { self.op.push(Op::At { id: e.id, sak: Sak(s.atersak) }); }
-            if s.ater <= 0.0 { s.ater = 0.0; s.matt = MATT; if std::mem::take(&mut s.tuggat) { let sak = Sak(s.atersak); matverkan(e, &mut s, sak); } if e.sort == Sort::Foljare { e.hp = (e.hp + 60.0).min(e.maxhp); } }
-            if ny & (knapp::SLAG | knapp::BRUKA | knapp::RULLA) != 0 { s.ater = 0.0; }
-        } else if tryck(ny, forra, knapp::ATA) && s.matt <= 0.0 {
+            if fore > TUGGA && s.ater <= TUGGA && e.spelare() {
+                self.op.push(Op::At { id: e.id, sak: Sak(s.atersak) });
+            }
+            if s.ater <= 0.0 {
+                s.ater = 0.;
+                if e.sort == Sort::Foljare {
+                    s.matt = MATT;
+                    e.hp = (e.hp + 60.).min(e.maxhp);
+                } else {
+                    match std::mem::replace(&mut s.meal, Meal::Idle) {
+                        Meal::Paid => matverkan(&mut e.hp, e.maxhp, &mut s),
+                        Meal::Awaiting(op) => s.meal = Meal::Finished(op),
+                        _ => {}
+                    }
+                }
+            }
+            if ny & (knapp::SLAG | knapp::BRUKA | knapp::RULLA) != 0 { s.interrupt_meal(); }
+        } else if tryck(ny, forra, knapp::ATA) && s.matt <= 0.0 && s.meal == Meal::Idle {
             let val = if e.sort == Sort::Foljare { Some(Sak::Soppa) } else { [Sak::Soppa, Sak::Varmsoppa, Sak::Kallsoppa, Sak::Bar].into_iter().find(|m| s.mer.antal(*m) > 0) };
-            if let Some(m) = val { s.ater = MATTID; s.atersak = m.0; s.tuggat = false; }
+            if let Some(m) = val { s.ater = MATTID; s.atersak = m.0; }
         }
         // Handgrepp är ömsesidigt uteslutande. De skickade knapparna
         // kan aldrig ange material, mängd eller var en träff inträffar.
@@ -673,7 +727,7 @@ impl Sim {
         if s.nere > 0.0 { return; }
         if s.rider.is_some() { self.kliv_av(e, s, false); }
         let z = self.zon(e.rum, e.k.pos);
-        s.nere = if e.rum == 0 { 12.0 } else { 14.0 }; s.fast = 0; s.ater = 0.0;
+        s.nere = if e.rum == 0 { 12.0 } else { 14.0 }; s.fast = 0; s.ater = 0.0; s.meal = Meal::Idle;
         e.hp = 0.0; e.st = Default::default(); e.k.lage = Lage::Nere;
         self.handelse(e.rum, e.k.pos, e.id, Hande::Dog { alias: 0 });
         if e.spelare() {
@@ -848,7 +902,17 @@ impl Sim {
                 Hjarna::Trog => { if e.mal != 0 && e.vakt > 0.0 { mal = kand.iter().find(|k| k.2 == e.mal).map(|k| (k.1.distance(p), k.1, k.2)); } }
                 Hjarna::Skygg => {
                     // Fly från elden och den som slåss
-                    if let Some(k) = kand.first().filter(|k| (e.vakt > 0.0 || k.0 < 5.0 && e.agare == 0) && d.lag == Lag::Vild) { let v = vec2(p.x - k.1.x, p.z - k.1.z).normalize_or(Vec2::X); e.ind.dir = v; if e.vakt > 0.0 { e.ind.knappar |= knapp::SPRING; } if hem.length() > 60.0 { e.hem = p; } return; }
+                    // A grazer can hear a runner. A quiet traveller on foot
+                    // can close the gap, unless someone else startles it.
+                    if d.lag == Lag::Vild && let Some(k) = kand.iter().find(|k| {
+                        e.vakt > 0. || k.0 < 5. && e.agare == 0
+                            && self.syn_av(k.2).is_some_and(|x| !x.s.quiet)
+                    }) {
+                        e.ind.dir = vec2(p.x - k.1.x, p.z - k.1.z).normalize_or(Vec2::X);
+                        if e.vakt > 0. { e.ind.knappar |= knapp::SPRING; }
+                        if hem.length() > 60. { e.hem = p; }
+                        return;
+                    }
                 }
                 _ => { mal = kand.first().map(|k| (k.1.distance(p), k.1, k.2)); }
             }
@@ -1206,7 +1270,7 @@ impl Sim {
         if s.rider.is_some() { let r = s.rider.as_mut().unwrap(); r.1 -= skada * 0.5; skada *= 0.5; if r.1 <= 0.0 { self.kliv_av(e, &mut s, false); } }
         else if s.fast == 0 { e.k.vel += f.knuff; if f.knuff.y > 2.0 { e.k.pos.y += 0.1; e.k.lage = Lage::Luft; } if e.k.lage == Lage::Klattra && skada > 0.0 { e.k.lage = Lage::Luft; e.k.trott = 0.4; } }
         e.hp -= skada; e.strid = 6.0;
-        if skada > 0.0 { s.ater = 0.0; }
+        if skada > 0.0 { s.interrupt_meal(); }
         self.handelse(e.rum, p, e.id, Hande::Traff { alias: 0, skada: skada as u16, vad, kritisk: f.tyngd >= 2.0 });
         if e.hp <= 0.0 { self.fall(e, &mut s, Some((f.av, f.part))); }
         e.sp = Some(s);
@@ -1310,8 +1374,10 @@ fn knutmaterial(b: u8) -> Material { [IS, GLODKNUT, SLAGG, GNISTKNUT][b as usize
 
 /// När så här mycket av måltiden är kvar är första tuggan tagen
 const TUGGA: f32 = MATTID - 1.0;
-fn matverkan(e: &mut Varelse, s: &mut Sp, sak: Sak) {
-    e.hp = (e.hp + match sak { Sak::Bar => 20.0, Sak::Soppa => 70.0, _ => 50.0 }).min(e.maxhp);
+fn matverkan(hp: &mut f32, maxhp: f32, s: &mut Sp) {
+    let sak = Sak(s.atersak);
+    s.matt = MATT;
+    *hp = (*hp + match sak { Sak::Bar => 20.0, Sak::Soppa => 70.0, _ => 50.0 }).min(maxhp);
     if sak == Sak::Varmsoppa { s.varme = 180.0; } if sak == Sak::Kallsoppa { s.svalka = 180.0; }
 }
 #[cfg(test)]

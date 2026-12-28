@@ -414,6 +414,11 @@ pub fn objekt(o: Objekt, detalj: u32) -> Nat {
     let d = detalj;
     b.kropp();
     match o {
+        Waypost => {
+            let cargo = d as usize;
+            let colour = [0xbb4829,0x268e9d,0x406692,0x9a4772][cargo/4];
+            island_trades::build(&mut b, karna::varld::roadside::LOADS[cargo], colour, usize::MAX);
+        }
         Trade => {
             let story = karna::island_life::island_story(d as usize);
             island_trades::build(&mut b, story.scene, story.accent, d as usize);

@@ -454,21 +454,21 @@ impl Varldsvy {
         for o in obj {
             if borta(o.id) || (lod == 2 && matches!(o.sort, Objekt::Sten | Objekt::Askvaxt | Objekt::Ring | Objekt::Kristall | Objekt::Glodlok | Objekt::Lager | Objekt::Trade)) { continue; }
             let himmel = o.pos.y > 150. && (matches!(o.sort, Objekt::Lov | Objekt::Hydda | Objekt::Stall | Objekt::Smedja | Objekt::Torn) || o.ger()==Some(Sak::Malm));
-            let stil = if o.sort == Objekt::Trade { (o.id >> 8) as u8 } else if himmel { 2 } else { modeller::hometowns::style(o).unwrap_or_else(|| modeller::hamnhus::stil(o)) };
+            let stil = if o.sort == Objekt::Waypost { karna::varld::roadside::cargo(o) as u8 } else if o.sort == Objekt::Trade { (o.id >> 8) as u8 } else if himmel { 2 } else { modeller::hometowns::style(o).unwrap_or_else(|| modeller::hamnhus::stil(o)) };
             per.entry((o.sort as u8, stil)).or_default().push(o);
         }
         for ((_, stil), v) in per {
             let sort = v[0].sort;
             let fin = lod == 0 || matches!(sort, Objekt::Pelare | Objekt::Hydda | Objekt::Vindpelare);
-            let mesh = self.obj_mesh(sort, if sort == Objekt::Trade { stil as u32 } else if stil == 0 { fin as u32 } else { stil as u32 + (lod < 2) as u32 });
+            let mesh = self.obj_mesh(sort, if matches!(sort, Objekt::Trade | Objekt::Waypost) { stil as u32 } else if stil == 0 { fin as u32 } else { stil as u32 + (lod < 2) as u32 });
             let mut mm = godot::classes::MultiMesh::new_gd(); mm.set_transform_format(godot::classes::multi_mesh::TransformFormat::TRANSFORM_3D); mm.set_use_colors(true); mm.set_use_custom_data(true); mm.set_mesh(&mesh); mm.set_instance_count(v.len() as i32);
             let mitt = v[0].pos; let mut b = vec![];
             for o in v {
-                let yaw = if sort != Objekt::Trade && stil >= modeller::hometowns::FIRST { modeller::hometowns::facing(stil, o) } else { -o.rot };
+                let yaw = if !matches!(sort, Objekt::Trade | Objekt::Waypost) && stil >= modeller::hometowns::FIRST { modeller::hometowns::facing(stil, o) } else { -o.rot };
                 plats(&mut b, o.pos - mitt, yaw, o.s);
                 let p = vec2(o.pos.x, o.pos.z);
                 let f = match sort {
-                    Objekt::Trade => [1., 1., 1.],
+                    Objekt::Trade | Objekt::Waypost => [1., 1., 1.],
                     _ if stil >= modeller::hometowns::FIRST => farg(FOLKFARG[modeller::hometowns::town(stil)]),
                     _ if stil >= 4 => farg(modeller::hamnhus::garn(p)),
                     Objekt::Lov if stil == 2 => [1., 0.8 + 0.25 * hash(o.id as i32, 5), 0.92],
@@ -618,7 +618,7 @@ impl Varldsvy {
         let ids: Vec<u64> = s.andra.keys().copied().collect();
         let mut varn: Vec<(Form, Vec3, f32, f32)> = vec![];
         for id in ids {
-            let g = &s.andra[&id]; let so = g.ser.sort; let mal = g.r.pos + g.fart.clamp_length_max(26.0) * nu_ms(g);
+            let g = &s.andra[&id]; let so = g.ser.sort; let mal = g.r.pos + g.fart.clamp_length_max(if g.r.lage() == Lage::Glid { 54. } else { 26. }) * nu_ms(g);
             let v = self.visade.entry(id).or_insert(Visad { pos: g.r.pos, yaw: g.r.yaw, fas: (id % 628) as f32 / 100.0, gang: 0.0, traffad: -1.0, stor: g.ser.sort.boss(), arbete: 0., bruk: false, redskap: 0, slag: 0.0, sista_attack: None, dold: false });
             let forra = v.pos;
             if v.pos.distance(mal) > 7.0 { v.pos = mal; } else { v.pos += (mal - v.pos) * (1.0 - (-dt * 14.0).exp()); }
@@ -630,8 +630,9 @@ impl Varldsvy {
             let dy = (face - v.yaw + std::f32::consts::PI).rem_euclid(std::f32::consts::TAU) - std::f32::consts::PI;
             if !v.bruk || v.arbete <= 0. { v.yaw += dy * (1.0 - (-dt * 12.0).exp()); }
             let fart = vec2(v.pos.x - forra.x, v.pos.z - forra.z).length() / dt.max(0.001);
-            v.gang += ((fart / 5.4).min(1.8) - v.gang) * (1.0 - (-dt * 9.0).exp()); let skala = (so.def().h / 1.7).max(0.7).sqrt();
-            v.fas = (v.fas + dt * (1.1 + fart * 1.75 / skala / skala)) % 6.2832; v.traffad -= dt; v.arbete -= dt;
+            let (swing, cadence) = stride(fart, so.def().h / 1.7);
+            v.gang += (swing - v.gang) * (1.0 - (-dt * 9.0).exp());
+            v.fas = (v.fas + dt * cadence) % 6.2832; v.traffad -= dt; v.arbete -= dt;
             let lage = g.r.lage(); let mut pose = lage as u8 as f32; let mut fl = (g.r.flaggor & 31) as f32 + if v.traffad > 0.0 { 32.0 } else { 0.0 };
             let orrek = so == Sort::Slaggfadern && s.mote.as_ref().is_some_and(|m| m.oppen());
             if orrek { pose = 10.; }
@@ -680,8 +681,11 @@ impl Varldsvy {
             u.pos = p; let mal = if self.sista_ind.knappar & (knapp::PARERA | knapp::BRUKA) != 0 || u.slag > 0.0 { self.sista_ind.yaw } else { j.kropp.yaw };
             let dy = (mal - u.yaw + std::f32::consts::PI).rem_euclid(std::f32::consts::TAU) - std::f32::consts::PI;
             if !u.bruk || u.arbete <= 0. { u.yaw += dy * (1.0 - (-dt * 18.0).exp()); }
-            let g = if lage == Lage::Klattra { (j.kropp.vel.length() / 2.5).min(1.0) } else { (v / 5.4).min(1.8) }; u.gang += (g - u.gang) * (1.0 - (-dt * 12.0).exp()); let sk = j.rider.map_or(1.0, |r| r.def().h / 1.7);
-            u.fas = (u.fas + dt * (1.1 + if lage == Lage::Klattra { j.kropp.vel.length() * 2.6 } else { v * 1.75 / sk })) % 6.2832; u.traffad -= dt; u.arbete -= dt;
+            let (g, cadence) = if lage == Lage::Klattra {
+                ((j.kropp.vel.length() / 2.5).min(1.0), 1.1 + j.kropp.vel.length() * 2.6)
+            } else { stride(v, j.rider.map_or(1.0, |r| r.def().h / 1.7)) };
+            u.gang += (g - u.gang) * (1.0 - (-dt * 12.0).exp());
+            u.fas = (u.fas + dt * cadence) % 6.2832; u.traffad -= dt; u.arbete -= dt;
             if u.slag > 0.0 { u.slag -= dt; }
             if self.sista_ind.har(knapp::SLAG) && u.slag <= 0.0 && j.nere <= 0.0 && j.fast == 0 { let k = u.sista_attack.map_or(0, |k| (k + 1) % 3); u.sista_attack = Some(k); u.slag = karna::strid::SLAGTID[k]; self.hander.push(&vdict! { "typ" => "ljud", "namn" => "svep", "pos" => v3(p) }.to_variant()); }
             if u.slag < -0.5 { u.sista_attack = None; }
@@ -698,7 +702,7 @@ impl Varldsvy {
             // Fotsteg, landning och damm
             if j.kropp.duns > 7.0 && self.forra_lage != Lage::Mark { self.ljud("landar", p); for _ in 0..8 { self.moln.damm(p, 0xc8b898); } }
             if lage == Lage::Glid && self.forra_lage != Lage::Glid { self.ljud("vinge", p); }
-            if lage == Lage::Mark && v > 1.0 { self.steg_ljud += v * dt; if self.steg_ljud > 2.3 * sk.max(1.0) { self.steg_ljud = 0.0; self.ljud("steg", p); if v > 6.0 { self.moln.damm(p, 0xc8b898); } } }
+            if lage == Lage::Mark && v > 1.0 { self.steg_ljud += cadence * dt; if self.steg_ljud >= std::f32::consts::PI { self.steg_ljud -= std::f32::consts::PI; self.ljud("steg", p); if v > 6.0 { self.moln.damm(p, 0xc8b898); } } }
             if lage == Lage::Surf { self.moln.damm(p, 0xd8ccb0); }
             self.forra_lage = lage;
         }
@@ -883,4 +887,13 @@ fn djupkarta(n: usize) -> Vec<u8> {
         }
     }
     bild
+}
+
+// Angular stride frequency, in radians/s. A five km/h walk takes just
+// under two steps per second. Shorter animals need more steps per metre.
+fn stride(speed: f32, scale: f32) -> (f32, f32) {
+    let v = speed / scale.max(0.7);
+    let cadence = (4.0 + 1.35 * v).min(14.);
+    let swing = (v / (0.53 * cadence)).min(1.45);
+    (swing, cadence)
 }

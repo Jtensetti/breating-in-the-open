@@ -111,7 +111,7 @@ fn valvet_ar_slutet_tills_gapet_oppnar() {
     assert!((16.0..18.0).contains(&(hem.z - s.v[0].k.pos.z)), "{:?}", s.v[0].k);
     assert_ne!(s.v[0].k.lage, Lage::Klattra);
     s.varld.gap_oppet.set(true);
-    hall(&mut s, 0, 70);
+    hall(&mut s, 0, (10. / karna::kropp::JOG / karna::DT).ceil() as usize);
     assert!(hem.z - s.v[0].k.pos.z > VALV_R + 4.);
 }
 

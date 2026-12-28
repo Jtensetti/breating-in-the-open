@@ -211,7 +211,7 @@ fn close_after_walking(dir: f32, steps: usize, distance: std::ops::Range<f32>) {
 
 #[test]
 fn menu_close_keeps_the_last_walk_between_checkpoints() {
-    close_after_walking(-1., 28, 4.0..7.0);
+    close_after_walking(-1., 60, 4.0..7.0);
 }
 
 #[test]
@@ -252,7 +252,8 @@ fn wait(s: &mut Session, label: &str, check: impl Fn(&Session) -> bool) {
 }
 
 fn walk(clients: &mut [Session], target: Vec3) {
-    for _ in 0..(5. / DT) as usize {
+    let seconds = target.distance(clients[0].forutsag().kropp.pos) / karna::kropp::JOG;
+    for _ in 0..((seconds + 3.) / DT).ceil() as usize {
         let d = target - clients[0].forutsag().kropp.pos;
         if d.length() < 0.35 {
             until(clients, "arrival", |c| c[0].jag.kropp.pos.distance(target) < 0.65);

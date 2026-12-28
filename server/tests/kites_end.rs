@@ -121,7 +121,9 @@ impl Varv {
     }
 
     fn ga(&mut self, mal: Vec2) {
-        for _ in 0..150 {
+        let start = self.par[0].forutsag().kropp.pos;
+        let walk = vec2(start.x, start.z).distance(mal) / karna::kropp::JOG;
+        for _ in 0..((walk + 2.0) / DT).ceil() as usize {
             let p = self.par[0].forutsag().kropp.pos;
             let d = mal - vec2(p.x, p.z);
             self.steg((d * 1.8).clamp_length_max(1.), 0);

@@ -5,6 +5,10 @@ use Sort::*;
 use karna::kemi::Mark;
 use std::{collections::HashMap, sync::OnceLock};
 
+mod lanes;
+pub(super) mod wild;
+pub(super) use lanes::name;
+
 const ROAD: u64 = 1 << 63 | 1 << 50;
 const SPECIES: [Sort; 12] = [
     Vindlopare, Flotare, Vindlopare, Ragbock, Stenbagge, Stenbagge, Stenbagge, Flotare, Ragbock,
@@ -19,6 +23,11 @@ enum Work {
     Watch,
     Hunt,
     Outriders,
+    Market,
+    Runner,
+    Pair,
+    Grazing,
+    Range,
 }
 
 struct Stop {
@@ -265,6 +274,7 @@ fn atlas() -> &'static Atlas {
                 );
             }
         }
+        lanes::extend(&mut a);
         a
     })
 }
@@ -278,6 +288,11 @@ impl Stop {
                 use Work::*;
                 let a = self.species;
                 let party: &[Sort] = match self.work {
+                    Range => unreachable!("range parties use local cells"),
+                    Market => &[Folk, Folk],
+                    Runner => &[Folk],
+                    Pair => &[Folk, a],
+                    Grazing => &[a, a],
                     Watch => &[Folk, Folk, a],
                     Relay => &[Folk, a],
                     Pasture => &[a, a, a],
@@ -295,7 +310,12 @@ impl Stop {
                     let sign = if (self.key + slot) % 2 == 0 { 1. } else { -1. };
                     let d = self.along;
                     let origin = self.anchor + d * [-4., 4., 8.][slot];
-                    'found: for length in [9., 5., 3.] {
+                    let lengths: &[f32] = match self.work {
+                        Runner => &[18., 13., 9., 5., 3.],
+                        Market => &[7., 5., 3.],
+                        _ => &[9., 5., 3.],
+                    };
+                    'found: for &length in lengths {
                         for dx in [4.1, 6.6, -4.1, -7., 9.2, -10.] {
                             let q = origin + sign * dx * d.perp();
                             let start = q - d * length * 0.5;
@@ -351,6 +371,18 @@ fn clear_ground(v: &Varld, p: Vec2, sort: Sort, work: Work) -> bool {
         if !clear || zon(0, at) != Zon::Ytan || YTTRE.iter().any(|o| o.mitt.distance(p) < 150.) {
             return false;
         }
+    } else if matches!(work, Work::Range) {
+        if distance < 13. {
+            return false;
+        }
+    } else if matches!(work, Work::Market) {
+        if distance < 2.6
+            || (0..4).any(|i| by(i).distance(p) < 19.)
+            || p.distance(LA) < 29.
+            || YTTRE.iter().any(|o| o.mitt.distance(p) < 15.)
+        {
+            return false;
+        }
     } else if distance < 2.6 || distance > 12. {
         return false;
     }
@@ -383,7 +415,8 @@ pub(super) fn populate(c: Cell, out: &mut Vec<Bo>) {
             || (vag_avst(flat(b.pos)) > b.sort.def().syn + 5.
                 && atlas().cells.get(&c).into_iter().flatten().all(|key| {
                     let site = &atlas().sites[key];
-                    matches!(site.work, Work::Hunt | Work::Outriders)
+                    site.key >= lanes::FIRST
+                        || matches!(site.work, Work::Hunt | Work::Outriders)
                         || site.anchor.distance(flat(b.pos)) > 42.
                 }))
     });
@@ -407,6 +440,9 @@ pub(super) fn populate(c: Cell, out: &mut Vec<Bo>) {
 }
 
 pub(super) fn moving(e: &Varelse) -> bool {
+    if wild::marked(e.id) {
+        return e.rum == 0 && e.agare == 0;
+    }
     e.rum == 0
         && e.id & !0xffff == ROAD
         && e.agare == 0
@@ -437,6 +473,9 @@ pub(super) fn react(sim: &Sim, e: &Varelse) -> bool {
 pub(super) fn patrol(e: &Varelse) -> Option<&'static Round> {
     if !moving(e) {
         return None;
+    }
+    if wild::marked(e.id) {
+        return wild::beat(e.id);
     }
     let key = (e.id >> 4 & 4095) as usize;
     atlas()

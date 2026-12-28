@@ -19,6 +19,7 @@ pub mod knapp {
     pub const VISSLA: u16 = 512;
     pub const ATA: u16 = 1024;
     pub const BYT: u16 = 2048;
+    pub const WALK: u16 = 4096;
 }
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Indata { pub dir: Vec2, pub yaw: f32, pub pitch: f32, pub knappar: u16 }
@@ -50,7 +51,14 @@ pub struct Kropp {
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Fysik { pub r: f32, pub h: f32, pub ga: f32, pub spring: f32, pub hopp: f32, pub simmar: bool, pub glider: bool, pub klattrar: bool, pub maxork: f32, pub i_strid: bool, pub orkfaktor: f32, pub rider: bool }
-pub const MANNISKA: Fysik = Fysik { r: 0.4, h: 1.7, ga: 5.4, spring: 8.8, hopp: 8.6, simmar: false, glider: true, klattrar: true, maxork: 100.0, i_strid: false, orkfaktor: 1.0, rider: false };
+// All speed targets use metres per second. Veyr has no character level gate.
+pub const WALK: f32 = 5. / 3.6;
+pub const JOG: f32 = 9. / 3.6;
+pub const SPRINT: f32 = 24. / 3.6;
+pub const WING: f32 = 57.6 / 3.6;
+pub const SKERRICK: f32 = 96. / 3.6;
+pub const TRIM: f32 = 10.5;
+pub const MANNISKA: Fysik = Fysik { r: 0.4, h: 1.7, ga: JOG, spring: SPRINT, hopp: 8.6, simmar: false, glider: true, klattrar: true, maxork: 100.0, i_strid: false, orkfaktor: 1.0, rider: false };
 pub const G: f32 = 23.0;
 
 /// Allt en kropp behöver veta om platsen den är på.
@@ -132,7 +140,14 @@ impl Omgivning<'_> {
                 }
                 else if !self.varld.gap_oppet.get() && !ar_under(p.y) && vec2(p.x, p.z).length() < GAP_R + r { ut.push(Hinder::cyl(0.0, 0.0, GAP_R, 8.0, 12.9)); }
                 crate::gard::hinder(p, r, ut);
+                // The moving-landmark query returns the whole cluster within 30 m.
+                // Match the footprint filtering used by static obstacles so a
+                // distant vine cannot stop a hand or ray at the same elevation.
+                let first = ut.len();
                 vandrar_hinder(p, self.tid, ut);
+                for i in (first..ut.len()).rev() {
+                    if ut[i].avst(p.x, p.z).0 >= r { ut.remove(i); }
+                }
             }
             Rum::Instans(i) => i.hinder(p, r, self.tid, ut),
         }
@@ -200,7 +215,19 @@ const BRANT: f32 = 0.64;
 
 pub fn steg(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, dt: f32) {
     thread_local! { static BUF: std::cell::RefCell<Vec<Hinder>> = const { std::cell::RefCell::new(vec![]) }; }
-    BUF.with_borrow_mut(|hinder| steg_inre(k, f, ind, o, last, dt, hinder));
+    // The fastest wing covers 1.77 m in a tick. Resolve short segments
+    // through railings, lintels and rock without erasing the landing impact.
+    let segments = if matches!(k.lage, Lage::Luft | Lage::Glid) && f.glider {
+        ((vec2(k.vel.x, k.vel.z).length() * dt / 0.39).ceil() as usize).clamp(1, 8)
+    } else { 1 };
+    BUF.with_borrow_mut(|hinder| {
+        let mut impact = 0.0_f32;
+        for _ in 0..segments {
+            steg_inre(k, f, ind, o, last, dt / segments as f32, hinder);
+            impact = impact.max(k.duns);
+        }
+        k.duns = impact;
+    });
 }
 fn steg_inre(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, dt: f32, hinder: &mut Vec<Hinder>) {
     k.duns = 0.0;
@@ -254,11 +281,19 @@ fn steg_inre(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, 
             if nytt_hopp { k.vel.y = f.hopp; k.lage = Lage::Luft; }
         } else if pa {
             k.lage = Lage::Mark;
-            let spring = ind.har(knapp::SPRING) && dir != Vec2::ZERO && orkar;
-            if spring { kostnad = 11.0 * mild; }
+            // Recover at an ordinary pace before another burst. An existing
+            // sprint can spend the final reserve. Do not throttle roaming AI.
+            let moving = dir != Vec2::ZERO;
+            let burst = !f.rider || f.spring > 15. / 3.6;
+            let ready = f.orkfaktor == 0. || k.ork >= 0.55 * f.maxork
+                || plan.length() > f.ga + (f.spring - f.ga) * 0.45;
+            let spring = ind.har(knapp::SPRING) && moving && orkar && (!burst || ready);
+            if spring && burst { kostnad = if f.rider { 21. } else { 17. }; }
+            let slow = if !f.rider { WALK } else if f.h >= 2.5 { 10. / 3.6 } else { 6. / 3.6 };
+            let gait = if spring { f.spring } else if ind.har(knapp::WALK) { slow.min(f.ga) } else { f.ga };
             let trog = if o.falt_vid(k.pos.x, k.pos.z) == Some(Falt::Is) { 1.2 } else { 13.0 };
             let vad = if vat - mark > 0.4 && !f.simmar { 0.6 } else { 1.0 };
-            let mut desired = dir * if spring { f.spring } else { f.ga } * vad;
+            let mut desired = dir * gait * vad;
             if k.pos.y < vat && mark < vat && matches!(o.rum, Rum::Varld)
                 && let Some((i, q)) = skargard::fot(k.pos) && let Some(s) = island_spring(i)
             {
@@ -283,9 +318,29 @@ fn steg_inre(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, 
                 // Trötta armar håller vingen uppe men orkar inte styra den: du sjunker fort, men faller inte ihjäl.
                 let svag = !orkar;
                 kostnad = if svag { 0.0 } else { 2.2 * mild };
-                let v = vind(k.pos, o.tid) * 2.0;
-                plan = plan.lerp(dir * if svag { 6.0 } else { 10.5 } + v, 1.0 - (-2.2 * dt).exp());
-                let mal = if svag { -9.0 } else { uppvind - 1.9 };
+                let wind = vind(k.pos, o.tid);
+                let cruise = if svag { 6. } else if ind.har(knapp::WALK) { TRIM }
+                    else if f.rider { SKERRICK } else { WING };
+                // Tuck and point down to trade height for speed. Only a
+                // following pressure wave can carry a dive to the upper limit.
+                let tuck = if !svag && ind.har(knapp::SPRING) && dir.length() > 0.7 {
+                    crate::brus::mjuk(0.23, 0.88, -ind.pitch)
+                } else { 0. };
+                let mal = if tuck > 0. {
+                    let course = dir.normalize();
+                    let cap = (162.5 + 28.8 * wind.dot(course).clamp(0., 1.)) / 3.6;
+                    let drop = 0.42 * tuck;
+                    let limit = cap * (1. - drop * drop).sqrt();
+                    let ground = plan.dot(course).max(0.);
+                    let target = lerp(cruise, limit, tuck);
+                    let speed = (ground + (G * drop + 2.0) * dt).min(target);
+                    let lateral = plan - course * plan.dot(course);
+                    plan = (course * speed + lateral * (-2.2 * dt).exp()).clamp_length_max(limit);
+                    -speed * drop / (1. - drop * drop).sqrt() - 1.9 * (1. - tuck)
+                } else {
+                    plan = plan.lerp(dir * cruise + wind * 2., 1. - (-2.2 * dt).exp());
+                    if svag { -9. } else { uppvind - 1.9 }
+                };
                 k.vel.y = lerp(k.vel.y, mal, 1.0 - (-(if mal > k.vel.y { 2.6 } else { 7.0 }) * dt).exp());
             } else {
                 k.lage = Lage::Luft;
@@ -296,7 +351,11 @@ fn steg_inre(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, 
     } else { plan *= (-8.0 * dt).exp(); k.vel.y -= G * dt; }
 
     k.ork -= kostnad * f.orkfaktor * dt;
-    if kostnad == 0.0 && matches!(k.lage, Lage::Mark | Lage::Surf | Lage::Nere) { k.ork = (k.ork + 26.0 * dt).min(f.maxork); }
+    if kostnad == 0.0 && matches!(k.lage, Lage::Mark | Lage::Surf | Lage::Nere) {
+        let recovery = if k.lage != Lage::Mark || dir == Vec2::ZERO || f.orkfaktor == 0. { 26. }
+            else if ind.har(knapp::WALK) { 11. } else if f.rider { 6. } else { 4. };
+        k.ork = (k.ork + recovery * dt).min(f.maxork);
+    }
     if k.ork <= 0.0 { k.ork = 0.0; if k.trott <= 0.0 { k.trott = 1.3; } }
     if last { plan *= (-6.0 * dt).exp(); if !pa && !matches!(k.lage, Lage::Sim) { k.lage = Lage::Luft; k.vel.y = (k.vel.y - G * dt * 0.3).max(-42.0); } }
     if dir != Vec2::ZERO { k.yaw = dir.x.atan2(dir.y); }
@@ -345,6 +404,33 @@ fn steg_inre(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, 
 #[cfg(test)]
 mod test {
     use super::*;
+
+    #[test]
+    fn nearby_mountain_vines_block_only_their_actual_footprint() {
+        let v = Varld::ny();
+        // Captured at Crow's Rest while a mountain was passing the workshop.
+        let o = Omgivning { varld: &v, rum: &Rum::Varld, tid: 1_798_485_255.139_405,
+            extra: &[], falt: &|_, _| None, borta: &|_| false };
+        let p = vec3(-4.089635, 10., -575.3555);
+        let water = crate::uppdrag::worksites()[2][0];
+        let mut candidates = vec![];
+        vandrar_hinder(p, o.tid, &mut candidates);
+        let vine = candidates.iter().find(|h| h.y0 < p.y && h.y1 > p.y + 1.).unwrap();
+        assert!(vine.avst(p.x, p.z).0 > 5.);
+        assert_eq!(crate::strid::hamta_material(&o, p, Vec3::NEG_Z), Some((crate::kemi::El::Vatten, None)));
+        assert!(o.fri_sikt(p + Vec3::Y, water + Vec3::Y));
+
+        // A ray directed through the vine itself still meets a solid body.
+        let (distance, normal) = vine.avst(p.x, p.z);
+        let axis = vec3(normal.x, 0., normal.y);
+        let edge = p + Vec3::Y - axis * distance;
+        assert!(crate::strid::forsta_stopp(&o, edge + axis * 0.5, edge - axis * 1.5).is_some());
+        assert!(!o.fri_sikt(edge + axis * 0.5, edge - axis * 1.5));
+        let mut near = vec![];
+        o.hinder(edge + axis * 0.3, 0.4, &mut near);
+        assert!(near.iter().any(|h| h.id == vine.id));
+    }
+
     /// En ny spelare ska överleva sin första färd från himlen, hur lite ork hen än har.
     #[test]
     fn vingen_bar_hela_vagen_ner() {
@@ -375,7 +461,7 @@ mod test {
         let mut k = vid(&v, LA);
         spring(&mut k, &MANNISKA, Indata { dir: vec2(1.0, 0.0), ..Default::default() }, &Rum::Varld, &v, 2.0, 0.0);
         let d = k.pos.x - LA.x;
-        assert!((9.0..11.5).contains(&d), "gick {d}");
+        assert!((d - 4.845).abs() < 0.04, "two second jog from rest {d}");
         assert_eq!(k.lage, Lage::Mark);
         spring(&mut k, &MANNISKA, Indata { knappar: knapp::HOPP, ..Default::default() }, &Rum::Varld, &v, 0.3, 0.0);
         assert!(k.pos.y > 11.8);

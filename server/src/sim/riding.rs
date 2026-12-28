@@ -179,7 +179,7 @@ mod tests {
         route.extend(INLAND_TRAIL.map(|q| vec2(-q.y, q.x)));
         route.push(YTTRE[6].mitt);
         let distance = route.windows(2).map(|w| w[0].distance(w[1])).sum::<f32>();
-        let travel = |rider: Option<Sort>, sprint: bool| {
+        let travel = |rider: Option<Sort>, gait: u16| {
             let fy = fysik(&JagLage {
                 rider,
                 maxork: av_fron(0).2,
@@ -203,7 +203,9 @@ mod tests {
             let mut steps = 0;
             let mut length = 0.;
             for target in &route[1..] {
-                for _ in 0..12000 {
+                for _ in 0..((target.distance(vec2(k.pos.x, k.pos.z)) + 15.) / kropp::WALK / DT)
+                    .ceil() as usize
+                {
                     let before = vec2(k.pos.x, k.pos.z);
                     let d = *target - before;
                     if d.length() < 0.6 {
@@ -211,7 +213,7 @@ mod tests {
                     }
                     let ind = Indata {
                         dir: d.normalize(),
-                        knappar: if sprint { knapp::SPRING } else { 0 },
+                        knappar: gait,
                         ..Default::default()
                     };
                     kropp::steg(&mut k, &fy, &ind, &o, false, DT);
@@ -236,14 +238,21 @@ mod tests {
             assert!((length - distance).abs() < 10.);
             let seconds = steps as f32 * DT;
             eprintln!(
-                "{rider:?} sprint={sprint} {length:.1}m in {seconds:.1}s ({:.2} m/s)",
+                "{rider:?} gait={gait} {length:.1}m in {seconds:.1}s ({:.2} m/s)",
                 length / seconds
             );
             seconds
         };
-        let walk = travel(None, false);
-        let run = travel(None, true);
-        assert!(run < walk);
+        let walk = travel(None, knapp::WALK);
+        let jog = travel(None, 0);
+        let run = travel(None, knapp::SPRING);
+        assert!(run < jog && jog < walk);
+        assert!((walk - distance / kropp::WALK).abs() < 3.);
+        assert!((jog - distance / kropp::JOG).abs() < 3.);
+        assert!(
+            run > distance / 4.0,
+            "holding sprint must still require recovery"
+        );
         for sort in [
             Sort::Ragbock,
             Sort::Stenbagge,
@@ -251,8 +260,8 @@ mod tests {
             Sort::Vindlopare,
             Sort::Jattebock,
         ] {
-            let ordinary = travel(Some(sort), false);
-            let fast = travel(Some(sort), true);
+            let ordinary = travel(Some(sort), 0);
+            let fast = travel(Some(sort), knapp::SPRING);
             assert!(fast < ordinary && fast < walk);
         }
     }
@@ -286,12 +295,15 @@ mod tests {
                 let d = sim.v[1].k.pos - sim.v[0].k.pos;
                 sim.v[0].ind = Indata {
                     dir: vec2(d.x, d.z).normalize_or_zero(),
-                    knappar: knapp::SPRING
-                        | if t % 2 == 0 && d.length() < 2.7 + sort.def().r {
-                            knapp::ANVAND
-                        } else {
-                            0
-                        },
+                    knappar: (if d.length() > 7. {
+                        knapp::SPRING
+                    } else {
+                        knapp::WALK
+                    }) | if t % 2 == 0 && d.length() < 2.7 + sort.def().r {
+                        knapp::ANVAND
+                    } else {
+                        0
+                    },
                     ..Default::default()
                 };
                 sim.steg();
@@ -352,13 +364,13 @@ mod tests {
             drive(&mut sim, 0, 210, Vec2::ZERO, 0);
             assert_eq!(sim.v[0].jaglage().tamjer, 1.);
             assert_eq!(bonds(&sim), 0);
-            drive(&mut sim, 0, 100, Vec2::Y, 0);
+            drive(&mut sim, 0, 160, Vec2::Y, 0);
             if sort == Sort::Stenbagge {
                 assert_eq!(bonds(&sim), 0);
                 assert_eq!(sim.v[0].jaglage().tamjer, 0.01);
                 drive(&mut sim, 0, 20, Vec2::Y, knapp::SPRING);
                 assert_eq!(sim.v[0].jaglage().tamjer, 1.);
-                drive(&mut sim, 0, 100, Vec2::Y, 0);
+                drive(&mut sim, 0, 160, Vec2::Y, 0);
                 drive(&mut sim, 0, 30, Vec2::ZERO, 0);
             }
             assert_eq!(sim.v[0].jaglage().tamjer, 0.);
@@ -440,7 +452,7 @@ mod tests {
         tap(&mut sim, 4);
         assert_eq!(sim.v[4].jaglage().rider, Some(Sort::Jattebock));
         assert!(sim.holds.is_empty());
-        drive(&mut sim, 4, 115, Vec2::Y, 0);
+        drive(&mut sim, 4, 195, Vec2::Y, 0);
         assert_eq!(bonds(&sim), 0);
         drive(&mut sim, 4, 15, Vec2::ZERO, 0);
         assert_eq!(bonds(&sim), 1);

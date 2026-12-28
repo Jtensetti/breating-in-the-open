@@ -38,6 +38,7 @@ var anslutning := []            # [address, character, birthplace]
 var omstart := 0.0
 var extra_server := []          # provet kan låta tiden gå fortare
 var spring_lage := false
+var walking := false
 var parera_lage := false
 var hall := 0                   # knappar som provet håller nere
 var klocka := -1.0              # tvingad tid på dygnet, för bilder
@@ -230,6 +231,7 @@ func lamna_varlden() -> void:
 	stoppa_server()
 	mer = {}; varldmer = {}; forut = {}
 	spring_lage = false
+	walking = false
 	parera_lage = false
 	fyrar.rensa()
 	worksites.clear_sites()
@@ -345,7 +347,11 @@ func _knappar(s: Vector2) -> int:
 	for p in [["hopp", 1], ["slag", 4], ["hamta", 8], ["bruka", 16], ["rulla", 32], ["surf", 128], ["vissla", 512], ["ata", 1024], ["byt", 2048]]:
 		if Input.is_action_pressed(p[0]):
 			k |= p[1]
+	if Input.is_action_just_pressed("walk"):
+		walking = not walking
+		if walking: spring_lage = false
 	if spring_lage: k |= 2
+	elif walking: k |= 4096
 	if parera_lage: k |= 256
 	if Input.is_action_pressed("anvand"):
 		var g: Array = varld.anvand_nu()
