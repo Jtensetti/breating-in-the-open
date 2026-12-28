@@ -1,1 +1,192 @@
+//! Allt som sägs mellan klient och server.
+use crate::data::{Lag, Sak, Sort};
+use crate::kemi::{El, Handelse, Tillstand};
+use crate::kropp::{Indata, Kropp, Lage};
+use crate::samhalle::{Belagring, Brott, Vindpelare};
+use glam::{Vec2, Vec3, vec2, vec3};
+use serde::{Deserialize, Serialize};
 
+pub const VERSION: u16 = 1;
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub enum FranKlient {
+    Logga { namn: String, nyckel: String, version: u16 },
+    Kmd(Kmd),
+}
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Kanal { Nara, Folk, Grupp, Klan, Varlden, Viska }
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub enum Kmd {
+    ValjFolk(u8),
+    Tillverka(Sak), Ata(Sak), Utrusta(Sak), TaAv(u8),
+    Chatt { kanal: Kanal, till: String, text: String },
+    Blockera(String), Rapportera { namn: String, text: String },
+    GruppBjud(String), GruppJa, GruppLamna,
+    /// Gå in i den dungeon eller raid du står vid. `fyll` = låt datorstyrda följeslagare fylla gruppen.
+    GaIn { fyll: u8 }, GaUt,
+    Kalla(u8), SkickaHem,
+    KlanGrunda(String), KlanBjud(String), KlanJa, KlanLamna,
+    BasGrunda, Bygg { sort: Sort, x: f32, z: f32, rot: f32 }, BasTimme(u8), Belagra(u32),
+    BytBjud(String), BytLagg(Vec<(Sak, u32)>), BytKlar, BytAvbryt,
+    Salj { sak: Sak, antal: u32, pris: u32 }, Kop { id: u64, antal: u32 }, SeMarknad,
+    Karavan(u8), Duell(String), DuellJa,
+    VaknaUpp, Exportera,
+    /// Klienten är redo att byta till den nya servern.
+    Framme,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub enum TillKlient {
+    Valkommen { id: u64, adress: String, token: u64 },
+    /// Byt server utan laddningsskärm: anslut dit och släpp den gamla.
+    Flytta { adress: String, token: u64 },
+    Har { id: u64, tid: f64 },
+    Ser(Box<Ser>), Borta(Vec<u32>),
+    Falt(Vec<(i32, i32, Option<u8>)>),
+    Fallda(Vec<(u32, bool)>),
+    Hande(Hande),
+    Jag(Box<JagMer>), Varlden(Box<VarldMer>),
+    Instans(Option<u8>),
+    Chatt { kanal: Kanal, fran: String, text: String },
+    /// Text ur tabellen i `text.rs`, så att varje spelare får sitt språk.
+    Sag { nyckel: String, arg: Vec<String> },
+    Tal { vem: String, nyckel: String },
+    Marknad(Vec<Bud>), Byte(Option<BytLage>),
+    Karaktar(Vec<u8>),
+    Nej(String),
+}
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct Bud { pub id: u64, pub sak: u16, pub antal: u32, pub pris: u32, pub saljare: String, pub egen: bool }
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct BytLage { pub med: String, pub mitt: Vec<(Sak, u32)>, pub ditt: Vec<(Sak, u32)>, pub jag_klar: bool, pub du_klar: bool }
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Ser { pub alias: u32, pub id: u64, pub sort: Sort, pub namn: String, pub lag: Lag, pub drakt: u16, pub vapen: u16, pub rider: Option<Sort>, pub klan: String, pub grupp: u32, pub markt: bool, pub fientlig: bool, pub pos: Vec3 }
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub enum Hande {
+    Puff { fran: Vec3, dir: Vec3, el: El, kraft: f32 },
+    Skott { fran: Vec3, dir: Vec3, fart: f32, el: Option<El> },
+    Strale { fran: Vec3, till: Vec3 },
+    Traff { alias: u32, skada: u16, vad: Handelse, kritisk: bool },
+    Small { pos: Vec3, vad: Handelse },
+    Ring { pos: Vec3, r: f32 },
+    Dog { alias: u32 },
+    Andades { alias: u32, el: Option<El> },
+}
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct JagMer { pub namn: String, pub folk: u8, pub valt: bool, pub saker: Vec<(Sak, u32)>, pub drakt: Option<Sak>, pub vapen: Option<Sak>, pub fron: u16, pub brott: Brott, pub klan: u32, pub klannamn: String, pub grupp: Vec<(u64, String)>, pub gruppid: u32, pub tam: Option<Sort>, pub klarat: u16 }
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct VarldMer { pub par: [f32; 6], pub vindpelare: [Vindpelare; 5], pub vackta: [bool; 4], pub gap: bool, pub utandning: bool, pub overmakt: Option<u8>, pub cykel: u32, pub baser: Vec<(u32, String, Vec2, Option<Belagring>)>, pub inloggade: u32 }
+
+/// Hela den egna kroppen, skickas i varje läge så att klienten kan rätta sin förutsägelse.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct JagLage {
+    pub kropp: Kropp, pub hp: f32, pub maxhp: f32, pub ande: f32, pub maxande: f32,
+    pub lungor: [(u8, u8); 3], pub lungplatser: u8, pub vald: u8, pub st: Tillstand,
+    pub matt: f32, pub ater: f32, pub rider: Option<Sort>, pub tamjer: f32, pub strid: bool, pub tryck: f32, pub fast: u64, pub nere: f32, pub maxork: f32, pub orkfaktor: f32,
+}
+
+// ---- Andra varelsers lägen: 14 byte var ----
+pub mod bitar {
+    pub const PARERAR: u16 = 1 << 9;
+    pub const ATER: u16 = 1 << 10;
+    pub const LAGE: u16 = 6;
+    pub const ATTACK: u16 = 11;
+    pub const SPARR: u16 = 13;
+}
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Rorelse { pub alias: u32, pub pos: Vec3, pub yaw: f32, pub hp: f32, pub flaggor: u16, /** Tid kvar till attacken träffar, i trettiondelar. */ pub fas: u8 }
+impl Rorelse {
+    pub fn lage(&self) -> Lage { Lage::fran((self.flaggor >> bitar::LAGE & 7) as u8) }
+    /// Vilken attack som laddas (index) och hur länge det är kvar.
+    pub fn attack(&self) -> Option<(usize, f32)> { let a = self.flaggor >> bitar::ATTACK & 3; (a > 0).then(|| (a as usize - 1, self.fas as f32 / 30.0)) }
+    /// 0–3 = is, glöd, slagg, gnist. None = ingen sköld uppe.
+    pub fn sparr(&self) -> Option<u8> { let s = self.flaggor >> bitar::SPARR & 7; (s > 0).then(|| s as u8 - 1) }
+}
+pub const MAX_RORELSER: usize = 62;
+pub fn skriv_lage(tick: u32, tid: f64, ack: u32, jag: &JagLage, r: &[Rorelse]) -> Vec<u8> {
+    let mut v = Vec::with_capacity(200 + r.len() * 15);
+    v.extend(tick.to_le_bytes());
+    v.extend(tid.to_le_bytes());
+    v.extend(ack.to_le_bytes());
+    let j = postcard::to_allocvec(jag).unwrap();
+    v.push(j.len() as u8);
+    v.extend(j);
+    let m = jag.kropp.pos;
+    for x in r {
+        let a = x.alias.to_le_bytes();
+        v.extend(&a[..3]);
+        for d in [x.pos.x - m.x, x.pos.y - m.y, x.pos.z - m.z] { v.extend(((d * 32.0).clamp(-32767.0, 32767.0) as i16).to_le_bytes()); }
+        v.push((x.yaw.rem_euclid(std::f32::consts::TAU) / std::f32::consts::TAU * 256.0) as u8);
+        v.push(if x.hp <= 0.0 { 0 } else { (x.hp * 255.0).clamp(1.0, 255.0) as u8 });
+        v.extend(x.flaggor.to_le_bytes());
+        v.push(x.fas);
+    }
+    v
+}
+pub struct Lagesbild { pub tick: u32, pub tid: f64, pub ack: u32, pub jag: JagLage, pub andra: Vec<Rorelse> }
+pub fn las_lage(p: &[u8]) -> Option<Lagesbild> {
+    let tick = u32::from_le_bytes(p.get(..4)?.try_into().ok()?);
+    let tid = f64::from_le_bytes(p.get(4..12)?.try_into().ok()?);
+    let ack = u32::from_le_bytes(p.get(12..16)?.try_into().ok()?);
+    let n = *p.get(16)? as usize;
+    let jag: JagLage = postcard::from_bytes(p.get(17..17 + n)?).ok()?;
+    let m = jag.kropp.pos;
+    let andra = p[17 + n..].chunks_exact(14).map(|c| {
+        let i = |k: usize| i16::from_le_bytes([c[k], c[k + 1]]) as f32 / 32.0;
+        Rorelse { alias: u32::from_le_bytes([c[0], c[1], c[2], 0]), pos: m + vec3(i(3), i(5), i(7)), yaw: c[9] as f32 / 256.0 * std::f32::consts::TAU, hp: c[10] as f32 / 255.0, flaggor: u16::from_le_bytes([c[11], c[12]]), fas: c[13] }
+    }).collect();
+    Some(Lagesbild { tick, tid, ack, jag, andra })
+}
+
+/// Indata skickas med de senaste stegen upprepade, så att ett tappat paket inte märks.
+pub fn skriv_indata(seq: u32, senaste: &[Indata]) -> Vec<u8> {
+    let n = senaste.len().min(12);
+    let mut v = Vec::with_capacity(5 + n * 7);
+    v.extend(seq.to_le_bytes());
+    v.push(n as u8);
+    for i in &senaste[senaste.len() - n..] { let q = kvantisera(i); v.extend(q); }
+    v
+}
+pub fn kvantisera(i: &Indata) -> [u8; 7] {
+    let y = (i.yaw.rem_euclid(std::f32::consts::TAU) / std::f32::consts::TAU * 65536.0) as u32 as u16;
+    let k = i.knappar.to_le_bytes();
+    [(i.dir.x * 100.0) as i8 as u8, (i.dir.y * 100.0) as i8 as u8, y as u8, (y >> 8) as u8, (i.pitch * 80.0) as i8 as u8, k[0], k[1]]
+}
+pub fn avkvantisera(c: &[u8]) -> Indata {
+    Indata { dir: vec2(c[0] as i8 as f32, c[1] as i8 as f32) / 100.0, yaw: u16::from_le_bytes([c[2], c[3]]) as f32 / 65536.0 * std::f32::consts::TAU, pitch: c[4] as i8 as f32 / 80.0, knappar: u16::from_le_bytes([c[5], c[6]]) }.tvatta()
+}
+/// (sekvensnummer för sista steget, stegen i ordning)
+pub fn las_indata(p: &[u8]) -> Option<(u32, Vec<Indata>)> {
+    let seq = u32::from_le_bytes(p.get(..4)?.try_into().ok()?);
+    let n = *p.get(4)? as usize;
+    if n > 12 || p.len() < 5 + n * 7 { return None; }
+    Some((seq, p[5..5 + n * 7].chunks_exact(7).map(avkvantisera).collect()))
+}
+pub fn pack<T: Serialize>(t: &T) -> Vec<u8> { postcard::to_allocvec(t).unwrap() }
+pub fn packa_upp<'a, T: Deserialize<'a>>(b: &'a [u8]) -> Option<T> { postcard::from_bytes(b).ok() }
+
+#[cfg(test)]
+mod test {
+    use super::*;
+    #[test]
+    fn lagen_overlever_resan() {
+        let mut jag = JagLage { hp: 80.0, rider: Some(Sort::Ragbock), ..Default::default() };
+        jag.kropp.pos = vec3(900.0, 12.0, -400.0);
+        let r: Vec<_> = (0..MAX_RORELSER as u32).map(|i| Rorelse { alias: 70_000 + i, pos: jag.kropp.pos + vec3(i as f32, -3.0, 90.0), yaw: 1.0, hp: 0.5, flaggor: 0b010_01_0_0_011_000101, fas: 9 }).collect();
+        let b = skriv_lage(5, 77.5, 9, &jag, &r);
+        assert!(b.len() < 1160, "{} byte", b.len());
+        let l = las_lage(&b).unwrap();
+        assert_eq!((l.tick, l.ack, l.jag, l.andra.len()), (5, 9, jag, r.len()));
+        assert!(l.andra.iter().zip(&r).all(|(a, b)| a.alias == b.alias && a.pos.distance(b.pos) < 0.06 && (a.yaw - b.yaw).abs() < 0.03));
+        assert_eq!((l.andra[0].lage(), l.andra[0].attack(), l.andra[0].sparr()), (Lage::Klattra, Some((0, 0.3)), Some(1)));
+    }
+    #[test]
+    fn indata_gar_inte_att_blasa_upp() {
+        let i = avkvantisera(&[127, 127, 0, 0, 127, 255, 255]);
+        assert!(i.dir.length() <= 1.0001 && i.pitch <= 1.5);
+        assert!(las_indata(&[0, 0, 0, 0, 200, 1, 2]).is_none() && las_indata(&[]).is_none() && las_lage(&[1; 40]).is_none());
+        let a = Indata { dir: vec2(0.6, -0.8), yaw: 2.0, pitch: -0.3, knappar: 0x305 };
+        let (s, v) = las_indata(&skriv_indata(44, &[a; 20])).unwrap();
+        assert!(s == 44 && v.len() == 12 && (v[0].yaw - 2.0).abs() < 0.001 && v[0].knappar == 0x305);
+    }
+}

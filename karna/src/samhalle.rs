@@ -1,1 +1,225 @@
+//! Folken, falangmätaren, kriget, brott, karavaner och belägringar. Rena regler; `hjarta` i servern äger tillståndet.
+use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
 
+pub const PAR: [(u8, u8); 6] = [(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)];
+pub fn par(a: u8, b: u8) -> usize { PAR.iter().position(|&(x, y)| (x, y) == (a, b) || (y, x) == (a, b)).unwrap_or(0) }
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Relation { Fientliga, Vaksamma, Allierade }
+pub fn relation(v: f32) -> Relation { if v < 33.0 { Relation::Fientliga } else if v >= 67.0 { Relation::Allierade } else { Relation::Vaksamma } }
+
+pub const TIMME: f64 = 3600.0;
+pub const DYGN: f64 = 86400.0;
+
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct Samhalle {
+    /// Falangmätaren: förtroende 0–100 för varje par av folk.
+    pub par: [f32; 6],
+    /// Vem som håller varje vindpelare på slätten, och hur långt en erövring kommit.
+    pub vindpelare: [Vindpelare; 5],
+    /// Vilka andpelare som är väckta i denna cykel.
+    pub vackta: [bool; 4],
+    pub gap: bool,
+    /// Världen andas ut till denna tid: vapenvila och överflöd.
+    pub utandning_till: f64,
+    pub cykel: u32,
+    pub nasta_kvav: f64,
+    /// Senaste gången ett visst spelarpar flyttade mätaren, så att två vänner inte kan mata den.
+    #[serde(default)] pub nyss: HashMap<(u64, u64), (f64, u8)>,
+}
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct Vindpelare { pub agare: Option<u8>, pub angripare: Option<u8>, pub tag: f32 }
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+pub enum Gemensamt { Handel, Dungeon, Raid, Karavanskydd }
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+pub enum Svek { Drap, Ran, Erovring }
+
+impl Default for Samhalle { fn default() -> Self { Samhalle { par: [28.0, 40.0, 50.0, 50.0, 30.0, 42.0], vindpelare: Default::default(), vackta: [false; 4], gap: false, utandning_till: 0.0, cykel: 1, nasta_kvav: 0.0, nyss: HashMap::new() } } }
+impl Samhalle {
+    fn andra(&mut self, a: u8, b: u8, d: f32) { if a != b { let v = &mut self.par[par(a, b)]; *v = (*v + d).clamp(0.0, 100.0); } }
+    /// Två spelare gör något bra ihop. Samma par räknas högst tre gånger per dygn, med fallande värde.
+    pub fn samarbete(&mut self, a: (u64, u8), b: (u64, u8), vad: Gemensamt, nu: f64) -> bool {
+        if a.1 == b.1 || a.0 == b.0 { return false; }
+        let nyckel = (a.0.min(b.0), a.0.max(b.0));
+        let e = self.nyss.entry(nyckel).or_insert((nu, 0));
+        if nu - e.0 > DYGN { *e = (nu, 0); }
+        if e.1 >= 3 { return false; }
+        let vikt = 0.5f32.powi(e.1 as i32);
+        e.1 += 1;
+        let d = match vad { Gemensamt::Handel => 0.6, Gemensamt::Dungeon => 1.2, Gemensamt::Raid => 0.8, Gemensamt::Karavanskydd => 1.0 };
+        self.andra(a.1, b.1, d * vikt);
+        true
+    }
+    pub fn svek(&mut self, a: u8, b: u8, vad: Svek) { self.andra(a, b, match vad { Svek::Drap => -0.25, Svek::Ran => -6.0, Svek::Erovring => -4.0 }); }
+    /// Förtroendet dras långsamt mot mitten, och gamla minnen glöms.
+    pub fn ticka(&mut self, nu: f64, dt: f32) {
+        for v in &mut self.par { *v += (46.0 - *v) * (dt / (5.0 * 86400.0)); }
+        if self.nyss.len() > 50_000 { self.nyss.retain(|_, e| nu - e.0 < DYGN); }
+        // Efter utandningen smyger Kvavet tillbaka, en pelare i taget
+        if self.utandning_till > 0.0 && nu > self.utandning_till && nu > self.nasta_kvav {
+            if let Some(i) = self.vackta.iter().position(|&v| v) { self.vackta[i] = false; self.nasta_kvav = nu + 2.0 * TIMME; }
+            else { self.gap = false; self.utandning_till = 0.0; self.cykel += 1; }
+        }
+    }
+    pub fn relation(&self, a: u8, b: u8, nu: f64) -> Relation {
+        if a == b || nu < self.utandning_till { return Relation::Allierade; }
+        relation(self.par[par(a, b)])
+    }
+    /// Parvärdena som striden använder. Under utandningen råder vapenvila.
+    pub fn strids_par(&self, nu: f64) -> [f32; 6] { if nu < self.utandning_till { [100.0; 6] } else { self.par } }
+    /// Folket som håller för mycket. Alla andra får 15 % mer skada mot just det.
+    pub fn overmakt(&self) -> Option<u8> { (0..4u8).find(|&f| self.vindpelare.iter().filter(|p| p.agare == Some(f)).count() >= 4) }
+    pub fn balans(&self, angripare: u8, offer: u8) -> f32 { if self.overmakt() == Some(offer) && angripare != offer { 1.15 } else { 1.0 } }
+
+    /// Närvaro vid en vindpelare avgör. Lika starka sidor låser den. Fler hjälper, men avtagande.
+    pub fn erovra(&mut self, i: usize, narvaro: [u32; 4], dt: f32, nu: f64) -> Option<(Option<u8>, u8)> {
+        if nu < self.utandning_till { return None; }
+        let p = self.vindpelare[i];
+        let bast = (0..4u8).max_by_key(|&f| narvaro[f as usize]).unwrap();
+        let (mest, nast) = (narvaro[bast as usize], (0..4).filter(|&f| f != bast as usize).map(|f| narvaro[f]).max().unwrap());
+        let takt = if mest > nast { ((mest - nast) as f32).sqrt().min(6.0) * dt / 45.0 } else { 0.0 };
+        let q = &mut self.vindpelare[i];
+        if mest == 0 || p.agare == Some(bast) { q.tag = (q.tag - if mest == 0 { dt / 60.0 } else { takt * 2.0 }).max(0.0); if q.tag == 0.0 { q.angripare = None; } return None; }
+        if takt == 0.0 { return None; }
+        if q.angripare != Some(bast) { q.tag -= takt * 2.0; if q.tag <= 0.0 { q.tag = 0.0; q.angripare = Some(bast); } return None; }
+        q.tag += takt;
+        if q.tag < 1.0 { return None; }
+        *q = Vindpelare { agare: Some(bast), angripare: None, tag: 0.0 };
+        if let Some(g) = p.agare { self.svek(bast, g, Svek::Erovring); }
+        Some((p.agare, bast))
+    }
+    pub fn vack(&mut self, i: usize) -> bool { let ny = !self.vackta[i]; self.vackta[i] = true; if self.vackta == [true; 4] { self.gap = true; } ny }
+    pub fn befria(&mut self, nu: f64) { self.utandning_till = nu + 3.0 * DYGN; self.nasta_kvav = self.utandning_till; }
+}
+
+// ---- Märkning av den som jagar nybörjare ----
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct Brott { pub markt_till: f64, pub antal: u16 }
+impl Brott {
+    pub fn markt(&self, nu: f64) -> bool { nu < self.markt_till }
+    pub fn begatt(&mut self, nu: f64) { self.antal = self.antal.saturating_add(1); self.markt_till = self.markt_till.max(nu) + 1800.0 * self.antal.min(6) as f64; }
+}
+/// Belöningen tas ur den märktes egen ficka. Därför kan två vänner aldrig tjäna på att turas om:
+/// det de får är det de själva förlorar.
+pub fn skottpengar(den_marktes_bris: u32) -> u32 { (den_marktes_bris / 4).min(200) }
+
+// ---- Karavaner ----
+pub const KARAVAN_INSATS: u32 = 40;
+/// Vinsten växer med avståndet. Den som rånar får hälften, resten går förlorad.
+pub fn karavan_varde(avstand: f32) -> u32 { KARAVAN_INSATS + (avstand / 12.0) as u32 }
+pub fn ran_byte(varde: u32) -> u32 { varde / 2 }
+
+// ---- Klanbaser och belägring ----
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Belagring { pub av: u32, pub start: f64, pub slut: f64 }
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct Basskydd { pub belagring: Option<Belagring>, pub fri_till: f64, /** Timmen på dygnet (UTC) då försvararna vill slåss. */ pub timme: u8 }
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Nej { EgenBas, RedanBelagrad, Skyddad, ForNybildad }
+impl Basskydd {
+    /// Förvarna en belägring: minst 20 timmar bort, på försvararnas valda timme, en timme lång.
+    pub fn forklara(&mut self, av: u32, agare: u32, angripare_bildad: f64, nu: f64) -> Result<Belagring, Nej> {
+        if av == agare { return Err(Nej::EgenBas); }
+        if self.belagring.is_some_and(|b| nu < b.slut) { return Err(Nej::RedanBelagrad); }
+        if nu < self.fri_till { return Err(Nej::Skyddad); }
+        if nu - angripare_bildad < 3.0 * DYGN { return Err(Nej::ForNybildad); }
+        let tidigast = nu + 20.0 * TIMME;
+        let mut start = (tidigast / DYGN).floor() * DYGN + self.timme as f64 * TIMME;
+        if start < tidigast { start += DYGN; }
+        let b = Belagring { av, start, slut: start + TIMME };
+        self.belagring = Some(b);
+        self.fri_till = b.slut + 5.0 * DYGN;
+        Ok(b)
+    }
+    /// Byggnader kan bara skadas av den angripande klanen, under den utsatta timmen.
+    pub fn sarbar(&self, av: u32, nu: f64) -> bool { self.belagring.is_some_and(|b| b.av == av && nu >= b.start && nu < b.slut) }
+}
+pub const BAS_AVSTAND: f32 = 90.0;
+/// Var en bas får byggas. Antalet baser har inget tak: hela vildmarken är öppen.
+pub fn far_bygga_bas(p: glam::Vec2, andra: impl Iterator<Item = glam::Vec2>) -> bool {
+    use crate::varld::*;
+    let h = hojd(p.x, p.y);
+    let jamnt = (0..8).all(|i| { let a = i as f32 * 0.785; (hojd(p.x + a.cos() * 14.0, p.y + a.sin() * 14.0) - h).abs() < 5.0 });
+    h > 2.0 && jamnt && p.length() > KRIG_R * 0.75 && p.length() < VARLD_R - 80.0 && p.distance(LA) > 160.0
+        && (0..4).all(|i| p.distance(by(i)) > 200.0 && p.distance(REGION[i].mitt) > 90.0 && p.distance(dungeon(i)) > 60.0) && andra.into_iter().all(|q| q.distance(p) > BAS_AVSTAND)
+}
+
+pub const MARKNADSSKATT: u32 = 20; // var tjugonde bris försvinner
+
+#[cfg(test)]
+mod test {
+    use super::*;
+    #[test]
+    fn falangmataren_gar_inte_att_mata() {
+        let mut s = Samhalle::default();
+        let fore = s.par[par(0, 1)];
+        for i in 0..1000 { s.samarbete((1, 0), (2, 1), Gemensamt::Handel, i as f64); }
+        assert!(s.par[par(0, 1)] - fore < 1.1, "två vänner flyttar den knappt");
+        assert!(!s.samarbete((1, 0), (3, 0), Gemensamt::Raid, 0.0), "samma folk räknas inte");
+        for i in 0..200 { s.samarbete((10 + i, 0), (1000 + i, 1), Gemensamt::Dungeon, 0.0); }
+        assert_eq!(s.relation(0, 1, 0.0), Relation::Allierade, "många olika spelare gör skillnad");
+        for _ in 0..12 { s.svek(1, 0, Svek::Ran); }
+        assert_eq!(s.relation(0, 1, 0.0), Relation::Fientliga);
+    }
+    #[test]
+    fn balansregeln_galler_bara_den_starkaste() {
+        let mut s = Samhalle::default();
+        for i in 0..3 { s.vindpelare[i].agare = Some(2); }
+        assert_eq!(s.overmakt(), None);
+        s.vindpelare[3].agare = Some(2);
+        assert_eq!((s.balans(0, 2), s.balans(2, 0), s.balans(0, 1)), (1.15, 1.0, 1.0));
+    }
+    #[test]
+    fn erovring_kraver_overtag() {
+        let mut s = Samhalle::default();
+        for _ in 0..1000 { assert!(s.erovra(0, [3, 3, 0, 0], 1.0, 0.0).is_none()); }
+        let t = (0..1000).position(|_| s.erovra(0, [1, 0, 0, 0], 1.0, 0.0).is_some()).unwrap();
+        assert!((40..60).contains(&t), "en ensam behöver {t} s");
+        assert_eq!(s.vindpelare[0].agare, Some(0));
+        let t = (0..1000).position(|_| s.erovra(0, [0, 500, 0, 0], 1.0, 0.0).is_some()).unwrap();
+        assert!(t >= 6, "en horde får inte ta den på en gång: {t}");
+        let fore = s.par[par(0, 1)];
+        assert!(fore < Samhalle::default().par[par(0, 1)], "erövring sänker förtroendet");
+        s.befria(0.0);
+        assert!((0..1000).all(|_| s.erovra(0, [0, 0, 9, 0], 1.0, 5.0).is_none()), "vapenvila");
+    }
+    #[test]
+    fn varldens_cykel() {
+        let mut s = Samhalle::default();
+        for i in 0..4 { assert!(!s.gap); assert!(s.vack(i)); assert!(!s.vack(i)); }
+        assert!(s.gap);
+        s.befria(100.0);
+        assert_eq!(s.relation(0, 1, 200.0), Relation::Allierade);
+        let mut nu = 100.0 + 3.0 * DYGN + 1.0;
+        for _ in 0..200 { s.ticka(nu, 1.0); nu += TIMME; }
+        assert_eq!((s.gap, s.vackta, s.cykel), (false, [false; 4], 2));
+    }
+    #[test]
+    fn skottpengar_kan_inte_skapa_pengar() {
+        for b in [0, 3, 100, 5000] { assert!(skottpengar(b) <= b); }
+        let mut b = Brott::default();
+        b.begatt(0.0); assert!(b.markt(1700.0) && !b.markt(1900.0));
+        b.begatt(0.0); assert!(b.markt_till > 3600.0, "upprepade brott straffas hårdare");
+    }
+    #[test]
+    fn belagring_kan_inte_overrumpla() {
+        let mut b = Basskydd { timme: 19, ..Default::default() };
+        assert_eq!(b.forklara(5, 5, -1e9, 0.0), Err(Nej::EgenBas));
+        assert_eq!(b.forklara(6, 5, 0.0, 10.0), Err(Nej::ForNybildad), "skenklaner stoppas");
+        let g = b.forklara(6, 5, -1e9, 10.0 * TIMME).unwrap();
+        assert!(g.start >= 30.0 * TIMME && (g.start / TIMME) % 24.0 == 19.0);
+        assert_eq!(b.forklara(7, 5, -1e9, 11.0 * TIMME), Err(Nej::RedanBelagrad));
+        assert!(!b.sarbar(6, g.start - 1.0) && b.sarbar(6, g.start + 1.0) && !b.sarbar(7, g.start + 1.0) && !b.sarbar(6, g.slut));
+        assert_eq!(b.forklara(7, 5, -1e9, g.slut + DYGN), Err(Nej::Skyddad), "vila efteråt");
+    }
+    #[test]
+    fn baser_har_inget_tak_men_kraver_plats() {
+        let mut baser: Vec<glam::Vec2> = vec![];
+        for i in -14..14 { for j in -14..14 { let p = glam::vec2(i as f32 * 95.0, j as f32 * 95.0); if far_bygga_bas(p, baser.iter().copied()) { baser.push(p); } } }
+        assert!(baser.len() > 100, "{}", baser.len());
+        assert!(!far_bygga_bas(baser[0] + glam::vec2(5.0, 0.0), baser.iter().copied()));
+        assert!(!far_bygga_bas(crate::varld::by(0), std::iter::empty()));
+    }
+    #[test]
+    fn ran_ar_aldrig_en_pengamaskin() { for d in [100.0, 800.0, 2000.0] { let v = karavan_varde(d); assert!(ran_byte(v) < v); assert!(ran_byte(v) < KARAVAN_INSATS + v); } }
+}

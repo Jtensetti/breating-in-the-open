@@ -2,14 +2,14 @@
 //! Ingen kod här vet något om nätverk, filer eller grafik (utom `nat`, som är ren UDP-logik).
 pub mod brus;
 pub mod data;
-//pub mod hjarna;
+pub mod hjarna;
 pub mod instans;
 pub mod kemi;
 pub mod kropp;
-//pub mod nat;
-//pub mod proto;
-//pub mod samhalle;
-//pub mod strid;
+pub mod nat;
+pub mod proto;
+pub mod samhalle;
+pub mod strid;
 pub mod varld;
 
 pub use glam::{Vec2, Vec3, vec2, vec3};
