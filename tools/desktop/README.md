@@ -180,6 +180,17 @@ Recovery creates a separate data directory. It leaves the original and the game'
 
 Add `--restore` to the return visit command to test a complete recovery. This creates a fresh character in the old package, snapshots the closed profile and restores it into another temporary home. The new build plays the recovered copy. The test compares identity, world and settings byte for byte before return, checks the saved character on login and verifies that the original profile remains unchanged.
 
+### Rehearse a market sale across versions
+
+Use a local Mac build that supports the 27-check Leth journey and a second one that includes the market return pilot. Run them in sequence on the same machine.
+
+```sh
+python3 -B tools/desktop/market_return.py build/macos-31/Veyr-Stage-2-macOS.zip build/macos-32/Veyr-Stage-2-macOS.zip
+```
+
+The old client creates two travellers in one temporary profile. The seller leaves a berry with the market. The buyer reaches Leth by way of The Bellfoundry and spends five Breeze. The test snapshots the closed world and recovers it into a new temporary home. The new client rejoins once per name, opens the market and checks the delivery in Old Kettle. The [audit](market_audit.py) checks the listing and purchase entries, every balance and all operations that moved goods before and after each return. It rejects a second sale, a revived listing and changes to the first profile. Use the separate network tests for different account owners. The command accepts local game archives only and never asks for a real player profile.
+
+
 ## Local preview ahead of Steam
 
 [steam_preview.py](steam_preview.py) writes four VDF files for local review. Give the script a clean build root with the directories `linux/`, `windows/` and `macos/`. Put the desired copy of the app in `macos/Breathing in the open.app`. Use a POSIX system that preserves the execute bits. The following example assumes that the environment variables contain the numeric IDs belonging to the game and the three depots in Steamworks.

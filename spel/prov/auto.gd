@@ -30,6 +30,7 @@ func _ready() -> void:
 		"titta": titta.call_deferred()
 		"klient": klientprov.call_deferred()
 		"aterbesok": aterbesok.call_deferred()
+		"market_return": market_return.call_deferred()
 		"resa": resa.call_deferred()
 		"genomspelning": genomspelning.call_deferred()
 # macOS can keep ticking process_frame while an obscured window receives
@@ -342,6 +343,36 @@ func aterbesok() -> void:
 	var proof := await _stroke(1)
 	krav("returning player can use the bellows", spel.forut.verktyg == 1 and proof.used and proof.heard)
 	print("RETURN %s: %d of %d checks" % ["DONE" if antal_fel == 0 else "FAILED", antal_krav - antal_fel, antal_krav])
+	spel.avsluta(0 if antal_fel == 0 else 1)
+
+# Reopen one of the two test travellers on a recovered copy. No inventory
+# or world state is supplied to the simulation. The values are expectations.
+func market_return() -> void:
+	if not FileAccess.file_exists("user://min.varld"):
+		spel.avsluta(1)
+		return
+	for key in ["name", "id", "x", "z", "coins", "berries", "seeds", "whole"]:
+		if not val.has(key):
+			spel.avsluta(1)
+			return
+	start_ms = Time.get_ticks_msec()
+	tempo = 1.0
+	await borja(val.name)
+	await vanta(1.0)
+	var pos: Vector3 = spel.varld.pos()
+	krav("same traveller and seeds", spel.forut.id == int(val.id) and int(spel.mer.fron) == int(val.seeds))
+	krav("same quay in Leth", Vector2(pos.x, pos.z).distance_to(Vector2(float(val.x), float(val.z))) < 0.2 and absf(pos.y - 11.0) < 0.25)
+	krav("same Breeze and berries", spel.menyer.antal(0) == int(val.coins) and spel.menyer.antal(7) == int(val.berries))
+	var whole := int(val.whole) == 1
+	krav("same foundry delivery", spel.varldmer.get("klapp") == whole)
+	var district = spel.sodra
+	krav("one matching alarm in Old Kettle", district._alarm_striker.visible == whole
+			and district._alarm_pan.visible != whole and district._alarm_pattern.visible != whole
+			and district._alarm_mallet.visible != whole)
+	await _till_leth("reopened")
+	krav("sold berry still absent", spel.menyer.bud_laddade and spel.menyer.bud.is_empty())
+	spel.menyer.stang_allt()
+	print("MARKET RETURN %s: %d of %d checks" % ["DONE" if antal_fel == 0 else "FAILED", antal_krav - antal_fel, antal_krav])
 	spel.avsluta(0 if antal_fel == 0 else 1)
 
 ## Mät riktiga bildintervall inom en del av resan. Håll inläsning,

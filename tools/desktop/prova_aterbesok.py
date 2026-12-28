@@ -38,13 +38,13 @@ def starta(program, hem, args, expected):
                               env=env, cwd=hem, text=True, timeout=240,
                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     lines = svar.stdout.splitlines()
-    summaries = [line for line in lines if line.startswith(("KLIENTPROV KLART:", "RETURN DONE:"))]
+    summaries = [line for line in lines if line.startswith(("KLIENTPROV KLART:", "RETURN DONE:", "MARKET RETURN DONE:"))]
     if (svar.returncode or len(summaries) != 1 or summaries[0] not in expected
             or re.search(r"ERROR:|MISSLYCK|\bFAILED\b|^\s*(?:FEL|FAIL|FAILURE)\b", svar.stdout, re.M)):
         print(svar.stdout, flush=True)
         raise ValueError(f"The {args[0]} test did not complete successfully.")
     for rad in lines:
-        if rad in expected or (args[0] == "aterbesok" and "  ok  " in rad):
+        if rad in expected or (args[0] in ("aterbesok", "market_return") and "  ok  " in rad):
             print(rad, flush=True)
 
 
