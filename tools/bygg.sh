@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."; source tools/verktyg.sh
 [ $# -eq 0 ] && set -- linux windows
 importera() { mkdir -p spel/.godot; echo res://klient.gdextension > spel/.godot/extension_list.cfg; "$GODOT" --headless --path spel --import >build/import.log 2>&1; }  # listan måste finnas före första importen
-klar() { cp CREDITS.md LICENSE* "build/$1/" 2>/dev/null || true; cp -r licenser docs/SERVER.md "build/$1/"; }
+klar() { cp CREDITS.md LICENSE* "build/$1/" 2>/dev/null || true; cp -r licenser docs/SERVER.md docs/HJALP.md "build/$1/"; }
 mkdir -p spel/bin build; cargo build --release --locked
 cp --remove-destination target/release/libklient.so spel/bin/; importera
 for p in "$@"; do

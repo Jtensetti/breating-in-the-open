@@ -5,6 +5,8 @@ signal bytt
 var sprak := 0
 
 const T := {
+	"bok": ["Fälthandbok", "Field guide"],
+	"nasta": ["Nästa", "Next"], "forra": ["Föregående", "Previous"],
 	# Meny
 	"markt_kort": ["märkt", "marked"], "oster": ["Ö", "E"], "vaster": ["V", "W"],
 	"titel": ["Breathing in the open", "Breathing in the open"],
@@ -24,7 +26,7 @@ const T := {
 	"fil_andrad": ["Filen är ändrad sedan den sparades. Bara namn och folk följde med.", "The file was changed after it was saved. Only name and people came along."],
 	"tappad": ["Kontakten med världen bröts. Försöker igen…", "Lost contact with the world. Trying again…"], "server_saknas": ["Servern hittades inte bredvid spelet.", "The server was not found next to the game."],
 	"skriv_namn": ["Vad heter du?", "What is your name?"], "krediter": ["Om spelet", "About"],
-	"om_text": ["Allt i världen är format i kod: figurer, landskap, ljud och musik.\nServern ligger bredvid spelet. Du får köra en egen värld så länge du vill.\nDin karaktär är din. Spara den som fil och ta med den vart du vill.", "Everything in the world is shaped in code: figures, land, sound and music.\nThe server ships next to the game. Run your own world for as long as you like.\nYour character is yours. Save it as a file and bring it anywhere."],
+	"om_text": ["3D-världen, ljudet och musiken skapas i kod. Menybilderna är AI-genererade.\nServern ligger bredvid spelet. Du får köra en egen värld så länge du vill.\nDin karaktär är din. Spara den som fil och ta med den vart du vill.", "Code shapes the 3D world, sound and music. Menu art is AI-generated.\nThe server ships next to the game. Run your own world for as long as you like.\nYour character is yours. Save it as a file and bring it anywhere."],
 	# Inställningar
 	"sprak": ["Språk", "Language"], "volym": ["Ljud", "Sound"], "musik": ["Musik", "Music"], "kanslighet": ["Kamerans fart", "Camera speed"], "vand_y": ["Vänd kameran upp och ner", "Invert camera Y"],
 	"grafik": ["Grafik", "Graphics"], "lag": ["Låg", "Low"], "mellan": ["Mellan", "Medium"], "hog": ["Hög", "High"], "sikt": ["Hur långt du ser", "View distance"], "helskarm": ["Helskärm", "Fullscreen"], "vsync": ["Vänta på skärmen (vsync)", "Vertical sync"],

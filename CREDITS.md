@@ -1,6 +1,8 @@
 # Källor och licenser
 
-**Skapat för spelet, i kod:** alla figurer, landskap, effekter, ljud, musik, texter, ikonen och kartan. Koden finns i `klient/src/` och `spel/`. Inget är hämtat från andra spel.
+**Skapat för spelet, i kod:** 3D-figurer, landskap, effekter, ljud, musik, texter, ikonen och kartan. Koden finns i `klient/src/` och `spel/`. Inget är hämtat från andra spel.
+
+**Illustrationer** i `spel/bilder/` skapades för spelet med OpenAI:s bildgenerator. Laddningsbilden, folkporträtten, föremålsikonerna och fälthandboken används av Godot via `spel/skript/menyer.gd` och `bilder.gd`.
 
 **Typsnitt**
 
