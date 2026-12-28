@@ -11,6 +11,8 @@ pub const VERSION: u16 = 1;
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub enum FranKlient {
     Logga { namn: String, nyckel: String, version: u16 },
+    /// Ta med en karaktär från en annan värld. Bara om serverägaren tillåter det.
+    Importera { namn: String, nyckel: String, data: Vec<u8> },
     Kmd(Kmd),
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -73,7 +75,14 @@ pub enum Hande {
     Andades { alias: u32, el: Option<El> },
 }
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
-pub struct JagMer { pub namn: String, pub folk: u8, pub valt: bool, pub saker: Vec<(Sak, u32)>, pub drakt: Option<Sak>, pub vapen: Option<Sak>, pub fron: u16, pub brott: Brott, pub klan: u32, pub klannamn: String, pub grupp: Vec<(u64, String)>, pub gruppid: u32, pub tam: Option<Sort>, pub klarat: u16 }
+pub struct JagMer { pub namn: String, pub folk: u8, pub valt: bool, pub saker: Vec<(Sak, u32)>, pub drakt: Option<Sak>, pub vapen: Option<Sak>, pub fron: u16, pub brott: Brott, pub klan: u32, pub klannamn: String, pub grupp: Vec<(u64, String)>, pub gruppid: u32, pub tam: Option<Sort>, pub klarat: u16,
+    #[serde(default)] pub duell: u64, #[serde(default)] pub blockerade: Vec<String>, #[serde(default)] pub suckar: Vec<u16>, #[serde(default)] pub hem: Vec3 }
+impl JagMer {
+    pub fn antal(&self, s: Sak) -> u32 { self.saker.iter().find(|x| x.0 == s).map_or(0, |x| x.1) }
+    pub fn styrka(&self) -> f32 { crate::data::styrka(self.drakt, self.vapen, self.fron) }
+    /// Den som inte valt folk än är inte part i någon strid.
+    pub fn part(&self, id: u64, nu: f64) -> Option<crate::strid::Part> { self.valt.then(|| crate::strid::Part { folk: self.folk, grupp: self.gruppid, klan: self.klan, styrka: self.styrka(), markt: self.brott.markt(nu), duell: self.duell, id }) }
+}
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct VarldMer { pub par: [f32; 6], pub vindpelare: [Vindpelare; 5], pub vackta: [bool; 4], pub gap: bool, pub utandning: bool, pub overmakt: Option<u8>, pub cykel: u32, pub baser: Vec<(u32, String, Vec2, Option<Belagring>)>, pub inloggade: u32 }
 
@@ -95,6 +104,7 @@ pub mod bitar {
 }
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Rorelse { pub alias: u32, pub pos: Vec3, pub yaw: f32, pub hp: f32, pub flaggor: u16, /** Tid kvar till attacken träffar, i trettiondelar. */ pub fas: u8 }
+pub const KVAR_PAKET: usize = 1160;
 impl Rorelse {
     pub fn lage(&self) -> Lage { Lage::fran((self.flaggor >> bitar::LAGE & 7) as u8) }
     /// Vilken attack som laddas (index) och hur länge det är kvar.

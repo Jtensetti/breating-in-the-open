@@ -18,7 +18,7 @@ pub fn zon(rum: u32, p: Vec3) -> Zon {
 }
 
 /// En part i en strid mellan människor eller folk.
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct Part { pub folk: u8, pub grupp: u32, pub klan: u32, pub styrka: f32, pub markt: bool, pub duell: u64, pub id: u64 }
 
 /// Får a skada b? Samma svar oavsett vapen, element eller riddjur.
@@ -62,6 +62,32 @@ pub fn andas_in(o: &Omgivning, p: Vec3, sikte: Vec3, brinnande_nara: bool) -> Op
         if p.y - o.mark(p).max(o.vatten(p)) < 4.0 && let Some(el) = o.marktyp(q3).andetag() { return Some((el, None)); }
     }
     None
+}
+
+/// Kroppens gränser just nu, med eller utan riddjur. Samma svar i klient och server.
+pub fn fysik(j: &crate::proto::JagLage) -> crate::kropp::Fysik {
+    use crate::kropp::*;
+    let bas = Fysik { maxork: j.maxork, i_strid: j.strid, orkfaktor: j.orkfaktor, ..MANNISKA };
+    match j.rider.and_then(|s| s.def().rid.map(|r| (s.def(), r))) {
+        Some((d, r)) => Fysik { r: d.r.max(0.6).min(2.4), h: d.h, ga: r.ga, spring: r.spring, hopp: r.hopp, simmar: r.simmar, glider: r.glider, klattrar: false, rider: true, ..bas },
+        None => bas,
+    }
+}
+/// Det av varelserna som är i vägen: portar, rankor och byggen.
+pub fn hinder_av(s: Sort, p: Vec3, yaw: f32) -> Option<Hinder> {
+    let d = s.def();
+    let l = |hx: f32, hz: f32, k: bool| Some(Hinder { klattra: k, ..Hinder::lada(p.x, p.z, hx, hz, yaw, p.y - 2.0, p.y + d.h) });
+    match s { Sort::Dorr => l(1.5, 1.5, false), Sort::Ranka => l(1.5, 0.8, false), Sort::Byggmur | Sort::Byggport => l(2.0, 0.5, true), Sort::Byggtorn | Sort::Byggsmedja => l(d.r * 0.8, d.r * 0.8, true), Sort::Hjartsten => l(0.9, 0.9, false), _ => None }
+}
+/// Hur väl lungorna räcker till: mörker eller tryck.
+pub fn ljus(o: &Omgivning, p: Vec3, bar_eld: bool) -> bool {
+    if bar_eld { return true; }
+    let (cx, cz) = ((p.x / RUTA).floor() as i32, (p.z / RUTA).floor() as i32);
+    if (-3..=3).any(|i| (-3..=3).any(|j| (o.falt)(cx + i, cz + j) == Some(Falt::Eld))) { return true; }
+    match o.rum {
+        crate::instans::Rum::Instans(i) => i.kallor().any(|k| k.1.distance(p) < 11.0),
+        crate::instans::Rum::Varld => { let mut l = false; o.varld.objekt_nara(p, 13.0, |b| if matches!(b.sort, Objekt::Lager | Objekt::Glodlok | Objekt::Kristall) && b.pos.distance(p) < 13.0 { l = true; }); l }
+    }
 }
 
 // Andningens kostnader. En gemensam mätare, Anden.

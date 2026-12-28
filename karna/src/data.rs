@@ -107,7 +107,7 @@ pub static DEF: [Def; Sort::ANTAL] = [
     Def { namn: ["Glödande knut", "Molten Knot"], material: SLAGG, ..KNUT },
     Def { namn: ["Stum knut", "Silent Knot"], material: GNISTKNUT, ..KNUT },
     Def { namn: ["Port", "Gate"], material: STEN, r: 1.6, h: 6.0, ..KNUT },
-    Def { namn: ["Kvävande ranka", "Choking Vine"], hp: 60.0, r: 1.5, h: 5.0, material: RANKA, fast: true, ..T },
+    Def { namn: ["Kvävande ranka", "Choking Vine"], hp: 11.0, r: 1.5, h: 5.0, material: RANKA, fast: true, ..T },
     Def { namn: ["Kista", "Chest"], hp: 1e6, r: 0.7, h: 0.9, material: STEN, fast: true, ..T },
     Def { namn: ["Handelsvagn", "Trade Wagon"], hp: 500.0, r: 1.5, h: 2.4, material: Material { massa: 60.0, ..TRA }, fart: 3.4, ..T },
     Def { namn: ["Suck", "Sigh"], hp: 1e6, r: 0.6, h: 1.0, material: STEN, ..T },

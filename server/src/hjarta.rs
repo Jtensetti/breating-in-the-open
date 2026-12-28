@@ -1,0 +1,567 @@
+//! Hjärtat: det enda som måste finnas i ett exemplar. Vet vem som är var, vem som äger vad och hur folken har det.
+//! Simulerar inget. Varje svar skickas först när det är sparat.
+use crate::bok::*;
+use crate::ipc::*;
+use crate::nod::{RAND, slump64};
+use karna::data::*;
+use karna::instans::{MALLAR, RAID0, URANDAN};
+use karna::nat::{Lank, token_ur};
+use karna::proto::*;
+use karna::samhalle::*;
+use karna::strid::{LA_FRED, ar_overgrepp, zon, Zon};
+use karna::varld::*;
+use karna::{Vec3, vec2, vec3};
+use serde::{Deserialize, Serialize};
+use std::collections::{BTreeMap, HashMap, HashSet};
+use std::net::{SocketAddr, TcpListener, UdpSocket};
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::mpsc::{Receiver, channel};
+use std::time::{Duration, Instant};
+
+#[derive(Clone, Default, Serialize, Deserialize)]
+struct Data { mer: JagMer, pos: Vec3 }
+struct Kar { d: Data, rum: u32, epok: u32, nod: Option<u32>, inne: bool, ver: u32, andrad: bool, smutsig: bool, bjud_grupp: u32, bjud_klan: u32, bjud_byt: u64, bjud_duell: u64, byt: Option<Byt>, sedd: Instant }
+struct Byt { med: u64, ger: Vec<(Sak, u32)>, klar: bool }
+#[derive(Clone, Serialize, Deserialize)]
+struct Klan { id: u32, namn: String, ledare: u64, folk: u8, medlemmar: Vec<u64>, bildad: f64 }
+#[derive(Clone, Serialize, Deserialize)]
+struct Bud0 { id: u64, sak: Sak, antal: u32, pris: u32, saljare: u64 }
+#[derive(Clone, Serialize, Deserialize)]
+struct Vagn0 { id: u64, agare: u64, folk: u8, fran: u8, till: u8, varde: u32, start: f64 }
+struct NodI { ror: Ror, udp: String, mesh: String, spelare: u32, ms: f32, celler: Vec<(Cell, u16)>, narvaro: [[u32; 4]; 5], sedd: Instant }
+struct Inst { nod: u32, mall: u8, n: u8, fyll: u8, grupp: u32, skapad: Instant, medlemmar: Vec<u64> }
+enum H { Nod(u32, Option<TillHjarta>), NyNod(u32, Ror), Udp(SocketAddr, Vec<u8>) }
+
+pub struct Val { pub port: u16, pub nodport: u16, pub fil: String, pub tempo: f64, pub importera: bool, pub tak: Option<u32>, pub intern: String, pub starttid: Option<f64> }
+pub struct Hjarta {
+    val: Val, bok: Bok, kar: HashMap<u64, Kar>, namn: HashMap<String, u64>, noder: BTreeMap<u32, NodI>, agare: Vec<(Cell, u32)>, version: u32, inst: HashMap<u32, Inst>, rumnr: u32,
+    saml: Samhalle, klaner: BTreeMap<u32, Klan>, baser: Vec<Bas>, bud: BTreeMap<u64, Bud0>, vagnar: HashMap<u64, (Vagn0, Instant)>,
+    ko: Receiver<H>, udp: UdpSocket, lankar: HashMap<u64, (Lank, SocketAddr, Option<u64>)>, ut: Vec<(u32, FranHjarta)>, start: Instant, bas: f64, nr: u64, grupper: HashMap<u32, Vec<u64>>, andrat: HashSet<&'static str>, baser_nya: bool, karta_ny: bool, pub ops: u64,
+}
+const KLANPRIS: u32 = 60;
+
+pub fn hash_nyckel(s: &str) -> String { use sha2::{Digest, Sha256}; Sha256::digest(s.as_bytes()).iter().map(|b| format!("{b:02x}")).collect() }
+pub fn giltigt_namn(s: &str) -> bool { let n = s.chars().count(); (2..=16).contains(&n) && s.chars().all(|c| c.is_alphanumeric() || c == '-' || c == ' ') && s.trim() == s && !s.contains("  ") && s.chars().any(|c| c.is_alphabetic()) }
+
+impl Hjarta {
+    pub fn ny(val: Val) -> std::io::Result<Self> {
+        let l = TcpListener::bind((val.intern.as_str(), val.nodport))?;
+        let udp = UdpSocket::bind(("0.0.0.0", val.port))?;
+        let (tx, ko) = channel();
+        let (t, las) = (tx.clone(), udp.try_clone()?);
+        std::thread::spawn(move || { let mut b = [0u8; 2048]; loop { match las.recv_from(&mut b) { Ok((n, a)) => if t.send(H::Udp(a, b[..n].to_vec())).is_err() { break }, Err(_) => std::thread::sleep(Duration::from_millis(1)) } } });
+        std::thread::spawn(move || { let mut n = 0; for s in l.incoming().flatten() { n += 1; let k = n; let r = koppla::<TillHjarta, H>(s, tx.clone(), move |m| H::Nod(k, m)); if tx.send(H::NyNod(k, r)).is_err() { break; } } });
+        let bok = Bok::oppna(&val.fil).map_err(std::io::Error::other)?;
+        let j = |k: &str| bok.las(k);
+        let nu = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64();
+        let sparad: f64 = j("tid").and_then(|s| s.parse().ok()).unwrap_or(0.0);
+        let bas = val.starttid.unwrap_or(nu).max(sparad);
+        let mut h = Hjarta {
+            saml: j("samhalle").and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default(), klaner: j("klaner").and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default(), baser: j("baser").and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default(), bud: j("bud").and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default(),
+            vagnar: j("vagnar").and_then(|s| serde_json::from_str::<Vec<Vagn0>>(&s).ok()).unwrap_or_default().into_iter().map(|v| (v.id, (v, Instant::now()))).collect(),
+            val, bok, kar: HashMap::new(), namn: HashMap::new(), noder: BTreeMap::new(), agare: vec![], version: 0, inst: HashMap::new(), rumnr: (slump64() as u32 & 0x3fff_ffff) | 1, ko, udp, lankar: HashMap::new(), ut: vec![], start: Instant::now(), bas, nr: 0, grupper: HashMap::new(), andrat: HashSet::new(), baser_nya: false, karta_ny: false, ops: 0,
+        };
+        let mut v: Vec<(u64, String)> = vec![];
+        { let mut q = h.bok.db.prepare("SELECT id, data FROM kar").map_err(std::io::Error::other)?; let r = q.query_map([], |r| Ok((r.get::<_, i64>(0)? as u64, r.get::<_, String>(1)?))).map_err(std::io::Error::other)?; for x in r.flatten() { v.push(x); } }
+        for (id, s) in v { let mut d: Data = serde_json::from_str(&s).unwrap_or_default(); d.mer.gruppid = 0; d.mer.grupp.clear(); d.mer.duell = 0; h.namn.insert(d.mer.namn.to_lowercase(), id); h.lagg_kar(id, d); }
+        Ok(h)
+    }
+    fn lagg_kar(&mut self, id: u64, d: Data) { self.kar.insert(id, Kar { d, rum: 0, epok: 0, nod: None, inne: false, ver: 1, andrad: false, smutsig: false, bjud_grupp: 0, bjud_klan: 0, bjud_byt: 0, bjud_duell: 0, byt: None, sedd: Instant::now() }); }
+    pub fn tid(&self) -> f64 { self.bas + self.start.elapsed().as_secs_f64() * self.val.tempo }
+    fn ms(&self) -> u64 { self.start.elapsed().as_millis() as u64 + 1 }
+    fn op(&mut self) -> u64 { self.nr += 1; slump64() }
+
+    pub fn kor(&mut self, slut: Arc<AtomicBool>) {
+        let (mut sek, mut lang) = (Instant::now(), Instant::now());
+        while !slut.load(Ordering::Relaxed) {
+            let mut n = 0;
+            if let Ok(m) = self.ko.recv_timeout(Duration::from_millis(8)) { self.ta(m); n += 1; while n < 4000 { match self.ko.try_recv() { Ok(m) => { self.ta(m); n += 1; } Err(_) => break } } }
+            if sek.elapsed().as_millis() >= 1000 { let dt = sek.elapsed().as_secs_f32() * self.val.tempo as f32; sek = Instant::now(); self.sekund(dt); }
+            if lang.elapsed().as_secs() >= 5 { lang = Instant::now(); self.balansera(false); let t = self.tid(); self.bok.spara("tid", &t.to_string()); self.andrat.insert("samhalle"); }
+            self.spola();
+            self.udp_ut();
+        }
+        self.spola();
+    }
+    /// Först disken, sedan svaren.
+    fn spola(&mut self) {
+        let ids: Vec<u64> = self.kar.iter().filter(|k| k.1.andrad || k.1.smutsig).map(|k| *k.0).collect();
+        for id in ids {
+            let k = self.kar.get_mut(&id).unwrap();
+            let (andrad, smutsig) = (k.andrad, k.smutsig);
+            k.andrad = false; k.smutsig = false;
+            if andrad { k.ver += 1; }
+            if smutsig || andrad { let mut d = k.d.clone(); d.mer.saker.clear(); let s = serde_json::to_string(&d).unwrap(); self.bok.spara_kar(id, &s); }
+            if andrad && let Some(n) = k.nod { let ver = k.ver; let mer = self.mer(id); self.ut.push((n, FranHjarta::Mer { id, ver, mer: Box::new(mer) })); }
+        }
+        for a in std::mem::take(&mut self.andrat) { let s = match a { "samhalle" => serde_json::to_string(&Samhalle { nyss: HashMap::new(), ..self.saml.clone() }), "klaner" => serde_json::to_string(&self.klaner), "baser" => serde_json::to_string(&self.baser), "bud" => serde_json::to_string(&self.bud), _ => serde_json::to_string(&self.vagnar.values().map(|v| &v.0).collect::<Vec<_>>()) }.unwrap(); self.bok.spara(a, &s); }
+        self.bok.klar();
+        if self.karta_ny { self.karta_ny = false; self.version += 1; let k = self.karta(); for n in self.noder.values() { n.ror.skicka(&FranHjarta::Karta(k.clone())); } }
+        if self.baser_nya { self.baser_nya = false; for n in self.noder.values() { n.ror.skicka(&FranHjarta::Baser(self.baser.clone())); } self.sag_varlden(); }
+        for (n, m) in std::mem::take(&mut self.ut) { if let Some(n) = self.noder.get(&n) { n.ror.skicka(&m); } }
+    }
+    fn mer(&self, id: u64) -> JagMer {
+        let mut m = self.kar[&id].d.mer.clone();
+        m.saker = self.bok.saker(id as i64);
+        if m.gruppid != 0 && let Some(g) = self.grupper.get(&m.gruppid) { m.grupp = g.iter().map(|i| (*i, self.kar[i].d.mer.namn.clone())).collect(); }
+        m
+    }
+    fn till(&mut self, id: u64, m: TillKlient) { if let Some(k) = self.kar.get(&id) && k.inne && let Some(n) = k.nod { self.ut.push((n, FranHjarta::Till { id, m: vec![m] })); } }
+    fn sag(&mut self, id: u64, nyckel: &str, arg: &[&str]) { self.till(id, TillKlient::Sag { nyckel: nyckel.into(), arg: arg.iter().map(|s| s.to_string()).collect() }); }
+    fn sag_alla(&mut self, nyckel: &str, arg: &[&str]) { let v: Vec<u64> = self.kar.iter().filter(|k| k.1.inne).map(|k| *k.0).collect(); for id in v { self.sag(id, nyckel, arg); } }
+    fn namn(&self, id: u64) -> String { self.kar.get(&id).map_or(String::new(), |k| k.d.mer.namn.clone()) }
+    fn hitta(&self, namn: &str) -> Option<u64> { self.namn.get(&namn.trim().to_lowercase()).copied() }
+    fn hitta_inne(&self, namn: &str) -> Option<u64> { self.hitta(namn).filter(|i| self.kar[i].inne) }
+    fn andra(&mut self, id: u64) { if let Some(k) = self.kar.get_mut(&id) { k.andrad = true; } }
+
+    // ---- Karta och noder ----
+    fn karta(&self) -> Karta { Karta { version: self.version, noder: self.noder.iter().filter(|n| !n.1.mesh.is_empty()).map(|(i, n)| (*i, n.mesh.clone(), n.udp.clone())).collect(), celler: self.agare.clone(), instanser: self.inst.iter().map(|(r, i)| (*r, i.nod, i.mall, i.n, i.fyll)).collect() } }
+    fn agare(&self, p: Vec3) -> Option<u32> { let c = Cell::vid(0, p); let (x, z) = (c.x.clamp(-RAND, RAND - 1), c.z.clamp(-RAND, RAND - 1)); let i = ((x + RAND) as usize) * (2 * RAND as usize) + (z + RAND) as usize; self.agare.get(i).map(|a| a.1) }
+    /// Dela världen så att varje process får lika mycket att göra. Delar upp tunga platser, slår ihop tomma.
+    fn balansera(&mut self, tvinga: bool) {
+        if self.noder.is_empty() { self.agare.clear(); return; }
+        if !tvinga {
+            if self.noder.len() < 2 { return; }
+            let l: Vec<f32> = self.noder.values().map(|n| n.celler.iter().map(|c| c.1 as f32).sum::<f32>() + n.ms).collect();
+            let (max, medel) = (l.iter().cloned().fold(0.0, f32::max), l.iter().sum::<f32>() / l.len() as f32);
+            if max < 40.0 || max < medel * 1.35 { return; }
+        }
+        let mut vikt: HashMap<(i16, i16), f32> = HashMap::new();
+        for n in self.noder.values() { for (c, a) in &n.celler { *vikt.entry((c.x.clamp(-RAND, RAND - 1), c.z.clamp(-RAND, RAND - 1))).or_default() += *a as f32; } }
+        let mut celler: Vec<((i16, i16), f32)> = vec![];
+        for x in -RAND..RAND { for z in -RAND..RAND { celler.push(((x, z), 0.02 + vikt.get(&(x, z)).copied().unwrap_or(0.0))); } }
+        fn dela(mut c: Vec<((i16, i16), f32)>, n: &[u32], ut: &mut Vec<(Cell, u32)>) {
+            if n.len() == 1 || c.len() < 2 { for (k, _) in c { ut.push((Cell { rum: 0, under: false, x: k.0, z: k.1 }, n[0])); } return; }
+            // Dela längs den riktning där folk är mest utspridda
+            let sp = |f: fn(&(i16, i16)) -> i16| { let s: f32 = c.iter().map(|x| x.1).sum(); let m = c.iter().map(|x| f(&x.0) as f32 * x.1).sum::<f32>() / s; c.iter().map(|x| (f(&x.0) as f32 - m).powi(2) * x.1).sum::<f32>() };
+            if sp(|k| k.0) > sp(|k| k.1) { c.sort_by_key(|x| x.0); } else { c.sort_by_key(|x| (x.0.1, x.0.0)); }
+            let h = n.len() / 2;
+            let mal = c.iter().map(|x| x.1).sum::<f32>() * h as f32 / n.len() as f32;
+            let mut s = 0.0; let mut i = 0;
+            while i < c.len() - 1 && s + c[i].1 * 0.5 < mal { s += c[i].1; i += 1; }
+            let b = c.split_off(i.max(1));
+            dela(c, &n[..h], ut); dela(b, &n[h..], ut);
+        }
+        let mut ut = vec![];
+        let n: Vec<u32> = self.noder.iter().filter(|n| !n.1.mesh.is_empty()).map(|n| *n.0).collect();
+        if n.is_empty() { return; }
+        dela(celler, &n, &mut ut);
+        ut.sort_by_key(|c| (c.0.x, c.0.z));
+        self.agare = ut; self.karta_ny = true;
+    }
+    fn nod_bort(&mut self, n: u32) {
+        if self.noder.remove(&n).is_none() { return; }
+        eprintln!("hjärta: process {n} försvann, {} kvar", self.noder.len());
+        let bort: Vec<u32> = self.inst.iter().filter(|i| i.1.nod == n).map(|i| *i.0).collect();
+        for r in bort { self.inst.remove(&r); }
+        for k in self.kar.values_mut() { if k.nod == Some(n) { k.nod = None; } if k.rum != 0 && !self.inst.contains_key(&k.rum) { k.rum = 0; } }
+        self.balansera(true);
+    }
+
+    // ---- Inkommande ----
+    fn ta(&mut self, h: H) {
+        match h {
+            H::NyNod(k, r) => { r.skicka(&FranHjarta::Klocka { tid: self.tid(), tempo: self.val.tempo }); self.noder_vantar(k, r); }
+            H::Nod(k, None) => self.nod_bort(k),
+            H::Nod(k, Some(m)) => self.fran_nod(k, m),
+            H::Udp(a, p) => self.udp_in(a, p),
+        }
+    }
+    fn noder_vantar(&mut self, k: u32, r: Ror) { self.noder.insert(k, NodI { ror: r, udp: String::new(), mesh: String::new(), spelare: 0, ms: 0.0, celler: vec![], narvaro: Default::default(), sedd: Instant::now() }); }
+    fn fran_nod(&mut self, n: u32, m: TillHjarta) {
+        match m {
+            TillHjarta::Nod { udp, mesh, .. } => {
+                let tid = self.tid();
+                let Some(i) = self.noder.get_mut(&n) else { return };
+                i.udp = udp; i.mesh = mesh;
+                i.ror.skicka(&FranHjarta::Du { nod: n }); i.ror.skicka(&FranHjarta::Klocka { tid, tempo: self.val.tempo });
+                i.ror.skicka(&FranHjarta::Baser(self.baser.clone()));
+                self.balansera(true); self.sag_varlden();
+            }
+            TillHjarta::Laddning { ms, celler, narvaro, vagnar, rum, spelare } => {
+                let Some(i) = self.noder.get_mut(&n) else { return };
+                i.ms = ms; i.celler = celler; i.narvaro = narvaro; i.spelare = spelare; i.sedd = Instant::now();
+                for v in vagnar { if let Some(v) = self.vagnar.get_mut(&v) { v.1 = Instant::now(); } }
+                let bort: Vec<u32> = self.inst.iter().filter(|(r, i)| i.nod == n && i.skapad.elapsed().as_secs() > 8 && !rum.iter().any(|x| x.0 == **r)).map(|i| *i.0).collect();
+                if !bort.is_empty() { for r in bort { self.inst.remove(&r); } self.karta_ny = true; }
+            }
+            TillHjarta::Framme { id, epok } => { if let Some(k) = self.kar.get_mut(&id) { if k.epok == epok { k.nod = Some(n); k.inne = true; k.sedd = Instant::now(); } else { let e = k.epok; self.ut.push((n, FranHjarta::Kasta { id, epok: e })); } } }
+            TillHjarta::Punkt { id, epok, rum, pos } => { if let Some(k) = self.kar.get_mut(&id) && k.epok == epok { k.rum = rum; k.sedd = Instant::now(); if pos.is_finite() { if k.d.pos.distance(pos) > 1.0 { k.smutsig = true; } k.d.pos = pos; } } }
+            TillHjarta::Loggade { id, epok } => { if self.kar.get(&id).is_some_and(|k| k.epok == epok) { self.ut_loggad(id); } }
+            TillHjarta::Op(nr, op) => { let ok = self.gor(nr, op); self.ut.push((n, FranHjarta::Klar { op: nr, ok })); self.ops += 1; }
+            TillHjarta::Kmd { id, kmd, plats } => { if let Some(k) = self.kar.get_mut(&id) && k.nod == Some(n) { if plats.pos.is_finite() { k.d.pos = plats.pos; } self.kmd(id, kmd, plats); } }
+        }
+    }
+    fn ut_loggad(&mut self, id: u64) { self.avbryt_byt(id); self.sluta_duell(id); let k = self.kar.get_mut(&id).unwrap(); k.inne = false; k.nod = None; k.smutsig = true; let g = k.d.mer.gruppid; if g != 0 && self.grupper.get(&g).is_some_and(|v| v.iter().all(|i| !self.kar[i].inne)) { for i in self.grupper.remove(&g).unwrap() { let m = &mut self.kar.get_mut(&i).unwrap().d.mer; m.gruppid = 0; m.grupp.clear(); } } }
+
+    // ---- Inloggning ----
+    fn udp_in(&mut self, a: SocketAddr, p: Vec<u8>) {
+        let Some(t) = token_ur(&p) else { return };
+        let nu = self.ms();
+        if !self.lankar.contains_key(&t) && self.lankar.len() > 20_000 { return; } // skydd mot översvämning av halvöppna inloggningar
+        let l = self.lankar.entry(t).or_insert_with(|| (Lank::ny(t, nu), a, None));
+        l.1 = a;
+        let Some(m) = l.0.ta_emot(nu, &p) else { return };
+        for b in m.meddelanden {
+            let svar = match packa_upp::<FranKlient>(&b) {
+                Some(FranKlient::Logga { namn, nyckel, version }) => self.logga(&namn, &nyckel, version, None),
+                Some(FranKlient::Importera { namn, nyckel, data }) => self.logga(&namn, &nyckel, VERSION, Some(data)),
+                _ => continue,
+            };
+            let svar = svar.unwrap_or_else(|s| TillKlient::Nej(s.into()));
+            if let Some(l) = self.lankar.get_mut(&t) { l.0.skicka(&pack(&vec![svar])); }
+        }
+    }
+    fn udp_ut(&mut self) {
+        let nu = self.ms(); let mut v = vec![];
+        for (l, a, _) in self.lankar.values_mut() { l.paket(nu, &[], &mut v); for p in v.drain(..) { let _ = self.udp.send_to(&p, *a); } }
+        self.lankar.retain(|_, l| !l.0.dod(nu));
+    }
+    fn logga(&mut self, namn: &str, nyckel: &str, version: u16, import: Option<Vec<u8>>) -> Result<TillKlient, &'static str> {
+        if version != VERSION { return Err("fel_version"); }
+        if !giltigt_namn(namn) || nyckel.len() < 8 || nyckel.len() > 200 { return Err("fel_namn"); }
+        if self.val.tak.is_some_and(|t| self.kar.values().filter(|k| k.inne).count() >= t as usize) { return Err("full"); }
+        let h = hash_nyckel(nyckel);
+        let id = match self.hitta(namn) {
+            Some(id) => { let r: String = self.bok.db.query_row("SELECT nyckel FROM kar WHERE id=?", [id as i64], |r| r.get(0)).map_err(|_| "fel")?; if r != h { return Err("fel_nyckel"); } if import.is_some() { return Err("namn_upptaget"); } id }
+            None => {
+                let mut d = Data { mer: JagMer { namn: namn.into(), ..Default::default() }, pos: START };
+                let mut saker = vec![(Sak::Bar, 5)];
+                if let Some(b) = import {
+                    if !self.val.importera { return Err("import_av"); }
+                    let x: Export = serde_json::from_slice(&b).map_err(|_| "fel_fil")?;
+                    d.mer = JagMer { namn: namn.into(), folk: x.mer.folk.min(3), valt: x.mer.valt, fron: x.mer.suckar.len().min(crate::innehall::suckar().len()) as u16, suckar: x.mer.suckar, tam: x.mer.tam, klarat: x.mer.klarat, ..Default::default() };
+                    d.mer.suckar.sort(); d.mer.suckar.dedup(); d.mer.fron = d.mer.suckar.len() as u16 + x.bonus.min(60);
+                    saker = x.mer.saker.into_iter().filter(|s| s.0.giltig()).map(|s| (s.0, s.1.min(100_000))).collect();
+                    if d.mer.valt { let b = by(d.mer.folk as usize); d.pos = vec3(b.x + 5.0, hojd(b.x + 5.0, b.y + 6.0) + 0.5, b.y + 6.0); }
+                }
+                let id = 1 + self.kar.keys().max().copied().unwrap_or(0);
+                self.bok.klar();
+                self.bok.db.execute("INSERT INTO kar VALUES(?,?,?,?)", rusqlite::params![id as i64, namn, h, serde_json::to_string(&d).unwrap()]).map_err(|_| "namn_upptaget")?;
+                self.namn.insert(namn.to_lowercase(), id); self.lagg_kar(id, d);
+                let op = self.op(); let r: Vec<_> = saker.iter().flat_map(|s| [(VARLDEN, s.0, -(s.1 as i64)), (id as i64, s.0, s.1 as i64)]).collect(); self.bok.flytta(op, "start", &r);
+                id
+            }
+        };
+        // Samma person en gång till: den gamla kroppen släpps, den nya gäller
+        let k = self.kar.get_mut(&id).unwrap();
+        k.epok += 1; let epok = k.epok; let (rum, pos) = (k.rum, k.d.pos);
+        for n in self.noder.values() { n.ror.skicka(&FranHjarta::Kasta { id, epok }); }
+        let (rum, n) = match self.inst.get(&rum) { Some(i) if rum != 0 => (rum, Some(i.nod)), _ => (0, self.agare(pos)) };
+        let Some(n) = n else { return Err("ingen_varld") };
+        let token = slump64() | 1;
+        let adress = self.noder[&n].udp.clone();
+        let mer = self.mer(id);
+        let k = self.kar.get_mut(&id).unwrap(); k.nod = Some(n); k.inne = true; k.sedd = Instant::now(); k.rum = rum;
+        let p = if rum != 0 { karna::instans::Instans::ny(self.inst[&rum].mall as usize).start } else { pos };
+        self.ut.push((n, FranHjarta::Skapa { id, epok, token, mer: Box::new(mer), rum, pos: p }));
+        self.andra(id);
+        Ok(TillKlient::Valkommen { id, adress, token })
+    }
+
+    // ---- Varje sekund ----
+    fn sekund(&mut self, dt: f32) {
+        let nu = self.tid();
+        let mut n = [[0u32; 4]; 5];
+        for i in self.noder.values().filter(|i| i.sedd.elapsed().as_secs() < 4) { for p in 0..5 { for f in 0..4 { n[p][f] += i.narvaro[p][f]; } } }
+        for p in 0..5 { if let Some((_, vem)) = self.saml.erovra(p, n[p], dt, nu) { self.sag_alla("vindpelare_tagen", &[&vem.to_string()]); } }
+        self.saml.ticka(nu, dt);
+        // En process som dör tar sina vagnar med sig. Då får ägaren tillbaka sin insats.
+        let bort: Vec<u64> = self.vagnar.iter().filter(|v| v.1.1.elapsed().as_secs() > 25).map(|v| *v.0).collect();
+        for id in bort { let v = self.vagnar.remove(&id).unwrap().0; let op = self.op(); self.bok.flytta(op, "karavan åter", &[(vagn(id), Sak::Bris, -(KARAVAN_INSATS as i64)), (v.agare as i64, Sak::Bris, KARAVAN_INSATS as i64)]); self.andra(v.agare); self.sag(v.agare, "karavan_ater", &[]); self.andrat.insert("vagnar"); }
+        let borta: Vec<u64> = self.kar.iter().filter(|k| k.1.inne && k.1.sedd.elapsed().as_secs() > 30).map(|k| *k.0).collect();
+        for id in borta { self.ut_loggad(id); }
+        for n in self.noder.values() { n.ror.skicka(&FranHjarta::Klocka { tid: nu, tempo: self.val.tempo }); }
+        self.sag_varlden();
+    }
+    fn sag_varlden(&mut self) {
+        let nu = self.tid();
+        let v = VarldMer { par: self.saml.par.map(|p| p.round()), vindpelare: self.saml.vindpelare, vackta: self.saml.vackta, gap: self.saml.gap, utandning: nu < self.saml.utandning_till, overmakt: self.saml.overmakt(), cykel: self.saml.cykel, baser: self.baser.iter().map(|b| (b.klan, b.namn.clone(), b.pos, b.skydd.belagring.filter(|x| nu < x.slut))).collect(), inloggade: self.kar.values().filter(|k| k.inne).count() as u32 };
+        let s = Samhalle { nyss: HashMap::new(), ..self.saml.clone() };
+        for n in self.noder.values() { n.ror.skicka(&FranHjarta::Samhalle(Box::new(s.clone()), Box::new(v.clone()))); }
+    }
+
+    // ---- Händelser ur världen ----
+    fn ge(&mut self, op: u64, till: u64, saker: &[(Sak, u32)], orsak: &str) -> bool {
+        if !self.kar.contains_key(&till) { return false; }
+        let r: Vec<_> = saker.iter().flat_map(|s| [(VARLDEN, s.0, -(s.1 as i64)), (till as i64, s.0, s.1 as i64)]).collect();
+        let ok = self.bok.flytta(op, orsak, &r);
+        if ok { self.andra(till); for s in saker { let n = s.0.0.to_string(); self.sag(till, "fick", &[&s.1.to_string(), &n]); } }
+        ok
+    }
+    fn ta_ifran(&mut self, id: u64, saker: &[(Sak, u32)], orsak: &str) -> bool { let op = self.op(); let r: Vec<_> = saker.iter().flat_map(|s| [(id as i64, s.0, -(s.1 as i64)), (VARLDEN, s.0, s.1 as i64)]).collect(); let ok = self.bok.flytta(op, orsak, &r); if ok { self.andra(id); self.rensa_utr(id); } ok }
+    /// Det man inte längre äger kan man inte ha på sig.
+    fn rensa_utr(&mut self, id: u64) { let (d, v) = { let m = &self.kar[&id].d.mer; (m.drakt, m.vapen) }; if d.is_some_and(|s| self.bok.har(id as i64, s) < 1) { self.kar.get_mut(&id).unwrap().d.mer.drakt = None; self.andra(id); } if v.is_some_and(|s| self.bok.har(id as i64, s) < 1) { self.kar.get_mut(&id).unwrap().d.mer.vapen = None; self.andra(id); } }
+    fn gor(&mut self, nr: u64, op: Op) -> bool {
+        let nu = self.tid();
+        match op {
+            Op::Fynd { till, saker, orsak } => self.ge(nr, till, &saker, &orsak),
+            Op::At { id, sak } => { if !sak.mat() || !self.kar.contains_key(&id) { return false; } let ok = self.bok.flytta(nr, "åt", &[(id as i64, sak, -1), (VARLDEN, sak, 1)]); if ok { self.andra(id); } ok }
+            Op::Suck { id, nr: n } => {
+                if n as usize >= crate::innehall::suckar().len() { return false; }
+                let Some(k) = self.kar.get_mut(&id) else { return false };
+                if k.d.mer.suckar.contains(&n) { self.sag(id, "suck_redan", &[]); return false; }
+                k.d.mer.suckar.push(n); k.d.mer.fron += 1; k.andrad = true; let t = k.d.mer.suckar.len().to_string(); self.sag(id, "suck_hittad", &[&t]); true
+            }
+            Op::Tamjd { id, sort } => { if !sort.def().rid.is_some_and(|r| r.tam) { return false; } if let Some(k) = self.kar.get_mut(&id) { k.d.mer.tam = Some(sort); k.andrad = true; self.sag(id, "tamjd", &[&(sort as u8).to_string()]); } true }
+            Op::Dod { offer, av, zon } => { if self.bok.gjord(nr) || !self.bok.flytta(nr, "död", &[]) { return false; } self.dod(offer, av, zon, nu); true }
+            Op::Klarat { mall, spelare } => { if !self.bok.flytta(nr, "klarat", &[]) { return false; } self.klarat(mall as usize, spelare, nu); true }
+            Op::VagnSlut { vagn: v, av } => self.vagn_slut(nr, v, av, nu),
+            Op::ByggeHp { klan, id, hp, av } => {
+                let Some(b) = self.baser.iter_mut().find(|b| b.klan == klan) else { return false };
+                let Some(g) = b.byggen.iter_mut().find(|g| g.id == id) else { return false };
+                g.hp = hp; let sort = g.sort;
+                self.andrat.insert("baser");
+                if hp <= 0.0 { let namn = b.namn.clone(); if sort == Sort::Hjartsten { self.baser.retain(|b| b.klan != klan); let a = self.kar.get(&(av as u64)).map_or(String::new(), |k| k.d.mer.klannamn.clone()); self.sag_alla("bas_fallen", &[&namn, &a]); } else { b.byggen.retain(|g| g.id != id); } self.baser_nya = true; }
+                true
+            }
+        }
+    }
+    fn dod(&mut self, offer: u64, av: Option<u64>, z: u8, nu: f64) {
+        let Some(a) = av.filter(|a| *a != offer && self.kar.contains_key(a)) else { self.sluta_duell(offer); return };
+        if !self.kar.contains_key(&offer) { return; }
+        if self.kar[&offer].d.mer.duell == a { let (x, y) = (self.namn(a), self.namn(offer)); self.sag(a, "duell_vann", &[&y]); self.sag(offer, "duell_forlorade", &[&x]); self.sluta_duell(offer); return; }
+        let (mut ma, mut mo) = (self.mer(a), self.mer(offer));
+        ma.gruppid = 0; mo.gruppid = 0;
+        let (Some(pa), Some(po)) = (ma.part(a, nu), mo.part(offer, nu)) else { return };
+        if po.markt {
+            // Skottpengarna tas ur den märktes egen ficka, och märkningen är sonad
+            let p = skottpengar(self.bok.har(offer as i64, Sak::Bris).clamp(0, 1 << 30) as u32);
+            if p > 0 { let op = self.op(); self.bok.flytta(op, "skottpengar", &[(offer as i64, Sak::Bris, -(p as i64)), (a as i64, Sak::Bris, p as i64)]); }
+            self.kar.get_mut(&offer).unwrap().d.mer.brott.markt_till = 0.0; self.andra(a); self.andra(offer);
+            let (x, y) = (self.namn(a), self.namn(offer)); self.sag_alla("markt_stoppad", &[&x, &y, &p.to_string()]);
+        } else {
+            let zz = if z == Zon::Ytan as u8 { Zon::Ytan } else { Zon::Krig };
+            if ar_overgrepp(&pa, &po, zz) { self.kar.get_mut(&a).unwrap().d.mer.brott.begatt(nu); self.andra(a); let x = self.namn(a); self.sag_alla("markt", &[&x]); }
+            if pa.folk != po.folk { self.saml.svek(pa.folk, po.folk, Svek::Drap); self.andrat.insert("samhalle"); }
+        }
+    }
+    fn klarat(&mut self, mall: usize, spelare: Vec<u64>, nu: f64) {
+        if mall >= MALLAR.len() { return; }
+        let raid = mall >= RAID0;
+        let cykel = self.saml.cykel;
+        for &id in &spelare {
+            let Some(k) = self.kar.get_mut(&id) else { continue };
+            k.d.mer.klarat |= 1 << mall; k.andrad = true;
+            let folk = k.d.mer.folk as usize & 3;
+            let op = self.op();
+            let mut saker = vec![(Sak::Bris, if raid { 60 } else { 25 }), (VARA[if raid { mall % 4 } else { mall }], 6)];
+            if raid { saker.push((Sak::Djupglod, 4)); } else { saker.push((VARA[(folk + 1) % 4], 3)); }
+            self.ge(op, id, &saker, "kista");
+            // Den första segern i varje cykel stärker dig själv, inte bara fickan
+            use std::hash::{Hash, Hasher}; let mut h = std::collections::hash_map::DefaultHasher::new(); ("första", mall, cykel, id).hash(&mut h);
+            if self.bok.flytta(h.finish(), "första segern", &[]) { let k = self.kar.get_mut(&id).unwrap(); k.d.mer.fron += if raid { 3 } else { 2 }; self.sag(id, "starkare", &[]); }
+        }
+        for (i, &a) in spelare.iter().enumerate().take(16) { for &b in spelare.iter().skip(i + 1).take(16) { if let (Some(x), Some(y)) = (self.kar.get(&a), self.kar.get(&b)) { let (x, y) = ((a, x.d.mer.folk), (b, y.d.mer.folk)); self.saml.samarbete(x, y, if raid { Gemensamt::Raid } else { Gemensamt::Dungeon }, nu); } } }
+        if (RAID0..RAID0 + 4).contains(&mall) && self.saml.vack(mall - RAID0) { self.sag_alla("pelare_vackt", &[&(mall - RAID0).to_string()]); if self.saml.gap { self.sag_alla("gapet_oppnas", &[]); } }
+        if mall == URANDAN { self.saml.befria(nu); self.sag_alla("befriad", &[]); }
+        self.andrat.insert("samhalle"); self.sag_varlden();
+    }
+    fn vagn_slut(&mut self, nr: u64, id: u64, av: Option<u64>, nu: f64) -> bool {
+        let Some((v, _)) = self.vagnar.remove(&id) else { return false };
+        self.andrat.insert("vagnar");
+        let insats = KARAVAN_INSATS as i64;
+        match av {
+            None => {
+                let ok = self.bok.flytta(nr, "karavan framme", &[(vagn(id), Sak::Bris, -insats), (VARLDEN, Sak::Bris, insats - v.varde as i64), (v.agare as i64, Sak::Bris, v.varde as i64)]);
+                if v.folk != v.till { self.saml.samarbete((v.agare, v.folk), (1 << 60 | v.till as u64, v.till), Gemensamt::Handel, nu); }
+                self.andra(v.agare); self.sag(v.agare, "karavan_framme", &[&v.varde.to_string()]); ok
+            }
+            Some(r) => {
+                let byte = if self.kar.contains_key(&r) && r != v.agare { ran_byte(v.varde) as i64 } else { 0 };
+                let ok = self.bok.flytta(nr, "karavan rånad", &[(vagn(id), Sak::Bris, -insats), (VARLDEN, Sak::Bris, insats - byte), (if byte > 0 { r as i64 } else { VARLDEN }, Sak::Bris, byte)]);
+                if byte > 0 { let f = self.kar[&r].d.mer.folk; if f != v.folk { self.saml.svek(f, v.folk, Svek::Ran); } self.andra(r); self.sag(r, "karavan_ranade", &[&byte.to_string()]); }
+                self.sag(v.agare, "karavan_forlorad", &[]); ok
+            }
+        }
+    }
+
+    // ---- Det spelaren ber om ----
+    fn kmd(&mut self, id: u64, k: Kmd, pl: Plats) {
+        let nu = self.tid();
+        let p2 = vec2(pl.pos.x, pl.pos.z);
+        let i_la = pl.rum == 0 && p2.distance(LA) < LA_FRED && !ar_under(pl.pos.y);
+        macro_rules! nej { ($s:expr) => {{ self.till(id, TillKlient::Nej($s.into())); return; }} }
+        match k {
+            Kmd::ValjFolk(f) => { let k = self.kar.get_mut(&id).unwrap(); if k.d.mer.valt || f > 3 { nej!("redan_valt") } k.d.mer.valt = true; k.d.mer.folk = f; k.andrad = true; self.sag(id, "valde_folk", &[&f.to_string()]); }
+            Kmd::Tillverka(s) => {
+                let Some((_, kostar)) = recept().into_iter().find(|r| r.0 == s) else { nej!("finns_inte") };
+                if s.mat() && !pl.lager { nej!("behover_lager") } if !s.mat() && !pl.smedja { nej!("behover_smedja") }
+                let op = self.op(); let mut r: Vec<_> = kostar.iter().flat_map(|c| [(id as i64, c.0, -(c.1 as i64)), (VARLDEN, c.0, c.1 as i64)]).collect(); r.push((VARLDEN, s, -1)); r.push((id as i64, s, 1));
+                if !self.bok.flytta(op, "tillverkat", &r) { nej!("saknar_material") }
+                self.andra(id); self.rensa_utr(id); self.sag(id, "fick", &["1", &s.0.to_string()]);
+            }
+            Kmd::Ata(_) => {}
+            Kmd::Utrusta(s) => { let Some((_, plats, _)) = s.utr() else { return }; if self.bok.har(id as i64, s) < 1 { nej!("har_inte") } if pl.strid { nej!("i_strid") } let m = &mut self.kar.get_mut(&id).unwrap().d.mer; if plats == 0 { m.drakt = Some(s); } else { m.vapen = Some(s); } self.andra(id); }
+            Kmd::TaAv(p) => { let m = &mut self.kar.get_mut(&id).unwrap().d.mer; if p == 0 { m.drakt = None; } else { m.vapen = None; } self.andra(id); }
+            Kmd::Chatt { kanal, till, text } => self.chatt(id, kanal, &till, &text),
+            Kmd::Blockera(n) => { let m = &mut self.kar.get_mut(&id).unwrap().d.mer; if let Some(i) = m.blockerade.iter().position(|b| *b == n) { m.blockerade.remove(i); } else if m.blockerade.len() < 500 && giltigt_namn(&n) { m.blockerade.push(n); } self.andra(id); }
+            Kmd::Rapportera { namn, text } => { let r = serde_json::json!({"tid": nu, "av": id, "mot": namn, "text": text.chars().take(500).collect::<String>()}); let n = format!("rapport:{nu}:{id}"); self.bok.spara(&n, &r.to_string()); self.sag(id, "rapport_tack", &[]); }
+            Kmd::GruppBjud(n) => {
+                let Some(b) = self.hitta_inne(&n).filter(|b| *b != id) else { nej!("ingen_sadan") };
+                if self.kar[&b].d.mer.blockerade.contains(&self.namn(id)) || self.kar[&b].d.mer.gruppid != 0 { nej!("upptagen") }
+                let mut g = self.kar[&id].d.mer.gruppid;
+                if g == 0 { g = (slump64() as u32) | 1; self.grupper.insert(g, vec![id]); self.kar.get_mut(&id).unwrap().d.mer.gruppid = g; self.andra(id); }
+                if self.grupper[&g].len() >= 16 { nej!("grupp_full") }
+                self.kar.get_mut(&b).unwrap().bjud_grupp = g; let x = self.namn(id); self.sag(b, "bjuden_grupp", &[&x]);
+            }
+            Kmd::GruppJa => { let k = self.kar.get_mut(&id).unwrap(); let g = std::mem::take(&mut k.bjud_grupp); if g == 0 || k.d.mer.gruppid != 0 { return; } if self.grupper.get(&g).is_none_or(|v| v.len() >= 16) { nej!("grupp_full") } self.kar.get_mut(&id).unwrap().d.mer.gruppid = g; self.grupper.get_mut(&g).unwrap().push(id); for i in self.grupper[&g].clone() { self.andra(i); } }
+            Kmd::GruppLamna => { let g = std::mem::take(&mut self.kar.get_mut(&id).unwrap().d.mer.gruppid); self.kar.get_mut(&id).unwrap().d.mer.grupp.clear(); self.andra(id); if let Some(v) = self.grupper.get_mut(&g) { v.retain(|i| *i != id); let v = v.clone(); if v.len() < 2 { self.grupper.remove(&g); for i in &v { let m = &mut self.kar.get_mut(i).unwrap().d.mer; m.gruppid = 0; m.grupp.clear(); } } for i in v { self.andra(i); } } }
+            Kmd::GaIn { fyll } => self.ga_in(id, fyll, pl),
+            Kmd::GaUt => { if self.kar[&id].rum == 0 && pl.rum == 0 { return; } let k = self.kar.get_mut(&id).unwrap(); k.rum = 0; let pos = k.d.pos + vec3(0.0, 0.5, 0.0); if let Some(n) = k.nod { self.ut.push((n, FranHjarta::Flytta { id, rum: 0, pos })); } }
+            Kmd::Kalla(_) | Kmd::SkickaHem | Kmd::VaknaUpp | Kmd::Framme => {}
+            Kmd::KlanGrunda(n) => {
+                if !giltigt_namn(&n) || self.klaner.values().any(|k| k.namn.to_lowercase() == n.to_lowercase()) { nej!("fel_namn") }
+                if self.kar[&id].d.mer.klan != 0 || !self.kar[&id].d.mer.valt { nej!("redan_klan") }
+                if !self.ta_ifran(id, &[(Sak::Bris, KLANPRIS)], "klan") { nej!("har_inte_rad") }
+                let kid = self.klaner.keys().max().copied().unwrap_or(0) + 1;
+                let folk = self.kar[&id].d.mer.folk;
+                self.klaner.insert(kid, Klan { id: kid, namn: n.clone(), ledare: id, folk, medlemmar: vec![id], bildad: nu }); self.andrat.insert("klaner");
+                let m = &mut self.kar.get_mut(&id).unwrap().d.mer; m.klan = kid; m.klannamn = n; self.andra(id);
+            }
+            Kmd::KlanBjud(n) => { let kl = self.kar[&id].d.mer.klan; if self.klaner.get(&kl).is_none_or(|k| k.ledare != id) { nej!("inte_ledare") } let Some(b) = self.hitta_inne(&n).filter(|b| self.kar[b].d.mer.klan == 0) else { nej!("ingen_sadan") }; if self.kar[&b].d.mer.folk != self.klaner[&kl].folk { nej!("annat_folk") } self.kar.get_mut(&b).unwrap().bjud_klan = kl; let x = self.klaner[&kl].namn.clone(); self.sag(b, "bjuden_klan", &[&x]); }
+            Kmd::KlanJa => { let k = self.kar.get_mut(&id).unwrap(); let kl = std::mem::take(&mut k.bjud_klan); if kl == 0 || k.d.mer.klan != 0 { return; } let Some(c) = self.klaner.get_mut(&kl) else { return }; c.medlemmar.push(id); let n = c.namn.clone(); let m = &mut self.kar.get_mut(&id).unwrap().d.mer; m.klan = kl; m.klannamn = n; self.andra(id); self.andrat.insert("klaner"); }
+            Kmd::KlanLamna => {
+                let m = &mut self.kar.get_mut(&id).unwrap().d.mer; let kl = std::mem::take(&mut m.klan); m.klannamn.clear(); self.andra(id);
+                if let Some(c) = self.klaner.get_mut(&kl) { c.medlemmar.retain(|i| *i != id); if c.medlemmar.is_empty() { self.klaner.remove(&kl); self.baser.retain(|b| b.klan != kl); self.baser_nya = true; self.andrat.insert("baser"); } else if c.ledare == id { c.ledare = c.medlemmar[0]; } self.andrat.insert("klaner"); }
+            }
+            Kmd::BasGrunda => {
+                let kl = self.kar[&id].d.mer.klan; if self.klaner.get(&kl).is_none_or(|k| k.ledare != id) { nej!("inte_ledare") }
+                if self.baser.iter().any(|b| b.klan == kl) { nej!("har_bas") }
+                if pl.rum != 0 || ar_under(pl.pos.y) || pl.pos.y > 125.0 || !far_bygga_bas(p2, self.baser.iter().map(|b| b.pos)) { nej!("fel_plats") }
+                if !self.ta_ifran(id, &[(Sak::Tra, 12), (Sak::Sten, 6)], "bas") { nej!("saknar_material") }
+                let k = &self.klaner[&kl];
+                let sten = Bygge { id: slump64() >> 3 | 1 << 60, sort: Sort::Hjartsten, pos: vec3(p2.x, hojd(p2.x, p2.y), p2.y), rot: 0.0, hp: Sort::Hjartsten.def().hp };
+                self.baser.push(Bas { klan: kl, namn: k.namn.clone(), folk: k.folk, pos: p2, byggen: vec![sten], skydd: Basskydd { belagring: None, fri_till: nu + 7.0 * DYGN, timme: 19 } }); self.baser_nya = true; self.andrat.insert("baser");
+            }
+            Kmd::Bygg { sort, x, z, rot } => {
+                let kl = self.kar[&id].d.mer.klan;
+                if !sort.bygge() || sort == Sort::Hjartsten || !x.is_finite() || !z.is_finite() || !rot.is_finite() { nej!("finns_inte") }
+                let Some(b) = self.baser.iter().position(|b| b.klan == kl && kl != 0) else { nej!("ingen_bas") };
+                let q = vec2(x, z);
+                if self.baser[b].skydd.belagring.is_some_and(|s| nu > s.start && nu < s.slut) { nej!("belagrad") }
+                if self.baser[b].pos.distance(q) > 40.0 || p2.distance(q) > 14.0 || pl.rum != 0 || self.baser[b].byggen.iter().any(|g| vec2(g.pos.x, g.pos.z).distance(q) < 1.9) { nej!("fel_plats") }
+                let kostar: &[(Sak, u32)] = match sort { Sort::Byggmur => &[(Sak::Tra, 2), (Sak::Sten, 1)], Sort::Byggport => &[(Sak::Tra, 4)], Sort::Byggtorn => &[(Sak::Tra, 8), (Sak::Sten, 4)], _ => &[(Sak::Tra, 6), (Sak::Sten, 6), (Sak::Malm, 2)] };
+                if !self.ta_ifran(id, kostar, "bygge") { nej!("saknar_material") }
+                let g = Bygge { id: slump64() >> 3 | 1 << 60, sort, pos: vec3(x, hojd(x, z), z), rot: rot.rem_euclid(6.2832), hp: sort.def().hp };
+                self.baser[b].byggen.push(g); self.baser_nya = true; self.andrat.insert("baser");
+            }
+            Kmd::BasTimme(t) => { let kl = self.kar[&id].d.mer.klan; if t > 23 || self.klaner.get(&kl).is_none_or(|k| k.ledare != id) { nej!("inte_ledare") } if let Some(b) = self.baser.iter_mut().find(|b| b.klan == kl) { if b.skydd.belagring.is_some_and(|s| nu < s.slut) { nej!("belagrad") } b.skydd.timme = t; self.andrat.insert("baser"); } }
+            Kmd::Belagra(mal) => {
+                let kl = self.kar[&id].d.mer.klan; let Some(k) = self.klaner.get(&kl).filter(|k| k.ledare == id) else { nej!("inte_ledare") };
+                let (bildad, namn, folk) = (k.bildad, k.namn.clone(), k.folk);
+                let Some(b) = self.baser.iter_mut().find(|b| b.klan == mal) else { nej!("ingen_bas") };
+                if b.folk == folk { nej!("samma_folk") }
+                match b.skydd.forklara(kl, mal, bildad, nu) {
+                    Ok(g) => { let bn = b.namn.clone(); self.andrat.insert("baser"); self.baser_nya = true; let h = ((g.start / TIMME) % 24.0) as u32; for i in self.klaner[&kl].medlemmar.iter().chain(self.klaner.get(&mal).map_or([].iter(), |k| k.medlemmar.iter())).copied().collect::<Vec<_>>() { self.sag(i, "belagring", &[&namn, &bn, &h.to_string()]); } }
+                    Err(Nej::ForNybildad) => nej!("klan_for_ny"), Err(Nej::Skyddad) => nej!("bas_skyddad"), Err(_) => nej!("redan_belagrad"),
+                }
+            }
+            Kmd::BytBjud(n) => {
+                let Some(b) = self.hitta_inne(&n).filter(|b| *b != id) else { nej!("ingen_sadan") };
+                if self.kar[&b].byt.is_some() || self.kar[&id].byt.is_some() || self.kar[&b].d.mer.blockerade.contains(&self.namn(id)) { nej!("upptagen") }
+                if !self.nara(id, b, 60.0) { nej!("for_langt") }
+                if self.kar[&id].bjud_byt == b { let t = |m| Some(Byt { med: m, ger: vec![], klar: false }); self.kar.get_mut(&id).unwrap().byt = t(b); self.kar.get_mut(&b).unwrap().byt = t(id); self.kar.get_mut(&id).unwrap().bjud_byt = 0; self.visa_byt(id); }
+                else { self.kar.get_mut(&b).unwrap().bjud_byt = id; let x = self.namn(id); self.sag(b, "bjuden_byt", &[&x]); }
+            }
+            Kmd::BytLagg(v) => {
+                let Some(med) = self.kar[&id].byt.as_ref().map(|b| b.med) else { return };
+                if v.len() > 12 || v.iter().any(|s| !s.0.giltig() || s.1 == 0) { nej!("fel_byt") }
+                let mut s: BTreeMap<Sak, u32> = BTreeMap::new(); for x in v { let e = s.entry(x.0).or_default(); *e = e.saturating_add(x.1); }
+                if s.iter().any(|(k, n)| self.bok.har(id as i64, *k) < *n as i64) { nej!("har_inte") }
+                // Varje ändring river upp bådas ja. Annars kunde man byta ut varan i sista stund.
+                let b = self.kar.get_mut(&id).unwrap().byt.as_mut().unwrap(); b.ger = s.into_iter().collect(); b.klar = false;
+                if let Some(b) = self.kar.get_mut(&med).and_then(|k| k.byt.as_mut()) { b.klar = false; }
+                self.visa_byt(id);
+            }
+            Kmd::BytKlar => {
+                let Some(b) = self.kar.get_mut(&id).unwrap().byt.as_mut() else { return }; b.klar = true; let med = b.med;
+                if !self.nara(id, med, 60.0) { self.avbryt_byt(id); return; }
+                if !self.kar[&med].byt.as_ref().is_some_and(|b| b.klar) { self.visa_byt(id); return; }
+                let (a, b) = (self.kar.get_mut(&id).unwrap().byt.take().unwrap(), self.kar.get_mut(&med).unwrap().byt.take().unwrap());
+                let mut r = vec![]; for (fr, ti, g) in [(id, med, &a.ger), (med, id, &b.ger)] { for (s, n) in g { r.push((fr as i64, *s, -(*n as i64))); r.push((ti as i64, *s, *n as i64)); } }
+                let op = self.op(); let ok = !r.is_empty() && self.bok.flytta(op, "byte", &r);
+                for i in [id, med] { self.till(i, TillKlient::Byte(None)); self.sag(i, if ok { "byte_klart" } else { "byte_avbrutet" }, &[]); self.andra(i); self.rensa_utr(i); }
+                if ok && !a.ger.is_empty() && !b.ger.is_empty() { let (x, y) = ((id, self.kar[&id].d.mer.folk), (med, self.kar[&med].d.mer.folk)); self.saml.samarbete(x, y, Gemensamt::Handel, nu); }
+            }
+            Kmd::BytAvbryt => self.avbryt_byt(id),
+            Kmd::Salj { sak, antal, pris } => {
+                if !i_la { nej!("bara_i_la") } if antal == 0 || antal > 100_000 || pris == 0 || pris > 1_000_000 || sak == Sak::Bris || !sak.giltig() { nej!("fel_byt") }
+                let b = slump64() >> 16; let op = self.op();
+                if !self.bok.flytta(op, "till torget", &[(id as i64, sak, -(antal as i64)), (marknad(b), sak, antal as i64)]) { nej!("har_inte") }
+                self.bud.insert(b, Bud0 { id: b, sak, antal, pris, saljare: id }); self.andrat.insert("bud"); self.andra(id); self.rensa_utr(id); self.marknad(id);
+            }
+            Kmd::Kop { id: b, antal } => {
+                if !i_la { nej!("bara_i_la") } let Some(o) = self.bud.get(&b).cloned() else { nej!("finns_inte") };
+                let n = antal.min(o.antal) as i64; if n == 0 { return; }
+                let op = self.op(); let pris = n * o.pris as i64; let skatt = pris / MARKNADSSKATT as i64;
+                let r = if o.saljare == id { vec![(marknad(b), o.sak, -n), (id as i64, o.sak, n)] } else { vec![(marknad(b), o.sak, -n), (id as i64, o.sak, n), (id as i64, Sak::Bris, -pris), (o.saljare as i64, Sak::Bris, pris - skatt), (VARLDEN, Sak::Bris, skatt)] };
+                if !self.bok.flytta(op, "torget", &r) { nej!("har_inte_rad") }
+                let kvar = o.antal - n as u32; if kvar == 0 { self.bud.remove(&b); } else { self.bud.get_mut(&b).unwrap().antal = kvar; }
+                self.andrat.insert("bud"); self.andra(id); self.andra(o.saljare);
+                if o.saljare != id { self.sag(o.saljare, "salt", &[&n.to_string(), &o.sak.0.to_string(), &(pris - skatt).to_string()]); let (x, y) = ((id, self.kar[&id].d.mer.folk), (o.saljare, self.kar[&o.saljare].d.mer.folk)); if pris >= 5 { self.saml.samarbete(x, y, Gemensamt::Handel, nu); } }
+                self.marknad(id);
+            }
+            Kmd::SeMarknad => self.marknad(id),
+            Kmd::Karavan(till) => {
+                let k = &self.kar[&id].d.mer; let (folk, grupp) = (k.folk, k.gruppid);
+                if till > 3 || !k.valt { return; }
+                let fran = (0..4u8).find(|i| p2.distance(by(*i as usize)) < BY_FRED);
+                if (fran.is_none() && !i_la) || fran == Some(till) || pl.rum != 0 { nej!("fel_plats") }
+                if self.vagnar.values().any(|v| v.0.agare == id) { nej!("har_vagn") }
+                let v = 1u64 << 62 | (slump64() >> 17);
+                let op = self.op(); if !self.bok.flytta(op, "karavan", &[(id as i64, Sak::Bris, -(KARAVAN_INSATS as i64)), (vagn(v), Sak::Bris, KARAVAN_INSATS as i64)]) { nej!("har_inte_rad") }
+                let varde = karavan_varde(p2.distance(by(till as usize)));
+                let start = fran.map_or(LA, |f| by(f as usize)); let ut = (by(till as usize) - start).normalize() * 30.0 + start; let pos = vec3(ut.x, hojd(ut.x, ut.y) + 0.5, ut.y);
+                self.vagnar.insert(v, (Vagn0 { id: v, agare: id, folk, fran: fran.unwrap_or(4), till, varde, start: nu }, Instant::now())); self.andrat.insert("vagnar"); self.andra(id);
+                if let Some(n) = self.agare(pos) { self.ut.push((n, FranHjarta::Vagn { id: v, agare: id, folk, fran: fran.unwrap_or(4), till, grupp, pos })); } self.sag(id, "karavan_start", &[&till.to_string(), &varde.to_string()]);
+            }
+            Kmd::Duell(n) => { let Some(b) = self.hitta_inne(&n).filter(|b| *b != id && self.nara(id, *b, 40.0)) else { nej!("ingen_sadan") }; self.kar.get_mut(&b).unwrap().bjud_duell = id; let x = self.namn(id); self.sag(b, "bjuden_duell", &[&x]); }
+            Kmd::DuellJa => { let a = std::mem::take(&mut self.kar.get_mut(&id).unwrap().bjud_duell); if a == 0 || !self.kar[&a].inne || self.kar[&a].d.mer.duell != 0 || self.kar[&id].d.mer.duell != 0 || !self.nara(id, a, 40.0) { return; } self.kar.get_mut(&a).unwrap().d.mer.duell = id; self.kar.get_mut(&id).unwrap().d.mer.duell = a; self.andra(a); self.andra(id); for i in [a, id] { self.sag(i, "duell_start", &[]); } }
+            Kmd::Exportera => { let x = Export { version: 1, bonus: self.kar[&id].d.mer.fron.saturating_sub(self.kar[&id].d.mer.suckar.len() as u16), mer: self.mer(id) }; self.till(id, TillKlient::Karaktar(serde_json::to_vec_pretty(&x).unwrap())); }
+        }
+    }
+    fn nara(&self, a: u64, b: u64, r: f32) -> bool { self.kar[&a].d.pos.distance(self.kar[&b].d.pos) < r && self.kar[&a].rum == self.kar[&b].rum }
+    fn sluta_duell(&mut self, id: u64) { let d = std::mem::take(&mut self.kar.get_mut(&id).unwrap().d.mer.duell); if d != 0 { self.andra(id); if let Some(k) = self.kar.get_mut(&d) { k.d.mer.duell = 0; k.andrad = true; } } }
+    fn avbryt_byt(&mut self, id: u64) { if let Some(b) = self.kar.get_mut(&id).and_then(|k| k.byt.take()) { if let Some(k) = self.kar.get_mut(&b.med) { k.byt = None; } for i in [id, b.med] { self.till(i, TillKlient::Byte(None)); self.sag(i, "byte_avbrutet", &[]); } } }
+    fn visa_byt(&mut self, id: u64) { let Some(med) = self.kar[&id].byt.as_ref().map(|b| b.med) else { return }; for (a, b) in [(id, med), (med, id)] { let (Some(x), Some(y)) = (self.kar[&a].byt.as_ref(), self.kar[&b].byt.as_ref()) else { return }; let l = BytLage { med: self.namn(b), mitt: x.ger.clone(), ditt: y.ger.clone(), jag_klar: x.klar, du_klar: y.klar }; self.till(a, TillKlient::Byte(Some(l))); } }
+    fn marknad(&mut self, id: u64) { let mut v: Vec<Bud> = self.bud.values().map(|b| Bud { id: b.id, sak: b.sak.0, antal: b.antal, pris: b.pris, saljare: self.namn(b.saljare), egen: b.saljare == id }).collect(); v.sort_by_key(|b| (!b.egen, b.sak, b.pris)); v.truncate(300); self.till(id, TillKlient::Marknad(v)); }
+    fn chatt(&mut self, id: u64, kanal: Kanal, till: &str, text: &str) {
+        let text: String = text.chars().filter(|c| !c.is_control()).take(240).collect(); if text.trim().is_empty() { return; }
+        let fran = self.namn(id); let m = &self.kar[&id].d.mer; let (folk, grupp, klan, valt) = (m.folk, m.gruppid, m.klan, m.valt);
+        let v: Vec<u64> = match kanal {
+            Kanal::Viska => { let Some(b) = self.hitta_inne(till) else { self.till(id, TillKlient::Nej("ingen_sadan".into())); return }; vec![id, b] }
+            _ => self.kar.iter().filter(|(_, k)| k.inne && match kanal { Kanal::Folk => valt && k.d.mer.valt && k.d.mer.folk == folk, Kanal::Grupp => grupp != 0 && k.d.mer.gruppid == grupp, Kanal::Klan => klan != 0 && k.d.mer.klan == klan, _ => true }).map(|k| *k.0).collect(),
+        };
+        for i in v { if !self.kar[&i].d.mer.blockerade.contains(&fran) { self.till(i, TillKlient::Chatt { kanal, fran: fran.clone(), text: text.clone() }); } }
+    }
+    fn ga_in(&mut self, id: u64, fyll: u8, pl: Plats) {
+        if pl.rum != 0 { return; }
+        let p = vec2(pl.pos.x, pl.pos.z);
+        let under = ar_under(pl.pos.y);
+        let mall = if under { let m = REGION[2].mitt; (p.distance(m - m.normalize() * 30.0) < 20.0).then_some(URANDAN) } else { (0..4).find(|&i| p.distance(dungeon(i)) < 16.0).or_else(|| (0..4).find(|&i| p.distance(REGION[i].mitt) < 18.0).map(|i| i + RAID0)) };
+        let Some(mall) = mall else { self.till(id, TillKlient::Nej("ingen_ingang".into())); return };
+        let g = self.kar[&id].d.mer.gruppid;
+        // Gruppen är redan där inne: gå efter
+        if let Some((&rum, i)) = self.inst.iter().find(|(_, i)| i.mall as usize == mall && ((g != 0 && i.grupp == g) || i.medlemmar.contains(&id))) { let _ = i; self.slapp_in(vec![id], rum, mall); return; }
+        let max = MALLAR[mall].grupp.1 as usize;
+        let mut v = vec![id];
+        if g != 0 { for &i in &self.grupper[&g] { if i != id && self.kar[&i].inne && self.kar[&i].rum == 0 && self.kar[&i].d.pos.distance(pl.pos) < 70.0 && v.len() < max { v.push(i); } } }
+        let fyll = (fyll as usize).min(max - v.len()) as u8;
+        let Some(n) = self.noder.iter().filter(|n| !n.1.mesh.is_empty()).min_by_key(|n| n.1.spelare as usize + self.inst.values().filter(|i| i.nod == *n.0).count() * 5).map(|n| *n.0) else { return };
+        self.rumnr += 1; let rum = self.rumnr;
+        self.inst.insert(rum, Inst { nod: n, mall: mall as u8, n: v.len() as u8, fyll, grupp: g, skapad: Instant::now(), medlemmar: v.clone() });
+        // Kartan måste nå alla processer före spelarna
+        self.version += 1; let k = self.karta(); for n in self.noder.values() { n.ror.skicka(&FranHjarta::Karta(k.clone())); }
+        self.slapp_in(v, rum, mall);
+    }
+    fn slapp_in(&mut self, v: Vec<u64>, rum: u32, mall: usize) {
+        let start = karna::instans::Instans::ny(mall).start;
+        for (i, id) in v.into_iter().enumerate() { let k = self.kar.get_mut(&id).unwrap(); k.rum = rum; if let Some(n) = k.nod { self.ut.push((n, FranHjarta::Flytta { id, rum, pos: start + vec3((i % 5) as f32 * 0.7 - 1.4, 0.2, -(i as f32 / 5.0).floor() * 0.6) })); } if let Some(x) = self.inst.get_mut(&rum) && !x.medlemmar.contains(&id) { x.medlemmar.push(id); } }
+        let _ = zon;
+    }
+}
+/// Karaktären som fil. Läsbar JSON, så att den är din på riktigt.
+#[derive(Serialize, Deserialize)]
+pub struct Export { pub version: u32, pub bonus: u16, pub mer: JagMer }

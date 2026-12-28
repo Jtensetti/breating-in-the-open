@@ -105,9 +105,10 @@ pub fn skottpengar(den_marktes_bris: u32) -> u32 { (den_marktes_bris / 4).min(20
 
 // ---- Karavaner ----
 pub const KARAVAN_INSATS: u32 = 40;
-/// Vinsten växer med avståndet. Den som rånar får hälften, resten går förlorad.
+/// Vinsten växer med avståndet. Den som rånar får aldrig mer än tre fjärdedelar av insatsen,
+/// så två vänner kan inte tjäna på att råna varandra.
 pub fn karavan_varde(avstand: f32) -> u32 { KARAVAN_INSATS + (avstand / 12.0) as u32 }
-pub fn ran_byte(varde: u32) -> u32 { varde / 2 }
+pub fn ran_byte(varde: u32) -> u32 { (varde / 2).min(KARAVAN_INSATS * 3 / 4) }
 
 // ---- Klanbaser och belägring ----
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
@@ -221,5 +222,5 @@ mod test {
         assert!(!far_bygga_bas(crate::varld::by(0), std::iter::empty()));
     }
     #[test]
-    fn ran_ar_aldrig_en_pengamaskin() { for d in [100.0, 800.0, 2000.0] { let v = karavan_varde(d); assert!(ran_byte(v) < v); assert!(ran_byte(v) < KARAVAN_INSATS + v); } }
+    fn ran_ar_aldrig_en_pengamaskin() { for d in [100.0, 800.0, 2000.0] { let v = karavan_varde(d); assert!(ran_byte(v) < v); assert!(ran_byte(v) < KARAVAN_INSATS, "vänner tjänar på att råna varandra"); } }
 }

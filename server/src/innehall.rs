@@ -1,0 +1,117 @@
+//! Vad som bor var. Allt räknas ur rutans koordinat, så ingen process behöver fråga någon annan.
+use crate::ipc::{CELL, Cell};
+use crate::sim::{Sim, Stat, Varelse};
+use karna::brus::{Slump, hash};
+use karna::data::{Lag, Sort};
+use karna::strid::{Part, Zon, zon};
+use karna::varld::*;
+use karna::{Vec2, Vec3, vec2, vec3};
+use std::sync::Arc;
+
+pub struct Bo { pub id: u64, pub sort: Sort, pub pos: Vec3, pub folk: Option<u8>, pub nr: u16 }
+
+/// Suckarna: små fångade andetag som bara den nyfikna hittar. (plats, sort: 0 öppen, 1 infrusen, 2 högt upp)
+pub fn suckar() -> &'static [(Vec3, u8)] {
+    static S: std::sync::OnceLock<Vec<(Vec3, u8)>> = std::sync::OnceLock::new();
+    S.get_or_init(|| {
+        let mut v = vec![];
+        for i in 0..VINDPELARE { let p = vindpelare(i); v.push((vec3(p.x, hojd(p.x, p.y) + 11.0, p.y), 2)); }
+        for &(x, z, y, r) in &OAR { v.push((vec3(x - r * 0.6, y, z - r * 0.5), 0)); }
+        for r in &REGION { v.push((vec3(r.mitt.x, hojd(r.mitt.x, r.mitt.y) + 34.0, r.mitt.y), 2)); }
+        // Resten ligger på de högsta och lägsta punkterna i varje grannskap: titta dit ögat dras
+        for i in -8..8 { for j in -8..8 {
+            if hash(i * 7 + 3, j * 13 + 5) > 0.42 { continue; }
+            let (ox, oz) = (i as f32 * 170.0, j as f32 * 170.0);
+            let hogt = hash(i, j + 99) > 0.35;
+            let mut b: Option<(f32, Vec2)> = None;
+            for a in 0..12 { for c in 0..12 { let q = vec2(ox + a as f32 * 14.0, oz + c as f32 * 14.0); let h = hojd(q.x, q.y); if h < 1.5 || q.length() > VARLD_R - 90.0 { continue; } let v = if hogt { h } else { -h }; if b.is_none_or(|b| v > b.0) { b = Some((v, q)); } } }
+            if let Some((_, q)) = b { let h = hojd(q.x, q.y); v.push((vec3(q.x, h + 0.1, q.y), if h > 40.0 && hash(i, j) < 0.6 { 1 } else { 0 })); }
+        } }
+        v
+    })
+}
+
+fn vakter(v: &mut Vec<(Sort, Vec2, Option<u8>, u16)>) {
+    for i in 0..4u8 {
+        let b = by(i as usize);
+        v.push((Sort::Ledare, b + vec2(4.0, 3.0), Some(i), i as u16));
+        for k in 0..8 { let a = k as f32 * 0.785 + 0.4; v.push((Sort::Folk, b + vec2(a.cos(), a.sin()) * (11.0 + (k % 3) as f32 * 4.0), Some(i), i as u16)); }
+        for k in 0..6 { let a = k as f32 * 1.047; v.push((Sort::Vakt, b + vec2(a.cos(), a.sin()) * 47.0, Some(i), 0)); }
+        // Folkets eget riddjur betar vid stallet
+        for k in 0..4 { let a = k as f32 * 1.57 + 0.9; v.push(([Sort::Stenbagge, Sort::Flotare, Sort::Vindlopare, Sort::Ragbock][i as usize], b + vec2(a.cos(), a.sin()) * 62.0, None, 0)); }
+    }
+    v.push((Sort::Ledare, LA + vec2(3.0, 4.0), None, 4));
+    for k in 0..12 { let a = k as f32 * 0.5236; v.push((Sort::Folk, LA + vec2(a.cos(), a.sin()) * (12.0 + (k % 4) as f32 * 5.0), None, 4)); }
+    for k in 0..8 { let a = k as f32 * 0.785 + 0.2; v.push((Sort::Vakt, LA + vec2(a.cos(), a.sin()) * 66.0, None, 0)); }
+    for k in 0..4 { let a = k as f32 * 1.57 + 0.3; v.push((Sort::Ragbock, LA + vec2(a.cos(), a.sin()) * 74.0, None, 0)); }
+}
+
+pub fn befolkning(c: Cell) -> Vec<Bo> {
+    if c.rum != 0 { return vec![]; }
+    let mut v: Vec<(Sort, Vec3, Option<u8>, u16)> = vec![];
+    let (ox, oz) = (c.x as f32 * CELL, c.z as f32 * CELL);
+    let inne = |p: Vec2| (p.x / CELL).floor() as i16 == c.x && (p.y / CELL).floor() as i16 == c.z;
+    let mitt = vec2(ox + CELL / 2.0, oz + CELL / 2.0);
+    let mut s = Slump((c.x as i64 as u64).wrapping_mul(0x9E37_79B9) ^ (c.z as i64 as u64).wrapping_mul(0x85EB_CA6B_1234) ^ c.under as u64);
+    s.nasta();
+    if !c.under {
+        thread_local! { static BYAR: Vec<(Sort, Vec2, Option<u8>, u16)> = { let mut v = vec![]; vakter(&mut v); v }; }
+        BYAR.with(|b| for &(k, p, f, n) in b.iter().filter(|x| inne(x.1)) { v.push((k, vec3(p.x, hojd(p.x, p.y) + 0.2, p.y), f, n)); });
+        for (n, &(p, _)) in suckar().iter().enumerate() { if inne(vec2(p.x, p.z)) { v.push((Sort::Fro, p, None, n as u16)); } }
+        let sky = vec3(OAR[0].0, OAR[0].2, OAR[0].1);
+        if inne(vec2(sky.x + 9.0, sky.z + 5.0)) { v.push((Sort::Ledare, sky + vec3(9.0, 0.2, 5.0), None, 5)); }
+    }
+    let fred = (0..4).any(|i| mitt.distance(by(i)) < BY_FRED + 30.0) || mitt.distance(LA) < 170.0;
+    let plats = |s: &mut Slump, m: Vec2, r: f32| -> Option<Vec3> { let q = m + vec2(s.mellan(-r, r), s.mellan(-r, r)); let h = if c.under { hojd_under(q.x, q.y) } else { hojd(q.x, q.y) }; ((c.under || h > 0.8) && q.length() < VARLD_R - 50.0 && q.length() > 60.0).then_some(vec3(q.x, h + 0.3, q.y)) };
+    let w = pragel(mitt);
+    let m = vec2(ox + s.mellan(14.0, 50.0), oz + s.mellan(14.0, 50.0));
+    let t = s.f();
+    let grupp: &[Sort] = if c.under { match (t * 10.0) as u32 { 0..=1 => &[Sort::Buse, Sort::Kvaving, Sort::Kvaving], 2..=3 => &[Sort::Stralare, Sort::Blasare], 4 => &[Sort::Buse, Sort::Buse, Sort::Blasare], 5..=6 => &[Sort::Kvaving, Sort::Kvaving, Sort::Kvaving], _ => &[] } }
+        else if fred { &[] }
+        else { match (t * 100.0) as u32 { 0..=13 => &[Sort::Kvaving, Sort::Kvaving, Sort::Kvaving], 14..=22 => &[Sort::Kvaving, Sort::Kvaving, Sort::Blasare], 23..=30 => &[Sort::Buse, Sort::Kvaving], 31..=33 => &[Sort::Stralare], _ => &[] } };
+    for &k in grupp { if let Some(p) = plats(&mut s, m, 6.0) { v.push((k, p, None, 0)); } }
+    if !c.under && grupp.is_empty() && !fred {
+        let t = s.f();
+        let djur: &[Sort] = if w[3] > 0.4 { if t < 0.22 { &[Sort::Ragbock, Sort::Ragbock, Sort::Ragbock] } else if t < 0.27 { &[Sort::Stenrygg] } else { &[] } }
+            else if w[2] > 0.4 { if t < 0.18 { &[Sort::Vindlopare, Sort::Vindlopare] } else if t < 0.23 { &[Sort::Jattebock] } else { &[] } }
+            else if w[1] > 0.4 { if t < 0.35 { &[Sort::Flotare, Sort::Flotare] } else { &[] } }
+            else if w[0] > 0.4 { if t < 0.18 { &[Sort::Stenbagge, Sort::Stenbagge] } else if t < 0.3 { &[Sort::Sandval] } else { &[] } }
+            else if t < 0.1 { &[Sort::Ragbock, Sort::Ragbock] } else if t < 0.13 { &[Sort::Jattebock] } else if t < 0.15 { &[Sort::Stenrygg] } else { &[] };
+        for &k in djur { if let Some(p) = plats(&mut s, m, 9.0) { v.push((k, p, None, 0)); } }
+    }
+    v.into_iter().enumerate().filter(|(_, x)| !matches!(x.0.def().lag, Lag::Kvav) || c.under || zon(0, x.1) != Zon::Fred).map(|(n, (sort, pos, folk, nr))| {
+        let id = 1 << 63 | (c.under as u64) << 48 | ((c.x as u16) as u64) << 24 | ((c.z as u16) as u64) << 8 | n as u64;
+        Bo { id, sort, pos, folk, nr }
+    }).collect()
+}
+
+const FOLKNAMN: [&str; 16] = ["Tove", "Ask", "Runa", "Birk", "Siv", "Egil", "Moa", "Tor", "Saga", "Love", "Ylva", "Nils", "Ebba", "Sten", "Vega", "Arvid"];
+pub fn ny_bo(s: &Sim, b: &Bo) -> Varelse {
+    let mut e = Varelse::ny(b.id, b.sort, 0, b.pos);
+    e.nr = b.nr;
+    let _ = s;
+    let d = b.sort.def();
+    if matches!(b.sort, Sort::Folk | Sort::Vakt | Sort::Ledare) {
+        let part = b.folk.map(|f| Part { folk: f, grupp: 0, klan: 0, styrka: 6.0, markt: false, duell: 0, id: b.id });
+        let namn = if b.sort == Sort::Ledare { ["Smedmor Eldrun", "Strömfar Havard", "Rimvakt Isolde", "Stormgångare Orm", "Torgfogde Lova", "Den gamla Suset"][b.nr as usize % 6] } else if b.sort == Sort::Folk { FOLKNAMN[(b.id % 97) as usize % 16] } else { "" };
+        // Vakterna i Lä skyddar alla mot Kvavet, men tar aldrig parti
+        e.stat = Arc::new(Stat { namn: namn.into(), drakt: 0, vapen: 0, rider: None, klan: String::new(), klanid: 0, part, lag: Lag::Folk(b.folk.unwrap_or(4)), ver: 1 });
+    }
+    e.yaw = (b.id % 628) as f32 / 100.0;
+    let _ = d;
+    e
+}
+#[cfg(test)]
+mod test {
+    use super::*;
+    #[test]
+    fn varlden_ar_befolkad_och_byarna_trygga() {
+        let mut n = std::collections::HashMap::new();
+        for u in [false, true] { for x in -23..23 { for z in -23..23 { for b in befolkning(Cell { rum: 0, under: u, x, z }) {
+            if b.sort.def().lag == Lag::Kvav && !u { assert!(!(0..4).any(|i| by(i).distance(vec2(b.pos.x, b.pos.z)) < BY_FRED)); }
+            *n.entry(b.sort).or_insert(0) += 1;
+        } } } }
+        for s in [Sort::Kvaving, Sort::Buse, Sort::Blasare, Sort::Stralare, Sort::Stenrygg, Sort::Sandval, Sort::Ragbock, Sort::Stenbagge, Sort::Flotare, Sort::Vindlopare, Sort::Jattebock, Sort::Ledare] { assert!(n.contains_key(&s), "{s:?} saknas"); }
+        assert!(suckar().len() > 90, "{}", suckar().len());
+    }
+}

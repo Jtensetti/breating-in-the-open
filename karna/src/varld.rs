@@ -347,16 +347,18 @@ pub fn vind(p: Vec3, t: f64) -> Vec2 { vec2(p.x, p.z).normalize_or(Vec2::X) * an
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Vandrare { Berg, Rocka }
 pub fn vandrare(t: f64) -> [(Vandrare, Vec3, f32, f32); 8] {
+    // Räkna varven i f64: världstiden är sekunder sedan 1970, och f32 hade tappat all precision
+    let varv = |k: f64| (t * k).rem_euclid(std::f64::consts::TAU) as f32;
     std::array::from_fn(|i| {
         if i < 3 {
-            let v = (t * 0.0021) as f32 + i as f32 * 2.09;
+            let v = varv(0.0021) + i as f32 * 2.09;
             let r = 520.0 + (v * 3.0).sin() * 40.0;
             let (x, z) = (v.cos() * r, v.sin() * r);
-            (Vandrare::Berg, vec3(x, hojd(x, z).max(0.0) + 15.0 + (t as f32 * 0.8).sin() * 0.25, z), 8.0, -v)
+            (Vandrare::Berg, vec3(x, hojd(x, z).max(0.0) + 15.0 + varv(0.8).sin() * 0.25, z), 8.0, -v)
         } else {
-            let v = (t * 0.017) as f32 + i as f32 * 1.256;
+            let v = varv(0.017) + i as f32 * 1.256;
             let r = 230.0 + 120.0 * (i as f32 - 3.0);
-            (Vandrare::Rocka, vec3(v.cos() * r, 150.0 + 28.0 * i as f32 + (t as f32 * 0.21 + i as f32).sin() * 14.0, v.sin() * r), 4.5, -v)
+            (Vandrare::Rocka, vec3(v.cos() * r, 150.0 + 28.0 * i as f32 + (varv(0.21) + i as f32).sin() * 14.0, v.sin() * r), 4.5, -v)
         }
     })
 }

@@ -284,7 +284,7 @@ impl Hjarna {
 pub fn fard(a: Vec2, b: Vec2) -> Vec<Vec2> {
     let v = vagar();
     let mut n: Vec<Vec2> = vec![a, b];
-    let mut ix = |p: Vec2, n: &mut Vec<Vec2>| n.iter().position(|q| q.distance(p) < 1.0).unwrap_or_else(|| { n.push(p); n.len() - 1 });
+    let ix = |p: Vec2, n: &mut Vec<Vec2>| n.iter().position(|q| q.distance(p) < 1.0).unwrap_or_else(|| { n.push(p); n.len() - 1 });
     let mut kant: Vec<(usize, usize, f32)> = vec![];
     for (p, q) in v {
         let (i, j) = (ix(p, &mut n), ix(q, &mut n));

@@ -1,0 +1,464 @@
+//! En process som äger en del av världen: spelarnas anslutningar, överlämningar och intressestyrning.
+use crate::innehall::{Bo, befolkning, ny_bo};
+use crate::ipc::*;
+use crate::sim::{Sim, Sp, Stat, Varelse};
+use karna::data::{Lag, Sort};
+use karna::kropp::Indata;
+use karna::nat::{Lank, token_ur};
+use karna::proto::*;
+use karna::strid::Zon;
+use karna::varld::Objekt;
+use karna::{HZ, Vec3, vec2, vec3};
+use std::collections::{BTreeMap, HashMap, HashSet, VecDeque};
+use std::net::{SocketAddr, TcpListener, TcpStream, UdpSocket};
+use std::sync::Arc;
+use std::sync::mpsc::{Receiver, Sender, channel};
+use std::time::{Duration, Instant};
+
+pub fn slump64() -> u64 { let mut b = [0u8; 8]; getrandom::fill(&mut b).unwrap(); u64::from_le_bytes(b) }
+
+struct K { alias: u32, ver: u32, prio: f32, sedd: u64 }
+struct Klient {
+    lank: Lank, adr: Option<SocketAddr>, id: u64, ko: VecDeque<Indata>, sist: u32, kredit: f32, kand: HashMap<u64, K>, alias: u32, bort: Option<u64>, ut: Vec<TillKlient>,
+    chatt: f32, faltplats: Vec3, rum: Option<u32>, merver: u32, vver: u32, ny: bool, sedd_input: u64,
+}
+pub enum H { Hjarta(Option<FranHjarta>), Mesh(u32, Option<Mesh>), Udp(SocketAddr, Vec<u8>) }
+pub struct Nod {
+    pub sim: Sim, id: u32, hadr: String, publik: String, udp: UdpSocket, udpadr: String, meshadr: String, ko: Receiver<H>, tx: Sender<H>, hjarta: Option<Ror>, hforsok: Instant,
+    karta: Karta, agare: HashMap<(i16, i16), u32>, inst: HashMap<u32, (u32, u8, u8, u8)>, roren: HashMap<u32, (String, Ror)>,
+    klienter: HashMap<u64, Klient>, token: HashMap<u64, u64>, vidare: HashMap<u64, u32>, kasta: HashMap<u64, u32>,
+    ops: BTreeMap<u64, Op>, opnr: u64, befolkad: HashMap<Cell, (Vec<Bo>, f64)>, vmer: VarldMer, vver: u32, start: Instant, tempo: f64,
+    pub ms: f32, pub maxms: f32, pub efter: u32, pub byten: u32, bashp: HashMap<u64, f32>, vaken: HashSet<Cell>, pub byte_ut: u64,
+}
+const SYN_R: f32 = 110.0;
+
+pub fn mesh_lyssna(tx: Sender<H>, host: &str) -> String {
+    let l = TcpListener::bind((host, 0)).unwrap();
+    let a = l.local_addr().unwrap().to_string();
+    std::thread::spawn(move || for s in l.incoming().flatten() {
+        let vem = std::cell::Cell::new(u32::MAX);
+        koppla::<Mesh, H>(s, tx.clone(), move |m| { if let Some(Mesh::Hej(n)) = &m { vem.set(*n); } H::Mesh(vem.get(), m) });
+    });
+    a
+}
+
+impl Nod {
+    pub fn ny(hjarta: &str, port: u16, publik: &str, intern: &str) -> Self {
+        let (tx, ko) = channel();
+        let udp = UdpSocket::bind(("0.0.0.0", port)).unwrap_or_else(|_| UdpSocket::bind(("0.0.0.0", 0)).unwrap());
+        let p = udp.local_addr().unwrap().port();
+        let las = udp.try_clone().unwrap();
+        let t = tx.clone();
+        std::thread::spawn(move || { let mut b = [0u8; 2048]; loop { match las.recv_from(&mut b) { Ok((n, a)) => if t.send(H::Udp(a, b[..n].to_vec())).is_err() { break }, Err(_) => std::thread::sleep(Duration::from_millis(1)) } } });
+        let meshadr = mesh_lyssna(tx.clone(), intern);
+        Nod { sim: Sim::ny(0), id: 0, hadr: hjarta.into(), publik: publik.into(), udp, udpadr: format!("{publik}:{p}"), meshadr, ko, tx, hjarta: None, hforsok: Instant::now() - Duration::from_secs(9), karta: Default::default(), agare: HashMap::new(), inst: HashMap::new(), roren: HashMap::new(), klienter: HashMap::new(), token: HashMap::new(), vidare: HashMap::new(), kasta: HashMap::new(), ops: BTreeMap::new(), opnr: slump64() & !0xffff_ffff, befolkad: HashMap::new(), vmer: Default::default(), vver: 1, start: Instant::now(), tempo: 1.0, ms: 0.0, maxms: 0.0, efter: 0, byten: 0, bashp: HashMap::new(), vaken: HashSet::new(), byte_ut: 0 }
+    }
+    fn nu(&self) -> u64 { self.start.elapsed().as_millis() as u64 + 1 }
+    fn agare(&self, c: Cell) -> Option<u32> {
+        if c.rum != 0 { return self.inst.get(&c.rum).map(|i| i.0); }
+        self.agare.get(&(c.x.clamp(-RAND, RAND - 1), c.z.clamp(-RAND, RAND - 1))).copied()
+    }
+    fn till_h(&self, m: TillHjarta) -> bool { self.hjarta.as_ref().is_some_and(|h| h.skicka(&m)) }
+    fn anslut_hjarta(&mut self) {
+        if self.hjarta.as_ref().is_some_and(|h| !h.dod()) || self.hforsok.elapsed().as_millis() < 300 { return; }
+        self.hforsok = Instant::now();
+        let Ok(s) = TcpStream::connect(&self.hadr) else { return };
+        self.hjarta = Some(koppla(s, self.tx.clone(), H::Hjarta));
+        self.till_h(TillHjarta::Nod { udp: self.udpadr.clone(), mesh: self.meshadr.clone(), id: (self.id != 0).then_some(self.id) });
+        for (n, o) in &self.ops { self.till_h(TillHjarta::Op(*n, o.clone())); }
+        for e in self.sim.v.iter().filter(|e| e.spelare()) { let s = e.sp.as_ref().unwrap(); self.till_h(TillHjarta::Framme { id: e.id, epok: s.epok }); }
+    }
+    pub fn kor(&mut self, slut: Arc<std::sync::atomic::AtomicBool>) {
+        let mut nasta = Instant::now();
+        while !slut.load(std::sync::atomic::Ordering::Relaxed) {
+            let steg = Duration::from_secs_f64(1.0 / (HZ as f64 * self.tempo));
+            let t = Instant::now();
+            if t < nasta { std::thread::sleep(nasta - t); }
+            nasta += steg;
+            if Instant::now() > nasta + steg * 8 { self.efter += 1; nasta = Instant::now(); }
+            let t = Instant::now();
+            self.varv();
+            let ms = t.elapsed().as_secs_f32() * 1000.0;
+            self.ms += (ms - self.ms) * 0.03; self.maxms = self.maxms.max(ms);
+        }
+    }
+    fn varv(&mut self) {
+        self.anslut_hjarta();
+        while let Ok(h) = self.ko.try_recv() { match h {
+            H::Hjarta(Some(m)) => self.fran_hjarta(m),
+            H::Hjarta(None) => {}
+            H::Mesh(n, Some(m)) => self.fran_mesh(n, m),
+            H::Mesh(_, None) => {}
+            H::Udp(a, p) => self.udp_in(a, p),
+        } }
+        if self.id == 0 { return; }
+        self.indata();
+        self.sim.steg();
+        let t = self.sim.tick;
+        self.lamna_over();
+        if t % 3 == 0 { self.dela_spoken(); }
+        self.till_grannar();
+        if t % 15 == 0 { self.befolka(); }
+        self.egna_op();
+        self.skicka(t);
+        if t % 30 == 0 { self.varje_sekund(); }
+        self.sim.hande.clear(); self.sim.falt_nytt.clear(); self.sim.borta_nytt.clear();
+    }
+
+    // ---- Från hjärtat ----
+    fn fran_hjarta(&mut self, m: FranHjarta) {
+        match m {
+            FranHjarta::Du { nod } => { if self.id != nod { self.id = nod; self.sim.nod = nod; } }
+            FranHjarta::Klocka { tid, tempo } => { self.tempo = tempo; if (self.sim.tid - tid).abs() > 0.25 * tempo { self.sim.tid = tid; } }
+            FranHjarta::Karta(k) => {
+                self.agare = k.celler.iter().map(|(c, n)| ((c.x, c.z), *n)).collect();
+                self.inst = k.instanser.iter().map(|i| (i.0, (i.1, i.2, i.3, i.4))).collect();
+                for (n, mesh, _) in &k.noder { if *n != self.id && self.roren.get(n).is_none_or(|r| r.0 != *mesh || r.1.dod()) && let Ok(s) = TcpStream::connect(mesh) { let r = koppla::<Mesh, H>(s, self.tx.clone(), |_| H::Mesh(u32::MAX, None)); r.skicka(&Mesh::Hej(self.id)); self.roren.insert(*n, (mesh.clone(), r)); } }
+                self.roren.retain(|n, _| k.noder.iter().any(|x| x.0 == *n));
+                for (rum, nod, mall, n, fyll) in &k.instanser { if *nod == self.id && !self.sim.rum.contains_key(rum) { self.sim.oppna_rum(*rum, *mall as usize, *n, *fyll, 0, 0); } }
+                self.karta = k;
+            }
+            FranHjarta::Skapa { id, epok, token, mer, rum, pos } => {
+                self.kasta.insert(id, epok); self.vidare.remove(&id);
+                let mut e = Varelse::ny(id, Sort::Spelare, rum, pos);
+                let ver = 0;
+                let mut sp = Sp::ny(*mer, ver, epok, token);
+                if rum == 0 { sp.utepos = pos; }
+                e.sp = Some(Box::new(sp)); e.nystat(self.sim.tid); e.hp = e.maxhp;
+                self.ny_spelare(e);
+            }
+            FranHjarta::Kasta { id, epok } => { self.kasta.insert(id, epok); if self.sim.ix.get(&id).is_some_and(|&i| self.sim.v[i].sp.as_ref().is_some_and(|s| s.epok < epok)) { self.sim.ta_bort(id); if let Some(t) = self.token.remove(&id) { self.klienter.remove(&t); } } }
+            FranHjarta::Mer { id, ver, mer } => {
+                if let Some(&i) = self.sim.ix.get(&id) { let tid = self.sim.tid; let e = &mut self.sim.v[i]; let s = e.sp.as_mut().unwrap(); if ver > s.merver { s.merver = ver; s.mer = *mer; e.nystat(tid); } }
+                else { self.skicka_vidare(id, FranHjarta::Mer { id, ver, mer }); }
+            }
+            FranHjarta::Till { id, m } => { if let Some(k) = self.token.get(&id).and_then(|t| self.klienter.get_mut(t)) { k.ut.extend(m); } else { self.skicka_vidare(id, FranHjarta::Till { id, m }); } }
+            FranHjarta::Klar { op, ok } => {
+                if let Some(Op::At { id, sak }) = self.ops.remove(&op) && ok && let Some(&i) = self.sim.ix.get(&id) {
+                    let e = &mut self.sim.v[i];
+                    let s = e.sp.as_mut().unwrap();
+                    use karna::data::Sak;
+                    if s.nere <= 0.0 { e.hp = (e.hp + match sak { Sak::Bar => 20.0, Sak::Soppa => 70.0, _ => 50.0 }).min(e.maxhp); }
+                    if sak == Sak::Varmsoppa { s.varme = 180.0; } if sak == Sak::Kallsoppa { s.svalka = 180.0; }
+                }
+            }
+            FranHjarta::Samhalle(s, v) => {
+                self.sim.varld.gap_oppet.set(v.gap);
+                self.sim.par = s.strids_par(self.sim.tid); self.sim.saml = *s; if self.vmer != *v { self.vmer = *v; self.vver += 1; }
+            }
+            FranHjarta::Flytta { id, rum, pos } => {
+                if let Some(&i) = self.sim.ix.get(&id) { let e = &mut self.sim.v[i]; e.rum = rum; e.k.pos = pos; e.k.vel = Vec3::ZERO; e.k.lage = karna::kropp::Lage::Luft; let s = e.sp.as_mut().unwrap(); s.fast = 0; s.rider = None; if s.nere > 0.0 { s.nere = 0.0; e.hp = e.maxhp * 0.5; } let t = self.sim.tid; e.nystat(t); }
+                else { self.skicka_vidare(id, FranHjarta::Flytta { id, rum, pos }); }
+            }
+            FranHjarta::Baser(b) => { self.sim.baser = b; self.satt_ut_baser(); }
+            FranHjarta::Vagn { id, agare, folk, fran, till, grupp, pos } => {
+                let _ = fran;
+                let mut e = Varelse::ny(id, Sort::Vagn, 0, pos); e.agare = agare; e.till = till;
+                e.stat = Arc::new(Stat { namn: String::new(), drakt: 0, vapen: 0, rider: None, klan: String::new(), klanid: 0, part: Some(karna::strid::Part { folk, grupp, klan: 0, styrka: 6.0, markt: false, duell: 0, id }), lag: Lag::Folk(folk), ver: 1 });
+                self.sim.lagg_till(e);
+            }
+        }
+    }
+    fn skicka_vidare(&mut self, id: u64, m: FranHjarta) { if let Some(n) = self.vidare.get(&id) && let Some(r) = self.roren.get(n) { r.1.skicka(&Mesh::Vidare(id, Box::new(m))); } }
+    fn ny_spelare(&mut self, e: Varelse) {
+        let (id, s) = (e.id, e.sp.as_ref().unwrap());
+        if self.kasta.get(&id).is_some_and(|k| *k > s.epok) { return; }
+        let nu = self.nu();
+        if let Some(t) = self.token.remove(&id) { self.klienter.remove(&t); }
+        let mut k = Klient { lank: Lank::ny(s.token, nu), adr: None, id, ko: VecDeque::new(), sist: s.ack, kredit: 6.0, kand: HashMap::new(), alias: 0, bort: None, ut: vec![], chatt: 5.0, faltplats: Vec3::splat(1e9), rum: None, merver: u32::MAX, vver: 0, ny: true, sedd_input: nu };
+        k.ut.push(TillKlient::Har { id, tid: self.sim.tid });
+        self.token.insert(id, s.token); self.klienter.insert(s.token, k); self.vidare.remove(&id);
+        self.till_h(TillHjarta::Framme { id, epok: s.epok });
+        self.sim.lagg_till(e);
+    }
+
+    // ---- Från andra processer ----
+    fn fran_mesh(&mut self, n: u32, m: Mesh) {
+        match m {
+            Mesh::Hej(_) => {}
+            Mesh::Overlamna(e) => { if e.spelare() { self.ny_spelare(*e); } else { self.sim.lagg_till(*e); } }
+            Mesh::Spoken(v) => { let tid = self.sim.tid; for s in v { if !self.sim.ix.contains_key(&s.id) { self.sim.spoken.insert(s.id, (s, n, tid)); } } }
+            Mesh::Effekter(v) => self.sim.eff.extend(v),
+            Mesh::Falt(v) => for (l, x, z, f) in v { match f { Some((f, t)) => { self.sim.falt.insert((l.0, l.1, x, z), crate::sim::F { f, till: self.sim.tid + t as f64, av: None }); } None => { self.sim.falt.remove(&(l.0, l.1, x, z)); } } self.falt_ut(l, x, z, f.map(|f| f.0 as u8)); },
+            Mesh::Fallda(v) => for (id, t) in v { self.sim.borta.insert(id, self.sim.tid + t as f64); for k in self.klienter.values_mut() { k.ut.push(TillKlient::Fallda(vec![(id, true)])); } },
+            Mesh::Vidare(_, m) => self.fran_hjarta(*m),
+            Mesh::Prat { rum, pos, fran, text } => self.prat(rum, pos, &fran, &text),
+        }
+    }
+    fn falt_ut(&mut self, l: (u32, bool), x: i32, z: i32, f: Option<u8>) {
+        let p = vec2(x as f32 * 2.0, z as f32 * 2.0);
+        for k in self.klienter.values_mut() { if let Some(&i) = self.sim.ix.get(&k.id) { let e = &self.sim.v[i]; if crate::sim::lager(e.rum, e.k.pos) == l && vec2(e.k.pos.x, e.k.pos.z).distance(p) < 100.0 { if let Some(TillKlient::Falt(v)) = k.ut.last_mut() { v.push((x, z, f)); } else { k.ut.push(TillKlient::Falt(vec![(x, z, f)])); } } } }
+    }
+    /// Alla som jag har något att göra med måste ha en ägare. Är det inte jag längre: lämna över.
+    fn lamna_over(&mut self) {
+        let mut flytt = vec![];
+        for e in &self.sim.v { if let Some(n) = self.agare(e.cell()) && n != self.id && self.roren.get(&n).is_some_and(|r| !r.1.dod()) { flytt.push((e.id, n)); } }
+        for (id, n) in flytt {
+            let mut e = self.sim.ta_bort(id).unwrap();
+            let syn = self.sim.syn.iter().find(|s| s.s.id == id).map(|s| s.s.clone());
+            if e.spelare() {
+                let t = slump64() | 1;
+                let nu = self.nu();
+                let gammal = self.token.remove(&id);
+                let s = e.sp.as_mut().unwrap(); s.token = t;
+                let adr = self.karta.noder.iter().find(|x| x.0 == n).map(|x| x.2.clone()).unwrap_or_default();
+                if let Some(k) = gammal.and_then(|g| self.klienter.get_mut(&g)) { s.ack = k.sist; k.ut.push(TillKlient::Flytta { adress: adr, token: t }); k.bort = Some(nu + 2500); }
+                self.vidare.insert(id, n); self.byten += 1;
+            }
+            self.roren[&n].1.skicka(&Mesh::Overlamna(Box::new(e)));
+            if let Some(s) = syn { self.sim.spoken.insert(id, (s, n, self.sim.tid)); }
+        }
+    }
+    fn dela_spoken(&mut self) {
+        if self.roren.is_empty() { return; }
+        let mut till: HashMap<u32, Vec<crate::sim::Spoke>> = HashMap::new();
+        for s in self.sim.syn.iter().filter(|s| s.egen && s.s.rum == 0) {
+            for n in self.grannar(s.s.pos) { till.entry(n).or_default().push(s.s.clone()); }
+        }
+        for (n, v) in till { if let Some(r) = self.roren.get(&n) { r.1.skicka(&Mesh::Spoken(v)); } }
+    }
+    fn grannar(&self, p: Vec3) -> Vec<u32> {
+        let c = Cell::vid(0, p);
+        let mut v = vec![];
+        for i in -2..=2 { for j in -2..=2 { if let Some(n) = self.agare(Cell { x: c.x + i, z: c.z + j, ..c }) && n != self.id && !v.contains(&n) { v.push(n); } } }
+        v
+    }
+    fn till_grannar(&mut self) {
+        let mut eff: HashMap<u32, Vec<_>> = HashMap::new();
+        for (n, e) in self.sim.eff_ut.drain(..) { eff.entry(n).or_default().push(e); }
+        for (n, v) in eff { if let Some(r) = self.roren.get(&n) { r.1.skicka(&Mesh::Effekter(v)); } }
+        let nytt = self.sim.falt_nytt.clone();
+        if !self.roren.is_empty() {
+            let mut t: HashMap<u32, Vec<_>> = HashMap::new();
+            for f in &nytt { if f.0.0 == 0 { let p = vec3(f.1 as f32 * 2.0, if f.0.1 { karna::varld::UNDER } else { 5.0 }, f.2 as f32 * 2.0); for n in self.grannar(p) { t.entry(n).or_default().push(*f); } } }
+            for (n, v) in t { if let Some(r) = self.roren.get(&n) { r.1.skicka(&Mesh::Falt(v)); } }
+            if !self.sim.borta_nytt.is_empty() { for r in self.roren.values() { r.1.skicka(&Mesh::Fallda(self.sim.borta_nytt.clone())); } }
+        }
+        for (l, x, z, f) in nytt { self.falt_ut(l, x, z, f.map(|f| f.0 as u8)); }
+        if !self.sim.borta_nytt.is_empty() { let v: Vec<_> = self.sim.borta_nytt.iter().map(|b| (b.0, true)).collect(); for k in self.klienter.values_mut() { k.ut.push(TillKlient::Fallda(v.clone())); } }
+    }
+
+    // ---- Vad som bor i rutorna ----
+    fn befolka(&mut self) {
+        let mut vaken: HashSet<Cell> = HashSet::new();
+        for s in self.sim.syn.iter().filter(|s| s.s.rum == 0 && matches!(s.s.sort, Sort::Spelare | Sort::Vagn)) {
+            let c = Cell::vid(0, s.s.pos);
+            for i in -3i16..=3 { for j in -3i16..=3 { let d = Cell { x: c.x + i, z: c.z + j, ..c }; if (i.abs() < 3 && j.abs() < 3) || self.vaken.contains(&d) { vaken.insert(d); } } }
+        }
+        let tid = self.sim.tid;
+        let mut nya = vec![];
+        for &c in &vaken {
+            if self.agare(c) != Some(self.id) { continue; }
+            let f = self.befolkad.entry(c).or_insert_with(|| (befolkning(c), 0.0));
+            if tid < f.1 { continue; }
+            f.1 = tid + 25.0;
+            for b in &f.0 { if !self.sim.ix.contains_key(&b.id) && !self.sim.spoken.contains_key(&b.id) && self.sim.dod_till.get(&b.id).is_none_or(|t| *t < tid) { nya.push(ny_bo(&self.sim, b)); } }
+        }
+        for e in nya { self.sim.lagg_till(e); }
+        self.befolkad.retain(|c, _| vaken.contains(c));
+        let bort: Vec<u64> = self.sim.v.iter().filter(|e| e.rum == 0 && !e.spelare() && !e.vagn() && !vaken.contains(&e.cell())).map(|e| e.id).collect();
+        for id in bort { self.sim.ta_bort(id); }
+        self.vaken = vaken;
+        self.satt_ut_baser();
+        self.sim.dod_till.retain(|_, t| *t > tid - 5.0);
+        // Städa rum som är tomma
+        let tomma: Vec<u32> = self.sim.rum.iter().filter(|(_, r)| r.tom > if r.har_haft { 90.0 } else { 120.0 } * self.tempo as f32).map(|r| *r.0).collect();
+        for r in tomma { self.sim.stang_rum(r); self.inst.remove(&r); }
+    }
+    fn satt_ut_baser(&mut self) {
+        let mut nya = vec![];
+        let mut finns: HashSet<u64> = HashSet::new();
+        for b in &self.sim.baser { for g in &b.byggen {
+            finns.insert(g.id);
+            let c = Cell::vid(0, g.pos);
+            if self.agare(c) == Some(self.id) && self.vaken.contains(&c) && !self.sim.ix.contains_key(&g.id) {
+                let mut e = Varelse::ny(g.id, g.sort, 0, g.pos); e.yaw = g.rot; e.hp = g.hp;
+                e.stat = Arc::new(Stat { namn: String::new(), drakt: 0, vapen: 0, rider: None, klan: b.namn.clone(), klanid: b.klan, part: None, lag: Lag::Ting, ver: b.klan });
+                nya.push(e);
+            }
+        } }
+        for e in nya { self.bashp.insert(e.id, e.hp); self.sim.lagg_till(e); }
+        let bort: Vec<u64> = self.sim.v.iter().filter(|e| e.sort.bygge() && !finns.contains(&e.id)).map(|e| e.id).collect();
+        for id in bort { self.sim.ta_bort(id); }
+    }
+    fn egna_op(&mut self) {
+        // Skador på byggen sparas hos hjärtat
+        if self.sim.tick % 15 == 0 { let mut v = vec![]; for e in self.sim.v.iter().filter(|e| e.sort.bygge()) { let g = self.bashp.entry(e.id).or_insert(e.hp); if (*g - e.hp).abs() > 0.5 { *g = e.hp; v.push(Op::ByggeHp { klan: e.stat.klanid, id: e.id, hp: e.hp.max(0.0), av: e.bidrag.last().map_or(0, |b| b.0 as u32) }); } } self.sim.op.extend(v); }
+        for o in std::mem::take(&mut self.sim.op) {
+            // Följeslagare äger inget
+            let id = match &o { Op::Fynd { till, .. } => *till, Op::At { id, .. } | Op::Suck { id, .. } | Op::Tamjd { id, .. } => *id, Op::Dod { offer, .. } => *offer, _ => 0 };
+            if id >> 62 != 0 { continue; }
+            self.opnr += 1;
+            self.till_h(TillHjarta::Op(self.opnr, o.clone()));
+            self.ops.insert(self.opnr, o);
+        }
+        for (id, m) in std::mem::take(&mut self.sim.till) { self.fran_hjarta(FranHjarta::Till { id, m: vec![m] }); }
+    }
+
+    // ---- Spelarnas paket ----
+    fn udp_in(&mut self, a: SocketAddr, p: Vec<u8>) {
+        let Some(t) = token_ur(&p) else { return };
+        let nu = self.nu();
+        let Some(k) = self.klienter.get_mut(&t) else { return };
+        let Some(m) = k.lank.ta_emot(nu, &p) else { return };
+        k.adr = Some(a);
+        if let Some((seq, v)) = las_indata(m.lage) {
+            let n = v.len() as u32;
+            for (i, ind) in v.into_iter().enumerate() { let s = (seq + 1 + i as u32).wrapping_sub(n); if s > k.sist && s < k.sist + 10_000 { k.sist = s; k.ko.push_back(ind); k.sedd_input = nu; } }
+            while k.ko.len() > 20 { k.ko.pop_front(); }
+        }
+        let id = k.id;
+        for b in m.meddelanden { if let Some(FranKlient::Kmd(c)) = packa_upp(&b) { self.kmd(t, id, c); } }
+    }
+    fn indata(&mut self) {
+        for k in self.klienter.values_mut() {
+            if k.bort.is_some() { continue; }
+            let Some(&i) = self.sim.ix.get(&k.id) else { continue };
+            // Ett steg per tick, plus en liten buffert för ojämna nät. Att skicka fler steg ger ingen extra fart.
+            k.kredit = (k.kredit + 1.0).min(10.0);
+            let n = if k.ko.len() > 4 && k.kredit >= 2.0 { 2 } else { 1 };
+            let mut ind: Option<Indata> = None;
+            for j in 0..n { if k.kredit < 1.0 { break; } let Some(x) = k.ko.pop_front() else { break }; k.kredit -= 1.0; ind = Some(match (j, ind) { (1, Some(f)) => Indata { knappar: x.knappar | f.knappar, ..x }, _ => x }); }
+            let e = &mut self.sim.v[i];
+            let kvar = k.ko.len() as u32;
+            match ind { Some(x) => e.ind = x, None if self.sim.tick % 20 == 0 && k.ko.is_empty() => { e.ind.dir = vec2(0.0, 0.0); e.ind.knappar = 0; } None => {} }
+            e.sp.as_mut().unwrap().ack = k.sist - kvar;
+        }
+    }
+    fn plats(&self, id: u64) -> Option<Plats> {
+        let e = &self.sim.v[*self.sim.ix.get(&id)?];
+        let p = e.k.pos;
+        let (mut smedja, mut lager) = (false, false);
+        if e.rum == 0 { self.sim.varld.objekt_nara(p, 9.0, |o| { let d = o.pos.distance(p); if o.sort == Objekt::Smedja && d < 8.0 { smedja = true; } if o.sort == Objekt::Lager && d < 6.0 { lager = true; } }); }
+        self.sim.nara(e.rum, p, 9.0, |x| if x.s.sort == Sort::Byggsmedja && x.s.stat.klanid == e.stat.klanid && x.s.pos.distance(p) < 9.0 { smedja = true; });
+        Some(Plats { rum: e.rum, pos: if e.rum == 0 { p } else { e.sp.as_ref()?.utepos }, smedja, lager, strid: e.strid > 0.0 })
+    }
+    fn kmd(&mut self, t: u64, id: u64, c: Kmd) {
+        let Some(plats) = self.plats(id) else { return };
+        match c {
+            Kmd::Framme => {}
+            Kmd::VaknaUpp => { let i = self.sim.ix[&id]; if let Some(s) = self.sim.v[i].sp.as_mut() && s.nere > 0.0 { s.nere = s.nere.min(1.0); } }
+            Kmd::Chatt { kanal: Kanal::Nara, text, .. } => {
+                let k = self.klienter.get_mut(&t).unwrap();
+                if k.chatt < 1.0 { return; }
+                k.chatt -= 1.0;
+                let text: String = text.chars().filter(|c| !c.is_control()).take(240).collect();
+                let e = &self.sim.v[self.sim.ix[&id]];
+                let (rum, pos, fran) = (e.rum, e.k.pos, e.stat.namn.clone());
+                if rum == 0 { for n in self.grannar(pos) { if let Some(r) = self.roren.get(&n) { r.1.skicka(&Mesh::Prat { rum, pos, fran: fran.clone(), text: text.clone() }); } } }
+                self.prat(rum, pos, &fran, &text);
+            }
+            c => { if let Kmd::Chatt { .. } = &c { let k = self.klienter.get_mut(&t).unwrap(); if k.chatt < 1.0 { return; } k.chatt -= 1.0; } self.till_h(TillHjarta::Kmd { id, kmd: c, plats }); }
+        }
+    }
+    fn prat(&mut self, rum: u32, pos: Vec3, fran: &str, text: &str) {
+        for k in self.klienter.values_mut() { if let Some(&i) = self.sim.ix.get(&k.id) { let e = &self.sim.v[i]; if e.rum == rum && e.k.pos.distance(pos) < 45.0 && !e.sp.as_ref().unwrap().mer.blockerade.iter().any(|b| b == fran) { k.ut.push(TillKlient::Chatt { kanal: Kanal::Nara, fran: fran.into(), text: text.into() }); } } }
+    }
+
+    fn skicka(&mut self, tick: u64) {
+        let nu = self.nu();
+        let tid = self.sim.tid;
+        let mut bort = vec![];
+        let mut paket = vec![];
+        let baser_v = self.vver;
+        for (&t, k) in self.klienter.iter_mut() {
+            if k.bort.is_some_and(|b| nu > b) || k.lank.dod(nu) { bort.push(t); continue; }
+            k.chatt = (k.chatt + 0.02).min(5.0);
+            let mut lage = vec![];
+            if k.bort.is_none() && let Some(&i) = self.sim.ix.get(&k.id) && k.adr.is_some() {
+                let e = &self.sim.v[i];
+                let sp = e.sp.as_ref().unwrap();
+                let p = e.k.pos;
+                if k.rum != Some(e.rum) { k.rum = Some(e.rum); k.kand.clear(); k.ut.push(TillKlient::Instans(self.sim.rum.get(&e.rum).map(|r| r.mall as u8))); k.faltplats = Vec3::splat(1e9); }
+                if k.ny { k.ny = false; k.ut.push(TillKlient::Fallda(self.sim.borta.keys().map(|b| (*b, true)).collect())); }
+                if k.merver != sp.merver { k.merver = sp.merver; k.ut.push(TillKlient::Jag(Box::new(sp.mer.clone()))); }
+                if k.vver != baser_v { k.vver = baser_v; k.ut.push(TillKlient::Varlden(Box::new(self.vmer.clone()))); }
+                let l = crate::sim::lager(e.rum, p);
+                if k.faltplats.distance(p) > 40.0 { k.faltplats = p; let v: Vec<_> = self.sim.falt.iter().filter(|(f, _)| (f.0, f.1) == l && vec2(f.2 as f32 * 2.0 - p.x, f.3 as f32 * 2.0 - p.z).length() < 100.0).map(|(f, v)| (f.2, f.3, Some(v.f as u8))).collect(); if !v.is_empty() { k.ut.push(TillKlient::Falt(v)); } }
+                let trang = k.lank.ko() > 60;
+                if (tick + k.id) % 3 == 0 {
+                    // Vad är värt att skicka just nu? Det nära ofta, det avlägsna mer sällan. Inget försvinner helt.
+                    let z = karna::strid::zon(e.rum, p);
+                    let zz = if z == Zon::Fred { Zon::Ytan } else { z };
+                    let mut prio: Vec<(f32, u32)> = Vec::with_capacity(128);
+                    let mut nya = 0;
+                    let r = if e.rum != 0 { 140.0 } else { SYN_R };
+                    let (kand, alias, ut) = (&mut k.kand, &mut k.alias, &mut k.ut);
+                    let (syn, par) = (&self.sim.syn, &self.sim.par);
+                    let bas = syn.as_ptr() as usize;
+                    self.sim.nara(e.rum, p, r, |x| {
+                        if x.s.id == e.id { return; }
+                        let d2 = x.s.pos.distance_squared(p);
+                        if d2 > r * r { return; }
+                        let ix = ((x as *const _ as usize - bas) / std::mem::size_of::<crate::sim::Syn>()) as u32;
+                        let sort = x.s.sort;
+                        let c = kand.get_mut(&x.s.id);
+                        let ver = x.s.stat.ver;
+                        let c = match c {
+                            Some(c) if c.ver == ver => c,
+                            c => {
+                                if trang || nya > 24 { return; }
+                                nya += 1;
+                                let a = match &c { Some(c) => c.alias, None => { *alias += 1; *alias } };
+                                let fientlig = match x.s.stat.lag { Lag::Kvav => true, Lag::Vild | Lag::Ting => false, _ => crate::sim::fiender(e.stat.lag, e.stat.part.as_ref(), x.s.stat.lag, x.s.stat.part.as_ref(), zz, par) };
+                                let t = &x.s.stat;
+                                ut.push(TillKlient::Ser(Box::new(Ser { alias: a, id: x.s.id, sort, namn: t.namn.clone(), lag: t.lag, drakt: t.drakt, vapen: t.vapen, rider: t.rider, klan: t.klan.clone(), grupp: t.part.map_or(0, |p| p.grupp), markt: t.part.is_some_and(|p| p.markt), fientlig, pos: x.s.pos })));
+                                kand.insert(x.s.id, K { alias: a, ver, prio: 5.0, sedd: tick });
+                                kand.get_mut(&x.s.id).unwrap()
+                            }
+                        };
+                        c.sedd = tick;
+                        let w = if d2 < 225.0 { 1.0 } else if d2 < 1600.0 { 0.5 } else { 0.22 };
+                        c.prio += w * if sort.def().fast { 0.15 } else if x.s.fas > 0 { 2.0 } else { 1.0 };
+                        prio.push((c.prio, ix));
+                    });
+                    let jl = e.jaglage();
+                    let tak = MAX_RORELSER;
+                    if prio.len() > tak { prio.select_nth_unstable_by(tak, |a, b| b.0.total_cmp(&a.0)); prio.truncate(tak); }
+                    let v: Vec<Rorelse> = prio.iter().map(|&(_, i)| { let s = &syn[i as usize].s; let c = kand.get_mut(&s.id).unwrap(); c.prio = 0.0; Rorelse { alias: c.alias, pos: s.pos, yaw: s.yaw, hp: s.hp, flaggor: s.flaggor, fas: s.fas } }).collect();
+                    let mut b = vec![];
+                    kand.retain(|_, c| if tick - c.sedd > 20 { b.push(c.alias); false } else { true });
+                    if !b.is_empty() { ut.push(TillKlient::Borta(b)); }
+                    lage = skriv_lage(tick as u32, tid, sp.ack, &jl, &v);
+                }
+                if !trang { for (rum, q, id, h) in &self.sim.hande {
+                    if *rum != e.rum || q.distance_squared(p) > 75.0 * 75.0 { continue; }
+                    let a = if *id == e.id || *id == 0 { 0 } else { match k.kand.get(id) { Some(c) => c.alias, None => continue } };
+                    let mut h = h.clone();
+                    match &mut h { Hande::Traff { alias, .. } | Hande::Dog { alias } | Hande::Andades { alias, .. } => *alias = a, _ => {} }
+                    // Mina egna puffar har klienten redan ritat
+                    if matches!(h, Hande::Puff { .. }) && *id == e.id { continue; }
+                    k.ut.push(TillKlient::Hande(h));
+                } }
+            }
+            if !k.ut.is_empty() && k.adr.is_some() { let v = std::mem::take(&mut k.ut); for d in v.chunks(200) { k.lank.skicka(&pack(&d.to_vec())); } }
+            if let Some(a) = k.adr && (!lage.is_empty() || (tick + k.id) % 3 == 1) { paket.clear(); k.lank.paket(nu, &lage, &mut paket); for p in &paket { self.byte_ut += p.len() as u64; let _ = self.udp.send_to(p, a); } }
+        }
+        for t in bort {
+            let k = self.klienter.remove(&t).unwrap();
+            if k.bort.is_none() && self.token.get(&k.id) == Some(&t) { self.token.remove(&k.id); if let Some(e) = self.sim.ta_bort(k.id) { let epok = e.sp.as_ref().unwrap().epok; self.punkt(&e); self.till_h(TillHjarta::Loggade { id: k.id, epok }); } }
+        }
+    }
+    fn punkt(&self, e: &Varelse) { let s = e.sp.as_ref().unwrap(); self.till_h(TillHjarta::Punkt { id: e.id, epok: s.epok, rum: e.rum, pos: s.utepos }); }
+    fn varje_sekund(&mut self) {
+        let sek = self.sim.tick / 30;
+        for e in self.sim.v.iter().filter(|e| e.spelare() && e.id % 5 == sek % 5) { self.punkt(e); }
+        // Märkning går ut med tiden
+        if sek % 10 == 0 { let t = self.sim.tid; for e in self.sim.v.iter_mut().filter(|e| e.stat.part.is_some_and(|p| p.markt) && e.spelare()) { e.nystat(t); } }
+        let mut celler: HashMap<Cell, u16> = HashMap::new(); let mut narvaro = [[0u32; 4]; 5]; let mut rum: HashMap<u32, u16> = self.sim.rum.keys().map(|r| (*r, 0)).collect(); let mut n = 0;
+        for e in self.sim.v.iter().filter(|e| e.spelare()) {
+            n += 1;
+            if e.rum != 0 { *rum.entry(e.rum).or_default() += 1; continue; }
+            *celler.entry(e.cell()).or_default() += 1;
+            let q = vec2(e.k.pos.x, e.k.pos.z); let s = e.sp.as_ref().unwrap();
+            if s.nere <= 0.0 && s.mer.valt && e.k.pos.y < 60.0 && !karna::varld::ar_under(e.k.pos.y) { for (i, n) in narvaro.iter_mut().enumerate() { if q.distance(karna::varld::vindpelare(i)) < 15.0 { n[s.mer.folk as usize & 3] += 1; } } }
+        }
+        let vagnar = self.sim.v.iter().filter(|e| e.vagn()).map(|e| e.id).collect();
+        self.till_h(TillHjarta::Laddning { ms: self.ms, celler: celler.into_iter().collect(), narvaro, vagnar, rum: rum.into_iter().collect(), spelare: n });
+        // Glöm landskap som ingen är nära
+        if self.sim.varld.antal_bitar() > 9000 { self.sim.varld.glom(vec3(0.0, 0.0, 0.0), 0.0); }
+        let _ = &self.publik;
+    }
+}
+/// Världens rutnät, i rutor från mitten. Bara kartans kant, inte ett tak för antalet spelare.
+pub const RAND: i16 = 24;

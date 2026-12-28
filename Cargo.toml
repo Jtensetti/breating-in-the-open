@@ -4,7 +4,7 @@ resolver = "2"
 
 [workspace.dependencies]
 glam = { version = "0.30", features = ["serde"] }
-serde = { version = "1", features = ["derive"] }
+serde = { version = "1", features = ["derive", "rc"] }
 postcard = { version = "1", features = ["alloc"] }
 
 [profile.dev]
