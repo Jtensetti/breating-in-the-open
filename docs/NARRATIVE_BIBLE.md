@@ -16,7 +16,7 @@ Först kan det vara ett djur som vill ha tillbaka sin sten. Sedan en bagare som 
 
 Den som spelar väljer vad som är värt besväret. Låt det också vara ett svar att återvända för en viss sorts norrsken, en svår manöver eller för att en medspelare har fel om vart regnet tar vägen. Skriv aldrig in spelarens känslor i journalen.
 
-**Spelarens förflutna.** Vi behöver veta att någon vaknar på Kite's End, kan andas in och ut och känner tyngd i kroppen. Lämna släkt, skuld, tro, kön, tidigare yrke och orsaken till ankomsten öppna. Folktillhörigheten väljs vid den första avfärden till The Reach. En spelare som bor kvar bland öarna är en fullvärdig invånare. Ingen berättarröst utser en ensam räddare i en värld där andra också håller i repet.
+**Spelarens förflutna.** Vi behöver veta att någon vaknar på Kite's End, känner sin egen andning och kroppens tyngd. Låt det första föremålet som rör sig i handen väga något. Vind från en handbälg ska följa pipens riktning. Lämna släkt, skuld, tro, kön, tidigare yrke och orsaken till ankomsten öppna. Folktillhörigheten väljs vid den första avfärden till The Reach. En spelare som bor kvar bland öarna är en fullvärdig invånare. Ingen berättarröst utser en ensam räddare i en värld där andra också håller i repet.
 
 ## NB-02 · Tre vändningar som kan upplevas i olika ordning
 
@@ -103,7 +103,7 @@ När en invånare reagerar på något ska den som skriver scenen kunna ange en k
 
 Det går bra att låta bybor ha fel om en gammal visa. Spelaren ska få rätt besked om risk, skaderätt, pris, faktisk avfärd och ägande även när en figur ljuger. En replik får aldrig avslöja en annan spelares dolda position eller privata fynd.
 
-**Exempel från porten.** Mara är ute och tvättar räcket. Hon hör klockan, med taket mellan sig och linan. Hon kan säga att kläppen tog i. Hon vet ännu inte vem som gjorde det. En resenär som såg en annan spelare blåsa på kläppen har ett eget minne. Den som blåste kan senare visa hur. Om Mara däremot såg vikten falla kan hon reagera direkt på vikten. Samma slag, tre olika uppgifter.
+**Exempel från porten.** Mara är ute och tvättar räcket. Hon hör klockan, med taket mellan sig och linan. Hon kan säga att kläppen tog i. Hon vet ännu inte vem som gjorde det. En resenär som såg en annan spelare rikta sin bälg mot kläppen har ett eget minne. Den som höll i bälgen kan senare visa hur. Om Mara däremot såg vikten falla kan hon reagera direkt på vikten. Samma slag, tre olika uppgifter.
 
 ## NB-08 · Hur en scen får leva på en delad server
 

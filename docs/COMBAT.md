@@ -4,22 +4,37 @@
 
 > Ställ en stålklädd vän i regnet. Ge en annan spelare ett rep och en båge. Låt en tredje höra den första åskknallen. Om det självklara svaret alltid är att skjuta mer på fienden har vi gjort för lite av stormen.
 
-## C-01 · Sikta, ta ett andetag, lämna ett spår
+## C-01 · Från källa till verktyg och träffyta
 
-Spelaren riktar kroppen, vapnet och utandningen. Ett kort tryck utför grundhandlingen. Den som håller inne ser kastbanan, den första träffytan eller var ett föremål kan landa. Ett avbrott före släpp kostar tid men förbrukar inget föremål. Handkontrollens sikthjälp ska kunna stängas av. Den får bromsa över en synlig silhuett, aldrig välja ett osynligt mål eller följa genom terräng. Tab byter lunga. Varken karta, ryggsäck eller byte av redskap pausar den gemensamma tiden.
+**Gemensam regel för etapp 2.** Ingen kan ta upp element med andningen. Det som flyttas måste ha en källa, en bärare och en väg till träffytan. Regeln gäller spelare, invånare, följeslagare och testrobotar, i en lokal värld och på en publik server. Veyrs egen andning vänder vinden. En ryttares flämtning och en vakt som drar efter andan före ett rop hör till kroppen.
 
-| Resurs | Vad spelaren förstår | Hur den förändrar beslutet |
+Spelaren börjar med tomma händer. **Tab** går ett steg framåt i tabellen och från sista raden tillbaka till första. Siffrorna anger ordning. Vid en godkänd källa hämtar **Q** material och väljer tillhörande verktyg. **Höger musknapp** använder det valda verktyget. För handkontroll och ombindning, se [HJÄLP](HJALP.md).
+
+| Läge | I handen | Källa | Verkan att prova |
+|---|---|---|---|
+| 0 | Tomma händer | Ingen | Ingen stråle, även om det finns vatten i flaskan. |
+| 1 | Handbälg | Fri luft, välj med Tab | En luftstöt ur pipen kan sätta en kläpp i rörelse. Den ger inget extra hopp i luften. |
+| 2 | Glödtång | Eld eller glöd | För med glöd till torrt gräs. Vald tång med glöd kvar ger ljus i mörkret. |
+| 3 | Vattenflaska | Flytande vatten | Släck en låga eller blöt en ledande yta. Ånga kan inte direkt tappas i flaskan. |
+| 4 | Isskopa | Snö, is eller en köldkristall | Kyl en våt yta till is. |
+| 5 | Kondensator | Åskväxt | Ladda ur mot en ledare. Följ laddningens väg även om den når bäraren. |
+
+**Mängd och ägare.** En stor källa fyller verktyget helt. En fläck på marken kan ge högst en portion. Varje verktyg som behöver fyllas rymmer från början tre portioner. Frön kan öka gränsen till fyra och fem enligt [P-01](PROGRESSION.md). Bälgen pressar omgivande luft och har inget magasin att fylla. Q utan källa låter verktygsval och innehåll vara kvar. Byte av verktyg flyttar inget innehåll. Varken vila eller nytt grepp fyller ett tomt kärl.
+
+**Hämtning.** Låt spelaren se vilken källa som går att nå. [Källvalet](../karna/src/strid.rs) söker först närmaste fasta källa inom räckhåll, sedan marken vid fötterna och strax framför kroppen. Ett hinder i vägen kan stoppa handen. Servern avgör vilken källa som finns kvar vid handlingen. Om två personer försöker ta den sista portionen kan bara en få den. Ett avslag ger ingen påfyllning. Om verktyget redan är fullt får det väljas utan att den lilla källan förbrukas. En sjö räcker åt båda. Bevara resultatet vid byte av servernod och skilj källor på olika höjd.
+
+**Användning.** Rikta handen och verktyget. Från pipen, tången eller kärlets kant ska spelaren kunna följa det som händer ända fram till hindret. Varje användning av tång, flaska, skopa eller kondensator tar en portion, även vid miss. En tom flaska lämnar inget vatten på marken. Vid ett förberett kast ska det gå att avbryta före släpp utan att föremålet förbrukas. Handkontrollens sikthjälp ska kunna stängas av. Den får bromsa över en synlig silhuett, aldrig välja ett osynligt mål eller följa genom terräng. Varken karta, ryggsäck eller byte av redskap pausar den gemensamma tiden.
+
+**Räckvidd och omtag.** [Verktygsreglerna](../karna/src/verktyg.rs) utgår från en framsträckt hand. Glöd, vatten och is faller under färden. Bälgens luftström når en bit framför handen. Kondensatorn har korta kontaktstift. Jämför en närträff med ett försök från andra sidan gården. Låt handen hinna tillbaka efter rörelsen. Att byta verktyg förkortar aldrig tiden till nästa användning. Under klättring, glidning, rullning, slag, måltid och parering är händerna upptagna.
+
+**Återkoppling.** För vind anges riktning med tyg och partiklar. Eld knastrar, vatten mörkar stenen, frost ger en sågtandad kant och laddning reser päls. Visa namn och mängd vid byte eller användning och förklara ett misslyckat försök där det sker. Ingen permanent knappguide. Pröva avstängt ljud och gråskala samt en medspelare som bara ser handens rörelse och följden i världen.
+
+| Kropp | Vad spelaren förstår | Hur den förändrar beslutet |
 |---|---|---|
 | Hearts | Ett helt hjärta är 20 hälsa. Tunna konturer visar tillfälligt förlorad kapacitet i The Underfold. | Mat kräver skydd, ånga kräver position, vila kräver ljus. |
 | Stamina | Börjar på 100. Förbrukas av förflyttning, skytte, parering och grepp. | En skytt måste reservera ork för landningen. En ryttare som släpper greppet kan hinna fälla ut vingen. |
-| Breath | Gemensam reserv på 100 före utrustning. Första provvärdet är 10 per sekund efter 1 sekund utan utgift, hälften under aktiv strid. | Med 40 kvar ryms antingen en tung kontrollhandling eller två vanliga utandningar. |
-| Lungs | En till tre separata behållare. En fylld lunga rymmer tre doser av ett element. En tom lunga ger luft. | Spelaren väljer vad den tar med från sjön upp till åsen. Det går alltid att blåsa ut luft om man tömmer en lunga. |
 
-**Inandning.** Visa i hårkorset vilken källa som antas, även med symbol. En riktad källa med fri sikt inom räckvidden går före det spelaren står i. Därefter väljs en brinnande kropp inom räckhåll, sedan närmaste markkälla. Lika avstånd avgörs av stabilt objekt-id. Förhandsvisning och server använder samma funktion. Inandning ur ett litet fält konsumerar dess återstående mängd. Havet kan inte tömmas, men den enda lågan i en sal kan slockna. Ett avslag på servern fyller ingen lunga.
-
-**Utandning.** En vanlig utandning kostar 20 Breath och en dos om det finns en. Varje lyckad handling lämnar ett fysiskt resultat som kan användas av nästa aktör. För vind anges riktning med tyg och partiklar. Eld knastrar, vatten mörkar stenen, frost ger en sågtandad kant och laddning reser päls. Spelaren ska känna igen förändringen även med avstängda ljudeffekter och i gråskala.
-
-**Två platser för utrustning.** Kropp och hand ger egna effekter. Kombinationen av redskap och skolning ger en specialteknik enligt [PROGRESSION](PROGRESSION.md). Alla får plocka upp en båge, bära en sköld, kyla vatten och kasta en redan tillredd dos. Inga dörrar läser rollnamn. Folktillhörighet begränsar inga handgrepp.
+**Två platser för utrustning.** Kropp och hand ger egna effekter. Verktyget kan väljas oberoende av rustning och vapen. Kombinationen av redskap och skolning ger en specialteknik enligt [PROGRESSION](PROGRESSION.md). Alla får plocka upp en båge, bära en sköld, kyla vatten och kasta en redan tillredd dos. Inga dörrar läser rollnamn. Folktillhörighet begränsar inga handgrepp.
 
 ## C-02 · Ward
 
@@ -36,11 +51,11 @@ En Ward väljer vilken väg anfallet får ta. Spelaren kan hålla undan en angri
 
 En Weaver arbetar med det som finns i rummet. Staven visar belastning genom hur ringen i toppen dras ut åt sidan. Den som leder tre andra över is har samtidigt gett förföljaren en bro.
 
-- **Thread.** Fäst ena änden av en luftström i en öppen ventil och dra den andra till ett segel, en låga eller ett moln inom 12 meter. Det kostar 10 Breath att fånga draget och 6 per sekund att hålla det. En dörr som stängs tvärs över flödet bryter förbindelsen. En medspelare kan ta över genom att fånga samma drag innan det släpps.
-- **Overdraw.** Håll staven tills ringen sluts, högst två sekunder. En extra dos och 15 Breath ger bredare verkan eller större lyftmassa. En överhettad stav tappar möjligheten att överladda tills den kyls. Skölj den i en bäck, gör ånga över en törstig grupp eller invänta avsvalning. Tränad Weaver klarar två överladdningar före avsvalning. Vid tredje försöket hörs metallens varning och vanlig utandning finns kvar.
-- **Ändrad bana.** Ett kastat återvändande verktyg kan föra med sig ett element på utvägen och återvända genom en annan källa. Kollisioner kontrolleras även på hemvägen. En stängd port lämnar verktyget på andra sidan tills spelaren hämtar det eller lämnar mötet.
+- **Thread.** Lås en tygkanal vid en öppen ventil och styr dess mynning med stavringen mot ett segel, en låga eller ett moln inom 12 meter. Att spänna upp tyget kostar 10 Stamina och att hålla emot kostar 6 per sekund. När trycket i ventilen faller sjunker tyget. En dörr som stängs tvärs över flödet bryter förbindelsen. En medspelare kan ta över genom att fånga samma drag innan det släpps.
+- **Overdraw.** Håll staven tills ringen sluts, högst två sekunder. En extra portion från det anslutna verktyget ger bredare verkan. Ett extra bälgslag kan i stället öka lyftmassan. En överhettad stav tappar möjligheten att överladda tills den kyls. Skölj den i en bäck, gör ånga över en törstig grupp eller invänta avsvalning. En tränad Weaver klarar två överladdningar före avsvalning. Vid tredje försöket hörs metallens varning och grundverktygen går fortfarande att använda.
+- **Ändrad bana.** Ett kastat återvändande verktyg kan bära glöd på utvägen och slockna i vatten på vägen tillbaka. Kollisioner kontrolleras även på hemvägen. En stängd port lämnar verktyget på andra sidan tills spelaren hämtar det eller lämnar mötet.
 
-**Prov.** Vänd en fiendes projektil med lagrad impuls och flytta en ledare under ett pågående åskanfall. Två försök med olika massor ska ge olika banor utan att möteskoden känner till föremålens namn.
+**Prov.** Vänd en fiendes projektil med lagrad impuls och flytta en ledare med stålfäste under ett pågående åskanfall. Två försök med olika massor ska ge olika banor utan att möteskoden känner till föremålens namn.
 
 ## C-04 · Windshot
 
@@ -50,8 +65,8 @@ Båge och spjut delar samma handplats. Bågen har synligt uppdrag, pilbana och v
 |---|---|---|
 | Long Draw | Ett stadigt skott når ett litet fäste långt bort. | Fullt uppdrag tar 1,2 s och kostar 8 Stamina. Flytta skyddet när strängen sjunger. |
 | Split Nock | Tre kortare skott kan skära tre linor i samma svep. | Tre pilar, 12 Stamina och bred spridning. Samma kropp får bara en full träff, övriga träffar gör ingen ytterligare kroppsskada. |
-| Still Arc | Under 2,4 s i fritt fall eller glidning blir uppdraget 40 % snabbare och pilar skjutna i fönstret får ingen tyngdavdrift de första 20 metrarna, 25 med stöd av styrfjäder i Skeld enligt S-01. Sidvind gäller. | 20 Breath vid start och dubbel skottkostnad i luften, även för Split Nock. Återställs på fast mark efter två sekunder. Knuff eller tappad sikt kan slösa hela fönstret. |
-| Elemental Fletching | En dos överförs till pilens första träffyta. En blixtpil i vattnet kan nå ett skyddat mål. | 10 Breath utöver skottkostnaden. En blöt skytt i kedjan träffas själv. |
+| Still Arc | Under 2,4 s i fritt fall eller glidning blir uppdraget 40 % snabbare och pilar skjutna i fönstret får ingen tyngdavdrift de första 20 metrarna, 25 med stöd av styrfjäder i Skeld enligt S-01. Sidvind gäller. | Ett spänt fjäderstöd vid start och dubbel skottkostnad i luften, även för Split Nock. Återställs på fast mark efter två sekunder. Knuff eller tappad sikt kan slösa hela fönstret. |
+| Elemental Fletching | Förbered spetsen med glödtång, isskopa eller kondensator. Den första träffytan tar emot innehållet. En laddad pil i vatten kan nå en motståndare bakom en sköld. | En portion från valt verktyg utöver skottkostnaden. En blöt skytt i kedjan träffas själv. Skyddet i S-02 gäller hela kedjan. |
 | Kiln Needle | En dyr pil spräcker en exponerad keramikfog hos en konstruktion. | En förbrukad spets per försök. Mot kött och spelare gäller vanlig pilskada. Ingen direkt avrättning. |
 
 Svaga punkter är träffytor på en rörlig kropp. En tappad låssprint får en vinge att fällas, en träff i ett blottat öga tvingar huvudet åt sidan. Samma svaga punkt går att nå genom klättring och närstrid om gruppen lyckas hålla huvudet stilla. Ett skott genom kroppen får aldrig träffa ögat på andra sidan.
@@ -65,25 +80,25 @@ En Steamer läser vinden och förbereder nästa förflyttning. Spelaren kastar i
 | Beredning | Användning | Avvägning |
 |---|---|---|
 | Clear Broth | En dos bildar en pöl. Eld ger en läkande plym i fyra sekunder, 5 hälsa per sekund vid kontakt. | Den som springer rakt igenom får bara den tid kroppen faktiskt var i plymen. |
-| Saltwake | Kasta i motvind så att laget hinner ikapp. Ger 6 Stamina per sekund i högst tre sekunder. | Återger inget grepp efter ett fall. En annan spelare kan blåsa bort molnet. |
+| Saltwake | Kasta i motvind så att laget hinner ikapp. Ger 6 Stamina per sekund i högst tre sekunder. | Återger inget grepp efter ett fall. En annan spelare kan rikta handbälgen mot molnet. |
 | Hearthmilk | Varm dimma tinar och minskar fortsatt köld. | Kan samtidigt tina den plattform gruppen står på. |
 | Cold Brew | Kyler överhettad utrustning och dämpar brand på kroppar. | Blöta metallbärare behöver en säker väg undan blixten. |
 | Borrowed Heart | Ett förberett kok ger ett extra tillfälligt hjärta under 20 sekunder åt den som stannar i plymen två sekunder. | Förnyar samma hjärta. Flera skopor staplar inga extra hjärtan. |
 
-Varje kast använder en förberedd portion och 15 Breath. Alla kan kasta en flaska. Med skopa och träning kan man dela en portion i två mindre kast med halva varaktigheten vardera. Naturlig ånga från eld och vatten finns även när packningen är tom. Samma slags moln ger högst den starkaste samtidiga effekten per kropp. Hjälp riktad till en särskild spelare följer [SOCIAL](SOCIAL.md). Fysisk ånga påverkar alla i molnet.
+Varje kast använder en förberedd portion. Alla kan kasta en flaska. Med skopa och träning kan man dela en portion i två mindre kast med halva varaktigheten vardera. Naturlig ånga från eld och vatten finns även när packningen är tom. Samma slags moln ger högst den starkaste samtidiga effekten per kropp. Hjälp riktad till en särskild spelare följer [SOCIAL](SOCIAL.md). Fysisk ånga påverkar alla i molnet.
 
 **Prov.** Rikta ett för kort kast mot vinden så att det räddar en retirerande Ward. Vänd vinden i nästa försök och låt samma kast rädda förföljaren. Redovisa var och hur länge kropparna stod i molnet.
 
 ## C-06 · Fyra sätt att ändra ett rum
 
-Varje teknik börjar i andningen. Grundutförandet är tillgängligt oavsett skolning. Begränsningarna gäller även när ett föremål passerar en cellgräns eller byter förare.
+Varje teknik nedan är ett designförslag som kräver ett förberett redskap. Ange vad som håller lasten, var energin kommer ifrån och hur anordningen kan brytas. Grundutförandet är tillgängligt oavsett skolning. Begränsningarna gäller även när ett föremål passerar en cellgräns eller byter förare.
 
 | Teknik | I terräng och mot varelser | Mot en spelare och dennes svar |
 |---|---|---|
-| Held Breath | Bind en lös kropp i högst 4 s för 35 Breath. Upp till fem slag lagrar rörelse längs slagvektorerna. En vanlig mindre fiende kan fångas i tre sekunder och bryta sig fri vid första träff. Stora bossar kan endast bromsas i ett aviserat moment. En sten kan skickas upp, en fallande motvikt hejdas, en bossprojektil vändas. Sprickor visar accelerationen. | Spelare kan inte lagras som projektiler. Ett träffsäkert avbrott får ta högst 0,5 s. Bana och släpptid visas. Slå från sidan för att ändra riktningen eller sök skydd. |
-| Iron Current | En blixtdos och 25 Breath drar i ledande material, sedan 8 per sekund. Flytta en tunna eller åskledare, vrid en metallgrind eller dra loss ett löst vapen ur ett svagt grepp hos en varelse. | Föremål någon bär stannar hos ägaren. Ett blottat metallvapen kan ge högst 15 % inbromsning i 1 s eller en kort sidoförskjutning på högst 0,7 m. Släpp blocket, hölstra eller bryt siktlinjen. |
-| Rime Lift | En kölddos och 25 Breath formar en upp till 2,5 m hög pelare på vatten. Regn eller en utspilld skopa ger en lägre skiva. Lyft en flotte, fånga en stråle eller skapa avstamp. | Vattnet bubblar 0,8 s före höjningen. Eld, tungt slag, ramning och tryckvåg kan fälla pelaren. Den får inte stänga en kropp inne i en fast yta. |
-| Burst Pod | Fyll ett löst kärl med 30 Breath och släpp trycket på avstånd. Kan bryta märkbara sprickor, fälla träd, slunga lösa delar eller flytta ånga. Weaver kan blanda i en dos och förbereder nästa kärl på tre fjärdedelar av normal tid. | Ett växande sken, tre klick och ett synligt darr ger minst 1,2 s varning efter aktivering. Låg direkt skada, tydlig knuff. Den kan rullas undan, skärmas av eller tömmas med en träff mot ventilen. |
+| Spring Catch | Haka fast en lös kropp med en fjädrande fånglina i högst 4 s. Den andra änden behöver ett bärande fäste. Upp till fem slag lagrar rörelse längs slagvektorerna. En vanlig mindre fiende kan fångas i tre sekunder och bryta sig fri vid första träff. Stora bossar kan endast bromsas i ett aviserat moment. En sten kan skickas upp, en fallande motvikt hejdas, en bossprojektil vändas. Märken längs fjädern visar hur hårt den spänns. | Spelare kan inte lagras som projektiler. Ett träffsäkert avbrott får ta högst 0,5 s. Bana och släpptid visas. Slå från sidan för att ändra riktningen eller sök skydd. |
+| Iron Current | Koppla kondensatorn till en spole med järnkärna och dra i magnetiskt material. Spolen drar en laddning vid start. Att hålla emot draget kostar 8 Stamina per sekund. Flytta en järnbeslagen tunna eller en åskledare med stålfot, vrid en järngrind eller dra loss ett löst vapen ur ett svagt grepp hos en varelse. | Föremål någon bär stannar hos ägaren. Ett blottat metallvapen kan ge högst 15 % inbromsning i 1 s eller en kort sidoförskjutning på högst 0,7 m. Släpp blocket, hölstra eller bryt siktlinjen. |
+| Rime Lift | Lägg ut en hopfällbar form och kyl vattnet med en portion ur isskopan till en högst 2,5 m hög pelare. Regn eller en utspilld skopa ger en lägre skiva. Lyft en flotte, fånga en stråle eller skapa avstamp. | Vattnet bubblar 0,8 s före höjningen. Eld, tungt slag, ramning och tryckvåg kan fälla pelaren. Den får inte stänga en kropp inne i en fast yta. |
+| Burst Pod | Pumpa upp trycket i ett löst kärl med handbälgen. Dra i en lina för att öppna ventilen på avstånd. Kan bryta märkbara sprickor, fälla träd, slunga lösa delar eller flytta ånga. Weaver kan tillsätta en portion från ett annat verktyg och förbereder nästa kärl på tre fjärdedelar av normal tid. | Ett växande sken, tre klick och ett synligt darr ger minst 1,2 s varning efter aktivering. Låg direkt skada, tydlig knuff. Den kan rullas undan, skärmas av eller tömmas med en träff mot ventilen. |
 
 Första provgränserna är en bunden kropp, två ispelare och ett tryckkärl per spelare. Ge den äldsta pelaren ett synligt töfönster innan ersättning. Spelaren får inte återkalla andras broar tyst. Slagimpulsen summeras i tre dimensioner, motsatta slag tar ut varandra och hastigheten minskar med massan. Jämför samma fem slag mot trä, sten och ett fast berg. Det sista ska bara ge återstöt.
 
@@ -96,7 +111,7 @@ Spelmotorn har redan materialreaktioner i [kemi.rs](../karna/src/kemi.rs). Behå
 | Torrt gräs under en klippa | Eld, sedan vind från sidan | En vandrande uppvind bär en glidare förbi en vakt. | Samma brand når repbron. |
 | Blöt vanlig fiende | Köld, därefter ett tungt slag | Frysning upp till 4,5 s, ett enda brott med 2,5 gånger grundskadan och stöt bort från träffen. | Ett för tidigt slag ödslar uppställningen. |
 | Jätte i vatten | Kyl den bärande leden och fäst en lina. | Den saktar in och flyttar vikten. Gruppen får tid att klättra. | Kroppen fryser aldrig fast i ett helt angrepp. |
-| Metallflotte i regn | Flytta en ledare, skjut blixt mot aktern. | Kedjan går mellan ledande eller våta mål inom 9 m per hopp. Ett mål träffas högst en gång per urladdning. | Den kan gå tillbaka till skytten. |
+| Metallflotte i regn | Flytta en ledare, för kondensatorn intill aktern. | Kedjan går mellan ledande eller våta mål inom 9 m per hopp. Ett mål träffas högst en gång per urladdning. | Den kan gå tillbaka till skytten. |
 | Rykande slagg | Vatten eller köld, sedan slag eller ramm | Slaggen blir spröd. Ett hål öppnas. | Vatten över eld kan skapa ånga som skymmer nästa signal. |
 | Översvämmad passage | Frys till bro eller pumpa undan vattnet med ett spänt segel och drag. | Båda vägarna för gruppen framåt. | Den torra vägen tar längre tid men lämnar en reträttväg. |
 
@@ -118,5 +133,7 @@ En utmattad glidare sjunker brantare. En otränad simmare kan ta en kort sträck
 | Skaderätt gäller hela orsakskedjan. | Rulla en laddad tunna från stridszon till fredat område. Testa också kedjeblixt, ramning, fall, sköldsurf och sönderslagen plattform. Ingen spelare ska kunna flytta en skyddad person till dödlig terräng. |
 | Ingen klasskontroll får avgöra utfall. | Byt utrustning mellan två försök, behåll folktillhörighet och position. Skydd, räckvidd, ljud, grepp och resurspris får ändras. Möjliga grundinteraktioner består. |
 | Avstånd och tid avgörs på servern. | Upprepa ett samordnat slag med 100 ms fördröjning och 2 % paketförlust, också över cellgräns. Ingen dubblerad dos, träff eller belöning. Visa förklarligt resultat för båda klienterna. |
+
+**Motprov för verktyg.** Starta med fria händer och prova höger musknapp utan källa. Försök sedan hämta vid fri luft och över ånga. Välj handbälgen, pröva den mot klockan och i ett hopp. Fyll vid bäck och brasa, växla flera varv och använd sista portionen. Prova att lysa med glödtången före och efter. Låt en invånare och en robot försöka ta samma fläck. Spela om vid byte av lager och nod. Underkänn dubbelt uttag, gratis påfyllning, verkan från ett tomt verktyg eller en handling som bara en automatiserad figur får utföra.
 
 Vid prov med människor föregår en tyst omgång genomgången av regler. Fråga varje deltagare vem som förändrade läget, vad som såg farligt ut och vilken annan lösning de skulle pröva. Om bara den som läst designen kan förklara varför gruppen överlevde behövs bättre återkoppling i världen.

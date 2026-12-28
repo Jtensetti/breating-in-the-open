@@ -121,10 +121,11 @@ fn vatten_pa_on_ar_vatten_utan_lackage_till_byn() {
     let p = vec3(115., 330., 307.);
     s.lagg_till(spelare(p, false));
     assert_eq!(s.med(0, p, |o| o.marktyp(p)), Mark::Vatten);
-    hall(&mut s, knapp::IN, 12);
+    hall(&mut s, knapp::FYLL, 12);
     assert!(s.v[0].st.blot > 0.);
-    let lungor = s.v[0].sp.as_ref().unwrap().lungor;
-    assert!(lungor.iter().any(|&(n, kvar)| kvar > 0 && El::fran(n) == El::Vatten));
+    let kit = s.v[0].sp.as_ref().unwrap().kit;
+    assert_eq!(kit.i_hand(), Some(El::Vatten));
+    assert_eq!(kit.mangd[El::Vatten as usize], 3);
     s.element_pa_mark(0, p, El::Kold, 0, None, 1.);
     assert_eq!(s.med(0, p, |o| o.falt_vid(p.x, p.z)), Some(Falt::Is));
     assert!(s.med(0, p, |o| o.mark(p)) > 330.2);
@@ -148,7 +149,7 @@ fn en_luftpuff_i_simuleringen_ger_en_stot() {
     let mut s = Sim::ny(1);
     let mut b = Backplats::ny(Strand::default(), 0.);
     s.puffar.push(Puff {
-        rum: 0, pos: AXEL - Vec3::Y * 1.5 - Vec3::Z * 6., vel: Vec3::Z * 15., kvar: 1.,
+        nr: 1, rum: 0, pos: AXEL - Vec3::Y * 1.5 - Vec3::Z * 6., vel: Vec3::Z * 15., kvar: 1.,
         el: Some(El::Luft), av: 7, part: None, sort: Sort::Spelare, skada: 0., kraft: 1., lakning: 1., fien: false,
     });
     let mut n = 0;

@@ -6,6 +6,8 @@ Utgångspunkten var `design/veyr-kit-1.5.1` på `1ac5c26`. [Spelguiden](HJALP.md
 
 * Startvyn visar den verkliga ön. Skriv ett namn och starta. **Spela tillsammans** öppnar adressfältet och valet att öppna den egna världen. Språket kan bytas direkt på startskärmen.
 * **Utseende** visar resenärens spelmodell med samma material som i världen. Figuren kan vridas i åttondelsvarv och fyra sjalfärger kan provas. Valet sparas lokalt per namn i inställningsfilen. Färgen delas ännu inte med andra spelare och följer inte med en exporterad karaktär.
+* Resenären börjar med tomma händer. **Tab** tar fram handbälg, glödtång, vattenflaska, isskopa och kondensator i tur och ordning, sedan är händerna fria igen. **Q** hämtar material inom räckhåll och väljer tillhörande verktyg. **Höger musknapp** använder det. På handkontroll gäller **RB**, **LT** respektive **RT**. Egna knappar från en äldre inställningsfil läses in även för de omdöpta handlingarna.
+* När handen är tom syns inget verktyg på skärmen. Annars visas en liten bild, verktygets namn och för de fyra behållarna även mängden. Bälgen tar luft på plats. Väskan visar hur mycket som finns i varje verktyg, var materialet går att hämta och något att pröva. Siktet märker ut en nåbar källa. Knapprådet där är valfritt. Rådet om glödtången räknas som utfört först när mängden minskar.
 * Folkvalet sker via **E**, **Esc** eller fliken **De fyra folken**. Ingen ruta avbryter ett språng. **Välj senare** har fokus på första sidan och **Tillbaka** på sista sidan. Först ett aktivt **Bekräfta mitt val** skickar valet till servern. Den nedre hissen kräver folkval.
 * Kartan har valfria kompassmärken. Klicka igen för att ta bort ett märke. Avståndet avser kartplanet. Vid större nivåskillnader visas också höjdskillnaden till platsen på ytan. Platsrubriken och kartan läser samma adress. Riskzonen kommer från spelreglerna. En diagonal skåra visar hjärtan förseglade av trycket. Mörker visas separat.
 * Råd och automatisk vägvisning kan slås på i inställningarna. Rörelseoskärpa börjar på noll. **Lugnare bild** stänger av effekten utan att radera reglagets värde.
@@ -20,6 +22,7 @@ Bygg klient och server tillsammans. Importera Godot-projektet och kör i en **se
 python3 tools/textprov.py
 cargo test --locked -p karna veyr_namn
 godot --path spel --headless --audio-driver Dummy -- klient
+godot --path spel --headless --audio-driver Dummy -- lek
 godot --path spel --headless --audio-driver Dummy -- resa tempo=1
 godot --path spel --headless --audio-driver Dummy -- resa tempo=2 sal
 godot --path spel --headless --audio-driver Dummy -- resa tempo=2 leth
@@ -27,12 +30,17 @@ godot --path spel --headless --audio-driver Dummy -- resa tempo=2 leth
 
 För bildgranskning kör samma resa med grafisk visning och en befintlig utmatningsmapp, exempelvis `godot --path spel -- resa tempo=1 ut=/tmp/veyr-bilder`. Då sparas riktiga bildrutor från Godot. I skärmlöst läge sparar reseprovet inga bilder.
 
-* `klient` prövar verkliga inmatningshändelser, ombindning, menyfokus, flikarna, kartmärken, båda språken, textskalorna 0,8, 1,0, 1,4 och 1,6 samt tre fönsterformat. Det är ett maskinellt prov av gränser och navigering. En skärmläsare, en fysisk handkontroll och mänsklig läsbarhet behöver prövas separat.
+* `klient` prövar verkliga inmatningshändelser, ombindning, menyfokus, flikarna, kartmärken, båda språken, textskalorna 0,8, 1,0, 1,4 och 1,6 samt tre fönsterformat. På startplatsen prövas dessutom tomma händer, en begäran om material utan källa, hela verktygsordningen, handbälgens pumpslag och en tom glödtång. En skärmläsare, en fysisk handkontroll och mänsklig läsbarhet behöver prövas separat.
+* `lek` går från Kite's End till bäcken och vidare till lägerelden. Provet kräver att rätt material går att nå, att ljudmotorn får bälgens pumpslag och att spelaren fyller flaskan, tar glöd i tången och använder en glödbit utan att förlora vattnet. Efter kastet måste uppvinden på samma plats stiga från noll till minst 7,6. Där finns inget andhål eller någon pelare. En lägereld ger i sig ingen uppvind. Enligt `Omgivning::uppvind` krävs ett brinnande fält i minst en av nio närliggande rutor. På en grafisk klient med `ut=/sökväg/till/bilder` sparas även spelbilder. Kontrollera i dem att glöden landar i gräset och att elden syns. Vindprovet kan påvisa brand i simuleringen även om bilden har ett ritfel.
 * `resa` väljer sjal, skriver namn, skapar en spelare, backar ur folkvalet, besöker bäcken och porten, väljer folk vid kanten och markerar Old Kettle. Spelaren når byn, åker hissarna åt båda håll, lämnar den skyddade kajen och återvänder. Den lokala servern stängs, startar igen och provet jämför id, folkval och position. Om spelaren landar på Little Kettle under inflygningen måste en verklig hissfärd ta spelaren ner till byn. Rätt X/Z räcker inte längre för att räknas som framme.
 * `sal` fortsätter från den återöppnade världen till The Bellfoundry och The Crucible of Kharoven. Vid varje ingång väljs följeslagare. Två visslingar ska ge svar från servern. Varje rum måste ge den befintliga belöningssignalen. Till sist ska pelaren i Kharoven vara vaken. Provet använder samma knappar som spelaren och skriver aldrig positioner.
 * `leth` fortsätter från Old Kettle till Leth med en ny resenärs bär. En vara läggs ut för fem Breeze. Efter omstart går en annan karaktär från Kite’s End till The Bellfoundry med följeslagare, tjänar pengar och reser vidare till Leth. Ägarskap, antal, pris, betalning, synligt saldo och den ursprungliga säljarens väska kontrolleras. Avslutningen kräver en ny omstart och ett nytt svar från marknaden. Testet sker utan ändrade positioner eller insatta pengar.
 
-## Tidigare kontrolläge på macOS arm64
+## Kontroll efter bytet till verktyg
+
+Godot 4.8 med API 4.6 klarade **1 145 av 1 145** klientkontroller. I en separat körning klarade `lek` **7 av 7**. Uppvinden på samma plats förändrades från 0,0 till 9,2 efter att spelaren kastat glöd på gräset. Tången hade då två glödbitar kvar och vattenflaskan var fortfarande full. Språkgranskningen hittade 376 texter, 53 namn och 233 använda nycklar utan fel. Dessa prov bedömer varken bildkvalitet eller hur ljudet faktiskt upplevs.
+
+## Tidigare kontrolläge på macOS arm64, före bytet till verktyg
 
 Godot 4.8 och GDExtension mot API 4.6. I separata körningar passerade språkgranskningen med 361 texter och 53 namn, Rust-provet för samma namn på båda språken och klientprovet med 1 123 av 1 123 krav. En version av reseprovet avslöjade att ett hållet E ibland skickade spelaren tillbaka med hissen. En annan körning återställde en gammal position i djupet vid omstart. Efter ändrad inmatning och omedelbar positionsuppdatering vid ankomst passerade 13 av 13 krav med tempo 2.
 
@@ -48,9 +56,9 @@ En sammanhängande körning av `resa tempo=2 sal` med den korrigerade servern kl
 
 Proven använde genererade tangent-, mus- och handkontrollhändelser. Ett separat lokalt prov av figurens vridning, reglaget för rörelseoskärpa och färgvalet per namn klarade 12 av 12 kontroller. Den tillfälliga provkoden för de tolv kontrollerna ingår inte i repot. Den sammanhängande resan gjordes före tillägget av knapparna för vridning. Klientprovet och språkgranskningen kördes också efter det tillägget.
 
-Grafiska fångster från en paketerad Mac-app granskades separat för start, utseende, karta, folkval, hissar och tryck. En tidig bild visade ett kvarliggande anslutningsfel trots lyckad anslutning. Klienten tömmer nu föregående sessions meddelandekö vid lyckat anslutningsförsök. Vid nästa grafiska prov syntes inget kvarliggande fel. Knapptexten för in- och utandning som syns på bilderna har därefter tagits bort från lungmätaren. Tangenten vid en källa följer valet av spelråd. Bildgranskning och automatiska prov räcker inte för att godkänna de mänskliga upplevelsekraven eller kalla regionen färdig.
+Grafiska fångster från en paketerad Mac-app granskades separat för start, utseende, karta, folkval, hissar och tryck. En tidig bild visade ett kvarliggande anslutningsfel trots lyckad anslutning. Klienten tömmer nu föregående sessions meddelandekö vid lyckat anslutningsförsök. Vid nästa grafiska prov syntes inget kvarliggande fel. De äldre spelbilderna visar den tidigare utrustningen. Bildgranskning och automatiska prov räcker inte för att godkänna de mänskliga upplevelsekraven eller kalla regionen färdig.
 
-## Prov ur uppackat Mac-arkiv
+## Prov ur uppackat Mac-arkiv före bytet till verktyg
 
 [Hela utdata](stage2/mac-20261228.txt) för revision `ae514ee` visar 1 132 av 1 132 klientkontroller. Vid gruppresan återkom spelaren till Old Kettle efter 44 sekunder, klarade The Bellfoundry efter 110 sekunder och The Crucible of Kharoven efter 172 sekunder. Alla 20 kontroller klarades. Vid handelsresan nådde säljaren Leth efter 74 sekunder. Efter namnbyte, besök i The Bellfoundry och färd till Leth köpte den andra spelaren varan efter 242 sekunder. Den första spelaren såg betalningen och en tom marknad efter andra namnbytet. Alla 27 kontroller klarades.
 

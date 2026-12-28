@@ -116,6 +116,43 @@ func ikon(p: Vector2, r: float, el: int, f: Color) -> void:
 			draw_arc(p + Vector2(0.12, -0.28) * r, r * 0.42, PI * 0.5, PI * 2.2, 12, f, r * 0.17, true)
 			draw_line(p + Vector2(-0.95, 0.14) * r, p + Vector2(0.12, 0.14) * r, f, r * 0.17, true)
 			draw_line(p + Vector2(-0.6, 0.55) * r, p + Vector2(0.62, 0.55) * r, f, r * 0.17, true)
+# Små silhuetter i mässing. Materialet visar sig i verktyget först när det finns där.
+func _redskap(p: Vector2, j: Dictionary) -> void:
+	var id: int = j.verktyg
+	var metall := Color("f4d398")
+	var full: bool = id == 1 or j.mangd[id - 1] > 0
+	var ton := Color(EL[id - 1], 1.0 if full else 0.28)
+	draw_circle(p, 28, Color("0d202ad9"), true, -1.0, true)
+	draw_arc(p, 25.5, 0, TAU, 48, Color(metall, 0.26 if j.vila > 0 else 0.78), 1.5, true)
+	draw_set_transform(p)
+	match id:
+		1: # Två skänklar, läderveck och pip
+			draw_colored_polygon(PackedVector2Array([Vector2(-10, -9), Vector2(9, -3), Vector2(9, 3), Vector2(-10, 9), Vector2(-7, 0)]), Color("b66a40"))
+			for k in [-1, 1]:
+				draw_line(Vector2(-16, 11 * k), Vector2(9, 3 * k), metall, 3, true)
+			draw_line(Vector2(-6, 0), Vector2(11, 0), LJUS, 1.5, true)
+			draw_line(Vector2(9, 0), Vector2(18, 0), metall, 4, true)
+		2: # Korslagda skänklar med glöd i greppet
+			for k in [-1, 1]:
+				draw_polyline(PackedVector2Array([Vector2(7 * k, 15), Vector2(-8 * k, -8), Vector2(-5 * k, -14)]), metall, 2.5, true)
+			draw_circle(Vector2(0, 4), 3, LJUS)
+			if full: draw_circle(Vector2(0, -10), 4, ton)
+		3:
+			draw_circle(Vector2(0, 4), 11, ton)
+			draw_arc(Vector2(0, 4), 11, -1.18, 4.32, 24, LJUS, 2, true)
+			for k in [-1, 1]: draw_line(Vector2(4 * k, -6), Vector2(4 * k, -13), LJUS, 2, true)
+			draw_line(Vector2(-6, -13), Vector2(6, -13), metall, 4, true)
+		4:
+			draw_line(Vector2(-13, 13), Vector2(-2, 2), metall, 4, true)
+			draw_colored_polygon(PackedVector2Array([Vector2(-9, -5), Vector2(1, -15), Vector2(15, -1), Vector2(5, 9), Vector2(-2, 5), Vector2(-5, 2)]), ton)
+			draw_polyline(PackedVector2Array([Vector2(1, -15), Vector2(-9, -5), Vector2(-4, 4), Vector2(5, 9), Vector2(15, -1)]), metall, 2, true)
+		5:
+			for k in [-1, 1]:
+				draw_line(Vector2(-10, 11 * k), Vector2(10, 11 * k), metall, 3, true)
+				draw_line(Vector2(0, 11 * k), Vector2(0, 17 * k), LJUS, 2, true)
+			ikon(Vector2.ZERO, 8, 4, ton)
+	draw_set_transform(Vector2.ZERO)
+
 func hjarta(p: Vector2, r: float, fyll: float, f: Color) -> void:
 	var form := func(k: float) -> PackedVector2Array:
 		var v := PackedVector2Array()
@@ -191,10 +228,7 @@ func _draw() -> void:
 			draw_line(mitt + Vector2(-7, 7), mitt + Vector2(7, -7), Color("baa3dc"), 2, true)
 	for i in antal:
 		hjarta(Vector2(34 + (i % 10) * 28, 32 + (i / 10) * 26), 11.0, clampf((hpvisad - i * per) / per, 0.0, 1.0), Color("ff5a5a") if j.hp > j.maxhp * 0.3 or Val.v.mindre_rorelse or int(Time.get_ticks_msec() / 250) % 2 == 0 else Color("ffb0a0"))
-	var y0 := 32.0 + ((visade - 1) / 10) * 26.0 + 26.0
-	# Anden: en gemensam energi för allt du gör
-	ruta(Rect2(22, y0 - 5, 204, 12), MORK, 6)
-	ruta(Rect2(24, y0 - 3, maxf(200.0 * j.ande / maxf(j.maxande, 1.0), 4.0), 8), Color("7fe8d8"), 4)
+	var y0 := 32.0 + ((visade - 1) / 10) * 26.0
 	var tx := 26.0
 	for s in [[1, 1, "ff8a2a"], [2, 2, "4fb8e8"], [4, 3, "bfeeff"], [8, 3, "9fc8e8"]]:
 		if int(j.st) & s[0]: ikon(Vector2(tx + 7, y0 + 24), 8, s[1], Color(s[2])); tx += 24
@@ -205,27 +239,21 @@ func _draw() -> void:
 		var q := kam.unproject_position(p + Vector3.UP * 1.5) + Vector2(64, 0)
 		draw_circle(q, 17, Color(0.04, 0.06, 0.1, 0.55))
 		draw_arc(q, 12, -PI / 2, -PI / 2 + TAU * clampf(j.ork / j.maxork, 0, 1), 32, Color("ff7a5a") if j.trott or j.ork < 20 else Color("b8e85a"), 6, true)
-	# --- Lungorna ---
-	var lx := 60.0
-	var ly := h - 60.0 - st(12)
-	for i in j.lungor.size():
-		var l: Array = j.lungor[i]
-		var vald: bool = i == j.vald
-		var r := 30.0 if vald else 22.0
-		var c := Vector2(lx + i * 66, ly)
-		draw_circle(c, r + 4, Color(0.04, 0.06, 0.1, 0.62))
-		draw_arc(c, r + 3, 0, TAU, 40, Color(LJUS, 0.95 if vald else 0.35), 3 if vald else 2, true)
-		var el: int = l[0] if l[1] > 0 else 0
-		ikon(c + Vector2(0, -2), r * 0.62, el, Color(EL[el], 1.0 if l[1] > 0 else 0.45))
-		for k in l[1]: draw_circle(c + Vector2((k - (l[1] - 1) / 2.0) * 9, r - 3), 3.2, LJUS)
-	# --- Siktet: visar vad du skulle andas in ---
+	# Tomma händer lämnar bilden fri. Bälgen har inget magasin.
+	var ly := h - 58.0
+	if j.verktyg > 0:
+		_redskap(Vector2(51, ly), j)
+		skriv(Vector2(90, ly + st(5)), Text.verktyg(j.verktyg, j), 15, LJUS, fet)
 	var c := Vector2(w / 2, h / 2)
-	var nu: int = spel.varld.andas_in_nu()
+	var nu: int = spel.varld.material_nu()
 	draw_circle(c, 2.4, Color(LJUS, 0.85))
-	if nu >= 1 and j.nere <= 0:
-		draw_arc(c, 15, 0, TAU, 32, Color(EL[nu], 0.9), 2.5, true)
-		ikon(c + Vector2(30, 0), 9, nu, EL[nu])
-		if Val.v.visa_rad: skriv(c + Vector2(44, 5), Val.knappnamn("in"), 13, LJUS)
+	if nu > 0 and nu < EL.size() and j.nere <= 0:
+		var full: bool = j.mangd[nu] >= j.kapacitet
+		var ton := Color(EL[nu], 0.55 if full else 1.0)
+		draw_arc(c, 15, 0, TAU, 32, ton, 2, true)
+		ikon(c + Vector2(30, 0), 9, nu, ton)
+		if Val.v.visa_rad and not full:
+			skriv(c + Vector2(46, st(5)), "%s   %s" % [Val.knappnamn("hamta"), Text.t("hamta_%d" % nu)], 14)
 	# --- Vad användknappen gör ---
 	var g: Array = spel.varld.anvand_nu()
 	if g.size() > 0 and j.nere <= 0:
@@ -383,9 +411,11 @@ func _rad(j: Dictionary, p: Vector3) -> String:
 	if v.utandning: return Text.t("rad_9")
 	if not m.valt:
 		if j.fart.length() > 1.0: gjort[0] = gjort.get(0, 0.0) + get_process_delta_time()
-		for l in j.lungor:
-			if l[0] == 1 and l[1] > 0: gjort[1] = 9.0
-		if gjort.has(1) and Input.is_action_just_pressed("ut"): gjort[2] = 9.0
+		# En missad knapp eller ett tomt verktyg räknas inte som ett försök.
+		var glod: int = j.mangd[1]
+		if glod > 0: gjort[1] = 9.0
+		if j.verktyg == 2 and glod < int(gjort.get("glod", 0)): gjort[2] = 9.0
+		gjort["glod"] = glod
 		if j.lage == 2: gjort[3] = 9.0
 		for i in 4:
 			if gjort.get(i, 0.0) < 2.5: return Val.fyll(Text.t("rad_%d" % i))

@@ -69,7 +69,7 @@ Kör bara ett eget lokalt bygge du litar på. Till skillnad från strukturkontro
 python3 -B tools/desktop/prova_macos.py build/macos/Veyr-Etapp-2-macOS.zip
 ```
 
-Varje körning får ett eget tillfälligt hem med både `HOME` och `CFFIXED_USER_HOME`. Verktyget kontrollerar att en egen värld har skapats där. Det skriver ut arkivets SHA-256 och motorns loggar för klient, gruppresa och handel. Standardläget kör proven i följd. Med `--parallellt` körs tre Godot-processer på samma gång. Ingen av körningarna kan ersätta en grafisk granskning. Kör mätning av kapacitet separat.
+Varje körning får ett eget tillfälligt hem med både `HOME` och `CFFIXED_USER_HOME`. Verktyget kontrollerar att en egen värld har skapats där. Det skriver ut arkivets SHA-256 och motorns loggar för klient, verktyg vid bäcken, gruppresa och handel. Standardläget kör proven i följd. Med `--parallellt` körs högst tre Godot-processer på samma gång. Ingen av körningarna kan ersätta en grafisk granskning. Kör mätning av kapacitet separat.
 
 ## Lokal förhandsgranskning inför Steam
 

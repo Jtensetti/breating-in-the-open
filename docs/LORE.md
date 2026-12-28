@@ -17,6 +17,8 @@ Första gången är det en oroande rad i en solig fruktträdgård. Senare hittar
 | The Hush uppstår där utbytet stannar. I stillastående luft tappar eld sin kraft, sporer lägger sig tätt och vissa djur går vilse. | Någon blåser ut elden bakom ryggen på resenärer. | Lämna två eldar på varsin sida om en spricka. Öppna den. Följ röken. |
 | Fyra regionala Breath Pillars kan väckas. Den centrala passagen öppnas därefter. | Den femte triumfen i kriget ska få världen att andas. | De fem Windspires visar vem som kontrollerar vägarna. Fyra klangrör vid Old Survey visar hur långt befrielsen nått. |
 
+**Vad bär en resenär?** När en bagare i Old Kettle säger att ugnen behöver luft öppnar hon spjället eller tar fram sin bälg. När elden har dött går hon till en granne med glödtången. Ett sotigt märke på handtaget och en lucka i grannens glödbädd kan avslöja vem hon besökte. Veyr andas genom sina passager. Levande varelser behöver luft för att leva. Ingen kan ta in ett element med andningen och lagra det i kroppen.
+
 Ordet *veyr* förekommer i de äldsta bevarade arbetsvisorna. I Varnhold betyder det pausen mellan två hammarslag. En seglare från Lyrhaven använder det om ögonblicket då vinden tar ett slakt segel. Båda kan ha rätt. Låt forskarna i spelet träta om vilket bruk som kom först.
 
 ## L-02 · Sex skeden som satt spår i landskapet

@@ -289,7 +289,7 @@ func _knappar(s: Vector2) -> int:
 			parera_lage = not parera_lage
 	else:
 		parera_lage = Input.is_action_pressed("parera")
-	for p in [["hopp", 1], ["slag", 4], ["in", 8], ["ut", 16], ["rulla", 32], ["surf", 128], ["vissla", 512], ["ata", 1024], ["byt", 2048]]:
+	for p in [["hopp", 1], ["slag", 4], ["hamta", 8], ["bruka", 16], ["rulla", 32], ["surf", 128], ["vissla", 512], ["ata", 1024], ["byt", 2048]]:
 		if Input.is_action_pressed(p[0]):
 			k |= p[1]
 	if spring_lage: k |= 2

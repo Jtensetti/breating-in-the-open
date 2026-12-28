@@ -10,8 +10,8 @@ pub mod knapp {
     pub const HOPP: u16 = 1;
     pub const SPRING: u16 = 2;
     pub const SLAG: u16 = 4;
-    pub const IN: u16 = 8;
-    pub const UT: u16 = 16;
+    pub const FYLL: u16 = 8;
+    pub const BRUKA: u16 = 16;
     pub const RULLA: u16 = 32;
     pub const ANVAND: u16 = 64;
     pub const SURF: u16 = 128;

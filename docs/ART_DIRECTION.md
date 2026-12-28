@@ -28,6 +28,12 @@ Hämta inga figurer, logotyper, byggnader, emblem, kartkonturer eller texturer f
 
 Sikta på ungefär halva bilden i lugna mellanvärden. Reservera högsta lokala kontrasten för en handling eller ett ansikte. Eld får inte försvinna bland löven. Lågan har ljus kärna, stigande triangulärt flimmer och lokal belysning. Håll stigen fri från partiklar som ser ut som byten.
 
+### Den hand som utför arbetet
+
+Använd [C-01](COMBAT.md) som prov även när en figur saknas i de ursprungliga bilderna. Tomma händer behöver en ledig vilopose. Bälgens två grepp närmar sig varandra, glöden sitter mellan tångens käftar, en flaska tippar kring handleden och en skopa har en öppen skål. Kondensatorn har två åtskilda stift. Prova silhuetterna utan färg och med överlappande mantlar.
+
+Låt glöden belysa knogar, beslag och den närmaste väggen. När spelaren lägger undan tången eller använder den sista glöden försvinner det ljuset. Kontrollera även från en annan spelares sida. Ögat ska kunna följa rörelsen från verktyget till träffytan utan en permanent knappguide. För varje aktör gäller samma grepp, även när en dator styr den.
+
 ### En färd från trygghet till oro
 
 | Kameraplats | Blickfång | Spelbar detalj |

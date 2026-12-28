@@ -1,4 +1,4 @@
-//! Vem får skada vem, hur mycket, och var luften i lungorna kommer ifrån.
+//! Vem får skada vem, hur mycket, och vilka källor ett verktyg når.
 use crate::data::*;
 use crate::kemi::*;
 use crate::kropp::Omgivning;
@@ -43,24 +43,54 @@ pub fn pvp_faktor(a: &Part, b: &Part) -> f32 {
 /// Är detta att jaga nybörjare?
 pub fn ar_overgrepp(a: &Part, b: &Part, z: Zon) -> bool { !b.markt && z == Zon::Ytan && a.styrka - b.styrka > SKYDD_GRANS }
 
-/// Vad lungorna får tag i där du står. Klienten visar samma svar innan du trycker.
-pub fn andas_in(o: &Omgivning, p: Vec3, sikte: Vec3, brinnande_nara: bool) -> Option<(El, Option<(i32, i32)>)> {
-    if brinnande_nara { return Some((El::Eld, None)); }
+/// Kontroll med korta steg så att även en tunn port stoppar en hand.
+/// Målet får ligga precis på en yta, exempelvis ett stycke is.
+pub fn inom_rackhall(o: &Omgivning, a: Vec3, b: Vec3) -> bool {
+    let n = (a.distance(b) / 0.12).ceil().max(1.) as i32;
+    let mut hinder = vec![];
+    for i in 1..=n {
+        let q = a.lerp(b, i as f32 / n as f32);
+        if q.y < o.mark(q) { return false; }
+        o.hinder(q, 0.065, &mut hinder);
+        if hinder.iter().any(|h| q.y > h.y0 && q.y < h.y1) { return false; }
+    }
+    true
+}
+
+/// Både spelarens hand och följarens måste nå en verklig källa.
+/// En koordinat betyder att ett litet förråd på marken ska förbrukas.
+pub fn hamta_material(o: &Omgivning, p: Vec3, sikte: Vec3) -> Option<(El, Option<(i32, i32)>)> {
+    let hand = p + Vec3::Y;
     let mut fast: Option<(f32, El)> = None;
-    let mut prova = |q: Vec3, el: El, r: f32| { let d = q.distance(p); if d < r && fast.is_none_or(|f| d < f.0) { fast = Some((d, el)); } };
+    let mut prova = |q: Vec3, el: El, radie: f32| {
+        let d = q.distance(p);
+        if d > 1.65 + radie || fast.is_some_and(|f| d >= f.0) { return; }
+        let kant = q + Vec3::Y * 0.7 + (p - q).normalize_or_zero() * radie.min(d);
+        if inom_rackhall(o, hand, kant) { fast = Some((d, el)); }
+    };
     match o.rum {
-        crate::instans::Rum::Varld => o.varld.objekt_nara(p, 4.5, |b| match b.sort { Objekt::Lager => prova(b.pos, El::Eld, 4.2), Objekt::Askvaxt => prova(b.pos, El::Blixt, 3.8), Objekt::Kristall => prova(b.pos, El::Kold, 3.4), _ => {} }),
-        crate::instans::Rum::Instans(i) => for (el, q) in i.kallor() { prova(q, el, 4.2) },
+        crate::instans::Rum::Varld => o.varld.objekt_nara(p, 3., |b| {
+            if (o.borta)(b.id) { return; }
+            match b.sort {
+                Objekt::Lager => prova(b.pos, El::Eld, 0.75),
+                Objekt::Askvaxt => prova(b.pos, El::Blixt, 0.5),
+                Objekt::Kristall => prova(b.pos, El::Kold, 0.8 * b.s),
+                _ => {}
+            }
+        }),
+        crate::instans::Rum::Instans(i) => for (el, q) in i.kallor() { prova(q, el, 0.75) },
     }
     if let Some((_, el)) = fast { return Some((el, None)); }
-    let fram = vec2(sikte.x, sikte.z).normalize_or_zero();
-    for d in [0.0, 1.6, 3.0] {
-        let q = vec2(p.x, p.z) + fram * d;
-        let r = ((q.x / RUTA).floor() as i32, (q.y / RUTA).floor() as i32);
-        if let Some(el) = (o.falt)(r.0, r.1).and_then(falt_andetag) { return Some((el, Some(r))); }
-        let q3 = Vec3::new(q.x, p.y, q.y);
-        if o.mark(q3) > p.y + 2.0 { break; }
-        if p.y - o.mark(p).max(o.vatten(p)) < 4.0 && let Some(el) = o.marktyp(q3).andetag() { return Some((el, None)); }
+    let fram = Vec3::new(sikte.x, 0., sikte.z).normalize_or_zero();
+    for d in [0., 0.75, 1.5] {
+        let q = p + fram * d;
+        let y = o.mark(q).max(o.vatten(q));
+        if (p.y - y).abs() > 1.35 { continue; }
+        let r = ((q.x / RUTA).floor() as i32, (q.z / RUTA).floor() as i32);
+        let f = (o.falt)(r.0, r.1);
+        let rest = f.and_then(falt_material);
+        let Some(el) = rest.or_else(|| o.marktyp(q).material()) else { continue };
+        if inom_rackhall(o, hand, q.with_y(y + 0.1)) { return Some((el, rest.map(|_| r))); }
     }
     None
 }
@@ -80,7 +110,7 @@ pub fn hinder_av(s: Sort, p: Vec3, yaw: f32) -> Option<Hinder> {
     let l = |hx: f32, hz: f32, k: bool| Some(Hinder { klattra: k, ..Hinder::lada(p.x, p.z, hx, hz, yaw, p.y - 2.0, p.y + d.h) });
     match s { Sort::Dorr => l(1.5, 1.5, false), Sort::Ranka => l(1.5, 0.8, false), Sort::Byggmur | Sort::Byggport => l(2.0, 0.5, true), Sort::Byggtorn | Sort::Byggsmedja => l(d.r * 0.8, d.r * 0.8, true), Sort::Hjartsten => l(0.9, 0.9, false), _ => None }
 }
-/// Hur väl lungorna räcker till: mörker eller tryck.
+/// Fri glöd ger ledljus när tången hålls i handen.
 pub fn ljus(o: &Omgivning, p: Vec3, bar_eld: bool) -> bool {
     if bar_eld { return true; }
     let (cx, cz) = ((p.x / RUTA).floor() as i32, (p.z / RUTA).floor() as i32);
@@ -91,13 +121,6 @@ pub fn ljus(o: &Omgivning, p: Vec3, bar_eld: bool) -> bool {
     }
 }
 
-// Andningens kostnader. En gemensam mätare, Anden.
-pub const PUFF: f32 = 20.0;
-pub const PUST: f32 = 11.0;
-pub const ANDLADD: f32 = 17.0;
-pub const PUFFAR: u8 = 3;
-pub const PUFF_FART: f32 = 24.0;
-pub const PUFF_TID: f32 = 0.75;
 pub const SLAGTID: [f32; 3] = [0.4, 0.4, 0.75];
 pub const SLAGSKADA: [f32; 3] = [11.0, 11.0, 22.0];
 pub const MATTID: f32 = 3.0;

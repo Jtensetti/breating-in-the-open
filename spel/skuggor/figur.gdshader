@@ -105,6 +105,8 @@ void vertex() {
 	} else if (pose < 100.0) {
 		int original = ben;
 		if (ledad) { ben = ben >= 30 ? ben-30 : ben-20; }
+		bool verktyg = original == 37 || original == 38;
+		if (verktyg) { ben = 0; }
 		// 27–29 är rockens fåll, segel och flaskor. De är inte hovar.
 		if (original >= 27 && original <= 29) { ben = 0; }
 		float s1 = sin(fas), lut = 0.0, sank = 0.0, vrid = 0.0;
@@ -134,10 +136,35 @@ void vertex() {
 		} else if (hand == 4) { float u = smoothstep(0.0, 0.75, pr), d = smoothstep(0.88, 0.97, pr); if (arm) { a = mix(mix(a, 2.75, u), 0.5, d); k = mix(0.8, 0.1, d); } hv = -0.22 * u + 0.55 * d; if (ben >= 7 && ben <= 10) { a = 0.0; } }
 		else if (hand == 5) { if (arm) { a = 1.35; k = 1.0; ut = -0.3; } sank -= 0.05; }
 		else if (hand == 6) { if (ben == 4) { a = 1.2 + sin(t * 7.0) * 0.12; k = 1.55; ut = -0.25; } }
-		else if (hand == 7) { hv = -0.24 * sin(pr * PI); if (arm) { a = -0.55 * sin(pr * PI); ut = 0.5; k = 0.5; } }
-		else if (hand == 8) { hv = 0.34 * sin(pr * PI); if (arm) { a = -0.8 * sin(pr * PI); ut = 0.35; } }
-		if ((hand == 9 || hand == 10) && ledad) { lut = 0.0; sank = 0.0; }
-		if ((hand == 9 || hand == 10) && arm && ledad) {
+		// 11 = redo. 7 = fyller och 8 = använder. Rörelsen börjar först
+		// vid serverbeskedet. Verktyget och högra handen delar ett fäste.
+		bool i_hand = ledad && (hand == 7 || hand == 8 || hand == 11);
+		if ((hand == 9 || hand == 10 || i_hand) && ledad) { lut = 0.0; sank = 0.0; vrid = 0.0; }
+		if (i_hand && (ben == 4 || verktyg)) {
+			float fyll = hand == 7 ? sin(pr*PI) : 0.0;
+			float bruk = hand == 8 ? sin(PI*sqrt(pr)) : 0.0;
+			float vila = hand == 11 ? 1.0 : smoothstep(0.52,0.98,pr);
+			// Avståndet från grepp till spets är 27 cm. Spetsen vid
+			// avfyrning motsvarar karna::verktyg::grepp längs lokal +Z.
+			vec3 e = vec3(-0.28,1.078,0.02);
+			vec3 g = vec3(-0.319,0.87,0.16);
+			vec3 e1 = vec3(-0.297,1.134,0.161);
+			vec3 g1 = vec3(-0.328,1.14,0.41);
+			g1.y += -0.16*fyll + 0.033*bruk - 0.064*vila;
+			g1.z -= 0.052*bruk + 0.065*vila;
+			e1 += vec3(-0.011*fyll,-0.052*fyll-0.048*vila,-0.038*bruk-0.046*vila);
+			if (verktyg) {
+				if (original == 38) { p.y = led.y+(p.y-led.y)*(1.0-0.62*bruk); }
+				vridx(p,n,led,-0.26*fyll+0.15*bruk-0.13*vila);
+				p += g1-led;
+			} else if (original == 34) {
+				float w = clamp(dot(p-e,g-e)/dot(g-e,g-e),0.0,1.0);
+				p += mix(e1-e,g1-g,w);
+			} else {
+				float w = clamp(dot(p-led,e-led)/dot(e-led,e-led),0.0,1.0);
+				p += (e1-e)*w;
+			}
+		} else if ((hand == 9 || hand == 10) && arm && ledad) {
 			// Två händer runt en sten 52 cm framför kroppen. Bara när
 			// servern bekräftat bäraren och inget annat grepp tagit över.
 			vec3 e = vec3(sida*0.28,1.078,0.02);

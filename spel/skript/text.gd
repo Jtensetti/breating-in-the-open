@@ -105,12 +105,29 @@ const T := {
 	"kontroller": ["Tangenter och knappar", "Keys and buttons"], "aterstall": ["Återställ alla", "Reset all"], "tryck_ny": ["Tryck en ny knapp… (Esc avbryter)", "Press a new key… (Esc cancels)"], "krock": ["Den används redan till: %s. De har bytt plats.", "Already used for: %s. They have swapped."],
 	"tangent": ["Tangent eller mus", "Key or mouse"], "kontroll": ["Handkontroll", "Gamepad"], "allmant": ["Allmänt", "General"], "pa": ["På", "On"], "av": ["Av", "Off"],
 	# Handlingar
-	"a_fram": ["Framåt", "Forward"], "a_bak": ["Bakåt", "Back"], "a_vanster": ["Vänster", "Left"], "a_hoger": ["Höger", "Right"], "a_hopp": ["Hoppa, glid, klättra", "Jump, glide, climb"], "a_spring": ["Spring", "Run"], "a_slag": ["Slå", "Strike"], "a_in": ["Andas in", "Breathe in"], "a_ut": ["Andas ut", "Breathe out"], "a_parera": ["Parera", "Guard"], "a_rulla": ["Rulla undan", "Roll"], "a_anvand": ["Använd, prata, rid", "Use, talk, ride"], "a_byt": ["Byt lunga", "Switch lung"], "a_surf": ["Surfa på skölden", "Shield surf"], "a_vissla": ["Vissla på riddjur eller följeslagare", "Whistle for mount or companion"], "a_ata": ["Ät", "Eat"], "a_vaska": ["Väska och folk", "Bag and people"], "a_karta": ["Karta", "Map"], "a_chatt": ["Chatt", "Chat"], "a_meny": ["Meny", "Menu"], "a_titta_v": ["Titta åt vänster", "Look left"], "a_titta_h": ["Titta åt höger", "Look right"], "a_titta_u": ["Titta uppåt", "Look up"], "a_titta_n": ["Titta nedåt", "Look down"],
+	"a_fram": ["Framåt", "Forward"], "a_bak": ["Bakåt", "Back"], "a_vanster": ["Vänster", "Left"], "a_hoger": ["Höger", "Right"], "a_hopp": ["Hoppa, glid, klättra", "Jump, glide, climb"], "a_spring": ["Spring", "Run"], "a_slag": ["Slå", "Strike"], "a_hamta": ["Hämta material", "Gather material"], "a_bruka": ["Använd verktyg", "Use tool"], "a_parera": ["Parera", "Guard"], "a_rulla": ["Rulla undan", "Roll"], "a_anvand": ["Använd, prata, rid", "Use, talk, ride"], "a_byt": ["Växla verktyg", "Switch tool"], "a_surf": ["Surfa på skölden", "Shield surf"], "a_vissla": ["Vissla på riddjur eller följeslagare", "Whistle for mount or companion"], "a_ata": ["Ät", "Eat"], "a_vaska": ["Väska och folk", "Bag and people"], "a_karta": ["Karta", "Map"], "a_chatt": ["Chatt", "Chat"], "a_meny": ["Meny", "Menu"], "a_titta_v": ["Titta åt vänster", "Look left"], "a_titta_h": ["Titta åt höger", "Look right"], "a_titta_u": ["Titta uppåt", "Look up"], "a_titta_n": ["Titta nedåt", "Look down"],
+	# Verktygets id är materialets index + 1. Tomma händer saknar material.
+	"verktyg_0": ["Tomma händer", "Empty hands"],
+	"verktyg_1": ["Handbälg", "Hand bellows"],
+	"verktyg_2": ["Glödtång", "Ember tongs"],
+	"verktyg_3": ["Vattenflaska", "Water bottle"],
+	"verktyg_4": ["Isskopa", "Ice scoop"],
+	"verktyg_5": ["Kondensator", "Capacitor"],
+	"hamta_1": ["Ta glöd", "Gather embers"],
+	"hamta_2": ["Fyll flaskan", "Fill bottle"],
+	"hamta_3": ["Fyll isskopan", "Fill ice scoop"],
+	"hamta_4": ["Ladda kondensatorn", "Charge capacitor"],
+	"verktyg_om": ["Växla verktyg med {byt}. Vid en källa hämtar {hamta} material och väljer rätt verktyg. Sikta och använd det med {bruka}.", "Switch tools with {byt}. At a source, {hamta} gathers material and selects the right tool. Aim and use it with {bruka}."],
+	"kalla_1": ["Luft finns överallt. Prova på klockans kläpp.", "Air is all around you. Try moving the bell’s clapper."],
+	"kalla_2": ["Ta glöd från en lägereld. Torrt gräs fattar lätt eld.", "Take embers from a campfire. Dry grass catches easily."],
+	"kalla_3": ["Hämta vatten i en bäck eller sjö. Släck en brand.", "Collect water from a stream or lake. Put out a fire."],
+	"kalla_4": ["Skopa upp snö. Frys en väg över vattnet.", "Scoop up snow. Freeze a path across the water."],
+	"kalla_5": ["Ladda vid en åskväxt. Våta mål leder ström.", "Charge at a storm plant. Wet targets conduct electricity."],
 	# Flikar
 	"vaska": ["Väska", "Bag"], "tillverka": ["Tillverka", "Craft"], "karta": ["Karta", "Map"], "grupp": ["Folk och grupp", "People and group"], "klan": ["Klan och bas", "Clan and base"], "handel": ["Handel", "Trade"], "folken": ["De fyra folken", "The four peoples"],
 	"tom_vaska": ["Väskan är tom.", "Your bag is empty."], "ata": ["Ät", "Eat"], "bar": ["Bär", "Wear"], "ta_av": ["Ta av", "Take off"], "drakt": ["Dräkt", "Outfit"], "vapen": ["Vapen", "Weapon"], "inget": ["Inget", "Nothing"], "bris": ["Breeze", "Breeze"],
 	"kostar": ["Kostar", "Costs"], "gor": ["Gör", "Make"], "laga_vid": ["Mat lagas vid en lägereld. Utrustning smids i en smedja.", "Cook at a campfire. Forge gear at a smithy."],
-	"suckar": ["Antal Sigh du hittat · %d", "Sighs found · %d"], "lungor": ["Lungs", "Lungs"], "hjartan": ["Hearts", "Hearts"], "ork": ["Stamina", "Stamina"], "ande": ["Breath", "Breath"],
+	"suckar": ["Antal Sigh du hittat · %d", "Sighs found · %d"], "hjartan": ["Hjärtan", "Hearts"], "ork": ["Ork", "Stamina"],
 	"i_narheten": ["I närheten", "Nearby"], "ingen_nara": ["Ingen annan spelare är nära.", "No other player is near."], "bjud": ["Bjud in", "Invite"], "byt": ["Byt", "Trade"], "duell": ["Duell", "Duel"], "blockera": ["Blockera", "Block"], "avblockera": ["Häv blockering", "Unblock"], "rapportera": ["Anmäl", "Report"], "ja": ["Ja", "Yes"], "nej": ["Nej", "No"], "lamna": ["Lämna", "Leave"], "din_grupp": ["Din grupp", "Your group"], "ingen_grupp": ["Du är inte i någon grupp.", "You are not in a group."],
 	"kalla": ["Ta med en följeslagare", "Bring a companion"], "skicka_hem": ["Skicka hem följeslagarna", "Send companions home"], "ar_inne": ["I världen nu: %d", "In the world now: %d"],
 	"grunda_klan": ["Grunda klan", "Found clan"], "klannamn": ["Klanens namn", "Clan name"], "din_klan": ["Din klan: %s", "Your clan: %s"], "ingen_klan": ["Du är inte med i någon klan.", "You are not in a clan."], "grunda_bas": ["Ta tomten här (12 Timber, 6 Stone)", "Claim this plot (12 Timber, 6 Stone)"], "bygg": ["Bygg framför dig", "Build in front of you"], "bas_timme": ["Vi vill försvara basen klockan", "We want to defend the base at"], "baser": ["Baser i världen", "Bases in the world"], "belagra": ["Belägra", "Besiege"], "belagras": ["Belägras av %s", "Besieged by %s"], "inga_baser": ["Ingen klan har byggt än.", "No clan has built yet."],
@@ -120,22 +137,22 @@ const T := {
 	"folk_0": ["Vi smider där berget andas. Ta ett bröd medan det är varmt.", "We forge where the mountain breathes. Take a loaf while it’s warm."], "folk_1": ["Vid högvatten kan vi ro ända fram till köksfönstret.", "At high tide we can row all the way to the kitchen window."], "folk_2": ["Repet håller för två. Oftast är man två.", "The rope holds two. Most of the time there’s two."], "folk_3": ["Vi följer flocken. Ibland är det tvärtom.", "We follow the herd. Some days it’s the other way round."],
 	"allierade": ["Allierade", "Allied"], "vaksamma": ["Vaksamma", "Wary"], "fientliga": ["Fientliga", "Hostile"], "fortroende": ["Handel och gemensamma äventyr höjer förtroendet. Rån och erövring sänker det.", "Trade and shared adventures raise trust. Robbery and conquest lower it."], "overmakt": ["%s håller minst fyra Windspires. Andra folk gör 15%% mer skada mot dem.", "%s hold at least four Windspires. Other peoples deal 15%% more damage to them."],
 	"ga_in_fraga": ["Hur vill du gå in?", "How do you want to enter?"], "med_grupp": ["Utan följeslagare", "Without companions"], "med_foljare": ["Ta med följeslagare", "Bring companions"],
-	"vakna": ["Vakna", "Wake up"], "foll": ["Du tappade andan", "You lost your breath"], "foll_om": ["Någon kan hjälpa dig upp, eller så vaknar du i trygghet.", "Someone can help you up, or you can wake somewhere safe."], "ga_ut": ["Gå ut härifrån", "Leave this place"],
+	"vakna": ["Vakna", "Wake up"], "foll": ["Du föll", "You fell"], "foll_om": ["Någon kan hjälpa dig upp, eller så vaknar du i trygghet.", "Someone can help you up, or you can wake somewhere safe."], "ga_ut": ["Gå ut härifrån", "Leave this place"],
 	"meddelande": ["Skriv…", "Write…"], "skal": ["Varför? (valfritt)", "Why? (optional)"], "skicka": ["Skicka", "Send"],
 	"k_Nara": ["Nära", "Near"], "k_Folk": ["Folk", "People"], "k_Grupp": ["Grupp", "Group"], "k_Klan": ["Klan", "Clan"], "k_Varlden": ["Världen", "World"], "timme_utc": ["(UTC)", "(UTC)"], "k_Viska": ["Viskar", "Whisper"],
 	# Vad knappen gör
-	"g_oppna": ["Öppna", "Open"], "g_ta_suck": ["Ta emot ett Sigh", "Collect a Sigh"], "g_prata": ["Prata", "Talk"], "g_klattra_upp": ["Klättra upp och andas ut", "Climb up and breathe out"], "g_hjalp_upp": ["Hjälp upp", "Help up"], "g_rid": ["Hoppa upp på", "Mount"], "g_kliv_av": ["Kliv av", "Dismount"], "g_ga_in": ["Gå in i", "Enter"],
+	"g_oppna": ["Öppna", "Open"], "g_ta_suck": ["Ta emot ett Sigh", "Collect a Sigh"], "g_prata": ["Prata", "Talk"], "g_klattra_upp": ["Klättra upp till knuten", "Climb up to the knot"], "g_hjalp_upp": ["Hjälp upp", "Help up"], "g_rid": ["Hoppa upp på", "Mount"], "g_kliv_av": ["Kliv av", "Dismount"], "g_ga_in": ["Gå in i", "Enter"],
 	"el_0": ["Luft", "Air"], "el_1": ["Eld", "Fire"], "el_2": ["Vatten", "Water"], "el_3": ["Köld", "Cold"], "el_4": ["Blixt", "Lightning"],
 	"zon_0": ["Fredad himmel", "Sheltered sky"], "zon_1": ["Fredat land", "Sheltered land"], "zon_2": ["Öppet land", "Open land"], "zon_3": ["Krigszon", "War zone"], "zon_4": ["PvP och tryck i djupet", "PvP and pressure at depth"],
 	"rad_0": ["Titta omkring och gå med {fram}{vanster}{bak}{hoger}.", "Look around and walk with {fram}{vanster}{bak}{hoger}."],
-	"rad_1": ["Ställ dig vid lägerelden och tryck {in} för att andas in elden.", "Stand by the campfire and press {in} to breathe in the fire."],
-	"rad_2": ["Sikta mot det torra gräset och tryck {ut}. Elden följer vinden.", "Aim at the dry grass and press {ut}. Fire follows the wind."],
+	"rad_1": ["Vid lägerelden kan du ta glöd med {hamta}. Glödtången kommer fram av sig själv.", "Press {hamta} by the campfire to take embers. You’ll equip the tongs automatically."],
+	"rad_2": ["Sikta mot torrt gräs och använd glödtången med {bruka}. Elden följer vinden.", "Aim at dry grass and use the tongs with {bruka}. Fire follows the wind."],
 	"rad_3": ["Varm luft stiger. Hoppa in i den med {hopp}, och tryck {hopp} igen för att fälla ut vingen.", "Warm air rises. Jump into it with {hopp}, then press {hopp} again to open your wing."],
 	"rad_4": ["Du kan välja folk i menyn när du vill.", "Choose your people in the menu whenever you’re ready."],
 	"rad_5": ["Vill du till %s? Hoppa och fäll ut vingen i luften.", "Heading for %s? Jump and open your wing in the air."],
 	"rad_6": ["En Breath Pillar i %s behöver luft. Du kan ta med följeslagare in.", "A Breath Pillar in %s needs air. You can take companions inside."],
 	"rad_7": ["Alla fyra pelare andas. Vägen ner vid Old Survey är öppen.", "All four pillars breathe. The way down at Old Survey is open."],
-	"rad_8": ["Under Skeld sitter The First Breath fast. Få den på knä, klättra upp och andas ut.", "The First Breath is trapped below Skeld. Bring it to its knees, climb up and breathe out."],
+	"rad_8": ["The First Breath sitter fast under Skeld. Få den på knä och klättra upp. Välj verktyg efter knutens material.", "The First Breath is trapped below Skeld. Bring it to its knees and climb up. Choose a tool to match the knot’s material."],
 	"rad_9": ["Världen andas ut. Några dagar av ljus. Sedan börjar det om.", "The world breathes out. A few days of light. Then it begins again."],
 	# Händelser
 	"fick": ["+%s %s", "+%s %s"], "suck_hittad": ["Du har hittat ett Sigh. Totalt %s.", "A Sigh rises with you. Total found · %s"], "suck_redan": ["Det här andetaget känner du igen.", "You already know this breath."], "suck_frusen": ["Ett Sigh sitter fast i isen.", "A Sigh lies frozen in the ice."],
@@ -150,14 +167,14 @@ const T := {
 	# Folk som pratar
 	"tal_ledare_0": ["Min deg vet vad som händer under berget. När Orrek drar in luft sjunker varenda limpa.", "My dough knows what goes on under the mountain. When Orrek draws breath, every loaf sinks."],
 	"tal_ledare_1": ["The Sparkmother har spunnit fast pelaren. Stå för allt i världen inte i vattnet när hon sjunger.", "The Sparkmother has spun the pillar shut. Whatever you do, stay out of the water when she sings."],
-	"tal_ledare_2": ["Hör du? Inte ens snön viskar. The Icefather håller pelaren i sin hand. Ta med eld.", "Hear that? Not even the snow whispers. The Icefather holds the pillar in his fist. Bring fire."],
-	"tal_ledare_3": ["Åskan går runt oss numera. The Emberborn har slagit rot i pelaren. Ta med vatten. Mycket vatten.", "Thunder walks around us these days. The Emberborn has taken root in the pillar. Bring water. Lots of it."],
+	"tal_ledare_2": ["Hör du? Inte ens snön viskar. The Icefather håller pelaren i sin hand. Ta med glöd i tången.", "Hear that? Not even the snow whispers. The Icefather holds the pillar in his fist. Bring embers in your tongs."],
+	"tal_ledare_3": ["Åskan går runt oss numera. The Emberborn har slagit rot i pelaren. Fyll vattenflaskan innan du går.", "Thunder walks around us these days. The Emberborn has taken root in the pillar. Fill your water bottle before you go."],
 	"tal_ledare_4": ["Välkommen till Leth. Fyra folk vid samma bord, och allihop tror att det är fel på min våg.", "Welcome to Leth. Four peoples at one table, and every last one thinks my scales are off."],
 	"tal_ledare_5": ["Lägg inga stenar på trappan. Jag gjorde det en gång. Morgonen därpå stod trappan vid bäcken.", "Keep stones off the doorstep. I tried it once. Next morning the step was down by the brook."],
-	"tal_folk_0": ["Blöt kläderna innan du går över glöden. Men frys inte efteråt.", "Dampen your clothes before crossing the embers. Just don’t freeze afterwards."], "tal_folk_1": ["En Copperjaw blir snäll om någon rider tills den tröttnar. Det tar sin lilla tid.", "A Copperjaw turns gentle if you ride it until it tires. It takes a while."], "tal_folk_2": ["Min mormor smidde i pelarens drag. Nu får jag blåsa själv.", "My grandmother forged in the pillar's draught. Now I must blow it myself."],
-	"tal_folk_3": ["Köld på vatten blir is. Is på vatten blir väg.", "Cold on water makes ice. Ice on water makes a road."], "tal_folk_4": ["Ånga läker alla som står i den. Alla. Tänk på det i en strid.", "Steam heals all who stand in it. All. Remember that in a fight."], "tal_folk_5": ["Det sitter någon som suckar uppe på klippan. Jag når inte dit.", "Something is sighing up on the cliff. I cannot reach it."],
+	"tal_folk_0": ["Blöt kläderna innan du går över glöden. Men frys inte efteråt.", "Dampen your clothes before crossing the embers. Just don’t freeze afterwards."], "tal_folk_1": ["En Copperjaw blir snäll om någon rider tills den tröttnar. Det tar sin lilla tid.", "A Copperjaw turns gentle if you ride it until it tires. It takes a while."], "tal_folk_2": ["Min mormor smidde i pelarens drag. Nu får jag trampa bälgen själv.", "My grandmother forged in the pillar’s draught. Now I work the bellows myself."],
+	"tal_folk_3": ["Fyll isskopan i snön. Med lite tur har du snart en väg över sjön.", "Fill the ice scoop in the snow. With a little luck you’ll soon have a road across the lake."], "tal_folk_4": ["Ånga läker alla som står i den. Alla. Tänk på det i en strid.", "Steam heals all who stand in it. All. Remember that in a fight."], "tal_folk_5": ["Det sitter någon som suckar uppe på klippan. Jag når inte dit.", "Something is sighing up on the cliff. I cannot reach it."],
 	"tal_folk_6": ["Slå hårt på det som är fruset. Hårt, sa jag. Ett enda slag räcker.", "Strike hard at what is frozen. Hard, I said. One blow is enough."], "tal_folk_7": ["Bergen som går kommer förbi här på kvällarna. De bryr sig inte om att man åker med.", "The walking mountains pass here in the evenings. They do not mind passengers."], "tal_folk_8": ["Drick något varmt innan du går upp. Fjället tar den som fryser.", "Drink something warm before you climb. The fell takes those who freeze."],
-	"tal_folk_9": ["Blixten väljer den blöta. Och den i plåt.", "Lightning picks the wet one. And the one in metal."], "tal_folk_10": ["Man springer aldrig ikapp en Skerrick. Smyg, eller var fler.", "You can’t outrun a Skerrick. Sneak up, or bring friends."], "tal_folk_11": ["När världen andas ut stiger luften ur hålen i marken. Då flyger till och med jag.", "When the world breathes out, air rises from the holes in the ground. Then even I can fly."],
+	"tal_folk_9": ["Jag laddar min kondensator vid åskväxten. Sen håller jag mig torr. Blixten väljer den blöta.", "I charge my capacitor at the storm plant. Then I stay dry. Lightning picks the wet one."], "tal_folk_10": ["Man springer aldrig ikapp en Skerrick. Smyg, eller var fler.", "You can’t outrun a Skerrick. Sneak up, or bring friends."], "tal_folk_11": ["När världen andas ut stiger luften ur hålen i marken. Då flyger till och med jag.", "When the world breathes out, air rises from the holes in the ground. Then even I can fly."],
 	"tal_folk_12": ["Karavanerna betalar bäst när vägen är farlig.", "Caravans pay best when the road is dangerous."], "tal_folk_13": ["Jag har sålt till alla fyra folken i dag. De klagar på samma saker.", "I have sold to all four peoples today. They complain about the same things."], "tal_folk_14": ["Har du varit nere i mörkret? Inte jag heller. Men de som kommer upp betalar bra.", "Have you been down in the dark? Nor have I. But those who come back up pay well."],
 }
 func t(k: String, arg: Array = []) -> String:
@@ -165,6 +182,10 @@ func t(k: String, arg: Array = []) -> String:
 		return "[" + k + "]"
 	var s: String = T[k][sprak]
 	return s % arg if arg.size() > 0 and s.contains("%") else s
+func verktyg(id: int, j: Dictionary) -> String:
+	var namn := t("verktyg_%d" % id)
+	if id < 2: return namn
+	return "%s  %d/%d" % [namn, j.mangd[id - 1], j.kapacitet]
 func finns(k: String) -> bool:
 	return T.has(k)
 func byt(n: int) -> void:

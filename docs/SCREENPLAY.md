@@ -60,7 +60,7 @@ Låt 02c avbrytas om tyget rycks bort. När fästet håller får Mara ena handen
 
 *Klockans läsida. Bildserie B. ES-02 och ES-05.*
 
-När vinden tar i seglet går kläppen en handsbredd för kort om motvikten hänger lågt. Titta från sidan. Den sista biten går att vinna med luft, tyngd i linan eller genom att klättra upp och flytta anslaget. Någon kan redan ha gjort det.
+När vinden tar i seglet går kläppen en handsbredd för kort om motvikten hänger lågt. Titta från sidan. Den sista biten går att vinna med ett tryck på handbälgen, tyngd i linan eller genom att klättra upp och flytta anslaget. Någon kan redan ha gjort det.
 
 Under räcket går en rad grunda bokstäver. Den som böjer sig ned ser kalken i fårorna. Erbjud samma inskrift i läsbar form när räcket undersöks.
 
@@ -345,7 +345,7 @@ Vid sista avsatsen ligger en rad småstenar. De rullar mot varandra, stannar och
 | Tyngden förskjuts | Ett svep kan ta i stödet eller bron kan belastas. Axeln sjunker när knät tar mark. | Om kolossen hittar balansen får gruppen se var vikten tog vägen och förbereda nästa försök. |
 | Vägen går över handen | En följeslagare håller en fånglina. Den som arbetat vid fotsteget i The Deep Jury kan känna igen ett grepp under kanten. | En utsträckt hand kan missa. Någon nära skuldran kan fortfarande välja att vända. |
 | Banden lossnar | Öppna fyra olika förseglingar med tillgängliga material och tyngder. På marken syns hur varje öppning ändrar draget i andras rep. | När kolossen reser sig igen sitter ett redan frigjort band löst. Den som kommit sent får en verklig uppgift vid nästa knäfall. |
-| Det fjärde ger efter | En liten tystnad. Bröstet får plats att röra sig. Håll en luftväg öppen och hjälp andetaget fram, själva eller med en förberedd tryckkammare. | En spärrad passage måste gå att röja igen. Ett trasigt redskap får inte ta bort den sista utvägen. |
+| Det fjärde ger efter | En liten tystnad. Bröstet får plats att röra sig. Håll en luftväg öppen och hjälp andetaget fram med handbälgar eller en förberedd tryckkammare. | En spärrad passage måste gå att röja igen. Ett trasigt redskap får inte ta bort den sista utvägen. |
 
 | Rad | Kort anrop från en följeslagare | EN | SV |
 |---|---|---|---|

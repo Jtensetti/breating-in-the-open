@@ -1,7 +1,7 @@
 extends Node
 ## Spelar ljuden och musiken som klient/src/ljud.rs räknar fram.
 const HZ := 32000
-const STYRKA := {"steg": -14.0, "svep": -9.0, "klick": -10.0, "skott": -4.0, "dov": -5.0, "tal": -6.0, "andas_tomt": -8.0, "vinge": -5.0, "tung": 2.0, "ring": 4.0, "fall": 4.0, "blixt": 2.0, "kross": 2.0}
+const STYRKA := {"steg": -14.0, "svep": -9.0, "klick": -10.0, "skott": -4.0, "dov": -5.0, "tal": -6.0, "vinge": -5.0, "tung": 2.0, "ring": 4.0, "fall": 4.0, "blixt": 2.0, "kross": 2.0}
 var ljud := {}
 var rymd: Array[AudioStreamPlayer3D] = []
 var platta: Array[AudioStreamPlayer] = []

@@ -4,31 +4,33 @@
 
 ## P-01 · En växande kropp och en växande samling kunskap
 
-I [data.rs](../karna/src/data.rs) ger dagens progression en förbättring per tre insamlade enheter. Liv och ork växer länge medan lungorna stannar på tre. I [serverns utdelning](../server/src/hjarta.rs) ger dessutom den första segern i varje instans och cykel framsteg. När världens yta växer måste spelet skilja på det spelaren hittat, den kroppsliga fördelen och värdet av en ny upptäckt. Annars belönar varje ny ö redan starka spelare med ännu större avstånd till gruppens nykomling.
+I [data.rs](../karna/src/data.rs) ger dagens progression en förbättring per tre insamlade enheter. Liv och ork växer länge. Verktygens kapacitet når en gräns vid fem portioner. I [serverns utdelning](../server/src/hjarta.rs) ger dessutom den första segern i varje instans och cykel framsteg. När världens yta växer måste spelet skilja på det spelaren hittat, den kroppsliga fördelen och värdet av en ny upptäckt. Annars belönar varje ny ö redan starka spelare med ännu större avstånd till gruppens nykomling.
 
 **Första förslaget för Sigh.** Behåll öppningen i dagens ordning. Ett fynd får ett unikt ursprung och ett tillfälle. Hittas samma föremål igen efter ny serverstart eller i ett överlappande landskapsavsnitt händer ingenting med kroppen. Att föra någon annan till fyndet är fortfarande värdefullt. Gästen gör en egen observation och kan i sin tur öppna vägen åt andra.
 
-| Samlade framsteg | Hearts | Lungs | Stamina | Vad spelaren kan pröva |
+| Samlade framsteg | Hearts | Portioner per verktyg | Stamina | Vad spelaren kan pröva |
 |---|---:|---:|---:|---|
-| 0–2 | 5 | 1 | 100 | Låna redskap, fånga eld, flyga på uppvind och välja en landningsplats. |
-| 3–5 | 6 | 1 | 100 | En längre resa till fots utan att en mindre miss avgör allt. |
-| 6–8 | 6 | 2 | 100 | Ta med vatten och köld eller eld och vatten på samma färd. |
-| 9–11 | 6 | 2 | 120 | Ta den högre vägen, hämta en stång eller häng kvar vid en sidofena. |
-| 12–14 | 7 | 2 | 120 | Våga ta en farligare arbetsposition åt en vän. |
-| 15–17 | 7 | 3 | 120 | Planera en tredje reaktion eller hålla en lunga tom för vind. |
-| 18 och fler | 7 | 3 | 140 | Kroppens grundvärden har nått provgränsen. Nya fynd ger andra vägar, kunskap och hantverk. |
+| 0–2 | 5 | 3 | 100 | Ta glöd med tången, flyga på uppvind och välja en landningsplats. |
+| 3–5 | 6 | 3 | 100 | En längre resa till fots utan att en mindre miss avgör allt. |
+| 6–8 | 6 | 4 | 100 | Bära en fjärde portion vatten till ett långt lyft vid gjuteriet. |
+| 9–11 | 6 | 4 | 120 | Ta den högre vägen, hämta en stång eller häng kvar vid en sidofena. |
+| 12–14 | 7 | 4 | 120 | Våga ta en farligare arbetsposition åt en vän. |
+| 15–17 | 7 | 5 | 120 | Spara en femte portion till återvägen genom passet. |
+| 18 och fler | 7 | 5 | 140 | Kroppens grundvärden har nått provgränsen. Nya fynd ger andra vägar, kunskap och hantverk. |
 
-Detta är en gräns för medfödd stridsstyrka i den föreslagna standardvärlden. Världens innehåll, upptäckter och befolkning har ingen motsvarande gräns. Skydd, tillfälliga hjärtan, lånad utrustning och resurskostnader mäts separat. En ny spelare med en enda lunga måste kunna utföra ett avgörande handgrepp i samtliga kärnmöten.
+Alla fem verktyg går att använda från början. Vid sex och femton frön ökar kapaciteten hos tången, flaskan, skopan och kondensatorn med en portion vardera. Den nya platsen ska fyllas vid en källa. Handbälgen tar alltid fri luft. Varken bälgens funktion eller möjligheten att bära flera verktyg kräver ett fynd.
+
+Tabellen anger en föreslagen gräns för kroppens stridsstyrka i standardvärlden. Världens innehåll, upptäckter och befolkning har ingen motsvarande gräns. Skydd, tillfälliga hjärtan, lånad utrustning och resurskostnader mäts separat. En ny spelare med grundverktygen måste kunna utföra ett avgörande handgrepp i samtliga kärnmöten.
 
 **Vad händer vid fynd 19?** Spelaren ser i en spegling hur vattenlinjen gick före The Still Accord. På samma höjd en dagsmarsch bort finns en dold landningshylla. På hemvägen kan spelaren rita in den, sälja en avskrift eller sätta upp ett märke åt andra. Vid fynd 20 kan belöningen i stället vara en sång som ett djur besvarar eller en gjutteknik. Nya områden behöver lokala samband som motiverar resan också efter kroppens sista förbättring.
 
-**Trycket i The Underfold.** Pröva tre tydliga djupband. För varje band inåt kan ett ordinarie hjärta förseglas efter en hörbar inandning och en synlig varning. Behåll minst två hela hjärtans kapacitet. En spelare med fem Hearts och 87 i hälsa som går in i andra bandet har alltså högst 60 i hälsa. Den som bara har 9 kvar behåller sina 9. En tryckficka öppnar alla platser igen utan att automatiskt fylla dem. Borrowed Heart ger en separat tillfällig plats och tar aldrig bort förseglingen. Håll isär ljus och säkerhet. En Coldwick på en pil eller ett lysande frö gör en väg synlig för båda sidor. Bara en utmärkt tryckficka ger skydd enligt S-02. Testa också att slocknad lykta, inloggning och ett byte av lager inte förseglar samma plats två gånger.
+**Trycket i The Underfold.** Pröva tre tydliga djupband. För varje band inåt kan ett ordinarie hjärta förseglas efter ett hörbart tryckskifte och en synlig varning. Behåll minst två hela hjärtans kapacitet. En spelare med fem Hearts och 87 i hälsa som går in i andra bandet har alltså högst 60 i hälsa. Den som bara har 9 kvar behåller sina 9. En tryckficka öppnar alla platser igen utan att automatiskt fylla dem. Borrowed Heart ger en separat tillfällig plats och tar aldrig bort förseglingen. Håll isär ljus och säkerhet. En Coldwick på en pil eller ett lysande frö gör en väg synlig för båda sidor. Bara en utmärkt tryckficka ger skydd enligt S-02. Testa också att slocknad lykta, inloggning och ett byte av lager inte förseglar samma plats två gånger.
 
 **Migrering kräver beslut före kodändring.** Behåll tidigare totalt antal och vunna upptäckter. Beräkna härledda grundvärden vid inläsning av en kopia, dokumentera alla sänkta värden och låt ägaren återställa sin ursprungliga värld. Om äldre data bara innehåller ett totalvärde får inga specifika observationer eller titlar hittas på. Spelare ska kunna granska hur tidigare framsteg räknats. Se [AGANDE](AGANDE.md).
 
 ## P-02 · Utrustning, skolning och synlig skicklighet
 
-**Två platser.** Kropp och hand kan blandas mellan alla fyra skolor. En tung kropp och en båge fungerar. När gruppen tar skydd kan personen lägga ned bågen och hämta en hammare. Redskap som hittas i miljön får bäras och användas direkt. En ändring i den egna utrustade uppsättningen kräver att spelaren kommit ur strid. Allt som lagrats i världen, från en bunden sten till en brinnande bro, lever vidare vid bytet.
+**Två platser.** Kropp och hand kan blandas mellan alla fyra skolor. En tung kropp och en båge fungerar. När gruppen tar skydd kan personen lägga ned bågen och hämta en hammare. Redskap som hittas i miljön får bäras och användas direkt. Byte av utrustad rustning eller vapen kräver att spelaren kommit ur strid. Att ta fram ett annat verktyg med Tab fungerar även under strid. Allt som lagrats i världen, från en bunden sten till en brinnande bro, lever vidare vid bytet.
 
 **Fördjupning.** I hembyarnas verkstäder kan spelaren pröva samtliga skolor på lånade redskap. Första valet är fritt. Ett senare byte av aktiv skolning tar i första provet 60 sekunder vid en bemannad arbetsbänk och två enheter av en lokal råvara. Avbryt före sista momentet utan kostnad. Bekräfta ny skolning och materialåtgång i samma varaktiga händelse. Lärda grepp finns kvar i journalen. Att återvända kräver ingen ny utbildningsserie.
 
@@ -62,7 +64,7 @@ Följ [SOCIAL](SOCIAL.md) för skaderätt, skydd och märkning. Beräkna först 
 | Jämförelse | Önskat utslag | Om resultatet uteblir |
 |---|---|---|
 | Plain mot Deepforged, samma spelare och samma övningsmål i 60 s | Högst 20 % skillnad i ren skada med jämförbar mekanik och lika många träffar. | Sänk passiv skada och flytta värdet till villkorade handgrepp. |
-| Ny deltagare jämte erfaren grupp i The Bellfoundry | En vagnsbroms, kylning eller reflex från nybörjaren ändrar mätbart förloppet. | Gör uppgiften åtkomlig med en lunga och flytta fysisk placering innan ny utrustning läggs till. |
+| Ny deltagare jämte erfaren grupp i The Bellfoundry | En vagnsbroms, kylning eller reflex från nybörjaren ändrar mätbart förloppet. | Gör uppgiften åtkomlig med grundverktygen och flytta fysisk placering innan ny utrustning läggs till. |
 | Veteran i regn mot en sämre utrustad skytt | Ledande metall har en påtaglig kostnad som kan förebyggas genom positionering. | Visa ledningsvägen bättre och pröva terrängen utan väder. |
 | Två identiska kroppar med 18 respektive 180 fynd | Samma maximal hälsa, ork och skaderätt vid identisk utrustning och situation. | Sök efter indirekt styrka från samlarpoäng och gamla bonusar. |
 

@@ -29,7 +29,7 @@ Bygg en av de här platserna i enkel geometri. Ta bort namnskyltarna och låt n�
 Klockans insida är blank där kläppen brukar ta. Slitaget ligger en bit från dess nuvarande ytterläge. En nött ögla sitter på draglinan. Vattenhjulets våta paddlar visar när bäcken senast drev det. Vid en brusten rem kan hjulet snurra utan att lodet rör sig.
 
 1. Vid normal vind når kläppen nästan fram i utgångsläget. Prova vad som händer när en fylld korg hängs i öglan. Låt en för tung korg dra anslaget förbi rätt läge. En blöt korg som långsamt töms kan passera rätt läge av sig själv.
-2. Rikta en utandning mot kläppen. Vinkeln, vindfånget och det verkliga avståndet till klockan avgör om något hörs. Låt en kamrat fånga linan i farten.
+2. Rikta handbälgens pip mot kläppen. Vinkeln, vindfånget och det verkliga avståndet till klockan avgör om något hörs. Låt en kamrat fånga linan i farten.
 3. Ställ dig på undersidan av stigen och gör ingenting. Är det lugnt kan nästa klocka höras nedifrån. Om båda är tysta finns räckets inristning och en strimma solljus genom den öppna klykan.
 
 En faktisk träff ska kunna inträffa utan åskådare. En resenär som kommer sent kan se pendlingen klinga av. Vid återkomst efter lång tid har den stannat. Besökaren kan undersöka märket i metallen. Lägg ingen osynlig hand på repet för att förbereda nästa nykomling.
@@ -160,7 +160,7 @@ Först ser man två småstenar rulla mot varandra. Den som ser en vän resa sig 
 | Yta | Innan | Under arbetet | När en sak går fel |
 |---|---|---|---|
 | Hand | Veck och mossa ger verkliga avsatser. Öppning mellan fingrarna visar underlaget längre ned. | Vid knäfallet förändras vinkeln. Grepp och tyngd följer varje rörlig del. | En tappad klättrare kan nå en lägre hand eller en utlagd lina. Ingen återgång till den gamla världspunkten. |
-| Axel | En blank fåra följer varje band. Kanterna skiljer is, hetta, slagg och ledande material åt. | Markgruppen kan se varifrån en leverans behöver komma. Förbrukade doser lämnar tomma bärare. | Nytt material måste hämtas eller en fysisk alternativ väg ordnas. Låt tidigare lösa band förbli lösa inom försöket. |
+| Axel | En blank fåra följer varje band. Kanterna skiljer is, hetta, slagg och ledande material åt. | Markgruppen kan se varifrån en leverans behöver komma. Flaskan eller skopan följer med bäraren även när den är tom. | Nytt material måste hämtas eller en fysisk alternativ väg ordnas. Låt tidigare lösa band förbli lösa inom försöket. |
 | Bröst | Mossan är platt närmast spännet. Små skärvor ligger kvar i vecken. | När trycket släpper vecklar ytan ut sig. Uppvinden kan ta med sig en lös skärva. | Stannar luften i en spärrad passage återstår en uppgift även efter det sista bandet. |
 | Vägen ut | En stadig avsats går att se redan under bestigningen. | När varelsen stiger flyttar sig handen förbi avsatsen. | Erbjud en säker väg från kvarvarande lägen även för den som kom sist eller tappat sitt redskap. |
 

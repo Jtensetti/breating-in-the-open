@@ -10,7 +10,7 @@ pub const NARA: f32 = 1.9;
 const TAPPAR: f32 = 2.6;
 /// Händerna räcker till en sak i taget.
 pub const SLAPPER: u16 =
-    knapp::SLAG | knapp::IN | knapp::UT | knapp::PARERA | knapp::RULLA | knapp::HOPP;
+    knapp::SLAG | knapp::FYLL | knapp::BRUKA | knapp::PARERA | knapp::RULLA | knapp::HOPP;
 const MJUKT: f32 = 0.24;
 const LUFTTID: f32 = 8.0;
 const INANDNING: f32 = 24.0;

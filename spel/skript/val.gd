@@ -6,11 +6,11 @@ const FIL := "user://installningar.cfg"
 var v := {"sprak": 0, "volym": 0.8, "musik": 0.6, "kanslighet": 1.0, "vand_y": false, "grafik": 1, "sikt": 1, "helskarm": false, "vsync": true, "textstorlek": 1.0, "mindre_rorelse": false, "rorelseoskarpa": 0.0, "farger": false, "vaxla_spring": false, "vaxla_parera": false, "visa_natlage": false, "visa_rad": false, "sjal": 0, "sjalar": {}, "namn": "", "adress": "127.0.0.1:7777"}
 var kontroll := false   # senaste inmatningen kom från handkontroll
 
-const HANDLINGAR := ["fram", "bak", "vanster", "hoger", "hopp", "spring", "slag", "in", "ut", "parera", "rulla", "anvand", "byt", "surf", "vissla", "ata", "vaska", "karta", "chatt", "meny", "titta_v", "titta_h", "titta_u", "titta_n"]
+const HANDLINGAR := ["fram", "bak", "vanster", "hoger", "hopp", "spring", "slag", "hamta", "bruka", "parera", "rulla", "anvand", "byt", "surf", "vissla", "ata", "vaska", "karta", "chatt", "meny", "titta_v", "titta_h", "titta_u", "titta_n"]
 # t = tangent, m = musknapp, k = kontrollknapp, a = kontrollaxel [axel, riktning]
 const STANDARD := {
 	"fram": [["t", KEY_W], ["a", JOY_AXIS_LEFT_Y, -1]], "bak": [["t", KEY_S], ["a", JOY_AXIS_LEFT_Y, 1]], "vanster": [["t", KEY_A], ["a", JOY_AXIS_LEFT_X, -1]], "hoger": [["t", KEY_D], ["a", JOY_AXIS_LEFT_X, 1]],
-	"hopp": [["t", KEY_SPACE], ["k", JOY_BUTTON_A]], "spring": [["t", KEY_SHIFT], ["k", JOY_BUTTON_LEFT_STICK]], "slag": [["m", MOUSE_BUTTON_LEFT], ["k", JOY_BUTTON_X]], "in": [["t", KEY_Q], ["a", JOY_AXIS_TRIGGER_LEFT, 1]], "ut": [["m", MOUSE_BUTTON_RIGHT], ["a", JOY_AXIS_TRIGGER_RIGHT, 1]],
+	"hopp": [["t", KEY_SPACE], ["k", JOY_BUTTON_A]], "spring": [["t", KEY_SHIFT], ["k", JOY_BUTTON_LEFT_STICK]], "slag": [["m", MOUSE_BUTTON_LEFT], ["k", JOY_BUTTON_X]], "hamta": [["t", KEY_Q], ["a", JOY_AXIS_TRIGGER_LEFT, 1]], "bruka": [["m", MOUSE_BUTTON_RIGHT], ["a", JOY_AXIS_TRIGGER_RIGHT, 1]],
 	"parera": [["t", KEY_F], ["k", JOY_BUTTON_LEFT_SHOULDER]], "rulla": [["t", KEY_CTRL], ["k", JOY_BUTTON_B]], "anvand": [["t", KEY_E], ["k", JOY_BUTTON_Y]], "byt": [["t", KEY_TAB], ["k", JOY_BUTTON_RIGHT_SHOULDER]], "surf": [["t", KEY_C], ["k", JOY_BUTTON_RIGHT_STICK]], "vissla": [["t", KEY_V], ["k", JOY_BUTTON_DPAD_DOWN]], "ata": [["t", KEY_R], ["k", JOY_BUTTON_DPAD_UP]],
 	"vaska": [["t", KEY_I], ["k", JOY_BUTTON_DPAD_RIGHT]], "karta": [["t", KEY_M], ["k", JOY_BUTTON_BACK]], "chatt": [["t", KEY_ENTER], ["k", JOY_BUTTON_DPAD_LEFT]], "meny": [["t", KEY_ESCAPE], ["k", JOY_BUTTON_START]],
 	"titta_v": [["t", KEY_LEFT], ["a", JOY_AXIS_RIGHT_X, -1]], "titta_h": [["t", KEY_RIGHT], ["a", JOY_AXIS_RIGHT_X, 1]], "titta_u": [["t", KEY_UP], ["a", JOY_AXIS_RIGHT_Y, -1]], "titta_n": [["t", KEY_DOWN], ["a", JOY_AXIS_RIGHT_Y, 1]],
@@ -27,8 +27,12 @@ func _ready() -> void:
 			if typeof(x) == typeof(v[k]) or (x is float and v[k] is int):
 				v[k] = x
 		for h in HANDLINGAR:
-			if not c.has_section_key("tangenter", h): continue
-			var b = c.get_value("tangenter", h)
+			# Behåll även egna knappar från äldre inställningsfiler.
+			var nyckel: String = h
+			if not c.has_section_key("tangenter", h):
+				nyckel = {"hamta": "in", "bruka": "ut"}.get(h, h)
+			if not c.has_section_key("tangenter", nyckel): continue
+			var b = c.get_value("tangenter", nyckel)
 			if b is Array and b.size() == 2:
 				bindningar[h] = b
 	elif not OS.get_locale_language() in ["sv", "nb", "nn", "no", "da"]:
@@ -92,7 +96,7 @@ func handelse(b: Array) -> InputEvent:
 func _kartlagg() -> void:
 	for h in HANDLINGAR:
 		if not InputMap.has_action(h):
-			InputMap.add_action(h, 0.25 if h in ["in", "ut"] else 0.18)
+			InputMap.add_action(h, 0.25 if h in ["hamta", "bruka"] else 0.18)
 		InputMap.action_erase_events(h)
 		for b in bindningar[h]:
 			InputMap.action_add_event(h, handelse(b))

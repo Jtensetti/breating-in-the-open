@@ -2,13 +2,13 @@
 
 ![Veyr i tre höjder](art/layers.webp)
 
-**Design för etapp 1.** Världen har fastnat mitt i ett andetag. Du kan flytta det som saknas från en plats till en annan. Varje gång du öppnar en väg förändras också någon annans förutsättningar att resa, försörja sig eller slåss. [VISION](VISION.md) beskriver varför, [GAP_ANALYSIS](GAP_ANALYSIS.md) vad som ännu saknas.
+**Design från etapp 1, med verktygsregler för etapp 2.** Världen har fastnat mitt i ett andetag. Du kan flytta det som saknas från en plats till en annan. Varje gång du öppnar en väg förändras också någon annans förutsättningar att resa, försörja sig eller slåss. [VISION](VISION.md) beskriver varför, [GAP_ANALYSIS](GAP_ANALYSIS.md) vad som ännu saknas.
 
 ## G-01 · Från sten till världskrig
 
 | Tidsrymd | Fråga spelaren ställer | Beslut som ska fungera i spel |
 |---|---|---|
-| Sekunder | Vad kan jag få att röra sig? | Sikta på ytan, ta en dos, välj riktning, avvakta vinden eller blås nu. En vän kan hinna ändra underlaget. |
+| Sekunder | Vad kan jag få att röra sig? | Rikta bälgen mot ytan. Vänta in vinden eller tryck ihop bälgen nu. En vän kan hinna ändra underlaget. |
 | Minuter | Hur kommer jag upp dit? | Växla mellan att gå, klättra, simma, bygga ett avstamp, glida, rida eller hjälpa någon före. Misslyckandet landar så ofta som möjligt på en ny väg. |
 | En utflykt | Vilka behöver jag och vad får vi med oss hem? | Välj utifrån terräng, hot, last och förtroende. Ett rykte kan betala sig bättre än en full väska. |
 | En kväll | Vem kan vi lita på efteråt? | Dela en expedition, rädda en främmande last eller skydda er egen. En ändrad allians kan stänga en bra återväg utan att döda expeditionen. |
@@ -22,8 +22,8 @@ Tiderna är observationspunkter. Spelaren kan gå direkt till kanten. Den som st
 | Tid | Konkret förlopp | Annan möjlighet | Vad vi mäter |
 |---|---|---|---|
 | 0–3 min | En Pibble rätar till en oordnad strand. En bit bort försöker Mara Finch spänna upp ett segel. | Följ skuggan av ett stort djur över stigen. | Riktar sig spelaren mot något före första hjälpraden? |
-| 3–8 min | Vind vrider seglet. En tom lunga räcker för att hjälpa. Vid elden går det att ta värme till fuktig tvätt. | Blås på ett löv, läs strömmen och följ det nedför bäcken. | Går det att förutse vart en andra utandning tar vägen? |
-| 8–15 min | The Tuning Gate hörs för svagt. Sätt kläppen i rörelse genom luft, rep eller en vikt. | Lämna klockan, lyssna efter motklangen under marken. | Registrera kropp, riktning, upphängning och svar från nedre ön. Ingen obligatorisk dialog. |
+| 3–8 min | Vind vrider seglet. Rikta handbälgen mot duken. Med glödtången kan du få fyr i kaminen vid torklinan. | Rikta bälgen mot ett löv, läs strömmen och följ det nedför bäcken. | Går det att förutse vart nästa tryck på bälgen för lövet? |
+| 8–15 min | The Tuning Gate hörs för svagt. Sätt kläppen i rörelse med handbälg, rep eller vikt. | Lämna klockan, lyssna efter motklangen under marken. | Registrera kropp, riktning, upphängning och svar från nedre ön. Ingen obligatorisk dialog. |
 | 15–25 min | Se de fyra hemländernas resande på marknaden. Provbär lånade redskap och välj folk innan färd till The Reach. | Följ en flyttbar ö och prova en räddningslina. | Kan spelaren skilja politisk anknytning från yrkesval? |
 | 25–40 min | Ta uppvind över torrt gräs, glid mot hemleden och försök närma dig en Brindlehorn. | Åk som gäst på färjan eller klättra ned via en rastavsats och flodstig. | Är en ny resenär fortfarande trygg om orken tar slut? |
 | 40–60 min | Följ betesdjur, tillverka något vid en eld eller hjälp en handelsresande. | Res med en vän ur ett annat folk till Leth. | Fråga efter två planer för nästa kväll. Markera om de kom från spelaren själv. |
@@ -36,7 +36,7 @@ En handling tar avstamp i ett **föremål, en kropp eller en yta**. Bestäm för
 
 | Händelse | Världens svar | Möjlig användning långt från träningsplatsen |
 |---|---|---|
-| Eld flyttas från en gryta | Lokalt bränsle, värme och återtändning förändras. Gräs kan ge uppvind. | Locka fram en värmesökande varelse eller ge ett segel sista lyftet. |
+| Glöd flyttas med tång från en härd | Lokalt bränsle, värme och återtändning förändras. Gräs kan ge uppvind. | Locka fram en värmesökande varelse eller ge ett segel sista lyftet. |
 | Vatten möter värme | Ånga följer draget och läker alla den berör. | Läk en fiende av misstag, styr sedan plymen med en dörr. |
 | Köld möter vatten | Bärande is behöver yta, tjocklek och brottgräns. | Staga en trasig vagn eller låt tyngden bryta igenom under en förföljare. |
 | En frusen kropp träffas tungt | 2,5 gånger grundskadan, knuff och tillfälligt skydd mot omfrysning. | Ramma med en tung kropp när vapnet tappats. Lätt träff ska inte få samma utfall. |
@@ -45,7 +45,9 @@ En handling tar avstamp i ett **föremål, en kropp eller en yta**. Bestäm för
 
 **Världens korta andetag** märks i vind, uppvindar och rörliga väggar. Håll samma fas för alla deltagare och låt tyg och växter varsla före vändningen. **Världens långa cykel** gäller det gemensamma tillståndet i G-06. Att stå och vänta på nästa vind får aldrig vara den enda vägen vidare.
 
-Ingen handling ger dubbelt utbyte genom att två spelare tar samma dos från en ändlig källa. Naturliga sjöar behöver inte tömmas för att en spelare fyller lungorna. En brasa, ett lagrat kärl eller en redan flyttad sten behöver ett entydigt lokalt tillstånd. Miljöskada och förändringar av allmän passage följer samma skydd som direkt strid.
+**Samma verktyg för alla.** Spelare, invånare, följeslagare och testrobotar behöver en fysisk källa och rätt verktyg enligt [C-01](COMBAT.md). En invånare som ska släcka med vatten behöver hitta en källa, fylla flaskan, nå fram och faktiskt träffa branden. Den som bara har luft kan i stället öppna en lucka eller använda en bälg. Vind kan göra elden värre.
+
+Två personer som samtidigt försöker ta den sista glöden får tillsammans högst den mängd som finns. En sjö räcker för att fylla många flaskor. En brasa, ett lagrat kärl eller en redan flyttad sten behöver ett entydigt lokalt tillstånd. Miljöskada och förändringar av allmän passage följer samma skydd som direkt strid.
 
 ## G-04 · Tre prov som korsar dokumentgränser
 

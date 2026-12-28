@@ -656,7 +656,7 @@ func antal(sak: int) -> int:
 func saknamn(s: int) -> String: return spel.tabeller.saker[s].namn[Text.sprak] if spel.tabeller.saker.has(s) else "?"
 func _flik_vaska() -> void:
 	var j: Dictionary = spel.forut; var m: Dictionary = spel.mer
-	innehall.add_child(_text("%s   %s %d   %s %d   %s %d   %s %d" % [m.get("namn", ""), Text.t("hjartan"), int(ceil(j.maxhp / 20.0)), Text.t("ork"), j.maxork, Text.t("ande"), j.maxande, Text.t("lungor"), j.lungor.size()], 15, TURKOS))
+	innehall.add_child(_text("%s   %s %d   %s %d   ·   %s" % [m.get("namn", ""), Text.t("hjartan"), int(ceil(j.maxhp / 20.0)), Text.t("ork"), j.maxork, Text.verktyg(j.verktyg, j)], 15, TURKOS))
 	innehall.add_child(_text(Text.t("suckar", [m.get("suckar", []).size()]), 14, Color(LJUS, 0.7)))
 	for k in [["drakt", 0], ["vapen", 1]]:
 		var s = m.get(k[0])
@@ -677,6 +677,13 @@ func _flik_vaska() -> void:
 		if d.utr.size() > 0: r.append(_knapp(Text.t("bar"), func(): spel.kmd({"Utrusta": id})))
 		l.add_child(_hrad(r))
 	if n == 0: l.add_child(_text(Text.t("tom_vaska"), 16, Color(LJUS, 0.6)))
+	l.add_child(HSeparator.new())
+	l.add_child(_text(Val.fyll(Text.t("verktyg_om")), 15, TURKOS))
+	for id in range(1, 6):
+		var namn := _text(Text.verktyg(id, j), 15, Color("f5d399") if id == j.verktyg else LJUS)
+		var tips := _text(Text.t("kalla_%d" % id), 15, Color(LJUS, 0.8))
+		tips.size_flags_stretch_ratio = 2.0
+		l.add_child(_hrad([namn, tips]))
 func _flik_tillverka() -> void:
 	innehall.add_child(_text(Text.t("laga_vid"), 14, Color(LJUS, 0.7)))
 	var l := _rulle(420); innehall.add_child(l.get_meta("rulle"))

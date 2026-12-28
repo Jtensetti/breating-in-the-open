@@ -179,18 +179,18 @@ pub fn recept() -> Vec<(Sak, Vec<(Sak, u16)>)> {
 /// Inriktningarna. Summan av det du bär, aldrig ett låst val.
 pub const INRIKTNING: [[&str; 2]; 4] = [["Ward", "Ward"], ["Weaver", "Weaver"], ["Windshot", "Windshot"], ["Steamer", "Steamer"]];
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub struct Egenskaper { pub skada: f32, pub skydd: f32, pub ande: f32, pub andladd: f32, pub puffkraft: f32, pub rackvidd: f32, pub lakning: f32, pub blick: f32, pub metall: bool, pub parera: f32 }
+pub struct Egenskaper { pub skada: f32, pub skydd: f32, pub handlag: f32, pub verkanskraft: f32, pub rackvidd: f32, pub lakning: f32, pub blick: f32, pub metall: bool, pub parera: f32 }
 pub fn egenskaper(drakt: Option<Sak>, vapen: Option<Sak>) -> Egenskaper {
-    let mut e = Egenskaper { skada: 1.0, skydd: 0.0, ande: 100.0, andladd: 1.0, puffkraft: 1.0, rackvidd: 1.0, lakning: 1.0, blick: 1.0, metall: false, parera: 0.25 };
+    let mut e = Egenskaper { skada: 1.0, skydd: 0.0, handlag: 1.0, verkanskraft: 1.0, rackvidd: 1.0, lakning: 1.0, blick: 1.0, metall: false, parera: 0.25 };
     for s in [drakt, vapen].into_iter().flatten() {
         let Some((i, p, n)) = s.utr() else { continue };
         let n = n as f32 + 1.0;
         match (i, p) {
             (0, 0) => { e.skydd += 0.12 + 0.07 * n; e.metall = true; e.blick += 2.0; }
             (0, _) => { e.skada += 0.2 * n; e.parera += 0.05 * n; e.blick += 1.0; }
-            (1, 0) => { e.ande += 25.0 * n; e.andladd += 0.15 * n; }
-            (1, _) => { e.puffkraft += 0.18 * n; }
-            (2, 0) => { e.skydd += 0.04 * n; e.andladd += 0.08 * n; }
+            (1, 0) => { e.handlag += 0.15 * n; }
+            (1, _) => { e.verkanskraft += 0.18 * n; }
+            (2, 0) => { e.skydd += 0.04 * n; e.handlag += 0.08 * n; }
             (2, _) => { e.rackvidd += 0.25 * n; e.skada += 0.1 * n; }
             (3, 0) => { e.skydd += 0.05 * n; e.lakning += 0.15 * n; }
             (_, _) => { e.lakning += 0.3 * n; }
@@ -202,7 +202,7 @@ pub fn egenskaper(drakt: Option<Sak>, vapen: Option<Sak>) -> Egenskaper {
 pub fn styrka(drakt: Option<Sak>, vapen: Option<Sak>, fron: u16) -> f32 {
     [drakt, vapen].into_iter().flatten().filter_map(|s| s.utr()).map(|(_, _, n)| 1.0 + n as f32).sum::<f32>() + fron as f32 * 0.25
 }
-/// Frön ger hjärtan, lungor och ork i tur och ordning.
+/// Frön ger hjärtan, större behållare och ork i tur och ordning.
 pub fn av_fron(n: u16) -> (f32, usize, f32) { let steg = n / 3; (100.0 + 20.0 * (steg.div_ceil(3)) as f32, 1 + ((steg + 1) / 3).min(2) as usize, 100.0 + 20.0 * (steg / 3) as f32) }
 
 #[cfg(test)]

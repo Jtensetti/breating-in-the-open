@@ -126,7 +126,7 @@ func styr(i: Dictionary) -> void:
 	var f := d.dot(Vector2(sin(i.yaw), cos(i.yaw))); var h := d.dot(Vector2(-cos(i.yaw), sin(i.yaw)))
 	var t := 0.38 * d.length() if d.length() > 0.1 else 9.0
 	tryck("fram", f > t); tryck("bak", f < -t); tryck("hoger", h > t); tryck("vanster", h < -t)
-	for p in [["hopp", 1], ["spring", 2], ["slag", 4], ["in", 8], ["ut", 16], ["rulla", 32], ["anvand", 64], ["surf", 128], ["parera", 256], ["vissla", 512], ["ata", 1024], ["byt", 2048]]: tryck(p[0], (int(i.knappar) & p[1]) != 0)
+	for p in [["hopp", 1], ["spring", 2], ["slag", 4], ["hamta", 8], ["bruka", 16], ["rulla", 32], ["anvand", 64], ["surf", 128], ["parera", 256], ["vissla", 512], ["ata", 1024], ["byt", 2048]]: tryck(p[0], (int(i.knappar) & p[1]) != 0)
 ## Börja från menyn, som en människa.
 func borja(namn: String) -> void:
 	await vanta(0.5)
@@ -139,21 +139,77 @@ func borja(namn: String) -> void:
 	await klicka(knapp(Text.t("spela_ensam")))
 	while not spel.inne: await get_tree().process_frame
 	print("INNE som ", spel.varld.jag().id)
-## En kort lektion i himlen: gå, andas in, tänd gräset, glid.
+## En tur på Kite's End med riktiga inmatningar och serverns egna materialmängder.
+func _verktygstryck(h: String) -> void:
+	tryck(h, true)
+	await vanta(0.13)
+	tryck(h, false)
+	await vanta(0.23)
+
+func _handprov() -> void:
+	var tomt := [0, 0, 0, 0, 0]
+	krav("börjar med tomma händer", spel.forut.verktyg == 0 and spel.forut.mangd == tomt)
+	krav("startplatsen saknar material", spel.varld.material_nu() == -1)
+	await _verktygstryck("hamta")
+	krav("Q i fri luft ger ingenting", spel.forut.verktyg == 0 and spel.forut.mangd == tomt and not Ljud.spelade.has("fyll"))
+	await _verktygstryck("bruka")
+	krav("tomma händer avfyrar ingenting", spel.forut.vila <= 0 and not Ljud.spelade.has("bruka"))
+	for id in [1, 2, 3, 4, 5, 0]:
+		await _verktygstryck("byt")
+		krav("Tab väljer verktyg %d" % id, spel.forut.verktyg == id)
+		if id == 1:
+			await _verktygstryck("bruka")
+			krav("ett pumpslag utan magasin", spel.forut.vila > 0 and spel.forut.mangd == tomt)
+			krav("bälgen hörs först efter pumpslaget", Ljud.spelade.has("bruka") and Ljud.spelade.has("puff_luft"))
+		elif id == 2:
+			var ljud: int = Ljud.spelade.get("bruka", 0)
+			await _verktygstryck("bruka")
+			krav("tom glödtång förblir tom", spel.forut.mangd == tomt and spel.forut.vila <= 0 and ljud == int(Ljud.spelade.get("bruka", 0)))
+
 func lek() -> void:
+	start_ms = Time.get_ticks_msec()
+	tempo = 1.0
 	await borja("Prov")
 	await vanta(6.0); await bild("1_start")
-	var eld := Vector3(112, 330.5, 318)
-	for s in [[1.6, {"dir": Vector2(0.3, 1).normalized(), "yaw": 0.3, "pitch": -0.2, "knappar": 0}], [0.3, {"dir": Vector2.ZERO, "yaw": 0.3, "pitch": -0.2, "knappar": 8}], [0.8, {"dir": Vector2.ZERO, "yaw": 0.3, "pitch": -0.2, "knappar": 0}]]:
-		styr(s[1]); await vanta(s[0])
-	slapp(); print(spel.varld.jag()); await bild("2_in")
-	styr({"dir": Vector2.ZERO, "yaw": 1.2, "pitch": -0.25, "knappar": 16}); await vanta(0.25); await bild("3_ut"); slapp(); await vanta(3); await bild("4_eld")
+	await _verktygstryck("byt")
+	await bild("1_handbalg")
+	await _verktygstryck("bruka")
+	krav("handbälg i fri luft", spel.forut.verktyg == 1 and Ljud.spelade.has("puff_luft"))
+	# Närma dig bäcken från söder och rikta blicken mot vattnet.
+	var back := Vector3(115, 330, 307)
+	if not await spela_mot("ga", back, func(): return platt(spel.varld.pos(), back) < 1.8, 24, "", false): await fel("hittade inte bäcken")
+	styr({"dir": Vector2.ZERO, "yaw": PI, "pitch": -0.5, "knappar": 0})
+	await vanta(0.4)
+	krav("vatten inom räckhåll", spel.varld.material_nu() == 2)
+	await _verktygstryck("hamta")
+	krav("bäcken fyller flaskan", spel.forut.verktyg == 3 and spel.forut.mangd[2] == 3 and Ljud.spelade.has("fyll"))
+	await bild("1_flaska")
+	var eld := Vector3(126, 330, 296)
+	if not await spela_mot("ga", eld, func(): return platt(spel.varld.pos(), eld) < 1.9, 24, "", false): await fel("hittade inte lägerelden")
+	await vanta(0.4)
+	krav("glöd inom räckhåll", spel.varld.material_nu() == 1)
+	await _verktygstryck("hamta")
+	krav("glödtången väljs och flaskan behåller sitt vatten", spel.forut.verktyg == 2 and spel.forut.mangd == [0, 3, 3, 0, 0])
+	await bild("2_glodtang")
+	# Den fasta lägerelden ger glöd men ingen uppvind. Kasta på torrt
+	# gräs inom de nio rutor som Omgivning.uppvind läser från servern.
+	styr({"dir": Vector2.ZERO, "yaw": -1.65, "pitch": -0.84, "knappar": 0})
+	await vanta(0.2)
+	var fore: float = spel.varld.uppvind()
+	var plats: Vector3 = spel.varld.pos()
+	tryck("bruka", true); await vanta(0.13); tryck("bruka", false)
+	await bild("3_glod"); await vanta(0.4)
+	krav("en glöd mindre efter kastet", spel.forut.mangd == [0, 2, 3, 0, 0] and Ljud.spelade.has("puff_eld"))
+	var efter: float = spel.varld.uppvind()
+	krav("gräsbrand ger uppvind på samma plats (%.1f till %.1f)" % [fore, efter], is_zero_approx(fore) and (efter > 7.6 or is_equal_approx(efter, 7.6)) and spel.varld.pos().distance_to(plats) < 0.25)
+	await vanta(2.6); await bild("4_eld")
 	for f in ["vaska", "karta", "tillverka", "folken"]: spel.menyer.visa_flikar(f); await vanta(0.4); await bild("m_" + f)
 	spel.menyer.visa_valj_folk(); await vanta(0.4); await bild("m_folk")
 	spel.menyer.visa_installningar(); await vanta(0.4); await bild("m_inst")
 	spel.menyer.visa_kontroller(); await vanta(0.4); await bild("m_kontr")
 	print("NÄTLÄGE ", spel.varld.natlage(), " bildtid ", spel.hud.bildtid)
-	spel.avsluta()
+	print("LEKPROV %s: %d av %d krav" % ["KLART" if antal_fel == 0 else "MISSLYCKAT", antal_krav - antal_fel, antal_krav])
+	spel.avsluta(0 if antal_fel == 0 else 1)
 
 # ---- Punkt B: hela äventyret, från ny karaktär till att Urandan är fri ----
 var tempo := 4.0
@@ -165,7 +221,7 @@ func fel(t: String) -> void:
 	logg("MISSLYCKADES: " + t + "  " + str(spel.forut)); await bild("fel"); spel.avsluta(1)
 	await vanta(1e9)
 ## Styr med hjärnan tills villkoret är sant. Bilden ritas bara när ett kort tas.
-func spela_mot(mal: String, plats: Vector3, klart: Callable, max_s: float, kort := "") -> bool:
+func spela_mot(mal: String, plats: Vector3, klart: Callable, max_s: float, kort := "", valj_folk := true) -> bool:
 	RenderingServer.render_loop_enabled = false
 	var t0 := Time.get_ticks_msec(); var sist := 0.0; var kort_t := t0 + 5000; var nr := 0; var bosskort := false
 	while Time.get_ticks_msec() - t0 < max_s * 1000.0 / tempo * 2.0:
@@ -196,7 +252,7 @@ func spela_mot(mal: String, plats: Vector3, klart: Callable, max_s: float, kort 
 		if nu - sist < 0.1: continue
 		var i: Dictionary = spel.varld.auto(mal, plats, minf(nu - sist, 0.3)); sist = nu
 		var a: Array = spel.varld.anvand_nu()
-		if mal == "ga" and a.size() > 0 and str(a[0]).trim_prefix("g_") == "valj_folk" and not spel.mer.get("valt", false):
+		if valj_folk and mal == "ga" and a.size() > 0 and str(a[0]).trim_prefix("g_") == "valj_folk" and not spel.mer.get("valt", false):
 			i.knappar |= 64
 		elif mal == "rensa" and a.size() > 0 and a[0] == "oppna" and int(nu * 10) % 6 < 3: i.knappar |= 64
 		elif mal != "rensa": i.knappar &= ~64
@@ -478,9 +534,9 @@ func genomspelning() -> void:
 	spel.extra_server = ["--tempo", str(tempo)]
 	await borja("Vandrare")
 	await vanta(2); await bild("himlen")
-	# Andas in elden, andas ut den i gräset
-	var eld := Vector3(112, 330, 318)
-	await spela_mot("ga", eld + Vector3(0, 0, -30), func(): return spel.mer.get("valt", false), 60)
+	# Gå fram till kanten och välj folk.
+	var start := Vector3(112, 330, 318)
+	await spela_mot("ga", start + Vector3(0, 0, -30), func(): return spel.mer.get("valt", false), 60)
 	if not spel.mer.valt: await fel("fick inte välja folk")
 	var hojd := func(p: Vector2) -> Vector3: return Vector3(p.x, spel.varld.hojd(p.x, p.y), p.y)
 	var by: Vector2 = spel.tabeller.byar[0]
@@ -578,6 +634,7 @@ func klientprov() -> void:
 	krav("styrkorset flyttar fokus", get_viewport().gui_get_focus_owner() != f0)
 	# Spela: gå med spaken, med piltangent och med en ombunden tangent
 	spel.menyer.stang_allt(); spel.menyer.visa_huvud(); await vanta(0.2); await borja("Knappen"); await vanta(3.0)
+	await _handprov()
 	for sort in [["spaken", Val.STANDARD["fram"][1]], ["tangentbordet", Val.STANDARD["fram"][0]], ["ombunden tangent", ["t", KEY_U]]]:
 		if sort[0] == "ombunden tangent": Val.bind_om("fram", sort[1])
 		var p: Vector3 = spel.varld.pos(); skicka(sort[1], true); await vanta(0.8); skicka(sort[1], false); await vanta(0.3)

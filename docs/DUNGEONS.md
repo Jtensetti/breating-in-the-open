@@ -129,7 +129,9 @@ Ett felslag får flocken att vända mot ett annat vadställe. Nästa varning ska
 - **Knäfallet.** Flytta kolossens tyngd över ett stödben. Led ett svep mot en stöttande klippa eller lasta en hängande bro med gruppens egen vikt. En utdragen suck och en axel som sjunker visar klätterfönstret. Att enbart nå noll hälsa räcker aldrig för att befria den.
 - **Bestigningen.** Låt en grupp säkra en stig från hand till skuldra medan andra läser fyra band i berget. Ett vanligt speltest börjar med 18 sekunders knäfall enligt dagens server. Fånglinor, avsatser och medspelare kan rädda en sen klättrare.
 - **Banden.** Is kan smältas eller slås sönder, eld kan kvävas med vatten eller avskärmas från sitt drag, slagg kyls före tung träff eller ramm, och den sista förseglingen leder en urladdning eller bryts av en tung motvikt. På kroppen finns inga oändliga källor. Spelare på marken måste hitta nya vägar att leverera det som saknas.
-- **Frigörelsen.** När banden lossnar rör sig luft genom bröstet. Håll en passage öppen och andas ut tillsammans eller låt en förberedd tryckkammare svara på det första andetaget. Ljudet färdas över alla tre lager. Kolossen reser sig och går sin väg. Varje närvarande spelare får tillbaka en säker väg till ytan.
+- **Frigörelsen.** När banden lossnar rör sig luft genom bröstet. Håll en passage öppen. Rikta handbälgarna mot öppningen och tryck ihop dem samtidigt, eller låt en förberedd tryckkammare svara på det första andetaget. Ljudet färdas över alla tre lager. Kolossen reser sig och går sin väg. Varje närvarande spelare får tillbaka en säker väg till ytan.
+
+**Skillnad mot den spelbara versionen.** I [serverns nuvarande möte](../server/src/sim.rs) behöver klättraren använda redskap och slag mot bandens material. Mötet avgörs när det fjärde bandet lossnar. Den separata prövningen av luftvägen ovan är ett designmål för EC-10.
 
 Ett räddat band förblir löst genom nästa knäfall i samma försök. Kräv stöd från båda höjderna även vid åtta spelare. Vid sexton kan repgrupper klättra på var sida. Om världen redan har befriats av en annan grupp får nästa grupp avsluta sitt möte med egna belöningar utan att förlänga cykeln.
 

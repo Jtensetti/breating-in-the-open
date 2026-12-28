@@ -18,7 +18,7 @@ Världen är delad, öppen och har ingen fast övre gräns för antalet spelare.
 
 Pusha, visa skärmbilder och redovisa läget efter varje steg.
 
-1. **Kärnan.** Rörelse, klättring, glidning, andning, kemi och strid i ett litet område. Bevara lösningen på importkraschen i TEKNIK.md. Gå vidare när det är roligt att bara leka med systemet. Bygg en version som jag kan prova.
+1. **Kärnan.** Rörelse, klättring, glidning, världens andning, verktyg, kemi och strid i ett litet område. Bevara lösningen på importkraschen i TEKNIK.md. Gå vidare när det är roligt att bara leka med systemet. Bygg en version som jag kan prova.
 2. **Skalningen.** Celler, cellbyte, lagring och robotspelare. Fungerar det inte: stanna och säg det.
 3. **En hel region** i slutlig kvalitet: hemby, folk, dungeon, raid, riddjur och hemligheter.
 4. **Hela världen.** Fyra hemländer, The Common, tolv yttre landskap, fyra hav och fortsatt färd enligt W-11. The High Drift, The Reach, The Underfold, The First Breath och världens cykel.

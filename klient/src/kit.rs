@@ -45,6 +45,7 @@ pub fn nat(nyckel: u32) -> Option<Nat> {
     match k {
         0..=14 => Some(manniska((k / 3) as usize, k % 3, niva)),
         100..=114 => Some(redskap(((k - 100) / 3) as usize, (k - 100) % 3, niva)),
+        153..=164 => Some(pa_ryggen(((k - 150) / 3) as usize, (k - 150) % 3, niva)),
         310..=316 => Some(djur(DJUR[(k - 310) as usize], Sort::fran((k - 300) as u8))),
         400 => Some(granne(include_bytes!(
             "../../design/veyr-kit/people/NellaVoss.glb"
@@ -505,6 +506,31 @@ fn granne(bytes: &[u8]) -> Nat {
         Some(ledad(&m, del, 1., false))
     });
     n
+}
+
+// Remmen går över vänster axel. När båda händerna är fria bär man
+// sitt utrustade vapen på ryggen. Ingen påhittad startkäpp i viloläge.
+fn pa_ryggen(roll: usize, niva: u32, avstand: u32) -> Nat {
+    let mut m = redskap(roll, niva, avstand);
+    for i in 0..m.p.len() {
+        let skold = m.uv[i][0] == 33.;
+        let (faste, rot, ankare) = if skold {
+            (vec3(0., 1.16, -0.266), M4::ry(std::f32::consts::PI), GREPP)
+        } else {
+            let lut = if matches!(roll, 2 | 3) { -0.75 } else { -1.68 };
+            let y = if roll == 2 { 1.185 } else { 1.04 };
+            (
+                vec3(-0.175, y, -0.283),
+                M4::rz(0.39).mul(&M4::rx(lut)),
+                sida(GREPP, -1.),
+            )
+        };
+        m.p[i] = faste + rot.v(m.p[i] - ankare);
+        m.n[i] = rot.v(m.n[i]);
+        m.uv[i][0] = 20.;
+        m.led[i] = [0., 0., 0., -99.];
+    }
+    m
 }
 
 fn redskap(roll: usize, niva: u32, avstand: u32) -> Nat {

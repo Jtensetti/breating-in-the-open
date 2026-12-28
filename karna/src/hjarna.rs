@@ -201,13 +201,13 @@ impl Hjarna {
         }
         false
     }
-    fn har(&self, s: &Sinnen, behov: El) -> bool { s.jag.lungor.iter().any(|l| l.1 > 0 && duger(behov, El::fran(l.0))) }
+    fn har(&self, s: &Sinnen, behov: El) -> bool { El::ALLA.into_iter().any(|e| duger(behov, e) && s.jag.kit.har(e)) }
 
-    /// Gå till närmaste källa och andas in. Falskt om ingen finns.
+    /// Gå till närmaste källa och fyll motsvarande verktyg. Falskt om ingen finns.
     fn hamta(&mut self, s: &Sinnen, el: El, i: &mut Indata, dt: f32) -> bool {
         let p = s.jag.kropp.pos;
         let sikt = Indata { yaw: i.yaw, ..Default::default() }.sikte();
-        if let Some((e, _)) = andas_in(s.o, p, sikt, false) && duger(el, e) { i.knappar |= self.tryck(knapp::IN); self.lat = 0.4; return true; }
+        if let Some((e, _)) = hamta_material(s.o, p, sikt) && duger(el, e) { i.knappar |= self.tryck(knapp::FYLL); self.lat = 0.4; return true; }
         let kalla = match s.o.rum {
             Rum::Instans(inst) => {
                 let mut v: Vec<Vec3> = inst.kallor().filter(|k| duger(el, k.0)).map(|k| k.1).collect();
@@ -218,8 +218,8 @@ impl Hjarna {
             }
             Rum::Varld => {
                 let mut b: Option<Vec3> = None;
-                s.o.varld.objekt_nara(p, 70.0, |o| { let e = match o.sort { Objekt::Lager => El::Eld, Objekt::Askvaxt => El::Blixt, _ => return }; if duger(el, e) && b.is_none_or(|q| q.distance(p) > o.pos.distance(p)) { b = Some(o.pos); } });
-                if b.is_none() { for r in 1..12 { for k in 0..12 { let a = k as f32 * 0.5236; let q = p + Vec3::new(a.cos(), 0.0, a.sin()) * r as f32 * 6.0; if b.is_none() && s.o.marktyp(q).andetag().is_some_and(|e| duger(el, e)) { b = Some(q); } } } }
+                s.o.varld.objekt_nara(p, 70.0, |o| { let e = match o.sort { Objekt::Lager => El::Eld, Objekt::Askvaxt => El::Blixt, Objekt::Kristall => El::Kold, _ => return }; if duger(el, e) && b.is_none_or(|q| q.distance(p) > o.pos.distance(p)) { b = Some(o.pos); } });
+                if b.is_none() { for r in 1..12 { for k in 0..12 { let a = k as f32 * 0.5236; let q = p + Vec3::new(a.cos(), 0.0, a.sin()) * r as f32 * 6.0; if b.is_none() && s.o.marktyp(q).material().is_some_and(|e| duger(el, e)) { b = Some(q); } } } }
                 b
             }
         };
@@ -231,16 +231,23 @@ impl Hjarna {
     }
 
     fn skjut(&mut self, s: &Sinnen, el: El, mal: Vec3, r: f32, i: &mut Indata, dt: f32) -> bool {
-        let p = s.jag.kropp.pos + Vec3::Y * 1.2;
+        let p = s.jag.kropp.pos + Vec3::Y * 1.14;
         let d = mal - p;
         let l = d.length() - r;
         let fri = s.o.fri_sikt(p, mal - d.normalize_or_zero() * (r + 0.6));
         i.yaw = d.x.atan2(d.z); i.pitch = (d.y / d.length().max(0.1)).asin(); self.sikte = vec2(i.yaw, i.pitch);
-        if l > 12.0 || !fri { self.ga(s, mal, i, dt); i.yaw = self.sikte.x; return false; }
+        // Sikta över målet för att kompensera fallet. En urladdning
+        // kräver att spetsen kommer ända fram.
+        let avstand = match el { El::Blixt => 1.4, El::Vatten => 4.8, _ => 7.5 };
+        if l > avstand || !fri { self.ga(s, mal, i, dt); i.yaw = self.sikte.x; return false; }
         self.lat = 0.4;
-        let v = s.jag.vald as usize;
-        if !(s.jag.lungor[v].1 > 0 && duger(el, El::fran(s.jag.lungor[v].0))) { i.knappar |= self.tryck(knapp::BYT); return false; }
-        if s.jag.ande > PUFF + 1.0 && self.slot <= 0.0 && self.blinka { i.knappar |= knapp::UT; self.slot = 0.35; return true; }
+        if !s.jag.kit.i_hand().is_some_and(|e| duger(el, e) && s.jag.kit.har(e)) { i.knappar |= self.tryck(knapp::BYT); return false; }
+        if let Some(e) = s.jag.kit.i_hand() && e != El::Blixt {
+            let (fart, _) = crate::verktyg::bana(e, 1.);
+            let tid = (d.length() - 0.68).max(0.) / fart;
+            i.pitch = (d.y + 0.5 * crate::kropp::G * tid * tid).atan2((vec2(d.x, d.z).length() - 0.68).max(0.1));
+        }
+        if s.jag.kit.vila <= 0.0 && self.slot <= 0.0 && self.blinka { i.knappar |= knapp::BRUKA; self.slot = 0.35; return true; }
         false
     }
 
@@ -276,16 +283,15 @@ impl Hjarna {
         // Ha rätt element redo till Urandans nästa knut
         if x.sort == Sort::Urandan && self.roll != 0 && let Some(q) = x.r.sparr().map(sparr_sort) && !self.har(s, el_for(q)) && self.hamta(s, el_for(q), i, dt) { return true; }
         if f & flagga::FRUSEN != 0 { self.hugg(s, x, i, dt); return true; }
-        // Vävare och skyttar använder det de har i lungorna när det ger en reaktion
-        if self.roll != 0 && x.sort != Sort::Urandan && s.jag.ande > PUFF + 1.0 && d < 13.0 && self.puffat <= 0.0 {
-            for l in s.jag.lungor.iter().filter(|l| l.1 > 0) {
-                let el = El::fran(l.0);
+        // Vävare och skyttar använder det de bär när det ger en reaktion
+        if self.roll != 0 && x.sort != Sort::Urandan && s.jag.kit.vila <= 0.0 && d < 13.0 && self.puffat <= 0.0 {
+            for el in El::ALLA.into_iter().filter(|&e| e != El::Luft && s.jag.kit.har(e)) {
                 let bra = match el { El::Kold => f & flagga::BRAND == 0, El::Blixt => s.jag.st.blot <= 0.0 || d > KEDJA * 2.0, El::Vatten => f & (flagga::BLOT | flagga::BRAND) == 0, El::Eld => f & (flagga::BLOT | flagga::BRAND) == 0, _ => false };
                 if bra { if self.skjut(s, el, x.r.pos + Vec3::Y * x.sort.def().h * 0.5, x.sort.def().r, i, dt) { self.puffat = 1.2; } return true; }
             }
-            if s.jag.lungor.iter().take(s.jag.lungplatser as usize).all(|l| l.1 == 0) {
+            if s.jag.kit.mangd.iter().all(|&n| n == 0) {
                 let sikt = Indata { yaw: i.yaw, ..Default::default() }.sikte();
-                if andas_in(s.o, p, sikt, false).is_some() { i.knappar |= self.tryck(knapp::IN); return true; }
+                if hamta_material(s.o, p, sikt).is_some() { i.knappar |= self.tryck(knapp::FYLL); return true; }
             }
         }
         // Ångkokaren blåser ånga åt den som är svagast: vatten på eld eller eld på blött
@@ -297,10 +303,9 @@ impl Hjarna {
         let Some(x) = s.sedda.iter().find(|x| x.id == s.jag.fast) else { return i };
         let Some(q) = x.r.sparr().map(sparr_sort) else { return i };
         if q == Sort::SlaggKnut && x.r.flaggor & flagga::SKOR != 0 { i.knappar |= self.tryck(knapp::SLAG); return i; }
-        let v = s.jag.vald as usize;
         let el = el_for(q);
         if !self.har(s, el) { return i; }
-        if !(s.jag.lungor[v].1 > 0 && duger(el, El::fran(s.jag.lungor[v].0))) { i.knappar |= self.tryck(knapp::BYT); } else if self.blinka { i.knappar |= knapp::UT; }
+        if !s.jag.kit.i_hand().is_some_and(|e| duger(el, e) && s.jag.kit.har(e)) { i.knappar |= self.tryck(knapp::BYT); } else if self.blinka { i.knappar |= knapp::BRUKA; }
         i
     }
 
@@ -387,7 +392,7 @@ mod test {
     /// Gå från a till b i den riktiga världen, utan fiender. Ger tiden i sekunder.
     fn vandra(a: Vec2, b: Vec2, nog: f32) -> Result<f32, String> {
         let v = Varld::ny(); let rum = Rum::Varld;
-        let mut j = JagLage { hp: 100.0, maxhp: 100.0, maxork: 100.0, ande: 100.0, maxande: 100.0, lungplatser: 1, orkfaktor: 1.0, ..Default::default() };
+        let mut j = JagLage { hp: 100.0, maxhp: 100.0, maxork: 100.0, orkfaktor: 1.0, ..Default::default() };
         j.kropp.pos = Vec3::new(a.x, hojd(a.x, a.y) + 0.5, a.y); j.kropp.ork = 100.0;
         let mut h = Hjarna::ny(1, 5); h.mal = Mal::Ga(Vec3::new(b.x, hojd(b.x, b.y), b.y));
         let mut ind = Indata::default(); let mut lava = 0;

@@ -32,7 +32,7 @@ Varje resmål har en horisontell adress. En ö har ett bestämt ankarområde öv
 
 The High Drift har inget PvP. Man kan se kriget som rök, fanor, flaggsignaler och stridsljus. Förmedla inga exakta fiendepositioner från den höjden. Fiender får varken skada genom lagret eller fälla brandlast från skyddad höjd. Gränsen följer öns spelområde och tydliga övergångar. Ett hopp mitt i ett slag får aldrig ge skydd bara för att en höjdgräns passeras.
 
-I The Underfold ska spelare kunna plantera ljuskällor på avstånd, flytta en eld i lungorna och lysa upp en följeslagares väg. Eld i en sluten lunga syns bara för bäraren tills den släpps ut. En lysande rot öppnar en torr viloplats och kastar gruppens skuggor långt ned i schaktet. Släcks den finns självlysande mineral längs flyktleden. När trycket avtar återfår spelaren de blockerade hjärtplatserna. En sänkt maxgräns får aldrig döda vid själva övergången. De mest krävande recepten använder lokalt bildade material. De kan också föras ut och säljas till spelare som väljer att stanna ovan jord.
+I The Underfold ska spelare kunna plantera ljuskällor på avstånd, bära glöd i tången och lysa upp en följeslagares väg. Välj glödtången med glöd kvar för att få ljus i mörkret. När den sista glöden används måste bäraren hitta en ny ljuskälla. En lysande rot öppnar en torr viloplats och kastar gruppens skuggor långt ned i schaktet. Släcks den finns självlysande mineral längs flyktleden. När trycket avtar återfår spelaren de blockerade hjärtplatserna. En sänkt maxgräns får aldrig döda vid själva övergången. De mest krävande recepten använder lokalt bildade material. De kan också föras ut och säljas till spelare som väljer att stanna ovan jord.
 
 ## W-03 · Avstånd, återvägar och makt
 
@@ -212,7 +212,7 @@ Den lokala kalendern för väder och dygn får påverka när en led är snabbast
 
 ### Tre resor att spela igenom
 
-1. **Utan vapen.** Från Brindlewick följer du en sång till fartygen vid The Sleeping Fleet, upptäcker de knutna näten på Knotted Green och tar en avskrift till The Keel Garden. Med ett rep och en andning öppnar du en bortglömd gång till färjeläget. Om djupet är stängt kommer du dit med en fiskare. En annan spelare kan använda den nya linan utan att ha sett kartan.
+1. **Utan vapen.** Från Brindlewick följer du en sång till fartygen vid The Sleeping Fleet, upptäcker de knutna näten på Knotted Green och tar en avskrift till The Keel Garden. Spänn seglet med ett rep och rikta handbälgen mot det för att öppna en bortglömd gång till färjeläget. Om djupet är stängt kommer du dit med en fiskare. En annan spelare kan använda den nya linan utan att ha sett kartan.
 2. **Fem i dåligt väder.** Utanför Oruun driver en person hjorden, en jordar kopparstängslet, en flyttar kalvarna, en lagar brons fäste och den femte upptäcker torra spår till en annan passage. Lämnar ni bron öppen får en konkurrerande karavan samma möjlighet. Fälls den, välj mellan en terränggående transport och att helt byta last. Kontrollera att väg, djur och varor finns kvar efter processbyte.
 3. **En resa utan kompass.** Åk med sista färjan från Winter Ferry. Följ ljudet av malande is, rikta seglet efter molnen och gå i land i ett område där ingen i gruppen varit. Vid hemkomsten ritar ni in farleden med två egna anvisningar. En annan grupp ska kunna hitta dit även om vinden vänt.
 

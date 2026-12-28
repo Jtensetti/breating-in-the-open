@@ -20,7 +20,18 @@ Katalogen är kreativ nomenklatur för etapp 1. Koden och spelarhjälpen beskriv
 
 - The High Drift, The Reach och The Underfold delar samma karta. Kite's End är startplatsen, The Tuning Gate dess klockport, Old Survey den centrala nedstigningen.
 - Windspires avser de fem omstridda platserna i The Common. Breath Pillars avser de fyra regionala anläggningarna. The First Breath är individen, The Last Exhalation mötet och The Still Accord det historiska beslutet. The Hush är tillståndet som sprider sig.
-- Rollnamnen är Ward, Weaver, Windshot och Steamer. Resurserna heter Breath och Stamina, valutan Breeze. Sigh är ett fynd. Testa förväxlingen mellan Breath och Breeze i uppläst gränssnitt. Placera symbol och sammanhang före talet om orden blandas ihop.
+- Rollnamnen är Ward, Weaver, Windshot och Steamer. Hearts mäter hälsa och Stamina mäter ork. Breeze är valutan och Sigh är ett fynd. I uppläst gränssnitt ska verktygets namn föregå mängden. Låt lyssnaren skilja en tom flaska från tomma händer.
+
+**Verktyg i båda språken.** Bruksorden översätts. Egennamn behåller sin stavning. Matcha benämningarna i [spelarhjälpen](HJALP.md) och [gränssnittet](../spel/skript/text.gd).
+
+| SV | EN |
+|---|---|
+| Tomma händer | Empty hands |
+| Handbälg | Hand bellows |
+| Glödtång | Ember tongs |
+| Vattenflaska | Water bottle |
+| Isskopa | Ice scoop |
+| Kondensator | Capacitor |
 
 ## N-03 · Nya människor och vardagsnamn
 
@@ -37,7 +48,7 @@ Det behövs namn i samma skala som en tappad stövel. Följande mindre platser k
 | Lyrhaven | Linnet Shaw · Seventh Landing | Trappan har sex steg när vattnet står högt. På det sista finns en mässingsnyckel. |
 | Haldren | Oren Dall · The Lower Sky | En kikare riktas ned i ett förråd där en spegel visar isens undersida. |
 | Crow's Rest | Merrit Flint · The Spare Boot | Hyr ut vänsterstövlar. Fråga vem som köper alla de högra. |
-| Haldren | Rill Breck · The Long Lunch | Spisarbetet tar precis utandningens längd. Ett avbrutet kok förebådar oväder. |
+| Haldren | Rill Breck · The Long Lunch | Spisarbetet tar precis så lång tid som Veyr andas ut. Ett avbrutet kok förebådar oväder. |
 | Oruun | Sena Vor · Three Bent Reeds | Tre strån anger vilken av de tre hjordarna som korsade vägen först. |
 | Oruun | Ilo Marr · The Polite Stampede | En tränare låter barn leda den största dragaren med en liten bjällra. |
 | Reedle | Ada Vell · The Borrowed Fence | Flyttar hela fållan under natten för att inte stänga en vandringsled. |

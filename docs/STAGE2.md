@@ -26,6 +26,8 @@ SHA-256 för just den här lokala zipfilen är `ec49488c1b94dde29caef7e4b628d177
 
 ## Jämför samma startö
 
+Motorbilderna nedan togs före verktygsbytet. De visar platser, ljus och kameror i äldre byggen. Nästa bildprov behöver visa händerna i vila, bälgens gångjärn, den fyllda flaskan och glöden i tången.
+
 | Före etapp 2, fri kamera | Ny spelare, lokal server |
 |---|---|
 | ![Äldre äng och ett träd](stage2/before.png) | ![Stigen vid marknaden, bron och klockan](stage2/resa_kite.png) |
@@ -57,7 +59,9 @@ Dessa sex bilder visar plats eller form. De ger inget belägg för en genomförd
 
 [L-01 och L-02](LORE.md) beskriver kretsloppet mellan lagren och hur invånarna läser av vattnet i skålar. När vinden mojnar vid bron på Kite’s End och vid de fyra stationerna föregår en ring nästa vindvändning. En utåtgående ring förebådar vind från Gapet. En inåtgående ring förebådar vind mot Gapet. Den som valt **Lugnare bild** får en stilla ring vid den yttre respektive inre kanten. Det förloppet följer världens klocka även när man byter karaktär. Riktningen på ringarna är ett förslag i detta bygge. Skålarna är avläsare, ännu inga flyttbara kärl.
 
-[Stridsreglerna](COMBAT.md) och [progressionen](PROGRESSION.md) beskriver en annan sak. Spelaren kan lagra element i lungor från början. Detta är en befintlig mekanik. Vilket stöd den har i folkens historia och om varje ny spelare alls ska ha den är öppet. Ett [nätprov](../server/tests/kites_end.rs) bekräftar att en spelare kan få klockan att slå i vindstilla med endast rörelse och två tryck på Använd. Den andra klienten får samma tid för anslaget. Provet lyckades också i tre nya provvärldar. Ingen behöver välja folk eller använda ett element. Prova detta med en ny spelare utan ledning. Anteckna vad spelaren prövar först. Fråga efteråt ”Vad är det som andas här, och hur märkte du det?”
+Veyr andas. Resenären börjar med tomma händer. Vid bäcken kan du fylla en flaska med **Q**. Gå fram till lägerelden och ta glöd med tången. Använd **höger musknapp** mot torrt gräs. Vinden avgör vart elden sprider sig. Växla till flaskan med **Tab** och försök släcka innan elden når dig. [Verktygen](COMBAT.md) har separata förråd. [Frön](PROGRESSION.md) kan ge större behållare.
+
+Ett [nätprov](../server/tests/kites_end.rs) bekräftar att en spelare kan få klockan att slå i vindstilla med endast rörelse och två tryck på Använd. Den andra klienten får samma tid för anslaget. Provet lyckades också i tre nya provvärldar. Ingen behöver välja folk eller använda ett element. Prova detta med en ny spelare utan ledning. Anteckna vad spelaren prövar först. Fråga efteråt ”Vad är det som andas här, och hur märkte du det?”
 
 ## Tekniska val
 
@@ -79,8 +83,8 @@ Följande delresultat hör till etappens olika byggen. De ersätter inte [GOAL](
 | E | Efter fem processavbrott under spel och handel stämde 600 av 600 väskor med bokföringen. Som lägst var 425 av 600 anslutna. Längsta tystnad var 2,545 sekunder. |
 | F | Alla 14 kombinationer i gruppmatrisen och två extra med följeslagare klarade [nätproven](STAGE2_SIM.md). En separat grafisk resa i normal klient med automatiska inmatningar och bildtagning klarade 20 av 20 kontroller vid dubbel spelhastighet. Bildritningen pausades mellan bilder under långa förflyttningar. |
 | G–H | Kontroller av grepp, position och tillstånd har tillkommit. Helhetskraven på alla MMO-system och manipulerade klienter är öppna. |
-| I | Språkprovet fann 362 texter och 53 namn på svenska och engelska utan fel i kontrollerade nycklar. Spelprovet prövar knapphändelser, fokus och skalning. Fysisk handkontroll, uppläsning och mänsklig språkgranskning återstår. |
-| J | Lokalt universellt paket med klient, tillägg och server. 22 Pythonprov för paketeringen och provverktyget. Kontroll av strukturen och den lokala signaturen efter uppackning. Testmaskinen är Apple Silicon. Inget nytt resultat för Windows, Linux, Intel-Mac eller Steam. |
+| I | Språkprovet fann 376 texter och 53 namn på svenska och engelska utan fel i kontrollerade nycklar. Spelprovet prövar knapphändelser, fokus och skalning. Fysisk handkontroll, uppläsning och mänsklig språkgranskning återstår. |
+| J | Lokalt universellt paket med klient, tillägg och server. 23 Pythonprov för paketeringen och provverktyget. Kontroll av strukturen och den lokala signaturen efter uppackning. Testmaskinen är Apple Silicon. Inget nytt resultat för Windows, Linux, Intel-Mac eller Steam. |
 | K–Q | Inget godkänt mänskligt prov. Först behöver vi se om en ny spelare väljer både att stanna på ön och att lämna den utan anvisningar. |
 
 ## Fortsätt här

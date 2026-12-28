@@ -9,6 +9,10 @@ SKAL = {
     "self.val.tak": "frivilligt val för den som äger världen (--tak). Av om man inte väljer det",
     "tak: Option<u32>": "samma frivilliga val", "arg(\"--tak\")": "samma frivilliga val", "[--tak N]": "samma frivilliga val", "val.tak.is_some_and": "samma frivilliga val",
     "let tak = MAX_RORELSER": "se MAX_RORELSER", "prio.": "de viktigaste figurerna först i varje paket",
+    # Fälten för kast och stopp förlängde raden i Moln. Granska exakt samma
+    # partikelbudget som förut även när typnamnet ligger utanför textfönstret.
+    "VecDeque<(Kast, f32)>, pub p: Vec<P>, pub s: Slump, pub tak: usize": "klientens partikelpöl och kastspår",
+    "p: vec![], s: Slump(3), tak: 3500": "startvärde för just partikelpölen i Moln",
     "Moln {": "partiklar på skärmen", "self.tak": "partiklar och modeller på skärmen", "Grupp {": "modeller på skärmen", "buf: Vec<f32>, tak": "modeller på skärmen",
     "iter().filter(|p| p.agare": "antalet vindpelare ett folk håller", "assert!": "prov", "n_full": "texten till det frivilliga valet",
     "grupper": "gruppens storlek, högst 16", "v.len() < max": "gruppens storlek i en dungeon eller raid", "v.len() >= 16": "gruppens storlek",

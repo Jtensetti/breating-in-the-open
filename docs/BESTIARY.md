@@ -100,7 +100,7 @@ Varje rad är en beställning till konst, ljud, simulering och nivådesign. Spå
 | The Pilgrim | V · vandrande · Wild | En ensam ryggås som går mot vinden, två dalar med samma rytm | Går samma långa led en gång på hundra lokala år enligt Rook. Det går att följa den på andra delar av leden mellan besöken. Ett enda steg ändrar vattenvägar. |
 | Blacktide Courser | V · sällsynt · Wild | Mörk man som reser sig i motvind, hovslag i otakt | Följer förskjutningar i marken vid ett djupt brott. En raid kan tillfälligt vända dess rusning mot en belägringslinje. |
 | Veil Cricket | I · vanlig · Guest | Långa antenner och en ton som tystnar intill tomrum | Återupptar sången när gruppen står still. Avbrottet visar kanten på en dold brunn. |
-| Knellworm | III · lokal · Wild | Tre munringar med olika tonhöjd, smala pärlband i kalk | Bränner hål i mineralväggar som värmts av andning. Kyl utgången för att få den att byta riktning. |
+| Knellworm | III · lokal · Wild | Tre munringar med olika tonhöjd, smala pärlband i kalk | Bränner hål i mineralväggar som värmts av draget från Veyrs djup. Kyl utgången för att få den att byta riktning. |
 | Umbrella Crab | II · vanlig · Guest | Genomskinlig kupol över fyra knogar | Håller luft mot taket i översvämmade hålor. Ovarsamma klättrare tömmer hela luftfickan. |
 | Latchwing | III · lokal · Wild | Flock av trekantiga vingar, ringlande rep trots vindstilla | En enda individ kan inte bära en ryttare. Flocken griper samma lina och lyfter den mot en öppning när den känner solljus. |
 | Pale Surveyor | I · sällsynt · Wild | Sex punktljus i rad, ett avtryck som ser ut som en felvänd hand | Följer en speglad dalgång under ett berg. Där den svänger finns vatten på nivån ovanför. Ett vänligt djur på en mycket farlig plats. |

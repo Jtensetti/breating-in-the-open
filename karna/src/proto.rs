@@ -6,7 +6,7 @@ use crate::samhalle::{Belagring, Brott, Vindpelare};
 use glam::{Vec2, Vec3, vec2, vec3};
 use serde::{Deserialize, Serialize};
 
-pub const VERSION: u16 = 2;
+pub const VERSION: u16 = 3;
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub enum FranKlient {
@@ -68,14 +68,15 @@ pub struct BytLage { pub med: String, pub mitt: Vec<(Sak, u32)>, pub ditt: Vec<(
 pub struct Ser { pub alias: u32, pub id: u64, pub sort: Sort, pub namn: String, pub lag: Lag, pub drakt: u16, pub vapen: u16, pub rider: Option<Sort>, pub klan: String, pub grupp: u32, pub markt: bool, pub fientlig: bool, pub pos: Vec3 }
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub enum Hande {
-    Puff { fran: Vec3, dir: Vec3, el: El, kraft: f32 },
+    Stopp { alias: u32, nr: u32, pos: Vec3 },
+    Puff { alias: u32, nr: u32, fran: Vec3, vel: Vec3, el: El, kraft: f32, kvar: f32 },
     Skott { fran: Vec3, dir: Vec3, fart: f32, el: Option<El> },
     Strale { fran: Vec3, till: Vec3 },
     Traff { alias: u32, skada: u16, vad: Handelse, kritisk: bool },
     Small { pos: Vec3, vad: Handelse },
     Ring { pos: Vec3, r: f32 },
     Dog { alias: u32 },
-    Andades { alias: u32, el: Option<El> },
+    Fyllde { alias: u32, el: Option<El> },
 }
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct JagMer { pub namn: String, pub folk: u8, pub valt: bool, pub saker: Vec<(Sak, u32)>, pub drakt: Option<Sak>, pub vapen: Option<Sak>, pub fron: u16, pub brott: Brott, pub klan: u32, pub klannamn: String, pub grupp: Vec<(u64, String)>, pub gruppid: u32, pub tam: Option<Sort>, pub klarat: u16,
@@ -92,8 +93,7 @@ pub struct VarldMer { pub klapp: Option<bool>, pub par: [f32; 6], pub vindpelare
 /// Hela den egna kroppen, skickas i varje läge så att klienten kan rätta sin förutsägelse.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct JagLage {
-    pub kropp: Kropp, pub hp: f32, pub maxhp: f32, pub ande: f32, pub maxande: f32,
-    pub lungor: [(u8, u8); 3], pub lungplatser: u8, pub vald: u8, pub st: Tillstand,
+    pub kropp: Kropp, pub hp: f32, pub maxhp: f32, pub kit: crate::verktyg::Faltkit, pub st: Tillstand,
     pub matt: f32, pub ater: f32, pub rider: Option<Sort>, pub tamjer: f32, pub strid: bool, pub tryck: f32, pub fast: u64, pub nere: f32, pub maxork: f32, pub orkfaktor: f32,
 }
 
@@ -104,6 +104,9 @@ pub mod bitar {
     pub const LAGE: u16 = 6;
     pub const ATTACK: u16 = 11;
     pub const SPARR: u16 = 13;
+    // En spelare eller följare har inga bossknutar. Dela tre bitar med
+    // spärren. Fasens översta bit skiljer verktyg från en riktig spärr.
+    pub const VERKTYG: u8 = 128;
 }
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 pub struct Rorelse { pub alias: u32, pub pos: Vec3, pub yaw: f32, pub hp: f32, pub flaggor: u16, /** Tid kvar till attacken träffar, i trettiondelar. */ pub fas: u8 }
@@ -111,9 +114,12 @@ pub const KVAR_PAKET: usize = 1160;
 impl Rorelse {
     pub fn lage(&self) -> Lage { Lage::fran((self.flaggor >> bitar::LAGE & 7) as u8) }
     /// Vilken attack som laddas (index) och hur länge det är kvar.
-    pub fn attack(&self) -> Option<(usize, f32)> { let a = self.flaggor >> bitar::ATTACK & 3; (a > 0).then(|| (a as usize - 1, self.fas as f32 / 30.0)) }
+    pub fn attack(&self) -> Option<(usize, f32)> { let a = self.flaggor >> bitar::ATTACK & 3; (a > 0).then(|| (a as usize - 1, (self.fas & !bitar::VERKTYG) as f32 / 30.0)) }
     /// 0–3 = is, glöd, slagg, gnist. None = ingen sköld uppe.
-    pub fn sparr(&self) -> Option<u8> { let s = self.flaggor >> bitar::SPARR & 7; (s > 0).then(|| s as u8 - 1) }
+    pub fn verktyg(&self) -> u8 {
+        if self.fas & bitar::VERKTYG != 0 { (self.flaggor >> bitar::SPARR & 7) as u8 } else { 0 }
+    }
+    pub fn sparr(&self) -> Option<u8> { if self.fas & bitar::VERKTYG != 0 { return None; } let s = self.flaggor >> bitar::SPARR & 7; (s > 0).then(|| s as u8 - 1) }
 }
 pub const MAX_RORELSER: usize = 62;
 pub fn skriv_lage(tick: u32, tid: f64, ack: u32, jag: &JagLage, r: &[Rorelse]) -> Vec<u8> {

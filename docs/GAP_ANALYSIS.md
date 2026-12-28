@@ -2,6 +2,8 @@
 
 **Baslinje [7984034](https://github.com/Jtensetti/breating-in-the-open/tree/7984034950e216e371e2e41ffa3c25b79e1d4538)** · Statisk granskning av standardgrenen vid förgreningen. Etapp 1 ändrar design och tillför separata modellstudier. Inga nya mekaniker i klient eller server har godkänts. Läs [GOAL](GOAL.md) innan ett arbete markeras klart.
 
+**Historisk baslinje.** Kolumnen Nuläge avser koden i den länkade versionen. Reglerna för att lagra element i lungorna och förbruka en gemensam kraftreserv hör till det äldre försöket. För etapp 2 gäller [verktyg, källor och mängder i C-01](COMBAT.md), även för datorstyrda deltagare. Bevara de fem ursprungliga bilagorna för jämförelse.
+
 **Så läses tabellen.** Första två siffrorna anger bilaga, nästa tal rader i den uppladdade texten, med rubriken som rad 1. **Del** betyder att delar kan beläggas i kod. **Grund** betyder att en angränsande byggsten finns. **Öppet** betyder att jag inte funnit belägg för det efterfrågade utfallet. **Val** anger en avsiktlig skillnad. Alla rader saknar ännu mänskligt godkännande. Läs rader med flera krav var för sig vid prov.
 
 ## Källor och företräde
@@ -22,14 +24,14 @@ Bilagorna identifieras längst ned. Exemplen från andra spel har omsatts till e
 |---|---|---|
 | 01.03–11 | Del · [utrustning](../server/src/hjarta.rs#L412) kan bytas utanför strid | P-02. Växla skolning i en by med tid och material. Behåll upptäckter och använd lånade redskap före examen. |
 | 01.13–18 | Del · [skydd, uppmärksamhet, parering](../karna/src/data.rs#L179-L197) | C-02. Locka en fiende, vinna ork med tajmat försvar och styra om anfallet. Missriktad reflex träffar något annat. |
-| 01.19–24 | Grund · reserv och styrka | C-03, C-06. Överladda och kyl staven. Flytta en ledare under ett utbrott. Vrid en annan metallkropp med samma metod. |
-| 01.25–30 | Grund · räckvidd och [utandning i luften](../server/src/sim.rs#L326-L337) | C-04. Båge, flerskott, svaga punkter, elementspetsar och lokalt fokus. En annan klient fortsätter sitt fall i vanlig tid. |
+| 01.19–24 | Grund · reserv och styrka | C-03, C-06. Överladda och kyl staven. Flytta en ledare med stålfäste under ett utbrott. Vrid en annan metallkropp med samma metod. |
+| 01.25–30 | Grund · räckvidd och [äldre försök i luften](https://github.com/Jtensetti/breating-in-the-open/blob/7984034950e216e371e2e41ffa3c25b79e1d4538/server/src/sim.rs#L326-L337) | C-04. Båge, flerskott, svaga punkter, elementspetsar och lokalt fokus. En annan klient fortsätter sitt fall i vanlig tid. |
 | 01.31–36 | Del · [ångans varaktighet](../server/src/sim.rs#L177-L187) | C-05. Sikta kastet i motvind, återställ ork, motverka temperatur och ge högst ett tillfälligt hjärta. Ett felkast kan hjälpa fel sida. |
-| 01.37–45 | Grund · kort frysning | C-06. Held Breath lagrar flera riktade stötar på ett objekt. Inget sådant grepp om en människa. Bryt en förvarnad attack eller returnera en projektil. |
+| 01.37–45 | Grund · kort frysning | C-06. Spring Catch lagrar flera riktade stötar på ett föremål genom en fjädrande fånglina. Inget sådant grepp om en människa. Bryt en förvarnad attack eller returnera en projektil. |
 | 01.46 | Öppet · drag i lös metall | C-06. Iron Current flyttar en tunna. Jämför tappbart föremål, blottad sköld, hölstrat vapen och en frivilligt lämnad last. |
 | 01.47 | Del · [bärande is](../karna/src/kropp.rs#L349-L358) | C-06. Rime Lift höjer en flotte, spärrar ett skott, bär en person och kan brytas från sidan. |
 | 01.48 | Grund · knuff och luft | C-06. Burst Pod ger förvarning, flyttbar laddning och flera materialutfall. Testa även låg råskada i duell. |
-| 01.50–54 | Del · [utrustningsvärden](../karna/src/data.rs#L179-L201) | C-01, C-07. Två handlingar konkurrerar om Breath. Tyngsta skydd leder en urladdning genom bäraren. |
+| 01.50–54 | Del · [utrustningsvärden](../karna/src/data.rs#L179-L201) | C-01, C-07. Två handlingar konkurrerar om den sista laddningen i kondensatorn. Tyngsta skydd leder en urladdning genom bäraren. |
 | 01.56–57 | Del · första regionala raiden | D-07. Åtta personer kyler smältverket, ändrar lastfördelning och evakuerar arbetarna. Högre vapenskada får aldrig ensam lösa förloppet. |
 
 ## 02 · Från fyra färger till olika anledningar att samarbeta
@@ -58,7 +60,7 @@ Bilagorna identifieras längst ned. Exemplen från andra spel har omsatts till e
 | 03.34–40 | Del · [zoner och styrka](../karna/src/strid.rs#L10-L43), [utbetalning](../server/src/hjarta.rs#L340-L353) | S-02, S-07. Märkt övergrepp ger begripligt jaktmål i hela världen. En medspelare kan inte tjäna på avtalade dödsfall. |
 | 03.41–45 | Del · [inverterad höjd](../karna/src/varld.rs#L166-L170), [mörker](../server/src/sim.rs#L286-L299), djupmaterial | W-02, P-01, S-02. Sänk tillgängligt maxliv, öppna nytt ljus och återställ vid tryckficka. Kodens mörkerskada på aktuellt liv bevisar inte detta. |
 | 03.46–53 | Del · [frysning och kross](../karna/src/kemi.rs#L119-L155) | C-07. Förbered, krossa och rädda. Jämför lätt och tung träff. I baslinjens frysta gren saknas kontroll av tyngd för multiplikatorn. |
-| 03.58–60 | Del · mat, kort frysning, utandning | C-04, C-09. 3 s mat, 30 s mättnad, dubbelt pris för luftskott, högst 0,5 s kontroll, även i kedja. |
+| 03.58–60 | Del · mat, kort frysning, äldre sätt att avfyra | C-04, C-09. 3 s mat, 30 s mättnad, dubbelt pris för luftskott, högst 0,5 s kontroll, även i kedja. |
 | 03.61–62 | Del · [ett motslag](../server/src/sim.rs#L402) | C-09, I-08. En följdattack förstärks. Dyr spets kräver en exponerad fog och raderar inget levande mål. |
 | 03.63 och 04.13 | Val · inga motorfordon | V-03, M-05. Djur, linor, medar och fysisk transport. Inga flygande automatvapen eller motorcyklar. |
 

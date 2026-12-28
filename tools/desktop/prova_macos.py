@@ -14,7 +14,8 @@ from build_macos import APP
 
 # Ett gammalt paket kan ignorera en ny resparameter. Kräv även rätt slutvillkor.
 PROV = {
-    "klient": (["klient"], 1132, "inga gamla inbjudningar efter utloggning"),
+    "klient": (["klient"], 1145, "inga gamla inbjudningar efter utloggning"),
+    "lek": (["lek"], 7, "gräsbrand ger uppvind på samma plats"),
     "sal": (["resa", "tempo=2", "sal"], 20, "pelaren i Kharoven vaknade"),
     "leth": (["resa", "tempo=2", "leth"], 27, "såld vara borta även efter ny omstart"),
 }
@@ -22,7 +23,7 @@ PROV = {
 
 def godkant(namn, logg):
     _, minst, slut = PROV[namn]
-    typ = "KLIENTPROV" if namn == "klient" else "RESEPROV"
+    typ = {"klient": "KLIENTPROV", "lek": "LEKPROV"}.get(namn, "RESEPROV")
     resultat = re.findall(rf"^{typ} KLART: (\d+) av (\d+) krav$", logg, re.M)
     return (len(resultat) == 1 and int(resultat[0][0]) == int(resultat[0][1]) >= minst
             and "  ok  " + slut in logg
@@ -47,7 +48,7 @@ def kor(program, hem, namn):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("arkiv", type=Path, help="En egen lokal Veyr-Etapp-2-macOS.zip. Spelet körs.")
-    parser.add_argument("--parallellt", action="store_true", help="Kör tre klienter samtidigt.")
+    parser.add_argument("--parallellt", action="store_true", help="Kör proven samtidigt.")
     args = parser.parse_args()
     if sys.platform != "darwin":
         parser.error("Mac-provet behöver macOS.")

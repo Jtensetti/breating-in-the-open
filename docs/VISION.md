@@ -8,7 +8,7 @@
 
 Vid bäcken på Kite's End står ett litet djur och sorterar sten. De blå till vänster, de vita till höger. När du plockar upp en blå följer djuret efter dig. När du lägger tillbaka stenen i fel hög flyttar det den till rätt. Då ser du att några av de vita stenarna ligger ute i vattnet. De ligger precis så tätt att du kan hoppa på dem.
 
-På andra sidan finns en klocka. Kläppen når aldrig riktigt fram. Du kan klättra, lägga tyngd i linan eller blåsa på kläppen. Väljer du att låta den vara tyst hör du i stället en annan klocka långt under ön. Du har redan hittat något som din kompis missade.
+På andra sidan finns en klocka. Kläppen når aldrig riktigt fram. Du kan klättra, lägga tyngd i linan eller rikta handbälgen mot kläppen. Väljer du att låta den vara tyst hör du i stället en annan klocka långt under ön. Du har redan hittat något som din kompis missade.
 
 Tre timmar senare springer du längs samma bäck på väg hem. Nu har du med dig en sten från botten av världen.
 

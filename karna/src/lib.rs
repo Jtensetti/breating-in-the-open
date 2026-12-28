@@ -18,6 +18,7 @@ pub mod samhalle;
 pub mod session;
 pub mod strid;
 pub mod varld;
+pub mod verktyg;
 
 pub use glam::{Vec2, Vec3, vec2, vec3};
 

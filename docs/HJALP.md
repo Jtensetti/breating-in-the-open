@@ -6,11 +6,27 @@ Du börjar på **Kite's End** i The High Drift. Prova vad du vill först.
 
 * Följ stigen till bäcken. Titta vem som flyttar stenarna. Med **E** kan du själv ta en sten, lägga ner den eller fästa den i linan vid The Tuning Gate.
 * Bredvid bron står en skål med vatten. Titta på ytan när vinden lägger sig. Jämför med löven när de börjar röra sig igen.
-* Leta upp lägerelden. Tryck **Q** nära elden. När en låga syns i lungan har du fått med dig eld. Sikta mot torrt gräs och **högerklicka**. Lägg märke till vinden.
+* Hämta glöd med **Q** vid lägerelden. Du tar automatiskt fram glödtången. Sikta på torrt gräs och **högerklicka**. Se vart vinden för elden.
 * Hoppa med **mellanslag** och tryck igen i luften för att fälla ut vingen. Pröva vad som händer ovanför varm luft.
 * Öppna kartan med **M**. Välj ett namn för att visa riktning och avstånd på kompassen. Välj samma namn igen för att ta bort märket. Vill du ha fler ledtrådar kan du slå på **Visa råd och vägvisning** i inställningarna.
 
-**Blåser du bara luft?** Titta vilken lunga som är vald. Byt med **Tab** om du har flera. En tom lunga kan vara användbar när du vill knuffa undan någon eller flytta ett ångmoln.
+## Vad håller du i handen?
+
+Du börjar med tomma händer. Tryck **Tab** en gång för att ta fram handbälgen. Sikta på klockans kläpp och tryck på **höger musknapp**. Pröva igen från sidan. Bälgen tar luft direkt från omgivningen.
+
+**Tab** går vidare i ordningen nedan. Efter kondensatorn får du tomma händer igen. Vid en källa hämtar **Q** material och väljer rätt verktyg åt dig. Använd **höger musknapp** när du är redo.
+
+| Verktyg | Var du får innehållet | Något att prova |
+|---|---|---|
+| Handbälg | Fri luft. Välj med Tab. | Sätt kläppen i rörelse. |
+| Glödtång | Lägereld | Lys upp en mörk gång med glöd i tången. |
+| Vattenflaska | Bäck eller sjö | Släck en brand. |
+| Isskopa | Snö | Frys en vattenyta. |
+| Kondensator | Åskväxt | Ladda ur mot ett vått mål. |
+
+**Får du fel verktyg?** Lägerelden eller en annan fast källa inom räckhåll går före det du står på. Ta ett steg bort och vänd dig mot det du vill hämta. Du behöver fria händer.
+
+De fyra verktyg som går att fylla rymmer tre portioner var från början. En liten fläck på marken ger högst en portion. Bäcken fyller flaskan helt. Du kan inte fylla den med ånga. När du fallit i strid och vaknar igen är verktygen tomma.
 
 ## När du landar
 
@@ -24,10 +40,10 @@ Prata med bybor med **E**. Det finns fyra Breath Pillars att väcka. Om en fiend
 
 | Om du vill … | Prova att … |
 | --- | --- |
-| Läka en vän | Blås vatten på eld. Gå in i ångan tillsammans. Även fiender där inne läks. |
-| Ta dig över en sjö | Andas in köld ur snö. Frys vattnet framför dig och gå ut på isen. |
+| Läka en vän | Häll vatten ur flaskan på en eld. Gå in i ångan tillsammans. Även fiender där inne läks. |
+| Ta dig över en sjö | Skopa upp snö. Frys vattnet framför dig och gå ut på isen. |
 | Krossa en fiende | Blöt ner den, frys den och slå till med ett tungt slag. |
-| Träffa flera med blixt | Blöt ner dem först. Se till att själv stå torrt innan du blåser ut. |
+| Träffa flera med blixt | Blöt ner dem först. Gå nära med kondensatorn och stå själv torrt när du laddar ur den. |
 
 ## Handla i Leth
 
@@ -48,8 +64,9 @@ Gå till en smedja för att tillverka utrustning. Ett streck under bilden betyde
 | Gå och se dig omkring | W A S D och mus | Vänster och höger spak |
 | Spring | Skift | Tryck vänster spak |
 | Hoppa, glid, klättra | Mellanslag | A |
-| Andas in och ut | Q och höger musknapp | LT och RT |
-| Byt lunga | Tab | RB |
+| Hämta material vid en källa | Q | LT |
+| Växla verktyg | Tab | RB |
+| Använd valt verktyg | Höger musknapp | RT |
 | Slå, parera, rulla | Vänster musknapp, F, Ctrl | X, LB, B |
 | Använd, prata, rid | E | Y |
 | Vissla på riddjur eller följeslagare | V | Styrkors ned |

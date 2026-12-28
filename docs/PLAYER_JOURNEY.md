@@ -12,7 +12,7 @@ Det här är tre möjliga liv i samma värld. Tiderna är tillfällen att titta 
 |---|---|---|---|
 | Vid start | Jag kan avbryta rörelsen och se mig om. | Hoppa över anslaget. En klar natt har en annan himmel än bilden A4. | Förstod hon när hon fick kontroll? |
 | Vid bäcken | Djuret ordnar något viktigt. | Gå genom vattnet med båda händerna tomma. Vätan följer med till första elden. | Berättar hon om ett djur eller om en interaktionsknapp? |
-| Vid stånden | Segelduken fladdrar när jag blåser. | Låna en skopa, slå ut vattnet, vänd ryggen åt Mara. | Prövar hon samma handling mot en annan sak av egen drift? |
+| Vid stånden | Segelduken fladdrar när jag trycker ihop bälgen. | Låna en skopa, slå ut vattnet, vänd ryggen åt Mara. | Prövar hon samma handling mot en annan sak av egen drift? |
 | Vid utkanten | Vinden kan bära mig. | Följ skuggan av en ö till ett rep i lä. | Pekar hon ut ett eget mål innan någon annan gör det? |
 
 Visa ombindbar styrning när spelaren ber om den. Kontrollsymbolen hör hemma nära handen eller i hjälpen. Tystnad under spelets första minut kan bero på att spelaren lyssnar. Att stå stilla är ingen säker signal om att någon kört fast.

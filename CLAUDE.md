@@ -10,6 +10,8 @@ For any game-development task, load the `router` skill first and follow the skil
 
 ## Veyr
 
+**Grundregel från 28 december 2026.** Veyr andas. Ingen varelse kan andas in, lagra i lungorna eller andas ut element. Förklara varje ny påverkan med källa, fysiskt redskap eller annan bärare och en väg till materialet som påverkas. Ingen reservkraft uppstår när händer eller kärl är tomma. Regeln gäller även följeslagare och testrobotar. Se [C-01](docs/COMBAT.md) och [besluten för etapp 2](docs/BESLUT.md). Det här ersätter äldre instruktioner om förmågan i originalunderlag och provloggar.
+
 Börja i [SPELET](docs/SPELET.md). Följ berörda krav-ID:n via [GAP_ANALYSIS](docs/GAP_ANALYSIS.md) till spelproven i [GOAL](docs/GOAL.md). Bevara V-01–06, lika spelregler offline och samma namn i båda språken enligt [NAMING](docs/NAMING.md). Ändra aldrig ett prov eller en tröskel för att få PASS. Redovisa tekniska resultat, mänskliga spelprov och konceptbilder var för sig. Studien under `design/` är fristående från spelbygget.
 
 ## Etapp 1.5 · läs före nästa speländring

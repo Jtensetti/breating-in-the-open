@@ -25,7 +25,7 @@ struct Klient {
 pub enum H { Hjarta(Option<FranHjarta>), Mesh(u32, Option<Mesh>), Udp(SocketAddr, Vec<u8>) }
 pub struct Nod {
     pub sim: Sim, id: u32, hadr: String, publik: String, udp: UdpSocket, udpadr: String, meshadr: String, ko: Receiver<H>, tx: Sender<H>, hjarta: Option<Ror>, hforsok: Instant,
-    karta: Karta, agare: HashMap<(i16, i16), u32>, inst: HashMap<u32, (u32, u8, u8, u8)>, roren: HashMap<u32, (String, Ror)>,
+    karta: Karta, inst: HashMap<u32, (u32, u8, u8, u8)>, roren: HashMap<u32, (String, Ror)>,
     klienter: HashMap<u64, Klient>, token: HashMap<u64, u64>, vidare: HashMap<u64, u32>, kasta: HashMap<u64, u32>,
     ops: BTreeMap<u64, Op>, opnr: u64, befolkad: HashMap<Cell, (Vec<Bo>, f64)>, vmer: VarldMer, vver: u32, start: Instant, tempo: f64,
     pub ms: f32, pub maxms: f32, pub efter: u32, pub byten: u32, bashp: HashMap<u64, f32>, vaken: HashSet<Cell>, pub byte_ut: u64,
@@ -53,12 +53,12 @@ impl Nod {
         let t = tx.clone();
         std::thread::spawn(move || { let mut b = [0u8; 2048]; loop { match las.recv_from(&mut b) { Ok((n, a)) => if t.send(H::Udp(a, b[..n].to_vec())).is_err() { break }, Err(_) => std::thread::sleep(Duration::from_millis(1)) } } });
         let meshadr = mesh_lyssna(tx.clone(), intern);
-        Nod { sim: Sim::ny(0), id: 0, hadr: hjarta.into(), publik: publik.into(), udp, udpadr: format!("{publik}:{p}"), meshadr, ko, tx, hjarta: None, hforsok: Instant::now() - Duration::from_secs(9), karta: Default::default(), agare: HashMap::new(), inst: HashMap::new(), roren: HashMap::new(), klienter: HashMap::new(), token: HashMap::new(), vidare: HashMap::new(), kasta: HashMap::new(), ops: BTreeMap::new(), opnr: slump64() & !0xffff_ffff, befolkad: HashMap::new(), vmer: Default::default(), vver: 1, start: Instant::now(), tempo: 1.0, ms: 0.0, maxms: 0.0, efter: 0, byten: 0, bashp: HashMap::new(), vaken: HashSet::new(), byte_ut: 0 }
+        Nod { sim: Sim::ny(0), id: 0, hadr: hjarta.into(), publik: publik.into(), udp, udpadr: format!("{publik}:{p}"), meshadr, ko, tx, hjarta: None, hforsok: Instant::now() - Duration::from_secs(9), karta: Default::default(), inst: HashMap::new(), roren: HashMap::new(), klienter: HashMap::new(), token: HashMap::new(), vidare: HashMap::new(), kasta: HashMap::new(), ops: BTreeMap::new(), opnr: slump64() & !0xffff_ffff, befolkad: HashMap::new(), vmer: Default::default(), vver: 1, start: Instant::now(), tempo: 1.0, ms: 0.0, maxms: 0.0, efter: 0, byten: 0, bashp: HashMap::new(), vaken: HashSet::new(), byte_ut: 0 }
     }
     fn nu(&self) -> u64 { self.start.elapsed().as_millis() as u64 + 1 }
     fn agare(&self, c: Cell) -> Option<u32> {
         if c.rum != 0 { return self.inst.get(&c.rum).map(|i| i.0); }
-        self.agare.get(&(c.x.clamp(-RAND, RAND - 1), c.z.clamp(-RAND, RAND - 1))).copied()
+        self.sim.cellagare(c)
     }
     fn till_h(&self, m: TillHjarta) -> bool { self.hjarta.as_ref().is_some_and(|h| h.skicka(&m)) }
     fn anslut_hjarta(&mut self) {
@@ -123,7 +123,7 @@ impl Nod {
             FranHjarta::Du { nod } => { if self.id != nod { self.id = nod; self.sim.nod = nod; } }
             FranHjarta::Klocka { tid, tempo } => { self.tempo = tempo; if (self.sim.tid - tid).abs() > 0.25 * tempo { self.sim.tid = tid; } }
             FranHjarta::Karta(k) => {
-                self.agare = k.celler.iter().map(|(c, n)| ((c.x, c.z), *n)).collect();
+                self.sim.agare = k.celler.iter().map(|(c, n)| ((c.x, c.z), *n)).collect();
                 self.inst = k.instanser.iter().map(|i| (i.0, (i.1, i.2, i.3, i.4))).collect();
                 for (n, mesh, _) in &k.noder { if *n != self.id && self.roren.get(n).is_none_or(|r| r.0 != *mesh || r.1.dod()) && let Ok(s) = TcpStream::connect(mesh) { let r = koppla::<Mesh, H>(s, self.tx.clone(), |_| H::Mesh(u32::MAX, None)); r.skicka(&Mesh::Hej(self.id)); self.roren.insert(*n, (mesh.clone(), r)); } }
                 self.roren.retain(|n, _| k.noder.iter().any(|x| x.0 == *n));
@@ -343,7 +343,7 @@ impl Nod {
                 // grepp, en hissresa eller en order på nästa hållna steg.
                 None if nu.saturating_sub(k.sedd_input) > 300 => {
                     e.ind.dir = vec2(0., 0.);
-                    e.ind.knappar &= knapp::ANVAND | knapp::VISSLA;
+                    e.ind.knappar &= knapp::ANVAND | knapp::VISSLA | knapp::BYT | knapp::FYLL | knapp::BRUKA;
                 }
                 None => {}
             }
@@ -445,7 +445,7 @@ impl Nod {
                         };
                         c.sedd = tick;
                         let w = if d2 < 225.0 { 1.0 } else if d2 < 1600.0 { 0.5 } else { 0.22 };
-                        c.prio += w * if sort.def().fast { 0.15 } else if x.s.fas > 0 { 2.0 } else { 1.0 };
+                        c.prio += w * if sort.def().fast { 0.15 } else if x.s.fas & !bitar::VERKTYG > 0 { 2.0 } else { 1.0 };
                         prio.push((c.prio, ix));
                     });
                     let jl = e.jaglage();
@@ -461,9 +461,7 @@ impl Nod {
                     if *rum != e.rum || q.distance_squared(p) > 75.0 * 75.0 { continue; }
                     let a = if *id == e.id || *id == 0 { 0 } else { match k.kand.get(id) { Some(c) => c.alias, None => continue } };
                     let mut h = h.clone();
-                    match &mut h { Hande::Traff { alias, .. } | Hande::Dog { alias } | Hande::Andades { alias, .. } => *alias = a, _ => {} }
-                    // Mina egna puffar har klienten redan ritat
-                    if matches!(h, Hande::Puff { .. }) && *id == e.id { continue; }
+                    match &mut h { Hande::Traff { alias, .. } | Hande::Dog { alias } | Hande::Fyllde { alias, .. } | Hande::Puff { alias, .. } | Hande::Stopp { alias, .. } => *alias = a, _ => {} }
                     k.ut.push(TillKlient::Hande(h));
                 } }
             }

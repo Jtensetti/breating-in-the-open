@@ -118,7 +118,12 @@ fn tva_spelare_ser_samma_sten_och_samma_slag() {
     v.steg(Vec2::ZERO, knapp::ANVAND);
     v.tills(3., |p| p.iter().all(|s| !s.back.unwrap().bar_sten(id)));
     let fore = v.par[0].back.unwrap().slag;
-    v.steg(Vec2::ZERO, knapp::UT);
+    assert_eq!(v.par[0].jag.kit.valt, 0);
+    v.steg(Vec2::ZERO, knapp::BYT);
+    std::thread::sleep(Duration::from_millis(780));
+    for _ in 0..8 { v.steg(Vec2::ZERO, knapp::BYT); }
+    v.tills(3., |p| p[0].jag.kit.valt == 1 && p[1].andra.values().any(|g| g.ser.id == id && g.r.verktyg() == 1 && g.r.sparr().is_none()));
+    v.steg(Vec2::ZERO, knapp::BRUKA);
     v.tills(3., |p| p.iter().all(|s| s.back.unwrap().slag > fore));
     let slag = v.par[0].back.unwrap();
     assert_eq!(slag.tid_slag, v.par[1].back.unwrap().tid_slag);
@@ -134,7 +139,7 @@ fn tva_spelare_ser_samma_sten_och_samma_slag() {
 }
 
 /// Vänta tills vinden stannar, häng en av strandens tunga stenar i linan.
-/// Enda indata är rörelse och två tryck på Använd. Ingen luftpuff eller dos.
+/// Enda indata är rörelse och två tryck på Använd. Ingen bälg eller annan utrustning.
 #[test]
 fn klockan_ringer_med_bara_sten_och_lina() {
     let dir = std::env::temp_dir().join(format!("veyr-lina-{}-{}", std::process::id(), fri_port()));

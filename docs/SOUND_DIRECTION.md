@@ -26,6 +26,8 @@ Spela in tre versioner av **B4** med samma lyssnare på samma plats. Skillnaden 
 
 Skilj ekot från en andra ljudkälla. Ett eko avtar när spelaren går bort från väggen. Den undre klockan blir starkare när man klättrar mot den. Låt ett stängt trälock ta bort anslagets skarpa kant och behåll det som fortplantas genom berget. Öppna locket under en pågående klang. Tonen fortsätter där den befinner sig. När gruppen lyfter ur kläppen hörs fortfarande rep och vind.
 
+**Vid händerna.** Synkronisera lädrets knarr med bälgens hoptryckning. Luftljudet kommer ur pipen och metallklangen uppstår först vid anslag. Låt en användning av glödtången börja med tångens klick. Vattnet i en flaska slår mot glas, snö skrapar mot skopan och laddningen knäpper vid kondensatorns stift. Ett tomt redskap kan skramla utan att ge ett annat ljud längre bort. Spela samma handling under löpning. Kroppens flämtningar följer ansträngningen även när båda händerna är fria.
+
 **På stranden.** En Pibble skjuter en våt sten med två korta tassrörelser. Den första skrapar, den andra ger ett hårt klick mot grannstenen. En sten i mossa ger knappt något klick. Låt spelaren själv upptäcka att det fattas ett ljud. En djurikon som plingar vid varje förflyttning skulle förstöra skämtet.
 
 ## SD-03 · Hem som går att känna igen genom en stängd dörr

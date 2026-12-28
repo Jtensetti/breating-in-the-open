@@ -27,6 +27,10 @@ Varje tretal går från **Plain** till **Fine** och **Deepforged**. Skilj dem å
 
 Utökning med exempelvis **Wind Bow** behöver en egen beständig nyckel. Dagens beräkning utgår från en tät följd från 100 till 123. Att bara lägga till ett nytt nummer riskerar att ge fel utrustningsplats, tomt namn eller fel bild. Inför ett versionsmärkt register med explicit plats, modell, bildruta, material, rollanknytning, recept och handelsvillkor. Läs gamla nummer utan att flytta dem. Låt export och import över olika versioner avvisa okända varor med begripligt besked och lämna originalfilen intakt.
 
+### Fem verktyg från första dagen
+
+I [C-01](COMBAT.md) anges ordningen från tomma händer till handbälg, glödtång, vattenflaska, isskopa och kondensator. Ordningstalen gäller bara verktygsvalet. De har ingen koppling till varunumren i tabellen ovan. En vattenflaska fylld vid bäcken ger ingen handelsvara. En tom isskopa kan bäras samtidigt som en laddad kondensator. Mängden i varje verktyg bokförs separat. [P-01](PROGRESSION.md) styr hur mycket som ryms.
+
 ## I-02
 
 ### Ett fynd har flera liv
@@ -101,7 +105,7 @@ I grundsmidet kräver Plain fyra Timber och två av grundvaran i I-01. Fine anv�
 | Quietus Ink | 1 Mournscale Oil, 1 Mosswick Thyme, 1 Grumple Wax | Stryk brygden på en sele eller ett beslag i 20 s. De första tre skrapljuden fångas i vaxet. | Vatten eller det fjärde ljudet släpper ut alla tre. Violett avtryck på trä och en karakteristisk doft vid inspektion. |
 | Borrowed Heart | 1 Deepglow, 2 Mosswick Thyme, 1 del Berries, vatten | Förbered gruppen inför ett hårt slag | Kortvarigt skydd. Två kast kan aldrig fördubbla det. |
 
-Vatten och saltvatten tas vid en källa eller ur en förberedd behållare. I-04 anger insatser. [COMBAT.md](COMBAT.md) styr tider, energi, puffar och verkan. Ett kast förbrukar en beredd sats. Den som delar en sats kan inte äta resten för en andra full måltid.
+Vatten och saltvatten tas vid en källa eller ur en förberedd behållare. I-04 anger insatser. [COMBAT.md](COMBAT.md) styr tider, materialåtgång, kast och verkan. Ett kast förbrukar en beredd sats. Den som delar en sats kan inte äta resten för en andra full måltid.
 
 ## I-05
 
@@ -129,7 +133,7 @@ Varje föremål byter en egenskap eller ett handgrepp inom sin befintliga styrke
 | The Weight of Promises | Sköld med avskavda handavtryck från Leth | Plantera som skydd som även en vän kan hålla | Bäraren lämnar skölden och kan inte parera med den. |
 | Old Faithful | Lappad jaktbåge från Crow's Rest | Bibehåller stadig draglängd genom regn och snö | Saknar plats för tung specialspets. |
 | The King's Apology | Böjt ceremonisvärd från The Court of Hollow Kings | Fånga ett lätt vapen mellan klinga och parerstång under en parering | Bådas händer binds under samma korta rörelse. Ingen spelare förlorar sitt vapen. |
-| A Borrowed Tomorrow | En sprucken medaljong från The Drowned Bells | Flytta en del av den egna återhämtningen till nästa utandning | Efterföljande återhämtning minskar lika mycket. Ingen resurs skapas. |
+| A Borrowed Tomorrow | En sprucken medaljong från The Drowned Bells | Flytta en del av orkens återhämtning till nästa omtag vid klättring | Efterföljande återhämtning minskar lika mycket. Ingen resurs skapas. |
 | The World Was Younger Then | Vandringsstav av en levande gren, funnen i Orrumbels spår | Fäst i fuktig jord och låt en gren spänna upp en duk eller ett rep | Staven är bunden tills grenen åter släpper. |
 
 Alla källor ska finnas kvar eller återkomma efter att världens cykel vänt. Ett recept eller en återfunnen del måste kunna nås på nytt. En inskription med den ursprungliga bärarens resa kan vara unik. Den fysiska funktionen måste gå att återvinna av senare spelare.

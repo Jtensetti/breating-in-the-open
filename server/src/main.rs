@@ -1,6 +1,7 @@
 //! Servern till Breathing in the open. Samma program kör din egen värld och ett kluster.
 mod bok; mod hjarta; mod innehall; mod ipc; mod nod; mod prov; mod robot; mod sim; mod strand;
 #[cfg(test)] mod steg2;
+#[cfg(test)] mod verktygsprov;
 use std::sync::Arc;
 use std::sync::atomic::AtomicBool;
 

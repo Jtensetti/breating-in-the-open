@@ -4,7 +4,7 @@
 
 ![Kite's End i Veyr, konceptbild](art/kites-end.webp)
 
-Du stjäl en låga ur en ugn, bär den över en bäck och sätter eld på gräset. Två vänner seglar upp på varmluften. Den tredje står kvar vid ugnen och svär. Det var där hon höll på att laga er middag.
+Du tar den sista glöden ur en ugn med din tång, bär den över en bäck och sätter eld på gräset. Två vänner seglar upp på varmluften. Den tredje står kvar vid ugnen och svär. Det var där hon höll på att laga er middag.
 
 Veyr är en öppen, delad värld. Inget fast spelarantal begränsar världen. Fem personer är en grupp för en dungeon, åtta till sexton för en raid. Du kan spela hela vägen på egen dator utan nät, konto eller butik, med följeslagare där uppgiften kräver fler händer. Detta är krav på det färdiga spelet.
 
@@ -21,14 +21,16 @@ De åtta dokumenten i etapp 1.5 beskriver hur det kan kännas när reglerna möt
 | Bygga en blick och ett hörbart rum | [Kamera](CINEMATOGRAPHY.md) · [Ljud](SOUND_DIRECTION.md) |
 | Pröva vad som får någon att återvända | [Spelarens resa](PLAYER_JOURNEY.md) · [Prov EC-01–14](EXPERIENCE_CONTRACTS.md) |
 
-## Ett andetag räcker för att börja
+## En bälg, en tång och en vind som vänder
 
-Andas in eld ur en lägereld, vatten ur en sjö, köld ur snö eller blixt ur en åskväxt. Andas ut det du bar med dig. Med tom lunga ger du luft. Under världens utandning stiger uppvindar ur marken. Under inandningen vänder vinden. Vinden är synlig på gräs, kläder, rök och vatten innan den når dig.
+Du börjar med tomma händer. Med handbälgen kan du få fart på en kläpp. Med glödtången flyttar du glöd. Fyll vattenflaskan vid bäcken, ta snö med isskopan och ladda kondensatorn vid en åskväxt. Redskapen har skilda uppgifter. Även en bybo eller följeslagare behöver hitta något att arbeta med.
+
+Veyr har sin egen rytm. Under världens utandning stiger uppvindar ur marken. Under inandningen vänder vinden. Vinden är synlig på gräs, kläder, rök och vatten innan den når dig.
 
 | Försök | Följd | Det en annan spelare kan göra |
 |---|---|---|
 | Eld på torrt gräs | Elden sprids med vinden. En uppvind bildas. | Glida över muren eller slå en brandgata. |
-| Vatten på eld | Ånga läker alla i molnet, även fienden. | Blåsa molnet till den som fallit. |
+| Vatten på eld | Ånga läker alla i molnet, även fienden. | Styra molnet med handbälgen till den som fallit. |
 | Köld på väta | En kropp fryser. På en sjö bildas bärande is. | Göra en bro, välta en flotte eller bryta sönder vägen. |
 | Tungt slag på frusen kropp | Ett brott ger 2,5 gånger grundskadan och en knuff. | Styra fallet med ett stöd eller rädda den som står i vägen. |
 | Blixt i vatten | Strömmen går vidare genom väta och ledare, även tillbaka till dig. | Flytta metall eller kapa ledningen. |
@@ -38,7 +40,7 @@ Samma material och tillstånd följer spelare, invånare, djur och fiender. Varj
 
 ## Skolning och hem väljs var för sig
 
-Ward tar emot anfall, parerar och krossar. Weaver drar om element och styr rörelse. Windshot skjuter från höjd. Steamer kastar läkande doser och skyddar mot klimat. Alla får låna redskap. Byte av skolning kostar tid och material i en by. **Breath** är den gemensamma reserven för tekniker. **Stamina** bär kroppen. Lungs bestämmer vad du har med dig. Hearts, utrustning och kunskap växer genom upptäckter. En ny spelare ska kunna göra avgörande nytta med en enda lunga.
+Ward tar emot anfall, parerar och krossar. Weaver leder om draget och styr rörelse med verktyg. Windshot skjuter från höjd. Steamer kastar läkande doser och skyddar mot klimat. Alla får låna redskap. Byte av skolning kostar tid och material i en by. **Stamina** är kroppens ork. När du vilar återfår du ork. När flaskan är tom måste du hitta vatten. Upptäckter kan ge fler Hearts och öka redskapens kapacitet. En ny spelare ska kunna göra avgörande nytta med sina första verktyg.
 
 Du vaknar i **The High Drift** där strid mellan spelare är förbjuden. En avstickare kan ta en hel kväll. Vid första avfärden till **The Reach** väljer du folk.
 

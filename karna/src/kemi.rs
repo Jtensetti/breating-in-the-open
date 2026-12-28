@@ -169,8 +169,8 @@ pub const RUTA: f32 = 2.0;
 
 impl Mark {
     pub fn brinner(self) -> bool { matches!(self, Mark::Gras | Mark::Ljung | Mark::Tra | Mark::Moss) }
-    /// Vad marken ger dig om du andas in här.
-    pub fn andetag(self) -> Option<El> {
+    /// Material som kan tas med ett verktyg inom räckhåll.
+    pub fn material(self) -> Option<El> {
         match self { Mark::Sno => Some(El::Kold), Mark::Vatten => Some(El::Vatten), Mark::Lava => Some(El::Eld), _ => None }
     }
 }
@@ -185,15 +185,16 @@ pub fn paverka_mark(m: Mark, nu: Option<Falt>, el: El) -> Option<Option<(Falt, f
         (El::Vatten | El::Kold, Some(Eld)) => Some(Some(if el == El::Vatten { (Anga, 8.0) } else { (Kol, 40.0) })),
         (El::Vatten, None | Some(Kol)) if m == Mark::Lava => Some(Some((Anga, 8.0))),
         (El::Vatten, None | Some(Kol)) if m != Mark::Vatten => Some(Some((Blott, 20.0))),
+        (El::Kold, Some(Anga)) => Some(Some((Blott, 12.0))),
         (El::Kold, Some(Blott)) => Some(Some((Is, 25.0))),
         (El::Kold, None) if m == Mark::Vatten => Some(Some((Is, 30.0))),
         (El::Luft, Some(Anga | Kvav)) => Some(None),
         _ => None,
     }
 }
-/// Vad ett fält ger dig om du andas in det.
-pub fn falt_andetag(f: Falt) -> Option<El> {
-    match f { Falt::Eld => Some(El::Eld), Falt::Blott | Falt::Anga => Some(El::Vatten), Falt::Is => Some(El::Kold), _ => None }
+/// Ånga kräver kondens innan den kan tappas på flaska.
+pub fn falt_material(f: Falt) -> Option<El> {
+    match f { Falt::Eld => Some(El::Eld), Falt::Blott => Some(El::Vatten), Falt::Is => Some(El::Kold), _ => None }
 }
 /// Vad ett fält gör med den som står i det.
 pub fn falt_verkan(f: Falt) -> Option<El> {
