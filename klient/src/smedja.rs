@@ -166,8 +166,8 @@ pub fn inred(b: &mut B, i: &Instans) {
         let mitt = (i.mitt(v, rad) + i.mitt(h, rad)) * 0.5;
         let halv = (h - v + 1) as f32 * karna::instans::T * 0.5;
         let stag = if raid { 0x553435 } else { 0x744132 };
-        let tak = if raid { 8.73 } else { 7.87 };
-        let c = vec3(mitt.x, tak, mitt.z);
+        let takhojd = if raid { 8.73 } else { 7.87 };
+        let c = vec3(mitt.x, takhojd, mitt.z);
         for s in [-1., 1.] {
             let start = c + Vec3::X * (s * (halv + 0.12));
             let slut = c + Vec3::X * (s * (halv - 4.1));

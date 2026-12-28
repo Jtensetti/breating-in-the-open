@@ -854,10 +854,10 @@ func _stang(a: Vector3, b: Vector3, r: float, farg: Color, typ: int, form := "ru
 	var q := _axel(d)
 	_lagg(form, Transform3D(Basis(q.x * r, d, q.z * r), (a + b) * 0.5), farg, typ, varv, glod)
 
-func _valv(a: Vector3, b: Vector3, stig: float, tak: float, tjock: float, bredd: float, n: int, farg: Color) -> void:
+func _valv(a: Vector3, b: Vector3, stig: float, hojd_over_mark: float, tjock: float, bredd: float, n: int, farg: Color) -> void:
 	var mark := a.y
 	var f := func(t: float) -> Vector3: return a.lerp(b, t) + Vector3.UP * stig * sqrt(maxf(0.0, 1.0 - pow(2.0 * t - 1.0, 2.0)))
-	# tak anges från marken. Fästet a ligger redan ovanför den.
+	# Mät från marken eftersom fästet a ligger ovanför den.
 	var grund := _v.hojd(a.x, a.z)
 	for i in n:
 		var p: Vector3 = f.call(float(i) / n)
@@ -865,7 +865,7 @@ func _valv(a: Vector3, b: Vector3, stig: float, tak: float, tjock: float, bredd:
 		var ljus := farg.lightened(_s.randf() * 0.14).darkened(_s.randf() * 0.1)
 		_bjalk(p, q + (q - p) * 0.04, bredd * 1.06, tjock, ljus, STEN)
 		var golv := maxf((p.y + q.y) * 0.5, mark) + tjock * 0.3
-		var h := grund + tak - golv
+		var h := grund + hojd_over_mark - golv
 		if h > 0.12:
 			var u := (b - a).normalized()
 			_lagg("lada", Transform3D(Basis(u * (b - a).length() / n * 1.02, Vector3.UP * h, u.cross(Vector3.UP) * bredd * 0.94), Vector3((p.x + q.x) * 0.5, golv + h * 0.5, (p.z + q.z) * 0.5)), farg.darkened(0.05 + _s.randf() * 0.1), STEN)

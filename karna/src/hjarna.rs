@@ -105,13 +105,13 @@ impl Hjarna {
         let van = |x: &&Sedd| x.van && x.r.hp > 0.0;
         // Någon måste ha händerna fria att lossa linan. Annars står alla och bromsar en bunden vagn.
         let spelare = s.sedda.iter().filter(van).filter(|x| x.sort == Sort::Spelare).count() + usize::from(!foljare);
-        let tak = if m.bunden() { behov.min(spelare.saturating_sub(1)) } else { behov };
+        let grepp_som_behovs = if m.bunden() { behov.min(spelare.saturating_sub(1)) } else { behov };
         let narmast = |q: Vec3| s.sedda.iter().filter(van).filter(|x| (x.sort == Sort::Foljare) == foljare && m.haller(x.id).is_none()).all(|x| x.r.pos.distance(q) >= p.distance(q));
-        if m.hallna() < tak {
+        if m.hallna() < grepp_som_behovs {
             let k = (0..m.antal()).filter(|&k| m.hand[k] == 0 && narmast(m.plats[k])).min_by(|&a, &b| m.plats[a].distance(p).total_cmp(&m.plats[b].distance(p)));
             if let Some(k) = k && self.till_plats(s, inst, m.plats[k], i, dt) { return true; }
         }
-        if self.mal == Mal::Rensa && m.bunden() && m.hallna() >= tak && narmast(m.post()) {
+        if self.mal == Mal::Rensa && m.bunden() && m.hallna() >= grepp_som_behovs && narmast(m.post()) {
             return self.till_plats(s, inst, m.post(), i, dt);
         }
         if matches!(self.mal, Mal::Rensa | Mal::Fanga(_)) && let Some((q, het)) = m.axel() && !matches!(m.vad, crate::mote::Vad::Vagn(v) if v.kilad) {
