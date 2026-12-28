@@ -25,18 +25,23 @@ class Traveller:
     berries: int
     seeds: int
     cleared: int
+    people: int
+    pledged: bool
+    journal: str
 
 
 @dataclass(frozen=True)
 class Market:
     travellers: tuple
     whole: bool
+    lamps: tuple
     balances: tuple
     ledger: tuple
     _owner: str = field(repr=False)
 
     def check_return(self, other):
         require(self.whole == other.whole, "Foundry delivery changed on return.")
+        require(self.lamps == other.lamps, "Shared signal lamps changed on return.")
         require(self.balances == other.balances, "Inventory changed on return.")
         require(self.ledger == other.ledger, "Ledger changed on return.")
         require(self._owner == other._owner and len(other.travellers) == 2,
@@ -84,12 +89,35 @@ def _audit_ledger(db, seller, buyer):
     return amounts, balances, ledger
 
 
-def _traveller(row, amounts):
+def _ids(values):
+    require(isinstance(values, list) and all(type(v) is int and 0 <= v < 256 for v in values)
+            and len(set(values)) == len(values), "Invalid job or signal lamp IDs.")
+    return tuple(values)
+
+
+def _journal(state, buyer):
+    # Both builds on the Leth route already write a journal. Missing data
+    # here must not silently turn into a new character's empty journal.
+    journal = state["journal"]
+    active = _ids(journal["aktiva"])
+    done = _ids(journal["klara"])
+    require(not set(active).intersection(done), "Completed job still active.")
+    require(isinstance(journal["minnen"], list), "Missing discoveries.")
+    if buyer:
+        require("Handel" in journal["minnen"], "Buyer lost the trade discovery.")
+    # Keep tagged discoveries such as {"Gard":[1,2]} and their order intact.
+    return json.dumps(journal, sort_keys=True, allow_nan=False)
+
+
+def _traveller(row, amounts, *, buyer):
     player, name, data = row
     state = json.loads(data)
     x, y, z = state["pos"]
     seeds = state["mer"]["fron"]
     cleared = state["mer"]["klarat"]
+    people, pledged = state["mer"]["folk"], state["mer"]["valt"]
+    require(type(people) is int and 0 <= people <= 3 and type(pledged) is bool,
+            "Invalid allegiance.")
     require(isinstance(name, str) and name.strip(), "Missing traveller name.")
     require(all(type(v) in (float, int) for v in (x, y, z))
             and math.hypot(x - 400, z - 400) < 8 and abs(y - 11) < 0.25,
@@ -97,7 +125,7 @@ def _traveller(row, amounts):
     require(all(type(v) is int and 0 <= v < 65536 for v in (seeds, cleared)),
             "Invalid traveller progress.")
     return Traveller(player, name, x, z, amounts[player, BREEZE],
-                     amounts[player, BERRY], seeds, cleared)
+                     amounts[player, BERRY], seeds, cleared, people, pledged, _journal(state, buyer))
 
 
 def read_market(path: Path) -> Market:
@@ -115,12 +143,15 @@ def read_market(path: Path) -> Market:
             require(len(people) == 2 and len(owners) == 1 and owners[0][0],
                     "Expected two travellers from the same test profile.")
             state = dict(db.execute("SELECT nyckel,data FROM kv WHERE nyckel IN ('samhalle','bud')"))
-            whole = json.loads(state["samhalle"])["klapp"]
+            society = json.loads(state["samhalle"])
+            whole = society["klapp"]
+            lamps = _ids(society["fyrar"])
             require(type(whole) is bool, "No confirmed foundry delivery.")
             require(json.loads(state["bud"]) == {}, "A listing remains in the market.")
             amounts, balances, ledger = _audit_ledger(db, people[0][0], people[1][0])
-            travellers = tuple(_traveller(row, amounts) for row in people)
+            travellers = (_traveller(people[0], amounts, buyer=False),
+                          _traveller(people[1], amounts, buyer=True))
             require(travellers[1].cleared & 1, "Buyer has not cleared the Bellfoundry.")
-            return Market(travellers, whole, balances, ledger, owners[0][0])
+            return Market(travellers, whole, lamps, balances, ledger, owners[0][0])
     except (sqlite3.Error, KeyError, TypeError, json.JSONDecodeError, OverflowError) as exc:
         raise ValueError("Incomplete market world or invalid traveller data.") from exc

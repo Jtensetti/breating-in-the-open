@@ -6,6 +6,14 @@ Work on `development/veyr-stage-2` only. Fetch the tip before starting, preserve
 
 The current overnight session uses command-line tools and headless tests only. Leave desktop apps alone. No external costs, release, store changes or merges to main. Work in English. A traveller uses tools and the physics of the world. The pressure cycle belongs to Veyr.
 
+## Cloud follow-up · 28 December, 23:47 Stockholm time
+
+The [Leth return rehearsal](../tools/desktop/README.md#return-to-the-earlier-build) now compares jobs, discoveries, allegiance and shared signal lamps. The optional rollback takes a second fresh copy of the original closed sale. No changes to the game, live profiles or active queues. The queued 31 → 32 test uses its original audit and cannot establish the new checks.
+
+`python3 -B -m unittest discover -s tools/desktop` passed 64 tests on the Linux source subset at `b82da80` plus this change. The first audit fixtures lacked lamp and journal data. Added those fields and rejection cases. Seven archive tests initially lacked their source documents in this checkout and passed after the signed-package inputs were fetched. A simulated schema change stayed in the upgraded home. Removing the buyer’s trade memory stopped the test. Those two checks used SQLite files and a stand-in launcher.
+
+Once all four Mac queues finish, run the documented 32 → 34 → 32 command in isolation. Record both digests, the original 27 checks, four separate six-check returns and both final receipts. The old client must open only the original snapshot restored into a separate home. This is one local profile with two characters. Two-account hosted recovery, an interrupted real upgrade and the graphical pass from the note below are still open.
+
 ## Cloud follow-up · 28 December, 23:43 Stockholm time
 
 The [cold pour](REFERENCE_STUDY.md#read-the-run-from-either-side) is a source change after archive 34. Reference heads remain `c334cd7` and `7984034`. Rechecked W026 and Veyr’s 208 m frame. The Mac logs are unavailable from this checkout. No world started and no Mac package changed. Keep the four queues below separate.

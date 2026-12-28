@@ -191,6 +191,21 @@ python3 -B tools/desktop/market_return.py build/macos-31/Veyr-Stage-2-macOS.zip 
 The old client creates two travellers in one temporary profile. The seller leaves a berry with the market. The buyer reaches Leth by way of The Bellfoundry and spends five Breeze. The test snapshots the closed world and recovers it into a new temporary home. The new client rejoins once per name, opens the market and checks the delivery in Old Kettle. The [audit](market_audit.py) checks the listing and purchase entries, every balance and all operations that moved goods before and after each return. It rejects a second sale, a revived listing and changes to the first profile. Use the separate network tests for different account owners. The command accepts local game archives only and never asks for a real player profile.
 
 
+### Return to the earlier build
+
+The Leth audit also compares allegiance, the order of active and finished jobs, discoveries and the shared signal lamps. It requires the buyer’s trade memory. This test expects the journal-era save format. Use the separate old-character test for saves that predate the journal.
+
+If **both** packages include the return pilot (archive 32 onwards), add `--rollback`. Use a separate sequential run after any active Mac tests finish.
+
+```sh
+python3 -B tools/desktop/market_return.py --rollback build/macos-32/Veyr-Stage-2-macOS.zip build/macos-34/Veyr-Stage-2-macOS.zip
+```
+
+The candidate opens one restored copy. After both names have returned successfully, the earlier game opens a second copy from the original snapshot. Both return visits repeat on the earlier build. This tests falling back to the last pre-upgrade save. Progress made after that snapshot stays with the candidate. A failed upgrade stops the test. The tool never opens a newer database with an older program.
+
+The [fixture tests](test_market_audit.py) use disposable SQLite files and stand in for the client. A changed schema version must stay in the candidate copy. A lost trade discovery must stop the rehearsal before a success message. Run these checks with `python3 -B -m unittest discover -s tools/desktop -p test_market_audit.py`.
+
+
 ## Local preview ahead of Steam
 
 [steam_preview.py](steam_preview.py) writes four VDF files for local review. Give the script a clean build root with the directories `linux/`, `windows/` and `macos/`. Put the desired copy of the app in `macos/Breathing in the open.app`. Use a POSIX system that preserves the execute bits. The following example assumes that the environment variables contain the numeric IDs belonging to the game and the three depots in Steamworks.
