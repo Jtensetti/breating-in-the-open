@@ -186,7 +186,7 @@ fn skara() -> bool {
     let hz = varv as f64 / start.elapsed().as_secs_f64();
     let tyst = rs.iter().map(|r| r.s.max_tyst).max().unwrap_or(0);
     // Släpp allt i fem sekunder (att äta klart tar tre) och säg sedan vad varje robot tror att den äger. Det ska stämma med boken.
-    let slut = Instant::now(); while slut.elapsed().as_secs_f32() < 5.0 { for r in rs.iter_mut() { r.s.las(); r.s.steg(Default::default()); } std::thread::sleep(Duration::from_millis(33)); }
+    let slut = Instant::now(); while slut.elapsed().as_secs_f32() < 3.0 { for r in rs.iter_mut() { r.s.las(); r.s.steg(Default::default()); } std::thread::sleep(Duration::from_millis(33)); }
     for r in rs.iter().filter(|r| r.s.fas == Fas::Inne) { let mut v: Vec<String> = r.s.mer.saker.iter().filter(|x| x.1 > 0).map(|x| format!("{}:{}", x.0.0, x.1)).collect(); v.sort(); println!("I {} {}", r.s.id, v.join(",")); }
     println!("C {}", cpu(std::process::id()));
     println!("R {} {} {} {} {} {:.0} {} {} {:.1} {} {:.2} {}", rs.len(), rs.iter().filter(|r| r.s.fas == Fas::Inne).count(), traffar, byten, kop, gang, rs.iter().map(|r| r.s.byten).sum::<u32>(), rs.iter().map(|r| r.s.omlogg).sum::<u32>(), hz, tyst, egen[0].0.as_secs_f64() * 1000.0 / egen[0].1 as f64, rs.iter().map(|r| r.s.bytes_in).sum::<u64>());

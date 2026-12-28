@@ -86,7 +86,7 @@ Dungeons och raider fungerar även med datorstyrda följeslagare för den som ä
 
 ## Regler mot obalans
 
-- Ingen paus. Att äta tar 3 sekunder, en måltid var 30:e sekund.
+- Ingen paus. Att äta tar 3 sekunder, en måltid var 30:e sekund. Maten går åt vid första tuggan, efter 1 sekund.
 - Spelare och kolosser fryser högst 0,5 sekunder, och inte igen direkt efteråt.
 - Perfekt undanmanöver ger ett tungt motslag, inte en serie.
 - I strid kostar klättring mindre ork. Blir du träffad tappar du greppet.

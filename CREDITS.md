@@ -16,6 +16,6 @@
 | Godot 4.8 | MIT |
 | godot-rust (`godot` och dess delar) | MPL 2.0, oförändrad. Källkod: github.com/godot-rust/gdext |
 | SQLite (via `rusqlite`) | Allmän egendom, `rusqlite` är MIT |
-| Övriga Rust-bibliotek i `Cargo.lock` | MIT, Apache 2.0, Zlib, Unlicense eller Unicode-3.0 |
+| Övriga Rust-bibliotek i `Cargo.lock` | MIT, Apache 2.0, BSD-3-Clause (`ed25519-dalek`), Zlib, Unlicense eller Unicode-3.0 |
 
 **Skills för utvecklingen** i `.claude/skills/`: github.com/gamedev-skills/awesome-gamedev-agent-skills. De följer inte med i spelet.

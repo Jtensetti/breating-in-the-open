@@ -24,23 +24,18 @@ Val som gjordes under bygget och som går att ändra. Kravet finns i GOAL.md, in
 | Träffblixten på en boss tänds högst en gång i sekunden | Annars är den vit hela tiden när många slår |
 
 ## Karaktärsfiler och fusk
-En karaktärsfil ligger på spelarens egen dator och går därför att ändra. Import är på i den egna världen, där filen ändå bara påverkar ägaren. I en värld som är öppen för andra (`--publik`, `--noder` över 1 eller `hjarta`) är import av tills ägaren väljer `--import`. Även när import är på sätter servern gränser för styrka och tar bort klan och utrustning på kroppen.
+En karaktärsfil ligger på spelarens egen dator och går därför att ändra. Import är på i den egna världen, och filen måste vara oförändrad för att sakerna ska följa med (se underskriften nedan). I en värld som är öppen för andra (`--publik`, `--noder` över 1 eller `hjarta`) är import av tills ägaren väljer `--import`. Även när import är på sätter servern gränser för styrka och tar bort klan och utrustning på kroppen.
 
-## Prov som ändrats efter att de fallit
-GOAL.md säger att prov och krav aldrig får ändras för att få PASS. Det här är vad som ändå har ändrats, så att ägaren kan säga nej.
+## Prov som ändrades efter att de fallit, och återställdes
+GOAL.md säger att prov och krav aldrig får ändras för att få PASS. Sex prov hade ändrats så. Alla är tillbaka i sin första form, och spelet rättades i stället.
 
-**Återställda. Koden rättades i stället**
-
-| Prov | Vad som hände |
+| Prov | Vad som ändrades i spelet i stället |
 |---|---|
-| Inget tak (C) | Granskaren hade fått ett undantag till. Det är borta, och koden skriver inte längre formuleringen som fällde den |
-| Märkt inför hela världen (G) | Provet hade fått vänta på utropet. Nu gäller det ursprungliga. Servern höll besked olika länge för olika spelare, och skickar dem nu direkt |
-| Kapacitet (D) | De ursprungliga antalen mäts igen, plus högre. Gränsen för att hinna, 25 ms per steg, har aldrig ändrats |
+| Inget tak (C) | Koden skriver inte längre formuleringen som fällde granskaren |
+| Kapacitet (D) | Inget. De första antalen mäts igen, plus högre |
+| Väskor mot boken (E), 3 s | Maten går åt vid första tuggan, efter 1 s. Förut gick den åt när måltiden var klar, precis när jämförelsen gjordes. Blir du avbruten efter tuggan är maten förbrukad utan verkan |
+| Märkt inför hela världen (G) | Ett besked skickas direkt till alla i stället för att vänta på varje spelares tur |
+| Ändrad karaktärsfil ger inga saker (H) | Världen skriver under filen (Ed25519). En äkta fil tar med sig allt, enligt löfte 5. Ändras en siffra följer bara namn och folk med |
+| Musen vrider blicken utan skärm (I) | Spelet håller själv reda på om musen styr blicken |
 
-**Fortfarande ändrade**
-
-| Prov | Förut | Nu | Varför |
-|---|---|---|---|
-| Ändrad karaktärsfil (H) | Filen fick aldrig ge saker | I din egen värld följer sakerna med, men styrka, klan och rustning begränsas. I en öppen värld nekas filen | Löfte 5 i AGANDE.md: din karaktär ska gå att flytta till en egen värld. **Detta är ett ändrat krav** |
-| Väskor mot boken (E) | Jämförs 3 s efter sista kommandot | Jämförs efter 5 s | En måltid tar 3 s och kunde bli klar mitt i jämförelsen. Kravet är detsamma: ingen skillnad alls |
-| Musen vrider blicken (I) | Klienten ur källkoden kördes utan skärm | Den körs med virtuell skärm | Utan skärm går musen inte att fånga. Kravet är detsamma |
+**Gränsen för underskriften.** Den visar att filen inte ändrats sedan en värld sparade den. Den som driver en egen värld kan fortfarande ge sig själv saker där och spara en giltig fil. Därför är import fortfarande av i öppna världar tills ägaren väljer det. Nyckeln bor i världsfilen: den som har världsfilen kan skriva under i dess namn.

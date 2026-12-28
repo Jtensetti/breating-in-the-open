@@ -30,7 +30,7 @@ pub struct Syn { pub s: Spoke, pub egen: bool }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Sp {
-    pub mer: JagMer, pub merver: u32, pub epok: u32, pub token: u64, pub ande: f32, pub lungor: [(u8, u8); 3], pub vald: u8, pub matt: f32, pub ater: f32, pub atersak: u16,
+    pub mer: JagMer, pub merver: u32, pub epok: u32, pub token: u64, pub ande: f32, pub lungor: [(u8, u8); 3], pub vald: u8, pub matt: f32, pub ater: f32, pub atersak: u16, pub tuggat: bool,
     pub nere: f32, pub rider: Option<(Sort, f32)>, pub ridork: f32, pub tamjer: f32, pub fast: u64, pub forra: u16, pub kombo: u8, pub slagvila: f32, pub slagkvar: f32, pub slagidag: f32,
     pub parera: f32, pub motslag: f32, pub ack: u32, pub utepos: Vec3, pub morker: f32, pub roll: u8, pub lyft: f32, pub skord: (u32, u8), pub varme: f32, pub svalka: f32,
 }
@@ -63,7 +63,7 @@ pub fn tryck(ny: u16, forra: u16, k: u16) -> bool { ny & k != 0 && forra & k == 
 impl Sp {
     pub fn ny(mer: JagMer, merver: u32, epok: u32, token: u64) -> Self {
         let e = egenskaper(mer.drakt, mer.vapen);
-        Sp { mer, merver, epok, token, ande: e.ande, lungor: Default::default(), vald: 0, matt: 0.0, ater: 0.0, atersak: 0, nere: 0.0, rider: None, ridork: 0.0, tamjer: 0.0, fast: 0, forra: 0, kombo: 0, slagvila: 0.0, slagkvar: 0.0, slagidag: 0.0, parera: 0.0, motslag: 0.0, ack: 0, utepos: START, morker: 0.0, roll: 1, lyft: 0.0, skord: (0, 0), varme: 0.0, svalka: 0.0 }
+        Sp { mer, merver, epok, token, ande: e.ande, lungor: Default::default(), vald: 0, matt: 0.0, ater: 0.0, atersak: 0, tuggat: false, nere: 0.0, rider: None, ridork: 0.0, tamjer: 0.0, fast: 0, forra: 0, kombo: 0, slagvila: 0.0, slagkvar: 0.0, slagidag: 0.0, parera: 0.0, motslag: 0.0, ack: 0, utepos: START, morker: 0.0, roll: 1, lyft: 0.0, skord: (0, 0), varme: 0.0, svalka: 0.0 }
     }
     pub fn eg(&self) -> Egenskaper { egenskaper(self.mer.drakt, self.mer.vapen) }
 }
@@ -300,12 +300,14 @@ impl Sim {
 
         // Äta: tre sekunder, och bara var trettionde
         if s.ater > 0.0 {
-            s.ater -= dt;
-            if s.ater <= 0.0 { s.ater = 0.0; self.op.push(Op::At { id: e.id, sak: Sak(s.atersak) }); s.matt = MATT; if e.sort == Sort::Foljare { e.hp = (e.hp + 60.0).min(e.maxhp); } }
+            // Maten går åt vid första tuggan. Verkan kommer när måltiden är klar, så den som blir avbruten står utan båda
+            let fore = s.ater; s.ater -= dt;
+            if fore > TUGGA && s.ater <= TUGGA { self.op.push(Op::At { id: e.id, sak: Sak(s.atersak) }); }
+            if s.ater <= 0.0 { s.ater = 0.0; s.matt = MATT; if std::mem::take(&mut s.tuggat) { let sak = Sak(s.atersak); matverkan(e, &mut s, sak); } if e.sort == Sort::Foljare { e.hp = (e.hp + 60.0).min(e.maxhp); } }
             if ny & (knapp::SLAG | knapp::UT | knapp::RULLA) != 0 { s.ater = 0.0; }
         } else if tryck(ny, forra, knapp::ATA) && s.matt <= 0.0 {
             let val = if e.sort == Sort::Foljare { Some(Sak::Soppa) } else { [Sak::Soppa, Sak::Varmsoppa, Sak::Kallsoppa, Sak::Bar].into_iter().find(|m| s.mer.antal(*m) > 0) };
-            if let Some(m) = val { s.ater = MATTID; s.atersak = m.0; }
+            if let Some(m) = val { s.ater = MATTID; s.atersak = m.0; s.tuggat = false; }
         }
         if tryck(ny, forra, knapp::BYT) { let n = platser.max(1) as u8; for i in 1..=n { let k = (s.vald + i) % n; if s.lungor[k as usize].1 > 0 || i == n { s.vald = k; break; } } }
         let sikte = ind.sikte();
@@ -980,6 +982,12 @@ fn el_tander(el: Option<El>) -> bool { matches!(el, Some(El::Eld | El::Vatten | 
 fn bossparr(s: Sort) -> u8 { match s { Sort::Isfadern => 0, Sort::Glodfodd => 1, Sort::Slaggfadern => 2, _ => 3 } }
 fn knutmaterial(b: u8) -> Material { [IS, GLODKNUT, SLAGG, GNISTKNUT][b as usize & 3] }
 
+/// När så här mycket av måltiden är kvar är första tuggan tagen
+const TUGGA: f32 = MATTID - 1.0;
+fn matverkan(e: &mut Varelse, s: &mut Sp, sak: Sak) {
+    e.hp = (e.hp + match sak { Sak::Bar => 20.0, Sak::Soppa => 70.0, _ => 50.0 }).min(e.maxhp);
+    if sak == Sak::Varmsoppa { s.varme = 180.0; } if sak == Sak::Kallsoppa { s.svalka = 180.0; }
+}
 #[cfg(test)]
 mod test {
     use super::*;

@@ -136,13 +136,7 @@ impl Nod {
             }
             FranHjarta::Till { id, m } => { if let Some(k) = self.token.get(&id).and_then(|t| self.klienter.get_mut(t)) { k.ut.extend(m); } else { self.skicka_vidare(id, FranHjarta::Till { id, m }); } }
             FranHjarta::Klar { op, ok } => {
-                if let Some(Op::At { id, sak }) = self.ops.remove(&op) && ok && let Some(&i) = self.sim.ix.get(&id) {
-                    let e = &mut self.sim.v[i];
-                    let s = e.sp.as_mut().unwrap();
-                    use karna::data::Sak;
-                    if s.nere <= 0.0 { e.hp = (e.hp + match sak { Sak::Bar => 20.0, Sak::Soppa => 70.0, _ => 50.0 }).min(e.maxhp); }
-                    if sak == Sak::Varmsoppa { s.varme = 180.0; } if sak == Sak::Kallsoppa { s.svalka = 180.0; }
-                }
+                if let Some(Op::At { id, .. }) = self.ops.remove(&op) && ok && let Some(&i) = self.sim.ix.get(&id) && let Some(s) = self.sim.v[i].sp.as_mut() { s.tuggat = true; }
             }
             FranHjarta::Samhalle(s, v) => {
                 self.sim.varld.gap_oppet.set(v.gap);

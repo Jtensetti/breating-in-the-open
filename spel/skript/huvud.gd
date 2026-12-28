@@ -183,10 +183,12 @@ func avsluta(kod := 0) -> void:
 # ---- Inmatning ----
 func skjut(sekunder: float) -> void:
 	skak = maxf(skak, sekunder)
+## Musen styr blicken. Spelet håller reda på det själv: fönstret kan svara fel, till exempel utan skärm
+var mus_last := false
 func fangad() -> bool:
 	return inne and not menyer.oppen()
 func _unhandled_input(e: InputEvent) -> void:
-	if e is InputEventMouseMotion and fangad() and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+	if e is InputEventMouseMotion and fangad() and mus_last:
 		var k := 0.0026 * float(Val.v.kanslighet)
 		yaw -= e.relative.x * k
 		pitch = clampf(pitch - e.relative.y * k * (-1.0 if Val.v.vand_y else 1.0), -1.35, 1.2)
@@ -195,6 +197,7 @@ func _unhandled_input(e: InputEvent) -> void:
 func _process(dt: float) -> void:
 	dt = minf(dt, 0.25)
 	var vill := Input.MOUSE_MODE_CAPTURED if fangad() and not Val.kontroll else (Input.MOUSE_MODE_HIDDEN if Val.kontroll else Input.MOUSE_MODE_VISIBLE)
+	mus_last = vill == Input.MOUSE_MODE_CAPTURED
 	if DisplayServer.get_name() != "headless" and Input.mouse_mode != vill:
 		Input.mouse_mode = vill
 	var dir := Vector2.ZERO

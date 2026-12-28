@@ -72,6 +72,11 @@ impl Hjarta {
     fn lagg_kar(&mut self, id: u64, d: Data) { self.kar.insert(id, Kar { d, rum: 0, epok: 0, nod: None, inne: false, ver: 1, andrad: false, smutsig: false, bjud_grupp: 0, bjud_klan: 0, bjud_byt: 0, bjud_duell: 0, byt: None, sedd: Instant::now() }); }
     pub fn tid(&self) -> f64 { self.bas + self.start.elapsed().as_secs_f64() * self.val.tempo }
     fn ms(&self) -> u64 { self.start.elapsed().as_millis() as u64 + 1 }
+    /// Världens egen nyckel. Den bor i världsfilen och skapas första gången den behövs
+    fn varldsnyckel(&mut self) -> ed25519_dalek::SigningKey {
+        let k = self.bok.las("nyckel").and_then(|s| ohex::<32>(&s)).unwrap_or_else(|| { let mut k = [0u8; 32]; getrandom::fill(&mut k).unwrap(); self.bok.spara("nyckel", &hex(&k)); k });
+        ed25519_dalek::SigningKey::from_bytes(&k)
+    }
     fn op(&mut self) -> u64 { self.nr += 1; slump64() }
 
     pub fn kor(&mut self, slut: Arc<AtomicBool>) {
@@ -226,6 +231,7 @@ impl Hjarta {
         if !giltigt_namn(namn) || nyckel.len() < 8 || nyckel.len() > 200 { return Err("fel_namn"); }
         if self.val.tak.is_some_and(|t| self.kar.values().filter(|k| k.inne).count() >= t as usize) { return Err("full"); }
         let h = hash_nyckel(nyckel);
+        let mut akta = true;
         let id = match self.hitta(namn) {
             Some(id) => { let r: String = self.bok.db.query_row("SELECT nyckel FROM kar WHERE id=?", [id as i64], |r| r.get(0)).map_err(|_| "fel")?; if r != h { return Err("fel_nyckel"); } if import.is_some() { return Err("namn_upptaget"); } id }
             None => {
@@ -234,9 +240,13 @@ impl Hjarta {
                 if let Some(b) = import {
                     if !self.val.importera { return Err("import_av"); }
                     let x: Export = serde_json::from_slice(&b).map_err(|_| "fel_fil")?;
+                    // En fil som ändrats efter att världen skrev under den ger bara utseendet: namn och folk
+                    akta = x.akta();
+                    if !akta { d.mer = JagMer { namn: namn.into(), folk: x.mer.folk.min(3), valt: x.mer.valt, ..Default::default() }; } else {
                     d.mer = JagMer { namn: namn.into(), folk: x.mer.folk.min(3), valt: x.mer.valt, fron: x.mer.suckar.len().min(crate::innehall::suckar().len()) as u16, suckar: x.mer.suckar, tam: x.mer.tam, klarat: x.mer.klarat, ..Default::default() };
                     let sista = crate::innehall::suckar().len(); d.mer.suckar.retain(|n| (*n as usize) < sista); d.mer.suckar.sort(); d.mer.suckar.dedup(); d.mer.fron = d.mer.suckar.len() as u16 + x.bonus.min(60);
                     saker = x.mer.saker.into_iter().filter(|s| s.0.giltig()).map(|s| (s.0, s.1.min(100_000))).collect();
+                    }
                     if d.mer.valt { let b = by(d.mer.folk as usize); d.pos = vec3(b.x + 5.0, hojd(b.x + 5.0, b.y + 6.0) + 0.5, b.y + 6.0); }
                 }
                 let id = 1 + self.kar.keys().max().copied().unwrap_or(0);
@@ -260,6 +270,7 @@ impl Hjarta {
         let p = if rum != 0 { karna::instans::Instans::ny(self.inst[&rum].mall as usize).start } else { pos };
         self.ut.push((n, FranHjarta::Skapa { id, epok, token, mer: Box::new(mer), rum, pos: p }));
         self.andra(id);
+        if !akta { self.sag(id, "fil_andrad", &[]); }
         Ok(TillKlient::Valkommen { id, adress, token })
     }
 
@@ -522,7 +533,7 @@ impl Hjarta {
             }
             Kmd::Duell(n) => { let Some(b) = self.hitta_inne(&n).filter(|b| *b != id && self.nara(id, *b, 40.0)) else { nej!("ingen_sadan") }; self.kar.get_mut(&b).unwrap().bjud_duell = id; let x = self.namn(id); self.sag(b, "bjuden_duell", &[&x]); }
             Kmd::DuellJa => { let a = std::mem::take(&mut self.kar.get_mut(&id).unwrap().bjud_duell); if a == 0 || !self.kar[&a].inne || self.kar[&a].d.mer.duell != 0 || self.kar[&id].d.mer.duell != 0 || !self.nara(id, a, 40.0) { return; } self.kar.get_mut(&a).unwrap().d.mer.duell = id; self.kar.get_mut(&id).unwrap().d.mer.duell = a; self.andra(a); self.andra(id); for i in [a, id] { self.sag(i, "duell_start", &[]); } }
-            Kmd::Exportera => { let x = Export { version: 1, bonus: self.kar[&id].d.mer.fron.saturating_sub(self.kar[&id].d.mer.suckar.len() as u16), mer: self.mer(id) }; self.till(id, TillKlient::Karaktar(serde_json::to_vec_pretty(&x).unwrap())); }
+            Kmd::Exportera => { let k = self.varldsnyckel(); let mut x = Export { version: 2, bonus: self.kar[&id].d.mer.fron.saturating_sub(self.kar[&id].d.mer.suckar.len() as u16), mer: self.mer(id), varld: String::new(), intyg: String::new() }; x.skriv_under(&k); self.till(id, TillKlient::Karaktar(serde_json::to_vec_pretty(&x).unwrap())); }
         }
     }
     fn nara(&self, a: u64, b: u64, r: f32) -> bool { self.kar[&a].d.pos.distance(self.kar[&b].d.pos) < r && self.kar[&a].rum == self.kar[&b].rum }
@@ -567,7 +578,19 @@ impl Hjarta {
 }
 /// Karaktären som fil. Läsbar JSON, så att den är din på riktigt.
 #[derive(Serialize, Deserialize)]
-pub struct Export { pub version: u32, pub bonus: u16, pub mer: JagMer }
+pub struct Export { pub version: u32, pub bonus: u16, pub mer: JagMer, #[serde(default)] pub varld: String, #[serde(default)] pub intyg: String }
+/// Världen skriver under filen när den sparas. Alla kan läsa den, men den som ändrar en siffra bryter underskriften.
+/// Den publika nyckeln följer med, så filen går att pröva även när världen den kommer från är borta.
+impl Export {
+    fn text(&self) -> Vec<u8> { serde_json::to_vec(&serde_json::json!([self.version, self.bonus, self.mer, self.varld])).unwrap() }
+    fn skriv_under(&mut self, k: &ed25519_dalek::SigningKey) { use ed25519_dalek::Signer; self.varld = hex(k.verifying_key().as_bytes()); self.intyg = hex(&k.sign(&self.text()).to_bytes()); }
+    pub fn akta(&self) -> bool {
+        let Some((k, i)) = ohex::<32>(&self.varld).zip(ohex::<64>(&self.intyg)) else { return false };
+        ed25519_dalek::VerifyingKey::from_bytes(&k).is_ok_and(|k| k.verify_strict(&self.text(), &ed25519_dalek::Signature::from_bytes(&i)).is_ok())
+    }
+}
+fn hex(b: &[u8]) -> String { b.iter().map(|x| format!("{x:02x}")).collect() }
+fn ohex<const N: usize>(s: &str) -> Option<[u8; N]> { if s.len() != N * 2 || !s.is_ascii() { return None; } let mut u = [0; N]; for (i, x) in u.iter_mut().enumerate() { *x = u8::from_str_radix(&s[i * 2..i * 2 + 2], 16).ok()?; } Some(u) }
 
 #[cfg(test)]
 mod test {
