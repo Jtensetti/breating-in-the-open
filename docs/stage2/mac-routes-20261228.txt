@@ -16,6 +16,11 @@ Concurrent suites on archive 28 produced these failures.
 Separate fresh profiles on the same archive with unchanged checks
   CLIENT DONE: 1205 of 1205 checks
   ORIGINS DONE: 39 of 39 checks
+  JOURNEY DONE: 27 of 27 checks (Leth, 413 s to the last arrival)
+The stalled Leth process timed out at 1,800 wall seconds. The independent
+run paid the absent seller and verified that the sold item was still gone
+after another restart. Three additional serial client runs each passed
+1,205 of 1,205. This accounts for all 1,345 primary checks across runs.
 The repeats do not explain all of the earlier failures.
 
 [   9 s] PACE walk 4.93 km/h over 8.25 m in 6.02 game s

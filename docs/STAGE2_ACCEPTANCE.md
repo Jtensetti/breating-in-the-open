@@ -6,7 +6,7 @@ The [nine milestones](ETAPPER.md) describe the first playable region. The player
 
 ### Current Mac candidate
 
-Archive 28, source `46b29a9`, includes the worn approaches to all three clues. It passed the full four-pillar journey in 1,135.3 wall seconds at four times speed, with five falls and recoveries. It also passed the 69 expedition checks and the five checks for reopening a world from archive 12. The previous archive passed all 1,345 primary checks. During concurrent suites on archive 28 the client missed the bellows response, Reedle’s gauge did not register a spent charge and the Leth run stalled on return from the lift. The client and village tests each passed separately on the same ZIP. Preserve those failures when comparing later builds.
+Archive 28, source `46b29a9`, includes the worn approaches to all three clues. It passed the full four-pillar journey in 1,135.3 wall seconds at four times speed, with five falls and recoveries. It also passed the 69 expedition checks and the five checks for reopening a world from archive 12. The previous archive passed all 1,345 primary checks. During concurrent suites on archive 28 the client missed the bellows response, Reedle’s gauge did not register a spent charge and the Leth run stalled on return from the lift. The isolated client, village and Leth tests passed on the same ZIP, accounting for all 1,345 primary checks across several runs. Three further client runs each passed 1,205 checks. The concurrent Leth run hit its 1,800 second limit. The earlier failures remain unexplained.
 
 ## What held up
 

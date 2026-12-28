@@ -33,6 +33,14 @@ A smooth landing gives Old Kettle an intact clapper. A jammed cart gives it a ca
 
 When Orrek reaches his health threshold he drops to his knees. Keep air vents physically open for eight seconds to restore the draught. Parties of 8–10 need two vents, 11–13 need three and 14–16 need four. All four are available, so the party can choose sides. With too few open, the draught gradually fades. After a cumulative 24 seconds of inadequate flow, Orrek rises at 35 percent health with a new shield. Neither kneeling nor recovery grants loot.
 
+### Reading the ground shock
+
+The client used to leave the centre quarter of the radius clear, even though a player standing next to the attacker could be hit. The warning now covers the whole disc out to the nominal radius plus the player’s 0.4 m radius. The same correction applies to Orrek, Icefather, Orrumbel and the First Breath. The server rules are unchanged.
+
+In the Crucible the low arcs rise to the 0.7 m ground-shock threshold. Two tall ranks of sparks rise to 3.5 m along the cleave. An amber mouth on an unattended hatch indicates that the crew still needs hands. A held hatch has a narrower, double-banded float that rises with the measured airflow and sinks when it fades. Shape and motion carry the distinction as well as colour.
+
+The [geometry tests](../klient/src/smedja/crucible.rs) compare the projected area against actual hit rules, including the player radius, heading, jump height, attack timing, the required number of hands and loss of pressure. Both earlier large parties took 36 falls in the Crucible. A headless run exercises the rules. It cannot establish how well a player can read the warning.
+
 ### Hands and companions
 
 Press E to grip and again to release. Strikes, tools, parries, rolls and jumps require free hands. A grip also releases if the body falls, freezes, leaves the spot or disappears. Aim at a brake or vent and whistle with V to send a companion there. Whistle at the occupied position to ask them to let go. Whistle away from all positions to request readiness or return. Companions walk the same map as everyone else.
