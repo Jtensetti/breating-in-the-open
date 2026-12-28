@@ -95,7 +95,7 @@ fn old_kettle_via_bellfoundry_to_greasewater() {
     // Match the movement benchmark in sim/riding.rs. Exercise every
     // human gait, plus a local Copperjaw and a Brindlehorn at steady pace.
     let world = Varld::ny();
-    let mut route = vec![by(0), vec2(-280., 744.)];
+    let mut route = karna::varld::foundry::LANE.to_vec();
     route.extend(INLAND_TRAIL.map(|q| vec2(-q.y, q.x)));
     // Patience is per destination. Add intermediate bearings along the
     // straight causeway for the slower walking gait, without stopping.

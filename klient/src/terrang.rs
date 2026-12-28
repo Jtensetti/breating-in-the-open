@@ -37,6 +37,9 @@ pub fn markfarg(m: Mark, x: f32, z: f32) -> [f32; 4] {
 fn jordfarg(under: bool, m: Mark, x: f32, z: f32) -> [f32; 4] {
     let mut f = markfarg(m, x, z);
     let p = vec2(x, z);
+    if !under && m == Mark::Aska && foundry::slag(p) {
+        return [0.115, 0.085, 0.097, 0.0];
+    }
     if !under && m == Mark::Ljung && p.distance_squared(REGION[0].mitt) < 405.*405. {
         let dye = brus(x*0.079 + 6.,z*0.079) * 0.73 + brus(x*0.31,z*0.31)*0.27;
         let a = rgb(0x743c4c);

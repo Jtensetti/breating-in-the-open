@@ -49,13 +49,13 @@ class Provlogg(unittest.TestCase):
                   "resident client terrain stays local",
                   "server samples include active and populated cells",
                   "cold ground retires outside the active set"]
-        travel = "COAST travel 5595.0 m in 1723.0 game s and 431.0 wall s over 77 legs\n"
+        travel = "COAST travel 5595.0 m in 1723.0 game s and 431.0 wall s over 86 legs\n"
         log = travel + "".join(f"  ok  {n}\n" for n in labels) + "COAST DONE: 12 of 12 checks\n"
         self.assertTrue(godkant("coast", log))
         for line in log.splitlines():
             self.assertFalse(godkant("coast", log.replace(line, "", 1)))
         for original, wrong in [("5595.0", "5300.0"), ("1723.0", "500.0"),
-                                ("431.0", "0.0"), ("77 legs", "76 legs")]:
+                                ("431.0", "0.0"), ("86 legs", "85 legs")]:
             self.assertFalse(godkant("coast", log.replace(original, wrong)))
 
     def test_island_routes_require_every_step_in_order(self):

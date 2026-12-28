@@ -28,11 +28,15 @@ pub fn suckar() -> &'static [(Vec3, u8)] {
             let hogt = hash(i, j + 99) > 0.35;
             let mut b: Option<(f32, Vec2)> = None;
             for a in 0..12 { for c in 0..12 { let q = vec2(ox + a as f32 * 14.0, oz + c as f32 * 14.0); let h = hojd(q.x, q.y); if h < 1.5 || q.length() > HEM_R - 90.0 { continue; } let v = if hogt { h } else { -h }; if b.is_none_or(|b| v > b.0) { b = Some((v, q)); } } }
+            // The new lip is higher. Preserve the discovery on the old north bank
+            // and append the new one after all existing save slots.
+            if (i,j)==(-1,3) { b=Some((0.,vec2(-100.,510.))); }
             if let Some((_, q)) = b { let h = hojd(q.x, q.y); v.push((vec3(q.x, h + 0.1, q.y), if h > 40.0 && hash(i, j) < 0.6 { 1 } else { 0 })); }
         } }
         // Gamla Sigh-nummer ligger i sparfilerna. Utöka bara i slutet.
         v.push((vec3(11., OAR[11].2, 555.), 0));
         for ort in YTTRE { v.push((vec3(ort.mitt.x,8.1,ort.mitt.y+11.),0)); }
+        v.push((vec3(-174.,hojd(-174.,646.)+0.1,646.),0));
         v
     })
 }

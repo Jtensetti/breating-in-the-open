@@ -23,6 +23,20 @@ class IslandStories(unittest.TestCase):
             count = textprov.check_stories()
             return count, "\n".join(textprov.errors)
 
+    def test_atlas_after_test_module_uses_the_checked_stories(self):
+        read = textprov.read
+
+        def edited(path):
+            source = read(path)
+            if str(path) == "klient/src/lib.rs":
+                return "#[cfg(test)]\nmod sample;\n" + source.replace("story.name", '"Tillbaka"')
+            return source
+
+        with patch.object(textprov, "read", edited), patch.object(textprov, "errors", []):
+            textprov.check_names()
+            self.assertTrue(any("checked island story name" in e for e in textprov.errors))
+            self.assertTrue(any("Atlas may contain untranslated text" in e for e in textprov.errors))
+
     def test_all_books_in_compiled_order(self):
         self.assertEqual(self.check(), (176, ""))
         for book in ("inner", "north", "east", "south", "west"):

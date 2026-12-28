@@ -222,10 +222,11 @@ fn atlas() -> &'static Atlas {
                 .enumerate()
             {
                 for (k, t) in [0.23, 0.54, 0.82].into_iter().enumerate() {
+                    let (site, tangent) = karna::varld::foundry::on_road(village, goal, t);
                     a.stop(
                         key + 40 + j * 4 + k,
-                        village.lerp(goal, t),
-                        goal - village,
+                        site,
+                        tangent,
                         i,
                         [Relay, Pasture, Crossing][k],
                     );
@@ -917,7 +918,7 @@ mod tests {
             (0..4)
                 .map(|i| {
                     let out = by(i).normalize();
-                    let mut path = vec![by(i)];
+                    let mut path = if i == 0 {karna::varld::foundry::LANE.to_vec()} else {vec![by(i)]};
                     path.extend(INLAND_TRAIL.map(|q| out * q.x + out.perp() * q.y));
                     path.push(out * 2688.);
                     path

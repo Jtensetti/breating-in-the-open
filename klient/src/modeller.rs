@@ -1,5 +1,6 @@
 //! Alla figurer, djur, fiender och ting. En funktion per form.
 mod threshold;
+mod spill;
 mod ember_tree;
 mod luftgard;
 mod island_trades;
@@ -562,6 +563,7 @@ pub fn objekt(o: Objekt, detalj: u32) -> Nat {
             let n = 11; b.f(0x9a94a8).kon(vec3(0.0, -1.5, 0.0), 8.2, 7.4, 2.0, n).kon(vec3(0.0, 0.5, 0.0), 6.9, 6.2, 1.0, n); b.f(0xb9b2c6).ton = 0.07; for k in 0..8 { let t = k as f32 / 8.0; let r = |t: f32| 5.9 - 2.4 * (t * 3.1416).sin() + t * 0.8; b.med(M4::ry(k as f32 * 0.28), |b| { b.kon(vec3(0.0, 1.5 + t * 32.0, 0.0), r(t), r(t + 0.125), 4.05, n); }); }
             for s in 0..3 { let mut p: Option<Vec3> = None; for k in 0..=22 { let t = k as f32 / 22.0; let a = t * 7.5 + s as f32 * 2.094; let r = 6.2 - 2.4 * (t * 3.1416).sin() + t * 0.9; let q = vec3(a.cos() * r, 1.6 + t * 31.5, a.sin() * r); if let Some(p) = p { b.f(0x7fe8d8).mask(GLOD).ror(p, q, 0.2, 0.2, 4); } p = Some(q); } } b.f(0x9a94a8).kon(vec3(0.0, 32.4, 0.0), 6.6, 7.6, 1.6, n); if d > 0 { for k in 0..n { let a = k as f32 / n as f32 * 6.2832; b.ror(vec3(a.cos() * 7.0, 33.8, a.sin() * 7.0), vec3(a.cos() * 8.4, 37.5, a.sin() * 8.4), 0.7, 0.0, 5); } } }
         Vindpelare => { b.f(0x9a94a8).kon(vec3(0.0, -1.0, 0.0), 3.2, 2.6, 1.5, 8); b.f(0xc4bccb).kon(vec3(0.0, 0.5, 0.0), 1.6, 1.0, 10.0, 7).kon(vec3(0.0, 10.3, 0.0), 1.7, 1.75, 0.7, 7); b.ben(13, vec3(0.0, 12.6, 0.0), UTAN); b.f(0xffffff).mask(TYG); for k in 0..4 { let a = k as f32 * 1.5708; let r = vec3(a.cos(), 0.0, a.sin()); let t = vec3(-a.sin(), 0.0, a.cos()); b.duk(r * 0.3 + Vec3::Y * 11.6, r * 2.3 + Vec3::Y * 11.9 + t * 0.6, r * 2.3 + Vec3::Y * 13.4 + t * 0.6, r * 0.3 + Vec3::Y * 13.6); } b.f(0x7fe8d8).mask(GLOD).klot(vec3(0.0, 12.6, 0.0), Vec3::splat(0.5), 1, 0.0); }
+        Spill => spill::build(&mut b, (d % 16) as usize, d >= 16),
         Port => threshold::build(&mut b, d > 0),
         Ring => { b.f(0x8b8a86); for k in 0..7 { let a = k as f32 * 0.898; b.klot(vec3(a.cos() * 1.9, 0.25, a.sin() * 1.9), vec3(0.42, 0.5 + 0.2 * (k % 2) as f32, 0.36), 0, 0.15); } b.f(0xffffff).mask(BLAD); for k in 0..5 { let a = k as f32 * 1.3; b.klot(vec3(a.cos() * 0.8, 0.12, a.sin() * 0.8), vec3(0.2, 0.18, 0.2), 0, 0.1); } }
         Stubbe => { b.f(0x6b4a35).kon(vec3(0.0, -0.2, 0.0), 0.5, 0.4, 0.7, 7); b.f(0xd8b88a).kon(vec3(0.0, 0.5, 0.0), 0.36, 0.34, 0.03, 7); }

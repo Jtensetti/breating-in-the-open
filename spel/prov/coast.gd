@@ -4,7 +4,10 @@ extends RefCounted
 const HOME := Vector2(0,570)
 const HARBOUR := Vector2(0,2688)
 const LADLES := Vector2(-1344,2328)
-const TURN := [Vector2(-280,744),Vector2(-300,760),Vector2(-354,696),
+# Northglass leaves from the eastern door. Follow that side of the
+# first cottage before joining the cart road beyond the hedges.
+const VERGE := Vector2(-56.,613.)
+const TURN := [Vector2(-300,760),Vector2(-354,696),
 	Vector2(-430,788),Vector2(-426,991),Vector2(-373,1178),Vector2(-242,1281),
 	Vector2(-92,1338),Vector2(0,1360),Vector2(0,1560),Vector2(0,2090),
 	Vector2(0,2470),HARBOUR]
@@ -22,6 +25,31 @@ var sprinting := false
 var largest := Vector3i.ZERO
 var loaded := {}
 var sid := 0
+var views := [70.,104.,130.,170.,208.,235.,256.,300.,360.,372.]
+var view_index := 0
+
+# Optional visual survey. Turn the ordinary follow camera by mouse input.
+# Stop to look across the verge without moving the observer or the world.
+func _look(metres: float, onward: Vector3) -> void:
+	if view_index >= views.size() or metres < views[view_index]: return
+	var tag := int(views[view_index])
+	view_index += 1
+	pilot._mat_slut("Old Kettle to %d m" % tag)
+	pilot.slapp()
+	await pilot.vanta(0.35)
+	# Keep the arrival view as evidence before any inspection turn.
+	await pilot.bild("road_%03d" % tag)
+	var eye: Vector3 = game.varld.pos() + Vector3.UP*1.6
+	var site := [104,208,256].find(tag)
+	var place: Vector2 = game.varld.foundry_spill()[site] if site >= 0 else TURN[0]
+	var aim := Vector3(place.x,game.varld.hojd(place.x,place.y)+(0.9 if site >= 0 else 5.3),place.y)-eye
+	if tag >= 360: aim = onward
+	pilot.styr({"dir":Vector2.ZERO,"yaw":atan2(aim.x,aim.z),"pitch":atan2(aim.y,Vector2(aim.x,aim.z).length())-0.085,"knappar":0})
+	await pilot.vanta(0.35)
+	pilot.logg("LOOK %d m from %s camera %s" % [tag,game.varld.pos(),game.kam.position])
+	await pilot.bild("foundry_%03d" % tag)
+	pilot._mat_borja()
+
 
 # Stay on the actual curved trail. Ring control points mirror district 6
 # in karna/src/varld/ytter.rs. This script sends only client inputs.
@@ -60,6 +88,13 @@ func _walk(point: Vector2, radius := 4.) -> void:
 			pilot.slapp()
 			await pilot.fel("road blocked towards %s at %s" % [target, game.varld.pos()])
 		var d: Vector3 = target - game.varld.pos()
+		if pilot.val.has("foundry"):
+			await _look(length+distance-Vector2(d.x,d.z).length(),d)
+			if view_index == views.size():
+				pilot._mat_slut("Foundry exit")
+				pilot.slapp()
+				game.avsluta(0)
+				await pilot.vanta(1e9)
 		if game.forut.id != sid or game.forut.rider >= 0 or game.forut.fast or game.forut.lage not in [0,1]:
 			await pilot.fel("left the trail on a mount, wing or different character")
 		# Save short bursts for the open road. Jog while recovering naturally.
@@ -120,6 +155,10 @@ func run(prov: Node) -> void:
 	watch.timeout.connect(_sample)
 	watch.start(0.5)
 	var road := _coastal_road()
+	var lane: PackedVector2Array = game.varld.foundry_lane()
+	if pilot.val.has("foundry"): pilot._mat_borja()
+	lane[0] = VERGE
+	for q in lane: await _walk(q)
 	for q in TURN: await _walk(q)
 	await _anchor("Greasewater")
 	for q in road: await _walk(q)
@@ -143,7 +182,7 @@ func run(prov: Node) -> void:
 	print("COAST travel %.1f m in %.1f game s and %.1f wall s over %d legs" % [ground_metres,travel_seconds,wall_ms/1000.,legs])
 	print("CLIENT peak tiles %d · collision chunks %d · pending jobs %d" % [largest.x,largest.y,largest.z])
 	print("SERVER peak active cells %d · populated cells %d · collision chunks %d" % [peak.x,peak.y,peak.z])
-	pilot.krav("continuous road and both crossings of the district boundary",length > 5400. and ground_metres > 5400. and loaded.size() >= 26 and legs == TURN.size()+2*road.size())
+	pilot.krav("continuous road and both crossings of the district boundary",length > 5400. and ground_metres > 5400. and loaded.size() >= 26 and legs == lane.size()+TURN.size()+2*road.size())
 	pilot.krav("resident client terrain stays local",largest.x > 0 and largest.y > 0 and largest.y < 260 and largest.z <= 12)
 	pilot.krav("server samples include active and populated cells",samples > 100 and peak.x > 0 and peak.y > 0 and peak.z > 0)
 	pilot.krav("cold ground retires outside the active set",peak.z <= peak.x*4+128)
@@ -154,7 +193,7 @@ func run(prov: Node) -> void:
 # The same forward input stays down across the three changes of pace.
 func _pace() -> void:
 	var start: Vector3 = game.varld.pos()
-	var direction: Vector2 = (TURN[0] - Vector2(start.x,start.z)).normalized()
+	var direction: Vector2 = (VERGE - Vector2(start.x,start.z)).normalized()
 	var aim := atan2(direction.x,direction.y)
 	var deadline := Time.get_ticks_msec() + 60000
 	var sprint_start := 0.

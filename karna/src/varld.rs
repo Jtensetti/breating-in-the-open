@@ -18,6 +18,7 @@ pub const HEM_R: f32 = 1450.0;
 pub const VARLD_R: f32 = 3800.0;
 mod ytter;
 pub mod roadside;
+pub mod foundry;
 pub use ytter::{Ort, STIG as INLAND_TRAIL, YTTRE, bygd, jordbygd};
 
 /// World-space centreline on the stretch from settlement i to the next.
@@ -179,7 +180,8 @@ pub fn fixed_island_objects() -> Vec<Obj> {
 }
 
 /// Vägnätet, som par av punkter.
-pub fn vagar() -> Vec<(Vec2, Vec2)> {
+// Keep one slot per historic road when seeding supplies and picking destinations.
+pub fn road_links() -> Vec<(Vec2, Vec2)> {
     let ring: Vec<Vec2> = (0..8).map(|i| { let a = i as f32 * std::f32::consts::TAU / 8.0; vec2(a.cos(), a.sin()) * 150.0 }).collect();
     let mut v: Vec<_> = (0..8).map(|i| (ring[i], ring[(i + 1) % 8])).collect();
     for i in 0..4 {
@@ -193,11 +195,19 @@ pub fn vagar() -> Vec<(Vec2, Vec2)> {
     v.push((LA, by(3)));
     v
 }
+pub fn vagar() -> Vec<(Vec2, Vec2)> {
+    let mut links = road_links();
+    let i = links.iter().position(|&e| e == (by(0),dungeon(0))).unwrap();
+    let path = foundry::LANE.into_iter().chain([dungeon(0)]);
+    links.splice(i..=i, path.clone().zip(path.skip(1)));
+    links
+}
+
 fn segavst(p: Vec2, a: Vec2, b: Vec2) -> f32 { let ab = b - a; let t = ((p - a).dot(ab) / ab.length_squared()).clamp(0.0, 1.0); (a + ab * t).distance(p) }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 #[repr(u8)]
-pub enum Objekt { Lov, Gran, Sten, Dod, Svamptrad, Palm, Hydda, Pelare, Vindpelare, Port, Ring, Stubbe, Glodlok, Kristall, Askvaxt, Lager, Mur, Stall, Smedja, Andhal, Torn, Obelisk, Trade, Waypost }
+pub enum Objekt { Lov, Gran, Sten, Dod, Svamptrad, Palm, Hydda, Pelare, Vindpelare, Port, Ring, Stubbe, Glodlok, Kristall, Askvaxt, Lager, Mur, Stall, Smedja, Andhal, Torn, Obelisk, Trade, Waypost, Spill }
 #[derive(Clone, Copy, Debug)]
 pub struct Obj { pub sort: Objekt, pub pos: Vec3, pub s: f32, pub rot: f32, pub id: u32 }
 
@@ -225,6 +235,7 @@ impl Obj {
         let (p, s) = (self.pos, self.s);
         let c = |r: f32, h: f32| Some(Hinder { id: self.id, ..Hinder::cyl(p.x, p.z, r * s, p.y - 1.5, p.y + h * s) });
         match self.sort {
+            Spill => c([1.13, 1.02, 0.9][(self.id & 3) as usize], [1.32, 1.1, 1.68][(self.id & 3) as usize]),
             Waypost => c(0.88, roadside::LOADS[roadside::cargo(self)].height()),
             Trade => c(0.86, crate::island_life::island_story((self.id >> 8 & 255) as usize).scene.height()),
             Lov => c(0.45, 3.0), Gran => c(0.42, 6.0), Dod => c(0.35, 4.0), Palm => c(0.35, 6.0), Svamptrad => c(0.5, 4.4), Sten => c(1.05, 1.15),
@@ -301,6 +312,7 @@ pub fn hojd(x: f32, z: f32) -> f32 {
     h = platt(h, LA, 62.0, 11.0);
     for i in 0..VINDPELARE { h = platt(h, vindpelare(i), 16.0, 12.0); }
     h = lerp(h, 13.0, rf(r0, 90.0, GAP_R + 6.0));
+    h = foundry::relief(p, h, vag);
     let kust = lerp(h, -16.0, rf(r0 + (brus(x * 0.01, z * 0.01) - 0.5) * 110.0, HEM_R - 60.0, HEM_R + 40.0));
     if r0 <= HEM_R - 90. { return kust; }
     lerp(kust, ytter::hojd(p, r0), mjuk(HEM_R - 90., HEM_R, r0))
@@ -328,6 +340,7 @@ pub fn mark_typ(x: f32, z: f32, h: f32, ny: f32) -> Mark {
     let p = vec2(x, z);
     if h < 0.0 { return Mark::Vatten; }
     if ny < 0.72 { return Mark::Sten; }
+    if foundry::slag(p) { return Mark::Aska; }
     if h < 1.5 { return Mark::Sand; }
     if p.length_squared() > HEM_R*HEM_R { return ytter::mark(p, h); }
     let w = pragel(p);
@@ -360,6 +373,7 @@ impl Varld {
         let mut platser: HashMap<_, Vec<Obj>> = HashMap::new();
         let mut objekt = platsobjekt();
         ytter::anlagg(&mut objekt);
+        foundry::add_to(&mut objekt);
         for (i, (under, mut o)) in objekt.into_iter().enumerate() {
             if o.id == 0 { o.id = 0x8000_0000 | i as u32; }
             platser.entry((under, (o.pos.x / BIT).floor() as i32, (o.pos.z / BIT).floor() as i32)).or_default().push(o);
@@ -456,7 +470,7 @@ fn vaxt(under: bool, x: f32, z: f32, b: &Bit, s: f32, t: f32) -> Option<Objekt> 
     if matches!(mark, Mark::Vatten | Mark::Lava | Mark::Sten) { return None; }
     if p.length_squared() > (HEM_R - 90.).powi(2) { return ytter::vaxt(p, s, t); }
     if (0..4).any(|i| p.distance(by(i)) < 52.0 || p.distance(REGION[i].mitt) < 40.0 || p.distance(dungeon(i)) < 22.0) || p.distance(LA) < 68.0 || (0..VINDPELARE).any(|i| p.distance(vindpelare(i)) < 20.0) { return None; }
-    if ytter::stig(p) < 6. || VAGAR.with(|v| v.iter().any(|&(a, b)| segavst(p, a, b) < 6.0)) { return None; }
+    if foundry::clear(p) || ytter::stig(p) < 6. || VAGAR.with(|v| v.iter().any(|&(a, b)| segavst(p, a, b) < 6.0)) { return None; }
     if s < 0.13 { return Some(Objekt::Sten); }
     let w = pragel(p);
     let lund = brus(x * 0.012 + 50.0, z * 0.012);
@@ -497,9 +511,9 @@ fn platsobjekt() -> Vec<(bool, Obj)> {
     for (p, _) in ring(Vec2::ZERO, 8, 62.0, 0.39) { yta(Objekt::Andhal, p, 1.2, 0.0); }
     for (p, a) in ring(Vec2::ZERO, 16, GAP_R + 5.0, 0.0) { yta(Objekt::Obelisk, p, 1.0, a); }
     // Åskväxter, lägereldar och kristaller utspridda längs vägarna så att alla element går att hitta
-    for (k, (a, b)) in vagar().into_iter().enumerate() {
+    for (k, (a, b)) in road_links().into_iter().enumerate() {
         let n = (a.distance(b) / 95.0) as i32;
-        for i in 1..=n { let t = i as f32 / (n + 1) as f32; let side = (b - a).normalize().perp() * 9.0 * if i % 2 == 0 { 1.0 } else { -1.0 }; yta([Objekt::Lager, Objekt::Askvaxt, Objekt::Ring][(k + i as usize) % 3], a.lerp(b, t) + side, 1.0, 0.0); }
+        for i in 1..=n { let t = i as f32 / (n + 1) as f32; let (site, tangent) = foundry::on_road(a,b,t); let side = tangent.normalize().perp() * 9.0 * if i % 2 == 0 { 1.0 } else { -1.0 }; yta([Objekt::Lager, Objekt::Askvaxt, Objekt::Ring][(k + i as usize) % 3], site + side, 1.0, 0.0); }
     }
     // Himlen
     for (i, &(x, z, y, r)) in OAR[..11].iter().enumerate() {

@@ -3,6 +3,8 @@ mod ljud;
 mod arbete;
 mod skargard;
 mod streaming;
+#[cfg(test)]
+mod sightlines;
 mod kit;
 mod smedja;
 mod verktyg;
@@ -197,6 +199,12 @@ impl Varldsvy {
         let n = (a.distance(b) / 0.35).ceil().max(1.0) as i32;
         for i in 1..=n { let t = i as f32 / n as f32; let p = a.lerp(b, t); let hinder = { o.hinder(p, 0.25, &mut h); h.iter().any(|h| p.y > h.y0 && p.y < h.y1 && (h.r > 0.26 || h.hx > 0.0)) }; if p.y < o.mark(p) + 0.25 || hinder { return ((i as f32 - 1.5) / n as f32).max(0.08); } }
         1.0
+    }
+    #[func] fn foundry_spill(&self) -> PackedVector2Array {
+        PackedVector2Array::from(&foundry::SPILL.map(|p| Vector2::new(p.x,p.y))[..])
+    }
+    #[func] fn foundry_lane(&self) -> PackedVector2Array {
+        PackedVector2Array::from(&foundry::LANE[1..].iter().map(|p| Vector2::new(p.x,p.y)).collect::<Vec<_>>()[..])
     }
     #[func] fn hojd(&self, x: f32, z: f32) -> f32 { karna::varld::hojd(x, z) }
     /// Materialets id, eller -1 när ingen källa är nåbar i den här riktningen.
@@ -495,13 +503,14 @@ impl Varldsvy {
             let himmel = o.pos.y > 150. && (matches!(o.sort, Objekt::Lov | Objekt::Hydda | Objekt::Stall | Objekt::Smedja | Objekt::Torn) || o.ger()==Some(Sak::Malm));
             let stil = if o.sort == Objekt::Lov && !himmel && o.pos.y > 0.
                 && vec2(o.pos.x, o.pos.z).distance_squared(REGION[0].mitt) < 380.*380. { 240 }
+                else if o.sort == Objekt::Spill { (o.id & 3) as u8 }
                 else if o.sort == Objekt::Waypost { karna::varld::roadside::cargo(o) as u8 } else if o.sort == Objekt::Trade { (o.id >> 8) as u8 } else if himmel { 2 } else { modeller::hometowns::style(o).unwrap_or_else(|| modeller::hamnhus::stil(o)) };
             per.entry((o.sort as u8, stil)).or_default().push(o);
         }
         for ((_, stil), v) in per {
             let sort = v[0].sort;
             let fin = lod == 0 || matches!(sort, Objekt::Pelare | Objekt::Hydda | Objekt::Vindpelare);
-            let mesh = self.obj_mesh(sort, if sort == Objekt::Waypost { stil as u32 + if fin {16} else {0} }
+            let mesh = self.obj_mesh(sort, if matches!(sort, Objekt::Waypost | Objekt::Spill) { stil as u32 + if fin {16} else {0} }
                 else if sort == Objekt::Trade { stil as u32 } else if stil == 0 { fin as u32 } else { stil as u32 + (lod < 2) as u32 });
             let mut mm = godot::classes::MultiMesh::new_gd(); mm.set_transform_format(godot::classes::multi_mesh::TransformFormat::TRANSFORM_3D); mm.set_use_colors(true); mm.set_use_custom_data(true); mm.set_mesh(&mesh); mm.set_instance_count(v.len() as i32);
             let mitt = v[0].pos; let mut b = vec![];
@@ -510,7 +519,7 @@ impl Varldsvy {
                 plats(&mut b, o.pos - mitt, yaw, o.s);
                 let p = vec2(o.pos.x, o.pos.z);
                 let f = match sort {
-                    Objekt::Trade | Objekt::Waypost => [1., 1., 1.],
+                    Objekt::Trade | Objekt::Waypost | Objekt::Spill => [1., 1., 1.],
                     Objekt::Lov if stil == 240 => [1., 0.84 + 0.22 * hash(o.id as i32, 7), 0.92],
                     _ if stil >= modeller::hometowns::FIRST => farg(FOLKFARG[modeller::hometowns::town(stil)]),
                     _ if stil >= 4 => farg(modeller::hamnhus::garn(p)),

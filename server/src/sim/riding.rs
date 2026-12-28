@@ -175,7 +175,7 @@ mod tests {
     #[test]
     fn old_kettle_to_greasewater_by_road() {
         let v = Varld::ny();
-        let mut route = vec![by(0), vec2(-280., 744.)];
+        let mut route = karna::varld::foundry::LANE.to_vec();
         route.extend(INLAND_TRAIL.map(|q| vec2(-q.y, q.x)));
         route.push(YTTRE[6].mitt);
         let distance = route.windows(2).map(|w| w[0].distance(w[1])).sum::<f32>();

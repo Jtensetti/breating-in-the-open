@@ -258,7 +258,8 @@ pub(super) fn stig(p: Vec2) -> f32 {
 // Allow extra space for pedestrians and existing buildings.
 pub(crate) fn farled_fri(p: Vec2) -> bool {
     if p.length_squared() < (HEM_R - 90.).powi(2) {
-        return stig(p) > 54.;
+        return stig(p) > 54. && (p.x < -354. || p.x > 54. || p.y < 516. || p.y > 814.
+            || super::foundry::LANE.windows(2).all(|w| segavst(p,w[0],w[1]) > 54.));
     }
     let i = bygd(p);
     let ort = YTTRE[i];
@@ -774,7 +775,7 @@ mod prov {
     #[test]
     fn fran_old_kettle_forbi_the_bellfoundry_till_greasewater() {
         let v = Varld::ny();
-        let mut vag = vec![super::super::by(0), vec2(-280., 744.)];
+        let mut vag = super::super::foundry::LANE.to_vec();
         vag.extend(STIG.map(|q| vec2(-q.y, q.x)));
         vag.push(YTTRE[6].mitt);
         ga(&v, &vag);

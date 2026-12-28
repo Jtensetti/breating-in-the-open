@@ -791,7 +791,7 @@ mod test {
     fn previous_cliff_and_travel_prediction_cannot_join_new_physics() {
         let mut h = Hjarta::ny(crate::val(0, ":memory:".into())).unwrap();
         for origin in 0..=4 {
-            for v in [4, 5] {
+            for v in [4, 5, 6] {
                 assert_eq!(h.logga("Lark", "test-world", v, None, origin).unwrap_err(), "fel_version");
                 assert_eq!(h.logga("Lark", "test-world", v, Some(vec![]), origin).unwrap_err(), "fel_version");
             }

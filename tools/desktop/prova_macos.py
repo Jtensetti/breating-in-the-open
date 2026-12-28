@@ -131,7 +131,7 @@ def godkant(namn, logg):
         elif namn == "coast":
             travel = re.findall(
                 r"^COAST travel ([0-9]+\.[0-9]+) m in ([0-9]+\.[0-9]+) game s "
-                r"and ([0-9]+\.[0-9]+) wall s over 77 legs$", logg, re.M)
+                r"and ([0-9]+\.[0-9]+) wall s over 86 legs$", logg, re.M)
             if len(travel) != 1:
                 return False
             metres, simulated, wall = map(float, travel[0])

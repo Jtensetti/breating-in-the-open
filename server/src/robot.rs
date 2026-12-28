@@ -143,12 +143,12 @@ const STRIDSPLATS: usize = 0;
 fn syssla(i: usize, strid: usize) -> u8 { if i < strid { 0 } else if i % 5 == 0 { 1 } else { 2 } }
 pub fn lastfigurer(n: usize, strid: usize) -> Vec<Figur> {
     let mut s = Slump(11);
-    let v = vagar();
+    let v = road_links();
     (0..n).map(|i| {
         let p = match syssla(i, strid) {
             0 => { let a = i as f32 * 2.4; vindpelare(STRIDSPLATS) + vec2(a.cos(), a.sin()) * (6.0 + (i % 40) as f32) }
             1 => { let a = i as f32 * 2.4; LA + vec2(a.cos(), a.sin()) * (6.0 + (i % 28) as f32) }
-            _ => { let (a, b) = v[s.n(v.len())]; a.lerp(b, s.f()) + vec2(s.mellan(-3.0, 3.0), s.mellan(-3.0, 3.0)) }
+            _ => { let (a, b) = v[s.n(v.len())]; foundry::on_road(a,b,s.f()).0 + vec2(s.mellan(-3.0, 3.0), s.mellan(-3.0, 3.0)) }
         };
         Figur { namn: format!("Robot {i}"), folk: (i % 4) as u8, pos: hojdpunkt(p) + Vec3::Y, utr: Some(((i / 4 % 4) as u8, (i % 3) as u8)), fron: 6, bris: 2000, valt: true }
     }).collect()
@@ -160,7 +160,7 @@ fn skara() -> bool {
     let (fran, till, strid, port, sek): (usize, usize, usize, u16, f32) = (tal("--fran", 0), tal("--till", 100), tal("--strid", 200), tal("--port", 7777), tal("--tid", 30.0));
     let varld = Rc::new(Varld::ny());
     let mut rs: Vec<Robot> = (fran..till).map(|i| Robot::ny(&format!("127.0.0.1:{port}"), &format!("Robot {i}"), varld.clone(), (i / 4 % 4) as u8)).collect();
-    let v = vagar(); let mut s = Slump(fran as u64 + 5);
+    let v = road_links(); let mut s = Slump(fran as u64 + 5);
     let sp = vindpelare(STRIDSPLATS);
     let start = Instant::now(); let mut nasta = Instant::now(); let mut sagd = 0;
     let (mut traffar, mut byten, mut kop, mut gang, mut i_strid, mut slask) = (0u64, 0u64, 0u64, 0f64, 0u64, 0u32);
@@ -180,7 +180,7 @@ fn skara() -> bool {
                 match sysl {
                     0 => r.h.mal = Mal::Hall(hojdpunkt(sp), 14.0),
                     1 => { let klar = matches!(r.h.mal, Mal::Ga(m) if m.distance(p) < 3.0) || r.h.mal == Mal::Vila; if klar || s.f() < 0.01 { let a = s.f() * 6.28; r.h.mal = Mal::Ga(hojdpunkt(LA + vec2(a.cos(), a.sin()) * s.mellan(4.0, 32.0))); } }
-                    _ => { let klar = matches!(r.h.mal, Mal::Ga(m) if m.distance(p) < 12.0) || r.h.mal == Mal::Vila; if klar { let (a, b) = v[s.n(v.len())]; r.h.mal = Mal::Ga(hojdpunkt(a.lerp(b, s.f()))); } }
+                    _ => { let klar = matches!(r.h.mal, Mal::Ga(m) if m.distance(p) < 12.0) || r.h.mal == Mal::Vila; if klar { let (a, b) = v[s.n(v.len())]; r.h.mal = Mal::Ga(hojdpunkt(foundry::on_road(a,b,s.f()).0)); } }
                 }
             }
             // Handlarna byter direkt med sin granne och på torget

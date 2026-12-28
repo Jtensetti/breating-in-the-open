@@ -100,7 +100,9 @@ def client_keys():
 
 
 def rust(path):
-    return read(path).partition("#[cfg(test)]")[0]
+    # External test modules can be declared before the first production item.
+    source = re.sub(r"(?m)^[ \t]*#\[cfg\(test\)\]\s*mod\s+\w+\s*;", "", read(path))
+    return source.partition("#[cfg(test)]")[0]
 
 
 def server_keys():
@@ -147,8 +149,11 @@ def check_names():
         "Shore": rust("karna/src/varld/ytter.rs"),
         "Flight routes": rust("karna/src/varld/skargard.rs"),
         "Islands": extract(r"const O_NAMN:.*?=\s*\[(.*?)\];", rust("karna/src/uppdrag.rs"), "island names"),
-        "Atlas": extract(r"fn kartografi\(\).*?\{(.*?)let mut streck", rust("klient/src/lib.rs"), "atlas names"),
+        "Atlas": extract(r"fn kartografi\(\).*?\{(.*?)\n\}", rust("klient/src/lib.rs"), "atlas names"),
     }
+    for field in ("name", "worker", "work", "line"):
+        if not re.search(rf"\bstory\.{field}\b", sources["Atlas"]):
+            errors.append(f"Atlas no longer uses the checked island story {field}")
     for location, source in sources.items():
         for value in re.findall(STRING, source):
             if value or location != "Atlas":  # An unnamed island has an empty name by design.

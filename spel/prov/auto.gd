@@ -326,6 +326,8 @@ func _mat_slut(plats: String) -> void:
 	print("FRAME TIME %s %s quality %s view distance %s · %d frames · median %.1f ms · p95 %.1f ms · %.1f fps" % [
 		plats, get_viewport().get_texture().get_size(), Val.v.grafik, Val.v.sikt,
 		antal, tider[antal/2], p95, 1000.0/medel])
+	if val.has("foundry"):
+		print("FRAME TAIL %s p99 %.1f ms worst %.1f ms" % [plats,tider[ceili(0.99*antal)-1],tider[-1]])
 
 ## Cross the village and fly north using movement, mouse and wing controls.
 ## Use a fresh profile at normal speed. The world's wind drives the glider.

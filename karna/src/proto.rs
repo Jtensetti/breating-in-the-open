@@ -8,7 +8,7 @@ use serde::{Deserialize, Serialize};
 
 // Ground speeds, thermal dives and road collisions must match on both peers.
 // The character and world file formats are unchanged.
-pub const VERSION: u16 = 6;
+pub const VERSION: u16 = 7;
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub enum FranKlient {

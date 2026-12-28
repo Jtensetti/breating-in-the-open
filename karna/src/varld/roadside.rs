@@ -122,10 +122,11 @@ fn survey(v: &Varld) -> Vec<Obj> {
         let out = start.normalize();
         // Cart leaving the market, casting bed, a finished bell at the gate.
         for (j, t) in [0.23, 0.54, 0.82].into_iter().enumerate() {
+            let (site, tangent) = foundry::on_road(start, gate, t);
             stop(
                 i * 32 + j,
-                start.lerp(gate, t),
-                gate - start,
+                site,
+                tangent,
                 4 * i + [0, 2, 3][j],
                 1.22,
             );

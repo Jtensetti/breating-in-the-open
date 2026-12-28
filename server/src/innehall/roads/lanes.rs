@@ -87,10 +87,11 @@ pub(super) fn extend(a: &mut Atlas) {
             .enumerate()
         {
             for (k, t) in [0.37, 0.68, 0.926].into_iter().enumerate() {
+                let (site, tangent) = karna::varld::foundry::on_road(village, goal, t);
                 a.lane(
                     key + 44 + j * 4 + k,
-                    village.lerp(goal, t),
-                    goal - village,
+                    site,
+                    tangent,
                     i,
                     [Pair, Grazing, Runner][k],
                 );
