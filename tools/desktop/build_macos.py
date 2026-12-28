@@ -112,7 +112,7 @@ def run_editor(*command):
 def build(godot):
     if sys.platform != "darwin":
         raise ValueError("Bygget kräver macOS. Inga byggsteg har körts.")
-    for tool in (godot, "cargo", "lipo", "codesign"):
+    for tool in (godot, "cargo", "lipo", "codesign", "ditto"):
         if not shutil.which(tool):
             raise ValueError(f"Saknar verktyget {tool}. Se tools/desktop/README.md.")
     version = subprocess.check_output([godot, "--version"], text=True).strip()
@@ -129,7 +129,7 @@ def build(godot):
     out.mkdir(exist_ok=True)
     # Bygg signaturen utanför synkade dokumentmappar som kan sätta FinderInfo.
     with tempfile.TemporaryDirectory(prefix="veyr-mac-") as temp:
-        work = Path(temp)
+        work = Path(temp).resolve()
         project = work / "spel"
         prepare_project(ROOT / "spel", project)
         release = []
@@ -174,7 +174,19 @@ def build(godot):
         errors = check.check("macos", app)
         if errors:
             raise ValueError("\n".join(errors))
-        return publish(app, out)
+        # Dokumentmappar på Mac kan sätta FinderInfo direkt efter en flytt.
+        # Behåll därför en kontrollerad arkivkopia av det signerade paketet.
+        archive = work / "Veyr-Etapp-2-macOS.zip"
+        run("ditto", "-c", "-k", "--norsrc", "--noextattr", "--keepParent", app, archive)
+        unpack = work / "unpacked"
+        run("ditto", "-x", "-k", archive, unpack)
+        run("codesign", "--verify", "--deep", "--strict", unpack / APP)
+        errors = check.check("macos", unpack / APP)
+        if errors:
+            raise ValueError("\n".join(errors))
+        saved = publish(app, out)
+        print("Verifierat arkiv", shutil.move(str(archive), str(saved.parent / archive.name)))
+        return saved
 
 
 def main(args=None):
@@ -190,7 +202,7 @@ def main(args=None):
         print("FEL", exc, file=sys.stderr)
         return 1
     print("Lokalt paket", app)
-    print("Signatur och struktur kontrollerade. Spelstart och distribution återstår.")
+    print("Arkivets signatur och struktur kontrollerade. Startprova separat.")
     return 0
 
 

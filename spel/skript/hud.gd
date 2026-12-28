@@ -143,6 +143,8 @@ func _draw() -> void:
 	for g in spel.varld.skyltar(kam.position, 26):
 		if g.boss and (boss.is_empty()): boss = g; continue
 		if kam.is_position_behind(g.pos): continue
+		# Låt samma väggar som hejdar kameran också skymma fiendens mätare.
+		if g.fiende and spel.varld.kamera_fri(kam.position, g.pos) < 0.99: continue
 		var q := kam.unproject_position(g.pos)
 		var d: float = kam.position.distance_to(g.pos)
 		var a := clampf(1.5 - d / 32.0, 0.0, 1.0)
@@ -215,10 +217,6 @@ func _draw() -> void:
 		var el: int = l[0] if l[1] > 0 else 0
 		ikon(c + Vector2(0, -2), r * 0.62, el, Color(EL[el], 1.0 if l[1] > 0 else 0.45))
 		for k in l[1]: draw_circle(c + Vector2((k - (l[1] - 1) / 2.0) * 9, r - 3), 3.2, LJUS)
-	var kn := "%s %s   %s %s" % [Val.knappnamn("in"), Text.t("a_in"), Val.knappnamn("ut"), Text.t("a_ut")]
-	var skyltbredd := inter.get_string_size(kn, 0, -1, st(13)).x
-	ruta(Rect2(18, h - 12 - st(21), skyltbredd + 24, st(21) + 6), Color("10252ccf"), 5)
-	skriv(Vector2(30, h - 10 - st(4)), kn, 13, LJUS)
 	# --- Siktet: visar vad du skulle andas in ---
 	var c := Vector2(w / 2, h / 2)
 	var nu: int = spel.varld.andas_in_nu()
@@ -226,7 +224,7 @@ func _draw() -> void:
 	if nu >= 1 and j.nere <= 0:
 		draw_arc(c, 15, 0, TAU, 32, Color(EL[nu], 0.9), 2.5, true)
 		ikon(c + Vector2(30, 0), 9, nu, EL[nu])
-		skriv(c + Vector2(44, 5), Val.knappnamn("in"), 13, LJUS)
+		if Val.v.visa_rad: skriv(c + Vector2(44, 5), Val.knappnamn("in"), 13, LJUS)
 	# --- Vad användknappen gör ---
 	var g: Array = spel.varld.anvand_nu()
 	if g.size() > 0 and j.nere <= 0:

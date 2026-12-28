@@ -203,6 +203,10 @@ impl Sim {
         let tid = self.tid;
         let mut ut = vec![]; let mut sprid = vec![];
         for (&k, f) in &self.falt { if f.till <= tid { ut.push((k, f.f, f.av)); } else if f.f == Falt::Eld && self.tick % 15 == 0 { sprid.push((k, f.av)); } }
+        // Slumpströmmen måste konsumeras i samma ordning även om processens
+        // HashMap har ett annat frö eller fälten kom i omvänd nätordning.
+        ut.sort_unstable_by_key(|(k, _, _)| *k);
+        sprid.sort_unstable_by_key(|(k, _)| *k);
         for (k, f, av) in ut { self.satt_falt((k.0, k.1), k.2, k.3, if f == Falt::Eld { Some((Falt::Kol, 40.0)) } else { None }, av); }
         // Elden sprids med vinden. Taket per process hindrar att en skogsbrand äter upp alla spelares tid.
         let manga = sprid.len() > 900;
@@ -1132,6 +1136,32 @@ mod test {
         println!("kemi: {spelare} spelare, {folk} sorters folk, {djur} djur, {fiender_n} fiender");
     }
     fn gras() -> Vec3 { let v = Varld::ny(); for i in 0..4000 { let (x, z) = (120.0 + (i % 60) as f32 * 7.0, 100.0 + (i / 60) as f32 * 7.0); if (0..9).all(|k| v.mark(x + (k % 3) as f32 * 12.0 - 12.0, z + (k / 3) as f32 * 12.0 - 12.0, false).brinner()) { return vec3(x, v.hojd(x, z, false), z); } } panic!() }
+    #[test]
+    fn branden_ar_oberoende_av_insattningsordning() {
+        let p = gras();
+        let mut a = Sim::ny(0);
+        let mut b = Sim::ny(0);
+        a.tid = 6010.0;
+        b.tid = a.tid;
+        a.element_pa_mark(0, p, El::Eld, 2, None, 1.0);
+        assert!(a.falt.len() >= 4);
+        for (&k, &f) in a.falt.iter().collect::<Vec<_>>().into_iter().rev() {
+            b.falt.insert(k, f);
+        }
+        a.falt_nytt.clear();
+        for s in [&mut a, &mut b] {
+            s.slump = Slump(5729);
+            for _ in 0..300 {
+                s.tick += 1;
+                s.tid += DT as f64;
+                if s.tick % 5 == 0 { s.falt_tick(); }
+            }
+        }
+        let spar = |s: &Sim| s.falt_nytt.iter()
+            .map(|&(l, x, z, f, _)| (l, x, z, f)).collect::<Vec<_>>();
+        assert!(!a.falt_nytt.is_empty());
+        assert_eq!(spar(&a), spar(&b));
+    }
     #[test]
     fn elden_sprids_med_vinden_och_vatten_stoppar_den() {
         let p = gras(); let ut = vec2(p.x, p.z).normalize();

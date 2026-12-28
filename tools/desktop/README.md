@@ -20,7 +20,7 @@ Linux och Windows följer filnamnen i [bygg.sh](../bygg.sh), [exportprofilerna](
 | Windows | `breathing.exe` | `server.exe` | `klient.dll` | `breathing.pck` |
 | macOS, relativt `Contents/` | `MacOS/<namn>` | `MacOS/server` | `Frameworks/libklient.dylib` | `Resources/<namn>.pck` |
 
-**macOS är ett förslag till leveransformat.** `<namn>` hämtas ur `CFBundleExecutable` i `Contents/Info.plist`. Använd samma basnamn för resurspaketet. Det granskade byggskriptet och exportprofilerna har bara Linux och Windows. Det valfria Mac-skriptet nedan skapar en egen profil i en tillfällig projektkopia. Skicka inte `macos` till det nuvarande byggskriptet. Dess andra kodväg väljer Windows.
+**macOS har ett lokalt byggskript.** `<namn>` hämtas ur `CFBundleExecutable` i `Contents/Info.plist`. Använd samma basnamn för resurspaketet. Det granskade byggskriptet och exportprofilerna har bara Linux och Windows. Det valfria Mac-skriptet nedan skapar en egen profil i en tillfällig projektkopia. Skicka inte `macos` till det nuvarande byggskriptet. Dess andra kodväg väljer Windows.
 
 ## Vad ett godkänt resultat omfattar
 
@@ -29,7 +29,7 @@ Linux och Windows följer filnamnen i [bygg.sh](../bygg.sh), [exportprofilerna](
 - Windows kräver PE32+ för x86_64 med körbar sektion. Verktyget skiljer EXE från DLL och kontrollerar att programmens startadresser hör till en körbar sektion.
 - macOS kräver en universell Mach-O per fil med både x86_64 och arm64. Kontrollen läser både arkitekturtabellen och varje inre huvud, skiljer program från dynamiska bibliotek och granskar intervall och körbara segment.
 - Godot 4.8 kräver i denna profil separat, okrypterad PCK i format 4 med relativa offset. Verktyget läser katalogen, kontrollerar posternas gränser och söker `project.binary` med `ECFG` samt `.godot/extension_list.cfg` med `res://klient.gdextension`.
-- I packade `klient.gdextension` ska `entry_symbol` vara `"gdext_rust_init"`. Under `[libraries]` ska `linux.release.x86_64` eller `windows.release.x86_64` för respektive plattform ange `"res://bin/libklient.so"` eller `"res://bin/klient.dll"`. För Mac föreslås `macos.release = "res://bin/libklient.dylib"`. Två separata val för `macos.release.x86_64` och `macos.release.arm64` med samma sökväg fungerar också i kontrollen.
+- I packade `klient.gdextension` ska `entry_symbol` vara `"gdext_rust_init"`. Under `[libraries]` ska `linux.release.x86_64` eller `windows.release.x86_64` för respektive plattform ange `"res://bin/libklient.so"` eller `"res://bin/klient.dll"`. Mac-klienten använder `macos.release = "res://bin/libklient.dylib"`. Två separata val för `macos.release.x86_64` och `macos.release.arm64` med samma sökväg fungerar också i kontrollen.
 
 ## Prov och gränser
 
@@ -52,14 +52,14 @@ python3 tools/desktop/build_macos.py --godot /Applications/Godot.app/Contents/Ma
 
 Utelämna `--godot` om miljövariabeln `GODOT` pekar på programmet eller om kommandot `godot` finns i sökvägen.
 
-1. Skriptet skapar en arbetskopia av `spel/` i en tillfällig katalog under `build/`. Enbart kopian får profilen `LocalMac`, Mac-valen i `klient.gdextension` och importlistan `.godot/extension_list.cfg`. Det lokala paket-id:t är `local.veyr.breathing`.
-2. Cargo kör `--frozen` för `klient` och `server` med en egen målkatalog per arkitektur. `lipo` förenar biblioteken. Biblioteket signeras lokalt före Godots import. Klienten kommer från den universella Mac-exportmallen. Felrader med `ERROR:` stoppar försöket även om Godot returnerat 0.
+1. Skriptet skapar en arbetskopia av `spel/` i systemets tillfälliga katalog. Enbart kopian får profilen `LocalMac`. Bygget validerar Mac-valen i `klient.gdextension` och skriver importlistan `.godot/extension_list.cfg`. Det lokala paket-id:t är `local.veyr.breathing`.
+2. Cargo kör `--frozen` för `klient` och `server` med återanvändning av projektets `target/` och rätt arkitektur för respektive binär. `lipo` förenar biblioteken. Biblioteket signeras lokalt före Godots import. Klienten kommer från den universella Mac-exportmallen. Felrader med `ERROR:` stoppar försöket även om Godot returnerat 0.
 3. De två serverbyggena förenas och placeras bredvid programmet. Skriptet lägger `CREDITS.md`, eventuella `LICENSE*`-filer, `licenser/`, `SERVER.md` och `HJALP.md` i `Contents/Resources/`. Bibliotek, server och app signeras lokalt med ad hoc-signatur. Skriptet kör `codesign --verify --deep --strict` och paketkontrollen ovan.
 4. Vid godkänt resultat flyttas appen till `build/macos/Breathing in the open.app`. En upptagen mapp lämnas kvar och nästa lediga mapp väljs, exempelvis `build/macos-2/`. Läs den utskrivna sökvägen. Vid fel tas den tillfälliga kopian bort.
 
-**Provstatus.** På Linux har [tester för Mac-skriptet](test_build_macos.py) täckt projektkopian, konfigurationen, importlistan, avbrott vid fel och bevarande av befintliga paket. Godot 4.8 kunde läsa den genererade profilen och skriva en separat PCK för ett minimalt testprojekt. Testprojektet saknade Linux-biblioteket och rapporterade därför importfel. Försöket bekräftar bara PCK-strukturen. Själva Mac-bygget, signeringen och spelstarten återstår att prova på Mac.
+5. Skriptet packar även `Veyr-Etapp-2-macOS.zip` i den valda byggmappen. Det provar att packa upp arkivet och verifierar kopian med både `codesign` och `check.py`. Välj arkivet för att flytta spelet. Synkroniserade dokumentmappar kan lägga till FinderInfo på en fristående app efter signering. På testmaskinen gav detta fel i strikt signaturkontroll av den flyttade appen. Arkivet klarade kontrollen efter uppackning utanför den synkroniserade mappen.
 
-Ad hoc-signaturen avser lokalt bruk. Distribution kräver en egen genomgång av signering, notarisation, licenser, dokumentation och plattformstester. Det här provbygget sparar bara appen.
+**Provstatus.** Godot 4.8 på macOS arm64 har byggt en universell klient, ett universellt tillägg och en universell server ur det riktiga projektet. Se [Mac-proven](../../docs/STAGE2.md) för gränser och utfall. Ad hoc-signaturen avser lokalt bruk. Distribution kräver en egen genomgång av signering, notarisering, licenser, dokumentation och plattformstester.
 
 ## Lokal förhandsgranskning inför Steam
 

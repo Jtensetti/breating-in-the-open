@@ -2,6 +2,10 @@
 
 Ett MMORPG i en öppen värld utan fast övre gräns för antalet spelare. Du andas in eld, vatten, köld och blixt ur världen och andas ut dem någon annanstans.
 
+[![Kite’s End i den körande Mac-klienten](docs/stage2/resa_meny.png)](docs/STAGE2.md)
+
+**Etapp 2 pågår.** [Spela, se bilder från motorn och läs provresultaten](docs/STAGE2.md). En ny resenär kan följa bäcken till klockan, glida ner till Old Kettle, besöka tre lager och ta följeslagare till The Bellfoundry och Mount Orrek. [Stora avstånd](docs/STAGE2_DISTANCE.md) provas separat. Slutkvalitet och mänskliga spelprov återstår.
+
 ![Konceptbild av den planerade starten på Kite's End](docs/art/kites-end.webp)
 
 **Veyr · Etapp 1.5.** Bilden visar vart vi vill med spelstarten. [Läs om spelet](docs/SPELET.md) eller börja med [den första kvällen](docs/VISION.md). [Skillnaden mot dagens kod](docs/GAP_ANALYSIS.md) visar vilka löften som fortfarande måste byggas och prövas.
@@ -16,13 +20,13 @@ Ett MMORPG i en öppen värld utan fast övre gräns för antalet spelare. Du an
 
 Öppna `design/veyr-boards.html` från en nedladdad gren. Välj en serie och bläddra med pilarna. Albumet fungerar utan nät. Kör `python3 design/boards.py --check` efter ändringar i bildmanuset. Utelämna `--check` för att återskapa albumet.
 
-Windows, Linux och macOS är mål för spelet, både fristående och via Steam. [Plattformsplanen](docs/TEKNIK.md#t-06) skiljer byggvägar från bekräftade spelprov. Mac-export behöver prövas på en Mac. Steamdistribution återstår.
+Windows, Linux och macOS är mål för spelet, både fristående och via Steam. [Plattformsplanen](docs/TEKNIK.md#t-06) skiljer byggvägar från bekräftade spelprov. Mac-exporten har byggts lokalt med Godot 4.8 och körts på Apple Silicon. Intel, övriga plattformar i denna etapp och Steamdistribution återstår.
 
 ## Etapp 1.5.1 · pröva modellerna
 
 [![Sexton djur ur modellarkivet, renderade i Blender](design/veyr-kit/renders/fauna.webp)](design/veyr-kit/)
 
-[Modellarkivet](design/veyr-kit/) innehåller 39 nya GLB-filer med 90 fästpunkter, Blenderkällor och en fristående visare. Öppna med `godot --path design/veyr-kit` i Godot 4.8. Välj ett djur och tryck F. [Paketverktygen](tools/desktop/) ger en separat byggväg att pröva på Mac, kontroller för tre system och lokala SteamPipe-definitioner för förhandsgranskning. Ingen av studierna laddas av spelklienten.
+[Modellarkivet](design/veyr-kit/) innehåller 39 nya GLB-filer med 90 fästpunkter, Blenderkällor och en fristående visare. Öppna med `godot --path design/veyr-kit` i Godot 4.8. Välj ett djur och tryck F. [Paketverktygen](tools/desktop/) ger en separat byggväg att pröva på Mac, kontroller för tre system och lokala SteamPipe-definitioner för förhandsgranskning. Den spelbara klienten använder nu [utvalda modeller och fästpunkter](docs/STAGE2_MODELS.md) ur studierna.
 
 ## Nuvarande spelversion
 
@@ -32,6 +36,7 @@ För att **spela på din egen dator**, starta `breathing`, skriv ett namn och v�
 
 | Vill du | Gör så |
 |---|---|
+| Bygga för Mac | [Lokalt universellt paket och ZIP](tools/desktop/README.md) med medföljande server |
 | Bygga för Linux och Windows | `tools/bygg.sh` (hämtar Godot 4.8 om den saknas). Resultatet hamnar i `build/` |
 | Köra en egen server, ensam eller på flera maskiner | [docs/SERVER.md](docs/SERVER.md) |
 | Köra de automatiska kontrollerna | `tools/verify.sh` (ren klon, ungefär 20 minuter på fyra kärnor) |

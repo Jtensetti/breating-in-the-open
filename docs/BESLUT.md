@@ -72,3 +72,13 @@ Jämför med [etapp 1](https://github.com/Jtensetti/breating-in-the-open/tree/77
 | Spelarens frihet | Etapp 1 gav G-02 och G-07. SC-01–18 ger konkreta möjligheter, lika användbara ur ordning, mitt i en cykel och utan repliker. | En förberedd höjdpunkt kan utebli. Gå därifrån, låt någon annan ingripa, kom tillbaka och försök läsa följden. EC-01–03, 08–11. |
 | Bild och ljud | Fyra konceptmålningar och två formstudier får sällskap av 72 bildrutor. Avvikande proportioner, dolda händer och varierande väder är vanliga i materialet. | Följ A-04–07, M-01–05 och de verkliga förvarningarna i C och D. Prova avstängt ljud och låg grafik från spelarens position. EC-04, 05, 13. |
 | Datorer och butik | J gällde Windows och Linux. Lägg till macOS. Steam ska erbjuda alla tre parallellt med fristående spel. | Fler kombinationer att underhålla. Varje leverans måste kunna starta sin egen server. Testa utan Steam installerat. EC-14, T-06 och samtliga ägandelöften. |
+
+## Etapp 2 · 28 december 2026
+
+* Utgångsgren `design/veyr-kit-1.5.1`, arbetsgren `development/veyr-stage-2`. Vi bevarar de handlagda platserna i den spelbara kartan medan en separat generator prövar navigering på stora avstånd. Dess yttersta provadress är ingen spelbar hamn.
+* En ny lokal värld börjar på morgonen. En återöppnad värld behåller tiden. En spelare som väljer att stanna på ön kan vänta med folkvalet.
+* Pibble, vikterna och kläppen hör till världen och kan observeras av flera klienter. Utfallet i The Bellfoundry kan höras i Old Kettle. Vi prövar först ett begränsat antal föremål och en fysisk upphängning.
+* Den permanenta raden med tangentkommandon fanns i den äldre klienten. Spelaren ska få se bäcken och djuret innan någon ger ett råd. Kontrollerna finns kvar i inställningarna och spelarhjälpen. `Visa råd` styr även tangentpåminnelsen i siktet. Grundförmågan i SPELET.md är oförändrad. De ursprungliga skisserna ger inget belägg i detta repo för att alla ska få förmågan från start. Ta upp den frågan innan ytterligare områden görs beroende av den.
+* Utspridning av eld följer en fast ordning för aktiva rutor. Tidigare kunde iterationen över en HashMap tilldela samma slumptal till olika rutor trots identisk start. Ett upprepat prov misslyckades en gång på 64. Efter rättningen klarade både ursprungsprovet och det nya ordningsprovet vardera 64 oberoende körningar.
+* Kartan, gruppstorleken i valda instanser och världens samtidiga befolkning har olika tekniska gränser. Inget nytt befolkningstak införs. Storskalig drift måste fortfarande provas.
+* Rörelseoskärpa är valfri och avstängd från början. Flödet för filmsekvenser och försök med reflektioner, bloom och volymetriskt ljus står i SENARE.md för etapp 4.
