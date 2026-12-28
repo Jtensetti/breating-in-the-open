@@ -27,14 +27,66 @@ func _ready() -> void:
 		"aterbesok": aterbesok.call_deferred()
 		"resa": resa.call_deferred()
 		"genomspelning": genomspelning.call_deferred()
+# När macOS skymmer ett fönster kan process_frame fortsätta medan
+# frame_post_draw uteblir. Ett prov får aldrig fastna med tangenter nere.
+var ritade := 0
+func _rakna_bild() -> void:
+	ritade += 1
+
+func _rita(antal: int, namn: String) -> void:
+	RenderingServer.render_loop_enabled = true
+	ritade = 0
+	RenderingServer.frame_post_draw.connect(_rakna_bild)
+	var grans := Time.get_ticks_msec() + 10000
+	while ritade < antal and Time.get_ticks_msec() < grans:
+		var sist := ritade
+		await get_tree().process_frame
+		if ritade > sist: grans = Time.get_ticks_msec() + 10000
+	RenderingServer.frame_post_draw.disconnect(_rakna_bild)
+	if ritade < antal:
+		await _bildfel(namn + " · ingen färdig bild inom tidsgränsen")
+
+func _bildfel(orsak: String) -> void:
+	slapp()
+	logg("MISSLYCKADES: " + orsak)
+	spel.avsluta(1)
+	await vanta(1e9)
+
+func _spara_bild(namn: String) -> bool:
+	var ut: String = val.get("ut", "user://")
+	var bilddata := get_viewport().get_texture().get_image()
+	if bilddata == null or bilddata.is_empty() or bilddata.save_png(ut.path_join(namn + ".png")) != OK:
+		return false
+	print("BILD ", namn)
+	return true
+
 func bild(namn: String) -> void:
 	if DisplayServer.get_name() == "headless" or (resprov and not val.has("ut")): return
-	# Utan grafikkort är det ritandet som tar tid. Därför ritas bara bilderna strax före varje kort.
+	await _rita(4, namn)
+	if not _spara_bild(namn): await _bildfel("kunde inte spara " + namn)
+
+# Fota i nästa färdigritade bild medan piloten fortfarande styr varje steg.
+var flygkort := ""
+var kortgrans := 0
+var skrivfel := false
+func _boka_flygkort(namn: String) -> void:
+	if DisplayServer.get_name() == "headless" or (resprov and not val.has("ut")): return
+	flygkort = namn
+	kortgrans = Time.get_ticks_msec() + 10000
 	RenderingServer.render_loop_enabled = true
-	for i in 4: await RenderingServer.frame_post_draw
-	var ut: String = val.get("ut", "user://")
-	get_viewport().get_texture().get_image().save_png(ut.path_join(namn + ".png"))
-	print("BILD ", namn)
+	RenderingServer.frame_post_draw.connect(_flygkort, CONNECT_ONE_SHOT)
+
+func _flygkort() -> void:
+	skrivfel = not _spara_bild(flygkort)
+	flygkort = ""
+	RenderingServer.render_loop_enabled = RenderingServer.frame_post_draw.is_connected(_efter_bild)
+
+func _kontrollera_flygkort(klart: bool) -> void:
+	if not flygkort.is_empty() and (klart or Time.get_ticks_msec() > kortgrans):
+		RenderingServer.frame_post_draw.disconnect(_flygkort)
+		await _bildfel("ingen bild under flygningen · " + flygkort)
+	if skrivfel: await _bildfel("kunde inte spara flygbild")
+
 func vanta(s: float) -> void:
 	RenderingServer.render_loop_enabled = false
 	await get_tree().create_timer(s).timeout
@@ -224,9 +276,9 @@ func norr() -> void:
 	await vanta(5.)
 	await bild("norr_kite")
 	if DisplayServer.get_name() != "headless":
-		for i in 30: await RenderingServer.frame_post_draw
+		await _rita(30, "uppvärmning")
 		_mat_borja()
-		for i in 121: await RenderingServer.frame_post_draw
+		await _rita(121, "bildtid")
 		_mat_slut("klockan")
 	var strand := Vector3(110.,330.,311.)
 	var kant := Vector3(108.,330.,271.)
@@ -255,6 +307,8 @@ func norr() -> void:
 		var kort := false
 		while Time.get_ticks_msec() - t0 < 20000:
 			await get_tree().process_frame
+			if not spel.inne: await fel("tappade anslutningen under glidflykten")
+			await _kontrollera_flygkort(false)
 			var q: Vector3 = spel.varld.pos()
 			var d := Vector2(mal.x-q.x,mal.z-q.z)
 			# Landningen sker utanför luftströmmen. Fäll ihop vingen
@@ -272,9 +326,10 @@ func norr() -> void:
 			styr({"dir": rikt, "yaw": sikte, "pitch": -0.26 if ute else 0.07, "knappar": 0 if landa else 1})
 			if not kort and lyfte and ute and q.z < (206. if lyft else 261.):
 				kort = true
-				await bild("norr_flykt" if lyft else "norr_glid")
-				RenderingServer.render_loop_enabled = false
+				_boka_flygkort("norr_flykt" if lyft else "norr_glid")
 		slapp()
+		await _kontrollera_flygkort(true)
+		if not kort and DisplayServer.get_name() != "headless": await _bildfel("saknad flygbild på väg till " + str(mal))
 		await vanta(0.3)
 		logg("landning " + str(spel.varld.pos()))
 		if not lyfte or absf(spel.varld.pos().y-mal.y) > 0.15 or platt(spel.varld.pos(),mal)>13.:
@@ -340,6 +395,7 @@ var fall := 0
 func logg(t: String) -> void:
 	print("[%4d s] %s" % [(Time.get_ticks_msec() - start_ms) / 1000, t])
 func fel(t: String) -> void:
+	slapp()
 	logg("MISSLYCKADES: " + t + "  " + str(spel.forut)); await bild("fel"); spel.avsluta(1)
 	await vanta(1e9)
 ## Styr med hjärnan tills villkoret är sant. Bilden ritas bara när ett kort tas.
@@ -356,12 +412,13 @@ func spela_mot(mal: String, plats: Vector3, klart: Callable, max_s: float, kort 
 		if Time.get_ticks_msec() >= nasta_logg:
 			nasta_logg += 15000
 			logg("%s mot %s · vid %s · rum %s · läge %s · meny %s" % [mal, plats, spel.varld.pos(), spel.forut.mall, spel.forut.lage, spel.menyer.skarm])
-		if klart.call(): slapp(); return true
+		var framme: bool = klart.call()
+		await _kontrollera_flygkort(framme)
+		if framme: slapp(); return true
 		var j: Dictionary = spel.forut
 		if resprov and not flygbild and j.lage == 2 and j.pos.y < 300.0:
 			flygbild = true
-			await bild("resa_flyg")
-			RenderingServer.render_loop_enabled = false
+			_boka_flygkort("resa_flyg")
 		if j.nere > 0.0:
 			slapp(); fall += 1
 			logg("föll vid %s" % spel.varld.pos())
@@ -569,7 +626,7 @@ func _prov_leth(saljare: String) -> void:
 	spel.lamna_varlden(); await vanta(0.5)
 	krav("säljarens annonser rensade före namnbyte", spel.menyer.bud.is_empty() and not spel.menyer.bud_laddade)
 	await borja("Handel " + str(Time.get_ticks_usec() % 1000000)); await vanta(1.0)
-	await spela_mot("ga", Vector3(112, 330, 288), func(): return spel.mer.get("valt", false), 60)
+	await spela_mot("ga", Vector3(108, 330, 271), func(): return spel.mer.get("valt", false), 60)
 	if not spel.mer.valt: await fel("köparen kunde inte välja folk")
 	await _till_hembyn(spel.varld.stationer()[2])
 	var d: Vector2 = spel.tabeller.dungeons[0]
@@ -624,7 +681,7 @@ func resa() -> void:
 	await vanta(0.35); await bild("resa_back")
 	await ga_till(Vector3(115, 330, 301), "The Tuning Gate", 1.9)
 	await vanta(0.35); await bild("resa_klocka")
-	await spela_mot("ga", Vector3(112, 330, 288), func(): return spel.mer.get("valt", false), 60)
+	await spela_mot("ga", Vector3(108, 330, 271), func(): return spel.mer.get("valt", false), 60)
 	if not spel.mer.get("valt", false): await fel("fick inte välja folk")
 	await flik("karta"); await klicka(knapp(Text.BYAR[0])); await vanta(0.3)
 	krav("mål på kompassen", spel.hud.riktmarke == [Text.BYAR[0], spel.tabeller.byar[0]])
@@ -665,8 +722,7 @@ func genomspelning() -> void:
 	await borja("Vandrare")
 	await vanta(2); await bild("himlen")
 	# Gå fram till kanten och välj folk.
-	var start := Vector3(112, 330, 318)
-	await spela_mot("ga", start + Vector3(0, 0, -30), func(): return spel.mer.get("valt", false), 60)
+	await spela_mot("ga", Vector3(108, 330, 271), func(): return spel.mer.get("valt", false), 60)
 	if not spel.mer.valt: await fel("fick inte välja folk")
 	var hojd := func(p: Vector2) -> Vector3: return Vector3(p.x, spel.varld.hojd(p.x, p.y), p.y)
 	var by: Vector2 = spel.tabeller.byar[0]

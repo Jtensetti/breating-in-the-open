@@ -22,6 +22,27 @@ use karna::{Vec2, Vec3, vec2, vec3};
 use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
 
+// Folkvalet hör till avfärden från Kite’s End. En vindbrunn på en
+// annan ö ska inte se ut att öppna samma meny. Hissar hanteras för sig.
+fn vid_avfard(p: Vec3) -> bool {
+    let (x, z, y, r) = OAR[0];
+    let avstand = vec2(p.x - x, p.z - z).length_squared();
+    (p.y - y).abs() < 1.0 && ((r - 7.).powi(2)..=r*r).contains(&avstand)
+}
+
+#[test]
+fn folkval_vid_avfard_och_inte_vid_vindbrunnen() {
+    assert!(!vid_avfard(START));
+    assert!(!vid_avfard(vec3(112., 330., 288.)));
+    assert!(vid_avfard(vec3(108., 330., 271.)));
+    assert!(vid_avfard(vec3(120., 330., 333.)));
+    assert!(!vid_avfard(vec3(120., 330., 335.)));
+    assert!(!vid_avfard(vec3(120., 10., 333.)));
+    for &(x, z, y, _) in &OAR[1..] {
+        assert!(!vid_avfard(vec3(x, y, z)));
+    }
+}
+
 struct Tillagg;
 #[gdextension]
 unsafe impl ExtensionLibrary for Tillagg {}
@@ -198,7 +219,7 @@ impl Varldsvy {
                 return varray![key,"",-1];
             }
             if let Some(key)=s.back.as_ref().and_then(|q|q.val(s.id,p)) {return varray![key,"",-1];}
-            if b.is_none() && !s.mer.valt && (p.distance(START)>24. || p.y<322.) && self.ingang(p).is_none() {
+            if b.is_none() && !s.mer.valt && vid_avfard(p) && self.ingang(p).is_none() {
                 return varray!["g_valj_folk","",-1];
             }
         }

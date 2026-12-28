@@ -283,6 +283,126 @@ pub fn varelse(s: Sort) -> Nat {
     b.nat
 }
 
+#[test]
+fn vindgaller_ligger_lagt_och_bar_bade_nara_och_pa_hall() {
+    for detalj in [0, 1] {
+        let nat = objekt(Objekt::Andhal, detalj);
+        assert!(nat.p.iter().all(|p| p.is_finite() && p.y * 1.2 < 0.2));
+        assert!(nat.p.iter().any(|p| p.y > 0.13));
+        assert!(nat.uv.iter().any(|uv| uv[1] == crate::kit::BRONS));
+        assert!(nat.p.len() / 3 <= 1100, "{} trianglar", nat.p.len() / 3);
+    }
+}
+
+/// Byns galler över ett andhål: smidda bronsstänger i en krans av huggen kalksten.
+/// Marken har inget hål, så schaktets djup målas strax ovanför gräset.
+/// Högsta punkten är 0,155 m, alltså under 0,19 m även i skala 1,2.
+fn vindgaller(b: &mut B, nara: bool) {
+    use crate::kit::BRONS;
+    use karna::brus::hash;
+    use std::f32::consts::{FRAC_PI_2, TAU};
+    const VARV: usize = 20;
+    let p = |a: f32, r: f32, y: f32| vec3(a.cos() * r, y, a.sin() * r);
+    let v = |k: usize| (k % VARV) as f32 * TAU / VARV as f32;
+
+    // Schaktet mörknar mot en punkt vid sidan av mitten.
+    let start = b.nat.p.len();
+    b.f(0x5a4632).ton = 0.0;
+    for k in 0..VARV {
+        b.tri(vec3(0.3, 0.055, -0.2), p(v(k + 1), 2.16, 0.055), p(v(k), 2.16, 0.055));
+    }
+    for f in b.nat.f[start..].iter_mut().step_by(3) {
+        for c in &mut f[..3] { *c *= 0.25; }
+    }
+
+    // Bruk under stenarna och en ärgad ram som bär stängernas ändar.
+    b.ton = 0.07;
+    for k in 0..VARV {
+        let (a, c) = (v(k), v(k + 1));
+        b.f(0x75685a).fyr(p(a, 2.1, 0.07), p(c, 2.1, 0.07), p(c, 2.32, 0.07), p(a, 2.32, 0.07));
+        let kulor = [0x66897a, 0x8b6a3c, 0x78998a, 0xa97a3b];
+        b.f(kulor[(hash(k as i32, 401) * 4.0) as usize % 4]).mask(BRONS);
+        b.fyr(p(a, 1.93, 0.084), p(c, 1.93, 0.084), p(c, 2.16, 0.084), p(a, 2.16, 0.084));
+        b.fyr(p(a, 1.93, 0.05), p(c, 1.93, 0.05), p(c, 1.93, 0.084), p(a, 1.93, 0.084));
+    }
+
+    // En stång längs x. Små smidesknäckar bryter blänket. Ändarna döljs under stenen,
+    // och undersidan syns aldrig.
+    let stang = |b: &mut B, z: f32, w: f32, y: f32, kulor: [u32; 3], fro: i32| {
+        let halv = (2.12f32 * 2.12 - z * z).sqrt();
+        let snitt = [-halv, -halv * (0.3 + 0.35 * hash(fro, 411)), halv * (0.3 + 0.35 * hash(fro, 412)), halv];
+        let q = |i: usize, sida: f32, topp: bool| {
+            let inre = if i == 1 || i == 2 { 1.0 } else { 0.0 };
+            let dy = (hash(fro, 420 + i as i32) - 0.5) * 0.008 * inre;
+            let dz = (hash(fro, 430 + i as i32) - 0.5) * 0.02 * inre;
+            vec3(snitt[i], if topp { y + dy } else { 0.05 }, z + dz + sida * if topp { w * 0.72 } else { w })
+        };
+        for i in 0..3 {
+            let j = i + 1;
+            b.f(kulor[i]).mask(BRONS);
+            b.fyr(q(i, 1.0, true), q(j, 1.0, true), q(j, -1.0, true), q(i, -1.0, true));
+            b.fyr(q(i, 1.0, false), q(j, 1.0, false), q(j, 1.0, true), q(i, 1.0, true));
+            b.fyr(q(j, -1.0, false), q(i, -1.0, false), q(i, -1.0, true), q(j, -1.0, true));
+        }
+    };
+    b.med(M4::ry(0.31), |b| {
+        // Bärande stänger ligger lägst, så att inga ovansidor delar plan.
+        b.med(M4::ry(FRAC_PI_2), |b| {
+            for j in -3..=3 {
+                stang(b, j as f32 * 0.55, 0.06, 0.072, [0x587a6b, 0x80603a, 0x668675], 60 + j);
+            }
+        });
+        // Fötter har nött mitten honungsgul. Ärgen sitter kvar mot kanten.
+        for i in -7..=7 {
+            let bunden = i % 3 == 0;
+            let arg = |k: i32| if hash(i, k) < 0.65 { [0x719988, 0x82a38c][(i & 1) as usize] } else { 0xa67a3d };
+            let mitt = if bunden { 0xd6a04a } else { [0xc08a40, 0xb47d39][(i & 1) as usize] };
+            stang(b, i as f32 * 0.26, if bunden { 0.062 } else { 0.054 }, 0.094, [arg(441), mitt, arg(442)], i);
+        }
+        // Guldbanden håller ihop var tredje stång med bärarna under.
+        if nara {
+            b.f(0xe0b557).mask(BRONS);
+            for i in [-6, -3, 0, 3, 6] {
+                for j in -3i32..=3 {
+                    let (x, z) = (j as f32 * 0.55, i as f32 * 0.26);
+                    if (i + j) % 2 == 0 && x.hypot(z) < 1.85 {
+                        b.tapp(vec3(x, 0.06, z), (0.085, 0.08), (0.07, 0.064), 0.048);
+                    }
+                }
+            }
+        }
+    });
+
+    // Kransens stenar har olika bredd, höjd och ytterkant. Foten når ned i sluttande mark.
+    const STENAR: usize = 15;
+    let fog = |k: usize| (k as f32 + (hash((k % STENAR) as i32, 451) - 0.5) * 0.3) * TAU / STENAR as f32;
+    for k in 0..STENAR {
+        let sl = |n: i32| hash(k as i32, n);
+        let (a, c) = (fog(k) + 0.008, fog(k + 1) - 0.008);
+        let (ut, h) = (2.45 + 0.1 * sl(452), 0.138 + 0.017 * sl(453));
+        let varv = |indrag: f32, y: f32| {
+            let (a, c, r0, r1) = (a + indrag * 0.45, c - indrag * 0.45, 2.1 + indrag, ut - indrag * 1.4);
+            [p(a, r0, y), p(c, r0, y), p(c, r1, y), p(a, r1, y)]
+        };
+        let lager = [varv(0.0, -0.3), varv(0.0, h - 0.03), varv(0.035, h)];
+        b.f([0xe7d7b5, 0xdac6a1, 0xcfba96, 0xe0ceb0, 0xbeae99][(sl(454) * 5.0) as usize % 5]);
+        for par in lager.windows(2) {
+            for i in 0..4 {
+                let j = (i + 1) % 4;
+                b.fyr(par[0][i], par[0][j], par[1][j], par[1][i]);
+            }
+        }
+        let t = lager[2];
+        b.fyr(t[0], t[1], t[2], t[3]);
+    }
+    // Låg naturklippa bryter kransens ytterkant på några ställen.
+    if nara {
+        for (i, a) in [0.4f32, 1.35, 2.9, 4.15, 5.3].into_iter().enumerate() {
+            b.f([0x9a8d7d, 0x867d75][i % 2]).klot(p(a, 2.54, 0.01), vec3(0.23, 0.085, 0.19), 0, 0.15);
+        }
+    }
+}
+
 /// Ting i landskapet. detalj 1 = nära, 0 = på håll.
 pub fn objekt(o: Objekt, detalj: u32) -> Nat {
     use Objekt::*;
@@ -416,7 +536,7 @@ pub fn objekt(o: Objekt, detalj: u32) -> Nat {
         Askvaxt => { b.f(0x4a4468).ror(vec3(0.0, -0.2, 0.0), vec3(0.0, 1.5, 0.0), 0.16, 0.08, 6); b.f(0x6a5f98); for k in 0..5 { let a = k as f32 * 1.257; b.duk(vec3(0.0, 0.2, 0.0), vec3(a.cos() * 0.6 - a.sin() * 0.2, 0.65, a.sin() * 0.6 + a.cos() * 0.2), vec3(a.cos() * 1.2, 0.9, a.sin() * 1.2), vec3(a.cos() * 0.6 + a.sin() * 0.2, 0.65, a.sin() * 0.6 - a.cos() * 0.2)); } b.f(0xe0b0ff).mask(GLOD).klot(vec3(0.0, 1.75, 0.0), Vec3::splat(0.3), 1, 0.12); for k in 0..6 { let a = k as f32 * 1.047; b.ror(vec3(a.cos() * 0.2, 1.8, a.sin() * 0.2), vec3(a.cos() * 0.6, 2.25, a.sin() * 0.6), 0.04, 0.0, 3); } }
         Lager => { b.f(0x77736c); for k in 0..9 { let a = k as f32 * 0.698; b.klot(vec3(a.cos() * 0.85, 0.12, a.sin() * 0.85), vec3(0.24, 0.2, 0.22), 0, 0.15); } b.f(0x4a3020); for k in 0..5 { let a = k as f32 * 1.257; b.ror(vec3(a.cos() * 0.6, 0.08, a.sin() * 0.6), vec3(-a.cos() * 0.08, 0.6, -a.sin() * 0.08), 0.09, 0.07, 5); } b.f(0xff7a1e).mask(GLOD).klot(vec3(0.0, 0.15, 0.0), vec3(0.4, 0.13, 0.4), 0, 0.1); if d > 0 { b.f(0x5a3d2b).ror(vec3(-1.0, 0.0, 0.9), vec3(0.0, 1.8, 0.0), 0.04, 0.04, 4).ror(vec3(1.0, 0.0, 0.9), vec3(0.0, 1.8, 0.0), 0.04, 0.04, 4).ror(vec3(0.0, 0.0, -1.25), vec3(0.0, 1.8, 0.0), 0.04, 0.04, 4); b.f(0x33323a).klot(vec3(0.0, 1.0, 0.0), vec3(0.32, 0.26, 0.32), 1, 0.0); } }
         Mur => { b.f(0x8f8996).ton = 0.12; for k in 0..4 { let x = -2.25 + k as f32 * 1.5; let h = [3.1, 2.7, 3.2, 2.3][k]; b.tapp(vec3(x, -2.0, 0.0), (0.76, 0.62), (0.7, 0.52), 2.0 + h); b.tapp(vec3(x, h, 0.0), (0.42, 0.56), (0.38, 0.5), 0.4); } b.f(0x7f9a5e).klot(vec3(-1.0, 2.9, 0.3), vec3(0.7, 0.3, 0.35), 0, 0.2); }
-        Andhal => { b.f(0x8b8a96); for k in 0..10 { let a = k as f32 * 0.628; b.med(M4::ry(-a).mul(&M4::flytt(vec3(2.7, 0.0, 0.0))).mul(&M4::rz(0.35)), |b| { b.tapp(vec3(0.0, -0.4, 0.0), (0.32, 0.55), (0.18, 0.38), 1.0 + 0.3 * (k % 3) as f32); }); } b.f(0x18142a).kon(vec3(0.0, 0.0, 0.0), 2.5, 2.45, 0.06, 12); b.f(0x7fe8d8).mask(GLOD); b.med(M4::flytt(vec3(0.0, 0.1, 0.0)).mul(&M4::rx(1.5708)), |b| { b.hjul(Vec3::ZERO, 2.1, 0.1, 0.03, 18); b.hjul(Vec3::ZERO, 1.2, 0.08, 0.03, 14); }); }
+        Andhal => vindgaller(&mut b, d % 2 == 1),
         Torn => { b.f(0x8d8796).kon(vec3(0.0, -1.0, 0.0), 2.5, 1.9, 8.6, 8).kon(vec3(0.0, 7.6, 0.0), 2.4, 2.5, 1.0, 8); b.f(0xffffff).mask(TYG).kon(vec3(0.0, 8.8, 0.0), 2.7, 0.0, 3.2, 8); b.f(0xffe2a0).mask(GLOD); for k in 0..4 { b.med(M4::ry(k as f32 * 1.5708), |b| { b.lada(vec3(0.0, 5.8, 1.98), 0.25, 0.5, 0.08); }); } }
         Obelisk => { b.f(0x857f92).tapp(vec3(0.0, -0.8, 0.0), (1.1, 1.1), (0.95, 0.95), 1.2).tapp(vec3(0.0, 0.4, 0.0), (0.72, 0.72), (0.45, 0.45), 5.0).tapp(vec3(0.0, 5.4, 0.0), (0.45, 0.45), (0.0, 0.0), 0.8); b.f(0x7fe8d8).mask(GLOD); for k in 0..4 { b.med(M4::ry(k as f32 * 1.5708), |b| { b.lada(vec3(0.0, 2.9, 0.58), 0.05, 1.3, 0.03).lada(vec3(0.0, 3.6, 0.55), 0.22, 0.05, 0.03); }); } }
     }

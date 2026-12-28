@@ -69,7 +69,20 @@ Kör bara ett eget lokalt bygge du litar på. Till skillnad från strukturkontro
 python3 -B tools/desktop/prova_macos.py build/macos/Veyr-Etapp-2-macOS.zip
 ```
 
-Varje körning får ett eget tillfälligt hem med både `HOME` och `CFFIXED_USER_HOME`. Verktyget kontrollerar att en egen värld har skapats där. Det skriver ut arkivets SHA-256 och motorns loggar för klient, verktyg vid bäcken, gruppresa och handel. Standardläget kör proven i följd. Med `--parallellt` körs högst tre Godot-processer på samma gång. Ingen av körningarna kan ersätta en grafisk granskning. Kör mätning av kapacitet separat.
+Varje körning får ett eget tillfälligt hem med både `HOME` och `CFFIXED_USER_HOME`. Verktyget kontrollerar att en egen värld har skapats där. Det skriver ut arkivets SHA-256 och motorns loggar för klient, verktyg vid bäcken, flygtur norrut, gruppresa och handel. Standardläget kör proven i följd. Med `--parallellt` körs högst tre Godot-processer på samma gång. Ingen av körningarna kan ersätta en grafisk granskning. Kör mätning av kapacitet separat.
+
+### Flygning med spelkamera
+
+I startprovet `norr` ska spelaren nå den första ön med vingen, hitta uppvinden och landa på nästa ö. En landning genom klättring underkänns. I det uppackade arkivet körs provet utan grafik.
+
+För bildgranskning från ett källbygge med färdigt klientbibliotek och server kan du använda en ny tillfällig profil. Kör från projektroten.
+
+```sh
+prov="$(mktemp -d)"
+HOME="$prov" CFFIXED_USER_HOME="$prov" godot --path spel -- norr "ut=$prov"
+```
+
+Håll fönstret synligt och låt provet styra. Kontrollera att det finns sju PNG-bilder och att loggen visar två rader med bildintervall, båda landningarna och slutraden `NORR KLART: 3 av 3 krav`. Mätningarna använder tiden mellan färdigritade bilder efter uppvärmning. Stäng andra prov innan du gör en prestandajämförelse. Bilder kan saknas i ett skymt fönster. Ett sådant prov ska redovisas som avbrutet.
 
 ### Långt prov med ny resenär
 
@@ -77,7 +90,7 @@ Varje körning får ett eget tillfälligt hem med både `HOME` och `CFFIXED_USER
 python3 -B tools/desktop/prova_macos.py --bara-genomspelning build/macos/Veyr-Etapp-2-macOS.zip
 ```
 
-Det här provet tar flera minuter. Den automatiska spelaren går från Kite’s End genom The Bellfoundry till de fyra pelarna och vidare till smedjan, Gapet och The Last Exhalation. Spelet går i fyrdubbelt tempo. Resultatet kräver ett normalt avslut, egen sparfil, alla delmål längs provvägen och en enda slutmarkering utan motorfel. Ordningen gäller bara denna provspelare. De fyra separata startproven och återbesöket körs med sina egna kommandon.
+Det här provet tar flera minuter. Den automatiska spelaren går från Kite’s End genom The Bellfoundry till de fyra pelarna och vidare till smedjan, Gapet och The Last Exhalation. Spelet går i fyrdubbelt tempo. Resultatet kräver ett normalt avslut, egen sparfil, alla delmål längs provvägen och en enda slutmarkering utan motorfel. Ordningen gäller bara denna provspelare. De fem separata startproven och återbesöket körs med sina egna kommandon.
 
 Kör en enda lång resa åt gången. Det fasta fröet i `genomspelning` kan ge två samtidiga resor samma lokala serverport även i separata hem. Mac-verktyget tar ett lås under körningen. En rå appstart utanför provverktyget ser inte låset. Om ingen sparvärld har skapats efter 45 sekunder avbryter verktyget med ett startfel. Den långa resan har fortfarande en total tidsgräns på 1 200 sekunder.
 

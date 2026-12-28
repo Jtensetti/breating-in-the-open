@@ -10,6 +10,12 @@ Du börjar på **Kite's End** i The High Drift. Prova vad du vill först.
 * Hoppa med **mellanslag** och tryck igen i luften för att fälla ut vingen. Pröva vad som händer ovanför varm luft.
 * Öppna kartan med **M**. Välj ett namn för att visa riktning och avstånd på kompassen. Välj samma namn igen för att ta bort märket. Vill du ha fler ledtrådar kan du slå på **Visa råd och vägvisning** i inställningarna.
 
+### Norr om klockan
+
+Gå över bron, håll till vänster om klockan och följ kompassen norrut. På den närmaste ön syns ett runt galler. Sikta på gräset hitom gallret. Hoppa ut, håll **mellanslag** i luften och släpp när du är över gräset.
+
+Gå fram till gallret. När vinden stiger ur öppningen kan du fånga den med vingen. Stanna i luftströmmen tills du ser ovanför kanten på nästa ö. Styr sedan mot den. Om vinden dör ut kan du vänta vid gallret tills den vänder igen.
+
 ## Vad håller du i handen?
 
 Du börjar med tomma händer. Tryck **Tab** en gång för att ta fram handbälgen. Sikta på klockans kläpp och tryck på **höger musknapp**. Pröva igen från sidan. Bälgen tar luft direkt från omgivningen.
