@@ -1,5 +1,6 @@
 """Unpack and test a local Mac build created by build_macos.py."""
 import argparse
+from contextlib import contextmanager, nullcontext
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import os
@@ -18,7 +19,8 @@ PROV = {
     "origins": (["origins", "practice"], 39, "birthplace cannot move an existing character"),
     "arbete": (["arbete"], 22, "receipt and payment persisted"),
     "hav": (["hav", "harvest", "onward"], 6, "harvested rock removed from the world"),
-    "lek": (["lek"], 8, "grass fire creates an updraught at the same spot"),
+    "lek": (["lek"], 9, "grass fire creates an updraught at the same spot"),
+    "hearth": (["norr", "hearth"], 6, "crossed on fire alone while the grates were quiet"),
     "norr": (["norr"], 3, "glide to (91.0, 355.0, 158.0)"),
     "sal": (["resa", "tempo=2", "sal"], 20, "the pillar in Kharoven awoke"),
     "leth": (["resa", "tempo=2", "leth"], 27, "sold item still absent after another restart"),
@@ -50,9 +52,15 @@ def hel_resa(logg):
 
 def godkant(namn, logg):
     _, minst, slut = PROV[namn]
-    typ = {"klient": "CLIENT", "hav": "HAV", "arbete": "JOURNAL", "origins": "ORIGINS", "lek": "TOOLS", "norr": "NORTH"}.get(namn, "JOURNEY")
+    typ = {"klient": "CLIENT", "hav": "HAV", "arbete": "JOURNAL", "origins": "ORIGINS", "lek": "TOOLS", "norr": "NORTH", "hearth": "HEARTH"}.get(namn, "JOURNEY")
     resultat = re.findall(rf"^{typ} DONE: (\d+) of (\d+) checks$", logg, re.M)
-    if namn == "lek" and "  ok  a fire teaches lift before meeting Orla" not in logg:
+    mandatory = {
+        "lek": ["a fire teaches lift before meeting Orla", "the cooking fire lifts a wing before an ember is thrown"],
+        "hearth": ["glide to (107.0, 324.0, 235.0)", "embers within reach at Reedwake",
+                   "steady lift beside the pot", "gained altitude on the wing",
+                   "landed without taking damage", slut],
+    }
+    if any(logg.splitlines().count("  ok  " + label) != 1 for label in mandatory.get(namn, [])):
         return False
     if namn == "arbete" and "  ok  a fresh local world starts in morning light" not in logg.splitlines():
         return False
@@ -98,6 +106,15 @@ def langkorning(kommando, katalog, env, starttid=45, maxtid=1200):
             return subprocess.CompletedProcess(kommando, barn.returncode, logg)
 
 
+@contextmanager
+def client_probe():
+    """Both the legacy and current client probes claim loopback port 19555."""
+    import fcntl
+    with (Path(tempfile.gettempdir()) / "veyr-client-19555.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
+
+
 def kor(program, hem, namn):
     katalog = hem / namn
     katalog.mkdir()
@@ -108,8 +125,9 @@ def kor(program, hem, namn):
     if hela:
         svar = langkorning(kommando, katalog, env)
     else:
-        svar = subprocess.run(kommando, cwd=katalog, env=env, text=True, timeout=1200,
-                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        with client_probe() if namn == "klient" else nullcontext():
+            svar = subprocess.run(kommando, cwd=katalog, env=env, text=True, timeout=1200,
+                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     logg = svar.stdout
     print(f"\n--- {namn} ---\n{logg}", flush=True)
     profil = any(katalog.rglob("min.varld"))

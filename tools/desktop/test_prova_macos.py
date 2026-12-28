@@ -60,11 +60,24 @@ class Provlogg(unittest.TestCase):
     def test_verktyg_kraver_aven_brand(self):
         ljud = "  ok  one less ember after throwing\n"
         brand = "  ok  grass fire creates an updraught at the same spot (0.0 to 7.6)\n"
-        klart = "TOOLS DONE: 8 of 8 checks\n"
+        klart = "TOOLS DONE: 9 of 9 checks\n"
+        pot = "  ok  the cooking fire lifts a wing before an ember is thrown\n"
+        self.assertFalse(godkant("lek", ljud + brand + "  ok  a fire teaches lift before meeting Orla\n" + klart))
+        ljud += pot
         self.assertFalse(godkant("lek", ljud + brand + klart))
         self.assertTrue(godkant("lek", ljud + brand + "  ok  a fire teaches lift before meeting Orla\n" + klart))
         self.assertFalse(godkant("lek", ljud + klart))
         self.assertFalse(godkant("lek", brand + "TOOLS DONE: 6 of 6 checks\n"))
+
+    def test_fire_crossing_needs_a_quiet_grate_and_safe_landing(self):
+        self.assertEqual(PROV["hearth"][0], ["norr", "hearth"])
+        labels = ["glide to (107.0, 324.0, 235.0)", "embers within reach at Reedwake",
+                  "steady lift beside the pot", "gained altitude on the wing", "landed without taking damage",
+                  "crossed on fire alone while the grates were quiet"]
+        log = "".join(f"  ok  {line}\n" for line in labels) + "HEARTH DONE: 6 of 6 checks\n"
+        self.assertTrue(godkant("hearth", log))
+        for line in labels:
+            self.assertFalse(godkant("hearth", log.replace(line, "unrelated")))
 
     def test_lang_resa_kraver_alla_pelare_och_slutet(self):
         rader = [f"[{i:4} s] {mal}" for i, mal in enumerate(RESMAL)]

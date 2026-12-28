@@ -1,6 +1,6 @@
 """Launch two Mac archives in a temporary home and follow a returning character."""
 import argparse
-from contextlib import closing
+from contextlib import closing, nullcontext
 import json
 import os
 from pathlib import Path
@@ -12,6 +12,7 @@ import tempfile
 
 import check
 from build_macos import APP
+from prova_macos import client_probe
 
 
 def packa(arkiv, katalog):
@@ -31,9 +32,10 @@ RETURN_RESULTS = ("RETURN DONE: 5 of 5 checks",)
 
 def starta(program, hem, args, expected):
     env = dict(os.environ, HOME=str(hem), CFFIXED_USER_HOME=str(hem))
-    svar = subprocess.run([program, "--headless", "--audio-driver", "Dummy", "--", *args],
-                          env=env, cwd=hem, text=True, timeout=240,
-                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    with client_probe() if args[0] == "klient" else nullcontext():
+        svar = subprocess.run([program, "--headless", "--audio-driver", "Dummy", "--", *args],
+                              env=env, cwd=hem, text=True, timeout=240,
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     lines = svar.stdout.splitlines()
     summaries = [line for line in lines if line.startswith(("KLIENTPROV KLART:", "RETURN DONE:"))]
     if (svar.returncode or len(summaries) != 1 or summaries[0] not in expected

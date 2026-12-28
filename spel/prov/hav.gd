@@ -4,28 +4,30 @@ extends RefCounted
 ## Run "hav harvest onward" to work the quarry and reach the next island.
 
 static func _ga(prov: Node, mal: Vector3) -> void:
-	var framme := func(): return prov.platt(prov.spel.varld.pos(), mal) < 1.1
-	if not await prov.spela_mot("ga", mal, framme, 12., "", false):
-		await prov.fel("could not reach " + str(mal))
-	await prov.vanta(0.25)
+	await prov._walk_square(mal, 1.1, 12.)
 
-static func _flyg(prov: Node, brunn: Vector3, mal: Vector3, namn: String) -> void:
+static func _flyg(prov: Node, brunn: Vector3, mal: Vector3, namn: String, hearth := false) -> void:
 	var spel: Node = prov.spel
 	var riktning := atan2(mal.x - brunn.x, mal.z - brunn.z)
 	prov.styr({"dir": Vector2.ZERO, "yaw": riktning, "pitch": -0.15, "knappar": 0})
 	await prov.vanta(0.35)
 	await prov.bild("hav_" + namn + "_vent")
-	# The server clock advances while the player waits for wind.
+	# Choose a departure window by waiting for the actual server clock.
+	# For the hearth route, the grates must stay still for the entire flight.
 	var grans := Time.get_ticks_msec() + 66000
 	while true:
 		if Time.get_ticks_msec() > grans: await prov.fel("no outgoing pressure wave")
 		if not spel.inne: await prov.fel("lost connection at the vent")
 		var fas := fposmod(spel.varld.tid(), 60.)
-		if fas >= 4. and fas <= 12. and spel.forut.ork > 95.: break
+		var window := (fas >= 27. and fas <= 33.) if hearth else (fas >= 4. and fas <= 12.)
+		if window and spel.forut.ork > 95.: break
 		await prov.vanta(0.15)
-	if spel.varld.uppvind() <= 10.: await prov.fel("the vent provided no lift")
+	if hearth:
+		prov.krav("steady lift beside the pot", spel.varld.uppvind() > 6. and spel.varld.uppvind() < 9.)
+	elif spel.varld.uppvind() <= 10.: await prov.fel("the vent provided no lift")
 	prov.logg("launch from %s at t=%.2f" % [spel.varld.pos(), spel.varld.tid()])
-	var topp: float = mal.y + 16. + 0.23 * prov.platt(brunn, mal)
+	var topp: float = maxf(brunn.y + 13., mal.y + 16. + 0.23 * prov.platt(brunn, mal))
+	if hearth: topp = brunn.y + 14.5
 	var stiger := true
 	var glid := false
 	var foto := false
@@ -36,6 +38,8 @@ static func _flyg(prov: Node, brunn: Vector3, mal: Vector3, namn: String) -> voi
 		await prov.get_tree().process_frame
 		await prov._kontrollera_flygkort(false)
 		if not spel.inne: await prov.fel("lost connection in flight")
+		if hearth and fposmod(spel.varld.tid(),60.) < 26.:
+			await prov.fel("a pressure wave reached the flight path")
 		var p: Vector3 = spel.varld.pos()
 		var fart: Vector3 = spel.forut.fart
 		hogst = maxf(hogst, p.y)
@@ -43,8 +47,8 @@ static func _flyg(prov: Node, brunn: Vector3, mal: Vector3, namn: String) -> voi
 		if glid and spel.forut.lage == 3: await prov.fel("started climbing during the glide")
 		if glid and spel.forut.lage == 0: break
 		if stiger and p.y >= topp: stiger = false
-		if p.y < brunn.y - 1. or (not stiger and p.y < mal.y - 0.6):
-			await prov.fel("missed the western route at " + str(p))
+		if (stiger and p.y < brunn.y - 1.) or (not stiger and p.y < mal.y - 0.6):
+			await prov.fel("missed the air route at " + str(p))
 		var sikte := brunn if stiger else mal
 		var d := Vector2(sikte.x - p.x, sikte.z - p.z)
 		# Release directional input early to give the wing room to slow down.
@@ -53,7 +57,7 @@ static func _flyg(prov: Node, brunn: Vector3, mal: Vector3, namn: String) -> voi
 		var dyk := not stiger and d.length() < 5. and p.y > mal.y + 17.
 		var pitch := -0.15 if stiger else clampf(atan2(mal.y - p.y, d.length()), -0.8, 0.12)
 		prov.styr({"dir": styr, "yaw": riktning, "pitch": pitch, "knappar": 0 if dyk else 1})
-		if not foto and not stiger and d.length() < 88.:
+		if not foto and not stiger and d.length() < (45. if hearth else 88.) and spel.forut.lage == 2:
 			foto = true
 			prov._boka_flygkort("hav_" + namn + "_glide")
 	prov.slapp()
@@ -69,6 +73,20 @@ static func _flyg(prov: Node, brunn: Vector3, mal: Vector3, namn: String) -> voi
 	prov.styr({"dir": Vector2.ZERO, "yaw": 3.25, "pitch": -0.13, "knappar": 0})
 	await prov.vanta(0.6)
 	await prov.bild("hav_" + namn + "_land")
+
+## From Fen's cooking pot to the eastern outcrop, while both grates are quiet.
+static func hearth_crossing(prov: Node, grate: Vector3) -> void:
+	var game: Node = prov.spel
+	var fire := grate + Vector3(4.29,0,6.63)
+	prov.styr({"dir":Vector2.ZERO, "yaw":atan2(4.29,6.63), "pitch":-0.18, "knappar":0})
+	await prov.vanta(0.35)
+	await prov.bild("reedwake_fire")
+	await prov._walk_square(fire + Vector3.LEFT,0.42)
+	prov.krav("embers within reach at Reedwake", game.varld.material_nu() == 1)
+	await _flyg(prov,fire,Vector3(163.,324.,264.5),"hearth",true)
+	prov.krav("crossed on fire alone while the grates were quiet", game.forut.lage == 0 and not prov._jobb(9).aktiv)
+	print("HEARTH %s: %d of %d checks" % ["DONE" if prov.antal_fel == 0 else "FAILED", prov.antal_krav-prov.antal_fel,prov.antal_krav])
+	game.avsluta(0 if prov.antal_fel == 0 else 1)
 
 ## Use the armor test's resource query to find the nearest rock.
 ## Verify that the rock disappears and the server credits the harvest.
@@ -97,6 +115,9 @@ static func _bryt(prov: Node) -> void:
 static func kor(prov: Node) -> void:
 	prov.start_ms = Time.get_ticks_msec()
 	prov.tempo = 1.0
+	if prov.val.has("south"):
+		prov.tempo = float(prov.val.get("tempo","1"))
+		prov.spel.extra_server = ["--tempo",str(prov.tempo)]
 	await prov.borja("Wester")
 	await prov.vanta(4.)
 	if prov.spel.varld.pos().distance_to(Vector3(112, 330, 318)) > 2.:
@@ -104,6 +125,9 @@ static func kor(prov: Node) -> void:
 	var start := Vector3(143, 330, 295)
 	for p: Vector3 in [Vector3(115,330,312), Vector3(120,330,302), Vector3(128,330,298), start]:
 		await _ga(prov, p)
+	if prov.val.has("south"):
+		await _detour(prov, start)
+		return
 	await _flyg(prov, start, Vector3(-60.3,352,318.28), "23")
 	if prov.val.has("harvest") or prov.val.has("skord"): await _bryt(prov)
 	if prov.val.has("onward") or prov.val.has("vidare"):
@@ -111,4 +135,57 @@ static func kor(prov: Node) -> void:
 		await _ga(prov, byte)
 		await _flyg(prov, byte, Vector3(-175.55,362,243.58), "24")
 	print("HAV %s: %d of %d checks" % ["DONE" if prov.antal_fel == 0 else "FAILED", prov.antal_krav - prov.antal_fel, prov.antal_krav])
+	prov.spel.avsluta(0 if prov.antal_fel == 0 else 1)
+
+# A complete optional outing with a fresh character. No position edits, fast travel
+# or special equipment. Bearings come from the public atlas and the actual journal.
+static func _vent(i: int, island: Array) -> Vector3:
+	var d: Vector2 = [Vector2(3.9,-1.6),Vector2(-3.8,-1.8),Vector2(-1.9,-3.8),Vector2(1.3,-4.1)][i%4]
+	if i == 11: d = Vector2(6,-9)
+	return Vector3(island[1].x+d.x, island[2], island[1].y+d.y)
+
+static func _detour(prov: Node, start: Vector3) -> void:
+	var islands: Array = prov.spel.tabeller.atlas.oar
+	var from := start
+	var visits := 0
+	var identity: int = prov.spel.forut.id
+	var price: int = prov.spel.menyer.antal(0)
+	for i in [20,11,21,22,7,112,113,114,115,116,117,116,133,116]:
+		var data: Array = islands[i]
+		var to := Vector3(data[1].x+0.05*data[3],data[2],data[1].y+0.42*data[3])
+		if i == 11: to = Vector3(8,240,567)
+		prov.logg("bound for island %d" % i)
+		await _flyg(prov,from,to,"south_%d_%d" % [i,visits])
+		if i == 116:
+			visits += 1
+			var job: Dictionary = prov._jobb(30)
+			var q: Array = job.pos
+			var resident := Vector3(q[0],q[1],q[2])
+			if visits == 1:
+				prov.krav("no assignment before meeting Joby",not job.aktiv and not job.kand and not job.redo)
+				await prov._walk_square(resident,1.45)
+				await prov._verktygstryck("anvand")
+				await prov._val(Text.t("ask_job"))
+				await prov.bild("joby_request")
+				await prov._val(Text.t("ar_ta"))
+				prov.krav("accepted the pie investigation",prov._jobb(30).aktiv)
+			elif visits == 2:
+				prov.krav("the table is only part of the story",job.mal[0].ok and not job.redo)
+			else:
+				prov.krav("the roost explains the missing pie",job.redo and job.mal[1].first)
+				await prov._walk_square(resident,1.45)
+				await prov._verktygstryck("anvand")
+				await prov._val(job.lon)
+				prov.krav("Joby paid the same traveller",identity == prov.spel.forut.id and prov._jobb(30).klar and prov.spel.menyer.antal(0) == price+22)
+				break
+		elif i == 117 or i == 133:
+			var spot: Vector3 = prov.spel.varld.picnic_spots()[0 if i == 117 else 1]
+			await prov._walk_square(spot + Vector3.BACK*2.7,0.7)
+			prov.styr({"dir":Vector2.ZERO,"yaw":PI,"pitch":-0.36,"knappar":0})
+			await prov.vanta(0.7)
+			await prov.bild("breadboard" if i == 117 else "briar_hook")
+			prov.krav("inspected the right landmark",prov._jobb(30).mal[0 if i == 117 else 1].ok)
+		from = _vent(i,data)
+		await prov._walk_square(from,0.9)
+	print("DETOUR %s: %d of %d checks" % ["DONE" if prov.antal_fel == 0 else "FAILED", prov.antal_krav-prov.antal_fel,prov.antal_krav])
 	prov.spel.avsluta(0 if prov.antal_fel == 0 else 1)

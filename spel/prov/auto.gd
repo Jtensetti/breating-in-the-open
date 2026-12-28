@@ -30,8 +30,8 @@ func _ready() -> void:
 		"aterbesok": aterbesok.call_deferred()
 		"resa": resa.call_deferred()
 		"genomspelning": genomspelning.call_deferred()
-# När macOS skymmer ett fönster kan process_frame fortsätta medan
-# frame_post_draw uteblir. Ett prov får aldrig fastna med tangenter nere.
+# macOS can keep ticking process_frame while an obscured window receives
+# no frame_post_draw. Never leave the pilot waiting with controls held.
 var ritade := 0
 func _rakna_bild() -> void:
 	ritade += 1
@@ -44,6 +44,10 @@ func _rita(antal: int, namn: String) -> void:
 	while ritade < antal and Time.get_ticks_msec() < grans:
 		var sist := ritade
 		await get_tree().process_frame
+		# A hidden macOS window can skip presentation. A screenshot still
+		# needs a finished draw. Never manufacture samples for frame timings.
+		if antal == 4 and ritade == sist and Time.get_ticks_msec() > grans - 9700:
+			RenderingServer.force_draw(false)
 		if ritade > sist: grans = Time.get_ticks_msec() + 10000
 	RenderingServer.frame_post_draw.disconnect(_rakna_bild)
 	if ritade < antal:
@@ -55,9 +59,9 @@ func _bildfel(orsak: String) -> void:
 	spel.avsluta(1)
 	await vanta(1e9)
 
-func _spara_bild(namn: String) -> bool:
+func _spara_bild(namn: String, bilddata: Image = null) -> bool:
 	var ut: String = val.get("ut", "user://")
-	var bilddata := get_viewport().get_texture().get_image()
+	if bilddata == null: bilddata = get_viewport().get_texture().get_image()
 	if bilddata == null or bilddata.is_empty() or bilddata.save_png(ut.path_join(namn + ".png")) != OK:
 		return false
 	print("SCREENSHOT ", namn)
@@ -68,27 +72,47 @@ func bild(namn: String) -> void:
 	await _rita(4, namn)
 	if not _spara_bild(namn): await _bildfel("could not save " + namn)
 
-# Fota i nästa färdigritade bild medan piloten fortfarande styr varje steg.
+# Capture a completed frame with the wing open. Keep steering on every tick.
 var flygkort := ""
 var kortgrans := 0
-var skrivfel := false
+var flight_image: Image
+var flight_filename := ""
+var forced_flight_draw := false
 func _boka_flygkort(namn: String) -> void:
 	if DisplayServer.get_name() == "headless" or (resprov and not val.has("ut")): return
 	flygkort = namn
 	kortgrans = Time.get_ticks_msec() + 10000
+	forced_flight_draw = false
 	RenderingServer.render_loop_enabled = true
-	RenderingServer.frame_post_draw.connect(_flygkort, CONNECT_ONE_SHOT)
+	RenderingServer.frame_post_draw.connect(_flygkort)
 
 func _flygkort() -> void:
-	skrivfel = not _spara_bild(flygkort)
+	if not spel.inne or spel.forut.lage != 2 or Time.get_ticks_msec() > kortgrans: return
+	RenderingServer.frame_post_draw.disconnect(_flygkort)
+	# Read back the live frame here, but save it after landing. Synchronous
+	# PNG compression can starve the network of held-wing input.
+	var start := Time.get_ticks_msec()
+	flight_image = get_viewport().get_texture().get_image()
+	flight_filename = flygkort
+	print("WING FRAME ", flygkort, " readback ", Time.get_ticks_msec()-start, " ms")
 	flygkort = ""
 	RenderingServer.render_loop_enabled = RenderingServer.frame_post_draw.is_connected(_efter_bild)
 
 func _kontrollera_flygkort(klart: bool) -> void:
-	if not flygkort.is_empty() and (klart or Time.get_ticks_msec() > kortgrans):
-		RenderingServer.frame_post_draw.disconnect(_flygkort)
-		await _bildfel("no frame in flight · " + flygkort)
-	if skrivfel: await _bildfel("could not save the flight frame")
+	if not flygkort.is_empty():
+		if klart or Time.get_ticks_msec() > kortgrans:
+			RenderingServer.frame_post_draw.disconnect(_flygkort)
+			await _bildfel("no frame in flight · " + flygkort)
+		# The camera has updated since the request. If the normal draw was
+		# skipped, render once without presenting. Only frame_post_draw saves it.
+		if not forced_flight_draw and spel.inne and spel.forut.lage == 2:
+			forced_flight_draw = true
+			RenderingServer.force_draw(false)
+	if klart and not flight_filename.is_empty():
+		if flight_image == null or flight_image.is_empty() or not _spara_bild(flight_filename,flight_image):
+			await _bildfel("could not save the flight frame")
+		flight_image = null
+		flight_filename = ""
 
 func vanta(s: float) -> void:
 	RenderingServer.render_loop_enabled = false
@@ -143,7 +167,10 @@ func titta() -> void:
 # ---- Riktiga inmatningar ----
 var nere := {}
 func tryck(h: String, ned: bool, plats := 0) -> void:
-	if nere.get(h, false) == ned: return
+	if nere.get(h, false) == ned:
+		# macOS releases held keys when the test window loses focus.
+		# Restore only continuous steering, never repeat an interaction.
+		if not ned or h not in ["fram", "bak", "hoger", "vanster", "hopp"] or Input.is_action_pressed(h): return
 	nere[h] = ned
 	var e: InputEvent = Val.handelse(Val.bindningar[h][plats])
 	if e is InputEventJoypadMotion: e.axis_value = e.axis_value if ned else 0.0
@@ -270,27 +297,31 @@ func _mat_slut(plats: String) -> void:
 		plats, get_viewport().get_texture().get_size(), Val.v.grafik, Val.v.sikt,
 		antal, tider[antal/2], p95, 1000.0/medel])
 
-## Genom byn och vidare mot öarna i norr. Bara rörelse, mus och vinge.
-## Prova från ny profil, normal spelhastighet. Världens vind driver glidaren.
+## Cross the village and fly north using movement, mouse and wing controls.
+## Use a fresh profile at normal speed. The world's wind drives the glider.
 func norr() -> void:
 	start_ms = Time.get_ticks_msec()
 	tempo = 1.0
 	await borja("Svale")
 	await vanta(5.)
+	# An Enter event can land in the blank chat box as the Mac window
+	# opens. Dismiss only an empty draft in this isolated flight test.
+	if spel.menyer.chattrad and spel.menyer.chattrad.text.is_empty():
+		await _arrow(KEY_ESCAPE)
+		await vanta(0.35)
 	await bild("norr_kite")
 	if DisplayServer.get_name() != "headless":
 		await _rita(30, "warm-up")
 		_mat_borja()
-		await _rita(121, "bildtid")
-		_mat_slut("klockan")
+		await _rita(121, "frame timing")
+		_mat_slut("at the bell")
 	var strand := Vector3(110.,330.,311.)
 	var kant := Vector3(108.,330.,271.)
 	var forsta := Vector3(107.,324.,235.)
 	var andra := Vector3(91.,355.,158.)
 	for p: Vector3 in [strand, kant]:
 		if p == kant: _mat_borja()
-		if not await spela_mot("ga", p, func(): return platt(spel.varld.pos(), p) < 1., 16., "", false):
-			await fel("did not reach " + str(p))
+		await _walk_square(p, 1.0, 16.0)
 		if p == kant: _mat_slut("across the bridge")
 		styr({"dir": Vector2.ZERO, "yaw": 3.235, "pitch": -0.10, "knappar": 0})
 		await vanta(0.35)
@@ -298,7 +329,7 @@ func norr() -> void:
 	for mal: Vector3 in [forsta, andra]:
 		var lyft := mal == andra
 		if lyft:
-			# Vänta på samma tryckvåg som lyfter löven. Starta tidigt i vågen.
+			# Launch early in the same pressure wave that lifts the leaves.
 			var stopp := Time.get_ticks_msec() + 65000
 			while fposmod(spel.varld.tid(),60.) < 4. or fposmod(spel.varld.tid(),60.) > 13.:
 				if Time.get_ticks_msec() > stopp: await fel("no pressure wave")
@@ -314,8 +345,8 @@ func norr() -> void:
 			await _kontrollera_flygkort(false)
 			var q: Vector3 = spel.varld.pos()
 			var d := Vector2(mal.x-q.x,mal.z-q.z)
-			# Landningen sker utanför luftströmmen. Fäll ihop vingen
-			# först när hela kroppen passerat öns kant.
+			# Land outside the updraught. Keep the wing open until the
+			# whole body has passed the edge of the island.
 			var landa := d.length() < 10. and q.y < mal.y + 5. and lyfte
 			if q.y < mal.y - (34. if lyft else 6.): await fel("missed island " + str(mal))
 			if spel.forut.lage == 2: lyfte = true
@@ -338,11 +369,13 @@ func norr() -> void:
 		if not lyfte or absf(spel.varld.pos().y-mal.y) > 0.15 or platt(spel.varld.pos(),mal)>13.:
 			await fel("landing " + str(mal))
 		krav("glide to " + str(mal), spel.forut.lage == 0)
-		if not await spela_mot("ga", mal, func(): return platt(spel.varld.pos(), mal) < 1., 5., "", false):
-			await fel("did not reach updraught")
+		await _walk_square(mal, 1.0, 5.0)
 		styr({"dir": Vector2.ZERO, "yaw": 3.34 if not lyft else 0.2, "pitch": 0.08 if not lyft else -0.42, "knappar": 0})
 		await vanta(0.35)
 		await bild("norr_utsikt" if lyft else "norr_lyft")
+		if not lyft and val.has("hearth"):
+			await load("res://prov/hav.gd").hearth_crossing(self, forsta)
+			return
 	print("NORTH %s: %d of %d checks" % ["DONE" if antal_fel == 0 else "FAILED", antal_krav - antal_fel, antal_krav])
 	spel.avsluta(0 if antal_fel == 0 else 1)
 
@@ -482,19 +515,24 @@ func _choose_origin(index: int) -> void:
 	if index == 1: await bild("appearance")
 	await _val(Text.t("tillbaka"))
 
-func _walk_square(point: Vector3, tolerance := 1.15) -> void:
-	if not await spela_mot("ga",point,func(): return platt(spel.varld.pos(),point)<1.75,8,"",false):
+func _walk_square(point: Vector3, tolerance := 1.15, max_s := 8.0) -> void:
+	# Include the final steps in the same time budget as the approach.
+	var deadline := Time.get_ticks_msec() + max_s * 1000.0 / tempo * 2.0
+	if not await spela_mot("ga",point,func(): return platt(spel.varld.pos(),point)<1.75,max_s,"",false):
 		await fel("could not approach " + str(point))
 	await vanta(0.28)
 	# The travel controller stops within 1.5 m. Step closer using ordinary movement.
 	for step in range(6):
+		if not spel.inne or Time.get_ticks_msec() >= deadline: break
 		var d: Vector3 = point - spel.varld.pos()
-		if Vector2(d.x,d.z).length() < tolerance: return
+		if Vector2(d.x,d.z).length() < tolerance: break
 		styr({"dir":Vector2(d.x,d.z).normalized(),"yaw":atan2(d.x,d.z),"pitch":-0.15,"knappar":0})
 		await vanta(0.095)
 		slapp()
 		await vanta(0.18)
-	if platt(spel.varld.pos(),point) >= tolerance: await fel("missed footing at " + str(point))
+	if not spel.inne: await fel("lost connection approaching " + str(point))
+	if Time.get_ticks_msec() >= deadline or platt(spel.varld.pos(),point) >= tolerance:
+		await fel("missed footing at " + str(point))
 
 func _tool_shot(tool: int, point: Vector3) -> void:
 	for step in range(6):
@@ -621,8 +659,10 @@ func lek() -> void:
 	await _verktygstryck("hamta")
 	krav("tongs selected without spilling the water", spel.forut.verktyg == 2 and spel.forut.mangd == [0, 3, 3, 0, 0])
 	await bild("2_glodtang")
-	# Den fasta lägerelden ger glöd men ingen uppvind. Kasta på torrt
-	# gräs inom de nio rutor som Omgivning.uppvind läser från servern.
+	krav("the cooking fire lifts a wing before an ember is thrown", spel.varld.uppvind() > 0.)
+	# Step out of the hearth's column. The next measurement must start
+	# in still air, above unburnt grass, with no change in tool or fuel.
+	await _walk_square(Vector3(122.3,330,296), 0.46)
 	styr({"dir": Vector2.ZERO, "yaw": -1.65, "pitch": -0.84, "knappar": 0})
 	await vanta(0.2)
 	var fore: float = spel.varld.uppvind()
@@ -995,7 +1035,16 @@ func genomspelning() -> void:
 	if not await spela_mot("ga", hojd.call(Vector2.ZERO), func(): return spel.varld.pos().y < -300.0 and spel.forut.lage == 0, 600): await fel("failed to reach The Underfold")
 	logg("entered The Underfold"); await vanta(2); await bild("underlandet")
 	var n: Vector2 = spel.tabeller.regioner[2].mitt; var u := n - n.normalized() * 30.0
-	if not await spela_mot("ga", Vector3(u.x, -600, u.y), func(): return platt(spel.varld.pos(), Vector3(u.x, 0, u.y)) < 5.0, 900): await fel("could not find the heart of the depths")
+	# The final approach crosses a drop. Keep the wing deployed until
+	# touchdown and confirm the actual destination before using the gate.
+	var gate := Vector3(u.x, -600, u.y)
+	var at_gate := func():
+		var p: Vector3 = spel.varld.pos()
+		var me: Dictionary = spel.forut
+		if p.y >= -300. or platt(p,gate) >= 5. or me.hp <= 0. or me.nere > 0. or me.lage != 0: return false
+		var action: Array = spel.varld.anvand_nu()
+		return action.size() >= 3 and action[0] == "ga_in" and int(action[2]) == 8
+	if not await spela_mot("ga", gate, at_gate, 900): await fel("could not find the heart of the depths")
 	await rensa(8)
 	await vanta(2)
 	if not spel.varldmer.utandning: await fel("the world did not exhale")

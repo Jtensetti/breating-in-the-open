@@ -69,9 +69,11 @@ Run only a local build of your own that you trust. Unlike the structural check, 
 python3 -B tools/desktop/prova_macos.py build/macos/Veyr-Stage-2-macOS.zip
 ```
 
-Each run gets its own temporary home with both `HOME` and `CFFIXED_USER_HOME`. The tool checks that a separate world has been created there. It prints the archive's SHA-256 and the engine's logs for the client, the four origins, journal, tools at the stream, flights north and west, group travel and trade. The default mode runs the tests in sequence. With `--parallellt`, at most three Godot processes run at the same time. None of the runs can replace a graphical review. Run capacity measurements separately.
+Each run gets its own temporary home with both `HOME` and `CFFIXED_USER_HOME`. The tool checks that a separate world has been created there. It prints the archive's SHA-256 and the engine's logs for the client, the four origins, journal, tools at the stream, flights north and west, a cooking fire crossing with the grates at rest, group travel and trade. The default mode runs the tests in sequence. With `--parallellt`, at most three Godot processes run at the same time. None of the runs can replace a graphical review. Run capacity measurements separately.
 
 ### Flight with the game camera
+
+The `norr hearth` route leaves Kite’s End with the standard wing, finds the fire on Reedwake and waits for the grates to fall quiet. The player has to climb at least 14.5 metres in the heat and land safely on the eastern outcrop before the wind returns. No quest is required.
 
 In the `norr` launch test, the player must reach the first island with the wing, find the updraft and land on the next island. A landing made by climbing fails. In the unpacked archive, the test runs without graphics.
 
