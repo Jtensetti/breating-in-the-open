@@ -145,7 +145,17 @@ impl Hjarna {
             let Some(att) = x.sort.def().attacker.get(a) else { continue };
             let vek = kvar < 0.42 && kvar > 0.02;
             match att.form {
-                Form::Ring { r } if x.r.pos.distance(p) < r + 2.0 => { if kvar < 0.2 { i.knappar |= knapp::HOPP; i.dir = vec2(p.x - x.r.pos.x, p.z - x.r.pos.z).normalize_or(Vec2::X) * 0.6; return true; } }
+                // A ground shock needs time for lift as well as a round trip.
+                // Release the button once airborne so a dodge cannot unfurl a wing.
+                Form::Ring { r } if x.r.pos.distance(p) < r + 2.0 && kvar < 0.5 => {
+                    if matches!(j.kropp.lage, Lage::Mark | Lage::Surf) && !j.kropp.hoppade {
+                        i.knappar |= knapp::HOPP;
+                    }
+                    if kvar < 0.2 {
+                        i.dir = vec2(p.x - x.r.pos.x, p.z - x.r.pos.z).normalize_or(Vec2::X) * 0.6;
+                    }
+                    return true;
+                }
                 Form::Kon { .. } | Form::Cirkel { .. } if vek && self.undvek <= 0.0 && i_form(att.form, x.r.pos, x.r.yaw, p, 0.6) => {
                     // Värnet parerar, de andra rullar undan
                     let bort = vec2(p.x - x.r.pos.x, p.z - x.r.pos.z).normalize_or(Vec2::X);
@@ -430,7 +440,7 @@ mod test {
             .find(|(_, a)| matches!(a.form, Form::Ring { .. })).unwrap();
         let vents = crate::mote::Mote::ny(&arena);
         let room = Rum::Instans(Box::new(arena));
-        let trial = |snapshot: usize, think: usize, down: usize, up: usize, lead: u8| {
+        let trial = |snapshot: usize, think: usize, down: usize, up: usize, lag: u8| {
             let mut j = JagLage { hp: 100., maxhp: 100., maxork: 100., orkfaktor: 1.,
                 strid: true, ..Default::default() };
             j.kropp.pos = boss.pos + Vec3::Z * 3.8;
@@ -460,6 +470,7 @@ mod test {
                     return !i_form(attack.form, boss.pos, 0., j.kropp.pos, fy.r);
                 }
                 crate::kropp::steg(&mut j.kropp, &fy, &commands.pop_front().unwrap(), &o, false, DT);
+                if lag == 0 { assert_ne!(j.kropp.lage, Lage::Glid); }
                 if tick % 3 == snapshot {
                     pending.push_back((tick + down, phase, j));
                 }
@@ -467,9 +478,9 @@ mod test {
                     let (_, raw, own) = pending.pop_front().unwrap();
                     player = own;
                     seen[0].r.flaggor = ((index + 1) as u16) << bitar::ATTACK;
-                    // Zero preserves the wire value. Subtracting three ticks
-                    // probes reacting 100 ms earlier with the very same brain.
-                    seen[0].r.fas = raw.saturating_sub(lead);
+                    // Zero preserves the wire value. Adding three ticks
+                    // probes reacting 100 ms later with the very same brain.
+                    seen[0].r.fas = raw + lag;
                 }
                 if tick % 3 == think {
                     input = brain.tank(&Sinnen { id: 1, mote: vents.as_ref(),
@@ -482,17 +493,17 @@ mod test {
         // 3 ticks = configured 100 ms. 5 ticks approximates the observed
         // 167 ms RTT, including normal scheduling. Both are round trips.
         for (down, up) in [(0, 0), (2, 1), (2, 3)] {
-            let cleared = [0, 3, 6, 9, 12].map(|lead| {
+            let cleared = [9, 6, 3, 0].map(|lag| {
                 let mut count = 0;
                 for snapshot in 0..3 {
                     for think in 0..3 {
-                        count += usize::from(trial(snapshot, think, down, up, lead));
+                        count += usize::from(trial(snapshot, think, down, up, lag));
                     }
                 }
                 count
             });
-            eprintln!("Orrek RTT {} ticks, extra lead [0,100,200,300,400] ms: {cleared:?} clear out of 9", down + up);
-            assert!(cleared[0] <= cleared[3] && cleared[3] == 9, "{cleared:?}");
+            eprintln!("Orrek RTT {} ticks, extra lag [300,200,100,0] ms: {cleared:?} clear out of 9", down + up);
+            assert_eq!(cleared[3], 9, "{cleared:?}");
         }
     }
 
