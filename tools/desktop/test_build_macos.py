@@ -48,6 +48,17 @@ class LocalMac(unittest.TestCase):
         for key in ("macos.debug", "macos.release"):
             self.assertIn(key + ' = "res://bin/libklient.dylib"', cfg)
 
+    def test_repository_has_mac_libraries(self):
+        with (self.project / "klient.gdextension").open("a") as out:
+            for mode in ("debug", "release"):
+                out.write(f'macos.{mode} = "res://bin/libklient.dylib"\n')
+        before = self.snapshot()
+        mac.prepare_project(self.project, self.copy)
+        self.assertEqual(self.snapshot(), before)
+        cfg = (self.copy / "klient.gdextension").read_text()
+        for key in ("macos.debug", "macos.release"):
+            self.assertEqual(cfg.count(key), 1)
+
     def test_duplicate_extension_key(self):
         with (self.project / "klient.gdextension").open("a") as out:
             out.write('macos.release = "original"\n')

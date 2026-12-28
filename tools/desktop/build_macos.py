@@ -2,6 +2,7 @@
 import argparse
 import configparser
 import os
+import platform
 from pathlib import Path
 import re
 import shutil
@@ -60,10 +61,13 @@ def prepare_project(source, dest):
     cfg = configparser.ConfigParser(interpolation=None)
     cfg.optionxform = str
     cfg.read_string(extension.read_text(encoding="utf-8"))
-    if not cfg.has_section("libraries") or any(k.startswith("macos.") for k in cfg["libraries"]):
+    expected = {f"macos.{mode}": f'"res://bin/{LIB}"' for mode in ("debug", "release")}
+    if not cfg.has_section("libraries"):
+        raise ValueError("Saknar [libraries] i klient.gdextension.")
+    current = {k: v for k, v in cfg["libraries"].items() if k.startswith("macos.")}
+    if current and current != expected:
         raise ValueError("Granska [libraries] i klient.gdextension. Avbryter för att undvika dubbla Mac-val.")
-    for mode in ("debug", "release"):
-        cfg["libraries"][f"macos.{mode}"] = f'"res://bin/{LIB}"'
+    cfg["libraries"].update(expected)
     with extension.open("w", encoding="utf-8") as file:
         cfg.write(file)
 
@@ -82,7 +86,7 @@ def publish(folder, build_root):
         except FileExistsError:
             number += 1
             continue
-        folder.rename(target / APP)
+        shutil.move(str(folder), str(target / APP))
         return target / APP
 
 
@@ -123,15 +127,18 @@ def build(godot):
     if out.is_symlink():
         raise ValueError("Använd en vanlig build-mapp för att hålla bygget skilt från källorna.")
     out.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix=".local-mac-", dir=out) as temp:
+    # Bygg signaturen utanför synkade dokumentmappar som kan sätta FinderInfo.
+    with tempfile.TemporaryDirectory(prefix="veyr-mac-") as temp:
         work = Path(temp)
         project = work / "spel"
         prepare_project(ROOT / "spel", project)
         release = []
         for target in TARGETS:
-            run("cargo", "build", "--frozen", "--release", "--target", target,
-                "--target-dir", work / "target", "-p", "klient", "-p", "server")
-            release.append(work / "target" / target / "release")
+            native = {"arm64": "aarch64", "x86_64": "x86_64"}.get(platform.machine())
+            flags = [] if target == f"{native}-apple-darwin" else ["--target", target]
+            run("cargo", "build", "--frozen", "--release", *flags,
+                "--target-dir", ROOT / "target", "-p", "klient", "-p", "server")
+            release.append(ROOT / "target" / (target if flags else "") / "release")
 
         def universal(name, dest):
             run("lipo", "-create", *(path / name for path in release), "-output", dest)
