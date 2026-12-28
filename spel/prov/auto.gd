@@ -539,19 +539,42 @@ func _walk_square(point: Vector3, tolerance := 1.15, max_s := 8.0) -> void:
 	if Time.get_ticks_msec() >= deadline or platt(spel.varld.pos(),point) >= tolerance:
 		await fel("missed footing at " + str(point))
 
+func _aim_at_worksite(tool: int, point: Vector3) -> void:
+	# A live window can deliver more mouse motion between aiming and firing.
+	# Keep the original settling time, measured with the reticle on target.
+	var deadline := Time.get_ticks_msec() + 1500
+	var steady_since := -1
+	while spel.inne and Time.get_ticks_msec() < deadline:
+		Input.flush_buffered_events()
+		var delta: Vector3 = point - spel.varld.pos()
+		var yaw := atan2(delta.x,delta.z)
+		var pitch := 0.0 if tool == 1 else -atan2(0.98,Vector2(delta.x,delta.z).length()-0.68)
+		var aligned := absf(wrapf(yaw - spel.yaw, -PI, PI)) < 0.015 and absf(pitch - spel.pitch) < 0.015
+		if not aligned or not spel.fangad() or not spel.mus_last or spel.forut.vila > 0.0:
+			steady_since = -1
+			styr({"dir":Vector2.ZERO, "yaw":yaw, "pitch":pitch, "knappar":0})
+		elif steady_since < 0:
+			steady_since = Time.get_ticks_msec()
+		elif Time.get_ticks_msec() - steady_since >= 160:
+			return
+		await get_tree().process_frame
+	await fel("could not steady tool %d on %s · aim %.3f,%.3f" % [tool, point, spel.yaw, spel.pitch])
+
 func _tool_shot(tool: int, point: Vector3) -> void:
 	for step in range(6):
 		if spel.forut.verktyg == tool: break
 		await _verktygstryck("byt")
 	if spel.forut.verktyg != tool: await fel("tool selection failed")
-	var delta: Vector3 = point - spel.varld.pos()
-	var pitch := 0.0 if tool == 1 else -atan2(0.98,Vector2(delta.x,delta.z).length()-0.68)
-	styr({"dir":Vector2.ZERO, "yaw":atan2(delta.x,delta.z), "pitch":pitch, "knappar":0})
-	await vanta(0.16)
+	await _aim_at_worksite(tool,point)
+	var stock := int(spel.forut.mangd[tool - 1])
+	logg("tool %d · aim %.3f,%.3f · wind %s · supply %d" % [tool,spel.yaw,spel.pitch,spel.varld.vind_vid(point),stock])
 	if val.has("trace"):
-		logg("tool %d · aim %.3f,%.3f · bystanders %s" % [tool,spel.yaw,spel.pitch,str(spel.varld.skyltar(point,3.8))])
+		logg("bystanders %s" % str(spel.varld.skyltar(point,3.8)))
 	await _verktygstryck("bruka")
 	await vanta(0.2)
+	# Only the bellows can fire without consuming a charge. Never retry a shot.
+	if tool != 1 and int(spel.forut.mangd[tool - 1]) != stock - 1:
+		await fel("tool %d did not spend one charge at %s · aim %.3f,%.3f" % [tool,point,spel.yaw,spel.pitch])
 	if val.has("trace"): logg("site %s · notes %s" % [point, spel.varld.field_notes()])
 
 func _solve_home(i: int, centre: Vector3, elder: Vector3) -> void:

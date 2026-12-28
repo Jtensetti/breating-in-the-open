@@ -87,7 +87,57 @@ impl Banks {
     }
 }
 
-fn boards(o: &mut Himmelo, s: Spring, far: bool) {
+// The carpenter won the race. Thin offcuts of Beck’s stone now pave the
+// walk from his yard to the wooden bridge, then on to the fire and forge.
+// Sample the same hillside at each corner so the stones follow the slope.
+fn quarry_walk(b: &mut B) {
+    for (from, to, count) in [
+        (vec2(5.76, 3.32), vec2(5.63, -5.8), 11),
+        (vec2(5.63, -5.8), vec2(7.5, -8.67), 4),
+        (vec2(15.68, -8.48), vec2(17.25, -5.6), 4),
+        (vec2(17.25, -5.6), vec2(15.51, 0.4), 7),
+        (vec2(15.51, 0.4), vec2(16.65, 5.74), 6),
+    ] {
+        let step = (to - from) / count as f32;
+        let across = step.normalize().perp();
+        for j in 0..count {
+            let q = from + step * (j as f32 + 0.5) + across * (0.08 * (j as f32).sin());
+            let w = 0.44 + 0.12 * hash(j, 23);
+            let corner = |l: f32, t: f32| {
+                let p = q + across * w * l + step * t;
+                vec3(p.x, o_relief(23, p) + 0.084, p.y)
+            };
+            let cap = [
+                corner(-1., -0.414),
+                corner(1., -0.38),
+                corner(0.91, 0.415),
+                corner(-0.94, 0.432),
+            ];
+            b.f([0xd7b690, 0xb99377, 0xe6c79c, 0xc69573][j as usize % 4]);
+            b.fyr(cap[0], cap[1], cap[2], cap[3]);
+            let skirt = Vec3::Y * 0.158;
+            b.f(0x826055);
+            for k in 0..4 {
+                let (a, c) = (cap[k], cap[(k + 1) % 4]);
+                b.fyr(c, a, a - skirt, c - skirt);
+            }
+            if j % 4 == 0 {
+                for n in -1..=1 {
+                    let x = 0.2 * n as f32;
+                    let mark = |l, t| corner(l, t) + Vec3::Y * 0.014;
+                    b.f(0x743c35).fyr(
+                        mark(x - 0.04, -0.33),
+                        mark(x + 0.04, -0.33),
+                        mark(x + 0.04, -0.07),
+                        mark(x - 0.04, -0.07),
+                    );
+                }
+            }
+        }
+    }
+}
+
+fn boards(o: &mut Himmelo, i: usize, s: Spring, far: bool) {
     let origin = vec3(s.center.x, s.deck(), s.center.y);
     let span = s.span();
     let mut b = B::ny();
@@ -119,6 +169,9 @@ fn boards(o: &mut Himmelo, s: Spring, far: bool) {
             }
         }
     }
+    if i == 23 && !far {
+        quarry_walk(&mut b);
+    }
     let base = o.p.len() as i32;
     o.p.extend(b.nat.p);
     o.n.extend(b.nat.n);
@@ -131,7 +184,11 @@ fn boards(o: &mut Himmelo, s: Spring, far: bool) {
 fn pebble(o: &mut Himmelo, i: usize, q: Vec2, r: f32, tint: u32) {
     let c = rgb(tint);
     let apex = o.p.len() as i32;
-    o.p.push(vec3(q.x, o_relief(i, q) + 0.03 + (r * 0.52).min(0.137), q.y));
+    o.p.push(vec3(
+        q.x,
+        o_relief(i, q) + 0.03 + (r * 0.52).min(0.137),
+        q.y,
+    ));
     o.n.push(o_normal(i, q));
     o.f.push([c[0], c[1], c[2], 0.]);
     for j in 0..6 {
@@ -171,8 +228,20 @@ fn bankside(o: &mut Himmelo, i: usize, s: Spring) {
         let q = line + Vec2::X * side * (s.width(t) + 0.065 + pick(1) * 0.16);
         let r = 0.20 + pick(4) * 0.235;
         pebble(o, i, q, r, if j % 3 == 0 { 0xc3b69a } else { stone });
-        pebble(o, i, q + vec2(-0.15 * side, 0.27 * base), r * 0.70, 0x6e625d);
-        pebble(o, i, q + vec2(0.29 * side, -0.22 * base), r * 0.52, 0x9a8d7e);
+        pebble(
+            o,
+            i,
+            q + vec2(-0.15 * side, 0.27 * base),
+            r * 0.70,
+            0x6e625d,
+        );
+        pebble(
+            o,
+            i,
+            q + vec2(0.29 * side, -0.22 * base),
+            r * 0.52,
+            0x9a8d7e,
+        );
         if pick(0) < 0.20 {
             continue;
         }
@@ -246,7 +315,7 @@ pub(super) fn append(o: &mut Himmelo, i: usize, s: Spring, far: bool) {
         banks.triangle(o, [tri[0], tri[1], tri[2]]);
     }
     o.ix.extend_from_slice(&original[turf..]);
-    boards(o, s, far);
+    boards(o, i, s, far);
     if !far {
         bankside(o, i, s);
     }

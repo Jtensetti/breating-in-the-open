@@ -39,6 +39,7 @@ pub(super) fn build(b: &mut B, scene: Scene, accent: u32, island: usize) {
         Scene::Signal => signal(b, accent),
         Scene::Orchard => orchard(b, accent),
         Scene::Forge => forge(b, accent),
+        Scene::Stone if island == 23 => sawtooth(b, accent),
         Scene::Stone => stone(b, accent),
         Scene::Jar => jar(b, accent),
         Scene::Cloth => cloth(b, accent),
@@ -404,6 +405,45 @@ fn tongs(b: &mut B, grip: Vec3, jaw: Vec3) {
 }
 
 // Two stacks share one capstone. Daylight and a copper token fill the gap.
+// The unused bridge blocks still bear the three cuts of the quarry.
+// A worn crosscut saw, its fifth tooth broken, fits between the stacks.
+fn sawtooth(b: &mut B, accent: u32) {
+    for side in [-1., 1.] {
+        for row in 0..4 {
+            let foot = vec3(
+                side * (0.53 - 0.02 * row as f32),
+                -0.46 + row as f32 * 0.46,
+                0.,
+            );
+            let shade = [0x997c73, 0xd7b690, 0xc69573, 0xe6c79c][row];
+            let w = 0.415 - 0.016 * row as f32;
+            b.f(shade).tapp(foot, (w, 0.47), (w - 0.03, 0.435), 0.447);
+            for j in -1..=1 {
+                let v = foot + vec3(0.097 * j as f32, 0.31, 0.45);
+                b.f(0x743c35).lada(v, 0.022, 0.119, 0.013);
+            }
+        }
+        let grip = vec3(0., 1.475, side * 0.205);
+        b.f(accent).lada(grip, 0.064, 0.162, 0.048);
+        metal(b, BRASS).lada(grip, 0.071, 0.046, 0.056);
+    }
+    b.f(DARK).lada(vec3(0., 1.723, 0.), 0.07, 0.097, 0.39);
+    metal(b, IRON).lada(vec3(0., 0.713, 0.), 0.038, 0.654, 0.17);
+    for j in 0..11 {
+        if j == 4 {
+            continue;
+        }
+        let a = vec3(-0.032, 0.136 + j as f32 * 0.11, 0.167);
+        let edge = a + vec3(0., -0.019, 0.103);
+        let tip = a + Vec3::Y * 0.093;
+        let width = Vec3::X * 0.064;
+        metal(b, 0xbdc7cb).tri(a, edge, tip);
+        b.tri(tip + width, edge + width, a + width);
+        b.fyr(edge, edge + width, tip + width, tip);
+        b.fyr(a, a + width, edge + width, edge);
+    }
+}
+
 fn stone(b: &mut B, accent: u32) {
     for (i, (p, r, parts)) in [
         (vec3(-0.51, -0.12, 0.), vec3(0.4, 0.38, 0.4), 1),
@@ -1015,13 +1055,14 @@ fn rope(b: &mut B, accent: u32, line: u32) {
     metal(b, IRON).ror(vec3(-0.78, y, 0.), vec3(0.8, y, 0.), 0.045, 0.045, 6);
     for k in 0..5 {
         let x = -0.45 + 0.18 * k as f32;
-        b.f([line, if line == HAWSER { 0x508ed4 } else { 0xc29555 }][k % 2]).ror(
-            vec3(x, y, 0.),
-            vec3(x + 0.18, y, 0.),
-            [0.36, 0.39][k % 2],
-            [0.39, 0.36][k % 2],
-            8,
-        );
+        b.f([line, if line == HAWSER { 0x508ed4 } else { 0xc29555 }][k % 2])
+            .ror(
+                vec3(x, y, 0.),
+                vec3(x + 0.18, y, 0.),
+                [0.36, 0.39][k % 2],
+                [0.39, 0.36][k % 2],
+                8,
+            );
     }
     // Crank at the right-hand end.
     metal(b, COPPER).lada(vec3(0.8, y - 0.12, 0.), 0.022, 0.17, 0.035);
@@ -1102,7 +1143,12 @@ fn net(b: &mut B, accent: u32, line: u32) {
             strand(b, from, to, if mended { 0.018 } else { 0.014 });
         }
         b.f(line);
-        strand(b, at(i, 0), at(i + 1, 0), if line == HAWSER { 0.042 } else { 0.022 });
+        strand(
+            b,
+            at(i, 0),
+            at(i + 1, 0),
+            if line == HAWSER { 0.042 } else { 0.022 },
+        );
         b.f(ROPE);
         strand(b, at(i, ROWS), at(i + 1, ROWS), 0.018);
     }
@@ -1309,7 +1355,13 @@ fn loom(b: &mut B, accent: u32, line: u32) {
         for side in [-1., 1.] {
             let foot = vec3(side * 0.78, 0.23, 0.);
             b.f(line).kon(foot, 0.118, 0.113, 0.13, 6);
-            b.ror(foot + Vec3::Y * 0.055, foot + vec3(0.18 * side, -0.29, 0.27), 0.038, 0.038, 4);
+            b.ror(
+                foot + Vec3::Y * 0.055,
+                foot + vec3(0.18 * side, -0.29, 0.27),
+                0.038,
+                0.038,
+                4,
+            );
         }
     }
 }
@@ -1347,9 +1399,19 @@ mod tests {
             b.ton = 0.;
             build(&mut b, place.scene, place.accent, id);
             let dyed = b.nat.f.iter().any(|f| f[0..3] == [r, g, blue]);
-            assert_eq!(dyed, [93, 94, 95, 96, 98, 101].contains(&id), "{}", place.name);
+            assert_eq!(
+                dyed,
+                [93, 94, 95, 96, 98, 101].contains(&id),
+                "{}",
+                place.name
+            );
             assert!(b.nat.p.len() <= 900 * 3);
-            assert!(b.nat.p.iter().all(|p| p.x.abs() <= 1.08 && p.z.abs() <= 0.68));
+            assert!(
+                b.nat
+                    .p
+                    .iter()
+                    .all(|p| p.x.abs() <= 1.08 && p.z.abs() <= 0.68)
+            );
         }
     }
 
