@@ -6,6 +6,8 @@ pub mod brus;
 pub mod data;
 pub mod gard;
 pub mod hjarna;
+pub mod horisont;
+pub mod kust;
 pub mod instans;
 pub mod kemi;
 pub mod kropp;
