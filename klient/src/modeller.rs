@@ -290,6 +290,109 @@ pub fn objekt(o: Objekt, detalj: u32) -> Nat {
     let d = detalj;
     b.kropp();
     match o {
+        // Öarnas fällbara träd. Samma instans och rot i båda detaljgraderna.
+        Lov if d >= 2 => {
+            use karna::brus::hash;
+            // Tvärsnitten följer böjen hela vägen ut till nästa klyka.
+            fn gren(b: &mut B, vag: &[(Vec3, f32)], n: usize) {
+                let mut forra = vec![Vec3::ZERO; n];
+                let mut axel = Vec3::X;
+                for (i, &(mitt, r)) in vag.iter().enumerate() {
+                    let fram = vag[(i + 1).min(vag.len() - 1)].0;
+                    let bak = vag[i.saturating_sub(1)].0;
+                    let t = (fram - bak).normalize_or(Vec3::Y);
+                    let sida = t.cross(axel).normalize_or(Vec3::Z);
+                    axel = sida.cross(t);
+                    let ring: Vec<_> = (0..n).map(|k| {
+                        let a = std::f32::consts::TAU * k as f32 / n as f32 + 0.17 * i as f32;
+                        let v = axel * a.cos() + sida * a.sin();
+                        mitt + v * (r * (1.0 + 0.085 * (a * 5.0).sin()))
+                    }).collect();
+                    if i > 0 {
+                        for k in 0..n {
+                            let j = (k + 1) % n;
+                            b.f([0x704739, 0x86593f, 0x614039, 0x785041][k % 4]);
+                            b.fyr(forra[k], forra[j], ring[j], ring[k]);
+                        }
+                    }
+                    forra = ring;
+                }
+            }
+
+            fn krona(b: &mut B, p: Vec3, fro: i32, nara: bool) {
+                let antal = if nara { 10 } else { 4 };
+                let kant: &[f32] = if nara { &[0.76, 0.96, 1.0, 0.80, 1.0, 0.93, 0.74] } else { &[0.89, 1.0, 0.88] };
+                let toner = [0xbb5c2c, 0xdb7c29, 0xea9628, 0xf6ad32, 0xffc441, 0xffd758, 0xffe379];
+                for j in 0..antal {
+                    let h = (j as f32 + 0.5) * 2.0 / antal as f32 - 1.0;
+                    let a = j as f32 * 2.4 + fro as f32 * 1.73;
+                    let r = (1.0 - h * h).sqrt() * (0.32 + 0.31 * hash(fro, j));
+                    let q = p + vec3(a.cos() * r, h * 0.39, a.sin() * r);
+                    if nara { b.f(0x714939).ror(p, q, 0.022, 0.0, 3); }
+                    for k in 0..3 {
+                        let v = a + k as f32 * 2.095;
+                        let lut = h * 0.69 - 0.24 + 0.71 * (hash(j + k, fro) - 0.5);
+                        let ram = M4::ry(-v).mul(&M4::rz(lut)).mul(&M4::rx(0.55 * v.sin()));
+                        let langd = if nara { 0.42 + 0.23 * hash(fro + k, j) } else { 0.84 };
+                        let kantpunkt = |m: usize| {
+                            let u = (m as f32 / (kant.len() - 1) as f32 - 0.5) * 1.58;
+                            let veck = 0.14 * u.abs() - 0.05 * (m % 2) as f32;
+                            q + ram.v(vec3(u.cos(), veck, u.sin())) * (langd * kant[m])
+                        };
+                        let ton = 3.5 + h * 1.65 + 2.5 * (hash(fro, j * 3 + k) - 0.5);
+                        b.f(toner[ton.clamp(0.0, 6.0) as usize]).mask(BLAD);
+                        let start = b.nat.p.len();
+                        for m in 1..kant.len() {
+                            let (l, r) = (kantpunkt(m - 1), kantpunkt(m));
+                            b.tri(q, l, r);
+                            b.tri(q, r, l);
+                        }
+                        // Ljuset faller igenom bladet. Skugga stjälken på båda sidor.
+                        for i in start..b.nat.p.len() {
+                            let n = b.nat.n[i];
+                            let upp = if n.y < 0.0 { -n } else { n };
+                            b.nat.n[i] = (upp + Vec3::Y * 0.42).normalize();
+                            if (i - start) % 3 == 0 {
+                                b.nat.f[i][0] *= 0.81;
+                                b.nat.f[i][1] *= 0.68;
+                                b.nat.f[i][2] *= 0.72;
+                            }
+                        }
+                    }
+                }
+            }
+
+            let nara = d == 3;
+            let y = Vec3::Y;
+            let klyka = vec3(0.13, 1.64, 0.06);
+            let led = vec3(-0.19, 2.84, 0.18);
+            let topp = vec3(-0.25, 4.38, -0.07);
+            gren(&mut b, &[(-y * 0.22, 0.44), (vec3(-0.06, 0.55, 0.), 0.32),
+                (klyka, 0.28), (led, 0.21), (vec3(0.04, 3.54, 0.), 0.10), (topp, 0.026)],
+                if nara { 12 } else { 5 });
+            krona(&mut b, topp, 15, nara);
+            for k in 0..7 {
+                let t = k as f32 * 2.4;
+                let arm = vec3(t.cos(), 0., t.sin());
+                let sida = y.cross(arm);
+                let rot = klyka.lerp(led, k as f32 / 6.);
+                let armbage = rot + arm * 0.61 + y * (0.62 + 0.22 * hash(k, 1));
+                let bojen = armbage + arm * 0.47 + sida * 0.17 + y * 0.22;
+                let a = bojen + arm * (0.51 + 0.23 * hash(k, 3)) + y * (0.12 + 0.33 * hash(k, 4));
+                let bukt = armbage + arm * 0.32 - sida * 0.35 + y * 0.44;
+                let c = bukt - sida * 0.43 + y * 0.31;
+                if nara {
+                    gren(&mut b, &[(rot, 0.17), (armbage, 0.131), (bojen, 0.082), (a, 0.025)], 7);
+                    gren(&mut b, &[(armbage, 0.068), (bukt, 0.046), (c, 0.016)], 5);
+                    gren(&mut b, &[(y * 0.5, 0.17), (arm * 0.44 + y * 0.1, 0.12),
+                        (arm * 0.97 - y * 0.07, 0.02)], 5);
+                } else {
+                    b.f(0x744938).ror(rot, a, 0.13, 0., 4);
+                }
+                krona(&mut b, a, 2 * k, nara);
+                krona(&mut b, c, 2 * k + 1, nara);
+            }
+        }
         Lov => { let n = if d > 0 { 7 } else { 4 }; b.f(0x6b4a35).ror(vec3(0.0, -0.3, 0.0), vec3(0.15, 2.1, 0.05), 0.42, 0.24, n).ror(vec3(0.15, 2.0, 0.05), vec3(-0.2, 3.4, 0.1), 0.25, 0.14, n); if d > 0 { b.ror(vec3(0.1, 2.0, 0.0), vec3(1.2, 3.2, 0.4), 0.14, 0.06, 5).ror(vec3(0.05, 2.2, 0.0), vec3(-1.2, 3.3, -0.5), 0.13, 0.05, 5); } b.mask = BLAD; b.ton = 0.1;
             for (x, y, z, r) in [(-0.1, 4.6, 0.0, 1.55), (1.25, 3.9, 0.5, 1.05), (-1.3, 3.95, -0.45, 1.1), (0.2, 3.9, -1.25, 1.0), (-0.3, 3.85, 1.25, 0.95)].into_iter().take(if d > 0 { 5 } else { 3 }) { b.farg = rgb(0x7aa65a); b.mask = BLAD; b.klot(vec3(x, y, z), vec3(r, r * 0.82, r), d, 0.13); } }
         Gran => { b.f(0x5a4334).kon(vec3(0.0, -0.3, 0.0), 0.3, 0.16, 2.2, if d > 0 { 6 } else { 4 }); let n = if d > 0 { 4 } else { 2 }; b.ton = 0.1; for i in 0..n { let t = i as f32 / n as f32; b.f(0x3f6e5c).mask(BLAD); let y = 1.1 + t * 4.6; let r = 1.75 * (1.0 - t * 0.72); b.med(M4::ry(i as f32), |b| { b.kon(vec3(0.0, y, 0.0), r, 0.0, 2.4 - t * 0.6, if d > 0 { 8 } else { 5 }); }); b.f(0xe8f2f8).med(M4::ry(i as f32), |b| { b.kon(vec3(0.0, y + 0.95 - t * 0.2, 0.0), r * 0.62, 0.0, 1.5 - t * 0.4, if d > 0 { 8 } else { 5 }); }); } }
@@ -319,21 +422,83 @@ pub fn objekt(o: Objekt, detalj: u32) -> Nat {
     }
     b.nat
 }
-/// Himlens öar. y=0 är ytan man går på.
+/// Samma vinkelsteg i grästorv och klippkant. Yttersta vandringsytan
+/// följer serverns radie även där klippan skjuter ut längre ned.
+const SEGMENT: usize = 64;
+fn radial(i: usize) -> Vec3 {
+    let a = -((i % SEGMENT) as f32) * std::f32::consts::TAU / SEGMENT as f32;
+    vec3(a.cos(), 0., a.sin())
+}
+
+/// Lager av kalksten och skiffer, med förkastningar som fortsätter
+/// från den torviga ovankanten ned till kölen. Origo på gångytan.
 pub fn o(r: f32, fro: i32) -> Nat {
-    let mut b = B::ny(); b.kropp(); let n = 18; b.ton = 0.08;
-    let kant = |i: usize| 1.0 + (karna::brus::hash(i as i32 % 18, fro) - 0.5) * 0.12;
-    let q = |i: usize, rr: f32, y: f32| { let a = -(i as f32) / n as f32 * 6.2832; vec3(a.cos() * r * rr * kant(i), y, a.sin() * r * rr * kant(i)) };
-    for i in 0..n { b.f(0x7a9450);b.fyr(q(i, 1.03, -0.7), q(i + 1, 1.03, -0.7), q(i + 1, 1.0, 0.02), q(i, 1.0, 0.02)); b.f(0x9a8f86).fyr(q(i, 0.82, -r * 0.22), q(i + 1, 0.82, -r * 0.22), q(i + 1, 1.02, -0.7), q(i, 1.02, -0.7)); let g = |i: usize| 0.45 + karna::brus::hash(i as i32 % 18, fro + 7) * 0.2; b.f(0x827a78).fyr(q(i, g(i), -r * 0.6), q(i + 1, g(i + 1), -r * 0.6), q(i + 1, 0.82, -r * 0.22), q(i, 0.82, -r * 0.22)); b.f(0x6f6a70).tri(q(i, g(i), -r * 0.6), vec3(0.0, -r * 1.15, 0.0), q(i + 1, g(i + 1), -r * 0.6)); }
-    for k in 0..7 { let a = k as f32 * 0.898 + 0.3; b.f(0x6f9a4c).ror(vec3(a.cos() * r * 0.98, -0.4, a.sin() * r * 0.98), vec3(a.cos() * r, -4.0 - (k % 3) as f32 * 2.0, a.sin() * r), 0.16, 0.02, 4); }
+    use karna::brus::hash;
+    let mut b = B::ny();
+    b.ton = 0.083;
+    let sl = |i: usize, k| hash((i % SEGMENT) as i32, fro * 71 + k);
+    let djup = karna::varld::klippdjup(r, fro as usize);
+    let q = |i: usize, j: usize| {
+        let veck = 0.45 * sl(i % SEGMENT / 3 * 3, 5) + 0.55 * sl(i, 2);
+        let (djupandel, bredd) = match j {
+            0 => return radial(i)*r + Vec3::Y*0.03,
+            1 => ((0.24 + 0.52 * sl(i, 6))/djup, 1.),
+            2 => ((1.1 + 0.65 * sl(i, 1))/djup, 0.99),
+            3..=7 => karna::varld::KLIPPA[j-2],
+            _ => return -Vec3::Y*djup,
+        };
+        let variation = if j >= 7 { 0. } else { (veck-0.5) * 0.078 * r.min(17.) };
+        radial(i) * (r*bredd + variation) - Vec3::Y * (djup * djupandel)
+    };
+    for i in 0..SEGMENT {
+        let kulor = [0x9ea93d, 0x7d8f46, 0xd1ae80, 0xb5a290, 0x91888a, 0x777a8b, 0x676983];
+        let skarv = [0x69823a, 0x58683f, 0x887575, 0x817480, 0x716985, 0x555c76, 0x48526b];
+        for j in 0..7 {
+            b.f(if sl(i, 10) < 0.37 { skarv[j] } else { kulor[j] });
+            b.fyr(q(i, j+1), q(i+1, j+1), q(i+1, j), q(i, j));
+        }
+        b.f(0x48526b).tri(q(i,8),q(i+1,7),q(i,7));
+        let v = radial(i);
+        if sl(i, 8) < 0.65 {
+            // Bryt silhuetten med utskjutande kantsten och rötter.
+            let h = 0.11 + 0.49 * sl(i, 9);
+            let fot = v * r * (0.87 + 0.04 * sl(i, 11));
+            let spets = v * (karna::varld::klippradie(r, h + 0.16) + 0.63) - Vec3::Y * (djup * (h + 0.16));
+            b.f(if i%3 == 0 {0xb7ada0} else {0x858591})
+                .ror(spets, fot - Vec3::Y * 0.8, 0.12, r*0.095, 5);
+            b.f(if i%3 == 0 {0xc1b345} else {0x84963c})
+                .klot(v * r * 0.974 - Vec3::Y * 0.12, vec3(0.94, 0.35, 0.91), 0, 0.26);
+        }
+        if sl(i, 12) < 0.33 {
+            let rot = q(i,1) + v * 0.08;
+            let langd = 1.4 + sl(i,13).powi(2) * r * 0.49;
+            let spets = rot - Vec3::Y * langd + v * 0.21;
+            b.f(0x668442).ror(rot, spets, 0.18, 0.024, 4);
+            for k in 0..6 {
+                let t = (k as f32 + 0.4) / 6.;
+                let p = rot.lerp(spets, t) + v.cross(Vec3::Y) * (0.13 * (-1.0_f32).powi(k));
+                b.f(if k%2 == 0 { 0x83973b } else { 0x607a42 })
+                    .klot(p, vec3(0.36, 0.55, 0.36) * (1.-0.68*t), 0, 0.19);
+            }
+        }
+    }
     b.nat
 }
+
 /// Öns ovansida, i samma sorts mark som resten av världen.
-pub fn o_mark(r: f32, fro: i32) -> (Vec<Vec3>, Vec<[f32; 2]>) {
-    let (mut p, mut u) = (vec![], vec![]); let n = 18usize; let m = 12usize;
-    let kant = |i: usize| 1.0 + (karna::brus::hash(i as i32 % 18, fro) - 0.5) * 0.12;
-    let q = |i: usize, k: usize| { let a = -(i as f32) / n as f32 * 6.2832; let d = r * kant(i) * k as f32 / m as f32; vec3(a.cos() * d, 0.03, a.sin() * d) };
-    for i in 0..n { for k in 0..m { for v in [q(i, k), q(i, k + 1), q(i + 1, k + 1), q(i, k), q(i + 1, k + 1), q(i + 1, k)].into_iter().rev() { p.push(v); u.push([v.x, v.z]); } } }
+pub fn o_mark(r: f32, _fro: i32) -> (Vec<Vec3>, Vec<[f32; 2]>) {
+    let (mut p, mut u) = (vec![], vec![]);
+    let m = (r * 0.45).ceil() as usize;
+    let q = |i, k| radial(i) * (r * k as f32 / m as f32) + Vec3::Y * 0.03;
+    for i in 0..SEGMENT {
+        for k in 0..m {
+            let quad = [q(i,k), q(i,k+1), q(i+1,k+1), q(i,k), q(i+1,k+1), q(i+1,k)];
+            for &v in quad[..if k == 0 { 3 } else { 6 }].iter().rev() {
+                p.push(v);
+                u.push([v.x, v.z]);
+            }
+        }
+    }
     (p, u)
 }
 /// Vandrande berg: en ö på ben som går genom landskapet. Origo är ryggens topp.

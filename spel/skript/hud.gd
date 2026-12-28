@@ -256,7 +256,10 @@ func _draw() -> void:
 			skriv(c + Vector2(46, st(5)), "%s   %s" % [Val.knappnamn("hamta"), Text.t("hamta_%d" % nu)], 14)
 	# --- Vad användknappen gör ---
 	var g: Array = spel.varld.anvand_nu()
-	if g.size() > 0 and j.nere <= 0:
+	# Under glidflykten behövs fri sikt för landningen. Folkvalet
+	# finns kvar på E och syns igen på marken.
+	var i_luften: bool = j.lage in [1,2,3] and not g.is_empty() and g[0] == "g_valj_folk"
+	if g.size() > 0 and j.nere <= 0 and not i_luften:
 		var t: String = Text.t("g_" + str(g[0]).trim_prefix("g_"))
 		if g[0] == "ga_in": t += " " + spel.tabeller.mallar[g[2]].namn[sp]
 		elif g[0] == "rid": t += " " + spel.tabeller.sorter[g[2]][sp]

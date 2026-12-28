@@ -59,6 +59,13 @@ class Provlogg(unittest.TestCase):
             self.assertEqual(svar.returncode, 0)
             self.assertEqual(svar.stdout.splitlines(), ["start", "slut"])
 
+    def test_norr_kraver_landning(self):
+        klart = "NORR KLART: 3 av 3 krav\n"
+        andra = "  ok  glidflykt till (91.0, 355.0, 158.0)\n"
+        self.assertTrue(godkant("norr", andra + klart))
+        self.assertFalse(godkant("norr", klart))
+        self.assertFalse(godkant("norr", andra + "NORR KLART: 2 av 3 krav\n"))
+
     def test_annat_prov(self):
         self.assertFalse(godkant("sal", self.logg))
         self.assertFalse(godkant("klient", self.logg))

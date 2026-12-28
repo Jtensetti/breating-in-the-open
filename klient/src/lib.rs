@@ -157,7 +157,7 @@ impl Varldsvy {
     #[func] fn narmast(&self, sak: i32) -> Vector3 {
         let p = self.jag.kropp.pos; let mut b: Option<Vec3> = None;
         let borta = self.s.as_ref().map(|s| &s.borta);
-        self.varld.objekt_nara(p, 140.0, |o| { let ratt = if sak < 0 { o.sort == Objekt::Smedja } else { o.ger().is_some_and(|g| g.0 as i32 == sak) }; if ratt && !borta.is_some_and(|x| x.contains(&o.id)) && b.is_none_or(|q| q.distance(p) > o.pos.distance(p)) { b = Some(o.pos); } });
+        self.varld.objekt_nara(p, 140.0, |o| { let ratt = if sak < 0 { o.sort == Objekt::Smedja } else { o.ger().is_some_and(|g| g.0 as i32 == sak) }; if ratt && o.pos.distance_squared(p) <= 140. * 140. && !borta.is_some_and(|x| x.contains(&o.id)) && b.is_none_or(|q| q.distance(p) > o.pos.distance(p)) { b = Some(o.pos); } });
         b.map_or(Vector3::ZERO, |b| Vector3::new(b.x, b.y, b.z))
     }
     #[func] fn gard(&self) -> VarArray {
@@ -389,17 +389,20 @@ impl Varldsvy {
     fn obj_mesh(&mut self, o: Objekt, detalj: u32) -> Gd<ArrayMesh> { self.obj_mesh.entry((o as u8, detalj as u8)).or_insert_with(|| rita::nat(&modeller::objekt(o, detalj))).clone() }
     fn ting(&mut self, rot: &mut Gd<Node3D>, obj: &[Obj], lod: u8) {
         let mut hall = Node3D::new_alloc(); hall.set_name("obj");
-        let mut per: HashMap<u8, Vec<&Obj>> = HashMap::new();
+        let mut per: HashMap<(u8, bool), Vec<&Obj>> = HashMap::new();
         let borta = |id: u32| self.s.as_ref().is_some_and(|s| s.borta.contains(&id));
-        for o in obj { if borta(o.id) || (lod == 2 && matches!(o.sort, Objekt::Sten | Objekt::Askvaxt | Objekt::Ring | Objekt::Kristall | Objekt::Glodlok | Objekt::Lager)) { continue; } per.entry(o.sort as u8).or_default().push(o); }
-        for (_, v) in per {
-            let sort = v[0].sort; let mesh = self.obj_mesh(sort, (lod == 0 || matches!(sort, Objekt::Pelare | Objekt::Hydda | Objekt::Vindpelare)) as u32);
+        for o in obj { if borta(o.id) || (lod == 2 && matches!(o.sort, Objekt::Sten | Objekt::Askvaxt | Objekt::Ring | Objekt::Kristall | Objekt::Glodlok | Objekt::Lager)) { continue; } per.entry((o.sort as u8, o.sort == Objekt::Lov && o.pos.y > 150.)).or_default().push(o); }
+        for ((_, himmel), v) in per {
+            let sort = v[0].sort;
+            let fin = lod == 0 || matches!(sort, Objekt::Pelare | Objekt::Hydda | Objekt::Vindpelare);
+            let mesh = self.obj_mesh(sort, if himmel { 2 + (lod < 2) as u32 } else { fin as u32 });
             let mut mm = godot::classes::MultiMesh::new_gd(); mm.set_transform_format(godot::classes::multi_mesh::TransformFormat::TRANSFORM_3D); mm.set_use_colors(true); mm.set_use_custom_data(true); mm.set_mesh(&mesh); mm.set_instance_count(v.len() as i32);
             let mitt = v[0].pos; let mut b = vec![];
             for o in v {
                 plats(&mut b, o.pos - mitt, -o.rot, o.s);
                 let p = vec2(o.pos.x, o.pos.z);
                 let f = match sort {
+                    Objekt::Lov if himmel => [1., 0.8 + 0.25 * hash(o.id as i32, 5), 0.92],
                     Objekt::Lov | Objekt::Gran | Objekt::Palm | Objekt::Ring => { let h = hash(o.id as i32, 5); let w = pragel(p); if sort == Objekt::Lov && h > 0.86 { [1.25, 0.95, 0.75] } else { let g = 0.85 + h * 0.3; [g * (1.0 + w[3] * 0.2), g, g * (1.0 - w[0] * 0.2)] } }
                     _ => { let i = if p.distance(LA) < 200.0 { 4 } else { (0..4).min_by(|&a, &b| p.distance(REGION[a].mitt).total_cmp(&p.distance(REGION[b].mitt))).unwrap() }; farg(FOLKFARG[i]) }
                 };
@@ -435,9 +438,22 @@ impl Varldsvy {
             let mut m = MeshInstance3D::new_alloc(); m.set_mesh(&rita::yta(&mp, None, &mf, None)); m.set_material_override(self.mark_mat.as_ref().unwrap()); m.set_position(Vector3::new(x, y, z)); self.base_mut().add_child(&m); v.push(m.upcast::<Node3D>());
             // Gräs och blommor på ön
             if let (Some(gm), Some(mat)) = (&self.gras_mesh, &self.gras_mat) {
-                let n = (r * r * 3.4) as usize; let mut b = Vec::with_capacity(n * 16);
-                for k in 0..n { let s = |q: i32| hash(k as i32 * 7 + q * 1009, i as i32 * 31 + q); let (a, d) = (s(1) * 6.2832, s(2).sqrt() * r * 0.93); let q = vec2(a.cos() * d, a.sin() * d); if i==0 && ((q.y-7.).abs()<1.95 || (q.x+5.).hypot(q.y-10.)<2.8 || (q.x+8.-(q.y-18.)*0.3).abs()<2.1 || (q.x+5.).hypot(q.y+3.)<3.3) {continue;}
-                let tat = karna::brus::brus(q.x * 0.14 + x, q.y * 0.14 + z); if s(3) > tat * 1.5 - 0.1 || q.length() < 2.5 { continue; } plats(&mut b, vec3(q.x, 0.03, q.y), a * 9.0, 0.6 + s(4) * 0.8); let l = 0.95 + s(5) * 0.25; let f = terrang::markfarg(Mark::Gras, x + q.x, z + q.y); b.extend([f[0] * l, f[1] * l, f[2] * l, if s(6) < 0.12 { 0.25 + (s(7) * 3.0).floor() * 0.25 } else { 0.0 }]); }
+                let n = (r * r * if i == 0 { 10. } else { 4.2 }) as usize;
+                let mut b = Vec::with_capacity(n * 16);
+                for k in 0..n {
+                    let s = |q: i32| hash(k as i32 * 7 + q * 1009, i as i32 * 31 + q);
+                    let (a, d) = (s(1) * std::f32::consts::TAU, s(2).sqrt() * r * 0.988);
+                    let q = vec2(a.cos() * d, a.sin() * d);
+                    if i==0 && bar_stig(q) {continue;}
+                    let tat = karna::brus::brus(q.x * 0.31 + x, q.y * 0.31 + z);
+                    if s(3) > tat * 1.24 + 0.07 || q.length() < 3.3 { continue; }
+                    let hojd = (0.34 + 0.73 * s(4)) * (0.76 + 0.56 * tat);
+                    plats(&mut b, vec3(q.x, 0.03, q.y), a * 9.0, hojd);
+                    let l = 0.96 + s(5) * 0.23;
+                    let f = terrang::markfarg(Mark::Gras, x + q.x, z + q.y);
+                    let blomma = if s(6) < 0.17 { 0.25 + (s(7) * 3.0).floor() * 0.25 } else { 0.0 };
+                    b.extend([f[0] * l, f[1] * l, f[2] * l, blomma]);
+                }
                 let mut mm = godot::classes::MultiMesh::new_gd(); mm.set_transform_format(godot::classes::multi_mesh::TransformFormat::TRANSFORM_3D); mm.set_use_colors(true); mm.set_mesh(gm); mm.set_instance_count((b.len() / 16) as i32); mm.set_buffer(&PackedFloat32Array::from(b.as_slice()));
                 let mut nod = MultiMeshInstance3D::new_alloc(); nod.set_multimesh(&mm); nod.set_material_override(mat); nod.set_position(Vector3::new(x, y, z)); nod.set_cast_shadows_setting(godot::classes::geometry_instance_3d::ShadowCastingSetting::OFF); nod.set_visibility_range_end(150.0); self.base_mut().add_child(&nod); v.push(nod.upcast::<Node3D>());
             }
@@ -691,4 +707,26 @@ impl Varldsvy {
         let v = self.s.as_ref().map_or(Vec2::ZERO, |s| karna::varld::vind(self.nu, s.tid())); self.moln.steg(dt, vec3(v.x, 0.0, v.y));
         if let Some((a, b)) = &mut self.partiklar { for p in &self.moln.p { let t = p.t / p.liv; let r = p.r0 + (p.r1 - p.r0) * t; let alfa = p.farg[3] * (1.0 - t) * (t * 9.0).min(1.0); let g = if p.ljus { &mut *b } else { &mut *a }; g.lagg(p.pos, 0.0, r, [p.farg[0], p.farg[1], p.farg[2], alfa], [p.form, t, p.fart.x * 0.1, p.fart.y * 0.1]); } a.skicka(); b.skicka(); }
     }
+}
+
+
+// Samma fem gångstråk som i gard.gd. Mät vinkelrätt mot den svängda
+// stigen så att en rad tuvor kan växa ända fram till varje vägkant.
+fn bar_stig(q: Vec2) -> bool {
+    if (q.y - 7.).abs() < 1.76 || (q.x + 5.).hypot(q.y - 10.) < 2.45
+        || (q.x + 5.).hypot(q.y + 3.) < 3.2 { return true; }
+    for (a, b, bredd) in [
+        (vec2(-8.,30.), vec2(-10.2,8.6), 4.),
+        (vec2(-10.,5.3), vec2(-4.,-5.), 4.),
+        (vec2(-5.,-3.), vec2(7.,-5.), 3.),
+        (vec2(-8.,17.), vec2(8.,5.), 2.),
+        (vec2(-5.,-3.), vec2(0.,-22.), 3.),
+    ] {
+        let v = b - a;
+        let t = ((q - a).dot(v) / v.length_squared()).clamp(0., 1.);
+        let svang = (t * (v.length()/0.62).round() * 0.23).sin() * 0.48;
+        let mitt = a + v * t - v.normalize().perp() * svang;
+        if mitt.distance(q) < bredd*0.405 + 0.08 { return true; }
+    }
+    false
 }

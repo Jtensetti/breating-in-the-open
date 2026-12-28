@@ -13,12 +13,14 @@ var kam := Camera3D.new()
 var sol := DirectionalLight3D.new()
 var miljo := Environment.new()
 var himmel := ShaderMaterial.new()
+var hav := MeshInstance3D.new()
+var molnmat := ShaderMaterial.new()
 var hud: Control
 var menyer: Control
 var tabeller: Dictionary
 var yaw := 0.6
 var pitch := -0.18
-var avstand := 3.8
+var avstand := 4.45
 var fri := 1.0
 var skak := 0.0
 var fov := 62.0
@@ -59,6 +61,13 @@ func _ready() -> void:
 	sky.radiance_size = Sky.RADIANCE_SIZE_32
 	miljo.background_mode = Environment.BG_SKY
 	miljo.sky = sky
+	var bank := PlaneMesh.new()
+	bank.size = Vector2(4600.,4600.)
+	hav.mesh = bank
+	hav.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	molnmat.shader = preload("res://skuggor/molnhav.gdshader")
+	hav.material_override = molnmat
+	add_child(hav)
 	miljo.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	miljo.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	miljo.tonemap_mode = Environment.TONE_MAPPER_LINEAR
@@ -107,20 +116,49 @@ func _ready() -> void:
 		add_child(auto)
 
 func _grasmesh() -> ArrayMesh:
+	# En tuva: tre långa böjda strån, tre korta och en blomkrona som gras.gdshader
+	# fäller ihop där ingen blomma växer. 47 hörn. UV och NORMAL förklaras i skuggan.
 	var v := PackedVector3Array(); var u := PackedVector2Array(); var c := PackedColorArray(); var n := PackedVector3Array()
-	for i in 5:
+	var ix := PackedInt32Array()
+	var hojder := PackedFloat32Array([0.66, 0.56, 0.48, 0.36, 0.31, 0.27])
+	for i in 6:
+		var lang := i < 3
 		var a := i * 2.4
 		var r := Vector3(cos(a), 0, sin(a))
-		var b := r * (0.05 + 0.05 * i)
-		var s := Vector3(-sin(a), 0, cos(a)) * 0.035
-		var h := 0.46 + 0.1 * (i % 3)
-		var mitt := b + r * 0.05 + Vector3.UP * h * 0.55
-		var topp := b + r * 0.17 + Vector3.UP * h
-		for q in [[b - s, 0.0], [mitt - s * 0.75, 0.55], [b + s, 0.0], [b + s, 0.0], [mitt - s * 0.75, 0.55], [mitt + s * 0.75, 0.55], [mitt - s * 0.75, 0.55], [topp, 1.0], [mitt + s * 0.75, 0.55]]:
-			v.append(q[0]); u.append(Vector2(0, q[1])); c.append(Color.WHITE); n.append(Vector3.UP)
+		var s := Vector3(-sin(a), 0, cos(a))
+		var b := r * (0.03 + 0.025 * i)
+		var h := hojder[i]
+		var fall := h * (0.5 if lang else 0.62)
+		var halv := 0.024 if lang else 0.028
+		# Varje nivå: höjd, hur långt strået lutat ut, bredd
+		var nivaer := PackedVector3Array([Vector3(0, 0, 1), Vector3(0.4, 0.1, 0.92), Vector3(0.78, 0.46, 0.6)]) if lang else PackedVector3Array([Vector3(0, 0, 1), Vector3(0.5, 0.25, 0.85)])
+		var bas := v.size()
+		for q in nivaer:
+			var mitt := b + r * fall * q.y + Vector3.UP * h * q.x * (1.22 - 0.22 * q.x)
+			v.append(mitt - s * halv * q.z); u.append(Vector2(0, q.x)); n.append(s)
+			v.append(mitt + s * halv * q.z); u.append(Vector2(1, q.x)); n.append(s)
+		var topp := v.size()
+		v.append(b + r * fall + Vector3.UP * h); u.append(Vector2(0.5, 1)); n.append(s)
+		for o in range(bas, topp - 2, 2):
+			ix.append_array(PackedInt32Array([o, o + 2, o + 1, o + 1, o + 2, o + 3]))
+		ix.append_array(PackedInt32Array([topp - 2, topp, topp - 1]))
+	# Kronan sitter på det längsta strået, som pekar längs X, och lutar lite utåt
+	var krona := Vector3(0.36, 0.66, 0)
+	var upp := Vector3(0.45, 1, 0).normalized()
+	var tvar := upp.cross(Vector3.BACK)
+	var nav := v.size()
+	v.append(krona); u.append(Vector2(2, 1)); n.append(Vector3.UP)
+	for i in 5:
+		for t: float in [-0.42, 0.42]:
+			var w := i * TAU / 5.0 + t
+			v.append(krona + (tvar * cos(w) + Vector3.BACK * sin(w)) * 0.075 + upp * 0.02)
+			u.append(Vector2(3, 1)); n.append(Vector3.UP)
+		ix.append_array(PackedInt32Array([nav, nav + 1 + i * 2, nav + 2 + i * 2]))
+	c.resize(v.size()); c.fill(Color.WHITE)
 	var ar := []
 	ar.resize(Mesh.ARRAY_MAX)
 	ar[Mesh.ARRAY_VERTEX] = v; ar[Mesh.ARRAY_TEX_UV] = u; ar[Mesh.ARRAY_COLOR] = c; ar[Mesh.ARRAY_NORMAL] = n
+	ar[Mesh.ARRAY_INDEX] = ix
 	var m := ArrayMesh.new()
 	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, ar)
 	return m
@@ -312,6 +350,10 @@ func _forbindelse(dt: float) -> void:
 		inne = true
 		meny_kamera = false
 		yaw = 3.005
+		if varld.pos().distance_to(Vector3(112,330,318)) < 2.0:
+			# Stigen mot bron med klockan till höger om färdriktningen.
+			yaw = 3.31
+			pitch = -0.121
 		menyer.stang_allt()
 		hud.rensa()
 	if not inne and anslutning.size() > 0 and not hjalpserver.is_empty() and not OS.is_process_running(hjalpserver.pid):
@@ -385,7 +427,7 @@ func _kamera(dt: float) -> void:
 	if skak > 0.0 and not Val.v.mindre_rorelse:
 		var s := skak * 0.35
 		kam.position += Vector3(randf_range(-s, s), randf_range(-s, s), randf_range(-s, s)) * 0.6
-	var vf := 62.0 + clampf((fart - 6.0) * 0.8, 0.0, 13.0) * (0.0 if Val.v.mindre_rorelse else 1.0)
+	var vf := lerpf(62.,55.,smoothstep(185.,310.,p.y)) + clampf((fart - 6.0) * 0.8, 0.0, 13.0) * (0.0 if Val.v.mindre_rorelse else 1.0)
 	fov = lerpf(fov, vf, 1.0 - exp(-dt * 4.0))
 	kam.fov = fov
 func _ljussatt(dt: float) -> void:
@@ -414,13 +456,13 @@ func _ljussatt(dt: float) -> void:
 	elif region == 2: kant = kant.lerp(Color(0.84, 0.91, 0.98) * lerpf(0.3, 1.0, dag), 0.6); moln = 0.6; dis = 0.0014
 	elif region == 3: kant = kant.lerp(Color(0.62, 0.58, 0.78) * lerpf(0.3, 1.0, dag), 0.5); topp = topp.lerp(Color(0.24, 0.24, 0.48), 0.4 * dag); moln = 0.85
 	if p.y > 125.0 and mall < 0:
-		dis = 0.00095
-		topp = Color("10192e").lerp(Color("1f68ba"), dag)
-		kant = Color("39496d").lerp(Color("d4ecfa"),dag).lerp(Color("ffc788"),gryn*0.8)
-		moln = 0.79
-		amb = Color("7d9dce").lerp(Color("b9cced"),dag)
-		ae = lerpf(0.83,0.48,dag)
-		ens = lerpf(0.415,0.665,dag)
+		dis = 0.00165
+		topp = Color("10192e").lerp(Color("115da9"), dag)
+		kant = Color("39496d").lerp(Color("abd9ef"),dag).lerp(Color("ffc788"),gryn*0.8)
+		moln = 0.71
+		amb = Color("7d9dce").lerp(Color("c4d2ef"),dag)
+		ae = lerpf(0.83,0.51,dag)
+		ens = lerpf(0.415,0.59,dag)
 	# Varmt släpljus, svalare skugga. Ändra inte exponering i rummen.
 	if not under and mall<0:
 		sf = sf.lerp(Color("ffb365"),gryn*0.68)
@@ -443,6 +485,14 @@ func _ljussatt(dt: float) -> void:
 	miljo.ambient_light_energy = lerpf(miljo.ambient_light_energy, ae, k)
 	miljo.fog_light_color = miljo.fog_light_color.lerp(kant, k)
 	miljo.fog_density = lerpf(miljo.fog_density, dis, k)
+	hav.visible = kam.position.y > 208. and not under and mall<0
+	if hav.visible:
+		hav.position = Vector3(kam.position.x,195.,kam.position.z)
+		molnmat.set_shader_parameter("kant",kant)
+		molnmat.set_shader_parameter("dag",dag)
+		molnmat.set_shader_parameter("sol",sf)
+		molnmat.set_shader_parameter("drift",Vector2(0.81,0.38)*cos(fposmod(tid,60.)*TAU/60.))
+	himmel.set_shader_parameter("hojd", kam.position.y)
 	himmel.set_shader_parameter("topp", topp); himmel.set_shader_parameter("kant", kant); himmel.set_shader_parameter("solf", sf)
 	himmel.set_shader_parameter("soldir", Vector3(cos(v) * 0.85, sin(v), 0.42)); himmel.set_shader_parameter("natt", 1.0 - dag); himmel.set_shader_parameter("moln", moln)
 	himmel.set_shader_parameter("under", 1.0 if under or mall >= 0 else 0.0); himmel.set_shader_parameter("t", fposmod(tid, 20000.0))

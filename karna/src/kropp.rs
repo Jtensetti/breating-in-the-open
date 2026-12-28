@@ -76,6 +76,9 @@ impl Omgivning<'_> {
     pub fn marktyp(&self, p: Vec3) -> Mark { match self.rum { Rum::Varld if let Some(y) = o_hojd(p) => if crate::back::i_backen(vec3(p.x, y, p.z)) { Mark::Vatten } else { Mark::Gras }, Rum::Varld => self.varld.mark(p.x, p.z, ar_under(p.y)), Rum::Instans(i) => i.mark(p.x, p.z) } }
     pub fn normal(&self, p: Vec3) -> Vec3 { match self.rum { Rum::Varld if o_hojd(p).is_none() => self.varld.normal(p.x, p.z, ar_under(p.y)), _ => Vec3::Y } }
     pub fn hinder(&self, p: Vec3, r: f32, ut: &mut Vec<Hinder>) {
+        self.hinder_for(p, r, 0., ut);
+    }
+    fn hinder_for(&self, p: Vec3, r: f32, hojd: f32, ut: &mut Vec<Hinder>) {
         ut.clear();
         match self.rum {
             Rum::Varld => {
@@ -83,7 +86,17 @@ impl Omgivning<'_> {
                     ut.push(Hinder { klattra: false, ..Hinder::cyl(NEDRE.x, NEDRE.y, VALV_R, -590., -588.) });
                 }
                 self.varld.objekt_nara(p, r + 7.0, |o| if !(self.varld.gap_oppet.get() && SLUSS.contains(&o.id)) && let Some(h) = o.hinder() { if h.avst(p.x, p.z).0 < r && !(self.borta)(o.id) { ut.push(h); } });
-                if p.y > 120.0 { for &(x, z, y, rr) in &OAR { if (p.x - x).hypot(p.z - z) < rr + r { ut.push(Hinder { klattra: true, ..Hinder::cyl(x, z, rr, y - 6.0, y) }); } } }
+                if p.y > 120.0 {
+                    for (i, &(x, z, y, rr)) in OAR.iter().enumerate() {
+                        let d = (p.x - x).hypot(p.z - z);
+                        if d >= rr + r { continue; }
+                        // Kroppen möter den bredaste delen vid huvudet. En
+                        // siktstråle mäter profilen vid själva skärningspunkten.
+                        let h = klippdjup(rr, i);
+                        let radie = klippradie(rr, (y - p.y - hojd) / h);
+                        if d < radie + r { ut.push(Hinder::cyl(x, z, radie, y - h, y)); }
+                    }
+                }
                 else if !self.varld.gap_oppet.get() && !ar_under(p.y) && vec2(p.x, p.z).length() < GAP_R + r { ut.push(Hinder::cyl(0.0, 0.0, GAP_R, 8.0, 12.9)); }
                 crate::gard::hinder(p, r, ut);
                 vandrar_hinder(p, self.tid, ut);
@@ -138,7 +151,7 @@ pub fn steg(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, d
 }
 fn steg_inre(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, dt: f32, hinder: &mut Vec<Hinder>) {
     k.duns = 0.0;
-    o.hinder(k.pos, f.r + 1.2, hinder);
+    o.hinder_for(k.pos, f.r + 1.2, f.h, hinder);
     let vat = o.vatten(k.pos);
     let (mark, barfart) = o.stod(k.pos, hinder);
     let pa = matches!(k.lage, Lage::Mark | Lage::Surf | Lage::Rulla) && k.pos.y <= mark + 0.35;
@@ -236,7 +249,7 @@ fn steg_inre(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, 
     if steglag { k.vel.y = 0.0; k.pos += barfart * dt; }
     k.pos += k.vel * dt;
     if k.lage == Lage::Klattra { if let Some(h) = hinder.iter().find(|h| h.fart != Vec3::ZERO && h.avst(k.pos.x, k.pos.z).0 < f.r + 0.3) { k.pos += h.fart * dt; } }
-    if fore.distance_squared(k.pos) > 1.0 { o.hinder(k.pos, f.r + 1.2, hinder); }
+    if fore.distance_squared(k.pos) > 1.0 { o.hinder_for(k.pos, f.r + 1.2, f.h, hinder); }
     k.vagg = Vec3::ZERO;
     for _ in 0..2 {
         for h in hinder.iter() {
@@ -362,5 +375,53 @@ mod test {
         let y = v.hojd(330.0, 330.0, false); let luft = Kropp { pos: vec3(330.0, y + 8.0, 330.0), ork: 100.0, lage: Lage::Luft, ..Default::default() }; let ind = Indata { knappar: knapp::HOPP, ..Default::default() };
         let mut utan = luft; kor(&mut utan, ind, &|_, _| None, 1.5); let mut med = luft; kor(&mut med, ind, &|_, _| Some(Falt::Eld), 1.5);
         assert!(med.pos.y > luft.pos.y && med.pos.y > utan.pos.y + 3.0, "med eld {}, utan {}", med.pos.y - y, utan.pos.y - y);
+    }
+}
+
+#[cfg(test)]
+mod himlaoar {
+    use super::*;
+
+    #[test]
+    fn klattrar_fran_kolen_utan_att_sla_i_ett_osynligt_tak() {
+        let v = Varld::ny();
+        let o = Omgivning { varld: &v, rum: &Rum::Varld, tid: 45.,
+            extra: &[], falt: &|_, _| None, borta: &|_| false };
+        let (x,z,y,r) = OAR[13];
+        let h = klippdjup(r,13);
+        let mut k = Kropp {
+            pos: vec3(x + klippradie(r,0.89) + MANNISKA.r, y - h*0.89 - MANNISKA.h, z),
+            vagg: vec3(1.,1.,0.), lage: Lage::Klattra, ork: 100., ..Default::default()
+        };
+        let ind = Indata { dir: -Vec2::X, ..Default::default() };
+        for _ in 0..330 {
+            let start = k.pos;
+            steg(&mut k, &MANNISKA, &ind, &o, false, crate::DT);
+            assert!(start.distance(k.pos) < 0.5, "språng genom klippan {k:?}");
+            if k.lage == Lage::Mark && (k.pos.y-y).abs() < 0.01 { return; }
+        }
+        panic!("fastnade på väg upp {k:?}");
+    }
+
+    #[test]
+    fn topp_klippa_och_luftstrom_ar_skilda() {
+        let v = Varld::ny();
+        let mut o = Omgivning { varld: &v, rum: &Rum::Varld, tid: 12.,
+            extra: &[], falt: &|_, _| None, borta: &|_| false };
+        let mut hinder = vec![];
+        for (i,&(x,z,y,r)) in OAR.iter().enumerate().skip(12) {
+            let p = vec3(x,y,z);
+            assert_eq!(o_hojd(p), Some(y));
+            assert_eq!(o_hojd(p - Vec3::Y), None);
+            assert_eq!(o_hojd(p + Vec3::X * (r + 0.1)), None);
+            let mitt = p - Vec3::Y * klippdjup(r,i) * 0.76;
+            o.hinder(mitt, 0.4, &mut hinder);
+            assert!(hinder.iter().any(|h| h.avst(x,z).0 < 0. && h.y0 < mitt.y && h.y1 > mitt.y));
+            o.tid = 12.;
+            assert_eq!(o.uppvind(p), 15.);
+            assert_eq!(o.uppvind(p - Vec3::Y), 0.);
+            o.tid = 45.;
+            assert_eq!(o.uppvind(p), 0.);
+        }
     }
 }

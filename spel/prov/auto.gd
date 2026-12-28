@@ -21,6 +21,7 @@ func _ready() -> void:
 		"bilder": bilder.call_deferred()
 		"meny": meny.call_deferred()
 		"lek": lek.call_deferred()
+		"norr": norr.call_deferred()
 		"titta": titta.call_deferred()
 		"klient": klientprov.call_deferred()
 		"aterbesok": aterbesok.call_deferred()
@@ -186,6 +187,107 @@ func aterbesok() -> void:
 	print("ÅTERBESÖK %s: %d av %d krav" % ["KLART" if antal_fel == 0 else "MISSLYCKAT", antal_krav - antal_fel, antal_krav])
 	spel.avsluta(0 if antal_fel == 0 else 1)
 
+## Mät riktiga bildintervall inom en del av resan. Håll inläsning,
+## skärmbilder (GPU-läsning) och pauser utanför det mätta intervallet.
+var tider: Array[float] = []
+var foregaende := 0
+func _efter_bild() -> void:
+	var nu := Time.get_ticks_usec()
+	if foregaende > 0: tider.append((nu - foregaende) / 1000.0)
+	foregaende = nu
+
+func _mat_borja() -> void:
+	if DisplayServer.get_name() == "headless": return
+	tider.clear()
+	foregaende = 0
+	RenderingServer.render_loop_enabled = true
+	RenderingServer.frame_post_draw.connect(_efter_bild)
+
+func _mat_slut(plats: String) -> void:
+	if not RenderingServer.frame_post_draw.is_connected(_efter_bild): return
+	RenderingServer.frame_post_draw.disconnect(_efter_bild)
+	if tider.is_empty(): return
+	tider.sort()
+	var antal := tider.size()
+	var p95 := tider[ceili(0.95 * antal) - 1]
+	var medel: float = tider.reduce(func(a,b): return a+b,0.0) / float(antal)
+	print("BILDTID %s %s grafik %s sikt %s · %d intervall · median %.1f ms · p95 %.1f ms · %.1f bilder/s" % [
+		plats, get_viewport().get_texture().get_size(), Val.v.grafik, Val.v.sikt,
+		antal, tider[antal/2], p95, 1000.0/medel])
+
+## Genom byn och vidare mot öarna i norr. Bara rörelse, mus och vinge.
+## Prova från ny profil, normal spelhastighet. Världens vind driver glidaren.
+func norr() -> void:
+	start_ms = Time.get_ticks_msec()
+	tempo = 1.0
+	await borja("Svale")
+	await vanta(5.)
+	await bild("norr_kite")
+	if DisplayServer.get_name() != "headless":
+		for i in 30: await RenderingServer.frame_post_draw
+		_mat_borja()
+		for i in 121: await RenderingServer.frame_post_draw
+		_mat_slut("klockan")
+	var strand := Vector3(110.,330.,311.)
+	var kant := Vector3(108.,330.,271.)
+	var forsta := Vector3(107.,324.,235.)
+	var andra := Vector3(91.,355.,158.)
+	for p: Vector3 in [strand, kant]:
+		if p == kant: _mat_borja()
+		if not await spela_mot("ga", p, func(): return platt(spel.varld.pos(), p) < 1., 16., "", false):
+			await fel("nådde inte " + str(p))
+		if p == kant: _mat_slut("över bron")
+		styr({"dir": Vector2.ZERO, "yaw": 3.235, "pitch": -0.10, "knappar": 0})
+		await vanta(0.35)
+		await bild("norr_bro" if p == strand else "norr_kant")
+	for mal: Vector3 in [forsta, andra]:
+		var lyft := mal == andra
+		if lyft:
+			# Vänta på samma tryckvåg som lyfter löven. Starta tidigt i vågen.
+			var stopp := Time.get_ticks_msec() + 65000
+			while fposmod(spel.varld.tid(),60.) < 4. or fposmod(spel.varld.tid(),60.) > 13.:
+				if Time.get_ticks_msec() > stopp: await fel("ingen tryckvåg")
+				await vanta(0.1)
+			krav("uppvind från öns öppning", spel.varld.uppvind() > 10.)
+		var t0 := Time.get_ticks_msec()
+		var lyfte := false
+		var ute := false
+		var kort := false
+		while Time.get_ticks_msec() - t0 < 20000:
+			await get_tree().process_frame
+			var q: Vector3 = spel.varld.pos()
+			var d := Vector2(mal.x-q.x,mal.z-q.z)
+			# Landningen sker utanför luftströmmen. Fäll ihop vingen
+			# först när hela kroppen passerat öns kant.
+			var landa := d.length() < 10. and q.y < mal.y + 5. and lyfte
+			if q.y < mal.y - (34. if lyft else 6.): await fel("missade ön " + str(mal))
+			if spel.forut.lage == 2: lyfte = true
+			if lyfte and spel.forut.lage == 3: await fel("klättrade under glidflykten")
+			if lyfte and absf(q.y-mal.y) < 0.12 and spel.forut.lage == 0 and d.length() < 12.: break
+			if not lyft or q.y > mal.y + 9.: ute = true
+			if not ute: d = Vector2(forsta.x-q.x,forsta.z-q.z)
+			else: d.y += 8.
+			var rikt := d if d.length() > (1.3 if ute else 0.7) else Vector2.ZERO
+			var sikte := atan2(d.x,d.y) if ute and d.length() > 3. else 3.34
+			styr({"dir": rikt, "yaw": sikte, "pitch": -0.26 if ute else 0.07, "knappar": 0 if landa else 1})
+			if not kort and lyfte and ute and q.z < (206. if lyft else 261.):
+				kort = true
+				await bild("norr_flykt" if lyft else "norr_glid")
+				RenderingServer.render_loop_enabled = false
+		slapp()
+		await vanta(0.3)
+		logg("landning " + str(spel.varld.pos()))
+		if not lyfte or absf(spel.varld.pos().y-mal.y) > 0.15 or platt(spel.varld.pos(),mal)>13.:
+			await fel("landning " + str(mal))
+		krav("glidflykt till " + str(mal), spel.forut.lage == 0)
+		if not await spela_mot("ga", mal, func(): return platt(spel.varld.pos(), mal) < 1., 5., "", false):
+			await fel("nådde inte uppvinden")
+		styr({"dir": Vector2.ZERO, "yaw": 3.34 if not lyft else 0.2, "pitch": 0.08 if not lyft else -0.42, "knappar": 0})
+		await vanta(0.35)
+		await bild("norr_utsikt" if lyft else "norr_lyft")
+	print("NORR %s: %d av %d krav" % ["KLART" if antal_fel == 0 else "MISSLYCKAT", antal_krav - antal_fel, antal_krav])
+	spel.avsluta(0 if antal_fel == 0 else 1)
+
 func lek() -> void:
 	start_ms = Time.get_ticks_msec()
 	tempo = 1.0
@@ -242,7 +344,7 @@ func fel(t: String) -> void:
 	await vanta(1e9)
 ## Styr med hjärnan tills villkoret är sant. Bilden ritas bara när ett kort tas.
 func spela_mot(mal: String, plats: Vector3, klart: Callable, max_s: float, kort := "", valj_folk := true) -> bool:
-	RenderingServer.render_loop_enabled = false
+	RenderingServer.render_loop_enabled = RenderingServer.frame_post_draw.is_connected(_efter_bild)
 	var t0 := Time.get_ticks_msec(); var sist := 0.0; var kort_t := t0 + 5000; var nr := 0; var bosskort := false
 	var nasta_logg := t0 + 15000
 	while Time.get_ticks_msec() - t0 < max_s * 1000.0 / tempo * 2.0:
@@ -368,7 +470,7 @@ func rusta(by: Vector3) -> void:
 		if spel.menyer.antal(1) >= 8: break
 		var t: Vector3 = spel.varld.narmast(1)
 		if t == Vector3.ZERO: break
-		if not await spela_mot("ga", t, func(): return platt(spel.varld.pos(), t) < 1.9, 60): break
+		if not await spela_mot("ga", t, func(): return platt(spel.varld.pos(), t) < 1.9 and absf(spel.varld.pos().y-t.y)<2., 60): break
 		var fore: int = spel.menyer.antal(1); var slut := Time.get_ticks_msec() + 6000 / tempo * 2
 		while Time.get_ticks_msec() < slut and spel.menyer.antal(1) == fore:
 			var v: Vector3 = t - spel.varld.pos()

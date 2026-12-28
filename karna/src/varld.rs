@@ -35,12 +35,35 @@ pub const VINDPELARE: usize = 5;
 pub const BY_FRED: f32 = 190.0;
 
 /// Himlens öar: (mitt, topphöjd, radie). Ö 7–10 hänger bredvid varsin andpelare.
-pub const OAR: [(f32, f32, f32, f32); 12] = [
+pub const OAR: [(f32, f32, f32, f32); 19] = [
     (120.0, 300.0, 330.0, 34.0), (165.0, 262.0, 324.0, 15.0), (196.0, 232.0, 318.0, 13.0), (232.0, 214.0, 312.0, 18.0),
     (-300.0, 250.0, 300.0, 22.0), (-220.0, -330.0, 320.0, 24.0), (340.0, -260.0, 310.0, 22.0),
     (30.0, 975.0, 190.0, 18.0), (-975.0, 30.0, 180.0, 18.0), (30.0, -975.0, 260.0, 18.0), (975.0, 30.0, 180.0, 18.0),
     (0.0, 562.0, 240.0, 20.0), // Little Kettle
+    // Norr om klockan. Första språnget går utför, nästa kräver lyft.
+    (107., 235., 324., 13.), (91., 158., 355., 16.),
+    (38., 111., 347., 10.), (190., 70., 355., 23.),
+    (-86., 10., 416., 22.), (-6., -95., 342., 14.),
+    (135., -179., 404., 12.),
 ];
+/// Klippans köl. Samma skala och frö för kollision och bild.
+pub fn klippdjup(r: f32, i: usize) -> f32 {
+    (r * (0.74 + 0.53 * crate::brus::hash(i as i32, 427))).max(8.)
+}
+
+/// Bergprofil från gräskanten till kölen. Djup och bredd som andelar.
+/// Samma linjära segment används för rörelse, sikt och klippnät.
+pub const KLIPPA: [(f32, f32); 6] = [
+    (0., 1.), (0.25, 0.977), (0.49, 0.83), (0.64, 0.61), (0.83, 0.31), (1., 0.06),
+];
+pub fn klippradie(r: f32, t: f32) -> f32 {
+    for par in KLIPPA.windows(2) {
+        let [(a, x), (b, y)] = [par[0], par[1]];
+        if t <= b { return r * (x + (y - x) * ((t - a) / (b - a)).max(0.)); }
+    }
+    r * KLIPPA[KLIPPA.len()-1].1
+}
+
 pub const START: Vec3 = Vec3::new(112.0, 330.5, 318.0);
 
 /// En hiss för varje nivåskillnad. Bara den som står vid en verklig
@@ -420,6 +443,17 @@ fn platsobjekt() -> Vec<(bool, Obj)> {
     }
     for (sort, x, z, s) in [(Objekt::Lov, 8., 567., 1.35), (Objekt::Lager, 1., 564., 0.75), (Objekt::Andhal, 6., 553., 1.0)] {
         v.push((false, Obj { sort, pos: vec3(x, OAR[11].2, z), s, rot: 0., id: 0 }));
+    }
+    // Lägg till sist så att befintliga sparvärldar behåller objektens id:n.
+    for (i, &(x, z, y, r)) in OAR[12..].iter().enumerate() {
+        let mut satt = |sort, dx, dz, s| v.push((false, Obj {
+            sort, pos: vec3(x + r * dx, y, z + r * dz), s, rot: i as f32 * 1.7, id: 0,
+        }));
+        satt(Objekt::Andhal, 0., 0., 1.);
+        satt(Objekt::Lov, -0.57, 0.18, 1.35);
+        satt(Objekt::Lov, 0.42, -0.36, 1.07);
+        if i % 2 == 1 { satt(Objekt::Lov, -0.28, -0.58, 0.86); }
+        if i == 1 { satt(Objekt::Lager, 0.47, 0.39, 1.); }
     }
     v
 }

@@ -122,51 +122,116 @@ func radie(a: float) -> Vector3:
 func f(minsta: float, storsta: float) -> float:
 	return rand.randf_range(minsta,storsta)
 
+var _lund := preload("res://skript/lund.gd").new()
+
 func trad(nr: int) -> void:
-	var bark := Color("643826")
-	var topp := Vector3(-0.49,3.8,0.2)
-	stav(O-Y*0.1, Y*1.95+X*0.18, 0.54, bark,"gren")
-	stav(Y*1.78+X*0.18,topp,0.39,bark,"gren")
-	var lov := Color("ffbe28") if nr % 3 != 1 else Color("f27926")
-	for i in 7:
-		var a := i*2.4
-		var rikt := radie(a)
-		stav(Y*0.6,rikt*f(0.83,1.35),0.23,bark,"spets")
-		var q := topp.lerp(Y*2.1, f(0.1,0.9))
-		var led := q+rikt*f(0.9,1.4)+Y*0.78
-		var yttre := led+rikt*f(0.65,1.5)+Y*f(0.4,1.5)
-		stav(q,led,0.225,bark,"gren")
-		stav(led,yttre,0.165,bark,"gren")
-		for j in 3:
-			var gren := yttre+radie(a+j*2.)*f(0.4,1.2)+Y*f(0.2,0.9)
-			stav(led,gren,0.095,bark,"spets")
-			var ton := lov.lerp(Color("ffde54"),f(-0.2,0.7))
-			bit("sten",gren,Vector3(f(1.0,1.77),0.89,1.38),ton.darkened(0.18),Basis(Y,f(0,6)),1,0.045)
-			for k in 17:
-				var v := radie(k*2.41)
-				var h := f(-0.7,0.92)
-				var bladpos := gren+v*f(0.88,1.64)*sqrt(1.0-h*h)+Y*h
-				var vrid := Basis(Y,k*2.2)*Basis(Z,f(-0.79,0.8))
-				var c := ton.lerp(Color("b34119"),clampf(0.22-h*0.44+f(-0.4,0.35),0.0,0.74))
-				bit("lov",bladpos,Vector3(f(0.34,0.65),0.19,f(0.21,0.38)),c,vrid,1,0.12)
-				bit("lov",bladpos+v*0.32,Vector3(0.27,0.072,0.13),c,vrid*Basis(X,0.62)*Basis(Y,0.95),1,0.17)
-				if k % 2 == 0: bit("lov",bladpos+v*0.45-Y*0.14,Vector3(0.24,0.075,0.14),ton,vrid*Basis(Y,1.46),1,0.17)
+	_lund.bygg(self,ort,nr)
+
+# De två uppdragna takfallen lämnar plats för ljusinsläpp på vinden.
+# Ett gemensamt nät med välvd pannkant, takfot, undertak och puts.
+# Kanten vid u = 0,28 möter bärväggens radie 2,42 m. Taket planar
+# ut vid u = 0,56 ovanför övre stommen med radie 1,48 m (karna/src/gard.rs).
+func _takpunkt(a: float, u: float) -> Vector3:
+	var gavel := 1.44*pow(cos(a),10.0)+0.33*pow(sin(a),8.0)
+	var hojd := 3.37 + gavel*pow(1.0-u,1.8) + u + 1.46*smoothstep(0.13,0.7,u)
+	return Vector3(sin(a),0,cos(a))*3.36*(1.0-u) + Y*hojd
+
+func _takfalt(m: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, ton: Color) -> void:
+	m.set_color(ton)
+	for p in [a,b,c,a,c,d]:
+		m.add_vertex(p)
+
+func _tegeltak() -> ArrayMesh:
+	var m := SurfaceTool.new()
+	m.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var antal := 48
+	for i in antal:
+		var a := TAU*i/antal
+		var b := TAU*(i+1)/antal
+		var fot := _takpunkt(a,0.0)
+		var kant := _takpunkt(b,0.0)
+		var inre := _takpunkt(a,0.28)
+		var granne := _takpunkt(b,0.28)
+		_takfalt(m,fot,kant,kant-Y*0.16,fot-Y*0.16,Color("88432a"))
+		_takfalt(m,fot-Y*0.16,kant-Y*0.16,granne-Y*0.12,inre-Y*0.12,Color("a5653d"))
+		_takfalt(m,inre-Y*0.12,granne-Y*0.12,granne.slide(Y)*0.98+Y*3.1,inre.slide(Y)*0.98+Y*3.1,STONE)
+		for j in 9:
+			# Pannans nedre läpp skuggar raden under. Samma hörn i sidled
+			# ger en tät yta även där taket kröker sig brant över gaveln.
+			var u := 0.106*j
+			var v := 0.106*(j+1)
+			var p := _takpunkt(a,u)
+			var q := _takpunkt(b,u)
+			var r := _takpunkt(a,v)
+			var s := _takpunkt(b,v)
+			var mitt := _takpunkt((a+b)*0.5,u)+Y*0.106
+			var topp := _takpunkt((a+b)*0.5,v)+Y*0.027
+			var c := TILE.lerp(Color("ff9c59"),f(-0.19,0.46))
+			_takfalt(m,p+Y*0.065,r,topp,mitt,c)
+			_takfalt(m,mitt,topp,s,q+Y*0.065,c.darkened(0.08))
+			_takfalt(m,p+Y*0.065,mitt,mitt-Y*0.085,p-Y*0.01,c.darkened(0.24))
+			_takfalt(m,mitt,q+Y*0.065,q-Y*0.01,mitt-Y*0.085,c.darkened(0.3))
+	m.generate_normals()
+	m.index()
+	return m.commit()
+
+func _kvarnlykta() -> void:
+	var p := Vector3(-1.09,2.24,2.56)
+	stav(p+Y*0.44-Z*0.54,p+Y*0.44+Z*0.1,0.04,SHADE)
+	stav(p+Y*0.22-Z*0.54,p+Y*0.44-Z*0.1,0.027,SHADE)
+	ring(p+Y*0.35,0.108,BRASS,Basis(X,PI/2))
+	bit("spets",p+Y*0.22,Vector3(0.19,0.14,0.19),SHADE)
+	bit("stav",p,Vector3(0.13,0.34,0.13),Color("ffb544"),Basis.IDENTITY,3)
+	for j in 4:
+		var kant := p+radie(j*PI*0.5+0.78)*0.132
+		stav(kant-Y*0.18,kant+Y*0.18,0.017,SHADE)
+	bit("stav",p-Y*0.19,Vector3(0.16,0.064,0.16),BRASS,Basis.IDENTITY,2)
+	bit("spets",p-Y*0.31,Vector3(0.043,0.22,0.043),Color("ac3524"))
+
+func _kvarnranka(a: float, hojd: float, langd: float, blom: Color) -> void:
+	var antal := ceili(langd/0.125)
+	var fas := f(0.0,TAU)
+	var gren := Basis(Y,a).z*2.36 + Y*hojd
+	for j in antal:
+		var b := Basis(Y,a+0.035*sin(j*0.91+fas))
+		var led := b.z*2.55 + Y*(hojd-0.125*j)
+		stav(gren,led,0.017,Color("595133"))
+		gren = led
+		for sida in [-1,1]:
+			var p: Vector3 = led+b.x*sida*f(0.045,0.13)
+			var blad := Color("49602a").lerp(Color("acbe48"),f(0.0,1.0))
+			var vinkel := b*Basis(Z,-0.65*sida)*Basis(X,0.83)
+			bit("lov",p,Vector3(0.18,0.044,0.102),blad,vinkel,1,0.032)
+		if (j%3) != 0:
+			var knopp := led + b.z*0.102
+			for i in 4:
+				var v := b*Basis(Z,PI*0.5*i+fas)
+				bit("lov",knopp+v.x*0.065,Vector3(0.081,0.023,0.064),blom,v*Basis(X,PI/2),1,0.022)
+			bit("sten",knopp+b.z*0.021,Vector3.ONE*0.046,BRASS)
 
 func hus() -> void:
-	bit("rund",Y*1.75,Vector3(2.42,3.6,2.42),STONE)
-	bit("rund",Y*0.28,Vector3(2.54,0.58,2.54),Color("b09176"))
-	for h in [0.55,2.87,3.28]:
-		bit("rund",Y*h,Vector3(2.5,0.11,2.5),Color("aa6941"))
+	if not former.has("tegeltak"): former["tegeltak"] = _tegeltak()
+	var accent := Color("ae4238").lerp(Color("e3923b"),f(0.0,0.94))
+	var fog := Color("9a7962")
+	var puts := STONE.lerp(IVORY,f(0.0,0.86))
+	bit("rund",Y*1.6,Vector3(2.42,3.3,2.42),puts)
+	bit("rund",Y*0.28,Vector3(2.45,0.58,2.45),fog)
+	# Förskjutna skift med fri tröskel vid ekporten.
+	for j in 2:
+		for i in 24:
+			var b := Basis(Y,0.42+(TAU-0.84)*(i+0.5)/24.0+0.049*j)
+			var ton := Color("b18c74").lerp(Color("e7ccab"),f(0.0,1.0))
+			bit("box",b.z*2.43+Y*(0.14+j*0.29),Vector3(0.55,0.275,0.15),ton,b)
 	for i in 8:
 		var a := i*PI/4.0
 		var b := Basis(Y,a)
 		var d := b.z
-		var w := 0.51 if i > 0 else 0.79
-		var sill := 1.27 if i > 0 else 0.0
+		var w := 0.48 if i > 0 else 0.79
+		var sill := 1.17 if i > 0 else 0.0
+		var glas := Color("383540") if i%3 else Color("503637")
 		bit("box",d*2.37+Y*(1.15+sill*0.5),Vector3(w*2.,2.3-sill,0.19),SHADE,b)
-		bit("box",d*2.46+Y*(1.15+sill*0.5),Vector3(w*1.74,2.16-sill,0.08),BLUE if i==0 else Color("382f3e"),b)
-		# Mörkt lunettfönster, fem solstrålar och en eklist ovanför varje öppning.
-		bit("rund",d*2.425+Y*2.21,Vector3(w*0.92,0.08,w*0.9),Color("343540"),b*Basis(X,PI/2))
+		bit("box",d*2.46+Y*(1.15+sill*0.5),Vector3(w*1.74,2.16-sill,0.08),glas,b)
+		bit("rund",d*2.425+Y*2.21,Vector3(w*0.92,0.08,w*0.9),glas,b*Basis(X,PI/2))
 		for j in 5:
 			var v := (j+1)*PI/6
 			var nedre := d*2.49+Y*2.22
@@ -174,83 +239,168 @@ func hus() -> void:
 		bit("box",d*2.49+Y*2.22,Vector3(1.96*w,0.093,0.115),SHADE,b)
 		for j in 11:
 			var t := j*PI/10.
-			bit("box",d*2.43+b.x*(cos(t)*w)+Y*(2.25+sin(t)*w),Vector3(0.19,w*0.37,0.23),IVORY,b*Basis(Z,t))
+			var c := puts.lerp(fog,f(0.01,0.32))
+			var bredd := 0.26 if j==5 else 0.195
+			bit("box",d*2.43+b.x*(cos(t)*w)+Y*(2.25+sin(t)*w),Vector3(bredd,w*0.36,0.26),c,b*Basis(Z,t))
+		var n := 3 if i>0 else 6
+		var h := (2.25-sill)/n
 		for s in [-1,1]:
-			bit("box",d*2.43+b.x*w*s+Y*(1.13+sill*0.5),Vector3(0.18,2.25-sill,0.23),IVORY,b)
+			for j in n:
+				var c := puts.lerp(fog,f(0.06,0.33))
+				bit("box",d*2.43+b.x*w*s+Y*(sill+h*(j+0.5)),Vector3(f(0.177,0.209),h-0.012,0.246),c,b)
 		if i > 0:
-			bit("box",d*2.49+Y*1.78,Vector3(0.07,1.16,0.11),BRASS,b)
-			bit("box",d*2.49+Y*1.87,Vector3(0.96,0.07,0.11),BRASS,b)
-			bit("box",d*2.5+Y*1.17,Vector3(1.39,0.17,0.41),SHADE,b)
-			for k in 9:
-				bit("sten",d*2.65+b.x*f(-0.58,0.58)+Y*f(1.22,1.45),Vector3(0.16,0.18,0.18),Color("ca4131") if k%3==0 else Color("678441"))
+			bit("box",d*2.49+Y*1.73,Vector3(0.075,1.12,0.11),Color("bc7e46"),b)
+			bit("box",d*2.49+Y*1.87,Vector3(0.96,0.075,0.11),Color("bc7e46"),b)
+			bit("box",d*2.5+Y*1.12,Vector3(1.32,0.15,0.39),SHADE,b)
+			if i%2:
+				bit("box",d*2.58+Y*1.24,Vector3(1.13,0.18,0.23),Color("a45b37"),b)
+				for k in 8:
+					var punkt := d*2.61+b.x*f(-0.53,0.53)+Y*f(1.29,1.42)
+					bit("sten",punkt,Vector3(0.14,0.11,0.14),Color("688036"))
+					if k%2: bit("sten",punkt+Y*0.095,Vector3.ONE*0.094,accent)
 		else:
-			ring(d*2.55+b.x*0.32+Y*1.07,0.12,BRASS,b*Basis(X,PI/2))
-			for j in 5:
-				bit("box",d*2.505+b.x*(j-2.0)*0.243+Y*1.12,Vector3(0.014,2.1,0.012),Color("1a4550"),b)
-			for h in [0.24,1.96]:
-				bit("box",d*2.52-b.x*0.37+Y*h,Vector3(0.59,0.059,0.045),BRASS,b,2)
-	bit("spets",Y*4.44,Vector3(3.28,2.17,3.28),SHADE)
-	for j in 8:
-		var r := 3.2-j*0.39
-		var n := maxi(9,int(r*15.0))
-		for i in n:
-			var a := TAU*(i+0.5*(j%2))/n
-			var b := Basis(Y,a)
-			var c := TILE.lerp(Color("f59642"),f(-0.21,0.35))
-			bit("box",b.z*r+Y*(3.46+j*0.283),Vector3(TAU*r/n*1.15,0.12,0.56),c,b*Basis(X,0.54))
-			if j==0 and i%3==0: bit("box",b.z*2.79+Y*3.23,Vector3(0.17,0.19,1.18),SHADE,b*Basis(X,0.18))
-	bit("spets",Y*5.96,Vector3(0.69,1.14,0.69),TILE)
-	stav(Y*6.28,Y*6.92,0.073,BRASS)
-	ring(Y*6.84,0.23,BRASS,Basis(X,PI/2))
-	var skorsten := Vector3(-1.5,4.52,-0.4)
-	bit("box",skorsten,Vector3(0.72,2.68,0.72),STONE)
-	bit("box",skorsten+Y*1.34,Vector3(0.89,0.19,0.89),TILE)
+			for j in 7:
+				var ek := Color("683822").lerp(Color("a46232"),f(0.25,1.0))
+				bit("box",Z*2.506+X*(j-3.0)*0.196+Y*1.09,Vector3(0.186,2.16,0.025),ek)
+			for hj in [0.28,1.91]:
+				bit("box",Z*2.535-X*0.39+Y*hj,Vector3(0.6,0.086,0.044),Color("4b3131"))
+				for k in 3:
+					bit("sten",Z*2.56-X*(0.19+k*0.21)+Y*hj,Vector3.ONE*0.028,BRASS,Basis.IDENTITY,2)
+			bit("box",Z*2.536+X*0.35+Y*1.15,Vector3(0.15,0.15,0.044),SHADE,Basis(Z,PI/4))
+			ring(Z*2.583+X*0.35+Y*1.05,0.113,BRASS,Basis(X,PI/2))
+		# En kort sträva vid varje sparre, förankrad mellan fönstren.
+		var sparre := Basis(Y,a+PI/8.0)
+		var takfot := _takpunkt(a+PI/8.0,0.025)-Y*0.16
+		stav(sparre.z*2.39+Y*2.7,takfot,0.074,SHADE)
+		stav(_takpunkt(a+PI/8.0,0.29)-Y*0.15,takfot+sparre.z*0.17,0.097,Color("864426"))
+	for sida in [-1,1]:
+		var ljus: Vector3 = Z*2.44*sida+Y*3.715
+		var runt := Basis(X,PI/2)
+		bit("rund",ljus,Vector3(0.378,0.12,0.378),Color("3b3040"),runt)
+		bit("ring",ljus,Vector3(0.425,0.96,0.425),Color("97542e"),runt)
+		for v in [X,Y]:
+			stav(ljus-v*0.37+Z*sida*0.07,ljus+v*0.37+Z*sida*0.07,0.03,Color("bf7840"))
+	bit("tegeltak",O,Vector3.ONE,Color.WHITE.lerp(Color("ffd292"),f(0.03,0.61)))
+	bit("spets",Y*5.96,Vector3(0.48,0.87,0.48),TILE)
+	stav(Y*6.28,Y*6.75,0.056,BRASS)
+	ring(Y*6.64,0.16,BRASS,Basis(X,PI/2))
+	var skorsten := Vector3(-1.47 if f(0.0,1.0)>0.5 else 1.47,f(4.23,4.93),-0.4)
+	bit("box",skorsten,Vector3(0.68,2.68,0.68),puts)
+	bit("box",skorsten+Y*1.24,Vector3(0.8,0.11,0.8),SHADE)
+	bit("box",skorsten+Y*1.36,Vector3(0.88,0.15,0.88),TILE)
+	_kvarnlykta()
+	for a in [0.425,1.19,4.4,5.75]:
+		_kvarnranka(a,3.17,f(1.16,2.35),IVORY if a>3.0 else accent)
+
+# Svep ett hugget tvärsnitt längs klykan. Samma nät vänds ett halvt
+# varv för den andra sidan. Hinder och klockans axel ligger kvar.
+func _klockbage() -> ArrayMesh:
+	# X, höjd och radie. Lägg midjan utanför draglinans ring.
+	var profil := PackedVector3Array([
+		Vector3(2.0,0.12,0.56),Vector3(2.02,0.49,0.48),
+		Vector3(2.075,0.8,0.429),Vector3(2.092,1.08,0.403),
+		Vector3(2.05,1.46,0.392),Vector3(2.045,1.72,0.388),
+		Vector3(2.112,2.1,0.392),Vector3(2.155,2.44,0.396),
+		Vector3(2.148,2.77,0.387),Vector3(2.084,3.10,0.375),
+		Vector3(1.973,3.44,0.36),Vector3(1.83,3.78,0.345),
+		Vector3(1.68,4.1,0.332),Vector3(1.52,4.39,0.31),
+		Vector3(1.344,4.69,0.278),Vector3(1.14,4.97,0.241),
+		Vector3(0.905,5.25,0.198),Vector3(0.676,5.52,0.148),
+		Vector3(0.497,5.76,0.102),Vector3(0.375,5.98,0.059),
+		Vector3(0.321,6.15,0.012)])
+	var m := SurfaceTool.new()
+	m.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var forra := PackedVector3Array()
+	for i in profil.size():
+		var p := profil[i]
+		var rikt := profil[mini(i+1,profil.size()-1)]-profil[maxi(i-1,0)]
+		var ram := Basis(Quaternion(Y,rikt.slide(Z).normalized()))
+		var rad := PackedVector3Array()
+		for j in 20:
+			var a := TAU*j/20.0
+			# Fördjupningen slutar i en spets på båda sidor om foten.
+			var spar := 0.39*(1.0-smoothstep(1.18,2.22,p.y)) if j%10==5 else 0.0
+			var r := p.z*(1.0-spar+0.013*sin(j*4.18+i*0.79))
+			rad.append(p.slide(Z)+ram*radie(a)*r)
+		if i>0:
+			for j in 20:
+				var k := (j+1)%20
+				var ton := 0.55+0.17*cos(j*2.7)+0.085*sin(j*4.9+i*1.89)
+				var sten := Color("ab9689").lerp(Color("e6d6ba"),ton)
+				if j%10 in [4,5]:
+					sten = sten.lerp(Color("584649"),0.84*(1.0-smoothstep(1.16,2.18,p.y)))
+				m.set_color(sten)
+				for q in [forra[j],forra[k],rad[j],rad[j],forra[k],rad[k]]:
+					m.add_vertex(q)
+		forra = rad
+	m.generate_normals()
+	m.index()
+	return m.commit()
+
+func _klockbeslag(p: Vector3, b: Basis, r: float) -> void:
+	var brons := Color("9b592d")
+	bit("rund",p,Vector3(r,0.222,r),brons,b,2)
+	for sida in [-1,1]:
+		ring(p+b.y*0.105*sida,r+0.035,BRASS,b)
+	for j in 10:
+		var q := p+b*radie(j*TAU/10.0)*r
+		bit("sten",q,Vector3.ONE*0.043,Color("ebbf6f"),b,2)
 
 func _faste() -> void:
 	plats(Vector3(115,330,297))
+	former["klockbage"] = _klockbage()
 	for s in [-1,1]:
 		var fot: Vector3 = X*s*2.0
-		var kna := fot*1.12+Y*2.53
-		var boj := Vector3(s*1.48,4.42,0)
-		var spets := Vector3(1.13*s,6.15,0)
-		stav(fot-Y*0.1,kna,0.57,STONE,"gren")
-		stav(kna-Y*0.23,boj,0.41,STONE,"gren")
-		stav(boj-Y*0.23,spets,0.31,IVORY,"spets")
-		for h in [0.08,0.55,2.45]:
-			stav(fot.lerp(kna,h/2.53),fot.lerp(kna,(h+0.14)/2.53),0.59-h*0.08,BRASS,"stav",2)
-		for side in [-1,1]:
-			var band: Vector3 = Z*side
-			stav(fot.lerp(kna,0.245)+band*0.53,kna+band*0.36,0.042,BRASS,"gren",2)
-			stav(kna+band*0.36,boj+band*0.265,0.035,BRASS,"gren",2)
-			bit("box",kna+band*0.39,Vector3(0.36,0.36,0.089),BLUE,Basis(Z,PI/4))
-			bit("box",kna+band*0.442,Vector3(0.2,0.2,0.03),BRASS,Basis(Z,PI/4),2)
-		for h in [0.18,0.33]:
-			bit("rund",fot+Y*h,Vector3(0.72-h*0.2,0.23,0.72-h*0.2),STONE)
-		ring(boj,0.32,BRASS,Basis(Z,-s*0.28))
+		var ram := Basis(Y,PI if s<0 else 0.0)
+		bit("klockbage",O,Vector3.ONE,Color.WHITE,ram)
+		bit("rund",fot+Y*0.086,Vector3(0.695,0.20,0.695),Color("ae9080"))
+		bit("rund",fot+Y*0.255,Vector3(0.606,0.162,0.606),Color("d4bd9b"))
+		ring(fot+Y*0.34,0.56,Color("a57243"))
+		_klockbeslag(ram*Vector3(1.83,3.78,0),ram*Basis(Z,0.436),0.364)
+		# Träoket vilar i två metallskor. Bandet går över tappen.
+		bit("rund",ram*Vector3(1.14,4.39,0),Vector3(0.171,0.213,0.171),Color("ad6b35"),ram*Basis(Z,PI/2),2)
+		for h in [1.04,1.24]:
+			ring(ram*Vector3(h,4.39,0),0.19,BRASS,ram*Basis(Z,PI/2))
 	stav(Vector3(-1.64,4.39,0),Vector3(1.64,4.39,0),0.131,SHADE)
 	stav(Y*3.23,Y*4.4,0.091,BRASS,"rund",2)
 	ring(Y*4.01,0.22,BRASS,Basis(X,PI/2))
 	# Ihålig klocka. Innerradien vid slagbandet matchar pendelns ytterläge.
 	var lathe := SurfaceTool.new()
 	lathe.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var profil := [Vector2(0.04,3.63),Vector2(0.50,3.49),Vector2(0.67,3.24),Vector2(0.78,2.13),Vector2(1.02,1.62),Vector2(0.905,1.59),Vector2(0.65,2.12),Vector2(0.54,3.16),Vector2(0.03,3.4)]
+	var profil := PackedVector2Array([
+		Vector2(0.04,3.63),Vector2(0.24,3.60),Vector2(0.50,3.49),
+		Vector2(0.611,3.38),Vector2(0.67,3.24),Vector2(0.691,3.08),
+		Vector2(0.718,2.64),Vector2(0.78,2.13),Vector2(0.813,2.01),
+		Vector2(0.90,1.81),Vector2(1.02,1.62),Vector2(0.905,1.59),
+		Vector2(0.65,2.12),Vector2(0.54,3.16),Vector2(0.03,3.4)])
+	# Mörkare gjuthud under vulsterna, blanknött brons längs slagbandet.
+	var toner := PackedColorArray([
+		Color("87512a"),Color("c58545"),Color("ce934e"),Color("b87836"),
+		Color("a9612a"),Color("904823"),Color("c68237"),Color("dea350"),
+		Color("c48438"),Color("a05929"),Color("d48d44"),Color("edaf58"),
+		Color("74452d"),Color("593326"),Color("492c21")])
 	for j in profil.size()-1:
 		for i in 48:
-			for ij in [Vector2i(0,0),Vector2i(1,0),Vector2i(0,1),Vector2i(0,1),Vector2i(1,0),Vector2i(1,1)]:
+			for ij in [Vector2i(0,0),Vector2i(0,1),Vector2i(1,0),Vector2i(0,1),Vector2i(1,1),Vector2i(1,0)]:
 				var a: float = TAU*(i+ij.x)/48.0
 				var p: Vector2 = profil[j+ij.y]
+				lathe.set_color(toner[j+ij.y])
 				lathe.add_vertex(radie(a)*p.x+Y*p.y)
 	lathe.generate_normals()
+	lathe.index()
 	var husk := MeshInstance3D.new()
 	husk.mesh = lathe.commit()
-	husk.material_override = _metall(Color("cb8741"),0.38,0.68)
+	var brons := _metall(Color.WHITE,0.31,0.72)
+	brons.vertex_color_use_as_albedo = true
+	brons.vertex_color_is_srgb = true
+	husk.material_override = brons
 	husk.position = ort.origin
 	add_child(husk)
 	for v in [Vector2(1.61,1.05),Vector2(1.79,0.98),Vector2(3.15,0.71),Vector2(3.28,0.70)]: ring(Y*v.x,v.y)
 	for i in 12:
 		var d := Basis(Y,i*PI/6.0)
 		bit("box",d.z*0.756+Y*2.41,Vector3(0.16,0.16,0.064),BRASS,d*Basis(Z,PI/4),2)
-		stav(d.z*0.675+Y*3.1,d.z*0.756+Y*2.47,0.021,BRASS,"stav",2)
+		stav(d.z*0.692+Y*3.1,d.z*0.756+Y*2.47,0.021,BRASS,"stav",2)
 	stav(Vector3(1.5,1.17,0),Vector3(1.5,4.39,0),0.039,SHADE)
 	ring(Vector3(1.5,1,0),0.2,BRASS,Basis(X,PI/2))
 	add_child(klapp)
@@ -287,57 +437,227 @@ func _metall(c: Color, rough: float, metal: float) -> StandardMaterial3D:
 func _vatten(p: Vector3, storlek: Vector2, lodrat := false) -> void:
 	var yta := PlaneMesh.new()
 	yta.size = storlek
-	yta.subdivide_width = 56
-	yta.subdivide_depth = 8
+	yta.subdivide_width = 64 if lodrat else 224
+	yta.subdivide_depth = 18
 	var nod := MeshInstance3D.new()
 	nod.mesh = yta
 	nod.position = p
 	var mat := ShaderMaterial.new()
 	mat.shader = preload("res://skuggor/back.gdshader")
 	mat.set_shader_parameter("fall",lodrat)
-	if lodrat: nod.rotation.z = PI/2
+	if lodrat:
+		nod.rotation.z = PI/2
+		nod.extra_cull_margin = 5.0
 	nod.material_override = mat
 	nod.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(nod)
 
+# Fasade kanter med olika stora avslag. Vänd samma häll ett halvt varv
+# för att få den stora fasningen på andra sidan utan ytterligare nät.
+func _gatsten() -> ArrayMesh:
+	var m := SurfaceTool.new()
+	m.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var form := PackedVector3Array([
+		Vector3(-0.49,0,-0.26),Vector3(-0.31,0,-0.48),Vector3(0.39,0,-0.50),
+		Vector3(0.49,0,-0.37),Vector3(0.50,0,0.22),Vector3(0.44,0,0.41),
+		Vector3(0.21,0,0.5),Vector3(-0.41,0,0.47),Vector3(-0.5,0,0.36)])
+	for i in form.size():
+		var a := form[i]
+		var b := form[(i+1)%form.size()]
+		var p := a*0.95
+		var q := b*0.95
+		var v := a-Y*(0.012+0.02*absf(a.x+a.z))
+		var w := b-Y*(0.012+0.02*absf(b.x+b.z))
+		m.set_color(Color.WHITE)
+		for punkt in [O,p,q]:
+			m.add_vertex(punkt)
+		m.set_color(Color("f0dfc8"))
+		for punkt in [p,v,w,p,w,q]:
+			m.add_vertex(punkt)
+		m.set_color(Color("b2a397"))
+		for punkt in [v,a-Y*0.094,b-Y*0.094,v,b-Y*0.094,w]:
+			m.add_vertex(punkt)
+	m.generate_normals()
+	m.index()
+	return m.commit()
+
+# Ett nedfallet solblad med samma mittskåra som löven på träden.
+func _solblad() -> ArrayMesh:
+	var m := SurfaceTool.new()
+	m.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var kant := PackedFloat32Array([0.71,0.94,1.0,0.91,0.98,0.62,0.95,0.99,0.94,0.88,0.70])
+	var fran := O
+	for i in kant.size():
+		var v := (i-5.0)*0.17
+		var till := radie(v)*kant[i]+Y*(0.04*(i%2)+0.13*absf(v))
+		if i>0:
+			m.set_color(Color.WHITE.darkened(0.08*(i%2)))
+			for p in [O,fran,till]:
+				m.add_vertex(p)
+		fran = till
+	m.set_color(Color("a56a45"))
+	for p in [-X*0.53, X*0.15-Z*0.036, X*0.15+Z*0.036]:
+		m.add_vertex(p)
+	m.generate_normals()
+	m.index()
+	return m.commit()
+
+func _vagren(p: Vector3, ut: Vector3) -> void:
+	var fot := p+ut*f(0.03,0.22)
+	var ton := Color("967762").lerp(Color("d4b28b"),f(0.0,1.0))
+	if f(0.0,1.0)<0.55:
+		for j in 3:
+			var r := f(0.044,0.128)
+			bit("sten",fot+radie(j*2.4)*f(0.02,0.23),Vector3(r*1.48,r*0.72,r),ton,Basis(Y,j))
+	if f(0.0,1.0)<0.68:
+		var rot := fot+ut*0.112
+		for j in 8:
+			var b := Basis(Y,j*2.4)*Basis(Z,f(0.45,1.29))
+			var h := f(0.062,0.193)
+			var c := Color("878b32").lerp(Color("ffd875"),f(0.12,0.76))
+			bit("lov",rot+b.x*h,Vector3(h,0.018,0.034),c,b,1,0.023)
+		if f(0.0,1.0)<0.24:
+			var topp := rot+Y*0.31
+			stav(rot,topp,0.012,Color("79803b"))
+			for j in 4:
+				bit("sten",topp-Y*j*0.034+radie(j*2.4)*0.024,Vector3(0.032,0.045,0.032),Color("bc98dc"))
+
 func _stig(a: Vector3,b: Vector3,bredd: int) -> void:
+	if not former.has("gatsten"):
+		former["gatsten"] = _gatsten()
+		former["solblad"] = _solblad()
 	var d := (b-a).normalized()
 	var sida := Y.cross(d)
-	var n := int(a.distance_to(b)/0.68)
+	var n := roundi(a.distance_to(b)/0.62)
+	var steg := a.distance_to(b)/n
+	var halv := bredd*0.405
+	var bas := Basis(sida,Y,d)
 	for i in n:
-		var p := a.lerp(b,float(i)/n)
+		var p := a.lerp(b,float(i)/n)+sida*(0.48*sin(i*0.23))
 		if absf(p.z-307.)<1.78: continue
-		var m := 0.6*sin(i*0.25)
-		for j in bredd:
-			var q := p+sida*(j-bredd*0.5+0.5+m)*0.81
-			var c := STONE.lerp(Color("a78166"),f(0.,0.46))
-			bit("box",q+Y*f(0.,0.01),Vector3(f(0.76,0.82),0.127,f(0.66,0.71)),c,Basis(Y,atan2(d.x,d.z)+f(-0.027,0.027)))
-			if j==0 or j==bredd-1:
-				var pos := q+sida*(0.6 if j>0 else -0.6)
-				bit("sten",pos,Vector3(f(0.12,0.3),f(0.07,0.16),0.35),c,Basis(Y,f(-0.28,0.28)))
+		# Packad sand syns mellan hällarna. De bärande markhöjderna är oförändrade.
+		bit("box",p+Y*f(0.006,0.012),Vector3(2.0*halv-0.18,0.042,steg+0.16),Color("bc9874"),bas)
+		var antal := bredd+(i%2)
+		var vanster := -halv+f(-0.103,0.083)
+		for j in antal:
+			var hoger := halv*(2.0*(j+1)/antal-1.0)+f(-0.14,0.14)
+			var mitt := 0.5*(vanster+hoger)
+			# En svagt böjd fog följer raden in i nästa häll. Varje rad
+			# får sin egen riktning, så raka skarvar tar slut vid nästa fog.
+			var vag := i*1.38+mitt*1.72
+			var q := p+sida*mitt+d*(0.071*sin(vag))+Y*f(0.056,0.071)
+			var vrid := bas*Basis(Y,-0.12*cos(vag)+f(-0.038,0.038)+(PI if (i+j)%3==0 else 0.0))
+			var kant := (j==0 or j==antal-1)
+			var c := Color("f5debb").lerp(Color("b98976"),f(0.03,0.58))
+			if kant: c = c.lerp(Color("9e806e"),f(0.05,0.32))
+			bit("gatsten",q,Vector3(hoger-vanster+0.019,1.0,steg+0.023),c,vrid)
+			if kant:
+				var rikt := sida*(-1.0 if j==0 else 1.0)
+				_vagren(p+rikt*halv,rikt)
+			# Vinden samlar de flesta bladen vid sidan av gångstråket.
+			if f(0.0,1.0)<(0.51 if kant else 0.19):
+				var hog := q+sida*mitt*0.094+Y*0.006
+				for k in (3 if kant else 1):
+					var r := f(0.081,0.173)
+					var lov := Color("df4420").lerp(Color("ffce32"),f(0.,1.0))
+					bit("solblad",hog+radie(k*2.4)*f(0.,0.19)+Y*0.002*k,Vector3.ONE*r,lov,Basis(Y,f(0.0,TAU)))
+			vanster = hoger
+
+# Flata hällar med nedsliten kant. Ovansidan är plan så att de fyra
+# bärande stenarnas fotfäste stämmer med servern även nära kanten.
+func _hall() -> ArrayMesh:
+	var yta := SurfaceTool.new()
+	yta.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var kant := PackedVector3Array()
+	for i in 9:
+		var a := i*TAU/9.0
+		var d := radie(a+0.086*sin(a*3.0))
+		kant.append(d*(1.0+0.041*cos(a*4.0)))
+	for i in 9:
+		var a := kant[i]
+		var b := kant[(i+1)%9]
+		var v := a*0.81+Y
+		var w := b*0.81+Y
+		var m := a+Y*(0.62+0.08*a.z)
+		var n := b+Y*(0.62+0.08*b.z)
+		for q in [Y,v,w, v,m,w, w,m,n, m,a-Y,n, n,a-Y,b-Y]:
+			yta.add_vertex(q)
+	yta.generate_normals()
+	yta.index()
+	return yta.commit()
+
+func _backbotten() -> void:
+	# Lägg mörk sand över den gröna markytan. Gruset ligger helt under
+	# vattnet och har en egen färgskala skild från Pibbles lösa stenar.
+	bit("box",Vector3(120,330.015,307),Vector3(67.59,0.055,3.0),Color("355955"))
+	bygg_del("Sand",320,false)
+	for i in 1580:
+		var x := f(87.55,152.45)
+		var z := f(-1.39,1.39)
+		var r := f(0.055,0.20)*(0.83+0.22*sin(1.7*x+z))
+		var c := Color("244348").lerp(Color("ac995c"),f(0.03,0.94))
+		bit("sten",Vector3(x,330.045,307.+z),Vector3(r,0.024+r*0.15,r*0.69),c,Basis(Y,f(-0.88,0.88)))
+	bygg_del("Backbotten",82,false)
+
+func _vass(p: Vector3) -> void:
+	var farg := Color("73903a").lerp(Color("e5bd45"),f(0.0,0.84))
+	for i in 12:
+		var a := i*2.4
+		var h := f(0.19,0.46)
+		var rot := Basis(Y,-a)*Basis(Z,f(0.68,1.35))
+		var fot := p+radie(a)*f(0.0,0.18)
+		bit("lov",fot+rot.x*h*0.47,Vector3(h*0.53,0.017,f(0.021,0.037)),farg,rot,1,0.037)
+	if f(0.,1.) < 0.36:
+		var topp := p+Y*f(0.45,0.69)+X*f(-0.19,0.19)
+		stav(p,topp,0.012,Color("79803b"),"gren")
+		stav(topp,topp+(topp-p)*0.20,0.024,Color("9d562d"))
 
 func _strand() -> void:
 	plats(O)
+	former["hall"] = _hall()
+	_backbotten()
 	_vatten(Vector3(120,330.12,307),Vector2(67.6,3.0))
-	for sida in [-1,1]:
+	for sida: int in [-1,1]:
 		_vatten(Vector3(120+sida*33.8,308.12,307),Vector2(44,3.02),true)
-		for i in 108:
-			var x := 87.6+i*0.605
-			if (x>108.3 and x<111.6) or (x>112.8 and x<118.2) or (x>123.0 and x<126.0): continue
-			var p := Vector3(x,330.04,307+sida*f(1.43,1.71))
-			var c := Color("958977").lerp(STONE,f(0.0,0.82))
-			bit("sten",p,Vector3(f(0.33,0.62),f(0.17,0.48),f(0.3,0.51)),c,Basis(Y,f(0,6)))
-			if i%2==0:
-				bit("klot",p+Y*0.22,Vector3(0.4,0.16,0.31),Color("819140"),Basis.IDENTITY,1,0.02)
+		for i in 112:
+			var x := 87.9+i*0.577+f(-0.10,0.10)
+			if x>108.4 and x<111.6: continue
+			var vad := (x>116.3 and x<117.95) or (x>123. and x<126.)
+			var bo := sida==1 and x>112.8 and x<116.3
+			var p := Vector3(x,330.016,307+sida*(1.53+sin(x*1.9)*0.085))
+			var c := Color("746363").lerp(STONE,f(0.06,0.76))
+			var h := f(0.1,0.32)*(0.77+0.36*sin(x*1.72))
+			if vad or bo: h = f(0.044,0.078)
+			bit("hall",p,Vector3(f(0.38,0.61),h,f(0.31,0.45)),c,Basis(Y,f(-0.38,0.38)))
+			for j in 3:
+				var r := f(0.057,0.19)
+				var q := p+X*f(-0.39,0.39)-Z*sida*f(0.27,0.55)
+				bit("sten",q,Vector3(r*1.2,r*0.72,r),c.darkened(f(0.2,0.5)),Basis(Y,f(0,6)))
+			if vad or bo: continue
+			if i%3==0:
+				_vass(p+Z*sida*0.32+X*0.23)
+			if h>0.17 and i%2==0:
+				for j in 4:
+					var q := p+Y*(h-0.017)+radie(j*2.4)*0.14
+					bit("sten",q,Vector3(0.18,0.062,0.13),Color("83913a").darkened(f(0.,0.36)))
 	for i in 4:
-		bit("stav",Vector3(117.+0.21*(i%2),330.09,305.8+i*0.8),Vector3(0.58,0.30,0.45),IVORY,Basis(Y,f(-0.25,0.25)))
+		var q := Vector3(117.+0.21*(i%2),330.09,305.8+i*0.8)
+		var b := Basis(Y,f(-0.18,0.18))
+		bit("hall",q,Vector3(0.52,0.15,0.46),STONE.lerp(Color("b29473"),f(0.14,0.38)),b)
+		bit("hall",q-Y*0.027,Vector3(0.536,0.073,0.485),Color("746038"),b)
 	for i in 12:
-		bit("box",Vector3(110,330.23,305.04+i*0.355),Vector3(f(2.4,2.64),0.18,0.34),Color("a05a32").lerp(BRASS,f(0.,0.28)))
+		var p := Vector3(110,330.23,305.04+i*0.355)
+		bit("box",p,Vector3(f(2.4,2.64),0.18,0.34),Color("975833").lerp(BRASS,f(0.,0.28)))
+		for s in [-1,1]:
+			bit("stav",p+X*s*0.95+Y*0.092,Vector3(0.032,0.013,0.032),Color("53322c"))
 	for s in [-1,1]:
 		for z in [305.1,308.9]:
 			var p := Vector3(110.+s*1.19,330.,z)
 			stav(p,p+Y*0.98,0.091,SHADE)
 			ring(p+Y*0.88,0.113)
+			bit("gren",p+Y*1.015,Vector3(0.13,0.081,0.13),BRASS,Basis.IDENTITY,2)
+			for j in 3: ring(p+Y*(0.58+j*0.035),0.106,Color("ddb679"))
+		stav(Vector3(110.+s*0.95,330.11,305.0),Vector3(110.+s*0.95,330.11,309.0),0.088,SHADE)
 		stav(Vector3(110.+s*1.19,330.76,305.1),Vector3(110.+s*1.19,330.76,308.9),0.063,SHADE)
 	_stig(Vector3(112,330,330),Vector3(109.8,330,308.6),4)
 	_stig(Vector3(110,330,305.3),Vector3(116,330,295),4)
@@ -481,6 +801,7 @@ func bygg(v: Varldsvy) -> void:
 	bygg_del("Gard",490)
 	_schakt()
 	_vattenskalar()
+	preload("res://skript/drakar.gd").new().bygg(self,v)
 	add_child(blad)
 	blad.position = Vector3(115,334,306)
 	blad.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX

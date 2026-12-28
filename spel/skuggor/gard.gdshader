@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode cull_disabled;
+render_mode cull_disabled, world_vertex_coords;
 global uniform vec2 vind;
 global uniform float rorelse;
 varying vec3 world;
@@ -15,7 +15,7 @@ float grain(vec2 p) {
     return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.)),f.x),f.y);
 }
 void vertex() {
-    world=(MODEL_MATRIX*vec4(VERTEX,1.)).xyz;
+    world=VERTEX;
     material=INSTANCE_CUSTOM.x;
     tint=COLOR.rgb;
     if (material>0.8 && material<1.2) {
@@ -23,7 +23,7 @@ void vertex() {
         float wave=sin(a)*0.55+sin(a*1.4+world.y*2.7)*0.19+0.65;
         vec3 sway=vec3(vind.x*wave,sin(a*2.1)*length(vind)*0.22,vind.y*wave);
         world+=sway*rorelse*INSTANCE_CUSTOM.y;
-        VERTEX=(inverse(MODEL_MATRIX)*vec4(world,1.)).xyz;
+        VERTEX=world;
     }
 }
 void fragment() {

@@ -482,20 +482,36 @@ impl Sim {
         let luft = if !matches!(e.k.lage, Lage::Mark | Lage::Rulla) && e.k.vel.y < -3.0 { 1.5 } else { 1.0 };
         let traffade = !mal.is_empty();
         for (id, d) in mal { let mut f = Effekt::ny(id, e); f.skada = SLAGSKADA[i] * eg.skada * mot * luft; f.tyngd = if i == 2 || mot > 1.0 || luft > 1.0 { 2.0 } else { 1.0 }; f.knuff = vec3(d.x, 0.25, d.y) * if i == 2 { 7.0 } else { 2.0 }; self.eff.push(f); }
-        // Träd och sten ger material efter tre slag
+        // Träd och sten ger material efter en hel slagserie.
         if !traffade && e.rum == 0 && e.spelare() {
-            let mut o: Option<Obj> = None;
-            self.varld.objekt_nara(p, 4.0, |b| if b.ger().is_some() && !self.borta.contains_key(&b.id) { let d = vec2(b.pos.x - p.x, b.pos.z - p.z); if d.length() < 1.9 + b.s * 1.1 && d.normalize_or_zero().dot(fram) > 0.2 && o.is_none_or(|q| q.pos.distance(p) > b.pos.distance(p)) { o = Some(*b); } });
-            if let Some(b) = o {
+            let hand = verktyg::kroppsbas(p, s.rider.map(|r| r.0)) + Vec3::Y;
+            let mut narmast: Option<(f32, Obj, Sak, Vec3)> = None;
+            // Sökningen delar X/Z-rutor mellan mark och öar. Mät från
+            // handen till närmaste punkt på den synliga delen av kroppen.
+            // Fem meter täcker också 1,9 m slaglängd plus största stenradien.
+            self.varld.objekt_nara(hand, 5.0, |b| {
+                if self.borta.contains_key(&b.id) { return; }
+                let (Some(sak), Some(h)) = (b.ger(), b.hinder()) else { return };
+                let (avst, ut) = h.avst(hand.x, hand.z);
+                if (-ut).dot(fram) <= 0.2 { return; }
+                // Kollisionskroppens nedre 1,5 m sitter under marken.
+                let kant = hand.with_y(hand.y.clamp(b.pos.y, h.y1))
+                    - vec3(ut.x, 0.0, ut.y) * avst.max(0.0);
+                let d2 = hand.distance_squared(kant);
+                if d2 < 1.9 * 1.9 && narmast.is_none_or(|q| d2 < q.0) {
+                    narmast = Some((d2, *b, sak, kant));
+                }
+            });
+            if let Some((_, b, sak, kant)) = narmast {
                 if s.skord.0 != b.id { s.skord = (b.id, 0); }
                 s.skord.1 += if i == 2 { 2 } else { 1 };
-                self.handelse(e.rum, b.pos, 0, Hande::Small { pos: b.pos + Vec3::Y, vad: Handelse::Inget });
+                self.handelse(e.rum, kant, 0, Hande::Small { pos: kant, vad: Handelse::Inget });
                 if s.skord.1 >= 4 {
                     s.skord = (0, 0);
                     self.borta.insert(b.id, self.tid + 180.0); self.borta_nytt.push((b.id, 180.0));
-                    let mut saker = vec![(b.ger().unwrap(), 2)];
-                    if b.ger() == Some(Sak::Tra) { saker.push((Sak::Bar, 1)); }
-                    if b.ger() == Some(Sak::Sten) && let Some(r) = region_vid(vec2(p.x, p.z)) { saker.push((VARA[r], 1)); }
+                    let mut saker = vec![(sak, 2)];
+                    if sak == Sak::Tra { saker.push((Sak::Bar, 1)); }
+                    if sak == Sak::Sten && let Some(r) = region_vid(vec2(p.x, p.z)) { saker.push((VARA[r], 1)); }
                     self.op.push(Op::Fynd { till: e.id, saker, orsak: "skörd".into() });
                 }
             }
@@ -1311,6 +1327,42 @@ mod test {
         assert!(s.falt.values().all(|f| f.f != Falt::Eld) && s.falt.values().any(|f| f.f == Falt::Anga));
     }
     fn person(id: u64, folk: u8, p: Vec3) -> Varelse { let mut e = Varelse::ny(id, Sort::Spelare, 0, p); e.sp = Some(Box::new(Sp::ny(JagMer { namn: format!("P{id}"), folk, valt: true, ..Default::default() }, 1, 2, 3))); e.nystat(0.0); e }
+    #[test]
+    fn skord_kraver_att_slaget_nar_stammen_i_tre_dimensioner() {
+        let mut sim = Sim::ny(0);
+        let (x, z, y, r) = OAR[0];
+        let mut trad = None;
+        sim.varld.objekt_nara(vec3(x, y, z), r, |b| {
+            if b.sort == Objekt::Lov && (b.pos.y - y).abs() < 1.0 {
+                trad = Some(*b);
+            }
+        });
+        let trad = trad.expect("Kite's End har ett fällbart träd");
+        let stam = trad.hinder().unwrap();
+        let nara = trad.pos - Vec3::Z * (stam.r + 0.8);
+        let mut e = person(7, 0, nara);
+        let mut sp = e.sp.take().unwrap();
+        let eg = sp.eg();
+        let ind = Indata { yaw: 0.0, ..Default::default() };
+        // Rakt under ön, strax under rötterna, över kronan och för långt bort i sidled.
+        for p in [nara - Vec3::Y * 300., nara - Vec3::Y * 3.,
+                  nara.with_y(stam.y1 + 6.), trad.pos - Vec3::Z * (stam.r + 2.1)] {
+            e.k.pos = p;
+            sim.slagtraff(&mut e, &mut sp, &eg, &ind);
+            assert_eq!(sp.skord, (0, 0), "slag från {p:?}");
+            assert!(sim.hande.is_empty() && sim.op.is_empty());
+        }
+        // Samma stam kan träffas både högt uppe och nere vid marken.
+        e.k.pos = nara.with_y(stam.y1 - 1.0);
+        sim.slagtraff(&mut e, &mut sp, &eg, &ind);
+        assert_eq!(sp.skord, (trad.id, 1));
+        assert!((sim.hande[0].1.y - stam.y1).abs() < 0.01);
+        e.k.pos = nara;
+        for _ in 0..3 { sim.slagtraff(&mut e, &mut sp, &eg, &ind); }
+        assert!(sim.borta.contains_key(&trad.id));
+        assert!(matches!(sim.op.as_slice(), [Op::Fynd { till: 7, saker, .. }]
+            if saker.contains(&(Sak::Tra, 2))));
+    }
     #[test]
     fn anga_laker_van_som_fiende() {
         let p = gras(); let mut s = Sim::ny(0); s.tid = 6010.0;

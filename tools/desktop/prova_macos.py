@@ -16,6 +16,7 @@ from build_macos import APP
 PROV = {
     "klient": (["klient"], 1145, "inga gamla inbjudningar efter utloggning"),
     "lek": (["lek"], 7, "gräsbrand ger uppvind på samma plats"),
+    "norr": (["norr"], 3, "glidflykt till (91.0, 355.0, 158.0)"),
     "sal": (["resa", "tempo=2", "sal"], 20, "pelaren i Kharoven vaknade"),
     "leth": (["resa", "tempo=2", "leth"], 27, "såld vara borta även efter ny omstart"),
 }
@@ -46,7 +47,7 @@ def hel_resa(logg):
 
 def godkant(namn, logg):
     _, minst, slut = PROV[namn]
-    typ = {"klient": "KLIENTPROV", "lek": "LEKPROV"}.get(namn, "RESEPROV")
+    typ = {"klient": "KLIENTPROV", "lek": "LEKPROV", "norr": "NORR"}.get(namn, "RESEPROV")
     resultat = re.findall(rf"^{typ} KLART: (\d+) av (\d+) krav$", logg, re.M)
     return (len(resultat) == 1 and int(resultat[0][0]) == int(resultat[0][1]) >= minst
             and "  ok  " + slut in logg
