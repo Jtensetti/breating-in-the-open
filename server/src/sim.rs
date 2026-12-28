@@ -94,6 +94,8 @@ impl Varelse {
         if self.sort == Sort::Urandan { f = f & !flagga::STEL | if self.oppen > 0.0 { flagga::STEL } else { 0 }; }
         if let Some(s) = &self.sp { if s.parera > 0.0 { f |= bitar::PARERAR; } if s.ater > 0.0 { f |= bitar::ATER; } }
         let mut fas = 0;
+        // Så att andra ser mina slag
+        if let Some(s) = &self.sp && s.slagvila > 0.0 { f |= (s.kombo as u16 % 3 + 1) << bitar::ATTACK; fas = (s.slagvila * 30.0) as u8; }
         if let Some((a, kvar)) = self.attack { f |= (a as u16 + 1) << bitar::ATTACK; fas = (kvar * 30.0).clamp(0.0, 255.0) as u8; }
         if let Some(s) = self.sparr { f |= (s as u16 + 1) << bitar::SPARR; }
         (f, fas)

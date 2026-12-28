@@ -1,0 +1,15 @@
+shader_type spatial;
+render_mode unshaded, depth_draw_never, cull_disabled, shadows_disabled;
+uniform vec3 farg : source_color = vec3(1.0, 0.33, 0.18);
+varying vec4 c;
+void vertex() { c = COLOR; }
+void fragment() {
+	if (c.b > 0.5) { // bränd, blöt eller brinnande mark
+		vec2 p = abs(c.rg - 0.5) * 2.0; float a = 1.0 - smoothstep(0.55, 1.0, max(p.x, p.y));
+		ALBEDO = c.a > 0.4 ? vec3(0.012, 0.01, 0.01) : vec3(0.02, 0.05, 0.08); ALPHA = c.a * mix(0.75, 1.0, a);
+	} else {
+		float fyll = step(c.r, c.a); float kant = smoothstep(0.93, 0.98, c.r) + smoothstep(0.93, 0.98, c.g);
+		float front = smoothstep(0.05, 0.0, abs(c.r - c.a));
+		ALBEDO = mix(farg, vec3(1.0, 0.9, 0.6), front); ALPHA = clamp(0.13 + fyll * 0.24 + kant * 0.55 + front * 0.5, 0.0, 0.92);
+	}
+}

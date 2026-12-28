@@ -1,0 +1,65 @@
+//! Hjälp för att lämna över trianglar och instanser till Godot.
+use crate::bygg::Nat;
+use godot::classes::mesh::{ArrayFormat, ArrayType, PrimitiveType};
+use godot::classes::multi_mesh::TransformFormat;
+use godot::classes::{ArrayMesh, Material, MultiMesh, MultiMeshInstance3D, Node3D};
+use godot::obj::EngineBitfield;
+use godot::prelude::*;
+use karna::Vec3;
+
+pub fn v3(p: Vec3) -> Vector3 { Vector3::new(p.x, p.y, p.z) }
+pub fn g3(p: Vector3) -> Vec3 { Vec3::new(p.x, p.y, p.z) }
+fn pv(p: &[Vec3]) -> PackedVector3Array { p.iter().map(|&p| v3(p)).collect() }
+fn pf(f: &[[f32; 4]]) -> PackedColorArray { f.iter().map(|c| Color::from_rgba(c[0], c[1], c[2], c[3])).collect() }
+fn tom() -> VarArray { let mut a = VarArray::new(); a.resize(ArrayType::MAX.ord() as usize, &Variant::nil()); a }
+
+pub fn nat(n: &Nat) -> Gd<ArrayMesh> {
+    let mut a = tom();
+    a.set(ArrayType::VERTEX.ord() as usize, &pv(&n.p).to_variant());
+    a.set(ArrayType::NORMAL.ord() as usize, &pv(&n.n).to_variant());
+    // Färgen ligger i CUSTOM1, för COLOR gångras med varje figurs egen färg innan skuggaren ser den
+    a.set(ArrayType::CUSTOM1.ord() as usize, &n.f.iter().flatten().map(|c| (c * 255.0) as u8).collect::<PackedByteArray>().to_variant());
+    a.set(ArrayType::TEX_UV.ord() as usize, &n.uv.iter().map(|u| Vector2::new(u[0], u[1])).collect::<PackedVector2Array>().to_variant());
+    a.set(ArrayType::CUSTOM0.ord() as usize, &n.led.iter().flatten().copied().collect::<PackedFloat32Array>().to_variant());
+    let mut m = ArrayMesh::new_gd();
+    // CUSTOM0 som fyra flyttal: format 7 på plats 13
+    m.add_surface_from_arrays_ex(PrimitiveType::TRIANGLES, &a).flags(ArrayFormat::from_ord(7 << 13)).done();
+    m
+}
+pub fn yta(p: &[Vec3], n: Option<&[Vec3]>, f: &[[f32; 4]], ix: Option<&[i32]>) -> Gd<ArrayMesh> {
+    let mut a = tom();
+    a.set(ArrayType::VERTEX.ord() as usize, &pv(p).to_variant());
+    let upp: Vec<Vec3>; let n = match n { Some(n) => n, None => { upp = vec![Vec3::Y; p.len()]; &upp } };
+    a.set(ArrayType::NORMAL.ord() as usize, &pv(n).to_variant());
+    a.set(ArrayType::COLOR.ord() as usize, &pf(f).to_variant());
+    if let Some(ix) = ix { a.set(ArrayType::INDEX.ord() as usize, &PackedInt32Array::from(ix).to_variant()); }
+    let mut m = ArrayMesh::new_gd();
+    if !p.is_empty() { m.add_surface_from_arrays(PrimitiveType::TRIANGLES, &a); }
+    m
+}
+/// Riktning (yaw), storlek och plats som tolv tal.
+pub fn plats(b: &mut Vec<f32>, p: Vec3, yaw: f32, s: f32) { let (si, c) = yaw.sin_cos(); b.extend([c * s, 0.0, si * s, p.x, 0.0, s, 0.0, p.y, -si * s, 0.0, c * s, p.z]); }
+
+/// Alla figurer av samma form ritas i ett enda anrop.
+pub struct Grupp { pub mm: Gd<MultiMesh>, pub nod: Gd<MultiMeshInstance3D>, pub buf: Vec<f32>, tak: usize }
+pub const TAL: usize = 20;
+impl Grupp {
+    pub fn ny(foralder: &mut Gd<Node3D>, mesh: &Gd<ArrayMesh>, mat: &Gd<Material>, skugga: bool) -> Self {
+        let mut mm = MultiMesh::new_gd();
+        mm.set_transform_format(TransformFormat::TRANSFORM_3D); mm.set_use_colors(true); mm.set_use_custom_data(true); mm.set_mesh(mesh);
+        let mut nod = MultiMeshInstance3D::new_alloc();
+        nod.set_multimesh(&mm); nod.set_material_override(mat);
+        nod.set_custom_aabb(Aabb::new(Vector3::new(-4000.0, -2000.0, -4000.0), Vector3::new(8000.0, 4000.0, 8000.0)));
+        if !skugga { nod.set_cast_shadows_setting(godot::classes::geometry_instance_3d::ShadowCastingSetting::OFF); }
+        foralder.add_child(&nod);
+        Grupp { mm, nod, buf: vec![], tak: 0 }
+    }
+    pub fn lagg(&mut self, p: Vec3, yaw: f32, s: f32, farg: [f32; 4], egen: [f32; 4]) { plats(&mut self.buf, p, yaw, s); self.buf.extend(farg); self.buf.extend(egen); }
+    pub fn skicka(&mut self) {
+        let n = self.buf.len() / TAL;
+        if n > self.tak { self.tak = n.next_power_of_two().max(8); self.mm.set_instance_count(self.tak as i32); }
+        self.mm.set_visible_instance_count(n as i32);
+        if n > 0 { self.buf.resize(self.tak * TAL, 0.0); self.mm.set_buffer(&PackedFloat32Array::from(self.buf.as_slice())); }
+        self.buf.clear();
+    }
+}

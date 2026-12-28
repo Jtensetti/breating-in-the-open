@@ -11,3 +11,4 @@ crate-type = ["cdylib"]
 [dependencies]
 karna = { path = "../karna" }
 godot = "0.5.6"
+serde_json = "1"

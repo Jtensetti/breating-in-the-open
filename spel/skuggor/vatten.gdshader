@@ -1,0 +1,31 @@
+shader_type spatial;
+render_mode cull_disabled, depth_draw_opaque, shadows_disabled;
+#include "ljus.gdshaderinc"
+global uniform vec2 vind;
+uniform vec3 himmel : source_color = vec3(0.55, 0.78, 0.92);
+varying vec3 varld;
+float h2(vec2 p) { p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
+float brus(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y); }
+void vertex() { varld = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; VERTEX.y += sin(varld.x * 0.35 + TIME * 1.1) * 0.05 + sin(varld.z * 0.27 - TIME * 0.9) * 0.05; }
+void fragment() {
+	float djup = COLOR.r;
+	vec2 p = varld.xz; vec2 v = vind * 0.25;
+	float e = 0.25;
+	float a = brus(p * 0.5 + v * TIME) + brus(p * 1.3 - v.yx * TIME * 1.4) * 0.5;
+	float ax = brus((p + vec2(e, 0)) * 0.5 + v * TIME) + brus((p + vec2(e, 0)) * 1.3 - v.yx * TIME * 1.4) * 0.5;
+	float az = brus((p + vec2(0, e)) * 0.5 + v * TIME) + brus((p + vec2(0, e)) * 1.3 - v.yx * TIME * 1.4) * 0.5;
+	vec3 n = normalize(vec3((a - ax) * 0.55, 1.0, (a - az) * 0.55));
+	vec3 titt = normalize(CAMERA_POSITION_WORLD - varld);
+	float fres = pow(1.0 - clamp(dot(n, titt), 0.0, 1.0), 3.0);
+	vec3 grund = lin(vec3(0.33, 0.74, 0.72)), djupt = lin(vec3(0.06, 0.31, 0.44));
+	vec3 f = mix(grund, djupt, smoothstep(0.0, 0.75, djup));
+	float skum = smoothstep(0.13, 0.02, djup + (a - 0.75) * 0.06 + sin(TIME * 0.8 + varld.x * 0.2 + varld.z * 0.13) * 0.012) * step(0.0001, djup);
+	f = mix(f, lin(himmel), fres * 0.65);
+	f = mix(f, vec3(0.9), skum * 0.75);
+	// Solglitter
+	float g = smoothstep(1.12, 1.3, a) * (1.0 - smoothstep(60.0, 260.0, length(varld - CAMERA_POSITION_WORLD)));
+	ALBEDO = f + g * 0.22;
+	NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);
+	ALPHA = clamp(0.5 + djup * 0.6 + fres * 0.4 + skum, 0.0, 0.96);
+	ROUGHNESS = 0.12; SPECULAR = 0.6;
+}

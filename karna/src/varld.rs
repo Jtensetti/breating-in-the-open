@@ -169,11 +169,13 @@ pub fn hojd_under(x: f32, z: f32) -> f32 {
 }
 thread_local! { static VAGAR: Vec<(Vec2, Vec2)> = vagar(); }
 
+/// Avstånd till närmaste väg.
+pub fn vag_avst(p: Vec2) -> f32 { VAGAR.with(|v| v.iter().map(|&(a, b)| segavst(p, a, b)).fold(1e9, f32::min)) }
 pub fn region_vid(p: Vec2) -> Option<usize> { (0..4).find(|&i| p.distance(REGION[i].mitt) < 400.0) }
 /// Hur starkt varje region präglar platsen, 0–1.
 pub fn pragel(p: Vec2) -> [f32; 4] { std::array::from_fn(|i| mjuk(430.0, 330.0, p.distance(REGION[i].mitt))) }
 
-fn mark_typ(x: f32, z: f32, h: f32, ny: f32) -> Mark {
+pub fn mark_typ(x: f32, z: f32, h: f32, ny: f32) -> Mark {
     let p = vec2(x, z);
     let w = pragel(p);
     if h < 0.0 { return Mark::Vatten; }

@@ -1,0 +1,351 @@
+extends Control
+## Allt som ritas ovanpå världen under spelets gång. En enda yta, inga noder per figur.
+
+var spel: Node3D
+var status := ""
+var bildtid := 0.0
+var boss: Dictionary = {}
+var siffror := []      # skadesiffror: [plats, text, farg, tid, stor]
+var rader := []        # händelser och chatt: [text, farg, tid]
+var pratare := ["", "", 0.0]
+var skylt := ["", "", 0.0]   # platsens namn när du kommer dit
+var plats := ""
+var hpvisad := 0.0
+var skadad := 0.0
+var gjort := {}        # vilka av de första råden som är avklarade
+var inter := preload("res://typsnitt/Inter-Medium.otf")
+var fet := preload("res://typsnitt/Inter-Bold.otf")
+var titel := preload("res://typsnitt/Caladea-Bold.ttf")
+const EL := [Color("e8fff8"), Color("ff8a2a"), Color("4fb8e8"), Color("bfeeff"), Color("c89aff")]
+const FOLK := [Color("e8663f"), Color("3fb0d6"), Color("9cc0fa"), Color("b07be6"), Color("dcbc62")]
+const MORK := Color(0.05, 0.07, 0.11, 0.62)
+const LJUS := Color("f7f0df")
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+func rensa() -> void:
+	siffror = []; rader = []; boss = {}; pratare = ["", "", 0.0]; plats = ""; gjort = {}
+func rad(t: String, f := LJUS) -> void:
+	rader.append([t, f, 9.0])
+	if rader.size() > 60: rader.pop_front()
+func traff(h: Dictionary) -> void:
+	if h.jag and h.skada > 0: skadad = 0.35
+	if h.skada <= 0 and h.vad != 10: return
+	var f := Color("ff7a66") if h.jag else (Color("ffd36b") if h.kritisk else LJUS)
+	siffror.append([h.pos + Vector3(randf_range(-0.3, 0.3), 0, randf_range(-0.3, 0.3)), str(h.skada) if h.skada > 0 else "—", f, 0.9, h.kritisk])
+	if siffror.size() > 40: siffror.pop_front()
+func sag(n: String, arg: Array) -> void:
+	var s := Text.sprak
+	var tb: Dictionary = spel.tabeller
+	var a := arg.duplicate()
+	var sak := func(x) -> String: return tb.saker[int(x)].namn[s] if tb.saker.has(int(x)) else str(x)
+	match n:
+		"fick": a[1] = sak.call(a[1])
+		"salt": a[1] = sak.call(a[1])
+		"tamjd": a[0] = tb.sorter[int(a[0])][s]
+		"valde_folk", "vindpelare_tagen": a[0] = tb.regioner[int(a[0])].folk[s]
+		"pelare_vackt", "karavan_start": a[0] = tb.regioner[int(a[0])].namn[s]
+	var txt := Text.t(n) if a.is_empty() else (Text.t(n, a) if Text.t(n).count("%") == a.size() else Text.t(n))
+	if n in ["pelare_vackt", "gapet_oppnas", "befriad"]:
+		skylt = [txt, "", 6.0]; Ljud.spela("stort")
+	elif n in ["fick", "salt", "karavan_framme"]: Ljud.spela("fynd")
+	elif n in ["suck_hittad", "starkare", "tamjd"]: Ljud.spela("suck")
+	elif n.begins_with("bjuden"): Ljud.spela("bjuden"); spel.menyer.inbjudan(n, a[0])
+	rad(txt, Color("ffe9a8"))
+func tal(vem: String, t: String) -> void:
+	pratare = [vem, t, 4.0 + t.length() * 0.06]
+	Ljud.spela("tal")
+func chatt(h: Dictionary) -> void:
+	var f: Color = [LJUS, Color("9fe0b0"), Color("9cc8ff"), Color("e8b0ff"), Color("ffd9a0"), Color("ff9fd0")][h.kanal]
+	var k: String = Text.t("k_" + ["Nara", "Folk", "Grupp", "Klan", "Varlden", "Viska"][h.kanal])
+	rad("[%s] %s: %s" % [k, h.fran, h.text], f)
+func st(n: float) -> int:
+	return int(n * float(Val.v.textstorlek))
+func skriv(p: Vector2, t: String, n: float, f := LJUS, font: Font = null, mitt := 0) -> float:
+	font = font if font else inter
+	var s := st(n)
+	var w := font.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, s).x
+	var q := p - Vector2(w * 0.5 * mitt, 0)
+	draw_string_outline(font, q, t, HORIZONTAL_ALIGNMENT_LEFT, -1, s, maxi(3, s / 4), Color(0.03, 0.05, 0.08, 0.75 * f.a))
+	draw_string(font, q, t, HORIZONTAL_ALIGNMENT_LEFT, -1, s, f)
+	return w
+func ruta(r: Rect2, f := MORK, rund := 8.0) -> void:
+	var s := StyleBoxFlat.new()
+	s.bg_color = f
+	s.set_corner_radius_all(int(rund))
+	draw_style_box(s, r)
+func _process(dt: float) -> void:
+	visible = spel.inne and not spel.menyer.tacker()
+	for s in siffror: s[3] -= dt
+	siffror = siffror.filter(func(s): return s[3] > 0.0)
+	for r in rader: r[2] -= dt
+	pratare[2] -= dt; skylt[2] -= dt; skadad -= dt
+	if visible: queue_redraw()
+
+func ikon(p: Vector2, r: float, el: int, f: Color) -> void:
+	# Varje element har egen form, inte bara färg
+	match el:
+		1:
+			var v := PackedVector2Array()
+			for q in [[0, -1], [0.35, -0.35], [0.62, -0.5], [0.72, 0.25], [0.4, 0.85], [0, 1], [-0.4, 0.85], [-0.72, 0.25], [-0.5, -0.2], [-0.28, -0.05]]: v.append(p + Vector2(q[0], q[1]) * r)
+			draw_colored_polygon(v, f)
+		2:
+			var v := PackedVector2Array([p + Vector2(0, -r)])
+			for i in 9:
+				var a := -0.5 + i / 8.0 * (PI + 1.0)
+				v.append(p + Vector2(cos(a) * 0.66, sin(a) * 0.66 + 0.28) * r)
+			draw_colored_polygon(v, f)
+		3:
+			for i in 3:
+				var a := i * PI / 3.0 + PI / 6.0
+				var d := Vector2(cos(a), sin(a)) * r
+				draw_line(p - d, p + d, f, r * 0.17, true)
+				for s in [-1.0, 1.0]:
+					var m: Vector2 = p + d * 0.62 * s
+					draw_line(m, m + d.rotated(0.8) * 0.36 * s, f, r * 0.13, true)
+					draw_line(m, m + d.rotated(-0.8) * 0.36 * s, f, r * 0.13, true)
+		4:
+			var v := PackedVector2Array()
+			for q in [[0.25, -1], [-0.6, 0.15], [-0.08, 0.15], [-0.3, 1], [0.62, -0.25], [0.08, -0.25]]: v.append(p + Vector2(q[0], q[1]) * r)
+			draw_colored_polygon(v, f)
+		_:
+			draw_arc(p + Vector2(0.12, -0.28) * r, r * 0.42, PI * 0.5, PI * 2.2, 12, f, r * 0.17, true)
+			draw_line(p + Vector2(-0.95, 0.14) * r, p + Vector2(0.12, 0.14) * r, f, r * 0.17, true)
+			draw_line(p + Vector2(-0.6, 0.55) * r, p + Vector2(0.62, 0.55) * r, f, r * 0.17, true)
+func hjarta(p: Vector2, r: float, fyll: float, f: Color) -> void:
+	var form := func(k: float) -> PackedVector2Array:
+		var v := PackedVector2Array()
+		for i in 20:
+			var a := i / 20.0 * TAU
+			v.append(p + Vector2(pow(sin(a), 3.0) * 0.98, -(13.0 * cos(a) - 5.0 * cos(2 * a) - 2.0 * cos(3 * a) - cos(4 * a)) / 15.5) * r * k)
+		return v
+	draw_colored_polygon(form.call(1.16), Color(0.04, 0.06, 0.1, 0.7))
+	draw_colored_polygon(form.call(0.95), Color(0.28, 0.24, 0.3, 0.8))
+	if fyll > 0.02:
+		var y := p.y + r - 2.0 * r * clampf(fyll, 0.0, 1.0)
+		var bit := Geometry2D.intersect_polygons(form.call(0.95), PackedVector2Array([Vector2(p.x - r * 2, y), Vector2(p.x + r * 2, y), Vector2(p.x + r * 2, p.y + r * 2), Vector2(p.x - r * 2, p.y + r * 2)]))
+		for b in bit:
+			if b.size() > 2: draw_colored_polygon(b, f)
+
+func _draw() -> void:
+	var j: Dictionary = spel.forut
+	if j.is_empty(): return
+	var w := size.x
+	var h := size.y
+	var sp := Text.sprak
+	var kam: Camera3D = spel.kam
+	var p: Vector3 = spel.varld.pos()
+	# --- Namn över figurer ---
+	boss = {}
+	for g in spel.varld.skyltar(kam.position, 26):
+		if g.boss and (boss.is_empty()): boss = g; continue
+		if kam.is_position_behind(g.pos): continue
+		var q := kam.unproject_position(g.pos)
+		var d: float = kam.position.distance_to(g.pos)
+		var a := clampf(1.5 - d / 32.0, 0.0, 1.0)
+		var f := Color("ff8a70") if g.fiende else (Color("9cc8ff") if g.grupp else LJUS)
+		if Val.v.farger: f = Color("ffb000") if g.fiende else Color("64b5ff")
+		f.a = a
+		var y := q.y
+		if g.hp < 0.999 or g.fiende:
+			var b := 46.0
+			ruta(Rect2(q.x - b / 2 - 1, y - 1, b + 2, 6), Color(0.04, 0.05, 0.08, 0.7 * a), 3)
+			ruta(Rect2(q.x - b / 2, y, b * g.hp, 4), Color(f.r, f.g, f.b, a), 2)
+			if g.sparr >= 0: ikon(Vector2(q.x + b / 2 + 9, y + 2), 6, g.sparr, Color(EL[g.sparr], a))
+			y -= 5
+		if g.namn != "":
+			var n: String = ("▲ " if g.fiende and Val.v.farger else "") + g.namn + (" <%s>" % g.klan if g.klan != "" else "")
+			skriv(Vector2(q.x, y), n, 13, f, null, 1)
+			if g.markt: skriv(Vector2(q.x, y - 15), "✖ " + ("märkt" if sp == 0 else "marked"), 12, Color(1, 0.3, 0.3, a), fet, 1)
+	for s in siffror:
+		if kam.is_position_behind(s[0]): continue
+		var q := kam.unproject_position(s[0] + Vector3.UP * (0.9 - s[3]) * 1.3)
+		skriv(q, s[1], 26 if s[4] else 18, Color(s[2], clampf(s[3] * 3.0, 0, 1)), fet, 1)
+	# --- Hjärtan ---
+	var per := 20.0
+	hpvisad = lerpf(hpvisad, j.hp, 0.2)
+	var antal := int(ceil(j.maxhp / per - 0.01))
+	for i in antal:
+		hjarta(Vector2(34 + (i % 10) * 28, 32 + (i / 10) * 26), 11.0, clampf((hpvisad - i * per) / per, 0.0, 1.0), Color("ff5a5a") if j.hp > j.maxhp * 0.3 or int(Time.get_ticks_msec() / 250) % 2 == 0 else Color("ffb0a0"))
+	var y0 := 32.0 + ((antal - 1) / 10) * 26.0 + 26.0
+	# Anden: en gemensam energi för allt du gör
+	ruta(Rect2(22, y0 - 5, 204, 12), MORK, 6)
+	ruta(Rect2(24, y0 - 3, maxf(200.0 * j.ande / maxf(j.maxande, 1.0), 4.0), 8), Color("7fe8d8"), 4)
+	var tx := 26.0
+	for s in [[1, 1, "ff8a2a"], [2, 2, "4fb8e8"], [4, 3, "bfeeff"], [8, 3, "9fc8e8"]]:
+		if int(j.st) & s[0]: ikon(Vector2(tx + 7, y0 + 24), 8, s[1], Color(s[2])); tx += 24
+	if j.matt > 0.0: skriv(Vector2(tx, y0 + 29), "%s %d s" % [Text.t("ata"), ceil(j.matt)], 12, Color(LJUS, 0.7))
+	if j.tryck > 0.01: skriv(Vector2(tx + 70, y0 + 29), "▼ %d %%" % (j.tryck * 100), 12, Color("b0a0ff"))
+	# Orken syns bara när den används
+	if j.ork < j.maxork - 0.5 or j.trott:
+		var q := kam.unproject_position(p + Vector3.UP * 1.5) + Vector2(64, 0)
+		draw_circle(q, 17, Color(0.04, 0.06, 0.1, 0.55))
+		draw_arc(q, 12, -PI / 2, -PI / 2 + TAU * clampf(j.ork / j.maxork, 0, 1), 32, Color("ff7a5a") if j.trott or j.ork < 20 else Color("b8e85a"), 6, true)
+	# --- Lungorna ---
+	var lx := 60.0
+	var ly := h - 62.0
+	for i in j.lungor.size():
+		var l: Array = j.lungor[i]
+		var vald: bool = i == j.vald
+		var r := 30.0 if vald else 22.0
+		var c := Vector2(lx + i * 66, ly)
+		draw_circle(c, r + 4, Color(0.04, 0.06, 0.1, 0.62))
+		draw_arc(c, r + 3, 0, TAU, 40, Color(LJUS, 0.95 if vald else 0.35), 3 if vald else 2, true)
+		var el: int = l[0] if l[1] > 0 else 0
+		ikon(c + Vector2(0, -2), r * 0.62, el, Color(EL[el], 1.0 if l[1] > 0 else 0.45))
+		for k in l[1]: draw_circle(c + Vector2((k - (l[1] - 1) / 2.0) * 9, r - 3), 3.2, LJUS)
+	var kn := "%s %s   %s %s" % [Val.knappnamn("in"), Text.t("a_in"), Val.knappnamn("ut"), Text.t("a_ut")]
+	skriv(Vector2(28, h - 14), kn, 12, Color(LJUS, 0.75))
+	# --- Siktet: visar vad du skulle andas in ---
+	var c := Vector2(w / 2, h / 2)
+	var nu: int = spel.varld.andas_in_nu()
+	draw_circle(c, 2.4, Color(LJUS, 0.85))
+	if nu >= 1 and j.nere <= 0:
+		draw_arc(c, 15, 0, TAU, 32, Color(EL[nu], 0.9), 2.5, true)
+		ikon(c + Vector2(30, 0), 9, nu, EL[nu])
+		skriv(c + Vector2(44, 5), Val.knappnamn("in"), 13, LJUS)
+	# --- Vad användknappen gör ---
+	var g: Array = spel.varld.anvand_nu()
+	if g.size() > 0 and j.nere <= 0:
+		var t: String = Text.t("g_" + g[0])
+		if g[0] == "ga_in": t += " " + spel.tabeller.mallar[g[2]].namn[sp]
+		elif g[0] == "rid": t += " " + spel.tabeller.sorter[g[2]][sp].to_lower()
+		elif g[1] != "": t += " · " + g[1]
+		var kk: String = Val.knappnamn("anvand")
+		var b := fet.get_string_size(kk, 0, -1, st(16)).x + inter.get_string_size(t, 0, -1, st(16)).x + 50
+		ruta(Rect2(w / 2 - b / 2, h * 0.7 - 21, b, 32))
+		ruta(Rect2(w / 2 - b / 2 + 7, h * 0.7 - 15, fet.get_string_size(kk, 0, -1, st(16)).x + 14, 20), Color(LJUS, 0.95), 5)
+		draw_string(fet, Vector2(w / 2 - b / 2 + 14, h * 0.7 + 1), kk, 0, -1, st(16), Color("182234"))
+		skriv(Vector2(w / 2 - b / 2 + 32 + fet.get_string_size(kk, 0, -1, st(16)).x, h * 0.7 + 1), t, 16)
+	if j.fast: skriv(Vector2(w / 2, h * 0.63), "! %s !" % Val.knappnamn("rulla"), 22, Color("ffb070"), fet, 1)
+	if j.tamjer > 0.0:
+		ruta(Rect2(w / 2 - 90, h * 0.76, 180, 10)); ruta(Rect2(w / 2 - 88, h * 0.76 + 2, 176 * clampf(j.tamjer, 0, 1), 6), Color("b8e85a"), 3)
+	if j.ater > 0.0:
+		ruta(Rect2(w / 2 - 60, h * 0.76, 120, 10)); ruta(Rect2(w / 2 - 58, h * 0.76 + 2, 116 * (1.0 - j.ater / 3.0), 6), Color("ffd36b"), 3)
+	# --- Kompass ---
+	_kompass(Vector2(w / 2, 26), p)
+	if not boss.is_empty():
+		var bb := minf(520, w * 0.5)
+		skriv(Vector2(w / 2, 74), spel.tabeller.sorter[boss.sort][sp], 22, LJUS, titel, 1)
+		ruta(Rect2(w / 2 - bb / 2 - 3, 82, bb + 6, 14)); ruta(Rect2(w / 2 - bb / 2, 85, maxf(bb * boss.hp, 4), 8), Color("ff6a4a") if not boss.pa_kna else Color("7fe8d8"), 4)
+		if boss.sparr >= 0: ikon(Vector2(w / 2 + bb / 2 + 22, 88), 11, boss.sparr, EL[boss.sparr])
+	# --- Platsens namn ---
+	_plats(j, p)
+	if skylt[2] > 0.0 and boss.is_empty():
+		var a := clampf(skylt[2], 0, 1) * clampf(4.0 - skylt[2] if skylt[2] < 4.0 else 1.0, 0.0, 1.0) if skylt[1] != "" else clampf(skylt[2], 0, 1)
+		skriv(Vector2(w / 2, h * 0.25), skylt[0], 46, Color(LJUS, a), titel, 1)
+		if skylt[1] != "": skriv(Vector2(w / 2, h * 0.25 + 28), skylt[1], 15, Color(LJUS, a * 0.85), null, 1)
+	# --- Råd ---
+	var rd := _rad(j, p)
+	if rd != "":
+		var s := st(14)
+		var bredd := minf(330, w * 0.3)
+		var m := inter.get_multiline_string_size(rd, HORIZONTAL_ALIGNMENT_LEFT, bredd, s)
+		ruta(Rect2(w - bredd - 38, 20, bredd + 22, m.y + 18))
+		draw_rect(Rect2(w - bredd - 38, 28, 3, m.y + 2), Color("7fe8d8"))
+		draw_multiline_string(inter, Vector2(w - bredd - 26, 29 + inter.get_ascent(s)), rd, HORIZONTAL_ALIGNMENT_LEFT, bredd, s, -1, LJUS)
+	# --- Gruppen ---
+	var gy := y0 + 52.0
+	for m in spel.mer.get("grupp", []):
+		if int(m[0]) == int(j.id): continue
+		skriv(Vector2(26, gy), "● " + str(m[1]), 14, Color("9cc8ff")); gy += 20
+	# --- Händelser och chatt ---
+	var ry := h - 118.0
+	var visa := 7
+	for i in range(rader.size() - 1, -1, -1):
+		var r: Array = rader[i]
+		if r[2] <= 0.0 or visa == 0: break
+		var ff: Color = r[1]; ff.a = clampf(r[2], 0, 1)
+		skriv(Vector2(28, ry), r[0], 14, ff); ry -= 20; visa -= 1
+	# --- Samtal ---
+	if pratare[2] > 0.0:
+		var s := st(17); var b := minf(680, w - 80)
+		var m := inter.get_multiline_string_size(pratare[1], HORIZONTAL_ALIGNMENT_LEFT, b - 48, s)
+		var r := Rect2(w / 2 - b / 2, h - 150 - m.y, b, m.y + 62)
+		ruta(r, Color(0.06, 0.08, 0.13, 0.86), 12)
+		draw_string(titel, r.position + Vector2(24, 30), pratare[0], 0, -1, st(20), Color("ffd98a"))
+		draw_multiline_string(inter, r.position + Vector2(24, 40 + inter.get_ascent(s)), pratare[1], HORIZONTAL_ALIGNMENT_LEFT, b - 48, s, -1, LJUS)
+	if status != "": skriv(Vector2(w / 2, h * 0.4), status, 18, Color("ffd0a0"), fet, 1)
+	if j.nere > 0.0:
+		draw_rect(Rect2(Vector2.ZERO, size), Color(0.05, 0.05, 0.1, 0.55))
+		skriv(Vector2(w / 2, h * 0.42), Text.t("foll"), 44, LJUS, titel, 1)
+		skriv(Vector2(w / 2, h * 0.42 + 32), Text.t("foll_om"), 16, Color(LJUS, 0.85), null, 1)
+	elif skadad > 0.0:
+		for i in 5: draw_rect(Rect2(Vector2.ZERO, size).grow(-i * 9), Color(1, 0.25, 0.15, skadad * (0.5 - i * 0.09)), false, 18)
+	if Val.v.visa_natlage:
+		var n: Dictionary = spel.varld.natlage()
+		skriv(Vector2(w - 260, h - 14), "%d fps · %.1f ms · rtt %d ms · %d" % [Engine.get_frames_per_second(), bildtid, n.rtt, n.synliga], 12, Color(LJUS, 0.7))
+func _kompass(c: Vector2, p: Vector3) -> void:
+	var b := minf(400, size.x * 0.32)
+	ruta(Rect2(c.x - b / 2, c.y - 13, b, 26), Color(0.05, 0.07, 0.11, 0.45), 13)
+	var pos := func(a: float) -> float: return wrapf(spel.yaw - a, -PI, PI) / 1.5
+	for i in 24:
+		var x: float = pos.call(i * TAU / 24.0)
+		if absf(x) < 0.97: draw_line(Vector2(c.x + x * b / 2, c.y + 4), Vector2(c.x + x * b / 2, c.y + 9), Color(LJUS, 0.35), 1.5)
+	var vs := [["S", 0.0], ["Ö" if Text.sprak == 0 else "E", PI / 2], ["N", PI], ["V" if Text.sprak == 0 else "W", -PI / 2]]
+	for v in vs:
+		var x: float = pos.call(v[1])
+		if absf(x) < 0.93: skriv(Vector2(c.x + x * b / 2, c.y + 5), v[0], 14, LJUS, fet, 1)
+	if spel.forut.mall >= 0: return
+	for m in _mal():
+		var d := Vector2(m[0].x - p.x, m[0].y - p.z)
+		var x: float = clampf(pos.call(atan2(d.x, d.y)), -0.95, 0.95)
+		var q := Vector2(c.x + x * b / 2, c.y)
+		draw_colored_polygon(PackedVector2Array([q + Vector2(0, -8), q + Vector2(6, 0), q + Vector2(0, 8), q + Vector2(-6, 0)]), m[1])
+		if m[2]: skriv(Vector2(q.x, c.y + 28), "%d m" % d.length(), 12, m[1], null, 1)
+## Det du är på väg mot: [plats, färg, visa avstånd]
+func _mal() -> Array:
+	var ut := []
+	var m: Dictionary = spel.mer
+	var v: Dictionary = spel.varldmer
+	if m.is_empty() or v.is_empty() or not m.valt: return ut
+	var tb: Dictionary = spel.tabeller
+	var under: bool = spel.forut.pos.y < -300
+	if under: return [[tb.regioner[2].mitt * 0.968, Color("7fe8d8"), true]]
+	if v.gap: return [[Vector2.ZERO, Color("7fe8d8"), true]]
+	var i := mal_region()
+	if i >= 0: ut.append([tb.regioner[i].mitt, FOLK[i], true])
+	return ut
+func mal_region() -> int:
+	var v: Dictionary = spel.varldmer
+	for k in 4:
+		var i := (int(spel.mer.folk) + k) % 4
+		if not v.vackta[i]: return i
+	return -1
+func _plats(j: Dictionary, p: Vector3) -> void:
+	var tb: Dictionary = spel.tabeller
+	var s := Text.sprak
+	var n := ""
+	var u := Text.t("zon_%d" % [[1, 2, 3, 4, 1][spel.varld.zon()]])
+	if j.mall >= 0: n = tb.mallar[j.mall].namn[s]; u = ""
+	elif p.y < -300: n = Text.t("underlandet")
+	elif p.y > 125: n = Text.t("himlen"); u = Text.t("zon_0")
+	elif Vector2(p.x, p.z).distance_to(tb.la) < 130: n = Text.t("la")
+	else:
+		var r: int = spel.varld.region()
+		if r >= 0 and spel.varld.zon() != 2: n = tb.regioner[r].namn[s]
+		elif spel.varld.zon() == 2: n = Text.t("slatten")
+	if n != "" and n != plats:
+		plats = n
+		skylt = [n, u if u != "" else " ", 5.0]
+func _rad(j: Dictionary, p: Vector3) -> String:
+	var m: Dictionary = spel.mer
+	var v: Dictionary = spel.varldmer
+	if m.is_empty() or v.is_empty() or j.mall >= 0: return ""
+	if v.utandning: return Text.t("rad_9")
+	if not m.valt:
+		if j.fart.length() > 1.0: gjort[0] = gjort.get(0, 0.0) + get_process_delta_time()
+		for l in j.lungor:
+			if l[0] == 1 and l[1] > 0: gjort[1] = 9.0
+		if gjort.has(1) and Input.is_action_just_pressed("ut"): gjort[2] = 9.0
+		if j.lage == 2: gjort[3] = 9.0
+		for i in 4:
+			if gjort.get(i, 0.0) < 2.5: return Val.fyll(Text.t("rad_%d" % i))
+		return Text.t("rad_4")
+	var tb: Dictionary = spel.tabeller
+	var s := Text.sprak
+	if p.y > 125: return Text.t("rad_5", [tb.regioner[int(m.folk)].namn[s]])
+	if v.gap: return Text.t("rad_8") if p.y < -300 else Text.t("rad_7")
+	var i := mal_region()
+	return Text.t("rad_6", [tb.regioner[i].namn[s]]) if i >= 0 else Text.t("rad_7")

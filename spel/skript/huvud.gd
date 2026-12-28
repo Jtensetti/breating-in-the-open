@@ -1,0 +1,388 @@
+extends Node3D
+## Spelets nav: världen, kameran, inmatningen och den egna servern.
+
+const Hud := preload("res://skript/hud.gd")
+const Menyer := preload("res://skript/menyer.gd")
+var varld: Varldsvy
+var kam := Camera3D.new()
+var sol := DirectionalLight3D.new()
+var miljo := Environment.new()
+var himmel := ShaderMaterial.new()
+var hud: Control
+var menyer: Control
+var tabeller: Dictionary
+var yaw := 0.6
+var pitch := -0.18
+var avstand := 5.4
+var fri := 1.0
+var skak := 0.0
+var fov := 68.0
+var inne := false
+var forut: Dictionary = {}      # jag() från förra bilden
+var mer: Dictionary = {}        # JagMer
+var varldmer: Dictionary = {}   # VarldMer
+var narvarande := true
+var hjalpserver := {}           # rör till den egna servern
+var port := 0
+var anslutning := []            # [adress, namn]
+var omstart := 0.0
+var spring_lage := false
+var parera_lage := false
+var hall := 0                   # knappar som provet håller nere
+var klocka := -1.0              # tvingad tid på dygnet, för bilder
+var importfil := PackedByteArray()
+var auto: Node = null
+var fast_kamera := []           # [plats, mål] när bilder tas
+var skarm_ljus := 1.0
+var meny_kamera := true
+
+func _ready() -> void:
+	tabeller = Varldsvy.tabeller()
+	varld = Varldsvy.new()
+	var m := func(n: String) -> ShaderMaterial:
+		var s := ShaderMaterial.new()
+		s.shader = load("res://skuggor/%s.gdshader" % n)
+		return s
+	varld.mark_mat = m.call("mark"); varld.vatten_mat = m.call("vatten"); varld.gras_mat = m.call("gras"); varld.figur_mat = m.call("figur")
+	varld.moln_mat = m.call("partikel_moln"); varld.ljus_mat = m.call("partikel_ljus"); varld.varning_mat = m.call("varning"); varld.is_mat = m.call("is")
+	varld.gras_mesh = _grasmesh()
+	add_child(varld)
+	himmel.shader = load("res://skuggor/himmel.gdshader")
+	var sky := Sky.new()
+	sky.sky_material = himmel
+	sky.radiance_size = Sky.RADIANCE_SIZE_32
+	miljo.background_mode = Environment.BG_SKY
+	miljo.sky = sky
+	miljo.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	miljo.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
+	miljo.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+	miljo.adjustment_enabled = true
+	miljo.adjustment_saturation = 0.94
+	miljo.adjustment_contrast = 1.02
+	miljo.fog_enabled = true
+	miljo.fog_sky_affect = 0.0
+	var we := WorldEnvironment.new()
+	we.environment = miljo
+	add_child(we)
+	sol.shadow_enabled = true
+	sol.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+	sol.directional_shadow_max_distance = 90.0
+	sol.shadow_blur = 1.4
+	add_child(sol)
+	kam.far = 3200.0
+	kam.near = 0.12
+	add_child(kam)
+	kam.make_current()
+	var lager := CanvasLayer.new()
+	add_child(lager)
+	hud = Hud.new(); hud.spel = self
+	lager.add_child(hud)
+	menyer = Menyer.new(); menyer.spel = self
+	lager.add_child(menyer)
+	Val.andrat.connect(_val)
+	_val()
+	get_tree().auto_accept_quit = false
+	kam.position = Vector3(95, 338, 290)
+	var arg := OS.get_cmdline_user_args()
+	if arg.size() > 0 and ResourceLoader.exists("res://prov/auto.gd"):
+		auto = load("res://prov/auto.gd").new()
+		auto.spel = self
+		add_child(auto)
+
+func _grasmesh() -> ArrayMesh:
+	var v := PackedVector3Array(); var u := PackedVector2Array(); var c := PackedColorArray(); var n := PackedVector3Array()
+	for i in 5:
+		var a := i * 2.4
+		var r := Vector3(cos(a), 0, sin(a))
+		var b := r * (0.05 + 0.05 * i)
+		var s := Vector3(-sin(a), 0, cos(a)) * 0.035
+		var h := 0.46 + 0.1 * (i % 3)
+		var mitt := b + r * 0.05 + Vector3.UP * h * 0.55
+		var topp := b + r * 0.17 + Vector3.UP * h
+		for q in [[b - s, 0.0], [mitt - s * 0.75, 0.55], [b + s, 0.0], [b + s, 0.0], [mitt - s * 0.75, 0.55], [mitt + s * 0.75, 0.55], [mitt - s * 0.75, 0.55], [topp, 1.0], [mitt + s * 0.75, 0.55]]:
+			v.append(q[0]); u.append(Vector2(0, q[1])); c.append(Color.WHITE); n.append(Vector3.UP)
+	var ar := []
+	ar.resize(Mesh.ARRAY_MAX)
+	ar[Mesh.ARRAY_VERTEX] = v; ar[Mesh.ARRAY_TEX_UV] = u; ar[Mesh.ARRAY_COLOR] = c; ar[Mesh.ARRAY_NORMAL] = n
+	var m := ArrayMesh.new()
+	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, ar)
+	return m
+
+func _val() -> void:
+	var g := int(Val.v.grafik)
+	varld.kvalitet = g
+	varld.rackvidd = [700.0, 1300.0, 2100.0][int(Val.v.sikt)]
+	sol.directional_shadow_max_distance = [45.0, 80.0, 140.0][g]
+	get_viewport().msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X][g]
+	get_viewport().scaling_3d_scale = [0.75, 1.0, 1.0][g]
+	sol.shadow_enabled = g > 0
+	RenderingServer.global_shader_parameter_set("rorelse", 0.35 if Val.v.mindre_rorelse else 1.0)
+
+# ---- Den egna servern ----
+func nyckel() -> String:
+	var f := "user://nyckel.txt"
+	if not FileAccess.file_exists(f):
+		var ny := FileAccess.open(f, FileAccess.WRITE)
+		ny.store_string(Crypto.new().generate_random_bytes(16).hex_encode())
+		ny.close()
+	return FileAccess.get_file_as_string(f)
+func serverfil() -> String:
+	var n := "server.exe" if OS.get_name() == "Windows" else "server"
+	for d in [OS.get_executable_path().get_base_dir(), ProjectSettings.globalize_path("res://").path_join("../target/release"), ProjectSettings.globalize_path("res://").path_join("../target/debug")]:
+		if FileAccess.file_exists(d.path_join(n)):
+			return d.path_join(n)
+	return ""
+func starta_server(publik: bool, extra := []) -> bool:
+	stoppa_server()
+	var fil := serverfil()
+	if fil == "":
+		return false
+	port = 7777 if publik else 20000 + randi() % 30000
+	var a := ["varld", "--port", str(port), "--fil", OS.get_user_data_dir().path_join("min.varld"), "--med-foralder"]
+	if publik:
+		a.append("--publik")
+	hjalpserver = OS.execute_with_pipe(fil, a + extra, false)
+	return not hjalpserver.is_empty()
+func stoppa_server() -> void:
+	if hjalpserver.is_empty():
+		return
+	hjalpserver.stdio.close()   # servern sparar och stänger när röret stängs
+	var pid: int = hjalpserver.pid
+	for i in 80:
+		if not OS.is_process_running(pid):
+			break
+		OS.delay_msec(50)
+	if OS.is_process_running(pid):
+		OS.kill(pid)
+	hjalpserver = {}
+func anslut(adress: String, namn: String) -> void:
+	anslutning = [adress, namn]
+	varld.anslut(adress, namn, nyckel())
+	if importfil.size() > 0:
+		varld.importera(importfil)
+		importfil = PackedByteArray()
+	omstart = 0.0
+func lamna_varlden() -> void:
+	inne = false
+	anslutning = []
+	varld.koppla_fran()
+	stoppa_server()
+	mer = {}; varldmer = {}; forut = {}
+	hud.rensa()
+	meny_kamera = true
+	menyer.visa_huvud()
+func _notification(n: int) -> void:
+	if n == NOTIFICATION_WM_CLOSE_REQUEST:
+		avsluta()
+func avsluta(kod := 0) -> void:
+	varld.koppla_fran()
+	stoppa_server()
+	get_tree().quit(kod)
+
+# ---- Inmatning ----
+func skjut(sekunder: float) -> void:
+	skak = maxf(skak, sekunder)
+func fangad() -> bool:
+	return inne and not menyer.oppen()
+func _unhandled_input(e: InputEvent) -> void:
+	if e is InputEventMouseMotion and fangad() and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		var k := 0.0026 * float(Val.v.kanslighet)
+		yaw -= e.relative.x * k
+		pitch = clampf(pitch - e.relative.y * k * (-1.0 if Val.v.vand_y else 1.0), -1.35, 1.2)
+	elif e is InputEventMouseButton and e.pressed and fangad() and e.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+		avstand = clampf(avstand + (-0.5 if e.button_index == MOUSE_BUTTON_WHEEL_UP else 0.5), 2.5, 9.0)
+func _process(dt: float) -> void:
+	dt = minf(dt, 0.25)
+	var vill := Input.MOUSE_MODE_CAPTURED if fangad() and not Val.kontroll else (Input.MOUSE_MODE_HIDDEN if Val.kontroll else Input.MOUSE_MODE_VISIBLE)
+	if DisplayServer.get_name() != "headless" and Input.mouse_mode != vill:
+		Input.mouse_mode = vill
+	var dir := Vector2.ZERO
+	var knappar := 0
+	if fangad():
+		var titt := Input.get_vector("titta_v", "titta_h", "titta_u", "titta_n") * 2.7 * float(Val.v.kanslighet) * dt
+		yaw -= titt.x
+		pitch = clampf(pitch - titt.y * 0.75 * (-1.0 if Val.v.vand_y else 1.0), -1.35, 1.2)
+		var s := Input.get_vector("vanster", "hoger", "bak", "fram")
+		dir = Vector2(sin(yaw), cos(yaw)) * s.y + Vector2(-cos(yaw), sin(yaw)) * s.x
+		knappar = _knappar(s)
+	var t0 := Time.get_ticks_usec()
+	varld.bild(dt, dir, yaw, pitch, knappar, kam.position)
+	hud.bildtid = lerpf(hud.bildtid, (Time.get_ticks_usec() - t0) / 1000.0, 0.05)
+	_forbindelse(dt)
+	if inne:
+		forut = varld.jag()
+		if varld.ny_mer():
+			var f: Variant = JSON.parse_string(varld.mer())
+			if f is Dictionary:
+				mer = f
+				menyer.uppdatera()
+		if varld.ny_varld():
+			var f: Variant = JSON.parse_string(varld.varlden())
+			if f is Dictionary:
+				varldmer = f
+				menyer.uppdatera()
+		for h in varld.handelser():
+			_handelse(h)
+	_kamera(dt)
+	_ljussatt(dt)
+	var tid := varld.tid()
+	RenderingServer.global_shader_parameter_set("andning", varld.andning())
+	var a := varld.andning()
+	RenderingServer.global_shader_parameter_set("vind", Vector2(sin(tid * 0.05) * 0.4 + 0.9, cos(tid * 0.043) * 0.6) * (0.55 + absf(a) * 0.6) * (1.0 if a >= 0.0 else -1.0))
+	RenderingServer.global_shader_parameter_set("spelare", varld.pos() if inne else Vector3(0, -999, 0))
+	if inne:
+		Ljud.stamning({"pos": varld.pos(), "region": varld.region(), "strid": forut.get("strid", false), "mall": forut.get("mall", -1), "under": forut.pos.y < -300.0, "himmel": forut.pos.y > 125.0, "fart": forut.fart.length(), "lage": forut.lage, "andning": a, "kam": kam})
+func _knappar(s: Vector2) -> int:
+	var k := 0
+	if Val.v.vaxla_spring:
+		if Input.is_action_just_pressed("spring"):
+			spring_lage = not spring_lage
+		if s.length() < 0.2:
+			spring_lage = false
+	else:
+		spring_lage = Input.is_action_pressed("spring")
+	if Val.v.vaxla_parera:
+		if Input.is_action_just_pressed("parera"):
+			parera_lage = not parera_lage
+	else:
+		parera_lage = Input.is_action_pressed("parera")
+	for p in [["hopp", 1], ["slag", 4], ["in", 8], ["ut", 16], ["rulla", 32], ["surf", 128], ["vissla", 512], ["ata", 1024], ["byt", 2048]]:
+		if Input.is_action_pressed(p[0]):
+			k |= p[1]
+	if spring_lage: k |= 2
+	if parera_lage: k |= 256
+	if Input.is_action_pressed("anvand"):
+		var g: Array = varld.anvand_nu()
+		if g.size() > 0 and g[0] == "ga_in":
+			if Input.is_action_just_pressed("anvand"):
+				menyer.visa_ingang(g[2])
+		else:
+			k |= 64
+	return k
+func _forbindelse(dt: float) -> void:
+	if anslutning.is_empty():
+		return
+	var f := varld.fas()
+	if f == 3 and not inne and varld.jag().maxhp > 0.0:
+		inne = true
+		meny_kamera = false
+		yaw = 2.4
+		menyer.stang_allt()
+		hud.rensa()
+	if f == 4:
+		var n := varld.nekad()
+		if n == "ingen_varld" and omstart < 25.0:
+			omstart += dt
+			if fmod(omstart, 1.0) < dt:
+				varld.anslut(anslutning[0], anslutning[1], nyckel())
+		else:
+			lamna_varlden()
+			menyer.fel(Text.t("n_" + n) if Text.finns("n_" + n) else n)
+	elif inne and f != 3:
+		hud.status = Text.t("tappad")
+	else:
+		hud.status = ""
+func _handelse(h: Dictionary) -> void:
+	match h.typ:
+		"ljud": Ljud.spela(h.namn, h.pos)
+		"traff":
+			hud.traff(h)
+			if h.jag and h.skada > 0:
+				skjut(0.25)
+				if Val.kontroll: Input.start_joy_vibration(0, 0.3, 0.5, 0.2)
+			elif h.kritisk: skjut(0.14)
+		"nej": hud.rad(Text.t("n_" + h.nyckel) if Text.finns("n_" + h.nyckel) else h.nyckel, Color(1, 0.72, 0.6)); Ljud.spela("nej")
+		"sag": hud.sag(h.nyckel, h.arg)
+		"tal": hud.tal(h.vem, Text.t(h.nyckel))
+		"chatt": hud.chatt(h)
+		"marknad": menyer.marknad(JSON.parse_string(h.json))
+		"byte": menyer.byte(JSON.parse_string(h.json))
+		"karaktar": menyer.spara_karaktar(h.data)
+		"nere": pass
+		"rum": yaw = 0.0 if h.mall >= 0 else yaw
+## Skicka en avsikt till servern.
+func kmd(k) -> void:
+	varld.kmd(JSON.stringify(k))
+
+# ---- Kamera och ljus ----
+func _kamera(dt: float) -> void:
+	skak = maxf(skak - dt, 0.0)
+	if fast_kamera.size() == 2:
+		kam.position = fast_kamera[0]
+		kam.look_at(fast_kamera[1])
+		return
+	if meny_kamera:
+		var t := Time.get_ticks_msec() * 0.00004
+		var m := Vector3(112, 333, 318)
+		kam.position = m + Vector3(sin(t + 2.2) * 46, 13, cos(t + 2.2) * 46)
+		kam.look_at(m + Vector3(0, -6, 0))
+		return
+	var j := forut
+	if j.is_empty():
+		return
+	var p: Vector3 = varld.pos()
+	var sikte := Vector3(sin(yaw) * cos(pitch), sin(pitch), cos(yaw) * cos(pitch))
+	var hoger := Vector3(-cos(yaw), 0, sin(yaw))
+	var rider: bool = j.rider >= 0
+	var fart: float = j.fart.length()
+	var vill := avstand + (2.2 if rider else 0.0) + (1.3 if j.lage == 2 else 0.0)
+	var boss: Dictionary = hud.boss
+	if not boss.is_empty(): vill += 3.0
+	var nav := p + Vector3.UP * ((2.9 if rider else 1.62) - (0.5 if j.lage == 4 else 0.0))
+	var bak := nav - sikte * vill + hoger * 0.55 + Vector3.UP * 0.35
+	var f: float = varld.kamera_fri(nav, bak)
+	fri = f if f < fri else lerpf(fri, f, 1.0 - exp(-dt * 5.0))
+	kam.position = nav.lerp(bak, fri)
+	kam.look_at(kam.position + sikte * 10.0 + Vector3.UP * 0.001)
+	if skak > 0.0 and not Val.v.mindre_rorelse:
+		var s := skak * 0.35
+		kam.position += Vector3(randf_range(-s, s), randf_range(-s, s), randf_range(-s, s)) * 0.6
+	var vf := 68.0 + clampf((fart - 6.0) * 0.8, 0.0, 13.0) * (0.0 if Val.v.mindre_rorelse else 1.0)
+	fov = lerpf(fov, vf, 1.0 - exp(-dt * 4.0))
+	kam.fov = fov
+func _ljussatt(dt: float) -> void:
+	var tid := varld.tid()
+	var kl := fposmod(tid / 1440.0 + 0.36, 1.0) if klocka < 0.0 else klocka   # 0 = midnatt, 0.5 = mitt på dagen
+	var j := forut
+	var p: Vector3 = varld.pos() if inne else (kam.position if fast_kamera.size() == 2 else Vector3(112, 333, 318))
+	var under: bool = p.y < -300.0 and j.get("mall", -1) < 0
+	var mall: int = j.get("mall", -1) if inne else -1
+	var h := sin((kl - 0.25) * TAU)
+	var dag := smoothstep(-0.12, 0.25, h)
+	var gryn := exp(-pow(h / 0.22, 2.0)) * smoothstep(-0.25, 0.0, h)
+	var v := (kl - 0.25) * TAU
+	var sd := Vector3(cos(v) * 0.85, maxf(absf(sin(v)), 0.24), 0.42).normalized()   # månen lyser på natten
+	var region := varld.region_vid(p)
+	var topp := Color(0.03, 0.05, 0.13).lerp(Color(0.2, 0.47, 0.82), dag)
+	var kant := Color(0.08, 0.12, 0.22).lerp(Color(0.74, 0.88, 0.94), dag).lerp(Color(0.98, 0.66, 0.44), gryn * 0.65)
+	var sf := Color(0.45, 0.57, 0.85).lerp(Color(1.0, 0.95, 0.83), dag).lerp(Color(1.0, 0.68, 0.42), gryn * 0.7)
+	var ens := lerpf(0.42, 0.68, dag)
+	var amb := Color(0.42, 0.52, 0.78).lerp(Color(0.66, 0.75, 0.87), dag).lerp(Color(0.78, 0.62, 0.62), gryn * 0.4)
+	var ae := lerpf(1.05, 0.56, dag)
+	var dis := 0.0012
+	var moln := 0.45
+	if region == 0: kant = kant.lerp(Color(0.72, 0.52, 0.44) * lerpf(0.3, 1.0, dag), 0.55); moln = 0.75; dis = 0.0016
+	elif region == 1: kant = kant.lerp(Color(0.72, 0.93, 0.88) * lerpf(0.3, 1.0, dag), 0.4)
+	elif region == 2: kant = kant.lerp(Color(0.84, 0.91, 0.98) * lerpf(0.3, 1.0, dag), 0.6); moln = 0.6; dis = 0.0014
+	elif region == 3: kant = kant.lerp(Color(0.62, 0.58, 0.78) * lerpf(0.3, 1.0, dag), 0.5); topp = topp.lerp(Color(0.24, 0.24, 0.48), 0.4 * dag); moln = 0.85
+	if p.y > 125.0 and mall < 0: dis = 0.0004
+	if varldmer.get("utandning", false): kant = kant.lerp(Color(1.0, 0.93, 0.7), 0.4); ens *= 1.12
+	if under:
+		amb = Color(0.42, 0.72, 0.82); ae = 1.15; ens = 0.3; sf = Color(0.4, 0.85, 0.95); kant = Color(0.04, 0.12, 0.15); topp = Color(0.02, 0.035, 0.08); dis = 0.0075; sd = Vector3(0.2, 1, 0.3).normalized()
+	elif mall >= 0:
+		var fm: Color = [Color(0.95, 0.8, 0.6), Color(0.7, 0.85, 0.65), Color(0.5, 0.52, 0.85), Color(0.35, 0.5, 0.42), Color(1.0, 0.62, 0.42), Color(0.55, 0.9, 0.95), Color(0.75, 0.88, 1.0), Color(0.82, 0.65, 1.0), Color(0.5, 0.75, 0.85)][mall]
+		amb = fm.lerp(Color.WHITE, 0.25); ae = [0.55, 0.55, 0.3, 0.1, 0.5, 0.5, 0.55, 0.45, 0.42][mall]; ens = [1.0, 0.85, 0.22, 0.04, 0.75, 0.75, 0.85, 0.65, 0.5][mall]
+		sf = fm.lerp(Color(1, 0.95, 0.85), 0.5); kant = fm * 0.42; kant.a = 1.0; topp = fm * 0.2; topp.a = 1.0; dis = [0.006, 0.007, 0.012, 0.02, 0.006, 0.006, 0.006, 0.006, 0.004][mall]; sd = Vector3(0.45, 0.85, -0.3).normalized()
+	var k := 1.0 - exp(-dt * 1.6)
+	if skarm_ljus > 0.99: k = 1.0; skarm_ljus = 0.0
+	sol.light_color = sol.light_color.lerp(sf, k)
+	sol.light_energy = lerpf(sol.light_energy, ens, k)
+	sol.look_at_from_position(Vector3.ZERO, -sd, Vector3.UP if absf(sd.y) < 0.98 else Vector3.RIGHT)
+	miljo.ambient_light_color = miljo.ambient_light_color.lerp(amb, k)
+	miljo.ambient_light_energy = lerpf(miljo.ambient_light_energy, ae, k)
+	miljo.fog_light_color = miljo.fog_light_color.lerp(kant, k)
+	miljo.fog_density = lerpf(miljo.fog_density, dis, k)
+	himmel.set_shader_parameter("topp", topp); himmel.set_shader_parameter("kant", kant); himmel.set_shader_parameter("solf", sf)
+	himmel.set_shader_parameter("soldir", Vector3(cos(v) * 0.85, sin(v), 0.42)); himmel.set_shader_parameter("natt", 1.0 - dag); himmel.set_shader_parameter("moln", moln)
+	himmel.set_shader_parameter("under", 1.0 if under or mall >= 0 else 0.0); himmel.set_shader_parameter("t", fposmod(tid, 20000.0))
+	varld.vatten_mat.set_shader_parameter("himmel", kant)
