@@ -397,5 +397,11 @@ func klientprov() -> void:
 	krav("musiken spelar", Ljud.spelar >= 0 and Ljud.musik[0].playing and Ljud.musik[0].bus == &"Musik")
 	krav("knappar låter", Ljud.spelade.size() > 0)
 	Val.satt("musik", 0.0); krav("musiken går att stänga av", AudioServer.is_bus_mute(AudioServer.get_bus_index("Musik"))); Val.satt("musik", 0.6)
+	# Är världen redan öppen någon annanstans ska spelaren få veta det, inte vänta för alltid
+	spel.lamna_varlden(); await vanta(0.3)
+	var annan := OS.execute_with_pipe(spel.serverfil(), ["varld", "--port", "19555", "--fil", OS.get_user_data_dir().path_join("min.varld"), "--med-foralder"], false); await vanta(1.0)
+	spel.starta_server(false); spel.menyer.visa_laddar(); spel.anslut("127.0.0.1:%d" % spel.port, "Knappen"); await vanta(2.5)
+	krav("en värld som redan är öppen ger ett besked", spel.menyer.skarm == "huvud" and spel.menyer.besked.text == Text.t("varlden_upptagen"))
+	annan.stdio.close(); await vanta(1.0)
 	print("KLIENTPROV %s: %d av %d krav" % ["KLART" if antal_fel == 0 else "MISSLYCKAT", antal_krav - antal_fel, antal_krav])
 	spel.avsluta(0 if antal_fel == 0 else 1)

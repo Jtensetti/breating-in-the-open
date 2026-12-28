@@ -56,7 +56,7 @@ exportlogg()
 # 2. Belastningen mäts ensam på maskinen, annars mäter den grannarna
 kor("last-1100-4", [SV, "robot", "last", "--antal", "1100", "--strid", "560", "--noder", "4", "--tid", "35", "--port", "21000"], vikt=99, krav=[r"^KLARAD"], visa=r"samma strid \d+ \(median\)|KLARAD.*")
 kapacitet = {}
-for noder, steg in ((1, (1000, 1400, 1800)), (2, (1800, 2400, 3000)), (4, (2500, 3000, 3500))):
+for noder, steg in ((1, (1000, 1600, 2200, 2800)), (2, (1600, 2400, 3200, 4000)), (4, (2500, 3500, 4500, 5500))):
     for i, n in enumerate(steg):
         namn = f"kapacitet-{noder}-{n}"
         k = subprocess.run([SV, "robot", "last", "--antal", str(n), "--strid", "300", "--noder", str(noder), "--tid", "22", "--port", str(21100 + noder * 100 + i * 20), "--kapacitet"], capture_output=True, text=True, timeout=300)
