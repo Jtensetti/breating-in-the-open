@@ -1,5 +1,6 @@
 """Check that each packaged journey actually reaches its required outcomes."""
 import os
+import re
 from pathlib import Path
 from types import SimpleNamespace
 import sys
@@ -69,6 +70,18 @@ class Provlogg(unittest.TestCase):
         for original, wrong in [("5595.0", "5300.0"), ("1723.0", "500.0"),
                                 ("431.0", "0.0"), ("86 legs", "85 legs")]:
             self.assertFalse(godkant("coast", log.replace(original, wrong)))
+
+    def test_island_routes_read_declared_pilot_fields(self):
+        # Both routes receive a generic Node. A stale field can compare
+        # unequal to zero on export with no script error in the journey log.
+        folder = Path(__file__).resolve().parents[2] / "spel" / "prov"
+        fields = set(re.findall(r"^var (\w+)", (folder / "auto.gd").read_text(), re.M))
+        for route, pilot in [("islander.gd", "p"), ("hav.gd", "prov")]:
+            with self.subTest(route=route):
+                script = (folder / route).read_text()
+                reads = set(re.findall(rf"\b{pilot}\.(\w+)\b(?!\s*\()", script))
+                self.assertIn("falls", reads)
+                self.assertFalse(reads - fields, f"Missing pilot fields {reads - fields}")
 
     def test_island_routes_require_every_step_in_order(self):
         for route, typ, checks in [

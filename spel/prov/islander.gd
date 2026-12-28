@@ -57,7 +57,7 @@ static func visit(p: Node) -> void:
 	await p.vanta(1.2)
 	p.krav("reopened indoors with the traded goods",p.platt(game.varld.pos(),centre)<0.6 and game.menyer.antal(terms.give) == before-terms.count and game.menyer.antal(terms.receive) == owned+1)
 	await p._walk_square(door,0.63)
-	p.krav("left the same doorway on foot",game.forut.lage==0 and p.fall==0)
+	p.krav("left the same doorway on foot",game.forut.lage==0 and p.falls==0)
 	print("ISLANDER %s: %d of %d checks" % ["DONE" if p.antal_fel == 0 else "FAILED",p.antal_krav-p.antal_fel,p.antal_krav])
 	if p.val.has("harbours") and p.antal_fel == 0:
 		game.lamna_varlden()

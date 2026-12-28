@@ -119,7 +119,7 @@ static func hearth_crossing(prov: Node, grate: Vector3) -> void:
 		prov._mat_borja()
 		await prov._walk_square(Vector3(108.,330.,271.),1.,16.)
 		prov._mat_slut("across the bridge on return")
-		prov.krav("returned unpledged to the same bridge",game.forut.id == traveller and not game.mer.valt and prov.fall == 0 and absf(game.varld.pos().y - 330.) < 0.6)
+		prov.krav("returned unpledged to the same bridge",game.forut.id == traveller and not game.mer.valt and prov.falls == 0 and absf(game.varld.pos().y - 330.) < 0.6)
 	print("HEARTH %s: %d of %d checks" % ["DONE" if prov.antal_fel == 0 else "FAILED", prov.antal_krav-prov.antal_fel,prov.antal_krav])
 	if prov.val.has("tour") and prov.antal_fel == 0:
 		game.lamna_varlden()
@@ -186,7 +186,7 @@ static func kor(prov: Node) -> void:
 		await prov.vanta(0.55)
 		await prov.bild("springhead")
 		await prov._walk_square(Vector3(-46.6,352.,293.8),0.85)
-		prov.krav("reached the eastern bank",game.forut.lage==0 and prov.fall==0)
+		prov.krav("reached the eastern bank",game.forut.lage==0 and prov.falls==0)
 		prov.styr({"dir":Vector2.ZERO,"yaw":-1.42,"pitch":-0.19,"knappar":0})
 		await prov.vanta(0.55)
 		await prov.bild("return_bank")
