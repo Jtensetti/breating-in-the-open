@@ -63,3 +63,34 @@ Fixed delay       jump at 200 ms    300 ms    400 ms    500 ms    600 ms
 Single shock on flat ground at 3.8 m. Simulated 30 Hz clock. No other enemies,
 packet loss or jitter. The thresholds are effective leads on the reported
 wind-up. The 200 ms column uses the unmodified brain at this revision.
+
+Archive 31 | 40efa053464c5262106e461ffa3372eeecee512e
+SHA256 64a18be7a9e9510ce0a65aaaeef16f2c7f60e064b32a927470eb7d487bcff6ef
+Veyr-Stage-2-Crucible-macOS.zip verified after copying to the delivery folder.
+The universal Mac archive passed signature and payload checks. Local signing
+only. Apple Silicon execution. No new graphical session.
+Client                                   1205/1205
+Foundry crew                                11/11
+Restore archive 12 into a fresh home           5/5
+Both databases passed integrity checks. The original profile remained unchanged.
+The full four-pillar run started at 22:37:52 local time. No result implied here.
+
+Group runs on the release server from the jump revision, outside the ZIP.
+Same 100 ms delay setting, 2% packet loss and --tid 600 for every run.
+Party                       seconds    falls    reported round trip
+8 players                        67        0        169 ms
+16 players                       69        2        172 ms
+1 player plus 8 companions       58        0        169 ms
+8 players, grip tracing          61        0        168 ms
+16 players, grip tracing         69        1        182 ms
+
+Run target/release/server robot rum --mall 4 --n 8 --ms 100 --forlust 0.02
+--tid 600 --port 33420 --tyst --arbete on one line. For the other sizes,
+use --n 16 or --n 1 --fyll 8. Falls count connected player characters only.
+The two diagnostic repeats added server logs at grip changes. No tracing
+was packaged. All five cleared the encounter. The prior 8- and 16-player
+runs had 36 falls each. These are individual samples, not matched random seeds.
+
+The source suite passed 267 Rust tests on the jump revision. Subsequent
+source changes add a vent confirmation guard and the quarry crossing test.
+107 core tests passed after these changes. They postdate the archive.

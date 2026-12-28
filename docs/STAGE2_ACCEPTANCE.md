@@ -6,7 +6,7 @@ The [nine milestones](ETAPPER.md) describe the first playable region. The player
 
 ### Current Mac candidate
 
-The [split sails report](stage2/mac-sails-20261228.txt) identifies the two newer builds. Archive 30 corrects the wind on the foundry roof and passed 1,205 client checks plus 11 checks with the four workers on the road. The unpledged traveller reached the yard without accepting a job. Archive 29 completed the village, tools, Crucible, Leth and old-world tests in isolation. [The camera study](REFERENCE_STUDY.md) shows why the abandoned mould is easy to miss. The new sails, the broken rim on the shoulder and the pressure warnings still need a graphical pass.
+Archive 31, source `40efa05`, includes the revised companion jump. It passed the client, foundry crew and old-world checks. The [package report](stage2/mac-sails-20261228.txt) covers the three latest builds and lists the group trials separately. Archive 30 corrects the wind on the foundry roof and passed 1,205 client checks plus 11 checks with the four workers on the road. The unpledged traveller reached the yard without accepting a job. Archive 29 completed the village, tools, Crucible, Leth and old-world tests in isolation. [The camera study](REFERENCE_STUDY.md) shows why the abandoned mould is easy to miss. The new sails, the broken rim on the shoulder and the pressure warnings still need a graphical pass.
 
 ### Prior graphical build
 
@@ -58,7 +58,7 @@ The uninterrupted follow-up at the foundry recorded all ten game-loop segments. 
 
 ## Group controls and failures
 
-The earlier group matrix cleared **16 of 16** automated group runs. Four dungeons had five players each. Each of five raids ran with both eight and sixteen players. The Bellfoundry and Crucible also ran with a lone player accompanied by four and eight companions respectively. The test requested 100 ms delay and 2% packet loss. Actual reported round trips are in the [run table](stage2/mac-routes-20261228.txt). **Both Crucible raid sizes recorded 36 falls**, compared with one in the companion run. Review the shutter cycle, floor projections and the next attack in Stage 3. Completion alone tells us little about readability.
+The earlier group matrix cleared **16 of 16** automated group runs. Four dungeons had five players each. Each of five raids ran with both eight and sixteen players. The Bellfoundry and Crucible also ran with a lone player accompanied by four and eight companions respectively. The test requested 100 ms delay and 2% packet loss. Actual reported round trips are in the [run table](stage2/mac-routes-20261228.txt). **Both Crucible raid sizes recorded 36 falls**, compared with one in the companion run. After the [jump adjustment](STAGE2_SIM.md#jumping-the-shock), new eight-player runs recorded zero falls twice and sixteen-player runs recorded two and one. The earlier shutter changes still merit investigation. Completion alone tells us little about readability.
 
 Earlier [G-07](GAME_DESIGN.md#g-07--the-next-build-that-can-sink-the-design) [controlled trials](../server/src/robot/g07.rs) changed player inputs only, with 2% simulated packet loss. Times below are seconds.
 

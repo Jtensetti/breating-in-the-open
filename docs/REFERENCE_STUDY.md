@@ -62,4 +62,12 @@ Run `cargo test --frozen -p klient sightlines -- --nocapture` to reproduce the m
 
 Send two travellers from opposite banks while a third waits by the offcuts. Check both cameras for overlap, a forced step into the current and whether the forge trail is visible beyond the waiting traveller. Repeat after landing from above. If the waiting spot blocks a turn, move the offcuts back from the bridgehead. Keep the [wading and ice routes](STAGE2_ISLES.md) available.
 
-These are proposed in-game checks. The four reference images remain on the study branch and outside the game.
+The [crossing simulation](../karna/src/varld/skargard/springs.rs) now walks two travellers on paths 0.50 m either side of the centre. A third stands on the first marked offcut on the forge side. The eastbound traveller turns around that person and joins the trail. The same paths worked from ground starts and after a vertical drop of 2 m on each bank.
+
+| Smallest horizontal gap after body radii | Ground start | After landing |
+|---|---:|---:|
+| Between walkers | 0.20 m | 0.20 m |
+| To deck edge | 0.15 m | 0.15 m |
+| To the waiting traveller | 0.78 m | 0.78 m |
+
+Both walkers stayed dry. They step on the actual bridge and terrain. The paving is visual and travellers are not solid obstacles to each other. These are geometric clearances on two particular paths. Camera occlusion, a wing approach and a moving third person are still open. Reproduce with `cargo test --frozen -p karna --lib sawtooth_walkers -- --nocapture`. The four reference images remain on the study branch and outside the game.

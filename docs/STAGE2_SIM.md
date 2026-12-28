@@ -41,6 +41,12 @@ In the Crucible the low arcs rise to the 0.7 m ground-shock threshold. Two tall 
 
 The [geometry tests](../klient/src/smedja/crucible.rs) compare the projected area against actual hit rules, including the player radius, heading, jump height, attack timing, the required number of hands and loss of pressure. Both earlier large parties took 36 falls in the Crucible. A headless run exercises the rules. It cannot establish how well a player can read the warning.
 
+### Jumping the shock
+
+The [companion decisions](../karna/src/hjarna.rs) used to start a jump with less than 0.20 seconds of warning left. A ground shock strikes while the body is still rising. With a fixed 100 ms round trip, all nine combinations of snapshot and decision phase were hit. Starting at 0.50 instead cleared all nine at 0, 100 and about 167 ms. The companion releases the jump after leaving the ground so the wing stays folded. Retreat still starts in the last 0.20 seconds. Human controls, attack timing, damage, geometry and vent requirements are unchanged.
+
+[Five group runs](stage2/mac-sails-20261228.txt) reached the chest. The first two showed intermittent losses of grip after Orrek knelt. Two instrumented repeats kept their grips. A separate delayed-reply test reproduced a decision error. If a closer teammate appeared before the server confirmed a grip, the original volunteer could walk away. Source revision `375ce7d` holds position until an answer, a new order, danger, loss of reach, closure or a 1.5 second timeout. The test also covers a lost request and a teammate winning the grip. The network runs predate that fix. The extent to which this explains earlier losses of grip is unknown.
+
 ### Hands and companions
 
 Press E to grip and again to release. Strikes, tools, parries, rolls and jumps require free hands. A grip also releases if the body falls, freezes, leaves the spot or disappears. Aim at a brake or vent and whistle with V to send a companion there. Whistle at the occupied position to ask them to let go. Whistle away from all positions to request readiness or return. Companions walk the same map as everyone else.
