@@ -1,0 +1,327 @@
+//! Hur kroppar rör sig. Servern kör detta på riktigt, klienten kör exakt samma sak för att slippa vänta.
+use crate::brus::lerp;
+use crate::instans::Rum;
+use crate::kemi::{Falt, Mark, RUTA};
+use crate::varld::*;
+use glam::{Vec2, Vec3, vec2, vec3};
+use serde::{Deserialize, Serialize};
+
+pub mod knapp {
+    pub const HOPP: u16 = 1;
+    pub const SPRING: u16 = 2;
+    pub const SLAG: u16 = 4;
+    pub const IN: u16 = 8;
+    pub const UT: u16 = 16;
+    pub const RULLA: u16 = 32;
+    pub const ANVAND: u16 = 64;
+    pub const SURF: u16 = 128;
+    pub const PARERA: u16 = 256;
+    pub const VISSLA: u16 = 512;
+    pub const ATA: u16 = 1024;
+    pub const BYT: u16 = 2048;
+}
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct Indata { pub dir: Vec2, pub yaw: f32, pub pitch: f32, pub knappar: u16 }
+impl Indata {
+    pub fn har(&self, k: u16) -> bool { self.knappar & k != 0 }
+    /// Servern litar aldrig på siffror utifrån.
+    pub fn tvatta(mut self) -> Self {
+        if !self.dir.is_finite() { self.dir = Vec2::ZERO; }
+        self.dir = self.dir.clamp_length_max(1.0);
+        if !self.yaw.is_finite() { self.yaw = 0.0; }
+        self.pitch = if self.pitch.is_finite() { self.pitch.clamp(-1.5, 1.5) } else { 0.0 };
+        self
+    }
+    pub fn sikte(&self) -> Vec3 { let (s, c) = self.yaw.sin_cos(); let (sp, cp) = self.pitch.sin_cos(); vec3(s * cp, sp, c * cp) }
+}
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[repr(u8)]
+pub enum Lage { #[default] Mark, Luft, Glid, Klattra, Sim, Surf, Rulla, Nere }
+impl Lage { pub fn fran(n: u8) -> Lage { use Lage::*; [Mark, Luft, Glid, Klattra, Sim, Surf, Rulla, Nere][(n as usize).min(7)] } }
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct Kropp {
+    pub pos: Vec3, pub vel: Vec3, pub yaw: f32, pub lage: Lage, pub ork: f32,
+    pub rull: f32, pub rulldir: Vec2, pub luft: f32, pub vagg: Vec3, pub trott: f32, pub hoppade: bool,
+    /// Hur länge man tryckt sig mot en vägg. Först då börjar man klättra, så att träd inte klättras av misstag.
+    pub tryck: f32,
+    /// Farten nedåt vid senaste landning, 0 om ingen landning detta steg.
+    pub duns: f32,
+}
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Fysik { pub r: f32, pub h: f32, pub ga: f32, pub spring: f32, pub hopp: f32, pub simmar: bool, pub glider: bool, pub klattrar: bool, pub maxork: f32, pub i_strid: bool, pub orkfaktor: f32, pub rider: bool }
+pub const MANNISKA: Fysik = Fysik { r: 0.4, h: 1.7, ga: 5.4, spring: 8.8, hopp: 8.6, simmar: false, glider: true, klattrar: true, maxork: 100.0, i_strid: false, orkfaktor: 1.0, rider: false };
+pub const G: f32 = 23.0;
+
+/// Allt en kropp behöver veta om platsen den är på.
+pub struct Omgivning<'a> {
+    pub varld: &'a Varld, pub rum: &'a Rum, pub tid: f64,
+    pub extra: &'a [Hinder],
+    pub falt: &'a dyn Fn(i32, i32) -> Option<Falt>,
+    /// Fällda träd: id som inte längre finns.
+    pub borta: &'a dyn Fn(u32) -> bool,
+}
+impl Omgivning<'_> {
+    pub fn falt_vid(&self, x: f32, z: f32) -> Option<Falt> { (self.falt)((x / RUTA).floor() as i32, (z / RUTA).floor() as i32) }
+    pub fn vatten(&self, p: Vec3) -> f32 { match self.rum { Rum::Varld => if ar_under(p.y) || p.y > 60.0 { -1e6 } else { 0.0 }, Rum::Instans(i) => i.vatten(p.x, p.z) } }
+    pub fn mark(&self, p: Vec3) -> f32 {
+        let h = match self.rum {
+            Rum::Varld => { let u = ar_under(p.y); if !u && self.varld.gap_oppet.get() && vec2(p.x, p.z).length() < GAP_R { return -1e6; } self.varld.hojd(p.x, p.z, u) }
+            Rum::Instans(i) => i.golv(p.x, p.z),
+        };
+        let v = self.vatten(p);
+        if h < v && self.falt_vid(p.x, p.z) == Some(Falt::Is) { v + 0.12 } else { h }
+    }
+    pub fn marktyp(&self, p: Vec3) -> Mark { match self.rum { Rum::Varld => self.varld.mark(p.x, p.z, ar_under(p.y)), Rum::Instans(i) => i.mark(p.x, p.z) } }
+    pub fn normal(&self, p: Vec3) -> Vec3 { match self.rum { Rum::Varld => self.varld.normal(p.x, p.z, ar_under(p.y)), _ => Vec3::Y } }
+    pub fn hinder(&self, p: Vec3, r: f32, ut: &mut Vec<Hinder>) {
+        ut.clear();
+        match self.rum {
+            Rum::Varld => {
+                self.varld.objekt_nara(p, r + 7.0, |o| if let Some(h) = o.hinder() { if h.avst(p.x, p.z).0 < r && !(self.borta)(o.id) { ut.push(h); } });
+                if p.y > 120.0 { for &(x, z, y, rr) in &OAR { if (p.x - x).hypot(p.z - z) < rr + r { ut.push(Hinder { klattra: true, ..Hinder::cyl(x, z, rr, y - 6.0, y) }); } } }
+                else if !self.varld.gap_oppet.get() && !ar_under(p.y) && vec2(p.x, p.z).length() < GAP_R + r { ut.push(Hinder::cyl(0.0, 0.0, GAP_R, 8.0, 12.9)); }
+                vandrar_hinder(p, self.tid, ut);
+            }
+            Rum::Instans(i) => i.hinder(p, r, self.tid, ut),
+        }
+        ut.extend(self.extra.iter().filter(|h| h.avst(p.x, p.z).0 < r));
+    }
+    /// Uppvind: andhål under utandningen, och alltid ovanför eld.
+    pub fn uppvind(&self, p: Vec3) -> f32 {
+        let mut u: f32 = 0.0;
+        if let Rum::Varld = self.rum {
+            if !ar_under(p.y) {
+                let a = andning(self.tid).max(0.0);
+                if a > 0.05 { self.varld.objekt_nara(p, 5.0, |o| if o.sort == Objekt::Andhal && (o.pos.x - p.x).hypot(o.pos.z - p.z) < 5.0 { u = u.max(15.0 * a); }); }
+                // Bredvid varje andpelare stiger det alltid lite
+                for r in &REGION { let m = r.mitt + r.mitt.normalize().perp() * 14.0; if m.distance(vec2(p.x, p.z)) < 6.0 { u = u.max(12.0); } }
+            }
+        } else if let Rum::Instans(i) = self.rum { u = u.max(i.uppvind(p.x, p.z)); }
+        if p.y - self.mark(p) < 26.0 {
+            let mut eld = 0;
+            for i in -1..=1 { for j in -1..=1 { if self.falt_vid(p.x + i as f32 * RUTA, p.z + j as f32 * RUTA) == Some(Falt::Eld) { eld += 1; } } }
+            if eld > 0 { u = u.max(6.0 + eld as f32 * 1.6); }
+        }
+        u.min(16.0)
+    }
+    /// Högsta ytan som bär en fot på höjden p.y.
+    fn stod(&self, p: Vec3, hinder: &[Hinder]) -> (f32, Vec3) {
+        let mut b = (self.mark(p), Vec3::ZERO);
+        for h in hinder { if h.y1 > b.0 && h.y1 <= p.y + 0.6 && h.avst(p.x, p.z).0 < 0.0 { b = (h.y1, h.fart); } }
+        b
+    }
+    /// Fri sikt mellan två punkter (för vakter och strålar).
+    pub fn fri_sikt(&self, a: Vec3, b: Vec3) -> bool {
+        let n = (a.distance(b) / 1.2).ceil().max(1.0);
+        let mut buf = vec![];
+        for i in 1..n as i32 {
+            let p = a.lerp(b, i as f32 / n);
+            if p.y < self.mark(p) { return false; }
+            self.hinder(p, 0.0, &mut buf);
+            if buf.iter().any(|h| p.y > h.y0 && p.y < h.y1) { return false; }
+        }
+        true
+    }
+}
+
+const BRANT: f32 = 0.64;
+
+pub fn steg(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, dt: f32) {
+    thread_local! { static BUF: std::cell::RefCell<Vec<Hinder>> = const { std::cell::RefCell::new(vec![]) }; }
+    BUF.with_borrow_mut(|hinder| steg_inre(k, f, ind, o, last, dt, hinder));
+}
+fn steg_inre(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, dt: f32, hinder: &mut Vec<Hinder>) {
+    k.duns = 0.0;
+    o.hinder(k.pos, f.r + 1.2, hinder);
+    let vat = o.vatten(k.pos);
+    let (mark, barfart) = o.stod(k.pos, hinder);
+    let pa = matches!(k.lage, Lage::Mark | Lage::Surf | Lage::Rulla) && k.pos.y <= mark + 0.35;
+    let dir = if last || k.lage == Lage::Nere { Vec2::ZERO } else { ind.dir };
+    let hopp = ind.har(knapp::HOPP) && !last;
+    let nytt_hopp = hopp && !k.hoppade;
+    k.hoppade = hopp;
+    let mut kostnad = 0.0;
+    k.trott = (k.trott - dt).max(0.0);
+    let orkar = k.ork > 0.0 && k.trott <= 0.0;
+    let mut plan = vec2(k.vel.x, k.vel.z);
+    let mild = if f.i_strid { 0.55 } else { 1.0 };
+
+    if k.lage != Lage::Nere {
+        let simdjup = mark < vat - 1.1 && k.pos.y < vat - 0.55;
+        let mot_vagg = k.vagg != Vec3::ZERO && dir.dot(vec2(k.vagg.x, k.vagg.z)) < -0.35;
+        k.tryck = if mot_vagg { k.tryck + dt } else { 0.0 };
+        if k.rull > 0.0 { k.rull -= dt; k.lage = Lage::Rulla; plan = k.rulldir * 12.0; }
+        else if ind.har(knapp::RULLA) && pa && k.ork > 12.0 && dir != Vec2::ZERO && !f.rider && k.trott <= 0.0 { k.rull = 0.38; k.rulldir = dir.normalize(); k.ork -= 14.0; k.lage = Lage::Rulla; }
+        else if simdjup {
+            k.lage = Lage::Sim;
+            plan = plan.lerp(dir * if f.simmar { 8.5 } else { 3.6 }, 1.0 - (-5.0 * dt).exp());
+            k.vel.y = lerp(k.vel.y, (vat - 0.9 - k.pos.y) * 5.0, 1.0 - (-8.0 * dt).exp());
+            if !f.simmar && dir != Vec2::ZERO { kostnad = 4.0; }
+            if nytt_hopp { k.vel.y = 6.0; }
+            // En kant att dra sig upp på
+            if mot_vagg && hopp { k.vel.y = 6.5; }
+        } else if mot_vagg && f.klattrar && orkar && (!pa || hopp || k.tryck > 0.3) {
+            // Klättra: rakt upp längs väggen
+            k.lage = Lage::Klattra;
+            k.vel.y = if k.vagg.y < 0.0 { 0.0 } else { 3.1 };
+            plan = -vec2(k.vagg.x, k.vagg.z) * 1.2;
+            kostnad = 8.0 * mild;
+            if nytt_hopp && k.luft > 0.3 { k.vel.y = 7.5; k.ork -= 9.0; }
+        } else if k.lage == Lage::Klattra && dir != Vec2::ZERO && k.vagg == Vec3::ZERO && !pa {
+            // Över kanten
+            k.vel.y = 5.2; plan = dir * 3.5; k.lage = Lage::Luft;
+        } else if ind.har(knapp::SURF) && pa && !f.rider {
+            k.lage = Lage::Surf;
+            let n = o.normal(k.pos);
+            let glatt = match o.marktyp(k.pos) { Mark::Sno => 0.05, Mark::Sand | Mark::Aska => 0.35, Mark::Gras | Mark::Ljung | Mark::Moss => 0.22, _ => 0.6 };
+            let is = o.falt_vid(k.pos.x, k.pos.z) == Some(Falt::Is);
+            plan += vec2(n.x, n.z) * G * dt * 1.1;
+            let fart = plan.length();
+            if fart > 0.5 { if dir != Vec2::ZERO { plan = plan.lerp(dir * fart, 1.0 - (-1.8 * dt).exp()).normalize_or_zero() * fart; } plan *= (-if is { 0.02 } else { glatt } * dt).exp(); }
+            plan = plan.clamp_length_max(27.0);
+            if nytt_hopp { k.vel.y = f.hopp; k.lage = Lage::Luft; }
+        } else if pa {
+            k.lage = Lage::Mark;
+            let spring = ind.har(knapp::SPRING) && dir != Vec2::ZERO && orkar;
+            if spring { kostnad = 11.0 * mild; }
+            let trog = if o.falt_vid(k.pos.x, k.pos.z) == Some(Falt::Is) { 1.2 } else { 13.0 };
+            let vad = if vat - mark > 0.4 && !f.simmar { 0.6 } else { 1.0 };
+            plan = plan.lerp(dir * if spring { f.spring } else { f.ga } * vad, 1.0 - (-trog * dt).exp());
+            // Branter: klättra uppför eller hasa ner
+            let n = o.normal(k.pos);
+            if n.y < BRANT && mark <= o.mark(k.pos) + 0.01 {
+                let ned = vec2(n.x, n.z).normalize_or_zero();
+                if dir.dot(ned) < -0.2 && orkar && f.klattrar { let lut = vec2(n.x, n.z).length() / n.y; plan = plan.clamp_length_max(3.4 / lut.max(0.8)); kostnad = 7.0 * mild; k.lage = Lage::Klattra; }
+                else { plan = plan.lerp(ned * 8.0, 1.0 - (-6.0 * dt).exp()); }
+            }
+            if nytt_hopp { k.vel.y = f.hopp; k.lage = Lage::Luft; k.pos.y += 0.02; plan += vec2(barfart.x, barfart.z); }
+        } else {
+            let uppvind = o.uppvind(k.pos);
+            if k.lage != Lage::Glid && k.lage != Lage::Luft { k.lage = Lage::Luft; }
+            if nytt_hopp && k.luft < 0.12 && k.vel.y <= 0.0 { k.vel.y = f.hopp; } // förlåtande sent hopp
+            let vill = hopp && f.glider && orkar && (k.vel.y < 0.0 || uppvind > 0.0) && k.luft > 0.18;
+            if vill {
+                k.lage = Lage::Glid;
+                kostnad = 2.2 * mild;
+                let v = vind(k.pos, o.tid) * 2.0;
+                plan = plan.lerp(dir * 10.5 + v, 1.0 - (-2.2 * dt).exp());
+                let mal = uppvind - 1.9;
+                k.vel.y = lerp(k.vel.y, mal, 1.0 - (-(if mal > k.vel.y { 2.6 } else { 7.0 }) * dt).exp());
+            } else {
+                k.lage = Lage::Luft;
+                plan = plan.lerp(dir * f.ga.max(plan.length().min(12.0)), 1.0 - (-1.6 * dt).exp());
+                k.vel.y = (k.vel.y - G * dt).max(-42.0);
+            }
+        }
+    } else { plan *= (-8.0 * dt).exp(); k.vel.y -= G * dt; }
+
+    k.ork -= kostnad * f.orkfaktor * dt;
+    if kostnad == 0.0 && matches!(k.lage, Lage::Mark | Lage::Surf | Lage::Nere) { k.ork = (k.ork + 26.0 * dt).min(f.maxork); }
+    if k.ork <= 0.0 { k.ork = 0.0; if k.trott <= 0.0 { k.trott = 1.3; } }
+    if last { plan *= (-6.0 * dt).exp(); if !pa && !matches!(k.lage, Lage::Sim) { k.lage = Lage::Luft; k.vel.y = (k.vel.y - G * dt * 0.3).max(-42.0); } }
+    if dir != Vec2::ZERO { k.yaw = dir.x.atan2(dir.y); }
+
+    // Flytta
+    let fore = k.pos;
+    k.vel.x = plan.x; k.vel.z = plan.y;
+    let steglag = matches!(k.lage, Lage::Mark | Lage::Surf | Lage::Rulla) || (k.lage == Lage::Klattra && k.vagg == Vec3::ZERO);
+    if steglag { k.vel.y = 0.0; k.pos += barfart * dt; }
+    k.pos += k.vel * dt;
+    if k.lage == Lage::Klattra { if let Some(h) = hinder.iter().find(|h| h.fart != Vec3::ZERO && h.avst(k.pos.x, k.pos.z).0 < f.r + 0.3) { k.pos += h.fart * dt; } }
+    if fore.distance_squared(k.pos) > 1.0 { o.hinder(k.pos, f.r + 1.2, hinder); }
+    k.vagg = Vec3::ZERO;
+    for _ in 0..2 {
+        for h in hinder.iter() {
+            if k.pos.y >= h.y1 - 0.5 || k.pos.y + f.h <= h.y0 { continue; }
+            let (d, n) = h.avst(k.pos.x, k.pos.z);
+            if d >= f.r { continue; }
+            if fore.y + f.h <= h.y0 + 0.5 && k.vel.y > 0.0 { k.pos.y = h.y0 - f.h; k.vel.y = 0.0; continue; }
+            k.pos.x += n.x * (f.r - d); k.pos.z += n.y * (f.r - d);
+            if h.klattra || k.vagg == Vec3::ZERO { k.vagg = vec3(n.x, if h.klattra { 1.0 } else { -1.0 }, n.y); }
+        }
+    }
+    if k.vagg.y < 0.0 { k.vagg = Vec3::ZERO; }
+    let (s, _) = o.stod(vec3(k.pos.x, k.pos.y.max(fore.y - 0.05), k.pos.z), hinder);
+    let ner = if steglag && k.lage != Lage::Surf { 0.65 } else if steglag { 0.35 } else { 0.0 };
+    if k.pos.y <= s + ner && k.vel.y <= 0.0 && k.lage != Lage::Sim {
+        if !steglag { k.duns = -k.vel.y; }
+        k.pos.y = s; k.vel.y = 0.0; k.luft = 0.0;
+        if matches!(k.lage, Lage::Luft | Lage::Glid) || (k.lage == Lage::Klattra && k.vagg != Vec3::ZERO && steglag) { k.lage = Lage::Mark; }
+    } else {
+        if k.pos.y < s { k.pos.y = s; if k.vel.y < 0.0 { k.vel.y = 0.0; } if k.lage == Lage::Klattra { k.luft = 0.0; } }
+        if k.pos.y > s + 0.05 { k.luft += dt; if steglag { k.lage = Lage::Luft; } }
+    }
+}
+
+#[cfg(test)]
+mod test {
+    use super::*;
+    fn spring(k: &mut Kropp, f: &Fysik, ind: Indata, rum: &Rum, v: &Varld, sek: f32, t0: f64) {
+        for i in 0..(sek * 30.0) as i32 { steg(k, f, &ind, &Omgivning { varld: v, rum, tid: t0 + i as f64 / 30.0, extra: &[], falt: &|_, _| None, borta: &|_| false }, false, crate::DT); }
+    }
+    fn vid(v: &Varld, p: Vec2) -> Kropp { Kropp { pos: vec3(p.x, v.hojd(p.x, p.y, false), p.y), ork: 100.0, ..Default::default() } }
+    #[test]
+    fn gar_springer_och_hoppar() {
+        let v = Varld::ny();
+        let mut k = vid(&v, LA);
+        spring(&mut k, &MANNISKA, Indata { dir: vec2(1.0, 0.0), ..Default::default() }, &Rum::Varld, &v, 2.0, 0.0);
+        let d = k.pos.x - LA.x;
+        assert!((9.0..11.5).contains(&d), "gick {d}");
+        assert_eq!(k.lage, Lage::Mark);
+        spring(&mut k, &MANNISKA, Indata { knappar: knapp::HOPP, ..Default::default() }, &Rum::Varld, &v, 0.3, 0.0);
+        assert!(k.pos.y > 11.8);
+    }
+    #[test]
+    fn klattrar_upp_pa_en_pelare_och_orken_tar_slut() {
+        let v = Varld::ny();
+        let p = vindpelare(0);
+        let mut k = vid(&v, p + vec2(-3.0, 0.0));
+        let f = Fysik { maxork: 200.0, ..MANNISKA };
+        k.ork = 200.0;
+        let mark = k.pos.y;
+        spring(&mut k, &f, Indata { dir: vec2(1.0, 0.0), ..Default::default() }, &Rum::Varld, &v, 4.8, 0.0);
+        assert!(k.pos.y > mark + 10.0, "kom {} upp", k.pos.y - mark);
+        let mut k = vid(&v, p + vec2(-3.0, 0.0));
+        k.ork = 12.0;
+        spring(&mut k, &MANNISKA, Indata { dir: vec2(1.0, 0.0), ..Default::default() }, &Rum::Varld, &v, 2.6, 0.0);
+        assert!(k.pos.y < mark + 8.0);
+    }
+    #[test]
+    fn glider_langt_fran_himlen() {
+        let v = Varld::ny();
+        let mut k = Kropp { pos: START + vec3(60.0, 0.0, 40.0), ork: 100.0, lage: Lage::Luft, ..Default::default() };
+        spring(&mut k, &MANNISKA, Indata { dir: vec2(1.0, 0.0), knappar: knapp::HOPP, ..Default::default() }, &Rum::Varld, &v, 30.0, 26.0);
+        assert!(k.pos.x > START.x + 300.0, "{:?}", k.pos);
+        assert!(k.pos.y > 180.0);
+    }
+    #[test]
+    fn simmar_och_blir_trott() {
+        let v = Varld::ny();
+        let mut k = Kropp { pos: vec3(-950.0, 0.0, 130.0), ork: 100.0, lage: Lage::Luft, ..Default::default() };
+        spring(&mut k, &MANNISKA, Indata { dir: vec2(0.0, 1.0), ..Default::default() }, &Rum::Varld, &v, 6.0, 0.0);
+        assert_eq!(k.lage, Lage::Sim, "{k:?}");
+        assert!(k.ork < 90.0);
+    }
+    #[test]
+    fn surfar_nerfor_fjallet_snabbare_an_man_springer() {
+        let v = Varld::ny();
+        let p = REGION[2].mitt + vec2(0.0, 60.0);
+        let mut k = vid(&v, p);
+        spring(&mut k, &MANNISKA, Indata { dir: vec2(0.0, 1.0), knappar: knapp::SURF, ..Default::default() }, &Rum::Varld, &v, 0.1, 0.0);
+        k.vel.z = 5.0;
+        let mut topp: f32 = 0.0;
+        for _ in 0..12 { spring(&mut k, &MANNISKA, Indata { dir: vec2(0.0, 1.0), knappar: knapp::SURF, ..Default::default() }, &Rum::Varld, &v, 0.5, 0.0); topp = topp.max(vec2(k.vel.x, k.vel.z).length()); }
+        assert!(topp > 11.0, "{topp}");
+    }
+    #[test]
+    fn vandrande_berg_bar_den_som_star_pa_det() {
+        let v = Varld::ny();
+        let (_, p, _, _) = vandrare(100.0)[0];
+        let mut k = Kropp { pos: p, ork: 100.0, ..Default::default() };
+        spring(&mut k, &MANNISKA, Indata::default(), &Rum::Varld, &v, 20.0, 100.0);
+        let q = vandrare(120.0)[0].1;
+        assert!((q - p).length() > 15.0);
+        assert!(k.pos.distance(q) < 2.5, "{} från", k.pos.distance(q));
+    }
+}

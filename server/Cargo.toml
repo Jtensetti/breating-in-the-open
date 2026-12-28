@@ -1,0 +1,12 @@
+[package]
+name = "server"
+version = "0.1.0"
+edition = "2024"
+license = "UNLICENSED"
+publish = false
+
+[dependencies]
+karna = { path = "../karna" }
+serde.workspace = true
+postcard.workspace = true
+rusqlite = { version = "*", features = ["bundled"] }

@@ -1,0 +1,12 @@
+[package]
+name = "karna"
+version = "0.1.0"
+edition = "2024"
+license = "UNLICENSED"
+publish = false
+description = "Reglerna: kemi, rörelse, värld, strid och samhälle. Används lika av klient, server och robotar."
+
+[dependencies]
+glam.workspace = true
+serde.workspace = true
+postcard.workspace = true

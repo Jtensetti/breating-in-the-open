@@ -1,0 +1,404 @@
+//! Landskapet. Allt räknas fram ur koordinaten, i bitar om 32 x 32 meter, först när någon är nära.
+//! Klient, server och robotar får därför samma värld utan att en enda höjd skickas.
+use crate::brus::*;
+use crate::kemi::{El, Mark};
+use glam::{Vec2, Vec3, vec2, vec3};
+use std::cell::{Cell, RefCell};
+use std::collections::HashMap;
+use std::rc::Rc;
+
+pub const BIT: f32 = 32.0;
+pub const RAST: usize = 16; // rutor per sida, 2 m
+const K: usize = RAST + 1;
+pub const UNDER: f32 = -600.0;
+pub const GAP_R: f32 = 26.0;
+pub const VARLD_R: f32 = 1450.0;
+pub const KRIG_R: f32 = 430.0;
+
+#[derive(Clone, Copy)]
+pub struct Region { pub namn: [&'static str; 2], pub folk: [&'static str; 2], pub mitt: Vec2, pub el: El, pub farg: u32 }
+pub const REGION: [Region; 4] = [
+    Region { namn: ["Askheden", "The Ashmoor"], folk: ["Härdarna", "The Hearthborn"], mitt: Vec2::new(0.0, 950.0), el: El::Eld, farg: 0xe8552d },
+    Region { namn: ["Tusensjön", "Thousandmere"], folk: ["Strömfolket", "The Streamfolk"], mitt: Vec2::new(-950.0, 0.0), el: El::Vatten, farg: 0x2f9fb8 },
+    Region { namn: ["Rimfjäll", "Rimefell"], folk: ["Rimvakten", "The Rimewatch"], mitt: Vec2::new(0.0, -950.0), el: El::Kold, farg: 0x9fc4ff },
+    Region { namn: ["Dånslätten", "The Thunderplain"], folk: ["Åskvandrarna", "The Stormwalkers"], mitt: Vec2::new(950.0, 0.0), el: El::Blixt, farg: 0xb07be0 },
+];
+/// Hembyarna.
+pub fn by(i: usize) -> Vec2 { REGION[i].mitt * 0.6 }
+/// Ingången till varje folks dungeon.
+pub fn dungeon(i: usize) -> Vec2 { let m = REGION[i].mitt.normalize(); m * 760.0 + m.perp() * 300.0 }
+/// Den neutrala staden. Lä: skydd för vinden.
+pub const LA: Vec2 = Vec2::new(400.0, 400.0);
+/// Vindpelarna på slätten, som folken strider om.
+pub fn vindpelare(i: usize) -> Vec2 { let a = i as f32 * std::f32::consts::TAU / 5.0 + 0.45; vec2(a.cos(), a.sin()) * 270.0 }
+pub const VINDPELARE: usize = 5;
+pub const BY_FRED: f32 = 190.0;
+
+/// Himlens öar: (mitt, topphöjd, radie). De fyra sista hänger bredvid varsin andpelare.
+pub const OAR: [(f32, f32, f32, f32); 11] = [
+    (120.0, 300.0, 330.0, 34.0), (165.0, 262.0, 324.0, 15.0), (196.0, 232.0, 318.0, 13.0), (232.0, 214.0, 312.0, 18.0),
+    (-300.0, 250.0, 300.0, 22.0), (-220.0, -330.0, 320.0, 24.0), (340.0, -260.0, 310.0, 22.0),
+    (30.0, 975.0, 190.0, 18.0), (-975.0, 30.0, 180.0, 18.0), (30.0, -975.0, 260.0, 18.0), (975.0, 30.0, 180.0, 18.0),
+];
+pub const START: Vec3 = Vec3::new(112.0, 330.5, 318.0);
+
+/// Vägnätet, som par av punkter.
+pub fn vagar() -> Vec<(Vec2, Vec2)> {
+    let ring: Vec<Vec2> = (0..8).map(|i| { let a = i as f32 * std::f32::consts::TAU / 8.0; vec2(a.cos(), a.sin()) * 150.0 }).collect();
+    let mut v: Vec<_> = (0..8).map(|i| (ring[i], ring[(i + 1) % 8])).collect();
+    for i in 0..4 {
+        let b = by(i);
+        v.push((b.normalize() * 150.0, b));
+        v.push((b, REGION[i].mitt));
+        v.push((b, dungeon(i)));
+    }
+    v.push((ring[1], LA));
+    v.push((LA, by(0)));
+    v.push((LA, by(3)));
+    v
+}
+fn segavst(p: Vec2, a: Vec2, b: Vec2) -> f32 { let ab = b - a; let t = ((p - a).dot(ab) / ab.length_squared()).clamp(0.0, 1.0); (a + ab * t).distance(p) }
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+#[repr(u8)]
+pub enum Objekt { Lov, Gran, Sten, Dod, Svamptrad, Palm, Hydda, Pelare, Vindpelare, Port, Ring, Stubbe, Glodlok, Kristall, Askvaxt, Lager, Mur, Stall, Smedja, Andhal, Torn, Obelisk }
+#[derive(Clone, Copy, Debug)]
+pub struct Obj { pub sort: Objekt, pub pos: Vec3, pub s: f32, pub rot: f32, pub id: u32 }
+
+/// Något fast man kan stå på, gå in i eller klättra på.
+#[derive(Clone, Copy, Debug)]
+pub struct Hinder { pub x: f32, pub z: f32, pub r: f32, pub hx: f32, pub hz: f32, pub rot: f32, pub y0: f32, pub y1: f32, pub klattra: bool, pub fart: Vec3, pub id: u32 }
+impl Hinder {
+    pub fn cyl(x: f32, z: f32, r: f32, y0: f32, y1: f32) -> Self { Hinder { x, z, r, hx: 0.0, hz: 0.0, rot: 0.0, y0, y1, klattra: true, fart: Vec3::ZERO, id: 0 } }
+    pub fn lada(x: f32, z: f32, hx: f32, hz: f32, rot: f32, y0: f32, y1: f32) -> Self { Hinder { x, z, r: 0.0, hx, hz, rot, y0, y1, klattra: true, fart: Vec3::ZERO, id: 0 } }
+    /// Avstånd utanför kanten (negativt = innanför) och riktning ut.
+    pub fn avst(&self, x: f32, z: f32) -> (f32, Vec2) {
+        let d = vec2(x - self.x, z - self.z);
+        if self.r > 0.0 { let l = d.length(); return (l - self.r, if l > 0.001 { d / l } else { Vec2::X }); }
+        let (s, c) = self.rot.sin_cos();
+        let q = vec2(d.x * c + d.y * s, -d.x * s + d.y * c);
+        let ut = vec2(q.x.abs() - self.hx, q.y.abs() - self.hz);
+        let (a, n) = if ut.x > 0.0 && ut.y > 0.0 { (ut.length(), vec2(ut.x * q.x.signum(), ut.y * q.y.signum()).normalize()) }
+            else if ut.x > ut.y { (ut.x, vec2(q.x.signum(), 0.0)) } else { (ut.y, vec2(0.0, q.y.signum())) };
+        (a, vec2(n.x * c - n.y * s, n.x * s + n.y * c))
+    }
+}
+impl Obj {
+    pub fn hinder(&self) -> Option<Hinder> {
+        use Objekt::*;
+        let (p, s) = (self.pos, self.s);
+        let c = |r: f32, h: f32| Some(Hinder { id: self.id, ..Hinder::cyl(p.x, p.z, r * s, p.y - 1.5, p.y + h * s) });
+        match self.sort {
+            Lov => c(0.45, 3.0), Gran => c(0.42, 6.0), Dod => c(0.35, 4.0), Palm => c(0.35, 6.0), Svamptrad => c(0.5, 4.4), Sten => c(1.05, 1.15),
+            Hydda | Smedja | Stall => c(2.6, 3.4), Pelare => c(6.0, 34.0), Vindpelare => c(1.6, 11.0), Kristall => c(0.8, 2.0), Obelisk => c(0.9, 6.0), Torn => c(2.2, 9.0),
+            Mur => Some(Hinder { id: self.id, ..Hinder::lada(p.x, p.z, 3.0 * s, 0.6, self.rot, p.y - 2.0, p.y + 3.2) }),
+            _ => None,
+        }
+    }
+    /// Träd och sten går att skörda.
+    pub fn ger(&self) -> Option<crate::data::Sak> {
+        use crate::data::Sak;
+        match self.sort { Objekt::Lov | Objekt::Gran | Objekt::Dod | Objekt::Palm | Objekt::Svamptrad => Some(Sak::Tra), Objekt::Sten => Some(Sak::Sten), Objekt::Kristall => Some(Sak::Djupglod), _ => None }
+    }
+}
+
+fn rf(d: f32, a: f32, b: f32) -> f32 { mjuk(a, b, d) }
+
+pub fn hojd(x: f32, z: f32) -> f32 {
+    let p = vec2(x, z);
+    let r0 = p.length();
+    let mut h = 9.0 + (fbm(x * 0.006 + 40.0, z * 0.006 + 7.0, 4) - 0.5) * 44.0 + (brus(x * 0.05, z * 0.05) - 0.5) * 1.8;
+    h = h.max(2.2 + (h - 2.2) * 0.15);
+    let vag = VAGAR.with(|v| v.iter().map(|&(a, b)| segavst(p, a, b)).fold(1e9, f32::min));
+    let fri = rf(vag, 7.0, 40.0); // 0 på vägen, 1 ute i terrängen
+    {
+        // Rimfjäll: pelaren på toppen, vägen går rakt upp
+        let d = p.distance(REGION[2].mitt);
+        if d < 430.0 {
+            let m = rf(d, 400.0, 30.0);
+            let rygg = 1.0 - (fbm(x * 0.0085, z * 0.0085, 4) * 2.0 - 1.0).abs();
+            h = lerp(h, 9.0, m * (1.0 - fri) * 0.8);
+            h += m * m * 105.0 + fri * m * (1.0 - m * 0.75) * 120.0 * (rygg - 0.42).max(-0.12);
+            h = lerp(h, 112.0, rf(d, 46.0, 30.0));
+        }
+    }
+    {
+        // Tusensjön med holmar och en bruten vall ut till pelaren
+        let d = p.distance(REGION[1].mitt);
+        if d < 420.0 {
+            let djup = -8.0 + 7.0 * mjuk(0.55, 0.75, fbm(x * 0.014 + 9.0, z * 0.014, 3)) + 5.0 * mjuk(0.72, 0.8, fbm(x * 0.02, z * 0.02 + 30.0, 2));
+            h = lerp(h, djup, rf(d, 330.0, 250.0));
+            let vall = segavst(p, REGION[1].mitt, by(1));
+            let brott = mjuk(0.86, 0.95, ((d * 0.021).sin()).abs());
+            h = h.max(lerp(-6.0, 1.4, rf(vall, 9.0, 5.0) * (1.0 - brott)));
+            h = lerp(h, 3.0, rf(d, 42.0, 30.0));
+        }
+    }
+    {
+        // Askheden: kraterring med lavakärl
+        let d = p.distance(REGION[0].mitt);
+        if d < 420.0 {
+            h = lerp(h, 7.0, rf(d, 230.0, 170.0));
+            h += (-(d - 200.0) * (d - 200.0) / 1100.0).exp() * (46.0 + 18.0 * brus(x * 0.02, z * 0.02)) * fri;
+            let lava = mjuk(0.62, 0.66, fbm(x * 0.021 + 70.0, z * 0.021, 3)) * rf(d, 340.0, 280.0) * rf(vag, 12.0, 24.0) * rf(d, 34.0, 50.0);
+            h -= lava * 3.0;
+        }
+    }
+    {
+        // Dånslätten: taffelberg i två våningar
+        let d = p.distance(REGION[3].mitt);
+        if d < 430.0 {
+            let w = rf(d, 400.0, 330.0) * rf(d, 40.0, 70.0) * fri;
+            let n = fbm(x * 0.0105 + 3.0, z * 0.0105 + 80.0, 2);
+            h = lerp(h, 9.0, rf(d, 380.0, 300.0) * 0.8);
+            h += w * (mjuk(0.52, 0.545, n) * 15.0 + mjuk(0.63, 0.655, n) * 14.0);
+        }
+    }
+    let platt = |h: f32, m: Vec2, r: f32, y: f32| lerp(h, y, rf(p.distance(m), r + 26.0, r));
+    for i in 0..4 { h = platt(h, by(i), 44.0, 10.0); h = platt(h, dungeon(i), 20.0, 12.0); }
+    h = platt(h, LA, 62.0, 11.0);
+    for i in 0..VINDPELARE { h = platt(h, vindpelare(i), 16.0, 12.0); }
+    h = lerp(h, 13.0, rf(r0, 90.0, GAP_R + 6.0));
+    lerp(h, -16.0, rf(r0 + (brus(x * 0.01, z * 0.01) - 0.5) * 110.0, VARLD_R - 60.0, VARLD_R + 40.0))
+}
+/// Underlandet är ytan upp och ner: det högsta berget är den djupaste ravinen.
+pub fn hojd_under(x: f32, z: f32) -> f32 {
+    let r = vec2(x, z).length();
+    let h = UNDER - hojd(x, z).max(-10.0) * 0.75 + brus(x * 0.07, z * 0.07) * 2.0;
+    lerp(h, UNDER + 70.0, mjuk(VARLD_R - 80.0, VARLD_R - 20.0, r))
+}
+thread_local! { static VAGAR: Vec<(Vec2, Vec2)> = vagar(); }
+
+pub fn region_vid(p: Vec2) -> Option<usize> { (0..4).find(|&i| p.distance(REGION[i].mitt) < 400.0) }
+/// Hur starkt varje region präglar platsen, 0–1.
+pub fn pragel(p: Vec2) -> [f32; 4] { std::array::from_fn(|i| mjuk(430.0, 330.0, p.distance(REGION[i].mitt))) }
+
+fn mark_typ(x: f32, z: f32, h: f32, ny: f32) -> Mark {
+    let p = vec2(x, z);
+    let w = pragel(p);
+    if h < 0.0 { return Mark::Vatten; }
+    if ny < 0.72 { return Mark::Sten; }
+    if h < 1.5 { return Mark::Sand; }
+    if w[0] > 0.5 { return if h < 5.4 && p.distance(REGION[0].mitt) < 340.0 { Mark::Lava } else { Mark::Aska }; }
+    if w[2] > 0.3 && h > 26.0 + brus(x * 0.05, z * 0.05) * 9.0 { return Mark::Sno; }
+    if w[3] > 0.5 { return Mark::Ljung; }
+    if p.length() < GAP_R + 8.0 { return Mark::Sten; }
+    Mark::Gras
+}
+
+pub struct Bit { pub h: [f32; K * K], pub mark: [Mark; RAST * RAST], pub obj: Vec<Obj> }
+pub struct Varld { bitar: RefCell<HashMap<(bool, i32, i32), Rc<Bit>>>, platser: HashMap<(bool, i32, i32), Vec<Obj>>, pub gap_oppet: Cell<bool> }
+impl Default for Varld { fn default() -> Self { Self::ny() } }
+
+pub fn ar_under(y: f32) -> bool { y < UNDER + 260.0 }
+
+impl Varld {
+    pub fn ny() -> Self {
+        let mut platser: HashMap<_, Vec<Obj>> = HashMap::new();
+        for (i, (under, mut o)) in platsobjekt().into_iter().enumerate() {
+            o.id = 0x8000_0000 | i as u32;
+            platser.entry((under, (o.pos.x / BIT).floor() as i32, (o.pos.z / BIT).floor() as i32)).or_default().push(o);
+        }
+        Varld { bitar: Default::default(), platser, gap_oppet: Cell::new(false) }
+    }
+    /// Glöm bitar långt bort. Klienten behåller bara det som är nära.
+    pub fn glom(&self, mitt: Vec3, radie: f32) {
+        let u = ar_under(mitt.y);
+        self.bitar.borrow_mut().retain(|k, _| k.0 == u && ((k.1 as f32 + 0.5) * BIT - mitt.x).hypot((k.2 as f32 + 0.5) * BIT - mitt.z) < radie);
+    }
+    pub fn antal_bitar(&self) -> usize { self.bitar.borrow().len() }
+    pub fn bit(&self, under: bool, cx: i32, cz: i32) -> Rc<Bit> {
+        if let Some(b) = self.bitar.borrow().get(&(under, cx, cz)) { return b.clone(); }
+        let b = Rc::new(self.skapa(under, cx, cz));
+        self.bitar.borrow_mut().insert((under, cx, cz), b.clone());
+        b
+    }
+    fn skapa(&self, under: bool, cx: i32, cz: i32) -> Bit {
+        let (ox, oz) = (cx as f32 * BIT, cz as f32 * BIT);
+        let f = if under { hojd_under } else { hojd };
+        let mut h = [0.0; K * K];
+        for j in 0..K { for i in 0..K { h[j * K + i] = f(ox + i as f32 * 2.0, oz + j as f32 * 2.0); } }
+        let mut mark = [Mark::Gras; RAST * RAST];
+        for j in 0..RAST { for i in 0..RAST {
+            let k = j * K + i;
+            let (a, b, c, d) = (h[k], h[k + 1], h[k + K], h[k + K + 1]);
+            let n = vec3((a + c - b - d) / 4.0, 1.0, (a + b - c - d) / 4.0).normalize();
+            let (x, z) = (ox + i as f32 * 2.0 + 1.0, oz + j as f32 * 2.0 + 1.0);
+            mark[j * RAST + i] = if under { if n.y < 0.72 { Mark::Sten } else if brus(x * 0.03, z * 0.03) > 0.5 { Mark::Moss } else { Mark::Aska } } else { mark_typ(x, z, (a + b + c + d) / 4.0, n.y) };
+        } }
+        let mut obj = self.platser.get(&(under, cx, cz)).cloned().unwrap_or_default();
+        let bit = Bit { h, mark, obj: vec![] };
+        for n in 0..9u32 {
+            let slump = |k: i32| hash(cx * 97 + n as i32 * 13 + k * 1009, cz * 89 + k * 31 + under as i32 * 7001);
+            let (x, z) = (ox + slump(1) * BIT, oz + slump(2) * BIT);
+            let Some(sort) = vaxt(under, x, z, &bit, slump(3), slump(4)) else { continue };
+            let s = if sort == Objekt::Sten { 0.7 + slump(5) * 2.2 } else { 0.8 + slump(5) * 0.7 };
+            let y = bit.hojd(x - ox, z - oz);
+            obj.push(Obj { sort, pos: vec3(x, y - 0.15, z), s, rot: slump(6) * 6.28, id: ((cx + 512) as u32) << 18 | ((cz + 512) as u32) << 8 | n << 1 | under as u32 });
+        }
+        Bit { obj, ..bit }
+    }
+    pub fn hojd(&self, x: f32, z: f32, under: bool) -> f32 {
+        let (cx, cz) = ((x / BIT).floor(), (z / BIT).floor());
+        self.bit(under, cx as i32, cz as i32).hojd(x - cx * BIT, z - cz * BIT)
+    }
+    pub fn mark(&self, x: f32, z: f32, under: bool) -> Mark {
+        let (cx, cz) = ((x / BIT).floor(), (z / BIT).floor());
+        let (i, j) = ((((x - cx * BIT) / 2.0) as usize).min(RAST - 1), (((z - cz * BIT) / 2.0) as usize).min(RAST - 1));
+        self.bit(under, cx as i32, cz as i32).mark[j * RAST + i]
+    }
+    pub fn normal(&self, x: f32, z: f32, under: bool) -> Vec3 {
+        let e = 1.0;
+        vec3(self.hojd(x - e, z, under) - self.hojd(x + e, z, under), 2.0 * e, self.hojd(x, z - e, under) - self.hojd(x, z + e, under)).normalize()
+    }
+    pub fn objekt_nara(&self, p: Vec3, r: f32, mut f: impl FnMut(&Obj)) {
+        let u = ar_under(p.y);
+        for cx in ((p.x - r) / BIT).floor() as i32..=((p.x + r) / BIT).floor() as i32 {
+            for cz in ((p.z - r) / BIT).floor() as i32..=((p.z + r) / BIT).floor() as i32 {
+                for o in &self.bit(u, cx, cz).obj { f(o); }
+            }
+        }
+    }
+}
+impl Bit {
+    pub fn hojd(&self, x: f32, z: f32) -> f32 {
+        let (fx, fz) = ((x / 2.0).clamp(0.0, 15.999), (z / 2.0).clamp(0.0, 15.999));
+        let (i, j) = (fx as usize, fz as usize);
+        let (u, v, k) = (fx - i as f32, fz - j as f32, j * K + i);
+        // Samma trianglar som klienten ritar
+        let (a, b, c, d) = (self.h[k], self.h[k + 1], self.h[k + K], self.h[k + K + 1]);
+        if u + v < 1.0 { a + (b - a) * u + (c - a) * v } else { d + (c - d) * (1.0 - u) + (b - d) * (1.0 - v) }
+    }
+}
+fn vaxt(under: bool, x: f32, z: f32, b: &Bit, s: f32, t: f32) -> Option<Objekt> {
+    let p = vec2(x, z);
+    let (lx, lz) = (x.rem_euclid(BIT), z.rem_euclid(BIT));
+    let mark = b.mark[((lz / 2.0) as usize).min(15) * RAST + ((lx / 2.0) as usize).min(15)];
+    if p.length() < 60.0 || p.length() > VARLD_R - 30.0 { return None; }
+    if under { return match mark { Mark::Sten => None, _ if s < 0.10 => Some(Objekt::Kristall), _ if s < 0.35 => Some(Objekt::Svamptrad), _ if s < 0.45 => Some(Objekt::Sten), _ if s < 0.52 => Some(Objekt::Glodlok), _ => None }; }
+    if matches!(mark, Mark::Vatten | Mark::Lava | Mark::Sten) { return None; }
+    if (0..4).any(|i| p.distance(by(i)) < 52.0 || p.distance(REGION[i].mitt) < 40.0 || p.distance(dungeon(i)) < 22.0) || p.distance(LA) < 68.0 || (0..VINDPELARE).any(|i| p.distance(vindpelare(i)) < 20.0) { return None; }
+    if VAGAR.with(|v| v.iter().any(|&(a, b)| segavst(p, a, b) < 6.0)) { return None; }
+    if s < 0.13 { return Some(Objekt::Sten); }
+    let w = pragel(p);
+    let lund = brus(x * 0.012 + 50.0, z * 0.012);
+    if w[2] > 0.3 { return (t < 0.55).then_some(Objekt::Gran); }
+    if w[0] > 0.5 { return (t < 0.25).then_some(Objekt::Dod); }
+    if w[3] > 0.5 { return if t < 0.14 { Some(Objekt::Svamptrad) } else if t < 0.24 { Some(Objekt::Askvaxt) } else { None }; }
+    if w[1] > 0.4 { return (t < 0.4).then_some(Objekt::Palm); }
+    if lund > 0.56 { (t < 0.85).then_some(Objekt::Lov) } else { (t < 0.07).then_some(Objekt::Lov) }
+}
+
+/// Allt som står på bestämda platser: byar, pelare, portar, källor till element.
+fn platsobjekt() -> Vec<(bool, Obj)> {
+    let mut v = vec![];
+    let mut yta = |sort: Objekt, p: Vec2, s: f32, rot: f32| v.push((false, Obj { sort, pos: vec3(p.x, hojd(p.x, p.y), p.y), s, rot, id: 0 }));
+    let ring = |m: Vec2, n: usize, r: f32, fas: f32| (0..n).map(move |i| { let a = i as f32 / n as f32 * 6.2832 + fas; (m + vec2(a.cos(), a.sin()) * r, a) });
+    for i in 0..4 {
+        let b = by(i);
+        for (n, (p, a)) in ring(b, 9, 27.0, 0.35).enumerate() { yta(if n == 0 { Objekt::Smedja } else if n == 4 { Objekt::Stall } else { Objekt::Hydda }, p, 1.0, -a); }
+        for (p, a) in ring(b, 14, 41.0, 0.22) { if VAGAR.with(|v| v.iter().all(|&(x, y)| segavst(p, x, y) > 6.0)) { yta(Objekt::Torn, p, 0.45, a); } }
+        yta(Objekt::Lager, b, 1.0, 0.0);
+        let m = REGION[i].mitt;
+        yta(Objekt::Pelare, m, 1.0, 0.0);
+        yta(Objekt::Port, m - m.normalize() * 9.0, 1.0, (-m.y).atan2(-m.x));
+        yta(Objekt::Andhal, m + m.normalize().perp() * 14.0, 1.0, 0.0);
+        let d = dungeon(i);
+        yta(Objekt::Port, d, 1.2, (-d.y).atan2(-d.x));
+        for (p, a) in ring(d, 6, 10.0, 0.5) { yta(Objekt::Obelisk, p, 0.6, a); }
+        // Allt som behövs finns nära, men aldrig precis framför näsan
+        for (p, _) in ring(d, 2, 15.0, 1.0) { yta(Objekt::Lager, p, 0.7, 0.0); }
+    }
+    for (n, (p, a)) in ring(LA, 12, 40.0, 0.13).enumerate() { yta([Objekt::Hydda, Objekt::Hydda, Objekt::Smedja, Objekt::Stall][n % 4], p, 1.25, -a); }
+    for (p, _) in ring(LA, 3, 14.0, 0.6) { yta(Objekt::Lager, p, 1.0, 0.0); }
+    yta(Objekt::Andhal, LA + vec2(0.0, 24.0), 1.0, 0.0);
+    for i in 0..VINDPELARE { let p = vindpelare(i); yta(Objekt::Vindpelare, p, 1.0, 0.0); for (q, a) in ring(p, 5, 12.0, 0.2) { yta(Objekt::Mur, q, 0.7, a + 1.57); } }
+    for (p, _) in ring(Vec2::ZERO, 8, 62.0, 0.39) { yta(Objekt::Andhal, p, 1.2, 0.0); }
+    for (p, a) in ring(Vec2::ZERO, 16, GAP_R + 5.0, 0.0) { yta(Objekt::Obelisk, p, 1.0, a); }
+    // Åskväxter, lägereldar och kristaller utspridda längs vägarna så att alla element går att hitta
+    for (k, (a, b)) in vagar().into_iter().enumerate() {
+        let n = (a.distance(b) / 95.0) as i32;
+        for i in 1..=n { let t = i as f32 / (n + 1) as f32; let side = (b - a).normalize().perp() * 9.0 * if i % 2 == 0 { 1.0 } else { -1.0 }; yta([Objekt::Lager, Objekt::Askvaxt, Objekt::Ring][(k + i as usize) % 3], a.lerp(b, t) + side, 1.0, 0.0); }
+    }
+    // Himlen
+    for (i, &(x, z, y, r)) in OAR.iter().enumerate() {
+        if i == 0 { v.push((false, Obj { sort: Objekt::Lager, pos: vec3(x + 6.0, y, z - 4.0), s: 1.0, rot: 0.0, id: 0 })); v.push((false, Obj { sort: Objekt::Lov, pos: vec3(x - 14.0, y - 0.1, z + 10.0), s: 1.8, rot: 0.0, id: 0 })); }
+        else { v.push((false, Obj { sort: if i % 2 == 0 { Objekt::Lov } else { Objekt::Obelisk }, pos: vec3(x + r * 0.5, y - 0.1, z + r * 0.35), s: 1.0, rot: 0.0, id: 0 })); }
+    }
+    // Underlandet: glödlökar från Gapet mot djupet under Rimfjäll
+    let mal = REGION[2].mitt;
+    for i in 0..26 { let t = i as f32 / 25.0; let p = mal * t * 0.95 + vec2((i as f32 * 1.9).sin() * 9.0, 0.0); v.push((true, Obj { sort: if i % 3 == 1 { Objekt::Lager } else { Objekt::Glodlok }, pos: vec3(p.x, hojd_under(p.x, p.y), p.y), s: 1.0, rot: 0.0, id: 0 })); }
+    let p = mal - mal.normalize() * 30.0;
+    v.push((true, Obj { sort: Objekt::Port, pos: vec3(p.x, hojd_under(p.x, p.y), p.y), s: 2.2, rot: 1.57, id: 0 }));
+    v
+}
+
+// ---- Världens andning och allt som rör sig enligt klockan ----
+pub const ANDETAG: f64 = 60.0;
+/// -1 = full inandning, 0 = håller andan, 1 = full utandning.
+pub fn andning(t: f64) -> f32 {
+    let f = (t.rem_euclid(ANDETAG)) as f32;
+    if f < 26.0 { mjuk(0.0, 4.0, f) * mjuk(26.0, 22.0, f) } else if f < 30.0 { 0.0 } else if f < 56.0 { -mjuk(30.0, 34.0, f) * mjuk(56.0, 52.0, f) } else { 0.0 }
+}
+/// Vindens riktning och styrka: ut från Gapet vid utandning, in mot det vid inandning.
+pub fn vind(p: Vec3, t: f64) -> Vec2 { vec2(p.x, p.z).normalize_or(Vec2::X) * andning(t) }
+
+/// Vandrande berg och himmelsrockor. Läget är en ren funktion av tiden, så de kostar ingen nätverkstrafik.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Vandrare { Berg, Rocka }
+pub fn vandrare(t: f64) -> [(Vandrare, Vec3, f32, f32); 8] {
+    std::array::from_fn(|i| {
+        if i < 3 {
+            let v = (t * 0.0021) as f32 + i as f32 * 2.09;
+            let r = 520.0 + (v * 3.0).sin() * 40.0;
+            let (x, z) = (v.cos() * r, v.sin() * r);
+            (Vandrare::Berg, vec3(x, hojd(x, z).max(0.0) + 15.0 + (t as f32 * 0.8).sin() * 0.25, z), 8.0, -v)
+        } else {
+            let v = (t * 0.017) as f32 + i as f32 * 1.256;
+            let r = 230.0 + 120.0 * (i as f32 - 3.0);
+            (Vandrare::Rocka, vec3(v.cos() * r, 150.0 + 28.0 * i as f32 + (t as f32 * 0.21 + i as f32).sin() * 14.0, v.sin() * r), 4.5, -v)
+        }
+    })
+}
+pub fn vandrar_hinder(p: Vec3, t: f64, ut: &mut Vec<Hinder>) {
+    if ar_under(p.y) { return; }
+    let (a, b) = (vandrare(t), vandrare(t + 0.05));
+    for i in 0..a.len() {
+        let (sort, q, r, rot) = a[i];
+        if (q.x - p.x).hypot(q.z - p.z) > 30.0 { continue; }
+        let fart = (b[i].1 - q) / 0.05;
+        ut.push(Hinder { fart, id: 0xF000_0000 + i as u32, ..Hinder::cyl(q.x, q.z, r, q.y - if sort == Vandrare::Berg { 5.0 } else { 1.0 }, q.y) });
+        if sort == Vandrare::Berg {
+            // Rankor längs sidan att klättra i
+            for k in 0..4 { let v = rot + k as f32 * 1.57; let (x, z) = (q.x + v.cos() * (r + 0.4), q.z + v.sin() * (r + 0.4)); ut.push(Hinder { fart, id: 0xF000_0100 + (i * 4 + k) as u32, ..Hinder::cyl(x, z, 0.9, q.y - 22.0, q.y) }); }
+        }
+    }
+}
+
+#[cfg(test)]
+mod test {
+    use super::*;
+    #[test]
+    fn varlden_ar_deterministisk_och_farbar() {
+        let v = Varld::ny();
+        assert_eq!(hojd(123.4, -567.8), hojd(123.4, -567.8));
+        for i in 0..4 { assert!((v.hojd(by(i).x, by(i).y, false) - 10.0).abs() < 1.0); assert!(region_vid(REGION[i].mitt) == Some(i)); }
+        // Vägarna får inte vara för branta att gå på (Tusensjöns brutna vall undantagen)
+        for (n, (a, b)) in vagar().into_iter().enumerate() {
+            let steg = (a.distance(b) / 4.0) as i32;
+            for i in 0..steg { let p = a.lerp(b, i as f32 / steg as f32); let ny = v.normal(p.x, p.y, false).y; assert!(ny > 0.6 || region_vid(p) == Some(1), "väg {n} brant vid {p}: {ny}"); }
+        }
+    }
+    #[test]
+    fn underlandet_ar_ytan_upp_och_ner() {
+        assert!(hojd(0.0, -950.0) > 100.0 && hojd_under(0.0, -950.0) < UNDER - 70.0);
+        assert!(hojd_under(-950.0, 120.0) > hojd_under(0.0, -950.0));
+    }
+    #[test]
+    fn alla_marktyper_finns() {
+        let mut sedda = std::collections::HashSet::new();
+        let v = Varld::ny();
+        for i in -70..70 { for j in -70..70 { sedda.insert(v.mark(i as f32 * 20.0, j as f32 * 20.0, false) as u8); } }
+        for m in [Mark::Gras, Mark::Ljung, Mark::Sno, Mark::Aska, Mark::Sand, Mark::Sten, Mark::Vatten, Mark::Lava] { assert!(sedda.contains(&(m as u8)), "{m:?} saknas"); }
+    }
+}
