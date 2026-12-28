@@ -20,6 +20,7 @@ pub enum Mal { Vila, Folj(u64), Ga(Vec3), /** Ta sig fram till slutet av rummet.
 pub struct Hjarna {
     pub roll: u8, pub mal: Mal, slump: Slump, vag: Vec<Vec2>, vagmal: Vec3, vagt: f32,
     forra: Vec3, fast: f32, sido: f32, sidodir: Vec2, tid: f32, blinka: bool, slot: f32,
+    vantar_pa_byte: Option<(u8, f32)>,
     pub sikte: Vec2, lat: f32, undvek: f32, ge_upp: Vec<(u64, f32)>, puffat: f32, uppehall: f32,
 }
 
@@ -29,7 +30,7 @@ fn duger(behov: El, har: El) -> bool { behov == har || (behov == El::Vatten && h
 
 impl Hjarna {
     pub fn ny(roll: u8, fro: u64) -> Self {
-        Hjarna { roll, mal: Mal::Vila, slump: Slump(fro), vag: vec![], vagmal: Vec3::ZERO, vagt: 0.0, forra: Vec3::ZERO, fast: 0.0, sido: 0.0, sidodir: Vec2::X, tid: 0.0, blinka: false, slot: 0.0, sikte: Vec2::ZERO, lat: 0.0, undvek: 0.0, ge_upp: vec![], puffat: 0.0, uppehall: 0.0 }
+        Hjarna { roll, vantar_pa_byte: None, mal: Mal::Vila, slump: Slump(fro), vag: vec![], vagmal: Vec3::ZERO, vagt: 0.0, forra: Vec3::ZERO, fast: 0.0, sido: 0.0, sidodir: Vec2::X, tid: 0.0, blinka: false, slot: 0.0, sikte: Vec2::ZERO, lat: 0.0, undvek: 0.0, ge_upp: vec![], puffat: 0.0, uppehall: 0.0 }
     }
     /// Tänk en gång. `dt` är tiden sedan förra tanken.
     pub fn tank(&mut self, s: &Sinnen, dt: f32) -> Indata {
@@ -39,6 +40,9 @@ impl Hjarna {
         i
     }
     fn tank_om(&mut self, s: &Sinnen, dt: f32) -> Indata {
+        if let Some((gammalt, kvar)) = self.vantar_pa_byte {
+            self.vantar_pa_byte = (s.jag.kit.valt == gammalt && kvar > dt).then_some((gammalt, kvar - dt));
+        }
         self.tid += dt;
         self.blinka = !self.blinka;
         self.slot -= dt; self.undvek -= dt; self.sido -= dt; self.lat -= dt; self.puffat -= dt;
@@ -236,6 +240,20 @@ impl Hjarna {
         true
     }
 
+    /// Tab går ett steg. Vid hög tur-och-returtid kan ett andra tryck
+    /// annars passera rätt redskap innan vi har fått se det. En utebliven
+    /// ändring (t.ex. en avbruten handling) får ett nytt försök efter 0,6 s.
+    fn redo(&mut self, s: &Sinnen, el: El, i: &mut Indata) -> bool {
+        if self.vantar_pa_byte.is_some() { return false; }
+        let kit = &s.jag.kit;
+        if kit.i_hand().is_some_and(|e| duger(el, e) && kit.har(e)) { return true; }
+        if self.blinka {
+            self.vantar_pa_byte = Some((kit.valt, 0.6));
+            i.knappar |= knapp::BYT;
+        }
+        false
+    }
+
     fn skjut(&mut self, s: &Sinnen, el: El, mal: Vec3, r: f32, i: &mut Indata, dt: f32) -> bool {
         let p = s.jag.kropp.pos + Vec3::Y * 1.14;
         let d = mal - p;
@@ -247,7 +265,7 @@ impl Hjarna {
         let avstand = match el { El::Blixt => 1.4, El::Vatten | El::Luft => 4.8, _ => 7.5 };
         if l > avstand || !fri { self.ga(s, mal, i, dt); i.yaw = self.sikte.x; return false; }
         self.lat = 0.4;
-        if !s.jag.kit.i_hand().is_some_and(|e| duger(el, e) && s.jag.kit.har(e)) { i.knappar |= self.tryck(knapp::BYT); return false; }
+        if !self.redo(s, el, i) { return false; }
         if let Some(e) = s.jag.kit.i_hand() && !matches!(e, El::Blixt | El::Luft) {
             let (fart, _) = crate::verktyg::bana(e, 1.);
             let tid = (d.length() - 0.68).max(0.) / fart;
@@ -311,7 +329,7 @@ impl Hjarna {
         if q == Sort::SlaggKnut && x.r.flaggor & flagga::SKOR != 0 { i.knappar |= self.tryck(knapp::SLAG); return i; }
         let el = el_for(q);
         if !self.har(s, el) { return i; }
-        if !s.jag.kit.i_hand().is_some_and(|e| duger(el, e) && s.jag.kit.har(e)) { i.knappar |= self.tryck(knapp::BYT); } else if self.blinka { i.knappar |= knapp::BRUKA; }
+        if self.redo(s, el, &mut i) && self.blinka && s.jag.kit.vila <= 0. { i.knappar |= knapp::BRUKA; }
         i
     }
 
@@ -418,6 +436,50 @@ mod test {
             let mut i = Indata::default();
             assert_eq!(h.losa(&s, &mut i, 0.1), antal == 3);
             if antal == 3 { assert!(i.dir.y < 0., "ska lämna vattnet mot knuten"); }
+        }
+    }
+
+    #[test]
+    fn vanta_pa_flaskan_aven_med_forsenat_besked() {
+        let v = Varld::ny();
+        let inst = Instans::ny(1);
+        let q = inst.mitt(8, 19);
+        let rum = Rum::Instans(Box::new(inst));
+        let o = Omgivning { varld: &v, rum: &rum, tid: 10., extra: &[], falt: &|_, _| None, borta: &|_| false };
+        for ryggen in [false, true] {
+            for droj in [1, 2, 3, 5] {
+                for tappat in [false, true] {
+                    let sort = if ryggen { Sort::Urandan } else { Sort::SlaggKnut };
+                    let r = Rorelse { pos: q, hp: 100., flaggor: if ryggen { 3 << crate::proto::bitar::SPARR } else { 0 }, ..Default::default() };
+                    let sedda = [Sedd { id: 2, sort, fiende: ryggen, van: false, r }];
+                    let mut j = JagLage { hp: 100., maxhp: 100., fast: if ryggen { 2 } else { 0 }, ..Default::default() };
+                    j.kropp.pos = q + Vec3::X * 4.;
+                    j.kit.fyll(El::Vatten, false);
+                    j.kit.valt = 2;
+                    let mut h = Hjarna::ny(1, 5);
+                    h.mal = Mal::Rensa;
+                    let mut hand = j.kit;
+                    let mut vantande = std::collections::VecDeque::from(vec![hand; droj]);
+                    let mut byten = 0;
+                    let mut anvant = false;
+                    for _ in 0..24 {
+                        j.kit = vantande.pop_front().unwrap();
+                        let ind = h.tank(&Sinnen { id: 1, mote: None, jag: &j, sedda: &sedda, o: &o }, 0.1);
+                        if ind.knappar & knapp::BYT != 0 {
+                            byten += 1;
+                            if !tappat || byten > 1 { hand.byt(); }
+                        }
+                        if ind.knappar & knapp::BRUKA != 0 {
+                            assert_eq!(hand.bruka(1.), Some(El::Vatten), "rygg {ryggen}, dröjsmål {droj}, tappat {tappat}");
+                            anvant = true;
+                            break;
+                        }
+                        vantande.push_back(hand);
+                    }
+                    assert!(anvant);
+                    assert_eq!(byten, 1 + u32::from(tappat));
+                }
+            }
         }
     }
 
