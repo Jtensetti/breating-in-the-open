@@ -70,6 +70,27 @@ fn jordfarg(under: bool, m: Mark, x: f32, z: f32) -> [f32; 4] {
 }
 fn hit(under: bool, x: f32, z: f32) -> f32 { if under { hojd_under(x, z) } else { hojd(x, z) } }
 
+// Foot traffic fans out from the cart road. The crew packed down the
+// flowers underfoot, but the stubble is still combustible. Use world
+// coordinates so the cart's apron can straddle a streaming boundary.
+fn crew_wear(p: Vec2) -> f32 {
+    if !foundry::nearby(p) {
+        return 0.;
+    }
+    let mut wear = 0_f32;
+    for (site, index) in foundry::SPILL.into_iter().zip([2, 5, 7]) {
+        let v = p - site;
+        if v.length_squared() > 19. * 19. {
+            continue;
+        }
+        let path = foundry::LANE[index] - site;
+        let t = (v.dot(path) / path.length_squared()).clamp(0., 1.);
+        let width = lerp(3.2, 1.4, t) + 0.6 * brus(p.x * 0.6, p.y * 0.6);
+        wear = wear.max(mjuk(width + 1.3, width - 0.4, (v - path * t).length()));
+    }
+    wear
+}
+
 fn bygg(o: Order, varld: &Varld) -> Klar {
     let (under, tx, tz) = o.nyckel;
     let steg = [2.0f32, 8.0, 16.0][o.lod as usize];
@@ -97,6 +118,12 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
             let torg = (0..4).map(|i| p.distance(by(i)) - 22.0).chain([p.distance(LA) - 34.0]).fold(1e9, f32::min) + (brus(x * 0.2, z * 0.2) - 0.5) * 8.0;
             let t = mjuk(3.6, 1.6, v).max(mjuk(5.0, -3.0, torg)) * if y > 0.4 { 1.0 } else { 0.0 };
             if t > 0.0 && m != Mark::Lava { let j = if m == Mark::Sno { rgb(0xc9ccd4) } else if m == Mark::Aska { rgb(0xb3825b) } else { rgb(0xc2a273) }; for q in 0..3 { f[q] = lerp(f[q], j[q], t * 0.85); } }
+        }
+        if !under && m == Mark::Ljung && foundry::nearby(vec2(x, z)) {
+            let wear = crew_wear(vec2(x, z));
+            for (channel, earth) in f[..3].iter_mut().zip(rgb(0x9c663d)) {
+                *channel = lerp(*channel, earth, wear * 0.78);
+            }
         }
         r.p.push(vec3(x, y, z)); r.n.push(no); r.f.push(f);
     } }
@@ -136,7 +163,16 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
                 let l = 1.02 + s(3) * 0.28; for q in 0..3 { f[q] = (f[q] * l).min(1.0); }
                 // Zero means no flower. Other values select the petal colour.
                 f[3] = if s(4) < if bloom { 0.32 } else if under { 0.12 } else { 0.05 } { 0.25 + (s(5) * 3.0).floor() * 0.25 } else { 0.0 };
-                g.push((vec3(x, y, z), f, if bloom { 1.07+s(6)*1.12 } else { 0.65 + s(6) * 0.75 }));
+                let mut size = if bloom { 1.07+s(6)*1.12 } else { 0.65 + s(6) * 0.75 };
+                let p = vec2(x, z);
+                if !under && foundry::nearby(p) {
+                    // The corners of a 2 m grid square can miss a slag edge.
+                    if foundry::slag(p) { continue; }
+                    let wear = crew_wear(p);
+                    size *= 1. - wear * 0.87;
+                    if wear > 0.35 { f[3] = 0.; }
+                }
+                g.push((vec3(x, y, z), f, size));
             }
         } }
         r.gras.push(g);
@@ -223,6 +259,31 @@ pub fn ytterkarta(n: usize) -> Vec<u8> {
 #[cfg(test)]
 mod yttre_prov {
     use super::*;
+    #[test]
+    fn casting_crew_left_short_stubble_and_the_meadow_survives() {
+        let world = Varld::ny();
+        let mut stubble = [0; 3];
+        let mut meadow = 0;
+        for (x, z) in [(-1, 4), (-1, 5), (-2, 5)] {
+            let tile = bygg(Order { nyckel: (false, x, z), lod: 0 }, &world);
+            for (pos, colour, size) in tile.gras.iter().flatten() {
+                let p = vec2(pos.x, pos.z);
+                assert!(!foundry::slag(p), "grass on the metal at {p:?}");
+                for (i, site) in foundry::SPILL.iter().enumerate() {
+                    let distance = p.distance(*site);
+                    if distance < 2.5 {
+                        assert!(*size < 0.3 && colour[3] == 0., "uncut grass at {p:?}");
+                        stubble[i] += 1;
+                    } else if (8. ..14.).contains(&distance) && *size > 1. {
+                        meadow += 1;
+                    }
+                }
+            }
+        }
+        assert!(stubble.iter().all(|n| *n > 0), "bare soil at {stubble:?}");
+        assert!(meadow > 100);
+    }
+
     #[test]
     fn hemkartan_visar_gapet_och_byarna_i_flera_skalor() {
         for n in [64,640,1024] {

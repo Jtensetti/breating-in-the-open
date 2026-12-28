@@ -35,6 +35,8 @@ Talk to Iven Pike beside the fruit stall. **Where does the brook go?** gets you 
 
 ### On a longer flight
 
+An open wing trades height for distance. Tap **X** to slow for a landing, tap again to leave trim. Point down, steer forward and hold **Shift** to fold into a dive. The more you fold, the less lift you get from the fire below. Release **Shift** and lift your gaze while there is still air beneath you. A following pressure wave lets you go faster. Watch the pennants.
+
 There are three more places worth stopping if you follow the wind routes out beyond the inner islands. Orris at Mothwake needs a second pair of eyes. At Pip, Sal is trying to settle a wager over supper. At Turnspit, Joby leaves food out for someone nobody has ever seen. Find the places in the upper chart. Leave the compass clear if you prefer to navigate by sight.
 
 ### North of the bell
@@ -79,6 +81,22 @@ Talk to villagers with **E**. There are four Breath Pillars to wake. If an enemy
 | Shatter an enemy | Soak it, freeze it and land a heavy strike. |
 | Hit several with lightning | Soak them first. Get close with the capacitor and stand somewhere dry yourself when you discharge it. |
 
+## Finding a mount
+
+You normally jog. Tap **X** to walk. A fresh traveller can sprint for about six seconds with **Shift**. Walking gives you your strength back sooner than jogging does.
+
+When you see a grazer, walk the last few strides. A friend running up behind you can spook it. Keep your weapon down and stay clear of fire. Approach on foot and press **E** when you can reach the animal. Give it room to move. A first ride begins before the animal trusts you. Follow the way it moves until it will answer your whistle. You can dismount with **E** and call your own mount with **V**. You have one active bond. Earning a different species replaces it.
+
+| Animal | What to try |
+|---|---|
+| Brindlehorn | Ride a few strides on open ground. A good first mount for the long walk to the coast. |
+| Copperjaw | Approach the flank or rear. Walk it the length of a small yard and let it come to a complete stop. Sprinting can frighten it. Look near the mill at Kite’s End. |
+| Gullump | Walk it down a bank or swim with it. It carries a passenger and earns its keep on the water. |
+| Skerrick | Stand on opposite sides with a friend. Each of you takes hold with **E**. The second rider to reach out gets the saddle. Jump and keep **Space** held, steer through a glide and touch down gently. |
+| Bellowram | Five people can steady one. Cover both flanks and the far side before the rider takes hold. Stay at a walk until it settles, then stop completely. |
+
+For a shared catch, everyone stays close, on foot and within reach of the same animal. Fire, an attack or an obstruction can break contact. Waiting in the saddle or pushing against a wall earns no trust. If you want to make the journey alone, all the public roads can be walked.
+
 ## Trading in Leth
 
 Mark **Leth** on the map. Open **I → Trade** when you reach the square. Choose an item from your bag, an amount and a price each in **Breeze**. When you press **Sell**, the goods are placed on the market. A buyer takes one at a time. Use **Withdraw** to get back whatever is left. The market takes every twentieth Breeze of each purchase. You can be paid while you are away, as long as someone is playing in the same world.
@@ -95,8 +113,9 @@ Open **Esc → Field guide** to see what the animals, enemies and buildings are 
 
 | Action | Key or mouse | Gamepad |
 | --- | --- | --- |
-| Walk and look around | W A S D and mouse | Left and right stick |
-| Run | Shift | Press left stick |
+| Jog and look around | W A S D and mouse | Left and right stick |
+| Toggle walk or trim the wing | X | Misc 1 if present, or rebind |
+| Sprint or dive while steering down | Shift | Press left stick |
 | Jump, glide, climb | Space | A |
 | Gather material at a source | Q | LT |
 | Switch tool | Tab | RB |

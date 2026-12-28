@@ -28,12 +28,60 @@ var sid := 0
 var views := [70.,104.,130.,170.,208.,235.,256.,300.,360.,372.]
 var view_index := 0
 
+# "coast foundry rolling" keeps ordinary presentation running throughout.
+# Carry the last timestamp across station boundaries. Sort and print only
+# after disconnecting so the report itself never contributes to a hitch.
+class Intervals:
+	var previous_us := 0
+	var samples: Array[float] = []
+	var ends: Array[int] = []
+	var gaps: Array[String] = []
+
+	func tick() -> void:
+		var now := Time.get_ticks_usec()
+		if previous_us:
+			var ms := (now - previous_us) / 1000.
+			samples.append(ms)
+			if ms > 100.:
+				gaps.append("leg %d at %.3f s · %.1f ms · focused=%s" % [
+					ends.size()+1,now/1000000.,ms,DisplayServer.window_is_focused()])
+		previous_us = now
+
+	func report(label: String, stations: Array) -> void:
+		var first := 0
+		for i in ends.size():
+			var group := samples.slice(first,ends[i])
+			first = ends[i]
+			var tag := "ROLLING %s leg %d to %d m" % [label,i+1,stations[i]]
+			var n := group.size()
+			if n == 0:
+				print(tag," · unavailable (no intervals)")
+				continue
+			group.sort()
+			print(tag," · %d intervals · median %.1f ms · p95 %.1f ms · p99 %.1f ms · worst %.1f ms" % [
+				n,group[n/2],group[ceili(0.95*n)-1],group[ceili(0.99*n)-1],group[-1]])
+		for gap in gaps: print("ROLLING GAP ",label," ",gap)
+
+var rolling := false
+var process := Intervals.new()
+var draws := Intervals.new()
+
 # Optional visual survey. Turn the ordinary follow camera by mouse input.
 # Stop to look across the verge without moving the observer or the world.
 func _look(metres: float, onward: Vector3) -> void:
 	if view_index >= views.size() or metres < views[view_index]: return
 	var tag := int(views[view_index])
 	view_index += 1
+	if rolling:
+		process.ends.append(process.samples.size())
+		draws.ends.append(draws.samples.size())
+		if view_index == views.size():
+			pilot.get_tree().process_frame.disconnect(process.tick)
+			if RenderingServer.frame_post_draw.is_connected(draws.tick):
+				RenderingServer.frame_post_draw.disconnect(draws.tick)
+			process.report("process_frame",views)
+			draws.report("post_draw",views)
+		return
 	pilot._mat_slut("Old Kettle to %d m" % tag)
 	pilot.slapp()
 	await pilot.vanta(0.35)
@@ -91,7 +139,7 @@ func _walk(point: Vector2, radius := 4.) -> void:
 		if pilot.val.has("foundry"):
 			await _look(length+distance-Vector2(d.x,d.z).length(),d)
 			if view_index == views.size():
-				pilot._mat_slut("Foundry exit")
+				if not rolling: pilot._mat_slut("Foundry exit")
 				pilot.slapp()
 				game.avsluta(0)
 				await pilot.vanta(1e9)
@@ -142,7 +190,13 @@ func run(prov: Node) -> void:
 	trace = OS.get_user_data_dir().path_join("coast-%d.samples" % Time.get_ticks_usec())
 	game.extra_server = ["--tempo",str(pilot.tempo),"--stream-samples",trace]
 	if FileAccess.file_exists("user://min.varld"): await pilot.fel("use a fresh local profile for the coastal walk")
+	rolling = pilot.val.has("foundry") and pilot.val.has("rolling")
+	if rolling:
+		# Suppress the appearance photograph during setup as well.
+		pilot.val.erase("ut")
+		pilot.resprov = true
 	await pilot._choose_origin(1)
+	if rolling: pilot.resprov = false
 	await pilot.borja(PROFILE)
 	await pilot.vanta(2.)
 	sid = game.forut.id
@@ -156,7 +210,13 @@ func run(prov: Node) -> void:
 	watch.start(0.5)
 	var road := _coastal_road()
 	var lane: PackedVector2Array = game.varld.foundry_lane()
-	if pilot.val.has("foundry"): pilot._mat_borja()
+	if rolling:
+		print("ROLLING start %.3f s · focused=%s" % [Time.get_ticks_usec()/1000000.,DisplayServer.window_is_focused()])
+		pilot.get_tree().process_frame.connect(process.tick)
+		if DisplayServer.get_name() != "headless":
+			RenderingServer.render_loop_enabled = true
+			RenderingServer.frame_post_draw.connect(draws.tick)
+	elif pilot.val.has("foundry"): pilot._mat_borja()
 	lane[0] = VERGE
 	for q in lane: await _walk(q)
 	for q in TURN: await _walk(q)

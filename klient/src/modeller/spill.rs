@@ -31,18 +31,18 @@ fn stamp(b: &mut B, p: Vec3, yaw: f32, near: bool) {
     b.med(M4::flytt(p).mul(&M4::ry(yaw)), |b| {
         b.f(0x11383f)
             .mask(BRONS)
-            .lada(Vec3::ZERO, 0.235, 0.132, 0.060);
-        for x in [-0.14_f32, 0., 0.14] {
+            .lada(Vec3::ZERO, 0.309, 0.174, 0.060);
+        for x in [-0.186_f32, 0., 0.186] {
             let at = vec3(x, 0., 0.062);
-            let h = if x == 0. { 0.109 } else { 0.078 };
-            let (w, v) = (Vec3::X * 0.054, Vec3::Y * h);
+            let h = if x == 0. { 0.146 } else { 0.104 };
+            let (w, v) = (Vec3::X * 0.072, Vec3::Y * h);
             b.f(ORANGE).fyr(at - w, at - v, at + w, at + v);
         }
         if near {
-            for y in [-0.126, 0.126] {
+            for y in [-0.168, 0.168] {
                 b.f(GOLD)
                     .mask(BRONS)
-                    .lada(vec3(0., y, 0.056), 0.24, 0.012, 0.014);
+                    .lada(vec3(0., y, 0.056), 0.316, 0.016, 0.014);
             }
         }
     });
