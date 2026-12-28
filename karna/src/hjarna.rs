@@ -413,6 +413,89 @@ pub fn fard(a: Vec2, b: Vec2) -> Vec<Vec2> {
 #[cfg(test)]
 mod test {
     use super::*;
+
+    /// Isolate one uninterrupted shock on the flat Crucible floor. The two
+    /// 10 Hz clocks can each start on any of three 30 Hz simulation ticks.
+    /// Fixed delays model elapsed time, not packet loss or a real connection.
+    #[test]
+    fn orrek_jump_timing_by_client_phase() {
+        use crate::DT;
+        use crate::proto::bitar;
+        use std::collections::VecDeque;
+
+        let world = Varld::ny();
+        let arena = Instans::ny(4);
+        let boss = arena.fynd().into_iter().find(|f| f.sort == Sort::Slaggfadern).unwrap();
+        let (index, attack) = boss.sort.def().attacker.iter().enumerate()
+            .find(|(_, a)| matches!(a.form, Form::Ring { .. })).unwrap();
+        let vents = crate::mote::Mote::ny(&arena);
+        let room = Rum::Instans(Box::new(arena));
+        let trial = |snapshot: usize, think: usize, down: usize, up: usize, lead: u8| {
+            let mut j = JagLage { hp: 100., maxhp: 100., maxork: 100., orkfaktor: 1.,
+                strid: true, ..Default::default() };
+            j.kropp.pos = boss.pos + Vec3::Z * 3.8;
+            j.kropp.ork = 100.;
+            let mut seen = [Sedd { id: 2, sort: boss.sort, fiende: true, van: false,
+                r: Rorelse { pos: boss.pos, hp: 1., ..Default::default() } }];
+            let mut player = j;
+            let mut brain = Hjarna::ny(0, 5);
+            brain.mal = Mal::Rensa;
+            let mut input = Indata::default();
+            let mut pending = VecDeque::new();
+            let mut commands = VecDeque::from(vec![input; up + 1]);
+            // mobsteg subtracts DT on the tick the wind-up begins. Nearby
+            // bodies and attack flags use pre-step positions, our body post-step.
+            let mut left = attack.sikta - DT;
+            for tick in 1..=90 {
+                let phase = (left * 30.).clamp(0., 127.) as u8;
+                left -= DT;
+                let o = Omgivning { varld: &world, rum: &room, tid: (tick as f32 * DT) as f64,
+                    extra: &[], falt: &|_, _| None, borta: &|_| false };
+                let fy = fysik(&j);
+                if left <= 0. {
+                    // A miss must come from jumping, never from walking out.
+                    let mut flat = j.kropp.pos;
+                    flat.y = boss.pos.y;
+                    assert!(i_form(attack.form, boss.pos, 0., flat, fy.r));
+                    return !i_form(attack.form, boss.pos, 0., j.kropp.pos, fy.r);
+                }
+                crate::kropp::steg(&mut j.kropp, &fy, &commands.pop_front().unwrap(), &o, false, DT);
+                if tick % 3 == snapshot {
+                    pending.push_back((tick + down, phase, j));
+                }
+                if pending.front().is_some_and(|p| p.0 == tick) {
+                    let (_, raw, own) = pending.pop_front().unwrap();
+                    player = own;
+                    seen[0].r.flaggor = ((index + 1) as u16) << bitar::ATTACK;
+                    // Zero preserves the wire value. Subtracting three ticks
+                    // probes reacting 100 ms earlier with the very same brain.
+                    seen[0].r.fas = raw.saturating_sub(lead);
+                }
+                if tick % 3 == think {
+                    input = brain.tank(&Sinnen { id: 1, mote: vents.as_ref(),
+                        jag: &player, sedda: &seen, o: &o }, 0.1);
+                }
+                commands.push_back(input);
+            }
+            panic!("Orrek's shock did not resolve");
+        };
+        // 3 ticks = configured 100 ms. 5 ticks approximates the observed
+        // 167 ms RTT, including normal scheduling. Both are round trips.
+        for (down, up) in [(0, 0), (2, 1), (2, 3)] {
+            let cleared = [0, 3, 6, 9, 12].map(|lead| {
+                let mut count = 0;
+                for snapshot in 0..3 {
+                    for think in 0..3 {
+                        count += usize::from(trial(snapshot, think, down, up, lead));
+                    }
+                }
+                count
+            });
+            eprintln!("Orrek RTT {} ticks, extra lead [0,100,200,300,400] ms: {cleared:?} clear out of 9", down + up);
+            assert!(cleared[0] <= cleared[3] && cleared[3] == 9, "{cleared:?}");
+        }
+    }
+
     #[test]
     fn stangd_port_hindrar_fienden_fran_att_avbryta_arbetet() {
         let v = Varld::ny();

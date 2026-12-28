@@ -819,7 +819,34 @@ func lek() -> void:
 # ---- Punkt B: hela äventyret, från ny karaktär till att Urandan är fri ----
 var tempo := 4.0
 var start_ms := 0
-var fall := 0
+# Waking up leaves up to another second on the server clock. Observe
+# transitions even while the pilot waits for the button or its response.
+# Keep the original poll budget independent of the diagnostic count.
+var down_polls := 0
+var falls := 0
+var down_id := -1
+
+func _observe_fall(id: int, remaining: float, health: float) -> int:
+	if down_id != id: down_id = -1
+	if remaining > 0.0 and down_id == -1:
+		down_id = id
+		falls += 1
+		return 1
+	if remaining <= 0.0 and health > 0.0 and down_id == id:
+		down_id = -1
+		return -1
+	return 0
+
+func _process(_delta: float) -> void:
+	if not spel.inne:
+		down_id = -1
+		return
+	var j: Dictionary = spel.forut
+	if j.is_empty(): return
+	match _observe_fall(j.id, j.nere, j.hp):
+		1: logg("fell at %s · observation %d · traveller %d · %.2f s remaining" % [spel.varld.pos(),falls,j.id,j.nere])
+		-1: logg("recovered at %s · traveller %d · health %.2f" % [spel.varld.pos(),j.id,j.hp])
+
 func logg(t: String) -> void:
 	print("[%4d s] %s" % [(Time.get_ticks_msec() - start_ms) / 1000, t])
 func fel(t: String) -> void:
@@ -848,9 +875,10 @@ func spela_mot(mal: String, plats: Vector3, klart: Callable, max_s: float, kort 
 			flygbild = true
 			_boka_flygkort("resa_flyg")
 		if j.nere > 0.0:
-			slapp(); fall += 1
-			logg("fell at %s" % spel.varld.pos())
-			if fall > 25: return false
+			slapp()
+			down_polls += 1
+			logg("down check %d · %.2f s remaining" % [down_polls, j.nere])
+			if down_polls > 25 or falls > 25: return false
 			await vanta(6.0 / tempo)
 			var b := knapp(Text.t("vakna"))
 			if b and spel.forut.nere > 0.0: await klicka(b); await vanta(0.5)
