@@ -48,6 +48,12 @@ En första provkörning använde samma nybörjarprov två gånger i samma värld
 
 [Startprov](stage2/mac-verktyg-20261228.txt) · [Återbesök](stage2/mac-aterbesok-20261228.txt) · [Kör proven på Mac](../tools/desktop/README.md#startprov-av-det-egna-mac-arkivet)
 
+### Långt prov från en tom värld
+
+[Spårning av den långa resan](../tools/desktop/README.md#långt-prov-med-ny-resenär) kontrollerar vald väg genom de fyra pelarna och slutet i Underlandet. Den prövar ett sätt att klara spelet. Den fastställer ingen ordning för spelaren.
+
+Det första långa försöket med `cd4a1c3` startade under en annan lång körning. Det saknade egen sparfil och avbröts. Båda anropar `seed(1)` före valet av en lokal port. En kollision är därför möjlig men loggen fastställer inte vilken port som användes. Provet körs nu en gång i taget. Ett separat automatiskt test prövar att en andra körning avvisas, att utebliven sparfil ger fel och att nästa körning kan ta låset.
+
 ## Tidigare kontrolläge på macOS arm64, före bytet till verktyg
 
 Godot 4.8 och GDExtension mot API 4.6. I separata körningar passerade språkgranskningen med 361 texter och 53 namn, Rust-provet för samma namn på båda språken och klientprovet med 1 123 av 1 123 krav. En version av reseprovet avslöjade att ett hållet E ibland skickade spelaren tillbaka med hissen. En annan körning återställde en gammal position i djupet vid omstart. Efter ändrad inmatning och omedelbar positionsuppdatering vid ankomst passerade 13 av 13 krav med tempo 2.

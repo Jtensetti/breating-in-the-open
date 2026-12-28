@@ -1,7 +1,11 @@
 """Ett gammalt bygge utan handelsresan får inte råka bli godkänt."""
+import os
+from pathlib import Path
+import sys
+import tempfile
 import unittest
 
-from prova_macos import godkant, hel_resa, RESMAL
+from prova_macos import godkant, hel_resa, langkorning, RESMAL
 
 
 class Provlogg(unittest.TestCase):
@@ -35,6 +39,25 @@ class Provlogg(unittest.TestCase):
         self.assertFalse(hel_resa(logg + logg))
         self.assertFalse(hel_resa(logg + "SCRIPT ERROR: fel"))
         self.assertFalse(hel_resa("GENOMSPELNING KLAR\n" + "\n".join(rader)))
+
+    @unittest.skipUnless(os.name == "posix", "Mac-provet använder flock")
+    def test_startfel_och_ateranvandning_av_laset(self):
+        import fcntl
+        with tempfile.TemporaryDirectory() as hem:
+            rot = Path(hem)
+            katalog = rot / "prov" / "genomspelning"
+            katalog.mkdir(parents=True)
+            cmd = [sys.executable, "-c", "import time; print('start', flush=True); time.sleep(0.35); print('slut')"]
+            with (rot / "veyr-genomspelning.lock").open("a") as fil:
+                fcntl.flock(fil, fcntl.LOCK_EX)
+                with self.assertRaisesRegex(ValueError, "annan genomspelning"):
+                    langkorning(cmd, katalog, os.environ, 0.1, 5)
+            with self.assertRaisesRegex(ValueError, "ingen egen värld"):
+                langkorning(cmd, katalog, os.environ, 0.1, 5)
+            (katalog / "min.varld").touch()
+            svar = langkorning(cmd, katalog, os.environ, 0.1, 5)
+            self.assertEqual(svar.returncode, 0)
+            self.assertEqual(svar.stdout.splitlines(), ["start", "slut"])
 
     def test_annat_prov(self):
         self.assertFalse(godkant("sal", self.logg))

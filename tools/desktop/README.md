@@ -79,6 +79,8 @@ python3 -B tools/desktop/prova_macos.py --bara-genomspelning build/macos/Veyr-Et
 
 Det här provet tar flera minuter. Den automatiska spelaren går från Kite’s End genom The Bellfoundry till de fyra pelarna och vidare till smedjan, Gapet och The Last Exhalation. Spelet går i fyrdubbelt tempo. Resultatet kräver ett normalt avslut, egen sparfil, alla delmål längs provvägen och en enda slutmarkering utan motorfel. Ordningen gäller bara denna provspelare. De fyra separata startproven och återbesöket körs med sina egna kommandon.
 
+Kör en enda lång resa åt gången. Det fasta fröet i `genomspelning` kan ge två samtidiga resor samma lokala serverport även i separata hem. Mac-verktyget tar ett lås under körningen. En rå appstart utanför provverktyget ser inte låset. Om ingen sparvärld har skapats efter 45 sekunder avbryter verktyget med ett startfel. Den långa resan har fortfarande en total tidsgräns på 1 200 sekunder.
+
 ## Återbesök med en äldre karaktär
 
 Bygg först ett eget lokalt arkiv från revision `ae514ee` och ett från den nya versionen. Ange de två sökvägarna i den ordningen.

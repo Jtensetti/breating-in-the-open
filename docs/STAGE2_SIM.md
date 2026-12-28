@@ -100,6 +100,8 @@ Den nya serien på servern ur `cd4a1c3` klarade alla 16 prov med samma nätvillk
 | 7 The Mother of Thunder | – | 34 s / 0 | 36 s / 2 | – |
 | 8 The Last Exhalation | – | 81 s / 9 | 83 s / 16 | – |
 
+Tre separata grupper om fem i The House That Walks körde dessutom med `--ms 240 --forlust 0.02`. De fick 328–350 ms i uppmätt tur-och-returtid. Samtliga nådde kistan, efter 107, 124 respektive 146 sekunder. Gruppen på 124 sekunder föll två gånger. Det här är korta försök med simulerad nätstörning på en och samma Mac. De ger inget mått på serverkapaciteten.
+
 ### En skvätt på två spelare
 
 I [nätprovet på Kite’s End](../server/tests/kites_end.rs) fyller Aster flaskan i bäcken, går till det torra gräset och häller ut en portion. Briar går fram till samma pöl. När båda klienterna ser samma våta ruta begär de vatten i samma inmatningssteg. En enda portion ska gå att ta upp. Båda ska se den försvinna och summan ska stanna på tre trots upprepade försök. Det spelar ingen roll vem som hinner först. Provet klarades fem gånger i olika lokala världar. Det säger inget om två processer som just då byter ägare till rutan.

@@ -87,7 +87,7 @@ Följande delresultat hör till etappens olika byggen. De ersätter inte [GOAL](
 | F | Alla 14 kombinationer i gruppmatrisen och två extra med följeslagare klarade [nätproven](STAGE2_SIM.md). Före verktygsbytet genomfördes även en grafisk resa. Den klarade 20 av 20 kontroller med automatiska inmatningar och dubbel spelhastighet. Bildritningen pausades mellan bilder under långa förflyttningar. |
 | G–H | Kontroller av grepp, position och tillstånd har tillkommit. Helhetskraven på alla MMO-system och manipulerade klienter är öppna. |
 | I | Språkprovet fann 376 texter och 53 namn på svenska och engelska utan fel i kontrollerade nycklar. Spelprovet prövar knapphändelser, fokus och skalning. Fysisk handkontroll, uppläsning och mänsklig språkgranskning återstår. |
-| J | Lokalt universellt paket med klient, tillägg och server. 24 Pythonprov för paketeringen och provverktyget. Kontroll av strukturen och den lokala signaturen efter uppackning. Testmaskinen är Apple Silicon. Inget nytt körprov på Windows, Linux, Intel-Mac eller Steam. |
+| J | Lokalt universellt paket med klient, tillägg och server. 25 Pythonprov för paketeringen och provverktyget. Kontroll av strukturen och den lokala signaturen efter uppackning. Testmaskinen är Apple Silicon. Inget nytt körprov på Windows, Linux, Intel-Mac eller Steam. |
 | K–Q | Inget godkänt mänskligt prov. Först behöver vi se om en ny spelare väljer både att stanna på ön och att lämna den utan anvisningar. |
 
 ## Fortsätt här

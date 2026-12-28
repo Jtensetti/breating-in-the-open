@@ -53,6 +53,31 @@ def godkant(namn, logg):
             and not re.search(r"ERROR:|MISSLYCK|^\s*FEL ", logg, re.M))
 
 
+def langkorning(kommando, katalog, env, starttid=45, maxtid=1200):
+    """Ett fast slumptalsfrö kan ge två långa prov samma lokala serverport."""
+    import fcntl
+    las = katalog.parent.parent / "veyr-genomspelning.lock"
+    with las.open("a") as fil:
+        try:
+            fcntl.flock(fil, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as exc:
+            raise ValueError("En annan genomspelning pågår. Kör en lång resa i taget.") from exc
+        with subprocess.Popen(kommando, cwd=katalog, env=env, text=True,
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT) as barn:
+            try:
+                try:
+                    logg, _ = barn.communicate(timeout=starttid)
+                except subprocess.TimeoutExpired:
+                    if not any(katalog.rglob("min.varld")):
+                        raise ValueError("Genomspelningen startade ingen egen värld. Kontrollera om provporten används.")
+                    logg, _ = barn.communicate(timeout=maxtid - starttid)
+            finally:
+                if barn.poll() is None:
+                    barn.kill()
+                    barn.wait()
+            return subprocess.CompletedProcess(kommando, barn.returncode, logg)
+
+
 def kor(program, hem, namn):
     katalog = hem / namn
     katalog.mkdir()
@@ -60,8 +85,11 @@ def kor(program, hem, namn):
     hela = namn == "genomspelning"
     argument = [namn, "tempo=4"] if hela else PROV[namn][0]
     kommando = [program, "--headless", "--audio-driver", "Dummy", "--", *argument]
-    svar = subprocess.run(kommando, cwd=katalog, env=env, text=True, timeout=1200,
-                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    if hela:
+        svar = langkorning(kommando, katalog, env)
+    else:
+        svar = subprocess.run(kommando, cwd=katalog, env=env, text=True, timeout=1200,
+                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     logg = svar.stdout
     print(f"\n--- {namn} ---\n{logg}", flush=True)
     profil = any(katalog.rglob("min.varld"))
