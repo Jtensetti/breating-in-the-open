@@ -6,6 +6,8 @@
 
 ## Play on Mac
 
+The newest player copy is `Veyr-Stage-2-First-Landings-macOS.zip` (archive 33). Look for [the repairs and the cooking pots](STAGE2_ISLES.md#things-the-workers-kept) near the first landings. In a fight, watch where the [warnings](STAGE2_SIM.md#reading-the-other-four-raids) meet water, ice and walls. Its menu started headlessly. Its full journey and visual review remain open.
+
 The latest local build to complete the four-pillar journey is `Veyr-Stage-2-Crucible-macOS.zip` (archive 31). [Test coverage by package](stage2/mac-sails-20261228.txt) separates the new journeys from the earlier graphical runs. Archive 28, `Veyr-Stage-2-Bellfoundry-macOS.zip`, remains available for comparison. Unpack the ZIP in Downloads and open **Breathing in the open.app**. Enter a name. Under **Appearance** you can rotate the traveller and choose a scarf and a starting point. Choose **Play on this computer**. The world is saved on the computer. Choose the same name in the same world when you come back. A local Mac signature is intended for the development test. Distribution and notarisation remain.
 
 Watch what Pibble does if you move a stone. When the leaves stop, see what happens in the water bowl by the bridge. Try to get the clapper to move. Go another way if you like. At the edge you can choose a people. Jump and press again in the air to unfold the wing. Open the map and mark Old Kettle if you want a landmark. From the village you can reach both Little Kettle and The Flour Vault. More buttons and paths are in the [player help](HJALP.md).

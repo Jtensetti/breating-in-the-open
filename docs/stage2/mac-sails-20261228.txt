@@ -92,6 +92,19 @@ Selected time stamps from the game log (whole wall seconds)
 PLAYTHROUGH COMPLETE
 Separate Crucible journey, 314.3 wall seconds       20/20
 Separate four home villages, 167.8 wall seconds    39/39
+Separate Leth journey, 431.0 wall seconds         27/27
+An absent seller was paid and the sold berry stayed gone on the next restart.
+Tools and fire, 27.6 wall seconds                   9/9
+A cooking fire lifted a wing. A thrown ember raised local lift from 0 to 7.6 m/s.
+Pace on foot, 18.5 wall seconds                     8/8
+Walk 5.20, jog 9.01 and sprint 22.67 km/h. Exhaustion after 5.90 game seconds.
+Market, mill and return, 26.5 wall seconds          8/9 FAIL
+Spring crossing, 77.5 wall seconds                  3/4 FAIL
+Both walks reached their horizontal tolerance, then failed the check for
+standing with no falls. The mill reopened indoors with the goods. The
+quarry flight landed safely and the traveller stood above the spring.
+Three checks still use the old counter name, including the bridge return.
+Keep these failures in the record. The repair needs a separate replay.
 The fall count covers the test traveller only. Different worlds and combat
 conditions prevent attributing the result to one specific code change.
 
@@ -126,3 +139,25 @@ Alarm audio requests · pan 1 · bell 1
 The offline audit accepted two earlier synthetic market saves with 12 resource
 operations each, including a cracked delivery. This is separate from the
 two-character return through the menu, queued after the archive 31 suite.
+
+Archive 33 | 478cfb1ebc457b4894aadc0a8c7c1eb11707968b
+SHA256 c9a9d3b99be29a5b4673251cedf55f23752f896450fabf115ba232b2e980bd87
+Veyr-Stage-2-First-Landings-macOS.zip verified after copying to the delivery folder.
+Universal client, server and extension verified. Headless menu boot and exit
+passed. No playthrough result yet. The release template refused a scene
+override, so the two scene tests below used a clean source checkout and the
+signed extension from this archive. No graphical or audible result claimed.
+Rigging motion matched the contact measurements above, with 113 poses per
+arm and one sound request for each striker. Recovery detected three falls in
+eleven synthetic samples. Source tests passed for core (108) and client (63).
+An earlier geometry check caught the floating quarry saw. The new saddle
+and handle now pass the original height limit. The four landing props use
+744, 784, 898 and 540 triangles. The hearth uses 604 at mid range and 852 near.
+
+Archive 34 | a38331230a69cb240330d50b1715d6e0d3c3bf4d
+SHA256 a95cbdc1aa8d0fc19a78ed5a9bbf8e3ef43a64274c49acda30b3964d97381882
+Local signature, universal binaries and payload verified. Test build only.
+Corrected three references in the island pilots from fall to falls. No change
+to the player, movement, time or distance limits. The new field check caught
+the stale references on the old scripts. All 59 desktop tests now pass.
+The three affected journeys are queued for a fresh run after archive 33.

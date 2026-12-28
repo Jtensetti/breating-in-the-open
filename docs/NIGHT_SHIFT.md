@@ -6,16 +6,25 @@ Work on `development/veyr-stage-2` only. Fetch the tip before starting, preserve
 
 The current overnight session uses command-line tools and headless tests only. Leave desktop apps alone. No external costs, release, store changes or merges to main. Work in English. A traveller uses tools and the physics of the world. The pressure cycle belongs to Veyr.
 
-## Handover at 22:38 Stockholm time
+## Handover at 23:15 Stockholm time
 
-[Split sails and Crucible by archive](stage2/mac-sails-20261228.txt) · [Earlier package results](stage2/mac-routes-20261228.txt)
+[Mac packages and group evidence](stage2/mac-sails-20261228.txt) · [Earlier package results](stage2/mac-routes-20261228.txt)
 
-The Mac started a sequential batch on archive 31 at 22:35. Check `../work/night31-status.log` and individual files in `../work/night31/`. A RUN line alone gives no verdict. Results belong to revision `40efa05` only. If the last log stops mid-route, check for the matching process before repeating anything. Use `python3 -B tools/desktop/prova_macos.py --route NAME build/macos-31/Veyr-Stage-2-macOS.zip` for one missing route. Do not start a second world while the batch is live. It takes over an hour to finish the long journeys.
+The first scheduled pass failed to launch. A manual run covered it. The Mac now has four sequential test batches with isolated homes and one shared lock, `../work/night-pass.lock`. The paths are relative to the original Veyr checkout. Read `../work/night31-status.log` through `../work/night34-status.log` and the matching `../work/nightN/*.log` before starting any new worlds. Leave active processes alone. A WAIT or RUN carries no verdict. A FINISHED line can list failures. If a batch stops, inspect its last log and check the matching process before repeating just the missing runs. Keep each result with its original SHA256.
 
-- **Stage 2.** Archive 31 passed the 1,205 client, 11 crew and five return checks. The four-pillar run started at 22:37. Verify the last objective and recovery observations. Keep 28 for graphical comparison. If a repeat fails, keep both records. During the batch, work in an isolated checkout on source tests and original environments.
-- **Stage 3.** See [jumping the shock](STAGE2_SIM.md#jumping-the-shock). The 0.50 second grounded jump is in 31. The delayed vent acknowledgement fix at `375ce7d` is newer. After the batch, retest the eight, sixteen and assisted parties. Include Icefather and the First Breath. The server fight and rewards should stay independent of the client pilot.
-- **Stage 4.** Both sails now fill downwind. The [quarry passage](REFERENCE_STUDY.md#leave-room-to-meet-at-sawtooth-quarry) has physical clearance on two tested paths. Camera coverage of the forge trail after passing another traveller remains open. Actual frames of both approaches to the foundry in rain and reduced motion also need the next graphical session.
-- **Stage 5.** The offline return rehearsal from archive 12 into a separate home passed on 29 and 31. Next test two profiles, a transfer and a restart without touching a real save. The release scope is provisional.
+| Build | Status at this handover | What to check next |
+|---|---|---|
+| 31 · `40efa05` | Running since 22:35. Passed client, crew, restore, full journey, Crucible, home villages, Leth, fire and pace. Mill exit and east bank checks failed. | Check south, revisit, coast, work, western flight, hearth and north. |
+| 32 · `7741793` | Waiting for the first 18 tests. | Check client, crew, restored market from 31, 16 party configurations at 100 ms and 2% loss and a complete journey. |
+| 33 · `478cfb1` | Waiting for the 20 tests on 32. The First Landings copy reached its menu headlessly. | Check all 18 tests. This package still has the stale pilot fields. |
+| 34 · `a383312` | Waiting for the 18 tests on 33. Only the test pilots changed. | Replay the mill exit, spring crossing and unpledged bridge return using the observed fall counter. |
+
+For a missing single route after the queues finish, replace N and NAME in `python3 -B tools/desktop/prova_macos.py --route NAME build/macos-N/Veyr-Stage-2-macOS.zip`. The local player copies in `../outputs/` are `Veyr-Stage-2-Crucible-macOS.zip` (31) and `Veyr-Stage-2-First-Landings-macOS.zip` (33). Neither is notarised.
+
+- **Stage 2.** The 31 journey ended in 995.2 wall seconds at four times speed, with no falls observed by the pilot. Leth paid the absent seller. Watch for separate failures when repeating the island paths. The old pilots reached their horizontal targets and read a retired field afterwards. The corrected checks still require zero falls. Inspect [the four workplaces](STAGE2_ISLES.md#things-the-workers-kept) from the approaches to the cooking fires.
+- **Stage 3.** See [jumping the shock](STAGE2_SIM.md#jumping-the-shock) and [the other raids](STAGE2_SIM.md#reading-the-other-four-raids). The delayed vent acknowledgement fix at `375ce7d` is in 32 and later. Compare eight, sixteen and assisted parties. Record deaths, times, late grip changes and the exact simulation settings. The 33 projection checks cover the surfaces of water, ice and raised walls. The charge cue follows the firing height until the shot is aimed.
+- **Stage 4.** Both sails fill downwind. The [quarry passage](REFERENCE_STUDY.md#leave-room-to-meet-at-sawtooth-quarry) has clearance on two tested paths. Keep 28 for comparison. Get actual frames on both roads to the foundry, in rain, in reduced motion and just after passing another traveller. Verify the warnings in a crowd, how the sails sit against the horizon, audio at the alarm and frame times. Do not substitute the mesh checks for this work.
+- **Stage 5.** The offline return from archive 12 passed on 29 and 31. The 32 market rehearsal should reopen a closed copy, inspect balances and goods for two names under one local identity and check the alarm after a return. A true two-account session, rollback, private hosting, Intel and the other platforms remain open. Release readiness and ownership are the provisional scope.
 
 ## Reproduction
 
