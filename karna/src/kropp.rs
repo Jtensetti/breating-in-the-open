@@ -346,4 +346,16 @@ mod test {
         assert!((q - p).length() > 15.0);
         assert!(k.pos.distance(q) < 2.5, "{} från", k.pos.distance(q));
     }
+    /// Isflak bär på sjön, och eld i gräset ger uppvind åt den som glider.
+    #[test]
+    fn is_bar_och_eld_lyfter() {
+        let v = Varld::ny();
+        let kor = |k: &mut Kropp, ind: Indata, falt: &dyn Fn(i32, i32) -> Option<Falt>, sek: f32| { let o = Omgivning { varld: &v, rum: &Rum::Varld, tid: 28.0, extra: &[], falt, borta: &|_| false }; for _ in 0..(sek * 30.0) as i32 { steg(k, &MANNISKA, &ind, &o, false, 1.0 / 30.0); } };
+        let sjo = Kropp { pos: vec3(-950.0, 0.6, 130.0), ork: 100.0, lage: Lage::Luft, ..Default::default() };
+        let mut k = sjo; kor(&mut k, Indata::default(), &|_, _| Some(Falt::Is), 2.0); assert!(k.lage == Lage::Mark && k.pos.y > 0.0, "{k:?}");
+        let mut k = sjo; kor(&mut k, Indata::default(), &|_, _| None, 2.0); assert_eq!(k.lage, Lage::Sim);
+        let y = v.hojd(330.0, 330.0, false); let luft = Kropp { pos: vec3(330.0, y + 8.0, 330.0), ork: 100.0, lage: Lage::Luft, ..Default::default() }; let ind = Indata { knappar: knapp::HOPP, ..Default::default() };
+        let mut utan = luft; kor(&mut utan, ind, &|_, _| None, 1.5); let mut med = luft; kor(&mut med, ind, &|_, _| Some(Falt::Eld), 1.5);
+        assert!(med.pos.y > luft.pos.y && med.pos.y > utan.pos.y + 3.0, "med eld {}, utan {}", med.pos.y - y, utan.pos.y - y);
+    }
 }

@@ -19,6 +19,9 @@ Val som gjordes under bygget och som går att ändra. Kravet finns i GOAL.md, in
 | Fiende eller inte avgörs av platsen där den andre står | Samma svar som skadan ger. I en fredad by är ingen röd |
 | Allt utseende, ljud och all musik skapas i kod | Ingen licens att bevaka, liten nedladdning, och inget kan vara kopierat |
 | Klienten använder Godots enklare grafikläge | Ska gå på äldre datorer. Inte provat på riktigt grafikkort |
+| En världsfil är låst medan den är öppen | Två servrar på samma fil skulle skriva över varandra |
+| Din egen blixt kan kedja tillbaka till dig om du är blöt | Så står det i SPELET.md. Hjärnan för följeslagare och robotar undviker det |
+| Träffblixten på en boss tänds högst en gång i sekunden | Annars är den vit hela tiden när många slår |
 
 ## Karaktärsfiler och fusk
 En karaktärsfil ligger på spelarens egen dator och går därför att ändra. Import är på i den egna världen, där filen ändå bara påverkar ägaren. I en värld som är öppen för andra (`--publik`, `--noder` över 1 eller `hjarta`) är import av tills ägaren väljer `--import`. Även när import är på sätter servern gränser för styrka och tar bort klan och utrustning på kroppen.

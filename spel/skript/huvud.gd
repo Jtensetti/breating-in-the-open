@@ -271,7 +271,10 @@ func _forbindelse(dt: float) -> void:
 		yaw = 2.4
 		menyer.stang_allt()
 		hud.rensa()
-	if f == 4:
+	if not inne and anslutning.size() > 0 and not hjalpserver.is_empty() and not OS.is_process_running(hjalpserver.pid):
+		lamna_varlden()   # den egna servern stängde sig: världen är öppen någon annanstans
+		menyer.fel(Text.t("varlden_upptagen"))
+	elif f == 4:
 		var n := varld.nekad()
 		if n == "ingen_varld" and omstart < 25.0:
 			omstart += dt

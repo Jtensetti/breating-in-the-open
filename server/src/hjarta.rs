@@ -35,7 +35,7 @@ enum H { Nod(u32, Option<TillHjarta>), NyNod(u32, Ror), Udp(SocketAddr, Vec<u8>)
 
 pub struct Val { pub port: u16, pub nodport: u16, pub fil: String, pub tempo: f64, pub importera: bool, pub tak: Option<u32>, pub intern: String, pub starttid: Option<f64>, pub matt: Option<String> }
 pub struct Hjarta {
-    val: Val, bok: Bok, kar: HashMap<u64, Kar>, namn: HashMap<String, u64>, noder: BTreeMap<u32, NodI>, agare: Vec<(Cell, u32)>, version: u32, inst: HashMap<u32, Inst>, rumnr: u32,
+    val: Val, bok: Bok, _las: Option<std::fs::File>, kar: HashMap<u64, Kar>, namn: HashMap<String, u64>, noder: BTreeMap<u32, NodI>, agare: Vec<(Cell, u32)>, version: u32, inst: HashMap<u32, Inst>, rumnr: u32,
     saml: Samhalle, klaner: BTreeMap<u32, Klan>, baser: Vec<Bas>, bud: BTreeMap<u64, Bud0>, vagnar: HashMap<u64, (Vagn0, Instant)>,
     ko: Receiver<H>, udp: UdpSocket, lankar: HashMap<u64, (Lank, SocketAddr, Option<u64>)>, ut: Vec<(u32, FranHjarta)>, start: Instant, bas: f64, nr: u64, grupper: HashMap<u32, Vec<u64>>, andrat: HashSet<&'static str>, baser_nya: bool, karta_ny: bool, pub ops: u64,
 }
@@ -52,6 +52,8 @@ impl Hjarta {
         let (t, las) = (tx.clone(), udp.try_clone()?);
         std::thread::spawn(move || { let mut b = [0u8; 2048]; loop { match las.recv_from(&mut b) { Ok((n, a)) => if t.send(H::Udp(a, b[..n].to_vec())).is_err() { break }, Err(_) => std::thread::sleep(Duration::from_millis(1)) } } });
         std::thread::spawn(move || { let mut n = 0; for s in l.incoming().flatten() { n += 1; let k = n; let r = koppla::<TillHjarta, H>(s, tx.clone(), move |m| H::Nod(k, m)); if tx.send(H::NyNod(k, r)).is_err() { break; } } });
+        // En värld kan bara vara öppen på ett ställe. Två servrar på samma fil skulle skriva över varandra. Låset släpps av systemet även vid en krasch.
+        let las = if val.fil == ":memory:" { None } else { let f = std::fs::File::create(format!("{}.las", val.fil))?; f.try_lock().map_err(|_| std::io::Error::other("världen är redan öppen i ett annat fönster eller en annan server"))?; Some(f) };
         let bok = Bok::oppna(&val.fil).map_err(std::io::Error::other)?;
         let j = |k: &str| bok.las(k);
         let nu = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64();
@@ -60,7 +62,7 @@ impl Hjarta {
         let mut h = Hjarta {
             saml: j("samhalle").and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default(), klaner: j("klaner").and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default(), baser: j("baser").and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default(), bud: j("bud").and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default(),
             vagnar: j("vagnar").and_then(|s| serde_json::from_str::<Vec<Vagn0>>(&s).ok()).unwrap_or_default().into_iter().map(|v| (v.id, (v, Instant::now()))).collect(),
-            val, bok, kar: HashMap::new(), namn: HashMap::new(), noder: BTreeMap::new(), agare: vec![], version: 0, inst: HashMap::new(), rumnr: (slump64() as u32 & 0x3fff_ffff) | 1, ko, udp, lankar: HashMap::new(), ut: vec![], start: Instant::now(), bas, nr: 0, grupper: HashMap::new(), andrat: HashSet::new(), baser_nya: false, karta_ny: false, ops: 0,
+            val, bok, _las: las, kar: HashMap::new(), namn: HashMap::new(), noder: BTreeMap::new(), agare: vec![], version: 0, inst: HashMap::new(), rumnr: (slump64() as u32 & 0x3fff_ffff) | 1, ko, udp, lankar: HashMap::new(), ut: vec![], start: Instant::now(), bas, nr: 0, grupper: HashMap::new(), andrat: HashSet::new(), baser_nya: false, karta_ny: false, ops: 0,
         };
         let mut v: Vec<(u64, String)> = vec![];
         { let mut q = h.bok.db.prepare("SELECT id, data FROM kar").map_err(std::io::Error::other)?; let r = q.query_map([], |r| Ok((r.get::<_, i64>(0)? as u64, r.get::<_, String>(1)?))).map_err(std::io::Error::other)?; for x in r.flatten() { v.push(x); } }
@@ -566,3 +568,16 @@ impl Hjarta {
 /// Karaktären som fil. Läsbar JSON, så att den är din på riktigt.
 #[derive(Serialize, Deserialize)]
 pub struct Export { pub version: u32, pub bonus: u16, pub mer: JagMer }
+
+#[cfg(test)]
+mod test {
+    use super::*;
+    #[test]
+    fn en_varld_kan_bara_oppnas_pa_ett_stalle() {
+        let fil = std::env::temp_dir().join(format!("bio-las-{}.varld", std::process::id())).display().to_string();
+        let val = |port| Val { port, nodport: port, fil: fil.clone(), tempo: 1.0, importera: false, tak: None, intern: "127.0.0.1".into(), starttid: None, matt: None };
+        let a = Hjarta::ny(val(28_801)); assert!(a.is_ok()); assert!(Hjarta::ny(val(28_803)).is_err(), "två servrar på samma värld");
+        drop(a); assert!(Hjarta::ny(val(28_805)).is_ok(), "ledig igen när den första har stängt");
+        for e in ["", "-wal", "-shm", ".las"] { let _ = std::fs::remove_file(format!("{fil}{e}")); }
+    }
+}

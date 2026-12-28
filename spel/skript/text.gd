@@ -19,6 +19,7 @@ const T := {
 	"importera": ["Hämta in en karaktär", "Import a character"], "exportera": ["Spara karaktären som fil", "Save character to file"],
 	"exporterad": ["Karaktären är sparad: %s", "Character saved: %s"], "importerad": ["Karaktären är hämtad. Starta spelet för att ta med den.", "Character loaded. Start the game to bring it along."],
 	"startar": ["Världen vaknar…", "The world is waking…"], "ansluter": ["Söker världen…", "Looking for the world…"], "loggar_in": ["Går in i världen…", "Entering the world…"],
+	"varlden_upptagen": ["Din värld gick inte att öppna. Är spelet redan igång i ett annat fönster?", "Your world could not be opened. Is the game already running in another window?"],
 	"tappad": ["Kontakten med världen bröts. Försöker igen…", "Lost contact with the world. Trying again…"], "server_saknas": ["Servern hittades inte bredvid spelet.", "The server was not found next to the game."],
 	"skriv_namn": ["Vad heter du?", "What is your name?"], "krediter": ["Om spelet", "About"],
 	"om_text": ["Allt i världen är format i kod: figurer, landskap, ljud och musik.\nServern ligger bredvid spelet. Du får köra en egen värld så länge du vill.\nDin karaktär är din. Spara den som fil och ta med den vart du vill.", "Everything in the world is shaped in code: figures, land, sound and music.\nThe server ships next to the game. Run your own world for as long as you like.\nYour character is yours. Save it as a file and bring it anywhere."],

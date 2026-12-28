@@ -856,7 +856,9 @@ impl Sim {
         let far = match f.part { Some(a) => f.av == e.id || e.stat.part.is_some_and(|b| far_skada(&a, &b, z, &self.par)), None => true };
         let sjalv = f.av == e.id;
         if s.nere > 0.0 || e.hp <= 0.0 { e.sp = Some(s); return; }
-        if !far || sjalv {
+        // Din egen blixt kan hoppa tillbaka till dig om du är blöt
+        let studs = sjalv && f.el == Some(El::Blixt) && (1..=3).contains(&f.hopp);
+        if (!far || sjalv) && !studs {
             // En väns andetag kan släcka och fläkta, men aldrig skada
             if !sjalv { match f.el { Some(El::Vatten) if e.st.brand > 0.0 => { paverka(&KOTT, &mut e.st, El::Vatten, true); } _ => {} } }
             else if f.hopp == 9 && let Some(el) = f.el { paverka(&KOTT, &mut e.st, el, true); }
@@ -1000,5 +1002,94 @@ mod test {
         let b = postcard::to_allocvec(&Mesh::Overlamna(Box::new(e.clone()))).unwrap();
         let Mesh::Overlamna(f) = postcard::from_bytes(&b).unwrap() else { panic!() };
         assert_eq!(format!("{e:?}"), format!("{f:?}"));
+    }
+    /// Varje rad i kemitabellen i SPELET.md, genom serverns riktiga träffväg, för varje sort som finns i spelet:
+    /// spelare, folk, djur, fiender och bossar. Ingen sort får ha en egen regel.
+    #[test]
+    fn varje_kemiregel_galler_varje_varelse() {
+        let mut s = Sim::ny(0); s.tid = 100.0;
+        let (mut spelare, mut folk, mut djur, mut fiender_n) = (0, 0, 0, 0);
+        for nr in 0..Sort::ANTAL as u8 {
+            let sort = Sort::fran(nr); let d = sort.def();
+            // Ledare går inte att skada alls. Ting har egna material och prövas i karna. Urandan är ett tillstånd i taget.
+            if sort == Sort::Ledare || d.lag == Lag::Ting || d.hp < 2.0 { continue; }
+            match d.lag { _ if sort == Sort::Spelare => spelare += 1, Lag::Folk(_) => folk += 1, Lag::Vild => djur += 1, _ => fiender_n += 1 }
+            let ny = || { let mut e = Varelse::ny(7, sort, 0, vec3(500.0, 40.0, 200.0)); e.hp = 5000.0; e.maxhp = 5000.0; e.sparr = None; if sort == Sort::Spelare { e.sp = Some(Box::new(Sp::ny(JagMer { namn: "A".into(), valt: true, ..Default::default() }, 1, 2, 3))); e.nystat(100.0); } e };
+            let fran = Varelse::ny(9, if d.lag == Lag::Kvav { Sort::Vakt } else { Sort::Buse }, 0, vec3(502.0, 40.0, 200.0));
+            let f = |el: Option<El>, skada: f32| { let mut f = Effekt::ny(7, &fran); f.el = el; f.skada = skada; f.knuff = if el == Some(El::Luft) { vec3(9.0, 0.0, 0.0) } else { Vec3::ZERO }; f };
+            let n = d.namn[0]; let koloss = d.material.massa >= KOLOSS;
+            let brinner = d.material.bransle > 0.0;
+            // Eld tänder, och det som brinner tar skada
+            let mut e = ny(); s.traffa(&mut e, &f(Some(El::Eld), 0.0)); assert_eq!(e.st.brand > 0.0, brinner, "{n}: eld");
+            // Luft fläktar elden
+            if brinner { let b = e.st.brand; s.traffa(&mut e, &f(Some(El::Luft), 0.0)); assert!(e.st.brand > b, "{n}: luft fläktar eld"); }
+            // Vatten släcker
+            if brinner { s.traffa(&mut e, &f(Some(El::Vatten), 0.0)); assert_eq!(e.st.brand, 0.0, "{n}: vatten släcker"); }
+            // Köld släcker också
+            let mut e = ny(); s.traffa(&mut e, &f(Some(El::Eld), 0.0)); s.traffa(&mut e, &f(Some(El::Kold), 0.0)); assert_eq!(e.st.brand, 0.0, "{n}: köld släcker");
+            // Vatten gör blöt, och eld torkar i stället för att tända
+            let mut e = ny(); s.traffa(&mut e, &f(Some(El::Vatten), 0.0)); assert!(e.st.blot > 0.0, "{n}: blöt"); s.traffa(&mut e, &f(Some(El::Eld), 0.0)); assert!(e.st.blot == 0.0 && e.st.brand == 0.0, "{n}: eld på blött ger ånga");
+            // Köld på blött fryser, men en koloss blir bara trög. Slag mot fruset krossar.
+            let mut e = ny(); s.traffa(&mut e, &f(Some(El::Vatten), 0.0)); s.traffa(&mut e, &f(Some(El::Kold), 0.0));
+            assert_eq!(e.st.frusen > 0.0, !koloss, "{n}: fryser"); if koloss { assert!(e.st.kyla > 0.0, "{n}: trög"); }
+            if !koloss {
+                if sort == Sort::Spelare { assert!(e.st.frusen <= 0.5, "spelare får aldrig stå fast länge"); }
+                let hp = e.hp; s.traffa(&mut e, &f(None, 20.0)); let kross = hp - e.hp; let hp = e.hp; s.traffa(&mut e, &f(None, 20.0)); let vanlig = hp - e.hp;
+                assert!((kross / vanlig - 2.5).abs() < 0.01, "{n}: fruset krossas {kross} mot {vanlig}");
+                // Eld tinar
+                let mut e = ny(); s.traffa(&mut e, &f(Some(El::Vatten), 0.0)); s.traffa(&mut e, &f(Some(El::Kold), 0.0)); s.traffa(&mut e, &f(Some(El::Eld), 0.0)); assert_eq!(e.st.frusen, 0.0, "{n}: eld tinar");
+            }
+            // Blixt slår hårdare mot det som är blött
+            let skada = |s: &mut Sim, blot: bool| { let mut e = ny(); e.kedjad = -9.0; if blot { s.traffa(&mut e, &f(Some(El::Vatten), 0.0)); } let hp = e.hp; s.traffa(&mut e, &f(Some(El::Blixt), 0.0)); hp - e.hp };
+            let (torr, vat) = (skada(&mut s, false), skada(&mut s, true)); assert!(vat > torr && torr > 0.0, "{n}: blixt {torr} torr, {vat} blöt");
+            // Luft knuffar allt utom kolosser
+            let mut e = ny(); s.traffa(&mut e, &f(Some(El::Luft), 0.0)); assert_eq!(e.k.vel.x > 0.0, !koloss && !d.fast, "{n}: knuff");
+        }
+        assert!(spelare == 1 && folk >= 2 && djur >= 4 && fiender_n >= 8, "spelare {spelare}, folk {folk}, djur {djur}, fiender {fiender_n}");
+        println!("kemi: {spelare} spelare, {folk} sorters folk, {djur} djur, {fiender_n} fiender");
+    }
+    fn gras() -> Vec3 { let v = Varld::ny(); for i in 0..4000 { let (x, z) = (120.0 + (i % 60) as f32 * 7.0, 100.0 + (i / 60) as f32 * 7.0); if (0..9).all(|k| v.mark(x + (k % 3) as f32 * 12.0 - 12.0, z + (k / 3) as f32 * 12.0 - 12.0, false).brinner()) { return vec3(x, v.hojd(x, z, false), z); } } panic!() }
+    #[test]
+    fn elden_sprids_med_vinden_och_vatten_stoppar_den() {
+        let p = gras(); let ut = vec2(p.x, p.z).normalize();
+        let mut driv = [0.0f32; 2];
+        // Samma eld under utandning (vinden blåser ut från Gapet) och inandning (den vänder)
+        for (i, tid) in [10.0, 40.0].into_iter().enumerate() {
+            for fro in 0..12 {
+                let mut s = Sim::ny(0); s.tid = 6000.0 + tid; s.slump = Slump(fro * 77 + 5);
+                s.element_pa_mark(0, p, El::Eld, 1, None, 1.0); let fore = s.falt.len(); assert!(fore >= 4);
+                for _ in 0..300 { s.tick += 1; s.tid += DT as f64; if s.tick % 5 == 0 { s.falt_tick(); } }
+                assert!(s.falt.len() > fore, "elden sprids");
+                for k in s.falt.keys() { driv[i] += (vec2((k.2 as f32 + 0.5) * RUTA, (k.3 as f32 + 0.5) * RUTA) - vec2(p.x, p.z)).dot(ut); }
+            }
+        }
+        assert!(driv[0] > 40.0 && driv[1] < -40.0, "elden följer vinden: {driv:?}");
+        // Blött gräs tar inte eld
+        let mut s = Sim::ny(0); s.tid = 6010.0; s.element_pa_mark(0, p, El::Vatten, 2, None, 1.0); s.element_pa_mark(0, p, El::Eld, 1, None, 1.0);
+        assert!(s.falt.values().all(|f| f.f != Falt::Eld) && s.falt.values().any(|f| f.f == Falt::Anga));
+    }
+    fn person(id: u64, folk: u8, p: Vec3) -> Varelse { let mut e = Varelse::ny(id, Sort::Spelare, 0, p); e.sp = Some(Box::new(Sp::ny(JagMer { namn: format!("P{id}"), folk, valt: true, ..Default::default() }, 1, 2, 3))); e.nystat(0.0); e }
+    #[test]
+    fn anga_laker_van_som_fiende() {
+        let p = gras(); let mut s = Sim::ny(0); s.tid = 6010.0;
+        for (i, folk) in [0u8, 1, 2, 3].into_iter().enumerate() { let mut e = person(10 + i as u64, folk, p + vec3(i as f32 * 0.6 - 0.9, 0.0, 0.0)); e.hp = 30.0; s.lagg_till(e); }
+        let mut m = Varelse::ny(20, Sort::Stenbagge, 0, p + vec3(0.0, 0.0, 1.2)); m.hp = 10.0; s.lagg_till(m);
+        s.element_pa_mark(0, p, El::Eld, 2, None, 1.0); s.element_pa_mark(0, p, El::Vatten, 2, None, 1.0);
+        assert!(s.falt.values().all(|f| f.f == Falt::Anga));
+        for _ in 0..60 { s.steg(); }
+        for e in &s.v { let fore = if e.id == 20 { 10.0 } else { 30.0 }; assert!(e.hp > fore + 5.0, "{} har {}", e.id, e.hp); }
+    }
+    #[test]
+    fn blixten_kedjar_aven_till_den_som_kastade_den() {
+        let p = gras(); let mut s = Sim::ny(0); s.tid = 6010.0;
+        let jag = person(10, 0, p); let part = jag.stat.part;
+        let mut a = jag; a.st.blot = 8.0; s.lagg_till(a);
+        for i in 0..2u64 { let mut m = Varelse::ny(20 + i, Sort::Buse, 0, p + vec3(3.0 + 3.0 * i as f32, 0.0, 0.0)); m.st.blot = 8.0; m.hp = 500.0; m.maxhp = 500.0; s.lagg_till(m); }
+        s.steg();
+        let fran = s.v.iter().find(|e| e.id == 10).unwrap().clone(); let hp = fran.hp;
+        let mut f = Effekt::ny(20, &fran); f.part = part; f.el = Some(El::Blixt); s.eff.push(f);
+        for _ in 0..3 { s.steg(); }
+        assert!(s.v.iter().find(|e| e.id == 21).unwrap().hp < 495.0, "nästa blöta mål");
+        assert!(s.v.iter().find(|e| e.id == 10).unwrap().hp < hp, "även du");
     }
 }

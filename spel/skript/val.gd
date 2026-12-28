@@ -27,7 +27,8 @@ func _ready() -> void:
 			if typeof(x) == typeof(v[k]) or (x is float and v[k] is int):
 				v[k] = x
 		for h in HANDLINGAR:
-			var b = c.get_value("tangenter", h, null)
+			if not c.has_section_key("tangenter", h): continue
+			var b = c.get_value("tangenter", h)
 			if b is Array and b.size() == 2:
 				bindningar[h] = b
 	elif not OS.get_locale_language() in ["sv", "nb", "nn", "no", "da"]:

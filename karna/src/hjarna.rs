@@ -219,7 +219,7 @@ impl Hjarna {
         if self.roll != 0 && x.sort != Sort::Urandan && s.jag.ande > PUFF + 1.0 && d < 13.0 && self.puffat <= 0.0 {
             for l in s.jag.lungor.iter().filter(|l| l.1 > 0) {
                 let el = El::fran(l.0);
-                let bra = match el { El::Kold => f & flagga::BRAND == 0, El::Blixt => true, El::Vatten => f & (flagga::BLOT | flagga::BRAND) == 0, El::Eld => f & (flagga::BLOT | flagga::BRAND) == 0, _ => false };
+                let bra = match el { El::Kold => f & flagga::BRAND == 0, El::Blixt => s.jag.st.blot <= 0.0 || d > KEDJA * 2.0, El::Vatten => f & (flagga::BLOT | flagga::BRAND) == 0, El::Eld => f & (flagga::BLOT | flagga::BRAND) == 0, _ => false };
                 if bra { if self.skjut(s, el, x.r.pos + Vec3::Y * x.sort.def().h * 0.5, x.sort.def().r, i, dt) { self.puffat = 1.2; } return true; }
             }
             if s.jag.lungor.iter().take(s.jag.lungplatser as usize).all(|l| l.1 == 0) {

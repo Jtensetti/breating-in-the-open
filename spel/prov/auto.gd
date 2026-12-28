@@ -155,7 +155,7 @@ func fel(t: String) -> void:
 ## Styr med hjärnan tills villkoret är sant. Bilden ritas bara när ett kort tas.
 func spela_mot(mal: String, plats: Vector3, klart: Callable, max_s: float, kort := "") -> bool:
 	RenderingServer.render_loop_enabled = false
-	var t0 := Time.get_ticks_msec(); var sist := 0.0; var kort_t := t0 + 5000; var nr := 0
+	var t0 := Time.get_ticks_msec(); var sist := 0.0; var kort_t := t0 + 5000; var nr := 0; var bosskort := false
 	while Time.get_ticks_msec() - t0 < max_s * 1000.0 / tempo * 2.0:
 		await get_tree().process_frame
 		if not spel.inne: continue
@@ -180,11 +180,20 @@ func spela_mot(mal: String, plats: Vector3, klart: Callable, max_s: float, kort 
 		if mal == "rensa" and a.size() > 0 and a[0] == "oppna" and int(nu * 10) % 6 < 3: i.knappar |= 64
 		elif mal != "rensa": i.knappar &= ~64
 		styr(i)
+		if kort != "" and not bosskort and j.strid:
+			for g in spel.varld.skyltar(spel.varld.pos(), 26):
+				if g.boss and g.pos.distance_to(spel.varld.pos()) < 9.0:   # hela bossen och gruppen i en bild
+					bosskort = true; slapp()
+					var bort: Vector3 = spel.varld.pos() - g.pos; bort.y = 0.0
+					spel.fast_kamera = [g.pos * Vector3(1, 0, 1) + (bort.normalized() if bort.length() > 0.5 else Vector3.FORWARD) * 12.0 + Vector3.UP * 7.0, g.pos * Vector3(1, 0, 1) + Vector3.UP * (6.0 if mall_stor() else 2.6)]
+					await bild(kort + "_boss"); spel.fast_kamera = []; RenderingServer.render_loop_enabled = false
+					break
 		if kort != "" and nr < 3 and Time.get_ticks_msec() > kort_t and j.strid:
 			nr += 1; kort_t = Time.get_ticks_msec() + 6000
 			slapp(); await bild("%s_%d" % [kort, nr]); RenderingServer.render_loop_enabled = false
 	slapp()
 	return false
+func mall_stor() -> bool: return spel.forut.mall == 8
 func platt(a: Vector3, b: Vector3) -> float: return Vector2(a.x - b.x, a.z - b.z).length()
 func ga_till(p: Vector3, namn: String, nara := 3.0) -> void:
 	if not await spela_mot("ga", p, func(): return platt(spel.varld.pos(), p) < nara and spel.forut.lage == 0, 900): await fel("kom inte fram till " + namn)

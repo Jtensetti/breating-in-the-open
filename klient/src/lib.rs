@@ -24,7 +24,7 @@ struct Tillagg;
 unsafe impl ExtensionLibrary for Tillagg {}
 
 pub const FOLKFARG: [u32; 5] = [0xd9502e, 0x2f93b8, 0x8fb4f0, 0x9a62d0, 0xc9a24a];
-struct Visad { pos: Vec3, yaw: f32, fas: f32, gang: f32, traffad: f32, andas: f32, ut: bool, slag: f32, sista_attack: Option<usize>, dold: bool }
+struct Visad { pos: Vec3, yaw: f32, fas: f32, gang: f32, traffad: f32, stor: bool, andas: f32, ut: bool, slag: f32, sista_attack: Option<usize>, dold: bool }
 struct Bricka { lod: u8, rot: Gd<Node3D>, obj: Vec<Obj>, borta: usize }
 #[derive(GodotClass)]
 #[class(base = Node3D)]
@@ -201,7 +201,7 @@ impl Varldsvy {
             Hande::Strale { fran, till } => { self.moln.linje(fran, till, 0xff7a2e); self.moln.small(till, 0xffb04a, 16, 6.0, 0.0, 0.16); self.ljud("strale", till); }
             Hande::Traff { alias, skada, vad, kritisk } => { let Some((id, p, h)) = self.vem(s, alias) else { return }; let m = p + Vec3::Y * h * 0.6;
                 let jag = id == s.id;
-                if skada > 0 { if let Some(v) = self.visade.get_mut(&id) { v.traffad = 0.18; } self.moln.small(m, if jag { 0xff6a5a } else { 0xfff0c0 }, if kritisk { 18 } else { 8 }, if kritisk { 9.0 } else { 6.0 }, 0.0, 0.13); }
+                if skada > 0 { if let Some(v) = self.visade.get_mut(&id) { if v.traffad < if v.stor { -0.9 } else { -0.12 } { v.traffad = if v.stor { 0.09 } else { 0.18 }; } } self.moln.small(m, if jag { 0xff6a5a } else { 0xfff0c0 }, if kritisk { 18 } else { 8 }, if kritisk { 9.0 } else { 6.0 }, 0.0, 0.13); }
                 match vad { Handelse::Anga => for _ in 0..14 { self.moln.anga(p, 1.2); }, Handelse::Fryst | Handelse::Kyla => self.moln.small(m, 0xcff4ff, 22, 4.5, 3.0, 0.17), Handelse::Kross => { self.moln.small(m, 0xdff8ff, 46, 11.0, 3.0, 0.24); } Handelse::Kedja | Handelse::Stot => { self.moln.small(m, 0xd8b4ff, 20, 8.0, 5.0, 0.3); if jag || id != 0 { let q = m + vec3(0.0, 5.0, 0.0); self.moln.linje(q, m, 0xd8b4ff); } } Handelse::Blot => self.moln.small(m, 0x6fcaf0, 16, 5.0, 4.0, 0.13), Handelse::Brand => for _ in 0..10 { self.moln.eld(m, 0.5); }, _ => {} }
                 self.ljud(match vad { Handelse::Kross => "kross", Handelse::Fryst => "frys", Handelse::Kedja | Handelse::Stot => "blixt", Handelse::Anga => "anga", Handelse::Knuff => "knuff", _ if skada == 0 => "dov", _ if kritisk => "tung", _ => "traff" }, p);
                 self.hand(vdict! { "typ" => "traff", "pos" => v3(p + Vec3::Y * (h + 0.2)), "skada" => skada as i32, "vad" => vad as i32, "kritisk" => kritisk, "jag" => jag });
@@ -324,7 +324,7 @@ impl Varldsvy {
                 let y = i.golv(m.x, m.z);
                 if c != b'#' {
                     let mk = i.mark(m.x, m.z);
-                    for a in 0..2 { for d in 0..2 { let q = |u: f32, v: f32| { let (px, pz) = (x + (a as f32 + u) * T / 2.0, z + (d as f32 + v) * T / 2.0); vec3(px, y, pz) }; for (u, v) in [(0.0, 0.0), (1.0, 0.0), (0.0, 1.0), (1.0, 1.0), (0.0, 1.0), (1.0, 0.0)] { let p = q(u, v); gp.push(p); gn.push(Vec3::Y); let mut f = if mk == Mark::Sten { let h = hash((k * 2 + a) * 13, (j * 2 + d) * 7) * 0.13 + 0.92; let f = farg(golv); [f[0] * h, f[1] * h, f[2] * h, 0.0] } else { terrang::markfarg(mk, p.x, p.z) }; if mk == Mark::Vatten { f = [0.35, 0.42, 0.42, 0.0]; } gf.push(f); } } }
+                    for a in 0..2 { for d in 0..2 { let q = |u: f32, v: f32| { let (px, pz) = (x + (a as f32 + u) * T / 2.0, z + (d as f32 + v) * T / 2.0); vec3(px, y, pz) }; for (u, v) in [(0.0, 0.0), (1.0, 0.0), (0.0, 1.0), (1.0, 1.0), (0.0, 1.0), (1.0, 0.0)] { let p = q(u, v); gp.push(p); gn.push(Vec3::Y); let mut f = if mk == Mark::Sten { let h = hash((k * 2 + a) * 13, (j * 2 + d) * 7) * 0.13 + 0.92; let f = farg(golv); [f[0] * h, f[1] * h, f[2] * h, 0.0] } else { terrang::markfarg(mk, p.x, p.z) }; if mk == Mark::Sno { f = [f[0] * 0.62, f[1] * 0.68, f[2] * 0.76, f[3]]; } if mk == Mark::Vatten { f = [0.35, 0.42, 0.42, 0.0]; } gf.push(f); } } }
                     for (dx, dz) in [(1, 0), (-1, 0), (0, 1), (0, -1)] { let (g, r) = (i.golv(m.x + dx as f32 * T, m.z + dz as f32 * T), i.ruta(k + dx, j + dz)); if g > y + 0.05 && r != b'#' { let n = vec3(-dx as f32, 0.0, -dz as f32); let t = vec3(dz as f32, 0.0, -dx as f32); let e = m + vec3(dx as f32, 0.0, dz as f32) * T / 2.0; let q = [e - t * T / 2.0 + Vec3::Y * y, e + t * T / 2.0 + Vec3::Y * y, e + t * T / 2.0 + Vec3::Y * g, e - t * T / 2.0 + Vec3::Y * g]; for ix in [0, 1, 2, 0, 2, 3, 2, 1, 0, 3, 2, 0] { gp.push(q[ix]); gn.push(n); let f = farg(vagg); gf.push([f[0] * 0.8, f[1] * 0.8, f[2] * 0.8, 0.0]); } } }
                     if c == b'~' { for (u, v) in [(0.0, 0.0), (1.0, 0.0), (0.0, 1.0), (1.0, 1.0), (0.0, 1.0), (1.0, 0.0)] { vp.push(vec3(x + u * T, 0.15, z + v * T)); vf.push([0.45, 0.0, 0.0, 1.0]); } }
                 }
@@ -376,7 +376,7 @@ impl Varldsvy {
         let mut varn: Vec<(Form, Vec3, f32, f32)> = vec![];
         for id in ids {
             let g = &s.andra[&id]; let so = g.ser.sort; let mal = g.r.pos + g.fart.clamp_length_max(26.0) * nu_ms(g);
-            let v = self.visade.entry(id).or_insert(Visad { pos: g.r.pos, yaw: g.r.yaw, fas: (id % 628) as f32 / 100.0, gang: 0.0, traffad: 0.0, andas: 0.0, ut: false, slag: 0.0, sista_attack: None, dold: false });
+            let v = self.visade.entry(id).or_insert(Visad { pos: g.r.pos, yaw: g.r.yaw, fas: (id % 628) as f32 / 100.0, gang: 0.0, traffad: -1.0, stor: g.ser.sort.boss(), andas: 0.0, ut: false, slag: 0.0, sista_attack: None, dold: false });
             let forra = v.pos;
             if v.pos.distance(mal) > 7.0 { v.pos = mal; } else { v.pos += (mal - v.pos) * (1.0 - (-dt * 14.0).exp()); }
             let dy = (g.r.yaw - v.yaw + std::f32::consts::PI).rem_euclid(std::f32::consts::TAU) - std::f32::consts::PI; v.yaw += dy * (1.0 - (-dt * 12.0).exp());
@@ -408,7 +408,7 @@ impl Varldsvy {
         // Jag själv
         if s.har {
             let j = self.jag; let p = mitt; let v = vec2(j.kropp.vel.x, j.kropp.vel.z).length(); let lage = j.kropp.lage;
-            let u = self.visade.entry(s.id).or_insert(Visad { pos: p, yaw: j.kropp.yaw, fas: 0.0, gang: 0.0, traffad: 0.0, andas: 0.0, ut: false, slag: 0.0, sista_attack: None, dold: false });
+            let u = self.visade.entry(s.id).or_insert(Visad { pos: p, yaw: j.kropp.yaw, fas: 0.0, gang: 0.0, traffad: -1.0, stor: false, andas: 0.0, ut: false, slag: 0.0, sista_attack: None, dold: false });
             u.pos = p; let mal = if self.sista_ind.knappar & (knapp::PARERA | knapp::UT) != 0 || u.slag > 0.0 { self.sista_ind.yaw } else { j.kropp.yaw };
             let dy = (mal - u.yaw + std::f32::consts::PI).rem_euclid(std::f32::consts::TAU) - std::f32::consts::PI; u.yaw += dy * (1.0 - (-dt * 18.0).exp());
             let g = if lage == Lage::Klattra { (j.kropp.vel.length() / 2.5).min(1.0) } else { (v / 5.4).min(1.8) }; u.gang += (g - u.gang) * (1.0 - (-dt * 12.0).exp()); let sk = j.rider.map_or(1.0, |r| r.def().h / 1.7);

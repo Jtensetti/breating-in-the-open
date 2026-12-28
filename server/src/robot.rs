@@ -129,6 +129,8 @@ pub fn lastfigurer(n: usize, strid: usize) -> Vec<Figur> {
     }).collect()
 }
 /// En process med många robotar. Skriver en rad statistik per sekund och en slutrad.
+/// Processortid i sekunder som en process har använt. Finns bara på Linux, annars 0.
+fn cpu(pid: u32) -> f64 { std::fs::read_to_string(format!("/proc/{pid}/stat")).ok().and_then(|s| { let v: Vec<f64> = s.rsplit(") ").next()?.split(' ').skip(11).take(2).filter_map(|x| x.parse().ok()).collect(); Some(v.iter().sum::<f64>() / 100.0) }).unwrap_or(0.0) }
 fn skara() -> bool {
     let (fran, till, strid, port, sek): (usize, usize, usize, u16, f32) = (tal("--fran", 0), tal("--till", 100), tal("--strid", 200), tal("--port", 7777), tal("--tid", 30.0));
     let varld = Rc::new(Varld::ny());
@@ -183,9 +185,10 @@ fn skara() -> bool {
     let _ = i_strid;
     let hz = varv as f64 / start.elapsed().as_secs_f64();
     let tyst = rs.iter().map(|r| r.s.max_tyst).max().unwrap_or(0);
-    // Släpp allt i tre sekunder och säg sedan vad varje robot tror att den äger. Det ska stämma med boken.
-    let slut = Instant::now(); while slut.elapsed().as_secs_f32() < 3.0 { for r in rs.iter_mut() { r.s.las(); r.s.steg(Default::default()); } std::thread::sleep(Duration::from_millis(33)); }
+    // Släpp allt i fem sekunder (att äta klart tar tre) och säg sedan vad varje robot tror att den äger. Det ska stämma med boken.
+    let slut = Instant::now(); while slut.elapsed().as_secs_f32() < 5.0 { for r in rs.iter_mut() { r.s.las(); r.s.steg(Default::default()); } std::thread::sleep(Duration::from_millis(33)); }
     for r in rs.iter().filter(|r| r.s.fas == Fas::Inne) { let mut v: Vec<String> = r.s.mer.saker.iter().filter(|x| x.1 > 0).map(|x| format!("{}:{}", x.0.0, x.1)).collect(); v.sort(); println!("I {} {}", r.s.id, v.join(",")); }
+    println!("C {}", cpu(std::process::id()));
     println!("R {} {} {} {} {} {:.0} {} {} {:.1} {} {:.2} {}", rs.len(), rs.iter().filter(|r| r.s.fas == Fas::Inne).count(), traffar, byten, kop, gang, rs.iter().map(|r| r.s.byten).sum::<u32>(), rs.iter().map(|r| r.s.omlogg).sum::<u32>(), hz, tyst, egen[0].0.as_secs_f64() * 1000.0 / egen[0].1 as f64, rs.iter().map(|r| r.s.bytes_in).sum::<u64>());
     if slask > 0 { eprintln!("nej: {slask}"); }
     // Säg hej då: hjärtat ska hinna bokföra klart innan provet reviderar
@@ -213,6 +216,7 @@ fn lastprov() -> bool {
     // Slaget mäts när båda sidor har hunnit fram
     let mut storst: Vec<usize> = sekunder.iter().filter(|s| *s.0 as f32 > sek * 0.4).map(|s| s.1.1).collect(); storst.sort();
     let inne_min = sekunder.iter().filter(|s| *s.0 > varm && *s.0 < sek as u64 - 1).map(|s| s.1.0).min().unwrap_or(0);
+    let (servercpu, hjartcpu) = (nn.iter().map(|x| cpu(x.0.id())).sum::<f64>(), cpu(h.0.id())); let robotcpu: f64 = ut.iter().flat_map(|u| u.lines()).filter_map(|l| l.strip_prefix("C ")?.parse::<f64>().ok()).sum();
     std::thread::sleep(Duration::from_millis(600));
     for x in &mut nn { let _ = x.0.kill(); }
     std::thread::sleep(Duration::from_millis(500)); let _ = h.0.kill(); let _ = h.0.wait();
@@ -237,6 +241,10 @@ fn lastprov() -> bool {
     } }
     println!("  väskor: {lika} spelare ser exakt det boken säger, {olika} ser något annat");
     println!("  revision: {rev:?} (före: {fore:?})");
+    let karnor = std::thread::available_parallelism().map_or(1, |x| x.get());
+    println!("  processorkärnor i snitt: världsprocesser {:.2}, hjärtat {:.2}, robotarna {:.2}, av {karnor} på maskinen", servercpu / sek as f64, hjartcpu / sek as f64, robotcpu / sek as f64);
+    // Bara takten: används för att leta upp var gränsen går på den här maskinen
+    if flagga("--kapacitet") { let ok = inne_min >= n * 99 / 100 && varsta < 25.0 && efter <= 2.0; println!("KAPACITET noder {noder} robotar {n} {} ms {varsta:.1} tappade {efter} server {:.2} robotar {:.2} hjarta {:.2} karnor {karnor}", if ok { "HINNER" } else { "HINNER_INTE" }, servercpu / sek as f64, robotcpu / sek as f64, hjartcpu / sek as f64); return ok; }
     let ok_bok = rev.as_ref().is_ok_and(|x| x.0 > fore.0 + 50) && olika == 0 && lika >= n * 97 / 100;
     let ok = if doda > 0 { ok_bok && r[1] as usize >= n * 98 / 100 && r[6] > 0.0 && r[3] > 0.0 && r[2] > 0.0 } else { ok_bok && inne_min >= n * 99 / 100 && storst.get(storst.len() / 2).copied().unwrap_or(0) >= 200.min(strid) && varsta < 25.0 && efter <= 2.0 && r[2] > 0.0 && r[3] > 0.0 };
     println!("{} last: {n} robotar, {noder} processer, {strid} stridande, {doda} dödade processer", if ok { "KLARAD" } else { "EJ KLARAD" });
