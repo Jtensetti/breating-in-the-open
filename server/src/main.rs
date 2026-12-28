@@ -7,7 +7,7 @@ pub fn arg(namn: &str) -> Option<String> { let a: Vec<String> = std::env::args()
 pub fn flagga(namn: &str) -> bool { std::env::args().any(|x| x == namn) }
 fn tal<T: std::str::FromStr>(namn: &str, annars: T) -> T { arg(namn).and_then(|s| s.parse().ok()).unwrap_or(annars) }
 
-pub fn val(port: u16, fil: String) -> hjarta::Val { hjarta::Val { port, nodport: tal("--nodport", port), fil, tempo: tal("--tempo", 1.0), importera: !flagga("--ingen-import"), tak: arg("--tak").and_then(|s| s.parse().ok()), intern: arg("--intern").unwrap_or("127.0.0.1".into()), starttid: arg("--starttid").and_then(|s| s.parse().ok()) } }
+pub fn val(port: u16, fil: String) -> hjarta::Val { hjarta::Val { port, nodport: tal("--nodport", port), fil, tempo: tal("--tempo", 1.0), importera: !flagga("--ingen-import"), tak: arg("--tak").and_then(|s| s.parse().ok()), intern: arg("--intern").unwrap_or("127.0.0.1".into()), starttid: arg("--starttid").and_then(|s| s.parse().ok()), matt: arg("--matt") } }
 
 fn main() {
     let lage = std::env::args().nth(1).unwrap_or("varld".into());

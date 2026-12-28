@@ -493,8 +493,14 @@ impl Sim {
         let p = e.k.pos;
         if !s.mer.valt || p.y > 125.0 { e.k.pos = START; return; }
         if ar_under(p.y) { e.k.pos = vec3(0.0, hojd_under(6.0, 0.0) + 1.0, 0.0); return; }
-        // Närmaste trygga by: den egna eller den neutrala staden
         let q = vec2(p.x, p.z);
+        // I krig vaknar man i fältlägret bakom sin egen sida av fronten, så att slaget lever vidare
+        if self.zon(e.rum, p) == Zon::Krig {
+            let hem = (by(s.mer.folk as usize % 4) - q).normalize_or_zero();
+            let sida = vec2(-hem.y, hem.x) * ((e.id % 9) as f32 - 4.0) * 1.5;
+            for d in [60.0, 75.0, 45.0, 90.0] { let m = q + hem * d + sida; let h = hojd(m.x, m.y); if h > 0.3 { e.k.pos = vec3(m.x, h + 0.3, m.y); return; } }
+        }
+        // Annars närmaste trygga by: den egna eller den neutrala staden
         let (a, b) = (by(s.mer.folk as usize % 4), LA);
         let m = if q.distance(a) < q.distance(b) { a } else { b } + vec2(5.0, 6.0);
         e.k.pos = vec3(m.x, hojd(m.x, m.y) + 0.3, m.y);
@@ -966,3 +972,18 @@ impl Varelse { pub fn vagn(&self) -> bool { self.sort == Sort::Vagn } pub fn cel
 fn el_tander(el: Option<El>) -> bool { matches!(el, Some(El::Eld | El::Vatten | El::Kold)) }
 fn bossparr(s: Sort) -> u8 { match s { Sort::Isfadern => 0, Sort::Glodfodd => 1, Sort::Slaggfadern => 2, _ => 3 } }
 fn knutmaterial(b: u8) -> Material { [IS, GLODKNUT, SLAGG, GNISTKNUT][b as usize & 3] }
+
+#[cfg(test)]
+mod test {
+    use super::*;
+    use crate::ipc::Mesh;
+    #[test]
+    fn varelsen_overlever_overlamningen() {
+        let mut e = Varelse::ny(7, Sort::Spelare, 0, vec3(1.0, 2.0, 3.0));
+        e.sp = Some(Box::new(Sp::ny(JagMer { namn: "A".into(), valt: true, tam: Some(Sort::Ragbock), saker: vec![(Sak::Tra, 3)], ..Default::default() }, 1, 2, 3)));
+        e.nystat(0.0); e.bidrag.push((3, 1.0)); e.vag.push(vec2(1.0, 2.0));
+        let b = postcard::to_allocvec(&Mesh::Overlamna(Box::new(e.clone()))).unwrap();
+        let Mesh::Overlamna(f) = postcard::from_bytes(&b).unwrap() else { panic!() };
+        assert_eq!(format!("{e:?}"), format!("{f:?}"));
+    }
+}

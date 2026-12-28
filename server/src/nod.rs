@@ -35,10 +35,12 @@ const SYN_R: f32 = 110.0;
 pub fn mesh_lyssna(tx: Sender<H>, host: &str) -> String {
     let l = TcpListener::bind((host, 0)).unwrap();
     let a = l.local_addr().unwrap().to_string();
-    std::thread::spawn(move || for s in l.incoming().flatten() {
+    // Skrivhalvan sparas: släpps den stängs förbindelsen
+    std::thread::spawn(move || { let mut kvar: Vec<Ror> = vec![]; for s in l.incoming().flatten() {
         let vem = std::cell::Cell::new(u32::MAX);
-        koppla::<Mesh, H>(s, tx.clone(), move |m| { if let Some(Mesh::Hej(n)) = &m { vem.set(*n); } H::Mesh(vem.get(), m) });
-    });
+        kvar.retain(|r| !r.dod());
+        kvar.push(koppla::<Mesh, H>(s, tx.clone(), move |m| { if let Some(Mesh::Hej(n)) = &m { vem.set(*n); } H::Mesh(vem.get(), m) }));
+    } });
     a
 }
 
@@ -192,7 +194,11 @@ impl Nod {
     /// Alla som jag har något att göra med måste ha en ägare. Är det inte jag längre: lämna över.
     fn lamna_over(&mut self) {
         let mut flytt = vec![];
-        for e in &self.sim.v { if let Some(n) = self.agare(e.cell()) && n != self.id && self.roren.get(&n).is_some_and(|r| !r.1.dod()) { flytt.push((e.id, n)); } }
+        let nu = self.nu();
+        for e in &self.sim.v {
+            // Klienten måste ha hunnit hit innan vi skickar den vidare, annars tappar den tråden
+            if e.spelare() && self.token.get(&e.id).and_then(|t| self.klienter.get(t)).is_some_and(|k| k.adr.is_none() && nu < k.sedd_input + 3000) { continue; }
+            if let Some(n) = self.agare(e.cell()) && n != self.id && self.roren.get(&n).is_some_and(|r| !r.1.dod()) { flytt.push((e.id, n)); } }
         for (id, n) in flytt {
             let mut e = self.sim.ta_bort(id).unwrap();
             let syn = self.sim.syn.iter().find(|s| s.s.id == id).map(|s| s.s.clone());
@@ -454,7 +460,8 @@ impl Nod {
             if s.nere <= 0.0 && s.mer.valt && e.k.pos.y < 60.0 && !karna::varld::ar_under(e.k.pos.y) { for (i, n) in narvaro.iter_mut().enumerate() { if q.distance(karna::varld::vindpelare(i)) < 15.0 { n[s.mer.folk as usize & 3] += 1; } } }
         }
         let vagnar = self.sim.v.iter().filter(|e| e.vagn()).map(|e| e.id).collect();
-        self.till_h(TillHjarta::Laddning { ms: self.ms, celler: celler.into_iter().collect(), narvaro, vagnar, rum: rum.into_iter().collect(), spelare: n });
+        let maxms = std::mem::take(&mut self.maxms);
+        self.till_h(TillHjarta::Laddning { ms: self.ms, maxms, efter: self.efter, byten: self.byten, varelser: self.sim.v.len() as u32, celler: celler.into_iter().collect(), narvaro, vagnar, rum: rum.into_iter().collect(), spelare: n });
         // Glöm landskap som ingen är nära
         if self.sim.varld.antal_bitar() > 9000 { self.sim.varld.glom(vec3(0.0, 0.0, 0.0), 0.0); }
         let _ = &self.publik;

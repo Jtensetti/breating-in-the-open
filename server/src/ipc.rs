@@ -47,7 +47,7 @@ pub enum Op {
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub enum TillHjarta {
     Nod { udp: String, mesh: String, id: Option<u32> },
-    Laddning { ms: f32, celler: Vec<(Cell, u16)>, narvaro: [[u32; 4]; 5], vagnar: Vec<u64>, rum: Vec<(u32, u16)>, spelare: u32 },
+    Laddning { ms: f32, maxms: f32, efter: u32, byten: u32, varelser: u32, celler: Vec<(Cell, u16)>, narvaro: [[u32; 4]; 5], vagnar: Vec<u64>, rum: Vec<(u32, u16)>, spelare: u32 },
     Framme { id: u64, epok: u32 },
     Punkt { id: u64, epok: u32, rum: u32, pos: Vec3 },
     Loggade { id: u64, epok: u32 },

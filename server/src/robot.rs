@@ -97,5 +97,124 @@ fn rumprov() -> bool {
     println!("{} {} av {n} spelare (+{fyll}), {} s, {doda} fall, rtt {:.0} ms, förlust {:.0} %", if klar { "KLARAD" } else { "EJ KLARAD" }, MALLAR[mall].namn[0], t.elapsed().as_secs(), rs[0].s.rtt(), forlust * 100.0);
     klar
 }
-pub fn huvud() { let ok = match std::env::args().nth(2).as_deref() { Some("rum") => rumprov(), _ => false }; std::process::exit(!ok as i32) }
+// ---- Punkt D och E: många robotar i samma värld ----
+const STRIDSPLATS: usize = 0;
+/// Vad robot nummer i håller på med: 0 strid, 1 handel, 2 resa och strid mot världen.
+fn syssla(i: usize, strid: usize) -> u8 { if i < strid { 0 } else if i % 5 == 0 { 1 } else { 2 } }
+fn lastfigurer(n: usize, strid: usize) -> Vec<Figur> {
+    let mut s = Slump(11);
+    let v = vagar();
+    (0..n).map(|i| {
+        let p = match syssla(i, strid) {
+            0 => { let a = i as f32 * 2.4; vindpelare(STRIDSPLATS) + vec2(a.cos(), a.sin()) * (6.0 + (i % 40) as f32) }
+            1 => { let a = i as f32 * 2.4; LA + vec2(a.cos(), a.sin()) * (6.0 + (i % 28) as f32) }
+            _ => { let (a, b) = v[s.n(v.len())]; a.lerp(b, s.f()) + vec2(s.mellan(-3.0, 3.0), s.mellan(-3.0, 3.0)) }
+        };
+        Figur { namn: format!("Robot {i}"), folk: (i % 4) as u8, pos: hojdpunkt(p) + Vec3::Y, utr: Some(((i / 4 % 4) as u8, (i % 3) as u8)), fron: 6, bris: 2000, valt: true }
+    }).collect()
+}
+/// En process med många robotar. Skriver en rad statistik per sekund och en slutrad.
+fn skara() -> bool {
+    let (fran, till, strid, port, sek): (usize, usize, usize, u16, f32) = (tal("--fran", 0), tal("--till", 100), tal("--strid", 200), tal("--port", 7777), tal("--tid", 30.0));
+    let varld = Rc::new(Varld::ny());
+    let mut rs: Vec<Robot> = (fran..till).map(|i| Robot::ny(&format!("127.0.0.1:{port}"), &format!("Robot {i}"), varld.clone(), (i / 4 % 4) as u8)).collect();
+    let v = vagar(); let mut s = Slump(fran as u64 + 5);
+    let sp = vindpelare(STRIDSPLATS);
+    let start = Instant::now(); let mut nasta = Instant::now(); let mut sagd = 0;
+    let (mut traffar, mut byten, mut kop, mut gang, mut i_strid, mut slask) = (0u64, 0u64, 0u64, 0f64, 0u64, 0u32);
+    let mut pos: Vec<Vec3> = vec![Vec3::ZERO; rs.len()]; let mut varv = 0u64;
+    let mut egen: Vec<(Duration, u32)> = vec![(Duration::ZERO, 0); 1];
+    while start.elapsed().as_secs_f32() < sek {
+        varv += 1; let t0 = Instant::now();
+        for (k, r) in rs.iter_mut().enumerate() {
+            let i = fran + k;
+            // Tankarna sprids över tre steg så att processen har jämn last
+            r.s.las();
+            let sysl = syssla(i, strid);
+            if r.s.fas == Fas::Inne && (varv + i as u64) % 3 == 0 {
+                r.ind = r.s.tank(&mut r.h, 0.1);
+                let p = r.s.jag.kropp.pos;
+                if pos[k] != Vec3::ZERO && pos[k].distance(p) < 20.0 { gang += pos[k].distance(p) as f64; } pos[k] = p;
+                match sysl {
+                    0 => r.h.mal = Mal::Hall(hojdpunkt(sp), 14.0),
+                    1 => { let klar = matches!(r.h.mal, Mal::Ga(m) if m.distance(p) < 3.0) || r.h.mal == Mal::Vila; if klar || s.f() < 0.01 { let a = s.f() * 6.28; r.h.mal = Mal::Ga(hojdpunkt(LA + vec2(a.cos(), a.sin()) * s.mellan(4.0, 32.0))); } }
+                    _ => { let klar = matches!(r.h.mal, Mal::Ga(m) if m.distance(p) < 12.0) || r.h.mal == Mal::Vila; if klar { let (a, b) = v[s.n(v.len())]; r.h.mal = Mal::Ga(hojdpunkt(a.lerp(b, s.f()))); } }
+                }
+            }
+            // Handlarna byter direkt med sin granne och på torget
+            if sysl == 1 && r.s.fas == Fas::Inne {
+                let steg = (varv + i as u64 * 7) % 240;
+                let par = if i / 5 % 2 == 0 { i + 5 } else { i - 5 };
+                match steg {
+                    0 => r.s.kmd(Kmd::BytBjud(format!("Robot {par}"))),
+                    90 => { let n = 1 + s.n(3) as u32; r.s.kmd(Kmd::BytLagg(vec![(if i / 5 % 2 == 0 { Sak::Bris } else { Sak::Soppa }, n)])) }
+                    150 => r.s.kmd(Kmd::BytKlar),
+                    232 => r.s.kmd(Kmd::BytAvbryt),
+                    200 if s.f() < 0.4 => r.s.kmd(Kmd::Salj { sak: Sak::Sten, antal: 1, pris: 1 + s.n(4) as u32 }),
+                    215 => r.s.kmd(Kmd::SeMarknad),
+                    _ => {}
+                }
+            }
+            let mut kopa = None;
+            for m in r.s.ut.drain(..) { match m { TillKlient::Hande(Hande::Traff { skada, .. }) if skada > 0 => traffar += 1, TillKlient::Sag { nyckel, .. } if nyckel == "byte_klart" => byten += 1, TillKlient::Marknad(b) => { kop += 1; kopa = b.iter().find(|b| !b.egen).map(|b| b.id); } TillKlient::Nej(_) => slask += 1, _ => {} } }
+            if let Some(id) = kopa { r.s.kmd(Kmd::Kop { id, antal: 1 }); }
+            let ind = r.ind; r.s.steg(ind);
+        }
+        let e = &mut egen[0]; e.0 += t0.elapsed(); e.1 += 1;
+        let sekn = start.elapsed().as_secs();
+        if sekn > sagd { sagd = sekn; let nara = rs.iter().filter(|r| r.s.fas == Fas::Inne && r.s.jag.nere <= 0.0 && vec2(r.s.jag.kropp.pos.x, r.s.jag.kropp.pos.z).distance(sp) < 60.0).count(); let inne = rs.iter().filter(|r| r.s.fas == Fas::Inne).count(); i_strid += nara as u64; println!("S {sekn} {inne} {nara}"); }
+        nasta += Duration::from_micros(33_333); let nu = Instant::now(); if nasta > nu { std::thread::sleep(nasta - nu); } else { nasta = nu; }
+    }
+    let _ = i_strid;
+    let hz = varv as f64 / start.elapsed().as_secs_f64();
+    let tyst = rs.iter().map(|r| r.s.max_tyst).max().unwrap_or(0);
+    println!("R {} {} {} {} {} {:.0} {} {} {:.1} {} {:.2} {}", rs.len(), rs.iter().filter(|r| r.s.fas == Fas::Inne).count(), traffar, byten, kop, gang, rs.iter().map(|r| r.s.byten).sum::<u32>(), rs.iter().map(|r| r.s.omlogg).sum::<u32>(), hz, tyst, egen[0].0.as_secs_f64() * 1000.0 / egen[0].1 as f64, rs.iter().map(|r| r.s.bytes_in).sum::<u64>());
+    if slask > 0 { eprintln!("nej: {slask}"); }
+    // Säg hej då: hjärtat ska hinna bokföra klart innan provet reviderar
+    true
+}
+fn lastprov() -> bool {
+    let (n, strid, noder, sek, port): (usize, usize, usize, f32, u16) = (tal("--antal", 1000), tal("--strid", 260), tal("--noder", 2), tal("--tid", 30.0), tal("--port", 8100));
+    let doda: usize = tal("--doda", 0);
+    let f = provfil(&format!("last{noder}")); let matt = format!("{f}.matt"); let _ = std::fs::remove_file(&matt);
+    forbered(&f, &lastfigurer(n, strid));
+    let fore = { let db = rusqlite::Connection::open(&f).unwrap(); crate::bok::Bok::revision(&db).unwrap() };
+    let mut h = starta(&sv(&format!("hjarta --port {port} --fil {f} --med-foralder --matt {matt}")));
+    let nod = |i: usize| starta(&sv(&format!("nod --med-foralder --hjarta 127.0.0.1:{port} --port {}", port + 1 + i as u16)));
+    let mut nn: Vec<Barn> = (0..noder).map(nod).collect();
+    std::thread::sleep(Duration::from_millis(700));
+    let per: usize = tal("--perprocess", 250);
+    let mut barn = vec![];
+    for a in (0..n).step_by(per) { let c = Command::new(std::env::current_exe().unwrap()).args(sv(&format!("robot skara --fran {a} --till {} --strid {strid} --port {port} --tid {sek}", (a + per).min(n)))).stdout(Stdio::piped()).spawn().unwrap(); barn.push(c); }
+    // Punkt E: döda processer mitt i allt
+    for d in 0..doda { std::thread::sleep(Duration::from_secs_f32(sek / (doda as f32 + 1.0))); let i = d % noder; let _ = nn[i].0.kill(); let _ = nn[i].0.wait(); std::thread::sleep(Duration::from_millis(400)); nn[i] = nod(i); println!("  process {i} dödad och ersatt"); }
+    let ut: Vec<String> = barn.into_iter().map(|b| String::from_utf8_lossy(&b.wait_with_output().unwrap().stdout).into_owned()).collect();
+    let mut sekunder: HashMap<u64, (usize, usize)> = HashMap::new(); let mut r = [0f64; 12];
+    for u in &ut { for l in u.lines() { let v: Vec<&str> = l.split(' ').collect(); if v[0] == "S" { let e = sekunder.entry(v[1].parse().unwrap()).or_default(); e.0 += v[2].parse::<usize>().unwrap(); e.1 += v[3].parse::<usize>().unwrap(); } else if v[0] == "R" { for i in 0..12 { let x: f64 = v[i + 1].parse().unwrap(); if i == 9 || i == 10 { r[i] = r[i].max(x); } else { r[i] += x; } } } } }
+    let varm = 8;
+    // Slaget mäts när båda sidor har hunnit fram
+    let mut storst: Vec<usize> = sekunder.iter().filter(|s| *s.0 as f32 > sek * 0.4).map(|s| s.1.1).collect(); storst.sort();
+    let inne_min = sekunder.iter().filter(|s| *s.0 > varm && *s.0 < sek as u64 - 1).map(|s| s.1.0).min().unwrap_or(0);
+    std::thread::sleep(Duration::from_millis(600));
+    for x in &mut nn { let _ = x.0.kill(); }
+    std::thread::sleep(Duration::from_millis(500)); let _ = h.0.kill(); let _ = h.0.wait();
+    // Serverns egen mätning, efter uppvärmningen
+    let m = std::fs::read_to_string(&matt).unwrap_or_default();
+    let mut per: HashMap<&str, Vec<Vec<f32>>> = HashMap::new();
+    for l in m.lines() { let (k, v) = l.split_once(' ').unwrap(); per.entry(k).or_default().push(v.split(' ').map(|x| x.parse().unwrap()).collect()); }
+    let mut varsta: f32 = 0.0; let mut efter = 0.0;
+    let mut nycklar: Vec<_> = per.keys().copied().collect(); nycklar.sort();
+    for k in nycklar { let v = &per[k]; let w = &v[v.len().min(varm as usize)..]; if w.is_empty() { continue; } let ms = w.iter().map(|x| x[0]).sum::<f32>() / w.len() as f32; let mx = w.iter().map(|x| x[1]).fold(0.0, f32::max); let e = w.last().unwrap()[2] - w[0][2]; varsta = varsta.max(ms); efter += e; println!("  process {k}: {ms:.1} ms per steg (högst {mx:.0}), tappade varv {e}, {} spelare, {} varelser", w.last().unwrap()[5], w.last().unwrap()[4]); }
+    let db = rusqlite::Connection::open(&f).unwrap();
+    let rev = crate::bok::Bok::revision(&db);
+    println!("  robotar inne {inne_min} av {n}; i samma strid {} (median), {} (minst)", storst.get(storst.len() / 2).unwrap_or(&0), storst.first().unwrap_or(&0));
+    println!("  {:.0} träffhändelser sedda av robotarna, {:.0} direktbyten, {:.0} torgbesök, {:.1} km gång, {:.0} cellbyten mellan processer, {:.0} ominloggningar, längsta tystnad {:.0} ms", r[2], r[3], r[4], r[5] / 1000.0, r[6], r[7], r[9]);
+    println!("  robotarnas egen tid {:.1} ms per varv, {:.0} kbit/s per robot", r[10], r[11] * 8.0 / 1000.0 / n as f64 / sek as f64);
+    println!("  revision: {rev:?} (före: {fore:?})");
+    let ok_bok = rev.as_ref().is_ok_and(|x| x.0 > fore.0 + 50);
+    let ok = if doda > 0 { ok_bok && r[1] as usize >= n * 98 / 100 && r[6] > 0.0 && r[3] > 0.0 && r[2] > 0.0 } else { ok_bok && inne_min >= n * 99 / 100 && storst.get(storst.len() / 2).copied().unwrap_or(0) >= 200.min(strid) && varsta < 25.0 && efter <= 2.0 && r[2] > 0.0 && r[3] > 0.0 };
+    println!("{} last: {n} robotar, {noder} processer, {strid} stridande, {doda} dödade processer", if ok { "KLARAD" } else { "EJ KLARAD" });
+    ok
+}
+pub fn huvud() { let ok = match std::env::args().nth(2).as_deref() { Some("rum") => rumprov(), Some("skara") => skara(), Some("last") => lastprov(), _ => false }; std::process::exit(!ok as i32) }
 #[allow(dead_code)] fn _x() -> Vec2 { vec2(0.0, 0.0) }

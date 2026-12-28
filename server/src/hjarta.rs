@@ -33,7 +33,7 @@ struct NodI { ror: Ror, udp: String, mesh: String, spelare: u32, ms: f32, celler
 struct Inst { nod: u32, mall: u8, n: u8, fyll: u8, grupp: u32, skapad: Instant, medlemmar: Vec<u64> }
 enum H { Nod(u32, Option<TillHjarta>), NyNod(u32, Ror), Udp(SocketAddr, Vec<u8>) }
 
-pub struct Val { pub port: u16, pub nodport: u16, pub fil: String, pub tempo: f64, pub importera: bool, pub tak: Option<u32>, pub intern: String, pub starttid: Option<f64> }
+pub struct Val { pub port: u16, pub nodport: u16, pub fil: String, pub tempo: f64, pub importera: bool, pub tak: Option<u32>, pub intern: String, pub starttid: Option<f64>, pub matt: Option<String> }
 pub struct Hjarta {
     val: Val, bok: Bok, kar: HashMap<u64, Kar>, namn: HashMap<String, u64>, noder: BTreeMap<u32, NodI>, agare: Vec<(Cell, u32)>, version: u32, inst: HashMap<u32, Inst>, rumnr: u32,
     saml: Samhalle, klaner: BTreeMap<u32, Klan>, baser: Vec<Bas>, bud: BTreeMap<u64, Bud0>, vagnar: HashMap<u64, (Vagn0, Instant)>,
@@ -179,8 +179,9 @@ impl Hjarta {
                 i.ror.skicka(&FranHjarta::Baser(self.baser.clone()));
                 self.balansera(true); self.sag_varlden();
             }
-            TillHjarta::Laddning { ms, celler, narvaro, vagnar, rum, spelare } => {
+            TillHjarta::Laddning { ms, maxms, efter, byten, varelser, celler, narvaro, vagnar, rum, spelare } => {
                 let Some(i) = self.noder.get_mut(&n) else { return };
+                if let Some(f) = &self.val.matt { use std::io::Write; if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(f) { let _ = writeln!(f, "{n} {ms:.2} {maxms:.2} {efter} {byten} {varelser} {spelare}"); } }
                 i.ms = ms; i.celler = celler; i.narvaro = narvaro; i.spelare = spelare; i.sedd = Instant::now();
                 for v in vagnar { if let Some(v) = self.vagnar.get_mut(&v) { v.1 = Instant::now(); } }
                 let bort: Vec<u32> = self.inst.iter().filter(|(r, i)| i.nod == n && i.skapad.elapsed().as_secs() > 8 && !rum.iter().any(|x| x.0 == **r)).map(|i| *i.0).collect();
