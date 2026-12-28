@@ -1,0 +1,1326 @@
+SHA256 4b9a4b58023c4fdaff2bdce6b028a196caf3391704fd1ec03a0d3a66e1fd5ddd
+
+--- lek ---
+Initialize godot-rust (API v4.6.stable.official, runtime v4.8.stable.official, safeguards balanced)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+INNE som 1
+  ok  handbälg i fri luft
+  ok  vatten inom räckhåll
+  ok  bäcken fyller flaskan
+  ok  glöd inom räckhåll
+  ok  glödtången väljs och flaskan behåller sitt vatten
+  ok  en glöd mindre efter kastet
+  ok  gräsbrand ger uppvind på samma plats (0.0 till 9.2)
+NÄTLÄGE { "rtt": 13.5816011428833, "tyst": 28, "synliga": 4, "ritade": 4, "byten": 0 } bildtid 0.22410218704505
+LEKPROV KLART: 7 av 7 krav
+
+
+--- klient ---
+Initialize godot-rust (API v4.6.stable.official, runtime v4.8.stable.official, safeguards balanced)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+  ok  16 skuggprogram laddade
+  ok  en vattenskål vid bron och en vid varje station
+  ok  skål och vatten har skilda ytor
+  ok  vattenskål 0 på sitt stöd
+  ok  vattenskål 1 på sitt stöd
+  ok  vattenskål 2 på sitt stöd
+  ok  vattenskål 3 på sitt stöd
+  ok  vattenskål 4 på sitt stöd
+  ok  fram har egen tangent
+  ok  fram svarar på W
+  ok  fram släpps
+  ok  fram visar rätt knapp
+  ok  fram har egen knapp på handkontrollen
+  ok  fram svarar på L↑
+  ok  fram släpps
+  ok  fram visar rätt knapp
+  ok  bak har egen tangent
+  ok  bak svarar på S
+  ok  bak släpps
+  ok  bak visar rätt knapp
+  ok  bak har egen knapp på handkontrollen
+  ok  bak svarar på L↓
+  ok  bak släpps
+  ok  bak visar rätt knapp
+  ok  vanster har egen tangent
+  ok  vanster svarar på A
+  ok  vanster släpps
+  ok  vanster visar rätt knapp
+  ok  vanster har egen knapp på handkontrollen
+  ok  vanster svarar på L←
+  ok  vanster släpps
+  ok  vanster visar rätt knapp
+  ok  hoger har egen tangent
+  ok  hoger svarar på D
+  ok  hoger släpps
+  ok  hoger visar rätt knapp
+  ok  hoger har egen knapp på handkontrollen
+  ok  hoger svarar på L→
+  ok  hoger släpps
+  ok  hoger visar rätt knapp
+  ok  hopp har egen tangent
+  ok  hopp svarar på Mellanslag
+  ok  hopp släpps
+  ok  hopp visar rätt knapp
+  ok  hopp har egen knapp på handkontrollen
+  ok  hopp svarar på A
+  ok  hopp släpps
+  ok  hopp visar rätt knapp
+  ok  spring har egen tangent
+  ok  spring svarar på Shift
+  ok  spring släpps
+  ok  spring visar rätt knapp
+  ok  spring har egen knapp på handkontrollen
+  ok  spring svarar på L3
+  ok  spring släpps
+  ok  spring visar rätt knapp
+  ok  slag har egen tangent
+  ok  slag svarar på Vänster mus
+  ok  slag släpps
+  ok  slag visar rätt knapp
+  ok  slag har egen knapp på handkontrollen
+  ok  slag svarar på X
+  ok  slag släpps
+  ok  slag visar rätt knapp
+  ok  hamta har egen tangent
+  ok  hamta svarar på Q
+  ok  hamta släpps
+  ok  hamta visar rätt knapp
+  ok  hamta har egen knapp på handkontrollen
+  ok  hamta svarar på LT
+  ok  hamta släpps
+  ok  hamta visar rätt knapp
+  ok  bruka har egen tangent
+  ok  bruka svarar på Höger mus
+  ok  bruka släpps
+  ok  bruka visar rätt knapp
+  ok  bruka har egen knapp på handkontrollen
+  ok  bruka svarar på RT
+  ok  bruka släpps
+  ok  bruka visar rätt knapp
+  ok  parera har egen tangent
+  ok  parera svarar på F
+  ok  parera släpps
+  ok  parera visar rätt knapp
+  ok  parera har egen knapp på handkontrollen
+  ok  parera svarar på LB
+  ok  parera släpps
+  ok  parera visar rätt knapp
+  ok  rulla har egen tangent
+  ok  rulla svarar på Ctrl
+  ok  rulla släpps
+  ok  rulla visar rätt knapp
+  ok  rulla har egen knapp på handkontrollen
+  ok  rulla svarar på B
+  ok  rulla släpps
+  ok  rulla visar rätt knapp
+  ok  anvand har egen tangent
+  ok  anvand svarar på E
+  ok  anvand släpps
+  ok  anvand visar rätt knapp
+  ok  anvand har egen knapp på handkontrollen
+  ok  anvand svarar på Y
+  ok  anvand släpps
+  ok  anvand visar rätt knapp
+  ok  byt har egen tangent
+  ok  byt svarar på Tab
+  ok  byt släpps
+  ok  byt visar rätt knapp
+  ok  byt har egen knapp på handkontrollen
+  ok  byt svarar på RB
+  ok  byt släpps
+  ok  byt visar rätt knapp
+  ok  surf har egen tangent
+  ok  surf svarar på C
+  ok  surf släpps
+  ok  surf visar rätt knapp
+  ok  surf har egen knapp på handkontrollen
+  ok  surf svarar på R3
+  ok  surf släpps
+  ok  surf visar rätt knapp
+  ok  vissla har egen tangent
+  ok  vissla svarar på V
+  ok  vissla släpps
+  ok  vissla visar rätt knapp
+  ok  vissla har egen knapp på handkontrollen
+  ok  vissla svarar på D↓
+  ok  vissla släpps
+  ok  vissla visar rätt knapp
+  ok  ata har egen tangent
+  ok  ata svarar på R
+  ok  ata släpps
+  ok  ata visar rätt knapp
+  ok  ata har egen knapp på handkontrollen
+  ok  ata svarar på D↑
+  ok  ata släpps
+  ok  ata visar rätt knapp
+  ok  vaska har egen tangent
+  ok  vaska svarar på I
+  ok  vaska släpps
+  ok  vaska visar rätt knapp
+  ok  vaska har egen knapp på handkontrollen
+  ok  vaska svarar på D→
+  ok  vaska släpps
+  ok  vaska visar rätt knapp
+  ok  karta har egen tangent
+  ok  karta svarar på M
+  ok  karta släpps
+  ok  karta visar rätt knapp
+  ok  karta har egen knapp på handkontrollen
+  ok  karta svarar på Back
+  ok  karta släpps
+  ok  karta visar rätt knapp
+  ok  chatt har egen tangent
+  ok  chatt svarar på Enter
+  ok  chatt släpps
+  ok  chatt visar rätt knapp
+  ok  chatt har egen knapp på handkontrollen
+  ok  chatt svarar på D←
+  ok  chatt släpps
+  ok  chatt visar rätt knapp
+  ok  meny har egen tangent
+  ok  meny svarar på Escape
+  ok  meny släpps
+  ok  meny visar rätt knapp
+  ok  meny har egen knapp på handkontrollen
+  ok  meny svarar på Start
+  ok  meny släpps
+  ok  meny visar rätt knapp
+  ok  titta_v har egen tangent
+  ok  titta_v svarar på ←
+  ok  titta_v släpps
+  ok  titta_v visar rätt knapp
+  ok  titta_v har egen knapp på handkontrollen
+  ok  titta_v svarar på R←
+  ok  titta_v släpps
+  ok  titta_v visar rätt knapp
+  ok  titta_h har egen tangent
+  ok  titta_h svarar på →
+  ok  titta_h släpps
+  ok  titta_h visar rätt knapp
+  ok  titta_h har egen knapp på handkontrollen
+  ok  titta_h svarar på R→
+  ok  titta_h släpps
+  ok  titta_h visar rätt knapp
+  ok  titta_u har egen tangent
+  ok  titta_u svarar på ↑
+  ok  titta_u släpps
+  ok  titta_u visar rätt knapp
+  ok  titta_u har egen knapp på handkontrollen
+  ok  titta_u svarar på R↑
+  ok  titta_u släpps
+  ok  titta_u visar rätt knapp
+  ok  titta_n har egen tangent
+  ok  titta_n svarar på ↓
+  ok  titta_n släpps
+  ok  titta_n visar rätt knapp
+  ok  titta_n har egen knapp på handkontrollen
+  ok  titta_n svarar på R↓
+  ok  titta_n släpps
+  ok  titta_n visar rätt knapp
+  ok  ingen server kör före startvalet
+  ok  fram ombunden
+  ok  bak ombunden
+  ok  vanster ombunden
+  ok  hoger ombunden
+  ok  hopp ombunden
+  ok  spring ombunden
+  ok  slag ombunden
+  ok  hamta ombunden
+  ok  bruka ombunden
+  ok  parera ombunden
+  ok  rulla ombunden
+  ok  anvand ombunden
+  ok  byt ombunden
+  ok  surf ombunden
+  ok  vissla ombunden
+  ok  ata ombunden
+  ok  vaska ombunden
+  ok  karta ombunden
+  ok  chatt ombunden
+  ok  meny ombunden
+  ok  titta_v ombunden
+  ok  titta_h ombunden
+  ok  titta_u ombunden
+  ok  titta_n ombunden
+  ok  upptagen tangent byter plats
+  ok  handkontrollen går att binda om
+  ok  bindningarna sparas
+  ok  menyn visar tangenten
+  ok  ombunden i menyn
+  ok  menyn har fokus när den öppnas
+  ok  styrkorset flyttar fokus
+INNE som 1
+  ok  börjar med tomma händer
+  ok  startplatsen saknar material
+  ok  Q i fri luft ger ingenting
+  ok  tomma händer avfyrar ingenting
+  ok  Tab väljer verktyg 1
+  ok  ett pumpslag utan magasin
+  ok  bälgen hörs först efter pumpslaget
+  ok  Tab väljer verktyg 2
+  ok  tom glödtång förblir tom
+  ok  Tab väljer verktyg 3
+  ok  Tab väljer verktyg 4
+  ok  Tab väljer verktyg 5
+  ok  Tab väljer verktyg 0
+  ok  går framåt med spaken
+  ok  går framåt med tangentbordet
+  ok  går framåt med ombunden tangent
+  ok  högra spaken vrider blicken
+  ok  musen vrider blicken
+  ok  huvud får plats, (1280, 720), språk 0, text 0.8
+  ok  huvud går att nå med handkontroll
+  ok  paus får plats, (1280, 720), språk 0, text 0.8
+  ok  paus går att nå med handkontroll
+  ok  inst får plats, (1280, 720), språk 0, text 0.8
+  ok  inst går att nå med handkontroll
+  ok  kontroller får plats, (1280, 720), språk 0, text 0.8
+  ok  kontroller går att nå med handkontroll
+  ok  folk får plats, (1280, 720), språk 0, text 0.8
+  ok  folk går att nå med handkontroll
+  ok  folkvalet kan vänta
+  ok  om får plats, (1280, 720), språk 0, text 0.8
+  ok  om går att nå med handkontroll
+  ok  ingang får plats, (1280, 720), språk 0, text 0.8
+  ok  ingang går att nå med handkontroll
+  ok  nat får plats, (1280, 720), språk 0, text 0.8
+  ok  nat går att nå med handkontroll
+  ok  bekrafta_folk får plats, (1280, 720), språk 0, text 0.8
+  ok  bekrafta_folk går att nå med handkontroll
+  ok  folkvalet börjar på tillbaka
+  ok  utseende får plats, (1280, 720), språk 0, text 0.8
+  ok  utseende går att nå med handkontroll
+  ok  vaska får plats, (1280, 720), språk 0, text 0.8
+  ok  vaska går att nå med handkontroll
+  ok  tillverka får plats, (1280, 720), språk 0, text 0.8
+  ok  tillverka går att nå med handkontroll
+  ok  karta får plats, (1280, 720), språk 0, text 0.8
+  ok  karta går att nå med handkontroll
+  ok  grupp får plats, (1280, 720), språk 0, text 0.8
+  ok  grupp går att nå med handkontroll
+  ok  klan får plats, (1280, 720), språk 0, text 0.8
+  ok  klan går att nå med handkontroll
+  ok  handel får plats, (1280, 720), språk 0, text 0.8
+  ok  handel går att nå med handkontroll
+  ok  folken får plats, (1280, 720), språk 0, text 0.8
+  ok  folken går att nå med handkontroll
+  ok  huvud får plats, (1280, 720), språk 0, text 1.0
+  ok  huvud går att nå med handkontroll
+  ok  paus får plats, (1280, 720), språk 0, text 1.0
+  ok  paus går att nå med handkontroll
+  ok  inst får plats, (1280, 720), språk 0, text 1.0
+  ok  inst går att nå med handkontroll
+  ok  kontroller får plats, (1280, 720), språk 0, text 1.0
+  ok  kontroller går att nå med handkontroll
+  ok  folk får plats, (1280, 720), språk 0, text 1.0
+  ok  folk går att nå med handkontroll
+  ok  folkvalet kan vänta
+  ok  om får plats, (1280, 720), språk 0, text 1.0
+  ok  om går att nå med handkontroll
+  ok  ingang får plats, (1280, 720), språk 0, text 1.0
+  ok  ingang går att nå med handkontroll
+  ok  nat får plats, (1280, 720), språk 0, text 1.0
+  ok  nat går att nå med handkontroll
+  ok  bekrafta_folk får plats, (1280, 720), språk 0, text 1.0
+  ok  bekrafta_folk går att nå med handkontroll
+  ok  folkvalet börjar på tillbaka
+  ok  utseende får plats, (1280, 720), språk 0, text 1.0
+  ok  utseende går att nå med handkontroll
+  ok  vaska får plats, (1280, 720), språk 0, text 1.0
+  ok  vaska går att nå med handkontroll
+  ok  tillverka får plats, (1280, 720), språk 0, text 1.0
+  ok  tillverka går att nå med handkontroll
+  ok  karta får plats, (1280, 720), språk 0, text 1.0
+  ok  karta går att nå med handkontroll
+  ok  grupp får plats, (1280, 720), språk 0, text 1.0
+  ok  grupp går att nå med handkontroll
+  ok  klan får plats, (1280, 720), språk 0, text 1.0
+  ok  klan går att nå med handkontroll
+  ok  handel får plats, (1280, 720), språk 0, text 1.0
+  ok  handel går att nå med handkontroll
+  ok  folken får plats, (1280, 720), språk 0, text 1.0
+  ok  folken går att nå med handkontroll
+  ok  huvud får plats, (1280, 720), språk 0, text 1.4
+  ok  huvud går att nå med handkontroll
+  ok  paus får plats, (1280, 720), språk 0, text 1.4
+  ok  paus går att nå med handkontroll
+  ok  inst får plats, (1280, 720), språk 0, text 1.4
+  ok  inst går att nå med handkontroll
+  ok  kontroller får plats, (1280, 720), språk 0, text 1.4
+  ok  kontroller går att nå med handkontroll
+  ok  folk får plats, (1280, 720), språk 0, text 1.4
+  ok  folk går att nå med handkontroll
+  ok  folkvalet kan vänta
+  ok  om får plats, (1280, 720), språk 0, text 1.4
+  ok  om går att nå med handkontroll
+  ok  ingang får plats, (1280, 720), språk 0, text 1.4
+  ok  ingang går att nå med handkontroll
+  ok  nat får plats, (1280, 720), språk 0, text 1.4
+  ok  nat går att nå med handkontroll
+  ok  bekrafta_folk får plats, (1280, 720), språk 0, text 1.4
+  ok  bekrafta_folk går att nå med handkontroll
+  ok  folkvalet börjar på tillbaka
+  ok  utseende får plats, (1280, 720), språk 0, text 1.4
+  ok  utseende går att nå med handkontroll
+  ok  vaska får plats, (1280, 720), språk 0, text 1.4
+  ok  vaska går att nå med handkontroll
+  ok  tillverka får plats, (1280, 720), språk 0, text 1.4
+  ok  tillverka går att nå med handkontroll
+  ok  karta får plats, (1280, 720), språk 0, text 1.4
+  ok  karta går att nå med handkontroll
+  ok  grupp får plats, (1280, 720), språk 0, text 1.4
+  ok  grupp går att nå med handkontroll
+  ok  klan får plats, (1280, 720), språk 0, text 1.4
+  ok  klan går att nå med handkontroll
+  ok  handel får plats, (1280, 720), språk 0, text 1.4
+  ok  handel går att nå med handkontroll
+  ok  folken får plats, (1280, 720), språk 0, text 1.4
+  ok  folken går att nå med handkontroll
+  ok  huvud får plats, (1280, 720), språk 0, text 1.6
+  ok  huvud går att nå med handkontroll
+  ok  paus får plats, (1280, 720), språk 0, text 1.6
+  ok  paus går att nå med handkontroll
+  ok  inst får plats, (1280, 720), språk 0, text 1.6
+  ok  inst går att nå med handkontroll
+  ok  kontroller får plats, (1280, 720), språk 0, text 1.6
+  ok  kontroller går att nå med handkontroll
+  ok  folk får plats, (1280, 720), språk 0, text 1.6
+  ok  folk går att nå med handkontroll
+  ok  folkvalet kan vänta
+  ok  om får plats, (1280, 720), språk 0, text 1.6
+  ok  om går att nå med handkontroll
+  ok  ingang får plats, (1280, 720), språk 0, text 1.6
+  ok  ingang går att nå med handkontroll
+  ok  nat får plats, (1280, 720), språk 0, text 1.6
+  ok  nat går att nå med handkontroll
+  ok  bekrafta_folk får plats, (1280, 720), språk 0, text 1.6
+  ok  bekrafta_folk går att nå med handkontroll
+  ok  folkvalet börjar på tillbaka
+  ok  utseende får plats, (1280, 720), språk 0, text 1.6
+  ok  utseende går att nå med handkontroll
+  ok  vaska får plats, (1280, 720), språk 0, text 1.6
+  ok  vaska går att nå med handkontroll
+  ok  tillverka får plats, (1280, 720), språk 0, text 1.6
+  ok  tillverka går att nå med handkontroll
+  ok  karta får plats, (1280, 720), språk 0, text 1.6
+  ok  karta går att nå med handkontroll
+  ok  grupp får plats, (1280, 720), språk 0, text 1.6
+  ok  grupp går att nå med handkontroll
+  ok  klan får plats, (1280, 720), språk 0, text 1.6
+  ok  klan går att nå med handkontroll
+  ok  handel får plats, (1280, 720), språk 0, text 1.6
+  ok  handel går att nå med handkontroll
+  ok  folken får plats, (1280, 720), språk 0, text 1.6
+  ok  folken går att nå med handkontroll
+  ok  huvud får plats, (1280, 720), språk 1, text 0.8
+  ok  huvud går att nå med handkontroll
+  ok  paus får plats, (1280, 720), språk 1, text 0.8
+  ok  paus går att nå med handkontroll
+  ok  inst får plats, (1280, 720), språk 1, text 0.8
+  ok  inst går att nå med handkontroll
+  ok  kontroller får plats, (1280, 720), språk 1, text 0.8
+  ok  kontroller går att nå med handkontroll
+  ok  folk får plats, (1280, 720), språk 1, text 0.8
+  ok  folk går att nå med handkontroll
+  ok  folkvalet kan vänta
+  ok  om får plats, (1280, 720), språk 1, text 0.8
+  ok  om går att nå med handkontroll
+  ok  ingang får plats, (1280, 720), språk 1, text 0.8
+  ok  ingang går att nå med handkontroll
+  ok  nat får plats, (1280, 720), språk 1, text 0.8
+  ok  nat går att nå med handkontroll
+  ok  bekrafta_folk får plats, (1280, 720), språk 1, text 0.8
+  ok  bekrafta_folk går att nå med handkontroll
+  ok  folkvalet börjar på tillbaka
+  ok  utseende får plats, (1280, 720), språk 1, text 0.8
+  ok  utseende går att nå med handkontroll
+  ok  vaska får plats, (1280, 720), språk 1, text 0.8
+  ok  vaska går att nå med handkontroll
+  ok  tillverka får plats, (1280, 720), språk 1, text 0.8
+  ok  tillverka går att nå med handkontroll
+  ok  karta får plats, (1280, 720), språk 1, text 0.8
+  ok  karta går att nå med handkontroll
+  ok  grupp får plats, (1280, 720), språk 1, text 0.8
+  ok  grupp går att nå med handkontroll
+  ok  klan får plats, (1280, 720), språk 1, text 0.8
+  ok  klan går att nå med handkontroll
+  ok  handel får plats, (1280, 720), språk 1, text 0.8
+  ok  handel går att nå med handkontroll
+  ok  folken får plats, (1280, 720), språk 1, text 0.8
+  ok  folken går att nå med handkontroll
+  ok  huvud får plats, (1280, 720), språk 1, text 1.0
+  ok  huvud går att nå med handkontroll
+  ok  paus får plats, (1280, 720), språk 1, text 1.0
+  ok  paus går att nå med handkontroll
+  ok  inst får plats, (1280, 720), språk 1, text 1.0
+  ok  inst går att nå med handkontroll
+  ok  kontroller får plats, (1280, 720), språk 1, text 1.0
+  ok  kontroller går att nå med handkontroll
+  ok  folk får plats, (1280, 720), språk 1, text 1.0
+  ok  folk går att nå med handkontroll
+  ok  folkvalet kan vänta
+  ok  om får plats, (1280, 720), språk 1, text 1.0
+  ok  om går att nå med handkontroll
+  ok  ingang får plats, (1280, 720), språk 1, text 1.0
+  ok  ingang går att nå med handkontroll
+  ok  nat får plats, (1280, 720), språk 1, text 1.0
+  ok  nat går att nå med handkontroll
+  ok  bekrafta_folk får plats, (1280, 720), språk 1, text 1.0
+  ok  bekrafta_folk går att nå med handkontroll
+  ok  folkvalet börjar på tillbaka
+  ok  utseende får plats, (1280, 720), språk 1, text 1.0
+  ok  utseende går att nå med handkontroll
+  ok  vaska får plats, (1280, 720), språk 1, text 1.0
+  ok  vaska går att nå med handkontroll
+  ok  tillverka får plats, (1280, 720), språk 1, text 1.0
+  ok  tillverka går att nå med handkontroll
+  ok  karta får plats, (1280, 720), språk 1, text 1.0
+  ok  karta går att nå med handkontroll
+  ok  grupp får plats, (1280, 720), språk 1, text 1.0
+  ok  grupp går att nå med handkontroll
+  ok  klan får plats, (1280, 720), språk 1, text 1.0
+  ok  klan går att nå med handkontroll
+  ok  handel får plats, (1280, 720), språk 1, text 1.0
+  ok  handel går att nå med handkontroll
+  ok  folken får plats, (1280, 720), språk 1, text 1.0
+  ok  folken går att nå med handkontroll
+  ok  huvud får plats, (1280, 720), språk 1, text 1.4
+  ok  huvud går att nå med handkontroll
+  ok  paus får plats, (1280, 720), språk 1, text 1.4
+  ok  paus går att nå med handkontroll
+  ok  inst får plats, (1280, 720), språk 1, text 1.4
+  ok  inst går att nå med handkontroll
+  ok  kontroller får plats, (1280, 720), språk 1, text 1.4
+  ok  kontroller går att nå med handkontroll
+  ok  folk får plats, (1280, 720), språk 1, text 1.4
+  ok  folk går att nå med handkontroll
+  ok  folkvalet kan vänta
+  ok  om får plats, (1280, 720), språk 1, text 1.4
+  ok  om går att nå med handkontroll
+  ok  ingang får plats, (1280, 720), språk 1, text 1.4
+  ok  ingang går att nå med handkontroll
+  ok  nat får plats, (1280, 720), språk 1, text 1.4
+  ok  nat går att nå med handkontroll
+  ok  bekrafta_folk får plats, (1280, 720), språk 1, text 1.4
+  ok  bekrafta_folk går att nå med handkontroll
+  ok  folkvalet börjar på tillbaka
+  ok  utseende får plats, (1280, 720), språk 1, text 1.4
+  ok  utseende går att nå med handkontroll
+  ok  vaska får plats, (1280, 720), språk 1, text 1.4
+  ok  vaska går att nå med handkontroll
+  ok  tillverka får plats, (1280, 720), språk 1, text 1.4
+  ok  tillverka går att nå med handkontroll
+  ok  karta får plats, (1280, 720), språk 1, text 1.4
+  ok  karta går att nå med handkontroll
+  ok  grupp får plats, (1280, 720), språk 1, text 1.4
+  ok  grupp går att nå med handkontroll
+  ok  klan får plats, (1280, 720), språk 1, text 1.4
+  ok  klan går att nå med handkontroll
+  ok  handel får plats, (1280, 720), språk 1, text 1.4
+  ok  handel går att nå med handkontroll
+  ok  folken får plats, (1280, 720), språk 1, text 1.4
+  ok  folken går att nå med handkontroll
+  ok  huvud får plats, (1280, 720), språk 1, text 1.6
+  ok  huvud går att nå med handkontroll
+  ok  paus får plats, (1280, 720), språk 1, text 1.6
+  ok  paus går att nå med handkontroll
+  ok  inst får plats, (1280, 720), språk 1, text 1.6
+  ok  inst går att nå med handkontroll
+  ok  kontroller får plats, (1280, 720), språk 1, text 1.6
+  ok  kontroller går att nå med handkontroll
+  ok  folk får plats, (1280, 720), språk 1, text 1.6
+  ok  folk går att nå med handkontroll
+  ok  folkvalet kan vänta
+  ok  om får plats, (1280, 720), språk 1, text 1.6
+  ok  om går att nå med handkontroll
+  ok  ingang får plats, (1280, 720), språk 1, text 1.6
+  ok  ingang går att nå med handkontroll
+  ok  nat får plats, (1280, 720), språk 1, text 1.6
+  ok  nat går att nå med handkontroll
+  ok  bekrafta_folk får plats, (1280, 720), språk 1, text 1.6
+  ok  bekrafta_folk går att nå med handkontroll
+  ok  folkvalet börjar på tillbaka
+  ok  utseende får plats, (1280, 720), språk 1, text 1.6
+  ok  utseende går att nå med handkontroll
+  ok  vaska får plats, (1280, 720), språk 1, text 1.6
+  ok  vaska går att nå med handkontroll
+  ok  tillverka får plats, (1280, 720), språk 1, text 1.6
+  ok  tillverka går att nå med handkontroll
+  ok  karta får plats, (1280, 720), språk 1, text 1.6
+  ok  karta går att nå med handkontroll
+  ok  grupp får plats, (1280, 720), språk 1, text 1.6
+  ok  grupp går att nå med handkontroll
+  ok  klan får plats, (1280, 720), språk 1, text 1.6
+  ok  klan går att nå med handkontroll
+  ok  handel får plats, (1280, 720), språk 1, text 1.6
+  ok  handel går att nå med handkontroll
+  ok  folken får plats, (1280, 720), språk 1, text 1.6
+  ok  folken går att nå med handkontroll
+  ok  huvud får plats, (1720, 720), språk 0, text 0.8
+  ok  huvud går att nå med handkontroll
+  ok  paus får plats, (1720, 720), språk 0, text 0.8
+  ok  paus går att nå med handkontroll
+  ok  inst får plats, (1720, 720), språk 0, text 0.8
+  ok  inst går att nå med handkontroll
+  ok  kontroller får plats, (1720, 720), språk 0, text 0.8
+  ok  kontroller går att nå med handkontroll
+  ok  folk får plats, (1720, 720), språk 0, text 0.8
+  ok  folk går att nå med handkontroll
+  ok  folkvalet kan vänta
+  ok  om får plats, (1720, 720), språk 0, text 0.8
+  ok  om går att nå med handkontroll
+  ok  ingang får plats, (1720, 720), språk 0, text 0.8
+  ok  ingang går att nå med handkontroll
+  ok  nat får plats, (1720, 720), språk 0, text 0.8
+  ok  nat går att nå med handkontroll
+  ok  bekrafta_folk får plats, (1720, 720), språk 0, text 0.8
+  ok  bekrafta_folk går att nå med handkontroll
+  ok  folkvalet börjar på tillbaka
+  ok  utseende får plats, (1720, 720), språk 0, text 0.8
+  ok  utseende går att nå med handkontroll
+  ok  vaska får plats, (1720, 720), språk 0, text 0.8
+  ok  vaska går att nå med handkontroll
+  ok  tillverka får plats, (1720, 720), språk 0, text 0.8
+  ok  tillverka går att nå med handkontroll
+  ok  karta får plats, (1720, 720), språk 0, text 0.8
+  ok  karta går att nå med handkontroll
+  ok  grupp får plats, (1720, 720), språk 0, text 0.8
+  ok  grupp går att nå med handkontroll
+  ok  klan får plats, (1720, 720), språk 0, text 0.8
+  ok  klan går att nå med handkontroll
+  ok  handel får plats, (1720, 720), språk 0, text 0.8
+  ok  handel går att nå med handkontroll
+  ok  folken får plats, (1720, 720), språk 0, text 0.8
+  ok  folken går att nå med handkontroll
+  ok  huvud får plats, (1720, 720), språk 0, text 1.0
+  ok  huvud går att nå med handkontroll
+  ok  paus får plats, (1720, 720), språk 0, text 1.0
+  ok  paus går att nå med handkontroll
+  ok  inst får plats, (1720, 720), språk 0, text 1.0
+  ok  inst går att nå med handkontroll
+  ok  kontroller får plats, (1720, 720), språk 0, text 1.0
+  ok  kontroller går att nå med handkontroll
+  ok  folk får plats, (1720, 720), språk 0, text 1.0
+  ok  folk går att nå med handkontroll
+  ok  folkvalet kan vänta
+  ok  om får plats, (1720, 720), språk 0, text 1.0
+  ok  om går att nå med handkontroll
+  ok  ingang får plats, (1720, 720), språk 0, text 1.0
+  ok  ingang går att nå med handkontroll
+  ok  nat får plats, (1720, 720), språk 0, text 1.0
+  ok  nat går att nå med handkontroll
+  ok  bekrafta_folk får plats, (1720, 720), språk 0, text 1.0
+  ok  bekrafta_folk går att nå med handkontroll
+  ok  folkvalet börjar på tillbaka
+  ok  utseende får plats, (1720, 720), språk 0, text 1.0
+  ok  utseende går att nå med handkontroll
+  ok  vaska får plats, (1720, 720), språk 0, text 1.0
+  ok  vaska går att nå med handkontroll
+  ok  tillverka får plats, (1720, 720), språk 0, text 1.0
+  ok  tillverka går att nå med handkontroll
+  ok  karta får plats, (1720, 720), språk 0, text 1.0
+  ok  karta går att nå med handkontroll
+  ok  grupp får plats, (1720, 720), språk 0, text 1.0
+  ok  grupp går att nå med handkontroll
+  ok  klan får plats, (1720, 720), språk 0, text 1.0
+  ok  klan går att nå med handkontroll
+  ok  handel får plats, (1720, 720), språk 0, text 1.0
+  ok  handel går att nå med handkontroll
+  ok  folken får plats, (1720, 720), språk 0, text 1.0
+  ok  folken går att nå med handkontroll
+  ok  huvud får plats, (1720, 720), språk 0, text 1.4
+  ok  huvud går att nå med handkontroll
+  ok  paus får plats, (1720, 720), språk 0, text 1.4
+  ok  paus går att nå med handkontroll
+  ok  inst får plats, (1720, 720), språk 0, text 1.4
+  ok  inst går att nå med handkontroll
+  ok  kontroller får plats, (1720, 720), språk 0, text 1.4
+  ok  kontroller går att nå med handkontroll
+  ok  folk får plats, (1720, 720), språk 0, text 1.4
+  ok  folk går att nå med handkontroll
+  ok  folkvalet kan vänta
+  ok  om får plats, (1720, 720), språk 0, text 1.4
+  ok  om går att nå med handkontroll
+  ok  ingang får plats, (1720, 720), språk 0, text 1.4
+  ok  ingang går att nå med handkontroll
+  ok  nat får plats, (1720, 720), språk 0, text 1.4
+  ok  nat går att nå med handkontroll
+  ok  bekrafta_folk får plats, (1720, 720), språk 0, text 1.4
+  ok  bekrafta_folk går att nå med handkontroll
+  ok  folkvalet börjar på tillbaka
+  ok  utseende får plats, (1720, 720), språk 0, text 1.4
+  ok  utseende går att nå med handkontroll
+  ok  vaska får plats, (1720, 720), språk 0, text 1.4
+  ok  vaska går att nå med handkontroll
+  ok  tillverka får plats, (1720, 720), språk 0, text 1.4
+  ok  tillverka går att nå med handkontroll
+  ok  karta får plats, (1720, 720), språk 0, text 1.4
+  ok  karta går att nå med handkontroll
+  ok  grupp får plats, (1720, 720), språk 0, text 1.4
+  ok  grupp går att nå med handkontroll
+  ok  klan får plats, (1720, 720), språk 0, text 1.4
+  ok  klan går att nå med handkontroll
+  ok  handel får plats, (1720, 720), språk 0, text 1.4
+  ok  handel går att nå med handkontroll
+  ok  folken får plats, (1720, 720), språk 0, text 1.4
+  ok  folken går att nå med handkontroll
+  ok  huvud får plats, (1720, 720), språk 0, text 1.6
+  ok  huvud går att nå med handkontroll
+  ok  paus får plats, (1720, 720), språk 0, text 1.6
+  ok  paus går att nå med handkontroll
+  ok  inst får plats, (1720, 720), språk 0, text 1.6
+  ok  inst går att nå med handkontroll
+  ok  kontroller får plats, (1720, 720), språk 0, text 1.6
+  ok  kontroller går att nå med handkontroll
+  ok  folk får plats, (1720, 720), språk 0, text 1.6
+  ok  folk går att nå med handkontroll
+  ok  folkvalet kan vänta
+  ok  om får plats, (1720, 720), språk 0, text 1.6
+  ok  om går att nå med handkontroll
+  ok  ingang får plats, (1720, 720), språk 0, text 1.6
+  ok  ingang går att nå med handkontroll
+  ok  nat får plats, (1720, 720), språk 0, text 1.6
+  ok  nat går att nå med handkontroll
+  ok  bekrafta_folk får plats, (1720, 720), språk 0, text 1.6
+  ok  bekrafta_folk går att nå med handkontroll
+  ok  folkvalet börjar på tillbaka
+  ok  utseende får plats, (1720, 720), språk 0, text 1.6
+  ok  utseende går att nå med handkontroll
+  ok  vaska får plats, (1720, 720), språk 0, text 1.6
+  ok  vaska går att nå med handkontroll
+  ok  tillverka får plats, (1720, 720), språk 0, text 1.6
+  ok  tillverka går att nå med handkontroll
+  ok  karta får plats, (1720, 720), språk 0, text 1.6
+  ok  karta går att nå med handkontroll
+  ok  grupp får plats, (1720, 720), språk 0, text 1.6
+  ok  grupp går att nå med handkontroll
+  ok  klan får plats, (1720, 720), språk 0, text 1.6
+  ok  klan går att nå med handkontroll
+  ok  handel får plats, (1720, 720), språk 0, text 1.6
+  ok  handel går att nå med handkontroll
+  ok  folken får plats, (1720, 720), språk 0, text 1.6
+  ok  folken går att nå med handkontroll
+  ok  huvud får plats, (1720, 720), språk 1, text 0.8
+  ok  huvud går att nå med handkontroll
+  ok  paus får plats, (1720, 720), språk 1, text 0.8
+  ok  paus går att nå med handkontroll
+  ok  inst får plats, (1720, 720), språk 1, text 0.8
+  ok  inst går att nå med handkontroll
+  ok  kontroller får plats, (1720, 720), språk 1, text 0.8
+  ok  kontroller går att nå med handkontroll
+  ok  folk får plats, (1720, 720), språk 1, text 0.8
+  ok  folk går att nå med handkontroll
+  ok  folkvalet kan vänta
+  ok  om får plats, (1720, 720), språk 1, text 0.8
+  ok  om går att nå med handkontroll
+  ok  ingang får plats, (1720, 720), språk 1, text 0.8
+  ok  ingang går att nå med handkontroll
+  ok  nat får plats, (1720, 720), språk 1, text 0.8
+  ok  nat går att nå med handkontroll
+  ok  bekrafta_folk får plats, (1720, 720), språk 1, text 0.8
+  ok  bekrafta_folk går att nå med handkontroll
+  ok  folkvalet börjar på tillbaka
+  ok  utseende får plats, (1720, 720), språk 1, text 0.8
+  ok  utseende går att nå med handkontroll
+  ok  vaska får plats, (1720, 720), språk 1, text 0.8
+  ok  vaska går att nå med handkontroll
+  ok  tillverka får plats, (1720, 720), språk 1, text 0.8
+  ok  tillverka går att nå med handkontroll
+  ok  karta får plats, (1720, 720), språk 1, text 0.8
+  ok  karta går att nå med handkontroll
+  ok  grupp får plats, (1720, 720), språk 1, text 0.8
+  ok  grupp går att nå med handkontroll
+  ok  klan får plats, (1720, 720), språk 1, text 0.8
+  ok  klan går att nå med handkontroll
+  ok  handel får plats, (1720, 720), språk 1, text 0.8
+  ok  handel går att nå med handkontroll
+  ok  folken får plats, (1720, 720), språk 1, text 0.8
+  ok  folken går att nå med handkontroll
+  ok  huvud får plats, (1720, 720), språk 1, text 1.0
+  ok  huvud går att nå med handkontroll
+  ok  paus får plats, (1720, 720), språk 1, text 1.0
+  ok  paus går att nå med handkontroll
+  ok  inst får plats, (1720, 720), språk 1, text 1.0
+  ok  inst går att nå med handkontroll
+  ok  kontroller får plats, (1720, 720), språk 1, text 1.0
+  ok  kontroller går att nå med handkontroll
+  ok  folk får plats, (1720, 720), språk 1, text 1.0
+  ok  folk går att nå med handkontroll
+  ok  folkvalet kan vänta
+  ok  om får plats, (1720, 720), språk 1, text 1.0
+  ok  om går att nå med handkontroll
+  ok  ingang får plats, (1720, 720), språk 1, text 1.0
+  ok  ingang går att nå med handkontroll
+  ok  nat får plats, (1720, 720), språk 1, text 1.0
+  ok  nat går att nå med handkontroll
+  ok  bekrafta_folk får plats, (1720, 720), språk 1, text 1.0
+  ok  bekrafta_folk går att nå med handkontroll
+  ok  folkvalet börjar på tillbaka
+  ok  utseende får plats, (1720, 720), språk 1, text 1.0
+  ok  utseende går att nå med handkontroll
+  ok  vaska får plats, (1720, 720), språk 1, text 1.0
+  ok  vaska går att nå med handkontroll
+  ok  tillverka får plats, (1720, 720), språk 1, text 1.0
+  ok  tillverka går att nå med handkontroll
+  ok  karta får plats, (1720, 720), språk 1, text 1.0
+  ok  karta går att nå med handkontroll
+  ok  grupp får plats, (1720, 720), språk 1, text 1.0
+  ok  grupp går att nå med handkontroll
+  ok  klan får plats, (1720, 720), språk 1, text 1.0
+  ok  klan går att nå med handkontroll
+  ok  handel får plats, (1720, 720), språk 1, text 1.0
+  ok  handel går att nå med handkontroll
+  ok  folken får plats, (1720, 720), språk 1, text 1.0
+  ok  folken går att nå med handkontroll
+  ok  huvud får plats, (1720, 720), språk 1, text 1.4
+  ok  huvud går att nå med handkontroll
+  ok  paus får plats, (1720, 720), språk 1, text 1.4
+  ok  paus går att nå med handkontroll
+  ok  inst får plats, (1720, 720), språk 1, text 1.4
+  ok  inst går att nå med handkontroll
+  ok  kontroller får plats, (1720, 720), språk 1, text 1.4
+  ok  kontroller går att nå med handkontroll
+  ok  folk får plats, (1720, 720), språk 1, text 1.4
+  ok  folk går att nå med handkontroll
+  ok  folkvalet kan vänta
+  ok  om får plats, (1720, 720), språk 1, text 1.4
+  ok  om går att nå med handkontroll
+  ok  ingang får plats, (1720, 720), språk 1, text 1.4
+  ok  ingang går att nå med handkontroll
+  ok  nat får plats, (1720, 720), språk 1, text 1.4
+  ok  nat går att nå med handkontroll
+  ok  bekrafta_folk får plats, (1720, 720), språk 1, text 1.4
+  ok  bekrafta_folk går att nå med handkontroll
+  ok  folkvalet börjar på tillbaka
+  ok  utseende får plats, (1720, 720), språk 1, text 1.4
+  ok  utseende går att nå med handkontroll
+  ok  vaska får plats, (1720, 720), språk 1, text 1.4
+  ok  vaska går att nå med handkontroll
+  ok  tillverka får plats, (1720, 720), språk 1, text 1.4
+  ok  tillverka går att nå med handkontroll
+  ok  karta får plats, (1720, 720), språk 1, text 1.4
+  ok  karta går att nå med handkontroll
+  ok  grupp får plats, (1720, 720), språk 1, text 1.4
+  ok  grupp går att nå med handkontroll
+  ok  klan får plats, (1720, 720), språk 1, text 1.4
+  ok  klan går att nå med handkontroll
+  ok  handel får plats, (1720, 720), språk 1, text 1.4
+  ok  handel går att nå med handkontroll
+  ok  folken får plats, (1720, 720), språk 1, text 1.4
+  ok  folken går att nå med handkontroll
+  ok  huvud får plats, (1720, 720), språk 1, text 1.6
+  ok  huvud går att nå med handkontroll
+  ok  paus får plats, (1720, 720), språk 1, text 1.6
+  ok  paus går att nå med handkontroll
+  ok  inst får plats, (1720, 720), språk 1, text 1.6
+  ok  inst går att nå med handkontroll
+  ok  kontroller får plats, (1720, 720), språk 1, text 1.6
+  ok  kontroller går att nå med handkontroll
+  ok  folk får plats, (1720, 720), språk 1, text 1.6
+  ok  folk går att nå med handkontroll
+  ok  folkvalet kan vänta
+  ok  om får plats, (1720, 720), språk 1, text 1.6
+  ok  om går att nå med handkontroll
+  ok  ingang får plats, (1720, 720), språk 1, text 1.6
+  ok  ingang går att nå med handkontroll
+  ok  nat får plats, (1720, 720), språk 1, text 1.6
+  ok  nat går att nå med handkontroll
+  ok  bekrafta_folk får plats, (1720, 720), språk 1, text 1.6
+  ok  bekrafta_folk går att nå med handkontroll
+  ok  folkvalet börjar på tillbaka
+  ok  utseende får plats, (1720, 720), språk 1, text 1.6
+  ok  utseende går att nå med handkontroll
+  ok  vaska får plats, (1720, 720), språk 1, text 1.6
+  ok  vaska går att nå med handkontroll
+  ok  tillverka får plats, (1720, 720), språk 1, text 1.6
+  ok  tillverka går att nå med handkontroll
+  ok  karta får plats, (1720, 720), språk 1, text 1.6
+  ok  karta går att nå med handkontroll
+  ok  grupp får plats, (1720, 720), språk 1, text 1.6
+  ok  grupp går att nå med handkontroll
+  ok  klan får plats, (1720, 720), språk 1, text 1.6
+  ok  klan går att nå med handkontroll
+  ok  handel får plats, (1720, 720), språk 1, text 1.6
+  ok  handel går att nå med handkontroll
+  ok  folken får plats, (1720, 720), språk 1, text 1.6
+  ok  folken går att nå med handkontroll
+  ok  huvud får plats, (1280, 960), språk 0, text 0.8
+  ok  huvud går att nå med handkontroll
+  ok  paus får plats, (1280, 960), språk 0, text 0.8
+  ok  paus går att nå med handkontroll
+  ok  inst får plats, (1280, 960), språk 0, text 0.8
+  ok  inst går att nå med handkontroll
+  ok  kontroller får plats, (1280, 960), språk 0, text 0.8
+  ok  kontroller går att nå med handkontroll
+  ok  folk får plats, (1280, 960), språk 0, text 0.8
+  ok  folk går att nå med handkontroll
+  ok  folkvalet kan vänta
+  ok  om får plats, (1280, 960), språk 0, text 0.8
+  ok  om går att nå med handkontroll
+  ok  ingang får plats, (1280, 960), språk 0, text 0.8
+  ok  ingang går att nå med handkontroll
+  ok  nat får plats, (1280, 960), språk 0, text 0.8
+  ok  nat går att nå med handkontroll
+  ok  bekrafta_folk får plats, (1280, 960), språk 0, text 0.8
+  ok  bekrafta_folk går att nå med handkontroll
+  ok  folkvalet börjar på tillbaka
+  ok  utseende får plats, (1280, 960), språk 0, text 0.8
+  ok  utseende går att nå med handkontroll
+  ok  vaska får plats, (1280, 960), språk 0, text 0.8
+  ok  vaska går att nå med handkontroll
+  ok  tillverka får plats, (1280, 960), språk 0, text 0.8
+  ok  tillverka går att nå med handkontroll
+  ok  karta får plats, (1280, 960), språk 0, text 0.8
+  ok  karta går att nå med handkontroll
+  ok  grupp får plats, (1280, 960), språk 0, text 0.8
+  ok  grupp går att nå med handkontroll
+  ok  klan får plats, (1280, 960), språk 0, text 0.8
+  ok  klan går att nå med handkontroll
+  ok  handel får plats, (1280, 960), språk 0, text 0.8
+  ok  handel går att nå med handkontroll
+  ok  folken får plats, (1280, 960), språk 0, text 0.8
+  ok  folken går att nå med handkontroll
+  ok  huvud får plats, (1280, 960), språk 0, text 1.0
+  ok  huvud går att nå med handkontroll
+  ok  paus får plats, (1280, 960), språk 0, text 1.0
+  ok  paus går att nå med handkontroll
+  ok  inst får plats, (1280, 960), språk 0, text 1.0
+  ok  inst går att nå med handkontroll
+  ok  kontroller får plats, (1280, 960), språk 0, text 1.0
+  ok  kontroller går att nå med handkontroll
+  ok  folk får plats, (1280, 960), språk 0, text 1.0
+  ok  folk går att nå med handkontroll
+  ok  folkvalet kan vänta
+  ok  om får plats, (1280, 960), språk 0, text 1.0
+  ok  om går att nå med handkontroll
+  ok  ingang får plats, (1280, 960), språk 0, text 1.0
+  ok  ingang går att nå med handkontroll
+  ok  nat får plats, (1280, 960), språk 0, text 1.0
+  ok  nat går att nå med handkontroll
+  ok  bekrafta_folk får plats, (1280, 960), språk 0, text 1.0
+  ok  bekrafta_folk går att nå med handkontroll
+  ok  folkvalet börjar på tillbaka
+  ok  utseende får plats, (1280, 960), språk 0, text 1.0
+  ok  utseende går att nå med handkontroll
+  ok  vaska får plats, (1280, 960), språk 0, text 1.0
+  ok  vaska går att nå med handkontroll
+  ok  tillverka får plats, (1280, 960), språk 0, text 1.0
+  ok  tillverka går att nå med handkontroll
+  ok  karta får plats, (1280, 960), språk 0, text 1.0
+  ok  karta går att nå med handkontroll
+  ok  grupp får plats, (1280, 960), språk 0, text 1.0
+  ok  grupp går att nå med handkontroll
+  ok  klan får plats, (1280, 960), språk 0, text 1.0
+  ok  klan går att nå med handkontroll
+  ok  handel får plats, (1280, 960), språk 0, text 1.0
+  ok  handel går att nå med handkontroll
+  ok  folken får plats, (1280, 960), språk 0, text 1.0
+  ok  folken går att nå med handkontroll
+  ok  huvud får plats, (1280, 960), språk 0, text 1.4
+  ok  huvud går att nå med handkontroll
+  ok  paus får plats, (1280, 960), språk 0, text 1.4
+  ok  paus går att nå med handkontroll
+  ok  inst får plats, (1280, 960), språk 0, text 1.4
+  ok  inst går att nå med handkontroll
+  ok  kontroller får plats, (1280, 960), språk 0, text 1.4
+  ok  kontroller går att nå med handkontroll
+  ok  folk får plats, (1280, 960), språk 0, text 1.4
+  ok  folk går att nå med handkontroll
+  ok  folkvalet kan vänta
+  ok  om får plats, (1280, 960), språk 0, text 1.4
+  ok  om går att nå med handkontroll
+  ok  ingang får plats, (1280, 960), språk 0, text 1.4
+  ok  ingang går att nå med handkontroll
+  ok  nat får plats, (1280, 960), språk 0, text 1.4
+  ok  nat går att nå med handkontroll
+  ok  bekrafta_folk får plats, (1280, 960), språk 0, text 1.4
+  ok  bekrafta_folk går att nå med handkontroll
+  ok  folkvalet börjar på tillbaka
+  ok  utseende får plats, (1280, 960), språk 0, text 1.4
+  ok  utseende går att nå med handkontroll
+  ok  vaska får plats, (1280, 960), språk 0, text 1.4
+  ok  vaska går att nå med handkontroll
+  ok  tillverka får plats, (1280, 960), språk 0, text 1.4
+  ok  tillverka går att nå med handkontroll
+  ok  karta får plats, (1280, 960), språk 0, text 1.4
+  ok  karta går att nå med handkontroll
+  ok  grupp får plats, (1280, 960), språk 0, text 1.4
+  ok  grupp går att nå med handkontroll
+  ok  klan får plats, (1280, 960), språk 0, text 1.4
+  ok  klan går att nå med handkontroll
+  ok  handel får plats, (1280, 960), språk 0, text 1.4
+  ok  handel går att nå med handkontroll
+  ok  folken får plats, (1280, 960), språk 0, text 1.4
+  ok  folken går att nå med handkontroll
+  ok  huvud får plats, (1280, 960), språk 0, text 1.6
+  ok  huvud går att nå med handkontroll
+  ok  paus får plats, (1280, 960), språk 0, text 1.6
+  ok  paus går att nå med handkontroll
+  ok  inst får plats, (1280, 960), språk 0, text 1.6
+  ok  inst går att nå med handkontroll
+  ok  kontroller får plats, (1280, 960), språk 0, text 1.6
+  ok  kontroller går att nå med handkontroll
+  ok  folk får plats, (1280, 960), språk 0, text 1.6
+  ok  folk går att nå med handkontroll
+  ok  folkvalet kan vänta
+  ok  om får plats, (1280, 960), språk 0, text 1.6
+  ok  om går att nå med handkontroll
+  ok  ingang får plats, (1280, 960), språk 0, text 1.6
+  ok  ingang går att nå med handkontroll
+  ok  nat får plats, (1280, 960), språk 0, text 1.6
+  ok  nat går att nå med handkontroll
+  ok  bekrafta_folk får plats, (1280, 960), språk 0, text 1.6
+  ok  bekrafta_folk går att nå med handkontroll
+  ok  folkvalet börjar på tillbaka
+  ok  utseende får plats, (1280, 960), språk 0, text 1.6
+  ok  utseende går att nå med handkontroll
+  ok  vaska får plats, (1280, 960), språk 0, text 1.6
+  ok  vaska går att nå med handkontroll
+  ok  tillverka får plats, (1280, 960), språk 0, text 1.6
+  ok  tillverka går att nå med handkontroll
+  ok  karta får plats, (1280, 960), språk 0, text 1.6
+  ok  karta går att nå med handkontroll
+  ok  grupp får plats, (1280, 960), språk 0, text 1.6
+  ok  grupp går att nå med handkontroll
+  ok  klan får plats, (1280, 960), språk 0, text 1.6
+  ok  klan går att nå med handkontroll
+  ok  handel får plats, (1280, 960), språk 0, text 1.6
+  ok  handel går att nå med handkontroll
+  ok  folken får plats, (1280, 960), språk 0, text 1.6
+  ok  folken går att nå med handkontroll
+  ok  huvud får plats, (1280, 960), språk 1, text 0.8
+  ok  huvud går att nå med handkontroll
+  ok  paus får plats, (1280, 960), språk 1, text 0.8
+  ok  paus går att nå med handkontroll
+  ok  inst får plats, (1280, 960), språk 1, text 0.8
+  ok  inst går att nå med handkontroll
+  ok  kontroller får plats, (1280, 960), språk 1, text 0.8
+  ok  kontroller går att nå med handkontroll
+  ok  folk får plats, (1280, 960), språk 1, text 0.8
+  ok  folk går att nå med handkontroll
+  ok  folkvalet kan vänta
+  ok  om får plats, (1280, 960), språk 1, text 0.8
+  ok  om går att nå med handkontroll
+  ok  ingang får plats, (1280, 960), språk 1, text 0.8
+  ok  ingang går att nå med handkontroll
+  ok  nat får plats, (1280, 960), språk 1, text 0.8
+  ok  nat går att nå med handkontroll
+  ok  bekrafta_folk får plats, (1280, 960), språk 1, text 0.8
+  ok  bekrafta_folk går att nå med handkontroll
+  ok  folkvalet börjar på tillbaka
+  ok  utseende får plats, (1280, 960), språk 1, text 0.8
+  ok  utseende går att nå med handkontroll
+  ok  vaska får plats, (1280, 960), språk 1, text 0.8
+  ok  vaska går att nå med handkontroll
+  ok  tillverka får plats, (1280, 960), språk 1, text 0.8
+  ok  tillverka går att nå med handkontroll
+  ok  karta får plats, (1280, 960), språk 1, text 0.8
+  ok  karta går att nå med handkontroll
+  ok  grupp får plats, (1280, 960), språk 1, text 0.8
+  ok  grupp går att nå med handkontroll
+  ok  klan får plats, (1280, 960), språk 1, text 0.8
+  ok  klan går att nå med handkontroll
+  ok  handel får plats, (1280, 960), språk 1, text 0.8
+  ok  handel går att nå med handkontroll
+  ok  folken får plats, (1280, 960), språk 1, text 0.8
+  ok  folken går att nå med handkontroll
+  ok  huvud får plats, (1280, 960), språk 1, text 1.0
+  ok  huvud går att nå med handkontroll
+  ok  paus får plats, (1280, 960), språk 1, text 1.0
+  ok  paus går att nå med handkontroll
+  ok  inst får plats, (1280, 960), språk 1, text 1.0
+  ok  inst går att nå med handkontroll
+  ok  kontroller får plats, (1280, 960), språk 1, text 1.0
+  ok  kontroller går att nå med handkontroll
+  ok  folk får plats, (1280, 960), språk 1, text 1.0
+  ok  folk går att nå med handkontroll
+  ok  folkvalet kan vänta
+  ok  om får plats, (1280, 960), språk 1, text 1.0
+  ok  om går att nå med handkontroll
+  ok  ingang får plats, (1280, 960), språk 1, text 1.0
+  ok  ingang går att nå med handkontroll
+  ok  nat får plats, (1280, 960), språk 1, text 1.0
+  ok  nat går att nå med handkontroll
+  ok  bekrafta_folk får plats, (1280, 960), språk 1, text 1.0
+  ok  bekrafta_folk går att nå med handkontroll
+  ok  folkvalet börjar på tillbaka
+  ok  utseende får plats, (1280, 960), språk 1, text 1.0
+  ok  utseende går att nå med handkontroll
+  ok  vaska får plats, (1280, 960), språk 1, text 1.0
+  ok  vaska går att nå med handkontroll
+  ok  tillverka får plats, (1280, 960), språk 1, text 1.0
+  ok  tillverka går att nå med handkontroll
+  ok  karta får plats, (1280, 960), språk 1, text 1.0
+  ok  karta går att nå med handkontroll
+  ok  grupp får plats, (1280, 960), språk 1, text 1.0
+  ok  grupp går att nå med handkontroll
+  ok  klan får plats, (1280, 960), språk 1, text 1.0
+  ok  klan går att nå med handkontroll
+  ok  handel får plats, (1280, 960), språk 1, text 1.0
+  ok  handel går att nå med handkontroll
+  ok  folken får plats, (1280, 960), språk 1, text 1.0
+  ok  folken går att nå med handkontroll
+  ok  huvud får plats, (1280, 960), språk 1, text 1.4
+  ok  huvud går att nå med handkontroll
+  ok  paus får plats, (1280, 960), språk 1, text 1.4
+  ok  paus går att nå med handkontroll
+  ok  inst får plats, (1280, 960), språk 1, text 1.4
+  ok  inst går att nå med handkontroll
+  ok  kontroller får plats, (1280, 960), språk 1, text 1.4
+  ok  kontroller går att nå med handkontroll
+  ok  folk får plats, (1280, 960), språk 1, text 1.4
+  ok  folk går att nå med handkontroll
+  ok  folkvalet kan vänta
+  ok  om får plats, (1280, 960), språk 1, text 1.4
+  ok  om går att nå med handkontroll
+  ok  ingang får plats, (1280, 960), språk 1, text 1.4
+  ok  ingang går att nå med handkontroll
+  ok  nat får plats, (1280, 960), språk 1, text 1.4
+  ok  nat går att nå med handkontroll
+  ok  bekrafta_folk får plats, (1280, 960), språk 1, text 1.4
+  ok  bekrafta_folk går att nå med handkontroll
+  ok  folkvalet börjar på tillbaka
+  ok  utseende får plats, (1280, 960), språk 1, text 1.4
+  ok  utseende går att nå med handkontroll
+  ok  vaska får plats, (1280, 960), språk 1, text 1.4
+  ok  vaska går att nå med handkontroll
+  ok  tillverka får plats, (1280, 960), språk 1, text 1.4
+  ok  tillverka går att nå med handkontroll
+  ok  karta får plats, (1280, 960), språk 1, text 1.4
+  ok  karta går att nå med handkontroll
+  ok  grupp får plats, (1280, 960), språk 1, text 1.4
+  ok  grupp går att nå med handkontroll
+  ok  klan får plats, (1280, 960), språk 1, text 1.4
+  ok  klan går att nå med handkontroll
+  ok  handel får plats, (1280, 960), språk 1, text 1.4
+  ok  handel går att nå med handkontroll
+  ok  folken får plats, (1280, 960), språk 1, text 1.4
+  ok  folken går att nå med handkontroll
+  ok  huvud får plats, (1280, 960), språk 1, text 1.6
+  ok  huvud går att nå med handkontroll
+  ok  paus får plats, (1280, 960), språk 1, text 1.6
+  ok  paus går att nå med handkontroll
+  ok  inst får plats, (1280, 960), språk 1, text 1.6
+  ok  inst går att nå med handkontroll
+  ok  kontroller får plats, (1280, 960), språk 1, text 1.6
+  ok  kontroller går att nå med handkontroll
+  ok  folk får plats, (1280, 960), språk 1, text 1.6
+  ok  folk går att nå med handkontroll
+  ok  folkvalet kan vänta
+  ok  om får plats, (1280, 960), språk 1, text 1.6
+  ok  om går att nå med handkontroll
+  ok  ingang får plats, (1280, 960), språk 1, text 1.6
+  ok  ingang går att nå med handkontroll
+  ok  nat får plats, (1280, 960), språk 1, text 1.6
+  ok  nat går att nå med handkontroll
+  ok  bekrafta_folk får plats, (1280, 960), språk 1, text 1.6
+  ok  bekrafta_folk går att nå med handkontroll
+  ok  folkvalet börjar på tillbaka
+  ok  utseende får plats, (1280, 960), språk 1, text 1.6
+  ok  utseende går att nå med handkontroll
+  ok  vaska får plats, (1280, 960), språk 1, text 1.6
+  ok  vaska går att nå med handkontroll
+  ok  tillverka får plats, (1280, 960), språk 1, text 1.6
+  ok  tillverka går att nå med handkontroll
+  ok  karta får plats, (1280, 960), språk 1, text 1.6
+  ok  karta går att nå med handkontroll
+  ok  grupp får plats, (1280, 960), språk 1, text 1.6
+  ok  grupp går att nå med handkontroll
+  ok  klan får plats, (1280, 960), språk 1, text 1.6
+  ok  klan går att nå med handkontroll
+  ok  handel får plats, (1280, 960), språk 1, text 1.6
+  ok  handel går att nå med handkontroll
+  ok  folken får plats, (1280, 960), språk 1, text 1.6
+  ok  folken går att nå med handkontroll
+  ok  relation 32
+  ok  relation 33
+  ok  relation 66
+  ok  relation 67
+  ok  vapenvila döljer fientlighet
+  ok  platsen Kite's End
+  ok  platsen Little Kettle
+  ok  platsen Old Kettle
+  ok  platsen The Flour Vault
+  ok  platsen The Inverted Dial
+  ok  kompassmärket visas
+  ok  kompassmärket kan tas bort
+  ok  relation 32
+  ok  relation 33
+  ok  relation 66
+  ok  relation 67
+  ok  vapenvila döljer fientlighet
+  ok  platsen Kite's End
+  ok  platsen Little Kettle
+  ok  platsen Old Kettle
+  ok  platsen The Flour Vault
+  ok  platsen The Inverted Dial
+  ok  kompassmärket visas
+  ok  kompassmärket kan tas bort
+  ok  alla ljud finns
+  ok  musiken spelar
+  ok  knappar låter
+  ok  musiken går att stänga av
+  ok  ingen gammal konversation efter utloggning
+  ok  inga gamla inbjudningar efter utloggning
+  ok  en värld som redan är öppen ger ett besked
+KLIENTPROV KLART: 1145 av 1145 krav
+
+
+--- norr ---
+Initialize godot-rust (API v4.6.stable.official, runtime v4.8.stable.official, safeguards balanced)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+INNE som 1
+[  16 s] landning (106.8046, 324.0, 241.0166)
+  ok  glidflykt till (107.0, 324.0, 235.0)
+  ok  uppvind från öns öppning
+[  37 s] landning (91.61742, 355.0, 166.5891)
+  ok  glidflykt till (91.0, 355.0, 158.0)
+NORR KLART: 3 av 3 krav
+
+
+--- sal ---
+Initialize godot-rust (API v4.6.stable.official, runtime v4.8.stable.official, safeguards balanced)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+  ok  sjal på resenären
+INNE som 1
+  ok  sjal i världen
+  ok  valet går att ångra före bekräftelse
+[   6 s] framme vid bäcken
+[   7 s] framme vid The Tuning Gate
+[  10 s] väljer folk
+  ok  mål på kompassen
+[  27 s] ga mot (12.0, 10.0, 562.0) · vid (3.079881, 270.1981, 487.3835) · rum -1 · läge 2 · meny
+[  35 s] framme vid Little Kettle
+[  37 s] framme vid Old Kettle
+[  38 s] framme vid little_kettle
+  ok  hiss little_kettle
+[  39 s] hiss little_kettle (-12.0, 240.0, 562.0)
+[  39 s] framme vid old_kettle
+  ok  hiss old_kettle
+[  40 s] hiss old_kettle (-12.0, 10.0, 562.0)
+[  42 s] framme vid mjolvalv
+  ok  hiss mjolvalv
+[  42 s] hiss mjolvalv (12.0, -606.5297, 562.0)
+  ok  kajen är fredad
+[  44 s] framme vid The Underfold
+  ok  tryck och PvP utanför kajen
+[  45 s] framme vid The Flour Vault
+  ok  trycket lättar vid kajen
+[  45 s] framme vid old_kettle
+  ok  hiss old_kettle
+[  46 s] hiss old_kettle (12.0, 10.0, 561.9999)
+INNE som 1
+  ok  folk och id efter omstart
+[  48 s] position efter omstart (12.0, 10.0, 562.0)
+  ok  rätt lager efter omstart
+[  63 s] ga mot (-300.0, 12.0, 759.9999) · vid (-153.39, 6.3, 679.123) · rum -1 · läge 0 · meny
+[  75 s] framme vid The Bellfoundry
+  ok  order vid ingång 0
+[  76 s] Brage · Jag står beredd.
+  ok  svar på vissling ["order_fanga", "order_hall"]
+[  77 s] Cirrus · Vi följer dig.
+  ok  svar på vissling ["order_folj", "order_slapp"]
+[  92 s] rensa mot (0.0, 0.0, 0.0) · vid (38.18292, 0.5, 56.06522) · rum 0 · läge 0 · meny
+[ 107 s] rensa mot (0.0, 0.0, 0.0) · vid (40.16825, 0.5, 79.36278) · rum 0 · läge 0 · meny
+[ 114 s] klarade The Bellfoundry
+[ 131 s] ga mot (0.0, 7.0, 941.0) · vid (-163.7324, 6.3, 687.5794) · rum -1 · läge 0 · meny
+[ 146 s] ga mot (0.0, 7.0, 941.0) · vid (-66.49982, 27.10209, 794.4437) · rum -1 · läge 6 · meny
+[ 161 s] ga mot (0.0, 7.0, 941.0) · vid (5.46528, 7.0, 914.535) · rum -1 · läge 0 · meny
+[ 163 s] framme vid The Crucible of Kharoven
+  ok  order vid ingång 4
+[ 165 s] Embla · Jag står beredd.
+  ok  svar på vissling ["order_fanga", "order_hall"]
+[ 165 s] Embla · Vi följer dig.
+  ok  svar på vissling ["order_folj", "order_slapp"]
+[ 181 s] rensa mot (0.0, 0.0, 0.0) · vid (15.4629, 0.5, 33.10042) · rum 4 · läge 0 · meny
+[ 185 s] klarade The Crucible of Kharoven
+  ok  pelaren i Kharoven vaknade
+RESEPROV KLART: 20 av 20 krav
+
+
+--- leth ---
+Initialize godot-rust (API v4.6.stable.official, runtime v4.8.stable.official, safeguards balanced)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+  ok  sjal på resenären
+INNE som 1
+  ok  sjal i världen
+  ok  valet går att ångra före bekräftelse
+[   6 s] framme vid bäcken
+[   7 s] framme vid The Tuning Gate
+[  10 s] väljer folk
+  ok  mål på kompassen
+[  26 s] ga mot (12.0, 10.0, 562.0) · vid (3.546497, 271.8273, 489.0289) · rum -1 · läge 2 · meny
+[  34 s] framme vid Little Kettle
+[  36 s] framme vid Old Kettle
+[  38 s] framme vid little_kettle
+  ok  hiss little_kettle
+[  39 s] hiss little_kettle (-12.0, 240.0, 562.0)
+[  39 s] framme vid old_kettle
+  ok  hiss old_kettle
+[  39 s] hiss old_kettle (-12.0, 10.0, 562.0)
+[  41 s] framme vid mjolvalv
+  ok  hiss mjolvalv
+[  42 s] hiss mjolvalv (12.0, -606.5297, 562.0)
+  ok  kajen är fredad
+[  43 s] framme vid The Underfold
+  ok  tryck och PvP utanför kajen
+[  45 s] framme vid The Flour Vault
+  ok  trycket lättar vid kajen
+[  45 s] framme vid old_kettle
+  ok  hiss old_kettle
+[  46 s] hiss old_kettle (12.0, 10.0, 562.0)
+INNE som 1
+  ok  folk och id efter omstart
+[  48 s] position efter omstart (12.0, 10.0, 562.0)
+  ok  rätt lager efter omstart
+  ok  bär i packningen vid avfärd
+[  63 s] ga mot (400.0, 11.0, 400.0) · vid (213.687, 7.493359, 476.4162) · rum -1 · läge 0 · meny
+[  78 s] framme vid Leth
+  ok  lasten nådde Leth
+  ok  en vara på torget för fem Breeze
+  ok  bara säljaren får dra tillbaka
+[  79 s] lade ut ett bär i Leth
+  ok  säljarens annonser rensade före namnbyte
+INNE som 2
+[  85 s] väljer folk
+[ 100 s] ga mot (12.0, 10.0, 562.0) · vid (2.182915, 270.7086, 436.9911) · rum -1 · läge 2 · meny
+[ 109 s] framme vid Little Kettle
+[ 111 s] framme vid Old Kettle
+[ 126 s] ga mot (-300.0, 12.0, 759.9999) · vid (-151.1234, 6.3, 677.5918) · rum -1 · läge 0 · meny
+[ 137 s] framme vid The Bellfoundry
+  ok  order vid ingång 0
+[ 139 s] Brage · Jag står beredd.
+  ok  svar på vissling ["order_fanga", "order_hall"]
+[ 139 s] Cirrus · Vi följer dig.
+  ok  svar på vissling ["order_folj", "order_slapp"]
+[ 155 s] rensa mot (0.0, 0.0, 0.0) · vid (29.96304, -0.691644, 52.54359) · rum 0 · läge 4 · meny
+[ 170 s] rensa mot (0.0, 0.0, 0.0) · vid (40.77303, 0.5, 79.09766) · rum 0 · läge 0 · meny
+[ 178 s] klarade The Bellfoundry
+[ 195 s] ga mot (400.0, 11.0, 400.0) · vid (-221.1533, 6.3, 687.1587) · rum -1 · läge 0 · meny
+[ 196 s] föll vid (-220.7103, 6.3, 687.0115)
+[ 199 s] föll vid (-220.8172, 6.3, 686.9976)
+[ 210 s] ga mot (400.0, 11.0, 400.0) · vid (109.4213, 6.922323, 543.7859) · rum -1 · läge 0 · meny
+[ 225 s] ga mot (400.0, 11.0, 400.0) · vid (277.9278, 6.947541, 471.213) · rum -1 · läge 0 · meny
+[ 235 s] framme vid Leth
+  ok  bara köpknappen visas för köparen
+  ok  samma annons efter omstart
+  ok  köparen fick bäret och betalade
+  ok  nytt saldo syns direkt
+[ 237 s] köpte säljarens bär
+INNE som 1
+  ok  säljaren fick betalt under frånvaron
+[ 239 s] framme vid Leth
+  ok  såld vara borta även efter ny omstart
+RESEPROV KLART: 27 av 27 krav
+
+klient OK
+lek OK
+norr OK
+sal OK
+leth OK

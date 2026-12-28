@@ -86,3 +86,11 @@ Jämför med [etapp 1](https://github.com/Jtensetti/breating-in-the-open/tree/77
 * Rörelseoskärpa är valfri och avstängd från början. Flödet för filmsekvenser och försök med reflektioner, bloom och volymetriskt ljus står i SENARE.md för etapp 4.
 * Skålarna vid bäcken och stationerna utgår från L-02, år 143. Utan nya råd ska en invånare kunna se att vinden snart vänder. Riktning och utseende behöver ett läsbarhetsprov.
 * En annons tillhör en säljare. Tidigare kunde samma klient visa ägarens knapp efter ett namnbyte tills en ny lista kom. Servern tolkar samma kommando från en annan spelare som köp. Klienten hämtar nu en ny lista vid öppning, rensar ägarskap, frågor och chatt vid utloggning och visar pris och saldo oberoende av i vilken ordning svaren kommer. Kontrollera med två namn, en omstart och en faktisk försäljning.
+
+## Grafikmotor och drift för etapp 2 · 28 december 2026
+
+Vi fortsätter i Godot 4.8 och Rust. I Unreal skulle vi kunna pröva Lumen för indirekt ljus och använda fler färdiga miljöverktyg. Däremot skulle vi behöva ersätta klientens koppling till Godot, bygga om inmatning, menyer, kamera och material samt återskapa exporterna och spelproven. Simuleringen och servern kan återanvändas.
+
+Den Mac vi spelar på har A18 Pro och 8 GB minne. [Epic anger](https://dev.epicgames.com/documentation/en-us/unreal-engine/macos-development-requirements-for-unreal-engine) minst 16 GB och rekommenderar 32 GB för utveckling på Mac. Det avgör inte hur ett färdigbyggt spel skulle gå. En jämförelse skulle kräva att samma by, vind, skuggor och spelkamera kördes i båda motorerna på måldatorn. Vi har bara mätt Godot.
+
+En separat server kan köra världens regler, lastprov och byggen. När spelaren kör en lokal klient måste den fortfarande rita gräs, trädkronor, moln och skuggor. Vi mäter därför både lokala bildintervall och serverns förmåga att hålla sin takt. Behåll möjligheten att spela på egen dator. Hyr först när ett avgränsat prov behöver det och kostnaden är godkänd.
