@@ -65,11 +65,86 @@ class Intervals:
 var rolling := false
 var process := Intervals.new()
 var draws := Intervals.new()
+var reverse := false
+var turn_metres := 0.
+var centre_line := PackedVector2Array()
+var poses: FileAccess
+var last_pose := {}
+
+# Project onto the unmodified survey line from village centre to gate.
+# The pilot skirts a cottage and brakes after each trigger, so file numbers
+# alone are not world stations. Both directions use Old Kettle as zero.
+func _station(p: Vector2) -> Vector2:
+	var best := Vector2(0., INF)
+	var distance := 0.
+	for i in range(1,centre_line.size()):
+		var a := centre_line[i-1]
+		var b := centre_line[i]
+		var q := Geometry2D.get_closest_point_to_segment(p,a,b)
+		var offset := p.distance_to(q)
+		if offset < best.y: best = Vector2(distance+a.distance_to(q),offset)
+		distance += a.distance_to(b)
+	return best
+
+func _xyz(v: Vector3) -> Array:
+	return [v.x,v.y,v.z]
+
+# Keep only the last completed draw. The ordinary screenshot helper waits
+# for four draws and saves that viewport, including any camera correction.
+func _pose() -> void:
+	if not game.inne: return
+	var camera: Camera3D = game.kam
+	var t := camera.get_camera_transform()
+	var view := camera.get_viewport()
+	var size := view.get_visible_rect().size
+	var player: Vector3 = game.varld.pos()
+	var velocity: Vector3 = game.forut.fart
+	var wind: Vector2 = game.varld.vind_vid(player)
+	var station := _station(Vector2(player.x,player.z))
+	var drawn := DisplayServer.get_name() != "headless"
+	var pixels := view.get_texture().get_size() if drawn else Vector2.ZERO
+	last_pose = {
+		"rendered":drawn, "elapsed_us":Time.get_ticks_usec(), "world_s":game.varld.tid(),
+		"build":pilot.val.get("build",ProjectSettings.get_setting("application/config/version")),
+		"engine":Engine.get_version_info().string, "platform":OS.get_name(), "arch":Engine.get_architecture_name(),
+		"direction":"return" if reverse else "outbound", "station_m":station.x, "offset_m":station.y,
+		"player_m":_xyz(player), "height_above_terrain_m":player.y-game.varld.hojd(player.x,player.z),
+		"velocity_mps":_xyz(velocity), "speed_mps":velocity.length(), "camera_m":_xyz(t.origin),
+		"camera_above_feet_m":t.origin.y-player.y,
+		"camera_above_terrain_m":t.origin.y-game.varld.hojd(t.origin.x,t.origin.z),
+		"basis_columns":[_xyz(t.basis.x),_xyz(t.basis.y),_xyz(t.basis.z)],
+		"pitch_deg":rad_to_deg(asin(clampf(-t.basis.z.y,-1.,1.))),
+		"fov_deg":camera.fov, "keep_aspect":camera.keep_aspect, "projection":camera.projection,
+		"near_m":camera.near, "far_m":camera.far, "viewport":[size.x,size.y], "pixels":[pixels.x,pixels.y],
+		"wind_xz":[wind.x,wind.y], "pressure":game.varld.andning(), "clock_override":game.klocka,
+		"fog_density":game.miljo.fog_density, "sun_energy":game.sol.light_energy,
+		"settings":{"quality":Val.v.grafik, "view_distance":Val.v.sikt, "follow_m":game.avstand,
+			"reduced_motion":Val.v.mindre_rorelse, "motion_blur":Val.v.rorelseoskarpa,
+			"scale_3d":view.scaling_3d_scale, "tempo":pilot.tempo}
+	}
+
+func _still(stem: String, tag: int, approach: Vector3) -> void:
+	var name := ("reverse_" if reverse else "") + stem + "_%03d" % tag
+	last_pose = {}
+	if DisplayServer.get_name() == "headless":
+		_pose()
+	else:
+		RenderingServer.frame_post_draw.connect(_pose)
+		await pilot.bild(name)
+		RenderingServer.frame_post_draw.disconnect(_pose)
+	if last_pose.is_empty(): await pilot.fel("no camera pose for " + name)
+	last_pose.merge({"name":name, "trigger_m":tag, "approach_velocity_mps":_xyz(approach)})
+	poses.store_line(JSON.stringify(last_pose,"",true,true))
+	poses.flush()
+	if poses.get_error() != OK: await pilot.fel("could not write camera pose for " + name)
 
 # Optional visual survey. Turn the ordinary follow camera by mouse input.
 # Stop to look across the verge without moving the observer or the world.
 func _look(metres: float, onward: Vector3) -> void:
-	if view_index >= views.size() or metres < views[view_index]: return
+	if view_index >= views.size(): return
+	if reverse:
+		if metres > views[view_index]: return
+	elif metres < views[view_index]: return
 	var tag := int(views[view_index])
 	view_index += 1
 	if rolling:
@@ -82,11 +157,12 @@ func _look(metres: float, onward: Vector3) -> void:
 			process.report("process_frame",views)
 			draws.report("post_draw",views)
 		return
-	pilot._mat_slut("Old Kettle to %d m" % tag)
+	pilot._mat_slut(("Return to %d m" if reverse else "Old Kettle to %d m") % tag)
+	var approach: Vector3 = game.forut.fart
 	pilot.slapp()
 	await pilot.vanta(0.35)
 	# Keep the arrival view as evidence before any inspection turn.
-	await pilot.bild("road_%03d" % tag)
+	await _still("road",tag,approach)
 	var eye: Vector3 = game.varld.pos() + Vector3.UP*1.6
 	var site := [104,208,256].find(tag)
 	var place: Vector2 = game.varld.foundry_spill()[site] if site >= 0 else TURN[0]
@@ -95,7 +171,7 @@ func _look(metres: float, onward: Vector3) -> void:
 	pilot.styr({"dir":Vector2.ZERO,"yaw":atan2(aim.x,aim.z),"pitch":atan2(aim.y,Vector2(aim.x,aim.z).length())-0.085,"knappar":0})
 	await pilot.vanta(0.35)
 	pilot.logg("LOOK %d m from %s camera %s" % [tag,game.varld.pos(),game.kam.position])
-	await pilot.bild("foundry_%03d" % tag)
+	await _still("foundry",tag,approach)
 	pilot._mat_borja()
 
 
@@ -136,8 +212,9 @@ func _walk(point: Vector2, radius := 4.) -> void:
 			pilot.slapp()
 			await pilot.fel("road blocked towards %s at %s" % [target, game.varld.pos()])
 		var d: Vector3 = target - game.varld.pos()
-		if pilot.val.has("foundry"):
-			await _look(length+distance-Vector2(d.x,d.z).length(),d)
+		if pilot.val.has("foundry") and (not reverse or turn_metres > 0.):
+			var progress := length+distance-Vector2(d.x,d.z).length()
+			await _look(2.*turn_metres-progress if reverse else progress,d)
 			if view_index == views.size():
 				if not rolling: pilot._mat_slut("Foundry exit")
 				pilot.slapp()
@@ -191,6 +268,8 @@ func run(prov: Node) -> void:
 	game.extra_server = ["--tempo",str(pilot.tempo),"--stream-samples",trace]
 	if FileAccess.file_exists("user://min.varld"): await pilot.fel("use a fresh local profile for the coastal walk")
 	rolling = pilot.val.has("foundry") and pilot.val.has("rolling")
+	reverse = pilot.val.has("foundry") and pilot.val.has("reverse")
+	if rolling and reverse: await pilot.fel("reverse is a still survey only")
 	if rolling:
 		# Suppress the appearance photograph during setup as well.
 		pilot.val.erase("ut")
@@ -216,9 +295,31 @@ func run(prov: Node) -> void:
 		if DisplayServer.get_name() != "headless":
 			RenderingServer.render_loop_enabled = true
 			RenderingServer.frame_post_draw.connect(draws.tick)
-	elif pilot.val.has("foundry"): pilot._mat_borja()
+	elif pilot.val.has("foundry"):
+		centre_line.append(HOME)
+		centre_line.append_array(lane)
+		centre_line.append(TURN[0])
+		var folder: String = pilot.val.get("ut","user://")
+		var file := folder.path_join("reverse-camera.jsonl" if reverse else "foundry-camera.jsonl")
+		poses = FileAccess.open(file,FileAccess.WRITE)
+		if not poses: await pilot.fel("could not open camera log " + file)
+		print("CAMERA LOG ",file)
+		if not reverse: pilot._mat_borja()
 	lane[0] = VERGE
 	for q in lane: await _walk(q)
+	if reverse:
+		# Approach on foot, turn beyond the gate, then take the same
+		# nominal stations in descending order. Never relocate the camera.
+		await _walk(TURN[0])
+		await _walk(TURN[0].lerp(TURN[1],0.25))
+		turn_metres = length
+		views.reverse()
+		lane.reverse()
+		pilot._mat_borja()
+		await _walk(TURN[0])
+		for q in lane: await _walk(q)
+		await _walk(VERGE.lerp(HOME,0.3))
+		await pilot.fel("return survey ended before the last station")
 	for q in TURN: await _walk(q)
 	await _anchor("Greasewater")
 	for q in road: await _walk(q)

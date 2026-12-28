@@ -227,7 +227,12 @@ func borja(namn: String) -> void:
 	Input.flush_buffered_events()
 	await get_tree().process_frame
 	await klicka(knapp(Text.t("spela_ensam")))
-	while not spel.inne: await get_tree().process_frame
+	var deadline := Time.get_ticks_msec() + 45000
+	while not spel.inne:
+		if Time.get_ticks_msec() >= deadline:
+			await fel("local world did not open within 45 seconds · menu '%s'" % spel.menyer.skarm)
+			return
+		await get_tree().process_frame
 	print("Joined as ", spel.varld.jag().id)
 ## En tur på Kite's End med riktiga inmatningar och serverns egna materialmängder.
 func _verktygstryck(h: String, job := -1) -> void:
@@ -260,6 +265,46 @@ func _verktygstryck(h: String, job := -1) -> void:
 	await fel("no response to %s · expected slot %d, job %d · menu '%s' · nearest %s" % [
 		h,expected,job,spel.menyer.skarm,spel.varld.anvand_nu()])
 
+# Observe one real press, including the hold and release inside _verktygstryck.
+# Server inventory, cooldown and sound events can arrive on separate frames.
+func _stroke(tool: int, sound := "") -> Dictionary:
+	if tool == 1: sound = "puff_luft"
+	var before: Array = spel.forut.mangd.duplicate()
+	var after := before.duplicate()
+	if tool != 1: after[tool-1] -= 1
+	if spel.forut.verktyg != tool or spel.forut.vila > 0. or after[tool-1] < 0:
+		await fel("tool %d not ready for a single stroke" % tool)
+	var clicks := int(Ljud.spelade.get("bruka",0))
+	var puffs := int(Ljud.spelade.get(sound,0))
+	var proof := {"used":false,"heard":sound.is_empty(),"invalid":false}
+	var start := Time.get_ticks_msec()
+	var observe := func():
+		if not spel.inne or Time.get_ticks_msec() - start > 2500: return
+		var supply: Array = spel.forut.mangd
+		if spel.forut.verktyg != tool or (supply != after and (proof.used or supply != before)):
+			proof.invalid = true
+		if tool == 1:
+			if spel.forut.vila > 0.: proof.used = true
+		elif supply == after: proof.used = true
+		if not sound.is_empty():
+			var click := int(Ljud.spelade.get("bruka",0)) - clicks
+			var puff := int(Ljud.spelade.get(sound,0)) - puffs
+			proof.heard = click == 1 and puff == 1
+			if click > 1 or puff > 1: proof.invalid = true
+	get_tree().process_frame.connect(observe)
+	await _verktygstryck("bruka")
+	observe.call()
+	while spel.inne and not proof.invalid and not (proof.used and proof.heard) and Time.get_ticks_msec() - start < 2500:
+		await get_tree().process_frame
+	get_tree().process_frame.disconnect(observe)
+	if not spel.inne: await fel("lost connection during tool %d stroke" % tool)
+	if proof.invalid or spel.forut.mangd != after: proof.used = false
+	if not proof.used or not proof.heard:
+		logg("single stroke tool %d after %d ms · stock %s to %s · cooldown %.3f · sound deltas %d/%d · %s" % [
+			tool,Time.get_ticks_msec()-start,before,spel.forut.mangd,spel.forut.vila,
+			int(Ljud.spelade.get("bruka",0))-clicks,int(Ljud.spelade.get(sound,0))-puffs,proof])
+	return proof
+
 func _handprov() -> void:
 	var tomt := [0, 0, 0, 0, 0]
 	krav("empty hands at the start", spel.forut.verktyg == 0 and spel.forut.mangd == tomt)
@@ -272,9 +317,9 @@ func _handprov() -> void:
 		await _verktygstryck("byt")
 		krav("Tab selects tool %d" % id, spel.forut.verktyg == id)
 		if id == 1:
-			await _verktygstryck("bruka")
-			krav("one stroke without a reservoir", spel.forut.vila > 0 and spel.forut.mangd == tomt)
-			krav("bellows are heard only after the stroke", Ljud.spelade.has("bruka") and Ljud.spelade.has("puff_luft"))
+			var proof := await _stroke(1)
+			krav("one stroke without a reservoir", proof.used and spel.forut.mangd == tomt)
+			krav("bellows are heard only after the stroke", proof.heard)
 		elif id == 2:
 			var ljud: int = Ljud.spelade.get("bruka", 0)
 			await _verktygstryck("bruka")
@@ -294,8 +339,8 @@ func aterbesok() -> void:
 	krav("no materials in tools after login", spel.forut.verktyg == 0 and spel.forut.mangd == [0, 0, 0, 0, 0])
 	krav("legacy Q and right mouse bindings retained", Val.bindningar.hamta[0] == ["t", KEY_J] and Val.bindningar.bruka[0] == ["t", KEY_K])
 	await _verktygstryck("byt")
-	await _verktygstryck("bruka")
-	krav("returning player can use the bellows", spel.forut.verktyg == 1 and spel.forut.vila > 0 and Ljud.spelade.has("puff_luft"))
+	var proof := await _stroke(1)
+	krav("returning player can use the bellows", spel.forut.verktyg == 1 and proof.used and proof.heard)
 	print("RETURN %s: %d of %d checks" % ["DONE" if antal_fel == 0 else "FAILED", antal_krav - antal_fel, antal_krav])
 	spel.avsluta(0 if antal_fel == 0 else 1)
 
@@ -620,9 +665,10 @@ func _tool_shot(tool: int, point: Vector3) -> void:
 	logg("tool %d · aim %.3f,%.3f · wind %s · supply %d" % [tool,spel.yaw,spel.pitch,spel.varld.vind_vid(point),stock])
 	if val.has("trace"):
 		logg("bystanders %s" % str(spel.varld.skyltar(point,3.8)))
-	await _verktygstryck("bruka")
+	var proof := await _stroke(tool)
 	await vanta(0.2)
 	# Only the bellows can fire without consuming a charge. Never retry a shot.
+	if not proof.used or not proof.heard: await fel("unconfirmed tool %d stroke at %s" % [tool,point])
 	if tool != 1 and int(spel.forut.mangd[tool - 1]) != stock - 1:
 		await fel("tool %d did not spend one charge at %s · aim %.3f,%.3f" % [tool,point,spel.yaw,spel.pitch])
 	if val.has("trace"): logg("site %s · notes %s" % [point, spel.varld.field_notes()])
@@ -729,8 +775,8 @@ func lek() -> void:
 	await vanta(6.0); await bild("1_start")
 	await _verktygstryck("byt")
 	await bild("1_handbalg")
-	await _verktygstryck("bruka")
-	krav("hand bellows in open air", spel.forut.verktyg == 1 and Ljud.spelade.has("puff_luft"))
+	var bellows := await _stroke(1)
+	krav("hand bellows in open air", spel.forut.verktyg == 1 and bellows.used and bellows.heard)
 	# Närma dig bäcken från söder och rikta blicken mot vattnet.
 	var back := Vector3(115, 330, 307)
 	if not await spela_mot("ga", back, func(): return platt(spel.varld.pos(), back) < 1.8, 24, "", false): await fel("could not find the brook")
@@ -755,9 +801,9 @@ func lek() -> void:
 	await vanta(0.2)
 	var fore: float = spel.varld.uppvind()
 	var plats: Vector3 = spel.varld.pos()
-	tryck("bruka", true); await vanta(0.13); tryck("bruka", false)
+	var ember := await _stroke(2,"puff_eld")
 	await bild("3_glod"); await vanta(0.4)
-	krav("one less ember after throwing", spel.forut.mangd == [0, 2, 3, 0, 0] and Ljud.spelade.has("puff_eld"))
+	krav("one less ember after throwing", ember.used and ember.heard and spel.forut.mangd == [0, 2, 3, 0, 0])
 	var efter: float = spel.varld.uppvind()
 	krav("grass fire creates an updraught at the same spot (%.1f to %.1f)" % [fore, efter], is_zero_approx(fore) and (efter > 7.6 or is_equal_approx(efter, 7.6)) and spel.varld.pos().distance_to(plats) < 0.25)
 	krav("a fire teaches lift before meeting Orla", "Rising heat" in str(spel.varld.field_notes()) and not _jobb(7).kand)
