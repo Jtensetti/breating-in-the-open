@@ -12,7 +12,7 @@ Hur många en maskin klarar är okänt tills det har mätts. Inga siffror lovas 
 
 | Del | Val | Varför |
 |---|---|---|
-| Klient | Godot 4.8 | Fri licens, Windows och Linux |
+| Klient | Godot 4.8 | Fri licens. Mål för Windows, Linux och macOS enligt T-06 |
 | Regler (`karna`) | Rust-bibliotek | Samma kemi, rörelse och strid i klient och server, skriven en gång |
 | Server | Rust | Många spelare per kärna, inget spelmotorfönster |
 | Koppling | godot-rust (GDExtension) | Klienten förutsäger med exakt samma regler |
@@ -113,3 +113,23 @@ Kör [W-12](WORLD.md) i ny värld och migrerad kopia. Variera nätfri ensamresa,
 | Upplevelse | Tre resesällskaps vägbeskrivningar, igenkännbara orter, bortvalda mål och faktisk återkomst. En växande mängd genererad mark kan aldrig ensam godkänna W-12. |
 
 Ingen siffra i denna plan är ett uppmätt prestandaresultat.
+
+<a id="t-06"></a>
+
+### T-06 · Samma värld på tre datorer
+
+**Målbild.** Windows, Linux och macOS ska kunna starta klient och egen server utan nät. Steam ska kunna leverera motsvarande paket på varje plattform. Spelregler, världsformat, versionskontroll och skydd hålls gemensamma. Spelaren ska kunna flytta sin egen värld mellan två system när den är avstängd, behålla sitt språk och binda om styrningen på den nya datorn.
+
+**Utgångsläge vid etapp 1.5.** [bygg.sh](../tools/bygg.sh) hanterar Linux och Windows. Dess andra gren behandlar även okända mål som Windows. Kör aldrig skriptet med argumentet `macos` i detta skick. [Exportvalen](../spel/export_presets.cfg) och [GDExtension](../spel/klient.gdextension) saknar Mac. [huvud.gd](../spel/skript/huvud.gd) letar först efter servern bredvid programmet. Behåll förregistreringen av tillägget före första import även på nya byggmaskiner.
+
+| Mål | Föreslagen leverans och startprov | Vanligt falskt positivt resultat |
+|---|---|---|
+| Windows x86-64 | `breathing.exe`, separat PCK, `klient.dll`, `server.exe`. Installera i en katalog med mellanrum. Starta utan Rust eller Godot på maskinen. | En lokal utvecklingsserver hittas i källträdet. |
+| Linux x86-64 | `breathing.x86_64`, separat PCK, `libklient.so`, körbar `server`. Prova skiftlägeskänsliga sökvägar, skrivskyddad installation och verklig grafik. | Filen finns men kan inte köras efter uppackning. Ett prov utan grafik bevisar ingen bildfrekvens. |
+| macOS | Föreslagen universell `.app`. Bygg server och `libklient.dylib` för `aarch64-apple-darwin` och `x86_64-apple-darwin` på Mac. Sammanfoga respektive par med `lipo`. Lägg servern med klienten i `Contents/MacOS/`, tillägget i `Contents/Frameworks/` och PCK i `Contents/Resources/`. Kontrollera Godots faktiska sökvägar från den packade appen. | Start i redigeraren döljer saknad binärdel, sökväg eller signering i en nedladdad app. Test på Apple Silicon säger inget säkert om en fysisk Intel-Mac. |
+
+**Nästa byggändring.** Validera målnamn före borttagning av gamla byggkataloger. Ge Mac ett eget exportval och matchande debug- och releasebibliotek. Ersätt Linuxbundna verktyg och flaggor i Mac-steget. Kontrollera båda arkitekturerna i samtliga tre binärer. Färdigställ allt innehåll före signering, inklusive server, bibliotek och licenser. Signera inifrån och ut och kontrollera den leveransväg som faktiskt ska användas. Pröva nedladdning, första start, omstart, serverstopp och sparning på ren dator. Utgå från [Godots exportguide för macOS](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_macos.html) och verifiera valen i den låsta motorversionen. Detta är byggarbete som återstår.
+
+**Provmatris.** Låt vart och ett av de tre systemen stå värd. Låt alla tre ansluta till varje värd. Flytta last och byt cell under gemensam färd. Avsluta kontrollerat medan en annan klient lämnar. Läs in en kopia på nästa system och jämför världsversion, individ, ägare, tillstånd, skydd och språkval. Kör sedan privat utan nät eller Steam på var och en. Upprepa på de levererade paketen efter uppdatering samt med spelkontroll och återansluten skärm. Håll lokala världar i skrivbar användarkatalog. Flytta en konsistent kopia av en stängd databas. Synka aldrig en öppen världsfil via en butikstjänst.
+
+Redovisa exakt revision, operativsystem, processor, grafik, styrsätt, direktstart eller Steam, inläst tillägg, startad serverversion, stopp och nästa laddning. Separera skapad fil, godkänd paketstruktur, lyckad start och spelprov. Rapportera okörda kombinationer som ej prövade. [EC-14](EXPERIENCE_CONTRACTS.md) och [Mål 2](SENARE.md) gäller även leverans från butik.

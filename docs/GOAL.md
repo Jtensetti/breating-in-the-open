@@ -4,11 +4,13 @@ Bygg MMORPG:et Breathing in the Open så att det går att spela från början ti
 
 Världen är delad, öppen och har ingen fast övre gräns för antalet spelare. 5 och 8–16 är gruppstorlekar i dungeons och raider, aldrig ett tak för världen.
 
-**Ingår inte nu:** Steam, butikssida, drift av en officiell värld, betalning. Det är mål 2, se docs/SENARE.md. Bygg inget som hindrar löftena i docs/AGANDE.md: spelet ska gå att köra utan nät, Steam och konto, med servern på spelarens egen dator.
+**Plattformar.** Windows, Linux och macOS ska kunna köra samma spel, lokalt och via Steam. Mål 1 omfattar fristående bygge och offlineprov på varje system. Mål 2 omfattar Steamleverans, butikssida, drift av en officiell värld och betalning enligt [SENARE](SENARE.md). Bygg inget som hindrar löftena i docs/AGANDE.md: spelet ska gå att köra utan nät, Steam och konto, med servern på spelarens egen dator.
 
 ## Vad etapp 1 levererar
 
 [Visionen](VISION.md), [speldesignen](SPELET.md), [fältproven](GAP_ANALYSIS.md) och [modellstudien](../design/veyr-study/) är underlag för bygget. Etapp 1 täcker hela målbilden. Den ger inga nya godkända spelprov. Mål 1 omfattar även den färdiga spelbara världen. Mål 2 gäller distribution och drift.
+
+**Etapp 1.5** binder situationer, bilder, ljud och rörelser till [14 motprov](EXPERIENCE_CONTRACTS.md). Första försöket ska gå att lämna mitt i. Antal dokument, illustrationer och modeller räknas aldrig som spelprov.
 
 **Etapp 2 börjar med en sammanhängande resa.** Följ G-07 från Kite's End via Old Kettle och The Bellfoundry till Mount Orrek. Bygg avstickaren till Leth och ett provschakt med motsvarigheter ovanför och nedanför färdvägen. Pröva terrängens räckvidd långt bort parallellt. Bevara resultat från nuvarande version som jämförelse. Börja med den första ännu oprövade förutsättningen i ordningen nedan. En redan fungerande del ska kunna klara sitt gamla prov även efter utbyggnad.
 
@@ -38,7 +40,7 @@ Samtliga gamla gränsvärden gäller. Vid ändrade namn eller nya områden utök
 - **G.** Varje MMO-system i steg 5 har tester, även för försök att utnyttja det.
 - **H.** Manipulerade klienter kan inte teleportera, skapa föremål eller ge otillåten skada.
 - **I.** All text finns på två språk. Tangentbord, mus och handkontroll fungerar och kan ställas om.
-- **J.** Klient och server byggs för Windows och Linux. Linuxbyggena startas och spelas här.
+- **J.** Klient och server byggs för Windows och Linux. Linuxbyggena startas och spelas här. Utöka med klient och medföljande server för macOS. Rapportera separat start, lokal spelning utan nät och återläsning på varje faktiskt provad plattform enligt [T-06](TEKNIK.md#t-06). Behåll ursprungligt J-resultat och redovisa utökningen öppet tills verifieringen täcker den.
 
 Visa dessutom skärmbilder från varje region, The High Drift, The Underfold, varje raid, ett stort slag, en klanbas och menyn. Granska dem och rätta det som ser trasigt eller tomt ut.
 

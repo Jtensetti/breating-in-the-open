@@ -33,3 +33,7 @@ Följande är framtaget för projektets designarbete. Filerna ligger utanför Go
 | [Modelljämförelsen](docs/art/geometry.webp) | Rendering av projektets båda GLB-filer i Blender, var och en i sin skala. |
 
 Studierna är projektets eget arbetsmaterial. Ingen separat tredjepartslicens eller ny generell distributionslicens har lagts till genom denna etapp.
+
+## Etapp 1.5
+
+De 72 originalillustrationerna i [docs/plates](docs/plates/) skapades med OpenAI:s bildgenerator för Veyr. Arton bildark med fyra kompositioner vardera delades upp och sparades som separata WebP-filer. [Bildmanuset](docs/STORYBOARD.md) beskriver val, avvikelser och funktion. De åtta dokumenten och [albumet](design/veyr-boards.html) är framtagna med AI-stöd. Albumet återanvänder bildfilerna lokalt. Ingen ny musik, röstinspelning, speltextur eller extern modell ingår i 1.5. Särredovisa arbetsmaterial och det som faktiskt följer med spelet inför ett butikssläpp.

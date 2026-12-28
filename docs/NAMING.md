@@ -55,6 +55,8 @@ Det behövs namn i samma skala som en tappad stövel. Följande mindre platser k
 | Färdnamn | **One More Hill**, **The Quiet Half**, **Nothing but Nettles**, **The Way It Was**. En lokal benämning får vinna över det gamla namnet i repliker. Båda ska vara sökbara. |
 | Små saker med rykte | **The Wrong Key** öppnar grannhuset, **Half a Map** behöver den andra sidans regnfläckar, **The Unclaimed Chair** dyker upp vid varje festmåltid. Lokala rekvisita utan ny stridsbonus. |
 
+**Protokollet i [SC-17f](SCREENPLAY.md).** Föreslagen uppläsningsordning är Aven Bell, Edric May, Neris Hale och Kit Lorn. Följ [NB-03](NARRATIVE_BIBLE.md) om den fjärde handen. Bevara ovissheten också i undertexter, filnamn som visas och uppläst bildbeskrivning.
+
 ## N-04 · Redaktion och migration
 
 1. Namnge varje ny plats med en trolig namngivare, en synlig ledtråd och en anledning till att någon annan säger namnet högt. Blanda vanliga ortnamn med egennamn. Spara hela poetiska satser till platser som bär en historia.

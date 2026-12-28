@@ -62,3 +62,13 @@ Följande är designbeslut och provvärden för nästa bygge. Behåll [ursprungl
 | Godkännande | A–J behålls och K–Q kräver observationer i spel. Fristående 3D-studier är underlag för skala. | En robot kan pröva korrekthet. Endast människor kan visa att en avstickare var lockande eller att samarbetet kändes meningsfullt. |
 
 Vid ändring av en rad, lägg till datum, versionslänk, tidigare avsikt, vad som gick förlorat och ett jämförbart försök. Bevara även misslyckandena.
+
+## Veyr · 2026-12-28 · Etapp 1.5
+
+Jämför med [etapp 1](https://github.com/Jtensetti/breating-in-the-open/tree/77614b426f323aeb18256d300deabe881ed91672). [Prov och källor](EXPERIENCE_CONTRACTS.md).
+
+| Fråga | Tidigare läge och beslut | Vad vi riskerar och hur det syns |
+|---|---|---|
+| Spelarens frihet | Etapp 1 gav G-02 och G-07. SC-01–18 ger konkreta möjligheter, lika användbara ur ordning, mitt i en cykel och utan repliker. | En förberedd höjdpunkt kan utebli. Gå därifrån, låt någon annan ingripa, kom tillbaka och försök läsa följden. EC-01–03, 08–11. |
+| Bild och ljud | Fyra konceptmålningar och två formstudier får sällskap av 72 bildrutor. Avvikande proportioner, dolda händer och varierande väder är vanliga i materialet. | Följ A-04–07, M-01–05 och de verkliga förvarningarna i C och D. Prova avstängt ljud och låg grafik från spelarens position. EC-04, 05, 13. |
+| Datorer och butik | J gällde Windows och Linux. Lägg till macOS. Steam ska erbjuda alla tre parallellt med fristående spel. | Fler kombinationer att underhålla. Varje leverans måste kunna starta sin egen server. Testa utan Steam installerat. EC-14, T-06 och samtliga ägandelöften. |

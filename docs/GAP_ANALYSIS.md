@@ -110,3 +110,7 @@ SHA-256 för inskickade original. De fem texterna återges som granskningsbara k
 | 03 | `2d025da284672e33b0dede13ec39b7c9fc6a23ee5f1ddc4aaaa86b5b5d8d1acb` |
 | 04 | `334e33bee07c7473b6726559974fe09f8355e5c9fc1399943962927d0c83820b` |
 | 05 | `62e66fd999c3d8d512323cc62d9e40159ea48268e5d2c33c0ac481da49221640` |
+
+## Etapp 1.5 · vad som fortfarande behöver bevisas
+
+[EC-01–14](EXPERIENCE_CONTRACTS.md) förbinder bilder och manus med de tidigare kraven. Samtliga luckor ovan behåller sin status tills ett versionsbundet spelprov säger annat. Planen för Windows, Linux, macOS och Steam tillkommer i [T-06](TEKNIK.md#t-06). Godots exportval, avsaknaden av en Mac-konfiguration och den separata lokala servern måste granskas tillsammans. Skilj i rapporten mellan filkontroll, startprov och verklig spelning.

@@ -8,7 +8,18 @@ Du stjäl en låga ur en ugn, bär den över en bäck och sätter eld på gräse
 
 Veyr är en öppen, delad värld. Inget fast spelarantal begränsar världen. Fem personer är en grupp för en dungeon, åtta till sexton för en raid. Du kan spela hela vägen på egen dator utan nät, konto eller butik, med följeslagare där uppgiften kräver fler händer. Detta är krav på det färdiga spelet.
 
-**Läs rätt version.** Etapp 1 beskriver målbilden. För nuvarande spel och kontroller, se [spelarhjälpen](HJALP.md). För kodens räckvidd och skillnader mot de fem skisserna, se [GAP_ANALYSIS](GAP_ANALYSIS.md). Arbetstiteln är inte kontrollerad mot butiker eller varumärkesregister.
+**Läs rätt version.** Etapp 1 och 1.5 beskriver målbilden. För nuvarande spel och kontroller, se [spelarhjälpen](HJALP.md). För kodens räckvidd och skillnader mot de fem skisserna, se [GAP_ANALYSIS](GAP_ANALYSIS.md). Arbetstiteln är inte kontrollerad mot butiker eller varumärkesregister.
+
+## När bilden och spelet skiljer sig åt
+
+De åtta dokumenten i etapp 1.5 beskriver hur det kan kännas när reglerna möts. Den som gått i förväg får flytta föremålet som nästa person väntar sig att hitta. Låt den senare personen hitta spåret, följa efter eller strunta i alltihop. En målning bestämmer aldrig uppdragsordning, skydd, väder eller kamerans riktning.
+
+| Läs för att | Underlag |
+|---|---|
+| Förstå personerna och spela en scen från mitten | [Berättelse](NARRATIVE_BIBLE.md) · [Manus](SCREENPLAY.md) |
+| Känna igen ett val innan någon förklarar det | [Bildmanus](STORYBOARD.md) · [Miljöberättande](ENVIRONMENTAL_STORYTELLING.md) |
+| Bygga en blick och ett hörbart rum | [Kamera](CINEMATOGRAPHY.md) · [Ljud](SOUND_DIRECTION.md) |
+| Pröva vad som får någon att återvända | [Spelarens resa](PLAYER_JOURNEY.md) · [Prov EC-01–14](EXPERIENCE_CONTRACTS.md) |
 
 ## Ett andetag räcker för att börja
 

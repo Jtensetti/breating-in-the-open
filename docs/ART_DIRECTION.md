@@ -97,3 +97,7 @@ I huvudklienten går gestalterna genom [modeller.rs](../klient/src/modeller.rs) 
 3. Kör i regn, motljus, mörker och 200-personersstrid. Behåll varsel före ytdekoration. Vid låg grafik finns vindriktning, farlig mark, stödytor, kontrast och ankare kvar. Mät om nio av tio försök identifierar rollverktyg, hotets riktning och säker yta inom två sekunder. Lägg även in falska larm.
 4. Tillåt färre partiklar, stabil kamera, dämpat blinkande, text och symboler för ljud, konturer och alternativ färgkod. Testa verklig handkontroll, förstoring och avstängda ljud. Information om styrning hör till inställningar och hjälp. Berättande texter hör till människor, platser och föremål.
 5. Granska hur nära det körbara resultatet kommer materialstudien. En konceptbild räcker inte för godkännande. Avvikelse, orsak och nästa jämförelse sparas med bilden.
+
+## Bildmanus och kontroll i spel
+
+[72 bilder i 18 serier](STORYBOARD.md) ger förslag till rörelser och kompositioner. H anger redskapens konturer, I visar avståndet till stora kroppar och R visar föremålens material. Läs B1 för Pibbles kroppsform och I1 för Brindlehorn. Vid avvikelse gäller måtten ovan. Använd [CAM-05](CINEMATOGRAPHY.md) för paret konceptbild och verklig spelbild. Prova också det som befinner sig bakom kameran.

@@ -11,3 +11,11 @@ For any game-development task, load the `router` skill first and follow the skil
 ## Veyr
 
 Börja i [SPELET](docs/SPELET.md). Följ berörda krav-ID:n via [GAP_ANALYSIS](docs/GAP_ANALYSIS.md) till spelproven i [GOAL](docs/GOAL.md). Bevara V-01–06, lika spelregler offline och samma namn i båda språken enligt [NAMING](docs/NAMING.md). Ändra aldrig ett prov eller en tröskel för att få PASS. Redovisa tekniska resultat, mänskliga spelprov och konceptbilder var för sig. Studien under `design/` är fristående från spelbygget.
+
+## Etapp 1.5 · läs före nästa speländring
+
+1. Börja i [EXPERIENCE_CONTRACTS](docs/EXPERIENCE_CONTRACTS.md) och välj den EC-rad som kan avslöja ett fel i uppdraget. Läs motsvarande ursprungskrav och markera vad som är belagt i kod.
+2. Slå upp en situation i [SCREENPLAY](docs/SCREENPLAY.md), dess röster i [NARRATIVE_BIBLE](docs/NARRATIVE_BIBLE.md) och spåren i [ENVIRONMENTAL_STORYTELLING](docs/ENVIRONMENTAL_STORYTELLING.md). Vem vet vad? Vad händer utan spelaren? Vem kan komma sent?
+3. Öppna berörd serie i [STORYBOARD](docs/STORYBOARD.md). Granska [kamera](docs/CINEMATOGRAPHY.md), [ljud](docs/SOUND_DIRECTION.md) och [vad spelaren väljer härnäst](docs/PLAYER_JOURNEY.md). Återskapa sambandet mellan handling och synlig följd. Fysik, kemi, rättigheter och spelarens blick gäller även när ett ögonblick får en annan form än på bilden.
+4. Nästa föreslagna bygge börjar med G-07 och EC-01–03. Lägg ingen berättelsestyrning, gruppstorlek eller tidsgrind i en bildreferens. Prova fri avstickare, uteblivet ingripande, främmande verktyg och återkomst i förändrad värld. Redovisa revision, verkligt utfall, avbrott och vad som ännu saknar mänskligt prov.
+5. Behåll lokal server och offlineåtkomst på Windows, Linux och macOS. Förbered Steam som valbar distributionsväg enligt T-06. Redovisa test på faktisk plattform. Ingen publicering i butik ingår i denna etapp.

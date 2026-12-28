@@ -1,9 +1,17 @@
-# Mål 2: Steam och hosting
+# Mål 2 · Steam och hosting
 
-Börjar när mål 1 är klart. Underlaget finns i `AGANDE.md`.
+Distribution och officiell drift följer efter mål 1. Plattformsarbetet för en egen, fristående värld börjar redan i [T-06](TEKNIK.md#t-06). Behåll [ägandelöftena](AGANDE.md) på alla system. Utgå från en fryst, spelad och versionsmärkt leverans. Det här dokumentet innebär inget butikssläpp.
 
-- Test för löfte 1–7 i `AGANDE.md`, inklusive en övad stängning utan personuppgifter i världsfilen.
-- Drift av officiell värld: kostnad utifrån uppmätt kapacitet, säkerhetskopior, skydd mot attacker, moderering, GDPR.
-- Beslut: hur den officiella världen betalas och när källkoden öppnas.
-- Speltest med riktiga människor i växande skala, på Windows och Steam Deck.
-- Steam: namnkontroll, konto, skatt, avgift, butikssida, formulär för AI-skapat innehåll, SteamPipe, granskning och släpp. Steam kräver minst 21 dagar mellan avgift och släpp samt minst två veckor med publik butikssida.
+## Från en privat värld till en testgren på Steam
+
+1. Kontrollera arbetstitel, rättigheter och licenser. Hantera partnerkonto, skatt, avgift, butikssida, innehållsdeklaration och aktuell information om AI-stött material. Gå igenom [CREDITS](../CREDITS.md). Visa verkliga spelbilder som spelbilder. Kontrollera aktuella datum och villkor i partnerkontot innan ett släpp utlovas.
+2. Förbered en separat leverans per system för Windows, Linux och macOS. Knyt startalternativen till rätt klient. Håll servern i samma version och leverans. En butikskoppling får erbjuda en inbjudan till en vän. Om kopplingen saknas fungerar fortfarande lokalt spel och direktanslutning.
+3. Bygg på en ren kopia. Kontrollera att nycklar, personliga världar, loggar, mellanprodukter och designreferenser utanför spelet stannar utanför innehållet. Använd först förhandskontroll enligt [SteamPipe](https://partner.steamgames.com/doc/sdk/uploading) och sedan en avgränsad testgren med behöriga testare. Ingen automatisk publicering till den ordinarie grenen.
+4. Kör hela T-06 på installation från Steam, direktstart ur en tillåten egen kopia, offline och med en ren maskin utan Steam. Upprepa med uppgradering, misslyckad hämtning och återgång på sparfilskopia. Testa också Steam Deck med dess verkliga handkontroll, skärm och viloläge. Redovisa native Linux och eventuell kompatibilitetsväg separat.
+5. Granska alla sju löften, inklusive en övad nedstängning med en fungerande världsfil utan personuppgifter. Låt utomstående återstarta den levererade servern. Håll äldre versioner, migreringsanvisningar och en känd fungerande återgång tillgängliga.
+
+## Officiell värld
+
+- Mät kapacitet och kostnad för drift, säkerhetskopiering och återställning. Hantera transportskydd enligt [BESLUT](BESLUT.md), driftskydd, moderering och dataskydd innan en officiell värld öppnas.
+- Besluta hur den officiella världen finansieras och när källkoden öppnas. Bevara alternativet att själv vara värd.
+- Speltesta med riktiga människor i växande skala. Ta med alla tre systemen, Steam Deck och blandade grupper. Dokumentera avhopp, misslyckanden och fortsatt åtkomst när butiken eller värden är otillgänglig.

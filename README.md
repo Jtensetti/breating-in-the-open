@@ -4,9 +4,19 @@ Ett MMORPG i en öppen värld utan fast övre gräns för antalet spelare. Du an
 
 ![Konceptbild av den planerade starten på Kite's End](docs/art/kites-end.webp)
 
-**Veyr · Etapp 1.** Bilden visar vart vi vill med spelstarten. [Läs om spelet](docs/SPELET.md) eller börja med [den första kvällen](docs/VISION.md). [Skillnaden mot dagens kod](docs/GAP_ANALYSIS.md) visar vilka löften som fortfarande måste byggas och prövas.
+**Veyr · Etapp 1.5.** Bilden visar vart vi vill med spelstarten. [Läs om spelet](docs/SPELET.md) eller börja med [den första kvällen](docs/VISION.md). [Skillnaden mot dagens kod](docs/GAP_ANALYSIS.md) visar vilka löften som fortfarande måste byggas och prövas.
 
 [Atlas över tre lager](docs/WORLD.md) · [Konst och modellblad](docs/ART_DIRECTION.md) · [Fristående 3D-studie för Godot 4.8](design/veyr-study/) · [Godkännandekrav](docs/GOAL.md)
+
+## En kväll i Veyr
+
+[![En Pibble visar sin blå sten vid bäcken](docs/plates/B1.webp)](docs/STORYBOARD.md#b)
+
+[Bildmanus i 72 rutor](docs/STORYBOARD.md) · [18 öppna scener på två språk](docs/SCREENPLAY.md) · [Alla åtta dokument och 14 spelprov](docs/EXPERIENCE_CONTRACTS.md)
+
+Öppna `design/veyr-boards.html` från en nedladdad gren. Välj en serie och bläddra med pilarna. Albumet fungerar utan nät. Kör `python3 design/boards.py --check` efter ändringar i bildmanuset. Utelämna `--check` för att återskapa albumet.
+
+Windows, Linux och macOS är mål för spelet, både fristående och via Steam. [Plattformsplanen](docs/TEKNIK.md#t-06) skiljer byggvägar från bekräftade spelprov. Mac-export och Steamdistribution återstår.
 
 ## Nuvarande spelversion
 

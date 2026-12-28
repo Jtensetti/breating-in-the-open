@@ -85,4 +85,4 @@ Börja på sträckan Kite's End → Old Kettle → The Bellfoundry → Mount Orr
 4. Åtta och sexton deltagare i The Crucible of Kharoven. Stäng av en typ av verktyg i ett särskilt försök. Granska om kunskap överförs och om stödarbete syns.
 5. Först därefter godkänns området som mall för fler länder. Fortsätt parallellt med tekniska prov längre bort för att avslöja precisionsfel utan att kalla tom terräng färdigt innehåll.
 
-Den här grenen beskriver provet och ger två modeller för skala. Nästa bygge kräver separat implementation.
+Etapp 1 gav två modeller för skala. [Etapp 1.5](EXPERIENCE_CONTRACTS.md) kopplar vägen till SC-01–07, J och M4–N. Spela också motsatt utfall från samma utgångsläge. Nästa bygge kräver separat implementation.
