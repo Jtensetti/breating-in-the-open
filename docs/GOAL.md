@@ -6,6 +6,8 @@ Världen är delad, öppen och har ingen fast övre gräns för antalet spelare.
 
 **Plattformar.** Windows, Linux och macOS ska kunna köra samma spel, lokalt och via Steam. Mål 1 omfattar fristående bygge och offlineprov på varje system. Mål 2 omfattar Steamleverans, butikssida, drift av en officiell värld och betalning enligt [SENARE](SENARE.md). Bygg inget som hindrar löftena i docs/AGANDE.md: spelet ska gå att köra utan nät, Steam och konto, med servern på spelarens egen dator.
 
+Se [delmål och prov för etapp 2, 3 och 4](ETAPPER.md).
+
 ## Vad etapp 1 levererar
 
 [Visionen](VISION.md), [speldesignen](SPELET.md), [fältproven](GAP_ANALYSIS.md) och [modellstudien](../design/veyr-study/) är underlag för bygget. Etapp 1 täcker hela målbilden. Den ger inga nya godkända spelprov. Mål 1 omfattar även den färdiga spelbara världen. Mål 2 gäller distribution och drift.
