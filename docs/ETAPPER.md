@@ -1,6 +1,6 @@
 # From Veyr's first region to a finished game
 
-Working decision, 28 December 2026. The stages govern what is prioritised in development. [GOAL](GOAL.md), the [ownership promises](AGANDE.md) and the [experience tests](EXPERIENCE_CONTRACTS.md) still apply. A completed milestone, a test run and an observation of a new player are reported separately.
+Working decision, 28 December 2026. The stages govern what is prioritised in development. [GOAL](GOAL.md), the [ownership promises](AGANDE.md) and the [experience tests](EXPERIENCE_CONTRACTS.md) still apply. Stage 2 uses author feedback and independent development playthroughs. Run the game, inspect the results and iterate without waiting for a test panel. Record automated input separately from free exploration. The wider release studies in GOAL have their own results.
 
 ## Stage 2 · A world to travel in
 
@@ -16,7 +16,7 @@ A new traveller should be able to stay among the islands, trade or set off on fo
 | Quests that follow the world | Optional commitments, several jobs at once, finds in any order, alternatives where they fit, a journal in English and directions only on request. The server decides what has happened. Test two players, a lost connection, a restart, a double hand-in and an old save file. |
 | The first region | Preserve the journey from Kite’s End through Old Kettle, The Bellfoundry and Mount Orrek, along with Leth and all three layers. Test tools, animals, trade, equipment, crafting, group travel and a lasting change. |
 | A place to return to | The same place should be able to look different once time has passed or a neighbour has helped. Someone who arrives late should still be able to do something meaningful. Review this with two characters. |
-| Game feel on Mac | Unpack, start from the menu, create a traveller and play a whole outing. Compare real game images with A–D and G-07. Measure frame times in motion and on return visits. See where a new player spontaneously stops and where they want to go next. |
+| Game feel on Mac | Unpack, start from the menu, create a traveller and play a whole outing. Compare real game images with A–D and G-07. Measure frame times in motion and on return visits. On a fresh save, explore without directions. Record what drew attention, where a detour led and what made the way back legible. |
 
 Prioritise the foundation for more places over a large empty radius. A place that exists only in a coordinate test does not count. The first region remains the yardstick as new areas are added.
 

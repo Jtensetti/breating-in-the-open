@@ -16,7 +16,7 @@ Watch what Pibble does if you move a stone. When the leaves stop, see what happe
 
 Choose **Appearance → Starting point** to begin at one of four villages or on neutral Kite’s End. The choice only matters on a new character’s first connection. Read the [player guide](HJALP.md), [map guide](ATLAS.md), [island registry notes](STAGE2_ISLES.md) and [stage goals](ETAPPER.md).
 
-The client and server use protocol 4. Both need the same gameplay rules. For a first visit, try Brindlewick. Ask Edda about her sister’s net. Walk away if you like. Anything you discover at her workbench can still help you later.
+Use a matching client and server. Protocol 5 includes the new cliff physics. Older worlds still load locally. For a first visit, try Brindlewick. Ask Edda about her sister’s net. Walk away if you like. Anything you discover at her workbench can still help you later.
 
 [Four village arrivals, optional work and Mac results](STAGE2_HOMES.md) · [Earlier builds and measurements](STAGE2_ARCHIVE.md)
 

@@ -1,11 +1,11 @@
-//! Joby Wren's commission through the server and the game's network session.
-//! The fixture skips inter-island flights. Between clean server shutdowns it
-//! changes only the test character's position, placing them at the centre of
-//! each island. Walking, discoveries, conversations and payment are live.
+//! Quests through the real server and the game's network session.
+//! The Kite's End journeys use ordinary starting positions throughout.
+//! Joby's detour skips inter-island flights by moving only the test character
+//! between clean shutdowns. All discoveries, conversations and payments are live.
 use karna::data::{Sak, Sort};
 use karna::kropp::{Indata, knapp};
 use karna::proto::{Kmd, TillKlient};
-use karna::session::Session;
+use karna::session::{Fas, Session};
 use karna::uppdrag::{Spar, Svar, arbete, oplats};
 use karna::varld::{OAR, Varld};
 use karna::{DT, Vec3, vec2, vec3};
@@ -14,10 +14,13 @@ use std::net::{TcpListener, UdpSocket};
 use std::path::PathBuf;
 use std::process::{Child, Command, Stdio};
 use std::rc::Rc;
+use std::slice::from_mut;
 use std::thread;
 use std::time::{Duration, Instant};
 
 const PLAYER: &str = "Perry";
+const MARA: u8 = 5;
+const IVEN: u8 = 6;
 const JOB: u8 = 30;
 const TURNSPIT: u8 = 116;
 const BREADBOARD: u8 = 117;
@@ -41,6 +44,16 @@ impl Fixture {
         let dir = std::env::temp_dir().join(format!("veyr-wayside-{}-{}", std::process::id(), free_port()));
         std::fs::create_dir(&dir).unwrap();
         Self(dir)
+    }
+
+    fn audit(&self) {
+        let report = Command::new(env!("CARGO_BIN_EXE_server"))
+            .current_dir(&self.0)
+            .args(["audit", "--file", "wayside.db"])
+            .output()
+            .unwrap();
+        assert!(report.status.success(), "Ledger audit failed: {report:?}");
+        assert!(report.stdout.starts_with(b"Ledger balanced"), "{report:?}");
     }
 
     fn start(&mut self, island: Option<u8>) -> Server<'_> {
@@ -116,8 +129,12 @@ impl Drop for Server<'_> {
 
 impl Server<'_> {
     fn login(&self, name: &str) -> Session {
+        self.login_at(name, 0)
+    }
+
+    fn login_at(&self, name: &str, origin: u8) -> Session {
         let address = format!("127.0.0.1:{}", self.port);
-        let mut s = Session::ny(&address, name, "wayside-test", Rc::new(Varld::ny())).unwrap();
+        let mut s = Session::with_origin(&address, name, "wayside-test", Rc::new(Varld::ny()), origin).unwrap();
         wait(&mut s, "login and journal", |s| {
             s.har && s.mer.namn == name && s.ut.iter().any(|m| matches!(m, TillKlient::Journal(_)))
         });
@@ -125,110 +142,168 @@ impl Server<'_> {
     }
 }
 
-fn tick(s: &mut Session, input: Indata) {
-    s.steg(input);
+fn close_after_walking(dir: f32, steps: usize, distance: std::ops::Range<f32>) {
+    let mut world = Fixture::new();
+    let (id, stopped) = {
+        let server = world.start(None);
+        let mut s = server.login_at(PLAYER, 1);
+        // The first player is sampled at seconds one and six. Walk entirely
+        // between those samples, with no commands that could save a position.
+        assert_eq!(s.id, 1);
+        wait(&mut s, "first checkpoint", |s| s.tick >= 30);
+        let start = s.jag.kropp.pos;
+        for _ in 0..steps {
+            tick(from_mut(&mut s), Indata { dir: vec2(dir, 0.), ..Default::default() });
+        }
+        // Ground friction decays continuously. Wait for the authoritative body
+        // to settle so the last position and the database can match exactly.
+        wait(&mut s, "coming to rest", |s| s.jag.kropp.vel.length() < 1e-7);
+        let stopped = s.jag.kropp.pos;
+        assert!(distance.contains(&stopped.distance(start)), "{start:?} to {stopped:?}");
+        assert!(s.tick < 180, "walk crossed a second checkpoint");
+        // Like returning to the menu, drop the client then close the server's stdin.
+        (s.id, stopped)
+    };
+    let db = rusqlite::Connection::open(world.0.join("wayside.db")).unwrap();
+    let stored: String = db.query_row(
+        "SELECT json_extract(data, '$.pos') FROM kar WHERE namn = ?1",
+        [PLAYER], |row| row.get(0),
+    ).unwrap();
+    assert_eq!(serde_json::from_str::<Vec3>(&stored).unwrap(), stopped);
+    drop(db);
+    let server = world.start(None);
+    let s = server.login(PLAYER);
+    assert_eq!(s.id, id);
+    assert_eq!(s.jag.kropp.pos, stopped);
+}
+
+#[test]
+fn menu_close_keeps_the_last_walk_between_checkpoints() {
+    close_after_walking(-1., 28, 4.0..7.0);
+}
+
+#[test]
+fn menu_close_keeps_sub_metre_movement() {
+    close_after_walking(-0.2, 12, 0.2..1.0);
+}
+
+// The first client acts. All others keep running and see the same server ticks.
+fn tick(clients: &mut [Session], input: Indata) {
+    for (i, s) in clients.iter_mut().enumerate() {
+        s.steg(if i == 0 { input } else { Indata::default() });
+    }
     thread::sleep(Duration::from_secs_f32(DT));
-    s.las();
-    assert!(s.nekad.is_empty(), "Login failed: {}", s.nekad);
+    for s in clients {
+        s.las();
+        assert!(s.nekad.is_empty(), "Login failed for {}: {}", s.namn, s.nekad);
+    }
+}
+
+fn until(clients: &mut [Session], label: &str, check: impl Fn(&[Session]) -> bool) {
+    for _ in 0..(8. / DT) as usize {
+        if check(clients) {
+            return;
+        }
+        tick(clients, Indata::default());
+    }
+    for s in clients {
+        eprintln!(
+            "{} at {:?}, status {:?}, journal {:?}, lamps {:?}, messages {:?}",
+            s.namn, s.jag.kropp.pos, s.fas, s.journal, s.vmer.fyrar, s.ut
+        );
+    }
+    panic!("Timed out waiting for {label}");
 }
 
 fn wait(s: &mut Session, label: &str, check: impl Fn(&Session) -> bool) {
-    for _ in 0..(8. / DT) as usize {
-        if check(s) {
-            return;
-        }
-        tick(s, Indata::default());
-    }
-    panic!(
-        "Timed out waiting for {label} at {:?}, journal {:?}, lamps {:?}, messages {:?}",
-        s.jag.kropp.pos, s.journal, s.vmer.fyrar, s.ut
-    );
+    until(from_mut(s), label, |c| check(&c[0]));
 }
 
-fn walk(s: &mut Session, target: Vec3) {
+fn walk(clients: &mut [Session], target: Vec3) {
     for _ in 0..(5. / DT) as usize {
-        let d = target - s.forutsag().kropp.pos;
+        let d = target - clients[0].forutsag().kropp.pos;
         if d.length() < 0.35 {
-            wait(s, "arrival", |s| s.jag.kropp.pos.distance(target) < 0.65);
+            until(clients, "arrival", |c| c[0].jag.kropp.pos.distance(target) < 0.65);
             return;
         }
         tick(
-            s,
+            clients,
             Indata {
                 dir: vec2(d.x, d.z).clamp_length_max(1.),
                 ..Default::default()
             },
         );
     }
-    panic!("Could not walk to {target:?} from {:?}", s.jag.kropp.pos);
+    panic!("Could not walk to {target:?} from {:?}", clients[0].jag.kropp.pos);
 }
 
 fn inspect(s: &mut Session, island: u8) {
     let (x, z, y, _) = OAR[island as usize];
     for _ in 0..12 {
-        tick(s, Indata::default());
+        tick(from_mut(s), Indata::default());
     }
     assert!(s.jag.kropp.pos.distance(vec3(x, y, z)) < 0.5);
     assert!(
         !s.journal.minnen.contains(&Spar::O(island)),
         "Landing alone earned credit"
     );
-    walk(s, oplats(island));
+    walk(from_mut(s), oplats(island));
     wait(s, "landmark inspection", |s| {
         s.journal.minnen.contains(&Spar::O(island))
     });
 }
 
-fn talk(s: &mut Session) {
-    let job = arbete(JOB).unwrap();
-    assert_eq!(
-        (job.namn, job.ort, job.pos),
-        ("Joby Wren", "Turnspit", oplats(TURNSPIT))
-    );
-    walk(s, job.pos - Vec3::Z);
-    wait(s, "Joby Wren", |s| {
-        s.andra.values().any(|g| {
-            g.ser.sort == Sort::Ledare && g.ser.namn == job.namn && g.r.pos.distance(s.jag.kropp.pos) < 2.
+fn talk(clients: &mut [Session], nr: u8) {
+    let job = arbete(nr).unwrap();
+    walk(clients, job.pos - Vec3::Z);
+    until(clients, job.namn, |c| {
+        c[0].andra.values().any(|g| {
+            g.ser.sort == Sort::Ledare
+                && g.ser.namn == job.servernamn()
+                && g.r.pos.distance(c[0].jag.kropp.pos) < 2.
         })
     });
+    clients[0].ut.clear();
     tick(
-        s,
+        clients,
         Indata {
             knappar: knapp::ANVAND,
             ..Default::default()
         },
     );
-    wait(s, "conversation", |s| {
-        s.journal.minnen.contains(&Spar::Motte(JOB))
-            && s.ut.iter().any(|m| {
-                matches!(m, TillKlient::Tal { vem, nyckel }
-            if vem == job.namn && nyckel == "arbete_30")
-            })
+    let key = format!("arbete_{nr}");
+    until(clients, "conversation", |c| {
+        c[0].journal.minnen.contains(&Spar::Motte(nr))
+            && c[0]
+                .ut
+                .iter()
+                .any(|m| matches!(m, TillKlient::Tal { vem, nyckel } if vem == job.servernamn() && nyckel == &key))
     });
 }
 
-fn rejected(s: &mut Session, reason: &str) {
-    s.ut.clear();
-    s.kmd(Kmd::Arbete {
-        nr: JOB,
-        svar: Svar::Lamna,
-    });
-    wait(s, "refused hand-in", |s| {
-        s.ut.iter().any(|m| matches!(m, TillKlient::Nej(r) if r == reason))
+fn rejected(clients: &mut [Session], nr: u8, reason: &str) {
+    clients[0].ut.clear();
+    clients[0].kmd(Kmd::Arbete { nr, svar: Svar::Lamna });
+    until(clients, "refused hand-in", |c| {
+        c[0].ut.iter().any(|m| matches!(m, TillKlient::Nej(r) if r == reason))
     });
 }
 
-fn accept(s: &mut Session) {
-    assert!(s.journal.aktiva.is_empty());
-    s.kmd(Kmd::Arbete {
-        nr: JOB,
-        svar: Svar::Ta,
-    });
-    wait(s, "acceptance", |s| s.journal.aktiva == [JOB]);
+fn accept(clients: &mut [Session], nr: u8) {
+    let mut expected = clients[0].journal.aktiva.clone();
+    assert!(!expected.contains(&nr));
+    expected.push(nr);
+    clients[0].kmd(Kmd::Arbete { nr, svar: Svar::Ta });
+    until(clients, "acceptance", |c| c[0].journal.aktiva == expected);
 }
 
 #[test]
 fn joby_wren_remembers_discoveries_and_lights_turnspit_once() {
+    let job = arbete(JOB).unwrap();
+    assert_eq!(
+        (job.namn, job.ort, job.pos),
+        ("Joby Wren", "Turnspit", oplats(TURNSPIT))
+    );
     let mut fixture = Fixture::new();
     let (id, starting_balance) = {
         let server = fixture.start(None);
@@ -249,9 +324,10 @@ fn joby_wren_remembers_discoveries_and_lights_turnspit_once() {
         let server = fixture.start(Some(TURNSPIT));
         let mut s = server.login(PLAYER);
         assert!(s.journal.minnen.contains(&Spar::O(BREADBOARD)));
-        talk(&mut s);
-        accept(&mut s);
-        rejected(&mut s, "arbete_saknas");
+        talk(from_mut(&mut s), JOB);
+        assert!(s.journal.aktiva.is_empty());
+        accept(from_mut(&mut s), JOB);
+        rejected(from_mut(&mut s), JOB, "arbete_saknas");
         assert!(s.journal.klara.is_empty() && s.vmer.fyrar.is_empty());
         assert_eq!(s.mer.antal(Sak::Bris), starting_balance);
     }
@@ -265,7 +341,7 @@ fn joby_wren_remembers_discoveries_and_lights_turnspit_once() {
             !s.journal.minnen.contains(&Spar::Motte(12)),
             "Unexpected credit from the alternate witness"
         );
-        rejected(&mut s, "for_langt");
+        rejected(from_mut(&mut s), JOB, "for_langt");
         assert!(s.journal.klara.is_empty() && s.vmer.fyrar.is_empty());
         s.kmd(Kmd::Arbete {
             nr: JOB,
@@ -277,12 +353,13 @@ fn joby_wren_remembers_discoveries_and_lights_turnspit_once() {
     {
         let server = fixture.start(Some(TURNSPIT));
         let mut s = server.login(PLAYER);
-        talk(&mut s);
+        talk(from_mut(&mut s), JOB);
         // Giving up the commission should leave both discoveries intact.
         assert!(s.journal.minnen.contains(&Spar::O(BREADBOARD)));
         assert!(s.journal.minnen.contains(&Spar::O(BRIAR_HOOK)));
-        rejected(&mut s, "arbete_prata");
-        accept(&mut s);
+        rejected(from_mut(&mut s), JOB, "arbete_prata");
+        assert!(s.journal.aktiva.is_empty());
+        accept(from_mut(&mut s), JOB);
         assert_eq!(s.mer.antal(Sak::Bris), starting_balance);
         assert!(s.vmer.fyrar.is_empty());
         s.kmd(Kmd::Arbete {
@@ -295,7 +372,7 @@ fn joby_wren_remembers_discoveries_and_lights_turnspit_once() {
                 && s.mer.antal(Sak::Bris) == paid
                 && s.vmer.fyrar == [JOB]
         });
-        rejected(&mut s, "arbete_klart");
+        rejected(from_mut(&mut s), JOB, "arbete_klart");
     }
     // Final restart reads the untouched save, including the hand-in position.
     let server = fixture.start(None);
@@ -309,4 +386,280 @@ fn joby_wren_remembers_discoveries_and_lights_turnspit_once() {
     wait(&mut observer, "shared lamp", |s| s.vmer.fyrar == [JOB]);
     assert!(observer.journal.klara.is_empty() && observer.journal.aktiva.is_empty());
     assert_eq!(observer.mer.antal(Sak::Bris), starting_balance);
+}
+
+fn fill_bottle(clients: &mut [Session]) {
+    walk(clients, vec3(115., 330., 307.));
+    tick(
+        clients,
+        Indata {
+            knappar: knapp::FYLL,
+            ..Default::default()
+        },
+    );
+    until(clients, "brook water", |c| {
+        c[0].journal.minnen.contains(&Spar::Vatten) && c[0].jag.kit.mangd[karna::kemi::El::Vatten as usize] > 0
+    });
+}
+
+fn ring_bell(clients: &mut [Session]) {
+    use karna::back::AXEL;
+    use karna::kemi::El;
+    let before = clients[0].back.unwrap().slag;
+    assert!(!clients[1].journal.minnen.contains(&Spar::Slag));
+    let bellows = El::Luft as u8 + 1;
+    for _ in 0..5 {
+        let tool = clients[0].jag.kit.valt;
+        if tool == bellows {
+            break;
+        }
+        tick(
+            clients,
+            Indata {
+                knappar: knapp::BYT,
+                ..Default::default()
+            },
+        );
+        // A fast reply can arrive in the same tick. Always release the button
+        // between presses, including when a node batches two inputs together.
+        for _ in 0..3 {
+            tick(clients, Indata::default());
+        }
+        until(clients, "tool change", |c| c[0].jag.kit.valt == (tool + 1) % 6);
+    }
+    assert_eq!(clients[0].jag.kit.valt, bellows);
+    // Stand upwind of the clapper. The nozzle is slightly to the right of the player.
+    let south = karna::varld::vind(AXEL, clients[0].tid() + 2.).y >= 0.;
+    let sign = if south { 1. } else { -1. };
+    walk(clients, vec3(AXEL.x + sign * 0.328, 330., AXEL.z - sign * 4.7));
+    tick(
+        clients,
+        Indata {
+            knappar: knapp::BRUKA,
+            pitch: 0.08,
+            yaw: if south { 0. } else { std::f32::consts::PI },
+            ..Default::default()
+        },
+    );
+    until(clients, "shared bell strike", |c| {
+        c.iter()
+            .all(|s| s.back.is_some_and(|b| b.slag > before) && s.journal.minnen.contains(&Spar::Slag))
+    });
+    assert_eq!(clients[0].back.unwrap().tid_slag, clients[1].back.unwrap().tid_slag);
+}
+
+#[test]
+fn lost_receipt_recovers_once_and_a_late_neighbour_can_help() {
+    let mut world = Fixture::new();
+    let player_id;
+    {
+        let server = world.start(None);
+        let mut c = [server.login(PLAYER), server.login("Alder")];
+        player_id = c[0].id;
+        assert_ne!(player_id, c[1].id);
+        until(&mut c, "both travellers", |c| {
+            c[0].andra.contains_key(&c[1].id) && c[1].andra.contains_key(&c[0].id)
+        });
+        fill_bottle(&mut c);
+        assert!(c[0].journal.aktiva.is_empty());
+        assert!(!c[0].journal.minnen.contains(&Spar::Motte(IVEN)));
+        assert!(!c[1].journal.minnen.contains(&Spar::Vatten));
+        walk(&mut c, vec3(121., 330., 307.));
+        talk(&mut c, MARA);
+        accept(&mut c, MARA);
+        walk(&mut c, vec3(121., 330., 307.));
+        talk(&mut c, IVEN);
+        accept(&mut c, IVEN);
+        assert_eq!(c[0].journal.aktiva, [MARA, IVEN]);
+        c.swap(0, 1);
+        talk(&mut c, IVEN);
+        accept(&mut c, IVEN);
+        rejected(&mut c, IVEN, "arbete_saknas");
+        c.swap(0, 1);
+        assert!(c.iter().all(|s| s.vmer.fyrar.is_empty() && s.mer.antal(Sak::Bar) == 5));
+
+        // Lose the receipt after sending the request. The second player witnesses
+        // the transaction while the sender still has a stale journal.
+        c[0].ut.clear();
+        c[0].daligt_nat(0, 1.);
+        c[0].dalig_ut = None;
+        c[0].kmd(Kmd::Arbete {
+            nr: IVEN,
+            svar: Svar::Lamna,
+        });
+        until(&mut c, "observer sees the first light", |c| c[1].vmer.fyrar == [IVEN]);
+        assert!(c[0].journal.klara.is_empty());
+        assert_eq!(c[0].journal.aktiva, [MARA, IVEN]);
+        assert_eq!(c[0].mer.antal(Sak::Bar), 5);
+        assert_eq!(c[0].mer.antal(Sak::Bris), 0);
+        assert_eq!(c[1].journal.aktiva, [IVEN]);
+        assert!(c[1].journal.klara.is_empty());
+
+        c[0].daligt_nat(0, 1.);
+        until(&mut c, "automatic reconnect attempt", |c| {
+            c[0].omlogg > 0 && c[0].fas == Fas::Loggar
+        });
+        c[0].dalig_in = None;
+        c[0].dalig_ut = None;
+        until(&mut c, "new server journal and fresh inventory", |c| {
+            c[0].fas == Fas::Inne
+                && c[0].journal.aktiva == [MARA]
+                && c[0].journal.klara == [IVEN]
+                && c[0].mer.antal(Sak::Bar) == 4
+                && c[0].mer.antal(Sak::Bris) == 6
+                && c[0].vmer.fyrar == [IVEN]
+        });
+        assert_eq!(c[0].id, player_id);
+        assert!(c[0].journal.minnen.contains(&Spar::Vatten));
+        assert_eq!(c[1].omlogg, 0);
+        rejected(&mut c, IVEN, "arbete_klart");
+        assert_eq!(c[1].mer.antal(Sak::Bar), 5);
+        assert_eq!(c[1].mer.antal(Sak::Bris), 0);
+    }
+    {
+        let server = world.start(None);
+        let mut c = [server.login("Petal"), server.login(PLAYER)];
+        until(&mut c, "lamp after restart", |c| {
+            c.iter().all(|s| s.vmer.fyrar == [IVEN])
+        });
+        assert!(c[0].journal.aktiva.is_empty() && c[0].journal.klara.is_empty());
+        assert!(!c[0].journal.minnen.contains(&Spar::Vatten));
+        assert_eq!(c[1].id, player_id);
+        assert_eq!(c[1].journal.aktiva, [MARA]);
+        assert_eq!(c[1].journal.klara, [IVEN]);
+        assert_eq!(c[1].mer.antal(Sak::Bar), 4);
+        assert_eq!(c[1].mer.antal(Sak::Bris), 6);
+
+        // A lit lamp does not close Iven's request for a new traveller.
+        talk(&mut c, IVEN);
+        accept(&mut c, IVEN);
+        rejected(&mut c, IVEN, "arbete_saknas");
+        fill_bottle(&mut c);
+        talk(&mut c, IVEN);
+        c[0].kmd(Kmd::Arbete {
+            nr: IVEN,
+            svar: Svar::Varor,
+        });
+        until(&mut c, "independent reward in kind", |c| {
+            c[0].journal.klara == [IVEN] && c[0].mer.antal(Sak::Tra) == 2 && c[0].mer.antal(Sak::Bar) == 4
+        });
+        rejected(&mut c, IVEN, "arbete_klart");
+        assert!(c.iter().all(|s| s.vmer.fyrar == [IVEN]));
+
+        // Petal rings the bell while Perry listens. Perry has never flown.
+        walk(&mut c, vec3(115., 330., 307.));
+        ring_bell(&mut c);
+        c.swap(0, 1);
+        assert!(!c[0].journal.minnen.contains(&Spar::Stig));
+        walk(&mut c, vec3(121., 330., 307.));
+        talk(&mut c, MARA);
+        c[0].kmd(Kmd::Arbete {
+            nr: MARA,
+            svar: Svar::Lamna,
+        });
+        until(&mut c, "second lamp for both travellers", |c| {
+            c.iter().all(|s| s.vmer.fyrar == [IVEN, MARA]) && c[0].mer.antal(Sak::Bris) == 14
+        });
+    }
+    let server = world.start(None);
+    let mut c = [server.login(PLAYER), server.login("Petal")];
+    until(&mut c, "both lights after restart", |c| {
+        c.iter().all(|s| s.vmer.fyrar == [IVEN, MARA])
+    });
+    assert_eq!(c[0].journal.klara, [IVEN, MARA]);
+    assert_eq!(c[1].journal.klara, [IVEN]);
+    assert!(
+        c.iter()
+            .all(|s| s.journal.aktiva.is_empty() && s.mer.antal(Sak::Bar) == 4)
+    );
+    assert_eq!(c[0].mer.antal(Sak::Bris), 14);
+    assert_eq!(c[0].mer.antal(Sak::Tra), 0);
+    assert_eq!(c[1].mer.antal(Sak::Bris), 0);
+    assert_eq!(c[1].mer.antal(Sak::Tra), 2);
+    drop(server);
+    world.audit();
+}
+
+#[test]
+fn a_pre_journal_character_can_keep_two_jobs_through_restart() {
+    let mut world = Fixture::new();
+    let (id, position, inventory) = {
+        let server = world.start(None);
+        let mut s = server.login(PLAYER);
+        walk(from_mut(&mut s), vec3(110., 330., 314.));
+        s.kmd(Kmd::ValjFolk(3));
+        wait(&mut s, "character choice", |s| s.mer.valt && s.mer.folk == 3);
+        (s.id, s.jag.kropp.pos, s.mer.saker)
+    };
+    {
+        // Recreate the pre-journal schema on this disposable save. Do not set
+        // progress, position, allegiance or balances in the fixture.
+        let db = rusqlite::Connection::open(world.0.join("wayside.db")).unwrap();
+        let rows = db
+            .execute(
+                "UPDATE kar SET data = json_remove(data, '$.journal')
+             WHERE namn = ?1 AND json_type(data, '$.journal') = 'object'",
+                [PLAYER],
+            )
+            .unwrap();
+        assert_eq!(rows, 1);
+    }
+    {
+        let server = world.start(None);
+        let mut c = [server.login(PLAYER)];
+        assert_eq!(c[0].id, id);
+        assert!(c[0].mer.valt && c[0].mer.folk == 3);
+        assert_eq!(c[0].mer.saker, inventory);
+        assert!(c[0].jag.kropp.pos.distance(position) < 0.65);
+        assert_eq!(c[0].journal, karna::uppdrag::Journal::default());
+        talk(&mut c, IVEN);
+        accept(&mut c, IVEN);
+        fill_bottle(&mut c);
+        walk(&mut c, vec3(121., 330., 307.));
+        talk(&mut c, MARA);
+        accept(&mut c, MARA);
+    }
+    {
+        let server = world.start(None);
+        let mut c = [server.login(PLAYER)];
+        assert_eq!(c[0].id, id);
+        assert_eq!(c[0].journal.aktiva, [IVEN, MARA]);
+        assert!(c[0].journal.klara.is_empty());
+        assert!(c[0].journal.minnen.contains(&Spar::Vatten));
+        assert_eq!(c[0].mer.saker, inventory);
+        c[0].kmd(Kmd::Arbete {
+            nr: MARA,
+            svar: Svar::Avsta,
+        });
+        until(&mut c, "keeping one job", |c| c[0].journal.aktiva == [IVEN]);
+        walk(&mut c, vec3(121., 330., 307.));
+        talk(&mut c, IVEN);
+        // Two clicks in the same send cycle must debit and pay exactly once.
+        for _ in 0..2 {
+            c[0].kmd(Kmd::Arbete {
+                nr: IVEN,
+                svar: Svar::Lamna,
+            });
+        }
+        until(&mut c, "one receipt and one refusal", |c| {
+            c[0].journal.klara == [IVEN]
+                && c[0].mer.antal(Sak::Bris) == 6
+                && c[0]
+                    .ut
+                    .iter()
+                    .any(|m| matches!(m, TillKlient::Nej(reason) if reason == "arbete_klart"))
+        });
+    }
+    {
+        let server = world.start(None);
+        let s = server.login(PLAYER);
+        assert_eq!(s.id, id);
+        assert!(s.mer.valt && s.mer.folk == 3);
+        assert_eq!(s.journal.klara, [IVEN]);
+        assert!(s.journal.aktiva.is_empty());
+        assert!(s.journal.minnen.contains(&Spar::Motte(MARA)));
+        assert_eq!(s.mer.antal(Sak::Bris), 6);
+        assert_eq!(s.mer.antal(Sak::Bar), 4);
+    }
+    world.audit();
 }

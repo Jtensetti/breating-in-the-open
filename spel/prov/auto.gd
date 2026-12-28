@@ -21,6 +21,7 @@ func _ready() -> void:
 		"bilder": bilder.call_deferred()
 		"meny": meny.call_deferred()
 		"hav": hav.call_deferred()
+		"coast": _coast.call_deferred()
 		"arbete": arbete.call_deferred()
 		"origins": origins.call_deferred()
 		"lek": lek.call_deferred()
@@ -378,6 +379,9 @@ func norr() -> void:
 			return
 	print("NORTH %s: %d of %d checks" % ["DONE" if antal_fel == 0 else "FAILED", antal_krav - antal_fel, antal_krav])
 	spel.avsluta(0 if antal_fel == 0 else 1)
+
+func _coast() -> void:
+	await load("res://prov/coast.gd").new().run(self)
 
 func hav() -> void:
 	await load("res://prov/hav.gd").kor(self)

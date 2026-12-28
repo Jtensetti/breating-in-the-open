@@ -569,68 +569,6 @@ pub(super) fn radial(i: usize) -> Vec3 {
     vec3(a.cos(), 0., a.sin())
 }
 
-/// Lager av kalksten och skiffer, med förkastningar som fortsätter
-/// från den torviga ovankanten ned till kölen. Origo på gångytan.
-pub fn o(r: f32, fro: i32, fjarr: bool) -> Nat {
-    use karna::brus::hash;
-    let mut b = B::ny();
-    b.ton = 0.083;
-    let sl = |i: usize, k| hash((i % SEGMENT) as i32, fro * 71 + k);
-    let djup = karna::varld::klippdjup(r, fro as usize);
-    let bredd_i = |i| {
-        let v = radial(i);
-        karna::varld::strandradie(fro as usize, karna::vec2(v.x,v.z))
-    };
-    let q = |i: usize, j: usize| {
-        let r = bredd_i(i);
-        let veck = 0.45 * sl(i % SEGMENT / 3 * 3, 5) + 0.55 * sl(i, 2);
-        let (djupandel, bredd) = match j {
-            0 => return radial(i)*r + Vec3::Y*0.03,
-            1 => ((0.24 + 0.52 * sl(i, 6))/djup, 1.),
-            2 => ((1.1 + 0.65 * sl(i, 1))/djup, 0.99),
-            3..=7 => karna::varld::KLIPPA[j-2],
-            _ => return -Vec3::Y*djup,
-        };
-        let variation = if j >= 7 { 0. } else { (veck-0.5) * 0.078 * r.min(17.) };
-        radial(i) * (r*bredd + variation) - Vec3::Y * (djup * djupandel)
-    };
-    for i in 0..SEGMENT {
-        let kulor = [0x9ea93d, 0x7d8f46, 0xd1ae80, 0xb5a290, 0x91888a, 0x777a8b, 0x676983];
-        let skarv = [0x69823a, 0x58683f, 0x887575, 0x817480, 0x716985, 0x555c76, 0x48526b];
-        for j in 0..7 {
-            b.f(if sl(i, 10) < 0.37 { skarv[j] } else { kulor[j] });
-            b.fyr(q(i, j+1), q(i+1, j+1), q(i+1, j), q(i, j));
-        }
-        b.f(0x48526b).tri(q(i,8),q(i+1,7),q(i,7));
-        if fjarr { continue; }
-        let v = radial(i);
-        let r = bredd_i(i);
-        if sl(i, 8) < 0.65 {
-            // Bryt silhuetten med utskjutande kantsten och rötter.
-            let h = 0.11 + 0.49 * sl(i, 9);
-            let fot = v * r * (0.87 + 0.04 * sl(i, 11));
-            let spets = v * (karna::varld::klippradie(r, h + 0.16) + 0.63) - Vec3::Y * (djup * (h + 0.16));
-            b.f(if i%3 == 0 {0xb7ada0} else {0x858591})
-                .ror(spets, fot - Vec3::Y * 0.8, 0.12, r*0.095, 5);
-            b.f(if i%3 == 0 {0xc1b345} else {0x84963c})
-                .klot(v * r * 0.974 - Vec3::Y * 0.12, vec3(0.94, 0.35, 0.91), 0, 0.26);
-        }
-        if sl(i, 12) < 0.33 {
-            let rot = q(i,1) + v * 0.08;
-            let langd = 1.4 + sl(i,13).powi(2) * r * 0.49;
-            let spets = rot - Vec3::Y * langd + v * 0.21;
-            b.f(0x668442).ror(rot, spets, 0.18, 0.024, 4);
-            for k in 0..6 {
-                let t = (k as f32 + 0.4) / 6.;
-                let p = rot.lerp(spets, t) + v.cross(Vec3::Y) * (0.13 * (-1.0_f32).powi(k));
-                b.f(if k%2 == 0 { 0x83973b } else { 0x607a42 })
-                    .klot(p, vec3(0.36, 0.55, 0.36) * (1.-0.68*t), 0, 0.19);
-            }
-        }
-    }
-    b.nat
-}
-
 /// Vandrande berg: en ö på ben som går genom landskapet. Origo är ryggens topp.
 pub fn berg() -> Nat {
     let mut b = B::ny(); fyrben(&mut b, 0x7a736a, 0x5a544c, 14.0, 5.2, 4.6, -4.6, 1.7);

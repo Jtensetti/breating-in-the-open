@@ -1,11 +1,11 @@
 //! Each island belongs to the tile containing its center. Workers
 //! prepare the cliffs, turf and flowers before Godot receives the meshes.
-use crate::bygg::Nat;
-use crate::modeller::{self, SEGMENT, radial};
+mod cliffs;
+use crate::modeller::{SEGMENT, radial};
 use crate::terrang::{Order, RUTA, markfarg};
 use crate::{
     Varldsvy, bar_stig,
-    rita::{self, Grupp, plats, v3},
+    rita::{self, plats, v3},
 };
 use godot::classes::{
     MeshInstance3D, MultiMesh, MultiMeshInstance3D, geometry_instance_3d::ShadowCastingSetting,
@@ -21,7 +21,6 @@ use std::sync::OnceLock;
 
 pub struct Himmelo {
     mitt: Vec3,
-    klippa: Nat,
     p: Vec<Vec3>,
     n: Vec<Vec3>,
     f: Vec<[f32; 4]>,
@@ -59,7 +58,6 @@ fn form(i: usize, fjarr: bool) -> Himmelo {
     let n = 1 + ringar * SEGMENT;
     let mut o = Himmelo {
         mitt: vec3(x, y, z),
-        klippa: modeller::o(r, i as i32, fjarr),
         p: Vec::with_capacity(n),
         n: Vec::with_capacity(n),
         f: Vec::with_capacity(n),
@@ -97,6 +95,7 @@ fn form(i: usize, fjarr: bool) -> Himmelo {
             }
         }
     }
+    cliffs::append(&mut o, i, fjarr);
     if !fjarr {
         o.gras = ang(i);
     }
@@ -147,23 +146,7 @@ fn ang(i: usize) -> Vec<f32> {
 impl Varldsvy {
     pub(super) fn himmelo(&self, rot: &mut Gd<Node3D>, o: Himmelo, lod: u8) {
         let p = o.mitt;
-        let mut g = Grupp::ny(
-            rot,
-            &rita::nat(&o.klippa),
-            self.figur_mat.as_ref().unwrap(),
-            lod < 2,
-        );
-        let (mut lo, mut hi) = (Vec3::splat(f32::MAX), Vec3::splat(f32::MIN));
-        for &q in &o.klippa.p {
-            lo = lo.min(q);
-            hi = hi.max(q);
-        }
-        g.nod.set_custom_aabb(godot::builtin::Aabb::new(
-            v3(p + lo - Vec3::ONE),
-            v3(hi - lo + Vec3::splat(2.)),
-        ));
-        g.lagg(p, 0., 1., [1., 1., 1., 0.3], [0., 0., 200., 0.]);
-        g.skicka();
+        // The turf and the cliff share one static mesh, material and bound.
         let mut m = MeshInstance3D::new_alloc();
         m.set_mesh(&rita::yta(&o.p, Some(&o.n), &o.f, Some(&o.ix)));
         m.set_material_override(self.mark_mat.as_ref().unwrap());
@@ -196,6 +179,7 @@ impl Varldsvy {
 #[cfg(test)]
 mod prov {
     use super::*;
+    use crate::modeller;
     #[test]
     fn vardagsmark_och_fjarrvy_foljer_klippan() {
         for i in [0, 11, 12, 14, 15, 16, 19, 21, 58, 77, 122, 155, 175] {
@@ -203,19 +187,32 @@ mod prov {
                 let o = form(i, fjarr);
                 assert_eq!(o.p.len(), o.n.len());
                 assert_eq!(o.p.len(), o.f.len());
-                assert!(o.n.iter().all(|n| n.is_normalized() && n.y > 0.));
-                for (j, p) in o.p.iter().enumerate() {
+                let rings = if fjarr {
+                    5
+                } else {
+                    (OAR[i].3 * 0.58).ceil() as usize
+                };
+                let turf = 1 + SEGMENT * rings;
+                assert!(o.n[..turf].iter().all(|n| n.is_normalized() && n.y > 0.));
+                for (j, p) in o.p[..turf].iter().enumerate() {
                     let q = vec2(p.x, p.z);
-                    if j >= o.p.len() - SEGMENT {
+                    if j >= turf - SEGMENT {
                         assert!((strandradie(i, q) - q.length()).abs() < 0.001);
                         assert!((p.y - 0.03).abs() < 0.001);
-                        assert!(o.klippa.p.contains(p));
+                        // One rim index serves both top and wall, including the wrap.
+                        let k = (j + 1 - (turf - SEGMENT)) % SEGMENT + turf - SEGMENT;
+                        let seam = &o.ix[3 * SEGMENT * (2 * rings - 1)..];
+                        assert!(
+                            seam.chunks_exact(3).any(|tri| {
+                                tri.contains(&(j as i32)) && tri.contains(&(k as i32))
+                            })
+                        );
                     } else {
                         let y = o_hojd(o.mitt + *p).unwrap();
                         assert!((y - o.mitt.y - p.y + 0.03).abs() < 0.001);
                     }
                 }
-                for tri in o.ix.chunks_exact(3) {
+                for tri in o.ix[..3 * SEGMENT * (2 * rings - 1)].chunks_exact(3) {
                     let [a, b, c] = [0, 1, 2].map(|j| o.p[tri[j] as usize]);
                     assert!((b - a).cross(c - a).y < 0.);
                 }

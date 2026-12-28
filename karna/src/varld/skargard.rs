@@ -680,13 +680,16 @@ pub(super) fn utrusta(v: &mut Vec<(bool, Obj)>) {
 }
 
 #[cfg(test)]
+mod journeys;
+
+#[cfg(test)]
 mod prov {
     use super::*;
     use crate::instans::Rum;
     use crate::kropp::{Indata, Kropp, Lage, MANNISKA, Omgivning, knapp, steg};
     use crate::varld::{Varld, YTTRE, o_hojd, vind};
 
-    fn landning(i: usize) -> Vec3 {
+    pub(super) fn landning(i: usize) -> Vec3 {
         let (x, z, y, r) = OAR[i];
         let (dx, dz) = match i {
             0 => (0., -11.),

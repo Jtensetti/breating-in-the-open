@@ -7,6 +7,8 @@ use karna::varld::{Obj, Objekt, by};
 use karna::{Vec3, vec2, vec3};
 use std::f32::consts::{FRAC_PI_4, FRAC_PI_8, TAU};
 
+mod workshops;
+
 pub(crate) const FIRST: u8 = 10;
 const STRIDE: u8 = 6; // Home, second workshop, village landmark. Two LODs each.
 const KETTLE: usize = 0;
@@ -85,8 +87,18 @@ pub(super) fn build(b: &mut B, sort: Objekt, detail: u32) {
         1.
     };
     roof(b, home, rise, close);
+    let workshop = home != KETTLE;
+    if workshop {
+        workshops::eaves(b, home, variant == 2, close);
+        if close {
+            workshops::footing(b, home);
+        }
+    }
     for face in 0..8 {
         b.med(M4::ry(face as f32 * FRAC_PI_4), |b| {
+            if close && workshop {
+                workshops::weather(b, home, face);
+            }
             if close {
                 b.f(wood).lada(vec3(0.98, 1.28, 2.36), 0.075, 0.88, 0.078);
                 b.f(PLINTH[home])
@@ -98,6 +110,8 @@ pub(super) fn build(b: &mut B, sort: Objekt, detail: u32) {
                 window(b, home, close);
             } else if close && face == 1 {
                 trade(b, home, variant == 2);
+            } else if face == 7 && workshop {
+                workshops::bay(b, sort, home, variant == 1, close);
             } else if close {
                 b.f(wood).ror(
                     vec3(-0.88, 0.5, 2.4),

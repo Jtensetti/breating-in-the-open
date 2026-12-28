@@ -117,10 +117,16 @@ impl Hjarta {
 
     /// `redo`: skriv REDO först när en process har tagit hand om världen. Innan dess finns inget att logga in i.
     pub fn kor(&mut self, slut: Arc<AtomicBool>, mut redo: Option<u16>) {
+        let embedded_worker = redo.is_some() && crate::tal("--noder", 1) == 1;
         let (mut sek, mut lang) = (Instant::now(), Instant::now());
         while !slut.load(Ordering::Relaxed) {
-            let mut n = 0;
-            if let Ok(m) = self.ko.recv_timeout(Duration::from_millis(8)) { self.ta(m); n += 1; while n < 4000 { match self.ko.try_recv() { Ok(m) => { self.ta(m); n += 1; } Err(_) => break } } }
+            if let Ok(m) = self.ko.recv_timeout(Duration::from_millis(8)) {
+                self.ta(m, &slut);
+                for _ in 1..4000 {
+                    let Ok(m) = self.ko.try_recv() else { break };
+                    self.ta(m, &slut);
+                }
+            }
             if !self.agare.is_empty() && let Some(p) = redo.take() { println!("READY {p}"); }
             if sek.elapsed().as_millis() >= 1000 { let dt = sek.elapsed().as_secs_f32() * self.val.tempo as f32; sek = Instant::now(); self.sekund(dt); }
             if lang.elapsed().as_secs() >= 5 { lang = Instant::now(); self.balansera(false); let t = self.tid(); self.bok.spara("tid", &t.to_string()); self.andrat.insert("samhalle"); self.andrat.insert("strand_v1"); }
@@ -135,6 +141,19 @@ impl Hjarta {
             self.spola();
             self.udp_ut();
         }
+        if embedded_worker {
+            // The worker shares our stop flag. Its IPC reader queues EOF after
+            // the final positions and any earlier actions. Ignore new logins.
+            // Leave time for SQLite before the parent watchdog fires at 800 ms.
+            let deadline = Instant::now() + Duration::from_millis(500);
+            while !self.noder.is_empty() && Instant::now() < deadline {
+                let Ok(event) = self.ko.recv_timeout(deadline.saturating_duration_since(Instant::now())) else { break };
+                self.ta(event, &slut);
+            }
+        }
+        // A periodic position change of one metre or less updates memory
+        // without scheduling a write. Include it in the final transaction.
+        for k in self.kar.values_mut().filter(|k| k.inne) { k.smutsig = true; }
         self.bok.spara("tid", &self.tid().to_string());
         self.andrat.insert("samhalle");
         self.andrat.insert("strand_v1");
@@ -216,11 +235,15 @@ impl Hjarta {
     }
 
     // ---- Inkommande ----
-    fn ta(&mut self, h: H) {
+    fn ta(&mut self, h: H, stopping: &AtomicBool) {
         match h {
+            H::Nod(k, Some(m)) => self.fran_nod(k, m),
+            // The pipe may close during the last normal batch. Do not start
+            // new sessions or report a planned worker exit as a failure.
+            H::Nod(k, None) if stopping.load(Ordering::Relaxed) => { self.noder.remove(&k); }
+            _ if stopping.load(Ordering::Relaxed) => {}
             H::NyNod(k, r) => { r.skicka(&FranHjarta::Klocka { tid: self.tid(), tempo: self.val.tempo }); self.noder_vantar(k, r); }
             H::Nod(k, None) => self.nod_bort(k),
-            H::Nod(k, Some(m)) => self.fran_nod(k, m),
             H::Udp(a, p) => self.udp_in(a, p),
         }
     }
@@ -661,6 +684,14 @@ fn ohex<const N: usize>(s: &str) -> Option<[u8; N]> { if s.len() != N * 2 || !s.
 #[cfg(test)]
 mod test {
     use super::*;
+    #[test]
+    fn previous_cliff_prediction_cannot_join_new_physics() {
+        let mut h = Hjarta::ny(crate::val(0, ":memory:".into())).unwrap();
+        for origin in 0..=4 {
+            assert_eq!(h.logga("Lark", "test-world", 4, None, origin).unwrap_err(), "fel_version");
+        }
+        assert!(h.kar.is_empty() && h.hitta("Lark").is_none());
+    }
     #[test]
     fn birthplace_is_bounded_and_only_applied_on_first_login() {
         let mut h = Hjarta::ny(crate::val(0, ":memory:".into())).unwrap();

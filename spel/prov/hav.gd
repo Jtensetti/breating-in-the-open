@@ -85,7 +85,25 @@ static func hearth_crossing(prov: Node, grate: Vector3) -> void:
 	prov.krav("embers within reach at Reedwake", game.varld.material_nu() == 1)
 	await _flyg(prov,fire,Vector3(163.,324.,264.5),"hearth",true)
 	prov.krav("crossed on fire alone while the grates were quiet", game.forut.lage == 0 and not prov._jobb(9).aktiv)
+	if prov.val.has("revisit"):
+		var traveller: int = game.forut.id
+		var vent := Vector3(161.2,324.,260.2)
+		await prov._walk_square(vent,0.9)
+		await _flyg(prov,vent,Vector3(120.,330.,289.),"home")
+		await prov._walk_square(Vector3(110.,330.,311.),1.,16.)
+		prov.styr({"dir":Vector2.ZERO,"yaw":3.235,"pitch":-0.10,"knappar":0})
+		await prov.vanta(0.35)
+		await prov.bild("bridge_return")
+		prov._mat_borja()
+		await prov._walk_square(Vector3(108.,330.,271.),1.,16.)
+		prov._mat_slut("across the bridge on return")
+		prov.krav("returned unpledged to the same bridge",game.forut.id == traveller and not game.mer.valt and prov.fall == 0 and absf(game.varld.pos().y - 330.) < 0.6)
 	print("HEARTH %s: %d of %d checks" % ["DONE" if prov.antal_fel == 0 else "FAILED", prov.antal_krav-prov.antal_fel,prov.antal_krav])
+	if prov.val.has("tour") and prov.antal_fel == 0:
+		game.lamna_varlden()
+		prov.antal_krav = 0
+		await prov.origins()
+		return
 	game.avsluta(0 if prov.antal_fel == 0 else 1)
 
 ## Use the armor test's resource query to find the nearest rock.

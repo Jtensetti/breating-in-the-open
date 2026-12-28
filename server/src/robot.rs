@@ -1,4 +1,5 @@
 //! Robotspelare. De går genom exakt samma klientkod och nät som människor. Inget genvägar in i servern.
+mod g07;
 use crate::{arg, flagga};
 use karna::brus::Slump;
 use karna::data::*;
@@ -25,15 +26,19 @@ pub fn starta(a: &[String]) -> Barn {
 pub fn sv(a: &str) -> Vec<String> { a.split_whitespace().map(String::from).collect() }
 pub fn provfil(n: &str) -> String { let f = std::env::temp_dir().join(format!("bio-prov-{}-{n}.varld", std::process::id())); for e in ["", "-wal", "-shm"] { let _ = std::fs::remove_file(format!("{}{e}", f.display())); } f.display().to_string() }
 
-pub struct Robot { pub s: Session, pub h: Hjarna, pub steg: u64, pub ind: karna::kropp::Indata, pub valt: bool, pub mottaget: Vec<TillKlient>, /** Styrs för hand i stället för av hjärnan. */ pub hand: Option<karna::kropp::Indata> }
+pub struct Robot { trial: Option<g07::Trial>, pub s: Session, pub h: Hjarna, pub steg: u64, pub ind: karna::kropp::Indata, pub valt: bool, pub mottaget: Vec<TillKlient>, /** Styrs för hand i stället för av hjärnan. */ pub hand: Option<karna::kropp::Indata> }
 impl Robot {
-    pub fn ny(adr: &str, namn: &str, varld: Rc<Varld>, roll: u8) -> Self { let mut s = Session::ny(adr, namn, &format!("hemlig-{namn}"), varld).unwrap(); s.skicka_var = 2; Robot { s, h: Hjarna::ny(roll, namn.bytes().fold(7, |a, b| a * 31 + b as u64)), steg: 0, ind: Default::default(), valt: false, mottaget: vec![], hand: None } }
+    pub fn ny(adr: &str, namn: &str, varld: Rc<Varld>, roll: u8) -> Self { let mut s = Session::ny(adr, namn, &format!("hemlig-{namn}"), varld).unwrap(); s.skicka_var = 2; Robot { trial: None, s, h: Hjarna::ny(roll, namn.bytes().fold(7, |a, b| a * 31 + b as u64)), steg: 0, ind: Default::default(), valt: false, mottaget: vec![], hand: None } }
     /// Ett steg om 1/30 sekund. Tänker tio gånger i sekunden.
     pub fn varv(&mut self) {
         self.steg += 1;
         self.s.las();
+        if let Some(trial) = &mut self.trial { trial.observe(&self.s); }
         for m in self.s.ut.drain(..) { if self.mottaget.len() < 4000 { self.mottaget.push(m); } }
-        if self.s.fas == Fas::Inne && self.steg % 3 == 0 { self.ind = self.s.tank(&mut self.h, 0.1); }
+        if self.s.fas == Fas::Inne && self.steg % 3 == 0 {
+            self.ind = self.s.tank(&mut self.h, 0.1);
+            if let Some(trial) = &mut self.trial { trial.decide(&self.s, &mut self.ind); }
+        }
         if let Some(h) = self.hand { self.ind = h; if self.steg % 4 < 2 { self.ind.knappar &= !karna::kropp::knapp::SLAG; } }
         let i = self.ind; self.s.steg(i);
     }
@@ -69,6 +74,10 @@ fn rumprov() -> bool {
     let port: u16 = tal("--port", 7900);
     let f = provfil(&format!("rum{mall}-{n}"));
     let fyll: u8 = tal("--fyll", 0);
+    let trial = match g07::options(mall, n, fyll) {
+        Ok(trial) => trial,
+        Err(message) => { eprintln!("G-07: {message}"); return false; }
+    };
     let namn = |i: usize| format!("Prov{}", (b'A' + i as u8) as char);
     let ingang = if mall == 8 { let m = REGION[2].mitt; let q = m - m.normalize() * 27.0; vec3(q.x, hojd_under(q.x, q.y) + 0.5, q.y) } else { let m = if mall < 4 { dungeon(mall) } else { REGION[mall - 4].mitt }; hojdpunkt(m - m.normalize() * 11.0) };
     forbered(&f, &(0..n).map(|i| Figur { namn: namn(i), folk: (i % 4) as u8, pos: ingang + vec3((i % 4) as f32 * 0.8, 0.3, (i / 4) as f32 * 0.8), utr: Some(((i % 4) as u8, if mall >= 4 { 1 } else { 0 })), fron: 6, bris: 50, valt: true }).collect::<Vec<_>>());
@@ -83,7 +92,7 @@ fn rumprov() -> bool {
     if !vanta(&mut rs, 5.0, |r| r.iter().all(|r| r.s.mer.grupp.len() == n || n == 1)) { println!("gruppen blev inte hel"); return false; }
     rs[0].s.kmd(Kmd::GaIn { fyll });
     if !vanta(&mut rs, 8.0, |r| r.iter().all(|r| r.s.mall == Some(mall as u8))) { println!("kom inte in: {:?}", rs.iter().map(|r| (r.s.mall, r.s.jag.kropp.pos)).collect::<Vec<_>>()); return false; }
-    for r in &mut rs { r.h.mal = Mal::Rensa; r.mottaget.clear(); }
+    for r in &mut rs { r.h.mal = Mal::Rensa; r.mottaget.clear(); r.trial = trial.map(g07::Trial::new); }
     let t = Instant::now(); let mut sist = Instant::now(); let mut doda = 0; let mut nere = vec![false; n];
     let tyst = flagga("--tyst");
     let visa_arbete = flagga("--arbete");
@@ -106,6 +115,11 @@ fn rumprov() -> bool {
         if !tyst && sist.elapsed().as_secs() >= 10 { sist = Instant::now(); let r = &rs[0]; let kvar: HashMap<Sort, usize> = r.s.andra.values().filter(|g| g.r.hp > 0.0 && (g.ser.fientlig || g.ser.sort.knut() || g.ser.sort == Sort::Dorr)).fold(HashMap::new(), |mut m, g| { *m.entry(g.ser.sort).or_default() += 1; m }); if flagga("--mer") { for g in r.s.andra.values().filter(|g| g.ser.sort.boss()) { println!("    boss {:?} hp {:.2} flaggor {:b} sparr {:?} attack {:?}", g.r.pos, g.r.hp, g.r.flaggor & 63, g.r.sparr(), g.r.attack()); } for r in rs.iter() { println!("    {} dir {:?} knappar {:b} fast {} nere {} verktyg {} st {:?} mal {:?} {:?}", r.s.jag.kropp.pos, r.ind.dir, r.ind.knappar, r.s.jag.fast, r.s.jag.nere, r.s.jag.kit.valt, r.s.jag.st, r.h.mal, r.s.jag.kit.mangd); } } println!("  {:>3} s kvar {kvar:?} hp {:?} pos {:?} material {:?}", t.elapsed().as_secs(), rs.iter().map(|r| r.s.jag.hp as i32).collect::<Vec<_>>(), rs[0].s.jag.kropp.pos, rs.iter().map(|r| r.s.jag.kit.mangd).collect::<Vec<_>>()); }
         rs[0].mottaget.iter().any(|m| matches!(m, TillKlient::Sag { nyckel, .. } if nyckel == "starkare"))
     });
+    if let Some(mode) = trial {
+        println!("G-07 {} players={n} companions={fyll} seconds={} falls={doda} rtt_ms={:.0} loss_pct={:.0}",
+            MALLAR[mall].namn[0], t.elapsed().as_secs(), rs[0].s.rtt(), forlust * 100.);
+        return g07::report(mode, &rs, klar);
+    }
     println!("{} {} av {n} spelare (+{fyll}), {} s, {doda} fall, rtt {:.0} ms, förlust {:.0} %", if klar { "KLARAD" } else { "EJ KLARAD" }, MALLAR[mall].namn[0], t.elapsed().as_secs(), rs[0].s.rtt(), forlust * 100.0);
     klar
 }

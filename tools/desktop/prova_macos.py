@@ -27,6 +27,13 @@ PROV = {
 }
 
 
+EXPEDITIONS = {
+    "coast": (["coast", "tempo=4"], 12, "cold ground retires outside the active set"),
+    "revisit": (["norr", "hearth", "revisit"], 9, "returned unpledged to the same bridge"),
+    "south": (["hav", "south", "tempo=2"], 35, "Joby paid the same traveller"),
+}
+CASES = {**PROV, **EXPEDITIONS}
+
 # This route belongs to the test traveller. Players can choose another order.
 RESMAL = (
     "choosing a people", "arrived at Old Kettle", "cleared The Bellfoundry",
@@ -51,8 +58,9 @@ def hel_resa(logg):
 
 
 def godkant(namn, logg):
-    _, minst, slut = PROV[namn]
-    typ = {"klient": "CLIENT", "hav": "HAV", "arbete": "JOURNAL", "origins": "ORIGINS", "lek": "TOOLS", "norr": "NORTH", "hearth": "HEARTH"}.get(namn, "JOURNEY")
+    _, minst, slut = CASES[namn]
+    typ = {"klient": "CLIENT", "hav": "HAV", "arbete": "JOURNAL", "origins": "ORIGINS", "lek": "TOOLS", "norr": "NORTH", "hearth": "HEARTH",
+           "coast": "COAST", "revisit": "HEARTH", "south": "DETOUR"}.get(namn, "JOURNEY")
     resultat = re.findall(rf"^{typ} DONE: (\d+) of (\d+) checks$", logg, re.M)
     mandatory = {
         "lek": ["a fire teaches lift before meeting Orla", "the cooking fire lifts a wing before an ember is thrown"],
@@ -64,6 +72,29 @@ def godkant(namn, logg):
         return False
     if namn == "arbete" and "  ok  a fresh local world starts in morning light" not in logg.splitlines():
         return False
+    if namn in EXPEDITIONS:
+        labels = [line[6:] for line in logg.splitlines() if line.startswith("  ok  ")]
+        if len(labels) != minst or labels[-1] != slut or "lost connection" in logg:
+            return False
+        if namn == "coast":
+            ports = ["Greasewater", "Ladles", "Greasewater return"]
+            if [x.removeprefix("arrived on foot at ") for x in labels if x.startswith("arrived on foot at ")] != ports:
+                return False
+            if (labels.count("same traveller and position after server restart") != 2 or
+                    labels.count("no pledge or objective imposed on return") != 2 or
+                    "resident client terrain stays local" not in labels or
+                    "server samples include active and populated cells" not in labels or
+                    "continuous road and both crossings of the district boundary" not in labels or
+                    "unpledged arrival at Old Kettle" not in labels or "fell at " in logg):
+                return False
+        else:
+            legs = 14 if namn == "south" else 2
+            needed = (["inspected the right landmark"] * 2 + ["accepted the pie investigation",
+                       "the table is only part of the story", "the roost explains the missing pie",
+                       "no assignment before meeting Joby"] if namn == "south" else mandatory["hearth"][:3] +
+                      [PROV["hearth"][2]])
+            if sorted(labels[:-1]) != sorted(needed + ["gained altitude on the wing", "landed without taking damage"] * legs):
+                return False
     if namn == "origins":
         # All four villages need a real solution. Only Old Kettle needs a cooked meal.
         required = {
@@ -120,7 +151,7 @@ def kor(program, hem, namn):
     katalog.mkdir()
     env = dict(os.environ, HOME=str(katalog), CFFIXED_USER_HOME=str(katalog))
     hela = namn == "genomspelning"
-    argument = [namn, "tempo=4"] if hela else PROV[namn][0]
+    argument = [namn, "tempo=4"] if hela else CASES[namn][0]
     kommando = [program, "--headless", "--audio-driver", "Dummy", "--", *argument]
     if hela:
         svar = langkorning(kommando, katalog, env)
@@ -140,7 +171,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("arkiv", metavar="archive", type=Path, help="A local Veyr-Stage-2-macOS.zip. This runs the game.")
     parser.add_argument("--parallellt", action="store_true", help="Run tests in parallel.")
-    parser.add_argument("--bara-genomspelning", action="store_true", help="Run only the complete four-pillar journey at four times speed.")
+    route = parser.add_mutually_exclusive_group()
+    route.add_argument("--expeditions", action="store_true", help="Run the coast and two return flights with fresh saves.")
+    route.add_argument("--bara-genomspelning", action="store_true", help="Run only the complete four-pillar journey at four times speed.")
     args = parser.parse_args()
     if sys.platform != "darwin":
         parser.error("This test requires macOS.")
@@ -157,7 +190,7 @@ def main():
         if args.bara_genomspelning:
             return 0 if kor(program, rot, "genomspelning") else 1
         with ThreadPoolExecutor(max_workers=3 if args.parallellt else 1) as pool:
-            jobb = {n: pool.submit(kor, program, rot, n) for n in PROV}
+            jobb = {n: pool.submit(kor, program, rot, n) for n in (EXPEDITIONS if args.expeditions else PROV)}
             utfall = {n: jobb[n].result() for n in PROV}
         for n, ok in utfall.items():
             print(n, "OK" if ok else "FAIL")

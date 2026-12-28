@@ -118,3 +118,7 @@ python3 tools/desktop/steam_preview.py build build/steam-preview \
 The script reads the packages, rejects saved worlds, logs and hidden files among other things, and requires a new target directory. Review all files manually before any distribution. The generated definitions use absolute paths, a separate depot for each system and `Preview` set to 1. No release branch is specified. The script uses no accounts, uploads or Steam commands. [SteamPipe](https://partner.steamgames.com/doc/sdk/uploading) describes how an authorised builder can later check such a definition against the actual partner configuration. Verify installation paths, launch options and executability after delivery by the store.
 
 **Tests on Linux.** Two tests in [test_steam_preview.py](test_steam_preview.py) check depot mappings, preview mode and error paths with synthetic packages. Run all tests with `python3 -B -m unittest discover -s tools/desktop -v`. A real AppID, SteamPipe and installation from Steam have not been tested.
+
+## Longer journeys
+
+Run `python3 tools/desktop/prova_macos.py --expeditions --parallellt build/macos-17/Veyr-Stage-2-macOS.zip` with the path to your archive. Each expedition gets a separate temporary home and world. The coastal walk restarts at both ports. The return flight crosses on a cooking fire, and the longer journey south follows Joby’s missing pie. Omit `--parallellt` to run the three in sequence.

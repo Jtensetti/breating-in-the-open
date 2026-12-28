@@ -72,17 +72,31 @@ impl Nod {
     }
     pub fn kor(&mut self, slut: Arc<std::sync::atomic::AtomicBool>) {
         let mut nasta = Instant::now();
+        // Local opt-in profiling. No player names, positions or world data.
+        let mut samples = crate::arg("--stream-samples").and_then(|path| {
+            std::fs::OpenOptions::new().create(true).append(true).open(path).ok()
+        });
         while !slut.load(std::sync::atomic::Ordering::Relaxed) {
             let steg = Duration::from_secs_f64(1.0 / (HZ as f64 * self.tempo));
             let t = Instant::now();
             if t < nasta { std::thread::sleep(nasta - t); }
+            if slut.load(std::sync::atomic::Ordering::Relaxed) { break; }
             nasta += steg;
             if Instant::now() > nasta + steg * 8 { self.efter += 1; nasta = Instant::now(); }
             let t = Instant::now();
             self.varv();
             let ms = t.elapsed().as_secs_f32() * 1000.0;
             self.ms += (ms - self.ms) * 0.03; self.maxms = self.maxms.max(ms);
+            if let Some(file) = &mut samples && self.id != 0 && self.sim.tick % HZ as u64 == 0 {
+                use std::io::Write;
+                let _ = writeln!(file, "{} {} {} {}", self.sim.tick, self.vaken.len(),
+                    self.befolkad.len(), self.sim.varld.antal_bitar());
+            }
         }
+        // The parent pipe can close long before a disconnected client times
+        // out. Queue the last outdoor positions before closing the worker link.
+        for e in self.sim.v.iter().filter(|e| e.spelare()) { self.punkt(e); }
+        self.hjarta.take();
     }
     fn varv(&mut self) {
         self.anslut_hjarta();
@@ -510,11 +524,39 @@ impl Nod {
         let vagnar = self.sim.v.iter().filter(|e| e.vagn()).map(|e| e.id).collect();
         let maxms = std::mem::take(&mut self.maxms);
         self.till_h(TillHjarta::Laddning { ms: self.ms, maxms, efter: self.efter, byten: self.byten, varelser: self.sim.v.len() as u32, celler: celler.into_iter().collect(), narvaro, vagnar, rum: rum.into_iter().collect(), spelare: n });
-        // Glöm landskap som ingen är nära
-        if self.sim.varld.antal_bitar() > 9000 { self.sim.varld.glom(vec3(0.0, 0.0, 0.0), 0.0); }
+        // Four 32 m terrain chunks fit in one 64 m active cell. Keep a
+        // small margin between sweeps so crossing a border does not thrash.
+        prune_ground(&self.sim.varld, &self.vaken);
         let _ = &self.publik;
     }
 }
+fn prune_ground(world: &karna::varld::Varld, active: &HashSet<Cell>) {
+    if world.antal_bitar() <= active.len() * 4 + 128 { return; }
+    world.retain_ground(|under, p| active.contains(&Cell {
+        rum: 0, under, x: (p.x / CELL).floor() as i16, z: (p.y / CELL).floor() as i16,
+    }));
+}
+
+#[test]
+fn travelling_keeps_live_terrain_on_both_sides_of_zero_and_below() {
+    let v = karna::varld::Varld::ny();
+    let live = HashSet::from([
+        Cell { rum: 0, under: false, x: -1, z: 0 },
+        Cell { rum: 0, under: true, x: 0, z: -1 },
+    ]);
+    let west = v.bit(false, -1, 0);
+    let below = v.bit(true, 0, -2);
+    let old = v.bit(false, 0, -2);
+    for i in 0..200 { v.bit(false, i, 2); }
+    prune_ground(&v, &live);
+    assert_eq!(v.antal_bitar(), 2);
+    assert!(std::rc::Rc::ptr_eq(&west, &v.bit(false, -1, 0)));
+    assert!(std::rc::Rc::ptr_eq(&below, &v.bit(true, 0, -2)));
+    let rebuilt = v.bit(false, 0, -2);
+    assert!(!std::rc::Rc::ptr_eq(&old, &rebuilt));
+    assert_eq!(old.hojd(6., 9.), rebuilt.hojd(6., 9.));
+}
+
 /// Ownership slots from centre to edge, independent of world size.
 pub const RAND: i16 = 24;
 

@@ -679,22 +679,30 @@ impl Sim {
             return;
         }
         let p = e.k.pos;
-        if !s.mer.valt || p.y > 125.0 { e.k.pos = START; return; }
+        if p.y > 125.0 || (!s.mer.valt && (e.rum != 0 || ar_under(p.y))) {
+            e.k.pos = START;
+            return;
+        }
         if ar_under(p.y) {
             e.k.pos = if vec2(p.x, p.z).distance(NEDRE) < VALV_R { hissar()[1].1 }
                 else { vec3(0., hojd_under(0., 0.), 0.) };
             return;
         }
         let q = vec2(p.x, p.z);
-        // I krig vaknar man i fältlägret bakom sin egen sida av fronten, så att slaget lever vidare
-        if self.zon(e.rum, p) == Zon::Krig {
+        // Only pledged fighters have a field camp behind their own lines.
+        if s.mer.valt && self.zon(e.rum, p) == Zon::Krig {
             let hem = (by(s.mer.folk as usize % 4) - q).normalize_or_zero();
             let sida = vec2(-hem.y, hem.x) * ((e.id % 9) as f32 - 4.0) * 1.5;
             for d in [60.0, 75.0, 45.0, 90.0] { let m = q + hem * d + sida; let h = hojd(m.x, m.y); if h > 0.3 { e.k.pos = vec3(m.x, h + 0.3, m.y); return; } }
         }
-        // Annars närmaste trygga by: den egna eller den neutrala staden
-        let (a, b) = (by(s.mer.folk as usize % 4), LA);
-        let m = if q.distance(a) < q.distance(b) { a } else { b } + vec2(5.0, 6.0);
+        // Leth and the home villages protect their squares. Before a pledge
+        // every village can offer shelter, regardless of the character's origin.
+        let mut shelter = LA;
+        for i in 0..REGION.len() {
+            if s.mer.valt && i != s.mer.folk as usize % REGION.len() { continue; }
+            if q.distance(by(i)) < q.distance(shelter) { shelter = by(i); }
+        }
+        let m = shelter + vec2(5.0, 6.0);
         e.k.pos = vec3(m.x, hojd(m.x, m.y) + 0.3, m.y);
     }
 
@@ -1291,6 +1299,74 @@ fn matverkan(e: &mut Varelse, s: &mut Sp, sak: Sak) {
 mod test {
     use super::*;
     use crate::ipc::Mesh;
+
+    #[test]
+    fn surface_respawn_after_a_fatal_fall_keeps_an_unpledged_traveller_near_old_kettle() {
+        let mut sim = Sim::ny(0);
+        let road = by(0) + Vec2::Y * 230.;
+        let p = vec3(road.x, hojd(road.x, road.y) + 52., road.y);
+        assert_eq!(zon(0, p), Zon::Ytan);
+        let mut e = person(7, 0, p);
+        e.sp.as_mut().unwrap().mer.valt = false;
+        e.nystat(0.);
+        e.k.lage = Lage::Luft;
+        e.hp = e.maxhp;
+        sim.lagg_till(e);
+        for _ in 0..(5. / DT) as usize {
+            sim.steg();
+            if sim.v[0].sp.as_ref().unwrap().nere > 0. { break; }
+        }
+        assert_eq!(sim.v[0].hp, 0.);
+        assert!(sim.op.iter().any(|op| matches!(op, Op::Dod { offer: 7, .. })));
+        for _ in 0..(13. / DT) as usize { sim.steg(); }
+        let e = &sim.v[0];
+        let s = e.sp.as_ref().unwrap();
+        assert!(e.hp > 0. && s.nere == 0.);
+        assert!(!s.mer.valt);
+        assert_eq!(s.utepos, e.k.pos);
+        assert_eq!(zon(0, e.k.pos), Zon::Fred);
+        assert!(e.k.pos.distance(uppdrag::start(1).unwrap()) < 4., "{:?}", e.k);
+        assert_eq!(e.k.lage, Lage::Mark);
+    }
+
+    #[test]
+    fn surface_respawn_respects_pledges_and_other_layers() {
+        let mut sim = Sim::ny(0);
+        sim.oppna_rum(1, 0, 1, 0, 0, 0);
+        let mut wake = |p, pledged, room, duel| {
+            let mut e = person(7, 0, p);
+            e.rum = room;
+            let mut s = e.sp.take().unwrap();
+            s.mer.valt = pledged;
+            s.mer.duell = duel;
+            sim.vakna(&mut e, &mut s);
+            assert_eq!(s.mer.valt, pledged);
+            e.k.pos
+        };
+        let ground = |q: Vec2| vec3(q.x, hojd(q.x, q.y), q.y);
+        for place in (0..REGION.len()).map(by).chain([LA]) {
+            let p = wake(ground(place * 1.5), false, 0, 0);
+            assert!(vec2(p.x, p.z).distance(place) < 10.);
+            assert_eq!(zon(0, p), Zon::Fred);
+            assert!((p.y - hojd(p.x, p.z)).abs() < 0.5);
+        }
+        let west = ground(by(1));
+        assert!(wake(west, true, 0, 0).distance(ground(by(0))) < 10.);
+        assert_eq!(wake(west, false, 0, 11), west);
+        let front = ground(vec2(-270., 0.));
+        assert_eq!(zon(0, front), Zon::Krig);
+        assert!(wake(front, false, 0, 0).distance(ground(by(1))) < 10.);
+        assert!(wake(front, true, 0, 0).distance(front) < 100.);
+        for pledged in [true, false] {
+            assert_eq!(wake(hissar()[0].1, pledged, 0, 0), START);
+            assert!(wake(west, pledged, 1, 0).distance(Instans::ny(0).start) < 2.);
+        }
+        let shelter = hissar()[1].1;
+        let deep = shelter - Vec3::Z * (FICKA_R + 1.);
+        assert_eq!(wake(deep, false, 0, 0), START);
+        assert_eq!(wake(deep, true, 0, 0), shelter);
+    }
+
     #[test]
     fn blixten_traffar_var_och_en_hogst_en_gang() {
         let mut s = Sim::ny(0);

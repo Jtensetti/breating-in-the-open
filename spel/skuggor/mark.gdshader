@@ -32,8 +32,24 @@ void fragment() {
 		f = mix(f, a, gront * 0.78);
 	}
 	f *= 0.93 + stor * 0.14 + (n - 0.5) * 0.17 * nara;
-	// Branta sidor får lager i berget
-	if (brant > 0.0) { f = mix(f, f * (0.84 + 0.24 * brus(vec2(varld.y * 1.3 + stor * 3.0, 0.5))), brant); }
+	// Split the exposed rock along sloping beds. Project in world space so
+	// the seams hold still as an island changes detail or the wing banks.
+	if (brant > 0.0) {
+		float bed = varld.y * 0.69 + dot(varld.xz, vec2(0.13, -0.07)) + stor * 1.45;
+		f = mix(f, f * (0.84 + 0.24 * brus(vec2(bed * 1.9, 0.5))), brant);
+		if (varld.y > 120.0 && d < 220.0) {
+			float view = brant * (1.0 - smoothstep(90.0, 220.0, d));
+			float fault = brus(varld.xz * 0.57 + vec2(bed * 0.071, stor * 0.42));
+			float line = fract(bed + fault * 0.48);
+			float edge = 1.0 - smoothstep(0.0, 0.18, line);
+			float chip = smoothstep(0.87, 0.99, line) * smoothstep(0.35, 0.7, fault);
+			float seam = smoothstep(0.015, 0.25, abs(fault - 0.51));
+			float strata = 0.59 + 0.34 * seam + 0.18 * step(0.51, fault) - 0.18 * edge;
+			vec3 rock = f * strata + vec3(0.16, 0.11, 0.07) * chip;
+			rock = mix(rock, vec3(0.17, 0.17, 0.25), 0.28 * (1.0 - seam));
+			f = mix(f, rock, view);
+		}
+	}
 	// Den svala tonen på den här höjden gäller inte gräset, som annars blir limegrönt
 	float strand = smoothstep(328.0,330.0,varld.y)*(1.-smoothstep(330.,332.,varld.y)) * (1.0 - gront);
 	f *= mix(vec3(1.),mix(vec3(0.68,0.80,0.96),vec3(0.99,0.97,1.),smoothstep(0.2,0.79,stor)),strand);

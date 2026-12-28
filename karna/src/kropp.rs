@@ -109,7 +109,7 @@ impl Omgivning<'_> {
                         // The head meets the widest part of the cliff first.
                         // A sight line samples the profile at the intersection.
                         let h = klippdjup(rr, i);
-                        let radie = klippradie(strandradie(i,q), (y - p.y - hojd) / h);
+                        let radie = cliff_radius(i,q, (y - p.y - hojd) / h);
                         if q.length_squared() < (radie+r).powi(2) { ut.push(Hinder::cyl(x, z, radie, y - h, y)); }
                     });
                 }
@@ -424,7 +424,7 @@ mod himlaoar {
         let (x,z,y,r) = OAR[13];
         let h = klippdjup(r,13);
         let mut k = Kropp {
-            pos: vec3(x + klippradie(r,0.89) + MANNISKA.r, y - h*0.89 - MANNISKA.h, z),
+            pos: vec3(x + cliff_radius(13,Vec2::X,0.89) + MANNISKA.r, y - h*0.89 - MANNISKA.h, z),
             vagg: vec3(1.,1.,0.), lage: Lage::Klattra, ork: 100., ..Default::default()
         };
         let ind = Indata { dir: -Vec2::X, ..Default::default() };

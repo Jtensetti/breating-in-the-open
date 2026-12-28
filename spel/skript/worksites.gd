@@ -24,8 +24,10 @@ varying float kind;
 void vertex() {
     tint = COLOR.rgb;
     kind = INSTANCE_CUSTOM.x;
+    // Radial boards meet along their entire edge, even on the inside ring.
+    VERTEX.x *= 1.0 + VERTEX.z * INSTANCE_CUSTOM.y;
     point = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-    if (kind > 4.5) {
+    if (kind > 4.5 && kind < 5.5) {
         float motion = sin(2.2 * TIME + dot(point.xz, vec2(0.61, 0.39)));
         VERTEX.x += (0.5 - VERTEX.y) * 0.13 * motion * rorelse;
     }
@@ -57,6 +59,8 @@ void fragment() {
     } else if (kind < 4.5) {
         bright = 1.55;
     } else {
+        float warp = sin(point.x * 23.0 + point.y * 41.0) * sin(point.z * 36.0 + point.y * 5.0);
+        c *= 1.0 + 0.08 * warp * (1.0 - smoothstep(0.06, 0.18, length(fwidth(point))));
         bright = 0.12;
     }
     ALBEDO = lin(c);
@@ -151,10 +155,10 @@ func _spawn(i: int, water: Vector3, frost: Vector3, tile: Vector3) -> void:
 	_flush(_result)
 
 # Group by shared primitive. A whole site uses at most six draw batches.
-func _part(p: Vector3, size: Vector3, color: Color, kind := WOOD, mesh := 0, axes := Basis.IDENTITY) -> void:
+func _part(p: Vector3, size: Vector3, color: Color, kind := WOOD, mesh := 0, axes := Basis.IDENTITY, taper := 0.) -> void:
 	if not _batches.has(mesh):
 		_batches[mesh] = []
-	_batches[mesh].append([Transform3D(axes * Basis.from_scale(size),p),color,kind])
+	_batches[mesh].append([Transform3D(axes * Basis.from_scale(size),p),color,kind,taper])
 
 func _rod(a: Vector3, b: Vector3, width: float, color: Color, kind := WOOD) -> void:
 	var axis := b-a
@@ -173,7 +177,7 @@ func _flush(parent: Node3D) -> void:
 		for j in items.size():
 			mesh.set_instance_transform(j,items[j][0])
 			mesh.set_instance_color(j,items[j][1])
-			mesh.set_instance_custom_data(j,Color(float(items[j][2]),0,0))
+			mesh.set_instance_custom_data(j,Color(float(items[j][2]),float(items[j][3]),0))
 		var group := MultiMeshInstance3D.new()
 		group.multimesh = mesh
 		group.material_override = _material
@@ -315,8 +319,8 @@ const DUSK := Color("8c7e83")
 const LAMP := Color("ffbf5d")
 
 func _square(home: int, centre: Vector3) -> void:
-	var dye: Color = [OAK,TEAL,RED,Color("824169")][home]
 	var summit := centre+Vector3.UP*7.9
+	var lines: Array[Vector3] = []
 	_paving(home,centre)
 	for n in 9:
 		var angle := TAU*n/9.0+0.35
@@ -327,6 +331,7 @@ func _square(home: int, centre: Vector3) -> void:
 			rise += 1.38
 		_roofline(home,house,axis,rise,n)
 		var anchor := house+Vector3.UP*rise
+		lines.append(anchor)
 		var line := 1.37 if n%2 else 1.05
 		for j in 15:
 			var a := _sag(summit,anchor,j/15.0,line)
@@ -334,28 +339,80 @@ func _square(home: int, centre: Vector3) -> void:
 			_rod(a,b,0.038,REED)
 			if j < 1:
 				continue
+			if home == 3:
+				if j in [3,13]: _lamp(a,0.34)
+				continue
+			if home == 2:
+				# Watch crews hoist short red wind tails in pairs.
+				if j in [4,11]:
+					_lamp(a,0.29)
+				elif j in [6,7,8]:
+					var stripe := Basis(Vector3.UP,-angle)
+					var length := 1.95 if j == 7 else 1.27
+					_part(a-Vector3.UP*length*0.5,Vector3(0.34,length,0.06),RED if j == 7 else SNOW,CLOTH,0,stripe)
+				continue
 			if (j+n)%5 == 0:
 				_lamp(a,0.33)
-			elif j%2 == 0 or home != 2:
-				var sizes := Vector3(0.57,0.75,0.039)
-				var tint: Color = [dye,REED,RED,Color("ed9a46"),dye][(j+n*2)%5]
-				if home == 1:
-					sizes = Vector3(0.94,1.02 if j%3 else 0.63,0.036)
-					if (j+n)%4 == 1:
-						tint = Color("7abfc7")
-				elif home == 2:
-					sizes = Vector3(0.43,1.11,0.051)
-					tint = RED if j%3 else SNOW
+			elif n%3 != 1 or j < 5 or j > 11:
+				var sizes := Vector3(0.94,1.02 if j%3 else 0.63,0.036)
+				var tint: Color = [TEAL,REED,Color("7abfc7"),Color("ed9a46"),TEAL][(j+n*2)%5]
 				var cloth_axis := Basis(Vector3.UP, -angle)
 				_part(a-Vector3.UP*sizes.y*0.5,sizes,tint,CLOTH,0,cloth_axis)
-				if home == 1:
-					# Two short timber pegs hold each drying cloth.
-					for side in [-1.0,1.0]:
-						_part(a+cloth_axis.x*0.36*side,Vector3(0.047,0.156,0.072),OAK,WOOD,0,cloth_axis)
+				for side in [-1.0,1.0]:
+					_part(a+cloth_axis.x*0.36*side,Vector3(0.047,0.156,0.072),OAK,WOOD,0,cloth_axis)
+		if home == 1 and n%3 == 1:
+			_drying_net(summit,anchor,line)
+	if home == 3:
+		for n in [0,2,4,6,8]:
+			_shade(summit,lines[n],lines[(n+1)%9],n)
 	match home:
 		1: _skiff(summit)
 		2: _rescue_beacon(summit)
 		3: _wind_chime(summit)
+
+# Alternating high sails leave open strips of sky between the market stalls.
+# The copper eyelets hang from the same ropes that carry the village chimes.
+func _shade(hub: Vector3, left: Vector3, right: Vector3, n: int) -> void:
+	var slope := 1.05 if n == 8 else 1.37
+	var strips := 12
+	var z := (left+right)*0.5-hub
+	z.y = 0.
+	z = z.normalized()
+	var x := Vector3.UP.cross(z)
+	var a := _sag(hub,left,0.36,1.05)
+	var b := _sag(hub,right,0.36,slope)
+	for j in strips:
+		var t := 0.36+0.49*(j+1)/strips
+		var p := _sag(hub,left,t,1.05)
+		var q := _sag(hub,right,t,slope)
+		var span := ((b-a)+(q-p))*0.5
+		var along := ((p-a)+(q-b))*0.5
+		var normal := along.cross(span).normalized()
+		if normal.y < 0.: normal = -normal
+		var frame := Basis(span*signf(span.dot(x)),normal,along)
+		var dye := Color("bd4629") if n%4 == 0 else Color("835071")
+		if j in [0,3,10]: dye = Color("ffcb77")
+		_part((a+b+p+q)*0.25,Vector3(1.,0.035,1.01),dye,6,0,frame,(0.49/strips)/(t-0.245/strips))
+		a = p
+		b = q
+	for j in 17:
+		var hook := a.lerp(b,(j+0.5)/17.)
+		var h := 0.5 if j%4 else 0.86
+		_part(hook-Vector3.UP*h*0.5,Vector3(a.distance_to(b)/18.,h,0.04),GOLD if j%4 else REED,CLOTH,0,Basis(x,Vector3.UP,z))
+		if j%4 == 0: _lamp(hook-Vector3.UP*h,0.21)
+
+func _drying_net(hub: Vector3, end: Vector3, sag: float) -> void:
+	var last := Vector3.ZERO
+	for j in 25:
+		var hook := _sag(hub,end,(5.+j*0.25)/15.,sag)
+		var low := hook-Vector3.UP*(0.6+1.48*sin(PI*j/24.))
+		if j > 0:
+			_rod(last,low,0.046,TEAL)
+			_rod(last,hook,0.029,TAR)
+		_rod(hook,low,0.032,REED)
+		if j%3 == 0:
+			_part(low,Vector3(0.24,0.37,0.24),RIM if j%2 else REED,WOOD,1)
+		last = low
 
 func _sag(a: Vector3, b: Vector3, t: float, drop: float) -> Vector3:
 	return a.lerp(b,t)-Vector3.UP*(4.0*drop*t*(1.0-t))
@@ -389,9 +446,9 @@ func _paving(home: int, c: Vector3) -> void:
 			if home == 3 and r in [2,6,12]:
 				tint = Color("884032") if j%2 else Color("efc584")
 			var q := c+axis.z*radius
-			var size := Vector3(TAU*radius/count*0.966,0.071,1.403)
+			var size := Vector3(2.*tan(PI/count)*radius-0.032,0.071,1.412)
 			q.y += 0.002*(j%3)
-			_part(q,size,tint,WOOD,0,axis)
+			_part(q,size,tint,WOOD,0,axis,size.z/radius)
 			if r in [1,4,9] and home != 1 and j%2 == 0:
 				_part(q+Vector3.UP*0.037,Vector3(0.52,0.015,0.52),GOLD if home==3 else ASH,METAL,0,axis*Basis(Vector3.UP,0.7854))
 	if home == 1:

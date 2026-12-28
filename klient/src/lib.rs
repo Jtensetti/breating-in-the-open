@@ -118,7 +118,9 @@ impl Varldsvy {
     #[func] fn tid(&self) -> f64 { self.s.as_ref().map_or(0.0, |s| s.tid()) }
     #[func] fn andning(&self) -> f32 { karna::varld::andning(self.tid()) }
     #[func] fn vindvarsel(&self) -> f32 { karna::varld::vindvarsel(self.tid()) }
-    #[func] fn natlage(&self) -> VarDictionary { self.s.as_ref().map_or(VarDictionary::new(), |s| vdict! { "rtt" => s.rtt(), "tyst" => s.tyst_ms() as i64, "synliga" => s.andra.len() as i64, "ritade" => self.antal_figurer, "byten" => s.byten as i64 }) }
+    #[func] fn natlage(&self) -> VarDictionary { self.s.as_ref().map_or(VarDictionary::new(), |s| vdict! { "rtt" => s.rtt(), "tyst" => s.tyst_ms() as i64, "synliga" => s.andra.len() as i64, "ritade" => self.antal_figurer, "byten" => s.byten as i64,
+        "terrain_tiles" => self.brickor.len() as i64, "collision_chunks" => self.varld.antal_bitar() as i64,
+        "tile_jobs" => self.fabrik.as_ref().map_or(0, |f| f.vantar) as i64 }) }
 
     /// Ett bildsteg: läs nätet, räkna framåt i fasta steg, rita.
     #[func] fn bild(&mut self, dt: f32, dir: Vector2, yaw: f32, pitch: f32, knappar: i32, kamera: Vector3) {

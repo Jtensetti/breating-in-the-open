@@ -61,6 +61,53 @@ pub fn klippradie(r: f32, t: f32) -> f32 {
     r * KLIPPA[KLIPPA.len()-1].1
 }
 
+/// Dipping buttresses erode into the original envelope. Leave the measured
+/// meadow, launch points and maximum width intact. Every vertical segment
+/// stays linear and narrows downwards, as the climber's head test requires.
+pub fn cliff_radius(i: usize, q: Vec2, t: f32) -> f32 {
+    let r = strandradie(i, q);
+    if t <= 0. || t >= 1. { return klippradie(r, t); }
+    let dir = q.normalize_or(Vec2::X);
+    let offset = i as f32 * 13.7;
+    let fold = brus(dir.x * 2.8 + offset, dir.y * 2.8 - 3.2);
+    let fault = brus(dir.x * 5.2 + 11.6, dir.y * 5.2 + offset);
+    let cut = ((fold - 0.19) * 1.38 + (fault - 0.5) * 0.48).clamp(0., 1.);
+    let depths = [0., 0.13, 0.225, 0.25, 0.135, 0.];
+    for (j, par) in KLIPPA.windows(2).enumerate() {
+        let [(a, x), (b, y)] = [par[0], par[1]];
+        if t <= b {
+            let from = x - depths[j] * cut;
+            let to = y - depths[j+1] * cut;
+            return r * (from + (to - from) * ((t - a) / (b - a)));
+        }
+    }
+    klippradie(r, t)
+}
+
+#[test]
+fn every_cliff_narrows_below_its_original_shore() {
+    for i in 0..OAR.len() {
+        let mut least = 1.;
+        let mut most = 0.;
+        for j in 0..128 {
+            let dir = Vec2::from_angle(std::f32::consts::TAU * j as f32 / 128.);
+            let r = strandradie(i, dir);
+            let mut last = cliff_radius(i, dir, 0.);
+            assert_eq!(last, r);
+            for (t, _) in KLIPPA.into_iter().skip(1) {
+                let w = cliff_radius(i, dir, t);
+                assert!(w > 0. && w < last && w <= klippradie(r, t) + 0.0001);
+                assert!((cliff_radius(i, dir * r, t) - w).abs() < 0.001);
+                last = w;
+            }
+            let width = cliff_radius(i, dir, 0.64) / r;
+            least = f32::min(least, width);
+            most = f32::max(most, width);
+        }
+        assert!(most - least > 0.10, "no visible buttress on island {i}");
+    }
+}
+
 pub const START: Vec3 = Vec3::new(112.0, 330.5, 318.0);
 
 /// En hiss för varje nivåskillnad. Bara den som står vid en verklig
@@ -294,6 +341,15 @@ impl Varld {
     pub fn glom(&self, mitt: Vec3, radie: f32) {
         let u = ar_under(mitt.y);
         self.bitar.borrow_mut().retain(|k, _| k.0 == u && ((k.1 as f32 + 0.5) * BIT - mitt.x).hypot((k.2 as f32 + 0.5) * BIT - mitt.z) < radie);
+    }
+    /// Drop cold terrain without evicting neighbouring players' live ground.
+    /// The caller supplies the residency rule. A dropped tile can always be
+    /// rebuilt from its coordinates. World changes live in separate storage.
+    pub fn retain_ground(&self, mut keep: impl FnMut(bool, Vec2) -> bool) {
+        self.bitar.borrow_mut().retain(|&(below, x, z), _| {
+            let centre = (vec2(x as f32, z as f32) + Vec2::splat(0.5)) * BIT;
+            keep(below, centre)
+        });
     }
     pub fn antal_bitar(&self) -> usize { self.bitar.borrow().len() }
     pub fn bit(&self, under: bool, cx: i32, cz: i32) -> Rc<Bit> {

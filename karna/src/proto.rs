@@ -6,7 +6,9 @@ use crate::samhalle::{Belagring, Brott, Vindpelare};
 use glam::{Vec2, Vec3, vec2, vec3};
 use serde::{Deserialize, Serialize};
 
-pub const VERSION: u16 = 4;
+// Prediction now uses the same eroded cliff as climbing and line of sight.
+// Older builds would disagree on footing. Local save data is unchanged.
+pub const VERSION: u16 = 5;
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub enum FranKlient {
