@@ -6,6 +6,14 @@ A cart came out of Old Kettle with a wheel already bound in strips of canvas. It
 
 The player can follow that story backwards from the foundry. A team punched three orange diamonds into a dark plate on the cart, the mould and the bell. One clue is enough to attract attention. Two connect the work sites. The third tells you whose bell was lost. There is no quest state to activate, completion toast or prescribed order.
 
+## Back in Old Kettle
+
+Stand under the west legs of the great kettle and look up towards the three orange diamonds. The village alarm has an empty socket. Nella has hung her pan alongside it.
+
+If the clapper cracks in The Bellfoundry, look for a clay impression bound with blue straps. A little wooden arm now strikes the rim of the pan. An intact delivery takes the pan down, even if somebody else made the delivery. A clear bronze stroke carries down the road. Ask Joss at the yard about the result. The next cycle returns the empty socket.
+
+The [alarm](../spel/skript/sodra.gd) follows the shared clock, with a stroke every 43 seconds after a delivery. Returning to hearing range gives no immediate stroke. Reduced motion holds both arms still and preserves the sound. The [headless survey](../spel/prov/rigging.gd) checks 113 poses per arm against the turned meshes. The two spherical heads came within 0.1 mm of the rims at contact and the little mallet cleared the bowl by 14.9 mm. One pan and one bell request reached the audio system during the boundary test. Check the square from the road with the graphical client and listen from the bakery on the next visit. The gallery below predates the alarm.
+
 ## Look over the ridge or go round
 
 The old direct approach gave the gate away long before the player reached it. The [cart road](../karna/src/varld/foundry.rs) now leaves room for a different choice.

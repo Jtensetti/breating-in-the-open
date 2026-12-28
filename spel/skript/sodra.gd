@@ -236,22 +236,59 @@ var _pn := PackedVector3Array()
 var _pu := PackedVector2Array()
 var _pc := PackedColorArray()
 
-# Gjutningen i The Bellfoundry hörs även efter återkomst till Old Kettle.
-# Bara världens klocka utlöser slaget, inte varje bild eller ny nätuppdatering.
-var _forra_slaget := -1
-var _gjutning: Variant = null
+# Nella hangs her pan here until a usable clapper reaches the village.
+# The shared clock drives the alarm. Passing the hearing boundary cannot ring it.
+const CALL_PERIOD := 43.0
+const STRIKER_LENGTH := 1.03
+const STRIKER_RADIUS := 0.157
+const CONTACT_ANGLE := 0.53980
+const PAN_HINGE := Vector3(1.36, 4.28, 4.05)
+const PAN_CONTACT := Vector3(1.36, 3.60185, 3.77868)
+const MALLET_RADIUS := 0.075
+var _alarm_mallet: Node3D
+var _pan_source := Vector3.ZERO
+var _alarm_pan: Node3D
+var _alarm_pattern: Node3D
+var _alarm_striker: Node3D
+var _alarm_axis: Basis
+var _last_call := -1
+var _delivery := -1
 var _resonans := Vector3.ZERO
 
+static func _strike_angle(phase: float, length: float, limit: float) -> float:
+	# A short pull to the lip, then a damped pendulum with a fixed suspension.
+	var pull := smoothstep(CALL_PERIOD - 0.68, CALL_PERIOD, phase)
+	var decay := exp(-phase * 1.32) * (1.0 - smoothstep(3.0, 4.0, phase))
+	return limit * (pull + decay * cos(sqrt(9.81 / length) * phase))
+
+func _alarm_tick(p: Vector3, clock: float, clapper: Variant, still: bool) -> bool:
+	var state := 0 if clapper == null else (2 if clapper else 1)
+	if state != _delivery:
+		_alarm_pan.visible = state != 2
+		_alarm_pattern.visible = state == 1
+		_alarm_mallet.visible = state == 1
+		_alarm_striker.visible = state == 2
+		_delivery = state
+		_last_call = floori(clock / CALL_PERIOD)
+	if state == 0: return false
+	var call_index := floori(clock / CALL_PERIOD)
+	var struck := call_index > _last_call
+	_last_call = maxi(_last_call, call_index)
+	var source := _resonans if state == 2 else _pan_source
+	if source.distance_squared_to(p) > 144.0 * 144.0: return false
+	var phase := fposmod(clock, CALL_PERIOD)
+	if state == 2:
+		var angle := 0.0 if still else _strike_angle(phase, STRIKER_LENGTH, CONTACT_ANGLE)
+		_alarm_striker.basis = _alarm_axis * Basis(Vector3.BACK, angle)
+	else:
+		var arm := PAN_HINGE - PAN_CONTACT
+		var angle := 0.0 if still else _strike_angle(phase, arm.length(), atan2(arm.z, arm.y))
+		_alarm_mallet.basis = _alarm_axis * Basis(Vector3.RIGHT, angle)
+	return struck and source.distance_squared_to(p) <= 78.0 * 78.0
+
 func steg(p: Vector3, tid: float, klapp: Variant) -> void:
-	if klapp == null or _resonans.distance_squared_to(p)>78.*78.:
-		_forra_slaget = -1
-		_gjutning = null
-		return
-	var slag := floori(tid/43.0)
-	if slag != _forra_slaget or klapp != _gjutning:
-		_forra_slaget = slag
-		_gjutning = klapp
-		Ljud.spela("gjuten" if klapp else "sprucken", _resonans, 0.78)
+	if _alarm_tick(p, tid, klapp, Val.v.mindre_rorelse):
+		Ljud.spela("gjuten" if klapp else "sprucken", _resonans if klapp else _pan_source, 0.78)
 
 func bygg(v: Varldsvy) -> void:
 	if _v != null:
@@ -270,12 +307,12 @@ func bygg(v: Varldsvy) -> void:
 	_bellfoundry()
 	_orrek()
 	_orreks_klyfta()
+	_square_alarm()
 
 # ---- Old Kettle: sotiga ugnshus, en kluven gryta och vattnet från berget ----
 func _old_kettle() -> void:
 	_borja("OldKettle")
 	var m := _mark(KETTLE)
-	_resonans = m + Vector3.UP*4.5
 	var sten := Color("8d7b72")
 	for n in 9:
 		var a := n / 9.0 * TAU + 0.35
@@ -389,17 +426,28 @@ func _klatterblom(n: int) -> void:
 		var farg := Color("f6d8d2").lerp(Color("e58c96"), _s.randf()) if k % 3 != 0 else Color("6f8f4c")
 		_lagg("klump", Transform3D(Basis(Vector3.UP, _s.randf() * TAU).scaled(Vector3(stor, stor * 0.85, stor)), Vector3(cos(w) * r, y, sin(w) * r)), farg, BLAD)
 
+# The four legs turn inward above the rolled lip. The alarm braces and the
+# kettle use the same feet and knees so neither end floats after a resize.
+static func _leg_point(ray: Vector3, height: float) -> Vector3:
+	var t := (height + 0.2) / 6.0
+	return ray * lerpf(4.5, 2.37, t) + Vector3.UP * height
+
 func _grytan() -> void:
 	_lager = FJARR
 	var koppar := Color("c36f3f")
 	# Benen står mellan de fyra vägarna genom gården
 	for g in [-57.0, 33.0, 119.0, 210.0]:
 		var w := deg_to_rad(g)
-		var fot := Vector3(cos(w) * 4.5, -0.2, sin(w) * 4.5)
-		var topp := Vector3(cos(w) * 0.28, 7.9, sin(w) * 0.28)
-		_stang(fot, topp, 0.13, Color("5b4132"), TRA)
-		_stang(fot.lerp(topp, 0.03), fot.lerp(topp, 0.1), 0.19, Color("b9834a"), BRONS)
-		_stang(fot.lerp(topp, 0.93), fot.lerp(topp, 0.98), 0.18, Color("b9834a"), BRONS)
+		var ray := Vector3(cos(w), 0.0, sin(w))
+		var knee := _leg_point(ray, 5.8)
+		var crown := ray * 0.28 + Vector3.UP * 7.9
+		_stang(_leg_point(ray, -0.2), knee, 0.13, Color("5b4132"), TRA)
+		_stang(_leg_point(ray, 0.04), _leg_point(ray, 0.6), 0.19, Color("b9834a"), BRONS)
+		_stang(knee.lerp(crown, 0.78), knee.lerp(crown, 0.94), 0.18, Color("b9834a"), BRONS)
+		var prior := _s.state
+		_stang(knee, crown, 0.13, Color("5b4132"), TRA)
+		_lagg("klot", Transform3D(Basis.from_scale(Vector3.ONE * 0.17), knee), Color("b9834a"), BRONS)
+		_s.state = prior
 	_lagg("ring", Transform3D(Basis.from_scale(Vector3(0.62, 1.4, 0.62)), Vector3(0, 7.55, 0)), Color("d79c55"), BRONS)
 	# Sprickan vetter mot vägen från norr. Insidan är räfflad som en klockform.
 	var gryta := Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(0, 3.1, 0))
@@ -420,7 +468,102 @@ func _grytan() -> void:
 		forra = nasta
 	for k in 3:
 		_lank(Vector3(0, 7.12 + k * 0.2, 0), Vector3.UP, 0.15, k)
+	# Pass a pin through the last vertical link and both sides of the collar.
+	var seed_before_pin := _s.state
+	_stang(Vector3(0, 7.55, -0.65), Vector3(0, 7.55, 0.65), 0.055, Color("d79c55"), BRONS)
+	_s.state = seed_before_pin
 	_puff(_ram * Vector3(0, 5.0, 0), Color(0.96, 0.94, 0.9, 0.5), 14, 20.0, 4.2, 12.0, 0.25)
+
+# Cantilever from the two west legs of the kettle. Its front faces the
+# casting road. Everything hangs above the paths, within the existing yard.
+func _square_alarm() -> void:
+	var direction := deg_to_rad(164.5)
+	var out := Vector3(cos(direction), 0.0, sin(direction))
+	_alarm_axis = Basis(Vector3.UP.cross(out), Vector3.UP, out)
+	var base := _mark(KETTLE)
+	var frame := Transform3D(_alarm_axis, base)
+	var pivot := Vector3(0, 4.0, 3.55)
+	_resonans = frame * (pivot - Vector3.UP)
+	_lager = NARA
+	_borja("CallBeam")
+	_plats.transform = frame
+	var bronze := Color("bd7e46")
+	var edge := Color("ffd288")
+	var wood := Color("664032")
+	var iron := Color("523d3a")
+	var blue := Color("254062")
+	var orange := Color("f68837")
+	for degrees: float in [119.0, 210.0]:
+		var a := deg_to_rad(degrees)
+		var ray := _alarm_axis.inverse() * Vector3(cos(a), 0, sin(a))
+		var tie := Vector3(signf(ray.x) * 1.54, 4.28, 3.55)
+		_bjalk(_leg_point(ray, 4.28), tie, 0.15, 0.16, wood, TRA)
+		_bjalk(_leg_point(ray, 2.88), tie, 0.12, 0.13, wood, TRA)
+		_stang(tie - Vector3.UP * 0.23, tie + Vector3.UP * 0.22, 0.105, bronze, BRONS)
+	_bjalk(Vector3(-1.85, 4.28, 3.55), Vector3(1.85, 4.28, 3.55), 0.26, 0.26, wood, TRA)
+	# The maker's painted strip matches the cart, the spill and the split sails.
+	_lagg("lada", Transform3D(Basis.from_scale(Vector3(0.96, 0.29, 0.06)), Vector3(0, 4.28, 3.70)), blue, TRA)
+	for k in range(-1, 2):
+		var diamond := Basis(Vector3.BACK, PI / 4.0) * Basis.from_scale(Vector3(0.145, 0.145, 0.025))
+		_lagg("lada", Transform3D(diamond, Vector3(k * 0.25, 4.28, 3.74)), orange, TEGEL)
+	var mouth := pivot - Vector3.UP
+	_lagg("klocka", Transform3D(Basis.from_scale(Vector3.ONE * 0.82), mouth), bronze, BRONS)
+	_lagg("tunnring", Transform3D(Basis.from_scale(Vector3(0.828, 1.8, 0.828)), mouth + Vector3.UP * 0.053), edge, BRONS)
+	_stang(pivot, pivot + Vector3.UP * 0.26, 0.092, iron, BRONS)
+	_ut(132.0)
+
+	# Empty socket until the delivery. Local origin is the hinge, never the head.
+	_borja("WholeClapper")
+	_alarm_striker = _plats
+	_plats.transform = Transform3D(_alarm_axis, frame * pivot)
+	var head := Vector3.DOWN * STRIKER_LENGTH
+	_stang(Vector3.ZERO, head, 0.031, iron, BRONS)
+	_lagg("klot", Transform3D(Basis.from_scale(Vector3.ONE * STRIKER_RADIUS), head), edge, BRONS)
+	_stang(head, head + Vector3.DOWN * 0.29, 0.044, bronze, BRONS)
+	_stang(head + Vector3.DOWN * 0.24, head + Vector3.DOWN * 0.30, 0.068, edge, BRONS)
+	_ut(132.0)
+
+	_borja("NellasPan")
+	_alarm_pan = _plats
+	_plats.transform = frame
+	var pan := Vector3(1.36, 3.20, 3.53)
+	var handle := pan + Vector3.FORWARD * 0.068
+	_stang(handle + Vector3.UP * 0.33, handle + Vector3.UP * 1.06, 0.048, iron, BRONS)
+	_stang(handle + Vector3.UP * 0.58, handle + Vector3.UP * 0.90, 0.063, orange, TRA)
+	_stang(handle + Vector3.UP * 0.35, pan + Vector3(0, 0.35, 0.11), 0.048, iron, BRONS)
+	var face := Basis(Vector3.RIGHT, PI / 2.0)
+	_lagg("skal", Transform3D(face * Basis.from_scale(Vector3(0.395, 0.25, 0.395)), pan), Color("815041"), BRONS)
+	_lagg("ring", Transform3D(face * Basis.from_scale(Vector3(0.423, 0.50, 0.423)), pan + Vector3.BACK * 0.152), edge, BRONS)
+	_ut(132.0)
+
+	_borja("PanMallet")
+	_alarm_mallet = _plats
+	_plats.transform = Transform3D(_alarm_axis, frame * PAN_HINGE)
+	var mallet := Vector3.DOWN * PAN_HINGE.distance_to(PAN_CONTACT)
+	_stang(Vector3.ZERO, mallet, 0.023, wood, TRA)
+	_lagg("klot", Transform3D(Basis.from_scale(Vector3.ONE * MALLET_RADIUS), mallet), edge, BRONS)
+	_ut(132.0)
+	_pan_source = frame * (PAN_CONTACT - Vector3.BACK * MALLET_RADIUS)
+
+	# The split delivery leaves a clay pattern with a dark shaft impression.
+	_borja("ClayPattern")
+	_alarm_pattern = _plats
+	_plats.transform = frame
+	_bjalk(PAN_HINGE - Vector3.BACK * 0.50, PAN_HINGE, 0.096, 0.09, wood, TRA)
+	_stang(PAN_HINGE - Vector3.RIGHT * 0.09, PAN_HINGE + Vector3.RIGHT * 0.09, 0.056, bronze, BRONS)
+	var tile := Vector3(-1.36, 3.36, 3.55)
+	for side: float in [-1.0, 1.0]:
+		var hook := tile + Vector3(side * 0.255, 0.46, 0)
+		_stang(hook, hook + Vector3.UP * 0.41, 0.021, bronze, BRONS)
+	_lagg("lada", Transform3D(Basis.from_scale(Vector3(0.68, 1.02, 0.13)), tile), Color("dc9363"), TEGEL)
+	var imprint := tile + Vector3(0, -0.21, 0.068)
+	_lagg("klot", Transform3D(Basis.from_scale(Vector3(0.17, 0.17, 0.014)), imprint), iron, TEGEL)
+	_stang(imprint, imprint + Vector3.UP * 0.6, 0.04, iron, TEGEL)
+	for dy: float in [-0.46, 0.46]:
+		var centre := tile + Vector3.UP * dy
+		_bjalk(centre - Vector3.RIGHT * 0.35, centre + Vector3.RIGHT * 0.35, 0.16, 0.084, blue, TRA)
+	_ut(132.0)
+	_alarm_tick(base, 0.0, null, true)
 
 ## Vattnet till odlarna bärs av de torn som redan står runt byn.
 func _akvedukt() -> void:

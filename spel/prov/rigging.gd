@@ -2,6 +2,18 @@ extends Node3D
 # Check the actual workshop, using the native lane and heights. The rays
 # below only test terrain clearance. A rendered frame is a separate check.
 const District := preload("res://skript/sodra.gd")
+# The dummy renderer returns identity for every MultiMesh transform. Record
+# the exact transforms submitted by the district before the upload instead.
+class Surveyed extends District:
+	var placements := {}
+	func _ut(distance: float) -> void:
+		if _plats.name in ["CallBeam", "WholeClapper", "ClayPattern", "NellasPan", "PanMallet"]:
+			var records := {}
+			for key: String in _hog:
+				records[key.get_slice(":", 0)] = _hog[key][0].duplicate()
+			placements[_plats.name] = records
+		super._ut(distance)
+
 var failed := false
 
 func check(condition: bool, message: String) -> void:
@@ -50,14 +62,127 @@ func check_fill(points: PackedVector3Array, uv: PackedVector2Array, colour: Pack
 				check(across > 0.1, "%s inverted at %.2f, motion %.2f, pressure %+.1f, offset %.3f" % [key, u, motion, pressure, across])
 	print("%s minimum downwind depth %.3f m" % [key, minimum])
 
+# Distance from the centre of the clapper to the nearest bell triangle.
+# Include open edges at the mouth, where a plane projection alone can miss.
+func wall_distance(point: Vector3, faces: PackedVector3Array) -> float:
+	var nearest := INF
+	for k in range(0, faces.size(), 3):
+		var a := faces[k]
+		var b := faces[k+1]
+		var c := faces[k+2]
+		var n := (b - a).cross(c - a).normalized()
+		var projected := point - n * n.dot(point - a)
+		if (b-a).cross(projected-a).dot(n) >= 0.0 and (c-b).cross(projected-b).dot(n) >= 0.0 and (a-c).cross(projected-c).dot(n) >= 0.0:
+			nearest = minf(nearest, projected.distance_to(point))
+		else:
+			nearest = minf(nearest, Geometry3D.get_closest_point_to_segment(point, a, b).distance_to(point))
+			nearest = minf(nearest, Geometry3D.get_closest_point_to_segment(point, b, c).distance_to(point))
+			nearest = minf(nearest, Geometry3D.get_closest_point_to_segment(point, c, a).distance_to(point))
+	return nearest
+
+func check_mallet(district: Surveyed, pan: Node3D, mallet: Node3D, origin: Vector3) -> void:
+	var rim: Transform3D = district.placements.NellasPan.ring[0]
+	var bowl: Transform3D = district.placements.NellasPan.skal[0]
+	var tip: Transform3D = district.placements.PanMallet.klot[0]
+	var ring: ArrayMesh = district._former["ring"]
+	var shell: ArrayMesh = district._former["skal"]
+	var lip := (pan.transform * rim) * ring.get_faces()
+	var surface := (pan.transform * bowl) * shell.get_faces()
+	var radius := tip.basis.x.length()
+	var minimum := INF
+	var shell_gap := INF
+	var at_impact := INF
+	var resting := INF
+	for step in range(-16, 97):
+		var now := 43.0 + step / 24.0
+		district._alarm_tick(origin, now, false, false)
+		var head := mallet.transform * tip.origin
+		var gap := wall_distance(head, lip) - radius
+		minimum = minf(minimum, gap)
+		shell_gap = minf(shell_gap, wall_distance(head, surface) - radius)
+		if step == 0: at_impact = gap
+		if step == 96: resting = gap
+	check(minimum >= -0.001 and absf(at_impact) < 0.001 and resting > 0.2, "mallet misses or penetrates the rim")
+	check(shell_gap >= -0.001, "mallet passes through the bowl")
+	print("Pan rim gap at contact %.5f m, minimum %.5f m, bowl %.5f m, rest %.4f m" % [at_impact, minimum, shell_gap, resting])
+	district._alarm_tick(origin, 85.99, false, true)
+	check(mallet.basis.is_equal_approx(pan.basis), "mallet moving with reduced motion")
+
+func check_alarm(district: Surveyed) -> void:
+	var mallet := district.get_node("PanMallet") as Node3D
+	var pan := district.get_node("NellasPan") as Node3D
+	var pattern := district.get_node("ClayPattern") as Node3D
+	var clapper := district.get_node("WholeClapper") as Node3D
+	var frame := district.get_node("CallBeam") as Node3D
+	var origin: Vector3 = district._resonans
+	var far := origin + Vector3.RIGHT * 220.0
+	var count := district.get_child_count()
+	check(pan.visible and not pattern.visible and not clapper.visible and not mallet.visible, "alarm already delivered")
+	check(not district._alarm_tick(origin, 42.8, false, false), "pattern rings before the stroke")
+	check(pan.visible and pattern.visible and not clapper.visible and mallet.visible, "pattern or mallet hidden")
+	check(district._alarm_tick(origin, 43.0, false, false), "no cracked stroke")
+	check(not district._alarm_tick(far, 43.2, false, false), "audible too far away")
+	check(not district._alarm_tick(origin, 43.3, false, false), "walking into range repeats the stroke")
+	check_mallet(district, pan, mallet, origin)
+	check(not district._alarm_tick(far, 86.0, true, false), "delivery heard from another island")
+	check(not pan.visible and not pattern.visible and clapper.visible and not mallet.visible, "intact clapper did not replace the pan")
+	check(not district._alarm_tick(origin, 86.5, true, false), "return after delivery rings again")
+	check(district._alarm_tick(origin, 129.0, true, false), "no clear stroke")
+	check(not district._alarm_tick(origin, 129.0, true, false), "duplicate clear stroke")
+	var body: ArrayMesh = district._former["klocka"]
+	var faces := PackedVector3Array()
+	for child: MultiMeshInstance3D in frame.get_children():
+		if child.multimesh.mesh == body:
+			var local: Transform3D = district.placements.CallBeam.klocka[0]
+			faces = (frame.transform * local) * body.get_faces()
+	check(not faces.is_empty(), "bell absent")
+	var ball: Transform3D = district.placements.WholeClapper.klot[0]
+	var radius := ball.basis.x.length()
+	check(absf(ball.origin.length() - District.STRIKER_LENGTH) < 0.0001, "wrong suspension length")
+	check(absf(radius - District.STRIKER_RADIUS) < 0.0001, "wrong clapper radius")
+	var low := INF
+	var at_impact := INF
+	var resting := INF
+	for step in range(-16, 97):
+		var clock := 129.0 + step / 24.0
+		district._alarm_tick(origin, clock, true, false)
+		var head := clapper.transform * ball.origin
+		var gap := wall_distance(head, faces) - radius
+		low = minf(low, gap)
+		if step == 0: at_impact = gap
+		if step == 96: resting = gap
+	check(low >= -0.001 and absf(at_impact) < 0.001 and resting > 0.4, "clapper misses the lip or passes through bronze")
+	print("Alarm lip gap at contact %.5f m, minimum %.5f m, rest %.4f m" % [at_impact, low, resting])
+	check(district._alarm_tick(origin, 172.0, true, true), "reduced motion silences the village")
+	check(clapper.basis.is_equal_approx(frame.basis), "clapper moving with reduced motion")
+	district._alarm_tick(origin, 0.0, null, false)
+	check(pan.visible and not pattern.visible and not clapper.visible and not mallet.visible, "old cycle left a second delivery")
+	check(district.get_child_count() == count, "return duplicates alarm meshes")
+	var cracked := int(Ljud.spelade.get("sprucken", 0))
+	var clear := int(Ljud.spelade.get("gjuten", 0))
+	district.steg(origin, 42.8, false)
+	district.steg(origin, 43.1, false)
+	district.steg(far, 43.2, false)
+	district.steg(origin, 43.3, false)
+	district.steg(far, 86.0, false)
+	district.steg(origin, 86.1, false)
+	district.steg(origin, 86.2, true)
+	district.steg(origin, 129.0, true)
+	district.steg(origin, 129.1, true)
+	district.steg(origin, 172.0, null)
+	check(int(Ljud.spelade.get("sprucken", 0)) == cracked + 1, "wrong pan sound count")
+	check(int(Ljud.spelade.get("gjuten", 0)) == clear + 1, "wrong bell sound count")
+	print("Alarm audio requests · pan %d · bell %d" % [int(Ljud.spelade.get("sprucken", 0)) - cracked, int(Ljud.spelade.get("gjuten", 0)) - clear])
+
 func _ready() -> void:
 	# Let the autoloads finish starting their streams before shutdown.
 	await get_tree().create_timer(0.55).timeout
 	var map := Varldsvy.new()
 	add_child(map)
-	var district := District.new()
+	var district := Surveyed.new()
 	add_child(district)
 	district.bygg(map)
+	check_alarm(district)
 	var m := district._mark(District.FOUNDRY)
 	var sides := {"MendedYard": -1.0, "MasterYard": 1.0}
 	for key: String in sides:
