@@ -2,6 +2,7 @@
 mod threshold;
 mod spill;
 mod ember_tree;
+mod hearth;
 mod luftgard;
 mod island_trades;
 mod road_rig;
@@ -570,7 +571,7 @@ pub fn objekt(o: Objekt, detalj: u32) -> Nat {
         Glodlok => { b.f(0x5a7a6a).ror(vec3(0.0, -0.2, 0.0), vec3(0.2, 1.3, 0.0), 0.12, 0.07, 5).ror(vec3(0.2, 1.3, 0.0), vec3(0.75, 1.55, 0.0), 0.07, 0.04, 5); b.f(0xffb84a).mask(GLOD).klot(vec3(0.85, 1.25, 0.0), vec3(0.33, 0.4, 0.33), 1, 0.0); b.f(0x4f8a70); for k in 0..4 { let a = k as f32 * 1.57; b.duk(vec3(0.0, 0.0, 0.0), vec3(a.cos() * 0.5 - a.sin() * 0.15, 0.45, a.sin() * 0.5 + a.cos() * 0.15), vec3(a.cos(), 0.15, a.sin()), vec3(a.cos() * 0.5 + a.sin() * 0.15, 0.45, a.sin() * 0.5 - a.cos() * 0.15)); } }
         Kristall => { b.f(0x7fc8f0).mask(GLOD); for (x, z, h, r) in [(0.0, 0.0, 2.0, 0.36), (0.45, 0.2, 1.3, 0.26), (-0.4, 0.3, 1.5, 0.26), (0.0, -0.5, 1.1, 0.24)] { b.ror(vec3(x, -0.2, z), vec3(x * 1.8, h * 0.8, z * 1.8), r, r * 0.8, 5).ror(vec3(x * 1.8, h * 0.8, z * 1.8), vec3(x * 2.0, h, z * 2.0), r * 0.8, 0.0, 5); } }
         Askvaxt => { b.f(0x4a4468).ror(vec3(0.0, -0.2, 0.0), vec3(0.0, 1.5, 0.0), 0.16, 0.08, 6); b.f(0x6a5f98); for k in 0..5 { let a = k as f32 * 1.257; b.duk(vec3(0.0, 0.2, 0.0), vec3(a.cos() * 0.6 - a.sin() * 0.2, 0.65, a.sin() * 0.6 + a.cos() * 0.2), vec3(a.cos() * 1.2, 0.9, a.sin() * 1.2), vec3(a.cos() * 0.6 + a.sin() * 0.2, 0.65, a.sin() * 0.6 - a.cos() * 0.2)); } b.f(0xe0b0ff).mask(GLOD).klot(vec3(0.0, 1.75, 0.0), Vec3::splat(0.3), 1, 0.12); for k in 0..6 { let a = k as f32 * 1.047; b.ror(vec3(a.cos() * 0.2, 1.8, a.sin() * 0.2), vec3(a.cos() * 0.6, 2.25, a.sin() * 0.6), 0.04, 0.0, 3); } }
-        Lager => { b.f(0x77736c); for k in 0..9 { let a = k as f32 * 0.698; b.klot(vec3(a.cos() * 0.85, 0.12, a.sin() * 0.85), vec3(0.24, 0.2, 0.22), 0, 0.15); } b.f(0x4a3020); for k in 0..5 { let a = k as f32 * 1.257; b.ror(vec3(a.cos() * 0.6, 0.08, a.sin() * 0.6), vec3(-a.cos() * 0.08, 0.6, -a.sin() * 0.08), 0.09, 0.07, 5); } b.f(0xff7a1e).mask(GLOD).klot(vec3(0.0, 0.15, 0.0), vec3(0.4, 0.13, 0.4), 0, 0.1); if d > 0 { b.f(0x5a3d2b).ror(vec3(-1.0, 0.0, 0.9), vec3(0.0, 1.8, 0.0), 0.04, 0.04, 4).ror(vec3(1.0, 0.0, 0.9), vec3(0.0, 1.8, 0.0), 0.04, 0.04, 4).ror(vec3(0.0, 0.0, -1.25), vec3(0.0, 1.8, 0.0), 0.04, 0.04, 4); b.f(0x33323a).klot(vec3(0.0, 1.0, 0.0), vec3(0.32, 0.26, 0.32), 1, 0.0); } }
+        Lager => hearth::build(&mut b, d > 0),
         Mur => { b.f(0x8f8996).ton = 0.12; for k in 0..4 { let x = -2.25 + k as f32 * 1.5; let h = [3.1, 2.7, 3.2, 2.3][k]; b.tapp(vec3(x, -2.0, 0.0), (0.76, 0.62), (0.7, 0.52), 2.0 + h); b.tapp(vec3(x, h, 0.0), (0.42, 0.56), (0.38, 0.5), 0.4); } b.f(0x7f9a5e).klot(vec3(-1.0, 2.9, 0.3), vec3(0.7, 0.3, 0.35), 0, 0.2); }
         Andhal => vindgaller(&mut b, d % 2 == 1),
         Torn => { b.f(0x8d8796).kon(vec3(0.0, -1.0, 0.0), 2.5, 1.9, 8.6, 8).kon(vec3(0.0, 7.6, 0.0), 2.4, 2.5, 1.0, 8); b.f(0xffffff).mask(TYG).kon(vec3(0.0, 8.8, 0.0), 2.7, 0.0, 3.2, 8); b.f(0xffe2a0).mask(GLOD); for k in 0..4 { b.med(M4::ry(k as f32 * 1.5708), |b| { b.lada(vec3(0.0, 5.8, 1.98), 0.25, 0.5, 0.08); }); } }

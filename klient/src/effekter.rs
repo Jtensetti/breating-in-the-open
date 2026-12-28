@@ -15,6 +15,18 @@ pub struct Moln { banor: Vec<Bana>, avslutade: std::collections::VecDeque<(Kast,
 impl Default for Moln { fn default() -> Self { Moln { banor: vec![], avslutade: Default::default(), p: vec![], s: Slump(3), tak: 3500 } } }
 fn c(h: u32, a: f32) -> [f32; 4] { let f = crate::bygg::rgb(h); [f[0], f[1], f[2], a] }
 pub fn elfarg(e: El) -> u32 { match e { El::Luft => 0xe8fff8, El::Eld => 0xff8a2a, El::Vatten => 0x4fb8e8, El::Kold => 0xbfeeff, El::Blixt => 0xc89aff } }
+// Separate around the pot, then curl back into the steady column above it.
+// Distances here are in the same local space as modeller::hearth.
+fn plume_point(height: f32, rise: f32, angle: f32, speed: f32, drift: Vec3) -> Vec3 {
+    use karna::brus::mjuk;
+    let (x, z) = angle.sin_cos();
+    let radius = 0.21 + rise * (0.74 + 0.69 * speed) + 0.12 * (angle * 2.4).sin();
+    let y = 0.56 + height * rise;
+    let around = mjuk(0.56, 0.74, y) * mjuk(1.86, 1.26, y);
+    let radius = radius.max(0.49 * around);
+    vec3(x * radius, y, z * radius) + drift * (0.69 * rise * rise)
+}
+
 /// Sample a small, continuous plume in the existing particle batches. A wing
 /// entering range sees the full column immediately. No emitter state survives
 /// a change of room, and these motes never consume the combat particle pool.
@@ -42,12 +54,7 @@ pub fn campfire_draft(
         let spark = i % 3 == 0;
         let height = if spark { 7. + 5. * speed } else { 17.4 };
         let angle = phase * std::f32::consts::TAU + rise * (3.4 + 2. * speed);
-        let (x, z) = angle.sin_cos();
-        // Eddies widen as the gas cools. Wind bends the wisps near the top
-        // while their centre stays within the 2.6 m lift radius.
-        let radius = 0.21 + rise * (0.74 + 0.69 * speed) + 0.12 * (angle * 2.4).sin();
-        let pos = fire.pos + (vec3(x * radius, 0.56 + height * rise, z * radius)
-            + drift * (0.69 * rise * rise)) * scale;
+        let pos = fire.pos + plume_point(height, rise, angle, speed, drift) * scale;
         let alpha = fade * mjuk(0., 0.14, age) * mjuk(1., 0.68, age)
             * mjuk(0.9, 2.8, pos.distance_squared(camera))
             * if i < 9 { 1. } else { detail };
@@ -142,6 +149,26 @@ impl Moln {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn sparks_clear_the_hanging_pot_and_stay_inside_the_thermal() {
+        for height in [7., 12., 17.4] {
+            for i in 0..96 {
+                let angle = std::f32::consts::TAU * i as f32 / 96.;
+                let radial = vec3(angle.sin(), 0., angle.cos());
+                for drift in [-radial, Vec3::ZERO, radial] {
+                    for j in 0..=180 {
+                        for speed in [0., 1.] {
+                            let q = plume_point(height, j as f32 / 180., angle, speed, drift);
+                            let r = q.x.hypot(q.z);
+                            assert!(q.y < 18. && r < 2.6);
+                            if (0.745..=1.156).contains(&q.y) { assert!(r > 0.43); }
+                        }
+                    }
+                }
+            }
+        }
+    }
     #[test]
     fn tidigt_stopp_galler_bara_ratt_kast_och_ratt_person() {
         let mut m = Moln::default();

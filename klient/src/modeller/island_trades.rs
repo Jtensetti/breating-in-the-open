@@ -2,6 +2,10 @@
 //! Every scene faces local +Z on ground y = 0. Its feet reach y = -0.48 so
 //! they still meet the turf on a slope. Nothing passes 1.08 m sideways or
 //! 0.68 m in depth. `height` gives the solid top for the matching collision.
+mod dumpling;
+mod hem;
+mod reedwake;
+
 use crate::bygg::{B, GLOD, M4};
 use crate::kit::BRONS;
 use karna::island_life::Scene;
@@ -35,6 +39,7 @@ pub(super) fn build(b: &mut B, scene: Scene, accent: u32, island: usize) {
         _ => ROPE,
     };
     match scene {
+        Scene::Sail if island == 1 => hem::build(b, accent),
         Scene::Sail => sail(b, accent),
         Scene::Signal => signal(b, accent),
         Scene::Orchard => orchard(b, accent),
@@ -42,11 +47,13 @@ pub(super) fn build(b: &mut B, scene: Scene, accent: u32, island: usize) {
         Scene::Stone if island == 23 => sawtooth(b, accent),
         Scene::Stone => stone(b, accent),
         Scene::Jar => jar(b, accent),
+        Scene::Cloth if island == 12 => reedwake::build(b, accent),
         Scene::Cloth => cloth(b, accent),
         Scene::Pen => pen(b, accent),
         Scene::Cart => cart(b, accent),
         Scene::Glass => glass(b, accent),
         Scene::Post => letters(b, accent, line),
+        Scene::Bake if island == 20 => dumpling::build(b, accent),
         Scene::Bake => bake(b, accent),
         Scene::Rope => rope(b, accent, line),
         Scene::Net => net(b, accent, line),
@@ -404,7 +411,6 @@ fn tongs(b: &mut B, grip: Vec3, jaw: Vec3) {
     metal(b, COPPER).klot(grip.lerp(jaw, 0.68), Vec3::splat(0.038), 0, 0.);
 }
 
-// Two stacks share one capstone. Daylight and a copper token fill the gap.
 // The unused bridge blocks still bear the three cuts of the quarry.
 // A worn crosscut saw, its fifth tooth broken, fits between the stacks.
 fn sawtooth(b: &mut B, accent: u32) {
@@ -417,18 +423,21 @@ fn sawtooth(b: &mut B, accent: u32) {
             );
             let shade = [0x997c73, 0xd7b690, 0xc69573, 0xe6c79c][row];
             let w = 0.415 - 0.016 * row as f32;
-            b.f(shade).tapp(foot, (w, 0.47), (w - 0.03, 0.435), 0.447);
+            b.f(shade).tapp(foot, (w, 0.47), (w - 0.03, 0.435), 0.46);
             for j in -1..=1 {
                 let v = foot + vec3(0.097 * j as f32, 0.31, 0.45);
                 b.f(0x743c35).lada(v, 0.022, 0.119, 0.013);
             }
         }
+        // The jaws sit flush on the two stacks and retain the handle.
+        b.f(OAK)
+            .lada(vec3(0., 1.425, side * 0.278), 0.65, 0.045, 0.049);
         let grip = vec3(0., 1.475, side * 0.205);
         b.f(accent).lada(grip, 0.064, 0.162, 0.048);
         metal(b, BRASS).lada(grip, 0.071, 0.046, 0.056);
     }
-    b.f(DARK).lada(vec3(0., 1.723, 0.), 0.07, 0.097, 0.39);
-    metal(b, IRON).lada(vec3(0., 0.713, 0.), 0.038, 0.654, 0.17);
+    b.f(DARK).lada(vec3(0., 1.713, 0.), 0.07, 0.087, 0.39);
+    metal(b, IRON).lada(vec3(0., 0.679, 0.), 0.038, 0.688, 0.17);
     for j in 0..11 {
         if j == 4 {
             continue;
@@ -444,6 +453,7 @@ fn sawtooth(b: &mut B, accent: u32) {
     }
 }
 
+// Two stacks share one capstone. Daylight and a copper token fill the gap.
 fn stone(b: &mut B, accent: u32) {
     for (i, (p, r, parts)) in [
         (vec3(-0.51, -0.12, 0.), vec3(0.4, 0.38, 0.4), 1),
@@ -1389,6 +1399,26 @@ mod tests {
         Scene::Bell,
         Scene::Loom,
     ];
+
+    #[test]
+    fn first_landings_show_the_workers_own_history() {
+        for id in [1, 12, 20, 23] {
+            let story = karna::island_life::island_story(id);
+            let mut plain = B::ny();
+            build(&mut plain, story.scene, story.accent, usize::MAX);
+            let seen = super::super::objekt(karna::varld::Objekt::Trade, id as u32);
+            assert_ne!(seen.p, plain.nat.p, "{}", story.name);
+            let peak = seen.p.iter().map(|p| p.y).fold(0., f32::max);
+            assert!((peak - story.scene.height()).abs() < 0.02);
+            assert!(seen.p.len() <= 2700 && seen.n.iter().all(|n| n.is_normalized()));
+            println!(
+                "{} · {} triangles · height {:.2} m",
+                story.name,
+                seen.p.len() / 3,
+                peak
+            );
+        }
+    }
 
     #[test]
     fn jacks_blue_hawser_can_be_traced_in_either_direction() {

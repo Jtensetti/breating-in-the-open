@@ -37,6 +37,14 @@ The [chart](../spel/skript/karta.gd) covers **176 named islands**. Twelve harbou
 
 **From the ground.** Each [coastal harbour](STAGE2_DISTANCE.md) has a launch grate 18 metres north of the square’s centre. At Old Kettle the western lift takes you to Little Kettle. The eastern lift goes down to The Flour Vault once you’ve chosen a people. Use **E** at a station.
 
+## Things the workers kept
+
+Look on both sides of Mim’s [patched sail](../klient/src/modeller/island_trades/hem.rs). She stitched a dark rook into the red repair. The nest on the shelf still has a feather in it. At [Reedwake](../klient/src/modeller/island_trades/reedwake.rs) you can see daylight through four burns in Fen’s apron. Two older repairs have held. The needle is still threaded. At [Dumpling](../klient/src/modeller/island_trades/dumpling.rs) a burst parcel spills its berries onto the plate. Look down at the two on the upper tray to see what Kitto changed.
+
+The [cooking fires](../klient/src/modeller/hearth.rs) now have a pin on each side of the iron pot and a curved bail slung from the tripod. The soot gives way to a copper lip above the broth. Ash and sparks separate around the pot before rising above it. The same solid fuel, wind and lift rules apply.
+
+The new workplace mesh check caught a gap under the saw and a handle that stood two centimetres above the old collision top. A pair of wooden jaws now holds the saw across the stone stacks. The corrected handle and collision top both reach 1.80 m. The mesh checks for The Hem, Reedwake, Dumpling and Sawtooth Quarry count 744, 784, 898 and 540 triangles respectively. The two hearth models use 604 and 852. Inspect them in motion at both detail levels. These changes postdate the archive 31 journeys.
+
 ## Local work and promises
 
 Every island has a named worker, a short account of something that happened there and a physical clue to the trade. A worker may be walking a short round near the stall. Approach and press **E**. Choose **See you** to leave, or take the displayed offer while you are close. Listening costs nothing and leaves your journal and compass alone.
