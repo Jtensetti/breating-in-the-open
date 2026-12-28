@@ -1,4 +1,4 @@
-"""Lokala prov av Mac-förberedelser med små, fristående projekt."""
+"""Test Mac build preparation locally with small standalone projects."""
 import contextlib
 import io
 from pathlib import Path
@@ -63,7 +63,7 @@ class LocalMac(unittest.TestCase):
         with (self.project / "klient.gdextension").open("a") as out:
             out.write('macos.release = "original"\n')
         before = self.snapshot()
-        with self.assertRaisesRegex(ValueError, "dubbla Mac-val"):
+        with self.assertRaisesRegex(ValueError, "duplicate Mac entries"):
             mac.prepare_project(self.project, self.copy)
         self.assertEqual(self.snapshot(), before)
 
@@ -82,7 +82,7 @@ class LocalMac(unittest.TestCase):
     def test_editor_error_even_with_zero_exit(self):
         result = subprocess.CompletedProcess("godot", 0, stdout="ERROR: Error loading extension")
         with patch.object(mac.subprocess, "run", return_value=result), contextlib.redirect_stdout(io.StringIO()):
-            with self.assertRaisesRegex(ValueError, "Godot rapporterade fel"):
+            with self.assertRaisesRegex(ValueError, "Godot reported errors"):
                 mac.run_editor("godot", "--headless", "--import")
 
     def test_documentation_in_resources(self):
@@ -93,8 +93,8 @@ class LocalMac(unittest.TestCase):
             path.parent.mkdir(exist_ok=True)
             path.write_text(name)
         mac.include_docs(self.root, resources)
-        self.assertEqual((resources / "licenser/a.txt").read_text(), "licenser/a.txt")
-        for name in ("CREDITS.md", "LICENSE-game", "SERVER.md", "HJALP.md"):
+        self.assertEqual((resources / "licenses/a.txt").read_text(), "licenser/a.txt")
+        for name in ("CREDITS.md", "LICENSE-game", "SERVER.md", "HELP.md"):
             self.assertTrue((resources / name).is_file())
 
     def test_linux_refusal_before_tools(self):

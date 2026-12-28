@@ -73,8 +73,23 @@ impl Omgivning<'_> {
         let v = self.vatten(p);
         if h < v && self.falt_vid(p.x, p.z) == Some(Falt::Is) { v + 0.12 } else { h }
     }
-    pub fn marktyp(&self, p: Vec3) -> Mark { match self.rum { Rum::Varld if let Some(y) = o_hojd(p) => if crate::back::i_backen(vec3(p.x, y, p.z)) { Mark::Vatten } else { Mark::Gras }, Rum::Varld => self.varld.mark(p.x, p.z, ar_under(p.y)), Rum::Instans(i) => i.mark(p.x, p.z) } }
-    pub fn normal(&self, p: Vec3) -> Vec3 { match self.rum { Rum::Varld if o_hojd(p).is_none() => self.varld.normal(p.x, p.z, ar_under(p.y)), _ => Vec3::Y } }
+    pub fn marktyp(&self, p: Vec3) -> Mark {
+        match self.rum {
+            Rum::Varld if let Some((i,q))=skargard::fot(p) => {
+                if i==0 && crate::back::i_backen(vec3(p.x,OAR[i].2,p.z)) {Mark::Vatten}
+                else {o_marktyp(i,q)}
+            }
+            Rum::Varld => self.varld.mark(p.x, p.z, ar_under(p.y)),
+            Rum::Instans(i) => i.mark(p.x,p.z)
+        }
+    }
+    pub fn normal(&self, p: Vec3) -> Vec3 {
+        match self.rum {
+            Rum::Varld if let Some((i,q))=skargard::fot(p) => o_normal(i,q),
+            Rum::Varld => self.varld.normal(p.x,p.z,ar_under(p.y)),
+            _ => Vec3::Y
+        }
+    }
     pub fn hinder(&self, p: Vec3, r: f32, ut: &mut Vec<Hinder>) {
         self.hinder_for(p, r, 0., ut);
     }
@@ -87,15 +102,16 @@ impl Omgivning<'_> {
                 }
                 self.varld.objekt_nara(p, r + 7.0, |o| if !(self.varld.gap_oppet.get() && SLUSS.contains(&o.id)) && let Some(h) = o.hinder() { if h.avst(p.x, p.z).0 < r && !(self.borta)(o.id) { ut.push(h); } });
                 if p.y > 120.0 {
-                    for (i, &(x, z, y, rr)) in OAR.iter().enumerate() {
-                        let d = (p.x - x).hypot(p.z - z);
-                        if d >= rr + r { continue; }
-                        // Kroppen möter den bredaste delen vid huvudet. En
-                        // siktstråle mäter profilen vid själva skärningspunkten.
+                    skargard::nara(p,r,|i| {
+                        let (x,z,y,rr)=OAR[i];
+                        let q=vec2(p.x-x,p.z-z);
+                        if q.length_squared() >= (rr+r).powi(2) {return;}
+                        // The head meets the widest part of the cliff first.
+                        // A sight line samples the profile at the intersection.
                         let h = klippdjup(rr, i);
-                        let radie = klippradie(rr, (y - p.y - hojd) / h);
-                        if d < radie + r { ut.push(Hinder::cyl(x, z, radie, y - h, y)); }
-                    }
+                        let radie = klippradie(strandradie(i,q), (y - p.y - hojd) / h);
+                        if q.length_squared() < (radie+r).powi(2) { ut.push(Hinder::cyl(x, z, radie, y - h, y)); }
+                    });
                 }
                 else if !self.varld.gap_oppet.get() && !ar_under(p.y) && vec2(p.x, p.z).length() < GAP_R + r { ut.push(Hinder::cyl(0.0, 0.0, GAP_R, 8.0, 12.9)); }
                 crate::gard::hinder(p, r, ut);

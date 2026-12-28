@@ -1,70 +1,107 @@
-"""Ett gammalt bygge utan handelsresan får inte råka bli godkänt."""
+"""Check that each packaged journey actually reaches its required outcomes."""
 import os
 from pathlib import Path
 import sys
 import tempfile
 import unittest
 
-from prova_macos import godkant, hel_resa, langkorning, RESMAL
+from prova_macos import godkant, hel_resa, langkorning, PROV, RESMAL
 
 
 class Provlogg(unittest.TestCase):
-    logg = "  ok  såld vara borta även efter ny omstart\nRESEPROV KLART: 27 av 27 krav\n"
+    logg = "  ok  sold item still absent after another restart\nJOURNEY DONE: 27 of 27 checks\n"
 
     def test_slutvillkor_och_alla_krav(self):
         self.assertTrue(godkant("leth", self.logg))
         self.assertFalse(godkant("leth", self.logg.splitlines()[1]))
-        self.assertFalse(godkant("leth", self.logg.replace("27 av 27", "26 av 27")))
-        self.assertFalse(godkant("leth", self.logg.replace("27 av 27", "26 av 26")))
+        self.assertFalse(godkant("leth", self.logg.replace("27 of 27", "26 of 27")))
+        self.assertFalse(godkant("leth", self.logg.replace("27 of 27", "26 of 26")))
 
     def test_fel_i_motorn_eller_dubbelt_resultat(self):
-        for extra in ("ERROR: fel", "SCRIPT ERROR: fel", "  FEL  meny", self.logg):
+        for extra in ("ERROR: failed", "SCRIPT ERROR: failed", "  FAIL  menu", self.logg):
             self.assertFalse(godkant("leth", self.logg + extra))
 
+    def test_origins_requires_practice_in_all_four_villages(self):
+        self.assertEqual(PROV["origins"][0], ["origins", "practice"])
+        checks = []
+        for resident in ("Nella Voss", "Edda Quill", "Tallis Reed", "Toma Rill"):
+            checks.extend([
+                f"arrival near {resident}",
+                "unpledged with no assigned errand",
+                "a neighbour greets you without a prompt to accept",
+                "advice without auto tracking",
+                "local challenge needs a real solution",
+                "arrival alone does not count",
+            ])
+            if resident == "Nella Voss":
+                checks.append("supper cooked at the village fire")
+            checks.extend([
+                "water alone cannot solve the problem",
+                "the right change reaches the journal",
+                "resident settles the debt",
+            ])
+        checks.extend(["returning traveller keeps their identity",
+                       "birthplace cannot move an existing character"])
+        self.assertEqual(len(checks), 39)
+        log = "".join(f"  ok  {label}\n" for label in checks) + "ORIGINS DONE: 39 of 39 checks\n"
+        self.assertTrue(godkant("origins", log))
+        for summary in ("26 of 26", "38 of 38", "38 of 39"):
+            with self.subTest(summary=summary):
+                self.assertFalse(godkant("origins", log.replace("39 of 39", summary)))
+        for label in ("arrival alone does not count", "supper cooked at the village fire",
+                      "the right change reaches the journal", "resident settles the debt",
+                      "birthplace cannot move an existing character"):
+            with self.subTest(label=label):
+                row = f"  ok  {label}\n"
+                self.assertFalse(godkant("origins", log.replace(row, "", 1)))
+                self.assertFalse(godkant("origins", log.replace(row, row * 2, 1)))
+                self.assertFalse(godkant("origins", log.replace(row, f"  ok  {label} skipped\n", 1)))
+
     def test_verktyg_kraver_aven_brand(self):
-        ljud = "  ok  en glöd mindre efter kastet\n"
-        brand = "  ok  gräsbrand ger uppvind på samma plats (0.0 till 7.6)\n"
-        klart = "LEKPROV KLART: 7 av 7 krav\n"
-        self.assertTrue(godkant("lek", ljud + brand + klart))
+        ljud = "  ok  one less ember after throwing\n"
+        brand = "  ok  grass fire creates an updraught at the same spot (0.0 to 7.6)\n"
+        klart = "TOOLS DONE: 8 of 8 checks\n"
+        self.assertFalse(godkant("lek", ljud + brand + klart))
+        self.assertTrue(godkant("lek", ljud + brand + "  ok  a fire teaches lift before meeting Orla\n" + klart))
         self.assertFalse(godkant("lek", ljud + klart))
-        self.assertFalse(godkant("lek", brand + "LEKPROV KLART: 6 av 6 krav\n"))
+        self.assertFalse(godkant("lek", brand + "TOOLS DONE: 6 of 6 checks\n"))
 
     def test_lang_resa_kraver_alla_pelare_och_slutet(self):
         rader = [f"[{i:4} s] {mal}" for i, mal in enumerate(RESMAL)]
-        rader[-1] += " Suckar 0, hjärtan 4."
-        logg = "\n".join([*rader, "GENOMSPELNING KLAR", ""])
+        rader[-1] += " Sighs 0, hearts 4."
+        logg = "\n".join([*rader, "PLAYTHROUGH COMPLETE", ""])
         self.assertTrue(hel_resa(logg))
         for rad in rader:
             self.assertFalse(hel_resa(logg.replace(rad, "")))
         self.assertFalse(hel_resa(logg + logg))
-        self.assertFalse(hel_resa(logg + "SCRIPT ERROR: fel"))
-        self.assertFalse(hel_resa("GENOMSPELNING KLAR\n" + "\n".join(rader)))
+        self.assertFalse(hel_resa(logg + "SCRIPT ERROR: failed"))
+        self.assertFalse(hel_resa("PLAYTHROUGH COMPLETE\n" + "\n".join(rader)))
 
-    @unittest.skipUnless(os.name == "posix", "Mac-provet använder flock")
+    @unittest.skipUnless(os.name == "posix", "The Mac test uses flock")
     def test_startfel_och_ateranvandning_av_laset(self):
         import fcntl
         with tempfile.TemporaryDirectory() as hem:
             rot = Path(hem)
             katalog = rot / "prov" / "genomspelning"
             katalog.mkdir(parents=True)
-            cmd = [sys.executable, "-c", "import time; print('start', flush=True); time.sleep(0.35); print('slut')"]
+            cmd = [sys.executable, "-c", "import time; print('start', flush=True); time.sleep(0.35); print('finish')"]
             with (rot / "veyr-genomspelning.lock").open("a") as fil:
                 fcntl.flock(fil, fcntl.LOCK_EX)
-                with self.assertRaisesRegex(ValueError, "annan genomspelning"):
+                with self.assertRaisesRegex(ValueError, "Another playthrough"):
                     langkorning(cmd, katalog, os.environ, 0.1, 5)
-            with self.assertRaisesRegex(ValueError, "ingen egen värld"):
+            with self.assertRaisesRegex(ValueError, "no world of its own"):
                 langkorning(cmd, katalog, os.environ, 0.1, 5)
             (katalog / "min.varld").touch()
             svar = langkorning(cmd, katalog, os.environ, 0.1, 5)
             self.assertEqual(svar.returncode, 0)
-            self.assertEqual(svar.stdout.splitlines(), ["start", "slut"])
+            self.assertEqual(svar.stdout.splitlines(), ["start", "finish"])
 
     def test_norr_kraver_landning(self):
-        klart = "NORR KLART: 3 av 3 krav\n"
-        andra = "  ok  glidflykt till (91.0, 355.0, 158.0)\n"
+        klart = "NORTH DONE: 3 of 3 checks\n"
+        andra = "  ok  glide to (91.0, 355.0, 158.0)\n"
         self.assertTrue(godkant("norr", andra + klart))
         self.assertFalse(godkant("norr", klart))
-        self.assertFalse(godkant("norr", andra + "NORR KLART: 2 av 3 krav\n"))
+        self.assertFalse(godkant("norr", andra + "NORTH DONE: 2 of 3 checks\n"))
 
     def test_annat_prov(self):
         self.assertFalse(godkant("sal", self.logg))

@@ -1,33 +1,35 @@
-# Från Veyrs första region till färdigt spel
+# From Veyr's first region to a finished game
 
-Arbetsbeslut 28 december 2026. Etapperna styr vad som prioriteras i utvecklingen. [GOAL](GOAL.md), [ägarlöftena](AGANDE.md) och [upplevelseproven](EXPERIENCE_CONTRACTS.md) gäller fortfarande. Ett byggt delmål, ett körprov och en observation av en ny spelare redovisas var för sig.
+Working decision, 28 December 2026. The stages govern what is prioritised in development. [GOAL](GOAL.md), the [ownership promises](AGANDE.md) and the [experience tests](EXPERIENCE_CONTRACTS.md) still apply. A completed milestone, a test run and an observation of a new player are reported separately.
 
-## Etapp 2 · En värld att resa i
+## Stage 2 · A world to travel in
 
-En ny resenär ska kunna stanna bland öarna, driva handel eller ge sig av till fots utan att först klara en berättelse. Det ska löna sig att känna igen vind, en verkstad och ansiktet på den som arbetar där.
+A new traveller should be able to stay among the islands, trade or set off on foot without first completing a story. It should pay to recognise a wind, a workshop and the face of the person who works there.
 
-| Delmål | Så prövar vi det |
+| Milestone | How we test it |
 |---|---|
-| Större spelbar karta | Korsa den tidigare kusten i alla fyra väderstreck. Nå tolv yttre bygder längs sammanhängande leder. Prova landväg till nästa hamn, återkomst och sparning. Mät hur många områden klient och server håller aktiva. |
-| En himmel med flera vägar | Följ minst tre skilda flygleder och hitta hem igen. Ge öarna olika former, näringar, bebyggelse och sätt att få lyft. Prova att landa utanför uppvinden. Prova en väg vidare när man missar ön. |
-| Människor med egna skäl | Låt invånare i byn, på höjden och ute vid kusten erbjuda lokala arbeten. Minst ett dussin namngivna kontakter och sex skilda typer av mål. Gå därifrån, gör arbetet före samtalet, byt karaktär och kom tillbaka. |
-| Uppdrag som följer världen | Valfria åtaganden, flera samtidiga arbeten, fynd i fri ordning, alternativ där det passar, en journal på två språk och vägvisning först på begäran. Servern avgör vad som hänt. Pröva två spelare, förlorad förbindelse, omstart, dubbel inlämning och gammal sparfil. |
-| Den första regionen | Bevara resan från Kite’s End genom Old Kettle, The Bellfoundry och Mount Orrek samt Leth och alla tre lager. Pröva verktyg, djur, handel, utrustning, tillverkning, gruppresa och en bestående förändring. |
-| En plats att återvända till | Samma plats ska kunna se annorlunda ut när tiden gått eller en granne hjälpt till. Den som kommer sent ska fortfarande kunna göra något meningsfullt. Granska detta med två karaktärer. |
-| Spelkänsla på Mac | Packa upp, starta från menyn, skapa en resenär och spela en hel utflykt. Jämför verkliga spelbilder med A–D och G-07. Mät bildtider vid rörelse och återbesök. Se var en ny spelare spontant stannar och vart hen vill gå sedan. |
+| Four home villages | Enter each through Appearance, recognise the local trade and solve a physical problem with the same tools. Verify that nobody gains an allegiance at creation. Reopen a returning character with another village selected. |
+| A detour worth taking | Find a resident at a fork and look beyond the next landing. Check that flying overhead earns nothing. A solution found before the request still counts. Leave the route without a quest or marker and continue travelling. |
+| Larger playable map | Cross the former coast in all four compass directions. Reach twelve outer settlements along connected trails. Test an overland route to the next harbour, return and saving. Measure how many areas the client and server keep active. |
+| A sky with several routes | Follow at least three distinct flight routes and find the way home again. Give the islands different shapes, livelihoods, buildings and ways of getting lift. Test landing outside the updraft. Test a way onward after missing the island. |
+| People with reasons of their own | Let residents in the village, up on the heights and out by the coast offer local jobs. At least a dozen named contacts and six distinct kinds of objective. Walk away, do the job before the conversation, switch character and come back. |
+| Quests that follow the world | Optional commitments, several jobs at once, finds in any order, alternatives where they fit, a journal in English and directions only on request. The server decides what has happened. Test two players, a lost connection, a restart, a double hand-in and an old save file. |
+| The first region | Preserve the journey from Kite’s End through Old Kettle, The Bellfoundry and Mount Orrek, along with Leth and all three layers. Test tools, animals, trade, equipment, crafting, group travel and a lasting change. |
+| A place to return to | The same place should be able to look different once time has passed or a neighbour has helped. Someone who arrives late should still be able to do something meaningful. Review this with two characters. |
+| Game feel on Mac | Unpack, start from the menu, create a traveller and play a whole outing. Compare real game images with A–D and G-07. Measure frame times in motion and on return visits. See where a new player spontaneously stops and where they want to go next. |
 
-Prioritera grunden för fler platser framför en stor tom radie. En plats som bara finns i ett koordinatprov räknas inte. Den första regionen ska förbli måttstocken när nya områden tillkommer.
+Prioritise the foundation for more places over a large empty radius. A place that exists only in a coordinate test does not count. The first region remains the yardstick as new areas are added.
 
-## Etapp 3 · Fördjupning av spelreglerna
+## Stage 3 · Deepening the game rules
 
-1. Ge varje boss ett hot som kan uppfattas i världen före skadan. Testa tre lösningar med olika gruppsammansättning, varav en som inte finns i bildmanuset. Följ D- och EC-kraven för strid och räddning.
-2. Färdigställ rum, vägar runt hinder, belöningar och återhämtning i varje dungeon och raid. Kör hela gruppmatrisen enligt GOAL F, även med fördröjning och paketförlust. Spela också med människor.
-3. Bygg längre förgrenade uppdrag, gemensamma arbetsprojekt och lokala konflikter på etapp 2:s faktiska händelser. Pröva en misslyckad leverans, ett övergivet uppdrag, två motstridiga intressen och en sen deltagare. Skydda varje deltagares bidrag och ägande.
-4. Låt ekonomi, fraktioner, hantverk, riddjur och väder påverka samma resa. Spela en kväll utan strid och en utan marknad. Granska vilka beslut som faktiskt gav olika följder.
+1. Give every boss a threat that can be perceived in the world before the damage lands. Test three solutions with different group compositions, one of which is not in the storyboard. Follow the D and EC requirements for combat and rescue.
+2. Complete the rooms, routes around obstacles, rewards and recovery in every dungeon and raid. Run the full group matrix according to GOAL F, including with latency and packet loss. Play with people too.
+3. Build longer branching quests, shared work projects and local conflicts on the actual events of stage 2. Test a failed delivery, an abandoned quest, two conflicting interests and a late participant. Protect each participant's contribution and ownership.
+4. Let economy, factions, crafting, mounts and weather affect the same journey. Play one evening without combat and one without a market. Review which decisions actually led to different consequences.
 
-## Etapp 4 · Veyrs eget bildspråk och slutlig helhet
+## Stage 4 · Veyr's own visual language and the final whole
 
-1. Jämför de 72 bildreferenserna med rörelse i spelet, inklusive regn, gryning, vardagsarbete och natt. Dokumentera avvikelser per plats. Prioritera silhuetter, material, ansikten, vind och bruksspår.
-2. Ge världens urverk, segel, metall, väderglas och lokala verkstäder ett gemensamt formspråk. Bedöm om människor känner igen Veyr utan logotyp eller text. Ta bort sådant som påminner för mycket om förlagorna.
-3. Förfina modeller, riggar, ljus, vatten och atmosfär. Mät kostnaden för reflektioner, glöd, volymetriskt ljus och färgkorrigering i samma rutter. Behåll läsbarheten vid lägre grafikval och reducerad rörelse.
-4. Knyt ihop ljud, språk, handkontroll, tillgänglighet och få, avbrytbara filmsekvenser. Pröva lokalt och tillsammans på macOS, Windows och Linux. Genomför kvarvarande GOAL A–Q och dokumentera det som inte håller. Steam och officiell drift kräver separata beslut.
+1. Compare the 72 visual references with movement in the game, including rain, dawn, everyday work and night. Document deviations place by place. Prioritise silhouettes, materials, faces, wind and signs of use.
+2. Give the world's clockwork, sails, metal, weather glasses and local workshops a shared design language. Judge whether people recognise Veyr without a logo or text. Remove anything too reminiscent of the reference works.
+3. Refine models, rigs, light, water and atmosphere. Measure the cost of reflections, glow, volumetric light and colour correction on the same routes. Maintain readability at lower graphics settings and with reduced motion.
+4. Bring together sound, language, gamepad support, accessibility and a few skippable cinematics. Test locally and together on macOS, Windows and Linux. Carry out the remaining GOAL A–Q and document whatever does not hold up. Steam and official operation require separate decisions.

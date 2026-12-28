@@ -133,7 +133,8 @@ impl Nod {
             FranHjarta::Skapa { id, epok, token, mer, rum, pos } => {
                 self.kasta.insert(id, epok); self.vidare.remove(&id);
                 let mut e = Varelse::ny(id, Sort::Spelare, rum, pos);
-                if rum == 0 && pos == karna::varld::START {
+                if rum == 0 && (pos == karna::varld::START ||
+                    (pos.y.abs() < 30. && (1..=4).any(|i| karna::uppdrag::start(i) == Some(pos)))) {
                     e.k.yaw = std::f32::consts::PI;
                     e.yaw = e.k.yaw;
                 }
@@ -300,7 +301,7 @@ impl Nod {
         if self.sim.tick % 15 == 0 { let mut v = vec![]; for e in self.sim.v.iter().filter(|e| e.sort.bygge()) { let g = self.bashp.entry(e.id).or_insert(e.hp); if (*g - e.hp).abs() > 0.5 { *g = e.hp; v.push(Op::ByggeHp { klan: e.stat.klanid, id: e.id, hp: e.hp.max(0.0), av: e.bidrag.last().map_or(0, |b| b.0 as u32) }); } } self.sim.op.extend(v); }
         for o in std::mem::take(&mut self.sim.op) {
             // Följeslagare äger inget
-            let id = match &o { Op::Fynd { till, .. } => *till, Op::At { id, .. } | Op::Suck { id, .. } | Op::Tamjd { id, .. } => *id, Op::Dod { offer, .. } => *offer, _ => 0 };
+            let id = match &o { Op::Fynd { till, .. } => *till, Op::Minne { id, .. } | Op::At { id, .. } | Op::Suck { id, .. } | Op::Tamjd { id, .. } => *id, Op::Dod { offer, .. } => *offer, _ => 0 };
             if id >> 62 != 0 { continue; }
             self.opnr += 1;
             self.till_h(TillHjarta::Op(self.opnr, o.clone()));
@@ -360,6 +361,23 @@ impl Nod {
     }
     fn kmd(&mut self, t: u64, id: u64, c: Kmd) {
         let Some(plats) = self.plats(id) else { return };
+        // Ett menyval kan komma efter att man vandrat vidare. Pröva avstånd,
+        // kropp och rätt person på nytt på noden som äger spelaren.
+        if let Kmd::Arbete { nr, svar } = &c && *svar != karna::uppdrag::Svar::Avsta {
+            let Some(a) = karna::uppdrag::arbete(*nr) else { return };
+            let namn = a.servernamn();
+            let e = &self.sim.v[self.sim.ix[&id]];
+            let mut nara = false;
+            if e.rum == 0 && e.hp > 0. && e.sp.as_ref().is_some_and(|s| s.nere <= 0.) {
+                self.sim.nara(0, e.k.pos, 3.3, |x| {
+                    if x.s.sort == Sort::Ledare && x.s.stat.namn == namn && x.s.hp > 0. { nara = true; }
+                });
+            }
+            if !nara {
+                if let Some(k) = self.klienter.get_mut(&t) { k.ut.push(TillKlient::Nej("for_langt".into())); }
+                return;
+            }
+        }
         match c {
             Kmd::Framme => {}
             Kmd::VaknaUpp => { let i = self.sim.ix[&id]; if let Some(s) = self.sim.v[i].sp.as_mut() && s.nere > 0.0 { s.nere = s.nere.min(1.0); } }
@@ -497,5 +515,22 @@ impl Nod {
         let _ = &self.publik;
     }
 }
-/// Världens rutnät, i rutor från mitten. Bara kartans kant, inte ett tak för antalet spelare.
+/// Ownership slots from centre to edge, independent of world size.
 pub const RAND: i16 = 24;
+
+/// Each central 64 m cell has a slot. Beyond 768 m, group four cells
+/// per axis to cover 3,840 m without growing the network packet. The
+/// last owner covers open sea. Use actual world cells for positions,
+/// activation and resident IDs.
+pub(crate) fn agarfack(c: Cell) -> (i16, i16) {
+    fn axel(i: i16) -> i16 {
+        const INRE: i32 = 12;
+        let x = i32::from(i);
+        // Cell -1 mirrors cell 0 across the origin.
+        let d = if x < 0 { -1 - x } else { x };
+        let f = if d < INRE { d } else { INRE + (d - INRE) / 4 };
+        let f = f.min(i32::from(RAND - 1)) as i16;
+        if x < 0 { -1 - f } else { f }
+    }
+    (axel(c.x), axel(c.z))
+}

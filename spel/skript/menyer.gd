@@ -3,6 +3,8 @@ extends Control
 
 const Bilder := preload("res://skript/bilder.gd")
 var spel: Node3D
+var speaker := Vector3.INF
+var start_origin: int = 0  # Session choice for a new traveller. The server owns saved positions.
 var skarm := ""        # vilken meny som är öppen
 var flik := "vaska"
 var rot: Control
@@ -15,14 +17,14 @@ var budlista: VBoxContainer
 var saldo: Label
 var varuval: OptionButton
 var bytet = null
-var bild: ImageTexture
+var kartblad := {}  # Cached relief maps shared between views
+var kartflik: Button
 var chattrad: LineEdit
 var kanal := "Nara"
 var viskar := ""
 var besked: Label
 var fraga := []        # inbjudningar: [nyckel, namn, tid]
 var fragruta: PanelContainer
-var senaste_sprak := -1
 var senaste_storlek := 0.0
 var senaste_mer := ""
 const LJUS := Color("f7f0df")
@@ -40,8 +42,7 @@ func _ready() -> void:
 
 func _tema() -> void:
 	var k := float(Val.v.textstorlek)
-	if senaste_sprak == Text.sprak and is_equal_approx(k, senaste_storlek): return
-	senaste_sprak = Text.sprak
+	if is_equal_approx(k, senaste_storlek): return
 	senaste_storlek = k
 	if skarm != "": _rita_om.call_deferred()
 	var t := Theme.new()
@@ -72,6 +73,7 @@ func _tema() -> void:
 func oppen() -> bool: return skarm != "" or chattrad != null
 func tacker() -> bool: return skarm in ["huvud", "laddar"]
 func stang_allt() -> void:
+	speaker = Vector3.INF
 	skarm = ""; vantar_pa = []
 	if rot: rot.queue_free(); rot = null
 # En annons är märkt med ägarskap för just den inloggade resenären.
@@ -105,12 +107,13 @@ func _rita_om() -> void:
 func _panel(namn: String, bredd: float, rubrik := "", hojd := 0.0, vanster := false) -> VBoxContainer:
 	if rot: rot.queue_free()
 	skarm = namn
+	speaker = Vector3.INF
 	rot = Control.new()
 	rot.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(rot)
 	if namn not in ["huvud", "laddar", "nat", "utseende"]:
 		var m := ColorRect.new()
-		m.color = Color(0.02, 0.03, 0.06, 0.45); m.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		m.color = Color(0.02, 0.03, 0.06, 0.14 if namn == "arbete" else 0.45); m.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		rot.add_child(m)
 	var mitt := MarginContainer.new()
 	mitt.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -273,6 +276,8 @@ func visa_huvud() -> void:
 	if skapare:
 		spel.varld.set("sjal", Val.sjal())
 		var utseende := _knapp(Text.t("utseende"), visa_utseende)
+		utseende.tooltip_text = Text.t("appearance_hint")
+		utseende.accessibility_description = utseende.tooltip_text
 		utseende.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		val.add_child(utseende)
 	var fler := _knapp(Text.t("flera"), visa_nat)
@@ -287,12 +292,6 @@ func visa_huvud() -> void:
 		b.flat = true
 		b.add_theme_font_size_override("font_size", _storlek(14))
 		r.add_child(b)
-	var sprak := _knapp("English" if Text.sprak == 0 else "Svenska", func(): Val.satt("sprak", 1 - Text.sprak))
-	sprak.flat = true
-	sprak.add_theme_color_override("font_color", Color("f4d296"))
-	sprak.add_theme_font_size_override("font_size", _storlek(14))
-	sprak.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	v.add_child(sprak)
 	# Ett A-tryck från den förra skärmen får inte starta en server.
 	namn.grab_focus()
 	namn.select_all()
@@ -349,9 +348,33 @@ func _vridknapp(fot: Control, scen: MultiMeshInstance3D, hoger: bool) -> void:
 	b.grow_horizontal = Control.GROW_DIRECTION_BEGIN if hoger else Control.GROW_DIRECTION_END
 	b.grow_vertical = Control.GROW_DIRECTION_BOTH
 
+func _starting_point(v: VBoxContainer) -> OptionButton:
+	var title := _text(Text.t("origin"), 21, Color("f4d296"), true)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(title)
+	var choice := OptionButton.new()
+	choice.name = "StartOrigin"
+	choice.accessibility_name = title.text
+	choice.accessibility_description = Text.t("origin_rule")
+	choice.custom_minimum_size.y = 44
+	choice.add_item("%s · %s" % [Text.START, Text.t("origin_neutral")], 0)
+	for i in Text.BYAR.size():
+		choice.add_item("%s · %s" % [Text.BYAR[i], spel.tabeller.regioner[i].folk[Text.EN]], i + 1)
+	choice.select(start_origin)
+	choice.item_selected.connect(func(index: int):
+		start_origin = index
+		Ljud.klick())
+	v.add_child(choice)
+	var note := _text(Text.t("origin_rule"), 15, Color(LJUS, 0.9))
+	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(note)
+	return choice
+
 # Samma nät och material som den spelade resenären. Inget extra spelobjekt.
 func visa_utseende() -> void:
 	var v := _startpanel("utseende")
+	v.get_parent().custom_minimum_size.y = minf(720.0, size.y - 60.0)
+	v.add_theme_constant_override("separation", 9)
 	var vy := SubViewport.new()
 	vy.size = Vector2i(640, 720)
 	vy.transparent_bg = true
@@ -385,7 +408,8 @@ func visa_utseende() -> void:
 	sol.light_color = Color("fff0d4")
 	sol.look_at_from_position(Vector3(-2, 3, 2), Vector3.ZERO)
 	var fot := Provfot.new()
-	fot.custom_minimum_size.y = 350
+	fot.custom_minimum_size.y = 200
+	fot.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	v.add_child(fot)
 	var modell := Bilder.bild(vy.get_texture(), 0)
 	fot.add_child(modell)
@@ -413,7 +437,13 @@ func visa_utseende() -> void:
 		b.add_theme_font_size_override("font_size", 28)
 		b.custom_minimum_size = Vector2(60, 48)
 		rad.add_child(b)
-	v.add_child(_framtradande(_knapp(Text.t("tillbaka"), _utseende_klart)))
+	var origin := _starting_point(v)
+	var back := _framtradande(_knapp(Text.t("tillbaka"), _utseende_klart))
+	v.add_child(back)
+	for swatch in rad.get_children():
+		swatch.focus_neighbor_bottom = swatch.get_path_to(origin)
+	origin.focus_neighbor_bottom = origin.get_path_to(back)
+	back.focus_neighbor_top = back.get_path_to(origin)
 	var vald := Val.sjal()
 	valj.call(vald)
 	rad.get_child(vald).grab_focus()
@@ -438,11 +468,11 @@ func visa_om() -> void:
 	v.add_child(_knapp(Text.t("tillbaka"), _bakat)); _fokus(v)
 func _importera() -> void:
 	var d := FileDialog.new()
-	d.file_mode = FileDialog.FILE_MODE_OPEN_FILE; d.access = FileDialog.ACCESS_FILESYSTEM; d.add_filter("*.karaktar"); d.use_native_dialog = true
+	d.file_mode = FileDialog.FILE_MODE_OPEN_FILE; d.access = FileDialog.ACCESS_FILESYSTEM; d.add_filter("*.traveller,*.karaktar", "Traveller"); d.use_native_dialog = false
 	d.file_selected.connect(func(f): spel.importfil = FileAccess.get_file_as_bytes(f); fel(Text.t("importerad")))
 	add_child(d); d.popup_centered_ratio(0.6)
 func spara_karaktar(data: PackedByteArray) -> void:
-	var f := OS.get_user_data_dir().path_join("%s.karaktar" % spel.mer.get("namn", "karaktar"))
+	var f := OS.get_user_data_dir().path_join("%s.traveller" % spel.mer.get("namn", "traveller"))
 	var ut := FileAccess.open(f, FileAccess.WRITE)
 	ut.store_buffer(data); ut.close()
 	spel.hud.rad(Text.t("exporterad", [f]), TURKOS)
@@ -454,7 +484,7 @@ func visa_paus() -> void:
 	var v := _panel("paus", maxf(410.0, _storlek(342)), Text.t("titel"))
 	v.add_child(_knapp(Text.t("fortsatt"), stang_allt))
 	if not spel.mer.get("valt", false): v.add_child(_knapp(Text.t("g_valj_folk"), visa_valj_folk))
-	v.add_child(_knapp(Text.t("bok"), visa_bok.bind(0)))
+	v.add_child(_hrad([_knapp(Text.t("bok"), visa_bok.bind(0)), _knapp(Text.t("journal"), visa_flikar.bind("journal"))]))
 	v.add_child(_knapp(Text.t("vaska"), visa_flikar.bind("vaska")))
 	v.add_child(_knapp(Text.t("karta"), visa_flikar.bind("karta")))
 	v.add_child(_knapp(Text.t("installningar"), visa_installningar))
@@ -475,7 +505,7 @@ func visa_bok(sida: int) -> void:
 		v.add_child(rad)
 		for x in 3:
 			var i := y * 3 + x
-			var namn: String = spel.tabeller.sorter[boksida * 9 + i][Text.sprak]
+			var namn: String = spel.tabeller.sorter[boksida * 9 + i][Text.EN]
 			var kort := _hrad([Bilder.illustration(blad, i), _text(namn, 17)])
 			kort.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			rad.add_child(kort)
@@ -505,7 +535,6 @@ func visa_installningar() -> void:
 		o.button_pressed = Val.v[k]; o.toggled.connect(func(x): Val.satt(k, x))
 		l.add_child(_hrad([_text(Text.t(k)), o]))
 		return o
-	val.call("sprak", ["Svenska", "English"])
 	val.call("grafik", [Text.t("lag"), Text.t("mellan"), Text.t("hog")]); val.call("sikt", [Text.t("lag"), Text.t("mellan"), Text.t("hog")])
 	reg.call("volym", 0, 1, 0.05); reg.call("musik", 0, 1, 0.05); reg.call("kanslighet", 0.2, 3, 0.1); reg.call("textstorlek", 0.8, 1.6, 0.1)
 	var lugn: CheckButton = pa.call("mindre_rorelse")
@@ -593,8 +622,8 @@ func visa_valj_folk() -> void:
 		p.add_theme_stylebox_override("panel", s); p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var k := VBoxContainer.new(); p.add_child(k)
 		k.add_child(Bilder.portratt(i))
-		k.add_child(_text(r.folk[Text.sprak], 24, FOLK[i].lightened(0.35), true))
-		k.add_child(_text("%s · %s" % [Text.BYAR[i], r.namn[Text.sprak]], 14, Color(LJUS, 0.84)))
+		k.add_child(_text(r.folk[Text.EN], 24, FOLK[i].lightened(0.35), true))
+		k.add_child(_text("%s · %s" % [Text.BYAR[i], r.namn[Text.EN]], 14, Color(LJUS, 0.84)))
 		var om := _text(Text.t("folk_%d" % i), 15); om.size_flags_vertical = Control.SIZE_EXPAND_FILL; k.add_child(om)
 		k.add_child(_knapp(Text.t("valj"), _bekrafta_folk.bind(i)))
 		h.add_child(p)
@@ -604,8 +633,8 @@ func visa_valj_folk() -> void:
 
 func _bekrafta_folk(i: int) -> void:
 	var r: Dictionary = spel.tabeller.regioner[i]
-	var v := _panel("bekrafta_folk", 530, r.folk[Text.sprak])
-	v.add_child(_text("%s · %s" % [Text.BYAR[i], r.namn[Text.sprak]], 19, Color("f5cd92")))
+	var v := _panel("bekrafta_folk", 530, r.folk[Text.EN])
+	v.add_child(_text("%s · %s" % [Text.BYAR[i], r.namn[Text.EN]], 19, Color("f5cd92")))
 	v.add_child(_text(Text.t("valj_folk_om"), 15))
 	var bak := _knapp(Text.t("tillbaka"), visa_valj_folk)
 	v.add_child(_framtradande(_knapp(Text.t("bekrafta_folk"), func():
@@ -616,7 +645,7 @@ func _bekrafta_folk(i: int) -> void:
 
 func visa_ingang(mall: int) -> void:
 	var m: Dictionary = spel.tabeller.mallar[mall]
-	var v := _panel("ingang", maxf(470, _storlek(360)), m.namn[Text.sprak])
+	var v := _panel("ingang", maxf(470, _storlek(360)), m.namn[Text.EN])
 	var antal_foljare := mini(int(m.max) - 1, 8)
 	v.add_child(_text(Text.t("foljare_om", [antal_foljare, m.max]), 15, Color(LJUS, 0.86)))
 	if int(spel.mer.get("gruppid", 0)) != 0:
@@ -625,13 +654,14 @@ func visa_ingang(mall: int) -> void:
 	v.add_child(_knapp(Text.t("med_grupp"), func(): spel.kmd({"GaIn": {"fyll": 0}}); stang_allt()))
 	v.add_child(_knapp(Text.t("avbryt"), stang_allt)); _fokus(v)
 
-const FLIKAR := ["vaska", "tillverka", "karta", "grupp", "klan", "handel", "folken"]
+const FLIKAR := ["vaska", "journal", "tillverka", "karta", "grupp", "klan", "handel", "folken"]
 func visa_flikar(f: String) -> void:
 	flik = f
-	var v := _panel("flikar", 940, "", minf(600, size.y - 60))
+	var v := _panel("flikar", 990, "", minf(600, size.y - 60))
 	var r := HFlowContainer.new(); v.add_child(r)
 	for x in FLIKAR:
 		var b := _knapp(Text.t(x), visa_flikar.bind(x))
+		if x == "karta": kartflik = b
 		if x == f: b.add_theme_color_override("font_color", TURKOS); b.add_theme_color_override("font_focus_color", TURKOS); b.grab_focus.call_deferred()
 		r.add_child(b)
 	var x := _knapp("✕", stang_allt); r.add_child(x)
@@ -653,7 +683,158 @@ func antal(sak: int) -> int:
 	for s in spel.mer.get("saker", []):
 		if int(s[0]) == sak: return int(s[1])
 	return 0
-func saknamn(s: int) -> String: return spel.tabeller.saker[s].namn[Text.sprak] if spel.tabeller.saker.has(s) else "?"
+func saknamn(s: int) -> String: return spel.tabeller.saker[s].namn[Text.EN] if spel.tabeller.saker.has(s) else "?"
+# Speaking to a resident never accepts a job or places a marker.
+const TEACHERS := [0,1,2,3,4,5,6,7,8,9]
+func _point_ahead(v: Container, nr: int) -> void:
+	var all_jobs := arbeten()
+	var destination: Array
+	match nr:
+		0, 1, 2, 3:
+			var gate: Vector2 = spel.tabeller.dungeons[nr]
+			destination = [gate.x,spel.varld.hojd(gate.x,gate.y),gate.y]
+		5: destination = all_jobs[8].pos
+		6: destination = all_jobs[7].pos
+		7: destination = all_jobs[5].pos
+		8: destination = all_jobs[0].pos
+		9: destination = all_jobs[10].pos
+		_: return
+	var target := Text.t("next_%d" % nr)
+	v.add_child(_knapp(Text.t("local_tip",[target]), _peka_arbete.bind(target,destination)))
+
+func _conversation(a: Dictionary, lesson := false) -> void:
+	var nr := int(a.nr)
+	var title: String = Text.namn("@ledare_%d" % nr) if nr < 6 else a.namn
+	var v := _panel("arbete", 490, title)
+	speaker = Vector3(a.pos[0],a.pos[1],a.pos[2])
+	v.get_parent().size_flags_horizontal = Control.SIZE_SHRINK_END
+	var voice := Text.t("tal_ledare_%d" % nr) if nr < 5 else Text.t("local_%d" % nr)
+	if nr == 0 and spel.varldmer.get("klapp") != null:
+		voice = Text.t("tal_klapp_hel" if spel.varldmer.klapp else "tal_klapp_monster")
+	if lesson: voice = Val.fyll(Text.t("lesson_%d" % nr))
+	elif a.klar: voice = a.svar
+	var lines := _rulle(175.0 if lesson else 130.0)
+	v.add_child(lines.get_meta("rulle"))
+	lines.add_child(_text(voice,19,LJUS,true))
+	var options := HFlowContainer.new()
+	v.add_child(options)
+	if nr in TEACHERS and not lesson:
+		options.add_child(_knapp(Text.t("ask_lesson" if nr == 6 else "ask_%d" % nr), _conversation.bind(a,true)))
+	if not a.klar:
+		options.add_child(_knapp(a.titel if a.aktiv else Text.t("ask_job"), _visa_arbete.bind(a,true)))
+	if lesson or a.klar: _point_ahead(options,nr)
+	options.add_child(_knapp(Text.t("ar_hej"),stang_allt))
+	_fokus.call_deferred(options)
+
+func _notes() -> void:
+	var v := _panel("notes",620,Text.t("notes"))
+	var r := _rulle(350)
+	v.add_child(r.get_meta("rulle"))
+	var notes: Array = JSON.parse_string(spel.varld.field_notes())
+	if notes.is_empty(): r.add_child(_text(Text.t("journal_notes_empty")))
+	for note in notes:
+		r.add_child(_text(note[0],20,Color("f5c187"),true))
+		r.add_child(_text(note[1]))
+	v.add_child(_knapp(Text.t("journal"),visa_flikar.bind("journal")))
+	_fokus.call_deferred(v)
+
+func arbeten() -> Array:
+	var a: Variant = JSON.parse_string(spel.varld.arbeten())
+	return a if a is Array else []
+
+func arbetsrad(nr: int, tack: bool, vem: String) -> void:
+	var alla := arbeten()
+	if nr < 0 or nr >= alla.size(): return
+	if tack:
+		spel.hud.tal(vem, alla[nr].svar)
+	elif not oppen() and spel.inne:
+		if alla[nr].aktiv:
+			_visa_arbete(alla[nr], true)
+		else:
+			_conversation(alla[nr])
+
+func _svara_arbete(nr: int, val: String) -> void:
+	spel.kmd({"Arbete": {"nr": nr, "svar": val}})
+	stang_allt()
+
+func _peka_arbete(namn: String, p: Array) -> void:
+	spel.hud.riktmarke = [namn, Vector2(p[0],p[2]), p[1]]
+	stang_allt()
+
+func _ledtrad(v: VBoxContainer, namn: String, pos: Variant, klar: bool) -> void:
+	var h := _hrad([_text(("✓  " if klar else "·  ") + namn, 16, TURKOS if klar else LJUS)])
+	v.add_child(h)
+	if not klar and pos is Array: h.add_child(_knapp(Text.t("ar_visa"), _peka_arbete.bind(namn,pos)))
+
+func _visa_arbete(a: Dictionary, samtal: bool) -> void:
+	var nr := int(a.nr)
+	var v := _panel("arbete", 520 if samtal else 610, a.titel)
+	if samtal:
+		speaker = Vector3(a.pos[0],a.pos[1],a.pos[2])
+		v.get_parent().size_flags_horizontal = Control.SIZE_SHRINK_END
+	v.add_child(_text(a.namn + "   ·   " + a.ort, 17, Color("f5c187")))
+	var r := _rulle(305.0)
+	v.add_child(r.get_meta("rulle"))
+	if nr == 0 and spel.varldmer.get("klapp") != null:
+		r.add_child(_text(Text.t("tal_klapp_hel" if spel.varldmer.klapp else "tal_klapp_monster"), 16, TURKOS))
+	r.add_child(_text(a.svar if a.klar else a.fraga, 20, LJUS, true))
+	if a.tand:
+		r.add_child(_text(Text.t("ar_tand" if a.klar else "ar_granne"), 14, Color("f5c187")))
+	var val := HFlowContainer.new()
+	if not a.klar:
+		r.add_child(HSeparator.new())
+		for m in a.mal:
+			if m.has("alt") and m.ok:
+				_ledtrad(r, m.text if m.first else m.alt, null, true)
+			else:
+				_ledtrad(r, m.text, m.pos, m.ok)
+				if m.has("alt"):
+					_ledtrad(r, Text.t("ar_eller") + " " + m.alt, m.andra, false)
+		r.add_child(HSeparator.new())
+		if samtal and a.aktiv and a.redo:
+			r.add_child(_text(Text.t("ar_valj"), 16, TURKOS))
+			val.add_child(_knapp(a.lon, _svara_arbete.bind(nr,"Lamna")))
+			val.add_child(_knapp(a.vara, _svara_arbete.bind(nr,"Varor")))
+		else:
+			r.add_child(_text(Text.t("ar_lon", [a.lon,a.vara]), 16, Color("f5c187")))
+			if samtal and not a.aktiv:
+				val.add_child(_knapp(Text.t("ar_ta"), _svara_arbete.bind(nr,"Ta")))
+			elif a.aktiv and a.redo:
+				r.add_child(_text(Text.t("ar_atervand",[a.namn]), 16, TURKOS))
+	if nr in TEACHERS and samtal and a.aktiv and not a.redo:
+		val.add_child(_knapp(Text.t("ask_lesson" if nr == 6 else "ask_%d" % nr), _conversation.bind(a,true)))
+	if not samtal:
+		val.add_child(_knapp(Text.t("ar_hitta",[a.namn]), _peka_arbete.bind(a.namn,a.pos)))
+		if a.aktiv: val.add_child(_knapp(Text.t("ar_avsta"), _svara_arbete.bind(nr,"Avsta")))
+		val.add_child(_knapp(Text.t("journal"), visa_flikar.bind("journal")))
+	else:
+		val.add_child(_knapp(Text.t("ar_sen" if not a.aktiv and not a.klar else "ar_hej"), stang_allt))
+	v.add_child(val)
+	_fokus.call_deferred(val)
+
+func _flik_journal() -> void:
+	innehall.add_child(_hrad([_knapp(Text.t("notes"),_notes)]))
+	var r := _rulle(300.0)
+	innehall.add_child(r.get_meta("rulle"))
+	var alla := arbeten()
+	var tom := true
+	for del in ["ar_pagar","ar_klara"]:
+		var rubrik := false
+		for a in alla:
+			if not (a.klar or a.aktiv): continue
+			if del != ("ar_klara" if a.klar else "ar_pagar"): continue
+			if not rubrik:
+				r.add_child(_text(Text.t(del), 22, Color("f5c187"), true))
+				rubrik = true
+				tom = false
+			var b := _knapp(a.titel, _visa_arbete.bind(a,false))
+			var info: String = a.namn + "   ·   " + a.ort
+			if a.aktiv and a.redo: info = Text.t("ar_atervand",[a.namn])
+			r.add_child(_hrad([b,_text(info,16,TURKOS if a.aktiv and a.redo else LJUS)]))
+	if tom: r.add_child(_text(Text.t("ar_tom"),18,LJUS,true))
+	if not spel.hud.riktmarke.is_empty():
+		r.add_child(_knapp(Text.t("ar_rensa"),func(): spel.hud.riktmarke = []; _fyll()))
+
 func _flik_vaska() -> void:
 	var j: Dictionary = spel.forut; var m: Dictionary = spel.mer
 	innehall.add_child(_text("%s   %s %d   %s %d   ·   %s" % [m.get("namn", ""), Text.t("hjartan"), int(ceil(j.maxhp / 20.0)), Text.t("ork"), j.maxork, Text.verktyg(j.verktyg, j)], 15, TURKOS))
@@ -695,50 +876,59 @@ func _flik_tillverka() -> void:
 		var t := _text("%s\n    %s" % [saknamn(q.sak), ", ".join(ko)], 15, LJUS if ok else Color(LJUS, 0.55))
 		l.add_child(_hrad([Bilder.sak(q.sak), t, _knapp(Text.t("gor"), func(): spel.kmd({"Tillverka": q.sak}), ok)]))
 func _flik_karta() -> void:
-	if bild == null: bild = ImageTexture.create_from_image(spel.varld.kartbild(640))
 	var k := preload("res://skript/karta.gd").new()
 	k.spel = spel
-	k.bild = bild
-	k.adress = _text("", 24, LJUS, true)
-	k.uppgift = _text("", 15, Color("f4d296"))
+	k.kartflik = kartflik
+	k.bilder = kartblad
+	k.clip_contents = true
 	k.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	k.custom_minimum_size = Vector2(470, 450)
+	k.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	k.custom_minimum_size = Vector2(365, 312)
 	var rad := HBoxContainer.new()
 	rad.add_theme_constant_override("separation", 20)
 	rad.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	innehall.add_child(rad)
-	rad.add_child(k)
+	var karta := VBoxContainer.new()
+	karta.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rad.add_child(karta)
+	karta.add_child(k)
+	var reglage := HBoxContainer.new()
+	k.tecken = _text("", 13, Color(LJUS, 0.86))
+	k.tecken.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	karta.add_child(k.tecken)
+	karta.add_child(reglage)
+	for val in [[Text.t("kart_mindre"), "−", 2.0], [Text.t("kart_storre"), "+", 0.5]]:
+		var b := _knapp(val[1], k.zooma.bind(val[2]))
+		b.tooltip_text = val[0]
+		b.accessibility_name = val[0]
+		reglage.add_child(b)
+	reglage.add_child(_knapp(Text.t("kart_har"), k.centrera))
+	k.skala = _text("", 14)
+	k.skala.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	reglage.add_child(k.skala)
 	var v := VBoxContainer.new()
-	v.custom_minimum_size.x = 322
+	v.custom_minimum_size.x = 340
 	rad.add_child(v)
+	k.adress = _text("", 24, LJUS, true)
+	k.uppgift = _text("", 15, Color("f4d296"))
 	v.add_child(k.adress)
 	v.add_child(k.uppgift)
 	v.add_child(HSeparator.new())
-	v.add_child(_text(Text.t("valj_marke"), 14, TURKOS))
-	var l := _rulle(230)
-	v.add_child(l.get_meta("rulle"))
-	var tb: Dictionary = spel.tabeller
-	var valgrupp := ButtonGroup.new()
-	valgrupp.allow_unpress = true
-	var punkter := [[Text.MARKNAD, tb.la], [Text.PASSAGE, Vector2.ZERO]]
+	var blad := HFlowContainer.new()
+	v.add_child(blad)
+	var grupp := ButtonGroup.new()
 	for i in 4:
-		punkter.append([Text.BYAR[i], tb.byar[i]])
-		punkter.append([tb.mallar[i].namn[Text.sprak], tb.dungeons[i]])
-		punkter.append([Text.BERG if i == 0 else tb.regioner[i].namn[Text.sprak], tb.regioner[i].mitt])
-	var valt: Array = spel.hud.riktmarke
-	for punkt in punkter:
-		var b := Button.new()
-		b.text = punkt[0]
+		var b := _knapp(Text.t(["kart_hem", "kart_kust", "kart_ovre", "kart_djup"][i]), k.visa.bind(i))
 		b.toggle_mode = true
-		b.button_group = valgrupp
-		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.button_pressed = not valt.is_empty() and valt[0] == punkt[0]
-		b.pressed.connect(_markera.bind(b, punkt))
-		l.add_child(b)
-
-func _markera(b: Button, punkt: Array) -> void:
-	Ljud.klick()
-	spel.hud.riktmarke = punkt if b.button_pressed else []
+		b.button_group = grupp
+		b.add_theme_color_override("font_pressed_color", TURKOS)
+		blad.add_child(b)
+		k.flikar.append(b)
+	k.mal = _text("", 14, TURKOS)
+	v.add_child(k.mal)
+	k.lista = _rulle(124)
+	v.add_child(k.lista.get_meta("rulle"))
+	k.oppna()
 
 func _flik_grupp() -> void:
 	var m: Dictionary = spel.mer
@@ -778,7 +968,7 @@ func _flik_klan() -> void:
 			var c: PackedStringArray = b[2].split("/")
 			var kost := []
 			for i in 3: if int(c[i]) > 0: kost.append("%s %s" % [c[i], saknamn(i + 1)])
-			r.add_child(_knapp("%s (%s)" % [spel.tabeller.sorter[sortnr(b[0])][Text.sprak], ", ".join(kost)], func(): _bygg(b[0])))
+			r.add_child(_knapp("%s (%s)" % [spel.tabeller.sorter[sortnr(b[0])][Text.EN], ", ".join(kost)], func(): _bygg(b[0])))
 		var o := OptionButton.new()
 		for h in 24: o.add_item("%02d:00" % lokal_timme(h), h)
 		o.item_selected.connect(func(i): spel.kmd({"BasTimme": i}))
@@ -802,7 +992,7 @@ func _bygg(s: String) -> void:
 func _flik_handel() -> void:
 	innehall.add_child(_text(Text.t("karavan"), 18, TURKOS))
 	var r := HFlowContainer.new(); innehall.add_child(r)
-	for i in 4: r.add_child(_knapp(spel.tabeller.regioner[i].namn[Text.sprak], func(): spel.kmd({"Karavan": i})))
+	for i in 4: r.add_child(_knapp(spel.tabeller.regioner[i].namn[Text.EN], func(): spel.kmd({"Karavan": i})))
 	innehall.add_child(_text(Text.t("karavan_om"), 13, Color(LJUS, 0.65)))
 	saldo = _text("")
 	innehall.add_child(_hrad([_text(Text.t("marknad"), 18, TURKOS), saldo, _knapp(Text.t("uppdatera"), func(): spel.kmd("SeMarknad"))]))
@@ -858,8 +1048,8 @@ func _flik_folken() -> void:
 		var b := ProgressBar.new(); b.value = x; b.size_flags_horizontal = Control.SIZE_EXPAND_FILL; b.show_percentage = false; b.custom_minimum_size.y = 14; b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		var farg := Color({"fientliga": "ff886c", "vaksamma": "ffcf75", "allierade": "aee285", "vila": "92dfdc"}[relation])
 		var s := StyleBoxFlat.new(); s.bg_color = farg; s.set_corner_radius_all(6); b.add_theme_stylebox_override("fill", s)
-		innehall.add_child(_hrad([_text("%s – %s" % [spel.tabeller.regioner[f[0]].folk[Text.sprak], spel.tabeller.regioner[f[1]].folk[Text.sprak]]), b, _text(Text.t(relation), 15, farg)]))
-	if v.overmakt != null: innehall.add_child(_text(Text.t("overmakt", [spel.tabeller.regioner[int(v.overmakt)].folk[Text.sprak]]), 15, Color("ffb070")))
+		innehall.add_child(_hrad([_text("%s – %s" % [spel.tabeller.regioner[f[0]].folk[Text.EN], spel.tabeller.regioner[f[1]].folk[Text.EN]]), b, _text(Text.t(relation), 15, farg)]))
+	if v.overmakt != null: innehall.add_child(_text(Text.t("overmakt", [spel.tabeller.regioner[int(v.overmakt)].folk[Text.EN]]), 15, Color("ffb070")))
 
 func byte(b) -> void:
 	if b == null:

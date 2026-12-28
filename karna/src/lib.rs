@@ -17,6 +17,7 @@ pub mod proto;
 pub mod samhalle;
 pub mod session;
 pub mod strid;
+pub mod uppdrag;
 pub mod varld;
 pub mod verktyg;
 

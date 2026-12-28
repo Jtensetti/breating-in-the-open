@@ -1,90 +1,90 @@
-# Breathing in the Open • hur systemen möts
+# Breathing in the Open • how the systems meet
 
-![Veyr i tre höjder](art/layers.webp)
+![Veyr at three heights](art/layers.webp)
 
-**Design från etapp 1, med verktygsregler för etapp 2.** Världen har fastnat mitt i ett andetag. Du kan flytta det som saknas från en plats till en annan. Varje gång du öppnar en väg förändras också någon annans förutsättningar att resa, försörja sig eller slåss. [VISION](VISION.md) beskriver varför, [GAP_ANALYSIS](GAP_ANALYSIS.md) vad som ännu saknas.
+**Design from stage 1, with tool rules for stage 2.** The world has caught halfway through a breath. You can move what is missing from one place to another. Every time you open a path, you also change someone else's chances of travelling, making a living or fighting. [VISION](VISION.md) describes why, [GAP_ANALYSIS](GAP_ANALYSIS.md) what is still missing.
 
-## G-01 · Från sten till världskrig
+## G-01 · From a stone to a world war
 
-| Tidsrymd | Fråga spelaren ställer | Beslut som ska fungera i spel |
+| Timespan | Question the player asks | Decision that must work in play |
 |---|---|---|
-| Sekunder | Vad kan jag få att röra sig? | Rikta bälgen mot ytan. Vänta in vinden eller tryck ihop bälgen nu. En vän kan hinna ändra underlaget. |
-| Minuter | Hur kommer jag upp dit? | Växla mellan att gå, klättra, simma, bygga ett avstamp, glida, rida eller hjälpa någon före. Misslyckandet landar så ofta som möjligt på en ny väg. |
-| En utflykt | Vilka behöver jag och vad får vi med oss hem? | Välj utifrån terräng, hot, last och förtroende. Ett rykte kan betala sig bättre än en full väska. |
-| En kväll | Vem kan vi lita på efteråt? | Dela en expedition, rädda en främmande last eller skydda er egen. En ändrad allians kan stänga en bra återväg utan att döda expeditionen. |
-| En cykel | Vad lämnar vi efter oss? | Väcka fyra Breath Pillars, nå The First Breath, rädda en by, skapa en verkstadstradition eller kartlägga en helt annan kust. |
-| Många cykler | Varför ta med en ny spelare? | Den första bär färsk lokal kunskap, den andra erbjuder verktyg eller en säker led. Låt dem visa vad de varit med om på utrustningen. |
+| Seconds | What can I get to move? | Aim the bellows at the surface. Wait for the wind or squeeze the bellows now. A friend may have time to change the ground. |
+| Minutes | How do I get up there? | Switch between walking, climbing, swimming, building a launch point, gliding, riding or helping someone go first. Failure lands on a new path as often as possible. |
+| An outing | Who do I need and what do we bring home? | Choose by terrain, threat, cargo and trust. A rumour can pay better than a full bag. |
+| An evening | Who can we trust afterwards? | Share an expedition, rescue a stranger's cargo or protect your own. A changed alliance can close a good way back without killing the expedition. |
+| A cycle | What do we leave behind? | Wake four Breath Pillars, reach The First Breath, save a village, create a workshop tradition or chart an entirely different coast. |
+| Many cycles | Why bring a new player along? | The first carries fresh local knowledge, the second offers tools or a safe trail. Let them show what they have been through on their gear. |
 
-## G-02 · Första timmen från Kite's End
+## G-02 · The first hour from Kite's End
 
-Tiderna är observationspunkter. Spelaren kan gå direkt till kanten. Den som stannar får ett fullvärdigt liv bland öarna och kan senare komma tillbaka. Hela inledningen ska fungera med skärmläsbara uppmaningar, ombundna knappar, reducerad rörelse och utan ljud.
+The times are observation points. The player can walk straight to the edge. Anyone who stays gets a full life among the islands and can come back later. The whole opening must work with screen-readable prompts, remapped keys, reduced motion and without sound.
 
-| Tid | Konkret förlopp | Annan möjlighet | Vad vi mäter |
+| Time | Concrete sequence | Another possibility | What we measure |
 |---|---|---|---|
-| 0–3 min | En Pibble rätar till en oordnad strand. En bit bort försöker Mara Finch spänna upp ett segel. | Följ skuggan av ett stort djur över stigen. | Riktar sig spelaren mot något före första hjälpraden? |
-| 3–8 min | Vind vrider seglet. Rikta handbälgen mot duken. Med glödtången kan du få fyr i kaminen vid torklinan. | Rikta bälgen mot ett löv, läs strömmen och följ det nedför bäcken. | Går det att förutse vart nästa tryck på bälgen för lövet? |
-| 8–15 min | The Tuning Gate hörs för svagt. Sätt kläppen i rörelse med handbälg, rep eller vikt. | Lämna klockan, lyssna efter motklangen under marken. | Registrera kropp, riktning, upphängning och svar från nedre ön. Ingen obligatorisk dialog. |
-| 15–25 min | Se de fyra hemländernas resande på marknaden. Provbär lånade redskap och välj folk innan färd till The Reach. | Följ en flyttbar ö och prova en räddningslina. | Kan spelaren skilja politisk anknytning från yrkesval? |
-| 25–40 min | Ta uppvind över torrt gräs, glid mot hemleden och försök närma dig en Brindlehorn. | Åk som gäst på färjan eller klättra ned via en rastavsats och flodstig. | Är en ny resenär fortfarande trygg om orken tar slut? |
-| 40–60 min | Följ betesdjur, tillverka något vid en eld eller hjälp en handelsresande. | Res med en vän ur ett annat folk till Leth. | Fråga efter två planer för nästa kväll. Markera om de kom från spelaren själv. |
+| 0–3 min | A Pibble straightens up an untidy beach. A little way off, Mara Finch is trying to rig a sail. | Follow the shadow of a large animal across the path. | Does the player turn towards something before the first line of help? |
+| 3–8 min | Wind twists the sail. Aim the hand bellows at the cloth. With the ember tongs you can get the stove by the drying line lit. | Aim the bellows at a leaf, read the current and follow it down the stream. | Can you predict where the next squeeze of the bellows will take the leaf? |
+| 8–15 min | The Tuning Gate sounds too faintly. Set the clapper in motion with hand bellows, rope or weight. | Leave the bell, listen for the answering note under the ground. | Record body, direction, suspension and the response from the lower island. No mandatory dialogue. |
+| 15–25 min | See travellers from the four homelands at the market. Try on borrowed gear and choose a people before setting out for The Reach. | Follow a movable island and try out a rescue line. | Can the player tell political allegiance from choice of profession? |
+| 25–40 min | Catch an updraft over dry grass, glide towards the homeward trail and try to approach a Brindlehorn. | Ride as a guest on the ferry or climb down via a resting ledge and river path. | Is a new traveller still safe if stamina runs out? |
+| 40–60 min | Follow grazing animals, make something at a fire or help a travelling trader. | Travel to Leth with a friend from another people. | Ask for two plans for the next evening. Mark whether they came from the player. |
 
-En vän ska kunna möta en ny spelare på ön utan att lämna sitt gamla folk. Den som vill hoppa över en genomgång får samma grundverktyg. Vid fall i startområdet går det att återvända från en synlig avsats utan hjälp från administratör.
+A friend must be able to meet a new player on the island without leaving their old people. Anyone who wants to skip a walkthrough gets the same basic tools. After a fall in the starting area it is possible to return from a visible ledge without help from an administrator.
 
-## G-03 · Samma orsak ska ge samma svar
+## G-03 · The same cause must give the same response
 
-En handling tar avstamp i ett **föremål, en kropp eller en yta**. Bestäm först vilken form som träffas, vilken materia som deltar och vem som har rätt att påverka den. Lös sedan kraft, värme, fukt och laddning. Först när de fått ett resultat får ett uppdrag, en orkester av ljud eller en handelsbok reagera.
+An action starts from an **object, a body or a surface**. First determine which shape is hit, which matter takes part and who has the right to affect it. Then resolve force, heat, moisture and charge. Only once they have a result may a quest, an orchestra of sound or a trading ledger react.
 
-| Händelse | Världens svar | Möjlig användning långt från träningsplatsen |
+| Event | The world's response | Possible use far from the training ground |
 |---|---|---|
-| Glöd flyttas med tång från en härd | Lokalt bränsle, värme och återtändning förändras. Gräs kan ge uppvind. | Locka fram en värmesökande varelse eller ge ett segel sista lyftet. |
-| Vatten möter värme | Ånga följer draget och läker alla den berör. | Läk en fiende av misstag, styr sedan plymen med en dörr. |
-| Köld möter vatten | Bärande is behöver yta, tjocklek och brottgräns. | Staga en trasig vagn eller låt tyngden bryta igenom under en förföljare. |
-| En frusen kropp träffas tungt | 2,5 gånger grundskadan, knuff och tillfälligt skydd mot omfrysning. | Ramma med en tung kropp när vapnet tappats. Lätt träff ska inte få samma utfall. |
-| Blixt söker en ledande väg | Metallen, vätan och kropparna intill avgör nästa hopp. | Ett välplacerat metallföremål kan leda förbi en vän. Skytten själv kan leda tillbaka blixten. |
-| Luft möter ett löst föremål | Vindfång, motvikt, underlag och infästning påverkar rörelsen. | För en lös lykta mellan flottar eller öppna en fjärran lucka med ett upphängt kärl. |
+| Embers are moved with tongs from a hearth | Local fuel, heat and reignition change. Grass can give an updraft. | Lure out a heat-seeking creature or give a sail its final lift. |
+| Water meets heat | Steam follows the draught and heals everyone it touches. | Heal an enemy by mistake, then steer the plume with a door. |
+| Cold meets water | Load-bearing ice needs surface, thickness and a breaking point. | Brace a broken wagon or let the weight break through beneath a pursuer. |
+| A frozen body takes a heavy hit | 2.5 times the base damage, a shove and temporary protection against refreezing. | Ram with a heavy body when the weapon has been dropped. A light hit must not get the same outcome. |
+| Lightning seeks a conducting path | The metal, the wet and the bodies nearby decide the next jump. | A well-placed metal object can lead it past a friend. The shooter can conduct the lightning back too. |
+| Air meets a loose object | Wind area, counterweight, footing and attachment affect the movement. | Carry a loose lantern between rafts or open a distant hatch with a suspended vessel. |
 
-**Världens korta andetag** märks i vind, uppvindar och rörliga väggar. Håll samma fas för alla deltagare och låt tyg och växter varsla före vändningen. **Världens långa cykel** gäller det gemensamma tillståndet i G-06. Att stå och vänta på nästa vind får aldrig vara den enda vägen vidare.
+**The world's short breath** is felt in wind, updrafts and moving walls. Keep the same phase for all participants and let cloth and plants give warning before the turn. **The world's long cycle** concerns the shared state in G-06. Standing and waiting for the next wind must never be the only way forward.
 
-**Samma verktyg för alla.** Spelare, invånare, följeslagare och testrobotar behöver en fysisk källa och rätt verktyg enligt [C-01](COMBAT.md). En invånare som ska släcka med vatten behöver hitta en källa, fylla flaskan, nå fram och faktiskt träffa branden. Den som bara har luft kan i stället öppna en lucka eller använda en bälg. Vind kan göra elden värre.
+**The same tools for everyone.** Players, inhabitants, companions and test robots need a physical source and the right tool according to [C-01](COMBAT.md). An inhabitant who is to put out a fire with water needs to find a source, fill the bottle, get there and actually hit the fire. Someone who only has air can instead open a hatch or use a bellows. Wind can make the fire worse.
 
-Två personer som samtidigt försöker ta den sista glöden får tillsammans högst den mängd som finns. En sjö räcker för att fylla många flaskor. En brasa, ett lagrat kärl eller en redan flyttad sten behöver ett entydigt lokalt tillstånd. Miljöskada och förändringar av allmän passage följer samma skydd som direkt strid.
+Two people who try to take the last embers at the same time get, between them, at most the amount that exists. A lake is enough to fill many bottles. A campfire, a stored vessel or an already moved stone needs an unambiguous local state. Environmental damage and changes to public passage follow the same protection as direct combat.
 
-## G-04 · Tre prov som korsar dokumentgränser
+## G-04 · Three tests that cross document boundaries
 
-### Ett lass som nästan kom fram
+### A load that almost made it
 
-En vagn med Mere Reed fastnar under en för låg port. Mät höjd efter varje omlastning. Ett sällskap lossar hjulen och drar vagnen på sköldar, ett annat tar av halva lasten och använder ett djur. En tredje grupp kyler fuktig mark till en ramp och tar varorna över muren. Låt tullvakten följa godsets faktiska passage. Kontrollera efter omstart att överlämnad last, betald tull och stulna varor fortfarande går ihop. [S-05](SOCIAL.md), [M-02](MOUNTS.md), [I-05](ITEMS.md).
+A wagon carrying Mere Reed gets stuck under a gate that is too low. Measure the height after every reloading. One party takes off the wheels and drags the wagon on shields, another removes half the load and uses an animal. A third group chills damp ground into a ramp and takes the goods over the wall. Let the customs guard follow the actual passage of the goods. After a restart, check that delivered cargo, paid duty and stolen goods still add up. [S-05](SOCIAL.md), [M-02](MOUNTS.md), [I-05](ITEMS.md).
 
-### Den opålitliga räddningen
+### The unreliable rescue
 
-En skadad spejare hänger på utsidan av ett låst fönster. Ånga når spejaren genom en öppen taklucka, men samma luftström kan föra den genom vaktrummet. Stäng luckan och prova igen. Lyft i stället spejaren på en isskiva eller låt en andra spelare fånga med lina. Kör förloppet i motvind och med en oavsiktlig nedkylning. Provet faller om räddningen bara frågar vem som har valt Steamer. [C-05–07](COMBAT.md), [D-04](DUNGEONS.md).
+An injured scout hangs outside a locked window. Steam reaches the scout through an open roof hatch, but the same air current can carry it through the guardroom. Close the hatch and try again. Instead, lift the scout on a sheet of ice or let a second player catch them with a line. Run the sequence in a headwind and with an accidental chill. The test fails if the rescue only asks who has chosen Steamer. [C-05–07](COMBAT.md), [D-04](DUNGEONS.md).
 
-### Djuret som bar hem en bro
+### The animal that carried a bridge home
 
-En Orrumbel passerar en fallfärdig viadukt. En grupp tar spjärn på ryggen medan andra fäster ett brospann i en vinsch. De kan också försöka följa djuret hela vägen och lämna bron trasig. Längre ned väntar en karavan vars nästa rutt beror på utfallet. Mät vad som händer om djuret byter riktning just när en deltagare lämnar servern. Kropp, grepp, last och vagn får bara finnas en gång. [M-05](MOUNTS.md), [W-10](WORLD.md), [S-08](SOCIAL.md).
+An Orrumbel passes a dilapidated viaduct. One group braces itself on its back while others fasten a bridge span to a winch. They can also try to follow the animal all the way and leave the bridge broken. Further down waits a caravan whose next route depends on the outcome. Measure what happens if the animal changes direction just as a participant leaves the server. Body, grip, cargo and wagon may exist only once. [M-05](MOUNTS.md), [W-10](WORLD.md), [S-08](SOCIAL.md).
 
-## G-05 · Samspelet har ett pris
+## G-05 · Cooperation has a price
 
-Spelaren kan bära utrustning från två skolor och lära om i en by. Verktyg ska kunna lånas. Den som är bäst på uppgiften är sällan den enda som kan lösa den. I ett svårt möte kan det behövas **samtidiga fysiska handlingar** som ger igenkännbara bidrag. Följeslagare har samma väg, räckvidd, sikt, grepp och kostnad som andra. En ensam spelare kan ge dem order och ompröva dem.
+The player can carry equipment from two schools and retrain in a village. Tools must be lendable. The person best at the task is seldom the only one who can solve it. A difficult encounter may require **simultaneous physical actions** that make recognisable contributions. Companions have the same path, reach, sight, grip and cost as others. A solo player can give them orders and reconsider them.
 
-Vid frånkoppling håller en förankrad mekanism kvar sin vikt. En tappad lina har en kort synlig falltid och kan fångas. En övertagen följeslagare tar inte över en personlig belöning. Är en uppgift irreversibel måste det finnas en väg att lämna och försöka igen. Ange alltid vem som kan hämta kvarlämnad packning och när ett nytt försök startar.
+On disconnection, an anchored mechanism keeps holding its weight. A dropped line has a short visible fall time and can be caught. A companion who has been taken over does not take over a personal reward. If a task is irreversible there must be a way to leave and try again. Always state who can collect abandoned packs and when a new attempt starts.
 
-## G-06 · Vad som återstår när världen andats ut
+## G-06 · What remains when the world has breathed out
 
-1. **The Hush** stryper fyra Breath Pillars. Varje väckt pelare påverkar en lokal väg och öppnar ett bidrag till världens gemensamma förlopp. Samtidiga grupper får egna genomförandebevis. Världsläget växlar en gång.
-2. Alla fyra frigör nedstigningen vid Old Survey. En sen spelare kan följa med. De fem Windspires avgör fortfarande lokala förbindelser och politisk dominans.
-3. I **The Last Exhalation** får gruppen The First Breath på knä. Fyra band måste lossna. När det sista ger vika hörs först en kort tystnad. Tecken i andra lager ska gå att uppleva även för den som inte deltog.
-4. Tre dygn med ljus, utbyte och vapenvila är första provvärdet. Ett dygn i politiken är 86 400 sekunder av aktiv världstid. Solens rörelse har en egen rytm. Den avstängda privata världen vilar. Annons om belägring använder verklig tid med förnyat varsel om värdservern missar den.
-5. The Hush återvänder gradvis. Förändra ordningen, vädret och vägarna. Bevara människors hem, berättelser, tämjda djur, redskap och kunskap. Varje spelare som missat en tidigare händelse kan möta den igen eller få likvärdig åtkomst. Den egna världen ska fungera helt utan central tjänst.
+1. **The Hush** chokes four Breath Pillars. Every pillar woken affects a local path and opens a contribution to the world's shared progress. Simultaneous groups get their own proof of completion. The state of the world changes once.
+2. All four release the descent at Old Survey. A late player can come along. The five Windspires still decide local connections and political dominance.
+3. In **The Last Exhalation** the group brings The First Breath to its knees. Four bonds must come loose. When the last gives way, a brief silence is heard first. Signs in other layers must be possible to experience even for those who did not take part.
+4. Three days of light, exchange and truce is the first trial value. One day in politics is 86,400 seconds of active world time. The sun's movement has its own rhythm. The private world rests when switched off. A siege announcement uses real time, with renewed notice if the world server misses it.
+5. The Hush returns gradually. Change the order, the weather and the paths. Preserve people's homes, stories, tamed animals, tools and knowledge. Every player who missed an earlier event can meet it again or get equivalent access. A world of one's own must work entirely without a central service.
 
-## G-07 · Nästa bygge som kan fälla designen
+## G-07 · The next build that can sink the design
 
-Börja på sträckan Kite's End → Old Kettle → The Bellfoundry → Mount Orrek. Lägg till en kort förbindelse till Leth och ett provschakt med en motsvarighet i alla tre lager. Prova i den här ordningen.
+Start on the stretch Kite's End → Old Kettle → The Bellfoundry → Mount Orrek. Add a short connection to Leth and a test shaft with a counterpart in all three layers. Test in this order.
 
-1. Två fria utflykter utan vägpil, med kroppen, en sten, en kläpp och vinden.
-2. Omlastning, ett gemensamt djur och en verklig omväg för nästa grupp.
-3. Fem personer och därefter en person med följeslagare i The Bellfoundry. Ändra ett material och observera om gruppen kan byta metod.
-4. Åtta och sexton deltagare i The Crucible of Kharoven. Stäng av en typ av verktyg i ett särskilt försök. Granska om kunskap överförs och om stödarbete syns.
-5. Först därefter godkänns området som mall för fler länder. Fortsätt parallellt med tekniska prov längre bort för att avslöja precisionsfel utan att kalla tom terräng färdigt innehåll.
+1. Two free outings without a waypoint arrow, with the body, a stone, a clapper and the wind.
+2. Reloading, a shared animal and a real detour for the next group.
+3. Five people and then one person with companions in The Bellfoundry. Change one material and observe whether the group can switch methods.
+4. Eight and sixteen participants in The Crucible of Kharoven. Turn off one type of tool in a separate trial. Examine whether knowledge is passed on and whether support work is visible.
+5. Only then is the area approved as a template for more lands. Continue in parallel with technical tests further away to expose precision errors, without calling empty terrain finished content.
 
-Etapp 1 gav två modeller för skala. [Etapp 1.5](EXPERIENCE_CONTRACTS.md) kopplar vägen till SC-01–07, J och M4–N. Spela också motsatt utfall från samma utgångsläge. Nästa bygge kräver separat implementation.
+Stage 1 gave two models for scale. [Stage 1.5](EXPERIENCE_CONTRACTS.md) connects the path to SC-01–07, J and M4–N. Also play the opposite outcome from the same starting position. The next build requires separate implementation.

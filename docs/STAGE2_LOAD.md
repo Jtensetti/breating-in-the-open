@@ -1,43 +1,43 @@
-# Belastning och återkomst på Mac
+# Load and reconnection on Mac
 
-28 december 2026 · Apple Silicon · sex processorkärnor rapporterade av provet · Rust i releaseprofil · [källkod vid provet](https://github.com/Jtensetti/breating-in-the-open/tree/ae514eeb96e63beb8f8197083439e0f5d12370c1). [Mätloggar](stage2/last-20261228.txt) · [Krav](GOAL.md) · [Kartans storlek och arbetsminne](STAGE2_DISTANCE.md)
+28 December 2026 · Apple Silicon · six CPU cores reported by the test · Rust release profile · [source at the tested revision](https://github.com/Jtensetti/breating-in-the-open/tree/ae514eeb96e63beb8f8197083439e0f5d12370c1). [Measurement logs](stage2/last-20261228.txt) · [Requirements](GOAL.md) · [Map size and working memory](STAGE2_DISTANCE.md)
 
-Robotarna och serverprocesserna körde på samma Mac över den lokala nätverksstacken. De skickade inmatning via spelprotokollet. Inga Godot-fönster ritade deltagarna. En världsprocess räknar på sitt område. Därutöver finns en samordnande process och processer för robotarna. Proven kördes i följd efter spelresorna och Rust-proven. En kort redaktionell läsning i Claude Code överlappade det extra jämförelseprovet med 1 000 spelare på två processer.
+Bots and server processes ran on the same Mac over the local network stack. Bots sent input through the game protocol. No Godot windows rendered the participants. Each world process simulated its area, alongside a coordinator process and the bot processes. The tests ran in sequence after the gameplay journeys and Rust tests. A brief editorial review in Claude Code overlapped the additional comparison with 1,000 players on two processes.
 
-## Rörelse, strid och handel
+## Movement, combat and trade
 
-Under 35 sekunder med fyra världsprocesser var 1 100 av 1 100 robotar inne under hela mätfönstret efter uppvärmning. 560 fick en stridsuppgift. Provet räknar levande deltagare inom 60 meter från stridsplatsen under den senare delen av försöket. Medianen var 252 och det lägsta värdet 64. Måttet berättar inget om hur bra deltagarna kunde se varandra eller hur många som anföll samtidigt.
+Over 35 seconds with four world processes, 1,100 of 1,100 bots stayed connected throughout the measurement window after warm-up. Of these, 560 received a combat task. During the latter part of the run the test counted living participants within 60 m of the battle site. The median was 252 and the minimum was 64. The count reveals neither how well participants could see each other nor how many attacked at once.
 
-Den mest belastade processen använde i snitt 8,8 ms per steg. Ingen tappade steg. Loggen visar 346 meddelanden om genomfört direktbyte, 844 marknadssvar och 2 072 områdesbyten mellan processer. Ett direktbyte kan ge båda parter ett meddelande. Ett marknadssvar innebär inte nödvändigtvis ett köp. Sju ominloggningar förekom. Den längsta tystnaden var 560 ms. Samtliga 1 100 slutliga väskor stämde med bokföringen.
+The busiest process averaged 8.8 ms per step. No process dropped a step. The log shows 346 direct trade completion messages, 844 market responses and 2,072 area transfers between processes. Both parties can receive a completion message for one trade. A market response may concern something other than a purchase. Seven reconnections occurred. The longest silence was 560 ms. All 1,100 final bags matched the ledger.
 
-## Avbrott under spel
+## Interruptions during play
 
-Ett andra prov lät 600 robotar spela i 45 sekunder medan fem avbrott tvingades fram bland tre världsprocesser. Varje gång ersattes den avbrutna processen med en ny. Antalet anslutna sjönk som lägst till 425. Det registrerades 966 ominloggningar och längsta tystnaden var 2 545 ms. Efteråt stämde alla 600 väskor med bokföringen. Det fanns 266 direktbytesmeddelanden och 3 270 områdesbyten mellan processer. Det här provet säger inget om ett avbrott i själva databasen eller ett strömavbrott på hela datorn.
+A second test ran 600 bots for 45 seconds with five forced interruptions across three world processes. Each interrupted process was replaced. At the lowest point, 425 players remained connected. There were 966 reconnections and the longest silence was 2,545 ms. All 600 bags matched the ledger afterwards. The log recorded 266 direct trade messages and 3,270 area transfers between processes. The test did not interrupt the database or cut power to the entire computer.
 
-## Jämför processerna
+## Comparing process counts
 
-Varje rad motsvarar ett eget 22-sekundersprov med 300 stridsuppgifter. Millisekunderna är det högsta medelvärdet bland världsprocesserna efter uppvärmning. För att hinna ska minst 99 procent vara anslutna, medelvärdet ligga under 25 ms och högst två varv tappas. Spelreglerna har 30 steg per sekund. Provets automatiska omdöme gäller endast takt. Kolumnen för väskor anger hur många slutlägen som avstämdes, av samtliga startade robotar. Kontrollera även antalet avvikelser och antalet saknade svar.
+Each row represents a separate 22-second run with 300 combat assignments. Milliseconds show the highest average among world processes after warm-up. To keep pace, at least 99 percent of players must remain connected, the average must stay below 25 ms and at most two ticks may be lost. The game runs at 30 steps per second. The automatic verdict covers timing only. The bags column counts final states reconciled out of all bots launched. Check discrepancies and missing responses separately.
 
-| Processer | Startade | Inne som lägst | ms per steg | Tappade varv | Väskor som stämde | Avvek | Höll takten |
+| Processes | Started | Lowest online | ms per step | Dropped ticks | Bags matched | Mismatches | Kept pace |
 |---:|---:|---:|---:|---:|---:|---:|---|
-| 1 | 1000 | 1000 | 12,1 | 0 | 1000 | 0 | Ja |
-| 1 | 1400 | 1400 | 16,6 | 0 | 1400 | 0 | Ja |
-| 1 | 1800 | 1800 | 23,6 | 0 | 1800 | 0 | Ja |
-| 1 | 2200 | 2200 | 35,7 | 5 | 2200 | 0 | Nej |
-| 2 | 1000 | 1000 | 7,3 | 0 | 1000 | 0 | Ja |
-| 2 | 1800 | 1800 | 16,5 | 0 | 1800 | 0 | Ja |
-| 2 | 2400 | 2400 | 33,2 | 3 | 2400 | 0 | Nej |
-| 4 | 1000 | 1000 | 6,2 | 0 | 1000 | 0 | Ja |
-| 4 | 2500 | 2500 | 20,7 | 1 | 2500 | 0 | Ja |
-| 4 | 3000 | 3000 | 41,4 | 20 | 3000 | 0 | Nej |
+| 1 | 1000 | 1000 | 12.1 | 0 | 1000 | 0 | Yes |
+| 1 | 1400 | 1400 | 16.6 | 0 | 1400 | 0 | Yes |
+| 1 | 1800 | 1800 | 23.6 | 0 | 1800 | 0 | Yes |
+| 1 | 2200 | 2200 | 35.7 | 5 | 2200 | 0 | No |
+| 2 | 1000 | 1000 | 7.3 | 0 | 1000 | 0 | Yes |
+| 2 | 1800 | 1800 | 16.5 | 0 | 1800 | 0 | Yes |
+| 2 | 2400 | 2400 | 33.2 | 3 | 2400 | 0 | No |
+| 4 | 1000 | 1000 | 6.2 | 0 | 1000 | 0 | Yes |
+| 4 | 2500 | 2500 | 20.7 | 1 | 2500 | 0 | Yes |
+| 4 | 3000 | 3000 | 41.4 | 20 | 3000 | 0 | No |
 
-Med en världsprocess gick det sista godkända provet vid 1 800 och det första underkända vid 2 200. Med två processer blev motsvarande antal 1 800 och 2 400. Med fyra blev de 2 500 och 3 000. Stegen mellan försöken är olika stora. De ger ett intervall för nästa försök, ingen exakt spelargräns. Även vid 2 500 tog ett enstaka steg upp till 119 ms. Vid 3 000 låg samtliga fyra processer över 25 ms i snitt och totalt 20 varv tappades. Prova längre körningar mellan 2 500 och 3 000 med delad respektive tät befolkning och jämför tid för simulering, synlighet och leverans av lägesbilder.
+With one world process, the last passing run had 1,800 players and the first failure had 2,200. With two processes the corresponding counts were 1,800 and 2,400. With four they were 2,500 and 3,000. The gaps differ between runs. They identify ranges for further testing without establishing an exact player limit. Even at 2,500 a single step took up to 119 ms. At 3,000 all four processes averaged over 25 ms and lost 20 ticks in total. Run longer trials between 2,500 and 3,000 with both dispersed and concentrated populations. Compare time spent on simulation, visibility and snapshot delivery.
 
-Serverns befintliga mätare för processortid läser Linux-filer i `/proc`. Dess nollor i Mac-loggen betyder att uppgiften saknas. Belastning, enskilda tappade varv och anslutningsstatus går att läsa separat. Med robotar på samma dator går det inte att isolera vilken komponent som först använder all ledig CPU-tid. Upprepa på skild hårdvara, med längre mätfönster, riktiga avstånd på nätet och olika grafiska klienter innan driftskapacitet anges.
+The server's CPU timer reads Linux files in `/proc`. Zero readings in the Mac log mean unavailable data. Load, individual dropped ticks and connection status remain visible separately. Running bots on the same machine prevents isolation of the first component to exhaust CPU time. Repeat on separate hardware over longer windows with real network distances and a mix of graphical clients before quoting operational capacity.
 
-## Upprepa
+## Reproduction
 
-Bygg servern med `cargo build --frozen --release -p server` och kör ett prov i taget. Använd en separat temporär mapp för provvärldarna. Det andra kommandot stänger fem av provets egna underprocesser.
+Build the server with `cargo build --frozen --release -p server`. Run one test at a time in a separate temporary directory for test worlds. The second command terminates five of the test's own subprocesses. These commands retain the historical test identifiers.
 
 ```sh
 target/release/server robot last --antal 1100 --strid 560 --noder 4 --tid 35 --port 21000
@@ -45,4 +45,4 @@ target/release/server robot last --antal 600 --strid 260 --noder 3 --tid 45 --do
 target/release/server robot last --antal 1000 --strid 300 --noder 1 --tid 22 --port 21200 --kapacitet
 ```
 
-Byt antal och noder enligt tabellen. Följ stegen i [verifiera.py](../tools/verifiera.py) och avbryt varje serie när takten faller. Proven med två och fyra processer vid 1 000 robotar är extra jämförelser. [Robotkoden](../server/src/robot.rs) redovisar exakt vilka villkor som avgör respektive utfall.
+Vary the player and node counts according to the table. Follow [verifiera.py](../tools/verifiera.py) and stop each series when it falls behind. Runs with two and four processes at 1,000 bots are additional comparisons. The [bot code](../server/src/robot.rs) gives the exact conditions determining each result.

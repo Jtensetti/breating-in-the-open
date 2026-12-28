@@ -1,4 +1,4 @@
-"""Starta två egna Mac-arkiv i samma tillfälliga hem och följ en gammal karaktär."""
+"""Launch two Mac archives in a temporary home and follow a returning character."""
 import argparse
 from contextlib import closing
 import json
@@ -24,65 +24,72 @@ def packa(arkiv, katalog):
     return app / "Contents" / "MacOS" / check.mac_name(app)
 
 
-def starta(program, hem, args, slut):
+# Older archives report their original test totals in Swedish.
+OLD_RESULTS = ("KLIENTPROV KLART: 1132 av 1132 krav", "KLIENTPROV KLART: 1145 av 1145 krav")
+RETURN_RESULTS = ("RETURN DONE: 5 of 5 checks",)
+
+
+def starta(program, hem, args, expected):
     env = dict(os.environ, HOME=str(hem), CFFIXED_USER_HOME=str(hem))
     svar = subprocess.run([program, "--headless", "--audio-driver", "Dummy", "--", *args],
                           env=env, cwd=hem, text=True, timeout=240,
                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-    if (svar.returncode or svar.stdout.splitlines().count(slut) != 1
-            or re.search(r"ERROR:|MISSLYCK|^\s*FEL ", svar.stdout, re.M)):
+    lines = svar.stdout.splitlines()
+    summaries = [line for line in lines if line.startswith(("KLIENTPROV KLART:", "RETURN DONE:"))]
+    if (svar.returncode or len(summaries) != 1 or summaries[0] not in expected
+            or re.search(r"ERROR:|MISSLYCK|\bFAILED\b|^\s*(?:FEL|FAIL|FAILURE)\b", svar.stdout, re.M)):
         print(svar.stdout, flush=True)
-        raise ValueError(f"{args[0]} nådde inte sitt slutvillkor.")
-    for rad in svar.stdout.splitlines():
-        if rad == slut or (args[0] == "aterbesok" and "  ok  " in rad):
+        raise ValueError(f"The {args[0]} test did not complete successfully.")
+    for rad in lines:
+        if rad in expected or (args[0] == "aterbesok" and "  ok  " in rad):
             print(rad, flush=True)
 
 
 def las(fil):
     if not fil.is_file():
-        raise ValueError("Provvärlden saknas.")
+        raise ValueError("Missing test world.")
     with closing(sqlite3.connect(str(fil))) as db:
         if db.execute("PRAGMA integrity_check").fetchall() != [("ok",)]:
-            raise ValueError("Provvärlden är skadad.")
+            raise ValueError("Damaged test world.")
         (nummer, namn, data), = db.execute("SELECT id, namn, data FROM kar")
         kar = json.loads(data)
         saldo = list(db.execute("SELECT konto, sak, antal FROM saldo WHERE konto > 0 ORDER BY konto, sak"))
         if namn != "Knappen" or not saldo:
-            raise ValueError("Fel karaktär eller tomt saldo i provvärlden.")
+            raise ValueError("Wrong character or empty balance in the test world.")
         return (nummer, namn, kar["mer"]["fron"], saldo), kar["pos"]
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("gammalt", type=Path, help="Eget arkiv före verktygsbytet (ae514ee).")
-    parser.add_argument("nytt", type=Path, help="Eget arkiv med återbesöksprov.")
+    parser.add_argument("gammalt", metavar="OLD_ARCHIVE", type=Path, help="Old archive with a supported client test.")
+    parser.add_argument("nytt", metavar="NEW_ARCHIVE", type=Path, help="New archive with the return test.")
     args = parser.parse_args()
     if sys.platform != "darwin":
-        parser.error("Mac-provet behöver macOS.")
+        parser.error("This test requires macOS.")
     with tempfile.TemporaryDirectory(prefix="veyr-ater-") as temp:
         rot = Path(temp).resolve()
         hem = rot / "hem"
         hem.mkdir()
         gammalt = packa(args.gammalt, rot / "gammalt")
         nytt = packa(args.nytt, rot / "nytt")
-        starta(gammalt, hem, ["klient"], "KLIENTPROV KLART: 1132 av 1132 krav")
+        starta(gammalt, hem, ["klient"], OLD_RESULTS)
         fil, = hem.rglob("min.varld")
         fore, (x, _, z) = las(fil)
         val = fil.with_name("installningar.cfg")
         if "[tangenter]" in val.read_text(encoding="utf-8"):
-            raise ValueError("Det gamla provet sparade oväntade knappval.")
+            raise ValueError("Unexpected custom key bindings in the old test.")
         with val.open("a", encoding="utf-8") as cfg:
             cfg.write('\n[tangenter]\nin=[["t", 74], ["a", 4, 1]]\nut=[["t", 75], ["a", 5, 1]]\n')
         starta(nytt, hem, ["aterbesok", f"id={fore[0]}", f"x={x}", f"z={z}"],
-               "ÅTERBESÖK KLART: 5 av 5 krav")
+               RETURN_RESULTS)
         efter, _ = las(fil)
         if fore != efter or list(hem.rglob("min.varld")) != [fil]:
-            raise ValueError("Värld, karaktär, frön eller saldon ändrades vid återkomst.")
-        print("Samma värld, karaktär, frön och saldon. Båda integritetsproven godkända.")
+            raise ValueError("World, character, seeds or balances changed on return.")
+        print("Same world, character, seeds and balances. Both integrity checks passed.")
 
 
 if __name__ == "__main__":
     try:
         main()
     except (OSError, sqlite3.Error, ValueError, subprocess.SubprocessError) as exc:
-        sys.exit(f"Fel vid återbesök. {exc}")
+        sys.exit(f"Return test failed. {exc}")

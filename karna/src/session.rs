@@ -19,6 +19,8 @@ struct Vag { adr: SocketAddr, lank: Lank, alias: HashMap<u32, u64>, slut: Option
 pub enum Fas { Loggar, Kopplar, Inne, Nekad }
 pub struct Granne { pub ser: Ser, pub r: Rorelse, pub sedd_ms: u64, pub fart: Vec3 }
 pub struct Session {
+    origin: u8,
+    pub journal: crate::uppdrag::Journal,
     sock: UdpSocket, hjarta: SocketAddr, pub namn: String, nyckel: String, start: Instant, slump: Slump,
     vag: Vec<Vag>, pub fas: Fas, senast_lage: u64, forsok: u64,
     pub back: Option<crate::back::Back>, pub mote: Option<crate::mote::Mote>, pub id: u64, pub jag: JagLage, pub har: bool, pub mer: JagMer, pub vmer: VarldMer,
@@ -32,12 +34,15 @@ fn slumpfro() -> u64 { use std::hash::{BuildHasher, Hasher}; std::collections::h
 
 impl Session {
     pub fn ny(adress: &str, namn: &str, nyckel: &str, varld: Rc<Varld>) -> std::io::Result<Self> {
+        Self::with_origin(adress, namn, nyckel, varld, 0)
+    }
+    pub fn with_origin(adress: &str, namn: &str, nyckel: &str, varld: Rc<Varld>, origin: u8) -> std::io::Result<Self> {
         let hjarta = adress.to_socket_addrs()?.find(|a| a.is_ipv4()).ok_or(std::io::Error::other("ingen adress"))?;
         let sock = UdpSocket::bind("0.0.0.0:0")?;
         sock.set_nonblocking(true)?;
         let mut s = Session {
-            sock, hjarta, namn: namn.into(), nyckel: nyckel.into(), start: Instant::now(), slump: Slump(slumpfro()), vag: vec![], fas: Fas::Loggar, senast_lage: 0, forsok: 0,
-            back: None, mote: None, id: 0, jag: Default::default(), har: false, mer: Default::default(), vmer: Default::default(), andra: HashMap::new(), falt: HashMap::new(), borta: HashSet::new(), varld, rum: Rum::Varld, mall: None,
+            origin, sock, hjarta, namn: namn.into(), nyckel: nyckel.into(), start: Instant::now(), slump: Slump(slumpfro()), vag: vec![], fas: Fas::Loggar, senast_lage: 0, forsok: 0,
+            journal: Default::default(), back: None, mote: None, id: 0, jag: Default::default(), har: false, mer: Default::default(), vmer: Default::default(), andra: HashMap::new(), falt: HashMap::new(), borta: HashSet::new(), varld, rum: Rum::Varld, mall: None,
             tid0: 0.0, tidms: 0, tempo: 1.0, seq: 0, ack: 0, tick: 0, historik: VecDeque::new(), ut: vec![], nekad: String::new(), dalig_in: None, dalig_ut: None, byten: 0, omlogg: 0, bytes_in: 0, max_tyst: 0, skicka_var: 1, osant: 0,
         };
         s.logga_in();
@@ -48,7 +53,10 @@ impl Session {
     fn logga_in(&mut self) {
         let nu = self.ms();
         let mut l = Lank::ny(self.slump.nasta() | 1, nu);
-        l.skicka(&pack(&FranKlient::Logga { namn: self.namn.clone(), nyckel: self.nyckel.clone(), version: VERSION }));
+        let (namn, nyckel) = (self.namn.clone(), self.nyckel.clone());
+        let hello = if self.origin == 0 { FranKlient::Logga { namn, nyckel, version: VERSION } }
+            else { FranKlient::StartAt { namn, nyckel, version: VERSION, origin: self.origin } };
+        l.skicka(&pack(&hello));
         self.vag = vec![Vag { adr: self.hjarta, lank: l, alias: HashMap::new(), slut: None }];
         self.fas = Fas::Loggar; self.forsok = nu;
     }
@@ -83,6 +91,8 @@ impl Session {
             if !m.lage.is_empty() && vi + 1 == self.vag.len() && let Some(l) = las_lage(m.lage) && (l.tick > self.tick || self.fas != Fas::Inne) { self.lage(nu, vi, l); }
             for b in m.meddelanden { if let Some(v) = packa_upp::<Vec<TillKlient>>(&b) { for x in v { self.meddelande(nu, t, x); } } }
         }
+        // A handoff while processing this batch can start a new attempt on a later tick.
+        let nu = self.ms();
         self.vag.retain(|v| v.slut.is_none_or(|s| nu < s));
         // Tyst för länge: processen vi var på kan ha dött. Logga in igen, karaktären ligger kvar hos hjärtat.
         if self.fas == Fas::Inne { self.max_tyst = self.max_tyst.max(nu - self.senast_lage); }
@@ -103,6 +113,10 @@ impl Session {
     fn meddelande(&mut self, nu: u64, token: u64, m: TillKlient) {
         let senast = self.vag.last().is_some_and(|v| v.lank.token == token);
         match m {
+            TillKlient::Journal(j) => if senast {
+                self.journal = j.clone();
+                self.ut.push(TillKlient::Journal(j));
+            },
             TillKlient::Mote(m) => if senast { self.mote = Some(*m); },
             TillKlient::Back(b) => if senast { self.back = Some(b); },
             TillKlient::Valkommen { id, adress, token } => { self.id = id; self.vag.clear(); self.anslut(&adress, token); self.fas = Fas::Kopplar; self.tick = 0; self.andra.clear(); self.falt.clear(); }

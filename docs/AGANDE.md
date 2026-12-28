@@ -1,63 +1,63 @@
-# Ägande, hosting och livslängd
+# Ownership, hosting and lifespan
 
-Principen från Stop Killing Games: **ett köpt spel ska gå att spela även när vi har slutat bry oss.** MMO är den svåraste sorten, eftersom världen normalt försvinner med företagets servrar. Därför får spelaren hela servern från första dagen, inte som ett löfte om framtiden.
+The principle from Stop Killing Games: **a purchased game must remain playable even when we have stopped caring.** MMOs are the hardest kind, since the world normally disappears along with the company's servers. That is why the player gets the entire server from day one, not as a promise about the future.
 
-## Löftena
+## The promises
 
-Varje löfte har ett test som ska gå igenom före varje utgåva.
+Every promise has a test that must pass before every release.
 
-| # | Löfte | Så bevisas det |
+| # | Promise | How it is proven |
 |---|---|---|
-| 1 | Hela servern följer med spelet: samma version som den officiella världen kör | Servern startas ur det levererade paketet |
-| 2 | Spelet går att spela ensam och utan nät, även dungeons, raider och folkens politik | Genomspelning med nätverket avstängt |
-| 3 | Spelet startar utan Steam och utan vårt konto på egna och andras världar | Start på en ren maskin utan Steam |
-| 4 | Vem som helst kan driva en offentlig värld, från en dator till många maskiner | Ett flermaskinskluster startas enligt den medföljande anvisningen |
-| 5 | Din karaktär är din: den kan när som helst laddas ner som fil | Export från en värld, import i en annan |
-| 6 | Äldre versioner av klient och server går att köra | Versionerna sparas och sparfiler migreras med kopia |
-| 7 | Inget säljs i spelet och inget innehåll försvinner efter en säsong | Granskning av innehållslistan |
+| 1 | The entire server comes with the game: the same version that the official world runs | The server is started from the delivered package |
+| 2 | The game can be played alone and without a network, including dungeons, raids and the politics of the peoples | Playthrough with the network switched off |
+| 3 | The game starts without Steam and without our account on your own and other people's worlds | Launch on a clean machine without Steam |
+| 4 | Anyone can run a public world, from one computer to many machines | A multi-machine cluster is started following the included instructions |
+| 5 | Your character is yours: it can be downloaded as a file at any time | Export from one world, import into another |
+| 6 | Older versions of client and server can be run | The versions are kept and save files are migrated with a copy |
+| 7 | Nothing is sold in the game and no content disappears after a season | Review of the content list |
 
-Moddning är tillåten. Ingen speldata samlas in för analys utan att spelaren slår på det.
+Modding is allowed. No gameplay data is collected for analysis unless the player turns it on.
 
-Steam säljer formellt en licens, inte ägande. Det kan vi inte ändra, men den som har filerna behöver aldrig oss. Ett DRM-fritt bygge på till exempel itch.io gör löftet tydligare.
+Steam formally sells a licence, not ownership. We cannot change that, but anyone who has the files never needs us. A DRM-free build on itch.io, for example, makes the promise clearer.
 
-## Två sorters världar
+## Two kinds of worlds
 
-| | Officiell värld | Egna världar |
+| | Official world | Own worlds |
 |---|---|---|
-| Vem driver | Vi | Spelare, klaner, föreningar |
-| Inloggning | Steam eller e-post | Serverägaren bestämmer |
-| Karaktärer | Bara skapade där, som skydd mot fusk | Ägaren väljer om import är tillåten |
-| Regler | Fasta | Fria, även PvP och tempo |
-| Kostnad för oss | Ja, växer med antalet spelare | Ingen |
+| Who runs it | We do | Players, clans, associations |
+| Login | Steam or email | The server owner decides |
+| Characters | Only those created there, as protection against cheating | The owner chooses whether import is allowed |
+| Rules | Fixed | Free, including PvP and pace |
+| Cost to us | Yes, grows with the number of players | None |
 
-En öppen serverlista hjälper folk att hitta världar. Den är valfri, vem som helst kan driva en egen, och man kan alltid ansluta via adress.
+An open server list helps people find worlds. It is optional, anyone can run their own, and you can always connect by address.
 
-## Vad den officiella världen kräver
+## What the official world requires
 
-- Servrar som kan bli fler när spelarna blir fler, i minst en region.
-- Skydd mot överbelastningsattacker, säkerhetskopior med provad återställning, övervakning.
-- Moderering, rapportering, blockering och regler för chatt. Det är löpande arbete för människor.
-- Personuppgifter enligt GDPR: export, radering och så lite insamling som möjligt.
+- Servers that can grow in number as the players do, in at least one region.
+- Protection against denial-of-service attacks, backups with tested restoration, monitoring.
+- Moderation, reporting, blocking and rules for chat. This is ongoing work for people.
+- Personal data in accordance with GDPR: export, deletion and as little collection as possible.
 
-**Kostnad:** en liten testserver kostar runt 6 € per månad före moms enligt prisjämförelser från 2026. Vad en stor värld kostar går inte att säga förrän vi har mätt hur många spelare en maskin klarar.
+**Cost:** a small test server costs around €6 per month before VAT according to price comparisons from 2026. What a large world costs cannot be said until we have measured how many players one machine can handle.
 
-**Det svåra:** ett engångsköp ger pengar en gång, men servrarna kostar varje månad. Se beslutet nedan.
+**The hard part:** a one-time purchase brings in money once, but the servers cost money every month. See the decision below.
 
-## När vi stänger den officiella världen
+## When we close the official world
 
-1. Vi säger till minst sex månader innan. Försäljningen upphör eller beskriver tydligt vad som gäller.
-2. Alla kan ladda ner sina karaktärer, även under en period efter stängningen.
-3. Världens slutläge släpps som en fil som vem som helst kan driva vidare, **utan** konton, chatt och andra personuppgifter. Den som vill ta med sin karaktär i filen väljer det själv.
-4. Källkoden släpps enligt beslutet nedan.
-5. Stängningen **övas** varje år på en kopia, så att planen fungerar på riktigt.
+1. We give at least six months' notice. Sales stop or clearly describe what applies.
+2. Everyone can download their characters, including for a period after the closure.
+3. The world's final state is released as a file that anyone can keep running, **without** accounts, chat and other personal data. Anyone who wants their character included in the file makes that choice themselves.
+4. The source code is released according to the decision below.
+5. The closure is **rehearsed** every year on a copy, so that the plan works for real.
 
-## Obeslutat
+## Undecided
 
-| Fråga | Förslag |
+| Question | Proposal |
 |---|---|
-| Hur betalas den officiella världen? | Köp en gång. Officiell värld ingår. Räcker inte pengarna: frivilligt stöd, aldrig betalda fördelar |
-| Källkod | Servern öppen från lansering, hela spelet när försäljningen upphör |
+| How is the official world paid for? | Buy once. Official world included. If the money is not enough: voluntary support, never paid advantages |
+| Source code | The server open from launch, the whole game when sales end |
 
-## Läget i EU
+## The situation in the EU
 
-Enligt medierapporter svarade EU-kommissionen i juni 2026 att den inte föreslår någon lag nu, utan en frivillig uppförandekod. Löftena är alltså vårt eget val. Kommissionens originaltext är inte läst. Kontrollera läget igen före lansering.
+According to media reports, the European Commission replied in June 2026 that it is not proposing a law now, but a voluntary code of conduct. The promises are therefore our own choice. The Commission's original text has not been read. Check the situation again before launch.

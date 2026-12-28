@@ -145,6 +145,25 @@ fn vatten_pa_on_ar_vatten_utan_lackage_till_byn() {
 }
 
 #[test]
+fn eld_vid_stenbrottet_sprids_pa_on_men_inte_pa_marken_under() {
+    let (x, z, y, _) = OAR[23];
+    let p = vec3(x, y, z);
+    let mut s = Sim::ny(1);
+    s.tid = 10.;
+    s.element_pa_mark(0, p, El::Eld, 1, None, 1.);
+    let fore = s.falt.len();
+    assert!(fore >= 4);
+    for _ in 0..150 { s.steg(); }
+    assert!(s.falt.len() > fore);
+    for &(_, lager, u, v) in s.falt.keys() {
+        let q = vec3((u as f32 + 0.5) * karna::kemi::RUTA, y, (v as f32 + 0.5) * karna::kemi::RUTA);
+        assert_eq!(lager, 2);
+        assert!(o_hojd(q).is_some());
+        assert_eq!(s.med(0, q.with_y(hojd(q.x, q.z)), |o| o.falt_vid(q.x, q.z)), None);
+    }
+}
+
+#[test]
 fn en_luftpuff_i_simuleringen_ger_en_stot() {
     let mut s = Sim::ny(1);
     let mut b = Backplats::ny(Strand::default(), 0.);

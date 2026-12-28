@@ -13,6 +13,8 @@ pub const DYGN: f64 = 86400.0;
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Samhalle {
+    /// Vem som åter fått sitt signalljus tänt. Består över världscykler.
+    #[serde(default)] pub fyrar: Vec<u8>,
     /// Falangmätaren: förtroende 0–100 för varje par av folk.
     pub par: [f32; 6],
     /// Vem som håller varje vindpelare på slätten, och hur långt en erövring kommit.
@@ -37,7 +39,7 @@ pub enum Gemensamt { Handel, Dungeon, Raid, Karavanskydd }
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
 pub enum Svek { Drap, Ran, Erovring }
 
-impl Default for Samhalle { fn default() -> Self { Samhalle { par: [28.0, 40.0, 50.0, 50.0, 30.0, 42.0], vindpelare: Default::default(), vackta: [false; 4], gap: false, utandning_till: 0.0, klapp: None, cykel: 1, nasta_kvav: 0.0, nyss: HashMap::new() } } }
+impl Default for Samhalle { fn default() -> Self { Samhalle { fyrar: Vec::new(), par: [28.0, 40.0, 50.0, 50.0, 30.0, 42.0], vindpelare: Default::default(), vackta: [false; 4], gap: false, utandning_till: 0.0, klapp: None, cykel: 1, nasta_kvav: 0.0, nyss: HashMap::new() } } }
 impl Samhalle {
     fn andra(&mut self, a: u8, b: u8, d: f32) { if a != b { let v = &mut self.par[par(a, b)]; *v = (*v + d).clamp(0.0, 100.0); } }
     /// Två spelare gör något bra ihop. Samma par räknas högst tre gånger per dygn, med fallande värde.
@@ -152,6 +154,7 @@ pub fn far_bygga_bas(p: glam::Vec2, andra: impl Iterator<Item = glam::Vec2>) -> 
     let h = hojd(p.x, p.y);
     let jamnt = (0..8).all(|i| { let a = i as f32 * 0.785; (hojd(p.x + a.cos() * 14.0, p.y + a.sin() * 14.0) - h).abs() < 5.0 });
     h > 2.0 && jamnt && p.length() > KRIG_R * 0.75 && p.length() < VARLD_R - 80.0 && p.distance(LA) > 160.0
+        && farled_fri(p)
         && (0..4).all(|i| p.distance(by(i)) > 200.0 && p.distance(REGION[i].mitt) > 90.0 && p.distance(dungeon(i)) > 60.0) && andra.into_iter().all(|q| q.distance(p) > BAS_AVSTAND)
 }
 

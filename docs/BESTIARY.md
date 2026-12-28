@@ -1,130 +1,130 @@
 # Rook's Compendium of Living Things
 
-> *If the beast keeps turning up in your garden, check the date on the deed.*  
-> — Edwin P. Rook, marginalanteckning till andra upplagan
+> *If the beast keeps turning up in your garden, check the date on the deed.*
+> — Edwin P. Rook, marginal note in the second edition
 
-**Design för etapp 1.** En spelare ska kunna hitta en flock genom att läsa gräset, påverka vart den går, försörja sig på vad den lämnar efter sig och känna igen samma flock nästa gång. Artregistret nedan beskriver målbilden. Endast raderna i [MOUNTS.md](MOUNTS.md) med befintligt nummer anger koppling till körbar kod. Namnen används i båda språkversionerna.
+**Stage 1 design.** A player should be able to find a herd by reading the grass, influence where it goes, earn a living from what it leaves behind and recognize the same herd on a later visit. The species register describes the design target. Only rows with an existing number in [MOUNTS.md](MOUNTS.md) establish a link to running code. Species names are in English.
 
-## B-01 · Att läsa ett uppslag
+## B-01 · Reading an entry
 
-En spelare som hittar en sten som ligger på högkant får en skiss av stenen och platsen för sitt eget fynd. Efter att ha sett ett djur resa stenen får spelaren *Pibble* i marginalen. Efter att själv ha flyttat en sten och sett djuret hämta den tillkommer beteendet. Efter att ha studsat en väl vald sten under en stängd port tillkommer ett användningsexempel. En vän kan visa uppslaget direkt. Vännen behåller sin egen observationshistorik.
+A player who finds a stone balanced on edge gets a sketch of the stone and a record of where they found it. After seeing an animal stand the stone upright, they find *Pibble* in the margin. Moving a stone and seeing the animal retrieve it adds the behaviour. Skipping a carefully chosen stone under a closed gate adds a practical use. A friend can show the entry straight away and keep their own observation history.
 
-Ett uppslag har observatörens valfria spelarnamn, ett tecken för senast bevittnad aktivitet, en silhuett, en detaljteckning av spåret och två separata flikar för belägg respektive hörsägen. En ny art ska gå att upptäcka i spelvärlden innan spelaren öppnar boken. Tomma rutor avslöjar varken hur många arter som återstår eller var de gömmer sig.
+An entry includes the observer's optional player name, a symbol for the last activity witnessed, a silhouette, a detailed drawing of the track and separate tabs for evidence and hearsay. Players should be able to discover a species in the world before opening the book. Blank spaces reveal neither how many species remain nor where they hide.
 
-| Fara | Rooks term | Tolkning vid normal kontakt |
+| Danger | Rook's term | Meaning in ordinary contact |
 |---|---|---|
-| I | Harmless | Kan hanteras utan särskild utrustning. Miljön kan fortfarande vara farlig. |
-| II | Troublesome | Kan stjäla, välta, bränna eller störa. Lämna reträttväg. |
-| III | Hazardous | Ett felbeslut kan slå ut en ensam resenär. Läs signalen i tabellen. |
-| IV | Formidable | Planera reträtt och hjälp. Om djuret är lugnt kan den stora risken vara terrängen. |
-| V | Calamitous | Hela trakter påverkas. En varning måste gå att uppfatta på långt håll. |
+| I | Harmless | Manageable without special equipment. The surroundings can still be dangerous. |
+| II | Troublesome | May steal, topple, burn or disturb. Leave an escape route. |
+| III | Hazardous | One poor decision can incapacitate a lone traveller. Read the tell in the table. |
+| IV | Formidable | Plan for retreat and assistance. When the animal is calm, the greatest danger may be the terrain. |
+| V | Calamitous | Entire regions feel the effects. The warning must carry over a long distance. |
 
-**Förekomst** anges i lämplig livsmiljö. Vanlig betyder att spåren ska gå att följa under en normal resa, lokal kräver rätt plats eller väder, sällsynt kräver flera oberoende ledtrådar och vandrande innebär att samma individ eller flock rör sig mellan områden. En individ med historia kan vara ensam utan att arten är hotad.
+**Occurrence** assumes suitable habitat. Common means the tracks should be traceable during an ordinary journey. Local requires the right place or weather. Rare requires several independent clues. Migratory means the same individual or herd moves between areas. An individual with a history may live alone even when its species is plentiful.
 
-**Kontakt** anger långsiktig relation. *Bond* tillåter stall och inkallning, *Guest* betyder att djuret återvänder frivilligt till en lämplig miljö, *Wild* innebär självständigt beteende. Alla tre kan bli fysiska färdmedel om kropp och situation medger det. En liten varelse kan till exempel dra en lina eller bära en lätt ljuskälla. Fara, förekomst, kontakt och bärförmåga räknas separat.
+**Contact** describes a long-term relationship. *Bond* allows stabling and recall. A *Guest* returns voluntarily to a suitable environment. A *Wild* animal acts independently. All three can provide transport when their bodies and circumstances allow. A small creature might pull a line or carry a light source of little weight. Danger, occurrence, contact and carrying capacity are assessed separately.
 
-## B-02 · Artregister
+## B-02 · Species register
 
-Varje rad är en beställning till konst, ljud, simulering och nivådesign. Spåret ska kunna finnas kvar när djuret är borta. Reaktionen ska kunna inträffa utan en aktiv uppgift. Värdena i sista kolumnen kan upptäckas utan att döda djuret.
+Each row briefs the art, sound, simulation and level design teams. Tracks should persist after the animal leaves. Reactions can happen without an active quest. Players can discover everything in the final column without killing the creature.
 
 ### The High Drift
 
-| Art | Fara · förekomst · kontakt | Silhuett och tecken | Beteende, risk och möjlighet |
+| Species | Danger · occurrence · contact | Silhouette and signs | Behaviour, risk and opportunity |
 |---|---|---|---|
-| Whifflet | I · vanlig · Guest | Två breda frön till öron, dun som rör sig mot vinden | Fångar uppvind med öronen. En svärm som sjunker avslöjar en kall luftficka. Kamma dun ur vindskydd. |
-| Vaskyr | IV · vandrande · Wild | Delad stjärt, bleka fjäderspolar som reser sig före urladdning | Jagar i åskmoln. En jordad mast ger en kort säker passage under flocken. Plocka fällda pennor efter stormen. |
-| Pibble | I · vanlig · Guest | Klotformad kropp, stenar i färgordning | Sorterar strandsten på öarnas läsida. Byt lika tung grussten mot en flat sten ur yttersta raden. |
-| Kitewife | II · lokal · Guest | Segelformad rygg, nät av lösa fibrer | Knyter ihop vinddrivna grenar till bon. Avlastar man en brusten gren släpper den överflödigt rep. |
-| Thimblejay | I · sällsynt · Wild | Kopparfärgad strupe, tre anslag följda av en paus | Härmar metalltoner från marken under molnen. Svaret avslöjar vilken klocka som ännu ringer nedanför. |
-| Cradle Ray | III · vandrande · Wild | Bred platt kropp med böjda revben, dubbla molnstrimmor | Följer öarnas undersidor. Lägger sig på rygg när den hör åska. Glid av före vändningen. Lossa nät som fastnat i fenorna. |
-| Wickmoth | I · vanlig · Guest | Glödande antenner med mörk spets | Flyger mot frisk luft när en eld slocknar. Kan bära ett glödande pollen till nästa ö. |
-| Hailspinner | III · lokal · Wild | Sex nästan osynliga ben, rimfrost mellan två klippor | Nätet samlar hagel som rasar vid belastning. Värm ena fästet och samla regnvatten på motsatt sida. |
+| Whifflet | I · common · Guest | Two broad seeds for ears, down moving against the wind | Catches updrafts with its ears. A sinking swarm reveals a pocket of cold air. Comb down out of windbreaks. |
+| Vaskyr | IV · migratory · Wild | Forked tail, pale quills rising before discharge | Hunts in thunderclouds. A grounded mast gives brief safe passage beneath the flock. Gather shed quills after the storm. |
+| Pibble | I · common · Guest | Round body, stones arranged by colour | Sorts beach stones on the lee side of islands. Trade a pebble of equal weight for a flat stone from the outer row. |
+| Kitewife | II · local · Guest | Sail-shaped back, net of loose fibers | Ties windblown branches into nests. Take the load off a broken branch and it releases spare rope. |
+| Thimblejay | I · rare · Wild | Copper throat, three strikes followed by a pause | Mimics metallic notes from the ground beneath the clouds. Its reply reveals which bell still rings below. |
+| Cradle Ray | III · migratory · Wild | Broad flat body with curved ribs, twin cloud trails | Follows island undersides. Rolls onto its back when it hears thunder. Glide off before the turn. Free nets caught in its fins. |
+| Wickmoth | I · common · Guest | Glowing antennae with dark tips | Flies towards fresh air when a fire dies. Can carry a glowing grain of pollen to the next island. |
+| Hailspinner | III · local · Wild | Six nearly invisible legs, frost between two cliffs | Its web collects hail that collapses under load. Warm one anchor and collect rainwater on the opposite side. |
 
 ### Kharoven
 
-| Art | Fara · förekomst · kontakt | Silhuett och tecken | Beteende, risk och möjlighet |
+| Species | Danger · occurrence · contact | Silhouette and signs | Behaviour, risk and opportunity |
 |---|---|---|---|
-| Copperjaw | III · lokal · Bond | Bred skalbagge med koppartänder, halvmånar i malmådror | Tuggar upp hetta ur råmalm. Den följer ljudet av smide och ramlar in i härden om ingen leder om den. Samla lossade tandplattor. |
-| Grudgeback | IV · lokal · Wild | Kutande jätte med lösa ringar runt nacken, en öppen hand i sömnen | Vaknar av metallklang. Grip en ring uppifrån, dra i sidled för att påverka nästa steg. Kan stampa upp en blockerad passage. |
-| Potherpot | II · vanlig · Guest | Rund buk med två pipor, dagg i askan | Nyser kokhet ånga när den skräms. Kyl marken runt den så kondenserar vattnet. Följ daggen till nästa källa. |
-| Snuffleback | II · vanlig · Bond | Låg nos och uppåtstående bogborst, små koniska gropar | Gräver efter mineraler nedströms gamla gruvor. En plötslig tvärvändning varnar för gas. Rädd för öppen eld och vägrar brant motlut. |
-| Kiln Hare | I · lokal · Wild | Två svarta öron, ovala fläckar i nattens rimfrost | Sover över varma sprickor. Den som lär sig var haren lagt sig kan hålla ett ägg varmt genom natten. |
-| Cresset Eel | III · lokal · Wild | Rovfisk med skålformad panna, ljusring under slagg | Övervintrar i hett vatten. Den drar sig tillbaka när salthalten stiger. Fäst avstötta fjäll på en värmemätare. |
-| Tatterwing | III · vanlig · Wild | Trasig framkant på vingarna, tre likadana rop på hjälp | Lockar plundrare till rasbranter. En verklig resenär kan svara på en fråga, fågeln upprepar sin senaste fras. Led den med en vissling. |
-| Gallows Beetle | II · lokal · Guest | Hänger från träd i en tråd, lämnar tomma kokonger | Drar ihop tråden i hetta. En kokong fungerar som en enkel värmestyrd spärr. |
+| Copperjaw | III · local · Bond | Broad beetle with copper teeth, crescents in ore veins | Chews heat out of raw ore. Follows the sound of forging and stumbles into the hearth unless steered away. Gather loose dental plates. |
+| Grudgeback | IV · local · Wild | Hunched giant with loose neck rings, one hand open in sleep | Wakes to the clang of metal. Grab a ring from above and pull sideways to influence the next step. Can stamp open a blocked passage. |
+| Potherpot | II · common · Guest | Round belly with two spouts, dew in ash | Sneezes scalding steam when startled. Cool the ground around it to condense the water. Follow the dew to the next spring. |
+| Snuffleback | II · common · Bond | Low snout and upright shoulder bristles, small conical pits | Digs for minerals downstream of old mines. A sudden about-face warns of gas. Fears open flames and refuses steep climbs. |
+| Kiln Hare | I · local · Wild | Two black ears, oval patches in the night's frost | Sleeps above warm fissures. Learn where the hare beds down to keep an egg warm overnight. |
+| Cresset Eel | III · local · Wild | Predatory fish with a bowl-shaped brow, ring of light beneath slag | Winters in hot water. Withdraws as salinity rises. Attach shed scales to a heat gauge. |
+| Tatterwing | III · common · Wild | Ragged leading edges on the wings, three identical cries for help | Lures scavengers to unstable slopes. A real traveller can answer a question. The bird repeats its last phrase. Guide it with a whistle. |
+| Gallows Beetle | II · local · Guest | Hangs by a thread from trees, leaves empty cocoons | Pulls the thread tight in heat. A cocoon works as a simple heat-operated latch. |
 
 ### Merrowen
 
-| Art | Fara · förekomst · kontakt | Silhuett och tecken | Beteende, risk och möjlighet |
+| Species | Danger · occurrence · contact | Silhouette and signs | Behaviour, risk and opportunity |
 |---|---|---|---|
-| Gullump | II · vanlig · Bond | Väldig groda med veckad strupsäck, parvisa ringar på vattenytan | Spänner upp säcken inför språng. När den spelar får ingen sitta på strupen. Tomma säckhinnor flyter bland vassen efter hudbytet. |
-| Glimmergill | I · vanlig · Guest | Genomskinliga revben med punktljus | Stimmet lyser till en hållen ton. Använd spelinstrument eller vissling för att följa en ström genom grumligt vatten. |
-| Mournscale | IV · sällsynt · Wild | Lång ryggkam över vågorna, tysta sjöfåglar | Sången drar betesdjur mot vattnet. Bryt ljudvägen med en luftficka, samla oljan som fastnar på vassen. |
-| Mosswick | I · vanlig · Guest | Fyra korta ben och en vandrande örtagård | Lämnar små gläntor av läkande örter efter sig. Klipp bara ytterbladen. Skydda skuggan så växer de ut igen. |
-| Grumple | II · vanlig · Guest | Sned lugg, putsade jordhögar vid läger | Gräver ner saker som luktar främmande. Lägg ut en lös handske för att hitta gömstället. Lämnar vax på jordlocket. |
-| Ferryback | II · lokal · Bond | Sköldpadda med en ryggkam av snäckor, avbetad vattenväg | Håller kurs mot strömmen med tung last. Dyker för att undvika gnistor. Flytta metall från ryggen under oväder. |
-| Hushling | II · sällsynt · Guest | Tät mörk päls, en fläck där vinden syns men inte hörs | Dämpar ljud runt sin sovplats. En naturlig plats för ett bakhåll som också döljer varningsrop. Samla hår ur bark. |
-| Lacefin | I · lokal · Wild | Ljus stjärtfena med mörka hål, bubblor i spiral | Betar av kalk kring undervattensventiler. Ett nytt hål i fenan visar att gallret vid utloppet är trasigt. |
+| Gullump | II · common · Bond | Giant frog with a pleated throat sac, paired rings on the water | Inflates the sac before leaping. Keep riders off its throat while it calls. Empty sac membranes float among the reeds after molting. |
+| Glimmergill | I · common · Guest | Translucent ribs with points of light | The shoal lights up to a sustained note. Play an instrument or whistle to follow a current through murky water. |
+| Mournscale | IV · rare · Wild | Long dorsal ridge above the waves, silent seabirds | Its song draws grazing animals to the water. Break the sound path with an air pocket. Collect oil clinging to reeds. |
+| Mosswick | I · common · Guest | Four short legs and a walking herb garden | Leaves small clearings of healing herbs behind. Cut only the outer leaves. Preserve the shade and they grow back. |
+| Grumple | II · common · Guest | Crooked fringe, neatly groomed earth mounds near camps | Buries things that smell unfamiliar. Leave out a loose glove to find the stash. Leaves wax on the earthen lid. |
+| Ferryback | II · local · Bond | Turtle with a ridge of shells, grazed waterway | Holds its course against the current under heavy load. Dives to avoid sparks. Move metal off its back during storms. |
+| Hushling | II · rare · Guest | Dense dark fur, a patch where wind is visible but silent | Muffles sounds around its bed. A natural ambush site that also hides warning calls. Gather hair from bark. |
+| Lacefin | I · local · Wild | Pale tail fin with dark holes, spiraling bubbles | Grazes lime deposits around underwater vents. A fresh hole in the fin signals a broken outlet grate. |
 
 ### Skeld
 
-| Art | Fara · förekomst · kontakt | Silhuett och tecken | Beteende, risk och möjlighet |
+| Species | Danger · occurrence · contact | Silhouette and signs | Behaviour, risk and opportunity |
 |---|---|---|---|
-| Drellak | IV · sällsynt · Bond | Sex ben, tre parallella fåror på vardera sidan av en klippskreva | Spänner kroppen mellan bergväggar. Regn gör långa överhäng farliga. Torkade fotfästen i övergivna bon ger sega fibrer. |
-| Orrumbel | IV · vandrande · Wild | Klippa på fyra ben med träd och fågelbon, rasande grus | Vandrar till salt när havsluften når passet. Fem ryttare kan följa med om vikten fördelas. Ta självdöda kvistar från ryggen. |
-| Snowmantle | III · lokal · Bond | Bred björn med överhängande bogar, klospår i brösthöjd | Långsam men välter sköldar när den springer. Visa en fri väg ut så slutar den försvara brunnen. |
-| Crag Elk | II · vanlig · Bond | Platta horn, avbarkade grenar ovanför huvudhöjd | Vänder i brant terräng. Flyr rök. Den upptrampade vinterstigen leder runt osäker is. |
-| Rimehart | III · sällsynt · Bond | Hög hjort med två klubbor till hornspetsar | Hoppar över nät och stannar vid synen av en lugn flock. Behöver två samtidiga vallare och en trygg fålla för att stanna. |
-| Spindlefox | II · lokal · Wild | En trådsmal svans och hopp som slutar tvärt | Följer bytesdjur under snön. Långa hopp visar var det finns hållfast skare över en bäck. |
-| Chime Ox | II · vanlig · Bond | Hängande horn som slår mot varandra i gång | Drar slädar. Tystnar inför en lavin. Den som kör tungt måste stanna innan djuret själv kastar sig åt sidan. |
-| Sleepglass | I · sällsynt · Guest | Kristallklar snäcka som vandrar några tum om natten | Frosten blir genomskinlig i slemspåret. Ett helt pass kan läsas i isen om man väntar tills solen når det. |
+| Drellak | IV · rare · Bond | Six legs, three parallel grooves on either side of a crevice | Braces its body between rock faces. Rain makes long overhangs dangerous. Dried footholds in abandoned nests yield tough fibers. |
+| Orrumbel | IV · migratory · Wild | A cliff on four legs with trees and birds' nests, falling gravel | Walks towards salt when sea air reaches the pass. Five riders can travel with it if they distribute their weight. Take dead twigs from its back. |
+| Snowmantle | III · local · Bond | Broad bear with overhanging shoulders, claw marks at chest height | Slow but knocks shields over when running. Show it a clear way out and it stops defending the well. |
+| Crag Elk | II · common · Bond | Flat antlers, branches stripped of bark above head height | Turns on steep terrain. Flees smoke. Its worn winter trail skirts unsafe ice. |
+| Rimehart | III · rare · Bond | Tall deer with two clubbed antler tips | Jumps nets and stops at the sight of a calm herd. Needs two herders acting together and a secure pen to stay. |
+| Spindlefox | II · local · Wild | Thread-thin tail and leaps that end abruptly | Tracks prey under snow. Long leaps reveal where a firm crust spans a brook. |
+| Chime Ox | II · common · Bond | Hanging horns that strike each other as it walks | Pulls sleds. Falls silent before an avalanche. Drivers hauling heavy loads must stop before the animal throws itself aside. |
+| Sleepglass | I · rare · Guest | Crystal-clear snail that travels a few inches each night | Frost turns transparent in its slime trail. An entire pass can be read in the ice if you wait for sunlight to reach it. |
 
-### Tavara och The Common
+### Tavara and The Common
 
-| Art | Fara · förekomst · kontakt | Silhuett och tecken | Beteende, risk och möjlighet |
+| Species | Danger · occurrence · contact | Silhouette and signs | Behaviour, risk and opportunity |
 |---|---|---|---|
-| Brindlehorn | II · vanlig · Bond | Randig hals, greniga horn som vibrerar före oväder | Söker lä vid första dånet. En lätt första ritt efter landningen. Lämnar horn vid gamla träd varje vår. |
-| Skerrick | III · lokal · Bond | Två långa ben, låga vingarmar, parallella dragspår | Två flockjägare driver bytet åt en tredje. Hoppar långt och glider kort, tål ett dåligt nedslag illa. Led avlockaren bort från flocken. |
-| Bellowram | IV · lokal · Bond | Horn i dubbla spiraler, låg bröstkorg, gräs som viker sig i solfjäder | Rytet föregår en rak rusning. Kan öppna en blockerad väg. Tomma hornhöljen ligger i nedtrampade cirklar. |
-| Siltwhale | IV · vandrande · Wild | En ensam hög fena och spår av flytande sand | Navigerar med låga toner. Följ fenan med en lina, släpp när sanden blir stilla. Valskåran blottar en äldre väg. |
-| Duneskip | II · lokal · Bond | Glatt sälkropp, sandkammar på buksidan | Drar släde snabbt i lös sand. Över sten behöver den hjälpas över på hjul eller byta väg. |
-| Petticoat | I · vanlig · Guest | Fågel med kjol av fröskal, ringar i fuktigt gräs | Dansar när frön är mogna. Följ ringarna till säd som ännu inte slagits sönder av stormen. |
-| Gallopenny | II · vanlig · Bond | Liten häst med ljus mule och ojämn man | Brukar dyka upp vid landningsängarna. En borttappad ryttare kan följa den till vatten. Flocken skenar för eld och rovdjur. |
-| Giltjack | II · vanlig · Wild | Långa framtassar, ett enda glänsande öra | Slår mynt mot sten för att skrämma upp larver. Ett svar från andra sidan väggen avslöjar ett hålrum. |
+| Brindlehorn | II · common · Bond | Striped neck, branching horns that vibrate before storms | Seeks shelter at the first rumble. An easy first ride after landing. Sheds horns near old trees each spring. |
+| Skerrick | III · local · Bond | Two long legs, low wing-arms, parallel drag marks | Two pack hunters drive prey towards a third. Jumps far and glides briefly. Takes a poor landing badly. Lead the decoy away from the pack. |
+| Bellowram | IV · local · Bond | Double-spiral horns, low chest, grass folding in a fan | Its roar precedes a straight charge. Can open a blocked road. Empty horn sheaths lie in trampled circles. |
+| Siltwhale | IV · migratory · Wild | One tall fin and trails of flowing sand | Navigates by low notes. Follow the fin with a line and let go when the sand settles. The whale's furrow exposes an older road. |
+| Duneskip | II · local · Bond | Sleek seal body, sand combs on its belly | Pulls a sled quickly through loose sand. On stone it needs help onto wheels or a change of route. |
+| Petticoat | I · common · Guest | Bird with a skirt of seed husks, rings in damp grass | Dances when seeds ripen. Follow the rings to grain the storm has yet to flatten. |
+| Gallopenny | II · common · Bond | Small horse with a pale muzzle and uneven mane | Often appears near the landing meadows. A lost rider can follow it to water. The herd bolts at fire and predators. |
+| Giltjack | II · common · Wild | Long forepaws, a single shining ear | Strikes coins against stone to flush out grubs. An answer from beyond a wall reveals a hollow. |
 
-### The Underfold och de långa färdvägarna
+### The Underfold and the long routes
 
-| Art | Fara · förekomst · kontakt | Silhuett och tecken | Beteende, risk och möjlighet |
+| Species | Danger · occurrence · contact | Silhouette and signs | Behaviour, risk and opportunity |
 |---|---|---|---|
-| Thrummaw | IV · lokal · Wild | Blind, med vida käkar och damm som lossnar i takt med stegen | Hör genom sten. Häng en skramlande vikt på andra sidan bron. Samla tänder i dess övergivna gnagspår. |
-| The Pilgrim | V · vandrande · Wild | En ensam ryggås som går mot vinden, två dalar med samma rytm | Går samma långa led en gång på hundra lokala år enligt Rook. Det går att följa den på andra delar av leden mellan besöken. Ett enda steg ändrar vattenvägar. |
-| Blacktide Courser | V · sällsynt · Wild | Mörk man som reser sig i motvind, hovslag i otakt | Följer förskjutningar i marken vid ett djupt brott. En raid kan tillfälligt vända dess rusning mot en belägringslinje. |
-| Veil Cricket | I · vanlig · Guest | Långa antenner och en ton som tystnar intill tomrum | Återupptar sången när gruppen står still. Avbrottet visar kanten på en dold brunn. |
-| Knellworm | III · lokal · Wild | Tre munringar med olika tonhöjd, smala pärlband i kalk | Bränner hål i mineralväggar som värmts av draget från Veyrs djup. Kyl utgången för att få den att byta riktning. |
-| Umbrella Crab | II · vanlig · Guest | Genomskinlig kupol över fyra knogar | Håller luft mot taket i översvämmade hålor. Ovarsamma klättrare tömmer hela luftfickan. |
-| Latchwing | III · lokal · Wild | Flock av trekantiga vingar, ringlande rep trots vindstilla | En enda individ kan inte bära en ryttare. Flocken griper samma lina och lyfter den mot en öppning när den känner solljus. |
-| Pale Surveyor | I · sällsynt · Wild | Sex punktljus i rad, ett avtryck som ser ut som en felvänd hand | Följer en speglad dalgång under ett berg. Där den svänger finns vatten på nivån ovanför. Ett vänligt djur på en mycket farlig plats. |
+| Thrummaw | IV · local · Wild | Blind, wide jaws, dust falling in time with its steps | Hears through stone. Hang a rattling weight on the far side of the bridge. Gather teeth from abandoned gnaw marks. |
+| The Pilgrim | V · migratory · Wild | A lone ridge moving against the wind, two valleys sharing a rhythm | Rook says it walks the same long route once every hundred local years. Follow it elsewhere on the route between visits. A single step changes waterways. |
+| Blacktide Courser | V · rare · Wild | Dark mane rising into a headwind, hoofbeats out of time | Follows shifts in the ground near a deep fracture. A raid can briefly turn its charge towards a siege line. |
+| Veil Cricket | I · common · Guest | Long antennae and a note that falls silent near a void | Resumes singing when the party stands still. A break in the song marks the rim of a hidden shaft. |
+| Knellworm | III · local · Wild | Three mouth rings of different pitches, narrow strings of beads in limestone | Burns through mineral walls warmed by the draught from Veyr's depths. Cool the exit to make it change direction. |
+| Umbrella Crab | II · common · Guest | Transparent dome over four knuckles | Holds air against the ceiling in flooded caves. Careless climbers empty the entire air pocket. |
+| Latchwing | III · local · Wild | Flock of triangular wings, ropes writhing in still air | One cannot carry a rider alone. The flock grips a shared line and lifts it towards an opening when it senses sunlight. |
+| Pale Surveyor | I · rare · Wild | Six points of light in a row, a print like a backward hand | Follows a mirrored valley beneath a mountain. Where it turns, water lies on the level above. A friendly animal in a very dangerous place. |
 
-## B-03 · En fungerande näringskedja
+## B-03 · A working food chain
 
-**Exempel vid The Red Orchard.** En natt med aska kväver gräset. Snuffleback letar längre ner mot vattnet. Tatterwing tar över de tomma groparna, lär sig ett nödrop och lämnar fjädrar vid rasbranten. Kusken stannar vagnen när ropen hörs om ingen synlig resenär kan förklara vad som hänt. Spelarna kan välja hur vägen öppnas.
+**At The Red Orchard.** A night of ash smothers the grass. Snuffleback forages farther downhill towards water. Tatterwing moves into the empty pits, learns a distress call and leaves feathers by the unstable slope. The driver stops the wagon on hearing the cries if no visible traveller can explain what happened. Players choose how to reopen the road.
 
-- Vattna ren en liten remsa vid gamla gruvvägen. När rötterna kommer tillbaka går Snuffleback dit. Efter nästa gryning lämnar Tatterwing de övergivna groparna.
-- Härma ropet vid en klippa längre bort. Flocken följer ljudet. Det frigör vägen för ett enda följe men flyttar problemet till en annan stig.
-- Bygg ett tak över den mest utsatta delen. Passagen blir varaktigt säkrare och vagnarna rullar långsammare. Virket kommer ur den lokala ekonomin.
+- Wash a narrow strip clean by the old mine road. When roots return, Snuffleback moves there. After the next dawn, Tatterwing leaves the abandoned pits.
+- Mimic the call by a more distant cliff. The flock follows the sound. This clears the road for one caravan but moves the problem to another trail.
+- Build a roof over the most exposed stretch. The passage becomes safer in the long term and wagons move more slowly. The timber comes from the local economy.
 
-I en övergiven trakt summeras föda, skydd, vatten och störning per livsmiljö. När en besökare närmar sig fördelas flocken över trovärdiga spår och rastplatser enligt senaste kända rörelseriktning. Varje flytt har källa, mål och antal. En övergång mellan två servrar får aldrig skapa en andra flock. Individer med namn, ägare, last eller ryttare bevaras med eget id. När marken torkar finns gamla spår kvar en tid, sedan bleknar de.
+In an unvisited region, track food, shelter, water and disturbance by habitat. As a visitor approaches, distribute the herd among plausible tracks and rest sites according to its last known direction of travel. Every move has a source, destination and count. Crossing between servers must never create a second herd. Preserve individual IDs for animals with names, owners, loads or riders. As the ground dries, old tracks remain for a time and then fade.
 
-## B-04 · Vad man får ta med sig
+## B-04 · What travellers can take
 
-- Varje art har en fredlig observation och en förändring i omgivningen. En förstörd livsmiljö kan ge snabb utdelning men försvårar nästa besök.
-- Ett fällt horn eller ömsat skinn hör till en viss händelse. Att gå över en cellgräns, byta dygn eller öppna boken på nytt ska aldrig skapa mer material.
-- En rovdjurskropp kan lämna färskt material efter strid. En övergiven lya eller ett handelsutbyte ger samma funktion till den som spelar naturforskare. När ett organ endast kan samlas från döda djur ska naturliga kadaver duga.
-- Man kan låna ett övergivet ägg, hålla det varmt och föra ungen till flocken. Den som stjäl ett vaktat ägg lämnar en doft som föräldrarna följer. Avel kräver vård och observation enligt [M-06](MOUNTS.md#m-06). Ungar ger ingen råvara.
-- *Grumple* får bara ta lösa lägerföremål som tillhör en deltagare i mötet. Utrustade delar, bytesvaror och bundna föremål ligger kvar. Vid frånkoppling återgår ett stulet lägerföremål till ägarens lägerkista.
-- *Hushling* dämpar fiktiva ljud i världen. Talchatt, textning och visuella farosignaler fungerar även i tystnaden.
+- Every species offers a peaceful observation and changes its surroundings. Destroying a habitat can pay off quickly but makes the next visit harder.
+- A shed horn or molted skin belongs to a particular event. Crossing a cell boundary, starting a new day or reopening the book must never create more material.
+- A predator's body may yield fresh materials after combat. An abandoned den or a trade offers the same function to a naturalist. Where an organ can only be gathered from dead animals, natural carcasses must qualify.
+- Borrow an abandoned egg, keep it warm and return the hatchling to the herd. Stealing a guarded egg leaves a scent the parents follow. Breeding requires care and observation under [M-06](MOUNTS.md#m-06). Young animals yield no raw materials.
+- *Grumple* may take only loose camp objects belonging to a participant in the encounter. Equipped gear, trade goods and bound items stay put. On disconnect a stolen camp item returns to its owner's camp chest.
+- *Hushling* muffles fictional sounds in the world. Voice chat, captions and visual danger signals remain available in the silence.
 
-## B-05 · Fältanteckningar
+## B-05 · Field notes
 
 > **Grumple** — *An otherwise agreeable creature, provided one has no possessions and no intention of acquiring any.*
 
@@ -136,12 +136,12 @@ I en övergiven trakt summeras föda, skydd, vatten och störning per livsmiljö
 
 > **Thrummaw** — *There are two ways to cross the gallery. The longer one takes an hour. The shorter one took my left boot.*
 
-## B-06 · Bevis för att ekologin fungerar
+## B-06 · Evidence that the ecology works
 
-| Försök | Observera | Underkänn när |
+| Trial | Observe | Fail if |
 |---|---|---|
-| Följ en flyttande flock över två cellgränser, lämna och kom tillbaka från motsatt håll | Färska och gamla spår skiljer sig. Samma identifierade djur går att hitta igen. | Arten dyker upp på nytt vid startpunkten eller flocken dubbleras. |
-| Låt två grupper ändra vattenföringen i motsatt ordning | Flocken söker närmaste användbara plats. En tidigare stig kan bli återanvändbar. | Förflyttningen styrs helt av den senast accepterade uppgiften. |
-| Visa nybörjare Bellowram, Pibble och The Pilgrim utan namn eller färg | Silhuett, avtryck och rörelse förmedlar vilken kropp som kräver avstånd. | Deltagarna måste läsa en nivåetikett för att förstå faran. |
-| Följ spår med avstängda ljud respektive utan färgseende | Visuell rytm, rörelse och text ger motsvarande ledtråd. | Endast en tonhöjd eller färg avslöjar ett livsviktigt val. |
-| Låt en grupp samla vax och dun och en annan jaga samma djur | Båda kan fullfölja ett recept. Senare tillgång och beteende skiljer sig. | Dödande är enda vägen till ett obligatoriskt verktyg eller återbesök ger oändlig omedelbar skörd. |
+| Follow a migrating herd across two cell boundaries, leave and return from the opposite direction | Fresh and old tracks differ. The same identified animals can be found again. | The species reappears at the starting point or the herd doubles. |
+| Have two groups change water flow in opposite orders | The herd seeks the nearest usable place. A former trail may become usable again. | The latest accepted quest entirely determines the move. |
+| Show beginners Bellowram, Pibble and The Pilgrim without names or colour | Silhouette, prints and motion convey which body needs a wide berth. | Participants need a level label to understand danger. |
+| Follow tracks with sound disabled and then without colour vision | Visual rhythm, movement and text convey an equivalent clue. | Only a pitch or colour reveals a vital choice. |
+| Let one group collect wax and down while another hunts the same animals | Both can complete a recipe. Future availability and behaviour differ. | Killing is the only route to a mandatory tool or repeat visits yield unlimited instant harvests. |

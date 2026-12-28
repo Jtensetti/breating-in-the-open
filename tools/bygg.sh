@@ -1,11 +1,16 @@
 #!/bin/bash
-# Bygger spelet och servern för Linux och Windows från källkoden.  tools/bygg.sh [linux] [windows]
-# Allt hamnar i build/. Kräver Rust, och för Windows mingw-w64 och målet x86_64-pc-windows-gnu.
+# Build the game and server from source for Linux and Windows.  tools/bygg.sh [linux] [windows]
+# Output goes to build/. Requires Rust. Windows also needs mingw-w64 and the x86_64-pc-windows-gnu target.
 set -euo pipefail
 cd "$(dirname "$0")/.."; source tools/verktyg.sh
 [ $# -eq 0 ] && set -- linux windows
-importera() { mkdir -p spel/.godot; echo res://klient.gdextension > spel/.godot/extension_list.cfg; "$GODOT" --headless --path spel --import >build/import.log 2>&1; }  # listan måste finnas före första importen
-klar() { cp CREDITS.md LICENSE* "build/$1/" 2>/dev/null || true; cp -r licenser docs/SERVER.md docs/HJALP.md "build/$1/"; }
+importera() { mkdir -p spel/.godot; echo res://klient.gdextension > spel/.godot/extension_list.cfg; "$GODOT" --headless --path spel --import >build/import.log 2>&1; }  # Register the extension before the first import.
+klar() {
+  cp CREDITS.md LICENSE* "build/$1/" 2>/dev/null || true
+  cp docs/SERVER.md "build/$1/"
+  cp docs/HJALP.md "build/$1/HELP.md"
+  cp -r licenser "build/$1/licenses"
+}
 mkdir -p spel/bin build; cargo build --release --locked
 cp --remove-destination target/release/libklient.so spel/bin/; importera
 for p in "$@"; do
@@ -20,5 +25,5 @@ for p in "$@"; do
     "$GODOT" --headless --path spel --export-release Windows "$PWD/build/windows/breathing.exe" >build/export-windows.log 2>&1
     cp target/x86_64-pc-windows-gnu/release/server.exe build/windows/
   fi
-  klar "$p"; echo "Klart: build/$p"; ls "build/$p"
+  klar "$p"; echo "Built build/$p"; ls "build/$p"
 done

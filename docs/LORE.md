@@ -1,120 +1,120 @@
-# Veyr · Den historia som går att upptäcka
+# Veyr · The History That Can Be Discovered
 
-**Etapp 1 · Författarunderlag med avslöjanden.** Händelserna och personerna är design för framtida innehåll. Alla egennamn gäller i båda språkversionerna. Kartan finns i [WORLD](WORLD.md). Den som aldrig läser ett brev ska fortfarande förstå vad som håller världen fången och varför människor är rädda för att släppa taget.
+**Stage 1 · Writers' material with spoilers.** The events and people are design for future content. All proper nouns are used exactly as written here. The game's text is in English only. The map is in [WORLD](WORLD.md). Someone who never reads a letter must still understand what holds the world captive and why people are afraid to let go.
 
 > *When the bell rings, count the children. When it stops, count them again.*  
-> — Inristning på undersidan av räcket vid The Tuning Gate
+> — Inscription on the underside of the railing at The Tuning Gate
 
-Första gången är det en oroande rad i en solig fruktträdgård. Senare hittar du ett räcke av samma mått på en översvämmad skolgård. Samma skruvhål. Barnen höll i räcket när marken lyfte. På Kite's End växer gräset fortfarande genom den öppning där skolan brukade stå.
+The first time, it is an unsettling line in a sunny orchard. Later you find a railing of the same dimensions in a flooded schoolyard. The same screw holes. The children held on to the railing when the ground lifted. On Kite's End the grass still grows through the opening where the school used to stand.
 
-## L-01 · Det vi vet, det folk tror och det som får förbli oklart
+## L-01 · What we know, what people believe and what may remain unclear
 
-| Fast för författare och system | Vad någon i världen tror | Något spelaren kan pröva |
+| Fixed for writers and systems | What someone in the world believes | Something the player can test |
 |---|---|---|
-| Veyr utbyter luft, värme och vatten mellan tre förbundna höjder. | Den som äger alla passager kan befalla vinden. | Lägg tyngd på en ventil. Luften tar en annan väg. |
-| The First Breath är en levande koloss i förbindelse med hela detta kretslopp. Fyra band hämmar dess rörelse. | Det sovande väsendet drömmer fram världen. Andra hävdar att det enbart är ett stort djur. | Bryt ett band och se rörelsen fortplantas genom berget. Ursprunget förblir öppet. |
-| The Still Accord var ett gemensamt beslut att hejda en katastrof. Avsikten var en kort stängning. | Grannfolket stängde av girighet. Det egna folket kom dit för att rädda barn. | Lägg fyra avgjutningar runt samma nav. Alla fyra krävdes för att stänga det. |
-| The Hush uppstår där utbytet stannar. I stillastående luft tappar eld sin kraft, sporer lägger sig tätt och vissa djur går vilse. | Någon blåser ut elden bakom ryggen på resenärer. | Lämna två eldar på varsin sida om en spricka. Öppna den. Följ röken. |
-| Fyra regionala Breath Pillars kan väckas. Den centrala passagen öppnas därefter. | Den femte triumfen i kriget ska få världen att andas. | De fem Windspires visar vem som kontrollerar vägarna. Fyra klangrör vid Old Survey visar hur långt befrielsen nått. |
+| Veyr exchanges air, heat and water between three connected heights. | Whoever owns every passage can command the wind. | Put weight on a valve. The air takes another way. |
+| The First Breath is a living colossus connected to this entire circulation. Four bands restrain its movement. | The sleeping being dreams the world into existence. Others maintain that it is merely a large animal. | Break a band and see the movement travel through the mountain. The origin remains open. |
+| The Still Accord was a joint decision to halt a catastrophe. The intention was a short closure. | The neighbouring people shut it off out of greed. One's own people came there to save children. | Lay four casts around the same hub. All four were required to close it. |
+| The Hush arises where the exchange stops. In still air fire loses its strength, spores settle thickly and certain animals lose their way. | Someone blows out the fire behind travellers' backs. | Leave two fires on either side of a fissure. Open it. Follow the smoke. |
+| Four regional Breath Pillars can be awakened. The central passage then opens. | The fifth triumph in the war will make the world breathe. | The five Windspires show who controls the roads. Four sound pipes at Old Survey show how far the liberation has come. |
 
-**Vad bär en resenär?** När en bagare i Old Kettle säger att ugnen behöver luft öppnar hon spjället eller tar fram sin bälg. När elden har dött går hon till en granne med glödtången. Ett sotigt märke på handtaget och en lucka i grannens glödbädd kan avslöja vem hon besökte. Veyr andas genom sina passager. Levande varelser behöver luft för att leva. Ingen kan ta in ett element med andningen och lagra det i kroppen.
+**What does a traveller carry?** When a baker in Old Kettle says that the oven needs air, she opens the damper or takes out her bellows. When the fire has died she goes to a neighbour with the ember tongs. A sooty mark on the handle and a gap in the neighbour's bed of embers can reveal whom she visited. Veyr breathes through its passages. Living creatures need air to live. Nobody can take in an element by breathing and store it in the body.
 
-Ordet *veyr* förekommer i de äldsta bevarade arbetsvisorna. I Varnhold betyder det pausen mellan två hammarslag. En seglare från Lyrhaven använder det om ögonblicket då vinden tar ett slakt segel. Båda kan ha rätt. Låt forskarna i spelet träta om vilket bruk som kom först.
+The word *veyr* occurs in the oldest surviving work songs. In Varnhold it means the pause between two hammer blows. A sailor from Lyrhaven uses it for the moment when the wind takes a slack sail. Both may be right. Let the scholars in the game quarrel about which usage came first.
 
-## L-02 · Sex skeden som satt spår i landskapet
+## L-02 · Six periods that left traces in the landscape
 
-År räknas här från undertecknandet av The Still Accord. De som levde före det daterade brev med roddarlag, skördar eller namnet på den som skötte traktens klocka.
+Years are counted here from the signing of The Still Accord. Those who lived before it dated letters by rowing crews, harvests or the name of whoever tended the district's bell.
 
-| Tid | Händelse | Spår att bygga in | Konsekvens i dag |
+| Time | Event | Traces to build in | Consequence today |
 |---|---|---|---|
-| Drygt tre sekel före | Resande följer andningen till värme om vintern. De första härbärgena byggs längs djurstigar. | Stenbänkar med ryggstöd åt två håll, vattenkar i flera höjder. | Följ ett lastdjurs vana när leden försvinner i snö. |
-| 92 år före | Fyra handelsorter börjar samordna slussar, luftschakt och färjor. Leth uppstår på en arbetsplats mellan två hamnar. | Bronsbeslag med fyra oförenliga mått, utslitna omräkningstabeller vid vågarna. | En smed kan reparera en främmande kran om någon först gör en avritning. |
-| 7 år före | En ovanligt lång inandning tömmer brunnar och stryper eldar. Små öppningar muras igen för att leda draget mot städerna. | Tät mursten av annan färg än väggen, övergivna byar med hela tak. | Öppna ett igenmurat hål och led draget förbi den stora leden. |
-| År 0 | När trycket vänder lyfter skolgårdar, hela gårdar dras under ytan och brinnande sten faller i regnet. Fyra delegationer beslutar om The Still Accord. | Samma stenhuggarmärken i The High Drift och under vatten. Fyra bromsar med handtag som kan dras både in och ut. | Dagens äventyr kan återanvända de gamla räddningsvägarna. |
-| År 1–19 | För varje lyckad räddning öppnar man försiktigt en luftväg. Vid nya skred stängs den igen. Enkla tillfälliga spärrar ersätts med självspännande band. | Upprepade datum på besiktningsbrickor, en rad avsågade handtag, en tom stol vid rådets bord. | Banden drar åt sig igen när trycket stiger. Att befria kolossen ger verklig tid att leva mellan stängningarna. |
-| År 143, första spelbara cykeln | En brunn i Oruun börjar vissla mitt i vindstilla väder. Över hela Veyr går folk ut med skålar vatten för att se om ytan rör sig. | Runda skålar på marknader, i fönster, framför stall och under sjuksängar. | En ring på vattenytan förebådar en förändring i världens andning. |
+| Just over three centuries before | Travellers follow the breathing to warmth in winter. The first hostels are built along animal trails. | Stone benches with backrests facing two ways, water troughs at several heights. | Follow the habits of a pack animal when the trail disappears in snow. |
+| 92 years before | Four trading towns begin to coordinate locks, air shafts and ferries. Leth grows up on a work site between two harbours. | Bronze fittings with four incompatible measures, worn-out conversion tables by the scales. | A smith can repair an unfamiliar crane if someone first makes a rubbing. |
+| 7 years before | An unusually long inhalation empties wells and chokes fires. Small openings are walled up to lead the draught towards the cities. | Dense brick of a different colour from the wall, abandoned villages with intact roofs. | Open a walled-up hole and lead the draught past the main route. |
+| Year 0 | When the pressure turns, schoolyards lift, whole farms are dragged beneath the surface and burning stone falls in the rain. Four delegations decide on The Still Accord. | The same mason's marks in The High Drift and under water. Four brakes with handles that can be pulled both in and out. | Today's adventures can reuse the old rescue routes. |
+| Year 1–19 | For every successful rescue, an airway is cautiously opened. When new landslides come, it is closed again. Simple temporary barriers are replaced with self-tightening bands. | Repeated dates on inspection tags, a row of sawn-off handles, an empty chair at the council table. | The bands tighten again when the pressure rises. Freeing the colossus gives real time to live between the closures. |
+| Year 143, the first playable cycle | A well in Oruun starts whistling in the middle of windless weather. All over Veyr people go out with bowls of water to see whether the surface moves. | Round bowls at markets, in windows, in front of stables and under sickbeds. | A ring on the surface of the water foretells a change in the world's breathing. |
 
-Det som hänt stannar i historien. Varje ny cykel fortsätter efter den förra. Ingen spelar samma år 0 igen. En räddad person kan senare berätta hur det kändes, ett reparerat räcke får ett nytt lager färg, ett förlorat brev kan återfinnas i en avskrift. [AGANDE](AGANDE.md) gäller även berättelsen och de belöningar som är knutna till den.
+What has happened stays in history. Every new cycle continues after the previous one. Nobody plays the same year 0 again. A rescued person can later tell how it felt, a repaired railing gets a new coat of paint, a lost letter can be found again in a transcript. [AGANDE](AGANDE.md) also applies to the story and the rewards tied to it.
 
-## L-03 · Fyra trosuppfattningar, fyra meningsskiljaktigheter
+## L-03 · Four beliefs, four disagreements
 
-| Folk | Sed i hemmet | Trossats och handling | Oenighet som spelaren märker |
+| People | Custom at home | Article of faith and action | Disagreement the player notices |
 |---|---|---|---|
-| The Hearthbound | Första brödet i en ny ugn går till närmaste granne. En bit läggs på den kalla stenen bredvid dörren. | Ett hem är varmt så länge någon delar glöden. Vid begravningar får varje hushåll en kolbit. | Varnhold vill säkra draget till smedjorna. Odlarna vid The Red Orchard behöver sval fukt kring rötterna. Samma spjäll tjänar båda. |
-| The Merefolk | Barn lär sig namn på drunknade gator innan de kan läsa. Dörrar på båtar har knackare. | Vatten bär minne. En klocka under ytan bjuder hem den som hört fel väg. | Dykare vill bärga klockorna. Efterlevande anser att en bärgad klocka flyttar graven. Lösningen kan bli en ny kläpp som går att nå från ytan. |
-| The Skeld Watch | Människor lämnar en tom varm plats vid bordet och torkar alltid ett extra par vantar. | Den som ser längre har skyldighet att gå först. Rep med gamla ärr hängs längs vägen hem. | De som patrullerar passen vill varna alla för osäker is. Några spanare anser att samma signal röjer en truppförflyttning. |
-| The Stormkin | En sadel som överlevt sin ryttare hänger vid en brunn tills ett nytt djur tar skydd under den. | Djur minns vägar äldre än alla kartor. Ett läger får lämna kvar en härd, aldrig en stängd brunn. | Brunnsvakterna vill sätta avgift på nya handelsleder. Herdarna leder då djuren runt staden och marknaden står tom. |
+| The Hearthbound | The first loaf from a new oven goes to the nearest neighbour. A piece is laid on the cold stone beside the door. | A home is warm as long as someone shares the embers. At funerals every household receives a piece of coal. | Varnhold wants to secure the draught to the forges. The growers at The Red Orchard need cool moisture around the roots. The same damper serves both. |
+| The Merefolk | Children learn the names of drowned streets before they can read. Doors on boats have knockers. | Water carries memory. A bell beneath the surface invites home whoever has heard the wrong way. | Divers want to salvage the bells. The bereaved hold that a salvaged bell moves the grave. The solution may be a new clapper that can be reached from the surface. |
+| The Skeld Watch | People leave an empty warm place at the table and always dry an extra pair of mittens. | Whoever sees farther has a duty to go first. Ropes with old scars hang along the way home. | Those who patrol the passes want to warn everyone of unsafe ice. Some scouts hold that the same signal gives away a troop movement. |
+| The Stormkin | A saddle that has outlived its rider hangs by a well until a new animal takes shelter beneath it. | Animals remember roads older than any map. A camp may leave a hearth behind, never a closed well. | The well keepers want to put a fee on new trade routes. The herders then lead the animals around the town and the market stands empty. |
 
-Varje ort innehåller invånare från flera folk. Ge två personer med samma tillhörighet olika mål och två med skilda tillhörigheter en gemensam vardag. En central konflikt får aldrig kräva att alla från ett folk beter sig likadant.
+Every settlement contains residents from several peoples. Give two people of the same affiliation different goals and two of different affiliations a shared everyday life. A central conflict must never require everyone from one people to behave alike.
 
-## L-04 · Människor med ett arbete även när ingen spelare tittar
+## L-04 · People with work to do even when no player is watching
 
-| Person och hemvist | Morgon | Kväll eller oväder | Vad personen vill dölja, förändra eller försvara |
+| Person and home | Morning | Evening or bad weather | What the person wants to hide, change or defend |
 |---|---|---|---|
-| **Nella Voss**, Old Kettle | Silar mjöl över ugnarna för att avläsa draget. | Söker efter bortsprungna djur med en röd lykta. | Hon har lovat både ett fullt lass bröd och extra vatten till odlarna. Fråga vad hon själv tänker äta. |
-| **Iven Marr**, Bellowsreach | Smörjer vinscharna före skiftbytet. | Går till The Red Orchard med en bucklig kanna. | Han har redan tappat en vagn i en spricka. Den hemliga omvägen ligger på andra sidan hans stall. |
-| **Perrin Sable**, Widow's Crossing | Hänger linne ovanför det sista säkra vadet. | Ror varor åt den som inte har råd med tull. | Hon har tre gånger fått förklara för resenärer att hon är gift och att platsen är äldre än hon. |
-| **Edda Quill**, Brindlewick | Ritar kajens läge med krita på husväggen. | Ror mellan hustaken och köper trasiga dörrknackare. | Hon vill ge varje försvunnet hus en egen ton i The Drowned Bells. |
-| **Calder Wren**, Lyrhaven | Läser namn från föregående natts färjor. | Håller ett av kajens rum uppvärmt åt en passagerare som saknas. | Han vet att ett namn på listan är ett fartyg. Han känner igen handstilen. |
-| **Tallis Reed**, Crow's Rest | Räknar kråkorna genom att lägga nötter på ett räcke. | Tillverkar reservankare, hjälper resenärer över bristande is. | Den äldsta kråkan flyger regelbundet till ett hus som ingen annan kan se. |
-| **Ephra Vale**, Haldren | Läser snödjup och flyttar varningsflaggor. | Skriver ut vaktens kartor på gammalt brevpapper. | Hon har återanvänt sista sidan av ett protokoll från The Still Accord som underlag för en barnteckning. |
-| **Toma Rill**, Reedle | Stämmer instrument med samma tonhöjd som ledardjurets rop. | Samlar in vindrör inför åskan. | Hans dotter har lärt en flock att svara på en melodi han avskyr. |
-| **Issa Venn**, Oruun | Sköter brunnarnas turordning och reparerar läckor. | Delar ut nattens sista vatten vid den gamla vägen. | The Broken Herd försörjs i själva verket av en källa som sägs vara förgiftad. |
-| **Bram Oakes**, Leth | Öppnar den nedre hamnen, väger spannmål. | Sätter sig vid den högre kajen med en kanna svagt te. | Han bär två stadsnycklar men ingen öppnar dörren till hans eget gamla kök. |
-| **Edwin P. Rook**, på resa | Skissar i vattenfast bläck, ångrar sedan detaljer. | Lånar ut sina gamla glasögon för att få höra vad andra sett. | Han har beskrivit två livsstadier hos samma djur som skilda arter och vill veta vem som kan bevisa det. |
-| **Mara Finch**, Kite's End | Lagar mässingssegel och byter frukt mot bärhjälp. | Tvättar kalk av räcket tills alla bokstäver går att läsa. | Hon tror att räcket tillhörde en färja. Spelaren kan skaffa bevis åt båda håll. |
+| **Nella Voss**, Old Kettle | Sifts flour over the ovens to read the draught. | Searches for stray animals with a red lantern. | She has promised both a full load of bread and extra water to the growers. Ask what she herself is planning to eat. |
+| **Iven Marr**, Bellowsreach | Greases the winches before the shift change. | Walks to The Red Orchard with a dented can. | He has already lost a cart in a fissure. The secret detour is on the other side of his stable. |
+| **Perrin Sable**, Widow's Crossing | Hangs linen above the last safe ford. | Rows goods for those who cannot afford the toll. | She has had to explain to travellers three times that she is married and that the place is older than she is. |
+| **Edda Quill**, Brindlewick | Draws the position of the quay in chalk on the house wall. | Rows between the rooftops and buys broken door knockers. | She wants to give every vanished house its own note in The Drowned Bells. |
+| **Calder Wren**, Lyrhaven | Reads names from the previous night's ferries. | Keeps one of the rooms on the quay heated for a missing passenger. | He knows that one name on the list is a ship. He recognises the handwriting. |
+| **Tallis Reed**, Crow's Rest | Counts the crows by laying nuts on a railing. | Makes spare anchors, helps travellers across failing ice. | The oldest crow regularly flies to a house that nobody else can see. |
+| **Ephra Vale**, Haldren | Reads snow depths and moves warning flags. | Writes out the watch's maps on old letter paper. | She has reused the last page of a protocol from The Still Accord as the backing for a child's drawing. |
+| **Toma Rill**, Reedle | Tunes instruments to the same pitch as the lead animal's call. | Gathers in wind pipes ahead of the thunder. | His daughter has taught a herd to answer a tune he detests. |
+| **Issa Venn**, Oruun | Manages the order of turns at the wells and repairs leaks. | Hands out the last water of the night by the old road. | The Broken Herd is in fact supplied by a spring that is said to be poisoned. |
+| **Bram Oakes**, Leth | Opens the lower harbour, weighs grain. | Sits down on the upper quay with a pot of weak tea. | He carries two city keys, but nobody opens the door to his own old kitchen. |
+| **Edwin P. Rook**, travelling | Sketches in waterproof ink, then regrets details. | Lends out his old spectacles in order to hear what others have seen. | He has described two life stages of the same animal as separate species and wants to know who can prove it. |
+| **Mara Finch**, Kite's End | Mends brass sails and trades fruit for help with carrying. | Washes lime off the railing until every letter can be read. | She believes that the railing belonged to a ferry. The player can obtain evidence either way. |
 
-Om en viktig person befinner sig på annan plats finns ett spår i arbetet. Kritan är fortfarande våt, beslaget lutar mot avgångskajen eller ett barn håller räkningsboken. Om färjan redan gått kan en ersättare utföra det nödvändiga uppdraget. Bordsplatser, rykten och tjänster får ändras. Att logga in sent ska aldrig låsa en berättelse.
+If an important person is somewhere else, there is a trace in the work. The chalk is still wet, the fitting is leaning against the departure quay or a child is holding the account book. If the ferry has already left, a substitute can carry out the necessary task. Seats at the table, rumours and services may change. Logging in late must never lock a story.
 
-## L-05 · Sex namn med mer än en förklaring
+## L-05 · Six names with more than one explanation
 
-| Namn | Berättelsen som berättas högt | Fyndet som komplicerar den |
+| Name | The story told aloud | The find that complicates it |
 |---|---|---|
-| Widow's Crossing | En änka ska ha burit varje sårad soldat över floden på ryggen. | Färjans gamla räkenskapsbok har en post för *Widow*, en grundgående pråm med samma lastkapacitet som i visan. |
-| The White Parliament | Klipporna dömer dem som ljuger inför berget. | Två olika röster kan mötas i samma eko vid rätt vind. Smyg runt en klippa och hör vem som svarar. |
-| The Hundred Cairns | Hundra begravda hövdingar vaktar vägen. | Nio av de första tio rösena har namn på sadelgjordar. Det tionde är ihåligt. |
-| Old Kettle | Grytan är så gammal att den en gång kokade soppa åt världens alla invånare. | Insidan är räfflad som en klockform. När någon slår i handtaget svarar gjuteriet långt bort. |
-| The Sleeping Fleet | Flottan väntar fortfarande på sin kapten. | En trappa, flera eldstäder och barns längdstreck visar att någon valde att slå sig ned här. |
-| Kite's End | Här tog världens längsta draklina slut. | På ett gammalt kvitto står *Kite, E.* följt av en beställning på tjugoåtta små flytvästar. |
+| Widow's Crossing | A widow is said to have carried every wounded soldier across the river on her back. | The ferry's old account book has an entry for *Widow*, a shallow-draught barge with the same load capacity as in the song. |
+| The White Parliament | The cliffs pass judgement on those who lie before the mountain. | Two different voices can meet in the same echo in the right wind. Slip round a cliff and hear who answers. |
+| The Hundred Cairns | A hundred buried chieftains guard the road. | Nine of the first ten cairns have names on saddle girths. The tenth is hollow. |
+| Old Kettle | The kettle is so old that it once boiled soup for all the world's inhabitants. | The inside is fluted like a bell mould. When someone strikes the handle, the foundry answers far away. |
+| The Sleeping Fleet | The fleet is still waiting for its captain. | A staircase, several fireplaces and children's height marks show that someone chose to settle here. |
+| Kite's End | This is where the world's longest kite string came to an end. | An old receipt says *Kite, E.* followed by an order for twenty-eight small life jackets. |
 
-Två förklaringar kan få leva vidare. Låt samtal ändras när någon bär ett fynd. En fysisk regel som påverkar risken för skada ska däremot gå att förutse oavsett vilken berättelse spelaren tror på.
+Two explanations may both live on. Let conversations change when someone is carrying a find. A physical rule that affects the risk of injury must, however, be predictable whichever story the player believes.
 
-## L-06 · Tre berättelser att upptäcka i valfri ordning
+## L-06 · Three stories to discover in any order
 
-### Mjölet i trädet
+### The Flour in the Tree
 
-Vid Old Kettle hänger en mjölsäck på fel sida om vinden. Nella låtsas vara arg på en Grumple. Iven har spikat ett nytt hjul på ett gammalt nav och en remsa linnetyg har fastnat under en sten. Följ remsan till vagnen eller spåra mjölet till The Flour Vault. Om schaktet fortfarande är stängt ger en handfull mjöl i motdraget samma ledtråd. Luften drar från ugnarna till odlingen genom en provisorisk lagning.
+At Old Kettle a flour sack hangs on the wrong side of the wind. Nella pretends to be angry with a Grumple. Iven has nailed a new wheel to an old hub and a strip of linen has caught under a stone. Follow the strip to the cart or trace the flour to The Flour Vault. If the shaft is still closed, a handful of flour in the counter-draught gives the same clue. The air is being drawn from the ovens to the orchard through a makeshift repair.
 
-- Kör vagnen över en tätad spricka. Nella levererar brödet. Draget slår ut bakom stallet och Iven behöver hjälp med djuren.
-- Öppna en andra luftväg genom att kyla sten och lägga om lastvikten. Transporten försenas. Våt jord sparar blommorna och ger Nella en ny leverantör.
-- Följ en lastbärare hela omvägen och återvänd utan att röra ventilerna. När två hushåll upptäcker att de kan dela arbetslaget får nästa karavan en eskort till fots.
+- Drive the cart across a sealed fissure. Nella delivers the bread. The draught bursts out behind the stable and Iven needs help with the animals.
+- Open a second airway by cooling stone and shifting the weight of the load. The transport is delayed. Wet soil spares the blossoms and gives Nella a new supplier.
+- Follow a porter the whole way round and return without touching the vents. When two households discover that they can share the work crew, the next caravan gets an escort on foot.
 
-Ett senare besök visar vilket val gruppen gjorde genom grinden, brödkorgen och vem som sitter vid bordet. Vid motstridiga samtidiga val avgör vagnens faktiska läge och tidpunkten när lasten kom fram. Spelare får separata minnen av sin insats men ser samma bro.
+A later visit shows which choice the group made through the gate, the bread basket and who is sitting at the table. Where simultaneous choices conflict, the cart's actual position and the time the load arrived decide. Players receive separate memories of their contribution but see the same bridge.
 
-### En stol för mycket
+### One Chair Too Many
 
-I den översvämmade skolans sal sitter märken efter tjugonio stolar. Mara har ett kvitto på tjugoåtta flytvästar. Calder har ett underligt namn på sin passagerarlista. Den sista platsen användes av skolans färjkarl. När barnen räddats vände han om för att hämta skolans klocka. Ett hål i skolans tak visar var han drog upp den.
+In the hall of the flooded school there are marks from twenty-nine chairs. Mara has a receipt for twenty-eight life jackets. Calder has a strange name on his passenger list. The last seat was used by the school's ferryman. When the children had been rescued, he turned back to fetch the school's bell. A hole in the school's roof shows where he pulled it up.
 
-Spelaren kan sänka en motvikt från The Upper Belfry, få hjälp av en dykare eller låta vattnet sjunka och följa ett rep genom den tomma salen. Det går att göra en avritning av infästningen eller ta med en lös kläpp. Om någon redan bärgat den finns ett avtryck kvar. Mara lär den som kommer tillbaka en ny rytm. Den som bara kan se klockan kan följa samma rytm i ljusreflexerna på seglen.
+The player can lower a counterweight from The Upper Belfry, get help from a diver or let the water go down and follow a rope through the empty hall. It is possible to make a rubbing of the mounting or take a loose clapper along. If someone has already salvaged it, an imprint remains. Mara teaches whoever comes back a new rhythm. Someone who can only see the bell can follow the same rhythm in the reflections of light on the sails.
 
-### Den fjärde underskriften
+### The Fourth Signature
 
-En barnteckning hos Ephra har fyra handavtryck på baksidan. Ett av dem sitter lägre än de andra. Ett motsvarande handtag under Orrek har slitits från undersidan. I The Deep Jury står en bänk med ett fällbart fotsteg. När spelaren sammanför fynden framgår att den fjärde delegaten höll i öppningsspaken medan de andra försökte slå lås om den. Ingen vet säkert varför.
+A child's drawing at Ephra's has four handprints on the back. One of them sits lower than the others. A corresponding handle beneath Orrek has been worn from the underside. In The Deep Jury stands a bench with a folding step. When the player brings the finds together, it emerges that the fourth delegate held the opening lever while the others tried to clap a lock around it. Nobody knows for certain why.
 
-Under The Last Exhalation kan den som känner till fotsteget visa de andra var ett grepp sitter. De kan också hitta det genom att se hur bandet slackar vid kolossens knäfall. Att känna till historien ger ett försprång och en hypotes. Lösningen kräver en handling i rummet. Efter befrielsen läser Ephra upp de fyra namnen utan att nämna vem hon själv anser hade rätt.
+During The Last Exhalation, someone who knows about the folding step can show the others where a grip is. They can also find it by seeing how the band slackens when the colossus kneels. Knowing the story gives a head start and a hypothesis. The solution requires an action in the space. After the liberation, Ephra reads out the four names without saying who she herself thinks was right.
 
-## L-07 · Världen minns en cykel
+## L-07 · The world remembers a cycle
 
-När The First Breath befrias sprider sig en utandning. Först står vattnet stilla i en sekund. Sedan lyfter mjölet från Nellas förkläde och alla kopparkärl i Oruun slår mot stenläggningen. De följande dagarna av ljus och vapenvila öppnar hantverkarna sina gårdar för varandra. Människor som spelaren hjälpt långt tidigare kommer med bidrag till en gemensam måltid i Leth.
+When The First Breath is freed, an exhalation spreads. First the water stands still for a second. Then the flour lifts from Nella's apron and every copper vessel in Oruun knocks against the paving. In the following days of light and truce, the craftspeople open their yards to one another. People the player helped long before come with contributions to a shared meal in Leth.
 
-När banden åter drar åt sig märker besättningar det först på sjunkande vatten i högre hamnar. Enstaka skålar förblir stilla. Höjden på kritstrecket visar vilket område som snart behöver hjälp. Det första meddelandet i en ny cykel ska kunna vara ett saknat ljud på en plats spelaren redan tycker om.
+When the bands tighten again, crews notice it first in falling water in the higher harbours. A few bowls remain still. The height of the chalk line shows which area will soon need help. The first message of a new cycle must be able to be a missing sound in a place the player already likes.
 
-Håll isär sådant som hör till en individ, exempelvis Rooks marginalanteckning, det som hör till en ort, exempelvis en upphissad klocka, och det som hör till hela världen, exempelvis vapenvilan. Ett personligt fynd får aldrig förbruka en annan spelares enda chans. Gamla minnen kan bli föremål, korta repliker eller synliga reparationer. Spara händelsetyp och följd utan att kräva chattlogg eller personuppgifter.
+Keep separate what belongs to an individual, for example Rook's marginal note, what belongs to a locality, for example a bell that has been hoisted up, and what belongs to the whole world, for example the truce. A personal find must never use up another player's only chance. Old memories can become objects, short lines or visible repairs. Save event type and consequence without requiring chat logs or personal data.
 
-## L-08 · Prov för författare, byggare och spelare
+## L-08 · Tests for writers, builders and players
 
-- Gör ett första besök med dialog och uppdragslista avstängda. En spelare ska kunna beskriva vardagsproblemet, peka ut vem som berörs och visa minst en fysisk handling som förändrar det.
-- Låt två grupper börja i motsatt ordning, en i djupet och en på höjden. Följ effekten av att klockan redan är bärgad. Båda grupperna ska kunna göra en egen upptäckt och nå samma grundfakta.
-- Pröva mjölsträckan med en person, fem personer och två grupper som vill olika. Stryk det mest uppenbara hjälpmedlet. Om en ny fungerande lösning misslyckas av att spelaren saknar en dialogflagga måste platsens regler göras om.
-- Återvänd efter omstart, under nästa väderlek och efter ett helt varv av världens andning. Visa en bestående följd av spelarens val och en tillfällig förändring som har återgått. Särskilj dem i dokumentationen.
-- Läs en replik utan namnskylt. Känner en spelare igen talaren på arbete, humor eller vad personen försöker undvika? Skriv om replikerna om alla låter som samma allvetande berättare.
+- Make a first visit with dialogue and quest list switched off. A player must be able to describe the everyday problem, point out who is affected and show at least one physical action that changes it.
+- Let two groups begin in opposite order, one in the deep and one on the heights. Follow the effect of the bell already having been salvaged. Both groups must be able to make a discovery of their own and reach the same basic facts.
+- Test the flour route with one person, five people and two groups that want different things. Remove the most obvious aid. If a new working solution fails because the player lacks a dialogue flag, the rules of the place must be redone.
+- Return after a restart, in the next weather and after a full round of the world's breathing. Show one lasting consequence of the player's choices and one temporary change that has reverted. Distinguish them in the documentation.
+- Read a line without a name tag. Does a player recognise the speaker by work, humour or what the person is trying to avoid? Rewrite the lines if they all sound like the same all-knowing narrator.

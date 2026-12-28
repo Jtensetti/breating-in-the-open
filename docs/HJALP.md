@@ -1,85 +1,112 @@
-# Din första flygtur
+# Your first flight
 
-Skriv ett namn med 2–16 tecken. Använd bokstäver, siffror, bindestreck och enkla mellanslag. Minst ett tecken ska vara en bokstav. Välj **Utseende** om du vill prova en annan sjal. Färgen hör till namnet på den här datorn. Välj **Spela på egen dator** för att skapa en resenär eller fortsätta i din lokala värld med samma namn.
+Enter a name of 2–16 characters. Use letters, digits, hyphens and single spaces. At least one character must be a letter. Choose **Appearance** to try a different scarf or pick a starting point for a new traveller. The colour belongs to the name on this computer. Choose **Play on this computer** to create a traveller or continue in your local world with the same name.
 
-Du börjar på **Kite's End** i The High Drift. Prova vad du vill först.
+## Where to begin
 
-* Följ stigen till bäcken. Titta vem som flyttar stenarna. Med **E** kan du själv ta en sten, lägga ner den eller fästa den i linan vid The Tuning Gate.
-* Bredvid bron står en skål med vatten. Titta på ytan när vinden lägger sig. Jämför med löven när de börjar röra sig igen.
-* Hämta glöd med **Q** vid lägerelden. Du tar automatiskt fram glödtången. Sikta på torrt gräs och **högerklicka**. Se vart vinden för elden.
-* Hoppa med **mellanslag** och tryck igen i luften för att fälla ut vingen. Pröva vad som händer ovanför varm luft.
-* Öppna kartan med **M**. Välj ett namn för att visa riktning och avstånd på kompassen. Välj samma namn igen för att ta bort märket. Vill du ha fler ledtrådar kan du slå på **Visa råd och vägvisning** i inställningarna.
+The four villages are open to everyone. Choosing where you first arrive leaves you free to pledge allegiance later. Changing that choice leaves your existing travellers where you saved them.
 
-### Norr om klockan
-
-Gå över bron, håll till vänster om klockan och följ kompassen norrut. På den närmaste ön syns ett runt galler. Sikta på gräset hitom gallret. Hoppa ut, håll **mellanslag** i luften och släpp när du är över gräset.
-
-Gå fram till gallret. När vinden stiger ur öppningen kan du fånga den med vingen. Stanna i luftströmmen tills du ser ovanför kanten på nästa ö. Styr sedan mot den. Om vinden dör ut kan du vänta vid gallret tills den vänder igen.
-
-## Vad håller du i handen?
-
-Du börjar med tomma händer. Tryck **Tab** en gång för att ta fram handbälgen. Sikta på klockans kläpp och tryck på **höger musknapp**. Pröva igen från sidan. Bälgen tar luft direkt från omgivningen.
-
-**Tab** går vidare i ordningen nedan. Efter kondensatorn får du tomma händer igen. Vid en källa hämtar **Q** material och väljer rätt verktyg åt dig. Använd **höger musknapp** när du är redo.
-
-| Verktyg | Var du får innehållet | Något att prova |
+| Home | Who lives there | Local gossip |
 |---|---|---|
-| Handbälg | Fri luft. Välj med Tab. | Sätt kläppen i rörelse. |
-| Glödtång | Lägereld | Lys upp en mörk gång med glöd i tången. |
-| Vattenflaska | Bäck eller sjö | Släck en brand. |
-| Isskopa | Snö, is eller en köldkristall | Frys en vattenyta. |
-| Kondensator | Åskväxt | Ladda ur mot ett vått mål. |
+| Old Kettle | The Hearthbound | Nella Voss has saved a loaf for longer than she should have. |
+| Brindlewick | The Merefolk | Edda Quill won’t let a spark near her sister’s net. |
+| Crow’s Rest | The Skeld Watch | A crew tried to move a sled with a block of ice. Ask Tallis how it went. |
+| Reedle | The Stormkin | Toma Rill has made a very expensive bet on the weather. |
 
-**Får du fel verktyg?** Sikta nedåt på vattnet eller snön för att välja det du ser på marken. Höj blicken för att ta glöd från en närliggande eld. Du behöver fria händer.
+Approach someone and press **E** to talk. You can ask what happened and leave without taking a job. **Q** gathers a material at its source, **Tab** cycles through your tools, and **right-click** uses the one in hand. Aim at the surface you mean to change. You can work with another traveller.
 
-De fyra verktyg som går att fylla rymmer tre portioner var från början. En liten fläck på marken ger högst en portion. Bäcken fyller flaskan helt. Du kan inte fylla den med ånga. När du vaknar efter ett fall i strid eller loggar in på nytt är behållarna tomma.
+## Kite’s End
 
-## När du landar
+Leave **Starting point** at **Kite's End** to begin on neutral ground in The High Drift.
 
-I menyn under **Esc → Välj folk** kan du läsa om de fyra folken. **Välj** öppnar ett sista val där du kan gå tillbaka. När du bekräftar är valet bestående. Det påverkar vilka du kan möta i strid. Du kan resa med andra folk och lära dig använda all utrustning.
+* Follow the path to the stream. See who is moving the stones. With **E** you can pick up a stone yourself, put it down or attach it to the line at The Tuning Gate.
+* Beside the bridge stands a bowl of water. Watch the surface when the wind settles. Compare it with the leaves when they start to stir again.
+* Gather embers with **Q** at the campfire. You take out the ember tongs automatically. Aim at dry grass and **right-click**. See where the wind carries the fire.
+* Jump with **Space** and press it again in the air to unfold your wing. Try what happens above warm air.
+* Open the map with **M**. Choose a name to show its direction and distance on the compass. Choose the same name again to remove the mark. If you want more clues, you can turn on **Show tips and directions** in the settings.
 
-Prata med bybor med **E**. Det finns fyra Breath Pillars att väcka. Om en fiende är för stark, pröva att ändra marken under den.
+### Learn by trying
 
-**Tre lager vid Old Kettle.** Landar du på Little Kettle går en hiss ner till byn. Den västra stationen i byn går upp till ön. Den östra stationen går ner till The Flour Vault, där du behöver ha valt folk. Använd **E** vid stationen i vardera änden. Kajen i djupet är fredad inom 12 meter. Utanför kan andra spelare angripa dig. Trycket förseglar hjärtan som markeras med ett snedstreck. När du kommer tillbaka återfår du platsen för hjärtana. Du får själv läka det liv du har förlorat.
+Talk to Iven Pike beside the fruit stall. **Where does the brook go?** gets you the local story. **Need a hand?** lets you hear a request before you commit. **Mark Orla Wick** gives you a bearing if you want one. Walk away whenever you like.
 
-**Resa tillsammans.** I **Spela tillsammans** kan du ansluta till en server eller öppna din egen värld. Öppna **I → Folk och grupp** för att bjuda in andra. Vid en ingång till en dungeon eller raid kan du välja om följeslagare ska fylla lediga platser. När en ny grupp går in följer gruppmedlemmar inom 70 meter med i mån av plats. I The Bellfoundry och The Crucible of Kharoven kan du vissla med **V** för att be om hjälp när knappen syns. Tryck **E** en gång för att ta ett grepp och en gång till för att släppa det.
+* Iven will show you where to fill the water bottle. Orla Wick uses the air rising from burning ground to lift a wing. You can also put out the flames with water.
+* Ask Mara Finch about the grate and the landing at Little Kettle. Kit Alder knows which lift goes down to Old Kettle and how to find the lower quay. Ask Nella Voss about making Soup before setting off for The Bellfoundry.
+* **Bag → Journal** lists the promises you made. **Field notes** keeps discoveries from your own experiments, including things you tried before you met anyone. When you return to a resident, choose your payment in goods or Breeze. The signal lantern stays lit for other travellers. Each traveller keeps a separate journal and can still lend a hand.
 
-| Om du vill … | Prova att … |
+### On a longer flight
+
+There are three more places worth stopping if you follow the wind routes out beyond the inner islands. Orris at Mothwake needs a second pair of eyes. At Pip, Sal is trying to settle a wager over supper. At Turnspit, Joby leaves food out for someone nobody has ever seen. Find the places in the upper chart. Leave the compass clear if you prefer to navigate by sight.
+
+### North of the bell
+
+Cross the bridge, keep to the left of the bell and follow the compass north. On the nearest island you can see a round grate. Aim for the grass on the near side of the grate. Jump out, hold **Space** in the air and let go when you are over the grass.
+
+Walk up to the grate. When the wind rises from the opening you can catch it with your wing. Stay in the airstream until you can see over the edge of the next island. Then steer towards it. If the wind dies away, you can wait by the grate until it turns again.
+
+## What are you holding?
+
+You start with empty hands. Press **Tab** once to take out the hand bellows. Aim at the bell's clapper and press the **right mouse button**. Try again from the side. The bellows draw air straight from the surroundings.
+
+**Tab** moves on through the order below. After the capacitor your hands are empty again. At a source, **Q** gathers material and selects the right tool for you. Use the **right mouse button** when you are ready.
+
+| Tool | Where you get the contents | Something to try |
+|---|---|---|
+| Hand bellows | Open air. Select with Tab. | Set the clapper moving. |
+| Ember tongs | Campfire | Light up a dark passage with embers in the tongs. |
+| Water bottle | Stream or lake | Put out a fire. |
+| Ice scoop | Snow, ice or a cold crystal | Freeze a water surface. |
+| Capacitor | Storm plant | Discharge it at a wet target. |
+
+**Getting the wrong tool?** Aim down at the water or the snow to choose what you see on the ground. Raise your gaze to take embers from a nearby fire. You need free hands.
+
+The four tools that can be filled hold three portions each from the start. A small patch on the ground gives one portion at most. The stream fills the bottle completely. You cannot fill it with steam. When you wake after falling in combat, or log in again, the containers are empty.
+
+## When you land
+
+In the menu under **Esc → Choose your people** you can read about the four peoples. **Choose** opens a final decision where you can still go back. Once you confirm, the choice is permanent. It affects whom you can face in combat. You can travel with other peoples and learn to use all equipment.
+
+Talk to villagers with **E**. There are four Breath Pillars to wake. If an enemy is too strong, try changing the ground beneath it.
+
+**Three layers at Old Kettle.** If you land on Little Kettle, a lift goes down to the village. The western station in the village goes up to the island. The eastern station goes down to The Flour Vault, where you need to have chosen a people. Use **E** at the station at either end. The dock in the depths is sheltered within 12 metres. Beyond that, other players can attack you. The pressure seals the hearts marked with a slash. When you return you regain the room for those hearts. You have to heal the life you have lost yourself.
+
+**Travelling together.** Under **Play together** you can join a server or open your own world. Open **I → People and group** to invite others. At the entrance to a dungeon or raid you can choose whether companions should fill empty places. When a new group goes in, group members within 70 metres come along if there is room. In The Bellfoundry and The Crucible of Kharoven you can whistle with **V** to ask for help when the button is shown. Press **E** once to take hold and once more to let go.
+
+| If you want to … | Try … |
 | --- | --- |
-| Läka en vän | Häll vatten ur flaskan på en eld. Gå in i ångan tillsammans. Även fiender där inne läks. |
-| Flytta ånga | Ställ dig på ena sidan av ångan och rikta bälgen mot den. Nästa fläck måste vara fri. |
-| Ta dig över en sjö | Skopa upp snö. Frys vattnet framför dig och gå ut på isen. |
-| Krossa en fiende | Blöt ner den, frys den och slå till med ett tungt slag. |
-| Träffa flera med blixt | Blöt ner dem först. Gå nära med kondensatorn och stå själv torrt när du laddar ur den. |
+| Heal a friend | Pour water from the bottle onto a fire. Step into the steam together. Enemies inside it are healed too. |
+| Move steam | Stand on one side of the steam and point the bellows at it. The next patch must be clear. |
+| Cross a lake | Scoop up snow. Freeze the water in front of you and walk out onto the ice. |
+| Shatter an enemy | Soak it, freeze it and land a heavy strike. |
+| Hit several with lightning | Soak them first. Get close with the capacitor and stand somewhere dry yourself when you discharge it. |
 
-## Handla i Leth
+## Trading in Leth
 
-Markera **Leth** på kartan. Öppna **I → Handel** när du kommer till torget. Välj en vara ur väskan, antal och pris per styck i **Breeze**. När du trycker på **Sälj** läggs varorna på torget. En köpare tar en i taget. Använd **Dra tillbaka** för att få tillbaka det som är kvar. Torget tar var tjugonde Breeze av varje köp. Du kan få betalt när du själv är borta, så länge någon spelar i samma värld.
+Mark **Leth** on the map. Open **I → Trade** when you reach the square. Choose an item from your bag, an amount and a price each in **Breeze**. When you press **Sell**, the goods are placed on the market. A buyer takes one at a time. Use **Withdraw** to get back whatever is left. The market takes every twentieth Breeze of each purchase. You can be paid while you are away, as long as someone is playing in the same world.
 
-## Mat och utrustning
+## Food and equipment
 
-Öppna väskan med **I**. Vid en lägereld kan du laga **Soup** av tre **Berries**. Med två **Berries** och en bit **Ore** får du **Warming Soup**. Byt malmen mot **Frostglass** för **Cooling Soup**.
+Open your bag with **I**. At a campfire you can cook **Soup** from three **Berries**. Two **Berries** and a piece of **Ore** make **Warming Soup**. Swap the ore for **Frostglass** to make **Cooling Soup**.
 
-Gå till en smedja för att tillverka utrustning. Ett streck under bilden betyder **Plain**, två **Fine** och tre **Deepforged**. Byt inriktning genom att byta utrustning. Prova en **Ward Hammer**, en **Weaver Staff**, ett **Wind Spear** eller en **Steamer Ladle**.
+Go to a smithy to craft equipment. One line under the picture means **Plain**, two **Fine** and three **Deepforged**. Change your focus by changing equipment. Try a **Ward Hammer**, a **Weaver Staff**, a **Wind Spear** or a **Steamer Ladle**.
 
-Öppna **Esc → Fälthandbok** för att se vad djuren, fienderna och byggnaderna heter. På de senare sidorna finns även bilder av motståndare du möter längre fram.
+Open **Esc → Field guide** to see what the animals, enemies and buildings are called. The later pages also have pictures of opponents you will meet further on.
 
-## Standardkontroller
+## Default controls
 
-| Handling | Tangent eller mus | Handkontroll |
+| Action | Key or mouse | Gamepad |
 | --- | --- | --- |
-| Gå och se dig omkring | W A S D och mus | Vänster och höger spak |
-| Spring | Skift | Tryck vänster spak |
-| Hoppa, glid, klättra | Mellanslag | A |
-| Hämta material vid en källa | Q | LT |
-| Växla verktyg | Tab | RB |
-| Använd valt verktyg | Höger musknapp | RT |
-| Slå, parera, rulla | Vänster musknapp, F, Ctrl | X, LB, B |
-| Använd, prata, rid | E | Y |
-| Vissla på riddjur eller följeslagare | V | Styrkors ned |
-| Surfa på skölden | C | Tryck höger spak |
-| Ät | R | Styrkors upp |
-| Väska och karta | I och M | Styrkors höger och Back |
-| Chatt och meny | Enter och Esc | Styrkors vänster och Start |
+| Walk and look around | W A S D and mouse | Left and right stick |
+| Run | Shift | Press left stick |
+| Jump, glide, climb | Space | A |
+| Gather material at a source | Q | LT |
+| Switch tool | Tab | RB |
+| Use selected tool | Right mouse button | RT |
+| Strike, guard, roll | Left mouse button, F, Ctrl | X, LB, B |
+| Use, talk, ride | E | Y |
+| Whistle for mount or companion | V | D-pad down |
+| Surf on your shield | C | Press right stick |
+| Eat | R | D-pad up |
+| Bag and map | I and M | D-pad right and Back |
+| Chat and menu | Enter and Esc | D-pad left and Start |
 
-Du kan ändra knapparna under **Inställningar**. För att spela med andra kan du ansluta till deras server eller följa [serverguiden](SERVER.md).
+You can change the buttons under **Settings**. To play with others, you can join their server or follow the [server guide](SERVER.md).

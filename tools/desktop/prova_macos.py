@@ -1,4 +1,4 @@
-"""Packa upp och startprova ett lokalt Mac-bygge från build_macos.py."""
+"""Unpack and test a local Mac build created by build_macos.py."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
@@ -12,34 +12,37 @@ import tempfile
 import check
 from build_macos import APP
 
-# Ett gammalt paket kan ignorera en ny resparameter. Kräv även rätt slutvillkor.
+# Older builds can ignore new flags. Check that the expected outcome was reached.
 PROV = {
-    "klient": (["klient"], 1145, "inga gamla inbjudningar efter utloggning"),
-    "lek": (["lek"], 7, "gräsbrand ger uppvind på samma plats"),
-    "norr": (["norr"], 3, "glidflykt till (91.0, 355.0, 158.0)"),
-    "sal": (["resa", "tempo=2", "sal"], 20, "pelaren i Kharoven vaknade"),
-    "leth": (["resa", "tempo=2", "leth"], 27, "såld vara borta även efter ny omstart"),
+    "klient": (["klient"], 1196, "no stale invitations after logout"),
+    "origins": (["origins", "practice"], 39, "birthplace cannot move an existing character"),
+    "arbete": (["arbete"], 22, "receipt and payment persisted"),
+    "hav": (["hav", "harvest", "onward"], 6, "harvested rock removed from the world"),
+    "lek": (["lek"], 8, "grass fire creates an updraught at the same spot"),
+    "norr": (["norr"], 3, "glide to (91.0, 355.0, 158.0)"),
+    "sal": (["resa", "tempo=2", "sal"], 20, "the pillar in Kharoven awoke"),
+    "leth": (["resa", "tempo=2", "leth"], 27, "sold item still absent after another restart"),
 }
 
 
-# Detta är provspelarens valda väg. Vanliga spelare kan välja en annan ordning.
+# This route belongs to the test traveller. Players can choose another order.
 RESMAL = (
-    "väljer folk", "framme vid Old Kettle", "klarade The Bellfoundry",
-    "klarade The Crucible of Kharoven", "klarade The Sea That Swallowed Heaven",
-    "klarade The Court of Hollow Kings", "klarade The Mother of Thunder",
-    "framme vid smedjan", "smidde och tog på sig Plain Ward Armour",
-    "smidde och tog på sig Plain Ward Hammer", "smidde och tog på sig Fine Ward Armour",
-    "Gapet är öppet", "nere i Underlandet", "klarade The Last Exhalation",
-    "URANDAN ÄR FRI.",
+    "choosing a people", "arrived at Old Kettle", "cleared The Bellfoundry",
+    "cleared The Crucible of Kharoven", "cleared The Sea That Swallowed Heaven",
+    "cleared The Court of Hollow Kings", "cleared The Mother of Thunder",
+    "arrived at the smithy", "forged and equipped Plain Ward Armour",
+    "forged and equipped Plain Ward Hammer", "forged and equipped Fine Ward Armour",
+    "the Rift is open", "entered The Underfold", "cleared The Last Exhalation",
+    "THE FIRST BREATH IS FREE.",
 )
 
 
 def hel_resa(logg):
-    if re.search(r"ERROR:|MISSLYCK|^\s*FEL |tappade anslutningen|panicked", logg, re.M):
+    if re.search(r"ERROR:|FAILED|^\s*FAIL |lost connection|panicked", logg, re.M):
         return False
-    if logg.splitlines().count("GENOMSPELNING KLAR") != 1:
+    if logg.splitlines().count("PLAYTHROUGH COMPLETE") != 1:
         return False
-    fore = logg.split("GENOMSPELNING KLAR", 1)[0]
+    fore = logg.split("PLAYTHROUGH COMPLETE", 1)[0]
     steg = re.findall(r"^\[ *[0-9]+ s\] (.+)$", fore, re.M)
     return (len(steg) >= len(RESMAL) and steg[-1].startswith(RESMAL[-1])
             and [rad for rad in steg if rad in RESMAL] == list(RESMAL[:-1]))
@@ -47,22 +50,38 @@ def hel_resa(logg):
 
 def godkant(namn, logg):
     _, minst, slut = PROV[namn]
-    typ = {"klient": "KLIENTPROV", "lek": "LEKPROV", "norr": "NORR"}.get(namn, "RESEPROV")
-    resultat = re.findall(rf"^{typ} KLART: (\d+) av (\d+) krav$", logg, re.M)
+    typ = {"klient": "CLIENT", "hav": "HAV", "arbete": "JOURNAL", "origins": "ORIGINS", "lek": "TOOLS", "norr": "NORTH"}.get(namn, "JOURNEY")
+    resultat = re.findall(rf"^{typ} DONE: (\d+) of (\d+) checks$", logg, re.M)
+    if namn == "lek" and "  ok  a fire teaches lift before meeting Orla" not in logg:
+        return False
+    if namn == "arbete" and "  ok  a fresh local world starts in morning light" not in logg.splitlines():
+        return False
+    if namn == "origins":
+        # All four villages need a real solution. Only Old Kettle needs a cooked meal.
+        required = {
+            "arrival alone does not count": 4,
+            "supper cooked at the village fire": 1,
+            "the right change reaches the journal": 4,
+            "resident settles the debt": 4,
+            slut: 1,
+        }
+        lines = logg.splitlines()
+        if any(lines.count("  ok  " + label) != count for label, count in required.items()):
+            return False
     return (len(resultat) == 1 and int(resultat[0][0]) == int(resultat[0][1]) >= minst
             and "  ok  " + slut in logg
-            and not re.search(r"ERROR:|MISSLYCK|^\s*FEL ", logg, re.M))
+            and not re.search(r"ERROR:|FAILED|^\s*FAIL ", logg, re.M))
 
 
 def langkorning(kommando, katalog, env, starttid=45, maxtid=1200):
-    """Ett fast slumptalsfrö kan ge två långa prov samma lokala serverport."""
+    """A fixed random seed can make two long tests share a local server port."""
     import fcntl
     las = katalog.parent.parent / "veyr-genomspelning.lock"
     with las.open("a") as fil:
         try:
             fcntl.flock(fil, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError as exc:
-            raise ValueError("En annan genomspelning pågår. Kör en lång resa i taget.") from exc
+            raise ValueError("Another playthrough is running. Run one long journey at a time.") from exc
         with subprocess.Popen(kommando, cwd=katalog, env=env, text=True,
                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT) as barn:
             try:
@@ -70,7 +89,7 @@ def langkorning(kommando, katalog, env, starttid=45, maxtid=1200):
                     logg, _ = barn.communicate(timeout=starttid)
                 except subprocess.TimeoutExpired:
                     if not any(katalog.rglob("min.varld")):
-                        raise ValueError("Genomspelningen startade ingen egen värld. Kontrollera om provporten används.")
+                        raise ValueError("The playthrough started no world of its own. Check for a port conflict.")
                     logg, _ = barn.communicate(timeout=maxtid - starttid)
             finally:
                 if barn.poll() is None:
@@ -95,18 +114,18 @@ def kor(program, hem, namn):
     print(f"\n--- {namn} ---\n{logg}", flush=True)
     profil = any(katalog.rglob("min.varld"))
     if not profil:
-        print(f"{namn} saknar egen sparfil.", file=sys.stderr)
+        print(f"{namn} did not create its own save file.", file=sys.stderr)
     return svar.returncode == 0 and profil and (hel_resa(logg) if hela else godkant(namn, logg))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("arkiv", type=Path, help="En egen lokal Veyr-Etapp-2-macOS.zip. Spelet körs.")
-    parser.add_argument("--parallellt", action="store_true", help="Kör proven samtidigt.")
-    parser.add_argument("--bara-genomspelning", action="store_true", help="Kör bara den långa resan med fyra pelare i fyrdubbelt tempo.")
+    parser.add_argument("arkiv", metavar="archive", type=Path, help="A local Veyr-Stage-2-macOS.zip. This runs the game.")
+    parser.add_argument("--parallellt", action="store_true", help="Run tests in parallel.")
+    parser.add_argument("--bara-genomspelning", action="store_true", help="Run only the complete four-pillar journey at four times speed.")
     args = parser.parse_args()
     if sys.platform != "darwin":
-        parser.error("Mac-provet behöver macOS.")
+        parser.error("This test requires macOS.")
     with tempfile.TemporaryDirectory(prefix="veyr-prov-") as temp:
         rot = Path(temp).resolve()
         app = rot / "paket" / APP
@@ -123,7 +142,7 @@ def main():
             jobb = {n: pool.submit(kor, program, rot, n) for n in PROV}
             utfall = {n: jobb[n].result() for n in PROV}
         for n, ok in utfall.items():
-            print(n, "OK" if ok else "FEL")
+            print(n, "OK" if ok else "FAIL")
         return 0 if all(utfall.values()) else 1
 
 
@@ -131,4 +150,4 @@ if __name__ == "__main__":
     try:
         sys.exit(main())
     except (OSError, ValueError, subprocess.SubprocessError) as exc:
-        sys.exit(f"Fel vid paketprov. {exc}")
+        sys.exit(f"Package test failed. {exc}")

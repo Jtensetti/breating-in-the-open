@@ -1,96 +1,98 @@
-# Beslut
+# Decisions
 
-Val som gjordes under bygget och som går att ändra. Se [GOAL](GOAL.md) för krav och godkännande. Tabellen nedan gäller den äldre implementationen. För målbilden, se avsnittet om Veyr längst ned.
+These choices were made during development and can change. See [Goals](GOAL.md) for requirements and acceptance criteria. The first table describes the earlier implementation. The Veyr sections below set out the intended direction.
 
-| Val | Varför |
+| Choice | Reason |
 |---|---|
-| Allt i världen är ett material med ett tillstånd, och en enda funktion (`kemi::paverka`) avgör vad som händer | Nytt innehåll blir en rad i en tabell, inte ny kod. Reglerna gäller alla lika |
-| Landskapet räknas fram ur koordinaterna, i klient och server med samma kod | Inget behöver skickas eller lagras. Bara det som är nära finns i minnet |
-| Vandrande öar, labyrintväggar och världens andning är funktioner av klockan | Alla ser samma sak utan nättrafik |
-| 30 steg i sekunden, 10 uppdateringar i sekunden till klienten | Klienten räknar själv ut sin rörelse med serverns regler |
-| Världen är delad i rutor om 64 m som delas mellan processer efter belastning | Fler spelare möts med fler processer |
-| Det avlägsna skickas mer sällan, aldrig inte alls | En trång plats blir grövre på håll i stället för att stänga någon ute |
-| Hjärtat äger alla föremål i en dubbel bokföring. Först disk, sedan svar | En krasch kan varken dubblera eller tappa något |
-| Följeslagare, robotar i proven och autopiloten har samma hjärna | Det som provas är det som spelas |
-| Klientens nätkod är samma för människor och robotar | Robotarna har inga genvägar |
-| **Trafiken är inte krypterad än.** Inloggningen använder en nyckel som skapas på din dator och som servern bara sparar hashad, men den som avlyssnar nätet ser trafiken | Hemma och på eget nät spelar det mindre roll. Måste lösas före en officiell värld, se SENARE.md |
-| Faller du i kriget om vindpelarna vaknar du i ett fältläger bakom ditt folks sida | Slaget fortsätter i stället för att tunnas ut |
-| Trötta armar tappar inte vingen, du sjunker bara fortare | En ny spelare ska överleva sin första färd ner från himlen |
-| Fiende eller inte avgörs av platsen där den andre står | Samma svar som skadan ger. I en fredad by är ingen röd |
-| Huvudklientens modellbygge, effekter, ljud och musik är koddrivna. Illustrationer och fristående modellstudier har egna källor | Se [CREDITS](../CREDITS.md). Håll studier utanför spelets export tills prestanda och spelbarhet är prövade |
-| Klienten använder Godots enklare grafikläge | Ska gå på äldre datorer. Inte provat på riktigt grafikkort |
-| En världsfil är låst medan den är öppen | Två servrar på samma fil skulle skriva över varandra |
-| Din egen blixt kan kedja tillbaka till dig om du är blöt | Så står det i SPELET.md. Hjärnan för följeslagare och robotar undviker det |
-| Den som reser försvarar sig men jagar inte, och springer med halva livet kvar | Hjärnan kunde fastna i en strid på vägen |
-| Servern säger REDO först när en process har tagit hand om världen | Annars nekades den som loggade in snabbast |
-| En process anmäls till hjärtat innan dess första meddelande läses | Meddelandet kunde komma först och kastas. Då stod processen utan arbete: 184 av 63 665 starter, efter ändringen 0 av 227 002 |
-| Musens känslighet är densamma i alla fönsterstorlekar | Godot räknar annars om rörelsen till menyernas mått |
-| Träffblixten på en boss tänds högst en gång i sekunden | Annars är den vit hela tiden när många slår |
+| Everything in the world has a material and a state. One function (`kemi::paverka`) determines the outcome. | Adding content takes a table row. The same rules apply to everyone. |
+| Client and server generate terrain from coordinates using shared code. | There is no need to send or store base terrain. Only nearby terrain stays in memory. |
+| Wandering islands, maze walls and the world's breathing follow the clock. | Everyone sees the same thing without network traffic. |
+| 30 simulation steps and 10 client updates per second | The client predicts its own movement using server rules. |
+| Processes share 64 m world cells according to load. | Add processes as the population grows. |
+| Send distant updates less frequently, keeping them active. | A crowded place loses distant detail before it excludes anyone. |
+| The heart owns all items in a double-entry ledger. Write to disk before replying. | Protect items against duplication and loss in a crash. |
+| Companions, test bots and autopilot share one decision system. | Tests exercise gameplay behaviour. |
+| People and bots use the same client networking code. | Bots have no shortcuts. |
+| **Traffic is still unencrypted.** Login uses a locally generated key. The server stores only its hash, but an observer on the network can read traffic. | The original deployment assumed a trusted home network. Resolve this before operating an official world. See SENARE.md. |
+| Fall in the war over the Windspires and wake in a field camp behind your people's lines. | The battle keeps going as fighters return. |
+| Tired arms increase descent speed while keeping hold of the wing. | New players should survive their first descent from the sky. |
+| The other person's location determines hostility. | This matches damage rules. Nobody appears red in a protected village. |
+| The main client generates models, effects, sound and music in code. Illustrations and standalone model studies have their own sources. | See [Credits](../CREDITS.md). Keep studies out of game exports until performance and playability have been tested. |
+| The client uses Godot's simpler rendering mode. | Target older computers. At this stage no physical graphics card had been tested. |
+| Lock the world file while open. | Two servers writing the same file would overwrite each other. |
+| Your own lightning can chain back to you when wet. | SPELET.md specifies this. Companions and bots avoid it. |
+| A traveller defends themselves, avoids pursuit and runs at half health. | The decision system used to get stuck in roadside fights. |
+| The server emits the historical `REDO` readiness signal only after a process has taken ownership of the world. | The earliest login could otherwise be refused. |
+| Register a process with the heart before reading its first message. | A message arriving first could be discarded, leaving the process idle. This happened in 184 of 63,665 launches before the change and 0 of 227,002 afterwards. |
+| Mouse sensitivity stays constant across window sizes. | Godot otherwise scales motion to menu dimensions. |
+| Flash a boss on impact at most once per second. | A crowd of attackers would otherwise keep it white. |
 
-## Karaktärsfiler och fusk
-En karaktärsfil ligger på spelarens egen dator och går därför att ändra. Import är på i den egna världen, och filen måste vara oförändrad för att sakerna ska följa med (se underskriften nedan). I en värld som är öppen för andra (`--publik`, `--noder` över 1 eller `hjarta`) är import av tills ägaren väljer `--import`. Även när import är på sätter servern gränser för styrka och tar bort klan och utrustning på kroppen.
+## Character files and cheating
 
-## Prov som ändrades efter att de fallit, och återställdes
-GOAL.md säger att prov och krav aldrig får ändras för att få PASS. Sex prov hade ändrats så. Alla är tillbaka i sin första form, och spelet rättades i stället.
+Players can edit character files on their own machines. Personal worlds enable import. An unchanged file is required to bring items across, as explained under signatures below. Worlds open to others (`--public`, `--nodes` above 1 or `coordinator`) disable import until the owner selects `--import`. Even with import enabled, the server limits power and removes clan membership and equipped gear.
 
-| Prov | Vad som ändrades i spelet i stället |
+## Restored tests
+
+GOAL.md forbids changing tests or requirements to obtain a PASS. Six tests had been changed after failing. All six were restored to their original form. The fixes belong in the game.
+
+| Test | Response in the game |
 |---|---|
-| Inget tak (C) | Koden skriver inte längre formuleringen som fällde granskaren |
-| Kapacitet (D) | Inget. De första antalen mäts igen, plus högre |
-| Väskor mot boken (E), 3 s | Maten går åt vid första tuggan, efter 1 s. Förut gick den åt när måltiden var klar, precis när jämförelsen gjordes. Blir du avbruten efter tuggan är maten förbrukad utan verkan |
-| Märkt inför hela världen (G) | Ett besked skickas direkt till alla i stället för att vänta på varje spelares tur |
-| Ändrad karaktärsfil ger inga saker (H) | Världen skriver under filen (Ed25519). En äkta fil tar med sig allt, enligt löfte 5. Ändras en siffra följer bara namn och folk med |
-| Musen vrider blicken utan skärm (I) | Spelet håller själv reda på om musen styr blicken |
+| No cap (C) | The code no longer emits the wording that failed review. |
+| Capacity (D) | No game changes. Measure the original counts again, then higher ones. |
+| Bags against the ledger (E), 3 s | Food is consumed at the first bite after 1 s. It used to be consumed at the end of the meal, just as the comparison ran. Interrupting a meal after that bite consumes the food without granting its effect. |
+| Marked for the whole world (G) | Notify everyone immediately without waiting for each player's turn. |
+| Altered character file grants no items (H) | The world signs the file with Ed25519. An authentic file carries everything under promise 5. Change one digit and only name and people transfer. |
+| Mouse turns the view without a display (I) | The game tracks whether the mouse controls the view. |
 
-**Gränsen för underskriften.** Den visar att filen inte ändrats sedan en värld sparade den. Den som driver en egen värld kan fortfarande ge sig själv saker där och spara en giltig fil. Därför är import fortfarande av i öppna världar tills ägaren väljer det. Nyckeln bor i världsfilen: den som har världsfilen kan skriva under i dess namn.
+**Signature limits.** The signature establishes that the file has remained unchanged since a world saved it. A world owner can still grant themselves items there and save a valid file. Open worlds therefore keep import disabled until the owner opts in. The world file contains the key. Anyone holding that file can sign on the world's behalf.
 
-## Veyr · Etapp 1
+## Veyr · Stage 1
 
-Följande är designbeslut och provvärden för nästa bygge. Behåll [ursprunglig beskrivning](https://github.com/Jtensetti/breating-in-the-open/blob/7984034950e216e371e2e41ffa3c25b79e1d4538/docs/SPELET.md) som jämförelse. Källnycklar och kända avvikelser finns i [GAP_ANALYSIS](GAP_ANALYSIS.md). Inget i denna lista innebär att en sparfil redan har flyttats.
+These design decisions and trial values guide the next build. Keep the [original description](https://github.com/Jtensetti/breating-in-the-open/blob/7984034950e216e371e2e41ffa3c25b79e1d4538/docs/SPELET.md) for comparison. [Gap analysis](GAP_ANALYSIS.md) lists source keys and known differences. These decisions imply no completed save migration.
 
-| Fråga | Val och motiv | Risk och kontroll |
+| Topic | Decision and reason | Risk and check |
 |---|---|---|
-| Namn | Behåll arbetstiteln Breathing in the Open. Veyr får egna eller engelska namn även i svensk text. Namnbyten kopplas till befintliga ID:n enligt N-04. | En spelare med en gammal väska ska känna igen sina saker. Följ nummer, symbol och egenskap hela vägen till import. |
-| Omfång | Fyra hemländer förblir tätt sammanbundna kring The Common. Nya kuster, vägar och samhällen kan fortsätta utanför tolv yttre landskap och fyra hav. Samma karta på tre höjder. | Tomma mil och kopior ska falla i W-12. Flytta aldrig en befintlig gård vid ett versionsbyte utan en verifierad övergång enligt T-05. |
-| Makt | Skilj fyra regionala Breath Pillars från fem Windspires i The Common. Endast de fem senare räknas vid övermakt. | En ny raid eller kontinent får aldrig späda ut tröskeln på fyra av fem. S-04 och G-06. |
-| Förtroende | Ett gemensamt beslut från servern vid 33 och 67. Värdet 65 ger Wary på ytan. Road Oath kan ge två följen högst 20 minuters vapenvila. | Skylt, karta, sikte och faktisk träff ska överensstämma även vid återanslutning. S-02–03. |
-| Svek | Bilaga 04 låter ett enda rån vända hela relationen direkt. I försöket utlöser ett brutet sigill omedelbar konflikt på vägen, med 30 s för reträtt och fortsatt gruppskydd. Två oberoende avtalsbrott kan tända hela folkparet. | En del av chocken försvinner. Pröva om vännerna vid utgången fortfarande måste fatta ett svårt beslut och om en ensam sabotör kan förstöra hela serverns kväll. |
-| Djupet | Föreslagen ändring från baslinjen. Allians ger inget automatiskt skydd mellan främmande folk utanför grupp, klan och säkra platser i The Underfold. Överordnade skydd enligt S-02 gäller. | Visa risken före nedfärden och låt passagerare lämna. Prova märkning, vapenvila och indirekt skada. |
-| Färd | Bilaga 03 begränsade motorfordon. Det senare vägvalet i 04 ger vind, dragdjur och fysisk rörelse före motorer. Allt rörligt ska reagera på ett ridförsök enligt M-02. | En liten kropp kan dra en tråd. En tung kropp kräver balans. Särskilt prov för fem aktiva arbetsuppgifter i M-03. |
-| Kraft | Ett tungt slag bryter is med spelets befintliga faktor 2,5. Bilaga 03 angav dubbelt. Prova tydliga motdrag och skydd mot upprepning. | Nuvarande regel för lätt träff behöver granskas. Testa sida vid sida i C-07. P-01 föreslår avtagande kroppsliga fördelar. Redovisa påverkan på äldre karaktärer före beslut om migrering. |
-| Utseende | Den gyllene lunden är riktmärke för Kite's End. Varje annat hem får egna material och silhuetter. A-02 fördelar de fyra förlagornas funktion. | Silhuett och spelhandling måste gå att läsa i skugga, på håll och i trängsel med låg grafik. Jämför verkliga spelbilder med A-07. |
-| Godkännande | A–J behålls och K–Q kräver observationer i spel. Fristående 3D-studier är underlag för skala. | En robot kan pröva korrekthet. Endast människor kan visa att en avstickare var lockande eller att samarbetet kändes meningsfullt. |
+| Names | Retain the working title Breathing in the Open. Use English and original Veyr names throughout. Tie name changes to existing IDs under N-04. | Players should recognise items from old bags. Track number, symbol and property through import. |
+| Scope | Four homelands stay closely linked around The Common. Coasts, roads and communities can continue beyond twelve outer landscapes and four seas. One map at three heights. | Empty miles and duplicates should fail W-12. Moving an existing farm during an upgrade requires a verified transition under T-05. |
+| Power | Distinguish four regional Breath Pillars from the five Windspires of The Common. Only the latter five count towards dominance. | New raids or continents must never dilute the four-of-five threshold. S-04 and G-06. |
+| Trust | The server makes one shared decision at 33 and 67. A value of 65 gives Wary on the surface. Road Oath can grant two parties a truce lasting at most 20 minutes. | Signs, map, reticle and actual hits must agree even after reconnection. S-02–03. |
+| Betrayal | Appendix 04 lets one robbery reverse the whole relationship immediately. In the trial, a broken seal triggers immediate conflict on the road, with 30 s to retreat and party protection retained. Two independent breaches can turn both peoples against each other. | Some shock is lost. Test whether friends at the exit still face a hard choice and whether one saboteur can ruin the whole server's evening. |
+| Depths | Proposed baseline change. In The Underfold an alliance grants no automatic protection between different peoples outside parties, clans and safe places. Higher-priority protections under S-02 still apply. | Show the risk before descent and allow passengers to leave. Test marks, truces and indirect damage. |
+| Travel | Appendix 03 restricted motor vehicles. The later direction in 04 prioritises wind, draught animals and physical movement over engines. Everything moving should react to a riding attempt under M-02. | A small body can pull a thread. A heavy body needs balance. M-03 separately tests five active jobs. |
+| Force | A heavy blow breaks ice with the game's existing factor of 2.5. Appendix 03 specified double. Test clear counters and protection from repeated use. | Review the current light-hit rule. Compare side by side in C-07. P-01 proposes diminishing physical advantages. Report effects on older characters before deciding on migration. |
+| Appearance | The golden grove sets the benchmark for Kite's End. Every other home gets its own materials and silhouette. A-02 assigns distinct roles to the four references. | Silhouette and action must remain legible in shade, at a distance and in crowds on low settings. Compare gameplay images with A-07. |
+| Acceptance | Retain A–J. K–Q require observations in play. Standalone 3D studies provide scale references. | A bot can test correctness. Only people can show whether a detour tempted them or cooperation felt meaningful. |
 
-Vid ändring av en rad, lägg till datum, versionslänk, tidigare avsikt, vad som gick förlorat och ett jämförbart försök. Bevara även misslyckandena.
+When changing a row, add the date, revision link, previous intention, what was lost and a comparable test. Retain the failures too.
 
-## Veyr · 2026-12-28 · Etapp 1.5
+## Veyr · 2026-12-28 · Stage 1.5
 
-Jämför med [etapp 1](https://github.com/Jtensetti/breating-in-the-open/tree/77614b426f323aeb18256d300deabe881ed91672). [Prov och källor](EXPERIENCE_CONTRACTS.md).
+Compare with [Stage 1](https://github.com/Jtensetti/breating-in-the-open/tree/77614b426f323aeb18256d300deabe881ed91672). See [tests and sources](EXPERIENCE_CONTRACTS.md).
 
-| Fråga | Tidigare läge och beslut | Vad vi riskerar och hur det syns |
+| Topic | Previous position and decision | Risk and evidence |
 |---|---|---|
-| Spelarens frihet | Etapp 1 gav G-02 och G-07. SC-01–18 ger konkreta möjligheter, lika användbara ur ordning, mitt i en cykel och utan repliker. | En förberedd höjdpunkt kan utebli. Gå därifrån, låt någon annan ingripa, kom tillbaka och försök läsa följden. EC-01–03, 08–11. |
-| Bild och ljud | Fyra konceptmålningar och två formstudier får sällskap av 72 bildrutor. Avvikande proportioner, dolda händer och varierande väder är vanliga i materialet. | Följ A-04–07, M-01–05 och de verkliga förvarningarna i C och D. Prova avstängt ljud och låg grafik från spelarens position. EC-04, 05, 13. |
-| Datorer och butik | J gällde Windows och Linux. Lägg till macOS. Steam ska erbjuda alla tre parallellt med fristående spel. | Fler kombinationer att underhålla. Varje leverans måste kunna starta sin egen server. Testa utan Steam installerat. EC-14, T-06 och samtliga ägandelöften. |
+| Player freedom | Stage 1 established G-02 and G-07. SC-01–18 provide concrete opportunities that work out of order, midway through a cycle and without dialogue. | A planned high point may never happen. Walk away, let someone else intervene, return and try to read the consequences. EC-01–03, 08–11. |
+| Picture and sound | 72 frames join four concept paintings and two form studies. Proportions vary, hands are often hidden and the weather changes across references. | Follow A-04–07, M-01–05 and the actual warnings in C and D. Test muted audio and low graphics from the player's position. EC-04, 05, 13. |
+| Computers and store | J covered Windows and Linux. Add macOS. Steam should offer all three alongside standalone play. | More combinations to maintain. Every package must launch its own server. Test without Steam installed. EC-14, T-06 and all ownership promises. |
 
-## Etapp 2 · 28 december 2026
+## Stage 2 · 28 December 2026
 
-* Utgångsgren `design/veyr-kit-1.5.1`, arbetsgren `development/veyr-stage-2`. Vi bevarar de handlagda platserna i den spelbara kartan medan en separat generator prövar navigering på stora avstånd. Dess yttersta provadress är ingen spelbar hamn.
-* En ny lokal värld börjar på morgonen. En återöppnad värld behåller tiden. En spelare som väljer att stanna på ön kan vänta med folkvalet.
-* Pibble, vikterna och kläppen hör till världen och kan observeras av flera klienter. Utfallet i The Bellfoundry kan höras i Old Kettle. Vi prövar först ett begränsat antal föremål och en fysisk upphängning.
-* Den permanenta raden med tangentkommandon fanns i den äldre klienten. Spelaren ska få se bäcken och djuret innan någon ger ett råd. Kontrollerna finns kvar i inställningarna och spelarhjälpen. `Visa råd` styr även tangentpåminnelsen i siktet.
-* Ingen i Veyr kan andas in element. Veyrs kretslopp märks i vind, vatten och tryck. Förändringar i världen kräver en källa och en fysisk väg. Den gamla reservmätaren är borttagen, liksom gratis luft när en behållare är tom. Världens väder och kropparnas vanliga andning finns kvar.
-* I den spelbara versionen får varje ny resenär samma uppsättning med handbälg, glödtång, vattenflaska, isskopa och kondensator. Det är ett första balansförsök. Redskapen sitter på resenären och kan ännu inte byta ägare. Pröva vad en spelare förstår av en flaska vid bäcken och av en lös sten vid klockan innan vi låser vilka redskap en ny resenär ska bära.
-* Utspridning av eld följer en fast ordning för aktiva rutor. Tidigare kunde iterationen över en HashMap tilldela samma slumptal till olika rutor trots identisk start. Ett upprepat prov misslyckades en gång på 64. Efter rättningen klarade både ursprungsprovet och det nya ordningsprovet vardera 64 oberoende körningar.
-* Kartan, gruppstorleken i valda instanser och världens samtidiga befolkning har olika tekniska gränser. Inget nytt befolkningstak införs. Storskalig drift måste fortfarande provas.
-* Rörelseoskärpa är valfri och avstängd från början. Flödet för filmsekvenser och försök med reflektioner, bloom och volymetriskt ljus står i SENARE.md för etapp 4.
-* Skålarna vid bäcken och stationerna utgår från L-02, år 143. Utan nya råd ska en invånare kunna se att vinden snart vänder. Riktning och utseende behöver ett läsbarhetsprov.
-* En annons tillhör en säljare. Tidigare kunde samma klient visa ägarens knapp efter ett namnbyte tills en ny lista kom. Servern tolkar samma kommando från en annan spelare som köp. Klienten hämtar nu en ny lista vid öppning, rensar ägarskap, frågor och chatt vid utloggning och visar pris och saldo oberoende av i vilken ordning svaren kommer. Kontrollera med två namn, en omstart och en faktisk försäljning.
+* Start from `design/veyr-kit-1.5.1` and work on `development/veyr-stage-2`. Retain handmade locations on the playable map while a separate generator tests long-distance navigation. The furthest experimental address has no playable port.
+* New local worlds start in the morning. Reopened worlds retain the time. Players who stay on the island can defer choosing their people.
+* Pibble, the weights and the clapper belong to the world and multiple clients can observe them. The outcome at The Bellfoundry can be heard in Old Kettle. Begin with a limited number of objects and one physical suspension.
+* The older client had a permanent row of key commands. Players should see the brook and the animal before receiving advice. Controls remain in settings and player help. `Show tips and directions` also controls key reminders at the reticle.
+* Nobody in Veyr can inhale elements. Wind, water and pressure reveal the world's cycle. Changes require a source and a physical path. The old reserve meter and free air from empty containers are gone. Weather and ordinary breathing remain.
+* Each new traveller in the playable build gets hand bellows, ember tongs, a water bottle, an ice scoop and a capacitor. This is a first balance trial. The tools stay with their owner and cannot yet change hands. See what players infer from a bottle by the brook and a loose stone by the bell before fixing the starting kit.
+* Fire spreads in a fixed order across active cells. Iterating over a HashMap used to assign identical random values to different cells from the same starting state. One repeat failed in 64 runs. After the fix, the original test and the new ordering test each passed 64 independent runs.
+* Map extent, party size in individual instances and concurrent world population have different technical limits. No new population cap is introduced. Large-scale operation still needs testing.
+* Motion blur is optional and off by default. SENARE.md places the cinematic workflow and experiments with reflections, bloom and volumetric light in Stage 4.
+* The bowls by the brook and at the stations follow L-02, year 143. Residents should see that the wind is about to turn without new tips. Direction and appearance need a legibility test.
+* A listing belongs to a seller. Previously, a client could keep showing the owner's button after a name change until the next list arrived. The server interprets that command from a different player as a purchase. The client now refreshes listings on opening, clears ownership, prompts and chat on logout, and displays price and balance regardless of response order. Verify with two names, a restart and an actual sale.
 
-## Grafikmotor och drift för etapp 2 · 28 december 2026
+## Rendering engine and hosting for Stage 2 · 28 December 2026
 
-Vi fortsätter i Godot 4.8 och Rust. I Unreal skulle vi kunna pröva Lumen för indirekt ljus och använda fler färdiga miljöverktyg. Däremot skulle vi behöva ersätta klientens koppling till Godot, bygga om inmatning, menyer, kamera och material samt återskapa exporterna och spelproven. Simuleringen och servern kan återanvändas.
+Continue with Godot 4.8 and Rust. Unreal would allow experiments with Lumen for indirect light and provide more ready-made environment tools. Switching would require replacing the client's Godot integration, rebuilding input, menus, camera and materials, and recreating exports and playtests. The simulation and server could be reused.
 
-Den Mac vi spelar på har A18 Pro och 8 GB minne. [Epic anger](https://dev.epicgames.com/documentation/en-us/unreal-engine/macos-development-requirements-for-unreal-engine) minst 16 GB och rekommenderar 32 GB för utveckling på Mac. Det avgör inte hur ett färdigbyggt spel skulle gå. En jämförelse skulle kräva att samma by, vind, skuggor och spelkamera kördes i båda motorerna på måldatorn. Vi har bara mätt Godot.
+The test Mac has an A18 Pro and 8 GB of memory. [Epic lists](https://dev.epicgames.com/documentation/en-us/unreal-engine/macos-development-requirements-for-unreal-engine) a minimum of 16 GB and recommends 32 GB for Mac development. Those figures cannot predict performance of a finished game. A fair comparison would run the same village, wind, shadows and gameplay camera in both engines on the target machine. Only Godot has been measured.
 
-En separat server kan köra världens regler, lastprov och byggen. När spelaren kör en lokal klient måste den fortfarande rita gräs, trädkronor, moln och skuggor. Vi mäter därför både lokala bildintervall och serverns förmåga att hålla sin takt. Behåll möjligheten att spela på egen dator. Hyr först när ett avgränsat prov behöver det och kostnaden är godkänd.
+A separate server can run world rules, load tests and builds. The local client still draws the grass, tree crowns, clouds and shadows. Measure both local frame intervals and the server's ability to maintain its tick rate. Preserve local play. Rent infrastructure only for a defined test after cost approval.

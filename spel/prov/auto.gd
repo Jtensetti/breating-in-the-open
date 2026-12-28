@@ -10,8 +10,8 @@ func handelse(h: Dictionary) -> void:
 	elif h.typ == "tal" and resprov:
 		hort[h.nyckel] = true
 		if h.nyckel.begins_with("order_"): logg("%s · %s" % [Text.namn(h.vem), Text.t(h.nyckel)])
-	elif h.typ == "traff" and h.jag and val.has("prat"): print("träffad ", h.skada, " vad ", h.vad, " vid ", spel.varld.pos(), " mark ", spel.varld.marktyp())
-	elif h.typ == "nej": print("NEJ ", h.nyckel)
+	elif h.typ == "traff" and h.jag and val.has("prat"): print("hit ", h.skada, " event ", h.vad, " at ", spel.varld.pos(), " ground ", spel.varld.marktyp())
+	elif h.typ == "nej": print("NO ", h.nyckel)
 func _ready() -> void:
 	var a := OS.get_cmdline_user_args()
 	for x in a.slice(1):
@@ -20,6 +20,9 @@ func _ready() -> void:
 	match a[0]:
 		"bilder": bilder.call_deferred()
 		"meny": meny.call_deferred()
+		"hav": hav.call_deferred()
+		"arbete": arbete.call_deferred()
+		"origins": origins.call_deferred()
 		"lek": lek.call_deferred()
 		"norr": norr.call_deferred()
 		"titta": titta.call_deferred()
@@ -44,11 +47,11 @@ func _rita(antal: int, namn: String) -> void:
 		if ritade > sist: grans = Time.get_ticks_msec() + 10000
 	RenderingServer.frame_post_draw.disconnect(_rakna_bild)
 	if ritade < antal:
-		await _bildfel(namn + " · ingen färdig bild inom tidsgränsen")
+		await _bildfel(namn + " · no complete frame before the deadline")
 
 func _bildfel(orsak: String) -> void:
 	slapp()
-	logg("MISSLYCKADES: " + orsak)
+	logg("FAILED: " + orsak)
 	spel.avsluta(1)
 	await vanta(1e9)
 
@@ -57,13 +60,13 @@ func _spara_bild(namn: String) -> bool:
 	var bilddata := get_viewport().get_texture().get_image()
 	if bilddata == null or bilddata.is_empty() or bilddata.save_png(ut.path_join(namn + ".png")) != OK:
 		return false
-	print("BILD ", namn)
+	print("SCREENSHOT ", namn)
 	return true
 
 func bild(namn: String) -> void:
 	if DisplayServer.get_name() == "headless" or (resprov and not val.has("ut")): return
 	await _rita(4, namn)
-	if not _spara_bild(namn): await _bildfel("kunde inte spara " + namn)
+	if not _spara_bild(namn): await _bildfel("could not save " + namn)
 
 # Fota i nästa färdigritade bild medan piloten fortfarande styr varje steg.
 var flygkort := ""
@@ -84,8 +87,8 @@ func _flygkort() -> void:
 func _kontrollera_flygkort(klart: bool) -> void:
 	if not flygkort.is_empty() and (klart or Time.get_ticks_msec() > kortgrans):
 		RenderingServer.frame_post_draw.disconnect(_flygkort)
-		await _bildfel("ingen bild under flygningen · " + flygkort)
-	if skrivfel: await _bildfel("kunde inte spara flygbild")
+		await _bildfel("no frame in flight · " + flygkort)
+	if skrivfel: await _bildfel("could not save the flight frame")
 
 func vanta(s: float) -> void:
 	RenderingServer.render_loop_enabled = false
@@ -125,7 +128,7 @@ func bilder() -> void:
 func titta() -> void:
 	var adress: String = val.adress
 	spel.menyer.stang_allt(); spel.menyer.visa_laddar()
-	spel.anslutning = [adress, "Kamera"]; spel.varld.anslut(adress, "Kamera", "hemlig-Kamera")
+	spel.anslutning = [adress, "Kamera", 0]; spel.varld.anslut(adress, "Kamera", "hemlig-Kamera", 0)
 	while not spel.inne: await get_tree().process_frame
 	spel.klocka = 0.42; spel.hud.modulate.a = 1.0
 	await vanta(float(val.get("t", "6")))
@@ -192,7 +195,7 @@ func borja(namn: String) -> void:
 	await get_tree().process_frame
 	await klicka(knapp(Text.t("spela_ensam")))
 	while not spel.inne: await get_tree().process_frame
-	print("INNE som ", spel.varld.jag().id)
+	print("Joined as ", spel.varld.jag().id)
 ## En tur på Kite's End med riktiga inmatningar och serverns egna materialmängder.
 func _verktygstryck(h: String) -> void:
 	tryck(h, true)
@@ -202,23 +205,23 @@ func _verktygstryck(h: String) -> void:
 
 func _handprov() -> void:
 	var tomt := [0, 0, 0, 0, 0]
-	krav("börjar med tomma händer", spel.forut.verktyg == 0 and spel.forut.mangd == tomt)
-	krav("startplatsen saknar material", spel.varld.material_nu() == -1)
+	krav("empty hands at the start", spel.forut.verktyg == 0 and spel.forut.mangd == tomt)
+	krav("no material at spawn", spel.varld.material_nu() == -1)
 	await _verktygstryck("hamta")
-	krav("Q i fri luft ger ingenting", spel.forut.verktyg == 0 and spel.forut.mangd == tomt and not Ljud.spelade.has("fyll"))
+	krav("Q gathers nothing in open air", spel.forut.verktyg == 0 and spel.forut.mangd == tomt and not Ljud.spelade.has("fyll"))
 	await _verktygstryck("bruka")
-	krav("tomma händer avfyrar ingenting", spel.forut.vila <= 0 and not Ljud.spelade.has("bruka"))
+	krav("empty hands fire nothing", spel.forut.vila <= 0 and not Ljud.spelade.has("bruka"))
 	for id in [1, 2, 3, 4, 5, 0]:
 		await _verktygstryck("byt")
-		krav("Tab väljer verktyg %d" % id, spel.forut.verktyg == id)
+		krav("Tab selects tool %d" % id, spel.forut.verktyg == id)
 		if id == 1:
 			await _verktygstryck("bruka")
-			krav("ett pumpslag utan magasin", spel.forut.vila > 0 and spel.forut.mangd == tomt)
-			krav("bälgen hörs först efter pumpslaget", Ljud.spelade.has("bruka") and Ljud.spelade.has("puff_luft"))
+			krav("one stroke without a reservoir", spel.forut.vila > 0 and spel.forut.mangd == tomt)
+			krav("bellows are heard only after the stroke", Ljud.spelade.has("bruka") and Ljud.spelade.has("puff_luft"))
 		elif id == 2:
 			var ljud: int = Ljud.spelade.get("bruka", 0)
 			await _verktygstryck("bruka")
-			krav("tom glödtång förblir tom", spel.forut.mangd == tomt and spel.forut.vila <= 0 and ljud == int(Ljud.spelade.get("bruka", 0)))
+			krav("empty tongs stay empty", spel.forut.mangd == tomt and spel.forut.vila <= 0 and ljud == int(Ljud.spelade.get("bruka", 0)))
 
 # Bara ett återbesök i en separat provvärld skapad av klientprovet.
 func aterbesok() -> void:
@@ -229,14 +232,14 @@ func aterbesok() -> void:
 	await vanta(2.0)
 	var pos: Vector3 = spel.varld.pos()
 	var sparad := Vector2(float(val.x), float(val.z))
-	krav("samma spelare efter byte av version", spel.forut.id == int(val.id))
-	krav("sparad position vid återkomst", Vector2(pos.x, pos.z).distance_to(sparad) < 0.2)
-	krav("inget lagrat i verktygen vid ny inloggning", spel.forut.verktyg == 0 and spel.forut.mangd == [0, 0, 0, 0, 0])
-	krav("gamla bindningar för Q och höger mus följer med", Val.bindningar.hamta[0] == ["t", KEY_J] and Val.bindningar.bruka[0] == ["t", KEY_K])
+	krav("same player after upgrade", spel.forut.id == int(val.id))
+	krav("position preserved on return", Vector2(pos.x, pos.z).distance_to(sparad) < 0.2)
+	krav("no materials in tools after login", spel.forut.verktyg == 0 and spel.forut.mangd == [0, 0, 0, 0, 0])
+	krav("legacy Q and right mouse bindings retained", Val.bindningar.hamta[0] == ["t", KEY_J] and Val.bindningar.bruka[0] == ["t", KEY_K])
 	await _verktygstryck("byt")
 	await _verktygstryck("bruka")
-	krav("återvändaren kan använda bälgen", spel.forut.verktyg == 1 and spel.forut.vila > 0 and Ljud.spelade.has("puff_luft"))
-	print("ÅTERBESÖK %s: %d av %d krav" % ["KLART" if antal_fel == 0 else "MISSLYCKAT", antal_krav - antal_fel, antal_krav])
+	krav("returning player can use the bellows", spel.forut.verktyg == 1 and spel.forut.vila > 0 and Ljud.spelade.has("puff_luft"))
+	print("RETURN %s: %d of %d checks" % ["DONE" if antal_fel == 0 else "FAILED", antal_krav - antal_fel, antal_krav])
 	spel.avsluta(0 if antal_fel == 0 else 1)
 
 ## Mät riktiga bildintervall inom en del av resan. Håll inläsning,
@@ -263,7 +266,7 @@ func _mat_slut(plats: String) -> void:
 	var antal := tider.size()
 	var p95 := tider[ceili(0.95 * antal) - 1]
 	var medel: float = tider.reduce(func(a,b): return a+b,0.0) / float(antal)
-	print("BILDTID %s %s grafik %s sikt %s · %d intervall · median %.1f ms · p95 %.1f ms · %.1f bilder/s" % [
+	print("FRAME TIME %s %s quality %s view distance %s · %d frames · median %.1f ms · p95 %.1f ms · %.1f fps" % [
 		plats, get_viewport().get_texture().get_size(), Val.v.grafik, Val.v.sikt,
 		antal, tider[antal/2], p95, 1000.0/medel])
 
@@ -276,7 +279,7 @@ func norr() -> void:
 	await vanta(5.)
 	await bild("norr_kite")
 	if DisplayServer.get_name() != "headless":
-		await _rita(30, "uppvärmning")
+		await _rita(30, "warm-up")
 		_mat_borja()
 		await _rita(121, "bildtid")
 		_mat_slut("klockan")
@@ -287,8 +290,8 @@ func norr() -> void:
 	for p: Vector3 in [strand, kant]:
 		if p == kant: _mat_borja()
 		if not await spela_mot("ga", p, func(): return platt(spel.varld.pos(), p) < 1., 16., "", false):
-			await fel("nådde inte " + str(p))
-		if p == kant: _mat_slut("över bron")
+			await fel("did not reach " + str(p))
+		if p == kant: _mat_slut("across the bridge")
 		styr({"dir": Vector2.ZERO, "yaw": 3.235, "pitch": -0.10, "knappar": 0})
 		await vanta(0.35)
 		await bild("norr_bro" if p == strand else "norr_kant")
@@ -298,25 +301,25 @@ func norr() -> void:
 			# Vänta på samma tryckvåg som lyfter löven. Starta tidigt i vågen.
 			var stopp := Time.get_ticks_msec() + 65000
 			while fposmod(spel.varld.tid(),60.) < 4. or fposmod(spel.varld.tid(),60.) > 13.:
-				if Time.get_ticks_msec() > stopp: await fel("ingen tryckvåg")
+				if Time.get_ticks_msec() > stopp: await fel("no pressure wave")
 				await vanta(0.1)
-			krav("uppvind från öns öppning", spel.varld.uppvind() > 10.)
+			krav("updraught from the island vent", spel.varld.uppvind() > 10.)
 		var t0 := Time.get_ticks_msec()
 		var lyfte := false
 		var ute := false
 		var kort := false
 		while Time.get_ticks_msec() - t0 < 20000:
 			await get_tree().process_frame
-			if not spel.inne: await fel("tappade anslutningen under glidflykten")
+			if not spel.inne: await fel("lost connection during glide")
 			await _kontrollera_flygkort(false)
 			var q: Vector3 = spel.varld.pos()
 			var d := Vector2(mal.x-q.x,mal.z-q.z)
 			# Landningen sker utanför luftströmmen. Fäll ihop vingen
 			# först när hela kroppen passerat öns kant.
 			var landa := d.length() < 10. and q.y < mal.y + 5. and lyfte
-			if q.y < mal.y - (34. if lyft else 6.): await fel("missade ön " + str(mal))
+			if q.y < mal.y - (34. if lyft else 6.): await fel("missed island " + str(mal))
 			if spel.forut.lage == 2: lyfte = true
-			if lyfte and spel.forut.lage == 3: await fel("klättrade under glidflykten")
+			if lyfte and spel.forut.lage == 3: await fel("climbed during glide")
 			if lyfte and absf(q.y-mal.y) < 0.12 and spel.forut.lage == 0 and d.length() < 12.: break
 			if not lyft or q.y > mal.y + 9.: ute = true
 			if not ute: d = Vector2(forsta.x-q.x,forsta.z-q.z)
@@ -329,18 +332,268 @@ func norr() -> void:
 				_boka_flygkort("norr_flykt" if lyft else "norr_glid")
 		slapp()
 		await _kontrollera_flygkort(true)
-		if not kort and DisplayServer.get_name() != "headless": await _bildfel("saknad flygbild på väg till " + str(mal))
+		if not kort and DisplayServer.get_name() != "headless": await _bildfel("missing frame flying to " + str(mal))
 		await vanta(0.3)
-		logg("landning " + str(spel.varld.pos()))
+		logg("landing " + str(spel.varld.pos()))
 		if not lyfte or absf(spel.varld.pos().y-mal.y) > 0.15 or platt(spel.varld.pos(),mal)>13.:
-			await fel("landning " + str(mal))
-		krav("glidflykt till " + str(mal), spel.forut.lage == 0)
+			await fel("landing " + str(mal))
+		krav("glide to " + str(mal), spel.forut.lage == 0)
 		if not await spela_mot("ga", mal, func(): return platt(spel.varld.pos(), mal) < 1., 5., "", false):
-			await fel("nådde inte uppvinden")
+			await fel("did not reach updraught")
 		styr({"dir": Vector2.ZERO, "yaw": 3.34 if not lyft else 0.2, "pitch": 0.08 if not lyft else -0.42, "knappar": 0})
 		await vanta(0.35)
 		await bild("norr_utsikt" if lyft else "norr_lyft")
-	print("NORR %s: %d av %d krav" % ["KLART" if antal_fel == 0 else "MISSLYCKAT", antal_krav - antal_fel, antal_krav])
+	print("NORTH %s: %d of %d checks" % ["DONE" if antal_fel == 0 else "FAILED", antal_krav - antal_fel, antal_krav])
+	spel.avsluta(0 if antal_fel == 0 else 1)
+
+func hav() -> void:
+	await load("res://prov/hav.gd").kor(self)
+
+func _jobb(nr := 6) -> Dictionary:
+	var a: Array = spel.menyer.arbeten()
+	return a[nr] if a.size() > nr else {}
+
+func _traffa_iven() -> void:
+	var plats := Vector3(109.65,330,314.4)
+	if not await spela_mot("ga",plats,func(): return platt(spel.varld.pos(),plats)<1.55,12,"",false):
+		await fel("could not find Iven")
+	await vanta(0.35)
+	var vem: Array = spel.varld.anvand_nu()
+	if vem.size() < 2 or vem[1] != "Iven Pike": await fel("wrong neighbour " + str(vem))
+	await _verktygstryck("anvand")
+	if spel.menyer.skarm != "arbete": await fel("no conversation with Iven")
+	krav("talked to Iven", _jobb().kand)
+
+func _val(text: String) -> void:
+	var b := knapp(text)
+	if not b or b.disabled: await fel("missing reply " + text)
+	await klicka(b)
+	await vanta(0.38)
+
+func arbete() -> void:
+	start_ms = Time.get_ticks_msec()
+	tempo = 1.0
+	if val.has("tour"):
+		await vanta(2.0)
+		await bild("menu")
+	await borja("Jory")
+	await vanta(3.0)
+	var morning := fposmod(spel.varld.tid(),1440.0)
+	krav("a fresh local world starts in morning light", morning >= 45.0 and morning < 90.0)
+	var jag: int = spel.forut.id
+	if _jobb().is_empty(): await fel("no jobs available")
+	krav("own empty journal on arrival", not _jobb().kand and not _jobb().tand)
+	await bild("kaj_ankomst")
+	if val.has("atlas"):
+		await flik("karta")
+		for ort in ["kart_hem","kart_kust","kart_ovre","kart_djup"]:
+			await _val(Text.t(ort))
+			await bild(ort)
+		spel.menyer.stang_allt()
+	var bar: int = spel.menyer.antal(7)
+	var pengar: int = spel.menyer.antal(0)
+	await _traffa_iven()
+	krav("no job offer until requested", knapp(Text.t("ar_ta")) == null and spel.hud.riktmarke.is_empty())
+	await _val(Text.t("ask_lesson"))
+	krav("lesson is free and does not sign you up", not _jobb().aktiv and spel.hud.riktmarke.is_empty())
+	await bild("first_lesson")
+	await _val(Text.t("ask_job"))
+	await bild("kaj_iven")
+	await _val(Text.t("ar_sen"))
+	krav("conversation without commitment", not _jobb().aktiv)
+	await _traffa_iven()
+	await _val(Text.t("ask_job"))
+	await _val(Text.t("ar_ta"))
+	krav("accepted a job", _jobb().aktiv and not _jobb().redo)
+	await flik("vaska")
+	await _val(Text.t("journal"))
+	await _val(_jobb().titel)
+	await _val(Text.t("ar_visa"))
+	krav("optional bearing", not spel.hud.riktmarke.is_empty() and spel.hud.riktmarke[1] == Vector2(115,307))
+	var back := Vector3(115,330,307)
+	if not await spela_mot("ga",back,func(): return platt(spel.varld.pos(),back)<1.8,16,"",false): await fel("could not find the water")
+	styr({"dir": Vector2.ZERO, "yaw": PI, "pitch": -0.5, "knappar": 0})
+	await vanta(0.4)
+	await _verktygstryck("hamta")
+	krav("learned water handling through play", "Water bottle" in str(spel.varld.field_notes()))
+	krav("water collected, berries untouched", _jobb().redo and spel.menyer.antal(7) == bar)
+	await flik("vaska")
+	await _val(Text.t("journal"))
+	await _val(_jobb().titel)
+	await bild("journal_entry")
+	await _val(Text.t("ar_avsta"))
+	krav("discovery retained after dropping job", not _jobb().aktiv and _jobb().redo)
+	await _traffa_iven()
+	await _val(Text.t("ask_job"))
+	await _val(Text.t("ar_ta"))
+	spel.lamna_varlden()
+	await borja("Jory")
+	await vanta(1.7)
+	krav("commitment and discovery after restart", spel.forut.id == jag and _jobb().aktiv and _jobb().redo)
+	await _traffa_iven()
+	await bild("kaj_svar")
+	await _val(_jobb().lon)
+	krav("berry and payment", spel.menyer.antal(7) == bar-1 and spel.menyer.antal(0) == pengar+6)
+	krav("job complete and lantern lit", _jobb().klar and not _jobb().aktiv and _jobb().tand)
+	krav("signal visible", spel.fyrar.nara.has(6) and spel.fyrar.nara[6].has_meta("tand") and spel.fyrar.nara[6].find_child("lens",true,false).material_override != null)
+	styr({"dir": Vector2.ZERO, "yaw": -2.72, "pitch": -0.12, "knappar": 0})
+	await vanta(0.65)
+	await bild("kaj_lykta")
+	await _traffa_iven()
+	krav("no duplicate payment", knapp(_jobb().lon) == null)
+	await _val(Text.t("ar_hej"))
+	spel.lamna_varlden()
+	await borja("Moss")
+	await vanta(1.5)
+	krav("next traveller sees the same light with a separate journal", spel.forut.id != jag and _jobb().tand and not _jobb().kand and not _jobb().klar)
+	spel.lamna_varlden()
+	await borja("Jory")
+	await vanta(1.3)
+	krav("receipt and payment persisted", _jobb().klar and spel.menyer.antal(0) == pengar+6 and spel.menyer.antal(7) == bar-1)
+	print("JOURNAL %s: %d of %d checks" % ["DONE" if antal_fel == 0 else "FAILED",antal_krav-antal_fel,antal_krav])
+	if val.has("tour") and antal_fel == 0:
+		spel.lamna_varlden()
+		antal_krav = 0
+		await origins()
+		return
+	spel.avsluta(0 if antal_fel == 0 else 1)
+
+func _arrow(code: Key) -> void:
+	for down in [true,false]:
+		var event := InputEventKey.new()
+		event.keycode = code
+		event.pressed = down
+		Input.parse_input_event(event)
+		await get_tree().process_frame
+
+func _choose_origin(index: int) -> void:
+	await vanta(0.65)
+	await _val(Text.t("utseende"))
+	var choice := spel.menyer.rot.find_child("StartOrigin", true, false) as OptionButton
+	if not choice or choice.item_count != 5: await fel("missing home selector")
+	if choice.selected != 0: await fel("previous choice leaked into character creation")
+	choice.grab_focus()
+	await _arrow(KEY_ENTER)
+	await vanta(0.35)
+	for unused in range(index): await _arrow(KEY_DOWN)
+	await _arrow(KEY_ENTER)
+	await vanta(0.35)
+	if spel.menyer.start_origin != index: await fel("could not select home %d, got %d" % [index,spel.menyer.start_origin])
+	if index == 1: await bild("appearance")
+	await _val(Text.t("tillbaka"))
+
+func _walk_square(point: Vector3, tolerance := 1.15) -> void:
+	if not await spela_mot("ga",point,func(): return platt(spel.varld.pos(),point)<1.75,8,"",false):
+		await fel("could not approach " + str(point))
+	await vanta(0.28)
+	# The travel controller stops within 1.5 m. Step closer using ordinary movement.
+	for step in range(6):
+		var d: Vector3 = point - spel.varld.pos()
+		if Vector2(d.x,d.z).length() < tolerance: return
+		styr({"dir":Vector2(d.x,d.z).normalized(),"yaw":atan2(d.x,d.z),"pitch":-0.15,"knappar":0})
+		await vanta(0.095)
+		slapp()
+		await vanta(0.18)
+	if platt(spel.varld.pos(),point) >= tolerance: await fel("missed footing at " + str(point))
+
+func _tool_shot(tool: int, point: Vector3) -> void:
+	for step in range(6):
+		if spel.forut.verktyg == tool: break
+		await _verktygstryck("byt")
+	if spel.forut.verktyg != tool: await fel("tool selection failed")
+	var delta: Vector3 = point - spel.varld.pos()
+	var pitch := 0.0 if tool == 1 else -atan2(0.98,Vector2(delta.x,delta.z).length()-0.68)
+	styr({"dir":Vector2.ZERO, "yaw":atan2(delta.x,delta.z), "pitch":pitch, "knappar":0})
+	await vanta(0.16)
+	if val.has("trace"):
+		logg("tool %d · aim %.3f,%.3f · bystanders %s" % [tool,spel.yaw,spel.pitch,str(spel.varld.skyltar(point,3.8))])
+	await _verktygstryck("bruka")
+	await vanta(0.2)
+	if val.has("trace"): logg("site %s · notes %s" % [point, spel.varld.field_notes()])
+
+func _solve_home(i: int, centre: Vector3, elder: Vector3) -> void:
+	var site: Array = spel.varld.worksites()[i]
+	var target: Vector3 = site[2]
+	var tile := target + Vector3.BACK * (2 if i == 1 else 0)
+	var sources := [[site[0],3],[centre,2],[site[1],4]]
+	for item in sources:
+		if (i < 2 and item[1] == 4) or (i == 2 and item[1] == 2): continue
+		await _walk_square(item[0],1.65)
+		styr({"dir":Vector2.ZERO, "yaw":PI, "pitch":0.0, "knappar":0})
+		await vanta(0.25)
+		await _verktygstryck("hamta")
+		if spel.forut.verktyg != item[1]: await fel("missing supply " + str(item))
+		if i == 0 and item[1] == 2:
+			await flik("vaska")
+			await _val(Text.t("tillverka"))
+			var cook: Button = await radknapp(spel.menyer.saknamn(9),Text.t("gor"))
+			if cook == null: await fel("no soup recipe")
+			await klicka(cook)
+			await vanta(0.5)
+			spel.menyer.stang_allt()
+			krav("supper cooked at the village fire", spel.menyer.antal(9)==1 and spel.menyer.antal(7)==2)
+	await _walk_square(tile + Vector3.BACK*2.0,0.39)
+	logg("aiming from %s at %s" % [spel.varld.pos(),tile])
+	await _tool_shot(3,tile)
+	krav("water alone cannot solve the problem", not spel.varld.worksite_done(i))
+	if i != 2: await _tool_shot(2,tile)
+	if i == 1: await _tool_shot(1,tile)
+	if i >= 2: await _tool_shot(4,tile)
+	await vanta(0.5)
+	krav("the right change reaches the journal", spel.varld.worksite_done(i) and _jobb(i).redo)
+	await bild("result_%d" % i)
+	if not _jobb(i).redo: await fel("missing reaction at " + str(tile) + " · " + str(_jobb(i).mal))
+	await _walk_square(elder,1.5)
+	await _verktygstryck("anvand")
+	await _val(_jobb(i).lon)
+	krav("resident settles the debt", _jobb(i).klar and _jobb(i).tand and not _jobb(i).aktiv)
+
+func origins() -> void:
+	start_ms = Time.get_ticks_msec()
+	tempo = 1.0
+	var people := ["Juniper","Linseed","Beryl","Quince"]
+	var centres := [Vector3(0,10,570),Vector3(-570,10,0),Vector3(0,10,-570),Vector3(570,10,0)]
+	var first_id := 0
+	for i in range(4):
+		await _choose_origin(i + 1)
+		await borja(people[i])
+		await vanta(2.0)
+		var home: Vector3 = centres[i]
+		var spawn := home + Vector3(4,0,8)
+		var elder := home + Vector3(4,0,3)
+		var here: Vector3 = spel.varld.pos()
+		if i == 0: first_id = int(spel.forut.id)
+		logg("%s at %s" % [_jobb(i).ort, here])
+		krav("arrival near " + _jobb(i).namn, here.distance_to(spawn)<1.5)
+		krav("unpledged with no assigned errand", not spel.mer.valt and not _jobb(i).aktiv and not _jobb(i).kand)
+		await bild("home_%d" % i)
+		if not await spela_mot("ga",elder,func(): return platt(spel.varld.pos(),elder)<1.55,12,"",false):
+			await fel("could not approach " + _jobb(i).namn)
+		await vanta(0.4)
+		await _verktygstryck("anvand")
+		if spel.menyer.skarm != "arbete": await fel("wrong interaction " + str(spel.varld.anvand_nu()))
+		krav("a neighbour greets you without a prompt to accept", _jobb(i).kand and not _jobb(i).aktiv and knapp(Text.t("ar_ta")) == null)
+		await _val(Text.t("ask_%d" % i))
+		krav("advice without auto tracking", not _jobb(i).aktiv and spel.hud.riktmarke.is_empty())
+		await _val(Text.t("ask_job"))
+		await bild("favour_%d" % i)
+		await _val(Text.t("ar_ta"))
+		krav("local challenge needs a real solution", _jobb(i).aktiv and not _jobb(i).redo and not spel.varld.worksite_done(i))
+		var site: Vector3 = spel.varld.worksites()[i][2]
+		var approach := site + Vector3(0,0,4)
+		if not await spela_mot("ga",approach,func(): return platt(spel.varld.pos(),approach)<1.2,15,"",false):
+			await fel("unable to reach the square")
+		await vanta(0.4)
+		krav("arrival alone does not count", not _jobb(i).redo and not spel.varld.worksite_done(i))
+		await bild("worksite_%d" % i)
+		if val.has("practice"): await _solve_home(i,home,elder)
+		spel.lamna_varlden()
+	await _choose_origin(3)
+	await borja(people[0])
+	await vanta(1.6)
+	krav("returning traveller keeps their identity", int(spel.forut.id) == first_id and not spel.mer.valt)
+	krav("birthplace cannot move an existing character", platt(spel.varld.pos(),centres[0])<24 and (_jobb(0).klar if val.has("practice") else _jobb(0).aktiv) and not _jobb(2).aktiv)
+	print("ORIGINS %s: %d of %d checks" % ["DONE" if antal_fel == 0 else "FAILED",antal_krav-antal_fel,antal_krav])
 	spel.avsluta(0 if antal_fel == 0 else 1)
 
 func lek() -> void:
@@ -351,22 +604,22 @@ func lek() -> void:
 	await _verktygstryck("byt")
 	await bild("1_handbalg")
 	await _verktygstryck("bruka")
-	krav("handbälg i fri luft", spel.forut.verktyg == 1 and Ljud.spelade.has("puff_luft"))
+	krav("hand bellows in open air", spel.forut.verktyg == 1 and Ljud.spelade.has("puff_luft"))
 	# Närma dig bäcken från söder och rikta blicken mot vattnet.
 	var back := Vector3(115, 330, 307)
-	if not await spela_mot("ga", back, func(): return platt(spel.varld.pos(), back) < 1.8, 24, "", false): await fel("hittade inte bäcken")
+	if not await spela_mot("ga", back, func(): return platt(spel.varld.pos(), back) < 1.8, 24, "", false): await fel("could not find the brook")
 	styr({"dir": Vector2.ZERO, "yaw": PI, "pitch": -0.5, "knappar": 0})
 	await vanta(0.4)
-	krav("vatten inom räckhåll", spel.varld.material_nu() == 2)
+	krav("water within reach", spel.varld.material_nu() == 2)
 	await _verktygstryck("hamta")
-	krav("bäcken fyller flaskan", spel.forut.verktyg == 3 and spel.forut.mangd[2] == 3 and Ljud.spelade.has("fyll"))
+	krav("brook fills bottle", spel.forut.verktyg == 3 and spel.forut.mangd[2] == 3 and Ljud.spelade.has("fyll"))
 	await bild("1_flaska")
 	var eld := Vector3(126, 330, 296)
-	if not await spela_mot("ga", eld, func(): return platt(spel.varld.pos(), eld) < 1.9, 24, "", false): await fel("hittade inte lägerelden")
+	if not await spela_mot("ga", eld, func(): return platt(spel.varld.pos(), eld) < 1.9, 24, "", false): await fel("could not find campfire")
 	await vanta(0.4)
-	krav("glöd inom räckhåll", spel.varld.material_nu() == 1)
+	krav("embers within reach", spel.varld.material_nu() == 1)
 	await _verktygstryck("hamta")
-	krav("glödtången väljs och flaskan behåller sitt vatten", spel.forut.verktyg == 2 and spel.forut.mangd == [0, 3, 3, 0, 0])
+	krav("tongs selected without spilling the water", spel.forut.verktyg == 2 and spel.forut.mangd == [0, 3, 3, 0, 0])
 	await bild("2_glodtang")
 	# Den fasta lägerelden ger glöd men ingen uppvind. Kasta på torrt
 	# gräs inom de nio rutor som Omgivning.uppvind läser från servern.
@@ -376,16 +629,17 @@ func lek() -> void:
 	var plats: Vector3 = spel.varld.pos()
 	tryck("bruka", true); await vanta(0.13); tryck("bruka", false)
 	await bild("3_glod"); await vanta(0.4)
-	krav("en glöd mindre efter kastet", spel.forut.mangd == [0, 2, 3, 0, 0] and Ljud.spelade.has("puff_eld"))
+	krav("one less ember after throwing", spel.forut.mangd == [0, 2, 3, 0, 0] and Ljud.spelade.has("puff_eld"))
 	var efter: float = spel.varld.uppvind()
-	krav("gräsbrand ger uppvind på samma plats (%.1f till %.1f)" % [fore, efter], is_zero_approx(fore) and (efter > 7.6 or is_equal_approx(efter, 7.6)) and spel.varld.pos().distance_to(plats) < 0.25)
+	krav("grass fire creates an updraught at the same spot (%.1f to %.1f)" % [fore, efter], is_zero_approx(fore) and (efter > 7.6 or is_equal_approx(efter, 7.6)) and spel.varld.pos().distance_to(plats) < 0.25)
+	krav("a fire teaches lift before meeting Orla", "Rising heat" in str(spel.varld.field_notes()) and not _jobb(7).kand)
 	await vanta(2.6); await bild("4_eld")
 	for f in ["vaska", "karta", "tillverka", "folken"]: spel.menyer.visa_flikar(f); await vanta(0.4); await bild("m_" + f)
 	spel.menyer.visa_valj_folk(); await vanta(0.4); await bild("m_folk")
 	spel.menyer.visa_installningar(); await vanta(0.4); await bild("m_inst")
 	spel.menyer.visa_kontroller(); await vanta(0.4); await bild("m_kontr")
-	print("NÄTLÄGE ", spel.varld.natlage(), " bildtid ", spel.hud.bildtid)
-	print("LEKPROV %s: %d av %d krav" % ["KLART" if antal_fel == 0 else "MISSLYCKAT", antal_krav - antal_fel, antal_krav])
+	print("NETWORK ", spel.varld.natlage(), " frame time ", spel.hud.bildtid)
+	print("TOOLS %s: %d of %d checks" % ["DONE" if antal_fel == 0 else "FAILED", antal_krav - antal_fel, antal_krav])
 	spel.avsluta(0 if antal_fel == 0 else 1)
 
 # ---- Punkt B: hela äventyret, från ny karaktär till att Urandan är fri ----
@@ -396,7 +650,7 @@ func logg(t: String) -> void:
 	print("[%4d s] %s" % [(Time.get_ticks_msec() - start_ms) / 1000, t])
 func fel(t: String) -> void:
 	slapp()
-	logg("MISSLYCKADES: " + t + "  " + str(spel.forut)); await bild("fel"); spel.avsluta(1)
+	logg("FAILED: " + t + "  " + str(spel.forut)); await bild("fel"); spel.avsluta(1)
 	await vanta(1e9)
 ## Styr med hjärnan tills villkoret är sant. Bilden ritas bara när ett kort tas.
 func spela_mot(mal: String, plats: Vector3, klart: Callable, max_s: float, kort := "", valj_folk := true) -> bool:
@@ -407,11 +661,11 @@ func spela_mot(mal: String, plats: Vector3, klart: Callable, max_s: float, kort 
 		await get_tree().process_frame
 		if not spel.inne:
 			slapp()
-			logg("tappade anslutningen på väg mot %s" % plats)
+			logg("lost connection on the way to %s" % plats)
 			return false
 		if Time.get_ticks_msec() >= nasta_logg:
 			nasta_logg += 15000
-			logg("%s mot %s · vid %s · rum %s · läge %s · meny %s" % [mal, plats, spel.varld.pos(), spel.forut.mall, spel.forut.lage, spel.menyer.skarm])
+			logg("%s towards %s · at %s · room %s · state %s · menu %s" % [mal, plats, spel.varld.pos(), spel.forut.mall, spel.forut.lage, spel.menyer.skarm])
 		var framme: bool = klart.call()
 		await _kontrollera_flygkort(framme)
 		if framme: slapp(); return true
@@ -421,17 +675,17 @@ func spela_mot(mal: String, plats: Vector3, klart: Callable, max_s: float, kort 
 			_boka_flygkort("resa_flyg")
 		if j.nere > 0.0:
 			slapp(); fall += 1
-			logg("föll vid %s" % spel.varld.pos())
+			logg("fell at %s" % spel.varld.pos())
 			if fall > 25: return false
 			await vanta(6.0 / tempo)
 			var b := knapp(Text.t("vakna"))
 			if b and spel.forut.nere > 0.0: await klicka(b); await vanta(0.5)
 			continue
 		if spel.menyer.skarm == "folk":
-			slapp(); await bild("folk"); logg("väljer folk")
+			slapp(); await bild("folk"); logg("choosing a people")
 			await klicka(knapp(Text.t("valj"))); await vanta(0.2)
-			if not knapp(Text.t("bekrafta_folk")): await fel("folkvalet saknar bekräftelse")
-			if spel.mer.get("valt", false): await fel("folkvalet sparades före bekräftelsen")
+			if not knapp(Text.t("bekrafta_folk")): await fel("missing confirmation of allegiance")
+			if spel.mer.get("valt", false): await fel("allegiance saved before confirmation")
 			await klicka(knapp(Text.t("bekrafta_folk"))); await vanta(0.5)
 			continue
 		var nu := Time.get_ticks_msec() * tempo / 1000.0
@@ -465,38 +719,38 @@ func _till_hembyn(p: Vector3) -> void:
 	var framme := func():
 		var q: Vector3 = spel.varld.pos()
 		return spel.forut.lage == 0 and (platt(q, p) < 9.0 or q.distance_to(ovre) < 33.0)
-	if not await spela_mot("ga", p, framme, 900): await fel("kom inte fram till Old Kettle")
+	if not await spela_mot("ga", p, framme, 900): await fel("could not reach Old Kettle")
 	if spel.varld.pos().y > 125:
 		await ga_till(ovre, "Little Kettle", 2.2)
 		await vanta(0.2)
 		var a: Array = spel.varld.anvand_nu()
-		if a.is_empty() or str(a[0]).trim_prefix("g_") != "old_kettle": await fel("hittade inte hissen till Old Kettle")
+		if a.is_empty() or str(a[0]).trim_prefix("g_") != "old_kettle": await fel("could not find the lift to Old Kettle")
 		tryck("anvand", true); await vanta(0.13); tryck("anvand", false); await vanta(0.5)
-		if spel.varld.pos().y > 125: await fel("hissen stannade kvar på Little Kettle")
+		if spel.varld.pos().y > 125: await fel("lift stayed at Little Kettle")
 	await ga_till(p, "Old Kettle", 9.0)
 
 func ga_till(p: Vector3, namn: String, nara := 3.0) -> void:
 	var framme := func():
 		var q: Vector3 = spel.varld.pos()
 		return platt(q, p) < nara and absf(p.y - q.y) < maxf(nara, 5.5) and spel.forut.lage == 0
-	if not await spela_mot("ga", p, framme, 900): await fel("kom inte fram till " + namn)
-	logg("framme vid " + namn)
+	if not await spela_mot("ga", p, framme, 900): await fel("did not arrive at " + namn)
+	logg("arrived at " + namn)
 func rensa(mall: int) -> void:
 	var namn: String = spel.tabeller.mallar[mall].namn[0]
 	await bild("port_%d" % mall)
 	for f in 4:
 		tryck("anvand", true); await vanta(0.12); tryck("anvand", false); await vanta(0.4)
 		if knapp(Text.t("med_foljare")): break
-	if not knapp(Text.t("med_foljare")): await fel("porten till %s svarar inte" % namn)
+	if not knapp(Text.t("med_foljare")): await fel("gate to %s is unresponsive" % namn)
 	await klicka(knapp(Text.t("med_foljare")))
 	for i in 100:
 		if spel.forut.mall == mall: break
 		await vanta(0.1)
-	if spel.forut.mall != mall: await fel("kom inte in i " + namn)
+	if spel.forut.mall != mall: await fel("could not enter " + namn)
 	if resprov: await _prov_vissla(mall)
 	hort.erase("starkare")
-	if not await spela_mot("rensa", Vector3.ZERO, func(): return hort.has("starkare"), 600, "rum_%d" % mall): await fel("klarade inte " + namn)
-	logg("klarade " + namn)
+	if not await spela_mot("rensa", Vector3.ZERO, func(): return hort.has("starkare"), 600, "rum_%d" % mall): await fel("could not clear " + namn)
+	logg("cleared " + namn)
 	await vanta(0.5)
 	tryck("meny", true); await vanta(0.1); tryck("meny", false); await vanta(0.2)
 	if spel.forut.mall >= 0:
@@ -506,7 +760,7 @@ func rensa(mall: int) -> void:
 			await vanta(0.1)
 	else: spel.menyer.stang_allt()
 	await vanta(1.0)
-	if spel.forut.mall >= 0: await fel("kom inte ut ur " + namn)
+	if spel.forut.mall >= 0: await fel("could not leave " + namn)
 ## Knappen på samma rad som en text i en lista, framrullad så att musen når den.
 func radknapp(text: String, t: String) -> Button:
 	for b in spel.menyer.innehall.find_children("*", "Button", true, false):
@@ -533,10 +787,10 @@ func rusta(by: Vector3) -> void:
 			var v: Vector3 = t - spel.varld.pos()
 			for ned in [4, 0]: styr({"dir": Vector2.ZERO, "yaw": atan2(v.x, v.z), "pitch": 0.0, "knappar": ned}); await vanta(0.06)
 		slapp()
-	logg("har %d trä" % spel.menyer.antal(1))
-	await ga_till(by, "hembyn igen", 12.0)
+	logg("has %d Timber" % spel.menyer.antal(1))
+	await ga_till(by, "home again", 12.0)
 	var s: Vector3 = spel.varld.narmast(-1)
-	await ga_till(s, "smedjan", 5.5)
+	await ga_till(s, "the smithy", 5.5)
 	for grad in 3:
 		for plats in 2:
 			var sak: int = spel.tabeller.recept[3 + plats * 3 + grad].sak
@@ -547,25 +801,25 @@ func rusta(by: Vector3) -> void:
 			await klicka(b); await vanta(0.4)
 			await klicka(knapp(Text.t("vaska"))); await vanta(0.2)
 			b = await radknapp(namn, Text.t("bar"))
-			if b: await klicka(b); await vanta(0.4); logg("smidde och tog på sig " + namn)
+			if b: await klicka(b); await vanta(0.4); logg("forged and equipped " + namn)
 	await bild("smide"); spel.menyer.stang_allt()
-	if spel.mer.drakt == null: await fel("kunde inte smida någon rustning")
+	if spel.mer.drakt == null: await fel("could not forge any armour")
 ## Kort, separat resa med en ny karaktär i en isolerad provvärld.
 ## Inga positioner skrivs. Även hissarna måste användas via en riktig knapp.
 func _hiss(fran: Vector3, till: Vector3, nyckel: String) -> void:
 	await ga_till(fran, nyckel, 1.9)
 	await vanta(0.25)
 	var a: Array = spel.varld.anvand_nu()
-	if a.is_empty() or str(a[0]).trim_prefix("g_") != nyckel: await fel("fel handling vid " + nyckel)
+	if a.is_empty() or str(a[0]).trim_prefix("g_") != nyckel: await fel("wrong action at " + nyckel)
 	await bild("hiss_" + nyckel + "_" + str(roundi(fran.y)))
 	tryck("anvand", true); await vanta(0.13); tryck("anvand", false)
 	for i in 30:
 		await vanta(0.1)
 		if spel.varld.pos().distance_to(till) < 1.5: break
 	var framme: bool = spel.varld.pos().distance_to(till) < 1.5
-	krav("hiss " + nyckel, framme)
-	if not framme: await fel("hissen nådde inte " + nyckel)
-	logg("hiss " + nyckel + " " + str(spel.varld.pos()))
+	krav("lift " + nyckel, framme)
+	if not framme: await fel("lift did not reach " + nyckel)
+	logg("lift " + nyckel + " " + str(spel.varld.pos()))
 	await vanta(0.3)
 
 # Vid entrén står spelaren med fri sikt till följeslagarna.
@@ -573,7 +827,7 @@ func _hiss(fran: Vector3, till: Vector3, nyckel: String) -> void:
 func _prov_vissla(mall: int) -> void:
 	await vanta(0.8)
 	var order: String = spel.varld.order_nu()
-	krav("order vid ingång %d" % mall, order != "" and Text.finns("o_" + order))
+	krav("order at entrance %d" % mall, order != "" and Text.finns("o_" + order))
 	await bild("resa_order_%d" % mall)
 	for par in [["order_fanga", "order_hall"], ["order_folj", "order_slapp"]]:
 		for svar in par: hort.erase(svar)
@@ -581,7 +835,7 @@ func _prov_vissla(mall: int) -> void:
 		for i in 20:
 			await vanta(0.1)
 			if hort.has(par[0]) or hort.has(par[1]): break
-		krav("svar på vissling " + str(par), hort.has(par[0]) or hort.has(par[1]))
+		krav("whistle response " + str(par), hort.has(par[0]) or hort.has(par[1]))
 		await vanta(0.3)
 
 func _prov_salar() -> void:
@@ -593,7 +847,7 @@ func _prov_salar() -> void:
 	await ga_till(Vector3(m.x, spel.varld.hojd(m.x, m.y), m.y), "The Crucible of Kharoven", 4.5)
 	await rensa(4)
 	await vanta(1.5)
-	krav("pelaren i Kharoven vaknade", spel.varldmer.vackta[0])
+	krav("the pillar in Kharoven awoke", spel.varldmer.vackta[0])
 
 # Två namn i samma lokala värld. Inga insatta pengar, inga skapade varor.
 func _till_leth(kort: String) -> void:
@@ -606,28 +860,28 @@ func _till_leth(kort: String) -> void:
 	for i in 40:
 		await vanta(0.1)
 		if spel.menyer.bud_laddade: return
-	await fel("fick inget svar från marknaden")
+	await fel("market did not respond")
 
 func _prov_leth(saljare: String) -> void:
 	var bar: int = spel.menyer.antal(7)
-	krav("bär i packningen vid avfärd", bar > 0)
+	krav("berries packed before departure", bar > 0)
 	await _till_leth("saljare")
-	krav("lasten nådde Leth", spel.menyer.antal(7) == bar)
-	if spel.menyer.varuval.get_selected_id() != 7: await fel("förväntade bär i en ny resenärs väska")
+	krav("cargo reached Leth", spel.menyer.antal(7) == bar)
+	if spel.menyer.varuval.get_selected_id() != 7: await fel("expected berries in a new traveller’s bag")
 	var kassa: int = spel.menyer.antal(0)
 	await klicka(knapp(Text.t("salj"))); await vanta(0.8)
 	var utbud: Array = spel.menyer.bud
-	if utbud.size() != 1: await fel("annons saknas i Leth")
+	if utbud.size() != 1: await fel("missing listing in Leth")
 	var post: Dictionary = utbud[0]
-	krav("en vara på torget för fem Breeze", post.egen and int(post.sak) == 7 and int(post.pris) == 5 and int(post.antal) == 1 and spel.menyer.antal(7) == bar - 1)
-	krav("bara säljaren får dra tillbaka", knapp(Text.t("dra_tillbaka")) != null and knapp(Text.t("kop")) == null)
+	krav("one item listed for five Breeze", post.egen and int(post.sak) == 7 and int(post.pris) == 5 and int(post.antal) == 1 and spel.menyer.antal(7) == bar - 1)
+	krav("only the seller can withdraw the listing", knapp(Text.t("dra_tillbaka")) != null and knapp(Text.t("kop")) == null)
 	await bild("resa_annons")
-	logg("lade ut ett bär i Leth")
+	logg("listed a berry in Leth")
 	spel.lamna_varlden(); await vanta(0.5)
-	krav("säljarens annonser rensade före namnbyte", spel.menyer.bud.is_empty() and not spel.menyer.bud_laddade)
-	await borja("Handel " + str(Time.get_ticks_usec() % 1000000)); await vanta(1.0)
+	krav("seller listings cleared before changing name", spel.menyer.bud.is_empty() and not spel.menyer.bud_laddade)
+	await borja("Trade " + str(Time.get_ticks_usec() % 1000000)); await vanta(1.0)
 	await spela_mot("ga", Vector3(108, 330, 271), func(): return spel.mer.get("valt", false), 60)
-	if not spel.mer.valt: await fel("köparen kunde inte välja folk")
+	if not spel.mer.valt: await fel("buyer could not choose a people")
 	await _till_hembyn(spel.varld.stationer()[2])
 	var d: Vector2 = spel.tabeller.dungeons[0]
 	await ga_till(Vector3(d.x, spel.varld.hojd(d.x, d.y), d.y), "The Bellfoundry", 4.5)
@@ -636,18 +890,18 @@ func _prov_leth(saljare: String) -> void:
 	var bris: int = spel.menyer.antal(0)
 	var fore: int = spel.menyer.antal(7)
 	var bud: Array = spel.menyer.bud
-	if bud.size() != 1 or not knapp(Text.t("kop")): await fel("köparen hittar inte annonsen")
-	krav("bara köpknappen visas för köparen", knapp(Text.t("dra_tillbaka")) == null)
-	krav("samma annons efter omstart", not bud[0].egen and bud[0].id == post.id and bud[0].saljare == saljare and bris >= 5)
+	if bud.size() != 1 or not knapp(Text.t("kop")): await fel("buyer could not find the listing")
+	krav("buyer sees only the purchase button", knapp(Text.t("dra_tillbaka")) == null)
+	krav("same listing after restart", not bud[0].egen and bud[0].id == post.id and bud[0].saljare == saljare and bris >= 5)
 	await klicka(knapp(Text.t("kop"))); await vanta(0.9)
-	krav("köparen fick bäret och betalade", spel.menyer.antal(0) == bris - 5 and spel.menyer.antal(7) == fore + 1 and spel.menyer.bud.is_empty())
-	krav("nytt saldo syns direkt", spel.menyer.saldo.text == "%s: %d" % [Text.t("bris"), bris - 5])
-	logg("köpte säljarens bär")
+	krav("buyer received and paid for the berry", spel.menyer.antal(0) == bris - 5 and spel.menyer.antal(7) == fore + 1 and spel.menyer.bud.is_empty())
+	krav("new balance visible immediately", spel.menyer.saldo.text == "%s: %d" % [Text.t("bris"), bris - 5])
+	logg("bought the seller’s berry")
 	spel.lamna_varlden(); await vanta(0.5)
 	await borja(saljare); await vanta(1.0)
-	krav("säljaren fick betalt under frånvaron", spel.menyer.antal(0) == kassa + 5 and spel.menyer.antal(7) == bar - 1)
+	krav("seller was paid while away", spel.menyer.antal(0) == kassa + 5 and spel.menyer.antal(7) == bar - 1)
 	await _till_leth("ater")
-	krav("såld vara borta även efter ny omstart", spel.menyer.bud.is_empty())
+	krav("sold item still absent after another restart", spel.menyer.bud.is_empty())
 	spel.menyer.stang_allt()
 
 func resa() -> void:
@@ -663,28 +917,28 @@ func resa() -> void:
 			await klicka(b)
 			break
 	await vanta(0.25); await bild("resa_sjal")
-	krav("sjal på resenären", Val.sjal() == 2 and int(spel.varld.sjal) == 2)
+	krav("traveller wearing a scarf", Val.sjal() == 2 and int(spel.varld.sjal) == 2)
 	await klicka(knapp(Text.t("tillbaka"))); await vanta(0.25)
 	var resenar := "Veyr " + str(Time.get_ticks_usec() % 10000000)
 	await borja(resenar)
 	await vanta(1.0); await bild("resa_kite")
 	var id: int = spel.varld.jag().id
-	krav("sjal i världen", Val.sjal() == 2 and int(spel.varld.sjal) == 2)
+	krav("scarf visible in the world", Val.sjal() == 2 and int(spel.varld.sjal) == 2)
 	tryck("meny", true); await vanta(0.1); tryck("meny", false); await vanta(0.25)
 	await klicka(knapp(Text.t("g_valj_folk"))); await vanta(0.25)
 	await klicka(knapp(Text.t("valj"))); await vanta(0.25)
 	await bild("resa_val")
 	await klicka(knapp(Text.t("tillbaka"))); await vanta(0.25)
 	await klicka(knapp(Text.t("valj_senare"))); await vanta(0.25)
-	krav("valet går att ångra före bekräftelse", not spel.mer.get("valt", false) and spel.menyer.skarm == "")
-	await ga_till(Vector3(113, 330, 311), "bäcken", 1.9)
+	krav("choice reversible before confirmation", not spel.mer.get("valt", false) and spel.menyer.skarm == "")
+	await ga_till(Vector3(113, 330, 311), "the brook", 1.9)
 	await vanta(0.35); await bild("resa_back")
 	await ga_till(Vector3(115, 330, 301), "The Tuning Gate", 1.9)
 	await vanta(0.35); await bild("resa_klocka")
 	await spela_mot("ga", Vector3(108, 330, 271), func(): return spel.mer.get("valt", false), 60)
-	if not spel.mer.get("valt", false): await fel("fick inte välja folk")
+	if not spel.mer.get("valt", false): await fel("could not choose a people")
 	await flik("karta"); await klicka(knapp(Text.BYAR[0])); await vanta(0.3)
-	krav("mål på kompassen", spel.hud.riktmarke == [Text.BYAR[0], spel.tabeller.byar[0]])
+	krav("compass destination", spel.hud.riktmarke == [Text.BYAR[0], spel.tabeller.byar[0]])
 	await bild("resa_karta"); tryck("karta", true); await vanta(0.1); tryck("karta", false); await vanta(0.2)
 	var station: Array = spel.varld.stationer()
 	await _till_hembyn(station[2])
@@ -693,25 +947,25 @@ func resa() -> void:
 	await bild("resa_little_kettle")
 	await _hiss(station[1], station[0], "old_kettle")
 	await _hiss(station[2], station[3], "mjolvalv")
-	krav("kajen är fredad", spel.varld.zon() == 0)
+	krav("quay is safe", spel.varld.zon() == 0)
 	var maxhp: float = spel.forut.maxhp
 	await bild("resa_kaj")
 	await ga_till(station[3] + Vector3.RIGHT * 16.0, "The Underfold", 2.0)
 	await vanta(0.4)
-	krav("tryck och PvP utanför kajen", spel.varld.zon() == 3 and spel.forut.maxhp < maxhp)
+	krav("pressure and PvP beyond the quay", spel.varld.zon() == 3 and spel.forut.maxhp < maxhp)
 	await bild("resa_tryck")
 	await ga_till(station[3], "The Flour Vault", 2.0)
-	krav("trycket lättar vid kajen", spel.varld.zon() == 0 and spel.forut.maxhp == maxhp)
+	krav("pressure drops at the quay", spel.varld.zon() == 0 and spel.forut.maxhp == maxhp)
 	await _hiss(station[3], station[2], "old_kettle")
 	spel.lamna_varlden(); await vanta(0.4)
 	await borja(resenar); await vanta(1.0)
-	krav("folk och id efter omstart", spel.mer.get("valt", false) and id == spel.varld.jag().id)
-	logg("position efter omstart " + str(spel.varld.pos()))
+	krav("people and ID after restart", spel.mer.get("valt", false) and id == spel.varld.jag().id)
+	logg("position after restart " + str(spel.varld.pos()))
 	var hemma: bool = spel.varld.pos().distance_to(station[2]) < 4
-	krav("rätt lager efter omstart", hemma)
+	krav("correct layer after restart", hemma)
 	if hemma and val.has("leth"): await _prov_leth(resenar)
 	if hemma and val.has("sal"): await _prov_salar()
-	print("RESEPROV %s: %d av %d krav" % ["KLART" if antal_fel == 0 else "MISSLYCKAT", antal_krav - antal_fel, antal_krav])
+	print("JOURNEY %s: %d of %d checks" % ["DONE" if antal_fel == 0 else "FAILED", antal_krav - antal_fel, antal_krav])
 	spel.avsluta(0 if antal_fel == 0 else 1)
 
 func genomspelning() -> void:
@@ -723,7 +977,7 @@ func genomspelning() -> void:
 	await vanta(2); await bild("himlen")
 	# Gå fram till kanten och välj folk.
 	await spela_mot("ga", Vector3(108, 330, 271), func(): return spel.mer.get("valt", false), 60)
-	if not spel.mer.valt: await fel("fick inte välja folk")
+	if not spel.mer.valt: await fel("could not choose a people")
 	var hojd := func(p: Vector2) -> Vector3: return Vector3(p.x, spel.varld.hojd(p.x, p.y), p.y)
 	var by: Vector2 = spel.tabeller.byar[0]
 	await _till_hembyn(hojd.call(by + Vector2(9, -8))); await bild("hemby")
@@ -731,23 +985,23 @@ func genomspelning() -> void:
 	await ga_till(hojd.call(d), "The Bellfoundry", 4.5); await rensa(0)
 	for k in [0, 1, 2, 3] if not val.has("snabb") else [0]:
 		var m: Vector2 = spel.tabeller.regioner[k].mitt
-		await ga_till(hojd.call(m - m.normalized() * 9.0), "andpelaren i " + spel.tabeller.regioner[k].namn[0], 4.5)
+		await ga_till(hojd.call(m - m.normalized() * 9.0), "Breath Pillar in " + spel.tabeller.regioner[k].namn[0], 4.5)
 		await rensa(4 + k)
 		await vanta(1.5)
-		if not spel.varldmer.vackta[k]: await fel("pelaren vaknade inte")
+		if not spel.varldmer.vackta[k]: await fel("pillar did not awaken")
 	await rusta(hojd.call(by + Vector2(9, -8)))
-	if not spel.varldmer.gap: await fel("Gapet öppnades inte")
-	logg("Gapet är öppet")
-	if not await spela_mot("ga", hojd.call(Vector2.ZERO), func(): return spel.varld.pos().y < -300.0 and spel.forut.lage == 0, 600): await fel("kom inte ner i Underlandet")
-	logg("nere i Underlandet"); await vanta(2); await bild("underlandet")
+	if not spel.varldmer.gap: await fel("the Rift did not open")
+	logg("the Rift is open")
+	if not await spela_mot("ga", hojd.call(Vector2.ZERO), func(): return spel.varld.pos().y < -300.0 and spel.forut.lage == 0, 600): await fel("failed to reach The Underfold")
+	logg("entered The Underfold"); await vanta(2); await bild("underlandet")
 	var n: Vector2 = spel.tabeller.regioner[2].mitt; var u := n - n.normalized() * 30.0
-	if not await spela_mot("ga", Vector3(u.x, -600, u.y), func(): return platt(spel.varld.pos(), Vector3(u.x, 0, u.y)) < 5.0, 900): await fel("hittade inte Djupets hjärta")
+	if not await spela_mot("ga", Vector3(u.x, -600, u.y), func(): return platt(spel.varld.pos(), Vector3(u.x, 0, u.y)) < 5.0, 900): await fel("could not find the heart of the depths")
 	await rensa(8)
 	await vanta(2)
-	if not spel.varldmer.utandning: await fel("världen andades inte ut")
+	if not spel.varldmer.utandning: await fel("the world did not exhale")
 	await bild("utandning")
-	logg("URANDAN ÄR FRI. Suckar %d, hjärtan %d. Kvar av nätet: bara 127.0.0.1" % [spel.mer.suckar.size(), int(spel.forut.maxhp / 20)])
-	print("GENOMSPELNING KLAR")
+	logg("THE FIRST BREATH IS FREE. Sighs %d, hearts %d. Network limited to 127.0.0.1" % [spel.mer.suckar.size(), int(spel.forut.maxhp / 20)])
+	print("PLAYTHROUGH COMPLETE")
 	spel.avsluta(0)
 
 # ---- Punkt I: menyer, språk, tangentbord, mus och handkontroll ----
@@ -756,7 +1010,7 @@ var antal_krav := 0
 func krav(namn: String, ok: bool) -> void:
 	antal_krav += 1
 	if not ok: antal_fel += 1
-	if not ok or not val.has("tyst"): print("  ok  " if ok else "  FEL ", namn)
+	if not ok or not val.has("tyst"): print("  ok  " if ok else "  FAIL ", namn)
 func skicka(b: Array, ned: bool) -> void:
 	var e: InputEvent = Val.handelse(b)
 	if e is InputEventJoypadMotion: e.axis_value = float(b[2]) if ned else 0.0
@@ -771,16 +1025,19 @@ func filer(mapp: String, slut: String) -> PackedStringArray:
 		if f.ends_with(slut): ut.append(mapp.path_join(f))
 	return ut
 func klientprov() -> void:
+	krav("English on every system", TranslationServer.get_locale().get_slice("_",0) == "en" and not Val.v.has("sprak"))
+	krav("English controls", Val.bindnamn(["m",2]) == "Right mouse" and Val.bindnamn(["t",KEY_SPACE]) == "Space")
+	krav("English start and journal", Text.t("spela_ensam") == "Play on this computer" and Text.t("journal") == "Journal")
 	var sk := filer("res://skuggor", ".gdshader")
 	for f in sk: (load(f) as Shader).get_shader_uniform_list()   # ett skuggfel skrivs i loggen, som provet läser
-	krav("%d skuggprogram laddade" % sk.size(), sk.size() >= 5)
+	krav("%d shaders loaded" % sk.size(), sk.size() >= 5)
 	var skalar: Array = spel.gard.skalar
-	krav("en vattenskål vid bron och en vid varje station", skalar.size() == 1 + spel.varld.stationer().size())
+	krav("one water bowl at the bridge and one at each station", skalar.size() == 1 + spel.varld.stationer().size())
 	var skal: MeshInstance3D = skalar[0]
-	krav("skål och vatten har skilda ytor", skal.mesh.get_surface_count() == 2 and skal.mesh.surface_get_material(1) == spel.gard.skalvatten)
+	krav("bowl and water use separate surfaces", skal.mesh.get_surface_count() == 2 and skal.mesh.surface_get_material(1) == spel.gard.skalvatten)
 	for i in skalar.size():
 		var bas: Vector3 = Vector3(111.19,330.98,308.9) if i == 0 else spel.varld.stationer()[i-1] + Vector3(2,0.96,0.62)
-		krav("vattenskål %d på sitt stöd" % i, skalar[i].mesh == skal.mesh and skalar[i].global_position.is_equal_approx(bas))
+		krav("water bowl %d on its stand" % i, skalar[i].mesh == skal.mesh and skalar[i].global_position.is_equal_approx(bas))
 	# Varje handling går att göra med både tangentbord/mus och handkontroll, och ingen knapp har två jobb
 	Val.aterstall_tangenter()
 	# Styrkorset och Enter skulle annars välja Spela med ett tidigare namn.
@@ -791,49 +1048,49 @@ func klientprov() -> void:
 	for h in Val.HANDLINGAR:
 		for plats in 2:
 			var b: Array = Val.bindningar[h][plats]
-			krav("%s har egen %s" % [h, "tangent" if plats == 0 else "knapp på handkontrollen"], not sett.has(b) and (b[0] in ["t", "m"]) == (plats == 0)); sett[b] = h
-			skicka(b, true); krav("%s svarar på %s" % [h, Val.bindnamn(b)], Input.is_action_pressed(h))
-			skicka(b, false); krav("%s släpps" % h, not Input.is_action_pressed(h))
-			Val.kontroll = plats == 1; krav("%s visar rätt knapp" % h, Val.knappnamn(h) == Val.bindnamn(b))
-	krav("ingen server kör före startvalet", spel.hjalpserver.is_empty() and not spel.inne)
+			krav("%s has a distinct %s" % [h, "key" if plats == 0 else "gamepad button"], not sett.has(b) and (b[0] in ["t", "m"]) == (plats == 0)); sett[b] = h
+			skicka(b, true); krav("%s responds to %s" % [h, Val.bindnamn(b)], Input.is_action_pressed(h))
+			skicka(b, false); krav("%s released" % h, not Input.is_action_pressed(h))
+			Val.kontroll = plats == 1; krav("%s shows correct binding" % h, Val.knappnamn(h) == Val.bindnamn(b))
+	krav("no server running before start", spel.hjalpserver.is_empty() and not spel.inne)
 	spel.menyer.visa_huvud(); await get_tree().process_frame
 	# Alla går att binda om, och byter plats om knappen är upptagen
 	var fria := [KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9, KEY_0, KEY_Z, KEY_X, KEY_B, KEY_N, KEY_G, KEY_H, KEY_J, KEY_K, KEY_L, KEY_U, KEY_O, KEY_P, KEY_Y, KEY_T]
 	for i in Val.HANDLINGAR.size():
 		var h: String = Val.HANDLINGAR[i]
-		Val.bind_om(h, ["t", fria[i]]); skicka(["t", fria[i]], true); krav("%s ombunden" % h, Input.is_action_pressed(h)); skicka(["t", fria[i]], false)
+		Val.bind_om(h, ["t", fria[i]]); skicka(["t", fria[i]], true); krav("%s rebound" % h, Input.is_action_pressed(h)); skicka(["t", fria[i]], false)
 	var andra: String = Val.HANDLINGAR[1]; var forr: Array = Val.bindningar["fram"][0].duplicate(); var deras: Array = Val.bindningar[andra][0].duplicate()
-	krav("upptagen tangent byter plats", Val.bind_om("fram", deras) == andra and Val.bindningar[andra][0] == forr)
-	Val.bind_om("hopp", ["k", JOY_BUTTON_B]); skicka(["k", JOY_BUTTON_B], true); krav("handkontrollen går att binda om", Input.is_action_pressed("hopp") and not Input.is_action_pressed("rulla")); skicka(["k", JOY_BUTTON_B], false)
-	var c := ConfigFile.new(); c.load(Val.FIL); krav("bindningarna sparas", c.get_value("tangenter", "hopp", [[], []])[1] == ["k", JOY_BUTTON_B])
+	krav("occupied keys swap", Val.bind_om("fram", deras) == andra and Val.bindningar[andra][0] == forr)
+	Val.bind_om("hopp", ["k", JOY_BUTTON_B]); skicka(["k", JOY_BUTTON_B], true); krav("gamepad can be remapped", Input.is_action_pressed("hopp") and not Input.is_action_pressed("rulla")); skicka(["k", JOY_BUTTON_B], false)
+	var c := ConfigFile.new(); c.load(Val.FIL); krav("bindings saved", c.get_value("tangenter", "hopp", [[], []])[1] == ["k", JOY_BUTTON_B])
 	# Samma sak genom menyn, som en spelare gör det
 	Val.aterstall_tangenter(); spel.menyer.visa_kontroller(); await vanta(0.2)
 	var kn: Button = null
 	for b in spel.menyer.find_children("*", "Button", true, false): if b.is_visible_in_tree() and b.text == Val.bindnamn(Val.bindningar["surf"][0]): kn = b; break
-	krav("menyn visar tangenten", kn != null)
+	krav("menu shows the key", kn != null)
 	if kn: kn.grab_focus(); kn.pressed.emit(); await vanta(0.2); skicka(["t", KEY_G], true); skicka(["t", KEY_G], false); await vanta(0.2)
-	krav("ombunden i menyn", Val.bindningar["surf"][0] == ["t", KEY_G]); Val.aterstall_tangenter()
+	krav("rebound in the menu", Val.bindningar["surf"][0] == ["t", KEY_G]); Val.aterstall_tangenter()
 	# Menyn går att styra med bara handkontroll
 	spel.menyer.stang_allt(); spel.menyer.visa_huvud(); await vanta(0.2)
-	var f0 := get_viewport().gui_get_focus_owner(); krav("menyn har fokus när den öppnas", f0 != null)
+	var f0 := get_viewport().gui_get_focus_owner(); krav("menu receives focus on open", f0 != null)
 	skicka(["k", JOY_BUTTON_DPAD_DOWN], true); skicka(["k", JOY_BUTTON_DPAD_DOWN], false); await vanta(0.1)
-	krav("styrkorset flyttar fokus", get_viewport().gui_get_focus_owner() != f0)
+	krav("D-pad moves focus", get_viewport().gui_get_focus_owner() != f0)
 	# Spela: gå med spaken, med piltangent och med en ombunden tangent
 	spel.menyer.stang_allt(); spel.menyer.visa_huvud(); await vanta(0.2); await borja("Knappen"); await vanta(3.0)
 	await _handprov()
-	for sort in [["spaken", Val.STANDARD["fram"][1]], ["tangentbordet", Val.STANDARD["fram"][0]], ["ombunden tangent", ["t", KEY_U]]]:
-		if sort[0] == "ombunden tangent": Val.bind_om("fram", sort[1])
+	for sort in [["stick", Val.STANDARD["fram"][1]], ["keyboard", Val.STANDARD["fram"][0]], ["remapped key", ["t", KEY_U]]]:
+		if sort[0] == "remapped key": Val.bind_om("fram", sort[1])
 		var p: Vector3 = spel.varld.pos(); skicka(sort[1], true); await vanta(0.8); skicka(sort[1], false); await vanta(0.3)
-		krav("går framåt med " + sort[0], platt(p, spel.varld.pos()) > 1.5)
+		krav("walk forward using " + sort[0], platt(p, spel.varld.pos()) > 1.5)
 	Val.aterstall_tangenter()
-	var y0: float = spel.yaw; skicka(Val.bindningar["titta_h"][1], true); await vanta(0.4); skicka(Val.bindningar["titta_h"][1], false); krav("högra spaken vrider blicken", absf(spel.yaw - y0) > 0.1)
+	var y0: float = spel.yaw; skicka(Val.bindningar["titta_h"][1], true); await vanta(0.4); skicka(Val.bindningar["titta_h"][1], false); krav("right stick rotates the camera", absf(spel.yaw - y0) > 0.1)
 	mus(Vector2(40, 0)); await vanta(0.2)   # första rörelsen byter från handkontroll till mus
-	y0 = spel.yaw; mus(Vector2(120, 0)); await vanta(0.1); krav("musen vrider blicken", absf(spel.yaw - y0) > 0.05)
+	y0 = spel.yaw; mus(Vector2(120, 0)); await vanta(0.1); krav("mouse rotates the camera", absf(spel.yaw - y0) > 0.05)
 	# Alla menyer, båda språken, olika skärmar: allt ska synas och gå att nå
 	for storlek in [Vector2i(1280, 720), Vector2i(1720, 720), Vector2i(1280, 960)]:
 		get_window().content_scale_size = storlek; get_window().size = storlek
 		for sp in 2:
-			Val.satt("sprak", sp)
+			Val.kontroll = bool(sp)
 			for text in [0.8, 1.0, 1.4, 1.6]:
 				Val.satt("textstorlek", text)
 				var alla := {"huvud": spel.menyer.visa_huvud, "paus": spel.menyer.visa_paus, "inst": spel.menyer.visa_installningar, "kontroller": spel.menyer.visa_kontroller, "folk": spel.menyer.visa_valj_folk, "om": spel.menyer.visa_om, "ingang": spel.menyer.visa_ingang.bind(5)}
@@ -847,51 +1104,51 @@ func klientprov() -> void:
 					var ram := Rect2(Vector2.ZERO, spel.menyer.get_viewport_rect().size).grow(1.0); var ute := ""; var tomt := 0
 					for b in spel.menyer.find_children("*", "Control", true, false):
 						if not b.is_visible_in_tree(): continue
-						if b is Label and b.text.begins_with("["): ute += " saknad text " + b.text
+						if b is Label and b.text.begins_with("["): ute += " missing text " + b.text
 						var q: Node = b.get_parent(); var rullar := false
 						while q and q != spel.menyer: rullar = rullar or q is ScrollContainer; q = q.get_parent()
 						if b is Button or b is Label: tomt += 1
 						if not rullar and not ram.encloses(b.get_global_rect()): ute += " %s %s" % [b.get_class(), b.get_global_rect()]
-					krav("%s får plats, %s, språk %d, text %.1f%s" % [m, storlek, sp, text, ute.left(200)], ute == "" and tomt > 1)
-					krav("%s går att nå med handkontroll" % m, get_viewport().gui_get_focus_owner() != null)
-					if m == "folk": krav("folkvalet kan vänta", get_viewport().gui_get_focus_owner() == knapp(Text.t("valj_senare")))
-					if m == "bekrafta_folk": krav("folkvalet börjar på tillbaka", get_viewport().gui_get_focus_owner() == knapp(Text.t("tillbaka")))
-	Val.satt("textstorlek", 1.0); Val.satt("sprak", 0)
+					krav("%s fits, %s, input profile %d, text %.1f%s" % [m, storlek, sp, text, ute.left(200)], ute == "" and tomt > 1)
+					krav("%s accessible with a gamepad" % m, get_viewport().gui_get_focus_owner() != null)
+					if m == "folk": krav("choosing a people is optional", get_viewport().gui_get_focus_owner() == knapp(Text.t("valj_senare")))
+					if m == "bekrafta_folk": krav("focus starts on Back before confirming", get_viewport().gui_get_focus_owner() == knapp(Text.t("tillbaka")))
+	Val.satt("textstorlek", 1.0); Val.kontroll = false
 	# Risk, identitet och markeringar ska ha samma betydelse i båda språken.
 	for sp in 2:
-		Val.satt("sprak", sp)
+		Val.kontroll = bool(sp)
 		for p in [[32, "fientliga"], [33, "vaksamma"], [66, "vaksamma"], [67, "allierade"]]:
 			krav("relation %d" % p[0], Text.relation(p[0], false) == p[1])
-		krav("vapenvila döljer fientlighet", Text.relation(0, true) == "vila")
+		krav("truce masks hostility", Text.relation(0, true) == "vila")
 		var t: Dictionary = spel.tabeller
 		for plats in [[Vector3(112, 330, 318), 0, Text.START], [Vector3(-12, 240, 562), 0, Text.KAJ], [Vector3(0, 10, 540), 0, Text.BYAR[0]], [Vector3(12, -607, 562), 0, Text.FORRAD], [Vector3(0, -600, 0), 3, Text.SPEGEL]]:
-			krav("platsen " + plats[2], Text.plats(t, plats[0], 0, plats[1], -1)[0] == plats[2])
+			krav("location " + plats[2], Text.plats(t, plats[0], 0, plats[1], -1)[0] == plats[2])
 		spel.menyer.visa_flikar("karta"); await vanta(0.2)
 		await klicka(knapp(Text.MARKNAD))
-		krav("kompassmärket visas", spel.hud.riktmarke == [Text.MARKNAD, t.la])
+		krav("compass bearing shown", spel.hud.riktmarke == [Text.MARKNAD, t.la])
 		await klicka(knapp(Text.MARKNAD))
-		krav("kompassmärket kan tas bort", spel.hud.riktmarke.is_empty())
-	Val.satt("sprak", 0)
+		krav("compass bearing removable", spel.hud.riktmarke.is_empty())
+	Val.kontroll = false
 	# Ljud och musik
-	krav("alla ljud finns", Ljud.ljud.size() == Ljudverk.namn().size() and Ljud.ljud.size() >= 30)
+	krav("all sounds present", Ljud.ljud.size() == Ljudverk.namn().size() and Ljud.ljud.size() >= 30)
 	for i in 100: if Ljud.spelar < 0: await vanta(0.2)
-	krav("musiken spelar", Ljud.spelar >= 0 and Ljud.musik[0].playing and Ljud.musik[0].bus == &"Musik")
-	krav("knappar låter", Ljud.spelade.size() > 0)
-	Val.satt("musik", 0.0); krav("musiken går att stänga av", AudioServer.is_bus_mute(AudioServer.get_bus_index("Musik"))); Val.satt("musik", 0.6)
+	krav("music playing", Ljud.spelar >= 0 and Ljud.musik[0].playing and Ljud.musik[0].bus == &"Musik")
+	krav("buttons make sound", Ljud.spelade.size() > 0)
+	Val.satt("musik", 0.0); krav("music can be muted", AudioServer.is_bus_mute(AudioServer.get_bus_index("Musik"))); Val.satt("musik", 0.6)
 	# Bryt med pågående konversation och inbjudan.
 	spel.menyer.stang_allt()
 	spel.menyer.inbjudan("bjuden_grupp", "Alva")
 	spel.menyer.viskar = "Alva"
 	spel.menyer.visa_chatt("Viska")
-	spel.menyer.chattrad.text = "Ett oskickat meddelande"
+	spel.menyer.chattrad.text = "An unsent message"
 	await vanta(0.1)
 	spel.lamna_varlden(); await vanta(0.3)
-	krav("ingen gammal konversation efter utloggning", spel.menyer.chattrad == null and spel.menyer.kanal == "Nara" and spel.menyer.viskar == "")
-	krav("inga gamla inbjudningar efter utloggning", spel.menyer.fraga.is_empty() and spel.menyer.fragruta == null)
+	krav("no stale conversations after logout", spel.menyer.chattrad == null and spel.menyer.kanal == "Nara" and spel.menyer.viskar == "")
+	krav("no stale invitations after logout", spel.menyer.fraga.is_empty() and spel.menyer.fragruta == null)
 	# Är världen redan öppen någon annanstans ska spelaren få veta det, inte vänta för alltid
 	var annan := OS.execute_with_pipe(spel.serverfil(), ["varld", "--port", "19555", "--fil", OS.get_user_data_dir().path_join("min.varld"), "--med-foralder"], false); await vanta(1.0)
 	spel.starta_server(false); spel.menyer.visa_laddar(); spel.anslut("127.0.0.1:%d" % spel.port, "Knappen"); await vanta(2.5)
-	krav("en värld som redan är öppen ger ett besked", spel.menyer.skarm == "huvud" and spel.menyer.besked.text == Text.t("varlden_upptagen"))
+	krav("already open world shows a message", spel.menyer.skarm == "huvud" and spel.menyer.besked.text == Text.t("varlden_upptagen"))
 	annan.stdio.close(); await vanta(1.0)
-	print("KLIENTPROV %s: %d av %d krav" % ["KLART" if antal_fel == 0 else "MISSLYCKAT", antal_krav - antal_fel, antal_krav])
+	print("CLIENT %s: %d of %d checks" % ["DONE" if antal_fel == 0 else "FAILED", antal_krav - antal_fel, antal_krav])
 	spel.avsluta(0 if antal_fel == 0 else 1)

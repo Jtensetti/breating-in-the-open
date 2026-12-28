@@ -3,7 +3,7 @@ extends Node
 
 signal andrat
 const FIL := "user://installningar.cfg"
-var v := {"sprak": 0, "volym": 0.8, "musik": 0.6, "kanslighet": 1.0, "vand_y": false, "grafik": 1, "sikt": 1, "helskarm": false, "vsync": true, "textstorlek": 1.0, "mindre_rorelse": false, "rorelseoskarpa": 0.0, "farger": false, "vaxla_spring": false, "vaxla_parera": false, "visa_natlage": false, "visa_rad": false, "sjal": 0, "sjalar": {}, "namn": "", "adress": "127.0.0.1:7777"}
+var v := {"volym": 0.8, "musik": 0.6, "kanslighet": 1.0, "vand_y": false, "grafik": 1, "sikt": 1, "helskarm": false, "vsync": true, "textstorlek": 1.0, "mindre_rorelse": false, "rorelseoskarpa": 0.0, "farger": false, "vaxla_spring": false, "vaxla_parera": false, "visa_natlage": false, "visa_rad": false, "sjal": 0, "sjalar": {}, "namn": "", "adress": "127.0.0.1:7777"}
 var kontroll := false   # senaste inmatningen kom från handkontroll
 
 const HANDLINGAR := ["fram", "bak", "vanster", "hoger", "hopp", "spring", "slag", "hamta", "bruka", "parera", "rulla", "anvand", "byt", "surf", "vissla", "ata", "vaska", "karta", "chatt", "meny", "titta_v", "titta_h", "titta_u", "titta_n"]
@@ -19,6 +19,7 @@ var bindningar := {}
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	TranslationServer.set_locale("en")
 	bindningar = STANDARD.duplicate(true)
 	var c := ConfigFile.new()
 	if c.load(FIL) == OK:
@@ -35,8 +36,6 @@ func _ready() -> void:
 			var b = c.get_value("tangenter", nyckel)
 			if b is Array and b.size() == 2:
 				bindningar[h] = b
-	elif not OS.get_locale_language() in ["sv", "nb", "nn", "no", "da"]:
-		v.sprak = 1
 	_kartlagg()
 	tillampa()
 
@@ -64,7 +63,6 @@ func satt(k: String, x) -> void:
 	tillampa()
 	spara()
 func tillampa() -> void:
-	Text.byt(int(v.sprak))
 	if DisplayServer.get_name() != "headless":
 		var m := DisplayServer.WINDOW_MODE_FULLSCREEN if v.helskarm else DisplayServer.WINDOW_MODE_WINDOWED
 		if (DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN) != v.helskarm:
@@ -132,10 +130,9 @@ func bindnamn(b: Array) -> String:
 		"t":
 			var k: int = DisplayServer.keyboard_get_label_from_physical(b[1]) if DisplayServer.get_name() != "headless" else b[1]
 			var n := OS.get_keycode_string(k if k != 0 else b[1])
-			var sv := {"Space": "Mellanslag", "Ctrl": "Ctrl", "Left": "←", "Right": "→", "Up": "↑", "Down": "↓"}
-			return sv.get(n, n) if Text.sprak == 0 or n in ["Left", "Right", "Up", "Down"] else n
+			return {"Left": "←", "Right": "→", "Up": "↑", "Down": "↓"}.get(n,n)
 		"m":
-			return {1: ["Vänster mus", "Left mouse"], 2: ["Höger mus", "Right mouse"], 3: ["Mitten mus", "Middle mouse"]}.get(b[1], ["Mus %d" % b[1], "Mouse %d" % b[1]])[Text.sprak]
+			return {1: "Left mouse", 2: "Right mouse", 3: "Middle mouse"}.get(b[1], "Mouse %d" % b[1])
 		"k":
 			return {0: "A", 1: "B", 2: "X", 3: "Y", 4: "Back", 6: "Start", 7: "L3", 8: "R3", 9: "LB", 10: "RB", 11: "D↑", 12: "D↓", 13: "D←", 14: "D→"}.get(b[1], "K%d" % b[1])
 	if b[1] in [4, 5]:

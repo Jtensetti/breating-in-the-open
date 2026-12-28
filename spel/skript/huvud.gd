@@ -4,6 +4,9 @@ extends Node3D
 const Hud := preload("res://skript/hud.gd")
 const Menyer := preload("res://skript/menyer.gd")
 var gard := preload("res://skript/gard.gd").new()
+var fyrar := preload("res://skript/fyrar.gd").new()
+var worksites := preload("res://skript/worksites.gd").new()
+var picnic := preload("res://skript/picnic.gd").new()
 var sodra := preload("res://skript/sodra.gd").new()
 var fartfilter := ColorRect.new()
 var fartmat := ShaderMaterial.new()
@@ -31,7 +34,7 @@ var varldmer: Dictionary = {}   # VarldMer
 var narvarande := true
 var hjalpserver := {}           # rör till den egna servern
 var port := 0
-var anslutning := []            # [adress, namn]
+var anslutning := []            # [address, character, birthplace]
 var omstart := 0.0
 var extra_server := []          # provet kan låta tiden gå fortare
 var spring_lage := false
@@ -90,6 +93,9 @@ func _ready() -> void:
 	kam.make_current()
 	add_child(gard)
 	gard.bygg(varld)
+	add_child(fyrar)
+	add_child(worksites)
+	add_child(picnic)
 	add_child(sodra)
 	sodra.bygg(varld)
 	# Endast den tredimensionella bilden passerar filtret. HUD ligger på egen canvas.
@@ -193,9 +199,9 @@ func starta_server(publik: bool) -> bool:
 	if fil == "":
 		return false
 	port = 7777 if publik else 20000 + randi() % 30000
-	var a := ["varld", "--port", str(port), "--fil", OS.get_user_data_dir().path_join("min.varld"), "--med-foralder"]
+	var a := ["world", "--port", str(port), "--file", OS.get_user_data_dir().path_join("min.varld"), "--with-parent"]
 	if publik:
-		a.append("--publik")
+		a.append("--public")
 	hjalpserver = OS.execute_with_pipe(fil, a + extra_server, false)
 	return not hjalpserver.is_empty()
 func stoppa_server() -> void:
@@ -211,8 +217,8 @@ func stoppa_server() -> void:
 		OS.kill(pid)
 	hjalpserver = {}
 func anslut(adress: String, namn: String) -> void:
-	anslutning = [adress, namn]
-	varld.anslut(adress, namn, nyckel())
+	anslutning = [adress, namn, menyer.start_origin]
+	varld.anslut(adress, namn, nyckel(), anslutning[2])
 	if importfil.size() > 0:
 		varld.importera(importfil)
 		importfil = PackedByteArray()
@@ -225,6 +231,9 @@ func lamna_varlden() -> void:
 	mer = {}; varldmer = {}; forut = {}
 	spring_lage = false
 	parera_lage = false
+	fyrar.rensa()
+	worksites.clear_sites()
+	picnic.clear_sites()
 	menyer.rensa_session()
 	hud.rensa()
 	meny_kamera = true
@@ -297,6 +306,12 @@ func _process(dt: float) -> void:
 	var vind := varld.vind_vid(p) if inne else Vector2(0.55,0.26)
 	RenderingServer.global_shader_parameter_set("vind",vind)
 	gard.visible = p.y > -1000.0 and forut.get("mall", -1)<0
+	fyrar.visible = gard.visible
+	fyrar.steg(self,p)
+	worksites.visible = gard.visible
+	picnic.visible = gard.visible
+	worksites.tick(self,p)
+	picnic.tick(self,p)
 	gard.steg(dt,inne and gard.visible,p,tid,vind)
 	sodra.visible = gard.visible and p.y > -300.0
 	sodra.steg(p,tid,varldmer.get("klapp") if inne and sodra.visible else null)
@@ -348,8 +363,10 @@ func _forbindelse(dt: float) -> void:
 	var f := varld.fas()
 	if f == 3 and not inne and varld.jag().maxhp > 0.0:
 		inne = true
+		menyer.start_origin = 0
 		meny_kamera = false
 		yaw = 3.005
+		pitch = -0.15
 		if varld.pos().distance_to(Vector3(112,330,318)) < 2.0:
 			# Stigen mot bron med klockan till höger om färdriktningen.
 			yaw = 3.31
@@ -364,10 +381,10 @@ func _forbindelse(dt: float) -> void:
 		if n == "ingen_varld" and omstart < 25.0:
 			omstart += dt
 			if fmod(omstart, 1.0) < dt:
-				varld.anslut(anslutning[0], anslutning[1], nyckel())
+				varld.anslut(anslutning[0], anslutning[1], nyckel(), anslutning[2])
 		else:
 			lamna_varlden()
-			menyer.fel(Text.t("n_" + n) if Text.finns("n_" + n) else n)
+			menyer.fel(Text.t("n_" + n) if Text.finns("n_" + n) else Text.t("n_fel"))
 	elif inne and f != 3:
 		hud.status = Text.t("tappad")
 	else:
@@ -381,9 +398,15 @@ func _handelse(h: Dictionary) -> void:
 				skjut(0.25)
 				if Val.kontroll: Input.start_joy_vibration(0, 0.3, 0.5, 0.2)
 			elif h.kritisk: skjut(0.14)
-		"nej": hud.rad(Text.t("n_" + h.nyckel) if Text.finns("n_" + h.nyckel) else h.nyckel, Color(1, 0.72, 0.6)); Ljud.spela("nej")
+		"nej": hud.rad(Text.t("n_" + h.nyckel) if Text.finns("n_" + h.nyckel) else Text.t("n_fel"), Color(1, 0.72, 0.6)); Ljud.spela("nej")
 		"sag": hud.sag(h.nyckel, h.arg)
-		"tal": hud.tal(h.vem, Text.t(h.nyckel))
+		"tal":
+			var namn := str(h.nyckel)
+			if namn.begins_with("arbete_") or namn.begins_with("tack_"):
+				menyer.arbetsrad(int(namn.get_slice("_",1)),namn.begins_with("tack_"),h.vem)
+			else: hud.tal(h.vem, Text.t(namn))
+		"journal":
+			if menyer.skarm == "flikar" and menyer.flik == "journal": menyer._fyll()
 		"chatt": hud.chatt(h)
 		"marknad": menyer.marknad(JSON.parse_string(h.json))
 		"byte": menyer.byte(JSON.parse_string(h.json))
@@ -395,6 +418,26 @@ func kmd(k) -> void:
 	varld.kmd(JSON.stringify(k))
 
 # ---- Kamera och ljus ----
+# Compose a view across the pair, leaving room for the dialogue on the right.
+# Never turn the player's controls or move through a wall to frame a speaker.
+func _frame_speaker(p: Vector3, actor: Vector3) -> bool:
+	var line := (actor - p) * Vector3(1,0,1)
+	if line.length_squared() < 0.3 or line.length_squared() > 13.0: return false
+	var centre := p.lerp(actor,0.5) + Vector3.UP*1.14
+	var side := line.normalized().cross(Vector3.UP)
+	for sign_side in [1.0,-1.0]:
+		var observer := (side*float(sign_side) - line.normalized()*0.55).normalized()
+		var right := Vector3.UP.cross(observer)
+		var focus := centre + right*1.12
+		var eye := focus + observer*3.25 + Vector3.UP*0.52
+		if varld.kamera_fri(centre,eye) < 0.99: continue
+		if varld.kamera_fri(eye,actor+Vector3.UP*1.48) < 0.99: continue
+		kam.position = eye
+		kam.look_at(focus)
+		kam.fov = 46.0
+		return true
+	return false
+
 func _kamera(dt: float) -> void:
 	skak = maxf(skak - dt, 0.0)
 	if fast_kamera.size() == 2:
@@ -411,6 +454,8 @@ func _kamera(dt: float) -> void:
 	if j.is_empty():
 		return
 	var p: Vector3 = varld.pos()
+	if menyer.speaker.is_finite() and not j.strid and j.nere <= 0.0 and not Val.v.mindre_rorelse and j.rider < 0:
+		if _frame_speaker(p,menyer.speaker): return
 	var sikte := Vector3(sin(yaw) * cos(pitch), sin(pitch), cos(yaw) * cos(pitch))
 	var hoger := Vector3(-cos(yaw), 0, sin(yaw))
 	var rider: bool = j.rider >= 0

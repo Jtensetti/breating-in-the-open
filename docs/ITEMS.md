@@ -1,166 +1,166 @@
 # The Quartermaster's Ledger
 
-I Old Kettle har någon hängt en sten i en tråd ovanför bardisken. När stenen slår mot en kopp bär värden in veden och stänger luckorna. Den som tittar närmare ser en tand från en Thrummaw. Samma tand kan varna en gruvarbetare för ras, avslöja en rusande fiende eller sätta en klocka i rörelse under en belägring.
+In Old Kettle, someone has hung a stone on a thread above the bar. When it strikes a cup, the innkeeper brings in the firewood and closes the shutters. Look closer and the stone turns out to be a Thrummaw tooth. The same tooth can warn a miner of a cave-in, reveal a charging enemy or set a bell ringing during a siege.
 
-**Etapp 1.** I-01 och grundrecepten i I-04 redovisar vad som redan finns. Övriga egenskaper, priser, användningar och namngivna varianter är designmål. De behöver ekonomi- och speltest före leverans. Namnen ska vara desamma i båda språkversionerna.
+**Stage 1.** I-01 and the basic recipes in I-04 describe what already exists. The other properties, prices, uses and named variants are design goals. They need economic testing and playtesting before release. Use consistent English names throughout the game.
 
 ## I-01
 
-### De första 37 numren
+### The first 37 numbers
 
-[Grundtabellen](../karna/src/data.rs#L124-L174) rymmer tretton grundposter och åtta utrustningstyper med tre utföranden. Spara alltid id vid namnbyte. Order, sparade karaktärer, handel, recept och ikoner måste peka på samma föremål även när texten ändras.
+[The base table](../karna/src/data.rs#L124-L174) holds thirteen basic entries and eight equipment types with three variants each. Always retain an item's ID when renaming it. Orders, saved characters, trades, recipes and icons must point to the same item even when the text changes.
 
-| Id | Namn | Betydelse |
+| ID | Name | Purpose |
 |---|---|---|
-| 0 | Breeze | Valuta. Bokförs i hela enheter. |
-| 1–2 | Timber, Stone | Basbyggen, med Timber även för tidigt smide. |
-| 3–6 | Ore, Mere Reed, Frostglass, Thunderstone | Regionala varor från Kharoven, Merrowen, Skeld och Tavara i denna ordning. |
-| 7–8 | Berries, Deepglow | Föda respektive en insats för Deepforged. |
-| 9–11 | Soup, Warming Soup, Cooling Soup | Mat vid lägereld. |
-| 12 | Sigh | Personlig upptäckt. Håll åtskild från en handelsvara. |
-| 100–102 / 103–105 | Ward Armour / Ward Hammer | Grundvara Ore. Nästa material Mere Reed för dräkt, Frostglass för vapen. |
-| 106–108 / 109–111 | Weaver Cloak / Weaver Staff | Grundvara Mere Reed. Nästa material Frostglass respektive Thunderstone. |
-| 112–114 / 115–117 | Wind Garb / Wind Spear | Grundvara Frostglass. Nästa material Thunderstone respektive Ore. |
-| 118–120 / 121–123 | Steamer Coat / Steamer Ladle | Grundvara Thunderstone. Nästa material Ore respektive Mere Reed. |
+| 0 | Breeze | Currency. Accounted for in whole units. |
+| 1–2 | Timber, Stone | Basic construction. Timber also goes into early smithing. |
+| 3–6 | Ore, Mere Reed, Frostglass, Thunderstone | Regional goods from Kharoven, Merrowen, Skeld and Tavara respectively. |
+| 7–8 | Berries, Deepglow | Food and an ingredient for Deepforged gear respectively. |
+| 9–11 | Soup, Warming Soup, Cooling Soup | Campfire meals. |
+| 12 | Sigh | A personal discovery. Keep separate from trade goods. |
+| 100–102 / 103–105 | Ward Armour / Ward Hammer | Ore as the base material. Next comes Mere Reed for armour, Frostglass for the weapon. |
+| 106–108 / 109–111 | Weaver Cloak / Weaver Staff | Mere Reed as the base material. Next come Frostglass and Thunderstone respectively. |
+| 112–114 / 115–117 | Wind Garb / Wind Spear | Frostglass as the base material. Next come Thunderstone and Ore respectively. |
+| 118–120 / 121–123 | Steamer Coat / Steamer Ladle | Thunderstone as the base material. Next come Ore and Mere Reed respectively. |
 
-Varje tretal går från **Plain** till **Fine** och **Deepforged**. Skilj dem åt med synlig söm, infattning och gravyr även när färgen försvinner. Det första vapnet behöver en silhuett spelaren vill behålla.
+Each set of three runs from **Plain** to **Fine** and **Deepforged**. Distinguish them through visible stitching, settings and engraving even when colour disappears. Give the first weapon a silhouette the player wants to keep.
 
-Utökning med exempelvis **Wind Bow** behöver en egen beständig nyckel. Dagens beräkning utgår från en tät följd från 100 till 123. Att bara lägga till ett nytt nummer riskerar att ge fel utrustningsplats, tomt namn eller fel bild. Inför ett versionsmärkt register med explicit plats, modell, bildruta, material, rollanknytning, recept och handelsvillkor. Läs gamla nummer utan att flytta dem. Låt export och import över olika versioner avvisa okända varor med begripligt besked och lämna originalfilen intakt.
+An addition such as the **Wind Bow** needs its own persistent key. The current calculation assumes a continuous sequence from 100 to 123. Simply adding a number risks sending the item to the wrong equipment slot, leaving its name blank or showing the wrong image. Introduce a versioned registry with explicit slots, models, image frames, materials, role associations, recipes and trade conditions. Read legacy numbers without reassigning them. Cross-version exports and imports must reject unknown goods with a clear message and leave the original file intact.
 
-### Fem verktyg från första dagen
+### Five tools from day one
 
-I [C-01](COMBAT.md) anges ordningen från tomma händer till handbälg, glödtång, vattenflaska, isskopa och kondensator. Ordningstalen gäller bara verktygsvalet. De har ingen koppling till varunumren i tabellen ovan. En vattenflaska fylld vid bäcken ger ingen handelsvara. En tom isskopa kan bäras samtidigt som en laddad kondensator. Mängden i varje verktyg bokförs separat. [P-01](PROGRESSION.md) styr hur mycket som ryms.
+[C-01](COMBAT.md) sets the order from empty hands through hand bellows, ember tongs, water flask, ice scoop and capacitor. Those indices apply only to tool selection. They have no connection to the item numbers above. Filling a flask at a stream creates no trade goods. Carrying an empty ice scoop alongside a charged capacitor is possible. Track the contents of each tool separately. [P-01](PROGRESSION.md) determines capacity.
 
 ## I-02
 
-### Ett fynd har flera liv
+### A find has many lives
 
-Ett föremål behöver massa, bärförmåga, dragstyrka, värmekapacitet, ledningsförmåga och en begriplig brottgräns där de spelar roll. Ett provexemplar kan vara blött, upphettat, böjt eller urladdat. En väska får bara slå ihop likvärdiga tillstånd. En laddad spets ska aldrig förvandla en hel bunt till laddade spetsar.
+Give items mass, carrying capacity, tensile strength, heat capacity, conductivity and a clear breaking point where these properties matter. A specimen may be wet, hot, bent or discharged. Bags may stack items only in equivalent states. A single charged tip must never charge a whole bundle of tips.
 
-Följande är första **riktpriser i Breeze**. Första talet är vad en lokal handlare erbjuder för en enhet. Andra talet är vad spelaren får betala ur befintligt lager. Ett streck betyder att affären saknas. Priser på spelarnas marknad är fria. Efterfrågan, transport och begränsat lager ska provas i [SOCIAL.md](SOCIAL.md). Varor med klocka visar sin återstående brukstid före köp.
+These are initial **guide prices in Breeze**. The first figure is a local merchant's offer for a single unit. The second is what a player pays for a unit in stock. A dash means that transaction is unavailable. Players set their own market prices. Test demand, transport and limited stock under [SOCIAL.md](SOCIAL.md). Show the remaining useful life of timed goods before purchase.
 
-| Material | Spår och skörd | Första egenskap och alternativ användning | Sälj / köp |
+| Material | Signs and harvest | Primary property and alternative use | Sell / buy |
 |---|---|---|---|
-| Pibble Stone | Lämna en motvikt vid en ordnad stenrad | Studsar över vatten. Bär en lätt tråd under en grind. | 2 / 6 |
-| Whifflet Down | Kamma läsidan av ett vindskydd | Fångar luft när det vecklas ut. Minskar en lasts effektiva tyngd i uppvind eller bromsar ett fall. | 3 / 10 |
-| Hushling Fur | Plocka ur bark efter nattvilan | Dämpar skrammel från en rustning eller ljudet av ett vinschhjul. Tappar effekten genomvått. | 17 / 46 |
-| Copperjaw Enamel | Hämta avstötta tandplattor nära malm | Tål hetta. Klä en ugn eller isolera ett handtag. Spricker vid snabb avkylning. | 14 / 40 |
-| Gullump Bladder | Samla en tom hinna efter hudbyte | Fyll med luft för att lyfta last i vatten. En andra hinna tjänar som reserv till ett tryckkärl. Punktering tömmer den. | 6 / 18 |
-| Bellowram Horn | Leta efter ett fällt hölje vid hjordens viloplats | Förstärker riktat tryck. Signalera över en dal eller förstärk ett bälgslag. Avslöjar positionen. | 45 / 120 |
-| Vaskyr Flight Feather | Följ en storm till en rastplats | Drar till sig laddning. Jorda en mast eller styr en urladdning till ett vått mål. Ledaren kan nå skytten. | 30 / 90 |
-| Mournscale Oil | Skumma av vass där sången tystnat | För ljud längs en vattenyta. Hitta en dold sluss eller locka en flock bort från en brygga. | 28 / 86 |
-| Drellak Sinew | Tvätta torkade fästtrådar från en övergiven lya | Lagrar drag i en båge, ett klätterrep eller en katapult. Förkolnar i eld. | 22 / 65 |
-| Thrummaw Tooth | Följ gnagspåren efter ett tandbyte | Vibrerar vid tung markkontakt. Häng i en lina för larm eller placera på klippan för att avslöja ett tomrum. | 38 / 110 |
-| Orrumbel Heartwood | Fäst en rem på en självdöd gren när djuret vilar | Knoppar ur kvarvarande levande ved vid fukt. Laga en båge eller kila upp en dörr. Har en enda tillväxtreserv. | 60 / — |
-| Grumple Wax | Skrapa runt en stängd jordhög | Tätar en blåsa eller fäster ett verktyg på en pil. Hetta mjukar upp det. | 4 / 13 |
-| Brindlehorn Crown | Följ flockens vinterstig efter fällning | Darrar i ett laddat fält. Kan varna en ryttare eller slå till en fjäderlätt kontakt. | 8 / 25 |
-| Spindlefox Tread | Ta ett avtryck med mjukt vax | Fördelar vikt på snö i en sko eller på ett slädmedsbeslag. Sämre sidgrepp på sten. | 5 / 16 |
-| Mosswick Thyme | Klipp växtens yttre blad | Behåller vätska i het luft. Lägg i buljong eller bind fukt runt ömtåliga frön. | 3 / 11 |
-| Lacefin Film | Hämta torkade avlagringar vid tidvattenlinjen | Visar ström genom att fladdra i en pilnock eller längs ett vattenintag. | 4 / 15 |
-| Hailspinner Silk | Ta ned en övergiven frosttråd | Samlar droppar i dimma. Fungerar som enkel regnutlösare. | 9 / 28 |
-| Wickmoth Dust | Pensla ur en tömd blomställning | Glöder i luftdrag. Strö vid en spricka eller sätt på en mörk pilbana. | 5 / 14 |
-| Ferryback Scale | Skölj lös sköldplatta ur strandgrus | Flyter med lätt last. Fungerar som skydd över en veke. | 12 / 36 |
-| Sleepglass Trail | Skrapa av gryningens tunna film | Gör rimfrost klar en kort stund. Läs ett avtryck eller släpp ljus genom en frusen lucka. | 32 / 96 |
-| Siltwhale Fin Rib | Gräv efter en naturligt avbruten ribba | Böjer sig längs sandens flöde. Förstärk en slädmede eller en vingspets. | 48 / — |
-| Cresset Scale | Sålla avlagringar kring varma källor | Håller ett kärl varmt eller drar upp en liten luftström över ett segel. | 10 / 32 |
-| Veil Cricket Husk | Samla tomma skal i torra gångar | Knäpper i tryckfall. Häng under en bro eller lägg i en öppen hand inför ett dyk. | 5 / 15 |
-| Gallows Thread | Lossa en tom kokong | Drar ihop sig i hetta. Utlös en fälla eller återställ ett spänne från andra sidan lågorna. | 7 / 22 |
+| Pibble Stone | Leave a counterweight beside an orderly row of stones | Skips across water. Carries a light thread under a gate. | 2 / 6 |
+| Whifflet Down | Comb the sheltered side of a windbreak | Catches air when unfolded. Reduces the effective weight of cargo in an updraft or slows a fall. | 3 / 10 |
+| Hushling Fur | Pick it from the bark after a night's rest | Muffles the clatter of armour or a winch wheel. Loses its effect when soaked. | 17 / 46 |
+| Copperjaw Enamel | Gather shed dental plates near ore | Resists heat. Line a kiln or insulate a handle. Cracks when cooled rapidly. | 14 / 40 |
+| Gullump Bladder | Collect an empty membrane after moulting | Fill with air to lift cargo in water. A second membrane serves as a spare for a pressure vessel. A puncture deflates it. | 6 / 18 |
+| Bellowram Horn | Look for a shed sheath at the herd's resting place | Amplifies directed pressure. Signal across a valley or strengthen a stroke of the bellows. Reveals your position. | 45 / 120 |
+| Vaskyr Flight Feather | Follow a storm to a roost | Attracts charge. Ground a mast or guide a discharge to a wet target. The conductor may reach the shooter. | 30 / 90 |
+| Mournscale Oil | Skim reeds where the song has faded | Carries sound along the surface of water. Find a hidden sluice or lure a flock away from a jetty. | 28 / 86 |
+| Drellak Sinew | Wash dried anchoring threads from an abandoned den | Stores tension in a bow, climbing rope or catapult. Chars in fire. | 22 / 65 |
+| Thrummaw Tooth | Follow gnaw marks after a tooth is shed | Vibrates at heavy ground contact. Suspend from a line as an alarm or place on rock to reveal a cavity. | 38 / 110 |
+| Orrumbel Heartwood | Fasten a strap to a naturally dead branch while the animal rests | Moisture draws buds from the remaining live wood. Repair a bow or wedge open a door. Holds a single reserve of growth. | 60 / — |
+| Grumple Wax | Scrape around a sealed mound of earth | Seals a bladder or fastens a tool to an arrow. Heat softens it. | 4 / 13 |
+| Brindlehorn Crown | Follow the herd's winter trail after shedding | Trembles in a charged field. Can warn a rider or trip a feather-light contact. | 8 / 25 |
+| Spindlefox Tread | Take an impression in soft wax | Spreads weight on snow when fitted to a shoe or sled runner. Poorer lateral grip on stone. | 5 / 16 |
+| Mosswick Thyme | Clip the outer leaves of the plant | Retains moisture in hot air. Add to broth or bind moisture around delicate seeds. | 3 / 11 |
+| Lacefin Film | Gather dried deposits at the tide line | Reveals flow by fluttering in an arrow nock or along a water intake. | 4 / 15 |
+| Hailspinner Silk | Take down an abandoned frost thread | Collects droplets in fog. Works as a simple rain trigger. | 9 / 28 |
+| Wickmoth Dust | Brush out an emptied flower head | Glows in a draught. Sprinkle at a crack or mark an arrow's flight in the dark. | 5 / 14 |
+| Ferryback Scale | Rinse a loose plate from the shingle | Floats with a light load. Shields a wick. | 12 / 36 |
+| Sleepglass Trail | Scrape off the thin film at dawn | Briefly turns hoarfrost transparent. Read a print or admit light through a frozen hatch. | 32 / 96 |
+| Siltwhale Fin Rib | Dig for a naturally broken rib | Bends with the flow of sand. Reinforce a sled runner or wingtip. | 48 / — |
+| Cresset Scale | Sift deposits around hot springs | Keeps a vessel warm or draws a small air current up over a sail. | 10 / 32 |
+| Veil Cricket Husk | Gather empty husks in dry passages | Clicks when pressure drops. Hang beneath a bridge or place in an open palm before a dive. | 5 / 15 |
+| Gallows Thread | Detach an empty cocoon | Contracts in heat. Spring a trap or reset a clasp from across the flames. | 7 / 22 |
 
-Använd [B-02](BESTIARY.md) för att lokalisera arterna. Ingen av de tänkta skördarna kräver att spelaren tömmer ett revir på djur. Handelsanbud för material med streck i köpordern kan fortfarande komma från andra spelare.
+Use [B-02](BESTIARY.md) to locate the species. None of these proposed harvests require players to empty a territory of animals. Other players may still offer materials marked with a dash in the buy column.
 
 ## I-03
 
-### Förädling och tillstånd
+### Processing and states
 
-**Weather Jelly** börjar som en genomskinlig gelé. Om den hettas upp får den en glödande kärna och släpper ut värme när höljet brister. Kyla ger ett blankt brott med en tunn frostplym. Blixt ger en förgrenad laddning som söker ledande vägar. Vatten för bort överskottet. Det ska gå att se hur en fientlig skytt preparerat sin pil och välja skydd. Samma gelé fungerar i en sköldsula, bakom en låssprint och i en skopa.
+**Weather Jelly** begins as a clear gel. Heat gives it a glowing core that releases heat when the casing bursts. Cold produces a glossy fracture and a thin plume of frost. Lightning leaves a branching charge that seeks conductive paths. Water carries the excess away. Players must be able to see how an enemy archer prepared an arrow and choose cover accordingly. The same jelly works on the foot of a shield, behind a locking pin and in a scoop.
 
-**Hur material kombineras.** En fysisk bärare, ett fäste och en verksam del. Vax kan fästa en pennspole på en pil, en tand på en dörr eller en geléhinna under en sköld. En krok används i stället för vax om dragkraft krävs. En tyngre spets ändrar pilbana och penetrationskraft. Ett större segel bromsar i motvind. En ledande del förblir ledande så länge den sitter kvar. Fästet går att skära, värma eller dra loss. En sliten del ska varna med ljud och rörelse före brott.
+**Combining materials.** Start with a physical carrier, a fastening and an active part. Wax can fix a quill to an arrow, a tooth to a door or a jelly membrane beneath a shield. Use a hook instead of wax where the joint needs to bear tension. A heavier tip changes the arrow's path and penetration. A larger sail slows travel into a headwind. A conductive part remains conductive as long as it stays attached. Cut, heat or pull the fastening loose. A worn part must give warning through sound and movement before breaking.
 
-**Ett konkret förlopp.** En Windshot fäster Vaskyr Flight Feather med Grumple Wax på ett spjut och sätter det i en mast. En Weaver drar masten mot en bassäng. Efter urladdningen mjuknar vaxet av värmen från en närliggande brand. Fjädern faller i vattnet och nästa blixt söker en annan väg. En spelare som i stället använder ett metallbeslag behåller fjädern men leder också ström fram till den som håller masten.
+**An example in play.** A Windshot fixes a Vaskyr Flight Feather to a spear with Grumple Wax and drives it into a mast. A Weaver pulls the mast towards a pool. After the discharge, a nearby fire softens the wax. The feather falls into the water and the next lightning strike takes a different path. A player using a metal fitting instead keeps the feather attached but also conducts current to whoever is holding the mast.
 
-Egenskaperna följer delen när den tappas, stjäls i ett tillåtet möte eller säljs. Vid spelets återstart ska ett urladdat föremål fortfarande vara urladdat. Samma regel för stöd, vikt och ledning tillämpas på ryttare och fordon som på handburna föremål.
+Properties stay with a part when it is dropped, stolen in an encounter that permits theft or sold. A discharged item must remain discharged after restarting the game. The same rules of support, weight and conduction apply to riders, vehicles and handheld items.
 
 ## I-04
 
-### Recept som lär genom användning
+### Recipes that teach through use
 
-I nuvarande kod kostar Soup tre delar Berries. Warming Soup ersätter ett bär med Ore och Cooling Soup ersätter ett med Frostglass. En måltid tar tre sekunder och registreras vid första tuggan efter en sekund. Avbryts den efter första tuggan är maten förbrukad. En fullföljd måltid ger 30 sekunders mättnad. Öppnad väska stoppar aldrig tiden.
+In the current code, Soup costs three units of Berries. Warming Soup replaces one berry with Ore and Cooling Soup replaces one with Frostglass. A meal takes three seconds and registers at the first bite after one second. Interrupting the meal after that bite consumes the food. Finishing the meal gives 30 seconds of satiety. Opening a bag never pauses time.
 
-I grundsmidet kräver Plain fyra Timber och två av grundvaran i I-01. Fine använder den tidigare delen, åtta grundvaror och sex av den andra varan. Deepforged använder Fine, tolv av andra varan samt sex Deepglow. En Deepforged Ward Hammer från grunden kostar alltså fyra Timber, tio Ore, arton Frostglass och sex Deepglow. Ett smidesprov ska följa alla byten mellan spelarna och säkerställa att den gamla hammaren faktiskt lämnar väskan.
+In basic smithing, Plain requires four Timber and two units of the base material in I-01. Fine takes the previous piece, eight units of the base material and six of the second material. Deepforged takes Fine, twelve units of the second material and six Deepglow. A Deepforged Ward Hammer made from scratch therefore costs four Timber, ten Ore, eighteen Frostglass and six Deepglow. A smithing test must trace every exchange between players and verify that the old hammer actually leaves the bag.
 
-| Nytt recept | Insats för en sats | Prova först | Annan användning eller kostnad |
+| New recipe | Inputs per batch | Try first | Alternative use or cost |
 |---|---|---|---|
-| Wind Bow | 3 Timber, 1 Drellak Sinew, 2 Mere Reed | Kapa ett rep från avstånd | Den som saknar senan kan låna en övningsbåge på skjutbanan. Bågen tar samma plats som spjutet. |
-| Reedshaft | 1 Timber, 1 Mere Reed ger 6 pilar | Fäll en liten bjällra | En pil måste bära överförd laddning för att antända något. |
-| Kiln Needle | 1 Deepglow, 2 Copperjaw Enamel, 1 Frostglass, 1 Reedshaft | Spräck en exponerad fog | Kostsam spets som går förlorad även vid miss. Vanlig pilskada mot levande mål. |
-| Weather Jelly | 2 Mere Reed, 1 Grumple Wax, vatten | Frys en hinna på en sköld | Laddas även med hetta eller blixt. En enda lagrad dos går åt vid brott. |
-| Burst Pod | 1 Gullump Bladder, 1 Grumple Wax, 1 Mere Reed | Förskjut en lös sten | Återanvänd kärl efter försiktig tömning. Om hinnan brister går den åt. |
-| Ferry Sling | 2 Gullump Bladder, 1 Drellak Sinew | Flotta en malmlåda | Punktera ena sidan för att luta lasten under en låg bro. |
-| Footfall Bell | 1 Thrummaw Tooth, 1 Mere Reed, 1 Ore | Hör en patrull före kröken | Kan också larma för de egna leden. |
-| Coldwick | 1 Wickmoth Dust, 1 Ferryback Scale, 1 Mere Reed | Lys upp en sjunken grind | Kräver luft för att lysa. Lägg den i en luftficka. |
-| Clear Broth | 1 Mosswick Thyme, 1 del Berries, vatten | Skapa en läkande plym över eld | En pöl före uppvärmning. |
-| Saltwake | 1 Mere Reed, 1 Mosswick Thyme, saltvatten | Stöd en trött klättrare | Kräver att mottagaren håller sig i molnets bana. |
-| Hearthmilk | 1 Cresset Scale, 1 del Berries, vatten | Tina en kamrat | Den egna isbron tinar också. |
-| Cold Brew | 1 Frostglass, 1 Mosswick Thyme, vatten | Kyl en överhettad stav | Den blöta bäraren blir en ledande väg. |
-| Quietus Ink | 1 Mournscale Oil, 1 Mosswick Thyme, 1 Grumple Wax | Stryk brygden på en sele eller ett beslag i 20 s. De första tre skrapljuden fångas i vaxet. | Vatten eller det fjärde ljudet släpper ut alla tre. Violett avtryck på trä och en karakteristisk doft vid inspektion. |
-| Borrowed Heart | 1 Deepglow, 2 Mosswick Thyme, 1 del Berries, vatten | Förbered gruppen inför ett hårt slag | Kortvarigt skydd. Två kast kan aldrig fördubbla det. |
+| Wind Bow | 3 Timber, 1 Drellak Sinew, 2 Mere Reed | Cut a rope at a distance | Players without sinew can borrow a practice bow at the range. The bow occupies the same slot as the spear. |
+| Reedshaft | 1 Timber, 1 Mere Reed yield 6 arrows | Knock down a small bell | An arrow must carry a transferred charge to ignite anything. |
+| Kiln Needle | 1 Deepglow, 2 Copperjaw Enamel, 1 Frostglass, 1 Reedshaft | Crack an exposed joint | Expensive tip lost even on a miss. Ordinary arrow damage against living targets. |
+| Weather Jelly | 2 Mere Reed, 1 Grumple Wax, water | Freeze a film on a shield | Also accepts heat or lightning. A single stored dose is spent on rupture. |
+| Burst Pod | 1 Gullump Bladder, 1 Grumple Wax, 1 Mere Reed | Shift a loose stone | Reuse the vessel after careful emptying. A burst membrane is spent. |
+| Ferry Sling | 2 Gullump Bladder, 1 Drellak Sinew | Float a crate of ore | Puncture one side to tilt the load beneath a low bridge. |
+| Footfall Bell | 1 Thrummaw Tooth, 1 Mere Reed, 1 Ore | Hear a patrol before the bend | Can also sound the alarm for your own ranks. |
+| Coldwick | 1 Wickmoth Dust, 1 Ferryback Scale, 1 Mere Reed | Illuminate a sunken gate | Needs air to glow. Place it in an air pocket. |
+| Clear Broth | 1 Mosswick Thyme, 1 unit of Berries, water | Make a healing plume over fire | Forms a puddle before heating. |
+| Saltwake | 1 Mere Reed, 1 Mosswick Thyme, salt water | Support a tired climber | The recipient must stay in the cloud's path. |
+| Hearthmilk | 1 Cresset Scale, 1 unit of Berries, water | Thaw a companion | Your own ice bridge thaws too. |
+| Cold Brew | 1 Frostglass, 1 Mosswick Thyme, water | Cool an overheated staff | The wet bearer becomes a conductive path. |
+| Quietus Ink | 1 Mournscale Oil, 1 Mosswick Thyme, 1 Grumple Wax | Coat a harness or fitting for 20 s. The wax catches the first three scraping sounds. | Water or a fourth sound releases all three. Leaves a violet print on wood and a distinctive scent on inspection. |
+| Borrowed Heart | 1 Deepglow, 2 Mosswick Thyme, 1 unit of Berries, water | Prepare the party for a heavy blow | Brief protection. Two throws can never double it. |
 
-Vatten och saltvatten tas vid en källa eller ur en förberedd behållare. I-04 anger insatser. [COMBAT.md](COMBAT.md) styr tider, materialåtgång, kast och verkan. Ett kast förbrukar en beredd sats. Den som delar en sats kan inte äta resten för en andra full måltid.
+Draw water and salt water from a source or a prepared container. I-04 specifies ingredients. [COMBAT.md](COMBAT.md) governs timing, material use, throws and effects. A throw consumes one prepared batch. A player who shares a batch cannot eat the rest for a second full meal.
 
 ## I-05
 
-### Tre personer som delar en försörjningskedja
+### Three people sharing a supply chain
 
-En fångstman samlar en tom säckhinna på väg mot Willowmere. En handlare köper den direkt för 11 Breeze, lastar sin vagn och säljer den till en Weaver i Leth för 16. Fångstmannen har fått fem mer än ett lokalt handlarbud. Handlarens bruttomarginal är fem före skatt, last och förluster. En Weaver sparar två jämfört med det föreslagna butikspriset och kan få varan även när butiken är tömd. Gruppen använder hinnan i ett tryckkärl, välter en blockerande mur och öppnar en kortare handelsväg. Nästa resa kräver mindre tid och ger konkurrenter tillgång till samma köpare.
+A trapper gathers an empty bladder membrane on the way to Willowmere. A trader buys it directly for 11 Breeze, loads the cart and sells it to a Weaver in Leth for 16. The trapper gets five more than the local merchant offered. The trader's gross margin is five before tax, freight and losses. The Weaver saves two against the proposed shop price and can obtain the item even when the shop is out of stock. The group uses the membrane in a pressure vessel, topples a blocking wall and opens a shorter trade route. The next trip takes less time and gives competitors access to the same buyers.
 
-Kontrollera handelsvärdet över flera världscykler. Följ varutillgång, genomförda affärer, antal tomma handelsbodar, förluster längs väg och lönsamhet för skörd jämfört med jakt. En försäljning till en handlare måste minska dennes budget och öka verkligt lager. En matsedel, återvinning eller rundresa mellan två butiker i samma stad får aldrig skapa oändligt med valuta.
+Check trade value over several world cycles. Track supply, completed deals, empty stalls, losses along the road and the profitability of gathering compared with hunting. Selling to a merchant must reduce the merchant's budget and increase real stock. A menu, recycling process or round trip between two shops in the same town must never generate unlimited currency.
 
 ## I-06
 
-### Namngivna föremål med en historia
+### Named items with a history
 
-Varje föremål byter en egenskap eller ett handgrepp inom sin befintliga styrkebudget. Namnet får en historia, en modell och ett sätt att påverka världen. Ett smycke fästs i dräktens befintliga utrustningsplats. En belägringsdel hör till klanens bygge. Båda använder samma begränsningar som en vanlig del på motsvarande plats.
+Each item changes one property or handling technique within its existing power budget. Give the name a story, a model and a way to affect the world. Jewellery attaches to the outfit's existing equipment slot. A siege component belongs to the clan's construction. Both carry the same limits as an ordinary part in the equivalent slot.
 
-| Namn | Form och ursprung | Unik handling | Avvägning |
+| Name | Form and origin | Unique action | Trade-off |
 |---|---|---|---|
-| The Last Argument | Tung hammare av den sista klockan från The Bellfoundry | Rikta stöten längs en spricka flera steg bort | Det långa eftersteget lämnar sidan öppen. |
-| Mercy | Kortbladig yxa från en räddningsbåt i Merrowen | Klyv en lina utan att skada den bundne | Kort räckvidd mot rustning. |
-| The Widow's Needle | Ett styvt färjspjut från Widow's Crossing | Nåla en lina genom ett genombrutet beslag på avstånd | Spjutet sitter kvar tills det hämtas. |
-| Seven Silences | En dolk med sju lösa ringar, från en vakt i The Blind Menagerie | Håll inne ringarnas ljud för ett tyst grepp om ett lås | Släpper man taget hörs hela följden. |
-| The Uninvited Guest | En portabel murbräcka som återfanns vid Varnhold | Fäst i timret och låt två personer svänga den mot gångjärnet | Tre lägen att försvara under monteringen. Endast under tillåten belägring. |
-| A Gentle Reminder | Ordförandeklubba från The White Parliament | Väcker en kort tryckvåg i ett spänt rep | Måste träffa repet. Svagare mot en kropp. |
-| Yesterday's Thunder | En båge ur spillrorna av en stormmast i Tavara | Håll en urladdning i ett ledande fäste tills pilen dras ur | Motståndaren kan jorda fästet eller undvika det. |
-| The Weight of Promises | Sköld med avskavda handavtryck från Leth | Plantera som skydd som även en vän kan hålla | Bäraren lämnar skölden och kan inte parera med den. |
-| Old Faithful | Lappad jaktbåge från Crow's Rest | Bibehåller stadig draglängd genom regn och snö | Saknar plats för tung specialspets. |
-| The King's Apology | Böjt ceremonisvärd från The Court of Hollow Kings | Fånga ett lätt vapen mellan klinga och parerstång under en parering | Bådas händer binds under samma korta rörelse. Ingen spelare förlorar sitt vapen. |
-| A Borrowed Tomorrow | En sprucken medaljong från The Drowned Bells | Flytta en del av orkens återhämtning till nästa omtag vid klättring | Efterföljande återhämtning minskar lika mycket. Ingen resurs skapas. |
-| The World Was Younger Then | Vandringsstav av en levande gren, funnen i Orrumbels spår | Fäst i fuktig jord och låt en gren spänna upp en duk eller ett rep | Staven är bunden tills grenen åter släpper. |
+| The Last Argument | Heavy hammer made from the last bell of The Bellfoundry | Guide the shock along a crack several steps away | The long follow-through leaves your flank open. |
+| Mercy | Short-bladed axe from a rescue boat in Merrowen | Split a rope without hurting the person bound by it | Short reach against armour. |
+| The Widow's Needle | Rigid ferry spear from Widow's Crossing | Pin a line through an openwork fitting at range | The spear stays put until retrieved. |
+| Seven Silences | Dagger with seven loose rings from a guard in The Blind Menagerie | Hold back the sound of the rings to grasp a lock silently | Let go and the whole sequence rings out. |
+| The Uninvited Guest | Portable battering ram recovered at Varnhold | Attach it to the timber and have two players swing it at the hinge | Three positions to defend during assembly. Only during a permitted siege. |
+| A Gentle Reminder | Chair's gavel from The White Parliament | Send a short pressure wave through a taut rope | Must hit the rope. Weaker against a body. |
+| Yesterday's Thunder | Bow made from the wreckage of a storm mast in Tavara | Hold a discharge in a conductive fitting until the arrow is pulled out | An opponent can ground the fitting or avoid it. |
+| The Weight of Promises | Shield with worn handprints from Leth | Plant it as cover a friend can also hold | The bearer leaves the shield behind and cannot parry with it. |
+| Old Faithful | Patched hunting bow from Crow's Rest | Maintain a steady draw length through rain and snow | No room for a heavy special tip. |
+| The King's Apology | Curved ceremonial sword from The Court of Hollow Kings | Catch a light weapon between blade and crossguard during a parry | Both players' hands are bound for the same brief motion. Neither player loses a weapon. |
+| A Borrowed Tomorrow | Cracked locket from The Drowned Bells | Shift some stamina recovery to the next grip while climbing | Subsequent recovery drops by the same amount. No resource is created. |
+| The World Was Younger Then | Walking staff made from a living branch, found in Orrumbel's tracks | Plant it in damp soil and let a branch stretch out a cloth or rope | The staff remains bound until the branch releases it. |
 
-Alla källor ska finnas kvar eller återkomma efter att världens cykel vänt. Ett recept eller en återfunnen del måste kunna nås på nytt. En inskription med den ursprungliga bärarens resa kan vara unik. Den fysiska funktionen måste gå att återvinna av senare spelare.
+All sources must persist or return after the world cycle turns. A recipe or recovered part must be obtainable again. An inscription tracing the original bearer's journey can be unique. Later players must be able to recover the physical function.
 
 ## I-07
 
-### Hur en vara presenteras
+### Presenting a trade good
 
 **Gullump Bladder**
 
 > *Often mistaken for a second moon by people walking home across the marsh. A dry one will lift a crate. A wet one will lift a smaller crate.*
 
-Visa den tunna halsen, sömmen där hinnan släppt och två skilda silhuetter för tom respektive fylld säck. I väskan visas antal, last, skick och möjligt fäste. I världen syns hur vattnet pressar upp den. Ett marknadsbud visar om varan har hål. Tidigare ägares personliga anteckningar följer inte med.
+Show the thin neck, the seam where the membrane came away and distinct silhouettes for the empty and filled bladder. In the bag, show quantity, load, condition and possible fastening. In the world, show how water pushes it upwards. A market offer shows whether the item has holes. Personal notes from previous owners stay private.
 
 **The Last Argument**
 
 > *The bell cracked at the first strike. The bridge held for another nine minutes.*
 
-Den lutande klockprofilen ska kännas igen på en spelares rygg i en folkmassa. Ljudet före ett slag är ett halvt klockljud. En spricka sträcker sig från fästet ner mot eggen och pekar åt det håll stöten kommer färdas.
+The slanted bell profile should be recognisable on a player's back in a crowd. The sound before a blow is half a chime. A crack runs from the haft towards the edge and points in the direction the shock will travel.
 
 ## I-08
 
-### Prova hela kedjan
+### Test the whole chain
 
-1. Läs en äldre väska med alla 37 id. Lägg tillbaka en utrustad del, handla, tillverka och exportera. Jämför id, ägare, antal, ikon och utrustningsplats i båda språkversionerna.
-2. Avbryt en måltid efter 0,9 respektive 1,1 sekunder. Den första maten ska ligga kvar, den andra vara förbrukad. Ingen av dem får läka. Slutför därefter en hel måltid och kontrollera mättnad.
-3. Använd samma Grumple Wax som tätning, pilfäste och sköldfäste i tre olika försök. Värm alla tre. Smältningen måste följa samma regel. Ingen del ska finnas både i väskan och kvar på föremålet.
-4. Tillverka en Kiln Needle, missa fogen och träffa en spelare. Bekräfta vanlig pilskada och en förbrukad spets. Upprepa med en exponerad keramikfog.
-5. Fånga skörd, transport, delad affär, avbruten affär och omstart under leverans i samma bokföringsprov. Redovisa varje fysisk vara och varje Breeze före och efter. Verifiera att en full eller tom bod faktiskt förändrar vägen en spelare väljer.
-6. Låt en erfaren och en ny spelare lösa samma passage med namngiven respektive vanlig utrustning. Registrera vilka föremål de kombinerar, vilket motdrag som fungerade och om den nya spelaren kunde göra en avgörande insats.
+1. Read a legacy bag with all 37 IDs. Return an equipped piece to the bag, trade, craft and export. Compare ID, owner, quantity, icon and equipment slot before and after the round trip in the English client.
+2. Interrupt meals after 0.9 and 1.1 seconds respectively. The first meal must remain in the bag, the second must be consumed. Neither may heal. Then finish a whole meal and check satiety.
+3. In three separate attempts, use the same Grumple Wax as a seal, arrow fastening and shield fastening. Heat all three. Melting must follow the same rule. No part may remain on the item and in the bag at once.
+4. Craft a Kiln Needle, miss the joint and hit a player. Confirm ordinary arrow damage and a spent tip. Repeat against an exposed ceramic joint.
+5. Capture harvest, transport, a split transaction, a cancelled transaction and a restart during delivery in the same accounting test. Account for every physical item and every Breeze before and after. Verify that a full or empty stall actually changes the route a player chooses.
+6. Have an experienced player and a newcomer tackle the same passage with named and ordinary gear respectively. Record which items they combine, which counter worked and whether the newcomer could make a decisive contribution.

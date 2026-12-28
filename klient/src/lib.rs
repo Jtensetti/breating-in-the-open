@@ -1,5 +1,7 @@
 //! Kopplingen till Godot: tar emot inmatning, kör samma regler som servern och ritar världen.
 mod ljud;
+mod arbete;
+mod skargard;
 mod kit;
 mod smedja;
 mod verktyg;
@@ -88,8 +90,8 @@ impl INode3D for Varldsvy {
 #[godot_api]
 impl Varldsvy {
     #[func]
-    fn anslut(&mut self, adress: GString, namn: GString, nyckel: GString) -> bool {
-        let Ok(s) = Session::ny(&adress.to_string(), &namn.to_string(), &nyckel.to_string(), self.varld.clone()) else { return false };
+    fn anslut(&mut self, adress: GString, namn: GString, nyckel: GString, origin: i32) -> bool {
+        let Ok(s) = Session::with_origin(&adress.to_string(), &namn.to_string(), &nyckel.to_string(), self.varld.clone(), origin.clamp(0,4) as u8) else { return false };
         // Ett automatiskt nytt försök får aldrig visa det första försökets
         // nekande eller en annan karaktärs senaste rörelse på skärmen.
         self.hander = VarArray::new();
@@ -153,7 +155,25 @@ impl Varldsvy {
     #[func] fn ny_varld(&self) -> bool { self.varld_ny }
     #[func] fn handelser(&mut self) -> VarArray { std::mem::take(&mut self.hander) }
     /// Skicka en avsikt som JSON, i samma form som protokollet.
-    #[func] fn kmd(&mut self, j: GString) -> bool { let Ok(v) = serde_json::from_str::<serde_json::Value>(&j.to_string()) else { return false }; match serde_json::from_value::<Kmd>(json_heltal(v)) { Ok(k) => { if let Some(s) = &mut self.s { s.kmd(k); } true } Err(e) => { godot_error!("okänt kommando {j}: {e}"); false } } }
+    #[func] fn picnic_spots(&self) -> VarArray {
+        [117, 133].into_iter().map(|i| v3(karna::uppdrag::oplats(i)).to_variant()).collect()
+    }
+    #[func] fn worksites(&self) -> VarArray {
+        karna::uppdrag::worksites().iter().map(|row| {
+            varray![v3(row[0]), v3(row[1]), v3(row[2])].to_variant()
+        }).collect()
+    }
+    #[func] fn worksite_done(&self, i: i32) -> bool {
+        (0..4).contains(&i) && self.s.as_ref().is_some_and(|s|
+            s.journal.minnen.contains(&karna::uppdrag::Spar::Worksite(i as u8)))
+    }
+    #[func] fn field_notes(&self) -> GString {
+        self.s.as_ref().map_or_else(||GString::from("[]"), |s| GString::from(arbete::notes(s).as_str()))
+    }
+    #[func] fn arbeten(&self) -> GString {
+        self.s.as_ref().map_or_else(||GString::from("[]"), |s| GString::from(arbete::lista(s).as_str()))
+    }
+    #[func] fn kmd(&mut self, j: GString) -> bool { let Ok(v) = serde_json::from_str::<serde_json::Value>(&j.to_string()) else { return false }; match serde_json::from_value::<Kmd>(json_heltal(v)) { Ok(k) => { if let Some(s) = &mut self.s { s.kmd(k); } true } Err(e) => { godot_error!("unrecognised command {j}: {e}"); false } } }
 
     #[func] fn kamera_fri(&self, fran: Vector3, till: Vector3) -> f32 {
         let Some(s) = &self.s else { return 1.0 }; let (a, b) = (g3(fran), g3(till));
@@ -238,13 +258,15 @@ impl Varldsvy {
         v.into_iter().filter_map(|(_, i)| { let g = &s.andra[&i]; let p = self.visade.get(&i)?.pos; Some(vdict! { "id" => i as i64, "namn" => g.ser.namn.as_str(), "klan" => g.ser.klan.as_str(), "sort" => g.ser.sort as i32, "hp" => g.r.hp, "fiende" => g.ser.fientlig, "markt" => g.ser.markt, "grupp" => g.ser.grupp != 0 && g.ser.grupp == s.mer.gruppid, "folk" => match g.ser.lag { Lag::Folk(f) => f as i32, _ => -1 }, "boss" => g.ser.sort.boss(), "sparr" => g.r.sparr().map_or(-1, |s| s as i32), "pa_kna" => g.r.flaggor & flagga::STEL != 0, "pos" => v3(p + Vec3::Y * (g.ser.sort.def().h + if g.ser.rider.is_some() { 1.6 } else { 0.35 })) }.to_variant()) }).collect()
     }
     #[func] fn narliggande(&self) -> VarArray { let Some(s) = &self.s else { return VarArray::new() }; let p = self.jag.kropp.pos; let mut v: Vec<_> = s.andra.values().filter(|g| g.ser.sort == Sort::Spelare).map(|g| (g.r.pos.distance(p), g.ser.namn.as_str())).collect(); v.sort_by(|a, b| a.0.total_cmp(&b.0)); v.truncate(12); v.into_iter().map(|x| x.1.to_variant()).collect() }
-    #[func] fn kartbild(&self, n: i32) -> Option<Gd<Image>> { let d = terrang::karta(n as usize); Image::create_from_data(n, n, false, image::Format::RGB8, &PackedByteArray::from(d.as_slice())) }
+    #[func] fn kartbild(&self, n: i32) -> Option<Gd<Image>> { kartblad(n, terrang::karta) }
+    #[func] fn kustbild(&self, n: i32) -> Option<Gd<Image>> { kartblad(n, terrang::ytterkarta) }
+    #[func] fn djupbild(&self, n: i32) -> Option<Gd<Image>> { kartblad(n, djupkarta) }
     /// Allt innehåll som menyerna behöver, ur samma tabeller som reglerna.
     #[func] fn tabeller() -> VarDictionary {
         let namn = |n: [String; 2]| varray![n[0].as_str(), n[1].as_str()]; let st = |n: [&str; 2]| varray![n[0], n[1]];
         let mut saker = VarDictionary::new(); for i in (0..Sak::GRUND).chain(100..124) { let s = Sak(i); saker.set(&(i as i32).to_variant(), &vdict! { "namn" => &namn(s.namn()), "mat" => s.mat(), "utr" => &s.utr().map_or(VarArray::new(), |u| varray![u.0 as i32, u.1 as i32, u.2 as i32]) }.to_variant()); }
         let recept: VarArray = karna::data::recept().iter().map(|(s, k)| vdict! { "sak" => s.0 as i32, "kostar" => &k.iter().map(|c| varray![c.0.0 as i32, c.1 as i32].to_variant()).collect::<VarArray>() }.to_variant()).collect();
-        vdict! { "saker" => &saker, "recept" => &recept, "sorter" => &(0..Sort::ANTAL).map(|i| st(Sort::fran(i as u8).def().namn).to_variant()).collect::<VarArray>(), "regioner" => &REGION.iter().map(|r| vdict! { "namn" => &st(r.namn), "folk" => &st(r.folk), "mitt" => Vector2::new(r.mitt.x, r.mitt.y) }.to_variant()).collect::<VarArray>(), "mallar" => &MALLAR.iter().map(|m| vdict! { "namn" => &st(m.namn), "max" => m.grupp.1 as i32 }.to_variant()).collect::<VarArray>(), "byar" => &(0..4).map(|i| Vector2::new(by(i).x, by(i).y).to_variant()).collect::<VarArray>(), "dungeons" => &(0..4).map(|i| Vector2::new(dungeon(i).x, dungeon(i).y).to_variant()).collect::<VarArray>(), "vindpelare" => &(0..VINDPELARE).map(|i| Vector2::new(vindpelare(i).x, vindpelare(i).y).to_variant()).collect::<VarArray>(), "la" => Vector2::new(LA.x, LA.y), "inriktning" => &karna::data::INRIKTNING.iter().map(|n| st(*n).to_variant()).collect::<VarArray>() }
+        vdict! { "atlas" => &kartografi(), "saker" => &saker, "recept" => &recept, "sorter" => &(0..Sort::ANTAL).map(|i| st(Sort::fran(i as u8).def().namn).to_variant()).collect::<VarArray>(), "regioner" => &REGION.iter().map(|r| vdict! { "namn" => &st(r.namn), "folk" => &st(r.folk), "mitt" => Vector2::new(r.mitt.x, r.mitt.y) }.to_variant()).collect::<VarArray>(), "mallar" => &MALLAR.iter().map(|m| vdict! { "namn" => &st(m.namn), "max" => m.grupp.1 as i32 }.to_variant()).collect::<VarArray>(), "byar" => &(0..4).map(|i| Vector2::new(by(i).x, by(i).y).to_variant()).collect::<VarArray>(), "dungeons" => &(0..4).map(|i| Vector2::new(dungeon(i).x, dungeon(i).y).to_variant()).collect::<VarArray>(), "vindpelare" => &(0..VINDPELARE).map(|i| Vector2::new(vindpelare(i).x, vindpelare(i).y).to_variant()).collect::<VarArray>(), "la" => Vector2::new(LA.x, LA.y), "inriktning" => &karna::data::INRIKTNING.iter().map(|n| st(*n).to_variant()).collect::<VarArray>() }
     }
     /// Autopilot: samma hjärna som robotarna. Svaret matas in som vanliga tangenttryck av provet.
     #[func] fn auto(&mut self, mal: GString, plats: Vector3, dt: f32) -> VarDictionary {
@@ -299,6 +321,7 @@ impl Varldsvy {
             TillKlient::Instans(m) => { self.visade.clear(); self.hand(vdict! { "typ" => "rum", "mall" => m.map_or(-1, |m| m as i32) }); }
             TillKlient::Chatt { kanal, fran, text } => self.hand(vdict! { "typ" => "chatt", "kanal" => kanal as i32, "fran" => fran.as_str(), "text" => text.as_str() }),
             TillKlient::Sag { nyckel, arg } => { let a: VarArray = arg.iter().map(|a| a.as_str().to_variant()).collect(); self.hand(vdict! { "typ" => "sag", "nyckel" => nyckel.as_str(), "arg" => &a }); }
+            TillKlient::Journal(_) => self.hand(vdict! { "typ" => "journal" }),
             TillKlient::Tal { vem, nyckel } => self.hand(vdict! { "typ" => "tal", "vem" => vem.as_str(), "nyckel" => nyckel.as_str() }),
             TillKlient::Nej(n) => self.hand(vdict! { "typ" => "nej", "nyckel" => n.as_str() }),
             TillKlient::Marknad(b) => { let j = serde_json::to_string(&b).unwrap_or_default(); self.hand(vdict! { "typ" => "marknad", "json" => j.as_str() }); }
@@ -371,7 +394,8 @@ impl Varldsvy {
         let hog = if p.y > hojd(p.x, p.z) + 90.0 && !under { 0.0 } else { [150.0, 200.0, 290.0][self.kvalitet.clamp(0, 2) as usize] };
         let mut onskan: Vec<(f32, Order)> = vec![]; let mut behall = HashSet::new();
         for dz in -nr..=nr { for dx in -nr..=nr {
-            let (tx, tz) = (cx + dx, cz + dz); if tx < -13 || tz < -13 || tx > 12 || tz > 12 { continue; }
+            // En vy runt spelaren, även på andra sidan det gamla kartbladet.
+            let (tx, tz) = (cx + dx, cz + dz);
             let m = vec2((tx as f32 + 0.5) * terrang::RUTA, (tz as f32 + 0.5) * terrang::RUTA); let d = m.distance(vec2(p.x, p.z)); if d > r + 90.0 { continue; }
             let k = (under, tx, tz); behall.insert(k);
             let har = self.brickor.get(&k).map(|b| b.lod);
@@ -403,6 +427,7 @@ impl Varldsvy {
             let mut nod = MultiMeshInstance3D::new_alloc(); nod.set_multimesh(&mm); nod.set_material_override(mat); nod.set_position(v3(mitt)); nod.set_cast_shadows_setting(godot::classes::geometry_instance_3d::ShadowCastingSetting::OFF); nod.set_visibility_range_end(118.0); rot.add_child(&nod);
         } }
         let borta = self.s.as_ref().map_or(0, |s| s.borta.len());
+        for o in k.oar { self.himmelo(&mut rot, o, k.lod); }
         self.ting(&mut rot, &k.obj, k.lod);
         self.rot().add_child(&rot);
         if let Some(mut g) = self.brickor.insert(k.nyckel, Bricka { lod: k.lod, rot, obj: k.obj, borta }) { g.rot.queue_free(); }
@@ -410,20 +435,28 @@ impl Varldsvy {
     fn obj_mesh(&mut self, o: Objekt, detalj: u32) -> Gd<ArrayMesh> { self.obj_mesh.entry((o as u8, detalj as u8)).or_insert_with(|| rita::nat(&modeller::objekt(o, detalj))).clone() }
     fn ting(&mut self, rot: &mut Gd<Node3D>, obj: &[Obj], lod: u8) {
         let mut hall = Node3D::new_alloc(); hall.set_name("obj");
-        let mut per: HashMap<(u8, bool), Vec<&Obj>> = HashMap::new();
+        let mut per: HashMap<(u8, u8), Vec<&Obj>> = HashMap::new();
         let borta = |id: u32| self.s.as_ref().is_some_and(|s| s.borta.contains(&id));
-        for o in obj { if borta(o.id) || (lod == 2 && matches!(o.sort, Objekt::Sten | Objekt::Askvaxt | Objekt::Ring | Objekt::Kristall | Objekt::Glodlok | Objekt::Lager)) { continue; } per.entry((o.sort as u8, o.sort == Objekt::Lov && o.pos.y > 150.)).or_default().push(o); }
-        for ((_, himmel), v) in per {
+        for o in obj {
+            if borta(o.id) || (lod == 2 && matches!(o.sort, Objekt::Sten | Objekt::Askvaxt | Objekt::Ring | Objekt::Kristall | Objekt::Glodlok | Objekt::Lager)) { continue; }
+            let himmel = o.pos.y > 150. && (matches!(o.sort, Objekt::Lov | Objekt::Hydda | Objekt::Stall | Objekt::Smedja | Objekt::Torn) || o.ger()==Some(Sak::Malm));
+            let stil = if himmel { 2 } else { modeller::hometowns::style(o).unwrap_or_else(|| modeller::hamnhus::stil(o)) };
+            per.entry((o.sort as u8, stil)).or_default().push(o);
+        }
+        for ((_, stil), v) in per {
             let sort = v[0].sort;
             let fin = lod == 0 || matches!(sort, Objekt::Pelare | Objekt::Hydda | Objekt::Vindpelare);
-            let mesh = self.obj_mesh(sort, if himmel { 2 + (lod < 2) as u32 } else { fin as u32 });
+            let mesh = self.obj_mesh(sort, if stil == 0 { fin as u32 } else { stil as u32 + (lod < 2) as u32 });
             let mut mm = godot::classes::MultiMesh::new_gd(); mm.set_transform_format(godot::classes::multi_mesh::TransformFormat::TRANSFORM_3D); mm.set_use_colors(true); mm.set_use_custom_data(true); mm.set_mesh(&mesh); mm.set_instance_count(v.len() as i32);
             let mitt = v[0].pos; let mut b = vec![];
             for o in v {
-                plats(&mut b, o.pos - mitt, -o.rot, o.s);
+                let yaw = if stil >= modeller::hometowns::FIRST { modeller::hometowns::facing(stil, o) } else { -o.rot };
+                plats(&mut b, o.pos - mitt, yaw, o.s);
                 let p = vec2(o.pos.x, o.pos.z);
                 let f = match sort {
-                    Objekt::Lov if himmel => [1., 0.8 + 0.25 * hash(o.id as i32, 5), 0.92],
+                    _ if stil >= modeller::hometowns::FIRST => farg(FOLKFARG[modeller::hometowns::town(stil)]),
+                    _ if stil >= 4 => farg(modeller::hamnhus::garn(p)),
+                    Objekt::Lov if stil == 2 => [1., 0.8 + 0.25 * hash(o.id as i32, 5), 0.92],
                     Objekt::Lov | Objekt::Gran | Objekt::Palm | Objekt::Ring => { let h = hash(o.id as i32, 5); let w = pragel(p); if sort == Objekt::Lov && h > 0.86 { [1.25, 0.95, 0.75] } else { let g = 0.85 + h * 0.3; [g * (1.0 + w[3] * 0.2), g, g * (1.0 - w[0] * 0.2)] } }
                     _ => { let i = if p.distance(LA) < 200.0 { 4 } else { (0..4).min_by(|&a, &b| p.distance(REGION[a].mitt).total_cmp(&p.distance(REGION[b].mitt))).unwrap() }; farg(FOLKFARG[i]) }
                 };
@@ -435,7 +468,7 @@ impl Varldsvy {
         }
         rot.add_child(&hall);
     }
-    /// Himlens öar, Gapets lock och andra saker som alltid syns.
+    /// The Gap and its lid stay visible throughout the surface layer.
     fn fasta(&mut self) {
         let mat = self.figur_mat.clone().unwrap(); let mut rot = self.rot();
         let mut lagg = move |n: bygg::Nat, p: Vec3, namn: &str| {
@@ -454,31 +487,6 @@ impl Varldsvy {
             g.nod.clone().upcast::<Node3D>()
         };
         let mut v = vec![];
-        for (i, &(x, z, y, r)) in OAR.iter().enumerate() { v.push(lagg(modeller::o(r, i as i32), vec3(x, y, z), "o"));
-            let (mp, mu) = modeller::o_mark(r, i as i32); let mf: Vec<[f32; 4]> = mu.iter().map(|u| terrang::markfarg(Mark::Gras, x + u[0], z + u[1])).collect();
-            let mut m = MeshInstance3D::new_alloc(); m.set_mesh(&rita::yta(&mp, None, &mf, None)); m.set_material_override(self.mark_mat.as_ref().unwrap()); m.set_position(Vector3::new(x, y, z)); self.base_mut().add_child(&m); v.push(m.upcast::<Node3D>());
-            // Gräs och blommor på ön
-            if let (Some(gm), Some(mat)) = (&self.gras_mesh, &self.gras_mat) {
-                let n = (r * r * if i == 0 { 10. } else { 4.2 }) as usize;
-                let mut b = Vec::with_capacity(n * 16);
-                for k in 0..n {
-                    let s = |q: i32| hash(k as i32 * 7 + q * 1009, i as i32 * 31 + q);
-                    let (a, d) = (s(1) * std::f32::consts::TAU, s(2).sqrt() * r * 0.988);
-                    let q = vec2(a.cos() * d, a.sin() * d);
-                    if i==0 && bar_stig(q) {continue;}
-                    let tat = karna::brus::brus(q.x * 0.31 + x, q.y * 0.31 + z);
-                    if s(3) > tat * 1.24 + 0.07 || q.length() < 3.3 { continue; }
-                    let hojd = (0.34 + 0.73 * s(4)) * (0.76 + 0.56 * tat);
-                    plats(&mut b, vec3(q.x, 0.03, q.y), a * 9.0, hojd);
-                    let l = 0.96 + s(5) * 0.23;
-                    let f = terrang::markfarg(Mark::Gras, x + q.x, z + q.y);
-                    let blomma = if s(6) < 0.17 { 0.25 + (s(7) * 3.0).floor() * 0.25 } else { 0.0 };
-                    b.extend([f[0] * l, f[1] * l, f[2] * l, blomma]);
-                }
-                let mut mm = godot::classes::MultiMesh::new_gd(); mm.set_transform_format(godot::classes::multi_mesh::TransformFormat::TRANSFORM_3D); mm.set_use_colors(true); mm.set_mesh(gm); mm.set_instance_count((b.len() / 16) as i32); mm.set_buffer(&PackedFloat32Array::from(b.as_slice()));
-                let mut nod = MultiMeshInstance3D::new_alloc(); nod.set_multimesh(&mm); nod.set_material_override(mat); nod.set_position(Vector3::new(x, y, z)); nod.set_cast_shadows_setting(godot::classes::geometry_instance_3d::ShadowCastingSetting::OFF); nod.set_visibility_range_end(150.0); self.base_mut().add_child(&nod); v.push(nod.upcast::<Node3D>());
-            }
-        }
         let mut b = bygg::B::ny(); b.f(0x6f6a78).kon(vec3(0.0, 9.0, 0.0), GAP_R, GAP_R, 3.9, 32); b.f(0x4a4458).kon(vec3(0.0, 12.9, 0.0), 21.0, 20.5, 0.08, 32); b.f(0x7fe8d8).mask(bygg::GLOD); b.med(bygg::M4::flytt(vec3(0.0, 13.02, 0.0)).mul(&bygg::M4::rx(1.5708)), |b| { b.hjul(Vec3::ZERO, 17.0, 0.35, 0.03, 40).hjul(Vec3::ZERO, 11.0, 0.3, 0.03, 30).hjul(Vec3::ZERO, 5.0, 0.3, 0.03, 20); }); for k in 0..4 { b.med(bygg::M4::ry(k as f32 * 0.7854), |b| { b.lada(vec3(0.0, 13.0, 0.0), 0.14, 0.04, 17.0); }); }
         v.push(lagg(b.nat, Vec3::ZERO, "gaplock"));
         let mut b = bygg::B::ny(); for k in 0..32 { let q = |k: usize, r: f32, y: f32| { let a = k as f32 / 32.0 * 6.2832; vec3(a.cos() * r, y, a.sin() * r) }; b.f(0x5a5468).fyr(q(k + 1, GAP_R, 13.0), q(k, GAP_R, 13.0), q(k, GAP_R - 3.0, -24.0), q(k + 1, GAP_R - 3.0, -24.0)); b.f(0x2a2440).fyr(q(k + 1, GAP_R - 3.0, -24.0), q(k, GAP_R - 3.0, -24.0), q(k, GAP_R - 9.0, -110.0), q(k + 1, GAP_R - 9.0, -110.0)); b.f(0x0a0814).tri(q(k, GAP_R - 9.0, -110.0), vec3(0.0, -112.0, 0.0), q(k + 1, GAP_R - 9.0, -110.0)); }
@@ -599,7 +607,12 @@ impl Varldsvy {
             let v = self.visade.entry(id).or_insert(Visad { pos: g.r.pos, yaw: g.r.yaw, fas: (id % 628) as f32 / 100.0, gang: 0.0, traffad: -1.0, stor: g.ser.sort.boss(), arbete: 0., bruk: false, redskap: 0, slag: 0.0, sista_attack: None, dold: false });
             let forra = v.pos;
             if v.pos.distance(mal) > 7.0 { v.pos = mal; } else { v.pos += (mal - v.pos) * (1.0 - (-dt * 14.0).exp()); }
-            let dy = (g.r.yaw - v.yaw + std::f32::consts::PI).rem_euclid(std::f32::consts::TAU) - std::f32::consts::PI;
+            // A nearby resident turns towards the traveller. This only changes the local pose.
+            let toward = mitt - v.pos;
+            let face = if so == Sort::Ledare && toward.length_squared() < 3.2 * 3.2 {
+                toward.x.atan2(toward.z)
+            } else { g.r.yaw };
+            let dy = (face - v.yaw + std::f32::consts::PI).rem_euclid(std::f32::consts::TAU) - std::f32::consts::PI;
             if !v.bruk || v.arbete <= 0. { v.yaw += dy * (1.0 - (-dt * 12.0).exp()); }
             let fart = vec2(v.pos.x - forra.x, v.pos.z - forra.z).length() / dt.max(0.001);
             v.gang += ((fart / 5.4).min(1.8) - v.gang) * (1.0 - (-dt * 9.0).exp()); let skala = (so.def().h / 1.7).max(0.7).sqrt();
@@ -629,8 +642,17 @@ impl Varldsvy {
                 Sort::Ledare if let Some(key) = kit::invanare(&g.ser.namn) => {
                     self.grupp(key).lagg(p,yaw,1.,[1.,1.,1.,(id % 89) as f32 / 89.],[fas,gang,egen,fl]);
                 }
+                Sort::Ledare if let Some((key, langd)) = kit::hantverkare(&g.ser.namn) => {
+                    let lod = if self.fjarr(p) == 2000 { 2000 } else { 0 };
+                    self.grupp(lod + key).lagg(p, yaw, langd, [1., 1., 1., (id % 89) as f32 / 89.], [fas, gang, egen, fl]);
+                }
                 Sort::Ledare => self.person(id, p, yaw, folk, Sak::rustning([0, 3, 2, 1, 1, 1][folk.min(5)], 0, 2).0, Sak::rustning([0, 3, 2, 1, 1, 1][folk.min(5)], 1, 1).0, egen, fas, gang, fl, lage, None, 0, false, None),
-                Sort::Folk => self.person(id, p, yaw, folk, if id % 3 == 0 { Sak::rustning(3, 0, 0).0 } else { 0 }, 0, egen, fas, gang, fl, lage, None, (id % 4) as i32, false, None),
+                Sort::Folk => {
+                    let (key, langd) = kit::bybo(id); let f = farg(FOLKFARG[folk.min(4)]);
+                    let slump = (id.wrapping_mul(0x9E3779B97F4A7C15) >> 40) as f32 / 16777216.0;
+                    let lod = if self.fjarr(p) == 2000 { 2000 } else { 0 };
+                    self.grupp(lod + key).lagg(p, yaw, langd, [f[0], f[1], f[2], slump], [fas, gang, egen, fl]);
+                }
                 _ => { let f = if let Lag::Folk(f) = g.ser.lag { farg(FOLKFARG[f as usize % 5]) } else { farg(FOLKFARG[4]) }; let v = 0.92 + (id % 17) as f32 * 0.01; let c = if vild { [v, v, v, 0.5] } else { [f[0], f[1], f[2], 0.5] }; let yaw = if matches!(so, Sort::Byggmur | Sort::Byggport | Sort::Byggtorn | Sort::Byggsmedja | Sort::Hjartsten) { -g.r.yaw } else { yaw }; self.grupp(300 + so as u32).lagg(p, yaw, 1.0, c, [fas, gang, egen, fl]); }
             }
             // Det som brinner, fryser och kväver syns i luften omkring
@@ -692,7 +714,18 @@ impl Varldsvy {
         let (mut p, mut c, mut ip, mut inn, mut ic) = (vec![], vec![], vec![], vec![], vec![]); let y0 = self.nu.y;
         for (&(x, z), &v) in &s.falt {
             let (x0, z0) = (x as f32 * RUTA, z as f32 * RUTA);
-            let h = |dx: f32, dz: f32| { let q = vec3(x0 + dx * RUTA, y0, z0 + dz * RUTA); let m = if matches!(s.rum, Rum::Instans(_)) || y0 > 150. { o.mark(vec3(x0 + 1.0, y0, z0 + 1.0)) } else { o.mark(q) }; vec3(q.x, m.max(o.vatten(vec3(x0 + 1.0, y0, z0 + 1.0))), q.z) };
+            let mut mitt = vec3(x0 + 1., y0, z0 + 1.);
+            let pa_o = y0 > 150. && matches!(s.rum, Rum::Varld);
+            if pa_o { let Some(y) = o_yta(mitt.x, mitt.z) else { continue }; mitt.y = y; }
+            let h = |dx: f32, dz: f32| {
+                let q = vec3(x0 + dx * RUTA, y0, z0 + dz * RUTA);
+                let m = if pa_o {
+                    // Follow the slope at each corner. Clamp offshore corners
+                    // to the cell center to keep the overlay on the island.
+                    o_yta(q.x, q.z).unwrap_or(mitt.y)
+                } else if matches!(s.rum, Rum::Instans(_)) { o.mark(mitt) } else { o.mark(q) };
+                vec3(q.x, m.max(o.vatten(mitt)), q.z)
+            };
             let k = [h(0.0, 0.0), h(1.0, 0.0), h(1.0, 1.0), h(0.0, 1.0)];
             match v {
                 Falt::Is => { let e = Vec3::Y * 0.14; for i in [0, 1, 2, 0, 2, 3] { ip.push(k[i] + e); inn.push(Vec3::Y); ic.push([0.72, 0.9, 1.0, 1.0]); } for i in 0..4 { let j = (i + 1) % 4; if s.falt.get(&[(x, z - 1), (x + 1, z), (x, z + 1), (x - 1, z)][i]) == Some(&Falt::Is) { continue; } let n = [vec3(0.0, 0.0, -1.0), Vec3::X, Vec3::Z, vec3(-1.0, 0.0, 0.0)][i]; let l = Vec3::Y * 0.25; for q in [k[i] + e, k[i] - l, k[j] - l, k[i] + e, k[j] - l, k[j] + e] { ip.push(q); inn.push(n); ic.push([0.55, 0.8, 0.95, 1.0]); } } }
@@ -715,7 +748,7 @@ impl Varldsvy {
         for (q, r) in &eldar { let d = q.distance(p); if d < 60.0 && self.moln.s.f() < dt * if d < 25.0 { 26.0 } else { 10.0 } { self.moln.eld(*q + Vec3::Y * 0.15, *r); } ljus.push((d, *q + Vec3::Y * 1.0, 0xff9a4a, 15.0)); }
         for (q, r, k) in vind { if q.distance(p) < 55.0 && self.moln.s.f() < dt * 22.0 { self.moln.uppvind(q, r, k); } }
         let rutor: Vec<((i32, i32), Falt)> = s.falt.iter().map(|x| (*x.0, *x.1)).collect(); let tat = (240.0 / rutor.len().max(1) as f32).min(1.0);
-        for ((x, z), v) in rutor { let m = vec3(x as f32 * RUTA + 1.0, p.y, z as f32 * RUTA + 1.0); let d = vec2(m.x - p.x, m.z - p.z).length(); if d > 65.0 || !matches!(v, Falt::Eld | Falt::Anga | Falt::Kvav) { continue; } let q = vec3(m.x, o.mark(m).max(o.vatten(m)), m.z); let t = self.moln.s.f(); match v { Falt::Eld => { if t < dt * 22.0 * tat { self.moln.eld(q, 0.9); } ljus.push((d + 3.0, q + Vec3::Y, 0xff7a2a, 11.0)); } Falt::Anga => if t < dt * 7.0 * tat { self.moln.anga(q, 1.0); }, _ => if t < dt * 4.0 * tat { self.moln.kvav(q); } } }
+        for ((x, z), v) in rutor { let m = vec3(x as f32 * RUTA + 1.0, p.y, z as f32 * RUTA + 1.0); let d = vec2(m.x - p.x, m.z - p.z).length(); if d > 65.0 || !matches!(v, Falt::Eld | Falt::Anga | Falt::Kvav) { continue; } let y = if p.y>150. && matches!(s.rum, Rum::Varld) { let Some(y)=o_yta(m.x,m.z) else {continue}; y } else {o.mark(m)}; let q = vec3(m.x, y.max(o.vatten(m)), m.z); let t = self.moln.s.f(); match v { Falt::Eld => { if t < dt * 22.0 * tat { self.moln.eld(q, 0.9); } ljus.push((d + 3.0, q + Vec3::Y, 0xff7a2a, 11.0)); } Falt::Anga => if t < dt * 7.0 * tat { self.moln.anga(q, 1.0); }, _ => if t < dt * 4.0 * tat { self.moln.kvav(q); } } }
 
         ljus.sort_by(|a, b| a.0.total_cmp(&b.0));
         for (i, l) in self.lampor.iter_mut().enumerate() { match ljus.get(i) { Some(&(d, q, c, r)) if d < 60.0 => { let f = farg(c); l.set_visible(true); l.set_position(v3(q)); l.set_color(Color::from_rgb(f[0], f[1], f[2])); l.set_param(godot::classes::light_3d::Param::RANGE, r); l.set_param(godot::classes::light_3d::Param::ENERGY, (2.2 + (self.tid * 9.0 + i as f32 * 2.0).sin() * 0.25) * if i_rum || under { 1.4 } else { 1.0 }); } _ => l.set_visible(false) } }
@@ -750,4 +783,84 @@ fn bar_stig(q: Vec2) -> bool {
         if mitt.distance(q) < bredd*0.405 + 0.08 { return true; }
     }
     false
+}
+
+fn kartblad(n: i32, relief: fn(usize) -> Vec<u8>) -> Option<Gd<Image>> {
+    if !(1..=1024).contains(&n) { return None; }
+    let d = relief(n as usize);
+    Image::create_from_data(n, n, false, image::Format::RGB8, &PackedByteArray::from(d.as_slice()))
+}
+
+/// The island outline follows the walkable shoreline. Sample terrain colours
+/// inland from the rim with the same north-west light as the rest of the map.
+fn okort(i: usize) -> VarDictionary {
+    let (x, z, _, _) = OAR[i];
+    let mut strand = PackedVector2Array::new();
+    let mut ton = PackedColorArray::new();
+    for steg in 0..24 {
+        let v = Vec2::from_angle(std::f32::consts::TAU * steg as f32 / 24.);
+        let q = v * strandradie(i, v);
+        let p = q * 0.65;
+        let [r, g, b, _] = terrang::markfarg(o_marktyp(i, p), x + p.x, z + p.y);
+        let ljus = 0.78 - (v.x + v.y) * 0.17;
+        strand.push(Vector2::new(q.x, q.y));
+        ton.push(Color::from_rgb(r * ljus, g * ljus, b * ljus));
+    }
+    let galler: PackedVector2Array = vindbrunn(i).into_iter().chain(bryggbrunn(i))
+        .map(|p| Vector2::new(p.x, p.z)).collect();
+    vdict! { "strand" => &strand, "ton" => &ton, "galler" => &galler }
+}
+
+/// Only public destinations. Preserve elevation when a town lies below
+/// an island. Draw each shared stretch of an air route once.
+fn kartografi() -> VarDictionary {
+    let fasta = [
+        "Kite's End", "The Hem", "Sweetheel", "Tailwind Dock", "Lark's Bench", "Dewglass", "The Latch",
+        "Shard Five", "The Upper Belfry", "A Parliament of One", "The Kite Hospital", "Little Kettle",
+    ];
+    let mut namn = vec![""; OAR.len()];
+    namn[..12].copy_from_slice(&fasta);
+    namn[12..19].copy_from_slice(&karna::uppdrag::O_NAMN);
+    namn[19] = "The Tiller";
+    for (i, label) in karna::uppdrag::WAYSTOPS { namn[i as usize] = label; }
+    let mut streck = std::collections::BTreeSet::new();
+    for (i, led) in FLYGLEDER.iter().enumerate() {
+        if i < REDERIER.len() { namn[*led.last().unwrap()] = REDERIER[i]; }
+        for par in led.windows(2) { streck.insert((par[0].min(par[1]), par[0].max(par[1]))); }
+    }
+    let leder: VarArray = streck.into_iter().map(|(a, b)| varray![a as i32, b as i32].to_variant()).collect();
+    let oar: VarArray = OAR.iter().enumerate().map(|(i, &(x, z, y, r))| {
+        varray![namn[i], Vector2::new(x, z), y, r, &okort(i)].to_variant()
+    }).collect();
+    let kust: VarArray = YTTRE.iter().map(|ort| {
+        let q = |p: Vec2| Vector2::new(p.x, p.y);
+        varray![ort.ort, q(ort.mitt), ort.land, ort.leder[0], q(ort.mal(0)), ort.leder[1], q(ort.mal(1))].to_variant()
+    }).collect();
+    let kaj = hissar()[1].1;
+    // Source shelter and combat boundaries from the same rules as the server.
+    vdict! {
+        "kust" => &kust, "oar" => &oar, "leder" => &leder,
+        "kaj" => v3(kaj), "spegel" => hojd_under(0., 0.),
+        "byfred" => BY_FRED, "lafred" => karna::strid::LA_FRED,
+        "krig" => KRIG_R, "ficka" => FICKA_R,
+    }
+}
+
+/// The Underfold shows ground elevations without private discoveries.
+fn djupkarta(n: usize) -> Vec<u8> {
+    let mut bild = Vec::with_capacity(n * n * 3);
+    let steg = 8000. / n as f32;
+    let mut forra = vec![UNDER; n];
+    for j in 0..n {
+        let mut vanster = UNDER;
+        for (i, ovan) in forra.iter_mut().enumerate() {
+            let h = hojd_under(i as f32 * steg - 4000., j as f32 * steg - 4000.);
+            let ljus = (((*ovan + vanster) * 0.5 - h) / steg).clamp(-0.5, 0.5);
+            let f = ((h - UNDER) * 0.013 + 0.6 + ljus).clamp(0., 1.);
+            bild.extend([(31. + 33. * f) as u8, (32. + 86. * f) as u8, (59. + 66. * f) as u8]);
+            *ovan = h;
+            vanster = h;
+        }
+    }
+    bild
 }

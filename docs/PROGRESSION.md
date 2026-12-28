@@ -1,96 +1,96 @@
-# Progression · Vad tar jag med mig hem?
+# Progression · What do I bring home?
 
-**Föreslagen utvecklingskurva.** Det ska gå att se skillnad på två mantlar på torget i Leth. Den ena har tre sotiga lagningar och en klockkläpp i spännet. Den andra är sydd över sömmarna med blekt segelgarn. Båda kan ha samma försvar. Deras bärare har varit med om olika saker och kan visa en ny resenär olika vägar genom världen.
+**Proposed progression curve.** Two cloaks should look different in the market square in Leth. One has three sooty patches and a bell clapper in the clasp. The other has faded sail twine sewn over the seams. Both might offer the same defence. Their wearers have different stories and can show a new traveller different ways through the world.
 
-## P-01 · En växande kropp och en växande samling kunskap
+## P-01 · Growing stronger and learning more
 
-I [data.rs](../karna/src/data.rs) ger dagens progression en förbättring per tre insamlade enheter. Liv och ork växer länge. Verktygens kapacitet når en gräns vid fem portioner. I [serverns utdelning](../server/src/hjarta.rs) ger dessutom den första segern i varje instans och cykel framsteg. När världens yta växer måste spelet skilja på det spelaren hittat, den kroppsliga fördelen och värdet av en ny upptäckt. Annars belönar varje ny ö redan starka spelare med ännu större avstånd till gruppens nykomling.
+The current progression in [data.rs](../karna/src/data.rs) grants one improvement for every three units collected. Health and stamina keep growing for a long time. Tool capacity stops at five portions. [Server rewards](../server/src/hjarta.rs) also grant progress for the first victory in each instance per cycle. As the world expands, the game must distinguish what a player has found, the physical advantage it grants and the value of a new discovery. Otherwise every new island widens the gap between strong players and the newest member of the group.
 
-**Första förslaget för Sigh.** Behåll öppningen i dagens ordning. Ett fynd får ett unikt ursprung och ett tillfälle. Hittas samma föremål igen efter ny serverstart eller i ett överlappande landskapsavsnitt händer ingenting med kroppen. Att föra någon annan till fyndet är fortfarande värdefullt. Gästen gör en egen observation och kan i sin tur öppna vägen åt andra.
+**Initial proposal for Sigh.** Keep the current sequence of early gains. Give each find a unique origin and occasion. Rediscovering the same object after a server restart or in an overlapping section of terrain changes nothing about the player's body. Taking someone else to the find still matters. The guest makes an observation of their own and can open the way for others in turn.
 
-| Samlade framsteg | Hearts | Portioner per verktyg | Stamina | Vad spelaren kan pröva |
+| Total progress | Hearts | Portions per tool | Stamina | What the player can try |
 |---|---:|---:|---:|---|
-| 0–2 | 5 | 3 | 100 | Ta glöd med tången, flyga på uppvind och välja en landningsplats. |
-| 3–5 | 6 | 3 | 100 | En längre resa till fots utan att en mindre miss avgör allt. |
-| 6–8 | 6 | 4 | 100 | Bära en fjärde portion vatten till ett långt lyft vid gjuteriet. |
-| 9–11 | 6 | 4 | 120 | Ta den högre vägen, hämta en stång eller häng kvar vid en sidofena. |
-| 12–14 | 7 | 4 | 120 | Våga ta en farligare arbetsposition åt en vän. |
-| 15–17 | 7 | 5 | 120 | Spara en femte portion till återvägen genom passet. |
-| 18 och fler | 7 | 5 | 140 | Kroppens grundvärden har nått provgränsen. Nya fynd ger andra vägar, kunskap och hantverk. |
+| 0–2 | 5 | 3 | 100 | Pick up embers with the tongs, ride an updraft and choose a landing spot. |
+| 3–5 | 6 | 3 | 100 | Travel farther on foot without a minor mistake deciding everything. |
+| 6–8 | 6 | 4 | 100 | Carry a fourth portion of water for a long lift at the foundry. |
+| 9–11 | 6 | 4 | 120 | Take the higher path, fetch a pole or hang on to a side fin. |
+| 12–14 | 7 | 4 | 120 | Risk taking a more dangerous working position for a friend. |
+| 15–17 | 7 | 5 | 120 | Save a fifth portion for the return through the pass. |
+| 18 and above | 7 | 5 | 140 | Base attributes have reached the test cap. New finds yield other routes, knowledge and crafts. |
 
-Alla fem verktyg går att använda från början. Vid sex och femton frön ökar kapaciteten hos tången, flaskan, skopan och kondensatorn med en portion vardera. Den nya platsen ska fyllas vid en källa. Handbälgen tar alltid fri luft. Varken bälgens funktion eller möjligheten att bära flera verktyg kräver ett fynd.
+All five tools are usable from the start. At six and fifteen seeds, the tongs, flask, scoop and capacitor each gain capacity for one more portion. Fill the new space at a source. The hand bellows always draw ambient air. Neither working the bellows nor carrying multiple tools requires a find.
 
-Tabellen anger en föreslagen gräns för kroppens stridsstyrka i standardvärlden. Världens innehåll, upptäckter och befolkning har ingen motsvarande gräns. Skydd, tillfälliga hjärtan, lånad utrustning och resurskostnader mäts separat. En ny spelare med grundverktygen måste kunna utföra ett avgörande handgrepp i samtliga kärnmöten.
+The table proposes a cap on physical combat strength in the standard world. World content, discoveries and population have no corresponding cap. Measure protection, temporary hearts, borrowed equipment and resource costs separately. A newcomer with basic tools must be able to make a decisive move in every core encounter.
 
-**Vad händer vid fynd 19?** Spelaren ser i en spegling hur vattenlinjen gick före The Still Accord. På samma höjd en dagsmarsch bort finns en dold landningshylla. På hemvägen kan spelaren rita in den, sälja en avskrift eller sätta upp ett märke åt andra. Vid fynd 20 kan belöningen i stället vara en sång som ett djur besvarar eller en gjutteknik. Nya områden behöver lokala samband som motiverar resan också efter kroppens sista förbättring.
+**What happens at find 19?** A reflection shows the waterline before The Still Accord. A day's march away, a hidden landing shelf lies at the same height. On the way home, the player can map it, sell a copy or leave a marker for others. At find 20 the reward might be a song an animal answers or a casting technique. New areas need local connections that make the journey worthwhile beyond the last physical improvement.
 
-**Trycket i The Underfold.** Pröva tre tydliga djupband. För varje band inåt kan ett ordinarie hjärta förseglas efter ett hörbart tryckskifte och en synlig varning. Behåll minst två hela hjärtans kapacitet. En spelare med fem Hearts och 87 i hälsa som går in i andra bandet har alltså högst 60 i hälsa. Den som bara har 9 kvar behåller sina 9. En tryckficka öppnar alla platser igen utan att automatiskt fylla dem. Borrowed Heart ger en separat tillfällig plats och tar aldrig bort förseglingen. Håll isär ljus och säkerhet. En Coldwick på en pil eller ett lysande frö gör en väg synlig för båda sidor. Bara en utmärkt tryckficka ger skydd enligt S-02. Testa också att slocknad lykta, inloggning och ett byte av lager inte förseglar samma plats två gånger.
+**Pressure in The Underfold.** Test three distinct depth bands. Each band inward may seal one regular heart after an audible pressure shift and a visible warning. Keep at least two full hearts of capacity. A player with five Hearts and 87 health entering the second band therefore has at most 60 health. A player with only 9 left keeps those 9. A pressure pocket reopens every slot without automatically filling it. Borrowed Heart gives a separate temporary slot and never removes a seal. Distinguish light from safety. A Coldwick on an arrow or a glowing seed makes a path visible to both sides. Only a marked pressure pocket grants protection under S-02. Also test that an extinguished lantern, login and layer change cannot seal the same slot twice.
 
-**Migrering kräver beslut före kodändring.** Behåll tidigare totalt antal och vunna upptäckter. Beräkna härledda grundvärden vid inläsning av en kopia, dokumentera alla sänkta värden och låt ägaren återställa sin ursprungliga värld. Om äldre data bara innehåller ett totalvärde får inga specifika observationer eller titlar hittas på. Spelare ska kunna granska hur tidigare framsteg räknats. Se [AGANDE](AGANDE.md).
+**Decide on migration before changing the code.** Preserve previous totals and earned discoveries. Calculate derived base values when loading a copy, document all reductions and let owners restore their original worlds. If legacy data contains only a total, never invent specific observations or titles. Players must be able to review how past progress was counted. See [AGANDE](AGANDE.md).
 
-## P-02 · Utrustning, skolning och synlig skicklighet
+## P-02 · Equipment, training and visible skill
 
-**Två platser.** Kropp och hand kan blandas mellan alla fyra skolor. En tung kropp och en båge fungerar. När gruppen tar skydd kan personen lägga ned bågen och hämta en hammare. Redskap som hittas i miljön får bäras och användas direkt. Byte av utrustad rustning eller vapen kräver att spelaren kommit ur strid. Att ta fram ett annat verktyg med Tab fungerar även under strid. Allt som lagrats i världen, från en bunden sten till en brinnande bro, lever vidare vid bytet.
+**Two slots.** Body and hand equipment can mix across all four schools. Heavy armour and a bow work together. When the group takes cover, the player might put the bow down and pick up a hammer. Tools found in the environment can be carried and used immediately. Changing equipped armour or weapons requires the player to leave combat. Selecting a different tool with Tab works even in combat. Everything stored in the world, from a tied stone to a burning bridge, persists through the switch.
 
-**Fördjupning.** I hembyarnas verkstäder kan spelaren pröva samtliga skolor på lånade redskap. Första valet är fritt. Ett senare byte av aktiv skolning tar i första provet 60 sekunder vid en bemannad arbetsbänk och två enheter av en lokal råvara. Avbryt före sista momentet utan kostnad. Bekräfta ny skolning och materialåtgång i samma varaktiga händelse. Lärda grepp finns kvar i journalen. Att återvända kräver ingen ny utbildningsserie.
+**Advanced training.** Home village workshops let players try every school with borrowed tools. The first choice is free. In the first test, changing active training later takes 60 seconds at a staffed workbench and two units of a local material. Cancelling before the last step costs nothing. Commit the new training and material cost in the same persistent event. Learned techniques remain in the journal. Returning to a school requires no repeat of the training sequence.
 
-| Skola | Första prov | Fördjupning i spel | Synligt tecken på erfarenhet |
+| School | First trial | Advanced play | Visible sign of experience |
 |---|---|---|---|
-| Ward | Vänd ett anfall bort från ett lastdjur. | Fånga två skilda riktningar genom att byta stödpunkt och lämna en öppning åt laget. | Ett repat sköldbeslag med nitar från verket där slaget togs. |
-| Weaver | För ett moln över ett slocknat fält. | Överlämna en luftström mellan två spelare när en fysisk port stängs. | En stavring med två rörliga infattningar. |
-| Windshot | Skär ett vajande band från marken. | Följ en kastvind, träffa en rörlig låssprint och landa med ork nog att hämta en annan spelare. | En delad fjäder och ett synligt knutband på koger eller spjut. |
-| Steamer | Vänd en utspilld skopa till värme vid vadet. | Fördela en portion mellan två skydd, och undvik att förföljaren får del av molnet. | En skopa med delad pip och två olika emaljer. |
+| Ward | Turn an attack away from a pack animal. | Catch attacks from two different directions by shifting the point of support and leave an opening for the team. | A scratched shield fitting with rivets from the works where the blow landed. |
+| Weaver | Carry a cloud over an extinguished field. | Hand an air current from one player to another as a physical gate closes. | A staff ring with two movable settings. |
+| Windshot | Cut a swaying band from the ground. | Follow a gust, hit a moving locking pin and land with enough stamina to retrieve another player. | A split feather and a visible knotted band on quiver or spear. |
+| Steamer | Turn a spilled ladleful into warmth at the ford. | Share one portion between two shelters while keeping the pursuer out of the cloud. | A ladle with a split spout and two different enamels. |
 
-Fördjupningen får ge nya möjligheter med en användbar grundversion på lägre nivå. Kostnad och motdrag finns i [COMBAT](COMBAT.md). Ett moment som kräver två deltagare ska kunna delegeras vid ensamspel. En ny spelare får prova en roll i ett sällskap utan att ha genomfört skolans prov.
+Advanced training may open new possibilities while retaining a useful basic version at the lower level. See [COMBAT](COMBAT.md) for costs and counters. A task that takes two participants must allow delegation in solo play. New players may try a role in a party before completing that school's trial.
 
-### Tre hantverksgrader
+### Three grades of craftsmanship
 
-| Grad | Vägen dit | Handlingsvärde och pris |
+| Grade | Route to it | Use and cost |
 |---|---|---|
-| Plain | Lokalt trä och hemmets råvara. Låna en uppsättning på plats. | Pålitlig grundteknik, lätt att laga på vägen. |
-| Fine | Behåll föremålets historia vid ombyggnad. Tillför en annan regions råvara. | Välj en inriktning, exempelvis längre rep med högre vikt eller kortare rep med snabbare omtag. |
-| Deepforged | The Underfold levererar djupmaterial. Deltagande i en expedition, byteshandel eller köp kan ge tillgång. | Ett ytterligare sätt att använda verktyget med ett synligt villkor, exempelvis en böjlig sköldkant som fångar två snäva vinklar men tål mindre ramm. |
+| Plain | Local timber and the material of the home region. Borrow a set on site. | Reliable basic technique, easy to repair on the road. |
+| Fine | Preserve the item's history when rebuilding it. Add a material from another region. | Choose a specialisation, such as a longer, heavier rope or a shorter one allowing faster changes of grip. |
+| Deepforged | The Underfold supplies deep materials. Take part in an expedition, barter or buy them. | Another way to use the tool with a visible condition, such as a flexible shield rim that catches two narrow angles but withstands less ramming force. |
 
-Recept, material och namngivna föremål hör hemma i [ITEMS](ITEMS.md). De tolv namngivna vapnen och föremålen har en jämförbar styrkebudget med övrigt kvalificerat hantverk. Varje särskild egenskap måste gå att bedöma i minst två situationer där olika val vinner. En namngiven hammare som alltid är det bästa svaret tränger ut både smeden och spelarens omdöme.
+[ITEMS](ITEMS.md) covers recipes, materials and named items. The twelve named weapons and items have a power budget comparable to other skilled craftwork. Evaluate each special property in at least two situations where different choices win. A named hammer that is always the best answer crowds out both the smith and the player's judgement.
 
-**Igenkänning på avstånd.** På torget ska en spelare kunna känna igen skolan i kroppens och redskapets silhuett, berättelsen i förvärvsmärket och den aktuella risken i våt metall eller spänd båge. I ett slag försvinner små dekorationer före en signal om ett laddat vapen. Se [ART_DIRECTION](ART_DIRECTION.md).
+**Recognition at a distance.** In the square, players should recognise the school in the silhouette of the body and tool, the story in a mark of origin and the immediate risk in wet metal or a drawn bow. In battle, small decorations disappear before the signal of a charged weapon does. See [ART_DIRECTION](ART_DIRECTION.md).
 
-## P-03 · Vad en veteran får göra mot en ny spelare
+## P-03 · What a veteran can do to a newcomer
 
-I [strid.rs](../karna/src/strid.rs) jämförs redan beräknad styrka med en tolerans på fyra och den högre sidan får sin skada nedskalad. Efter en förändrad kurva får totalsumman av upptäckter aldrig användas som mått på stridsfarlighet. Mät aktuell kropp, utrustning och aktiva förstärkningar. Behåll högsta nyligen använda värde genom pågående strid för att förhindra att ett snabbt byte före träff ändrar bedömningen.
+[strid.rs](../karna/src/strid.rs) already compares calculated strength with a tolerance of four and scales down damage from the stronger side. After changing the curve, never use total discoveries as a measure of combat threat. Measure current physical attributes, equipment and active enhancements. Retain the highest recently used value through the current fight so a quick swap before impact cannot change the assessment.
 
-Följ [SOCIAL](SOCIAL.md) för skaderätt, skydd och märkning. Beräkna först möjligheten att angripa, sedan kombination och relativ styrka, sedan eventuell territoriell ändring. Kontrollera sist det verkliga utfallet. Ett helt friskt oskyldigt nybörjarmål på The Reach får inte dö av en enda direkt händelse från en veteran, även när kross, försvarsglapp och dominansbonus sammanfaller. Prova indirekt stöt, ramm och fall separat. Ett absolut skydd mot all terräng skulle ge fel incitament att hoppa från stup.
+Follow [SOCIAL](SOCIAL.md) for damage permissions, protection and marking. First determine whether an attack is permitted, then the combination and relative strength, then any territorial modifier. Finally check the actual outcome. A full-health, innocent beginner in The Reach must survive a single direct event from a veteran even when a shatter, a gap in defence and a dominance bonus coincide. Test indirect shocks, ramming and falls separately. Absolute protection against all terrain would give players the wrong incentive to jump off cliffs.
 
-| Jämförelse | Önskat utslag | Om resultatet uteblir |
+| Comparison | Desired outcome | If it falls short |
 |---|---|---|
-| Plain mot Deepforged, samma spelare och samma övningsmål i 60 s | Högst 20 % skillnad i ren skada med jämförbar mekanik och lika många träffar. | Sänk passiv skada och flytta värdet till villkorade handgrepp. |
-| Ny deltagare jämte erfaren grupp i The Bellfoundry | En vagnsbroms, kylning eller reflex från nybörjaren ändrar mätbart förloppet. | Gör uppgiften åtkomlig med grundverktygen och flytta fysisk placering innan ny utrustning läggs till. |
-| Veteran i regn mot en sämre utrustad skytt | Ledande metall har en påtaglig kostnad som kan förebyggas genom positionering. | Visa ledningsvägen bättre och pröva terrängen utan väder. |
-| Två identiska kroppar med 18 respektive 180 fynd | Samma maximal hälsa, ork och skaderätt vid identisk utrustning och situation. | Sök efter indirekt styrka från samlarpoäng och gamla bonusar. |
+| Plain against Deepforged, same player and same practice target for 60 s | At most 20% difference in raw damage with comparable mechanics and equal numbers of hits. | Reduce passive damage and shift the value to techniques that depend on the situation. |
+| New participant alongside an experienced group in The Bellfoundry | The newcomer braking a cart, cooling something or reflecting a beam measurably changes the sequence. | Make the task accessible with basic tools and adjust physical placement before adding equipment. |
+| Veteran in rain against a less well-equipped archer | Conductive metal has a tangible cost that positioning can prevent. | Show the conductive path more clearly and try the terrain without weather. |
+| Two identical bodies with 18 and 180 finds respectively | Same maximum health, stamina and damage permissions with identical gear and circumstances. | Look for indirect power from collection scores and legacy bonuses. |
 
-Det angivna procenttalet är en första balanshypotes för jämförbara redskap inom en skola. Mät även överlevnad, kontroll, träffsäkerhet, tid till räddning och transport av last. En skopa och en hammare ska inte tvingas lösa samma uppgift lika fort.
+The percentage is an initial balance hypothesis for comparable tools within a school. Also measure survival, control, accuracy, time to rescue and cargo transport. A ladle and a hammer need not solve the same problem equally fast.
 
-## P-04 · Kvällen efter den första segern
+## P-04 · The evening after the first victory
 
-En världsutandning öppnar en tidsrymd för återuppbyggnad och utforskning. I nästa cykel ligger hem, djur, skolning, kartkunskap, personliga saker och berättelser kvar. När faran återkommer ändras omständigheter, efterfrågan, väder och vägar. Alla nya vägar ska ha minst en synlig orsak på plats. Fysiskt förändrade byar ska kunna repareras. På en server som varit tom får en spelare inte återvända till en förstörd samling på grund av frånvaro.
+A world exhalation opens a period of rebuilding and exploration. Homes, animals, training, map knowledge, personal belongings and stories carry over into the next cycle. When danger returns, circumstances, demand, weather and routes change. Every new route must have at least one visible cause on site. Villages that change physically must be repairable. A player returning to a server that stood empty must never find a collection destroyed by absence.
 
-| Spelaren vill … | Ett möjligt långsiktigt mål | Bevis i världen |
+| The player wants to … | A possible long-term goal | Evidence in the world |
 |---|---|---|
-| utforska | Följ en gammal strandlinje från The High Drift till The Underfold. | Tre avtryck på samma lodlinje bildar en instruktion för att öppna ett slussverk. |
-| förvalta ett djur | Uppfostra ett friskt dragdjur som klarar en tidigare omöjlig kurva med last. | Selen bär tillverkarens märke och den nya vägen kan läras ut. |
-| leda ett sällskap | För fyra nya spelare genom The Last Lantern och få ut dem med obrunnen färdväg. | Lyktans glas bevarar ett mönster av träden som stod kvar. |
-| pröva en raid på nytt | Frigör Orrek medan samtliga arbetsbryggor överlever. Nästa gång, låt de två nedersta gå för att rädda hela gjutformen. | Två olika verkstadsminnen och en förändrad väg till Old Kettle. |
-| leva av handel | Få en karavan i hamn genom två folk som nyligen brutit ett avtal. | Lossningsplatsen visar den varutyp som åter blivit tillgänglig. |
-| spela på egen hand | Rita en passage och följ en sällsynt varelses spår med egna redskap. | En fältanteckning om ett faktiskt observerat beteende låter spelaren förutsäga nästa spår. |
+| explore | Follow an old shoreline from The High Drift to The Underfold. | Three impressions on the same vertical line form instructions for opening a sluice works. |
+| care for an animal | Raise a healthy draught animal that can round a previously impossible bend under load. | The harness bears the maker's mark and others can learn the new route. |
+| lead a party | Guide four newcomers through The Last Lantern and bring them out without burning the path. | The lantern glass preserves a pattern of the trees left standing. |
+| replay a raid | Free Orrek with all work platforms intact. Next time, sacrifice the two lowest to save the whole casting mould. | Two distinct workshop keepsakes and a changed route to Old Kettle. |
+| live by trade | Bring a caravan to port through the lands of two peoples who recently broke a treaty. | The unloading site displays the type of goods available again. |
+| play alone | Draw a passage and follow the tracks of a rare creature with personal tools. | A field note about behaviour actually observed lets the player predict the next track. |
 
-**Titlar kräver en berättelse.** *Keeper of the Wick* följer en obruten låga genom The Last Lantern. *Third Hand* ges för en räddad last där spelaren överlämnat ett lastbärande rep under drag. *The Unarmed Witness* hör till en avslutning i The Court of Hollow Kings där speglingarna gav upp vapnen. Kontrollera den underliggande händelsen. Närvaro, antal verktyg eller sista träff räcker aldrig. En titel ger varken ökad skada eller förtur i kö.
+**Titles need a story.** *Keeper of the Wick* follows an unbroken flame through The Last Lantern. *Third Hand* rewards saving a load by handing over a load-bearing rope under tension. *The Unarmed Witness* belongs to an ending in The Court of Hollow Kings where the reflections surrendered their weapons. Check the underlying event. Presence, tool count or the last hit alone never qualifies. A title grants neither extra damage nor queue priority.
 
-**Belöning med eget ansvar.** När flera räddar samma last får varje bidragande person ett eget berättelsebevis. En fysisk lastdel kan bara ha en ägare åt gången. Upprepade försök ska kunna ge nya vägar och vanliga material utan att ny valuta kan skapas genom att två vänner lämnar samma sak fram och tillbaka. Hantverksmärken följer föremålet vid handel. Titel och egen förstahandsobservation följer den som faktiskt deltog.
+**Individual credit for shared work.** When several people save the same load, each contributor receives a personal record of the story. A physical piece of cargo can only have one owner at a time. Repeat attempts can yield new routes and common materials, but two friends passing the same object back and forth must never generate new currency. Craft marks follow the object in trade. Titles and firsthand observations stay with the actual participants.
 
-## P-05 · Godkännande med människor och sparade världar
+## P-05 · Acceptance with people and saved worlds
 
-1. Börja med en tom värld. Testa en helt ny spelare ensam och därefter en annan ny spelare i ett erfaret sällskap. Anteckna vilken konkret hjälp deltagaren gav, vem som lade märke till den och om spelaren själv förstod varför den fungerade.
-2. Vid första besöket i Leth får deltagaren välja en förbipasserande och gissa varifrån ett synligt föremål kommer. Låt bäraren visa den faktiska händelsen. Om svaret alltid blir högre nivå saknas visuell berättelse.
-3. Prova en cykel med frånkoppling precis vid belöning, två samtidiga kistor, en världsvila medan en raid pågår och en äldre kopia med många fynd. Ingen fysisk sak får dubbleras eller tyst försvinna. Ingen tidigare upptäckt ska återkrävas för att delta.
-4. Fråga efter sista mötet vad spelaren själv vill göra nästa gång. Skriv ned två möjliga resor, varav en ska kunna påbörjas utan att invänta andra eller köpa något. Be spelaren återvända en annan dag och se vad hen faktiskt väljer.
-5. Redovisa avbrott, återvändsgränder och sådant gruppen valde bort. Ett stort antal spelade timmar säger för lite om en enda dyr ingrediens tvingade alla att göra om samma lätta strid.
+1. Start with an empty world. Test a complete beginner alone, then another newcomer with an experienced party. Record the concrete help the participant gave, who noticed and whether the player understood why it worked.
+2. On their first visit to Leth, have the participant choose a passer-by and guess where a visible item came from. Let the wearer show what actually happened. If the answer is always a higher level, the visual storytelling is missing.
+3. Test a cycle with a disconnect exactly at reward time, two simultaneous chests, a world rest during a raid and a legacy copy with many finds. No physical item may duplicate or silently disappear. Participation must never require earning an old discovery again.
+4. After the last encounter, ask what the player wants to do next time. Write down two possible journeys, one of which can begin without waiting for others or buying anything. Ask the player to return another day and see what they actually choose.
+5. Report interruptions, dead ends and what the group chose to skip. Long playtime tells us little if a single expensive ingredient forced everyone to repeat the same easy fight.

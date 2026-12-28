@@ -1,75 +1,75 @@
-# Veyr · Det man hör innan man ser
+# Veyr · What you hear before you see
 
-*En klocka slår uppe i molnen. En man i Old Kettle håller kvar brödspaden i luften en sekund. När han lägger ner den klingar det under golvet.*
+*A bell strikes up in the clouds. A man in Old Kettle holds his bread peel in the air a second longer. As he puts it down, something rings beneath the floor.*
 
-**Ljudregi för etapp 1.5.** Börja med [SC-01–03](SCREENPLAY.md), [bilderna A–B](STORYBOARD.md) och [G-03](GAME_DESIGN.md). Scenen här ovanför är en lyssningsövning. Mannen kan vara på annat håll. Kläppen kan vara borttagen. Svaret underifrån måste få utebli.
+**Sound direction for stage 1.5.** Begin with [SC-01–03](SCREENPLAY.md), [frames A–B](STORYBOARD.md) and [G-03](GAME_DESIGN.md). The scene above is a listening exercise. The man might be elsewhere. Someone might have removed the clapper. The answer from below must be allowed to fall silent.
 
-## SD-01 · Tre avstånd
+## SD-01 · Three distances
 
-Sätt någon som aldrig sett spelet med ryggen mot skärmen. Låt henne skilja det hon bär från det hon står på och det hon kan gå till. Vänd henne sedan mot skärmen, stäng av ljudet och gör om provet med en annan väg.
+Seat someone who has never seen the game with her back to the screen. Ask her to distinguish what she is wearing from what she is standing on and what she could walk to. Then turn her towards the screen, mute the sound and repeat the test along a different route.
 
-| Avstånd | Källa i den första minuten | Vad som ändrar den | Vad ögat kan läsa |
+| Distance | Source in the first minute | What changes it | What the eye can read |
 |---|---|---|---|
-| Intill huden | Ett andetag, en ärm mot gräs, sulan som lossnar från fuktig jord | Avbruten rörelse, packning, våt tygkant | Handens grepp, vatten som följer med, axeln som sjunker |
-| Inom kasthåll | Små stenar i en kö, en korgbotten, vatten vid brofästet | En sten försvinner, en korg lyfts, en kropp hejdar strömmen | En tom plats, spänt handtag, en växande virvel |
-| På andra sidan | En kläpp med lång efterklang och en mycket mörkare klang nedifrån | Upphängning, öppet schakt och tryck i lägre rum | Vajern gungar, löv lyfter vid gallret, damm rör sig i en fog |
+| Against the skin | A breath, a sleeve brushing grass, a sole coming free of damp earth | An interrupted movement, a pack, a wet hem | The grip of the hand, water clinging to it, a shoulder settling |
+| Within throwing distance | Small stones in a line, the bottom of a basket, water at the foot of the bridge | A stone disappears, a basket rises, a body checks the current | An empty space, a taut handle, a growing eddy |
+| On the far side | A clapper with a long decay and a much deeper note from below | The suspension, an open shaft and pressure in lower rooms | The cable sways, leaves lift by the grate, dust moves in a joint |
 
-Börja nära. Under den första inandningen på svart räcker en enda fågel för att ge avstånd. När spelaren hoppar över anslaget stannar andningen med en kort mjuk avtoning. Fågeln får fortsätta om den finns där. Den som kommer tillbaka ska kunna höra regn, en förtöjning som slår eller andra spelare i stället. Inget startljud får lära spelaren att vänta på tillstånd att gå.
+Begin close. During the first breath over a black screen, one bird is enough to give a sense of distance. If the player skips the opening, fade the breath out gently and quickly. The bird can carry on if it is there. Returning players might hear rain, a knocking mooring line or other players instead. No sound at the start should teach players to wait for permission to move.
 
-## SD-02 · Klockan som instrument för undersökning
+## SD-02 · The bell as an instrument of inquiry
 
-Spela in tre versioner av **B4** med samma lyssnare på samma plats. Skillnaden ska följa vad handen gjorde.
+Record three versions of **B4** with the same listener in the same position. The differences should follow from what the hand did.
 
-1. Repet sträcks. Fibrerna knäpper när lasten tar i, trissan går runt. Kläppen når aldrig godset. Ge oss tiden efter det missade slaget.
-2. En kastad skopa träffar kanten. Kort plåtljud, en ojämn kroppston, ett andra skrap om skopan studsar. Fysiken får skilja den här träffen från kläppens tunga anslag. Klockan tillhör ingen särskild lösning.
-3. En jämn vind håller kläppen mot ena sidan. Kväv utklingningen vid kontakt. När vinden vänder kan kläppen korsa klockan igen. Bara om svängningen når den nedre anordningen svarar den.
+1. The rope tightens. Fibres creak as the load bites and the pulley turns. The clapper never reaches the metal. Give us the time after the missed strike.
+2. A thrown scoop hits the rim. A short metallic clank, an uneven note from the body, a second scrape if the scoop bounces. Let physics distinguish this impact from the heavy strike of the clapper. The bell belongs to no single solution.
+3. A steady wind holds the clapper against one side. Dampen the ringing on contact. When the wind turns, the clapper can cross the bell again. The lower mechanism answers only if the vibration reaches it.
 
-Skilj ekot från en andra ljudkälla. Ett eko avtar när spelaren går bort från väggen. Den undre klockan blir starkare när man klättrar mot den. Låt ett stängt trälock ta bort anslagets skarpa kant och behåll det som fortplantas genom berget. Öppna locket under en pågående klang. Tonen fortsätter där den befinner sig. När gruppen lyfter ur kläppen hörs fortfarande rep och vind.
+Distinguish an echo from a second source. An echo fades as you move away from the wall. The lower bell gets louder as you climb towards it. A closed wooden hatch can take the sharp edge off the attack while preserving what travels through the mountain. Open the hatch while the note is ringing. The note continues from its current point in the decay. When the party lifts out the clapper, rope and wind remain audible.
 
-**Vid händerna.** Synkronisera lädrets knarr med bälgens hoptryckning. Luftljudet kommer ur pipen och metallklangen uppstår först vid anslag. Låt en användning av glödtången börja med tångens klick. Vattnet i en flaska slår mot glas, snö skrapar mot skopan och laddningen knäpper vid kondensatorns stift. Ett tomt redskap kan skramla utan att ge ett annat ljud längre bort. Spela samma handling under löpning. Kroppens flämtningar följer ansträngningen även när båda händerna är fria.
+**At the hands.** Synchronise the creak of leather with compression of the bellows. Air sounds at the nozzle and metal rings only on impact. Start the ember tongs with the click of the jaws. Water in a flask hits glass, snow scrapes against the scoop and charge snaps at the pins of the capacitor. An empty tool may rattle without causing a second sound farther away. Repeat the action at a run. The body's panting follows exertion even with both hands free.
 
-**På stranden.** En Pibble skjuter en våt sten med två korta tassrörelser. Den första skrapar, den andra ger ett hårt klick mot grannstenen. En sten i mossa ger knappt något klick. Låt spelaren själv upptäcka att det fattas ett ljud. En djurikon som plingar vid varje förflyttning skulle förstöra skämtet.
+**On the shore.** A Pibble pushes a wet stone with two short strokes of its paws. The first scrapes, the second makes a hard click against the neighbouring stone. A stone in moss barely clicks at all. Let players notice the missing sound for themselves. An animal icon that chimes at every move would spoil the joke.
 
-## SD-03 · Hem som går att känna igen genom en stängd dörr
+## SD-03 · Homes you can recognise through a closed door
 
-| Plats och bild | Vardagen | Väderskifte eller förlust | När man återvänder |
+| Place and frame | Daily life | Change of weather or loss | On returning |
 |---|---|---|---|
-| Kite's End · A4, B3 | En vinsch går trevande mot lasten. Frukt rullar i en trälåda. | Duken slår över till andra sidan när vindriktningen vänder. | En ny söm ger kortare slag. En tom plats bevarar bara vinden. |
-| Old Kettle · D1–4 | Ved som säckar ihop, en sikt mot handlov, två pannor som svarar över gården. | Mjölet lägger sig på ett galler. Draget visslar tunnare tills det täpps till. | En hel återlämnad kläpp ändrar byns kallelse enligt D-02. Med gjutmönstret får pannan fortsätta. |
-| Brindlewick · E1–4 | Pålverk under golvet, krita mot en dörr och årtullar i olika höjd. | Vid högvatten tappar skrapet sin hårda kant. Bubblorna fortsätter åt ytan. | När en stol åter blir upptagen knarrar just den brädan. Räkna inga osynliga barn. |
-| Crow's Rest · F1–4 | Klor på räcket, vedträ som delar sig, stickat tyg över en stol. | Snön tar bort gårdens små ljud. En spricka i isen färdas förbi lyssnaren. | En utebliven gäst kan höras genom att bara en mugg ställs ned. |
-| Tavara · G1–4 | En rörmakare provar en fog. Djur i rörelse fyller resten av rummet. | Flocken tystnar fläckvis kring den första laddningen. Regnet flyttar gränsen för torr mark. | En ändrad led flyttar klövarna till ett annat vad. Rören kan ligga kvar. |
-| Leth · J1–3 | Hampa mot trä, vikter på sten, en kö som rör sig över två kajer. | En knuten lina slits av nära den som håller den. | Ett brutet löfte ger annan trafik om handeln verkligen ändrades. Hela staden får ingen gemensam skräcksignal. |
-| Old Survey och The Underfold · M4, N | Tre öppna rör och ett fjärde som ännu är tyst. Lyssna på utblåset från sidan. | Öppna en förbindelse. Damm faller långt innan korgen når bottnen. | Följ vatten mot en tryckficka. Ge örat en vila nära lägret, även under en pågående världshändelse. |
+| Kite's End · A4, B3 | A winch tentatively takes the load. Fruit rolls in a wooden crate. | The canvas snaps across as the wind changes direction. | A new seam shortens the beats. An empty place keeps only the wind. |
+| Old Kettle · D1–4 | Firewood settling, a sieve tapping a wrist, two pans answering across the yard. | Flour settles on a grate. The whistle of the draught thins until the grate clogs. | Returning the clapper intact changes the village call as described in D-02. With the casting pattern, the pan keeps its job. |
+| Brindlewick · E1–4 | Pilings beneath the floor, chalk on a door and rowlocks at different heights. | High water softens the hard edge of the scraping. Bubbles continue to the surface. | When a chair is occupied again, that particular floorboard creaks. Never count invisible children. |
+| Crow's Rest · F1–4 | Claws on the rail, a log splitting, knitwear sliding over a chair. | Snow takes away the small sounds of the yard. A crack in the ice travels past the listener. | One mug set down on its own can tell us a guest failed to arrive. |
+| Tavara · G1–4 | A pipemaker tests a joint. Animals in motion fill the rest of the space. | Patches of the herd fall silent around the first charge. Rain moves the boundary of dry ground. | A change of route takes the hooves to a different ford. The pipes may stay where they were. |
+| Leth · J1–3 | Hemp against wood, weights on stone, a queue moving across two quays. | A knotted line tears near the person holding it. | A broken promise changes the sound of traffic if trade really changed. Never give the entire city a shared alarm of dread. |
+| Old Survey and The Underfold · M4, N | Three open pipes and a fourth still silent. Listen to the outflow from the side. | Open a connection. Dust falls long before the basket reaches the bottom. | Follow water towards a pressure pocket. Give the ear a rest near camp even during a world event. |
 
-**Under vatten.** Skilj ljud genom stolpen i handen från ljud på andra sidan ytan. Låt en spricka i ett båtskrov höras i greppet och följas av bubblor. Vid uppstigning återkommer luftljuden när öronen passerar ytan. Kameran kan redan vara ovanför. En snabb våg vid huvudet får inte slå av och på hela mixen.
+**Underwater.** Distinguish sound transmitted through a post in the hand from sound on the other side of the surface. Let a crack in a boat hull come through the grip, followed by bubbles. On ascent, sounds carried through air return as the ears break the surface. The camera may already be above it. A quick wave at head height must never switch the entire mix off and on.
 
-## SD-04 · Tid att hinna svara
+## SD-04 · Time to respond
 
-| Källa | Varsel i reglerna | Hörbar förberedelse | Likvärdig läsning utan ljud |
+| Source | Warning in the rules | Audible preparation | Equivalent information without sound |
 |---|---|---|---|
-| Burst Pod · C-06 | Minst 1,2 s efter aktivering | Tre torra klick mot ett växande pys. Vid tömning går pyset över i läckage. | Darr, växande sken och synlig ventil. |
-| Spegeln · D-02, K1 | 1,5 s | Ett strävt fräs vandrar längs kanten. | Ljuset löper längs samma kant. Visa vart reflexen tar vägen. |
-| Larmet · D-04, K3 | 1,8 s | Fågeln bryter. En vakt drar in luft. | Handen höjs, näbben stängs, bröstet lyfter. |
-| Urladdning · D-10, G3 | 2 s | Små knäppningar flyttar sig längs ledaren före stöten. | Päls och fanor reser sig. Visa även torra avbrott i kedjan. |
-| Knäfall · D-11, O1 | Börja spelprovet med 18 s på knä | En lång suck, sedan glider stenen mot stödet inför uppresningen. | Axeln sjunker och fingrarna tar spjärn. En löst hängande lina visar när vikten återvänder. |
+| Burst Pod · C-06 | At least 1.2 s after activation | Three dry clicks over a growing hiss. As the pod empties the hiss becomes a leak. | Tremors, a growing glow and a visible valve. |
+| Mirror · D-02, K1 | 1.5 s | A rough sizzle travels along the edge. | Light runs along the same edge. Show where the reflection goes. |
+| Alarm · D-04, K3 | 1.8 s | The bird breaks off. A guard draws breath. | A hand rises, a beak closes, a chest lifts. |
+| Discharge · D-10, G3 | 2 s | Small snaps travel along the conductor before the jolt. | Fur and banners rise. Show dry breaks in the chain as well. |
+| Kneeling · D-11, O1 | Start playtesting with 18 s on one knee | A long sigh, then stone slides against its support in preparation for standing. | The shoulder drops and the fingers brace. A hanging line shows when the weight returns. |
 
-Räkna från den faktiska förberedelsen i simuleringen. Mät också när klienten kunde uppfatta den under fördröjning. Ett sent paket får aldrig ge ett falskt löfte om en hel ny varningstid. Visa återstående fas direkt och redovisa den förlorade tiden i provet. Låt en avbruten handling sluta höras. Skapa inget skott för att en ljudfil råkar nå sitt slut.
+Measure from the actual start of preparation in the simulation. Under latency, also measure when the client could perceive it. A late packet must never promise a fresh warning period. Present the remaining phase immediately and report time lost in the test. Silence an interrupted action. The end of an audio file cannot trigger a shot.
 
-## SD-05 · När för många vill höras
+## SD-05 · When too many want to be heard
 
-**Först** kommer akut fara som angår lyssnaren och ljudet av det egna greppet som håller på att ge vika. Därefter kommer den andra änden av ett gemensamt rep, en direkt tilltalande röst, nästa vägval och till sist omgivningen. Bevara ett riktat tecken från en verklig fara bakom ryggen även när 200 personer framför spelaren svingar vapen. Slå ihop avlägsna steg till en föränderlig massa per riktning. Avlägsna ljud tappar sina detaljer först. Ett skott i ett annat rum kan förbli ohörbart.
+**First** come immediate dangers to the listener and the sound of the listener's own grip about to give way. Next come the far end of a shared rope, a voice addressing the listener, the next choice of route and finally the surroundings. Preserve a directional cue from a real threat behind the player even when 200 people in front are swinging weapons. Combine distant footsteps into a changing mass for each direction. Distant sounds lose detail first. A shot in another room can remain inaudible.
 
-Låt repliker avbrytas vid flykt, drunkning eller nytt besked. Om Nella själv avbryter sig ska textningen sluta där hennes mening tog slut. Erbjud talarnamn, storlek, kontrast, visuell riktning och valbara miljötexter på båda språken. Exempel på samma iakttagelse är *Rep spänns ovanför till vänster* och *Rope tightening above to the left*. I mono bär rytmen och bilden avståndet. Ingen text får röja ett aktörsnamn, ett dolt uppdrag eller en position som spelarens sinnen saknar stöd för. Respektera S-02 även när någon kastar lockbeten mot skyddade spelare.
+Let flight, drowning or new information interrupt speech. If Nella cuts herself off, end the subtitles where she stopped speaking. Offer speaker names, adjustable size and contrast, visual direction and optional English environmental captions such as *Rope tightening above to the left*. In mono, rhythm and the picture carry distance. Captions must never reveal an actor's name, a hidden quest or a location beyond what the player's senses can establish. Respect S-02 even when someone throws decoys at protected players.
 
-**Musikalisk riktning.** Låt en plats först visa sitt arbete. Ge senare en gles, nyskriven musikalisk färg åt en lång resa, ett avbrott i regnet eller en människa som valt att stanna kvar. Lämna utrymme för en hel överfart utan musik. Undvik att musiken avslöjar ett bakhåll före världen. När det sista bandet släpper ska den korta tystnaden i G-06 lämna plats åt luft genom sten. Behåll livsviktiga signaler. Den som upplever händelsen i en annan trakt hör den i en lokal källa, exempelvis ett öppet spjäll. Spara fanfaren. När en sked slår mot en skål i P3 räcker det att fler skedar följer efter.
+**Musical direction.** Let a place show its work first. Later, give a long journey, a break in the rain or a person who has chosen to stay a sparse touch of original music. Leave room for an entire crossing without music. Avoid giving away an ambush through music before the world reveals it. When the final band comes loose, the short silence in G-06 should leave room for air moving through stone. Keep vital signals audible. A player in another region hears the event through a local source such as an open damper. Save the fanfare. When a spoon taps a bowl in P3, all it takes is for more spoons to follow.
 
-## SD-06 · Från regel till högtalare
+## SD-06 · From rule to speaker
 
-På basversionen skapar [ljud.rs](../klient/src/ljud.rs) ljuden i kod. [ljud.gd](../spel/skript/ljud.gd) spelar dem i rummet eller nära lyssnaren och har bussarna Musik och Ljud. Behåll möjligheten att spela utan nät och att sänka musiken separat. Följande är förslag för nästa bygge.
+In the base version [ljud.rs](../klient/src/ljud.rs) creates the sounds in code. [ljud.gd](../spel/skript/ljud.gd) plays them in space or close to the listener through the music and sound buses. Keep offline play and separate control of music volume. The following are proposals for the next build.
 
-- Ge varje följd en stabil identitet över cellbyten. Knyt ett lokalt förutsett grepp till en avsikt. När servern bekräftar samma grepp, behåll ljudet som redan spelas. Vid avslag tona bort friktionen. Bekräfta sprucken metall, utdelad skada och brutna avtal först när världen gjort det.
-- Låt en öppen ventil ha ett pågående tillstånd. En nytillkommen spelare får höra den nuvarande strömmen. Hon ska slippa den gångna timmens öppningar. När origo flyttas, flytta lyssnare och källor tillsammans före beräkning av relativ hastighet.
-- Beräkna vad Velket kan höra ur händelser och material på servern. Spelarens volym, tappade ljudkanaler och hörlurar får aldrig ändra vakternas beteende. Jämför samma kast med avstängda högtalare.
+- Give each consequence a stable identity across cell boundaries. Associate a locally predicted grip with an intention. When the server confirms the same grip, keep the sound already playing. On rejection, fade out the friction. Confirm cracked metal, damage dealt and broken contracts only after the world does.
+- An open valve has an ongoing state. A new arrival hears the current flow without having to hear the past hour's openings. When rebasing the origin, move listener and sources together before calculating relative velocity.
+- Calculate what Velket can hear from events and materials on the server. Player volume, dropped audio channels and headphones must never affect guard behaviour. Compare the same throw with speakers muted.
 
-**Lyssningsprov.** Kör B4, K3, G3 och O4 med hörlurar, små högtalare, mono, dämpad dynamik och helt tyst. Byt plats med en annan spelare mitt under försöket. Anteckna vilken källa personen pekade ut, vad hon gjorde före kontakten och om hon kunde beskriva en annan väg. Jämför med serverns händelser, vilka ljud som faktiskt spelades och en inspelning med textning. Försök igen med regn, folkmassa, cellbyte och avbruten dialog. Lägg beläggen hos [EC](EXPERIENCE_CONTRACTS.md) och [GOAL](GOAL.md).
+**Listening test.** Run B4, K3, G3 and O4 with headphones, small speakers, mono, reduced dynamics and complete silence. Swap places with another player halfway through. Record which source the listener identified, what she did before contact and whether she could describe another route. Compare with server events, the sounds actually played and a captioned recording. Repeat with rain, a crowd, a cell crossing and interrupted dialogue. File the evidence with [EC](EXPERIENCE_CONTRACTS.md) and [GOAL](GOAL.md).

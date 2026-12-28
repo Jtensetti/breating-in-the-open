@@ -1,59 +1,59 @@
-# Att se vinden
+# Seeing the wind
 
-På väg uppför backen ser man hur gräset viker sig. Nära krönet syns en röd flagga på andra sidan. Till sist kommer ett helt hav. När kameran följer spelarens blick genom de tre avstånden har landskapet gjort jobbet.
+On the way up the hill you see the grass bend. Near the crest you glimpse a red flag on the far side. Then a whole sea comes into view. When the camera follows the player's eye through those three distances, the landscape has done its job.
 
-Den visuella grunden finns i [ART_DIRECTION](ART_DIRECTION.md). Referenser nedan avser [bilder A1–R4](STORYBOARD.md). Varje bild är ett tänkbart utsnitt av en pågående värld. Behåll riktning, skala och orsak. Låt kamera och ljus följa det som händer, även om den bästa bilden då uppstår någon annanstans.
+[ART_DIRECTION](ART_DIRECTION.md) sets the visual foundation. The references below point to [frames A1–R4](STORYBOARD.md). Each frame is one possible view of a world in motion. Preserve direction, scale and cause. Let camera and light follow events, even when the best picture happens somewhere else.
 
-## CAM-01 · Spelarens rätt till sin blick
+## CAM-01 · The player's right to look
 
-| Situation | Första provvärde för 16∶9 | Det vi försöker behålla | Avbrott |
+| Situation | First test setting for 16∶9 | What we want to keep in view | Breaking away |
 |---|---|---|---|
-| A1–A3, valbar inledning | Börja ca 18 cm från gräset. Blickhöjd följer uppresningen. Låt handbilden bli kort om spelaren rör sig. | Droppen, lövet och en antydan till fjärran höjd. | Första avsiktliga rörelsen ger fri blick. Överhoppning börjar direkt i spelkameran. |
-| Gång | 62° vertikalt synfält, sikthöjd 1,45 m, bomlängd 3,6 m, 0,38 m i sidled. | Fötter, två möjliga underlag och ett avlägset mål får plats. | Spelaren kan hålla blicken bakåt och springa åt ett annat håll. |
-| Klättring | 3,1 m, välj fri sida av väggen. Sök sikte mellan skuldrorna och nästa grepp. | Händer, närmaste fot och räddningsyta. | Ett fall lämnar horisonten stabil. Visa fallriktning genom kroppen. |
-| Skytte | Dra in till 1,7 m över vald axel. Prova 48° vertikalt under medvetet sikte. | Första hindret, rörelseriktning och vart pilen faktiskt kan gå. | Växla axel. Släpp sikte utan att vrida spelarens kurs. Stäng av zoom helt. |
-| C2–C4, flykt | 4,8 m bakom bålen. Låt vingen ha utrymme uppåt och landningen synas i nedre tredjedelen. | Vindkant, sidledsdrift, skugga och avstånd till marken. | Ingen obligatorisk lutning eller fartzoom. Vänd kameran fritt under glidning. |
-| I2–I4, större kropp | Utgå från förarens eller passagerarens egen greppunkt. Öka avståndet efter kroppens bredd upp till fri terräng. | Nästa steg och ytan för avhopp. | Passageraren äger sitt sikte. Vid avhopp följs den egna kroppen även om bäraren dyker. |
-| O1–O4, koloss | Behåll närkamera. Prova 5–7 m på öppen mark, vanlig klätterkamera på kroppen. | Separera de fyra banden från silhuett, fingrar och grepp. | Ingen obligatorisk segeråkning. Pågående fall, grepp och order fortsätter. |
+| A1–A3, optional opening | Start about 18 cm above the grass. Raise the viewpoint as the player stands. Shorten the shot of the hand if the player moves. | The droplet, the leaf and a hint of height in the distance. | The first deliberate movement frees the camera. Skipping goes straight to the gameplay view. |
+| Walking | 62° vertical field of view, aim height 1.45 m, boom length 3.6 m, lateral offset 0.38 m. | Feet, two possible surfaces underfoot and a distant destination. | Players can keep looking back while running in another direction. |
+| Climbing | 3.1 m, on the clear side of the wall. Find a sightline between the shoulders and the next hold. | Hands, the nearer foot and a surface to catch a fall. | Keep the horizon steady during a fall. Let the body show the direction. |
+| Shooting | Pull in to 1.7 m over the chosen shoulder. Try 48° vertically while deliberately aiming. | The first obstruction, direction of travel and where the arrow can actually go. | Switch shoulders. Release aim without turning the character off course. Allow zoom to be disabled entirely. |
+| C2–C4, flight | 4.8 m behind the torso. Leave space above the wing and keep the landing in the lower third. | The edge of the wind, lateral drift, shadow and distance to the ground. | Banking and speed zoom are optional. The camera can turn freely while gliding. |
+| I2–I4, a larger body | Start from the driver's or passenger's own handhold. Pull back with the width of the body as far as the terrain allows. | The next step and a place to dismount. | Passengers control their own aim. On dismount, follow the player's body even if the carrier dives. |
+| O1–O4, colossus | Stay close. Try 5–7 m in open terrain and the regular climbing camera on the body. | Distinguish the four bands from the silhouette, fingers and holds. | No compulsory victory sweep. Falls, grips and orders already in progress continue. |
 
-Alla tal ovan är förslag i meter och vertikala grader. Ställ in synfält och känslighet oberoende. Behåll vald horisont och skala över 16∶10, 21∶9 och fönster med annan proportion. Kontrollera särskilt 1280 × 720, 1280 × 800 och 1920 × 1080. Undvik att automatiskt fylla breda skärmar med fler gränssnittselement.
+All figures above are starting points in metres and vertical degrees. Adjust field of view and sensitivity independently. Keep the chosen horizon and scale across 16∶10, 21∶9 and other window shapes. Check 1280 × 720, 1280 × 800 and 1920 × 1080 in particular. Avoid automatically filling widescreen space with extra interface elements.
 
-**Kollision.** Låt kamerans volym följa en svept bana från ett fritt bröstankare. Dra in före kontakt med sten och återgå mjukt när det finns plats. Kontrollera även svängen mellan två godkända lägen. Små blad nära linsen får tunnas ut. En massiv vägg förblir ogenomskinlig. Om arm, front eller pilbana blockeras av ett räcke ska det synas även med överaxelkamera. Inget i kamerans placering får ge ett skott från utsidan av väggen.
+**Collision.** Sweep the camera volume along a path from an unobstructed chest anchor. Pull in before touching stone and ease back when space opens. Also check the arc between two valid positions. Small leaves near the lens can fade. A solid wall stays opaque. If a railing obstructs the arm, front of the body or arrow path, the player should see it even over the shoulder. Camera placement must never allow a shot to originate outside the wall.
 
-**Särskilt prov.** Backa mot en rörlig stenvägg, byt axel medan en ryttare passerar och slå upp kartan på väg från tak till mark. Stäng kartan i fallet. Spelarens senaste avsiktliga riktning ska kunna återtas utan ett hopp genom väggen. Begränsa kamerans egen återcentrering under styrning. Erbjud helt manuell centrering och separat reglage för rörelse, skakning och zoom.
+**Special test.** Back up to a moving stone wall, switch shoulders as a rider passes and open the map on the way from roof to ground. Close it in mid-fall. The player should be able to resume the last deliberate direction without a jump through the wall. Limit automatic recentring during player input. Offer fully manual centring and separate controls for motion, shake and zoom.
 
-## CAM-02 · Fyra sätt att komponera ett vägval
+## CAM-02 · Four ways to frame a choice of route
 
-1. **A4, en gaffel.** Bäckens kontur går tvärs över bilden. Den ljusa vägen passerar porten medan en smalare löper genom skuggan vid stånden. Håll de två stigarnas första steg synliga i normal ögonhöjd. Ett stängt stånd eller en vagn får skapa en tredje väg via bryggan.
-2. **C3, en kant.** Följ det närmaste mörka basaltpartiet med blicken. Mjuk blå himmel öppnar sig mellan rot och berg. En enskild vit vinge visar avståndet. Plocka bort allt smått i bakgrunden och pröva om öppningen fortfarande ser tillräckligt stor ut.
-3. **E1–E4, en annan höjd.** Låt samma kajkant ha övervatten, vattenlinje och en undervattenssida. Dörrknackaren och kritstrecket hjälper ögat genom brytningen. Undvik heltäckande grumling när spelaren tittar genom två decimeter vatten. Vid dyk får gränsen passera genom bilden.
-4. **J4, många människor.** Håll närmaste försvarare stora nog att läsa vinkel på skölden. Låt öppningarna mellan leden vara bredare än en kropp. Flaggan visar vem som har vägen, sammanhängande färgrytmer visar massan. En sårad kamrat, en projektil och en fri reträttväg ska gå att urskilja även på lägsta grafik.
+1. **A4, a fork.** The brook cuts across the frame. The bright road passes the gate while a narrower path runs through the shade of the stalls. Keep the first few steps of both paths visible at normal eye level. A closed stall or a cart can create a third way around via the jetty.
+2. **C3, an edge.** Follow the nearest dark stretch of basalt with your eye. Soft blue sky opens between root and mountain. A single white wing gives the distance. Remove all the small background details and check whether the gap still looks wide enough.
+3. **E1–E4, a different height.** Give the same quay edge an upper face, a waterline and a submerged side. The door knocker and chalk mark guide the eye through the refraction. Avoid a blanket of murk when the player looks through twenty centimetres of water. On a dive, let the boundary pass through the frame.
+4. **J4, a crowd.** Keep the nearest defenders large enough to read the angle of a shield. Leave gaps wider than a body between ranks. The flag shows who holds the road. Repeated bands of colour show the size of the force. A wounded companion, a projectile and a clear way out should remain distinct even at the lowest graphics setting.
 
-## CAM-03 · Dygnet får färga platsen
+## CAM-03 · Let the hour colour the place
 
-| Område | Tidig dag | Oväder eller natt | Kännetecken när färgen försvinner |
+| Area | Early day | Storm or night | What remains recognisable without colour |
 |---|---|---|---|
-| Kite's End | Vitt sidoljus mot mörk bladundersida, gyllene fläktar och svala skuggor. | Våt kalksten fångar långa reflexer från arbetslyktor. Segeldukens skugga passerar över marken. | Det öppna mellanrummet under klockan, bronsbågen över bäcken. |
-| Old Kettle | Ljusa blommor mot sot. Ugnarna syns redan i sol. | D4. Röd lykta syns i två pölar med skilda krusningar. Stängd ugn ger kallare gränd. | Skorstensrad, mjölstråk, vagnsspår. |
-| Brindlewick | E1. Tre lagers djup i speglingen, en ljus vattenkant mot tjära. | Lyktorna sitter lågt vid dörrarna på båtarna. Vid högvatten knyts de upp. | Dubbla taklinjer, hängande tyg och horisontell krita. |
-| Crow's Rest | F1. Snön är blå på läsidan. Värme syns i mörka tunna fönster. | En lampa åt gången slocknar bakom drivsnön. Behåll linan och avståndet mellan stolpar. | Varningsflaggans revor och kråkornas bågar. |
-| Reedle och Oruun | G1–G2. Koppargräs och lodräta pipor bryter en låg horisont. | G3. Ljusa strån och päls reser sig före urladdningen. Långsamt förändrad himmel över åskfronten. | Fanan dras uppåt. Flockens täthet förändras. |
-| The Underfold | N1–N4. Mineral ger lokala kanter. Några få varma punkter markerar liv. | Skärma en låga och låt det omkringliggande mörkret bli läsbart igen. Håll koll på vem som faktiskt kan se vem. | Förbindelserna syns i överlappande valv och skuggor. En öppen rot ger två riktningar. |
+| Kite's End | White side light against dark leaf undersides, golden fans and cool shadows. | Wet limestone catches long reflections from work lamps. The sailcloth casts a moving shadow on the ground. | The open space beneath the bell, the arch of the bridge over the brook. |
+| Old Kettle | Pale flowers against soot. The ovens glow even in sunlight. | D4. A red lantern appears in two puddles with different ripples. Closing an oven cools the alley. | A row of chimneys, streaks of flour and cart tracks. |
+| Brindlewick | E1. Three planes of depth in the reflection, a bright waterline against tar. | Lanterns hang low at the doors on the boats. At high water people tie them higher. | Double rooflines, hanging cloth and horizontal chalk marks. |
+| Crow's Rest | F1. Snow turns blue on the lee side. Warmth shows in narrow dark windows. | One lamp at a time goes out behind the blowing snow. Preserve the line and spacing of the poles. | The tears in the warning flag and the arcs of the crows. |
+| Reedle and Oruun | G1–G2. Copper grass and upright pipes break a low horizon. | G3. Pale stalks and fur rise before the discharge. The sky slowly changes above the storm front. | The banner pulls upwards. The herd changes density. |
+| The Underfold | N1–N4. Minerals pick out nearby edges. A few warm points mark life. | Shield a flame and let the surrounding darkness become legible again. Track who can actually see whom. | Overlapping vaults and shadows reveal connections. An open root offers two directions. |
 
-**The Hush.** Ta en stillbild före och under tillståndet. Platsen ska gå att känna igen i båda. Filma sedan tio sekunder. En prick med mjöl, en tom lina och en silhuett i trädet avslöjar hur olika rörelsen blivit. Visa ett nytt symtom när neddragen rörelse är vald, exempelvis ett segel som ligger slakt över sin bom och en spricka i avlagringen längs ventilen. Bevara mekanisk information från ytans egna rörelser.
+**The Hush.** Capture a still before and during the condition. Both frames should show a recognisable place. Then film ten seconds. A speck of flour, an empty line and a silhouette in the tree reveal how much the motion has changed. With reduced motion enabled, offer another symptom, such as a sail hanging slack across its boom and a crack in the deposit along a valve. Preserve the information about the mechanics that comes from the motion of the surface itself.
 
-## CAM-04 · På kroppens villkor
+## CAM-04 · On the body's terms
 
-**B1, ett litet djur.** Behåll markskugga under båda tassarna. Låt stenen försvinna bakom kroppen om Pibble vänder sig. Spelaren får gå runt. Den som tittar från normal höjd behöver se skillnad på en tom famn och en upptagen även utan närbild. Spela in från 2 m och 8 m.
+**B1, a small animal.** Keep a contact shadow beneath both paws. Let the stone disappear behind the Pibble when it turns. The player can walk around. From normal height it should be possible to tell whether the animal's arms are full or empty even without a close-up. Record from 2 m and 8 m.
 
-**H1–H4, utrustning.** Filma först stilla framifrån, i profil och bakifrån i samma neutrala ljus. Lägg sedan bort ett redskap åt gången, klättra, huka och landa i sidvind. Ett basplagg får ändra silhuett genom vikt men aldrig dölja alla händer under ett arbete. Utrustningsfästen följer handen, lodet följer tyngdkraften och vätskan får en egen fördröjning.
+**H1–H4, equipment.** First film the still figure from the front, side and back under the same neutral light. Then put away one tool at a time, climb, crouch and land in a crosswind. Weight can change the silhouette of a base garment. It must never hide every hand at work. Equipment attachments follow the hand, the plumb weight follows gravity and liquid moves with a delay of its own.
 
-**I2, ett tungt djur.** Gräset rör sig först längs andningen, sedan åt sidan vid hovarna. Huvudet måste ha rum att vända. Ställ ett horn mot en grind i sned vinkel. Animatorn ska kunna se exakt vilken kontakt som får kroppen att backa. Ingen extra kameraskakning krävs för att vikten ska gå fram.
+**I2, a heavy animal.** Grass first moves with the breath, then sideways at the hooves. Leave room for the head to turn. Bring a horn up against a gate at an angle. The animator should be able to see exactly which contact makes the body back away. The weight should come through without extra camera shake.
 
-**O3, det sista bandet.** Lägg läsbara märken på metallen före själva brottet. Låt en hand och en fästpunkt berätta hur långt bandet har kvar. När det brister har någon kanske redan tittat bort. Visa den nya kroppshållningen lika tydligt från motsatt sida. En fiendes blinkning får aldrig vara den enda bekräftelsen.
+**O3, the last band.** Put legible marks on the metal before it breaks. Let one hand and one fastening show how far the band has left to go. By the time it breaks, someone may already have looked away. Show the new posture just as clearly from the opposite side. An enemy flashing must never be the only confirmation.
 
-## CAM-05 · Att lämna över en bild till programmeraren
+## CAM-05 · Handing a frame to the programmer
 
-För varje ändring, välj ett par bildrutor ur [STORYBOARD](STORYBOARD.md). Ta den spelbara bilden i normal kamera från samma ungefärliga riktning. Vrid sedan 90° och upprepa i regn, vid annan vindfas, med fel verktyg eller med fler personer. Publicera även den andra tagningen med frö, spelversion, upplösning, inställningar, kameravärden och bildtider.
+For every change, choose a pair of frames from the [STORYBOARD](STORYBOARD.md). Capture the playable view with the normal camera from roughly the same direction. Turn 90° and repeat in rain, in another phase of the wind, with the wrong tool or with more people. Publish the second take as well, including seed, game version, resolution, settings, camera values and frame times.
 
-Mät storlek i bilden, om silhuetter går ihop, hur tidigt en fara får synligt förvarsel och var det säkra steget faktiskt ligger. Använd A-07 och Q för människor. Om en granskare bara kan hitta vägen från illustratörens vinkel behöver terrängen en förändring. Ingen justering av synfält eller placering av en osynlig spärr ska användas för att tvinga fram referensbilden.
+Measure size in frame, whether silhouettes merge, how early danger gives visible warning and where the safe foothold actually lies. Use A-07 and Q for human tests. If a reviewer can only find the way from the illustrator's angle, the terrain needs to change. Never force a match to the reference by adjusting the field of view or placing an invisible barrier.

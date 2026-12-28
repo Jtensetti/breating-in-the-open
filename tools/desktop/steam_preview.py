@@ -9,30 +9,30 @@ import check
 
 def render(root, app, depot_ids):
     if set(depot_ids) != set(check.PROFILES):
-        raise ValueError("Ange en depå per plattform.")
+        raise ValueError("Specify one depot per platform.")
     if not all(re.fullmatch(r"[1-9][0-9]*", s) for s in (app, *depot_ids.values())):
-        raise ValueError("Använd numeriska ID:n.")
+        raise ValueError("Use numeric IDs.")
     if len(set(depot_ids.values())) != 3:
-        raise ValueError("De tre depåerna ska ha olika ID:n.")
+        raise ValueError("The three depots must have distinct IDs.")
     root = root.resolve()
     if any(c in str(root) for c in '"\n\r\t'):
-        raise ValueError("Ogiltig sökväg för VDF.")
+        raise ValueError("Invalid path for VDF output.")
     routes = []
     scripts = {}
     for platform, depot in depot_ids.items():
         folder = root / platform
         package = folder / "Breathing in the open.app" if platform == "macos" else folder
         if folder.is_symlink() or package.is_symlink():
-            raise ValueError(f"{folder} ska innehålla den riktiga leveransen.")
+            raise ValueError(f"{folder} must contain the actual package.")
         errors = check.check(platform, package)
         if errors:
             raise ValueError(platform + " – " + ", ".join(errors))
         for p in folder.rglob("*"):
             if (p.is_symlink() or p.name.startswith(".") or
                     p.suffix.lower() in {".varld", ".log", ".key", ".sqlite", ".pem", ".db"}):
-                raise ValueError(f"Granska innehållet först. Hittade {p.relative_to(root)}.")
+                raise ValueError(f"Review the contents first. Found {p.relative_to(root)}.")
         if platform == "macos" and set(folder.iterdir()) != {package}:
-            raise ValueError("Använd en macos-katalog som bara innehåller appen.")
+            raise ValueError("Use a macos directory containing only the app.")
         name = f"depot_{platform}.vdf"
         routes.append(f'        "{depot}" "{name}"')
         scripts[name] = f'''"DepotBuild"
@@ -64,25 +64,25 @@ def render(root, app, depot_ids):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Skapa lokala VDF-filer för förhandsgranskning.")
-    parser.add_argument("build", type=Path, help="Rot med linux/, windows/ och macos/")
-    parser.add_argument("dest", type=Path, help="Ny katalog för VDF-filerna")
+    parser = argparse.ArgumentParser(description="Create local VDF files for preview.")
+    parser.add_argument("build", type=Path, help="Root containing linux/, windows/ and macos/")
+    parser.add_argument("dest", type=Path, help="New directory for the VDF files")
     parser.add_argument("--app", required=True)
     for platform in check.PROFILES:
         parser.add_argument("--" + platform, required=True, help="DepotID")
     args = parser.parse_args()
     try:
         if any(args.dest.resolve().is_relative_to((args.build / p).resolve()) for p in check.PROFILES):
-            raise ValueError("Lägg förhandsgranskningen utanför leveransmapparna.")
+            raise ValueError("Place the preview outside the package directories.")
         files = render(args.build, args.app, {p: getattr(args, p) for p in check.PROFILES})
         args.dest.mkdir(parents=True, exist_ok=False)
         (args.dest / "output").mkdir()
         for name, content in files.items():
             (args.dest / name).write_bytes(content.encode("utf-8"))
     except (OSError, ValueError, RuntimeError) as exc:
-        print("FEL", exc, file=sys.stderr)
+        print("ERROR", exc, file=sys.stderr)
         return 1
-    print(args.dest / "preview.vdf", "· Lokala definitioner. Inget skickat till Steam.")
+    print(args.dest / "preview.vdf", "· Local definitions only. Nothing was sent to Steam.")
     return 0
 
 

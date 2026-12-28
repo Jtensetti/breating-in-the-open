@@ -1,79 +1,79 @@
 # Breathing in the Open
 
-**Världen är en levande varelse som andas, och någon har fått den att hålla andan.**
+**The world is a living creature that breathes, and someone has made it hold its breath.**
 
-![Kite's End i Veyr, konceptbild](art/kites-end.webp)
+![Kite's End in Veyr, concept art](art/kites-end.webp)
 
-Du tar den sista glöden ur en ugn med din tång, bär den över en bäck och sätter eld på gräset. Två vänner seglar upp på varmluften. Den tredje står kvar vid ugnen och svär. Det var där hon höll på att laga er middag.
+You take the last embers from an oven with your tongs, carry them across a stream and set fire to the grass. Two friends sail up on the hot air. The third is still standing by the oven, swearing. That was where she was making your dinner.
 
-Veyr är en öppen, delad värld. Inget fast spelarantal begränsar världen. Fem personer är en grupp för en dungeon, åtta till sexton för en raid. Du kan spela hela vägen på egen dator utan nät, konto eller butik, med följeslagare där uppgiften kräver fler händer. Detta är krav på det färdiga spelet.
+Veyr is an open, shared world. No fixed number of players limits the world. Five people make a group for a dungeon, eight to sixteen for a raid. You can play the whole way on your own computer without a network, account or store, with companions where the task needs more hands. These are requirements for the finished game.
 
-**Läs rätt version.** Etapp 1 och 1.5 beskriver målbilden. För nuvarande spel och kontroller, se [spelarhjälpen](HJALP.md). För kodens räckvidd och skillnader mot de fem skisserna, se [GAP_ANALYSIS](GAP_ANALYSIS.md). Arbetstiteln är inte kontrollerad mot butiker eller varumärkesregister.
+**Read the right version.** Stages 1 and 1.5 describe the target. For the current game and controls, see the [player help](HJALP.md). For the reach of the code and how it differs from the five sketches, see [GAP_ANALYSIS](GAP_ANALYSIS.md). The working title has not been checked against stores or trademark registers.
 
-## När bilden och spelet skiljer sig åt
+## When the picture and the game differ
 
-De åtta dokumenten i etapp 1.5 beskriver hur det kan kännas när reglerna möts. Den som gått i förväg får flytta föremålet som nästa person väntar sig att hitta. Låt den senare personen hitta spåret, följa efter eller strunta i alltihop. En målning bestämmer aldrig uppdragsordning, skydd, väder eller kamerans riktning.
+The eight documents in stage 1.5 describe how it can feel when the rules meet. Someone who has gone ahead may move the object that the next person expects to find. Let the later person find the trail, follow it or ignore the whole thing. A painting never decides quest order, protection, weather or the direction of the camera.
 
-| Läs för att | Underlag |
+| Read to | Source |
 |---|---|
-| Förstå personerna och spela en scen från mitten | [Berättelse](NARRATIVE_BIBLE.md) · [Manus](SCREENPLAY.md) |
-| Känna igen ett val innan någon förklarar det | [Bildmanus](STORYBOARD.md) · [Miljöberättande](ENVIRONMENTAL_STORYTELLING.md) |
-| Bygga en blick och ett hörbart rum | [Kamera](CINEMATOGRAPHY.md) · [Ljud](SOUND_DIRECTION.md) |
-| Pröva vad som får någon att återvända | [Spelarens resa](PLAYER_JOURNEY.md) · [Prov EC-01–14](EXPERIENCE_CONTRACTS.md) |
+| Understand the people and play a scene from the middle | [Narrative](NARRATIVE_BIBLE.md) · [Screenplay](SCREENPLAY.md) |
+| Recognise a choice before anyone explains it | [Storyboard](STORYBOARD.md) · [Environmental storytelling](ENVIRONMENTAL_STORYTELLING.md) |
+| Build a gaze and an audible space | [Camera](CINEMATOGRAPHY.md) · [Sound](SOUND_DIRECTION.md) |
+| Test what makes someone come back | [The player's journey](PLAYER_JOURNEY.md) · [Tests EC-01–14](EXPERIENCE_CONTRACTS.md) |
 
-## En bälg, en tång och en vind som vänder
+## A bellows, a pair of tongs and a wind that turns
 
-Du börjar med tomma händer. Med handbälgen kan du få fart på en kläpp. Med glödtången flyttar du glöd. Fyll vattenflaskan vid bäcken, ta snö med isskopan och ladda kondensatorn vid en åskväxt. Redskapen har skilda uppgifter. Även en bybo eller följeslagare behöver hitta något att arbeta med.
+You begin with empty hands. With the hand bellows you can get a clapper moving. With the ember tongs you move embers. Fill the water bottle at the stream, take snow with the ice scoop and charge the capacitor at a thunder plant. The tools have distinct jobs. A villager or companion also needs to find something to work with.
 
-Veyr har sin egen rytm. Under världens utandning stiger uppvindar ur marken. Under inandningen vänder vinden. Vinden är synlig på gräs, kläder, rök och vatten innan den når dig.
+Veyr has its own rhythm. During the world's exhalation, updrafts rise from the ground. During the inhalation the wind turns. The wind is visible in grass, clothes, smoke and water before it reaches you.
 
-| Försök | Följd | Det en annan spelare kan göra |
+| Attempt | Consequence | What another player can do |
 |---|---|---|
-| Eld på torrt gräs | Elden sprids med vinden. En uppvind bildas. | Glida över muren eller slå en brandgata. |
-| Vatten på eld | Ånga läker alla i molnet, även fienden. | Styra molnet med handbälgen till den som fallit. |
-| Köld på väta | En kropp fryser. På en sjö bildas bärande is. | Göra en bro, välta en flotte eller bryta sönder vägen. |
-| Tungt slag på frusen kropp | Ett brott ger 2,5 gånger grundskadan och en knuff. | Styra fallet med ett stöd eller rädda den som står i vägen. |
-| Blixt i vatten | Strömmen går vidare genom väta och ledare, även tillbaka till dig. | Flytta metall eller kapa ledningen. |
-| Luft | Flyttar ånga och lösa föremål, fläktar eld. | Lyfta en vinge, vrida ett segel eller få en klocka att slå. |
+| Fire on dry grass | The fire spreads with the wind. An updraft forms. | Glide over the wall or cut a firebreak. |
+| Water on fire | Steam heals everyone in the cloud, even the enemy. | Steer the cloud with the hand bellows to whoever has fallen. |
+| Cold on wetness | A body freezes. On a lake, load-bearing ice forms. | Make a bridge, tip a raft or break up the path. |
+| Heavy blow to a frozen body | A shatter deals 2.5 times the base damage and a shove. | Steer the fall with a support or rescue whoever is in the way. |
+| Lightning in water | The current travels on through wetness and conductors, even back to you. | Move metal or cut the wire. |
+| Air | Moves steam and loose objects, fans fire. | Lift a wing, turn a sail or get a bell to strike. |
 
-Samma material och tillstånd följer spelare, invånare, djur och fiender. Varje problem ska ha minst två lösningar. En oväntad tredje lösning ska fungera om världen tillåter det. Skydd mot oönskad strid gäller över hela orsakskedjan.
+The same materials and states apply to players, inhabitants, animals and enemies. Every problem must have at least two solutions. An unexpected third solution must work if the world allows it. Protection against unwanted combat applies across the whole chain of causes.
 
-## Skolning och hem väljs var för sig
+## Training and home are chosen separately
 
-Ward tar emot anfall, parerar och krossar. Weaver leder om draget och styr rörelse med verktyg. Windshot skjuter från höjd. Steamer kastar läkande doser och skyddar mot klimat. Alla får låna redskap. Byte av skolning kostar tid och material i en by. **Stamina** är kroppens ork. När du vilar återfår du ork. När flaskan är tom måste du hitta vatten. Upptäckter kan ge fler Hearts och öka redskapens kapacitet. En ny spelare ska kunna göra avgörande nytta med sina första verktyg.
+Ward takes charges, parries and crushes. Weaver redirects the draught and steers movement with tools. Windshot shoots from high ground. Steamer throws healing doses and protects against climate. Everyone may borrow tools. Changing training costs time and materials in a village. **Stamina** is the body's endurance. When you rest you regain stamina. When the bottle is empty you have to find water. Discoveries can grant more Hearts and increase the capacity of tools. A new player must be able to make a decisive difference with their first tools.
 
-Du vaknar i **The High Drift** där strid mellan spelare är förbjuden. En avstickare kan ta en hel kväll. Vid första avfärden till **The Reach** väljer du folk.
+You wake in **The High Drift**, where combat between players is forbidden. A detour can take a whole evening. On your first departure for **The Reach** you choose a people.
 
-| Folk | Hem och första landning | Vad du ser dem göra |
+| People | Home and first landing | What you see them doing |
 |---|---|---|
-| The Hearthbound | Kharoven i söder · Old Kettle | Smider vid elden, reser murar, håller mark. |
-| The Merefolk | Merrowen i väster · Brindlewick | Leder vatten, bygger broar, håller en färja flytande. |
-| The Skeld Watch | Skeld i norr · Crow's Rest | Läser kylan, spanar över passen och glider. |
-| The Stormkin | Tavara i öster · Reedle | Följer åskan och hjordarna, lägger bakhåll, spänner rep. |
+| The Hearthbound | Kharoven in the south · Old Kettle | Forging by the fire, raising walls, holding ground. |
+| The Merefolk | Merrowen in the west · Brindlewick | Channelling water, building bridges, keeping a ferry afloat. |
+| The Skeld Watch | Skeld in the north · Crow's Rest | Reading the cold, scouting over the passes and gliding. |
+| The Stormkin | Tavara in the east · Reedle | Following the thunder and the herds, laying ambushes, stringing ropes. |
 
-The Reach rymmer även den fredade handelsstaden Leth, de omstridda vägarna i The Common, tolv yttre landskap och fyra hav. Expeditionslederna fortsätter bortom dessa kuster. **The Underfold** speglar marken i omvänd relief. Tryck begränsar maxlivet, ljus avslöjar resenären och de rikaste djupmaterialen lockar rivaler. Granska riskerna före nedstigning. De tre lagren delar en karta.
+The Reach also holds the protected trading city of Leth, the contested roads of The Common, twelve outer landscapes and four seas. The expedition trails continue beyond these coasts. **The Underfold** mirrors the ground in inverted relief. Pressure limits maximum health, light gives the traveller away and the richest deep materials attract rivals. Review the risks before descending. The three layers share one map.
 
-## En gemensam kväll
+## An evening together
 
-- Hitta ett tecken vid vägkanten, välj en egen riktning och pröva att få skjuts. Allt som rör sig ska kunna svara på ett ridförsök. Bärighet, grepp, temperament och tillit avgör resultatet. Vissa djur kräver två, tre eller fem deltagare. Stalla en individ, kalla på den eller släpp taget om en vild rygg innan orken tar slut. Skölden går att åka på. Inga motorfordon.
-- Vänd en stråle med skölden i The Bellfoundry. Stå kvar när rummet flyttar sig i The House That Walks. Distrahera vakterna i The Blind Menagerie eller skydda en låga genom The Last Lantern. Tio andra utflykter för fem och sju större raider ingår i målbilden.
-- Köp en tomt, hugg timmer, lasta en vagn och bygg en gård. En bas nära stridsvägarna kan belägras på förannonserade tider som försvararna är med och väljer. Handel, gemensamma expeditioner, plundring och erövring flyttar förtroendet i sex folkpar. Datorstyrda patruller, karavaner och vakter håller vägarna levande även i en ensam värld.
-- På oskyddad mark i The Reach betyder **Hostile** strid, **Wary** strid i krigszoner och **Allied** skydd och hjälp. Avtal och öppna avtalsbrott kan ändra en väg. Hemmens kärnor är fredade, skada mot svagare begränsas och övergrepp ger märkning och jakt. Vänner som turas om att falla får ingen belöning.
-- Fyra av fem **Windspires** tänder ledarfolkets markeringar och ger övriga 15 % extra skada enbart mot ledaren. De fyra regionala **Breath Pillars** hör till världens berättelse. När de vaknar öppnas vägen vid Old Survey. Få The First Breath på knä, klättra upp och befria den. Under några dygn råder ljus, överflöd och vapenvila. The Hush återvänder. Ingen belöning försvinner för alltid.
+- Find a sign by the roadside, choose your own direction and try to get a lift. Everything that moves must be able to respond to an attempt to ride it. Load capacity, grip, temperament and trust decide the result. Some animals need two, three or five participants. Stable an individual, call for it or let go of a wild back before stamina runs out. You can ride on your shield. No motor vehicles.
+- Turn a beam with your shield in The Bellfoundry. Stay standing when the room moves in The House That Walks. Distract the guards in The Blind Menagerie or protect a flame through The Last Lantern. Ten other outings for five and seven larger raids are part of the target.
+- Buy a plot, fell timber, load a wagon and build a farm. A base near the combat roads can be besieged at pre-announced times that the defenders help choose. Trade, shared expeditions, plunder and conquest shift trust between six pairs of peoples. Computer-controlled patrols, caravans and guards keep the roads alive even in a solitary world.
+- On unprotected ground in The Reach, **Hostile** means combat, **Wary** combat in war zones and **Allied** protection and help. Agreements and open breaches of them can change a road. The cores of the homelands are protected, damage to weaker players is limited and abuse leads to marking and pursuit. Friends who take turns falling get no reward.
+- Four of five **Windspires** light the leading people's markings and give the others 15% extra damage against the leader only. The four regional **Breath Pillars** belong to the world's story. When they wake, the way opens at Old Survey. Bring The First Breath to its knees, climb up and free it. For a few days there is light, abundance and truce. The Hush returns. No reward disappears forever.
 
-Mat tar tre sekunder utan paus, förbrukas efter en sekund och mättar i trettio. Frysning eller avbrott låser en spelare i högst en halv sekund. Samma övre gräns gäller om en koloss hejdas direkt. Perfekt undanmanöver ger ett enda tungt motslag. Luftskott kostar dubbel ork. Klättring blir billigare i strid men en träff bryter greppet. Samtliga villkor måste kunna prövas i rörelse.
+Food takes three seconds without a pause, is consumed after one second and satisfies for thirty. Freezing or interruption locks a player for at most half a second. The same upper limit applies if a colossus is stopped outright. A perfect dodge gives a single heavy counterblow. Shots in mid-air cost double stamina. Climbing becomes cheaper in combat but a hit breaks the grip. All of these conditions must be testable in motion.
 
-## Hitta rätt detalj och rätt prov
+## Find the right detail and the right test
 
-| Fråga | Styrande underlag |
+| Question | Governing source |
 |---|---|
-| Vad ska vi vara rädda om? | [VISION](VISION.md) V-01–06 · [GAME_DESIGN](GAME_DESIGN.md) G-01–07 |
-| Hur långt kan jag resa och vad hände här? | [WORLD](WORLD.md) W-01–12 · [LORE](LORE.md) L-01–08 |
-| Vad kan kroppen, ett redskap och en vän göra? | [COMBAT](COMBAT.md) C-01–09 · [MOUNTS](MOUNTS.md) M-01–09 |
-| Vilka arter finns, vad får jag ta och vad kan jag göra med det? | [BESTIARY](BESTIARY.md) B-01–06 · [ITEMS](ITEMS.md) I-01–08 |
-| Hur bygger vi en gemensam kväll? | [DUNGEONS](DUNGEONS.md) D-01–12 · [SOCIAL](SOCIAL.md) S-01–08 |
-| Vad har jag kvar efter en cykel? | [PROGRESSION](PROGRESSION.md) P-01–05 · [AGANDE](AGANDE.md) |
-| Vad heter det och hur ser det ut? | [NAMING](NAMING.md) N-01–04 · [ART_DIRECTION](ART_DIRECTION.md) A-01–07 · [modellstudie](../design/veyr-study/) |
-| Vad finns i dag och hur avgör vi om det räcker? | [GAP_ANALYSIS](GAP_ANALYSIS.md) · [GOAL](GOAL.md) · [TEKNIK](TEKNIK.md) · [BESLUT](BESLUT.md) |
+| What should we take care of? | [VISION](VISION.md) V-01–06 · [GAME_DESIGN](GAME_DESIGN.md) G-01–07 |
+| How far can I travel and what happened here? | [WORLD](WORLD.md) W-01–12 · [LORE](LORE.md) L-01–08 |
+| What can the body, a tool and a friend do? | [COMBAT](COMBAT.md) C-01–09 · [MOUNTS](MOUNTS.md) M-01–09 |
+| Which species exist, what may I take and what can I do with it? | [BESTIARY](BESTIARY.md) B-01–06 · [ITEMS](ITEMS.md) I-01–08 |
+| How do we build an evening together? | [DUNGEONS](DUNGEONS.md) D-01–12 · [SOCIAL](SOCIAL.md) S-01–08 |
+| What do I have left after a cycle? | [PROGRESSION](PROGRESSION.md) P-01–05 · [AGANDE](AGANDE.md) |
+| What is it called and what does it look like? | [NAMING](NAMING.md) N-01–04 · [ART_DIRECTION](ART_DIRECTION.md) A-01–07 · [model study](../design/veyr-study/) |
+| What exists today and how do we decide whether it is enough? | [GAP_ANALYSIS](GAP_ANALYSIS.md) · [GOAL](GOAL.md) · [TEKNIK](TEKNIK.md) · [BESLUT](BESLUT.md) |
 
-Ägandelöftena och V-01–06 gäller över dokumentgränserna. Följ respektive ämnesdokument för detaljregler. S-02 avgör konflikter om skada, N-02 stavning, T-01 platsidentitet. Försöksvärden får justeras med redovisade jämförelser. Ett mått som ändras för att dölja ett underkänt resultat bryter mot GOAL.
+The ownership promises and V-01–06 apply across document boundaries. Follow the respective subject document for detailed rules. S-02 settles conflicts about damage, N-02 spelling, T-01 place identity. Trial values may be adjusted with reported comparisons. A measure changed to hide a failed result violates GOAL.

@@ -1,0 +1,12 @@
+# The harbour watch. The slotted cowl sheds rain on the windward side.
+# Z-up, metres. Centred at base. The keeper lights the inner lens in game.
+foot = revolve([(0,0),(.175,0),(.175,.07),(.14,.08),(.132,.17),(.112,.19),(.092,.36),(.066,.4),(.073,.93),(.099,1.00),(.12,1.01),(.12,1.06),(0,1.06)],segs=10) | mat("Oak",color=(.18,.065,.037),roughness=.86)
+collar = pipe(.142,.088,.05,z0=.17,segs=12) | mat("Brass",color=(.68,.29,.076),metallic=.62,roughness=.37)
+holder = revolve([(0,.92),(.095,.92),(.1,1.01),(.205,1.05),(.227,1.12),(.226,1.15),(.20,1.16),(0,1.16)],segs=12) | mat("Verdigris",color=(.032,.22,.21),metallic=.44,roughness=.41)
+cup = torus(.211,.018,at=(0,0,1.14),segs=24,rings=6) | mat("Brass",color=(.87,.53,.18),metallic=.62,roughness=.37)
+lens = revolve([(0,1.14),(.115,1.14),(.175,1.22),(.192,1.4),(.172,1.52),(.106,1.59),(0,1.59)],segs=12) | mat("Lens",color=(.22,.47,.44),metallic=.29,roughness=.22)
+cage = tube([(.17,0,1.14),(.228,0,1.3),(.228,0,1.44),(.181,0,1.58)],r=.012,segs=6) | radial(6) | mat("Brass",color=(.87,.53,.18),metallic=.62,roughness=.37)
+band = torus(.225,.011,at=(0,0,1.31),segs=24,rings=6) | mat("Brass",color=(.87,.53,.18),metallic=.62,roughness=.37)
+cowl = revolve([(0,1.53),(.17,1.53),(.31,1.56),(.31,1.59),(.20,1.64),(.08,1.77),(.07,1.85),(0,1.85)],segs=12) | mat("Verdigris",color=(.072,.41,.38),metallic=.44,roughness=.41)
+edge = torus(.305,.012,at=(0,0,1.575),segs=12,rings=6) | mat("Brass",color=(.87,.53,.18),metallic=.62,roughness=.37)
+handle = torus(.083,.017,rot=(90,0,0),at=(0,0,1.92),segs=20,rings=6) | mat("Brass",color=(.87,.53,.18),metallic=.62,roughness=.37)

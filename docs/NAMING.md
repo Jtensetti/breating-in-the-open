@@ -1,78 +1,78 @@
-# Veyr • namnbok
+# Veyr • book of names
 
-## N-01 · Ett namn på alla språk
+## N-01 · One name everywhere
 
-Världen heter **Veyr**. *Breathing in the Open* är arbetstiteln. Engelska namn och egna egennamn gäller i spelets båda språkversioner. Samma stavning ska synas i dagbok, fälthandbok, karta, undertexter, tal, tillverkningslistor och bytesfönster. Översätt instruktioner, böj den omgivande texten och låt själva namnet vara orört. Skriv exempelvis ”Vid The Tuning Gate hittar du en Pibble” och ”Hämta tre exemplar av Mere Reed”. Lagra antal separat från namn.
+The world is called **Veyr**. *Breathing in the Open* is the working title. All written material in Veyr is in English only. The same spelling must appear in the journal, field guide, map, subtitles, speech, crafting lists and trade windows. Inflect the surrounding text and leave the name itself untouched. Write, for example, “At The Tuning Gate you will find a Pibble” and “Fetch three pieces of Mere Reed”. Store quantities separately from names.
 
-Katalogen är kreativ nomenklatur för etapp 1. Koden och spelarhjälpen beskriver fortfarande den äldre klienten. Ingen global sök-och-ersätt i nätprotokoll, sparfiler eller Rust-identifierare. Titel, namnlikhet, uttal på fler språk och varumärken behöver granskas före publicering.
+The catalogue is creative nomenclature for stage 1. The code and the player help still describe the older client. No global search and replace in network protocols, save files or Rust identifiers. Title, name similarity, pronunciation in several languages and trademarks need to be reviewed before publication.
 
-## N-02 · Kanon för karta och tal
+## N-02 · Canon for map and speech
 
-| Hem, föreslaget uttal | Folk | Stad och hemby | Språklig vana |
+| Home, suggested pronunciation | People | City and home village | Language habit |
 |---|---|---|---|
-| Kharoven · KA-ro-ven | The Hearthbound | Varnhold, Old Kettle | Korta äldre namn med hårt anslag. Gårdar får smeknamn efter ett arbete. |
-| Merrowen · MERR-o-wen | The Merefolk | Lyrhaven, Brindlewick | Flytande konsonanter, sjöord och personnamn som lever i överfarter. |
-| Skeld · SKELD | The Skeld Watch | Haldren, Crow's Rest | Avskurna ändelser, synliga drag i berget, torr folkhumor. |
-| Tavara · ta-VA-ra | The Stormkin | Oruun, Reedle | Öppna vokaler och betoning som går att ropa genom blåst. Leder får namn av det som rör sig. |
-| The Common | Flera folk | Leth | Korta handelsnamn. Formell titel på avtal, vardagsnamn på torget. |
+| Kharoven · KA-ro-ven | The Hearthbound | Varnhold, Old Kettle | Short older names with a hard attack. Farms are nicknamed after a job of work. |
+| Merrowen · MERR-o-wen | The Merefolk | Lyrhaven, Brindlewick | Flowing consonants, lake words and personal names that live on in crossings. |
+| Skeld · SKELD | The Skeld Watch | Haldren, Crow's Rest | Clipped endings, visible features in the mountain, dry folk humour. |
+| Tavara · ta-VA-ra | The Stormkin | Oruun, Reedle | Open vowels and stress that can be shouted through a gale. Trails are named after whatever moves. |
+| The Common | Several peoples | Leth | Short trade names. Formal title on contracts, everyday name in the square. |
 
-**Veyr** uttalas som engelska *vair*. Stad, land och tillhörighet är skilda uppgifter. En person från Brindlewick kan bo i Haldren och tjäna The Stormkin. Ett efternamn signalerar inte hudfärg eller yrke.
+**Veyr** is pronounced like the English *vair*. City, land and allegiance are separate pieces of information. A person from Brindlewick can live in Haldren and serve The Stormkin. A surname does not signal skin colour or profession.
 
-- The High Drift, The Reach och The Underfold delar samma karta. Kite's End är startplatsen, The Tuning Gate dess klockport, Old Survey den centrala nedstigningen.
-- Windspires avser de fem omstridda platserna i The Common. Breath Pillars avser de fyra regionala anläggningarna. The First Breath är individen, The Last Exhalation mötet och The Still Accord det historiska beslutet. The Hush är tillståndet som sprider sig.
-- Rollnamnen är Ward, Weaver, Windshot och Steamer. Hearts mäter hälsa och Stamina mäter ork. Breeze är valutan och Sigh är ett fynd. I uppläst gränssnitt ska verktygets namn föregå mängden. Låt lyssnaren skilja en tom flaska från tomma händer.
+- The High Drift, The Reach and The Underfold share the same map. Kite's End is the starting place, The Tuning Gate its bell gate, Old Survey the central descent.
+- Windspires refers to the five contested sites in The Common. Breath Pillars refers to the four regional structures. The First Breath is the individual, The Last Exhalation the encounter and The Still Accord the historical decision. The Hush is the condition that is spreading.
+- The role names are Ward, Weaver, Windshot and Steamer. Hearts measures health and Stamina measures endurance. Breeze is the currency and Sigh is a find. In a spoken interface the tool's name must come before the amount. Let the listener tell an empty bottle from empty hands.
 
-**Verktyg i båda språken.** Bruksorden översätts. Egennamn behåller sin stavning. Matcha benämningarna i [spelarhjälpen](HJALP.md) och [gränssnittet](../spel/skript/text.gd).
+**Tool names.** These are common words, not proper names. Match the terms in the [player help](HJALP.md) and the [interface](../spel/skript/text.gd).
 
-| SV | EN |
-|---|---|
-| Tomma händer | Empty hands |
-| Handbälg | Hand bellows |
-| Glödtång | Ember tongs |
-| Vattenflaska | Water bottle |
-| Isskopa | Ice scoop |
-| Kondensator | Capacitor |
+| Tool |
+|---|
+| Empty hands |
+| Hand bellows |
+| Ember tongs |
+| Water bottle |
+| Ice scoop |
+| Capacitor |
 
-## N-03 · Nya människor och vardagsnamn
+## N-03 · New people and everyday names
 
-Det behövs namn i samma skala som en tappad stövel. Följande mindre platser kan användas som scener i de orter som redan finns i [WORLD](WORLD.md). Personerna kompletterar de återkommande gestalterna i [LORE](LORE.md).
+We need names on the same scale as a lost boot. The following smaller places can be used as scenes in the settlements that already exist in [WORLD](WORLD.md). The people complement the recurring figures in [LORE](LORE.md).
 
-| Hem | Människa och vardagsplats | Vad spelaren kan lägga märke till |
+| Home | Person and everyday place | What the player may notice |
 |---|---|---|
-| Kite's End | Tess Mallow · Five Good Apples | Skyltens sjätte äpple har målats över. En Pibble har samlat fem röda stenar vid dörren. |
-| Old Kettle | Corren Pike · The Cold Anvil | Den enda bänk där en smed kan ta på en nygjuten skål med bara händerna. En kall luftgång under golvet förklarar varför. |
-| Varnhold | Sella Brack · Ragged Brass | Byter trasiga klockor mot brev till en brovakt. De spruckna klockorna ringer ihop när trycket stiger. |
-| Varnhold | Tovin Ash · The Narrow Supper | Ett långbord mellan husen behöver fällas in för att släppa förbi en karavan. |
-| Brindlewick | Kit Farrow · Two Dry Socks | Torkar en ensam strumpa högt i en mast som tecken på att färjan går. |
-| Lyrhaven | Isobel Keel · The Missing Oar | En åra utlånad en gång för mycket har blivit vägvisare på andra sidan sjön. |
-| Lyrhaven | Linnet Shaw · Seventh Landing | Trappan har sex steg när vattnet står högt. På det sista finns en mässingsnyckel. |
-| Haldren | Oren Dall · The Lower Sky | En kikare riktas ned i ett förråd där en spegel visar isens undersida. |
-| Crow's Rest | Merrit Flint · The Spare Boot | Hyr ut vänsterstövlar. Fråga vem som köper alla de högra. |
-| Haldren | Rill Breck · The Long Lunch | Spisarbetet tar precis så lång tid som Veyr andas ut. Ett avbrutet kok förebådar oväder. |
-| Oruun | Sena Vor · Three Bent Reeds | Tre strån anger vilken av de tre hjordarna som korsade vägen först. |
-| Oruun | Ilo Marr · The Polite Stampede | En tränare låter barn leda den största dragaren med en liten bjällra. |
-| Reedle | Ada Vell · The Borrowed Fence | Flyttar hela fållan under natten för att inte stänga en vandringsled. |
-| Leth | Fen Lark · The Honest Weight | En övergiven motvikt visar det gamla lokala priset på vatten. |
-| Leth | Bea Still · The Weather Office | Betalar för en väderprognos som visar sig fel, om man kan visa varför. |
-| The Underfold | Nym Orr · The Second Ceiling | Kritstreck på pelaren markerar hur långt upp man kan klättra innan berget verkar vända. |
+| Kite's End | Tess Mallow · Five Good Apples | The sixth apple on the sign has been painted over. A Pibble has gathered five red stones by the door. |
+| Old Kettle | Corren Pike · The Cold Anvil | The only bench where a smith can touch a newly cast bowl with bare hands. A cold air duct under the floor explains why. |
+| Varnhold | Sella Brack · Ragged Brass | Trades broken bells for letters to a bridge guard. The cracked bells ring together when the pressure rises. |
+| Varnhold | Tovin Ash · The Narrow Supper | A long table between the houses has to be folded away to let a caravan past. |
+| Brindlewick | Kit Farrow · Two Dry Socks | Dries a single sock high on a mast as a sign that the ferry is running. |
+| Lyrhaven | Isobel Keel · The Missing Oar | An oar lent out once too often has become a signpost on the other side of the lake. |
+| Lyrhaven | Linnet Shaw · Seventh Landing | The stair has six steps when the water is high. On the last one there is a brass key. |
+| Haldren | Oren Dall · The Lower Sky | A telescope is pointed down into a storeroom where a mirror shows the underside of the ice. |
+| Crow's Rest | Merrit Flint · The Spare Boot | Rents out left boots. Ask who buys all the right ones. |
+| Haldren | Rill Breck · The Long Lunch | The cooking takes exactly as long as Veyr breathes out. An interrupted boil foretells a storm. |
+| Oruun | Sena Vor · Three Bent Reeds | Three reeds show which of the three herds crossed the path first. |
+| Oruun | Ilo Marr · The Polite Stampede | A trainer lets children lead the largest draught animal with a little bell. |
+| Reedle | Ada Vell · The Borrowed Fence | Moves the whole pen during the night so as not to close a migration trail. |
+| Leth | Fen Lark · The Honest Weight | An abandoned counterweight shows the old local price of water. |
+| Leth | Bea Still · The Weather Office | Pays for a weather forecast that turns out to be wrong, if you can show why. |
+| The Underfold | Nym Orr · The Second Ceiling | Chalk lines on the pillar mark how far up you can climb before the mountain seems to turn over. |
 
-### Små namn för stora historier
+### Small names for big stories
 
-| Sort | Förslag och förvärv |
+| Kind | Suggestions and how they are earned |
 |---|---|
-| Handelslag | **The Open Palm** säljer plats på hemfärden. **Nine Nails** bygger broar mot en passage per säsong. **Morrow & Daughters** tar betalt i tjänster. |
-| Lokala högtider | **The Unringing** firas när en klocka kan tystna för första gången på hela vintern. **First Thaw Market** hålls på is som precis börjat sjunga. **A Day of Borrowed Doors** öppnar privata genvägar i Leth. |
-| Sällsynta individer | **Mister Tumble** är en Gallopenny som kliver upp på fel båt. **The Late Duchess** är en vandrande Orrumbel med en ännu fungerande solklocka. **Crumb** är en Bellowram som följer bagarens kärra. |
-| Färdnamn | **One More Hill**, **The Quiet Half**, **Nothing but Nettles**, **The Way It Was**. En lokal benämning får vinna över det gamla namnet i repliker. Båda ska vara sökbara. |
-| Små saker med rykte | **The Wrong Key** öppnar grannhuset, **Half a Map** behöver den andra sidans regnfläckar, **The Unclaimed Chair** dyker upp vid varje festmåltid. Lokala rekvisita utan ny stridsbonus. |
+| Trading companies | **The Open Palm** sells space on the journey home. **Nine Nails** builds bridges in return for one passage per season. **Morrow & Daughters** takes payment in favours. |
+| Local festivals | **The Unringing** is celebrated when a bell can fall silent for the first time all winter. **First Thaw Market** is held on ice that has just begun to sing. **A Day of Borrowed Doors** opens private shortcuts in Leth. |
+| Rare individuals | **Mister Tumble** is a Gallopenny that boards the wrong boat. **The Late Duchess** is a wandering Orrumbel with a sundial that still works. **Crumb** is a Bellowram that follows the baker's cart. |
+| Trail names | **One More Hill**, **The Quiet Half**, **Nothing but Nettles**, **The Way It Was**. A local name may win over the old one in dialogue. Both must be searchable. |
+| Small things with a reputation | **The Wrong Key** opens the house next door, **Half a Map** needs the rain stains from the other side, **The Unclaimed Chair** turns up at every feast. Local props with no new combat bonus. |
 
-**Protokollet i [SC-17f](SCREENPLAY.md).** Föreslagen uppläsningsordning är Aven Bell, Edric May, Neris Hale och Kit Lorn. Följ [NB-03](NARRATIVE_BIBLE.md) om den fjärde handen. Bevara ovissheten också i undertexter, filnamn som visas och uppläst bildbeskrivning.
+**The record in [SC-17f](SCREENPLAY.md).** The suggested reading order is Aven Bell, Edric May, Neris Hale and Kit Lorn. Follow [NB-03](NARRATIVE_BIBLE.md) on the fourth hand. Preserve the uncertainty in subtitles, displayed file names and spoken image descriptions too.
 
-## N-04 · Redaktion och migration
+## N-04 · Editing and migration
 
-1. Namnge varje ny plats med en trolig namngivare, en synlig ledtråd och en anledning till att någon annan säger namnet högt. Blanda vanliga ortnamn med egennamn. Spara hela poetiska satser till platser som bär en historia.
-2. Säg namnet över en dålig röstförbindelse. Be en annan person återge det efter tio minuter. Om två närliggande mål låter lika byter det yngre namn. Undvik dekorativa apostrofer och ständiga sammansättningar med samma magiska förled.
-3. En beständig nyckel ska överleva språkbyte och ny stavning. Indexera både apostrofen i Kite's End och dess typografiska variant, bortfallen artikel och äldre sökord. Alias får inte bli alternativa visningsnamn. Separera universellt atlas-ID från lokala kartanteckningar.
-4. Vid genererade orter hämtas namn ur regionens rotord, platsens arbete och en berättad händelse. Pröva uttal och dubletter inom handelsområdet. Vid kollision lägg till bestämd geografisk tillhörighet, aldrig en löpande siffra i det synliga namnet. Samma seed ska ge samma val oavsett besöksordning.
-5. [MOUNTS](MOUNTS.md) äger de nio ridbara posternas koppling. [ITEMS](ITEMS.md) äger alla utrustningsnamn. [DUNGEONS](DUNGEONS.md) äger mötena. Id 17 är Orrek, 18 är den historiska åskposten, 19 och 20 bevaras för äldre möten. Ingen av dessa siffror får återanvändas för Admiral Venn. Sort 21 är The First Breath. Övriga befintliga engelska basord kvarstår tills de får egen design.
-6. Testa en gammal karaktär med blandad utrustning, en pågående auktion, en markerad plats och en öppen instans på båda språken. Samma identitet, ikon, antal, mötesversion och lokaliserad förklaring ska finnas kvar. Nya svenska visningsnamn för egenheter i världen underkänns.
+1. Name every new place with a likely namer, a visible clue and a reason for someone else to say the name aloud. Mix ordinary place names with proper names. Save whole poetic phrases for places that carry a story.
+2. Say the name over a bad voice connection. Ask another person to repeat it after ten minutes. If two nearby destinations sound alike, the younger one changes its name. Avoid decorative apostrophes and constant compounds with the same magical prefix.
+3. A persistent key must survive a new spelling. Index both the apostrophe in Kite's End and its typographic variant, dropped articles and older search terms. Aliases must not become alternative display names. Separate the universal atlas ID from local map notes.
+4. For generated settlements, names are drawn from the region's root words, the place's work and a told event. Test pronunciation and duplicates within the trading area. On a collision, add a definite geographical affiliation, never a running number in the visible name. The same seed must give the same choice regardless of the order of visits.
+5. [MOUNTS](MOUNTS.md) owns the linking of the nine rideable entries. [ITEMS](ITEMS.md) owns all equipment names. [DUNGEONS](DUNGEONS.md) owns the encounters. Id 17 is Orrek, 18 is the historical thunder entry, 19 and 20 are preserved for older encounters. None of these numbers may be reused for Admiral Venn. Kind 21 is The First Breath. Other existing English base words remain until they get a design of their own.
+6. Test an old character with mixed equipment, an ongoing auction, a marked place and an open instance. The same identity, icon, quantity, encounter version and English explanation must remain. New Swedish display names for things peculiar to the world are rejected.

@@ -24,11 +24,12 @@ pub fn suckar() -> &'static [(Vec3, u8)] {
             let (ox, oz) = (i as f32 * 170.0, j as f32 * 170.0);
             let hogt = hash(i, j + 99) > 0.35;
             let mut b: Option<(f32, Vec2)> = None;
-            for a in 0..12 { for c in 0..12 { let q = vec2(ox + a as f32 * 14.0, oz + c as f32 * 14.0); let h = hojd(q.x, q.y); if h < 1.5 || q.length() > VARLD_R - 90.0 { continue; } let v = if hogt { h } else { -h }; if b.is_none_or(|b| v > b.0) { b = Some((v, q)); } } }
+            for a in 0..12 { for c in 0..12 { let q = vec2(ox + a as f32 * 14.0, oz + c as f32 * 14.0); let h = hojd(q.x, q.y); if h < 1.5 || q.length() > HEM_R - 90.0 { continue; } let v = if hogt { h } else { -h }; if b.is_none_or(|b| v > b.0) { b = Some((v, q)); } } }
             if let Some((_, q)) = b { let h = hojd(q.x, q.y); v.push((vec3(q.x, h + 0.1, q.y), if h > 40.0 && hash(i, j) < 0.6 { 1 } else { 0 })); }
         } }
         // Gamla Sigh-nummer ligger i sparfilerna. Utöka bara i slutet.
         v.push((vec3(11., OAR[11].2, 555.), 0));
+        for ort in YTTRE { v.push((vec3(ort.mitt.x,8.1,ort.mitt.y+11.),0)); }
         v
     })
 }
@@ -63,7 +64,7 @@ pub fn befolkning(c: Cell) -> Vec<Bo> {
         let sky = vec3(OAR[0].0, OAR[0].2, OAR[0].1);
         if inne(vec2(sky.x + 9.0, sky.z + 5.0)) { v.push((Sort::Ledare, sky + vec3(9.0, 0.2, 5.0), None, 5)); }
     }
-    let fred = (0..4).any(|i| mitt.distance(by(i)) < BY_FRED + 30.0) || mitt.distance(LA) < 170.0;
+    let fred = YTTRE.iter().any(|o| mitt.distance(o.mitt) < 120.) || (0..4).any(|i| mitt.distance(by(i)) < BY_FRED + 30.0) || mitt.distance(LA) < 170.0;
     let plats = |s: &mut Slump, m: Vec2, r: f32| -> Option<Vec3> { let q = m + vec2(s.mellan(-r, r), s.mellan(-r, r)); let h = if c.under { hojd_under(q.x, q.y) } else { hojd(q.x, q.y) }; ((c.under || h > 0.8) && q.length() < VARLD_R - 50.0 && q.length() > 60.0).then_some(vec3(q.x, h + 0.3, q.y)) };
     let w = pragel(mitt);
     let m = vec2(ox + s.mellan(14.0, 50.0), oz + s.mellan(14.0, 50.0));
@@ -81,13 +82,36 @@ pub fn befolkning(c: Cell) -> Vec<Bo> {
             else if t < 0.1 { &[Sort::Ragbock, Sort::Ragbock] } else if t < 0.13 { &[Sort::Jattebock] } else if t < 0.15 { &[Sort::Stenrygg] } else { &[] };
         for &k in djur { if let Some(p) = plats(&mut s, m, 9.0) { v.push((k, p, None, 0)); } }
     }
+    if !c.under {
+        for a in karna::uppdrag::alla().iter().skip(6) {
+            if inne(vec2(a.pos.x,a.pos.z)) { v.push((Sort::Ledare, a.pos + Vec3::Y*0.2, None, a.nr as u16)); }
+        }
+        for (i, ort) in YTTRE.iter().enumerate() {
+            for j in 0..6 {
+                let t = j as f32 * std::f32::consts::TAU / 6.;
+                let q = ort.mitt + vec2(t.cos(),t.sin())*8.;
+                if inne(q) { v.push((Sort::Folk,vec3(q.x,8.2,q.y),None,(i+j) as u16)); }
+            }
+            let q = ort.mitt + vec2(-6.,-3.);
+            if inne(q) { v.push(([Sort::Stenbagge,Sort::Ragbock,Sort::Vindlopare,Sort::Flotare][i%4],vec3(q.x,8.2,q.y),None,0)); }
+        }
+        // Resande på de större öarna har egna färder, också utan ett arbete.
+        for (i,(x,z)) in [(102.,305.),(118.,318.),(132.,311.),(113.,289.),(133.,297.)].into_iter().enumerate() {
+            if inne(vec2(x,z)) { v.push((Sort::Folk,vec3(x,330.2,z),None,i as u16)); }
+        }
+        for &(x,z,y,r) in &OAR[19..] {
+            if r < 24. { continue; }
+            let p = vec3(x+r*0.05,y+0.2,z+r*0.42);
+            if inne(vec2(p.x,p.z)) { v.push((Sort::Folk,p,None,0)); }
+        }
+    }
     v.into_iter().enumerate().filter(|(_, x)| !matches!(x.0.def().lag, Lag::Kvav) || (zon(0, x.1) != Zon::Fred && (!c.under || vec2(x.1.x, x.1.z).distance(NEDRE) > VALV_R + 1.))).map(|(n, (sort, pos, folk, nr))| {
         let id = 1 << 63 | (c.under as u64) << 48 | ((c.x as u16) as u64) << 24 | ((c.z as u16) as u64) << 8 | n as u64;
         Bo { id, sort, pos, folk, nr }
     }).collect()
 }
 
-const FOLKNAMN: [&str; 16] = ["Tove", "Ask", "Runa", "Birk", "Siv", "Egil", "Moa", "Tor", "Saga", "Love", "Ylva", "Nils", "Ebba", "Sten", "Vega", "Arvid"];
+const FOLKNAMN: [&str; 16] = ["Tess", "Ash", "Robin", "Barlow", "Winn", "Ellis", "May", "Tobin", "Sage", "Briar", "Ivy", "Ned", "Pip", "Clay", "Vera", "Arden"];
 pub fn ny_bo(s: &Sim, b: &Bo) -> Varelse {
     let mut e = Varelse::ny(b.id, b.sort, 0, b.pos);
     e.nr = b.nr;
@@ -95,7 +119,7 @@ pub fn ny_bo(s: &Sim, b: &Bo) -> Varelse {
     let d = b.sort.def();
     if matches!(b.sort, Sort::Folk | Sort::Vakt | Sort::Ledare) {
         let part = b.folk.map(|f| Part { folk: f, grupp: 0, klan: 0, styrka: 6.0, markt: false, duell: 0, id: b.id });
-        let namn = if b.sort == Sort::Ledare { ["@ledare_0", "@ledare_1", "@ledare_2", "@ledare_3", "@ledare_4", "@ledare_5"][b.nr as usize % 6] } else if b.sort == Sort::Folk { FOLKNAMN[(b.id % 97) as usize % 16] } else { "" };
+        let namn = if b.sort == Sort::Ledare { karna::uppdrag::alla()[b.nr as usize].servernamn() } else if b.sort == Sort::Folk { FOLKNAMN[(b.id % 97) as usize % 16] } else { "" };
         // Vakterna i Lä skyddar alla mot Kvavet, men tar aldrig parti
         e.stat = Arc::new(Stat { namn: namn.into(), drakt: 0, vapen: 0, rider: None, klan: String::new(), klanid: 0, part, lag: Lag::Folk(b.folk.unwrap_or(4)), ver: 1 });
     }

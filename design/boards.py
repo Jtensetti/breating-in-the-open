@@ -1,4 +1,4 @@
-"""Rebuild veyr-boards.html from the Swedish storyboard. Python 3, offline."""
+"""Rebuild veyr-boards.html from the English storyboard. Python 3, offline."""
 from hashlib import sha256
 from pathlib import Path
 import json
@@ -30,15 +30,15 @@ for i, block in enumerate(blocks):
             cues.append(caption)
     if len(cues) != 4 or not title.startswith(letter+" · "):
         sys.exit("Check order " + title)
-    alt = rest.splitlines()[0].replace("**Prova också.** ", "")
+    alt = rest.splitlines()[0].replace("**Also try.** ", "")
     data.append([title, refs.strip("*"), question, cues, alt])
 if len(seen) != 72:
     sys.exit("Expected 72 distinct plates")
 html = """<!doctype html>
-<html lang="sv">
+<html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Veyr · Fältalbum</title>
+<title>Veyr · Field Album</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#10292e;color:#fff4d9;font:17px/1.53 system-ui,sans-serif}
@@ -58,15 +58,15 @@ button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px soli
 @media(max-width:850px){article{display:block;padding:18px 0;margin:16px 0}section{margin-top:20px}main{max-width:680px}footer{font-size:15px}}
 </style>
 <main>
-<nav><header>VEYR　/　1.5</header><select aria-label="Bildserie" id="series"></select></nav>
+<nav><header>VEYR　/　1.5</header><select aria-label="Sequence" id="series"></select></nav>
 <article>
 <div><a id="open"><img width="828" height="465" id="art"></a><div id="thumbs"></div></div>
 <section aria-live="polite">
 <small id="refs"></small><h1 id="title"></h1><p id="cue"></p>
-<details><summary>Pröva i spelet</summary><p id="aim"></p><p id="change"></p></details>
+<details><summary>Try in the game</summary><p id="aim"></p><p id="change"></p></details>
 </section>
 </article>
-<footer><button id="back">← Föregående</button><small id="step"></small><button id="next">Nästa →</button></footer>
+<footer><button id="back">← Previous</button><small id="step"></small><button id="next">Next →</button></footer>
 </main>
 <script>
 const data=DATA;

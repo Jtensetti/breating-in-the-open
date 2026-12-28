@@ -1,6 +1,6 @@
-# Lokal kontroll av skrivbordspaket
+# Local check of desktop packages
 
-[check.py](check.py) läser en uppackad export från disk med Python 3.9 eller senare och standardbiblioteket. Kör från repots rot. Peka på mappen som ska levereras, för macOS på själva appen. Kör kontrollen per plattform och upprepa den på ett nyinstallerat paket när ett sådant finns.
+[check.py](check.py) reads an unpacked export from disk with Python 3.9 or later and the standard library. Run it from the repo root. Point it at the folder to be delivered or, for macOS, at the app itself. Run the check for each platform and repeat it on a freshly installed package when one is available.
 
 ```sh
 python3 tools/desktop/check.py linux build/linux
@@ -8,111 +8,111 @@ python3 tools/desktop/check.py windows build/windows
 python3 tools/desktop/check.py macos "build/macos/Breathing in the open.app"
 ```
 
-På Windows kan `py -3` ersätta `python3`. För Linux och macOS behöver kontrollen köras på ett POSIX-system med bevarade filrättigheter. Returkod 0 betyder att paketet klarade kontrollerna nedan. Returkod 1 betyder att minst ett krav inte gick att verifiera. Returkod 2 betyder felaktiga argument. Inga filer i paketet körs eller ändras. Verktyget använder varken nätverk, Steam-konto eller Steamverktyg.
+On Windows, `py -3` can replace `python3`. For Linux and macOS, the check must be run on a POSIX system with file permissions preserved. Return code 0 means that the package passed the checks below. Return code 1 means that at least one requirement could not be verified. Return code 2 means invalid arguments. No files in the package are run or changed. The tool uses no network, Steam account or Steam tools.
 
-## Förväntad struktur
+## Expected structure
 
-Linux och Windows följer filnamnen i [bygg.sh](../bygg.sh), [exportprofilerna](../../spel/export_presets.cfg) och [GDExtension-konfigurationen](../../spel/klient.gdextension). [serverfil()](../../spel/skript/huvud.gd) letar först bredvid klienten. En server som bara ligger i en utvecklares byggkatalog räcker därför inte för distribution.
+Linux and Windows follow the file names in [bygg.sh](../bygg.sh), the [export profiles](../../spel/export_presets.cfg) and the [GDExtension configuration](../../spel/klient.gdextension). [serverfil()](../../spel/skript/huvud.gd) looks beside the client first. A server that exists only in a developer's build directory is therefore not enough for distribution.
 
-| Plattform | Klient | Lokal server | GDExtension | Resurser |
+| Platform | Client | Local server | GDExtension | Resources |
 |---|---|---|---|---|
 | Linux | `breathing.x86_64` | `server` | `libklient.so` | `breathing.pck` |
 | Windows | `breathing.exe` | `server.exe` | `klient.dll` | `breathing.pck` |
-| macOS, relativt `Contents/` | `MacOS/<namn>` | `MacOS/server` | `Frameworks/libklient.dylib` | `Resources/<namn>.pck` |
+| macOS, relative to `Contents/` | `MacOS/<name>` | `MacOS/server` | `Frameworks/libklient.dylib` | `Resources/<name>.pck` |
 
-**macOS har ett lokalt byggskript.** `<namn>` hämtas ur `CFBundleExecutable` i `Contents/Info.plist`. Använd samma basnamn för resurspaketet. Det granskade byggskriptet och exportprofilerna har bara Linux och Windows. Det valfria Mac-skriptet nedan skapar en egen profil i en tillfällig projektkopia. Skicka inte `macos` till det nuvarande byggskriptet. Dess andra kodväg väljer Windows.
+**macOS has a local build script.** `<name>` is taken from `CFBundleExecutable` in `Contents/Info.plist`. Use the same base name for the resource package. The reviewed build script and export profiles cover only Linux and Windows. The optional Mac script below creates its own profile in a temporary copy of the project. Do not pass `macos` to the current build script. Its other code path selects Windows.
 
-## Vad ett godkänt resultat omfattar
+## What a passing result covers
 
-- Filerna måste vara läsbara, vanliga filer med innehåll. Filer vars mål ligger utanför paketet underkänns. På Linux och macOS måste ägarens körbit vara satt på klient och server.
-- Linux kräver ELF64 för x86_64 med programhuvuden och körbart segment. Klient och server får vara positionsoberoende. Biblioteket ska vara ett delat objekt utan programtolk.
-- Windows kräver PE32+ för x86_64 med körbar sektion. Verktyget skiljer EXE från DLL och kontrollerar att programmens startadresser hör till en körbar sektion.
-- macOS kräver en universell Mach-O per fil med både x86_64 och arm64. Kontrollen läser både arkitekturtabellen och varje inre huvud, skiljer program från dynamiska bibliotek och granskar intervall och körbara segment.
-- Godot 4.8 kräver i denna profil separat, okrypterad PCK i format 4 med relativa offset. Verktyget läser katalogen, kontrollerar posternas gränser och söker `project.binary` med `ECFG` samt `.godot/extension_list.cfg` med `res://klient.gdextension`.
-- I packade `klient.gdextension` ska `entry_symbol` vara `"gdext_rust_init"`. Under `[libraries]` ska `linux.release.x86_64` eller `windows.release.x86_64` för respektive plattform ange `"res://bin/libklient.so"` eller `"res://bin/klient.dll"`. Mac-klienten använder `macos.release = "res://bin/libklient.dylib"`. Två separata val för `macos.release.x86_64` och `macos.release.arm64` med samma sökväg fungerar också i kontrollen.
+- The files must be readable, regular files with content. Files whose targets lie outside the package are rejected. On Linux and macOS, the owner's execute bit must be set on the client and server.
+- Linux requires ELF64 for x86_64 with program headers and an executable segment. The client and server may be position-independent. The library must be a shared object without a program interpreter.
+- Windows requires PE32+ for x86_64 with an executable section. The tool distinguishes EXE from DLL and checks that the programs' entry points belong to an executable section.
+- macOS requires one universal Mach-O per file with both x86_64 and arm64. The check reads both the architecture table and each inner header, distinguishes programs from dynamic libraries, and examines ranges and executable segments.
+- In this profile, Godot 4.8 requires a separate, unencrypted PCK in format 4 with relative offsets. The tool reads the directory, checks the bounds of the entries and looks for `project.binary` with `ECFG` and `.godot/extension_list.cfg` with `res://klient.gdextension`.
+- In the packed `klient.gdextension`, `entry_symbol` must be `"gdext_rust_init"`. Under `[libraries]`, `linux.release.x86_64` or `windows.release.x86_64` for the respective platform must specify `"res://bin/libklient.so"` or `"res://bin/klient.dll"`. The Mac client uses `macos.release = "res://bin/libklient.dylib"`. Two separate options for `macos.release.x86_64` and `macos.release.arm64` with the same path also work in the check.
 
-## Prov och gränser
+## Tests and limits
 
 ```sh
 python3 -B -m unittest discover -s tools/desktop -v
 ```
 
-[test_check.py](test_check.py) skapar syntetiska filhuvuden, PCK-kataloger och plist-filer i tillfälliga mappar. De positiva fallen täcker alla tre profilerna på POSIX, inklusive två varianter av Mac-tabellen. De negativa fallen omfattar bland annat fel arkitektur under rätt filnamn, tunna eller överlappande Mac-delar, avklippta filer, fel bibliotekstyp, saknad server, saknad körbit och fel releaseval. På Windows hoppas två Unix-specifika prov över.
+[test_check.py](test_check.py) creates synthetic file headers, PCK directories and plist files in temporary folders. The positive cases cover all three profiles on POSIX, including two variants of the Mac table. The negative cases include the wrong architecture under the right file name, thin or overlapping Mac slices, truncated files, the wrong library type, a missing server, a missing execute bit and incorrect release options. On Windows, two Unix-specific tests are skipped.
 
-Det här är en strukturkontroll för det angivna formatet. Den verifierar varken faktisk programkod, exporterade symboler, bibliotekens beroenden, signering, notarisation, rättigheter hos en annan användare eller innehållet i hela PCK-filen. Ett positivt syntetiskt test säger inget om spelbarhet. Prova varje skarp export på målplattformen med klientstart, lokal server, sparning, omstart och anslutning. För macOS behövs prov på både Intel och Apple Silicon. För Steam återstår separat kontroll av installation, startkommando, uppdatering och bevarade sparfiler via en faktisk testgren.
+This is a structural check for the specified format. It does not verify actual program code, exported symbols, library dependencies, signing, notarisation, another user's permissions or the contents of the entire PCK file. A positive synthetic test says nothing about playability. Test every real export on the target platform with client launch, local server, saving, restart and connection. macOS needs tests on both Intel and Apple Silicon. For Steam, separate checks of installation, launch command, updating and preserved save files through an actual test branch remain to be done.
 
 
-## Valfritt provbygge på Mac
+## Optional test build on Mac
 
-[build_macos.py](build_macos.py) är ett separat lokalt byggförsök. Förbered en Mac med Godot 4.8 och motsvarande exportmallar, Apples kommandoradsverktyg inklusive SDK, `lipo` och `codesign`, Rust för edition 2024 och målen `aarch64-apple-darwin` och `x86_64-apple-darwin`. Beroendena i `Cargo.lock` måste finnas i den lokala Cargo-cachen. Skriptet installerar ingenting, kräver ingen inloggning och gör ingen uppladdning.
+[build_macos.py](build_macos.py) is a separate local build experiment. Prepare a Mac with Godot 4.8 and the matching export templates, Apple's command-line tools including the SDK, `lipo` and `codesign`, Rust for edition 2024 and the targets `aarch64-apple-darwin` and `x86_64-apple-darwin`. The dependencies in `Cargo.lock` must be in the local Cargo cache. The script installs nothing, requires no login and uploads nothing.
 
 ```sh
 python3 tools/desktop/build_macos.py --godot /Applications/Godot.app/Contents/MacOS/Godot
 ```
 
-Utelämna `--godot` om miljövariabeln `GODOT` pekar på programmet eller om kommandot `godot` finns i sökvägen.
+Omit `--godot` if the environment variable `GODOT` points to the program or if the `godot` command is on the path.
 
-1. Skriptet skapar en arbetskopia av `spel/` i systemets tillfälliga katalog. Enbart kopian får profilen `LocalMac`. Bygget validerar Mac-valen i `klient.gdextension` och skriver importlistan `.godot/extension_list.cfg`. Det lokala paket-id:t är `local.veyr.breathing`.
-2. Cargo kör `--frozen` för `klient` och `server` med återanvändning av projektets `target/` och rätt arkitektur för respektive binär. `lipo` förenar biblioteken. Biblioteket signeras lokalt före Godots import. Klienten kommer från den universella Mac-exportmallen. Felrader med `ERROR:` stoppar försöket även om Godot returnerat 0.
-3. De två serverbyggena förenas och placeras bredvid programmet. Skriptet lägger `CREDITS.md`, eventuella `LICENSE*`-filer, `licenser/`, `SERVER.md` och `HJALP.md` i `Contents/Resources/`. Bibliotek, server och app signeras lokalt med ad hoc-signatur. Skriptet kör `codesign --verify --deep --strict` och paketkontrollen ovan.
-4. Vid godkänt resultat flyttas appen till `build/macos/Breathing in the open.app`. En upptagen mapp lämnas kvar och nästa lediga mapp väljs, exempelvis `build/macos-2/`. Läs den utskrivna sökvägen. Vid fel tas den tillfälliga kopian bort.
+1. The script creates a working copy of `spel/` in the system's temporary directory. Only the copy is given the `LocalMac` profile. The build validates the Mac options in `klient.gdextension` and writes the import list `.godot/extension_list.cfg`. The local package ID is `local.veyr.breathing`.
+2. Cargo runs `--frozen` for `klient` and `server`, reusing the project's `target/` and the right architecture for each binary. `lipo` joins the libraries. The library is signed locally before Godot's import. The client comes from the universal Mac export template. Error lines containing `ERROR:` stop the attempt even if Godot returned 0.
+3. The two server builds are joined and placed beside the program. The script puts `CREDITS.md`, any `LICENSE*` files, `licenses/`, `SERVER.md` and `HELP.md` in `Contents/Resources/`. The library, server and app are signed locally with an ad hoc signature. The script runs `codesign --verify --deep --strict` and the package check above.
+4. If the result passes, the app is moved to `build/macos/Breathing in the open.app`. An occupied folder is left in place and the next free folder is chosen, for example `build/macos-2/`. Read the printed path. On failure, the temporary copy is removed.
 
-5. Skriptet packar även `Veyr-Etapp-2-macOS.zip` i den valda byggmappen. Det provar att packa upp arkivet och verifierar kopian med både `codesign` och `check.py`. Välj arkivet för att flytta spelet. Synkroniserade dokumentmappar kan lägga till FinderInfo på en fristående app efter signering. På testmaskinen gav detta fel i strikt signaturkontroll av den flyttade appen. Arkivet klarade kontrollen efter uppackning utanför den synkroniserade mappen.
+5. The script also packs `Veyr-Stage-2-macOS.zip` in the chosen build folder. It tests unpacking the archive and verifies the copy with both `codesign` and `check.py`. Choose the archive for moving the game. Synchronised document folders can add FinderInfo to a standalone app after signing. On the test machine, this caused an error in the strict signature check of the moved app. The archive passed the check after being unpacked outside the synchronised folder.
 
-**Provstatus.** Godot 4.8 på macOS arm64 har byggt en universell klient, ett universellt tillägg och en universell server ur det riktiga projektet. Se [Mac-proven](../../docs/STAGE2.md) för gränser och utfall. Ad hoc-signaturen avser lokalt bruk. Distribution kräver en egen genomgång av signering, notarisering, licenser, dokumentation och plattformstester.
+**Test status.** Godot 4.8 on macOS arm64 has built a universal client, a universal extension and a universal server from the real project. See the [Mac tests](../../docs/STAGE2.md) for limits and outcomes. The ad hoc signature is for local use. Distribution requires its own review of signing, notarisation, licences, documentation and platform tests.
 
-## Startprov av det egna Mac-arkivet
+## Launch test of your own Mac archive
 
-Kör bara ett eget lokalt bygge du litar på. Till skillnad från strukturkontrollen startar detta prov den uppackade appen och dess server. Använd sökvägen som byggskriptet skrev ut.
+Run only a local build of your own that you trust. Unlike the structural check, this test launches the unpacked app and its server. Use the path printed by the build script.
 
 ```sh
-python3 -B tools/desktop/prova_macos.py build/macos/Veyr-Etapp-2-macOS.zip
+python3 -B tools/desktop/prova_macos.py build/macos/Veyr-Stage-2-macOS.zip
 ```
 
-Varje körning får ett eget tillfälligt hem med både `HOME` och `CFFIXED_USER_HOME`. Verktyget kontrollerar att en egen värld har skapats där. Det skriver ut arkivets SHA-256 och motorns loggar för klient, verktyg vid bäcken, flygtur norrut, gruppresa och handel. Standardläget kör proven i följd. Med `--parallellt` körs högst tre Godot-processer på samma gång. Ingen av körningarna kan ersätta en grafisk granskning. Kör mätning av kapacitet separat.
+Each run gets its own temporary home with both `HOME` and `CFFIXED_USER_HOME`. The tool checks that a separate world has been created there. It prints the archive's SHA-256 and the engine's logs for the client, the four origins, journal, tools at the stream, flights north and west, group travel and trade. The default mode runs the tests in sequence. With `--parallellt`, at most three Godot processes run at the same time. None of the runs can replace a graphical review. Run capacity measurements separately.
 
-### Flygning med spelkamera
+### Flight with the game camera
 
-I startprovet `norr` ska spelaren nå den första ön med vingen, hitta uppvinden och landa på nästa ö. En landning genom klättring underkänns. I det uppackade arkivet körs provet utan grafik.
+In the `norr` launch test, the player must reach the first island with the wing, find the updraft and land on the next island. A landing made by climbing fails. In the unpacked archive, the test runs without graphics.
 
-För bildgranskning från ett källbygge med färdigt klientbibliotek och server kan du använda en ny tillfällig profil. Kör från projektroten.
+For image review from a source build with a finished client library and server, you can use a new temporary profile. Run from the project root.
 
 ```sh
 prov="$(mktemp -d)"
 HOME="$prov" CFFIXED_USER_HOME="$prov" godot --path spel -- norr "ut=$prov"
 ```
 
-Håll fönstret synligt och låt provet styra. Kontrollera att det finns sju PNG-bilder och att loggen visar två rader med bildintervall, båda landningarna och slutraden `NORR KLART: 3 av 3 krav`. Mätningarna använder tiden mellan färdigritade bilder efter uppvärmning. Stäng andra prov innan du gör en prestandajämförelse. Bilder kan saknas i ett skymt fönster. Ett sådant prov ska redovisas som avbrutet.
+Keep the window visible and let the test steer. Check that there are seven PNG images and that the log shows two lines with frame intervals, both landings and the final line `NORTH DONE: 3 of 3 checks`. The measurements use the time between fully drawn frames after warm-up. Close other tests before making a performance comparison. Frames may be missing in an obscured window. Such a test must be reported as interrupted.
 
-### Långt prov med ny resenär
-
-```sh
-python3 -B tools/desktop/prova_macos.py --bara-genomspelning build/macos/Veyr-Etapp-2-macOS.zip
-```
-
-Det här provet tar flera minuter. Den automatiska spelaren går från Kite’s End genom The Bellfoundry till de fyra pelarna och vidare till smedjan, Gapet och The Last Exhalation. Spelet går i fyrdubbelt tempo. Resultatet kräver ett normalt avslut, egen sparfil, alla delmål längs provvägen och en enda slutmarkering utan motorfel. Ordningen gäller bara denna provspelare. De fem separata startproven och återbesöket körs med sina egna kommandon.
-
-Kör en enda lång resa åt gången. Det fasta fröet i `genomspelning` kan ge två samtidiga resor samma lokala serverport även i separata hem. Mac-verktyget tar ett lås under körningen. En rå appstart utanför provverktyget ser inte låset. Om ingen sparvärld har skapats efter 45 sekunder avbryter verktyget med ett startfel. Den långa resan har fortfarande en total tidsgräns på 1 200 sekunder.
-
-## Återbesök med en äldre karaktär
-
-Bygg först ett eget lokalt arkiv från revision `ae514ee` och ett från den nya versionen. Ange de två sökvägarna i den ordningen.
+### Long test with a new traveller
 
 ```sh
-python3 -B tools/desktop/prova_aterbesok.py build/gammal/Veyr-Etapp-2-macOS.zip build/ny/Veyr-Etapp-2-macOS.zip
+python3 -B tools/desktop/prova_macos.py --bara-genomspelning build/macos/Veyr-Stage-2-macOS.zip
 ```
 
-Programmet packar upp, kontrollerar och kör båda apparna. Ett enda tillfälligt hem används för de båda starterna. Den första klienten skapar Knappen och en sparvärld. Provet väljer J och K i det gamla inställningsformatet. Den nya klienten återvänder till sparplatsen och provar bälgen. Programmet jämför identitet, frön och saldon och kör integritetskontroll på databasen efter varje avslut. Kör provet för sig eftersom det gamla klientprovet också använder en bestämd testport.
+This test takes several minutes. The automated player goes from Kite’s End through The Bellfoundry to the four pillars and on to the smithy, the Gap and The Last Exhalation. The game runs at four times normal speed. The result requires a normal exit, its own save file, every milestone along the test route and a single end marker without engine errors. The order applies only to this test player. The five separate launch tests and the return visit are run with their own commands.
 
-## Lokal förhandsgranskning inför Steam
+Run only one long journey at a time. The fixed seed in `genomspelning` can give two simultaneous journeys the same local server port even in separate homes. The Mac tool takes a lock during the run. A raw app launch outside the test tool does not see the lock. If no saved world has been created after 45 seconds, the tool aborts with a launch error. The long journey still has a total time limit of 1,200 seconds.
 
-[steam_preview.py](steam_preview.py) skriver fyra VDF-filer för lokal granskning. Ge skriptet en ren byggrot med katalogerna `linux/`, `windows/` och `macos/`. Lägg den önskade appkopian i `macos/Breathing in the open.app`. Använd ett POSIX-system som bevarar körbitarna. Följande exempel förutsätter att miljövariablerna innehåller de numeriska ID:n som hör till spelet och de tre depåerna i Steamworks.
+## Return visit with an older character
+
+First build a local archive of your own from revision `ae514ee` and one from the new version. Give the two paths in that order.
+
+```sh
+python3 -B tools/desktop/prova_aterbesok.py build/old/Veyr-Etapp-2-macOS.zip build/new/Veyr-Stage-2-macOS.zip
+```
+
+The program unpacks, checks and runs both apps. A single temporary home is used for the two launches. The first client creates Knappen and a saved world. The test selects J and K in the old settings format. The new client returns to the save location and tries the bellows. The program compares identity, seeds and balances and runs an integrity check on the database after each exit. Run the test on its own, because the old client test also uses a fixed test port.
+
+## Local preview ahead of Steam
+
+[steam_preview.py](steam_preview.py) writes four VDF files for local review. Give the script a clean build root with the directories `linux/`, `windows/` and `macos/`. Put the desired copy of the app in `macos/Breathing in the open.app`. Use a POSIX system that preserves the execute bits. The following example assumes that the environment variables contain the numeric IDs belonging to the game and the three depots in Steamworks.
 
 ```sh
 python3 tools/desktop/steam_preview.py build build/steam-preview \
   --app "$APP_ID" --linux "$LINUX_DEPOT" --windows "$WINDOWS_DEPOT" --macos "$MAC_DEPOT"
 ```
 
-Skriptet läser paketen, avvisar bland annat sparvärldar, loggar och dolda filer samt kräver en ny målkatalog. Granska samtliga filer manuellt innan någon distribution. De genererade definitionerna använder absoluta sökvägar, en separat depå per system och `Preview` satt till 1. Ingen publiceringsgren anges. Inga konton, uppladdningar eller Steam-kommandon används av skriptet. [SteamPipe](https://partner.steamgames.com/doc/sdk/uploading) beskriver hur en behörig byggare senare kan kontrollera en sådan definition mot den faktiska partnerkonfigurationen. Verifiera installationssökvägar, startalternativ och körbarhet efter butikens leverans.
+The script reads the packages, rejects saved worlds, logs and hidden files among other things, and requires a new target directory. Review all files manually before any distribution. The generated definitions use absolute paths, a separate depot for each system and `Preview` set to 1. No release branch is specified. The script uses no accounts, uploads or Steam commands. [SteamPipe](https://partner.steamgames.com/doc/sdk/uploading) describes how an authorised builder can later check such a definition against the actual partner configuration. Verify installation paths, launch options and executability after delivery by the store.
 
-**Prov på Linux.** Två tester i [test_steam_preview.py](test_steam_preview.py) kontrollerar depåkopplingar, förhandsläge och felvägar med syntetiska paket. Kör alla tester med `python3 -B -m unittest discover -s tools/desktop -v`. Ett riktigt AppID, SteamPipe och installation från Steam har inte prövats.
+**Tests on Linux.** Two tests in [test_steam_preview.py](test_steam_preview.py) check depot mappings, preview mode and error paths with synthetic packages. Run all tests with `python3 -B -m unittest discover -s tools/desktop -v`. A real AppID, SteamPipe and installation from Steam have not been tested.

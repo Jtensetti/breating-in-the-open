@@ -80,7 +80,12 @@ pub fn hamta_material(o: &Omgivning, p: Vec3, sikte: Vec3) -> Option<(El, Option
         if inom_rackhall(o, hand, kant) { fast = Some((d, el)); }
     };
     match o.rum {
-        crate::instans::Rum::Varld => o.varld.objekt_nara(p, 3., |b| {
+        crate::instans::Rum::Varld => {
+            for [water, ice, _] in *crate::uppdrag::worksites() {
+                prova(water, El::Vatten, 0.7);
+                prova(ice, El::Kold, 0.6);
+            }
+            o.varld.objekt_nara(p, 3., |b| {
             if (o.borta)(b.id) { return; }
             match b.sort {
                 Objekt::Lager => prova(b.pos, El::Eld, 0.75),
@@ -88,7 +93,8 @@ pub fn hamta_material(o: &Omgivning, p: Vec3, sikte: Vec3) -> Option<(El, Option
                 Objekt::Kristall => prova(b.pos, El::Kold, 0.8 * b.s),
                 _ => {}
             }
-        }),
+        });
+        }
         crate::instans::Rum::Instans(i) => for (el, q) in i.kallor() { prova(q, el, 0.75) },
     }
     // Rikta ner handen mot ett markfält för att välja det framför

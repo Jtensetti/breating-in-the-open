@@ -19,7 +19,7 @@ impl Drop for Barn { fn drop(&mut self) { let _ = self.0.kill(); let _ = self.0.
 /// Starta en process av servern och vänta tills den är redo.
 pub fn starta(a: &[String]) -> Barn {
     let mut c = Command::new(std::env::current_exe().unwrap()).args(a).stdin(Stdio::piped()).stdout(Stdio::piped()).spawn().unwrap();
-    if a[0] != "nod" { use std::io::BufRead; let mut r = std::io::BufReader::new(c.stdout.take().unwrap()); let mut s = String::new(); while !s.contains("REDO") { s.clear(); if r.read_line(&mut s).unwrap_or(0) == 0 { panic!("servern dog vid start: {a:?}"); } } }
+    if a[0] != "nod" { use std::io::BufRead; let mut r = std::io::BufReader::new(c.stdout.take().unwrap()); let mut s = String::new(); while !s.contains("READY") { s.clear(); if r.read_line(&mut s).unwrap_or(0) == 0 { panic!("server exited at startup: {a:?}"); } } }
     Barn(c)
 }
 pub fn sv(a: &str) -> Vec<String> { a.split_whitespace().map(String::from).collect() }

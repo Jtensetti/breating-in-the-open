@@ -12,16 +12,16 @@ const DEEP := Color("0d2b30")
 const GOLD := Color("f5c46e")
 const PAPER := Color("fff3d6")
 const FADE := Color("abc8c0")
-const GROUPS := ["Folk", "Djur", "Föremål"]
+const GROUPS := ["People", "Animals", "Props"]
 const HINTS := {
-	"tab": "Byt samling  ·  1, 2, 3",
-	"prev": "Föregående modell  ·  Q eller ↑",
-	"next": "Nästa modell  ·  E eller ↓",
-	"motion": "Växla mellan vilorörelse och grundform  ·  Mellanslag",
-	"pins": "Visa fästpunkter  ·  F",
-	"minus": "Zooma ut  ·  −", "plus": "Zooma in  ·  +",
-	"reset": "Återställ kameran  ·  R",
-	"hide": "Dölj eller visa arkivet  ·  H"
+	"tab": "Switch collection  ·  1, 2, 3",
+	"prev": "Previous model  ·  Q or ↑",
+	"next": "Next model  ·  E or ↓",
+	"motion": "Switch between idle motion and base pose  ·  Space",
+	"pins": "Show attachment points  ·  F",
+	"minus": "Zoom out  ·  −", "plus": "Zoom in  ·  +",
+	"reset": "Reset camera  ·  R",
+	"hide": "Show or hide the archive  ·  H"
 }
 
 var title := SystemFont.new()
@@ -149,7 +149,7 @@ func _index() -> void:
 	draw_rect(Rect2(SIDE - 3, 0, 3, size.y), Color("cda561"))
 	_crest(Vector2(51, 52))
 	_text("V E Y R", 94, 41, 31, PAPER, 171, false, true)
-	_text("M O D E L L A R K I V     /     1.5.1", 94, 73, 11, GOLD, 182)
+	_text("M O D E L   A R C H I V E   /   1.5.1", 94, 73, 11, GOLD, 182)
 	for i in GROUPS.size():
 		var box := Rect2(14 + i * 91, 108, 91, 44)
 		var key := "tab.%d" % i
@@ -182,12 +182,12 @@ func _index() -> void:
 		draw_rect(Rect2(SIDE - 12, START + first * scale_y, 2, _rows() * scale_y), GOLD)
 	var top := size.y - FOOT
 	draw_rect(Rect2(0, top, SIDE - 3, FOOT), DEEP)
-	_text("M Å T T   I   V I L A", 26, top + 23, 12, GOLD)
+	_text("B A S E   P O S E", 26, top + 23, 12, GOLD)
 	_text("%d  △" % triangles, 184, top + 23, 13, FADE, 102, true)
 	for i in 3:
 		var x := 10.0 + i * 93
-		_text(["Bredd", "Höjd", "Djup"][i], x, top + 57, 14, FADE, 93, true)
-		_text(("%.2f m" % measure[i]).replace(".", ","), x, top + 85, 17, PAPER, 93, true)
+		_text(["Width", "Height", "Depth"][i], x, top + 57, 14, FADE, 93, true)
+		_text("%.2f m" % measure[i], x, top + 85, 17, PAPER, 93, true)
 
 
 func _display(path: String) -> String:
@@ -216,7 +216,7 @@ func _draw() -> void:
 	_index()
 	var center := (size.x + SIDE) * 0.5
 	if group == -1:
-		_text("Hittade inga GLB-filer", SIDE, size.y * 0.5, 28, INK, size.x - SIDE, true)
+		_text("No GLB files found", SIDE, size.y * 0.5, 28, INK, size.x - SIDE, true)
 		return
 	var entries: Array = sections[group]
 	var name_text := _display(entries[chosen])
@@ -231,13 +231,13 @@ func _draw() -> void:
 	_button("next", Vector2(center + 195, 31), 42, "")
 	var y := size.y - 88
 	_button("motion", Vector2(center - 264, y), 132,
-		"Statisk" if group == 2 else ("Rörelse på" if motion else "Rörelse av"), motion and group != 2, group != 2)
-	_button("pins", Vector2(center - 130, y), 109, "Fästen  %d" % pin_count, pins and pin_count > 0, pin_count > 0)
+		"Static" if group == 2 else ("Motion on" if motion else "Motion off"), motion and group != 2, group != 2)
+	_button("pins", Vector2(center - 130, y), 109, "Sockets  %d" % pin_count, pins and pin_count > 0, pin_count > 0)
 	_button("minus", Vector2(center - 19, y), 46, "−")
 	_button("plus", Vector2(center + 29, y), 46, "+")
-	_button("reset", Vector2(center + 77, y), 100, "Återställ")
-	_button("hide", Vector2(center + 179, y), 85, "Dölj  H")
-	_text("Dra för att rotera    ·    Dra med höger musknapp för att flytta    ·    Hjul för zoom    ·    H visar menyn",
+	_button("reset", Vector2(center + 77, y), 100, "Reset")
+	_button("hide", Vector2(center + 179, y), 85, "Hide  H")
+	_text("Drag to rotate    ·    Right-drag to pan    ·    Scroll to zoom    ·    H toggles the menu",
 		center - 340, y + 65, 14, INK, 680, true)
 	if units > 0.0:
 		# Reference length in the plane parallel to the screen.
@@ -252,6 +252,6 @@ func _draw() -> void:
 		for i in [-1, 0, 1]:
 			var p := start + Vector2(i * length * 0.5, 0)
 			_line(p, p + Vector2(0, -5 if i == 0 else -9), INK, 2)
-		_text(("%s m" % str(step)).replace(".", ","), start.x - 80, start.y - 22, 14, INK, 160, true)
+		_text("%s m" % str(step), start.x - 80, start.y - 22, 14, INK, 160, true)
 	if trouble != "":
 		_text(trouble, SIDE + 18, size.y * 0.5, 22, INK, size.x - SIDE - 36, true)

@@ -1,0 +1,189 @@
+//! Den enskildes anteckningar och ortens ljus har olika ägare.
+//! Kvittot, den ändrade packningen och fyrens tillstånd går i samma transaktion.
+use super::*;
+use karna::uppdrag::{Mal, Svar, arbete};
+
+impl Hjarta {
+    pub(super) fn notera(&mut self, id: u64, spar: Spar) -> bool {
+        let Some(k) = self.kar.get_mut(&id) else {
+            return false;
+        };
+        if !k.d.journal.se(spar) {
+            return false;
+        }
+        k.smutsig = true;
+        let j = k.d.journal.clone();
+        self.till(id, TillKlient::Journal(j));
+        true
+    }
+
+    pub(super) fn svara(
+        &mut self,
+        id: u64,
+        nr: u8,
+        svar: Svar,
+        pl: &Plats,
+    ) -> Result<(), &'static str> {
+        let a = arbete(nr).ok_or("finns_inte")?;
+        let k = self.kar.get(&id).ok_or("finns_inte")?;
+        let j = &k.d.journal;
+        if j.klara.contains(&nr) {
+            return Err("arbete_klart");
+        }
+        if svar != Svar::Avsta {
+            if pl.strid {
+                return Err("i_strid");
+            }
+            if pl.rum != 0 || !pl.pos.is_finite() || pl.pos.distance(a.pos) > 6. {
+                return Err("for_langt");
+            }
+            if !j.minnen.contains(&Spar::Motte(nr)) {
+                return Err("arbete_prata");
+            }
+        }
+        let aktiv = j.aktiva.contains(&nr);
+        match svar {
+            Svar::Ta => {
+                if aktiv {
+                    return Ok(());
+                }
+                self.kar.get_mut(&id).unwrap().d.journal.aktiva.push(nr);
+            }
+            Svar::Avsta => {
+                if !aktiv {
+                    return Ok(());
+                }
+                self.kar
+                    .get_mut(&id)
+                    .unwrap()
+                    .d
+                    .journal
+                    .aktiva
+                    .retain(|n| *n != nr);
+            }
+            Svar::Lamna | Svar::Varor => {
+                if !aktiv {
+                    return Err("arbete_prata");
+                }
+                let jag = self.mer(id);
+                if !a.mal.iter().all(|&m| j.uppfyllt(m, &jag)) {
+                    return Err("arbete_saknas");
+                }
+                let (sak, antal) = if svar == Svar::Lamna {
+                    (Sak::Bris, a.lon as i64)
+                } else {
+                    (a.vara, 2)
+                };
+                let mut r = vec![(id as i64, sak, antal), (VARLDEN, sak, -antal)];
+                for &m in &a.mal {
+                    if let Mal::Lamna(s, n) = m {
+                        r.extend([(id as i64, s, -(n as i64)), (VARLDEN, s, n as i64)]);
+                    }
+                }
+                let op = self.op();
+                if !self.bok.flytta(op, "ortens signalljus", &r) {
+                    return Err("arbete_saknas");
+                }
+                let kar = self.kar.get_mut(&id).unwrap();
+                kar.d.journal.aktiva.retain(|n| *n != nr);
+                kar.d.journal.klara.push(nr);
+                kar.andrad = true;
+                if !self.saml.fyrar.contains(&nr) {
+                    self.saml.fyrar.push(nr);
+                    self.andrat.insert("samhalle");
+                    self.sag_varlden();
+                }
+                self.sag(id, "fick", &[&antal.to_string(), &sak.0.to_string()]);
+                self.till(
+                    id,
+                    TillKlient::Tal {
+                        vem: a.servernamn().into(),
+                        nyckel: format!("tack_{nr}"),
+                    },
+                );
+            }
+        }
+        let k = self.kar.get_mut(&id).unwrap();
+        k.smutsig = true;
+        let j = k.d.journal.clone();
+        self.till(id, TillKlient::Journal(j));
+        Ok(())
+    }
+}
+
+#[cfg(test)]
+mod prov {
+    use super::*;
+    fn vid(nr: u8) -> Plats {
+        Plats {
+            rum: 0,
+            pos: arbete(nr).unwrap().pos,
+            strid: false,
+            lager: false,
+            smedja: false,
+        }
+    }
+    #[test]
+    fn tva_resenarer_ett_ljus_varsin_betalning() {
+        let mut h = Hjarta::ny(crate::val(0, ":memory:".into())).unwrap();
+        for id in [21, 33] {
+            h.lagg_kar(id, Data::default());
+            assert!(h.notera(id, Spar::Vatten));
+            assert!(!h.notera(id, Spar::Vatten));
+            let plats = vid(6);
+            assert!(h.svara(id, 6, Svar::Ta, &plats).is_err());
+            h.notera(id, Spar::Motte(6));
+            h.svara(id, 6, Svar::Ta, &plats).unwrap();
+            assert!(h.svara(id, 6, Svar::Lamna, &plats).is_err());
+            assert!(h.ge(id, id, &[(Sak::Bar, 2)], "prov"));
+            assert!(h.svara(id, 6, Svar::Lamna, &vid(0)).is_err());
+            let mut annan = vid(6);
+            annan.rum = 2;
+            assert!(h.svara(id, 6, Svar::Varor, &annan).is_err());
+            assert_eq!(h.bok.har(id as i64, Sak::Bar), 2);
+            h.svara(
+                id,
+                6,
+                if id == 21 { Svar::Lamna } else { Svar::Varor },
+                &plats,
+            )
+            .unwrap();
+            h.spola();
+            assert_eq!(h.saml.fyrar, vec![6]);
+            assert!(h.svara(id, 6, Svar::Varor, &plats).is_err());
+            assert_eq!(h.bok.har(id as i64, Sak::Bar), 1);
+            let d: Data =
+                serde_json::from_slice(&serde_json::to_vec(&h.kar[&id].d).unwrap()).unwrap();
+            assert_eq!(d.journal.klara, vec![6]);
+            assert!(d.journal.aktiva.is_empty());
+        }
+        assert_eq!(h.bok.har(21, Sak::Bris), 6);
+        assert_eq!(h.bok.har(33, Sak::Tra), 2);
+        assert_eq!(h.bok.har(33, Sak::Bris), 0);
+    }
+    #[test]
+    fn aldre_sparning_och_en_av_tva_vagar() {
+        let mut v = serde_json::to_value(Data {
+            pos: START,
+            ..Default::default()
+        })
+        .unwrap();
+        v.as_object_mut().unwrap().remove("journal");
+        let d: Data = serde_json::from_value(v).unwrap();
+        assert_eq!(d.pos, START);
+        let mut h = Hjarta::ny(crate::val(0, ":memory:".into())).unwrap();
+        h.lagg_kar(7, d);
+        h.notera(7, Spar::Motte(5));
+        h.notera(7, Spar::Motte(6));
+        h.svara(7, 5, Svar::Ta, &vid(5)).unwrap();
+        h.svara(7, 6, Svar::Ta, &vid(6)).unwrap();
+        assert!(h.svara(7, 5, Svar::Lamna, &vid(5)).is_err());
+        assert_eq!(h.kar[&7].d.journal.aktiva, vec![5, 6]);
+        h.notera(7, Spar::Slag);
+        h.svara(7, 5, Svar::Avsta, &vid(0)).unwrap();
+        assert_eq!(h.kar[&7].d.journal.aktiva, vec![6]);
+        h.svara(7, 5, Svar::Ta, &vid(5)).unwrap();
+        h.svara(7, 5, Svar::Lamna, &vid(5)).unwrap();
+        assert_eq!(h.bok.har(7, Sak::Bris), 8);
+    }
+}

@@ -13,6 +13,7 @@ use karna::kemi::*;
 use karna::kropp::{self, Fysik, Indata, Kropp, Lage, Omgivning, knapp};
 use karna::proto::*;
 use karna::samhalle::Samhalle;
+use karna::uppdrag::{self, Spar};
 use karna::strid::*;
 use karna::varld::*;
 use karna::verktyg::{self, Faltkit};
@@ -40,6 +41,7 @@ pub struct Syn { pub s: Spoke, pub egen: bool }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Sp {
+    sedda: Vec<Spar>,
     pub mer: JagMer, pub merver: u32, pub epok: u32, pub token: u64, pub kit: Faltkit, pub matt: f32, pub ater: f32, pub atersak: u16, pub tuggat: bool,
     pub nere: f32, pub rider: Option<(Sort, f32)>, pub ridork: f32, pub tamjer: f32, pub fast: u64, pub forra: u16, pub kombo: u8, pub slagvila: f32, pub slagkvar: f32, pub slagidag: f32,
     pub parera: f32, pub motslag: f32, pub ack: u32, pub utepos: Vec3, pub morker: f32, pub roll: u8, pub lyft: f32, pub skord: (u32, u8), pub varme: f32, pub svalka: f32,
@@ -75,7 +77,7 @@ pub fn tryck(ny: u16, forra: u16, k: u16) -> bool { ny & k != 0 && forra & k == 
 impl Sp {
     pub fn ny(mer: JagMer, merver: u32, epok: u32, token: u64) -> Self {
         let kit = Faltkit { kapacitet: 2 + av_fron(mer.fron).1 as u8, ..Default::default() };
-        Sp { mer, merver, epok, token, kit, matt: 0.0, ater: 0.0, atersak: 0, tuggat: false, nere: 0.0, rider: None, ridork: 0.0, tamjer: 0.0, fast: 0, forra: 0, kombo: 0, slagvila: 0.0, slagkvar: 0.0, slagidag: 0.0, parera: 0.0, motslag: 0.0, ack: 0, utepos: START, morker: 0.0, roll: 1, lyft: 0.0, skord: (0, 0), varme: 0.0, svalka: 0.0 }
+        Sp { sedda: Vec::new(), mer, merver, epok, token, kit, matt: 0.0, ater: 0.0, atersak: 0, tuggat: false, nere: 0.0, rider: None, ridork: 0.0, tamjer: 0.0, fast: 0, forra: 0, kombo: 0, slagvila: 0.0, slagkvar: 0.0, slagidag: 0.0, parera: 0.0, motslag: 0.0, ack: 0, utepos: START, morker: 0.0, roll: 1, lyft: 0.0, skord: (0, 0), varme: 0.0, svalka: 0.0 }
     }
     pub fn eg(&self) -> Egenskaper { egenskaper(self.mer.drakt, self.mer.vapen) }
 }
@@ -187,8 +189,7 @@ impl Sim {
     }
 
     pub fn cellagare(&self, c: Cell) -> Option<u32> {
-        use crate::nod::RAND;
-        self.agare.get(&(c.x.clamp(-RAND, RAND - 1), c.z.clamp(-RAND, RAND - 1))).copied()
+        self.agare.get(&crate::nod::agarfack(c)).copied()
     }
 
     /// En grannods kopia är till för att se. Endast ägaren får ta
@@ -204,7 +205,8 @@ impl Sim {
         match f { Some((f, t)) => { self.falt.insert((l.0, l.1, x, z), F { f, till: self.tid + t as f64, av }); } None => { self.falt.remove(&(l.0, l.1, x, z)); } }
         self.falt_nytt.push((l, x, z, f, av));
     }
-    pub fn element_pa_mark(&mut self, rum: u32, p: Vec3, el: El, r: i32, av: Option<Part>, lakning: f32) {
+    pub fn element_pa_mark(&mut self, rum: u32, p: Vec3, el: El, r: i32, av: Option<Part>, lakning: f32) -> Option<Spar> {
+        let mut outcome = None;
         let l = faltlager(rum, p);
         let (cx, cz) = ((p.x / RUTA).floor() as i32, (p.z / RUTA).floor() as i32);
         for i in -r..=r { for j in -r..=r {
@@ -214,8 +216,32 @@ impl Sim {
             if l.1 == 2 && o_hojd(q).is_none() { continue; }
             let m = self.med(rum, q, |o| o.marktyp(q));
             let nu = self.falt.get(&(l.0, l.1, x, z)).map(|f| f.f);
-            if let Some(ny) = paverka_mark(m, nu, el) { let ny = ny.map(|(f, t)| if f == Falt::Anga { (f, t * lakning) } else { (f, t) }); self.satt_falt(l, x, z, ny, av); }
+            if let Some(ny) = paverka_mark(m, nu, el) {
+                // Credit belongs to the player whose tool changed the surface.
+                // Neither a passing wildfire nor steam from a hot spring counts.
+                match (el, nu, ny) {
+                    (El::Eld, None, Some((Falt::Eld, _))) => outcome = Some(Spar::Kindled),
+                    (El::Vatten, Some(Falt::Eld), Some((Falt::Anga, _))) => outcome = Some(Spar::Quenched),
+                    _ => {}
+                }
+                // Only a change of state inside the frame counts. A flask tipped
+                // straight into a rain gauge cannot stand in for condensation.
+                if l == (0, 0) {
+                    let site = match (nu, ny) {
+                        (Some(Falt::Blott | Falt::Eld), Some((Falt::Anga, _))) => Some(0),
+                        (Some(Falt::Blott), Some((Falt::Is, _))) => Some(2),
+                        (Some(Falt::Anga), Some((Falt::Blott, _))) => Some(3),
+                        _ => None,
+                    };
+                    if let Some(i) = site && q.distance_squared(uppdrag::worksites()[i][2]) < 1. {
+                        outcome = Some(Spar::Worksite(i as u8));
+                    }
+                }
+                let ny = ny.map(|(f, t)| if f == Falt::Anga { (f, t * lakning) } else { (f, t) });
+                self.satt_falt(l, x, z, ny, av);
+            }
         } }
+        outcome
     }
     fn falt_tick(&mut self) {
         let tid = self.tid;
@@ -230,7 +256,12 @@ impl Sim {
         let manga = sprid.len() > 900;
         for (k, av) in sprid {
             if manga && self.slump.f() < 0.7 { continue; }
-            let p = vec3((k.2 as f32 + 0.5) * RUTA, match k.1 { 1 => UNDER, 2 => 330., _ => 5. }, (k.3 as f32 + 0.5) * RUTA);
+            let (px, pz) = ((k.2 as f32 + 0.5) * RUTA, (k.3 as f32 + 0.5) * RUTA);
+            let p = vec3(px, match k.1 {
+                1 => UNDER,
+                2 => { let Some(y) = o_yta(px, pz) else { continue }; y },
+                _ => 5.,
+            }, pz);
             let v = if k.0 == 0 { vind(p, tid) } else { Vec2::ZERO };
             let (dx, dz) = [(1, 0), (-1, 0), (0, 1), (0, -1)][self.slump.n(4)];
             let chans = 0.16 + 0.3 * v.dot(vec2(dx as f32, dz as f32)).max(-0.4);
@@ -326,6 +357,21 @@ impl Sim {
         if e.rum == 0 && ar_under(e.k.pos.y) && e.k.lage == Lage::Klattra && vec2(p.x, p.z).length() < 30.0 && e.k.pos.y > UNDER + 200.0 { e.k.pos = vec3(40.0, 16.0, 0.0); }
         if e.rum == 0 {
             s.utepos = e.k.pos;
+            if e.spelare() && e.hp > 0. && self.tick % 6 == e.id % 6 {
+                // Skicka varje konstaterad händelse högst en gång per session.
+                let mut se = |spar| if !s.sedda.contains(&spar) {
+                    s.sedda.push(spar);
+                    self.op.push(Op::Minne { id: e.id, spar });
+                };
+                if e.k.lage == Lage::Mark && let Some(spar) = uppdrag::markbesok(e.k.pos) { se(spar); }
+                if e.k.lage == Lage::Glid && e.k.vel.y > 1. { se(Spar::Stig); }
+                if e.k.lage == Lage::Klattra { se(Spar::Klattring); }
+                if s.rider.is_some() { se(Spar::Ritt); }
+                if e.k.pos.distance_squared(karna::back::AXEL) < 32.*32.
+                    && self.back.is_some_and(|b| b.slag > 0 && (0.0..0.65).contains(&(self.tid - b.tid_slag))) {
+                    se(Spar::Slag);
+                }
+            }
             if e.spelare() && self.tick % 3 == e.id % 3 && e.k.pos.distance_squared(karna::back::AXEL) < 55. * 55. {
                 self.beror.push(crate::ipc::Beroring::Hand(e.id, e.k.pos, e.ind.yaw, None));
             }
@@ -377,6 +423,13 @@ impl Sim {
                     if let Some((x, z)) = ruta {
                         let rest = (el == El::Eld).then_some((Falt::Kol, 40.));
                         self.satt_falt(faltlager(e.rum, har), x, z, rest, None);
+                    }
+                    if e.spelare() && matches!(el, El::Vatten | El::Eld) {
+                        let spar = if el == El::Vatten { Spar::Vatten } else { Spar::Glod };
+                        if !s.sedda.contains(&spar) {
+                            s.sedda.push(spar);
+                            self.op.push(Op::Minne { id: e.id, spar });
+                        }
                     }
                     self.handelse(e.rum, har, e.id, Hande::Fyllde { alias: 0, el: Some(el) });
                 }
@@ -784,7 +837,20 @@ impl Sim {
             if e.vakt > 0.0 && d.hjarna == Hjarna::Smygvakt && e.sista.distance(p) > 1.5 { let v = self.mot(e, e.sista); e.ind.dir = v * 0.6; return; }
             // Vandra lite
             if e.sort != Sort::Ledare && !d.fast && !e.sort.boss() {
-                if self.slump.f() < 0.025 { e.sista = e.hem + vec3(self.slump.mellan(-7.0, 7.0), 0.0, self.slump.mellan(-7.0, 7.0)); }
+                if self.slump.f() < 0.025 {
+                    e.sista = e.hem + vec3(self.slump.mellan(-7.0, 7.0), 0.0, self.slump.mellan(-7.0, 7.0));
+                    // Keep the fire lane and tool benches clear of casual foot traffic.
+                    // A wandering resident can otherwise take the splash meant for a tray.
+                    if e.sort == Sort::Folk && e.rum == 0 {
+                        for [_, _, tray] in *uppdrag::worksites() {
+                            if e.hem.distance_squared(tray) > 18. * 18. { continue; }
+                            let sign = (e.hem.x - tray.x).signum();
+                            if sign * (e.hem.x - tray.x) > 2.4 && sign * (e.sista.x - tray.x) < 3.2 {
+                                e.sista.x = tray.x + sign * 3.2;
+                            }
+                        }
+                    }
+                }
                 let v = vec2(e.sista.x - p.x, e.sista.z - p.z);
                 e.ind.dir = if v.length() > 1.5 && d.hjarna != Hjarna::Skjuter { if e.rum != 0 { self.mot(e, e.sista) * 0.35 } else { v.normalize() * 0.35 } } else { Vec2::ZERO };
             } else { e.ind.dir = Vec2::ZERO; if e.sort.boss() && hem.length() > 3.0 { e.ind.dir = self.mot(e, e.hem); } if e.sort.boss() && e.strid <= 0.0 { e.hp = (e.hp + e.maxhp * 0.01).min(e.maxhp); } }
@@ -860,7 +926,7 @@ impl Sim {
     /// En horisontell luftstöt gör plats bakom ångan. Den första
     /// ångplymen tar upp stöten. Samma skvätt kan inte flyttas två
     /// gånger av en enda rörelse, inte heller förlängas eller kopieras.
-    fn flytta_anga(&mut self, rum: u32, p: Vec3, v: Vec3) -> bool {
+    fn flytta_anga(&mut self, rum: u32, p: Vec3, v: Vec3, player: Option<u64>) -> bool {
         let l = faltlager(rum, p);
         let x = (p.x / RUTA).floor() as i32;
         let z = (p.z / RUTA).floor() as i32;
@@ -883,6 +949,11 @@ impl Sim {
         if fri {
             self.satt_falt(l, x, z, None, None);
             self.satt_falt(l, a, b, Some((Falt::Anga, (f.till - self.tid) as f32)), f.av);
+            // This proof belongs to whoever steered the plume, even if a friend made it.
+            if let Some(id) = player && l == (0, 0)
+                && mal.with_y(0.) == uppdrag::worksites()[1][2].with_y(0.) {
+                self.op.push(Op::Minne { id, spar: Spar::Worksite(1) });
+            }
         }
         true
     }
@@ -944,7 +1015,7 @@ impl Sim {
             return false;
         }
         if vagg.is_none() && !u.fien && u.el == Some(El::Luft) && u.pos.y - mark.max(vat) < 2.2
-            && self.flytta_anga(u.rum, u.pos, u.vel) { return false; }
+            && self.flytta_anga(u.rum, u.pos, u.vel, (u.sort == Sort::Spelare).then_some(u.av)) { return false; }
         let mut traff: Option<(f32, u64)> = None;
         self.nara(u.rum, u.pos, 7.0, |x| {
             if x.s.id == u.av || x.s.hp <= 0.0 && x.s.sort != Sort::Kista || (u.fien && matches!(x.s.stat.lag, Lag::Kvav | Lag::Vild) && !x.s.sort.knut()) { return; }
@@ -971,7 +1042,11 @@ impl Sim {
         }
         if u.pos.y < mark.max(vat) + 0.15 || vagg.is_some() || u.kvar <= 0.0 {
             let nara = u.pos.y - mark.max(vat) < if u.fien || u.el == Some(El::Luft) { 3.5 } else { 0.3 };
-            if let (Some(el), true) = (u.el, nara && (!u.fien || el_tander(u.el))) { self.element_pa_mark(u.rum, u.pos, el, 0, u.part, u.lakning); }
+            if let (Some(el), true) = (u.el, nara && (!u.fien || el_tander(u.el)))
+                && let Some(spar) = self.element_pa_mark(u.rum, u.pos, el, 0, u.part, u.lakning)
+                && u.sort == Sort::Spelare && !u.fien {
+                self.op.push(Op::Minne { id: u.av, spar });
+            }
             self.ljud(u);
             return false;
         }
@@ -1114,9 +1189,10 @@ impl Sim {
     fn lyft(&mut self, e: &mut Varelse, f: &Effekt) {
         match e.sort {
             Sort::Spelare | Sort::Foljare => { let mut s = e.sp.take().unwrap(); if s.nere > 0.0 { s.nere = 0.0; e.hp = e.maxhp * 0.4; e.k.lage = Lage::Mark; self.handelse(e.rum, e.k.pos, e.id, Hande::Traff { alias: 0, skada: 0, vad: Handelse::Anga, kritisk: false }); } e.sp = Some(s); }
-            Sort::Ledare if e.nr == 0 && self.saml.klapp.is_some() => {
-                let nyckel = if self.saml.klapp == Some(true) { "tal_klapp_hel" } else { "tal_klapp_monster" };
-                self.till.push((f.av, TillKlient::Tal { vem: e.stat.namn.clone(), nyckel: nyckel.into() }));
+            Sort::Ledare if e.rum == 0 && (e.nr as usize) < uppdrag::alla().len() => {
+                let nr = e.nr as u8;
+                self.op.push(Op::Minne { id: f.av, spar: Spar::Motte(nr) });
+                self.till.push((f.av, TillKlient::Tal { vem: e.stat.namn.clone(), nyckel: format!("arbete_{nr}") }));
             }
             Sort::Ledare | Sort::Folk => { let n = self.slump.n(3); let nyckel = format!("tal_{}_{}", if e.sort == Sort::Ledare { "ledare" } else { "folk" }, if e.sort == Sort::Ledare { e.nr as usize } else { (e.nr as usize % 5) * 3 + n }); self.till.push((f.av, TillKlient::Tal { vem: e.stat.namn.clone(), nyckel })); }
             // En infrusen suck måste tinas först
@@ -1170,7 +1246,7 @@ impl Sim {
             let mut e = Varelse::ny(id, Sort::Foljare, rum, start + vec3((k % 5) as f32 * 0.8 - 1.6, 0.1, (k / 5) as f32 * 0.7));
             let roll = (k + 1) % 4;
             let niva = if mall >= 4 { 1 } else { 0 };
-            let mer = JagMer { namn: ["Alva", "Brage", "Cirrus", "Disa", "Embla", "Falk", "Gry", "Hedda", "Ivar", "Jorun", "Kaj", "Liv", "Malte", "Nanna", "Orvar"][k as usize % 15].into(), folk, valt: true, gruppid: grupp, fron: 6, drakt: Some(Sak::rustning(roll, 0, niva)), vapen: Some(Sak::rustning(roll, 1, niva)), ..Default::default() };
+            let mer = JagMer { namn: ["Aster", "Bramble", "Cirrus", "Dot", "Ember", "Flint", "Gale", "Hazel", "Indigo", "Jess", "Kestrel", "Lark", "Moss", "Nell", "Oak"][k as usize % 15].into(), folk, valt: true, gruppid: grupp, fron: 6, drakt: Some(Sak::rustning(roll, 0, niva)), vapen: Some(Sak::rustning(roll, 1, niva)), ..Default::default() };
             let mut sp = Sp::ny(mer, 0, 0, 0); sp.roll = roll;
             e.sp = Some(Box::new(sp)); e.nystat(self.tid); e.hp = e.maxhp;
             self.lagg_till(e);

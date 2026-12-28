@@ -1,33 +1,80 @@
 #!/usr/bin/env python3
-"""Punkt C: inget i koden sätter ett tak för hur många som kan spela i världen.
-Hittar allt som ser ut som en gräns för antal. Varje träff ska finnas i listan nedan med ett skäl. En ny träff underkänner provet."""
-import pathlib, re, sys
-rot = pathlib.Path(__file__).resolve().parent.parent
-SKAL = {
-    "MAX_RORELSER": "hur många figurer som ryms i ett paket, inte hur många som finns. Resten kommer i nästa paket",
-    "lankar.len() > 20_000": "skydd mot en flod av påhittade inloggningar. Gäller inloggningar som pågår just nu, inte spelare",
-    "self.val.tak": "frivilligt val för den som äger världen (--tak). Av om man inte väljer det",
-    "tak: Option<u32>": "samma frivilliga val", "arg(\"--tak\")": "samma frivilliga val", "[--tak N]": "samma frivilliga val", "val.tak.is_some_and": "samma frivilliga val",
-    "let tak = MAX_RORELSER": "se MAX_RORELSER", "prio.": "de viktigaste figurerna först i varje paket",
-    # Fälten för kast och stopp förlängde raden i Moln. Granska exakt samma
-    # partikelbudget som förut även när typnamnet ligger utanför textfönstret.
-    "VecDeque<(Kast, f32)>, pub p: Vec<P>, pub s: Slump, pub tak: usize": "klientens partikelpöl och kastspår",
-    "p: vec![], s: Slump(3), tak: 3500": "startvärde för just partikelpölen i Moln",
-    "Moln {": "partiklar på skärmen", "self.tak": "partiklar och modeller på skärmen", "Grupp {": "modeller på skärmen", "buf: Vec<f32>, tak": "modeller på skärmen",
-    "iter().filter(|p| p.agare": "antalet vindpelare ett folk håller", "assert!": "prov", "n_full": "texten till det frivilliga valet",
-    "grupper": "gruppens storlek, högst 16", "v.len() < max": "gruppens storlek i en dungeon eller raid", "v.len() >= 16": "gruppens storlek",
+"""Check C. The game must impose no fixed limit on players in a world.
+
+Scan for potential limits. Every match needs a documented reason. New,
+unclassified matches fail this check.
+"""
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+MAIN = ROOT / "server/src/main.rs"
+ALIAS = '"--limit" => "--tak"'
+PARSE = 'tak: arg("--tak").and_then(|s| s.parse().ok()),'
+CLI_REASONS = {
+    ALIAS: "The English flag maps to the existing owner-selected limit without assigning a default.",
+    PARSE: "The owner must supply a value. An omitted or invalid value leaves the limit unset.",
+    "[--limit N]": "Server help lists the optional owner setting.",
+    "[--tak N]": "Legacy server help lists the same optional owner setting.",
 }
-MONSTER = [r"\bMAX_[A-Z]+", r"\bmax_?(spelare|players|klienter|clients|antal)", r"\btak\b", r"(spelare|klienter|lankar|kar|inne|noder|baser|klaner|grupper\[&g\])\.len\(\) *(>=?|<=?) *[\w_]{2,}", r"v\.len\(\) (>=|<) (16|max)", r"\.count\(\) >= "]
-fel = 0; ant = 0
-for f in sorted([*rot.glob("server/src/*.rs"), *rot.glob("karna/src/*.rs"), *rot.glob("klient/src/*.rs"), *rot.glob("spel/skript/*.gd")]):
-    if f.name in ("robot.rs", "prov.rs"): continue
-    for i, l in enumerate(f.read_text().splitlines(), 1):
-        kod = l.split("//")[0]
-        for m in MONSTER:
-            for t in re.finditer(m, kod):
-                ant += 1; runt = kod[max(0, t.start() - 60):t.end() + 60]
-                if not any(k in runt for k in SKAL): fel += 1; print(f"FEL {f.relative_to(rot)}:{i}: {runt.strip()}")
-h = (rot / "server/src/hjarta.rs").read_text()
-if "tak: Option<u32>" not in h or 'arg("--tak").and_then' not in (rot / "server/src/main.rs").read_text(): fel += 1; print("FEL --tak är inte längre frivilligt")
-print(f"{ant} ställen granskade, {fel} okända gränser")
-sys.exit(bool(fel))
+REASONS = {
+    "MAX_RORELSER": "Movement records per packet. Remaining records travel in subsequent packets.",
+    "lankar.len() > 20_000": "Flood protection for pending logins, separate from active players.",
+    "self.val.tak": "The world owner can opt into a limit. It is off by default.",
+    "tak: Option<u32>": "The server stores the owner's limit as an optional value.",
+    "val.tak.is_some_and": "The server checks the player count only when the owner sets a limit.",
+    "let tak = MAX_RORELSER": "Movement records per packet.",
+    "prio.": "Select the highest-priority characters for each packet.",
+    # Projectile and stop fields made the Moln declaration longer. Check the same
+    # particle budget even when the type name falls outside the context window.
+    "VecDeque<(Kast, f32)>, pub p: Vec<P>, pub s: Slump, pub tak: usize": "Client particle pool and projectile trails.",
+    "p: vec![], s: Slump(3), tak: 3500": "Initial particle budget in Moln.",
+    "Moln {": "On-screen particles.",
+    "self.tak": "On-screen particles and models.",
+    "Grupp {": "On-screen models.",
+    "buf: Vec<f32>, tak": "On-screen models.",
+    "iter().filter(|p| p.agare": "Number of wind pillars a faction holds.",
+    "assert!": "Test assertion.",
+    "n_full": "Message for the owner's optional limit.",
+    "grupper": "Party size, up to 16.",
+    "v.len() < max": "Party size inside a dungeon or raid.",
+    "v.len() >= 16": "Party size.",
+}
+PATTERNS = [
+    r"\bMAX_[A-Z]+", r"\bmax_?(spelare|players|klienter|clients|antal)", r"\btak\b", r"--limit\b",
+    r"(spelare|klienter|lankar|kar|inne|noder|baser|klaner|grupper\[&g\])\.len\(\) *(>=?|<=?) *[\w_]{2,}",
+    r"v\.len\(\) (>=|<) (16|max)", r"\.count\(\) >= ",
+]
+
+
+def reviewed(path, code, match, context):
+    # A CLI spelling must never exempt a second, unrelated match nearby.
+    if path == MAIN:
+        return any(span.start() <= match.start() and match.end() <= span.end()
+                   for literal in CLI_REASONS for span in re.finditer(re.escape(literal), code))
+    return match.group() != "--limit" and any(key in context for key in REASONS)
+
+
+errors = matches = 0
+for path in sorted([*ROOT.glob("server/src/*.rs"), *ROOT.glob("karna/src/*.rs"),
+                    *ROOT.glob("klient/src/*.rs"), *ROOT.glob("spel/skript/*.gd")]):
+    if path.name in ("robot.rs", "prov.rs"):
+        continue
+    for number, line in enumerate(path.read_text().splitlines(), 1):
+        code = line.split("//")[0]
+        for pattern in PATTERNS:
+            for match in re.finditer(pattern, code):
+                matches += 1
+                context = code[max(0, match.start() - 60):match.end() + 60]
+                if not reviewed(path, code, match, context):
+                    errors += 1
+                    print(f"ERROR {path.relative_to(ROOT)}:{number}: {context.strip()}")
+
+coordinator = (ROOT / "server/src/hjarta.rs").read_text()
+main = MAIN.read_text()
+if "tak: Option<u32>" not in coordinator or PARSE not in main or ALIAS not in main:
+    errors += 1
+    print("ERROR Could not verify that --limit and --tak share the same optional setting.")
+print(f"{matches} sites reviewed, {errors} unclassified limits")
+sys.exit(bool(errors))

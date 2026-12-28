@@ -1,0 +1,286 @@
+//! Each island belongs to the tile containing its center. Workers
+//! prepare the cliffs, turf and flowers before Godot receives the meshes.
+use crate::bygg::Nat;
+use crate::modeller::{self, SEGMENT, radial};
+use crate::terrang::{Order, RUTA, markfarg};
+use crate::{
+    Varldsvy, bar_stig,
+    rita::{self, Grupp, plats, v3},
+};
+use godot::classes::{
+    MeshInstance3D, MultiMesh, MultiMeshInstance3D, geometry_instance_3d::ShadowCastingSetting,
+    multi_mesh,
+};
+use godot::prelude::*;
+use karna::brus::{brus, hash};
+use karna::kemi::Mark;
+use karna::varld::*;
+use karna::{Vec3, vec2, vec3};
+use std::collections::HashMap;
+use std::sync::OnceLock;
+
+pub struct Himmelo {
+    mitt: Vec3,
+    klippa: Nat,
+    p: Vec<Vec3>,
+    n: Vec<Vec3>,
+    f: Vec<[f32; 4]>,
+    ix: Vec<i32>,
+    gras: Vec<f32>,
+}
+
+pub fn bygg(order: Order) -> Vec<Himmelo> {
+    let (under, tx, tz) = order.nyckel;
+    if under {
+        return vec![];
+    }
+    static OGRUPPER: OnceLock<HashMap<(i32, i32), Vec<usize>>> = OnceLock::new();
+    let register = OGRUPPER.get_or_init(|| {
+        let mut tabell = HashMap::<_, Vec<usize>>::new();
+        for (i, &(x, z, _, _)) in OAR.iter().enumerate() {
+            tabell
+                .entry(((x / RUTA).floor() as i32, (z / RUTA).floor() as i32))
+                .or_default()
+                .push(i);
+        }
+        tabell
+    });
+    register
+        .get(&(tx, tz))
+        .into_iter()
+        .flatten()
+        .map(|&i| form(i, order.lod == 2))
+        .collect()
+}
+
+fn form(i: usize, fjarr: bool) -> Himmelo {
+    let (x, z, y, r) = OAR[i];
+    let ringar = if fjarr { 5 } else { (r * 0.58).ceil() as usize };
+    let n = 1 + ringar * SEGMENT;
+    let mut o = Himmelo {
+        mitt: vec3(x, y, z),
+        klippa: modeller::o(r, i as i32, fjarr),
+        p: Vec::with_capacity(n),
+        n: Vec::with_capacity(n),
+        f: Vec::with_capacity(n),
+        ix: Vec::with_capacity(3 * SEGMENT * (2 * ringar - 1)),
+        gras: vec![],
+    };
+    // The center vertex is shared. The outer ring always shares angle,
+    // radius and height with the cliff edge across detail levels.
+    let punkt = |k: usize, j: usize| {
+        if k == 0 {
+            0
+        } else {
+            (1 + (k - 1) * SEGMENT + j % SEGMENT) as i32
+        }
+    };
+    for k in 0..=ringar {
+        for j in 0..if k == 0 { 1 } else { SEGMENT } {
+            let v = radial(j);
+            let dir = vec2(v.x, v.z);
+            let q = dir * strandradie(i, dir) * (k as f32 / ringar as f32);
+            o.p.push(vec3(q.x, 0.03 + o_relief(i, q), q.y));
+            o.n.push(o_normal(i, q));
+            o.f.push(markfarg(o_marktyp(i, q), x + q.x, z + q.y));
+            if k > 0 {
+                let (a, b, c, d) = (
+                    punkt(k - 1, j),
+                    punkt(k, j),
+                    punkt(k, j + 1),
+                    punkt(k - 1, j + 1),
+                );
+                o.ix.extend([c, b, a]);
+                if k > 1 {
+                    o.ix.extend([d, c, a]);
+                }
+            }
+        }
+    }
+    if !fjarr {
+        o.gras = ang(i);
+    }
+    o
+}
+
+fn ang(i: usize) -> Vec<f32> {
+    let (x, z, _, r) = OAR[i];
+    let n = (r * r * if i == 0 { 10. } else { 4.2 }).min(12500.) as usize;
+    let mut b = Vec::with_capacity(n * 10);
+    let galler = [vindbrunn(i), bryggbrunn(i)];
+    for k in 0..n {
+        let s = |q: i32| hash(k as i32 * 7 + q * 1009, i as i32 * 31 + q);
+        let a = s(1) * std::f32::consts::TAU;
+        let dir = vec2(a.cos(), a.sin());
+        let q = dir * (s(2).sqrt() * (strandradie(i, dir) - 0.25));
+        let p = vec2(x, z) + q;
+        if i == 0 && bar_stig(q)
+            || galler
+                .iter()
+                .flatten()
+                .any(|g| vec2(g.x, g.z).distance_squared(p) < 3.3 * 3.3)
+        {
+            continue;
+        }
+        let tat = brus(q.x * 0.31 + x, q.y * 0.31 + z);
+        if s(3) > tat * 1.24 + 0.07 || q.length_squared() < 3.3 * 3.3 {
+            continue;
+        }
+        let mark = o_marktyp(i, q);
+        if !matches!(mark, Mark::Gras | Mark::Ljung | Mark::Moss) {
+            continue;
+        }
+        let hojd = (0.34 + 0.73 * s(4)) * (0.76 + 0.56 * tat);
+        plats(&mut b, vec3(q.x, o_relief(i, q) + 0.03, q.y), a * 9., hojd);
+        let l = 0.96 + s(5) * 0.23;
+        let f = markfarg(mark, p.x, p.y);
+        let blomma = if s(6) < 0.17 {
+            0.25 + (s(7) * 3.).floor() * 0.25
+        } else {
+            0.
+        };
+        b.extend([f[0] * l, f[1] * l, f[2] * l, blomma]);
+    }
+    b
+}
+
+impl Varldsvy {
+    pub(super) fn himmelo(&self, rot: &mut Gd<Node3D>, o: Himmelo, lod: u8) {
+        let p = o.mitt;
+        let mut g = Grupp::ny(
+            rot,
+            &rita::nat(&o.klippa),
+            self.figur_mat.as_ref().unwrap(),
+            lod < 2,
+        );
+        let (mut lo, mut hi) = (Vec3::splat(f32::MAX), Vec3::splat(f32::MIN));
+        for &q in &o.klippa.p {
+            lo = lo.min(q);
+            hi = hi.max(q);
+        }
+        g.nod.set_custom_aabb(godot::builtin::Aabb::new(
+            v3(p + lo - Vec3::ONE),
+            v3(hi - lo + Vec3::splat(2.)),
+        ));
+        g.lagg(p, 0., 1., [1., 1., 1., 0.3], [0., 0., 200., 0.]);
+        g.skicka();
+        let mut m = MeshInstance3D::new_alloc();
+        m.set_mesh(&rita::yta(&o.p, Some(&o.n), &o.f, Some(&o.ix)));
+        m.set_material_override(self.mark_mat.as_ref().unwrap());
+        m.set_position(v3(p));
+        if lod == 2 {
+            m.set_cast_shadows_setting(ShadowCastingSetting::OFF);
+        }
+        rot.add_child(&m);
+        if o.gras.is_empty() {
+            return;
+        }
+        if let (Some(gm), Some(mat)) = (&self.gras_mesh, &self.gras_mat) {
+            let mut mm = MultiMesh::new_gd();
+            mm.set_transform_format(multi_mesh::TransformFormat::TRANSFORM_3D);
+            mm.set_use_colors(true);
+            mm.set_mesh(gm);
+            mm.set_instance_count((o.gras.len() / 16) as i32);
+            mm.set_buffer(&PackedFloat32Array::from(o.gras.as_slice()));
+            let mut nod = MultiMeshInstance3D::new_alloc();
+            nod.set_multimesh(&mm);
+            nod.set_material_override(mat);
+            nod.set_position(v3(p));
+            nod.set_cast_shadows_setting(ShadowCastingSetting::OFF);
+            nod.set_visibility_range_end(150.);
+            rot.add_child(&nod);
+        }
+    }
+}
+
+#[cfg(test)]
+mod prov {
+    use super::*;
+    #[test]
+    fn vardagsmark_och_fjarrvy_foljer_klippan() {
+        for i in [0, 11, 12, 14, 15, 16, 19, 21, 58, 77, 122, 155, 175] {
+            for fjarr in [false, true] {
+                let o = form(i, fjarr);
+                assert_eq!(o.p.len(), o.n.len());
+                assert_eq!(o.p.len(), o.f.len());
+                assert!(o.n.iter().all(|n| n.is_normalized() && n.y > 0.));
+                for (j, p) in o.p.iter().enumerate() {
+                    let q = vec2(p.x, p.z);
+                    if j >= o.p.len() - SEGMENT {
+                        assert!((strandradie(i, q) - q.length()).abs() < 0.001);
+                        assert!((p.y - 0.03).abs() < 0.001);
+                        assert!(o.klippa.p.contains(p));
+                    } else {
+                        let y = o_hojd(o.mitt + *p).unwrap();
+                        assert!((y - o.mitt.y - p.y + 0.03).abs() < 0.001);
+                    }
+                }
+                for tri in o.ix.chunks_exact(3) {
+                    let [a, b, c] = [0, 1, 2].map(|j| o.p[tri[j] as usize]);
+                    assert!((b - a).cross(c - a).y < 0.);
+                }
+                assert_eq!(o.gras.len() % 16, 0);
+                if fjarr {
+                    assert!(o.gras.is_empty());
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn inga_oar_under_jord_och_varje_o_tillhor_en_enda_ruta() {
+        let mut rutor = std::collections::BTreeSet::new();
+        for &(x, z, _, _) in &OAR {
+            rutor.insert(((x / RUTA).floor() as i32, (z / RUTA).floor() as i32));
+        }
+        let mut mittpunkter = Vec::new();
+        for (x, z) in rutor {
+            assert!(
+                bygg(Order {
+                    nyckel: (true, x, z),
+                    lod: 0
+                })
+                .is_empty()
+            );
+            for o in bygg(Order {
+                nyckel: (false, x, z),
+                lod: 2,
+            }) {
+                mittpunkter.push(o.mitt);
+            }
+        }
+        for &(x, z, y, _) in &OAR {
+            assert_eq!(
+                mittpunkter.iter().filter(|&&m| m == vec3(x, y, z)).count(),
+                1
+            );
+        }
+    }
+
+    #[test]
+    fn silhuett_och_kropp_ar_lika_hoga_pa_alla_avstand() {
+        for sort in [Objekt::Hydda, Objekt::Stall, Objekt::Smedja, Objekt::Torn] {
+            let kropp = Obj {
+                id: 1,
+                sort,
+                pos: Vec3::ZERO,
+                s: 1.,
+                rot: 0.,
+            }
+            .hinder()
+            .unwrap();
+            let fjarr = modeller::objekt(sort, 2);
+            let nara = modeller::objekt(sort, 3);
+            assert!(fjarr.p.len() < nara.p.len());
+            for nat in [fjarr, nara] {
+                let topp = nat.p.iter().map(|p| p.y).fold(0., f32::max);
+                assert!(
+                    (topp - kropp.y1).abs() < 0.2,
+                    "{sort:?} {topp} {}",
+                    kropp.y1
+                );
+                assert!(nat.n.iter().all(|n| n.is_finite()));
+            }
+        }
+    }
+}

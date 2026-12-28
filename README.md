@@ -1,47 +1,90 @@
 # Breathing in the Open
 
-I Veyr går luft, värme och vatten mellan himlen, marken och djupet. Vid bäcken på Kite’s End lägger sig vinden. En ring rör sig i en grund skål. Vilket håll tar löven när träden börjar röra sig igen?
+In Veyr, air, heat and water move between the sky, the ground and the depths. By the brook on Kite's End the wind drops. A ring moves across a shallow bowl. Which way will the leaves go when the trees start to stir again?
 
-*Breathing in the Open* är ett MMORPG under utveckling. Du kan köra världen på din egen dator. Målet är en delad värld utan ett fast tak för antalet spelare.
+*Breathing in the Open* is an MMORPG in development. You can run the world on your own computer. The goal is a shared world with no fixed cap on the number of players.
 
-[![Kite’s End i den körande Mac-klienten](docs/stage2/resa_meny.png)](docs/STAGE2.md)
+[![Kite's End in the running Mac client](docs/stage2/norr_kite.png)](docs/STAGE2.md)
 
-**Etapp 2 pågår.** [Spela, se bilder från motorn och läs provresultaten](docs/STAGE2.md). En ny resenär kan följa bäcken till klockan, glida ner till Old Kettle, besöka tre lager och ta följeslagare till The Bellfoundry och Mount Orrek. [Stora avstånd](docs/STAGE2_DISTANCE.md) provas separat. Slutkvalitet och mänskliga spelprov återstår.
+**Stage 2 is in progress.** [Play, see images from the engine and read the test results](docs/STAGE2.md). A traveller can follow the brook to the bell, glide down to Old Kettle, visit three layers and take companions to The Bellfoundry and Mount Orrek. The map also has [176 islands](docs/STAGE2_ISLES.md) in The High Drift and [twelve harbours](docs/STAGE2_DISTANCE.md) along the outer coast. Buildings on the outer islands and in the harbours have no interiors yet, and some outer islands share worksite layouts. Final quality and human playtests remain.
 
-![Konceptbild av den planerade starten på Kite's End](docs/art/kites-end.webp)
+![Concept image of the planned opening at Kite's End](docs/art/kites-end.webp)
 
-**Veyr · Etapp 1.5.** Bilden visar vart vi vill med spelstarten. [Läs om spelet](docs/SPELET.md) eller börja med [den första kvällen](docs/VISION.md). [Skillnaden mot dagens kod](docs/GAP_ANALYSIS.md) visar vilka löften som fortfarande måste byggas och prövas.
+The image above is a concept for the opening. [Read about the game](docs/SPELET.md) or start with [the first evening](docs/VISION.md). The [gap analysis](docs/GAP_ANALYSIS.md) tracks which promises still have to be built and tested. The [stage plan](docs/ETAPPER.md) sets priorities for stages 2 to 4.
 
-[Atlas över tre lager](docs/WORLD.md) · [Konst och modellblad](docs/ART_DIRECTION.md) · [Fristående 3D-studie för Godot 4.8](design/veyr-study/) · [Godkännandekrav](docs/GOAL.md)
+[World and three layers](docs/WORLD.md) · [How to read the maps](docs/ATLAS.md) · [Art direction and model sheets](docs/ART_DIRECTION.md) · [Standalone 3D study for Godot 4.8](design/veyr-study/) · [Acceptance requirements](docs/GOAL.md)
 
-## En kväll i Veyr
+## Play
 
-[![En Pibble visar sin blå sten vid bäcken](docs/plates/B1.webp)](docs/STORYBOARD.md#b)
+To play on your own computer, start the game, enter a name and choose **Play on this computer**. You need no network, account or Steam. The world is saved locally. Use the same name to continue.
 
-[Bildmanus i 72 rutor](docs/STORYBOARD.md) · [18 öppna scener på två språk](docs/SCREENPLAY.md) · [Alla åtta dokument och 14 spelprov](docs/EXPERIENCE_CONTRACTS.md)
+The [player help](docs/HJALP.md) covers the first flight, controls and equipment.
 
-Öppna `design/veyr-boards.html` från en nedladdad gren. Välj en serie och bläddra med pilarna. Albumet fungerar utan nät. Kör `python3 design/boards.py --check` efter ändringar i bildmanuset. Utelämna `--check` för att återskapa albumet.
+### Choose where to start
 
-Windows, Linux och macOS är mål för spelet, både fristående och via Steam. [Plattformsplanen](docs/TEKNIK.md#t-06) skiljer byggvägar från bekräftade spelprov. Mac-exporten har byggts lokalt med Godot 4.8 och körts på Apple Silicon. Intel, övriga plattformar i denna etapp och Steamdistribution återstår.
+Open **Appearance** before you enter the world to choose a scarf and, if you like, a **Starting point** for a new character. Kite's End is the default.
 
-## Etapp 1.5.1 · pröva modellerna
-
-[![Sexton djur ur modellarkivet, renderade i Blender](design/veyr-kit/renders/fauna.webp)](design/veyr-kit/)
-
-[Modellarkivet](design/veyr-kit/) innehåller 39 nya GLB-filer med 90 fästpunkter, Blenderkällor och en fristående visare. Öppna med `godot --path design/veyr-kit` i Godot 4.8. Välj ett djur och tryck F. [Paketverktygen](tools/desktop/) ger en separat byggväg att pröva på Mac, kontroller för tre system och lokala SteamPipe-definitioner för förhandsgranskning. Den spelbara klienten använder nu [utvalda modeller och fästpunkter](docs/STAGE2_MODELS.md) ur studierna.
-
-## Nuvarande spelversion
-
-[Spelarhjälp – första flygturen, kontroller och utrustning](docs/HJALP.md)
-
-För att **spela på din egen dator**, starta `breathing`, skriv ett namn och välj *Spela på den här datorn*. Inget nät, inget konto och ingen Steam behövs.
-
-| Vill du | Gör så |
+| Starting point | Where you arrive |
 |---|---|
-| Bygga för Mac | [Lokalt universellt paket och ZIP](tools/desktop/README.md) med medföljande server |
-| Bygga för Linux och Windows | `tools/bygg.sh` (hämtar Godot 4.8 om den saknas). Resultatet hamnar i `build/` |
-| Köra en egen server, ensam eller på flera maskiner | [docs/SERVER.md](docs/SERVER.md) |
-| Köra de automatiska kontrollerna | `tools/verify.sh` (ren klon, ungefär 20 minuter på fyra kärnor) |
-| Läsa om spelet, tekniken och ägandet | [SPELET](docs/SPELET.md), [TEKNIK](docs/TEKNIK.md), [AGANDE](docs/AGANDE.md), [BESLUT](docs/BESLUT.md) |
+| Kite's End | Neutral ground in The High Drift |
+| Old Kettle | Home village of The Hearthbound |
+| Brindlewick | Home village of The Merefolk |
+| Crow's Rest | Home village of The Skeld Watch |
+| Reedle | Home village of The Stormkin |
 
-`karna/` är reglerna, `server/` är servern och robotarna, `klient/` ritar och låter, `spel/` är Godotprojektet. Allt innehåll står i [CREDITS.md](CREDITS.md).
+A starting point sets only where a new character first appears. It does not choose a people or lock you to a faction. That is a separate decision made in the game, and it is permanent once you confirm it. An existing character returns to its saved position whatever the menu shows. Imports retain their allegiance. A pledged traveller arrives near their people’s village, and an unpledged traveller arrives at Kite’s End.
+
+### Work along the way
+
+You can travel without taking a job. The current build has 31 named residents with one request each, spread across Kite's End, Little Kettle, the four home villages, Leth, seven nearby islands, twelve harbours and three distant forks in the air routes. Harbour requests lead out along the side roads to nearby workplaces.
+
+You can hear a request before you commit, carry several at once or drop one. The server recognises relevant things you did before the conversation. The journal shows a bearing only when you ask for one.
+
+In Brindlewick, Edda wants to loosen a knot without scorching her sister’s net. In Reedle, Toma has wagered a year’s rent on rain in clear weather. Both jobs use the same tools. You can experiment with them before speaking to anyone.
+
+These are short jobs. Longer branching stories, failed deliveries and conflicts between residents belong to [stage 3](docs/ETAPPER.md).
+
+## Build and run
+
+| Task | Where to start |
+|---|---|
+| Build for Mac | [Local universal package and ZIP](tools/desktop/README.md) with the server included |
+| Build for Linux and Windows | Run `tools/bygg.sh` on Linux. It fetches Godot 4.8 if needed and writes to `build/`. Windows builds also need mingw-w64. |
+| Run your own server on one or more machines | [Server guide](docs/SERVER.md) |
+| Run the automated checks | `tools/verify.sh` tests committed work in a clean clone. Allow about 20 minutes on four cores. |
+| Read about the game, technology and ownership | [Game design](docs/SPELET.md), [technology](docs/TEKNIK.md), [ownership](docs/AGANDE.md) and [decisions](docs/BESLUT.md) |
+
+Update the client and server together. They must use the same protocol version to connect.
+
+Windows, Linux and macOS are targets for both standalone play and Steam. The [platform plan](docs/TEKNIK.md#t-06) separates build paths from confirmed playtests. The Mac export has been built locally with Godot 4.8 and run on Apple Silicon. Intel Macs, the other platforms in this stage and Steam distribution remain untested.
+
+The full `tools/verify.sh` run has not been completed for stage 2. Passing it would cover technical requirements A–J. Human playtests K–Q are judged separately in [GOAL](docs/GOAL.md).
+
+## An evening in Veyr
+
+[![A Pibble shows its blue stone by the brook](docs/plates/B1.webp)](docs/STORYBOARD.md#b)
+
+[Storyboard in 72 frames](docs/STORYBOARD.md) · [18 open scenes](docs/SCREENPLAY.md) · [Experience guide and 14 playtests](docs/EXPERIENCE_CONTRACTS.md)
+
+Open `design/veyr-boards.html` from a downloaded branch. Choose a series and use the arrows to browse. The album works offline. Run `python3 design/boards.py --check` after editing the storyboard. Omit `--check` to rebuild the album.
+
+## Try the models
+
+[![Sixteen animals from the model archive, rendered in Blender](design/veyr-kit/renders/fauna.webp)](design/veyr-kit/)
+
+The [model archive](design/veyr-kit/) contains 39 GLB files with 90 attachment points, Blender sources and a standalone viewer. Open it with `godot --path design/veyr-kit` in Godot 4.8. Choose an animal and press F to show its attachment points. The playable client uses [selected models and attachment points](docs/STAGE2_MODELS.md) from the studies.
+
+The [desktop tools](tools/desktop/) include the Mac build, package checks for three systems and local SteamPipe definitions for preview.
+
+## Repository
+
+| Path | Contents |
+|---|---|
+| `karna/` | Game rules shared by the client and server |
+| `server/` | Server and test bots |
+| `klient/` | Rendering and sound |
+| `spel/` | Godot project, menus and interface |
+| `design/` | Storyboard album and model studies |
+| `docs/` | Design, requirements and test records |
+
+All writing for the project is in English. Some Swedish file names, code identifiers and commands remain for compatibility. Content sources and licences are listed in [CREDITS.md](CREDITS.md).

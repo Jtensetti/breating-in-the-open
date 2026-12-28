@@ -1,49 +1,49 @@
-# Etapp 2 · Regler och spelprov
+# Stage 2 · Rules and playtests
 
-Utgångspunkt är `design/veyr-kit-1.5.1` på 1ac5c26. Klient, server och servernoder behöver byggas tillsammans. Protokoll 3 skickar verktygsval, materialmängder och besked om kast och träff. Klient och server med version 2 behöver uppdateras tillsammans. Världsfilen får nyckeln `strand_v1` i den befintliga SQLite-boken. Ett valfritt fält `klapp` i `samhalle` bevarar utfallet från The Bellfoundry. Äldre världar utan nyckeln börjar med en orörd strand. Befintliga öars ordning, fasta objekt och nummer för tidigare Sigh är bevarade.
+This record starts from `design/veyr-kit-1.5.1` at 1ac5c26. Build client, server and world nodes together. Protocol 3 sends tool selection, material quantities and notifications of throws and impacts. Clients and servers running version 2 need a coordinated upgrade. The existing SQLite world ledger gains the key `strand_v1`. An optional `klapp` field in `samhalle` preserves the outcome at The Bellfoundry. Worlds without the key start with an untouched shore. Existing island order, fixed objects and previous Sigh numbers are preserved.
 
-## Verktyg och material
+## Tools and materials
 
-Den tidigare andningsförmågan har tagits bort i både klient och server. Alla fem redskap är fast grundutrustning. Tab väljer ett redskap eller fria händer. Q hämtar material inom räckhåll och väljer redskapet som hör till källan. Höger musknapp använder det. En tom behållare kan inte ge någon effekt ens efter vila. Strid med det utrustade vapnet ligger kvar på vänster musknapp.
+The former breathing ability was removed from the client and server. All five tools are permanent starting equipment. Tab selects a tool or empty hands. Q gathers material within reach and selects the appropriate tool. Right-click uses it. An empty container produces no effect, even after resting. Left-click still attacks with the equipped weapon.
 
-* [Fältutrustningen](../karna/src/verktyg.rs) följer med vid processöverlämning. Tre användningar ryms från början i varje behållare. Liksom övriga tillfälliga kroppstillstånd nollställs innehållet vid återuppvaknande och ny inloggning. Utseende, saker i väskan och frön har samma sparformat som förut.
-* Bälgen har kort räckvidd. Den kan slå an kläppen och flytta ånga utan extra hopp för bäraren. En plym behåller ägare och återstående tid. Nästa ruta måste vara ledig och nåbar. Kyla ger kondens. Flaskan kan samla upp vattnet. En markruta ger högst en portion, även när två spelare ser den. Vid en nodgräns krävs att spelaren befinner sig på den nod som äger rutan. En grannod visar bara kopian. Omläggning av ägare under samma uttag kräver fler försök.
-* Handens höjd följer sadeln. Vatten, glöd och is följer samma fallacceleration som kroppen. Kondensatorns korta urladdning når bara strax framför handen. Andra spelare ser redskapet. Servern skickar start och stopp för varje kast. Vid nätfördröjning kan partiklar hinna förbi en träffpunkt.
-* Sikta nedåt för att prioritera en källa på marken framför en fast källa i närheten. Vid direktkontakt kan glöden tända den första rankan. Ett hinder skyddar fortfarande det som är bakom. I The Flour Vault når skopan kristallens yta från sidan. En avskärmande vägg stoppar den.
-* [Simulatorproven](../server/src/verktygsprov.rs) omfattar bland annat tomma händer, väntan, släckning, is, räckvidd, förbrukning, kondens och två simuleringars rätt till samma markruta. Det sista är ett prov med två lokala kopior av fältet och samma ägarkarta. Det mäter ingen nätfördröjning.
+* [Field equipment](../karna/src/verktyg.rs) transfers with the player between processes. Each container initially holds three uses. Contents reset on respawn and login like other temporary body states. Appearance, bag contents and seeds keep their previous save format.
+* The bellows have short range. They can strike the clapper and move steam without granting the carrier an extra jump. A plume keeps its owner and remaining lifetime. The next tile must be free and reachable. Cold causes condensation. The bottle can collect the water. A ground tile supplies at most one portion even when two players see it. At a node boundary, the player must be on the node owning the tile. The neighbour only displays a copy. Transferring ownership during the same withdrawal needs more tests.
+* Hand height follows the saddle. Water, embers and ice fall under the same gravity as the body. The capacitor's brief discharge reaches just beyond the hand. Other players see the tool. The server sends the start and end of each throw. With network delay, particles may travel beyond the point of impact.
+* Aim down to prioritise a ground source over a nearby fixed one. Direct contact with an ember can ignite the first vine. Obstacles still shield whatever lies behind them. In The Flour Vault the scoop can reach the crystal's surface from the side. An intervening wall stops it.
+* [Simulation tests](../server/src/verktygsprov.rs) cover empty hands, waiting, extinguishing, ice, reach, consumption, condensation and two simulations claiming the same ground tile. The last test uses two local copies of the field and the same ownership map. It measures no network latency.
 
-## Spela
+## Playing the routes
 
-* **Kite's End**. Gå från 112/318 mot 115/310. Pibble hämtar felplacerade stenar och lägger tillbaka dem i egna lägen. Ta en sten med E. Bär den till linan vid 116,5/297 och tryck igen. Tunga och lätta stenar ger olika vridmoment. Ta ner vikten och lägg den på annan plats. Försök också träffa kläppen med handbälgen längs Z från några meters avstånd. Vinden påverkar försöket. En kropp i slagbanan kan stoppa kläppen.
-* **Bäcken** vid Z 307. Fyll flaskan med Q och släck brinnande gräs. Den som tagit med is kan kyla bäcken till ett bärande islager. Himlaöar, yta och djup har skilda fält även där de delar X/Z. Ägaren till ett fält följer med till grannoden.
-* **Old Kettle**. Stå vid stationen −12/562 och använd E för tur och retur till Little Kettle. Vid 12/562 går en andra hiss till The Flour Vault. Färden ned kräver ett aktivt folkval. Den övre hissen är fri i båda riktningarna. Hissarna flyttar kroppen direkt. Någon hissfärd i realtid finns ännu inte.
-* **The Flour Vault**. Det inre utrymmet med 12 meters radie skyddar mot tryck och PvP. Gå utanför ringen och tillbaka. Maxlivet återvänder, det förlorade livet gör det inte. Tre djupband förseglar 20, 40 eller 60 med en nedre gräns på 40. Djupet saknar passiv läkning, ånga och mat fungerar. Glödtången ger ledljus när den håller glöd. Endast när Gapet är öppet släpper den norra slussen vidare mot resten av The Underfold. En retur vid 0/0 under Old Survey fungerar även efter stängning.
+* At **Kite's End**, walk from 112/318 towards 115/310. Pibble retrieves misplaced stones and returns each to its own spot. Take a stone with E. Carry it to the line at 116.5/297 and press E again. Heavy and light stones produce different torque. Remove the weight and put it elsewhere. Try striking the clapper with the hand bellows from a few metres away along Z. Wind affects the attempt. A body in the swing path can stop the clapper.
+* At **the brook** near Z 307, fill the bottle with Q and put out burning grass. With ice, cool the brook into a sheet that bears weight. Sky islands, surface and depths have distinct fields even where their X/Z coordinates coincide. Field ownership accompanies the update to the neighbouring node.
+* At **Old Kettle**, stand at the station at −12/562 and use E for a round trip to Little Kettle. A second lift at 12/562 leads to The Flour Vault. Descending requires choosing a people. The upper lift is open in both directions. Lifts move the body instantly. Real-time lift travel remains to be built.
+* In **The Flour Vault**, the inner 12 m radius protects against pressure and PvP. Walk outside the ring and return. Maximum health returns while lost health stays lost. Three depth bands seal 20, 40 or 60 health with a lower limit of 40. The depths have no passive healing. Steam and food still work. Ember tongs provide light while they hold an ember. The northern gate opens into the rest of The Underfold only while the Gap is open. A return point at 0/0 beneath Old Survey works even after closure.
 
-## Två gruppmöten
+## Two group encounters
 
 ### The Bellfoundry
 
-I sista kammaren kan vagnen skydda en spelare mot strålar. När vakten börjar sikta har gruppen 1,5 sekunder på sig. En spelare som parerar vänd mot en stråle kan rikta reflexen med sin sköld. Samma stråle kan byta riktning två gånger. Prova en 45-gradig vinkel mot repet. Kasta glöd från tången direkt på linan eller lossa den för hand med E. Vatten kan rädda en brinnande lina innan den går av.
+In the final chamber, the cart can shield a player from beams. When the guard starts aiming, the party has 1.5 seconds. A player parrying towards the beam can direct its reflection with their shield. The same beam can change direction twice. Try a 45-degree angle towards the rope. Throw an ember directly at the line with the tongs or release it by hand with E. Water can save a burning rope before it breaks.
 
-Håll båda bromsarna och låt en tredje person kyla axeln under nedfärden. Vid för hög fart kilar vagnen fast. En person kan då hålla en broms och veva den sista sträckan. Gruppen kan öppna kistan när rummet är säkrat och vagnen nått sitt nedersta läge.
+Hold both brakes and have a third person cool the axle during the descent. Excess speed jams the cart. One person can then hold a brake and crank the cart through the last stretch. Once the room is secure and the cart has reached its lowest position, the party can open the chest.
 
-En mjuk ankomst ger Old Kettle en hel kläpp, en fastkilad vagn ger ett gjutmönster. Kistan skickar utfallet utan extra transportmoment. Besök Nella Voss. En senare hel kläpp kan ersätta mönstret. Ett nytt missöde tar aldrig ned en hel kläpp. Utfallet består tills världscykeln växlar. Samma kistmeddelande kan inte krediteras två gånger.
+A smooth landing gives Old Kettle an intact clapper. A jammed cart gives it a casting pattern. The chest sends the outcome without a separate delivery stage. Visit Nella Voss. A later intact clapper can replace the pattern. A subsequent mishap cannot remove an intact clapper. The result lasts until the world cycle turns. The same chest message can grant credit only once.
 
 ### The Crucible of Kharoven
 
-När Orrek når gränsen för sin hälsa går han ner på knä. Håll fysiskt öppna luftluckor i åtta sekunder för att återställa draget. För 8–10 deltagare krävs två luckor, för 11–13 tre och för 14–16 fyra. Alla fyra kan användas, så ett lag kan välja sida. När för få luckor är öppna förlorar gruppen draget gradvis. Efter sammanlagt 24 sekunder med otillräckligt flöde reser Orrek sig med 35 procent liv och en ny sköld. Varken knäfall eller återhämtning ger byte.
+When Orrek reaches his health threshold he drops to his knees. Keep air vents physically open for eight seconds to restore the draught. Parties of 8–10 need two vents, 11–13 need three and 14–16 need four. All four are available, so the party can choose sides. With too few open, the draught gradually fades. After a cumulative 24 seconds of inadequate flow, Orrek rises at 35 percent health with a new shield. Neither kneeling nor recovery grants loot.
 
-### Händer och följeslagare
+### Hands and companions
 
-E tar ett grepp och ett nytt tryck släpper. Slag, verktygsbruk, parering, rullning och hopp kräver fria händer. Greppet släpper också om kroppen faller, stelnar, lämnar platsen eller försvinner. Peka mot en broms eller lucka och vissla med V för att be en följeslagare gå dit. Vissla mot den upptagna platsen för att be följeslagaren släppa. Vissla bort från alla platser för beredskap eller återgång. Följeslagare går längs samma karta som resten av gruppen.
+Press E to grip and again to release. Strikes, tools, parries, rolls and jumps require free hands. A grip also releases if the body falls, freezes, leaves the spot or disappears. Aim at a brake or vent and whistle with V to send a companion there. Whistle at the occupied position to ask them to let go. Whistle away from all positions to request readiness or return. Companions walk the same map as everyone else.
 
-Gruppen säkrar en lägereld genom att en spelare kommer inom 4,2 meter och avdelningen med alla tidigare avdelningar är avklarad. Villkoren kan uppfyllas i valfri ordning. Spelaren återvänder vid en säkrad eld i den längst framskridna avdelningen. Andra lokala framsteg består under försöket.
+The party secures a campfire when a player comes within 4.2 m and the current section and all earlier sections are clear. Either condition can come first. Players return at a secured fire in the furthest cleared section. Other local progress persists throughout the attempt.
 
-## Teknik och prov
+## Implementation and tests
 
-Samma simulering används lokalt och online. Noden som äger en kropp skickar dess närkontakt, grepp och luftstrålar till världens gemensamma simulering av stranden. Grepp prövas på nytt mot aktuell position och ägare. Världen fortsätter med 30 steg per sekund utan åskådare. En tyst hand släpper efter 0,6 sekunder. Vid återstart släpps händerna, medan fastsatta vikter och kläppens tillstånd sparas. Världen som startas lokalt av spelet får morgonljus vid första starten och återupptar sin sparade tid. En publik server behåller väggklockan. En hissfärd skickar en sparpunkt direkt till världens ägare före eventuellt cellbyte. Ett avbrott i indata stoppar rörelse efter 300 millisekunder. E och V släpps först när klienten verkligen skickar släppt knapp.
+The same simulation runs locally and online. The node owning a body sends its contacts, grips and air jets to the shared shore simulation. The world rechecks each grip against current position and ownership. It continues at 30 steps per second without observers. A silent hand releases after 0.6 seconds. Restarting releases hands while preserving attached weights and clapper state. A local world launched by the game starts in morning light and resumes its saved time on subsequent launches. A public server keeps wall-clock time. A lift journey sends a checkpoint directly to the world owner before any cell handoff. An input interruption stops movement after 300 milliseconds. E and V remain held until the client sends a release.
 
-Kör från rotmappen med Rust enligt projektets verktygskedja.
+Run these commands from the repository root with the project's Rust toolchain. The test commands below retain the original command-line identifiers for reproducibility.
 
 ```sh
 cargo test --release --locked -p karna -p server
@@ -55,17 +55,17 @@ target/release/server robot rum --mall 0 --n 1 --fyll 4 --ms 100 --forlust 0.02 
 target/release/server robot rum --mall 4 --n 1 --fyll 8 --ms 100 --forlust 0.02 --tid 600 --arbete
 ```
 
-Två nätprov går genom vanliga Session-klienter. I det ena hänger spelaren en sten, lossar den och pumpar bälgen mot kläppen. Greppet och verktygsvalet ska tåla varsin 780 ms lucka i indata. I det andra räcker en tung sten och en lina. Båda fick samma tid för anslaget. En riktig omstart med samma världsfil återställde anslaget, spelarens id och tiden. Testet mäter händelsen i nätet. Det mäter ingen ljudåtergivning.
+Two network tests use regular Session clients. In one, a player hangs a stone, removes it and pumps the bellows at the clapper. The grip and selected tool must each survive a 780 ms input gap. In the other, a heavy stone and a line suffice. Both recorded the same strike time. A real restart with the same world file restored the strike, player ID and time. The test measures the network event. Audio playback needs a separate check.
 
-`server/src/steg2.rs` provar bland annat stationsgolv, hållet E, återuppvaknande, skilda fält, väggskarvar i 360 riktningar och verklig gång genom öppen sluss. `karna/src/back.rs` provar riktning, blockering, konkurrerande händer, återhämtning och alla sex vikter.
+`server/src/steg2.rs` tests station floors, held E, respawning, separate fields, wall seams in 360 directions and actual walking through an open gate. `karna/src/back.rs` tests direction, obstruction, competing hands, recovery and all six weights.
 
-`karna/src/mote.rs` provar mjuk ankomst, kylning, brand, fastkilning, återhämtning och luftbehov vid fyra gruppstorlekar. `server/src/sim/moten.rs` provar skydd, sköldvinkel, order, räckvidd, läger och en serie med 900 steg av eld och mycket hög skada. `server/src/hjarta.rs` provar att ett gammalt samhällstillstånd fortfarande går att läsa, att kläppen består, att dubbla transaktioner avvisas och att cykelbytet återställer byns klocka.
+`karna/src/mote.rs` covers smooth landings, cooling, fire, jams, recovery and airflow requirements at four party sizes. `server/src/sim/moten.rs` tests cover, shield angles, orders, range, camps and a sequence of 900 steps with fire and very high damage. `server/src/hjarta.rs` verifies that earlier community state remains readable, the clapper persists, duplicate transactions are rejected and a cycle change resets the village bell.
 
-### Nätprov med grupper före verktygsbytet
+### Group network tests before the tool change
 
-Alla 14 gruppstorlekar i F och två extra försök med följeslagare nådde utgången med `--ms 100 --forlust 0.02 --tid 600 --arbete`. Uppmätt RTT var 160–180 ms. Tabellen visar sekunder till seger och antal fall för en körning per grupp på macOS arm64. Den här serien kördes före den sista ändringen av sparpunkten vid hissfärd. Kör om med rätt mallnummer och antal klienter enligt kommandona ovan.
+All 14 party sizes in F and two extra companion runs reached the exit with `--ms 100 --forlust 0.02 --tid 600 --arbete`. Measured RTT was 160–180 ms. The table shows seconds to victory and falls for one run per group on macOS arm64. This series preceded the final change to the lift checkpoint. To repeat it, use the commands above with the appropriate template and client count.
 
-| Mall och plats | 5 klienter | 8 klienter | 16 klienter | En med följe |
+| Template and location | 5 clients | 8 clients | 16 clients | One with companions |
 |---|---:|---:|---:|---:|
 | 0 The Bellfoundry | 86 s / 0 | – | – | 80 s / 0 (+4) |
 | 1 The House That Walks | 73 s / 0 | – | – | – |
@@ -77,18 +77,18 @@ Alla 14 gruppstorlekar i F och två extra försök med följeslagare nådde utg�
 | 7 The Mother of Thunder | – | 35 s / 0 | 36 s / 3 | – |
 | 8 The Last Exhalation | – | 77 s / 7 | 73 s / 5 | – |
 
-Fem klienter fick vagnen i mål utan fastkilning. Gruppen med fyra följeslagare fick i stället bända loss den. Vid Orrek höll en följeslagare och spelaren varsin lucka från sekund 27 till 35. Proven visar vad datorstyrda deltagare klarar. Läsbarhet, trivsel och svårighetsgrad för människor behöver utvärderas vid spelbordet.
+Five clients brought the cart down without jamming it. The party with four companions had to prise it loose. At Orrek, a companion and the player each held a vent from second 27 to 35. These tests establish what computer-controlled participants can do. Human play sessions still need to assess legibility, enjoyment and difficulty.
 
-### Gruppspel med verktygen
+### Group play with tools
 
-I `9b2f36f` fastnade fem provspelare i The House That Walks. Gruppen hade vatten kvar men slaggen och porten var fortfarande kvar efter 600 sekunder. En separat grupp hann igenom på 69 sekunder. Utifrån den första loggen går det inte att avgöra exakt varför gruppen fastnade. [Två riktade prov](../karna/src/hjarna.rs) avslöjade fel som kunde återskapas.
+In `9b2f36f`, five test players stalled in The House That Walks. Water remained available, but the slag and gate were still in place after 600 seconds. A separate party finished in 69 seconds. The first log could not pinpoint the cause. [Two focused tests](../karna/src/hjarna.rs) revealed reproducible faults.
 
-* En fiende sex meter bort bakom en stängd port fick följet att avbryta arbetet med att öppna den. Följet kontrollerar nu om det går att nå fienden. När porten öppnas ska samma fiende kunna avbryta arbetet igen. Efter ändringen i `ec378e0` klarade samtliga 16 grupper provet. Ytterligare fyra försök med fem spelare i The House That Walks tog 77, 91, 88 och 86 sekunder.
-* När handen visades tre beslut för sent kunde gruppmedlemmen gå förbi flaskan och använda en tom skopa. Följet väntar nu in det valda verktyget. Om valet uteblir försöker det igen efter 0,6 sekunder. Provet omfattar både marken och Urandans rygg, fyra fördröjningar från 0,1 till 0,5 sekunder samt förlust av det första bytet i hälften av fallen. Varje försök måste använda vatten ur rätt flaska.
+* An enemy six metres away behind a closed gate caused companions to abandon their work opening it. Companions now check whether they can reach the enemy. Once the gate opens, that same enemy must be able to interrupt work again. After the change in `ec378e0` all 16 groups passed. Four further five-player runs of The House That Walks took 77, 91, 88 and 86 seconds.
+* When hand state appeared three decisions late, a party member could skip past the bottle and use an empty scoop. Companions now wait for the selected tool. If the selection fails to arrive, they retry after 0.6 seconds. The test covers both the ground and the back of The First Breath, four delays from 0.1 to 0.5 seconds and loss of the first switch in half of the cases. Every attempt must use water from the correct bottle.
 
-Den nya serien på servern ur `cd4a1c3` klarade alla 16 prov med samma nätvillkor (`--ms 100 --forlust 0.02 --tid 600 --arbete`). Varje ruta visar sekunder och fall. De 16 fallen i två grupper med 16 deltagare motiverar en ny kontroll av hur väl det går att läsa varningar och hitta tillbaka efter ett fall. [Resultat för samtliga grupper och det tidigare stoppet](stage2/mac-grupper-20261228.txt)
+The next series on the server from `cd4a1c3` passed all 16 tests under the same network conditions (`--ms 100 --forlust 0.02 --tid 600 --arbete`). Each entry shows seconds and falls. Two groups of 16 participants recorded 16 falls each, warranting another check of warning visibility and the route back after falling. See [all group results and the earlier stall](stage2/mac-grupper-20261228.txt).
 
-| Mall och plats | 5 klienter | 8 klienter | 16 klienter | En med följe |
+| Template and location | 5 clients | 8 clients | 16 clients | One with companions |
 |---|---:|---:|---:|---:|
 | 0 The Bellfoundry | 87 s / 0 | – | – | 77 s / 0 (+4) |
 | 1 The House That Walks | 75 s / 0 | – | – | – |
@@ -100,29 +100,29 @@ Den nya serien på servern ur `cd4a1c3` klarade alla 16 prov med samma nätvillk
 | 7 The Mother of Thunder | – | 34 s / 0 | 36 s / 2 | – |
 | 8 The Last Exhalation | – | 81 s / 9 | 83 s / 16 | – |
 
-Tre separata grupper om fem i The House That Walks körde dessutom med `--ms 240 --forlust 0.02`. De fick 328–350 ms i uppmätt tur-och-returtid. Samtliga nådde kistan, efter 107, 124 respektive 146 sekunder. Gruppen på 124 sekunder föll två gånger. Det här är korta försök med simulerad nätstörning på en och samma Mac. De ger inget mått på serverkapaciteten.
+Three independent groups of five also ran The House That Walks with `--ms 240 --forlust 0.02`. Their measured round-trip times were 328–350 ms. All reached the chest after 107, 124 and 146 seconds respectively. The 124-second group fell twice. These were short runs with simulated network impairment on a single Mac. They provide no server capacity measurement.
 
-### En skvätt på två spelare
+### One portion, two players
 
-I [nätprovet på Kite’s End](../server/tests/kites_end.rs) fyller Aster flaskan i bäcken, går till det torra gräset och häller ut en portion. Briar går fram till samma pöl. När båda klienterna ser samma våta ruta begär de vatten i samma inmatningssteg. En enda portion ska gå att ta upp. Båda ska se den försvinna och summan ska stanna på tre trots upprepade försök. Det spelar ingen roll vem som hinner först. Provet klarades fem gånger i olika lokala världar. Det säger inget om två processer som just då byter ägare till rutan.
+In the [Kite's End network test](../server/tests/kites_end.rs), Aster fills a bottle in the brook, walks to dry grass and pours out one portion. Briar approaches the same puddle. When both clients see the same wet tile, they request water on the same input step. Only one portion can be collected. Both must see it disappear, and the total must stay at three despite repeated attempts. Either player may get there first. The test passed in five separate local worlds. It leaves concurrent ownership transfer between processes untested.
 
-I ett andra försök hämtar Aster vatten från bäcken. Briar tar glöd vid lägerelden. Aster häller ut en portion på en torr gräsplätt och väljer bälgen. Briar kastar en glödbit på den våta fläcken. Aster riktar bälgen mot ångan. Båda klienterna måste se en våt ruta, sedan ånga och till sist samma ånga två meter bort medan ursprungsrutan är tom. Aster har då två portioner vatten kvar i flaskan och Briar två glödbitar i tången. Provet startar en vanlig server i en ny värld. Båda spelarna går till källorna från startpunkten med vanliga knapptryckningar. Inga föremål eller positioner sätts av provprogrammet. Försöket klarades i fyra nya världar med utvecklingsbygget och en med det optimerade bygget.
+In a second trial Aster draws water from the brook. Briar gathers embers at the campfire. Aster pours one portion onto dry grass and selects the bellows. Briar throws an ember onto the wet patch. Aster points the bellows at the steam. Both clients must see a wet tile, then steam, then that same steam two metres away with the original tile empty. Aster should have two portions of water left and Briar two embers. The test starts a regular server in a new world. Both players walk from spawn to the sources with ordinary button presses. The test harness sets no items or positions. It passed in four new worlds with the development build and one with the optimised build.
 
-## Kvar för kontrakten
+## Outstanding experience contracts
 
-EC-01–03 är inte godkända genom dessa prov. Klockan använder sex fysiska provvikter och ett enda fäste. Fria föremål, alla repformer, dynamisk strömning, hinderanpassad djurväg och hela kedjan mellan väder, ånga och vegetation återstår. Den första luftstöten kan nu flytta en ångplym en ruta. Fritt flöde, vindens fortsatta inverkan och förflyttning över nodgränser återstår. Pibble går rakt till stenen. En sten kan bara bäras på startön. Den gemensamma strandsimuleringen är reserverad för den här platsen. Prestanda för många sådana platser samtidigt, mänskliga blindprov, upplevd tydlighet och samtliga ursprungliga mål behöver mätas separat. Ingen befintlig tröskel har ändrats.
+EC-01–03 remain open. The bell uses six physical test weights and one attachment. Work remains on loose objects, all rope shapes, dynamic currents, animal navigation around obstacles and the full chain between weather, steam and vegetation. The first air blast can now move a steam plume one tile. Free flow, sustained wind effects and movement across node boundaries remain. Pibble walks straight to the stone. Stones can only be carried on the starting island. The shared shore simulation is reserved for this location. Measure performance with many such sites active simultaneously, blind human tests, perceived clarity and all original goals separately. No existing threshold has changed.
 
-EC-05 och EC-06 kräver fler spelprov och innehåll. Vagnens acceleration beräknas längs en fixerad räls. Rummets golv är fortfarande plant. Marn, den fullständiga gjutningen, arbetarna på läktaren och de tre föregående faserna i Orreks nya förlopp återstår. Nuvarande raid använder den äldre arenans sköldstrid före Open Air. Gruppstorleken fastställs när rummet öppnas. Vid frånkoppling behöver någon annan ta över greppet. Särskilda scenarier för frivillig omstart, tillkommande personer och visuellt begriplig reflektion behöver prövas.
+EC-05 and EC-06 need more playtests and content. The cart accelerates along a fixed rail. The chamber floor remains flat. Marn, the full casting process, workers in the gallery and the three earlier phases of Orrek's new encounter remain to be built. The current raid uses the earlier arena's shield fight before Open Air. Party size is fixed when the room opens. If someone disconnects, another participant must take the grip. Test voluntary restarts, late arrivals and the visual clarity of reflections in dedicated scenarios.
 
-## Vattenskålar i år 143
+## Water bowls in year 143
 
-I [L-02](LORE.md) läser invånarna en vindvändning i vattenytan. Vid brofästet på Kite’s End och vid varje ändpunkt av hissarna finns nu fem exemplar av samma svarvade skål. Håll utkik under de fyra stilla sekunderna före varje vändning. Signalen kommer från `vindvarsel(t)` i [varld.rs](../karna/src/varld.rs). Den använder samma tid och funktion som serverns vind, förskjuten fyra sekunder när luften står still. Inga tidtagare startas vid inloggning. Vattnet är en separat yta med lokal höjdförskjutning och ändrade normaler.
+In [L-02](LORE.md), residents read a wind shift on the water's surface. Five copies of the same turned bowl now stand at the bridge abutment on Kite's End and at the lift endpoints. Watch during the four still seconds before each change. The signal comes from `vindvarsel(t)` in [varld.rs](../karna/src/varld.rs). It uses the same time and function as server wind, shifted four seconds ahead during still air. Login starts no timers. The water has its own surface with local displacement and changing normals.
 
-Ett Rust-prov jämför 600 tidpunkter per minut med tre olika starttider. Det kontrollerar att ringen föregår rätt vind, att utslaget växer under pausen och att signalen upphör när vinden kommer. Godot-provet räknar skålarna, kontrollerar deras placering och att vattnet har en egen materialyta. Avläsning på håll, skuggor och kontrast i dämpat ljus återstår. Be en spelare förutspå seglets rörelse före och efter ett byte av lager utan att berätta hur skålarna fungerar.
+A Rust test compares 600 instants per minute at three different start times. It checks that the ring predicts the correct wind, grows during the pause and stops when the wind arrives. The Godot test counts the bowls, checks their placement and verifies a dedicated material surface for the water. Distance legibility, shadows and low-light contrast need further testing. Ask a player to predict sail movement before and after a layer change without explaining the bowls.
 
-## Handel och karavaner på Mac
+## Trade and caravans on Mac
 
-I ett separat nätprov med tre samtidiga klienter klarade handeln 22 av 22 krav, inklusive priser, väskor, avgift, avstånd, omstart och avstämning. Karavanprovet klarade 15 av 15. Efter att en provprocess försvunnit fick ägaren tillbaka rätt insats. En annan eskort kom fram med vinst. Samtliga spelare var datorstyrda. Öppna två riktiga fönster med olika spelare vid nästa prov och pröva återkallelse medan en annan spelare försöker köpa.
+A separate network test with three simultaneous clients passed 22 of 22 trade checks, including prices, bags, fees, distance, restart and reconciliation. The caravan test passed 15 of 15. When a test process disappeared, the owner recovered the correct stake. Another escort arrived with a profit. All players were computer-controlled. For the next test, open two real windows with different players and withdraw a listing while someone else tries to buy it.
 
 ```sh
 target/release/server robot prov --del handel --port 23000
@@ -131,4 +131,4 @@ target/release/server robot prov --del tak --port 23350
 python3 tools/takprov.py
 ```
 
-Sista serverprovet använde en ny databas med 100 000 sparade karaktärer. Nummer 100 000 loggade in och nästa nya karaktär fick id 100 001. Detta ger fyra av fyra kontroller i provet. Det mäter ingen samtidig belastning. Vid den statiska kontrollen behövde åtta träffar granskas. De gällde antal nödvändiga bromsgrepp samt höjden på innertak och valv. Efter precisering av tre lokala namn identifierade samma oförändrade kontroll 29 träffar och inga oklassificerade gränser. Den kan bara upptäcka villkor i de former den söker efter.
+The last server test used a new database with 100,000 saved characters. Character 100,000 logged in and the next new character received ID 100,001. All four checks passed. This does not measure concurrent load. The static check initially required manual review of eight matches. These referred to the required number of brake grips and the height of ceilings and vaults. After clarifying three local names, the same unchanged check identified 29 matches and no unclassified limits. It can only detect the forms of conditions it searches for.

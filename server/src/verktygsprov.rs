@@ -353,3 +353,165 @@ fn skopa_vid_kristallens_yta_men_inte_genom_vaggen() {
     assert_eq!(valt(&s), SKOPA);
     assert_eq!(mangd(&s)[El::Kold as usize], 3);
 }
+
+#[test]
+fn fire_lesson_requires_a_real_surface_change() {
+    use karna::uppdrag::Spar;
+    let mut s = varld(TORRT, TOM, [0; 5]);
+    let owner = s.v[0].part();
+    assert_eq!(s.element_pa_mark(0, TORRT, El::Vatten, 0, owner, 1.), None);
+    assert_eq!(s.element_pa_mark(0, TORRT, El::Eld, 0, owner, 1.), None);
+    assert_eq!(falt(&s, TORRT), Some(Falt::Anga));
+    let p = TORRT + Vec3::Z * 2.;
+    assert_eq!(s.element_pa_mark(0, p, El::Eld, 0, owner, 1.), Some(Spar::Kindled));
+    assert_eq!(s.element_pa_mark(0, p, El::Eld, 0, owner, 1.), None);
+    assert_eq!(s.element_pa_mark(0, p, El::Vatten, 0, owner, 1.), Some(Spar::Quenched));
+    assert_eq!(s.element_pa_mark(0, p, El::Vatten, 0, owner, 1.), None);
+}
+
+mod worksites {
+    use super::*;
+    use crate::ipc::Op;
+    use karna::kemi::RUTA;
+    use karna::uppdrag::{Spar, worksites};
+    use karna::varld::{by, hojd};
+    use karna::{Vec2, vec2};
+
+    // Walk the village on normal input. A blocked source or firing position must fail the test.
+    fn walk(s: &mut Sim, destination: Vec3) {
+        for _ in 0..(5. / DT) as usize {
+            let d = destination - s.v[0].k.pos;
+            let dir = vec2(d.x, d.z);
+            if dir.length() < 0.1 { break; }
+            s.v[0].ind.dir = dir.clamp_length_max(1.);
+            hall(s, 0, 1);
+        }
+        s.v[0].ind.dir = Vec2::ZERO;
+        hall(s, 0, 8);
+        let d = (destination - s.v[0].k.pos).with_y(0.);
+        assert!(d.length() < 0.25, "could not reach {destination:?} from {:?}", s.v[0].k.pos);
+    }
+
+    fn stock(i: usize) -> (Sim, Vec3) {
+        let [water, cold, target] = worksites()[i];
+        let b = by(i);
+        let fire = vec3(b.x, hojd(b.x, b.y), b.y);
+        let mut s = Sim::ny(1);
+        s.lagg_till(spelare(target));
+        assert_eq!(mangd(&s), [0; 5]);
+        for (source, el) in [(water, El::Vatten), (fire, El::Eld), (cold, El::Kold)] {
+            walk(&mut s, source + Vec3::Z * 1.4);
+            sikta(&mut s, PI, 0.);
+            tryck(&mut s, knapp::FYLL);
+            assert_eq!(valt(&s), el as u8 + 1, "village {i}, source {el:?}");
+            assert_eq!(mangd(&s)[el as usize], s.v[0].sp.as_ref().unwrap().kit.kapacitet);
+        }
+        assert!(s.falt.is_empty());
+        (s, target)
+    }
+
+    fn shoot(s: &mut Sim, el: El) {
+        for _ in 0..5 {
+            if valt(s) == el as u8 + 1 { break; }
+            hall(s, knapp::BYT, 1);
+            hall(s, 0, 1);
+        }
+        assert_eq!(valt(s), el as u8 + 1);
+        let mut expected = mangd(s);
+        if el != El::Luft { expected[el as usize] -= 1; }
+        let mut shots = kast(s);
+        shots.push(el);
+        sikta(s, PI, if el == El::Luft { 0. } else { -0.7 });
+        tryck(s, knapp::BRUKA);
+        assert_eq!(kast(s), shots);
+        assert_eq!(mangd(s), expected);
+        assert!(s.puffar.is_empty());
+    }
+
+    fn credits(s: &Sim) -> Vec<(u64, u8)> {
+        s.op.iter().filter_map(|op| match op {
+            Op::Minne { id, spar: Spar::Worksite(i) } => Some((*id, *i)),
+            _ => None,
+        }).collect()
+    }
+
+    fn attempt(i: usize, south: usize, actions: &[(El, Falt)], solves: bool) {
+        let (mut s, target) = stock(i);
+        let tile = target + Vec3::Z * (south as f32 * RUTA);
+        walk(&mut s, tile + Vec3::Z * RUTA);
+        assert!(credits(&s).is_empty());
+        for (index, &(el, field)) in actions.iter().enumerate() {
+            shoot(&mut s, el);
+            let result = if el == El::Luft {
+                assert_eq!(falt(&s, tile), None, "the bellows must move the original plume");
+                tile - Vec3::Z * RUTA
+            } else { tile };
+            assert_eq!(falt(&s, result), Some(field), "village {i}, shot {el:?}");
+            assert_eq!(s.falt.len(), 1);
+            let expected = if solves && index + 1 == actions.len() { vec![(7, i as u8)] } else { vec![] };
+            assert_eq!(credits(&s), expected, "village {i}, shot {el:?}, tile {tile:?}");
+        }
+    }
+
+    const WET: (El, Falt) = (El::Vatten, Falt::Blott);
+    const HEAT: (El, Falt) = (El::Eld, Falt::Anga);
+    const PUSH: (El, Falt) = (El::Luft, Falt::Anga);
+    const FREEZE: (El, Falt) = (El::Kold, Falt::Is);
+    const CONDENSE: (El, Falt) = (El::Kold, Falt::Blott);
+
+    #[test]
+    fn old_kettle_needs_steam_in_the_tray() {
+        attempt(0, 0, &[WET, HEAT], true);
+        attempt(0, 0, &[WET, FREEZE], false);
+        attempt(0, 1, &[WET, HEAT], false);
+    }
+
+    #[test]
+    fn brindlewick_needs_a_plume_pushed_into_the_net() {
+        attempt(1, 1, &[WET, HEAT, PUSH], true);
+        attempt(1, 0, &[WET, HEAT], false);
+        attempt(1, 2, &[WET, HEAT, PUSH], false);
+    }
+
+    #[test]
+    fn brindlewick_credits_the_player_who_steers_a_friends_steam() {
+        let (mut s, target) = stock(1);
+        let plume = target + Vec3::Z * RUTA;
+        let position = plume + Vec3::Z * RUTA;
+        walk(&mut s, position);
+        shoot(&mut s, El::Vatten);
+        shoot(&mut s, El::Eld);
+        assert_eq!(falt(&s, plume), Some(Falt::Anga));
+        assert!(credits(&s).is_empty());
+
+        // The first player steps aside. Both characters remain in the simulation.
+        walk(&mut s, position + Vec3::X * 3.);
+        let mut friend = Varelse::ny(8, Sort::Spelare, 0, position);
+        let mer = JagMer { namn: "Alder".into(), valt: true, ..Default::default() };
+        friend.sp = Some(Box::new(Sp::ny(mer, 1, 1, 8)));
+        friend.nystat(s.tid);
+        friend.hp = friend.maxhp;
+        // Keep the character operated by the input helpers in slot zero.
+        let first = s.ta_bort(7).unwrap();
+        s.lagg_till(friend);
+        s.lagg_till(first);
+        shoot(&mut s, El::Luft);
+        assert_eq!(falt(&s, plume), None);
+        assert_eq!(falt(&s, target), Some(Falt::Anga));
+        assert_eq!(credits(&s), [(8, 1)]);
+    }
+
+    #[test]
+    fn crows_rest_needs_ice_on_the_rails() {
+        attempt(2, 0, &[WET, FREEZE], true);
+        attempt(2, 0, &[WET, HEAT], false);
+        attempt(2, 1, &[WET, FREEZE], false);
+    }
+
+    #[test]
+    fn reedle_needs_condensation_in_the_gauge() {
+        attempt(3, 0, &[WET, HEAT, CONDENSE], true);
+        attempt(3, 0, &[WET, FREEZE], false);
+        attempt(3, 1, &[WET, HEAT, CONDENSE], false);
+    }
+}

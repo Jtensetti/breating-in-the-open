@@ -22,11 +22,40 @@ const EL := [Color("e8fff8"), Color("ff8a2a"), Color("4fb8e8"), Color("bfeeff"),
 const FOLK := [Color("e8663f"), Color("3fb0d6"), Color("9cc0fa"), Color("b07be6"), Color("dcbc62")]
 const MORK := Color(0.05, 0.07, 0.11, 0.62)
 const LJUS := Color("f7f0df")
+# Instrumentets material: bläck, förgylld brons, elfenben, ärg och rött lack
+const BLACK := Color("111a20")
+const BRONS := Color("8a5a2b")
+const GULD := Color("e2b566")
+const ARG := Color("5fb3a4")
+const LACK := Color("d63d2c")
+const HJARTRAD := Vector2(88, 34)    # första hjärtats mitt
+const HJARTSTEG := Vector2(26, 34)
+# Två lackade blad kring en bronsrygg, i enheter av hjärtats radie
+var _blad: Array[PackedVector2Array] = [
+	PackedVector2Array([Vector2(0.09, -0.5), Vector2(0.44, -1.05), Vector2(0.94, -0.6), Vector2(0.87, 0.04), Vector2(0.52, 0.55), Vector2(0.09, 1.1)]),
+	PackedVector2Array([Vector2(-0.09, -0.5), Vector2(-0.44, -1.05), Vector2(-0.94, -0.6), Vector2(-0.87, 0.04), Vector2(-0.52, 0.55), Vector2(-0.09, 1.1)])]
+var _infattning := PackedVector2Array([Vector2(0, -0.66), Vector2(0.42, -1.3), Vector2(1.17, -0.68), Vector2(1.08, 0.12), Vector2(0.66, 0.72), Vector2(0, 1.46),
+	Vector2(-0.66, 0.72), Vector2(-1.08, 0.12), Vector2(-1.17, -0.68), Vector2(-0.42, -1.3), Vector2(0, -0.66)])
+var _fjader_rot := PackedVector2Array()   # orkens fjäder: strålarnas fästen och spetsar
+var _fjader_spets := PackedVector2Array()
+var _fjader_spole := PackedVector2Array()
+var _fjader_form := PackedVector2Array()
+var _matare: Control      # ritas om bara när värdena ändras, inte varje bild
+var _matvarde: Array = []
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_bygg_fjader()
+	_matare = Control.new()
+	_matare.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_matare.show_behind_parent = true
+	_matare.draw.connect(_rita_matare)
+	add_child(_matare)
+	_matare.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 func rensa() -> void:
+	_matvarde = []
+	if _matare: _matare.queue_redraw()
 	hpvisad = 0.0; skadad = 0.0; status = ""
 	siffror = []; rader = []; boss = {}; pratare = ["", "", 0.0]; plats = ""; riktmarke = []; gjort = {}; sist_zon = -1; skylt = ["", "", 0.0]
 func rad(t: String, f := LJUS) -> void:
@@ -39,7 +68,7 @@ func traff(h: Dictionary) -> void:
 	siffror.append([h.pos + Vector3(randf_range(-0.3, 0.3), 0, randf_range(-0.3, 0.3)), str(h.skada) if h.skada > 0 else "—", f, 0.9, h.kritisk])
 	if siffror.size() > 40: siffror.pop_front()
 func sag(n: String, arg: Array) -> void:
-	var s := Text.sprak
+	var s := Text.EN
 	var tb: Dictionary = spel.tabeller
 	var a := arg.duplicate()
 	var sak := func(x) -> String: return tb.saker[int(x)].namn[s] if tb.saker.has(int(x)) else str(x)
@@ -153,27 +182,178 @@ func _redskap(p: Vector2, j: Dictionary) -> void:
 			ikon(Vector2.ZERO, 8, 4, ton)
 	draw_set_transform(Vector2.ZERO)
 
+# Hjärtat ritas på mätarens yta och får bara anropas därifrån.
 func hjarta(p: Vector2, r: float, fyll: float, f: Color) -> void:
-	var form := func(k: float) -> PackedVector2Array:
-		var v := PackedVector2Array()
-		for i in 20:
-			var a := i / 20.0 * TAU
-			v.append(p + Vector2(pow(sin(a), 3.0) * 0.98, -(13.0 * cos(a) - 5.0 * cos(2 * a) - 2.0 * cos(3 * a) - cos(4 * a)) / 15.5) * r * k)
-		return v
-	draw_colored_polygon(form.call(1.16), Color(0.04, 0.06, 0.1, 0.7))
-	draw_colored_polygon(form.call(0.95), Color(0.28, 0.24, 0.3, 0.8))
-	if fyll > 0.02:
-		var y := p.y + r - 2.0 * r * clampf(fyll, 0.0, 1.0)
-		var bit := Geometry2D.intersect_polygons(form.call(0.95), PackedVector2Array([Vector2(p.x - r * 2, y), Vector2(p.x + r * 2, y), Vector2(p.x + r * 2, p.y + r * 2), Vector2(p.x - r * 2, p.y + r * 2)]))
-		for b in bit:
-			if b.size() > 2: draw_colored_polygon(b, f)
+	var plats_i := Transform2D(Vector2(r, 0), Vector2(0, r), p)
+	var ram: PackedVector2Array = plats_i * _infattning
+	_matare.draw_colored_polygon(ram.slice(0, ram.size() - 1), Color(BLACK, 0.92))
+	_matare.draw_polyline(ram, BRONS, 2.6, true)
+	_matare.draw_polyline(ram, GULD, 1.2, true)
+	fyll = clampf(fyll, 0.0, 1.0)
+	var topp := p.y - 1.05 * r
+	var botten := p.y + 1.1 * r
+	var yta := lerpf(botten, topp, fyll)
+	for blad in _blad:
+		var form: PackedVector2Array = plats_i * blad
+		if fyll > 0.02:
+			var bitar: Array[PackedVector2Array] = [form]
+			if fyll < 0.995:
+				bitar = Geometry2D.intersect_polygons(form, PackedVector2Array([Vector2(p.x - r * 2, yta), Vector2(p.x + r * 2, yta), Vector2(p.x + r * 2, p.y + r * 2), Vector2(p.x - r * 2, p.y + r * 2)]))
+			for b in bitar:
+				if b.size() < 3: continue
+				var toner := PackedColorArray()
+				var fran := INF
+				var till := -INF
+				for q in b:
+					toner.append(f.lightened(0.16).lerp(f.darkened(0.34), clampf((q.y - topp) / (botten - topp), 0.0, 1.0)))
+					if absf(q.y - yta) < 0.1: fran = minf(fran, q.x); till = maxf(till, q.x)
+				_matare.draw_polygon(b, toner)
+				# Elfenbenskanten visar hur mycket som finns kvar, även utan färg.
+				if fyll < 0.995 and till > fran: _matare.draw_line(Vector2(fran, yta), Vector2(till, yta), LJUS, 1.4, true)
+	if fyll > 0.85:   # ljus i lackens slipade kant
+		_matare.draw_polyline(plats_i * PackedVector2Array([Vector2(-0.45, -0.8), Vector2(-0.73, -0.53), Vector2(-0.69, -0.08)]), Color(LJUS, 0.7), 1.2, true)
+	_matare.draw_line(p + Vector2(0, -0.66) * r, p + Vector2(0, 1.4) * r, GULD, 1.3, true)
+
+# Tryckets lock av ärgad koppar, låst med en diagonal regel
+func _forseglat(p: Vector2, r: float) -> void:
+	hjarta(p, r, 1.0, ARG.darkened(0.22))
+	var d := Vector2(0.92, -0.92) * r
+	_matare.draw_line(p - d, p + d, BLACK, 5.5, true)
+	_matare.draw_line(p - d, p + d, LJUS, 2.4, true)
+	for k in [-1.0, 1.0]:
+		var q: Vector2 = p + d * k
+		_matare.draw_circle(q, 3.2, BLACK, true, -1.0, true)
+		_matare.draw_circle(q, 2.0, GULD, true, -1.0, true)
+
+# Visaren anger hur många hjärtan djupets tryck har förseglat, noll till tre.
+func _tryckur(m: Vector2, forseglade: int) -> void:
+	var start := -PI * 1.25
+	var spann := PI * 1.5
+	_matare.draw_arc(m + Vector2(0, -26), 4.0, PI, TAU, 12, BLACK, 4.5, true)
+	_matare.draw_arc(m + Vector2(0, -26), 4.0, PI, TAU, 12, GULD, 2.0, true)
+	_matare.draw_circle(m, 25.5, BLACK, true, -1.0, true)
+	_matare.draw_arc(m, 22.6, 0, TAU, 48, BRONS, 4.0, true)
+	_matare.draw_arc(m, 23.2, PI * 0.95, PI * 1.8, 24, GULD, 2.4, true)
+	_matare.draw_arc(m, 20.4, 0, TAU, 48, Color(GULD, 0.75), 0.9, true)
+	_matare.draw_arc(m, 23.0, 0.35, 0.85, 8, ARG, 2.2, true)
+	_matare.draw_arc(m, 23.4, 2.0, 2.28, 6, Color(ARG, 0.8), 1.8, true)
+	if forseglade > 0:
+		_matare.draw_arc(m, 15.5, start, start + spann * mini(forseglade, 3) / 3.0, 30, ARG, 5.0, true)
+	for i in 13:
+		var ut := Vector2.from_angle(start + spann * i / 12.0)
+		var hel := i % 4 == 0
+		_matare.draw_line(m + ut * (12.0 if hel else 15.5), m + ut * 18.4, LJUS if hel else Color(LJUS, 0.6), 1.7 if hel else 1.0, true)
+	# Tre graverade vinddrag under visaren
+	for i in 3:
+		_matare.draw_line(m + Vector2(-5.5 + i * 1.6, 9.0 + i * 3.0), m + Vector2(5.5 - i * 1.6, 9.0 + i * 3.0), Color(GULD, 0.7), 1.0, true)
+	var v := Vector2.from_angle(start + spann * mini(forseglade, 3) / 3.0)
+	var sida := v.orthogonal() * 2.3
+	_matare.draw_colored_polygon(PackedVector2Array([m + v * 16.0, m + sida, m - v * 6.0, m - sida]), LACK)
+	_matare.draw_line(m - v * 5.0, m + v * 15.0, LJUS, 1.0, true)
+	_matare.draw_circle(m, 3.4, GULD, true, -1.0, true)
+	_matare.draw_circle(m, 1.3, BLACK, true, -1.0, true)
+
+func _hjartplats(i: int) -> Vector2:
+	return HJARTRAD + Vector2(i % 10, floori(i / 10.0)) * HJARTSTEG
+
+func _rita_matare() -> void:
+	if _matvarde.is_empty(): return
+	var antal: int = _matvarde[0]
+	var visade: int = _matvarde[1]
+	var hp: float = _matvarde[2] / 4.0
+	var ton: Color = Color("ffb59e") if _matvarde[3] else LACK
+	# En gemensam bronsskena bär hjärtana och går in i uret.
+	var rader_n := ceili(visade / 10.0)
+	for rad_i in rader_n:
+		var y := HJARTRAD.y + rad_i * HJARTSTEG.y + 9.0
+		var slut := _hjartplats(mini(visade, (rad_i + 1) * 10) - 1).x + 15.0
+		if rad_i > 0:
+			_matare.draw_line(Vector2(70, y - HJARTSTEG.y), Vector2(70, y), BLACK, 6.0, true)
+			_matare.draw_line(Vector2(70, y - HJARTSTEG.y), Vector2(70, y), BRONS, 3.0, true)
+		_matare.draw_line(Vector2(62 if rad_i == 0 else 70, y), Vector2(slut, y), BLACK, 7.0, true)
+		_matare.draw_line(Vector2(62 if rad_i == 0 else 70, y), Vector2(slut, y), BRONS, 4.0, true)
+		_matare.draw_line(Vector2(62 if rad_i == 0 else 70, y - 1), Vector2(slut, y - 1), GULD, 1.3, true)
+		_matare.draw_circle(Vector2(slut, y), 4.2, BLACK, true, -1.0, true)
+		_matare.draw_circle(Vector2(slut, y), 2.7, ARG, true, -1.0, true)
+	for i in visade:
+		if i < antal: hjarta(_hjartplats(i), 10.0, (hp - i * 20.0) / 20.0, ton)
+		else: _forseglat(_hjartplats(i), 10.0)
+	_tryckur(Vector2(42, 42), visade - antal)
+	_kompassram(Vector2(_matare.size.x / 2, 26))
+
+func _kompassram(c: Vector2) -> void:
+	var b := minf(400, _matare.size.x * 0.32) / 2
+	# Bläcktonen tunnas ut mot sidorna så att himlen syns.
+	for k in [-1.0, 1.0]:
+		_matare.draw_polygon(PackedVector2Array([c + Vector2(0, -13), c + Vector2(b * k, -13), c + Vector2(b * k, 14), c + Vector2(0, 14)]),
+			PackedColorArray([Color(BLACK, 0.74), Color(BLACK, 0.42), Color(BLACK, 0.42), Color(BLACK, 0.74)]))
+		var q: Vector2 = c + Vector2(b * k, 0)
+		_matare.draw_line(q + Vector2(0, -13), q + Vector2(0, 14), BLACK, 4.5, true)
+		_matare.draw_line(q + Vector2(0, -13), q + Vector2(0, 14), GULD, 1.8, true)
+		var spets := PackedVector2Array([q + Vector2(0, -6), q + Vector2(9 * k, 0), q + Vector2(0, 6)])
+		_matare.draw_colored_polygon(spets, ARG)
+		_matare.draw_polyline(spets, GULD, 1.5, true)
+	_matare.draw_line(c + Vector2(-b, -13), c + Vector2(b, -13), GULD, 1.2, true)
+	_matare.draw_line(c + Vector2(-b, 12), c + Vector2(b, 12), BLACK, 5.0)
+	# Fast visare för blickens riktning
+	_matare.draw_colored_polygon(PackedVector2Array([c + Vector2(-7, -19), c + Vector2(7, -19), c + Vector2(0, -8)]), BLACK)
+	_matare.draw_colored_polygon(PackedVector2Array([c + Vector2(-4.6, -17.5), c + Vector2(4.6, -17.5), c + Vector2(0, -10)]), GULD)
+
+func _bygg_fjader() -> void:
+	for i in 15:
+		var t := i / 14.0
+		_fjader_spole.append(Vector2(5.0 * sin(t * PI * 0.75), 31.0 - 58.0 * t))
+	var vanster := PackedVector2Array()
+	for i in 10:
+		var t := 0.16 + i * 0.078
+		var fot := Vector2(5.0 * sin(t * PI * 0.75), 31.0 - 58.0 * t)
+		var bredd := 6.5 + 6.5 * sin((i + 1) / 11.0 * PI)
+		for k in [-1.0, 1.0]:
+			var lut: float = bredd * (1.0 if k > 0 else 0.78)
+			_fjader_rot.append(fot)
+			_fjader_spets.append(fot + Vector2(lut * k, -7.5))
+			if k < 0: vanster.append(fot + Vector2(-lut - 3.5, -7.5))
+			else: _fjader_form.append(fot + Vector2(lut + 3.5, -7.5))
+	vanster.reverse()
+	_fjader_form.append(Vector2(4, -34))
+	_fjader_form.append_array(vanster)
+	_fjader_form.append(Vector2(-3, 27))
+	_fjader_form.append(Vector2(0, 34))
+	_fjader_form.append(Vector2(6, 27))
+
+# En vindfjäder som töms uppifrån. Skåran visar den låga nivån utan färg.
+func _ork(q: Vector2, j: Dictionary) -> void:
+	var kvar := clampf(j.ork / j.maxork, 0.0, 1.0) * 10.0
+	var lag: bool = j.trott or j.ork < 20
+	var tomma := PackedVector2Array()
+	var fulla := PackedVector2Array()
+	for i in _fjader_rot.size():
+		var rot := _fjader_rot[i]
+		var spets := _fjader_spets[i]
+		var del := clampf(kvar - floori(i / 2.0), 0.0, 1.0)
+		tomma.append(rot); tomma.append(spets)
+		if del > 0.02: fulla.append(rot); fulla.append(rot.lerp(spets, del))
+	draw_set_transform(q)
+	draw_colored_polygon(_fjader_form, Color(BLACK, 0.68))
+	draw_multiline(tomma, Color(LJUS, 0.2), 1.2, true)
+	if not fulla.is_empty(): draw_multiline(fulla, Color("ff8b66") if lag else Color("a5eadb"), 3.0, true)
+	draw_polyline(_fjader_spole, BRONS, 3.2, true)
+	draw_polyline(_fjader_spole, GULD, 1.5, true)
+	var niva := _fjader_rot[clampi(ceili(20.0 / maxf(j.maxork, 1.0) * 10.0), 0, 9) * 2]
+	draw_line(niva + Vector2(-4, 1), niva + Vector2(4, 1), LJUS, 1.6, true)
+	if j.trott:   # knäckt spole när orken är slut
+		draw_line(Vector2(-7, 4), Vector2(12, -7), BLACK, 5.0, true)
+		draw_line(Vector2(-7, 4), Vector2(12, -7), Color("ff8b66"), 2.2, true)
+	draw_set_transform(Vector2.ZERO)
 
 func _draw() -> void:
 	var j: Dictionary = spel.forut
 	if j.is_empty(): return
+	# Keep the speaker and the conversation legible. Retain the HUD in danger.
+	if spel.menyer.speaker.is_finite() and not j.strid and j.nere <= 0.0: return
 	var w := size.x
 	var h := size.y
-	var sp := Text.sprak
+	var sp := Text.EN
 	var kam: Camera3D = spel.kam
 	var p: Vector3 = spel.varld.pos()
 	# --- Namn över figurer ---
@@ -220,25 +400,22 @@ func _draw() -> void:
 	if p.y < -340.0 and j.mall < 0:
 		var fynd := int(spel.mer.get("fron", 0))
 		var grund := 5 + (fynd / 3 + 2) / 3
+		# Tryck förseglar hjärtan. En diagonal regel skiljer dem från tomma.
 		visade = maxi(antal, grund)
-		# Tryck förseglar hjärtan. En diagonal skåra skiljer dem från tomma.
-		for i in range(antal, grund):
-			var mitt := Vector2(34 + (i % 10) * 28, 32 + (i / 10) * 26)
-			hjarta(mitt, 11.0, 0, LJUS)
-			draw_line(mitt + Vector2(-7, 7), mitt + Vector2(7, -7), Color("baa3dc"), 2, true)
-	for i in antal:
-		hjarta(Vector2(34 + (i % 10) * 28, 32 + (i / 10) * 26), 11.0, clampf((hpvisad - i * per) / per, 0.0, 1.0), Color("ff5a5a") if j.hp > j.maxhp * 0.3 or Val.v.mindre_rorelse or int(Time.get_ticks_msec() / 250) % 2 == 0 else Color("ffb0a0"))
-	var y0 := 32.0 + ((visade - 1) / 10) * 26.0
-	var tx := 26.0
+	var blink: bool = j.hp <= j.maxhp * 0.3 and not Val.v.mindre_rorelse and int(Time.get_ticks_msec() / 250) % 2 != 0
+	var nytt := [antal, visade, roundi(hpvisad * 4.0), blink, w]
+	if nytt != _matvarde:
+		_matvarde = nytt
+		_matare.queue_redraw()
+	var y0 := _hjartplats(visade - 1).y
+	var tx := 78.0
 	for s in [[1, 1, "ff8a2a"], [2, 2, "4fb8e8"], [4, 3, "bfeeff"], [8, 3, "9fc8e8"]]:
-		if int(j.st) & s[0]: ikon(Vector2(tx + 7, y0 + 24), 8, s[1], Color(s[2])); tx += 24
-	if j.matt > 0.0: tx += 14 + skriv(Vector2(tx, y0 + 29), "%s %d s" % [Text.t("ata"), ceil(j.matt)], 12, Color(LJUS, 0.7))
-	if j.tryck > 0.01: skriv(Vector2(tx, y0 + 29), Text.t("morker", [roundi(j.tryck * 100)]), 12, Color("cee0ff"))
+		if int(j.st) & s[0]: ikon(Vector2(tx + 7, y0 + 30), 8, s[1], Color(s[2])); tx += 24
+	if j.matt > 0.0: tx += 14 + skriv(Vector2(tx, y0 + 35), "%s %d s" % [Text.t("ata"), ceil(j.matt)], 12, Color(LJUS, 0.7))
+	if j.tryck > 0.01: skriv(Vector2(tx, y0 + 35), Text.t("morker", [roundi(j.tryck * 100)]), 12, Color("cee0ff"))
 	# Orken syns bara när den används
 	if j.ork < j.maxork - 0.5 or j.trott:
-		var q := kam.unproject_position(p + Vector3.UP * 1.5) + Vector2(64, 0)
-		draw_circle(q, 17, Color(0.04, 0.06, 0.1, 0.55))
-		draw_arc(q, 12, -PI / 2, -PI / 2 + TAU * clampf(j.ork / j.maxork, 0, 1), 32, Color("ff7a5a") if j.trott or j.ork < 20 else Color("b8e85a"), 6, true)
+		_ork(kam.unproject_position(p + Vector3.UP * 1.5) + Vector2(64, 0), j)
 	# Tomma händer lämnar bilden fri. Bälgen har inget magasin.
 	var ly := h - 58.0
 	if j.verktyg > 0:
@@ -313,7 +490,7 @@ func _draw() -> void:
 		draw_rect(Rect2(w - bredd - 38, 28, 3, m.y + 2), Color("7fe8d8"))
 		draw_multiline_string(inter, Vector2(w - bredd - 26, 29 + inter.get_ascent(s)), rd, HORIZONTAL_ALIGNMENT_LEFT, bredd, s, -1, LJUS)
 	# --- Gruppen ---
-	var gy := y0 + 52.0
+	var gy := y0 + 60.0
 	for m in spel.mer.get("grupp", []):
 		if int(m[0]) == int(j.id): continue
 		skriv(Vector2(26, gy), "● " + str(m[1]), 14, Color("9cc8ff")); gy += st(18) + 2
@@ -351,27 +528,51 @@ func _draw() -> void:
 		skriv(Vector2(w - 260, h - 14), "%d fps · %.1f ms · rtt %d ms · %d" % [Engine.get_frames_per_second(), bildtid, n.rtt, n.synliga], 12, Color(LJUS, 0.7))
 func _kompass(c: Vector2, p: Vector3) -> void:
 	var b := minf(400, size.x * 0.32)
-	ruta(Rect2(c.x - b / 2, c.y - 13, b, 26), Color(0.05, 0.07, 0.11, 0.45), 13)
 	var pos := func(a: float) -> float: return wrapf(spel.yaw - a, -PI, PI) / 1.5
-	for i in 24:
-		var x: float = pos.call(i * TAU / 24.0)
-		if absf(x) < 0.97: draw_line(Vector2(c.x + x * b / 2, c.y + 4), Vector2(c.x + x * b / 2, c.y + 9), Color(LJUS, 0.35), 1.5)
+	# Ramen ligger i mätarens yta. Här rör sig bara gradskalan och sjökortets växlande kant.
+	var streck := PackedVector2Array()
+	var kant := PackedVector2Array()
+	var falt := TAU / 24.0 / 1.5
+	for i in 48:
+		var x: float = pos.call(i * TAU / 48.0)
+		if i % 4 == 0 and x > -0.98 and x - falt < 0.98:
+			kant.append(Vector2(c.x + maxf(x - falt, -0.98) * b / 2, c.y + 12))
+			kant.append(Vector2(c.x + minf(x, 0.98) * b / 2, c.y + 12))
+		if absf(x) > 0.96: continue
+		var langd := 11.0 if i % 12 == 6 else (4.0 if i % 2 == 0 else 2.0)
+		streck.append(Vector2(c.x + x * b / 2, c.y + 9.5 - langd))
+		streck.append(Vector2(c.x + x * b / 2, c.y + 9.5))
+	if not streck.is_empty(): draw_multiline(streck, Color(LJUS, 0.8), 1.2, true)
+	if not kant.is_empty(): draw_multiline(kant, GULD.lerp(LJUS, 0.5), 2.6)
 	var vs := [["S", 0.0], [Text.t("oster"), PI / 2], ["N", PI], [Text.t("vaster"), -PI / 2]]
 	for v in vs:
 		var x: float = pos.call(v[1])
-		if absf(x) < 0.93: skriv(Vector2(c.x + x * b / 2, c.y + 5), v[0], 14, LJUS, fet, 1)
+		if absf(x) >= 0.93: continue
+		var q := Vector2(c.x + x * b / 2, c.y)
+		if v[0] == "N":   # norr bär en röd lacksköld
+			var s := st(12)
+			var skold := PackedVector2Array([q + Vector2(0, -s), q + Vector2(s, -1), q + Vector2(0, s), q + Vector2(-s, -1), q + Vector2(0, -s)])
+			draw_colored_polygon(skold.slice(0, 4), LACK.darkened(0.2))
+			draw_polyline(skold, GULD, 1.4, true)
+		skriv(Vector2(q.x, c.y + 5), v[0], 14, LJUS, fet, 1)
 	if spel.forut.mall >= 0 or (not Val.v.visa_rad and riktmarke.is_empty()): return
 	for m in _mal():
 		var d := Vector2(m[0].x - p.x, m[0].y - p.z)
 		var x: float = clampf(pos.call(atan2(d.x, d.y)), -0.95, 0.95)
 		var q := Vector2(c.x + x * b / 2, c.y)
-		draw_colored_polygon(PackedVector2Array([q + Vector2(0, -8), q + Vector2(6, 0), q + Vector2(0, 8), q + Vector2(-6, 0)]), m[1])
+		# Målet är en liten drake med spröt, skild från norrskölden även i gråskala.
+		var drake := PackedVector2Array([q + Vector2(0, -11), q + Vector2(7, -3), q + Vector2(0, 11), q + Vector2(-7, -3), q + Vector2(0, -11)])
+		draw_polyline(drake, BLACK, 5.0, true)
+		draw_colored_polygon(drake.slice(0, 4), m[1])
+		draw_colored_polygon(PackedVector2Array([drake[0], drake[2], drake[3]]), Color(m[1]).darkened(0.28))
+		draw_polyline(PackedVector2Array([drake[3], drake[1]]), BLACK, 1.3, true)
+		draw_line(drake[0], drake[2], BLACK, 1.3, true)
 		if m[2]:
 			var namn := "" if riktmarke.is_empty() else str(riktmarke[0]) + " · "
 			var avstand := "%d m" % d.length()
 			if not riktmarke.is_empty():
-				var dy: float = spel.varld.hojd(m[0].x, m[0].y) - p.y
-				if absf(dy) >= 30.0:
+				var dy := (float(riktmarke[2]) if riktmarke.size() >= 3 else float(spel.varld.hojd(m[0].x, m[0].y))) - p.y
+				if absf(dy) >= (4.0 if riktmarke.size() >= 3 else 30.0):
 					avstand += "   " + Text.t("over" if dy > 0 else "under", [roundi(absf(dy))])
 			skriv(Vector2(c.x, c.y + 12 + st(16)), namn + avstand, 13, m[1], null, 1)
 ## Det du är på väg mot: [plats, färg, visa avstånd]
@@ -424,7 +625,7 @@ func _rad(j: Dictionary, p: Vector3) -> String:
 			if gjort.get(i, 0.0) < 2.5: return Val.fyll(Text.t("rad_%d" % i))
 		return Text.t("rad_4")
 	var tb: Dictionary = spel.tabeller
-	var s := Text.sprak
+	var s := Text.EN
 	if p.y > 125: return Text.t("rad_5", [Text.BYAR[int(m.folk)]])
 	if p.y < -340 and not v.gap: return Text.t("g_old_kettle")
 	if v.gap: return Text.t("rad_8") if p.y < -340 else Text.t("rad_7")

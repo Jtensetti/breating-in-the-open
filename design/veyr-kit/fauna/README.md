@@ -1,38 +1,38 @@
-# Veyr • 16 arter i tre dimensioner
+# Veyr • 16 species in three dimensions
 
-Formstudier för Godot 4.8 med samma namn som i [BESTIARY](../../../docs/BESTIARY.md). Ställ en lastad ryttare bredvid Brindlehorn och led den sedan genom en grind där Bellowram måste vrida på huvudet. Testa först hur mycket plats kroppen tar i vila. Nästa prov kräver verklig kontakt mellan horn och grind.
+Form studies for Godot 4.8 with the same names as in the [BESTIARY](../../../docs/BESTIARY.md). Place a loaded rider beside Brindlehorn, then lead it through a gate where Bellowram has to turn its head. First test how much space the body takes up at rest. The next test requires real contact between horn and gate.
 
-## Mått och fästen
+## Dimensions and attachments
 
-Bredd × längd × höjd i meter efter återimport i Blender. Mätningen omfattar utstickande horn, vingar, svans och växter. Orrumbels bärande rygg ligger 6,5 m över marken. För Siltwhale är den tänkta sandlinjen 1,65 m ovanför modellens lägsta punkt. Då återstår 2,6 m upp till fenspetsen.
+Width × length × height in metres after re-import into Blender. The measurement includes protruding horns, wings, tails and plants. Orrumbel's load-bearing back is 6.5 m above the ground. For Siltwhale, the intended sand line is 1.65 m above the model's lowest point. That leaves 2.6 m up to the tip of the fin.
 
-| Fil | Mått (m) | Trianglar | Fästen och prov |
+| File | Dimensions (m) | Triangles | Attachments and tests |
 |---|---|---:|---|
-| [Bellowram.glb](Bellowram.glb) | 3,98 × 4,62 × 3,80 | 4 270 | Seat1, Seat2, GripL, GripR. Följ hornens bågar vid huvudvridning. Bellows styr den röda strupen. |
-| [Brindlehorn.glb](Brindlehorn.glb) | 1,02 × 3,05 × 3,08 | 2 404 | Seat1. Kontrollera avstånd mellan ryttarens händer och hornen när Neck böjs. |
-| [Copperjaw.glb](Copperjaw.glb) | 3,01 × 3,84 × 1,39 | 2 164 | Seat1, Tow. Låt sex ben ta spjärn innan MandibleL och MandibleR öppnas. |
-| [Orrumbel.glb](Orrumbel.glb) | 7,54 × 10,68 × 10,47 | 2 892 | Perch1–5, Grip1–2. Jämför belastning nära centrum med fem resenärer som springer mot samma kant. |
-| [Skerrick.glb](Skerrick.glb) | 3,36 × 4,67 × 2,92 | 1 856 | Seat1. Granska båda vingspetsarnas frigång vid landning. |
-| [Gullump.glb](Gullump.glb) | 3,08 × 3,52 × 1,75 | 2 618 | Seat1, Seat2, Load. Behåll luft framför Pouch under hela språnget. |
-| [Siltwhale.glb](Siltwhale.glb) | 7,28 × 9,56 × 4,25 | 1 262 | GripL, GripR, Tow. Linans ursprung följer Dorsal vid dyk. |
-| [Whifflet.glb](Whifflet.glb) | 1,02 × 0,43 × 0,66 | 1 332 | Öronen kan lutas oberoende för att visa var draget vänder. |
-| [Vaskyr.glb](Vaskyr.glb) | 7,36 × 4,68 × 1,88 | 1 778 | Separata handleder. Res Quills före en urladdning. |
-| [CradleRay.glb](CradleRay.glb) | 8,42 × 9,37 × 1,80 | 1 452 | Perch1. Visa svängen i de dubbla släpen innan bäraren vänder sig. |
-| [Wickmoth.glb](Wickmoth.glb) | 0,56 × 0,52 × 0,27 | 952 | Pollen. Prova vad som syns av ett enda korn under de ljusa antennerna. |
-| [Mosswick.glb](Mosswick.glb) | 0,81 × 0,96 × 0,79 | 2 348 | Herbs rör sig ovanför ryggen. Bevara skugga för nya skott. |
-| [Ferryback.glb](Ferryback.glb) | 3,74 × 5,38 × 1,76 | 2 474 | Seat1, Tow. Sköldens mitt ger plats åt last mellan snäckorna. |
-| [Drellak.glb](Drellak.glb) | 4,17 × 3,70 × 1,65 | 1 862 | Seat1. Sex klättrande ben med egna knän och gripytor. |
-| [Snowmantle.glb](Snowmantle.glb) | 2,13 × 4,23 × 2,36 | 2 294 | Seat1. Skuldrorna ligger högre än ryttarens säte. |
-| [Duneskip.glb](Duneskip.glb) | 1,96 × 3,78 × 1,35 | 1 244 | Tow. Sandkammar under bröstet, dragfäste på bakkroppen. |
+| [Bellowram.glb](Bellowram.glb) | 3.98 × 4.62 × 3.80 | 4,270 | Seat1, Seat2, GripL, GripR. Follow the arcs of the horns as the head turns. Bellows controls the red throat. |
+| [Brindlehorn.glb](Brindlehorn.glb) | 1.02 × 3.05 × 3.08 | 2,404 | Seat1. Check the distance between the rider's hands and the horns when Neck bends. |
+| [Copperjaw.glb](Copperjaw.glb) | 3.01 × 3.84 × 1.39 | 2,164 | Seat1, Tow. Let six legs brace before MandibleL and MandibleR open. |
+| [Orrumbel.glb](Orrumbel.glb) | 7.54 × 10.68 × 10.47 | 2,892 | Perch1–5, Grip1–2. Compare a load near the centre with five travellers running towards the same edge. |
+| [Skerrick.glb](Skerrick.glb) | 3.36 × 4.67 × 2.92 | 1,856 | Seat1. Examine the clearance of both wingtips on landing. |
+| [Gullump.glb](Gullump.glb) | 3.08 × 3.52 × 1.75 | 2,618 | Seat1, Seat2, Load. Keep air in front of Pouch throughout the leap. |
+| [Siltwhale.glb](Siltwhale.glb) | 7.28 × 9.56 × 4.25 | 1,262 | GripL, GripR, Tow. The line's origin follows Dorsal during a dive. |
+| [Whifflet.glb](Whifflet.glb) | 1.02 × 0.43 × 0.66 | 1,332 | The ears can be tilted independently to show where the draught turns. |
+| [Vaskyr.glb](Vaskyr.glb) | 7.36 × 4.68 × 1.88 | 1,778 | Separate wrists. Raise Quills before a discharge. |
+| [CradleRay.glb](CradleRay.glb) | 8.42 × 9.37 × 1.80 | 1,452 | Perch1. Show the sway in the twin trains before the bearer turns. |
+| [Wickmoth.glb](Wickmoth.glb) | 0.56 × 0.52 × 0.27 | 952 | Pollen. Test how much can be seen of a single grain beneath the pale antennae. |
+| [Mosswick.glb](Mosswick.glb) | 0.81 × 0.96 × 0.79 | 2,348 | Herbs moves above the back. Preserve shade for new shoots. |
+| [Ferryback.glb](Ferryback.glb) | 3.74 × 5.38 × 1.76 | 2,474 | Seat1, Tow. The middle of the carapace leaves room for cargo between the snail shells. |
+| [Drellak.glb](Drellak.glb) | 4.17 × 3.70 × 1.65 | 1,862 | Seat1. Six climbing legs with their own knees and gripping surfaces. |
+| [Snowmantle.glb](Snowmantle.glb) | 2.13 × 4.23 × 2.36 | 2,294 | Seat1. The shoulders are higher than the rider's seat. |
+| [Duneskip.glb](Duneskip.glb) | 1.96 × 3.78 × 1.35 | 1,244 | Tow. Sand combs under the chest, towing attachment on the hindquarters. |
 
-## I Godot
+## In Godot
 
-Importera i skala 1. Roten har identitetstransform. Framåt är +Z, uppåt +Y och djurets vänstra sida +X. Lägsta punkten i viloläge ligger på Y = 0. Placera vattenlevande och flygande arter på rätt djup eller höjd. Placera världsrörelsen på en egen föräldranod. Färgerna ligger i `COLOR_0` med ett matt material per art. Bevara vertexfärgen vid materialbyte.
+Import at scale 1. The root has an identity transform. Forward is +Z, up is +Y and the animal's left side is +X. The lowest point at rest is at Y = 0. Place aquatic and flying species at the right depth or height. Put world movement on a separate parent node. The colours are in `COLOR_0` with one matte material per species. Preserve the vertex colour when changing material.
 
-De separata näten har styva leder med lokala vridpunkter. `Seat` är föreslaget säte, `Perch` en ståplats, `Grip` ett handgrepp och `Tow` ett linfäste. `Load` och `Pollen` markerar last. L och R avser djurets sidor. Fästena är tomma noder. Anpassa bäcken, fotstöd, räckvidd och sadel efter karaktärens längd. Se [M-02](../../../docs/MOUNTS.md#m-02) för bärighet, fall och kontroll vid serverbyte.
+The separate meshes have rigid joints with local pivot points. `Seat` is a suggested seat, `Perch` a standing place, `Grip` a handhold and `Tow` a line attachment. `Load` and `Pollen` mark loads. L and R refer to the animal's sides. The attachments are empty nodes. Adapt pelvis, foot support, reach and saddle to the character's height. See [M-02](../../../docs/MOUNTS.md#m-02) for carrying capacity, falls and control during a server change.
 
 ```gdscript
-# Exempel på en fristående Node3D i galleriprojektet.
+# Example of a standalone Node3D in the gallery project.
 extends Node3D
 const FaunaPose := preload("res://fauna/pose.gd")
 var animal := preload("res://fauna/Bellowram.glb").instantiate() as Node3D
@@ -48,17 +48,17 @@ func _process(delta: float) -> void:
     FaunaPose.pose(animal, clock)
 ```
 
-[pose.gd](pose.gd) visar små rörelser från absolut tid i sekunder. Anropa med 0 för viloläge. Funktionen hittar leder vid körning och är avsedd för enstaka visningsfigurer. Hämta referenserna en gång per djur i en större scen. Galleriet får aldrig utlösa ett rop, en attack eller ett språng i simuleringen.
+[pose.gd](pose.gd) shows small movements from absolute time in seconds. Call it with 0 for the rest position. The function finds joints at runtime and is intended for individual display figures. Fetch the references once per animal in a larger scene. The gallery must never trigger a call, an attack or a leap in the simulation.
 
-Modellerna saknar skelett med vikter, gångcykler, kollision, ljud, LOD-varianter och beteendekod. Mät överlappande leder i rörelse, särskilt vid extrem vridning. Ge angrepp och vägrande djur egna förvarningar enligt [ART_DIRECTION](../../../docs/ART_DIRECTION.md) och [MOUNTS](../../../docs/MOUNTS.md).
+The models have no weighted skeletons, walk cycles, collision, sound, LOD variants or behaviour code. Measure overlapping joints in motion, especially at extreme rotation. Give attacks and balking animals their own advance warnings according to [ART_DIRECTION](../../../docs/ART_DIRECTION.md) and [MOUNTS](../../../docs/MOUNTS.md).
 
-## Återskapa och kontrollera
+## Recreate and check
 
-Kör [build.py](build.py) i denna katalog med Blender 4.3.2. Skriptet tömmer den aktuella Blender-scenen och skriver över respektive GLB. Starta en ny bakgrundsprocess. Utelämna `-- Bellowram` för alla 16.
+Run [build.py](build.py) in this directory with Blender 4.3.2. The script clears the current Blender scene and overwrites each GLB. Start a new background process. Omit `-- Bellowram` for all 16.
 
 ```sh
 blender -b --factory-startup --python-exit-code 1 --python build.py -- Bellowram
 ```
 
-I Blender anges punkterna i ordningen framåt, vänster, uppåt. Skriptet omvandlar dem till Blenders koordinater vid modellbygget. En ändrad längd kan kräva att även fästena justeras. Efter ändring, läs tillbaka GLB och jämför mått, färger, triangelantal och fästen. Prova samma tid två gånger och avsluta i viloläge i Godot. Bekräfta att fästena följer rätt kroppsdel.
+In Blender, points are given in the order forward, left, up. The script converts them to Blender's coordinates when building the model. A changed length may require the attachments to be adjusted as well. After a change, read the GLB back and compare dimensions, colours, triangle count and attachments. Test the same time twice and finish at rest in Godot. Confirm that the attachments follow the right body part.
 

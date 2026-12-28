@@ -1,48 +1,48 @@
-# Veyr • vad vi vill att spelarna ska minnas
+# Veyr • what we want players to remember
 
-![Kite's End, vägen mellan fruktstånden och klockan](art/kites-end.webp)
+![Kite's End, the path between the fruit stall and the bell](art/kites-end.webp)
 
-*Breathing in the Open* är arbetsnamnet. Veyr är världen. Det här är spelvisionen för etapp 1. Bilden visar den avsedda upplevelsen.
+*Breathing in the Open* is the working name. Veyr is the world. This is the game vision for stage 1. The picture shows the intended experience.
 
-### Första kvällen
+### The first evening
 
-Vid bäcken på Kite's End står ett litet djur och sorterar sten. De blå till vänster, de vita till höger. När du plockar upp en blå följer djuret efter dig. När du lägger tillbaka stenen i fel hög flyttar det den till rätt. Då ser du att några av de vita stenarna ligger ute i vattnet. De ligger precis så tätt att du kan hoppa på dem.
+By the stream at Kite's End stands a small animal, sorting stones. The blue ones to the left, the white ones to the right. When you pick up a blue one the animal follows you. When you put the stone back in the wrong pile it moves it to the right one. Then you see that some of the white stones are out in the water. They lie just close enough together for you to jump across them.
 
-På andra sidan finns en klocka. Kläppen når aldrig riktigt fram. Du kan klättra, lägga tyngd i linan eller rikta handbälgen mot kläppen. Väljer du att låta den vara tyst hör du i stället en annan klocka långt under ön. Du har redan hittat något som din kompis missade.
+On the other side is a bell. The clapper never quite reaches. You can climb, put your weight on the line or aim the hand bellows at the clapper. If you choose to leave it silent you hear another bell instead, far below the island. You have already found something your friend missed.
 
-Tre timmar senare springer du längs samma bäck på väg hem. Nu har du med dig en sten från botten av världen.
+Three hours later you are running along the same stream on your way home. Now you have a stone with you from the bottom of the world.
 
-**Det är en designprövning.** Djuret måste faktiskt välja sten, vinden måste flytta kläppen och det ska gå att lämna platsen innan något av detta händer. En filmsekvens med samma bilder underkänns.
+**This is a design test.** The animal must actually choose a stone, the wind must move the clapper and it must be possible to leave the place before any of this happens. A cutscene with the same images fails.
 
-## Sex löften och sex sätt att motbevisa dem
+## Six promises and six ways to disprove them
 
-| ID | Löfte till spelaren | Det vi vill kunna se vid speltest | Så kan en till synes färdig funktion falla |
+| ID | Promise to the player | What we want to be able to see in playtests | How a seemingly finished feature can fail |
 |---|---|---|---|
-| V-01 | Jag ser något jag vill undersöka och gör en avstickare. | Utan markör leder en detalj till ett eget vägval. Vid fyndet kan spelaren peka ut minst två nya mål och förklara ett av dem. | Samma kista på hundra toppar. Enda orsaken att fortsätta är en räknare. |
-| V-02 | Jag hittade på lösningen själv. | Två grupper klarar samma hinder med olika orsakskedjor. En tredje kombination fungerar med ett föremål hämtat långt därifrån. | Två förskrivna knappar och en osynlig lista över godkända föremål. |
-| V-03 | Min kropp hör hemma i världen. | En spelare förutser vad regn, en tung last eller en fallande vind gör, tar en risk och kan rädda försöket. | En animerad bro går över samma hinder oberoende av vikt, vatten och väder. |
-| V-04 | Någon såg vad jag gjorde för gruppen. | Efteråt kan två andra deltagare beskriva vem som ändrade förloppet och hur. Ett försök med samma antal passiva deltagare faller. | En närhetskontroll släpper in fem personer. En av dem gör allt. |
-| V-05 | Det syns var jag har varit. | En främling känner igen hur en sak förvärvats. En ny spelare och en veteran har skäl att resa ihop. | Ett högre nummer under samma ikon, eller ett så stort styrkegap att den nya bara tittar på. |
-| V-06 | Jag vet vad jag vill prova härnäst. | Efter en full cykel har spelaren två olika personliga skäl att återvända. Minst ett är tillgängligt utan grupp eller särskild kalendervecka. | Endast högre hälsa på samma boss, daglig inloggning eller ett tidsbegränsat byte. |
+| V-01 | I see something I want to investigate and take a detour. | Without a marker, a detail leads to a self-chosen path. At the find, the player can point out at least two new destinations and explain one of them. | The same chest on a hundred peaks. The only reason to continue is a counter. |
+| V-02 | I came up with the solution myself. | Two groups clear the same obstacle with different chains of causes. A third combination works with an object brought from far away. | Two prescribed buttons and an invisible list of approved objects. |
+| V-03 | My body belongs in the world. | A player predicts what rain, a heavy load or a dropping wind will do, takes a risk and can save the attempt. | An animated bridge crosses the same obstacle regardless of weight, water and weather. |
+| V-04 | Someone saw what I did for the group. | Afterwards, two other participants can describe who changed the course of events and how. An attempt with the same number of passive participants fails. | A proximity check lets five people in. One of them does everything. |
+| V-05 | You can see where I have been. | A stranger recognises how a thing was earned. A new player and a veteran have reason to travel together. | A higher number under the same icon, or a power gap so large that the new player only watches. |
+| V-06 | I know what I want to try next. | After a full cycle the player has two different personal reasons to return. At least one is available without a group or a particular calendar week. | Only more health on the same boss, daily logins or a time-limited trade. |
 
-De här löftena gäller även den som driver en egen värld. I ensamspel ska det gå att delegera en begriplig uppgift, se en följeslagare misslyckas av samma skäl som en människa och ändra planen. Mänskligt samarbete behöver ett eget prov.
+These promises also apply to anyone running a world of their own. In solo play it must be possible to delegate an understandable task, see a companion fail for the same reasons as a human and change the plan. Human cooperation needs a test of its own.
 
-## Vilka beslut ska ett MMO tillföra?
+## What decisions should an MMO add?
 
-En karavan kan ta genvägen genom väta, en klan kan öppna sin gård som skydd och ett grannfolk kan bryta ett avtal. Allt detta ska gå att uppfatta på plats genom lastens lutning, en öppen grind, en ändrad fana eller en budbärare. En ändrad stapel ensam räcker aldrig för ett politiskt skeende. Samtidigt ska en femte vän som loggar in sent kunna se var de andra är, möta dem och hjälpa utan att först upprepa deras kväll.
+A caravan can take the shortcut through the wet, a clan can open its farm as shelter and a neighbouring people can break an agreement. All of this must be perceptible on the spot through the tilt of the load, an open gate, a changed banner or a messenger. A changed bar alone is never enough for a political event. At the same time, a fifth friend who logs in late must be able to see where the others are, meet them and help without first repeating their evening.
 
-Den gemensamma världen saknar ett fast tak för sin befolkning. Att kunna se hundratals gestalter är bara värdefullt om du fortfarande kan urskilja ett varsel, din väns signal och en säker reträttväg. I trängsel får avlägsna ornament försvinna först. En fysisk maskin har ändlig kapacitet.
+The shared world has no fixed ceiling on its population. Being able to see hundreds of figures is only valuable if you can still make out a warning, your friend's signal and a safe way to retreat. In a crowd, distant ornaments may disappear first. A physical machine has finite capacity.
 
-## Det vi aktivt avstår från
+## What we actively refuse
 
-- Inga fasta klasslås, tabbstyrt målsökande som huvudstrid, pliktslakt för uppdragsräknare eller köp av styrka.
-- Inget motoriserat flyg som gör terräng, djur och väder överflödiga. Vind, rep, flottar, vingar, slädar och dragdjur förblir tillåtna.
-- Ingen paus för att omedelbart äta ikapp skada. Ingen global tidsbroms när en enskild spelare siktar. Ingen oavbruten kontrollkedja.
-- Ingen expansion som gör kärnvärlden tom. En förlorad väg måste skapa arbete, förhandling, utforskning eller ett nytt möte. Att förlänga en rak sträcka räknas inte.
-- Ingen slutsats om spelglädje från robotar, illustrationer eller antalet funktioner. Bevara även negativa resultat.
+- No fixed class locks, tab targeting as the main form of combat, obligatory slaughter for quest counters or buying of power.
+- No motorised flight that makes terrain, animals and weather redundant. Wind, ropes, rafts, wings, sleds and draught animals remain allowed.
+- No pause to instantly eat back damage. No global slowdown when a single player aims. No unbroken chain of control effects.
+- No expansion that empties the core world. A lost road must create work, negotiation, exploration or a new encounter. Lengthening a straight stretch does not count.
+- No conclusions about enjoyment from robots, illustrations or the number of features. Preserve negative results too.
 
-## Vad vi bevarar när två idéer konkurrerar
+## What we preserve when two ideas compete
 
-En nybörjare ska kunna känna sig trygg. En veteran ska kunna förlora en last. Lös det med tydligt läsbara gränser och frivillig risk. Ett politiskt svek får bryta en allians och ändra vägen hem, men ska inte förvandla en främmande lagkamrat till ett oförvarnat offer. En svårtillgänglig plats ska belöna kunskap utan att stängas för alltid. Dessa avvägningar prövas i [SOCIAL](SOCIAL.md), [WORLD](WORLD.md) och [GOAL](GOAL.md).
+A beginner must be able to feel safe. A veteran must be able to lose a load. Solve this with clearly readable boundaries and voluntary risk. A political betrayal may break an alliance and change the way home, but must not turn an unfamiliar teammate into an unwarned victim. A hard-to-reach place must reward knowledge without being closed forever. These trade-offs are tested in [SOCIAL](SOCIAL.md), [WORLD](WORLD.md) and [GOAL](GOAL.md).
 
-När en ändring hotar ett löfte ska förslaget visa den gamla scenen, den nya scenen, vad som går förlorat och ett prov som kan avslöja förlusten. Bevara ursprunglig formulering och motivering i beslutshistoriken.
+When a change threatens a promise, the proposal must show the old scene, the new scene, what is lost and a test that can reveal the loss. Preserve the original wording and reasoning in the decision history.

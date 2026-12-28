@@ -1,128 +1,128 @@
 # Riding in Veyr
 
-I ravinen växer ett träd mitt i vägen. När löven börjar röra sig utan vind förstår ett sällskap att trädet står på en rygg. De kan vänta på att vägen öppnas, ta höjd och hoppa ombord eller lägga ut salt för att styra nästa steg. Om de klättrar upp och fem personer samtidigt rusar ut på samma sida ska djuret reagera.
+A tree grows in the middle of the road through the ravine. When the leaves begin to move without wind, a travelling party realises the tree is growing on a back. They can wait for the road to clear, climb higher and jump aboard or put out salt to steer the next step. If they climb on and five people rush to the same side at once, the animal should react.
 
-Det är prövningen för all ridning i Veyr. Den som ser en rörlig kropp ska kunna formulera en fysisk idé och få ett begripligt svar. Detta dokument beskriver etapp 1. Alla designer utöver redovisad kod kräver senare implementation och speltest.
+That is the test for all riding in Veyr. Anyone who sees a moving body should be able to try a physical idea and get an understandable response. This document describes Stage 1. Designs beyond the documented code still require implementation and playtesting.
 
 ## M-01
 
-### De nio befintliga posterna
+### The nine existing entries
 
-Tabellen förankrar nya namn i befintliga numeriska id från [data.rs](../karna/src/data.rs#L81-L104). Numren ska överleva även när text, rigg eller regler byts. Kapacitet är deklarerade platser inklusive förare. Belastning, enskilda sitsar och den nya tämjningen behöver valideras separat.
+The table ties new names to existing numeric IDs in [data.rs](../karna/src/data.rs#L81-L104). The numbers must survive changes to text, rigs and rules. Capacity is the declared number of places including the driver. Load, individual seats and the new taming system need separate validation.
 
-| Sort | Nytt namn | Kodens utgångsläge | Utformning i nästa version |
+| Kind | New name | Current code | Next design |
 |---|---|---|---|
-| 6 | Grudgeback | Vild, 1 plats, 11 s | Sömndrucken jätte. En ryttare i nackringen påverkar stegen. |
-| 10 | Orrumbel | Vild, 5 platser, 7 s | Vandrande fästning. Stenar, grenar och klippavsatser ger fem avgränsade stödytor. |
-| 11 | Siltwhale | Vild, 3 platser, 9 s | Två ryggfästen och en dragpunkt för lina. Dyker i sand. |
-| 12 | Brindlehorn | Tämjbar, 1 person, 1 plats | Första ridlektionen på öppen mark. Ett vibrerande horn varnar för blixt. |
-| 13 | Copperjaw | Tämjbar, 1 person, 1 plats, rammar | Skalbärande malmätare, hög dragkraft, svår att hejda vid stark hetta. |
-| 14 | Gullump | Tämjbar, 1 person, 2 platser, simmar | Djupa sund och korta språng. Lastfästet ska sitta bakom strupsäcken. |
-| 15 | Skerrick | Tämjbar, 2 personer, 1 plats, glider | Lätt flockjägare. Den ena bryter flockens jaktmönster medan den andra möter landningen. |
-| 16 | Bellowram | Tämjbar, 5 personer, 2 platser, rammar | Gemensamt arbete enligt M-03. Lång startsträcka utan extra rusningsknapp. |
-| 21 | The First Breath | Särskilt raidmål, deklarerat för 16 | Bestigs när kolossen ligger på knä. Bryt banden under öppningen. Ingen kan lägga kolossen i stallet eller styra den som transport. |
+| 6 | Grudgeback | Wild, 1 place, 11 s | Sleepy giant. A rider holding the neck ring influences its steps. |
+| 10 | Orrumbel | Wild, 5 places, 7 s | Walking fortress. Rocks, branches and ledges provide five distinct supports. |
+| 11 | Siltwhale | Wild, 3 places, 9 s | Two back holds and one tow point. Dives in sand. |
+| 12 | Brindlehorn | Tameable, 1 person, 1 place | First riding lesson on open ground. A vibrating horn warns of lightning. |
+| 13 | Copperjaw | Tameable, 1 person, 1 place, rams | Shelled ore eater with strong traction. Hard to stop in intense heat. |
+| 14 | Gullump | Tameable, 1 person, 2 places, swims | Deep channels and short leaps. Mount cargo behind the throat sac. |
+| 15 | Skerrick | Tameable, 2 people, 1 place, glides | Light pack hunter. One person breaks the pack's hunting pattern while the other meets it at the landing. |
+| 16 | Bellowram | Tameable, 5 people, 2 places, rams | Teamwork under M-03. Long run-up without a separate charge button. |
+| 21 | The First Breath | Special raid target, declared for 16 | Climb the kneeling colossus and break its bonds during the opening. It cannot be stabled or steered as transport. |
 
-Nuläget i [sim.rs](../server/src/sim.rs#L440-L464) räknar personer inom nio meter. En [nedräkning](../server/src/sim.rs#L348-L357) avgör när tämjningen registreras. [Spelarens data](../karna/src/proto.rs#L78) lagrar en art. Ny design behöver en egen individ med spårbar historia. En omräkning av dagens nedräkning uppfyller inte M-03.
+The current logic in [sim.rs](../server/src/sim.rs#L440-L464) counts people within nine metres. A [countdown](../server/src/sim.rs#L348-L357) determines when taming registers. [Player data](../karna/src/proto.rs#L78) stores a species. The new design needs an individual with a traceable history. Recalculating the existing countdown cannot satisfy M-03.
 
 ## M-02
 
-### Vad kroppen tillåter
+### What the body allows
 
-För varje rörlig kropp ska innehållsverktyget visa vad som bär vikt, vad som går att hålla i, vad som kan dra en lina, vad som kan lossna och var man kan landa. Alla ytor har en lokal position på riggen, normal, största last, fri höjd och riktning för avkastning. Spelaren kan gripa även en vinge som sedan viker sig. Ge respons genom en tydlig deformation och ett kort ljud före brott.
+For each moving body, the content tool should show what bears weight, what can be held, what can pull a line, what can break off and where someone can land. Each surface has a local position on the rig, a normal, maximum load, headroom and an ejection direction. A player can even grip a wing that then folds. Signal failure with visible deformation and a short sound before the break.
 
-| Kontakt | Förutsättning | Vad spelaren får göra | Vad som kan gå fel |
+| Contact | Requirement | Player actions | What can go wrong |
 |---|---|---|---|
-| Sitta | Sadel, överenskommelse eller tillit | Styra riktning, bromsa, luta och ge en tränad signal | Panik, låg ork eller terräng gör att djuret avviker. |
-| Stå | Bärande yta och stöd under fötterna | Gå, sikta, blockera, räcka ut en hand | Lutning flyttar tyngdpunkten utanför stödet. |
-| Hänga | Handtag eller gripbar kant | Klättra, växla grepp, använda en hand | Ryck, slag och låg ork sliter loss handen. |
-| Bogseras | Dragpunkt och obruten lina | Åka sköld eller släde, växla riktning genom sidotryck | För snäv kurva, klippa, hetta eller ett dyk sträcker linan. |
-| Färdas med flock | Flera små lyftkrafter i samma lina | Lyfta en lykta, sedan följa en lättad korg uppåt | Skingrade djur sänker korgen. Ett ensamt djur räcker aldrig för en vuxen. |
-| Bära en vän | Uttrycklig inbjudan och en rörelse som bär last | En hoprullad försvarare rullar medan en annan balanserar och skjuter | Båda kan avbryta. Vid fredsgräns stoppas oönskad knuff, skada och tvångstransport. |
+| Sit | Saddle, agreement or trust | Steer, brake, lean and give a trained signal | Panic, low stamina or terrain sends the animal off course. |
+| Stand | Load-bearing surface and footing | Walk, aim, block, reach out a hand | A tilt shifts the centre of mass beyond the support. |
+| Hang | Handle or grippable edge | Climb, change grip, use one hand | Jerks, blows and low stamina tear the hand loose. |
+| Be towed | Tow point and intact line | Ride a shield or sled, change direction with sideways pressure | A tight turn, cliff, heat or dive strains the line. |
+| Travel with a flock | Several small lifting forces on one line | Raise a lantern, then ride up in a basket with a lighter load | Scattering animals lower the basket. One animal is never enough for an adult. |
+| Carry a friend | Explicit invitation and a movement that supports weight | A curled-up defender rolls while another balances and shoots | Either can stop. Sanctuary boundaries prevent unwanted shoves, damage and forced travel. |
 
-**Fysikprov.** Beräkna världshastigheten för en ryttare från bärarens linjära hastighet, rotationen kring centrum och ryttarens egen lokala rörelse. Vid släpp följer tangentens fart med en gång. Om djuret byter cell ägs hela gruppen under steget av samma simulering. Tidigare plats och riktning får aldrig appliceras igen när spelaren hoppar av. Ett skott från ryggen ärver skyttens momentana fart.
+**Physics test.** Calculate a rider's world velocity from the carrier's linear velocity, rotation about its centre and the rider's own local movement. Carry tangential velocity over once at release. When the animal changes cells, one simulation owns the entire group for that step. Never apply the previous position or direction a second time when the player jumps off. A shot from the animal's back inherits the shooter's instantaneous velocity.
 
-**Viktprov.** Ett rep mellan två rörliga kroppar överför drag åt båda håll. Förankra ena änden i ett träd och ett lätt djur vänder. Förankra i en större kropp och grenen brister före djuret. Spänningen visas som rakare rep, knarr och vibration. Rep får inte fästa i andra spelare utan deras medgivande. Maximalt en levande bärare och en bogserad last per kedja förhindrar rekursiva torn av åkande figurer.
+**Weight test.** A rope between moving bodies transmits tension both ways. Anchor one end to a tree and a light animal turns. Use a larger body and the branch gives way before the animal does. Show tension through a straightening rope, creaks and vibration. Ropes cannot attach to other players without consent. Limit each chain to one living carrier and one towed load to prevent recursive towers of riders.
 
 ## M-03
 
-### Hur en Bellowram blir er
+### How a Bellowram becomes yours
 
-**Miljö.** En klippkant, en mjuk sänka, en tuva med högt gräs, vatten och en öppen utväg. Djuret upprepar sin betesrunda tills någonting händer. Den första varningen är en kil i gräset och två dova andetag. Den som står rakt framför djuret har redan gjort ett misstag.
+**Setting.** A cliff edge, a soft hollow, a clump of tall grass, water and a clear way out. The animal repeats its grazing circuit until something happens. A wedge in the grass and two low breaths are the first warning. Anyone directly in front of the animal has already made a mistake.
 
-Följande fem bidrag måste utföras av fem olika deltagare under samma försök. Ledaren får ta vilken uppgift som helst. En anlitad följeslagare behöver genomföra motsvarande handling i världen. En spelare som enbart står i närheten bidrar inte.
+Five different participants must make the following five contributions during the same attempt. The leader may take any task. A hired companion must perform the corresponding action in the world. Standing nearby contributes nothing.
 
-| Arbete | En möjlig handling | En annan väg | Bevis i simuleringen |
+| Task | One possible action | Another way | Evidence in the simulation |
 |---|---|---|---|
-| Frilägg vägen | Lyft bort hindret med ett rep | Bränn torrt ris och släck innan djuret når röken | Öppen passage bred nog för båda hornen och spår av vem som skapade den |
-| Vänd rusningen | Ta emot ett horn med vinklad sköld | Låt djuret väja undan ett spänt tyg | Nästa steg avviker från klippan in mot sänkan |
-| Få ned farten | Blöt marken och kyl det yttersta steget så djuret glider uppför motlutet | Öppna en dammlucka och låt vatten motverka steget | Farten sjunker under trav medan djuret har båda frambenen i sänkan |
-| Avled rytet | Rikta en tryckvåg åt sidan | Res en skärm av tovade ljuddämpande fibrer | Ryttaren håller sig inom räckhåll under själva rytet |
-| Behåll kontakten | Hoppa på från klippan, luta mot rycket, lätta handen vid utandning | Ta hornfästet från sidan och flytta greppet framåt mellan rycken | Ryttaren sitter kvar genom två olika rörelser och gör en kontrollerad avstigning när djuret sänker huvudet |
+| Clear the path | Lift the obstacle away with a rope | Burn dry brush and put it out before the animal reaches the smoke | An open passage wide enough for both horns and a record of who cleared it |
+| Turn the charge | Catch one horn on an angled shield | Let the animal dodge taut fabric | The next step veers away from the cliff towards the hollow |
+| Slow it down | Wet the ground and chill the outermost foothold so the animal slides uphill | Open a sluice and let water resist the step | Speed drops below a trot with both forelegs in the hollow |
+| Divert the roar | Direct a pressure wave sideways | Raise a screen of felted sound-damping fibers | The rider stays within reach throughout the roar |
+| Keep contact | Jump on from the cliff, lean against the jerk and ease the hand as the animal exhales | Take the horn base from the side and move the grip forward between jolts | The rider stays on through two distinct movements and dismounts under control when the animal lowers its head |
 
-Spelaren ska se varför försöket lyckas genom damm, hovavtryck, huvudrörelser och hur djuret först går iväg, sedan kommer tillbaka när det hör samma signal. På vägen ut kan man lämna flocken eller binda den nya individen till en vald skötare. De övriga får träningskunskapen och sin medverkan antecknad. Bara en individ skapas.
+Dust, hoofprints and head movements should show why the attempt succeeded. The animal initially walks away, then returns on hearing the same signal. On the way out, the party may leave the herd or bond the new individual to a chosen keeper. The others learn the training method and their contribution goes on record. Only one individual is created.
 
-**Fel och återhämtning.** Rök i sänkan ändrar vägen. En glömd lucka kan översvämma landningsplatsen. Ett missat grepp ger en räddning från sidan eller ett fall. Inträffar skada drar djuret sig undan till en annan del av sitt verkliga revir. Efter återhämtning kan gruppen använda markändringarna igen. Gamla händelser räknas aldrig som nya bidrag. Det måste gå att se vem som ännu behövs utan att öppna ett uppdrag.
+**Failure and recovery.** Smoke in the hollow changes the route. A forgotten sluice can flood the landing site. A missed grip leads to a rescue from the side or a fall. An injured animal retreats to another part of its actual territory. After recovery the party can reuse changes to the terrain. Old events never count as new contributions. Players must be able to see whose help is still needed without opening a quest.
 
 ## M-04
 
-### Ritten efter landningen
+### The ride after landing
 
-**Gallopenny och Brindlehorn.** På en betesäng under den första ökedjan ska en ensam spelare kunna iaktta betesriktning, hålla sig i lä och låta djuret lukta på handen. Hopp direkt på ryggen ger en möjlig men svårare start. När djuret drar in luft lutar ryttaren framåt. När hovarna tar mark ger ryttaren efter och sparar ork. En stel hand kostar ork vid varje landning. Med slappt grepp kan djuret skaka av ryttaren. Bild, ljud och en enkel rörelseriktning ska räcka. Erbjud håll- eller växlingsläge för greppet.
+**Gallopenny and Brindlehorn.** In a meadow beneath the first island chain, a solo player should be able to watch the direction of grazing, stay downwind and let the animal smell their hand. Jumping straight onto its back is a possible but harder start. Lean forward as the animal inhales. Give a little as the hooves land to conserve stamina. A rigid hand costs stamina at every landing. A loose grip lets the animal shake the rider off. Visuals, sound and a simple directional movement should suffice. Offer hold and toggle modes for gripping.
 
-**Rimehart.** Två vallare täcker varsin flyktlinje. En tredje person kan leda in en lugn flock, eller så förbereder de två själva en öppen fålla. Om alla försvinner innan djuret är tryggt hoppar det ut. En spelare som bara står vid grinden räknas aldrig som vallare.
+**Rimehart.** Two herders each cover an escape route. A third person can bring in a calm herd, or the two can prepare an open pen themselves. If everyone leaves before the animal feels safe, it jumps out. A player who merely stands at the gate never counts as a herder.
 
-**Ferryback, Snowmantle och Drellak.** En simmare som följer en sköldpadda genom ett strömskifte utan att hindra den kan bjudas upp på skalet. En björn som fått tillbaka sin blockerade vinterväg kan tränas att stanna efter en tackling. En klippklättrare behöver en verklig motvikt på andra sidan skrevan innan den bär en ryttare. Alla tre uttrycker tillit genom att frivilligt erbjuda en lägre påstigningsyta.
+**Ferryback, Snowmantle and Drellak.** A swimmer who follows a turtle through a change in current without obstructing it may be invited onto the shell. A bear whose blocked winter route has been restored can learn to stop after a tackle. A cliff climber needs a real counterweight across the crevice before carrying a rider. All three show trust by voluntarily lowering a surface for boarding.
 
-**Terrängen väljer också.** En Duneskip kan dra en släde med tre medresenärer över sand. På berg måste gruppen gå eller lägga ut medar. En Chime Ox kan göra samma arbete på snö. En Skerrick tappar bärkraft i motvind när den är fullastad. Copperjaw skyddar mot löst stenras men söker en närliggande smedja under okontrollerad flykt.
+**Terrain has a say.** A Duneskip can pull a sled with three passengers over sand. On rock the group must walk or lay out runners. A Chime Ox can do the same work on snow. A fully loaded Skerrick loses lift in a headwind. Copperjaw protects against loose rockfall but seeks a nearby forge when bolting out of control.
 
 ## M-05
 
-### Vilda färder
+### Wild rides
 
-| Situation | Hur gruppen gör | Motspel och utgång |
+| Situation | What the party does | Counterplay and outcome |
 |---|---|---|
-| Ett läger under en sovande Grudgeback | Hoppa från en avsats, ta tag i en ring, låt en vän blända ena ögat med spegelljus och flytta vikten åt andra hållet. | Den blundar och rusar på ljudet. En repad ring kan lossna. När greppet tar slut följer fall och landning. |
-| Fem vänner på Orrumbel | Två håller varsin gren, en spänner en lina över skuldran, två kastar tryckladdningar från ryggen. Byt plats före nästa krängning. | Två steg med stigande grusregn förebådar en skakning. Sök lä bakom trädet. Djur och kroppar kan slå emot ravinväggen. |
-| Siltwhale i lös sand | Håll jämn fart på en Duneskip, fäst linan i fenans bakre fåra, flytta till skölden och håll linan snett mot valens färdväg. | Fåran tystnar innan valen dyker. Släpp för ett långt språng. En kvarhängande lina går av eller drar ryttaren mot gapet. |
-| Blacktide Courser vid en belägring | Sänk till högst 10 procent liv, kyl rustningens fog och säkra greppet medan plåten böjs. Flera personer kan hålla öppningen genom att avlasta sidorna. | Ritten upphör efter högst 180 sekunder, vid förlorat grepp eller om djuret går omkull. Återfrysning förlänger aldrig tiden. Giltiga belägringsregler krävs för skada på en bas. |
-| Kälke med tre skyttar | En förare styr djuret och tre medresenärer fördelar vikten. Pilar och laddningar avfyras för hand med egen ammunition. | Tung last förlänger bromssträckan. En träff i draglinan lossar kälken. Inga motorer eller monterade vapen. |
-| Sköld i ett snöpass | Lägg fryst proviant eller en frusen geléhinna under skölden för nästan friktionsfri färd. Hoppa in snett mot en sköldmur. | Hinnan smälter. Sand, en motlutande ramp eller en sidoställd sköld styr bort färden. I skyddade zoner påverkas bara den egna farten. |
+| Camp beneath a sleeping Grudgeback | Jump from a ledge, grab a ring, have a friend dazzle one eye with reflected light and shift weight the other way. | It shuts its eyes and charges towards sound. A scored ring can break loose. Loss of grip leads to a fall and landing. |
+| Five friends on Orrumbel | Two each hold a branch, one stretches a line over the shoulder and two throw pressure charges from its back. Change places before the next roll. | Two steps with increasing showers of gravel warn of a shake. Take shelter behind the tree. Animals and riders may strike the ravine wall. |
+| Siltwhale in loose sand | Match speed on a Duneskip, fasten the line in the rear groove of the fin, transfer to the shield and angle the line across the whale's path. | The furrow goes quiet before the dive. Release for a long leap. A line left attached snaps or drags the rider towards the jaws. |
+| Blacktide Courser at a siege | Reduce health to at most 10 percent, chill the armour joint and secure a grip as the plate bends. Several people can keep the opening clear by taking pressure off the sides. | The ride ends after at most 180 seconds, on loss of grip or if the animal falls. Refreezing never extends the time. Base damage requires valid siege rules. |
+| Sled with three archers | One driver steers the animal and three passengers distribute their weight. They fire arrows and charges by hand with their own ammunition. | Heavy loads extend braking distance. Hitting the towline releases the sled. No engines or mounted weapons. |
+| Shield in a snowy pass | Place frozen provisions or a frozen jelly membrane under the shield for nearly frictionless travel. Jump diagonally towards a shield wall. | The membrane melts. Sand, an uphill ramp or a sideways shield deflects the ride. In protected areas only the rider's own speed changes. |
 
-Vilda fästen förbrukar ork kontinuerligt. Nypor, kraftiga ryck, vapen med tvåhandsfattning och tung last ökar förbrukningen. En kamrat kan avlasta trycket och köpa tid. Vid noll grepp släpper handen och vanlig fallfysik tar vid. Djuret kan inte visslas fram, registreras, avlas eller dupliceras genom en övergång. Räder tillåter klättring på en boss under de fysiska öppningar som anges i [DUNGEONS.md](DUNGEONS.md). En vild ritt får aldrig hoppa över en regions obligatoriska strid.
+Wild holds drain stamina continuously. Pinches, strong jerks, two-handed weapons and heavy loads increase the cost. A companion can ease the pressure and buy time. At zero grip the hand releases and ordinary falling physics take over. A wild animal cannot be summoned by whistle, registered, bred or duplicated during a transfer. Raids allow players to climb a boss during the physical openings specified in [DUNGEONS.md](DUNGEONS.md). A wild ride must never bypass a region's mandatory fight.
 
 ## M-06
 
-### Stall, avel och välfärd
+### Stables, breeding and welfare
 
-Varje tam individ har ett id, en skötare, en plats, inlärda signaler, rädslor och en försörjningskälla. Vissling leder djuret längs en farbar väg. Ett berg, en stängd port eller en aktiv strid kan hindra det. Visa spår mot rätt riktning och ge möjlighet att hämta individen från ett bemannat stall när resan avslutats. Vid frånkoppling lämnar djuret ingen kopia på fältet. Spelare ska kunna avstå från spelet i månader utan att djur dör eller försvinner.
+Each tame animal has an ID, a keeper, a location, learned signals, fears and a source of provisions. A whistle guides it along a passable route. A mountain, closed gate or active fight may block the way. Show tracks in the right direction and allow retrieval from a staffed stable once the journey ends. A disconnect leaves no duplicate in the field. Players should be able to take months away without their animals dying or disappearing.
 
-En uppfödare kan förena två vana individer med dokumenterad härkomst. En unge kan ärva en längre spurt med längre återhämtning eller lugnare temperament med långsammare start. Samma totalbudget gäller vild som uppfödd. Träning ändrar kommandon och färdvanor. Ingen generation får permanent öka alla egenskaper. Följ samma sträcka med en vild häst och en tränad efterkommande med last, hinder och öppna fält. De ska vinna varsin delsträcka.
+A breeder can pair two experienced animals with documented ancestry. An offspring may inherit a longer sprint with longer recovery or a calmer temperament with a slower start. Wild and bred animals share the same total attribute budget. Training changes commands and travel habits. No generation can permanently raise every trait. Compare a wild horse and a trained descendant on the same route with loads, obstacles and open fields. Each should win a different stretch.
 
 ## M-07
 
-### Vad som behöver sparas
+### What needs saving
 
-- Vid migration skapas ett individuellt register för varje befintlig sparad art med samma ägare och en inledande tillit. Ladda äldre världar två gånger och verifiera samma id och antal. Nya spelare börjar utan en individ.
-- Håll isär djurets tillstånd, kontakt per ryttare, draglast och den korta listan med handlingar under ett tämjningsförsök. Varje plats har bara en innehavare. En transport kan byta ägare först när alla klivit av och lasten kvitterats.
-- Tidsgränser följer världens simulering. Vid cellbyte förs återstående ork, kontakt, last, ockuperade fästen och starttid för vilda ritter över tillsammans. När bäraren faller måste varje ryttare få ett eget släpp och rätt fart.
-- Håll räckvidd, last, ansvar för ramskada och vänskapliga zoner i samma regelkod som vanliga strider. Ägaren och den som aktivt styr måste gå att identifiera vid skada. Ett djur ska aldrig kunna användas för att släpa en ovillig spelare över en PvP-gräns.
+- During migration, create an individual record for each species in an existing save, retaining its owner and assigning initial trust. Load older worlds twice and verify matching IDs and counts. New players start without an animal.
+- Keep the animal's state, contact per rider, towed load and short list of actions during a taming attempt separate. Each place has one occupant. Transport can change owners only after everyone dismounts and the load is acknowledged.
+- Time limits follow world simulation time. On cell transfer, move remaining stamina, contact, cargo, occupied holds and the start time of wild rides together. If the carrier falls, release each rider separately with the correct velocity.
+- Keep range, load, liability for ramming damage and friendly zones in the same rules as ordinary combat. Damage must be traceable to both the owner and the active driver. An animal must never drag an unwilling player across a PvP boundary.
 
 ## M-08
 
-### Protokoll för godkännande
+### Acceptance protocol
 
-| Prov | Förväntad observation | Underkänn direkt om |
+| Test | Expected observation | Fail immediately if |
 |---|---|---|
-| Fem passiva personer står inom nio meter i en minut | Bellowram betar vidare eller varnar och går undan. | En timer, menyrad eller närhet ger ägarskap. |
-| Upprepa försöket utan ett av de fem bidragen, ett i taget | Varje uteblivet arbete ger en begriplig fysisk följd. | Fyra handlingar och en passiv person räcker. |
-| Genomför M-03 med två olika uppsättningar verktyg och därefter med följeslagare | Fem olika aktörer lämnar spår av sina handlingar i respektive omgång. | En rollkod öppnar en dörr eller en följeslagare fullbordar ett moment utan kontakt. |
-| Två personer når sista platsen på Orrumbel samtidigt | En tar plats. Den andra behåller sin verkliga rörelse. | Båda blir fastlåsta eller en sjätte plats skapas. |
-| Byt cell under bogsering och vid sekund 179 på Blacktide Courser | Linan förblir spänd vid bytet. Ritten upphör senast sekund 180. | Ägare, last eller tid nollställs. |
-| Avbryt en väns åktur mitt i en rullning, både i fred och krig | Vännen kan själv lämna utan att föraren behöver godkänna det. | Färden är en tvångsförflyttning eller orsakar förbjuden skada. |
-| Spela M-04 med ombundna knappar och utan ljud | Kropp och mark signalerar lutning, förlorat grepp och säkert avhopp. | Endast ljud eller ett hårdkodat tangentnamn avslöjar tajmningen. |
+| Five passive people stand within nine metres for a minute | Bellowram continues grazing or gives a warning and moves away. | A timer, menu entry or proximity grants ownership. |
+| Repeat the attempt omitting each of the five contributions in turn | Each missing task has an understandable physical consequence. | Four actions and a passive person suffice. |
+| Complete M-03 with two different tool sets and then with companions | Five distinct actors leave evidence of their actions in each round. | A role code opens a door or a companion completes a step without contact. |
+| Two people reach the last place on Orrumbel simultaneously | One boards. The other retains their actual movement. | Both become locked or a sixth place appears. |
+| Change cells while towing and at second 179 on Blacktide Courser | The line stays taut through transfer. The ride ends by second 180. | Ownership, load or time resets. |
+| Interrupt a friend's ride mid-roll in peace and war | The friend can leave independently of the driver's approval. | The ride forces movement or causes prohibited damage. |
+| Play M-04 with remapped controls and sound off | Body and terrain signal tilt, loss of grip and safe dismounts. | Only sound or a hard-coded key name reveals the timing. |
 
 ## M-09
 
-### Första byggordning
+### First build order
 
-Börja med Brindlehorn, Bellowram, Orrumbel och skölden. Det tvingar fram ett vanligt band, ett verkligt fempersonersförsök, ett rörligt underlag med flera spelare och en ridbar yta utan djur. Filma samma klyfta från marken och från den femte ryttarens perspektiv. Lägg till draglinor, simning och glidning först när en ryttare kan röra sig från rygg till mark utan hopp i position eller dubblerad fart.
+Begin with Brindlehorn, Bellowram, Orrumbel and the shield. These require an ordinary bond, a genuine five-person attempt, moving footing for several players and a rideable surface without an animal. Film the same gorge from the ground and the fifth rider's perspective. Add towlines, swimming and gliding only once a rider can move from back to ground without position jumps or doubled velocity.

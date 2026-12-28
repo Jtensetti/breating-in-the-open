@@ -1,4 +1,4 @@
-"""Lokalt Mac-prov. All Godot-redigering sker i en kopia av spel/."""
+"""Build a local Mac test package. All Godot edits happen in a copy of spel/."""
 import argparse
 import configparser
 import os
@@ -41,7 +41,7 @@ texture_format/etc2_astc=true
 
 
 def prepare_project(source, dest):
-    """Kopiera rena källor. Behåll ursprungliga profiler och libraries-poster."""
+    """Copy clean sources and preserve the original presets and library entries."""
     def ignore(path, names):
         if Path(path) == source:
             return {".godot", ".git"}
@@ -54,7 +54,7 @@ def prepare_project(source, dest):
     preset_text = presets.read_text(encoding="utf-8")
     indexes = [int(i) for i in re.findall(r"(?m)^\[preset\.(\d+)\]\s*$", preset_text)]
     if not indexes or 'name="LocalMac"' in preset_text:
-        raise ValueError("Granska export_presets.cfg innan en ny LocalMac-profil läggs till.")
+        raise ValueError("Review export_presets.cfg before adding a new LocalMac preset.")
     presets.write_text(preset_text.rstrip() + "\n" + PRESET.format(i=max(indexes) + 1), encoding="utf-8")
 
     extension = dest / "klient.gdextension"
@@ -63,10 +63,10 @@ def prepare_project(source, dest):
     cfg.read_string(extension.read_text(encoding="utf-8"))
     expected = {f"macos.{mode}": f'"res://bin/{LIB}"' for mode in ("debug", "release")}
     if not cfg.has_section("libraries"):
-        raise ValueError("Saknar [libraries] i klient.gdextension.")
+        raise ValueError("Missing [libraries] section in klient.gdextension.")
     current = {k: v for k, v in cfg["libraries"].items() if k.startswith("macos.")}
     if current and current != expected:
-        raise ValueError("Granska [libraries] i klient.gdextension. Avbryter för att undvika dubbla Mac-val.")
+        raise ValueError("Review [libraries] in klient.gdextension. Stopping to avoid duplicate Mac entries.")
     cfg["libraries"].update(expected)
     with extension.open("w", encoding="utf-8") as file:
         cfg.write(file)
@@ -77,7 +77,7 @@ def prepare_project(source, dest):
 
 
 def publish(folder, build_root):
-    # Ta en ledig mapp atomärt, även om två lokala försök avslutas samtidigt.
+    # Claim an unused directory atomically even if two local builds finish together.
     number = 1
     while True:
         target = build_root / ("macos" if number == 1 else f"macos-{number}")
@@ -91,33 +91,33 @@ def publish(folder, build_root):
 
 
 def include_docs(root, resources):
-    """Samma dokument som i bygg.sh, i appens signerade resurskatalog."""
+    """Include the same documents as bygg.sh in the app's signed resources directory."""
     for path in (root / "CREDITS.md", root / "docs/SERVER.md", root / "docs/HJALP.md",
                  *sorted(root.glob("LICENSE*"))):
         if not path.is_dir():
-            shutil.copy2(path, resources / path.name)
-    shutil.copytree(root / "licenser", resources / "licenser")
+            shutil.copy2(path, resources / ("HELP.md" if path.name == "HJALP.md" else path.name))
+    shutil.copytree(root / "licenser", resources / "licenses")
 
 
 def run_editor(*command):
-    # Godot kan returnera 0 trots att ett GDExtension-bibliotek inte laddades.
+    # Godot can exit with status 0 even if a GDExtension library failed to load.
     print("+", *command, flush=True)
     result = subprocess.run(command, cwd=ROOT, stdout=subprocess.PIPE,
                             stderr=subprocess.STDOUT, text=True, errors="replace")
     print(result.stdout)
     if result.returncode or "ERROR:" in result.stdout:
-        raise ValueError("Godot rapporterade fel vid import eller export. Se loggen ovan.")
+        raise ValueError("Godot reported errors during import or export. See the log above.")
 
 
 def build(godot):
     if sys.platform != "darwin":
-        raise ValueError("Bygget kräver macOS. Inga byggsteg har körts.")
+        raise ValueError("This build requires macOS. No build steps have run.")
     for tool in (godot, "cargo", "lipo", "codesign", "ditto"):
         if not shutil.which(tool):
-            raise ValueError(f"Saknar verktyget {tool}. Se tools/desktop/README.md.")
+            raise ValueError(f"Could not find {tool}. See tools/desktop/README.md.")
     version = subprocess.check_output([godot, "--version"], text=True).strip()
     if not re.match(r"^4\.8(?:\.|$)", version):
-        raise ValueError(f"Godot 4.8 krävs. Hittade {version}.")
+        raise ValueError(f"Godot 4.8 is required. Found {version}.")
 
     def run(*command):
         print("+", *command, flush=True)
@@ -125,9 +125,9 @@ def build(godot):
 
     out = ROOT / "build"
     if out.is_symlink():
-        raise ValueError("Använd en vanlig build-mapp för att hålla bygget skilt från källorna.")
+        raise ValueError("Use a regular build directory to keep the build separate from the source files.")
     out.mkdir(exist_ok=True)
-    # Bygg signaturen utanför synkade dokumentmappar som kan sätta FinderInfo.
+    # Sign outside synced document folders that may set FinderInfo.
     with tempfile.TemporaryDirectory(prefix="veyr-mac-") as temp:
         work = Path(temp).resolve()
         project = work / "spel"
@@ -148,7 +148,7 @@ def build(godot):
 
         dylib = project / "bin" / LIB
         universal(LIB, dylib)
-        sign(dylib)  # Importen laddar tillägget redan i Godots editor.
+        sign(dylib)  # The Godot editor loads the extension during import.
         app = work / APP
         editor = (godot, "--headless", "--path", project)
         run_editor(*editor, "--import")
@@ -159,7 +159,7 @@ def build(godot):
         server = contents / "MacOS/server"
         library = contents / "Frameworks" / LIB
         if not client.is_file():
-            raise ValueError(f"Godot skapade ingen klient på {client}.")
+            raise ValueError(f"Godot did not create a client at {client}.")
         library.parent.mkdir(exist_ok=True)
         if not library.exists():
             shutil.copy2(dylib, library)
@@ -174,9 +174,9 @@ def build(godot):
         errors = check.check("macos", app)
         if errors:
             raise ValueError("\n".join(errors))
-        # Dokumentmappar på Mac kan sätta FinderInfo direkt efter en flytt.
-        # Behåll därför en kontrollerad arkivkopia av det signerade paketet.
-        archive = work / "Veyr-Etapp-2-macOS.zip"
+        # Mac document folders can set FinderInfo immediately after a move.
+        # Keep a verified archive of the signed bundle.
+        archive = work / "Veyr-Stage-2-macOS.zip"
         run("ditto", "-c", "-k", "--norsrc", "--noextattr", "--keepParent", app, archive)
         unpack = work / "unpacked"
         run("ditto", "-x", "-k", archive, unpack)
@@ -185,24 +185,24 @@ def build(godot):
         if errors:
             raise ValueError("\n".join(errors))
         saved = publish(app, out)
-        print("Verifierat arkiv", shutil.move(str(archive), str(saved.parent / archive.name)))
+        print("Verified archive", shutil.move(str(archive), str(saved.parent / archive.name)))
         return saved
 
 
 def main(args=None):
-    parser = argparse.ArgumentParser(description="Bygg ett lokalt ad hoc-signerat Mac-prov.")
+    parser = argparse.ArgumentParser(description="Build an ad hoc signed Mac package for local testing.")
     parser.add_argument("--godot", default=os.environ.get("GODOT") or "godot",
-                        help="Godot 4.8-programmet, alternativt miljövariabeln GODOT")
+                        help="Path to the Godot 4.8 executable. Defaults to the GODOT environment variable or godot.")
     options = parser.parse_args(args)
     try:
-        # Gör en relativ sökväg oberoende av verktygens arbetskatalog.
+        # Resolve a relative path before changing the working directory for build tools.
         path = shutil.which(options.godot)
         app = build(str(Path(path).absolute()) if path else options.godot)
     except (OSError, ValueError, configparser.Error, subprocess.CalledProcessError) as exc:
-        print("FEL", exc, file=sys.stderr)
+        print("ERROR", exc, file=sys.stderr)
         return 1
-    print("Lokalt paket", app)
-    print("Arkivets signatur och struktur kontrollerade. Startprova separat.")
+    print("Local bundle", app)
+    print("Archive signature and structure verified. Test startup separately.")
     return 0
 
 

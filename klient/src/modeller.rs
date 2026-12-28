@@ -1,4 +1,7 @@
 //! Alla figurer, djur, fiender och ting. En funktion per form.
+mod luftgard;
+pub(crate) mod hamnhus;
+pub(crate) mod hometowns;
 use crate::bygg::*;
 use karna::data::Sort;
 use karna::varld::Objekt;
@@ -410,6 +413,22 @@ pub fn objekt(o: Objekt, detalj: u32) -> Nat {
     let d = detalj;
     b.kropp();
     match o {
+        Hydda | Stall | Smedja | Torn if d >= hometowns::FIRST as u32 => hometowns::build(&mut b, o, d),
+        Hydda | Stall | Smedja | Torn if d>=4 => hamnhus::bygg(&mut b,o,d),
+        Hydda | Stall | Smedja | Torn if d>=2 => luftgard::bygg(&mut b,o,d==3),
+        Sten if d>=2 => {
+            // Oxidized copper in dark slate. The bright veins distinguish
+            // ore from ordinary stone even in shadow.
+            b.f(0x58414a).klot(vec3(0.,0.35,0.), vec3(1.09,0.81,0.98),1,0.11);
+            for j in 0..5 {
+                b.med(M4::ry(j as f32 * std::f32::consts::TAU/5.), |b|{
+                    b.f(0x38786c).klot(vec3(0.,0.61,0.81),vec3(0.42,0.35,0.23),0,0.14);
+                    b.f(0xf2994d).mask(crate::kit::BRONS)
+                        .ror(vec3(-0.19,0.23,1.01),vec3(0.05,0.72,1.03),0.09,0.07,5)
+                        .ror(vec3(0.05,0.72,1.03),vec3(-0.21,1.18,0.26),0.07,0.12,5);
+                });
+            }
+        }
         // Öarnas fällbara träd. Samma instans och rot i båda detaljgraderna.
         Lov if d >= 2 => {
             use karna::brus::hash;
@@ -544,21 +563,26 @@ pub fn objekt(o: Objekt, detalj: u32) -> Nat {
 }
 /// Samma vinkelsteg i grästorv och klippkant. Yttersta vandringsytan
 /// följer serverns radie även där klippan skjuter ut längre ned.
-const SEGMENT: usize = 64;
-fn radial(i: usize) -> Vec3 {
+pub(super) const SEGMENT: usize = 64;
+pub(super) fn radial(i: usize) -> Vec3 {
     let a = -((i % SEGMENT) as f32) * std::f32::consts::TAU / SEGMENT as f32;
     vec3(a.cos(), 0., a.sin())
 }
 
 /// Lager av kalksten och skiffer, med förkastningar som fortsätter
 /// från den torviga ovankanten ned till kölen. Origo på gångytan.
-pub fn o(r: f32, fro: i32) -> Nat {
+pub fn o(r: f32, fro: i32, fjarr: bool) -> Nat {
     use karna::brus::hash;
     let mut b = B::ny();
     b.ton = 0.083;
     let sl = |i: usize, k| hash((i % SEGMENT) as i32, fro * 71 + k);
     let djup = karna::varld::klippdjup(r, fro as usize);
+    let bredd_i = |i| {
+        let v = radial(i);
+        karna::varld::strandradie(fro as usize, karna::vec2(v.x,v.z))
+    };
     let q = |i: usize, j: usize| {
+        let r = bredd_i(i);
         let veck = 0.45 * sl(i % SEGMENT / 3 * 3, 5) + 0.55 * sl(i, 2);
         let (djupandel, bredd) = match j {
             0 => return radial(i)*r + Vec3::Y*0.03,
@@ -578,7 +602,9 @@ pub fn o(r: f32, fro: i32) -> Nat {
             b.fyr(q(i, j+1), q(i+1, j+1), q(i+1, j), q(i, j));
         }
         b.f(0x48526b).tri(q(i,8),q(i+1,7),q(i,7));
+        if fjarr { continue; }
         let v = radial(i);
+        let r = bredd_i(i);
         if sl(i, 8) < 0.65 {
             // Bryt silhuetten med utskjutande kantsten och rötter.
             let h = 0.11 + 0.49 * sl(i, 9);
@@ -605,22 +631,6 @@ pub fn o(r: f32, fro: i32) -> Nat {
     b.nat
 }
 
-/// Öns ovansida, i samma sorts mark som resten av världen.
-pub fn o_mark(r: f32, _fro: i32) -> (Vec<Vec3>, Vec<[f32; 2]>) {
-    let (mut p, mut u) = (vec![], vec![]);
-    let m = (r * 0.45).ceil() as usize;
-    let q = |i, k| radial(i) * (r * k as f32 / m as f32) + Vec3::Y * 0.03;
-    for i in 0..SEGMENT {
-        for k in 0..m {
-            let quad = [q(i,k), q(i,k+1), q(i+1,k+1), q(i,k), q(i+1,k+1), q(i+1,k)];
-            for &v in quad[..if k == 0 { 3 } else { 6 }].iter().rev() {
-                p.push(v);
-                u.push([v.x, v.z]);
-            }
-        }
-    }
-    (p, u)
-}
 /// Vandrande berg: en ö på ben som går genom landskapet. Origo är ryggens topp.
 pub fn berg() -> Nat {
     let mut b = B::ny(); fyrben(&mut b, 0x7a736a, 0x5a544c, 14.0, 5.2, 4.6, -4.6, 1.7);

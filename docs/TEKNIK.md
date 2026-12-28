@@ -1,52 +1,52 @@
-# Teknik: en värld utan fast spelargräns
+# Engineering a world without a fixed player cap
 
-## Vad "ingen övre gräns" betyder
+## What an uncapped world means
 
-- **I designen:** ingen siffra i kod, protokoll eller innehåll begränsar världens befolkning. En serverägare kan själv sätta ett tak för sin maskin.
-- **I världen som helhet:** fler spelare hanteras med fler processer och maskiner.
-- **På en och samma plats finns en fysisk gräns.** Om alla ställer sig på samma kulle måste alla veta vad alla gör, och arbetet växer med kvadraten på antalet. Ingen spelserver slipper det. Då sänks detaljerna för det avlägsna först, i steg. En inloggningskö är sista utvägen.
+- **Design.** No number in code, protocol or content sets a ceiling on the world's population. A server owner can set a limit for their own machine.
+- **The world as a whole.** Add processes and machines to accommodate more players.
+- **One location has a physical limit.** If everyone stands on the same hill and everyone needs to know what everyone else is doing, the work grows with the square of the population. Reduce distant detail first, in stages. Use a login queue as a last resort.
 
-Hur många en maskin klarar är okänt tills det har mätts. Inga siffror lovas innan dess.
+Capacity per machine remains unknown until measured. Make no promises in advance.
 
-## Uppbyggnad
+## Architecture
 
-| Del | Val | Varför |
+| Component | Choice | Reason |
 |---|---|---|
-| Klient | Godot 4.8 | Fri licens. Mål för Windows, Linux och macOS enligt T-06 |
-| Regler (`karna`) | Rust-bibliotek | Samma kemi, rörelse och strid i klient och server, skriven en gång |
-| Server | Rust | Många spelare per kärna, inget spelmotorfönster |
-| Koppling | godot-rust (GDExtension) | Klienten förutsäger med exakt samma regler |
-| Lagring | SQLite, bara bakom en process (hjärtat) | En fil är hela världen: lätt att köra hemma, kopiera och ge bort |
+| Client | Godot 4.8 | Open licence. Windows, Linux and macOS targets under T-06 |
+| Rules (`karna`) | Rust library | Implement chemistry, movement and combat once for both client and server |
+| Server | Rust | Many players per core without a game engine window |
+| Integration | godot-rust (GDExtension) | Client prediction uses exactly the same rules |
+| Storage | SQLite behind a single process, the heart | One file holds the world, making it easy to host, copy and share at home |
 
-**Klienten ansluter alltid till en server.** När du spelar ensam startar spelet den medföljande servern på din dator. Det finns alltså bara ett spel att underhålla, och ensamläget kan inte ruttna.
+**The client always connects to a server.** When playing alone, the game launches the bundled server on your computer. Solo play stays on the same maintained code path.
 
-- Världen delas i celler. En process äger en eller flera celler, och tunga celler delas eller flyttas under drift.
-- Varje spelare får bara data om det som är nära eller viktigt.
-- Spelare byter process utan laddningsskärm när de passerar en cellgräns.
-- Dungeons och raider är egna instanser.
-- Servern bestämmer allt. Klienten skickar avsikter.
-- Föremål och handel sparas som transaktioner, så att inget dubbleras vid krasch eller cellbyte.
+- Divide the world into cells. A process owns one or more cells. Split or transfer busy cells while the world runs.
+- Send each player only nearby or important information.
+- Transfer players between processes at cell boundaries without loading screens.
+- Give dungeons and raids their own instances.
+- The server makes authoritative decisions. The client sends intentions.
+- Record items and trades in transactions to prevent duplication during crashes and cell transfers.
 
-## Kontrollerat i utvecklingsmiljön
+## Development environment checks
 
-- Godot 4.8 startar och renderar, med mjukvarugrafik.
-- En klass skriven i Rust (godot 0.5.6) laddas och svarar i Godot 4.8.
-- **Importkraschen är löst.** Godot kraschar om `--import` hittar tillägget för första gången mitt i importen. Skapa `spel/.godot/extension_list.cfg` med raden `res://klient.gdextension` före importen. Uppmätt: 0 krascher av 6 med filen, 3 av 3 utan. `tools/bygg.sh` gör det.
+- Godot 4.8 starts and renders with software graphics.
+- A Rust class using godot 0.5.6 loads and responds in Godot 4.8.
+- **The import crash was resolved.** Godot can crash if `--import` first discovers the extension halfway through import. Before importing, create `spel/.godot/extension_list.cfg` with the line `res://klient.gdextension`. Testing found 0 crashes in 6 runs with the file and 3 in 3 runs without it. `tools/bygg.sh` handles this step.
 
-## Ordning
+## Order of work
 
-Skalningen bevisas med robotspelare innan innehållet byggs. Den går inte att lägga till i efterhand.
+Demonstrate scaling with bot players before building content. The architecture must support it from the outset.
 
-## Veyr · Förslag till fortsatt färd
+## Veyr · A proposal for longer journeys
 
-**Status för etapp 1.** T-01–05 är en teknisk plan och provspecifikation för [W-11–12](WORLD.md). Dagens [varld.rs](../karna/src/varld.rs) har 32 m terrängbitar, elva angivna öar, fyra centrum och en yttre avtoning med `VARLD_R = 1450`. [karta.gd](../spel/skript/karta.gd) räknar positioner mot 3 000 m. En större radie skulle lämna både höjdleden, precisionen och de fasta tabellerna olösta. Behåll gamla världars regelversion. Börja med en ny provvärld.
+**Stage 1 status.** T-01–05 specify a technical plan and tests for [W-11–12](WORLD.md). At that stage [varld.rs](../karna/src/varld.rs) had 32 m terrain chunks, eleven defined islands, four centres and an outer taper at `VARLD_R = 1450`. [karta.gd](../spel/skript/karta.gd) used a 3,000 m span. Increasing the radius alone left vertical travel, precision and fixed tables unresolved. Preserve the rules version of existing worlds. Begin with a new test world. See [Stage 2 distance tests](STAGE2_DISTANCE.md) for subsequent changes.
 
-### T-01 · En adress som håller hela vägen hem
+### T-01 · An address that takes you all the way home
 
-Behåll positiv x österut och positiv z söderut. Dela vardera axeln i områden om 1 024 m. Ange området som tecknat 64-bitars heltal och lokal position i millimeter. Lägg till höjd, lager och eventuell instans. Samma adress på kartan ger tre besläktade platser. En fysisk lucka hör till ett bestämt lager och dess förbindelse. Ett flygande objekts hemadress, rörelsebana och aktuella lokala läge är olika uppgifter.
+Keep positive x east and positive z south. Divide each axis into 1,024 m regions. Store the region as a signed 64-bit integer and the local position in millimetres. Include height, layer and any instance. A map address identifies three related places. A physical hatch belongs to a specific layer and its connection. Store a flying object's home address, trajectory and current local position separately.
 
 ```rust
-// Ett axelsteg i simuleringen. Fel lämnar föregående adress orörd.
+// Advance one simulation axis. On failure, leave the prior address intact.
 fn advance(area: i64, local_mm: u32, delta_mm: i64) -> Option<(i64, u32)> {
     const SPAN: i64 = 1_024_000;
     if i64::from(local_mm) >= SPAN { return None }
@@ -56,82 +56,82 @@ fn advance(area: i64, local_mm: u32, delta_mm: i64) -> Option<(i64, u32)> {
 }
 ```
 
-Varje sida rymmer 16 ägarceller om 64 m eller 32 terrängbitar om 32 m. Dela lokalt med 64 000 respektive 32 000 för rätt index. Ge skilda lager egna ägare när belastningen kräver det. Jämför först områdesavstånd med bred heltalsaritmetik. Dra ifrån gemensamt origo **före** konvertering till lokala flyttal. Behåll rest för delsteg under en millimeter. Positionspaket, återspelning, vägval, räddningspunkter och kartnålar behöver samma adressformat. Ett nytt nätformat kräver versionsförhandling.
+Each side holds 16 ownership cells of 64 m or 32 terrain chunks of 32 m. Divide the local value by 64,000 or 32,000 respectively for the correct index. Assign separate owners to layers when load warrants it. Compare region distances using wide integer arithmetic first. Subtract the common origin **before** converting to local floating-point values. Carry the remainder for submillimetre steps. Position packets, replays, route finding, rescue points and map pins all need the same address format. A new wire format requires version negotiation.
 
-| Utgång och steg i mm | Väntat resultat | Fel som fångas |
+| Starting point and step in mm | Expected result | Error caught |
 |---|---|---|
-| (0, 0) − 1 | (−1, 1 023 999) | Avrundning mot noll |
-| (−1, 1 023 999) + 1 | (0, 0) | Samma plats ägs två gånger |
-| (7, 250) − 2 048 500 | (4, 1 023 750) | Flera hopp i ett steg |
-| (1 000 000 000, 42) + 1 | (1 000 000 000, 43) | Millimetern försvinner i ett stort flyttal |
-| Största områdesnummer, 1 023 999, steg +1 | Fel, föregående punkt kvar | Omslag till andra sidan världen |
+| (0, 0) − 1 | (−1, 1 023 999) | Rounding towards zero |
+| (−1, 1 023 999) + 1 | (0, 0) | Two owners for the same point |
+| (7, 250) − 2 048 500 | (4, 1 023 750) | Multiple crossings in one step |
+| (1 000 000 000, 42) + 1 | (1 000 000 000, 43) | Losing a millimetre in a large floating-point value |
+| Largest region number, 1 023 999, step +1 | Error, previous point retained | Wrapping to the far side of the world |
 
-Det finns en ändlig representationsgräns. Ingen sista kust ska byggas in i innehållet. På klienten flyttas origo i hela områden vid ett och samma bildsteg för kamera, fysik, ljud, tyg, partiklar, händer och alla objekt i en interpolation. Räkna hastighet mellan två lägen i samma referenssystem. Testa ett rep med fästena på olika sidor, fallande last, optiskt sikte och samtidig åska under förflyttningen.
+The representation has a finite range. Content must leave the next coast open. On the client, shift the origin by whole regions in the same frame for the camera, physics, audio, cloth, particles, hands and every object undergoing interpolation. Compute velocity between two positions in one reference frame. During a shift, test a rope anchored on opposite sides, falling cargo, an optical sight and a simultaneous thunderstorm.
 
-### T-02 · Samma terräng oavsett ankomstriktning
+### T-02 · Identical terrain from every direction
 
-1. Beräkna större vattendelare, kustområden och färdleder från frö, generatorversion och regionadress. Handlagda platser i atlasen anger anslutningar, höjdintervall och reserverad yta i samma system. Spara områdets grundversion så att en ny algoritm inte flyttar en befintlig hamn.
-2. En gemensam kant identifieras av det ordnade paret grannadresser. Dela höjdprover, flöde, vägtyp, passage och material. Hörn får gemensam nyckel för fyra områden. För att beräkna lutningen vid gränsen behövs även nästa prov på andra sidan. Varken trådordning, språkval eller antalet inloggade får påverka resultatet.
-3. Härled The High Drift och The Underfold från gemensam relief. Spara en förbindelse med källa, mål, öppningsvillkor, synligt tecken, alternativ väg och säker landning. Kontrollera lednätet för alla vindfaser och när en pelare slocknar. En redan påbörjad återresa får aldrig bli omöjlig.
-4. Filtrera fram en lokal historia enligt W-11. Välj råvaror, näringar, djurspår och vägar som kan upprätthålla den. Kontrollera harmlös flyktväg och minst två sätt vidare innan en bygd godkänns. Logga återkommande kombinationer i provkörningen. Bestäm namn ur den egna kulturens ordlista, behåll plats-ID vid namnändring.
+1. Compute watersheds, coastlines and routes from seed, generator version and regional address. Handmade atlas locations specify connections, elevation ranges and reserved space in the same system. Store the region's base version to keep a new algorithm from moving an existing port.
+2. Identify each shared edge by the ordered pair of neighbouring addresses. Share height samples, flow, road type, crossing and material. Use one corner key for all four regions. Computing slope at a boundary also requires the next sample on the far side. Thread order, locale and online population must have no effect.
+3. Derive The High Drift and The Underfold from shared relief. Store a connection's source, destination, opening condition, visible sign, alternate route and safe landing. Check the network in every wind phase and when a pillar goes dark. A return journey already underway must remain possible.
+4. Choose a local history under W-11. Select resources, livelihoods, animal tracks and roads that can sustain it. Verify a safe escape and at least two onward routes before accepting a district. Log recurring combinations in test runs. Draw names from each culture's vocabulary and preserve location IDs through name changes.
 
-**Motprov.** Låt två processer bygga en och samma kust i omvänd ordning från tom cache. Jämför höjder, normaler, flodmynningar, kartbild, lokala namn och passager. Flyg ned rakt i ett delat hörn. Prova i de fyra kvadranterna, efter omstart och efter cachetömning. En enda spricka som blockerar en last är ett färdfel även om marken ser hel ut.
+**Countertest.** Have two processes generate the same coast in reverse orders from empty caches. Compare heights, normals, river mouths, map images, local names and crossings. Fly straight down onto a shared corner. Test in all four quadrants, after restart and after eviction. A single crack that stops cargo counts as a travel failure even if the ground looks intact.
 
-### T-03 · Endast det som behövs nu
+### T-03 · Only what is needed now
 
-| Avstånd och ansvar | Innehåll | När arbetet ändras |
+| Distance and responsibility | Content | When the workload changes |
 |---|---|---|
-| Inom verkan | Servern simulerar kropp, kemi, projektil, grepp, last, stöd och hot. Klienten förutsäger rörelse med samma regler. | Räckvidden inkluderar vad som kan korsa zonen innan nästa säkra uppdatering. En sak utanför kameran kan fortfarande träffa. |
-| På väg in | Förbered höjder, kollision, större nät och aktuella ändringar längs möjlig bana. | Börja minst vid maximal färdhastighet gånger uppmätt 99:e percentil för hämtning och byggtid plus bromssträcka och säkerhetsmarginal. Räkna även på fall, kast, snabb färja och tvär gir. |
-| Horisont och andra lager | Låg detaljgrad, avrinningslinje, ösilhuett, rök, fanor, vind, färjetid och större rörelser. | Uppdatera när tecknet ändras. Skicka inga dolda individpositioner. Prioritera kända resmål och tydliga angreppsvarsel före ornament. |
-| Utom synhåll | Beständig lastbok, ändringar och tidssatta förlopp. Beräkna läge längs led på nytt vid inträde. | Väck vid uppnådd hållpunkt, möte eller ändring av väg. Utse en ansvarig process innan ett möte kan avgöras. |
+| Within reach | The server simulates bodies, chemistry, projectiles, grips, cargo, supports and threats. The client predicts movement with the same rules. | Include anything that could cross the zone before the next safe update. Objects outside the camera can still hit. |
+| Approaching | Prepare heights, collision, major meshes and current changes along a possible path. | Begin at a distance of at least maximum travel speed times the measured 99th percentile of fetch and build time, plus braking distance and a safety margin. Include falls, throws, fast ferries and sharp turns. |
+| Horizon and other layers | Low detail, drainage lines, island profiles, smoke, banners, wind, ferry times and major movements. | Update when a signal changes. Withhold hidden individual positions. Prioritise known destinations and clear attack warnings over ornament. |
+| Out of sight | Persistent cargo ledger, changes and timed processes. Recompute position along the route on entry. | Wake at a milestone, encounter or route change. Assign an authoritative process before resolving an encounter. |
 
-Använd skilda gränser för inläsning och avlastning så att en spelare på en bro inte växlar fram och tillbaka varje bildruta. Återanvänd geometri. Mät kölängd, minnestopp, missade simuleringssteg, väntan på kollision och senaste stabila mark. Om underlaget uteblir ska resenären få en säker väntpunkt och försöket bokföras som avbrott. Att falla igenom eller tyst flyttas tillbaka är underkänt.
+Use different load and eviction thresholds so that a player standing on a bridge does not trigger a reversal every frame. Reuse geometry. Measure queue length, peak memory, missed simulation steps, waits for collision and the last stable ground. If ground is unavailable, provide a safe waiting point and record the interruption. Falling through or silently moving the player back fails the test.
 
-Kartvyn utgår från en vald adress och skala. Visa närmiljö, kända vägar och lodlinje separat. Byt höjd utan att tappa markmålet. Rendera från samma platser och leddata som världen. Spara privata markeringar separat från offentliga förändringar. En vägbeskrivning får aldrig avslöja en annan persons dolda upptäckter.
+Centre the map on a selected address and scale. Show local surroundings, known routes and the vertical profile separately. Keep the ground destination selected when changing height. Render from the world's own location and route data. Store private markers separately from public changes. Directions must never reveal someone else's hidden discoveries.
 
-### T-04 · Orsak, överlämning och världens minne
+### T-04 · Causality, handoff and world memory
 
-**Exempel.** En resenär lossar en motvikt på Kite's End. Ett bronslod faller i sitt slutna schakt och drar en hiss från marken. I djupet ser man dammet när bromsen griper. Kedjan är en uppsättning uttalade mekaniska förbindelser. Skada från fredad höjd följer aldrig med. En orelaterad brand på samma kartpunkt stannar i sitt lager.
+A traveller releases a counterweight on Kite's End. A bronze weight drops down its sealed shaft and lifts a platform from the surface. In the depths, dust rises as the brake catches. Explicit mechanical links connect each step. Damage cannot travel from a protected height. An unrelated fire at the same map point stays in its own layer.
 
-- Servern ger impulsen en identitet, orsak, starttid, riktning, mål, sista giltiga tid och tillåten verkan enligt S-02. Vid en fördröjd verkan prövas även aktuellt skydd. Ett svar i motsatt riktning får en egen orsak knuten till samma förlopp. Bryt återkoppling vid redan behandlat steg. Upprepad leverans kan aldrig flytta lodet två gånger.
-- Överlämna en bärare tillsammans med passagerare, grepp, vagn och last vid samma simuleringssteg. Avlämnaren föreslår nästa ägare och stegnummer, mottagaren bekräftar underlag, hjärtat bokför ägarbytet. Gamla meddelanden med föråldrad ägarversion får ingen verkan. Återuppta senast bekräftade steg efter krasch.
-- Genererad mark kan försvinna ur minnet. En fälld bro, ett betalt bygge, en förlorad last, ett tämjt djur och en återhämtningstid måste finnas kvar i världens lokala databas. Skriv händelse-ID och utfall tillsammans. Komprimera historik till en ny lägesbild först efter kontroll av ägande och ännu ej utförda följder. Spara bara data som krävs för spelet.
-- Simuleringen följer aktiv världstid enligt G-06. Belägringsvarsel har egen klocka enligt S-06. Prova avstängning mitt i färden, under ett tillfälligt avtal och mellan öppning och nedstigning. Stängda servrar ger aldrig gratis gods eller förlorade hem.
+- The server assigns the impulse an ID, cause, start time, direction, target, expiry and permitted effect under S-02. Check current protection again when a delayed effect arrives. A response in the opposite direction has its own cause linked to the same sequence. Break feedback at a step already processed. Repeated delivery can never move the weight twice.
+- Hand over the carrier, passengers, grips, wagon and cargo in one simulation step. The sender proposes a new owner and step number. The receiver confirms the supporting terrain. The heart records the transfer. Discard messages with obsolete ownership versions. Resume from the last confirmed step after a crash.
+- Generated terrain may leave memory. The world's local database must retain a toppled bridge, paid construction, lost cargo, a tamed animal and a recovery timer. Store event ID and outcome together. Check ownership and pending effects before compacting history into a new snapshot. Save only data needed for play.
+- Simulation uses active world time under G-06. Siege notices use a separate clock under S-06. Test shutdown during travel, during a temporary agreement and between opening a passage and descending. Server downtime must never grant free cargo or cost someone their home.
 
-### T-05 · Flytt av gamla världar och mätprotokoll
+### T-05 · Migrating old worlds and recording measurements
 
-Behåll den gamla klienten och servern tillsammans. Öppna den äldre världen med rätt version. Stäng eller ta en konsekvent kopia av hela databasen före konvertering. Testa en ny fil med versionsmärkta koordinater, sparade landmärken och äldre föremåls-ID:n. Bevara den besökta kärnan i dess ursprungliga skala där ett byte skulle flytta ett hem. Kring dess gräns behövs en särskilt prövad förbindelse till den nya terrängen. Dokumentera avvikande vägar, konflikter med ny handbyggd geografi och varje påverkad ägare. Välj aldrig tyst en ersättningsplats. Misslyckas kontrollen används originalet med föregående version.
+Keep the old client and server together. Open the old world with the matching version. Shut it down or take a consistent copy of the entire database before conversion. Test a new file with versioned coordinates, saved landmarks and older item IDs. Preserve the visited core at its original scale wherever a change would move a home. Test the connection to new terrain at its boundary separately. Document changed routes, conflicts with new handmade geography and every affected owner. Never silently choose a replacement location. If validation fails, use the original with its previous version.
 
-Kör [W-12](WORLD.md) i ny värld och migrerad kopia. Variera nätfri ensamresa, två klienter i motsatt riktning och samtidiga folksamlingar enligt [GOAL](GOAL.md). Avsluta processen före och efter överlämning. Logga lokalt med spelarens medgivande. Redovisa varje kombination av frö, version, maskin och färdsätt.
+Run [W-12](WORLD.md) in both a new world and a migrated copy. Vary offline solo travel, two clients moving in opposite directions and simultaneous crowds under [Goals](GOAL.md). Terminate the process before and after a handoff. Log locally with player consent. Report every combination of seed, version, machine and travel mode.
 
-| Mätning | Underlag som måste finnas med |
+| Measurement | Required evidence |
 |---|---|
-| Resa | Verkligt avstånd per lager, längsta obrutna etapp, stopp, saknade farleder, sömmar och positionsfel vid återkomst. |
-| Kostnad | Tid per simuleringssteg och bild i median, p95, p99 och värsta fall. CPU, GPU, nät, högsta minne, kvarvarande minne efter återresa och storlek per tusen besökta områden. |
-| Beständighet | Jämför innehav, individer, baser, fartyg, kartmärken, förbindelser och pågående avtal före och efter. Verifiera även export, import och återgång till den äldre kopian. |
-| Upplevelse | Tre resesällskaps vägbeskrivningar, igenkännbara orter, bortvalda mål och faktisk återkomst. En växande mängd genererad mark kan aldrig ensam godkänna W-12. |
+| Journey | Actual distance by layer, longest uninterrupted leg, stops, missing routes, seams and position errors on return. |
+| Cost | Median, p95, p99 and worst simulation step and frame times. CPU, GPU, network, peak memory, memory retained after returning and storage per thousand regions visited. |
+| Persistence | Compare possessions, individuals, bases, ships, map marks, connections and active agreements before and after. Also verify export, import and rollback to the older copy. |
+| Experience | Directions from three travelling parties, recognisable places, destinations passed over and actual return visits. Generating more land alone cannot satisfy W-12. |
 
-Ingen siffra i denna plan är ett uppmätt prestandaresultat.
+The figures in this proposal are planning parameters. Measured performance is reported separately.
 
 <a id="t-06"></a>
 
-### T-06 · Samma värld på tre datorer
+### T-06 · One world on three computers
 
-**Målbild.** Windows, Linux och macOS ska kunna starta klient och egen server utan nät. Steam ska kunna leverera motsvarande paket på varje plattform. Spelregler, världsformat, versionskontroll och skydd hålls gemensamma. Spelaren ska kunna flytta sin egen värld mellan två system när den är avstängd, behålla sitt språk och binda om styrningen på den nya datorn.
+**Target.** Windows, Linux and macOS must start the client and a self-hosted server offline. Steam should deliver equivalent packages for each platform. Share rules, world format, version checks and protections. Players should be able to move a closed world between two systems, retain the English interface and rebind controls on the new machine.
 
-**Utgångsläge vid etapp 1.5.** [bygg.sh](../tools/bygg.sh) hanterar Linux och Windows. Dess andra gren behandlar även okända mål som Windows. Kör aldrig skriptet med argumentet `macos` i detta skick. [Exportvalen](../spel/export_presets.cfg) och [GDExtension](../spel/klient.gdextension) saknar Mac. [huvud.gd](../spel/skript/huvud.gd) letar först efter servern bredvid programmet. Behåll förregistreringen av tillägget före första import även på nya byggmaskiner.
+**Stage 1.5 baseline.** At the time, [bygg.sh](../tools/bygg.sh) supported Linux and Windows. Its second branch also treated unknown targets as Windows. Never run that revision with the argument `macos`. The [export presets](../spel/export_presets.cfg) and [GDExtension](../spel/klient.gdextension) lacked Mac support. [huvud.gd](../spel/skript/huvud.gd) looked for the server beside the application first. Keep extension registration before first import on new build machines too.
 
-| Mål | Föreslagen leverans och startprov | Vanligt falskt positivt resultat |
+| Target | Proposed package and launch test | Common false positive |
 |---|---|---|
-| Windows x86-64 | `breathing.exe`, separat PCK, `klient.dll`, `server.exe`. Installera i en katalog med mellanrum. Starta utan Rust eller Godot på maskinen. | En lokal utvecklingsserver hittas i källträdet. |
-| Linux x86-64 | `breathing.x86_64`, separat PCK, `libklient.so`, körbar `server`. Prova skiftlägeskänsliga sökvägar, skrivskyddad installation och verklig grafik. | Filen finns men kan inte köras efter uppackning. Ett prov utan grafik bevisar ingen bildfrekvens. |
-| macOS | Föreslagen universell `.app`. Bygg server och `libklient.dylib` för `aarch64-apple-darwin` och `x86_64-apple-darwin` på Mac. Sammanfoga respektive par med `lipo`. Lägg servern med klienten i `Contents/MacOS/`, tillägget i `Contents/Frameworks/` och PCK i `Contents/Resources/`. Kontrollera Godots faktiska sökvägar från den packade appen. | Start i redigeraren döljer saknad binärdel, sökväg eller signering i en nedladdad app. Test på Apple Silicon säger inget säkert om en fysisk Intel-Mac. |
+| Windows x86-64 | `breathing.exe`, separate PCK, `klient.dll`, `server.exe`. Install in a directory with spaces. Launch on a machine without Rust or Godot. | It finds a local development server in the source tree. |
+| Linux x86-64 | `breathing.x86_64`, separate PCK, `libklient.so`, executable `server`. Test case-sensitive paths, a read-only installation and real graphics. | The file exists but lacks execution permission after unpacking. A headless test cannot establish frame rate. |
+| macOS | Proposed universal `.app`. Build the server and `libklient.dylib` for `aarch64-apple-darwin` and `x86_64-apple-darwin` on Mac. Merge each pair with `lipo`. Place the server beside the client in `Contents/MacOS/`, the extension in `Contents/Frameworks/` and the PCK in `Contents/Resources/`. Verify Godot's actual paths from the packaged app. | Running in the editor hides missing binary slices, paths or signatures in a downloaded app. Apple Silicon testing leaves physical Intel Macs unverified. |
 
-**Nästa byggändring.** Validera målnamn före borttagning av gamla byggkataloger. Ge Mac ett eget exportval och matchande debug- och releasebibliotek. Ersätt Linuxbundna verktyg och flaggor i Mac-steget. Kontrollera båda arkitekturerna i samtliga tre binärer. Färdigställ allt innehåll före signering, inklusive server, bibliotek och licenser. Signera inifrån och ut och kontrollera den leveransväg som faktiskt ska användas. Pröva nedladdning, första start, omstart, serverstopp och sparning på ren dator. Utgå från [Godots exportguide för macOS](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_macos.html) och verifiera valen i den låsta motorversionen. Detta är byggarbete som återstår.
+**Build work proposed at that stage.** Validate target names before removing old build directories. Give Mac its own export preset and matching debug and release libraries. Replace Linux-specific tools and flags for Mac. Check both architectures in all three binaries. Finish content, including the server, libraries and licences, before signing. Sign from the inside out and verify the actual delivery path. Test download, first launch, relaunch, server shutdown and saving on a clean machine. Follow [Godot's macOS export guide](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_macos.html) and verify options against the pinned engine version. This work was outstanding at the time of the proposal.
 
-**Provmatris.** Låt vart och ett av de tre systemen stå värd. Låt alla tre ansluta till varje värd. Flytta last och byt cell under gemensam färd. Avsluta kontrollerat medan en annan klient lämnar. Läs in en kopia på nästa system och jämför världsversion, individ, ägare, tillstånd, skydd och språkval. Kör sedan privat utan nät eller Steam på var och en. Upprepa på de levererade paketen efter uppdatering samt med spelkontroll och återansluten skärm. Håll lokala världar i skrivbar användarkatalog. Flytta en konsistent kopia av en stängd databas. Synka aldrig en öppen världsfil via en butikstjänst.
+**Test matrix.** Have each of the three systems host in turn. Connect all three clients to every host. Move cargo and cross a cell boundary during shared travel. Shut down cleanly while another client leaves. Load a copy on the next system and compare world version, character, owner, state, protection and English interface. Then run privately on each system without a network or Steam. Repeat on delivered packages after updates, with a controller and with a reconnected display. Keep local worlds in a writable user directory. Transfer a consistent copy of a closed database. Never sync an open world file through a store service.
 
-Redovisa exakt revision, operativsystem, processor, grafik, styrsätt, direktstart eller Steam, inläst tillägg, startad serverversion, stopp och nästa laddning. Separera skapad fil, godkänd paketstruktur, lyckad start och spelprov. Rapportera okörda kombinationer som ej prövade. [EC-14](EXPERIENCE_CONTRACTS.md) och [Mål 2](SENARE.md) gäller även leverans från butik.
+Report the exact revision, OS, processor, graphics, control method, direct or Steam launch, loaded extension, running server version, shutdown and subsequent load. Record file creation, package structure validation, startup and gameplay separately. Mark untested combinations explicitly. [EC-14](EXPERIENCE_CONTRACTS.md) and [Goal 2](SENARE.md) apply to store delivery too.
 
-**Tillägg på modellgrenen 1.5.1.** [Lokala verktyg](../tools/desktop/README.md) innehåller en första Mac-implementation som arbetar i en temporär projektkopia. De ordinarie exportvalen i `spel/` och det ordinarie byggskriptet är oförändrade. Kontrollera strukturen på varje paket med `check.py` och granska tre separata leveranser med `steam_preview.py`. Verifiering på verkliga målsystem återstår.
+**Model branch 1.5.1 addendum.** The [desktop tools](../tools/desktop/README.md) introduced a first Mac implementation using a temporary project copy. The regular export presets in `spel/` and the regular build script remained unchanged. Check each package structure with `check.py` and inspect three separate deliveries with `steam_preview.py`. Verification on real target systems remained outstanding.

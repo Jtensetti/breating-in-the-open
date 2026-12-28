@@ -1,10 +1,10 @@
-# Veyr · 72 bilder ur en möjlig värld
+# Veyr · 72 views of a possible world
 
-**Etapp 1.5** · [Manus](SCREENPLAY.md) · [Kamera](CINEMATOGRAPHY.md) · [Ljud](SOUND_DIRECTION.md) · [Miljö](ENVIRONMENTAL_STORYTELLING.md) · [Spelprov](EXPERIENCE_CONTRACTS.md)
+**Stage 1.5** · [Screenplay](SCREENPLAY.md) · [Camera](CINEMATOGRAPHY.md) · [Sound](SOUND_DIRECTION.md) · [Environment](ENVIRONMENTAL_STORYTELLING.md) · [Playtests](EXPERIENCE_CONTRACTS.md)
 
-Den gula halsduken hjälper oss att känna igen en blick på världen. Spelaren skapar sin egen person och kan byta kläder. En annan spelare kan stå där halsduken syns, mitt i vägen för utsikten. Låt det hända.
+The yellow scarf helps us recognise one person's view of the world. Players create their own characters and can change clothes. Another player might stand where the scarf appears, right in the way of the view. Let that happen.
 
-Alla bilder är målade förslag. Läs dem i valfri ordning. Välj en bild, vänd dig 180 grader och fråga vad som fortsätter bakom ryggen. Kontrollera material och mått i [ART_DIRECTION](ART_DIRECTION.md), gruppstorlekar i [DUNGEONS](DUNGEONS.md), skydd i [SOCIAL](SOCIAL.md) och verkliga följder i [G-03](GAME_DESIGN.md). Studierna har olika ansikten, olika antal synliga personer och förenklade redskap. Återskapa den läsbara handlingen i spelkameran. Ingen scen får binda spelarens blick.
+These paintings are proposals. Browse them in any order. Pick a frame, turn 180 degrees and ask what carries on behind your back. Check [ART_DIRECTION](ART_DIRECTION.md) for materials and dimensions, [DUNGEONS](DUNGEONS.md) for group sizes, [SOCIAL](SOCIAL.md) for protection and [G-03](GAME_DESIGN.md) for actual consequences. Faces and the number of people in view vary across the studies. Tools are simplified. Make the action as easy to read through the game camera. No scene may take control of the player's gaze.
 
 [A · The First Morning](#a)　[B · A Matter of Blue](#b)　[C · Which Way Is Home?](#c)
 
@@ -19,7 +19,7 @@ Alla bilder är målade förslag. Läs dem i valfri ordning. Välj en bild, vän
 [P · One Stone More](#p)　[Q · Beyond the Last Sounding](#q)　[R · Things Worth Keeping](#r)
 
 
-Bildrutor på 828 × 465 px. Öppna en bild för att studera den i full storlek. Efter nedladdning går det även att öppna [fältalbumet](../design/veyr-boards.html) lokalt och bläddra med piltangenterna.
+Each frame measures 828 × 465 px. Open one to study it at full size. Once downloaded, the [field album](../design/veyr-boards.html) works offline. Use the arrow keys to browse.
 
 <a id="a"></a>
 
@@ -27,19 +27,19 @@ Bildrutor på 828 × 465 px. Öppna en bild för att studera den i full storlek.
 
 *SC-01 · ES-01 · CAM-01 · SD-01*
 
-Börja där det ännu går att tro att man ligger i en helt vanlig trädgård. Ge bort himlen en bit i taget.
+Start where you could still believe you were lying in an ordinary garden. Give away the sky a little at a time.
 
 | A1 | A2 |
 |---|---|
-| ![A1 · Gräs i motljus](plates/A1.webp) | ![A2 · Den öppna handen](plates/A2.webp) |
-| Gräs i motljus. Ett enda löv passerar mellan stråna och den öppna himlen. Först hörs en fågel. Vänd blicken och låt lövet falla utanför bilden. | Den öppna handen. Följ bladets skugga över tummen. När handen inte längre är där ska vinden fortsätta bära bladet. |
+| ![A1 · Backlit grass](plates/A1.webp) | ![A2 · An open hand](plates/A2.webp) |
+| Backlit grass. A single leaf passes between the blades and the open sky. First you hear a bird. Turn away and let the leaf fall out of frame. | An open hand. Follow the shadow of the leaf across the thumb. Once the hand is gone, the wind should keep carrying the leaf. |
 
 | A3 | A4 |
 |---|---|
-| ![A3 · Under trädet](plates/A3.webp) | ![A4 · Stigskälet](plates/A4.webp) |
-| Under trädet. Hör tyg mot gräs när vikten flyttas till ena armen. En otålig spelare får gå redan nu. | Stigskälet. Två ljusa stöd ramar in en mörk klocka. Vatten under bron, frukt till vänster och öppen väg till höger ska alla kunna vinna över klangen. |
+| ![A3 · Under the tree](plates/A3.webp) | ![A4 · A fork in the path](plates/A4.webp) |
+| Under the tree. Hear cloth brush the grass as the weight shifts onto one arm. An impatient player can leave already. | A fork in the path. Two pale supports frame a dark bell. Water under the bridge, fruit on the left and the open road on the right should each be able to win out over the chime. |
 
-**Prova också.** Välj natt i en bebodd värld. Låt lyktorna och de andras rörelser göra samma arbete. Behåll klockans kluvna silhuett enligt A-01.
+**Also try.** Choose night in an inhabited world. Let the lanterns and the movements of others do the same work. Keep the split silhouette of the bell from A-01.
 
 <a id="b"></a>
 
@@ -47,19 +47,19 @@ Börja där det ännu går att tro att man ligger i en helt vanlig trädgård. G
 
 *SC-02–03 · ES-01–02 · SD-02*
 
-En Pibble har redan en uppgift när du kommer. Låt den få dig att känna att det är du som står på fel plats.
+A Pibble already has a job when you arrive. Let it make you feel that you are the one standing in the wrong place.
 
 | B1 | B2 |
 |---|---|
-| ![B1 · Båda tassarna om en sten](plates/B1.webp) | ![B2 · Handen mellan raderna](plates/B2.webp) |
-| Båda tassarna om en sten. Lågt vid vattenlinjen, ett lätt klick. Den runda kroppen och ljusa bringan är formreferensen för arten. | Handen mellan raderna. Ta bort en sten, flytta foten, vänta på blicken. Två människor kan hinna rätta felet före djuret. |
+| ![B1 · Both paws around a stone](plates/B1.webp) | ![B2 · A hand between the rows](plates/B2.webp) |
+| Both paws around a stone. A soft click low at the waterline. The round body and pale chest set the shape of the species. | A hand between the rows. Remove a stone, move your foot and wait for the look. Two people may put things right before the animal gets there. |
 
 | B3 | B4 |
 |---|---|
-| ![B3 · Mara Finch vid vinschen](plates/B3.webp) | ![B4 · The Tuning Gate underifrån](plates/B4.webp) |
-| Mara Finch vid vinschen. Följ hennes armbåge upp till duken. En lös fåll smattrar där en fast fåll drar i fästet. | The Tuning Gate underifrån. Se hela vägen från hand till kläpp. Ett för kort ryck ska kännas i repet och förbli tyst i metallen. |
+| ![B3 · Mara Finch at the winch](plates/B3.webp) | ![B4 · The Tuning Gate from below](plates/B4.webp) |
+| Mara Finch at the winch. Follow her elbow up to the canvas. A loose hem flaps where a tight one pulls at the fastening. | The Tuning Gate from below. Keep the whole path from hand to clapper in sight. A tug that falls short should register in the rope and leave the metal silent. |
 
-**Prova också.** Prova med tom strand och stillastående segel. Gå till öns undersida utan att ha rört klockan. B3 styr arbetsställningen, kläderna är fria att variera.
+**Also try.** Try an empty shore and still sails. Visit the underside of the island without touching the bell. B3 establishes the working posture. Clothing can vary.
 
 <a id="c"></a>
 
@@ -67,19 +67,19 @@ En Pibble har redan en uppgift när du kommer. Låt den få dig att känna att d
 
 *SC-04 · W-01–03 · CAM-02*
 
-Låt en ny spelare kunna säga vart hon är på väg medan marken fortfarande är dold.
+Let a new player say where she is going while the ground is still hidden.
 
 | C1 | C2 |
 |---|---|
-| ![C1 · Fyra fanor vid kanten](plates/C1.webp) | ![C2 · Vingen tar luft](plates/C2.webp) |
-| Fyra fanor vid kanten. Visa den valda färdens väder och last på nära håll. Lämna utrymme för den som vänder sig om mot marknaden. | Vingen tar luft. En brand ger en kort stigande väg, skuren av sidvind. Låt vingtyget slakna om elden släcks. |
+| ![C1 · Four banners at the edge](plates/C1.webp) | ![C2 · The wing catches air](plates/C2.webp) |
+| Four banners at the edge. Show the weather and cargo of the chosen journey up close. Leave room to turn back towards the market. | The wing catches air. A fire opens a brief way up, cut across by a side wind. Let the fabric go slack if the fire goes out. |
 
 | C3 | C4 |
 |---|---|
-| ![C3 · Öns undersida](plates/C3.webp) | ![C4 · Första hoven på marken](plates/C4.webp) |
-| Öns undersida. Molngluggen visar berget och en avsats samtidigt. En fallande skugga får visa hur långt det är kvar. | Första hoven på marken. Ett Brindlehorn prövar avståndet till stöveln. Hornet kan vibrera innan resenären ser stormen. |
+| ![C3 · The underside of the island](plates/C3.webp) | ![C4 · The first hoof on the ground](plates/C4.webp) |
+| The underside of the island. A gap in the clouds reveals both a mountain and a ledge. Let a falling shadow show how far there is to go. | The first hoof on the ground. A Brindlehorn tests the distance to a boot. Its horn can vibrate before the traveller sees the storm. |
 
-**Prova också.** C4 anger närmandet. I1 och B-02 styr formen på Brindlehorn. Landningen här är en möjlighet i söder. Från färjan ser man besättningens arbete. En annan kust kräver egna landmärken.
+**Also try.** C4 sets the approach. I1 and B-02 establish the shape of the Brindlehorn. This is one possible landing in the south. The ferry offers a view of the crew at work. Another coast needs its own landmarks.
 
 <a id="d"></a>
 
@@ -87,19 +87,19 @@ Låt en ny spelare kunna säga vart hon är på väg medan marken fortfarande ä
 
 *SC-05 · ES-03 · G-03 · SD-03*
 
-Old Kettle luktar bröd innan någon säger att där finns en kvarn. Låt spelaren hitta samma drag utomhus och inomhus.
+Old Kettle smells of bread before anyone mentions a mill. Let the player trace the same draught indoors and out.
 
 | D1 | D2 |
 |---|---|
-| ![D1 · Vid ugnarna](plates/D1.webp) | ![D2 · Nella Voss siktar](plates/D2.webp) |
-| Vid ugnarna. Stora varma öppningar, små mörka hjul i rörelse. Följ den som bär mjölet eller se varifrån vagnarna kommer. | Nella Voss siktar. Mjölstråket korsar skuggan där luften byter riktning. Höj handen eller bryt draget med en sköld. |
+| ![D1 · By the ovens](plates/D1.webp) | ![D2 · Nella Voss sifting](plates/D2.webp) |
+| By the ovens. Broad, warm openings and small dark wheels turning. Follow the flour carrier or see where the carts come from. | Nella Voss sifting. A streak of flour crosses the shadow where the air changes direction. Raise a hand or break the draught with a shield. |
 
 | D3 | D4 |
 |---|---|
-| ![D3 · Under bänken](plates/D3.webp) | ![D4 · Regnet vid vagnen](plates/D4.webp) |
-| Under bänken. Vitt damm fastnar runt ett galler. Den lilla båten tjänar som måttstock när vatten tränger in. | Regnet vid vagnen. Lyktan lyser in under lasten. Ett varmt hjul fräser. Följ hjulspåren bakåt innan regnet hinner tvätta bort dem. |
+| ![D3 · Under the bench](plates/D3.webp) | ![D4 · Rain by the cart](plates/D4.webp) |
+| Under the bench. White dust catches around a grate. The little boat gives a sense of scale as water comes in. | Rain by the cart. Lantern light reaches under the load. A hot wheel hisses. Trace the wheel tracks back before the rain washes them away. |
 
-**Prova också.** Stäng spjället, flytta säcken eller köp det sista brödet. Ändra vem som har mat att bjuda på när du kommer tillbaka.
+**Also try.** Close the damper, move the sack or buy the last loaf. Change who has food to offer when you come back.
 
 <a id="e"></a>
 
@@ -107,19 +107,19 @@ Old Kettle luktar bröd innan någon säger att där finns en kvarn. Låt spelar
 
 *SC-08 · W-05 · ES-05*
 
-Låt samma nivåstreck mätas från två håll. När det går upp för oss vad som flyttats ska det gå att vända båten.
+Let the same water mark be measured from two directions. By the time we realise what has moved, it should still be possible to turn the boat around.
 
 | E1 | E2 |
 |---|---|
-| ![E1 · Brindlewick från relingen](plates/E1.webp) | ![E2 · Edda Quill mäter](plates/E2.webp) |
-| Brindlewick från relingen. En brygga har försvunnit under ytan. Följ årets flagglina eller den gamla taknocken. | Edda Quill mäter. Kritan skrapar strax ovan vattenytan. Rista ett nytt mått först när båten slutat gunga. |
+| ![E1 · Brindlewick from the gunwale](plates/E1.webp) | ![E2 · Edda Quill measuring](plates/E2.webp) |
+| Brindlewick from the gunwale. A jetty has disappeared beneath the water. Follow this year's flag line or the old roof ridge. | Edda Quill measuring. Chalk scrapes just above the waterline. Wait for the boat to stop rocking before cutting a new mark. |
 
 | E3 | E4 |
 |---|---|
-| ![E3 · Under ytan](plates/E3.webp) | ![E4 · Skor på ett vilplan](plates/E4.webp) |
-| Under ytan. Sänk en lina förbi en av de stora klockorna i The Drowned Bells. Skolans klocka är redan bärgad. Följ spåren efter den till taket. Bubblorna går upp mot ett av flera möjliga utgångshål. | Skor på ett vilplan. En rad mörka hål i räcket bjuder in till närläsning. Följ beslagen vidare till stolens plats i skolsalen. |
+| ![E3 · Below the surface](plates/E3.webp) | ![E4 · Shoes on a landing](plates/E4.webp) |
+| Below the surface. Lower a line past one of the great bells in The Drowned Bells. The school bell has already been salvaged. Follow the traces it left up to the roof. Bubbles rise towards one of several openings that could lead out. | Shoes on a landing. A row of dark holes in the rail invites a closer look. Follow the fittings to the place where the chair stood in the classroom. |
 
-**Prova också.** Vid ebb kan delar av vägen gås torrskodd. Låt den som redan vet hur många som räddades intressera sig för vem som vände tillbaka.
+**Also try.** At low tide you can walk part of the route dry-shod. Someone who already knows how many survived might want to know who turned back.
 
 <a id="f"></a>
 
@@ -127,19 +127,19 @@ Låt samma nivåstreck mätas från två håll. När det går upp för oss vad s
 
 *SC-10 · ES-07 · W-06*
 
-Kylan i Crow's Rest syns i avståndet mellan två händer. Låt en utebliven hemkomst få plats i ett varmt rum.
+You can see the cold of Crow's Rest in the distance between two hands. Make room in a warm house for someone who has yet to come home.
 
 | F1 | F2 |
 |---|---|
-| ![F1 · Snöryggarna](plates/F1.webp) | ![F2 · Vid räcket](plates/F2.webp) |
-| Snöryggarna. En fana slår nästan horisontellt över husen. Följ stolparna i stället för att gå rakt över fjärden. | Vid räcket. Tallis Reed bryter en bit till kråkan. En skugga passerar. Om fågeln flyger först får blicken söka orsaken. |
+| ![F1 · Snow ridges](plates/F1.webp) | ![F2 · At the rail](plates/F2.webp) |
+| Snow ridges. A banner flies almost horizontal over the houses. Follow the poles instead of crossing the inlet in a straight line. | At the rail. Tallis Reed breaks off a piece for the crow. A shadow passes. If the bird flies first, let the eye search for the cause. |
 
 | F3 | F4 |
 |---|---|
-| ![F3 · Isen sedd snett ovanifrån](plates/F3.webp) | ![F4 · Inne i värmen](plates/F4.webp) |
-| Isen sedd snett ovanifrån. En spricka viker av genom den korta vägen. Linans spänning visar vem som kan dra och vem som måste släppa. | Inne i värmen. Två muggar och det torra paret väntar vid stolen. Bara elden rör sig när ingen kommer in. |
+| ![F3 · Ice seen at an angle from above](plates/F3.webp) | ![F4 · Inside in the warmth](plates/F4.webp) |
+| Ice seen at an angle from above. A crack turns across the shortcut. The tension in the line shows who can pull and who must let go. | Inside in the warmth. Two mugs and the dry pair wait by the chair. Only the fire moves when nobody comes in. |
 
-**Prova också.** Om båda kommer hem, låt de våta vantarna ta plats. Varken olycka eller sorg ska behövas för att den här stugan ska vara värd färden.
+**Also try.** If both come home, make room for the wet mittens. The trip to this cottage should be worthwhile even if there is no accident or grief.
 
 <a id="g"></a>
 
@@ -147,19 +147,19 @@ Kylan i Crow's Rest syns i avståndet mellan två händer. Låt en utebliven hem
 
 *SC-12–13 · ES-08 · D-10*
 
-I Tavara finns flera sätt att känna en annalkande storm. Börja med det minsta.
+In Tavara there are several ways to sense an approaching storm. Start with the smallest.
 
 | G1 | G2 |
 |---|---|
-| ![G1 · Rörmakaren i Reedle](plates/G1.webp) | ![G2 · Runt skålen i Oruun](plates/G2.webp) |
-| Rörmakaren i Reedle. Koppar mot ett arbetsknä. Ett hängt rör rör sig annorlunda när handen täpper till det. | Runt skålen i Oruun. Ett svagt slag i marken blir ringar på vattnet. Flytta skålen och jämför med en som står på en vagn. |
+| ![G1 · The pipemaker in Reedle](plates/G1.webp) | ![G2 · Around the bowl in Oruun](plates/G2.webp) |
+| The pipemaker in Reedle. Copper braced against a knee. A hanging pipe moves differently when a hand seals the end. | Around the bowl in Oruun. A faint knock in the ground becomes rings on the water. Move the bowl and compare it with one sitting on a cart. |
 
 | G3 | G4 |
 |---|---|
-| ![G3 · Vid flockens kant](plates/G3.webp) | ![G4 · Längs vadet](plates/G4.webp) |
-| Vid flockens kant. Päls och fanor reser sig före urladdningen. Låt de torra stråna ligga kvar mellan ledarna. | Längs vadet. Hovar i regnet, ett lägre steg från en unge. Följ den som halkar eller öppna nästa torra stråk från marken. |
+| ![G3 · At the edge of the herd](plates/G3.webp) | ![G4 · Along the ford](plates/G4.webp) |
+| At the edge of the herd. Fur and banners rise before the discharge. Leave the dry grass between the conductors. | Along the ford. Hooves in the rain and the shorter stride of a calf. Follow the one that slips or open the next dry stretch from the ground. |
 
-**Prova också.** Flocken kan byta vadställe och springa bort från alla kameror. Låt gräset visa vägen efteråt. M3 visar hur nära arbetet kan komma stormens centrum.
+**Also try.** The herd can change fords and run out of sight of every camera. Let the grass show the way afterwards. M3 shows how close the work can take you to the heart of the storm.
 
 <a id="h"></a>
 
@@ -167,19 +167,19 @@ I Tavara finns flera sätt att känna en annalkande storm. Börja med det minsta
 
 *C-02–05 · A-03–07 · P-02*
 
-Läs först konturerna. De fyra bärarna visar ett utrustningsval var. Vem som helst i världen kan ha kroppen eller klädseln.
+Read the outlines first. Each of the four bearers shows one choice of equipment. Anyone in the world might have that build or wear those clothes.
 
 | H1 | H2 |
 |---|---|
 | ![H1 · Ward](plates/H1.webp) | ![H2 · Weaver](plates/H2.webp) |
-| Ward. Hammarens massa faller utanför knät. Visa sköldkanten mot himlen. Kontakt måste följa dess vinkel även i sista rörelsen. | Weaver. Mantelns triangel lämnar ringen öppen mot bakgrunden. Pärlan söker lod när staven flyttas över en kant. |
+| Ward. The weight of the hammer falls outside the knee. Set the rim of the shield against the sky. Contact must follow its angle through the very last motion. | Weaver. The triangle of the cloak leaves the ring open against the background. The bead seeks the vertical as the staff moves over an edge. |
 
 | H3 | H4 |
 |---|---|
 | ![H3 · Windshot](plates/H3.webp) | ![H4 · Steamer](plates/H4.webp) |
-| Windshot. Den delade vingen kan kännas igen bakifrån. Vik undan tyget och kontrollera att båge, pil och hand får egna vägar. | Steamer. Tre olika flaskor, en rund panna och skopan i sidled. Ljudet av skvalp får ge bort hur tung den fyllda packningen är. |
+| Windshot. The split wing is recognisable from behind. Fold the fabric away and check that bow, arrow and hand each have room to move. | Steamer. Three different bottles, a round boiler and a scoop turned sideways. The slosh can give away the weight of the full pack. |
 
-**Prova också.** Återskapa framifrån, i profil och bakifrån i spelkameran. Byt kropp och låna ett verktyg. Prova konturen utan färg på 10, 40 och 120 meter.
+**Also try.** Recreate the front, profile and rear views through the game camera. Change bodies and borrow a tool. Test the silhouette without colour at 10, 40 and 120 metres.
 
 <a id="i"></a>
 
@@ -187,19 +187,19 @@ Läs först konturerna. De fyra bärarna visar ett utrustningsval var. Vem som h
 
 *M-01–05 · B-01–03 · SC-12*
 
-Bäraren har ett eget ärende. Se vad som händer med ett erbjudande när vägen bakom djuret plötsligt stängs.
+The animal carrying you has business of its own. See what becomes of an offer when the road behind it suddenly closes.
 
 | I1 | I2 |
 |---|---|
 | ![I1 · Brindlehorn](plates/I1.webp) | ![I2 · Bellowram](plates/I2.webp) |
-| Brindlehorn. Håll handen lågt. Det fria utrymmet bakom mulen gör ett avbrutet närmande läsbart. Vänta ut ett eget steg. | Bellowram. Hornen före kroppen, duken på sned, fötter som tar spjärn. Här syns bara en del av de fem aktiva arbetsuppgifterna. |
+| Brindlehorn. Keep your hand low. The open space behind the muzzle makes a broken approach easy to read. Wait for the animal to take a step of its own. | Bellowram. Horns ahead of the body, canvas askew, feet braced. The picture catches only some of the five jobs in progress. |
 
 | I3 | I4 |
 |---|---|
 | ![I3 · Orrumbel](plates/I3.webp) | ![I4 · Siltwhale](plates/I4.webp) |
-| Orrumbel. Se en hel trädgård gå förbi. Låt grenarna följa steget. Flytta fem personer åt samma håll och läs svaret i ryggen. | Siltwhale. Spänd lina över en växande våg av sand. Släpp eller kapa vid dyk. Blir linan kvar kan den gå av eller dra ryttaren mot gapet. |
+| Orrumbel. Watch a whole garden walk past. Let the branches follow the stride. Move five people in the same direction and read the response in its back. | Siltwhale. A taut line over a rising wave of sand. Release or cut it when the animal dives. Left in place, it may snap or pull the rider towards the jaws. |
 
-**Prova också.** Placera en verklig ryttare vid stödpunkten. Bildens storlekar är dramatiserade. Använd måtten i A-05 och M-01 där de anges.
+**Also try.** Place an actual rider at the point of support. The scale in the picture is exaggerated for effect. Use the measurements in A-05 and M-01 wherever specified.
 
 <a id="j"></a>
 
@@ -207,19 +207,19 @@ Bäraren har ett eget ärende. Se vad som händer med ett erbjudande när vägen
 
 *SC-14 · S-02–06 · ES-09–10*
 
-Innan två följen kan svika varandra måste de hinna vilja göra affärer igen.
+Before two parties can betray one another, they need time to want to do business again.
 
 | J1 | J2 |
 |---|---|
-| ![J1 · Leth](plates/J1.webp) | ![J2 · Två händer drar i en knut](plates/J2.webp) |
-| Leth. Lasten passerar högt över ett huvud. Räkna vinscharnas slag och se vilken kaj som ännu har arbete åt en främling. | Två händer drar i en knut. Ge båda sidor tid att granska villkoren, sigillet och avståndet till säker mark innan ett Road Oath ingås. |
+| ![J1 · Leth](plates/J1.webp) | ![J2 · Two hands pull at a knot](plates/J2.webp) |
+| Leth. A load passes high over someone's head. Count the beats of the winches and see which quay still has work for a stranger. | Two hands pull at a knot. Give both parties time to inspect the terms, the seal and the distance to safe ground before taking a Road Oath. |
 
 | J3 | J4 |
 |---|---|
-| ![J3 · Vaxet spricker](plates/J3.webp) | ![J4 · The Common](plates/J4.webp) |
-| Vaxet spricker. Håll kvar synfältet mot flyktvägen. Ett verkligt avtalsbrott kan ge Broken Seal. En tappad låda behöver utredas. | The Common. Fanor i djup framför en Windspire. Ett fredat sällskap kan vika av före striden. Läs ägarbytet även från dalen. |
+| ![J3 · The wax cracks](plates/J3.webp) | ![J4 · The Common](plates/J4.webp) |
+| The wax cracks. Keep the escape route in view. An actual breach of contract can earn a Broken Seal. A dropped crate needs investigation. | The Common. Banners recede into the distance before a Windspire. A protected party can turn aside before the fight. A change of ownership should be legible even from the valley. |
 
-**Prova också.** Spela samma transport utan svek. Visa vad som blev möjligt tack vare tilliten. En knut i bilden får aldrig tolkas som juridiskt samtycke i spelet.
+**Also try.** Play the same delivery without betrayal. Show what trust made possible. A knot in the picture must never count as legal consent in the game.
 
 <a id="k"></a>
 
@@ -227,19 +227,19 @@ Innan två följen kan svika varandra måste de hinna vilja göra affärer igen.
 
 *SC-06, 08, 12, 10 · D-02–05*
 
-Fyra olika skäl att vilja ha någon på andra sidan rummet. Följ den person som gör det möjligt att misslyckas utan att alla går förlorade.
+Four reasons to want somebody on the other side of the room. Follow the person who makes it possible to fail without losing everyone.
 
 | K1 | K2 |
 |---|---|
 | ![K1 · The Bellfoundry](plates/K1.webp) | ![K2 · The House That Walks](plates/K2.webp) |
-| The Bellfoundry. Sköldens reflex bländar på väg till repet. En bromsande hand vid stenvagnen kan göra mer nytta än en andra sköld. | The House That Walks. Ett steg flyttar hela golvet. Lägg märke till linan mellan last, brygga och hus. Låt passageraren stanna ombord. |
+| The Bellfoundry. Light reflected from the shield dazzles you on the way to the rope. A hand braking the stone cart may do more good than a second shield. | The House That Walks. One step moves the entire floor. Notice the line between cargo, jetty and house. Let the passenger stay aboard. |
 
 | K3 | K4 |
 |---|---|
 | ![K3 · The Blind Menagerie](plates/K3.webp) | ![K4 · The Last Lantern](plates/K4.webp) |
-| The Blind Menagerie. Se förbi den närmaste buren till den höjda handen. Följ patrullens ljud från ovan eller vänta tills en tom post ger fri väg. | The Last Lantern. Två ryttare möts i överlämningen. Vid ett missat grepp är veken viktigare än ryttarnas position. Kådan kan ge ett nytt ljus. |
+| The Blind Menagerie. Look past the nearest cage to the raised hand. Follow the sound of the patrol from above or wait for an empty post to open a path. | The Last Lantern. Two riders meet at the handover. If a hand misses its grip, the wick matters more than the riders' positions. Resin can provide another light. |
 
-**Prova också.** Visa fem faktiska arbeten i en spelinspelning. Perspektivet kan dölja tre av deltagarna. En död vakt öppnar aldrig en bur automatiskt.
+**Also try.** Show five real jobs in a recording of play. The angle may hide three of the participants. Killing a guard never opens a cage automatically.
 
 <a id="l"></a>
 
@@ -247,19 +247,19 @@ Fyra olika skäl att vilja ha någon på andra sidan rummet. Följ den person so
 
 *SC-07 · D-07 · G-07*
 
-Börja i den lilla försöksrännan. Låt Orrek göra samma sak med hela berget som arbetarna nyss gjorde med ett ämbar vatten.
+Start with the little trial channel. Let Orrek do to the whole mountain what the workers just did with a bucket of water.
 
 | L1 | L2 |
 |---|---|
 | ![L1 · The Draw](plates/L1.webp) | ![L2 · The Pour](plates/L2.webp) |
-| The Draw. Tre sekunder av inåtriktad kraft syns i kedjorna. Välj mellan att säkra linorna och att låta fyllda motvikter arbeta. | The Pour. Handen vid ventilen hör två flöden. Stäng för tidigt och pluggen stelnar i rännan. Nu behövs värme eller tyngd. |
+| The Draw. Three seconds of inward force register in the chains. Secure the lines or let the filled counterweights do the work. | The Pour. The person at the valve hears two flows. Close too early and the plug sets in the channel. Now it takes heat or weight. |
 
 | L3 | L4 |
 |---|---|
 | ![L3 · The Bell](plates/L3.webp) | ![L4 · Open Air](plates/L4.webp) |
-| The Bell. Titta från golvet mellan sköldar, klocka och ok. En sprucken klang tar slut. Skuggorna visar ännu sprintens läge. | Open Air. En reva av himmel över golvet. För ut folk medan draget hålls öppet. En blockerad kanal ger berget ännu en inandning. |
+| The Bell. Look up from the floor between shields, bell and yoke. A cracked note dies away. The shadows still show the position of the pin. | Open Air. A tear of sky above the floor. Lead people out while the draught is held open. A blocked channel gives the mountain one more breath in. |
 
-**Prova också.** Se ner mot Old Kettle efter striden. Om ena vägen blivit ofarbar måste någon som varit i byn kunna säga vem som nu behöver hjälp.
+**Also try.** Look down towards Old Kettle after the fight. If one road is impassable, someone who has visited the village should be able to say who now needs help.
 
 <a id="m"></a>
 
@@ -267,19 +267,19 @@ Börja i den lilla försöksrännan. Låt Orrek göra samma sak med hela berget 
 
 *SC-09, 11, 13, 15 · D-08–10 · W-08*
 
-Tre andra länder påverkar samma öppning. Bilderna kan upplevas i omvänd ordning eller förbli berättelser från någon annan.
+Three other lands affect the same opening. These pictures may unfold in reverse order or remain stories someone else tells.
 
 | M1 | M2 |
 |---|---|
 | ![M1 · The Sea That Swallowed Heaven](plates/M1.webp) | ![M2 · The Court of Hollow Kings](plates/M2.webp) |
-| The Sea That Swallowed Heaven. En bit av en ö rycker i kedjorna ovanför skroven. Släpp ankaret först när luftledningen går fri. | The Court of Hollow Kings. En sänkt hand i isens spegling. Vänta in rustningens svar. Ett sprucket stycke spegel kan fortfarande flyttas. |
+| The Sea That Swallowed Heaven. A piece of an island tugs at the chains above the hulls. Wait for the air line to run clear before dropping anchor. | The Court of Hollow Kings. A lowered hand in the reflection on the ice. Wait for the armour to respond. A cracked piece of mirror can still be moved. |
 
 | M3 | M4 |
 |---|---|
 | ![M3 · The Mother of Thunder](plates/M3.webp) | ![M4 · Old Survey](plates/M4.webp) |
-| The Mother of Thunder. Se kalvarna i förgrunden medan stormen ringlar mot pelaren. Det måste gå att komma hela vägen fram från marken. | Old Survey. En transportkorg och ett schakt mellan rören. Gå runt öppningen och jämför det sista röret med de andra innan du kliver i. |
+| The Mother of Thunder. Keep the calves in the foreground as the storm coils towards the pillar. It must be possible to reach it all the way from the ground. | Old Survey. A freight basket and a shaft between the pipes. Walk around the opening and compare the last pipe with the others before climbing in. |
 
-**Prova också.** Rören kan skymma varandra. Visa fyra riktiga mynningar runt schaktet. Antalet öppna följer de regionala pelarna, aldrig innehavet av Windspires.
+**Also try.** Pipes can obscure one another. Show four real mouths around the shaft. The regional pillars determine how many are open. Control of Windspires has no bearing on the count.
 
 <a id="n"></a>
 
@@ -287,19 +287,19 @@ Tre andra länder påverkar samma öppning. Bilderna kan upplevas i omvänd ordn
 
 *SC-15 · W-02, W-08 · P-01 · S-02*
 
-Gör en resa i mörker möjlig att förklara för den som står kvar ovanför. Ett namn, en lodlinje och ett igenkänt avtryck räcker långt.
+Make a journey in the dark possible to describe to someone who stayed above. A name, a plumb line and a familiar imprint go a long way.
 
 | N1 | N2 |
 |---|---|
-| ![N1 · Korgen sedd inifrån](plates/N1.webp) | ![N2 · Vid bågsträngen](plates/N2.webp) |
-| Korgen sedd inifrån. En urtavla av sten ligger i djupet. Följ ett tappat föremål. Mät avdriften från korgens lodlinje. | Vid bågsträngen. En ljuskälla i rörelse tecknar två valv. Den kan också röja skytten. Pröva vad den som står på andra sidan verkligen ser. |
+| ![N1 · Inside the basket](plates/N1.webp) | ![N2 · At the bowstring](plates/N2.webp) |
+| Inside the basket. A stone dial lies in the depths. Follow a dropped object. Measure its drift from the basket's vertical line. | At the bowstring. A moving light picks out two vaults. It may also give away the archer. Test what a person on the far side actually sees. |
 
 | N3 | N4 |
 |---|---|
-| ![N3 · Förbindelsen](plates/N3.webp) | ![N4 · Vila i en tryckficka](plates/N4.webp) |
-| Förbindelsen. Värme från sidan gör pelarna synliga i följd. Sök en annan väg längs vattnet om den ljusa bron är för farlig. | Vila i en tryckficka. Rösten får komma närmare och handen släppa kanten. Släck lyktan och pröva. I fickan öppnas hjärtplatserna igen utan att fyllas. |
+| ![N3 · The crossing](plates/N3.webp) | ![N4 · Rest in a pressure pocket](plates/N4.webp) |
+| The crossing. Heat from the side reveals the pillars one after another. Look for another route along the water if the bright bridge is too dangerous. | Rest in a pressure pocket. Let voices draw closer and a hand release the edge. Try putting out the lantern. The pocket reopens heart slots without filling them. |
 
-**Prova också.** Redovisa förändrat skydd före färden nedåt. Vänd vid korgen. Testa också vägen hem när någon annan hunnit öppna eller stänga en förbindelse.
+**Also try.** Explain the change in protection before the descent. Turn back at the basket. Test the journey home after someone else has opened or closed a connection.
 
 <a id="o"></a>
 
@@ -307,19 +307,19 @@ Gör en resa i mörker möjlig att förklara för den som står kvar ovanför. E
 
 *SC-16 · D-11 · G-06 · CAM-04*
 
-Först ska man kunna ta handen för en klippa. Till sist ska man förstå vad det kostar att hålla en hand knuten i så många år.
+At first it should be possible to mistake the hand for a cliff. By the end we should understand the cost of holding a fist closed for so many years.
 
 | O1 | O2 |
 |---|---|
-| ![O1 · Knäfallet](plates/O1.webp) | ![O2 · Bestigningen](plates/O2.webp) |
-| Knäfallet. En förskjutning genom bron flyttar tyngden. Vid foten syns knät, på andra stranden ansiktet. Båda blickarna är riktiga. | Bestigningen. En hand lämnar ett stenfinger och söker nästa grepp. Blicken får stanna på räddningslinan när kroppen börjar resa sig. |
+| ![O1 · The kneeling](plates/O1.webp) | ![O2 · The climb](plates/O2.webp) |
+| The kneeling. A shift through the bridge transfers the weight. From the foot you see the knee, from the opposite bank the face. Both views are true. | The climb. A hand leaves a stone finger and reaches for the next hold. The gaze can stay on the safety line as the body starts to rise. |
 
 | O3 | O4 |
 |---|---|
-| ![O3 · Banden](plates/O3.webp) | ![O4 · Frigörelsen](plates/O4.webp) |
-| Banden. Ett lag kyler slaggen. Först när den blir spröd slår det andra. Läs materialet där sprickan börjar. Avbryt om någon fortfarande är i vägen. | Frigörelsen. Luft genom bröstet. Små blad lyfter ur en öppen hand. En människa nere vid vattnet ska kunna gå innan kolossen försvinner. |
+| ![O3 · The bands](plates/O3.webp) | ![O4 · Release](plates/O4.webp) |
+| The bands. One team cools the slag. The other strikes only when it turns brittle. Read the material where the crack starts. Stop if anyone is still in the way. | Release. Air through the chest. Small leaves lift from an open hand. Someone down by the water should be able to leave before the colossus disappears. |
 
-**Prova också.** Visa handens rörelse även när ingen tittar på ansiktet. Fyra lösa band ger plats för andetaget. En fri passage och tryck behövs fortfarande.
+**Also try.** Show the hand move even when nobody is watching the face. Four loosened bands make room for the breath. A clear passage and pressure are still required.
 
 <a id="p"></a>
 
@@ -327,19 +327,19 @@ Först ska man kunna ta handen för en klippa. Till sist ska man förstå vad de
 
 *SC-17–18 · G-06 · P-05*
 
-Låt slutet märkas hos någon som aldrig satte sin fot i djupet. Några få bilder kan få bära en hel spelkväll.
+Let someone who never set foot in the depths feel the ending. A few pictures can carry a whole evening of play.
 
 | P1 | P2 |
 |---|---|
-| ![P1 · En kopparskål](plates/P1.webp) | ![P2 · Nella ute i ljuset](plates/P2.webp) |
-| En kopparskål. Det lätta slaget kommer underifrån. Låt ringarna gå genom speglingen av den vardag som just fortsätter. | Nella ute i ljuset. Mjölet lämnar förklädet i den nya vinden. Är Nella någon annanstans räcker en tom sikt och ett öppet fönster. |
+| ![P1 · A copper bowl](plates/P1.webp) | ![P2 · Nella in the light](plates/P2.webp) |
+| A copper bowl. A light tap comes from below. Let the ripples pass through the reflection of everyday life carrying on. | Nella in the light. The new wind lifts flour from her apron. If Nella is elsewhere, an empty sieve and an open window will do. |
 
 | P3 | P4 |
 |---|---|
-| ![P3 · Bordet under trädet](plates/P3.webp) | ![P4 · Tillbaka vid raden](plates/P4.webp) |
-| Bordet under trädet. Någon reser sig med en tallrik. Lämna både en ledig stol och en fri väg ut mellan bänkarna. | Tillbaka vid raden. En blå sten vilar i handen. Vänta på vad djuret väljer. Lägg den fel igen om det känns roligare. |
+| ![P3 · The table under the tree](plates/P3.webp) | ![P4 · Back at the row](plates/P4.webp) |
+| The table under the tree. Someone stands up with a plate. Leave both a vacant chair and a clear way out between the benches. | Back at the row. A blue stone rests in the hand. Wait to see what the animal chooses. Put the stone in the wrong place again if that is more fun. |
 
-**Prova också.** P4 visar avståndet mellan kropparna. För Pibbles silhuett gäller B1 och A-05. En främling kan sätta sig vid bordet före sin första utflykt.
+**Also try.** P4 sets the distance between the two bodies. B1 and A-05 establish the Pibble's silhouette. A stranger can sit down at the table before setting out for the first time.
 
 <a id="q"></a>
 
@@ -347,19 +347,19 @@ Låt slutet märkas hos någon som aldrig satte sin fot i djupet. Några få bil
 
 *W-09–12 · PJ-04 · V-01*
 
-Bortom den tecknade kusten behöver världen byta sätt att fungera. Ge varje plats något som inte kan flyttas några kilometer utan att ändra mening.
+Beyond the drawn coast, the world needs to work differently. Give each place something that would change meaning if moved a few kilometres.
 
 | Q1 | Q2 |
 |---|---|
 | ![Q1 · Rimewake](plates/Q1.webp) | ![Q2 · The Low Republic](plates/Q2.webp) |
-| Rimewake. Genom valbenens båge syns The Walking Pier på väg bort med isen. Välj släde eller följ den undre leden. | The Low Republic. Tre båtar utgör en domstol. Åror skrapar i bottnen. Ta vittnet dit eller låt vattnet sjunka tills alla kan gå. |
+| Rimewake. Through an arch of whale bones you can see The Walking Pier drifting away with the ice. Choose a sledge or follow the lower route. | The Low Republic. Three boats form a court. Oars scrape the bottom. Bring the witness there or let the water fall until everyone can walk. |
 
 | Q3 | Q4 |
 |---|---|
 | ![Q3 · The Porcelain Hills](plates/Q3.webp) | ![Q4 · The Saffron Sea](plates/Q4.webp) |
-| The Porcelain Hills. Blått i sprickorna, klara hårda slag under stövlarna. Regn gör lederna farliga. En dal längre bort har ännu inget namn på kartan. | The Saffron Sea. Från relingen syns ett band av drivfrön. Följ det runt udden eller kryssa mot vinden. Nästa kust ska gå att nå. |
+| The Porcelain Hills. Blue in the cracks, bright hard knocks underfoot. Rain makes the routes dangerous. A valley farther on still has no name on the map. | The Saffron Sea. A band of drifting seeds is visible from the gunwale. Follow it around the headland or tack into the wind. The next coast should be within reach. |
 
-**Prova också.** Detta är fyra handgjorda hållpunkter. Kör vidare över nästa hav och prova återresan på en annan serverprocess innan man uttalar sig om räckvidd.
+**Also try.** These are four handcrafted landmarks. Cross the next sea and test the return journey on a different server process before making claims about reach.
 
 <a id="r"></a>
 
@@ -367,16 +367,16 @@ Bortom den tecknade kusten behöver världen byta sätt att fungera. Ge varje pl
 
 *B-05 · P-02–05 · A-07 · CAM-05*
 
-Försök avgöra vad en person varit med om genom att öppna väskan. Behåll läsbarheten hos en målad spelbricka även på liten skärm.
+Try to tell what someone has lived through by opening their bag. Preserve the clarity of a painted game tile even on a small screen.
 
 | R1 | R2 |
 |---|---|
-| ![R1 · Fältboken](plates/R1.webp) | ![R2 · Vikt karta](plates/R2.webp) |
-| Fältboken. Tassavtrycket och den blå raden bär var sin observation. Lämna luckor för det bäraren har kvar att upptäcka. | Vikt karta. Samma berg och schakt i tre lager. Visa kända delar, vald höjd och säker väg tillbaka. Oupptäckt mark får förbli papper. |
+| ![R1 · The field book](plates/R1.webp) | ![R2 · A folded map](plates/R2.webp) |
+| The field book. A paw print and the blue row each record an observation. Leave gaps for what the bearer has yet to discover. | A folded map. The same mountain and shaft across three layers. Show known areas, the selected height and a safe way back. Unexplored land can remain bare paper. |
 
 | R3 | R4 |
 |---|---|
-| ![R3 · Redskap på läder](plates/R3.webp) | ![R4 · Vid skruvstädet](plates/R4.webp) |
-| Redskap på läder. Skillnader i kontur, grepp och slitage måste överleva låg upplösning. Ge lånade föremål ett spår tillbaka till ägaren. | Vid skruvstädet. Den blå fjädern hålls mot fästet, elden finns bakom. Prova vad som händer om materialet försvinner innan arbetet är klart. |
+| ![R3 · Tools on leather](plates/R3.webp) | ![R4 · At the vice](plates/R4.webp) |
+| Tools on leather. Differences in outline, grip and wear must survive low resolution. Leave a trail from borrowed items back to their owner. | At the vice. The blue feather is held against the fitting, with the fire behind. Try removing the material before the work is finished. |
 
-**Prova också.** R visar material och handgrepp. Bygg gränssnittet för ombindning, uppläst text, handkontroll, kontrast och två språk. Spelets karta ska följa W-02, inte den målade kartans exakta former.
+**Also try.** R shows materials and grips. Build the interface for rebinding, spoken text, controllers, contrast and English copy. Follow W-02 for the game map. The exact shapes painted here are illustrative.

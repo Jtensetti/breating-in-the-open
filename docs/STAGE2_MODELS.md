@@ -1,84 +1,84 @@
-# Etapp 2 · Figurer, vingar och mekanik i spelmotorn
+# Stage 2 · Characters, wings and mechanisms in the engine
 
-## Vad klienten ritar
+## What the client draws
 
-Den äldre klienten byggde spelare, djur och utrustning av enkla kroppar. Modellstudierna fanns i separata visningsprojekt. Nu använder [klient/src/kit.rs](../klient/src/kit.rs) de egna studierna i den ordinarie klienten. När en figurtyp först syns skapas en gemensam yta per dräkt, redskap eller art och detaljgrad. Lika former delar sedan ett MultiMesh. En förekomst behöver position, vridning, färg, gångfas, fart, kroppsläge och handrörelse.
+The older client assembled players, animals and equipment from simple shapes. Model studies lived in separate viewer projects. [klient/src/kit.rs](../klient/src/kit.rs) now uses the original studies in the main client. When a character type first appears, the client creates a shared surface for each outfit, tool or species at each detail level. Matching forms share a MultiMesh. Each instance needs position, rotation, colour, gait phase, speed, posture and hand motion.
 
-De 18 filerna ligger kvar vid originalen i designkatalogen. Rust bäddar in dem vid kompilering. Efter ett byte av GLB behöver klientbiblioteket byggas om. Läsaren stöder bara studiernas exportprofil, lokalt förskjutna noder, trianglar med 8- eller 16-bitars index och flyttal för position och normal. Färgen kommer från materialet och eventuella hörnfärger. Data från en värld eller sparfil kan aldrig bli filnamn eller GLB-indata. Testerna ska stoppa ändrade exporter som bryter profilen.
+The 18 files remain alongside their originals in the design directory. Rust embeds them at compile time. Rebuild the client library after replacing a GLB. The reader handles only the studies' export profile, locally translated nodes, triangles with 8- or 16-bit indices and floating-point positions and normals. Colour comes from the material and any vertex colours. World and save data can never supply filenames or GLB input. Tests must catch exports that break this profile.
 
-| Underlag | I spelet |
+| Source | In the game |
 |---|---|
-| [Traveler och fyra dräkter](../design/veyr-kit/people/README.md) | Samma huvud, händer, halsduk och grepp vid klädbyte. Överarm och underarm har skilda leder. Spännen vid armen och band på skaftet visar grad. Sjalfärgen i förhandsvisningen gäller den egna klienten. |
-| Mara Finch, Nella Voss, Tallis Reed, Bram Oakes, Edda Quill | Egna silhuetter och handredskap i stället för en generell rustning. Samma namnnycklar på svenska och engelska. Toma Rill har tills vidare en dräkt från rollsystemet. |
-| [Sju djur](../design/veyr-kit/fauna/README.md) | Orrumbel, Siltwhale, Brindlehorn, Copperjaw, Gullump, Skerrick och Bellowram har ledade kroppsdelar. Ryttarens höjd styrs av serverns sits. Bellowram får en hög sadel när den bär ryttare. |
-| [Pibble](../design/veyr-study/Pibble.glb) | 33 cm, svans, blinkning, tassar och tre lager ryggpäls. Studiens lösa sten utelämnas. Endast bäckens verkliga stenar kan visas i famnen. |
-| [Vinge](../klient/src/modeller.rs) | Två handtag i den utsträckta armens grepp, läderremmar, beslag, böjda spröt och tyg som rör sig i bakkanten. Vid klättring, simning och glidning är händerna fria från vapen. |
+| [Traveler and four outfits](../design/veyr-kit/people/README.md) | The same head, hands, scarf and grip survive outfit changes. Upper arm and forearm have separate joints. Arm buckles and bands on the shaft show rank. The preview scarf colour applies to the local client. |
+| Mara Finch, Nella Voss, Tallis Reed, Bram Oakes, Edda Quill | Distinct silhouettes and hand tools replace generic armour. The original build shared name keys across its two languages. Toma Rill still uses an outfit from the role system. |
+| [Seven animals](../design/veyr-kit/fauna/README.md) | Orrumbel, Siltwhale, Brindlehorn, Copperjaw, Gullump, Skerrick and Bellowram have articulated parts. The server seat sets rider height. Bellowram gains a high saddle when carrying a rider. |
+| [Pibble](../design/veyr-study/Pibble.glb) | 33 cm, a tail, blinking, paws and three layers of back fur. The study's loose stone is omitted. Only actual brook stones appear in Pibble's arms. |
+| [Wing](../klient/src/modeller.rs) | Two handles within reach of the extended arms, leather straps, fittings, curved spars and a moving fabric trailing edge. Hands are free of weapons during climbing, swimming and gliding. |
 
-[Skuggaren](../spel/skuggor/figur.gdshader) roterar delarna kring sina fästen. Färg i GLB är linjär. Läsaren räknar om till samma sRGB-palett som byggda nät använder i `CUSTOM1`. Samma ljusfunktion används därefter på båda. Vävstrukturen utgår från viloposen. Metall får en smal reflex. Den fria sjaländen reagerar på vind i spelarens koordinater.
+The [shader](../spel/skuggor/figur.gdshader) rotates parts about their attachment points. GLB colour is linear. The reader converts it to the same sRGB palette generated meshes use in `CUSTOM1`. Both then use the same lighting function. The weave follows the rest pose. Metal catches a narrow highlight. The free end of the scarf responds to wind at the player's coordinates.
 
-[H3](plates/H3.webp) visar en båge. Den nuvarande utrustningsposten är Wind Spear och ökar närstridens räckvidd. Klienten visar därför spjutet. En fungerande båge, pil i handen och skottets fysik återstår. Huvud, hud och kropp kan ännu inte väljas oberoende av varandra. Den ledade riggen använder styva delar. Fingrar, fotisättning på ojämn mark och kontakt med alla ryttarsäten behöver egna närprov.
+[H3](plates/H3.webp) shows a bow. The current equipment entry is Wind Spear, which increases melee reach, so the client displays the spear. A working bow, arrow in hand and projectile physics remain outstanding. Head, skin and body still cannot be selected independently. The articulated rig uses rigid parts. Fingers, foot placement on uneven ground and contact with every riding seat need close-up tests.
 
-## Verktyg i handen
+## Tools in hand
 
-En ny spelare börjar med tomma händer. Ett utrustat vapen sitter på ryggen i viloläge. Tab växlar i ordningen nedan. Q hämtar material från en källa inom räckhåll och väljer rätt redskap. Höger musknapp använder det valda redskapet. Den egna spelaren ser behållarens innehåll. För andra spelare och följeslagare visar nätet vilket redskap de har framme och när de använder eller fyller det. Exakta mängder delas inte med åskådaren.
+New players start empty-handed. An equipped weapon rests on the back when idle. Tab cycles through the order below. Q gathers material from a source within reach and selects the right tool. Right-click uses it. Players see their own container contents. Other players and companions show their selected tool and when they use or fill it over the network. Observers do not see exact quantities.
 
-| Val | Redskap | Kännetecken i rörelse |
+| Selection | Tool | Distinguishing features in motion |
 |---|---|---|
-| 0 | Tomma händer | Händerna fria tills spelaren tar ett grepp, slår eller parerar |
-| 1 | Handbälg | Veckat läder pressas ihop mellan två gröna skivor. Luften lämnar mässingspipen. |
-| 2 | Glödtång | Två järnskänklar och kopparkäftar med en synlig kolbit vid laddning |
-| 3 | Vattenflaska | Blå keramik med bärrem och ljus vattenyta i flaskhalsen |
-| 4 | Isskopa | Bred, öppen skopa med förstärkt skär. Isen syns över kanten. |
-| 5 | Kondensator | Kopparlindning och isolatorer med två kontaktstift. En laddad kärna lyser lila. |
+| 0 | Empty hands | Hands stay free until the player grips, strikes or parries. |
+| 1 | Hand bellows | Pleated leather compresses between two green plates. Air leaves the brass nozzle. |
+| 2 | Ember tongs | Two iron arms and copper jaws with a visible coal when loaded. |
+| 3 | Water bottle | Blue ceramic with a carrying strap and a bright water surface in the neck. |
+| 4 | Ice scoop | Broad, open scoop with a reinforced cutting edge. Ice shows above the rim. |
+| 5 | Capacitor | Copper winding and insulators with two contact pins. A charged core glows purple. |
 
-[Redskapens nät](../klient/src/verktyg.rs) har tre detaljgrader. Den utsträckta högra handen ligger 32,8 cm åt sidan, 1,14 m över fotnivån och 41 cm framåt. Verktyget sträcker sig ytterligare 27 cm. Vid bruk tar [partiklarna](../klient/src/effekter.rs) startpunkt, hastighet och maximal flygtid från serverns `Hande::Puff`. De använder samma [tyngdacceleration och banberäkning](../karna/src/verktyg.rs) som servern. Ett avvisat försök skapar ingen lokal effekt.
+[Tool meshes](../klient/src/verktyg.rs) have three detail levels. The extended right hand reaches 32.8 cm to the side, 1.14 m above foot level and 41 cm forwards. The tool extends another 27 cm. On use, [particles](../klient/src/effekter.rs) take their origin, velocity and maximum flight time from the server's `Hande::Puff`. They share the server's [gravity and trajectory calculation](../karna/src/verktyg.rs). Rejected attempts create no local effect.
 
-Vid en tidig träff anger `Hande::Stopp` slutpunkten. Spelarens alias och serversteget då kastet började identifierar tillsammans banan. Klienten lägger det sista stänket på träffpunkten och slutar rita nya partiklar längs banan. Tidigare partiklar tonar ut på plats. Ett begränsat minne över avslutade kast i tre sekunder hindrar att ett försenat startpaket återupptar rörelsen. Om stoppbeskedet fördröjs kan det visas en kort fortsättning förbi träffpunkten innan beskedet når klienten. Om det helt uteblir avslutas spåret när dess flygtid går ut.
+For early impacts, `Hande::Stopp` gives the endpoint. The player's alias and the server tick when the throw began identify the trajectory together. The client places the last splash at impact and stops drawing new particles along the trajectory. Existing particles fade in place. A bounded three-second history of completed throws prevents delayed start packets from restarting motion. With a delayed stop message, the trail may briefly extend past impact. If no stop arrives, the trail ends when flight time expires.
 
-I [figurens skuggare](../spel/skuggor/figur.gdshader) betecknar handläge 7 påfyllning, 8 bruk och 11 ett verktyg i beredskap. Animeringen lämnar företräde åt ett bekräftat grepp runt en sten eller draglina. Ben 37 bär verktygets fasta delar och 38 styr bälgens hoppressning. Ljuden `fyll` och `bruka` kommer från spärr och fjäder. Påfyllningsstänk och ljud startar först när servern bekräftar att en behållare faktiskt har fyllts.
+In the [character shader](../spel/skuggor/figur.gdshader), hand pose 7 means filling, 8 using and 11 holding a tool ready. A confirmed grip on a stone or pull line takes precedence. Bone 37 carries the tool's fixed parts and 38 controls bellows compression. The `fyll` and `bruka` sounds come from a latch and spring. Filling splashes and sounds start only after server confirmation that the container filled.
 
-## Gjuteriet och degeln
+## The foundry and the crucible
 
-[klient/src/smedja.rs](../klient/src/smedja.rs) använder samma `Mote` som [servern](../karna/src/mote.rs). Bjälkar, klangkroppar, räls och stolpe ingår i rummets fasta geometri. Klienten ritar den rörliga vagnen vid `Vagn::pos()`. Hjulens vinkel beror på tillryggalagd sträcka. Två skift sten når 1,595 m över golvet, inom den 1,60 m höga kollisionsytan. Axelns ändar och båda kortsidorna visar värmen före lågorna. Linan försvinner när servern lossar den.
+[klient/src/smedja.rs](../klient/src/smedja.rs) uses the same `Mote` as the [server](../karna/src/mote.rs). Beams, resonators, rails and the post form part of the room's fixed geometry. The client draws the moving cart at `Vagn::pos()`. Wheel angle follows distance travelled. Two courses of stone reach 1.595 m above the floor, within the 1.60 m collision shape. Axle ends and both short sides show heat before flames appear. The line vanishes when the server releases it.
 
-På de fyra luftluckorna har varje halva sitt eget gångjärn. En hållen broms eller lucka ändrar både form och färg. Den som håller i har en draglina från mekanismen till händerna. Orrek går ner på knä när draget kan öppnas. De här bilderna styr aldrig när vagnen fastnar, vem som håller eller när Orrek reser sig igen.
+Each half of the four air vents has its own hinge. A held brake or vent changes both shape and colour. A pull line runs from the mechanism to the holder's hands. Orrek kneels when players can restore the draught. The simulation determines when the cart jams, who holds a grip and when Orrek rises again.
 
-## Mätning och återprov
+## Measurements and retesting
 
-`cargo test --release -p klient -- --nocapture` kontrollerar bland annat alla 44 närnät, höjder, normala talvärden, händer, hjulens utsidor och vagnens mått mot rummets hinder. En separat kontroll kombinerar 15 dräktnycklar och 15 redskapsnycklar per avstånd och tar även med surfsköld eller utfälld vinge. Det största utfallet på varje avstånd är en utfälld vinge med dräkt. Riddjur är separata kroppar.
+`cargo test --release -p klient -- --nocapture` checks all 44 close-range meshes, heights, valid numerical values, hands, outer wheel faces and cart dimensions against room obstacles. A separate check combines 15 outfit keys and 15 tool keys per distance and includes a surfing shield or deployed wing. At every distance an outfit with a deployed wing gives the largest result. Mounts are separate bodies.
 
-| Avstånd enligt A-07 | Högst med redskap | Högst med vinge | Startbudget inklusive utrustning |
+| Distance under A-07 | Maximum with tool | Maximum with wing | Initial budget including equipment |
 |---|---:|---:|---:|
-| 10 m | 6 152 | 7 432 | 18 000 |
-| 40 m | 4 460 | 4 836 | 5 000 |
+| 10 m | 6,152 | 7,432 | 18,000 |
+| 40 m | 4,460 | 4,836 | 5,000 |
 | 120 m | 580 | 796 | 900 |
 
-På medelavstånd förenklas hår, ansikte och vinge. Längst bort behålls samma leder, rollens stora färgfält, rygglast och verktygets form. Gränserna är 14 och 52 m på låg grafik, 25 och 70 m på mellan samt 34 och 90 m på hög. De styr vilka detaljer spelaren ser. Världens deltagare och spelregler påverkas inte.
+At medium distance the client simplifies hair, face and wing. At long range it keeps the same joints, major role colours, back load and tool shape. Thresholds are 14 and 52 m on low graphics, 25 and 70 m on medium, and 34 and 90 m on high. These settings affect visible detail only. Participants and rules remain unchanged.
 
-Tabellen avser stridsutrustning och vinge. Provet `fem_spetsar_i_serverns_grepp_och_inom_a07` mäter separat varje tomt och fyllt fältverktyg med den tyngsta dräkten och surfsköld. `kast_borjar_i_hand_och_foljer_serverns_bana` jämför det visuella spårets början och slut med simuleringen för samtliga fem redskap. `tidigt_stopp_galler_bara_ratt_kast_och_ratt_person` prövar två spelare som kastar vid samma serversteg, två samtidiga kast från samma person, ett upprepat stoppbesked och en start som kommer fram efter stoppet.
+The table covers combat equipment and wings. `fem_spetsar_i_serverns_grepp_och_inom_a07` separately measures each empty and filled field tool with the heaviest outfit and surfing shield. `kast_borjar_i_hand_och_foljer_serverns_bana` compares the start and end of visual trails against simulation for all five tools. `tidigt_stopp_galler_bara_ratt_kast_och_ratt_person` tests two players throwing on the same tick, two simultaneous throws from one player, a repeated stop and a start arriving after its stop.
 
-Kör följande med byggt klientbibliotek och ett grafikfönster. Använd en separat målkatalog per bygge så att tidigare bilder bevaras.
+Run the following with a compiled client library and a graphical window. Use a separate output directory per build to preserve earlier images. These are the original test arguments.
 
 ```sh
 mkdir -p bilder/figurer
 godot --path spel -- bilder galleri lista=res://prov/figurer.txt t=2 ut="$PWD/bilder/figurer"
 ```
 
-[Kameralistan](../spel/prov/figurer.txt) innehåller även `rum=0` och `rum=4`. Rummen byggs med samma kod som under spel. Figurerna är uppställda och mekaniken visas i valda lägen. Jämför dem med [C2](plates/C2.webp), [K1](plates/K1.webp) och [L4](plates/L4.webp). En sådan bild kan hitta fel i grepp eller ljus, men kan inte visa om en verklig grupp klarar uppgiften.
+The [camera list](../spel/prov/figurer.txt) includes `rum=0` and `rum=4`. The rooms use the same code as live gameplay. Characters are posed and mechanisms set to selected states. Compare them with [C2](plates/C2.webp), [K1](plates/K1.webp) and [L4](plates/L4.webp). These images can expose grip and lighting errors. Actual group play is needed to show whether the task can be completed.
 
-## Bildgranskning 28 december 2026
+## Visual review on 28 December 2026
 
-Godot 4.8 på macOS med Apple Silicon gav följande resultat vid 1 280 × 720 före införandet av de fem fältverktygen. Filnamnen avser utdata från proven.
+Godot 4.8 on macOS with Apple Silicon produced these observations at 1,280 × 720 before the five field tools were introduced. Filenames refer to outputs from those tests.
 
-* **Ny karaktär i en lokal värld.** I `resa_sjal` valdes en himmelsblå sjal. I `resa_kite` syns samma sjal från ryggen. Första försöket hade spelaren vänd mot kameran. Efter ändrad startriktning och justerat lövverk syns bron och klockan redan vid start. I `resa_flyg` når båda händerna handtagen. Landskapet under vingen bleknar och terrängens ytterkant syns som trappsteg. Höjdkänslan och siktdjupet når ännu inte C2.
-* **Uppställda figurer.** I `kit_close` går det att följa samma ansikte genom dräktbytet. `kit_people` visar fem skilda ledare. I `kit_pibble` når gräset över öronen. Kameran i `kit_back` hamnade delvis inne i ett hus och `kit_wing` överlappar ett marknadsstånd. Flytta dessa två provkameror före nästa jämförelse. I skugga försvinner detaljer i ögon, hår och mörk metall.
-* **På torget och under mark.** I `resa_old_kettle` har en bybo samma ansikte och frisyr som spelaren. En annan sjal räcker inte för att skilja dem åt. I `resa_kaj` syns tre livmätare mot en vägg utan synliga kroppar. Kontrollera siktlinjerna.
-* **Uppställda rum.** I `kit_k1` syns vagn, beslag, broms och lina. I `kit_l4` syns Orreks knäfall och i `kit_valve` går det att följa draglinan från spelaren till den öppna luckan. Den öppna himlen, kala väggarna och upprepade ljuskorsen ger för få ledtrådar om var i gjuteriet man befinner sig. Nästa miljöpass behöver ge rummen skilda silhuetter, ljus från ugnar och spår av arbetet som pågår i K1 och L4.
+* **New character in a local world.** The player chose a sky-blue scarf in `resa_sjal`. The same scarf appears from behind in `resa_kite`. On the first attempt the player faced the camera. After changing spawn direction and adjusting foliage, the bridge and bell were visible immediately. In `resa_flyg` both hands reach the handles. The landscape below the wing fades and the terrain edge forms visible steps. Height and viewing depth still fall short of C2.
+* **Posed characters.** The same face remains recognisable through outfit changes in `kit_close`. `kit_people` shows five distinct leaders. In `kit_pibble` grass reaches above the ears. The camera in `kit_back` landed partly inside a house and `kit_wing` overlaps a market stall. Move these two test cameras before the next comparison. Shade obscures details in eyes, hair and dark metal.
+* **In the square and underground.** In `resa_old_kettle` one villager shares the player's face and hairstyle. A different scarf is insufficient to distinguish them. In `resa_kaj` three health bars appear against a wall with no bodies visible. Check sight lines.
+* **Staged rooms.** `kit_k1` shows the cart, fittings, brake and rope. `kit_l4` shows Orrek kneeling. In `kit_valve` the pull line runs visibly from the player to the open vent. Open sky, bare walls and repeated crosses of light give too few clues to the room's location in the foundry. The next environment pass needs distinct silhouettes, light from the kilns and traces of the work seen in K1 and L4.
 
-Ett separat prov utan grafikfönster mätte förhandsfigurens höjd till 1,751 m. Summan av `visible_instance_count` för figurgrupperna var 96 i galleriet, 8 i rum 0, 10 i rum 4, 8 vid återbesök i rum 0 och 0 efter tömning. Det kontrollerar att föregående uppställning försvinner vid rumsbyte.
+A separate headless test measured the preview character at 1.751 m. The sum of `visible_instance_count` across character groups was 96 in the gallery, 8 in room 0, 10 in room 4, 8 on returning to room 0 and 0 after clearing. This checks that changing rooms removes the previous arrangement.
 
-Full bedömning enligt [A-07](ART_DIRECTION.md) och [Q](GOAL.md) återstår. Den behöver levande spel i regn, motljus och mörker, de två upplösningarna, alla grafiklägen, en strid med 200 deltagare, tidsmätning på målmaskinerna och människors försök att tolka hot och redskap. Triangelantalen ovan är en geometrikontroll.
+Full evaluation under [A-07](ART_DIRECTION.md) and [Q](GOAL.md) remains open. It requires live play in rain, backlight and darkness, both resolutions, all graphics settings, a battle with 200 participants, timings on target machines and human attempts to interpret threats and tools. The triangle counts above check geometry.
 
-## Återprov efter verktygsbytet
+## Retest after the tool change
 
-Det automatiserade spelprovet `lek` kördes mot en lokal värld i Godot 4.8 på Mac. Alla sju kontroller gick igenom. Handbälgen fungerade utan material. Bäcken låg inom räckhåll och fyllde flaskan. Lägerelden gick att nå. Servern valde glödtången och flaskan behöll sitt vatten. Ett kast förbrukade en glöd. Gräset antändes och uppvinden på samma plats ökade från 0 till 9,2 m/s i provet. Det här provet mäter tillstånd och ljudhändelser. Kontrollera även handleden och redskapens lägen i bilderna `1_handbalg`, `1_flaska`, `2_glodtang` och `3_glod` vid nästa grafiska körning.
+The automated `lek` playtest ran against a local world in Godot 4.8 on Mac. All seven checks passed. The hand bellows worked without material. The brook was in reach and filled the bottle. The campfire was accessible. The server selected the ember tongs and the bottle retained its water. One throw used one ember. The grass ignited and the updraft there rose from 0 to 9.2 m/s in the test. This test measures state and audio events. On the next graphical run also check wrist and tool positions in `1_handbalg`, `1_flaska`, `2_glodtang` and `3_glod`.

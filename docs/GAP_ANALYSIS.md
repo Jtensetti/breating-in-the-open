@@ -1,111 +1,111 @@
-# Från fem skisser till spelprov
+# From five sketches to playtests
 
-**Baslinje [7984034](https://github.com/Jtensetti/breating-in-the-open/tree/7984034950e216e371e2e41ffa3c25b79e1d4538)** · Statisk granskning av standardgrenen vid förgreningen. Etapp 1 ändrar design och tillför separata modellstudier. Inga nya mekaniker i klient eller server har godkänts. Läs [GOAL](GOAL.md) innan ett arbete markeras klart.
+**Baseline [7984034](https://github.com/Jtensetti/breating-in-the-open/tree/7984034950e216e371e2e41ffa3c25b79e1d4538)** · Static review of the default branch at the point of branching. Stage 1 changes the design and adds separate model studies. No new mechanics in client or server have been approved. Read [GOAL](GOAL.md) before marking any work as done.
 
-**Historisk baslinje.** Kolumnen Nuläge avser koden i den länkade versionen. Reglerna för att lagra element i lungorna och förbruka en gemensam kraftreserv hör till det äldre försöket. För etapp 2 gäller [verktyg, källor och mängder i C-01](COMBAT.md), även för datorstyrda deltagare. Bevara de fem ursprungliga bilagorna för jämförelse.
+**Historical baseline.** The Current state column refers to the code in the linked version. The rules for storing elements in the lungs and spending a shared reserve of power belong to the older attempt. For stage 2, [tools, sources and quantities in C-01](COMBAT.md) apply, to computer-controlled participants too. Preserve the five original attachments for comparison.
 
-**Så läses tabellen.** Första två siffrorna anger bilaga, nästa tal rader i den uppladdade texten, med rubriken som rad 1. **Del** betyder att delar kan beläggas i kod. **Grund** betyder att en angränsande byggsten finns. **Öppet** betyder att jag inte funnit belägg för det efterfrågade utfallet. **Val** anger en avsiktlig skillnad. Alla rader saknar ännu mänskligt godkännande. Läs rader med flera krav var för sig vid prov.
+**How to read the table.** The first two digits give the attachment, the next numbers the lines in the uploaded text, with the heading as line 1. **Part** means that parts can be evidenced in code. **Basis** means that an adjacent building block exists. **Open** means that I have found no evidence of the requested outcome. **Choice** marks an intentional difference. All rows still lack human approval. Read rows with several requirements separately when testing.
 
-## Källor och företräde
+## Sources and precedence
 
-| Bilaga | Spår | Sakfråga |
+| Attachment | Track | Subject |
 |---|---|---|
-| 01 | C, P | Rollfrihet, fyra särpräglade spelstilar, verktyg och motspel |
-| 02 | S, W, L | Egna kulturer, fyrpartskrig, handelsbehov, klanens fysiska arbete |
-| 03 | V, G, P | Sex löften, tre höjder, kombinationer och spärrar mot övermakt |
-| 04 | C, M, S, D | Klättring, tamhet, skiftande lojalitet och den gemensamma kvällen |
-| 05 | M, B, I | Allt som rör sig, grepp, drag, tillit, rodeo och sköldfärd |
+| 01 | C, P | Freedom of role, four distinctive playstyles, tools and counterplay |
+| 02 | S, W, L | Cultures of our own, four-way war, need for trade, the clan's physical work |
+| 03 | V, G, P | Six promises, three heights, combinations and barriers against overwhelming power |
+| 04 | C, M, S, D | Climbing, taming, shifting loyalty and the evening together |
+| 05 | M, B, I | Everything that moves, grip, pull, trust, rodeo and shield riding |
 
-Bilagorna identifieras längst ned. Exemplen från andra spel har omsatts till egna varelser, platser och handlingar. Senare beslut ersätter tidigare där de krockar. Förklaringar finns under *Medvetna avvägningar*. Namn- och bildönskemålen tillkom efter bilagorna.
+The attachments are identified at the bottom. The examples from other games have been turned into creatures, places and actions of our own. Later decisions replace earlier ones where they clash. Explanations are found under *Deliberate trade-offs*. The naming and visual requests were added after the attachments.
 
-## 01 · Förmågor som ändrar en annan spelares val
+## 01 · Abilities that change another player's choices
 
-| Källa | Nuläge | Krav och prov som kan fälla designen |
+| Source | Current state | Requirement and test that can sink the design |
 |---|---|---|
-| 01.03–11 | Del · [utrustning](../server/src/hjarta.rs#L412) kan bytas utanför strid | P-02. Växla skolning i en by med tid och material. Behåll upptäckter och använd lånade redskap före examen. |
-| 01.13–18 | Del · [skydd, uppmärksamhet, parering](../karna/src/data.rs#L179-L197) | C-02. Locka en fiende, vinna ork med tajmat försvar och styra om anfallet. Missriktad reflex träffar något annat. |
-| 01.19–24 | Grund · reserv och styrka | C-03, C-06. Överladda och kyl staven. Flytta en ledare med stålfäste under ett utbrott. Vrid en annan metallkropp med samma metod. |
-| 01.25–30 | Grund · räckvidd och [äldre försök i luften](https://github.com/Jtensetti/breating-in-the-open/blob/7984034950e216e371e2e41ffa3c25b79e1d4538/server/src/sim.rs#L326-L337) | C-04. Båge, flerskott, svaga punkter, elementspetsar och lokalt fokus. En annan klient fortsätter sitt fall i vanlig tid. |
-| 01.31–36 | Del · [ångans varaktighet](../server/src/sim.rs#L177-L187) | C-05. Sikta kastet i motvind, återställ ork, motverka temperatur och ge högst ett tillfälligt hjärta. Ett felkast kan hjälpa fel sida. |
-| 01.37–45 | Grund · kort frysning | C-06. Spring Catch lagrar flera riktade stötar på ett föremål genom en fjädrande fånglina. Inget sådant grepp om en människa. Bryt en förvarnad attack eller returnera en projektil. |
-| 01.46 | Öppet · drag i lös metall | C-06. Iron Current flyttar en tunna. Jämför tappbart föremål, blottad sköld, hölstrat vapen och en frivilligt lämnad last. |
-| 01.47 | Del · [bärande is](../karna/src/kropp.rs#L349-L358) | C-06. Rime Lift höjer en flotte, spärrar ett skott, bär en person och kan brytas från sidan. |
-| 01.48 | Grund · knuff och luft | C-06. Burst Pod ger förvarning, flyttbar laddning och flera materialutfall. Testa även låg råskada i duell. |
-| 01.50–54 | Del · [utrustningsvärden](../karna/src/data.rs#L179-L201) | C-01, C-07. Två handlingar konkurrerar om den sista laddningen i kondensatorn. Tyngsta skydd leder en urladdning genom bäraren. |
-| 01.56–57 | Del · första regionala raiden | D-07. Åtta personer kyler smältverket, ändrar lastfördelning och evakuerar arbetarna. Högre vapenskada får aldrig ensam lösa förloppet. |
+| 01.03–11 | Part · [equipment](../server/src/hjarta.rs#L412) can be changed out of combat | P-02. Switch training in a village with time and materials. Keep discoveries and use borrowed tools before graduation. |
+| 01.13–18 | Part · [protection, attention, parrying](../karna/src/data.rs#L179-L197) | C-02. Lure an enemy, gain stamina with a timed defence and redirect the attack. A misdirected reflection hits something else. |
+| 01.19–24 | Basis · reserve and strength | C-03, C-06. Overload and cool the staff. Move a conductor with a steel attachment during an eruption. Twist another metal body with the same method. |
+| 01.25–30 | Basis · reach and [older attempts in the air](https://github.com/Jtensetti/breating-in-the-open/blob/7984034950e216e371e2e41ffa3c25b79e1d4538/server/src/sim.rs#L326-L337) | C-04. Bow, multishot, weak points, elemental tips and local focus. Another client continues its fall in normal time. |
+| 01.31–36 | Part · [duration of steam](../server/src/sim.rs#L177-L187) | C-05. Aim the throw in a headwind, restore stamina, counteract temperature and give at most one temporary heart. A bad throw can help the wrong side. |
+| 01.37–45 | Basis · brief freezing | C-06. Spring Catch stores several directed impacts on an object through a springy tether. No such hold on a person. Interrupt a telegraphed attack or return a projectile. |
+| 01.46 | Open · pull on loose metal | C-06. Iron Current moves a barrel. Compare a droppable object, an exposed shield, a holstered weapon and a load given up voluntarily. |
+| 01.47 | Part · [load-bearing ice](../karna/src/kropp.rs#L349-L358) | C-06. Rime Lift raises a raft, blocks a shot, carries a person and can be broken from the side. |
+| 01.48 | Basis · shove and air | C-06. Burst Pod gives warning, a movable charge and several material outcomes. Also test low raw damage in a duel. |
+| 01.50–54 | Part · [equipment values](../karna/src/data.rs#L179-L201) | C-01, C-07. Two actions compete for the last charge in the capacitor. The heaviest protection conducts a discharge through the wearer. |
+| 01.56–57 | Part · first regional raid | D-07. Eight people cool the smelting works, change the load distribution and evacuate the workers. Higher weapon damage must never solve the sequence by itself. |
 
-## 02 · Från fyra färger till olika anledningar att samarbeta
+## 02 · From four colours to different reasons to cooperate
 
-| Källa | Nuläge | Krav och prov |
+| Source | Current state | Requirement and test |
 |---|---|---|
-| 02.03–12 | Del · [fyra regioner](../karna/src/varld.rs#L18-L34) | S-01, L-03. Känn igen hem på arbete, material och lokal strid även utan färg eller namn. |
-| 02.13–18 | Grund · metall och basdelar | S-01, S-06. Bygg en hållbar front, skydda handelsvägen och pröva samma anläggning under ett åskväder. |
-| 02.19–24 | Grund · snabb förflyttning | S-01, C-08, I-04. Bakhåll och sabotage med tyst sele, förbjudet brygdrecept, höjd och terräng. En last avslöjar angriparna. |
-| 02.25–30 | Del · glidning | W-06, C-04. Himlens led ger faktisk uthållighet, spaning och skjutvinkel. En väg under tak ger skydd. |
-| 02.31–36 | Grund · vatten, råvaror, tung kropp | S-01, M-02. Prova gemensam bro, reglerad översvämning, ramning och kast från rörlig bärare. |
-| 02.37–39 | Del · [4 av 5 och 15 %](../karna/src/samhalle.rs#L71-L72) samt [skada](../server/src/sim.rs#L887) | S-04. Kontrollera bonuseffekt och markering vid 3 → 4 → 5 → 3. [Nuvarande karta](../spel/skript/karta.gd#L24-L28) visar ägare utan separat övermaktsljus. |
-| 02.40–41 | Del · [handel och rån](../server/src/hjarta.rs#L380-L392) | S-03–05. Frivilligt 20-minutersavtal, dubbla intressen och stöld som ändrar vägvillkor. Visa varför handel lönar sig. |
-| 02.43–47 | Grund · [bas mot resurser](../server/src/hjarta.rs#L445-L451) | S-06. Köp tomt, granska fri passage, res tält och gryta, bind ett djur. Avbryt före debitering. |
-| 02.48–49 | Del · [byggkostnad](../server/src/hjarta.rs#L454-L466) och [belägring](../karna/src/samhalle.rs#L113-L145) | S-05–06. Följ stock från yxhugg till grind. Belägra med motvikt, eld och lös metall. En stock som aldrig levererats får inte räknas. |
-| 02.51–55 | Grund · samverkande system | G-04, D-07, S-05. Följ samma metall genom en reaktion, ett redskapsbyte, en raid för åtta och ett handelsavtal. Jämför med blockerad väg. |
+| 02.03–12 | Part · [four regions](../karna/src/varld.rs#L18-L34) | S-01, L-03. Recognise a home by its work, material and local combat even without colour or name. |
+| 02.13–18 | Basis · metal and base parts | S-01, S-06. Build a durable front, protect the trade route and test the same structure during a thunderstorm. |
+| 02.19–24 | Basis · fast movement | S-01, C-08, I-04. Ambush and sabotage with a silent harness, a forbidden brewing recipe, height and terrain. A load gives the attackers away. |
+| 02.25–30 | Part · gliding | W-06, C-04. The sky trail gives real endurance, scouting and firing angles. A path under cover gives protection. |
+| 02.31–36 | Basis · water, raw materials, heavy body | S-01, M-02. Test a shared bridge, controlled flooding, ramming and throwing from a moving carrier. |
+| 02.37–39 | Part · [4 of 5 and 15%](../karna/src/samhalle.rs#L71-L72) and [damage](../server/src/sim.rs#L887) | S-04. Check bonus effect and marking at 3 → 4 → 5 → 3. The [current map](../spel/skript/karta.gd#L24-L28) shows owners without a separate light for dominance. |
+| 02.40–41 | Part · [trade and robbery](../server/src/hjarta.rs#L380-L392) | S-03–05. Voluntary 20-minute agreement, dual interests and theft that changes road conditions. Show why trade pays. |
+| 02.43–47 | Basis · [base in return for resources](../server/src/hjarta.rs#L445-L451) | S-06. Buy a plot, check free passage, put up a tent and pot, tie up an animal. Cancel before being charged. |
+| 02.48–49 | Part · [building cost](../server/src/hjarta.rs#L454-L466) and [siege](../karna/src/samhalle.rs#L113-L145) | S-05–06. Follow a log from axe stroke to gate. Besiege with counterweight, fire and loose metal. A log that was never delivered must not be counted. |
+| 02.51–55 | Basis · interacting systems | G-04, D-07, S-05. Follow the same metal through a reaction, a change of tools, a raid for eight and a trade agreement. Compare with a blocked road. |
 
-## 03 · Sex löften, tre lager, fem gränser och ett bortval
+## 03 · Six promises, three layers, five limits and one thing left out
 
-| Källa | Nuläge | Krav och prov |
+| Source | Current state | Requirement and test |
 |---|---|---|
-| 03.07–13 | Del · [utplacerade upptäckter](../server/src/innehall.rs#L13-L32) | V-01–03, W-12. En avstickare leder till nya mål, en oväntad lösning fungerar och fysisk förflyttning förändras av last och väder. |
-| 03.14–18 | Grund · utrustning och [första segern](../server/src/hjarta.rs#L362-L374) | V-04–06, P-03–05. Återberätta en räddning, känna igen ett förvärv och välja mellan två verkliga mål efter cykeln. |
-| 03.19–22 | Del · realtid och sikte | G-02, C-09. Ingen påtvingad rotation, pliktslakt, matpaus eller nivåmur. Prova samma resa med nybörjare och veteran. |
-| 03.23–33 | Del · [elva öar](../karna/src/varld.rs#L38-L43) och höjdregler | W-02, W-08. Trygg återkomst, pussel och synliga händelser nedanför ön. Försök föra skada över lagergränsen. |
-| 03.34–40 | Del · [zoner och styrka](../karna/src/strid.rs#L10-L43), [utbetalning](../server/src/hjarta.rs#L340-L353) | S-02, S-07. Märkt övergrepp ger begripligt jaktmål i hela världen. En medspelare kan inte tjäna på avtalade dödsfall. |
-| 03.41–45 | Del · [inverterad höjd](../karna/src/varld.rs#L166-L170), [mörker](../server/src/sim.rs#L286-L299), djupmaterial | W-02, P-01, S-02. Sänk tillgängligt maxliv, öppna nytt ljus och återställ vid tryckficka. Kodens mörkerskada på aktuellt liv bevisar inte detta. |
-| 03.46–53 | Del · [frysning och kross](../karna/src/kemi.rs#L119-L155) | C-07. Förbered, krossa och rädda. Jämför lätt och tung träff. I baslinjens frysta gren saknas kontroll av tyngd för multiplikatorn. |
-| 03.58–60 | Del · mat, kort frysning, äldre sätt att avfyra | C-04, C-09. 3 s mat, 30 s mättnad, dubbelt pris för luftskott, högst 0,5 s kontroll, även i kedja. |
-| 03.61–62 | Del · [ett motslag](../server/src/sim.rs#L402) | C-09, I-08. En följdattack förstärks. Dyr spets kräver en exponerad fog och raderar inget levande mål. |
-| 03.63 och 04.13 | Val · inga motorfordon | V-03, M-05. Djur, linor, medar och fysisk transport. Inga flygande automatvapen eller motorcyklar. |
+| 03.07–13 | Part · [placed discoveries](../server/src/innehall.rs#L13-L32) | V-01–03, W-12. A detour leads to new destinations, an unexpected solution works and physical movement is changed by load and weather. |
+| 03.14–18 | Basis · equipment and [the first victory](../server/src/hjarta.rs#L362-L374) | V-04–06, P-03–05. Retell a rescue, recognise how something was earned and choose between two real goals after the cycle. |
+| 03.19–22 | Part · real time and aiming | G-02, C-09. No forced rotation, obligatory slaughter, food pause or level wall. Test the same journey with a beginner and a veteran. |
+| 03.23–33 | Part · [eleven islands](../karna/src/varld.rs#L38-L43) and height rules | W-02, W-08. Safe return, puzzles and visible events below the island. Try to carry damage across the layer boundary. |
+| 03.34–40 | Part · [zones and strength](../karna/src/strid.rs#L10-L43), [payout](../server/src/hjarta.rs#L340-L353) | S-02, S-07. Marked abuse gives an understandable quarry across the whole world. A fellow player cannot profit from agreed deaths. |
+| 03.41–45 | Part · [inverted height](../karna/src/varld.rs#L166-L170), [darkness](../server/src/sim.rs#L286-L299), deep materials | W-02, P-01, S-02. Lower available maximum health, open new light and restore at a pressure pocket. The code's darkness damage to current health does not prove this. |
+| 03.46–53 | Part · [freezing and shattering](../karna/src/kemi.rs#L119-L155) | C-07. Prepare, shatter and rescue. Compare light and heavy hits. The baseline's frozen branch lacks a weight check for the multiplier. |
+| 03.58–60 | Part · food, brief freezing, older way of firing | C-04, C-09. 3 s food, 30 s satiety, double cost for shots in mid-air, at most 0.5 s control, even in a chain. |
+| 03.61–62 | Part · [one counterblow](../server/src/sim.rs#L402) | C-09, I-08. One follow-up attack is strengthened. An expensive tip requires an exposed joint and erases no living target. |
+| 03.63 and 04.13 | Choice · no motor vehicles | V-03, M-05. Animals, lines, runners and physical transport. No flying automatic weapons or motorcycles. |
 
-## 04 · En kväll med fyra vänner
+## 04 · An evening with four friends
 
-| Källa | Nuläge | Krav och prov |
+| Source | Current state | Requirement and test |
 |---|---|---|
-| 04.07–12 | Del · [stridsfaktor 0,55](../karna/src/kropp.rs#L148) | C-08. Regn, hopp, träff, väggskott, förlorat grepp och räddning. |
-| 04.13–17 | Del · djur har olika egenskaper | M-04, M-06. Första vildhästen, rädsla, avel, sandens dragdjur och två till tre vallare. Testa underlag som gör valet dåligt. |
-| 04.18–20 | Grund · [fem i närheten](../server/src/sim.rs#L457-L464), [timer](../server/src/sim.rs#L782) | M-03, M-05. Fem olika handlingar. Blacktide Courser kräver låg hälsa och kyld fog. Ingen äger den efter högst 180 s. |
-| 04.22–29 | Del · [sex par](../karna/src/samhalle.rs#L6-L72), [menyn](../spel/skript/menyer.gd#L495-L504) | S-02–04. Gränser 33/67 i regler och 30/60 i klient måste förenas. Vid 65 råder i dag olika besked. Ett rån från 90 ger 84 och ingen omedelbar brytning i baslinjen. |
-| 04.31–34 | Del · [mall 0](../karna/src/instans.rs#L16-L46) | D-02. Skydd, samtidiga pareringar och brända rankor. Mät var en missriktad stråle hamnar. |
-| 04.35 | Del · rörliga väggar | D-03. Mekanisk påverkan och vägbyte även när sällskapet är delat. |
-| 04.36 | Del · [vakter och larm](../server/src/sim.rs#L615-L640) | D-04. Mat, ljud, bjälkar och tio rörliga reservvakter. Larmet förändrar planlösningens risk. |
-| 04.37 | Del · mörker | D-05. Överlämna ljus, släck det, hitta en annan väg och få tillbaka det. |
-| 04.39–43 | Öppet som helhet | S-03, G-04, D-05. Blandad grupp, samtidiga bidrag, värdefullt byte och avtalsbrott vid återkomsten. Mät beslutet efter utgången. |
-| 04.01–05, 31–33 | Del · [fyra mindre och fem större mallar](../karna/src/instans.rs#L16-L132), [delad sköldlogik](../server/src/sim.rs#L796-L817) | D-01–12. Fjorton mindre utflykter och sju raider i målbilden. Skilda framgångsvillkor och gruppförsök vid båda storlekar. |
+| 04.07–12 | Part · [combat factor 0.55](../karna/src/kropp.rs#L148) | C-08. Rain, jumps, hits, shots from a wall, lost grip and rescue. |
+| 04.13–17 | Part · animals have different traits | M-04, M-06. The first wild horse, fear, breeding, the draught animals of the sand and two to three herders. Test ground that makes the choice a poor one. |
+| 04.18–20 | Basis · [five nearby](../server/src/sim.rs#L457-L464), [timer](../server/src/sim.rs#L782) | M-03, M-05. Five different actions. Blacktide Courser requires low health and a chilled joint. No one owns it after at most 180 s. |
+| 04.22–29 | Part · [six pairs](../karna/src/samhalle.rs#L6-L72), [the menu](../spel/skript/menyer.gd#L495-L504) | S-02–04. The limits 33/67 in the rules and 30/60 in the client must be reconciled. At 65 they currently give different answers. A robbery from 90 gives 84 and no immediate break in the baseline. |
+| 04.31–34 | Part · [template 0](../karna/src/instans.rs#L16-L46) | D-02. Protection, simultaneous parries and burnt vines. Measure where a misdirected beam ends up. |
+| 04.35 | Part · moving walls | D-03. Mechanical influence and changes of path even when the party is split. |
+| 04.36 | Part · [guards and alarm](../server/src/sim.rs#L615-L640) | D-04. Food, sound, beams and ten mobile reserve guards. The alarm changes the risk of the layout. |
+| 04.37 | Part · darkness | D-05. Hand over light, put it out, find another way and get it back. |
+| 04.39–43 | Open as a whole | S-03, G-04, D-05. Mixed group, simultaneous contributions, valuable loot and a breach of agreement on the return. Measure the decision after the exit. |
+| 04.01–05, 31–33 | Part · [four smaller and five larger templates](../karna/src/instans.rs#L16-L132), [shared shield logic](../server/src/sim.rs#L796-L817) | D-01–12. Fourteen smaller outings and seven raids in the target. Distinct conditions for success and group trials at both sizes. |
 
-**Teknisk spärr för utökningen.** [Sparformatet](../karna/src/proto.rs#L78) har plats för 16 markerade möten. Planen kräver 21. Testa också att en ny dungeon efter de fem gamla raiderna får rätt gruppstorlek, klassificering och belöning. Se [DUNGEONS](DUNGEONS.md) för prov med äldre sparfiler.
+**Technical barrier to the expansion.** The [save format](../karna/src/proto.rs#L78) has room for 16 marked encounters. The plan requires 21. Also test that a new dungeon after the five old raids gets the right group size, classification and reward. See [DUNGEONS](DUNGEONS.md) for tests with older save files.
 
-## 05 · Att faktiskt kunna pröva en idé
+## 05 · Actually being able to try an idea
 
-| Källa | Nuläge | Krav och prov |
+| Source | Current state | Requirement and test |
 |---|---|---|
-| 05.01–10 | Del · [explicita arter](../karna/src/data.rs#L81-L104) | M-02–04, B-02. Bärighet, vägran i motlut, flykt, tackling, simning och grepp ska fungera utifrån kroppen. |
-| 05.12–15 | Grund · passagerare och glidning | M-02–05. En vän balanserar och skjuter medan en annan rullar. Släde med tre medresenärer, sand, snö och frivilligt avhopp. |
-| 05.17–21 | Grund · [spelare följer en kropp](../server/src/sim.rs#L259-L269) | M-05. Sovande jätte med greppunkt, fem lokala positioner på en vandrande rygg och bogsering bakom ett dykande djur. |
-| 05.23–26 | Del · sköldfärd | M-05, I-03. Smältande sköldsula ger mätbar skillnad. Prova snö, sand, träff mot sköldmur och en fredad åskådare. |
-| 05.28–35 | Del · [tämjd art sparas](../server/src/hjarta.rs#L323) | M-06–08. Individ, vissling och begränsat grepp. Tappa kontakten, falla, återfå individen efter omstart. Vild ritt får aldrig bli permanent. |
+| 05.01–10 | Part · [explicit species](../karna/src/data.rs#L81-L104) | M-02–04, B-02. Load capacity, refusal on uphill slopes, flight, tackling, swimming and grip must work from the body. |
+| 05.12–15 | Basis · passengers and gliding | M-02–05. One friend balances and shoots while another rolls. Sled with three fellow travellers, sand, snow and voluntary jumping off. |
+| 05.17–21 | Basis · [player follows a body](../server/src/sim.rs#L259-L269) | M-05. Sleeping giant with a grip point, five local positions on a wandering back and being towed behind a diving animal. |
+| 05.23–26 | Part · shield riding | M-05, I-03. A melting shield sole makes a measurable difference. Test snow, sand, a hit against a shield wall and a protected bystander. |
+| 05.28–35 | Part · [tamed species is saved](../server/src/hjarta.rs#L323) | M-06–08. Individual, whistle and limited grip. Lose the connection, fall, recover the individual after a restart. A wild ride must never become permanent. |
 
-## Medvetna avvägningar
+## Deliberate trade-offs
 
-- **Skada och flygskytte.** Bilaga 03 beskriver dubbelt vid kross. C-07 prövar 2,5 från spelets befintliga regel och kräver en tung träff. Bilaga 01 ger tyngdlösa pilar i ett tidsfönster. C-04 begränsar den raka banan till de första 20 metrarna för att ge avlägsna mål motspel. En utmärkt medvindsled ger ytterligare fem meter enligt S-01.
-- **Fyra folk.** Ursprungens stridssätt fördelas över egna kulturer, lokal infrastruktur och fri skolning. Ingen enda etnicitet har monopol på exempelvis smygande eller läkekonst.
-- **Svek.** Den gemensamma kvällen kräver en politisk vändning. Lokal konflikt efter sigillbrott ersätter automatiskt världskrig efter varje rån. Skydd kvarstår tills gruppen faktiskt delas. Se S-03.
-- **Full risk i djupet.** I målbilden blir främmande allierade utanför grupp giltiga mål där enligt S-02. Den [befintliga regeln](../karna/src/strid.rs#L25-L34) ger allierade skydd. Detta är ett ändringsförslag som kräver tydlig förvarning och nytt prov.
-- **Rörlighet.** Små eller ovilliga kroppar kan vika sig, fly eller flytta ett lätt föremål i stället för en fullvuxen ryttare. Kontakt ska få följder. Ett osynligt artförbud underkänns.
-- **Ägande.** Självständig drift, äldre världar och åtkomst till alla upplevelser offline står kvar. Om en ny regel kräver andra människor måste en fungerande följeslagarlösning också visas.
-- **Tillkomna krav.** W-08–12 och T-01–05 ersätter den ändliga geografin som mål. A-01–07 gäller förlagor och modeller. N-01–04 styr alla nya namn. B-01–06 samt I-01–08 gör fältstudier och material till ett eget yrkesspår.
+- **Damage and mid-air shooting.** Attachment 03 describes double damage on a shatter. C-07 tests 2.5 from the game's existing rule and requires a heavy hit. Attachment 01 gives weightless arrows within a time window. C-04 limits the straight trajectory to the first 20 metres to give distant targets counterplay. A marked tailwind trail gives another five metres according to S-01.
+- **Four peoples.** The original fighting styles are spread across cultures of our own, local infrastructure and free training. No single ethnicity has a monopoly on, for example, stealth or healing.
+- **Betrayal.** The evening together requires a political turn. Local conflict after a broken seal replaces automatic world war after every robbery. Protection remains until the group actually splits. See S-03.
+- **Full risk in the deep.** In the target, unfamiliar allies outside the group become valid targets there according to S-02. The [existing rule](../karna/src/strid.rs#L25-L34) gives allies protection. This is a proposed change that requires clear warning and a new test.
+- **Movement.** Small or unwilling bodies can give way, flee or move a light object instead of a full-grown rider. Contact must have consequences. An invisible ban on a species fails.
+- **Ownership.** Independent operation, older worlds and access to all experiences offline remain. If a new rule requires other people, a working companion solution must be shown too.
+- **Added requirements.** W-08–12 and T-01–05 replace finite geography as the goal. A-01–07 concern reference images and models. N-01–04 govern all new names. B-01–06 and I-01–08 make field studies and materials a professional track of their own.
 
-## Källnycklar
+## Source keys
 
-SHA-256 för inskickade original. De fem texterna återges som granskningsbara krav ovan. Originalfilerna med externa figurer, namn och skisser följer inte med speldistributionen.
+SHA-256 for the submitted originals. The five texts are rendered as reviewable requirements above. The original files with external characters, names and sketches are not included in the game distribution.
 
-| Bilaga | SHA-256 |
+| Attachment | SHA-256 |
 |---|---|
 | 01 | `8f1b05a235bc46a07df2b977d77b53527293de53e1921518ada87441dde011c6` |
 | 02 | `551382fb284b4b600dc8201fda77c73865863f2065a421101bdf0f2ee015f606` |
@@ -113,6 +113,6 @@ SHA-256 för inskickade original. De fem texterna återges som granskningsbara k
 | 04 | `334e33bee07c7473b6726559974fe09f8355e5c9fc1399943962927d0c83820b` |
 | 05 | `62e66fd999c3d8d512323cc62d9e40159ea48268e5d2c33c0ac481da49221640` |
 
-## Etapp 1.5 · vad som fortfarande behöver bevisas
+## Stage 1.5 · what still needs to be proven
 
-[EC-01–14](EXPERIENCE_CONTRACTS.md) förbinder bilder och manus med de tidigare kraven. Samtliga luckor ovan behåller sin status tills ett versionsbundet spelprov säger annat. Planen för Windows, Linux, macOS och Steam tillkommer i [T-06](TEKNIK.md#t-06). Godots exportval, avsaknaden av en Mac-konfiguration och den separata lokala servern måste granskas tillsammans. Skilj i rapporten mellan filkontroll, startprov och verklig spelning.
+[EC-01–14](EXPERIENCE_CONTRACTS.md) connect pictures and scripts with the earlier requirements. All the gaps above keep their status until a version-bound playtest says otherwise. The plan for Windows, Linux, macOS and Steam is added in [T-06](TEKNIK.md#t-06). Godot's export options, the absence of a Mac configuration and the separate local server must be reviewed together. In the report, distinguish between file check, launch test and actual play.

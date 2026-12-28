@@ -1,47 +1,49 @@
-# Källor och licenser
+# Sources and licences
 
-**Skapat för spelet, i kod:** 3D-figurer, landskap, effekter, ljud, musik, texter, ikonen och kartan. Koden finns i `klient/src/` och `spel/`. Inget är hämtat från andra spel.
+**Created for the game, in code:** 3D characters, landscapes, effects, sound, music, text, the icon and the map. The code is in `klient/src/` and `spel/`. Nothing is taken from other games.
 
-**Illustrationer** i `spel/bilder/` skapades för spelet med OpenAI:s bildgenerator. Laddningsbilden, folkporträtten, föremålsikonerna och fälthandboken används av Godot via `spel/skript/menyer.gd` och `bilder.gd`.
+**Illustrations** in `spel/bilder/` were created for the game with OpenAI's image generator. The loading image, the portraits of the peoples, the item icons and the field guide are used by Godot through `spel/skript/menyer.gd` and `bilder.gd`.
 
-**Typsnitt**
+**Fonts**
 
-| Fil | Upphov | Licens |
+| File | Author | Licence |
 |---|---|---|
-| Inter-Medium.otf, Inter-Bold.otf | The Inter Project Authors | SIL Open Font License 1.1, `licenser/Inter.txt` |
-| Caladea-Bold.ttf | Carolina Giovagnoli och Andrés Torresi för Huerta Tipográfica | SIL Open Font License 1.1, `licenser/Caladea.txt` |
+| Inter-Medium.otf, Inter-Bold.otf | The Inter Project Authors | SIL Open Font License 1.1, `licenses/Inter.txt` |
+| Caladea-Bold.ttf | Carolina Giovagnoli and Andrés Torresi for Huerta Tipográfica | SIL Open Font License 1.1, `licenses/Caladea.txt` |
 
-**Program**
+**Software**
 
-| Del | Licens |
+| Component | Licence |
 |---|---|
 | Godot 4.8 | MIT |
-| godot-rust (`godot` och dess delar) | MPL 2.0, oförändrad. Källkod: github.com/godot-rust/gdext |
-| SQLite (via `rusqlite`) | Allmän egendom, `rusqlite` är MIT |
-| Övriga Rust-bibliotek i `Cargo.lock` | MIT, Apache 2.0, BSD-3-Clause (`ed25519-dalek`), Zlib, Unlicense eller Unicode-3.0 |
+| godot-rust (`godot` and its components) | MPL 2.0, unmodified. Source code: github.com/godot-rust/gdext |
+| SQLite (via `rusqlite`) | Public domain, `rusqlite` is MIT |
+| Other Rust libraries in `Cargo.lock` | MIT, Apache 2.0, BSD-3-Clause (`ed25519-dalek`), Zlib, Unlicense or Unicode-3.0 |
 
-**Skills för utvecklingen** i `.claude/skills/`: github.com/gamedev-skills/awesome-gamedev-agent-skills. De följer inte med i spelet.
+**Development skills** in `.claude/skills/`: github.com/gamedev-skills/awesome-gamedev-agent-skills. They are not shipped with the game.
 
-## Veyr · Illustrations- och modellstudier
+## Veyr · Illustration and model studies
 
-Följande är framtaget för projektets designarbete. Filerna ligger utanför Godots spelprojekt i `spel/`. De tillför inga externa texturer, typsnitt, ljud eller musik.
+The following was produced for the project's design work. The files are outside Godot's game project in `spel/`. They add no external textures, fonts, sounds or music.
 
-| Innehåll | Ursprung och användning |
+| Content | Origin and use |
 |---|---|
-| [Kite's End](docs/art/kites-end.webp), [de fyra rollerna](docs/art/roles.webp), [Pibble och Bellowram](docs/art/bestiary.webp), [de tre lagren](docs/art/layers.webp) | Nya illustrationer skapade med OpenAI:s bildgenerator för denna design. Förlagorna i [ART_DIRECTION](docs/ART_DIRECTION.md) beskriver bildval. Inga resurser från förlagorna ingår. |
-| [Godot-studien](design/veyr-study/), Pibble.glb och TheTuningGate.glb | Egna geometrier och material skapade för Veyr i models.gd och exporterade med Godot 4.8. Inga tredjepartsmodeller eller externa tillägg. |
-| [Modelljämförelsen](docs/art/geometry.webp) | Rendering av projektets båda GLB-filer i Blender, var och en i sin skala. |
+| [Kite's End](docs/art/kites-end.webp), [the four roles](docs/art/roles.webp), [Pibble and Bellowram](docs/art/bestiary.webp), [the three layers](docs/art/layers.webp) | New illustrations created with OpenAI's image generator for this design. The references in [ART_DIRECTION](docs/ART_DIRECTION.md) describe visual choices. No assets from the references are included. |
+| [The Godot study](design/veyr-study/), Pibble.glb and TheTuningGate.glb | Original geometry and materials created for Veyr in models.gd and exported with Godot 4.8. No third-party models or external add-ons. |
+| [The model comparison](docs/art/geometry.webp) | Rendering of the project's two GLB files in Blender, each at its own scale. |
 
-Studierna är projektets eget arbetsmaterial. Ingen separat tredjepartslicens eller ny generell distributionslicens har lagts till genom denna etapp.
+The studies are the project's own working material. No separate third-party licence or new general distribution licence has been added through this stage.
 
-## Etapp 1.5
+## Stage 1.5
 
-De 72 originalillustrationerna i [docs/plates](docs/plates/) skapades med OpenAI:s bildgenerator för Veyr. Arton bildark med fyra kompositioner vardera delades upp och sparades som separata WebP-filer. [Bildmanuset](docs/STORYBOARD.md) beskriver val, avvikelser och funktion. De åtta dokumenten och [albumet](design/veyr-boards.html) är framtagna med AI-stöd. Albumet återanvänder bildfilerna lokalt. Ingen ny musik, röstinspelning, speltextur eller extern modell ingår i 1.5. Särredovisa arbetsmaterial och det som faktiskt följer med spelet inför ett butikssläpp.
+The 72 original illustrations in [docs/plates](docs/plates/) were created for Veyr with OpenAI's image generator. Eighteen image sheets with four compositions each were split up and saved as separate WebP files. The [storyboard](docs/STORYBOARD.md) describes choices, deviations and function. The eight documents and the [album](design/veyr-boards.html) were produced with AI support. The album reuses the image files locally. No new music, voice recording, game texture or external model is included in 1.5. Account separately for working material and what actually ships with the game before any store release.
 
-## Etapp 1.5.1
+## Stage 1.5.1
 
-[Modellarkivet](design/veyr-kit/) innehåller originalgeometri och vertexfärger framtagna med AI-stöd för Veyr. [Människorna](design/veyr-kit/people/people.py), [djuren](design/veyr-kit/fauna/build.py) och [föremålen](design/veyr-kit/props/build.py) byggdes i Blender 4.3.2. De 39 GLB-filerna och fem renderingarna i [renders](design/veyr-kit/renders/) använder dessa modeller. Ingen extern spelmodell, ljudfil eller textur ingår. Det fristående arkivet använder Godot 4.8 och systemtypsnitt. [Paketverktygen](tools/desktop/) inkluderar varken någon Steam-SDK eller Apples byggverktyg.
+The [model archive](design/veyr-kit/) contains original geometry and vertex colours produced with AI support for Veyr. The [people](design/veyr-kit/people/people.py), [animals](design/veyr-kit/fauna/build.py) and [props](design/veyr-kit/props/build.py) were built in Blender 4.3.2. The 39 GLB files and five renderings in [renders](design/veyr-kit/renders/) use these models. No external game model, sound file or texture is included. The standalone archive uses Godot 4.8 and system fonts. The [packaging tools](tools/desktop/) include neither a Steam SDK nor Apple's build tools.
 
-## Etapp 2
+## Stage 2
 
-De åtta rekvisitamodellerna i `spel/verkstad/` är spelkopior ur projektets eget `design/veyr-kit/`. Även invånare, djur och utrustning i `klient/src/kit.rs` utgår från samma arkiv. Byarna, träden, klockorna, seglen och gjuteriets mekanik byggs med projektets kod. Delar av kod, verktyg och granskning i denna etapp har tagits fram med Codex och Claude Code. De konstnärliga förebilderna är referenser. Inga modeller eller inspelningar ur dem ingår.
+The original eight prop models in `spel/verkstad/` are game copies from the project's own `design/veyr-kit/`. The residents, animals and equipment in `klient/src/kit.rs` are also based on the same archive. The villages, trees, bells, sails and foundry mechanics are built with the project's code. Parts of the code, tools and review in this stage were produced with Codex and Claude Code. The artistic influences are references. No models or recordings from them are included.
+
+The harbour signal lantern in `spel/verkstad/Signal.glb` was modelled for Veyr with Sculta. Its source is `design/verkstad/Signal.sculta`.

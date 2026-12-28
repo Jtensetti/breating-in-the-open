@@ -52,7 +52,7 @@ func _ready() -> void:
 				if choices[section][i].get_file().get_basename().to_lower() == target:
 					_choose(section, i)
 					return
-		push_warning("Okänd modell %s" % target)
+		push_warning("Unknown model %s" % target)
 	_next_group(1)
 
 
@@ -137,7 +137,7 @@ func _choose(section: int, index: int) -> void:
 	if document.append_from_file(path, state) == OK:
 		figure = document.generate_scene(state) as Node3D
 	if not figure:
-		_error("Kunde inte läsa " + path.get_file())
+		_error("Could not read " + path.get_file())
 		return
 	add_child(figure)
 	for part: Node3D in figure.find_children("*", "Node3D", true, false):
@@ -161,7 +161,7 @@ func _choose(section: int, index: int) -> void:
 					started = true
 				bounds = bounds.expand(vertex)
 	if not started or bounds.size.length() < 0.001:
-		_error("Ingen synlig geometri i " + path.get_file())
+		_error("No visible geometry in " + path.get_file())
 		return
 	extent = bounds.size
 	figure.position -= Vector3(bounds.get_center().x, bounds.position.y, bounds.get_center().z)

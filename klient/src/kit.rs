@@ -6,6 +6,9 @@ use karna::data::Sort;
 use karna::{Vec3, vec3};
 use serde_json::Value;
 
+mod hantverkare;
+pub use hantverkare::{bybo, namngiven as hantverkare};
+
 pub const PIBBLE: u32 = 410;
 const TRAVELER: &[u8] = include_bytes!("../../design/veyr-kit/people/Traveler.glb");
 const PEOPLE: [&[u8]; 5] = [
@@ -64,7 +67,7 @@ pub fn nat(nyckel: u32) -> Option<Nat> {
         ))),
         PIBBLE => Some(pibble()),
         SADEL => Some(sadel()),
-        _ => None,
+        _ => hantverkare::nat(k, niva == 2),
     }
 }
 
@@ -855,6 +858,22 @@ mod tests {
             }
             if k == PIBBLE {
                 assert!(max <= 0.35 && min.abs() < 0.01);
+            }
+        }
+    }
+    #[test]
+    fn hantverkare_delar_dockans_grepp() {
+        let (forsta, _) = hantverkare("Iven Pike").unwrap();
+        for k in forsta..forsta + (karna::uppdrag::alla().len() as u32 - 6) {
+            for lod in [0, 2000] {
+                let n = nat(lod + k).unwrap();
+                for (ben, s) in [(33., 1.), (34., -1.)] {
+                    let avst = (0..n.p.len())
+                        .filter(|&i| n.uv[i][0] == ben)
+                        .map(|i| n.p[i].distance(sida(GREPP, s)))
+                        .fold(f32::MAX, f32::min);
+                    assert!(avst < 0.06, "{k}: grepp {avst}");
+                }
             }
         }
     }

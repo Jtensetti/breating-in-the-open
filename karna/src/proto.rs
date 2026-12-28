@@ -6,7 +6,7 @@ use crate::samhalle::{Belagring, Brott, Vindpelare};
 use glam::{Vec2, Vec3, vec2, vec3};
 use serde::{Deserialize, Serialize};
 
-pub const VERSION: u16 = 3;
+pub const VERSION: u16 = 4;
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub enum FranKlient {
@@ -14,6 +14,8 @@ pub enum FranKlient {
     /// Ta med en karaktär från en annan värld. Bara om serverägaren tillåter det.
     Importera { namn: String, nyckel: String, data: Vec<u8> },
     Kmd(Kmd),
+    /// Optional birthplace for a new character. Append to keep existing packet tags stable.
+    StartAt { namn: String, nyckel: String, version: u16, origin: u8 },
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Kanal { Nara, Folk, Grupp, Klan, Varlden, Viska }
@@ -35,6 +37,7 @@ pub enum Kmd {
     VaknaUpp, Exportera,
     /// Klienten är redo att byta till den nya servern.
     Framme,
+    Arbete { nr: u8, svar: crate::uppdrag::Svar },
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -58,6 +61,7 @@ pub enum TillKlient {
     Nej(String),
     Back(crate::back::Back),
     RensaFalt,
+    Journal(crate::uppdrag::Journal),
     Mote(Box<crate::mote::Mote>),
 }
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -88,7 +92,7 @@ impl JagMer {
     pub fn part(&self, id: u64, nu: f64) -> Option<crate::strid::Part> { self.valt.then(|| crate::strid::Part { folk: self.folk, grupp: self.gruppid, klan: self.klan, styrka: self.styrka(), markt: self.brott.markt(nu), duell: self.duell, id }) }
 }
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
-pub struct VarldMer { pub klapp: Option<bool>, pub par: [f32; 6], pub vindpelare: [Vindpelare; 5], pub vackta: [bool; 4], pub gap: bool, pub utandning: bool, pub overmakt: Option<u8>, pub cykel: u32, pub baser: Vec<(u32, String, Vec2, Option<Belagring>)>, pub inloggade: u32 }
+pub struct VarldMer { #[serde(default)] pub fyrar: Vec<u8>, pub klapp: Option<bool>, pub par: [f32; 6], pub vindpelare: [Vindpelare; 5], pub vackta: [bool; 4], pub gap: bool, pub utandning: bool, pub overmakt: Option<u8>, pub cykel: u32, pub baser: Vec<(u32, String, Vec2, Option<Belagring>)>, pub inloggade: u32 }
 
 /// Hela den egna kroppen, skickas i varje läge så att klienten kan rätta sin förutsägelse.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]

@@ -1,47 +1,62 @@
-# Driv din egen värld
+# Host your own world
 
-Du behöver ingen från oss för det här. Programmet `server` följer med spelet, och hela källkoden finns i förrådet.
+The game includes the `server` executable. You can run it independently. The repository contains the full source code.
 
-## Hemma
-Välj **Spela ensam** i menyn, så startar spelet servern åt dig. Den lyssnar bara på din dator och behöver inget internet.
-Världen ligger i en enda fil, `min.varld`, i spelets datamapp. Kopiera filen så har du en säkerhetskopia.
+## At home
 
-## För vänner eller för alla
+Choose the solo option in the game menu. The game starts the server on your computer. It listens locally and needs no internet connection.
+
+Your world lives in `min.varld` in the game's data folder. The filename stays the same for compatibility with existing profiles. Close the world before copying the file, or use the SQLite backup command below.
+
+## Hosting for friends or the public
+
+Replace the example address with your public hostname.
+
+```sh
+./server world --public play.example.org --file shared.varld --port 7777
 ```
-./server varld --publik din.adress.se --fil var.varld --port 7777
-```
-Öppna UDP 7777 och 7778 i brandväggen. Port 7777 TCP är för serverns egna processer och ska **inte** öppnas. Spelarna skriver `din.adress.se:7777` i menyn.
 
-| Val | Betyder |
+Allow UDP ports 7777 and 7778 through the firewall. **Keep TCP port 7777 private.** Server processes use it to communicate. Players enter `play.example.org:7777` in the menu.
+
+| Option | Effect |
 |---|---|
-| `--publik adress` | Adressen som spelarna når |
-| `--noder 4` | Fyra världsprocesser på samma dator. Börja med en per processorkärna |
-| `--import` | Ta emot karaktärsfiler. Av i öppna världar, eftersom en fil går att ändra |
-| `--tak 200` | Frivilligt tak för antalet spelare. Utan valet finns inget tak |
+| `--public ADDRESS` | The address players can reach |
+| `--nodes 4` | Run four world processes on one computer. Start with one per CPU core. |
+| `--import` | Allow character imports. Public worlds disable imports by default because players control their own files. |
+| `--no-import` | Disable character imports explicitly. |
+| `--limit 200` | Set an optional population limit. Omit it to run without a configured cap. |
 
-## Flera datorer
-En dator kör *hjärtat*, som äger karaktärer, saker och kartan över världen. De andra kör världsprocesser. Världen delas mellan dem efter var spelarna är, och delas om när belastningen ändras.
+## Using several computers
 
-Alla datorer måste nå varandra på ett **eget, skyddat nät** (till exempel WireGuard eller en molnleverantörs privata nät). Trafiken mellan processerna är inte krypterad.
+One computer runs the *coordinator*, which owns characters, items and the world ownership map. The others run *nodes*. The coordinator distributes the world according to player locations and adjusts the distribution as load changes.
 
-På hjärtat, med adressen 10.0.0.1 på det egna nätet:
-```
-./server hjarta --port 7777 --intern 10.0.0.1 --fil var.varld
-```
-På varje annan dator, här 10.0.0.2:
-```
-./server nod --hjarta 10.0.0.1:7777 --port 7778 --intern 10.0.0.2 --publik varld2.din.adress.se
-```
-Kör gärna flera `nod` på samma dator, med varsin port. Du kan starta och stänga dem medan folk spelar: nya får genast en del av världen, och försvinner en tar de andra över. Spelarna där loggas in igen av sig själva, och inget de äger går förlorat.
+All computers must reach one another on a **protected private network**, such as WireGuard or a cloud provider's private network. Traffic between processes is unencrypted.
 
-Öppna UDP-portarna för alla `nod` och för hjärtat. Håll TCP-portarna inne på det egna nätet.
+Run this on the coordinator at private address 10.0.0.1.
 
-## Säkerhetskopia och kontroll
+```sh
+./server coordinator --port 7777 --private 10.0.0.1 --file shared.varld
 ```
-sqlite3 var.varld ".backup kopia.varld"
-./server revision --fil kopia.varld
-```
-Revisionen räknar igenom bokföringen: allt som finns ska ha kommit någonstans ifrån.
 
-## Bygg själv
-`tools/bygg.sh` bygger allt för Linux och Windows. `tools/verify.sh` provar allt.
+Run a node on each other computer, using its own addresses. This example uses 10.0.0.2.
+
+```sh
+./server node --coordinator 10.0.0.1:7777 --port 7778 --private 10.0.0.2 --public node2.example.org
+```
+
+You can run several nodes on one computer with a separate port for each. Start and stop them while people play. New nodes take a share of the world immediately. If one disappears, the others take over. Affected players reconnect automatically and keep their possessions.
+
+Allow the coordinator and every node to receive traffic on their UDP ports. Restrict their TCP ports to the private network.
+
+## Back up and check a world
+
+```sh
+sqlite3 shared.varld ".backup backup.varld"
+./server audit --file backup.varld
+```
+
+The audit checks the ledger to verify that everything in the world has a recorded source.
+
+## Build from source
+
+`tools/bygg.sh` builds the Linux and Windows packages. `tools/verify.sh` runs the verification suite.

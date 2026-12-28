@@ -1,20 +1,20 @@
-# Veyr · Modellarkiv 1.5.1
+# Veyr · Model archive 1.5.1
 
-[![Sexton djur i Veyr, renderade från GLB](renders/fauna.webp)](fauna/README.md)
+[![Sixteen animals of Veyr, rendered from GLB](renders/fauna.webp)](fauna/README.md)
 
-**39 nya modeller** i ett fristående Godot 4.8-projekt. Klicka på en bild för att gå till mått, delar, rörelser och källkod. Renderingar från Blender visar geometri och färg i studioljus. Kameran i det riktiga spelet, terrängen, atmosfären och skuggorna behöver egna prov.
+**39 new models** in a standalone Godot 4.8 project. Click an image to go to dimensions, parts, movements and source code. Renderings from Blender show geometry and colour in studio light. The camera in the real game, the terrain, the atmosphere and the shadows need tests of their own.
 
-| Samling | GLB | Fästen | Prova först |
+| Collection | GLB | Attachments | Try first |
 |---|---:|---:|---|
-| [Människor](people/README.md) | 11 | 22 | Jämför de fyra utrustningarna mot [H](../../docs/STORYBOARD.md#h) och flytta en lykta mellan händer. |
-| [Djur](fauna/README.md) | 16 | 28 | Ställ resenärens mått mot Orrumbels rygg. Kontrollera de två hornens frigång på Bellowram. [I](../../docs/STORYBOARD.md#i) |
-| [Föremål](props/README.md) | 12 | 40 | Flytta kläppen vid upphängningen. Följ mjölet från säckens söm till gallret. [B–D](../../docs/STORYBOARD.md#b) |
+| [People](people/README.md) | 11 | 22 | Compare the four sets of equipment against [H](../../docs/STORYBOARD.md#h) and move a lantern between hands. |
+| [Animals](fauna/README.md) | 16 | 28 | Set the traveller's dimensions against Orrumbel's back. Check the clearance of Bellowram's two horns. [I](../../docs/STORYBOARD.md#i) |
+| [Props](props/README.md) | 12 | 40 | Move the clapper at its suspension. Follow the flour from the seam of the sack to the grate. [B–D](../../docs/STORYBOARD.md#b) |
 
-De två tidigare modellerna [Pibble och The Tuning Gate](../veyr-study/) är kvar i sin egen studie. De räknas inte in i de 39. SkyBell är en separat mindre klocka för att undersöka fästen och kontakt. Behåll portens egna mått.
+The two earlier models, [Pibble and The Tuning Gate](../veyr-study/), remain in their own study. They are not counted among the 39. SkyBell is a separate, smaller bell for investigating attachments and contact. Keep the gate's own dimensions.
 
-## Se modellerna
+## View the models
 
-Kör från repots rot med Godot 4.8 på sökvägen eller öppna [project.godot](project.godot) i redigeraren och tryck F5. Det behövs ingen server, ingen Rust-kompilering och inga tillägg. Galleriet läser GLB direkt från disken.
+Run from the repo root with Godot 4.8 on the path, or open [project.godot](project.godot) in the editor and press F5. No server, Rust compilation or add-ons are needed. The gallery reads GLB straight from disk.
 
 ```sh
 godot --path design/veyr-kit
@@ -22,43 +22,43 @@ godot --path design/veyr-kit -- --model Orrumbel --sockets --still
 godot --path design/veyr-kit -- --model Weaver --clean
 ```
 
-| Handling | Kontroll |
+| Action | Control |
 |---|---|
-| Byt samling och modell | 1, 2, 3 eller Tab. Klicka på ett namn, eller byt med Q/E och upp/ned. Rulla över namnlistan för att visa fler. |
-| Undersök kontur och höjd | Dra med vänster musknapp eller använd vänster/höger. W/S lutar. Dra med höger- eller mittknapp för att flytta. Hjul eller +/− zoomar. R återställer. |
-| Läs fästen och storlek | F visar fästena. Måtten är bredd, höjd och djup i meter i grundposen. Arkivet ramar in varje kropp för sig. Använd skalstocken när två kroppar jämförs. |
-| Vila, ren bild, avsluta | Mellanslag växlar mellan grundpose och vilorörelse för djur och människor. H visar eller döljer gränssnittet. Esc lämnar ren visning eller avslutar. |
+| Switch collection and model | 1, 2, 3 or Tab. Click a name, or switch with Q/E and up/down. Scroll over the list of names to show more. |
+| Examine outline and height | Drag with the left mouse button or use left/right. W/S tilts. Drag with the right or middle button to pan. Wheel or +/− zooms. R resets. |
+| Read attachments and size | F shows the attachments. The dimensions are width, height and depth in metres in the base pose. The archive frames each body individually. Use the scale bar when comparing two bodies. |
+| Rest, clean image, quit | Space switches between base pose and idle movement for animals and people. H shows or hides the interface. Esc leaves the clean view or quits. |
 
-[![Ward, Weaver, Windshot, Steamer och Mara Finch](renders/people0.webp)](people/README.md)
-[![Nella Voss, Bram Oakes, Edda Quill, Tallis Reed och Edwin Rook](renders/people1.webp)](people/README.md)
+[![Ward, Weaver, Windshot, Steamer and Mara Finch](renders/people0.webp)](people/README.md)
+[![Nella Voss, Bram Oakes, Edda Quill, Tallis Reed and Edwin Rook](renders/people1.webp)](people/README.md)
 
-## Från bild till scen
+## From image to scene
 
-| Spelprov | Sätt fram | Kontrollera också |
+| Game test | Set out | Also check |
 |---|---|---|
-| EC-01–02 · SC-01–03 | Traveler, MaraFinch, AppleStall, WindSail, SkyBell. Hämta Pibble separat. | Släpp ett äpple i förtid. En kropp kan skymma utsikten eller hindra ett slag. |
-| EC-03 · SC-04–05 | Brindlehorn, RoadBasket, NellaVoss, FlourSack, BrokenCart | Kontrollera bärläge, vagnens lösa hjul, säckens Spill och öppen väg genom vinddraget. |
-| EC-04–05 · SC-08, 10, 12 | EddaQuill, FerryChair, TallisReed, RedLantern, Bellowram | Både handsignalen och överlämningen måste gå att se även om en person redan har ett verktyg. |
-| EC-08 · SC-14 | BramOakes, BrokenCart, SealedCrate | Visa ett brott vid BreakPoint först efter rätt besked. En lös hjulaxel räcker aldrig för att bevisa svek. |
-| EC-09–11 · SC-15, 17–18 | SurveyPipes, CopperBasin, LongTable, EdwinRook | Färre än fyra arbetande rör, tom skål, ledig plats. Låt det gå att vända innan måltiden. |
+| EC-01–02 · SC-01–03 | Traveler, MaraFinch, AppleStall, WindSail, SkyBell. Fetch Pibble separately. | Drop an apple too early. A body can block the view or obstruct a strike. |
+| EC-03 · SC-04–05 | Brindlehorn, RoadBasket, NellaVoss, FlourSack, BrokenCart | Check the carrying position, the cart's loose wheel, the sack's Spill and a clear path through the draught. |
+| EC-04–05 · SC-08, 10, 12 | EddaQuill, FerryChair, TallisReed, RedLantern, Bellowram | Both the hand signal and the handover must be visible even if a person is already holding a tool. |
+| EC-08 · SC-14 | BramOakes, BrokenCart, SealedCrate | Show a break at BreakPoint only after the right message. A loose wheel axle is never enough to prove betrayal. |
+| EC-09–11 · SC-15, 17–18 | SurveyPipes, CopperBasin, LongTable, EdwinRook | Fewer than four working pipes, an empty bowl, a vacant place. Make it possible to turn back before the meal. |
 
-[![Tolv föremål med fästen för händer, last och miljö](renders/props.webp)](props/README.md)
+[![Twelve props with attachments for hands, loads and environment](renders/props.webp)](props/README.md)
 
-## Koppla ett utseende till klienten
+## Connect an appearance to the client
 
-[Modellkatalogen](catalog.json) binder sökväg till originalfilens SHA-256, trianglar, namngivna fästpunkter, relevant spelregel och en bild att jämföra stämning eller funktion med. Bilden i `context_plate` kan visa miljön där en art prövas. `name` är modellens tekniska namn, inte en översättningstabell. Exempelvis skriver spelet **Cradle Ray**. Ett tomt `mount_kind` ger ingen ny post i serverns register.
+The [model catalogue](catalog.json) ties a path to the original file's SHA-256, triangles, named attachment points, the relevant game rule and an image for comparing mood or function. The image in `context_plate` can show the environment where a species is tested. `name` is the model's technical name, not a display-name table. The game, for example, writes **Cradle Ray**. An empty `mount_kind` creates no new entry in the server's register.
 
-- [modeller.rs](../../klient/src/modeller.rs) bygger i dag nät i Rust. Behåll det befintliga alternativet i en jämförelse. För en närbild kan du importera en vald GLB under Godots spelrot och instansiera en PackedScene under en separat utseendenod. Återanvänd samma inlästa resurs och ge varje kropp en egen instans. Kopiera aldrig arkivets project.godot över spelets.
-- De fyra provbärarna motsvarar klädval 1 Ward, 2 Weaver, 3 Windshot och 4 Steamer. Traveler kan prövas som vardagsklädsel 0. De sju tidigare sorterna 10–16 kopplas enligt [M-01](../../docs/MOUNTS.md#m-01). Behåll de numeriska värdena när filnamnen byts. Spelarens identitet, kropp och skolning beslutas på annat håll.
-- En enhet är en meter. +Y uppåt, +Z framåt, lägsta punkt vid noll. Vrid utseendenoden ett halvt varv runt Y för en bärare som går mot −Z. Låt serverns transform och kollisionsvolym vara kvar på föräldern. Bevara `COLOR_0`. Undvik dubbla transformuppdateringar i både rörelsekod och animationskod.
-- Kropparna har stela leder. 27 har korta provrörelser med absolut tid. De 12 föremålen är statiska med namngivna delar. Riggar med vikter, gång och strid, kontakt mot mark, tyg, LOD, kollision och beteenden återstår. Mät särskilt antalet anrop för alla små nät hos 200 deltagare. [A-07](../../docs/ART_DIRECTION.md) avgör om formen duger i spel.
+- [modeller.rs](../../klient/src/modeller.rs) currently builds meshes in Rust. Keep the existing alternative in a comparison. For a close-up, you can import a chosen GLB under Godot's game root and instantiate a PackedScene under a separate appearance node. Reuse the same loaded resource and give each body its own instance. Never copy the archive's project.godot over the game's.
+- The four test wearers correspond to clothing choices 1 Ward, 2 Weaver, 3 Windshot and 4 Steamer. Traveler can be tested as everyday clothing 0. The seven earlier kinds 10–16 are connected according to [M-01](../../docs/MOUNTS.md#m-01). Keep the numeric values when the file names change. The player's identity, body and training are decided elsewhere.
+- One unit is one metre. +Y up, +Z forward, lowest point at zero. Turn the appearance node half a turn around Y for a wearer walking towards −Z. Leave the server's transform and collision volume on the parent. Preserve `COLOR_0`. Avoid duplicate transform updates in both movement code and animation code.
+- The bodies have rigid joints. 27 have short test movements using absolute time. The 12 props are static with named parts. Weighted rigs, walking and combat, ground contact, cloth, LOD, collision and behaviours remain. In particular, measure the number of calls for all the small meshes with 200 participants. [A-07](../../docs/ART_DIRECTION.md) decides whether the form is good enough in play.
 
-### Lykta från en hand till en annan
+### A lantern from one hand to another
 
-[attachment.gd](attachment.gd) riktar in ett lokalt handtag i ett tomt fäste. [try_grip.gd](try_grip.gd) använder riktiga PackedScene-instanser av Traveler och RedLantern. Provet försöker lämna över till en upptagen hand, försöker sedan med en ledig och kontrollerar att lyktan stannar i samma världsläge när den släpps. Den visuella demonstrationen körs utan ägarbyte i något spel.
+[attachment.gd](attachment.gd) aligns a local handle with an empty attachment. [try_grip.gd](try_grip.gd) uses real PackedScene instances of Traveler and RedLantern. The test tries to hand over to an occupied hand, then tries a free one and checks that the lantern stays in the same world position when released. The visual demonstration runs without a change of ownership in any game.
 
 ```gdscript
-# Inuti en Node3D i arkivet. Alla instanser ligger redan i trädet.
+# Inside a Node3D in the archive. All instances are already in the tree.
 const Grip := preload("res://attachment.gd")
 
 func show_pickup(traveler: Node3D, lantern: Node3D) -> bool:
@@ -67,9 +67,9 @@ func show_pickup(traveler: Node3D, lantern: Node3D) -> bool:
     return Grip.connect_visual(lantern, handle, palm)
 ```
 
-Slå upp fästena en gång per modell. Prova andra orienteringar och kontrollera fingrar mot bygel. I spel måste avstånd, tillåtelse och last vara avgjorda före överlämning. Låt simuleringen ge hastighet och ägare vid släpp. Ett fäste i galleriet ger ingen sådan behörighet.
+Look up the attachments once per model. Try other orientations and check fingers against the bail. In the game, distance, permission and load must be settled before the handover. Let the simulation supply velocity and owner on release. An attachment in the gallery grants no such authority.
 
-## Kör om kontrollerna
+## Rerun the checks
 
 ```sh
 godot --headless --path design/veyr-kit --script check.gd
@@ -78,8 +78,8 @@ godot --headless --path design/veyr-kit --script try_grip.gd
 godot --headless --path design/veyr-kit --quit-after 8 -- --model Bellowram --sockets
 ```
 
-[check.gd](check.gd) läser alla filer, jämför med katalogen, kontrollerar färger, markplan, fästpunkter och antal trianglar. Den provar både upprepad tid och återgång till grundpose. Utgångsläget är **106 590 trianglar** för en av varje modell. Det är en inventering, ingen uppmätt bildtid. Körproven utan grafikfönster bedömer varken skuggor eller spelkänsla.
+[check.gd](check.gd) reads every file, compares it with the catalogue, and checks colours, ground plane, attachment points and triangle count. It tests both repeated time and the return to the base pose. The baseline is **106,590 triangles** for one of each model. This is an inventory, not a measured frame time. The test runs without a graphics window judge neither shadows nor game feel.
 
-Blenderkällor och ombyggnad beskrivs i respektive samling. Använd en separat Blenderprocess för varje skript. Bygg om kontaktbilder, kontrollera mått och uppdatera ändrade poster i katalogen vid avsiktlig ny geometri. Spara inte lokala Godot-cachefiler i grenen.
+Blender sources and rebuilding are described in each collection. Use a separate Blender process for each script. Rebuild contact images, check dimensions and update changed entries in the catalogue when geometry is deliberately new. Do not save local Godot cache files in the branch.
 
-[![Traveler, Mara Finch, Nella Voss, Edda Quill och Tallis Reed](renders/people2.webp)](people/README.md)
+[![Traveler, Mara Finch, Nella Voss, Edda Quill and Tallis Reed](renders/people2.webp)](people/README.md)

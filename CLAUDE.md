@@ -1,27 +1,51 @@
-# Breathing in the open
+# Breathing in the Open
 
 For any game-development task, load the `router` skill first and follow the skill it points to.
 
-- Design: `docs/SPELET.md`. Ägande, hosting och livslängd: `docs/AGANDE.md`. Teknik: `docs/TEKNIK.md`. Nuvarande mål: `docs/GOAL.md`. Steam och hosting kommer sedan: `docs/SENARE.md`.
-- Det är ett MMORPG i en öppen värld **utan fast övre gräns för antalet spelare**. Siffror som 5 och 8–16 gäller grupper i dungeons och raider, aldrig världen.
-- Klient: Godot 4.8. Regler och server: Rust. Spelets text är på svenska och engelska.
-- Löftena i `docs/AGANDE.md` är krav. En funktion som bryter mot dem byggs inte.
-- Inget får kopieras från Zelda, WoW eller andra spel: inga namn, figurer, föremål, platser eller musik.
+- Read `docs/SPELET.md` for design, `docs/AGANDE.md` for ownership, hosting and lifespan, `docs/TEKNIK.md` for technology and `docs/GOAL.md` for the current goal. Steam and official hosting come later under `docs/SENARE.md`.
+- This is an MMORPG in an open world with **no fixed upper limit on the number of players**. Figures such as 5 and 8–16 are group sizes in dungeons and raids. They never apply to the world.
+- The client uses Godot 4.8. The rules and server use Rust.
+- Write all game text, documentation and new code comments in **English only**. Translate old Swedish prose when it falls within your task. Keep existing file names, identifiers, commands, save keys and protocol names unless a migration is part of the task.
+- The promises in `docs/AGANDE.md` are requirements. Do not build a feature that breaks them.
+- Copy nothing from Zelda, WoW or other games. This covers names, characters, items, places and music.
 
 ## Veyr
 
-**Grundregel från 28 december 2026.** Veyr andas. Ingen varelse kan andas in, lagra i lungorna eller andas ut element. Förklara varje ny påverkan med källa, fysiskt redskap eller annan bärare och en väg till materialet som påverkas. Ingen reservkraft uppstår när händer eller kärl är tomma. Regeln gäller även följeslagare och testrobotar. Se [C-01](docs/COMBAT.md) och [besluten för etapp 2](docs/BESLUT.md). Det här ersätter äldre instruktioner om förmågan i originalunderlag och provloggar.
+**Ground rule from 28 December 2026.** Veyr breathes. No creature can inhale elements, store them in its lungs or breathe them out. Explain every new effect with a source, a physical tool or other carrier and a path to the affected material. Empty hands or containers never produce reserve power. The rule also applies to companions and test bots. See [C-01](docs/COMBAT.md) and the [stage 2 decisions](docs/BESLUT.md). This replaces older instructions about the ability in source material and test logs.
 
-Börja i [SPELET](docs/SPELET.md). Följ berörda krav-ID:n via [GAP_ANALYSIS](docs/GAP_ANALYSIS.md) till spelproven i [GOAL](docs/GOAL.md). Bevara V-01–06, lika spelregler offline och samma namn i båda språken enligt [NAMING](docs/NAMING.md). Ändra aldrig ett prov eller en tröskel för att få PASS. Redovisa tekniska resultat, mänskliga spelprov och konceptbilder var för sig. Studien under `design/` är fristående från spelbygget.
+Start in [SPELET](docs/SPELET.md). Follow the relevant requirement IDs through [GAP_ANALYSIS](docs/GAP_ANALYSIS.md) to the playtests in [GOAL](docs/GOAL.md). Preserve V-01–06, identical game rules offline and one spelling for each name under [NAMING](docs/NAMING.md). Never change a test or threshold to get a PASS. Report technical results, human playtests and concept images separately.
 
-## Etapp 1.5 · läs före nästa speländring
+The projects under `design/` have their own viewers and stay separate from the playable Godot project. The client does embed selected GLB files from them at compile time through `klient/src/kit.rs`. Rebuild the client library after changing one of those files. See [STAGE2_MODELS](docs/STAGE2_MODELS.md).
 
-1. Börja i [EXPERIENCE_CONTRACTS](docs/EXPERIENCE_CONTRACTS.md) och välj den EC-rad som kan avslöja ett fel i uppdraget. Läs motsvarande ursprungskrav och markera vad som är belagt i kod.
-2. Slå upp en situation i [SCREENPLAY](docs/SCREENPLAY.md), dess röster i [NARRATIVE_BIBLE](docs/NARRATIVE_BIBLE.md) och spåren i [ENVIRONMENTAL_STORYTELLING](docs/ENVIRONMENTAL_STORYTELLING.md). Vem vet vad? Vad händer utan spelaren? Vem kan komma sent?
-3. Öppna berörd serie i [STORYBOARD](docs/STORYBOARD.md). Granska [kamera](docs/CINEMATOGRAPHY.md), [ljud](docs/SOUND_DIRECTION.md) och [vad spelaren väljer härnäst](docs/PLAYER_JOURNEY.md). Återskapa sambandet mellan handling och synlig följd. Fysik, kemi, rättigheter och spelarens blick gäller även när ett ögonblick får en annan form än på bilden.
-4. Nästa föreslagna bygge börjar med G-07 och EC-01–03. Lägg ingen berättelsestyrning, gruppstorlek eller tidsgrind i en bildreferens. Prova fri avstickare, uteblivet ingripande, främmande verktyg och återkomst i förändrad värld. Redovisa revision, verkligt utfall, avbrott och vad som ännu saknar mänskligt prov.
-5. Behåll lokal server och offlineåtkomst på Windows, Linux och macOS. Förbered Steam som valbar distributionsväg enligt T-06. Redovisa test på faktisk plattform. Ingen publicering i butik ingår i denna etapp.
+## Stage 2 · current work
 
-## Etapp 1.5.1 · koppla ett utseende i taget
+Read the [stage plan](docs/ETAPPER.md) for priorities and [STAGE2](docs/STAGE2.md) for tested builds and known limits. The [island notes](docs/STAGE2_ISLES.md), [map guide](docs/ATLAS.md) and [player help](docs/HJALP.md) describe the wider world and how players find their way. Check current source before repeating a count or test result from a dated report.
 
-Se [modellarkivet](design/veyr-kit/README.md) och [katalogen](design/veyr-kit/catalog.json). Börja med `godot --headless --path design/veyr-kit --script check.gd`. Använd `try_grip.gd` efter import som litet exempel på handgrepp. Matcha kroppens mått med G-03 och skilj ett fäste från rätten att bära. Jämför verklig bildtid och läsbarhet i den befintliga Rust-klienten innan en GLB ersätter en gammal modell. Varken ett positivt galleriprov eller en [lokal paketkontroll](tools/desktop/) ger GOAL godkänt.
+### Starting points
+
+- **Appearance** offers an optional starting point for new characters. Kite's End is the neutral default. The others are Old Kettle, Brindlewick, Crow's Rest and Reedle.
+- The choice sets only the first position. It must never assign a people, faction, equipment or access to work. Choosing a people remains a separate, permanent decision in the game.
+- The server owns the position. It validates the choice in `karna/src/uppdrag.rs` and applies it only when creating a character. Existing characters keep their saved position. Unpledged imports start on Kite’s End. Pledged imports start near their home village.
+- The menu is in `spel/skript/menyer.gd`, the login message in `karna/src/proto.rs` and character creation in `server/src/hjarta.rs`. Change the client and server together when the protocol changes.
+
+### Local work and home stories
+
+- Keep work on the road sparse and optional. Leave room to travel without a request. Place work where a resident has a reason to need it, and let the traveller hear it, decline it, drop it or come back later.
+- Let home stories call on skills such as cooking, climbing, gliding, reading the wind and using tools. Give players something to notice and work out. Avoid spelling out the answer in the opening line or journal title. A failed guess needs a readable consequence and a way to continue.
+- Allow different solutions where the world supports them. Recognise relevant actions done before the conversation. Give bearings only on request.
+- The server decides what happened and what is owed. Preserve existing job numbers and saved journals. Never let a repeated hand-in pay twice.
+- The current catalogue in `karna/src/uppdrag.rs` holds 31 short requests. The hand-in at each lights a shared lantern. Three live at distant forks in the High Drift. Check the physical proof in the simulation and the visible change in the client. Longer branching stories are still ahead.
+
+## Stage 1.5 · read before the next gameplay change
+
+1. Start in [EXPERIENCE_CONTRACTS](docs/EXPERIENCE_CONTRACTS.md) and choose the EC row that could expose a fault in the task. Read the matching source requirement and mark what the code already supports.
+2. Look up a situation in [SCREENPLAY](docs/SCREENPLAY.md), its voices in [NARRATIVE_BIBLE](docs/NARRATIVE_BIBLE.md) and its traces in [ENVIRONMENTAL_STORYTELLING](docs/ENVIRONMENTAL_STORYTELLING.md). Who knows what? What happens without the player? Who might arrive late?
+3. Open the relevant series in [STORYBOARD](docs/STORYBOARD.md). Review [camera](docs/CINEMATOGRAPHY.md), [sound](docs/SOUND_DIRECTION.md) and [what the player chooses next](docs/PLAYER_JOURNEY.md). Recreate the link between an action and its visible consequence. Physics, chemistry, permissions and the player's view still apply when a moment takes a different form from the image.
+4. Use G-07 and EC-01–03 as the baseline for the opening journey. Never put story control, group size or a time gate into an image reference. Test a free detour, no intervention, an unfamiliar tool and a return to a changed world. Report the revision, actual outcome, interruptions and anything that still lacks a human test.
+5. Keep the local server and offline access on Windows, Linux and macOS. Prepare Steam as an optional distribution route under [T-06](docs/TEKNIK.md#t-06). Report tests on the actual platform. Store publication is outside this stage.
+
+## Stage 1.5.1 · connect one appearance at a time
+
+See the [model archive](design/veyr-kit/README.md) and its [catalogue](design/veyr-kit/catalog.json). Start with `godot --headless --path design/veyr-kit --script check.gd`. After import, use `try_grip.gd` as a small example of a hand grip.
+
+Match body dimensions to G-03 and distinguish an attachment point from permission to carry. Compare actual frame time and readability in the existing Rust client before a GLB replaces an older model. A successful gallery test or [local package check](tools/desktop/) does not satisfy GOAL.

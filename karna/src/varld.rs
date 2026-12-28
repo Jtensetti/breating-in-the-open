@@ -12,7 +12,13 @@ pub const RAST: usize = 16; // rutor per sida, 2 m
 const K: usize = RAST + 1;
 pub const UNDER: f32 = -600.0;
 pub const GAP_R: f32 = 26.0;
-pub const VARLD_R: f32 = 1450.0;
+/// Original coast. Existing discoveries keep their IDs within this radius.
+pub const HEM_R: f32 = 1450.0;
+/// Outermost charted coast. The sea beyond remains navigable.
+pub const VARLD_R: f32 = 3800.0;
+mod ytter;
+pub use ytter::{Ort, YTTRE, bygd, jordbygd};
+pub(crate) use ytter::farled_fri;
 pub const KRIG_R: f32 = 430.0;
 
 #[derive(Clone, Copy)]
@@ -34,18 +40,9 @@ pub fn vindpelare(i: usize) -> Vec2 { let a = i as f32 * std::f32::consts::TAU /
 pub const VINDPELARE: usize = 5;
 pub const BY_FRED: f32 = 190.0;
 
-/// Himlens öar: (mitt, topphöjd, radie). Ö 7–10 hänger bredvid varsin andpelare.
-pub const OAR: [(f32, f32, f32, f32); 19] = [
-    (120.0, 300.0, 330.0, 34.0), (165.0, 262.0, 324.0, 15.0), (196.0, 232.0, 318.0, 13.0), (232.0, 214.0, 312.0, 18.0),
-    (-300.0, 250.0, 300.0, 22.0), (-220.0, -330.0, 320.0, 24.0), (340.0, -260.0, 310.0, 22.0),
-    (30.0, 975.0, 190.0, 18.0), (-975.0, 30.0, 180.0, 18.0), (30.0, -975.0, 260.0, 18.0), (975.0, 30.0, 180.0, 18.0),
-    (0.0, 562.0, 240.0, 20.0), // Little Kettle
-    // Norr om klockan. Första språnget går utför, nästa kräver lyft.
-    (107., 235., 324., 13.), (91., 158., 355., 16.),
-    (38., 111., 347., 10.), (190., 70., 355., 23.),
-    (-86., 10., 416., 22.), (-6., -95., 342., 14.),
-    (135., -179., 404., 12.),
-];
+pub(crate) mod skargard;
+pub use skargard::{OAR, REDERIER, FLYGLEDER, vindbrunn, bryggbrunn, o_marktyp, o_relief, o_normal, strandradie};
+
 /// Klippans köl. Samma skala och frö för kollision och bild.
 pub fn klippdjup(r: f32, i: usize) -> f32 {
     (r * (0.74 + 0.53 * crate::brus::hash(i as i32, 427))).max(8.)
@@ -109,9 +106,13 @@ pub fn maxliv(rum: u32, p: Vec3, grund: f32) -> f32 {
 /// Golv som kan bära ett fält på himlaöarna. Under en ö finns
 /// fortfarande den verkliga marken med egen kemi.
 pub fn o_hojd(p: Vec3) -> Option<f32> {
-    if p.y < 150. { return None; }
-    OAR.iter().find_map(|&(x, z, y, r)|
-        (p.y >= y - 0.5 && (p.x - x).powi(2) + (p.z - z).powi(2) < r * r).then_some(y))
+    skargard::fot(p).map(|(i,q)| OAR[i].2 + o_relief(i,q))
+}
+
+/// Field cells store layer and XZ. Search from above so the player's
+/// current altitude cannot hide a cell on a higher island.
+pub fn o_yta(x: f32, z: f32) -> Option<f32> {
+    o_hojd(vec3(x, f32::MAX, z))
 }
 
 /// Vägnätet, som par av punkter.
@@ -171,6 +172,7 @@ impl Obj {
     /// Träd och sten går att skörda.
     pub fn ger(&self) -> Option<crate::data::Sak> {
         use crate::data::Sak;
+        if let Some(sak) = skargard::fynd(self) { return Some(sak); }
         match self.sort { Objekt::Lov | Objekt::Gran | Objekt::Dod | Objekt::Palm | Objekt::Svamptrad => Some(Sak::Tra), Objekt::Sten => Some(Sak::Sten), Objekt::Kristall => Some(Sak::Djupglod), _ => None }
     }
 }
@@ -180,6 +182,7 @@ fn rf(d: f32, a: f32, b: f32) -> f32 { mjuk(a, b, d) }
 pub fn hojd(x: f32, z: f32) -> f32 {
     let p = vec2(x, z);
     let r0 = p.length();
+    if r0 >= HEM_R { return ytter::hojd(p, r0); }
     let mut h = 9.0 + (fbm(x * 0.006 + 40.0, z * 0.006 + 7.0, 4) - 0.5) * 44.0 + (brus(x * 0.05, z * 0.05) - 0.5) * 1.8;
     h = h.max(2.2 + (h - 2.2) * 0.15);
     let vag = VAGAR.with(|v| v.iter().map(|&(a, b)| segavst(p, a, b)).fold(1e9, f32::min));
@@ -233,7 +236,9 @@ pub fn hojd(x: f32, z: f32) -> f32 {
     h = platt(h, LA, 62.0, 11.0);
     for i in 0..VINDPELARE { h = platt(h, vindpelare(i), 16.0, 12.0); }
     h = lerp(h, 13.0, rf(r0, 90.0, GAP_R + 6.0));
-    lerp(h, -16.0, rf(r0 + (brus(x * 0.01, z * 0.01) - 0.5) * 110.0, VARLD_R - 60.0, VARLD_R + 40.0))
+    let kust = lerp(h, -16.0, rf(r0 + (brus(x * 0.01, z * 0.01) - 0.5) * 110.0, HEM_R - 60.0, HEM_R + 40.0));
+    if r0 <= HEM_R - 90. { return kust; }
+    lerp(kust, ytter::hojd(p, r0), mjuk(HEM_R - 90., HEM_R, r0))
 }
 /// Underlandet är ytan upp och ner: det högsta berget är den djupaste ravinen.
 pub fn hojd_under(x: f32, z: f32) -> f32 {
@@ -244,17 +249,23 @@ pub fn hojd_under(x: f32, z: f32) -> f32 {
 thread_local! { static VAGAR: Vec<(Vec2, Vec2)> = vagar(); }
 
 /// Avstånd till närmaste väg.
-pub fn vag_avst(p: Vec2) -> f32 { VAGAR.with(|v| v.iter().map(|&(a, b)| segavst(p, a, b)).fold(1e9, f32::min)) }
+pub fn vag_avst(p: Vec2) -> f32 {
+    if p.length_squared() >= (HEM_R - 90.).powi(2) { return ytter::vag(p); }
+    VAGAR.with(|v| v.iter().map(|&(a, b)| segavst(p, a, b)).fold(ytter::stig(p), f32::min))
+}
 pub fn region_vid(p: Vec2) -> Option<usize> { (0..4).find(|&i| p.distance(REGION[i].mitt) < 400.0) }
 /// Hur starkt varje region präglar platsen, 0–1.
-pub fn pragel(p: Vec2) -> [f32; 4] { std::array::from_fn(|i| mjuk(430.0, 330.0, p.distance(REGION[i].mitt))) }
+pub fn pragel(p: Vec2) -> [f32; 4] {
+    if p.length_squared() > HEM_R*HEM_R { return ytter::pragel(p); }
+    std::array::from_fn(|i| mjuk(430.0, 330.0, p.distance(REGION[i].mitt))) }
 
 pub fn mark_typ(x: f32, z: f32, h: f32, ny: f32) -> Mark {
     let p = vec2(x, z);
-    let w = pragel(p);
     if h < 0.0 { return Mark::Vatten; }
     if ny < 0.72 { return Mark::Sten; }
     if h < 1.5 { return Mark::Sand; }
+    if p.length_squared() > HEM_R*HEM_R { return ytter::mark(p, h); }
+    let w = pragel(p);
     if w[0] > 0.5 { return if h < 5.4 && p.distance(REGION[0].mitt) < 340.0 { Mark::Lava } else { Mark::Aska }; }
     if w[2] > 0.3 && h > 26.0 + brus(x * 0.05, z * 0.05) * 9.0 { return Mark::Sno; }
     if w[3] > 0.5 { return Mark::Ljung; }
@@ -271,7 +282,9 @@ pub fn ar_under(y: f32) -> bool { y < UNDER + 260.0 }
 impl Varld {
     pub fn ny() -> Self {
         let mut platser: HashMap<_, Vec<Obj>> = HashMap::new();
-        for (i, (under, mut o)) in platsobjekt().into_iter().enumerate() {
+        let mut objekt = platsobjekt();
+        ytter::anlagg(&mut objekt);
+        for (i, (under, mut o)) in objekt.into_iter().enumerate() {
             if o.id == 0 { o.id = 0x8000_0000 | i as u32; }
             platser.entry((under, (o.pos.x / BIT).floor() as i32, (o.pos.z / BIT).floor() as i32)).or_default().push(o);
         }
@@ -354,8 +367,9 @@ fn vaxt(under: bool, x: f32, z: f32, b: &Bit, s: f32, t: f32) -> Option<Objekt> 
     if under && (p.distance_squared(NEDRE) < (VALV_R + 1.).powi(2) || p.length_squared() < 5. * 5.) { return None; }
     if under { return match mark { Mark::Sten => None, _ if s < 0.10 => Some(Objekt::Kristall), _ if s < 0.35 => Some(Objekt::Svamptrad), _ if s < 0.45 => Some(Objekt::Sten), _ if s < 0.52 => Some(Objekt::Glodlok), _ => None }; }
     if matches!(mark, Mark::Vatten | Mark::Lava | Mark::Sten) { return None; }
+    if p.length_squared() > (HEM_R - 90.).powi(2) { return ytter::vaxt(p, s, t); }
     if (0..4).any(|i| p.distance(by(i)) < 52.0 || p.distance(REGION[i].mitt) < 40.0 || p.distance(dungeon(i)) < 22.0) || p.distance(LA) < 68.0 || (0..VINDPELARE).any(|i| p.distance(vindpelare(i)) < 20.0) { return None; }
-    if VAGAR.with(|v| v.iter().any(|&(a, b)| segavst(p, a, b) < 6.0)) { return None; }
+    if ytter::stig(p) < 6. || VAGAR.with(|v| v.iter().any(|&(a, b)| segavst(p, a, b) < 6.0)) { return None; }
     if s < 0.13 { return Some(Objekt::Sten); }
     let w = pragel(p);
     let lund = brus(x * 0.012 + 50.0, z * 0.012);
@@ -441,20 +455,24 @@ fn platsobjekt() -> Vec<(bool, Obj)> {
             v.push((true, Obj { sort, pos: vec3(q.x, hojd_under(q.x, q.y), q.y), s: 0.85, rot: a, id: 0 }));
         }
     }
-    for (sort, x, z, s) in [(Objekt::Lov, 8., 567., 1.35), (Objekt::Lager, 1., 564., 0.75), (Objekt::Andhal, 6., 553., 1.0)] {
+    for (sort, x, z, s) in [(Objekt::Lov, 12., 570., 1.35), (Objekt::Lager, 1., 564., 0.75), (Objekt::Andhal, 6., 553., 1.0)] {
         v.push((false, Obj { sort, pos: vec3(x, OAR[11].2, z), s, rot: 0., id: 0 }));
     }
     // Lägg till sist så att befintliga sparvärldar behåller objektens id:n.
-    for (i, &(x, z, y, r)) in OAR[12..].iter().enumerate() {
-        let mut satt = |sort, dx, dz, s| v.push((false, Obj {
-            sort, pos: vec3(x + r * dx, y, z + r * dz), s, rot: i as f32 * 1.7, id: 0,
-        }));
+    for (i, &(x, z, y, r)) in OAR[12..19].iter().enumerate() {
+        let mut satt = |sort, dx, dz, s| {
+            let q = vec2(r*dx,r*dz);
+            let pos = if sort == Objekt::Andhal { vindbrunn(i+12).unwrap() }
+                else { vec3(x+q.x,y+o_relief(i+12,q),z+q.y) };
+            v.push((false, Obj { sort, pos, s, rot:i as f32*1.7, id:0 }));
+        };
         satt(Objekt::Andhal, 0., 0., 1.);
         satt(Objekt::Lov, -0.57, 0.18, 1.35);
         satt(Objekt::Lov, 0.42, -0.36, 1.07);
         if i % 2 == 1 { satt(Objekt::Lov, -0.28, -0.58, 0.86); }
         if i == 1 { satt(Objekt::Lager, 0.47, 0.39, 1.); }
     }
+    skargard::utrusta(&mut v);
     v
 }
 

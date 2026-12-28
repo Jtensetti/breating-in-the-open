@@ -1,4 +1,4 @@
-"""Syntetiska rubriker och kataloger. Ingen fixture är ett körbart spel."""
+"""Synthetic headers and directories. No fixture is a playable game."""
 import contextlib
 import io
 import os
@@ -111,7 +111,7 @@ class Packages(unittest.TestCase):
                     self.assertEqual(errors, [])
                 else:
                     self.assertEqual(len(errors), 1)
-                    self.assertIn("Unix-rättigheter", errors[0])
+                    self.assertIn("Unix permissions", errors[0])
 
     def test_missing_and_cli_status(self):
         self.bundle("windows")
@@ -133,41 +133,41 @@ class Packages(unittest.TestCase):
     def test_elf(self):
         self.bundle("linux")
         self.failure("linux", "server", elf(machine=183), "x86_64")
-        self.failure("linux", "server", elf(True), "startadress")
-        self.failure("linux", "server", elf()[:-10], "utanför filen")
-        self.failure("linux", "libklient.so", elf(), "ELF-typ")
+        self.failure("linux", "server", elf(True), "entry point")
+        self.failure("linux", "server", elf()[:-10], "beyond the file")
+        self.failure("linux", "libklient.so", elf(), "ELF type")
 
-    @unittest.skipUnless(os.name == "posix", "testar Unix-rättigheter")
+    @unittest.skipUnless(os.name == "posix", "tests Unix permissions")
     def test_owner_execute_bit(self):
         for platform, path in (("linux", "server"), ("macos", "Contents/MacOS/Breathing Test")):
             self.bundle(platform)
             (self.root / path).chmod(0o644)
-            self.assertIn("körbit", check.check(platform, self.root)[0])
+            self.assertIn("execute bit", check.check(platform, self.root)[0])
 
     def test_pe(self):
         self.bundle("windows")
         self.failure("windows", "server.exe", pe(machine=0xAA64), "x86_64")
         self.failure("windows", "server.exe", pe(True), "EXE")
-        self.failure("windows", "server.exe", pe()[:-100], "utanför filen")
+        self.failure("windows", "server.exe", pe()[:-100], "beyond the file")
         self.failure("windows", "klient.dll", pe(), "DLL")
-        self.failure("windows", "breathing.exe", b"MZ", "avklippt")
+        self.failure("windows", "breathing.exe", b"MZ", "truncated")
 
     def test_mach_requires_both_real_slices(self):
         self.bundle("macos")
         path = "Contents/MacOS/server"
-        self.failure("macos", path, macho()[256:512], "universell")
+        self.failure("macos", path, macho()[256:512], "universal")
         bad = macho()
         struct.pack_into("<I", bad, 516, 0x01000007)
-        self.failure("macos", path, bad, "inre Mach-O")
+        self.failure("macos", path, bad, "inner Mach-O")
         bad = macho()
         struct.pack_into(">II", bad, 28, 0x01000007, 3)
         bad[512:] = bad[256:512]
-        self.failure("macos", path, bad, "både x86_64 och arm64")
+        self.failure("macos", path, bad, "both x86_64 and arm64")
         bad = macho()
         struct.pack_into(">I", bad, 36, 256)
-        self.failure("macos", path, bad, "överlappande")
-        self.failure("macos", path, macho()[:-1], "Mach-O-intervall")
-        self.failure("macos", path, macho(True), "Mach-O-roll")
+        self.failure("macos", path, bad, "overlapping")
+        self.failure("macos", path, macho()[:-1], "Mach-O range")
+        self.failure("macos", path, macho(True), "Mach-O role")
 
     def test_plist(self):
         self.bundle("macos")
@@ -179,22 +179,22 @@ class Packages(unittest.TestCase):
         self.bundle("windows")
         def bad(data, text):
             self.failure("windows", "breathing.pck", data, text)
-        bad(b"GDPC", "avklippt")
-        bad(pck("windows")[:-1], "avklippt")
-        bad(pck("windows", omit="klient.gdextension"), "PCK saknar")
-        bad(pck("windows", listing=b"res://other.gdextension"), "extension_list.cfg saknar")
-        bad(pck("linux"), "releaseval")
+        bad(b"GDPC", "truncated")
+        bad(pck("windows")[:-1], "truncated")
+        bad(pck("windows", omit="klient.gdextension"), "PCK is missing")
+        bad(pck("windows", listing=b"res://other.gdextension"), "extension_list.cfg is missing")
+        bad(pck("linux"), "release entry")
         bad(pck("windows").replace(b"gdext_rust_init", b"gdext_fake_init"), "entry_symbol")
         bad(pck("windows").replace(b"ECFG", b"DEMO"), "project.binary")
         bad(pck("windows").replace(b"GDPC", b"junk"), "Godot 4.8")
 
-    @unittest.skipUnless(os.name == "posix", "kräver symboliska länkar")
+    @unittest.skipUnless(os.name == "posix", "requires symbolic links")
     def test_external_server_is_not_in_bundle(self):
         self.bundle("linux")
         path = self.root / "server"
         path.rename(self.root.parent / "server")
         path.symlink_to("../server")
-        self.assertIn("lämnar paketmappen", check.check("linux", self.root)[0])
+        self.assertIn("leaves the package directory", check.check("linux", self.root)[0])
 
 
 if __name__ == "__main__":

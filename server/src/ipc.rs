@@ -34,6 +34,7 @@ pub struct Plats { pub rum: u32, pub pos: Vec3, pub smedja: bool, pub lager: boo
 /// Allt som ändrar vad någon äger eller är. Varje sådan sak har ett eget nummer och räknas en gång.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub enum Op {
+    Minne { id: u64, spar: karna::uppdrag::Spar },
     Fynd { till: u64, saker: Vec<(Sak, u32)>, orsak: String },
     At { id: u64, sak: Sak },
     Dod { offer: u64, av: Option<u64>, zon: u8 },

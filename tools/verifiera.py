@@ -70,12 +70,12 @@ for noder, steg in ((1, (1000, 1400, 1800, 2200, 2600)), (2, (1800, 2400, 3000, 
 F = [(m, 5) for m in range(4)] + [(m, n) for m in range(4, 9) for n in (8, 16)]
 DELAR = ["handel", "klan", "strid", "krig", "karavan", "chatt", "fusk", "tak"]
 xvfb = ["xvfb-run", "-a", "-s", "-screen 0 1280x960x24"]; bygge = ROT / "build/linux"; bilder = UT / "bilder"; bilder.mkdir()
-jobb = [("genomspelning", ["bash", str(ROT / "tools/utan_nat.sh"), *xvfb, SPEL, "--resolution", "1280x720", "--rendering-driver", "opengl3", "--audio-driver", "Dummy", "--", "genomspelning", f"ut={bilder}", "tempo=4"], dict(vikt=1.5, tid=1700, cwd=bygge, krav=[r"Nätkort i provet: \['lo'\]", r"URANDAN ÄR FRI", r"GENOMSPELNING KLAR"], forbud=GODOTFEL, visa=r"URANDAN ÄR FRI|nere i Underlandet|klarade .*pelare")),
+jobb = [("genomspelning", ["bash", str(ROT / "tools/utan_nat.sh"), *xvfb, SPEL, "--resolution", "1280x720", "--rendering-driver", "opengl3", "--audio-driver", "Dummy", "--", "genomspelning", f"ut={bilder}", "tempo=4"], dict(vikt=1.5, tid=1700, cwd=bygge, krav=[r"Nätkort i provet: \['lo'\]", r"THE FIRST BREATH IS FREE", r"PLAYTHROUGH COMPLETE"], forbud=GODOTFEL, visa=r"THE FIRST BREATH IS FREE|entered The Underfold|cleared .*pillar")),
         ("krasch", [SV, "robot", "last", "--antal", "600", "--strid", "260", "--noder", "3", "--tid", "45", "--doda", "5", "--port", "22000"], dict(vikt=1.0, krav=[r"^KLARAD", r" 0 ser något annat", r"revision: Ok"], visa=r"\d+ cellbyten mellan processer|väskor: .*|revision: Ok\S+ \S+")),
-        ("klient-bygget", [*xvfb, SPEL, "--rendering-driver", "opengl3", "--audio-driver", "Dummy", "--", "klient", "tyst=1"], dict(vikt=1.0, cwd=bygge, krav=[r"KLIENTPROV KLART"], forbud=GODOTFEL, visa=r"KLIENTPROV.*")),
-        ("klient-kallan", [godot, "--headless", "--path", "spel", "--audio-driver", "Dummy", "--", "klient", "tyst=1"], dict(vikt=1.0, krav=[r"KLIENTPROV KLART"], forbud=GODOTFEL, visa=r"KLIENTPROV.*")),
-        ("texter", ["python3", "tools/textprov.py"], dict(vikt=0.2, krav=[r" 0 fel"], visa=r".* 0 fel")),
-        ("inget-tak", ["python3", "tools/takprov.py"], dict(vikt=0.2, krav=[r" 0 okända"], visa=r".*okända.*"))]
+        ("klient-bygget", [*xvfb, SPEL, "--rendering-driver", "opengl3", "--audio-driver", "Dummy", "--", "klient", "tyst=1"], dict(vikt=1.0, cwd=bygge, krav=[r"CLIENT DONE"], forbud=GODOTFEL, visa=r"CLIENT.*")),
+        ("klient-kallan", [godot, "--headless", "--path", "spel", "--audio-driver", "Dummy", "--", "klient", "tyst=1"], dict(vikt=1.0, krav=[r"CLIENT DONE"], forbud=GODOTFEL, visa=r"CLIENT.*")),
+        ("texter", ["python3", "tools/textprov.py"], dict(vikt=0.2, krav=[r"^English game copy .* 0 errors$"], visa=r"English game copy .*")),
+        ("inget-tak", ["python3", "tools/takprov.py"], dict(vikt=0.2, krav=[r" 0 unclassified limits"], visa=r".*unclassified limits.*"))]
 jobb += [(f"prov-{d}", [SV, "robot", "prov", "--del", d, "--port", str(23000 + i * 50)], dict(vikt=0.35, tid=900, krav=[r"^KLARAD"], forbud=[r"^\s+FEL", r"panicked"], visa=r"^KLARAD.*")) for i, d in enumerate(DELAR)]
 jobb += [(f"rum-{m}-{n}", [SV, "robot", "rum", "--mall", str(m), "--n", str(n), "--ms", "100", "--forlust", "0.02", "--tid", "600", "--port", str(24000 + i * 20), "--tyst"], dict(vikt=0.3 if n < 16 else 0.45, tid=700, krav=[r"^KLARAD"], visa=r"^KLARAD.*")) for i, (m, n) in enumerate(F)]
 samtidigt(jobb)
@@ -91,7 +91,7 @@ rader = [("A", ok("enhetsprov"), "alla enhetsprov, varje kemiregel för spelare,
     ("F", ok(*[f"rum-{m}-{n}" for m, n in F]), "4 dungeons med 5, 5 raider med 8 och med 16, 100 ms och 2 % förlust"),
     ("G", ok(*[f"prov-{d}" for d in DELAR[:6]]), "falangmätare, vindpelarkrig, skydd, märkning, karavaner, handel, klaner, baser, belägring och chatt, även missbruk"),
     ("H", ok("prov-fusk"), "ändrade klienter kan inte teleportera, skapa föremål eller ge otillåten skada"),
-    ("I", ok("texter", "klient-bygget", "klient-kallan"), "två språk, tangentbord, mus och handkontroll. Simulerade händelser, ingen fysisk handkontroll"),
+    ("I", ok("texter", "klient-bygget", "klient-kallan"), "English UI, keyboard, mouse and controller. Simulated events, no physical gamepad"),
     ("J", ok("bygg", "genomspelning", "klient-bygget") and resultat["filer"][0], "byggt för Windows och Linux. Linuxbygget spelat här. Windowsbygget är inte startat")]
 print("\nVad tar slut först?")
 for n, k in sorted(kapacitet.items()):
