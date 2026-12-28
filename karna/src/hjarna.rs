@@ -179,14 +179,20 @@ impl Hjarna {
             if x.sort.knut() || x.sort == Sort::Ranka { return true; }
             x.sort.boss() && x.sort != Sort::Urandan && x.r.sparr().is_some()
         };
-        let naras_fiende = s.sedda.iter().filter(|x| x.fiende && x.r.hp > 0.0 && !x.sort.boss()).map(|x| x.r.pos.distance(p)).fold(1e9, f32::min);
         let mut v: Vec<&Sedd> = s.sedda.iter().filter(oppet).filter(|x| !self.ge_upp.iter().any(|g| g.0 == x.id)).filter(|x| matches!(s.o.rum, Rum::Instans(_)) || x.r.pos.distance(p) < 30.0).collect();
         v.sort_by(|a, b| a.r.pos.distance(p).total_cmp(&b.r.pos.distance(p)));
         // Följare löser det som är nära. Den som rensar tar allt i sin avdelning.
         for x in v.into_iter().take(4) {
             let d = x.r.pos.distance(p);
             if !matches!(self.mal, Mal::Rensa) && d > 26.0 { continue; }
-            if naras_fiende < 7.0 && !x.sort.boss() { return false; }
+            // Avbryt bara för en fiende som stridsvalet kan nå. Annars
+            // kan den som står bakom porten hindra oss från att öppna den.
+            if !x.sort.boss() && s.sedda.iter().any(|f| f.fiende && f.r.hp > 0. && !f.sort.boss()
+                && f.sort != Sort::Fro && f.r.pos.distance_squared(p) < 49.
+                && match s.o.rum {
+                    Rum::Instans(inst) => self.vag_till(s, inst, f.r.pos).is_some(),
+                    Rum::Varld => true,
+                }) { return false; }
             if x.sort.boss() && self.roll == 0 { continue; } // värnet håller blicken
             if let Rum::Instans(inst) = s.o.rum && self.vag_till(s, inst, x.r.pos).is_none() { continue; }
             let sort = if x.sort.boss() { sparr_sort(x.r.sparr().unwrap()) } else { x.sort };
@@ -389,6 +395,32 @@ pub fn fard(a: Vec2, b: Vec2) -> Vec<Vec2> {
 #[cfg(test)]
 mod test {
     use super::*;
+    #[test]
+    fn stangd_port_hindrar_fienden_fran_att_avbryta_arbetet() {
+        let v = Varld::ny();
+        let inst = Instans::ny(1);
+        let sedd = |id, sort, pos| Sedd { id, sort, fiende: sort == Sort::Buse, van: false,
+            r: Rorelse { pos, hp: 100., ..Default::default() } };
+        let knut = sedd(2, Sort::SlaggKnut, inst.mitt(8, 19));
+        let port = sedd(3, Sort::Dorr, inst.mitt(10, 22));
+        let fiende = sedd(4, Sort::Buse, inst.mitt(10, 23));
+        let mut j = JagLage { hp: 100., maxhp: 100., ..Default::default() };
+        j.kropp.pos = inst.mitt(10, 21);
+        assert!(j.kropp.pos.distance(fiende.r.pos) < 7.);
+        j.kit.fyll(El::Vatten, false);
+        let rum = Rum::Instans(Box::new(inst));
+        let sedda = [knut, fiende, port];
+        for antal in [3, 2] {
+            let o = Omgivning { varld: &v, rum: &rum, tid: 35., extra: &[], falt: &|_, _| None, borta: &|_| false };
+            let s = Sinnen { id: 1, mote: None, jag: &j, sedda: &sedda[..antal], o: &o };
+            let mut h = Hjarna::ny(1, 5);
+            h.mal = Mal::Rensa;
+            let mut i = Indata::default();
+            assert_eq!(h.losa(&s, &mut i, 0.1), antal == 3);
+            if antal == 3 { assert!(i.dir.y < 0., "ska lämna vattnet mot knuten"); }
+        }
+    }
+
     /// Gå från a till b i den riktiga världen, utan fiender. Ger tiden i sekunder.
     fn vandra(a: Vec2, b: Vec2, nog: f32) -> Result<f32, String> {
         let v = Varld::ny(); let rum = Rum::Varld;

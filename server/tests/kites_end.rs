@@ -57,8 +57,11 @@ impl Varv {
     }
 
     fn steg(&mut self, dir: Vec2, knappar: u16) {
-        self.par[0].steg(Indata { dir, knappar, yaw: std::f32::consts::PI, ..Default::default() });
-        self.par[1].steg(Indata::default());
+        self.steg_par([Indata { dir, knappar, yaw: std::f32::consts::PI, ..Default::default() }, Indata::default()]);
+    }
+
+    fn steg_par(&mut self, indata: [Indata; 2]) {
+        for (s, i) in self.par.iter_mut().zip(indata) { s.steg(i); }
         std::thread::sleep(Duration::from_secs_f32(DT));
         for s in &mut self.par {
             s.las();
@@ -171,6 +174,47 @@ fn klockan_ringer_med_bara_sten_och_lina() {
     assert!(slag >= t && slag - t < 2.5);
     assert_eq!(karna::varld::andning(slag), 0.);
     assert_eq!(v.par[1].back.unwrap().tid_slag, slag);
+    drop(v);
+    std::fs::remove_dir_all(dir).unwrap();
+}
+
+/// En skvätt från bäcken, två spelare på samma gräsplätt. Båda skickar
+/// sin begäran i samma klientsteg. Servern avgör vem som når vattnet först.
+#[test]
+fn tva_flaskor_delar_en_skvatt() {
+    use karna::kemi::{El, Falt, RUTA};
+    let dir = std::env::temp_dir().join(format!("veyr-flaska-{}-{}", std::process::id(), fri_port()));
+    std::fs::create_dir(&dir).unwrap();
+    let mut v = Varv::ny(&dir.join("prov.varld"));
+    let vatten = |s: &Session| s.jag.kit.mangd[El::Vatten as usize];
+    let blott = |s: &Session| s.falt.iter().filter_map(|(&k, &f)| (f == Falt::Blott).then_some(k)).collect::<Vec<_>>();
+    v.ga(vec2(115., 307.));
+    v.steg(Vec2::ZERO, knapp::FYLL);
+    v.tills(3., |p| vatten(&p[0]) == 3 && vatten(&p[1]) == 0);
+    v.ga(vec2(115., 317.));
+    assert!(v.par.iter().all(|s| blott(s).is_empty()));
+    v.steg_par([Indata { knappar: knapp::BRUKA, pitch: -1.2, ..Default::default() }, Indata::default()]);
+    v.tills(3., |p| vatten(&p[0]) == 2 && blott(&p[0]).len() == 1 && blott(&p[0]) == blott(&p[1]));
+    let (x, z) = blott(&v.par[0])[0];
+    let mitt = vec2(x as f32 + 0.5, z as f32 + 0.5) * RUTA;
+    // Var sin sida i samma ruta, långt från varje annan vattenkälla.
+    v.ga(mitt + vec2(0.55, 0.));
+    v.par.swap(0, 1);
+    v.ga(mitt - vec2(0.55, 0.));
+    v.par.swap(0, 1);
+    v.tills(3., |p| p.iter().all(|s| {
+        let q = s.jag.kropp.pos;
+        blott(s) == [(x, z)] && (q.x / RUTA).floor() as i32 == x && (q.z / RUTA).floor() as i32 == z
+    }));
+    let ta = Indata { knappar: knapp::FYLL, ..Default::default() };
+    v.steg_par([ta, ta]);
+    v.tills(3., |p| p.iter().all(|s| blott(s).is_empty()) && vatten(&p[0]) + vatten(&p[1]) >= 3);
+    for _ in 0..3 {
+        v.steg_par([ta, ta]);
+        for _ in 0..6 { v.steg(Vec2::ZERO, 0); }
+        assert!(v.par.iter().all(|s| blott(s).is_empty()));
+        assert!(matches!((vatten(&v.par[0]), vatten(&v.par[1])), (3, 0) | (2, 1)));
+    }
     drop(v);
     std::fs::remove_dir_all(dir).unwrap();
 }
