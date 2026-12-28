@@ -1,0 +1,54 @@
+Veyr | Split sails | 28 December 2026 | Godot 4.8 | Apple Silicon
+All package journeys here used a headless client and private temporary homes.
+No graphical claims for these builds. Retain the archive 28 comparison.
+
+Archive 30 | bce551dbfd67ef7c71e0ea8f6c2486b5c2545667
+SHA256 24b125376035d64b80e9faf96f8ec48744546d6514fb53c38ec31c905067a59d
+Local signature, universal binaries, startup assets, guides, credits and
+licences verified after extraction. Intel execution and notarisation open.
+The player copy is Veyr-Stage-2-Split-Sails-macOS.zip with the same digest.
+
+Archive 29 | 03cec1ee412462bd2da80592a4f630018c840bcd
+SHA256 52b06f9e9136042bf7ab95ac3b4f1c36974a2e079ba0c9d815f3f21072688f00
+Client                                   1205/1205
+Tools including the hearth updraft              9/9
+Four origins and the returning traveller      39/39
+The Bellfoundry and the Crucible              20/20
+Leth and the absent seller                    27/27
+Restored copy of an archive 12 world            5/5
+Recorded follow and inspection cameras       20 + 20 poses
+
+Return test with --restore
+Old package prepared the traveller and passed its own 1145 checks.
+Closed profile matched the recovered world, identity and settings byte for byte.
+The new package kept identity, position and controls. The empty bellows
+could be filled and used again. The original profile was unchanged after play.
+World, character, seeds, balances and both database integrity checks agreed.
+
+The two ZIPs have identical server and client extension binaries. Archive 30
+corrects the bias in the sails and adds the road crew test. The tests under
+archive 29 above belong only to that ZIP.
+
+Rigging | res://prov/rigging.tscn
+Two yards x three heights x both pressure directions x both motion settings.
+The initial adverse displacement reached -1.218 m. After the fix the minimum
+along the wind was +0.302 m on the mended sail and +0.300 m on the master.
+Each has 864 triangles. Both crests clear the terrain at 70, 130 and 170 m.
+Headless mesh checks and CPU evaluation of the displacement. No GPU capture.
+
+Pilot diagnostics | d389c3d | after both packages
+The earlier Crucible route logged two checks at the same spot within three
+seconds. That is insufficient to identify two distinct falls. The new pilot
+observes transitions, requires positive health to report a recovery and keeps
+the original down-poll limit. The synthetic 11-sample sequence yielded 3 falls.
+The network group runs use a separate counter and retain both counts of 36.
+
+Orrek | orrek_jump_timing_by_client_phase | d389c3d
+Ground shocks cleared out of 9 snapshot and decision phase combinations
+Fixed delay       jump at 200 ms    300 ms    400 ms    500 ms    600 ms
+  0 ticks                      3         9         9         9         9
+  3 ticks                      0         3         9         9         9
+  5 ticks                      0         0         6         9         9
+Single shock on flat ground at 3.8 m. Simulated 30 Hz clock. No other enemies,
+packet loss or jitter. The thresholds are effective leads on the reported
+wind-up. The 200 ms column uses the unmodified brain at this revision.

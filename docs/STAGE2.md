@@ -6,7 +6,7 @@
 
 ## Play on Mac
 
-The tested archive 28 is also supplied as `Veyr-Stage-2-Bellfoundry-macOS.zip`. Unpack the ZIP in Downloads and open **Breathing in the open.app**. Enter a name. Under **Appearance** you can rotate the traveller and choose a scarf and a starting point. Choose **Play on this computer**. The world is saved on the computer. Choose the same name in the same world when you come back. A local Mac signature is intended for the development test. Distribution and notarisation remain.
+The latest local build is `Veyr-Stage-2-Split-Sails-macOS.zip` (archive 30). [Test coverage by package](stage2/mac-sails-20261228.txt) separates the new journeys from the earlier graphical runs. Archive 28, `Veyr-Stage-2-Bellfoundry-macOS.zip`, remains available for comparison. Unpack the ZIP in Downloads and open **Breathing in the open.app**. Enter a name. Under **Appearance** you can rotate the traveller and choose a scarf and a starting point. Choose **Play on this computer**. The world is saved on the computer. Choose the same name in the same world when you come back. A local Mac signature is intended for the development test. Distribution and notarisation remain.
 
 Watch what Pibble does if you move a stone. When the leaves stop, see what happens in the water bowl by the bridge. Try to get the clapper to move. Go another way if you like. At the edge you can choose a people. Jump and press again in the air to unfold the wing. Open the map and mark Old Kettle if you want a landmark. From the village you can reach both Little Kettle and The Flour Vault. More buttons and paths are in the [player help](HJALP.md).
 
@@ -14,7 +14,7 @@ Watch what Pibble does if you move a stone. When the leaves stop, see what happe
 
 ## A longer ride
 
-Leave Old Kettle for The Bellfoundry. Look for an overturned cart. Its maker punched three orange diamonds into a blue plate. See where else the mark turns up. The cart road runs round the ridge, but you can cross the top on foot. At the gate keep to the mountain trail. The lights down the coast lead across the water to Greasewater. Try the journey on foot, then with a [Copperjaw](HJALP.md#finding-a-mount). For a more dangerous detour, take the road east from Hullfast towards Pillowbank. Watch the inland shoulder as the path bends.
+Choose Old Kettle under **Appearance** with a fresh name, or travel there from the island. Leave for The Bellfoundry. Look for an overturned cart. Its maker punched three orange diamonds into a blue plate. See where else the mark turns up. Ask Iona Cole about the binding, then listen for a different account from Bea Law, Ren Shale or Joss Vane. You can walk either way and leave the journal empty. The cart road runs round the ridge, but you can cross the top on foot. At the gate keep to the mountain trail. The lights down the coast lead across the water to Greasewater. Try the journey on foot, then with a [Copperjaw](HJALP.md#finding-a-mount). For a more dangerous detour, take the road east from Hullfast towards Pillowbank. Watch the inland shoulder as the path bends.
 
 [What changed on the roads](STAGE2_ROADS.md) · [Stage 2 review and evidence](STAGE2_ACCEPTANCE.md)
 

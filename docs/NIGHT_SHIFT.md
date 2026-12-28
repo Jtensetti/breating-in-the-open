@@ -2,16 +2,18 @@
 
 28 December 2026 · [Milestones](ETAPPER.md) · [Current evidence](STAGE2_ACCEPTANCE.md) · [Desktop tests](../tools/desktop/README.md)
 
-Work on `development/veyr-stage-2` only. Fetch the tip before starting, preserve other changes and use a normal fast-forward push. Check the branch list for the promised additional reference images and design language. At 21:54 Stockholm time the only other heads were the Stage 1 and 1.5 design branches and an older field-guide branch at `7984034`. Review new references as art direction before adapting them. Record the revision and the specific image or document behind a change.
+Work on `development/veyr-stage-2` only. Fetch the tip before starting, preserve other changes and use a normal fast-forward push. The [reference study](REFERENCE_STUDY.md) covers the 397 images on `docs/wow-botw-spatial-references` at `ab71ded` and the follow-up at `c334cd7`. Check for new revisions. Use the images for composition only. Keep the game original.
 
 The current overnight session uses command-line tools and headless tests only. Leave desktop apps alone. No external costs, release, store changes or merges to main. Work in English. A traveller uses tools and the physics of the world. The pressure cycle belongs to Veyr.
 
-## In progress
+## Handover at 22:28 Stockholm time
 
-- **Stage 2.** Verify single press, receipt and restart on fresh profiles. Keep game time, elapsed time and completed frames separate. Run one Mac test world at a time. Preserve archive 28 until a newer ZIP is independently verified.
-- **Stage 3.** Test the Crucible’s pressure shutters and attack coverage against the actual hit geometry. Include standing and airborne cases. The two large groups each took 36 falls, which merits a visual review even though the bosses died.
-- **Stage 4.** Follow the original casting crew’s motifs up to the roof of the workshop. Keep the 70, 130 and 170 m visibility survey, routes underneath and below the eaves and reduced-motion behaviour intact. Capture the next graphical comparison when the desktop is available again.
-- **Stage 5.** The offline ZIP check passed on archive 28 with its recorded digest. Repeat the check on each candidate and upgrade an isolated copy of the old save. Keep release and storefront work separate.
+[Split sails results by archive](stage2/mac-sails-20261228.txt) · [Earlier package results](stage2/mac-routes-20261228.txt)
+
+- **Stage 2.** Archive 30 is at `build/macos-30/Veyr-Stage-2-macOS.zip`. Keep 28 for comparison. Check for an active test first. One Mac world at a time. Next unduplicated package test is the full journey on 30. From the repository run `python3 -B tools/desktop/prova_macos.py --bara-genomspelning build/macos-30/Veyr-Stage-2-macOS.zip`. Allow at least 20 minutes. Inspect the final objective and any failures. This archive predates the new pilot fall counter.
+- **Stage 3.** A separate experiment on the Mac is testing a grounded jump at 0.50 seconds in the Crucible with the real group runner. Leave that experiment and the shared brain file alone while active. Avoid concurrent game tests. Check whether the loss of vent pressure, the dodge or another attacker causes the earlier 36 falls. Preserve the actual encounter timing, damage and completion rules.
+- **Stage 4.** Both sails now fill downwind. The next comparison needs actual frames from the return walk, the earlier outward walk, rain and reduced motion. Leave that until graphical access returns. In the meantime examine whether two travellers can pass each other beside the offcuts at Sawtooth Quarry. Preserve wading and freezing the stream.
+- **Stage 5.** The offline return rehearsal from archive 12 into a separate home passed on 29. Repeat on the next release candidate, then test two profiles, a transfer and a restart without touching a real save. The release scope is provisional.
 
 ## Reproduction
 
