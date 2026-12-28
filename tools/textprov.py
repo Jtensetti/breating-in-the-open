@@ -27,6 +27,11 @@ srv = "".join(p.read_text() for p in (rot / "server/src").glob("*.rs") if p.name
 for k in set(re.findall(r'nej!\("(\w+)"\)', srv)) | set(re.findall(r'Nej\("(\w+)"', srv)) | set(re.findall(r'Err\("(\w+)"\)', srv)): anv.add("n_" + k)
 anv |= set(re.findall(r'sag(?:_alla)?\((?:[^()"]|\([^()]*\))*"(\w+)"', srv)) | set(re.findall(r'nyckel: "(\w+)"', srv))
 anv |= {f"tal_ledare_{i}" for i in range(6)} | {f"tal_folk_{i}" for i in range(15)}
+inn = las("server/src/innehall.rs").split("#[cfg(test)]")[0]
+anv |= set(re.findall(r'"@(\w+)"', inn))
+for i, l in enumerate(inn.splitlines(), 1):   # namn som servern skickar: titlar ska vara nycklar, bara egennamn får stå rakt av
+    for t in re.findall(r'"([^"]*)"', l.split("//")[0]):
+        if re.search(r"[åäöÅÄÖ]| ", t): fel.append(f"innehall.rs:{i}: svensk text skickas till klienten: {t}")
 anv -= {"n_fel"}
 for k in sorted(anv):
     if k.endswith("_"):

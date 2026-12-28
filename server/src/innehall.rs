@@ -93,7 +93,7 @@ pub fn ny_bo(s: &Sim, b: &Bo) -> Varelse {
     let d = b.sort.def();
     if matches!(b.sort, Sort::Folk | Sort::Vakt | Sort::Ledare) {
         let part = b.folk.map(|f| Part { folk: f, grupp: 0, klan: 0, styrka: 6.0, markt: false, duell: 0, id: b.id });
-        let namn = if b.sort == Sort::Ledare { ["Smedmor Eldrun", "Strömfar Havard", "Rimvakt Isolde", "Stormgångare Orm", "Torgfogde Lova", "Den gamla Suset"][b.nr as usize % 6] } else if b.sort == Sort::Folk { FOLKNAMN[(b.id % 97) as usize % 16] } else { "" };
+        let namn = if b.sort == Sort::Ledare { ["@ledare_0", "@ledare_1", "@ledare_2", "@ledare_3", "@ledare_4", "@ledare_5"][b.nr as usize % 6] } else if b.sort == Sort::Folk { FOLKNAMN[(b.id % 97) as usize % 16] } else { "" };
         // Vakterna i Lä skyddar alla mot Kvavet, men tar aldrig parti
         e.stat = Arc::new(Stat { namn: namn.into(), drakt: 0, vapen: 0, rider: None, klan: String::new(), klanid: 0, part, lag: Lag::Folk(b.folk.unwrap_or(4)), ver: 1 });
     }

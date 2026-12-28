@@ -33,6 +33,12 @@ impl Hjarna {
     }
     /// Tänk en gång. `dt` är tiden sedan förra tanken.
     pub fn tank(&mut self, s: &Sinnen, dt: f32) -> Indata {
+        let mut i = self.tank_om(s, dt);
+        // Vad den än tänker på: ingen faller fritt med en vinge på ryggen
+        let k = &s.jag.kropp; if s.jag.nere <= 0.0 && s.jag.fast == 0 && (k.lage == Lage::Luft && k.vel.y < -7.0 || k.lage == Lage::Glid) { i.knappar |= knapp::HOPP; }
+        i
+    }
+    fn tank_om(&mut self, s: &Sinnen, dt: f32) -> Indata {
         self.tid += dt;
         self.blinka = !self.blinka;
         self.slot -= dt; self.undvek -= dt; self.sido -= dt; self.lat -= dt; self.puffat -= dt;

@@ -54,7 +54,7 @@ func sag(n: String, arg: Array) -> void:
 	elif n.begins_with("bjuden"): Ljud.spela("bjuden"); spel.menyer.inbjudan(n, a[0])
 	rad(txt, Color("ffe9a8"))
 func tal(vem: String, t: String) -> void:
-	pratare = [vem, t, 4.0 + t.length() * 0.06]
+	pratare = [Text.namn(vem), t, 4.0 + t.length() * 0.06]
 	Ljud.spela("tal")
 func chatt(h: Dictionary) -> void:
 	var f: Color = [LJUS, Color("9fe0b0"), Color("9cc8ff"), Color("e8b0ff"), Color("ffd9a0"), Color("ff9fd0")][h.kanal]
@@ -155,7 +155,7 @@ func _draw() -> void:
 			if g.sparr >= 0: ikon(Vector2(q.x + b / 2 + 9, y + 2), 6, g.sparr, Color(EL[g.sparr], a))
 			y -= 5
 		if g.namn != "":
-			var n: String = ("▲ " if g.fiende and Val.v.farger else "") + g.namn + (" <%s>" % g.klan if g.klan != "" else "")
+			var n: String = ("▲ " if g.fiende and Val.v.farger else "") + Text.namn(g.namn) + (" <%s>" % g.klan if g.klan != "" else "")
 			skriv(Vector2(q.x, y), n, 13, f, null, 1)
 			if g.markt: skriv(Vector2(q.x, y - 15), "✖ " + Text.t("markt_kort"), 12, Color(1, 0.3, 0.3, a), fet, 1)
 	var upptaget: Array[Rect2] = []   # siffrorna läggs bredvid varandra, inte ovanpå
@@ -219,7 +219,7 @@ func _draw() -> void:
 		var t: String = Text.t("g_" + g[0])
 		if g[0] == "ga_in": t += " " + spel.tabeller.mallar[g[2]].namn[sp]
 		elif g[0] == "rid": t += " " + spel.tabeller.sorter[g[2]][sp].to_lower()
-		elif g[1] != "": t += " · " + g[1]
+		elif g[1] != "": t += " · " + Text.namn(g[1])
 		var kk: String = Val.knappnamn("anvand")
 		var b := fet.get_string_size(kk, 0, -1, st(16)).x + inter.get_string_size(t, 0, -1, st(16)).x + 50
 		ruta(Rect2(w / 2 - b / 2, h * 0.7 - 21, b, 32))
