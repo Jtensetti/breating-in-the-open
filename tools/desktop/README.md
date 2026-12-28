@@ -61,6 +61,16 @@ Utelämna `--godot` om miljövariabeln `GODOT` pekar på programmet eller om kom
 
 **Provstatus.** Godot 4.8 på macOS arm64 har byggt en universell klient, ett universellt tillägg och en universell server ur det riktiga projektet. Se [Mac-proven](../../docs/STAGE2.md) för gränser och utfall. Ad hoc-signaturen avser lokalt bruk. Distribution kräver en egen genomgång av signering, notarisering, licenser, dokumentation och plattformstester.
 
+## Startprov av det egna Mac-arkivet
+
+Kör bara ett eget lokalt bygge du litar på. Till skillnad från strukturkontrollen startar detta prov den uppackade appen och dess server. Använd sökvägen som byggskriptet skrev ut.
+
+```sh
+python3 -B tools/desktop/prova_macos.py build/macos/Veyr-Etapp-2-macOS.zip
+```
+
+Varje körning får ett eget tillfälligt hem med både `HOME` och `CFFIXED_USER_HOME`. Verktyget kontrollerar att en egen värld har skapats där. Det skriver ut arkivets SHA-256 och motorns loggar för klient, gruppresa och handel. Standardläget kör proven i följd. Med `--parallellt` körs tre Godot-processer på samma gång. Ingen av körningarna kan ersätta en grafisk granskning. Kör mätning av kapacitet separat.
+
 ## Lokal förhandsgranskning inför Steam
 
 [steam_preview.py](steam_preview.py) skriver fyra VDF-filer för lokal granskning. Ge skriptet en ren byggrot med katalogerna `linux/`, `windows/` och `macos/`. Lägg den önskade appkopian i `macos/Breathing in the open.app`. Använd ett POSIX-system som bevarar körbitarna. Följande exempel förutsätter att miljövariablerna innehåller de numeriska ID:n som hör till spelet och de tre depåerna i Steamworks.

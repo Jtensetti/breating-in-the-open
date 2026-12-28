@@ -1,6 +1,8 @@
 # Breathing in the Open
 
-Ett MMORPG i en öppen värld utan fast övre gräns för antalet spelare. Du andas in eld, vatten, köld och blixt ur världen och andas ut dem någon annanstans.
+I Veyr går luft, värme och vatten mellan himlen, marken och djupet. Vid bäcken på Kite’s End lägger sig vinden. En ring rör sig i en grund skål. Vilket håll tar löven när träden börjar röra sig igen?
+
+*Breathing in the Open* är ett MMORPG under utveckling. Du kan köra världen på din egen dator. Målet är en delad värld utan ett fast tak för antalet spelare.
 
 [![Kite’s End i den körande Mac-klienten](docs/stage2/resa_meny.png)](docs/STAGE2.md)
 

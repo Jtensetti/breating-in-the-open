@@ -74,3 +74,22 @@ Fem klienter fick vagnen i mål utan fastkilning. Gruppen med fyra följeslagare
 EC-01–03 är inte godkända genom dessa prov. Klockan använder sex fysiska provvikter och ett enda fäste. Fria föremål, alla repformer, dynamisk strömning, hinderanpassad djurväg och hela kedjan mellan väder, ånga och vegetation återstår. Luftpuffen skingrar fortfarande ångan. Nästa steg är att pröva om puffens riktning kan flytta ångan till en ledig ruta i samma lager med bibehållen livstid och ägare, utan att passera väggar. Pibble går rakt till stenen. En sten kan bara bäras på startön. Den gemensamma strandsimuleringen är reserverad för den här platsen. Prestanda för många sådana platser samtidigt, mänskliga blindprov, upplevd tydlighet och samtliga ursprungliga mål behöver mätas separat. Ingen befintlig tröskel har ändrats.
 
 EC-05 och EC-06 kräver fler spelprov och innehåll. Vagnens acceleration beräknas längs en fixerad räls. Rummets golv är fortfarande plant. Marn, den fullständiga gjutningen, arbetarna på läktaren och de tre föregående faserna i Orreks nya förlopp återstår. Nuvarande raid använder den äldre arenans sköldstrid före Open Air. Gruppstorleken fastställs när rummet öppnas. Vid frånkoppling behöver någon annan ta över greppet. Särskilda scenarier för frivillig omstart, tillkommande personer och visuellt begriplig reflektion behöver prövas.
+
+## Vattenskålar i år 143
+
+I [L-02](LORE.md) läser invånarna en vindvändning i vattenytan. Vid brofästet på Kite’s End och vid varje ändpunkt av hissarna finns nu fem exemplar av samma svarvade skål. Håll utkik under de fyra stilla sekunderna före varje vändning. Signalen kommer från `vindvarsel(t)` i [varld.rs](../karna/src/varld.rs). Den använder samma tid och funktion som serverns vind, förskjuten fyra sekunder när luften står still. Inga tidtagare startas vid inloggning. Vattnet är en separat yta med lokal höjdförskjutning och ändrade normaler.
+
+Ett Rust-prov jämför 600 tidpunkter per minut med tre olika starttider. Det kontrollerar att ringen föregår rätt vind, att utslaget växer under pausen och att signalen upphör när vinden kommer. Godot-provet räknar skålarna, kontrollerar deras placering och att vattnet har en egen materialyta. Avläsning på håll, skuggor och kontrast i dämpat ljus återstår. Be en spelare förutspå seglets rörelse före och efter ett byte av lager utan att berätta hur skålarna fungerar.
+
+## Handel och karavaner på Mac
+
+I ett separat nätprov med tre samtidiga klienter klarade handeln 22 av 22 krav, inklusive priser, väskor, avgift, avstånd, omstart och avstämning. Karavanprovet klarade 15 av 15. Efter att en provprocess försvunnit fick ägaren tillbaka rätt insats. En annan eskort kom fram med vinst. Samtliga spelare var datorstyrda. Öppna två riktiga fönster med olika spelare vid nästa prov och pröva återkallelse medan en annan spelare försöker köpa.
+
+```sh
+target/release/server robot prov --del handel --port 23000
+target/release/server robot prov --del karavan --port 23200
+target/release/server robot prov --del tak --port 23350
+python3 tools/takprov.py
+```
+
+Sista serverprovet använde en ny databas med 100 000 sparade karaktärer. Nummer 100 000 loggade in och nästa nya karaktär fick id 100 001. Detta ger fyra av fyra kontroller i provet. Det mäter ingen samtidig belastning. Vid den statiska kontrollen behövde åtta träffar granskas. De gällde antal nödvändiga bromsgrepp samt höjden på innertak och valv. Efter precisering av tre lokala namn identifierade samma oförändrade kontroll 29 träffar och inga oklassificerade gränser. Den kan bara upptäcka villkor i de former den söker efter.

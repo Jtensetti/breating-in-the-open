@@ -22,6 +22,7 @@ cargo test --locked -p karna veyr_namn
 godot --path spel --headless --audio-driver Dummy -- klient
 godot --path spel --headless --audio-driver Dummy -- resa tempo=1
 godot --path spel --headless --audio-driver Dummy -- resa tempo=2 sal
+godot --path spel --headless --audio-driver Dummy -- resa tempo=2 leth
 ```
 
 För bildgranskning kör samma resa med grafisk visning och en befintlig utmatningsmapp, exempelvis `godot --path spel -- resa tempo=1 ut=/tmp/veyr-bilder`. Då sparas riktiga bildrutor från Godot. I skärmlöst läge sparar reseprovet inga bilder.
@@ -29,8 +30,9 @@ För bildgranskning kör samma resa med grafisk visning och en befintlig utmatni
 * `klient` prövar verkliga inmatningshändelser, ombindning, menyfokus, flikarna, kartmärken, båda språken, textskalorna 0,8, 1,0, 1,4 och 1,6 samt tre fönsterformat. Det är ett maskinellt prov av gränser och navigering. En skärmläsare, en fysisk handkontroll och mänsklig läsbarhet behöver prövas separat.
 * `resa` väljer sjal, skriver namn, skapar en spelare, backar ur folkvalet, besöker bäcken och porten, väljer folk vid kanten och markerar Old Kettle. Spelaren når byn, åker hissarna åt båda håll, lämnar den skyddade kajen och återvänder. Den lokala servern stängs, startar igen och provet jämför id, folkval och position. Om spelaren landar på Little Kettle under inflygningen måste en verklig hissfärd ta spelaren ner till byn. Rätt X/Z räcker inte längre för att räknas som framme.
 * `sal` fortsätter från den återöppnade världen till The Bellfoundry och The Crucible of Kharoven. Vid varje ingång väljs följeslagare. Två visslingar ska ge svar från servern. Varje rum måste ge den befintliga belöningssignalen. Till sist ska pelaren i Kharoven vara vaken. Provet använder samma knappar som spelaren och skriver aldrig positioner.
+* `leth` fortsätter från Old Kettle till Leth med en ny resenärs bär. En vara läggs ut för fem Breeze. Efter omstart går en annan karaktär från Kite’s End till The Bellfoundry med följeslagare, tjänar pengar och reser vidare till Leth. Ägarskap, antal, pris, betalning, synligt saldo och den ursprungliga säljarens väska kontrolleras. Avslutningen kräver en ny omstart och ett nytt svar från marknaden. Testet sker utan ändrade positioner eller insatta pengar.
 
-## Kontrolläge på macOS arm64
+## Tidigare kontrolläge på macOS arm64
 
 Godot 4.8 och GDExtension mot API 4.6. I separata körningar passerade språkgranskningen med 361 texter och 53 namn, Rust-provet för samma namn på båda språken och klientprovet med 1 123 av 1 123 krav. En version av reseprovet avslöjade att ett hållet E ibland skickade spelaren tillbaka med hissen. En annan körning återställde en gammal position i djupet vid omstart. Efter ändrad inmatning och omedelbar positionsuppdatering vid ankomst passerade 13 av 13 krav med tempo 2.
 
@@ -47,3 +49,9 @@ En sammanhängande körning av `resa tempo=2 sal` med den korrigerade servern kl
 Proven använde genererade tangent-, mus- och handkontrollhändelser. Ett separat lokalt prov av figurens vridning, reglaget för rörelseoskärpa och färgvalet per namn klarade 12 av 12 kontroller. Den tillfälliga provkoden för de tolv kontrollerna ingår inte i repot. Den sammanhängande resan gjordes före tillägget av knapparna för vridning. Klientprovet och språkgranskningen kördes också efter det tillägget.
 
 Grafiska fångster från en paketerad Mac-app granskades separat för start, utseende, karta, folkval, hissar och tryck. En tidig bild visade ett kvarliggande anslutningsfel trots lyckad anslutning. Klienten tömmer nu föregående sessions meddelandekö vid lyckat anslutningsförsök. Vid nästa grafiska prov syntes inget kvarliggande fel. Knapptexten för in- och utandning som syns på bilderna har därefter tagits bort från lungmätaren. Tangenten vid en källa följer valet av spelråd. Bildgranskning och automatiska prov räcker inte för att godkänna de mänskliga upplevelsekraven eller kalla regionen färdig.
+
+## Prov ur uppackat Mac-arkiv
+
+[Hela utdata](stage2/mac-20261228.txt) för revision `ae514ee` visar 1 132 av 1 132 klientkontroller. Vid gruppresan återkom spelaren till Old Kettle efter 44 sekunder, klarade The Bellfoundry efter 110 sekunder och The Crucible of Kharoven efter 172 sekunder. Alla 20 kontroller klarades. Vid handelsresan nådde säljaren Leth efter 74 sekunder. Efter namnbyte, besök i The Bellfoundry och färd till Leth köpte den andra spelaren varan efter 242 sekunder. Den första spelaren såg betalningen och en tom marknad efter andra namnbytet. Alla 27 kontroller klarades.
+
+Handelslistan börjar nu tom tills ett nytt svar kommer. Endast ägaren får knappen **Dra tillbaka**. Andra ser **Köp**. Saldot och varuvalet uppdateras utan att skriva över ett påbörjat pris. Träffarna i namn- och språkprovet ökade till 362 texter och 53 namn efter tillägget av **Withdraw**. Växlingsläge för löpning och parering, oskickad chatt, mottagare, bytesfönster och inbjudningar rensas vid utloggning.
