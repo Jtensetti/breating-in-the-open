@@ -458,8 +458,15 @@ func _draw() -> void:
 			var pos := Vector2(w / 2, h * 0.7 + st(38))
 			skriv(pos, "%s   %s" % [Val.knappnamn("vissla"), Text.t("o_" + order)], 14, LJUS, fet, 1)
 	if j.fast: skriv(Vector2(w / 2, h * 0.63), "! %s !" % Val.knappnamn("rulla"), 22, Color("ffb070"), fet, 1)
-	if j.tamjer > 0.0:
-		ruta(Rect2(w / 2 - 90, h * 0.76, 180, 10)); ruta(Rect2(w / 2 - 88, h * 0.76 + 2, 176 * clampf(j.tamjer, 0, 1), 6), Color("b8e85a"), 3)
+	if j.tamjer > 0.0 and j.rider >= 12 and j.rider <= 16 and j.nere <= 0.0:
+		var cue: String = ["ride_graze", "ride_walk", "ride_water", "ride_wings", "ride_walk"][j.rider - 12]
+		if j.tamjer <= 0.011:
+			if j.rider == 15: cue = "ride_land"
+			elif j.rider in [13, 16]: cue = "ride_stop"
+		var centre := Vector2(w * 0.5, h * 0.76)
+		ruta(Rect2(centre - Vector2(90, 0), Vector2(180, 10)))
+		ruta(Rect2(centre + Vector2(-88, 2), Vector2(176 * clampf(1.0 - j.tamjer, 0, 1), 6)), Color("b8e85a"), 3)
+		skriv(centre + Vector2(0, 12 + st(15)), Text.t(cue), 14, LJUS, fet, 1)
 	if j.ater > 0.0:
 		ruta(Rect2(w / 2 - 60, h * 0.76, 120, 10)); ruta(Rect2(w / 2 - 58, h * 0.76 + 2, 116 * (1.0 - j.ater / 3.0), 6), Color("ffd36b"), 3)
 	# --- Kompass ---

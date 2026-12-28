@@ -8,6 +8,7 @@ use karna::varld::*;
 use karna::{Vec2, Vec3, vec2, vec3};
 use std::sync::Arc;
 pub(crate) mod islands;
+mod roads;
 
 pub struct Bo { pub id: u64, pub sort: Sort, pub pos: Vec3, pub folk: Option<u8>, pub nr: u16 }
 
@@ -51,6 +52,14 @@ fn vakter(v: &mut Vec<(Sort, Vec2, Option<u8>, u16)>) {
 }
 
 pub fn befolkning(c: Cell) -> Vec<Bo> {
+    let mut homes = original_population(c);
+    if c.rum == 0 && !c.under {
+        roads::populate(c, &mut homes);
+    }
+    homes
+}
+
+fn original_population(c: Cell) -> Vec<Bo> {
     if c.rum != 0 { return vec![]; }
     let mut v: Vec<(Sort, Vec3, Option<u8>, u16)> = vec![];
     let (ox, oz) = (c.x as f32 * CELL, c.z as f32 * CELL);
@@ -119,6 +128,7 @@ pub fn ny_bo(s: &Sim, b: &Bo) -> Varelse {
     }
     e.yaw = (b.id % 628) as f32 / 100.0;
     islands::resume(&mut e, s.tid);
+    roads::resume(s, &mut e);
     e
 }
 #[cfg(test)]

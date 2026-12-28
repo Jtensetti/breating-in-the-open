@@ -25,7 +25,7 @@ pub(crate) fn worker(key: u64) -> Option<usize> {
     (i < OAR.len() && key == id(i, 0)).then_some(i)
 }
 pub(crate) fn on_round(e: &Varelse) -> bool {
-    identity(e).is_some()
+    identity(e).is_some() || super::roads::moving(e)
 }
 
 fn xz(p: Vec3) -> Vec2 {
@@ -37,14 +37,14 @@ fn surface(i: usize, q: Vec2) -> Vec3 {
 }
 
 #[derive(Clone, Copy, Debug)]
-struct Round {
-    sort: Sort,
-    start: Vec3,
-    end: Vec3,
+pub(super) struct Round {
+    pub(super) sort: Sort,
+    pub(super) start: Vec3,
+    pub(super) end: Vec3,
 }
 
 impl Round {
-    fn nearest(&self, p: Vec2) -> Vec2 {
+    pub(super) fn nearest(&self, p: Vec2) -> Vec2 {
         let a = xz(self.start);
         let d = xz(self.end) - a;
         a + d * ((p - a).dot(d) / d.length_squared()).clamp(0., 1.)
@@ -52,7 +52,7 @@ impl Round {
 
     // Stagger deliveries, grazing and stops. A cold cell can reconstruct
     // this same phase directly from world time without ticking distant bodies.
-    fn at(&self, time: f64, key: u64) -> Vec2 {
+    pub(super) fn at(&self, time: f64, key: u64) -> Vec2 {
         let walk = self.start.distance(self.end) / (self.sort.def().fart * 0.45);
         let half = walk + 3. + (key % 7) as f32;
         let phase = (time + (key % 113) as f64).rem_euclid(2. * half as f64) as f32;
@@ -330,10 +330,16 @@ pub(super) fn resume(e: &mut Varelse, time: f64) {
 }
 
 pub(crate) fn steer(sim: &Sim, e: &mut Varelse) -> bool {
-    let Some((i, slot)) = identity(e) else {
+    let round = if let Some((i, slot)) = identity(e) {
+        &routes(i)[slot]
+    } else if let Some(round) = super::roads::patrol(e) {
+        if super::roads::react(sim, e) {
+            return false;
+        }
+        round
+    } else {
         return false;
     };
-    let round = &routes(i)[slot];
     let p = e.k.pos;
     let mut target = round.at(sim.tid, e.id);
     let mut closest = None;

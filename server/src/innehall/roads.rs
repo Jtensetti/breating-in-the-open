@@ -1,0 +1,810 @@
+//! Small work parties on the Reach roads. Only the index of locations is
+//! global. A site surveys its own ground when its first cell wakes.
+use super::{islands::Round, *};
+use Sort::*;
+use karna::kemi::Mark;
+use std::{collections::HashMap, sync::OnceLock};
+
+const ROAD: u64 = 1 << 63 | 1 << 50;
+const SPECIES: [Sort; 12] = [
+    Vindlopare, Flotare, Vindlopare, Ragbock, Stenbagge, Stenbagge, Stenbagge, Flotare, Ragbock,
+    Flotare, Vindlopare, Ragbock,
+];
+
+#[derive(Clone, Copy)]
+enum Work {
+    Relay,
+    Pasture,
+    Crossing,
+    Watch,
+    Hunt,
+    Outriders,
+}
+
+struct Stop {
+    anchor: Vec2,
+    along: Vec2,
+    species: Sort,
+    work: Work,
+    people: u16,
+    key: usize,
+    paths: OnceLock<Vec<(usize, Round)>>,
+}
+struct Atlas {
+    sites: HashMap<usize, Stop>,
+    cells: HashMap<Cell, Vec<usize>>,
+}
+fn point(p: Vec2, y: f32) -> Vec3 {
+    vec3(p.x, y, p.y)
+}
+fn flat(p: Vec3) -> Vec2 {
+    vec2(p.x, p.z)
+}
+
+impl Atlas {
+    fn stop(&mut self, key: usize, anchor: Vec2, direction: Vec2, district: usize, work: Work) {
+        let species = SPECIES[district];
+        let people = match species {
+            _ if district == 0 || district == 11 => 2,
+            Stenbagge => 0,
+            Flotare => 1,
+            Vindlopare => 3,
+            _ => 4,
+        };
+        let site = Stop {
+            anchor,
+            along: direction.normalize(),
+            species,
+            work,
+            people,
+            key,
+            paths: OnceLock::new(),
+        };
+        assert!(self.sites.insert(key, site).is_none());
+        let a = Cell::vid(0, point(anchor - Vec2::splat(21.), 0.));
+        let b = Cell::vid(0, point(anchor + Vec2::splat(21.), 0.));
+        for x in a.x..=b.x {
+            for z in a.z..=b.z {
+                self.cells.entry(Cell { x, z, ..a }).or_default().push(key);
+            }
+        }
+    }
+}
+
+fn atlas() -> &'static Atlas {
+    static TABLE: OnceLock<Atlas> = OnceLock::new();
+    TABLE.get_or_init(|| {
+        use Work::*;
+        let mut a = Atlas {
+            sites: HashMap::new(),
+            cells: HashMap::new(),
+        };
+        for (i, town) in YTTRE.iter().enumerate() {
+            let key = i * 128;
+            let out = town.mitt.normalize();
+            let m = town.mitt;
+            // Crews at the quay. Each satellite has its own receiving party.
+            a.stop(
+                key,
+                town.kaj() - (town.kaj() - m).normalize() * 12.,
+                town.kaj() - m,
+                i,
+                Crossing,
+            );
+            for k in 0..2 {
+                let v = town.mal(k) - m;
+                for (j, t) in [0.26, 0.54, 0.77, 0.984].into_iter().enumerate() {
+                    let work = match j {
+                        0 => Pasture,
+                        1 => Relay,
+                        2 => Crossing,
+                        _ => Watch,
+                    };
+                    a.stop(key + 1 + 8 * k + j, m + v * t, v, i, work);
+                }
+                // A detour behind the workplace leads to a hunting ground.
+                a.stop(
+                    key + 5 + 8 * k,
+                    m + v * 0.69 + v.normalize().perp() * if k == 0 { 80. } else { -80. },
+                    v,
+                    i,
+                    Hunt,
+                );
+            }
+            // The end of each work road opens into a different landscape.
+            // Inshore, follow the cart tracks up the ridge. At the outer
+            // workplace the packs shelter either side of the windbreak.
+            for k in 0..2 {
+                let v = town.mal(k) - m;
+                let d = v.normalize();
+                let fan = if k == 0 {
+                    [(96., 58.), (176., -92.), (245., 36.), (310., -60.)]
+                } else {
+                    [(80., -106.), (78., 115.), (178., 205.), (162., -183.)]
+                };
+                for (j, (forward, side)) in fan.into_iter().enumerate() {
+                    a.stop(
+                        key + 100 + k * 4 + j,
+                        m + v + d * forward + d.perp() * side,
+                        d,
+                        i,
+                        Hunt,
+                    );
+                }
+            }
+            // The ring road has two camps, a local landmark, a vent and
+            // a watchtower. Use the same positions as the coastal artwork.
+            for j in 0..5 {
+                let t = (j as f32 + 1. + 0.46 * (hash(i as i32, j as i32) - 0.5)) / 6.;
+                let p = coast_road(i, t);
+                let d = coast_road(i, t + 0.001) - coast_road(i, t - 0.001);
+                a.stop(
+                    key + 16 + j,
+                    p,
+                    d,
+                    i,
+                    [Relay, Pasture, Crossing, Watch, Relay][j],
+                );
+                if j == 1 || j == 3 {
+                    a.stop(
+                        key + 24 + j,
+                        p + d.normalize().perp() * if j == 1 { 76. } else { -76. },
+                        d,
+                        i,
+                        Hunt,
+                    );
+                }
+            }
+            // The old lamps mark where hunters leave the coastal road.
+            // Bellowers gather on wet banks, Grudgebacks shelter behind
+            // the ridges, and Beamers overlook the exposed high passes.
+            for (j, (t, across)) in [
+                (0.117, -114.),
+                (0.156, 197.),
+                (0.241, 131.),
+                (0.277, -162.),
+                (0.354, 224.),
+                (0.402, -118.),
+                (0.49, -226.),
+                (0.531, 167.),
+                (0.632, 262.),
+                (0.733, -147.),
+                (0.81, 209.),
+                (0.885, -104.),
+            ]
+            .into_iter()
+            .enumerate()
+            {
+                let p = coast_road(i, t);
+                let d = coast_road(i, t + 0.001) - coast_road(i, t - 0.001);
+                a.stop(key + 110 + j, p + d.normalize().perp() * across, d, i, Hunt);
+            }
+            // Drovers moving between the camps.
+            for j in 0..6 {
+                let t = (j as f32 + 0.5) / 6.;
+                let p = coast_road(i, t);
+                let d = coast_road(i, t + 0.001) - coast_road(i, t - 0.001);
+                a.stop(
+                    key + 32 + j,
+                    p,
+                    d,
+                    (i + usize::from(j >= 3)) % 12,
+                    if j % 3 == 0 { Pasture } else { Crossing },
+                );
+            }
+            // Pairs of Stiflings scouting the lower bends. Leave room to
+            // pass on the opposite side and keep them away from residents.
+            for (j, t) in [0.211, 0.45, 0.789].into_iter().enumerate() {
+                let p = coast_road(i, t);
+                let d = coast_road(i, t + 0.001) - coast_road(i, t - 0.001);
+                let q = p + d.normalize().perp() * if (j + i) % 2 == 0 { 23. } else { -23. };
+                if a.sites.values().all(|s| s.anchor.distance(q) > 57.) {
+                    a.stop(key + 96 + j, q, d, i, Outriders);
+                }
+            }
+            if i % 3 != 0 {
+                continue;
+            }
+            let home = (i / 3 + 2) % 4;
+            let village = by(home);
+            // Familiar mounts and a last guide near each of the four homes.
+            for (j, goal) in [dungeon(home), out * 150., REGION[home].mitt]
+                .into_iter()
+                .enumerate()
+            {
+                for (k, t) in [0.23, 0.54, 0.82].into_iter().enumerate() {
+                    a.stop(
+                        key + 40 + j * 4 + k,
+                        village.lerp(goal, t),
+                        goal - village,
+                        i,
+                        [Relay, Pasture, Crossing][k],
+                    );
+                }
+            }
+            let road = INLAND_TRAIL.map(|q| out * q.x + out.perp() * q.y);
+            for (j, leg) in road.windows(2).enumerate() {
+                let d = leg[1] - leg[0];
+                a.stop(
+                    key + 56 + j,
+                    leg[0] + d * 0.56,
+                    d,
+                    i,
+                    [Watch, Relay, Pasture, Crossing, Watch, Pasture, Relay][j],
+                );
+                if j == 2 || j == 4 {
+                    a.stop(
+                        key + 68 + j,
+                        leg[0] + d * 0.56 + d.normalize().perp() * 88.,
+                        d,
+                        i,
+                        Hunt,
+                    );
+                }
+            }
+            for (j, work) in [
+                Watch, Crossing, Relay, Pasture, Crossing, Relay, Pasture, Crossing, Relay,
+            ]
+            .into_iter()
+            .enumerate()
+            {
+                a.stop(key + 80 + j, out * (1440. + 132. * j as f32), out, i, work);
+            }
+        }
+        for (i, goal) in [by(0), by(3), LA.normalize() * 150.]
+            .into_iter()
+            .enumerate()
+        {
+            for (j, t) in [0.21, 0.48, 0.79].into_iter().enumerate() {
+                a.stop(
+                    2048 + 4 * i + j,
+                    LA.lerp(goal, t),
+                    goal - LA,
+                    [6, 3, 9][i],
+                    [Relay, Crossing, Pasture][j],
+                );
+            }
+        }
+        a
+    })
+}
+
+// A small, bounded working set for placement. Never rebuild a path on a tick.
+thread_local! { static SURVEY:Varld=Varld::ny(); }
+impl Stop {
+    fn rounds(&self) -> &[(usize, Round)] {
+        self.paths.get_or_init(|| {
+            SURVEY.with(|v| {
+                use Work::*;
+                let a = self.species;
+                let party: &[Sort] = match self.work {
+                    Watch => &[Folk, Folk, a],
+                    Relay => &[Folk, a],
+                    Pasture => &[a, a, a],
+                    Crossing => &[a, Folk],
+                    Outriders => &[Kvaving, Kvaving],
+                    Hunt => match a {
+                        Flotare => &[Blasare, Kvaving, Kvaving],
+                        Stenbagge => &[Buse, Kvaving],
+                        Vindlopare => &[Stralare, Kvaving],
+                        _ => &[Buse, Kvaving, Kvaving],
+                    },
+                };
+                let mut paths = Vec::new();
+                for (slot, &sort) in party.iter().enumerate() {
+                    let sign = if (self.key + slot) % 2 == 0 { 1. } else { -1. };
+                    let d = self.along;
+                    let origin = self.anchor + d * [-4., 4., 8.][slot];
+                    'found: for length in [9., 5., 3.] {
+                        for dx in [4.1, 6.6, -4.1, -7., 9.2, -10.] {
+                            let q = origin + sign * dx * d.perp();
+                            let start = q - d * length * 0.5;
+                            let end = q + d * length * 0.5;
+                            if Cell::vid(0, point(start, 0.)) != Cell::vid(0, point(end, 0.)) {
+                                continue;
+                            }
+                            // A sprinting Skerrick needs room to brake before a seam.
+                            if [start, end].iter().any(|q| {
+                                let f = q.rem_euclid(Vec2::splat(CELL));
+                                f.min_element() < 0.7 || f.max_element() > CELL - 0.7
+                            }) {
+                                continue;
+                            }
+                            let clear = (0..=length as u32).all(|n| {
+                                let p = start + d * n as f32;
+                                paths.iter().all(|(_, r): &(usize, Round)| {
+                                    r.nearest(p).distance(p) > sort.def().r + r.sort.def().r + 0.9
+                                }) && clear_ground(v, p, sort, self.work)
+                            });
+                            if clear {
+                                let at = |q: Vec2| point(q, v.hojd(q.x, q.y, false));
+                                paths.push((
+                                    slot,
+                                    Round {
+                                        sort,
+                                        start: at(start),
+                                        end: at(end),
+                                    },
+                                ));
+                                break 'found;
+                            }
+                        }
+                    }
+                }
+                v.glom(point(self.anchor, 0.), 90.);
+                paths
+            })
+        })
+    }
+}
+
+fn clear_ground(v: &Varld, p: Vec2, sort: Sort, work: Work) -> bool {
+    let y = v.hojd(p.x, p.y, false);
+    let at = point(p, y);
+    let distance = vag_avst(p);
+    if sort.def().lag == Lag::Kvav {
+        let clear = if matches!(work, Work::Outriders) {
+            (17.0..32.).contains(&distance)
+        } else {
+            distance >= 60.
+        };
+        if !clear || zon(0, at) != Zon::Ytan || YTTRE.iter().any(|o| o.mitt.distance(p) < 150.) {
+            return false;
+        }
+    } else if distance < 2.6 || distance > 12. {
+        return false;
+    }
+    if y < 0.7
+        || v.normal(p.x, p.y, false).y < 0.92
+        || matches!(v.mark(p.x, p.y, false), Mark::Lava | Mark::Vatten)
+    {
+        return false;
+    }
+    let mut free = true;
+    v.objekt_nara(at, 7., |o| {
+        if (o.pos.y - y).abs() < 6.
+            && (o
+                .hinder()
+                .is_some_and(|h| h.avst(p.x, p.y).0 < sort.def().r + 0.55)
+                || matches!(o.sort, Objekt::Lager | Objekt::Andhal | Objekt::Port)
+                    && flat(o.pos).distance(p) < 4.)
+        {
+            free = false;
+        }
+    });
+    free
+}
+pub(super) fn populate(c: Cell, out: &mut Vec<Bo>) {
+    // Roll the old slots first so the cleared lane never renumbers a saved
+    // resident, quest giver or mount. Keep the contested centre unchanged.
+    out.retain(|b| {
+        b.sort.def().lag != Lag::Kvav
+            || flat(b.pos).length() < KRIG_R
+            || (vag_avst(flat(b.pos)) > b.sort.def().syn + 5.
+                && atlas().cells.get(&c).into_iter().flatten().all(|key| {
+                    let site = &atlas().sites[key];
+                    matches!(site.work, Work::Hunt | Work::Outriders)
+                        || site.anchor.distance(flat(b.pos)) > 42.
+                }))
+    });
+    let Some(sites) = atlas().cells.get(&c) else {
+        return;
+    };
+    for key in sites {
+        let site = &atlas().sites[key];
+        for &(slot, path) in site.rounds() {
+            if Cell::vid(0, path.start) == c {
+                out.push(Bo {
+                    id: ROAD | (*key as u64) << 4 | slot as u64,
+                    sort: path.sort,
+                    pos: path.start,
+                    folk: None,
+                    nr: site.people,
+                });
+            }
+        }
+    }
+}
+
+pub(super) fn moving(e: &Varelse) -> bool {
+    e.rum == 0
+        && e.id & !0xffff == ROAD
+        && e.agare == 0
+        && (e.sort.def().lag != Lag::Kvav || matches!((e.id >> 4) & 127, 96..=98))
+}
+// Scouts follow their surveyed beat only while undisturbed. Hand back to
+// normal targeting, pursuit and combat as soon as anyone enters sight.
+pub(super) fn react(sim: &Sim, e: &Varelse) -> bool {
+    if e.sort.def().lag != Lag::Kvav {
+        return false;
+    }
+    if e.mal != 0 || e.vakt > 0. || e.attack.is_some() || e.strid > 0. {
+        return true;
+    }
+    let sight = e.sort.def().syn;
+    let mut alert = false;
+    sim.nara(0, e.k.pos, sight, |x| {
+        if matches!(x.s.stat.lag, Lag::Folk(_))
+            && x.s.sort != Ledare
+            && x.s.hp > 0.
+            && x.s.pos.distance_squared(e.k.pos) <= sight * sight
+        {
+            alert = true;
+        }
+    });
+    alert
+}
+pub(super) fn patrol(e: &Varelse) -> Option<&'static Round> {
+    if !moving(e) {
+        return None;
+    }
+    let key = (e.id >> 4 & 4095) as usize;
+    atlas()
+        .sites
+        .get(&key)?
+        .rounds()
+        .iter()
+        .find(|(slot, _)| *slot == (e.id & 15) as usize)
+        .map(|p| &p.1)
+}
+pub(super) fn resume(s: &Sim, e: &mut Varelse) {
+    if let Some(path) = patrol(e) {
+        let p = path.at(s.tid, e.id);
+        e.k.pos = point(p, s.varld.hojd(p.x, p.y, false));
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::{collections::HashSet, time::Instant};
+
+    #[test]
+    fn scouts_leave_the_far_verge_passable_but_fight_on_approach() {
+        use crate::sim::Sp;
+        let mut sites = 0;
+        for site in atlas()
+            .sites
+            .values()
+            .filter(|s| matches!(s.work, Work::Outriders) && !s.rounds().is_empty())
+        {
+            sites += 1;
+            let district = site.key / 128;
+            let step = site.key % 128 - 96;
+            let t = [0.211, 0.45, 0.789][step];
+            let mid = coast_road(district, t);
+            let away = (mid - site.anchor).normalize();
+            for confront in [false, true] {
+                let mut sim = Sim::ny(1);
+                for &(slot, r) in site.rounds() {
+                    let b = Bo {
+                        id: ROAD | (site.key as u64) << 4 | slot as u64,
+                        sort: r.sort,
+                        pos: r.start,
+                        folk: None,
+                        nr: 0,
+                    };
+                    sim.lagg_till(ny_bo(&sim, &b));
+                }
+                let scouts = sim.v.len();
+                // Include nearby natural enemies as well as this patrol.
+                // The challenge control isolates the damage source.
+                if !confront {
+                    let c = Cell::vid(0, point(mid, 0.));
+                    for x in c.x - 2..=c.x + 2 {
+                        for z in c.z - 2..=c.z + 2 {
+                            for b in befolkning(Cell { x, z, ..c }) {
+                                if b.sort.def().lag == Lag::Kvav
+                                    && !sim.ix.contains_key(&b.id)
+                                    && flat(b.pos).distance(mid) < 90.
+                                {
+                                    sim.lagg_till(ny_bo(&sim, &b));
+                                }
+                            }
+                        }
+                    }
+                }
+                let mut traveled = 0f32;
+                for _ in 0..900 {
+                    sim.steg();
+                    for guard in &sim.v[..scouts] {
+                        traveled = traveled.max(guard.k.pos.distance(guard.hem));
+                        assert!(
+                            vag_avst(flat(guard.k.pos)) > 16.5,
+                            "scout left verge at {:?}",
+                            guard.k.pos
+                        );
+                    }
+                }
+                assert!(traveled > 2.);
+                let path = |u: f32| coast_road(district, t + u) + away * 5.;
+                let q = if confront {
+                    flat(sim.v[0].k.pos) + away * 3.
+                } else {
+                    path(-0.02)
+                };
+                let mut visitor =
+                    Varelse::ny(7, Spelare, 0, point(q, sim.varld.hojd(q.x, q.y, false)));
+                visitor.sp = Some(Box::new(Sp::ny(Default::default(), 1, 1, 1)));
+                visitor.nystat(sim.tid);
+                let hp = visitor.hp;
+                let player = sim.v.len();
+                sim.lagg_till(visitor);
+                if confront {
+                    for _ in 0..120 {
+                        sim.steg();
+                    }
+                    assert!(
+                        sim.v[player].hp < hp,
+                        "scouts did not strike at {}",
+                        site.key
+                    );
+                } else {
+                    for j in -9..=10 {
+                        let dest = path(j as f32 * 0.002);
+                        for _ in 0..55 {
+                            let delta = dest - flat(sim.v[player].k.pos);
+                            if delta.length() < 0.6 {
+                                break;
+                            }
+                            sim.v[player].ind.dir = delta.normalize();
+                            sim.steg();
+                            assert!(
+                                sim.v[..player].iter().all(|e| e.mal == 0),
+                                "alert at {} from {:?}",
+                                site.key,
+                                sim.v[..player]
+                                    .iter()
+                                    .find(|e| e.mal != 0)
+                                    .map(|e| (e.hem, e.k.pos, e.sort))
+                            );
+                        }
+                        assert!(
+                            dest.distance(flat(sim.v[player].k.pos)) < 0.7,
+                            "blocked at {} {:?}",
+                            site.key,
+                            dest
+                        );
+                    }
+                    assert_eq!(sim.v[player].hp, hp);
+                }
+            }
+        }
+        println!("{sites} guarded bends crossed and challenged");
+        assert!(sites >= 4);
+    }
+
+    #[test]
+    fn active_rounds_walk_between_real_landmarks() {
+        let mut sim = Sim::ny(1);
+        for &c in atlas().cells.keys() {
+            let mut active = vec![];
+            populate(c, &mut active);
+            for b in active {
+                if b.sort.def().lag != Lag::Kvav {
+                    sim.lagg_till(ny_bo(&sim, &b));
+                }
+            }
+        }
+        let start = sim.v.iter().map(|e| e.k.pos).collect::<Vec<_>>();
+        let mut moved = vec![0f32; start.len()];
+        let mut times = vec![];
+        let mut faults = HashMap::new();
+        for tick in 0..900 {
+            let time = Instant::now();
+            sim.steg();
+            if tick > 30 {
+                times.push(time.elapsed().as_secs_f64() * 1000.);
+            }
+            assert_eq!(sim.v.len(), start.len());
+            for (j, e) in sim.v.iter().enumerate() {
+                let p = e.k.pos;
+                moved[j] = moved[j].max(flat(start[j]).distance(flat(p)));
+                if Cell::vid(0, p) != Cell::vid(0, e.hem)
+                    || (p.y - sim.varld.hojd(p.x, p.z, false)).abs() > 0.05
+                {
+                    faults
+                        .entry(e.id & 0xffff)
+                        .or_insert((e.sort, tick, p, e.k.lage));
+                }
+            }
+        }
+        times.sort_by(f64::total_cmp);
+        let idle = moved
+            .iter()
+            .enumerate()
+            .filter(|(_, m)| **m < 1.)
+            .map(|(i, _)| (sim.v[i].id & 0xffff, sim.v[i].sort))
+            .collect::<Vec<_>>();
+        println!(
+            "{} surface walkers, {} moved, p95 {:.3}ms, {} footing faults",
+            start.len(),
+            start.len() - idle.len(),
+            times[times.len() * 95 / 100],
+            faults.len()
+        );
+        assert!(
+            faults.is_empty(),
+            "{:?}",
+            faults.iter().take(6).collect::<Vec<_>>()
+        );
+        assert!(idle.is_empty(), "{idle:?}");
+    }
+
+    #[test]
+    fn count_encounters() {
+        let mut total = [0; 2];
+        for x in -60..60 {
+            for z in -60..60 {
+                let mut v = original_population(Cell {
+                    x,
+                    z,
+                    rum: 0,
+                    under: false,
+                });
+                let count = |v: &[Bo]| v.iter().filter(|b| b.sort.def().lag == Lag::Kvav).count();
+                total[0] += count(&v);
+                populate(
+                    Cell {
+                        x,
+                        z,
+                        rum: 0,
+                        under: false,
+                    },
+                    &mut v,
+                );
+                total[1] += count(&v);
+            }
+        }
+        println!("Kvav population before and after {total:?}");
+        assert!(total[1] > total[0]);
+    }
+
+    #[test]
+    fn each_round_has_feet_on_the_ground_and_one_owner() {
+        let start = Instant::now();
+        let mut ids = HashSet::new();
+        let mut count = [0; 3];
+        let mut residents = 0;
+        let mut scouts = 0;
+        let mut max = 0;
+        for &c in atlas().cells.keys() {
+            let mut active = vec![];
+            populate(c, &mut active);
+            max = max.max(active.len());
+            for b in active {
+                assert!(ids.insert(b.id));
+                assert_eq!(Cell::vid(0, b.pos), c);
+                count[if b.sort == Folk {
+                    0
+                } else if b.sort.def().lag == Lag::Kvav {
+                    1
+                } else {
+                    2
+                }] += 1;
+            }
+        }
+        let survey = start.elapsed();
+        let world = Varld::ny();
+        for site in atlas().sites.values() {
+            for (_, r) in site.rounds() {
+                residents += 1;
+                if matches!(site.work, Work::Outriders) {
+                    scouts += 1;
+                }
+                for stop in 0..=20 {
+                    let p = r.start.lerp(r.end, stop as f32 / 20.);
+                    assert_eq!(Cell::vid(0, p), Cell::vid(0, r.start));
+                    let q = flat(p);
+                    assert!(
+                        (world.hojd(q.x, q.y, false) - p.y).abs() < 2.5,
+                        "steep slope at {p:?}"
+                    );
+                    if r.sort.def().lag == Lag::Kvav {
+                        if matches!(site.work, Work::Outriders) {
+                            assert!(vag_avst(q) > 16.);
+                        } else {
+                            assert!(vag_avst(q) > 58.);
+                        }
+                        assert_ne!(zon(0, p), Zon::Fred);
+                    } else {
+                        assert!(vag_avst(q) > 2.1);
+                    }
+                }
+            }
+        }
+        println!(
+            "survey {survey:?}, {} camps, {count:?} locals / enemies / mounts, peak +{max}",
+            atlas().sites.len()
+        );
+        println!("{scouts} scouts");
+        assert!(scouts > 4);
+        assert_eq!(residents, ids.len());
+        assert!(count[0] > 180 && count[1] > 40 && count[2] > 300 && max <= 12);
+    }
+
+    #[test]
+    fn walks_have_shorter_gaps_between_people_or_wildlife() {
+        let mut natural = HashMap::new();
+        let mut survey = |label: &str, walks: Vec<Vec<Vec2>>| {
+            let mut worst = [0.; 2];
+            let mut total = 0.;
+            for path in walks {
+                let mut gap = [0f32; 2];
+                for pair in path.windows(2) {
+                    let dist = pair[0].distance(pair[1]);
+                    total += dist;
+                    let steps = (dist / 6.).ceil() as usize;
+                    for k in 0..steps {
+                        let p = pair[0].lerp(pair[1], k as f32 / steps as f32);
+                        assert!(vag_avst(p) < 1.5, "{label} {p:?}");
+                        let cell = Cell::vid(0, point(p, 0.));
+                        let mut seen = [false; 2];
+                        for x in cell.x - 1..=cell.x + 1 {
+                            for z in cell.z - 1..=cell.z + 1 {
+                                let c = Cell { x, z, ..cell };
+                                let here = natural.entry(c).or_insert_with(|| {
+                                    let mut orig = original_population(c);
+                                    let n = orig.len();
+                                    let mut extra = vec![];
+                                    populate(c, &mut extra);
+                                    orig.extend(extra);
+                                    orig.into_iter()
+                                        .enumerate()
+                                        .filter(|(_, b)| {
+                                            b.pos.y < 125.
+                                                && (matches!(b.sort, Folk | Vakt | Ledare)
+                                                    || b.sort.def().lag == Lag::Vild)
+                                        })
+                                        .map(|(i, b)| (usize::from(i >= n), flat(b.pos)))
+                                        .collect::<Vec<_>>()
+                                });
+                                for &(i, q) in here.iter() {
+                                    if p.distance(q) < 35. {
+                                        seen[i] = true;
+                                    }
+                                }
+                            }
+                        }
+                        seen[1] |= seen[0];
+                        for i in 0..2 {
+                            gap[i] = if seen[i] {
+                                0.
+                            } else {
+                                gap[i] + dist / steps as f32
+                            };
+                            worst[i] = gap[i].max(worst[i]);
+                        }
+                    }
+                }
+            }
+            println!("{label} {total:.0}m, longest gap before / after {worst:?}");
+            assert!(worst[1] < worst[0] && worst[1] < 185.);
+        };
+        survey(
+            "homes",
+            (0..4)
+                .map(|i| {
+                    let out = by(i).normalize();
+                    let mut path = vec![by(i)];
+                    path.extend(INLAND_TRAIL.map(|q| out * q.x + out.perp() * q.y));
+                    path.push(out * 2688.);
+                    path
+                })
+                .collect(),
+        );
+        survey(
+            "ports",
+            (0..12)
+                .map(|i| (0..=128).map(|j| coast_road(i, j as f32 / 128.)).collect())
+                .collect(),
+        );
+        survey(
+            "workplaces",
+            YTTRE
+                .iter()
+                .map(|o| vec![o.mal(0), o.mitt, o.mal(1)])
+                .collect(),
+        );
+    }
+}

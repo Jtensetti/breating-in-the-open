@@ -165,7 +165,7 @@ const KRONOR: [(f32, f32, f32, f32); 12] = [
     (-146., 58., 54., 10.),
 ];
 
-fn ring(i: usize, t: f32) -> (Vec2, f32) {
+pub(super) fn ring(i: usize, t: f32) -> (Vec2, f32) {
     let a = YTTRE[i].mitt;
     let b = YTTRE[(i + 1) % 12].mitt;
     let (x, y, h, k) = KRONOR[i];
@@ -229,7 +229,7 @@ fn leder(p: Vec2, i: usize) -> (f32, f32, f32) {
 // The trail skirts the inland cliffs between the gate and the lighthouse.
 // The map and terrain share this path. Preserve the heights here because
 // they determine the locations and IDs of discoveries in older worlds.
-const STIG: [Vec2; 8] = [
+pub const STIG: [Vec2; 8] = [
     vec2(760., 300.),
     vec2(696., 354.),
     vec2(788., 430.),

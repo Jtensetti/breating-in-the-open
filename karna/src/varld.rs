@@ -17,7 +17,12 @@ pub const HEM_R: f32 = 1450.0;
 /// Outermost charted coast. The sea beyond remains navigable.
 pub const VARLD_R: f32 = 3800.0;
 mod ytter;
-pub use ytter::{Ort, YTTRE, bygd, jordbygd};
+pub use ytter::{Ort, STIG as INLAND_TRAIL, YTTRE, bygd, jordbygd};
+
+/// World-space centreline on the stretch from settlement i to the next.
+pub fn coast_road(i: usize, t: f32) -> Vec2 {
+    ytter::ring(i, t).0
+}
 pub(crate) use ytter::farled_fri;
 pub const KRIG_R: f32 = 430.0;
 

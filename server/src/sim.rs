@@ -3,6 +3,7 @@
 //! Allt som en varelse gör mot en annan går genom `Effekt`. Finns målet i en annan process
 //! skickas samma effekt dit, så regler ser likadana ut mitt i en ruta och över en gräns.
 mod moten;
+mod riding;
 use karna::mote::{Mote, Order, Nytt, SLAPPER};
 use crate::ipc::{Bas, Cell, Op};
 use karna::brus::Slump;
@@ -62,6 +63,8 @@ pub struct F { pub f: Falt, pub till: f64, pub av: Option<Part> }
 pub struct RumI { eldar: Vec<moten::Lagereld>, sista_eld: Option<usize>, pub rum: Rum, pub mall: usize, pub klar: bool, pub tom: f32, pub har_haft: bool, pub mote: Option<Mote>, pub order: HashMap<u64, Order>, deltagare: usize }
 
 pub struct Sim {
+    // Live holds on this node's wild animals. Moving out of reach releases them.
+    holds: HashMap<u64, Vec<u64>>,
     pub agare: HashMap<(i16, i16), u32>,
     pub back: Option<karna::back::Back>, pub beror: Vec<crate::ipc::Beroring>, pub spara_nu: Vec<u64>,
     pub nod: u32, pub varld: Varld, pub utom: Rum, pub tid: f64, pub tick: u64, pub v: Vec<Varelse>, pub ix: HashMap<u64, usize>, pub spoken: HashMap<u64, (Spoke, u32, f64)>,
@@ -139,7 +142,7 @@ pub fn fiender(a: Lag, ap: Option<&Part>, b: Lag, bp: Option<&Part>, z: Zon, par
 
 impl Sim {
     pub fn ny(nod: u32) -> Self {
-        Sim { agare: HashMap::new(), back: None, beror: vec![], spara_nu: vec![], nod, varld: Varld::ny(), utom: Rum::Varld, tid: 0.0, tick: 0, v: vec![], ix: HashMap::new(), spoken: HashMap::new(), syn: vec![], grid: HashMap::new(), hgrid: HashMap::new(), falt: HashMap::new(), falt_nytt: vec![], borta: HashMap::new(), borta_nytt: vec![], rum: HashMap::new(), puffar: vec![], eff: vec![], eff_ut: vec![], hande: vec![], op: vec![], till: vec![], saml: Samhalle::default(), par: Samhalle::default().par, slump: Slump(nod as u64 * 7919 + 3), tankar: HashMap::new(), baser: vec![], dod_till: HashMap::new(), nytt: vec![], nummer: 0 }
+        Sim { holds: HashMap::new(), agare: HashMap::new(), back: None, beror: vec![], spara_nu: vec![], nod, varld: Varld::ny(), utom: Rum::Varld, tid: 0.0, tick: 0, v: vec![], ix: HashMap::new(), spoken: HashMap::new(), syn: vec![], grid: HashMap::new(), hgrid: HashMap::new(), falt: HashMap::new(), falt_nytt: vec![], borta: HashMap::new(), borta_nytt: vec![], rum: HashMap::new(), puffar: vec![], eff: vec![], eff_ut: vec![], hande: vec![], op: vec![], till: vec![], saml: Samhalle::default(), par: Samhalle::default().par, slump: Slump(nod as u64 * 7919 + 3), tankar: HashMap::new(), baser: vec![], dod_till: HashMap::new(), nytt: vec![], nummer: 0 }
     }
     pub fn nytt_id(&mut self) -> u64 { self.nummer += 1; 1 << 62 | (self.nod as u64 & 0xffff) << 40 | (self.slump.nasta() & 0xff) << 32 | self.nummer & 0xffff_ffff }
     pub fn lagg_till(&mut self, e: Varelse) { if let Some(&i) = self.ix.get(&e.id) { self.v[i] = e; } else { self.ix.insert(e.id, self.v.len()); self.spoken.remove(&e.id); self.v.push(e); } }
@@ -280,6 +283,7 @@ impl Sim {
         self.tick += 1;
         self.tid += DT as f64;
         self.bygg_syn();
+        self.release_holds();
         let mut v = std::mem::take(&mut self.v);
         for (i, e) in v.iter_mut().enumerate() {
             if e.sp.is_some() { self.spelarsteg(e); } else { self.mobsteg(e, i); }
@@ -485,7 +489,7 @@ impl Sim {
             }
             // Vilda djur kastar av dig när orken tar slut
             if !r.tam { s.ridork -= dt; if s.ridork <= 0.0 { self.kliv_av(e, &mut s, true); } }
-            else if s.tamjer > 0.0 { s.tamjer -= dt; if s.tamjer <= 0.0 { s.tamjer = 0.0; self.op.push(Op::Tamjd { id: e.id, sort }); } }
+            else if s.tamjer > 0.0 { self.first_ride(e, &mut s, sort, p); }
         }
         if tryck(ny, forra, knapp::ANVAND) { self.anvand(e, &mut s); }
         if s.lyft > 0.0 { s.lyft -= dt; }
@@ -635,9 +639,10 @@ impl Sim {
             Sort::Fro => { let nr = self.ix.get(&id).map(|&i| i); let _ = nr; let mut f = Effekt::ny(id, e); f.lyft = true; self.eff.push(f); }
             Sort::Ledare | Sort::Folk => { let mut f = Effekt::ny(id, e); f.lyft = true; self.eff.push(f); }
             _ => {
-                let r = sort.def().rid.unwrap();
-                let mut n = 0; self.nara(e.rum, p, 9.0, |x| if matches!(x.s.sort, Sort::Spelare | Sort::Foljare) && x.s.pos.distance(p) < 9.0 { n += 1; });
-                if n < r.hjalp as usize && s.mer.tam != Some(sort) { self.till.push((e.id, TillKlient::Sag { nyckel: "behover_hjalp".into(), arg: vec![r.hjalp.to_string()] })); return; }
+                if sort.def().rid.is_some_and(|r| r.tam) && (e.st.last() || s.nere > 0. || s.slagvila > 0.) {
+                    self.ride_note(e.id, "ride_contact", vec![]);
+                    return;
+                }
                 // Djuret byter plats med ryttaren. Ägs det av en annan process måste den säga till först.
                 let mut f = Effekt::ny(id, e); f.lyft = true; f.kraft = 2.0; self.eff.push(f);
             }
@@ -767,7 +772,9 @@ impl Sim {
         if d.fast { return; }
         let trog = if e.st.kyla > 0.0 { 0.55 } else { 1.0 };
         let fy = Fysik { r: d.r.min(2.4), h: d.h, ga: d.fart * trog, spring: d.fart * 1.4 * trog, hopp: 8.0, simmar: d.rid.is_some_and(|r| r.simmar), glider: false, klattrar: false, maxork: 100.0, i_strid: false, orkfaktor: 0.0, rider: true };
-        let mut k = e.k; let ind = e.ind; let last = e.st.last() || kna;
+        let mut k = e.k; let mut ind = e.ind; let last = e.st.last() || kna;
+        // A handler can check a fleeing animal, but cannot root it in place.
+        if self.holds.contains_key(&e.id) { ind.dir *= 0.22; }
         // En varelse som står still på plan mark behöver inte räknas varje steg
         if ind.dir == Vec2::ZERO && k.vel.length_squared() < 0.01 && k.lage == Lage::Mark && (self.tick + e.id) % 15 != 0 { return; }
         let fore = k.pos;
@@ -1088,7 +1095,7 @@ impl Sim {
         if f.el == Some(El::Blixt) && f.hopp < 4 { let nyss = self.tid - e.kedjad < 0.6; if f.hopp > 0 && nyss { return; } e.kedjad = self.tid; }
         if f.hopp == 7 {
             let (tid, r) = (self.tid, f.sort.def().rid);
-            if let (Some(s), Some(r)) = (e.sp.as_mut(), r) { s.rider = Some((f.sort, f.skada)); s.ridork = r.ork; s.tamjer = if r.tam && s.mer.tam != Some(f.sort) { 5.0 } else { 0.0 }; e.nystat(tid); }
+            if let (Some(s), Some(r)) = (e.sp.as_mut(), r) { s.rider = Some((f.sort, f.skada)); s.ridork = r.ork; s.tamjer = if r.tam && s.mer.tam != Some(f.sort) { 1.0 } else { 0.0 }; e.nystat(tid); }
             return;
         }
         if f.lyft { self.lyft(e, f); return; }
@@ -1218,6 +1225,7 @@ impl Sim {
             Sort::Fro => if e.nr % 3 != 1 || e.hp <= 0.0 { self.op.push(Op::Suck { id: f.av, nr: e.nr }); } else { self.till.push((f.av, TillKlient::Sag { nyckel: "suck_frusen".into(), arg: vec![] })); },
             q if q.def().rid.is_some() && e.hp > 0.0 && f.kraft == 2.0 => {
                 if e.agare != 0 && e.agare != f.av { return; }
+                if e.agare == 0 && !self.wild_contact(e, f.av) { return; }
                 // Djuret försvinner här och dyker upp under ryttaren i samma ögonblick
                 self.eff.push(Effekt { mal: f.av, av: e.id, part: None, sort: e.sort, skada: e.hp, tyngd: 0.0, el: None, knuff: Vec3::ZERO, kraft: 3.0, knut: false, hopp: 7, lyft: false });
                 e.hp = 0.0; e.liv = 0.0;
