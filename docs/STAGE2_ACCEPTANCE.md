@@ -6,7 +6,7 @@ The [nine milestones](ETAPPER.md) describe the first playable region. The player
 
 ### Current Mac candidate
 
-The [split sails report](stage2/mac-sails-20261228.txt) identifies the two newer builds. Archive 30 corrects the wind on the foundry roof. Archive 29 completed the village, tools, Crucible, Leth and old-world tests in isolation. [The camera study](REFERENCE_STUDY.md) shows why the abandoned mould is easy to miss. The new sails, the broken rim on the shoulder and the pressure warnings still need a graphical pass.
+The [split sails report](stage2/mac-sails-20261228.txt) identifies the two newer builds. Archive 30 corrects the wind on the foundry roof and passed 1,205 client checks plus 11 checks with the four workers on the road. The unpledged traveller reached the yard without accepting a job. Archive 29 completed the village, tools, Crucible, Leth and old-world tests in isolation. [The camera study](REFERENCE_STUDY.md) shows why the abandoned mould is easy to miss. The new sails, the broken rim on the shoulder and the pressure warnings still need a graphical pass.
 
 ### Prior graphical build
 
