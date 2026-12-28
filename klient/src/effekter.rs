@@ -15,6 +15,54 @@ pub struct Moln { banor: Vec<Bana>, avslutade: std::collections::VecDeque<(Kast,
 impl Default for Moln { fn default() -> Self { Moln { banor: vec![], avslutade: Default::default(), p: vec![], s: Slump(3), tak: 3500 } } }
 fn c(h: u32, a: f32) -> [f32; 4] { let f = crate::bygg::rgb(h); [f[0], f[1], f[2], a] }
 pub fn elfarg(e: El) -> u32 { match e { El::Luft => 0xe8fff8, El::Eld => 0xff8a2a, El::Vatten => 0x4fb8e8, El::Kold => 0xbfeeff, El::Blixt => 0xc89aff } }
+/// Sample a small, continuous plume in the existing particle batches. A wing
+/// entering range sees the full column immediately. No emitter state survives
+/// a change of room, and these motes never consume the combat particle pool.
+pub fn campfire_draft(
+    groups: &mut (crate::rita::Grupp, crate::rita::Grupp),
+    fire: &karna::varld::Obj, camera: Vec3, time: f64, low: bool,
+) {
+    use karna::brus::{hash, mjuk};
+
+    let distance = fire.pos.distance(camera);
+    let fade = mjuk(58., 40., distance);
+    if fade <= 0. { return; }
+    let wind = karna::varld::vind(fire.pos, time);
+    let drift = vec3(wind.x, 0., wind.y);
+    let detail = mjuk(40., 23., distance);
+    let count = if low || detail <= 0. { 9 } else { 18 };
+    let scale = fire.s;
+    for i in 0..count {
+        let seed = fire.id as i32;
+        let phase = hash(seed, i);
+        let speed = hash(i + 31, seed);
+        // Keep the world clock in double precision until the cycle wraps.
+        let age = (time * (0.25 + 0.12 * speed as f64) + phase as f64).rem_euclid(1.) as f32;
+        let rise = age * (0.82 + 0.18 * age);
+        let spark = i % 3 == 0;
+        let height = if spark { 7. + 5. * speed } else { 17.4 };
+        let angle = phase * std::f32::consts::TAU + rise * (3.4 + 2. * speed);
+        let (x, z) = angle.sin_cos();
+        // Eddies widen as the gas cools. Wind bends the wisps near the top
+        // while their centre stays within the 2.6 m lift radius.
+        let radius = 0.21 + rise * (0.74 + 0.69 * speed) + 0.12 * (angle * 2.4).sin();
+        let pos = fire.pos + (vec3(x * radius, 0.56 + height * rise, z * radius)
+            + drift * (0.69 * rise * rise)) * scale;
+        let alpha = fade * mjuk(0., 0.14, age) * mjuk(1., 0.68, age)
+            * mjuk(0.9, 2.8, pos.distance_squared(camera))
+            * if i < 9 { 1. } else { detail };
+        // Additive sparks die first. Pale ash and occasional translucent
+        // streaks share the existing drifting dust and updraft silhouettes.
+        let (group, form, size, colour) = match i % 3 {
+            0 => (&mut groups.1, 0., 0.12 - 0.067 * age, c(0xffad48, 0.87 * alpha)),
+            1 => (&mut groups.0, 7., 0.055 + 0.03 * speed, c(0xf3dbbb, 0.52 * alpha)),
+            _ => (&mut groups.0, 8., 0.18 + 0.13 * age, c(0xffdb9c, 0.146 * alpha)),
+        };
+        let apparent = scale * (1. + 0.018 * distance);
+        group.lagg(pos, 0., size * apparent, colour, [form, age, 0., 0.]);
+    }
+}
+
 impl Moln {
     fn ny(&mut self, p: P) { if self.p.len() < self.tak { self.p.push(p); } }
     fn sp(&mut self, r: f32) -> Vec3 { vec3(self.s.mellan(-r, r), self.s.mellan(-r, r), self.s.mellan(-r, r)) }

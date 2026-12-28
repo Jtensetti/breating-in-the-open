@@ -524,6 +524,9 @@ pub(super) fn utrusta(v: &mut Vec<(bool, Obj)>) {
                 satt(if i % 2 == 0 { Lager } else { Sten }, -0.44, 0.29, 1.1);
                 satt(if i == 4 { Hydda } else { Lov }, -0.48, -0.39, 1.1);
                 satt(Askvaxt, 0.32, -0.39, 0.9);
+                if i == 1 || i == 3 {
+                    satt(Lager, -0.215, 0.55, 0.92);
+                }
             }
             7..=10 => {
                 satt([Torn, Hydda, Torn, Stall][i - 7], -0.56, -0.07, 1.);
@@ -538,6 +541,9 @@ pub(super) fn utrusta(v: &mut Vec<(bool, Obj)>) {
             12 => {
                 satt(Torn, 0.62, 0.02, 0.8);
                 satt(Glodlok, -0.44, -0.39, 1.1);
+                // Fen's cooking fire sits beside the landing. Even during
+                // a lull its smoke rises on the approach from Kite's End.
+                satt(Lager, 0.33, 0.51, 1.);
             }
             13 => {
                 satt(Smedja, -0.55, -0.25, 1.);
@@ -664,6 +670,10 @@ pub(super) fn utrusta(v: &mut Vec<(bool, Obj)>) {
                         );
                     }
                 }
+                // A place to bake beside Breadboard's supper table.
+                if i == 117 {
+                    satt(Lager, 0.02, 0.14, 1.);
+                }
             }
         }
     }
@@ -685,6 +695,62 @@ mod prov {
             _ => (0.05 * r, 0.42 * r),
         };
         vec3(x + dx, y, z + dz)
+    }
+
+    #[test]
+    fn island_cooking_fires_give_local_lift_when_vents_are_quiet() {
+        let v = Varld::ny();
+        let o = Omgivning {
+            varld: &v, rum: &Rum::Varld, tid: 28., extra: &[],
+            falt: &|_, _| None, borta: &|_| false,
+        };
+        let mut sites = Vec::new();
+        for (i, &(x, z, y, r)) in OAR.iter().enumerate() {
+            v.objekt_nara(vec3(x, y, z), r, |obj| {
+                if obj.sort != Objekt::Lager || fot(obj.pos).map(|p| p.0) != Some(i) { return; }
+                let p = obj.pos;
+                sites.push(i);
+                let centre = o.uppvind(p + Vec3::Y);
+                let rim = o.uppvind(p + vec3(2.2 * obj.s, 1., 0.));
+                assert!(centre > 6. && centre < 9., "fire {i}: {centre}");
+                assert!(rim > 0. && rim < centre, "fire {i}: {rim}");
+                assert_eq!(o.uppvind(p + Vec3::Y * 19. * obj.s), 0.);
+                assert_eq!(o.uppvind(p - Vec3::Y), 0.);
+                assert_eq!(o.uppvind(p.with_y(40.)), 0.);
+                assert_eq!(o.uppvind(p + Vec3::X * 3. * obj.s), 0.);
+            });
+        }
+        sites.dedup();
+        assert!(sites.len() >= 107, "only {} islands with hearths", sites.len());
+        assert!([0, 1, 3, 11, 12, 13, 117].iter().all(|i| sites.contains(i)));
+        assert_eq!(o.uppvind(vindbrunn(12).unwrap()), 0.);
+    }
+
+    #[test]
+    fn reedwake_pot_can_lift_an_open_wing_but_never_a_walker() {
+        let v = Varld::ny();
+        let o = Omgivning {
+            varld: &v, rum: &Rum::Varld, tid: 28., extra: &[],
+            falt: &|_, _| None, borta: &|_| false,
+        };
+        let p = vindbrunn(12).unwrap() + vec3(4.29, 0., 6.63);
+        let mut walker = Kropp { pos: p + Vec3::X, ork: 100., ..Default::default() };
+        let mut wing = walker;
+        let mut control = walker;
+        control.pos = vindbrunn(12).unwrap();
+        let open = Indata { knappar: knapp::HOPP, ..Default::default() };
+        let mut peak: f32 = 0.;
+        for _ in 0..180 {
+            steg(&mut walker, &MANNISKA, &Indata::default(), &o, false, crate::DT);
+            steg(&mut wing, &MANNISKA, &open, &o, false, crate::DT);
+            steg(&mut control, &MANNISKA, &open, &o, false, crate::DT);
+            peak = peak.max(wing.pos.y - p.y);
+        }
+        assert_eq!(walker.lage, Lage::Mark);
+        assert_eq!(walker.pos.y, p.y);
+        assert!(control.pos.y - p.y < 2.);
+        assert_eq!(wing.lage, Lage::Glid);
+        assert!((14.5..18.).contains(&peak), "peak {peak}");
     }
 
     #[test]

@@ -29,7 +29,7 @@ Leave **Starting point** at **Kite's End** to begin on neutral ground in The Hig
 
 Talk to Iven Pike beside the fruit stall. **Where does the brook go?** gets you the local story. **Need a hand?** lets you hear a request before you commit. **Mark Orla Wick** gives you a bearing if you want one. Walk away whenever you like.
 
-* Iven will show you where to fill the water bottle. Orla Wick uses the air rising from burning ground to lift a wing. You can also put out the flames with water.
+* Iven will show you where to fill the water bottle. Notice the sparks rising past the pot, even when the wind drops. Open your wing just above a cooking fire for a short climb. Orla Wick can show you how to get lift from burning grass too. You can also put out the flames with water.
 * Ask Mara Finch about the grate and the landing at Little Kettle. Kit Alder knows which lift goes down to Old Kettle and how to find the lower quay. Ask Nella Voss about making Soup before setting off for The Bellfoundry.
 * **Bag → Journal** lists the promises you made. **Field notes** keeps discoveries from your own experiments, including things you tried before you met anyone. When you return to a resident, choose your payment in goods or Breeze. The signal lantern stays lit for other travellers. Each traveller keeps a separate journal and can still lend a hand.
 
@@ -41,7 +41,7 @@ There are three more places worth stopping if you follow the wind routes out bey
 
 Cross the bridge, keep to the left of the bell and follow the compass north. On the nearest island you can see a round grate. Aim for the grass on the near side of the grate. Jump out, hold **Space** in the air and let go when you are over the grass.
 
-Walk up to the grate. When the wind rises from the opening you can catch it with your wing. Stay in the airstream until you can see over the edge of the next island. Then steer towards it. If the wind dies away, you can wait by the grate until it turns again.
+On Reedwake the cooking fire beside Fen Moss gives enough lift for a short crossing east. Cinder Fold is higher. Walk up to the grate. When the wind rises from the opening you can catch it with your wing. Stay in the airstream until you can see over the edge of the next island. Then steer towards it. If the wind dies away, you can wait by the grate until it turns again.
 
 ## What are you holding?
 

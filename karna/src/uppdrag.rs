@@ -355,7 +355,7 @@ fn katalog() -> Vec<Arbete> {
         O_NAMN[0],
         oplats(12),
         "Before the ash falls",
-        "It's higher than it looks. Catch a lift above the grate. See if you can land on Cinder Fold.",
+        "My apron hasn't a whole seam left. Sparks rise even on a still day. For Cinder Fold I wait till the grate stirs. Will you try the crossing before we risk the glass?",
         "Then we can send the glass up tomorrow.",
         vec![Bevittna(Stig), Bevittna(O(13))],
         15,

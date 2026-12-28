@@ -743,7 +743,16 @@ impl Varldsvy {
         let a = karna::varld::andning(s.tid());
         match &s.rum {
             Rum::Instans(i) => for (el, q) in i.kallor() { if el == El::Eld { eldar.push((q, 0.4)); } else { ljus.push((q.distance(p), q + Vec3::Y * 1.6, 0xb08aff, 7.0)); } },
-            Rum::Varld => self.varld.objekt_nara(p, 70.0, |x| { let d = x.pos.distance(p); match x.sort { Objekt::Lager => eldar.push((x.pos, 0.4 * x.s)), Objekt::Glodlok => ljus.push((d, x.pos + Vec3::Y * 1.3, 0xffb84a, 14.0)), Objekt::Kristall => ljus.push((d + 12.0, x.pos + Vec3::Y, 0x7fc8f0, 8.0)), Objekt::Askvaxt => ljus.push((d + 14.0, x.pos + Vec3::Y * 1.8, 0xc08bff, 6.0)), Objekt::Andhal if a > 0.05 => vind.push((x.pos, 2.4 * x.s, 15.0 * a)), Objekt::Hydda => ljus.push((d + 20.0, x.pos + Vec3::Y * 1.8, 0xffcf80, 9.0)), _ => {} } }),
+            Rum::Varld => self.varld.objekt_nara(p, 70.0, |x| { let d = x.pos.distance(p); match x.sort {
+                Objekt::Lager => {
+                    eldar.push((x.pos, 0.4 * x.s));
+                    if d < 68.0 && !s.borta.contains(&x.id) {
+                        if let Some(groups) = &mut self.partiklar {
+                            effekter::campfire_draft(groups, x, kam, s.tid(), self.kvalitet == 0);
+                        }
+                    }
+                }
+                Objekt::Glodlok => ljus.push((d, x.pos + Vec3::Y * 1.3, 0xffb84a, 14.0)), Objekt::Kristall => ljus.push((d + 12.0, x.pos + Vec3::Y, 0x7fc8f0, 8.0)), Objekt::Askvaxt => ljus.push((d + 14.0, x.pos + Vec3::Y * 1.8, 0xc08bff, 6.0)), Objekt::Andhal if a > 0.05 => vind.push((x.pos, 2.4 * x.s, 15.0 * a)), Objekt::Hydda => ljus.push((d + 20.0, x.pos + Vec3::Y * 1.8, 0xffcf80, 9.0)), _ => {} } }),
         }
         for (q, r) in &eldar { let d = q.distance(p); if d < 60.0 && self.moln.s.f() < dt * if d < 25.0 { 26.0 } else { 10.0 } { self.moln.eld(*q + Vec3::Y * 0.15, *r); } ljus.push((d, *q + Vec3::Y * 1.0, 0xff9a4a, 15.0)); }
         for (q, r, k) in vind { if q.distance(p) < 55.0 && self.moln.s.f() < dt * 22.0 { self.moln.uppvind(q, r, k); } }

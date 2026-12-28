@@ -16,9 +16,9 @@ const SPEGEL := "The Inverted Dial"
 const BERG := "Mount Orrek"
 
 const T := {
-	"local_7": "The fire smokes first, then the grass starts to move. See the difference?",
+	"local_7": "A coal in the grass smokes first. Then the blades start to move. See it?",
 	"local_8": "The two cages go different ways. Look for the west cage if you want to get down to Old Kettle.",
-	"local_9": "The grate has a rhythm. Give it a moment, then watch the grass.",
+	"local_9": "Hester’s waiting for the glass. I can see her forge from here.",
 	"local_10": "Glass remembers the heat. You can see it in the colour of the vein.",
 	"local_11": "Strike a loose stone and listen. No two blocks here have quite the same note.",
 	"local_12": "Follow the fruit. It falls well beyond the shadow of the tree.",
@@ -58,7 +58,7 @@ const T := {
 	"lesson_2": "They wedged a block under one runner. Half our blankets went down the hill without us. I’d wet the rails from the trough first. We keep the cut ice in the pale crate.",
 	"lesson_3": "She left the fire with a pair of tongs, her sleeves wet from the trough. When the mist rose out of the gauge, she ran to the ice chest. I remember how fast she ran.",
 	"lesson_4": "Best price I ever got was while I was asleep. Here in Leth the clerk holds your sale money until you come back. Ask who weighed the basket before you pay.",
-	"lesson_5": "East of the bell the little threads stand straight up. I used to turn too soon and catch my wing on the grate. Now I let the wind take me high enough to see the next one.",
+	"lesson_5": "East of the bell the threads stand straight up when the grate stirs. I used to turn too soon and catch my wing on the grate. Now I let the wind take me high enough to see the next one.",
 	"lesson_6": "Under the bridge. You can fill a bottle from the bank. Orla used to carry one empty till the day her sleeve caught fire.",
 	"lesson_7": "I dropped a coal in the grass beyond the stones. The air kicked up so hard I was halfway to the bell before I could fold my wing. I keep a full bottle by the tongs now.",
 	"lesson_8": "The west cage stops in Old Kettle. They wouldn’t sink a shaft through the bakery, so the one for the lower quay leaves from the east side of the square. Stay inside the lamps if you want air.",

@@ -121,13 +121,31 @@ impl Omgivning<'_> {
         }
         ut.extend(self.extra.iter().filter(|h| h.avst(p.x, p.z).0 < r));
     }
-    /// Uppvind: andhål under utandningen, och alltid ovanför eld.
+    /// A tended fire gives a small, steady thermal. The pressure wave
+    /// through a grate is stronger and can carry a wing much higher.
     pub fn uppvind(&self, p: Vec3) -> f32 {
         let mut u: f32 = 0.0;
         if let Rum::Varld = self.rum {
-            if !ar_under(p.y) {
-                let a = andning(self.tid).max(0.0);
-                if a > 0.05 { self.varld.objekt_nara(p, 5.0, |o| if o.sort == Objekt::Andhal && p.y + 0.5 >= o.pos.y && (o.pos.x - p.x).hypot(o.pos.z - p.z) < 5.0 { u = u.max(15.0 * a); }); }
+            let below = ar_under(p.y);
+            let wave = if below { 0. } else { andning(self.tid).max(0.) };
+            self.varld.objekt_nara(p, 5., |o| match o.sort {
+                Objekt::Andhal if wave > 0.05 && p.y + 0.5 >= o.pos.y
+                    && (o.pos.x - p.x).hypot(o.pos.z - p.z) < 5. => {
+                    u = u.max(15. * wave);
+                }
+                Objekt::Lager => {
+                    // Anchor the column to this hearth, never to the terrain
+                    // below a floating island. Let it fade at the rim and top.
+                    let d = (p - o.pos) / o.s;
+                    if (0.0..18.0).contains(&d.y) {
+                        let edge = crate::brus::mjuk(2.6, 1.45, d.x.hypot(d.z));
+                        let heat = crate::brus::mjuk(18., 11., d.y);
+                        u = u.max(7.6 * o.s.sqrt() * edge * heat);
+                    }
+                }
+                _ => {}
+            });
+            if !below {
                 // Bredvid varje andpelare stiger det alltid lite
                 for r in &REGION { let m = r.mitt + r.mitt.normalize().perp() * 14.0; if m.distance(vec2(p.x, p.z)) < 6.0 { u = u.max(12.0); } }
             }
