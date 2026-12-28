@@ -97,6 +97,10 @@ impl Ror {
 }
 /// Starta läs- och skrivtråd. `f` gör om varje meddelande till händelser i en gemensam kö. `None` = bröts.
 pub fn koppla<T: DeserializeOwned, H: Send + 'static>(s: TcpStream, ko: Sender<H>, f: impl Fn(Option<T>) -> H + Send + 'static) -> Ror {
+    koppla_anmald(s, ko, |_| None, f)
+}
+/// Som `koppla`, men `anmal` läggs i kön innan läsningen börjar. Då är förbindelsen alltid känd när dess första meddelande kommer.
+pub fn koppla_anmald<T: DeserializeOwned, H: Send + 'static>(s: TcpStream, ko: Sender<H>, anmal: impl FnOnce(&Ror) -> Option<H>, f: impl Fn(Option<T>) -> H + Send + 'static) -> Ror {
     let _ = s.set_nodelay(true);
     let (tx, rx): (Sender<Vec<u8>>, Receiver<Vec<u8>>) = channel();
     let dod = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
@@ -110,7 +114,9 @@ pub fn koppla<T: DeserializeOwned, H: Send + 'static>(s: TcpStream, ko: Sender<H
         }
         let _ = ut.shutdown(std::net::Shutdown::Both);
     });
-    let d = dod.clone();
+    let ror = Ror { tx, dod: dod.clone() };
+    if let Some(h) = anmal(&ror) { let _ = ko.send(h); }
+    let d = dod;
     std::thread::spawn(move || {
         let mut r = std::io::BufReader::with_capacity(1 << 18, s);
         loop {
@@ -126,5 +132,24 @@ pub fn koppla<T: DeserializeOwned, H: Send + 'static>(s: TcpStream, ko: Sender<H
         d.store(true, std::sync::atomic::Ordering::Relaxed);
         let _ = ko.send(f(None));
     });
-    Ror { tx, dod }
+    ror
+}
+
+#[cfg(test)]
+mod prov {
+    use super::*;
+    /// Ett meddelande som redan ligger och väntar får aldrig komma före anmälan
+    #[test]
+    fn anmalan_kommer_alltid_forst() {
+        let l = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        for _ in 0..200 {
+            let c = TcpStream::connect(l.local_addr().unwrap()).unwrap();
+            let (ctx, _cko) = channel::<Option<u32>>();
+            let r = koppla::<u32, _>(c, ctx, |m| m); r.skicka(&7u32);
+            let (s, _) = l.accept().unwrap();
+            let (tx, ko) = channel::<i64>();
+            let _r = koppla_anmald::<u32, _>(s, tx, |_| { std::thread::sleep(std::time::Duration::from_millis(1)); Some(-1) }, |m| m.map_or(-2, |m| m as i64));
+            assert_eq!((ko.recv().unwrap(), ko.recv().unwrap()), (-1, 7));
+        }
+    }
 }

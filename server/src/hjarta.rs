@@ -51,7 +51,7 @@ impl Hjarta {
         let (tx, ko) = channel();
         let (t, las) = (tx.clone(), udp.try_clone()?);
         std::thread::spawn(move || { let mut b = [0u8; 2048]; loop { match las.recv_from(&mut b) { Ok((n, a)) => if t.send(H::Udp(a, b[..n].to_vec())).is_err() { break }, Err(_) => std::thread::sleep(Duration::from_millis(1)) } } });
-        std::thread::spawn(move || { let mut n = 0; for s in l.incoming().flatten() { n += 1; let k = n; let r = koppla::<TillHjarta, H>(s, tx.clone(), move |m| H::Nod(k, m)); if tx.send(H::NyNod(k, r)).is_err() { break; } } });
+        std::thread::spawn(move || { let mut n = 0; for s in l.incoming().flatten() { n += 1; let k = n; koppla_anmald::<TillHjarta, H>(s, tx.clone(), move |r| Some(H::NyNod(k, r.clone())), move |m| H::Nod(k, m)); } });
         // En värld kan bara vara öppen på ett ställe. Två servrar på samma fil skulle skriva över varandra. Låset släpps av systemet även vid en krasch.
         let las = if val.fil == ":memory:" { None } else { let f = std::fs::File::create(format!("{}.las", val.fil))?; f.try_lock().map_err(|_| std::io::Error::other("världen är redan öppen i ett annat fönster eller en annan server"))?; Some(f) };
         let bok = Bok::oppna(&val.fil).map_err(std::io::Error::other)?;

@@ -23,6 +23,7 @@ Val som gjordes under bygget och som går att ändra. Kravet finns i GOAL.md, in
 | Din egen blixt kan kedja tillbaka till dig om du är blöt | Så står det i SPELET.md. Hjärnan för följeslagare och robotar undviker det |
 | Den som reser försvarar sig men jagar inte, och springer med halva livet kvar | Hjärnan kunde fastna i en strid på vägen |
 | Servern säger REDO först när en process har tagit hand om världen | Annars nekades den som loggade in snabbast |
+| En process anmäls till hjärtat innan dess första meddelande läses | Meddelandet kunde komma först och kastas. Då stod processen utan arbete: 184 av 63 665 starter, efter ändringen 0 av 227 002 |
 | Musens känslighet är densamma i alla fönsterstorlekar | Godot räknar annars om rörelsen till menyernas mått |
 | Träffblixten på en boss tänds högst en gång i sekunden | Annars är den vit hela tiden när många slår |
 
