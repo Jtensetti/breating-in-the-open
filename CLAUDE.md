@@ -19,3 +19,7 @@ Börja i [SPELET](docs/SPELET.md). Följ berörda krav-ID:n via [GAP_ANALYSIS](d
 3. Öppna berörd serie i [STORYBOARD](docs/STORYBOARD.md). Granska [kamera](docs/CINEMATOGRAPHY.md), [ljud](docs/SOUND_DIRECTION.md) och [vad spelaren väljer härnäst](docs/PLAYER_JOURNEY.md). Återskapa sambandet mellan handling och synlig följd. Fysik, kemi, rättigheter och spelarens blick gäller även när ett ögonblick får en annan form än på bilden.
 4. Nästa föreslagna bygge börjar med G-07 och EC-01–03. Lägg ingen berättelsestyrning, gruppstorlek eller tidsgrind i en bildreferens. Prova fri avstickare, uteblivet ingripande, främmande verktyg och återkomst i förändrad värld. Redovisa revision, verkligt utfall, avbrott och vad som ännu saknar mänskligt prov.
 5. Behåll lokal server och offlineåtkomst på Windows, Linux och macOS. Förbered Steam som valbar distributionsväg enligt T-06. Redovisa test på faktisk plattform. Ingen publicering i butik ingår i denna etapp.
+
+## Etapp 1.5.1 · koppla ett utseende i taget
+
+Se [modellarkivet](design/veyr-kit/README.md) och [katalogen](design/veyr-kit/catalog.json). Börja med `godot --headless --path design/veyr-kit --script check.gd`. Använd `try_grip.gd` efter import som litet exempel på handgrepp. Matcha kroppens mått med G-03 och skilj ett fäste från rätten att bära. Jämför verklig bildtid och läsbarhet i den befintliga Rust-klienten innan en GLB ersätter en gammal modell. Varken ett positivt galleriprov eller en [lokal paketkontroll](tools/desktop/) ger GOAL godkänt.

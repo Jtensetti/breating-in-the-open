@@ -16,7 +16,13 @@ Ett MMORPG i en öppen värld utan fast övre gräns för antalet spelare. Du an
 
 Öppna `design/veyr-boards.html` från en nedladdad gren. Välj en serie och bläddra med pilarna. Albumet fungerar utan nät. Kör `python3 design/boards.py --check` efter ändringar i bildmanuset. Utelämna `--check` för att återskapa albumet.
 
-Windows, Linux och macOS är mål för spelet, både fristående och via Steam. [Plattformsplanen](docs/TEKNIK.md#t-06) skiljer byggvägar från bekräftade spelprov. Mac-export och Steamdistribution återstår.
+Windows, Linux och macOS är mål för spelet, både fristående och via Steam. [Plattformsplanen](docs/TEKNIK.md#t-06) skiljer byggvägar från bekräftade spelprov. Mac-export behöver prövas på en Mac. Steamdistribution återstår.
+
+## Etapp 1.5.1 · pröva modellerna
+
+[![Sexton djur ur modellarkivet, renderade i Blender](design/veyr-kit/renders/fauna.webp)](design/veyr-kit/)
+
+[Modellarkivet](design/veyr-kit/) innehåller 39 nya GLB-filer med 90 fästpunkter, Blenderkällor och en fristående visare. Öppna med `godot --path design/veyr-kit` i Godot 4.8. Välj ett djur och tryck F. [Paketverktygen](tools/desktop/) ger en separat byggväg att pröva på Mac, kontroller för tre system och lokala SteamPipe-definitioner för förhandsgranskning. Ingen av studierna laddas av spelklienten.
 
 ## Nuvarande spelversion
 

@@ -1,0 +1,524 @@
+{
+  "version": "1.5.1",
+  "up": "+Y",
+  "forward": "+Z",
+  "metres_per_unit": 1,
+  "models": [
+    {
+      "name": "Bellowram",
+      "path": "fauna/Bellowram.glb",
+      "context_plate": "I2",
+      "reference": "M-03",
+      "mount_kind": 16,
+      "triangles": 4270,
+      "sockets": [
+        "GripL",
+        "GripR",
+        "Seat1",
+        "Seat2"
+      ],
+      "sha256": "dd1a0cc8a53a09b598d96c95a0786b7525b6d5240905ca552be2d925e389c1bb"
+    },
+    {
+      "name": "Brindlehorn",
+      "path": "fauna/Brindlehorn.glb",
+      "context_plate": "I1",
+      "reference": "M-01",
+      "mount_kind": 12,
+      "triangles": 2404,
+      "sockets": [
+        "Seat1"
+      ],
+      "sha256": "cb7a996c949ec9761bdbfdfe6fd1bfd1d212daa5e623f90c0a3d7169ce2b2f9a"
+    },
+    {
+      "name": "Copperjaw",
+      "path": "fauna/Copperjaw.glb",
+      "context_plate": "L2",
+      "reference": "M-01",
+      "mount_kind": 13,
+      "triangles": 2164,
+      "sockets": [
+        "Seat1",
+        "Tow"
+      ],
+      "sha256": "d740110816b99d4d4095e0d9339e4421f57829958b46cc10976e769522345716"
+    },
+    {
+      "name": "CradleRay",
+      "path": "fauna/CradleRay.glb",
+      "context_plate": "C3",
+      "reference": "B-02",
+      "mount_kind": null,
+      "triangles": 1452,
+      "sockets": [
+        "Perch1"
+      ],
+      "sha256": "12cccec108297073361455a9e9248d5526ffeeba44265a67ce68b84b3aab0479"
+    },
+    {
+      "name": "Drellak",
+      "path": "fauna/Drellak.glb",
+      "context_plate": "N2",
+      "reference": "B-02",
+      "mount_kind": null,
+      "triangles": 1862,
+      "sockets": [
+        "Seat1"
+      ],
+      "sha256": "732f6febb5a55fa4b159c289d622fbeb9974b4732915733dd52b5ba0021ca1a7"
+    },
+    {
+      "name": "Duneskip",
+      "path": "fauna/Duneskip.glb",
+      "context_plate": "I4",
+      "reference": "B-02",
+      "mount_kind": null,
+      "triangles": 1244,
+      "sockets": [
+        "Tow"
+      ],
+      "sha256": "125abd1cbb1573a6f5eea99f163a131bea53f4b34e280a5ccd2aefd2f7dd8acc"
+    },
+    {
+      "name": "Ferryback",
+      "path": "fauna/Ferryback.glb",
+      "context_plate": "E1",
+      "reference": "B-02",
+      "mount_kind": null,
+      "triangles": 2474,
+      "sockets": [
+        "Seat1",
+        "Tow"
+      ],
+      "sha256": "f593321ce3e66981142f77cf746d079e12f940df82799e9110f35af484361d78"
+    },
+    {
+      "name": "Gullump",
+      "path": "fauna/Gullump.glb",
+      "context_plate": "E3",
+      "reference": "M-01",
+      "mount_kind": 14,
+      "triangles": 2618,
+      "sockets": [
+        "Load",
+        "Seat1",
+        "Seat2"
+      ],
+      "sha256": "1355c805a6075f86b5dfebdca8b6196e188d69a53319172762aea95202821bdb"
+    },
+    {
+      "name": "Mosswick",
+      "path": "fauna/Mosswick.glb",
+      "context_plate": "N4",
+      "reference": "B-02",
+      "mount_kind": null,
+      "triangles": 2348,
+      "sockets": [],
+      "sha256": "0d8a89301ea7ad2ebafea0dbffab7df3db09caeacda0c9359cda8cc2bd282fea"
+    },
+    {
+      "name": "Orrumbel",
+      "path": "fauna/Orrumbel.glb",
+      "context_plate": "I3",
+      "reference": "M-05",
+      "mount_kind": 10,
+      "triangles": 2892,
+      "sockets": [
+        "Grip1",
+        "Grip2",
+        "Perch1",
+        "Perch2",
+        "Perch3",
+        "Perch4",
+        "Perch5"
+      ],
+      "sha256": "61228d937977f12e79fdb03b86d5a42e8923a82a355a22caab58993443a9b28b"
+    },
+    {
+      "name": "Siltwhale",
+      "path": "fauna/Siltwhale.glb",
+      "context_plate": "I4",
+      "reference": "M-05",
+      "mount_kind": 11,
+      "triangles": 1262,
+      "sockets": [
+        "GripL",
+        "GripR",
+        "Tow"
+      ],
+      "sha256": "d6b8ef9444a10e012c4a3f7e9ace793ff03f13b3713ff6108b1bb0aa10e7a793"
+    },
+    {
+      "name": "Skerrick",
+      "path": "fauna/Skerrick.glb",
+      "context_plate": "C2",
+      "reference": "M-01",
+      "mount_kind": 15,
+      "triangles": 1856,
+      "sockets": [
+        "Seat1"
+      ],
+      "sha256": "360213d218c1dd96152081a93749d56e9c2e71ad9357d4e7dba099c2366d440f"
+    },
+    {
+      "name": "Snowmantle",
+      "path": "fauna/Snowmantle.glb",
+      "context_plate": "F3",
+      "reference": "B-02",
+      "mount_kind": null,
+      "triangles": 2294,
+      "sockets": [
+        "Seat1"
+      ],
+      "sha256": "6690a19f226959cba33231ddf117dcd0f473a357a08c44fb3243ebb7c7c0764e"
+    },
+    {
+      "name": "Vaskyr",
+      "path": "fauna/Vaskyr.glb",
+      "context_plate": "G3",
+      "reference": "B-02",
+      "mount_kind": null,
+      "triangles": 1778,
+      "sockets": [],
+      "sha256": "47b4aabe65d5f53fc331193776d0d540c2e8df59df555d3df8e2a1639ef94aea"
+    },
+    {
+      "name": "Whifflet",
+      "path": "fauna/Whifflet.glb",
+      "context_plate": "A1",
+      "reference": "B-02",
+      "mount_kind": null,
+      "triangles": 1332,
+      "sockets": [],
+      "sha256": "32465bd5dc7a49d37bae211afdb83f3e813d7683a4cef4d698f630eae838cba5"
+    },
+    {
+      "name": "Wickmoth",
+      "path": "fauna/Wickmoth.glb",
+      "context_plate": "K4",
+      "reference": "B-02",
+      "mount_kind": null,
+      "triangles": 952,
+      "sockets": [
+        "Pollen"
+      ],
+      "sha256": "f5001e6d386460f5eb833196f6408400435de5f3ff476bdd460c78080e17ae01"
+    },
+    {
+      "name": "BramOakes",
+      "path": "people/BramOakes.glb",
+      "context_plate": "J2",
+      "reference": "SC-14",
+      "mount_kind": null,
+      "triangles": 3640,
+      "sockets": [
+        "GripL",
+        "GripR"
+      ],
+      "sha256": "64a5135c7e4006345fc41a0c5a622a090becef2afd1b462fc4c45cb7d8fe9bda"
+    },
+    {
+      "name": "EddaQuill",
+      "path": "people/EddaQuill.glb",
+      "context_plate": "E2",
+      "reference": "SC-08",
+      "mount_kind": null,
+      "triangles": 4310,
+      "sockets": [
+        "GripL",
+        "GripR"
+      ],
+      "sha256": "489e42da751b0f443f0c250ed793054442e9e616261d161fa72cabfcb6bcd179"
+    },
+    {
+      "name": "EdwinRook",
+      "path": "people/EdwinRook.glb",
+      "context_plate": "R1",
+      "reference": "B-05",
+      "mount_kind": null,
+      "triangles": 3996,
+      "sockets": [
+        "GripL",
+        "GripR"
+      ],
+      "sha256": "18c57551a348b052c806178a3b3285e090e04565c5620ad8994e8b1344a5bd68"
+    },
+    {
+      "name": "MaraFinch",
+      "path": "people/MaraFinch.glb",
+      "context_plate": "B3",
+      "reference": "SC-02",
+      "mount_kind": null,
+      "triangles": 4268,
+      "sockets": [
+        "GripL",
+        "GripR"
+      ],
+      "sha256": "34768185edbe99b8ff7f27e9dcb064d5525cae3d192d045215dab155dc464090"
+    },
+    {
+      "name": "NellaVoss",
+      "path": "people/NellaVoss.glb",
+      "context_plate": "D2",
+      "reference": "SC-05",
+      "mount_kind": null,
+      "triangles": 3718,
+      "sockets": [
+        "GripL",
+        "GripR"
+      ],
+      "sha256": "2a5e6d248b0d2cf8ab9bc578a5496565555f7cce99ec56cc5facdfbef4658159"
+    },
+    {
+      "name": "Steamer",
+      "path": "people/Steamer.glb",
+      "context_plate": "H4",
+      "reference": "C-05",
+      "mount_kind": null,
+      "triangles": 4260,
+      "sockets": [
+        "GripL",
+        "GripR"
+      ],
+      "sha256": "fc93445fdc87ceb7e33fab75c9bd619a318dffba59a9e469d06b709871221e2d"
+    },
+    {
+      "name": "TallisReed",
+      "path": "people/TallisReed.glb",
+      "context_plate": "F2",
+      "reference": "SC-10",
+      "mount_kind": null,
+      "triangles": 4698,
+      "sockets": [
+        "GripL",
+        "GripR"
+      ],
+      "sha256": "1e652a5bab118e409d61366dcc8dc06c72409beccfb6ceaafeaf100669255a81"
+    },
+    {
+      "name": "Traveler",
+      "path": "people/Traveler.glb",
+      "context_plate": "A3",
+      "reference": "SC-01",
+      "mount_kind": null,
+      "triangles": 3734,
+      "sockets": [
+        "GripL",
+        "GripR"
+      ],
+      "sha256": "814b46bc6f9fb684b1c3901e7e68033204b562ed190f58441e555dfef1ca5e0a"
+    },
+    {
+      "name": "Ward",
+      "path": "people/Ward.glb",
+      "context_plate": "H1",
+      "reference": "C-02",
+      "mount_kind": null,
+      "triangles": 4816,
+      "sockets": [
+        "GripL",
+        "GripR"
+      ],
+      "sha256": "9e4d0d29d1ac5e67c8264f9432de22bbefb67b55cddfe2ff78b260deb535ff7c"
+    },
+    {
+      "name": "Weaver",
+      "path": "people/Weaver.glb",
+      "context_plate": "H2",
+      "reference": "C-03",
+      "mount_kind": null,
+      "triangles": 4164,
+      "sockets": [
+        "GripL",
+        "GripR"
+      ],
+      "sha256": "145a98934756a6ecf6de8a4448e26d3303958305a36b65a6b53312c47a7612f9"
+    },
+    {
+      "name": "Windshot",
+      "path": "people/Windshot.glb",
+      "context_plate": "H3",
+      "reference": "C-04",
+      "mount_kind": null,
+      "triangles": 4398,
+      "sockets": [
+        "GripL",
+        "GripR"
+      ],
+      "sha256": "82944ae705d23216423f01c66ea1f0aeba33e529e41baa6d69e040e870418cd3"
+    },
+    {
+      "name": "AppleStall",
+      "path": "props/AppleStall.glb",
+      "context_plate": "B3",
+      "reference": "SC-02",
+      "mount_kind": null,
+      "triangles": 4332,
+      "sockets": [
+        "Counter",
+        "HookL",
+        "HookR"
+      ],
+      "sha256": "8c3de35ba7f7ac8dad7768e47ac2009bf1047327c30446c8937eaf95d36a7361"
+    },
+    {
+      "name": "BrokenCart",
+      "path": "props/BrokenCart.glb",
+      "context_plate": "D4",
+      "reference": "SC-05",
+      "mount_kind": null,
+      "triangles": 2536,
+      "sockets": [
+        "Axle",
+        "Bed",
+        "Hub",
+        "ShaftL",
+        "ShaftR"
+      ],
+      "sha256": "1221b253cbe21ab12fc1072594f6bafd67151084c2869fc0b223f61168a885a5"
+    },
+    {
+      "name": "CopperBasin",
+      "path": "props/CopperBasin.glb",
+      "context_plate": "P1",
+      "reference": "SC-17",
+      "mount_kind": null,
+      "triangles": 1968,
+      "sockets": [
+        "Fill",
+        "GripL",
+        "GripR"
+      ],
+      "sha256": "270372f434cef41550f94f2533c20d785d6b439e5f2a3ef5652d1e52842cf548"
+    },
+    {
+      "name": "FerryChair",
+      "path": "props/FerryChair.glb",
+      "context_plate": "E4",
+      "reference": "SC-08",
+      "mount_kind": null,
+      "triangles": 1360,
+      "sockets": [
+        "CarryL",
+        "CarryR",
+        "Pin",
+        "Seat"
+      ],
+      "sha256": "f62f4ec6d135340b8d11f8ef29072963c4a7ae7d15d32bdd1ff22553e11de4a8"
+    },
+    {
+      "name": "FlourSack",
+      "path": "props/FlourSack.glb",
+      "context_plate": "D2",
+      "reference": "SC-05",
+      "mount_kind": null,
+      "triangles": 904,
+      "sockets": [
+        "Spill",
+        "Tie"
+      ],
+      "sha256": "a1d03325dbf788c4319e3cde05c25fbd9363a4954f89bb87bab31413da72bb56"
+    },
+    {
+      "name": "LongTable",
+      "path": "props/LongTable.glb",
+      "context_plate": "P3",
+      "reference": "SC-17",
+      "mount_kind": null,
+      "triangles": 1704,
+      "sockets": [
+        "CarryL",
+        "CarryR",
+        "Serve"
+      ],
+      "sha256": "89329d692fcc329e7c36839ec694b1fc548ca063f6ca82a97913e550a4ccb90b"
+    },
+    {
+      "name": "RedLantern",
+      "path": "props/RedLantern.glb",
+      "context_plate": "K4",
+      "reference": "SC-10",
+      "mount_kind": null,
+      "triangles": 1410,
+      "sockets": [
+        "Grip",
+        "Wick"
+      ],
+      "sha256": "ee0f42334405031fa8651ad65f784be7e405abe47ae28b6019be179dd1eea65e"
+    },
+    {
+      "name": "RoadBasket",
+      "path": "props/RoadBasket.glb",
+      "context_plate": "C1",
+      "reference": "SC-04",
+      "mount_kind": null,
+      "triangles": 2868,
+      "sockets": [
+        "Carry",
+        "CordL",
+        "CordR"
+      ],
+      "sha256": "d0aa0c3bfb6959f23ddaf5b3dc760597a0b6f2e920b95b0fba79ee890deaea46"
+    },
+    {
+      "name": "SealedCrate",
+      "path": "props/SealedCrate.glb",
+      "context_plate": "J3",
+      "reference": "SC-14",
+      "mount_kind": null,
+      "triangles": 1554,
+      "sockets": [
+        "BreakPoint",
+        "Cargo",
+        "GripL",
+        "GripR"
+      ],
+      "sha256": "24ff9ae3909b4c3e33b35938edae1827c43fa9932a5dcaeeecd500fad3b5f767"
+    },
+    {
+      "name": "SkyBell",
+      "path": "props/SkyBell.glb",
+      "context_plate": "B4",
+      "reference": "SC-03",
+      "mount_kind": null,
+      "triangles": 2656,
+      "sockets": [
+        "Pull",
+        "Strike",
+        "Suspension"
+      ],
+      "sha256": "7b442392ceec8c507e7dab2849ff46649b8f0dd3b5d6b182d2fef5279ae8476f"
+    },
+    {
+      "name": "SurveyPipes",
+      "path": "props/SurveyPipes.glb",
+      "context_plate": "M4",
+      "reference": "SC-15",
+      "mount_kind": null,
+      "triangles": 4444,
+      "sockets": [
+        "Dial",
+        "Mouth1",
+        "Mouth2",
+        "Mouth3",
+        "Mouth4"
+      ],
+      "sha256": "8f940e4d4c3738383e145ead6e5dd2bc67771ab7e3a3da24483952651a4bf8a8"
+    },
+    {
+      "name": "WindSail",
+      "path": "props/WindSail.glb",
+      "context_plate": "B3",
+      "reference": "SC-03",
+      "mount_kind": null,
+      "triangles": 1650,
+      "sockets": [
+        "Bearing",
+        "Clamp",
+        "Tether"
+      ],
+      "sha256": "4a0990e42c568acba5e515282b299e736fef57b80dabf2a32c65ea5074ca6a64"
+    }
+  ]
+}

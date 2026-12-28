@@ -37,3 +37,7 @@ Studierna är projektets eget arbetsmaterial. Ingen separat tredjepartslicens el
 ## Etapp 1.5
 
 De 72 originalillustrationerna i [docs/plates](docs/plates/) skapades med OpenAI:s bildgenerator för Veyr. Arton bildark med fyra kompositioner vardera delades upp och sparades som separata WebP-filer. [Bildmanuset](docs/STORYBOARD.md) beskriver val, avvikelser och funktion. De åtta dokumenten och [albumet](design/veyr-boards.html) är framtagna med AI-stöd. Albumet återanvänder bildfilerna lokalt. Ingen ny musik, röstinspelning, speltextur eller extern modell ingår i 1.5. Särredovisa arbetsmaterial och det som faktiskt följer med spelet inför ett butikssläpp.
+
+## Etapp 1.5.1
+
+[Modellarkivet](design/veyr-kit/) innehåller originalgeometri och vertexfärger framtagna med AI-stöd för Veyr. [Människorna](design/veyr-kit/people/people.py), [djuren](design/veyr-kit/fauna/build.py) och [föremålen](design/veyr-kit/props/build.py) byggdes i Blender 4.3.2. De 39 GLB-filerna och fem renderingarna i [renders](design/veyr-kit/renders/) använder dessa modeller. Ingen extern spelmodell, ljudfil eller textur ingår. Det fristående arkivet använder Godot 4.8 och systemtypsnitt. [Paketverktygen](tools/desktop/) inkluderar varken någon Steam-SDK eller Apples byggverktyg.
