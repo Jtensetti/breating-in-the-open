@@ -54,6 +54,8 @@ En första provkörning använde samma nybörjarprov två gånger i samma värld
 
 Det första långa försöket med `cd4a1c3` startade under en annan lång körning. Det saknade egen sparfil och avbröts. Båda anropar `seed(1)` före valet av en lokal port. En kollision är därför möjlig men loggen fastställer inte vilken port som användes. Provet körs nu en gång i taget. Ett separat automatiskt test prövar att en andra körning avvisas, att utebliven sparfil ger fel och att nästa körning kan ta låset.
 
+[Den separata körningen med cd4a1c3](stage2/mac-resa-cd4a1c3.txt) skapade en egen värld. Den kördes direkt från den byggda appen med `--headless --audio-driver Dummy -- genomspelning tempo=4`. Alla 14 filer i appen stämde byte för byte med en ny uppackning av det lokala arkivet. Resenären föll i Tavara och klarade The Mother of Thunder fyra sekunder senare. Vid 396 sekunder öppnades Gapet. Vid 422 sekunder nådde resenären Underlandet. The Last Exhalation var klar efter 478 sekunder. Efter ytterligare fyra sekunder bekräftades frigörelsen. Processen avslutades med kod 0 och loggen klarade kontrollen av samtliga delmål. De här tiderna avser provet i fyrdubbelt tempo.
+
 ## Tidigare kontrolläge på macOS arm64, före bytet till verktyg
 
 Godot 4.8 och GDExtension mot API 4.6. I separata körningar passerade språkgranskningen med 361 texter och 53 namn, Rust-provet för samma namn på båda språken och klientprovet med 1 123 av 1 123 krav. En version av reseprovet avslöjade att ett hållet E ibland skickade spelaren tillbaka med hissen. En annan körning återställde en gammal position i djupet vid omstart. Efter ändrad inmatning och omedelbar positionsuppdatering vid ankomst passerade 13 av 13 krav med tempo 2.
