@@ -47,7 +47,9 @@ static func _flyg(prov: Node, brunn: Vector3, mal: Vector3, namn: String, hearth
 		hogst = maxf(hogst, p.y)
 		if spel.forut.lage == 2: glid = true
 		if glid and spel.forut.lage == 3: await prov.fel("started climbing during the glide")
-		if glid and spel.forut.lage == 0: break
+		if glid and spel.forut.lage == 0:
+			if prov.val.has("trace"): prov.logg("touchdown at %s, velocity %s" % [p, fart])
+			break
 		if stiger and p.y >= topp: stiger = false
 		if (stiger and p.y < brunn.y - 1.) or (not stiger and p.y < mal.y - 0.6):
 			await prov.fel("missed the air route at " + str(p))
@@ -57,10 +59,11 @@ static func _flyg(prov: Node, brunn: Vector3, mal: Vector3, namn: String, hearth
 		var travel := Vector2(fart.x, fart.z)
 		var styr := d - travel * 0.43
 		if styr.length() < 0.85: styr = Vector2.ZERO
-		# Brake over the landing before folding the wing. At diving speed
-		# leave half a second of descent plus clearance for the flare.
+		# A 2.6/s wing response uses nearly 0.4 seconds of vertical travel
+		# to arrest a dive. Reserve a further input and network margin,
+		# especially on accelerated test worlds. The player gets no assists.
 		var height := p.y - mal.y
-		var pull_up := maxf(17., 5. - 0.5 * fart.y)
+		var pull_up := maxf(19., 6. - (0.55 + 0.1 * prov.tempo) * fart.y)
 		if diving and (height <= pull_up or d.length() > 3.5):
 			diving = false
 			final_approach = true
@@ -69,11 +72,16 @@ static func _flyg(prov: Node, brunn: Vector3, mal: Vector3, namn: String, hearth
 			diving = true
 			if prov.val.has("trace"): prov.logg("folding wing at %s, velocity %s" % [p, fart])
 		var pitch := -0.15 if stiger else clampf(atan2(mal.y - p.y, d.length()), -0.8, 0.12)
-		prov.styr({"dir": styr, "yaw": riktning, "pitch": pitch, "knappar": 0 if diving else 1})
+		# Release jump a step above the ground on a slow final approach.
+		# Reasserting a held key after losing focus can otherwise jump again.
+		var step_down := not stiger and height < 0.55 and fart.y < 0. and fart.y > -4. and d.length() < 2.
+		prov.styr({"dir": styr, "yaw": riktning, "pitch": pitch, "knappar": 0 if diving or step_down else 1})
 		if not foto and not stiger and d.length() < (45. if hearth else 88.) and spel.forut.lage == 2:
 			foto = true
 			prov._boka_flygkort("hav_" + namn + "_glide")
 	prov.slapp()
+	# Deliver the release before encoding the flight frame.
+	await prov.get_tree().process_frame
 	await prov._kontrollera_flygkort(true)
 	await prov.vanta(0.45)
 	var slut: Vector3 = spel.varld.pos()

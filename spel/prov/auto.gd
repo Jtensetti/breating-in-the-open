@@ -510,10 +510,22 @@ func _choose_origin(index: int) -> void:
 	var choice := spel.menyer.rot.find_child("StartOrigin", true, false) as OptionButton
 	if not choice or choice.item_count != 5: await fel("missing home selector")
 	if choice.selected != 0: await fel("previous choice leaked into character creation")
+	# A cold graphical start can give native focus to the window during
+	# the first menu interaction. Wait for the popup before navigating.
+	if DisplayServer.get_name() != "headless": await _rita(4, "origin picker")
+	var popup := choice.get_popup()
 	choice.grab_focus()
+	await get_tree().process_frame
 	await _arrow(KEY_ENTER)
 	await vanta(0.35)
+	if not popup.visible:
+		await klicka(choice)
+		await vanta(0.35)
+	if not popup.visible: await fel("home list did not open")
+	if val.has("trace"): logg("origin focus before input %d" % popup.get_focused_item())
+	await _arrow(KEY_HOME)
 	for unused in range(index): await _arrow(KEY_DOWN)
+	if val.has("trace"): logg("origin focus after input %d" % popup.get_focused_item())
 	await _arrow(KEY_ENTER)
 	await vanta(0.35)
 	if spel.menyer.start_origin != index: await fel("could not select home %d, got %d" % [index,spel.menyer.start_origin])
