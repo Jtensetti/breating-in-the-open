@@ -315,6 +315,15 @@ fn steg_inre(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, 
             if k.pos.y >= h.y1 - 0.5 || k.pos.y + f.h <= h.y0 { continue; }
             let (d, n) = h.avst(k.pos.x, k.pos.z);
             if d >= f.r { continue; }
+            // Fast descents can cross the entire step allowance in one tick.
+            // If the feet crossed the top inside its footprint, let the
+            // normal landing below record the impact before stopping them.
+            // Crossing its height outside the footprint still hits the side.
+            if fore.y >= h.y1 && d < 0. {
+                let t = (fore.y - h.y1) / (fore.y - k.pos.y);
+                let contact = fore.lerp(k.pos, t);
+                if h.avst(contact.x, contact.z).0 < 0. { continue; }
+            }
             if fore.y + f.h <= h.y0 + 0.5 && k.vel.y > 0.0 { k.pos.y = h.y0 - f.h; k.vel.y = 0.0; continue; }
             k.pos.x += n.x * (f.r - d); k.pos.z += n.y * (f.r - d);
             if h.klattra || k.vagg == Vec3::ZERO { k.vagg = vec3(n.x, if h.klattra { 1.0 } else { -1.0 }, n.y); }
@@ -440,6 +449,54 @@ mod test {
 #[cfg(test)]
 mod himlaoar {
     use super::*;
+
+    #[test]
+    fn fast_descent_lands_on_tolley_and_the_quarry_bridge_with_full_impact() {
+        let v = Varld::ny();
+        let o = Omgivning { varld: &v, rum: &Rum::Varld, tid: 28.,
+            extra: &[], falt: &|_, _| None, borta: &|_| false };
+        let (x, z, y, _) = OAR[113];
+        let landing = vec3(x + 1.43, y, z + 8.82);
+        let deck = island_spring(23).unwrap().bridge(23);
+        for top in [landing, vec3(deck.x, deck.y1, deck.z)] {
+            // A late wing opening can still leave the feet more than half
+            // a metre below the surface at the end of one 30 Hz step.
+            let mut k = Kropp { pos: top + Vec3::Y * 0.24, vel: -Vec3::Y * 40.96,
+                lage: Lage::Luft, luft: 1., ork: 100., ..Default::default() };
+            let input = Indata { knappar: knapp::HOPP, ..Default::default() };
+            steg(&mut k, &MANNISKA, &input, &o, false, crate::DT);
+            let impact = lerp(40.96, 1.9, 1. - (-2.6 * crate::DT).exp());
+            assert!(k.pos.distance(top) < 0.001, "target {top}, result {k:?}");
+            assert_eq!(k.lage, Lage::Mark);
+            assert!(k.duns > 17. && (k.duns - impact).abs() < 0.001, "{k:?}");
+            assert_eq!(k.vel.y, 0.);
+            steg(&mut k, &MANNISKA, &Indata::default(), &o, false, crate::DT);
+            assert_eq!(k.duns, 0.);
+        }
+    }
+
+    #[test]
+    fn tolley_blocks_a_late_side_entry_and_an_ascent_from_below() {
+        let v = Varld::ny();
+        let o = Omgivning { varld: &v, rum: &Rum::Varld, tid: 28.,
+            extra: &[], falt: &|_, _| None, borta: &|_| false };
+        let (x, z, y, r) = OAR[113];
+        let edge = z + strandradie(113, Vec2::Y);
+        // The feet pass through the height of the landing while still
+        // outside. Only the end of the step overlaps the cliff.
+        let mut k = Kropp { pos: vec3(x, y + 0.05, edge + 0.16), vel: vec3(0., -35., -12.),
+            lage: Lage::Luft, luft: 1., ork: 100., ..Default::default() };
+        steg(&mut k, &MANNISKA, &Indata::default(), &o, false, crate::DT);
+        assert!(k.pos.z >= edge + MANNISKA.r - 0.001 && k.pos.y < y, "{k:?}");
+        assert_eq!(k.duns, 0.);
+        let bottom = y - klippdjup(r, 113);
+        let mut k = Kropp { pos: vec3(x, bottom - MANNISKA.h - 0.1, z), vel: Vec3::Y * 9.,
+            lage: Lage::Luft, luft: 1., ork: 100., ..Default::default() };
+        steg(&mut k, &MANNISKA, &Indata::default(), &o, false, crate::DT);
+        assert!((k.pos.y + MANNISKA.h - bottom).abs() < 0.001, "{k:?}");
+        assert_eq!(k.vel.y, 0.);
+        assert_eq!(k.duns, 0.);
+    }
 
     #[test]
     fn klattrar_fran_kolen_utan_att_sla_i_ett_osynligt_tak() {

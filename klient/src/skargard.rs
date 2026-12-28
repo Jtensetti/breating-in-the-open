@@ -13,7 +13,7 @@ use godot::classes::{
     multi_mesh,
 };
 use godot::prelude::*;
-use karna::brus::{brus, hash};
+use karna::brus::{brus, hash, mjuk};
 use karna::kemi::Mark;
 use karna::varld::*;
 use karna::{Vec3, vec2, vec3};
@@ -143,8 +143,12 @@ fn ang(i: usize) -> Vec<f32> {
         plats(&mut b, vec3(q.x, o_relief(i, q) + 0.03, q.y), a * 9., hojd);
         let l = 0.96 + s(5) * 0.23;
         let f = markfarg(mark, p.x, p.y);
-        let blomma = if s(6) < 0.17 {
-            0.25 + (s(7) * 3.).floor() * 0.25
+        // Let flower colonies favour one hue per island and leave the
+        // worn approaches open. Use the existing grass instances.
+        let colony = brus(p.x * 0.24, p.y * 0.24);
+        let blomma = if s(6) < 0.08 + 0.61 * mjuk(0.54, 0.8, colony) {
+            let variety = if s(7) < 0.68 { i % 3 } else { (s(8) * 3.) as usize % 3 };
+            0.25 * (1 + variety) as f32
         } else {
             0.
         };

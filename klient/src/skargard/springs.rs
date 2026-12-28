@@ -131,13 +131,13 @@ fn boards(o: &mut Himmelo, s: Spring, far: bool) {
 fn pebble(o: &mut Himmelo, i: usize, q: Vec2, r: f32, tint: u32) {
     let c = rgb(tint);
     let apex = o.p.len() as i32;
-    o.p.push(vec3(q.x, o_relief(i, q) + 0.03 + r * 0.52, q.y));
+    o.p.push(vec3(q.x, o_relief(i, q) + 0.03 + (r * 0.52).min(0.137), q.y));
     o.n.push(o_normal(i, q));
     o.f.push([c[0], c[1], c[2], 0.]);
     for j in 0..6 {
         let angle = q.x + j as f32 * std::f32::consts::TAU / 6.;
         let d = vec2(angle.cos(), angle.sin() * 0.72);
-        let edge = q + d * r;
+        let edge = q + d * r * (0.78 + 0.39 * hash(apex, j));
         o.p.push(vec3(edge.x, o_relief(i, edge) - 0.07, edge.y));
         o.n.push((o_normal(i, edge) + vec3(d.x, 0., d.y)).normalize());
         o.f.push([c[0] * 0.64, c[1] * 0.64, c[2] * 0.64, 0.]);
@@ -161,20 +161,22 @@ fn bankside(o: &mut Himmelo, i: usize, s: Spring) {
         (0x4c8472, 0xa69985, 0.50)
     };
     let c = rgb(leaf);
-    for j in 0..10 {
+    for j in 0..24 {
         let pick = |k| hash(i as i32 * 23 + j, k);
         let side = if j % 2 == 0 { 1. } else { -1. };
-        let base = if j < 5 { -1. } else { 1. };
-        let t = base * (0.39 + pick(2) * 0.46);
+        let base = if j < 12 { -1. } else { 1. };
+        // Six uneven shelves per bank. Keep the centre clear for wading.
+        let t = base * (0.35 + ((j % 12 / 2) as f32 + 0.12 + 0.77 * pick(2)) * 0.102);
         let line = s.line(t);
-        let q = line + Vec2::X * side * (s.width(t) + 0.39);
-        let r = 0.135 + pick(4) * 0.116;
-        pebble(o, i, q, r, stone);
-        pebble(o, i, q + vec2(0.17 * side, 0.22), r * 0.65, 0x6e625d);
+        let q = line + Vec2::X * side * (s.width(t) + 0.065 + pick(1) * 0.16);
+        let r = 0.20 + pick(4) * 0.235;
+        pebble(o, i, q, r, if j % 3 == 0 { 0xc3b69a } else { stone });
+        pebble(o, i, q + vec2(-0.15 * side, 0.27 * base), r * 0.70, 0x6e625d);
+        pebble(o, i, q + vec2(0.29 * side, -0.22 * base), r * 0.52, 0x9a8d7e);
         if pick(0) < 0.20 {
             continue;
         }
-        for k in 0..5 {
+        for k in 0..9 {
             let t = t + 0.078 * (pick(9 + k) - 0.5);
             let u = pick(18 + k);
             let q = s.line(t) + Vec2::X * side * (s.width(t) + 0.12 + u * 0.48);
@@ -190,7 +192,7 @@ fn bankside(o: &mut Himmelo, i: usize, s: Spring) {
                 c[0] * shade,
                 c[1] * shade,
                 c[2] * shade,
-                if k == 0 { flower } else { 0. },
+                if k % 3 == 0 { flower } else { 0. },
             ]);
         }
     }

@@ -121,6 +121,9 @@ impl Yard {
         if i == 0 {
             karna::gard::hinder(vec3(x, y, z), r, &mut obstacles);
             obstacles.push(Hinder::cyl(115., 307., 3., 0., 0.));
+            // Leave the dry practice patch beside the landing clear of
+            // routine foot traffic. A passing body catches a thrown flask.
+            obstacles.push(Hinder::cyl(115., 319., 1.65, 0., 0.));
         }
         Self {
             island: i,

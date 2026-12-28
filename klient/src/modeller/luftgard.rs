@@ -1,5 +1,6 @@
 //! Walk-in workshops, homes and beacons in The High Drift.
 //! Collision and both mesh detail levels share one floor plan.
+mod facade;
 mod sail;
 
 use crate::bygg::{B, GLOD, M4};
@@ -54,6 +55,7 @@ pub(super) fn bygg(b: &mut B, sort: Objekt, nara: bool) {
                 return;
             }
             if panel.kind == Part::Wall {
+                facade::bay(b, sort, h.x, c.z + h.z, panel.yaw, wood);
                 let edge = h.x - 0.045;
                 b.f(EK).lada(vec3(edge, c.y, c.z), 0.066, h.y, h.z + 0.055);
                 b.f(wood)
@@ -261,27 +263,7 @@ fn tak(b: &mut B, sort: Objekt, nara: bool) {
 /// The door and ground-floor gallery are shared with the other buildings.
 /// A tapered lantern drum carries the brass gallery and sail crown.
 fn fyr(b: &mut B, nara: bool) {
-    b.f(KALK).kon(
-        Vec3::Y * (CEILING + 0.16),
-        1.91,
-        1.58,
-        5.1 - CEILING - 0.16,
-        10,
-    );
-    b.f(0xbf4730).kon(Vec3::Y * 4.86, 1.7, 2.14, 0.55, 10);
-    b.f(GULD)
-        .mask(BRONS)
-        .kon(Vec3::Y * 5.41, 2.18, 2.18, 0.13, 10);
-    if nara {
-        for j in 0..4 {
-            b.med(M4::ry(j as f32 * FRAC_PI_2), |b| {
-                b.f(EK).lada(vec3(0., 3.91, 1.77), 0.31, 0.58, 0.12);
-                b.f(GLAS)
-                    .mask(GLOD)
-                    .lada(vec3(0., 3.91, 1.9), 0.17, 0.47, 0.027);
-            });
-        }
-    }
+    facade::tower(b, nara);
     sail::crown(b, nara);
 }
 

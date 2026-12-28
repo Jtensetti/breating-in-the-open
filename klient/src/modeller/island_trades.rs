@@ -26,7 +26,14 @@ const IRON: u32 = 0x4b5266;
 const LEAF: [u32; 3] = [0x4f8a4b, 0x6fa552, 0x3d7350];
 const WATER: u32 = 0x8fd0da;
 
-pub(super) fn build(b: &mut B, scene: Scene, accent: u32) {
+// Jack dyes the whole hawser before it leaves the green. Keep the
+// blue on the actual uses, even for a traveller coming from Bowstring.
+const HAWSER: u32 = 0x265cbc;
+pub(super) fn build(b: &mut B, scene: Scene, accent: u32, island: usize) {
+    let line = match island {
+        93..=96 | 98 | 101 => HAWSER,
+        _ => ROPE,
+    };
     match scene {
         Scene::Sail => sail(b, accent),
         Scene::Signal => signal(b, accent),
@@ -38,12 +45,12 @@ pub(super) fn build(b: &mut B, scene: Scene, accent: u32) {
         Scene::Pen => pen(b, accent),
         Scene::Cart => cart(b, accent),
         Scene::Glass => glass(b, accent),
-        Scene::Post => letters(b, accent),
+        Scene::Post => letters(b, accent, line),
         Scene::Bake => bake(b, accent),
-        Scene::Rope => rope(b, accent),
-        Scene::Net => net(b, accent),
-        Scene::Bell => bell(b, accent),
-        Scene::Loom => loom(b, accent),
+        Scene::Rope => rope(b, accent, line),
+        Scene::Net => net(b, accent, line),
+        Scene::Bell => bell(b, accent, line),
+        Scene::Loom => loom(b, accent, line),
     }
 }
 
@@ -800,7 +807,7 @@ fn glass(b: &mut B, accent: u32) {
 }
 
 // The box is full enough for one letter to stick out of the slot.
-fn letters(b: &mut B, accent: u32) {
+fn letters(b: &mut B, accent: u32, line: u32) {
     let x = -0.3;
     b.f(OAK);
     post(b, x, 0., 0.085, 1.);
@@ -864,7 +871,7 @@ fn letters(b: &mut B, accent: u32) {
             0.14,
         );
     }
-    b.f(accent)
+    b.f(if line == HAWSER { line } else { accent })
         .lada(vec3(0.5, 0.75, 0.04), 0.022, 0.157, 0.185)
         .lada(vec3(0.5, 0.75, 0.04), 0.245, 0.157, 0.02);
     b.klot(vec3(0.5, 0.92, 0.04), vec3(0.06, 0.035, 0.05), 0, 0.);
@@ -986,7 +993,7 @@ fn bake(b: &mut B, accent: u32) {
 }
 
 // A mooring line comes off the front of the reel and ends in a loose coil.
-fn rope(b: &mut B, accent: u32) {
+fn rope(b: &mut B, accent: u32, line: u32) {
     let y = 0.82;
     for s in [-1., 1.] {
         b.f(OAK);
@@ -1008,7 +1015,7 @@ fn rope(b: &mut B, accent: u32) {
     metal(b, IRON).ror(vec3(-0.78, y, 0.), vec3(0.8, y, 0.), 0.045, 0.045, 6);
     for k in 0..5 {
         let x = -0.45 + 0.18 * k as f32;
-        b.f([ROPE, 0xc29555][k % 2]).ror(
+        b.f([line, if line == HAWSER { 0x508ed4 } else { 0xc29555 }][k % 2]).ror(
             vec3(x, y, 0.),
             vec3(x + 0.18, y, 0.),
             [0.36, 0.39][k % 2],
@@ -1026,7 +1033,7 @@ fn rope(b: &mut B, accent: u32) {
         5,
     );
     // The loose end reaches the turf and curls in front of the reel.
-    b.f(ROPE);
+    b.f(line);
     let end = [
         vec3(-0.14, 0.93, 0.38),
         vec3(-0.14, 0.72, 0.43),
@@ -1054,7 +1061,7 @@ fn rope(b: &mut B, accent: u32) {
 }
 
 // The torn lower corner has new twine in the accent colour.
-fn net(b: &mut B, accent: u32) {
+fn net(b: &mut B, accent: u32, line: u32) {
     const COLUMNS: usize = 8;
     const ROWS: usize = 6;
     let at = |i: usize, j: usize| {
@@ -1094,12 +1101,13 @@ fn net(b: &mut B, accent: u32) {
             };
             strand(b, from, to, if mended { 0.018 } else { 0.014 });
         }
+        b.f(line);
+        strand(b, at(i, 0), at(i + 1, 0), if line == HAWSER { 0.042 } else { 0.022 });
         b.f(ROPE);
-        strand(b, at(i, 0), at(i + 1, 0), 0.022);
         strand(b, at(i, ROWS), at(i + 1, ROWS), 0.018);
     }
     for (i, s) in [(0, -1.), (COLUMNS, 1.)] {
-        b.f(ROPE)
+        b.f(line)
             .ror(at(i, 0), vec3(0.85 * s, 1.72, 0.04), 0.02, 0.02, 3);
     }
     for i in [1, 3, 5, 7] {
@@ -1125,7 +1133,7 @@ fn net(b: &mut B, accent: u32) {
 }
 
 // A small bronze bell. Its yoke is worn pale where the pull rope chafes.
-fn bell(b: &mut B, accent: u32) {
+fn bell(b: &mut B, accent: u32, line: u32) {
     for s in [-1., 1.] {
         b.f(OAK);
         post(b, 0.62 * s, 0., 0.075, 1.43);
@@ -1172,7 +1180,7 @@ fn bell(b: &mut B, accent: u32) {
     );
     metal(b, IRON).ror(vec3(0., 1.2, 0.), vec3(0.03, 0.8, 0.), 0.018, 0.018, 4);
     metal(b, COPPER).klot(vec3(0.03, 0.77, 0.), Vec3::splat(0.075), 0, 0.);
-    b.f(ROPE)
+    b.f(line)
         .ror(
             vec3(0.29, 1.56, 0.11),
             vec3(0.31, 1., 0.36),
@@ -1196,7 +1204,7 @@ fn bell(b: &mut B, accent: u32) {
 }
 
 // Half a blanket on the warp. The pattern names the weaver's family.
-fn loom(b: &mut B, accent: u32) {
+fn loom(b: &mut B, accent: u32, line: u32) {
     for s in [-1., 1.] {
         b.f(OAK);
         post(b, 0.78 * s, 0., 0.07, 1.9);
@@ -1296,6 +1304,14 @@ fn loom(b: &mut B, accent: u32) {
             0.,
         );
     }
+    if line == HAWSER {
+        // Rope tied to the feet keeps Hilda’s loom from walking.
+        for side in [-1., 1.] {
+            let foot = vec3(side * 0.78, 0.23, 0.);
+            b.f(line).kon(foot, 0.118, 0.113, 0.13, 6);
+            b.ror(foot + Vec3::Y * 0.055, foot + vec3(0.18 * side, -0.29, 0.27), 0.038, 0.038, 4);
+        }
+    }
 }
 
 #[cfg(test)]
@@ -1323,13 +1339,28 @@ mod tests {
     ];
 
     #[test]
+    fn jacks_blue_hawser_can_be_traced_in_either_direction() {
+        let [r, g, blue] = rgb(HAWSER);
+        for id in 0..karna::varld::OAR.len() {
+            let place = karna::island_life::island_story(id);
+            let mut b = B::ny();
+            b.ton = 0.;
+            build(&mut b, place.scene, place.accent, id);
+            let dyed = b.nat.f.iter().any(|f| f[0..3] == [r, g, blue]);
+            assert_eq!(dyed, [93, 94, 95, 96, 98, 101].contains(&id), "{}", place.name);
+            assert!(b.nat.p.len() <= 900 * 3);
+            assert!(b.nat.p.iter().all(|p| p.x.abs() <= 1.08 && p.z.abs() <= 0.68));
+        }
+    }
+
+    #[test]
     fn scenes_fit_their_footprint_budget_and_collision() {
         const ACCENT: u32 = 0xff00ff;
         let mut total = 0;
         for (i, scene) in ALL.into_iter().enumerate() {
             let mut b = B::ny();
             b.ton = 0.;
-            build(&mut b, scene, ACCENT);
+            build(&mut b, scene, ACCENT, 0);
             let mesh = &b.nat;
             let count = mesh.p.len() / 3;
             let (mut low, mut high) = (Vec3::splat(9.), Vec3::splat(-9.));

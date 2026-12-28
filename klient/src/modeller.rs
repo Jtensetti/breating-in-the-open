@@ -416,7 +416,7 @@ pub fn objekt(o: Objekt, detalj: u32) -> Nat {
     match o {
         Trade => {
             let story = karna::island_life::island_story(d as usize);
-            island_trades::build(&mut b, story.scene, story.accent);
+            island_trades::build(&mut b, story.scene, story.accent, d as usize);
         }
         Hydda | Stall | Smedja | Torn if d >= hometowns::FIRST as u32 => hometowns::build(&mut b, o, d),
         Hydda | Stall | Smedja | Torn if d>=4 => hamnhus::bygg(&mut b,o,d),
