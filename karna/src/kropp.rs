@@ -63,7 +63,7 @@ pub struct Omgivning<'a> {
 }
 impl Omgivning<'_> {
     pub fn falt_vid(&self, x: f32, z: f32) -> Option<Falt> { (self.falt)((x / RUTA).floor() as i32, (z / RUTA).floor() as i32) }
-    pub fn vatten(&self, p: Vec3) -> f32 { match self.rum { Rum::Varld => if ar_under(p.y) || p.y > 60.0 { -1e6 } else { 0.0 }, Rum::Instans(i) => i.vatten(p.x, p.z) } }
+    pub fn vatten(&self, p: Vec3) -> f32 { match self.rum { Rum::Varld => if ar_under(p.y) || p.y > 60.0 || (self.varld.gap_oppet.get() && vec2(p.x, p.z).length() < GAP_R) { -1e6 } else { 0.0 }, Rum::Instans(i) => i.vatten(p.x, p.z) } }
     pub fn mark(&self, p: Vec3) -> f32 {
         let h = match self.rum {
             Rum::Varld => { let u = ar_under(p.y); if !u && self.varld.gap_oppet.get() && vec2(p.x, p.z).length() < GAP_R { return -1e6; } self.varld.hojd(p.x, p.z, u) }
@@ -200,13 +200,15 @@ fn steg_inre(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, 
             let uppvind = o.uppvind(k.pos);
             if k.lage != Lage::Glid && k.lage != Lage::Luft { k.lage = Lage::Luft; }
             if nytt_hopp && k.luft < 0.12 && k.vel.y <= 0.0 { k.vel.y = f.hopp; } // förlåtande sent hopp
-            let vill = hopp && f.glider && orkar && (k.vel.y < 0.0 || uppvind > 0.0) && k.luft > 0.18;
+            let vill = hopp && f.glider && (k.vel.y < 0.0 || uppvind > 0.0) && k.luft > 0.18;
             if vill {
                 k.lage = Lage::Glid;
-                kostnad = 2.2 * mild;
+                // Trötta armar håller vingen uppe men orkar inte styra den: du sjunker fort, men faller inte ihjäl.
+                let svag = !orkar;
+                kostnad = if svag { 0.0 } else { 2.2 * mild };
                 let v = vind(k.pos, o.tid) * 2.0;
-                plan = plan.lerp(dir * 10.5 + v, 1.0 - (-2.2 * dt).exp());
-                let mal = uppvind - 1.9;
+                plan = plan.lerp(dir * if svag { 6.0 } else { 10.5 } + v, 1.0 - (-2.2 * dt).exp());
+                let mal = if svag { -9.0 } else { uppvind - 1.9 };
                 k.vel.y = lerp(k.vel.y, mal, 1.0 - (-(if mal > k.vel.y { 2.6 } else { 7.0 }) * dt).exp());
             } else {
                 k.lage = Lage::Luft;
@@ -257,10 +259,30 @@ fn steg_inre(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, 
 #[cfg(test)]
 mod test {
     use super::*;
+    /// En ny spelare ska överleva sin första färd från himlen, hur lite ork hen än har.
+    #[test]
+    fn vingen_bar_hela_vagen_ner() {
+        let v = Varld::ny(); let f = MANNISKA;
+        let mut k = Kropp { pos: vec3(60.0, 330.0, 420.0), ork: f.maxork, ..Default::default() };
+        let mut varst: f32 = 0.0;
+        for i in 0..30 * 200 { let ind = Indata { dir: glam::vec2(0.0, 1.0), knappar: if i > 10 { knapp::HOPP } else { 0 }, ..Default::default() }; steg(&mut k, &f, &ind, &Omgivning { varld: &v, rum: &Rum::Varld, tid: i as f64 / 30.0, extra: &[], falt: &|_, _| None, borta: &|_| false }, false, crate::DT); varst = varst.max(k.duns); if k.lage == Lage::Mark { break; } }
+        assert_eq!(k.lage, Lage::Mark, "kom aldrig ner: {k:?}");
+        assert!(varst < 17.0, "landade i {varst} m/s");
+    }
     fn spring(k: &mut Kropp, f: &Fysik, ind: Indata, rum: &Rum, v: &Varld, sek: f32, t0: f64) {
         for i in 0..(sek * 30.0) as i32 { steg(k, f, &ind, &Omgivning { varld: v, rum, tid: t0 + i as f64 / 30.0, extra: &[], falt: &|_, _| None, borta: &|_| false }, false, crate::DT); }
     }
     fn vid(v: &Varld, p: Vec2) -> Kropp { Kropp { pos: vec3(p.x, v.hojd(p.x, p.y, false), p.y), ork: 100.0, ..Default::default() } }
+    /// Havsytan gäller inte i schaktet. Annars flyter man i Gapet i stället för att falla till Underlandet.
+    #[test]
+    fn gapet_leder_ner() {
+        let v = Varld::ny(); v.gap_oppet.set(true);
+        let (f, b) = (|_: i32, _: i32| None, |_: u32| false);
+        let o = Omgivning { varld: &v, rum: &Rum::Varld, tid: 0.0, extra: &[], falt: &f, borta: &b };
+        let mut k = Kropp { pos: vec3(3.0, 13.5, 2.0), ..Default::default() };
+        for _ in 0..600 { steg(&mut k, &MANNISKA, &Indata::default(), &o, false, crate::DT); if k.pos.y < -45.0 { return; } }
+        panic!("fastnade på {:?} {:?}", k.pos, k.lage);
+    }
     #[test]
     fn gar_springer_och_hoppar() {
         let v = Varld::ny();

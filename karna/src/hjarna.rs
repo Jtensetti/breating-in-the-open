@@ -273,6 +273,16 @@ impl Hjarna {
             }
         }
         i.dir = mot.normalize_or_zero();
+        if matches!(s.o.rum, Rum::Varld) && matches!(s.jag.kropp.lage, Lage::Mark | Lage::Luft | Lage::Glid) {
+            // Gå runt lava: vrid så lite som möjligt, och håll fast vid den sida du valt
+            let het = |d: Vec2| [2.5f32, 5.0, 8.0].iter().any(|r| { let q = p + Vec3::new(d.x, 0.0, d.y) * *r; s.o.marktyp(q) == Mark::Lava });
+            if s.o.marktyp(p) == Mark::Lava {
+                if let Some(d) = (0..80).map(|k| Vec2::from_angle(k as f32 * 0.7854) * (1.5 + (k / 8) as f32 * 1.5)).find(|d| s.o.marktyp(p + Vec3::new(d.x, 0.0, d.y)) != Mark::Lava) { i.dir = d.normalize(); i.knappar |= knapp::SPRING; return; }
+            } else if het(i.dir) {
+                let sida = if self.sidodir.x >= 0.0 { 1.0 } else { -1.0 };
+                if let Some(d) = (1..=16).map(|k| { let a = ((k + 1) / 2) as f32 * 0.35 * if k % 2 == 1 { sida } else { -sida }; Vec2::from_angle(a).rotate(i.dir) }).find(|d| !het(*d)) { i.dir = d; }
+            }
+        }
         if self.fast > 0.9 && self.sido <= 0.0 { let a = i.dir.to_angle() + if self.slump.f() < 0.5 { 1.0 } else { -1.0 } * self.slump.mellan(0.7, 1.9); self.sidodir = Vec2::from_angle(a); self.sido = 0.9; self.fast = 0.4; }
         if self.sido > 0.0 { i.dir = self.sidodir; if self.blinka { i.knappar |= knapp::HOPP; } }
         if s.jag.kropp.lage == Lage::Sim && self.blinka { i.knappar |= knapp::HOPP; }
@@ -312,6 +322,30 @@ pub fn fard(a: Vec2, b: Vec2) -> Vec<Vec2> {
 #[cfg(test)]
 mod test {
     use super::*;
+    /// Gå från a till b i den riktiga världen, utan fiender. Ger tiden i sekunder.
+    fn vandra(a: Vec2, b: Vec2, nog: f32) -> Result<f32, String> {
+        let v = Varld::ny(); let rum = Rum::Varld;
+        let mut j = JagLage { hp: 100.0, maxhp: 100.0, maxork: 100.0, ande: 100.0, maxande: 100.0, lungplatser: 1, orkfaktor: 1.0, ..Default::default() };
+        j.kropp.pos = Vec3::new(a.x, hojd(a.x, a.y) + 0.5, a.y); j.kropp.ork = 100.0;
+        let mut h = Hjarna::ny(1, 5); h.mal = Mal::Ga(Vec3::new(b.x, hojd(b.x, b.y), b.y));
+        let mut ind = Indata::default(); let mut lava = 0;
+        for i in 0..30 * 700 {
+            let o = Omgivning { varld: &v, rum: &rum, tid: i as f64 / 30.0, extra: &[], falt: &|_, _| None, borta: &|_| false };
+            if i % 3 == 0 { ind = h.tank(&Sinnen { jag: &j, sedda: &[], o: &o }, 0.1); }
+            let f = fysik(&j); crate::kropp::steg(&mut j.kropp, &f, &ind, &o, false, crate::DT);
+            if o.marktyp(j.kropp.pos) == Mark::Lava && j.kropp.lage == Lage::Mark { lava += 1; if lava > 60 { return Err(format!("i lavan vid {}", j.kropp.pos)); } }
+            if vec2(j.kropp.pos.x, j.kropp.pos.z).distance(b) < nog { return Ok(i as f32 / 30.0); }
+        }
+        Err(format!("fastnade vid {} på väg {a} -> {b}", j.kropp.pos))
+    }
+    #[test]
+    fn man_kan_ga_overallt() {
+        let port = |i: usize| REGION[i].mitt - REGION[i].mitt.normalize() * 9.0;
+        let mut par = vec![(LA, vec2(20.0, 20.0))];
+        for i in 0..4 { par.push((by(i), port(i))); par.push((by(i), dungeon(i))); par.push((LA, by(i))); par.push((port(i), port((i + 1) % 4))); par.push((port(i), vec2(0.0, 0.0))); }
+        let fel: Vec<String> = std::thread::scope(|t| par.iter().map(|&(a, b)| t.spawn(move || vandra(a, b, 4.5))).collect::<Vec<_>>().into_iter().filter_map(|h| h.join().unwrap().err()).collect());
+        assert!(fel.is_empty(), "{fel:#?}");
+    }
     #[test]
     fn farden_foljer_vagarna() {
         let v = fard(LA, REGION[2].mitt);

@@ -1,8 +1,8 @@
-# Andrum: vad vi skapar
+# Breathing in the open: vad vi skapar
 
 **Världen är en levande varelse som andas, och någon har fått den att hålla andan.**
 
-Ett MMORPG i en öppen, delad värld. **Antalet spelare har ingen fast övre gräns.** Bara grupperna har storlek: 5 i en dungeon, 8–16 i en raid. Arbetsnamn: *Andrum*, inte kontrollerat mot Steam eller varumärkesregister.
+Ett MMORPG i en öppen, delad värld. **Antalet spelare har ingen fast övre gräns.** Bara grupperna har storlek: 5 i en dungeon, 8–16 i en raid. Namn: *Breathing in the open*, inte kontrollerat mot Steam eller varumärkesregister.
 
 ## Kärnan: ett enda verktyg
 

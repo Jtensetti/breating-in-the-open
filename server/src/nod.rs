@@ -384,8 +384,6 @@ impl Nod {
                 let trang = k.lank.ko() > 60;
                 if (tick + k.id) % 3 == 0 {
                     // Vad är värt att skicka just nu? Det nära ofta, det avlägsna mer sällan. Inget försvinner helt.
-                    let z = karna::strid::zon(e.rum, p);
-                    let zz = if z == Zon::Fred { Zon::Ytan } else { z };
                     let mut prio: Vec<(f32, u32)> = Vec::with_capacity(128);
                     let mut nya = 0;
                     let r = if e.rum != 0 { 140.0 } else { SYN_R };
@@ -399,7 +397,9 @@ impl Nod {
                         let ix = ((x as *const _ as usize - bas) / std::mem::size_of::<crate::sim::Syn>()) as u32;
                         let sort = x.s.sort;
                         let c = kand.get_mut(&x.s.id);
-                        let ver = x.s.stat.ver;
+                        // Fiende eller inte avgörs där den andre står, precis som skadan. Byter hen zon skickas svaret om.
+                        let zz = if matches!(x.s.stat.lag, Lag::Folk(_)) { karna::strid::zon(e.rum, x.s.pos) } else { Zon::Ytan };
+                        let ver = x.s.stat.ver.wrapping_mul(8).wrapping_add(zz as _);
                         let c = match c {
                             Some(c) if c.ver == ver => c,
                             c => {

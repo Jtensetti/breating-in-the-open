@@ -1,6 +1,6 @@
 # Mål 1: bygg spelet
 
-Bygg MMORPG:et Andrum så att det går att spela från början till slut, ensam och tillsammans. Följ docs/SPELET.md och docs/TEKNIK.md. Använd router-skillen och de skills den pekar på.
+Bygg MMORPG:et Breathing in the open så att det går att spela från början till slut, ensam och tillsammans. Följ docs/SPELET.md och docs/TEKNIK.md. Använd router-skillen och de skills den pekar på.
 
 Världen är delad, öppen och har ingen fast övre gräns för antalet spelare. 5 och 8–16 är gruppstorlekar i dungeons och raider, aldrig ett tak för världen.
 

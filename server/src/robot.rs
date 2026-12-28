@@ -25,15 +25,16 @@ pub fn starta(a: &[String]) -> Barn {
 pub fn sv(a: &str) -> Vec<String> { a.split_whitespace().map(String::from).collect() }
 pub fn provfil(n: &str) -> String { let f = std::env::temp_dir().join(format!("bio-prov-{}-{n}.varld", std::process::id())); for e in ["", "-wal", "-shm"] { let _ = std::fs::remove_file(format!("{}{e}", f.display())); } f.display().to_string() }
 
-pub struct Robot { pub s: Session, pub h: Hjarna, pub steg: u64, pub ind: karna::kropp::Indata, pub valt: bool, pub mottaget: Vec<TillKlient> }
+pub struct Robot { pub s: Session, pub h: Hjarna, pub steg: u64, pub ind: karna::kropp::Indata, pub valt: bool, pub mottaget: Vec<TillKlient>, /** Styrs för hand i stället för av hjärnan. */ pub hand: Option<karna::kropp::Indata> }
 impl Robot {
-    pub fn ny(adr: &str, namn: &str, varld: Rc<Varld>, roll: u8) -> Self { let mut s = Session::ny(adr, namn, &format!("hemlig-{namn}"), varld).unwrap(); s.skicka_var = 2; Robot { s, h: Hjarna::ny(roll, namn.bytes().fold(7, |a, b| a * 31 + b as u64)), steg: 0, ind: Default::default(), valt: false, mottaget: vec![] } }
+    pub fn ny(adr: &str, namn: &str, varld: Rc<Varld>, roll: u8) -> Self { let mut s = Session::ny(adr, namn, &format!("hemlig-{namn}"), varld).unwrap(); s.skicka_var = 2; Robot { s, h: Hjarna::ny(roll, namn.bytes().fold(7, |a, b| a * 31 + b as u64)), steg: 0, ind: Default::default(), valt: false, mottaget: vec![], hand: None } }
     /// Ett steg om 1/30 sekund. Tänker tio gånger i sekunden.
     pub fn varv(&mut self) {
         self.steg += 1;
         self.s.las();
         for m in self.s.ut.drain(..) { if self.mottaget.len() < 4000 { self.mottaget.push(m); } }
         if self.s.fas == Fas::Inne && self.steg % 3 == 0 { self.ind = self.s.tank(&mut self.h, 0.1); }
+        if let Some(h) = self.hand { self.ind = h; if self.steg % 4 < 2 { self.ind.knappar &= !karna::kropp::knapp::SLAG; } }
         let i = self.ind; self.s.steg(i);
     }
     pub fn sag(&self, nyckel: &str) -> bool { self.mottaget.iter().any(|m| matches!(m, TillKlient::Sag { nyckel: n, .. } if n == nyckel)) }
@@ -96,6 +97,20 @@ fn rumprov() -> bool {
     });
     println!("{} {} av {n} spelare (+{fyll}), {} s, {doda} fall, rtt {:.0} ms, förlust {:.0} %", if klar { "KLARAD" } else { "EJ KLARAD" }, MALLAR[mall].namn[0], t.elapsed().as_secs(), rs[0].s.rtt(), forlust * 100.0);
     klar
+}
+/// Gå mellan två platser i den levande världen. Skriver var det går trögt.
+fn resa() -> bool {
+    let port: u16 = tal("--port", 7890); let f = provfil(&format!("resa{port}"));
+    let (a, b) = (vec2(tal("--x0", 0.0), tal("--z0", 0.0)), vec2(tal("--x1", 0.0), tal("--z1", 0.0))); let tempo: f32 = tal("--tempo", 4.0);
+    forbered(&f, &[Figur { namn: "Vandrare".into(), folk: tal("--folk", 0), pos: hojdpunkt(a) + Vec3::Y, utr: None, fron: 5, bris: 25, valt: true }]);
+    let _s = starta(&sv(&format!("varld --port {port} --fil {f} --med-foralder --tempo {tempo}")));
+    let mut rs = vec![Robot::ny(&format!("127.0.0.1:{port}"), "Vandrare", Rc::new(Varld::ny()), 1)];
+    if !vanta(&mut rs, 10.0, |r| r[0].s.fas == Fas::Inne && r[0].s.mer.valt) { return false; }
+    rs[0].h.mal = Mal::Ga(hojdpunkt(b)); let t = Instant::now(); let mut n = 0; let mut forra = Vec3::ZERO; let mut trogt = 0;
+    let ok = vanta(&mut rs, tal("--tid", 120.0), |rs| { n += 1; for _ in 1..tempo as usize { rs[0].varv(); } let r = &rs[0]; let p = r.s.jag.kropp.pos;
+        if n % 90 == 0 { if p.distance(forra) < 12.0 * tempo { trogt += 1; let mut v: Vec<_> = r.s.andra.values().map(|g| (g.r.pos.distance(p) as i32, g.ser.sort, g.ser.fientlig, g.r.hp)).collect(); v.sort_by_key(|x| x.0); v.truncate(5); println!("trögt vid {p} hp {} {:?} {v:?}", r.s.jag.hp, r.s.jag.kropp.lage); } forra = p; }
+        vec2(p.x, p.z).distance(b) < 4.5 });
+    println!("{} {a} -> {b} på {:.0} s ({:.0} s speltid), trögt {trogt}", if ok { "KLARAD" } else { "EJ KLARAD" }, t.elapsed().as_secs_f32(), t.elapsed().as_secs_f32() * tempo); ok
 }
 // ---- Punkt D och E: många robotar i samma värld ----
 const STRIDSPLATS: usize = 0;
@@ -216,5 +231,5 @@ fn lastprov() -> bool {
     println!("{} last: {n} robotar, {noder} processer, {strid} stridande, {doda} dödade processer", if ok { "KLARAD" } else { "EJ KLARAD" });
     ok
 }
-pub fn huvud() { let ok = match std::env::args().nth(2).as_deref() { Some("rum") => rumprov(), Some("skara") => skara(), Some("last") => lastprov(), _ => false }; std::process::exit(!ok as i32) }
+pub fn huvud() { let ok = match std::env::args().nth(2).as_deref() { Some("rum") => rumprov(), Some("resa") => resa(), Some("prov") => crate::prov::kor(&arg("--del").unwrap_or_default(), tal("--port", 8100)), Some("skara") => skara(), Some("last") => lastprov(), _ => false }; std::process::exit(!ok as i32) }
 #[allow(dead_code)] fn _x() -> Vec2 { vec2(0.0, 0.0) }

@@ -140,6 +140,7 @@ pub fn hojd(x: f32, z: f32) -> f32 {
         if d < 420.0 {
             h = lerp(h, 7.0, rf(d, 230.0, 170.0));
             h += (-(d - 200.0) * (d - 200.0) / 1100.0).exp() * (46.0 + 18.0 * brus(x * 0.02, z * 0.02)) * fri;
+            h = lerp(h, h.max(6.3), rf(d, 400.0, 345.0)); // lava finns bara i kärlen nedan
             let lava = mjuk(0.62, 0.66, fbm(x * 0.021 + 70.0, z * 0.021, 3)) * rf(d, 340.0, 280.0) * rf(vag, 12.0, 24.0) * rf(d, 34.0, 50.0);
             h -= lava * 3.0;
         }

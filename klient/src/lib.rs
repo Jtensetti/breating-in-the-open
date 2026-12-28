@@ -1,4 +1,5 @@
 //! Kopplingen till Godot: tar emot inmatning, kör samma regler som servern och ritar världen.
+mod ljud;
 mod bygg; mod effekter; mod modeller; mod rita; mod terrang;
 use crate::effekter::{Moln, elfarg};
 use crate::rita::*;
@@ -118,6 +119,13 @@ impl Varldsvy {
     /// Vad du skulle andas in om du tryckte nu. -1 = inget.
     #[func] fn andas_in_nu(&self) -> i32 { let Some(s) = &self.s else { return -1 }; let f = |x: i32, z: i32| s.falt.get(&(x, z)).copied(); let b = |id: u32| s.borta.contains(&id); let e = s.hinder(); let o = s.omgivning(&e, &f, &b); let p = self.jag.kropp.pos; let eld = s.andra.values().any(|g| g.r.flaggor & flagga::BRAND != 0 && g.r.pos.distance(p) < 3.0); karna::strid::andas_in(&o, p, self.sista_ind.sikte(), eld).map_or(-1, |e| e.0 as i32) }
     /// Vad E gör just nu: [nyckel, namn, sort]
+    /// Närmaste sak i världen som ger `sak`, eller närmaste smedja för `sak` = -1. Används av genomspelningen.
+    #[func] fn narmast(&self, sak: i32) -> Vector3 {
+        let p = self.jag.kropp.pos; let mut b: Option<Vec3> = None;
+        let borta = self.s.as_ref().map(|s| &s.borta);
+        self.varld.objekt_nara(p, 140.0, |o| { let ratt = if sak < 0 { o.sort == Objekt::Smedja } else { o.ger().is_some_and(|g| g.0 as i32 == sak) }; if ratt && !borta.is_some_and(|x| x.contains(&o.id)) && b.is_none_or(|q| q.distance(p) > o.pos.distance(p)) { b = Some(o.pos); } });
+        b.map_or(Vector3::ZERO, |b| Vector3::new(b.x, b.y, b.z))
+    }
     #[func] fn anvand_nu(&self) -> VarArray {
         let Some(s) = &self.s else { return VarArray::new() }; let p = self.jag.kropp.pos; let mut b: Option<(f32, String, String, i32)> = None;
         let mut prova = |d: f32, k: &str, n: String, x: i32| if b.as_ref().is_none_or(|b| d < b.0) { b = Some((d, k.into(), n, x)); };

@@ -6,7 +6,7 @@ license = "UNLICENSED"
 publish = false
 
 [lib]
-crate-type = ["cdylib"]
+crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 karna = { path = "../karna" }

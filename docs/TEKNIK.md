@@ -16,7 +16,7 @@ Hur många en maskin klarar är okänt tills det har mätts. Inga siffror lovas 
 | Regler (`karna`) | Rust-bibliotek | Samma kemi, rörelse och strid i klient och server, skriven en gång |
 | Server | Rust | Många spelare per kärna, inget spelmotorfönster |
 | Koppling | godot-rust (GDExtension) | Klienten förutsäger med exakt samma regler |
-| Lagring | SQLite för en maskin, PostgreSQL för flera | Lätt att köra hemma, går att växa |
+| Lagring | SQLite, bara bakom en process (hjärtat) | En fil är hela världen: lätt att köra hemma, kopiera och ge bort |
 
 **Klienten ansluter alltid till en server.** När du spelar ensam startar spelet den medföljande servern på din dator. Det finns alltså bara ett spel att underhålla, och ensamläget kan inte ruttna.
 
@@ -31,7 +31,7 @@ Hur många en maskin klarar är okänt tills det har mätts. Inga siffror lovas 
 
 - Godot 4.8 startar och renderar, med mjukvarugrafik.
 - En klass skriven i Rust (godot 0.5.6) laddas och svarar i Godot 4.8.
-- **Öppen risk:** Godots importkommando kraschade i samma prov. Orsaken är okänd och ska lösas först. Går det inte körs reglerna i klienten som en separat process eller via ett annat gränssnitt.
+- **Importkraschen är löst.** Godot kraschar om `--import` hittar tillägget för första gången mitt i importen. Skapa `spel/.godot/extension_list.cfg` med raden `res://klient.gdextension` före importen. Uppmätt: 0 krascher av 6 med filen, 3 av 3 utan. `tools/bygg.sh` gör det.
 
 ## Ordning
 

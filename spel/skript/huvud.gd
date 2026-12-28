@@ -26,6 +26,7 @@ var hjalpserver := {}           # rör till den egna servern
 var port := 0
 var anslutning := []            # [adress, namn]
 var omstart := 0.0
+var extra_server := []          # provet kan låta tiden gå fortare
 var spring_lage := false
 var parera_lage := false
 var hall := 0                   # knappar som provet håller nere
@@ -132,7 +133,7 @@ func serverfil() -> String:
 		if FileAccess.file_exists(d.path_join(n)):
 			return d.path_join(n)
 	return ""
-func starta_server(publik: bool, extra := []) -> bool:
+func starta_server(publik: bool) -> bool:
 	stoppa_server()
 	var fil := serverfil()
 	if fil == "":
@@ -141,7 +142,7 @@ func starta_server(publik: bool, extra := []) -> bool:
 	var a := ["varld", "--port", str(port), "--fil", OS.get_user_data_dir().path_join("min.varld"), "--med-foralder"]
 	if publik:
 		a.append("--publik")
-	hjalpserver = OS.execute_with_pipe(fil, a + extra, false)
+	hjalpserver = OS.execute_with_pipe(fil, a + extra_server, false)
 	return not hjalpserver.is_empty()
 func stoppa_server() -> void:
 	if hjalpserver.is_empty():
@@ -223,6 +224,7 @@ func _process(dt: float) -> void:
 				menyer.uppdatera()
 		for h in varld.handelser():
 			_handelse(h)
+			if auto: auto.handelse(h)
 	_kamera(dt)
 	_ljussatt(dt)
 	var tid := varld.tid()

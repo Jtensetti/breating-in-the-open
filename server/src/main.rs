@@ -1,5 +1,5 @@
 //! Servern till Breathing in the open. Samma program kör din egen värld och ett kluster.
-mod bok; mod hjarta; mod innehall; mod ipc; mod nod; mod robot; mod sim;
+mod bok; mod hjarta; mod innehall; mod ipc; mod nod; mod prov; mod robot; mod sim;
 use std::sync::Arc;
 use std::sync::atomic::AtomicBool;
 
@@ -7,7 +7,11 @@ pub fn arg(namn: &str) -> Option<String> { let a: Vec<String> = std::env::args()
 pub fn flagga(namn: &str) -> bool { std::env::args().any(|x| x == namn) }
 fn tal<T: std::str::FromStr>(namn: &str, annars: T) -> T { arg(namn).and_then(|s| s.parse().ok()).unwrap_or(annars) }
 
-pub fn val(port: u16, fil: String) -> hjarta::Val { hjarta::Val { port, nodport: tal("--nodport", port), fil, tempo: tal("--tempo", 1.0), importera: !flagga("--ingen-import"), tak: arg("--tak").and_then(|s| s.parse().ok()), intern: arg("--intern").unwrap_or("127.0.0.1".into()), starttid: arg("--starttid").and_then(|s| s.parse().ok()), matt: arg("--matt") } }
+/// En karaktärsfil går att ändra, så att ta emot den är att lita på den som kommer. I din egen värld är det på.
+/// Så snart världen är öppen för andra (--publik, flera processer) måste ägaren välja det med --import.
+fn import_tillaten() -> bool { let egen = std::env::args().nth(1).is_none_or(|l| l == "varld") && tal("--noder", 1) == 1 && arg("--publik").is_none(); !flagga("--ingen-import") && (egen || flagga("--import")) }
+
+pub fn val(port: u16, fil: String) -> hjarta::Val { hjarta::Val { port, nodport: tal("--nodport", port), fil, tempo: tal("--tempo", 1.0), importera: import_tillaten(), tak: arg("--tak").and_then(|s| s.parse().ok()), intern: arg("--intern").unwrap_or("127.0.0.1".into()), starttid: arg("--starttid").and_then(|s| s.parse().ok()), matt: arg("--matt") } }
 
 fn main() {
     let lage = std::env::args().nth(1).unwrap_or("varld".into());
@@ -44,6 +48,6 @@ fn main() {
         "nod" => nod::Nod::ny(&arg("--hjarta").expect("--hjarta adress:port"), tal("--port", 0), &arg("--publik").unwrap_or_default(), &arg("--intern").unwrap_or("127.0.0.1".into())).kor(evigt),
         "revision" => { let db = rusqlite::Connection::open(&fil).unwrap(); match bok::Bok::revision(&db) { Ok((n, k)) => println!("Boken stämmer: {n} händelser, {k} konton"), Err(e) => { println!("FEL: {e}"); std::process::exit(1) } } }
         "robot" => robot::huvud(),
-        _ => { eprintln!("server varld [--port 7777] [--fil min.varld] [--noder 1] [--tak N] [--ingen-import]\nserver hjarta | nod --hjarta adress:port | revision --fil X | robot ..."); std::process::exit(2) }
+        _ => { eprintln!("server varld [--port 7777] [--fil min.varld] [--noder 1] [--publik adress] [--tak N] [--import | --ingen-import]\nserver hjarta | nod --hjarta adress:port | revision --fil X | robot ..."); std::process::exit(2) }
     }
 }

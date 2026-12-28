@@ -39,7 +39,7 @@ pub struct Hjarta {
     saml: Samhalle, klaner: BTreeMap<u32, Klan>, baser: Vec<Bas>, bud: BTreeMap<u64, Bud0>, vagnar: HashMap<u64, (Vagn0, Instant)>,
     ko: Receiver<H>, udp: UdpSocket, lankar: HashMap<u64, (Lank, SocketAddr, Option<u64>)>, ut: Vec<(u32, FranHjarta)>, start: Instant, bas: f64, nr: u64, grupper: HashMap<u32, Vec<u64>>, andrat: HashSet<&'static str>, baser_nya: bool, karta_ny: bool, pub ops: u64,
 }
-const KLANPRIS: u32 = 60;
+pub const KLANPRIS: u32 = 60;
 
 pub fn hash_nyckel(s: &str) -> String { use sha2::{Digest, Sha256}; Sha256::digest(s.as_bytes()).iter().map(|b| format!("{b:02x}")).collect() }
 pub fn giltigt_namn(s: &str) -> bool { let n = s.chars().count(); (2..=16).contains(&n) && s.chars().all(|c| c.is_alphanumeric() || c == '-' || c == ' ') && s.trim() == s && !s.contains("  ") && s.chars().any(|c| c.is_alphabetic()) }
@@ -233,7 +233,7 @@ impl Hjarta {
                     if !self.val.importera { return Err("import_av"); }
                     let x: Export = serde_json::from_slice(&b).map_err(|_| "fel_fil")?;
                     d.mer = JagMer { namn: namn.into(), folk: x.mer.folk.min(3), valt: x.mer.valt, fron: x.mer.suckar.len().min(crate::innehall::suckar().len()) as u16, suckar: x.mer.suckar, tam: x.mer.tam, klarat: x.mer.klarat, ..Default::default() };
-                    d.mer.suckar.sort(); d.mer.suckar.dedup(); d.mer.fron = d.mer.suckar.len() as u16 + x.bonus.min(60);
+                    let sista = crate::innehall::suckar().len(); d.mer.suckar.retain(|n| (*n as usize) < sista); d.mer.suckar.sort(); d.mer.suckar.dedup(); d.mer.fron = d.mer.suckar.len() as u16 + x.bonus.min(60);
                     saker = x.mer.saker.into_iter().filter(|s| s.0.giltig()).map(|s| (s.0, s.1.min(100_000))).collect();
                     if d.mer.valt { let b = by(d.mer.folk as usize); d.pos = vec3(b.x + 5.0, hojd(b.x + 5.0, b.y + 6.0) + 0.5, b.y + 6.0); }
                 }

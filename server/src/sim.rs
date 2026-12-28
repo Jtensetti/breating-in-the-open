@@ -906,6 +906,7 @@ impl Sim {
     fn dog(&mut self, e: &mut Varelse, av: Option<u64>) {
         e.hp = 0.0; e.liv = 0.0;
         self.handelse(e.rum, e.k.pos, e.id, Hande::Dog { alias: 0 });
+        if e.sort.bygge() { self.op.push(Op::ByggeHp { klan: e.stat.klanid, id: e.id, hp: 0.0, av: av.unwrap_or(0) as u32 }); }
         if e.vagn() { self.op.push(Op::VagnSlut { vagn: e.id, av: Some(av.unwrap_or(0)) }); return; }
         if e.sort.bygge() { return; }
         if e.rum == 0 && e.id >> 63 == 1 { self.dod_till.insert(e.id, self.tid + if e.maxhp > 300.0 { 240.0 } else { 90.0 }); }
