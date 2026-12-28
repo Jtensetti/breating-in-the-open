@@ -7,6 +7,7 @@ mod streaming;
 mod sightlines;
 mod kit;
 mod smedja;
+mod warning;
 mod verktyg;
 mod bygg; mod effekter; mod modeller; mod rita; mod terrang;
 use crate::effekter::{Moln, elfarg};
@@ -29,11 +30,9 @@ use std::rc::Rc;
 
 fn warning_shape(form: Form) -> (f32, f32) {
     match form {
-        Form::Kon { r, halv } => (r, halv),
-        Form::Cirkel { r } => (r, std::f32::consts::PI),
-        // A ground shock hits the entire disc, including contact. The server
-        // measures the distance to the edge of the player in strid::i_form.
-        Form::Ring { r } => (r + Sort::Spelare.def().r, std::f32::consts::PI),
+        // strid::i_form tests distance to the edge of the player.
+        Form::Kon { r, halv } => (r + Sort::Spelare.def().r, halv),
+        Form::Cirkel { r } | Form::Ring { r } => (r + Sort::Spelare.def().r, std::f32::consts::PI),
         Form::Strale { r } => (r, 0.025),
         Form::Skott { .. } => (3.0, 0.12),
     }
@@ -623,7 +622,8 @@ impl Varldsvy {
                 let nyckel = nyckel % 1000;
                 match nyckel { 0..=99 => modeller::manniska(nyckel as usize / 3, nyckel as usize % 3), 100..=199 => modeller::vapen((nyckel - 100) as usize / 3, (nyckel - 100) as usize % 3), 200 => modeller::vinge(niva), 201 => modeller::surfskold(), 202 => modeller::berg(), 203 => modeller::rocka(), _ => modeller::varelse(Sort::fran((nyckel - 300) as u8)) }
             });
-            let mut rot = self.rot(); let g = Grupp::ny(&mut rot, &rita::nat(&n), self.figur_mat.as_ref().unwrap(), true); self.grupper.insert(nyckel, g);
+            let mut rot = self.rot(); let casts = !matches!(nyckel, 956..=957 | 960..=963 | 966..=972);
+            let g = Grupp::ny(&mut rot, &rita::nat(&n), self.figur_mat.as_ref().unwrap(), casts); self.grupper.insert(nyckel, g);
         }
         self.grupper.get_mut(&nyckel).unwrap()
     }
@@ -681,6 +681,7 @@ impl Varldsvy {
         self.visade.retain(|i, _| *i == s.id || s.andra.contains_key(i));
         let ids: Vec<u64> = s.andra.keys().copied().collect();
         let mut varn: Vec<(Form, Vec3, f32, f32)> = vec![];
+        let mut raid = Vec::new();
         for id in ids {
             let g = &s.andra[&id]; let so = g.ser.sort; let mal = g.r.pos + g.fart.clamp_length_max(if g.r.lage() == Lage::Glid { 54. } else { 26. }) * nu_ms(g);
             let v = self.visade.entry(id).or_insert(Visad { pos: g.r.pos, yaw: g.r.yaw, fas: (id % 628) as f32 / 100.0, gang: 0.0, traffad: -1.0, stor: g.ser.sort.boss(), arbete: 0., bruk: false, redskap: 0, slag: 0.0, sista_attack: None, dold: false });
@@ -702,7 +703,7 @@ impl Varldsvy {
             if orrek { pose = 10.; }
             let boss_kna = so == Sort::Urandan && g.r.flaggor & flagga::STEL != 0; if boss_kna { pose = 9.0; fl -= 16.0; }
             let mut hand = 0.0; let mut prog = 0.0;
-            let mut orrek_attack = None;
+            let mut raid_attack = None;
             if let Some((a, kvar)) = g.r.attack() {
                 if so == Sort::Spelare || so == Sort::Foljare || so.def().attacker.is_empty() {
                     hand = 1.0 + (a % 3) as f32;
@@ -712,10 +713,10 @@ impl Varldsvy {
                     hand = 4.0;
                     prog = 1.0 - (kvar / at.sikta).clamp(0.0, 1.0);
                     if g.ser.fientlig || matches!(so.def().lag, Lag::Vild) {
-                        if so == Sort::Slaggfadern {
-                            if !orrek && g.r.hp > 0. { orrek_attack = Some(at.form); }
-                        } else {
-                            varn.push((at.form, v.pos, g.r.yaw, prog));
+                        if so.boss() {
+                            if !orrek && !boss_kna && g.r.hp > 0. { raid_attack = Some(at.form); }
+                        } else if g.r.hp > 0. {
+                            varn.push((at.form, g.r.pos, g.r.yaw, prog));
                         }
                     }
                 }
@@ -727,9 +728,9 @@ impl Varldsvy {
             let val = matches!(so, Sort::Spelare | Sort::Foljare).then_some((verktyg, hand == 7.));
             if g.ser.rider.is_some() { pose = 8.0; }
             let (p, yaw, fas, gang, dold) = (v.pos, v.yaw, v.fas, v.gang, v.dold); let egen = pose + prog.clamp(0.0, 0.97); let fl = fl + 64.0 * hand; let hp = g.r.hp;
-            if let Some(form) = orrek_attack {
+            if let Some(form) = raid_attack {
                 // Place the strike at the reported position, independent of body interpolation.
-                self.warn_orrek(form, g.r.pos, g.r.yaw, prog, &mut varn);
+                self.warn_raid(s, so, (form, g.r.pos, g.r.yaw, prog), &mut raid);
             }
             if dold || (hp <= 0.0 && !orrek && !matches!(so, Sort::Spelare | Sort::Foljare)) { continue; }
             n += 1;
@@ -795,21 +796,26 @@ impl Varldsvy {
         if matches!(s.rum, Rum::Varld) && !ar_under(mitt.y) { for (i, (vad, p, _, rot)) in vandrare(s.tid()).into_iter().enumerate() { if p.distance(mitt) > 1300.0 { continue; } let yaw = -rot + if vad == Vandrare::Berg { std::f32::consts::PI } else { std::f32::consts::PI }; let k = if vad == Vandrare::Berg { 202 } else { 203 }; let fas = ((s.tid() * if k == 202 { 0.55 } else { 0.9 } + i as f64) % std::f64::consts::TAU) as f32; self.grupp(k).lagg(p, yaw, 1.0, [1.0, 1.0, 1.0, 0.5], [fas, if k == 202 { 0.35 } else { 1.0 }, 0.0, 0.0]); } }
         self.antal_figurer = n;
         for g in self.grupper.values_mut() { g.skicka(); }
-        self.varningar(s, &varn);
+        self.varningar(s, &varn, &raid);
     }
     /// Varje attack ritas på marken innan den träffar. Formen fylls när det är dags.
-    fn varningar(&mut self, s: &Session, v: &[(Form, Vec3, f32, f32)]) {
+    fn varningar(&mut self, s: &Session, v: &[warning::Strike], raid: &[warning::Strike]) {
         let Some(mut nod) = self.varning.clone() else { return };
-        if v.is_empty() { nod.set_visible(false); return; }
+        if v.is_empty() && raid.is_empty() { nod.set_visible(false); return; }
         let f = |x: i32, z: i32| s.falt.get(&(x, z)).copied(); let b = |_: u32| false; let o = s.omgivning(&[], &f, &b);
         let (mut p, mut c) = (vec![], vec![]);
-        for &(form, m, yaw, prog) in v.iter().take(24) {
+        // A nearby crowd cannot displace a raid tell. In rooms split
+        // the footprint at water, ice and climbable ledges.
+        for &hit @ (form, m, yaw, prog) in raid.iter().chain(v.iter().take(24)) {
+            if let Rum::Instans(room) = &s.rum
+                && warning::floor(room, &o, hit, &mut p, &mut c) { continue; }
             let (r, halv) = warning_shape(form);
             let n = if matches!(form, Form::Ring { .. }) { 56 } else if halv > 1.0 { 28 } else { 12 };
             let k = if r > 15.0 { 14 } else { 6 };
             let q = |i: usize, j: usize| { let a = yaw - halv + 2.0 * halv * i as f32 / n as f32; let d = r * j as f32 / k as f32; let w = if matches!(form, Form::Strale { .. }) { 0.35 } else { 0.0 }; let sid = vec2(yaw.cos(), -yaw.sin()) * w * (i as f32 / n as f32 * 2.0 - 1.0); let x = m.x + a.sin() * d + sid.x; let z = m.z + a.cos() * d + sid.y; vec3(x, o.mark(vec3(x, m.y, z)).max(o.vatten(vec3(x, m.y, z))).clamp(m.y - 3.0, m.y + 3.0) + 0.12, z) };
             for i in 0..n { for j in 0..k { let (u0, u1) = (j as f32 / k as f32, (j + 1) as f32 / k as f32); let kant = |i: usize| if halv > 3.0 { 0.0 } else { (i as f32 / n as f32 * 2.0 - 1.0).abs() }; for (a, b, u) in [(i, j, u0), (i + 1, j, u0), (i + 1, j + 1, u1), (i, j, u0), (i + 1, j + 1, u1), (i, j + 1, u1)] { p.push(q(a, b)); c.push([u, kant(a), 0.0, prog]); } } }
         }
+        if p.is_empty() { nod.set_visible(false); return; }
         nod.set_mesh(&rita::yta(&p, None, &c, None)); nod.set_visible(true);
     }
     /// Is, våta fläckar och bränd mark.

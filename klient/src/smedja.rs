@@ -8,6 +8,9 @@ use karna::{Vec3, vec3};
 use std::f32::consts::{FRAC_PI_2, TAU};
 
 mod crucible;
+mod sparks;
+mod tells;
+mod charge;
 
 pub const VAGN: u32 = 950;
 pub const BROMS: u32 = 951;
@@ -39,6 +42,9 @@ pub fn nat(k: u32) -> Option<Nat> {
         KNUT => knut(&mut b),
         LUCKA => lucka(&mut b),
         LINA => rep(&mut b, 0.022),
+        960..=965 => return tells::mesh(k),
+        966..=969 => return sparks::mesh(k),
+        970..=972 => return charge::mesh(k),
         _ => return crucible::mesh(k),
     }
     Some(b.nat)

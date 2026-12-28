@@ -41,6 +41,16 @@ In the Crucible the low arcs rise to the 0.7 m ground-shock threshold. Two tall 
 
 The [geometry tests](../klient/src/smedja/crucible.rs) compare the projected area against actual hit rules, including the player radius, heading, jump height, attack timing, the required number of hands and loss of pressure. Both earlier large parties took 36 falls in the Crucible. A headless run exercises the rules. It cannot establish how well a player can read the warning.
 
+### Reading the other four raids
+
+Look at the ground before the blow. The [Icefather](../klient/src/smedja/tells.rs) shears off low plates of rime for a shock. A rank of taller needles frames his cleave. From beneath the First Breath, layered stone lifts into shelves or arches. The [Sparkmother](../klient/src/smedja/sparks.rs) casts seven links around the outside of her discharge. A tall bank of glowing seed heads folds in on either side of the Emberborn’s sweep.
+
+For a projectile, [opposed points](../klient/src/smedja/charge.rs) contract at the launch height. The server chooses a direction on release, so the floor no longer promises a particular line of fire. A received death event for the current route clears the outgoing attack on that body. Sound and particles still have a location. Loss of that event can still leave the last snapshot on screen until visibility updates.
+
+The [floor mesh](../klient/src/warning.rs) follows the reported position and clips to each three-metre room tile. It splits pools again at two-metre material boundaries. A ground shock passes above a settled swimmer. Freeze part of the water and someone standing on the patch can be hit. A low wall also clears a shock, but a tall sweep can reach its top. The warning describes where a person standing or swimming steadily would be hit. Jumping, climbing and rolling change the outcome.
+
+The client tests compare 8,904 projected points on the final triangles against the hit function in the five arenas. They also check a partly frozen pool, a climbable wall and the full height of each attack. The projection uses a polygon with under a centimetre of chord error. These source results postdate archive 32. Test in motion, with the camera close, in crowds, at reduced graphics and with different colour settings. The trials below cover earlier builds.
+
 ### Jumping the shock
 
 The [companion decisions](../karna/src/hjarna.rs) used to start a jump with less than 0.20 seconds of warning left. A ground shock strikes while the body is still rising. With a fixed 100 ms round trip, all nine combinations of snapshot and decision phase were hit. Starting at 0.50 instead cleared all nine at 0, 100 and about 167 ms. The companion releases the jump after leaving the ground so the wing stays folded. Retreat still starts in the last 0.20 seconds. Human controls, attack timing, damage, geometry and vent requirements are unchanged.

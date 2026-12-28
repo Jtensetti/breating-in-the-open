@@ -73,7 +73,27 @@ Client                                   1205/1205
 Foundry crew                                11/11
 Restore archive 12 into a fresh home           5/5
 Both databases passed integrity checks. The original profile remained unchanged.
-The full four-pillar run started at 22:37:52 local time. No result implied here.
+The full four-pillar run started at 22:37:52 and passed at 22:54:27 local time.
+995.2 wall seconds, 4x fixed-step play, no observed falls, loopback only.
+Selected time stamps from the game log (whole wall seconds)
+    18 arrived at Old Kettle
+    80 cleared The Bellfoundry
+   147 cleared The Crucible of Kharoven
+   341 cleared The Sea That Swallowed Heaven
+   513 cleared The Court of Hollow Kings
+   672 cleared The Mother of Thunder
+   791 forged and equipped Plain Ward Armour
+   792 forged and equipped Plain Ward Hammer
+   794 forged and equipped Fine Ward Armour
+   796 the Rift is open
+   854 entered The Underfold
+   990 cleared The Last Exhalation
+   994 THE FIRST BREATH IS FREE. Sighs 0, hearts 4.
+PLAYTHROUGH COMPLETE
+Separate Crucible journey, 314.3 wall seconds       20/20
+Separate four home villages, 167.8 wall seconds    39/39
+The fall count covers the test traveller only. Different worlds and combat
+conditions prevent attributing the result to one specific code change.
 
 Group runs on the release server from the jump revision, outside the ZIP.
 Same 100 ms delay setting, 2% packet loss and --tid 600 for every run.
@@ -94,3 +114,15 @@ runs had 36 falls each. These are individual samples, not matched random seeds.
 The source suite passed 267 Rust tests on the jump revision. Subsequent
 source changes add a vent confirmation guard and the quarry crossing test.
 107 core tests passed after these changes. They postdate the archive.
+
+Archive 32 | 7741793776231848b8977cc97d725e7f21a5313d
+SHA256 c966c6e0d2fca45cc0614c77f7144475856ed3185660f2ef138164243f6fc9b9
+The universal Mac archive passed signature and payload checks. Local signing.
+Includes the delayed vent acknowledgement change and the Old Kettle alarm.
+Headless source scene, 113 poses checked per arm, no camera or audio output
+Pan rim gap at contact 0.00002 m, minimum 0.00002 m, bowl 0.01492 m, rest 0.2738 m
+Alarm lip gap at contact 0.00002 m, minimum 0.00002 m, rest 0.5350 m
+Alarm audio requests · pan 1 · bell 1
+The offline audit accepted two earlier synthetic market saves with 12 resource
+operations each, including a cracked delivery. This is separate from the
+two-character return through the menu, queued after the archive 31 suite.

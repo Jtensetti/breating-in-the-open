@@ -55,6 +55,13 @@ impl Grupp {
         Grupp { mm, nod, buf: vec![], tak: 0 }
     }
     pub fn lagg(&mut self, p: Vec3, yaw: f32, s: f32, farg: [f32; 4], egen: [f32; 4]) { plats(&mut self.buf, p, yaw, s); self.buf.extend(farg); self.buf.extend(egen); }
+    /// Independent vertical scale keeps a strike's height correct over
+    /// uneven ground without moving its horizontal boundaries.
+    pub fn place_upright(&mut self, p: Vec3, yaw: f32, width: f32, height: f32, colour: [f32; 4], pose: [f32; 4]) {
+        let start = self.buf.len();
+        self.lagg(p, yaw, width, colour, pose);
+        self.buf[start + 5] = height;
+    }
     pub fn skicka(&mut self) {
         let n = self.buf.len() / TAL;
         if n > self.tak { self.tak = n.next_power_of_two().max(8); self.mm.set_instance_count(self.tak as i32); }

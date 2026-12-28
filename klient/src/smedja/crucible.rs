@@ -73,7 +73,7 @@ fn floats(m: &Mote, mut emit: impl FnMut(u32, Vec3)) {
     }
 }
 
-type Warning = (Form, Vec3, f32, f32);
+use crate::warning::Strike as Warning;
 
 fn strike(
     (form, origin, yaw, progress): Warning,
@@ -83,12 +83,11 @@ fn strike(
     // i_form subtracts the target radius before checking range. The floor
     // represents a standing player's feet. Vertical clearance differs sharply.
     let body = Sort::Spelare.def().r;
-    let mut mark = |f| floor.push((f, origin, yaw, progress));
+    crate::warning::project((form, origin, yaw, progress), floor);
     let direction = |a: f32| vec3(a.sin(), 0., a.cos());
     let scale = 0.64 + 0.36 * progress;
     match form {
         Form::Ring { .. } => {
-            mark(form);
             let (reach, _) = crate::warning_shape(form);
             for (radius, count) in [(3.7, 8), (reach - 0.2, 26)] {
                 for i in 0..count {
@@ -98,9 +97,6 @@ fn strike(
             }
         }
         Form::Kon { r, halv } => {
-            mark(Form::Kon { r: r + body, halv });
-            // The very centre also hits behind Orrek, whatever his facing.
-            mark(Form::Cirkel { r: body + 0.3 });
             for side in [-1., 1.] {
                 let a = yaw + side * (halv - 0.07);
                 for i in 0..5 {
@@ -109,7 +105,7 @@ fn strike(
                 }
             }
         }
-        _ => mark(form),
+        _ => {},
     }
 }
 
@@ -118,12 +114,33 @@ impl crate::Varldsvy {
         floats(m, |key, p| self.grupp(key).lagg(p, 0., 1., VIT, STILL));
     }
 
-    pub(crate) fn warn_orrek(
-        &mut self, form: Form, p: Vec3, yaw: f32, progress: f32, floor: &mut Vec<Warning>,
+    pub(crate) fn warn_raid(
+        &mut self, session: &karna::session::Session, sort: Sort, hit: Warning, floor: &mut Vec<Warning>,
     ) {
-        strike((form, p, yaw, progress), floor, |key, at, angle, scale| {
-            self.grupp(key).lagg(at, angle, scale, VIT, STILL);
-        });
+        let (form, p, yaw, progress) = hit;
+        if matches!(form, Form::Skott { .. }) {
+            // The target can still move. The server aims only on release.
+            super::charge::emit(sort, p, progress, |key, at, heading, scale| {
+                self.grupp(key).lagg(at, heading, scale, VIT, STILL);
+            });
+            return;
+        }
+        let field = |x, z| session.falt.get(&(x, z)).copied();
+        let o = session.omgivning(&[], &field, &|_| false);
+        let place = |key, at, angle, scale| {
+            if let Some((foot, height)) = crate::warning::anchor(&o, hit, at, scale) {
+                self.grupp(key).place_upright(foot, angle, scale, height, VIT, STILL);
+            }
+        };
+        if sort == Sort::Slaggfadern {
+            strike(hit, floor, place);
+        } else {
+            crate::warning::project(hit, floor);
+            match sort {
+                Sort::Isfadern | Sort::Urandan => super::tells::emit(sort, form, p, yaw, progress, place),
+                _ => super::sparks::emit(sort, form, p, yaw, progress, place),
+            }
+        }
     }
 }
 
@@ -245,8 +262,9 @@ mod tests {
     }
 
     #[test]
-    fn crucible_details_have_valid_glowing_surfaces() {
-        for key in [ARC, BLADE, CALL, DRAW] {
+    fn raid_details_have_valid_glowing_surfaces() {
+        for key in (ARC..=963).chain(966..=972) {
+            assert!(crate::kit::nat(key).is_none() && crate::verktyg::nat(key).is_none());
             let n = super::super::nat(key).unwrap();
             assert!(n.p.iter().all(|p| p.is_finite()));
             assert!(n.n.iter().all(|p| p.is_normalized()));

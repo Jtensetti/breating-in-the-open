@@ -18,6 +18,18 @@ struct Vag { adr: SocketAddr, lank: Lank, alias: HashMap<u32, u64>, slut: Option
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Fas { Loggar, Kopplar, Inne, Nekad }
 pub struct Granne { pub ser: Ser, pub r: Rorelse, pub sedd_ms: u64, pub fart: Vec3 }
+
+// Visibility is sampled before combat. A killed attacker may have no further
+// movement record before Borta, but its final position still anchors the sound
+// and particles. Keep the alias so future snapshots can update the body.
+fn fallen_attacker(route: &Vag, nearby: &mut HashMap<u64, Granne>, alias: u32) {
+    let Some(g) = route.alias.get(&alias).and_then(|id| nearby.get_mut(id)) else { return };
+    if g.ser.alias != alias || g.ser.sort.def().attacker.is_empty() { return; }
+    g.r.hp = 0.;
+    g.r.flaggor &= !(3 << bitar::ATTACK);
+    g.r.fas &= bitar::VERKTYG;
+}
+
 pub struct Session {
     origin: u8,
     pub journal: crate::uppdrag::Journal,
@@ -142,6 +154,12 @@ impl Session {
                 self.vmer = *v;
             }
             TillKlient::Nej(s) => { if self.fas == Fas::Loggar { self.fas = Fas::Nekad; self.nekad = s.clone(); } self.ut.push(TillKlient::Nej(s)); }
+            TillKlient::Hande(h @ Hande::Dog { alias }) => {
+                if senast && alias != 0 && let Some(route) = self.vag.last() {
+                    fallen_attacker(route, &mut self.andra, alias);
+                }
+                self.ut.push(TillKlient::Hande(h));
+            }
             x => self.ut.push(x),
         }
     }
@@ -193,5 +211,46 @@ impl Session {
         let extra = self.hinder();
         let (f, b) = (|x: i32, z: i32| self.falt.get(&(x, z)).copied(), |id: u32| self.borta.contains(&id));
         h.tank(&Sinnen { id: self.id, mote: self.mote.as_ref(), jag: &self.jag, sedda: &sedda, o: &self.omgivning(&extra, &f, &b) }, dt)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::data::Sort;
+
+    #[test]
+    fn death_ends_only_the_matching_windup_before_visibility_removal() {
+        let route = Vag {
+            adr: SocketAddr::from(([127, 0, 0, 1], 0)),
+            lank: Lank::ny(1, 0),
+            alias: HashMap::from([(5, 42), (6, 43), (7, 42)]),
+            slut: None,
+        };
+        let body = |alias, id| {
+            let sort = Sort::Isfadern;
+            let pos = Vec3::new(8., 1., 3.);
+            let ser = Ser {
+                alias, id, sort, namn: String::new(), lag: sort.def().lag, drakt: 0, vapen: 0,
+                rider: None, klan: String::new(), grupp: 0, markt: false, fientlig: true, pos,
+            };
+            let r = Rorelse {
+                alias, pos, hp: 1., flaggor: (2 << bitar::ATTACK) | (1 << bitar::SPARR),
+                fas: 12, ..Default::default()
+            };
+            Granne { ser, r, sedd_ms: 10, fart: Vec3::ZERO }
+        };
+        let mut nearby = HashMap::from([(42, body(5, 42)), (43, body(6, 43))]);
+        let alive = nearby[&42].r;
+        assert!(alive.attack().is_some());
+        for alias in [7, 88] { fallen_attacker(&route, &mut nearby, alias); }
+        assert_eq!(nearby[&42].r, alive);
+        fallen_attacker(&route, &mut nearby, 5);
+        let dead = nearby[&42].r;
+        assert_eq!(dead.attack(), None);
+        assert_eq!(dead.hp, 0.);
+        assert_eq!((dead.alias, dead.pos, dead.sparr()), (5, alive.pos, alive.sparr()));
+        assert!(nearby[&43].r.attack().is_some());
+        assert_eq!(route.alias[&5], 42);
     }
 }
