@@ -1,0 +1,147 @@
+Veyr | Stage 2 results | 28 December 2026
+Mac archive 28 | 46b29a9492553f59b76cebecd7ea9549aab04795
+SHA256 e96f35a76e92624738c1747cad2a15be325c58a4abd04eb27d4c9ae9b2860814
+Godot 4.8 | Apple A18 Pro | Apple Silicon runtime | Intel slice unplayed
+The app is locally signed. The ZIP was unpacked and verified separately.
+
+Selected automated results from the packaged game
+These tests run without a display and use temporary profiles. Archive 27 at
+b1ce363943e2f34d37af1162ae66ed1922f011dd passed 1,345 primary checks,
+69 expedition checks, 5 upgrade checks and the complete journey.
+Archive 28 changes visual presentation and adds an optional timing probe.
+Concurrent suites on archive 28 produced these failures.
+  Client 1203/1205. Bellows cooldown and sound missing at observation.
+  Reedle. Water supply unchanged after a single press.
+  Leth. No login observed after the initial return from The Flour Vault.
+Separate fresh profiles on the same archive with unchanged checks
+  CLIENT DONE: 1205 of 1205 checks
+  ORIGINS DONE: 39 of 39 checks
+The repeats do not explain all of the earlier failures.
+
+[   9 s] PACE walk 4.93 km/h over 8.25 m in 6.02 game s
+[  12 s] PACE jog 8.99 km/h over 14.99 m in 6.00 game s
+[  14 s] PACE sprint 22.85 km/h over 15.91 m in 2.51 game s
+[  15 s] PACE exhaustion after 5.99 game s at (-52.13451, 12.73465, 610.633)
+PACE DONE: 8 of 8 checks
+JOURNAL DONE: 22 of 22 checks
+TOOLS DONE: 9 of 9 checks
+HEARTH DONE: 6 of 6 checks
+HAV DONE: 6 of 6 checks
+NORTH DONE: 3 of 3 checks
+JOURNEY DONE: 20 of 20 checks
+RETURN DONE: 5 of 5 checks
+Same world, character, seeds and balances. Both integrity checks passed.
+
+Expeditions | 69/69
+  ok  reopened indoors with the traded goods
+ISLANDER DONE: 9 of 9 checks
+  ok  reached the eastern bank
+HAV DONE: 4 of 4 checks
+  ok  crossed on fire alone while the grates were quiet
+  ok  returned unpledged to the same bridge
+HEARTH DONE: 9 of 9 checks
+[ 327 s] reopened (-1344.0, 2328.0) · before (-1340.918, 8.0, 2328.83) · after (-1340.918, 8.0, 2328.83) · ID 1
+[ 441 s] reopened (0.0, 2688.0) · before (-3.250472, 8.0, 2687.121) · after (-3.250472, 8.0, 2687.121) · ID 1
+COAST route 5628 m · 36 distinct 128 m squares · 1725 server samples
+COAST travel 5596.0 m in 1705.2 game s and 426.5 wall s over 86 legs
+CLIENT peak tiles 378 · collision chunks 87 · pending jobs 12
+SERVER peak active cells 36 · populated cells 36 · collision chunks 265
+COAST DONE: 12 of 12 checks
+  ok  the roost explains the missing pie
+  ok  Joby paid the same traveller
+DETOUR DONE: 35 of 35 checks
+
+Full journey | 1,135.3 wall seconds, local world at 4x
+[  21 s] arrived at Old Kettle
+[  80 s] cleared The Bellfoundry
+[ 135 s] fell at (31.81703, 0.528843, 26.35696)
+[ 145 s] cleared The Crucible of Kharoven
+[ 319 s] cleared The Sea That Swallowed Heaven
+[ 495 s] cleared The Court of Hollow Kings
+[ 651 s] cleared The Mother of Thunder
+[ 770 s] forged and equipped Plain Ward Armour
+[ 771 s] forged and equipped Plain Ward Hammer
+[ 773 s] forged and equipped Fine Ward Armour
+[ 775 s] forged and equipped Fine Ward Hammer
+[ 831 s] entered The Underfold
+[ 902 s] fell at (9.759368, -644.1931, -792.9952)
+[ 979 s] fell at (3.464444, -683.1639, -910.7771)
+[1024 s] fell at (-8.62003, -606.1653, -549.2908)
+[1112 s] fell at (42.69813, 0.520539, 24.6151)
+[1126 s] cleared The Last Exhalation
+[1130 s] THE FIRST BREATH IS FREE. Sighs 0, hearts 4. Network limited to 127.0.0.1
+PLAYTHROUGH COMPLETE
+
+Same server on the feature branch | Separate loopback workloads
+1,100 clients, four workers, 560 assigned to combat, 35 s.
+Steady minimum 1,100. Median 420 near the combat site. Longest gap 370 ms.
+1,658 worker transfers. 330 trades. 834 market visits.
+0 dropped ticks. 1,100 inventories matched. Ledger audit passed.
+600 clients, three workers, 260 assigned to combat, five forced replacements, 45 s.
+Minimum 416 while reconnecting. Longest gap 2,539 ms. 1,013 reconnects.
+2,834 transfers. 182 trades. 626 market visits. 600 final inventories matched.
+Ledger audit passed. These trials used the same server as archive 27.
+
+Groups | 100 ms delay setting, 2% packet loss | 16/16 cleared
+Dungeon or raid                 Players + companions   Seconds  Falls  RTT ms
+The Bellfoundry                     1 + 4               112      0     176
+The Bellfoundry                     5 + 0               111      0     175
+The House That Walks                5 + 0               124      0     167
+The Blind Menagerie                 5 + 0                60      0     177
+The Last Lantern                    5 + 0                61      0     169
+The Crucible of Kharoven            1 + 8                86      1     167
+The Crucible of Kharoven            8 + 0               185     36     167
+The Crucible of Kharoven           16 + 0               154     36     177
+The Sea That Swallowed Heaven       8 + 0                49      2     167
+The Sea That Swallowed Heaven      16 + 0                43      2     170
+The Court of Hollow Kings           8 + 0                37      1     171
+The Court of Hollow Kings          16 + 0                47      6     168
+The Mother of Thunder               8 + 0                51      1     167
+The Mother of Thunder              16 + 0                67      6     180
+The Last Exhalation                 8 + 0                91      8     179
+The Last Exhalation                16 + 0                93     20     172
+
+Camera study | graphical test build from the same revision
+Dedicated app names and fresh profiles, regular camera and movement controls.
+1280 x 720, Compatibility, quality 1, view distance 1.
+Inspection run. Stops, turns and image readbacks excluded from draw intervals.
+Not every segment received draw callbacks. Missing data are not zeroes.
+FRAME TIME Old Kettle to 70 m (1280.0, 720.0) quality 1 view distance 1 · 1150 frames · median 15.3 ms · p95 24.5 ms · 59.5 fps
+FRAME TAIL Old Kettle to 70 m p99 27.7 ms worst 498.1 ms
+FRAME TIME Old Kettle to 104 m (1280.0, 720.0) quality 1 view distance 1 · 519 frames · median 14.8 ms · p95 22.7 ms · 64.4 fps
+FRAME TAIL Old Kettle to 104 m p99 26.1 ms worst 43.6 ms
+FRAME TIME Old Kettle to 130 m (1280.0, 720.0) quality 1 view distance 1 · 713 frames · median 17.5 ms · p95 24.3 ms · 57.0 fps
+FRAME TAIL Old Kettle to 130 m p99 32.5 ms worst 118.2 ms
+FRAME TIME Old Kettle to 208 m (1280.0, 720.0) quality 1 view distance 1 · 48 frames · median 23.7 ms · p95 35.5 ms · 42.0 fps
+FRAME TAIL Old Kettle to 208 m p99 51.0 ms worst 51.0 ms
+FRAME TIME Old Kettle to 360 m (1280.0, 720.0) quality 1 view distance 1 · 67 frames · median 16.1 ms · p95 26.1 ms · 51.0 fps
+FRAME TAIL Old Kettle to 360 m p99 200.2 ms worst 200.2 ms
+FRAME TIME Old Kettle to 372 m (1280.0, 720.0) quality 1 view distance 1 · 6 frames · median 13.9 ms · p95 27.7 ms · 59.9 fps
+FRAME TAIL Old Kettle to 372 m p99 27.7 ms worst 27.7 ms
+
+Uninterrupted run. The window was out of focus for most of this test.
+ROLLING start 13.612 s · focused=false
+ROLLING process_frame leg 1 to 70 m · 2664 intervals · median 6.9 ms · p95 7.5 ms · p99 8.9 ms · worst 1550.6 ms
+ROLLING process_frame leg 2 to 104 m · 946 intervals · median 6.9 ms · p95 21.8 ms · p99 26.0 ms · worst 32.0 ms
+ROLLING process_frame leg 3 to 130 m · 1094 intervals · median 6.1 ms · p95 23.1 ms · p99 27.9 ms · worst 58.2 ms
+ROLLING process_frame leg 4 to 170 m · 1052 intervals · median 6.5 ms · p95 23.4 ms · p99 27.4 ms · worst 70.6 ms
+ROLLING process_frame leg 5 to 208 m · 1440 intervals · median 6.9 ms · p95 22.3 ms · p99 27.2 ms · worst 37.6 ms
+ROLLING process_frame leg 6 to 235 m · 784 intervals · median 6.6 ms · p95 23.5 ms · p99 29.1 ms · worst 49.7 ms
+ROLLING process_frame leg 7 to 256 m · 929 intervals · median 6.8 ms · p95 23.4 ms · p99 27.4 ms · worst 89.7 ms
+ROLLING process_frame leg 8 to 300 m · 1198 intervals · median 6.8 ms · p95 23.8 ms · p99 27.9 ms · worst 147.2 ms
+ROLLING process_frame leg 9 to 360 m · 1966 intervals · median 6.9 ms · p95 24.3 ms · p99 28.0 ms · worst 146.4 ms
+ROLLING process_frame leg 10 to 372 m · 355 intervals · median 5.8 ms · p95 21.4 ms · p99 24.8 ms · worst 27.2 ms
+ROLLING GAP process_frame leg 1 at 30.981 s · 1550.6 ms · focused=true
+ROLLING GAP process_frame leg 8 at 100.156 s · 147.2 ms · focused=false
+ROLLING GAP process_frame leg 9 at 105.183 s · 146.4 ms · focused=false
+ROLLING GAP process_frame leg 9 at 114.411 s · 126.5 ms · focused=false
+ROLLING post_draw leg 1 to 70 m · 15 intervals · median 21.5 ms · p95 64.4 ms · p99 64.4 ms · worst 64.4 ms
+ROLLING post_draw leg 2 to 104 m · unavailable (no intervals)
+ROLLING post_draw leg 3 to 130 m · unavailable (no intervals)
+ROLLING post_draw leg 4 to 170 m · unavailable (no intervals)
+ROLLING post_draw leg 5 to 208 m · unavailable (no intervals)
+ROLLING post_draw leg 6 to 235 m · unavailable (no intervals)
+ROLLING post_draw leg 7 to 256 m · unavailable (no intervals)
+ROLLING post_draw leg 8 to 300 m · unavailable (no intervals)
+ROLLING post_draw leg 9 to 360 m · unavailable (no intervals)
+ROLLING post_draw leg 10 to 372 m · unavailable (no intervals)

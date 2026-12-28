@@ -114,7 +114,31 @@ def macho(f, library):
     require({(0x01000007, 3), (0x0100000C, 0)} <= found, "both x86_64 and arm64 are required")
 
 
-def pck(f, platform, library):
+def startup_scene(data):
+    """Godot 4.8 ECFG has a count followed by length-prefixed key/value pairs."""
+    count, = struct.unpack_from("<I", data, 4)
+    offset = 8
+
+    def item():
+        nonlocal offset
+        require(offset + 4 <= len(data), "truncated project.binary setting")
+        size, = struct.unpack_from("<I", data, offset)
+        offset += 4 + size
+        require(offset <= len(data), "invalid project.binary setting length")
+        return data[offset - size:offset]
+
+    scenes = []
+    for _ in range(count):
+        key, value = item(), item()
+        if key == b"application/run/main_scene":
+            scenes.append(value)
+    path = b"res://huvud.tscn"
+    # Variant type 4 is String. This particular path has no padding.
+    require(offset == len(data) and scenes == [struct.pack("<II", 4, len(path)) + path],
+            "project.binary must identify exactly one Veyr main scene")
+
+
+def pck(f, platform, library, *, startup=False):
     magic, fmt, major, minor, _, flags, base, index = f.fields(0, "<4s5IQQ")
     require((magic, fmt, major, minor) == (b"GDPC", 4, 4, 8), "expected Godot 4.8, PCK format 4")
     require(flags == 2, "requires a separate unencrypted PCK with relative offsets")
@@ -125,6 +149,9 @@ def pck(f, platform, library):
     listing = ".godot/extension_list.cfg"
     needed = {config, listing, "project.binary"}
     data = {}
+    if startup:
+        needed.update(("huvud.tscn.remap", "skript/huvud.gd.remap"))
+    targets = set()
     pos = index + 4
     for _ in range(count):
         (n,) = f.fields(pos, "<I")
@@ -133,16 +160,31 @@ def pck(f, platform, library):
         offset, size, entry_flags = f.fields(pos + 4 + n, "<QQ16xI")
         pos += 40 + n
         require(base + offset + size <= index, f"PCK entry outside the data section, {name!r}")
+        if startup and (name.endswith("-huvud.scn") or name == "skript/huvud.gdc"):
+            signature = b"RSRC" if name.endswith(".scn") else b"GDSC"
+            require(name not in targets and not entry_flags and size > 4
+                    and f.read(base + offset, 4) == signature, f"invalid startup asset, {name!r}")
+            targets.add(name)
         if name in needed:
             require(name not in data and not entry_flags and size, f"invalid PCK entry, {name!r}")
             if name == "project.binary":
                 require(size >= 8 and f.read(base + offset, 4) == b"ECFG", "invalid project.binary")
+                if startup:
+                    require(size <= 1024 * 1024, "oversized project.binary")
+                    startup_scene(f.read(base + offset, size))
                 data[name] = ""
             else:
                 require(size <= 65536, f"configuration file too large, {name!r}")
                 data[name] = f.read(base + offset, size).decode("utf-8-sig")
     missing = needed - data.keys()
     require(not missing, "PCK is missing " + ", ".join(sorted(missing)))
+    if startup:
+        for path, suffix in (("huvud.tscn.remap", "-huvud.scn"), ("skript/huvud.gd.remap", "huvud.gdc")):
+            remap = configparser.ConfigParser(interpolation=None)
+            remap.read_string(data[path])
+            target = remap.get("remap", "path", fallback="")
+            require(any(name.endswith(suffix) and target == f'"res://{name}"' for name in targets),
+                    f"missing or incorrect startup target in {path}")
     require("res://" + config in data[listing].splitlines(), f"{listing} is missing {config}")
     cfg = configparser.ConfigParser(interpolation=None)
     cfg.optionxform = str
@@ -184,7 +226,7 @@ def mac_name(root):
     return name
 
 
-def check(platform, root):
+def check(platform, root, *, startup=False):
     root = Path(root).resolve()
     if not root.is_dir():
         return [f"{root} is not a package directory"]
@@ -208,7 +250,7 @@ def check(platform, root):
                 require(path.stat().st_mode & stat.S_IXUSR, "owner execute bit is missing")
             with path.open("rb") as stream:
                 if role == "PCK":
-                    pck(File(stream), platform, Path(library).name)
+                    pck(File(stream), platform, Path(library).name, startup=startup)
                 else:
                     inspect(File(stream), role == "GDExtension")
         except (OSError, ValueError, configparser.Error, RuntimeError) as exc:

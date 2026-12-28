@@ -6,7 +6,7 @@ Drag with the left mouse button to pan. Scroll to zoom around the pointer, or us
 
 - **Homelands** shows the routes between the villages, Leth and Old Survey. Solid rings mark sheltered ground. Dashes mark the war zone.
 - **Coast** shows the roads between the twelve harbours. Zoom in for the smaller settlements along each branch.
-- **Isles** shows possible crossings in The High Drift. Zoom in for the updraft arrows. Check the wind before leaving the edge. Small islands have chart numbers so you can meet another traveller there.
+- **Isles** shows possible crossings in The High Drift. Zoom in for the updraft arrows. Check the wind before leaving the edge. All 176 islands have names. Hover over one to check its height and the work done there.
 - **Depths** shows the sheltered air around the dock in The Underfold. Beyond the ring, pressure can seal hearts.
 
 Open **I → Journal** to revisit people you have met and jobs you have accepted. Choose **Show the way** on an available clue to replace your current bearing. Use **Clear bearing** in the journal to remove it.

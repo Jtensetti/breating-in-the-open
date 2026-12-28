@@ -61,6 +61,16 @@ Omit `--godot` if the environment variable `GODOT` points to the program or if t
 
 **Test status.** Godot 4.8 on macOS arm64 has built a universal client, a universal extension and a universal server from the real project. See the [Mac tests](../../docs/STAGE2.md) for limits and outcomes. The ad hoc signature is for local use. Distribution requires its own review of signing, notarisation, licences, documentation and platform tests.
 
+## Verify an archive without opening the game
+
+Use [the read-only ZIP checker](check_macos_archive.py) against the release checkout that produced the archive. For example, the following verifies the development package from commit `46b29a9`.
+
+```sh
+python3 -B tools/desktop/check_macos_archive.py build/macos-28/Veyr-Stage-2-macOS.zip --sha256 e96f35a76e92624738c1747cad2a15be325c58a4abd04eb27d4c9ae9b2860814
+```
+
+Omit the digest when recording a new build for the first time. The checker inspects the ZIP layout, both architectures, the main scene and remaps, and compares packaged help, server instructions, credits and licence files with the checkout. On macOS it verifies the signature on a temporary copy. It does not execute the game or server. A local signature establishes neither publisher identity nor permission to distribute.
+
 ## Launch test of your own Mac archive
 
 Run only a local build of your own that you trust. Unlike the structural check, this test launches the unpacked app and its server. Use the path printed by the build script.
@@ -70,6 +80,40 @@ python3 -B tools/desktop/prova_macos.py build/macos/Veyr-Stage-2-macOS.zip
 ```
 
 Each run gets its own temporary home with both `HOME` and `CFFIXED_USER_HOME`. The tool checks that a separate world has been created there. It prints the archive's SHA-256 and the engine's logs for the client, the four origins, journal, tools at the stream, flights north and west, a cooking fire crossing with the grates at rest, group travel and trade. The default mode runs the tests in sequence. With `--parallellt`, at most three Godot processes run at the same time. None of the runs can replace a graphical review. Run capacity measurements separately.
+
+### Movement and route checks
+
+The default suite measures walking, jogging and sprinting on the road from Old Kettle. It toggles X, keeps forward pressed and holds Shift through exhaustion. The speed check divides actual horizontal movement by elapsed game time after acceleration. Walking and jogging each use six seconds at a steady pace, sprinting uses 2.5 seconds. The client must reach 5, 9 and 24 km/h within 10 percent, slow under sustained effort and recover at rest. The twofold test pace accelerates the entire local simulation. The reported game seconds and the process wall time remain separate.
+
+Run a single route using `--route pace` or `--route coast`. The coast test measures net ground displacement for each of 86 legs, omitting logins, load time and any movement between sessions. It checks both the charted distance and at least 5.4 km of measured travel. Its on-foot check rejects riding, climbing, swimming and gliding.
+
+To run all standard checks, every expedition and the complete four-pillar journey against the same archive, use the following command.
+
+```sh
+python3 -B tools/desktop/prova_macos.py --all --parallellt build/macos/Veyr-Stage-2-macOS.zip
+```
+
+Omit `--parallellt` on a busy machine. Parallel mode starts the longest journeys first. Run the separate two-archive upgrade check after this command has finished.
+
+### The foundry road through the game camera
+
+Use a fresh development profile and an existing empty image directory. The optional survey refuses to reuse a local world. It uses movement and mouse input, stops to take photographs and closes after crossing the gate. The default `coast` expedition still runs all the way to Ladles and back.
+
+```sh
+godot --path spel -- coast foundry ut=/absolute/path/to/empty/directory
+```
+
+Files starting with `road_` preserve the forward view. Files starting with `foundry_` show the inspection turn at the same stop. The last two pairs cover crossing the gate. Logs show camera positions and completed draw intervals between stops. Stops and screenshot readbacks are left out. A moving actor can differ between paired images. See the [geometry and contact survey](../../docs/STAGE2_ROADS.md) for what the different tests measure.
+
+### Uninterrupted frame timing
+
+For timing alone, start a separate fresh profile in the foreground. The traveller follows the same road, with the same ten distance samples, without stopping to take pictures or turning aside.
+
+```sh
+godot --path spel -- coast foundry rolling
+```
+
+The report at the end separates game loop intervals from completed draws. Gaps over 100 ms include the window focus when work resumes. A hidden window can suppress presentation. Keep unavailable legs out of frame statistics and investigate stalls against both clocks. A post-draw interval includes waiting and scheduling as well as rendering.
 
 ### Flight with the game camera
 
@@ -94,7 +138,7 @@ python3 -B tools/desktop/prova_macos.py --bara-genomspelning build/macos/Veyr-St
 
 This test takes several minutes. The automated player goes from Kite’s End through The Bellfoundry to the four pillars and on to the smithy, the Gap and The Last Exhalation. The game runs at four times normal speed. The result requires a normal exit, its own save file, every milestone along the test route and a single end marker without engine errors. The order applies only to this test player. The five separate launch tests and the return visit are run with their own commands.
 
-Run only one long journey at a time. The fixed seed in `genomspelning` can give two simultaneous journeys the same local server port even in separate homes. The Mac tool takes a lock during the run. A raw app launch outside the test tool does not see the lock. If no saved world has been created after 45 seconds, the tool aborts with a launch error. The long journey still has a total time limit of 1,200 seconds.
+Run only one long journey at a time. The fixed seed in `genomspelning` can give two simultaneous journeys the same local server port even in separate homes. The Mac tool takes a lock during the run. A raw app launch outside the test tool does not see the lock. If no saved world has been created after 45 seconds, the tool aborts with a launch error. The long journey has a wall-clock limit of 45 minutes. The coast has 35 minutes, Leth and the group journey 30 minutes each, and other routes 20 minutes each.
 
 ## Return visit with an older character
 
@@ -121,4 +165,4 @@ The script reads the packages, rejects saved worlds, logs and hidden files among
 
 ## Longer journeys
 
-Run `python3 tools/desktop/prova_macos.py --expeditions --parallellt build/macos-17/Veyr-Stage-2-macOS.zip` with the path to your archive. Each expedition gets a separate temporary home and world. The coastal walk restarts at both ports. The return flight crosses on a cooking fire, and the longer journey south follows Joby’s missing pie. Omit `--parallellt` to run the three in sequence.
+Run `python3 tools/desktop/prova_macos.py --expeditions --parallellt build/macos-28/Veyr-Stage-2-macOS.zip` with the path to your archive. Each expedition gets a separate temporary home and world. The coastal walk restarts at both ports. The return flight crosses on a cooking fire, and the longer journey south follows Joby’s missing pie. The mill visit checks a local sale and an indoor restart. The quarry trip lands beside the spring and crosses the timber bridge on foot. Omit `--parallellt` to run the five in sequence.

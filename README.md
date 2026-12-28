@@ -4,9 +4,11 @@ In Veyr, air, heat and water move between the sky, the ground and the depths. By
 
 *Breathing in the Open* is an MMORPG in development. You can run the world on your own computer. The goal is a shared world with no fixed cap on the number of players.
 
-[![Kite's End in the running Mac client](docs/stage2/kites-end.png)](docs/STAGE2.md)
+[![Kite's End in the running Mac client](docs/stage2/market-brook.png)](docs/STAGE2.md)
 
-**Stage 2 is in progress.** [Play, see images from the engine and read the test results](docs/STAGE2.md). A traveller can follow the brook to the bell, glide down to Old Kettle, visit three layers and take companions to The Bellfoundry and Mount Orrek. The map also has [176 islands](docs/STAGE2_ISLES.md) in The High Drift and [twelve harbours](docs/STAGE2_DISTANCE.md) along the outer coast. Buildings on the outer islands and in the harbours have no interiors yet, and some outer islands share worksite layouts. Final quality and human playtests remain.
+**[Play Stage 2 on Mac](docs/STAGE2.md)** · [Development results and remaining work](docs/STAGE2_ACCEPTANCE.md) · [The road to The Bellfoundry](docs/STAGE2_ROADS.md) · [World streaming](docs/STREAMING.md)
+
+Start at Kite’s End or choose one of four home villages. Follow the brook to the bell, trade with Hollis and step inside the mill, or ride the rising air to Sawtooth Quarry. There are [176 islands](docs/STAGE2_ISLES.md) and [twelve harbours](docs/STAGE2_DISTANCE.md). From Old Kettle, visit all three layers, take companions to The Bellfoundry and Mount Orrek or [find a mount](docs/HJALP.md#finding-a-mount) for the road to Greasewater. The settlements reuse building plans and the world has a finite charted coast.
 
 ![Concept image of the planned opening at Kite's End](docs/art/kites-end.webp)
 

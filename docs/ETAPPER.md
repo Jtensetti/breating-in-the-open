@@ -33,3 +33,12 @@ Prioritise the foundation for more places over a large empty radius. A place tha
 2. Give the world's clockwork, sails, metal, weather glasses and local workshops a shared design language. Judge whether people recognise Veyr without a logo or text. Remove anything too reminiscent of the reference works.
 3. Refine models, rigs, light, water and atmosphere. Measure the cost of reflections, glow, volumetric light and colour correction on the same routes. Maintain readability at lower graphics settings and with reduced motion.
 4. Bring together sound, language, gamepad support, accessibility and a few skippable cinematics. Test locally and together on macOS, Windows and Linux. Carry out the remaining GOAL A–Q and document whatever does not hold up. Steam and official operation require separate decisions.
+
+## Stage 5 · Release readiness and ownership
+
+Working scope pending the next design revision. The player should be able to keep a world for years and leave the official service without losing it.
+
+1. Unpack a signed build on each supported system. Start offline with an empty profile, choose a home and reopen an older world. Inspect the archive for the client, server, assets, controls, credits and distribution rights. Keep receipts with revision and digest for each tested file.
+2. Start a private hosted world. Bring a second traveller in, transfer an item, exit, back up and restore into a separate directory. Compare balances, jobs, physical changes and identities after reconnecting with both clients. Do the same with a lost worker and an interrupted upgrade.
+3. Rehearse a patch and a rollback without using a live player save. Record minimum hardware, a sustained journey including frame-time tails, late arrivals in combat and offline recovery when Steam is unavailable.
+4. Maintain an explicit list of unmet release criteria against [GOAL](GOAL.md). Store publishing, live operations and paid infrastructure require a separate decision.

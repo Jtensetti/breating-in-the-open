@@ -18,9 +18,9 @@ The spring runs about 18 metres from the north shoulder to the lower basin, drop
 
 - **Walk over the channel.** The timber deck is just over 6.6 metres long and 2.1 metres wide. The wood supports your weight while water runs underneath. Both ends are open.
 - **Wade through the shallows.** Step in downstream of the bridge. Pause in the narrow channel and feel the current carry you towards the basin. It slackens along the banks and in the broad pools. You walk more slowly in the deeper parts of the pools. Wading can put out burning creatures.
-- **Make a crossing.** Fill the ice scoop with **Q** at snow or a cold crystal. Aim at exposed water and **right-click** to freeze a patch. The ice supports your feet above the current. To fill the water bottle instead, step off the deck, look down at open water and press **Q**. Try the bottle on burning grass.
+- **Make a crossing.** Bring cold with you. For example, take the ice scoop to the Frostglass on the north side of Cinder Fold. Press **Q** before mining the crystal. On returning to the quarry, select the scoop. Aim at exposed water and **right-click** to freeze a patch. The ice supports your feet above the current. To fill the water bottle instead, step off the deck, look down at open water and press **Q**. Try the bottle on burning grass.
 
-Beck, the stone dresser, keeps a pile of cut blocks with a gap the width of his father’s saw. Ask him about it with **E**. He offers one **Stone** for two **Berries**. You can also strike a loose quarry rock with the left mouse button until it breaks. The harvest gives two stones. The quarry has a working smithy.
+Look for the broken tooth on the long saw between two stacks of dressed stone. Three short cuts mark each block. Follow the offcuts set into the grass, cross the wooden bridge and pick up the trail again on the way to the forge. Ask Beck about his father with **E**. He offers one **Stone** for two **Berries**. You can also strike a loose quarry rock with the left mouse button until it breaks. The harvest gives two stones. The quarry has a working smithy.
 
 ## Other ways out of Kite’s End
 
@@ -49,7 +49,7 @@ Every island has a named worker, a short account of something that happened ther
 | Rilla, The Brass Eye | A family wedding gift fitted to the beacon | 4 Berries for 1 Frostglass |
 | Della, Lark’s Bench | A cart too wide for its owner’s front door | 2 Berries for 1 Timber |
 
-Other residents have optional [journal requests](../karna/src/uppdrag.rs). At Mothwake, Orris Flax wants news from both The Widow’s Comb and Pearl Button. Sal Veer at Pip will take evidence from either Salt Pan or The Pin as part of a wager. For **A pie for nobody**, meet Joby Wren at Turnspit. Inspect the place setting on Breadboard, then visit the roost at Briar Hook or speak to June Crabtree at Pearfall. You can discover clues before anyone asks.
+Other residents have optional [journal requests](../karna/src/uppdrag.rs). At Mothwake, Orris Flax wants news from both The Widow’s Comb and Pearl Button. Sal Veer at Pip wants to see whether a wing could take the shorter route. Climb in rising air on the wing and visit either Salt Pan or The Pin. For **A pie for nobody**, meet Joby Wren at Turnspit. Inspect the place setting on Breadboard, then visit the roost at Briar Hook or speak to June Crabtree at Pearfall. You can discover clues before anyone asks.
 
 ## Terrain and settlements
 

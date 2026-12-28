@@ -1,5 +1,7 @@
 # Long journeys in Veyr
 
+The straight Old Kettle approach in these earlier measurements has since given way to the [foundry road and the ridge](STAGE2_ROADS.md). The route, travel speeds and population changed together. Use the newer figures for travel planning.
+
 Tested on macOS arm64 on 28 December 2026. See [W-11](WORLD.md), [T-01–05](TEKNIK.md) and [goal P](GOAL.md).
 
 ## Travelling the coast
@@ -28,14 +30,14 @@ cargo test --locked -p klient -p server yttre -- --nocapture
 
 | Game code test | Result on Mac |
 |---|---|
-| Old Kettle to Greasewater via The Bellfoundry | 2,705 m in a single walk |
+| Old Kettle to Greasewater via The Bellfoundry | 2,718.4 m via the ridge road, previously 2,705 m |
 | Four dungeon gates across the strait to their ports and back | 4 × 4,700 m |
 | Circuit of all twelve ports with return trips along all 24 branches | 44,335 m without repositioning between legs |
 | Market square to quay end and back | 12 × 144 m, with at least 1.5 m of water 34 m beyond each quay |
 | Client | Shared tile edge checked against physics, charted straits and squares, map scales, normals and triangle budgets for 24 building meshes |
 | Server | Simulated older character records in memory. Login and simulation find the same owner for saved positions and new towns. Legacy saves near the former edge of The Underfold load at ground level. |
 
-The walking tests run `kropp::steg` at normal walking speed with the game's fixed time step and steering towards waypoints. Distances measure planned routes in the map plane, including return journeys where indicated. Each step must keep ground contact and avoid lava. No jumps or flight are allowed. The tests prune the physics cache regularly. They do not model other players blocking the path or measure network traffic, frame rate or visual quality.
+The on-foot tests run `kropp::steg` at the default 9 km/h jog with the game's fixed time step and steering towards waypoints. Distances measure planned routes in the map plane, including return journeys where indicated. Each step must keep ground contact and avoid lava. No jumps or flight are allowed. The tests prune the physics cache regularly. They do not model other players blocking the path or measure network traffic, frame rate or visual quality.
 
 ## Separate long-distance experiments
 

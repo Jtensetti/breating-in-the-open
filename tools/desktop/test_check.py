@@ -46,7 +46,7 @@ def macho(library=False, fat64=False):
     return data
 
 
-def pck(platform, omit="", listing=b"res://klient.gdextension\n"):
+def pck(platform, omit="", listing=b"res://klient.gdextension\n", *, extra=None):
     setting = {
         "linux": 'linux.release.x86_64 = "res://bin/libklient.so"',
         "windows": 'windows.release.x86_64 = "res://bin/klient.dll"',
@@ -58,6 +58,7 @@ def pck(platform, omit="", listing=b"res://klient.gdextension\n"):
         "klient.gdextension": ('[configuration]\nentry_symbol = "gdext_rust_init"\n'
                                '[libraries]\n' + setting + '\n').encode(),
     }
+    entries.update(extra or {})
     entries.pop(omit, None)
     data = bytearray(112)
     index = bytearray(struct.pack("<I", len(entries)))

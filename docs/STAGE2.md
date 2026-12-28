@@ -2,21 +2,27 @@
 
 28 December 2026 · working branch `development/veyr-stage-2` · origin `design/veyr-kit-1.5.1` at `1ac5c26`.
 
-![Kite's End in the running Godot client on Mac](stage2/kites-end.png)
+![Kite's End in the running Godot client on Mac](stage2/market-brook.png)
 
 ## Play on Mac
 
-Unpack `Veyr-Stage-2-macOS.zip` in Downloads and open **Breathing in the open.app**. Enter a name. Under **Appearance** you can rotate the traveller and choose a scarf and a starting point. Choose **Play on this computer**. The world is saved on the computer. Choose the same name in the same world when you come back. A local Mac signature is intended for the development test. Distribution and notarisation remain.
+The tested archive 28 is also supplied as `Veyr-Stage-2-Bellfoundry-macOS.zip`. Unpack the ZIP in Downloads and open **Breathing in the open.app**. Enter a name. Under **Appearance** you can rotate the traveller and choose a scarf and a starting point. Choose **Play on this computer**. The world is saved on the computer. Choose the same name in the same world when you come back. A local Mac signature is intended for the development test. Distribution and notarisation remain.
 
 Watch what Pibble does if you move a stone. When the leaves stop, see what happens in the water bowl by the bridge. Try to get the clapper to move. Go another way if you like. At the edge you can choose a people. Jump and press again in the air to unfold the wing. Open the map and mark Old Kettle if you want a landmark. From the village you can reach both Little Kettle and The Flour Vault. More buttons and paths are in the [player help](HJALP.md).
 
-[Build from source on Mac](../tools/desktop/README.md) · [Interface and playtest](STAGE2_UI.md) · [Rules and group trials](STAGE2_SIM.md) · [Models](STAGE2_MODELS.md) · [Long journeys](STAGE2_DISTANCE.md) · [Load and return](STAGE2_LOAD.md)
+[Build from source on Mac](../tools/desktop/README.md) · [Interface and playtest](STAGE2_UI.md) · [Rules and group trials](STAGE2_SIM.md) · [Models](STAGE2_MODELS.md) · [Long journeys](STAGE2_DISTANCE.md) · [Load and return](STAGE2_LOAD.md) · [Streaming and graphics](STREAMING.md)
+
+## A longer ride
+
+Leave Old Kettle for The Bellfoundry. Look for an overturned cart. Its maker punched three orange diamonds into a blue plate. See where else the mark turns up. The cart road runs round the ridge, but you can cross the top on foot. At the gate keep to the mountain trail. The lights down the coast lead across the water to Greasewater. Try the journey on foot, then with a [Copperjaw](HJALP.md#finding-a-mount). For a more dangerous detour, take the road east from Hullfast towards Pillowbank. Watch the inland shoulder as the path bends.
+
+[What changed on the roads](STAGE2_ROADS.md) · [Stage 2 review and evidence](STAGE2_ACCEPTANCE.md)
 
 ## Four homes and the open routes
 
 Choose **Appearance → Starting point** to begin at one of four villages or on neutral Kite’s End. The choice only matters on a new character’s first connection. Read the [player guide](HJALP.md), [map guide](ATLAS.md), [island registry notes](STAGE2_ISLES.md) and [stage goals](ETAPPER.md).
 
-Use a matching client and server. Protocol 5 includes the new cliff physics. Older worlds still load locally. For a first visit, try Brindlewick. Ask Edda about her sister’s net. Walk away if you like. Anything you discover at her workbench can still help you later.
+Use a matching client and server. Protocol 7 keeps ground speed, flight, terrain and roadside collision in sync. Older worlds still load locally. For a first visit, try Brindlewick. Ask Edda about her sister’s net. Walk away if you like. Anything you discover at her workbench can still help you later.
 
 [Four village arrivals, optional work and Mac results](STAGE2_HOMES.md) · [Earlier builds and measurements](STAGE2_ARCHIVE.md)
 
