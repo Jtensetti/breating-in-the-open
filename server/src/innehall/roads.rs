@@ -440,6 +440,31 @@ pub(super) fn populate(c: Cell, out: &mut Vec<Bo>) {
     }
 }
 
+// Use the original worker slots on the Old Kettle road, never the order
+// they arrive in, their names or the position of somebody walking past.
+pub(crate) fn casting_voice(id: u64, clapper: Option<bool>) -> Option<(String, &'static str)> {
+    if id & !0xffff != ROAD {
+        return None;
+    }
+    const SOUTH: usize = 6 * 128;
+    const RELAY: usize = SOUTH + 40;
+    const PAIR: usize = lanes::FIRST + SOUTH + 44;
+    const CROSSING: usize = SOUTH + 42;
+    const RUNNER: usize = lanes::FIRST + SOUTH + 46;
+    let key = match ((id as usize & 0xffff) >> 4, id & 15) {
+        (RELAY, 0) => "casting_rim",
+        (PAIR, 0) => "casting_haul",
+        (CROSSING, 1) => "casting_strip",
+        (RUNNER, 0) => match clapper {
+            None => "casting_sail",
+            Some(false) => "casting_pattern",
+            Some(true) => "casting_chime",
+        },
+        _ => return None,
+    };
+    Some((name(id)?, key))
+}
+
 pub(super) fn moving(e: &Varelse) -> bool {
     if wild::marked(e.id) {
         return e.rum == 0 && e.agare == 0;
@@ -498,6 +523,77 @@ pub(super) fn resume(s: &Sim, e: &mut Varelse) {
 mod tests {
     use super::*;
     use std::{collections::HashSet, time::Instant};
+
+    #[test]
+    fn casting_crew_can_be_heard_backwards_without_accepting_work() {
+        use crate::{ipc::Op, sim::Sp};
+        use karna::{kropp::knapp, proto::TillKlient};
+
+        // Search the real route in reverse, independent of the slot numbers.
+        let mut crew = HashMap::new();
+        let mut cells = HashSet::new();
+        for p in foundry::LANE.into_iter().chain([dungeon(0)]) {
+            let at = Cell::vid(0, point(p, 0.));
+            for x in at.x - 1..=at.x + 1 {
+                for z in at.z - 1..=at.z + 1 {
+                    let cell = Cell { x, z, ..at };
+                    if !cells.insert(cell) {
+                        continue;
+                    }
+                    for b in befolkning(cell) {
+                        if let Some((_, key)) = casting_voice(b.id, None) {
+                            assert_eq!(b.sort, Folk);
+                            assert!(crew.insert(key, b).is_none());
+                        }
+                    }
+                }
+            }
+        }
+        assert_eq!(crew.len(), 4);
+        for (role, station) in [
+            ("casting_sail", 0.926),
+            ("casting_strip", 0.82),
+            ("casting_haul", 0.37),
+            ("casting_rim", 0.23),
+        ] {
+            let b = &crew[role];
+            let site = foundry::on_road(by(0), dungeon(0), station).0;
+            assert!(flat(b.pos).distance(site) < 18.);
+            let mut owner = Sim::ny(1);
+            let worker = ny_bo(&owner, b);
+            let p = worker.k.pos;
+            let name = worker.stat.namn.clone();
+            println!("{name} at {p:.1?} · {role}");
+            owner.lagg_till(worker);
+            owner.bygg_syn();
+            for state in [None, Some(false), Some(true)] {
+                let mut visitor = Sim::ny(2);
+                if let Some(whole) = state {
+                    assert!(visitor.saml.aterlamna(whole));
+                }
+                let mut player = Varelse::ny(7, Spelare, 0, p + Vec3::X);
+                player.sp = Some(Box::new(Sp::ny(Default::default(), 1, 1, 1)));
+                player.nystat(visitor.tid);
+                player.ind.knappar = knapp::ANVAND;
+                visitor.lagg_till(player);
+                if state.is_none() {
+                    visitor.lagg_till(ny_bo(&visitor, b));
+                } else {
+                    visitor.spoken.insert(b.id, (owner.syn[0].s.clone(), 1, visitor.tid));
+                }
+                visitor.steg();
+                let expected = match (role, state) {
+                    ("casting_sail", Some(false)) => "casting_pattern",
+                    ("casting_sail", Some(true)) => "casting_chime",
+                    _ => role,
+                };
+                assert!(visitor.till.iter().any(|(id, msg)| *id == 7 && matches!(msg,
+                    TillKlient::Tal { vem, nyckel } if vem == &name && nyckel == expected
+                )), "{role} {state:?}");
+                assert!(!visitor.op.iter().any(|op| matches!(op, Op::Minne { .. })));
+            }
+        }
+    }
 
     // Sample a real animal with a long enough beat to hear footsteps before
     // the visitor reaches the saddle. The two populations use different IDs.

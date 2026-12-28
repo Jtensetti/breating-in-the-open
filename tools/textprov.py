@@ -115,6 +115,7 @@ def server_keys():
     for expression in re.findall(r'\.sag(?:_alla)?\(([^;]*?),\s*&\[', server):
         keys.update(re.findall(r'"(\w+)"', expression))
     keys.update(re.findall(r'\.meddela\([^,]+,\s*"(\w+)"', server))
+    keys.update(re.findall(r'"(casting_\w+)"', rust("server/src/innehall/roads.rs")))
     prompts = rust("klient/src/lib.rs") + rust("karna/src/back.rs") + rust("karna/src/varld.rs")
     keys.update("g_" + k for k in re.findall(r'prova\(d,\s*"(\w+)"', prompts))
     keys.update(re.findall(r'"((?:order|g)_\w+)"', server + prompts))

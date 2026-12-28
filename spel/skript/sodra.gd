@@ -696,7 +696,98 @@ func _bellfoundry() -> void:
 	var hallfarg := func(_p: Vector2, r: float) -> Color:
 		return Color("5d4a48") if absf(r - 8.0) < 0.7 else Color("b87a5c").lerp(Color("8f5b4a"), _s.randf())
 	_stenlaggning(FOUNDRY, 1.6, 13.4, 1.3, hallfarg)
+	_casting_sails(m, pelare)
+	_collar_fragments()
 	_ut(200.0)
+
+# The mould's jacket broke in transit. Two pieces still show the same
+# curved section and rolled brass lip. They lie on the worn approach,
+# leaving the cart lane, the fuel boundary and the casting bed intact.
+func _collar_fragments() -> void:
+	var state := _s.state
+	_lager = NARA
+	var bed: Vector2 = _v.foundry_spill()[1]
+	var lane: Vector2 = _v.foundry_lane()[4]
+	var uphill := (bed - lane).normalized()
+	var along := uphill.orthogonal()
+	for k in 2:
+		var centre := lane + uphill * (3.15 + 2.45 * k) + along * (0.32 - 0.79 * k)
+		var prev := Vector3.ZERO
+		for i in 7:
+			var a := (i - 3.0) * (0.39 if k == 0 else 0.26)
+			var q := centre + (uphill * cos(a) + along * sin(a)) * (0.78 if k == 0 else -0.78)
+			var here := _mark(q) + Vector3.UP * 0.055
+			if i > 0:
+				_bjalk(prev, here, 0.29, 0.21, Color("7d4730"), STEN)
+				var rim := Vector3.UP * 0.123
+				_stang(prev + rim, here + rim, 0.069, Color("f2bc59") if i < 5 else Color("4ea795"), BRONS)
+			prev = here
+	_s.state = state
+
+# Two unequal yards carry the outline of a cracked bell. The open seam
+# frames the original spire from the road. From above the yards curve
+# away from one another like the two halves of the discarded mould.
+const CASTING_AXIS := Vector3(0.6, 0.0, 0.8)
+const CASTING_FACE := Vector3(0.8, 0.0, -0.6)
+const CASTING_CANVAS := preload("res://skuggor/casting_sail.gdshader")
+
+static func _sail_point(m: Vector3, side: float, u: float, w: float) -> Vector3:
+	var short := side < 0.0
+	var lip := pow(u, 3.8)
+	var throat := 1.18 + u * 0.38 + lip * 0.81
+	var width := 1.45 + 5.2 * sqrt(u + 0.014) + lip * 3.65
+	var span := throat + w * width * (0.87 if short else 1.0)
+	var crown := 29.0 if short else 32.5
+	var height := lerpf(crown, 17.1, u) - w * (1.2 - 1.78 * u)
+	var fold := sin(PI * w) * (1.2 + 0.18 * cos(PI * 6.0 * w)) * sin(PI * u)
+	var depth := side * (0.34 + w * w * (1.3 + 2.4 * u)) + fold
+	return m + CASTING_AXIS * side * span + Vector3.UP * height + CASTING_FACE * depth
+
+func _casting_sails(m: Vector3, pillars: Array[Vector3]) -> void:
+	var state := _s.state
+	_lager = FJARR
+	_ram = Transform3D.IDENTITY
+	var hub := m + Vector3.UP * 16.3
+	var wood := Color("593931")
+	var brass := Color("dda85e")
+	var rope := Color("654334")
+	for side: float in [-1.0, 1.0]:
+		var surface := func(u: float, w: float) -> Vector3:
+			return _sail_point(m, side, u, w)
+		var head := _sail_point(m, side, 0.0, 0.0)
+		var foot := _sail_point(m, side, 1.0, 0.0)
+		var tip := _sail_point(m, side, 1.0, 1.0)
+		var step := pillars[4 if side < 0.0 else 0] + Vector3.UP * 9.9
+		var finial := head + Vector3.UP * 1.15
+		_stang(hub, foot, 0.24, brass, BRONS)
+		_stang(step, tip, 0.21, wood, TRA)
+		_stang(step, foot, 0.16, brass, BRONS)
+		_stang(step, head, 0.064, rope, TRA)
+		_stang(head, finial, 0.16, brass, BRONS, "spets")
+		_lagg("klot", Transform3D(Basis.from_scale(Vector3.ONE * 0.24), finial), brass, BRONS)
+		# Follow the boltrope with a bent mast and a lighter outer stay.
+		for i in 12:
+			var u := float(i) / 12.0
+			var v := float(i + 1) / 12.0
+			for edge: float in [0.0, 1.0]:
+				var a := _sail_point(m, side, u, edge)
+				var b := _sail_point(m, side, v, edge)
+				_stang(a, b, 0.175 if edge == 0.0 else 0.053, wood, TRA)
+				if edge == 0.0 and i % 3 == 0:
+					_stang(a, a.lerp(b, 0.23), 0.213, brass, BRONS)
+		for edge: float in [0.0, 1.0]:
+			for i in 6:
+				var a := _sail_point(m, side, edge, float(i) / 6.0)
+				var b := _sail_point(m, side, edge, float(i + 1) / 6.0)
+				_stang(a, b, 0.13, brass if i % 2 == 0 else wood, BRONS if i % 2 == 0 else TRA)
+		var mat := ShaderMaterial.new()
+		mat.shader = CASTING_CANVAS
+		mat.set_shader_parameter("yard_side", side)
+		_duk(surface, 24, 18, Color("f6e1b4"), mat, 1.0, 0.0)
+		var cloth := _plats.get_child(-1) as MeshInstance3D
+		cloth.name = "MendedYard" if side < 0.0 else "MasterYard"
+		cloth.extra_cull_margin = 2.0
+	_s.state = state
 
 func _klocka(p: Vector3, s: float, v: float) -> void:
 	_lagg("klocka", Transform3D(Basis(Vector3.UP, v).scaled(Vector3.ONE * s), p), Color("c98b45"), BRONS)

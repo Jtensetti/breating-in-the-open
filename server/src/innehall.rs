@@ -9,6 +9,7 @@ use karna::{Vec2, Vec3, vec2, vec3};
 use std::sync::Arc;
 mod island_neighbours;
 pub(crate) mod islands;
+pub(crate) use roads::casting_voice;
 mod roads;
 
 pub struct Bo { pub id: u64, pub sort: Sort, pub pos: Vec3, pub folk: Option<u8>, pub nr: u16 }

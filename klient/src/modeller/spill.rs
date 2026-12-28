@@ -112,6 +112,13 @@ fn cart(b: &mut B, near: bool) {
             );
         }
         stamp(b, vec3(-0.08, 0.726, 0.47), 0., near);
+        // From the foundry the punch faces away. A split end of the orange
+        // binding hangs over the far wheel, on the side the traveller sees.
+        ribbon(b, &[
+            vec3(0.096, 0.576, -0.594),
+            vec3(0.096, 0.575, -0.754),
+            vec3(-0.084, -0.074, -0.989),
+        ]);
         // The missing arc lies beside the axle, exposing pale end grain.
         b.f(CUT).ror(
             vec3(0.53, 0.044, 0.79),
@@ -325,6 +332,11 @@ mod tests {
                         .filter(|(c, uv)| c[..3] == rgb(ORANGE) && uv[1] != VAV)
                         .count();
                 assert_eq!(punches, 3 * 2 * 3);
+                if stage == 0 {
+                    assert!(m.p.iter().zip(&m.f).zip(&m.uv).any(|((p, c), uv)| {
+                        p.z < -0.92 && c[..3] == rgb(ORANGE) && uv[1] == VAV
+                    }), "missing reverse approach binding");
+                }
                 assert!(m.p.iter().any(|p| p.y < 0.));
                 assert!(m.p.iter().any(|p| p.y > [1.32, 1.40, 1.83][stage]));
                 for p in &m.p {

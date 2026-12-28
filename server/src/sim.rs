@@ -686,6 +686,13 @@ impl Sim {
             self.till.push((e.id, TillKlient::Tal { vem, nyckel: format!("island_{i}") }));
             return;
         }
+        // The nearest worker may belong to a neighbouring cell. A witness
+        // speaks only to the visitor, without adding anything to the journal.
+        if sort == Sort::Folk && e.rum == 0
+            && let Some((vem, key)) = crate::innehall::casting_voice(id, self.saml.klapp) {
+            self.till.push((e.id, TillKlient::Tal { vem, nyckel: key.into() }));
+            return;
+        }
         match sort {
             Sort::Urandan => { s.fast = id; }
             Sort::Spelare | Sort::Foljare if nere => { let mut f = Effekt::ny(id, e); f.lyft = true; self.eff.push(f); }
