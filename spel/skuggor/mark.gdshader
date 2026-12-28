@@ -1,6 +1,9 @@
 shader_type spatial;
 #include "ljus.gdshaderinc"
 varying vec3 varld;
+uniform vec4 pour_frame = vec4(0.0);
+uniform float pour_length = 0.0;
+varying vec2 pour_m;
 float h2(vec2 p) { p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
 float brus(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y); }
 // Ängens fält. Samma formler finns i gras.gdshader. Ändra båda samtidigt.
@@ -9,7 +12,44 @@ vec3 angsfarg(float f) {
 	vec3 c = mix(vec3(0.30, 0.37, 0.17), vec3(0.46, 0.50, 0.21), smoothstep(0.22, 0.46, f));
 	return mix(c, vec3(0.66, 0.58, 0.26), smoothstep(0.50, 0.76, f));
 }
-void vertex() { varld = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
+// X runs downhill from the broken mould. Y is signed distance across
+// the pour. Affine coordinates stay continuous across tile and LOD seams.
+void vertex() {
+	varld = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	vec2 offset_m = varld.xz - pour_frame.xy;
+	pour_m = vec2(dot(offset_m, pour_frame.zw), dot(offset_m, vec2(-pour_frame.w, pour_frame.z)));
+}
+
+// Same boundary as foundry::slag. Soften into the metal, never out over
+// the stubble. The last waves of the pour froze against the cooler edges.
+float cold_pour(inout vec3 earth, vec2 p, float grain, float broad, float px, float fade) {
+	float t = p.x / pour_length;
+	float width = 2.28 + 0.38 * sin(t * 31.0) + 0.48 * cos(t * 16.0);
+	float shore = width - abs(p.y);
+	float inside = min(shore, min(p.x, pour_length - p.x));
+	if (inside <= 0.0) { return 0.0; }
+	float cover = smoothstep(0.0, 0.19 + px, inside) * fade;
+	float side = p.y / width;
+	float close_up = 1.0 - smoothstep(0.04, 0.20, px);
+	// The centre cooled last. Long streaks fork around islands of scale.
+	float drift = brus(vec2(p.x * 0.34, p.y * 0.57));
+	float bend = side + (drift - 0.5) * 0.53 + (grain - 0.5) * 0.055;
+	float scale = mix(0.5, brus(vec2(p.x * 0.79, bend * 12.0)), close_up);
+	float front = p.x + 1.64 * bend * bend + 1.52 * broad + 0.37 * grain;
+	float pulse = sin(front * 3.8 + sin(front * 1.65) + drift * 5.0);
+	float seam = smoothstep(0.66, 0.97, pulse) * smoothstep(0.27, 0.77, scale);
+	float vein = smoothstep(0.69, 0.91, scale) * smoothstep(0.28, 0.66, drift);
+	float fold = max(seam, vein) * close_up;
+	float lip = 1.0 - smoothstep(0.11, 0.49, shore + (grain - 0.5) * 0.37);
+	float brass = lip * smoothstep(0.22, 0.67, scale + (broad - 0.5) * 0.58);
+	float patina = smoothstep(0.36, 0.74, broad + 0.28 * bend + (scale - 0.5) * 0.5);
+	vec3 glass = mix(vec3(0.152, 0.092, 0.117), vec3(0.105, 0.273, 0.275), patina);
+	glass *= 0.7 + 0.37 * grain + 0.23 * fold + 0.18 * scale;
+	// Broken brass at the lip, with narrow seams in the black glass.
+	vec3 ridge = mix(vec3(0.28, 0.49, 0.43), vec3(0.97, 0.62, 0.27), smoothstep(0.32, 0.67, grain));
+	earth = mix(earth, mix(glass, ridge, brass + (1.0 - brass) * fold * 0.37), cover);
+	return cover * (0.18 + 0.49 * fold + 0.16 * brass + 0.16 * scale);
+}
 void fragment() {
 	float d = length(varld - CAMERA_POSITION_WORLD);
 	float nara = 1.0 - smoothstep(25.0, 110.0, d);
@@ -53,12 +93,27 @@ void fragment() {
 	// Den svala tonen på den här höjden gäller inte gräset, som annars blir limegrönt
 	float strand = smoothstep(328.0,330.0,varld.y)*(1.-smoothstep(330.,332.,varld.y)) * (1.0 - gront);
 	f *= mix(vec3(1.),mix(vec3(0.68,0.80,0.96),vec3(0.99,0.97,1.),smoothstep(0.2,0.79,stor)),strand);
+	// Keep derivatives outside divergent branches on the compatibility renderer.
+	vec2 footprint = fwidth(pour_m);
+	float shine = 0.0;
+	if (pour_m.x > 0.0 && pour_m.x < pour_length && abs(pour_m.y) < 3.2
+			&& varld.y > 4.0 && varld.y < 10.0 && nara > 0.0 && brant < 1.0) {
+		shine = cold_pour(f, pour_m, n, stor, max(footprint.x, footprint.y), nara * (1.0 - brant));
+	}
 	ALBEDO = lin(f);
 	float glod = COLOR.a;
 	if (glod > 0.0) {
 		float puls = 0.75 + 0.25 * sin(TIME * 0.9 + varld.x * 0.4 + brus(varld.xz * 0.5) * 6.0);
 		EMISSION = glod * lin(mix(vec3(0.35, 0.07, 0.03), vec3(1.0, 0.5, 0.1), smoothstep(0.35, 0.7, brus(varld.xz * 0.7 + TIME * 0.12)))) * 1.5 * puls;
 	}
-	ROUGHNESS = 1.0; SPECULAR = 0.0;
+	ROUGHNESS = 1.0 - 0.67 * shine; SPECULAR = 0.48 * shine;
 }
-void light() { DIFFUSE_LIGHT += mjukt(dot(NORMAL, LIGHT)) * ATTENUATION * LIGHT_COLOR / PI; }
+void light() {
+	DIFFUSE_LIGHT += mjukt(dot(NORMAL, LIGHT)) * ATTENUATION * LIGHT_COLOR / PI;
+	if (ROUGHNESS < 1.0) {
+		vec3 h = normalize(LIGHT + VIEW + NORMAL * 0.00001);
+		float lobe = pow(clamp(dot(NORMAL, h), 0.0, 1.0), 24.0);
+		float face = max(dot(NORMAL, LIGHT), 0.0);
+		SPECULAR_LIGHT += vec3(1.0, 0.79, 0.53) * lobe * face * (1.0 - ROUGHNESS) * ATTENUATION * LIGHT_COLOR * 0.35;
+	}
+}

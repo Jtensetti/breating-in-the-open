@@ -46,6 +46,30 @@ class CameraTests(unittest.TestCase):
         row["basis_columns"] = [[0, 0, 1], [0, 1, 0], [-1, 0, 0]]
         self.assertEqual(survey.project(row, [4, 5, 2])["xy"], [400, 200])
 
+    def test_pour_starts_at_mould_and_falls_to_bell(self):
+        points = list(survey.pour_samples())
+        self.assertEqual(len(points), 25000)
+        self.assertEqual(points[12], survey.SITES["mould"])
+        self.assertLess(math.dist(points[-13], survey.SITES["bell"]), .05)
+        self.assertTrue(all(a[1] >= b[1] for a, b in zip(points, points[1:])))
+        self.assertAlmostEqual(math.dist(points[0], points[24]), 2 * (2.28 + .48))
+
+    def test_pour_uses_recorded_aspect_and_excludes_inspection_turn(self):
+        # Leave space for the banks. At 741 m the centreline fits the
+        # wide frustum but the upper lip near the mould is already clipped.
+        rows = [dict(fixture()[0], name="road_208", trigger_m=208,
+                     camera_m=[-230, 7, 746], viewport=[400, 400]),
+                dict(fixture()[1], name="foundry_208", trigger_m=208)]
+        report = {"plates": [{}, {}]}
+        survey.add_pour(report, rows)
+        counts = report["plates"][0]["pour"]
+        self.assertLess(counts["recorded"], counts["wide_16_9"])
+        self.assertEqual(counts["wide_16_9"], 25000)
+        self.assertNotIn("pour", report["plates"][1])
+        rows[0]["camera_m"][2] = 741
+        survey.add_pour(report, rows)
+        self.assertEqual(report["plates"][0]["pour"]["wide_16_9"], 24775)
+
     def test_depth_and_lateral_clipping(self):
         row = dict(fixture()[0], camera_m=[0]*3)
         for target in ([0, 0, 0], [0, 0, 1], [0, 0, -.01], [0, 0, -1001], [5, 0, -2], [0, -2, -1]):

@@ -145,16 +145,53 @@ def analyse(rows):
             "plates": plates}
 
 
+def pour_samples():
+    """Designed fall line from foundry::relief before terrain triangulation.
+
+    Each cross-section gets the same number of points, irrespective of width.
+    The fraction in frame is neither an area estimate nor an occlusion test.
+    """
+    x, y, z = SITES["mould"]
+    bx, by, bz = SITES["bell"]
+    dx, dz = bx - x, bz - z
+    run = math.hypot(dx, dz)
+    for i in range(1000):
+        t = i / 1000
+        u = min(1., max(0., (t - .08) / .84))
+        level = y + (by - y) * u * u * (3 - 2 * u)
+        half = 2.28 + .38 * math.sin(t * 31) + .48 * math.cos(t * 16)
+        for j in range(-12, 13):
+            side = j * half / (12 * run)
+            yield (x + dx * t - dz * side, level, z + dz * t + dx * side)
+
+
+def add_pour(report, rows):
+    """Compare the recorded aspect with a wide crop at the same camera pose."""
+    samples = list(pour_samples())
+    for row, plate in zip(rows, report["plates"]):
+        if row["trigger_m"] not in (170, 208, 235, 256) or "road_" not in row["name"]:
+            continue
+        wide = dict(row, rendered=False, viewport=[1280, 720])
+        plate["pour"] = {
+            "samples": len(samples),
+            "recorded": sum(project(row, p)["in_frame"] for p in samples),
+            "wide_16_9": sum(project(wide, p)["in_frame"] for p in samples),
+        }
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("logs", type=Path, nargs="+")
     parser.add_argument("--json", action="store_true", help="full coordinate report in JSON")
+    parser.add_argument("--pour", action="store_true", help="sample the fall line in the approach frames")
     args = parser.parse_args(argv)
     surveys = []
     for path in args.logs:
         try:
             rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
             report = analyse(rows)
+            if args.pour:
+                add_pour(report, rows)
             surveys.append(report)
         except (ValueError, OSError) as exc:
             print(f"{path}: {exc}", file=sys.stderr)
@@ -168,6 +205,9 @@ def main(argv=None):
             for p in report["plates"]:
                 gap = p["tip_separation"]
                 points = [f"{k}=({v['xy'][0]:.1f},{v['xy'][1]:.1f})" for k, v in p["points"].items() if v["in_frame"]]
+                if "pour" in p:
+                    counts = p["pour"]
+                    points.append("pour recorded={recorded}/{samples} wide={wide_16_9}/{samples}".format(**counts))
                 print(p["name"], f"{p['station_m']:.1f}m", *points, f"gap={gap:.2f}" if gap is not None else "gap=—")
     return 0
 

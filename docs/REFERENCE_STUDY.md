@@ -52,6 +52,38 @@ The inbound 235 m pose shows why a centre test can mislead. The centre lies outs
 
 Run `cargo test --frozen -p klient sightlines -- --nocapture` to reproduce the measurements. The calibration wall covers exactly half of a 100 × 100 grid even when the mesh is duplicated. A level ground plane passing through a row of sample centres hides that row and those below.
 
+## Read the run from either side
+
+Revisited [W026](https://github.com/Jtensetti/breating-in-the-open/blob/c334cd73aa81018f206b012e38c05f8fb2e70327/design/world-reference/wow/W026.jpg) at `c334cd7` and [the road frame at 208 m](stage2/road_208.png) at `78d4397`. In the first image, broken ground carries the eye between groups of trees. At the bend in Veyr, the traveller has already passed the casting bed. The black run to the right of the road still lies ahead.
+
+The [terrain material](../spel/skuggor/mark.gdshader) now follows the line from the broken mould to the bell. Slow edges held the pour as the middle ran on. Dark glass, streaks of green and a broken brass lip preserve the direction of flow. An early material sample had such regular crosswise bands that the run looked like a ladder. Breaking those bands along the flow left some pools smooth. The highlight depends on the light. The metal produces no flame, heat, light or lift. The existing firebreak and stubble still follow [the simulation](../karna/src/varld/foundry.rs).
+
+### What the camera could contain
+
+The existing `03cec1e` recordings have 20 poses each. At each road pose below, the [survey](../tools/desktop/survey_camera.py) projects 25 samples across each of 1,000 sections down the designed fall line. Each section counts equally regardless of width. These are sample counts in the frustum, **not visible pixels**. The second projection keeps vertical FOV and changes aspect only. It excludes the inspection turn. Grid interpolation, vegetation, people, lighting and occlusion are untested.
+
+| Road pose | Recorded square | Projected 16∶9 |
+|---|---:|---:|
+| Outbound 170 m | 25,000 | 25,000 |
+| Outbound 208 m | 14,604 | 19,800 |
+| Outbound 235 m | 5,767 | 8,654 |
+| Outbound 256 m | 0 | 0 |
+| Returning 256 m | 16,845 | 21,732 |
+| Returning 235 m | 797 | 8,241 |
+| Returning 208 m | 0 | 0 |
+| Returning 170 m | 0 | 0 |
+
+Inspect the approach from the yard **at 256 m**, before the turn that puts the run behind the traveller. Compare with 208 m outbound. Preserve the ordinary follow camera. Check the actual metal against moving grass at dusk, rain and low settings. Make sure a cold reflection cannot be mistaken for an ember.
+
+Run from the root with Python 3. The second command needs Linux, NumPy and surfaceless Mesa EGL/GLES.
+
+```sh
+python3 -B tools/desktop/survey_camera.py --pour docs/stage2/foundry-camera.jsonl docs/stage2/reverse-camera.jsonl
+python3 -B tools/pour_probe.py
+```
+
+The [material probe](../tools/pour_probe.py) compiles the terrain equations in an isolated GLES wrapper and compares a plane with and without the effect. On Mesa llvmpipe 25.0.7 all 209,048 exterior samples kept their colour and roughness. All 153,358 core samples responded. The transition band lies between these groups. Emission stayed unchanged, as did the controls at island height, below ground and beyond the detail range. A temporary version with the width increased by 0.31 m failed the exterior check. The probe uses a test light and flat soil. It does not measure Mac frame time.
+
 ## Keep the roof, lose the door
 
 [Z145](https://github.com/Jtensetti/breating-in-the-open/blob/ab71dedce13c3965f5c46f45e952b9989bc60f57/design/world-reference/notes/concept2.md#z145) separates the high silhouette from the arch under it. Check the foundry crown in still air and during both directions of the pressure wave. At 130 m the ridge should hide the gate while the gap between the sails survives against the sky. At 170 m the returning arch should show where to enter. If smoke closes the gap, adjust the yards before moving the ridge. Preserve the [gate survey](../klient/src/sightlines.rs) at 70, 130 and 170 m. Assess the crown separately in actual follow-camera frames.

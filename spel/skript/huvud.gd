@@ -55,7 +55,16 @@ func _ready() -> void:
 		var s := ShaderMaterial.new()
 		s.shader = load("res://skuggor/%s.gdshader" % n)
 		return s
-	varld.mark_mat = m.call("mark"); varld.vatten_mat = m.call("vatten"); varld.gras_mat = m.call("gras"); varld.figur_mat = m.call("figur")
+	# The metal follows the same two sites as the firebreak. Resolve the
+	# coordinate frame once, before the first terrain tile is streamed.
+	var ground: ShaderMaterial = m.call("mark")
+	var sites := varld.foundry_spill()
+	var run := sites[2] - sites[1]
+	var axis := run.normalized()
+	ground.set_shader_parameter("pour_frame", Vector4(sites[1].x, sites[1].y, axis.x, axis.y))
+	ground.set_shader_parameter("pour_length", run.length())
+	varld.mark_mat = ground
+	varld.vatten_mat = m.call("vatten"); varld.gras_mat = m.call("gras"); varld.figur_mat = m.call("figur")
 	varld.moln_mat = m.call("partikel_moln"); varld.ljus_mat = m.call("partikel_ljus"); varld.varning_mat = m.call("varning"); varld.is_mat = m.call("is")
 	varld.gras_mesh = _grasmesh()
 	add_child(varld)

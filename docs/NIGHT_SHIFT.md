@@ -6,6 +6,14 @@ Work on `development/veyr-stage-2` only. Fetch the tip before starting, preserve
 
 The current overnight session uses command-line tools and headless tests only. Leave desktop apps alone. No external costs, release, store changes or merges to main. Work in English. A traveller uses tools and the physics of the world. The pressure cycle belongs to Veyr.
 
+## Cloud follow-up · 28 December, 23:43 Stockholm time
+
+The [cold pour](REFERENCE_STUDY.md#read-the-run-from-either-side) is a source change after archive 34. Reference heads remain `c334cd7` and `7984034`. Rechecked W026 and Veyr’s 208 m frame. The Mac logs are unavailable from this checkout. No world started and no Mac package changed. Keep the four queues below separate.
+
+- `python3 -B -m unittest discover -s tools/desktop -p test_survey_camera.py` passed seven tests. An initial synthetic expectation missed 225 clipped samples at Z = 741 m. That case stays in the test alongside the fully framed case at 746 m.
+- `survey_camera.py --pour` validated both 20-pose recordings. `tools/pour_probe.py` passed the 1,600 × 256 offscreen material check and rejected a widened test copy. Godot 4.8 headless loaded the terrain shader and the extracted startup binding against three fixture coordinates. The axis ended at the bell, 49.649 m from the mould. No full client or Rust suite ran here.
+- Next verify the real client binds those uniforms and inspect the road at 208 m outbound and 256 m on return. Check moving highlights in rain and compare frame times on the same hardware. The queue results and graphical evidence remain outstanding.
+
 ## Handover at 23:15 Stockholm time
 
 [Mac packages and group evidence](stage2/mac-sails-20261228.txt) · [Earlier package results](stage2/mac-routes-20261228.txt)
