@@ -7,6 +7,8 @@ use karna::mote::{Mote, Vad};
 use karna::{Vec3, vec3};
 use std::f32::consts::{FRAC_PI_2, TAU};
 
+mod crucible;
+
 pub const VAGN: u32 = 950;
 pub const BROMS: u32 = 951;
 pub const REP: u32 = 952;
@@ -37,7 +39,7 @@ pub fn nat(k: u32) -> Option<Nat> {
         KNUT => knut(&mut b),
         LUCKA => lucka(&mut b),
         LINA => rep(&mut b, 0.022),
-        _ => return None,
+        _ => return crucible::mesh(k),
     }
     Some(b.nat)
 }
@@ -401,6 +403,7 @@ fn lucka(b: &mut B) {
     b.f(0xf7b74b)
         .mask(DRAG)
         .klot(TAG, Vec3::splat(0.106), 1, 0.);
+    crucible::stem(b);
 }
 
 impl crate::Varldsvy {
@@ -459,6 +462,7 @@ impl crate::Varldsvy {
         self.motet(&m, 0.);
     }
     pub(super) fn motet(&mut self, m: &Mote, dt: f32) {
+        self.vent_floats(m);
         for k in 0..m.antal() {
             let hand = m.hand[k] != 0;
             let q = m.plats[k];

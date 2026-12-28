@@ -27,6 +27,18 @@ use karna::{Vec2, Vec3, vec2, vec3};
 use std::collections::HashMap;
 use std::rc::Rc;
 
+fn warning_shape(form: Form) -> (f32, f32) {
+    match form {
+        Form::Kon { r, halv } => (r, halv),
+        Form::Cirkel { r } => (r, std::f32::consts::PI),
+        // A ground shock hits the entire disc, including contact. The server
+        // measures the distance to the edge of the player in strid::i_form.
+        Form::Ring { r } => (r + Sort::Spelare.def().r, std::f32::consts::PI),
+        Form::Strale { r } => (r, 0.025),
+        Form::Skott { .. } => (3.0, 0.12),
+    }
+}
+
 // Folkvalet hör till avfärden från Kite’s End. En vindbrunn på en
 // annan ö ska inte se ut att öppna samma meny. Hissar hanteras för sig.
 fn vid_avfard(p: Vec3) -> bool {
@@ -690,13 +702,35 @@ impl Varldsvy {
             if orrek { pose = 10.; }
             let boss_kna = so == Sort::Urandan && g.r.flaggor & flagga::STEL != 0; if boss_kna { pose = 9.0; fl -= 16.0; }
             let mut hand = 0.0; let mut prog = 0.0;
-            if let Some((a, kvar)) = g.r.attack() { if so == Sort::Spelare || so == Sort::Foljare || so.def().attacker.is_empty() { hand = 1.0 + (a % 3) as f32; prog = 1.0 - (kvar / karna::strid::SLAGTID[a % 3]).clamp(0.0, 1.0); if v.sista_attack != Some(a) { v.slag = 1.0; } } else if let Some(at) = so.def().attacker.get(a) { hand = 4.0; prog = 1.0 - (kvar / at.sikta).clamp(0.0, 1.0); if g.ser.fientlig || matches!(so.def().lag, Lag::Vild) { varn.push((at.form, v.pos, g.r.yaw, prog)); } } v.sista_attack = Some(a); } else { v.sista_attack = None; }
+            let mut orrek_attack = None;
+            if let Some((a, kvar)) = g.r.attack() {
+                if so == Sort::Spelare || so == Sort::Foljare || so.def().attacker.is_empty() {
+                    hand = 1.0 + (a % 3) as f32;
+                    prog = 1.0 - (kvar / karna::strid::SLAGTID[a % 3]).clamp(0.0, 1.0);
+                    if v.sista_attack != Some(a) { v.slag = 1.0; }
+                } else if let Some(at) = so.def().attacker.get(a) {
+                    hand = 4.0;
+                    prog = 1.0 - (kvar / at.sikta).clamp(0.0, 1.0);
+                    if g.ser.fientlig || matches!(so.def().lag, Lag::Vild) {
+                        if so == Sort::Slaggfadern {
+                            if !orrek && g.r.hp > 0. { orrek_attack = Some(at.form); }
+                        } else {
+                            varn.push((at.form, v.pos, g.r.yaw, prog));
+                        }
+                    }
+                }
+                v.sista_attack = Some(a);
+            } else { v.sista_attack = None; }
             if g.r.flaggor & bitar::PARERAR != 0 { hand = 5.0; } else if g.r.flaggor & bitar::ATER != 0 { hand = 6.0; } else if v.arbete > 0.0 { hand = if v.bruk { 8.0 } else { 7.0 }; prog = 1.0 - v.arbete / verktyg::TID; }
             let verktyg = if matches!(hand as i32, 7 | 8) { v.redskap } else { g.r.verktyg() };
             // Mängder hålls privata. Visa innehåll för andra enbart när de fyller redskapet.
             let val = matches!(so, Sort::Spelare | Sort::Foljare).then_some((verktyg, hand == 7.));
             if g.ser.rider.is_some() { pose = 8.0; }
             let (p, yaw, fas, gang, dold) = (v.pos, v.yaw, v.fas, v.gang, v.dold); let egen = pose + prog.clamp(0.0, 0.97); let fl = fl + 64.0 * hand; let hp = g.r.hp;
+            if let Some(form) = orrek_attack {
+                // Place the strike at the reported position, independent of body interpolation.
+                self.warn_orrek(form, g.r.pos, g.r.yaw, prog, &mut varn);
+            }
             if dold || (hp <= 0.0 && !orrek && !matches!(so, Sort::Spelare | Sort::Foljare)) { continue; }
             n += 1;
             let folk = match g.ser.lag { Lag::Folk(f) => f as usize, _ => 4 };
@@ -770,9 +804,10 @@ impl Varldsvy {
         let f = |x: i32, z: i32| s.falt.get(&(x, z)).copied(); let b = |_: u32| false; let o = s.omgivning(&[], &f, &b);
         let (mut p, mut c) = (vec![], vec![]);
         for &(form, m, yaw, prog) in v.iter().take(24) {
-            let (r, halv, inre) = match form { Form::Kon { r, halv } => (r, halv, 0.0), Form::Cirkel { r } => (r, std::f32::consts::PI, 0.0), Form::Ring { r } => (r, std::f32::consts::PI, r * 0.25), Form::Strale { r } => (r, 0.025, 0.0), Form::Skott { .. } => (3.0, 0.12, 0.0) };
-            let (n, k) = (if halv > 1.0 { 28 } else { 12 }, if r > 15.0 { 14 } else { 6 });
-            let q = |i: usize, j: usize| { let a = yaw - halv + 2.0 * halv * i as f32 / n as f32; let d = inre + (r - inre) * j as f32 / k as f32; let w = if matches!(form, Form::Strale { .. }) { 0.35 } else { 0.0 }; let sid = vec2(yaw.cos(), -yaw.sin()) * w * (i as f32 / n as f32 * 2.0 - 1.0); let x = m.x + a.sin() * d + sid.x; let z = m.z + a.cos() * d + sid.y; vec3(x, o.mark(vec3(x, m.y, z)).max(o.vatten(vec3(x, m.y, z))).clamp(m.y - 3.0, m.y + 3.0) + 0.12, z) };
+            let (r, halv) = warning_shape(form);
+            let n = if matches!(form, Form::Ring { .. }) { 56 } else if halv > 1.0 { 28 } else { 12 };
+            let k = if r > 15.0 { 14 } else { 6 };
+            let q = |i: usize, j: usize| { let a = yaw - halv + 2.0 * halv * i as f32 / n as f32; let d = r * j as f32 / k as f32; let w = if matches!(form, Form::Strale { .. }) { 0.35 } else { 0.0 }; let sid = vec2(yaw.cos(), -yaw.sin()) * w * (i as f32 / n as f32 * 2.0 - 1.0); let x = m.x + a.sin() * d + sid.x; let z = m.z + a.cos() * d + sid.y; vec3(x, o.mark(vec3(x, m.y, z)).max(o.vatten(vec3(x, m.y, z))).clamp(m.y - 3.0, m.y + 3.0) + 0.12, z) };
             for i in 0..n { for j in 0..k { let (u0, u1) = (j as f32 / k as f32, (j + 1) as f32 / k as f32); let kant = |i: usize| if halv > 3.0 { 0.0 } else { (i as f32 / n as f32 * 2.0 - 1.0).abs() }; for (a, b, u) in [(i, j, u0), (i + 1, j, u0), (i + 1, j + 1, u1), (i, j, u0), (i + 1, j + 1, u1), (i, j + 1, u1)] { p.push(q(a, b)); c.push([u, kant(a), 0.0, prog]); } } }
         }
         nod.set_mesh(&rita::yta(&p, None, &c, None)); nod.set_visible(true);

@@ -9,7 +9,7 @@ void fragment() {
 		ALBEDO = c.a > 0.4 ? vec3(0.012, 0.01, 0.01) : vec3(0.02, 0.05, 0.08); ALPHA = c.a * mix(0.75, 1.0, a);
 	} else {
 		float fyll = step(c.r, c.a); float kant = smoothstep(0.93, 0.98, c.r) + smoothstep(0.93, 0.98, c.g);
-		float front = smoothstep(0.05, 0.0, abs(c.r - c.a));
+		float front = 1.0 - smoothstep(0.0, 0.05, abs(c.r - c.a));
 		ALBEDO = mix(farg, vec3(1.0, 0.9, 0.6), front); ALPHA = clamp(0.13 + fyll * 0.24 + kant * 0.55 + front * 0.5, 0.0, 0.92);
 	}
 }
