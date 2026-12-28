@@ -498,6 +498,98 @@ mod tests {
     use super::*;
     use std::{collections::HashSet, time::Instant};
 
+    // Sample a real animal with a long enough beat to hear footsteps before
+    // the visitor reaches the saddle. The two populations use different IDs.
+    fn resting_grazer(off_road: bool) -> (Bo, Round, f64) {
+        let mut sim = Sim::ny(1);
+        for district in [3, 1, 8, 11] {
+            let centre = Cell::vid(0, point(YTTRE[district].mitt, 0.));
+            for x in centre.x - 4..=centre.x + 4 {
+                for z in centre.z - 4..=centre.z + 4 {
+                    for home in befolkning(Cell { x, z, ..centre }) {
+                        if !matches!(home.sort, Ragbock | Flotare)
+                            || wild::marked(home.id) != off_road
+                        {
+                            continue;
+                        }
+                        let Some(path) = patrol(&ny_bo(&sim, &home)) else { continue };
+                        if flat(path.start).distance(flat(path.end)) < 8.9 {
+                            continue;
+                        }
+                        // Spawn during an ordinary grazing pause, using the
+                        // world clock to reproduce the same moment each time.
+                        for tenth in 0..600 {
+                            sim.tid = f64::from(tenth) / 10.;
+                            if [0., 1., 2.].into_iter().all(|dt| {
+                                path.at(sim.tid + dt, home.id) == flat(path.start)
+                            }) {
+                                return (home, *path, sim.tid);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        panic!("no grazing stop found, off road = {off_road}");
+    }
+
+    #[test]
+    fn quiet_approach_to_roaming_grazers_allows_a_real_mount() {
+        use crate::sim::Sp;
+        use karna::kropp::knapp;
+
+        for off_road in [false, true] {
+            let (home, path, time) = resting_grazer(off_road);
+            let along = (flat(path.end) - flat(path.start)).normalize();
+            let setup = || {
+                let mut sim = Sim::ny(1);
+                sim.tid = time;
+                let p = flat(path.start) + along * 4.3;
+                let mut player = Varelse::ny(7, Spelare, 0, point(p, sim.varld.hojd(p.x, p.y, false)));
+                player.sp = Some(Box::new(Sp::ny(Default::default(), 1, 1, 1)));
+                player.nystat(time);
+                sim.lagg_till(player);
+                sim.lagg_till(ny_bo(&sim, &home));
+                assert!(moving(&sim.v[1]));
+                assert!(sim.v[0].k.pos.distance(sim.v[1].k.pos) < 5.);
+                sim
+            };
+
+            let mut sim = setup();
+            sim.v[0].ind.dir = -along;
+            sim.v[0].ind.knappar = knapp::WALK;
+            for _ in 0..32 {
+                sim.steg();
+                assert_eq!(sim.v[1].ind.dir, Vec2::ZERO, "spooked by walking");
+            }
+            assert!(sim.v[0].k.pos.distance(sim.v[1].k.pos) < 3.4);
+            sim.v[0].ind.dir = Vec2::ZERO;
+            sim.v[0].ind.knappar = knapp::ANVAND;
+            for _ in 0..4 {
+                sim.steg();
+                sim.v[0].ind.knappar = 0;
+            }
+            assert_eq!(sim.v[0].jaglage().rider, Some(home.sort));
+
+            for button in [knapp::SPRING, knapp::SLAG, knapp::WALK] {
+                let mut sim = setup();
+                sim.v[0].ind.knappar = button;
+                if button == knapp::SLAG {
+                    sim.v[0].ind.yaw = along.x.atan2(along.y);
+                } else {
+                    sim.v[0].ind.dir = -along;
+                }
+                if button == knapp::WALK {
+                    sim.v[1].st.brand = 4.;
+                }
+                for _ in 0..6 {
+                    sim.steg();
+                }
+                assert!(sim.v[1].ind.dir.dot(along) > 0.6, "no flight from {button}");
+            }
+        }
+    }
+
     #[test]
     fn scouts_leave_the_far_verge_passable_but_fight_on_approach() {
         use crate::sim::Sp;

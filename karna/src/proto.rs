@@ -6,9 +6,9 @@ use crate::samhalle::{Belagring, Brott, Vindpelare};
 use glam::{Vec2, Vec3, vec2, vec3};
 use serde::{Deserialize, Serialize};
 
-// Prediction now uses the same eroded cliff as climbing and line of sight.
-// Older builds would disagree on footing. Local save data is unchanged.
-pub const VERSION: u16 = 5;
+// Ground speeds, thermal dives and road collisions must match on both peers.
+// The character and world file formats are unchanged.
+pub const VERSION: u16 = 6;
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub enum FranKlient {
@@ -18,6 +18,8 @@ pub enum FranKlient {
     Kmd(Kmd),
     /// Optional birthplace for a new character. Append to keep existing packet tags stable.
     StartAt { namn: String, nyckel: String, version: u16, origin: u8 },
+    // The old unversioned Importera tag stays reserved for an explicit rejection.
+    ImportAt { namn: String, nyckel: String, data: Vec<u8>, version: u16 },
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Kanal { Nara, Folk, Grupp, Klan, Varlden, Viska }

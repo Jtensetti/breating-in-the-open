@@ -344,7 +344,8 @@ fn steg_inre(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, 
                     let speed = (ground + (G * drop + 2.0) * dt).min(target);
                     let lateral = plan - course * plan.dot(course);
                     plan = (course * speed + lateral * (-2.2 * dt).exp()).clamp_length_max(limit);
-                    -speed * drop / (1. - drop * drop).sqrt() - 1.9 * (1. - tuck)
+                    // The exposed wing still catches lift as it folds into a dive.
+                    (uppvind - 1.9) * (1. - tuck) - speed * drop / (1. - drop * drop).sqrt()
                 } else {
                     plan = plan.lerp(dir * cruise + wind * 2., 1. - (-2.2 * dt).exp());
                     if svag { -9. } else { uppvind - 1.9 }

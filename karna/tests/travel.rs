@@ -126,6 +126,51 @@ fn flight_uses_gear_gravity_and_a_following_wave() {
 }
 
 #[test]
+fn tucking_in_a_live_updraft_releases_lift_gradually() {
+    let v = Varld::ny();
+    let o = Omgivning {
+        varld: &v,
+        rum: &Rum::Varld,
+        tid: 6.,
+        extra: &[],
+        falt: &|_, _| None,
+        borta: &|_| false,
+    };
+    let start = karna::varld::vindbrunn(12).unwrap() + vec3(0., 12., 0.);
+    let fy = profile(None);
+    let climb = |pitch| {
+        let mut k = Kropp {
+            pos: start,
+            vel: vec3(14., 0., 0.),
+            luft: 1.,
+            lage: Lage::Glid,
+            ork: 100.,
+            ..Default::default()
+        };
+        let ind = avkvantisera(&kvantisera(&Indata {
+            dir: Vec2::X,
+            knappar: knapp::HOPP | knapp::SPRING,
+            pitch,
+            ..Default::default()
+        }));
+        for _ in 0..6 {
+            assert!(o.uppvind(k.pos) > 14.);
+            steg(&mut k, &fy, &ind, &o, false, DT);
+            assert_eq!(k.lage, Lage::Glid);
+        }
+        k.vel.y
+    };
+
+    // Adjacent network inputs on either side of the -0.23 radian threshold.
+    let open = climb(-18. / 80.);
+    let shallow = climb(-19. / 80.);
+    assert!(open > 5. && (open - shallow).abs() < 0.01, "{open} vs {shallow}");
+    let partial = climb(-44. / 80.);
+    assert!(partial > 0. && partial < shallow);
+    assert!(climb(-1.) < 0., "full tuck must dive even over the vent");
+}
+
+#[test]
 fn fast_flight_cannot_cross_a_narrow_lintel_in_one_tick() {
     let v = Varld::ny();
     let wall = Hinder::lada(501., 0., 0.08, 4., 0., 844., 853.);

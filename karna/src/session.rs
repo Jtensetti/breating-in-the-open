@@ -71,7 +71,7 @@ impl Session {
         self.forsok = nu;
     }
     pub fn kmd(&mut self, k: Kmd) { let b = pack(&FranKlient::Kmd(k)); if let Some(v) = self.vag.last_mut() { v.lank.skicka(&b); } }
-    pub fn importera(&mut self, data: Vec<u8>) { let b = pack(&FranKlient::Importera { namn: self.namn.clone(), nyckel: self.nyckel.clone(), data }); if let Some(v) = self.vag.first_mut() { v.lank = Lank::ny(self.slump.nasta() | 1, 1); v.lank.skicka(&b); } }
+    pub fn importera(&mut self, data: Vec<u8>) { let b = pack(&FranKlient::ImportAt { version: VERSION, namn: self.namn.clone(), nyckel: self.nyckel.clone(), data }); if let Some(v) = self.vag.first_mut() { v.lank = Lank::ny(self.slump.nasta() | 1, 1); v.lank.skicka(&b); } }
     /// Världens klocka, som driver andning, vandrande berg och väggar.
     pub fn tid(&self) -> f64 { self.tid0 + (self.ms() - self.tidms) as f64 / 1000.0 * self.tempo }
     pub fn rtt(&self) -> f32 { self.vag.last().map_or(0.0, |v| v.lank.rtt) }

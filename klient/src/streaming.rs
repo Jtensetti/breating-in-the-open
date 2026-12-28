@@ -76,10 +76,44 @@ pub fn install(wanted: Option<u8>, built: u8, resident: Option<u8>) -> bool {
     wanted.is_some_and(|lod| resident.is_none() || (built == lod && resident != Some(built)))
 }
 
+// Keep the last authoritative set while terrain requests cross the network tick.
+// Two removals can swap places without changing the number of hidden props.
+use std::collections::HashSet;
+
+#[derive(Default)]
+pub struct Removed(HashSet<u32>);
+impl Removed {
+    pub fn update(&mut self, current: &HashSet<u32>) -> Option<HashSet<u32>> {
+        if &self.0 == current {
+            return None;
+        }
+        let changed = self.0.symmetric_difference(current).copied().collect();
+        self.0.clone_from(current);
+        Some(changed)
+    }
+    pub fn contains(&self, id: u32) -> bool {
+        self.0.contains(&id)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use karna::vec3;
+    #[test]
+    fn harvesting_while_a_tile_is_queued_and_regrowing_on_another_tile() {
+        let mut hidden = Removed::default();
+        let initial = HashSet::from([3, 5]);
+        assert_eq!(hidden.update(&initial), Some(initial.clone()));
+        assert!(hidden.update(&initial).is_none());
+        let next = HashSet::from([3, 7]);
+        assert_eq!(hidden.update(&next), Some(HashSet::from([5, 7])));
+        assert!(install(Some(0), 1, None));
+        assert!(hidden.contains(3) && hidden.contains(7) && !hidden.contains(5));
+        assert_eq!(hidden.update(&HashSet::new()), Some(next));
+        assert!(!hidden.contains(7));
+    }
+
     #[test]
     fn fast_flight_advances_detail_without_expanding_residency() {
         let p = vec3(64., 10., 64.);

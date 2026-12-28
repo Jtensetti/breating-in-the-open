@@ -63,12 +63,13 @@ unsafe impl ExtensionLibrary for Tillagg {}
 
 pub const FOLKFARG: [u32; 5] = [0xd9502e, 0x2f93b8, 0x8fb4f0, 0x9a62d0, 0xc9a24a];
 struct Visad { pos: Vec3, yaw: f32, fas: f32, gang: f32, traffad: f32, stor: bool, arbete: f32, bruk: bool, redskap: u8, slag: f32, sista_attack: Option<usize>, dold: bool }
-struct Bricka { lod: u8, rot: Gd<Node3D>, obj: Vec<Obj>, borta: usize }
+struct Bricka { lod: u8, rot: Gd<Node3D>, obj: Vec<Obj>, dirty: bool }
 #[derive(GodotClass)]
 #[class(base = Node3D)]
 pub struct Varldsvy {
     base: Base<Node3D>,
     s: Option<Session>, varld: Rc<Varld>, fabrik: Option<Fabrik>, brickor: HashMap<Nyckel, Bricka>, bestallda: HashMap<Nyckel, u8>,
+    removed: streaming::Removed,
     spring_mat: Option<Gd<Material>>,
     #[export] mark_mat: Option<Gd<Material>>, #[export] vatten_mat: Option<Gd<Material>>, #[export] gras_mat: Option<Gd<Material>>, #[export] figur_mat: Option<Gd<Material>>, #[export] moln_mat: Option<Gd<Material>>, #[export] ljus_mat: Option<Gd<Material>>, #[export] varning_mat: Option<Gd<Material>>, #[export] is_mat: Option<Gd<Material>>, #[export] gras_mesh: Option<Gd<ArrayMesh>>,
     /// 0 låg, 1 mellan, 2 hög
@@ -87,7 +88,7 @@ fn json_heltal(v: serde_json::Value) -> serde_json::Value { use serde_json::Valu
 #[godot_api]
 impl INode3D for Varldsvy {
     fn init(base: Base<Node3D>) -> Self {
-        Varldsvy { base, s: None, varld: Rc::new(Varld::ny()), fabrik: None, brickor: HashMap::new(), bestallda: HashMap::new(), mark_mat: None, vatten_mat: None, spring_mat: None, gras_mat: None, figur_mat: None, moln_mat: None, ljus_mat: None, varning_mat: None, is_mat: None, gras_mesh: None, kvalitet: 1, sjal: 0, pibble_steg: None, rackvidd: 1700.0,
+        Varldsvy { base, s: None, varld: Rc::new(Varld::ny()), fabrik: None, brickor: HashMap::new(), bestallda: HashMap::new(), removed: Default::default(), mark_mat: None, vatten_mat: None, spring_mat: None, gras_mat: None, figur_mat: None, moln_mat: None, ljus_mat: None, varning_mat: None, is_mat: None, gras_mesh: None, kvalitet: 1, sjal: 0, pibble_steg: None, rackvidd: 1700.0,
             grupper: HashMap::new(), obj_mesh: HashMap::new(), visade: HashMap::new(), moln: Moln::default(), partiklar: None, lampor: vec![], varning: None, faltyta: None, isyta: None, falt_sum: 0, rumsrot: None, rumsmall: -1, vaggar: vec![], statiska: vec![],
             ack: 0.0, forra: START, nu: START, mjukfel: Vec3::ZERO, jag: Default::default(), sista_yaw: 0.0, hander: VarArray::new(), mer_json: GString::new(), varld_json: GString::new(), mer_ny: false, varld_ny: false, varld_forra: None, hjarna: None, tid: 0.0, steg_ljud: 0.0, antal_figurer: 0, sista_ind: Default::default(), forra_lage: Lage::Mark }
     }
@@ -138,7 +139,7 @@ impl Varldsvy {
     /// Ett bildsteg: läs nätet, räkna framåt i fasta steg, rita.
     #[func] fn bild(&mut self, dt: f32, dir: Vector2, yaw: f32, pitch: f32, knappar: i32, kamera: Vector3) {
         self.tid += dt;
-        let Some(mut s) = self.s.take() else { self.landskap(g3(kamera), self.rumsmall >= 0, 0.0); self.partikelsteg(dt); return };
+        let Some(mut s) = self.s.take() else { self.landskap(g3(kamera), self.rumsmall >= 0, &Default::default()); self.partikelsteg(dt); return };
         s.las();
         let ind = Indata { dir: vec2(dir.x, dir.y), yaw, pitch, knappar: knappar as u16 }.tvatta();
         self.sista_ind = ind;
@@ -150,7 +151,7 @@ impl Varldsvy {
         if self.varld_forra.as_ref() != Some(&s.vmer) { self.varld_forra = Some(s.vmer.clone()); self.varld_json = GString::from(serde_json::to_string(&s.vmer).unwrap_or_default().as_str()); self.varld_ny = true; }
         let i_rum = matches!(s.rum, Rum::Instans(_));
         let p = self.min_pos();
-        self.landskap(if s.har { p } else { g3(kamera) }, i_rum, s.tid());
+        self.landskap(if s.har { p } else { g3(kamera) }, i_rum, &s.borta);
         self.rum(&s);
         self.figurer(&s, dt);
         self.falten(&s);
@@ -397,13 +398,18 @@ impl Varldsvy {
     }
 
     // ---- Landskapet ----
-    fn landskap(&mut self, p: Vec3, dold: bool, _t: f64) {
+    fn landskap(&mut self, p: Vec3, dold: bool, removed: &std::collections::HashSet<u32>) {
         for b in self.brickor.values_mut() { if b.rot.is_visible() == dold { b.rot.set_visible(!dold); } }
         for n in &mut self.statiska { if n.is_visible() == dold { n.set_visible(!dold); } }
         if dold || self.mark_mat.is_none() { return; }
         if self.fabrik.is_none() { self.fabrik = Some(Fabrik::ny(3)); self.fasta(); }
         let under = ar_under(p.y);
-        let borta_n = self.s.as_ref().map_or(0, |s| s.borta.len());
+        // The live Session is borrowed by bild and is absent from self.s here.
+        if let Some(changes) = self.removed.update(removed) {
+            for b in self.brickor.values_mut() {
+                b.dirty |= b.obj.iter().any(|o| changes.contains(&o.id));
+            }
+        }
         let r = if under { self.rackvidd.min(520.0) } else { self.rackvidd };
         let nr = (r / terrang::RUTA).ceil() as i32; let (cx, cz) = ((p.x / terrang::RUTA).floor() as i32, (p.z / terrang::RUTA).floor() as i32);
         let hog = if p.y > hojd(p.x, p.z) + 90.0 && !under { 0.0 } else { [150.0, 200.0, 290.0][self.kvalitet.clamp(0, 2) as usize] };
@@ -420,29 +426,46 @@ impl Varldsvy {
             }
         } }
         requests.sort_by(|a, b| a.0.total_cmp(&b.0));
-        let f = self.fabrik.as_mut().unwrap();
-        for (_, order) in requests {
-            if f.vantar >= streaming::JOBS || f.order.send(order).is_err() { break; }
-            self.bestallda.insert(order.nyckel, order.lod);
-            f.vantar += 1;
-        }
         let retired: Vec<Nyckel> = self.brickor.keys().filter(|k| !wanted.contains_key(k)).copied().collect();
         for k in retired { if let Some(mut b) = self.brickor.remove(&k) { b.rot.queue_free(); } }
         // GPU submission must stay on the main thread. A heavy tile may
         // finish over budget, but a second one then waits for another frame.
         let start = std::time::Instant::now();
-        for n in 0..streaming::INSTALLS {
-            if n>0 && start.elapsed().as_micros() >= streaming::INSTALL_BUDGET_US { break; }
+        let mut installs = 0;
+        while installs < streaming::INSTALLS {
+            if installs > 0 && start.elapsed().as_micros() >= streaming::INSTALL_BUDGET_US { break; }
             let f = self.fabrik.as_mut().unwrap();
             let Ok(k) = f.klara.try_recv() else { break };
             f.vantar -= 1;
             self.bestallda.remove(&k.nyckel);
             if streaming::install(wanted.get(&k.nyckel).copied(),k.lod,self.brickor.get(&k.nyckel).map(|b|b.lod)) {
                 self.bricka(k);
+                installs += 1;
             }
         }
-        // Träd som fällts eller vuxit upp igen
-        if let Some(k) = self.brickor.iter().find(|b| b.1.lod < 2 && b.1.borta != borta_n && b.0.0 == under).map(|b| *b.0) { let b = self.brickor.get(&k).unwrap(); let (mut rot, obj, lod) = (b.rot.clone(), b.obj.clone(), b.lod); if let Some(mut g) = rot.get_node_or_null("obj") { g.set_name("gammal"); g.queue_free(); } self.ting(&mut rot, &obj, lod); self.brickor.get_mut(&k).unwrap().borta = borta_n; }
+        // A discarded reply frees its slot for this frame, including on layer changes.
+        let f = self.fabrik.as_mut().unwrap();
+        for (_, order) in requests {
+            if f.vantar >= streaming::JOBS || f.order.send(order).is_err() { break; }
+            self.bestallda.insert(order.nyckel, order.lod);
+            f.vantar += 1;
+        }
+        // Only rebuild affected batches. Prefer changes near the player's hands.
+        if let Some(key) = self.brickor.iter().filter(|(_, b)| b.dirty)
+            .min_by(|(a, _), (b, _)| {
+                let dist = |k: &Nyckel| (k.1 - cx).pow(2) + (k.2 - cz).pow(2);
+                dist(a).cmp(&dist(b))
+            }).map(|(key, _)| *key)
+        {
+            let b = self.brickor.get_mut(&key).unwrap();
+            b.dirty = false;
+            let (mut rot, obj, lod) = (b.rot.clone(), b.obj.clone(), b.lod);
+            if let Some(mut g) = rot.get_node_or_null("obj") {
+                g.set_name("retired");
+                g.queue_free();
+            }
+            self.ting(&mut rot, &obj, lod);
+        }
         self.varld.glom(p, 260.0);
     }
     fn bricka(&mut self, k: terrang::Klar) {
@@ -458,19 +481,17 @@ impl Varldsvy {
             mm.set_buffer(&PackedFloat32Array::from(b.as_slice()));
             let mut nod = MultiMeshInstance3D::new_alloc(); nod.set_multimesh(&mm); nod.set_material_override(mat); nod.set_position(v3(mitt)); nod.set_cast_shadows_setting(godot::classes::geometry_instance_3d::ShadowCastingSetting::OFF); nod.set_visibility_range_end(118.0); rot.add_child(&nod);
         } }
-        let borta = self.s.as_ref().map_or(0, |s| s.borta.len());
         for o in k.oar { self.himmelo(&mut rot, o, k.lod); }
         self.ting(&mut rot, &k.obj, k.lod);
         self.rot().add_child(&rot);
-        if let Some(mut g) = self.brickor.insert(k.nyckel, Bricka { lod: k.lod, rot, obj: k.obj, borta }) { g.rot.queue_free(); }
+        if let Some(mut g) = self.brickor.insert(k.nyckel, Bricka { lod: k.lod, rot, obj: k.obj, dirty: false }) { g.rot.queue_free(); }
     }
     fn obj_mesh(&mut self, o: Objekt, detalj: u32) -> Gd<ArrayMesh> { self.obj_mesh.entry((o as u8, detalj as u8)).or_insert_with(|| rita::nat(&modeller::objekt(o, detalj))).clone() }
     fn ting(&mut self, rot: &mut Gd<Node3D>, obj: &[Obj], lod: u8) {
         let mut hall = Node3D::new_alloc(); hall.set_name("obj");
         let mut per: HashMap<(u8, u8), Vec<&Obj>> = HashMap::new();
-        let borta = |id: u32| self.s.as_ref().is_some_and(|s| s.borta.contains(&id));
         for o in obj {
-            if borta(o.id) || (lod == 2 && matches!(o.sort, Objekt::Sten | Objekt::Askvaxt | Objekt::Ring | Objekt::Kristall | Objekt::Glodlok | Objekt::Lager | Objekt::Trade)) { continue; }
+            if self.removed.contains(o.id) || (lod == 2 && matches!(o.sort, Objekt::Sten | Objekt::Askvaxt | Objekt::Ring | Objekt::Kristall | Objekt::Glodlok | Objekt::Lager | Objekt::Trade)) { continue; }
             let himmel = o.pos.y > 150. && (matches!(o.sort, Objekt::Lov | Objekt::Hydda | Objekt::Stall | Objekt::Smedja | Objekt::Torn) || o.ger()==Some(Sak::Malm));
             let stil = if o.sort == Objekt::Lov && !himmel && o.pos.y > 0.
                 && vec2(o.pos.x, o.pos.z).distance_squared(REGION[0].mitt) < 380.*380. { 240 }

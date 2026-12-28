@@ -296,7 +296,8 @@ impl Hjarta {
             let svar = match packa_upp::<FranKlient>(&b) {
                 Some(FranKlient::Logga { namn, nyckel, version }) => self.logga(&namn, &nyckel, version, None, 0),
                 Some(FranKlient::StartAt { namn, nyckel, version, origin }) => self.logga(&namn, &nyckel, version, None, origin),
-                Some(FranKlient::Importera { namn, nyckel, data }) => self.logga(&namn, &nyckel, VERSION, Some(data), 0),
+                Some(FranKlient::Importera { .. }) => Err("fel_version"),
+                Some(FranKlient::ImportAt { namn, nyckel, data, version }) => self.logga(&namn, &nyckel, version, Some(data), 0),
                 _ => continue,
             };
             let svar = svar.unwrap_or_else(|s| TillKlient::Nej(s.into()));
@@ -787,10 +788,13 @@ mod test {
     }
 
     #[test]
-    fn previous_cliff_prediction_cannot_join_new_physics() {
+    fn previous_cliff_and_travel_prediction_cannot_join_new_physics() {
         let mut h = Hjarta::ny(crate::val(0, ":memory:".into())).unwrap();
         for origin in 0..=4 {
-            assert_eq!(h.logga("Lark", "test-world", 4, None, origin).unwrap_err(), "fel_version");
+            for v in [4, 5] {
+                assert_eq!(h.logga("Lark", "test-world", v, None, origin).unwrap_err(), "fel_version");
+                assert_eq!(h.logga("Lark", "test-world", v, Some(vec![]), origin).unwrap_err(), "fel_version");
+            }
         }
         assert!(h.kar.is_empty() && h.hitta("Lark").is_none());
     }

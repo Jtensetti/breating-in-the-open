@@ -1,7 +1,7 @@
 //! Local work rounds in the High Drift. A route is just a pair of safe stops.
 //! Simulation, environmental effects, taming and movement still use normal bodies.
 use super::{Bo, Cell, Sim, Sort, Varelse, Vec2, Vec3, vec2, vec3};
-use karna::data::{Hjarna, Sak};
+use karna::data::{Hjarna, Lag, Sak};
 use karna::island_life::island_story;
 use karna::proto::TillKlient;
 use karna::varld::*;
@@ -348,8 +348,12 @@ pub(crate) fn steer(sim: &Sim, e: &mut Varelse) -> bool {
     let mut target = round.at(sim.tid, e.id);
     let mut closest = None;
     let mut distance = if e.sort == Sort::Folk { 3.6 } else { 5. };
+    // Keep grazing on the surveyed path when someone walks up quietly.
+    // Filter before choosing the closest threat so a second runner still counts.
+    let grazing = e.sort.def().lag == Lag::Vild && e.sort.def().hjarna == Hjarna::Skygg
+        && e.st.brand <= 0. && e.vakt <= 0. && e.strid <= 0.;
     sim.nara(0, p, distance, |x| {
-        if x.s.sort == Sort::Spelare && x.s.hp > 0. {
+        if x.s.sort == Sort::Spelare && x.s.hp > 0. && !(grazing && x.s.quiet) {
             let d = p.distance(x.s.pos);
             if d < distance {
                 distance = d;
