@@ -739,8 +739,10 @@ static func _sail_point(m: Vector3, side: float, u: float, w: float) -> Vector3:
 	var span := throat + w * width * (0.87 if short else 1.0)
 	var crown := 29.0 if short else 32.5
 	var height := lerpf(crown, 17.1, u) - w * (1.2 - 1.78 * u)
-	var fold := sin(PI * w) * (1.2 + 0.18 * cos(PI * 6.0 * w)) * sin(PI * u)
-	var depth := side * (0.34 + w * w * (1.3 + 2.4 * u)) + fold
+	# Keep the resting section on the chord of its ropes. The pleats
+	# alternate across it, so neither yard has a built-in wind direction.
+	var fold := 0.09 * sin(PI * w) * sin(PI * 6.0 * w) * sin(PI * u)
+	var depth := side * (0.34 + w * (1.3 + 2.4 * u)) + fold
 	return m + CASTING_AXIS * side * span + Vector3.UP * height + CASTING_FACE * depth
 
 func _casting_sails(m: Vector3, pillars: Array[Vector3]) -> void:

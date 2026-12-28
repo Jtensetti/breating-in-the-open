@@ -28,6 +28,28 @@ func clearance(map: Varldsvy, eye: Vector3, target: Vector3) -> float:
 		margin = minf(margin, p.y - map.hojd(p.x, p.z))
 	return margin
 
+# Measure against the chord between the actual rope vertices. Even at
+# minimum flutter, pressure must reverse the side on which a panel fills.
+# The idle weave matters most when motion is reduced to 35 percent.
+func check_fill(points: PackedVector3Array, uv: PackedVector2Array, colour: PackedColorArray, key: String) -> void:
+	var minimum := INF
+	for u: float in [0.25, 0.5, 0.75]:
+		var inner := points[uv.find(Vector2(0.0, u))]
+		var outer := points[uv.find(Vector2(1.0, u))]
+		var centre := uv.find(Vector2(0.5, u))
+		check(centre >= 0, "missing centre of canvas")
+		var p := points[centre]
+		var radial := Vector3(p.x, 0.0, p.z).normalized()
+		for motion: float in [1.0, 0.35]:
+			for pressure: float in [-1.0, 1.0]:
+				var wind := radial * pressure
+				var filled := p + wind * (1.65 - 0.22) * colour[centre].a * motion
+				var offset := filled - inner.lerp(outer, 0.5)
+				var across := District.CASTING_FACE.dot(offset) * signf(District.CASTING_FACE.dot(wind))
+				minimum = minf(minimum, across)
+				check(across > 0.1, "%s inverted at %.2f, motion %.2f, pressure %+.1f, offset %.3f" % [key, u, motion, pressure, across])
+	print("%s minimum downwind depth %.3f m" % [key, minimum])
+
 func _ready() -> void:
 	# Let the autoloads finish starting their streams before shutdown.
 	await get_tree().create_timer(0.55).timeout
@@ -48,6 +70,7 @@ func _ready() -> void:
 		var points: PackedVector3Array = mesh[Mesh.ARRAY_VERTEX]
 		var uv: PackedVector2Array = mesh[Mesh.ARRAY_TEX_UV]
 		var colour: PackedColorArray = mesh[Mesh.ARRAY_COLOR]
+		check_fill(points, uv, colour, key)
 		var peak := 0.0
 		var halfway := 0.0
 		check(points.size() == 24 * 18 * 6, "incomplete canvas")
