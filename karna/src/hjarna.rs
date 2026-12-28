@@ -210,9 +210,10 @@ impl Hjarna {
             let sort = x.r.sparr().map(sparr_sort);
             let redo = sort.is_none_or(|q| self.har(s, el_for(q)));
             if redo { if d < 2.6 { i.knappar |= self.tryck(knapp::ANVAND); self.lat = 0.4; } else { self.ga(s, x.r.pos, i, dt); i.knappar |= knapp::SPRING; } return true; }
+            if self.hamta(s, el_for(sort.unwrap()), i, dt) { i.knappar |= knapp::SPRING; return true; }
         }
         // Ha rätt element redo till Urandans nästa knut
-        if x.sort == Sort::Urandan && self.roll != 0 && let Some(q) = x.r.sparr().map(sparr_sort) && !self.har(s, el_for(q)) && d > 6.0 && self.hamta(s, el_for(q), i, dt) { return true; }
+        if x.sort == Sort::Urandan && self.roll != 0 && let Some(q) = x.r.sparr().map(sparr_sort) && !self.har(s, el_for(q)) && self.hamta(s, el_for(q), i, dt) { return true; }
         if f & flagga::FRUSEN != 0 { self.hugg(s, x, i, dt); return true; }
         // Vävare och skyttar använder det de har i lungorna när det ger en reaktion
         if self.roll != 0 && x.sort != Sort::Urandan && s.jag.ande > PUFF + 1.0 && d < 13.0 && self.puffat <= 0.0 {

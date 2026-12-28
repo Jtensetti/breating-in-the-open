@@ -73,7 +73,7 @@ const fn rid(tam: bool, hjalp: u8, ga: f32, spring: f32, hopp: f32, sits: f32) -
 const T: Def = Def { namn: ["", ""], lag: Lag::Ting, hp: 1.0, r: 0.6, h: 1.8, material: KOTT, fart: 0.0, hjarna: Hjarna::Ingen, syn: 0.0, attacker: &[], rid: None, byte: &[], fast: false };
 const KNUT: Def = Def { hp: 1e6, r: 1.2, h: 2.4, fast: true, ..T };
 const M: Def = Def { lag: Lag::Kvav, hjarna: Hjarna::Jagar, syn: 20.0, ..T };
-const BOSS: Def = Def { lag: Lag::Kvav, hp: 520.0, r: 2.6, h: 6.0, material: JATTE, fart: 3.4, hjarna: Hjarna::Jagar, syn: 60.0, byte: &[(Sak::Djupglod, 1.0, 3)], ..T };
+const BOSS: Def = Def { lag: Lag::Kvav, hp: 1500.0, r: 2.6, h: 6.0, material: JATTE, fart: 3.4, hjarna: Hjarna::Jagar, syn: 60.0, byte: &[(Sak::Djupglod, 1.0, 3)], ..T };
 
 pub static DEF: [Def; Sort::ANTAL] = [
     Def { namn: ["Spelare", "Player"], lag: Lag::Folk(0), hp: 100.0, r: 0.4, h: 1.7, fart: 5.4, ..T },
@@ -100,7 +100,7 @@ pub static DEF: [Def; Sort::ANTAL] = [
     Def { namn: ["Gnistmodern", "The Sparkmother"], attacker: &[ae(Skott { fart: 14.0 }, 16.0, 0.8, 1.8, 30.0, El::Blixt), a(Cirkel { r: 8.0 }, 26.0, 1.3, 3.6, 7.0)], ..BOSS },
     Def { namn: ["Isfadern", "The Icefather"], attacker: &[ae(Kon { r: 11.0, halv: 0.7 }, 20.0, 1.1, 2.8, 10.0, El::Kold), a(Ring { r: 14.0 }, 26.0, 1.2, 4.2, 14.0)], ..BOSS },
     Def { namn: ["Glödfödd", "The Emberborn"], attacker: &[ae(Skott { fart: 13.0 }, 16.0, 0.8, 2.0, 30.0, El::Eld), a(Kon { r: 8.0, halv: 1.0 }, 26.0, 1.0, 2.6, 7.0)], ..BOSS },
-    Def { namn: ["Urandan", "The First Breath"], hp: 620.0, r: 5.0, h: 13.0, material: STENJATTE, fart: 2.6, attacker: &[a(Ring { r: 20.0 }, 26.0, 1.5, 4.0, 18.0), a(Kon { r: 13.0, halv: 0.8 }, 32.0, 1.3, 3.0, 11.0), ae(Skott { fart: 13.0 }, 18.0, 0.9, 2.6, 40.0, El::Kold)],
+    Def { namn: ["Urandan", "The First Breath"], hp: 1000.0, r: 5.0, h: 13.0, material: STENJATTE, fart: 2.6, attacker: &[a(Ring { r: 20.0 }, 26.0, 1.5, 4.0, 18.0), a(Kon { r: 13.0, halv: 0.8 }, 32.0, 1.3, 3.0, 11.0), ae(Skott { fart: 13.0 }, 18.0, 0.9, 2.6, 40.0, El::Kold)],
         rid: Some(Rid { ork: 6.0, platser: 16, ..rid(false, 1, 0.0, 0.0, 0.0, 13.0) }), ..BOSS },
     Def { namn: ["Frusen knut", "Frozen Knot"], material: IS, ..KNUT },
     Def { namn: ["Brinnande knut", "Burning Knot"], material: GLODKNUT, ..KNUT },

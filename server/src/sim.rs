@@ -794,6 +794,8 @@ impl Sim {
             }
             return;
         }
+        // På knä tar den ingen skada. Nu är det banden som räknas, inte slagen.
+        if e.sort == Sort::Urandan && e.oppen > 0.0 { return; }
         let mut faktor = 1.0;
         if let Some(b) = e.sparr && e.sort != Sort::Urandan {
             let m = knutmaterial(b);
