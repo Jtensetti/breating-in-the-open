@@ -1,6 +1,7 @@
 extends Control
 ## Alla menyer. Byggs av behållare så att de håller i alla skärmstorlekar och går att styra utan mus.
 
+const Bilder := preload("res://skript/bilder.gd")
 var spel: Node3D
 var skarm := ""        # vilken meny som är öppen
 var flik := "vaska"
@@ -74,6 +75,7 @@ func _rita_om() -> void:
 		"installningar": visa_installningar()
 		"kontroller": visa_kontroller()
 		"paus": visa_paus()
+		"bok": visa_bok(boksida)
 
 # ---- Byggstenar ----
 func _panel(namn: String, bredd: float, rubrik := "", hojd := 0.0, vanster := false) -> VBoxContainer:
@@ -168,6 +170,11 @@ func visa_huvud() -> void:
 	(b if Val.v.namn != "" else namn).grab_focus()
 func visa_laddar() -> void:
 	var v := _panel("laddar", 420)
+	var vy := Bilder.bild(preload("res://bilder/himmel.webp"), 0)
+	rot.add_child(vy)
+	rot.move_child(vy, 0)
+	vy.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	vy.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	v.add_child(_text(Text.t("startar"), 26, LJUS, true))
 	v.add_child(_text(Text.t("loggar_in"), 15, Color(LJUS, 0.7)))
 	v.add_child(_knapp(Text.t("avbryt"), func(): spel.lamna_varlden()))
@@ -191,6 +198,7 @@ func _bakat() -> void:
 func visa_paus() -> void:
 	var v := _panel("paus", 360, Text.t("titel"))
 	v.add_child(_knapp(Text.t("fortsatt"), stang_allt))
+	v.add_child(_knapp(Text.t("bok"), visa_bok.bind(0)))
 	v.add_child(_knapp(Text.t("vaska"), visa_flikar.bind("vaska")))
 	v.add_child(_knapp(Text.t("karta"), visa_flikar.bind("karta")))
 	v.add_child(_knapp(Text.t("installningar"), visa_installningar))
@@ -199,6 +207,26 @@ func visa_paus() -> void:
 	v.add_child(_knapp(Text.t("till_menyn"), func(): spel.lamna_varlden()))
 	v.add_child(_knapp(Text.t("avsluta"), func(): spel.avsluta()))
 	_fokus(v)
+
+var boksida := 0
+
+func visa_bok(sida: int) -> void:
+	boksida = wrapi(sida, 0, 4)
+	var v := _panel("bok", 950, Text.t("bok"))
+	var blad := Bilder.blad(boksida)
+	for y in 3:
+		var rad := HBoxContainer.new()
+		v.add_child(rad)
+		for x in 3:
+			var i := y * 3 + x
+			var namn: String = spel.tabeller.sorter[boksida * 9 + i][Text.sprak]
+			var kort := _hrad([Bilder.illustration(blad, i), _text(namn, 17)])
+			kort.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			rad.add_child(kort)
+	var fram := _knapp(Text.t("nasta"), visa_bok.bind(boksida + 1))
+	var bak := _knapp(Text.t("forra"), visa_bok.bind(boksida - 1))
+	v.add_child(_hrad([bak, _text("%d / 4" % (boksida + 1), 16, TURKOS), fram, _knapp(Text.t("tillbaka"), visa_paus)]))
+	fram.grab_focus()
 
 # ---- Inställningar ----
 func visa_installningar() -> void:
@@ -263,7 +291,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		return
 	if e.is_action_pressed("meny") or (skarm != "" and e.is_action_pressed("ui_cancel")):
 		if skarm == "": visa_paus()
-		elif skarm in ["installningar", "kontroller"]: _bakat()
+		elif skarm in ["installningar", "kontroller", "bok"]: _bakat()
 		else: stang_allt()
 	elif e.is_action_pressed("vaska"): _vaxla("vaska")
 	elif e.is_action_pressed("karta"): _vaxla("karta")
@@ -294,7 +322,7 @@ func _process(dt: float) -> void:
 	if fraga.size() > 0 and fraga[0][2] <= 0: fraga.pop_front(); _visa_fraga()
 	if fraga.size() > 0 and skarm == "" and Input.is_action_just_pressed("ui_accept") and Input.is_action_pressed("parera"): _svara(true)
 func visa_valj_folk() -> void:
-	var v := _panel("folk", 980, Text.t("valj_folk"))
+	var v := _panel("folk", maxf(980, 770 * Val.v.textstorlek), Text.t("valj_folk"))
 	v.add_child(_text(Text.t("valj_folk_om"), 15, Color(LJUS, 0.8)))
 	var h := HBoxContainer.new(); v.add_child(h)
 	for i in 4:
@@ -304,6 +332,7 @@ func visa_valj_folk() -> void:
 		s.bg_color = Color(FOLK[i].darkened(0.68), 0.95); s.border_color = FOLK[i]; s.border_width_top = 5; s.set_corner_radius_all(8); s.set_content_margin_all(16)
 		p.add_theme_stylebox_override("panel", s); p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var k := VBoxContainer.new(); p.add_child(k)
+		k.add_child(Bilder.portratt(i))
 		k.add_child(_text(r.folk[Text.sprak], 24, FOLK[i].lightened(0.35), true))
 		k.add_child(_text("%s · %s" % [r.namn[Text.sprak], Text.t("el_%d" % (i + 1))], 14, Color(LJUS, 0.75)))
 		var om := _text(Text.t("folk_%d" % i), 15); om.custom_minimum_size.y = 110; k.add_child(om)
@@ -351,6 +380,7 @@ func _flik_vaska() -> void:
 	for k in [["drakt", 0], ["vapen", 1]]:
 		var s = m.get(k[0])
 		var r := [_text("%s: %s" % [Text.t(k[0]), saknamn(int(s)) if s != null else Text.t("inget")])]
+		if s != null: r.push_front(Bilder.sak(int(s)))
 		if s != null: r.append(_knapp(Text.t("ta_av"), func(): spel.kmd({"TaAv": k[1]})))
 		innehall.add_child(_hrad(r))
 	innehall.add_child(HSeparator.new())
@@ -361,7 +391,7 @@ func _flik_vaska() -> void:
 		if int(s[1]) <= 0 or not spel.tabeller.saker.has(id): continue
 		n += 1
 		var d: Dictionary = spel.tabeller.saker[id]
-		var r := [_text("%s  × %d" % [saknamn(id), int(s[1])])]
+		var r := [Bilder.sak(id), _text("%s  × %d" % [saknamn(id), int(s[1])])]
 		if d.mat: r.append(_knapp(Text.t("ata"), func(): spel.kmd({"Ata": id}); stang_allt()))
 		if d.utr.size() > 0: r.append(_knapp(Text.t("bar"), func(): spel.kmd({"Utrusta": id})))
 		l.add_child(_hrad(r))
@@ -375,7 +405,7 @@ func _flik_tillverka() -> void:
 			var har := antal(k[0]); ok = ok and har >= k[1]
 			ko.append("%s %d/%d" % [saknamn(k[0]), har, k[1]])
 		var t := _text("%s\n    %s" % [saknamn(q.sak), ", ".join(ko)], 15, LJUS if ok else Color(LJUS, 0.55))
-		l.add_child(_hrad([t, _knapp(Text.t("gor"), func(): spel.kmd({"Tillverka": q.sak}), ok)]))
+		l.add_child(_hrad([Bilder.sak(q.sak), t, _knapp(Text.t("gor"), func(): spel.kmd({"Tillverka": q.sak}), ok)]))
 func _flik_karta() -> void:
 	if bild == null: bild = ImageTexture.create_from_image(spel.varld.kartbild(640))
 	var k := preload("res://skript/karta.gd").new()
@@ -456,7 +486,7 @@ func _flik_handel() -> void:
 		if o.item_count > 0 and int(a.text) > 0 and int(p.text) > 0: spel.kmd({"Salj": {"sak": o.get_selected_id(), "antal": int(a.text), "pris": int(p.text)}}))]))
 	var l := _rulle(220); innehall.add_child(l.get_meta("rulle"))
 	if bud.is_empty(): l.add_child(_text(Text.t("inga_bud"), 15, Color(LJUS, 0.6)))
-	for b in bud: l.add_child(_hrad([_text("%s × %d" % [saknamn(int(b.sak)), int(b.antal)]), _text(str(b.saljare), 14, Color(LJUS, 0.6)), _text("%d %s" % [int(b.pris), Text.t("bris").to_lower()], 15, Color("ffd98a")), _knapp(Text.t("kop") if not b.egen else Text.t("ta_av"), func(): spel.kmd({"Kop": {"id": b.id, "antal": 1 if not b.egen else int(b.antal)}}))]))
+	for b in bud: l.add_child(_hrad([Bilder.sak(int(b.sak)), _text("%s × %d" % [saknamn(int(b.sak)), int(b.antal)]), _text(str(b.saljare), 14, Color(LJUS, 0.6)), _text("%d %s" % [int(b.pris), Text.t("bris").to_lower()], 15, Color("ffd98a")), _knapp(Text.t("kop") if not b.egen else Text.t("ta_av"), func(): spel.kmd({"Kop": {"id": b.id, "antal": 1 if not b.egen else int(b.antal)}}))]))
 func marknad(b) -> void:
 	bud = b if b is Array else []
 	if skarm == "flikar" and flik == "handel": _fyll()
