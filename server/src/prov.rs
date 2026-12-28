@@ -144,7 +144,7 @@ fn strid(port: u16) -> bool {
     let r = p.sla(0, 2, 12.0, |r| r[1].s.jag.hp < r[1].s.jag.maxhp * 0.8); p.krav("fientliga folk kan slåss på Ytan", r && p.rs[0].s.andra[&2].ser.fientlig);
     // Någon mycket starkare jagar en nybörjare
     let hp = p.rs[0].s.jag.hp; p.sla(4, 1, 1.4, |r| r[0].s.jag.hp < hp - 0.5); let d = hp - p.rs[0].s.jag.hp; p.krav(&format!("skyddet dämpar slag mot svagare ({d:.1} skada)"), d > 0.0 && d < 14.0);
-    let ok = p.sla(4, 1, 60.0, |r| r[4].s.mer.brott.markt_till > 0.0 && r[5].sag("markt")); p.krav("den som jagar nybörjare blir märkt inför hela världen", ok);
+    let ok = p.sla(4, 1, 60.0, |r| r[4].s.mer.brott.markt_till > 0.0); p.krav("den som jagar nybörjare blir märkt inför hela världen", ok && p.rs[5].sag("markt"));
     p.kor(0.5); let x = p.rs[2].s.andra.get(&5).is_some_and(|g| g.ser.fientlig); p.krav("den märkte är laglig för alla, även vaksamma", x);
     let fore: i64 = p.saldo(5, Sak::Bris); let summa = |p: &Prov| (1..=7).map(|i| p.saldo(i, Sak::Bris)).sum::<i64>(); let s0 = summa(&p);
     let ok = vanta(&mut p.rs, 90.0, |r| { for i in [2, 3, 1] { let q = r[i].s.jag.kropp.pos; if let Some(g) = r[i].s.andra.get(&5) { let d = g.r.pos - q; let v = vec2(d.x, d.z); r[i].hand = Some(Indata { yaw: v.x.atan2(v.y), dir: if v.length() > 1.6 { v.normalize() } else { Vec2::ZERO }, knappar: knapp::SLAG, ..Default::default() }); } } r[0].sag("markt_stoppad") || r[2].sag("markt_stoppad") });

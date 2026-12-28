@@ -437,8 +437,10 @@ impl Nod {
                     k.ut.push(TillKlient::Hande(h));
                 } }
             }
+            // Ett besked väntar inte på spelarens tur: alla ska få samma nyhet samtidigt
+            let besked = k.ut.iter().any(|m| matches!(m, TillKlient::Sag { .. }));
             if !k.ut.is_empty() && k.adr.is_some() { let v = std::mem::take(&mut k.ut); for d in v.chunks(200) { k.lank.skicka(&pack(&d.to_vec())); } }
-            if let Some(a) = k.adr && (!lage.is_empty() || (tick + k.id) % 3 == 1) { paket.clear(); k.lank.paket(nu, &lage, &mut paket); for p in &paket { self.byte_ut += p.len() as u64; let _ = self.udp.send_to(p, a); } }
+            if let Some(a) = k.adr && (!lage.is_empty() || besked || (tick + k.id) % 3 == 1) { paket.clear(); k.lank.paket(nu, &lage, &mut paket); for p in &paket { self.byte_ut += p.len() as u64; let _ = self.udp.send_to(p, a); } }
         }
         for t in bort {
             let k = self.klienter.remove(&t).unwrap();

@@ -336,7 +336,7 @@ impl Hjarta {
             let (x, y) = (self.namn(a), self.namn(offer)); self.sag_alla("markt_stoppad", &[&x, &y, &p.to_string()]);
         } else {
             let zz = if z == Zon::Ytan as u8 { Zon::Ytan } else { Zon::Krig };
-            if ar_overgrepp(&pa, &po, zz) { self.kar.get_mut(&a).unwrap().d.mer.brott.begatt(nu); self.andra(a); let x = self.namn(a); self.sag_alla("markt", &[&x]); }
+            if ar_overgrepp(&pa, &po, zz) { self.kar.get_mut(&a).unwrap().d.mer.brott.begatt(nu); let x = self.namn(a); self.sag_alla("markt", &[&x]); self.andra(a); } // utropet går före märket
             if pa.folk != po.folk { self.saml.svek(pa.folk, po.folk, Svek::Drap); self.andrat.insert("samhalle"); }
         }
     }
@@ -575,7 +575,7 @@ mod test {
     #[test]
     fn en_varld_kan_bara_oppnas_pa_ett_stalle() {
         let fil = std::env::temp_dir().join(format!("bio-las-{}.varld", std::process::id())).display().to_string();
-        let val = |port| Val { port, nodport: port, fil: fil.clone(), tempo: 1.0, importera: false, tak: None, intern: "127.0.0.1".into(), starttid: None, matt: None };
+        let val = |port| crate::val(port, fil.clone());
         let a = Hjarta::ny(val(28_801)); assert!(a.is_ok()); assert!(Hjarta::ny(val(28_803)).is_err(), "två servrar på samma värld");
         drop(a); assert!(Hjarta::ny(val(28_805)).is_ok(), "ledig igen när den första har stängt");
         for e in ["", "-wal", "-shm", ".las"] { let _ = std::fs::remove_file(format!("{fil}{e}")); }
