@@ -18,7 +18,8 @@ var viskar := ""
 var besked: Label
 var fraga := []        # inbjudningar: [nyckel, namn, tid]
 var fragruta: PanelContainer
-var folk_senare := 0.0
+var senaste_sprak := -1
+var senaste_storlek := 0.0
 var senaste_mer := ""
 const LJUS := Color("f7f0df")
 const TURKOS := Color("7fe8d8")
@@ -29,31 +30,35 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_tema()
-	Text.bytt.connect(func(): if skarm != "": _rita_om.call_deferred())
+
 	Val.andrat.connect(_tema)
 	visa_huvud()
 
 func _tema() -> void:
 	var k := float(Val.v.textstorlek)
+	if senaste_sprak == Text.sprak and is_equal_approx(k, senaste_storlek): return
+	senaste_sprak = Text.sprak
+	senaste_storlek = k
+	if skarm != "": _rita_om.call_deferred()
 	var t := Theme.new()
 	t.default_font = preload("res://typsnitt/Inter-Medium.otf")
 	t.default_font_size = int(16 * k)
 	var ruta := func(f: Color, kant := Color.TRANSPARENT, m := 10) -> StyleBoxFlat:
 		var s := StyleBoxFlat.new()
-		s.bg_color = f; s.set_corner_radius_all(8)
+		s.bg_color = f; s.set_corner_radius_all(5)
 		s.content_margin_left = m + 4; s.content_margin_right = m + 4; s.content_margin_top = m * 0.6; s.content_margin_bottom = m * 0.6
 		if kant.a > 0: s.border_color = kant; s.set_border_width_all(2)
 		return s
 	for typ in ["Button", "OptionButton"]:
-		t.set_stylebox("normal", typ, ruta.call(Color(0.16, 0.21, 0.3, 0.92)))
-		t.set_stylebox("hover", typ, ruta.call(Color(0.23, 0.31, 0.43, 0.96)))
+		t.set_stylebox("normal", typ, ruta.call(Color("27434bed")))
+		t.set_stylebox("hover", typ, ruta.call(Color("37606a")))
 		t.set_stylebox("pressed", typ, ruta.call(Color(0.12, 0.36, 0.38, 1)))
 		t.set_stylebox("disabled", typ, ruta.call(Color(0.12, 0.14, 0.19, 0.7)))
 		t.set_stylebox("focus", typ, ruta.call(Color(0, 0, 0, 0), TURKOS))
 		t.set_color("font_color", typ, LJUS); t.set_color("font_hover_color", typ, Color.WHITE); t.set_color("font_focus_color", typ, Color.WHITE); t.set_color("font_disabled_color", typ, Color(LJUS, 0.4))
-	t.set_stylebox("normal", "LineEdit", ruta.call(Color(0.07, 0.09, 0.14, 0.95), Color(0.3, 0.38, 0.5)))
+	t.set_stylebox("normal", "LineEdit", ruta.call(Color("0d222bf2"), Color("566867")))
 	t.set_stylebox("focus", "LineEdit", ruta.call(Color(0, 0, 0, 0), TURKOS))
-	t.set_stylebox("panel", "PanelContainer", ruta.call(Color(0.075, 0.1, 0.155, 0.93), Color.TRANSPARENT, 20))
+	t.set_stylebox("panel", "PanelContainer", ruta.call(Color("122832f5"), Color("705f47"), 20))
 	t.set_stylebox("focus", "CheckButton", ruta.call(Color(0, 0, 0, 0), TURKOS, 4))
 	t.set_stylebox("focus", "HSlider", ruta.call(Color(0, 0, 0, 0), TURKOS, 4))
 	t.set_color("font_color", "Label", LJUS)
@@ -66,7 +71,9 @@ func stang_allt() -> void:
 	skarm = ""; vantar_pa = []
 	if rot: rot.queue_free(); rot = null
 func fel(t: String) -> void:
-	if besked and is_instance_valid(besked): besked.text = t
+	if is_instance_valid(besked):
+		besked.text = t
+		besked.visible = true
 	else: spel.hud.rad(t, Color(1, 0.72, 0.6))
 func _rita_om() -> void:
 	match skarm:
@@ -84,7 +91,7 @@ func _panel(namn: String, bredd: float, rubrik := "", hojd := 0.0, vanster := fa
 	rot = Control.new()
 	rot.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(rot)
-	if namn != "huvud" and namn != "laddar":
+	if namn not in ["huvud", "laddar", "nat", "utseende"]:
 		var m := ColorRect.new()
 		m.color = Color(0.02, 0.03, 0.06, 0.45); m.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		rot.add_child(m)
@@ -139,35 +146,239 @@ func _fokus(n: Node) -> void:
 			return
 
 # ---- Huvudmeny ----
-func visa_huvud() -> void:
-	var v := _panel("huvud", 430, "", 0, true)
-	v.add_child(_text(Text.t("titel"), 38, LJUS, true))
-	v.add_child(_text(Text.t("undertitel"), 15, Color(TURKOS, 0.95)))
-	v.add_child(HSeparator.new())
+# En kluven klockport, blad och lod. Linjerna skalar med textkolumnen.
+class Sigill extends Control:
+	func _draw() -> void:
+		var guld := Color("eabd76")
+		var mitt := size * 0.5
+		for spegel in [-1, 1]:
+			var x := Vector2(spegel, 0)
+			var y := Vector2.DOWN
+			draw_line(mitt + x * 34, mitt + x * (mitt.x - 12), Color(guld, 0.58), 1.0, true)
+			draw_line(mitt + x * 43 + y * 4, mitt + x * (mitt.x - 32) + y * 4, Color(guld, 0.22), 1.0, true)
+			draw_circle(mitt + x * (mitt.x - 8), 1.8, guld, true, -1, true)
+			var gren := PackedVector2Array()
+			for i in 17:
+				var t := i / 16.0
+				gren.append(mitt + x * (3 + 22 * t * t) + y * (13 - 25 * t))
+			draw_polyline(gren, guld, 1.8, true)
+			draw_colored_polygon(PackedVector2Array([mitt + x * 9 + y * 7, mitt + x * 26 + y * 3, mitt + x * 20 + y * 11]), guld)
+		draw_line(mitt - Vector2(0, 15), mitt, guld, 1.4, true)
+		draw_circle(mitt, 3.4, guld, true, -1, true)
+
+func _startpanel(id: String) -> VBoxContainer:
+	var v := _panel(id, 410.0 + 130.0 * maxf(0.0, Val.v.textstorlek - 1.0), "", 0, true)
+	v.get_parent().add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+	v.add_theme_constant_override("separation", 12)
+	# Den högra delen av bilden visar den verkliga ön.
+	var skugga := TextureRect.new()
+	var ton := GradientTexture1D.new()
+	ton.gradient = Gradient.new()
+	ton.gradient.offsets = PackedFloat32Array([0.0, 0.48, 0.68, 1.0])
+	ton.gradient.colors = PackedColorArray([Color("0c1a22f2"), Color("10252ce4"), Color("172a32ba"), Color("20354300")])
+	skugga.texture = ton
+	skugga.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	skugga.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rot.add_child(skugga)
+	rot.move_child(skugga, 0)
+	skugga.set_anchors_and_offsets_preset(Control.PRESET_LEFT_WIDE)
+	skugga.offset_right = v.get_parent().custom_minimum_size.x * 1.56 + 110.0
+	return v
+
+func _framtradande(b: Button) -> Button:
+	var s := StyleBoxFlat.new()
+	s.set_corner_radius_all(3)
+	s.bg_color = Color("e9be78")
+	s.set_content_margin_all(10)
+	s.border_color = Color("fbd899")
+	s.set_border_width_all(1)
+	b.add_theme_stylebox_override("normal", s)
+	var hover := s.duplicate() as StyleBoxFlat
+	hover.bg_color = Color("ffdf9f")
+	b.add_theme_stylebox_override("hover", hover)
+	var tryckt := s.duplicate() as StyleBoxFlat
+	tryckt.bg_color = Color("ce9c5e")
+	b.add_theme_stylebox_override("pressed", tryckt)
+	for k in ["font_color", "font_focus_color", "font_pressed_color", "font_hover_color"]:
+		b.add_theme_color_override(k, Color("192d33"))
+	b.add_theme_font_override("font", preload("res://typsnitt/Inter-Bold.otf"))
+	b.custom_minimum_size.y = 48
+	return b
+
+func _namn(v: VBoxContainer) -> LineEdit:
 	var namn := _falt(Val.v.namn, Text.t("skriv_namn"), 16)
+	namn.custom_minimum_size.y = 46
 	namn.text_changed.connect(func(t): Val.v.namn = t.strip_edges())
 	v.add_child(namn)
-	besked = _text("", 14, Color("ffb59c"))
-	var starta := func(publik: bool):
-		if Val.v.namn == "": fel(Text.t("skriv_namn")); namn.grab_focus(); return
-		Val.spara()
-		if not spel.starta_server(publik): fel(Text.t("server_saknas")); return
-		visa_laddar()
-		spel.anslut("127.0.0.1:%d" % spel.port, Val.v.namn)
-	var b := _knapp(Text.t("spela_ensam"), starta.bind(false)); v.add_child(b)
-	v.add_child(_text(Text.t("spela_ensam_om"), 13, Color(LJUS, 0.6)))
-	var b2 := _knapp(Text.t("oppna"), starta.bind(true)); b2.tooltip_text = Text.t("oppna_om"); v.add_child(b2)
-	var adr := _falt(Val.v.adress, Text.t("adress"), 80)
-	v.add_child(_hrad([adr, _knapp(Text.t("anslut"), func():
-		if Val.v.namn == "": fel(Text.t("skriv_namn")); return
-		Val.satt("adress", adr.text.strip_edges())
-		visa_laddar()
-		spel.anslut(Val.v.adress if ":" in Val.v.adress else Val.v.adress + ":7777", Val.v.namn))]))
+	besked = _text("", 14, Color("ffc5a4"))
+	besked.visible = false
 	v.add_child(besked)
+	return namn
+
+func _spara_resenar() -> void:
+	if spel.varld.has_method("provfigur"):
+		Val.byt_sjal(Val.sjal())
+		spel.varld.set("sjal", Val.sjal())
+	Val.spara()
+
+func _lokalt(publik: bool, namn: LineEdit) -> void:
+	if Val.v.namn == "":
+		fel(Text.t("skriv_namn"))
+		namn.grab_focus()
+		return
+	_spara_resenar()
+	if not spel.starta_server(publik):
+		fel(Text.t("server_saknas"))
+		return
+	visa_laddar()
+	spel.anslut("127.0.0.1:%d" % spel.port, Val.v.namn)
+
+func visa_huvud() -> void:
+	var v := _startpanel("huvud")
+	var titel := _text(Text.t("titel").replace(" in the ", "\nin the "), 64, LJUS, true)
+	titel.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	titel.add_theme_font_size_override("font_size", clampi(_storlek(64), 57, 72))
+	titel.add_theme_constant_override("line_spacing", -14)
+	titel.add_theme_color_override("font_shadow_color", Color("07141caa"))
+	titel.add_theme_constant_override("shadow_offset_y", 3)
+	v.add_child(titel)
+	var ornament := Sigill.new()
+	ornament.custom_minimum_size.y = 40
+	v.add_child(ornament)
+	var namn := _namn(v)
+	var start := _framtradande(_knapp(Text.t("spela_ensam"), _lokalt.bind(false, namn)))
+	start.tooltip_text = Text.t("spela_ensam_om")
+	v.add_child(start)
+	namn.text_submitted.connect(func(_t): _lokalt(false, namn))
+	var val := HBoxContainer.new()
+	v.add_child(val)
+	var skapare: bool = spel.varld.has_method("provfigur")
+	if skapare:
+		spel.varld.set("sjal", Val.sjal())
+		var utseende := _knapp(Text.t("utseende"), visa_utseende)
+		utseende.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		val.add_child(utseende)
+	var fler := _knapp(Text.t("flera"), visa_nat)
+	fler.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	val.add_child(fler)
 	var r := HFlowContainer.new()
-	for k in [["installningar", visa_installningar], ["importera", _importera], ["krediter", visa_om], ["avsluta", func(): spel.avsluta()]]: r.add_child(_knapp(Text.t(k[0]), k[1]))
+	r.alignment = FlowContainer.ALIGNMENT_CENTER
+	r.add_theme_constant_override("h_separation", 4)
 	v.add_child(r)
-	(b if Val.v.namn != "" else namn).grab_focus()
+	for k in [["installningar", visa_installningar], ["importera", _importera], ["krediter", visa_om], ["avsluta", func(): spel.avsluta()]]:
+		var b := _knapp(Text.t(k[0]), k[1])
+		b.flat = true
+		b.add_theme_font_size_override("font_size", _storlek(14))
+		r.add_child(b)
+	var sprak := _knapp("English" if Text.sprak == 0 else "Svenska", func(): Val.satt("sprak", 1 - Text.sprak))
+	sprak.flat = true
+	sprak.add_theme_color_override("font_color", Color("f4d296"))
+	sprak.add_theme_font_size_override("font_size", _storlek(14))
+	sprak.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	v.add_child(sprak)
+	# Ett A-tryck från den förra skärmen får inte starta en server.
+	namn.grab_focus()
+	namn.select_all()
+
+func _storlek(n: int) -> int:
+	return roundi(n * float(Val.v.textstorlek))
+
+func visa_nat() -> void:
+	var v := _startpanel("nat")
+	v.add_child(_text(Text.t("flera"), 34, LJUS, true))
+	var namn := _namn(v)
+	var adr := _falt(Val.v.adress, Text.t("adress"), 80)
+	adr.custom_minimum_size.y = 44
+	v.add_child(adr)
+	var anslut := func():
+		if Val.v.namn == "":
+			fel(Text.t("skriv_namn"))
+			namn.grab_focus()
+			return
+		if adr.text.strip_edges() == "":
+			fel(Text.t("adress"))
+			adr.grab_focus()
+			return
+		Val.v.adress = adr.text.strip_edges()
+		_spara_resenar()
+		visa_laddar()
+		spel.anslut(Val.v.adress if ":" in Val.v.adress else Val.v.adress + ":7777", Val.v.namn)
+	adr.text_submitted.connect(func(_t): anslut.call())
+	v.add_child(_framtradande(_knapp(Text.t("anslut"), anslut)))
+	v.add_child(HSeparator.new())
+	v.add_child(_knapp(Text.t("oppna"), _lokalt.bind(true, namn)))
+	v.add_child(_text(Text.t("oppna_om"), 14, Color(LJUS, 0.85)))
+	v.add_child(_knapp(Text.t("tillbaka"), visa_huvud))
+	(adr if Val.v.namn != "" else namn).grab_focus()
+
+# Samma nät och material som den spelade resenären. Inget extra spelobjekt.
+func visa_utseende() -> void:
+	var v := _startpanel("utseende")
+	var vy := SubViewport.new()
+	vy.size = Vector2i(640, 720)
+	vy.transparent_bg = true
+	vy.own_world_3d = true
+	vy.msaa_3d = Viewport.MSAA_4X
+	vy.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
+	v.add_child(vy)
+	var scen := MultiMeshInstance3D.new()
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.use_colors = true
+	mm.use_custom_data = true
+	mm.mesh = spel.varld.call("provfigur")
+	mm.instance_count = 1
+	mm.set_instance_transform(0, Transform3D.IDENTITY)
+	mm.set_instance_color(0, Color("c9a24a", 0.17))
+	scen.multimesh = mm
+	scen.material_override = spel.varld.figur_mat
+	vy.add_child(scen)
+	var kamera := Camera3D.new()
+	kamera.fov = 31
+	vy.add_child(kamera)
+	kamera.look_at_from_position(Vector3(0.88, 1.28, 3.6), Vector3(0, 0.91, 0))
+	var miljo := Environment.new()
+	miljo.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	miljo.ambient_light_color = Color("bacbe2")
+	miljo.ambient_light_energy = 0.75
+	kamera.environment = miljo
+	var sol := DirectionalLight3D.new()
+	vy.add_child(sol)
+	sol.light_color = Color("fff0d4")
+	sol.look_at_from_position(Vector3(-2, 3, 2), Vector3.ZERO)
+	var modell := Bilder.bild(vy.get_texture(), 0)
+	modell.custom_minimum_size.y = 350
+	v.add_child(modell)
+	var namn := _text("", 21, LJUS, true)
+	namn.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(namn)
+	var valj := func(i: int):
+		Val.byt_sjal(i)
+		spel.varld.set("sjal", i)
+		mm.set_instance_custom_data(0, Color(i * 8.0, 0, 0, 0))
+		namn.text = "%s · %s" % [Text.t("byt_sjal"), Text.t("sjal_%d" % i)]
+	var rad := HBoxContainer.new()
+	rad.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_child(rad)
+	for i in 4:
+		var b := _knapp("◆", valj.bind(i))
+		b.tooltip_text = Text.t("sjal_%d" % i)
+		b.accessibility_name = b.tooltip_text
+		b.add_theme_color_override("font_color", Color(["f6a518", "cf3b2a", "48bce0", "b58ade"][i]))
+		b.add_theme_color_override("font_focus_color", b.get_theme_color("font_color"))
+		b.add_theme_color_override("font_hover_color", b.get_theme_color("font_color"))
+		b.add_theme_font_size_override("font_size", 28)
+		b.custom_minimum_size = Vector2(60, 48)
+		rad.add_child(b)
+	v.add_child(_framtradande(_knapp(Text.t("tillbaka"), _utseende_klart)))
+	var vald := Val.sjal()
+	valj.call(vald)
+	rad.get_child(vald).grab_focus()
+
+func _utseende_klart() -> void:
+	Val.spara()
+	visa_huvud()
+
 func visa_laddar() -> void:
 	var v := _panel("laddar", 420)
 	var vy := Bilder.bild(preload("res://bilder/himmel.webp"), 0)
@@ -193,11 +404,13 @@ func spara_karaktar(data: PackedByteArray) -> void:
 	ut.store_buffer(data); ut.close()
 	spel.hud.rad(Text.t("exporterad", [f]), TURKOS)
 func _bakat() -> void:
-	if spel.inne: visa_paus()
+	if skarm == "utseende": _utseende_klart()
+	elif spel.inne: visa_paus()
 	else: visa_huvud()
 func visa_paus() -> void:
-	var v := _panel("paus", 360, Text.t("titel"))
+	var v := _panel("paus", maxf(410.0, _storlek(342)), Text.t("titel"))
 	v.add_child(_knapp(Text.t("fortsatt"), stang_allt))
+	if not spel.mer.get("valt", false): v.add_child(_knapp(Text.t("g_valj_folk"), visa_valj_folk))
 	v.add_child(_knapp(Text.t("bok"), visa_bok.bind(0)))
 	v.add_child(_knapp(Text.t("vaska"), visa_flikar.bind("vaska")))
 	v.add_child(_knapp(Text.t("karta"), visa_flikar.bind("karta")))
@@ -243,14 +456,24 @@ func visa_installningar() -> void:
 		o.min_value = a; o.max_value = b; o.step = s; o.value = float(Val.v[k]); o.size_flags_horizontal = Control.SIZE_EXPAND_FILL; o.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		o.value_changed.connect(func(x): Val.satt(k, x))
 		l.add_child(_hrad([_text(Text.t(k)), o]))
+		return o
 	var pa := func(k: String):
 		var o := CheckButton.new()
 		o.button_pressed = Val.v[k]; o.toggled.connect(func(x): Val.satt(k, x))
 		l.add_child(_hrad([_text(Text.t(k)), o]))
+		return o
 	val.call("sprak", ["Svenska", "English"])
 	val.call("grafik", [Text.t("lag"), Text.t("mellan"), Text.t("hog")]); val.call("sikt", [Text.t("lag"), Text.t("mellan"), Text.t("hog")])
 	reg.call("volym", 0, 1, 0.05); reg.call("musik", 0, 1, 0.05); reg.call("kanslighet", 0.2, 3, 0.1); reg.call("textstorlek", 0.8, 1.6, 0.1)
-	for k in ["helskarm", "vsync", "vand_y", "vaxla_spring", "vaxla_parera", "mindre_rorelse", "farger", "visa_natlage"]: pa.call(k)
+	var lugn: CheckButton = pa.call("mindre_rorelse")
+	var oskarpa: HSlider = reg.call("rorelseoskarpa", 0, 1, 0.05)
+	var uppdatera_reglage := func(aktiv: bool):
+		oskarpa.editable = not aktiv
+		oskarpa.get_parent().modulate.a = 0.5 if aktiv else 1.0
+		oskarpa.focus_mode = Control.FOCUS_NONE if aktiv else Control.FOCUS_ALL
+	lugn.toggled.connect(uppdatera_reglage)
+	uppdatera_reglage.call(lugn.button_pressed)
+	for k in ["visa_rad", "helskarm", "vsync", "vand_y", "vaxla_spring", "vaxla_parera", "farger", "visa_natlage"]: pa.call(k)
 	v.add_child(_hrad([_knapp(Text.t("kontroller"), visa_kontroller), _knapp(Text.t("tillbaka"), _bakat)]))
 	_fokus(v)
 func visa_kontroller() -> void:
@@ -303,7 +526,6 @@ func _vaxla(f: String) -> void:
 	else: visa_flikar(f)
 func _process(dt: float) -> void:
 	if not spel.inne: return
-	folk_senare -= dt
 	var j: Dictionary = spel.forut
 	if j.get("nere", 0.0) > 0.0:
 		if skarm != "nere":
@@ -313,11 +535,6 @@ func _process(dt: float) -> void:
 			var b := _knapp(Text.t("vakna"), func(): spel.kmd("VaknaUpp"))
 			rot.add_child(b); b.set_anchors_and_offsets_preset(Control.PRESET_CENTER); b.position.y += 60; b.grab_focus()
 	elif skarm == "nere": stang_allt()
-	# Vid kanten av den första ön frågar himlen vart du hör
-	if skarm == "" and folk_senare <= 0.0 and spel.mer.has("valt") and not spel.mer.valt:
-		var p: Vector3 = spel.varld.pos()
-		var o := Vector2(112, 318)
-		if Vector2(p.x, p.z).distance_to(o) > 24.0 or p.y < 322.0: visa_valj_folk()
 	for f in fraga: f[2] -= dt
 	if fraga.size() > 0 and fraga[0][2] <= 0: fraga.pop_front(); _visa_fraga()
 	if fraga.size() > 0 and skarm == "" and Input.is_action_just_pressed("ui_accept") and Input.is_action_pressed("parera"): _svara(true)
@@ -329,22 +546,39 @@ func visa_valj_folk() -> void:
 		var r: Dictionary = spel.tabeller.regioner[i]
 		var p := PanelContainer.new()
 		var s := StyleBoxFlat.new()
-		s.bg_color = Color(FOLK[i].darkened(0.68), 0.95); s.border_color = FOLK[i]; s.border_width_top = 5; s.set_corner_radius_all(8); s.set_content_margin_all(16)
+		s.bg_color = Color(FOLK[i].darkened(0.68), 0.95); s.border_color = FOLK[i]; s.border_width_top = 5; s.set_corner_radius_all(5); s.set_content_margin_all(16)
 		p.add_theme_stylebox_override("panel", s); p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var k := VBoxContainer.new(); p.add_child(k)
 		k.add_child(Bilder.portratt(i))
 		k.add_child(_text(r.folk[Text.sprak], 24, FOLK[i].lightened(0.35), true))
-		k.add_child(_text("%s · %s" % [r.namn[Text.sprak], Text.t("el_%d" % (i + 1))], 14, Color(LJUS, 0.75)))
-		var om := _text(Text.t("folk_%d" % i), 15); om.custom_minimum_size.y = 110; k.add_child(om)
-		k.add_child(_knapp(Text.t("valj"), func(): spel.kmd({"ValjFolk": i}); stang_allt(); folk_senare = 5.0))
+		k.add_child(_text("%s · %s" % [Text.BYAR[i], r.namn[Text.sprak]], 14, Color(LJUS, 0.84)))
+		var om := _text(Text.t("folk_%d" % i), 15); om.size_flags_vertical = Control.SIZE_EXPAND_FILL; k.add_child(om)
+		k.add_child(_knapp(Text.t("valj"), _bekrafta_folk.bind(i)))
 		h.add_child(p)
-	v.add_child(_knapp(Text.t("valj_senare"), func(): stang_allt(); folk_senare = 12.0))
-	_fokus(h)
+	var senare := _knapp(Text.t("valj_senare"), stang_allt)
+	v.add_child(senare)
+	senare.grab_focus()
+
+func _bekrafta_folk(i: int) -> void:
+	var r: Dictionary = spel.tabeller.regioner[i]
+	var v := _panel("bekrafta_folk", 530, r.folk[Text.sprak])
+	v.add_child(_text("%s · %s" % [Text.BYAR[i], r.namn[Text.sprak]], 19, Color("f5cd92")))
+	v.add_child(_text(Text.t("valj_folk_om"), 15))
+	var bak := _knapp(Text.t("tillbaka"), visa_valj_folk)
+	v.add_child(_framtradande(_knapp(Text.t("bekrafta_folk"), func():
+		spel.kmd({"ValjFolk": i})
+		stang_allt())))
+	v.add_child(bak)
+	bak.grab_focus()
+
 func visa_ingang(mall: int) -> void:
 	var m: Dictionary = spel.tabeller.mallar[mall]
-	var v := _panel("ingang", 420, m.namn[Text.sprak])
-	v.add_child(_text(Text.t("ga_in_fraga"), 15, Color(LJUS, 0.8)))
-	v.add_child(_knapp(Text.t("med_foljare"), func(): spel.kmd({"GaIn": {"fyll": 5 if mall < 4 else 8}}); stang_allt()))
+	var v := _panel("ingang", maxf(470, _storlek(360)), m.namn[Text.sprak])
+	var antal_foljare := mini(int(m.max) - 1, 8)
+	v.add_child(_text(Text.t("foljare_om", [antal_foljare, m.max]), 15, Color(LJUS, 0.86)))
+	if int(spel.mer.get("gruppid", 0)) != 0:
+		v.add_child(_text(Text.t("grupp_inga"), 15, Color("f5cd92")))
+	v.add_child(_knapp(Text.t("med_foljare"), func(): spel.kmd({"GaIn": {"fyll": antal_foljare}}); stang_allt()))
 	v.add_child(_knapp(Text.t("med_grupp"), func(): spel.kmd({"GaIn": {"fyll": 0}}); stang_allt()))
 	v.add_child(_knapp(Text.t("avbryt"), stang_allt)); _fokus(v)
 
@@ -409,8 +643,49 @@ func _flik_tillverka() -> void:
 func _flik_karta() -> void:
 	if bild == null: bild = ImageTexture.create_from_image(spel.varld.kartbild(640))
 	var k := preload("res://skript/karta.gd").new()
-	k.spel = spel; k.bild = bild; k.size_flags_vertical = Control.SIZE_EXPAND_FILL; k.size_flags_horizontal = Control.SIZE_EXPAND_FILL; k.custom_minimum_size.y = 470
-	innehall.add_child(k)
+	k.spel = spel
+	k.bild = bild
+	k.adress = _text("", 24, LJUS, true)
+	k.uppgift = _text("", 15, Color("f4d296"))
+	k.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	k.custom_minimum_size = Vector2(470, 450)
+	var rad := HBoxContainer.new()
+	rad.add_theme_constant_override("separation", 20)
+	rad.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	innehall.add_child(rad)
+	rad.add_child(k)
+	var v := VBoxContainer.new()
+	v.custom_minimum_size.x = 322
+	rad.add_child(v)
+	v.add_child(k.adress)
+	v.add_child(k.uppgift)
+	v.add_child(HSeparator.new())
+	v.add_child(_text(Text.t("valj_marke"), 14, TURKOS))
+	var l := _rulle(230)
+	v.add_child(l.get_meta("rulle"))
+	var tb: Dictionary = spel.tabeller
+	var valgrupp := ButtonGroup.new()
+	valgrupp.allow_unpress = true
+	var punkter := [[Text.MARKNAD, tb.la], [Text.PASSAGE, Vector2.ZERO]]
+	for i in 4:
+		punkter.append([Text.BYAR[i], tb.byar[i]])
+		punkter.append([tb.mallar[i].namn[Text.sprak], tb.dungeons[i]])
+		punkter.append([Text.BERG if i == 0 else tb.regioner[i].namn[Text.sprak], tb.regioner[i].mitt])
+	var valt: Array = spel.hud.riktmarke
+	for punkt in punkter:
+		var b := Button.new()
+		b.text = punkt[0]
+		b.toggle_mode = true
+		b.button_group = valgrupp
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.button_pressed = not valt.is_empty() and valt[0] == punkt[0]
+		b.pressed.connect(_markera.bind(b, punkt))
+		l.add_child(b)
+
+func _markera(b: Button, punkt: Array) -> void:
+	Ljud.klick()
+	spel.hud.riktmarke = punkt if b.button_pressed else []
+
 func _flik_grupp() -> void:
 	var m: Dictionary = spel.mer
 	innehall.add_child(_text(Text.t("ar_inne", [int(spel.varldmer.get("inloggade", 0))]), 14, Color(LJUS, 0.7)))
@@ -418,8 +693,7 @@ func _flik_grupp() -> void:
 	innehall.add_child(_text((Text.t("din_grupp") + ": " + ", ".join(g.map(func(x): return str(x[1])))) if g.size() > 1 else Text.t("ingen_grupp"), 16))
 	var r := HFlowContainer.new(); innehall.add_child(r)
 	if int(m.get("gruppid", 0)) != 0: r.add_child(_knapp(Text.t("lamna"), func(): spel.kmd("GruppLamna")))
-	for i in 4: r.add_child(_knapp("+ " + spel.tabeller.inriktning[i][Text.sprak], func(): spel.kmd({"Kalla": i})))
-	r.add_child(_knapp(Text.t("skicka_hem"), func(): spel.kmd("SkickaHem")))
+	innehall.add_child(_text(Text.t("foljare_ingang"), 14, Color(LJUS, 0.78)))
 	var n := _falt("", Text.t("namn"), 16)
 	innehall.add_child(_hrad([n, _knapp(Text.t("bjud"), func(): spel.kmd({"GruppBjud": n.text})), _knapp(Text.t("k_Viska"), func(): viskar = n.text; stang_allt(); visa_chatt("Viska"))]))
 	innehall.add_child(_text(Text.t("i_narheten"), 18, TURKOS))
@@ -449,7 +723,7 @@ func _flik_klan() -> void:
 		for b in [["Byggmur", 31, "2/1/0"], ["Byggport", 32, "4/0/0"], ["Byggtorn", 33, "8/4/0"], ["Byggsmedja", 34, "6/6/2"]]:
 			var c: PackedStringArray = b[2].split("/")
 			var kost := []
-			for i in 3: if int(c[i]) > 0: kost.append("%s %s" % [c[i], saknamn(i + 1).to_lower()])
+			for i in 3: if int(c[i]) > 0: kost.append("%s %s" % [c[i], saknamn(i + 1)])
 			r.add_child(_knapp("%s (%s)" % [spel.tabeller.sorter[sortnr(b[0])][Text.sprak], ", ".join(kost)], func(): _bygg(b[0])))
 		var o := OptionButton.new()
 		for h in 24: o.add_item("%02d:00" % lokal_timme(h), h)
@@ -486,21 +760,25 @@ func _flik_handel() -> void:
 		if o.item_count > 0 and int(a.text) > 0 and int(p.text) > 0: spel.kmd({"Salj": {"sak": o.get_selected_id(), "antal": int(a.text), "pris": int(p.text)}}))]))
 	var l := _rulle(220); innehall.add_child(l.get_meta("rulle"))
 	if bud.is_empty(): l.add_child(_text(Text.t("inga_bud"), 15, Color(LJUS, 0.6)))
-	for b in bud: l.add_child(_hrad([Bilder.sak(int(b.sak)), _text("%s × %d" % [saknamn(int(b.sak)), int(b.antal)]), _text(str(b.saljare), 14, Color(LJUS, 0.6)), _text("%d %s" % [int(b.pris), Text.t("bris").to_lower()], 15, Color("ffd98a")), _knapp(Text.t("kop") if not b.egen else Text.t("ta_av"), func(): spel.kmd({"Kop": {"id": b.id, "antal": 1 if not b.egen else int(b.antal)}}))]))
+	for b in bud: l.add_child(_hrad([Bilder.sak(int(b.sak)), _text("%s × %d" % [saknamn(int(b.sak)), int(b.antal)]), _text(str(b.saljare), 14, Color(LJUS, 0.6)), _text("%d %s" % [int(b.pris), Text.t("bris")], 15, Color("ffd98a")), _knapp(Text.t("kop") if not b.egen else Text.t("ta_av"), func(): spel.kmd({"Kop": {"id": b.id, "antal": 1 if not b.egen else int(b.antal)}}))]))
 func marknad(b) -> void:
 	bud = b if b is Array else []
 	if skarm == "flikar" and flik == "handel": _fyll()
 func _flik_folken() -> void:
+	if not spel.mer.get("valt", false): innehall.add_child(_knapp(Text.t("g_valj_folk"), visa_valj_folk))
 	innehall.add_child(_text(Text.t("fortroende"), 14, Color(LJUS, 0.75)))
 	var v: Dictionary = spel.varldmer
 	var par := [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]]
 	var ordning: Array = spel.tabeller.get("par", par)
+	if not v.has("par"): return
 	for i in 6:
-		var x := float(v.par[i]); var f: Array = ordning[i]
+		var x := float(v.par[i])
+		var f: Array = ordning[i]
+		var relation := Text.relation(x, v.utandning)
 		var b := ProgressBar.new(); b.value = x; b.size_flags_horizontal = Control.SIZE_EXPAND_FILL; b.show_percentage = false; b.custom_minimum_size.y = 14; b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-		var farg := Color("ff6a4a") if x < 30 else (Color("ffcf5a") if x < 60 else Color("9fe05a"))
+		var farg := Color({"fientliga": "ff886c", "vaksamma": "ffcf75", "allierade": "aee285", "vila": "92dfdc"}[relation])
 		var s := StyleBoxFlat.new(); s.bg_color = farg; s.set_corner_radius_all(6); b.add_theme_stylebox_override("fill", s)
-		innehall.add_child(_hrad([_text("%s – %s" % [spel.tabeller.regioner[f[0]].folk[Text.sprak], spel.tabeller.regioner[f[1]].folk[Text.sprak]]), b, _text(Text.t("fientliga" if x < 30 else ("vaksamma" if x < 60 else "allierade")), 15, farg)]))
+		innehall.add_child(_hrad([_text("%s – %s" % [spel.tabeller.regioner[f[0]].folk[Text.sprak], spel.tabeller.regioner[f[1]].folk[Text.sprak]]), b, _text(Text.t(relation), 15, farg)]))
 	if v.overmakt != null: innehall.add_child(_text(Text.t("overmakt", [spel.tabeller.regioner[int(v.overmakt)].folk[Text.sprak]]), 15, Color("ffb070")))
 
 func byte(b) -> void:

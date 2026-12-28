@@ -18,10 +18,10 @@ pub const KRIG_R: f32 = 430.0;
 #[derive(Clone, Copy)]
 pub struct Region { pub namn: [&'static str; 2], pub folk: [&'static str; 2], pub mitt: Vec2, pub el: El, pub farg: u32 }
 pub const REGION: [Region; 4] = [
-    Region { namn: ["Askheden", "The Ashmoor"], folk: ["Härdarna", "The Hearthborn"], mitt: Vec2::new(0.0, 950.0), el: El::Eld, farg: 0xe8552d },
-    Region { namn: ["Tusensjön", "Thousandmere"], folk: ["Strömfolket", "The Streamfolk"], mitt: Vec2::new(-950.0, 0.0), el: El::Vatten, farg: 0x2f9fb8 },
-    Region { namn: ["Rimfjäll", "Rimefell"], folk: ["Rimvakten", "The Rimewatch"], mitt: Vec2::new(0.0, -950.0), el: El::Kold, farg: 0x9fc4ff },
-    Region { namn: ["Dånslätten", "The Thunderplain"], folk: ["Åskvandrarna", "The Stormwalkers"], mitt: Vec2::new(950.0, 0.0), el: El::Blixt, farg: 0xb07be0 },
+    Region { namn: ["Kharoven", "Kharoven"], folk: ["The Hearthbound", "The Hearthbound"], mitt: Vec2::new(0.0, 950.0), el: El::Eld, farg: 0xe8552d },
+    Region { namn: ["Merrowen", "Merrowen"], folk: ["The Merefolk", "The Merefolk"], mitt: Vec2::new(-950.0, 0.0), el: El::Vatten, farg: 0x2f9fb8 },
+    Region { namn: ["Skeld", "Skeld"], folk: ["The Skeld Watch", "The Skeld Watch"], mitt: Vec2::new(0.0, -950.0), el: El::Kold, farg: 0x9fc4ff },
+    Region { namn: ["Tavara", "Tavara"], folk: ["The Stormkin", "The Stormkin"], mitt: Vec2::new(950.0, 0.0), el: El::Blixt, farg: 0xb07be0 },
 ];
 /// Hembyarna.
 pub fn by(i: usize) -> Vec2 { REGION[i].mitt * 0.6 }
@@ -34,13 +34,62 @@ pub fn vindpelare(i: usize) -> Vec2 { let a = i as f32 * std::f32::consts::TAU /
 pub const VINDPELARE: usize = 5;
 pub const BY_FRED: f32 = 190.0;
 
-/// Himlens öar: (mitt, topphöjd, radie). De fyra sista hänger bredvid varsin andpelare.
-pub const OAR: [(f32, f32, f32, f32); 11] = [
+/// Himlens öar: (mitt, topphöjd, radie). Ö 7–10 hänger bredvid varsin andpelare.
+pub const OAR: [(f32, f32, f32, f32); 12] = [
     (120.0, 300.0, 330.0, 34.0), (165.0, 262.0, 324.0, 15.0), (196.0, 232.0, 318.0, 13.0), (232.0, 214.0, 312.0, 18.0),
     (-300.0, 250.0, 300.0, 22.0), (-220.0, -330.0, 320.0, 24.0), (340.0, -260.0, 310.0, 22.0),
     (30.0, 975.0, 190.0, 18.0), (-975.0, 30.0, 180.0, 18.0), (30.0, -975.0, 260.0, 18.0), (975.0, 30.0, 180.0, 18.0),
+    (0.0, 562.0, 240.0, 20.0), // Little Kettle
 ];
 pub const START: Vec3 = Vec3::new(112.0, 330.5, 318.0);
+
+/// En hiss för varje nivåskillnad. Bara den som står vid en verklig
+/// station kan byta lager. Målet beräknas ur samma terräng som golvet.
+pub const NEDRE: Vec2 = Vec2::new(12., 562.);
+pub const OVRE: Vec2 = Vec2::new(-12., 562.);
+pub const FICKA_R: f32 = 12.;
+pub const VALV_R: f32 = 20.25;
+pub const SLUSS: [u32; 2] = [0xee00_0000, 0xee00_0001];
+
+pub fn hissar() -> [(Vec3, Vec3, &'static str); 2] {
+    [
+        (vec3(OVRE.x, 10., OVRE.y), vec3(OVRE.x, OAR[11].2, OVRE.y), "g_little_kettle"),
+        (vec3(NEDRE.x, 10., NEDRE.y), vec3(NEDRE.x, hojd_under(NEDRE.x, NEDRE.y), NEDRE.y), "g_mjolvalv"),
+    ]
+}
+
+pub fn hiss(p: Vec3) -> Option<(&'static str, Vec3)> {
+    // Retur från Old Survey, även när världen nyss stängt Gapet.
+    if ar_under(p.y) && p.distance(vec3(0., hojd_under(0., 0.), 0.)) < 3. {
+        return Some(("g_old_survey", vec3(40., hojd(40., 0.), 0.)));
+    }
+    if (p.z - NEDRE.y).abs() > 3. || (p.x.abs() - NEDRE.x).abs() > 3. { return None; }
+    hissar().into_iter().find_map(|(by, mal, nyckel)| {
+        if p.distance(by) < 3. { Some((nyckel, mal)) }
+        else if p.distance(mal) < 3. { Some(("g_old_kettle", by)) }
+        else { None }
+    })
+}
+
+pub fn tryckficka(p: Vec3) -> bool {
+    ar_under(p.y) && vec2(p.x, p.z).distance_squared(NEDRE) <= FICKA_R * FICKA_R
+}
+
+/// Förseglade hjärtan i The Underfold (P-01). Ljus ändrar sikten,
+/// aldrig själva trycket. Ett byte av band ger ingen läkande effekt.
+pub fn maxliv(rum: u32, p: Vec3, grund: f32) -> f32 {
+    if rum != 0 || !ar_under(p.y) || tryckficka(p) { return grund; }
+    let antal = if p.y > UNDER - 12. { 1. } else if p.y > UNDER - 40. { 2. } else { 3. };
+    (grund - 20. * antal).max(40.).min(grund)
+}
+
+/// Golv som kan bära ett fält på himlaöarna. Under en ö finns
+/// fortfarande den verkliga marken med egen kemi.
+pub fn o_hojd(p: Vec3) -> Option<f32> {
+    if p.y < 150. { return None; }
+    OAR.iter().find_map(|&(x, z, y, r)|
+        (p.y >= y - 0.5 && (p.x - x).powi(2) + (p.z - z).powi(2) < r * r).then_some(y))
+}
 
 /// Vägnätet, som par av punkter.
 pub fn vagar() -> Vec<(Vec2, Vec2)> {
@@ -91,6 +140,7 @@ impl Obj {
         match self.sort {
             Lov => c(0.45, 3.0), Gran => c(0.42, 6.0), Dod => c(0.35, 4.0), Palm => c(0.35, 6.0), Svamptrad => c(0.5, 4.4), Sten => c(1.05, 1.15),
             Hydda | Smedja | Stall => c(2.6, 3.4), Pelare => c(6.0, 34.0), Vindpelare => c(1.6, 11.0), Kristall => c(0.8, 2.0), Obelisk => c(0.9, 6.0), Torn => c(2.2, 9.0),
+            Mur if ar_under(p.y) => Some(Hinder { id: self.id, klattra: false, ..Hinder::lada(p.x, p.z, 3. * s, 0.6 * s, self.rot, p.y - 2. * s, p.y + 3.2 * s) }),
             Mur => Some(Hinder { id: self.id, ..Hinder::lada(p.x, p.z, 3.0 * s, 0.6, self.rot, p.y - 2.0, p.y + 3.2) }),
             _ => None,
         }
@@ -199,7 +249,7 @@ impl Varld {
     pub fn ny() -> Self {
         let mut platser: HashMap<_, Vec<Obj>> = HashMap::new();
         for (i, (under, mut o)) in platsobjekt().into_iter().enumerate() {
-            o.id = 0x8000_0000 | i as u32;
+            if o.id == 0 { o.id = 0x8000_0000 | i as u32; }
             platser.entry((under, (o.pos.x / BIT).floor() as i32, (o.pos.z / BIT).floor() as i32)).or_default().push(o);
         }
         Varld { bitar: Default::default(), platser, gap_oppet: Cell::new(false) }
@@ -278,6 +328,7 @@ fn vaxt(under: bool, x: f32, z: f32, b: &Bit, s: f32, t: f32) -> Option<Objekt> 
     let (lx, lz) = (x.rem_euclid(BIT), z.rem_euclid(BIT));
     let mark = b.mark[((lz / 2.0) as usize).min(15) * RAST + ((lx / 2.0) as usize).min(15)];
     if p.length() < 60.0 || p.length() > VARLD_R - 30.0 { return None; }
+    if under && (p.distance_squared(NEDRE) < (VALV_R + 1.).powi(2) || p.length_squared() < 5. * 5.) { return None; }
     if under { return match mark { Mark::Sten => None, _ if s < 0.10 => Some(Objekt::Kristall), _ if s < 0.35 => Some(Objekt::Svamptrad), _ if s < 0.45 => Some(Objekt::Sten), _ if s < 0.52 => Some(Objekt::Glodlok), _ => None }; }
     if matches!(mark, Mark::Vatten | Mark::Lava | Mark::Sten) { return None; }
     if (0..4).any(|i| p.distance(by(i)) < 52.0 || p.distance(REGION[i].mitt) < 40.0 || p.distance(dungeon(i)) < 22.0) || p.distance(LA) < 68.0 || (0..VINDPELARE).any(|i| p.distance(vindpelare(i)) < 20.0) { return None; }
@@ -324,7 +375,7 @@ fn platsobjekt() -> Vec<(bool, Obj)> {
         for i in 1..=n { let t = i as f32 / (n + 1) as f32; let side = (b - a).normalize().perp() * 9.0 * if i % 2 == 0 { 1.0 } else { -1.0 }; yta([Objekt::Lager, Objekt::Askvaxt, Objekt::Ring][(k + i as usize) % 3], a.lerp(b, t) + side, 1.0, 0.0); }
     }
     // Himlen
-    for (i, &(x, z, y, r)) in OAR.iter().enumerate() {
+    for (i, &(x, z, y, r)) in OAR[..11].iter().enumerate() {
         if i == 0 { v.push((false, Obj { sort: Objekt::Lager, pos: vec3(x + 6.0, y, z - 4.0), s: 1.0, rot: 0.0, id: 0 })); v.push((false, Obj { sort: Objekt::Lov, pos: vec3(x - 14.0, y - 0.1, z + 10.0), s: 1.8, rot: 0.0, id: 0 })); }
         else { v.push((false, Obj { sort: if i % 2 == 0 { Objekt::Lov } else { Objekt::Obelisk }, pos: vec3(x + r * 0.5, y - 0.1, z + r * 0.35), s: 1.0, rot: 0.0, id: 0 })); }
     }
@@ -333,6 +384,43 @@ fn platsobjekt() -> Vec<(bool, Obj)> {
     for i in 0..26 { let t = i as f32 / 25.0; let p = mal * t * 0.95 + vec2((i as f32 * 1.9).sin() * 9.0, 0.0); v.push((true, Obj { sort: if i % 3 == 1 { Objekt::Lager } else { Objekt::Glodlok }, pos: vec3(p.x, hojd_under(p.x, p.y), p.y), s: 1.0, rot: 0.0, id: 0 })); }
     let p = mal - mal.normalize() * 30.0;
     v.push((true, Obj { sort: Objekt::Port, pos: vec3(p.x, hojd_under(p.x, p.y), p.y), s: 2.2, rot: 1.57, id: 0 }));
+    // Nya ankare sist. Äldre fällda träd och andra objekt behåller sina id:n.
+    v.push((true, Obj { sort: Objekt::Port, pos: vec3(0., hojd_under(0., 0.), 0.), s: 1.1, rot: 1.57, id: 0 }));
+    for (a, b, _) in hissar() {
+        for p in [a, b] {
+            let under = ar_under(p.y);
+            let mut satt = |sort, pos, s| v.push((under, Obj { sort, pos, s, rot: 0., id: 0 }));
+            for sida in [-1., 1.] {
+                let mut q = p + Vec3::X * (2.9 * sida);
+                if under { q.y = hojd_under(q.x, q.z); }
+                satt(Objekt::Glodlok, q, 0.95);
+            }
+        }
+    }
+    for i in 0..12 {
+        let vinkel = i as f32 * std::f32::consts::TAU / 12.;
+        let q = NEDRE + vec2(vinkel.cos(), vinkel.sin()) * FICKA_R;
+        v.push((true, Obj { sort: Objekt::Ring, pos: vec3(q.x, hojd_under(q.x, q.y), q.y), s: 0.46, rot: vinkel, id: 0 }));
+    }
+    // Provschaktet öppnar till ett avgränsat rum. Den norra slussen
+    // följer Gapet och lämnar alltid själva hissen fri.
+    for i in 0..12 {
+        let a = i as f32 * std::f32::consts::TAU / 12.;
+        let d = vec2(a.sin(), -a.cos());
+        let q = NEDRE + d * 18.;
+        for j in 0..4 {
+            let id = if i == 0 && j < SLUSS.len() { SLUSS[j] } else { 0 };
+            v.push((true, Obj { sort: Objekt::Mur, pos: vec3(q.x, -608. + j as f32 * 4.65, q.y), s: 1.75, rot: a, id }));
+        }
+        if i % 3 != 0 {
+            let q = NEDRE + d * 15.;
+            let sort = if i % 2 == 0 { Objekt::Kristall } else { Objekt::Glodlok };
+            v.push((true, Obj { sort, pos: vec3(q.x, hojd_under(q.x, q.y), q.y), s: 0.85, rot: a, id: 0 }));
+        }
+    }
+    for (sort, x, z, s) in [(Objekt::Lov, 8., 567., 1.35), (Objekt::Lager, 1., 564., 0.75), (Objekt::Andhal, 6., 553., 1.0)] {
+        v.push((false, Obj { sort, pos: vec3(x, OAR[11].2, z), s, rot: 0., id: 0 }));
+    }
     v
 }
 

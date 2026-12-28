@@ -3,6 +3,10 @@ extends Node3D
 
 const Hud := preload("res://skript/hud.gd")
 const Menyer := preload("res://skript/menyer.gd")
+var gard := preload("res://skript/gard.gd").new()
+var fartfilter := ColorRect.new()
+var fartmat := ShaderMaterial.new()
+var senaste := Vector2.ZERO
 var varld: Varldsvy
 var kam := Camera3D.new()
 var sol := DirectionalLight3D.new()
@@ -13,10 +17,10 @@ var menyer: Control
 var tabeller: Dictionary
 var yaw := 0.6
 var pitch := -0.18
-var avstand := 5.4
+var avstand := 3.8
 var fri := 1.0
 var skak := 0.0
-var fov := 68.0
+var fov := 62.0
 var inne := false
 var forut: Dictionary = {}      # jag() från förra bilden
 var mer: Dictionary = {}        # JagMer
@@ -55,10 +59,10 @@ func _ready() -> void:
 	miljo.background_mode = Environment.BG_SKY
 	miljo.sky = sky
 	miljo.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	miljo.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
+	miljo.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	miljo.tonemap_mode = Environment.TONE_MAPPER_LINEAR
 	miljo.adjustment_enabled = true
-	miljo.adjustment_saturation = 0.94
+	miljo.adjustment_saturation = 1.045
 	miljo.adjustment_contrast = 1.02
 	miljo.fog_enabled = true
 	miljo.fog_sky_affect = 0.0
@@ -74,6 +78,15 @@ func _ready() -> void:
 	kam.near = 0.12
 	add_child(kam)
 	kam.make_current()
+	add_child(gard)
+	gard.bygg(varld)
+	# Endast den tredimensionella bilden passerar filtret. HUD ligger på egen canvas.
+	fartmat.shader = preload("res://skuggor/fart.gdshader")
+	fartfilter.material = fartmat
+	fartfilter.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(fartfilter)
+	fartfilter.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	fartfilter.hide()
 	var lager := CanvasLayer.new()
 	add_child(lager)
 	hud = Hud.new(); hud.spel = self
@@ -176,6 +189,8 @@ func _notification(n: int) -> void:
 	if n == NOTIFICATION_WM_CLOSE_REQUEST:
 		avsluta()
 func avsluta(kod := 0) -> void:
+	if Ljud.stoppar: return
+	await Ljud.stoppa()
 	varld.koppla_fran()
 	stoppa_server()
 	get_tree().quit(kod)
@@ -234,7 +249,21 @@ func _process(dt: float) -> void:
 	var tid := varld.tid()
 	RenderingServer.global_shader_parameter_set("andning", varld.andning())
 	var a := varld.andning()
-	RenderingServer.global_shader_parameter_set("vind", Vector2(sin(tid * 0.05) * 0.4 + 0.9, cos(tid * 0.043) * 0.6) * (0.55 + absf(a) * 0.6) * (1.0 if a >= 0.0 else -1.0))
+	var p := varld.pos() if inne else kam.position
+	var vind := varld.vind_vid(p) if inne else Vector2(0.55,0.26)
+	RenderingServer.global_shader_parameter_set("vind",vind)
+	gard.visible = p.y > -1000.0 and forut.get("mall", -1)<0
+	gard.steg(dt,inne and gard.visible,p,tid,vind)
+	var styrka := float(Val.v.get("rorelseoskarpa",0.0)) if fangad() and not Val.v.mindre_rorelse else 0.0
+	var lutning := Vector2(yaw,pitch)
+	var delta := Vector2(wrapf(yaw-senaste.x,-PI,PI),pitch-senaste.y)
+	senaste = lutning
+	var drag := delta.limit_length(0.035)*styrka*0.4
+	var flykt := clampf((forut.get("fart",Vector3.ZERO).length()-7.5)*0.001,0.0,0.022)*styrka
+	fartfilter.visible = drag.length_squared()>0.0000005 or flykt>0.0005
+	if fartfilter.visible:
+		fartmat.set_shader_parameter("turn",drag)
+		fartmat.set_shader_parameter("run",flykt)
 	RenderingServer.global_shader_parameter_set("spelare", varld.pos() if inne else Vector3(0, -999, 0))
 	if inne:
 		Ljud.stamning({"pos": varld.pos(), "region": varld.region(), "strid": forut.get("strid", false), "mall": forut.get("mall", -1), "under": forut.pos.y < -300.0, "himmel": forut.pos.y > 125.0, "fart": forut.fart.length(), "lage": forut.lage, "andning": a, "kam": kam})
@@ -259,9 +288,11 @@ func _knappar(s: Vector2) -> int:
 	if parera_lage: k |= 256
 	if Input.is_action_pressed("anvand"):
 		var g: Array = varld.anvand_nu()
-		if g.size() > 0 and g[0] == "ga_in":
+		var handling := str(g[0]).trim_prefix("g_") if not g.is_empty() else ""
+		if handling in ["ga_in", "valj_folk"]:
 			if Input.is_action_just_pressed("anvand"):
-				menyer.visa_ingang(g[2])
+				if handling == "valj_folk": menyer.visa_valj_folk()
+				else: menyer.visa_ingang(g[2])
 		else:
 			k |= 64
 	return k
@@ -272,7 +303,7 @@ func _forbindelse(dt: float) -> void:
 	if f == 3 and not inne and varld.jag().maxhp > 0.0:
 		inne = true
 		meny_kamera = false
-		yaw = 2.4
+		yaw = 3.005
 		menyer.stang_allt()
 		hud.rensa()
 	if not inne and anslutning.size() > 0 and not hjalpserver.is_empty() and not OS.is_process_running(hjalpserver.pid):
@@ -321,10 +352,10 @@ func _kamera(dt: float) -> void:
 		kam.look_at(fast_kamera[1])
 		return
 	if meny_kamera:
-		var t := Time.get_ticks_msec() * 0.00004
-		var m := Vector3(112, 333, 318)
-		kam.position = m + Vector3(sin(t + 2.2) * 46, 13, cos(t + 2.2) * 46)
-		kam.look_at(m + Vector3(0, -6, 0))
+		var t := 0.0 if Val.v.mindre_rorelse else sin(Time.get_ticks_msec() * 0.00018)
+		kam.position = Vector3(110.3+t*0.49,332.17+t*0.11,312.35)
+		kam.fov = 52.0
+		kam.look_at(Vector3(108.55,332.18,297))
 		return
 	var j := forut
 	if j.is_empty():
@@ -337,8 +368,8 @@ func _kamera(dt: float) -> void:
 	var vill := avstand + (2.2 if rider else 0.0) + (1.3 if j.lage == 2 else 0.0)
 	var boss: Dictionary = hud.boss
 	if not boss.is_empty(): vill += 3.0
-	var nav := p + Vector3.UP * ((2.9 if rider else 1.62) - (0.5 if j.lage == 4 else 0.0))
-	var bak := nav - sikte * vill + hoger * 0.55 + Vector3.UP * 0.35
+	var nav := p + Vector3.UP * ((2.9 if rider else 1.47) - (0.5 if j.lage == 4 else 0.0))
+	var bak := nav - sikte * vill + hoger * 0.38 + Vector3.UP * 0.35
 	var f: float = varld.kamera_fri(nav, bak)
 	fri = f if f < fri else lerpf(fri, f, 1.0 - exp(-dt * 5.0))
 	kam.position = nav.lerp(bak, fri)
@@ -346,7 +377,7 @@ func _kamera(dt: float) -> void:
 	if skak > 0.0 and not Val.v.mindre_rorelse:
 		var s := skak * 0.35
 		kam.position += Vector3(randf_range(-s, s), randf_range(-s, s), randf_range(-s, s)) * 0.6
-	var vf := 68.0 + clampf((fart - 6.0) * 0.8, 0.0, 13.0) * (0.0 if Val.v.mindre_rorelse else 1.0)
+	var vf := 62.0 + clampf((fart - 6.0) * 0.8, 0.0, 13.0) * (0.0 if Val.v.mindre_rorelse else 1.0)
 	fov = lerpf(fov, vf, 1.0 - exp(-dt * 4.0))
 	kam.fov = fov
 func _ljussatt(dt: float) -> void:
@@ -358,7 +389,7 @@ func _ljussatt(dt: float) -> void:
 	var mall: int = j.get("mall", -1) if inne else -1
 	var h := sin((kl - 0.25) * TAU)
 	var dag := smoothstep(-0.12, 0.25, h)
-	var gryn := exp(-pow(h / 0.22, 2.0)) * smoothstep(-0.25, 0.0, h)
+	var gryn := exp(-pow(h / 0.48, 2.0)) * smoothstep(-0.25, 0.0, h)
 	var v := (kl - 0.25) * TAU
 	var sd := Vector3(cos(v) * 0.85, maxf(absf(sin(v)), 0.24), 0.42).normalized()   # månen lyser på natten
 	var region := varld.region_vid(p)
@@ -374,7 +405,20 @@ func _ljussatt(dt: float) -> void:
 	elif region == 1: kant = kant.lerp(Color(0.72, 0.93, 0.88) * lerpf(0.3, 1.0, dag), 0.4)
 	elif region == 2: kant = kant.lerp(Color(0.84, 0.91, 0.98) * lerpf(0.3, 1.0, dag), 0.6); moln = 0.6; dis = 0.0014
 	elif region == 3: kant = kant.lerp(Color(0.62, 0.58, 0.78) * lerpf(0.3, 1.0, dag), 0.5); topp = topp.lerp(Color(0.24, 0.24, 0.48), 0.4 * dag); moln = 0.85
-	if p.y > 125.0 and mall < 0: dis = 0.0004
+	if p.y > 125.0 and mall < 0:
+		dis = 0.00095
+		topp = Color("10192e").lerp(Color("287dcc"), dag)
+		kant = Color("39496d").lerp(Color("d4ecfa"),dag).lerp(Color("ffc788"),gryn*0.8)
+		moln = 0.79
+		amb = Color("7d9dce").lerp(Color("b9cced"),dag)
+		ae = lerpf(0.86,0.53,dag)
+		ens = lerpf(0.44,0.82,dag)
+	# Varmt släpljus, svalare skugga. Ändra inte exponering i rummen.
+	if not under and mall<0:
+		sf = sf.lerp(Color("ffb365"),gryn*0.68)
+		amb = amb.lerp(Color("b6baff"),gryn*0.35)
+		miljo.adjustment_contrast = lerpf(1.02,1.075,gryn)
+	else: miljo.adjustment_contrast = 1.02
 	if varldmer.get("utandning", false): kant = kant.lerp(Color(1.0, 0.93, 0.7), 0.4); ens *= 1.12
 	if under:
 		amb = Color(0.42, 0.72, 0.82); ae = 1.15; ens = 0.3; sf = Color(0.4, 0.85, 0.95); kant = Color(0.04, 0.12, 0.15); topp = Color(0.02, 0.035, 0.08); dis = 0.0075; sd = Vector3(0.2, 1, 0.3).normalized()

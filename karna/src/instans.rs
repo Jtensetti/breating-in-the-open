@@ -13,7 +13,7 @@ pub struct Mall { pub namn: [&'static str; 2], pub grupp: (u8, u8), pub mork: bo
 // L lägereld  z åskväxt  R ranka  I/E/G/N knutar (is, eld, slagg, gnist)  D port  T kista
 // m kvaving  M buse  b blåsare  v strålare  p skuggvakt  W boss
 pub static MALLAR: [Mall; 9] = [
-    Mall { namn: ["Vindkanjonen", "The Wind Canyon"], grupp: (1, 5), mork: false, smyg: false, karta: &[
+    Mall { namn: ["The Bellfoundry", "The Bellfoundry"], grupp: (1, 5), mork: false, smyg: false, karta: &[
         "#####################",
         "#########SSS#########",
         "########.....########",
@@ -44,7 +44,7 @@ pub static MALLAR: [Mall; 9] = [
         "#######...T...#######",
         "#####################",
     ] },
-    Mall { namn: ["Vandrande labyrinten", "The Wandering Maze"], grupp: (1, 5), mork: false, smyg: false, karta: &[
+    Mall { namn: ["The House That Walks", "The House That Walks"], grupp: (1, 5), mork: false, smyg: false, karta: &[
         "#####################",
         "#########SSS#########",
         "########.L.z.########",
@@ -72,7 +72,7 @@ pub static MALLAR: [Mall; 9] = [
         "#######...T...#######",
         "#####################",
     ] },
-    Mall { namn: ["Skugghuset", "The House of Shades"], grupp: (1, 5), mork: false, smyg: true, karta: &[
+    Mall { namn: ["The Blind Menagerie", "The Blind Menagerie"], grupp: (1, 5), mork: false, smyg: true, karta: &[
         "#####################",
         "#########SSS#########",
         "#########...#########",
@@ -98,7 +98,7 @@ pub static MALLAR: [Mall; 9] = [
         "####......T......####",
         "#####################",
     ] },
-    Mall { namn: ["Släckta skogen", "The Quenched Wood"], grupp: (1, 5), mork: true, smyg: false, karta: &[
+    Mall { namn: ["The Last Lantern", "The Last Lantern"], grupp: (1, 5), mork: true, smyg: false, karta: &[
         "#####################",
         "#########SSS#########",
         "########..L..########",
@@ -125,11 +125,11 @@ pub static MALLAR: [Mall; 9] = [
         "########..T..########",
         "#####################",
     ] },
-    Mall { namn: ["Askhedens andpelare", "The Ashmoor Pillar"], grupp: (8, 16), mork: false, smyg: false, karta: ARENA0 },
-    Mall { namn: ["Tusensjöns andpelare", "The Thousandmere Pillar"], grupp: (8, 16), mork: false, smyg: false, karta: ARENA1 },
-    Mall { namn: ["Rimfjälls andpelare", "The Rimefell Pillar"], grupp: (8, 16), mork: false, smyg: false, karta: ARENA2 },
-    Mall { namn: ["Dånslättens andpelare", "The Thunderplain Pillar"], grupp: (8, 16), mork: false, smyg: false, karta: ARENA3 },
-    Mall { namn: ["Djupets hjärta", "The Heart of the Deep"], grupp: (8, 16), mork: true, smyg: false, karta: ARENA4 },
+    Mall { namn: ["The Crucible of Kharoven", "The Crucible of Kharoven"], grupp: (8, 16), mork: false, smyg: false, karta: ARENA0 },
+    Mall { namn: ["The Sea That Swallowed Heaven", "The Sea That Swallowed Heaven"], grupp: (8, 16), mork: false, smyg: false, karta: ARENA1 },
+    Mall { namn: ["The Court of Hollow Kings", "The Court of Hollow Kings"], grupp: (8, 16), mork: false, smyg: false, karta: ARENA2 },
+    Mall { namn: ["The Mother of Thunder", "The Mother of Thunder"], grupp: (8, 16), mork: false, smyg: false, karta: ARENA3 },
+    Mall { namn: ["The Last Exhalation", "The Last Exhalation"], grupp: (8, 16), mork: true, smyg: false, karta: ARENA4 },
 ];
 const ARENA0: &[&str] = &[
     "#######################",

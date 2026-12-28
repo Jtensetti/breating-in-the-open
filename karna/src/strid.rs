@@ -11,6 +11,7 @@ pub enum Zon { Fred, Ytan, Krig, Under, Instans }
 pub const LA_FRED: f32 = 130.0;
 pub fn zon(rum: u32, p: Vec3) -> Zon {
     if rum != 0 { return Zon::Instans; }
+    if tryckficka(p) { return Zon::Fred; }
     if ar_under(p.y) { return Zon::Under; }
     let q = vec2(p.x, p.z);
     if p.y > 125.0 || q.distance(LA) < LA_FRED || (0..4).any(|i| q.distance(by(i)) < BY_FRED) { return Zon::Fred; }

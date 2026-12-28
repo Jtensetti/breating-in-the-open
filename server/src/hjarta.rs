@@ -1,5 +1,5 @@
 //! Hjärtat: det enda som måste finnas i ett exemplar. Vet vem som är var, vem som äger vad och hur folken har det.
-//! Simulerar inget. Varje svar skickas först när det är sparat.
+//! Kör även bäckens gemensamma ankare. Varje svar skickas först när det är sparat.
 use crate::bok::*;
 use crate::ipc::*;
 use crate::nod::{RAND, slump64};
@@ -35,6 +35,7 @@ enum H { Nod(u32, Option<TillHjarta>), NyNod(u32, Ror), Udp(SocketAddr, Vec<u8>)
 
 pub struct Val { pub port: u16, pub nodport: u16, pub fil: String, pub tempo: f64, pub importera: bool, pub tak: Option<u32>, pub intern: String, pub starttid: Option<f64>, pub matt: Option<String> }
 pub struct Hjarta {
+    back: crate::strand::Backplats,
     val: Val, bok: Bok, _las: Option<std::fs::File>, kar: HashMap<u64, Kar>, namn: HashMap<String, u64>, noder: BTreeMap<u32, NodI>, agare: Vec<(Cell, u32)>, version: u32, inst: HashMap<u32, Inst>, rumnr: u32,
     saml: Samhalle, klaner: BTreeMap<u32, Klan>, baser: Vec<Bas>, bud: BTreeMap<u64, Bud0>, vagnar: HashMap<u64, (Vagn0, Instant)>,
     ko: Receiver<H>, udp: UdpSocket, lankar: HashMap<u64, (Lank, SocketAddr, Option<u64>)>, ut: Vec<(u32, FranHjarta)>, start: Instant, bas: f64, nr: u64, grupper: HashMap<u32, Vec<u64>>, andrat: HashSet<&'static str>, baser_nya: bool, karta_ny: bool, pub ops: u64,
@@ -43,6 +44,16 @@ pub const KLANPRIS: u32 = 60;
 
 pub fn hash_nyckel(s: &str) -> String { use sha2::{Digest, Sha256}; Sha256::digest(s.as_bytes()).iter().map(|b| format!("{b:02x}")).collect() }
 pub fn giltigt_namn(s: &str) -> bool { let n = s.chars().count(); (2..=16).contains(&n) && s.chars().all(|c| c.is_alphanumeric() || c == '-' || c == ' ') && s.trim() == s && !s.contains("  ") && s.chars().any(|c| c.is_alphabetic()) }
+
+// Lokala världar som spelet själv startar återupptas i sin egen tid.
+// En publik värld följer fortfarande klockan, även efter serveromstart.
+fn bastid(nu: f64, sparad: Option<f64>, start: Option<f64>, privat: bool) -> f64 {
+    if privat && start.is_none() {
+        sparad.unwrap_or_else(|| (nu / 1440.).floor() * 1440. + 45.)
+    } else {
+        start.unwrap_or(nu).max(sparad.unwrap_or_default())
+    }
+}
 
 impl Hjarta {
     pub fn ny(val: Val) -> std::io::Result<Self> {
@@ -57,9 +68,14 @@ impl Hjarta {
         let bok = Bok::oppna(&val.fil).map_err(std::io::Error::other)?;
         let j = |k: &str| bok.las(k);
         let nu = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_secs_f64();
-        let sparad: f64 = j("tid").and_then(|s| s.parse().ok()).unwrap_or(0.0);
-        let bas = val.starttid.unwrap_or(nu).max(sparad);
+        let sparad = j("tid").and_then(|s| s.parse::<f64>().ok()).filter(|t| t.is_finite() && *t >= 0.);
+        let privat = crate::flagga("--med-foralder") && !crate::flagga("--publik")
+            && crate::tal("--noder", 1) == 1 && std::env::args().nth(1).as_deref() == Some("varld");
+        let bas = bastid(nu, sparad, val.starttid, privat);
+        let strand = j("strand_v1").map(|s| serde_json::from_str(&s))
+            .transpose().map_err(std::io::Error::other)?.unwrap_or_default();
         let mut h = Hjarta {
+            back: crate::strand::Backplats::ny(strand, bas),
             saml: j("samhalle").and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default(), klaner: j("klaner").and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default(), baser: j("baser").and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default(), bud: j("bud").and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default(),
             vagnar: j("vagnar").and_then(|s| serde_json::from_str::<Vec<Vagn0>>(&s).ok()).unwrap_or_default().into_iter().map(|v| (v.id, (v, Instant::now()))).collect(),
             val, bok, _las: las, kar: HashMap::new(), namn: HashMap::new(), noder: BTreeMap::new(), agare: vec![], version: 0, inst: HashMap::new(), rumnr: (slump64() as u32 & 0x3fff_ffff) | 1, ko, udp, lankar: HashMap::new(), ut: vec![], start: Instant::now(), bas, nr: 0, grupper: HashMap::new(), andrat: HashSet::new(), baser_nya: false, karta_ny: false, ops: 0,
@@ -87,10 +103,21 @@ impl Hjarta {
             if let Ok(m) = self.ko.recv_timeout(Duration::from_millis(8)) { self.ta(m); n += 1; while n < 4000 { match self.ko.try_recv() { Ok(m) => { self.ta(m); n += 1; } Err(_) => break } } }
             if !self.agare.is_empty() && let Some(p) = redo.take() { println!("REDO {p}"); }
             if sek.elapsed().as_millis() >= 1000 { let dt = sek.elapsed().as_secs_f32() * self.val.tempo as f32; sek = Instant::now(); self.sekund(dt); }
-            if lang.elapsed().as_secs() >= 5 { lang = Instant::now(); self.balansera(false); let t = self.tid(); self.bok.spara("tid", &t.to_string()); self.andrat.insert("samhalle"); }
+            if lang.elapsed().as_secs() >= 5 { lang = Instant::now(); self.balansera(false); let t = self.tid(); self.bok.spara("tid", &t.to_string()); self.andrat.insert("samhalle"); self.andrat.insert("strand_v1"); }
+            let nu = self.tid();
+            if self.back.steg(nu) { self.andrat.insert("strand_v1"); }
+            if self.back.tid - self.back.utskick >= 0.095 {
+                self.back.utskick = self.back.tid;
+                for &nr in self.noder.keys() {
+                    self.ut.push((nr, FranHjarta::Back(self.back.strand.bild)));
+                }
+            }
             self.spola();
             self.udp_ut();
         }
+        self.bok.spara("tid", &self.tid().to_string());
+        self.andrat.insert("samhalle");
+        self.andrat.insert("strand_v1");
         self.spola();
     }
     /// Först disken, sedan svaren.
@@ -104,7 +131,7 @@ impl Hjarta {
             if smutsig || andrad { let mut d = k.d.clone(); d.mer.saker.clear(); let s = serde_json::to_string(&d).unwrap(); self.bok.spara_kar(id, &s); }
             if andrad && let Some(n) = k.nod { let ver = k.ver; let mer = self.mer(id); self.ut.push((n, FranHjarta::Mer { id, ver, mer: Box::new(mer) })); }
         }
-        for a in std::mem::take(&mut self.andrat) { let s = match a { "samhalle" => serde_json::to_string(&Samhalle { nyss: HashMap::new(), ..self.saml.clone() }), "klaner" => serde_json::to_string(&self.klaner), "baser" => serde_json::to_string(&self.baser), "bud" => serde_json::to_string(&self.bud), _ => serde_json::to_string(&self.vagnar.values().map(|v| &v.0).collect::<Vec<_>>()) }.unwrap(); self.bok.spara(a, &s); }
+        for a in std::mem::take(&mut self.andrat) { let s = match a { "strand_v1" => serde_json::to_string(&self.back.strand), "samhalle" => serde_json::to_string(&Samhalle { nyss: HashMap::new(), ..self.saml.clone() }), "klaner" => serde_json::to_string(&self.klaner), "baser" => serde_json::to_string(&self.baser), "bud" => serde_json::to_string(&self.bud), _ => serde_json::to_string(&self.vagnar.values().map(|v| &v.0).collect::<Vec<_>>()) }.unwrap(); self.bok.spara(a, &s); }
         self.bok.klar();
         if self.karta_ny { self.karta_ny = false; self.version += 1; let k = self.karta(); for n in self.noder.values() { n.ror.skicka(&FranHjarta::Karta(k.clone())); } }
         if self.baser_nya { self.baser_nya = false; for n in self.noder.values() { n.ror.skicka(&FranHjarta::Baser(self.baser.clone())); } self.sag_varlden(); }
@@ -180,6 +207,10 @@ impl Hjarta {
     fn noder_vantar(&mut self, k: u32, r: Ror) { self.noder.insert(k, NodI { ror: r, udp: String::new(), mesh: String::new(), spelare: 0, ms: 0.0, celler: vec![], narvaro: Default::default(), sedd: Instant::now() }); }
     fn fran_nod(&mut self, n: u32, m: TillHjarta) {
         match m {
+            TillHjarta::Back(v) => for b in v {
+                if let Beroring::Hand(id, ..) = b && !self.kar.get(&id).is_some_and(|k| k.inne && k.nod == Some(n) && k.rum == 0) { continue; }
+                if self.back.beror(b) { self.andrat.insert("strand_v1"); }
+            },
             TillHjarta::Nod { udp, mesh, .. } => {
                 let tid = self.tid();
                 let Some(i) = self.noder.get_mut(&n) else { return };
@@ -293,7 +324,7 @@ impl Hjarta {
     }
     fn sag_varlden(&mut self) {
         let nu = self.tid();
-        let v = VarldMer { par: self.saml.par.map(|p| p.round()), vindpelare: self.saml.vindpelare, vackta: self.saml.vackta, gap: self.saml.gap, utandning: nu < self.saml.utandning_till, overmakt: self.saml.overmakt(), cykel: self.saml.cykel, baser: self.baser.iter().map(|b| (b.klan, b.namn.clone(), b.pos, b.skydd.belagring.filter(|x| nu < x.slut))).collect(), inloggade: self.kar.values().filter(|k| k.inne).count() as u32 };
+        let v = VarldMer { par: self.saml.par.map(|p| p.floor()), vindpelare: self.saml.vindpelare, vackta: self.saml.vackta, gap: self.saml.gap, utandning: nu < self.saml.utandning_till, overmakt: self.saml.overmakt(), cykel: self.saml.cykel, baser: self.baser.iter().map(|b| (b.klan, b.namn.clone(), b.pos, b.skydd.belagring.filter(|x| nu < x.slut))).collect(), inloggade: self.kar.values().filter(|k| k.inne).count() as u32 };
         let s = Samhalle { nyss: HashMap::new(), ..self.saml.clone() };
         for n in self.noder.values() { n.ror.skicka(&FranHjarta::Samhalle(Box::new(s.clone()), Box::new(v.clone()))); }
     }
@@ -597,6 +628,18 @@ fn ohex<const N: usize>(s: &str) -> Option<[u8; N]> { if s.len() != N * 2 || !s.
 #[cfg(test)]
 mod test {
     use super::*;
+    #[test]
+    fn egen_tid_for_den_lokala_varlden() {
+        let nu = 1_800_000_123.25;
+        let ny = bastid(nu, None, None, true);
+        assert_eq!(ny.rem_euclid(1440.), 45.);
+        assert_eq!(bastid(nu + 86_400., Some(ny + 3.5), None, true), ny + 3.5);
+        assert_eq!(bastid(nu, Some(0.), None, true), 0.);
+        assert_eq!(bastid(nu, Some(ny), None, false), nu);
+        assert_eq!(bastid(nu, Some(nu + 3.), None, false), nu + 3.);
+        assert_eq!(bastid(nu, None, Some(15.), true), 15.);
+        assert_eq!(bastid(nu, Some(21.), Some(15.), true), 21.);
+    }
     #[test]
     fn en_varld_kan_bara_oppnas_pa_ett_stalle() {
         let fil = std::env::temp_dir().join(format!("bio-las-{}.varld", std::process::id())).display().to_string();

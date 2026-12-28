@@ -3,7 +3,7 @@ extends Node
 
 signal andrat
 const FIL := "user://installningar.cfg"
-var v := {"sprak": 0, "volym": 0.8, "musik": 0.6, "kanslighet": 1.0, "vand_y": false, "grafik": 1, "sikt": 1, "helskarm": false, "vsync": true, "textstorlek": 1.0, "mindre_rorelse": false, "farger": false, "vaxla_spring": false, "vaxla_parera": false, "visa_natlage": false, "namn": "", "adress": "127.0.0.1:7777"}
+var v := {"sprak": 0, "volym": 0.8, "musik": 0.6, "kanslighet": 1.0, "vand_y": false, "grafik": 1, "sikt": 1, "helskarm": false, "vsync": true, "textstorlek": 1.0, "mindre_rorelse": false, "rorelseoskarpa": 0.0, "farger": false, "vaxla_spring": false, "vaxla_parera": false, "visa_natlage": false, "visa_rad": false, "sjal": 0, "sjalar": {}, "namn": "", "adress": "127.0.0.1:7777"}
 var kontroll := false   # senaste inmatningen kom från handkontroll
 
 const HANDLINGAR := ["fram", "bak", "vanster", "hoger", "hopp", "spring", "slag", "in", "ut", "parera", "rulla", "anvand", "byt", "surf", "vissla", "ata", "vaska", "karta", "chatt", "meny", "titta_v", "titta_h", "titta_u", "titta_n"]
@@ -35,6 +35,17 @@ func _ready() -> void:
 		v.sprak = 1
 	_kartlagg()
 	tillampa()
+
+# Färg är ett lokalt utseende. Samma namn, oavsett versaler, följer samma
+# färg på den här datorn. Ett val före namnet blir förval för nya resenärer.
+func sjal() -> int:
+	return clampi(int(v.sjalar.get(v.namn.to_lower(), v.sjal)), 0, 3)
+
+func byt_sjal(i: int) -> void:
+	if v.namn == "":
+		v.sjal = i
+	else:
+		v.sjalar[v.namn.to_lower()] = i
 
 func spara() -> void:
 	var c := ConfigFile.new()

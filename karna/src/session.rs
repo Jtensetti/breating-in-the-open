@@ -21,7 +21,7 @@ pub struct Granne { pub ser: Ser, pub r: Rorelse, pub sedd_ms: u64, pub fart: Ve
 pub struct Session {
     sock: UdpSocket, hjarta: SocketAddr, pub namn: String, nyckel: String, start: Instant, slump: Slump,
     vag: Vec<Vag>, pub fas: Fas, senast_lage: u64, forsok: u64,
-    pub id: u64, pub jag: JagLage, pub har: bool, pub mer: JagMer, pub vmer: VarldMer,
+    pub back: Option<crate::back::Back>, pub id: u64, pub jag: JagLage, pub har: bool, pub mer: JagMer, pub vmer: VarldMer,
     pub andra: HashMap<u64, Granne>, pub falt: HashMap<(i32, i32), Falt>, pub borta: HashSet<u32>,
     pub varld: Rc<Varld>, pub rum: Rum, pub mall: Option<u8>, tid0: f64, tidms: u64, pub tempo: f64,
     seq: u32, ack: u32, pub tick: u32, historik: VecDeque<Indata>, pub ut: Vec<TillKlient>, pub nekad: String,
@@ -37,7 +37,7 @@ impl Session {
         sock.set_nonblocking(true)?;
         let mut s = Session {
             sock, hjarta, namn: namn.into(), nyckel: nyckel.into(), start: Instant::now(), slump: Slump(slumpfro()), vag: vec![], fas: Fas::Loggar, senast_lage: 0, forsok: 0,
-            id: 0, jag: Default::default(), har: false, mer: Default::default(), vmer: Default::default(), andra: HashMap::new(), falt: HashMap::new(), borta: HashSet::new(), varld, rum: Rum::Varld, mall: None,
+            back: None, id: 0, jag: Default::default(), har: false, mer: Default::default(), vmer: Default::default(), andra: HashMap::new(), falt: HashMap::new(), borta: HashSet::new(), varld, rum: Rum::Varld, mall: None,
             tid0: 0.0, tidms: 0, tempo: 1.0, seq: 0, ack: 0, tick: 0, historik: VecDeque::new(), ut: vec![], nekad: String::new(), dalig_in: None, dalig_ut: None, byten: 0, omlogg: 0, bytes_in: 0, max_tyst: 0, skicka_var: 1, osant: 0,
         };
         s.logga_in();
@@ -94,6 +94,7 @@ impl Session {
         if self.tid0 == 0.0 || (self.tid() - t).abs() > 0.5 { self.tid0 = t; } else { self.tid0 = self.tid() + (t - self.tid()) * 0.1; }
         self.tidms = nu;
         self.ack = l.ack; self.jag = l.jag;
+        if self.jag.kropp.pos.distance_squared(crate::back::AXEL) > 70. * 70. { self.back = None; }
         for r in l.andra {
             let Some(id) = self.vag[vi].alias.get(&r.alias) else { continue };
             if let Some(g) = self.andra.get_mut(id) { let dt = (nu - g.sedd_ms) as f32 / 1000.0; if dt > 0.02 { g.fart = (r.pos - g.r.pos) / dt; } g.r = r; g.sedd_ms = nu; }
@@ -102,6 +103,7 @@ impl Session {
     fn meddelande(&mut self, nu: u64, token: u64, m: TillKlient) {
         let senast = self.vag.last().is_some_and(|v| v.lank.token == token);
         match m {
+            TillKlient::Back(b) => if senast { self.back = Some(b); },
             TillKlient::Valkommen { id, adress, token } => { self.id = id; self.vag.clear(); self.anslut(&adress, token); self.fas = Fas::Kopplar; self.tick = 0; self.andra.clear(); self.falt.clear(); }
             TillKlient::Flytta { adress, token } => if senast { self.byten += 1; self.anslut(&adress, token); }
             TillKlient::Har { id, tid } => { self.id = id; self.tid0 = tid; self.tidms = nu; self.tick = 0; self.andra.retain(|_, g| nu - g.sedd_ms < 1500); }
@@ -112,11 +114,18 @@ impl Session {
                 match self.andra.get_mut(&s.id) { Some(g) => { g.ser = *s; g.sedd_ms = nu; } None => { self.andra.insert(s.id, Granne { ser: *s, r, sedd_ms: nu, fart: Vec3::ZERO }); } }
             }
             TillKlient::Borta(a) => { if let Some(v) = self.vag.iter_mut().find(|v| v.lank.token == token) { for x in a { if let Some(id) = v.alias.remove(&x) && senast { self.andra.remove(&id); } } } }
-            TillKlient::Falt(f) => for (x, z, v) in f { match v { Some(n) => { self.falt.insert((x, z), Falt::fran(n)); } None => { self.falt.remove(&(x, z)); } } }
+            TillKlient::RensaFalt => if senast { self.falt.clear(); },
+            TillKlient::Falt(f) => if senast { for (x, z, v) in f { match v { Some(n) => { self.falt.insert((x, z), Falt::fran(n)); } None => { self.falt.remove(&(x, z)); } } } }
             TillKlient::Fallda(f) => for (id, b) in f { if b { self.borta.insert(id); } else { self.borta.remove(&id); } }
             TillKlient::Instans(m) => { self.mall = m; self.rum = match m { Some(m) => Rum::Instans(Box::new(Instans::ny(m as usize))), None => Rum::Varld }; self.falt.clear(); self.andra.clear(); self.ut.push(TillKlient::Instans(m)); }
             TillKlient::Jag(j) => { self.mer = (*j).clone(); self.ut.push(TillKlient::Jag(j)); }
-            TillKlient::Varlden(v) => { self.varld.gap_oppet.set(v.gap); self.vmer = *v; }
+            TillKlient::Varlden(v) => if senast {
+                self.varld.gap_oppet.set(v.gap);
+                for id in crate::varld::SLUSS {
+                    if v.gap { self.borta.insert(id); } else { self.borta.remove(&id); }
+                }
+                self.vmer = *v;
+            }
             TillKlient::Nej(s) => { if self.fas == Fas::Loggar { self.fas = Fas::Nekad; self.nekad = s.clone(); } self.ut.push(TillKlient::Nej(s)); }
             x => self.ut.push(x),
         }

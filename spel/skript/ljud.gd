@@ -14,6 +14,7 @@ var styckena := {}
 var verk := Ljudverk.new()
 var gors := {}
 var strid_kvar := 0.0
+var stoppar := false
 var spelade := {}           # för provet: vad som faktiskt låtit
 
 func _ready() -> void:
@@ -35,6 +36,18 @@ func _ready() -> void:
 	vind.stream = _vag(Ljudverk.vind(), false, true); add_child(vind); vind.play()
 	Val.andrat.connect(_val); _val()
 	byt_musik(10)
+# Släpp även ändlösa slingor medan ljudtråden fortfarande kan mixa klart.
+func stoppa() -> void:
+	stoppar = true
+	set_process(false)
+	for p in platta + musik + [vind]:
+		p.stop()
+		p.stream = null
+	for p in rymd:
+		p.stop()
+		p.stream = null
+	await get_tree().create_timer(0.10, true, false, true).timeout
+
 func _vag(d: PackedByteArray, stereo: bool, slinga: bool) -> AudioStreamWAV:
 	var w := AudioStreamWAV.new()
 	w.format = AudioStreamWAV.FORMAT_16_BITS; w.mix_rate = HZ; w.stereo = stereo; w.data = d
@@ -46,7 +59,7 @@ func _val() -> void:
 		AudioServer.set_bus_mute(i, v <= 0.0)
 		if v > 0.0: AudioServer.set_bus_volume_linear(i, v)
 func spela(namn: String, pos = null, styrka := 1.0) -> void:
-	if not ljud.has(namn): return
+	if stoppar or not ljud.has(namn): return
 	spelade[namn] = int(spelade.get(namn, 0)) + 1
 	var db := float(STYRKA.get(namn, 0.0)) + linear_to_db(maxf(styrka, 0.05)) - 4.0
 	var p = null
@@ -67,6 +80,7 @@ func klick() -> void: spela("klick")
 
 ## Vad passar just nu? Strid hörs direkt, resten får ta sin tid.
 func stamning(d: Dictionary) -> void:
+	if stoppar: return
 	var dt := get_process_delta_time()
 	strid_kvar = 6.0 if d.strid else maxf(strid_kvar - dt, 0.0)
 	var n := 4

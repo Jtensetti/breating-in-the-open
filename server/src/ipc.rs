@@ -2,7 +2,6 @@
 use crate::sim::{Effekt, Spoke, Varelse};
 use karna::Vec3;
 use karna::data::Sak;
-use karna::kemi::Falt;
 use karna::proto::*;
 use karna::samhalle::Samhalle;
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
@@ -45,7 +44,13 @@ pub enum Op {
     ByggeHp { klan: u32, id: u64, hp: f32, av: u32 },
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
+pub enum Beroring {
+    Hand(u64, Vec3, f32, Option<karna::back::Grepp>),
+    Luft(Vec3, Vec3, f32),
+}
+#[derive(Clone, Debug, Serialize, Deserialize)]
 pub enum TillHjarta {
+    Back(Vec<Beroring>),
     Nod { udp: String, mesh: String, id: Option<u32> },
     Laddning { ms: f32, maxms: f32, efter: u32, byten: u32, varelser: u32, celler: Vec<(Cell, u32)>, narvaro: [[u32; 4]; 5], vagnar: Vec<u64>, rum: Vec<(u32, u16)>, spelare: u32 },
     Framme { id: u64, epok: u32 },
@@ -56,6 +61,7 @@ pub enum TillHjarta {
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub enum FranHjarta {
+    Back(karna::back::Back),
     Du { nod: u32 },
     Klocka { tid: f64, tempo: f64 },
     Karta(Karta),
@@ -76,7 +82,7 @@ pub enum Mesh {
     Overlamna(Box<Varelse>),
     Spoken(Vec<Spoke>),
     Effekter(Vec<Effekt>),
-    Falt(Vec<((u32, bool), i32, i32, Option<(Falt, f32)>)>),
+    Falt(Vec<crate::sim::Faltdelta>),
     Fallda(Vec<(u32, f32)>),
     /// Hjärtat trodde att spelaren fanns hos mig, men den har gått vidare till dig.
     Vidare(u64, Box<FranHjarta>),

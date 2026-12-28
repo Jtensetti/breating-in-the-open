@@ -16,7 +16,7 @@ pub fn suckar() -> &'static [(Vec3, u8)] {
     S.get_or_init(|| {
         let mut v = vec![];
         for i in 0..VINDPELARE { let p = vindpelare(i); v.push((vec3(p.x, hojd(p.x, p.y) + 11.0, p.y), 2)); }
-        for &(x, z, y, r) in &OAR { v.push((vec3(x - r * 0.6, y, z - r * 0.5), 0)); }
+        for &(x, z, y, r) in &OAR[..11] { v.push((vec3(x - r * 0.6, y, z - r * 0.5), 0)); }
         for r in &REGION { v.push((vec3(r.mitt.x, hojd(r.mitt.x, r.mitt.y) + 34.0, r.mitt.y), 2)); }
         // Resten ligger på de högsta och lägsta punkterna i varje grannskap: titta dit ögat dras
         for i in -8..8 { for j in -8..8 {
@@ -27,6 +27,8 @@ pub fn suckar() -> &'static [(Vec3, u8)] {
             for a in 0..12 { for c in 0..12 { let q = vec2(ox + a as f32 * 14.0, oz + c as f32 * 14.0); let h = hojd(q.x, q.y); if h < 1.5 || q.length() > VARLD_R - 90.0 { continue; } let v = if hogt { h } else { -h }; if b.is_none_or(|b| v > b.0) { b = Some((v, q)); } } }
             if let Some((_, q)) = b { let h = hojd(q.x, q.y); v.push((vec3(q.x, h + 0.1, q.y), if h > 40.0 && hash(i, j) < 0.6 { 1 } else { 0 })); }
         } }
+        // Gamla Sigh-nummer ligger i sparfilerna. Utöka bara i slutet.
+        v.push((vec3(11., OAR[11].2, 555.), 0));
         v
     })
 }
@@ -79,7 +81,7 @@ pub fn befolkning(c: Cell) -> Vec<Bo> {
             else if t < 0.1 { &[Sort::Ragbock, Sort::Ragbock] } else if t < 0.13 { &[Sort::Jattebock] } else if t < 0.15 { &[Sort::Stenrygg] } else { &[] };
         for &k in djur { if let Some(p) = plats(&mut s, m, 9.0) { v.push((k, p, None, 0)); } }
     }
-    v.into_iter().enumerate().filter(|(_, x)| !matches!(x.0.def().lag, Lag::Kvav) || c.under || zon(0, x.1) != Zon::Fred).map(|(n, (sort, pos, folk, nr))| {
+    v.into_iter().enumerate().filter(|(_, x)| !matches!(x.0.def().lag, Lag::Kvav) || (zon(0, x.1) != Zon::Fred && (!c.under || vec2(x.1.x, x.1.z).distance(NEDRE) > VALV_R + 1.))).map(|(n, (sort, pos, folk, nr))| {
         let id = 1 << 63 | (c.under as u64) << 48 | ((c.x as u16) as u64) << 24 | ((c.z as u16) as u64) << 8 | n as u64;
         Bo { id, sort, pos, folk, nr }
     }).collect()

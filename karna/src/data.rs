@@ -81,26 +81,26 @@ pub static DEF: [Def; Sort::ANTAL] = [
     Def { namn: ["Vakt", "Guard"], lag: Lag::Folk(0), hp: 160.0, r: 0.45, h: 1.8, fart: 5.2, hjarna: Hjarna::Jagar, syn: 24.0, attacker: HUGG, material: RUSTAD, byte: &[(Sak::Bris, 1.0, 6)], ..T },
     Def { namn: ["Ledare", "Leader"], lag: Lag::Folk(0), hp: 1e5, r: 0.5, h: 1.9, ..T },
     Def { namn: ["Följeslagare", "Companion"], lag: Lag::Folk(0), hp: 160.0, r: 0.4, h: 1.8, fart: 5.6, hjarna: Hjarna::Medspelare, syn: 30.0, ..T },
-    Def { namn: ["Kvaving", "Stifling"], hp: 38.0, r: 0.5, h: 1.2, fart: 5.0, attacker: KLOR, byte: &[(Sak::Bris, 0.9, 3), (Sak::Bar, 0.3, 1)], ..M },
-    Def { namn: ["Kvavbuse", "Stifle Brute"], hp: 150.0, r: 1.0, h: 3.0, material: Material { leder: true, ..TUNGT }, fart: 4.2, attacker: KLUBBA, byte: &[(Sak::Bris, 1.0, 14), (Sak::Malm, 0.5, 2)],
+    Def { namn: ["Stifling", "Stifling"], hp: 38.0, r: 0.5, h: 1.2, fart: 5.0, attacker: KLOR, byte: &[(Sak::Bris, 0.9, 3), (Sak::Bar, 0.3, 1)], ..M },
+    Def { namn: ["Grudgeback", "Grudgeback"], hp: 150.0, r: 1.0, h: 3.0, material: Material { leder: true, ..TUNGT }, fart: 4.2, attacker: KLUBBA, byte: &[(Sak::Bris, 1.0, 14), (Sak::Malm, 0.5, 2)],
         rid: Some(Rid { ork: 11.0, ramm: 20.0, ..rid(false, 1, 6.0, 9.0, 6.0, 2.7) }), ..M },
-    Def { namn: ["Blåsare", "Bellower"], hp: 46.0, r: 0.6, h: 1.6, fart: 3.6, hjarna: Hjarna::Skjuter, syn: 24.0, attacker: SPOTT, byte: &[(Sak::Bris, 1.0, 5), (Sak::Vass, 0.4, 1)], ..M },
-    Def { namn: ["Skuggvakt", "Shade Warden"], hp: 90.0, r: 0.5, h: 1.9, fart: 5.6, hjarna: Hjarna::Smygvakt, syn: 13.0, attacker: HUGG, byte: &[(Sak::Bris, 1.0, 8)], ..M },
-    Def { namn: ["Strålare", "Beamer"], hp: 70.0, r: 0.8, h: 2.2, material: Material { leder: true, massa: 60.0, ..STENJATTE }, hjarna: Hjarna::Skjuter, syn: 26.0, attacker: STRALE, byte: &[(Sak::Malm, 1.0, 1)], ..M },
-    Def { namn: ["Stenrygg", "Stoneback"], lag: Lag::Vild, hp: 700.0, r: 3.2, h: 6.5, material: STENJATTE, fart: 3.0, hjarna: Hjarna::Trog, syn: 26.0, attacker: STAMP, byte: &[(Sak::Malm, 1.0, 10), (Sak::Dansten, 1.0, 4)],
+    Def { namn: ["Bellower", "Bellower"], hp: 46.0, r: 0.6, h: 1.6, fart: 3.6, hjarna: Hjarna::Skjuter, syn: 24.0, attacker: SPOTT, byte: &[(Sak::Bris, 1.0, 5), (Sak::Vass, 0.4, 1)], ..M },
+    Def { namn: ["Shade Warden", "Shade Warden"], hp: 90.0, r: 0.5, h: 1.9, fart: 5.6, hjarna: Hjarna::Smygvakt, syn: 13.0, attacker: HUGG, byte: &[(Sak::Bris, 1.0, 8)], ..M },
+    Def { namn: ["Beamer", "Beamer"], hp: 70.0, r: 0.8, h: 2.2, material: Material { leder: true, massa: 60.0, ..STENJATTE }, hjarna: Hjarna::Skjuter, syn: 26.0, attacker: STRALE, byte: &[(Sak::Malm, 1.0, 1)], ..M },
+    Def { namn: ["Orrumbel", "Orrumbel"], lag: Lag::Vild, hp: 700.0, r: 3.2, h: 6.5, material: STENJATTE, fart: 3.0, hjarna: Hjarna::Trog, syn: 26.0, attacker: STAMP, byte: &[(Sak::Malm, 1.0, 10), (Sak::Dansten, 1.0, 4)],
         rid: Some(Rid { ork: 7.0, ramm: 40.0, platser: 5, ..rid(false, 1, 4.5, 7.0, 0.0, 6.4) }), ..M },
-    Def { namn: ["Sandval", "Sandwhale"], lag: Lag::Vild, hp: 420.0, r: 2.6, h: 2.6, material: JATTE, fart: 7.5, hjarna: Hjarna::Trog, syn: 22.0, attacker: &[a(Cirkel { r: 5.0 }, 26.0, 1.2, 3.0, 4.0)], byte: &[(Sak::Dansten, 1.0, 5)],
+    Def { namn: ["Siltwhale", "Siltwhale"], lag: Lag::Vild, hp: 420.0, r: 2.6, h: 2.6, material: JATTE, fart: 7.5, hjarna: Hjarna::Trog, syn: 22.0, attacker: &[a(Cirkel { r: 5.0 }, 26.0, 1.2, 3.0, 4.0)], byte: &[(Sak::Dansten, 1.0, 5)],
         rid: Some(Rid { ork: 9.0, ramm: 30.0, platser: 3, ..rid(false, 1, 8.0, 15.0, 0.0, 2.4) }), ..M },
-    Def { namn: ["Rågbock", "Ryebuck"], lag: Lag::Vild, hp: 80.0, r: 0.8, h: 1.8, material: TUNGT, fart: 7.0, hjarna: Hjarna::Skygg, syn: 14.0, rid: Some(rid(true, 1, 9.0, 16.0, 9.5, 1.5)), ..T },
-    Def { namn: ["Stenbagge", "Rockbeetle"], lag: Lag::Vild, hp: 220.0, r: 1.1, h: 1.7, material: Material { massa: 12.0, ..RUSTAD }, fart: 4.0, hjarna: Hjarna::Trog, syn: 9.0, attacker: KLUBBA, rid: Some(Rid { ramm: 40.0, ..rid(true, 1, 7.0, 13.0, 5.0, 1.7) }), ..T },
-    Def { namn: ["Flötare", "Floater"], lag: Lag::Vild, hp: 140.0, r: 1.3, h: 1.4, material: TUNGT, fart: 3.0, hjarna: Hjarna::Skygg, syn: 6.0, rid: Some(Rid { simmar: true, platser: 2, ..rid(true, 1, 6.0, 8.5, 5.0, 1.4) }), ..T },
-    Def { namn: ["Vindlöpare", "Windstrider"], lag: Lag::Vild, hp: 45.0, r: 0.6, h: 2.2, fart: 9.0, hjarna: Hjarna::Skygg, syn: 18.0, rid: Some(Rid { glider: true, ..rid(true, 2, 10.0, 18.0, 13.0, 1.9) }), ..T },
-    Def { namn: ["Jättebock", "Greatbuck"], lag: Lag::Vild, hp: 600.0, r: 1.8, h: 3.6, material: Material { massa: 40.0, ..TUNGT }, fart: 5.0, hjarna: Hjarna::Trog, syn: 12.0, attacker: KLUBBA, rid: Some(Rid { ramm: 45.0, platser: 2, ..rid(true, 5, 8.0, 12.0, 7.0, 3.1) }), ..T },
-    Def { namn: ["Slaggfadern", "The Slagfather"], attacker: &[ae(Ring { r: 14.0 }, 24.0, 1.3, 4.0, 14.0, El::Eld), a(Kon { r: 8.0, halv: 0.8 }, 28.0, 1.0, 2.4, 7.0)], ..BOSS },
-    Def { namn: ["Gnistmodern", "The Sparkmother"], attacker: &[ae(Skott { fart: 14.0 }, 16.0, 0.8, 1.8, 30.0, El::Blixt), a(Cirkel { r: 8.0 }, 26.0, 1.3, 3.6, 7.0)], ..BOSS },
-    Def { namn: ["Isfadern", "The Icefather"], attacker: &[ae(Kon { r: 11.0, halv: 0.7 }, 20.0, 1.1, 2.8, 10.0, El::Kold), a(Ring { r: 14.0 }, 26.0, 1.2, 4.2, 14.0)], ..BOSS },
-    Def { namn: ["Glödfödd", "The Emberborn"], attacker: &[ae(Skott { fart: 13.0 }, 16.0, 0.8, 2.0, 30.0, El::Eld), a(Kon { r: 8.0, halv: 1.0 }, 26.0, 1.0, 2.6, 7.0)], ..BOSS },
-    Def { namn: ["Urandan", "The First Breath"], hp: 1000.0, r: 5.0, h: 13.0, material: STENJATTE, fart: 2.6, attacker: &[a(Ring { r: 20.0 }, 26.0, 1.5, 4.0, 18.0), a(Kon { r: 13.0, halv: 0.8 }, 32.0, 1.3, 3.0, 11.0), ae(Skott { fart: 13.0 }, 18.0, 0.9, 2.6, 40.0, El::Kold)],
+    Def { namn: ["Brindlehorn", "Brindlehorn"], lag: Lag::Vild, hp: 80.0, r: 0.8, h: 1.8, material: TUNGT, fart: 7.0, hjarna: Hjarna::Skygg, syn: 14.0, rid: Some(rid(true, 1, 9.0, 16.0, 9.5, 1.5)), ..T },
+    Def { namn: ["Copperjaw", "Copperjaw"], lag: Lag::Vild, hp: 220.0, r: 1.1, h: 1.7, material: Material { massa: 12.0, ..RUSTAD }, fart: 4.0, hjarna: Hjarna::Trog, syn: 9.0, attacker: KLUBBA, rid: Some(Rid { ramm: 40.0, ..rid(true, 1, 7.0, 13.0, 5.0, 1.7) }), ..T },
+    Def { namn: ["Gullump", "Gullump"], lag: Lag::Vild, hp: 140.0, r: 1.3, h: 1.4, material: TUNGT, fart: 3.0, hjarna: Hjarna::Skygg, syn: 6.0, rid: Some(Rid { simmar: true, platser: 2, ..rid(true, 1, 6.0, 8.5, 5.0, 1.4) }), ..T },
+    Def { namn: ["Skerrick", "Skerrick"], lag: Lag::Vild, hp: 45.0, r: 0.6, h: 2.2, fart: 9.0, hjarna: Hjarna::Skygg, syn: 18.0, rid: Some(Rid { glider: true, ..rid(true, 2, 10.0, 18.0, 13.0, 1.9) }), ..T },
+    Def { namn: ["Bellowram", "Bellowram"], lag: Lag::Vild, hp: 600.0, r: 1.8, h: 3.6, material: Material { massa: 40.0, ..TUNGT }, fart: 5.0, hjarna: Hjarna::Trog, syn: 12.0, attacker: KLUBBA, rid: Some(Rid { ramm: 45.0, platser: 2, ..rid(true, 5, 8.0, 12.0, 7.0, 3.1) }), ..T },
+    Def { namn: ["Orrek, the Ever-Burning", "Orrek, the Ever-Burning"], attacker: &[ae(Ring { r: 14.0 }, 24.0, 1.3, 4.0, 14.0, El::Eld), a(Kon { r: 8.0, halv: 0.8 }, 28.0, 1.0, 2.4, 7.0)], ..BOSS },
+    Def { namn: ["The Sparkmother", "The Sparkmother"], attacker: &[ae(Skott { fart: 14.0 }, 16.0, 0.8, 1.8, 30.0, El::Blixt), a(Cirkel { r: 8.0 }, 26.0, 1.3, 3.6, 7.0)], ..BOSS },
+    Def { namn: ["The Icefather", "The Icefather"], attacker: &[ae(Kon { r: 11.0, halv: 0.7 }, 20.0, 1.1, 2.8, 10.0, El::Kold), a(Ring { r: 14.0 }, 26.0, 1.2, 4.2, 14.0)], ..BOSS },
+    Def { namn: ["The Emberborn", "The Emberborn"], attacker: &[ae(Skott { fart: 13.0 }, 16.0, 0.8, 2.0, 30.0, El::Eld), a(Kon { r: 8.0, halv: 1.0 }, 26.0, 1.0, 2.6, 7.0)], ..BOSS },
+    Def { namn: ["The First Breath", "The First Breath"], hp: 1000.0, r: 5.0, h: 13.0, material: STENJATTE, fart: 2.6, attacker: &[a(Ring { r: 20.0 }, 26.0, 1.5, 4.0, 18.0), a(Kon { r: 13.0, halv: 0.8 }, 32.0, 1.3, 3.0, 11.0), ae(Skott { fart: 13.0 }, 18.0, 0.9, 2.6, 40.0, El::Kold)],
         rid: Some(Rid { ork: 6.0, platser: 16, ..rid(false, 1, 0.0, 0.0, 0.0, 13.0) }), ..BOSS },
     Def { namn: ["Frusen knut", "Frozen Knot"], material: IS, ..KNUT },
     Def { namn: ["Brinnande knut", "Burning Knot"], material: GLODKNUT, ..KNUT },
@@ -110,7 +110,7 @@ pub static DEF: [Def; Sort::ANTAL] = [
     Def { namn: ["Kvävande ranka", "Choking Vine"], hp: 11.0, r: 1.5, h: 5.0, material: RANKA, fast: true, ..T },
     Def { namn: ["Kista", "Chest"], hp: 1e6, r: 0.7, h: 0.9, material: STEN, fast: true, ..T },
     Def { namn: ["Handelsvagn", "Trade Wagon"], hp: 500.0, r: 1.5, h: 2.4, material: Material { massa: 60.0, ..TRA }, fart: 3.4, ..T },
-    Def { namn: ["Suck", "Sigh"], hp: 1e6, r: 0.6, h: 1.0, material: STEN, ..T },
+    Def { namn: ["Sigh", "Sigh"], hp: 1e6, r: 0.6, h: 1.0, material: STEN, ..T },
     Def { namn: ["Mur", "Wall"], hp: 600.0, r: 2.0, h: 4.0, material: TRA, fast: true, ..T },
     Def { namn: ["Grind", "Gate"], hp: 400.0, r: 2.0, h: 4.0, material: TRA, fast: true, ..T },
     Def { namn: ["Vakttorn", "Watchtower"], hp: 500.0, r: 1.8, h: 8.0, material: TRA, hjarna: Hjarna::Skjuter, syn: 32.0, attacker: &[a(Skott { fart: 22.0 }, 14.0, 0.7, 1.8, 32.0)], fast: true, ..T },
@@ -142,13 +142,16 @@ impl Sak {
     pub fn giltig(self) -> bool { self.0 < Self::GRUND || self.utr().is_some() }
     pub fn mat(self) -> bool { matches!(self, Sak::Bar | Sak::Soppa | Sak::Varmsoppa | Sak::Kallsoppa) }
     pub fn namn(self) -> [String; 2] {
-        const N: [[&str; 2]; 13] = [["Bris", "Breeze"], ["Timmer", "Timber"], ["Sten", "Stone"], ["Malm", "Ore"], ["Sjövass", "Mere Reed"], ["Frostglas", "Frostglass"], ["Dånsten", "Thunderstone"], ["Bär", "Berries"], ["Djupglöd", "Deepglow"], ["Soppa", "Soup"], ["Värmande soppa", "Warming Soup"], ["Svalkande soppa", "Cooling Soup"], ["Suck", "Sigh"]];
-        if let Some((i, p, n)) = self.utr() {
-            let niva = [["Enkel", "Plain"], ["Fin", "Fine"], ["Djupsmidd", "Deepforged"]][n as usize];
-            let vad = [[["värnrustning", "Ward armour"], ["värnhammare", "Ward hammer"]], [["vävarkappa", "Weaver cloak"], ["vävarstav", "Weaver staff"]], [["vinddräkt", "Wind garb"], ["vindspjut", "Wind spear"]], [["kokarrock", "Steamer coat"], ["kokarskopa", "Steamer ladle"]]][i as usize][p as usize];
-            return [format!("{} {}", niva[0], vad[0]), format!("{} {}", niva[1], vad[1])];
-        }
-        N.get(self.0 as usize).map(|n| [n[0].into(), n[1].into()]).unwrap_or_else(|| ["?".into(), "?".into()])
+        // N-01 och I-01. Egennamn, föremål och utföranden följer sitt id vid språkbyte.
+        const N: [&str; 13] = ["Breeze", "Timber", "Stone", "Ore", "Mere Reed", "Frostglass", "Thunderstone", "Berries", "Deepglow", "Soup", "Warming Soup", "Cooling Soup", "Sigh"];
+        let namn = if let Some((i, p, n)) = self.utr() {
+            let niva = ["Plain", "Fine", "Deepforged"][n as usize];
+            let vad = [["Ward Armour", "Ward Hammer"], ["Weaver Cloak", "Weaver Staff"], ["Wind Garb", "Wind Spear"], ["Steamer Coat", "Steamer Ladle"]][i as usize][p as usize];
+            format!("{niva} {vad}")
+        } else {
+            N.get(self.0 as usize).unwrap_or(&"?").to_string()
+        };
+        [namn.clone(), namn]
     }
 }
 /// Regionens egen vara. De andra folken behöver den.
@@ -174,7 +177,7 @@ pub fn recept() -> Vec<(Sak, Vec<(Sak, u16)>)> {
 }
 
 /// Inriktningarna. Summan av det du bär, aldrig ett låst val.
-pub const INRIKTNING: [[&str; 2]; 4] = [["Värn", "Ward"], ["Vävare", "Weaver"], ["Vindskytt", "Windshot"], ["Ångkokare", "Steamer"]];
+pub const INRIKTNING: [[&str; 2]; 4] = [["Ward", "Ward"], ["Weaver", "Weaver"], ["Windshot", "Windshot"], ["Steamer", "Steamer"]];
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Egenskaper { pub skada: f32, pub skydd: f32, pub ande: f32, pub andladd: f32, pub puffkraft: f32, pub rackvidd: f32, pub lakning: f32, pub blick: f32, pub metall: bool, pub parera: f32 }
 pub fn egenskaper(drakt: Option<Sak>, vapen: Option<Sak>) -> Egenskaper {
@@ -205,6 +208,26 @@ pub fn av_fron(n: u16) -> (f32, usize, f32) { let steg = n / 3; (100.0 + 20.0 * 
 #[cfg(test)]
 mod test {
     use super::*;
+    #[test]
+    fn veyr_namn_foljer_id_och_inte_sprak() {
+        for s in (0..Sak::GRUND).chain(100..124).map(Sak) {
+            let [sv, en] = s.namn();
+            assert_eq!(sv, en);
+            assert_ne!(sv, "?");
+        }
+        assert_eq!(Sak(105).namn()[0], "Deepforged Ward Hammer");
+        for (id, namn) in [(6, "Grudgeback"), (10, "Orrumbel"), (11, "Siltwhale"), (12, "Brindlehorn"),
+            (13, "Copperjaw"), (14, "Gullump"), (15, "Skerrick"), (16, "Bellowram"), (21, "The First Breath")] {
+            assert_eq!(Sort::fran(id).def().namn, [namn; 2]);
+        }
+        for r in crate::varld::REGION {
+            assert_eq!(r.namn[0], r.namn[1]);
+            assert_eq!(r.folk[0], r.folk[1]);
+        }
+        for mall in &crate::instans::MALLAR { assert_eq!(mall.namn[0], mall.namn[1]); }
+        assert_eq!(crate::instans::MALLAR[0].namn[0], "The Bellfoundry");
+        assert_eq!(crate::instans::MALLAR[4].namn[0], "The Crucible of Kharoven");
+    }
     #[test]
     fn tabellen_stammer() {
         for (i, s) in ALLA.iter().enumerate() { assert_eq!(*s as usize, i); assert!(!DEF[i].namn[0].is_empty() && !DEF[i].namn[1].is_empty()); }

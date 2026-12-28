@@ -4,29 +4,117 @@ render_mode cull_back;
 // All animation räknas här, så att hundratals figurer kan röra sig samtidigt.
 // CUSTOM0 = ledens plats och knäets höjd. CUSTOM1 = färg. UV = (ben, yta).
 global uniform vec2 vind; global uniform float rorelse;
+// Orörda modellkoordinater håller tygstrukturen stilla mot den rörliga kroppen.
+varying vec3 pensel;
+varying float materialtyp;
 varying vec3 farg; varying float glod; varying float blixt; varying float is_;
 mat2 r2(float a) { float s = sin(a), c = cos(a); return mat2(vec2(c, s), vec2(-s, c)); }
 void vridx(inout vec3 p, inout vec3 n, vec3 o, float a) { mat2 m = r2(-a); p.yz = m * (p.yz - o.yz) + o.yz; n.yz = m * n.yz; }  // positivt = framåt för det som hänger ner
 void vridy(inout vec3 p, inout vec3 n, vec3 o, float a) { mat2 m = r2(-a); p.xz = m * (p.xz - o.xz) + o.xz; n.xz = m * n.xz; }
 void vridz(inout vec3 p, inout vec3 n, vec3 o, float a) { mat2 m = r2(a); p.xy = m * (p.xy - o.xy) + o.xy; n.xy = m * n.xy; }
+// 40–51. En lättare ledkedja för de sju arterna i M-01.
+// Hovar och knän har samma vridpunkt även när material byts.
+void fauna(inout vec3 p, inout vec3 n, int ben, vec3 led, float kna,
+		float fas, float amp, float pose, float t, float varsel) {
+	float fart = min(amp, 1.3);
+	float andas = sin(1.7 * t) * rorelse;
+	bool flyg = pose > 1.5 && pose < 2.5;
+	if (ben >= 41 && ben <= 44) {
+		float steg = fas + ((ben == 41 || ben == 44) ? 0.0 : PI);
+		float lyft = max(0.0, sin(steg + 2.25));
+		if (kna > -90.0) {
+			vridx(p,n,vec3(led.x,kna,led.z),flyg ? -0.75 : -lyft*0.68*fart);
+		}
+		vridx(p,n,led,flyg ? -0.92 : sin(steg)*0.46*fart);
+	} else if (ben == 45) {
+		float vila = max(0.0,1.0-fart);
+		float beta = pow(max(0.0,sin(t*0.61)),3.0)*vila*rorelse;
+		vridy(p,n,led,0.11*sin(t*0.9)*vila*rorelse);
+		vridx(p,n,led,-0.047*andas - 0.048*fart*sin(fas*2.0) - 0.49*beta + 0.21*varsel);
+	} else if (ben == 46) {
+		vridy(p,n,led,0.12*andas+0.12*sin(fas)*fart);
+	} else if (ben == 47 || ben == 48) {
+		float sida = ben == 47 ? 1.0 : -1.0;
+		vridz(p,n,led,sida*(flyg ? 0.63+0.18*sin(t*5.2) : 0.055*andas+0.11*sin(fas)*fart));
+	} else if (ben == 49 || ben == 50) {
+		vridy(p,n,led,(ben == 49 ? 1.0 : -1.0)*(0.07*andas+varsel*0.31));
+	} else if (ben == 51) {
+		p.xz = led.xz + (p.xz-led.xz)*(1.0+0.065*andas+0.18*varsel);
+	}
+	// Korta steg om benen är korta. Ett varsel förskjuter vikten framåt.
+	float kropp = smoothstep(0.0,0.95,p.y);
+	p.y += kropp * (0.008*andas + 0.032*abs(cos(fas))*fart - varsel*0.06);
+}
+
+// Servern bestämmer vad Pibble håller. Tomma tassar vilar mot pälsen.
+// Varken nosen eller tassarna flyttar ett föremål i simulationen.
+void pibble(inout vec3 p, inout vec3 n, int ben, vec3 led,
+		float fas, float amp, float pose, float t) {
+	float steg = sin(fas)*amp;
+	float andetag = sin(t*3.0)*rorelse;
+	if (ben == 61 || ben == 62) {
+		float fot = (ben == 61 ? 1.0 : -1.0)*steg;
+		p.z += fot*0.035;
+		p.y += max(0.0,fot)*0.03;
+	} else if (ben == 63 || ben == 64) {
+		float s = sign(led.x);
+		if (pose > 0.5) {
+			p.x += s*0.044;
+			p.z += 0.008;
+		} else {
+			p.x += s*0.017;
+			p.y -= 0.038 + 0.008*steg*s;
+			p.z -= 0.048;
+		}
+	} else {
+		if (ben == 65) {
+			vridy(p,n,led,0.35*andetag);
+			p.y += 0.012*andetag;
+		}
+		if (ben == 66) {
+			float blinka = smoothstep(0.998,1.0,sin(t*1.72))*rorelse;
+			p.y = 0.238+(p.y-0.238)*(1.0-0.96*blinka);
+		}
+		float vikt = smoothstep(0.035,0.26,p.y);
+		p.y += vikt*(0.006*andetag + 0.014*abs(steg));
+		p.x += vikt*0.012*steg;
+	}
+}
+
 void vertex() {
 	int ben = int(UV.x + 0.5); int yta = int(UV.y + 0.5);
 	vec3 led = CUSTOM0.xyz; float kna = CUSTOM0.w;
 	vec3 p = VERTEX, n = NORMAL;
 	float fas = INSTANCE_CUSTOM.x, amp = INSTANCE_CUSTOM.y;
+	int sjal = 0;
+	bool ledad = ben >= 20 && ben < 40;
+	if (ledad) {
+		// Fas är i [0,2π). Behåll flaggornas precision i GL Compatibility.
+		sjal = int(fas / 8.0);
+		fas -= 8.0 * float(sjal);
+	}
 	float pose = floor(INSTANCE_CUSTOM.z + 0.001), pr = fract(INSTANCE_CUSTOM.z + 0.001);
 	int bitar = int(INSTANCE_CUSTOM.w + 0.5); int hand = bitar / 64; int fl = bitar - hand * 64;
 	float fro = COLOR.a;
 	bool frusen = (fl & 4) != 0; if (frusen) { amp *= 0.0; }
 	float t = TIME + fro * 40.0; if (frusen) { t = fro * 40.0; }
-	bool tva = false; if (pose < 100.0) {
+	if (ben >= 60) {
+		pibble(p,n,ben,led,fas,amp,pose,t);
+	} else if (ben >= 40) {
+		fauna(p,n,ben,led,kna,fas,amp,pose,t, hand == 4 ? sin(PI*pr) : 0.0);
+	} else if (pose < 100.0) {
+		int original = ben;
+		if (ledad) { ben = ben >= 30 ? ben-30 : ben-20; }
+		// 27–29 är rockens fåll, segel och flaskor. De är inte hovar.
+		if (original >= 27 && original <= 29) { ben = 0; }
 		float s1 = sin(fas), lut = 0.0, sank = 0.0, vrid = 0.0;
 		bool arm = ben == 3 || ben == 4, uben = ben == 1 || ben == 2, ovre = arm || ben == 5 || ben == 6;
 		float sida = (ben == 1 || ben == 3) ? -1.0 : 1.0;
+		if (ledad && arm) { sida *= -1.0; }
 		float a = 0.0, k = 0.0, ut = 0.0;   // höft/axel, knä/armbåge, ut åt sidan
-		float andas = sin(t * 1.6);
+		float andas = sin(t * 1.6) * rorelse;
 		if (uben) { float f = fas + (ben == 2 ? PI : 0.0); a = sin(f) * 0.72 * min(amp, 1.25); k = max(0.0, sin(f + 2.3)) * 1.15 * min(amp, 1.3) + 0.05; }
-		if (arm) { float f = fas + (ben == 3 ? PI : 0.0); a = sin(f) * 0.62 * min(amp, 1.2) + andas * 0.025; k = 0.22 + 0.6 * min(amp, 1.2); ut = 0.1; }
+		if (arm) { float f = fas + (sida < 0.0 ? PI : 0.0); a = sin(f) * 0.62 * min(amp, 1.2) + andas * 0.025; k = 0.22 + 0.6 * min(amp, 1.2); ut = 0.1; }
 		if (pose < 0.5) { sank = abs(cos(fas)) * 0.05 * min(amp, 1.2) - 0.02 * amp; lut = 0.13 * smoothstep(0.7, 1.7, amp); }
 		else if (pose < 1.5) { if (uben) { a = sida * 0.55 + 0.15; k = 0.7; } if (arm) { a = 0.5; ut = 1.25 + sin(t * 9.0) * 0.1; k = 0.3; } }
 		else if (pose < 2.5) { lut = 0.42; if (uben) { a = -0.35 + sin(t * 2.4 + sida) * 0.1; k = 0.35; } if (arm) { a = PI - 0.42; ut = 0.0; k = 0.0; } }
@@ -48,8 +136,34 @@ void vertex() {
 		else if (hand == 6) { if (ben == 4) { a = 1.2 + sin(t * 7.0) * 0.12; k = 1.55; ut = -0.25; } }
 		else if (hand == 7) { hv = -0.24 * sin(pr * PI); if (arm) { a = -0.55 * sin(pr * PI); ut = 0.5; k = 0.5; } }
 		else if (hand == 8) { hv = 0.34 * sin(pr * PI); if (arm) { a = -0.8 * sin(pr * PI); ut = 0.35; } }
-		if (uben || arm) {
-			if (kna > -90.0) { float w = smoothstep(kna + 0.03, kna - 0.03, VERTEX.y); vridx(p, n, vec3(0.0, kna, led.z), (uben ? -k : k) * w); }
+		if (hand == 9 && ledad) { lut = 0.0; sank = 0.0; }
+		if (hand == 9 && arm && ledad) {
+			// Två händer runt en sten 52 cm framför kroppen. Bara när
+			// servern bekräftat bäraren och inget annat grepp tagit över.
+			vec3 e = vec3(sida*0.28,1.078,0.02);
+			vec3 g = vec3(sida*0.319,0.87,0.16);
+			vec3 e1 = vec3(sida*0.24,1.08,0.23);
+			vec3 g1 = vec3(sida*0.114,1.0,0.515);
+			if (original >= 30) {
+				float w = clamp(dot(p-e,g-e)/dot(g-e,g-e),0.0,1.0);
+				p += mix(e1-e,g1-g,w);
+			} else {
+				float w = clamp(dot(p-led,e-led)/dot(e-led,e-led),0.0,1.0);
+				p += (e1-e)*w;
+			}
+		} else if (uben || arm) {
+			if (ledad) {
+				// Skilda underarmar och smalben håller hela redskapet i
+				// handen när det passerar armbågens höjd under ett slag.
+				if (arm) {
+					k -= 0.45;
+					if (pose > 1.5 && pose < 2.5) { a = 0.08; k = -0.56; ut = 1.36; }
+					if (hand == 5 && ben == 3) { a = 0.64; k = -0.54; ut = -0.52; }
+				}
+				if (original >= 30) {
+					vridx(p,n,vec3(led.x,kna,arm ? 0.02 : led.z),uben ? -k : k);
+				}
+			} else if (kna > -90.0) { float w = smoothstep(kna + 0.03, kna - 0.03, VERTEX.y); vridx(p, n, vec3(0.0, kna, led.z), (uben ? -k : k) * w); }
 			vridx(p, n, led, a); vridz(p, n, led, ut * sida);
 		}
 		if (ben >= 7 && ben <= 10) {
@@ -57,12 +171,31 @@ void vertex() {
 			if (kna > -90.0) { float w = smoothstep(kna + 0.05, kna - 0.05, VERTEX.y); vridx(p, n, vec3(led.x, kna, led.z), -max(0.0, sin(f + 2.2)) * 0.95 * min(amp, 1.2) * w * fk); }
 			vridx(p, n, led, sin(f) * 0.62 * min(amp, 1.25) * fk + (pose > 1.5 && pose < 2.5 ? -0.9 : 0.0));
 		}
-		if (ben == 5) { vridx(p, n, led, -hv * 0.6 - lut * 0.7 + andas * 0.02 + (pose > 3.5 && pose < 4.5 ? -0.3 : 0.0)); vridy(p, n, led, sin(t * 0.45) * 0.16 * (1.0 - min(amp, 1.0)) - sv * 0.6); }
-		if (ben == 6) { float l = clamp((led.y - VERTEX.y) * 1.1, 0.0, 1.0); float bak = min(amp, 1.6) * 0.42 + (pose > 1.5 && pose < 2.5 ? 0.55 : 0.0) + (pose > 0.5 && pose < 1.5 ? 0.9 : 0.0); vridx(p, n, led, -(bak * l + sin(t * 5.0 - VERTEX.y * 4.0) * 0.07 * l * (0.4 + min(amp, 1.5)) * rorelse)); vridz(p, n, led, sin(t * 2.2) * 0.05); }
+		if (ben == 5) { vridx(p, n, led, -hv * 0.6 - lut * 0.7 + andas * 0.02 + (pose > 3.5 && pose < 4.5 ? -0.3 : 0.0)); vridy(p, n, led, sin(t * 0.45) * 0.16 * rorelse * (1.0 - min(amp, 1.0)) - sv * 0.6); }
+		if (original == 26) {
+			// Vinden anges i världsplanet. För halsduken tillbaka till
+			// spelarens koordinater före förskjutningen av den lösa änden.
+			vec3 bris = vec3(vind.x,0.0,vind.y) * mat3(MODEL_MATRIX);
+			float del = smoothstep(0.04,0.52,length(p-led));
+			p.xz += del * (0.13*bris.xz - vec2(0.0,amp*0.22)) * rorelse;
+			p.y += del * (0.08*sin(t*4.2-del*3.0)+0.05*amp)*rorelse;
+		} else if (original == 27) {
+			float fall = smoothstep(0.0,0.7,0.96-VERTEX.y);
+			p.z += fall*(0.08*sin(fas*2.0)*amp-0.12*amp);
+		} else if (original == 28) {
+			vridz(p,n,led,sign(led.x)*(.046*andas*rorelse + 0.18*min(amp,1.0)));
+		} else if (original == 29) {
+			vridz(p,n,led,0.08*andas*rorelse+0.22*sin(fas)*amp);
+		} else if (ben == 6) { float l = clamp((led.y - VERTEX.y) * 1.1, 0.0, 1.0); float bak = min(amp, 1.6) * 0.42 + (pose > 1.5 && pose < 2.5 ? 0.55 : 0.0) + (pose > 0.5 && pose < 1.5 ? 0.9 : 0.0); vridx(p, n, led, -(bak * l + sin(t * 5.0 - VERTEX.y * 4.0) * 0.07 * l * (0.4 + min(amp, 1.5)) * rorelse)); vridz(p, n, led, sin(t * 2.2) * 0.05); }
 		if (ben == 11 || ben == 12) { float sidv = ben == 11 ? -1.0 : 1.0; float l = abs(VERTEX.x - led.x); float oppna = pose > 1.5 && pose < 2.5 ? 1.35 : 0.0; vridz(p, n, led, sidv * (oppna + sin(fas * 1.0 - l * 0.25) * (0.12 + 0.3 * min(amp, 1.2)))); }
 		if (ben == 13) { vridy(p, n, led, t * 1.2); }
+		if (ben == 16) {
+			// Bara bakkanten kan fladdra. Framkanten sitter i stagen.
+			float fri = smoothstep(0.08,0.51,0.52-0.4*pow(abs(p.x)/1.87,2.0)-p.z);
+			p.y += fri*(0.012+min(0.02,length(vind)*0.004))*sin(6.7*t+p.x*4.8)*rorelse;
+		}
 		if (ben == 15) { vridy(p, n, led, t * 1.5); p.y += sin(t * 2.0) * 0.14; }
-		if (ovre || (ben == 0 && VERTEX.y > 0.8 && VERTEX.y < 2.0)) { vridy(p, n, vec3(0.0), -sv); }
+		if (ovre || original == 20 || original == 28 || (!ledad && ben == 0 && VERTEX.y > 0.8 && VERTEX.y < 2.0)) { vridy(p, n, vec3(0.0), -sv); }
 		vridx(p, n, vec3(0.0, 0.9, 0.0), -(lut + hv * 0.6) * ((uben && pose < 1.5) ? 0.0 : 1.0));
 		p.y += sank;
 		if (vrid != 0.0) { vridy(p, n, vec3(0.0), vrid); }
@@ -74,6 +207,7 @@ void vertex() {
 		if (yta == 5) { vec3 v = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz; float h = max(VERTEX.y - 0.5, 0.0); p.xz += (vind * (0.5 + 0.5 * sin(TIME * 1.3 + v.x * 0.2 + VERTEX.y * 0.4)) + vec2(sin(TIME * 2.7 + VERTEX.x * 2.0 + v.z), cos(TIME * 2.3 + VERTEX.z * 2.0)) * 0.35) * 0.018 * h * rorelse; }
 		if (yta == 1 && ben == 6) { p.z += sin(TIME * 3.0) * 0.1; }
 	}
+	pensel = VERTEX;
 	VERTEX = p; NORMAL = n;
 	vec3 f = CUSTOM1.rgb; glod = 0.0;
 	if (yta == 1) { f *= COLOR.rgb * 1.12 + 0.03; }
@@ -81,6 +215,12 @@ void vertex() {
 	else if (yta == 3) { float h = fract(fro * 13.7); f = h < 0.3 ? vec3(0.24, 0.15, 0.11) : h < 0.5 ? vec3(0.55, 0.3, 0.14) : h < 0.68 ? vec3(0.87, 0.7, 0.4) : h < 0.82 ? vec3(0.13, 0.12, 0.16) : h < 0.92 ? vec3(0.72, 0.3, 0.14) : vec3(0.8, 0.8, 0.84); f *= 0.9 + 0.2 * CUSTOM1.a; }
 	else if (yta == 4) { glod = 1.0; }
 	else if (yta == 5) { f *= COLOR.rgb; }
+	else if (yta == 6) {
+		if (sjal == 1) { f = vec3(0.812,0.231,0.165); }
+		else if (sjal == 2) { f = vec3(0.282,0.737,0.878); }
+		else if (sjal == 3) { f = vec3(0.565,0.376,0.792); }
+	}
+	materialtyp = float(yta);
 	blixt = (fl & 32) != 0 ? 1.0 : 0.0; is_ = frusen ? 1.0 : (fl & 8) != 0 ? 0.35 : 0.0;
 	if ((fl & 1) != 0) { f = mix(f, vec3(1.0, 0.45, 0.12), 0.25); }
 	if ((fl & 2) != 0) { f *= 0.72; }
@@ -88,8 +228,26 @@ void vertex() {
 }
 void fragment() {
 	vec3 f = mix(farg, vec3(0.45, 0.78, 0.95), is_ * 0.72);
+	if (materialtyp > 5.5) {
+		// Ett streck följer vävens tvärtråd. Fasa ut före pixelgränsen.
+		vec2 q = vec2(pensel.x+pensel.z*0.82,pensel.y);
+		float strimma = (q.y*2.0+q.x*0.32)*95.0;
+		float vikt = 1.0-smoothstep(0.6,2.4,fwidth(strimma));
+		float ton = sin(strimma+sin(q.x*20.0))*vikt;
+		f *= 1.0 + 0.041*ton;
+	}
 	ALBEDO = f; ROUGHNESS = mix(0.95, 0.15, is_); SPECULAR = is_ * 0.6;
+	if (abs(materialtyp-7.0) < 0.5) {
+		ROUGHNESS = 0.31;
+		SPECULAR = 0.46;
+	}
 	float rim = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
 	EMISSION = farg * glod * 1.7 + vec3(1.0, 0.95, 0.85) * blixt * 0.55 + f * rim * 0.12;
 }
-void light() { DIFFUSE_LIGHT += mjukt(dot(NORMAL, LIGHT)) * ATTENUATION * LIGHT_COLOR / PI; }
+void light() {
+	DIFFUSE_LIGHT += mjukt(dot(NORMAL, LIGHT)) * ATTENUATION * LIGHT_COLOR / PI;
+	if (abs(materialtyp-7.0) < 0.5) {
+		float glans = pow(max(0.0,dot(NORMAL,normalize(LIGHT+VIEW))),42.0);
+		SPECULAR_LIGHT += vec3(1.0,0.83,0.54)*glans*ATTENUATION*LIGHT_COLOR*0.26;
+	}
+}

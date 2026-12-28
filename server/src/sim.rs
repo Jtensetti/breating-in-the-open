@@ -19,6 +19,13 @@ use std::collections::HashMap;
 use std::sync::Arc;
 
 pub type Lager = (u32, bool);
+/// Syn och förflyttning kan följa en flygare över kanten. Ett markfält
+/// hör däremot alltid till ett golv. Eld på en ö kan aldrig bränna byn under.
+pub type Faltlager = (u32, u8);
+pub type Faltdelta = (Faltlager, i32, i32, Option<(Falt, f32)>, Option<Part>);
+pub fn faltlager(rum: u32, p: Vec3) -> Faltlager {
+    (rum, if rum != 0 { 0 } else if ar_under(p.y) { 1 } else if p.y > 150. { 2 } else { 0 })
+}
 pub fn lager(rum: u32, p: Vec3) -> Lager { (rum, rum == 0 && ar_under(p.y)) }
 
 /// Det som sällan ändras och som andra får se.
@@ -50,9 +57,10 @@ pub struct F { pub f: Falt, pub till: f64, pub av: Option<Part> }
 pub struct RumI { pub rum: Rum, pub mall: usize, pub klar: bool, pub tom: f32, pub har_haft: bool }
 
 pub struct Sim {
+    pub back: Option<karna::back::Back>, pub beror: Vec<crate::ipc::Beroring>,
     pub nod: u32, pub varld: Varld, pub utom: Rum, pub tid: f64, pub tick: u64, pub v: Vec<Varelse>, pub ix: HashMap<u64, usize>, pub spoken: HashMap<u64, (Spoke, u32, f64)>,
     pub syn: Vec<Syn>, pub grid: HashMap<(u32, bool, i16, i16), Vec<u32>>, hgrid: HashMap<(u32, bool, i16, i16), Vec<Hinder>>,
-    pub falt: HashMap<(u32, bool, i32, i32), F>, pub falt_nytt: Vec<(Lager, i32, i32, Option<(Falt, f32)>)>, pub borta: HashMap<u32, f64>, pub borta_nytt: Vec<(u32, f32)>,
+    pub falt: HashMap<(u32, u8, i32, i32), F>, pub falt_nytt: Vec<Faltdelta>, pub borta: HashMap<u32, f64>, pub borta_nytt: Vec<(u32, f32)>,
     pub rum: HashMap<u32, RumI>, pub puffar: Vec<Puff>, pub eff: Vec<Effekt>, pub eff_ut: Vec<(u32, Effekt)>, pub hande: Vec<(u32, Vec3, u64, Hande)>, pub op: Vec<Op>, pub till: Vec<(u64, TillKlient)>,
     pub saml: Samhalle, pub par: [f32; 6], pub slump: Slump, pub tankar: HashMap<u64, Tanke>, pub baser: Vec<Bas>, pub dod_till: HashMap<u64, f64>, nytt: Vec<Varelse>, pub nummer: u64,
 }
@@ -84,7 +92,7 @@ impl Varelse {
         s.ver = h.finish() as u32;
         self.stat = Arc::new(s);
         let (hp, _, _) = av_fron(m.fron);
-        self.maxhp = if self.sort == Sort::Foljare { 160.0 } else { hp };
+        self.maxhp = maxliv(self.rum, self.k.pos, if self.sort == Sort::Foljare { 160.0 } else { hp });
         self.hp = self.hp.min(self.maxhp);
     }
     pub fn spelare(&self) -> bool { self.sort == Sort::Spelare }
@@ -122,7 +130,7 @@ pub fn fiender(a: Lag, ap: Option<&Part>, b: Lag, bp: Option<&Part>, z: Zon, par
 
 impl Sim {
     pub fn ny(nod: u32) -> Self {
-        Sim { nod, varld: Varld::ny(), utom: Rum::Varld, tid: 0.0, tick: 0, v: vec![], ix: HashMap::new(), spoken: HashMap::new(), syn: vec![], grid: HashMap::new(), hgrid: HashMap::new(), falt: HashMap::new(), falt_nytt: vec![], borta: HashMap::new(), borta_nytt: vec![], rum: HashMap::new(), puffar: vec![], eff: vec![], eff_ut: vec![], hande: vec![], op: vec![], till: vec![], saml: Samhalle::default(), par: Samhalle::default().par, slump: Slump(nod as u64 * 7919 + 3), tankar: HashMap::new(), baser: vec![], dod_till: HashMap::new(), nytt: vec![], nummer: 0 }
+        Sim { back: None, beror: vec![], nod, varld: Varld::ny(), utom: Rum::Varld, tid: 0.0, tick: 0, v: vec![], ix: HashMap::new(), spoken: HashMap::new(), syn: vec![], grid: HashMap::new(), hgrid: HashMap::new(), falt: HashMap::new(), falt_nytt: vec![], borta: HashMap::new(), borta_nytt: vec![], rum: HashMap::new(), puffar: vec![], eff: vec![], eff_ut: vec![], hande: vec![], op: vec![], till: vec![], saml: Samhalle::default(), par: Samhalle::default().par, slump: Slump(nod as u64 * 7919 + 3), tankar: HashMap::new(), baser: vec![], dod_till: HashMap::new(), nytt: vec![], nummer: 0 }
     }
     pub fn nytt_id(&mut self) -> u64 { self.nummer += 1; 1 << 62 | (self.nod as u64 & 0xffff) << 40 | (self.slump.nasta() & 0xff) << 32 | self.nummer & 0xffff_ffff }
     pub fn lagg_till(&mut self, e: Varelse) { if let Some(&i) = self.ix.get(&e.id) { self.v[i] = e; } else { self.ix.insert(e.id, self.v.len()); self.spoken.remove(&e.id); self.v.push(e); } }
@@ -144,6 +152,7 @@ impl Sim {
     pub fn med<R>(&self, rum: u32, p: Vec3, f: impl FnOnce(&Omgivning) -> R) -> R {
         let l = lager(rum, p);
         let extra = self.nara_hinder(l, p);
+        let l = faltlager(rum, p);
         let falt = |x: i32, z: i32| self.falt.get(&(l.0, l.1, x, z)).map(|f| f.f);
         let borta = |id: u32| self.borta.contains_key(&id);
         f(&Omgivning { varld: &self.varld, rum: self.rum_av(rum), tid: self.tid, extra: &extra, falt: &falt, borta: &borta })
@@ -170,17 +179,18 @@ impl Sim {
     }
 
     // ---- Mark ----
-    pub fn satt_falt(&mut self, l: Lager, x: i32, z: i32, f: Option<(Falt, f32)>, av: Option<Part>) {
+    pub fn satt_falt(&mut self, l: Faltlager, x: i32, z: i32, f: Option<(Falt, f32)>, av: Option<Part>) {
         match f { Some((f, t)) => { self.falt.insert((l.0, l.1, x, z), F { f, till: self.tid + t as f64, av }); } None => { self.falt.remove(&(l.0, l.1, x, z)); } }
-        self.falt_nytt.push((l, x, z, f));
+        self.falt_nytt.push((l, x, z, f, av));
     }
     pub fn element_pa_mark(&mut self, rum: u32, p: Vec3, el: El, r: i32, av: Option<Part>, lakning: f32) {
-        let l = lager(rum, p);
+        let l = faltlager(rum, p);
         let (cx, cz) = ((p.x / RUTA).floor() as i32, (p.z / RUTA).floor() as i32);
         for i in -r..=r { for j in -r..=r {
             if i * i + j * j > r * r + 1 { continue; }
             let (x, z) = (cx + i, cz + j);
             let q = vec3((x as f32 + 0.5) * RUTA, p.y, (z as f32 + 0.5) * RUTA);
+            if l.1 == 2 && o_hojd(q).is_none() { continue; }
             let m = self.med(rum, q, |o| o.marktyp(q));
             let nu = self.falt.get(&(l.0, l.1, x, z)).map(|f| f.f);
             if let Some(ny) = paverka_mark(m, nu, el) { let ny = ny.map(|(f, t)| if f == Falt::Anga { (f, t * lakning) } else { (f, t) }); self.satt_falt(l, x, z, ny, av); }
@@ -195,13 +205,14 @@ impl Sim {
         let manga = sprid.len() > 900;
         for (k, av) in sprid {
             if manga && self.slump.f() < 0.7 { continue; }
-            let p = vec3((k.2 as f32 + 0.5) * RUTA, if k.1 { UNDER } else { 5.0 }, (k.3 as f32 + 0.5) * RUTA);
+            let p = vec3((k.2 as f32 + 0.5) * RUTA, match k.1 { 1 => UNDER, 2 => 330., _ => 5. }, (k.3 as f32 + 0.5) * RUTA);
             let v = if k.0 == 0 { vind(p, tid) } else { Vec2::ZERO };
             let (dx, dz) = [(1, 0), (-1, 0), (0, 1), (0, -1)][self.slump.n(4)];
             let chans = 0.16 + 0.3 * v.dot(vec2(dx as f32, dz as f32)).max(-0.4);
             if self.slump.f() > chans { continue; }
             let (x, z) = (k.2 + dx, k.3 + dz);
             let q = vec3((x as f32 + 0.5) * RUTA, p.y, (z as f32 + 0.5) * RUTA);
+            if k.1 == 2 && o_hojd(q).is_none() { continue; }
             if self.falt.contains_key(&(k.0, k.1, x, z)) { continue; }
             if self.med(k.0, q, |o| o.marktyp(q)).brinner() { self.satt_falt((k.0, k.1), x, z, Some((Falt::Eld, 6.0)), av); }
         }
@@ -281,7 +292,15 @@ impl Sim {
         if e.rum == 0 && !ar_under(e.k.pos.y) && e.k.pos.y < -60.0 && !self.varld.gap_oppet.get() { e.k.pos = START; }
         if e.rum == 0 && self.varld.gap_oppet.get() && e.k.pos.y < -45.0 && !ar_under(e.k.pos.y) { let r = vec2(p.x, p.z).clamp_length_max(20.0); e.k.pos = vec3(r.x, UNDER + 120.0, r.y); }
         if e.rum == 0 && ar_under(e.k.pos.y) && e.k.lage == Lage::Klattra && vec2(p.x, p.z).length() < 30.0 && e.k.pos.y > UNDER + 200.0 { e.k.pos = vec3(40.0, 16.0, 0.0); }
-        if e.rum == 0 { s.utepos = e.k.pos; }
+        if e.rum == 0 {
+            s.utepos = e.k.pos;
+            if e.spelare() && self.tick % 3 == e.id % 3 && e.k.pos.distance_squared(karna::back::AXEL) < 55. * 55. {
+                self.beror.push(crate::ipc::Beroring::Hand(e.id, e.k.pos, e.ind.yaw, None));
+            }
+        }
+        let hp = if e.sort == Sort::Foljare { 160. } else { av_fron(s.mer.fron).0 };
+        e.maxhp = maxliv(e.rum, e.k.pos, hp);
+        e.hp = e.hp.min(e.maxhp);
         // Anden
         let mork_plats = if e.rum == 0 { ar_under(p.y) } else { self.rum.get(&e.rum).is_some_and(|r| MALLAR[r.mall].mork) };
         if (self.tick + e.id) % 10 == 0 {
@@ -290,10 +309,10 @@ impl Sim {
                 let mut ljust = self.med(e.rum, p, |o| ljus(o, p, eld));
                 if !ljust { self.nara(e.rum, p, 10.0, |x| if x.s.sort == Sort::Spelare || x.s.sort == Sort::Foljare { if x.s.flaggor & flagga::BRAND != 0 { ljust = true; } }); }
                 s.morker = if ljust { (s.morker - 0.5).max(0.0) } else { (s.morker + 0.12).min(1.0) };
-                if s.morker >= 1.0 && e.hp > e.maxhp * 0.35 { e.hp -= 0.7; }
+                if e.rum != 0 && s.morker >= 1.0 && e.hp > e.maxhp * 0.35 { e.hp -= 0.7; }
             } else { s.morker = (s.morker - 0.5).max(0.0); }
             self.faltverkan(e, &mut s, dt * 10.0);
-            if e.strid <= 0.0 && s.nere <= 0.0 && e.hp > 0.0 && s.morker < 0.5 { e.hp = (e.hp + 0.7).min(e.maxhp); }
+            if !ar_under(e.k.pos.y) && e.strid <= 0.0 && s.nere <= 0.0 && e.hp > 0.0 && s.morker < 0.5 { e.hp = (e.hp + 0.7).min(e.maxhp); }
         }
         s.ande = (s.ande + ANDLADD * eg.andladd * dt * if s.morker > 0.5 { 0.3 } else { 1.0 } * if e.strid > 0.0 { 1.0 } else { 1.6 }).min(eg.ande);
         if last { s.slagkvar = 0.0; s.ater = 0.0; if e.st.frusen > 0.0 { s.parera = 0.0; } e.sp = Some(s); return; }
@@ -316,7 +335,7 @@ impl Sim {
             let brinner = { let mut b = false; self.nara(e.rum, p, 3.5, |x| if x.s.id != e.id && x.s.flaggor & flagga::BRAND != 0 && x.s.pos.distance(p) < 4.0 { b = true; }); b };
             let r = self.med(e.rum, p, |o| andas_in(o, p, sikte, brinner));
             if let Some((el, ruta)) = r {
-                if let Some((x, z)) = ruta { let l = lager(e.rum, p); if let Some(f) = self.falt.get(&(l.0, l.1, x, z)).copied() { match f.f { Falt::Eld => self.satt_falt(l, x, z, Some((Falt::Kol, 40.0)), None), Falt::Anga | Falt::Blott => self.satt_falt(l, x, z, None, None), _ => {} } } }
+                if let Some((x, z)) = ruta { let l = faltlager(e.rum, p); if let Some(f) = self.falt.get(&(l.0, l.1, x, z)).copied() { match f.f { Falt::Eld => self.satt_falt(l, x, z, Some((Falt::Kol, 40.0)), None), Falt::Anga | Falt::Blott => self.satt_falt(l, x, z, None, None), _ => {} } } }
                 let plats = (0..platser).find(|&i| s.lungor[i].1 > 0 && El::fran(s.lungor[i].0) == el).or_else(|| (0..platser).find(|&i| s.lungor[i].1 == 0)).unwrap_or(s.vald as usize % platser);
                 s.lungor[plats] = (el as u8, PUFFAR); s.vald = plats as u8;
                 self.handelse(e.rum, p, e.id, Hande::Andades { alias: 0, el: Some(el) });
@@ -369,7 +388,7 @@ impl Sim {
 
     fn faltverkan(&mut self, e: &mut Varelse, s: &mut Sp, dt: f32) {
         let p = e.k.pos;
-        let l = lager(e.rum, p);
+        let l = faltlager(e.rum, p);
         let hojd = self.med(e.rum, p, |o| p.y - o.mark(p).max(o.vatten(p) - 1.0));
         if hojd > 2.5 { return; }
         let k = ((p.x / RUTA).floor() as i32, (p.z / RUTA).floor() as i32);
@@ -379,12 +398,12 @@ impl Sim {
             if f.f == Falt::Anga && s.nere <= 0.0 { e.hp = (e.hp + ANGA_LAKER * dt).min(e.maxhp); }
             if let Some(el) = falt_verkan(f.f) && s.nere <= 0.0 {
                 // Någon annans eld skadar bara den som får skadas. Annars kunde eld bli ett sätt att plåga nybörjare.
-                let far = match (f.av, e.part()) { (Some(a), Some(b)) => a.id == b.id || el != El::Eld || far_skada(&a, &b, self.zon(e.rum, p), &self.par), (None, _) => true, (Some(_), None) => el != El::Eld };
+                let far = match (f.av, e.part()) { (Some(a), Some(b)) => a.id == b.id || el != El::Eld || far_skada(&a, &b, self.zon(e.rum, p), &self.par), (None, _) => el != El::Eld || self.zon(e.rum, p) != Zon::Fred, (Some(_), None) => el != El::Eld };
                 if far { paverka(&KOTT, &mut e.st, el, true); }
             }
         }
         if lava && hojd < 0.4 && !matches!(f.map(|f| f.f), Some(Falt::Anga | Falt::Is)) && s.nere <= 0.0 { paverka(&KOTT, &mut e.st, El::Eld, true); e.hp -= 3.0; if e.hp <= 0.0 { e.hp = 0.0; self.fall(e, s, None); } }
-        if self.med(e.rum, p, |o| o.vatten(p) > p.y + 0.2) { e.st.brand = 0.0; e.st.blot = 6.0; }
+        if self.med(e.rum, p, |o| o.vatten(p) > p.y + 0.05) { e.st.brand = 0.0; e.st.blot = 6.0; }
     }
 
     fn slagtraff(&mut self, e: &mut Varelse, s: &mut Sp, eg: &Egenskaper, ind: &Indata) {
@@ -439,6 +458,23 @@ impl Sim {
         let p = e.k.pos;
         if s.rider.is_some() { self.kliv_av(e, s, false); return; }
         if s.fast != 0 { return; }
+        if e.rum == 0 && e.spelare() {
+            if let Some((_, mal)) = hiss(p) {
+                if ar_under(mal.y) && !s.mer.valt {
+                    self.till.push((e.id, TillKlient::Sag { nyckel: "g_valj_folk".into(), arg: vec![] }));
+                    return;
+                }
+                // Greppet finns bara på denna station. Ett hållet E eller
+                // ett försenat paket får inte utlösa en andra färd.
+                e.k = Kropp { pos: mal, ork: e.k.ork, yaw: e.k.yaw, trott: e.k.trott, ..Default::default() };
+                s.utepos = mal;
+                return;
+            }
+            if let Some(b) = self.back && let Some(grepp) = b.grepp(e.id, p) {
+                self.beror.push(crate::ipc::Beroring::Hand(e.id, p, e.ind.yaw, Some(grepp)));
+                return;
+            }
+        }
         let mut bast: Option<(f32, u64, Sort, bool, u16)> = None;
         self.nara(e.rum, p, 9.0, |x| {
             if x.s.id == e.id { return; }
@@ -496,7 +532,11 @@ impl Sim {
         if let Some(r) = self.rum.get(&e.rum) && let Rum::Instans(i) = &r.rum { e.k.pos = i.start + vec3((e.id % 3) as f32 - 1.0, 0.1, 0.0); return; }
         let p = e.k.pos;
         if !s.mer.valt || p.y > 125.0 { e.k.pos = START; return; }
-        if ar_under(p.y) { e.k.pos = vec3(0.0, hojd_under(6.0, 0.0) + 1.0, 0.0); return; }
+        if ar_under(p.y) {
+            e.k.pos = if vec2(p.x, p.z).distance(NEDRE) < VALV_R { hissar()[1].1 }
+                else { vec3(0., hojd_under(0., 0.), 0.) };
+            return;
+        }
         let q = vec2(p.x, p.z);
         // I krig vaknar man i fältlägret bakom sin egen sida av fronten, så att slaget lever vidare
         if self.zon(e.rum, p) == Zon::Krig {
@@ -570,14 +610,14 @@ impl Sim {
         if k.pos.y < -80.0 && !ar_under(k.pos.y) { e.k.pos = e.hem; }
     }
     fn mark_mot_ting(&mut self, e: &mut Varelse) {
-        let p = e.k.pos; let l = lager(e.rum, p);
+        let p = e.k.pos; let l = faltlager(e.rum, p);
         let (cx, cz) = ((p.x / RUTA).floor() as i32, (p.z / RUTA).floor() as i32);
         for i in -1..=1 { for j in -1..=1 { if let Some(f) = self.falt.get(&(l.0, l.1, cx + i, cz + j)).copied() && f.f == Falt::Eld && e.st.brand <= 0.0 {
             self.eff.push(Effekt { mal: e.id, av: f.av.map_or(0, |a| a.id), part: f.av, sort: Sort::Spelare, skada: 0.0, tyngd: 1.0, el: Some(El::Eld), knuff: Vec3::ZERO, kraft: 1.0, knut: false, hopp: 0, lyft: false }); return;
         } } }
     }
     fn falt_mot_mob(&mut self, e: &mut Varelse) {
-        let p = e.k.pos; let l = lager(e.rum, p);
+        let p = e.k.pos; let l = faltlager(e.rum, p);
         let k = ((p.x / RUTA).floor() as i32, (p.z / RUTA).floor() as i32);
         if let Some(f) = self.falt.get(&(l.0, l.1, k.0, k.1)).copied() {
             if f.f == Falt::Anga { e.hp = (e.hp + ANGA_LAKER * 0.33).min(e.maxhp); }
@@ -585,7 +625,7 @@ impl Sim {
                 self.eff.push(Effekt { mal: e.id, av: f.av.map_or(0, |a| a.id), part: f.av, sort: Sort::Spelare, skada: 0.0, tyngd: 0.0, el: Some(el), knuff: Vec3::ZERO, kraft: 0.0, knut: false, hopp: 9, lyft: false });
             }
         }
-        if e.rum == 0 && !ar_under(p.y) && p.y < -0.3 { e.st.brand = 0.0; e.st.blot = 6.0; }
+        if e.rum == 0 && !ar_under(p.y) && (p.y < -0.3 || (karna::back::i_backen(p) && p.y < 330.07)) { e.st.brand = 0.0; e.st.blot = 6.0; }
     }
 
     fn tank_mob(&mut self, e: &mut Varelse) {
@@ -732,7 +772,6 @@ impl Sim {
             let fran = u.pos;
             u.pos += u.vel * DT; u.kvar -= DT;
             if u.fien { u.vel.y -= 1.5 * DT; }
-            let l = lager(u.rum, u.pos);
             let mut traff: Option<(f32, u64)> = None;
             self.nara(u.rum, u.pos, 7.0, |x| {
                 if x.s.id == u.av || x.s.hp <= 0.0 && x.s.sort != Sort::Kista || (u.fien && matches!(x.s.stat.lag, Lag::Kvav | Lag::Vild) && !x.s.sort.knut()) { return; }
@@ -750,10 +789,13 @@ impl Sim {
                 return false;
             }
             let (mark, vat, vagg) = self.med(u.rum, u.pos, |o| (o.mark(u.pos), o.vatten(u.pos), !o.fri_sikt(fran, u.pos + u.vel.normalize_or_zero() * 0.6)));
+            if !vagg && u.rum == 0 && u.el == Some(El::Luft)
+                && u.pos.distance_squared(karna::back::AXEL) < 3. * 3. {
+                self.beror.push(crate::ipc::Beroring::Luft(fran, u.pos, u.kraft));
+            }
             if u.pos.y < mark.max(vat) + 0.15 || vagg || u.kvar <= 0.0 {
                 let nara = u.pos.y - mark.max(vat) < 3.5;
                 if let (Some(el), true) = (u.el, nara && (!u.fien || el_tander(u.el))) { let r = if u.fien { 0 } else if u.lakning > 1.2 || u.kraft > 1.3 { 2 } else { 1 }; self.element_pa_mark(u.rum, u.pos, el, r, u.part, u.lakning); }
-                let _ = l;
                 self.ljud(u);
                 return false;
             }
@@ -855,7 +897,7 @@ impl Sim {
         let p = e.k.pos;
         let mut s = e.sp.take().unwrap();
         let z = self.zon(e.rum, p);
-        let far = match f.part { Some(a) => f.av == e.id || e.stat.part.is_some_and(|b| far_skada(&a, &b, z, &self.par)), None => true };
+        let far = match f.part { Some(a) => f.av == e.id || e.stat.part.is_some_and(|b| far_skada(&a, &b, z, &self.par)), None => f.sort != Sort::Spelare };
         let sjalv = f.av == e.id;
         if s.nere > 0.0 || e.hp <= 0.0 { e.sp = Some(s); return; }
         // Din egen blixt kan hoppa tillbaka till dig om du är blöt

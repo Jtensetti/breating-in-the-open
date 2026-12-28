@@ -96,6 +96,10 @@ impl Nod {
         if self.id == 0 { return; }
         self.indata();
         self.sim.steg();
+        if !self.sim.beror.is_empty() {
+            let v = std::mem::take(&mut self.sim.beror);
+            self.till_h(TillHjarta::Back(v));
+        }
         let t = self.sim.tick;
         self.lamna_over();
         if t % 3 == 0 { self.dela_spoken(); }
@@ -110,6 +114,7 @@ impl Nod {
     // ---- Från hjärtat ----
     fn fran_hjarta(&mut self, m: FranHjarta) {
         match m {
+            FranHjarta::Back(b) => self.sim.back = Some(b),
             FranHjarta::Du { nod } => { if self.id != nod { self.id = nod; self.sim.nod = nod; } }
             FranHjarta::Klocka { tid, tempo } => { self.tempo = tempo; if (self.sim.tid - tid).abs() > 0.25 * tempo { self.sim.tid = tid; } }
             FranHjarta::Karta(k) => {
@@ -175,15 +180,15 @@ impl Nod {
             Mesh::Overlamna(e) => { if e.spelare() { self.ny_spelare(*e); } else { self.sim.lagg_till(*e); } }
             Mesh::Spoken(v) => { let tid = self.sim.tid; for s in v { if !self.sim.ix.contains_key(&s.id) { self.sim.spoken.insert(s.id, (s, n, tid)); } } }
             Mesh::Effekter(v) => self.sim.eff.extend(v),
-            Mesh::Falt(v) => for (l, x, z, f) in v { match f { Some((f, t)) => { self.sim.falt.insert((l.0, l.1, x, z), crate::sim::F { f, till: self.sim.tid + t as f64, av: None }); } None => { self.sim.falt.remove(&(l.0, l.1, x, z)); } } self.falt_ut(l, x, z, f.map(|f| f.0 as u8)); },
+            Mesh::Falt(v) => for (l, x, z, f, av) in v { match f { Some((f, t)) => { self.sim.falt.insert((l.0, l.1, x, z), crate::sim::F { f, till: self.sim.tid + t as f64, av }); } None => { self.sim.falt.remove(&(l.0, l.1, x, z)); } } self.falt_ut(l, x, z, f.map(|f| f.0 as u8)); },
             Mesh::Fallda(v) => for (id, t) in v { self.sim.borta.insert(id, self.sim.tid + t as f64); for k in self.klienter.values_mut() { k.ut.push(TillKlient::Fallda(vec![(id, true)])); } },
             Mesh::Vidare(_, m) => self.fran_hjarta(*m),
             Mesh::Prat { rum, pos, fran, text } => self.prat(rum, pos, &fran, &text),
         }
     }
-    fn falt_ut(&mut self, l: (u32, bool), x: i32, z: i32, f: Option<u8>) {
+    fn falt_ut(&mut self, l: crate::sim::Faltlager, x: i32, z: i32, f: Option<u8>) {
         let p = vec2(x as f32 * 2.0, z as f32 * 2.0);
-        for k in self.klienter.values_mut() { if let Some(&i) = self.sim.ix.get(&k.id) { let e = &self.sim.v[i]; if crate::sim::lager(e.rum, e.k.pos) == l && vec2(e.k.pos.x, e.k.pos.z).distance(p) < 100.0 { if let Some(TillKlient::Falt(v)) = k.ut.last_mut() { v.push((x, z, f)); } else { k.ut.push(TillKlient::Falt(vec![(x, z, f)])); } } } }
+        for k in self.klienter.values_mut() { if let Some(&i) = self.sim.ix.get(&k.id) { let e = &self.sim.v[i]; if crate::sim::faltlager(e.rum, e.k.pos) == l && vec2(e.k.pos.x, e.k.pos.z).distance(p) < 100.0 { if let Some(TillKlient::Falt(v)) = k.ut.last_mut() { v.push((x, z, f)); } else { k.ut.push(TillKlient::Falt(vec![(x, z, f)])); } } } }
     }
     /// Alla som jag har något att göra med måste ha en ägare. Är det inte jag längre: lämna över.
     fn lamna_over(&mut self) {
@@ -230,11 +235,11 @@ impl Nod {
         let nytt = self.sim.falt_nytt.clone();
         if !self.roren.is_empty() {
             let mut t: HashMap<u32, Vec<_>> = HashMap::new();
-            for f in &nytt { if f.0.0 == 0 { let p = vec3(f.1 as f32 * 2.0, if f.0.1 { karna::varld::UNDER } else { 5.0 }, f.2 as f32 * 2.0); for n in self.grannar(p) { t.entry(n).or_default().push(*f); } } }
+            for f in &nytt { if f.0.0 == 0 { let p = vec3(f.1 as f32 * 2.0, if f.0.1 == 1 { karna::varld::UNDER } else { 5.0 }, f.2 as f32 * 2.0); for n in self.grannar(p) { t.entry(n).or_default().push(*f); } } }
             for (n, v) in t { if let Some(r) = self.roren.get(&n) { r.1.skicka(&Mesh::Falt(v)); } }
             if !self.sim.borta_nytt.is_empty() { for r in self.roren.values() { r.1.skicka(&Mesh::Fallda(self.sim.borta_nytt.clone())); } }
         }
-        for (l, x, z, f) in nytt { self.falt_ut(l, x, z, f.map(|f| f.0 as u8)); }
+        for (l, x, z, f, _) in nytt { self.falt_ut(l, x, z, f.map(|f| f.0 as u8)); }
         if !self.sim.borta_nytt.is_empty() { let v: Vec<_> = self.sim.borta_nytt.iter().map(|b| (b.0, true)).collect(); for k in self.klienter.values_mut() { k.ut.push(TillKlient::Fallda(v.clone())); } }
     }
 
@@ -373,10 +378,17 @@ impl Nod {
                 if k.ny { k.ny = false; k.ut.push(TillKlient::Fallda(self.sim.borta.keys().map(|b| (*b, true)).collect())); }
                 if k.merver != sp.merver { k.merver = sp.merver; k.ut.push(TillKlient::Jag(Box::new(sp.mer.clone()))); }
                 if k.vver != baser_v { k.vver = baser_v; k.ut.push(TillKlient::Varlden(Box::new(self.vmer.clone()))); }
-                let l = crate::sim::lager(e.rum, p);
-                if k.faltplats.distance(p) > 40.0 { k.faltplats = p; let v: Vec<_> = self.sim.falt.iter().filter(|(f, _)| (f.0, f.1) == l && vec2(f.2 as f32 * 2.0 - p.x, f.3 as f32 * 2.0 - p.z).length() < 100.0).map(|(f, v)| (f.2, f.3, Some(v.f as u8))).collect(); if !v.is_empty() { k.ut.push(TillKlient::Falt(v)); } }
+                let l = crate::sim::faltlager(e.rum, p);
+                if k.faltplats.distance(p) > 40.0 || crate::sim::faltlager(e.rum, k.faltplats) != l {
+                    k.faltplats = p;
+                    k.ut.push(TillKlient::RensaFalt);
+                    let v: Vec<_> = self.sim.falt.iter().filter(|(f, _)| (f.0, f.1) == l && vec2(f.2 as f32 * 2.0 - p.x, f.3 as f32 * 2.0 - p.z).length() < 100.0).map(|(f, v)| (f.2, f.3, Some(v.f as u8))).collect(); if !v.is_empty() { k.ut.push(TillKlient::Falt(v)); } }
                 let trang = k.lank.ko() > 60;
                 if (tick + k.id) % 3 == 0 {
+                    if !trang && e.rum == 0 && p.distance_squared(karna::back::AXEL) < 70. * 70.
+                        && let Some(b) = self.sim.back {
+                        k.ut.push(TillKlient::Back(b));
+                    }
                     // Vad är värt att skicka just nu? Det nära ofta, det avlägsna mer sällan. Inget försvinner helt.
                     let mut prio: Vec<(f32, u32)> = Vec::with_capacity(128);
                     let mut nya = 0;

@@ -1,8 +1,10 @@
 //! Breathing in the open: reglerna.
 //! Ingen kod här vet något om nätverk, filer eller grafik (utom `nat` och `session`).
 pub mod adress;
+pub mod back;
 pub mod brus;
 pub mod data;
+pub mod gard;
 pub mod hjarna;
 pub mod instans;
 pub mod kemi;

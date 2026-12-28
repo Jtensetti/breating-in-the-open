@@ -6,7 +6,7 @@ use crate::samhalle::{Belagring, Brott, Vindpelare};
 use glam::{Vec2, Vec3, vec2, vec3};
 use serde::{Deserialize, Serialize};
 
-pub const VERSION: u16 = 1;
+pub const VERSION: u16 = 2;
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub enum FranKlient {
@@ -56,6 +56,8 @@ pub enum TillKlient {
     Marknad(Vec<Bud>), Byte(Option<BytLage>),
     Karaktar(Vec<u8>),
     Nej(String),
+    Back(crate::back::Back),
+    RensaFalt,
 }
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Bud { pub id: u64, pub sak: u16, pub antal: u32, pub pris: u32, pub saljare: String, pub egen: bool }

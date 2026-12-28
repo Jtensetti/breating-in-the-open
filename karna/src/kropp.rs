@@ -63,24 +63,29 @@ pub struct Omgivning<'a> {
 }
 impl Omgivning<'_> {
     pub fn falt_vid(&self, x: f32, z: f32) -> Option<Falt> { (self.falt)((x / RUTA).floor() as i32, (z / RUTA).floor() as i32) }
-    pub fn vatten(&self, p: Vec3) -> f32 { match self.rum { Rum::Varld => if ar_under(p.y) || p.y > 60.0 || (self.varld.gap_oppet.get() && vec2(p.x, p.z).length() < GAP_R) { -1e6 } else { 0.0 }, Rum::Instans(i) => i.vatten(p.x, p.z) } }
+    pub fn vatten(&self, p: Vec3) -> f32 { match self.rum { Rum::Varld => if crate::back::i_backen(p) { 330.12 } else if ar_under(p.y) || p.y > 60.0 || (self.varld.gap_oppet.get() && vec2(p.x, p.z).length() < GAP_R) { -1e6 } else { 0.0 }, Rum::Instans(i) => i.vatten(p.x, p.z) } }
     pub fn mark(&self, p: Vec3) -> f32 {
         let h = match self.rum {
+            Rum::Varld if let Some(y) = o_hojd(p) => y,
             Rum::Varld => { let u = ar_under(p.y); if !u && self.varld.gap_oppet.get() && vec2(p.x, p.z).length() < GAP_R { return -1e6; } self.varld.hojd(p.x, p.z, u) }
             Rum::Instans(i) => i.golv(p.x, p.z),
         };
         let v = self.vatten(p);
         if h < v && self.falt_vid(p.x, p.z) == Some(Falt::Is) { v + 0.12 } else { h }
     }
-    pub fn marktyp(&self, p: Vec3) -> Mark { match self.rum { Rum::Varld => self.varld.mark(p.x, p.z, ar_under(p.y)), Rum::Instans(i) => i.mark(p.x, p.z) } }
-    pub fn normal(&self, p: Vec3) -> Vec3 { match self.rum { Rum::Varld => self.varld.normal(p.x, p.z, ar_under(p.y)), _ => Vec3::Y } }
+    pub fn marktyp(&self, p: Vec3) -> Mark { match self.rum { Rum::Varld if let Some(y) = o_hojd(p) => if crate::back::i_backen(vec3(p.x, y, p.z)) { Mark::Vatten } else { Mark::Gras }, Rum::Varld => self.varld.mark(p.x, p.z, ar_under(p.y)), Rum::Instans(i) => i.mark(p.x, p.z) } }
+    pub fn normal(&self, p: Vec3) -> Vec3 { match self.rum { Rum::Varld if o_hojd(p).is_none() => self.varld.normal(p.x, p.z, ar_under(p.y)), _ => Vec3::Y } }
     pub fn hinder(&self, p: Vec3, r: f32, ut: &mut Vec<Hinder>) {
         ut.clear();
         match self.rum {
             Rum::Varld => {
-                self.varld.objekt_nara(p, r + 7.0, |o| if let Some(h) = o.hinder() { if h.avst(p.x, p.z).0 < r && !(self.borta)(o.id) { ut.push(h); } });
+                if ar_under(p.y) && vec2(p.x, p.z).distance_squared(NEDRE) <= (VALV_R + r).powi(2) {
+                    ut.push(Hinder { klattra: false, ..Hinder::cyl(NEDRE.x, NEDRE.y, VALV_R, -590., -588.) });
+                }
+                self.varld.objekt_nara(p, r + 7.0, |o| if !(self.varld.gap_oppet.get() && SLUSS.contains(&o.id)) && let Some(h) = o.hinder() { if h.avst(p.x, p.z).0 < r && !(self.borta)(o.id) { ut.push(h); } });
                 if p.y > 120.0 { for &(x, z, y, rr) in &OAR { if (p.x - x).hypot(p.z - z) < rr + r { ut.push(Hinder { klattra: true, ..Hinder::cyl(x, z, rr, y - 6.0, y) }); } } }
                 else if !self.varld.gap_oppet.get() && !ar_under(p.y) && vec2(p.x, p.z).length() < GAP_R + r { ut.push(Hinder::cyl(0.0, 0.0, GAP_R, 8.0, 12.9)); }
+                crate::gard::hinder(p, r, ut);
                 vandrar_hinder(p, self.tid, ut);
             }
             Rum::Instans(i) => i.hinder(p, r, self.tid, ut),
@@ -93,7 +98,7 @@ impl Omgivning<'_> {
         if let Rum::Varld = self.rum {
             if !ar_under(p.y) {
                 let a = andning(self.tid).max(0.0);
-                if a > 0.05 { self.varld.objekt_nara(p, 5.0, |o| if o.sort == Objekt::Andhal && (o.pos.x - p.x).hypot(o.pos.z - p.z) < 5.0 { u = u.max(15.0 * a); }); }
+                if a > 0.05 { self.varld.objekt_nara(p, 5.0, |o| if o.sort == Objekt::Andhal && p.y + 0.5 >= o.pos.y && (o.pos.x - p.x).hypot(o.pos.z - p.z) < 5.0 { u = u.max(15.0 * a); }); }
                 // Bredvid varje andpelare stiger det alltid lite
                 for r in &REGION { let m = r.mitt + r.mitt.normalize().perp() * 14.0; if m.distance(vec2(p.x, p.z)) < 6.0 { u = u.max(12.0); } }
             }

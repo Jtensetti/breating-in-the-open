@@ -38,6 +38,14 @@ fn recept(namn: &str) -> Vec<Lager> {
         "tung" => vec![brus(0.0, 0.002, 0.09, 1.0, 1800.0, 400.0, 0.4), ton(0.0, 0.002, 0.24, 1.0, 160.0, 42.0, 0.12, 0.3), klang(0.0, 0.3, 0.2, 760.0)],
         "bruten" => vec![klang(0.0, 1.4, 0.4, 523.0), klang(0.09, 1.3, 0.36, 659.0), klang(0.18, 1.3, 0.34, 784.0), klang(0.27, 1.6, 0.36, 1046.0), brus(0.0, 0.05, 0.7, 0.4, 900.0, 4000.0, 0.5)],
         "fall" => vec![brus(0.0, 0.005, 0.5, 1.0, 700.0, 90.0, 0.5), ton(0.0, 0.003, 0.4, 0.9, 90.0, 34.0, 0.2, 0.2), gnister(0.1, 0.4, 0.4, 60.0)],
+        "klang" => {
+            // Inharmoniska deltoner, med den ljusa kanten först och långsammare avklingning i godset.
+            let mut v = vec![brus(0.0, 0.001, 0.055, 0.22, 4000., 900., 0.16)];
+            for (f,l,a) in [(165.,3.8,0.26),(329.,3.0,0.33),(332.,2.6,0.16),(391.,2.1,0.10),(659.,1.8,0.11),(882.,0.9,0.07),(1398.,0.6,0.05)] {
+                v.push(ton(0.,0.003,l,a,f,f,0.,0.));
+            }
+            v
+        }
         "ring" => vec![ton(0.0, 0.003, 0.5, 1.0, 95.0, 30.0, 0.25, 0.3), brus(0.0, 0.01, 0.6, 0.8, 900.0, 120.0, 0.5)],
         "jag_faller" => vec![ton(0.0, 0.03, 0.8, 0.6, 330.0, 110.0, 0.9, 0.2), ton(0.0, 0.03, 0.9, 0.5, 392.0, 130.0, 0.9, 0.2), brus(0.0, 0.1, 0.7, 0.4, 900.0, 200.0, 0.6)],
         "dog" => vec![brus(0.0, 0.05, 0.45, 0.7, 300.0, 2600.0, 0.6), klang(0.18, 0.7, 0.16, 880.0), klang(0.26, 0.7, 0.13, 1318.0)],
@@ -57,7 +65,7 @@ fn recept(namn: &str) -> Vec<Lager> {
         _ => vec![],
     }
 }
-pub const NAMN: [&str; 33] = ["puff_luft", "puff_eld", "puff_vatten", "puff_kold", "puff_blixt", "skott", "strale", "kross", "frys", "blixt", "anga", "knuff", "dov", "traff", "tung", "bruten", "fall", "ring", "jag_faller", "dog", "andas_in", "andas_tomt", "svep", "landar", "vinge", "steg", "nej", "klick", "stort", "fynd", "suck", "bjuden", "tal"];
+pub const NAMN: [&str; 34] = ["klang", "puff_luft", "puff_eld", "puff_vatten", "puff_kold", "puff_blixt", "skott", "strale", "kross", "frys", "blixt", "anga", "knuff", "dov", "traff", "tung", "bruten", "fall", "ring", "jag_faller", "dog", "andas_in", "andas_tomt", "svep", "landar", "vinge", "steg", "nej", "klick", "stort", "fynd", "suck", "bjuden", "tal"];
 
 fn synt(l: &[Lager]) -> Vec<f32> {
     let slut = l.iter().map(|x| x.start + x.a + x.d * 5.0).fold(0.0, f32::max).min(4.0);

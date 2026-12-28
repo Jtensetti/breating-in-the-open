@@ -15,3 +15,7 @@ Distribution och officiell drift följer efter mål 1. Plattformsarbetet för en
 - Mät kapacitet och kostnad för drift, säkerhetskopiering och återställning. Hantera transportskydd enligt [BESLUT](BESLUT.md), driftskydd, moderering och dataskydd innan en officiell värld öppnas.
 - Besluta hur den officiella världen finansieras och när källkoden öppnas. Bevara alternativet att själv vara värd.
 - Speltesta med riktiga människor i växande skala. Ta med alla tre systemen, Steam Deck och blandade grupper. Dokumentera avhopp, misslyckanden och fortsatt åtkomst när butiken eller värden är otillgänglig.
+
+## Etapp 4 · korta filmsekvenser
+
+Jonatans förslag den 28 december 2026. Håll sekvenserna få och möjliga att lämna. Utvärdera [ComfyUI](https://github.com/comfy-org/comfyui) för visuella arbetsflöden och [ACE-Step 1.5](https://github.com/ACE-Music/ACE-Step-1.5) för originalmusik. Pröva först vilka ögonblick som verkligen vinner på ett kamerabyte. Kontrollera rättigheter och resursbehov innan vi väljer modeller. En spelare som hoppar över ska få samma tillstånd och samma handlingsutrymme som den som tittar. Ingen av tjänsterna får krävas för att spela.

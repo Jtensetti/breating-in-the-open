@@ -171,13 +171,18 @@ func spela_mot(mal: String, plats: Vector3, klart: Callable, max_s: float, kort 
 			continue
 		if spel.menyer.skarm == "folk":
 			slapp(); await bild("folk"); logg("väljer folk")
-			await klicka(knapp(Text.t("valj"))); await vanta(0.5)
+			await klicka(knapp(Text.t("valj"))); await vanta(0.2)
+			if not knapp(Text.t("bekrafta_folk")): await fel("folkvalet saknar bekräftelse")
+			if spel.mer.get("valt", false): await fel("folkvalet sparades före bekräftelsen")
+			await klicka(knapp(Text.t("bekrafta_folk"))); await vanta(0.5)
 			continue
 		var nu := Time.get_ticks_msec() * tempo / 1000.0
 		if nu - sist < 0.1: continue
 		var i: Dictionary = spel.varld.auto(mal, plats, minf(nu - sist, 0.3)); sist = nu
 		var a: Array = spel.varld.anvand_nu()
-		if mal == "rensa" and a.size() > 0 and a[0] == "oppna" and int(nu * 10) % 6 < 3: i.knappar |= 64
+		if mal == "ga" and a.size() > 0 and str(a[0]).trim_prefix("g_") == "valj_folk" and not spel.mer.get("valt", false):
+			i.knappar |= 64
+		elif mal == "rensa" and a.size() > 0 and a[0] == "oppna" and int(nu * 10) % 6 < 3: i.knappar |= 64
 		elif mal != "rensa": i.knappar &= ~64
 		styr(i)
 		if kort != "" and not bosskort and j.strid:
@@ -195,8 +200,28 @@ func spela_mot(mal: String, plats: Vector3, klart: Callable, max_s: float, kort 
 	return false
 func mall_stor() -> bool: return spel.forut.mall == 8
 func platt(a: Vector3, b: Vector3) -> float: return Vector2(a.x - b.x, a.z - b.z).length()
+# Little Kettle ligger rakt ovanför Old Kettle. En lodrät projektion
+# kan inte avgöra om vi nått byn eller landat på ön 230 m ovanför.
+func _till_hembyn(p: Vector3) -> void:
+	var ovre: Vector3 = spel.varld.stationer()[1]
+	var framme := func():
+		var q: Vector3 = spel.varld.pos()
+		return spel.forut.lage == 0 and (platt(q, p) < 9.0 or q.distance_to(ovre) < 33.0)
+	if not await spela_mot("ga", p, framme, 900): await fel("kom inte fram till Old Kettle")
+	if spel.varld.pos().y > 125:
+		await ga_till(ovre, "Little Kettle", 2.2)
+		await vanta(0.2)
+		var a: Array = spel.varld.anvand_nu()
+		if a.is_empty() or str(a[0]).trim_prefix("g_") != "old_kettle": await fel("hittade inte hissen till Old Kettle")
+		tryck("anvand", true); await vanta(0.13); tryck("anvand", false); await vanta(0.5)
+		if spel.varld.pos().y > 125: await fel("hissen stannade kvar på Little Kettle")
+	await ga_till(p, "Old Kettle", 9.0)
+
 func ga_till(p: Vector3, namn: String, nara := 3.0) -> void:
-	if not await spela_mot("ga", p, func(): return platt(spel.varld.pos(), p) < nara and spel.forut.lage == 0, 900): await fel("kom inte fram till " + namn)
+	var framme := func():
+		var q: Vector3 = spel.varld.pos()
+		return platt(q, p) < nara and absf(p.y - q.y) < maxf(nara, 5.5) and spel.forut.lage == 0
+	if not await spela_mot("ga", p, framme, 900): await fel("kom inte fram till " + namn)
 	logg("framme vid " + namn)
 func rensa(mall: int) -> void:
 	var namn: String = spel.tabeller.mallar[mall].namn[0]
@@ -278,9 +303,9 @@ func genomspelning() -> void:
 	if not spel.mer.valt: await fel("fick inte välja folk")
 	var hojd := func(p: Vector2) -> Vector3: return Vector3(p.x, spel.varld.hojd(p.x, p.y), p.y)
 	var by: Vector2 = spel.tabeller.byar[0]
-	await ga_till(hojd.call(by + Vector2(9, -8)), "hembyn", 9.0); await bild("hemby")
+	await _till_hembyn(hojd.call(by + Vector2(9, -8))); await bild("hemby")
 	var d: Vector2 = spel.tabeller.dungeons[0]
-	await ga_till(hojd.call(d), "Vindkanjonen", 4.5); await rensa(0)
+	await ga_till(hojd.call(d), "The Bellfoundry", 4.5); await rensa(0)
 	for k in [0, 1, 2, 3] if not val.has("snabb") else [0]:
 		var m: Vector2 = spel.tabeller.regioner[k].mitt
 		await ga_till(hojd.call(m - m.normalized() * 9.0), "andpelaren i " + spel.tabeller.regioner[k].namn[0], 4.5)
@@ -328,6 +353,10 @@ func klientprov() -> void:
 	krav("%d skuggprogram laddade" % sk.size(), sk.size() >= 5)
 	# Varje handling går att göra med både tangentbord/mus och handkontroll, och ingen knapp har två jobb
 	Val.aterstall_tangenter()
+	# Styrkorset och Enter skulle annars välja Spela med ett tidigare namn.
+	# Prova först bindningarna utan meny, sedan menyn med samma kontroller.
+	spel.menyer.stang_allt()
+	await get_tree().process_frame
 	var sett := {}
 	for h in Val.HANDLINGAR:
 		for plats in 2:
@@ -336,6 +365,7 @@ func klientprov() -> void:
 			skicka(b, true); krav("%s svarar på %s" % [h, Val.bindnamn(b)], Input.is_action_pressed(h))
 			skicka(b, false); krav("%s släpps" % h, not Input.is_action_pressed(h))
 			Val.kontroll = plats == 1; krav("%s visar rätt knapp" % h, Val.knappnamn(h) == Val.bindnamn(b))
+	krav("ingen server kör före startvalet", spel.hjalpserver.is_empty() and not spel.inne)
 	spel.menyer.visa_huvud(); await get_tree().process_frame
 	# Alla går att binda om, och byter plats om knappen är upptagen
 	var fria := [KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9, KEY_0, KEY_Z, KEY_X, KEY_B, KEY_N, KEY_G, KEY_H, KEY_J, KEY_K, KEY_L, KEY_U, KEY_O, KEY_P, KEY_Y, KEY_T]
@@ -373,9 +403,12 @@ func klientprov() -> void:
 		get_window().content_scale_size = storlek; get_window().size = storlek
 		for sp in 2:
 			Val.satt("sprak", sp)
-			for text in [1.0, 1.4]:
+			for text in [0.8, 1.0, 1.4, 1.6]:
 				Val.satt("textstorlek", text)
 				var alla := {"huvud": spel.menyer.visa_huvud, "paus": spel.menyer.visa_paus, "inst": spel.menyer.visa_installningar, "kontroller": spel.menyer.visa_kontroller, "folk": spel.menyer.visa_valj_folk, "om": spel.menyer.visa_om, "ingang": spel.menyer.visa_ingang.bind(5)}
+				alla["nat"] = spel.menyer.visa_nat
+				alla["bekrafta_folk"] = spel.menyer._bekrafta_folk.bind(0)
+				if spel.varld.has_method("provfigur"): alla["utseende"] = spel.menyer.visa_utseende
 				for fl in spel.menyer.FLIKAR: alla[fl] = spel.menyer.visa_flikar.bind(fl)
 				for m in alla:
 					spel.menyer.stang_allt(); alla[m].call()
@@ -389,8 +422,25 @@ func klientprov() -> void:
 						if b is Button or b is Label: tomt += 1
 						if not rullar and not ram.encloses(b.get_global_rect()): ute += " %s %s" % [b.get_class(), b.get_global_rect()]
 					krav("%s får plats, %s, språk %d, text %.1f%s" % [m, storlek, sp, text, ute.left(200)], ute == "" and tomt > 1)
-					if m != "karta": krav("%s går att nå med handkontroll" % m, get_viewport().gui_get_focus_owner() != null)
+					krav("%s går att nå med handkontroll" % m, get_viewport().gui_get_focus_owner() != null)
+					if m == "folk": krav("folkvalet kan vänta", get_viewport().gui_get_focus_owner() == knapp(Text.t("valj_senare")))
+					if m == "bekrafta_folk": krav("folkvalet börjar på tillbaka", get_viewport().gui_get_focus_owner() == knapp(Text.t("tillbaka")))
 	Val.satt("textstorlek", 1.0); Val.satt("sprak", 0)
+	# Risk, identitet och markeringar ska ha samma betydelse i båda språken.
+	for sp in 2:
+		Val.satt("sprak", sp)
+		for p in [[32, "fientliga"], [33, "vaksamma"], [66, "vaksamma"], [67, "allierade"]]:
+			krav("relation %d" % p[0], Text.relation(p[0], false) == p[1])
+		krav("vapenvila döljer fientlighet", Text.relation(0, true) == "vila")
+		var t: Dictionary = spel.tabeller
+		for plats in [[Vector3(112, 330, 318), 0, Text.START], [Vector3(-12, 240, 562), 0, Text.KAJ], [Vector3(0, 10, 540), 0, Text.BYAR[0]], [Vector3(12, -607, 562), 0, Text.FORRAD], [Vector3(0, -600, 0), 3, Text.SPEGEL]]:
+			krav("platsen " + plats[2], Text.plats(t, plats[0], 0, plats[1], -1)[0] == plats[2])
+		spel.menyer.visa_flikar("karta"); await vanta(0.2)
+		await klicka(knapp(Text.MARKNAD))
+		krav("kompassmärket visas", spel.hud.riktmarke == [Text.MARKNAD, t.la])
+		await klicka(knapp(Text.MARKNAD))
+		krav("kompassmärket kan tas bort", spel.hud.riktmarke.is_empty())
+	Val.satt("sprak", 0)
 	# Ljud och musik
 	krav("alla ljud finns", Ljud.ljud.size() == Ljudverk.namn().size() and Ljud.ljud.size() >= 30)
 	for i in 100: if Ljud.spelar < 0: await vanta(0.2)
