@@ -1,5 +1,11 @@
 # The High Drift in Stage 2
 
+## From Reedwake to The Hem
+
+The first landing north of Kite’s End offers two kinds of lift. While the grates are quiet, stand beside Fen’s cooking pot, jump and keep the wing open. Stay above the coals until you can see across The Hem. Turn east and aim for open grass, away from the hearth. For the climb to Cinder Fold, use the pressure wave through the grate.
+
+A tended fire produces a narrow column of hot air. At the centre of a standard hearth the air rises at 7.6 metres per second. A glider sinks relative to that air. Lift fades towards the rim at 2.6 metres and the top at 18 metres. Smaller fires have shorter columns. Walking over the same ground leaves both feet down. An island fire has no effect on a traveller below it.
+
 ## First flight west
 
 From Kite's End, pass the brook and the campfire to reach the grate on the east side of the village. Wait for the updraft. Hold jump to deploy the wing and steer back towards the grate as you gain altitude. At about 420 meters, turn west and glide over the village towards the quarry. Aim for the southern shore, clear of the next updraft. If you approach too high, fold the wing for a steeper descent and give yourself room to open it again before landing.
@@ -10,6 +16,7 @@ The quarry has a working forge. The next island to the northwest has a beacon wi
 
 - The 176 islands have fixed positions. Their outermost centers span 5,376 meters on each axis, including open air.
 - Twelve main routes and twelve connecting routes share 184 distinct legs. Players can leave a charted route at any point.
+- Cooking fires on 107 islands give steady lift. Sparks, pale ash and curling air rise above the same hearth that supplies embers and heat for cooking. These are tended, permanent fires. A fire you light in grass can spread or be put out.
 - Every island has at least one vent. Another 103 grates sit near the southern shores of larger islands. The pressure wave drives the wind. Pilots have to balance altitude, stamina and crosswinds.
 - Quarry stone at Spindle Reach. Gather timber and berries at Pearfall. Cinder Fold has Frostglass and Far Loom has copper ore. The northern and southern routes also supply these materials for forges and cooking fires. The 31 Frostglass deposits and 29 ore deposits use the same strike sequence, harvest and regeneration rules as stone.
 - Ridges, snow, ash, moss and sand share elevation and material data across rendering, footing and downhill sliding. Buildings have solid walls and climbable roofs. The forge works from outside.

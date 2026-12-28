@@ -4,7 +4,7 @@ In Veyr, air, heat and water move between the sky, the ground and the depths. By
 
 *Breathing in the Open* is an MMORPG in development. You can run the world on your own computer. The goal is a shared world with no fixed cap on the number of players.
 
-[![Kite's End in the running Mac client](docs/stage2/norr_kite.png)](docs/STAGE2.md)
+[![Kite's End in the running Mac client](docs/stage2/kites-end.png)](docs/STAGE2.md)
 
 **Stage 2 is in progress.** [Play, see images from the engine and read the test results](docs/STAGE2.md). A traveller can follow the brook to the bell, glide down to Old Kettle, visit three layers and take companions to The Bellfoundry and Mount Orrek. The map also has [176 islands](docs/STAGE2_ISLES.md) in The High Drift and [twelve harbours](docs/STAGE2_DISTANCE.md) along the outer coast. Buildings on the outer islands and in the harbours have no interiors yet, and some outer islands share worksite layouts. Final quality and human playtests remain.
 
@@ -33,6 +33,8 @@ Open **Appearance** before you enter the world to choose a scarf and, if you lik
 | Reedle | Home village of The Stormkin |
 
 A starting point sets only where a new character first appears. It does not choose a people or lock you to a faction. That is a separate decision made in the game, and it is permanent once you confirm it. An existing character returns to its saved position whatever the menu shows. Imports retain their allegiance. A pledged traveller arrives near their people’s village, and an unpledged traveller arrives at Kite’s End.
+
+[See the four arrivals in the running Mac game](docs/STAGE2_HOMES.md). If you start on Kite’s End, head north past the bell and glide down to Reedwake. Watch what happens to the sparks over Fen’s cooking pot when the grate falls quiet.
 
 ### Work along the way
 

@@ -1,0 +1,338 @@
+Veyr | 28 December 2026 | Godot 4.8 | Apple Silicon
+Veyr-Stage-2-macOS.zip
+SHA256 e9a10d89dd297334da119b0d1d0f97eb03443f134caf33c3dd2930b82ce12be6
+Gameplay source c62bdad4abd417961d7229dd75517784ff434b12
+Ad hoc signature, archive structure and fresh homes checked.
+Selected engine output. Each summary below refers to one run.
+
+Godot --headless --audio-driver Dummy -- klient
+  ok  no stale invitations after logout
+CLIENT DONE: 1196 of 1196 checks
+
+Godot --headless --audio-driver Dummy -- origins practice
+  ok  arrival near Nella Voss
+  ok  unpledged with no assigned errand
+  ok  a neighbour greets you without a prompt to accept
+  ok  advice without auto tracking
+  ok  local challenge needs a real solution
+  ok  arrival alone does not count
+  ok  supper cooked at the village fire
+  ok  water alone cannot solve the problem
+  ok  the right change reaches the journal
+  ok  resident settles the debt
+  ok  arrival near Edda Quill
+  ok  unpledged with no assigned errand
+  ok  a neighbour greets you without a prompt to accept
+  ok  advice without auto tracking
+  ok  local challenge needs a real solution
+  ok  arrival alone does not count
+  ok  water alone cannot solve the problem
+  ok  the right change reaches the journal
+  ok  resident settles the debt
+  ok  arrival near Tallis Reed
+  ok  unpledged with no assigned errand
+  ok  a neighbour greets you without a prompt to accept
+  ok  advice without auto tracking
+  ok  local challenge needs a real solution
+  ok  arrival alone does not count
+  ok  water alone cannot solve the problem
+  ok  the right change reaches the journal
+  ok  resident settles the debt
+  ok  arrival near Toma Rill
+  ok  unpledged with no assigned errand
+  ok  a neighbour greets you without a prompt to accept
+  ok  advice without auto tracking
+  ok  local challenge needs a real solution
+  ok  arrival alone does not count
+  ok  water alone cannot solve the problem
+  ok  the right change reaches the journal
+  ok  resident settles the debt
+  ok  returning traveller keeps their identity
+  ok  birthplace cannot move an existing character
+ORIGINS DONE: 39 of 39 checks
+
+Godot --headless --audio-driver Dummy -- arbete
+  ok  a fresh local world starts in morning light
+  ok  own empty journal on arrival
+  ok  talked to Iven
+  ok  no job offer until requested
+  ok  lesson is free and does not sign you up
+  ok  conversation without commitment
+  ok  talked to Iven
+  ok  accepted a job
+  ok  optional bearing
+  ok  learned water handling through play
+  ok  water collected, berries untouched
+  ok  discovery retained after dropping job
+  ok  talked to Iven
+  ok  commitment and discovery after restart
+  ok  talked to Iven
+  ok  berry and payment
+  ok  job complete and lantern lit
+  ok  signal visible
+  ok  talked to Iven
+  ok  no duplicate payment
+  ok  next traveller sees the same light with a separate journal
+  ok  receipt and payment persisted
+JOURNAL DONE: 22 of 22 checks
+
+Godot --headless --audio-driver Dummy -- hav harvest onward
+[  19 s] launch from (142.1922, 330.0, 295.6819) at t=1798475104.01
+[  51 s] landed at (-60.10258, 352.0, 317.5791), peak altitude 430.9, stamina 46.5
+  ok  gained altitude on the wing
+  ok  landed without taking damage
+  ok  received two stones
+  ok  harvested rock removed from the world
+[  79 s] launch from (-61.54398, 352.0, 299.9956) at t=1798475164.14
+[ 101 s] landed at (-176.0915, 362.0, 243.8685), peak altitude 423.2, stamina 69.2
+  ok  gained altitude on the wing
+  ok  landed without taking damage
+HAV DONE: 6 of 6 checks
+
+Godot --headless --audio-driver Dummy -- lek
+  ok  hand bellows in open air
+  ok  water within reach
+  ok  brook fills bottle
+  ok  embers within reach
+  ok  tongs selected without spilling the water
+  ok  the cooking fire lifts a wing before an ember is thrown
+  ok  one less ember after throwing
+  ok  grass fire creates an updraught at the same spot (0.0 to 7.6)
+  ok  a fire teaches lift before meeting Orla
+TOOLS DONE: 9 of 9 checks
+
+Godot --headless --audio-driver Dummy -- norr hearth
+  ok  glide to (107.0, 324.0, 235.0)
+  ok  embers within reach at Reedwake
+  ok  steady lift beside the pot
+[  42 s] launch from (110.156, 324.0, 241.4284) at t=1798475127.13
+[  54 s] landed at (162.5086, 324.0, 263.9276), peak altitude 339.3, stamina 86.3
+  ok  gained altitude on the wing
+  ok  landed without taking damage
+  ok  crossed on fire alone while the grates were quiet
+HEARTH DONE: 6 of 6 checks
+
+Godot --headless --audio-driver Dummy -- norr
+  ok  glide to (107.0, 324.0, 235.0)
+  ok  updraught from the island vent
+  ok  glide to (91.0, 355.0, 158.0)
+NORTH DONE: 3 of 3 checks
+
+Godot --headless --audio-driver Dummy -- resa tempo=2 sal
+  ok  traveller wearing a scarf
+  ok  scarf visible in the world
+  ok  choice reversible before confirmation
+  ok  compass destination
+  ok  lift little_kettle
+  ok  lift old_kettle
+  ok  lift mjolvalv
+  ok  quay is safe
+  ok  pressure and PvP beyond the quay
+  ok  pressure drops at the quay
+  ok  lift old_kettle
+  ok  people and ID after restart
+  ok  correct layer after restart
+  ok  order at entrance 0
+  ok  order at entrance 4
+  ok  the pillar in Kharoven awoke
+JOURNEY DONE: 20 of 20 checks
+
+Godot --headless --audio-driver Dummy -- resa tempo=2 leth
+  ok  traveller wearing a scarf
+  ok  scarf visible in the world
+  ok  choice reversible before confirmation
+  ok  compass destination
+  ok  lift little_kettle
+  ok  lift old_kettle
+  ok  lift mjolvalv
+  ok  quay is safe
+  ok  pressure and PvP beyond the quay
+  ok  pressure drops at the quay
+  ok  lift old_kettle
+  ok  people and ID after restart
+  ok  correct layer after restart
+  ok  berries packed before departure
+  ok  cargo reached Leth
+  ok  one item listed for five Breeze
+  ok  only the seller can withdraw the listing
+  ok  seller listings cleared before changing name
+  ok  order at entrance 0
+  ok  buyer sees only the purchase button
+  ok  same listing after restart
+  ok  buyer received and paid for the berry
+  ok  new balance visible immediately
+  ok  seller was paid while away
+  ok  sold item still absent after another restart
+JOURNEY DONE: 27 of 27 checks
+
+9 fresh profiles, 1328 of 1328 checks.
+
+Upgrade from archive 12, loaded into archive 16.
+  ok  same player after upgrade
+  ok  position preserved on return
+  ok  no materials in tools after login
+  ok  legacy Q and right mouse bindings retained
+  ok  returning player can use the bellows
+RETURN DONE: 5 of 5 checks
+Same world, character, seeds and balances. Both integrity checks passed.
+
+Southern detour | Godot --headless --audio-driver Dummy -- hav south tempo=2
+Initialize godot-rust (API v4.6.stable.official, runtime v4.8.stable.official, safeguards balanced)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Joined as 1
+[   9 s] bound for island 20
+[  10 s] launch from (142.2354, 330.0, 295.5178) at t=1798475104.15
+[  18 s] landed at (120.0253, 268.0, 430.9066), peak altitude 356.7, stamina 96.5
+  ok  gained altitude on the wing
+  ok  landed without taking damage
+[  20 s] bound for island 11
+[  40 s] launch from (122.4193, 268.0, 420.0526) at t=1798475164.47
+[  51 s] landed at (7.445126, 240.0, 567.4116), peak altitude 313.9, stamina 77.7
+  ok  gained altitude on the wing
+  ok  landed without taking damage
+[  54 s] bound for island 21
+[  69 s] launch from (5.953445, 240.0, 552.9145) at t=1798475224.05
+[  83 s] landed at (-71.88587, 262.0, 726.3732), peak altitude 336.1, stamina 72.9
+  ok  gained altitude on the wing
+  ok  landed without taking damage
+[  85 s] bound for island 22
+[ 100 s] launch from (-77.13587, 262.0, 702.7764) at t=1798475284.05
+[ 108 s] landed at (-23.71417, 224.0, 844.1426), peak altitude 294.5, stamina 92.4
+  ok  gained altitude on the wing
+  ok  landed without taking damage
+[ 111 s] bound for island 7
+[ 130 s] launch from (-26.36018, 224.0, 830.9164) at t=1798475344.17
+[ 139 s] landed at (31.09123, 190.0, 983.0878), peak altitude 257.7, stamina 88.7
+  ok  gained altitude on the wing
+  ok  landed without taking damage
+[ 141 s] bound for island 112
+[ 160 s] launch from (31.09123, 190.0, 971.5682) at t=1798475404.24
+[ 171 s] landed at (80.24543, 209.0, 1128.382), peak altitude 276.5, stamina 80.6
+  ok  gained altitude on the wing
+  ok  landed without taking damage
+[ 173 s] bound for island 113
+[ 190 s] launch from (82.76544, 209.0, 1120.101) at t=1798475464.18
+[ 200 s] landed at (81.81315, 225.0, 1273.242), peak altitude 290.7, stamina 84.7
+  ok  gained altitude on the wing
+  ok  landed without taking damage
+[ 203 s] bound for island 114
+[ 220 s] launch from (77.19795, 225.0, 1262.193) at t=1798475524.06
+[ 231 s] landed at (60.99889, 245.0, 1416.431), peak altitude 311.1, stamina 81.7
+  ok  gained altitude on the wing
+  ok  landed without taking damage
+[ 233 s] bound for island 115
+[ 250 s] launch from (58.08648, 245.0, 1402.096) at t=1798475584.17
+[ 261 s] landed at (72.47258, 271.0, 1563.271), peak altitude 338.9, stamina 80.2
+  ok  gained altitude on the wing
+  ok  landed without taking damage
+[ 264 s] bound for island 116
+[ 280 s] launch from (72.2998, 271.0, 1545.905) at t=1798475644.16
+[ 292 s] landed at (113.3626, 289.0, 1721.456), peak altitude 366.5, stamina 77.9
+  ok  gained altitude on the wing
+  ok  landed without taking damage
+  ok  no assignment before meeting Joby
+  ok  accepted the pie investigation
+[ 297 s] bound for island 117
+[ 310 s] launch from (113.8666, 289.0, 1695.088) at t=1798475704.06
+[ 320 s] landed at (121.9173, 286.0, 1864.492), peak altitude 358.9, stamina 84.8
+  ok  gained altitude on the wing
+  ok  landed without taking damage
+  ok  inspected the right landmark
+[ 325 s] bound for island 116
+[ 340 s] launch from (115.4337, 286.0, 1837.335) at t=1798475764.14
+[ 350 s] landed at (112.6259, 289.0, 1720.34), peak altitude 350.2, stamina 85.9
+  ok  gained altitude on the wing
+  ok  landed without taking damage
+  ok  the table is only part of the story
+[ 353 s] bound for island 133
+[ 370 s] launch from (113.9219, 289.0, 1694.36) at t=1798475824.17
+[ 382 s] landed at (-3.525859, 307.0, 1823.491), peak altitude 378.1, stamina 74.3
+  ok  gained altitude on the wing
+  ok  landed without taking damage
+  ok  inspected the right landmark
+[ 387 s] bound for island 116
+[ 400 s] launch from (-8.821461, 307.0, 1804.263) at t=1798475884.04
+[ 411 s] landed at (113.0691, 289.0, 1720.022), peak altitude 356.4, stamina 79.3
+  ok  gained altitude on the wing
+  ok  landed without taking damage
+  ok  the roost explains the missing pie
+  ok  Joby paid the same traveller
+DETOUR DONE: 35 of 35 checks
+
+Graphical playtest | English village build 1852ebf
+OpenGL API 4.1 Metal - 91.7 - Compatibility - Using Device: Apple - Apple A18 Pro
+SCREENSHOT menu
+SCREENSHOT kaj_ankomst
+SCREENSHOT kart_hem
+SCREENSHOT kart_kust
+SCREENSHOT kart_ovre
+SCREENSHOT kart_djup
+SCREENSHOT first_lesson
+SCREENSHOT kaj_iven
+SCREENSHOT journal_entry
+SCREENSHOT kaj_svar
+SCREENSHOT kaj_lykta
+JOURNAL DONE: 22 of 22 checks
+SCREENSHOT appearance
+SCREENSHOT home_0
+SCREENSHOT favour_0
+SCREENSHOT worksite_0
+SCREENSHOT result_0
+SCREENSHOT home_1
+SCREENSHOT favour_1
+SCREENSHOT worksite_1
+SCREENSHOT result_1
+SCREENSHOT home_2
+SCREENSHOT favour_2
+SCREENSHOT worksite_2
+SCREENSHOT result_2
+SCREENSHOT home_3
+SCREENSHOT favour_3
+SCREENSHOT worksite_3
+SCREENSHOT result_3
+ORIGINS DONE: 39 of 39 checks
+
+Graphical playtest | Fire crossing, deferred PNG encoding. Timing samples taken under concurrent load.
+OpenGL API 4.1 Metal - 91.7 - Compatibility - Using Device: Apple - Apple A18 Pro
+SCREENSHOT norr_kite
+FRAME TIME at the bell (1280.0, 720.0) quality 1 view distance 1 · 120 frames · median 17.6 ms · p95 31.4 ms · 26.8 fps
+SCREENSHOT norr_bro
+FRAME TIME across the bridge (1280.0, 720.0) quality 1 view distance 1 · 315 frames · median 16.9 ms · p95 21.6 ms · 57.1 fps
+SCREENSHOT norr_kant
+WING FRAME norr_glid readback 1 ms
+SCREENSHOT norr_glid
+SCREENSHOT norr_lyft
+SCREENSHOT reedwake_fire
+SCREENSHOT hav_hearth_vent
+WING FRAME hav_hearth_glide readback 2 ms
+SCREENSHOT hav_hearth_glide
+[  54 s] landed at (162.5193, 324.0, 263.9307), peak altitude 339.3, stamina 87.2
+SCREENSHOT hav_hearth_land
+HEARTH DONE: 6 of 6 checks
+
+Rust workspace | release game code, debug tests
+test result: ok. 91 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.57s
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.56s
+test result: ok. 54 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.55s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.80s
+
+Four-pillar playthrough | Godot --headless --audio-driver Dummy -- genomspelning tempo=4
+Selected milestones in order
+[   3 s] choosing a people
+[  17 s] arrived at Old Kettle
+[  50 s] cleared The Bellfoundry
+[  90 s] cleared The Crucible of Kharoven
+[ 166 s] cleared The Sea That Swallowed Heaven
+[ 252 s] cleared The Court of Hollow Kings
+[ 329 s] cleared The Mother of Thunder
+[ 384 s] arrived at the smithy
+[ 386 s] forged and equipped Plain Ward Armour
+[ 388 s] forged and equipped Plain Ward Hammer
+[ 389 s] forged and equipped Fine Ward Armour
+[ 392 s] the Rift is open
+[ 419 s] entered The Underfold
+[ 478 s] cleared The Last Exhalation
+[ 482 s] THE FIRST BREATH IS FREE. Sighs 0, hearts 4. Network limited to 127.0.0.1
+PLAYTHROUGH COMPLETE
