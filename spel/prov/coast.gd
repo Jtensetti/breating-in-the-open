@@ -259,6 +259,42 @@ func _reopen(point: Vector2) -> void:
 	pilot.krav("same traveller and position after server restart", game.forut.id == sid and before.distance_to(now)<1. and pilot.platt(now,Vector3(point.x,0,point.y))<6.)
 	pilot.krav("no pledge or objective imposed on return",not game.mer.valt and game.hud.riktmarke.is_empty())
 
+# Follow the worker on their normal round until the real Talk prompt
+# selects them. A passer-by or mount can be closer. Never press twice.
+func _listen(worker: String, key: String) -> void:
+	var deadline := Time.get_ticks_msec() + 22000
+	while true:
+		if not game.inne or game.forut.id != sid or game.forut.nere > 0. or Time.get_ticks_msec() > deadline:
+			await pilot.fel("could not approach %s at %s · %s" % [worker,game.varld.pos(),game.varld.anvand_nu()])
+		var d := Vector2.ZERO
+		for actor in game.varld.skyltar(game.varld.pos(),48):
+			if actor.namn == worker:
+				var delta: Vector3 = actor.pos - game.varld.pos()
+				d = Vector2(delta.x,delta.z)
+				break
+		var prompt: Array = game.varld.anvand_nu()
+		if prompt.size() >= 2 and prompt[0] == "prata" and prompt[1] == worker and d.length() < 1.65: break
+		if d.is_zero_approx(): pilot.slapp()
+		else: pilot.styr({"dir":d.normalized(),"yaw":atan2(d.x,d.y),"pitch":-0.1,"knappar":0})
+		await pilot.get_tree().process_frame
+	pilot.slapp()
+	pilot.hort.clear()
+	pilot.tryck("anvand",true)
+	Input.flush_buffered_events()
+	await pilot.get_tree().process_frame
+	await pilot.vanta(0.13)
+	pilot.tryck("anvand",false)
+	Input.flush_buffered_events()
+	deadline = Time.get_ticks_msec() + 2500
+	while game.inne and not pilot.hort.has(key) and Time.get_ticks_msec() < deadline:
+		await pilot.get_tree().process_frame
+	var line: Array = game.hud.pratare
+	pilot.logg("%s at %s · events %s · %s" % [worker,game.varld.pos(),pilot.hort,line])
+	pilot.krav(worker + " · " + key,pilot.hort.has(key) and line[0] == worker and line[1] == Text.t(key) and line[2] > 0.)
+	await pilot.vanta(0.35)
+	var jobs: Array = game.menyer.arbeten()
+	pilot.krav(worker + " leaves the choice open",not game.mer.valt and game.menyer.skarm == "" and game.hud.riktmarke.is_empty() and not jobs.is_empty() and jobs.all(func(job): return not job.aktiv and not job.kand and not job.klar))
+
 func run(prov: Node) -> void:
 	pilot = prov
 	game = prov.spel
@@ -306,6 +342,20 @@ func run(prov: Node) -> void:
 		print("CAMERA LOG ",file)
 		if not reverse: pilot._mat_borja()
 	lane[0] = VERGE
+	if pilot.val.has("crew") and not pilot.val.has("foundry"):
+		pilot.resprov = true
+		var stops := {0:["Iona Cole","casting_rim"],2:["Bea Law","casting_haul"],
+			7:["Ren Shale","casting_strip"],9:["Joss Vane","casting_sail"]}
+		for i in lane.size():
+			await _walk(lane[i])
+			if stops.has(i): await _listen(stops[i][0],stops[i][1])
+		await _walk(TURN[0])
+		await _anchor("The Bellfoundry")
+		watch.stop()
+		pilot.krav("all four visits and the yard on foot",lane.size()>9 and game.forut.rider<0 and not game.mer.valt and game.hud.riktmarke.is_empty())
+		print("CREW %s: %d of %d checks" % ["DONE" if pilot.antal_fel == 0 else "FAILED",pilot.antal_krav-pilot.antal_fel,pilot.antal_krav])
+		game.avsluta(0 if pilot.antal_fel == 0 else 1)
+		return
 	for q in lane: await _walk(q)
 	if reverse:
 		# Approach on foot, turn beyond the gate, then take the same

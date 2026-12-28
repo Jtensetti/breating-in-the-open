@@ -24,6 +24,18 @@ class Provlogg(unittest.TestCase):
         for name in selected(all=True):
             self.assertEqual(selected(route=name), [name])
 
+    def test_crew_requires_each_witness_and_arrival_without_a_job(self):
+        lines = ["unpledged arrival at Old Kettle", "Iona Cole · casting_rim", "Iona Cole leaves the choice open",
+                 "Bea Law · casting_haul", "Bea Law leaves the choice open", "Ren Shale · casting_strip",
+                 "Ren Shale leaves the choice open", "Joss Vane · casting_sail", "Joss Vane leaves the choice open",
+                 "arrived on foot at The Bellfoundry", "all four visits and the yard on foot"]
+        report = "".join(f"  ok  {line}\n" for line in lines) + "CREW DONE: 11 of 11 checks\n"
+        self.assertTrue(godkant("crew", report))
+        for line in lines:
+            self.assertFalse(godkant("crew", report.replace(line, "something else")))
+        self.assertFalse(godkant("crew", report.replace("11", "12")))
+        self.assertFalse(godkant("crew", "lost connection\n" + report))
+
     def test_pace_needs_real_measurements_and_recovery(self):
         labels = ["unpledged arrival at Old Kettle", "walk steady speed",
                   "jog steady speed", "sprint steady speed",

@@ -49,11 +49,15 @@ EXPEDITIONS = {
     "revisit": (["norr", "hearth", "revisit"], 9, "returned unpledged to the same bridge"),
     "south": (["hav", "south", "tempo=2"], 35, "Joby paid the same traveller"),
 }
-CASES = {**PROV, **EXPEDITIONS}
+CREW = ["unpledged arrival at Old Kettle"]
+for person, role in (("Iona Cole", "rim"), ("Bea Law", "haul"), ("Ren Shale", "strip"), ("Joss Vane", "sail")):
+    CREW.extend((f"{person} · casting_{role}", f"{person} leaves the choice open"))
+CREW.extend(("arrived on foot at The Bellfoundry", "all four visits and the yard on foot"))
+CASES = {**PROV, **EXPEDITIONS, "crew": (["coast", "crew", "tempo=2"], len(CREW), CREW[-1])}
 # Wall-clock ceilings, including process startup and world reloads.
 # Acceleration changes only the number of fixed simulation steps per second.
 LONG_LIMIT = 2700
-TIMEOUT = {"coast": 2100, "leth": 1800, "sal": 1800}
+TIMEOUT = {"crew": 240, "coast": 2100, "leth": 1800, "sal": 1800}
 
 
 def routes(args):
@@ -92,7 +96,7 @@ def hel_resa(logg):
 
 def godkant(namn, logg):
     _, minst, slut = CASES[namn]
-    typ = {"klient": "CLIENT", "pace": "PACE", "hav": "HAV", "arbete": "JOURNAL", "origins": "ORIGINS", "lek": "TOOLS", "norr": "NORTH", "hearth": "HEARTH",
+    typ = {"crew": "CREW", "klient": "CLIENT", "pace": "PACE", "hav": "HAV", "arbete": "JOURNAL", "origins": "ORIGINS", "lek": "TOOLS", "norr": "NORTH", "hearth": "HEARTH",
            "coast": "COAST", "revisit": "HEARTH", "south": "DETOUR",
            "islander": "ISLANDER", "harbours": "HAV"}.get(namn, "JOURNEY")
     resultat = re.findall(rf"^{typ} DONE: (\d+) of (\d+) checks$", logg, re.M)
@@ -121,6 +125,10 @@ def godkant(namn, logg):
                 return False
     if namn == "arbete" and "  ok  a fresh local world starts in morning light" not in logg.splitlines():
         return False
+    if namn == "crew":
+        labels = [line[6:] for line in logg.splitlines() if line.startswith("  ok  ")]
+        if labels != CREW or resultat != [(str(minst), str(minst))] or "lost connection" in logg:
+            return False
     if namn in EXPEDITIONS:
         labels = [line[6:] for line in logg.splitlines() if line.startswith("  ok  ")]
         if len(labels) != minst or labels[-1] != slut or "lost connection" in logg:
