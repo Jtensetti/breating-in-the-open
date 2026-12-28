@@ -8,7 +8,7 @@
 
 The two planting beds are about **47–48 map units apart**, centre to centre. The bridge spans **about 48** from end to end. Turn that distance through a right angle and it does a different job. At the gate two groups can step aside to talk. On the bridge, the visible deck narrows from about 9.3 to 6.2 units. Two parties coming from opposite banks have to consider each other. Where would a third traveller wait?
 
-That question is more useful for the next build than copying either dimension. Measure the space available for passing, waiting, seeing the next turn and changing your mind. The two photographs measure visible surfaces. Actual clearance requires a collision test in Veyr.
+That question is more useful for the next build than copying either dimension. Measure the space available for passing, waiting, seeing the next turn and changing your mind. The two views measure visible surfaces. Actual clearance requires a collision test in Veyr.
 
 ## Find a reference
 
@@ -120,6 +120,20 @@ If the sound is unavailable, the moving wheel and still weight must continue to 
 For each object, project its position onto every road segment, clamp to the segment endpoints and take the closest result. Station is the sum of earlier segment lengths and the distance along that segment. This records where the road passes closest. **First sight, first recognition and stopping are three different events.** None is measured by this table.
 
 At a jog, the two gaps are about 38 and 21 seconds. At the nominal sprint they shrink to 14 and 8. The mould lies farthest off the lane and has the shorter interval after it. Test that point first. If people understand the cart and bell but miss the mould, shift the sightline across the bank before pulling all three objects onto the road. Compare the reverse trip, where the order of evidence changes.
+
+### The game camera at 208 metres
+
+A later [project report at 92bc520](https://github.com/Jtensetti/breating-in-the-open/blob/92bc520ccf539f405ce3a13f3cc4c59c1f91293f/docs/STAGE2_ROADS.md) gives us a way to challenge this reading against the running game. Its stations and images are the project team’s records. The measurements above use the earlier road geometry.
+
+| [Along the road](https://github.com/Jtensetti/breating-in-the-open/blob/92bc520ccf539f405ce3a13f3cc4c59c1f91293f/docs/stage2/road_208.png) | [Turning to inspect · earlier build](https://github.com/Jtensetti/breating-in-the-open/blob/92bc520ccf539f405ce3a13f3cc4c59c1f91293f/docs/stage2/mould-before.png) | [Turning to inspect · revised build](https://github.com/Jtensetti/breating-in-the-open/blob/92bc520ccf539f405ce3a13f3cc4c59c1f91293f/docs/stage2/foundry_208.png) |
+|---|---|---|
+| ![Two smoke plumes ahead of the traveller, dark strip on the right](https://raw.githubusercontent.com/Jtensetti/breating-in-the-open/92bc520ccf539f405ce3a13f3cc4c59c1f91293f/docs/stage2/road_208.png) | ![Tall grass screens the mould beside the bank](https://raw.githubusercontent.com/Jtensetti/breating-in-the-open/92bc520ccf539f405ce3a13f3cc4c59c1f91293f/docs/stage2/mould-before.png) | ![Lower grass exposes the maker’s plate and a strip of worn ground](https://raw.githubusercontent.com/Jtensetti/breating-in-the-open/92bc520ccf539f405ce3a13f3cc4c59c1f91293f/docs/stage2/foundry_208.png) |
+
+Look first at the road without turning the camera. Two columns of smoke draw the eye ahead. On the right, a dark strip runs into the bank. In the two side views the same bank fills the left half of the frame. The revised path reaches the base of the mould and the stamp shows above the short grass. This reduces the effort of inspecting it **after turning**. Whether the dark strip prompts a turn in the first place remains an open question.
+
+Compare [W001](notes/quel-thalas.md#w001) and [Z145](notes/concept2.md#z145). The high landmark in each gives direction. A second cue lower down has to explain the approach. For the next run, keep the plate and path fixed. Try one change to the point where the cooled spill meets the visible shoulder of the road. Count spontaneous turns before asking anyone to find the mark. On the return trip, check whether the same strip leads back to the cart.
+
+The project’s terrain probe reported **40.2%, 0% and 68.8%** of the gate’s sampled surface exposed at 70, 130 and 170 m. The taller workshop can remain visible when the gate disappears. This is the partial reveal to test. These are surface samples at a specified eye height. The portal percentages in section 2 measure image width, so the two series have different denominators.
 
 ## 7 · What to measure in the next build
 
