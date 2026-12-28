@@ -1,6 +1,6 @@
 # Beslut
 
-Val som gjordes under bygget och som går att ändra. Kravet finns i GOAL.md, inte här.
+Val som gjordes under bygget och som går att ändra. Se [GOAL](GOAL.md) för krav och godkännande. Tabellen nedan gäller den äldre implementationen. För målbilden, se avsnittet om Veyr längst ned.
 
 | Val | Varför |
 |---|---|
@@ -17,7 +17,7 @@ Val som gjordes under bygget och som går att ändra. Kravet finns i GOAL.md, in
 | Faller du i kriget om vindpelarna vaknar du i ett fältläger bakom ditt folks sida | Slaget fortsätter i stället för att tunnas ut |
 | Trötta armar tappar inte vingen, du sjunker bara fortare | En ny spelare ska överleva sin första färd ner från himlen |
 | Fiende eller inte avgörs av platsen där den andre står | Samma svar som skadan ger. I en fredad by är ingen röd |
-| Allt utseende, ljud och all musik skapas i kod | Ingen licens att bevaka, liten nedladdning, och inget kan vara kopierat |
+| Huvudklientens modellbygge, effekter, ljud och musik är koddrivna. Illustrationer och fristående modellstudier har egna källor | Se [CREDITS](../CREDITS.md). Håll studier utanför spelets export tills prestanda och spelbarhet är prövade |
 | Klienten använder Godots enklare grafikläge | Ska gå på äldre datorer. Inte provat på riktigt grafikkort |
 | En världsfil är låst medan den är öppen | Två servrar på samma fil skulle skriva över varandra |
 | Din egen blixt kan kedja tillbaka till dig om du är blöt | Så står det i SPELET.md. Hjärnan för följeslagare och robotar undviker det |
@@ -43,3 +43,22 @@ GOAL.md säger att prov och krav aldrig får ändras för att få PASS. Sex prov
 | Musen vrider blicken utan skärm (I) | Spelet håller själv reda på om musen styr blicken |
 
 **Gränsen för underskriften.** Den visar att filen inte ändrats sedan en värld sparade den. Den som driver en egen värld kan fortfarande ge sig själv saker där och spara en giltig fil. Därför är import fortfarande av i öppna världar tills ägaren väljer det. Nyckeln bor i världsfilen: den som har världsfilen kan skriva under i dess namn.
+
+## Veyr · Etapp 1
+
+Följande är designbeslut och provvärden för nästa bygge. Behåll [ursprunglig beskrivning](https://github.com/Jtensetti/breating-in-the-open/blob/7984034950e216e371e2e41ffa3c25b79e1d4538/docs/SPELET.md) som jämförelse. Källnycklar och kända avvikelser finns i [GAP_ANALYSIS](GAP_ANALYSIS.md). Inget i denna lista innebär att en sparfil redan har flyttats.
+
+| Fråga | Val och motiv | Risk och kontroll |
+|---|---|---|
+| Namn | Behåll arbetstiteln Breathing in the Open. Veyr får egna eller engelska namn även i svensk text. Namnbyten kopplas till befintliga ID:n enligt N-04. | En spelare med en gammal väska ska känna igen sina saker. Följ nummer, symbol och egenskap hela vägen till import. |
+| Omfång | Fyra hemländer förblir tätt sammanbundna kring The Common. Nya kuster, vägar och samhällen kan fortsätta utanför tolv yttre landskap och fyra hav. Samma karta på tre höjder. | Tomma mil och kopior ska falla i W-12. Flytta aldrig en befintlig gård vid ett versionsbyte utan en verifierad övergång enligt T-05. |
+| Makt | Skilj fyra regionala Breath Pillars från fem Windspires i The Common. Endast de fem senare räknas vid övermakt. | En ny raid eller kontinent får aldrig späda ut tröskeln på fyra av fem. S-04 och G-06. |
+| Förtroende | Ett gemensamt beslut från servern vid 33 och 67. Värdet 65 ger Wary på ytan. Road Oath kan ge två följen högst 20 minuters vapenvila. | Skylt, karta, sikte och faktisk träff ska överensstämma även vid återanslutning. S-02–03. |
+| Svek | Bilaga 04 låter ett enda rån vända hela relationen direkt. I försöket utlöser ett brutet sigill omedelbar konflikt på vägen, med 30 s för reträtt och fortsatt gruppskydd. Två oberoende avtalsbrott kan tända hela folkparet. | En del av chocken försvinner. Pröva om vännerna vid utgången fortfarande måste fatta ett svårt beslut och om en ensam sabotör kan förstöra hela serverns kväll. |
+| Djupet | Föreslagen ändring från baslinjen. Allians ger inget automatiskt skydd mellan främmande folk utanför grupp, klan och säkra platser i The Underfold. Överordnade skydd enligt S-02 gäller. | Visa risken före nedfärden och låt passagerare lämna. Prova märkning, vapenvila och indirekt skada. |
+| Färd | Bilaga 03 begränsade motorfordon. Det senare vägvalet i 04 ger vind, dragdjur och fysisk rörelse före motorer. Allt rörligt ska reagera på ett ridförsök enligt M-02. | En liten kropp kan dra en tråd. En tung kropp kräver balans. Särskilt prov för fem aktiva arbetsuppgifter i M-03. |
+| Kraft | Ett tungt slag bryter is med spelets befintliga faktor 2,5. Bilaga 03 angav dubbelt. Prova tydliga motdrag och skydd mot upprepning. | Nuvarande regel för lätt träff behöver granskas. Testa sida vid sida i C-07. P-01 föreslår avtagande kroppsliga fördelar. Redovisa påverkan på äldre karaktärer före beslut om migrering. |
+| Utseende | Den gyllene lunden är riktmärke för Kite's End. Varje annat hem får egna material och silhuetter. A-02 fördelar de fyra förlagornas funktion. | Silhuett och spelhandling måste gå att läsa i skugga, på håll och i trängsel med låg grafik. Jämför verkliga spelbilder med A-07. |
+| Godkännande | A–J behålls och K–Q kräver observationer i spel. Fristående 3D-studier är underlag för skala. | En robot kan pröva korrekthet. Endast människor kan visa att en avstickare var lockande eller att samarbetet kändes meningsfullt. |
+
+Vid ändring av en rad, lägg till datum, versionslänk, tidigare avsikt, vad som gick förlorat och ett jämförbart försök. Bevara även misslyckandena.

@@ -36,3 +36,80 @@ Hur många en maskin klarar är okänt tills det har mätts. Inga siffror lovas 
 ## Ordning
 
 Skalningen bevisas med robotspelare innan innehållet byggs. Den går inte att lägga till i efterhand.
+
+## Veyr · Förslag till fortsatt färd
+
+**Status för etapp 1.** T-01–05 är en teknisk plan och provspecifikation för [W-11–12](WORLD.md). Dagens [varld.rs](../karna/src/varld.rs) har 32 m terrängbitar, elva angivna öar, fyra centrum och en yttre avtoning med `VARLD_R = 1450`. [karta.gd](../spel/skript/karta.gd) räknar positioner mot 3 000 m. En större radie skulle lämna både höjdleden, precisionen och de fasta tabellerna olösta. Behåll gamla världars regelversion. Börja med en ny provvärld.
+
+### T-01 · En adress som håller hela vägen hem
+
+Behåll positiv x österut och positiv z söderut. Dela vardera axeln i områden om 1 024 m. Ange området som tecknat 64-bitars heltal och lokal position i millimeter. Lägg till höjd, lager och eventuell instans. Samma adress på kartan ger tre besläktade platser. En fysisk lucka hör till ett bestämt lager och dess förbindelse. Ett flygande objekts hemadress, rörelsebana och aktuella lokala läge är olika uppgifter.
+
+```rust
+// Ett axelsteg i simuleringen. Fel lämnar föregående adress orörd.
+fn advance(area: i64, local_mm: u32, delta_mm: i64) -> Option<(i64, u32)> {
+    const SPAN: i64 = 1_024_000;
+    if i64::from(local_mm) >= SPAN { return None }
+    let next = i64::from(local_mm).checked_add(delta_mm)?;
+    Some((area.checked_add(next.div_euclid(SPAN))?,
+          next.rem_euclid(SPAN) as u32))
+}
+```
+
+Varje sida rymmer 16 ägarceller om 64 m eller 32 terrängbitar om 32 m. Dela lokalt med 64 000 respektive 32 000 för rätt index. Ge skilda lager egna ägare när belastningen kräver det. Jämför först områdesavstånd med bred heltalsaritmetik. Dra ifrån gemensamt origo **före** konvertering till lokala flyttal. Behåll rest för delsteg under en millimeter. Positionspaket, återspelning, vägval, räddningspunkter och kartnålar behöver samma adressformat. Ett nytt nätformat kräver versionsförhandling.
+
+| Utgång och steg i mm | Väntat resultat | Fel som fångas |
+|---|---|---|
+| (0, 0) − 1 | (−1, 1 023 999) | Avrundning mot noll |
+| (−1, 1 023 999) + 1 | (0, 0) | Samma plats ägs två gånger |
+| (7, 250) − 2 048 500 | (4, 1 023 750) | Flera hopp i ett steg |
+| (1 000 000 000, 42) + 1 | (1 000 000 000, 43) | Millimetern försvinner i ett stort flyttal |
+| Största områdesnummer, 1 023 999, steg +1 | Fel, föregående punkt kvar | Omslag till andra sidan världen |
+
+Det finns en ändlig representationsgräns. Ingen sista kust ska byggas in i innehållet. På klienten flyttas origo i hela områden vid ett och samma bildsteg för kamera, fysik, ljud, tyg, partiklar, händer och alla objekt i en interpolation. Räkna hastighet mellan två lägen i samma referenssystem. Testa ett rep med fästena på olika sidor, fallande last, optiskt sikte och samtidig åska under förflyttningen.
+
+### T-02 · Samma terräng oavsett ankomstriktning
+
+1. Beräkna större vattendelare, kustområden och färdleder från frö, generatorversion och regionadress. Handlagda platser i atlasen anger anslutningar, höjdintervall och reserverad yta i samma system. Spara områdets grundversion så att en ny algoritm inte flyttar en befintlig hamn.
+2. En gemensam kant identifieras av det ordnade paret grannadresser. Dela höjdprover, flöde, vägtyp, passage och material. Hörn får gemensam nyckel för fyra områden. För att beräkna lutningen vid gränsen behövs även nästa prov på andra sidan. Varken trådordning, språkval eller antalet inloggade får påverka resultatet.
+3. Härled The High Drift och The Underfold från gemensam relief. Spara en förbindelse med källa, mål, öppningsvillkor, synligt tecken, alternativ väg och säker landning. Kontrollera lednätet för alla vindfaser och när en pelare slocknar. En redan påbörjad återresa får aldrig bli omöjlig.
+4. Filtrera fram en lokal historia enligt W-11. Välj råvaror, näringar, djurspår och vägar som kan upprätthålla den. Kontrollera harmlös flyktväg och minst två sätt vidare innan en bygd godkänns. Logga återkommande kombinationer i provkörningen. Bestäm namn ur den egna kulturens ordlista, behåll plats-ID vid namnändring.
+
+**Motprov.** Låt två processer bygga en och samma kust i omvänd ordning från tom cache. Jämför höjder, normaler, flodmynningar, kartbild, lokala namn och passager. Flyg ned rakt i ett delat hörn. Prova i de fyra kvadranterna, efter omstart och efter cachetömning. En enda spricka som blockerar en last är ett färdfel även om marken ser hel ut.
+
+### T-03 · Endast det som behövs nu
+
+| Avstånd och ansvar | Innehåll | När arbetet ändras |
+|---|---|---|
+| Inom verkan | Servern simulerar kropp, kemi, projektil, grepp, last, stöd och hot. Klienten förutsäger rörelse med samma regler. | Räckvidden inkluderar vad som kan korsa zonen innan nästa säkra uppdatering. En sak utanför kameran kan fortfarande träffa. |
+| På väg in | Förbered höjder, kollision, större nät och aktuella ändringar längs möjlig bana. | Börja minst vid maximal färdhastighet gånger uppmätt 99:e percentil för hämtning och byggtid plus bromssträcka och säkerhetsmarginal. Räkna även på fall, kast, snabb färja och tvär gir. |
+| Horisont och andra lager | Låg detaljgrad, avrinningslinje, ösilhuett, rök, fanor, vind, färjetid och större rörelser. | Uppdatera när tecknet ändras. Skicka inga dolda individpositioner. Prioritera kända resmål och tydliga angreppsvarsel före ornament. |
+| Utom synhåll | Beständig lastbok, ändringar och tidssatta förlopp. Beräkna läge längs led på nytt vid inträde. | Väck vid uppnådd hållpunkt, möte eller ändring av väg. Utse en ansvarig process innan ett möte kan avgöras. |
+
+Använd skilda gränser för inläsning och avlastning så att en spelare på en bro inte växlar fram och tillbaka varje bildruta. Återanvänd geometri. Mät kölängd, minnestopp, missade simuleringssteg, väntan på kollision och senaste stabila mark. Om underlaget uteblir ska resenären få en säker väntpunkt och försöket bokföras som avbrott. Att falla igenom eller tyst flyttas tillbaka är underkänt.
+
+Kartvyn utgår från en vald adress och skala. Visa närmiljö, kända vägar och lodlinje separat. Byt höjd utan att tappa markmålet. Rendera från samma platser och leddata som världen. Spara privata markeringar separat från offentliga förändringar. En vägbeskrivning får aldrig avslöja en annan persons dolda upptäckter.
+
+### T-04 · Orsak, överlämning och världens minne
+
+**Exempel.** En resenär lossar en motvikt på Kite's End. Ett bronslod faller i sitt slutna schakt och drar en hiss från marken. I djupet ser man dammet när bromsen griper. Kedjan är en uppsättning uttalade mekaniska förbindelser. Skada från fredad höjd följer aldrig med. En orelaterad brand på samma kartpunkt stannar i sitt lager.
+
+- Servern ger impulsen en identitet, orsak, starttid, riktning, mål, sista giltiga tid och tillåten verkan enligt S-02. Vid en fördröjd verkan prövas även aktuellt skydd. Ett svar i motsatt riktning får en egen orsak knuten till samma förlopp. Bryt återkoppling vid redan behandlat steg. Upprepad leverans kan aldrig flytta lodet två gånger.
+- Överlämna en bärare tillsammans med passagerare, grepp, vagn och last vid samma simuleringssteg. Avlämnaren föreslår nästa ägare och stegnummer, mottagaren bekräftar underlag, hjärtat bokför ägarbytet. Gamla meddelanden med föråldrad ägarversion får ingen verkan. Återuppta senast bekräftade steg efter krasch.
+- Genererad mark kan försvinna ur minnet. En fälld bro, ett betalt bygge, en förlorad last, ett tämjt djur och en återhämtningstid måste finnas kvar i världens lokala databas. Skriv händelse-ID och utfall tillsammans. Komprimera historik till en ny lägesbild först efter kontroll av ägande och ännu ej utförda följder. Spara bara data som krävs för spelet.
+- Simuleringen följer aktiv världstid enligt G-06. Belägringsvarsel har egen klocka enligt S-06. Prova avstängning mitt i färden, under ett tillfälligt avtal och mellan öppning och nedstigning. Stängda servrar ger aldrig gratis gods eller förlorade hem.
+
+### T-05 · Flytt av gamla världar och mätprotokoll
+
+Behåll den gamla klienten och servern tillsammans. Öppna den äldre världen med rätt version. Stäng eller ta en konsekvent kopia av hela databasen före konvertering. Testa en ny fil med versionsmärkta koordinater, sparade landmärken och äldre föremåls-ID:n. Bevara den besökta kärnan i dess ursprungliga skala där ett byte skulle flytta ett hem. Kring dess gräns behövs en särskilt prövad förbindelse till den nya terrängen. Dokumentera avvikande vägar, konflikter med ny handbyggd geografi och varje påverkad ägare. Välj aldrig tyst en ersättningsplats. Misslyckas kontrollen används originalet med föregående version.
+
+Kör [W-12](WORLD.md) i ny värld och migrerad kopia. Variera nätfri ensamresa, två klienter i motsatt riktning och samtidiga folksamlingar enligt [GOAL](GOAL.md). Avsluta processen före och efter överlämning. Logga lokalt med spelarens medgivande. Redovisa varje kombination av frö, version, maskin och färdsätt.
+
+| Mätning | Underlag som måste finnas med |
+|---|---|
+| Resa | Verkligt avstånd per lager, längsta obrutna etapp, stopp, saknade farleder, sömmar och positionsfel vid återkomst. |
+| Kostnad | Tid per simuleringssteg och bild i median, p95, p99 och värsta fall. CPU, GPU, nät, högsta minne, kvarvarande minne efter återresa och storlek per tusen besökta områden. |
+| Beständighet | Jämför innehav, individer, baser, fartyg, kartmärken, förbindelser och pågående avtal före och efter. Verifiera även export, import och återgång till den äldre kopian. |
+| Upplevelse | Tre resesällskaps vägbeskrivningar, igenkännbara orter, bortvalda mål och faktisk återkomst. En växande mängd genererad mark kan aldrig ensam godkänna W-12. |
+
+Ingen siffra i denna plan är ett uppmätt prestandaresultat.

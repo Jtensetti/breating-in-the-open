@@ -21,3 +21,15 @@
 | Övriga Rust-bibliotek i `Cargo.lock` | MIT, Apache 2.0, BSD-3-Clause (`ed25519-dalek`), Zlib, Unlicense eller Unicode-3.0 |
 
 **Skills för utvecklingen** i `.claude/skills/`: github.com/gamedev-skills/awesome-gamedev-agent-skills. De följer inte med i spelet.
+
+## Veyr · Illustrations- och modellstudier
+
+Följande är framtaget för projektets designarbete. Filerna ligger utanför Godots spelprojekt i `spel/`. De tillför inga externa texturer, typsnitt, ljud eller musik.
+
+| Innehåll | Ursprung och användning |
+|---|---|
+| [Kite's End](docs/art/kites-end.webp), [de fyra rollerna](docs/art/roles.webp), [Pibble och Bellowram](docs/art/bestiary.webp), [de tre lagren](docs/art/layers.webp) | Nya illustrationer skapade med OpenAI:s bildgenerator för denna design. Förlagorna i [ART_DIRECTION](docs/ART_DIRECTION.md) beskriver bildval. Inga resurser från förlagorna ingår. |
+| [Godot-studien](design/veyr-study/), Pibble.glb och TheTuningGate.glb | Egna geometrier och material skapade för Veyr i models.gd och exporterade med Godot 4.8. Inga tredjepartsmodeller eller externa tillägg. |
+| [Modelljämförelsen](docs/art/geometry.webp) | Rendering av projektets båda GLB-filer i Blender, var och en i sin skala. |
+
+Studierna är projektets eget arbetsmaterial. Ingen separat tredjepartslicens eller ny generell distributionslicens har lagts till genom denna etapp.
