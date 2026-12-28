@@ -21,6 +21,7 @@ pub struct Hjarna {
     pub roll: u8, pub mal: Mal, slump: Slump, vag: Vec<Vec2>, vagmal: Vec3, vagt: f32,
     forra: Vec3, fast: f32, sido: f32, sidodir: Vec2, tid: f32, blinka: bool, slot: f32,
     vantar_pa_byte: Option<(u8, f32)>,
+    pending_vent: Option<(u8, Mal, f32)>,
     pub sikte: Vec2, lat: f32, undvek: f32, ge_upp: Vec<(u64, f32)>, puffat: f32, uppehall: f32,
 }
 
@@ -30,7 +31,7 @@ fn duger(behov: El, har: El) -> bool { behov == har || (behov == El::Vatten && h
 
 impl Hjarna {
     pub fn ny(roll: u8, fro: u64) -> Self {
-        Hjarna { roll, vantar_pa_byte: None, mal: Mal::Vila, slump: Slump(fro), vag: vec![], vagmal: Vec3::ZERO, vagt: 0.0, forra: Vec3::ZERO, fast: 0.0, sido: 0.0, sidodir: Vec2::X, tid: 0.0, blinka: false, slot: 0.0, sikte: Vec2::ZERO, lat: 0.0, undvek: 0.0, ge_upp: vec![], puffat: 0.0, uppehall: 0.0 }
+        Hjarna { roll, vantar_pa_byte: None, pending_vent: None, mal: Mal::Vila, slump: Slump(fro), vag: vec![], vagmal: Vec3::ZERO, vagt: 0.0, forra: Vec3::ZERO, fast: 0.0, sido: 0.0, sidodir: Vec2::X, tid: 0.0, blinka: false, slot: 0.0, sikte: Vec2::ZERO, lat: 0.0, undvek: 0.0, ge_upp: vec![], puffat: 0.0, uppehall: 0.0 }
     }
     /// Tänk en gång. `dt` är tiden sedan förra tanken.
     pub fn tank(&mut self, s: &Sinnen, dt: f32) -> Indata {
@@ -56,7 +57,20 @@ impl Hjarna {
         if p.distance(self.forra) > 0.8 { self.forra = p; self.fast = 0.0; } else { self.fast += dt; }
 
         if j.fast != 0 { return self.pa_ryggen(s, i); }
-        if self.undvik(s, &mut i) { return i; }
+        if self.undvik(s, &mut i) {
+            self.pending_vent = None;
+            return i;
+        }
+        // A teammate's movement can arrive before the grip reply. Do not
+        // change handles mid-request. A new order or a closed vent wins.
+        if let Some((handle, order, until)) = self.pending_vent {
+            if order == self.mal && self.tid < until
+                && s.mote.is_some_and(|m| m.oppen() && m.grepp(s.id, p) == Some(crate::mote::Grepp::Ta(handle))) {
+                self.lat = 0.4;
+                return i;
+            }
+            self.pending_vent = None;
+        }
         let arbete = s.mote.is_some_and(|m| m.haller(s.id).is_some() || m.oppen()) || matches!(self.mal, Mal::Grepp(_));
         if arbete && self.samarbeta(s, &mut i, dt) { return i; }
         let mal = self.malpos(s);
@@ -133,7 +147,14 @@ impl Hjarna {
         } else {
             self.lat = 0.4;
             // E växlar. Vänta in svaret, annars släpper nästa tryck greppet igen på ett långsamt nät.
-            if self.slot <= 0.0 { i.knappar |= knapp::ANVAND; self.slot = 0.8; }
+            if self.slot <= 0.0 {
+                i.knappar |= knapp::ANVAND;
+                self.slot = 0.8;
+                if let Some(m) = s.mote && m.oppen()
+                    && let Some(crate::mote::Grepp::Ta(handle)) = m.grepp(s.id, p) {
+                    self.pending_vent = Some((handle, self.mal, self.tid + 1.5));
+                }
+            }
         }
         true
     }
@@ -505,6 +526,67 @@ mod test {
             eprintln!("Orrek RTT {} ticks, extra lag [300,200,100,0] ms: {cleared:?} clear out of 9", down + up);
             assert_eq!(cleared[3], 9, "{cleared:?}");
         }
+    }
+
+    #[test]
+    fn wait_for_the_vent_grip_before_chasing_another_handle() {
+        use crate::mote::{Grepp, Mote};
+        let world = Varld::ny();
+        let arena = Instans::ny(4);
+        let mut vents = Mote::ny(&arena).unwrap();
+        assert!(vents.knaboj(8));
+        let room = Rum::Instans(Box::new(arena));
+        let o = Omgivning { varld: &world, rum: &room, tid: 12., extra: &[],
+            falt: &|_, _| None, borta: &|_| false };
+        let mut j = JagLage { hp: 100., maxhp: 100., ..Default::default() };
+        j.kropp.pos = vents.plats[0] + Vec3::X * 0.6;
+        let closer = [Sedd { id: 2, sort: Sort::Spelare, van: true, fiende: false,
+            r: Rorelse { pos: vents.plats[0], hp: 1., ..Default::default() } }];
+        let decide = |brain: &mut Hjarna, m: &Mote, nearby: &[Sedd]| {
+            brain.tank(&Sinnen { id: 1, mote: Some(m), jag: &j, sedda: nearby, o: &o }, 0.1)
+        };
+        let start = || {
+            let mut brain = Hjarna::ny(1, 5);
+            brain.mal = Mal::Rensa;
+            assert!(decide(&mut brain, &vents, &[]).har(knapp::ANVAND));
+            brain
+        };
+        for winner in [1, 2] {
+            let mut brain = start();
+            let mut server = vents;
+            assert!(server.anvand(winner, j.kropp.pos, Grepp::Ta(0)));
+            // A nearer teammate arrives before the ordered grip confirmation.
+            for _ in 0..10 {
+                let input = decide(&mut brain, &vents, &closer);
+                assert_eq!(input.dir, Vec2::ZERO);
+                assert_eq!(input.knappar, 0);
+            }
+            let next = decide(&mut brain, &server, &closer);
+            assert_eq!(next.dir == Vec2::ZERO, winner == 1);
+            assert!(!next.har(knapp::ANVAND));
+        }
+        let mut brain = start();
+        let retries = (0..20).filter(|_| decide(&mut brain, &vents, &[]).har(knapp::ANVAND)).count();
+        assert_eq!(retries, 1, "retry a lost input, never chatter");
+        let mut brain = start();
+        brain.mal = Mal::Grepp(1);
+        assert_ne!(decide(&mut brain, &vents, &[]).dir, Vec2::ZERO);
+
+        let mut brain = start();
+        let mut closed = vents;
+        if let crate::mote::Vad::Degel(d) = &mut closed.vad { d.oppen = false; }
+        decide(&mut brain, &closed, &[]);
+        assert!(brain.pending_vent.is_none());
+
+        // A ground shock reaching the vent must interrupt the wait.
+        let mut brain = start();
+        let sort = Sort::Slaggfadern;
+        let ring = sort.def().attacker.iter().position(|a| matches!(a.form, Form::Ring { .. })).unwrap();
+        let threat = Sedd { id: 3, sort, fiende: true, van: false,
+            r: Rorelse { pos: j.kropp.pos + Vec3::Z * 3.8, hp: 1.,
+                flaggor: ((ring + 1) as u16) << crate::proto::bitar::ATTACK, fas: 12, ..Default::default() } };
+        assert!(decide(&mut brain, &vents, &[threat]).har(knapp::HOPP));
+        assert!(brain.pending_vent.is_none());
     }
 
     #[test]
