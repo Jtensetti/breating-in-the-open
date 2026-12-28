@@ -15,6 +15,7 @@ use std::path::PathBuf;
 use std::process::{Child, Command, Stdio};
 use std::rc::Rc;
 use std::slice::from_mut;
+use std::sync::atomic::{AtomicU32, Ordering};
 use std::thread;
 use std::time::{Duration, Instant};
 
@@ -26,12 +27,23 @@ const TURNSPIT: u8 = 116;
 const BREADBOARD: u8 = 117;
 const BRIAR_HOOK: u8 = 133;
 
-fn free_port() -> u16 {
-    for _ in 0..32 {
-        let tcp = TcpListener::bind("127.0.0.1:0").unwrap();
-        let port = tcp.local_addr().unwrap().port();
-        if port < 65533 && (port..=port + 2).all(|p| UdpSocket::bind(("0.0.0.0", p)).is_ok()) {
-            return port;
+fn reserve_port() -> (u16, UdpSocket) {
+    // The world needs both TCP and UDP and its worker binds the next UDP
+    // port. Reserve the third port until READY so two copies of this suite
+    // cannot select the same triple between the probe and child startup.
+    // Stay below the usual ephemeral ranges used by the other test clients.
+    static NEXT: AtomicU32 = AtomicU32::new(0);
+    for _ in 0..64 {
+        let slot = std::process::id()
+            .wrapping_mul(97)
+            .wrapping_add(NEXT.fetch_add(1, Ordering::Relaxed))
+            % 4096;
+        let port = 18_000 + 3 * slot as u16;
+        if let Ok(lease) = UdpSocket::bind(("0.0.0.0", port + 2))
+            && TcpListener::bind(("127.0.0.1", port)).is_ok()
+            && (port..=port + 1).all(|p| UdpSocket::bind(("0.0.0.0", p)).is_ok())
+        {
+            return (port, lease);
         }
     }
     panic!("No free ports for the local test server");
@@ -41,9 +53,16 @@ struct Fixture(PathBuf);
 
 impl Fixture {
     fn new() -> Self {
-        let dir = std::env::temp_dir().join(format!("veyr-wayside-{}-{}", std::process::id(), free_port()));
-        std::fs::create_dir(&dir).unwrap();
-        Self(dir)
+        static NEXT: AtomicU32 = AtomicU32::new(0);
+        loop {
+            let id = NEXT.fetch_add(1, Ordering::Relaxed);
+            let dir = std::env::temp_dir().join(format!("veyr-wayside-{}-{id}", std::process::id()));
+            match std::fs::create_dir(&dir) {
+                Ok(()) => return Self(dir),
+                Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => continue,
+                Err(e) => panic!("Could not create fixture directory: {e}"),
+            }
+        }
     }
 
     fn audit(&self) {
@@ -70,7 +89,7 @@ impl Fixture {
                 .unwrap();
             assert_eq!(rows, 1);
         }
-        let port = free_port();
+        let (port, lease) = reserve_port();
         let child = Command::new(env!("CARGO_BIN_EXE_server"))
             .current_dir(&self.0)
             .args(["world", "--with-parent", "--port", &port.to_string(), "--file"])
@@ -93,6 +112,7 @@ impl Fixture {
             .recv_timeout(Duration::from_secs(8))
             .expect("Server startup timed out");
         assert_eq!(ready.unwrap(), Some(format!("READY {port}")));
+        drop(lease);
         server
     }
 }
@@ -152,8 +172,20 @@ fn close_after_walking(dir: f32, steps: usize, distance: std::ops::Range<f32>) {
         assert_eq!(s.id, 1);
         wait(&mut s, "first checkpoint", |s| s.tick >= 30);
         let start = s.jag.kropp.pos;
-        for _ in 0..steps {
-            tick(from_mut(&mut s), Indata { dir: vec2(dir, 0.), ..Default::default() });
+        // A sleeping test thread can miss several simulation ticks. Packetise
+        // each short walk with its release so the node never has to guess
+        // how long the key was held. Four inputs fit its unmerged queue.
+        for first in (0..steps).step_by(3) {
+            let stride = (steps - first).min(3) as u32;
+            s.skicka_var = stride + 1;
+            for _ in 0..stride {
+                s.steg(Indata { dir: vec2(dir, 0.), ..Default::default() });
+            }
+            s.steg(Indata::default());
+            s.skicka_var = 1;
+            thread::sleep(Duration::from_secs_f32(DT * (stride + 1) as f32));
+            s.las();
+            assert!(s.nekad.is_empty(), "Login failed for {}: {}", s.namn, s.nekad);
         }
         // Ground friction decays continuously. Wait for the authoritative body
         // to settle so the last position and the database can match exactly.

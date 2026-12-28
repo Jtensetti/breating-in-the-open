@@ -6,9 +6,10 @@ use karna::session::Session;
 use karna::varld::Varld;
 use karna::{DT, Vec2, vec2};
 use std::net::{TcpListener, UdpSocket};
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
 use std::rc::Rc;
+use std::sync::atomic::{AtomicU32, Ordering};
 use std::time::{Duration, Instant};
 
 struct Varv {
@@ -26,24 +27,46 @@ impl Drop for Varv {
         }
         let _ = self.server.kill();
         let _ = self.server.wait();
-        panic!("egen server avslutades inte");
+        panic!("Local server did not stop within three seconds");
     }
 }
 
-fn fri_port() -> u16 {
-    for _ in 0..32 {
-        let tcp = TcpListener::bind("127.0.0.1:0").unwrap();
-        let p = tcp.local_addr().unwrap().port();
-        if p < 65532 && (p..=p + 2).all(|n| UdpSocket::bind(("0.0.0.0", n)).is_ok()) {
-            return p;
+fn test_dir(scenario: &str) -> PathBuf {
+    for id in 0..100 {
+        let dir = std::env::temp_dir().join(format!("veyr-{scenario}-{}-{id}", std::process::id()));
+        match std::fs::create_dir(&dir) {
+            Ok(()) => return dir,
+            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => continue,
+            Err(e) => panic!("Could not create fixture directory: {e}"),
         }
     }
-    panic!("hittade ingen ledig provport")
+    panic!("Could not allocate a new directory for {scenario}")
+}
+
+fn reserve_ports() -> (u16, UdpSocket) {
+    // macOS may assign consecutive ephemeral TCP ports, but each world
+    // needs its neighbour for the worker. Reserve a third port through
+    // login so other suites can see the claim before the child binds.
+    static NEXT: AtomicU32 = AtomicU32::new(0);
+    for _ in 0..64 {
+        let slot = std::process::id()
+            .wrapping_mul(97)
+            .wrapping_add(NEXT.fetch_add(1, Ordering::Relaxed))
+            % 2048;
+        let p = 10_000 + 3 * slot as u16;
+        if let Ok(lease) = UdpSocket::bind(("0.0.0.0", p + 2))
+            && TcpListener::bind(("127.0.0.1", p)).is_ok()
+            && (p..=p + 1).all(|n| UdpSocket::bind(("0.0.0.0", n)).is_ok())
+        {
+            return (p, lease);
+        }
+    }
+    panic!("Could not find available ports for the test world")
 }
 
 impl Varv {
     fn ny(fil: &Path) -> Self {
-        let p = fri_port();
+        let (p, lease) = reserve_ports();
         let adress = format!("127.0.0.1:{p}");
         let server = Command::new(env!("CARGO_BIN_EXE_server"))
             .args(["varld", "--med-foralder", "--port", &p.to_string(), "--fil"])
@@ -52,6 +75,7 @@ impl Varv {
             &adress, namn, "provvarld", Rc::new(Varld::ny())).unwrap());
         let mut v = Self { server, par };
         v.tills(8., |p| p.iter().all(|s| s.har && s.back.is_some()));
+        drop(lease);
         assert_ne!(v.par[0].id, v.par[1].id);
         v
     }
@@ -61,7 +85,17 @@ impl Varv {
     }
 
     fn steg_par(&mut self, indata: [Indata; 2]) {
-        for (s, i) in self.par.iter_mut().zip(indata) { s.steg(i); }
+        for (s, i) in self.par.iter_mut().zip(indata) {
+            // A bystander can catch a flask and move away before the timeout.
+            if i.knappar & knapp::BRUKA != 0 {
+                let nearby = s.andra.values()
+                    .filter(|g| g.r.pos.distance(s.jag.kropp.pos) < 5.)
+                    .map(|g| (&g.ser.namn, g.ser.sort, g.r.pos))
+                    .collect::<Vec<_>>();
+                eprintln!("{} used a tool at tick {} near {nearby:?}", s.namn, s.tick);
+            }
+            s.steg(i);
+        }
         std::thread::sleep(Duration::from_secs_f32(DT));
         for s in &mut self.par {
             s.las();
@@ -69,13 +103,21 @@ impl Varv {
         }
     }
 
+    #[track_caller]
     fn tills(&mut self, sek: f32, villkor: impl Fn(&[Session; 2]) -> bool) {
         for _ in 0..(sek / DT) as usize {
             self.steg(Vec2::ZERO, 0);
             if villkor(&self.par) { return; }
         }
-        let s = &self.par[0];
-        panic!("tiden gick ut. {:?}, {:?}, {:?}", s.fas, s.jag.kropp.pos, s.back);
+        for s in &self.par {
+            use karna::proto::{Hande, TillKlient};
+            let events = s.ut.iter().filter(|m| matches!(m, TillKlient::Hande(
+                Hande::Puff { .. } | Hande::Stopp { .. } | Hande::Traff { .. }
+            ))).collect::<Vec<_>>();
+            eprintln!("{} tick {} at {:?}, {:?}, kit {:?}, fields {:?}, events {:?}",
+                s.namn, s.tick, s.jag.kropp.pos, s.fas, s.jag.kit, s.falt, events);
+        }
+        panic!("Timed out after {sek}s. Brook state {:?}", self.par[0].back);
     }
 
     fn ga(&mut self, mal: Vec2) {
@@ -94,8 +136,7 @@ impl Varv {
 
 #[test]
 fn tva_spelare_ser_samma_sten_och_samma_slag() {
-    let dir = std::env::temp_dir().join(format!("veyr-kites-end-{}-{}", std::process::id(), fri_port()));
-    std::fs::create_dir(&dir).unwrap();
+    let dir = test_dir("kites-end");
     let fil = dir.join("prov.varld");
     let mut v = Varv::ny(&fil);
     let id = v.par[0].id;
@@ -145,8 +186,7 @@ fn tva_spelare_ser_samma_sten_och_samma_slag() {
 /// Enda indata är rörelse och två tryck på Använd. Ingen bälg eller annan utrustning.
 #[test]
 fn klockan_ringer_med_bara_sten_och_lina() {
-    let dir = std::env::temp_dir().join(format!("veyr-lina-{}-{}", std::process::id(), fri_port()));
-    std::fs::create_dir(&dir).unwrap();
+    let dir = test_dir("rope");
     let mut v = Varv::ny(&dir.join("prov.varld"));
     let id = v.par[0].id;
     let sten = v.par[0].back.unwrap().stenar[2];
@@ -183,8 +223,7 @@ fn klockan_ringer_med_bara_sten_och_lina() {
 #[test]
 fn tva_flaskor_delar_en_skvatt() {
     use karna::kemi::{El, Falt, RUTA};
-    let dir = std::env::temp_dir().join(format!("veyr-flaska-{}-{}", std::process::id(), fri_port()));
-    std::fs::create_dir(&dir).unwrap();
+    let dir = test_dir("flask");
     let mut v = Varv::ny(&dir.join("prov.varld"));
     let vatten = |s: &Session| s.jag.kit.mangd[El::Vatten as usize];
     let blott = |s: &Session| s.falt.iter().filter_map(|(&k, &f)| (f == Falt::Blott).then_some(k)).collect::<Vec<_>>();
@@ -224,8 +263,7 @@ fn tva_flaskor_delar_en_skvatt() {
 #[test]
 fn vatten_och_glod_fran_olika_spelare_ger_flyttbar_anga() {
     use karna::kemi::{El, Falt};
-    let dir = std::env::temp_dir().join(format!("veyr-anga-{}-{}", std::process::id(), fri_port()));
-    std::fs::create_dir(&dir).unwrap();
+    let dir = test_dir("steam");
     let mut v = Varv::ny(&dir.join("prov.varld"));
     let vatten = |s: &Session| s.jag.kit.mangd[El::Vatten as usize];
     let glod = |s: &Session| s.jag.kit.mangd[El::Eld as usize];
