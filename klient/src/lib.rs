@@ -1,6 +1,7 @@
 //! Kopplingen till Godot: tar emot inmatning, kör samma regler som servern och ritar världen.
 mod ljud;
 mod kit;
+mod smedja;
 mod bygg; mod effekter; mod modeller; mod rita; mod terrang;
 use crate::effekter::{Moln, elfarg};
 use crate::rita::*;
@@ -81,7 +82,7 @@ impl Varldsvy {
     /// Ett bildsteg: läs nätet, räkna framåt i fasta steg, rita.
     #[func] fn bild(&mut self, dt: f32, dir: Vector2, yaw: f32, pitch: f32, knappar: i32, kamera: Vector3) {
         self.tid += dt;
-        let Some(mut s) = self.s.take() else { self.landskap(g3(kamera), false, 0.0); self.partikelsteg(dt); return };
+        let Some(mut s) = self.s.take() else { self.landskap(g3(kamera), self.rumsmall >= 0, 0.0); self.partikelsteg(dt); return };
         s.las();
         let ind = Indata { dir: vec2(dir.x, dir.y), yaw, pitch, knappar: knappar as u16 }.tvatta();
         self.sista_ind = ind;
@@ -146,10 +147,23 @@ impl Varldsvy {
         let stenar: VarArray = b.stenar.iter().map(|&p| v3(p).to_variant()).collect();
         vdict!{"stenar"=>&stenar,"vinkel"=>b.vinkel,"slag"=>b.slag as i64,"tid_slag"=>b.tid_slag,"styrka"=>b.styrka,"vikt"=>b.vikt.is_some()}
     }
+    #[func]
+    fn order_nu(&self) -> GString {
+        let Some(s) = &self.s else { return GString::new() };
+        let Some(m) = s.mote.filter(|m| !m.klar) else { return GString::new() };
+        if !s.andra.values().any(|g| g.ser.sort == Sort::Foljare && g.r.hp > 0.0) {
+            return GString::new();
+        }
+        GString::from(match m.utpekad(self.jag.kropp.pos, self.sista_ind.yaw) {
+            Some(k) if m.hand[k] == 0 => "hall",
+            Some(k) if m.hand[k] >> 62 == 1 => "slapp",
+            _ => "fanga",
+        })
+    }
     #[func] fn anvand_nu(&self) -> VarArray {
         let Some(s) = &self.s else { return VarArray::new() }; let p = self.jag.kropp.pos; let mut b: Option<(f32, String, String, i32)> = None;
         let mut prova = |d: f32, k: &str, n: String, x: i32| if b.as_ref().is_none_or(|b| d < b.0) { b = Some((d, k.into(), n, x)); };
-        for g in s.andra.values() { let d = g.r.pos.distance(p) - g.ser.sort.def().r; let n = || if g.ser.namn.is_empty() { String::new() } else { g.ser.namn.clone() }; let so = g.ser.sort; if g.r.hp <= 0.0 { continue; }
+        for g in s.andra.values() { let d = g.r.pos.distance(p) - g.ser.sort.def().r; let n = || if g.ser.namn.is_empty() { String::new() } else { g.ser.namn.clone() }; let so = g.ser.sort; if g.r.hp <= 0.0 && g.r.lage() != Lage::Nere { continue; }
             match so { Sort::Kista if d < 2.0 => prova(d, "oppna", n(), so as i32), Sort::Fro if d < 2.0 => prova(d, "ta_suck", n(), so as i32), Sort::Ledare | Sort::Folk if d < 2.4 => prova(d, "prata", n(), so as i32), Sort::Urandan if d < 3.6 && g.r.flaggor & flagga::STEL != 0 => prova(d, "klattra_upp", n(), so as i32), Sort::Spelare | Sort::Foljare if d < 2.2 && g.r.lage() == Lage::Nere => prova(d, "hjalp_upp", n(), so as i32), q if d < 2.6 && self.jag.rider.is_none() && q.def().rid.is_some() && !matches!(q, Sort::Urandan) => prova(d, "rid", n(), so as i32), _ => {} } }
         if s.mall.is_none() && self.jag.rider.is_none() && self.jag.fast==0 {
             if let Some((key,_))=hiss(p) {
@@ -159,6 +173,11 @@ impl Varldsvy {
             if let Some(key)=s.back.as_ref().and_then(|q|q.val(s.id,p)) {return varray![key,"",-1];}
             if b.is_none() && !s.mer.valt && (p.distance(START)>24. || p.y<322.) && self.ingang(p).is_none() {
                 return varray!["g_valj_folk","",-1];
+            }
+        }
+        if b.as_ref().is_none_or(|b| b.1 != "hjalp_upp") {
+            if let Some(k) = s.mote.and_then(|m| m.val(s.id, p)) {
+                return varray![k, "", -1];
             }
         }
         if b.is_none() { if let Some(m) = self.ingang(p) { return varray!["ga_in", MALLAR[m].namn[0], m as i32]; } if self.jag.rider.is_some() { return varray!["kliv_av", "", -1]; } if matches!(s.rum, Rum::Instans(_)) { return VarArray::new(); } }
@@ -191,6 +210,8 @@ impl Varldsvy {
     #[func] fn provfigur(&self) -> Gd<ArrayMesh> { rita::nat(&kit::nat(0).unwrap()) }
     /// Alla figurer uppställda, för granskning.
     #[func] fn galleri(&mut self, p: Vector3) {
+        if self.s.is_some() { return; }
+        self.rensa_rum();
         let p = g3(p); let f = farg(FOLKFARG[0]);
         let mut x = 0.0;
         for d in 0..5u32 { for n in 0..3 { if d == 0 && n > 0 { continue; } let q = p + vec3(x, 0.0, 0.0); let c = farg(FOLKFARG[((d + n) % 4) as usize]); let c = [c[0], c[1], c[2], hash(d as i32, n as i32 + 3)]; self.grupp(d * 3 + n).lagg(q, 0.0, 1.0, c, [0.0, 0.0, 0.0, 0.0]); self.grupp(100 + d * 3 + n).lagg(q, 0.0, 1.0, c, [0.0, 0.0, 0.0, 0.0]); x += 1.4; } }
@@ -198,9 +219,20 @@ impl Varldsvy {
             self.grupp(*key).lagg(p + vec3(1.35 * i as f32, 0., 4.), 0., 1., [1.;4], [0.;4]);
         }
         // Poser
-        for i in 0..18 { let q = p + vec3(i as f32 * 1.7, 0.0, -5.0); let c = [f[0], f[1], f[2], hash(i, 8)]; let (pose, fl, gang) = if i < 9 { (i as f32, 0.0, if i == 0 { 1.0 } else { 0.6 }) } else { (0.45, 64.0 * (i - 8) as f32, 0.0) }; let e = [1.0, gang, pose, fl]; self.grupp(3).lagg(q, 0.6, 1.0, c, e); self.grupp(103).lagg(q, 0.6, 1.0, c, e); if i == 2 { self.grupp(200).lagg(q, 0.6, 1.0, c, e); } }
+        for i in 0..18 { let q = p + vec3(i as f32 * 1.7, 0.0, -5.0); let c = [f[0], f[1], f[2], hash(i, 8)]; let (pose, fl, gang) = if i < 9 { (i as f32, 0.0, if i == 0 { 1.0 } else { 0.6 }) } else { (0.45, 64.0 * (i - 8) as f32, 0.0) }; let e = [1.0, gang, pose, fl]; self.grupp(3).lagg(q, 0.6, 1.0, c, e); if !matches!(i, 2..=4 | 17) { self.grupp(103).lagg(q, 0.6, 1.0, c, e); } if i == 2 { self.grupp(200).lagg(q, 0.6, 1.0, c, e); } }
         let mut x = 0.0; let mut z = -14.0;
         for i in 5..Sort::ANTAL { let s = Sort::fran(i as u8); let r = s.def().r.max(1.2); if x + r > 46.0 { x = 0.0; z -= 16.0; } x += r + 0.8; self.grupp(300 + i as u32).lagg(p + vec3(x, 0.0, z), 0.4, 1.0, [f[0], f[1], f[2], 0.5], [1.0, 0.5, 0.0, 0.0]); x += r + 0.8; }
+        for g in self.grupper.values_mut() { g.skicka(); }
+    }
+    /// Stillastående jämförelse med K1 och L4. Använd aldrig i en spelsession.
+    #[func] fn gallerirum(&mut self, mall: i32) {
+        if self.s.is_some() { return; }
+        self.rensa_rum();
+        if matches!(mall, 0 | 4) {
+            let i = karna::instans::Instans::ny(mall as usize);
+            self.rumsgolv(&i, 0.);
+            self.visa_grepp(&i);
+        }
         for g in self.grupper.values_mut() { g.skicka(); }
     }
     #[func] fn region_vid(&self, p: Vector3) -> i32 { if p.y > 125.0 || ar_under(p.y) { return -1; } region_vid(vec2(p.x, p.z)).map_or(-1, |r| r as i32) }
@@ -325,7 +357,21 @@ impl Varldsvy {
     /// Himlens öar, Gapets lock och andra saker som alltid syns.
     fn fasta(&mut self) {
         let mat = self.figur_mat.clone().unwrap(); let mut rot = self.rot();
-        let mut lagg = move |n: bygg::Nat, p: Vec3, namn: &str| { let mut g = Grupp::ny(&mut rot, &rita::nat(&n), &mat, true); g.nod.set_name(namn); g.lagg(p, 0.0, 1.0, [1.0, 1.0, 1.0, 0.3], [0.0, 0.0, 200.0, 0.0]); g.skicka(); g.nod.clone().upcast::<Node3D>() };
+        let mut lagg = move |n: bygg::Nat, p: Vec3, namn: &str| {
+            let mut g = Grupp::ny(&mut rot, &rita::nat(&n), &mat, true);
+            g.nod.set_name(namn);
+            // Statiska nät har en känd utbredning. Tomma instanser i bufferten
+            // får inte dra tillbaka avgränsningen till världens nollpunkt.
+            let (mut lo, mut hi) = (Vec3::splat(f32::MAX), Vec3::splat(f32::MIN));
+            for &q in &n.p { lo = lo.min(q); hi = hi.max(q); }
+            if !n.p.is_empty() {
+                let ram = godot::builtin::Aabb::new(v3(p+lo-Vec3::ONE), v3(hi-lo+Vec3::splat(2.)));
+                g.nod.set_custom_aabb(ram);
+            }
+            g.lagg(p, 0.0, 1.0, [1.0, 1.0, 1.0, 0.3], [0.0, 0.0, 200.0, 0.0]);
+            g.skicka();
+            g.nod.clone().upcast::<Node3D>()
+        };
         let mut v = vec![];
         for (i, &(x, z, y, r)) in OAR.iter().enumerate() { v.push(lagg(modeller::o(r, i as i32), vec3(x, y, z), "o"));
             let (mp, mu) = modeller::o_mark(r, i as i32); let mf: Vec<[f32; 4]> = mu.iter().map(|u| terrang::markfarg(Mark::Gras, x + u[0], z + u[1])).collect();
@@ -350,6 +396,9 @@ impl Varldsvy {
     fn rensa_rum(&mut self) { if let Some(mut r) = self.rumsrot.take() { r.queue_free(); } self.vaggar.clear(); self.rumsmall = -1; }
     fn rum(&mut self, s: &Session) {
         let Rum::Instans(i) = &s.rum else { if self.rumsmall >= 0 { self.rensa_rum(); } return };
+        self.rumsgolv(i, s.tid());
+    }
+    fn rumsgolv(&mut self, i: &karna::instans::Instans, tid: f64) {
         if self.rumsmall != i.mall as i32 {
             self.rensa_rum(); self.rumsmall = i.mall as i32;
             let mut rot = Node3D::new_alloc(); let mall = i.mall;
@@ -375,21 +424,23 @@ impl Varldsvy {
                 if matches!(c, b'A' | b'B') { let mut v = bygg::B::ny(); v.f(topp).tapp(vec3(0.0, -6.0, 0.0), (T / 2.0 - 0.02, T / 2.0 - 0.02), (T / 2.0 - 0.02, T / 2.0 - 0.02), 6.0); v.f(0x7fe8d8).mask(bygg::GLOD); for r in 0..4 { v.med(bygg::M4::ry(r as f32 * 1.5708), |b| { b.lada(vec3(0.0, -0.8, T / 2.0), T / 2.0 - 0.3, 0.06, 0.03); }); }
                     let mut g = Grupp::ny(&mut rot, &rita::nat(&v.nat), self.figur_mat.as_ref().unwrap(), true); g.lagg(Vec3::ZERO, 0.0, 1.0, [1.0, 1.0, 1.0, 0.3], [0.0, 0.0, 200.0, 0.0]); g.skicka(); let mut n = g.nod.clone().upcast::<Node3D>(); n.set_position(v3(m)); self.vaggar.push((n, k, j, 0.0)); }
             } }
+            smedja::inred(&mut b, i);
             for (el, p) in i.kallor() { let o = if el == El::Eld { Objekt::Lager } else { Objekt::Askvaxt }; let n = modeller::objekt(o, 1); for q in 0..n.p.len() { b.nat.p.push(n.p[q] * 0.85 + p); b.nat.n.push(n.n[q]); b.nat.f.push(n.f[q]); b.nat.uv.push(n.uv[q]); b.nat.led.push(n.led[q]); } }
             let mut g = Grupp::ny(&mut rot, &rita::nat(&b.nat), self.figur_mat.as_ref().unwrap(), true); g.lagg(Vec3::ZERO, 0.0, 1.0, [1.0, 1.0, 1.0, 0.3], [0.0, 0.0, 200.0, 0.0]); g.skicka();
             let mut m = MeshInstance3D::new_alloc(); m.set_mesh(&rita::yta(&gp, Some(&gn), &gf, None)); m.set_material_override(self.mark_mat.as_ref().unwrap()); rot.add_child(&m);
             if !vp.is_empty() { let mut m = MeshInstance3D::new_alloc(); m.set_mesh(&rita::yta(&vp, None, &vf, None)); m.set_material_override(self.vatten_mat.as_ref().unwrap()); rot.add_child(&m); }
             self.rot().add_child(&rot); self.rumsrot = Some(rot);
         }
-        for (n, k, j, h) in &mut self.vaggar { let mal = i.vagg(*k, *j, s.tid()); *h += (mal - *h) * 0.08; let mut p = n.get_position(); p.y = 0.5 + *h; n.set_position(p); n.set_visible(*h > 0.05); }
+        for (n, k, j, h) in &mut self.vaggar { let mal = i.vagg(*k, *j, tid); *h += (mal - *h) * 0.08; let mut p = n.get_position(); p.y = 0.5 + *h; n.set_position(p); n.set_visible(*h > 0.05); }
     }
 
     // ---- Figurer ----
     fn grupp(&mut self, nyckel: u32) -> &mut Grupp {
         if !self.grupper.contains_key(&nyckel) {
-            let n = kit::nat(nyckel).unwrap_or_else(|| {
+            let n = kit::nat(nyckel).or_else(|| smedja::nat(nyckel)).unwrap_or_else(|| {
+                let niva = nyckel / 1000;
                 let nyckel = nyckel % 1000;
-                match nyckel { 0..=99 => modeller::manniska(nyckel as usize / 3, nyckel as usize % 3), 100..=199 => modeller::vapen((nyckel - 100) as usize / 3, (nyckel - 100) as usize % 3), 200 => modeller::vinge(), 201 => modeller::surfskold(), 202 => modeller::berg(), 203 => modeller::rocka(), _ => modeller::varelse(Sort::fran((nyckel - 300) as u8)) }
+                match nyckel { 0..=99 => modeller::manniska(nyckel as usize / 3, nyckel as usize % 3), 100..=199 => modeller::vapen((nyckel - 100) as usize / 3, (nyckel - 100) as usize % 3), 200 => modeller::vinge(niva), 201 => modeller::surfskold(), 202 => modeller::berg(), 203 => modeller::rocka(), _ => modeller::varelse(Sort::fran((nyckel - 300) as u8)) }
             });
             let mut rot = self.rot(); let g = Grupp::ny(&mut rot, &rita::nat(&n), self.figur_mat.as_ref().unwrap(), true); self.grupper.insert(nyckel, g);
         }
@@ -416,13 +467,14 @@ impl Varldsvy {
         // Håll nere antalet ritgrupper. På långt håll syns inga gradspännen
         // och på medelhåll har redskapen fortfarande sin fulla utformning.
         self.grupp(lod + d * 3 + if lod == 2000 { 0 } else { dn }).lagg(q, yaw, 1.0, farg, egen);
-        if !last && !matches!(lage, Lage::Glid | Lage::Klattra | Lage::Sim) {
+        if !last && fl < 640. && !matches!(lage, Lage::Glid | Lage::Klattra | Lage::Sim) {
             self.grupp(v * 3 + if lod == 2000 { 2100 } else { 100 + vn }).lagg(q, yaw, 1.0, farg, egen);
         }
-        if lage == Lage::Glid && rider.is_none() { self.grupp(200).lagg(q, yaw, 1.0, farg, egen); }
+        if lage == Lage::Glid && rider.is_none() { self.grupp(lod + 200).lagg(q, yaw, 1.0, farg, egen); }
         if lage == Lage::Surf { self.grupp(201).lagg(q, yaw, 1.0, farg, [0.0, 0.0, 200.0, 0.0]); }
     }
     fn figurer(&mut self, s: &Session, dt: f32) {
+        if let Some(m) = s.mote.as_ref() { self.motet(m, dt); }
         let mitt = self.min_pos(); let mut n = 0;
         if let Some(b) = s.back.as_ref().filter(|b| matches!(s.rum, Rum::Varld) && b.pibble.distance_squared(mitt) < 70. * 70.) {
             let (forra, fas, takt) = self.pibble_steg.unwrap_or((b.pibble, 0., 0.));
@@ -449,18 +501,21 @@ impl Varldsvy {
             v.gang += ((fart / 5.4).min(1.8) - v.gang) * (1.0 - (-dt * 9.0).exp()); let skala = (so.def().h / 1.7).max(0.7).sqrt();
             v.fas = (v.fas + dt * (1.1 + fart * 1.75 / skala / skala)) % 6.2832; v.traffad -= dt; v.andas -= dt;
             let lage = g.r.lage(); let mut pose = lage as u8 as f32; let mut fl = (g.r.flaggor & 31) as f32 + if v.traffad > 0.0 { 32.0 } else { 0.0 };
+            let orrek = so == Sort::Slaggfadern && s.mote.as_ref().is_some_and(|m| m.oppen());
+            if orrek { pose = 10.; }
             let boss_kna = so == Sort::Urandan && g.r.flaggor & flagga::STEL != 0; if boss_kna { pose = 9.0; fl -= 16.0; }
             let mut hand = 0.0; let mut prog = 0.0;
             if let Some((a, kvar)) = g.r.attack() { if so == Sort::Spelare || so == Sort::Foljare || so.def().attacker.is_empty() { hand = 1.0 + (a % 3) as f32; prog = 1.0 - (kvar / karna::strid::SLAGTID[a % 3]).clamp(0.0, 1.0); if v.sista_attack != Some(a) { v.slag = 1.0; } } else if let Some(at) = so.def().attacker.get(a) { hand = 4.0; prog = 1.0 - (kvar / at.sikta).clamp(0.0, 1.0); if g.ser.fientlig || matches!(so.def().lag, Lag::Vild) { varn.push((at.form, v.pos, g.r.yaw, prog)); } } v.sista_attack = Some(a); } else { v.sista_attack = None; }
             if g.r.flaggor & bitar::PARERAR != 0 { hand = 5.0; } else if g.r.flaggor & bitar::ATER != 0 { hand = 6.0; } else if v.andas > 0.0 { hand = if v.ut { 8.0 } else { 7.0 }; prog = 1.0 - v.andas / 0.45; }
             if g.ser.rider.is_some() { pose = 8.0; }
             let (p, yaw, fas, gang, dold) = (v.pos, v.yaw, v.fas, v.gang, v.dold); let egen = pose + prog.clamp(0.0, 0.97); let fl = fl + 64.0 * hand; let hp = g.r.hp;
-            if dold || (hp <= 0.0 && !matches!(so, Sort::Spelare | Sort::Foljare)) { continue; }
+            if dold || (hp <= 0.0 && !orrek && !matches!(so, Sort::Spelare | Sort::Foljare)) { continue; }
             n += 1;
             let folk = match g.ser.lag { Lag::Folk(f) => f as usize, _ => 4 };
             let (dr, va, ri) = (g.ser.drakt, g.ser.vapen, g.ser.rider);
             let vild = matches!(so.def().lag, Lag::Vild);
             let bar = s.back.as_ref().is_some_and(|b| b.bar_sten(id));
+            let fl = if self.dra(s.mote.as_ref(), id, p, yaw) { 640. + fl % 64. } else { fl };
             match so {
                 Sort::Spelare | Sort::Foljare => self.person(id, p, yaw, folk, dr, va, egen, fas, gang, fl, lage, ri, 0, bar),
                 Sort::Vakt => self.person(id, p, yaw, folk, Sak::rustning(0, 0, 0).0, Sak::rustning(2, 1, 0).0, egen, fas, gang, fl, lage, None, 0, false),
@@ -490,6 +545,7 @@ impl Varldsvy {
             let pose = if j.rider.is_some() { 8.0 } else { lage as u8 as f32 } + prog.clamp(0.0, 0.97); let fl = (j.st.flaggor() & 31) as f32 + if u.traffad > 0.0 { 32.0 } else { 0.0 } + 64.0 * hand;
             let (yaw, fas, gang, dold) = (u.yaw, u.fas, u.gang, u.dold); self.sista_yaw = yaw;
             let (dr, va) = (s.mer.drakt.map_or(0, |d| d.0), s.mer.vapen.map_or(0, |d| d.0)); let folk = if s.mer.valt { s.mer.folk as usize } else { 4 };
+            let fl = if !dold && self.dra(s.mote.as_ref(), s.id, p, yaw) { 640. + fl % 64. } else { fl };
             if !dold { self.person(s.id, p, yaw, folk, dr, va, pose, fas, gang, fl, lage, j.rider, self.sjal, s.back.as_ref().is_some_and(|b| b.bar_sten(s.id))); }
             if j.st.brand > 0.0 { self.moln.eld(p + Vec3::Y * 0.8, 0.3); }
             // Fotsteg, landning och damm

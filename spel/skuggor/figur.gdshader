@@ -136,14 +136,14 @@ void vertex() {
 		else if (hand == 6) { if (ben == 4) { a = 1.2 + sin(t * 7.0) * 0.12; k = 1.55; ut = -0.25; } }
 		else if (hand == 7) { hv = -0.24 * sin(pr * PI); if (arm) { a = -0.55 * sin(pr * PI); ut = 0.5; k = 0.5; } }
 		else if (hand == 8) { hv = 0.34 * sin(pr * PI); if (arm) { a = -0.8 * sin(pr * PI); ut = 0.35; } }
-		if (hand == 9 && ledad) { lut = 0.0; sank = 0.0; }
-		if (hand == 9 && arm && ledad) {
+		if ((hand == 9 || hand == 10) && ledad) { lut = 0.0; sank = 0.0; }
+		if ((hand == 9 || hand == 10) && arm && ledad) {
 			// Två händer runt en sten 52 cm framför kroppen. Bara när
 			// servern bekräftat bäraren och inget annat grepp tagit över.
 			vec3 e = vec3(sida*0.28,1.078,0.02);
 			vec3 g = vec3(sida*0.319,0.87,0.16);
 			vec3 e1 = vec3(sida*0.24,1.08,0.23);
-			vec3 g1 = vec3(sida*0.114,1.0,0.515);
+			vec3 g1 = hand == 10 ? vec3(sida*0.05,1.04,0.42) : vec3(sida*0.114,1.0,0.515);
 			if (original >= 30) {
 				float w = clamp(dot(p-e,g-e)/dot(g-e,g-e),0.0,1.0);
 				p += mix(e1-e,g1-g,w);
@@ -201,8 +201,17 @@ void vertex() {
 		if (vrid != 0.0) { vridy(p, n, vec3(0.0), vrid); }
 		if (pose > 5.5 && pose < 6.5) { p.y -= 0.22; vridx(p, n, vec3(0.0, 0.62, 0.0), -t * 12.5); }
 		if (pose > 6.5 && pose < 7.5) { vridx(p, n, vec3(0.0), PI * 0.5 - 0.04); p.y += 0.17; }
-		if (pose > 8.5) { p.y -= 3.1; }
+		if (pose > 9.5) { p.y -= 1.15; }
+		else if (pose > 8.5) { p.y -= 3.1; }
 	} else {
+		if (ben == 17) { vridx(p,n,led,-fas); }
+		if (ben == 18) { vridx(p,n,led,kna > 1.5 ? 0.93*(1.0-amp) : kna*1.21*amp); }
+		if (ben == 19) {
+			// Lokal +Z mellan två ändpunkter. Tvärsnittet vrids med linan.
+			float lutning = atan(amp, max(fas,0.0001));
+			p.z *= length(vec2(fas,amp));
+			vridx(p,n,vec3(0.0),lutning);
+		}
 		if (ben == 13) { vridy(p, n, led, t * 0.7); }
 		if (yta == 5) { vec3 v = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz; float h = max(VERTEX.y - 0.5, 0.0); p.xz += (vind * (0.5 + 0.5 * sin(TIME * 1.3 + v.x * 0.2 + VERTEX.y * 0.4)) + vec2(sin(TIME * 2.7 + VERTEX.x * 2.0 + v.z), cos(TIME * 2.3 + VERTEX.z * 2.0)) * 0.35) * 0.018 * h * rorelse; }
 		if (yta == 1 && ben == 6) { p.z += sin(TIME * 3.0) * 0.1; }
@@ -219,6 +228,13 @@ void vertex() {
 		if (sjal == 1) { f = vec3(0.812,0.231,0.165); }
 		else if (sjal == 2) { f = vec3(0.282,0.737,0.878); }
 		else if (sjal == 3) { f = vec3(0.565,0.376,0.792); }
+	}
+	else if (yta == 10) {
+		f = mix(f, vec3(1.0,0.31,0.05),amp);
+		glod = 0.9*smoothstep(0.34,1.0,amp);
+	} else if (yta == 11) {
+		f = mix(f, vec3(0.33,0.94,0.83),amp);
+		glod = 0.18 + 0.25*amp + 0.35*amp*fas;
 	}
 	materialtyp = float(yta);
 	blixt = (fl & 32) != 0 ? 1.0 : 0.0; is_ = frusen ? 1.0 : (fl & 8) != 0 ? 0.35 : 0.0;

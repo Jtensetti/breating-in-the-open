@@ -204,7 +204,7 @@ func _draw() -> void:
 		draw_arc(q, 12, -PI / 2, -PI / 2 + TAU * clampf(j.ork / j.maxork, 0, 1), 32, Color("ff7a5a") if j.trott or j.ork < 20 else Color("b8e85a"), 6, true)
 	# --- Lungorna ---
 	var lx := 60.0
-	var ly := h - 62.0
+	var ly := h - 60.0 - st(12)
 	for i in j.lungor.size():
 		var l: Array = j.lungor[i]
 		var vald: bool = i == j.vald
@@ -216,7 +216,9 @@ func _draw() -> void:
 		ikon(c + Vector2(0, -2), r * 0.62, el, Color(EL[el], 1.0 if l[1] > 0 else 0.45))
 		for k in l[1]: draw_circle(c + Vector2((k - (l[1] - 1) / 2.0) * 9, r - 3), 3.2, LJUS)
 	var kn := "%s %s   %s %s" % [Val.knappnamn("in"), Text.t("a_in"), Val.knappnamn("ut"), Text.t("a_ut")]
-	skriv(Vector2(28, h - 14), kn, 12, Color(LJUS, 0.75))
+	var skyltbredd := inter.get_string_size(kn, 0, -1, st(13)).x
+	ruta(Rect2(18, h - 12 - st(21), skyltbredd + 24, st(21) + 6), Color("10252ccf"), 5)
+	skriv(Vector2(30, h - 10 - st(4)), kn, 13, LJUS)
 	# --- Siktet: visar vad du skulle andas in ---
 	var c := Vector2(w / 2, h / 2)
 	var nu: int = spel.varld.andas_in_nu()
@@ -284,15 +286,21 @@ func _draw() -> void:
 	var gy := y0 + 52.0
 	for m in spel.mer.get("grupp", []):
 		if int(m[0]) == int(j.id): continue
-		skriv(Vector2(26, gy), "● " + str(m[1]), 14, Color("9cc8ff")); gy += 20
+		skriv(Vector2(26, gy), "● " + str(m[1]), 14, Color("9cc8ff")); gy += st(18) + 2
 	# --- Händelser och chatt ---
-	var ry := h - 118.0
+	var ry := ly - 55.0
 	var visa := 7
 	for i in range(rader.size() - 1, -1, -1):
 		var r: Array = rader[i]
 		if r[2] <= 0.0 or visa == 0: break
 		var ff: Color = r[1]; ff.a = clampf(r[2], 0, 1)
-		skriv(Vector2(28, ry), r[0], 14, ff); ry -= 20; visa -= 1
+		var bredd := minf(610.0, w * 0.48)
+		var radhojd := inter.get_multiline_string_size(r[0], HORIZONTAL_ALIGNMENT_LEFT, bredd, st(14)).y
+		var bas := Vector2(28, ry - radhojd + inter.get_ascent(st(14)))
+		if bas.y < gy + 20: break
+		draw_multiline_string_outline(inter, bas, r[0], HORIZONTAL_ALIGNMENT_LEFT, bredd, st(14), -1, 4, Color("07141c", ff.a * 0.86))
+		draw_multiline_string(inter, bas, r[0], HORIZONTAL_ALIGNMENT_LEFT, bredd, st(14), -1, ff)
+		ry -= radhojd + 4; visa -= 1
 	# --- Samtal ---
 	if pratare[2] > 0.0:
 		var s := st(17); var b := minf(680, w - 80)
@@ -330,7 +338,12 @@ func _kompass(c: Vector2, p: Vector3) -> void:
 		draw_colored_polygon(PackedVector2Array([q + Vector2(0, -8), q + Vector2(6, 0), q + Vector2(0, 8), q + Vector2(-6, 0)]), m[1])
 		if m[2]:
 			var namn := "" if riktmarke.is_empty() else str(riktmarke[0]) + " · "
-			skriv(Vector2(q.x, c.y + 28), namn + "%d m" % d.length(), 12, m[1], null, 1)
+			var avstand := "%d m" % d.length()
+			if not riktmarke.is_empty():
+				var dy: float = spel.varld.hojd(m[0].x, m[0].y) - p.y
+				if absf(dy) >= 30.0:
+					avstand += "   " + Text.t("over" if dy > 0 else "under", [roundi(absf(dy))])
+			skriv(Vector2(c.x, c.y + 12 + st(16)), namn + avstand, 13, m[1], null, 1)
 ## Det du är på väg mot: [plats, färg, visa avstånd]
 func _mal() -> Array:
 	if not riktmarke.is_empty(): return [[riktmarke[1], Color("ffe4a0"), true]]

@@ -41,6 +41,8 @@ func _draw() -> void:
 		var by := _pos(tb.byar[i])
 		_diamant(by, 7, BLACK)
 		_diamant(by, 5, Color.WHITE)
+		var justering: Vector2 = [Vector2(43, 16), Vector2(-32, 24), Vector2(8, 24), Vector2(40, 22)][i]
+		_namn(by + justering, Text.BYAR[i], 13, Color.WHITE)
 		var d := _pos(tb.dungeons[i])
 		draw_rect(Rect2(d - Vector2(5, 5), Vector2(10, 10)), BLACK)
 		draw_rect(Rect2(d - Vector2(3, 3), Vector2(6, 6)), GULD)

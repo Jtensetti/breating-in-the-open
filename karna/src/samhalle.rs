@@ -22,6 +22,9 @@ pub struct Samhalle {
     pub gap: bool,
     /// Världen andas ut till denna tid: vapenvila och överflöd.
     pub utandning_till: f64,
+    /// Old Kettle har fått en hel kläpp (true), ett gjutmönster
+    /// (false) eller ingenting i denna cykel.
+    #[serde(default)] pub klapp: Option<bool>,
     pub cykel: u32,
     pub nasta_kvav: f64,
     /// Senaste gången ett visst spelarpar flyttade mätaren, så att två vänner inte kan mata den.
@@ -34,7 +37,7 @@ pub enum Gemensamt { Handel, Dungeon, Raid, Karavanskydd }
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
 pub enum Svek { Drap, Ran, Erovring }
 
-impl Default for Samhalle { fn default() -> Self { Samhalle { par: [28.0, 40.0, 50.0, 50.0, 30.0, 42.0], vindpelare: Default::default(), vackta: [false; 4], gap: false, utandning_till: 0.0, cykel: 1, nasta_kvav: 0.0, nyss: HashMap::new() } } }
+impl Default for Samhalle { fn default() -> Self { Samhalle { par: [28.0, 40.0, 50.0, 50.0, 30.0, 42.0], vindpelare: Default::default(), vackta: [false; 4], gap: false, utandning_till: 0.0, klapp: None, cykel: 1, nasta_kvav: 0.0, nyss: HashMap::new() } } }
 impl Samhalle {
     fn andra(&mut self, a: u8, b: u8, d: f32) { if a != b { let v = &mut self.par[par(a, b)]; *v = (*v + d).clamp(0.0, 100.0); } }
     /// Två spelare gör något bra ihop. Samma par räknas högst tre gånger per dygn, med fallande värde.
@@ -58,7 +61,7 @@ impl Samhalle {
         // Efter utandningen smyger Kvavet tillbaka, en pelare i taget
         if self.utandning_till > 0.0 && nu > self.utandning_till && nu > self.nasta_kvav {
             if let Some(i) = self.vackta.iter().position(|&v| v) { self.vackta[i] = false; self.nasta_kvav = nu + 2.0 * TIMME; }
-            else { self.gap = false; self.utandning_till = 0.0; self.cykel += 1; }
+            else { self.gap = false; self.utandning_till = 0.0; self.cykel += 1; self.klapp = None; }
         }
     }
     pub fn relation(&self, a: u8, b: u8, nu: f64) -> Relation {
@@ -87,6 +90,13 @@ impl Samhalle {
         *q = Vindpelare { agare: Some(bast), angripare: None, tag: 0.0 };
         if let Some(g) = p.agare { self.svek(bast, g, Svek::Erovring); }
         Some((p.agare, bast))
+    }
+    /// En lyckad ny gjutning kan ersätta ett mönster. En annan
+    /// grupps missöde tar aldrig ned en hel kläpp från byns klocka.
+    pub fn aterlamna(&mut self, hel: bool) -> bool {
+        if self.klapp == Some(true) || self.klapp == Some(hel) { return false; }
+        self.klapp = Some(hel);
+        true
     }
     pub fn vack(&mut self, i: usize) -> bool { let ny = !self.vackta[i]; self.vackta[i] = true; if self.vackta == [true; 4] { self.gap = true; } ny }
     pub fn befria(&mut self, nu: f64) { self.utandning_till = nu + 3.0 * DYGN; self.nasta_kvav = self.utandning_till; }

@@ -1,17 +1,25 @@
 # Din första flygtur
 
-Starta **breathing**, skriv ett namn och välj **Spela på den här datorn**. Du börjar på en ö i himlen. Leta efter lägerelden innan du går ut på kanten.
+Skriv ett namn med 2–16 tecken. Använd bokstäver, siffror, bindestreck och enkla mellanslag. Minst ett tecken ska vara en bokstav. Välj **Utseende** om du vill prova en annan sjal. Färgen hör till namnet på den här datorn. Välj **Spela på egen dator** för att skapa en resenär eller fortsätta i din lokala värld med samma namn.
 
-1. Gå fram till elden och tryck **Q**. Titta på lungan. När den visar en låga har du tagit med dig elden.
-2. Sikta på torrt gräs en bit bort och **högerklicka**. Se åt vilket håll elden sprider sig.
-3. Hoppa in i den stigande luften med **mellanslag**. Tryck en gång till i luften för att fälla ut vingen.
-4. När du kan hålla dig uppe, gå till kanten och välj folk. Glid ner mot hembyn. På kartan ser du vart du är på väg.
+Du börjar på **Kite's End** i The High Drift. Prova vad du vill först.
+
+* Följ stigen till bäcken. Titta vem som flyttar stenarna. Med **E** kan du själv ta en sten, lägga ner den eller fästa den i linan vid The Tuning Gate.
+* Leta upp lägerelden. Tryck **Q** nära elden. När en låga syns i lungan har du fått med dig eld. Sikta mot torrt gräs och **högerklicka**. Lägg märke till vinden.
+* Hoppa med **mellanslag** och tryck igen i luften för att fälla ut vingen. Pröva vad som händer ovanför varm luft.
+* Öppna kartan med **M**. Välj ett namn för att visa riktning och avstånd på kompassen. Välj samma namn igen för att ta bort märket. Vill du ha fler ledtrådar kan du slå på **Visa råd och vägvisning** i inställningarna.
 
 **Blåser du bara luft?** Titta vilken lunga som är vald. Byt med **Tab** om du har flera. En tom lunga kan vara användbar när du vill knuffa undan någon eller flytta ett ångmoln.
 
 ## När du landar
 
-Prata med byborna med **E**. Det finns fyra andpelare att väcka. Ta en i taget. Om en fiende är för stark, pröva att ändra marken under den.
+I menyn under **Esc → Välj folk** kan du läsa om de fyra folken. **Välj** öppnar ett sista val där du kan gå tillbaka. När du bekräftar är valet bestående. Det påverkar vilka du kan möta i strid. Du kan resa med andra folk och lära dig använda all utrustning.
+
+Prata med bybor med **E**. Det finns fyra Breath Pillars att väcka. Om en fiende är för stark, pröva att ändra marken under den.
+
+**Tre lager vid Old Kettle.** Landar du på Little Kettle går en hiss ner till byn. Den västra stationen i byn går upp till ön. Den östra stationen går ner till The Flour Vault, där du behöver ha valt folk. Använd **E** vid stationen i vardera änden. Kajen i djupet är fredad inom 12 meter. Utanför kan andra spelare angripa dig. Trycket förseglar hjärtan som markeras med ett snedstreck. När du kommer tillbaka återfår du platsen för hjärtana. Du får själv läka det liv du har förlorat.
+
+**Resa tillsammans.** I **Spela tillsammans** kan du ansluta till en server eller öppna din egen värld. Öppna **I → Folk och grupp** för att bjuda in andra. Vid en ingång till en dungeon eller raid kan du välja om följeslagare ska fylla lediga platser. När en ny grupp går in följer gruppmedlemmar inom 70 meter med i mån av plats. I The Bellfoundry och The Crucible of Kharoven kan du vissla med **V** för att be om hjälp när knappen syns. Tryck **E** en gång för att ta ett grepp och en gång till för att släppa det.
 
 | Om du vill … | Prova att … |
 | --- | --- |
@@ -22,9 +30,9 @@ Prata med byborna med **E**. Det finns fyra andpelare att väcka. Ta en i taget.
 
 ## Mat och utrustning
 
-Öppna väskan med **I**. Vid en lägereld kan du laga soppa av tre bär. Med två bär och en bit malm får du värmande soppa. Byt malmen mot frostglas för svalkande soppa.
+Öppna väskan med **I**. Vid en lägereld kan du laga **Soup** av tre **Berries**. Med två **Berries** och en bit **Ore** får du **Warming Soup**. Byt malmen mot **Frostglass** för **Cooling Soup**.
 
-Gå till en smedja för att tillverka utrustning. Ett streck under bilden betyder enkel, två fin och tre djupsmidd. Du kan byta inriktning genom att byta utrustning. Välj mellan värnets hammare, vävarens stav, vindskyttens spjut och ångkokarens skopa.
+Gå till en smedja för att tillverka utrustning. Ett streck under bilden betyder **Plain**, två **Fine** och tre **Deepforged**. Byt inriktning genom att byta utrustning. Prova en **Ward Hammer**, en **Weaver Staff**, ett **Wind Spear** eller en **Steamer Ladle**.
 
 Öppna **Esc → Fälthandbok** för att se vad djuren, fienderna och byggnaderna heter. På de senare sidorna finns även bilder av motståndare du möter längre fram.
 
@@ -39,7 +47,7 @@ Gå till en smedja för att tillverka utrustning. Ett streck under bilden betyde
 | Byt lunga | Tab | RB |
 | Slå, parera, rulla | Vänster musknapp, F, Ctrl | X, LB, B |
 | Använd, prata, rid | E | Y |
-| Vissla på riddjur | V | Styrkors ned |
+| Vissla på riddjur eller följeslagare | V | Styrkors ned |
 | Surfa på skölden | C | Tryck höger spak |
 | Ät | R | Styrkors upp |
 | Väska och karta | I och M | Styrkors höger och Back |

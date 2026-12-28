@@ -98,14 +98,49 @@ pub fn vapen(v: usize, niva: usize) -> Nat {
     b.med(M4::flytt(vec3(0.0, 1.08, -0.2)).mul(&M4::rx(0.12)), |b| { b.f(0x6b4a35).ror(vec3(0.0, 0.0, 0.03), vec3(0.0, 0.0, -0.02), 0.27, 0.25, 10); b.f(metall).hjul(vec3(0.0, 0.0, 0.0), 0.28, 0.035, 0.03, 10); b.f(0xffffff).mask(TYG).ror(vec3(0.0, 0.0, -0.02), vec3(0.0, 0.0, -0.05), 0.12, 0.06, 6); });
     b.nat
 }
-/// Glidvingen: en segelduk mellan två krökta spröt.
-pub fn vinge() -> Nat {
+/// C2. Varje våd spänns mellan en fast framkant och två ribbor.
+/// Handtaget ligger i spelarens grepp i glidposen, före bålens lutning.
+pub fn vinge(niva: u32) -> Nat {
     let mut b = B::ny();
-    b.kropp();
-    for s in [-1.0f32, 1.0] {
-        for i in 0..5 { let q = |k: usize, t: f32| { let u = k as f32 / 5.0; vec3(1.7 * u * s, 2.25 + (u * 2.0).sin() * 0.22 - t * 0.12, 0.45 - t * (1.0 - u * 0.55) - u * u * 0.25) }; b.f(if i % 2 == 0 { 0xffffff } else { 0xf0e6d2 }); if i % 2 == 0 { b.mask(TYG); } if s > 0.0 { b.duk(q(i, 0.0), q(i + 1, 0.0), q(i + 1, 1.0), q(i, 1.0)); } else { b.duk(q(i, 1.0), q(i + 1, 1.0), q(i + 1, 0.0), q(i, 0.0)); }
-            b.f(0x6b4a35).ror(q(i, 0.0), q(i + 1, 0.0), 0.024, 0.02, 5); }
-        b.f(0x6b4a35).ror(vec3(0.25 * s, 1.75, 0.08), vec3(0.5 * s, 2.36, 0.3), 0.018, 0.018, 5);
+    let (antal,snitt) = match niva { 0 => (8,5), 1 => (6,3), _ => (4,2) };
+    let fjarr = niva >= 2;
+    for s in [-1.0, 1.0] {
+        let q = |i: usize, k: usize| {
+            let u = i as f32 / antal as f32;
+            let v = k as f32 / snitt as f32;
+            let buk = (v * std::f32::consts::PI).sin();
+            let spets = if i % 2 == 1 { 0.065 * v } else { 0. };
+            vec3(s * u * (1.87 + 0.08 * v), 2.22 + 0.14 * buk - 0.14 * u * u - 0.18 * v,
+                0.52 - u * u * 0.4 - v * (1.21 - 0.65 * u) + spets)
+        };
+        b.ben(16, Vec3::ZERO, UTAN);
+        for i in 0..antal {
+            for j in 0..snitt {
+                if j + 1 == snitt && !fjarr { b.f(0xe4c492).mask(TYG); }
+                else { b.f([0xffe7be, 0xf7d8ab][i % 2]).mask(crate::kit::VAV); }
+                b.duk(q(i,j), q(i+1,j), q(i+1,j+1), q(i,j+1));
+                if !fjarr && i % 2 == 0 {
+                    b.f(0x865232).ror(q(i,j), q(i,j+1), 0.012, 0.011, 4);
+                }
+            }
+            b.f(0x8e5330).ror(q(i,0), q(i+1,0), 0.023, 0.018, if fjarr { 4 } else { 6 });
+            if !fjarr && i % 2 == 0 {
+                b.f(0xd99c45).mask(crate::kit::BRONS).klot(q(i,snitt), Vec3::splat(0.028), 0, 0.);
+            }
+        }
+        let g = vec3(s*0.71455, 1.34359, 0.06836);
+        let v = Vec3::Z * 0.165;
+        b.ben(0, Vec3::ZERO, UTAN);
+        b.f(0x62382b).ror(g-v, g+v, 0.034, 0.036, 6);
+        for d in [-1.,1.] {
+            let e = g + v*d;
+            let topp = q(antal/2,0);
+            b.f(0x764331).ror(e, topp, 0.018, 0.025, 5);
+            if !fjarr {
+                b.f(0xdfae64).mask(crate::kit::BRONS).klot(e,Vec3::splat(0.049),if niva == 0 {1} else {0},0.);
+                b.f(0xc89359).ror(e,q(antal,0),0.007,0.008,4);
+            }
+        }
     }
     b.nat
 }

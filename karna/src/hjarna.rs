@@ -14,9 +14,9 @@ use glam::{Vec2, Vec3, vec2};
 
 #[derive(Clone, Debug)]
 pub struct Sedd { pub id: u64, pub sort: Sort, pub fiende: bool, pub van: bool, pub r: Rorelse }
-pub struct Sinnen<'a> { pub jag: &'a JagLage, pub sedda: &'a [Sedd], pub o: &'a Omgivning<'a> }
+pub struct Sinnen<'a> { pub id: u64, pub mote: Option<&'a crate::mote::Mote>, pub jag: &'a JagLage, pub sedda: &'a [Sedd], pub o: &'a Omgivning<'a> }
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub enum Mal { Vila, Folj(u64), Ga(Vec3), /** Ta sig fram till slutet av rummet. */ Rensa, /** Strid vid en plats. */ Hall(Vec3, f32) }
+pub enum Mal { Vila, Folj(u64), Ga(Vec3), /** Ta sig fram till slutet av rummet. */ Rensa, /** Strid vid en plats. */ Hall(Vec3, f32), Grepp(u8), Fanga(u64), Slapp(u64) }
 pub struct Hjarna {
     pub roll: u8, pub mal: Mal, slump: Slump, vag: Vec<Vec2>, vagmal: Vec3, vagt: f32,
     forra: Vec3, fast: f32, sido: f32, sidodir: Vec2, tid: f32, blinka: bool, slot: f32,
@@ -53,6 +53,8 @@ impl Hjarna {
 
         if j.fast != 0 { return self.pa_ryggen(s, i); }
         if self.undvik(s, &mut i) { return i; }
+        let arbete = s.mote.is_some_and(|m| m.haller(s.id).is_some() || m.oppen()) || matches!(self.mal, Mal::Grepp(_));
+        if arbete && self.samarbeta(s, &mut i, dt) { return i; }
         let mal = self.malpos(s);
         if j.hp < j.maxhp * 0.45 && self.laka(s, &mut i, dt) { return i; }
         if self.losa(s, &mut i, dt) { return i; }
@@ -61,6 +63,7 @@ impl Hjarna {
         if resa && self.uppehall >= 0.0 && j.hp < j.maxhp * 0.5 && s.sedda.iter().any(|x| x.fiende && x.r.hp > 0.0 && x.r.pos.distance(p) < 12.0) { self.uppehall = -8.0; }
         if self.uppehall < 0.0 { self.uppehall = (self.uppehall + dt).min(0.0); }
         if !(resa && self.uppehall < 0.0) && self.slass(s, &mut i, dt, mal) { if resa { self.uppehall += dt; if self.uppehall > 12.0 { self.uppehall = -8.0; } } return i; }
+        if !arbete && self.samarbeta(s, &mut i, dt) { return i; }
         if self.uppehall > 0.0 { self.uppehall = (self.uppehall - dt).max(0.0); }
         if j.hp < j.maxhp * 0.75 && j.matt <= 0.0 && j.ater <= 0.0 { i.knappar |= self.tryck(knapp::ATA); }
         if let Some((m, nog)) = mal { if vec2(m.x - p.x, m.z - p.z).length() > nog { self.ga(s, m, &mut i, dt); if p.distance(m) > 14.0 && j.kropp.ork > 35.0 { i.knappar |= knapp::SPRING; } } else { self.lat = 0.5; } } else { self.lat = 0.5; }
@@ -70,8 +73,8 @@ impl Hjarna {
 
     fn malpos(&self, s: &Sinnen) -> Option<(Vec3, f32)> {
         match self.mal {
-            Mal::Vila => None,
-            Mal::Folj(id) => s.sedda.iter().find(|x| x.id == id).map(|x| (x.r.pos, 3.0 + self.roll as f32 * 0.8)),
+            Mal::Vila | Mal::Grepp(_) => None,
+            Mal::Folj(id) | Mal::Fanga(id) | Mal::Slapp(id) => s.sedda.iter().find(|x| x.id == id).map(|x| (x.r.pos, 3.0 + self.roll as f32 * 0.8)),
             Mal::Ga(p) => Some((p, 1.5)),
             Mal::Hall(p, r) => Some((p, r)),
             Mal::Rensa => {
@@ -82,6 +85,53 @@ impl Hjarna {
                 v.first().map(|x| (x.r.pos, 1.8)).or_else(|| if let Rum::Instans(i) = s.o.rum { i.narmaste(p, |c| c == b'T').map(|p| (p, 1.8)) } else { None })
             }
         }
+    }
+
+    /// Människans robot får börja ett arbete. En följeslagare hjälper den som börjat, eller lyder en order.
+    fn samarbeta(&mut self, s: &Sinnen, i: &mut Indata, dt: f32) -> bool {
+        let (Some(m), Rum::Instans(inst)) = (s.mote, s.o.rum) else { return false };
+        if m.klar { return false; }
+        let p = s.jag.kropp.pos;
+        let (haller, behov, foljare) = (m.haller(s.id), m.behov(), s.id >> 62 == 1);
+        if let Mal::Grepp(k) = self.mal {
+            if haller == Some(k) { self.lat = 0.4; return true; }
+            return self.till_plats(s, inst, m.plats[k as usize % m.antal()], i, dt);
+        }
+        if matches!(self.mal, Mal::Slapp(_)) { return false; }
+        if haller.is_some() { self.lat = 0.4; return true; }
+        let borja = match self.mal { Mal::Rensa | Mal::Fanga(_) => true, Mal::Folj(_) => m.spelare_haller(), _ => false };
+        if behov == 0 || !borja { return false; }
+        if m.bunden() && (m.post().distance(p) > 40. || self.vag_till(s, inst, m.post()).is_none()) { return false; }
+        let van = |x: &&Sedd| x.van && x.r.hp > 0.0;
+        // Någon måste ha händerna fria att lossa linan. Annars står alla och bromsar en bunden vagn.
+        let spelare = s.sedda.iter().filter(van).filter(|x| x.sort == Sort::Spelare).count() + usize::from(!foljare);
+        let tak = if m.bunden() { behov.min(spelare.saturating_sub(1)) } else { behov };
+        let narmast = |q: Vec3| s.sedda.iter().filter(van).filter(|x| (x.sort == Sort::Foljare) == foljare && m.haller(x.id).is_none()).all(|x| x.r.pos.distance(q) >= p.distance(q));
+        if m.hallna() < tak {
+            let k = (0..m.antal()).filter(|&k| m.hand[k] == 0 && narmast(m.plats[k])).min_by(|&a, &b| m.plats[a].distance(p).total_cmp(&m.plats[b].distance(p)));
+            if let Some(k) = k && self.till_plats(s, inst, m.plats[k], i, dt) { return true; }
+        }
+        if self.mal == Mal::Rensa && m.bunden() && m.hallna() >= tak && narmast(m.post()) {
+            return self.till_plats(s, inst, m.post(), i, dt);
+        }
+        if matches!(self.mal, Mal::Rensa | Mal::Fanga(_)) && let Some((q, het)) = m.axel() && !matches!(m.vad, crate::mote::Vad::Vagn(v) if v.kilad) {
+            let har = self.har(s, El::Vatten);
+            if het && har { self.skjut(s, El::Vatten, q, 1.2, i, dt); return true; }
+            if !har && self.hamta(s, El::Vatten, i, dt) { return true; }
+        }
+        false
+    }
+    fn till_plats(&mut self, s: &Sinnen, inst: &Instans, q: Vec3, i: &mut Indata, dt: f32) -> bool {
+        let p = s.jag.kropp.pos; let d = vec2(q.x - p.x, q.z - p.z).length();
+        if d > 1.1 {
+            if self.vag_till(s, inst, q).is_none() { return false; }
+            self.ga(s, q, i, dt); if d > 7.0 && s.jag.kropp.ork > 40.0 { i.knappar |= knapp::SPRING; }
+        } else {
+            self.lat = 0.4;
+            // E växlar. Vänta in svaret, annars släpper nästa tryck greppet igen på ett långsamt nät.
+            if self.slot <= 0.0 { i.knappar |= knapp::ANVAND; self.slot = 0.8; }
+        }
+        true
     }
 
     fn undvik(&mut self, s: &Sinnen, i: &mut Indata) -> bool {
@@ -211,7 +261,7 @@ impl Hjarna {
         v.sort_by(|a, b| { let k = |x: &Sedd| x.r.pos.distance(p) - if x.r.flaggor & flagga::FRUSEN != 0 { 9.0 } else { 0.0 } + if self.ge_upp.iter().any(|g| g.0 == x.id) { 60.0 } else { 0.0 }; k(a).total_cmp(&k(b)) });
         let Some(x) = (if let Rum::Instans(inst) = s.o.rum { v.iter().take(6).find(|x| self.vag_till(s, inst, x.r.pos).is_some()) } else { v.first() }) else { return false };
         // Följare lämnar inte sin ledare långt bakom sig
-        if let (Mal::Folj(_), Some((m, _))) = (self.mal, mal) && m.distance(p) > 30.0 { return false; }
+        if let (Mal::Folj(_) | Mal::Fanga(_) | Mal::Slapp(_), Some((m, _))) = (self.mal, mal) && m.distance(p) > 30.0 { return false; }
         if let (Mal::Hall(c, r), true) = (self.mal, true) && x.r.pos.distance(c) > r + 15.0 { return false; }
         if self.fast > 5.0 { self.ge_upp.push((x.id, 6.0)); self.fast = 0.0; }
         let d = x.r.pos.distance(p) - x.sort.def().r;
@@ -255,7 +305,8 @@ impl Hjarna {
     }
 
     fn vag_till(&self, s: &Sinnen, inst: &Instans, m: Vec3) -> Option<Vec<Vec2>> {
-        let sparr: Vec<(i32, i32)> = s.sedda.iter().filter(|x| matches!(x.sort, Sort::Dorr | Sort::Ranka) && x.r.hp > 0.0).map(|x| inst.vid(x.r.pos.x, x.r.pos.z)).collect();
+        let mut sparr: Vec<(i32, i32)> = s.sedda.iter().filter(|x| matches!(x.sort, Sort::Dorr | Sort::Ranka) && x.r.hp > 0.0).map(|x| inst.vid(x.r.pos.x, x.r.pos.z)).collect();
+        if let Some(h) = s.mote.and_then(|m| m.hinder()) { sparr.push(inst.vid(h.x, h.z)); }
         let v = inst.vag(s.jag.kropp.pos, m, s.o.tid, |i, j| sparr.contains(&(i, j)));
         // En vandrande vägg kan stå i vägen just nu men inte om en stund
         v.or_else(|| inst.vag(s.jag.kropp.pos, m, s.o.tid + 30.0, |i, j| sparr.contains(&(i, j))))
@@ -342,7 +393,7 @@ mod test {
         let mut ind = Indata::default(); let mut lava = 0;
         for i in 0..30 * 700 {
             let o = Omgivning { varld: &v, rum: &rum, tid: i as f64 / 30.0, extra: &[], falt: &|_, _| None, borta: &|_| false };
-            if i % 3 == 0 { ind = h.tank(&Sinnen { jag: &j, sedda: &[], o: &o }, 0.1); }
+            if i % 3 == 0 { ind = h.tank(&Sinnen { id: 0, mote: None, jag: &j, sedda: &[], o: &o }, 0.1); }
             let f = fysik(&j); crate::kropp::steg(&mut j.kropp, &f, &ind, &o, false, crate::DT);
             if o.marktyp(j.kropp.pos) == Mark::Lava && j.kropp.lage == Lage::Mark { lava += 1; if lava > 60 { return Err(format!("i lavan vid {}", j.kropp.pos)); } }
             if vec2(j.kropp.pos.x, j.kropp.pos.z).distance(b) < nog { return Ok(i as f32 / 30.0); }

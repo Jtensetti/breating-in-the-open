@@ -4,6 +4,7 @@ extends Node3D
 const Hud := preload("res://skript/hud.gd")
 const Menyer := preload("res://skript/menyer.gd")
 var gard := preload("res://skript/gard.gd").new()
+var sodra := preload("res://skript/sodra.gd").new()
 var fartfilter := ColorRect.new()
 var fartmat := ShaderMaterial.new()
 var senaste := Vector2.ZERO
@@ -80,6 +81,8 @@ func _ready() -> void:
 	kam.make_current()
 	add_child(gard)
 	gard.bygg(varld)
+	add_child(sodra)
+	sodra.bygg(varld)
 	# Endast den tredimensionella bilden passerar filtret. HUD ligger på egen canvas.
 	fartmat.shader = preload("res://skuggor/fart.gdshader")
 	fartfilter.material = fartmat
@@ -254,6 +257,8 @@ func _process(dt: float) -> void:
 	RenderingServer.global_shader_parameter_set("vind",vind)
 	gard.visible = p.y > -1000.0 and forut.get("mall", -1)<0
 	gard.steg(dt,inne and gard.visible,p,tid,vind)
+	sodra.visible = gard.visible and p.y > -300.0
+	sodra.steg(p,tid,varldmer.get("klapp") if inne and sodra.visible else null)
 	var styrka := float(Val.v.get("rorelseoskarpa",0.0)) if fangad() and not Val.v.mindre_rorelse else 0.0
 	var lutning := Vector2(yaw,pitch)
 	var delta := Vector2(wrapf(yaw-senaste.x,-PI,PI),pitch-senaste.y)
@@ -407,12 +412,12 @@ func _ljussatt(dt: float) -> void:
 	elif region == 3: kant = kant.lerp(Color(0.62, 0.58, 0.78) * lerpf(0.3, 1.0, dag), 0.5); topp = topp.lerp(Color(0.24, 0.24, 0.48), 0.4 * dag); moln = 0.85
 	if p.y > 125.0 and mall < 0:
 		dis = 0.00095
-		topp = Color("10192e").lerp(Color("287dcc"), dag)
+		topp = Color("10192e").lerp(Color("1f68ba"), dag)
 		kant = Color("39496d").lerp(Color("d4ecfa"),dag).lerp(Color("ffc788"),gryn*0.8)
 		moln = 0.79
 		amb = Color("7d9dce").lerp(Color("b9cced"),dag)
-		ae = lerpf(0.86,0.53,dag)
-		ens = lerpf(0.44,0.82,dag)
+		ae = lerpf(0.83,0.48,dag)
+		ens = lerpf(0.415,0.665,dag)
 	# Varmt släpljus, svalare skugga. Ändra inte exponering i rummen.
 	if not under and mall<0:
 		sf = sf.lerp(Color("ffb365"),gryn*0.68)

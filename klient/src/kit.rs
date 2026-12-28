@@ -199,8 +199,8 @@ impl<'a> Modell<'a> {
 }
 
 const SJAL: f32 = 6.0;
-const BRONS: f32 = 7.0;
-const VAV: f32 = 8.0;
+pub(super) const BRONS: f32 = 7.0;
+pub(super) const VAV: f32 = 8.0;
 const PALS: f32 = 9.0;
 struct Del {
     ben: i32,
@@ -839,9 +839,13 @@ mod tests {
             let drakter: Vec<_> = (0..15).map(antal).collect();
             let verktyg: Vec<_> = (100..115).map(antal).collect();
             eprintln!("{lod} dräkter {drakter:?}, verktyg {verktyg:?}");
+            let vinge = crate::modeller::vinge(lod / 1000).p.len() / 3;
+            let surf = crate::modeller::surfskold().p.len() / 3;
+            eprintln!("Vinge {vinge}, surfsköld {surf}");
             for d in &drakter {
+                assert!(d + vinge <= budget);
                 for v in &verktyg {
-                    assert!(d + v <= budget);
+                    assert!(d + v + surf <= budget);
                 }
             }
         }

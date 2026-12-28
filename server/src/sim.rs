@@ -2,6 +2,8 @@
 //!
 //! Allt som en varelse gör mot en annan går genom `Effekt`. Finns målet i en annan process
 //! skickas samma effekt dit, så regler ser likadana ut mitt i en ruta och över en gräns.
+mod moten;
+use karna::mote::{Mote, Order, Nytt, SLAPPER};
 use crate::ipc::{Bas, Cell, Op};
 use karna::brus::Slump;
 use karna::data::*;
@@ -54,7 +56,7 @@ impl Effekt { fn ny(mal: u64, av: &Varelse) -> Self { Effekt { mal, av: av.id, p
 pub struct Puff { pub rum: u32, pub pos: Vec3, pub vel: Vec3, pub kvar: f32, pub el: Option<El>, pub av: u64, pub part: Option<Part>, pub sort: Sort, pub skada: f32, pub kraft: f32, pub lakning: f32, pub fien: bool }
 #[derive(Clone, Copy)]
 pub struct F { pub f: Falt, pub till: f64, pub av: Option<Part> }
-pub struct RumI { pub rum: Rum, pub mall: usize, pub klar: bool, pub tom: f32, pub har_haft: bool }
+pub struct RumI { eldar: Vec<moten::Lagereld>, sista_eld: Option<usize>, pub rum: Rum, pub mall: usize, pub klar: bool, pub tom: f32, pub har_haft: bool, pub mote: Option<Mote>, pub order: HashMap<u64, Order>, deltagare: usize }
 
 pub struct Sim {
     pub back: Option<karna::back::Back>, pub beror: Vec<crate::ipc::Beroring>,
@@ -151,7 +153,8 @@ impl Sim {
     /// Kör `f` med omgivningen för en plats.
     pub fn med<R>(&self, rum: u32, p: Vec3, f: impl FnOnce(&Omgivning) -> R) -> R {
         let l = lager(rum, p);
-        let extra = self.nara_hinder(l, p);
+        let mut extra = self.nara_hinder(l, p);
+        if rum != 0 { extra.extend(self.rum.get(&rum).and_then(|r| r.mote).and_then(|m| m.hinder())); }
         let l = faltlager(rum, p);
         let falt = |x: i32, z: i32| self.falt.get(&(l.0, l.1, x, z)).map(|f| f.f);
         let borta = |id: u32| self.borta.contains_key(&id);
@@ -238,6 +241,7 @@ impl Sim {
                 else if let Some(s) = self.spoken.get(&f.mal) { self.eff_ut.push((s.1, f)); }
             }
         }
+        if !self.rum.is_empty() { self.motesteg(); }
         if self.tick % 5 == 0 { self.falt_tick(); }
         if self.tick % 15 == 0 { self.rumsteg(); }
         let doda: Vec<u64> = self.v.iter().filter(|e| e.sp.is_none() && (e.hp <= 0.0 && !e.sort.def().fast || e.liv <= 0.0)).map(|e| e.id).collect();
@@ -288,6 +292,10 @@ impl Sim {
             if k.duns > 17.0 && s.rider.is_none() { let sk = (k.duns - 17.0) * 5.0; e.hp -= sk; self.handelse(e.rum, p, e.id, Hande::Traff { alias: 0, skada: sk as u16, vad: Handelse::Inget, kritisk: false }); if e.hp <= 0.0 && s.nere <= 0.0 { e.hp = 0.0; self.fall(e, &mut s, None); } }
         }
         e.yaw = if e.k.lage == Lage::Klattra { e.k.yaw } else if s.slagvila > 0.0 || ny & (knapp::PARERA | knapp::UT) != 0 { ind.yaw } else { e.k.yaw };
+        if let Some(m) = self.rum.get_mut(&e.rum).and_then(|r| r.mote.as_mut())
+            && m.haller(e.id).is_some() && (last || ny & SLAPPER != 0 || !m.nar(e.id, e.k.pos)) {
+            m.slapp(e.id);
+        }
         // Ur världen: tillbaka upp
         if e.rum == 0 && !ar_under(e.k.pos.y) && e.k.pos.y < -60.0 && !self.varld.gap_oppet.get() { e.k.pos = START; }
         if e.rum == 0 && self.varld.gap_oppet.get() && e.k.pos.y < -45.0 && !ar_under(e.k.pos.y) { let r = vec2(p.x, p.z).clamp_length_max(20.0); e.k.pos = vec3(r.x, UNDER + 120.0, r.y); }
@@ -377,6 +385,7 @@ impl Sim {
         }
         if tryck(ny, forra, knapp::ANVAND) { self.anvand(e, &mut s); }
         if s.lyft > 0.0 { s.lyft -= dt; }
+        if tryck(ny, forra, knapp::VISSLA) && e.rum != 0 && e.spelare() { self.ge_order(e.rum, p, ind.yaw); }
         if tryck(ny, forra, knapp::VISSLA) && s.rider.is_none() && e.rum == 0 && e.strid <= 0.0 && !ar_under(p.y) && let Some(t) = s.mer.tam {
             let q = p + vec3(ind.yaw.cos() * 3.0, 0.5, -ind.yaw.sin() * 3.0);
             let mut m = Varelse::ny(self.nytt_id(), t, 0, q); m.agare = e.id; m.liv = 45.0; self.nytt.push(m);
@@ -483,6 +492,12 @@ impl Sim {
             let ok = match x.s.sort { Sort::Kista | Sort::Fro => d < 2.0 && x.s.hp > 0.0, Sort::Ledare | Sort::Folk => d < 2.6, Sort::Urandan => d < 3.6 && x.s.flaggor & flagga::STEL != 0, Sort::Spelare | Sort::Foljare => d < 2.4 && (nere || x.s.stat.rider.is_some_and(|r| r.def().rid.is_some_and(|r| r.platser > 1))), q => d < 2.8 && q.def().rid.is_some() && x.s.hp > 0.0 };
             if ok && bast.is_none_or(|b| d < b.0) { bast = Some((d, x.s.id, x.s.sort, nere, x.s.flaggor)); }
         });
+        if !bast.is_some_and(|b| b.3) && e.ind.knappar & SLAPPER == 0
+            && let Some(m) = self.rum.get_mut(&e.rum).and_then(|r| r.mote.as_mut())
+            && let Some(g) = m.grepp(e.id, p) {
+            m.anvand(e.id, p, g);
+            return;
+        }
         let Some((_, id, sort, nere, _)) = bast else { return };
         match sort {
             Sort::Urandan => { s.fast = id; }
@@ -507,9 +522,17 @@ impl Sim {
         if avd.is_none() { return; }
         let kvar = self.syn.iter().any(|x| x.s.rum == e.rum && x.s.hp > 0.0 && (x.s.stat.lag == Lag::Kvav && x.s.sort != Sort::Skuggvakt || x.s.sort.knut()));
         if kvar { self.till.push((e.id, TillKlient::Sag { nyckel: "kista_last".into(), arg: vec![] })); return; }
+        if r.mote.is_some_and(|m| !m.klar) {
+            self.till.push((e.id, TillKlient::Sag { nyckel: "kista_vagn".into(), arg: vec![] }));
+            return;
+        }
         let spelare: Vec<u64> = self.syn.iter().filter(|x| x.s.rum == e.rum && x.s.sort == Sort::Spelare).map(|x| x.s.id).collect();
+        let klapp = r.mote.and_then(|m| match m.vad {
+            karna::mote::Vad::Vagn(v) => Some(!v.kilad),
+            _ => None,
+        });
         self.rum.get_mut(&e.rum).unwrap().klar = true;
-        self.op.push(Op::Klarat { mall: mall as u8, spelare });
+        self.op.push(Op::Klarat { mall: mall as u8, spelare, klapp });
         let mut f = Effekt::ny(id, e); f.skada = 1e9; f.knut = true; self.eff.push(f);
     }
 
@@ -529,7 +552,11 @@ impl Sim {
     pub fn vakna(&mut self, e: &mut Varelse, s: &mut Sp) {
         s.nere = 0.0; e.hp = e.maxhp * 0.6; e.st = Default::default(); s.lungor = Default::default(); e.k.vel = Vec3::ZERO; e.k.lage = Lage::Mark; e.k.ork = 100.0;
         if s.mer.duell != 0 { return; }
-        if let Some(r) = self.rum.get(&e.rum) && let Rum::Instans(i) = &r.rum { e.k.pos = i.start + vec3((e.id % 3) as f32 - 1.0, 0.1, 0.0); return; }
+        if let Some(r) = self.rum.get(&e.rum) && let Rum::Instans(i) = &r.rum {
+            let start = r.sista_eld.map_or(i.start, |n| r.eldar[n].pos);
+            e.k.pos = start + vec3((e.id % 3) as f32 - 1.0, 0.1, 0.0);
+            return;
+        }
         let p = e.k.pos;
         if !s.mer.valt || p.y > 125.0 { e.k.pos = START; return; }
         if ar_under(p.y) {
@@ -554,7 +581,7 @@ impl Sim {
         let p = e.k.pos;
         let zon = self.zon(e.rum, p);
         let mut sedda = vec![]; let mut ledare: Option<(f32, u64)> = None;
-        self.nara(e.rum, p, 48.0, |x| {
+        self.nara(e.rum, p, 140.0, |x| {
             if x.s.id == e.id { return; }
             if x.s.sort == Sort::Spelare { let d = x.s.pos.distance(p); if ledare.is_none_or(|l| d < l.0) { ledare = Some((d, x.s.id)); } }
             let van = matches!(x.s.stat.lag, Lag::Folk(_));
@@ -564,11 +591,16 @@ impl Sim {
         let j = e.jaglage();
         let roll = e.sp.as_ref().unwrap().roll;
         let mut t = self.tankar.remove(&e.id).unwrap_or_else(|| Tanke::ny(roll, e.id));
-        t.mal = ledare.map_or(Mal::Vila, |l| Mal::Folj(l.1));
-        e.ind = self.med(e.rum, p, |o| t.tank(&Sinnen { jag: &j, sedda: &sedda, o }, DT * 3.0));
+        let (mote, order) = self.rum.get(&e.rum).map_or((None, None), |r| (r.mote, r.order.get(&e.id).copied()));
+        t.mal = match (order, ledare) {
+            (_, None) => Mal::Vila,
+            (Some(Order::Hall(k)), _) => Mal::Grepp(k),
+            (Some(Order::Fanga), Some(l)) => Mal::Fanga(l.1),
+            (Some(Order::Slapp), Some(l)) => Mal::Slapp(l.1),
+            (None, Some(l)) => Mal::Folj(l.1),
+        };
+        e.ind = self.med(e.rum, p, |o| t.tank(&Sinnen { id: e.id, mote: mote.as_ref(), jag: &j, sedda: &sedda, o }, DT * 3.0));
         self.tankar.insert(e.id, t);
-        // Har man tappat gruppen helt (föll, fastnade) kommer man ikapp
-        if ledare.is_none_or(|l| l.0 > 42.0) && self.tick % 90 == e.id % 90 && let Some(l) = self.syn.iter().find(|x| x.s.rum == e.rum && x.s.sort == Sort::Spelare) { e.k.pos = l.s.pos + vec3(0.5, 0.2, 0.5); }
     }
 
     // ---- Alla andra ----
@@ -578,7 +610,7 @@ impl Sim {
         e.liv -= dt;
         if e.hp <= 0.0 { return; }
         let brand = e.st.ticka(dt);
-        if brand > 0.0 { e.hp -= if d.fast { brand * 1.6 } else { brand }; if e.hp <= 0.0 { let av = e.bidrag.last().map(|b| b.0); self.dog(e, av); return; } }
+        if brand > 0.0 { e.hp -= if d.fast { brand * 1.6 } else { brand }; if e.hp <= 0.0 { if self.knaboj(e) { return; } let av = e.bidrag.last().map(|b| b.0); self.dog(e, av); return; } }
         if e.sparr_st != Tillstand::default() { e.sparr_st.ticka(dt); }
         e.vila = (e.vila - dt).max(0.0); e.vakt = (e.vakt - dt).max(0.0); e.strid = (e.strid - dt).max(0.0);
         if e.oppen > 0.0 {
@@ -747,16 +779,7 @@ impl Sim {
                 self.puffar.push(Puff { rum: e.rum, pos: fran, vel: dir * fart, kvar: 34.0 / fart, el: a.el, av: e.id, part: e.part(), sort: e.sort, skada, kraft: 0.6, lakning: 1.0, fien: true });
                 self.handelse(e.rum, p, e.id, Hande::Skott { fran, dir, fart, el: a.el });
             }
-            Form::Strale { r } => {
-                let dir = vec3(e.yaw.sin(), 0.0, e.yaw.cos());
-                let fran = p + Vec3::Y * 1.4;
-                let mut slut = r;
-                for i in 1..(r as i32) { let q = fran + dir * i as f32; if !self.med(e.rum, q, |o| o.fri_sikt(q - dir, q)) { slut = i as f32; break; } }
-                let mut m = vec![];
-                self.nara(e.rum, p, r, |x| { if x.s.id == e.id { return; } let v = x.s.pos - p; let t = v.dot(dir); if t > 0.0 && t < slut + 0.5 && (v - dir * t).length() < 0.6 + x.s.sort.def().r && (x.s.pos.y - p.y).abs() < 3.0 { m.push(x.s.id); } });
-                for id in m { let mut f = Effekt::ny(id, e); f.skada = skada; f.el = a.el; f.knuff = dir * 5.0; self.eff.push(f); }
-                self.handelse(e.rum, p, e.id, Hande::Strale { fran, till: fran + dir * slut });
-            }
+            Form::Strale { r } => self.strale(e, a, r, skada),
             form => {
                 let mut m = vec![];
                 self.nara(e.rum, p, 22.0, |x| if x.s.id != e.id && x.s.hp > 0.0 && i_form(form, p, e.yaw, x.s.pos, x.s.sort.def().r) && (matches!(x.s.sort, Sort::Ranka) || x.s.sort.knut() || fiender(e.stat.lag, e.stat.part.as_ref(), x.s.stat.lag, x.s.stat.part.as_ref(), z, &self.par)) { m.push((x.s.id, (x.s.pos - p).normalize_or(Vec3::X))); });
@@ -788,6 +811,7 @@ impl Sim {
                 self.ljud(u);
                 return false;
             }
+            if u.rum != 0 && let Some(el) = u.el && self.mote_element(u.rum, fran, u.pos, 1.15, el) { self.ljud(u); return false; }
             let (mark, vat, vagg) = self.med(u.rum, u.pos, |o| (o.mark(u.pos), o.vatten(u.pos), !o.fri_sikt(fran, u.pos + u.vel.normalize_or_zero() * 0.6)));
             if !vagg && u.rum == 0 && u.el == Some(El::Luft)
                 && u.pos.distance_squared(karna::back::AXEL) < 3. * 3. {
@@ -850,6 +874,7 @@ impl Sim {
         }
         // På knä tar den ingen skada. Nu är det banden som räknas, inte slagen.
         if e.sort == Sort::Urandan && e.oppen > 0.0 { return; }
+        if e.sort.boss() && self.rum.get(&e.rum).and_then(|r| r.mote).is_some_and(|m| m.oppen()) { return; }
         let mut faktor = 1.0;
         if let Some(b) = e.sparr && e.sort != Sort::Urandan {
             let m = knutmaterial(b);
@@ -884,6 +909,7 @@ impl Sim {
         if f.kraft > 0.0 || skada > 1.0 || u.vad != Handelse::Brand { self.handelse(e.rum, p, e.id, Hande::Traff { alias: 0, skada: skada.max(0.0) as u16, vad: u.vad, kritisk: f.tyngd >= 2.0 || u.vad == Handelse::Kross }); }
         if e.hp <= 0.0 {
             if e.sort == Sort::Urandan { e.hp = 1.0; e.oppen = 18.0; e.attack = None; e.sparr = Some(e.knutar); e.sparr_st = Default::default(); return; }
+            if self.knaboj(e) { return; }
             self.dog(e, Some(f.av));
         }
     }
@@ -939,6 +965,10 @@ impl Sim {
     fn lyft(&mut self, e: &mut Varelse, f: &Effekt) {
         match e.sort {
             Sort::Spelare | Sort::Foljare => { let mut s = e.sp.take().unwrap(); if s.nere > 0.0 { s.nere = 0.0; e.hp = e.maxhp * 0.4; e.k.lage = Lage::Mark; self.handelse(e.rum, e.k.pos, e.id, Hande::Traff { alias: 0, skada: 0, vad: Handelse::Anga, kritisk: false }); } e.sp = Some(s); }
+            Sort::Ledare if e.nr == 0 && self.saml.klapp.is_some() => {
+                let nyckel = if self.saml.klapp == Some(true) { "tal_klapp_hel" } else { "tal_klapp_monster" };
+                self.till.push((f.av, TillKlient::Tal { vem: e.stat.namn.clone(), nyckel: nyckel.into() }));
+            }
             Sort::Ledare | Sort::Folk => { let n = self.slump.n(3); let nyckel = format!("tal_{}_{}", if e.sort == Sort::Ledare { "ledare" } else { "folk" }, if e.sort == Sort::Ledare { e.nr as usize } else { (e.nr as usize % 5) * 3 + n }); self.till.push((f.av, TillKlient::Tal { vem: e.stat.namn.clone(), nyckel })); }
             // En infrusen suck måste tinas först
             Sort::Fro => if e.nr % 3 != 1 || e.hp <= 0.0 { self.op.push(Op::Suck { id: f.av, nr: e.nr }); } else { self.till.push((f.av, TillKlient::Sag { nyckel: "suck_frusen".into(), arg: vec![] })); },
@@ -976,8 +1006,9 @@ impl Sim {
         let i = Instans::ny(mall);
         let start = i.start;
         let antal = (n + fyll).max(1) as f32;
-        let fynd = i.fynd();
-        self.rum.insert(rum, RumI { rum: Rum::Instans(Box::new(i)), mall, klar: false, tom: 0.0, har_haft: false });
+        let fynd = i.fynd(); let mote = Mote::ny(&i);
+        let eldar = if mote.is_some() { moten::Lagereld::i_rum(&i) } else { vec![] };
+        self.rum.insert(rum, RumI { eldar, sista_eld: None, rum: Rum::Instans(Box::new(i)), mall, klar: false, tom: 0.0, har_haft: false, mote, order: HashMap::new(), deltagare: antal as usize });
         for f in fynd {
             let mut e = Varelse::ny(self.nytt_id(), f.sort, rum, f.pos);
             e.avd = f.avdelning;
@@ -1011,6 +1042,7 @@ impl Sim {
             let r = self.rum.get_mut(&rum).unwrap();
             r.har_haft |= spelare;
             r.tom = if spelare { 0.0 } else { r.tom + 0.5 };
+            if spelare && !r.eldar.is_empty() { self.sakra_eld(rum, &kvar); }
         }
     }
     pub fn stang_rum(&mut self, rum: u32) {

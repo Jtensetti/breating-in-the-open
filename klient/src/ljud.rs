@@ -38,6 +38,18 @@ fn recept(namn: &str) -> Vec<Lager> {
         "tung" => vec![brus(0.0, 0.002, 0.09, 1.0, 1800.0, 400.0, 0.4), ton(0.0, 0.002, 0.24, 1.0, 160.0, 42.0, 0.12, 0.3), klang(0.0, 0.3, 0.2, 760.0)],
         "bruten" => vec![klang(0.0, 1.4, 0.4, 523.0), klang(0.09, 1.3, 0.36, 659.0), klang(0.18, 1.3, 0.34, 784.0), klang(0.27, 1.6, 0.36, 1046.0), brus(0.0, 0.05, 0.7, 0.4, 900.0, 4000.0, 0.5)],
         "fall" => vec![brus(0.0, 0.005, 0.5, 1.0, 700.0, 90.0, 0.5), ton(0.0, 0.003, 0.4, 0.9, 90.0, 34.0, 0.2, 0.2), gnister(0.1, 0.4, 0.4, 60.0)],
+        "sprucken" => vec![
+            brus(0.,0.001,0.11,0.37,1800.,260.,0.35),
+            ton(0.,0.003,0.32,0.34,130.,114.,0.,0.),
+            klang(0.,0.66,0.31,283.), klang(0.,0.54,0.25,297.),
+            brus(0.081,0.001,0.18,0.25,3900.,1500.,0.18),
+        ],
+        "gjuten" => vec![
+            brus(0.,0.001,0.075,0.28,3000.,590.,0.12),
+            klang(0.,4.7,0.36,103.), klang(0.,4.1,0.30,206.),
+            klang(0.,3.6,0.24,207.3), klang(0.,2.8,0.14,248.),
+            klang(0.,1.47,0.13,429.), klang(0.,0.82,0.14,689.),
+        ],
         "klang" => {
             // Inharmoniska deltoner, med den ljusa kanten först och långsammare avklingning i godset.
             let mut v = vec![brus(0.0, 0.001, 0.055, 0.22, 4000., 900., 0.16)];
@@ -65,7 +77,7 @@ fn recept(namn: &str) -> Vec<Lager> {
         _ => vec![],
     }
 }
-pub const NAMN: [&str; 34] = ["klang", "puff_luft", "puff_eld", "puff_vatten", "puff_kold", "puff_blixt", "skott", "strale", "kross", "frys", "blixt", "anga", "knuff", "dov", "traff", "tung", "bruten", "fall", "ring", "jag_faller", "dog", "andas_in", "andas_tomt", "svep", "landar", "vinge", "steg", "nej", "klick", "stort", "fynd", "suck", "bjuden", "tal"];
+pub const NAMN: [&str; 36] = ["sprucken", "gjuten", "klang", "puff_luft", "puff_eld", "puff_vatten", "puff_kold", "puff_blixt", "skott", "strale", "kross", "frys", "blixt", "anga", "knuff", "dov", "traff", "tung", "bruten", "fall", "ring", "jag_faller", "dog", "andas_in", "andas_tomt", "svep", "landar", "vinge", "steg", "nej", "klick", "stort", "fynd", "suck", "bjuden", "tal"];
 
 fn synt(l: &[Lager]) -> Vec<f32> {
     let slut = l.iter().map(|x| x.start + x.a + x.d * 5.0).fold(0.0, f32::max).min(4.0);
@@ -77,7 +89,7 @@ fn synt(l: &[Lager]) -> Vec<f32> {
             let g = |a: f32, b: f32, s: f32| b + (a - b) * (-t / s).exp();
             ut[k] += e * match x.sort {
                 Sort::Brus(a, c, q) => { let r = f.steg(b.n(), g(a, c, x.a + x.d * 0.6), q); r.1 * 1.5 + r.0 * 0.25 }
-                Sort::Ton(a, c, s, o) => { fas = (fas + g(a, c, s * 0.5) / HZ).fract(); let v = fas * TAU; v.sin() + o * (0.5 * (2.0 * v).sin() + 0.33 * (3.0 * v).sin() + 0.2 * (5.0 * v).sin()) }
+                Sort::Ton(a, c, s, o) => { let hz = if s > 0.0 { g(a, c, s * 0.5) } else { c }; fas = (fas + hz / HZ).fract(); let v = fas * TAU; v.sin() + o * (0.5 * (2.0 * v).sin() + 0.33 * (3.0 * v).sin() + 0.2 * (5.0 * v).sin()) }
                 Sort::Klang(h) => [(1.0, 1.0, 1.0), (2.76, 0.45, 0.6), (5.4, 0.22, 0.35), (8.9, 0.1, 0.2)].iter().map(|(m, s, d)| (t * h * m * TAU).sin() * s * (-t / (x.d * d)).exp()).sum(),
                 Sort::Gnister(n) => { if (b.n() + 1.0) * 0.5 < n / HZ { kvar = 1.0; } kvar *= 0.86; kvar * b.n() * 1.6 }
             };
@@ -164,7 +176,7 @@ mod test {
     use super::*;
     #[test]
     fn alla_ljud_hors_och_skaver_inte() {
-        for n in NAMN { let v = synt(&recept(n)); let m = v.iter().fold(0.0f32, |a, b| a.max(b.abs())); assert!(m > 0.1 && m <= 1.0, "{n}: {m}"); assert!(v.last().unwrap().abs() < 0.02, "{n} klipps av"); }
+        for n in NAMN { let v = synt(&recept(n)); assert!(v.iter().all(|x| x.is_finite()), "{n} har ogiltiga värden"); let m = v.iter().fold(0.0f32, |a, b| a.max(b.abs())); assert!(m > 0.1 && m <= 1.0, "{n}: {m}"); assert!(v.last().unwrap().abs() < 0.02, "{n} klipps av"); }
         for i in 0..MUSIK { let v = musik(i); let m = v.iter().map(|x| x[0].abs()).fold(0.0f32, f32::max); assert!(m > 0.2 && m <= 1.0 && v.iter().all(|x| x[0].is_finite()), "musik {i}: {m}"); let hopp = (v[0][0] - v[v.len() - 1][0]).abs(); assert!(hopp < 0.25, "skarv i musik {i}: {hopp}"); }
     }
 }

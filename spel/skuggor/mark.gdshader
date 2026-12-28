@@ -14,6 +14,8 @@ void fragment() {
 	vec3 nv = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	float brant = 1.0 - smoothstep(0.62, 0.8, nv.y);
 	f = mix(f, f * (0.84 + 0.24 * brus(vec2(varld.y * 1.3 + stor * 3.0, 0.5))), brant);
+	float strand = smoothstep(328.0,330.0,varld.y)*(1.-smoothstep(330.,332.,varld.y));
+	f *= mix(vec3(1.),mix(vec3(0.68,0.80,0.96),vec3(0.99,0.97,1.),smoothstep(0.2,0.79,stor)),strand);
 	ALBEDO = lin(f);
 	float glod = COLOR.a;
 	float puls = 0.75 + 0.25 * sin(TIME * 0.9 + varld.x * 0.4 + brus(varld.xz * 0.5) * 6.0);

@@ -21,7 +21,7 @@ pub struct Granne { pub ser: Ser, pub r: Rorelse, pub sedd_ms: u64, pub fart: Ve
 pub struct Session {
     sock: UdpSocket, hjarta: SocketAddr, pub namn: String, nyckel: String, start: Instant, slump: Slump,
     vag: Vec<Vag>, pub fas: Fas, senast_lage: u64, forsok: u64,
-    pub back: Option<crate::back::Back>, pub id: u64, pub jag: JagLage, pub har: bool, pub mer: JagMer, pub vmer: VarldMer,
+    pub back: Option<crate::back::Back>, pub mote: Option<crate::mote::Mote>, pub id: u64, pub jag: JagLage, pub har: bool, pub mer: JagMer, pub vmer: VarldMer,
     pub andra: HashMap<u64, Granne>, pub falt: HashMap<(i32, i32), Falt>, pub borta: HashSet<u32>,
     pub varld: Rc<Varld>, pub rum: Rum, pub mall: Option<u8>, tid0: f64, tidms: u64, pub tempo: f64,
     seq: u32, ack: u32, pub tick: u32, historik: VecDeque<Indata>, pub ut: Vec<TillKlient>, pub nekad: String,
@@ -37,7 +37,7 @@ impl Session {
         sock.set_nonblocking(true)?;
         let mut s = Session {
             sock, hjarta, namn: namn.into(), nyckel: nyckel.into(), start: Instant::now(), slump: Slump(slumpfro()), vag: vec![], fas: Fas::Loggar, senast_lage: 0, forsok: 0,
-            back: None, id: 0, jag: Default::default(), har: false, mer: Default::default(), vmer: Default::default(), andra: HashMap::new(), falt: HashMap::new(), borta: HashSet::new(), varld, rum: Rum::Varld, mall: None,
+            back: None, mote: None, id: 0, jag: Default::default(), har: false, mer: Default::default(), vmer: Default::default(), andra: HashMap::new(), falt: HashMap::new(), borta: HashSet::new(), varld, rum: Rum::Varld, mall: None,
             tid0: 0.0, tidms: 0, tempo: 1.0, seq: 0, ack: 0, tick: 0, historik: VecDeque::new(), ut: vec![], nekad: String::new(), dalig_in: None, dalig_ut: None, byten: 0, omlogg: 0, bytes_in: 0, max_tyst: 0, skicka_var: 1, osant: 0,
         };
         s.logga_in();
@@ -103,6 +103,7 @@ impl Session {
     fn meddelande(&mut self, nu: u64, token: u64, m: TillKlient) {
         let senast = self.vag.last().is_some_and(|v| v.lank.token == token);
         match m {
+            TillKlient::Mote(m) => if senast { self.mote = Some(*m); },
             TillKlient::Back(b) => if senast { self.back = Some(b); },
             TillKlient::Valkommen { id, adress, token } => { self.id = id; self.vag.clear(); self.anslut(&adress, token); self.fas = Fas::Kopplar; self.tick = 0; self.andra.clear(); self.falt.clear(); }
             TillKlient::Flytta { adress, token } => if senast { self.byten += 1; self.anslut(&adress, token); }
@@ -117,7 +118,7 @@ impl Session {
             TillKlient::RensaFalt => if senast { self.falt.clear(); },
             TillKlient::Falt(f) => if senast { for (x, z, v) in f { match v { Some(n) => { self.falt.insert((x, z), Falt::fran(n)); } None => { self.falt.remove(&(x, z)); } } } }
             TillKlient::Fallda(f) => for (id, b) in f { if b { self.borta.insert(id); } else { self.borta.remove(&id); } }
-            TillKlient::Instans(m) => { self.mall = m; self.rum = match m { Some(m) => Rum::Instans(Box::new(Instans::ny(m as usize))), None => Rum::Varld }; self.falt.clear(); self.andra.clear(); self.ut.push(TillKlient::Instans(m)); }
+            TillKlient::Instans(m) => if senast { self.mote = None; self.mall = m; self.rum = match m { Some(m) => Rum::Instans(Box::new(Instans::ny(m as usize))), None => Rum::Varld }; self.falt.clear(); self.andra.clear(); self.ut.push(TillKlient::Instans(m)); }
             TillKlient::Jag(j) => { self.mer = (*j).clone(); self.ut.push(TillKlient::Jag(j)); }
             TillKlient::Varlden(v) => if senast {
                 self.varld.gap_oppet.set(v.gap);
@@ -157,7 +158,7 @@ impl Session {
         if let (Some(d), SocketAddr::V4(v)) = (&mut self.dalig_ut, a) { let mut q = v.ip().octets().to_vec(); q.extend(v.port().to_le_bytes()); q.extend(p); d.in_(nu, q); } else { let _ = self.sock.send_to(&p, a); }
     }
     pub fn omgivning<'a>(&'a self, extra: &'a [Hinder], falt: &'a dyn Fn(i32, i32) -> Option<Falt>, borta: &'a dyn Fn(u32) -> bool) -> Omgivning<'a> { Omgivning { varld: &self.varld, rum: &self.rum, tid: self.tid(), extra, falt, borta } }
-    pub fn hinder(&self) -> Vec<Hinder> { self.andra.values().filter(|g| g.r.hp > 0.0).filter_map(|g| hinder_av(g.ser.sort, g.r.pos, g.r.yaw)).collect() }
+    pub fn hinder(&self) -> Vec<Hinder> { self.andra.values().filter(|g| g.r.hp > 0.0).filter_map(|g| hinder_av(g.ser.sort, g.r.pos, g.r.yaw)).chain(self.mote.and_then(|m| m.hinder())).collect() }
     /// Var jag är just nu, enligt samma regler som servern men utan att vänta på svaret.
     pub fn forutsag(&self) -> JagLage {
         let mut j = self.jag;
@@ -177,6 +178,6 @@ impl Session {
         let sedda: Vec<Sedd> = self.andra.values().map(|g| Sedd { id: g.ser.id, sort: g.ser.sort, fiende: g.ser.fientlig, van: matches!(g.ser.sort, crate::data::Sort::Spelare | crate::data::Sort::Foljare) && !g.ser.fientlig, r: g.r }).collect();
         let extra = self.hinder();
         let (f, b) = (|x: i32, z: i32| self.falt.get(&(x, z)).copied(), |id: u32| self.borta.contains(&id));
-        h.tank(&Sinnen { jag: &self.jag, sedda: &sedda, o: &self.omgivning(&extra, &f, &b) }, dt)
+        h.tank(&Sinnen { id: self.id, mote: self.mote.as_ref(), jag: &self.jag, sedda: &sedda, o: &self.omgivning(&extra, &f, &b) }, dt)
     }
 }

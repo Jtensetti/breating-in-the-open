@@ -93,11 +93,34 @@ impl B {
     }
     /// Platt ring eller hjul runt z-axeln.
     pub fn hjul(&mut self, m: Vec3, r: f32, tj: f32, bredd: f32, n: usize) -> &mut Self {
-        for i in 0..n { let (a, b) = (i as f32 / n as f32 * 6.2832, (i + 1) as f32 / n as f32 * 6.2832); let q = |a: f32, r: f32, z: f32| m + vec3(a.cos() * r, a.sin() * r, z);
+        for i in 0..n {
+            let vinkel = |k: usize| (k % n) as f32 * std::f32::consts::TAU / n as f32;
+            let (a, b) = (vinkel(i + 1), vinkel(i));
+            let q = |a: f32, r: f32, z: f32| m + vec3(a.cos() * r, a.sin() * r, z);
             self.fyr(q(a, r, bredd), q(b, r, bredd), q(b, r, -bredd), q(a, r, -bredd)); self.fyr(q(b, r - tj, bredd), q(a, r - tj, bredd), q(a, r - tj, -bredd), q(b, r - tj, -bredd));
             self.fyr(q(a, r - tj, bredd), q(b, r - tj, bredd), q(b, r, bredd), q(a, r, bredd)); self.fyr(q(b, r - tj, -bredd), q(a, r - tj, -bredd), q(a, r, -bredd), q(b, r, -bredd)); }
         self
     }
     /// Tunn duk som syns från båda håll.
     pub fn duk(&mut self, a: Vec3, b: Vec3, c: Vec3, d: Vec3) -> &mut Self { self.fyr(a, b, c, d); self.fyr(d, c, b, a); self }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn hjulets_utsidor_vander_utat() {
+        let mut b = B::ny();
+        b.hjul(Vec3::ZERO, 1., 0.2, 0.1, 16);
+        let m = &b.nat;
+        for i in (0..m.p.len()).step_by(3) {
+            let p = (m.p[i] + m.p[i+1] + m.p[i+2]) / 3.;
+            let n = m.n[i];
+            let sida = if n.z.abs() > 0.5 { p.z * n.z } else {
+                let v = vec3(p.x,p.y,0.);
+                n.dot(v) * (v.length()-0.9)
+            };
+            assert!(sida > 0., "Felvänd yta vid {p}");
+        }
+    }
 }

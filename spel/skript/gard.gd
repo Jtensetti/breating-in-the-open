@@ -23,11 +23,30 @@ var slag := -1
 var blad := CPUParticles3D.new()
 var sken := OmniLight3D.new()
 
+# Ett veck längs mittnerven ger två olika reflexer när lövet vänder i vinden.
+# Samma sex trianglar används i kronan, på stigen och av lövregnet.
+func _lov(langd := 1.0, bredd := 1.0) -> ArrayMesh:
+	var yta := SurfaceTool.new()
+	yta.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for sida in [-1.0,1.0]:
+		var fot := Vector3(-1,0,0)
+		var kant := Vector3(-0.41,0.12,sida*0.94)
+		var rygg := Vector3(-0.1,0.71,0)
+		var falt := Vector3(0.48,-0.05,sida*0.68)
+		var spets := Vector3(1.0,0.04,0)
+		var punkter := [fot,kant,rygg,rygg,kant,falt,rygg,falt,spets]
+		if sida < 0: punkter.reverse()
+		for q in punkter: yta.add_vertex(Basis(X,0.84 if langd < 1.0 else 0.0)*(q*Vector3(langd,bredd,bredd)))
+	yta.generate_normals()
+	yta.index()
+	return yta.commit()
+
 func _form(namn: String) -> Mesh:
 	if former.has(namn): return former[namn]
 	var form: Mesh
 	match namn:
 		"box": form = BoxMesh.new()
+		"lov": form = _lov()
 		"klot", "sten":
 			var m := SphereMesh.new()
 			m.radial_segments = 8 if namn == "klot" else 6
@@ -129,8 +148,9 @@ func trad(nr: int) -> void:
 				var bladpos := gren+v*f(0.88,1.64)*sqrt(1.0-h*h)+Y*h
 				var vrid := Basis(Y,k*2.2)*Basis(Z,f(-0.79,0.8))
 				var c := ton.lerp(Color("b34119"),clampf(0.22-h*0.44+f(-0.4,0.35),0.0,0.74))
-				bit("sten",bladpos,Vector3(f(0.24,0.55),0.13,f(0.23,0.51)),c,vrid,1,0.12)
-				if k % 2 == 0: bit("box",bladpos+v*0.42,Vector3(0.22,0.026,0.14),c,vrid,1,0.17)
+				bit("lov",bladpos,Vector3(f(0.34,0.65),0.19,f(0.21,0.38)),c,vrid,1,0.12)
+				bit("lov",bladpos+v*0.32,Vector3(0.27,0.072,0.13),c,vrid*Basis(X,0.62)*Basis(Y,0.95),1,0.17)
+				if k % 2 == 0: bit("lov",bladpos+v*0.45-Y*0.14,Vector3(0.24,0.075,0.14),ton,vrid*Basis(Y,1.46),1,0.17)
 
 func hus() -> void:
 	bit("rund",Y*1.75,Vector3(2.42,3.6,2.42),STONE)
@@ -145,6 +165,13 @@ func hus() -> void:
 		var sill := 1.27 if i > 0 else 0.0
 		bit("box",d*2.37+Y*(1.15+sill*0.5),Vector3(w*2.,2.3-sill,0.19),SHADE,b)
 		bit("box",d*2.46+Y*(1.15+sill*0.5),Vector3(w*1.74,2.16-sill,0.08),BLUE if i==0 else Color("382f3e"),b)
+		# Mörkt lunettfönster, fem solstrålar och en eklist ovanför varje öppning.
+		bit("rund",d*2.425+Y*2.21,Vector3(w*0.92,0.08,w*0.9),Color("343540"),b*Basis(X,PI/2))
+		for j in 5:
+			var v := (j+1)*PI/6
+			var nedre := d*2.49+Y*2.22
+			stav(nedre,nedre+(b.x*cos(v)+Y*sin(v))*w*0.94,0.022,BRASS,"stav",2)
+		bit("box",d*2.49+Y*2.22,Vector3(1.96*w,0.093,0.115),SHADE,b)
 		for j in 11:
 			var t := j*PI/10.
 			bit("box",d*2.43+b.x*(cos(t)*w)+Y*(2.25+sin(t)*w),Vector3(0.19,w*0.37,0.23),IVORY,b*Basis(Z,t))
@@ -156,7 +183,12 @@ func hus() -> void:
 			bit("box",d*2.5+Y*1.17,Vector3(1.39,0.17,0.41),SHADE,b)
 			for k in 9:
 				bit("sten",d*2.65+b.x*f(-0.58,0.58)+Y*f(1.22,1.45),Vector3(0.16,0.18,0.18),Color("ca4131") if k%3==0 else Color("678441"))
-		else: ring(d*2.55+b.x*0.32+Y*1.07,0.12,BRASS,Basis(X,PI/2))
+		else:
+			ring(d*2.55+b.x*0.32+Y*1.07,0.12,BRASS,b*Basis(X,PI/2))
+			for j in 5:
+				bit("box",d*2.505+b.x*(j-2.0)*0.243+Y*1.12,Vector3(0.014,2.1,0.012),Color("1a4550"),b)
+			for h in [0.24,1.96]:
+				bit("box",d*2.52-b.x*0.37+Y*h,Vector3(0.59,0.059,0.045),BRASS,b,2)
 	bit("spets",Y*4.44,Vector3(3.28,2.17,3.28),SHADE)
 	for j in 8:
 		var r := 3.2-j*0.39
@@ -186,6 +218,12 @@ func _faste() -> void:
 		stav(boj-Y*0.23,spets,0.31,IVORY,"spets")
 		for h in [0.08,0.55,2.45]:
 			stav(fot.lerp(kna,h/2.53),fot.lerp(kna,(h+0.14)/2.53),0.59-h*0.08,BRASS,"stav",2)
+		for side in [-1,1]:
+			var band: Vector3 = Z*side
+			stav(fot.lerp(kna,0.245)+band*0.53,kna+band*0.36,0.042,BRASS,"gren",2)
+			stav(kna+band*0.36,boj+band*0.265,0.035,BRASS,"gren",2)
+			bit("box",kna+band*0.39,Vector3(0.36,0.36,0.089),BLUE,Basis(Z,PI/4))
+			bit("box",kna+band*0.442,Vector3(0.2,0.2,0.03),BRASS,Basis(Z,PI/4),2)
 		for h in [0.18,0.33]:
 			bit("rund",fot+Y*h,Vector3(0.72-h*0.2,0.23,0.72-h*0.2),STONE)
 		ring(boj,0.32,BRASS,Basis(Z,-s*0.28))
@@ -317,13 +355,15 @@ func _strand() -> void:
 			var q := p+radie(j*2.4)*f(0.15,0.54)
 			var h := f(0.15,0.38)
 			var c := [IVORY,IVORY,Color("eca632"),Color("dc4b30")][i%4] as Color
-			bit("sten",q+Y*0.11,Vector3(0.24,0.14,0.15),Color("69904a"),Basis(Y,j),1,0.08)
+			for t in 3:
+				bit("lov",q+Y*h*0.38,Vector3(0.225,0.072,0.1),Color("578442"),Basis(Y,j+t*2.39)*Basis(Z,h*1.5),1,0.08)
 			for k in 4:
-				bit("sten",q+Y*h+radie(k*PI/2)*0.054,Vector3(0.06,0.03,0.054),c,Basis(Z,0.23),1,0.06)
+				var bladvinkel := k*PI/2+j*1.1
+				bit("lov",q+Y*h+radie(bladvinkel)*0.055,Vector3(0.076,0.031,0.063),c,Basis(Y,-bladvinkel)*Basis(Z,0.31),1,0.06)
 			bit("sten",q+Y*(h+0.017),Vector3(0.044,0.038,0.044),BRASS,Basis.IDENTITY,1,0.06)
 	for i in 380:
 		var p := Vector3(f(104,123),330.082,f(292,323))
-		if absf(p.z-307)>1.65: bit("box",p,Vector3(0.113,0.013,0.073),BRASS.lerp(TILE,f(0,1)),Basis(Y,f(0,6)))
+		if absf(p.z-307)>1.65: bit("lov",p,Vector3(0.068,0.014,0.037),BRASS.lerp(TILE,f(0,1)),Basis(Y,f(0,6)))
 	bygg_del("Blommor",68,false)
 
 func _schakt() -> void:
@@ -384,7 +424,7 @@ func bygg(v: Varldsvy) -> void:
 	blad.position = Vector3(115,334,306)
 	blad.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
 	blad.emission_box_extents = Vector3(12,2,13)
-	blad.amount = 152
+	blad.amount = 108
 	blad.lifetime = 7.0
 	blad.preprocess = 4.0
 	blad.gravity = Vector3(0,-0.43,0)
@@ -394,14 +434,20 @@ func bygg(v: Varldsvy) -> void:
 	blad.initial_velocity_max = 0.52
 	blad.angular_velocity_min = -109
 	blad.angular_velocity_max = 144
-	var lov := QuadMesh.new()
-	lov.size = Vector2(0.126,0.068)
-	var mat := _metall(Color("ffc449"),0.87,0.0)
-	mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	# Mått i meter direkt i nätet. Billboards ignorerar annars partikelns skala.
+	var lov := _lov(0.064,0.038)
+	blad.scale_amount_min = 0.63
+	blad.scale_amount_max = 1.15
+	blad.angle_min = -170.0
+	blad.angle_max = 170.0
+	var mat := _metall(Color("ef9f32"),0.87,0.0)
+	mat.distance_fade_mode = BaseMaterial3D.DISTANCE_FADE_PIXEL_DITHER
+	mat.distance_fade_min_distance = 1.15
+	mat.distance_fade_max_distance = 2.5
 	mat.emission_enabled = true
 	mat.emission = Color("c36714")
-	mat.emission_energy_multiplier = 0.29
-	lov.material = mat
+	mat.emission_energy_multiplier = 0.11
+	lov.surface_set_material(0,mat)
 	blad.mesh = lov
 
 func steg(dt: float, inne: bool, p: Vector3, tid: float, vind: Vector2) -> void:

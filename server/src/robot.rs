@@ -86,7 +86,18 @@ fn rumprov() -> bool {
     for r in &mut rs { r.h.mal = Mal::Rensa; r.mottaget.clear(); }
     let t = Instant::now(); let mut sist = Instant::now(); let mut doda = 0; let mut nere = vec![false; n];
     let tyst = flagga("--tyst");
+    let visa_arbete = flagga("--arbete");
+    let mut arbete = None;
     let klar = vanta(&mut rs, tal("--tid", 300.0), |rs| {
+        if visa_arbete && let Some(m) = rs[0].s.mote {
+            let foljare = m.hand.iter().filter(|id| **id >> 62 == 1).count();
+            let kilad = matches!(m.vad, karna::mote::Vad::Vagn(v) if v.kilad);
+            let ny = (m.hallna(), foljare, m.behov(), m.bunden(), kilad, m.klar);
+            if arbete != Some(ny) {
+                println!("  {} s, {} grepp ({} av följe), behov {}, bunden {}, kilad {}, fri {}", t.elapsed().as_secs(), ny.0, ny.1, ny.2, ny.3, ny.4, ny.5);
+                arbete = Some(ny);
+            }
+        }
         for (i, r) in rs.iter_mut().enumerate() {
             let ner = r.s.jag.nere > 0.0; if ner && !nere[i] { doda += 1; } nere[i] = ner;
             // När allt är löst: fram till kistan och öppna

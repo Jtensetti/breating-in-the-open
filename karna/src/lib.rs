@@ -9,6 +9,7 @@ pub mod hjarna;
 pub mod instans;
 pub mod kemi;
 pub mod kropp;
+pub mod mote;
 pub mod nat;
 pub mod proto;
 pub mod samhalle;

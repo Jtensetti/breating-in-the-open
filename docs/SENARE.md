@@ -19,3 +19,13 @@ Distribution och officiell drift följer efter mål 1. Plattformsarbetet för en
 ## Etapp 4 · korta filmsekvenser
 
 Jonatans förslag den 28 december 2026. Håll sekvenserna få och möjliga att lämna. Utvärdera [ComfyUI](https://github.com/comfy-org/comfyui) för visuella arbetsflöden och [ACE-Step 1.5](https://github.com/ACE-Music/ACE-Step-1.5) för originalmusik. Pröva först vilka ögonblick som verkligen vinner på ett kamerabyte. Kontrollera rättigheter och resursbehov innan vi väljer modeller. En spelare som hoppar över ska få samma tillstånd och samma handlingsutrymme som den som tittar. Ingen av tjänsterna får krävas för att spela.
+
+## Etapp 4 · reflektioner, ljus och läsbarhet
+
+På förslag den 28 december 2026 väljer vi tre jämförelser i motorn.
+
+* Prova plana reflektioner på Leths vattenspeglar och på det lugna vattnet vid Kite's End. Avgränsa den extra kamerans räckvidd. Mät även vad en spelare som tittar längs vattenytan ser.
+* Prova bloom på glödande brons, ugnsöppningar och schaktens lampor. Läs av handtag och varningar i motljus. Undanta gränssnittet från effekten.
+* Prova volymetriskt ljus där sol når ångan i The Bellfoundry och där schaktet släpper in ljus i The Flour Vault. Bevara sikten mot nästa säkra yta.
+
+Jämför identiska spelvyer i rörelse med effekterna av och på. Mät median, 95:e percentil och minne på varje målplattform och granska kantfel. Kraven gäller även när ett grafikkort saknar stöd för en effekt. Försöken är öppna. Procedurplacering med MultiMesh, materialens egenljus, ljuskällor, väder och dygnsljus hör redan hemma i etapp 2.

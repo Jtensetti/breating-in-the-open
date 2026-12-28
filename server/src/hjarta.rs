@@ -324,7 +324,7 @@ impl Hjarta {
     }
     fn sag_varlden(&mut self) {
         let nu = self.tid();
-        let v = VarldMer { par: self.saml.par.map(|p| p.floor()), vindpelare: self.saml.vindpelare, vackta: self.saml.vackta, gap: self.saml.gap, utandning: nu < self.saml.utandning_till, overmakt: self.saml.overmakt(), cykel: self.saml.cykel, baser: self.baser.iter().map(|b| (b.klan, b.namn.clone(), b.pos, b.skydd.belagring.filter(|x| nu < x.slut))).collect(), inloggade: self.kar.values().filter(|k| k.inne).count() as u32 };
+        let v = VarldMer { klapp: self.saml.klapp, par: self.saml.par.map(|p| p.floor()), vindpelare: self.saml.vindpelare, vackta: self.saml.vackta, gap: self.saml.gap, utandning: nu < self.saml.utandning_till, overmakt: self.saml.overmakt(), cykel: self.saml.cykel, baser: self.baser.iter().map(|b| (b.klan, b.namn.clone(), b.pos, b.skydd.belagring.filter(|x| nu < x.slut))).collect(), inloggade: self.kar.values().filter(|k| k.inne).count() as u32 };
         let s = Samhalle { nyss: HashMap::new(), ..self.saml.clone() };
         for n in self.noder.values() { n.ror.skicka(&FranHjarta::Samhalle(Box::new(s.clone()), Box::new(v.clone()))); }
     }
@@ -353,7 +353,14 @@ impl Hjarta {
             }
             Op::Tamjd { id, sort } => { if !sort.def().rid.is_some_and(|r| r.tam) { return false; } if let Some(k) = self.kar.get_mut(&id) { k.d.mer.tam = Some(sort); k.andrad = true; self.sag(id, "tamjd", &[&(sort as u8).to_string()]); } true }
             Op::Dod { offer, av, zon } => { if self.bok.gjord(nr) || !self.bok.flytta(nr, "död", &[]) { return false; } self.dod(offer, av, zon, nu); true }
-            Op::Klarat { mall, spelare } => { if !self.bok.flytta(nr, "klarat", &[]) { return false; } self.klarat(mall as usize, spelare, nu); true }
+            Op::Klarat { mall, spelare, klapp } => {
+                if !self.bok.flytta(nr, "klarat", &[]) { return false; }
+                if mall == 0 && let Some(hel) = klapp && self.saml.aterlamna(hel) {
+                    for &id in &spelare { self.sag(id, if hel { "klapp_hel" } else { "klapp_monster" }, &[]); }
+                }
+                self.klarat(mall as usize, spelare, nu);
+                true
+            }
             Op::VagnSlut { vagn: v, av } => self.vagn_slut(nr, v, av, nu),
             Op::ByggeHp { klan, id, hp, av } => {
                 let Some(b) = self.baser.iter_mut().find(|b| b.klan == klan) else { return false };
@@ -628,6 +635,35 @@ fn ohex<const N: usize>(s: &str) -> Option<[u8; N]> { if s.len() != N * 2 || !s.
 #[cfg(test)]
 mod test {
     use super::*;
+    #[test]
+    fn gjuteriets_verkan_sparas_en_gang_och_bestaar_cykeln_ut() {
+        let mut h = Hjarta::ny(crate::val(0, ":memory:".into())).unwrap();
+        h.lagg_kar(7, Data::default());
+        let fynd = |hel| Op::Klarat { mall: 0, spelare: vec![7], klapp: Some(hel) };
+        assert!(h.gor(11, fynd(false)));
+        assert_eq!(h.saml.klapp, Some(false));
+        let pengar = h.bok.har(7, Sak::Bris);
+        assert!(pengar > 0);
+        h.spola();
+        // Samma händelse kan komma om efter en omkoppling.
+        assert!(!h.gor(11, fynd(true)));
+        assert_eq!(h.saml.klapp, Some(false));
+        assert_eq!(h.bok.har(7, Sak::Bris), pengar);
+        assert!(h.gor(12, fynd(true)));
+        assert!(h.gor(13, fynd(false)));
+        assert_eq!(h.kar[&7].d.mer.fron, 2);
+        h.spola();
+        let data = h.bok.las("samhalle").unwrap();
+        let mut s: Samhalle = serde_json::from_str(&data).unwrap();
+        assert_eq!(s.klapp, Some(true));
+        s.befria(0.);
+        s.ticka(4. * DYGN, 1.);
+        assert_eq!((s.cykel, s.klapp), (2, None));
+        let mut gammal: serde_json::Value = serde_json::from_str(&data).unwrap();
+        gammal.as_object_mut().unwrap().remove("klapp");
+        let s: Samhalle = serde_json::from_value(gammal).unwrap();
+        assert_eq!(s.klapp, None);
+    }
     #[test]
     fn egen_tid_for_den_lokala_varlden() {
         let nu = 1_800_000_123.25;

@@ -65,7 +65,7 @@ use Form::*;
 const KLOR: &[Attack] = &[a(Kon { r: 2.3, halv: 0.9 }, 9.0, 0.45, 1.5, 2.0)];
 const KLUBBA: &[Attack] = &[a(Kon { r: 3.6, halv: 1.1 }, 22.0, 0.8, 1.9, 3.0), a(Cirkel { r: 4.2 }, 18.0, 1.0, 3.5, 3.2)];
 const SPOTT: &[Attack] = &[ae(Skott { fart: 15.0 }, 10.0, 0.6, 2.4, 20.0, El::Vatten)];
-const STRALE: &[Attack] = &[ae(Strale { r: 26.0 }, 26.0, 1.4, 3.0, 26.0, El::Eld)];
+const STRALE: &[Attack] = &[ae(Strale { r: 26.0 }, 26.0, 1.5, 3.0, 26.0, El::Eld)];
 const HUGG: &[Attack] = &[a(Kon { r: 2.7, halv: 1.0 }, 14.0, 0.4, 1.2, 2.3)];
 const STAMP: &[Attack] = &[a(Ring { r: 11.0 }, 24.0, 1.1, 3.2, 8.0), a(Kon { r: 7.0, halv: 0.9 }, 30.0, 1.0, 2.8, 6.0)];
 const fn rid(tam: bool, hjalp: u8, ga: f32, spring: f32, hopp: f32, sits: f32) -> Rid { Rid { tam, hjalp, ga, spring, hopp, simmar: false, glider: false, ramm: 0.0, sits, platser: 1, ork: 0.0 } }

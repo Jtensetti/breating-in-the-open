@@ -2,6 +2,8 @@ extends Node
 ## Prov och bilder. Körs med: godot --path spel -- <läge> [nyckel=värde …]
 var spel: Node3D
 var val := {}
+var resprov := false
+var flygbild := false
 var hort := {}   # nycklar servern sagt sedan sist
 func handelse(h: Dictionary) -> void:
 	if h.typ == "sag": hort[h.nyckel] = true
@@ -18,8 +20,10 @@ func _ready() -> void:
 		"lek": lek.call_deferred()
 		"titta": titta.call_deferred()
 		"klient": klientprov.call_deferred()
+		"resa": resa.call_deferred()
 		"genomspelning": genomspelning.call_deferred()
 func bild(namn: String) -> void:
+	if resprov and (DisplayServer.get_name() == "headless" or not val.has("ut")): return
 	# Utan grafikkort är det ritandet som tar tid. Därför ritas bara bilderna strax före varje kort.
 	RenderingServer.render_loop_enabled = true
 	for i in 4: await RenderingServer.frame_post_draw
@@ -37,9 +41,7 @@ func meny() -> void:
 func bilder() -> void:
 	spel.menyer.stang_allt()
 	spel.menyer.visible = false
-	if val.has("galleri"):
-		var g := Vector3(112, 330.05, 318)
-		spel.varld.galleri(g + Vector3(-9, 0, 6))
+	var rum := -2
 	for r in FileAccess.get_file_as_string(val.lista).split("\n", false):
 		var d := r.split(" ", false)   # namn x y z  mx my mz  klocka
 		var f := []
@@ -48,7 +50,14 @@ func bilder() -> void:
 		spel.skarm_ljus = 1.0
 		var fr := Vector3(f[0], f[1], f[2])
 		var ti := Vector3(f[3], f[4], f[5])
-		if d.size() > 8:   # y relativt marken
+		var motiv := int(d[8].trim_prefix("rum=")) if d.size() > 8 and d[8].begins_with("rum=") else -1
+		if motiv != rum and val.has("galleri"):
+			if motiv >= 0:
+				spel.varld.gallerirum(motiv)
+			else:
+				spel.varld.galleri(Vector3(103, 330.05, 324))
+			rum = motiv
+		if d.size() > 8 and motiv < 0:   # y relativt marken
 			fr.y += maxf(spel.varld.hojd(f[0], f[2]), 0); ti.y += maxf(spel.varld.hojd(f[3], f[5]), 0)
 		spel.fast_kamera = [fr, ti]
 		await vanta(float(val.get("t", "8")))
@@ -161,6 +170,10 @@ func spela_mot(mal: String, plats: Vector3, klart: Callable, max_s: float, kort 
 		if not spel.inne: continue
 		if klart.call(): slapp(); return true
 		var j: Dictionary = spel.forut
+		if resprov and not flygbild and j.lage == 2 and j.pos.y < 300.0:
+			flygbild = true
+			await bild("resa_flyg")
+			RenderingServer.render_loop_enabled = false
 		if j.nere > 0.0:
 			slapp(); fall += 1
 			logg("föll vid %s" % spel.varld.pos())
@@ -290,6 +303,82 @@ func rusta(by: Vector3) -> void:
 			if b: await klicka(b); await vanta(0.4); logg("smidde och tog på sig " + namn)
 	await bild("smide"); spel.menyer.stang_allt()
 	if spel.mer.drakt == null: await fel("kunde inte smida någon rustning")
+## Kort, separat resa med en ny karaktär i en isolerad provvärld.
+## Inga positioner skrivs. Även hissarna måste användas via en riktig knapp.
+func _hiss(fran: Vector3, till: Vector3, nyckel: String) -> void:
+	await ga_till(fran, nyckel, 1.9)
+	await vanta(0.25)
+	var a: Array = spel.varld.anvand_nu()
+	if a.is_empty() or str(a[0]).trim_prefix("g_") != nyckel: await fel("fel handling vid " + nyckel)
+	await bild("hiss_" + nyckel + "_" + str(roundi(fran.y)))
+	tryck("anvand", true); await vanta(0.13); tryck("anvand", false)
+	for i in 30:
+		await vanta(0.1)
+		if spel.varld.pos().distance_to(till) < 1.5: break
+	krav("hiss " + nyckel, spel.varld.pos().distance_to(till) < 1.5)
+	logg("hiss " + nyckel + " " + str(spel.varld.pos()))
+	await vanta(0.3)
+
+func resa() -> void:
+	resprov = true
+	start_ms = Time.get_ticks_msec()
+	tempo = float(val.get("tempo", "1"))
+	spel.extra_server = ["--tempo", str(tempo)]
+	await vanta(2)
+	await bild("resa_meny")
+	await klicka(knapp(Text.t("utseende"))); await vanta(0.25)
+	for b in spel.menyer.rot.find_children("*", "Button", true, false):
+		if b.tooltip_text == Text.t("sjal_2"):
+			await klicka(b)
+			break
+	await vanta(0.25); await bild("resa_sjal")
+	krav("sjal på resenären", Val.sjal() == 2 and int(spel.varld.sjal) == 2)
+	await klicka(knapp(Text.t("tillbaka"))); await vanta(0.25)
+	var resenar := "Veyr " + str(Time.get_ticks_usec() % 10000000)
+	await borja(resenar)
+	await vanta(1.0); await bild("resa_kite")
+	var id: int = spel.varld.jag().id
+	krav("sjal i världen", Val.sjal() == 2 and int(spel.varld.sjal) == 2)
+	tryck("meny", true); await vanta(0.1); tryck("meny", false); await vanta(0.25)
+	await klicka(knapp(Text.t("g_valj_folk"))); await vanta(0.25)
+	await klicka(knapp(Text.t("valj"))); await vanta(0.25)
+	await bild("resa_val")
+	await klicka(knapp(Text.t("tillbaka"))); await vanta(0.25)
+	await klicka(knapp(Text.t("valj_senare"))); await vanta(0.25)
+	krav("valet går att ångra före bekräftelse", not spel.mer.get("valt", false) and spel.menyer.skarm == "")
+	await ga_till(Vector3(113, 330, 311), "bäcken", 1.9)
+	await vanta(0.35); await bild("resa_back")
+	await ga_till(Vector3(115, 330, 301), "The Tuning Gate", 1.9)
+	await vanta(0.35); await bild("resa_klocka")
+	await spela_mot("ga", Vector3(112, 330, 288), func(): return spel.mer.get("valt", false), 60)
+	if not spel.mer.get("valt", false): await fel("fick inte välja folk")
+	await flik("karta"); await klicka(knapp(Text.BYAR[0])); await vanta(0.3)
+	krav("mål på kompassen", spel.hud.riktmarke == [Text.BYAR[0], spel.tabeller.byar[0]])
+	await bild("resa_karta"); tryck("karta", true); await vanta(0.1); tryck("karta", false); await vanta(0.2)
+	var station: Array = spel.varld.stationer()
+	await _till_hembyn(station[2])
+	await vanta(0.5); await bild("resa_old_kettle")
+	await _hiss(station[0], station[1], "little_kettle")
+	await bild("resa_little_kettle")
+	await _hiss(station[1], station[0], "old_kettle")
+	await _hiss(station[2], station[3], "mjolvalv")
+	krav("kajen är fredad", spel.varld.zon() == 0)
+	var maxhp: float = spel.forut.maxhp
+	await bild("resa_kaj")
+	await ga_till(station[3] + Vector3.RIGHT * 16.0, "The Underfold", 2.0)
+	await vanta(0.4)
+	krav("tryck och PvP utanför kajen", spel.varld.zon() == 3 and spel.forut.maxhp < maxhp)
+	await bild("resa_tryck")
+	await ga_till(station[3], "The Flour Vault", 2.0)
+	krav("trycket lättar vid kajen", spel.varld.zon() == 0 and spel.forut.maxhp == maxhp)
+	await _hiss(station[3], station[2], "old_kettle")
+	spel.lamna_varlden(); await vanta(0.4)
+	await borja(resenar); await vanta(1.0)
+	krav("folk och id efter omstart", spel.mer.get("valt", false) and id == spel.varld.jag().id)
+	krav("rätt lager efter omstart", spel.varld.pos().distance_to(station[2]) < 4)
+	print("RESEPROV %s: %d av %d krav" % ["KLART" if antal_fel == 0 else "MISSLYCKAT", antal_krav - antal_fel, antal_krav])
+	spel.avsluta(0 if antal_fel == 0 else 1)
+
 func genomspelning() -> void:
 	start_ms = Time.get_ticks_msec()
 	tempo = float(val.get("tempo", "4"))

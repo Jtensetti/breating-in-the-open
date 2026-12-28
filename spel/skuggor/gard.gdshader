@@ -29,11 +29,15 @@ void vertex() {
 void fragment() {
     vec2 uv=world.xz+world.y*vec2(0.52,0.91);
     float brush=grain(uv*vec2(5.,12.))+0.55*grain(uv*35.);
-    vec3 f=tint*(0.915+brush*0.095);
+    vec3 f=tint*(0.807+brush*0.116);
+    // Mörka av kontakten med marken. En matt yta har en sval skuggsida.
+    float bas = smoothstep(329.92,330.75,world.y);
+    f *= mix(vec3(0.84,0.86,0.89),vec3(1.),bas);
     float rim=1.-abs(dot(NORMAL,VIEW));
     if (material>0.8 && material<1.2) {
-        f=mix(f,f*vec3(1.14,1.04,0.84),rim);
-        EMISSION=f*0.135;
+        float flack=grain(uv*vec2(4.,6.)) * 0.18 + grain(uv*vec2(0.83,0.7)) * 0.20;
+        f*=mix(vec3(0.76,0.63,0.53),vec3(1.32,1.55,1.28),flack+rim*0.24);
+        EMISSION=f*0.095;
     } else if (material>1.8 && material<2.2) {
         f*=0.86+0.17*sin(brush*1.6+0.8);
         EMISSION=f*(0.09+0.22*pow(rim,2.0));

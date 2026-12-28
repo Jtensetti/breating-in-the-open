@@ -96,6 +96,7 @@ fn tva_spelare_ser_samma_sten_och_samma_slag() {
     let fil = dir.join("prov.varld");
     let mut v = Varv::ny(&fil);
     let id = v.par[0].id;
+    assert!(v.par[0].jag.kropp.yaw.cos() < -0.99);
     let t = v.par[0].tid().rem_euclid(1440.);
     assert!((45.0..55.0).contains(&t), "{t}");
     v.ga(vec2(115., 310.5));
@@ -103,6 +104,10 @@ fn tva_spelare_ser_samma_sten_och_samma_slag() {
     let g = s.back.unwrap().grepp(id, s.jag.kropp.pos);
     let Some(Grepp::Ta(n @ 0..=2)) = g else { panic!("fel grepp {g:?} vid {:?}", s.jag.kropp.pos) };
     v.steg(Vec2::ZERO, knapp::ANVAND);
+    // Samma grepp efter ett avbrott längre än den gamla periodiska
+    // nollställningen. Inget andra grepp får släppa stenen.
+    std::thread::sleep(Duration::from_millis(780));
+    for _ in 0..8 { v.steg(Vec2::ZERO, knapp::ANVAND); }
     v.tills(3., |p| p.iter().all(|s| s.back.unwrap().bar_sten(id)));
     v.ga(vec2(116.3, 298.3));
     v.steg(Vec2::ZERO, knapp::ANVAND);

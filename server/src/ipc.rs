@@ -37,7 +37,7 @@ pub enum Op {
     Fynd { till: u64, saker: Vec<(Sak, u32)>, orsak: String },
     At { id: u64, sak: Sak },
     Dod { offer: u64, av: Option<u64>, zon: u8 },
-    Klarat { mall: u8, spelare: Vec<u64> },
+    Klarat { mall: u8, spelare: Vec<u64>, klapp: Option<bool> },
     Suck { id: u64, nr: u16 },
     Tamjd { id: u64, sort: karna::data::Sort },
     VagnSlut { vagn: u64, av: Option<u64> },

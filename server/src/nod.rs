@@ -3,7 +3,7 @@ use crate::innehall::{Bo, befolkning, ny_bo};
 use crate::ipc::*;
 use crate::sim::{Sim, Sp, Stat, Varelse};
 use karna::data::{Lag, Sort};
-use karna::kropp::Indata;
+use karna::kropp::{Indata, knapp};
 use karna::nat::{Lank, token_ur};
 use karna::proto::*;
 use karna::strid::Zon;
@@ -20,7 +20,7 @@ pub fn slump64() -> u64 { let mut b = [0u8; 8]; getrandom::fill(&mut b).unwrap()
 struct K { alias: u32, ver: u32, prio: f32, sedd: u64 }
 struct Klient {
     lank: Lank, adr: Option<SocketAddr>, id: u64, ko: VecDeque<Indata>, sist: u32, kredit: f32, kand: HashMap<u64, K>, alias: u32, bort: Option<u64>, ut: Vec<TillKlient>,
-    chatt: f32, faltplats: Vec3, rum: Option<u32>, merver: u32, vver: u32, ny: bool, sedd_input: u64,
+    mote: Option<karna::mote::Mote>, chatt: f32, faltplats: Vec3, rum: Option<u32>, merver: u32, vver: u32, ny: bool, sedd_input: u64,
 }
 pub enum H { Hjarta(Option<FranHjarta>), Mesh(u32, Option<Mesh>), Udp(SocketAddr, Vec<u8>) }
 pub struct Nod {
@@ -128,6 +128,10 @@ impl Nod {
             FranHjarta::Skapa { id, epok, token, mer, rum, pos } => {
                 self.kasta.insert(id, epok); self.vidare.remove(&id);
                 let mut e = Varelse::ny(id, Sort::Spelare, rum, pos);
+                if rum == 0 && pos == karna::varld::START {
+                    e.k.yaw = std::f32::consts::PI;
+                    e.yaw = e.k.yaw;
+                }
                 let ver = 0;
                 let mut sp = Sp::ny(*mer, ver, epok, token);
                 if rum == 0 { sp.utepos = pos; }
@@ -166,7 +170,7 @@ impl Nod {
         if self.kasta.get(&id).is_some_and(|k| *k > s.epok) { return; }
         let nu = self.nu();
         if let Some(t) = self.token.remove(&id) { self.klienter.remove(&t); }
-        let mut k = Klient { lank: Lank::ny(s.token, nu), adr: None, id, ko: VecDeque::new(), sist: s.ack, kredit: 6.0, kand: HashMap::new(), alias: 0, bort: None, ut: vec![], chatt: 5.0, faltplats: Vec3::splat(1e9), rum: None, merver: u32::MAX, vver: 0, ny: true, sedd_input: nu };
+        let mut k = Klient { lank: Lank::ny(s.token, nu), adr: None, id, ko: VecDeque::new(), sist: s.ack, kredit: 6.0, kand: HashMap::new(), alias: 0, bort: None, ut: vec![], mote: None, chatt: 5.0, faltplats: Vec3::splat(1e9), rum: None, merver: u32::MAX, vver: 0, ny: true, sedd_input: nu };
         k.ut.push(TillKlient::Har { id, tid: self.sim.tid });
         self.token.insert(id, s.token); self.klienter.insert(s.token, k); self.vidare.remove(&id);
         self.till_h(TillHjarta::Framme { id, epok: s.epok });
@@ -316,6 +320,7 @@ impl Nod {
         for b in m.meddelanden { if let Some(FranKlient::Kmd(c)) = packa_upp(&b) { self.kmd(t, id, c); } }
     }
     fn indata(&mut self) {
+        let nu = self.nu();
         for k in self.klienter.values_mut() {
             if k.bort.is_some() { continue; }
             let Some(&i) = self.sim.ix.get(&k.id) else { continue };
@@ -326,7 +331,17 @@ impl Nod {
             for j in 0..n { if k.kredit < 1.0 { break; } let Some(x) = k.ko.pop_front() else { break }; k.kredit -= 1.0; ind = Some(match (j, ind) { (1, Some(f)) => Indata { knappar: x.knappar | f.knappar, ..x }, _ => x }); }
             let e = &mut self.sim.v[i];
             let kvar = k.ko.len() as u32;
-            match ind { Some(x) => e.ind = x, None if self.sim.tick % 20 == 0 && k.ko.is_empty() => { e.ind.dir = vec2(0.0, 0.0); e.ind.knappar = 0; } None => {} }
+            match ind {
+                Some(x) => e.ind = x,
+                // En lucka mellan två paket är inte en knappuppgång.
+                // Avbryt rörelse vid tystnad men upprepa aldrig ett
+                // grepp, en hissresa eller en order på nästa hållna steg.
+                None if nu.saturating_sub(k.sedd_input) > 300 => {
+                    e.ind.dir = vec2(0., 0.);
+                    e.ind.knappar &= knapp::ANVAND | knapp::VISSLA;
+                }
+                None => {}
+            }
             e.sp.as_mut().unwrap().ack = k.sist - kvar;
         }
     }
@@ -374,7 +389,7 @@ impl Nod {
                 let e = &self.sim.v[i];
                 let sp = e.sp.as_ref().unwrap();
                 let p = e.k.pos;
-                if k.rum != Some(e.rum) { k.rum = Some(e.rum); k.kand.clear(); k.ut.push(TillKlient::Instans(self.sim.rum.get(&e.rum).map(|r| r.mall as u8))); k.faltplats = Vec3::splat(1e9); }
+                if k.rum != Some(e.rum) { k.mote = None; k.rum = Some(e.rum); k.kand.clear(); k.ut.push(TillKlient::Instans(self.sim.rum.get(&e.rum).map(|r| r.mall as u8))); k.faltplats = Vec3::splat(1e9); }
                 if k.ny { k.ny = false; k.ut.push(TillKlient::Fallda(self.sim.borta.keys().map(|b| (*b, true)).collect())); }
                 if k.merver != sp.merver { k.merver = sp.merver; k.ut.push(TillKlient::Jag(Box::new(sp.mer.clone()))); }
                 if k.vver != baser_v { k.vver = baser_v; k.ut.push(TillKlient::Varlden(Box::new(self.vmer.clone()))); }
@@ -388,6 +403,10 @@ impl Nod {
                     if !trang && e.rum == 0 && p.distance_squared(karna::back::AXEL) < 70. * 70.
                         && let Some(b) = self.sim.back {
                         k.ut.push(TillKlient::Back(b));
+                    }
+                    if !trang && let Some(m) = self.sim.rum.get(&e.rum).and_then(|r| r.mote) && k.mote != Some(m) {
+                        k.mote = Some(m);
+                        k.ut.push(TillKlient::Mote(Box::new(m)));
                     }
                     // Vad är värt att skicka just nu? Det nära ofta, det avlägsna mer sällan. Inget försvinner helt.
                     let mut prio: Vec<(f32, u32)> = Vec::with_capacity(128);

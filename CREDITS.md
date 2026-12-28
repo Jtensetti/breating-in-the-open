@@ -41,3 +41,7 @@ De 72 originalillustrationerna i [docs/plates](docs/plates/) skapades med OpenAI
 ## Etapp 1.5.1
 
 [Modellarkivet](design/veyr-kit/) innehåller originalgeometri och vertexfärger framtagna med AI-stöd för Veyr. [Människorna](design/veyr-kit/people/people.py), [djuren](design/veyr-kit/fauna/build.py) och [föremålen](design/veyr-kit/props/build.py) byggdes i Blender 4.3.2. De 39 GLB-filerna och fem renderingarna i [renders](design/veyr-kit/renders/) använder dessa modeller. Ingen extern spelmodell, ljudfil eller textur ingår. Det fristående arkivet använder Godot 4.8 och systemtypsnitt. [Paketverktygen](tools/desktop/) inkluderar varken någon Steam-SDK eller Apples byggverktyg.
+
+## Etapp 2
+
+De åtta rekvisitamodellerna i `spel/verkstad/` är spelkopior ur projektets eget `design/veyr-kit/`. Även invånare, djur och utrustning i `klient/src/kit.rs` utgår från samma arkiv. Byarna, träden, klockorna, seglen och gjuteriets mekanik byggs med projektets kod. Delar av kod, verktyg och granskning i denna etapp har tagits fram med Codex och Claude Code. De konstnärliga förebilderna är referenser. Inga modeller eller inspelningar ur dem ingår.
