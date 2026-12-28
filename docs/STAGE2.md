@@ -14,15 +14,16 @@ Titta på vad Pibble gör om du flyttar en sten. När löven stannar, se efter v
 
 ### Det provade arkivet
 
-Bygget från [ae514ee](https://github.com/Jtensetti/breating-in-the-open/tree/ae514eeb96e63beb8f8197083439e0f5d12370c1) innehåller klient, tillägg och server. Arkivet ligger på utvecklingsdatorn. Den lokala signaturen, paketets struktur och körning ur en ny uppackning har provats på Apple Silicon. [Logg från det uppackade spelet](stage2/mac-20261228.txt) · [Kör samma prov](../tools/desktop/README.md#startprov-av-det-egna-mac-arkivet)
+Bygget från [cd4a1c3](https://github.com/Jtensetti/breating-in-the-open/tree/cd4a1c3fabc3d85231c6ea3139388a5b5d4855b4) innehåller klient, tillägg och server. Arkivet ligger på utvecklingsdatorn. Den lokala signaturen, paketets struktur och körning ur en ny uppackning har provats på Apple Silicon. [Logg från det uppackade spelet](stage2/mac-verktyg-20261228.txt) · [Kör samma prov](../tools/desktop/README.md#startprov-av-det-egna-mac-arkivet)
 
 | Prov | Kontroller | Observation |
 |---|---:|---|
-| Klient | 1 132 / 1 132 | Ny testprofil, två språk, inmatning, menyfokus, placering av fem vattenskålar och rensning vid namnbyte. |
+| Klient | 1 145 / 1 145 | Ny testprofil, två språk, inmatning, menyfokus, tomma händer och växling mellan alla redskap. |
+| Vid bäcken | 7 / 7 | Ett pumpslag, en fylld flaska och glöd från elden. När det torra gräset tog eld ökade uppvinden från 0,0 till 9,2. |
 | Gruppresa | 20 / 20 | Tre lager, omstart, visslingar och båda grupprummen med följeslagare. |
 | Leth | 27 / 27 | Ett bär på marknaden, byte av karaktär, förtjänst i The Bellfoundry, köp och kontroll hos den återvändande säljaren. |
 
-SHA-256 för just den här lokala zipfilen är `ec49488c1b94dde29caef7e4b628d17761276de08a5263e92d3abc4675c4c0bf`. Testprogrammet använde tre separata sparvärldar, automatisk inmatning och inget grafikfönster. De två resorna gick i dubbelt tempo. Källkoden efter paketet har förtydligade variabelnamn för bromsgrepp och byggnadshöjder.
+SHA-256 för det lokala arkivet är `9e2b025564bf60e438b0f548f514f101ac36bbbd3ee900c7d9a860eb2e59119e`. Testprogrammet använde fyra separata sparvärldar, automatisk inmatning och inget grafikfönster. De två resorna gick i dubbelt tempo. I ett [återbesök med egen sparvärld från ae514ee](stage2/mac-aterbesok-20261228.txt) fungerade även de tidigare tangentvalen. Nätspelare behöver uppdatera både klienten och servern till protokoll 3.
 
 ## Jämför samma startö
 
@@ -61,6 +62,8 @@ Dessa sex bilder visar plats eller form. De ger inget belägg för en genomförd
 
 Veyr andas. Resenären börjar med tomma händer. Vid bäcken kan du fylla en flaska med **Q**. Gå fram till lägerelden och ta glöd med tången. Använd **höger musknapp** mot torrt gräs. Vinden avgör vart elden sprider sig. Växla till flaskan med **Tab** och försök släcka innan elden når dig. [Verktygen](COMBAT.md) har separata förråd. [Frön](PROGRESSION.md) kan ge större behållare.
 
+I två nya [nätprov](../server/tests/kites_end.rs) tävlar två spelare om samma skvätt och skapar tillsammans en ångplym som går att flytta med bälgen. [Så fungerar försöken](STAGE2_SIM.md#en-skvätt-på-två-spelare)
+
 Ett [nätprov](../server/tests/kites_end.rs) bekräftar att en spelare kan få klockan att slå i vindstilla med endast rörelse och två tryck på Använd. Den andra klienten får samma tid för anslaget. Provet lyckades också i tre nya provvärldar. Ingen behöver välja folk eller använda ett element. Prova detta med en ny spelare utan ledning. Anteckna vad spelaren prövar först. Fråga efteråt ”Vad är det som andas här, och hur märkte du det?”
 
 ## Tekniska val
@@ -76,19 +79,19 @@ Följande delresultat hör till etappens olika byggen. De ersätter inte [GOAL](
 
 | Krav | Utfall och kvarstående prov |
 |---|---|
-| A | Efter rättningen av brandordningen klarade `cargo test --frozen --release --workspace` 67 kärnprov, 5 klientprov, 25 serverprov och två nätprov med två klienter. De provar varsin väg till klockslaget, den ena också sparning och omstart. Full kemitäckning behöver granskas. |
-| B | I en isolerad Mac-profil med Godot utan grafikfönster nådde `genomspelning tempo=4` The First Breath efter 477 sekunder. Karaktären valde folk, klarade The Bellfoundry, föll, kom tillbaka, klarade fyra pelare, högg ved, smidde, öppnade Gapet och nådde slutet. Servern körde lokalt. Det här var före ändringen av brandordningen. |
-| C | 29 kodträffar förklarade. Karaktär 100 001 skapad. En full genomgång av hela protokollet återstår. |
+| A | `cargo test --frozen --release --workspace` klarade 72 kärnprov, 8 klientprov, 41 serverprov och 4 nätprov med två klienter. De senare prövar två sätt att få klockan att slå, en pöl som två vill dela och hur två spelare kan skapa och flytta ånga. Full kemitäckning behöver granskas. |
+| B | [Första fulla körningen med verktyg](stage2/mac-resa-9b2f36f.txt) i `9b2f36f` tog 445 sekunder med `genomspelning tempo=4`. En ny karaktär klarade The Bellfoundry och fyra pelare, högg ved, smidde, öppnade Gapet och befriade The First Breath. Spelaren föll två gånger. [Nästa körning](stage2/mac-resa-ec378e0.txt) i `ec378e0` tog 512 sekunder efter tre fall. Mac-proven kördes med lokal server i isolerade profiler utan grafikfönster. Nätet var inte avstängt på systemnivå. |
+| C | 31 kodträffar granskade, inga okända gränser. Karaktär 100 001 skapad. En full genomgång av hela protokollet återstår. |
 | D | I ett 35-sekundersprov körde fyra världsprocesser 1 100 samtidiga robotspelare utan tappade steg. Medianen var 252 levande deltagare nära stridsplatsen. Se [belastningsproven](STAGE2_LOAD.md) för gränser och underkända körningar. |
 | E | Efter fem processavbrott under spel och handel stämde 600 av 600 väskor med bokföringen. Som lägst var 425 av 600 anslutna. Längsta tystnad var 2,545 sekunder. |
-| F | Alla 14 kombinationer i gruppmatrisen och två extra med följeslagare klarade [nätproven](STAGE2_SIM.md). En separat grafisk resa i normal klient med automatiska inmatningar och bildtagning klarade 20 av 20 kontroller vid dubbel spelhastighet. Bildritningen pausades mellan bilder under långa förflyttningar. |
+| F | Alla 14 kombinationer i gruppmatrisen och två extra med följeslagare klarade [nätproven](STAGE2_SIM.md). Före verktygsbytet genomfördes även en grafisk resa. Den klarade 20 av 20 kontroller med automatiska inmatningar och dubbel spelhastighet. Bildritningen pausades mellan bilder under långa förflyttningar. |
 | G–H | Kontroller av grepp, position och tillstånd har tillkommit. Helhetskraven på alla MMO-system och manipulerade klienter är öppna. |
 | I | Språkprovet fann 376 texter och 53 namn på svenska och engelska utan fel i kontrollerade nycklar. Spelprovet prövar knapphändelser, fokus och skalning. Fysisk handkontroll, uppläsning och mänsklig språkgranskning återstår. |
-| J | Lokalt universellt paket med klient, tillägg och server. 23 Pythonprov för paketeringen och provverktyget. Kontroll av strukturen och den lokala signaturen efter uppackning. Testmaskinen är Apple Silicon. Inget nytt resultat för Windows, Linux, Intel-Mac eller Steam. |
+| J | Lokalt universellt paket med klient, tillägg och server. 24 Pythonprov för paketeringen och provverktyget. Kontroll av strukturen och den lokala signaturen efter uppackning. Testmaskinen är Apple Silicon. Inget nytt körprov på Windows, Linux, Intel-Mac eller Steam. |
 | K–Q | Inget godkänt mänskligt prov. Först behöver vi se om en ny spelare väljer både att stanna på ön och att lämna den utan anvisningar. |
 
 ## Fortsätt här
 
-1. Kontrollera entrékameran, fri sikt till vänner och bromsar, livmätare bakom väggar, partikelstorlek och spelråd. Jämför samma vy med både tangentbord och handkontroll. Mät bildtider vid färd, inte bara stillastående.
+1. Jämför först tom hand, bälgens led, vattnet i flaskan och glöden i tången i en ny grafisk körning av `lek`. Kontrollera entrékameran, fri sikt till vänner och bromsar, livmätare bakom väggar, partikelstorlek och spelråd. Jämför samma vy med både tangentbord och handkontroll. Mät bildtider vid färd, inte bara stillastående.
 2. Res till Leth med last och två samtidiga mänskliga spelare. Pröva köp i samma ögonblick som säljaren drar tillbaka annonsen. Pröva Pibbles väg förbi hinder, ett främmande föremål i linan, vind som flyttar ånga och följder av en släckt ugn. Jämför med EC-01–03.
 3. Bevara inga genvägar till godkännande. Granska säkra återvägar, fler spelare och sparade världar innan kustprovet ansluts till den levande kartan.

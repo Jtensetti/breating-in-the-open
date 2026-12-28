@@ -40,6 +40,14 @@ För bildgranskning kör samma resa med grafisk visning och en befintlig utmatni
 
 Godot 4.8 med API 4.6 klarade **1 145 av 1 145** klientkontroller. I en separat körning klarade `lek` **7 av 7**. Uppvinden på samma plats förändrades från 0,0 till 9,2 efter att spelaren kastat glöd på gräset. Tången hade då två glödbitar kvar och vattenflaskan var fortfarande full. Språkgranskningen hittade 376 texter, 53 namn och 233 använda nycklar utan fel. Dessa prov bedömer varken bildkvalitet eller hur ljudet faktiskt upplevs.
 
+### Återbesök efter uppdatering
+
+En första provkörning använde samma nybörjarprov två gånger i samma värld. Det gav tolv fel när Knappen återkom nära vattnet. Det provet förutsätter en torr startplats med tomma händer. Nybörjarprovet finns kvar med oförändrade krav i en ny profil.
+
+[Återbesöket](../tools/desktop/prova_aterbesok.py) skapar i stället Knappen i arkivet från `ae514ee`, läser sparplatsen ur provvärlden och sparar egna tangentval i det äldre formatet. Därefter öppnar den nya klienten samma värld med samma namn. Identiteten, den horisontella positionen inom 20 cm, fria händer och tomma behållare, de två tidigare bindningarna samt ett pumpslag med den ombundna tangenten kontrolleras. Dessutom jämförs frön och saldon, och SQLite kontrolleras efter båda avsluten. Provets fröantal var noll. Det här är ett stickprov med en enda karaktär. En äldre klient kan inte ansluta till den uppdaterade servern med det gamla nätprotokollet.
+
+[Startprov](stage2/mac-verktyg-20261228.txt) · [Återbesök](stage2/mac-aterbesok-20261228.txt) · [Kör proven på Mac](../tools/desktop/README.md#startprov-av-det-egna-mac-arkivet)
+
 ## Tidigare kontrolläge på macOS arm64, före bytet till verktyg
 
 Godot 4.8 och GDExtension mot API 4.6. I separata körningar passerade språkgranskningen med 361 texter och 53 namn, Rust-provet för samma namn på båda språken och klientprovet med 1 123 av 1 123 krav. En version av reseprovet avslöjade att ett hållet E ibland skickade spelaren tillbaka med hissen. En annan körning återställde en gammal position i djupet vid omstart. Efter ändrad inmatning och omedelbar positionsuppdatering vid ankomst passerade 13 av 13 krav med tempo 2.
