@@ -4,6 +4,10 @@
 
 The [nine milestones](ETAPPER.md) describe the first playable region. The player can set out from five places, leave without a job, solve problems before meeting the people who raised them and revisit a changed world. The same simulation runs locally and on the host. This review covers the regional build. It leaves the encounter depth of Stage 3, the visual target of Stage 4 and [release qualification](GOAL.md) open.
 
+### Development build · Three pulls
+
+[White Wool](WORLD_REBUILD_PASS_14.md) at `6d03368` adds a discovery that crosses all three layers. The [four packaged runs](stage2/white-wool) cover the four homes, optional work, the first rescue stop and movement on foot. The first sprint exceeded tolerance. Both follow-ups passed. The [route review](stage2/white-wool/review.txt) keeps the missing journeys and human observations visible. The earlier regional candidate remains available for comparison.
+
 ### Current Mac candidate
 
 [The twelve sea gates](WORLD_REBUILD_PASS_12.md) at `0486f34` couples the [twelve surveyed yards](stage2/ward-atlas.svg) to local trades, livestock, cargo and patrols. The [Mac record](stage2/mac-sea-gates-20261229.txt) covers the universal ZIP, signature, four village starts (39/39), island trade and indoor restart (9/9), the wing crossing (4/4) and independent school discoveries (6/6). The [complete journey](stage2/sea-gates/genomspelning.txt) crossed all four pillars, returned to the smithy, entered the Underfold and cleared The Last Exhalation with four hearts left in 913.9 wall seconds at 4×. Ten hosted tests passed with the packaged server, including restoration of a swimmer at Rose Salt and a traveller on the former salt flat at Last Shade. Both old servers could reopen their untouched originals.
