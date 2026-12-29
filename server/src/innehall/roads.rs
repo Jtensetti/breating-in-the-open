@@ -451,6 +451,7 @@ pub(crate) fn casting_voice(id: u64, clapper: Option<bool>) -> Option<(String, &
     const SLIP: usize = lanes::CAIRNFALL + 3;
     const FERRY: usize = lanes::CAIRNFALL + 4;
     const HOSTEL: usize = lanes::CAIRNFALL + 5;
+    const QUARRY: usize = lanes::CAIRNFALL + 6;
     const SOUTH: usize = 6 * 128;
     const RELAY: usize = SOUTH + 40;
     const PAIR: usize = lanes::FIRST + SOUTH + 44;
@@ -464,6 +465,8 @@ pub(crate) fn casting_voice(id: u64, clapper: Option<bool>) -> Option<(String, &
         (FERRY, 0) => "casting_cairn_bells",
         (HOSTEL, 0) => "casting_cairn_roll",
         (HOSTEL, 1) => "casting_cairn_iron",
+        (QUARRY, 0) => "casting_cairn_quarry",
+        (QUARRY, 1) => "casting_cairn_shelf",
         (RELAY, 0) => "casting_rim",
         (PAIR, 0) => "casting_haul",
         (CROSSING, 1) => "casting_strip",
@@ -542,7 +545,7 @@ mod tests {
         use karna::{kropp::knapp, proto::TillKlient};
         let mut voices = HashSet::new();
         let mut mounts = 0;
-        for key in lanes::CAIRNFALL..lanes::CAIRNFALL + 6 {
+        for key in lanes::CAIRNFALL..lanes::CAIRNFALL + 7 {
             for &(slot, path) in atlas().sites[&key].rounds() {
                 let id = ROAD | (key as u64) << 4 | slot as u64;
                 let cell = Cell::vid(0, path.start);
@@ -571,7 +574,7 @@ mod tests {
                 }
             }
         }
-        assert_eq!(voices.len(), 7);
+        assert_eq!(voices.len(), 9);
         assert_eq!(mounts, 4);
     }
 
