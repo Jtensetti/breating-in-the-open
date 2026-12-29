@@ -527,6 +527,8 @@ const T := {
 	"casting_cairn_iron": "See that cut in the ring at every door? We had to hack the ferry cable loose with the boats still on it.",
 	"casting_cairn_quarry": "Those blocks were cut for the bridge. We left the last one on the shelf when the bell went under.",
 	"casting_cairn_shelf": "The shore road takes you to the old ferry. This one stays high. The cart marks still turn towards the missing span.",
+	"casting_cairn_weights": "The hauliers weighed the carts up here before risking the span. The stones are all we have left of the scales.",
+	"casting_cairn_empty": "We still take the high road when the shore is wet. The empty yard is a good place to turn a herd.",
 	"casting_cairn_bells": "One bell to call the boat. One to send it back. When the water rose I could only carry one.",
 	"casting_rim": "I bound that wheel in orange canvas. Thump, thump, all the way from Old Kettle. Then one last crack.",
 	"casting_haul": "Six of us hauled the mould over the lip. From up there I could see straight into the yard.",
