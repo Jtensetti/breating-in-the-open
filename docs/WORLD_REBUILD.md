@@ -39,3 +39,5 @@ A successful route shows what the pilot did. Whether a traveller recognises a lo
 - [Pass 12 — The twelve sea gates](WORLD_REBUILD_PASS_12.md)
 
 - [The Sunken Wheel and the High Lodgings](WORLD_REBUILD_SUNKEN_WHEEL.md)
+
+- [The Salt Steps](WORLD_REBUILD_SALT_STEPS.md)

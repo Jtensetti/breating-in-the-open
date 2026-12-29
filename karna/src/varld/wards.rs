@@ -115,16 +115,83 @@ pub fn all() -> &'static [Ward] {
             .collect()
     })
 }
+// The Salt Steps: a second quarter beyond Saltmirror's west street.
+// The first seven properties retain their original door IDs and positions.
+const SALT_RIM: [Vec2; 11] = [
+    vec2(0., 104.),
+    vec2(-45., 104.),
+    vec2(-96., 84.),
+    vec2(-140., 60.),
+    vec2(-140., -45.),
+    vec2(-116., -76.),
+    vec2(-96., -76.),
+    vec2(-52., -65.),
+    vec2(-48., -24.),
+    vec2(-48., 47.),
+    vec2(0., 47.),
+];
+const SALT_SPINE: [Vec2; 2] = [
+    vec2(-96., 84.),
+    vec2(-96., -90.),
+];
+const SALT_CROSS: [Vec2; 2] = [
+    vec2(-140., 4.),
+    vec2(-48., 4.),
+];
+
+fn salt_road(q: Vec2) -> f32 {
+    SALT_RIM.windows(2).chain(SALT_SPINE.windows(2)).chain(SALT_CROSS.windows(2))
+        .map(|w| super::segavst(q, w[0], w[1])).fold(f32::INFINITY, f32::min)
+}
+fn salt_bounds(q: Vec2, margin: f32) -> bool {
+    q.x >= -158. - margin && q.x <= -39. + margin && q.y.abs() <= 126. + margin
+}
+pub fn salt_quarter_contains(p: Vec2) -> bool {
+    salt_bounds(all()[3].local(p), 0.)
+}
+fn salt_quarter_grade(w: &Ward, q: Vec2, old: f32) -> f32 {
+    if !salt_bounds(q, 4.) { return old; }
+    let blend = mjuk(158., 144., -q.x) * mjuk(126., 112., q.y.abs())
+        * mjuk(39., 55., -q.x);
+    let terrace = w.y + 4. * mjuk(40., 68., -q.x);
+    lerp(old, terrace, blend)
+}
+pub(super) fn salt_quarter_objects(objects: &mut Vec<(bool, super::Obj)>) {
+    use super::Objekt::*;
+    let w = &all()[3];
+    for (n, (sort, x, z, s)) in [
+        (Torn, -128., 90., 2.4),
+        (Torn, -129., -91., 2.1),
+        (Obelisk, -111., 91., 1.3),
+        (Glodlok, -111., 10., 1.2),
+        (Glodlok, -80., 11., 1.2),
+        (Glodlok, -106., -87., 1.1),
+        (Palm, -62., 75., 1.6),
+        (Sten, -120., -10., 1.4),
+        (Lager, -131., 16., 1.),
+        (Lager, -61., 18., 1.),
+    ].into_iter().enumerate() {
+        let p = w.point(x, z);
+        let q = (vec2(p.x, p.z) * 0.5).round() * 2.;
+        objects.push((false, super::Obj {
+            sort, pos: vec3(q.x, super::hojd(q.x, q.y), q.y),
+            s, rot: w.right.y.atan2(w.right.x), id: 0xe200_3580 + n as u32,
+        }));
+    }
+}
+
 pub(super) fn road_distance(i: usize, p: Vec2) -> f32 {
     let w = &all()[i];
     if w.centre.distance_squared(p) > 300. * 300. {
         return f32::INFINITY;
     }
-    w.road(w.local(p))
+    let q = w.local(p);
+    if i == 3 { w.road(q).min(salt_road(q)) } else { w.road(q) }
 }
 pub(super) fn clear(i: usize, p: Vec2, margin: f32) -> bool {
     let w = &all()[i];
     let q = w.local(p);
+    if i == 3 && (salt_bounds(q, margin) || salt_road(q) < 7. + margin) { return true; }
     let site = district(i).offset;
     let entry = vec2(w.lane(site.y - 5.),site.y - 5.);
     q.abs().max_element() < 50. + margin || w.road(q) < 7. + margin
@@ -177,7 +244,8 @@ pub(super) fn relief(i: usize, p: Vec2, old: f32, b: f32, c: f32) -> f32 {
     let run = (site.x - w.lane(q.y)).abs();
     let track = mjuk(8., 2.8, walk.abs()) * mjuk(3., 9., side) * mjuk(7., 1., side - run);
     let track_height = lerp(w.grade(q.y), w.grade(site.y), mjuk(3., run - 4., side));
-    lerp(terrace, track_height, track)
+    let result = lerp(terrace, track_height, track);
+    if i == 3 { salt_quarter_grade(w, q, result) } else { result }
 }
 
 pub fn obstacles(p: Vec3, r: f32, _absent: &dyn Fn(u32) -> bool, out: &mut Vec<Hinder>) {
@@ -301,6 +369,12 @@ impl Lot {
         (p.y - self.centre.y).abs() < 3.65 && q.x.abs() < 2.4 && (q.y - self.depth).abs() < 1.9
     }
     pub fn name(&self) -> &'static str {
+        if self.theme == 3 && self.id >= DOOR_BASE + 55 {
+            return ["The White Scale", "The Bent Nail", "Clothkeeper's House",
+                "The Shared Oven", "The Second Measure", "The Broad Stable",
+                "The Awning House", "The Saltmaker's Rest", "The Returning Inn"]
+                [(self.id - DOOR_BASE - 55) as usize];
+        }
         match self.kind {
             0 => [
                 "The Antler Keep",
@@ -416,6 +490,23 @@ pub fn estates() -> &'static [Vec<Lot>] {
                         let (u, v, h) = sizes[slot];
                         build(1 + slot as u8, w.point(x, z), -side * w.right, u, v, h);
                     }
+                    if theme == 3 {
+                        for (kind, x, z, bx, bz, width, depth, height) in [
+                            (1, -78., -48., -1., 0., 6.6, 5.6, 5.8),
+                            (2, -115., -48., 1., 0., 6., 5., 6.8),
+                            (4, -78., -24., -1., 0., 4.7, 4.4, 5.1),
+                            (5, -115., -24., 1., 0., 5.4, 5.6, 5.),
+                            (1, -78., 24., -1., 0., 7.2, 5.5, 6.2),
+                            (3, -115., 24., 1., 0., 7.8, 6., 5.9),
+                            (4, -78., 48., -1., 0., 5.4, 4.4, 5.4),
+                            (4, -115., 48., 1., 0., 4.6, 4.6, 4.9),
+                            (6, -96., -99., 0., 1., 8., 7.8, 10.2),
+                        ] {
+                            let mut centre = w.point(x, z);
+                            centre.y += 4.;
+                            build(kind, centre, w.right * bx + w.back * bz, width, depth, height);
+                        }
+                    }
                 }
                 lots
             })
@@ -437,7 +528,8 @@ fn nearby(p: Vec3, r: f32) -> &'static [Lot] {
     let distance = v.length_squared();
     if distance > (2900. - r).powi(2) {
         let i = super::bygd(v);
-        if v.distance_squared(all()[i].centre) < (70. + r).powi(2) {
+        let reach = if i == 3 { 170. } else { 70. };
+        if v.distance_squared(all()[i].centre) < (reach + r).powi(2) {
             return &estates()[i];
         }
     } else if distance > (500. - r).powi(2) && distance < (660. + r).powi(2) {
@@ -565,7 +657,35 @@ mod tests {
                 }
             }
         }
-        assert_eq!(ids.len(), 96);
+        assert_eq!(ids.len(), 105);
+    }
+
+    #[test]
+    fn salt_steps_two_approaches_and_nine_new_doors_keep_the_old_ids() {
+        let w = &all()[3];
+        let lots = &estates()[3];
+        assert_eq!(lots.len(), 16);
+        assert_eq!(lots[6].id, DOOR_BASE + 54);
+        for (i, lot) in lots[7..].iter().enumerate() {
+            assert_eq!(lot.id, DOOR_BASE + 55 + i as u32);
+            assert_eq!(door(lot.id).unwrap().name(), lot.name());
+            assert!(salt_quarter_contains(vec2(lot.centre.x, lot.centre.z)));
+        }
+        for route in [&SALT_RIM[..], &SALT_SPINE[..], &SALT_CROSS[..]] {
+            for pair in route.windows(2) {
+                let mut last = None;
+                for i in 0..=100 {
+                    let q = pair[0].lerp(pair[1], i as f32 / 100.);
+                    let p = w.point(q.x, q.y);
+                    let h = super::super::hojd(p.x, p.z);
+                    assert!(h > 1., "wet Salt Steps road at {q:?}");
+                    if let Some(y) = last {
+                        assert!((h - y).abs() < 0.8, "abrupt Salt Steps grade");
+                    }
+                    last = Some(h);
+                }
+            }
+        }
     }
 
     #[test]

@@ -488,6 +488,17 @@ pub(crate) fn casting_voice(id: u64, clapper: Option<bool>) -> Option<(String, &
         ];
         return Some((name(id)?, voices[ward][role]));
     }
+    const STEPS: usize = commons::SALT_STEPS;
+    if let Some(voice) = match (key, id & 15) {
+        (STEPS, 0) => Some("casting_steps_scale"),
+        (STEPS, 1) => Some("casting_steps_oven"),
+        (k, 0) if k == STEPS + 1 => Some("casting_steps_inn"),
+        (k, 1) if k == STEPS + 1 => Some("casting_steps_cloth"),
+        (k, 0) if k == STEPS + 2 => Some("casting_steps_herd"),
+        _ => None,
+    } {
+        return Some((name(id)?, voice));
+    }
     const PASS: usize = lanes::CAIRNFALL + 1;
     const YARD: usize = lanes::CAIRNFALL + 2;
     const SLIP: usize = lanes::CAIRNFALL + 3;

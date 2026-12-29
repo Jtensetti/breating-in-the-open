@@ -10,6 +10,7 @@ const HOME: usize = 3784;
 const TRACK: usize = 3800;
 pub(super) const FOLD: usize = 3820;
 const OUTCROP: usize = 3840;
+pub(super) const SALT_STEPS: usize = 3860;
 // Sites surveyed behind the halls in the ward's local axes. Beamers look
 // down from the ice and glass ridges, Bellowers stay on the low banks.
 const BEATS: [(f32,f32); 12] = [
@@ -27,6 +28,15 @@ pub(super) fn extend(a: &mut Atlas) {
         let outward = home.normalize();
         a.stop(HOME + 2 * i, home + outward * 37., outward, district, Work::Market);
         a.stop(HOME + 2 * i + 1, home - outward * 44., -outward, district, Work::Runner);
+    }
+    let salt = &wards::all()[3];
+    for (j, (x,z,along,work)) in [
+        (-96., 0., salt.back, Work::Market),
+        (-96., -58., salt.right, Work::Market),
+        (-96., 68., salt.right, Work::Pair),
+        (-137., -5., salt.back, Work::Grazing),
+    ].into_iter().enumerate() {
+        a.stop(SALT_STEPS + j, flat(salt.point(x,z)), along, 3, work);
     }
     for ward in wards::all() {
         let i = ward.index;
@@ -78,6 +88,7 @@ pub(super) fn speaker(key: usize, slot: u64) -> Option<(usize, usize)> {
 // before the new street was cut through it.
 pub(in crate::innehall) fn keep_streets_safe(c: Cell, homes: &mut Vec<Bo>) {
     let middle = vec2(c.x as f32 + 0.5, c.z as f32 + 0.5) * CELL;
+    homes.retain(|b| b.sort.def().lag != Lag::Kvav || !wards::salt_quarter_contains(flat(b.pos)));
     for ward in wards::all() {
         let centre = ward.centre;
         if centre.distance_squared(middle) < (156. + CELL).powi(2) {

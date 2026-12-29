@@ -34,7 +34,7 @@ fn ward_barter_resolves_each_counter_and_moves_goods_only_on_payment() {
         assert_eq!(balances(&h), (0, 1, before + 2));
     }
     let trades = codes.len() as u64;
-    assert_eq!(trades, 28);
+    assert_eq!(trades, 30);
     h.bok.klar();
     assert_eq!(Bok::revision(&h.bok.db), Ok((2 * trades, trades + 1)));
 }

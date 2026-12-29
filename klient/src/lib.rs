@@ -1005,6 +1005,13 @@ fn kartografi() -> VarDictionary {
         varray![name, Vector2::new(p.x, p.y), radius, YTTRE[4].land].to_variant()
     }).collect();
     let xy = |p:Vec3| Vector2::new(p.x,p.z);
+    let salt = &wards::all()[3];
+    for (name, p, radius) in [
+        ("The Salt Steps", salt.point(-96., 4.), 55.),
+        ("The Returning Inn", salt.point(-96., -99.), 14.),
+    ] {
+        places.push(&varray![name,xy(p),radius,YTTRE[3].land].to_variant());
+    }
     let loom = OAR[179];
     let shelf = vec2(-132., -104.);
     let ledge = vec3(loom.0 + shelf.x, loom.2 + o_relief(179,shelf), loom.1 + shelf.y);

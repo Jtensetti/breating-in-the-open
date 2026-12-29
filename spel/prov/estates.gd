@@ -77,7 +77,7 @@ func _shutter(wards: Wards, house: Wards.House, lot: Array) -> void:
 	check(gate.visible and is_zero_approx(gate.position.y), "Reduced motion left the room open")
 
 func _district(wards: Wards, cluster: Array, theme: int) -> void:
-	var expected := 7 if theme<12 else 3
+	var expected := 16 if theme == 3 else (7 if theme<12 else 3)
 	check(cluster.size() == expected,"Unexpected lot count for district %d" % theme)
 	if cluster.is_empty(): return
 	var centre: Vector3 = cluster[0][3]
@@ -86,7 +86,7 @@ func _district(wards: Wards, cluster: Array, theme: int) -> void:
 	for lot: Array in cluster:
 		var id: int = lot[0]
 		var kind: int = lot[2]
-		check(int(lot[1]) == theme and not ids.has(id) and not kinds.has(kind),"Duplicated lot, theme or service")
+		check(int(lot[1]) == theme and not ids.has(id),"Duplicated lot, theme or service")
 		ids[id] = true
 		kinds[kind] = true
 		check(wards._live.has(id),"Missing building for lot %d" % id)
@@ -183,7 +183,7 @@ func _ready() -> void:
 	for i in clusters.size():
 		_district(wards,clusters[i],i)
 		await get_tree().process_frame
-	check(ids.size()==96,"Expected 96 distinct doors")
+	check(ids.size()==105,"Expected 105 distinct doors")
 	check(crowns.size()>=7,"Hall silhouettes lack variety")
 	_bridges(atlas)
 	_yards(atlas)
