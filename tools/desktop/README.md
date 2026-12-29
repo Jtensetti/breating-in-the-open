@@ -195,6 +195,8 @@ The tool checks the server lock, refuses pending SQLite files, verifies each cop
 
 Recovery creates a separate data directory. It leaves the original and the game's active profile selection unchanged. Test the recovered copy in an isolated home, check the [ledger](../../docs/SERVER.md#back-up-and-check-a-world) there and verify that the same traveller can return. A clean database alone cannot confirm a successful return.
 
+If the copy process stops abruptly, leave the partial directory alone. Repeat the same operation from the original source into a new directory. A missing `VEYR.sha256` means the snapshot never finished. A missing `min.varld` means the restore never finished. Keep the interrupted directory private because it can already contain the local identity.
+
 Add `--restore` to the return visit command to test a complete recovery. This creates a fresh character in the old package, snapshots the closed profile and restores it into another temporary home. The new build plays the recovered copy. The test compares identity, world and settings byte for byte before return, checks the saved character on login and verifies that the original profile remains unchanged.
 
 ### Rehearse a market sale across versions

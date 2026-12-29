@@ -5,6 +5,8 @@ import json
 import os
 from pathlib import Path
 import sqlite3
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -159,6 +161,51 @@ class OfflineWorld(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.snapshot()
         self.assertEqual(other.read_bytes(), b"preserve")
+
+    def test_worker_lost_before_publication_can_retry_in_a_fresh_directory(self):
+        # A dropped process bypasses the cleanup that an ordinary OSError runs.
+        worker = """
+import os
+from pathlib import Path
+import sys
+import offline_world as world
+
+action, source, dest = sys.argv[1:]
+last = world.MANIFEST if action == "snapshot" else world.WORLD
+link = os.link
+
+def stop_before_commit(src, dst):
+    if dst.name == last:
+        os._exit(73)
+    link(src, dst)
+
+os.link = stop_before_commit
+world.transfer(action, Path(source), Path(dest))
+"""
+        for action, source, final, marker in [
+            ("snapshot", self.source, self.backup, world.MANIFEST),
+            ("restore", self.backup, self.returned, world.WORLD),
+        ]:
+            with self.subTest(action=action):
+                incomplete = self.root / ("lost-" + action)
+                original = {f.name: f.read_bytes() for f in source.iterdir() if f.is_file()}
+                child = subprocess.run(
+                    [sys.executable, "-B", "-c", worker, action, source, incomplete],
+                    cwd=Path(world.__file__).resolve().parent, timeout=15, capture_output=True)
+                self.assertEqual(child.returncode, 73, child.stderr)
+                self.assertFalse((incomplete / marker).exists())
+                fragments = {f.name: f.read_bytes() for f in incomplete.iterdir()}
+                self.assertTrue(fragments)
+                with self.assertRaises(ValueError):
+                    world.transfer(action, source, incomplete)
+                if action == "snapshot":
+                    with self.assertRaises(ValueError):
+                        world.transfer("restore", incomplete, self.root / "bad")
+                world.transfer(action, source, final)
+                self.assertEqual(fragments, {f.name: f.read_bytes() for f in incomplete.iterdir()})
+                self.assertEqual(original, {f.name: f.read_bytes() for f in source.iterdir() if f.is_file()})
+        for name in world.FILES:
+            self.assertEqual((self.source / name).read_bytes(), (self.returned / name).read_bytes())
 
     def test_source_changes_during_copy_and_interrupted_publication(self):
         copy_file = world.copy_file

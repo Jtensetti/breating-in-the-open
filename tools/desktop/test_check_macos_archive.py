@@ -18,13 +18,18 @@ import check_macos_archive as audit
 from test_check import macho, pck
 
 
-def settings(key=b"application/run/main_scene"):
-    path = b"res://huvud.tscn"
-    return (b"ECFG" + struct.pack("<II", 1, len(key)) + key
-            + struct.pack("<III", 8 + len(path), 4, len(path)) + path)
+def settings(key=b"application/run/main_scene", *, services=("Text", "Val", "Ljud")):
+    entries = [(key, b"res://huvud.tscn")]
+    entries.extend((f"autoload/{name}".encode(), f"*res://skript/{name.lower()}.gd".encode())
+                   for name in services)
+    data = bytearray(b"ECFG" + struct.pack("<I", len(entries)))
+    for key, path in entries:
+        value = struct.pack("<II", 4, len(path)) + path + b"\0" * (-len(path) % 4)
+        data += struct.pack("<I", len(key)) + key + struct.pack("<I", len(value)) + value
+    return bytes(data)
 
 
-def game_pack(**changes):
+def game_pack(*, omit="", **changes):
     files = {
         "project.binary": settings(),
         "huvud.tscn.remap": b'[remap]\npath="res://.godot/exported/a-huvud.scn"\n',
@@ -32,8 +37,12 @@ def game_pack(**changes):
         "skript/huvud.gd.remap": b'[remap]\npath="res://skript/huvud.gdc"\n',
         "skript/huvud.gdc": b"GDSCscript",
     }
+    for script in ("text", "val", "ljud", "hud", "menyer"):
+        path = f"skript/{script}.gd"
+        files[path + ".remap"] = f'[remap]\n\npath="res://{path}c"\n'.encode()
+        files[path + "c"] = b"GDSCscript"
     files.update(changes)
-    return pck("macos", extra=files)
+    return pck("macos", omit=omit, extra=files)
 
 
 @unittest.skipUnless(os.name == "posix", "Mac bundles require Unix permissions")
@@ -124,6 +133,25 @@ class Archives(unittest.TestCase):
                          ("project.binary", settings(b"other/unrelated/setting"))):
             self.pack(change={f"Resources/{audit.CLIENT}.pck": game_pack(**{key: bad})})
             self.assertIn(key, self.run_check())
+        self.sign.assert_not_called()
+
+    def test_missing_duplicate_or_unregistered_autoload(self):
+        for name, config in (("Ljud", settings(services=("Text", "Val"))),
+                             ("Text", settings(services=("Text", "Val", "Ljud", "Text"))),
+                             ("Val", settings().replace(b"*res://skript/val", b" res://skript/val"))):
+            with self.subTest(name=name):
+                self.pack(change={f"Resources/{audit.CLIENT}.pck": game_pack(**{"project.binary": config})})
+                self.assertIn("autoload/" + name, self.run_check())
+        self.sign.assert_not_called()
+
+    def test_first_run_script_chain(self):
+        for path, replacement in (("skript/text.gdc", None), ("skript/val.gd.remap", None),
+                                  ("skript/ljud.gdc", b"BROKEN"), ("skript/hud.gd.remap", b"bad"),
+                                  ("skript/menyer.gd.remap", b'[remap]\npath="res://skript/hud.gdc"')):
+            with self.subTest(path=path):
+                data = game_pack(omit=path) if replacement is None else game_pack(**{path: replacement})
+                self.pack(change={f"Resources/{audit.CLIENT}.pck": data})
+                self.assertIn(path, self.run_check())
         self.sign.assert_not_called()
 
     def test_duplicate_unexpected_names_and_symlinks(self):

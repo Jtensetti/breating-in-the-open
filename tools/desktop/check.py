@@ -114,6 +114,10 @@ def macho(f, library):
     require({(0x01000007, 3), (0x0100000C, 0)} <= found, "both x86_64 and arm64 are required")
 
 
+AUTOLOADS = ("Text", "Val", "Ljud")
+STARTUP_SCRIPTS = {f"skript/{name.lower()}.gdc" for name in (*AUTOLOADS, "huvud", "hud", "menyer")}
+
+
 def startup_scene(data):
     """Godot 4.8 ECFG has a count followed by length-prefixed key/value pairs."""
     count, = struct.unpack_from("<I", data, 4)
@@ -128,14 +132,25 @@ def startup_scene(data):
         return data[offset - size:offset]
 
     scenes = []
+    services = {}
+    for name in AUTOLOADS:
+        path = f"*res://skript/{name.lower()}.gd".encode()
+        # Godot Variant type 4 is String, padded to four bytes.
+        services[f"autoload/{name}".encode()] = struct.pack("<II", 4, len(path)) + path + b"\0" * (-len(path) % 4)
+    seen = set()
     for _ in range(count):
         key, value = item(), item()
         if key == b"application/run/main_scene":
             scenes.append(value)
+        if key in services:
+            require(key not in seen and value == services[key], f"incorrect or duplicate {key.decode()} in project.binary")
+            seen.add(key)
     path = b"res://huvud.tscn"
     # Variant type 4 is String. This particular path has no padding.
     require(offset == len(data) and scenes == [struct.pack("<II", 4, len(path)) + path],
             "project.binary must identify exactly one Veyr main scene")
+    missing = services.keys() - seen
+    require(not missing, "project.binary is missing " + ", ".join(k.decode() for k in sorted(missing)))
 
 
 def pck(f, platform, library, *, startup=False):
@@ -150,7 +165,8 @@ def pck(f, platform, library, *, startup=False):
     needed = {config, listing, "project.binary"}
     data = {}
     if startup:
-        needed.update(("huvud.tscn.remap", "skript/huvud.gd.remap"))
+        needed.add("huvud.tscn.remap")
+        needed.update(path[:-1] + ".remap" for path in STARTUP_SCRIPTS)
     targets = set()
     pos = index + 4
     for _ in range(count):
@@ -160,7 +176,7 @@ def pck(f, platform, library, *, startup=False):
         offset, size, entry_flags = f.fields(pos + 4 + n, "<QQ16xI")
         pos += 40 + n
         require(base + offset + size <= index, f"PCK entry outside the data section, {name!r}")
-        if startup and (name.endswith("-huvud.scn") or name == "skript/huvud.gdc"):
+        if startup and (name.endswith("-huvud.scn") or name in STARTUP_SCRIPTS):
             signature = b"RSRC" if name.endswith(".scn") else b"GDSC"
             require(name not in targets and not entry_flags and size > 4
                     and f.read(base + offset, 4) == signature, f"invalid startup asset, {name!r}")
@@ -179,11 +195,17 @@ def pck(f, platform, library, *, startup=False):
     missing = needed - data.keys()
     require(not missing, "PCK is missing " + ", ".join(sorted(missing)))
     if startup:
-        for path, suffix in (("huvud.tscn.remap", "-huvud.scn"), ("skript/huvud.gd.remap", "huvud.gdc")):
+        missing = STARTUP_SCRIPTS - targets
+        require(not missing, "PCK is missing " + ", ".join(sorted(missing)))
+        for path in sorted(name for name in needed if name.endswith(".remap")):
             remap = configparser.ConfigParser(interpolation=None)
-            remap.read_string(data[path])
+            remap.read_string(data[path], source=path)
             target = remap.get("remap", "path", fallback="")
-            require(any(name.endswith(suffix) and target == f'"res://{name}"' for name in targets),
+            if path == "huvud.tscn.remap":
+                valid = any(name.endswith("-huvud.scn") and target == f'"res://{name}"' for name in targets)
+            else:
+                valid = target == f'"res://{path.removesuffix(".remap")}c"'
+            require(valid,
                     f"missing or incorrect startup target in {path}")
     require("res://" + config in data[listing].splitlines(), f"{listing} is missing {config}")
     cfg = configparser.ConfigParser(interpolation=None)
