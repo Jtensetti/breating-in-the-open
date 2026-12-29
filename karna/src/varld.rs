@@ -19,7 +19,7 @@ pub const VARLD_R: f32 = 3800.0;
 mod ytter;
 pub use ytter::cairnfall;
 mod underfold;
-pub use underfold::{inkwell, green_lid};
+pub use underfold::{inkwell, green_lid, buried_mill};
 pub use inkwell::deep_water;
 pub use underfold::{DeepSite, deep_sites, deep_yard, orchard_path, RegionalLift, regional_lifts};
 pub mod roadside;

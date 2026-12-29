@@ -537,8 +537,8 @@ fn katalog() -> Vec<Arbete> {
         &mut v, 34, "Edda Soot", "The Buried Mill",
         crate::varld::deep_sites()[3].camp,
         "The lower yard",
-        "Walk inland from here, beneath the road to Whetstone. The high bank hides the old mill yard. Bring one piece of timber for its cold hearth after you have seen where the wall ends.",
-        "The wall used to hold the millrace. The workers built on the other bank when the roof came down.",
+        "Walk inland beneath the road to Whetstone. The high bank hides the mill. Beyond the lamps, take the upper yard or follow the old dry race. Bring timber for the hearth after seeing the mill.",
+        "The millrace is dry now. The workers built across it when the roof came down. That hearth kept both banks warm.",
         vec![Bevittna(DeepSite(3)), Lamna(Sak::Tra, 1)], 28, Sak::Malm,
     );
     add(
