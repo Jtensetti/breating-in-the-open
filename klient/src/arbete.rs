@@ -24,6 +24,8 @@ fn ledtrad(s: Spar) -> (String, Option<Vec3>) {
         Schakt => ("Visit the lower quay below Old Kettle", Some(hissar()[1].1)),
         Handel => ("Buy something from another traveller at the market", None),
         Klattring => ("Climb a rock face", None),
+        SHOAL_SWIM => ("Swim through the orange shoal", Some(karna::varld::inkwell::shoal())),
+        SHOAL_ICE => ("Stand on ice above the shoal", Some(karna::varld::inkwell::shoal())),
         Worksite(i) => ([
             "Soften the crust in the copper tray",
             "Carry steam sideways through the net",
@@ -125,6 +127,8 @@ pub(super) fn notes(s: &Session) -> String {
         (GateRail, "Under the school rail", "When the bell rings, count the children. When it stops, count them again. A brass screw is missing from the third pair."),
         (SchoolSeat, "The ferryman’s chair", "The cast from The Drowned Bells shows twenty-eight small places. A coil of rope sits under the only chair wide enough for a man. The third pair of screws has a gap."),
         (BellRope, "Above the desks", "The pump crew copied the groove on the rim of the hole. The tiles tore upwards. Someone hauled the bell out after the school went under."),
+        (SHOAL_SWIM, "Under the orange line", "The orange fish part around a swimmer. The first step off the pump road drops more than four metres into a garden of fans."),
+        (SHOAL_ICE, "At the edge of the ice", "The fish part at the rim of the ice. The pump road runs along the wheel side of the pool. Ice only holds for a short time."),
         (Worksite(0), "Steam baking", "An ember on a wet surface raises steam, even on stone. The cloud can mend wounds."),
         (Worksite(1), "Steering a cloud", "A low stroke of the bellows moves a cloud a short way. A wall or another patch will stop it."),
         (Worksite(2), "Laying ice", "The ice scoop freezes a wet surface. On open water, try a short crossing before the ice gives way."),

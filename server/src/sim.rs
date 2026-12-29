@@ -408,6 +408,20 @@ impl Sim {
                     self.op.push(Op::Minne { id: e.id, spar });
                 };
                 if e.k.lage == Lage::Mark && let Some(spar) = uppdrag::markbesok(e.k.pos) { se(spar); }
+                if ar_under(e.k.pos.y) && s.rider.is_none() {
+                    let d = e.k.pos - inkwell::shoal();
+                    if d.x*d.x + d.z*d.z <= 4.5*4.5 {
+                        if e.k.lage == Lage::Sim && (-1.9..0.).contains(&d.y) {
+                            se(uppdrag::SHOAL_SWIM);
+                        } else if e.k.lage == Lage::Mark && (d.y - 0.12).abs() < 0.12 {
+                            let cell = ((e.k.pos.x / RUTA).floor() as i32, (e.k.pos.z / RUTA).floor() as i32);
+                            let layer = faltlager(e.rum, e.k.pos);
+                            if self.falt.get(&(layer.0, layer.1, cell.0, cell.1)).is_some_and(|f| f.f == Falt::Is) {
+                                se(uppdrag::SHOAL_ICE);
+                            }
+                        }
+                    }
+                }
                 if e.k.lage == Lage::Glid && e.k.vel.y > 1. { se(Spar::Stig); }
                 if e.k.lage == Lage::Klattra { se(Spar::Klattring); }
                 if s.rider.is_some() { se(Spar::Ritt); }

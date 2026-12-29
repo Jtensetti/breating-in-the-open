@@ -31,6 +31,10 @@ void fragment() {
 	float g = smoothstep(1.12, 1.3, a) * (1.0 - smoothstep(60.0, 260.0, length(varld - CAMERA_POSITION_WORLD)));
 	ALBEDO = f + g * mix(0.22, 0.035, below);
 	NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);
-	ALPHA = clamp(0.5 + djup * 0.6 + fres * 0.4 + skum, 0.0, 0.96);
+	// Looking down into the Inkwell opens a window onto the fry.
+	// Keep the distant surface and the white lip of the ford intact.
+	float opacity = clamp(0.5 + djup * 0.6 + fres * 0.4 + skum, 0.0, 0.96);
+	float near_pool = below * (1.0 - smoothstep(25.0, 68.0, length(CAMERA_POSITION_WORLD - varld)));
+	ALPHA = mix(opacity, min(opacity, 0.40 + 0.48 * fres + skum), near_pool);
 	ROUGHNESS = 0.12; SPECULAR = 0.6;
 }

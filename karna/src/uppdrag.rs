@@ -9,6 +9,11 @@ use crate::{
 use serde::{Deserialize, Serialize};
 use std::sync::OnceLock;
 
+// The two observations use the existing journal encoding. Slots 0–3
+// still describe the four home workshops, with their original meanings.
+pub const SHOAL_SWIM: Spar = Spar::Worksite(4);
+pub const SHOAL_ICE: Spar = Spar::Worksite(5);
+
 pub const O_NAMN: [&str; 7] = [
     "Reedwake",
     "Cinder Fold",
@@ -564,6 +569,14 @@ fn katalog() -> Vec<Arbete> {
         "Mara Finch found a receipt for twenty-eight small life jackets. Calder copied twenty-nine names. Look under the rail west of the Tuning Gate on Kite’s End. The crew at Ladles took a cast of the floor at The Drowned Bells. They rebuilt the room below the pump at the Inkwell. Take the freight cage down.",
         "Twenty-eight stepped off. The ferryman went back for the bell. I’ll leave his line open.",
         vec![Bevittna(GateRail), Antingen(SchoolSeat, BellRope)], 46, Sak::Frostglas,
+    );
+    add(
+        &mut v, 38, "Orin Plumb", "The Inkwell",
+        crate::varld::inkwell::sounder(),
+        "The orange line",
+        "My son walked out to the pump in fog. He went one step wide and the water took his cap. See those orange fish between the wheel and the school? Swim among them or stand on ice above them. I’ll mark the safe crossing.",
+        "Four corks along the shallow lip. My boy picked the colour. He says the fish can keep his cap.",
+        vec![Antingen(SHOAL_SWIM, SHOAL_ICE)], 26, Sak::Frostglas,
     );
     v
 }

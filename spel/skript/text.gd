@@ -50,6 +50,7 @@ const T := {
 	"school_receipt": "Found the receipt folded under the brass. Here, you can still read it. Kite, E. · 28 life jackets, small. Etta keeps the other slips at the Low Ferry in Cairnfall.",
 	"school_match": "The gap in the third pair? I prised that screw out myself. There was a child’s tooth tucked in the hole. Would you tell Etta at the Low Ferry? She still sets a place for someone.",
 	"school_return": "Etta sent the page back. Listen. Two taps for each pair of feet, then one for the man who went back. I’ve tied the sailcloth to the rail. Count the tails.",
+	"local_38": "The water comes to my knees on the pump road. Beyond it I can’t touch bottom.",
 	"local_37": "I still keep a lamp for the last name on that page.",
 	"local_36": "The old orchard held up the roof. Something taller grows down here now.",
 	"ask_0": "What spoils a loaf?",

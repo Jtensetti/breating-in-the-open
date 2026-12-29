@@ -183,7 +183,19 @@ impl Varldsvy {
     #[func] fn varlden(&mut self) -> GString { self.varld_ny = false; self.varld_json.clone() }
     #[func] fn ny_varld(&self) -> bool { self.varld_ny }
     #[func] fn handelser(&mut self) -> VarArray { std::mem::take(&mut self.hander) }
-    /// Skicka en avsikt som JSON, i samma form som protokollet.
+    /// Read only while the pool is in view. Everyone sees the shoal split
+    /// when a swimmer enters or a cold patch reaches the orange line.
+    #[func] fn shoal_disturbed(&self) -> bool {
+        let Some(s) = &self.s else { return false };
+        if s.mall.is_some() { return false; }
+        let c = inkwell::shoal();
+        let k = &self.jag.kropp;
+        if k.lage == Lage::Sim && k.pos.distance_squared(c) < 36. { return true; }
+        if s.andra.values().any(|g| g.ser.sort == Sort::Spelare && g.r.hp > 0.
+            && g.r.lage() == Lage::Sim && g.r.pos.distance_squared(c) < 36.) { return true; }
+        let (x, z) = ((c.x / RUTA).floor() as i32, (c.z / RUTA).floor() as i32);
+        (x-2..=x+2).any(|i| (z-2..=z+2).any(|j| s.falt.get(&(i, j)) == Some(&Falt::Is)))
+    }
     #[func] fn picnic_spots(&self) -> VarArray {
         [117, 133].into_iter().map(|i| v3(karna::uppdrag::oplats(i)).to_variant()).collect()
     }
@@ -202,6 +214,7 @@ impl Varldsvy {
     #[func] fn arbeten(&self) -> GString {
         self.s.as_ref().map_or_else(||GString::from("[]"), |s| GString::from(arbete::lista(s).as_str()))
     }
+    /// Send an intent in the same JSON format as the protocol.
     #[func] fn kmd(&mut self, j: GString) -> bool { let Ok(v) = serde_json::from_str::<serde_json::Value>(&j.to_string()) else { return false }; match serde_json::from_value::<Kmd>(json_heltal(v)) { Ok(k) => { if let Some(s) = &mut self.s { s.kmd(k); } true } Err(e) => { godot_error!("unrecognised command {j}: {e}"); false } } }
 
     #[func] fn kamera_fri(&self, fran: Vector3, till: Vector3) -> f32 {
@@ -217,6 +230,7 @@ impl Varldsvy {
     #[func] fn foundry_lane(&self) -> PackedVector2Array {
         PackedVector2Array::from(&foundry::LANE[1..].iter().map(|p| Vector2::new(p.x,p.y)).collect::<Vec<_>>()[..])
     }
+    #[func] fn cave_floor(&self, x: f32, z: f32) -> f32 { self.varld.hojd(x, z, true) }
     #[func] fn hojd(&self, x: f32, z: f32) -> f32 { karna::varld::hojd(x, z) }
     /// Materialets id, eller -1 när ingen källa är nåbar i den här riktningen.
     #[func] fn material_nu(&self) -> i32 {
@@ -970,10 +984,17 @@ fn kartografi() -> VarDictionary {
     let lifts: VarArray = regional_lifts().iter().map(|lift|
         varray![lift.name, Vector2::new(lift.bottom.x, lift.bottom.z), lift.bottom.y].to_variant()
     ).collect();
+    let pool = inkwell::shoal();
+    let roots: VarArray = [(-6., 0.), (4., -2.), (2., 2.)].map(|(x, z)| {
+        let (x, z) = (pool.x + x, pool.z + z);
+        v3(vec3(x, hojd_under(x, z), z)).to_variant()
+    }).into_iter().collect();
+    let marks: VarArray = inkwell::ford_marks().into_iter().map(|p| v3(p).to_variant()).collect();
     let kaj = hissar()[1].1;
     // Source shelter and combat boundaries from the same rules as the server.
     vdict! {
         "reach_places" => &places,
+        "shoal" => v3(pool), "sounder" => v3(inkwell::sounder()), "reef_roots" => &roots, "ford_marks" => &marks,
         "kust" => &kust, "oar" => &oar, "leder" => &leder, "deep_sites" => &deep, "regional_lifts" => &lifts,
         "kaj" => v3(kaj), "spegel" => hojd_under(0., 0.),
         "byfred" => BY_FRED, "lafred" => karna::strid::LA_FRED,

@@ -1,4 +1,4 @@
-//! Thirty-two named craftspeople and twelve villagers in travel clothes.
+//! Thirty-three named craftspeople and twelve villagers in travel clothes.
 //! All share the rig, joints and grips of the role outfits. The trade must
 //! read in the silhouette without colour. Tools are objects in the hand or
 //! on the back. No flame or glow ever appears in an empty hand.
@@ -13,7 +13,7 @@ pub const BYBOR: u32 = 12;
 
 /// Exactly the names in karna::uppdrag, in numerical order from 6.
 /// The second value is the figure's scale. The joints scale with it.
-const NAMN: [(&str, f32); 32] = [
+const NAMN: [(&str, f32); 33] = [
     ("Iven Pike", 1.0),      // carter
     ("Orla Wick", 0.96),     // hearth keeper
     ("Kit Alder", 0.94),     // basket carrier
@@ -45,7 +45,8 @@ const NAMN: [(&str, f32); 32] = [
     ("Edda Soot", 0.98),
     ("Mara Chalk", 0.96),
     ("Rowan Wicker", 1.02),
-    ("Etta Brill", 0.99),   // keeper of the ferry register
+    ("Etta Brill", 0.99),    // keeper of the ferry register
+    ("Orin Plumb", 1.02),    // sounder
 ];
 
 pub fn namngiven(namn: &str) -> Option<(u32, f32)> {
@@ -2129,8 +2130,53 @@ impl F {
             }
             25..=30 => self.deep_worker(i - 25),
             31 => self.ferry_clerk(),
+            32 => self.sounder(),
             _ => unreachable!("no craftsperson at index {i}"),
         }
+    }
+
+    fn sounder(&mut self) {
+        const MINT: u32 = 0x94bba2;
+        const ORANGE: u32 = 0xed6232;
+        self.kropp(&Kropp {
+            hud: 0x945738,
+            har: 0x302724,
+            frisyr: Kort,
+            rock: MINT,
+            arm: MINT,
+            krage: ORANGE,
+            byxa: 0x243b40,
+            fall: 0.68,
+            vid: 0.24,
+            ..BAS
+        });
+        self.krage(ORANGE, 1.16, 0.279);
+        self.huva(0xcba977, MINT, PALS);
+        // The two prongs lift a mooring line without snagging the cord.
+        self.hand(1., |f| {
+            f.stav(0x50342b, 1.01);
+            for s in [-1., 1.] {
+                f.ror(MASSING, BRONS, Vec3::Y * 0.99, vec3(s * 0.102, 1.165, 0.), 0.027, 0.016);
+            }
+            if f.fin {
+                for i in -3..=4 {
+                    if i == 0 { continue; }
+                    let a = Vec3::Y * (i as f32 * 0.21);
+                    let c = if i % 2 == 0 { LINNE } else { ORANGE };
+                    f.ror(c, VAV, a, a + Vec3::Y * 0.067, 0.022, 0.022);
+                }
+            }
+        });
+        self.hand(-1., |f| {
+            f.b.m = f.b.m.mul(&M4::ry(TAU / 4.));
+            f.ring(0xc29660, VAV, vec3(0., -0.164, 0.), 0.19, 0.046, 0.033);
+            f.lada(ORANGE, VAV, vec3(0., -0.329, 0.), vec3(0.038, 0.031, 0.039));
+            if f.fin {
+                f.ring(LINNE, VAV, vec3(0., -0.164, 0.032), 0.176, 0.021, 0.009);
+                f.ror(LINNE, VAV, vec3(0., -0.33, 0.), vec3(0., -0.53, 0.), 0.007, 0.007);
+                f.svarv(MASSING, BRONS, Vec3::ZERO, &[(-0.61, 0.005), (-0.55, 0.033), (-0.52, 0.015)], 1.);
+            }
+        });
     }
 
     fn ferry_clerk(&mut self) {
@@ -2294,7 +2340,7 @@ mod tests {
     fn alla_nya_arbeten_har_en_egen_figur() {
         let nya: Vec<_> = karna::uppdrag::alla().iter().filter(|a| a.nr >= 6).collect();
         assert_eq!(nya.len(), NAMN.len());
-        assert_eq!((NAMN.len(), BYBOR), (32, 12));
+        assert_eq!((NAMN.len(), BYBOR), (33, 12));
         let mut nycklar = HashSet::new();
         for a in nya {
             let (k, skala) =

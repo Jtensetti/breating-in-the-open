@@ -114,6 +114,7 @@ impl Hjarta {
 #[cfg(test)]
 mod prov {
     use super::*;
+    use karna::uppdrag::{SHOAL_ICE, SHOAL_SWIM};
     fn vid(nr: u8) -> Plats {
         Plats {
             rum: 0,
@@ -146,6 +147,39 @@ mod prov {
             assert_eq!(h.kar[&id].d.journal.klara, [n]);
             assert_eq!(h.saml.fyrar, [n]);
         }
+    }
+
+    #[test]
+    fn shoal_visitors_keep_their_evidence_and_share_one_light() {
+        let mut h = Hjarta::ny(crate::val(0, ":memory:".into())).unwrap();
+        let place = vid(38);
+        for (id, trace, pay, coins, glass) in [
+            (41, SHOAL_SWIM, Svar::Lamna, 26, 0),
+            (42, SHOAL_ICE, Svar::Varor, 0, 2),
+        ] {
+            h.bok.db.execute("INSERT INTO kar(id) VALUES(?)", [id]).unwrap();
+            h.lagg_kar(id, Data::default());
+            h.notera(id, Spar::Motte(38));
+            h.svara(id, 38, Svar::Ta, &place).unwrap();
+            assert_eq!(h.svara(id, 38, pay, &place), Err("arbete_saknas"));
+            h.notera(id, trace);
+            h.svara(id, 38, Svar::Avsta, &place).unwrap();
+            h.spola();
+            let saved: String = h.bok.db.query_row("SELECT data FROM kar WHERE id=?", [id], |r| r.get(0)).unwrap();
+            h.lagg_kar(id, las_kar(&saved).unwrap());
+            assert!(h.kar[&id].d.journal.aktiva.is_empty());
+            h.svara(id, 38, Svar::Ta, &place).unwrap();
+            h.svara(id, 38, pay, &place).unwrap();
+            h.spola();
+            for choice in [Svar::Lamna, Svar::Varor] {
+                assert_eq!(h.svara(id, 38, choice, &place), Err("arbete_klart"));
+            }
+            assert_eq!(h.bok.har(id as i64, Sak::Bris), coins);
+            assert_eq!(h.bok.har(id as i64, Sak::Frostglas), glass);
+            assert_eq!(h.kar[&id].d.journal.klara, [38]);
+        }
+        let saved: Samhalle = serde_json::from_str(&h.bok.las("samhalle").unwrap()).unwrap();
+        assert_eq!(saved.fyrar, [38]);
     }
 
     #[test]

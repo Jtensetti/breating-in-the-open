@@ -378,7 +378,7 @@ fn buried_mill_upper_yard_and_dry_race_join_the_old_lamp_road() {
     }
     assert!(tryckficka(s.v[0].k.pos));
     assert_eq!(s.v[0].maxhp, full);
-    assert!(s.v[0].hp > 0);
+    assert!(s.v[0].hp > 0.0);
     hall(&mut s, knapp::ANVAND, 12);
     assert!(s.v[0].k.pos.distance(lift.top) < 0.05);
 }

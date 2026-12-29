@@ -7,6 +7,9 @@ var gard := preload("res://skript/gard.gd").new()
 var fyrar := preload("res://skript/fyrar.gd").new()
 var worksites := preload("res://skript/worksites.gd").new()
 var picnic := preload("res://skript/picnic.gd").new()
+var wind_sails := preload("res://skript/wind_sails.gd").new()
+var shade := preload("res://skript/market_shade.gd").new()
+var orange_line := preload("res://skript/orange_line.gd").new()
 var sodra := preload("res://skript/sodra.gd").new()
 var fartfilter := ColorRect.new()
 var fartmat := ShaderMaterial.new()
@@ -106,6 +109,9 @@ func _ready() -> void:
 	add_child(fyrar)
 	add_child(worksites)
 	add_child(picnic)
+	for site in [wind_sails, shade, orange_line]:
+		add_child(site)
+		site.setup(tabeller.atlas)
 	add_child(sodra)
 	sodra.bygg(varld)
 	# Endast den tredimensionella bilden passerar filtret. HUD ligger på egen canvas.
@@ -323,7 +329,16 @@ func _process(dt: float) -> void:
 	picnic.visible = gard.visible
 	worksites.tick(self,p)
 	picnic.tick(self,p)
-	gard.steg(dt,inne and gard.visible,p,tid,vind)
+	var outdoors := inne and gard.visible
+	var signals: Array = varldmer.get("fyrar", [])
+	var still: bool = Val.v.mindre_rorelse
+	var mill_wind := vind
+	if outdoors and p.distance_squared_to(wind_sails.anchor) <= wind_sails.RELEASE * wind_sails.RELEASE:
+		mill_wind = varld.vind_vid(wind_sails.anchor)
+	wind_sails.step(dt, outdoors, p, mill_wind, still)
+	shade.step(dt, outdoors, p, vind, still, signals.has(float(shade.JOB)))
+	orange_line.step(dt, outdoors, p, still, signals.has(float(orange_line.JOB)), varld)
+	gard.steg(dt,outdoors,p,tid,vind)
 	sodra.visible = gard.visible and p.y > -300.0
 	sodra.steg(p,tid,varldmer.get("klapp") if inne and sodra.visible else null)
 	var styrka := float(Val.v.get("rorelseoskarpa",0.0)) if fangad() and not Val.v.mindre_rorelse else 0.0

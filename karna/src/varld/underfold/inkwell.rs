@@ -45,6 +45,28 @@ pub fn level() -> f32 {
     basin().level
 }
 
+/// Snap to a terrain vertex so the shoal, journal and client's reef agree.
+pub fn shoal() -> Vec3 {
+    let c = (position(51., -7.) * 0.5).round() * 2.;
+    Vec3::new(c.x, level(), c.y)
+}
+
+fn ford_centre(x: f32) -> f32 {
+    10. + (x * 0.2).sin() * 1.7
+}
+
+/// Keep the corks a metre to the side of the shallow, winding pump road.
+pub fn ford_marks() -> [Vec3; 4] {
+    [34., 39., 44., 49.].map(|x: f32| {
+        let q = position(x, ford_centre(x) - 1.);
+        Vec3::new(q.x, level(), q.y)
+    })
+}
+
+pub fn sounder() -> Vec3 {
+    super::ground(position(17., -3.), true)
+}
+
 /// The water plane ends inside dry rock. The terrain (including its two
 /// metre triangulation) determines the shoreline, even on the intake isle.
 pub fn plane(p: Vec2) -> Option<f32> {
@@ -84,7 +106,7 @@ pub(in crate::varld) fn bed(p: Vec2, original: f32) -> f32 {
     // Raised end of the broken pump race, shallow submerged path, then a
     // drop into open water. The far side can be reached dry in either direction.
     let intake = (q - vec2(56., 10.)).length();
-    let causeway = (q.y - 10. - (q.x * 0.2).sin() * 1.7).abs();
+    let causeway = (q.y - ford_centre(q.x)).abs();
     let shelf = mjuk(6.5, 2.3, causeway) * mjuk(58., 53., q.x);
     let bottom = -4.7 + 0.27 * (q.x * 0.34 + q.y * 0.17).cos();
     let floor = bottom + (-0.55 - bottom) * shelf;
@@ -163,6 +185,25 @@ mod tests {
     use crate::kropp::{Indata, Kropp, Lage, MANNISKA, Omgivning, steg};
     use crate::varld::{Varld, hojd_under};
     use crate::{DT, HZ, vec3};
+
+    #[test]
+    fn orange_line_clears_the_swim_lane_and_marks_the_wade() {
+        let c = shoal();
+        for x in -5..=4 {
+            for z in -3..=2 {
+                let p = c + vec3(2. * x as f32, 0., 2. * z as f32);
+                assert_eq!(deep_water(p), Some(c.y));
+                assert!(c.y - hojd_under(p.x, p.z) > 4.3);
+            }
+        }
+        assert!(sounder().y > level() + 1.);
+        let world = Varld::ny();
+        for p in ford_marks() {
+            assert_eq!(deep_water(p), Some(level()));
+            let depth = level() - world.hojd(p.x, p.z, true);
+            assert!((0.2..1.1).contains(&depth), "marker at {p} in {depth} m");
+        }
+    }
 
     #[test]
     fn inkwell_rim_seals_the_water_and_the_shoal_can_freeze() {

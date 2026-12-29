@@ -1,0 +1,7 @@
+# Orin's ferry cork. Z up, the waterline crosses the widest part of the cork.
+body = revolve([(0,-.16),(.12,-.14),(.21,-.055),(.224,.027),(0,.027)],segs=12) | mat("Cork",color=(.54,.21,.062),roughness=.91)
+sash = cone(.231,.211,.075,z0=.027,segs=12) | mat("Salt",color=(.97,.83,.50),roughness=.88)
+cap = revolve([(0,.102),(.202,.102),(.18,.139),(.112,.17),(0,.17)],segs=12) | mat("Cork",color=(.54,.21,.062),roughness=.91)
+shoe = revolve([(0,.17),(.119,.17),(.119,.216),(.07,.256),(0,.256)],segs=10) | mat("Oxide",color=(.026,.19,.175),metallic=.47,roughness=.49)
+fork = extrude2d([(-.025,.256),(.025,.256),(.037,.31),(.126,.45),(.12,.57),(.084,.51),(.065,.42),(0,.35),(-.065,.42),(-.084,.51),(-.12,.57),(-.126,.45),(-.037,.31)],-.024,.024,plane="xz") | mat("Bronze",color=(.72,.38,.09),metallic=.6,roughness=.35)
+wick = revolve([(0,.35),(.027,.391),(.056,.474),(.041,.54),(0,.596)],segs=9) | mat("Amber",color=(1,.32,.045),emissive=(1,.26,.018),roughness=.23)

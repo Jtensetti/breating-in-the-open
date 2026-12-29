@@ -36,7 +36,10 @@ func steg(spel: Node3D, p: Vector3) -> void:
 			var q: Array = a.pos
 			var plats := Vector3(q[0],q[1],q[2]) + Vector3(-1.16,0,-0.72)
 			if int(a.nr) == 6: plats += Vector3(0,0,1.3)
-			if plats.y < 120.0: plats.y = spel.varld.hojd(plats.x,plats.z)
+			if plats.y < -340.0:
+				plats.y = spel.varld.cave_floor(plats.x, plats.z)
+			elif plats.y < 120.0:
+				plats.y = spel.varld.hojd(plats.x, plats.z)
 			orter.append(plats)
 			if int(a.nr) == RollCall.JOB:
 				var point: Array = a.mal[0].pos
