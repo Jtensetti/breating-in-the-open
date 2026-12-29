@@ -325,6 +325,13 @@ fn routes(i: usize) -> &'static [Round] {
             for (x,z) in [(65., 140.), (141., 156.)] {
                 yard.add(story.wildlife, vec2(x,z));
             }
+            // Append the northern ridge inhabitants; older route slots stay put.
+            for (x,z) in [(54., -172.), (92., -160.), (172., -100.), (130., -78.)] {
+                yard.add(Sort::Folk, vec2(x,z));
+            }
+            for (x,z) in [(109., -126.), (162., -85.)] {
+                yard.add(story.wildlife, vec2(x,z));
+            }
         }
         yard.routes
     })
