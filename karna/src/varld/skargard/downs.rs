@@ -42,7 +42,16 @@ pub(super) fn ridges(q: Vec2) -> f32 {
     // The spring still cuts its own channel and sets the deck height.
     let d = (q - BROOK.center).abs();
     let shoulder = (BROOK.deck() - 0.75) * mjuk(12., 7.5, d.x) * mjuk(6., 2., d.y);
-    let land = (west + east) * (0.91 + 0.16 * scree) + saddle + shoulder;
+    let mut land = (west + east) * (0.91 + 0.16 * scree) + saddle + shoulder;
+    // The lee side of the south crag was cut into a long shelf. Keep the
+    // old skyline above the cattle track and feather the cut into both ends.
+    if q.y > 10. && q.x < -18. {
+        let tread = mjuk(10., 64., q.y);
+        let width = mjuk(-122., -102., q.x) * mjuk(-18., -45., q.x);
+        let bench = width * mjuk(104., 82., q.y) * mjuk(10., 30., q.y)
+            * mjuk(45., 65., q.y.max((q.x + 68.).abs() + 30.));
+        land += (8.5 * tread - land) * bench;
+    }
     if q.y >= -46. || (q.x - 12.).abs() >= 50. {
         return land;
     }
@@ -66,6 +75,22 @@ pub(super) const DROVE: [Vec2; 7] = [
     Vec2::new(96., -14.),
 ];
 
+// From the smithy to the west end of the village. The night pen lies
+// below the crest, out of sight of the day road through the saddle.
+pub(super) const LAMPLIGHT: [Vec2; 10] = [
+    DROVE[0],
+    vec2(-108., 29.),
+    vec2(-103., 52.),
+    vec2(-92., 68.),
+    vec2(-81., 73.),
+    vec2(-63., 73.),
+    vec2(-46., 64.),
+    vec2(-33., 46.),
+    vec2(-32., 25.),
+    DROVE[2],
+];
+pub(super) const PEN: Vec2 = vec2(-81., 81.);
+
 // The old high track connects opposite banks above the springhead.
 pub(super) const FOLD: [Vec2; 11] = [
     DROVE[4],
@@ -86,6 +111,8 @@ pub(super) const FIREWOOD: Vec2 = vec2(22., -110.);
 
 pub(super) fn surface(q: Vec2, height: f32) -> Mark {
     let lane = DROVE.windows(2).any(|p| segavst(q, p[0], p[1]) < 2.1)
+        || q.x < -24. && q.y > 0. && (LAMPLIGHT.windows(2).any(|p| segavst(q, p[0], p[1]) < 2.)
+            || segavst(q, LAMPLIGHT[4], PEN) < 1.8)
         || segavst(q, Vec2::ZERO, vec2(23.5, 127.4)) < 2.7
         || q.y < -20.
             && q.y > -113.
@@ -183,6 +210,25 @@ pub(super) fn settlement(i: usize, mut put: impl FnMut(Objekt, f32, f32, f32)) {
         (Windfall, FIREWOOD.x, FIREWOOD.y, 1.),
         (Fir, 26., -113., 1.2),
         (Fir, 27., -109., 0.8),
+        // A matched pair of lamps at the fork in the drove, then single
+        // lights round the blind side. The pen door looks back at the track.
+        (Glodlok, -111., 11., 1.2),
+        (Glodlok, -116., 12., 1.),
+        (Glodlok, -105., 37., 1.2),
+        (Glodlok, -98., 54., 1.2),
+        (Glodlok, -90., 65., 1.4),
+        (Stall, PEN.x, PEN.y, 1.),
+        (Glodlok, -78., 78., 1.5),
+        (Lager, -88., 76., 1.),
+        (Hydda, -92., 79., 0.87),
+        (Stubbe, -75., 83., 1.),
+        (Alder, -71., 84., 1.25),
+        (Alder, -64., 83., 0.96),
+        (Windfall, -57., 79., 1.),
+        (Glodlok, -46., 59., 1.2),
+        (Glodlok, -30., 43., 1.05),
+        (Glodlok, -29., 25., 0.95),
+        (Glodlok, -31., 8., 1.3),
     ] {
         put(sort, x, z, s);
     }

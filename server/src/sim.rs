@@ -435,7 +435,7 @@ impl Sim {
                 _ => { s.fast = 0; let a = e.id as f32; e.k.vel = vec3(a.sin() * 9.0, 9.0, a.cos() * 9.0); e.k.lage = Lage::Luft; }
             }
         } else {
-            let mut j = JagLage { kropp: e.k, rider: s.rider.map(|r| r.0), strid: e.strid > 0.0, maxork, orkfaktor: 1.0, ..Default::default() };
+            let mut j = JagLage { kropp: e.k, tamjer: s.tamjer, rider: s.rider.map(|r| r.0), strid: e.strid > 0.0, maxork, orkfaktor: 1.0, ..Default::default() };
             if s.ater > 0.0 { j.strid = true; }
             let fy = fysik(&j);
             let mut k = e.k;
@@ -481,6 +481,12 @@ impl Sim {
                 if e.k.lage == Lage::Glid && e.k.vel.y > 1. { se(Spar::Stig); }
                 if e.k.lage == Lage::Klattra { se(Spar::Klattring); }
                 if s.rider.is_some() { se(Spar::Ritt); }
+                // Use displacement so pushing against a gate cannot count as a pass.
+                if s.fast == 0 && s.rider.is_some() && e.k.lage == Lage::Mark
+                    && let Some(spar) = uppdrag::saddle::visit(e.k.pos, (e.k.pos - p) / dt)
+                {
+                    se(spar);
+                }
                 if e.k.pos.distance_squared(karna::back::AXEL) < 32.*32.
                     && self.back.is_some_and(|b| b.slag > 0 && (0.0..0.65).contains(&(self.tid - b.tid_slag))) {
                     se(Spar::Slag);

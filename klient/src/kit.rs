@@ -736,14 +736,17 @@ fn djur(fil: &[u8], sort: Sort) -> Nat {
             _ => 40,
         };
         if (41..=44).contains(&d.ben) && rot != namn {
-            d.kna = tr
+            let knee = tr
                 .p(m.led(&match rot {
                     "ThighL" | "ThighR" => rot.replace("Thigh", "Knee"),
                     "ForeL" | "ForeR" if art == "Gullump" => rot.replace("Fore", "Elbow"),
                     _ if rot.starts_with("Coxa") => rot.replace("Coxa", "Shin"),
                     _ => format!("{rot}Knee"),
-                }))
-                .y;
+                }));
+            d.kna = knee.y;
+            // These joints turn about X. Carry the actual knee depth in
+            // the unused X component so the lower leg stays on its hinge.
+            if crate::gait::hoofed(sort) { d.pivot.x = knee.z; }
         }
         Some(d)
     });

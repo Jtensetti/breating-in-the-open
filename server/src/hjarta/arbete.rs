@@ -125,6 +125,43 @@ mod prov {
         }
     }
     #[test]
+    fn saddle_pay_survives_abandonment_reload_and_a_second_rider() {
+        use karna::uppdrag::saddle::FIRST;
+        let mut h = Hjarta::ny(crate::val(0, ":memory:".into())).unwrap();
+        let nr = FIRST + 2;
+        let here = vid(nr);
+        for (id, choice, coins, soup) in [(71, Svar::Lamna, 22, 0), (72, Svar::Varor, 0, 2)] {
+            h.bok.db.execute("INSERT INTO kar(id) VALUES(?)", [id]).unwrap();
+            h.lagg_kar(id, Data::default());
+            for event in [Spar::Ritt, Spar::Worksite(133), Spar::Motte(nr)] {
+                h.notera(id, event);
+            }
+            h.svara(id, nr, Svar::Ta, &here).unwrap();
+            assert!(h.ge(id, id, &[(Sak::Tra, 1)], "runner"));
+            assert_eq!(h.svara(id, nr, choice, &here), Err("arbete_saknas"));
+            assert_eq!(h.bok.har(id as i64, Sak::Tra), 1);
+            h.svara(id, nr, Svar::Avsta, &here).unwrap();
+            h.notera(id, Spar::Worksite(132));
+            h.spola();
+            let saved: String = h.bok.db.query_row("SELECT data FROM kar WHERE id=?", [id], |r| r.get(0)).unwrap();
+            h.lagg_kar(id, las_kar(&saved).unwrap());
+            assert!(h.kar[&id].d.journal.aktiva.is_empty());
+            h.svara(id, nr, Svar::Ta, &here).unwrap();
+            assert_eq!(h.svara(id, nr, choice, &vid(FIRST)), Err("for_langt"));
+            h.svara(id, nr, choice, &here).unwrap();
+            h.spola();
+            for again in [Svar::Lamna, Svar::Varor] {
+                assert_eq!(h.svara(id, nr, again, &here), Err("arbete_klart"));
+            }
+            assert_eq!(h.bok.har(id as i64, Sak::Tra), 0);
+            assert_eq!(h.bok.har(id as i64, Sak::Bris), coins);
+            assert_eq!(h.bok.har(id as i64, Sak::Varmsoppa), soup);
+        }
+        let world: Samhalle = serde_json::from_str(&h.bok.las("samhalle").unwrap()).unwrap();
+        assert_eq!(world.fyrar, [nr]);
+    }
+
+    #[test]
     fn school_evidence_survives_reload_and_both_witnesses_are_paid_once() {
         let mut h = Hjarta::ny(crate::val(0, ":memory:".into())).unwrap();
         let n = karna::varld::school::JOB;

@@ -1,5 +1,6 @@
 //! Kopplingen till Godot: tar emot inmatning, kör samma regler som servern och ritar världen.
 mod ljud;
+mod gait;
 mod arbete;
 mod skargard;
 mod streaming;
@@ -181,7 +182,7 @@ impl Varldsvy {
     #[func] fn jag(&self) -> VarDictionary {
         let j = &self.jag;
         let mangd: VarArray = j.kit.mangd.iter().map(|&m| (m as i32).to_variant()).collect();
-        vdict! { "pos" => self.pos(), "yaw" => j.kropp.yaw, "fart" => v3(j.kropp.vel), "lage" => j.kropp.lage as i32, "hp" => j.hp, "maxhp" => j.maxhp, "ork" => j.kropp.ork, "maxork" => j.maxork, "trott" => j.kropp.trott > 0.0, "verktyg" => j.kit.valt as i32, "mangd" => &mangd, "vila" => j.kit.vila, "kapacitet" => j.kit.kapacitet as i32, "matt" => j.matt, "ater" => j.ater, "strid" => j.strid, "nere" => j.nere, "tamjer" => j.tamjer, "fast" => j.fast != 0, "tryck" => j.tryck, "rider" => j.rider.map_or(-1, |r| r as i32), "st" => j.st.flaggor() as i32, "id" => self.s.as_ref().map_or(0, |s| s.id) as i64, "mall" => self.s.as_ref().and_then(|s| s.mall).map_or(-1, |m| m as i32) }
+        vdict! { "pos" => self.pos(), "yaw" => j.kropp.yaw, "fart" => v3(j.kropp.vel), "lage" => j.kropp.lage as i32, "hp" => j.hp, "maxhp" => j.maxhp, "ork" => j.kropp.ork, "maxork" => j.maxork, "trott" => j.kropp.trott > 0.0, "verktyg" => j.kit.valt as i32, "mangd" => &mangd, "vila" => j.kit.vila, "kapacitet" => j.kit.kapacitet as i32, "matt" => j.matt, "ater" => j.ater, "strid" => j.strid, "nere" => j.nere, "tamjer" => j.tamjer, "fast" => j.fast != 0, "tryck" => j.tryck, "rider" => j.rider.map_or(-1, |r| r as i32), "saddle_height" => j.rider.and_then(|r| r.def().rid).map_or(0., |r| r.sits), "st" => j.st.flaggor() as i32, "id" => self.s.as_ref().map_or(0, |s| s.id) as i64, "mall" => self.s.as_ref().and_then(|s| s.mall).map_or(-1, |m| m as i32) }
     }
     #[func] fn mer(&mut self) -> GString { self.mer_ny = false; self.mer_json.clone() }
     #[func] fn ny_mer(&self) -> bool { self.mer_ny }
@@ -287,11 +288,14 @@ impl Varldsvy {
         })
     }
     #[func] fn anvand_nu(&self) -> VarArray {
-        let Some(s) = &self.s else { return VarArray::new() }; let p = self.jag.kropp.pos; let mut b: Option<(f32, String, String, i32)> = None;
+        let Some(s) = &self.s else { return VarArray::new() };
+        // The server dismounts before considering a door, person or entrance.
+        if self.jag.rider.is_some() { return varray!["kliv_av", "", -1]; }
+        let p = self.jag.kropp.pos; let mut b: Option<(f32, String, String, i32)> = None;
         let mut prova = |d: f32, k: &str, n: String, x: i32| if b.as_ref().is_none_or(|b| d < b.0) { b = Some((d, k.into(), n, x)); };
         for g in s.andra.values() { let d = g.r.pos.distance(p) - g.ser.sort.def().r; let n = || if g.ser.namn.is_empty() { String::new() } else { g.ser.namn.clone() }; let so = g.ser.sort; if g.r.hp <= 0.0 && g.r.lage() != Lage::Nere { continue; }
-            match so { Sort::Kista if d < 2.0 => prova(d, "oppna", n(), so as i32), Sort::Fro if d < 2.0 => prova(d, "ta_suck", n(), so as i32), Sort::Ledare | Sort::Folk if d < 2.4 => prova(d, "prata", n(), so as i32), Sort::Urandan if d < 3.6 && g.r.flaggor & flagga::STEL != 0 => prova(d, "klattra_upp", n(), so as i32), Sort::Spelare | Sort::Foljare if d < 2.2 && g.r.lage() == Lage::Nere => prova(d, "hjalp_upp", n(), so as i32), q if d < 2.6 && self.jag.rider.is_none() && q.def().rid.is_some() && !matches!(q, Sort::Urandan) => prova(d, "rid", n(), so as i32), _ => {} } }
-        if s.mall.is_none() && self.jag.rider.is_none() && self.jag.fast==0 {
+            match so { Sort::Kista if d < 2.0 => prova(d, "oppna", n(), so as i32), Sort::Fro if d < 2.0 => prova(d, "ta_suck", n(), so as i32), Sort::Ledare | Sort::Folk if d < 2.4 => prova(d, "prata", n(), so as i32), Sort::Urandan if d < 3.6 && g.r.flaggor & flagga::STEL != 0 => prova(d, "klattra_upp", n(), so as i32), Sort::Spelare | Sort::Foljare if d < 2.2 && g.r.lage() == Lage::Nere => prova(d, "hjalp_upp", n(), so as i32), q if d < 2.6 && q.def().rid.is_some() && !matches!(q, Sort::Urandan) => prova(d, "rid", n(), so as i32), _ => {} } }
+        if s.mall.is_none() && self.jag.fast==0 {
             if self.jag.kropp.lage == Lage::Mark {
                 if let Some(lot)=wards::door_at(p) {
                     if !s.borta.contains(&lot.id) {return varray!["ward_open",lot.name(),-1];}
@@ -322,7 +326,7 @@ impl Varldsvy {
                 return varray![k, "", -1];
             }
         }
-        if b.is_none() { if let Some(m) = self.ingang(p) { return varray!["ga_in", MALLAR[m].namn[0], m as i32]; } if self.jag.rider.is_some() { return varray!["kliv_av", "", -1]; } if matches!(s.rum, Rum::Instans(_)) { return VarArray::new(); } }
+        if b.is_none() { if let Some(m) = self.ingang(p) { return varray!["ga_in", MALLAR[m].namn[0], m as i32]; } if matches!(s.rum, Rum::Instans(_)) { return VarArray::new(); } }
         b.map_or(VarArray::new(), |b| varray![b.1.as_str(), b.2.as_str(), b.3])
     }
     fn ingang(&self, p: Vec3) -> Option<usize> { let s = self.s.as_ref()?; if s.mall.is_some() { return None; } let q = vec2(p.x, p.z); if ar_under(p.y) { let m = REGION[2].mitt; return (q.distance(m - m.normalize() * 30.0) < 10.0).then_some(URANDAN); } if p.y > hojd(p.x, p.z) + 4.0 { return None; } (0..4).find(|&i| q.distance(dungeon(i)) < 6.0).or_else(|| (0..4).find(|&i| q.distance(REGION[i].mitt - REGION[i].mitt.normalize() * 9.0) < 6.0).map(|i| i + 4)) }
@@ -693,12 +697,19 @@ impl Varldsvy {
         let hand = if last { 9 } else if grip.is_some() && hand == 0 { 11 }
             else if grip.is_none() && matches!(hand,7 | 8) { 0 } else { hand };
         let (sjal, ancestry, craft) = appearance.unwrap_or((0, -1, -1));
+        // Pose 11 shares the mount's phase without consuming hand or scarf bits.
+        let hoof = rider.is_some_and(gait::hoofed) && lage == Lage::Mark;
+        let pose = if hoof { 11. + pose.fract() } else { pose };
         let egen = [fas + 8. * sjal.clamp(0, 3) as f32, gang, pose, fl % 64. + 64. * hand as f32];
         let (d, dn) = Sak(drakt).utr().map_or((0, 0), |u| (u.0 as u32 + 1, u.2 as u32)); let (v, vn) = Sak(vapen).utr().map_or((0, 0), |u| (u.0 as u32 + 1, u.2 as u32));
         let mut q = p;
         if let Some(r) = rider {
-            if r == Sort::Jattebock { self.grupp(kit::SADEL).lagg(p, yaw, 1., farg, [fas,gang,0.,0.]); }
-            self.grupp(300 + r as u32).lagg(p, yaw, 1.0, farg, [fas, gang, if lage == Lage::Glid { 2.0 } else { 0.0 }, 0.0]); q += Vec3::Y * (r.def().rid.map_or(1.5, |r| r.sits) - 0.82); }
+            let mode = if hoof { 11. } else if lage == Lage::Glid { 2. } else { 0. };
+            let mount = [fas, gang, mode, 0.];
+            if r == Sort::Jattebock { self.grupp(kit::SADEL).lagg(p, yaw, 1., farg, mount); }
+            self.grupp(300 + r as u32).lagg(p, yaw, 1.0, farg, mount);
+            q += Vec3::Y * (r.def().rid.map_or(1.5, |r| r.sits) - 0.82);
+        }
         // Keep the same silhouette across distance bands. The far rig
         // shares one mesh across all three tiers of the same outfit.
         let outfit = d * 3 + if lod == 2000 { 0 } else { dn };
@@ -749,7 +760,10 @@ impl Varldsvy {
             let dy = (face - v.yaw + std::f32::consts::PI).rem_euclid(std::f32::consts::TAU) - std::f32::consts::PI;
             if !v.bruk || v.arbete <= 0. { v.yaw += dy * (1.0 - (-dt * 12.0).exp()); }
             let fart = vec2(v.pos.x - forra.x, v.pos.z - forra.z).length() / dt.max(0.001);
-            let (swing, cadence) = stride(fart, so.def().h / 1.7);
+            let (swing, cadence) = match g.ser.rider {
+                Some(r) => gait::mounted(fart, r, g.r.lage()),
+                None => stride(fart, so.def().h / 1.7),
+            };
             v.gang += (swing - v.gang) * (1.0 - (-dt * 9.0).exp());
             v.fas = (v.fas + dt * cadence) % 6.2832; v.traffad -= dt; v.arbete -= dt;
             let lage = g.r.lage(); let mut pose = lage as u8 as f32; let mut fl = (g.r.flaggor & 31) as f32 + if v.traffad > 0.0 { 32.0 } else { 0.0 };
@@ -826,7 +840,9 @@ impl Varldsvy {
             if !u.bruk || u.arbete <= 0. { u.yaw += dy * (1.0 - (-dt * 18.0).exp()); }
             let (g, cadence) = if lage == Lage::Klattra {
                 ((j.kropp.vel.length() / 2.5).min(1.0), 1.1 + j.kropp.vel.length() * 2.6)
-            } else { stride(v, j.rider.map_or(1.0, |r| r.def().h / 1.7)) };
+            } else if let Some(r) = j.rider {
+                gait::mounted(v, r, lage)
+            } else { stride(v, 1.0) };
             u.gang += (g - u.gang) * (1.0 - (-dt * 12.0).exp());
             u.fas = (u.fas + dt * cadence) % 6.2832; u.traffad -= dt; u.arbete -= dt;
             if u.slag > 0.0 { u.slag -= dt; }
@@ -845,7 +861,25 @@ impl Varldsvy {
             // Fotsteg, landning och damm
             if j.kropp.duns > 7.0 && self.forra_lage != Lage::Mark { self.ljud("landar", p); for _ in 0..8 { self.moln.damm(p, 0xc8b898); } }
             if lage == Lage::Glid && self.forra_lage != Lage::Glid { self.ljud("vinge", p); }
-            if lage == Lage::Mark && v > 1.0 { self.steg_ljud += cadence * dt; if self.steg_ljud >= std::f32::consts::PI { self.steg_ljud -= std::f32::consts::PI; self.ljud("steg", p); if v > 6.0 { self.moln.damm(p, 0xc8b898); } } }
+            if lage == Lage::Mark && v > 1.0 {
+                if let Some(r) = j.rider.filter(|&r| gait::hoofed(r)) {
+                    if let Some(hit) = gait::contact(r, yaw, fas, gang, cadence * dt) {
+                        let at = p + hit.offset;
+                        self.ljud(hit.sound, at);
+                        if self.kvalitet > 0 && hit.hind && v > 4.0 {
+                            let ground = s.omgivning(&[], &|_,_| None, &|_| false).marktyp(at);
+                            if let Some(colour) = gait::dust(ground) { self.moln.damm(at, colour); }
+                        }
+                    }
+                } else {
+                    self.steg_ljud += cadence * dt;
+                    if self.steg_ljud >= std::f32::consts::PI {
+                        self.steg_ljud -= std::f32::consts::PI;
+                        self.ljud("steg", p);
+                        if v > 6.0 { self.moln.damm(p, 0xc8b898); }
+                    }
+                }
+            }
             if lage == Lage::Surf { self.moln.damm(p, 0xd8ccb0); }
             self.forra_lage = lage;
         }
@@ -1041,6 +1075,15 @@ fn kartografi() -> VarDictionary {
             "people" => REGION[d.people as usize].folk[1], "hall" => wards::estates()[w.index][0].name(),
         }.to_variant()
     }).collect();
+    // Put the drovers' cloths on opposite verges. Keep the centre of each
+    // real pass clear, even when the path banks steeply towards the sea.
+    let reins: VarArray = karna::uppdrag::saddle::passes().iter().map(|gate| {
+        let root = |side: f32| {
+            let q = vec2(gate.point.x, gate.point.z) + gate.verge * side * karna::uppdrag::saddle::HALF_WIDTH;
+            v3(vec3(q.x, hojd(q.x, q.y), q.y))
+        };
+        varray![gate.theme as i32, root(-1.), root(1.)].to_variant()
+    }).collect();
     let ward_centres: VarArray = wards::all().iter().map(|w|v3(w.point(0.,0.)).to_variant()).collect();
     let estates:VarArray=wards::estates().iter().map(|lots|{
         let cluster:VarArray=lots.iter().map(|l|{
@@ -1100,7 +1143,7 @@ fn kartografi() -> VarDictionary {
     vdict! {
         "reach_places" => &places, "ward_centres" => &ward_centres, "estates" => &estates,
         "banks" => &banks, "waterlines" => &waterlines, "yards" => &yards, "loom_shelf" => v3(ledge),
-        "crossings" => &crossings, "chart_details" => &details, "streams" => &streams,
+        "bridle_posts" => &reins, "crossings" => &crossings, "chart_details" => &details, "streams" => &streams,
         "shoal" => v3(pool), "sounder" => v3(inkwell::sounder()), "reef_roots" => &roots, "ford_marks" => &marks,
         "kust" => &kust, "oar" => &oar, "leder" => &leder, "deep_sites" => &deep, "regional_lifts" => &lifts,
         "kaj" => v3(kaj), "spegel" => hojd_under(0., 0.),

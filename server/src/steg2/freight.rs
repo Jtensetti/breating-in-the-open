@@ -154,6 +154,7 @@ fn regional_deaths_cannot_skip_to_old_survey() {
     for q in karna::varld::green_lid::GLADE
         .into_iter()
         .chain(karna::varld::green_lid::RIDGE)
+        .chain(karna::varld::green_lid::SALT_RUN)
     {
         let q = karna::varld::green_lid::position(q);
         let point = vec3(q.x, karna::varld::hojd_under(q.x, q.y), q.y);
@@ -416,4 +417,56 @@ fn west_mill_roads_reach_both_workers_and_return_to_the_lamp_road() {
         walk(&mut s, xz(gate), "mill lamp road");
         assert!(s.v[0].hp > 0.);
     }
+}
+
+#[test]
+fn green_lid_salt_run_loops_past_the_seam_and_two_grazing_copperjaws() {
+    use karna::varld::green_lid::{CROWN_WALK, HERD, LAMP_KEEPER, SALT_RUN, pen_floor, position};
+    let mut s = Sim::ny(1);
+    s.lagg_till(spelare(pen_floor(CROWN_WALK[5]), true));
+    let high = s.v[0].k.pos.y;
+    for q in SALT_RUN {
+        walk(&mut s, position(q), "salt run");
+        if q == SALT_RUN[5] {
+            assert!(high > s.v[0].k.pos.y + 15.);
+            // Check the whole seven-metre wandering square, including the
+            // corners, rather than only testing the home vertex.
+            for home in [LAMP_KEEPER, HERD[0], HERD[1]] {
+                let p = pen_floor(home);
+                let mut residents = befolkning(Cell::vid(0, p)).into_iter()
+                    .filter(|b| b.pos.distance(p) < 0.3);
+                let b = residents.next().expect("missing salt meadow resident");
+                assert!(residents.next().is_none());
+                for x in -7..=7 {
+                    for z in -7..=7 {
+                        let spot = p + vec3(x as f32, 0., z as f32);
+                        assert!(s.varld.normal(spot.x, spot.z, true).y > 0.88, "steep at {spot}");
+                        s.varld.objekt_nara(spot, 6., |o| {
+                            if let Some(h) = o.hinder() {
+                                assert!(h.avst(spot.x, spot.z).0 > b.sort.def().r + 0.3,
+                                    "obstacle {:?} at {} near {spot}", o.sort, o.pos);
+                            }
+                        });
+                    }
+                }
+                if home == LAMP_KEEPER {
+                    assert_eq!(b.sort, Sort::Folk);
+                    let keeper = ny_bo(&s, &b);
+                    assert_eq!(keeper.stat.namn, "Hobb Flint");
+                    let stop = xz(p) + (xz(s.v[0].k.pos) - xz(p)).normalize() * 1.5;
+                    walk(&mut s, stop, "keeper");
+                    s.lagg_till(keeper);
+                    hall(&mut s, knapp::ANVAND, 1);
+                    assert!(s.till.iter().any(|(id, msg)| *id == 7 && matches!(msg,
+                        TillKlient::Tal { vem, nyckel } if vem == "Hobb Flint" && nyckel == "lid_salt"
+                    )));
+                    walk(&mut s, position(q), "return from keeper");
+                } else {
+                    assert_eq!(b.sort, Sort::Stenbagge);
+                }
+            }
+        }
+    }
+    walk(&mut s, position(CROWN_WALK[6]), "high road");
+    walk(&mut s, position(CROWN_WALK[5]), "upper fork");
 }

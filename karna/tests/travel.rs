@@ -33,11 +33,11 @@ fn actual_ground_speeds_include_every_mount() {
     };
     for (rider, walk, jog, rush) in [
         (None, 5., 9., 24.),
-        (Some(Ragbock), 6., 14., 15.),
-        (Some(Stenbagge), 6., 12., 22.),
-        (Some(Flotare), 6., 9., 13.),
-        (Some(Vindlopare), 6., 13., 15.),
-        (Some(Jattebock), 10., 14., 25.),
+        (Some(Ragbock), 6., 26., 45.),
+        (Some(Stenbagge), 6., 21., 34.),
+        (Some(Flotare), 6., 16., 26.),
+        (Some(Vindlopare), 6., 20., 30.),
+        (Some(Jattebock), 10., 23., 39.),
         (Some(Buse), 10., 12., 25.),
         (Some(Stenrygg), 10., 14., 25.),
         (Some(Sandval), 10., 15., 25.),
@@ -164,7 +164,10 @@ fn tucking_in_a_live_updraft_releases_lift_gradually() {
     // Adjacent network inputs on either side of the -0.23 radian threshold.
     let open = climb(-18. / 80.);
     let shallow = climb(-19. / 80.);
-    assert!(open > 5. && (open - shallow).abs() < 0.01, "{open} vs {shallow}");
+    assert!(
+        open > 5. && (open - shallow).abs() < 0.01,
+        "{open} vs {shallow}"
+    );
     let partial = climb(-44. / 80.);
     assert!(partial > 0. && partial < shallow);
     assert!(climb(-1.) < 0., "full tuck must dive even over the vent");
@@ -204,4 +207,142 @@ fn fast_flight_cannot_cross_a_narrow_lintel_in_one_tick() {
         DT,
     );
     assert!(k.pos.x <= 501. - 0.08 - MANNISKA.r + 0.001, "{k:?}");
+}
+
+#[test]
+fn a_full_gallop_can_stop_at_a_thin_rail_and_pull_away_again() {
+    let v = Varld::ny();
+    let start = vec3(LA.x, v.hojd(LA.x, LA.y, false), LA.y);
+    let fence = Hinder::lada(
+        start.x + 7.,
+        start.z,
+        0.04,
+        4.,
+        0.,
+        start.y - 2.,
+        start.y + 4.,
+    );
+    let o = Omgivning {
+        varld: &v,
+        rum: &Rum::Varld,
+        tid: 28.,
+        extra: &[fence],
+        falt: &|_, _| None,
+        borta: &|_| false,
+    };
+    for kind in [Sort::Ragbock, Sort::Stenbagge, Sort::Jattebock] {
+        let f = profile(Some(kind));
+        let mut k = Kropp {
+            pos: start,
+            ork: 100.,
+            ..Default::default()
+        };
+        let mut peak = 0_f32;
+        for _ in 0..45 {
+            let press = Indata {
+                dir: Vec2::X,
+                knappar: knapp::SPRING,
+                ..Default::default()
+            };
+            steg(&mut k, &f, &press, &o, false, DT);
+            peak = peak.max(k.vel.x);
+            assert!(k.pos.x <= start.x + 7. - f.r + 0.001);
+        }
+        assert!(peak > 0.95 * f.spring, "{kind:?} peak {peak}");
+        assert!(k.vel.x.abs() < 0.01, "no charge at a standstill");
+        let leave = Indata {
+            dir: -Vec2::X,
+            ..Default::default()
+        };
+        for _ in 0..12 {
+            steg(&mut k, &f, &leave, &o, false, DT);
+        }
+        assert!(k.vel.x < -0.95 * f.ga);
+    }
+}
+
+#[test]
+fn ash_costs_more_off_the_cart_road_and_a_deck_spares_the_mount() {
+    use karna::{kemi::Mark, varld::vag_avst, vec2};
+    let world = Varld::ny();
+    let o = Omgivning {
+        varld: &world,
+        rum: &Rum::Varld,
+        tid: 28.,
+        extra: &[],
+        falt: &|_, _| None,
+        borta: &|_| false,
+    };
+    // Sample the Old Kettle road and a patch of the very same ash beside it.
+    let find = |x: f32| {
+        (640..810)
+            .step_by(4)
+            .find_map(|z| {
+                let z = z as f32;
+                let p = vec3(x, world.hojd(x, z, false), z);
+                (o.marktyp(p) == Mark::Aska
+                    && o.normal(p).y > 0.94
+                    && o.vatten(p) < p.y
+                    && (vag_avst(vec2(x, z)) < 3.) == (x == 0.))
+                    .then_some(p)
+            })
+            .expect("traversable ash near the road")
+    };
+    let (road, ash) = (find(0.), find(18.));
+    let cost = |p, rider, sprint, scene: &Omgivning| {
+        let mut k = Kropp {
+            pos: p,
+            ork: 80.,
+            ..Default::default()
+        };
+        let press = Indata {
+            dir: Vec2::Y,
+            knappar: sprint,
+            ..Default::default()
+        };
+        steg(&mut k, &profile(rider), &press, scene, false, DT);
+        (80. - k.ork) / DT
+    };
+    let deck = Hinder::lada(ash.x, ash.z, 3., 3., 0., ash.y, ash.y + 1.);
+    let raised = Omgivning {
+        extra: &[deck],
+        ..o
+    };
+    let mount = Some(Sort::Ragbock);
+    for (p, scene, rate) in [
+        (road, &o, 11.),
+        (ash, &o, 16.),
+        (ash + karna::Vec3::Y, &raised, 11.),
+    ] {
+        assert!((cost(p, mount, knapp::SPRING, scene) - rate).abs() < 0.01);
+        assert!((cost(p, None, knapp::SPRING, scene) - 17.).abs() < 0.01);
+        assert!((cost(p, mount, 0, scene) + 8.).abs() < 0.01);
+    }
+}
+
+#[test]
+fn bonding_unlocks_cruise_without_changing_reach_or_top_speed() {
+    for kind in [
+        Sort::Ragbock,
+        Sort::Stenbagge,
+        Sort::Flotare,
+        Sort::Vindlopare,
+        Sort::Jattebock,
+    ] {
+        let mut j = JagLage {
+            rider: Some(kind),
+            tamjer: 1.,
+            maxork: 100.,
+            orkfaktor: 1.,
+            ..Default::default()
+        };
+        let first = fysik(&j);
+        j.tamjer = 0.;
+        let riding = fysik(&j);
+        assert!(first.ga < riding.ga && riding.ga > JOG);
+        assert_eq!(first.spring, riding.spring);
+        assert!(riding.spring > SPRINT && riding.spring > 1.4 * riding.ga);
+        assert_eq!(first.r, riding.r);
+        assert_eq!(first.h, riding.h);
+    }
 }

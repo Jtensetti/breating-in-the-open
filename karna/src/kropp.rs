@@ -233,6 +233,16 @@ impl Omgivning<'_> {
 
 const BRANT: f32 = 0.64;
 
+fn heavy_going(o: &Omgivning, pos: Vec3, water: f32, ground: f32) -> bool {
+    if o.falt_vid(pos.x, pos.z) == Some(Falt::Is) { return false; }
+    if water > ground + 0.4 { return true; }
+    if !matches!(o.marktyp(pos), Mark::Sand | Mark::Sno | Mark::Aska) { return false; }
+    // A deck or a packed road spares the animal the effort of soft ground.
+    ground <= o.mark(pos) + 0.1
+        && !(matches!(o.rum, Rum::Varld) && (0.0..125.0).contains(&pos.y)
+             && vag_avst(vec2(pos.x, pos.z)) <= 3.)
+}
+
 pub fn steg(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, dt: f32) {
     thread_local! { static BUF: std::cell::RefCell<Vec<Hinder>> = const { std::cell::RefCell::new(vec![]) }; }
     // The fastest wing covers 1.77 m in a tick. Resolve short segments
@@ -311,10 +321,18 @@ fn steg_inre(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, 
             let ready = f.orkfaktor == 0. || k.ork >= 0.55 * f.maxork
                 || plan.length() > f.ga + (f.spring - f.ga) * 0.45;
             let spring = ind.har(knapp::SPRING) && moving && orkar && (!burst || ready);
-            if spring && burst { kostnad = if f.rider { 21. } else { 17. }; }
+            if spring && burst {
+                kostnad = if !f.rider { 17. }
+                    else if f.orkfaktor == 0. { 0. }
+                    else if heavy_going(o, k.pos, vat, mark) { 16. }
+                    else { 11. };
+            }
             let slow = if !f.rider { WALK } else if f.h >= 2.5 { 10. / 3.6 } else { 6. / 3.6 };
             let gait = if spring { f.spring } else if ind.har(knapp::WALK) { slow.min(f.ga) } else { f.ga };
-            let trog = if o.falt_vid(k.pos.x, k.pos.z) == Some(Falt::Is) { 1.2 } else { 13.0 };
+            // Gather speed progressively but keep braking responsive at a drop.
+            let trog = if o.falt_vid(k.pos.x, k.pos.z) == Some(Falt::Is) { 1.2 }
+                else if f.rider && spring && f.orkfaktor > 0. && dir.dot(plan) >= 0. { 7.5 }
+                else { 13.0 };
             let vad = if vat - mark > 0.4 && !f.simmar { 0.6 } else { 1.0 };
             let mut desired = dir * gait * vad;
             // Hooves sink farther than boots in peat. A causeway, deck,
@@ -387,7 +405,7 @@ fn steg_inre(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, 
     k.ork -= kostnad * f.orkfaktor * dt;
     if kostnad == 0.0 && matches!(k.lage, Lage::Mark | Lage::Surf | Lage::Nere) {
         let recovery = if k.lage != Lage::Mark || dir == Vec2::ZERO || f.orkfaktor == 0. { 26. }
-            else if ind.har(knapp::WALK) { 11. } else if f.rider { 6. } else { 4. };
+            else if ind.har(knapp::WALK) { 11. } else if f.rider { 8. } else { 4. };
         k.ork = (k.ork + recovery * dt).min(f.maxork);
     }
     if k.ork <= 0.0 { k.ork = 0.0; if k.trott <= 0.0 { k.trott = 1.3; } }
@@ -419,6 +437,13 @@ fn steg_inre(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, 
             }
             if fore.y + f.h <= h.y0 + 0.5 && k.vel.y > 0.0 { k.pos.y = h.y0 - f.h; k.vel.y = 0.0; continue; }
             k.pos.x += n.x * (f.r - d); k.pos.z += n.y * (f.r - d);
+            // A stopped mount cannot store a charge against a fence. Keep
+            // tangential motion so it can still run along the rail.
+            if f.rider && k.lage == Lage::Mark {
+                let inward = vec2(k.vel.x, k.vel.z).dot(n).min(0.);
+                k.vel.x -= n.x * inward;
+                k.vel.z -= n.y * inward;
+            }
             if h.klattra || k.vagg == Vec3::ZERO { k.vagg = vec3(n.x, if h.klattra { 1.0 } else { -1.0 }, n.y); }
         }
     }

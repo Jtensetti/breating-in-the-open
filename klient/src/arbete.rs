@@ -33,6 +33,17 @@ fn ledtrad(s: Spar) -> (String, Option<Vec3>) {
             "Form a drop from vapour in the rain gauge",
         ][i as usize], Some(worksites()[i as usize][2])),
         Worksite(_) => {
+            if let Some(pass) = saddle::bearing(s) {
+                return (pass.clue.to_owned(), Some(pass.point));
+            }
+            let jury = waterline::records(9);
+            if s == jury.deck {
+                return ("Look over the Reed Exchange bridge".into(), Some(wards::all()[9].span().unwrap().0));
+            }
+            if s == jury.below {
+                let r = rivers::all().iter().find(|r| r.index == 9).expect("Jury Pens river");
+                return ("Swim under the Reed Exchange bridge".into(), Some(r.nodes[5]));
+            }
             let r = waterline::pip();
             let b = waterline::records(r.index);
             if s == b.spring {
@@ -121,6 +132,9 @@ pub(super) fn lista(s: &Session) -> String {
             "tand":s.vmer.fyrar.contains(&a.nr),"redo":a.mal.iter().all(|&m|j.uppfyllt(m,&s.mer)), "mal":mal});
         if a.nr == waterline::JOB && s.vmer.fyrar.contains(&a.nr) && !j.klara.contains(&a.nr) {
             row["fraga"] = json!("The net’s up, but my brother still finds apples in his pots. I pay every witness once. Take water at The Hollow Pear, check the bridge from above or below, and swim out to the fruit at Windfall Cove.");
+        }
+        if let Some(line) = saddle::returning(a.nr, j) {
+            row["fraga"] = json!(line);
         }
         if a.nr == 5 && j.minnen.contains(&GateRail) {
             row["school"] = json!(if j.klara.contains(&school::JOB) {
@@ -264,6 +278,25 @@ fn river_note(r: &rivers::River, journal: &Journal) -> Option<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn saddle_bearings_and_returning_visitors_use_their_own_records() {
+        let mut j = Journal::default();
+        for nr in saddle::FIRST..saddle::FIRST + 4 {
+            assert!(saddle::returning(nr, &j).is_none());
+            j.klara.push(nr + 4);
+            assert!(saddle::returning(nr, &j).is_some());
+            j.klara.push(nr);
+            assert!(saddle::returning(nr, &j).is_none());
+        }
+        let jury = waterline::records(9);
+        assert!(ledtrad(jury.deck).1.unwrap().y > ledtrad(jury.below).1.unwrap().y);
+        for n in 128..144 {
+            let event = Worksite(n);
+            let pass = saddle::bearing(event).unwrap();
+            assert_eq!(ledtrad(event), (pass.clue.to_owned(), Some(pass.point)));
+        }
+    }
 
     #[test]
     fn river_notes_grow_upstream_and_bearings_distinguish_deck_from_water() {

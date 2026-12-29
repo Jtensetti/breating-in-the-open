@@ -9,6 +9,7 @@ use crate::{
 use serde::{Deserialize, Serialize};
 use std::sync::OnceLock;
 
+pub mod saddle;
 pub mod waterline;
 
 // The two observations use the existing journal encoding. Slots 0–3
@@ -651,6 +652,7 @@ fn katalog() -> Vec<Arbete> {
         vec![Bevittna(Motte(34)), Lamna(Sak::Djupglod, 1)],
         27, Sak::Malm,
     );
+    saddle::append(&mut v);
     v
 }
 

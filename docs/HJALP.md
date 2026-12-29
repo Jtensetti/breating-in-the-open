@@ -131,7 +131,11 @@ Dismount and press **E** beside a closed door. Walk to the counter at the far wa
 
 You normally jog. Tap **X** to walk. A fresh traveller can sprint for about six seconds with **Shift**. Walking gives you your strength back sooner than jogging does.
 
-When you see a grazer, walk the last few strides. A friend running up behind you can spook it. Keep your weapon down and stay clear of fire. Approach on foot and press **E** when you can reach the animal. Give it room to move. A first ride begins before the animal trusts you. Follow the way it moves until it will answer your whistle. You can dismount with **E** and call your own mount with **V**. You have one active bond. Earning a different species replaces it.
+When you see a grazer, walk the last few strides. A friend running up behind you can spook it. Keep your weapon down and stay clear of fire. Approach on foot and press **E** when you can reach the animal. Give it room to move. A first ride begins before the animal trusts you. Follow the way it moves until it will answer your whistle. Press **E** to dismount. Above ground and out of combat, press **V** to call your mount. You have one active bond. Earning a different species replaces it.
+
+Mounting ends your quiet walk. Give the animal a few steady strides to settle. Once it trusts you, ride normally for a sustained travelling pace or hold **Shift** to gallop. Ease off to recover, or tap **X** for a careful walk through a gate. Packed roads and bridges save strength in sand, snow and ash. A Brindlehorn can travel at 26 km/h and reach 45 km/h on a fresh gallop.
+
+Look for the stable keepers on the side roads out of Old Kettle, Brindlewick, Crow’s Rest and Reedle. You can try the road in both directions before asking for work.
 
 | Animal | What to try |
 |---|---|

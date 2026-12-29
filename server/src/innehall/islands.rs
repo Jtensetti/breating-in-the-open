@@ -9,6 +9,10 @@ use std::collections::HashMap;
 use std::sync::OnceLock;
 
 const LOOM: usize = 179;
+const DOWNS: usize = 177;
+pub(super) fn night_keeper(key: u64) -> bool {
+    key == id(DOWNS, 4)
+}
 
 // Natural spawns have bit 63 set. Cell spawns use bits 0..39 and 48.
 // Island and slot give a stable identity independent of the order cells load in.
@@ -177,7 +181,7 @@ impl Yard {
                 }
             }
         }
-        if i == LOOM && !trader {
+        if (i == LOOM && !trader) || (i == DOWNS && self.routes.len() >= 4) {
             // Give each outlying workshop and field a local round. Sampling
             // only the usual four rings leaves the hamlets empty.
             for x in -2..=2 {
@@ -301,6 +305,13 @@ fn routes(i: usize) -> &'static [Round] {
             }
         } else if i >= 19 && r >= 24. {
             yard.add(Sort::Folk, -home);
+        }
+        if i == DOWNS {
+            // Leave all four older round IDs alone. Nell walks the pen
+            // while the Brindlehorns graze between the ridge and the lane.
+            yard.add(Sort::Folk, vec2(-87., 72.));
+            yard.add(story.wildlife, vec2(-74., 68.));
+            yard.add(story.wildlife, vec2(-58., 68.));
         }
         if i == LOOM {
             for (x,z) in [

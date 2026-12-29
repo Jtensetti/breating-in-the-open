@@ -55,6 +55,10 @@ pub enum Form { Kon { r: f32, halv: f32 }, Cirkel { r: f32 }, /** Ring längs ma
 pub struct Attack { pub form: Form, pub skada: f32, pub el: Option<El>, pub sikta: f32, pub vila: f32, pub rack: f32, pub knuff: f32 }
 #[derive(Clone, Copy, Debug)]
 pub struct Rid { pub tam: bool, /** Personer som måste hjälpas åt att tämja. */ pub hjalp: u8, pub ga: f32, pub spring: f32, pub hopp: f32, pub simmar: bool, pub glider: bool, pub ramm: f32, pub sits: f32, pub platser: u8, pub ork: f32 }
+impl Rid {
+    /// Until the animal trusts the rider, leave room for a measured stop.
+    pub fn first_trot(self) -> f32 { self.ga.min(14. / 3.6) }
+}
 pub struct Def {
     pub namn: [&'static str; 2], pub lag: Lag, pub hp: f32, pub r: f32, pub h: f32, pub material: Material, pub fart: f32,
     pub hjarna: Hjarna, pub syn: f32, pub attacker: &'static [Attack], pub rid: Option<Rid>, pub byte: &'static [(Sak, f32, u16)], pub fast: bool,
@@ -91,11 +95,11 @@ pub static DEF: [Def; Sort::ANTAL] = [
         rid: Some(Rid { ork: 7.0, ramm: 40.0, platser: 5, ..rid(false, 1, 14./3.6, 25./3.6, 0.0, 6.4) }), ..M },
     Def { namn: ["Siltwhale", "Siltwhale"], lag: Lag::Vild, hp: 420.0, r: 2.6, h: 2.6, material: JATTE, fart: 7.5, hjarna: Hjarna::Trog, syn: 22.0, attacker: &[a(Cirkel { r: 5.0 }, 26.0, 1.2, 3.0, 4.0)], byte: &[(Sak::Dansten, 1.0, 5)],
         rid: Some(Rid { ork: 9.0, ramm: 30.0, platser: 3, ..rid(false, 1, 15./3.6, 25./3.6, 0.0, 2.4) }), ..M },
-    Def { namn: ["Brindlehorn", "Brindlehorn"], lag: Lag::Vild, hp: 80.0, r: 0.8, h: 1.8, material: TUNGT, fart: 7.0, hjarna: Hjarna::Skygg, syn: 14.0, rid: Some(rid(true, 1, 14./3.6, 15./3.6, 9.5, 1.5)), ..T },
-    Def { namn: ["Copperjaw", "Copperjaw"], lag: Lag::Vild, hp: 220.0, r: 1.1, h: 1.7, material: Material { massa: 12.0, ..RUSTAD }, fart: 4.0, hjarna: Hjarna::Trog, syn: 9.0, attacker: KLUBBA, rid: Some(Rid { ramm: 40.0, ..rid(true, 1, 12./3.6, 22./3.6, 5.0, 1.7) }), ..T },
-    Def { namn: ["Gullump", "Gullump"], lag: Lag::Vild, hp: 140.0, r: 1.3, h: 1.4, material: TUNGT, fart: 3.0, hjarna: Hjarna::Skygg, syn: 6.0, rid: Some(Rid { simmar: true, platser: 2, ..rid(true, 1, 9./3.6, 13./3.6, 5.0, 1.4) }), ..T },
-    Def { namn: ["Skerrick", "Skerrick"], lag: Lag::Vild, hp: 45.0, r: 0.6, h: 2.2, fart: 9.0, hjarna: Hjarna::Skygg, syn: 18.0, rid: Some(Rid { glider: true, ..rid(true, 2, 13./3.6, 15./3.6, 13.0, 1.9) }), ..T },
-    Def { namn: ["Bellowram", "Bellowram"], lag: Lag::Vild, hp: 600.0, r: 1.8, h: 3.6, material: Material { massa: 40.0, ..TUNGT }, fart: 5.0, hjarna: Hjarna::Trog, syn: 12.0, attacker: KLUBBA, rid: Some(Rid { ramm: 45.0, platser: 2, ..rid(true, 5, 14./3.6, 25./3.6, 7.0, 3.1) }), ..T },
+    Def { namn: ["Brindlehorn", "Brindlehorn"], lag: Lag::Vild, hp: 80.0, r: 0.8, h: 1.8, material: TUNGT, fart: 7.0, hjarna: Hjarna::Skygg, syn: 14.0, rid: Some(rid(true, 1, 26./3.6, 45./3.6, 9.5, 1.5)), ..T },
+    Def { namn: ["Copperjaw", "Copperjaw"], lag: Lag::Vild, hp: 220.0, r: 1.1, h: 1.7, material: Material { massa: 12.0, ..RUSTAD }, fart: 4.0, hjarna: Hjarna::Trog, syn: 9.0, attacker: KLUBBA, rid: Some(Rid { ramm: 40.0, ..rid(true, 1, 21./3.6, 34./3.6, 5.0, 1.7) }), ..T },
+    Def { namn: ["Gullump", "Gullump"], lag: Lag::Vild, hp: 140.0, r: 1.3, h: 1.4, material: TUNGT, fart: 3.0, hjarna: Hjarna::Skygg, syn: 6.0, rid: Some(Rid { simmar: true, platser: 2, ..rid(true, 1, 16./3.6, 26./3.6, 5.0, 1.4) }), ..T },
+    Def { namn: ["Skerrick", "Skerrick"], lag: Lag::Vild, hp: 45.0, r: 0.6, h: 2.2, fart: 9.0, hjarna: Hjarna::Skygg, syn: 18.0, rid: Some(Rid { glider: true, ..rid(true, 2, 20./3.6, 30./3.6, 13.0, 1.9) }), ..T },
+    Def { namn: ["Bellowram", "Bellowram"], lag: Lag::Vild, hp: 600.0, r: 1.8, h: 3.6, material: Material { massa: 40.0, ..TUNGT }, fart: 5.0, hjarna: Hjarna::Trog, syn: 12.0, attacker: KLUBBA, rid: Some(Rid { ramm: 45.0, platser: 2, ..rid(true, 5, 23./3.6, 39./3.6, 7.0, 3.1) }), ..T },
     Def { namn: ["Orrek, the Ever-Burning", "Orrek, the Ever-Burning"], attacker: &[ae(Ring { r: 14.0 }, 24.0, 1.3, 4.0, 14.0, El::Eld), a(Kon { r: 8.0, halv: 0.8 }, 28.0, 1.0, 2.4, 7.0)], ..BOSS },
     Def { namn: ["The Sparkmother", "The Sparkmother"], attacker: &[ae(Skott { fart: 14.0 }, 16.0, 0.8, 1.8, 30.0, El::Blixt), a(Cirkel { r: 8.0 }, 26.0, 1.3, 3.6, 7.0)], ..BOSS },
     Def { namn: ["The Icefather", "The Icefather"], attacker: &[ae(Kon { r: 11.0, halv: 0.7 }, 20.0, 1.1, 2.8, 10.0, El::Kold), a(Ring { r: 14.0 }, 26.0, 1.2, 4.2, 14.0)], ..BOSS },

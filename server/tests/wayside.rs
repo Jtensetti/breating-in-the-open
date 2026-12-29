@@ -5,6 +5,8 @@
 //! The Windfall pair returns with earlier field observations. Conversations and payments are live.
 #[path = "wayside/appearance.rs"]
 mod appearance;
+#[path = "wayside/saddle.rs"]
+mod saddle;
 #[path = "wayside/inkwell.rs"]
 mod inkwell;
 #[path = "wayside/strait.rs"]

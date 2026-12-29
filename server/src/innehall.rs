@@ -11,9 +11,10 @@ pub(crate) mod firebox;
 mod island_neighbours;
 pub(crate) mod islands;
 mod households;
+mod drovers;
 
 pub(crate) fn casting_voice(id: u64, clapper: Option<bool>) -> Option<(String, &'static str)> {
-    households::resident(id).map(|(who, line)| (who.to_owned(), line))
+    households::resident(id).or_else(|| drovers::speaker(id)).map(|(who, line)| (who.to_owned(), line))
         .or_else(|| roads::casting_voice(id, clapper))
 }
 mod roads;
@@ -76,6 +77,7 @@ pub fn befolkning(c: Cell) -> Vec<Bo> {
         island_neighbours::populate(c, &mut homes);
     } else if c.rum == 0 && c.under {
         firebox::populate(c, &mut homes);
+        drovers::below(c, &mut homes);
     }
     homes
 }
@@ -114,7 +116,7 @@ fn original_population(c: Cell) -> Vec<Bo> {
         for &k in djur { if let Some(p) = plats(&mut s, m, 9.0) { v.push((k, p, None, 0)); } }
     }
     if !c.under {
-        for a in karna::uppdrag::alla().iter().skip(6) {
+        for a in karna::uppdrag::alla().iter().skip(6).filter(|a| !karna::uppdrag::saddle::is_keeper(a.nr)) {
             if !ar_under(a.pos.y) && inne(vec2(a.pos.x,a.pos.z)) { v.push((Sort::Ledare, a.pos + Vec3::Y*0.2, None, a.nr as u16)); }
         }
         for (i, ort) in YTTRE.iter().enumerate() {
@@ -158,6 +160,14 @@ fn original_population(c: Cell) -> Vec<Bo> {
             }
         }
     }
+    // Place stable hands after the old cell roster, preserving animals' IDs.
+    if !c.under {
+        for a in karna::uppdrag::alla().iter().filter(|a| karna::uppdrag::saddle::is_keeper(a.nr)) {
+            if inne(vec2(a.pos.x, a.pos.z)) {
+                v.push((Sort::Ledare, a.pos + Vec3::Y * 0.2, None, a.nr as u16));
+            }
+        }
+    }
     let mut homes = v.into_iter().enumerate().filter(|(_, x)| !matches!(x.0.def().lag, Lag::Kvav) || (zon(0, x.1) != Zon::Fred && (!c.under || vec2(x.1.x, x.1.z).distance(NEDRE) > VALV_R + 1.))).map(|(n, (sort, pos, folk, nr))| {
         let id = resident_id(c, n);
         Bo { id, sort, pos, folk, nr }
@@ -174,7 +184,7 @@ pub fn ny_bo(s: &Sim, b: &Bo) -> Varelse {
         let part = b.folk.map(|f| Part { folk: f, grupp: 0, klan: 0, styrka: 6.0, markt: false, duell: 0, id: b.id });
         let namn = if b.sort == Sort::Ledare { karna::uppdrag::alla()[b.nr as usize].servernamn() }
             else if let Some(i) = islands::worker(e.id) { karna::island_life::island_story(i).worker }
-            else if let Some((who, _)) = households::resident(b.id) { who }
+            else if let Some((who, _)) = households::resident(b.id).or_else(|| drovers::speaker(b.id)) { who }
             else if b.sort == Sort::Folk { FOLKNAMN[(b.id % 97) as usize % 16] } else { "" };
         // Vakterna i Lä skyddar alla mot Kvavet, men tar aldrig parti
         e.stat = Arc::new(Stat { look: Default::default(), namn: roads::name(b.id).unwrap_or_else(||namn.into()), drakt: 0, vapen: 0, rider: None, klan: String::new(), klanid: 0, part, lag: Lag::Folk(b.folk.unwrap_or(4)), ver: 1 });

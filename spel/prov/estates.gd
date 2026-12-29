@@ -92,6 +92,13 @@ func _district(wards: Wards, cluster: Array, theme: int) -> void:
 		check(wards._live.has(id),"Missing building for lot %d" % id)
 		if not wards._live.has(id): continue
 		var house := wards._live[id]
+		if wards._reins.has(id):
+			var line := house.get_node_or_null("DroversCloths") as MeshInstance3D
+			check(line != null and line.mesh.get_surface_count() == 1, "Missing stable cloths")
+			if line:
+				for gate: Array in wards._reins[id]:
+					for edge: Vector3 in [gate[1],gate[2]]:
+						check(line.mesh.get_aabb().grow(0.01).has_point(house.to_local(edge)), "Detached verge")
 		wards.step(0.016,true,lot[3],false,doors)
 		check(house.inside != null and house.inside.visible,"Room missing on entry")
 		if not house.inside: continue
@@ -178,6 +185,10 @@ func _ready() -> void:
 	var wards := Wards.new()
 	add_child(wards)
 	wards.setup(atlas)
+	check(wards._reins.size()==8 and atlas.bridle_posts.size()==16, "Stable road markers")
+	for gate: Array in atlas.bridle_posts:
+		var span: Vector3 = gate[2]-gate[1]
+		check(absf(Vector2(span.x,span.z).length()-8.5)<0.01, "Narrow stable lane")
 	var clusters: Array = atlas.estates
 	check(clusters.size()==16,"Expected twelve coastal and four homeland districts")
 	for i in clusters.size():

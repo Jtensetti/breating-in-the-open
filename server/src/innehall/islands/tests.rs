@@ -263,3 +263,26 @@ fn island_quarry_brindlehorn_needs_a_quiet_hand_and_a_first_ride() {
         matches!(op, Op::Tamjd { id: 7, sort: Sort::Ragbock })
     ).count(), 1);
 }
+
+#[test]
+fn drovers_follow_the_lamps_to_two_brindlehorns_on_the_lee_side() {
+    let (x, z, _, _) = OAR[DOWNS];
+    let pen = vec2(x - 81., z + 81.);
+    let paths = routes(DOWNS);
+    for (slot, kind) in [(4, Sort::Folk), (5, Sort::Ragbock), (6, Sort::Ragbock)] {
+        let path = paths[slot];
+        assert_eq!(path.sort, kind);
+        assert!(xz(path.start).distance(pen) < 33., "{path:?}");
+        assert!(xz(path.end).distance(pen) < 40., "{path:?}");
+    }
+    let mut sim = Sim::ny(1);
+    let key = spawn(&mut sim, DOWNS, 4);
+    let pos = sim.v[sim.ix[&key]].k.pos;
+    assert_eq!(sim.v[sim.ix[&key]].stat.namn, "Nell");
+    visitor(&mut sim, pos + Vec3::X);
+    sim.v[1].ind.knappar = knapp::ANVAND;
+    sim.steg();
+    assert!(sim.till.iter().any(|(id, msg)| *id == 7 && matches!(msg,
+        TillKlient::Tal { vem, nyckel } if vem == "Nell" && nyckel == "downs_lamp"
+    )));
+}

@@ -14,12 +14,44 @@ void vridy(inout vec3 p, inout vec3 n, vec3 o, float a) { mat2 m = r2(-a); p.xz 
 void vridz(inout vec3 p, inout vec3 n, vec3 o, float a) { mat2 m = r2(a); p.xy = m * (p.xy - o.xy) + o.xy; n.xy = m * n.xy; }
 // 40–51. En lättare ledkedja för de sju arterna i M-01.
 // Hovar och knän har samma vridpunkt även när material byts.
+// Pose 11 is the grounded Brindlehorn or Bellowram, its saddle and
+// traveller. Both sides of the saddle must travel the same distance.
+float seat_rise(float phase, float amp, float run) {
+	float trot = 0.024 * (1.0 - cos(2.0 * phase));
+	float spring = 0.042 - 0.055 * cos(2.0 * phase + 1.06) + 0.032 * sin(phase - 2.0);
+	return mix(trot, spring, run) * min(amp, 1.0) * rorelse;
+}
+
+void hoof_stride(inout vec3 p, inout vec3 n, int leg, vec3 hip, float knee,
+		float phase, float amp, float run) {
+	// Contact phases match gait::contact. At a trot opposite diagonals
+	// land together. The hind pair push off first at full stretch.
+	float beat = leg == 41 ? 1.50 * run : (leg == 42 ? PI - 0.62 * run :
+			(leg == 43 ? PI + 2.10 * run : 0.0));
+	float step_phase = phase - beat;
+	float stance = cos(step_phase);
+	float fold = max(-stance, 0.0) * 0.88 * amp;
+	float angle = -sin(step_phase) * 0.51 * amp + fold * 0.46;
+	float weight = clamp(1.0 - p.y / hip.y, 0.0, 1.0);
+	if (knee > -90.0) {
+		// The rig supplies knee depth in the spare component of the X hinge.
+		vridx(p,n,vec3(0.0,knee,hip.x),-fold);
+	}
+	vridx(p,n,hip,angle);
+	// Let the planted foot reach the floor for the load-bearing arc.
+	p.y -= weight * hip.y * (1.0 - cos(angle)) * smoothstep(0.48,0.90,stance);
+}
+
 void fauna(inout vec3 p, inout vec3 n, int ben, vec3 led, float kna,
 		float fas, float amp, float pose, float t, float varsel) {
 	float fart = min(amp, 1.3);
 	float andas = sin(1.7 * t) * rorelse;
 	bool flyg = pose > 1.5 && pose < 2.5;
-	if (ben >= 41 && ben <= 44) {
+	bool hoof = pose == 11.0;
+	float run = hoof ? smoothstep(1.0,1.45,amp) : 0.0;
+	if (hoof && ben >= 41 && ben <= 44) {
+		hoof_stride(p,n,ben,led,kna,fas,amp,run);
+	} else if (ben >= 41 && ben <= 44) {
 		float steg = fas + ((ben == 41 || ben == 44) ? 0.0 : PI);
 		float lyft = max(0.0, sin(steg + 2.25));
 		if (kna > -90.0) {
@@ -28,9 +60,9 @@ void fauna(inout vec3 p, inout vec3 n, int ben, vec3 led, float kna,
 		vridx(p,n,led,flyg ? -0.92 : sin(steg)*0.46*fart);
 	} else if (ben == 45) {
 		float vila = max(0.0,1.0-fart);
-		float beta = pow(max(0.0,sin(t*0.61)),3.0)*vila*rorelse;
+		float beta = hoof ? 0.0 : pow(max(0.0,sin(t*0.61)),3.0)*vila*rorelse;
 		vridy(p,n,led,0.11*sin(t*0.9)*vila*rorelse);
-		vridx(p,n,led,-0.047*andas - 0.048*fart*sin(fas*2.0) - 0.49*beta + 0.21*varsel);
+		vridx(p,n,led,-0.047*andas - 0.048*fart*sin(fas*2.0)*rorelse - 0.49*beta + 0.21*varsel);
 	} else if (ben == 46) {
 		vridy(p,n,led,0.12*andas+0.12*sin(fas)*fart);
 	} else if (ben == 47 || ben == 48) {
@@ -43,7 +75,11 @@ void fauna(inout vec3 p, inout vec3 n, int ben, vec3 led, float kna,
 	}
 	// Korta steg om benen är korta. Ett varsel förskjuter vikten framåt.
 	float kropp = smoothstep(0.0,0.95,p.y);
-	p.y += kropp * (0.008*andas + 0.032*abs(cos(fas))*fart - varsel*0.06);
+	if (hoof) {
+		p.y += kropp * seat_rise(fas,amp,run);
+	} else {
+		p.y += kropp * (0.008*andas + 0.032*abs(cos(fas))*fart - varsel*0.06);
+	}
 }
 
 // Servern bestämmer vad Pibble håller. Tomma tassar vilar mot pälsen.
@@ -103,6 +139,8 @@ void vertex() {
 	} else if (ben >= 40) {
 		fauna(p,n,ben,led,kna,fas,amp,pose,t, hand == 4 ? sin(PI*pr) : 0.0);
 	} else if (pose < 100.0) {
+		bool in_saddle = pose == 11.0;
+		if (in_saddle) { pose = 8.0; }
 		int original = ben;
 		if (ledad) { ben = ben >= 30 ? ben-30 : ben-20; }
 		bool verktyg = original == 37 || original == 38;
@@ -125,7 +163,13 @@ void vertex() {
 		else if (pose < 5.5) { vrid = 1.15; sank = -0.17; if (uben) { a = sida * 0.5; k = 0.65; } if (arm) { ut = 1.15; a = sin(t * 3.0) * 0.15; } }
 		else if (pose < 6.5) { if (uben) { a = 1.75; k = 1.9; } if (arm) { a = 1.35; k = 1.2; } }
 		else if (pose < 7.5) { if (uben) { a = sida * 0.14; k = 0.18; } if (arm) { ut = 0.85; a = 0.1; } }
-		else if (pose < 8.5) { if (uben) { a = 1.15; ut = 0.42; k = 1.25; } if (arm) { a = 0.85; k = 0.35; } sank = abs(s1) * 0.06 * amp; lut = 0.14 * smoothstep(0.6, 1.6, amp); }
+		else if (pose < 8.5) {
+			float run = in_saddle ? smoothstep(1.0,1.45,amp) : 0.0;
+			if (uben) { a = 1.15; ut = 0.42; k = 1.25 + 0.18 * run; }
+			if (arm) { a = 0.85 + 0.22 * run; k = 0.35; }
+			sank = in_saddle ? seat_rise(fas,amp,run) : abs(s1) * 0.06 * amp * rorelse;
+			lut = 0.14 * smoothstep(0.6,1.6,amp) + 0.20 * run;
+		}
 		else { if (uben) { a = 1.35; k = 2.1; } if (arm) { a = 0.9; k = 0.2; } lut = 0.3; }   // på knä
 		float sv = 0.0; float hv = 0.0;
 		if (hand >= 1 && hand <= 3) {
@@ -139,7 +183,11 @@ void vertex() {
 		// 11 = redo. 7 = fyller och 8 = använder. Rörelsen börjar först
 		// vid serverbeskedet. Verktyget och högra handen delar ett fäste.
 		bool i_hand = ledad && (hand == 7 || hand == 8 || hand == 11);
-		if ((hand == 9 || hand == 10 || i_hand) && ledad) { lut = 0.0; sank = 0.0; vrid = 0.0; }
+		// A stowed grip rides with the body. An active tool keeps its
+		// original launch alignment for the duration of the action.
+		if ((hand == 9 || hand == 10 || i_hand) && ledad && !(in_saddle && hand == 11)) {
+			lut = 0.0; sank = 0.0; vrid = 0.0;
+		}
 		if (i_hand && (ben == 4 || verktyg)) {
 			float fyll = hand == 7 ? sin(pr*PI) : 0.0;
 			float bruk = hand == 8 ? sin(PI*sqrt(pr)) : 0.0;

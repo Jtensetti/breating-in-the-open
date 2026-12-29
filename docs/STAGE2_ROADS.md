@@ -98,13 +98,15 @@ Measured in the [movement test](../server/src/sim/riding.rs) with the same obsta
 | Traveller | Walk / ordinary / rush in km/h | Ordinary trip | Holding sprint |
 |---|---:|---:|---:|
 | On foot | 5 / 9 / 24 | 18 min 07 s | 13 min 42 s |
-| Brindlehorn | 6 / 14 / 15 | 11 min 39 s | 10 min 52 s |
-| Copperjaw | 6 / 12 / 22 | 13 min 35 s | 11 min 27 s |
-| Gullump | 6 / 9 / 13 | 18 min 07 s | 12 min 33 s |
-| Skerrick | 6 / 13 / 15 | 12 min 32 s | 10 min 52 s |
-| Bellowram | 10 / 14 / 25 | 11 min 39 s | 9 min 54 s |
+| Brindlehorn | 6 / 26 / 45 | 6 min 16 s | 5 min 07 s |
+| Copperjaw | 6 / 21 / 34 | 7 min 46 s | 6 min 31 s |
+| Gullump | 6 / 16 / 26 | 10 min 11 s | 8 min 33 s |
+| Skerrick | 6 / 20 / 30 | 8 min 09 s | 7 min 04 s |
+| Bellowram | 10 / 23 / 39 | 7 min 06 s | 5 min 50 s |
 
-An unhurried walk takes 32 min 35 s. A fresh sprint lasts about six seconds. Ground speeds above 15 km/h cost stamina. A Brindlehorn, Gullump or Skerrick can hold its fastest ground pace. The three large temporary rides walk at 10 km/h, travel at 12–15 km/h and rush at 25 km/h.
+An unhurried walk takes 32 min 35 s. A fresh traveller on foot can sprint for about six seconds. A bonded animal can hold its ordinary pace while recovering strength. A gallop spends 11 points per second on firm ground and 16 in loose sand, ash, snow or water above the fetlocks. A packed lane or deck through soft ground saves strength. Holding sprint alternates bursts with recovery. The three large temporary rides walk at 10 km/h, travel at 12–15 km/h and rush at 25 km/h.
+
+The five ordinary mounted speeds above apply after the bond forms. The first steady trot is limited to 14 km/h. Mounting and dismounting both clear a quiet walk. Press X again when bringing an animal through a gate.
 
 The last few metres of an approach matter. A quiet walk past a grazer on its own round no longer triggers flight. A second traveller running up, a swing or a flame can spoil the approach. A Brindlehorn needs six metres of riding. A Copperjaw needs a gentle approach from the side or rear, sixteen metres and a stop. A Gullump accepts an eight-metre walk or swim. On a Skerrick, two people take opposite sides before an eight-metre glide and soft landing. A Bellowram needs five people around it, then a twenty-four metre walk and a halt. The last person to take hold rides. Ordinary catches are still quick. The longer progression of the rarest bonds remains open for Stage 3.
 

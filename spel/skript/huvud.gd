@@ -308,7 +308,12 @@ func _process(dt: float) -> void:
 	hud.bildtid = lerpf(hud.bildtid, (Time.get_ticks_usec() - t0) / 1000.0, 0.05)
 	_forbindelse(dt)
 	if inne:
+		var was_riding := int(forut.get("rider", -1)) >= 0
 		forut = varld.jag()
+		if was_riding != (forut.rider >= 0):
+			# A quiet approach on foot should not lock the next ride to a walk.
+			walking = false
+			spring_lage = false
 		if varld.ny_mer():
 			var f: Variant = JSON.parse_string(varld.mer())
 			if f is Dictionary:
@@ -517,10 +522,12 @@ func _kamera(dt: float) -> void:
 	var hoger := Vector3(-cos(yaw), 0, sin(yaw))
 	var rider: bool = j.rider >= 0
 	var fart: float = j.fart.length()
-	var vill := avstand + (2.2 if rider else 0.0) + (1.3 if j.lage == 2 else 0.0)
+	# Keep some near ground in view on a pony and see over a tall animal.
+	var saddle := float(j.get("saddle_height", 1.5)) if rider else 0.0
+	var vill := avstand + minf(0.82 * saddle, 4.8) + (1.3 if j.lage == 2 else 0.0)
 	var boss: Dictionary = hud.boss
 	if not boss.is_empty(): vill += 3.0
-	var nav := p + Vector3.UP * ((2.9 if rider else 1.47) - (0.5 if j.lage == 4 else 0.0))
+	var nav := p + Vector3.UP * ((saddle + 1.08 if rider else 1.47) - (0.5 if j.lage == 4 else 0.0))
 	var bak := nav - sikte * vill + hoger * 0.38 + Vector3.UP * 0.35
 	var f: float = varld.kamera_fri(nav, bak)
 	fri = f if f < fri else lerpf(fri, f, 1.0 - exp(-dt * 5.0))

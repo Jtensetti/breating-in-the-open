@@ -57,6 +57,30 @@ pub const PICKERS_LANE: [Vec2; 5] = [
     vec2(237., -22.),
 ];
 
+// The missing pickers left their bells on the old upper road. Drovers
+// still take the lower track round the caps to a seam of glowing stone.
+pub const SALT_RUN: [Vec2; 11] = [
+    CROWN_WALK[5],
+    vec2(310., 105.),
+    vec2(338., 118.),
+    vec2(370., 109.),
+    vec2(389., 88.),
+    vec2(393., 57.),
+    vec2(393., 28.),
+    vec2(378., 5.),
+    vec2(348., -14.),
+    vec2(325., -7.),
+    CROWN_WALK[7],
+];
+
+const SALT_MEADOW: Vec2 = vec2(401., 56.);
+pub const LAMP_KEEPER: Vec2 = vec2(383., 58.);
+pub const HERD: [Vec2; 2] = [vec2(406., 71.), vec2(407., 42.)];
+
+pub fn pen_floor(q: Vec2) -> crate::Vec3 {
+    super::ground(position(q), true)
+}
+
 // Appended after the existing fourteen glade slots. The only bare snag on
 // the upper path supplies Merrin's timber without cutting a living cap.
 pub(super) const LEDGE: &[Piece] = &[
@@ -117,6 +141,30 @@ pub(super) const LEDGE: &[Piece] = &[
     (Svamptrad, 282., 42., 6.5),
     (Sten, 204., 24., 2.1),
     (Obelisk, 258., 88., 1.4),
+    // A long line of caps hides the feeding ledge from the Crown Walk.
+    // Stone lamps on the outer side face the two bends down to the seam.
+    (Glodlok, 292., 98., 1.4),
+    (Glodlok, 313., 115., 1.55),
+    (Svamptrad, 339., 93., 6.1),
+    (Svamptrad, 360., 87., 8.3),
+    (Kristall, 348., 129., 1.45),
+    (Glodlok, 377., 116., 1.65),
+    (Glodlok, 398., 98., 1.2),
+    (Svamptrad, 351., 67., 5.7),
+    (Obelisk, 369., 78., 1.4),
+    (Lager, 369., 61., 1.),
+    (Stall, 365., 47., 1.13),
+    (Glodlok, 368., 52., 1.35),
+    (Svamptrad, 356., 24., 7.3),
+    (Kristall, 420., 85., 1.25),
+    (Kristall, 425., 81., 1.8),
+    (Sten, 427., 74., 1.4),
+    (Kristall, 424., 32., 1.3),
+    (Sten, 425., 36., 2.4),
+    (Glodlok, 398., 14., 1.4),
+    (Glodlok, 373., -8., 1.6),
+    (Glodlok, 340., -22., 1.3),
+    (Glodlok, 313., -6., 1.4),
 ];
 
 pub fn position(q: Vec2) -> Vec2 {
@@ -129,14 +177,14 @@ pub fn position(q: Vec2) -> Vec2 {
 // Match the same two metre vertex used by the original glade props.
 fn local(p: Vec2) -> Option<Vec2> {
     let o = YTTRE[PORTS[1]];
-    if p.distance_squared(o.mitt) > 540. * 540. {
+    if p.distance_squared(o.mitt) > 590. * 590. {
         return None;
     }
     let (_, end) = super::work_lane(PORTS[1]);
     let offset = p - (end * 0.5).round() * 2.;
     let f = (end - o.mitt).normalize();
     let q = vec2(offset.dot(f.perp()), offset.dot(f));
-    ((0. ..372.).contains(&q.x) && (-75. ..171.).contains(&q.y)).then_some(q)
+    ((0. ..456.).contains(&q.x) && (-75. ..171.).contains(&q.y)).then_some(q)
 }
 
 pub fn in_yard(p: Vec2) -> bool {
@@ -148,38 +196,45 @@ pub fn in_yard(p: Vec2) -> bool {
 }
 
 fn crown_distance(q: Vec2) -> f32 {
-    CROWN_WALK.windows(2).chain(PICKERS_LANE.windows(2))
+    CROWN_WALK.windows(2).chain(PICKERS_LANE.windows(2)).chain(SALT_RUN.windows(2))
         .map(|w| segavst(q, w[0], w[1]))
         .fold(f32::INFINITY, f32::min)
 }
 
-fn trail(q: Vec2) -> f32 {
+fn trail(q: Vec2, upper: f32) -> f32 {
     GLADE
         .windows(2)
         .chain(RIDGE.windows(2))
         .map(|w| segavst(q, w[0], w[1]))
-        .fold(crown_distance(q), f32::min)
+        .fold(upper, f32::min)
 }
 
 pub(super) fn cleared(p: Vec2) -> bool {
-    local(p).is_some_and(|q| trail(q) < 7. || q.distance(vec2(244., 49.)) < 38.)
+    local(p).is_some_and(|q| {
+        q.distance(vec2(244., 49.)) < 38.
+            || q.distance(SALT_MEADOW) < 39.
+            || trail(q, crown_distance(q)) < 7.
+    })
 }
 
 pub(super) fn grade(p: Vec2, ground: f32, base: f32) -> f32 {
     let Some(q) = local(p) else { return ground };
-    let d = trail(q);
+    let upper = crown_distance(q);
+    let d = trail(q, upper);
     let lip = 4. * mjuk(0., 55., q.x) + 26. * mjuk(54., 128., q.x);
     // The higher woodland climbs by a gentle ramp; the village sits in a
     // broad saddle between the eastern ridge and the old drying ledge.
     let crown = 22. * mjuk(166., 300., q.x);
     let saddle = 9. * mjuk(48., 20., q.distance(vec2(244., 49.)));
-    let target = base + lip + crown - saddle;
+    let descent = 17. * mjuk(323., 381., q.x);
+    let target = base + lip + crown - saddle - descent;
     // Keep an unbroken ramp through the old lane's shoulder, including
     // the first few metres where background terrain used to intrude.
     let blend = mjuk(28., 9., d) * mjuk(4., 10., q.x);
-    let shoulder = mjuk(39., 18., crown_distance(q)) * mjuk(148., 174., q.x);
+    let shoulder = mjuk(39., 18., upper) * mjuk(148., 174., q.x);
     let yard = mjuk(52., 36., q.distance(vec2(244., 49.)));
-    lerp(ground, target, blend.max(shoulder).max(yard))
+    let pasture = mjuk(52., 37., q.distance(SALT_MEADOW));
+    lerp(ground, target, blend.max(shoulder).max(yard).max(pasture))
 }
 
 #[cfg(test)]
@@ -190,7 +245,7 @@ mod tests {
     #[test]
     fn crown_walk_and_pickers_lane_stay_on_the_pillowbank_floor() {
         let world = Varld::ny();
-        for path in [&CROWN_WALK[..], &PICKERS_LANE[..]] {
+        for path in [&CROWN_WALK[..], &PICKERS_LANE[..], &SALT_RUN[..]] {
             for pair in path.windows(2) {
                 let a = position(pair[0]);
                 let b = position(pair[1]);

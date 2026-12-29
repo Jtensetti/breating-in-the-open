@@ -222,6 +222,16 @@ def check_jobs(labels, keys):
     if len(rows) != 12:
         errors.append(f"Expected 12 port jobs, found {len(rows)}")
     jobs = [(int(n), body) for n, body in direct] + list(enumerate(rows, 16))
+    # Stable keepers append jobs in route order. Their first argument is
+    # a district ID, independent of the persistent journal number.
+    stable = rust("karna/src/uppdrag/saddle.rs")
+    first = int(extract(r"pub const FIRST: u8 = (\d+);", stable, "first stable job ID"))
+    rounds = re.findall(r"\badd\(\s*\d+,\s*(.*?)\);", stable, re.S)
+    if len(rounds) != 8:
+        errors.append(f"Expected eight stable jobs, found {len(rounds)}")
+    jobs.extend(enumerate(rounds, first))
+    for value in re.findall(STRING, stable):
+        english("Stable routes", value)
     ids = sorted(n for n, _ in jobs)
     if ids != list(range(len(ids))) or len(ids) < 31:
         errors.append(f"Expected consecutive resident IDs 0–30 or beyond, found {ids}")

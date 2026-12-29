@@ -304,7 +304,7 @@ impl Sim {
         let wing = sort == Sort::Vindlopare;
         let speed = vec2(e.k.vel.x, e.k.vel.z).length();
         let r = sort.def().rid.unwrap();
-        if (ram && speed > r.ga + 0.5) || (wing && e.k.duns > 6.) {
+        if (ram && speed > r.first_trot() + 0.5) || (wing && e.k.duns > 6.) {
             if s.tamjer < 1. || e.k.duns > 6. {
                 self.ride_note(e.id, "ride_rush", vec![]);
             }
@@ -430,7 +430,11 @@ mod tests {
         ] {
             let ordinary = travel(Some(sort), 0);
             let fast = travel(Some(sort), knapp::SPRING);
-            assert!(fast < ordinary && fast < walk);
+            assert!(ordinary < run && fast < ordinary, "{sort:?} should save time even at a trot");
+            assert!(fast < 0.70 * run, "{sort:?} saves less than 30% on a long road");
+            if sort == Sort::Ragbock {
+                assert!(fast < 0.45 * run && fast < 0.88 * ordinary);
+            }
         }
     }
 

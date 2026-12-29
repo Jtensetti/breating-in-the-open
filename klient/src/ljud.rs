@@ -67,6 +67,11 @@ fn recept(namn: &str) -> Vec<Lager> {
         "svep" => vec![brus(0.0, 0.07, 0.06, 0.55, 700.0, 2600.0, 0.35)],
         "landar" => vec![brus(0.0, 0.003, 0.09, 0.8, 500.0, 160.0, 0.5), ton(0.0, 0.003, 0.09, 0.5, 100.0, 48.0, 0.08, 0.0)],
         "vinge" => vec![brus(0.0, 0.02, 0.08, 0.8, 1300.0, 500.0, 0.5), brus(0.09, 0.02, 0.14, 0.6, 900.0, 400.0, 0.5)],
+        // Front shoe strike and lower scrape as the hind foot loads.
+        "hoof_set" => vec![brus(0., 0.001, 0.014, 0.13, 1650., 420., 0.52),
+            ton(0.002, 0.001, 0.025, 0.14, 460., 115., 0.018, 0.21)],
+        "hoof_push" => vec![brus(0., 0.002, 0.031, 0.12, 750., 200., 0.55),
+            ton(0., 0.003, 0.034, 0.19, 210., 72., 0.026, 0.12)],
         "steg" => vec![brus(0.0, 0.004, 0.035, 0.5, 900.0, 380.0, 0.5)],
         "nej" => vec![ton(0.0, 0.005, 0.09, 0.3, 233.0, 220.0, 0.05, 0.3), ton(0.09, 0.005, 0.12, 0.3, 196.0, 185.0, 0.05, 0.3)],
         "klick" => vec![klang(0.0, 0.05, 0.25, 1240.0), brus(0.0, 0.001, 0.012, 0.25, 3000.0, 1500.0, 0.5)],
@@ -78,7 +83,7 @@ fn recept(namn: &str) -> Vec<Lager> {
         _ => vec![],
     }
 }
-pub const NAMN: [&str; 36] = ["sprucken", "gjuten", "klang", "puff_luft", "puff_eld", "puff_vatten", "puff_kold", "puff_blixt", "skott", "strale", "kross", "frys", "blixt", "anga", "knuff", "dov", "traff", "tung", "bruten", "fall", "ring", "jag_faller", "dog", "fyll", "bruka", "svep", "landar", "vinge", "steg", "nej", "klick", "stort", "fynd", "suck", "bjuden", "tal"];
+pub const NAMN: [&str; 38] = ["sprucken", "gjuten", "klang", "puff_luft", "puff_eld", "puff_vatten", "puff_kold", "puff_blixt", "skott", "strale", "kross", "frys", "blixt", "anga", "knuff", "dov", "traff", "tung", "bruten", "fall", "ring", "jag_faller", "dog", "fyll", "bruka", "svep", "landar", "vinge", "steg", "nej", "klick", "stort", "fynd", "suck", "bjuden", "tal", "hoof_set", "hoof_push"];
 
 fn synt(l: &[Lager]) -> Vec<f32> {
     let slut = l.iter().map(|x| x.start + x.a + x.d * 5.0).fold(0.0, f32::max).min(4.0);

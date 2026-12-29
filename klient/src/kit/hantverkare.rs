@@ -63,6 +63,14 @@ const NAMN: &[(&str, f32)] = &[
     ("Nella Gauge", 1.0),    // rim surveyor
     ("Hale Millstone", 1.05), // wheel keeper
     ("Bess Tallow", 0.97),    // night lamp keeper
+    ("Pella Bridle", 1.03),
+    ("Cam Sluice", 0.95),
+    ("Venn Two-Coats", 1.06),
+    ("Moss Tiller", 0.98),
+    ("Dory Blackcap", 1.02),
+    ("Tib Netmaker", 1.04),
+    ("Ona Mitten", 0.94),
+    ("Jory Canvas", 0.99),
 ];
 
 pub fn namngiven(namn: &str) -> Option<(u32, f32)> {
@@ -2177,6 +2185,16 @@ impl F {
             38 => self.rim_surveyor(),
             39 => self.wheel_keeper(),
             40 => self.night_keeper(),
+            // The four home drovers and their counterparts on the coast.
+            // Each wears local work clothes, independently of ancestry.
+            41 => self.local_crew(0, Some(1)),
+            42 => self.local_crew(4, Some(2)),
+            43 => self.local_crew(7, Some(3)),
+            44 => self.local_crew(11, Some(0)),
+            45 => self.local_crew(1, Some(3)),
+            46 => self.local_crew(5, Some(0)),
+            47 => self.local_crew(6, None),
+            48 => self.local_crew(9, Some(1)),
             _ => unreachable!("no craftsperson at index {i}"),
         }
     }

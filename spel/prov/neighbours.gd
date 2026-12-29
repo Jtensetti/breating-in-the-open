@@ -44,7 +44,11 @@ func walk_chart() -> void:
 	for edge in client.tabeller.atlas.leder:
 		chart[Vector2i(edge[0],edge[1])] = true
 		chart[Vector2i(edge[1],edge[0])] = true
-	krav("All charted directions", chart.size() == 368)
+	krav("Two distinct directions per crossing", chart.size() == 2 * client.tabeller.atlas.leder.size())
+	# The branch through Old Wick and Bellwether Downs continues to the loom.
+	var branch := [147, 176, 177, 178, 179]
+	for step in range(1, branch.size()):
+		krav("Charted branch to island %d" % branch[step], chart.has(Vector2i(branch[step - 1], branch[step])))
 	for start in islands.size():
 		var origin: Array = islands[start]
 		menu.island_visit(start,origin[5].worker)

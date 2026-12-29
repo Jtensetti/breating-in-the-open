@@ -340,6 +340,32 @@ fn old_wick_to_the_shepherds_west_pass_and_back() {
 }
 
 #[test]
+fn drovers_cross_the_lee_shelf_and_enter_the_lit_pen() {
+    use super::downs::{DOWNS, DROVE, LAMPLIGHT, PEN};
+    use crate::varld::{o_relief, sky_houses::FLOOR};
+
+    let mut pilot = Journey::new();
+    let (x, z, y, _) = OAR[DOWNS];
+    let at = |q: Vec2| vec3(x + q.x, y + o_relief(DOWNS, q), z + q.y);
+    pilot.body.pos = landning(DOWNS);
+    for &q in DROVE[..=3].iter().rev() {
+        pilot.walk(DOWNS, at(q));
+    }
+    for q in LAMPLIGHT {
+        pilot.hike(DOWNS, at(q));
+        if q == LAMPLIGHT[4] {
+            let door = PEN - PEN.normalize() * 4.;
+            pilot.hike(DOWNS, at(door));
+            pilot.hike(DOWNS, at(PEN));
+            assert!((pilot.body.pos.y - at(PEN).y - FLOOR).abs() < 0.02);
+            pilot.hike(DOWNS, at(door));
+            pilot.hike(DOWNS, at(q));
+        }
+    }
+    pilot.walk(DOWNS, at(DROVE[3]));
+}
+
+#[test]
 fn last_fold_over_the_springhead_and_back_by_the_bridge() {
     use super::downs::{DOWNS, DROVE, FIREWOOD, FOLD, HEARTH, REFUGE};
     use crate::data::Sak;

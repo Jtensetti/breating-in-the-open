@@ -144,6 +144,7 @@ class Batch:
 		return result
 
 var _lots: Array[Array] = []
+var _reins: Dictionary = {}
 var _live: Dictionary[int, House] = {}
 var _material: ShaderMaterial
 # Current local drawing frame, discarded after each surface.
@@ -164,6 +165,16 @@ var _keep: bool
 func setup(atlas: Dictionary) -> void:
 	_clear()
 	_lots.clear()
+	_reins.clear()
+	for gate: Array in atlas.get("bridle_posts", []):
+		var theme := int(gate[0])
+		# The new stable at the end of each coastal district tends the line.
+		var keeper := -1
+		for lot: Array in atlas.estates[theme]:
+			if int(lot[2]) == 3: keeper = int(lot[0])
+		if keeper >= 0:
+			if not _reins.has(keeper): _reins[keeper] = []
+			_reins[keeper].append(gate)
 	for district: Array in atlas.get("estates", []):
 		for lot: Array in district:
 			_lots.append(lot)
@@ -249,6 +260,11 @@ func _build(lot: Array) -> House:
 	_shell()
 	_roof()
 	house.mesh = _b.finish(_material)
+	if _reins.has(int(lot[0])):
+		_b = Batch.new()
+		for gate: Array in _reins[int(lot[0])]:
+			_bridle_gate(house.transform.affine_inverse() * gate[1], house.transform.affine_inverse() * gate[2])
+		_part(house, "DroversCloths")
 	_b = Batch.new()
 	_gate()
 	house.shutter = _part(house,"Shutter")
@@ -620,6 +636,31 @@ func _hall_entry() -> void:
 	_b.panel(disc,X*0.77+Y*0.77,Y*0.77-X*0.77,_flag)
 	_b.panel(disc+Z*0.031,X*0.48+Y*0.48,Y*0.48-X*0.48,BRASS)
 	_b.panel(disc+Z*0.049,X*0.281+Y*0.281,Y*0.281-X*0.281,_tile)
+
+# Two willow switches with dyed reins. The tall one stands to the rider's
+# left on the one-way home stretches. The brass sleeve catches the lamplight.
+func _bridle_gate(left: Vector3, right: Vector3) -> void:
+	var across := (right - left) * Vector3(1,0,1)
+	across = across.normalized()
+	for side in 2:
+		var root := left if side == 0 else right
+		var out := across * (-1.0 if side == 0 else 1.0)
+		var lean := out * 0.18
+		var tip := root + lean + Y * (2.38 if side == 0 else 1.55)
+		_b.course(root-Y*0.16,0.34,0.25,0.31,_stone.darkened(0.25),6)
+		_b.course(root+Y*0.15,0.25,0.05,0.14,_stone,5)
+		_b.beam(root,tip,0.046,_wood)
+		_b.beam(tip-Y*0.19,tip+Y*0.05,0.075,BRASS)
+		_b.beam(tip-out*0.08,tip+out*0.72,0.04,_wood)
+		var hem := _flag
+		hem.a = 0.8
+		for i in (2 if side == 0 else 1):
+			var a := tip + out*(0.1+0.32*i)
+			var b := a + out*0.26
+			var low := Y*(0.66-0.18*i)
+			_b.face(a,b,b-low,a-low,_flag)
+			_b.face(a-low,b-low,b-low-Y*0.11,a-low-Y*0.11,SALT)
+			_b.face(a-low-Y*0.11,b-low-Y*0.11,b-low-Y*0.36,a-low-Y*0.22,hem)
 
 func _standard(p: Vector3, half: float, length: float) -> void:
 	_b.box(p,half+0.22,0.064,0.1,BRASS)

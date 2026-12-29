@@ -781,7 +781,7 @@ mod tests {
         }
         for route in [&SALT_RIM[..], &SALT_SPINE[..], &SALT_CROSS[..]] {
             for pair in route.windows(2) {
-                let mut last = None;
+                let mut last: Option<f32> = None;
                 for i in 0..=100 {
                     let q = pair[0].lerp(pair[1], i as f32 / 100.);
                     let p = w.point(q.x, q.y);

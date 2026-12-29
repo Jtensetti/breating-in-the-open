@@ -10,12 +10,13 @@ class Menu extends "res://skript/menyer.gd":
 class Preview:
 	var sjal := 0
 	var calling := -1
-	var rendered: Array[int] = []
+	var craft := -1
+	var rendered: Array[Vector2i] = []
 	var jobs := []
 	func arbeten() -> String: return JSON.stringify(jobs)
 	var figur_mat := StandardMaterial3D.new()
 	func provfigur() -> Mesh:
-		rendered.append(calling)
+		rendered.append(Vector2i(calling, craft))
 		return CapsuleMesh.new()
 
 class Client extends Node3D:
@@ -79,35 +80,50 @@ func pick(index: int) -> void:
 	krav("New traveller summary", knapp(Text.t("arrival_at", [place])) != null)
 	check_panel()
 
+func select_profile(choice: OptionButton, index: int) -> void:
+	var before := client.varld.rendered.size()
+	await _arrow(KEY_ENTER)
+	await settle()
+	var previous := choice.get_popup().get_focused_item()
+	for i in absi(index - previous): await _arrow(KEY_DOWN if index > previous else KEY_UP)
+	await _arrow(KEY_ENTER)
+	await settle()
+	krav("One selection updates the preview", choice.selected == index and client.varld.rendered.size() == before + 1)
+	krav("Preview uses both choices", client.varld.rendered.back() == Vector2i(Val.ancestry(), Val.calling()))
+
 func calling_cases() -> void:
+	var body := menu.rot.find_child("Ancestry", true, false) as OptionButton
 	var choice := menu.rot.find_child("Calling", true, false) as OptionButton
 	var origin := menu.rot.find_child("StartOrigin", true, false) as OptionButton
 	var story := menu.rot.find_child("CallingStory", true, false) as Label
-	krav("Creation opens on people and craft", choice.has_focus() and choice.item_count == 5)
-	krav("An independent home does not assign a role", choice.selected == 0 and origin.selected == 4)
+	krav("Creation opens on ancestry", body.has_focus() and body.item_count == 5 and choice.item_count == 5)
+	krav("An independent home does not assign ancestry or craft", body.selected == 0 and choice.selected == 0 and origin.selected == 4)
 	var scarf := Val.sjal()
+	for index: int in [1, 2, 3, 4, 0, 2]:
+		await select_profile(body, index)
+		krav("Ancestry shown", body.text == Text.t("ancestry_%d" % index) and Val.ancestry() == index - 1)
+		krav("Ancestry preserves craft and home", choice.selected == 0 and Val.calling() == -1 and origin.selected == 4)
+		check_panel()
+	await _arrow(KEY_TAB)
+	krav("Craft reachable by keyboard", choice.has_focus())
 	for index: int in [1, 2, 3, 4, 0, 4]:
-		var before := client.varld.rendered.size()
-		await _arrow(KEY_ENTER)
-		await settle()
-		var previous := choice.get_popup().get_focused_item()
-		for i in absi(index - previous): await _arrow(KEY_DOWN if index > previous else KEY_UP)
-		await _arrow(KEY_ENTER)
-		await settle()
-		krav("One selection updates the preview", choice.selected == index and client.varld.rendered.size() == before + 1 and client.varld.rendered.back() == index - 1)
-		krav("People and craft shown", choice.text.contains(Text.t("calling_%d" % index)) and (index == 0 or choice.text.contains(client.tabeller.regioner[index - 1].folk[Text.EN])))
-		krav("Matching home and story", story.text == Text.t("calling_story_%d" % index) and menu.start_origin == index and origin.selected == index)
+		await select_profile(choice, index)
+		krav("Craft and story shown", choice.text == Text.t("calling_%d" % index) and story.text == Text.t("calling_story_%d" % index))
+		krav("Craft preserves ancestry and home", Val.ancestry() == 1 and body.selected == 2 and menu.start_origin == 4 and origin.selected == 4)
 		krav("Independent scarf", Val.sjal() == scarf and Val.calling() == index - 1)
 		check_panel()
 	origin.select(0)
 	origin.item_selected.emit(0)
-	krav("An independent home leaves the role intact", menu.start_origin == 0 and Val.calling() == 3)
+	krav("An independent home leaves the profile intact", menu.start_origin == 0 and Val.calling() == 3 and Val.ancestry() == 1)
 	menu.visa_utseende()
 	await settle()
+	body = menu.rot.find_child("Ancestry", true, false) as OptionButton
 	choice = menu.rot.find_child("Calling", true, false) as OptionButton
-	krav("Reopening preview preserves independent home", menu.start_origin == 0 and choice.selected == 4)
-	choice.item_selected.emit(4)
-	krav("Explicitly restore the suggested home", menu.start_origin == 4)
+	origin = menu.rot.find_child("StartOrigin", true, false) as OptionButton
+	krav("Reopening preview preserves independent home", menu.start_origin == 0 and choice.selected == 4 and body.selected == 2)
+	origin.select(4)
+	origin.item_selected.emit(4)
+	krav("Explicitly restore the chosen home", menu.start_origin == 4)
 
 func name_cases() -> void:
 	var problems := {"":"skriv_namn","A":"name_length","Lady  Gale":"name_space",
@@ -145,14 +161,14 @@ func name_cases() -> void:
 		field.text = " Mira-7 "
 		knapp(Text.t(action)).pressed.emit()
 		krav("Correct name and selected home", client.joins.back() == ["127.0.0.1:7777", "Mira-7", 4])
-		krav("Appearance applied on local and shared launch", client.varld.calling == 3 and Val.calling() == 3)
+		krav("Appearance applied on local and shared launch", client.varld.calling == 1 and client.varld.craft == 3 and Val.ancestry() == 1 and Val.calling() == 3)
 	Val.v.namn = "mIRA-7"
-	krav("Profile key ignores case", Val.calling() == 3)
+	krav("Profile key ignores case", Val.calling() == 3 and Val.ancestry() == 1)
 	Val.v.namn = "Elsewhere"
-	krav("No role leaks into another profile", Val.calling() == -1)
+	krav("No choices leak into another profile", Val.calling() == -1 and Val.ancestry() == -1)
 	Val.choose_calling(2)
 	Val.v.namn = "Mira-7"
-	krav("Existing look survives another profile", Val.calling() == 3)
+	krav("Existing look survives another profile", Val.calling() == 3 and Val.ancestry() == 1)
 	krav("Each launch requested once", client.launches == [false, true] and menu.saves == 3 and client.joins.size() == 3)
 
 func correction() -> void:
@@ -213,6 +229,8 @@ func _ready() -> void:
 	Val.v.namn = ""
 	Val.v.adress = "127.0.0.1"
 	Val.v.callings = {}
+	Val.v.ancestries = {}
+	Val.v.sjalar = {}
 	spel = client
 	client.menyer = menu
 	add_child(client)

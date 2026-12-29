@@ -124,7 +124,12 @@ pub fn fysik(j: &crate::proto::JagLage) -> crate::kropp::Fysik {
     use crate::kropp::*;
     let bas = Fysik { maxork: j.maxork, i_strid: j.strid, orkfaktor: j.orkfaktor, ..MANNISKA };
     match j.rider.and_then(|s| s.def().rid.map(|r| (s.def(), r))) {
-        Some((d, r)) => Fysik { r: d.r.max(0.6).min(2.4), h: d.h, ga: r.ga, spring: r.spring, hopp: r.hopp, simmar: r.simmar, glider: r.glider, klattrar: false, rider: true, ..bas },
+        Some((d, r)) => {
+            // The first ride starts at a steady trot. Urging an unsettled
+            // animal into a gallop can still spoil the catch.
+            let ga = if j.tamjer > 0. { r.first_trot() } else { r.ga };
+            Fysik { r: d.r.clamp(0.6, 2.4), h: d.h, ga, spring: r.spring, hopp: r.hopp, simmar: r.simmar, glider: r.glider, klattrar: false, rider: true, ..bas }
+        }
         None => bas,
     }
 }
