@@ -45,13 +45,26 @@ pub const HOSTEL: [Vec2; 6] = [
     ROAD[4],
 ];
 
+// The old weighing road bends round the high eastern spur. It stays
+// above the lake, connecting both ends of the drovers' descent.
+pub const WEIGH: [Vec2; 7] = [
+    at(160., -104.),
+    at(180., -120.),
+    at(204., -126.),
+    at(226., -113.),
+    at(238., -91.),
+    at(224., -64.),
+    at(192., -48.),
+];
+
 // Local place names appear when a traveller arrives. They create no new
 // quest markers, reputation, travel points or network state.
-pub const PLACES: [(&str, Vec2, f32); 4] = [
+pub const PLACES: [(&str, Vec2, f32); 5] = [
     ("Drovers' Rest", at(124., -160.), 36.),
     ("East Rail Yard", at(154., 0.), 42.),
     ("The Low Ferry", at(118., 180.), 34.),
     ("The Split Quarry", at(236., 128.), 28.),
+    ("The Weighing Shelf", at(214., -105.), 25.),
 ];
 
 pub fn is_lodge(o: &Obj) -> bool {
@@ -85,6 +98,7 @@ pub(super) fn distance(p: Vec2) -> f32 {
         .chain(SLIP.windows(2))
         .chain(HOSTEL.windows(2))
         .chain(QUARRY.windows(2))
+        .chain(WEIGH.windows(2))
         .chain(WEST.windows(2))
         .map(|w| segavst(p, w[0], w[1]))
         .fold(f32::INFINITY, f32::min)
@@ -135,7 +149,12 @@ pub(super) fn relief(p: Vec2, old: f32, rock: f32, grit: f32) -> f32 {
     // natural grade. The shelf never touches the flooded ferry foundations.
     let quarry = mjuk(210., 220., x) * mjuk(270., 252., x)
         * mjuk(94., 106., z) * mjuk(158., 148., z);
-    lerp(shelf, 23.8, quarry)
+    let shelf = lerp(shelf, 23.8, quarry);
+    // The former weighing yard was levelled for loaded carts. Feather
+    // its edge into the spur and keep the original pass untouched.
+    let weigh = mjuk(184., 199., x) * mjuk(260., 239., x)
+        * mjuk(-137., -119., z) * mjuk(-76., -93., z);
+    lerp(shelf, 83., weigh)
 }
 
 pub(super) fn clear(p: Vec2) -> bool {
@@ -145,6 +164,7 @@ pub(super) fn clear(p: Vec2) -> bool {
         || q.distance_squared(vec2(122., 186.)) < 26. * 26.
         || q.distance_squared(vec2(84., -128.)) < 22. * 22.
         || ((98. ..=150.).contains(&q.x) && (-179. ..=-142.).contains(&q.y))
+        || q.distance_squared(vec2(214., -105.)) < 26. * 26.
 }
 
 // Slots 0x600–0xbff of Cairnfall's district. The low nibble selects the
@@ -319,6 +339,17 @@ pub(super) fn place(objects: &mut Vec<(bool, Obj)>) {
     put(0xb07, Glodlok, 228., 143., 1.1, 0.);
     put(0xb08, Glodlok, 226., 110., 1.1, 0.);
     put(0xb09, Gran, 221., 143., 1.1, 0.);
+    // The weighing yard survives as an open ruin. Missing walls leave
+    // two entrances; cargo and the signal stone show its old function.
+    put(0xb10, Mur, 202., -111., 1., 0.);
+    put(0xb11, Mur, 212., -110., 1., 0.);
+    put(0xb12, Mur, 214., -96., 1., 0.);
+    put(0xb13, Lager, 222., -98., 0.85, 0.);
+    put(0xb14, Glodlok, 206., -99., 1.1, 0.);
+    put(0xb15, Waypost, 193., -104., 0.9, 0.);
+    put(0xb16, Obelisk, 235., -119., 1.15, 0.);
+    put(0xb17, Sten, 245., -108., 1.1, 0.);
+    put(0xb18, Glodlok, 208., -73., 1., 0.);
 }
 
 #[test]
