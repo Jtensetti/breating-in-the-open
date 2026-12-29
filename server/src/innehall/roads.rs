@@ -1115,6 +1115,78 @@ mod tests {
         assert!(total[1] > total[0]);
     }
 
+    // The comparison above isolates the effect of the roads. This census
+    // visits the final server roster after wildlife and safety filters too.
+    #[test]
+    #[ignore = "surveys all open-world cells and both depth bands"]
+    fn count_post_filter_population() {
+        let edge = (VARLD_R / CELL).ceil() as i16;
+        let mut owners = HashMap::new();
+        let mut layers = [[0usize; Sort::ANTAL]; 4];
+        for under in [false, true] {
+            for x in -edge..edge {
+                for z in -edge..edge {
+                    let cell = Cell { x, z, rum: 0, under };
+                    for b in befolkning(cell) {
+                        if let Some(previous) = owners.insert(b.id, cell) {
+                            panic!("duplicate spawn {} in {previous:?} and {cell:?}", b.id);
+                        }
+                        assert_eq!(Cell::vid(0, b.pos), cell, "wrong cell for {}", b.id);
+                        // Reach and Drift share a cell. Test the floor under
+                        // this actor, not the projection of an island above it.
+                        let layer = if under {
+                            2
+                        } else if o_hojd(b.pos).is_some() {
+                            1
+                        } else {
+                            0
+                        };
+                        layers[layer][b.sort as usize] += 1;
+                        layers[3][b.sort as usize] += 1;
+                    }
+                }
+            }
+        }
+        assert_eq!(owners.len(), layers[3].iter().sum::<usize>());
+        for (label, counts) in ["Reach", "High Drift", "Underfold", "All"].into_iter().zip(layers) {
+            let mut breakdown = Vec::new();
+            let mut enemies = 0;
+            let mut bosses = 0;
+            let mut mounts = 0;
+            let mut rideable = 0;
+            for (i, n) in counts.into_iter().enumerate() {
+                if n == 0 {
+                    continue;
+                }
+                let sort = Sort::fran(i as u8);
+                let def = sort.def();
+                breakdown.push((sort, def.namn[1], n));
+                if sort.boss() {
+                    bosses += n;
+                } else if def.lag == Lag::Kvav {
+                    enemies += n;
+                }
+                // Grudgebacks, giants and even a boss have saddle data.
+                // Keep those out of the ordinary mount count.
+                if let Some(rid) = def.rid {
+                    rideable += n;
+                    if rid.tam {
+                        mounts += n;
+                    }
+                }
+            }
+            let folk = counts[Folk as usize];
+            let leaders = counts[Ledare as usize];
+            let giants = counts[Stenrygg as usize] + counts[Sandval as usize];
+            println!(
+                "{label} · {} spawns · {} distinct sorts · {} talkable ({folk} folk, {leaders} leaders) · \
+                 {} guards · {enemies} non-boss enemies · {bosses} bosses · {giants} giants · \
+                 {mounts} ordinary mounts · {rideable} rideable across all groups\n{breakdown:?}",
+                counts.iter().sum::<usize>(), breakdown.len(), folk + leaders, counts[Vakt as usize],
+            );
+        }
+    }
+
     #[test]
     fn each_round_has_feet_on_the_ground_and_one_owner() {
         let start = Instant::now();

@@ -47,6 +47,10 @@ func _ready() -> void:
 	var jobs := []
 	for i in 4:
 		jobs.append({"nr":i, "aktiv":false, "klar":false})
+		for person in 8:
+			var voice := "neighbour_%d_%d" % [i, person]
+			check(Text.finns(voice) and Text.finns(voice+"_after"), "Missing voice "+voice)
+			check(Text.t(voice) != Text.t(voice+"_after"), "No response to work at "+voice)
 	for land in 5:
 		pick(origin, land)
 		for a in 5:

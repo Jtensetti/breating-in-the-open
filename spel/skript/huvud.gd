@@ -452,7 +452,12 @@ func _handelse(h: Dictionary) -> void:
 		"sag": hud.sag(h.nyckel, h.arg)
 		"tal":
 			var namn := str(h.nyckel)
-			if namn.begins_with("island_"):
+			if namn.begins_with("neighbour_"):
+				# The physical result counts even before accepting the job.
+				var home := int(namn.get_slice("_", 1))
+				var line := namn + "_after" if varld.worksite_done(home) else namn
+				hud.tal(h.vem, Text.t(line))
+			elif namn.begins_with("island_"):
 				menyer.island_visit(int(namn.trim_prefix("island_")),h.vem)
 			elif namn.begins_with("arbete_") or namn.begins_with("tack_"):
 				menyer.arbetsrad(int(namn.get_slice("_",1)),namn.begins_with("tack_"),h.vem)

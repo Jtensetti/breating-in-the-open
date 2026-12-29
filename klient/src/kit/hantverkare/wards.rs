@@ -356,6 +356,14 @@ mod tests {
     fn each_starting_square_has_all_five_profiles() {
         // Server original_population counts residents within each 64 m cell.
         // The leader precedes eight civilians in each home square.
+        // Household dialogue mentions particular horns, ears and fins.
+        // Keep the speaker indices aligned with server/innehall/households.
+        let neighbours = [
+            [1, 2, 0, 3, 4, 0, 2, 3],
+            [2, 3, 1, 2, 4, 0, 0, 1],
+            [4, 0, 2, 3, 4, 0, 1, 1],
+            [2, 3, 4, 0, 0, 1, 2, 1],
+        ];
         for i in 0..REGION.len() {
             let mut cells = HashMap::new();
             let mut resident = |q: karna::Vec2| {
@@ -374,6 +382,7 @@ mod tests {
                 let id = resident(q);
                 let slot = (bybo(id, i, vec3(q.x, 8.2, q.y)).0 - CIVILIANS) as usize;
                 assert_eq!((slot % OUTFITS - TRAVELLERS) / TRADES, i);
+                assert_eq!(slot / OUTFITS, neighbours[i][k], "neighbour {i}/{k}");
                 profiles.insert(slot / OUTFITS);
             }
             assert_eq!(profiles.len(), 5, "home {i}");

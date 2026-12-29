@@ -10,7 +10,12 @@ use std::sync::Arc;
 pub(crate) mod firebox;
 mod island_neighbours;
 pub(crate) mod islands;
-pub(crate) use roads::casting_voice;
+mod households;
+
+pub(crate) fn casting_voice(id: u64, clapper: Option<bool>) -> Option<(String, &'static str)> {
+    households::resident(id).map(|(who, line)| (who.to_owned(), line))
+        .or_else(|| roads::casting_voice(id, clapper))
+}
 mod roads;
 
 pub struct Bo { pub id: u64, pub sort: Sort, pub pos: Vec3, pub folk: Option<u8>, pub nr: u16 }
@@ -56,6 +61,10 @@ fn vakter(v: &mut Vec<(Sort, Vec2, Option<u8>, u16)>) {
     for k in 0..12 { let a = k as f32 * 0.5236; v.push((Sort::Folk, LA + vec2(a.cos(), a.sin()) * (12.0 + (k % 4) as f32 * 5.0), None, 4)); }
     for k in 0..8 { let a = k as f32 * 0.785 + 0.2; v.push((Sort::Vakt, LA + vec2(a.cos(), a.sin()) * 66.0, None, 0)); }
     for k in 0..4 { let a = k as f32 * 1.57 + 0.3; v.push((Sort::Ragbock, LA + vec2(a.cos(), a.sin()) * 74.0, None, 0)); }
+}
+
+fn resident_id(c: Cell, n: usize) -> u64 {
+    1 << 63 | (c.under as u64) << 48 | ((c.x as u16) as u64) << 24 | ((c.z as u16) as u64) << 8 | n as u64
 }
 
 pub fn befolkning(c: Cell) -> Vec<Bo> {
@@ -150,7 +159,7 @@ fn original_population(c: Cell) -> Vec<Bo> {
         }
     }
     let mut homes = v.into_iter().enumerate().filter(|(_, x)| !matches!(x.0.def().lag, Lag::Kvav) || (zon(0, x.1) != Zon::Fred && (!c.under || vec2(x.1.x, x.1.z).distance(NEDRE) > VALV_R + 1.))).map(|(n, (sort, pos, folk, nr))| {
-        let id = 1 << 63 | (c.under as u64) << 48 | ((c.x as u16) as u64) << 24 | ((c.z as u16) as u64) << 8 | n as u64;
+        let id = resident_id(c, n);
         Bo { id, sort, pos, folk, nr }
     }).collect();
     if !c.under { islands::populate(c, &mut homes); }
@@ -165,6 +174,7 @@ pub fn ny_bo(s: &Sim, b: &Bo) -> Varelse {
         let part = b.folk.map(|f| Part { folk: f, grupp: 0, klan: 0, styrka: 6.0, markt: false, duell: 0, id: b.id });
         let namn = if b.sort == Sort::Ledare { karna::uppdrag::alla()[b.nr as usize].servernamn() }
             else if let Some(i) = islands::worker(e.id) { karna::island_life::island_story(i).worker }
+            else if let Some((who, _)) = households::resident(b.id) { who }
             else if b.sort == Sort::Folk { FOLKNAMN[(b.id % 97) as usize % 16] } else { "" };
         // Vakterna i Lä skyddar alla mot Kvavet, men tar aldrig parti
         e.stat = Arc::new(Stat { look: Default::default(), namn: roads::name(b.id).unwrap_or_else(||namn.into()), drakt: 0, vapen: 0, rider: None, klan: String::new(), klanid: 0, part, lag: Lag::Folk(b.folk.unwrap_or(4)), ver: 1 });
