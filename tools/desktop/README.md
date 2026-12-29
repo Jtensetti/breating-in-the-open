@@ -81,6 +81,23 @@ python3 -B tools/desktop/prova_macos.py build/macos/Veyr-Stage-2-macOS.zip
 
 Each run gets its own temporary home with both `HOME` and `CFFIXED_USER_HOME`. The tool checks that a separate world has been created there. It prints the archive's SHA-256 and the engine's logs for the client, the four origins, journal, tools at the stream, flights north and west, a cooking fire crossing with the grates at rest, group travel and trade. The default mode runs the tests in sequence. With `--parallellt`, at most three Godot processes run at the same time. None of the runs can replace a graphical review. Run capacity measurements separately.
 
+### The school and the return flight
+
+Use a fresh world for each route. The school pilot reads the rail before meeting Etta, reloads the same character away from it, speaks to Mara and checks a second character. The return flight crosses on hearth lift, comes back by vent and walks across the original bridge. Neither requires accepting a job.
+
+```sh
+python3 -B tools/desktop/prova_macos.py --route school "$ZIP"
+python3 -B tools/desktop/prova_macos.py --route revisit "$ZIP"
+```
+
+With a matching native extension and an imported project, the following scenes exercise the roll call, contacts and freight chart without a server or saved character.
+
+```sh
+godot --headless --audio-driver Dummy --path spel res://prov/roll_call.tscn
+godot --headless --audio-driver Dummy --path spel res://prov/people.tscn
+godot --headless --audio-driver Dummy --path spel res://prov/atlas.tscn
+```
+
 ### Movement and route checks
 
 The default suite measures walking, jogging and sprinting on the road from Old Kettle. It toggles X, keeps forward pressed and holds Shift through exhaustion. The speed check divides actual horizontal movement by elapsed game time after acceleration. Walking and jogging each use six seconds at a steady pace, sprinting uses 2.5 seconds. The client must reach 5, 9 and 24 km/h within 10 percent, slow under sustained effort and recover at rest. The twofold test pace accelerates the entire local simulation. The reported game seconds and the process wall time remain separate.

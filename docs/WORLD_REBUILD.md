@@ -18,3 +18,4 @@ Develop Veyr in Jtensetti/breating-in-the-open on development/veyr-stage-2. Read
 - [Pass 04 — The Crooked Loom, Cairnfall and the Inkwell](WORLD_REBUILD_PASS_04.md)
 - [Pass 05 — Three roads that return](WORLD_REBUILD_PASS_05.md)
 - [Pass 06 — The ridge road and the eastern terraces](WORLD_REBUILD_PASS_06.md)
+- [Pass 07 — One Chair Too Many](WORLD_REBUILD_PASS_07.md)

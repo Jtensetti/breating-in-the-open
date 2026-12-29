@@ -6,6 +6,10 @@ Work on `development/veyr-stage-2` only. Fetch the tip before starting, preserve
 
 The current overnight session uses command-line tools and headless tests only. Leave desktop apps alone. No external costs, release, store changes or merges to main. Work in English. A traveller uses tools and the physics of the world. The pressure cycle belongs to Veyr.
 
+## World rebuild · 29 December 2026
+
+[Pass 07](WORLD_REBUILD_PASS_07.md) records the current Mac ZIP at `a362cfd`, headless journeys, the source-only chart and cloth follow-up at `2fbca04` and the next checks. The complete four-pillar run passed on this ZIP in 880.1 wall seconds at 4×, ending with four hearts after The Last Exhalation. The night 31–34 status files remained stale. No matching queue process held the lock when the new runs started. Keep those older archive results separate. Check the logs and exclusive lock again before any world launch. Prefer a temporary checkout outside synchronised Documents because macOS offloaded the old Git pack and toolchain.
+
 ## Morning handover · 29 December 2026
 
 **Mac.** The most recent recorded four-pillar journey remains Crucible, archive 31 at `40efa05`, 995.2 seconds at 4× speed, no falls observed by that pilot. The Crucible route also passed. Keep the two separate mill and harbour failures open. First Landings, archive 33, passed signature, payload and headless menu checks. All four Mac status logs were inaccessible from Linux. No world started, no archive changed and no new Mac verdict. Inspect the [queues and individual logs](#handover-at-2315-stockholm-time) before the pending market return rehearsal. Check the three corrected routes on 34 before repeating anything.

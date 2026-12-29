@@ -1,10 +1,16 @@
-# Stage 2 review · 28 December 2026
+# Stage 2 review · 29 December 2026
 
 [Play on Mac](STAGE2.md) · [Road and camera study](STAGE2_ROADS.md) · [Package results and group runs](stage2/mac-routes-20261228.txt)
 
 The [nine milestones](ETAPPER.md) describe the first playable region. The player can set out from five places, leave without a job, solve problems before meeting the people who raised them and revisit a changed world. The same simulation runs locally and on the host. This review covers the regional build. It leaves the encounter depth of Stage 3, the visual target of Stage 4 and [release qualification](GOAL.md) open.
 
 ### Current Mac candidate
+
+[One Chair Too Many](WORLD_REBUILD_PASS_07.md) at `a362cfd` is a local universal development ZIP. The headless Mac client passed the six school checks and all nine return-flight checks. The complete four-pillar run passed on this ZIP in 880.1 wall seconds at 4×, ending with four hearts after The Last Exhalation.
+
+The subsequent source revision `2fbca04` adds the cloth roll call and freight directions, corrects the school’s location in the story and keeps the central dial hidden at other shafts. Its geometry, chart and dialogue fixtures passed. It awaits a new Mac build and rendered review.
+
+### Earlier candidate history · 28 December
 
 Archive 33, source `478cfb1`, passed the signature, payload and headless menu checks. It adds [island workplaces](STAGE2_ISLES.md#things-the-workers-kept) and [surface-aware raid warnings](STAGE2_SIM.md#reading-the-other-four-raids). The source checks exercised 108 core and 63 client tests. Its own gameplay batch is pending. The archive 31 mill and harbour tests both failed on their last checks. The pilots still read the old fall counter in three places, including the return to the bridge. All three are corrected at `a383312` for a separate test build. Keep the failed results until the corrected pilots complete their own routes. No game rules changed.
 
