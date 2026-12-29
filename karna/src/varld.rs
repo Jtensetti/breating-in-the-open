@@ -19,7 +19,7 @@ pub const VARLD_R: f32 = 3800.0;
 mod ytter;
 pub use ytter::cairnfall;
 mod underfold;
-pub use underfold::{DeepSite, deep_sites};
+pub use underfold::{DeepSite, deep_sites, RegionalLift, regional_lifts};
 pub mod roadside;
 pub mod foundry;
 pub use ytter::{Ort, STIG as INLAND_TRAIL, YTTRE, bygd, jordbygd};
@@ -143,16 +143,25 @@ pub fn hiss(p: Vec3) -> Option<(&'static str, Vec3)> {
     if ar_under(p.y) && p.distance(vec3(0., hojd_under(0., 0.), 0.)) < 3. {
         return Some(("g_old_survey", vec3(40., hojd(40., 0.), 0.)));
     }
-    if (p.z - NEDRE.y).abs() > 3. || (p.x.abs() - NEDRE.x).abs() > 3. { return None; }
-    hissar().into_iter().find_map(|(by, mal, nyckel)| {
-        if p.distance(by) < 3. { Some((nyckel, mal)) }
-        else if p.distance(mal) < 3. { Some(("g_old_kettle", by)) }
+    if (p.z - NEDRE.y).abs() <= 3. && (p.x.abs() - NEDRE.x).abs() <= 3. {
+        if let Some(travel) = hissar().into_iter().find_map(|(by, mal, nyckel)| {
+            if p.distance(by) < 3. { Some((nyckel, mal)) }
+            else if p.distance(mal) < 3. { Some(("g_old_kettle", by)) }
+            else { None }
+        }) { return Some(travel); }
+    }
+    // Avoid initializing distant station terrain for ordinary interactions.
+    if !underfold::regional_pocket(vec2(p.x, p.z)) { return None; }
+    regional_lifts().iter().find_map(|lift| {
+        if p.distance(lift.top) < 3. { Some(("g_regional_down", lift.bottom)) }
+        else if p.distance(lift.bottom) < 3. { Some(("g_regional_up", lift.top)) }
         else { None }
     })
 }
 
 pub fn tryckficka(p: Vec3) -> bool {
-    ar_under(p.y) && vec2(p.x, p.z).distance_squared(NEDRE) <= FICKA_R * FICKA_R
+    ar_under(p.y) && (vec2(p.x, p.z).distance_squared(NEDRE) <= FICKA_R * FICKA_R
+        || underfold::regional_pocket(vec2(p.x, p.z)))
 }
 
 /// Förseglade hjärtan i The Underfold (P-01). Ljus ändrar sikten,
@@ -326,7 +335,7 @@ fn under_base(x: f32, z: f32) -> f32 {
 }
 pub fn hojd_under(x: f32, z: f32) -> f32 {
     let p = vec2(x, z);
-    let h = underfold::grade(p, under_base(x, z)) + underfold::relief(p);
+    let h = underfold::station_grade(p, underfold::grade(p, under_base(x, z)) + underfold::relief(p));
     lerp(h, UNDER + 70.0, mjuk(VARLD_R - 80.0, VARLD_R - 20.0, p.length()))
 }
 thread_local! { static VAGAR: Vec<(Vec2, Vec2)> = vagar(); }
@@ -381,6 +390,7 @@ impl Varld {
         ytter::anlagg(&mut objekt);
         foundry::add_to(&mut objekt);
         underfold::add_to(&mut objekt);
+        underfold::add_stations(&mut objekt);
         for (i, (under, mut o)) in objekt.into_iter().enumerate() {
             if o.id == 0 { o.id = 0x8000_0000 | i as u32; }
             platser.entry((under, (o.pos.x / BIT).floor() as i32, (o.pos.z / BIT).floor() as i32)).or_default().push(o);

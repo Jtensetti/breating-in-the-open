@@ -675,6 +675,8 @@ impl Hjarta {
         let g = self.kar[&id].d.mer.gruppid;
         // Gruppen är redan där inne: gå efter
         if let Some((&rum, i)) = self.inst.iter().find(|(_, i)| i.mall as usize == mall && ((g != 0 && i.grupp == g) || i.medlemmar.contains(&id))) { let _ = i; self.slapp_in(vec![id], rum, mall); return; }
+        // Regional freight shafts open the deep settlements, not the final raid.
+        if mall == URANDAN && !self.saml.gap { self.till(id, TillKlient::Nej("deep_gate_closed".into())); return; }
         let max = MALLAR[mall].grupp.1 as usize;
         let mut v = vec![id];
         if g != 0 { for &i in &self.grupper[&g] { if i != id && self.kar[&i].inne && self.kar[&i].rum == 0 && self.kar[&i].d.pos.distance(pl.pos) < 70.0 && v.len() < max { v.push(i); } } }

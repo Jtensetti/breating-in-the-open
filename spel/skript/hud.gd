@@ -717,7 +717,10 @@ func _rad(j: Dictionary, p: Vector3) -> String:
 	var tb: Dictionary = spel.tabeller
 	var s := Text.EN
 	if p.y > 125: return Text.t("rad_5", [Text.BYAR[int(m.folk)]])
-	if p.y < -340 and not v.gap: return Text.t("g_old_kettle")
+	if p.y < -340 and not v.gap:
+		var lower_quay: Vector3 = tb.atlas.kaj
+		if Vector2(p.x, p.z).distance_to(Vector2(lower_quay.x, lower_quay.z)) < 22.0: return Text.t("g_old_kettle")
+		return Text.t("regional_depth_hint")
 	if v.gap: return Text.t("rad_8") if p.y < -340 else Text.t("rad_7")
 	var i := mal_region()
 	return Text.t("rad_6", [tb.regioner[i].namn[s]]) if i >= 0 else Text.t("rad_7")

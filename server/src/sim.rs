@@ -759,7 +759,10 @@ impl Sim {
         }
         if ar_under(p.y) {
             e.k.pos = if vec2(p.x, p.z).distance(NEDRE) < VALV_R { hissar()[1].1 }
-                else { vec3(0., hojd_under(0., 0.), 0.) };
+                else if let Some(lift) = regional_lifts().iter().find(|lift|
+                    vec2(p.x - lift.bottom.x, p.z - lift.bottom.z).length() <= FICKA_R) {
+                    lift.bottom
+                } else { vec3(0., hojd_under(0., 0.), 0.) };
             return;
         }
         let q = vec2(p.x, p.z);

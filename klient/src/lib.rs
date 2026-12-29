@@ -240,7 +240,8 @@ impl Varldsvy {
         karna::gard::PLATS.iter().map(|&(art,x,z,a,s)| varray![art,x,z,a,s].to_variant()).collect()
     }
     #[func] fn stationer(&self) -> VarArray {
-        hissar().into_iter().flat_map(|(a,b,_)| [v3(a).to_variant(),v3(b).to_variant()]).collect()
+        hissar().into_iter().flat_map(|(a,b,_)| [v3(a).to_variant(),v3(b).to_variant()])
+            .chain(regional_lifts().iter().flat_map(|lift| [v3(lift.top).to_variant(),v3(lift.bottom).to_variant()])).collect()
     }
     #[func] fn vind_vid(&self, p: Vector3) -> Vector2 {
         let v = vind(g3(p), self.tid()); Vector2::new(v.x,v.y)
@@ -269,8 +270,8 @@ impl Varldsvy {
         for g in s.andra.values() { let d = g.r.pos.distance(p) - g.ser.sort.def().r; let n = || if g.ser.namn.is_empty() { String::new() } else { g.ser.namn.clone() }; let so = g.ser.sort; if g.r.hp <= 0.0 && g.r.lage() != Lage::Nere { continue; }
             match so { Sort::Kista if d < 2.0 => prova(d, "oppna", n(), so as i32), Sort::Fro if d < 2.0 => prova(d, "ta_suck", n(), so as i32), Sort::Ledare | Sort::Folk if d < 2.4 => prova(d, "prata", n(), so as i32), Sort::Urandan if d < 3.6 && g.r.flaggor & flagga::STEL != 0 => prova(d, "klattra_upp", n(), so as i32), Sort::Spelare | Sort::Foljare if d < 2.2 && g.r.lage() == Lage::Nere => prova(d, "hjalp_upp", n(), so as i32), q if d < 2.6 && self.jag.rider.is_none() && q.def().rid.is_some() && !matches!(q, Sort::Urandan) => prova(d, "rid", n(), so as i32), _ => {} } }
         if s.mall.is_none() && self.jag.rider.is_none() && self.jag.fast==0 {
-            if let Some((key,_))=hiss(p) {
-                let key=if key=="g_mjolvalv" && !s.mer.valt {"g_valj_folk"} else {key};
+            if let Some((key,mal))=hiss(p) {
+                let key=if ar_under(mal.y) && !s.mer.valt {"g_valj_folk"} else {key};
                 return varray![key,"",-1];
             }
             if let Some(key)=s.back.as_ref().and_then(|q|q.val(s.id,p)) {return varray![key,"",-1];}
@@ -957,10 +958,13 @@ fn kartografi() -> VarDictionary {
     let deep: VarArray = karna::varld::deep_sites().iter().map(|site| {
         varray![site.name, Vector2::new(site.landmark.x, site.landmark.z), site.landmark.y].to_variant()
     }).collect();
+    let lifts: VarArray = regional_lifts().iter().map(|lift|
+        varray![lift.name, Vector2::new(lift.bottom.x, lift.bottom.z), lift.bottom.y].to_variant()
+    ).collect();
     let kaj = hissar()[1].1;
     // Source shelter and combat boundaries from the same rules as the server.
     vdict! {
-        "kust" => &kust, "oar" => &oar, "leder" => &leder, "deep_sites" => &deep,
+        "kust" => &kust, "oar" => &oar, "leder" => &leder, "deep_sites" => &deep, "regional_lifts" => &lifts,
         "kaj" => v3(kaj), "spegel" => hojd_under(0., 0.),
         "byfred" => BY_FRED, "lafred" => karna::strid::LA_FRED,
         "krig" => KRIG_R, "ficka" => FICKA_R,

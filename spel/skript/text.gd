@@ -176,6 +176,10 @@ const T := {
 	"g_mjolvalv": "Descend to The Flour Vault · PvP and pressure beyond 12 m",
 	"g_little_kettle": "Ascend to Little Kettle",
 	"g_old_kettle": "Travel to Old Kettle",
+	"g_regional_down": "Descend to the lower quay · PvP and pressure beyond 12 m",
+	"g_regional_up": "Ascend to The Reach",
+	"n_deep_gate_closed": "The four Breath Pillars must open the central passage before this raid can begin.",
+	"regional_depth_hint": "Follow the lamps to a lower quay to return to The Reach.",
 	"g_valj_folk": "Choose your people",
 	"g_sten": "Pick up stone",
 	"g_lagg_sten": "Put down stone",
@@ -587,7 +591,11 @@ func plats(tb: Dictionary, p: Vector3, region: int, zon: int, mall: int) -> Arra
 		return [tb.mallar[mall].namn[EN], "", ""]
 	var q := Vector2(p.x, p.z)
 	if p.y < -340.0:
-		if zon == 0: return [FORRAD, DJUP, t("skydd")]
+		if zon == 0:
+			for lift in tb.get("atlas", {}).get("regional_lifts", []):
+				if q.distance_squared_to(lift[1]) <= pow(float(tb.atlas.ficka), 2):
+					return [lift[0], DJUP, t("skydd")]
+			return [FORRAD, DJUP, t("skydd")]
 		for site in tb.get("atlas", {}).get("deep_sites", []):
 			if q.distance_squared_to(site[1]) < 65.0 * 65.0:
 				return [site[0], DJUP, t("zon_4")]

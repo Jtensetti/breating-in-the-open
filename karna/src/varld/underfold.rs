@@ -22,6 +22,74 @@ fn ground(p: Vec2, below: bool) -> Vec3 {
 
 const PORTS: [usize; 6] = [0, 1, 2, 6, 7, 8];
 
+/// The old freight shafts have reopened. Each landing shares the address of
+/// its Reach harbour; none uses the central passage or changes its lock.
+#[derive(Clone, Copy, Debug)]
+pub struct RegionalLift {
+    pub name: &'static str,
+    pub top: Vec3,
+    pub bottom: Vec3,
+}
+
+pub fn regional_lifts() -> &'static [RegionalLift; 6] {
+    static LIFTS: OnceLock<[RegionalLift; 6]> = OnceLock::new();
+    LIFTS.get_or_init(|| std::array::from_fn(|i| {
+        let q = YTTRE[PORTS[i]].mitt;
+        RegionalLift {
+            name: ["Hullfast Lower Quay", "Pillowbank Lower Quay",
+                "Easting Lower Quay", "Greasewater Lower Quay",
+                "Ladles Lower Quay", "White Pippin Lower Quay"][i],
+            top: ground(q, false),
+            bottom: ground(q, true),
+        }
+    }))
+}
+
+pub(super) fn regional_pocket(p: Vec2) -> bool {
+    PORTS.iter().any(|&port| p.distance_squared(YTTRE[port].mitt)
+        <= super::FICKA_R.powi(2))
+}
+
+/// Blend the landing into the rock, leaving the nearby discovery and road
+/// profiles alone. Never call hojd_under here: this is part of that sampler.
+pub(super) fn station_grade(p: Vec2, original: f32) -> f32 {
+    for &port in &PORTS {
+        let q = YTTRE[port].mitt;
+        let d = p.distance(q);
+        if d < 10. {
+            let floor = grade(q, super::under_base(q.x, q.y)) + relief(q);
+            return original + (floor - original) * crate::brus::mjuk(10., 5., d);
+        }
+    }
+    original
+}
+
+/// Paired lamps on both levels and a ring of brass markers below signal the
+/// shaft and the end of shelter. Separate fixed slots preserve old harvest IDs.
+pub(super) fn add_stations(objects: &mut Vec<(bool, Obj)>) {
+    for (i, lift) in regional_lifts().iter().enumerate() {
+        let base = 0xe200_0000 | ((PORTS[i] as u32) << 12) | 0x500;
+        let q = YTTRE[PORTS[i]].mitt;
+        for (n, (below, offset)) in [
+            (false, vec2(-4., 0.)), (false, vec2(4., 0.)),
+            (true, vec2(-4., 0.)), (true, vec2(4., 0.))
+        ].into_iter().enumerate() {
+            objects.push((below, Obj { sort: Glodlok, pos: ground(q + offset, below),
+                s: 1.25, rot: 0., id: base + n as u32 }));
+        }
+        // Keep the walk out of the landing open: these rings do not collide.
+        for n in 0..12u32 {
+            let a = n as f32 * std::f32::consts::TAU / 12.;
+            let p = vec2(lift.bottom.x, lift.bottom.z)
+                + vec2(a.cos(), a.sin()) * super::FICKA_R;
+            objects.push((true, Obj { sort: Ring,
+                pos: vec3(p.x, hojd_under(p.x, p.y), p.y),
+                s: 0.46, rot: a, id: base + 4 + n }));
+        }
+    }
+}
+
+
 pub fn deep_sites() -> &'static [DeepSite; 6] {
     static SITES: OnceLock<[DeepSite; 6]> = OnceLock::new();
     SITES.get_or_init(|| std::array::from_fn(|i| {
@@ -70,7 +138,7 @@ pub(super) fn relief(p: Vec2) -> f32 {
 // The old workers cut their paths into the rock. Use a gentle continuous
 // grade rather than inheriting the inverse of every surface cliff.
 // This also gives a navigable return without requiring a wing underground.
-fn southern_lane(port: usize) -> (Vec2, Vec2) {
+fn work_lane(port: usize) -> (Vec2, Vec2) {
     let o = YTTRE[port];
     let start = o.mitt + vec2(4., -4.);
     let end = o.mitt + (o.mal(0) - o.mitt) * 0.36;
@@ -78,13 +146,13 @@ fn southern_lane(port: usize) -> (Vec2, Vec2) {
 }
 pub(super) fn grade(p: Vec2, original: f32) -> f32 {
     use crate::brus::mjuk;
-    static HEIGHTS: OnceLock<[(f32, f32); 3]> = OnceLock::new();
+    static HEIGHTS: OnceLock<[(f32, f32); 6]> = OnceLock::new();
     let heights = HEIGHTS.get_or_init(|| std::array::from_fn(|i| {
-        let (a, b) = southern_lane(PORTS[3+i]);
+        let (a, b) = work_lane(PORTS[i]);
         (super::under_base(a.x,a.y), super::under_base(b.x,b.y))
     }));
-    for (i, &port) in PORTS[3..].iter().enumerate() {
-        let (a, b) = southern_lane(port);
+    for (i, &port) in PORTS.iter().enumerate() {
+        let (a, b) = work_lane(port);
         let f = (b-a).normalize();
         let d = (b-a).length();
         let q = p-a;
@@ -102,8 +170,8 @@ pub(super) fn grade(p: Vec2, original: f32) -> f32 {
 // Clear fallen growth from the new inhabited paths, without deleting
 // resources anywhere else. Fixed pieces on the route shoulders remain.
 pub(super) fn clear_path(p: Vec2) -> bool {
-    PORTS[3..].iter().any(|&port| {
-        let (a,b) = southern_lane(port);
+    regional_pocket(p) || PORTS.iter().any(|&port| {
+        let (a,b) = work_lane(port);
         let f = (b-a).normalize();
         let q = p-a;
         q.dot(f.perp()).abs() < 7. && q.dot(f) > -4. && q.dot(f) < (b-a).length()+58.
@@ -220,6 +288,33 @@ pub(super) fn add_to(objects: &mut Vec<(bool, Obj)>) {
 mod tests {
     use super::*;
     use std::collections::HashSet;
+    #[test]
+    fn regional_lifts_share_addresses_and_keep_old_ids() {
+        let world = super::super::Varld::ny();
+        let mut old = Vec::new();
+        super::super::ytter::anlagg(&mut old);
+        add_to(&mut old);
+        let mut ids: HashSet<_> = old.iter().map(|(_, o)| o.id).collect();
+        let mut stations = Vec::new();
+        add_stations(&mut stations);
+        assert_eq!(stations.len(), 96);
+        assert!(stations.iter().all(|(_, o)| ids.insert(o.id)));
+        for (i, lift) in regional_lifts().iter().enumerate() {
+            let q = YTTRE[PORTS[i]].mitt;
+            assert_eq!(vec2(lift.top.x, lift.top.z), q);
+            assert_eq!(vec2(lift.bottom.x, lift.bottom.z), q);
+            for (p, below) in [(lift.top, false), (lift.bottom, true)] {
+                assert!((world.hojd(p.x, p.z, below) - p.y).abs() < 0.02);
+                assert!(super::super::hiss(p + Vec3::Y * 4.).is_none());
+            }
+            assert_eq!(super::super::hiss(lift.top), Some(("g_regional_down", lift.bottom)));
+            assert_eq!(super::super::hiss(lift.bottom), Some(("g_regional_up", lift.top)));
+            assert!(super::super::tryckficka(lift.bottom));
+            assert!(!super::super::tryckficka(lift.top));
+            assert!(!regional_pocket(q + Vec2::X * 13.));
+        }
+    }
+
     #[test]
     fn southern_relief_has_macro_variation_and_keeps_central_lane() {
         for &port in &PORTS[3..] {

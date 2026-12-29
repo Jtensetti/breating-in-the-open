@@ -121,6 +121,8 @@ func visa(n: int) -> void:
 				punkter.append([Text.SPEGEL, Vector2.ZERO, a.spegel])
 			for site in a.get("deep_sites", []):
 				punkter.append(site)
+			for lift in a.get("regional_lifts", []):
+				punkter.append(lift)
 	_bygg_lista()
 	bredd = [3000.0, 8000.0, 680.0, 400.0][blad]
 	mitt = Vector2.ZERO
@@ -449,6 +451,8 @@ func _granser(tb: Dictionary) -> void:
 	for by in tb.byar: skydd.append([by, a.byfred])
 	if blad == Blad.DJUP:
 		skydd = [[punkter[0][1], a.ficka]]
+		for lift in a.get("regional_lifts", []):
+			skydd.append([lift[1], a.ficka])
 	else:
 		for i in range(0, 96, 2):
 			var mittlinje := Vector2.RIGHT.rotated(TAU * (i + 0.5) / 96.0) * float(a.krig)

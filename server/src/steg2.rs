@@ -26,7 +26,7 @@ fn hall(s: &mut Sim, knappar: u16, steg: usize) {
 
 #[test]
 fn stationerna_stammer_med_terrangen_och_e_ar_en_handling() {
-    for (by, mal, nyckel) in hissar() {
+    for (by, mal, nyckel) in hissar().into_iter().chain(regional_lifts().iter().map(|lift| (lift.top, lift.bottom, "g_regional_down"))) {
         let mut s = Sim::ny(1);
         assert!(hiss(by + Vec3::Y * 4.).is_none());
         assert_eq!(hiss(by), Some((nyckel, mal)));

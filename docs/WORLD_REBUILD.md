@@ -13,3 +13,5 @@ Develop Veyr in Jtensetti/breating-in-the-open on development/veyr-stage-2. Read
 ## Implementation passes
 - [Northern Underfold excursions](WORLD_REBUILD_PASS_01.md)
 - [Three-layer expansion](WORLD_REBUILD_PASS_02.md)
+
+- [Pass 03 — Regional freight shafts and lower quays](WORLD_REBUILD_PASS_03.md)
