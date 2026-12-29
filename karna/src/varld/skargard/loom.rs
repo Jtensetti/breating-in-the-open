@@ -24,7 +24,7 @@ pub(super) fn coast(a: Vec2) -> f32 {
         - 0.14 * cove(-0.53, -0.85, 0.36)
 }
 
-pub(super) fn relief(q: Vec2, rim: f32) -> f32 {
+fn natural_relief(q: Vec2, rim: f32) -> f32 {
     let hill = |x, z, w, d| mjuk(1., 0., ((q - vec2(x, z)) / vec2(w, d)).length());
     let rise = mjuk(-38., -136., q.y) * mjuk(138., 62., q.x.abs());
     let grain = crate::brus::brus(q.x * 0.036, q.y * 0.052);
@@ -181,9 +181,54 @@ pub(super) const HEADLAND: [Vec2; 7] = [
     vec2(110., 210.),
 ];
 
+// The retired sailcloth carriers' road links the press to the southern
+// landing. The long bend hides the old tally tower until the next rise.
+const TALLY: [Vec2; 13] = [
+    PRESS[3],
+    vec2(-96., 16.),
+    vec2(-100., 45.),
+    vec2(-125., 63.),
+    vec2(-145., 90.),
+    vec2(-145., 119.),
+    vec2(-123., 145.),
+    vec2(-89., 151.),
+    vec2(-61., 143.),
+    vec2(-41., 150.),
+    vec2(-16., 156.),
+    vec2(8., 149.),
+    vec2(24., 130.),
+];
+const TALLY_HEIGHT: [f32; 13] = [0., 4., 8., 12., 16., 19., 17., 14., 9., 6., 3., 1., 0.];
+
+pub(super) fn relief(q: Vec2, rim: f32) -> f32 {
+    let natural = natural_relief(q, rim);
+    let mut nearest = f32::INFINITY;
+    let mut grade = natural;
+    for (j, leg) in TALLY.windows(2).enumerate() {
+        let v = leg[1] - leg[0];
+        let t = ((q - leg[0]).dot(v) / v.length_squared()).clamp(0., 1.);
+        let d = q.distance(leg[0] + v * t);
+        if d >= nearest || d >= 8. { continue; }
+        let height = |k: usize| {
+            if k == 0 || k == TALLY.len() - 1 {
+                let p = TALLY[k];
+                natural_relief(p, super::strandradie(LOOM, p) - p.length())
+            } else {
+                TALLY_HEIGHT[k]
+            }
+        };
+        nearest = d;
+        grade = lerp(height(j), height(j + 1), t);
+    }
+    if nearest >= 8. { return natural; }
+    // Preserve the two existing junctions and the old plots outside this strip.
+    let ends = q.distance(TALLY[0]).min(q.distance(TALLY[TALLY.len()-1]));
+    lerp(natural, grade, mjuk(8., 2.8, nearest) * mjuk(0., 9., ends))
+}
+
 pub(super) fn surface(q: Vec2, height: f32) -> Mark {
     let track = [
-        &PRESS[..], &CLOTH, &EAST, &RETURN, &COMMON, &WATCH, &RIDGE, &HEADLAND, &CUT, &CART,
+        &PRESS[..], &CLOTH, &EAST, &RETURN, &COMMON, &WATCH, &RIDGE, &HEADLAND, &CUT, &CART, &TALLY,
     ]
         .iter()
         .any(|line| line.windows(2).any(|p| segavst(q, p[0], p[1]) < 2.75));
@@ -378,7 +423,39 @@ pub(super) fn lots(i: usize, mut put: impl FnMut(Objekt, f32, f32, f32)) {
         (Lov, -187., -69., 1.),
         (Lov, -181., -81., 1.6),
         (Lov, -161., -87., 0.96),
+        // Tally Rest: an abandoned carriers' shelter, stable and watch.
+        // Append only: the old quarry and orchard object IDs stay fixed.
+        (Hydda, -155., 98., 1.15),
+        (Stall, -156., 113., 1.1),
+        (Hydda, -136., 105., 1.05),
+        (Lager, -131., 121., 1.),
+        (Torn, -119., 158., 1.3),
+        (Obelisk, -111., 134., 1.1),
+        (Lov, -165., 89., 1.5),
+        (Lov, -168., 107., 1.2),
+        (Dod, -151., 135., 1.3),
+        (Sten, -110., 159., 1.4),
+        (Glodlok, -78., 159., 1.1),
+        (Glodlok, -53., 153., 1.),
     ] {
         put(sort, x, z, scale);
     }
+}
+
+#[test]
+fn tally_road_connects_press_to_landing_with_room_to_walk() {
+    assert_eq!(TALLY[0], PRESS[3]);
+    let landing = vec2(38., 205.4);
+    assert!(segavst(TALLY[TALLY.len()-1], Vec2::ZERO, landing) < 1.);
+    let mut length = 0.;
+    for leg in TALLY.windows(2) {
+        length += leg[0].distance(leg[1]);
+        for n in 0..=20 {
+            let q = leg[0].lerp(leg[1], n as f32 / 20.);
+            let rim = super::strandradie(LOOM, q) - q.length();
+            assert!(rim > 18.);
+            assert!(matches!(surface(q, relief(q, rim)), Mark::Sten));
+        }
+    }
+    assert!((337. ..339.).contains(&length));
 }

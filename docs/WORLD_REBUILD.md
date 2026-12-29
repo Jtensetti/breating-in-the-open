@@ -43,3 +43,5 @@ A successful route shows what the pilot did. Whether a traveller recognises a lo
 - [The Salt Steps](WORLD_REBUILD_SALT_STEPS.md)
 
 - [The High Moor](WORLD_REBUILD_HIGH_MOOR.md)
+
+- [Tally Rest](WORLD_REBUILD_TALLY_REST.md)
