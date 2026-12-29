@@ -29,6 +29,11 @@ pub const SLIP: [Vec2; 6] = [
     at(146., 192.),
     at(106., 184.),
 ];
+// A second, higher route follows the old quarry face above the slip.
+pub const QUARRY: [Vec2; 7] = [
+    SLIP[3], at(226., 160.), at(236., 138.), at(236., 116.),
+    at(225., 93.), at(216., 70.), SLIP[1],
+];
 // Copperjaw drovers carved an older, steeper spur past the summit.
 // Two rows of boarding houses face one another across the old track.
 pub const HOSTEL: [Vec2; 6] = [
@@ -42,10 +47,11 @@ pub const HOSTEL: [Vec2; 6] = [
 
 // Local place names appear when a traveller arrives. They create no new
 // quest markers, reputation, travel points or network state.
-pub const PLACES: [(&str, Vec2, f32); 3] = [
+pub const PLACES: [(&str, Vec2, f32); 4] = [
     ("Drovers' Rest", at(124., -160.), 36.),
     ("East Rail Yard", at(154., 0.), 42.),
     ("The Low Ferry", at(118., 180.), 34.),
+    ("The Split Quarry", at(236., 128.), 28.),
 ];
 
 pub fn is_lodge(o: &Obj) -> bool {
@@ -78,6 +84,7 @@ pub(super) fn distance(p: Vec2) -> f32 {
     ROAD.windows(2)
         .chain(SLIP.windows(2))
         .chain(HOSTEL.windows(2))
+        .chain(QUARRY.windows(2))
         .chain(WEST.windows(2))
         .map(|w| segavst(p, w[0], w[1]))
         .fold(f32::INFINITY, f32::min)
@@ -123,7 +130,12 @@ pub(super) fn relief(p: Vec2, old: f32, rock: f32, grit: f32) -> f32 {
         mjuk(77., 102., x) * mjuk(184., 145., x) * mjuk(-119., -145., z) * mjuk(-201., -176., z);
     let shelf = lerp(valley, 94., terrace);
     let yard = mjuk(132., 141., x) * mjuk(201., 185., x) * mjuk(32., 24., z.abs());
-    lerp(shelf, 59., yard)
+    let shelf = lerp(shelf, 59., yard);
+    // The former quarry floor is level, but its two approaches retain the
+    // natural grade. The shelf never touches the flooded ferry foundations.
+    let quarry = mjuk(210., 220., x) * mjuk(270., 252., x)
+        * mjuk(94., 106., z) * mjuk(158., 148., z);
+    lerp(shelf, 23.8, quarry)
 }
 
 pub(super) fn clear(p: Vec2) -> bool {
@@ -135,7 +147,7 @@ pub(super) fn clear(p: Vec2) -> bool {
         || ((98. ..=150.).contains(&q.x) && (-179. ..=-142.).contains(&q.y))
 }
 
-// Slots 0x600–0xaff of Cairnfall's district. The low nibble selects the
+// Slots 0x600–0xbff of Cairnfall's district. The low nibble selects the
 // cargo mesh only for Waypost. No old stop or procedural ID is reassigned.
 const BASE: u32 = 0xe200_4000;
 
@@ -295,6 +307,18 @@ pub(super) fn place(objects: &mut Vec<(bool, Obj)>) {
     {
         put(0x940 + i as u32, Glodlok, x, z, 1.3, 0.);
     }
+    // The broken stone face, cut blocks and empty cargo shelf explain where
+    // the bridge material came from. The route itself remains unobstructed.
+    put(0xb00, Sten, 250., 132., 1.5, 0.);
+    put(0xb01, Sten, 249., 121., 1.4, 0.);
+    put(0xb02, Mur, 248., 111., 1., N);
+    put(0xb03, Mur, 248., 118., 1., N);
+    put(0xb04, Lager, 225., 122., 1., PI);
+    put(0xb05, Waypost, 226., 132., 1., N);
+    put(0xb06, Obelisk, 249., 143., 1.3, 0.);
+    put(0xb07, Glodlok, 228., 143., 1.1, 0.);
+    put(0xb08, Glodlok, 226., 110., 1.1, 0.);
+    put(0xb09, Gran, 221., 143., 1.1, 0.);
 }
 
 #[test]
