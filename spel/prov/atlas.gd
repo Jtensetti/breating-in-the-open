@@ -106,6 +106,45 @@ func check_passages(k: Karta) -> void:
 	k._update_passage(Vector3(120, 330, 300), [])
 	k.centrera()
 
+func check_lifts(k: Karta) -> void:
+	var a: Dictionary = tabeller.atlas
+	var ports := ["Hullfast", "Pillowbank", "Easting", "Greasewater", "Ladles", "White Pippin"]
+	var sites := ["The Rib Vault", "The Green Lid", "The Silent Span", "The Buried Mill", "The Inkwell", "The Long Cell"]
+	for i in sites.size():
+		var site: Array = a.deep_sites[i]
+		var quay: Array = a.regional_lifts[i]
+		krav(site[0] == sites[i] and quay[0] == ports[i] + " Lower Quay", "Public shaft pair %d" % i)
+		var below := Vector3(quay[1].x, quay[2], quay[1].y)
+		krav(not Karta._dial_visible(false, below), "A regional shaft does not reveal the locked Rift")
+		krav(Text.plats(tabeller, below, -1, 0, -1)[0] == quay[0], "Shelter signs at " + ports[i])
+		hud.riktmarke = site
+		k._las_plats()
+		krav(k.lower_quay == quay and k.mal.text.contains("Via " + quay[0]), "Correct descent to " + sites[i])
+		krav(k.fit_button.visible, "Offer framing for freight route")
+		k.fit_passage()
+		for q in [site, quay]:
+			krav(k.ram.grow(-13).has_point(k._pos(q[1])), "Fit both ends of " + sites[i])
+		krav(hud.riktmarke == site, "Fit keeps the marked destination")
+		krav(k._approach(a, [site[0], site[1], 0.0]).is_empty(), "No shaft for a surface mark")
+		krav(k._approach(a, [quay[0], quay[1], quay[2]]).is_empty(), "No detour for the quay itself")
+	krav(Karta._dial_visible(false, Vector3(0, a.spegel, 0)), "Recognise the dial underfoot")
+	var inkwell: Array = a.deep_sites[4]
+	hud.riktmarke = ["A chair", inkwell[1] + Vector2(57, -26), inkwell[2]]
+	k._las_plats()
+	await vanta()
+	krav(k.lower_quay == a.regional_lifts[4], "The school bearing uses Ladles")
+	klick(k.fit_button.get_global_rect().get_center())
+	await vanta()
+	var panel := get_viewport().get_visible_rect().grow(1)
+	for part in [k.mal, k.lista.get_meta("rulle"), k.skala, k.tecken, k.fit_button]:
+		krav(panel.encloses(part.get_global_rect()), "The shaft and controls fit together")
+	krav(k.ram.grow(-13).has_point(k._pos(hud.riktmarke[1])) and k.ram.grow(-13).has_point(k._pos(a.regional_lifts[4][1])), "Fit the off-centre school clue")
+	hud.riktmarke = []
+	k._las_plats()
+	krav(k.lower_quay.is_empty() and not k.fit_button.visible, "No stale shaft after clearing")
+	k.mitt = Vector2.ZERO
+	k._begransa()
+
 func prov(k: Karta, blad: int) -> void:
 	klick(k.flikar[blad].get_global_rect().get_center())
 	await vanta()
@@ -130,10 +169,14 @@ func prov(k: Karta, blad: int) -> void:
 			mal = [Text.START, a.oar[0][1], a.oar[0][2]]
 		Karta.Blad.DJUP:
 			mal = [Text.FORRAD, Vector2(a.kaj.x, a.kaj.z), a.kaj.y]
-			if varldmer.gap:
-				krav([Text.SPEGEL, Vector2.ZERO, a.spegel] in k.punkter, "Open passage is charted")
-			else:
-				krav(k.punkter == [mal], "The sealed passage hides its destination")
+			var dial := [Text.SPEGEL, Vector2.ZERO, a.spegel]
+			var expected := [mal]
+			if varldmer.gap: expected.append(dial)
+			expected.append_array(a.deep_sites)
+			expected.append_array(a.regional_lifts)
+			krav(k.punkter == expected, "Exact public list including all works, quays and only an open Rift")
+			krav(k.punkter.has(dial) == varldmer.gap, "Sealed passage hides the dial at spawn")
+			krav(a.deep_sites.size() == 6 and a.regional_lifts.size() == 6, "Six public freight connections")
 	var ruta := get_viewport().get_visible_rect().grow(1)
 	for b in [k, k.adress, k.uppgift, k.tecken, k.skala, k.lista.get_meta("rulle")]:
 		krav(ruta.encloses(b.get_global_rect()), "The complete map panel fits on chart %d" % blad)
@@ -157,6 +200,7 @@ func prov(k: Karta, blad: int) -> void:
 	krav(hud.riktmarke == mal, "Select on the map " + mal[0])
 	klick(knapp.get_global_rect().get_center())
 	krav(hud.riktmarke.is_empty(), "Clear in the list " + mal[0])
+	if blad == Karta.Blad.DJUP: await check_lifts(k)
 	if blad == Karta.Blad.OAR:
 		# Focus a distant stopover in the list and click its marker on the chart.
 		var rast: Array = k.punkter.back()

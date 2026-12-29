@@ -6,6 +6,9 @@ var orter: Array[Vector3] = []
 var nara := {}
 var sista := Vector3.INF
 var antal := -1
+const RollCall := preload("res://skript/roll_call.gd")
+var rail := Vector3.INF
+var cloth: RollCall
 var glas := StandardMaterial3D.new()
 
 func _ready() -> void:
@@ -16,6 +19,10 @@ func _ready() -> void:
 	glas.roughness = 0.21
 
 func rensa() -> void:
+	rail = Vector3.INF
+	if cloth:
+		cloth.queue_free()
+		cloth = null
 	for f in nara.values(): f.queue_free()
 	nara.clear()
 	orter.clear()
@@ -31,7 +38,22 @@ func steg(spel: Node3D, p: Vector3) -> void:
 			if int(a.nr) == 6: plats += Vector3(0,0,1.3)
 			if plats.y < 120.0: plats.y = spel.varld.hojd(plats.x,plats.z)
 			orter.append(plats)
+			if int(a.nr) == RollCall.JOB:
+				var point: Array = a.mal[0].pos
+				rail = Vector3(point[0], point[1], point[2])
 	var t: Array = spel.varldmer.get("fyrar",[])
+	# Use the host's beacon even for visitors who have never met Etta.
+	# Check before the movement throttle so a stationary visitor sees it too.
+	var distance := rail.distance_squared_to(p)
+	if distance < RollCall.RANGE * RollCall.RANGE and t.has(float(RollCall.JOB)):
+		if not cloth:
+			cloth = RollCall.new()
+			cloth.position = rail
+			add_child(cloth)
+		cloth.update_cloth(spel.varld.tid(), spel.varld.vind_vid(rail), Val.v.mindre_rorelse)
+	elif cloth and (distance > RollCall.RELEASE * RollCall.RELEASE or not t.has(float(RollCall.JOB))):
+		cloth.queue_free()
+		cloth = null
 	if sista.distance_squared_to(p) < 16.0 and antal == t.size(): return
 	antal = t.size()
 	sista = p

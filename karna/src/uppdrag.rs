@@ -561,7 +561,7 @@ fn katalog() -> Vec<Arbete> {
         &mut v, 37, "Etta Brill", "The Low Ferry",
         crate::varld::school::clerk(),
         "One Chair Too Many",
-        "Mara bought twenty-eight life jackets. Calder copied twenty-nine names. Look under the rail beside the Tuning Gate on Kite’s End. The other half went down with the school. You can still see its roof from the pump at the Inkwell.",
+        "Mara Finch found a receipt for twenty-eight small life jackets. Calder copied twenty-nine names. Look under the rail west of the Tuning Gate on Kite’s End. The crew at Ladles took a cast of the floor at The Drowned Bells. They rebuilt the room below the pump at the Inkwell. Take the freight cage down.",
         "Twenty-eight stepped off. The ferryman went back for the bell. I’ll leave his line open.",
         vec![Bevittna(GateRail), Antingen(SchoolSeat, BellRope)], 46, Sak::Frostglas,
     );

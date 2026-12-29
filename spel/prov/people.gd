@@ -112,7 +112,7 @@ func _ready() -> void:
 	await get_tree().process_frame
 	krav("Back to journal", menu.skarm == "flikar" and menu.flik == "journal")
 	mara.aktiv = false
-	for nr in 31:
+	for nr in 38:
 		if nr in [5, 6]: continue
 		var person := iven.duplicate(true)
 		person.merge({"nr":nr, "namn":"Worker %d" % nr, "ort":"Yard %d" % nr, "klar":false}, true)
@@ -122,13 +122,13 @@ func _ready() -> void:
 	await get_tree().process_frame
 	await _press(people)
 	krav("Still know Mara after dropping her job", knapp(Text.t("ar_hitta", [mara.namn])) != null)
-	for nr in 31:
+	for nr in 38:
 		if nr == 6: continue
 		krav("Voice %d" % nr, _has_line(Text.t("tal_ledare_%d" % nr if nr < 5 else "local_%d" % nr)))
 	var scroll: ScrollContainer = menu.rot.find_children("*", "ScrollContainer", true, false)[0]
 	var rows: VBoxContainer = scroll.get_meta("lista")
-	krav("One entry per meeting", rows.get_child_count() == 31)
-	for index in [30, 2, 0]:
+	krav("One entry per meeting", rows.get_child_count() == 38)
+	for index in [37, 30, 2, 0]:
 		var row: Control = rows.get_child(index)
 		var button: Button = row.find_children("*", "Button", true, false)[0]
 		button.grab_focus()
@@ -137,6 +137,22 @@ func _ready() -> void:
 		krav("Place, worker and clue fit at maximum text size, row %d" % index,
 			scroll.get_global_rect().encloses(row.get_global_rect()) and button.accessibility_description != "")
 	krav("Return fits at maximum text size", menu.get_global_rect().encloses(knapp(Text.t("journal")).get_global_rect()))
+	# A private clue can change a conversation without changing the bearing.
+	menu._conversation(mara)
+	await get_tree().process_frame
+	krav("No question before reading the rail", knapp(Text.t("ask_rail")) == null)
+	for key in ["school_receipt", "school_match", "school_return"]:
+		mara.school = key
+		mara.aktiv = key == "school_match"
+		mara.klar = key == "school_return"
+		if mara.aktiv: menu._visa_arbete(mara, true)
+		else: menu._conversation(mara)
+		await get_tree().process_frame
+		await _press(Text.t("ask_rail"))
+		krav("The right reply at " + key, _has_line(Text.t(key)) and knapp(Text.t("ask_rail")) == null)
+		krav("No assignment or bearing at " + key, traveller.commands.is_empty() and traveller.hud.riktmarke == old)
+		krav("Exit fits at " + key, menu.get_global_rect().encloses(knapp(Text.t("ar_hej")).get_global_rect()))
+	krav("The original receipt is legible", Text.t("school_receipt").contains("Kite, E. · 28 life jackets, small."))
 	menu.rensa_session()
 	traveller.varld.jobs = [iven]
 	iven.kand = false
@@ -146,4 +162,6 @@ func _ready() -> void:
 	krav("No entries carry over to another traveller", knapp(people) == null and knapp(find) == null)
 	krav("No world commands sent", traveller.commands.is_empty())
 	print("Journal contacts: %d/%d" % [antal_krav - antal_fel, antal_krav])
+	await Ljud.stoppa()
+	await get_tree().create_timer(0.40).timeout
 	get_tree().quit(1 if antal_fel else 0)

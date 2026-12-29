@@ -45,6 +45,7 @@ var crossings := AStar2D.new()
 var passage := PackedInt64Array()
 var endpoints := Vector2i(-1, -1)
 var fit_button: Button
+var lower_quay: Array = []
 
 func _plats() -> Vector2:
 	var p: Vector3 = spel.varld.pos()
@@ -117,7 +118,7 @@ func visa(n: int) -> void:
 			namngivna = mini(24,punkter.size())
 		Blad.DJUP:
 			punkter.append([Text.FORRAD, Vector2(a.kaj.x, a.kaj.z), a.kaj.y])
-			if spel.varldmer.get("gap", false) or spel.varld.pos().y < -340:
+			if _dial_visible(spel.varldmer.get("gap", false), spel.varld.pos()):
 				punkter.append([Text.SPEGEL, Vector2.ZERO, a.spegel])
 			for site in a.get("deep_sites", []):
 				punkter.append(site)
@@ -131,6 +132,11 @@ func visa(n: int) -> void:
 		if spel.hud.riktmarke in punkter: mitt = spel.hud.riktmarke[1]
 	_begransa()
 	_las_plats()
+
+# The freight cages can now reach the depths while the central Rift is sealed.
+# A visitor who actually stands at the dial can still identify it.
+static func _dial_visible(open: bool, p: Vector3) -> bool:
+	return open or (p.y < -340 and Vector2(p.x, p.z).length() < 45)
 
 func _lager() -> int:
 	return Blad.KUST if blad == Blad.OAR else blad
@@ -205,6 +211,8 @@ func _las_plats() -> void:
 		if valt.size() >= 3: beskrivning += " · " + Text.t("kart_hojd", [roundi(valt[2])])
 		if passage.size() > 2:
 			beskrivning += "\n" + Text.t("chart_via", [Text.o_namn(spel.tabeller.atlas.oar, passage[1]), passage.size() - 1])
+		elif not lower_quay.is_empty():
+			beskrivning += "\n" + Text.t("chart_quay", [lower_quay[0]])
 	mal.text = beskrivning
 	queue_redraw()
 
@@ -220,13 +228,27 @@ func _landing(islands: Array, point: Vector2, height: float) -> int:
 		if Geometry2D.is_point_in_polygon(offset, island[4].strand): return i
 	return -1
 
+# The six shafts and their works share the server's port order. Only
+# recognise a public landmark or a mark within its local address radius.
+func _approach(atlas: Dictionary, bearing: Array) -> Array:
+	if blad != Blad.DJUP or spel.forut.mall >= 0 or bearing.size() < 3 or bearing[2] >= -340:
+		return []
+	var sites: Array = atlas.get("deep_sites", [])
+	var lifts: Array = atlas.get("regional_lifts", [])
+	for i in mini(sites.size(), lifts.size()):
+		if sites[i][1].distance_squared_to(bearing[1]) < 65.0 * 65.0:
+			return lifts[i]
+	return []
+
 func _update_passage(p: Vector3, bearing: Array) -> void:
 	var pair := Vector2i(-1, -1)
 	var atlas: Dictionary = spel.tabeller.atlas
 	if blad == Blad.OAR and spel.forut.mall < 0 and bearing.size() >= 3:
 		pair.x = _landing(atlas.oar, Vector2(p.x, p.z), p.y)
 		pair.y = _landing(atlas.oar, bearing[1], bearing[2])
-	if pair == endpoints: return
+	var quay := _approach(atlas, bearing)
+	if pair == endpoints and quay == lower_quay: return
+	lower_quay = quay
 	endpoints = pair
 	passage.clear()
 	if pair.x >= 0 and pair.y >= 0 and pair.x != pair.y:
@@ -237,10 +259,18 @@ func _update_passage(p: Vector3, bearing: Array) -> void:
 			for link in atlas.leder:
 				crossings.connect_points(link[0], link[1], true)
 		passage = crossings.get_id_path(pair.x, pair.y)
-	fit_button.visible = not passage.is_empty()
+	fit_button.visible = not passage.is_empty() or not lower_quay.is_empty()
 	if blad == Blad.OAR: _isle_key()
 
 func fit_passage() -> void:
+	if not lower_quay.is_empty():
+		var bearing: Array = spel.hud.riktmarke
+		if bearing.is_empty(): return
+		var point: Vector2 = bearing[1]
+		mitt = point.lerp(lower_quay[1], 0.5)
+		bredd = point.distance_to(lower_quay[1]) * 1.4
+		_begransa()
+		return
 	if passage.is_empty(): return
 	var islands: Array = spel.tabeller.atlas.oar
 	var bounds := Rect2(islands[passage[0]][1], Vector2.ZERO)
@@ -407,6 +437,8 @@ func _draw() -> void:
 		elif not strander.has(q):
 			_diamant(q, 7, SVARTA)
 			_diamant(q, 4.5, GULD if blad == Blad.OAR or i == 0 else PAPPER)
+		if punkter[i] == lower_quay:
+			draw_arc(q, 12, 0, TAU, 28, GRON, 2, true)
 		if i == pekad: draw_arc(q, 10, 0, TAU, 32, GRON, 2, true)
 		upptaget.append(Rect2(q - Vector2.ONE * 8, Vector2.ONE * 16))
 		if viktig: namn.push_front(i)
