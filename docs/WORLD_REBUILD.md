@@ -15,3 +15,4 @@ Develop Veyr in Jtensetti/breating-in-the-open on development/veyr-stage-2. Read
 - [Three-layer expansion](WORLD_REBUILD_PASS_02.md)
 
 - [Pass 03 — Regional freight shafts and lower quays](WORLD_REBUILD_PASS_03.md)
+- [Pass 04 — The Crooked Loom, Cairnfall and the Inkwell](WORLD_REBUILD_PASS_04.md)
