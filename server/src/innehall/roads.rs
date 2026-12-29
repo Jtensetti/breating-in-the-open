@@ -312,12 +312,12 @@ impl Stop {
                     let d = self.along;
                     let origin = self.anchor + d * [-4., 4., 8.][slot];
                     let lengths: &[f32] = match self.work {
-                        _ if commons::street(self.key) => &[8., 6., 4., 3.],
+                        _ if commons::street(self.key) || commons::salt_steps(self.key) => &[8., 6., 4., 3.],
                         Runner => &[18., 13., 9., 5., 3.],
                         Market => &[7., 5., 3.],
                         _ => &[9., 5., 3.],
                     };
-                    let street = commons::street(self.key) || matches!(self.work, Fold);
+                    let street = commons::street(self.key) || commons::salt_steps(self.key) || matches!(self.work, Fold);
                     let shoulders: &[f32] = if street {
                         &[5.5, 4., 6.5, -5.5, -4., -6.5]
                     } else {

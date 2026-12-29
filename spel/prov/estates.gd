@@ -86,7 +86,7 @@ func _district(wards: Wards, cluster: Array, theme: int) -> void:
 	for lot: Array in cluster:
 		var id: int = lot[0]
 		var kind: int = lot[2]
-		check(int(lot[1]) == theme and not ids.has(id),"Duplicated lot, theme or service")
+		check(int(lot[1]) == theme and not ids.has(id) and ((theme == 3 and (id & 15) >= 7) or not kinds.has(kind)),"Duplicated lot, theme or service")
 		ids[id] = true
 		kinds[kind] = true
 		check(wards._live.has(id),"Missing building for lot %d" % id)

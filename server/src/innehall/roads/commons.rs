@@ -61,6 +61,10 @@ pub(super) fn extend(a: &mut Atlas) {
     }
 }
 
+pub(super) fn salt_steps(key: usize) -> bool {
+    (SALT_STEPS..SALT_STEPS + 4).contains(&key)
+}
+
 pub(super) fn street(key: usize) -> bool {
     (STREET..HOME).contains(&key)
 }
