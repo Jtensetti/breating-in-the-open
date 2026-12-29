@@ -22,3 +22,5 @@ Develop Veyr in Jtensetti/breating-in-the-open on development/veyr-stage-2. Read
 
 - [Pass 08 — The Buried Mill's two banks](WORLD_REBUILD_PASS_08.md)
 - [Pass 09 — The orange line, Old Wick and Salt Hoof](WORLD_REBUILD_PASS_09.md)
+- [The Crown Walk and the pickers’ hamlet](WORLD_REBUILD_CROWN_WALK.md)
+- [Pass 10 — From spring to sea](WORLD_REBUILD_PASS_10.md)

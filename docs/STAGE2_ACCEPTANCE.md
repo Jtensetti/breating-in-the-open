@@ -6,6 +6,10 @@ The [nine milestones](ETAPPER.md) describe the first playable region. The player
 
 ### Current Mac candidate
 
+[From spring to sea](WORLD_REBUILD_PASS_10.md) at `8d70bba` passed the universal archive structure and signature checks. [Recorded routes](stage2/mac-spring-20261229.txt) passed for the four village starts (39/39), the harbour flight and spring bridge (4/4) and the island mill trade, indoor reload and exit (9/9). Separate Rust simulations covered eight complete swims, dry routes along one bank of each stream, twelve new approaches on foot with mounted returns and all 96 new thresholds. The packaged harbour route visits a sky bridge. Review the Reach crossings in a rendered client, measure frame pacing and repeat the four-pillar journey before carrying forward the previous verdict.
+
+### Earlier candidate · The orange line
+
 [The orange line](WORLD_REBUILD_PASS_09.md) at `a7ba2b9` includes the school rail and freight chart from `2fbca04` and both paths at the Buried Mill. The universal archive passed signature and startup resource checks. The [headless Mac playthrough](stage2/mac-orange-line-20261229.txt) passed all four pillars and The Last Exhalation in 927.1 seconds at 4×, with four hearts left. Separate checks passed for the island trade and indoor return (9/9), school (6/6) and harbour flight (4/4). The Buried Mill's two paths passed in the Rust server simulation. The island trade visits a different mill. The packaged server also passed the [two-profile trade and restore](WORLD_REBUILD_PASS_09.md#two-independent-profiles-on-the-packaged-server). The new and previous Mac clients both passed the separate Leth market recovery from the same closed sale. Rendered review and frame timings for this build remain open.
 
 ### Earlier candidate · One Chair Too Many
