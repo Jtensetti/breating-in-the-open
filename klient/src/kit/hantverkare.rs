@@ -7,6 +7,7 @@ use crate::bygg::{B, GLOD, HAR, HUD, M4, Nat, RAK, TYG};
 use karna::{Vec3, vec3};
 use std::f32::consts::TAU;
 
+mod stables;
 mod underfold;
 mod wards;
 
@@ -2185,16 +2186,7 @@ impl F {
             38 => self.rim_surveyor(),
             39 => self.wheel_keeper(),
             40 => self.night_keeper(),
-            // The four home drovers and their counterparts on the coast.
-            // Each wears local work clothes, independently of ancestry.
-            41 => self.local_crew(0, Some(1)),
-            42 => self.local_crew(4, Some(2)),
-            43 => self.local_crew(7, Some(3)),
-            44 => self.local_crew(11, Some(0)),
-            45 => self.local_crew(1, Some(3)),
-            46 => self.local_crew(5, Some(0)),
-            47 => self.local_crew(6, None),
-            48 => self.local_crew(9, Some(1)),
+            41..=48 => self.drover(i - 41),
             _ => unreachable!("no craftsperson at index {i}"),
         }
     }

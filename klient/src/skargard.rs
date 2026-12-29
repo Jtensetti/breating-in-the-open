@@ -70,7 +70,11 @@ pub fn bygg(order: Order) -> Vec<Himmelo> {
 // boundaries in highlands::refine instead of flat concentric bands.
 // The turf, spring banks and cliff seams all index this same base grid.
 fn base_rings(r: f32, far: bool) -> usize {
-    if far { 5 } else { ((r * 0.58).ceil() as usize).min(150) }
+    if far { return 5; }
+    // On the large islands the road, river and hillside passes add their
+    // own samples. Keep a coarser skeleton under those adaptive cuts.
+    let density = if r > 150. { 0.44 } else { 0.58 };
+    ((r * density).ceil() as usize).min(108)
 }
 
 fn form(i: usize, fjarr: bool) -> Himmelo {

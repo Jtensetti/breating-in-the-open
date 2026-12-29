@@ -651,3 +651,21 @@ fn crooked_loom_split_haul_roads_reach_the_same_stone() {
         shoulder.y - low.y,
     );
 }
+
+#[test]
+fn tally_rest_is_a_walkable_return_road_from_the_southern_landing() {
+    use super::loom::{LOOM, TALLY};
+    use crate::varld::o_relief;
+    let (x, z, y, _) = OAR[LOOM];
+    let at = |q: Vec2| vec3(x + q.x, y + o_relief(LOOM, q), z + q.y);
+    let mut pilot = Journey::new();
+    let landing = landning(LOOM);
+    pilot.body.pos = landing;
+    for &q in TALLY.iter().rev().chain(TALLY.iter().skip(1)) {
+        pilot.hike(LOOM, at(q));
+        assert!(pilot.body.pos.distance(at(q)) < 0.2);
+    }
+    pilot.hike(LOOM, landing);
+    assert!(pilot.body.pos.distance(landing) < 0.2);
+    assert!(pilot.stats.horizontal > 685. && pilot.stats.impact < 5.);
+}

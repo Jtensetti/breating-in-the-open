@@ -183,7 +183,7 @@ pub(super) const HEADLAND: [Vec2; 7] = [
 
 // The retired sailcloth carriers' road links the press to the southern
 // landing. The long bend hides the old tally tower until the next rise.
-const TALLY: [Vec2; 13] = [
+pub(super) const TALLY: [Vec2; 13] = [
     PRESS[3],
     vec2(-96., 16.),
     vec2(-100., 45.),
@@ -198,32 +198,34 @@ const TALLY: [Vec2; 13] = [
     vec2(8., 149.),
     vec2(24., 130.),
 ];
-const TALLY_HEIGHT: [f32; 13] = [0., 4., 8., 12., 16., 19., 17., 14., 9., 6., 3., 1., 0.];
+// Follow the orchard's two shoulders. Tally Rest sits in the hollow
+// between them, level with its cottage doors. The last three stations
+// share the landing's original flat bench.
+const TALLY_HEIGHT: [f32; 13] = [0., 4., 15., 18., 1., 1., 6., 13., 9., 1., 0., 0., 0.];
 
 pub(super) fn relief(q: Vec2, rim: f32) -> f32 {
     let natural = natural_relief(q, rim);
-    let mut nearest = f32::INFINITY;
-    let mut grade = natural;
+    if !(-153. ..32.).contains(&q.x) || !(-12. ..164.).contains(&q.y) {
+        return natural;
+    }
+    // A bend has two overlapping grades. Blend them across the verge,
+    // avoiding a step along the bisector where the nearest leg changes.
+    let mut total = 0.;
+    let mut grade = 0.;
+    let mut cover = 0_f32;
     for (j, leg) in TALLY.windows(2).enumerate() {
         let v = leg[1] - leg[0];
         let t = ((q - leg[0]).dot(v) / v.length_squared()).clamp(0., 1.);
         let d = q.distance(leg[0] + v * t);
-        if d >= nearest || d >= 8. { continue; }
-        let height = |k: usize| {
-            if k == 0 || k == TALLY.len() - 1 {
-                let p = TALLY[k];
-                natural_relief(p, super::strandradie(LOOM, p) - p.length())
-            } else {
-                TALLY_HEIGHT[k]
-            }
-        };
-        nearest = d;
-        grade = lerp(height(j), height(j + 1), t);
+        if d >= 8. { continue; }
+        let weight = mjuk(8., 0., d);
+        total += weight;
+        grade += weight * lerp(TALLY_HEIGHT[j], TALLY_HEIGHT[j + 1], t);
+        cover = cover.max(mjuk(8., 2.8, d));
     }
-    if nearest >= 8. { return natural; }
-    // Preserve the two existing junctions and the old plots outside this strip.
-    let ends = q.distance(TALLY[0]).min(q.distance(TALLY[TALLY.len()-1]));
-    lerp(natural, grade, mjuk(8., 2.8, nearest) * mjuk(0., 9., ends))
+    if total == 0. { return natural; }
+    let ends = q.distance(TALLY[0]).min(q.distance(TALLY[TALLY.len() - 1]));
+    lerp(natural, grade / total, cover * mjuk(0., 9., ends))
 }
 
 pub(super) fn surface(q: Vec2, height: f32) -> Mark {
@@ -446,7 +448,7 @@ pub(super) fn lots(i: usize, mut put: impl FnMut(Objekt, f32, f32, f32)) {
 fn tally_road_connects_press_to_landing_with_room_to_walk() {
     assert_eq!(TALLY[0], PRESS[3]);
     let landing = vec2(38., 205.4);
-    assert!(segavst(TALLY[TALLY.len()-1], Vec2::ZERO, landing) < 1.);
+    assert!(segavst(TALLY[TALLY.len() - 1], Vec2::ZERO, landing) < 1.);
     let mut length = 0.;
     for leg in TALLY.windows(2) {
         length += leg[0].distance(leg[1]);

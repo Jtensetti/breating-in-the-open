@@ -15,7 +15,8 @@ pub(super) const HIGH_MOOR: usize = 3870;
 // Sites surveyed behind the halls in the ward's local axes. Beamers look
 // down from the ice and glass ridges, Bellowers stay on the low banks.
 const BEATS: [(f32,f32); 12] = [
-    (-108.,-87.), (128.,-46.), (157.,-78.), (84.,-125.),
+    // The Whale Steps pair patrol beyond the High Moor tower, clear of the sledge road.
+    (-120.,-164.), (128.,-46.), (157.,-78.), (84.,-125.),
     (-161.,-115.), (128.,-46.), (-161.,-59.), (-108.,-87.),
     (68.,-166.), (-128.,-43.), (-108.,-87.), (155.,-137.),
 ];
@@ -250,6 +251,11 @@ fn every_yard_has_a_speaker_and_local_grazers_on_separate_rounds() {
             assert_eq!(b.sort.def().lag,Lag::Kvav);
             assert!(r.nearest(flat(w.yard())).distance(flat(w.yard())) > 110.);
             assert!(r.nearest(w.centre).distance(w.centre) > 100.);
+            for step in 0..=20 {
+                let p = flat(r.start.lerp(r.end, step as f32 * 0.05));
+                assert!(!wards::moor_contains(p) && !wards::salt_quarter_contains(p),
+                    "{} patrol crossed a protected street at {p:?}", w.name);
+            }
             println!("{} {:?} patrol from {:?}", w.name, r.sort, r.start);
         }
         if site.rounds().len() != 3 { misses.push(d.yard); }
