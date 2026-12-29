@@ -52,6 +52,12 @@ fn ledtrad(s: Spar) -> (String, Option<Vec3>) {
                 Some(oplats(i)),
             );
         }
+        DeepSite(i) => {
+            return match karna::varld::deep_sites().get(i as usize) {
+                Some(site) => (format!("Visit {}", site.name), Some(site.landmark)),
+                None => ("Visit the old works".into(), None),
+            };
+        }
         Gard(i, k) => {
             return (
                 format!("Visit {}", YTTRE[i as usize].leder[k as usize]),

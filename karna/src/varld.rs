@@ -17,6 +17,8 @@ pub const HEM_R: f32 = 1450.0;
 /// Outermost charted coast. The sea beyond remains navigable.
 pub const VARLD_R: f32 = 3800.0;
 mod ytter;
+mod underfold;
+pub use underfold::{DeepSite, deep_sites};
 pub mod roadside;
 pub mod foundry;
 pub use ytter::{Ort, STIG as INLAND_TRAIL, YTTRE, bygd, jordbygd};
@@ -374,6 +376,7 @@ impl Varld {
         let mut objekt = platsobjekt();
         ytter::anlagg(&mut objekt);
         foundry::add_to(&mut objekt);
+        underfold::add_to(&mut objekt);
         for (i, (under, mut o)) in objekt.into_iter().enumerate() {
             if o.id == 0 { o.id = 0x8000_0000 | i as u32; }
             platser.entry((under, (o.pos.x / BIT).floor() as i32, (o.pos.z / BIT).floor() as i32)).or_default().push(o);

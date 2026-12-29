@@ -44,6 +44,8 @@ pub enum Spar {
     Kindled,
     Quenched,
     Worksite(u8),
+    // Append: existing serialized journal variants retain their indices.
+    DeepSite(u8),
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -188,6 +190,15 @@ pub fn markbesok(p: Vec3) -> Option<Spar> {
     } else if p.y < -300. {
         if p.distance(crate::varld::hissar()[1].1) < 15. {
             return Some(Spar::Schakt);
+        }
+        if q.length_squared() > 1900.0f32.powi(2) {
+            for (i, site) in crate::varld::deep_sites().iter().enumerate() {
+                let at = site.landmark;
+                if q.distance_squared(vec2(at.x, at.z)) < 7. * 7.
+                    && (p.y - at.y).abs() < 3. {
+                    return Some(Spar::DeepSite(i as u8));
+                }
+            }
         }
     } else if q.length_squared() > 1900.0f32.powi(2) {
         for (i, ort) in YTTRE.iter().enumerate() {
@@ -479,6 +490,45 @@ fn katalog() -> Vec<Arbete> {
         22,
         Sak::Vass,
     );
+    add(
+        &mut v,
+        31,
+        "Sera Rime",
+        "The Rib Vault",
+        crate::varld::deep_sites()[0].camp,
+        "A bone for the dark",
+        "The old rescue stones stand on the inland trail beneath White Net. Follow the little lamps. Bring me one piece of deepglow after you have seen the tall pair. Any vein will do.",
+        "We used to count those stones on our way home. The shortest one marks the first winter we lost a sled.",
+        vec![Bevittna(DeepSite(0)), Lamna(Sak::Djupglod, 1)],
+        24,
+        Sak::Frostglas,
+    );
+    add(
+        &mut v,
+        32,
+        "Merrin Fen",
+        "The Green Lid",
+        crate::varld::deep_sites()[1].camp,
+        "A roof without beams",
+        "Beneath the road towards Mosswater, the tall caps shelter an old hearth. See the grove before you decide whether to take timber. I could use one piece of wood; there is no need to cut the big stems.",
+        "Good. We can mend the rack without taking the roof off our heads.",
+        vec![Bevittna(DeepSite(1)), Lamna(Sak::Tra, 1)],
+        22,
+        Sak::Vass,
+    );
+    add(
+        &mut v,
+        33,
+        "Tess Cable",
+        "The Silent Span",
+        crate::varld::deep_sites()[2].camp,
+        "Where the road went",
+        "Follow the lamps inland below Grey Fiddle. One bank of the old works is still standing. Have you seen the rescue stones beneath White Net, or the great caps below Mosswater? I want to know whether the old road was used as far as those places.",
+        "Then the path is older than our ropes. I'll keep the loose stones off it.",
+        vec![Bevittna(DeepSite(2)), Antingen(DeepSite(0), DeepSite(1))],
+        38,
+        Sak::Malm,
+    );
     v
 }
 
@@ -644,6 +694,27 @@ mod tests {
     }
 
     #[test]
+    fn deep_excursions_require_a_visit_to_the_right_layer() {
+        let sites = crate::varld::deep_sites();
+        for (i, site) in sites.iter().enumerate() {
+            let at = site.landmark;
+            assert_eq!(markbesok(at), Some(Spar::DeepSite(i as u8)));
+            assert_ne!(markbesok(at + Vec3::Y * 4.), Some(Spar::DeepSite(i as u8)));
+            assert_ne!(markbesok(vec3(at.x, hojd(at.x, at.z), at.z)), Some(Spar::DeepSite(i as u8)));
+            assert_eq!(markbesok(site.camp), None);
+        }
+        let mut j = Journal::default();
+        let inventory = crate::proto::JagMer::default();
+        let ready = |log: &Journal| arbete(33).unwrap().mal.iter().all(|&m| log.uppfyllt(m, &inventory));
+        j.se(Spar::DeepSite(2));
+        assert!(!ready(&j));
+        j.se(Spar::DeepSite(0));
+        assert!(ready(&j));
+        assert!(!j.se(Spar::DeepSite(0)));
+        assert!(j.aktiva.is_empty());
+    }
+
+    #[test]
     fn practice_before_meeting_orla_counts_by_either_route() {
         let job = arbete(7).unwrap();
         let inventory = crate::proto::JagMer::default();
@@ -675,6 +746,7 @@ mod tests {
                     Spar::Motte(n) => assert!(n != a.nr && arbete(n).is_some()),
                     Spar::Gard(i, k) => assert!((i as usize) < YTTRE.len() && k < 2),
                     Spar::O(n) => assert!(island_name(n).is_some()),
+                    Spar::DeepSite(n) => assert!((n as usize) < crate::varld::deep_sites().len()),
                     _ => {}
                 };
                 match *goal {

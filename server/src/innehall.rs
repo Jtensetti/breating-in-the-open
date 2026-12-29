@@ -102,7 +102,7 @@ fn original_population(c: Cell) -> Vec<Bo> {
     }
     if !c.under {
         for a in karna::uppdrag::alla().iter().skip(6) {
-            if inne(vec2(a.pos.x,a.pos.z)) { v.push((Sort::Ledare, a.pos + Vec3::Y*0.2, None, a.nr as u16)); }
+            if !ar_under(a.pos.y) && inne(vec2(a.pos.x,a.pos.z)) { v.push((Sort::Ledare, a.pos + Vec3::Y*0.2, None, a.nr as u16)); }
         }
         for (i, ort) in YTTRE.iter().enumerate() {
             for j in 0..6 {
@@ -112,6 +112,14 @@ fn original_population(c: Cell) -> Vec<Bo> {
             }
             let q = ort.mitt + vec2(-6.,-3.);
             if inne(q) { v.push(([Sort::Stenbagge,Sort::Ragbock,Sort::Vindlopare,Sort::Flotare][i%4],vec3(q.x,8.2,q.y),None,0)); }
+        }
+    }
+    // Append only below: old residents and creature IDs keep their order.
+    if c.under {
+        for a in karna::uppdrag::alla().iter().filter(|a| ar_under(a.pos.y)) {
+            if inne(vec2(a.pos.x, a.pos.z)) {
+                v.push((Sort::Ledare, a.pos + Vec3::Y * 0.2, None, a.nr as u16));
+            }
         }
     }
     let mut homes = v.into_iter().enumerate().filter(|(_, x)| !matches!(x.0.def().lag, Lag::Kvav) || (zon(0, x.1) != Zon::Fred && (!c.under || vec2(x.1.x, x.1.z).distance(NEDRE) > VALV_R + 1.))).map(|(n, (sort, pos, folk, nr))| {
@@ -142,6 +150,19 @@ pub fn ny_bo(s: &Sim, b: &Bo) -> Varelse {
 #[cfg(test)]
 mod test {
     use super::*;
+    #[test]
+    fn deep_residents_only_appear_below_their_ports() {
+        for nr in 31..=33 {
+            let a = karna::uppdrag::arbete(nr).unwrap();
+            let x = (a.pos.x / CELL).floor() as i16;
+            let z = (a.pos.z / CELL).floor() as i16;
+            for under in [false, true] {
+                let homes = befolkning(Cell { rum: 0, under, x, z });
+                let count = homes.iter().filter(|b| b.sort == Sort::Ledare && b.nr == nr as u16).count();
+                assert_eq!(count, if under { 1 } else { 0 });
+            }
+        }
+    }
     #[test]
     fn varlden_ar_befolkad_och_byarna_trygga() {
         let mut n = std::collections::HashMap::new();
