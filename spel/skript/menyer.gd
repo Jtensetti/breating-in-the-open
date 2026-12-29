@@ -16,6 +16,8 @@ var bud_laddade := false
 var budlista: VBoxContainer
 var saldo: Label
 var varuval: OptionButton
+var gate_notes: Button
+var holding_back := false
 var bytet = null
 var kartblad := {}  # Cached relief maps shared between views
 var kartflik: Button
@@ -70,7 +72,7 @@ func _tema() -> void:
 	t.set_constant("separation", "VBoxContainer", 8); t.set_constant("separation", "HBoxContainer", 10)
 	theme = t
 
-func oppen() -> bool: return skarm != "" or chattrad != null
+func oppen() -> bool: return skarm != "" or chattrad != null or holding_back
 func tacker() -> bool: return skarm in ["huvud", "laddar"]
 func stang_allt() -> void:
 	speaker = Vector3.INF
@@ -666,6 +668,9 @@ func visa_kontroller() -> void:
 	v.add_child(_hrad([_knapp(Text.t("aterstall"), func(): Val.aterstall_tangenter(); visa_kontroller()), _knapp(Text.t("tillbaka"), visa_installningar)]))
 	_fokus(v)
 func _input(e: InputEvent) -> void:
+	# B also rolls. Keep gameplay input suspended until the menu press ends.
+	if e is InputEventJoypadButton and e.is_action("ui_cancel"):
+		holding_back = e.pressed and oppen()
 	if vantar_pa.is_empty(): return
 	if e is InputEventKey and e.pressed and e.physical_keycode == KEY_ESCAPE and vantar_pa[0] != "meny":
 		vantar_pa = []; get_viewport().set_input_as_handled(); visa_kontroller(); return
@@ -688,6 +693,8 @@ func _unhandled_input(e: InputEvent) -> void:
 		return
 	if e.is_action_pressed("meny") or (skarm != "" and e.is_action_pressed("ui_cancel")):
 		if skarm == "": visa_paus()
+		elif skarm == "ingang" and is_instance_valid(gate_notes) and gate_notes.button_pressed:
+			gate_notes.button_pressed = false
 		elif skarm == "people": visa_flikar("journal")
 		elif skarm in ["installningar", "kontroller", "bok"]: _bakat()
 		else: stang_allt()
@@ -700,6 +707,7 @@ func _vaxla(f: String) -> void:
 	if skarm == "flikar" and flik == f: stang_allt()
 	else: visa_flikar(f)
 func _process(dt: float) -> void:
+	if holding_back and not Input.is_action_pressed("ui_cancel"): holding_back = false
 	if not spel.inne: return
 	var j: Dictionary = spel.forut
 	if j.get("nere", 0.0) > 0.0:
@@ -746,16 +754,130 @@ func _bekrafta_folk(i: int) -> void:
 	v.add_child(bak)
 	bak.grab_focus()
 
+# Brass fittings in the millwrights' sketches. The cart is shown side-on.
+# The four hatch centres follow the Crucible floor plan in karna/src/mote.rs.
+class CrewSketch extends Control:
+	const BRASS := Color("efbd76")
+	const INK := Color("11242c")
+	const COPPER := Color("b47448")
+	const AIR := Color("7fe8d8")
+	var foundry: bool
+
+	func _init(cart: bool) -> void:
+		foundry = cart
+		custom_minimum_size.y = 96
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _ring(p: Vector2, radius: float) -> void:
+		draw_circle(p, radius, INK)
+		draw_arc(p, radius, 0, TAU, 40, BRASS, 2.5, true)
+		draw_arc(p, radius - 4, 0, TAU, 36, COPPER, 1.5, true)
+
+	func _draw() -> void:
+		var k := minf(size.x / 280, size.y / 96)
+		draw_set_transform(size * 0.5, 0, Vector2(k, k))
+		if foundry:
+			draw_line(Vector2(-125,34), Vector2(125,34), COPPER, 3, true)
+			draw_polyline(PackedVector2Array([Vector2(-70,-18), Vector2(-60,14), Vector2(60,14), Vector2(70,-18)]), BRASS, 4, true)
+			draw_line(Vector2(-79,-18), Vector2(79,-18), COPPER, 3, true)
+			for side in [-1,1]:
+				var hub := Vector2(48 * side,18)
+				_ring(hub,14)
+				draw_circle(hub,4,BRASS)
+				var hand := Vector2(105 * side,-26)
+				draw_line(hub + Vector2(14 * side,0),hand,BRASS,3,true)
+				draw_circle(hand,6,AIR)
+			draw_line(Vector2(-48,18), Vector2(48,18), BRASS, 3, true)
+			for x in [-15,0,15]:
+				var p := Vector2(x, -6 if x else -30)
+				draw_colored_polygon(PackedVector2Array([p, p + Vector2(5,12), p + Vector2(-5,12)]), AIR)
+				draw_circle(p + Vector2(0,12),5,AIR)
+		else:
+			for side in [-1,1]:
+				for row in [-1,1]:
+					var vent := Vector2(72 * side,24 * row)
+					draw_line(vent,Vector2.ZERO,COPPER,3,true)
+					_ring(vent,16)
+					for y in [-5,0,5]:
+						draw_line(vent + Vector2(-7,y),vent + Vector2(7,y),AIR,2,true)
+			_ring(Vector2.ZERO,26)
+			draw_colored_polygon(PackedVector2Array([Vector2(3,-18),Vector2(13,6),Vector2(0,17),Vector2(-12,8),Vector2(-11,-6),Vector2(-6,0)]), BRASS)
+			draw_circle(Vector2(0,8),5,COPPER)
+
+func _crew_notes(mall: int) -> VBoxContainer:
+	var notes := VBoxContainer.new()
+	notes.add_child(CrewSketch.new(mall == 0))
+	if mall == 0:
+		notes.add_child(_text(Text.t("crew_cart")))
+		var report := _text("", 15, Color("f5cd92"))
+		report.name = "FoundryReport"
+		notes.add_child(report)
+	else:
+		notes.add_child(_text(Text.t("crew_vents")))
+		notes.add_child(_text(Text.t("crew_pressure"), 15, Color("f5cd92")))
+	var hands := _text("", 15, TURKOS)
+	notes.add_child(hands)
+	hands.visibility_changed.connect(func():
+		if hands.is_visible_in_tree(): hands.text = Val.fyll(Text.t("crew_hands")))
+	return notes
+
+# A neighbour can open the chest while we read. Keep focus and the selected limit.
+func _update_gate() -> void:
+	var party := rot.find_child("PartyEntry", true, false) as Label
+	party.visible = int(spel.mer.get("gruppid", 0)) != 0
+	var report := rot.find_child("FoundryReport", true, false) as Label
+	if report:
+		var whole: Variant = spel.varldmer.get("klapp")
+		if whole == null: report.text = Text.t("crew_waiting")
+		else: report.text = Text.t("crew_whole" if whole else "crew_pattern")
+
 func visa_ingang(mall: int) -> void:
 	var m: Dictionary = spel.tabeller.mallar[mall]
-	var v := _panel("ingang", maxf(470, _storlek(360)), m.namn[Text.EN])
-	var antal_foljare := mini(int(m.max) - 1, 8)
-	v.add_child(_text(Text.t("foljare_om", [antal_foljare, m.max]), 15, Color(LJUS, 0.86)))
-	if int(spel.mer.get("gruppid", 0)) != 0:
-		v.add_child(_text(Text.t("grupp_inga"), 15, Color("f5cd92")))
-	v.add_child(_knapp(Text.t("med_foljare"), func(): spel.kmd({"GaIn": {"fyll": antal_foljare}}); stang_allt()))
-	v.add_child(_knapp(Text.t("med_grupp"), func(): spel.kmd({"GaIn": {"fyll": 0}}); stang_allt()))
-	v.add_child(_knapp(Text.t("avbryt"), stang_allt)); _fokus(v)
+	var v := _panel("ingang", maxf(500, _storlek(440)), m.namn[Text.EN])
+	var limit := mini(int(m.max) - 1, 8)
+	var gate := VBoxContainer.new()
+	v.add_child(gate)
+	gate.add_child(_text(Text.t("foljare_om", [limit, m.max]), 15, Color(LJUS, 0.86)))
+	var party := _text(Text.t("grupp_inga"), 15, Color("f5cd92"))
+	party.name = "PartyEntry"
+	gate.add_child(party)
+	var choice := OptionButton.new()
+	choice.name = "CrewLimit"
+	choice.accessibility_name = Text.t("crew_limit")
+	for count in range(1, limit + 1):
+		choice.add_item(Text.t("crew_upto", [count]), count)
+	choice.select(limit - 1)
+	var enter := _knapp(Text.t("med_foljare"), func():
+		spel.kmd({"GaIn": {"fyll": choice.get_selected_id()}})
+		stang_allt())
+	enter.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	gate.add_child(_hrad([enter, choice]))
+	enter.focus_neighbor_right = enter.get_path_to(choice)
+	choice.focus_neighbor_left = choice.get_path_to(enter)
+	var without := _knapp(Text.t("med_grupp"), func(): spel.kmd({"GaIn": {"fyll": 0}}); stang_allt())
+	gate.add_child(without)
+	without.focus_neighbor_top = without.get_path_to(enter)
+	choice.focus_neighbor_bottom = choice.get_path_to(without)
+	var cancel := _knapp(Text.t("avbryt"), stang_allt)
+	gate_notes = null
+	if mall in [0,4]:
+		var notes := _crew_notes(mall)
+		notes.hide()
+		v.add_child(notes)
+		gate_notes = Button.new()
+		gate_notes.text = Text.t("crew_notes")
+		gate_notes.toggle_mode = true
+		v.add_child(gate_notes)
+		gate_notes.toggled.connect(func(open: bool):
+			Ljud.klick()
+			gate.visible = not open
+			cancel.visible = not open
+			notes.visible = open
+			gate_notes.text = Text.t("tillbaka" if open else "crew_notes")
+			gate_notes.grab_focus())
+	v.add_child(cancel)
+	_update_gate()
+	enter.grab_focus()
 
 const FLIKAR := ["vaska", "journal", "tillverka", "karta", "grupp", "klan", "handel", "folken"]
 func visa_flikar(f: String) -> void:
@@ -776,6 +898,7 @@ func visa_flikar(f: String) -> void:
 		spel.kmd("SeMarknad")
 	_fyll()
 func uppdatera() -> void:
+	if skarm == "ingang": _update_gate()
 	if skarm == "flikar" and flik == "handel": _uppdatera_varor()
 	if skarm == "flikar" and flik in ["vaska", "tillverka", "grupp", "klan", "folken"] and not (get_viewport().gui_get_focus_owner() is LineEdit): _fyll()
 func _fyll() -> void:
@@ -839,10 +962,12 @@ func _conversation(a: Dictionary, lesson := false) -> void:
 	speaker = Vector3(a.pos[0],a.pos[1],a.pos[2])
 	v.get_parent().size_flags_horizontal = Control.SIZE_SHRINK_END
 	var voice := _local_line(nr)
-	if nr == 0 and spel.varldmer.get("klapp") != null:
-		voice = Text.t("tal_klapp_hel" if spel.varldmer.klapp else "tal_klapp_monster")
 	if lesson: voice = Val.fyll(Text.t("lesson_%d" % nr))
 	elif a.klar: voice = a.svar
+	if nr == 0 and not lesson and spel.varldmer.get("klapp") != null:
+		var news := Text.t("tal_klapp_hel" if spel.varldmer.klapp else "tal_klapp_monster")
+		if a.klar: v.add_child(_text(news, 16, TURKOS))
+		else: voice = news
 	var lines := _rulle(175.0 if lesson else 130.0)
 	v.add_child(lines.get_meta("rulle"))
 	lines.add_child(_text(voice,19,LJUS,true))

@@ -21,6 +21,12 @@ The former breathing ability was removed from the client and server. All five to
 
 ## Two group encounters
 
+### Choosing a crew
+
+At any of the nine entrances, move right from **Bring companions** to set a limit. The defaults remain four in a dungeon and eight in a raid. **Without companions** requests zero. For a new run the host seats nearby party members first, then fills only the places left, up to your limit. The starting party determines encounter scaling. Rejoining an existing run leaves its companions unchanged.
+
+**Crew notes** at the Bellfoundry and Crucible open a sketch and a few practical hints. Back returns to the same selection. The Bellfoundry report follows the world's delivery while you read, including a replacement clapper or a new cycle. After **The last crust**, Nella can tell you about the bell and still answer about her father's loaf. Reading alone grants no credit.
+
 ### The Bellfoundry
 
 In the final chamber, the cart can shield a player from beams. When the guard starts aiming, the party has 1.5 seconds. A player parrying towards the beam can direct its reflection with their shield. The same beam can change direction twice. Try a 45-degree angle towards the rope. Throw an ember directly at the line with the tongs or release it by hand with E. Water can save a burning rope before it breaks.
@@ -31,7 +37,7 @@ A smooth landing gives Old Kettle an intact clapper. A jammed cart gives it a ca
 
 ### The Crucible of Kharoven
 
-When Orrek reaches his health threshold he drops to his knees. Keep air vents physically open for eight seconds to restore the draught. Parties of 8–10 need two vents, 11–13 need three and 14–16 need four. All four are available, so the party can choose sides. With too few open, the draught gradually fades. After a cumulative 24 seconds of inadequate flow, Orrek rises at 35 percent health with a new shield. Neither kneeling nor recovery grants loot.
+When Orrek reaches his health threshold he drops to his knees. Keep air vents physically open for eight seconds to restore the draught. Count the starting crew, including companions. One traveller needs one vent, 2–10 need two, 11–13 need three and 14–16 need four. All four are available, so the party can choose sides. With too few open, the draught gradually fades. After a cumulative 24 seconds of inadequate flow, Orrek rises at 35 percent health with a new shield. Neither kneeling nor recovery grants loot.
 
 ### Reading the ground shock
 

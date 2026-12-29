@@ -37,7 +37,17 @@ func _ready() -> void:
 			if b is Array and b.size() == 2:
 				bindningar[h] = b
 	_kartlagg()
+	_menu_buttons()
 	tillampa()
+
+# Some builds supply the D-pad but only keyboard events for accept and cancel.
+# Keep platform and project button layouts together, including reversed layouts.
+func _menu_buttons() -> void:
+	for action in ["ui_accept", "ui_cancel"]:
+		for event in InputMap.action_get_events(action):
+			if event is InputEventJoypadButton: return
+	InputMap.action_add_event("ui_accept", handelse(["k", JOY_BUTTON_A]))
+	InputMap.action_add_event("ui_cancel", handelse(["k", JOY_BUTTON_B]))
 
 # Färg är ett lokalt utseende. Samma namn, oavsett versaler, följer samma
 # färg på den här datorn. Ett val före namnet blir förval för nya resenärer.
