@@ -35,13 +35,27 @@ const DYERS := [
 	["a07963","443741","465872","83b9eb"], # Skeld
 	["f3c383","8a4033","b35e3a","78396b"], # Tavara
 ]
-# Alpha is a lamp mask, never opacity. A little reflected light keeps the
-# shadow side of a stall legible without spawning a light per window.
+# Colour alpha carries the lamp mask below 0.7. Only the free ends of
+# sign ribbons use the 0.8 tag. The building stays one opaque draw.
 const PLASTER := """
 shader_type spatial;
 render_mode cull_disabled;
+global uniform float andning;
+global uniform float rorelse;
 varying vec3 local;
-void vertex() { local = VERTEX; }
+varying float lamp;
+void vertex() {
+	local = VERTEX;
+	lamp = COLOR.a < 0.7 ? 1.0 - COLOR.a : 0.0;
+	if (COLOR.a > 0.75 && COLOR.a < 0.85 && rorelse > 0.5) {
+		// Read the radial pressure at the pole, even when the camera is aloft.
+		vec2 wind = normalize(MODEL_MATRIX[3].xz) * andning;
+		float bend = 0.27 + 0.043 * sin(TIME * 3.2 + local.z * 6.0);
+		vec2 offset = wind * bend;
+		vec3 swing = vec3(offset.x, dot(offset,offset), offset.y);
+		VERTEX += transpose(mat3(MODEL_MATRIX)) * swing;
+	}
+}
 void fragment() {
 	vec2 cell = floor((local.xz + local.y * vec2(0.37,0.64)) * vec2(14.0,39.0));
 	vec3 q = fract(cell.xyx * vec3(0.1031,0.103,0.0973));
@@ -51,7 +65,7 @@ void fragment() {
 	vec3 ink = COLOR.rgb * (1.0 + fade * (grit - 0.5) * 0.082);
 	vec3 dye = OUTPUT_IS_SRGB ? ink : pow(max(ink,vec3(0.0)),vec3(2.2));
 	ALBEDO = dye;
-	EMISSION = dye * (0.095 + 0.83 * (1.0-COLOR.a));
+	EMISSION = dye * (0.095 + 0.83 * lamp);
 	ROUGHNESS = 0.93;
 	SPECULAR = 0.04;
 }
@@ -371,7 +385,9 @@ func _sign(p: Vector3, r: float) -> void:
 	var v := Y*r
 	_b.box(p,r*1.44,r*0.855,0.065,_wood)
 	_b.panel(p+Z*0.073,u*1.31,v*0.74,_flag)
-	var c := p+Z*0.098
+	_glyph(p+Z*0.098,u,v)
+
+func _glyph(c: Vector3, u: Vector3, v: Vector3) -> void:
 	for s: float in [-1.0,1.0]:
 		_b.panel(c+u*s*1.13,u*0.049,v*0.69,BRASS)
 	match _kind:
@@ -406,7 +422,74 @@ func _sign(p: Vector3, r: float) -> void:
 			_b.panel(c-u*0.08+v*0.39,u*0.472,v*0.075,BRASS)
 			_b.panel(c+u*0.49,u*0.172,v*0.228,BRASS)
 
+# The gate can be read from the square. A second copy hangs crosswise so
+# a traveller coming down the street sees the trade before turning in.
+func _blade() -> void:
+	var post := Vector3(_w-0.44,_h+0.78,_d+1.23)
+	_b.beam(post-Y*1.52-Z*1.06,post-Y*1.08,0.09,_wood)
+	_b.beam(post-Y*1.08,post+Y*0.11,0.096,_wood)
+	_b.box(post+Z*0.94,0.085,0.081,1.16,_wood)
+	_b.box(post+Z*2.08,0.12,0.12,0.14,BRASS)
+	var centre := post+Z*1.013-Y*0.85
+	_b.box(centre,0.072,0.543,0.933,_wood)
+	for s: float in [-1.0,1.0]:
+		_b.box(centre+Z*s*0.73+Y*0.675,0.037,0.187,0.037,BRASS)
+		_b.panel(centre+X*s*0.085,-Z*s*0.849,Y*0.478,_tile.darkened(0.39))
+		_glyph(centre+X*s*0.102,-Z*s*0.69,Y*0.69)
+	# The tag is confined to the hem. Neither the sign nor the glyph bends.
+	for i in 3:
+		var top := centre-Y*0.54+Z*(i-1)*0.45
+		var point := top-Y*(0.62 if i==1 else 0.46)
+		var thread := _flag if i==1 else SALT
+		_b.face(top-Z*0.166,top+Z*0.166,point+Z*0.084,point-Z*0.084,thread)
+		_b.colours[-2] = Color(thread,0.8)
+		_b.colours[-1] = Color(thread,0.8)
+
+# Low parapets rise at the street edge only. The rear roof stays clear.
+func _gable() -> void:
+	var base := Vector3(0,_h+0.37,_d-0.03)
+	var span := minf(4.35,_w-1.42)
+	var height := 1.12 if _kind==4 else 1.82
+	if _kind==6: height += 0.45
+	if _theme in [4,5,6,9,12]:
+		# Each stair is a single course with a projecting glazed cap.
+		var count := 3 if _theme in [5,9] else 4
+		for i in count:
+			var width := span*(1.0-float(i)/count)
+			var r := height/(2.0*count)
+			var at := base+Y*r*(2*i+1)
+			_b.box(at,width,r+0.012,0.18,_stone)
+			_b.box(at+Y*r,width+0.14,0.068,0.223,_tile)
+	elif _sun:
+		# The well towns set a pierced arch over each account book.
+		for s: float in [-1.0,1.0]:
+			var foot := base+X*s*span*0.69
+			var knee := foot+Y*height*0.44
+			var joint := base+X*s*span*0.42+Y*height*0.92
+			_b.beam(foot,knee,0.229,_stone)
+			_b.beam(knee,joint,0.23,_stone)
+			_b.beam(joint,base+Y*height,0.23,_stone)
+		_b.box(base+Y*height,0.213,0.345,0.27,BRASS)
+	else:
+		# The colder houses shed snow from a high ridge. The boatyards
+		# reuse a keel cut, with raised ends and a second line of shadow.
+		var high := height*(1.55 if _snow else 1.0)
+		var top := base+Y*high
+		for s: float in [-1.0,1.0]:
+			var end := base+X*s*span
+			var fold := end.lerp(top,0.31)-Y*(0.0 if _snow else high*0.195)
+			_b.face(base,end,fold,top,_wood)
+			_b.beam(top,fold,0.132,_tile)
+			_b.beam(fold,end,0.132,_tile)
+			if not _snow:
+				var beak := end+X*s*0.76+Y*0.63
+				_b.beam(end,beak,0.13,_tile)
+				_b.box(beak,0.143,0.192,0.144,BRASS)
+			_b.beam(top+Y*0.19,top-Y*high*0.78+X*s*span*0.28,0.084,CORD)
+
 func _roof() -> void:
+	if _kind in [1,2,3,5,6]: _blade()
+	if _kind in [1,4,6]: _gable()
 	for s: float in [-1.0,1.0]:
 		_eave(X*s,_d,_w)
 		_eave(Z*s,_w,_d)
@@ -707,7 +790,10 @@ func _room() -> void:
 	for s: float in [-1.0,1.0]:
 		_b.box(Vector3(s*(_w-0.19),0.44,0),0.066,0.18,_d-0.17,_wood)
 		var banner := Vector3(s*minf(3.21,_w-0.97), minf(_h-0.61,6.83),-_d+0.235)
-		_standard(banner,0.69,banner.y-1.03)
+		if _kind==1 and s>0:
+			_workrail(Vector3(_w-2.37,3.83,-_d+0.54))
+		else:
+			_standard(banner,0.69,banner.y-1.03)
 		_lamp(Vector3(s*1.47,2.88,-_d+0.526))
 		_b.box(counter+Vector3(s*1.421,0.48,0),0.14,0.48,0.48,_wood)
 	_b.box(counter+Y*0.47,1.372,0.446,0.445,_tile)
@@ -774,6 +860,130 @@ func _room() -> void:
 				_pot(shelf+Y*0.075,0.219,_flag if i%2 else _tile)
 			_pot(top-X*0.914,0.347,_tile)
 			for i in 3: _pot(top+X*(0.41+i*0.387),0.153,BRASS)
+
+# The right-hand wall of each exchange shows the work described outside.
+# Keep the gear above a visitor behind the desk. These belong to the shop.
+func _workrail(p: Vector3) -> void:
+	_b.box(p,1.56,0.069,0.064,_wood)
+	for s: float in [-1.0,1.0]:
+		_b.box(p+X*s*1.41-Z*0.16,0.072,0.106,0.232,BRASS)
+	match _theme:
+		0,13: # A red return loop at Hullfast, cork floats at Brindlewick.
+			for i in 9:
+				var knot := p+X*(i-4)*0.313
+				_b.beam(knot,knot-Y*1.31,0.019,_tile)
+				if i%2==0:
+					_b.box(knot-Y*0.174,0.089,0.141,0.096,CORD if _theme==13 else SALT)
+			for i in 5:
+				var strand := p-Y*(0.255+i*0.262)
+				_b.box(strand,1.271,0.017,0.017,CORD)
+			if _theme==0:
+				_hoop(p+X*0.63-Y*0.711+Z*0.063,0.241,_flag)
+		1,9: # A moss mattress in Pennyreed, fresh rushes at the court.
+			if _theme==1:
+				_b.box(p-Y*0.75,1.219,0.715,0.169,Color("798453"))
+				for i in range(-2,3):
+					_b.box(p+X*i*0.484-Y*0.75,0.057,0.763,0.184,CORD)
+			else:
+				for i in 4:
+					var sheaf := p+X*(i-1.5)*0.64
+					for j in range(-2,3):
+						_b.beam(sheaf+X*j*0.046,sheaf+X*j*0.124-Y*(1.63-0.089*absf(j)),0.047,
+								Color("7d8747") if j%2 else CORD)
+					_b.box(sheaf-Y*0.422,0.197,0.065,0.109,_flag)
+		2: # Coiled ferry lines in two gauges.
+			for s: float in [-1.0,1.0]:
+				var pin := p+X*s*0.694
+				var radius := 0.489+s*0.063
+				for i in 3:
+					_hoop(pin-Y*0.64,radius-i*0.097,CORD)
+				_b.box(pin-Y*0.205,0.072,0.23,0.124,_flag)
+		3,4,6: # Saltmirror's mending, numbered ferry stubs and ink-stained aprons.
+			for i in 3:
+				var start := p+X*(i-1)*0.874
+				var shade := _flag if i==1 else SALT
+				if _theme==6: shade = DARK
+				var left := start-X*0.372
+				var right := start+X*0.372
+				var drop := Y*(1.337+0.118*(i%2))-Z*0.096
+				_b.face(left,left-drop-X*0.036,right-drop+X*0.036,right,shade)
+				var patch := start-Y*0.755+Z*0.071
+				if _theme==3:
+					_b.panel(patch+X*0.092,X*0.23,Y*0.186,_tile)
+					_b.panel(patch-Y*0.429+Z*0.039,X*0.39,Y*0.041,CORD)
+				elif _theme==4:
+					_b.panel(patch,X*0.265,Y*0.13,_wood)
+					for j in i+1:
+						_b.panel(patch+X*(j-0.5*i)*0.127+Z*0.02,X*0.022,Y*0.079,SALT)
+				else:
+					_b.panel(patch-Y*0.389+Z*0.026,X*0.36,Y*0.124,IRON)
+					_b.panel(patch+Y*0.383,X*0.402,Y*0.039,CORD)
+		5: # Blue-handled cups kept separate until their rims have rung true.
+			for i in 5:
+				var rim := p+X*(i-2)*0.551
+				_hoop(rim-Y*0.126,0.155,_tile)
+				_b.course(rim-Y*0.744,0.173,0.222,0.523,SALT,8)
+				_b.course(rim-Y*0.31,0.223,0.226,0.071,_flag if i==1 else _tile,8)
+				_b.course(rim-Y*0.225,0.222,0.009,0.045,_tile,8)
+		7,15: # Water pails or the copper gauges used to settle the rain bets.
+			for s: float in [-1.0,1.0]:
+				var ring := p+X*s*0.712
+				var vessel := ring-Y*1.421+Z*0.115
+				var lip := 0.423 if _theme==7 else 0.27
+				_b.course(vessel,lip*0.74,lip,0.888,_tile if _theme==7 else BRASS)
+				for t: float in [-1.0,1.0]:
+					_b.beam(ring,vessel+Y*0.89+X*t*lip,0.034,IRON)
+				if _theme==15:
+					for j in 5:
+						_b.box(vessel+Y*(0.13+0.131*j)+Z*(0.21+0.01*j),0.073,0.014,0.017,IRON)
+				else:
+					_b.course(vessel+Y*0.762,0.423,0.44,0.114,CORD)
+		8: # Windfalls drying on strings at Pearwood.
+			for i in 5:
+				var cord := p+X*(i-2)*0.513
+				var count := 3+i%2
+				var half := 0.18*count
+				_b.box(cord-Y*half,0.018,half,0.018,CORD)
+				for j in count:
+					var slice := cord-Y*(0.346+0.359*j)
+					_b.course(slice,0.09,0.19,0.147,_flag,6)
+					_b.course(slice+Y*0.147,0.19,0.025,0.174,_flag.lightened(0.135),6)
+		10: # Pointed glass with a sailcloth wrap.
+			for i in 4:
+				var pane := p+X*(i-1.5)*0.554
+				_b.course(pane-Y*1.56,0.007,0.281,0.676,Color("65bab1"),5)
+				_b.course(pane-Y*0.884,0.281,0.038,0.887,Color("99dbe3"),5)
+				_b.box(pane-Y*0.871,0.268,0.132,0.26,SALT)
+		11: # The saw has a handle for each end of the ice cut.
+			_b.panel(p-Y*0.77,X*1.184,Y*0.246,IRON)
+			for i in 11:
+				var tooth := p+X*(i-5)*0.209-Y*1.012
+				_b.face(tooth-X*0.099,tooth+X*0.099,tooth+X*0.016-Y*0.135,tooth-X*0.029-Y*0.135,SALT)
+			for s: float in [-1.0,1.0]:
+				_b.box(p+X*s*1.168-Y*0.661,0.069,0.697,0.097,CORD)
+		12: # Shallow, flour-marked bread peels by the Kettle ovens.
+			for i in 4:
+				var grip := p+X*(i-1.5)*0.593
+				_b.box(grip-Y*0.422,0.047,0.462,0.049,_wood)
+				_b.box(grip-Y*1.105,0.246,0.402,0.071,BOARDS)
+				_b.panel(grip-Y*1.302+Z*0.08,X*0.183,Y*0.054,SALT)
+		14: # Spare boots paired toe to toe for the next rescue party.
+			for i in 4:
+				var cuff := p+X*(i-1.5)*0.675
+				_b.box(cuff-Y*0.528,0.152,0.526,0.195,_wood)
+				_b.box(cuff-Y*0.166,0.18,0.119,0.208,SALT)
+				var toe := cuff-Y*1.097+X*(0.093 if i%2==0 else -0.093)
+				_b.box(toe,0.218,0.159,0.18,BOARDS)
+				_b.box(toe-Y*0.152,0.23,0.052,0.192,DARK)
+
+func _hoop(p: Vector3, radius: float, dye: Color) -> void:
+	for i in 12:
+		var a := TAU*i/12.0
+		var b := TAU*(i+1)/12.0
+		var first := X*cos(a)+Y*sin(a)
+		var last := X*cos(b)+Y*sin(b)
+		_b.face(p+first*(radius-0.034),p+first*(radius+0.034),
+				p+last*(radius+0.034),p+last*(radius-0.034),dye)
 
 func _pot(p: Vector3, r: float, dye: Color) -> void:
 	_b.course(p,r*0.71,r,0.7*r,dye,8)
