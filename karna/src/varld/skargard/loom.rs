@@ -43,7 +43,9 @@ pub(super) fn relief(q: Vec2, rim: f32) -> f32 {
         + 12. * hill(111., 213., 42., 38.);
     let land =
         (38. * rise + (scarp + orchard + beach) * (0.94 + grain * 0.13)) * mjuk(0., 32., rim);
-    WASH.carve(q, land)
+    // A surviving northern ridge marks the old inspection road from afar.
+    let crown = 19. * hill(111., -201., 39., 27.) * mjuk(0., 32., rim);
+    WASH.carve(q, land + crown)
 }
 
 // Inward stations, in metres from the well. The wash lane forks at the
@@ -100,8 +102,24 @@ pub(super) const WATCH: [Vec2; 4] = [
     COMMON[2], vec2(95., 162.), vec2(114., 163.), vec2(118., 175.),
 ];
 
+// The ridge road connects the drying field to the ropewalk without
+// returning to the central washing yard.
+pub(super) const RIDGE: [Vec2; 11] = [
+    vec2(15., -152.),
+    vec2(39., -174.),
+    vec2(61., -184.),
+    vec2(87., -169.),
+    vec2(115., -151.),
+    vec2(140., -123.),
+    vec2(162., -98.),
+    vec2(148., -82.),
+    vec2(132., -57.),
+    vec2(145., -16.),
+    vec2(140., 34.),
+];
+
 pub(super) fn surface(q: Vec2, height: f32) -> Mark {
-    let track = [&PRESS[..], &CLOTH, &EAST, &RETURN, &COMMON, &WATCH]
+    let track = [&PRESS[..], &CLOTH, &EAST, &RETURN, &COMMON, &WATCH, &RIDGE]
         .iter()
         .any(|line| line.windows(2).any(|p| segavst(q, p[0], p[1]) < 2.75));
     if track || segavst(q, Vec2::ZERO, vec2(38., 205.4)) < 3. || height > 58. {
@@ -252,6 +270,27 @@ pub(super) fn lots(i: usize, mut put: impl FnMut(Objekt, f32, f32, f32)) {
         (Hydda, 226., 55., 1.1),
         (Lager, 224., 67., 1.),
         (Glodlok, 221., 38., 1.1),
+    ] {
+        put(sort, x, z, scale);
+    }
+
+    // Northern inspection houses and the lone survey tower.
+    for (sort, x, z, scale) in [
+        (Hydda, 51., -163., 1.05),
+        (Lager, 68., -167., 0.9),
+        (Stall, 86., -151., 1.1),
+        (Hydda, 101., -140., 1.1),
+        (Hydda, 174., -110., 1.14),
+        (Stall, 177., -89., 1.),
+        (Obelisk, 151., -66., 0.9),
+        (Glodlok, 122., -38., 1.2),
+        (Sten, 152., -25., 0.8),
+        (Glodlok, 122., 5., 1.1),
+        (Lager, 127., -73., 0.9),
+        (Torn, 113., -181., 1.25),
+        (Sten, 77., -207., 2.1),
+        (Lov, 60., -201., 1.5),
+        (Obelisk, 105., -196., 1.5),
     ] {
         put(sort, x, z, scale);
     }
