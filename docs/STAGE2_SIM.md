@@ -63,7 +63,15 @@ Press E to grip and again to release. Strikes, tools, parries, rolls and jumps r
 
 The party secures a campfire when a player comes within 4.2 m and the current section and all earlier sections are clear. Either condition can come first. Players return at a secured fire in the furthest cleared section. Other local progress persists throughout the attempt.
 
+### Reading the party
+
+The other players in your group appear beneath your hearts. Read down the first column and then the second. Turning the camera keeps everyone in roster order. Open **People and group** for full names.
+
+The brass gauge beside a name shows that player's health when a nearby reading is available. An ivory pennant marks 30% or less. A dash means the reading is missing. Distance, a crowd or a fall can all cause that, so check with your crew before leaving a brake to help.
+
 ## Implementation and tests
+
+Run `godot --headless --audio-driver Dummy --path spel res://prov/party.tscn` to exercise the HUD against synthetic group and nameplate data without starting a world. This checks layout and reading changes. A live crew is still needed to check the native data and visibility in combat.
 
 The same simulation runs locally and online. The node owning a body sends its contacts, grips and air jets to the shared shore simulation. The world rechecks each grip against current position and ownership. It continues at 30 steps per second without observers. A silent hand releases after 0.6 seconds. Restarting releases hands while preserving attached weights and clapper state. A local world launched by the game starts in morning light and resumes its saved time on subsequent launches. A public server keeps wall-clock time. A lift journey sends a checkpoint directly to the world owner before any cell handoff. An input interruption stops movement after 300 milliseconds. E and V remain held until the client sends a release.
 

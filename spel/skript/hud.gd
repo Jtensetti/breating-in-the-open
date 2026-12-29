@@ -6,6 +6,7 @@ var status := ""
 var riktmarke: Array = []
 var bildtid := 0.0
 var boss: Dictionary = {}
+var party := preload("res://skript/party.gd").new()
 var siffror := []      # skadesiffror: [plats, text, farg, tid, stor]
 var rader := []        # händelser och chatt: [text, farg, tid]
 var pratare := ["", "", 0.0]
@@ -54,6 +55,7 @@ func _ready() -> void:
 	add_child(_matare)
 	_matare.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 func rensa() -> void:
+	party = preload("res://skript/party.gd").new()
 	_matvarde = []
 	if _matare: _matare.queue_redraw()
 	hpvisad = 0.0; skadad = 0.0; status = ""
@@ -358,7 +360,8 @@ func _draw() -> void:
 	var p: Vector3 = spel.varld.pos()
 	# --- Namn över figurer ---
 	boss = {}
-	for g in spel.varld.skyltar(kam.position, 26):
+	var plates: Array = spel.varld.skyltar(kam.position, 26)
+	for g in plates:
 		if g.boss and (boss.is_empty()): boss = g; continue
 		if kam.is_position_behind(g.pos): continue
 		# Låt samma väggar som hejdar kameran också skymma fiendens mätare.
@@ -432,6 +435,8 @@ func _draw() -> void:
 		if Val.v.visa_rad and not full:
 			skriv(c + Vector2(46, st(5)), "%s   %s" % [Val.knappnamn("hamta"), Text.t("hamta_%d" % nu)], 14)
 	# --- Vad användknappen gör ---
+	var feed_width := minf(610.0, w * 0.48)
+	var action_bottom := 0.0
 	var g: Array = spel.varld.anvand_nu()
 	# Under glidflykten behövs fri sikt för landningen. Folkvalet
 	# finns kvar på E och syns igen på marken.
@@ -447,6 +452,8 @@ func _draw() -> void:
 		var b := tangent + inter.get_string_size(t, 0, -1, fontstorlek).x + 50
 		var hojd := inter.get_height(fontstorlek) + 18
 		var y := h * 0.7
+		action_bottom = y + hojd / 2
+		feed_width = minf(feed_width, (w - b) / 2 - 40)
 		ruta(Rect2((w - b) / 2, y - hojd / 2, b, hojd), Color("10252cdb"), 5)
 		ruta(Rect2((w - b) / 2 + 6, y - hojd / 2 + 6, tangent + 14, hojd - 12), Color("f5d399"), 3)
 		var bas := y + (inter.get_ascent(fontstorlek) - inter.get_descent(fontstorlek)) / 2
@@ -456,7 +463,9 @@ func _draw() -> void:
 		var order := str(spel.varld.call("order_nu")).trim_prefix("o_")
 		if order != "":
 			var pos := Vector2(w / 2, h * 0.7 + st(38))
-			skriv(pos, "%s   %s" % [Val.knappnamn("vissla"), Text.t("o_" + order)], 14, LJUS, fet, 1)
+			var order_width := skriv(pos, "%s   %s" % [Val.knappnamn("vissla"), Text.t("o_" + order)], 14, LJUS, fet, 1)
+			action_bottom = pos.y + fet.get_descent(st(14)) + 4
+			feed_width = minf(feed_width, (w - order_width) / 2 - 40)
 	if j.fast: skriv(Vector2(w / 2, h * 0.63), "! %s !" % Val.knappnamn("rulla"), 22, Color("ffb070"), fet, 1)
 	if j.tamjer > 0.0 and j.rider >= 12 and j.rider <= 16 and j.nere <= 0.0:
 		var cue: String = ["ride_graze", "ride_walk", "ride_water", "ride_wings", "ride_walk"][j.rider - 12]
@@ -497,32 +506,19 @@ func _draw() -> void:
 		draw_rect(Rect2(w - bredd - 38, 28, 3, m.y + 2), Color("7fe8d8"))
 		draw_multiline_string(inter, Vector2(w - bredd - 26, 29 + inter.get_ascent(s)), rd, HORIZONTAL_ALIGNMENT_LEFT, bredd, s, -1, LJUS)
 	# --- Gruppen ---
-	var gy := y0 + 60.0
-	for m in spel.mer.get("grupp", []):
-		if int(m[0]) == int(j.id): continue
-		skriv(Vector2(26, gy), "● " + str(m[1]), 14, Color("9cc8ff")); gy += st(18) + 2
-	# --- Händelser och chatt ---
-	var ry := ly - 55.0
-	var visa := 7
-	for i in range(rader.size() - 1, -1, -1):
-		var r: Array = rader[i]
-		if r[2] <= 0.0 or visa == 0: break
-		var ff: Color = r[1]; ff.a = clampf(r[2], 0, 1)
-		var bredd := minf(610.0, w * 0.48)
-		var radhojd := inter.get_multiline_string_size(r[0], HORIZONTAL_ALIGNMENT_LEFT, bredd, st(14)).y
-		var bas := Vector2(28, ry - radhojd + inter.get_ascent(st(14)))
-		if bas.y < gy + 20: break
-		draw_multiline_string_outline(inter, bas, r[0], HORIZONTAL_ALIGNMENT_LEFT, bredd, st(14), -1, 4, Color("07141c", ff.a * 0.86))
-		draw_multiline_string(inter, bas, r[0], HORIZONTAL_ALIGNMENT_LEFT, bredd, st(14), -1, ff)
-		ry -= radhojd + 4; visa -= 1
+	var top := y0 + 52.0
+	party.update(spel.mer.get("grupp", []), int(j.id), plates, w, st(14))
+	party.paint(self, top, Val.v.farger)
 	# --- Samtal ---
 	if pratare[2] > 0.0:
-		var s := st(17); var b := minf(680, w - 80)
-		var m := inter.get_multiline_string_size(pratare[1], HORIZONTAL_ALIGNMENT_LEFT, b - 48, s)
-		var r := Rect2(w / 2 - b / 2, h - 150 - m.y, b, m.y + 62)
+		var r := _speech_box(action_bottom)
+		feed_width = minf(feed_width, r.position.x - 40)
 		ruta(r, Color(0.06, 0.08, 0.13, 0.86), 12)
-		draw_string(titel, r.position + Vector2(24, 30), pratare[0], 0, -1, st(20), Color("ffd98a"))
-		draw_multiline_string(inter, r.position + Vector2(24, 40 + inter.get_ascent(s)), pratare[1], HORIZONTAL_ALIGNMENT_LEFT, b - 48, s, -1, LJUS)
+		var title_at := r.position + Vector2(24, 10 + titel.get_ascent(st(20)))
+		draw_string(titel, title_at, pratare[0], 0, -1, st(20), Color("ffd98a"))
+		var body_at := r.position + Vector2(24, 14 + titel.get_height(st(20)) + inter.get_ascent(st(17)))
+		draw_multiline_string(inter, body_at, pratare[1], HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 48, st(17), -1, LJUS)
+	_draw_feed(top + party.height, ly - 55.0, maxf(120, feed_width))
 	if status != "": skriv(Vector2(w / 2, h * 0.4), status, 18, Color("ffd0a0"), fet, 1)
 	if j.nere > 0.0:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0.05, 0.05, 0.1, 0.55))
@@ -533,6 +529,35 @@ func _draw() -> void:
 	if Val.v.visa_natlage:
 		var n: Dictionary = spel.varld.natlage()
 		skriv(Vector2(w - 260, h - 14), "%d fps · %.1f ms · rtt %d ms · %d" % [Engine.get_frames_per_second(), bildtid, n.rtt, n.synliga], 12, Color(LJUS, 0.7))
+
+# A short reply should leave room for both the whistle and the party feed.
+func _speech_box(action_bottom: float) -> Rect2:
+	var name_width := titel.get_string_size(pratare[0], HORIZONTAL_ALIGNMENT_LEFT, -1, st(20)).x
+	var line_width := inter.get_string_size(pratare[1], HORIZONTAL_ALIGNMENT_LEFT, -1, st(17)).x
+	var width := clampf(maxf(name_width, line_width) + 50, 260, minf(680, size.x - 80))
+	var body := inter.get_multiline_string_size(pratare[1], HORIZONTAL_ALIGNMENT_LEFT, width - 48, st(17))
+	var height := body.y + titel.get_height(st(20)) + 28
+	var top := maxf(size.y - 88 - height, action_bottom + 8)
+	return Rect2((size.x - width) / 2, minf(top, size.y - height - 12), width, height)
+
+# Lay out complete messages from the newest up, below the last party row.
+func _draw_feed(top: float, bottom: float, width: float) -> int:
+	var count := 0
+	var font_size := st(14)
+	for i in range(rader.size() - 1, -1, -1):
+		var message: Array = rader[i]
+		if message[2] <= 0.0 or count == 7: break
+		var colour: Color = message[1]
+		colour.a = clampf(message[2], 0, 1)
+		var height := inter.get_multiline_string_size(message[0], HORIZONTAL_ALIGNMENT_LEFT, width, font_size).y
+		if bottom - height < top + 5: break
+		var at := Vector2(28, bottom - height + inter.get_ascent(font_size))
+		draw_multiline_string_outline(inter, at, message[0], HORIZONTAL_ALIGNMENT_LEFT, width, font_size, -1, 4, Color("07141c", colour.a * 0.86))
+		draw_multiline_string(inter, at, message[0], HORIZONTAL_ALIGNMENT_LEFT, width, font_size, -1, colour)
+		bottom -= height + 4
+		count += 1
+	return count
+
 func _kompass(c: Vector2, p: Vector3) -> void:
 	var b := minf(400, size.x * 0.32)
 	var pos := func(a: float) -> float: return wrapf(spel.yaw - a, -PI, PI) / 1.5

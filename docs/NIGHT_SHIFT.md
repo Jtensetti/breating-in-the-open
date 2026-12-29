@@ -6,6 +6,16 @@ Work on `development/veyr-stage-2` only. Fetch the tip before starting, preserve
 
 The current overnight session uses command-line tools and headless tests only. Leave desktop apps alone. No external costs, release, store changes or merges to main. Work in English. A traveller uses tools and the physics of the world. The pressure cycle belongs to Veyr.
 
+## Cloud follow-up · 29 December, 02:40 Stockholm time
+
+[Reading the party](STAGE2_SIM.md#reading-the-party) builds on `a61936c`. Full raids use two columns. Each gauge reuses the current nearby nameplates and clears on a missing reading. Short companion replies leave room for the whistle and group messages. No server, save or combat changes.
+
+Reference heads unchanged. Studied [Z266](https://github.com/Jtensetti/breating-in-the-open/blob/c334cd73aa81018f206b012e38c05f8fb2e70327/design/world-reference/botw/Z266.webp) at `c334cd7` for the open approach between trees and stone and [the Bellfoundry gate](https://github.com/Jtensetti/breating-in-the-open/blob/a61936cbf274831847f8a00c8acdb855b8499a47/docs/stage2/foundry_372.png) at `a61936c` for Veyr’s pressure dial and central prompt. Kept the roster within the left 34% and used brass rims and still ivory pennants.
+
+- Godot 4.8 Linux, `godot --headless --audio-driver Dummy --fixed-fps 60 --quit-after 300 res://prov/party.tscn` passed 1,955 assertions in an isolated source subset with the real HUD, fonts, synthetic party and stub audio. At 1280 × 720, 1720 × 720 and 1280 × 960 with 80%, 100%, 140% and 160% text, four short calls fit beside each of five replies in a simulated party of 16. The first run lost the fourth call at 720p and 160%. Sized replies to the text. Similar names then collided twice during abbreviation. Preserved distinguishing letters and added a roster number for remaining ties.
+- `godot --headless --audio-driver Dummy res://prov/people.tscn` passed 53 checks. `python3 -B -m unittest discover -s tools/desktop` passed 64. Targeted `textprov` table, client key, job and story checks covered 496 labels, 31 jobs and 176 island stories. Full text and Rust suites remain open.
+- All four Mac logs were unavailable. No world started or package changed. Check queues 31–34 before the pending 32 → 34 → 32 rehearsal. On a later build, check the native readings with an unpledged player and a crowded crew at the Bellfoundry, including distance, falls and return. Verify contrast, prompt clearance and frame times on Mac. Headless checks establish no visual or live multiplayer result.
+
 ## Cloud follow-up · 29 December, 01:42 Stockholm time
 
 [Planning a crossing](ATLAS.md#planning-a-crossing) follows the journal change at `c908335`. The Isles chart uses the 184 public links, the mapped shore and a height check. It keeps the chosen bearing, including a stall away from an island centre. **Fit route** frames the shores. No flight physics, saves, quest flags or Mac packages changed.
