@@ -15,6 +15,7 @@ var fel := 0
 var antal := 0
 var ut := ""
 var fota := false
+var network_checked := false
 
 func krav(ok: bool, vad: String) -> void:
 	antal += 1
@@ -33,6 +34,77 @@ func klick(p: Vector2) -> void:
 
 func vanta() -> void:
 	for i in 5: await get_tree().process_frame
+
+func check_network(k: Karta) -> void:
+	var atlas: Dictionary = tabeller.atlas
+	var charted := {}
+	for link in atlas.leder:
+		charted[Vector2i(link[0], link[1])] = true
+		charted[Vector2i(link[1], link[0])] = true
+	for i in range(1, atlas.oar.size()):
+		for ends in [Vector2i(0, i), Vector2i(i, 0)]:
+			var start: Array = atlas.oar[ends.x]
+			var finish: Array = atlas.oar[ends.y]
+			var p := Vector3(start[1].x, start[2], start[1].y)
+			k._update_passage(p, [finish[0], finish[1], finish[2]])
+			k.fit_passage()
+			var path := k.passage
+			var valid: bool = path.size() >= 2 and path[0] == ends.x and path[-1] == ends.y
+			for j in path.size():
+				if not k.ram.grow(-13).has_point(k._pos(atlas.oar[path[j]][1])): valid = false
+				if j > 0 and not charted.has(Vector2i(path[j - 1], path[j])): valid = false
+			krav(valid, "Only public crossings, all landings framed %s" % ends)
+	network_checked = true
+
+func check_passages(k: Karta) -> void:
+	var islands: Array = tabeller.atlas.oar
+	var kettle: Array = [Text.KAJ, islands[11][1], islands[11][2]]
+	var target := k.punkter.find(kettle)
+	krav(target >= 0, "Little Kettle is on the Isles chart")
+	if target < 0: return
+	k.knappar[target].grab_focus()
+	await vanta()
+	klick(k.knappar[target].get_global_rect().get_center())
+	await vanta()
+	krav(k.passage == PackedInt64Array([0, 20, 11]), "Kite's End to Little Kettle via Dumpling")
+	krav(k.mal.text.contains("Via Dumpling · 2 crossings"), "First landing and number of crossings")
+	var scroll: ScrollContainer = k.lista.get_meta("rulle")
+	krav(scroll.get_global_rect().encloses(k.knappar[target].get_global_rect()), "Focused island remains visible after wrapping")
+	krav(hud.riktmarke == kettle, "The first landing never replaces the final bearing")
+	krav(k.fit_button.is_visible_in_tree(), "Route framing is available")
+	klick(k.fit_button.get_global_rect().get_center())
+	await vanta()
+	# Z spans 266 to 582 m including both shores. Leave 8% on either side.
+	krav(is_equal_approx(k.bredd, 366.56) and hud.riktmarke == kettle, "Frame the short passage without changing the bearing")
+	for id in k.passage:
+		krav(k.ram.grow(-13).has_point(k._pos(islands[id][1])), "Landing %d fits the chart" % id)
+	var panel := get_viewport().get_visible_rect().grow(1)
+	for part in [k.mal, k.lista.get_meta("rulle"), k.skala, k.tecken, k.fit_button]:
+		krav(panel.encloses(part.get_global_rect()), "The route and controls fit together")
+	k.zooma(64)
+	krav(k.tecken.text == Text.t("chart_thread_far"), "The overview explains the solid line")
+	klick(k.knappar[target].get_global_rect().get_center())
+	await vanta()
+	krav(k.passage.is_empty() and hud.riktmarke.is_empty(), "Deselecting removes the route")
+	krav(not k.fit_button.visible, "Framing hides after clearing a bearing")
+	krav(k.tecken.text == Text.t("kart_led"), "Original legend restored")
+	# Journal marks can be off-centre. Reject positions directly below them.
+	var iven := ["Iven Pike", Vector2(109.65, 314.4), 330.0]
+	k._update_passage(Vector3(0, 240, 562), iven)
+	krav(k.passage == PackedInt64Array([11, 20, 0]), "Reverse journey to the market stall")
+	k._update_passage(Vector3(0, 10, 562), iven)
+	krav(k.passage.is_empty(), "No departure from the village under Little Kettle")
+	k._update_passage(Vector3(0, 290, 562), iven)
+	krav(k.passage.is_empty(), "No departure in free flight high above a landing")
+	k._update_passage(Vector3(0, 240, 590), iven)
+	krav(k.passage.is_empty(), "No departure beyond the bank at landing height")
+	k._update_passage(Vector3(120, 330, 300), ["Old Kettle", Vector2(0, 562), 10.0])
+	krav(k.passage.is_empty(), "No arrival at the island above a village")
+	k._update_passage(Vector3(120, 330, 300), iven)
+	krav(k.passage.is_empty(), "No crossing to a neighbour on our own island")
+	if not network_checked: check_network(k)
+	k._update_passage(Vector3(120, 330, 300), [])
+	k.centrera()
 
 func prov(k: Karta, blad: int) -> void:
 	klick(k.flikar[blad].get_global_rect().get_center())
@@ -96,6 +168,7 @@ func prov(k: Karta, blad: int) -> void:
 		klick(k.global_position + k._pos(rast[1]))
 		krav(hud.riktmarke.is_empty(), "The stopover can be deselected")
 		k.centrera()
+		await check_passages(k)
 	var plats := k.ram.get_center() + k.ram.size * 0.1
 	var punkt := k.mitt + k.bredd * Vector2(0.1, 0.1)
 	k.zooma(0.5, plats)

@@ -9,6 +9,14 @@ Drag with the left mouse button to pan. Scroll to zoom around the pointer, or us
 - **Isles** shows possible crossings in The High Drift. Zoom in for the updraft arrows. Check the wind before leaving the edge. All 176 islands have names. Hover over one to check its height and the work done there.
 - **Depths** shows the sheltered air around the dock in The Underfold. Beyond the ring, pressure can seal hearts.
 
+## Planning a crossing
+
+From Kite’s End, open **M → Isles** and choose **Little Kettle**. The solid copper line goes by way of Dumpling. If you land there, look for Kitto’s burst dumpling and the berries that escaped. **Fit route** shows the whole trip. **My position** brings the chart back to you. Your compass keeps pointing at Little Kettle.
+
+The line follows the shortest ground distance along charted crossings between island centres. The dotted lines show other choices. Check the wind, your height and your stamina before you leave. You can fly anywhere your wing will take you.
+
+The chart needs a landing at each end. The line disappears over open air and recalculates near the next island. Standing in Old Kettle under the island won’t start a flight route. You can also plan a return to a person on an island by choosing **Find** in the journal and opening the map.
+
 ## Finding someone again
 
 After you’ve spoken to someone who offers work, open **I → Journal → People I’ve met**. Even if you said **Another time** or dropped the job, you can still find them by town. At Kite’s End, look for Iven Pike’s note about the water under the bridge.

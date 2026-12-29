@@ -998,6 +998,9 @@ func _flik_karta() -> void:
 		b.accessibility_name = val[0]
 		reglage.add_child(b)
 	reglage.add_child(_knapp(Text.t("kart_har"), k.centrera))
+	k.fit_button = _knapp(Text.t("chart_fit"), k.fit_passage)
+	k.fit_button.hide()
+	reglage.add_child(k.fit_button)
 	k.skala = _text("", 14)
 	k.skala.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	reglage.add_child(k.skala)
