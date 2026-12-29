@@ -347,7 +347,7 @@ pub fn deep_yard(p: Vec2) -> Option<&'static DeepSite> {
     let site = if rib_yard(p, 35., 46.) { 0 }
         else if inkwell::in_yard(p) { 4 }
         else if green_lid::in_yard(p) { 1 }
-        else if buried_mill::in_yard(p) { 3 }
+        else if buried_mill::in_yard(p) || buried_mill::west_recovery(p) { 3 }
         else if silent_span::in_yard(p) { 2 }
         else if cell_west_recovery(p) { 5 }
         else {
@@ -393,7 +393,7 @@ pub(super) fn relief(p: Vec2) -> f32 {
         // Suppress the steep natural ribs immediately beside the new
         // terrace road; the surrounding hill remains an enclosing wall.
         let road = match i {
-            0 => mjuk(3., 18., buried_mill::trail(q)),
+            0 => mjuk(3., 18., buried_mill::trail(q).min(buried_mill::west_trail(q))),
             2 => mjuk(3., 18., cell_walk_distance(q)),
             _ => 1.,
         };
@@ -443,6 +443,7 @@ pub(super) fn grade(p: Vec2, original: f32) -> f32 {
     }
     let lane = silent_span::grade(p, lane, heights[2].0, heights[2].1);
     let lane = buried_mill::grade(p, lane, heights[3].1);
+    let lane = buried_mill::west_grade(p, lane, heights[3].1);
     let lane = green_lid::grade(p, lane, heights[1].1);
     let lane = rib_grade(p, lane, heights[0].1);
     cell_west_grade(p, lane, heights[5].1)
@@ -451,7 +452,7 @@ pub(super) fn grade(p: Vec2, original: f32) -> f32 {
 // Clear fallen growth from the new inhabited paths, without deleting
 // resources anywhere else. Fixed pieces on the route shoulders remain.
 pub(super) fn clear_path(p: Vec2) -> bool {
-    cell_west_clear(p) || rib_yard(p, 7., 35.) || silent_span::cleared(p) || inkwell::cleared(p) || buried_mill::cleared(p) || regional_pocket(p) || {
+    cell_west_clear(p) || rib_yard(p, 7., 35.) || silent_span::cleared(p) || inkwell::cleared(p) || buried_mill::cleared(p) || buried_mill::west_clear(p) || regional_pocket(p) || {
         let q = local(p, PORTS[5]);
         q.x > 0. && q.x < 86. && q.y > -90. && q.y < 82. && cell_walk_distance(q) < 7.
     } || green_lid::cleared(p) || PORTS.iter().any(|&port| {
@@ -641,6 +642,10 @@ pub(super) fn add_to(objects: &mut Vec<(bool, Obj)>) {
         if i == 3 {
             for (n, &(kind, x, z, scale)) in buried_mill::WORKS.iter().enumerate() {
                 place(0x2c0 + n as u32, kind, centre + side * x + forward * z,
+                      scale, true, yaw);
+            }
+            for (n, &(kind, x, z, scale)) in buried_mill::WEST_WORKS.iter().enumerate() {
+                place(0x320 + n as u32, kind, centre + side * x + forward * z,
                       scale, true, yaw);
             }
             // Above the lost mill, the surviving delivery markers point
@@ -891,7 +896,7 @@ mod tests {
         let mut ids: HashSet<_> = old.iter().map(|(_, o)| o.id).collect();
         let mut new = Vec::new();
         add_to(&mut new);
-        assert_eq!(new.len(), 135 + RIB_QUARRY.len() + LID_GLADE.len() + green_lid::LEDGE.len() + CELL_TERRACES.len() + buried_mill::WORKS.len() + silent_span::WORKS.len() + CELL_WEST_WORKS.len() + FIREBOX_WORKS.len());
+        assert_eq!(new.len(), 135 + RIB_QUARRY.len() + LID_GLADE.len() + green_lid::LEDGE.len() + CELL_TERRACES.len() + buried_mill::WORKS.len() + buried_mill::WEST_WORKS.len() + silent_span::WORKS.len() + CELL_WEST_WORKS.len() + FIREBOX_WORKS.len());
         for (below, o) in new {
             assert!(ids.insert(o.id), "Object ID reused: {:?}", o);
             let site = &deep_sites()[((o.id >> 12) & 15) as usize];

@@ -37,3 +37,5 @@ A successful route shows what the pilot did. Whether a traveller recognises a lo
 - [The Long Cell's western ravine](WORLD_REBUILD_LONG_CELL_WEST.md)
 - [The Dry Gauge](WORLD_REBUILD_DRY_GAUGE.md)
 - [Pass 12 — The twelve sea gates](WORLD_REBUILD_PASS_12.md)
+
+- [The Sunken Wheel and the High Lodgings](WORLD_REBUILD_SUNKEN_WHEEL.md)

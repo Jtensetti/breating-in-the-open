@@ -544,7 +544,7 @@ fn katalog() -> Vec<Arbete> {
         &mut v, 34, "Edda Soot", "The Buried Mill",
         crate::varld::deep_sites()[3].camp,
         "The lower yard",
-        "Walk inland beneath the road to Whetstone. The high bank hides the mill. Beyond the lamps, take the upper yard or follow the old dry race. Bring timber for the hearth after seeing the mill.",
+        "Walk inland beneath the road to Whetstone. The high bank hides the mill. Beyond the lamps, take the upper yard or follow the old dry race. The west road goes past the millstones to the lodgings; both ends return here. Bring timber for the hearth after seeing the mill.",
         "The millrace is dry now. The workers built across it when the roof came down. That hearth kept both banks warm.",
         vec![Bevittna(DeepSite(3)), Lamna(Sak::Tra, 1)], 28, Sak::Malm,
     );
@@ -632,6 +632,24 @@ fn katalog() -> Vec<Arbete> {
         "The water took their low road, not their measurements. We still read the old marks from the tower.",
         vec![Bevittna(Motte(38)), Lamna(Sak::Djupglod, 1)],
         29, Sak::Malm,
+    );
+    add(
+        &mut v, 45, "Hale Millstone", "The Sunken Wheel",
+        crate::varld::buried_mill::west_resident(0),
+        "The weight of a wheel",
+        "They lowered the last wheel through the mill roof. The stone came from Spindle Reach, by way of Whetstone. Have you seen the quarry and the old delivery road above us? Look at the old mill before you come back. I want to know whether the two crews still cut the same size of stone.",
+        "Then we need not drag the old wheel out of the hollow. I'll send the new measure up with the next load.",
+        vec![Bevittna(O(14)), Bevittna(Gard(6, 0)), Bevittna(DeepSite(3))],
+        44, Sak::Frostglas,
+    );
+    add(
+        &mut v, 46, "Bess Tallow", "The High Lodgings",
+        crate::varld::buried_mill::west_resident(1),
+        "A lamp for the other bank",
+        "Edda keeps the old fire. Ask her about the two banks. We used to count the night shift by the lamps on the rim, but the one above our roof has gone pale. Bring a piece of deepglow from any vein. The lower road passes a Copperjaw grazing shelf; take the high road if they are restless.",
+        "That will see the last load home. My father always left his lamp facing the other bank, not the door.",
+        vec![Bevittna(Motte(34)), Lamna(Sak::Djupglod, 1)],
+        27, Sak::Malm,
     );
     v
 }

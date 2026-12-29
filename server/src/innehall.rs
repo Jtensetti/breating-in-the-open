@@ -120,7 +120,7 @@ fn original_population(c: Cell) -> Vec<Bo> {
     }
     // Append only below: old residents and creature IDs keep their order.
     if c.under {
-        for a in karna::uppdrag::alla().iter().filter(|a| ar_under(a.pos.y)) {
+        for a in karna::uppdrag::alla().iter().filter(|a| a.nr < 45 && ar_under(a.pos.y)) {
             if inne(vec2(a.pos.x, a.pos.z)) {
                 v.push((Sort::Ledare, a.pos + Vec3::Y * 0.2, None, a.nr as u16));
             }
@@ -130,6 +130,20 @@ fn original_population(c: Cell) -> Vec<Bo> {
     // Copperjaw herd. Append after all earlier underground placements.
     if c.under {
         for p in silent_span::herd().into_iter().chain(cell_west_herd()).chain(karna::varld::inkwell::east_herd()) {
+            if inne(vec2(p.x, p.z)) {
+                v.push((Sort::Stenbagge, p + Vec3::Y * 0.3, None, 0));
+            }
+        }
+    }
+    // Append the new mill residents after the old herd entries, preserving
+    // earlier per-cell ordinals used for persistent actor IDs.
+    if c.under {
+        for a in karna::uppdrag::alla().iter().filter(|a| a.nr >= 45 && ar_under(a.pos.y)) {
+            if inne(vec2(a.pos.x, a.pos.z)) {
+                v.push((Sort::Ledare, a.pos + Vec3::Y * 0.2, None, a.nr as u16));
+            }
+        }
+        for p in buried_mill::west_herd() {
             if inne(vec2(p.x, p.z)) {
                 v.push((Sort::Stenbagge, p + Vec3::Y * 0.3, None, 0));
             }
@@ -166,7 +180,7 @@ mod test {
     use super::*;
     #[test]
     fn deep_residents_only_appear_below_their_ports() {
-        for nr in (31..=36).chain(39..=40).chain(42..=44) {
+        for nr in (31..=36).chain(39..=40).chain(42..=46) {
             let a = karna::uppdrag::arbete(nr).unwrap();
             let x = (a.pos.x / CELL).floor() as i16;
             let z = (a.pos.z / CELL).floor() as i16;

@@ -57,6 +57,8 @@ const NAMN: &[(&str, f32)] = &[
     ("Iris Spool", 0.95),    // drying rack keeper
     ("Silas Flint", 1.07),   // kiln tender
     ("Nella Gauge", 1.0),    // rim surveyor
+    ("Hale Millstone", 1.05), // wheel keeper
+    ("Bess Tallow", 0.97),    // night lamp keeper
 ];
 
 pub fn namngiven(namn: &str) -> Option<(u32, f32)> {
@@ -2153,6 +2155,8 @@ impl F {
             36 => self.rack_keeper(),
             37 => self.kiln_tender(),
             38 => self.rim_surveyor(),
+            39 => self.weight_keeper(),
+            40 => self.lamplighter(),
             _ => unreachable!("no craftsperson at index {i}"),
         }
     }
