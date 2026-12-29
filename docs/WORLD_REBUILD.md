@@ -1,0 +1,11 @@
+# World rebuild — 29 December 2026
+
+Develop Veyr in Jtensetti/breating-in-the-open on development/veyr-stage-2. Read reference branches and actual images, existing lore and docs/WORLD_REBUILD.md. Implement playable content, not just plans or isolated UI tests. Rebuild all three layers, including The Reach and The Underfold, with radically varied geography, settlements, interiors, NPCs, wildlife, optional quests, environmental stories and connected routes. Use Claude Code Opus 5.6 explicitly if available, verify model identity, coordinate with Codex, gamedev skills, ponytail and sculta. Preserve physics and chemistry, English only, Godot and Mac target. Work in isolated checkout, push coherent tested changes, never change main or incur costs without approval. Verify access to actual engine and Mac, distinguish source tests from rendered playtests. If blocked, pursue concrete implementation through GitHub and record blockers; never claim a build or model invocation without evidence. Prioritize content over repeated tests, record commit and actual playable improvements each run.
+
+## Acceptance
+- Each layer has a distinct playable region with meaningful local journeys, not merely a transit corridor.
+- Sky islands vary from solitary lighthouse rocks to vast inhabited landmasses; proposed scales 20 m to 30 km are guidance, not uniform templates.
+- The Reach has coherent terrain, settlements, wildlife, roads and mounted travel. The Underfold has its own ecology, waterways, settlements and vertical routes.
+- Design places around their history, economy and physical processes. Use macro landmarks, concealed middle-distance discoveries and micro terrain. Preserve optional onboarding and freedom.
+- Compare actual engine frames to repository references; maintain bounded streaming and verify saves and traversal. Do not equate asset counts with quality.
+- Stage 2 prioritizes geography and life; Stage 3 deepens systems and encounters; Stage 4 visual identity and polish; Stage 5 release readiness. Do not declare a stage complete on isolated tests alone.
