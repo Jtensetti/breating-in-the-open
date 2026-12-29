@@ -17,6 +17,7 @@ var budlista: VBoxContainer
 var saldo: Label
 var varuval: OptionButton
 var gate_notes: Button
+var crossing_back: Button
 var holding_back := false
 var bytet = null
 var kartblad := {}  # Cached relief maps shared between views
@@ -695,6 +696,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		if skarm == "": visa_paus()
 		elif skarm == "ingang" and is_instance_valid(gate_notes) and gate_notes.button_pressed:
 			gate_notes.button_pressed = false
+		elif skarm == "crossings": crossing_back.pressed.emit()
 		elif skarm == "people": visa_flikar("journal")
 		elif skarm in ["installningar", "kontroller", "bok"]: _bakat()
 		else: stang_allt()
@@ -899,6 +901,7 @@ func visa_flikar(f: String) -> void:
 	_fyll()
 func uppdatera() -> void:
 	if skarm == "ingang": _update_gate()
+	if skarm == "island": _update_barter()
 	if skarm == "flikar" and flik == "handel": _uppdatera_varor()
 	if skarm == "flikar" and flik in ["vaska", "tillverka", "grupp", "klan", "folken"] and not (get_viewport().gui_get_focus_owner() is LineEdit): _fyll()
 func _fyll() -> void:
@@ -910,18 +913,103 @@ func antal(sak: int) -> int:
 		if int(s[0]) == sak: return int(s[1])
 	return 0
 func saknamn(s: int) -> String: return spel.tabeller.saker[s].namn[Text.EN] if spel.tabeller.saker.has(s) else "?"
+# A north-up sight in a forked brass frame. The kite's tip uses the chart's XZ axes.
+class CrossingSight extends Control:
+	const RIM := Color("efbd76")
+	const BONE := Color("ffefd1")
+	var course := Vector2.UP
+
+	func _init() -> void:
+		custom_minimum_size = Vector2(90, 90)
+		size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _draw() -> void:
+		var c := size * 0.5
+		draw_circle(c, 39, Color("0d2028"))
+		for side in [-1,1]:
+			var a: float = -PI * 0.5 + side * 0.21
+			draw_arc(c, 38, a, a + side * 2.92, 48, RIM, 2, true)
+			draw_line(c + Vector2(8 * side, -37), c + Vector2(6 * side, -43), BONE, 2, true)
+		draw_circle(c + Vector2.UP * 38, 4, Color("f57956"))
+		for i in range(1,8):
+			var spoke := Vector2.UP.rotated(i * PI / 4)
+			draw_line(c + spoke * 33, c + spoke * 37, BONE, 2, true)
+		var wing := course.orthogonal() * 9
+		var tip := c + course * 29
+		var keel := c - course * 13
+		draw_line(keel, c - course * 26, RIM, 2, true)
+		draw_colored_polygon(PackedVector2Array([tip,c + wing,keel]), BONE)
+		draw_colored_polygon(PackedVector2Array([tip,c - wing,keel]), Color("53cfba"))
+		draw_circle(c, 3, Color("854527"))
+
+func _across(index: int) -> void:
+	var islands: Array = spel.tabeller.atlas.oar
+	var origin: Array = islands[index]
+	var v := _panel("crossings", maxf(500, _storlek(390)), origin[0])
+	v.get_parent().size_flags_horizontal = Control.SIZE_SHRINK_END
+	var choice := OptionButton.new()
+	choice.name = "NextIsland"
+	choice.accessibility_name = Text.t("island_ask")
+	for link in spel.tabeller.atlas.leder:
+		if index not in link: continue
+		var other := int(link[1] if link[0] == index else link[0])
+		choice.add_item(Text.o_namn(islands,other), other)
+	v.add_child(choice)
+	var dial := CrossingSight.new()
+	dial.name = "CrossingSight"
+	var course := _text("",16,TURKOS)
+	var worker := _text("",17,Color("f1c97e"),true)
+	var offer := _text("",15)
+	var column := VBoxContainer.new()
+	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	column.add_child(course)
+	column.add_child(worker)
+	column.add_child(offer)
+	v.add_child(_hrad([dial,column]))
+	var rumour := _text("",18,LJUS,true)
+	v.add_child(rumour)
+	var show_route := func(slot: int):
+		var id := choice.get_item_id(slot)
+		var dest: Array = islands[id]
+		var terms: Dictionary = dest[5]
+		var offset: Vector2 = dest[1] - origin[1]
+		dial.course = offset.normalized()
+		dial.queue_redraw()
+		var compass := ["N","NE","E","SE","S","SW","W","NW"]
+		var heading := roundi(Vector2.UP.angle_to(offset) / (PI / 4.0))
+		var rise := roundi(dest[2] - origin[2])
+		var height := Text.t("island_level") if rise == 0 else Text.t("over" if rise > 0 else "under", [absi(rise)])
+		course.text = Text.t("island_course", [compass[posmod(heading,8)], roundi(offset.length()), height])
+		worker.text = "%s · %s" % [terms.worker, terms.work]
+		offer.text = Text.t("island_offer", [saknamn(terms.receive), terms.count, saknamn(terms.give)])
+		var tip := "island_word_%d_%d" % [index,id]
+		rumour.visible = Text.finns(tip)
+		rumour.text = Text.t(tip) if rumour.visible else ""
+		choice.accessibility_description = "\n".join([course.text, worker.text, offer.text, rumour.text])
+	choice.item_selected.connect(show_route)
+	v.add_child(_knapp(Text.t("valj_marke"),func():
+		var id := choice.get_selected_id()
+		var dest: Array = islands[id]
+		spel.hud.riktmarke = [Text.o_namn(islands,id),dest[1],dest[2]]
+		stang_allt()))
+	crossing_back = _knapp(Text.t("tillbaka"),island_visit.bind(index,origin[5].worker,true))
+	v.add_child(crossing_back)
+	show_route.call(0)
+	choice.grab_focus()
+
 # Local stories carry no marker or journal obligation. Trade is a separate
 # choice. The server verifies this conversation and the worker's distance.
-func island_visit(index: int, name_tag: String) -> void:
+func island_visit(index: int, name_tag: String, returning := false) -> void:
 	var islands: Array = spel.tabeller.atlas.oar
 	if index < 0 or index >= islands.size() or not spel.inne: return
 	var island: Array = islands[index]
 	var terms: Dictionary = island[5]
 	if terms.worker != name_tag: return
-	var v := _panel("island",500,name_tag)
+	var v := _panel("island",maxf(500,_storlek(390)),name_tag)
 	v.get_parent().size_flags_horizontal = Control.SIZE_SHRINK_END
 	v.add_child(_text("%s · %s" % [terms.work,island[0]],16,Color("f1c97e"),true))
-	var lines := _rulle(134.)
+	var lines := _rulle(maxf(134,_storlek(120)))
 	v.add_child(lines.get_meta("rulle"))
 	lines.add_child(_text(terms.line,19,LJUS,true))
 	var options := HFlowContainer.new()
@@ -929,10 +1017,28 @@ func island_visit(index: int, name_tag: String) -> void:
 	var trade := _knapp(Text.t("island_deal",[terms.count,saknamn(terms.give),saknamn(terms.receive)]),func():
 		stang_allt()
 		spel.kmd({"Barter":index}))
-	trade.disabled = antal(terms.give) < terms.count
+	trade.name = "Barter"
+	trade.set_meta("island",index)
+	var stock := _text("",15,TURKOS)
+	stock.name = "Stock"
+	v.add_child(stock)
 	options.add_child(_knapp(Text.t("ar_hej"),stang_allt))
 	options.add_child(trade)
-	_fokus.call_deferred(options)
+	var ask := _knapp(Text.t("island_ask"),_across.bind(index))
+	v.add_child(ask)
+	_update_barter()
+	if returning: ask.grab_focus()
+	else: _fokus.call_deferred(options)
+
+func _update_barter() -> void:
+	var trade := rot.find_child("Barter",true,false) as Button
+	var stock := rot.find_child("Stock",true,false) as Label
+	var terms: Dictionary = spel.tabeller.atlas.oar[trade.get_meta("island")][5]
+	var owned := antal(terms.give)
+	stock.text = Text.t("island_stock",[owned,saknamn(terms.give)])
+	trade.accessibility_description = stock.text
+	if owned < terms.count and trade.has_focus(): _fokus(trade.get_parent())
+	trade.disabled = owned < terms.count
 
 # Speaking to a resident never accepts a job or places a marker.
 const TEACHERS := [0,1,2,3,4,5,6,7,8,9]

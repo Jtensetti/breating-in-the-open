@@ -29,6 +29,7 @@ The [chart](../spel/skript/karta.gd) covers **176 named islands**. Twelve harbou
 | First stop | A reason to land | Harbour islands reached along this branch |
 |---|---|---|
 | Reedwake | Ask Renn why the loose threads on Fen’s apron stood straight up over her pot. | Sailmaker’s Loft, Fern Basket, The Snow Sieve |
+| Sweetheel | Bramble sends the heel of every loaf to the bell tower. | The same eastern crossings as The Hem |
 | The Hem | Mim left a hole in a torn sail until a rook’s chicks could fly. | Bowstring, Rain Jar, Stone Kite |
 | Dumpling | Kitto learned what happens to a sealed dumpling on the climb from Old Kettle. | Painted Lip, Soot Garden, Cistern Nine |
 | Sawtooth Quarry | Follow the spring uphill, then ask Rilla at The Brass Eye where the beacon’s brass ring came from. | The Wicker Ark, The Upper House, Sun Lens |
@@ -44,6 +45,14 @@ Look on both sides of Mim’s [patched sail](../klient/src/modeller/island_trade
 The [cooking fires](../klient/src/modeller/hearth.rs) now have a pin on each side of the iron pot and a curved bail slung from the tripod. The soot gives way to a copper lip above the broth. Ash and sparks separate around the pot before rising above it. The same solid fuel, wind and lift rules apply.
 
 The new workplace mesh check caught a gap under the saw and a handle that stood two centimetres above the old collision top. A pair of wooden jaws now holds the saw across the stone stacks. The corrected handle and collision top both reach 1.80 m. The mesh checks for The Hem, Reedwake, Dumpling and Sawtooth Quarry count 744, 784, 898 and 540 triangles respectively. The two hearth models use 604 and 852. Inspect them in motion at both detail levels. These changes postdate the archive 31 journeys.
+
+## Across the gap
+
+Ask Hollis **Who lives across the gap?** by the market brook. Turn the brass sight from The Hem to Sawtooth Quarry. The kite moves from northeast to west. Its red notch stays north, like the one set into the bridge deck. At the quarry, ask Beck about Kite’s End to hear how he and Hollis chose north.
+
+All 176 island workers know the people at the other ends of their charted crossings. The figures give horizontal distance between island centres and the difference in base elevation. They leave out the wind, the shape of the bank and the height you need to clear the trees. The neighbouring worker's offer tells you what to pack. Only the worker standing with you can trade.
+
+**Back** returns to the conversation. **Mark on compass** replaces your bearing with the chosen island. Open **M → Isles** to follow the same destination on the chart. Listening leaves your old bearing in place.
 
 ## Local work and promises
 

@@ -634,6 +634,52 @@ func _vass(p: Vector3) -> void:
 		stav(p,topp,0.012,Color("79803b"),"gren")
 		stav(topp,topp+(topp-p)*0.20,0.024,Color("9d562d"))
 
+# Hollis's sight laid into the market bridge. The red notch faces true north (-Z).
+# Keep the brass and the two enamel colours in one surface. No collision or light.
+func _bridge_sight() -> ArrayMesh:
+	var mesh := SurfaceTool.new()
+	mesh.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var facet := func(a: Vector3, b: Vector3, c: Vector3, tint: Color):
+		mesh.set_color(tint)
+		var reverse := (b - a).cross(c - a).y > 0
+		mesh.add_vertex(a)
+		mesh.add_vertex(c if reverse else b)
+		mesh.add_vertex(b if reverse else c)
+	var face := Y * 0.008
+	for i in 32:
+		var a := radie((i - 8) * TAU / 32.0)
+		var b := radie((i - 7) * TAU / 32.0)
+		var inner := face + a * 0.53
+		var next := face + b * 0.53
+		var edge := a * 0.59
+		var end := b * 0.59
+		facet.call(face, inner, next, Color("133b43"))
+		var north := i == 0 or i == 31
+		var left := Y * 0.014 + a * 0.565
+		var right := Y * 0.014 + b * 0.565
+		var tint := TILE if north else BRASS
+		facet.call(inner, left, right, tint)
+		facet.call(inner, right, next, tint)
+		facet.call(left, edge, end, SHADE)
+		facet.call(left, end, right, SHADE)
+	for i in 8:
+		var d := radie((i - 2) * PI / 4.0)
+		var rim := Y * 0.011 + d * 0.52
+		var half := Y.cross(d) * (0.05 if i == 0 else 0.026)
+		facet.call(rim - half, rim + half, rim - d * (0.065 if i % 2 else 0.105), TILE if i == 0 else BRASS)
+	var tip := -Z * 0.385 + Y * 0.011
+	var tail := Z * 0.23 + Y * 0.011
+	var pin := Y * 0.018
+	for side: int in [-1,1]:
+		var shoulder := X * (0.156 * side) + Y * 0.011
+		var enamel := IVORY if side < 0 else Color("4cccbc")
+		facet.call(tip, shoulder, pin, enamel)
+		facet.call(pin, shoulder, tail, enamel.darkened(0.18))
+	facet.call(tail + X * 0.023, tail - X * 0.023, tail + Z * 0.136, BRASS)
+	mesh.generate_normals()
+	mesh.index()
+	return mesh.commit()
+
 func _strand() -> void:
 	plats(O)
 	former["hall"] = _hall()
@@ -687,6 +733,9 @@ func _strand() -> void:
 	_stig(Vector3(112,330,317),Vector3(128,330,305),2)
 	_stig(Vector3(115,330,297),Vector3(120,330,278),3)
 	bygg_del("Vad")
+	former["Sight"] = _bridge_sight()
+	bit("Sight",Vector3(110,330.32,307),Vector3.ONE,Color.WHITE,Basis.IDENTITY,2)
+	bygg_del("Brook",48,false)
 	# Tuvor av låga vita blommor och nedfallna solblad på kalkstenen.
 	for i in 228:
 		var a := f(0,TAU)
@@ -859,7 +908,7 @@ func steg(dt: float, inne: bool, p: Vector3, tid: float, vind: Vector2) -> void:
 	var nara := p.distance_squared_to(Vector3(115,330,306))<6400.0
 	blad.visible = nara and not Val.v.mindre_rorelse and int(Val.v.grafik)>0
 	blad.gravity = Vector3(vind.x*0.66,-0.43,vind.y*0.66)
-	var data := varld.backen() if inne and nara else {}
+	var data: Dictionary = varld.backen() if inne and nara else {}
 	for i in 6:
 		stenar[i].visible = not data.is_empty()
 		if not data.is_empty(): stenar[i].position = data.stenar[i]

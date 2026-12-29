@@ -6,6 +6,17 @@ Work on `development/veyr-stage-2` only. Fetch the tip before starting, preserve
 
 The current overnight session uses command-line tools and headless tests only. Leave desktop apps alone. No external costs, release, store changes or merges to main. Work in English. A traveller uses tools and the physics of the world. The pressure cycle belongs to Veyr.
 
+## Cloud follow-up · 29 December, 05:35 Stockholm time
+
+[Across the gap](STAGE2_ISLES.md#across-the-gap) follows `1144aeb`. Workers describe adjacent landings, their crafts and offers. Hollis and the five neighbours give ten short accounts of five shared crossings. Only **Mark on compass** changes the bearing. The local trade follows inventory changes. No server, save, flight or collision changes.
+
+Reference heads unchanged. Studied [W035](https://github.com/Jtensetti/breating-in-the-open/blob/c334cd73aa81018f206b012e38c05f8fb2e70327/design/world-reference/wow/W035.jpg) at `c334cd7` for the bridge narrowing between clear approaches. At `1144aeb`, [A4](https://github.com/Jtensetti/breating-in-the-open/blob/1144aeb5cd28876a56c0416b4cb11c9228a26d14/docs/plates/A4.webp) suggested the fork around the red north mark. [Hollis](https://github.com/Jtensetti/breating-in-the-open/blob/1144aeb5cd28876a56c0416b4cb11c9228a26d14/docs/stage2/hollis.png) showed why to keep the conversation on the right and the brook visible on the left. The two-tone kite recurs on a low brass dial spanning four planks.
+
+- Godot 4.8 Linux, `godot --headless --audio-driver Dummy --fixed-fps 60 --quit-after 12000 res://prov/neighbours.tscn` passed 10,515 checks. Tested all 368 directed crossings at 1280 × 720 and 160%, Hollis at 80/100/140/160%, a controller return from Beck, inventory changes and optional bearings. Isolated checkout with stub audio, recorded commands and a substitute for the native catalogue built from the branch's routes, island books, material and barter tables. The first compile failed on an inferred dial angle. An explicit float fixed it.
+- Same command with `--quit-after 300 res://prov/bridge_sight.tscn` passed 196 checks on the actual brook geometry with a native view stand-in. The stand-in exposed a type inference failure on the brook state. Declared its dictionary type. One 173-triangle surface, 48 m range, no shadow. Raising the dial 90 mm in a temporary copy failed four contact checks. The unchanged original passed again.
+- At 5,000 frames, `crew_gate` passed 2,825, `arrivals` 2,492, `people` 53 and the temporary `route` fixture all 30,800 ordered pairs and stress. At 300 frames `party` passed 1,955. `python3 -B tools/textprov.py` passed on the source subset with 531 labels, 57 name pairs, 31 jobs and 176 island stories. `python3 -B -m unittest discover -s tools/desktop` passed 64. No Rust or live multiplayer result.
+- All four Mac logs unavailable. No world started or package changed. Keep the 31 failures separate. Check queues 31–34 before the pending 32 → 34 → 32 rehearsal. On a new build run both scenes with the native extension, check the dial in rain and at distance for glare and flicker, then follow Hollis to Beck and return. Native input, visual quality and frame cost remain unverified.
+
 ## Cloud follow-up · 29 December, 04:50 Stockholm time
 
 [Choosing a crew](STAGE2_SIM.md#choosing-a-crew) follows `79dced3`. Nine gates now accept smaller companion requests. Two offer optional illustrated notes. Nella keeps both the village news and the loaf reply. Existing defaults, server rules, saves and protocol are unchanged.
