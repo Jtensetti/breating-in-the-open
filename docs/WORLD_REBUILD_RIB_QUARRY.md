@@ -1,5 +1,7 @@
 # The old rescue quarry · 29 December 2026
 
+Later Mac verification is recorded in [The First Windfall](WORLD_REBUILD_PASS_11.md). The original development notes below describe the earlier build.
+
 Source: [353607d](https://github.com/Jtensetti/breating-in-the-open/commit/353607d8026912668960a016639856820eb86865), dialogue: [76a7ef0](https://github.com/Jtensetti/breating-in-the-open/commit/76a7ef0b2b74131067ec3ec28b54aa7bf9aff9a8).
 
 Take the Hullfast freight shaft down. Follow the little lamps towards the Rib Vault. Before the rescue stones, turn left towards the rising quarry rim. The outer road leads past a tower, tall rescue markers and scattered crystal veins; the inner crossing cuts through the old quarry floor beside a forge, store and shelter. Either road rejoins the approach beyond the original stones. Sera mentions the alternate road, but neither taking nor completing her existing job is necessary to explore it. The original job's goal and reward are unchanged.

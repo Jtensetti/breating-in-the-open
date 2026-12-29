@@ -6,6 +6,10 @@ The [nine milestones](ETAPPER.md) describe the first playable region. The player
 
 ### Current Mac candidate
 
+[The First Windfall](WORLD_REBUILD_PASS_11.md) at `d911d52` passed the universal archive and local signature checks. [Headless runs](stage2/mac-windfall-20261229.txt) passed for the four starts (39/39), island trade and indoor restart (9/9), flight and spring bridge (4/4) and school discovery (6/6). The host replicated Hettie’s repair to two travellers and preserved the single payment through a restart. The previous server reopened a swimming save after the new host had upgraded a copy at Rose Salt. The Inkwell trade and restore passed with two profiles. Separate physics tests crossed the twelve [strait islands](stage2/inner-strait.png) from both sides, followed the high loop at Bellwether Downs and retraced all three Silent Span roads.
+
+### Earlier candidate · From spring to sea
+
 [From spring to sea](WORLD_REBUILD_PASS_10.md) at `8d70bba` passed the universal archive structure and signature checks. [Recorded routes](stage2/mac-spring-20261229.txt) passed for the four village starts (39/39), the harbour flight and spring bridge (4/4) and the island mill trade, indoor reload and exit (9/9). Separate Rust simulations covered eight complete swims, dry routes along one bank of each stream, twelve new approaches on foot with mounted returns and all 96 new thresholds. The packaged harbour route visits a sky bridge. Review the Reach crossings in a rendered client, measure frame pacing and repeat the four-pillar journey before carrying forward the previous verdict.
 
 ### Earlier candidate · The orange line
