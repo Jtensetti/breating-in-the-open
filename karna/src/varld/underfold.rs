@@ -105,6 +105,19 @@ pub fn deep_sites() -> &'static [DeepSite; 6] {
     }))
 }
 
+// A second trail branches from the Green Lid work lane and loops behind
+// the fungal canopy. Coordinates are relative to the original landmark.
+const LID_LOOP: [Vec2; 6] = [
+    vec2(0., 35.), vec2(22., 47.), vec2(47., 58.),
+    vec2(55., 35.), vec2(28., 22.), vec2(0., 15.),
+];
+
+fn lid_loop_distance(q: Vec2) -> f32 {
+    LID_LOOP.windows(2)
+        .map(|w| super::segavst(q, w[0], w[1]))
+        .fold(f32::INFINITY, f32::min)
+}
+
 // Keep the old harbour and its exits unchanged. The southern branches
 // develop asymmetrical ridges, one sunken bowl and a terraced grove.
 // Local coordinates are derived from the same world addresses as the roads.
@@ -165,13 +178,24 @@ pub(super) fn grade(p: Vec2, original: f32) -> f32 {
         let blend = mjuk(19.,7.,side) * mjuk(-20.,-3.,along) * mjuk(d+65.,d+49.,along);
         return original + (target-original) * blend;
     }
+    // The inner lane still takes precedence where the branch rejoins it.
+    let q = local(p, PORTS[1]);
+    if (0. ..80.).contains(&q.x) && (-5. ..82.).contains(&q.y) {
+        let d = lid_loop_distance(q);
+        let target = heights[1].1 + 4. * mjuk(0., 55., q.x);
+        let blend = mjuk(22., 6., d) * mjuk(12., 22., q.x);
+        return original + (target - original) * blend;
+    }
     original
 }
 
 // Clear fallen growth from the new inhabited paths, without deleting
 // resources anywhere else. Fixed pieces on the route shoulders remain.
 pub(super) fn clear_path(p: Vec2) -> bool {
-    inkwell::cleared(p) || regional_pocket(p) || PORTS.iter().any(|&port| {
+    inkwell::cleared(p) || regional_pocket(p) || {
+        let q = local(p, PORTS[1]);
+        q.x > 0. && q.x < 80. && q.y > -5. && q.y < 82. && lid_loop_distance(q) < 7.
+    } || PORTS.iter().any(|&port| {
         let (a,b) = work_lane(port);
         let f = (b-a).normalize();
         let q = p-a;
@@ -208,6 +232,18 @@ const LID: &[Piece] = &[
     (Glodlok,7.,19.,1.3), (Glodlok,-7.,40.,1.1),
     (Kristall,11.,-12.,0.9), (Kristall,-12.,11.,1.1),
     (Lager,10.,17.,1.),
+];
+
+// The far clearing contains the old spore harvest and a ring of mature
+// fungi. The glade is open from both directions without a quest.
+const LID_GLADE: &[Piece] = &[
+    (Svamptrad, 31., 65., 4.6), (Svamptrad, 48., 73., 5.2),
+    (Svamptrad, 66., 56., 4.1), (Svamptrad, 70., 38., 4.8),
+    (Svamptrad, 49., 18., 3.2), (Svamptrad, 37., 10., 2.5),
+    (Glodlok, 29., 39., 1.3), (Glodlok, 41., 46., 1.4),
+    (Glodlok, 61., 28., 1.2), (Kristall, 40., 35., 1.4),
+    (Kristall, 48., 19., 1.), (Lager, 37., 32., 0.9),
+    (Mur, 38., 16., 0.9), (Sten, 58., 67., 1.3),
 ];
 
 // A former crossing. The walls run beside, never across, the route.
@@ -268,6 +304,13 @@ pub(super) fn add_to(objects: &mut Vec<(bool, Obj)>) {
         for (n, &(kind, x, z, scale)) in pieces.iter().enumerate() {
             place(448 + n as u32, kind, centre + side * x + forward * z,
                   scale, true, yaw);
+        }
+        if i == 1 {
+            // Use a separate range; never renumber the original corridor.
+            for (n, &(kind, x, z, scale)) in LID_GLADE.iter().enumerate() {
+                place(0x280 + n as u32, kind, centre + side * x + forward * z,
+                      scale, true, yaw);
+            }
         }
         // Three irregularly spaced lamps lead from the old port toward
         // the new excursion; the return reads the same lamps backwards.
@@ -373,7 +416,7 @@ mod tests {
         let mut ids: HashSet<_> = old.iter().map(|(_, o)| o.id).collect();
         let mut new = Vec::new();
         add_to(&mut new);
-        assert_eq!(new.len(), 131);
+        assert_eq!(new.len(), 131 + LID_GLADE.len());
         for (below, o) in new {
             assert!(ids.insert(o.id), "Object ID reused: {:?}", o);
             let site = &deep_sites()[((o.id >> 12) & 15) as usize];
