@@ -132,11 +132,16 @@ fn yard(q: Vec2) -> f32 {
     q.distance(LOW_YARD).min(q.distance(HIGH_YARD))
 }
 
+// Include the grazing shelf in recovery and keep roots and boulders off
+// the tether line. Saved Copperjaws keep their original spawn addresses.
+fn pasture(q: Vec2) -> bool {
+    segavst(q, vec2(186., 0.), vec2(202., 2.)) < 12.
+}
 pub(super) fn cleared(p: Vec2) -> bool {
-    local(p).is_some_and(|q| road(q) < 8. || yard(q) < 44.)
+    local(p).is_some_and(|q| road(q) < 8. || yard(q) < 44. || pasture(q))
 }
 pub(super) fn in_yard(p: Vec2) -> bool {
-    local(p).is_some_and(|q| road(q) < 39. || yard(q) < 51.)
+    local(p).is_some_and(|q| road(q) < 39. || yard(q) < 51. || pasture(q))
 }
 
 // Preserve the approach down from Easting. The two yards are broad benches
@@ -144,15 +149,13 @@ pub(super) fn in_yard(p: Vec2) -> bool {
 pub(super) fn grade(p: Vec2, original: f32, start: f32, end: f32) -> f32 {
     let Some(q) = local(p) else { return original };
     let (_, _, length) = frame();
-    let profile = |q: Vec2| {
-        let base = lerp(start, end, (1. + q.y / length).clamp(0., 1.));
-        let rim = 34. * mjuk(12., 254., q.x);
-        let bowl = 27. * mjuk(112., 32., q.distance(LOW_YARD));
-        base + rim - bowl
-    };
-    let mut target = profile(q);
-    target = lerp(target, profile(LOW_YARD), mjuk(64., 43., q.distance(LOW_YARD)));
-    target = lerp(target, profile(HIGH_YARD), mjuk(52., 31., q.distance(HIGH_YARD)));
+    // A continuous saddle between the workbenches. Blending two flat
+    // discs here used to put the entire climb into a twelve metre lip.
+    let approach = lerp(start, end, (1. + q.y / length).clamp(0., 1.));
+    let base = lerp(approach, end, mjuk(8., 85., q.x));
+    let ridge = 15. * mjuk(18., 111., q.x) + 10. * mjuk(165., 212., q.x);
+    let hollow = 12. * mjuk(87., 34., q.distance(LOW_YARD));
+    let target = base + ridge - hollow;
     let edge = mjuk(3., 22., q.x) * mjuk(320., 286., q.x)
         * mjuk(-128., -101., q.y) * mjuk(166., 139., q.y);
     let cut = mjuk(36., 10., road(q)).max(mjuk(59., 44., yard(q)));
@@ -200,6 +203,28 @@ mod tests {
         for p in [low, high].into_iter().chain(herd()) {
             assert!(ar_under(p.y));
             assert_eq!(deep_yard(vec2(p.x,p.z)).map(|s| s.name), Some("The Silent Span"));
+        }
+    }
+}
+
+#[cfg(test)]
+#[test]
+fn workers_can_retrace_the_rim_the_bowl_and_the_saddle() {
+    use crate::{DT, HZ, instans::Rum, kropp::{Indata,Kropp,Lage,MANNISKA,Omgivning,steg}, varld::Varld};
+    let world=Varld::ny();
+    let env=Omgivning {varld:&world,rum:&Rum::Varld,tid:0.,extra:&[],falt:&|_,_|None,borta:&|_| false};
+    for path in [&RIM[..], &LOW_ROAD[..], &CROSSING[..]] {
+        let start=position(path[0]);
+        let mut k=Kropp{pos:Vec3::new(start.x,world.hojd(start.x,start.y,true),start.y),ork:MANNISKA.maxork,..Default::default()};
+        for &q in path.iter().skip(1).chain(path.iter().rev().skip(1)) {
+            let at=position(q);
+            for _ in 0..28*HZ {
+                let d=at-vec2(k.pos.x,k.pos.z);
+                if d.length()<0.45 {break;}
+                steg(&mut k,&MANNISKA,&Indata{dir:d.normalize(),..Default::default()},&env,false,DT);
+                assert_eq!(k.lage,Lage::Mark,"lost footing at {:?} toward {q}",k.pos);
+            }
+            assert!(at.distance(vec2(k.pos.x,k.pos.z))<0.45,"blocked at {:?} toward {q}",k.pos);
         }
     }
 }
