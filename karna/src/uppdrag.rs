@@ -549,7 +549,7 @@ fn katalog() -> Vec<Arbete> {
         &mut v, 36, "Rowan Wicker", "The Long Cell",
         crate::varld::deep_sites()[5].camp,
         "Under the orchard",
-        "Follow the lamps beneath the road to The Roost. The old retaining walls hold a much stranger orchard now. Look at the tall caps, then tell me if you have seen the mill or the mineral bowl on the southern coast.",
+        "Follow the lamps beneath the road to The Roost. The old retaining walls hold a much stranger orchard now. The east walk goes behind the tall caps and comes out beyond the old shelter. Look at the tall caps, then tell me if you have seen the mill or the mineral bowl on the southern coast.",
         "Then the old path can carry travellers again. I'll leave the hearth lit for them.",
         vec![Bevittna(DeepSite(5)), Antingen(DeepSite(3), DeepSite(4))], 42, Sak::Frostglas,
     );
