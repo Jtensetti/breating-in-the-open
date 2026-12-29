@@ -113,7 +113,7 @@ pub(super) const FIREWOOD: Vec2 = vec2(22., -110.);
 
 // The bleached wool road follows the eastern shoulder. A lower lane
 // cuts back to the old Fold rather than forcing a return over the crest.
-const BLEACHED: [Vec2; 8] = [
+pub(super) const BLEACHED: [Vec2; 8] = [
     vec2(70., -18.),
     vec2(86., -30.),
     vec2(87., -48.),
@@ -123,7 +123,7 @@ const BLEACHED: [Vec2; 8] = [
     vec2(58., -107.),
     vec2(39., -91.),
 ];
-const LOW_LANE: [Vec2; 5] = [
+pub(super) const LOW_LANE: [Vec2; 5] = [
     vec2(85., -66.),
     vec2(75., -58.),
     vec2(66., -69.),

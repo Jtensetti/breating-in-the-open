@@ -669,3 +669,54 @@ fn tally_rest_is_a_walkable_return_road_from_the_southern_landing() {
     assert!(pilot.body.pos.distance(landing) < 0.2);
     assert!(pilot.stats.horizontal > 685. && pilot.stats.impact < 5.);
 }
+
+#[test]
+fn white_fleece_is_a_two_way_walk_between_the_drove_and_the_old_fold() {
+    use super::downs::{BLEACHED, DOWNS, DROVE, FOLD, LOW_LANE};
+    use crate::varld::{o_relief, rescue, sky_houses::FLOOR};
+
+    let (x, z, y, _) = OAR[DOWNS];
+    let at = |q: Vec2| vec3(x + q.x, y + o_relief(DOWNS, q), z + q.y);
+    let mut pilot = Journey::new();
+    pilot.body.pos = landning(DOWNS);
+    for &q in &DROVE[3..6] {
+        pilot.walk(DOWNS, at(q));
+    }
+    let entry = pilot.stats.horizontal;
+    for &q in &BLEACHED {
+        pilot.hike(DOWNS, at(q));
+        if q == BLEACHED[4] {
+            let fork = &rescue::sites()[1];
+            let eye = Vec3::Y * 1.45;
+            let face = fork.pos + fork.facing() * (fork.radius + 0.06);
+            assert!(pilot.environment().fri_sikt(pilot.body.pos + eye, face + Vec3::Y));
+            pilot.hike(DOWNS, fork.approach);
+            let site = rescue::readable(pilot.body.pos, |a, b| pilot.environment().fri_sikt(a, b));
+            assert_eq!(site.unwrap().event, fork.event);
+            pilot.hike(DOWNS, at(q));
+        }
+    }
+    // Visit the cottage on the way back from the ridge via the lower lane.
+    pilot.hike(DOWNS, at(FOLD[8]));
+    for &q in LOW_LANE.iter().rev() {
+        pilot.hike(DOWNS, at(q));
+        if q == LOW_LANE[2] {
+            let cottage = vec2(69., -85.);
+            let door = cottage - cottage.normalize() * 4.5;
+            pilot.hike(DOWNS, at(door));
+            pilot.hike(DOWNS, at(cottage));
+            assert!((pilot.body.pos.y - at(cottage).y - FLOOR * 1.12).abs() < 0.02);
+            pilot.hike(DOWNS, at(door));
+            pilot.hike(DOWNS, at(q));
+        }
+    }
+    // Opposite direction on the same body, without a jump or lost footing.
+    for &q in LOW_LANE[1..].iter().chain(BLEACHED.iter().rev()) {
+        pilot.hike(DOWNS, at(q));
+    }
+    assert!(pilot.stats.horizontal - entry > 350.);
+    assert!(pilot.stats.impact < 5.);
+    for &q in DROVE[3..6].iter().rev() {
+        pilot.walk(DOWNS, at(q));
+    }
+}

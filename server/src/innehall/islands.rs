@@ -86,7 +86,7 @@ fn landmarks(i: usize) -> &'static [Obj] {
                     .copied()
                     .filter(|o| {
                         // Upper terrace buildings are as real as the ones in the valley.
-                        ((o.pos.y - y).abs() < 15. || i == LOOM && o.pos.y >= y)
+                        ((o.pos.y - y).abs() < 15. || matches!(i, LOOM | DOWNS) && o.pos.y >= y)
                             && xz(o.pos).distance_squared(vec2(x, z)) < (r + 3.).powi(2)
                     })
                     .collect()
@@ -124,6 +124,7 @@ impl Yard {
             .map(|a| a.pos)
             .chain(hissar().into_iter().map(|(p, _, _)| p))
             .chain([karna::uppdrag::oplats(i as u8)])
+            .chain(rescue::sites().iter().map(|site| site.pos))
         {
             if (p.y - y).abs() < 14. && xz(p).distance(vec2(x, z)) < r + 4. {
                 obstacles.push(Hinder::cyl(p.x, p.z, 3.2, 0., 0.));
@@ -317,7 +318,9 @@ fn routes(i: usize) -> &'static [Round] {
             yard.add(story.wildlife, vec2(-58., 68.));
             // Never assign the new voice to an older round if a site
             // could not be placed. The new rounds are strictly appended.
-            if yard.routes.len() == 7 && yard.add(Sort::Folk, vec2(76., -83.)) {
+            // Walk down from the cottage without crossing the hanging
+            // wool. The visitor needs space to inspect it separately.
+            if yard.routes.len() == 7 && yard.add(Sort::Folk, vec2(76., -78.)) {
                 yard.add(story.wildlife, vec2(61., -84.));
                 yard.add(story.wildlife, vec2(60., -112.));
             }

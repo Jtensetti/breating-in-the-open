@@ -5,7 +5,7 @@ use karna::{
     data::Sak,
     session::Session,
     uppdrag::{Spar::*, *},
-    varld::{YTTRE, hissar, rivers, school, wards},
+    varld::{YTTRE, hissar, rescue, rivers, school, wards},
     vec3,
 };
 use serde_json::{Value, json};
@@ -155,6 +155,9 @@ pub(super) fn lista(s: &Session) -> String {
 pub(super) fn notes(s: &Session) -> String {
     let seen = |event| s.journal.minnen.contains(&event);
     let mut notes = Vec::new();
+    if let Some(entry) = rescue_note(&s.journal) {
+        notes.push(("Three pulls", entry));
+    }
     for (event, title, detail) in [
         (GateRail, "Under the school rail", "When the bell rings, count the children. When it stops, count them again. A brass screw is missing from the third pair."),
         (SchoolSeat, "The ferryman’s chair", "The cast from The Drowned Bells shows twenty-eight small places. A coil of rope sits under the only chair wide enough for a man. The third pair of screws has a gap."),
@@ -238,6 +241,25 @@ pub(super) fn notes(s: &Session) -> String {
     serde_json::to_string(&notes).unwrap()
 }
 
+// A single page, even when the last piece found was the first call for help.
+fn rescue_note(journal: &Journal) -> Option<String> {
+    let mask = rescue::mask(journal);
+    if mask == 0 {
+        return None;
+    }
+    if mask == 7 {
+        return Some("A Copperjaw went after the salt in Tom’s mitten. Each bite tugged Mara’s wool. Three pulls brought the Crow’s Rest sled back down for Hobb.".into());
+    }
+    let pieces = [
+        "Crow’s Rest. Three pulls call the sled back. The red mitten is stiff with salt.",
+        "White Fleece. Mara spliced a mitten to the line so a numb hand could still pull.",
+        "Green Lid. Copperjaw teeth went through the cuff. Hobb’s hands were pinned under the reel.",
+    ];
+    Some(pieces.iter().enumerate()
+        .filter_map(|(i, line)| (mask & (1 << i) != 0).then_some(*line))
+        .collect::<Vec<_>>().join(" "))
+}
+
 // Build a single account in geographical order, even after an upstream trip.
 // An unfinished survey reveals only what the traveller has actually seen.
 fn river_note(r: &rivers::River, journal: &Journal) -> Option<String> {
@@ -278,6 +300,26 @@ fn river_note(r: &rivers::River, journal: &Journal) -> Option<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn rescue_notes_reveal_only_inspected_evidence_until_the_last_piece() {
+        for order in [[0,1,2], [0,2,1], [1,0,2], [1,2,0], [2,0,1], [2,1,0]] {
+            let mut j = Journal::default();
+            assert!(rescue_note(&j).is_none());
+            for (step, &i) in order.iter().enumerate() {
+                let event = rescue::sites()[i].event;
+                assert!(j.se(event));
+                assert!(!j.se(event));
+                let note = rescue_note(&j).unwrap();
+                assert_eq!(note.contains("brought"), step == 2);
+                if step < 2 {
+                    for (n, place) in ["Crow’s Rest", "White Fleece", "Green Lid"].iter().enumerate() {
+                        assert_eq!(note.contains(place), order[..=step].contains(&n));
+                    }
+                }
+            }
+        }
+    }
 
     #[test]
     fn saddle_bearings_and_returning_visitors_use_their_own_records() {

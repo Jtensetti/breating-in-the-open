@@ -286,3 +286,57 @@ fn drovers_follow_the_lamps_to_two_brindlehorns_on_the_lee_side() {
         TillKlient::Tal { vem, nyckel } if vem == "Nell" && nyckel == "downs_lamp"
     )));
 }
+
+#[test]
+fn white_fleece_has_its_own_speaker_and_two_live_brindlehorns() {
+    let (x, z, _, _) = OAR[DOWNS];
+    let rounds = routes(DOWNS);
+    let centre = vec2(x, z);
+    // The first seven ids belong to existing saves. More residents can
+    // follow these ten without renumbering Nell, Mara or either herd.
+    const FIRST_ID: u64 = 0x8002_0000_0000_b100;
+    for (slot, kind) in [
+        Sort::Folk, Sort::Ragbock, Sort::Ragbock, Sort::Folk, Sort::Folk,
+        Sort::Ragbock, Sort::Ragbock, Sort::Folk, Sort::Ragbock, Sort::Ragbock,
+    ].into_iter().enumerate() {
+        let path = rounds[slot];
+        assert_eq!(path.sort, kind);
+        let mut homes = Vec::new();
+        populate(Cell::vid(0, path.start), &mut homes);
+        let key = FIRST_ID + slot as u64;
+        assert_eq!(id(DOWNS, slot), key);
+        let home = homes.iter().find(|h| h.id == key).unwrap();
+        assert_eq!(home.sort, kind);
+        assert_eq!(night_keeper(key), slot == 4);
+        assert_eq!(fleece_keeper(key), slot == 7);
+    }
+
+    let tower = centre + vec2(99., -77.);
+    assert!(landmarks(DOWNS).iter().any(|o|
+        o.sort == Objekt::Torn && xz(o.pos).distance(tower) < 0.01
+    ));
+    let wool = xz(rescue::sites()[1].pos);
+    let pasture = [vec2(76., -78.), vec2(61., -84.), vec2(60., -112.)];
+    for (path, site) in rounds[7..10].iter().zip(pasture) {
+        assert!((xz(path.start) - centre).distance(site) < 6., "{path:?}");
+        assert!((xz(path.end) - centre).distance(site) < 14., "{path:?}");
+        assert!(path.nearest(wool).distance(wool) > 4., "{path:?}");
+    }
+    let keeper = rounds[7];
+    assert_eq!(keeper.start, surface(DOWNS, vec2(76., -78.)));
+    assert_eq!(keeper.end, surface(DOWNS, vec2(84., -78.)));
+    let mut sim = Sim::ny(1);
+    let mara = spawn(&mut sim, DOWNS, 7);
+    for slot in 8..10 {
+        let animal = spawn(&mut sim, DOWNS, slot);
+        assert_eq!(sim.v[sim.ix[&animal]].sort, Sort::Ragbock);
+    }
+    let pos = sim.v[sim.ix[&mara]].k.pos;
+    assert_eq!(sim.v[sim.ix[&mara]].stat.namn, "Mara Selvedge");
+    visitor(&mut sim, pos + Vec3::X);
+    sim.v[sim.ix[&7]].ind.knappar = knapp::ANVAND;
+    sim.steg();
+    assert!(sim.till.iter().any(|(id, msg)| *id == 7 && matches!(msg,
+        TillKlient::Tal { vem, nyckel } if vem == "Mara Selvedge" && nyckel == "white_fleece"
+    )));
+}

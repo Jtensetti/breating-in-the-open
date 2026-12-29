@@ -27,6 +27,7 @@ pub use underfold::{inkwell, green_lid, buried_mill, silent_span};
 pub use inkwell::deep_water;
 pub use underfold::{DeepSite, deep_sites, deep_yard, orchard_path, RegionalLift, regional_lifts, cell_west_resident, cell_west_herd, cell_west_firebox};
 pub mod roadside;
+pub mod rescue;
 pub mod foundry;
 pub mod school;
 pub use ytter::{Ort, STIG as INLAND_TRAIL, YTTRE, bygd, jordbygd};

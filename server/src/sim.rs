@@ -771,8 +771,17 @@ impl Sim {
             let d = x.s.pos.distance(p) - x.s.sort.def().r;
             let nere = x.s.flaggor >> bitar::LAGE & 7 == Lage::Nere as u16;
             let ok = match x.s.sort { Sort::Kista | Sort::Fro => d < 2.0 && x.s.hp > 0.0, Sort::Ledare | Sort::Folk => d < 2.6, Sort::Urandan => d < 3.6 && x.s.flaggor & flagga::STEL != 0, Sort::Spelare | Sort::Foljare => d < 2.4 && (nere || x.s.stat.rider.is_some_and(|r| r.def().rid.is_some_and(|r| r.platser > 1))), q => d < 2.8 && q.def().rid.is_some() && x.s.hp > 0.0 };
-            if ok && bast.is_none_or(|b| d < b.0) { bast = Some((d, x.s.id, x.s.sort, nere, x.s.flaggor)); }
+            if ok && bast.is_none_or(|b| if nere == b.3 { d < b.0 } else { nere }) { bast = Some((d, x.s.id, x.s.sort, nere, x.s.flaggor)); }
         });
+        if e.on_foot(s) && !bast.is_some_and(|b| b.3)
+            && let Some(site) = rescue::readable(p, |a, b| self.med(e.rum, p, |o| o.fri_sikt(a, b))) {
+            if !s.sedda.contains(&site.event) {
+                s.sedda.push(site.event);
+                self.op.push(Op::Minne { id: e.id, spar: site.event });
+            }
+            self.till.push((e.id, TillKlient::Tal { vem: site.name.into(), nyckel: site.key.into() }));
+            return;
+        }
         if !bast.is_some_and(|b| b.3) && e.ind.knappar & SLAPPER == 0
             && let Some(m) = self.rum.get_mut(&e.rum).and_then(|r| r.mote.as_mut())
             && let Some(g) = m.grepp(e.id, p) {

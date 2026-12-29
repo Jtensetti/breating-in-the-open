@@ -209,3 +209,5 @@ mod school;
 mod waterline;
 
 mod saddle;
+
+mod rescue;

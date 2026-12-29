@@ -2,6 +2,12 @@
 
 Working decision, 28 December 2026. The stages govern what is prioritised in development. [GOAL](GOAL.md), the [ownership promises](AGANDE.md) and the [experience tests](EXPERIENCE_CONTRACTS.md) still apply. Stage 2 uses author feedback and independent development playthroughs. Run the game, inspect the results and iterate without waiting for a test panel. Record automated input separately from free exploration. The wider release studies in GOAL have their own results.
 
+## How one place moves through the stages
+
+Lore starts with the first road. The [Still Accord](LORE.md) explains why a shepherd above the clouds, a sled crew in Skeld and a keeper below ground remember the same rescue. In stage 2 a traveller can walk up to the evidence, inspect it in any order and hear each witness. In stage 3 we ask how choices affect those people, including a companion who arrives later. In stage 4 we check whether the cloth catches the eye in fog and whether the witness can be recognised by movement and dress. In stage 5 the same story and its separate readers must survive an upgrade or a move to a private host.
+
+The nine milestones below set the finish line for stage 2. They require a playable first region with working physics, chemistry, encounters, inhabitants and stories across the three layers. The rest of the continent can keep growing. Completing every dungeon, raid and boss belongs to stage 3. We can work on later stages while the first region is still in review.
+
 ## Stage 2 · A world to travel in
 
 A new traveller should be able to stay among the islands, trade or set off on foot without first completing a story. It should pay to recognise a wind, a workshop and the face of the person who works there.

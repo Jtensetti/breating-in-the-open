@@ -110,6 +110,13 @@ impl Omgivning<'_> {
         ut.clear();
         match self.rum {
             Rum::Varld => {
+                for site in rescue::sites() {
+                    let q = site.pos;
+                    if (p - q).with_y(0.).length_squared() < (r + site.radius).powi(2) {
+                        ut.push(Hinder { klattra: false,
+                            ..Hinder::cyl(q.x, q.z, site.radius, q.y - 0.35, q.y + site.height) });
+                    }
+                }
                 if ar_under(p.y) && vec2(p.x, p.z).distance_squared(NEDRE) <= (VALV_R + r).powi(2) {
                     ut.push(Hinder { klattra: false, ..Hinder::cyl(NEDRE.x, NEDRE.y, VALV_R, -590., -588.) });
                 }
@@ -400,7 +407,7 @@ fn steg_inre(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, 
                 k.vel.y = (k.vel.y - G * dt).max(-42.0);
             }
         }
-    } else { plan *= (-8.0 * dt).exp(); k.vel.y -= G * dt; }
+    } else { plan *= (-8.0 * dt).exp(); k.vel.y = (k.vel.y - G * dt).max(-42.0); }
 
     k.ork -= kostnad * f.orkfaktor * dt;
     if kostnad == 0.0 && matches!(k.lage, Lage::Mark | Lage::Surf | Lage::Nere) {
@@ -409,7 +416,15 @@ fn steg_inre(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, 
         k.ork = (k.ork + recovery * dt).min(f.maxork);
     }
     if k.ork <= 0.0 { k.ork = 0.0; if k.trott <= 0.0 { k.trott = 1.3; } }
-    if last { plan *= (-6.0 * dt).exp(); if !pa && !matches!(k.lage, Lage::Sim) { k.lage = Lage::Luft; k.vel.y = (k.vel.y - G * dt * 0.3).max(-42.0); } }
+    if last {
+        plan *= (-6.0 * dt).exp();
+        // A downed body already takes gravity above. Keep its rescue state
+        // through contact with the floor so nearby players can still help.
+        if !pa && !matches!(k.lage, Lage::Sim | Lage::Nere) {
+            k.lage = Lage::Luft;
+            k.vel.y = (k.vel.y - G * dt * 0.3).max(-42.0);
+        }
+    }
     if dir != Vec2::ZERO { k.yaw = dir.x.atan2(dir.y); }
 
     // Flytta

@@ -7,7 +7,7 @@ import sys
 import tempfile
 import unittest
 
-from prova_macos import CASES, EXPEDITIONS, PROV, RESMAL, godkant, hel_resa, langkorning, routes
+from prova_macos import CASES, EXPEDITIONS, PROV, RESMAL, WOOL, godkant, hel_resa, langkorning, routes
 
 
 class Provlogg(unittest.TestCase):
@@ -36,6 +36,15 @@ class Provlogg(unittest.TestCase):
             self.assertFalse(godkant("crew", report.replace(line, "something else")))
         self.assertFalse(godkant("crew", report.replace("11", "12")))
         self.assertFalse(godkant("crew", "lost connection\n" + report))
+
+    def test_wool_requires_a_fresh_read_and_a_real_return(self):
+        def report(lines):
+            return "".join(f"  ok  {line}\n" for line in lines) + "WOOL DONE: 7 of 7 checks\n"
+
+        self.assertTrue(godkant("wool", report(WOOL)))
+        self.assertFalse(godkant("wool", report(WOOL[:-1])))
+        self.assertFalse(godkant("wool", report(WOOL[::-1])))
+        self.assertFalse(godkant("wool", "lost connection\n" + report(WOOL)))
 
     def test_pace_needs_real_measurements_and_recovery(self):
         labels = ["unpledged arrival at Old Kettle", "walk steady speed",

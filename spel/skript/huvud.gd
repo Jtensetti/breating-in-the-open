@@ -11,6 +11,8 @@ var wind_sails := preload("res://skript/wind_sails.gd").new()
 var shade := preload("res://skript/market_shade.gd").new()
 var commons_wildlife := preload("res://skript/commons_wildlife.gd").new()
 var crossings := preload("res://skript/crossings.gd").new()
+var rescue_lines := preload("res://skript/rescue_lines.gd").new()
+var rescue_seen := 0
 var wards := preload("res://skript/wards.gd").new()
 var yards := preload("res://skript/yards.gd").new()
 var yard_family := preload("res://skript/yard_family.gd").new()
@@ -117,7 +119,7 @@ func _ready() -> void:
 	add_child(worksites)
 	add_child(picnic)
 	add_child(commons_wildlife)
-	for site in [wind_sails, shade, orange_line, waterline, crossings, wards, yards, yard_family, river_shoal]:
+	for site in [wind_sails, shade, orange_line, waterline, crossings, wards, rescue_lines, yards, yard_family, river_shoal]:
 		add_child(site)
 		site.setup(tabeller.atlas)
 	add_child(sodra)
@@ -357,6 +359,7 @@ func _process(dt: float) -> void:
 	commons_wildlife.update(self, p, dt)
 	crossings.step(outdoors, p)
 	wards.step(dt, outdoors, p, still, varld)
+	rescue_lines.step(dt, outdoors, p, still, rescue_seen, _day_fraction(tid) * 24.0)
 	yards.step(outdoors,p)
 	yard_family.step(dt, outdoors, p, still, forut, knappar, varld)
 	gard.steg(dt,outdoors,p,tid,vind)
@@ -418,6 +421,7 @@ func _forbindelse(dt: float) -> void:
 	var f := varld.fas()
 	if f == 3 and not inne and varld.jag().maxhp > 0.0:
 		inne = true
+		rescue_seen = varld.rescue_mask()
 		menyer.start_origin = 0
 		meny_kamera = false
 		yaw = 3.005
@@ -457,7 +461,10 @@ func _handelse(h: Dictionary) -> void:
 		"sag": hud.sag(h.nyckel, h.arg)
 		"tal":
 			var namn := str(h.nyckel)
-			if namn.begins_with("neighbour_"):
+			var reply := rescue_lines.reply(namn, rescue_seen)
+			if not reply.is_empty():
+				hud.tal(h.vem, Text.t(reply))
+			elif namn.begins_with("neighbour_"):
 				# The physical result counts even before accepting the job.
 				var home := int(namn.get_slice("_", 1))
 				var line := namn + "_after" if varld.worksite_done(home) else namn
@@ -468,6 +475,7 @@ func _handelse(h: Dictionary) -> void:
 				menyer.arbetsrad(int(namn.get_slice("_",1)),namn.begins_with("tack_"),h.vem)
 			else: hud.tal(h.vem, Text.t(namn))
 		"journal":
+			rescue_seen = varld.rescue_mask()
 			if menyer.skarm == "flikar" and menyer.flik == "journal": menyer._fyll()
 		"chatt": hud.chatt(h)
 		"marknad": menyer.marknad(JSON.parse_string(h.json))
@@ -539,9 +547,12 @@ func _kamera(dt: float) -> void:
 	var vf := lerpf(62.,55.,smoothstep(185.,310.,p.y)) + clampf((fart - 6.0) * 0.8, 0.0, 13.0) * (0.0 if Val.v.mindre_rorelse else 1.0)
 	fov = lerpf(fov, vf, 1.0 - exp(-dt * 4.0))
 	kam.fov = fov
+func _day_fraction(tid: float) -> float:
+	return fposmod(tid / 1440.0 + 0.36, 1.0) if klocka < 0.0 else klocka
+
 func _ljussatt(dt: float) -> void:
 	var tid := varld.tid()
-	var kl := fposmod(tid / 1440.0 + 0.36, 1.0) if klocka < 0.0 else klocka   # 0 = midnatt, 0.5 = mitt på dagen
+	var kl := _day_fraction(tid)   # 0 = midnatt, 0.5 = mitt på dagen
 	var j := forut
 	var p: Vector3 = varld.pos() if inne else (kam.position if fast_kamera.size() == 2 else Vector3(112, 333, 318))
 	var under: bool = p.y < -300.0 and j.get("mall", -1) < 0

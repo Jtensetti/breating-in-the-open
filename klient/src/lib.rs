@@ -214,6 +214,9 @@ impl Varldsvy {
         (0..4).contains(&i) && self.s.as_ref().is_some_and(|s|
             s.journal.minnen.contains(&karna::uppdrag::Spar::Worksite(i as u8)))
     }
+    #[func] fn rescue_mask(&self) -> i32 {
+        self.s.as_ref().map_or(0, |s| i32::from(rescue::mask(&s.journal)))
+    }
     #[func] fn field_notes(&self) -> GString {
         self.s.as_ref().map_or_else(||GString::from("[]"), |s| GString::from(arbete::notes(s).as_str()))
     }
@@ -292,9 +295,17 @@ impl Varldsvy {
         // The server dismounts before considering a door, person or entrance.
         if self.jag.rider.is_some() { return varray!["kliv_av", "", -1]; }
         let p = self.jag.kropp.pos; let mut b: Option<(f32, String, String, i32)> = None;
-        let mut prova = |d: f32, k: &str, n: String, x: i32| if b.as_ref().is_none_or(|b| d < b.0) { b = Some((d, k.into(), n, x)); };
+        let mut prova = |d: f32, k: &str, n: String, x: i32| {
+            if b.as_ref().is_none_or(|b| match (k == "hjalp_upp", b.1 == "hjalp_upp") {
+                (true, false) => true,
+                (false, true) => false,
+                _ => d < b.0,
+            }) {
+                b = Some((d, k.into(), n, x));
+            }
+        };
         for g in s.andra.values() { let d = g.r.pos.distance(p) - g.ser.sort.def().r; let n = || if g.ser.namn.is_empty() { String::new() } else { g.ser.namn.clone() }; let so = g.ser.sort; if g.r.hp <= 0.0 && g.r.lage() != Lage::Nere { continue; }
-            match so { Sort::Kista if d < 2.0 => prova(d, "oppna", n(), so as i32), Sort::Fro if d < 2.0 => prova(d, "ta_suck", n(), so as i32), Sort::Ledare | Sort::Folk if d < 2.4 => prova(d, "prata", n(), so as i32), Sort::Urandan if d < 3.6 && g.r.flaggor & flagga::STEL != 0 => prova(d, "klattra_upp", n(), so as i32), Sort::Spelare | Sort::Foljare if d < 2.2 && g.r.lage() == Lage::Nere => prova(d, "hjalp_upp", n(), so as i32), q if d < 2.6 && q.def().rid.is_some() && !matches!(q, Sort::Urandan) => prova(d, "rid", n(), so as i32), _ => {} } }
+            match so { Sort::Kista if d < 2.0 => prova(d, "oppna", n(), so as i32), Sort::Fro if d < 2.0 => prova(d, "ta_suck", n(), so as i32), Sort::Ledare | Sort::Folk if d < 2.4 => prova(d, "prata", n(), so as i32), Sort::Urandan if d < 3.6 && g.r.flaggor & flagga::STEL != 0 => prova(d, "klattra_upp", n(), so as i32), Sort::Spelare | Sort::Foljare if d < 2.4 && g.r.lage() == Lage::Nere => prova(d, "hjalp_upp", n(), so as i32), q if d < 2.6 && q.def().rid.is_some() && !matches!(q, Sort::Urandan) => prova(d, "rid", n(), so as i32), _ => {} } }
         if s.mall.is_none() && self.jag.fast==0 {
             if self.jag.kropp.lage == Lage::Mark {
                 if let Some(lot)=wards::door_at(p) {
@@ -310,6 +321,13 @@ impl Varldsvy {
                         5|6 => return varray!["ward_cook",lot.name(),-1],
                         _ => {}
                     }
+                }
+                if self.jag.hp > 0. && self.jag.nere <= 0. && !self.jag.st.last()
+                    && b.as_ref().is_none_or(|b| b.1 != "hjalp_upp")
+                    && let Some(site) = rescue::readable(p, |a, b| {
+                        s.omgivning(&[], &|_, _| None, &|id| s.borta.contains(&id)).fri_sikt(a, b)
+                    }) {
+                    return varray!["read_signal", site.name, -1];
                 }
             }
             if let Some((key,mal))=hiss(p) {
@@ -1084,6 +1102,9 @@ fn kartografi() -> VarDictionary {
         };
         varray![gate.theme as i32, root(-1.), root(1.)].to_variant()
     }).collect();
+    let rescue_lines: VarArray = rescue::sites().iter().map(|site| {
+        varray![v3(site.pos), v3(site.facing())].to_variant()
+    }).collect();
     let ward_centres: VarArray = wards::all().iter().map(|w|v3(w.point(0.,0.)).to_variant()).collect();
     let estates:VarArray=wards::estates().iter().map(|lots|{
         let cluster:VarArray=lots.iter().map(|l|{
@@ -1143,6 +1164,7 @@ fn kartografi() -> VarDictionary {
     vdict! {
         "reach_places" => &places, "ward_centres" => &ward_centres, "estates" => &estates,
         "banks" => &banks, "waterlines" => &waterlines, "yards" => &yards, "loom_shelf" => v3(ledge),
+        "rescue_lines" => &rescue_lines,
         "bridle_posts" => &reins, "crossings" => &crossings, "chart_details" => &details, "streams" => &streams,
         "shoal" => v3(pool), "sounder" => v3(inkwell::sounder()), "reef_roots" => &roots, "ford_marks" => &marks,
         "kust" => &kust, "oar" => &oar, "leder" => &leder, "deep_sites" => &deep, "regional_lifts" => &lifts,

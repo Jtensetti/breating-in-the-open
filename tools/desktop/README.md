@@ -132,6 +132,8 @@ godot --path spel -- coast foundry rolling
 
 The report at the end separates game loop intervals from completed draws. Gaps over 100 ms include the window focus when work resumes. A hidden window can suppress presentation. Keep unavailable legs out of frame statistics and investigate stalls against both clocks. A post-draw interval includes waiting and scheduling as well as rendering.
 
+The optional `--route wool` package test creates an unpledged traveller at Crow’s Rest. It walks to the rescue post via the stable road, inspects it twice, restarts the local world and checks the lamp and the single journal page. The two-reader test in [wayside](../../server/tests/wayside/relay.rs) covers the other layers and a restored host.
+
 The optional `--route crew` package test starts a new traveller at Old Kettle. It follows the four workers, uses Talk once per person, checks the actual words and the journal after each meeting, then walks into The Bellfoundry. It also runs with `--all`.
 
 ### Record the trip in either direction

@@ -25,6 +25,7 @@ func _ready() -> void:
 		"islander": _islander.call_deferred()
 		"arbete": arbete.call_deferred()
 		"origins": origins.call_deferred()
+		"wool": wool.call_deferred()
 		"lek": lek.call_deferred()
 		"norr": norr.call_deferred()
 		"titta": titta.call_deferred()
@@ -741,7 +742,70 @@ func _solve_home(i: int, centre: Vector3, elder: Vector3) -> void:
 	await _walk_square(elder,1.5)
 	await _verktygstryck("anvand",i)
 	await _val(_jobb(i).lon)
+	# A personal receipt and a shared lantern arrive on different updates.
+	# Wait for both, without submitting a second claim.
+	var due := Time.get_ticks_msec() + 3000
+	while spel.inne and Time.get_ticks_msec() < due:
+		var job := _jobb(i)
+		if job.get("klar",false) and job.get("tand",false) and not job.get("aktiv",true):
+			break
+		await get_tree().process_frame
 	krav("resident settles the debt", _jobb(i).klar and _jobb(i).tand and not _jobb(i).aktiv)
+
+func _runner_pages() -> int:
+	var pages: Array = JSON.parse_string(spel.varld.field_notes())
+	return pages.filter(func(page): return page[0] == "Three pulls").size()
+
+func _runner_lit() -> bool:
+	if spel.rescue_lines.get_child_count() != 1: return false
+	var lamp := spel.rescue_lines.get_child(0) as MeshInstance3D
+	var paint := lamp.mesh.surface_get_material(0) as ShaderMaterial
+	return float(paint.get_shader_parameter("wick")) > 0.0
+
+func _inspect_runner() -> void:
+	var previous: float = spel.hud.pratare[2]
+	tryck("anvand", true)
+	Input.flush_buffered_events()
+	await get_tree().process_frame
+	await vanta(0.13)
+	tryck("anvand", false)
+	Input.flush_buffered_events()
+	var due := Time.get_ticks_msec() + 3000
+	while spel.inne and Time.get_ticks_msec() < due:
+		if spel.rescue_seen == 1 and spel.hud.pratare[2] > maxf(0.0,previous): return
+		await get_tree().process_frame
+
+func wool() -> void:
+	start_ms = Time.get_ticks_msec()
+	tempo = 1.0
+	await _choose_origin(3)
+	await borja("Rowan")
+	await vanta(1.7)
+	var reader := int(spel.forut.id)
+	krav("new reader at Crow’s Rest", platt(spel.varld.pos(),Vector3(4,10,-562)) < 2.0 and spel.rescue_seen == 0)
+	var first: Array = spel.tabeller.atlas.rescue_lines[0]
+	var post: Vector3 = first[0]
+	var lane: Vector3 = first[1]
+	await _walk_square(Vector3(-12,10,-570))
+	await _walk_square(post + lane * 3.4)
+	await _walk_square(post + lane * 1.65,0.5)
+	var action: Array = spel.varld.anvand_nu()
+	krav("approach alone leaves the lamp dark", spel.rescue_seen == 0 and not _runner_lit() and not action.is_empty() and action[0] == "read_signal")
+	await bild("white_wool")
+	await _inspect_runner()
+	krav("one press reads the runner", spel.rescue_seen == 1 and _runner_lit() and spel.hud.pratare[1] == Text.t("wool_runner"))
+	krav("only local evidence in field notes", _runner_pages() == 1 and not spel.varld.field_notes().contains("Mara spliced"))
+	krav("no pledge or assignment", not spel.mer.valt and not _jobb(2).aktiv and spel.hud.riktmarke.is_empty())
+	await vanta(0.8)
+	var left: float = spel.hud.pratare[2]
+	await _inspect_runner()
+	krav("a second look without a duplicate page", _runner_pages() == 1 and spel.hud.pratare[2] > left)
+	spel.lamna_varlden()
+	await borja("Rowan")
+	await vanta(1.5)
+	krav("the same reader keeps the light after restart", int(spel.forut.id) == reader and spel.rescue_seen == 1 and _runner_lit() and _runner_pages() == 1)
+	print("WOOL %s: %d of %d checks" % ["DONE" if antal_fel == 0 else "FAILED",antal_krav-antal_fel,antal_krav])
+	spel.avsluta(0 if antal_fel == 0 else 1)
 
 func origins() -> void:
 	start_ms = Time.get_ticks_msec()
