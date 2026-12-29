@@ -1,0 +1,107 @@
+use super::{freight::walk, hall, spelare};
+use crate::{
+    innehall::{befolkning, ny_bo},
+    ipc::{Cell, Op},
+    sim::Sim,
+};
+use karna::{
+    data::Sort,
+    kropp::knapp,
+    proto::TillKlient,
+    uppdrag::Spar,
+    varld::{hojd, hojd_under, inkwell, school},
+    vec2, vec3,
+};
+
+fn seen(s: &Sim, event: Spar) -> usize {
+    s.op.iter()
+        .filter(|op| matches!(op,Op::Minne{id:7,spar} if *spar==event))
+        .count()
+}
+
+#[test]
+fn school_walk_the_flooded_aisle_from_the_gallery_and_return() {
+    for side in [-1., 1.] {
+        let mut s = Sim::ny(1);
+        let rim = inkwell::position(55., -39.);
+        s.lagg_till(spelare(vec3(rim.x, hojd_under(rim.x, rim.y), rim.y), true));
+        let go = |sim: &mut Sim, x, z| {
+            let p = school::hall(x, z);
+            walk(sim, vec2(p.x, p.z), "flooded school");
+        };
+        go(&mut s, 0., -7.);
+        go(&mut s, 0., -3.);
+        assert_eq!(seen(&s, Spar::SchoolSeat) + seen(&s, Spar::BellRope), 0);
+        let (first, second) = if side > 0. {
+            (Spar::BellRope, Spar::SchoolSeat)
+        } else {
+            (Spar::SchoolSeat, Spar::BellRope)
+        };
+        for (dir, event) in [(side, first), (-side, second)] {
+            go(&mut s, dir * 2.15, if dir > 0. { 0. } else { 0.98 });
+            assert_eq!(seen(&s, event), 1);
+            assert!(s.v[0].k.pos.y < inkwell::level());
+            assert!(s.v[0].k.pos.y > inkwell::level() - 0.59);
+            if event == first {
+                assert_eq!(seen(&s, second), 0);
+            }
+            go(&mut s, 0., 0.);
+        }
+        go(&mut s, 0., -5.);
+        walk(&mut s, rim, "return to the gallery");
+        assert_eq!(seen(&s, Spar::GateRail), 0);
+        assert!(s.v[0].k.pos.y > inkwell::level());
+    }
+}
+
+#[test]
+fn school_observations_require_feet_on_the_ground_and_precede_the_job() {
+    let mut s = Sim::ny(1);
+    s.lagg_till(spelare(school::GATE + vec3(0., 6., 1.), false));
+    hall(&mut s, 0, 9);
+    assert_eq!(seen(&s, Spar::GateRail), 0);
+    hall(&mut s, 0, 60);
+    assert_eq!(seen(&s, Spar::GateRail), 1);
+    assert_eq!(seen(&s, Spar::Motte(school::JOB)), 0);
+    assert_eq!(seen(&s, Spar::BellRope), 0);
+    walk(&mut s, vec2(school::GATE.x, 301.), "leave the gate");
+    walk(&mut s, vec2(school::GATE.x, 298.), "return to the gate");
+    assert_eq!(seen(&s, Spar::GateRail), 1);
+}
+
+#[test]
+fn school_register_has_a_real_clerk_reachable_from_the_slip() {
+    let clerk = school::clerk();
+    let mut s = Sim::ny(1);
+    let residents: Vec<_> = befolkning(Cell::vid(0, clerk))
+        .into_iter()
+        .filter(|b| b.sort == Sort::Ledare && b.nr == u16::from(school::JOB))
+        .collect();
+    assert_eq!(residents.len(), 1);
+    let start = vec3(3072., hojd(3072., 1496.), 1496.);
+    s.lagg_till(spelare(start, false));
+    s.lagg_till(ny_bo(&s, &residents[0]));
+    walk(&mut s, vec2(3072., 1489.), "the Low Ferry");
+    walk(&mut s, vec2(3070., 1488.), "Etta's desk");
+    hall(&mut s, knapp::ANVAND, 1);
+    assert_eq!(seen(&s, Spar::Motte(school::JOB)), 1);
+    assert!(s.till.iter().any(|(id, m)| *id == 7
+        && matches!(m,TillKlient::Tal{vem,nyckel} if vem=="Etta Brill" && nyckel=="arbete_37")));
+    walk(&mut s, vec2(3072., 1496.), "back outside");
+}
+
+#[test]
+fn school_rail_keeps_the_old_bridge_approach_open_both_ways() {
+    let a = vec2(110., 311.);
+    let b = vec2(108., 271.);
+    let mut s = Sim::ny(1);
+    s.lagg_till(spelare(vec3(a.x, 330., a.y), false));
+    for q in [b, a] {
+        walk(&mut s, q, "the Kite's End bridge");
+    }
+    assert_eq!(
+        seen(&s, Spar::GateRail),
+        0,
+        "the bridge itself should not solve the clue"
+    );
+}

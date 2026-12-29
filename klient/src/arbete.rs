@@ -5,7 +5,7 @@ use karna::{
     data::Sak,
     session::Session,
     uppdrag::{Spar::*, *},
-    varld::{YTTRE, hissar},
+    varld::{YTTRE, hissar, school},
     vec3,
 };
 use serde_json::{Value, json};
@@ -52,6 +52,9 @@ fn ledtrad(s: Spar) -> (String, Option<Vec3>) {
                 Some(oplats(i)),
             );
         }
+        GateRail => ("Read the rail west of the Tuning Gate", Some(school::GATE)),
+        SchoolSeat => ("Inspect the large chair in the flooded school", Some(school::hall(school::SEAT.x, school::SEAT.z))),
+        BellRope => ("Stand under the torn roof by the bell rope", Some(school::hall(school::EYE.x, school::EYE.z))),
         DeepSite(i) => {
             return match karna::varld::deep_sites().get(i as usize) {
                 Some(site) => (format!("Visit {}", site.name), Some(site.landmark)),
@@ -95,10 +98,20 @@ pub(super) fn lista(s: &Session) -> String {
     let j = &s.journal;
     let r:Vec<_>=alla().iter().map(|a|{
         let mal:Vec<_>=a.mal.iter().map(|&m|rad(m,s)).collect();
-        json!({"nr":a.nr, "namn":a.namn, "ort":a.ort, "pos":a.pos, "titel":a.titel, "fraga":a.fraga,
+        let mut row = json!({"nr":a.nr, "namn":a.namn, "ort":a.ort, "pos":a.pos, "titel":a.titel, "fraga":a.fraga,
             "svar":a.svar, "lon":format!("{} × {}", a.lon,Sak::Bris.namn()[1]), "vara":format!("2 × {}",a.vara.namn()[1]),
             "aktiv":j.aktiva.contains(&a.nr), "klar":j.klara.contains(&a.nr), "kand":j.minnen.contains(&Motte(a.nr)),
-            "tand":s.vmer.fyrar.contains(&a.nr),"redo":a.mal.iter().all(|&m|j.uppfyllt(m,&s.mer)), "mal":mal})
+            "tand":s.vmer.fyrar.contains(&a.nr),"redo":a.mal.iter().all(|&m|j.uppfyllt(m,&s.mer)), "mal":mal});
+        if a.nr == 5 && j.minnen.contains(&GateRail) {
+            row["school"] = json!(if j.klara.contains(&school::JOB) {
+                "school_return"
+            } else if j.minnen.contains(&SchoolSeat) || j.minnen.contains(&BellRope) {
+                "school_match"
+            } else {
+                "school_receipt"
+            });
+        }
+        row
     }).collect();
     serde_json::to_string(&r).unwrap()
 }
@@ -109,6 +122,9 @@ pub(super) fn notes(s: &Session) -> String {
     let seen = |event| s.journal.minnen.contains(&event);
     let mut notes = Vec::new();
     for (event, title, detail) in [
+        (GateRail, "Under the school rail", "When the bell rings, count the children. When it stops, count them again. A brass screw is missing from the third pair."),
+        (SchoolSeat, "The ferryman’s chair", "Twenty-eight small places. A coil of cut rope under the one chair big enough for a grown man. A screw is missing from the third pair in the rail."),
+        (BellRope, "Above the desks", "The rope has cut a groove into the lip of the roof. The tiles tore upwards. Someone hauled the bell out after the school went under."),
         (Worksite(0), "Steam baking", "An ember on a wet surface raises steam, even on stone. The cloud can mend wounds."),
         (Worksite(1), "Steering a cloud", "A low stroke of the bellows moves a cloud a short way. A wall or another patch will stop it."),
         (Worksite(2), "Laying ice", "The ice scoop freezes a wet surface. On open water, try a short crossing before the ice gives way."),

@@ -4,6 +4,7 @@
 use super::{Obj, Objekt, YTTRE, Vec2, Vec3, hojd, hojd_under, vec2, vec3};
 use std::sync::OnceLock;
 pub mod inkwell;
+pub mod green_lid;
 
 #[derive(Clone, Copy, Debug)]
 pub struct DeepSite {
@@ -105,19 +106,6 @@ pub fn deep_sites() -> &'static [DeepSite; 6] {
     }))
 }
 
-// A second trail branches from the Green Lid work lane and loops behind
-// the fungal canopy. Coordinates are relative to the original landmark.
-const LID_LOOP: [Vec2; 6] = [
-    vec2(0., 35.), vec2(22., 47.), vec2(47., 58.),
-    vec2(55., 35.), vec2(28., 22.), vec2(0., 15.),
-];
-
-fn lid_loop_distance(q: Vec2) -> f32 {
-    LID_LOOP.windows(2)
-        .map(|w| super::segavst(q, w[0], w[1]))
-        .fold(f32::INFINITY, f32::min)
-}
-
 // Long Cell's eastern terraces form a separate orchard walk. The old
 // central lane remains open to travellers who do not want the climb.
 const CELL_WALK: [Vec2; 9] = [
@@ -134,6 +122,25 @@ const CELL_WALK: [Vec2; 9] = [
 fn cell_walk_distance(q: Vec2) -> f32 {
     CELL_WALK.windows(2).map(|w| super::segavst(q, w[0], w[1]))
         .fold(f32::INFINITY, f32::min)
+}
+
+/// The three branches extend beyond the normal 64 m lamp-road radius.
+/// Use the same footprint for pressure recovery and buried save repair.
+pub fn deep_yard(p: Vec2) -> Option<&'static DeepSite> {
+    let site = if inkwell::in_yard(p) { 4 }
+        else if green_lid::in_yard(p) { 1 }
+        else {
+            let q = local(p, PORTS[5]);
+            if !(0. ..92.).contains(&q.x) || !(-94. ..84.).contains(&q.y) { return None; }
+            5
+        };
+    Some(&deep_sites()[site])
+}
+
+pub fn orchard_path() -> [Vec2; CELL_WALK.len()] {
+    let site = &deep_sites()[5];
+    let centre = vec2(site.landmark.x, site.landmark.z);
+    CELL_WALK.map(|q| centre + site.direction.perp() * q.x + site.direction * q.y)
 }
 
 // Keep the old harbour and its exits unchanged. The southern branches
@@ -186,6 +193,7 @@ pub(super) fn grade(p: Vec2, original: f32) -> f32 {
         let (a, b) = work_lane(PORTS[i]);
         (super::under_base(a.x,a.y), super::under_base(b.x,b.y))
     }));
+    let mut lane = original;
     for (i, &port) in PORTS.iter().enumerate() {
         let (a, b) = work_lane(port);
         let f = (b-a).normalize();
@@ -197,24 +205,17 @@ pub(super) fn grade(p: Vec2, original: f32) -> f32 {
         let (start, end) = heights[i];
         let target = start + (end-start) * (along/d).clamp(0.,1.);
         let blend = mjuk(19.,7.,side) * mjuk(-20.,-3.,along) * mjuk(d+65.,d+49.,along);
-        return original + (target-original) * blend;
-    }
-    // The inner lane still takes precedence where the branch rejoins it.
-    let q = local(p, PORTS[1]);
-    if (0. ..80.).contains(&q.x) && (-5. ..82.).contains(&q.y) {
-        let d = lid_loop_distance(q);
-        let target = heights[1].1 + 4. * mjuk(0., 55., q.x);
-        let blend = mjuk(22., 6., d) * mjuk(12., 22., q.x);
-        return original + (target - original) * blend;
+        lane = original + (target-original) * blend;
+        break;
     }
     let q = local(p, PORTS[5]);
     if (0. ..86.).contains(&q.x) && (-90. ..82.).contains(&q.y) {
         let d = cell_walk_distance(q);
         let target = heights[5].1 + 8. * mjuk(0., 62., q.x);
         let blend = mjuk(22., 6., d) * mjuk(8., 20., q.x);
-        return original + (target - original) * blend;
+        return lane + (target - lane) * blend;
     }
-    original
+    green_lid::grade(p, lane, heights[1].1)
 }
 
 // Clear fallen growth from the new inhabited paths, without deleting
@@ -223,10 +224,7 @@ pub(super) fn clear_path(p: Vec2) -> bool {
     inkwell::cleared(p) || regional_pocket(p) || {
         let q = local(p, PORTS[5]);
         q.x > 0. && q.x < 86. && q.y > -90. && q.y < 82. && cell_walk_distance(q) < 7.
-    } || {
-        let q = local(p, PORTS[1]);
-        q.x > 0. && q.x < 80. && q.y > -5. && q.y < 82. && lid_loop_distance(q) < 7.
-    } || PORTS.iter().any(|&port| {
+    } || green_lid::cleared(p) || PORTS.iter().any(|&port| {
         let (a,b) = work_lane(port);
         let f = (b-a).normalize();
         let q = p-a;
@@ -359,7 +357,7 @@ pub(super) fn add_to(objects: &mut Vec<(bool, Obj)>) {
         }
         if i == 1 {
             // Use a separate range; never renumber the original corridor.
-            for (n, &(kind, x, z, scale)) in LID_GLADE.iter().enumerate() {
+            for (n, &(kind, x, z, scale)) in LID_GLADE.iter().chain(green_lid::LEDGE).enumerate() {
                 place(0x280 + n as u32, kind, centre + side * x + forward * z,
                       scale, true, yaw);
             }
@@ -474,7 +472,7 @@ mod tests {
         let mut ids: HashSet<_> = old.iter().map(|(_, o)| o.id).collect();
         let mut new = Vec::new();
         add_to(&mut new);
-        assert_eq!(new.len(), 131 + LID_GLADE.len() + CELL_TERRACES.len());
+        assert_eq!(new.len(), 131 + LID_GLADE.len() + green_lid::LEDGE.len() + CELL_TERRACES.len());
         for (below, o) in new {
             assert!(ids.insert(o.id), "Object ID reused: {:?}", o);
             let site = &deep_sites()[((o.id >> 12) & 15) as usize];

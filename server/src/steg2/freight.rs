@@ -16,7 +16,7 @@ fn xz(p: Vec3) -> Vec2 {
     vec2(p.x, p.z)
 }
 
-fn walk(s: &mut Sim, to: Vec2, name: &str) {
+pub(super) fn walk(s: &mut Sim, to: Vec2, name: &str) {
     for _ in 0..180 * HZ {
         let delta = to - xz(s.v[0].k.pos);
         if delta.length() < 0.65 {
@@ -151,6 +151,195 @@ fn regional_deaths_cannot_skip_to_old_survey() {
         let point = vec3(q.x, karna::varld::hojd_under(q.x, q.y), q.y);
         assert_eq!(wake(point), regional_lifts()[4].bottom);
     }
+    for q in karna::varld::green_lid::GLADE
+        .into_iter()
+        .chain(karna::varld::green_lid::RIDGE)
+    {
+        let q = karna::varld::green_lid::position(q);
+        let point = vec3(q.x, karna::varld::hojd_under(q.x, q.y), q.y);
+        assert_eq!(wake(point), regional_lifts()[1].bottom);
+    }
+    for q in karna::varld::orchard_path() {
+        let point = vec3(q.x, karna::varld::hojd_under(q.x, q.y), q.y);
+        assert_eq!(wake(point), regional_lifts()[5].bottom);
+    }
     let old_survey = vec3(0., karna::varld::hojd_under(0., 0.), 0.);
     assert_eq!(wake(old_survey + Vec3::X * 50.), old_survey);
+}
+
+#[test]
+fn green_lid_walk_the_low_loop_and_collect_deadwood_above_the_caps() {
+    use karna::data::Sak;
+    use karna::varld::{
+        Objekt,
+        green_lid::{GLADE, RIDGE, position},
+    };
+    let site = deep_sites()[1];
+    let mut s = Sim::ny(1);
+    s.lagg_till(spelare(site.landmark, true));
+    let first_height = site.landmark.y;
+    for q in GLADE {
+        walk(&mut s, position(q), "low spore rack path");
+    }
+
+    // Return by the other side. Take the uphill fork and circle back
+    // through the glade without accepting Merrin's job.
+    for q in GLADE[3..].iter().rev() {
+        walk(&mut s, position(*q), "lower fork");
+    }
+    for &q in RIDGE.iter().rev() {
+        walk(&mut s, position(q), "uphill fork");
+        if q != RIDGE[5] {
+            continue;
+        }
+        let here = s.v[0].k.pos;
+        assert!(here.y > first_height + 25.);
+        let mut snag = None;
+        s.varld.objekt_nara(here, 8., |o| {
+            if o.sort == Objekt::Dod {
+                snag = Some(*o)
+            }
+        });
+        let snag = snag.expect("a standing dead root by the drying hearth");
+        let approach = xz(snag.pos) + (xz(here) - xz(snag.pos)).normalize() * 1.1;
+        walk(&mut s, approach, "dead root");
+        let aim = xz(snag.pos) - xz(s.v[0].k.pos);
+        s.v[0].ind.yaw = aim.x.atan2(aim.y);
+        for _ in 0..4 {
+            hall(&mut s, knapp::SLAG, 1);
+            hall(&mut s, 0, HZ as usize);
+            if s.borta.contains_key(&snag.id) {
+                break;
+            }
+        }
+        assert!(s.borta.contains_key(&snag.id), "missed the dead root");
+        assert_eq!(s.borta.len(), 1);
+        assert!(
+            s.op.iter().any(
+                |op| matches!(op, Op::Fynd {till:7,saker,..} if saker.contains(&(Sak::Tra,2)))
+            )
+        );
+        walk(&mut s, position(q), "back to the hearth");
+    }
+    for q in GLADE[..3].iter().rev() {
+        walk(&mut s, position(*q), "back to lamp road");
+    }
+    walk(&mut s, xz(site.landmark), "grove");
+    assert_eq!(s.v[0].k.lage, Lage::Mark);
+    eprintln!(
+        "Green Lid lower and upper loops with deadwood in {} ticks",
+        s.tick
+    );
+}
+
+#[test]
+fn green_lid_hearth_carries_an_open_wing_over_the_caps() {
+    use karna::varld::{
+        Objekt,
+        green_lid::{GLADE, RIDGE, position},
+    };
+    for weather in [0., 12., 25., 35., 54.] {
+        let mut s = Sim::ny(1);
+        s.tid = weather;
+        let at = position(RIDGE[5]);
+        let start = vec3(at.x, s.varld.hojd(at.x, at.y, true), at.y);
+        let mut fire = None;
+        let mut crown = None;
+        s.varld.objekt_nara(start, 55., |o| {
+            if o.sort == Objekt::Lager && start.distance(o.pos) < 12. {
+                fire = Some(o.pos);
+            }
+            if o.sort == Objekt::Svamptrad && o.s > 7. {
+                crown = Some((o.pos, o.hinder().unwrap().y1));
+            }
+        });
+        let fire = fire.expect("drying fire");
+        let (cap, top) = crown.expect("mother cap");
+        // Test the physical sight line to the drying fire. The canopy
+        // hides it at the fork, but both high approaches reveal it.
+        let visible = |q| {
+            let at = position(q);
+            let eye = vec3(at.x, s.varld.hojd(at.x, at.y, true) + 1.6, at.y);
+            s.med(0, eye, |o| o.fri_sikt(eye, fire + Vec3::Y))
+        };
+        assert!(!visible(GLADE[2]), "early fire");
+        assert!(visible(RIDGE[4]), "upper bend");
+        assert!(visible(RIDGE[6]), "lower bend");
+        s.lagg_till(spelare(start, true));
+        walk(&mut s, xz(fire), "ledge fire");
+        let mut clearance = f32::INFINITY;
+        let mut peak = fire.y;
+        let end = position(GLADE[2]);
+        for _ in 0..HZ * 36 {
+            let p = s.v[0].k.pos;
+            let target = if peak < fire.y + 14. { xz(fire) } else { end };
+            s.v[0].ind.dir = ((target - xz(p)) / 9.).clamp_length_max(1.);
+            hall(&mut s, knapp::HOPP, 1);
+            let b = &s.v[0].k;
+            peak = peak.max(b.pos.y);
+            if xz(b.pos).distance(xz(cap)) < 17.5 {
+                clearance = clearance.min(b.pos.y - top);
+            }
+            if b.lage == Lage::Mark {
+                break;
+            }
+        }
+        let b = &s.v[0].k;
+        eprintln!(
+            "flight rise {:.1} m, cap clearance {:.1} m, touchdown {:?}, target {:?}, impact {:.1} m/s",
+            peak - fire.y,
+            clearance,
+            b.pos,
+            end,
+            b.duns
+        );
+        assert!(peak > fire.y + 14. && clearance.is_finite() && clearance > 1.);
+        assert_eq!(b.lage, Lage::Mark);
+        assert!(xz(b.pos).distance(end) < 2. && b.duns < 4.);
+    }
+}
+
+#[test]
+fn long_cell_orchard_returns_to_white_pippin_both_ways() {
+    use karna::varld::orchard_path;
+    let lift = regional_lifts()[5];
+    let site = deep_sites()[5];
+    let mut s = Sim::ny(1);
+    s.lagg_till(spelare(lift.top, true));
+    let full = s.v[0].maxhp;
+    hall(&mut s, knapp::ANVAND, 12);
+    assert!(s.v[0].k.pos.distance(lift.bottom) < 0.05);
+    let camp = xz(site.camp);
+    let goal = xz(site.landmark);
+    let f = (goal - camp).normalize();
+    let shoulder = camp + f.perp() * 4.;
+    let first = shoulder + f * 5.;
+    let last = shoulder + f * 25.;
+    for q in [camp, first, last, goal] {
+        walk(&mut s, q, site.name);
+    }
+    let path = orchard_path();
+    let mut summit = site.landmark.y;
+    for q in path.into_iter().chain([goal]).chain(path.into_iter().rev()) {
+        walk(&mut s, q, site.name);
+        let p = s.v[0].k.pos;
+        summit = summit.max(p.y);
+        assert_eq!(zon(0, p), Zon::Under);
+        assert!(!tryckficka(p) && s.v[0].maxhp < full);
+    }
+    assert!(summit > site.landmark.y + 7.);
+    let remaining = s.v[0].hp;
+    for q in [last, first, camp, xz(lift.bottom)] {
+        walk(&mut s, q, site.name);
+    }
+    assert!(tryckficka(s.v[0].k.pos));
+    assert_eq!(s.v[0].maxhp, full);
+    assert!(s.v[0].hp <= remaining);
+    hall(&mut s, knapp::ANVAND, 12);
+    assert!(s.v[0].k.pos.distance(lift.top) < 0.05);
+    eprintln!(
+        "Long Cell orchard from White Pippin, both ways in {} ticks, rise {:.1} m",
+        s.tick,
+        summit - site.landmark.y
+    );
 }

@@ -66,9 +66,16 @@ pub fn bygg(order: Order) -> Vec<Himmelo> {
         .collect()
 }
 
+// Beyond this radius, spend vertices on the local curvature and road
+// boundaries in highlands::refine instead of flat concentric bands.
+// The turf, spring banks and cliff seams all index this same base grid.
+fn base_rings(r: f32, far: bool) -> usize {
+    if far { 5 } else { ((r * 0.58).ceil() as usize).min(150) }
+}
+
 fn form(i: usize, fjarr: bool) -> Himmelo {
     let (x, z, y, r) = OAR[i];
-    let ringar = if fjarr { 5 } else { (r * 0.58).ceil() as usize };
+    let ringar = base_rings(r, fjarr);
     let n = 1 + ringar * SEGMENT;
     let mut o = Himmelo {
         mitt: vec3(x, y, z),
@@ -218,11 +225,7 @@ mod prov {
                 let o = form(i, fjarr);
                 assert_eq!(o.p.len(), o.n.len());
                 assert_eq!(o.p.len(), o.f.len());
-                let rings = if fjarr {
-                    5
-                } else {
-                    (OAR[i].3 * 0.58).ceil() as usize
-                };
+                let rings = base_rings(OAR[i].3, fjarr);
                 let turf = 1 + SEGMENT * rings;
                 assert!(o.n[..turf].iter().all(|n| n.is_normalized() && n.y > 0.));
                 for (j, p) in o.p[..turf].iter().enumerate() {

@@ -158,6 +158,8 @@ pub(super) fn extend(a: &mut Atlas) {
     let weigh = cairnfall::WEIGH;
     a.stop(CAIRNFALL + 7, weigh[2].lerp(weigh[3], 0.5),
         weigh[3] - weigh[2], 4, Market);
+    let haul = cairnfall::HAUL;
+    a.stop(CAIRNFALL + 8, haul[4].lerp(haul[5], 0.5), haul[5] - haul[4], 4, Pair);
     for j in 0..12 {
         let angle = (j as f32 + 0.5) * std::f32::consts::TAU / 12. + 0.13;
         let d = vec2(angle.cos(), angle.sin());

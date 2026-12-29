@@ -19,11 +19,12 @@ pub const VARLD_R: f32 = 3800.0;
 mod ytter;
 pub use ytter::cairnfall;
 mod underfold;
-pub use underfold::inkwell;
+pub use underfold::{inkwell, green_lid};
 pub use inkwell::deep_water;
-pub use underfold::{DeepSite, deep_sites, RegionalLift, regional_lifts};
+pub use underfold::{DeepSite, deep_sites, deep_yard, orchard_path, RegionalLift, regional_lifts};
 pub mod roadside;
 pub mod foundry;
+pub mod school;
 pub use ytter::{Ort, STIG as INLAND_TRAIL, YTTRE, bygd, jordbygd};
 
 /// World-space centreline on the stretch from settlement i to the next.
@@ -221,7 +222,7 @@ fn segavst(p: Vec2, a: Vec2, b: Vec2) -> f32 { let ab = b - a; let t = ((p - a).
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 #[repr(u8)]
-pub enum Objekt { Lov, Gran, Sten, Dod, Svamptrad, Palm, Hydda, Pelare, Vindpelare, Port, Ring, Stubbe, Glodlok, Kristall, Askvaxt, Lager, Mur, Stall, Smedja, Andhal, Torn, Obelisk, Trade, Waypost, Spill }
+pub enum Objekt { Lov, Gran, Sten, Dod, Svamptrad, Palm, Hydda, Pelare, Vindpelare, Port, Ring, Stubbe, Glodlok, Kristall, Askvaxt, Lager, Mur, Stall, Smedja, Andhal, Torn, Obelisk, Trade, Waypost, Spill, LostLoom }
 #[derive(Clone, Copy, Debug)]
 pub struct Obj { pub sort: Objekt, pub pos: Vec3, pub s: f32, pub rot: f32, pub id: u32 }
 
@@ -246,9 +247,11 @@ impl Hinder {
 impl Obj {
     pub fn hinder(&self) -> Option<Hinder> {
         use Objekt::*;
+        if let Some(part) = school::remnant(self) { return Some(school::bounds(self, part)); }
         let (p, s) = (self.pos, self.s);
         let c = |r: f32, h: f32| Some(Hinder { id: self.id, ..Hinder::cyl(p.x, p.z, r * s, p.y - 1.5, p.y + h * s) });
         match self.sort {
+            LostLoom => c(0.86, crate::island_life::Scene::Loom.height()),
             Torn if inkwell::is_pump(self) => c(2.12, 3.17),
             Spill => c([1.13, 1.02, 0.9][(self.id & 3) as usize], [1.32, 1.1, 1.68][(self.id & 3) as usize]),
             Waypost => c(0.88, roadside::LOADS[roadside::cargo(self)].height()),
@@ -395,6 +398,7 @@ impl Varld {
         underfold::add_to(&mut objekt);
         underfold::add_stations(&mut objekt);
         inkwell::works(&mut objekt);
+        school::place(&mut objekt);
         for (i, (under, mut o)) in objekt.into_iter().enumerate() {
             if o.id == 0 { o.id = 0x8000_0000 | i as u32; }
             platser.entry((under, (o.pos.x / BIT).floor() as i32, (o.pos.z / BIT).floor() as i32)).or_default().push(o);

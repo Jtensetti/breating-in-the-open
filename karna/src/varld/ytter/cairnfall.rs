@@ -31,9 +31,32 @@ pub const SLIP: [Vec2; 6] = [
 ];
 // A second, higher route follows the old quarry face above the slip.
 pub const QUARRY: [Vec2; 7] = [
-    SLIP[3], at(226., 160.), at(236., 138.), at(236., 116.),
-    at(225., 93.), at(216., 70.), SLIP[1],
+    SLIP[3],
+    at(226., 160.),
+    at(236., 138.),
+    at(236., 116.),
+    at(225., 93.),
+    at(216., 70.),
+    SLIP[1],
 ];
+// Haulers used to take the straight cut. Two rail ends face across the
+// empty trench. The cart road now curves round to a forge on its high lip.
+pub const HAUL: [Vec2; 10] = [
+    QUARRY[2],
+    at(236., 126.),
+    at(266., 126.),
+    at(294., 118.),
+    at(306., 100.),
+    at(306., 74.),
+    at(286., 62.),
+    at(272., 46.),
+    at(242., 38.),
+    SLIP[1],
+];
+// Escape through the breach, even without climbing gear or a wing.
+pub const BREACH: [Vec2; 4] = [QUARRY[3], at(238., 98.), at(250., 90.), at(266., 90.)];
+const FORGE: u32 = 0xe200_4b60;
+const BYRE: u32 = FORGE + 1;
 // Copperjaw drovers carved an older, steeper spur past the summit.
 // Two rows of boarding houses face one another across the old track.
 pub const HOSTEL: [Vec2; 6] = [
@@ -59,16 +82,17 @@ pub const WEIGH: [Vec2; 7] = [
 
 // Local place names appear when a traveller arrives. They create no new
 // quest markers, reputation, travel points or network state.
-pub const PLACES: [(&str, Vec2, f32); 5] = [
+pub const PLACES: [(&str, Vec2, f32); 6] = [
     ("Drovers' Rest", at(124., -160.), 36.),
     ("East Rail Yard", at(154., 0.), 42.),
     ("The Low Ferry", at(118., 180.), 34.),
     ("The Split Quarry", at(236., 128.), 28.),
     ("The Weighing Shelf", at(214., -105.), 25.),
+    ("Wedge House", at(306., 88.), 24.),
 ];
 
 pub fn is_lodge(o: &Obj) -> bool {
-    matches!(o.id, 0xe200_4800..=0xe200_4803 | 0xe200_4a00..=0xe200_4a04)
+    matches!(o.id, 0xe200_4800..=0xe200_4803 | 0xe200_4a00..=0xe200_4a04 | FORGE | BYRE)
         && matches!(o.sort, Hydda | Smedja | Stall)
 }
 
@@ -76,12 +100,13 @@ pub fn is_lodge(o: &Obj) -> bool {
 pub(crate) fn crosses_lodges(a: crate::Vec3, b: crate::Vec3) -> bool {
     let lo = a.min(b);
     let hi = a.max(b);
-    if hi.y < 56. || lo.y > 101. {
+    if hi.y < 41. || lo.y > 101. {
         return false;
     }
     [
         (at(100., -178.), at(146., -142.)),
         (at(140., -22.), at(186., 26.)),
+        (at(290., 74.), at(322., 102.)),
     ]
     .into_iter()
     .any(|(start, end)| lo.x < end.x && hi.x > start.x && lo.z < end.y && hi.z > start.y)
@@ -91,7 +116,7 @@ const WEST: [Vec2; 2] = [at(0., 0.), at(40., 0.)];
 
 pub(super) fn distance(p: Vec2) -> f32 {
     let q = p - ORIGIN;
-    if !(-60. ..=270.).contains(&q.x) || !(-190. ..=252.).contains(&q.y) {
+    if !(-60. ..=366.).contains(&q.x) || !(-190. ..=252.).contains(&q.y) {
         return f32::INFINITY;
     }
     ROAD.windows(2)
@@ -99,6 +124,8 @@ pub(super) fn distance(p: Vec2) -> f32 {
         .chain(HOSTEL.windows(2))
         .chain(QUARRY.windows(2))
         .chain(WEIGH.windows(2))
+        .chain(HAUL.windows(2))
+        .chain(BREACH.windows(2))
         .chain(WEST.windows(2))
         .map(|w| segavst(p, w[0], w[1]))
         .fold(f32::INFINITY, f32::min)
@@ -110,7 +137,7 @@ pub(super) fn relief(p: Vec2, old: f32, rock: f32, grit: f32) -> f32 {
     let q = p - ORIGIN;
     let (x, z) = (q.x, q.y);
     let extent = ((x - 110.).abs() - 142.).max((z - 46.).abs() - 202.);
-    if extent >= 46. {
+    if extent >= 46. && !(x >= 250. && x < 355. && (3. ..160.).contains(&z)) {
         return old;
     }
     let lane = distance(p);
@@ -145,22 +172,53 @@ pub(super) fn relief(p: Vec2, old: f32, rock: f32, grit: f32) -> f32 {
     let shelf = lerp(valley, 94., terrace);
     let yard = mjuk(132., 141., x) * mjuk(201., 185., x) * mjuk(32., 24., z.abs());
     let shelf = lerp(shelf, 59., yard);
-    // The former quarry floor is level, but its two approaches retain the
-    // natural grade. The shelf never touches the flooded ferry foundations.
-    let quarry = mjuk(210., 220., x) * mjuk(270., 252., x)
-        * mjuk(94., 106., z) * mjuk(158., 148., z);
-    let shelf = lerp(shelf, 23.8, quarry);
     // The former weighing yard was levelled for loaded carts. Feather
     // its edge into the spur and keep the original pass untouched.
-    let weigh = mjuk(184., 199., x) * mjuk(260., 239., x)
-        * mjuk(-137., -119., z) * mjuk(-76., -93., z);
-    lerp(shelf, 83., weigh)
+    let weigh =
+        mjuk(184., 199., x) * mjuk(260., 239., x) * mjuk(-137., -119., z) * mjuk(-76., -93., z);
+    let shelf = lerp(shelf, 83., weigh);
+    // The level shelf ends before the flooded ferry foundations.
+    let quarry =
+        mjuk(198., 216., x) * mjuk(270., 252., x) * mjuk(66., 106., z) * mjuk(190., 166., z);
+    // Project the climb onto the diagonal of the ramp so carts use the
+    // whole run. The old abrupt lip at the ferry end forced a climb.
+    let rise = (x - 204.) * 0.62 + (170. - z) * 0.78;
+    let ramp = 3. + 20.8 * mjuk(1., 43., rise);
+    let cut = lerp(
+        shelf,
+        ramp,
+        quarry * mjuk(0., 14., x - 204. + 0.45 * (170. - z)),
+    );
+    let outer = mjuk(208., 236., x) * mjuk(355., 323., x) * mjuk(3., 25., z) * mjuk(160., 132., z);
+    if outer == 0. {
+        return cut;
+    }
+    let top = mjuk(78., 46., z);
+    let east = mjuk(250., 290., x);
+    let blend = outer * top.max(mjuk(252., 266., x));
+    let haul = 23.8 + 6. * east + 14.2 * mjuk(126., 100., z);
+    let shoulder = lerp(haul, 54., top);
+    // A fallen section opens a walkable breach to the discarded casting.
+    // The east wall remains steep, but the low side drains to the quarry.
+    let trench = mjuk(230., 238., x) * mjuk(292., 276., x) * mjuk(67., 81., z) * mjuk(110., 97., z);
+    let floor = 23.8 - 11.8 * mjuk(240., 262., x);
+    let face = lerp(lerp(cut, shoulder, blend), floor, trench);
+    // Flat ledges follow the lost rails and finish before the cart road.
+    let ledge = mjuk(252., 258., x) * mjuk(282., 274., x);
+    let north = lerp(face, 53., ledge * mjuk(9., 4., (z - 56.).abs()));
+    lerp(north, 29., ledge * mjuk(9., 4., (z - 116.).abs()))
 }
 
 pub(super) fn clear(p: Vec2) -> bool {
     let q = p - ORIGIN;
     distance(p) < 7.
         || ((-4. ..=206.).contains(&q.x) && q.y.abs() < 23.)
+        || ((286. ..=326.).contains(&q.x) && (71. ..=107.).contains(&q.y))
+        || ((213. ..=256.).contains(&q.x) && (105. ..=148.).contains(&q.y))
+        || ((252. ..=278.).contains(&q.x)
+            && ((50. ..=62.).contains(&q.y)
+                || (80. ..=100.).contains(&q.y)
+                || (110. ..=122.).contains(&q.y)))
         || q.distance_squared(vec2(122., 186.)) < 26. * 26.
         || q.distance_squared(vec2(84., -128.)) < 22. * 22.
         || ((98. ..=150.).contains(&q.x) && (-179. ..=-142.).contains(&q.y))
@@ -330,26 +388,52 @@ pub(super) fn place(objects: &mut Vec<(bool, Obj)>) {
     // The broken stone face, cut blocks and empty cargo shelf explain where
     // the bridge material came from. The route itself remains unobstructed.
     put(0xb00, Sten, 250., 132., 1.5, 0.);
-    put(0xb01, Sten, 249., 121., 1.4, 0.);
-    put(0xb02, Mur, 248., 111., 1., N);
+    put(0xb01, Sten, 250., 120., 1.4, 0.);
+    put(0xb02, Mur, 248., 110., 1., N);
     put(0xb03, Mur, 248., 118., 1., N);
-    put(0xb04, Lager, 225., 122., 1., PI);
+    put(0xb04, Lager, 224., 122., 1., PI);
     put(0xb05, Waypost, 226., 132., 1., N);
-    put(0xb06, Obelisk, 249., 143., 1.3, 0.);
-    put(0xb07, Glodlok, 228., 143., 1.1, 0.);
+    put(0xb06, Obelisk, 248., 142., 1.3, 0.);
+    put(0xb07, Glodlok, 228., 142., 1.1, 0.);
     put(0xb08, Glodlok, 226., 110., 1.1, 0.);
-    put(0xb09, Gran, 221., 143., 1.1, 0.);
     // The weighing yard survives as an open ruin. Missing walls leave
     // two entrances; cargo and the signal stone show its old function.
-    put(0xb10, Mur, 202., -111., 1., 0.);
+    put(0xb10, Mur, 202., -112., 1., 0.);
     put(0xb11, Mur, 212., -110., 1., 0.);
     put(0xb12, Mur, 214., -96., 1., 0.);
     put(0xb13, Lager, 222., -98., 0.85, 0.);
-    put(0xb14, Glodlok, 206., -99., 1.1, 0.);
-    put(0xb15, Waypost, 193., -104., 0.9, 0.);
-    put(0xb16, Obelisk, 235., -119., 1.15, 0.);
-    put(0xb17, Sten, 245., -108., 1.1, 0.);
-    put(0xb18, Glodlok, 208., -73., 1., 0.);
+    put(0xb14, Glodlok, 206., -100., 1.1, 0.);
+    put(0xb15, Waypost, 194., -104., 0.9, 0.);
+    put(0xb16, Obelisk, 236., -118., 1.15, 0.);
+    put(0xb17, Sten, 240., -108., 1.1, 0.);
+    put(0xb18, Glodlok, 208., -74., 1., 0.);
+    put(0xb09, Gran, 222., 142., 1.1, 0.);
+    // The wedge maker's hearth and the haulers' byre share the high lip.
+    // Two matching sets of rails would once have taken the straight line.
+    put(FORGE - BASE, Smedja, 318., 88., 1.28, N);
+    put(BYRE - BASE, Stall, 294., 84., 1.14, -N);
+    put(0xb62, Lager, 318., 96., 0.88, 0.);
+    put(0xb63, Glodlok, 312., 96., 1.2, 0.);
+    put(0xb64, Glodlok, 300., 76., 1.2, 0.);
+    put(0xb65, Gran, 320., 80., 1.25, 0.);
+    put(0xb66, Gran, 322., 82., 1.15, 0.);
+    put(0xb20, Waypost, 296., 94., 1., -N);
+    put(0xb21, Waypost, 316., 80., 1., N);
+    put(0xb22, Waypost, 314., 94., 1., N);
+    put(0xb28, Waypost, 294., 78., 1., -N);
+    put(0xb29, Sten, 294., 90., 1.6, 0.);
+    put(0xb2a, Sten, 294., 98., 1.2, 0.);
+    put(0xb50, Sten, 266., 96., 1.4, 0.);
+    put(0xb51, Sten, 274., 90., 1.2, 0.);
+    put(0xb52, Mur, 270., 84., 1., 0.);
+    put(0xb53, Waypost, 266., 84., 1., 0.);
+    put(0xb54, Glodlok, 260., 96., 1.25, 0.);
+    for (i, z) in [56., 116.].into_iter().enumerate() {
+        let slot = 0xb30 + 16 * i as u32;
+        put(slot, Mur, 262., z, 1., N);
+        put(slot + 1, Mur, 270., z, 1., N);
+        put(slot + 2, Glodlok, 258., z, 1.5, 0.);
+    }
 }
 
 #[test]
@@ -373,9 +457,15 @@ fn cairnfall_addresses_cover_workrooms_and_do_not_shadow_existing_landings() {
     }
     let mut objects = vec![];
     place(&mut objects);
+    let mut ids = std::collections::HashSet::new();
     for (_, o) in objects {
+        assert!(ids.insert(o.id), "duplicate Cairnfall object {:x}", o.id);
         if is_lodge(&o) {
-            let (_, centre, radius) = PLACES[if o.id & 0xf00 == 0xa00 { 0 } else { 1 }];
+            let (_, centre, radius) = PLACES[match o.id & 0xf00 {
+                0xa00 => 0,
+                0xb00 => 5,
+                _ => 1,
+            }];
             assert!(centre.distance(vec2(o.pos.x, o.pos.z)) < radius);
         }
     }
@@ -393,7 +483,7 @@ fn cairnfall_flood_line_and_footings() {
     place(&mut objects);
     for (_, o) in objects {
         let q = vec2(o.pos.x, o.pos.z);
-        assert_eq!(ground(q), o.pos.y);
+        assert_eq!(ground(q), o.pos.y, "{o:?}");
         let r = o.hinder().map_or(0.5, |h| h.r.max(h.hx));
         let variation = [Vec2::X, Vec2::Y, -Vec2::X, -Vec2::Y]
             .map(|d| (ground(q + d * r) - o.pos.y).abs())

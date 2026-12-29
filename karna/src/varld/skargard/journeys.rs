@@ -60,9 +60,13 @@ impl Journey {
     }
 
     fn step(&mut self, dir: Vec2, jump: bool) {
+        self.drive(dir, if jump { knapp::HOPP } else { 0 });
+    }
+
+    fn drive(&mut self, dir: Vec2, buttons: u16) {
         let input = Indata {
             dir: dir.clamp_length_max(1.),
-            knappar: if jump { knapp::HOPP } else { 0 },
+            knappar: buttons,
             ..Default::default()
         };
         let input = avkvantisera(&kvantisera(&input));
@@ -354,4 +358,161 @@ fn cloth_courier_round_trip_from_the_downs_to_the_three_yards() {
     pilot.fly(GATE, DOWNS, None);
     assert_eq!(pilot.stats.legs, 4);
     eprintln!("The Crooked Loom: {yards:.1} m on the island, {:.1} m total, peak impact {:.1} m/s", pilot.stats.horizontal, pilot.stats.impact);
+}
+
+#[test]
+fn coast_watch_and_northern_ridge_round_trip_through_ten_doors() {
+    use super::loom::{COMMON, EAST, HEADLAND, LOOM, RIDGE, WATCH};
+    use crate::varld::{o_relief, sky_houses::FLOOR};
+    let (x, z, y, _) = OAR[LOOM];
+    let at = |q: Vec2| vec3(x + q.x, y + o_relief(LOOM, q), z + q.y);
+    let mut pilot = Journey::new();
+    pilot.body.pos = landning(LOOM);
+    // Keep a single traveller at 5 km/h all the way from the landing.
+    let walk = |pilot: &mut Journey, target: Vec3| {
+        for _ in 0..40 * HZ {
+            let d = xz(target) - xz(pilot.body.pos);
+            if d.length() < 0.1 && pilot.body.vel.length() < 0.1 && pilot.body.lage == Lage::Mark {
+                return;
+            }
+            pilot.drive(d, knapp::WALK);
+            assert_eq!(fot(pilot.body.pos).map(|p| p.0), Some(LOOM));
+            assert_ne!(
+                pilot.body.lage,
+                Lage::Klattra,
+                "unexpected climb at {:?}",
+                pilot.body.pos
+            );
+        }
+        panic!("blocked on way to {target} at {:?}", pilot.body);
+    };
+    let enter = |pilot: &mut Journey, intersection: Vec2, centre: Vec2, scale: f32| {
+        let apron = centre - centre.normalize() * 4.;
+        walk(pilot, at(apron));
+        walk(pilot, at(centre));
+        assert!((pilot.body.pos.y - at(centre).y - FLOOR * scale).abs() < 0.01);
+        walk(pilot, at(apron));
+        walk(pilot, at(intersection));
+    };
+    for &q in COMMON[..3].iter().chain(WATCH[1..].iter()) {
+        walk(&mut pilot, at(q));
+        if q == WATCH[1] {
+            enter(&mut pilot, q, vec2(86., 177.), 1.);
+            enter(&mut pilot, q, vec2(104., 172.), 1.1);
+        }
+    }
+    enter(&mut pilot, WATCH[3], vec2(118., 187.), 1.15);
+    for &q in WATCH[1..3]
+        .iter()
+        .rev()
+        .chain(HEADLAND[1..].iter())
+        .chain(HEADLAND[..6].iter().rev())
+        .chain(COMMON[2..].iter())
+    {
+        walk(&mut pilot, at(q));
+        if q == COMMON[8] {
+            enter(&mut pilot, q, vec2(226., 55.), 1.1);
+        }
+    }
+    // Reach the northern tower via the ropewalk, then retrace the
+    // inspection road. Both hill doors face the cut, away from the crest.
+    let start_ridge = pilot.stats.horizontal;
+    for &q in EAST[3..5].iter().rev().chain(RIDGE[..10].iter().rev()) {
+        walk(&mut pilot, at(q));
+        if q == RIDGE[6] {
+            enter(&mut pilot, q, vec2(174., -110.), 1.14);
+            enter(&mut pilot, q, vec2(177., -89.), 1.);
+        } else if q == RIDGE[4] {
+            let turn = vec2(108., -135.);
+            walk(&mut pilot, at(turn));
+            enter(&mut pilot, turn, vec2(101., -140.), 1.1);
+            walk(&mut pilot, at(q));
+        } else if q == RIDGE[3] {
+            let turn = vec2(80., -154.);
+            walk(&mut pilot, at(turn));
+            enter(&mut pilot, turn, vec2(86., -151.), 1.1);
+            walk(&mut pilot, at(q));
+            enter(&mut pilot, q, vec2(113., -181.), 1.25);
+        } else if q == RIDGE[1] {
+            enter(&mut pilot, q, vec2(51., -163.), 1.05);
+        }
+    }
+    for &q in RIDGE[1..].iter().chain(EAST[4..6].iter()) {
+        walk(&mut pilot, at(q));
+    }
+    eprintln!(
+        "Inspection road and six doorways {:.1} m",
+        pilot.stats.horizontal - start_ridge
+    );
+    assert!(pilot.stats.horizontal - start_ridge > 850.);
+    for &q in COMMON.iter().rev() {
+        walk(&mut pilot, at(q));
+    }
+    walk(&mut pilot, landning(LOOM));
+    assert!(pilot.stats.horizontal > 1800.);
+    assert!(pilot.stats.impact < 5.);
+    eprintln!(
+        "Coast and ridge round trip {:.1} m in {:.1} s with peak impact {:.1} m/s",
+        pilot.stats.horizontal,
+        pilot.ticks as f32 / HZ as f32,
+        pilot.stats.impact
+    );
+}
+
+#[test]
+fn watch_hearth_can_lift_a_wing_to_the_lost_loom() {
+    use super::loom::{HEADLAND, LOOM};
+    use crate::varld::o_relief;
+    let (x, z, y, _) = OAR[LOOM];
+    let at = |q: Vec2| vec3(x + q.x, y + o_relief(LOOM, q), z + q.y);
+    let mut pilot = Journey::new();
+    let fire = at(HEADLAND[2]);
+    let target = at(HEADLAND[6]);
+    // A normal jump cannot make this height. The watch fire gives lift
+    // without waiting for a wave or having to use the main grate.
+    assert!(target.y - fire.y > 5.);
+    assert!(pilot.environment().uppvind(fire + Vec3::Y) > 6.);
+    assert_eq!(pilot.environment().uppvind(fire + vec3(3., 1., 0.)), 0.);
+    let mut frame = None;
+    pilot.world.objekt_nara(target, 5., |obj| {
+        if obj.sort == crate::varld::Objekt::LostLoom {
+            frame = Some(obj.pos);
+        }
+    });
+    let frame = frame.expect("missing the old frame");
+    let facing = (fire - frame).with_y(0.).normalize();
+    // Aim just in front of the top rail, outside its collision cylinder.
+    let top = frame + Vec3::Y * 1.72 + facing;
+    for eye in [
+        fire + Vec3::Y * 1.6,
+        fire + Vec3::Y * 10.,
+        target + Vec3::Y * 1.6,
+    ] {
+        assert!(pilot.environment().fri_sikt(eye, top));
+    }
+    pilot.body.pos = fire;
+    pilot.step(Vec2::ZERO, false);
+    let mut rising = true;
+    let mut peak = fire.y;
+    for _ in 0..15 * HZ {
+        let p = pilot.body.pos;
+        peak = peak.max(p.y);
+        if p.y > fire.y + 11. {
+            rising = false;
+        }
+        let d = xz(if rising { fire } else { target }) - xz(p);
+        let drift = vind(p, pilot.environment().tid) * (2. / crate::kropp::WING);
+        pilot.step(d * 0.36 - drift, true);
+        if pilot.body.lage == Lage::Mark {
+            break;
+        }
+    }
+    eprintln!(
+        "The watch fire lifted the wing {:.2} m, landed {:.2} m from the aim point",
+        peak - fire.y,
+        pilot.body.pos.distance(target)
+    );
+    assert!(!rising && pilot.body.lage == Lage::Mark);
+    assert!(pilot.body.pos.distance(target) < 1.);
+    assert!(pilot.stats.impact < 5.);
 }

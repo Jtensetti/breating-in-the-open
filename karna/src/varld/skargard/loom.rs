@@ -2,6 +2,7 @@
 //! The washing yard kept its spring. The drying field went up with the
 //! ridge and the old press sits behind a landslip, beyond the orchard.
 use super::{Mark, Objekt, Vec2, mjuk, springs::Spring, vec2};
+use crate::brus::lerp;
 use crate::varld::segavst;
 
 pub(super) const GATE: usize = 178;
@@ -45,7 +46,20 @@ pub(super) fn relief(q: Vec2, rim: f32) -> f32 {
         (38. * rise + (scarp + orchard + beach) * (0.94 + grain * 0.13)) * mjuk(0., 32., rim);
     // A surviving northern ridge marks the old inspection road from afar.
     let crown = 19. * hill(111., -201., 39., 27.) * mjuk(0., 32., rim);
-    WASH.carve(q, land + crown)
+    // Two inspection houses sit on separate benches on the steep descent.
+    if q.y < -115. {
+        let ledge = lerp(land + crown, 14., mjuk(18., 5., q.distance(vec2(102., -141.))));
+        return lerp(ledge, 30., mjuk(12., 5., q.distance(vec2(85., -150.))));
+    }
+    // The court was cut into the slope to keep both thresholds clear.
+    // A sheltered ramp runs between them to the firing pit.
+    if q.y < 150. || q.y > 202. || !(70. ..117.).contains(&q.x) {
+        return WASH.carve(q, land + crown);
+    }
+    let ramp = mjuk(11., 2., segavst(q, vec2(95., 165.), vec2(94., 190.)));
+    let pit = lerp(land, 6.5 + 13. * mjuk(191., 162., q.y), ramp);
+    let cottage = lerp(pit, 17.5, mjuk(11., 4.5, q.distance(vec2(84., 175.))));
+    lerp(cottage, 16., mjuk(13., 4.5, q.distance(vec2(103., 171.))))
 }
 
 // Inward stations, in metres from the well. The wash lane forks at the
@@ -106,7 +120,7 @@ pub(super) const WATCH: [Vec2; 4] = [
 // returning to the central washing yard.
 pub(super) const RIDGE: [Vec2; 11] = [
     vec2(15., -152.),
-    vec2(39., -174.),
+    vec2(39., -166.),
     vec2(61., -184.),
     vec2(87., -169.),
     vec2(115., -151.),
@@ -118,8 +132,20 @@ pub(super) const RIDGE: [Vec2; 11] = [
     vec2(140., 34.),
 ];
 
+// The way up from the watch bends round the sheltered side of the ridge.
+// An open wing can take the shorter line from the fire to the same landing.
+pub(super) const HEADLAND: [Vec2; 7] = [
+    WATCH[1],
+    vec2(96., 180.),
+    vec2(94., 190.),
+    vec2(87., 197.),
+    vec2(89., 206.),
+    vec2(98., 212.),
+    vec2(110., 210.),
+];
+
 pub(super) fn surface(q: Vec2, height: f32) -> Mark {
-    let track = [&PRESS[..], &CLOTH, &EAST, &RETURN, &COMMON, &WATCH, &RIDGE]
+    let track = [&PRESS[..], &CLOTH, &EAST, &RETURN, &COMMON, &WATCH, &RIDGE, &HEADLAND]
         .iter()
         .any(|line| line.windows(2).any(|p| segavst(q, p[0], p[1]) < 2.75));
     if track || segavst(q, Vec2::ZERO, vec2(38., 205.4)) < 3. || height > 58. {
@@ -291,6 +317,16 @@ pub(super) fn lots(i: usize, mut put: impl FnMut(Objekt, f32, f32, f32)) {
         (Sten, 77., -207., 2.1),
         (Lov, 60., -201., 1.5),
         (Obelisk, 105., -196., 1.5),
+        // The dyer's other frame, still carrying the same bands of cloth.
+        // Its last upright and a severed base frame the view over the lip.
+        (LostLoom, 112., 213., 1.),
+        (Obelisk, 105., 217., 1.25),
+        (Obelisk, 118., 211., 0.39),
+        (Glodlok, 114., 214., 1.2),
+        (Sten, 102., 219., 1.4),
+        (Dod, 120., 208., 1.1),
+        (Dod, 100., 201., 0.85),
+        (Glodlok, 84., 200., 1.2),
     ] {
         put(sort, x, z, scale);
     }

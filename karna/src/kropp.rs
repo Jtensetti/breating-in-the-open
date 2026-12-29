@@ -124,7 +124,9 @@ impl Omgivning<'_> {
                     }
                     let Some(h) = o.hinder() else { return };
                     if h.avst(p.x, p.z).0 >= r || (self.borta)(o.id) { return; }
-                    if inkwell::is_pump(o) {
+                    if school::remnant(o) == Some(school::Remnant::Hall) {
+                        school::obstacles(o,p,r,ut);
+                    } else if inkwell::is_pump(o) {
                         ut.push(h);
                         for (width,depth,top) in [(0.34,0.85,6.0),(1.91,0.18,7.54)] {
                             let drive=Hinder { id:o.id, ..Hinder::lada(o.pos.x,o.pos.z,width,depth,o.rot,
@@ -214,7 +216,7 @@ impl Omgivning<'_> {
     pub fn fri_sikt(&self, a: Vec3, b: Vec3) -> bool {
         // A timber partition can be thinner than the old outdoor ray step.
         let step = if matches!(self.rum, Rum::Varld)
-            && (a.y.max(b.y) > 150. || cairnfall::crosses_lodges(a, b)) { 0.12 } else { 1.2 };
+            && (a.y.max(b.y) > 150. || cairnfall::crosses_lodges(a, b) || school::crosses_hall(a, b)) { 0.12 } else { 1.2 };
         let n = (a.distance(b) / step).ceil().max(1.0);
         let mut buf = vec![];
         for i in 1..n as i32 {

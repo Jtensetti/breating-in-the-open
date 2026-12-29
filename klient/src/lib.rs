@@ -517,6 +517,7 @@ impl Varldsvy {
                 && vec2(o.pos.x, o.pos.z).distance_squared(REGION[0].mitt) < 380.*380. { 240 }
                 else if o.sort == Objekt::Spill { (o.id & 3) as u8 }
                 else if o.sort == Objekt::Waypost { karna::varld::roadside::cargo(o) as u8 } else if o.sort == Objekt::Trade { (o.id >> 8) as u8 } else if karna::varld::sky_houses::locked_beacon(o) { modeller::wick::STYLE }
+                else if let Some(part) = karna::varld::school::remnant(o) { modeller::school::style(part) }
                 else if karna::varld::inkwell::is_pump(o) { modeller::inkwell::STYLE }
                 else if karna::varld::cairnfall::is_lodge(o) { modeller::lodges::STYLE }
                 else if himmel { 2 } else { modeller::hometowns::style(o).unwrap_or_else(|| modeller::hamnhus::stil(o)) };
@@ -534,9 +535,10 @@ impl Varldsvy {
                 plats(&mut b, o.pos - mitt, yaw, o.s);
                 let p = vec2(o.pos.x, o.pos.z);
                 let f = match sort {
-                    Objekt::Trade | Objekt::Waypost | Objekt::Spill => [1., 1., 1.],
+                    Objekt::Trade | Objekt::Waypost | Objekt::Spill | Objekt::LostLoom => [1., 1., 1.],
                     Objekt::Lov if stil == 240 => [1., 0.84 + 0.22 * hash(o.id as i32, 7), 0.92],
                     Objekt::Torn if matches!(stil, modeller::wick::STYLE | modeller::inkwell::STYLE) => [1., 1., 1.],
+                    Objekt::Mur if (modeller::school::FIRST..=modeller::school::LAST).contains(&stil) => [1., 1., 1.],
                     _ if stil == modeller::lodges::STYLE => [1., 1., 1.],
                     _ if stil >= modeller::hometowns::FIRST => farg(FOLKFARG[modeller::hometowns::town(stil)]),
                     _ if stil >= 4 => farg(modeller::hamnhus::garn(p)),

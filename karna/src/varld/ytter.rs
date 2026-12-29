@@ -776,6 +776,81 @@ mod prov {
     }
 
     #[test]
+    fn cairnfall_quarry_routes_work_in_both_directions_on_foot_and_mounted() {
+        use cairnfall::{BREACH, HAUL, QUARRY, SLIP};
+        let v = Varld::ny();
+        let jaw = crate::strid::fysik(&crate::proto::JagLage {
+            rider: Some(crate::data::Sort::Stenbagge),
+            maxork: 100.,
+            orkfaktor: 1.,
+            ..Default::default()
+        });
+        let mut path = vec![SLIP[2]];
+        path.extend_from_slice(&QUARRY[..3]);
+        path.extend(BREACH);
+        path.extend(BREACH.into_iter().rev().skip(1));
+        path.extend_from_slice(&QUARRY[4..]);
+        path.extend([SLIP[2], SLIP[3], QUARRY[1]]);
+        path.extend(HAUL);
+        path.push(SLIP[2]);
+        path.extend(path.clone().into_iter().rev().skip(1));
+        ga(&v, &path);
+        travel(&v, &path, &jaw);
+    }
+
+    #[test]
+    fn wedge_house_has_two_open_workrooms_and_a_cut_below_the_rail_ends() {
+        use cairnfall::HAUL;
+        let v = Varld::ny();
+        let mut rooms = vec![];
+        v.objekt_nara(vec3(3256., 44., 1398.), 24., |o| {
+            if cairnfall::is_lodge(o) {
+                rooms.push(*o);
+            }
+        });
+        assert_eq!(rooms.len(), 2);
+        let scene = Omgivning {
+            varld: &v,
+            rum: &Rum::Varld,
+            tid: 0.,
+            extra: &[],
+            falt: &|_, _| None,
+            borta: &|_| false,
+        };
+        for o in rooms {
+            let centre = vec2(o.pos.x, o.pos.z);
+            let street = vec2(HAUL[4].x, centre.y);
+            ga(&v, &[HAUL[4], street, centre, street, HAUL[5]]);
+            let eye = o.pos + crate::Vec3::Y * 1.65;
+            assert!(scene.fri_sikt(eye, vec3(street.x, eye.y, street.y)));
+            assert!(!scene.fri_sikt(eye, eye + crate::Vec3::Z * 5.));
+        }
+        let trench = v.hojd(3216., 1398., false);
+        for z in [1366., 1426.] {
+            assert!(v.hojd(3216., z, false) > trench + 12.);
+        }
+    }
+
+    #[test]
+    fn weighing_shelf_returns_to_the_drovers_road_in_both_directions() {
+        use cairnfall::{ROAD, WEIGH};
+        let v = Varld::ny();
+        assert_eq!((WEIGH[0], WEIGH[6]), (ROAD[4], ROAD[5]));
+        let jaw = crate::strid::fysik(&crate::proto::JagLage {
+            rider: Some(crate::data::Sort::Stenbagge),
+            maxork: 100.,
+            orkfaktor: 1.,
+            ..Default::default()
+        });
+        let mut path = vec![ROAD[3]];
+        path.extend(WEIGH);
+        path.extend([ROAD[6], ROAD[5], ROAD[4]]);
+        path.extend(path.clone().into_iter().rev().skip(1));
+        ga(&v, &path);
+        travel(&v, &path, &jaw);
+    }
+
+    #[test]
     fn cairnfall_hostel_spur_connects_both_sides_of_the_pass() {
         use cairnfall::{HOSTEL, ROAD};
         let v = Varld::ny();

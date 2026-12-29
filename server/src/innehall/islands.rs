@@ -322,14 +322,14 @@ fn routes(i: usize) -> &'static [Round] {
             for (x,z) in [(89., 164.), (110., 162.), (219., 55.)] {
                 yard.add(Sort::Folk, vec2(x,z));
             }
-            for (x,z) in [(65., 140.), (141., 156.)] {
+            for (x,z) in [(65., 140.), (120., 179.)] {
                 yard.add(story.wildlife, vec2(x,z));
             }
             // Append the northern ridge inhabitants; older route slots stay put.
             for (x,z) in [(54., -172.), (92., -160.), (172., -100.), (130., -78.)] {
                 yard.add(Sort::Folk, vec2(x,z));
             }
-            for (x,z) in [(109., -126.), (162., -85.)] {
+            for (x,z) in [(130., -130.), (162., -85.)] {
                 yard.add(story.wildlife, vec2(x,z));
             }
         }
@@ -496,5 +496,28 @@ fn loom_hamlets_keep_their_own_work_rounds() {
         }
     }
     assert!(rounds.iter().filter(|round| round.sort == Sort::Ragbock).count() >= 8);
+    // Keep all 26 original slots, then five coast and six ridge rounds.
+    // A failed placement would otherwise silently shift IDs.
+    assert_eq!(rounds.len(), 37);
+    for (slot, kind, post) in [
+        (26, Sort::Folk, vec2(89., 164.)),
+        (27, Sort::Folk, vec2(110., 162.)),
+        (28, Sort::Folk, vec2(219., 55.)),
+        (29, Sort::Ragbock, vec2(65., 140.)),
+        (30, Sort::Ragbock, vec2(120., 179.)),
+        (31, Sort::Folk, vec2(54., -172.)),
+        (32, Sort::Folk, vec2(92., -160.)),
+        (33, Sort::Folk, vec2(172., -100.)),
+        (34, Sort::Folk, vec2(130., -78.)),
+        (35, Sort::Ragbock, vec2(130., -130.)),
+        (36, Sort::Ragbock, vec2(162., -85.)),
+    ] {
+        let round = &rounds[slot];
+        assert_eq!(round.sort, kind);
+        assert!(
+            (xz(round.start) - vec2(x, z)).distance(post) < 8.,
+            "away from the coast or ridge: {round:?}"
+        );
+    }
     eprintln!("The Crooked Loom has {} working and grazing rounds", rounds.len());
 }

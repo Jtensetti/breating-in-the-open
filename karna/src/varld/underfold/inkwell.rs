@@ -92,6 +92,12 @@ pub(in crate::varld) fn bed(p: Vec2, original: f32) -> f32 {
     let bank = 2.5 + 2.5 * mjuk(31., 14., q.x) + 0.45 * (q.y * 0.12 + q.x * 0.03).sin();
     let bank = bank + 13. * mjuk(81., 98., q.x) * mjuk(36., 7., q.y.abs());
     let target = water + floor + (bank - floor) * mjuk(0.61, 1.10, r);
+    // A school floor lies just below the water. Keep its two-metre ground
+    // triangles level under the desks and grade the old lane down to it.
+    let hall = (q - crate::varld::school::CENTRE).abs();
+    let edge = (hall.x - 5.85).max(hall.y - 5.45);
+    let floor = water - crate::varld::school::WATERLINE;
+    let target = target + (floor - target) * mjuk(4.5, 0., edge);
     original + (target - original) * extent
 }
 

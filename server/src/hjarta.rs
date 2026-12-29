@@ -32,7 +32,7 @@ fn las_kar(s: &str) -> serde_json::Result<Data> {
     let p = d.pos;
     if ar_under(p.y) && p.x.hypot(p.z) > HEM_R - 90. {
         let legacy = serde_json::from_str::<serde_json::Value>(s)?.get("journal").is_none();
-        if legacy || inkwell::in_yard(vec2(p.x, p.z)) {
+        if legacy || deep_yard(vec2(p.x, p.z)).is_some() {
             let floor = Varld::ny().hojd(p.x, p.z, true);
             let water = deep_water(p);
             let support = water.map_or(floor, |y| floor.max(y - 0.9));
@@ -858,6 +858,29 @@ mod test {
             assert_eq!(h.logga(&name, key, VERSION, None, (origin + 1) % 5).unwrap_err(), "ingen_varld");
             assert_eq!(h.kar[&id].d.pos, spawn);
             assert_eq!(h.bok.har(id as i64, Sak::Bar), 5);
+        }
+    }
+
+    #[test]
+    fn canopy_and_orchard_saves_restore_buried_travellers_and_leave_flight_alone() {
+        let world = Varld::ny();
+        for local in [green_lid::position(vec2(132., 39.)), orchard_path()[4]] {
+            let ledge = vec3(local.x, world.hojd(local.x, local.y, true), local.y);
+            check_ledge(ledge);
+        }
+    }
+
+    fn check_ledge(ledge: Vec3) {
+        for legacy in [true, false] {
+            let reload = |p| {
+                let mut save = serde_json::to_value(Data { pos: p, ..Default::default() }).unwrap();
+                if legacy { save.as_object_mut().unwrap().remove("journal"); }
+                las_kar(&save.to_string()).unwrap().pos
+            };
+            assert_eq!(reload(ledge - Vec3::Y * 21.), ledge);
+            assert_eq!(reload(ledge), ledge);
+            let above = ledge + Vec3::Y * 10.;
+            assert_eq!(reload(above), if legacy { ledge } else { above });
         }
     }
 

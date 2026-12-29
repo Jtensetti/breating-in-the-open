@@ -1260,6 +1260,18 @@ fn bell(b: &mut B, accent: u32, line: u32) {
 }
 
 // Half a blanket on the warp. The pattern names the weaver's family.
+// The headland still has the dyer's pattern, bleached on its exposed face.
+// The torn ends distinguish the abandoned frame from the working one.
+pub(super) fn lost_loom(b: &mut B) {
+    loom(b, 0x67988b, ROPE);
+    for (i, length) in [0.24, 0.13, 0.31, 0.22, 0.11].into_iter().enumerate() {
+        let start = vec3(-0.49 + 0.23 * i as f32, 0.38, 0.114);
+        let end = start + vec3(0.10, -length, 0.14);
+        b.f(if i % 2 == 0 { OCHRE } else { CREAM }).mask(CANVAS)
+            .duk(start, start + Vec3::X * 0.065, end + Vec3::X * 0.025, end);
+    }
+}
+
 fn loom(b: &mut B, accent: u32, line: u32) {
     for s in [-1., 1.] {
         b.f(OAK);

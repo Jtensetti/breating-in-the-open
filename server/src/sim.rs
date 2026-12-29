@@ -759,9 +759,7 @@ impl Sim {
         }
         if ar_under(p.y) {
             let here = vec2(p.x, p.z);
-            // The whole flood basin drains back to the same lamp road,
-            // including the opposite bank beyond the usual recovery radius.
-            let lane = if inkwell::in_yard(here) { inkwell::position(0., 0.) } else { here };
+            let lane = deep_yard(here).map_or(here, |site| vec2(site.landmark.x, site.landmark.z));
             e.k.pos = if here.distance(NEDRE) < VALV_R { hissar()[1].1 }
                 // Keep travellers on the same excursion even if they fell
                 // beyond the safe pressure ring. A nearby work yard is part

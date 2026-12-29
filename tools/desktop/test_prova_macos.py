@@ -85,6 +85,12 @@ class Provlogg(unittest.TestCase):
 
     def test_island_routes_require_every_step_in_order(self):
         for route, typ, checks in [
+            ("school", "SCHOOL", [
+                "no school clue on arrival", "read the school rail on foot",
+                "the school and its clerk are still unknown", "the inscription survived away from the gate",
+                "Mara remembers the receipt without giving an order",
+                "a second traveller has no inherited evidence",
+            ]),
             ("islander", "ISLANDER", [
                 "all 180 islands have distinct names", "the worker offers an optional trade",
                 "listening costs nothing", "the worker offers an optional trade",

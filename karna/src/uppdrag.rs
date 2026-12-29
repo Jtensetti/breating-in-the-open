@@ -46,6 +46,9 @@ pub enum Spar {
     Worksite(u8),
     // Append: existing serialized journal variants retain their indices.
     DeepSite(u8),
+    GateRail,
+    SchoolSeat,
+    BellRope,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -176,6 +179,7 @@ pub fn oplats(i: u8) -> Vec3 {
 
 // Skip distant farm elevation queries near the old shore.
 pub fn markbesok(p: Vec3) -> Option<Spar> {
+    if let Some(trace) = crate::varld::school::visit(p) { return Some(trace); }
     let q = vec2(p.x, p.z);
     if p.y > 125. {
         for i in (11..=18).chain(WAYSTOPS.iter().map(|row| row.0 as usize)) {
@@ -510,7 +514,7 @@ fn katalog() -> Vec<Arbete> {
         "The Green Lid",
         crate::varld::deep_sites()[1].camp,
         "A roof without beams",
-        "Beneath the road towards Mosswater, the tall caps shelter an old hearth. See the grove before you decide whether to take timber. The far path loops around the old spore rack and back to the lamps. I could use one piece of wood; there is no need to cut the big stems.",
+        "The tall caps under Mosswater shelter an old hearth. Follow the lamps to the spore rack and look up. There’s deadwood on the high ledge. Bring me a piece of wood from wherever you please. I’d leave the big stems standing.",
         "Good. We can mend the rack without taking the roof off our heads.",
         vec![Bevittna(DeepSite(1)), Lamna(Sak::Tra, 1)],
         22,
@@ -552,6 +556,14 @@ fn katalog() -> Vec<Arbete> {
         "Follow the lamps beneath the road to The Roost. The old retaining walls hold a much stranger orchard now. The east walk goes behind the tall caps and comes out beyond the old shelter. Look at the tall caps, then tell me if you have seen the mill or the mineral bowl on the southern coast.",
         "Then the old path can carry travellers again. I'll leave the hearth lit for them.",
         vec![Bevittna(DeepSite(5)), Antingen(DeepSite(3), DeepSite(4))], 42, Sak::Frostglas,
+    );
+    add(
+        &mut v, 37, "Etta Brill", "The Low Ferry",
+        crate::varld::school::clerk(),
+        "One Chair Too Many",
+        "Mara bought twenty-eight life jackets. Calder copied twenty-nine names. Look under the rail beside the Tuning Gate on Kite’s End. The other half went down with the school. You can still see its roof from the pump at the Inkwell.",
+        "Twenty-eight stepped off. The ferryman went back for the bell. I’ll leave his line open.",
+        vec![Bevittna(GateRail), Antingen(SchoolSeat, BellRope)], 46, Sak::Frostglas,
     );
     v
 }

@@ -20,7 +20,7 @@ fn footprint(o: &Obj) -> f32 {
     match o.sort {
         Andhal => 2.75,
         Lager => 1.65,
-        Trade => 1.12,
+        Trade | LostLoom => 1.12,
         _ => o.hinder().map_or(0.55, |h| h.r),
     }
 }

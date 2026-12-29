@@ -205,3 +205,4 @@ fn nodens_grepp_omprovas_och_overlever_omstart() {
 }
 
 mod freight;
+mod school;

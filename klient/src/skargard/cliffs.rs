@@ -244,7 +244,7 @@ mod tests {
             let mut max_vertices = 0;
             for (i, &(_, _, _, r)) in OAR.iter().enumerate() {
                 let mesh = form(i, far);
-                let rings = if far { 5 } else { (r * 0.58).ceil() as usize };
+                let rings = crate::skargard::base_rings(r, far);
                 let turf = 1 + SEGMENT * rings;
                 let top = SEGMENT * (2 * rings - 1);
                 let foot = turf + SEGMENT * levels.len();

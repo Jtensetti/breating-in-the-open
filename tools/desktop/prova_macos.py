@@ -30,6 +30,12 @@ PROV = {
 
 
 ISLAND_ROUTES = {
+    "school": [
+        "no school clue on arrival", "read the school rail on foot",
+        "the school and its clerk are still unknown", "the inscription survived away from the gate",
+        "Mara remembers the receipt without giving an order",
+        "a second traveller has no inherited evidence",
+    ],
     "islander": [
         "all 180 islands have distinct names", "the worker offers an optional trade",
         "listening costs nothing", "the worker offers an optional trade",
@@ -43,6 +49,7 @@ ISLAND_ROUTES = {
     ],
 }
 EXPEDITIONS = {
+    "school": (["islander", "school"], 6, ISLAND_ROUTES["school"][-1]),
     "islander": (["islander"], 9, ISLAND_ROUTES["islander"][-1]),
     "harbours": (["hav", "harbours"], 4, ISLAND_ROUTES["harbours"][-1]),
     "coast": (["coast", "tempo=4"], 12, "cold ground retires outside the active set"),
@@ -98,7 +105,7 @@ def godkant(namn, logg):
     _, minst, slut = CASES[namn]
     typ = {"crew": "CREW", "klient": "CLIENT", "pace": "PACE", "hav": "HAV", "arbete": "JOURNAL", "origins": "ORIGINS", "lek": "TOOLS", "norr": "NORTH", "hearth": "HEARTH",
            "coast": "COAST", "revisit": "HEARTH", "south": "DETOUR",
-           "islander": "ISLANDER", "harbours": "HAV"}.get(namn, "JOURNEY")
+           "islander": "ISLANDER", "harbours": "HAV", "school": "SCHOOL"}.get(namn, "JOURNEY")
     resultat = re.findall(rf"^{typ} DONE: (\d+) of (\d+) checks$", logg, re.M)
     mandatory = {
         "klient": ["walk rebound", "walk forward using stick", "walk forward using keyboard",

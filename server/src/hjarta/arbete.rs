@@ -124,6 +124,31 @@ mod prov {
         }
     }
     #[test]
+    fn school_evidence_survives_reload_and_both_witnesses_are_paid_once() {
+        let mut h = Hjarta::ny(crate::val(0, ":memory:".into())).unwrap();
+        let n = karna::varld::school::JOB;
+        for (id, trace) in [(27, Spar::BellRope), (28, Spar::SchoolSeat)] {
+            let mut original = Data::default();
+            original.journal.se(trace);
+            let restored = serde_json::from_slice(&serde_json::to_vec(&original).unwrap()).unwrap();
+            h.lagg_kar(id, restored);
+            h.notera(id, Spar::Motte(n));
+            h.svara(id, n, Svar::Ta, &vid(n)).unwrap();
+            assert!(h.svara(id, n, Svar::Lamna, &vid(n)).is_err());
+            h.svara(id, n, Svar::Avsta, &vid(n)).unwrap();
+            h.notera(id, Spar::GateRail);
+            h.svara(id, n, Svar::Ta, &vid(n)).unwrap();
+            let balance = h.bok.har(id as i64, Sak::Bris);
+            h.svara(id, n, Svar::Lamna, &vid(n)).unwrap();
+            h.spola();
+            assert!(h.svara(id, n, Svar::Varor, &vid(n)).is_err());
+            assert_eq!(h.bok.har(id as i64, Sak::Bris), balance + 46);
+            assert_eq!(h.kar[&id].d.journal.klara, [n]);
+            assert_eq!(h.saml.fyrar, [n]);
+        }
+    }
+
+    #[test]
     fn tva_resenarer_ett_ljus_varsin_betalning() {
         let mut h = Hjarta::ny(crate::val(0, ":memory:".into())).unwrap();
         for id in [21, 33] {

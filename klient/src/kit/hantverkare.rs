@@ -1,4 +1,4 @@
-//! Thirty-one named craftspeople and twelve villagers in travel clothes.
+//! Thirty-two named craftspeople and twelve villagers in travel clothes.
 //! All share the rig, joints and grips of the role outfits. The trade must
 //! read in the silhouette without colour. Tools are objects in the hand or
 //! on the back. No flame or glow ever appears in an empty hand.
@@ -13,7 +13,7 @@ pub const BYBOR: u32 = 12;
 
 /// Exactly the names in karna::uppdrag, in numerical order from 6.
 /// The second value is the figure's scale. The joints scale with it.
-const NAMN: [(&str, f32); 31] = [
+const NAMN: [(&str, f32); 32] = [
     ("Iven Pike", 1.0),      // carter
     ("Orla Wick", 0.96),     // hearth keeper
     ("Kit Alder", 0.94),     // basket carrier
@@ -45,6 +45,7 @@ const NAMN: [(&str, f32); 31] = [
     ("Edda Soot", 0.98),
     ("Mara Chalk", 0.96),
     ("Rowan Wicker", 1.02),
+    ("Etta Brill", 0.99),   // keeper of the ferry register
 ];
 
 pub fn namngiven(namn: &str) -> Option<(u32, f32)> {
@@ -2127,8 +2128,58 @@ impl F {
                 });
             }
             25..=30 => self.deep_worker(i - 25),
+            31 => self.ferry_clerk(),
             _ => unreachable!("no craftsperson at index {i}"),
         }
+    }
+
+    fn ferry_clerk(&mut self) {
+        const PATINA: u32 = 0x346965;
+        const CLAY: u32 = 0xa44932;
+        self.kropp(&Kropp {
+            hud: 0xae7255,
+            har: 0xaaa19a,
+            frisyr: Knut,
+            rock: 0x233d47,
+            arm: PATINA,
+            krage: LINNE,
+            byxa: 0x343038,
+            fall: 0.36,
+            vid: 0.24,
+            ..BAS
+        });
+        self.krage(PATINA, 1.21, 0.294);
+        self.halsduk(CLAY);
+        // Keep the salt-stained ledger shut. A ribbon marks the open entry.
+        self.hand(1., |f| {
+            f.b.m = f.b.m.mul(&M4::rx(0.27));
+            f.lada(0xe4c896, RAK, vec3(0., -0.10, 0.078), vec3(0.022, 0.142, 0.102));
+            for x in [-0.027, 0.027] {
+                f.lada(CLAY, VAV, vec3(x, -0.10, 0.078), vec3(0.006, 0.148, 0.107));
+            }
+            f.lada(LADER, VAV, vec3(0., -0.10, -0.029), vec3(0.034, 0.149, 0.009));
+            f.lada(PATINA, VAV, vec3(0., -0.278, 0.143), vec3(0.004, 0.04, 0.013));
+            if f.fin {
+                f.lada(0x875338, RAK, vec3(0., -0.21, 0.179), vec3(0.022, 0.031, 0.003));
+                f.lada(MASSING, BRONS, vec3(0., -0.10, 0.182), vec3(0.038, 0.019, 0.01));
+                for z in [0.02, 0.136] {
+                    f.lada(MASSING, BRONS, vec3(0.034, -0.21, z), vec3(0.004, 0.022, 0.009));
+                }
+            }
+        });
+        // A hooded signal lamp hangs from a brass bail. Only the glass emits.
+        self.hand(-1., |f| {
+            for s in [-1., 1.] {
+                let end = vec3(s * 0.075, -0.127, 0.);
+                f.ror(MASSING, BRONS, Vec3::ZERO, end, 0.009, 0.009);
+                if f.fin {
+                    f.ror(PATINA, BRONS, end, end - Vec3::Y * 0.213, 0.009, 0.011);
+                }
+            }
+            f.svarv(PATINA, BRONS, Vec3::ZERO, &[(-0.15, 0.098), (-0.08, 0.024)], 0.9);
+            f.svarv(0xffc767, GLOD, Vec3::ZERO, &[(-0.322, 0.064), (-0.15, 0.071)], 0.9);
+            f.svarv(MASSING, BRONS, Vec3::ZERO, &[(-0.352, 0.071), (-0.32, 0.085)], 0.9);
+        });
     }
 
     // Distinct work clothes and carried tools for the six deep settlements.
@@ -2243,7 +2294,7 @@ mod tests {
     fn alla_nya_arbeten_har_en_egen_figur() {
         let nya: Vec<_> = karna::uppdrag::alla().iter().filter(|a| a.nr >= 6).collect();
         assert_eq!(nya.len(), NAMN.len());
-        assert_eq!((NAMN.len(), BYBOR), (31, 12));
+        assert_eq!((NAMN.len(), BYBOR), (32, 12));
         let mut nycklar = HashSet::new();
         for a in nya {
             let (k, skala) =
@@ -2257,6 +2308,17 @@ mod tests {
         let bybor: HashSet<_> = (0..BYBOR as u64).map(|id| bybo(id).0).collect();
         assert_eq!(bybor.len(), BYBOR as usize);
         assert!(nycklar.is_disjoint(&bybor));
+    }
+
+    #[test]
+    fn only_ettas_signal_lamp_glows_at_both_distances() {
+        let (key, _) = namngiven("Etta Brill").unwrap();
+        for lod in [0, 2000] {
+            let n = super::super::nat(key + lod).unwrap();
+            let glass: Vec<_> = n.uv.iter().filter(|uv| uv[1] == GLOD).collect();
+            assert!(!glass.is_empty() && glass.iter().all(|uv| uv[0] == 34.));
+            println!("Etta Brill LOD {lod}: {} triangles", n.p.len() / 3);
+        }
     }
 
     #[test]

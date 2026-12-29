@@ -2,6 +2,9 @@ extends RefCounted
 ## A market visit through normal movement and interaction keys. Use an
 ## isolated world. No crafted packets, teleports, inventory or NPC overrides.
 static func visit(p: Node) -> void:
+	if p.val.has("school"):
+		await school(p)
+		return
 	var game: Node = p.spel
 	p.start_ms = Time.get_ticks_msec()
 	p.tempo = 1.0
@@ -64,4 +67,51 @@ static func visit(p: Node) -> void:
 		p.antal_krav = 0
 		await p.hav()
 		return
+	game.avsluta(0 if p.antal_fel == 0 else 1)
+
+# Enter from the square with no journal work, then reopen the same traveller
+# and a stranger. No position overrides or server-side fixture commands.
+static func school(p: Node) -> void:
+	var game: Node = p.spel
+	p.start_ms = Time.get_ticks_msec()
+	p.tempo = 1.0
+	await p.borja("Finch")
+	await p.vanta(2.)
+	var id: int = game.forut.id
+	var job: Dictionary = p._jobb(37)
+	if job.is_empty():
+		await p.fel("the Low Ferry clerk is missing")
+		return
+	p.krav("no school clue on arrival", not job.kand and not job.aktiv and not job.mal[0].ok and not job.mal[1].ok)
+	await p._walk_square(Vector3(112.6,330.,311.),0.65)
+	await p._walk_square(Vector3(112.6,330.,301.),0.68)
+	await p._walk_square(Vector3(106.,330.,298.),0.45)
+	await p.vanta(0.7)
+	job = p._jobb(37)
+	p.krav("read the school rail on foot", job.mal[0].ok and "Under the school rail" in str(game.varld.field_notes()) and game.forut.lage == 0 and p.falls == 0)
+	p.krav("the school and its clerk are still unknown", not job.mal[1].ok and not job.kand and not job.aktiv and not job.redo and game.hud.riktmarke.is_empty())
+	await p.bild("gate_school_rail")
+	await p._walk_square(Vector3(112.6,330.,301.),0.65)
+	await p._walk_square(Vector3(112.6,330.,311.),0.65)
+	game.lamna_varlden()
+	await p.borja("Finch")
+	await p.vanta(1.3)
+	job = p._jobb(37)
+	p.krav("the inscription survived away from the gate", game.forut.id == id and game.varld.pos().z > 308. and job.mal[0].ok and not job.aktiv and "Under the school rail" in str(game.varld.field_notes()))
+	await p._walk_square(Vector3(117.,330.,313.),0.8)
+	await p._walk_square(Vector3(127.,330.,313.),0.8)
+	await p._walk_square(Vector3(127.,330.,305.),0.62)
+	await p._verktygstryck("anvand",5)
+	await p._val(Text.t("ask_rail"))
+	var receipt := false
+	for label in game.menyer.find_children("*","Label",true,false):
+		if label.visible and label.text == Text.t("school_receipt"): receipt = true
+	p.krav("Mara remembers the receipt without giving an order", receipt and not p._jobb(5).aktiv and not p._jobb(37).aktiv and game.hud.riktmarke.is_empty())
+	await p._val(Text.t("ar_hej"))
+	game.lamna_varlden()
+	await p.borja("Plover")
+	await p.vanta(1.3)
+	job = p._jobb(37)
+	p.krav("a second traveller has no inherited evidence", game.forut.id != id and not job.mal[0].ok and not job.mal[1].ok and not job.kand and not p._jobb(5).has("school") and "Under the school rail" not in str(game.varld.field_notes()))
+	print("SCHOOL %s: %d of %d checks" % ["DONE" if p.antal_fel == 0 else "FAILED",p.antal_krav-p.antal_fel,p.antal_krav])
 	game.avsluta(0 if p.antal_fel == 0 else 1)

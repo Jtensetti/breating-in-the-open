@@ -1061,14 +1061,15 @@ func _point_ahead(v: Container, nr: int) -> void:
 func _local_line(nr: int) -> String:
 	return Text.t("tal_ledare_%d" % nr) if nr < 5 else Text.t("local_%d" % nr)
 
-func _conversation(a: Dictionary, lesson := false) -> void:
+func _conversation(a: Dictionary, lesson := false, rail := false) -> void:
 	var nr := int(a.nr)
 	var title: String = Text.namn("@ledare_%d" % nr) if nr < 6 else a.namn
 	var v := _panel("arbete", 490, title)
 	speaker = Vector3(a.pos[0],a.pos[1],a.pos[2])
 	v.get_parent().size_flags_horizontal = Control.SIZE_SHRINK_END
 	var voice := _local_line(nr)
-	if lesson: voice = Val.fyll(Text.t("lesson_%d" % nr))
+	if rail and a.has("school"): voice = Text.t(a.school)
+	elif lesson: voice = Val.fyll(Text.t("lesson_%d" % nr))
 	elif a.klar: voice = a.svar
 	if nr == 0 and not lesson and spel.varldmer.get("klapp") != null:
 		var news := Text.t("tal_klapp_hel" if spel.varldmer.klapp else "tal_klapp_monster")
@@ -1079,6 +1080,8 @@ func _conversation(a: Dictionary, lesson := false) -> void:
 	lines.add_child(_text(voice,19,LJUS,true))
 	var options := HFlowContainer.new()
 	v.add_child(options)
+	if a.has("school") and not rail:
+		options.add_child(_knapp(Text.t("ask_rail"), _conversation.bind(a, false, true)))
 	if nr in TEACHERS and not lesson:
 		options.add_child(_knapp(Text.t("ask_lesson" if nr == 6 else "ask_%d" % nr), _conversation.bind(a,true)))
 	if not a.klar:
@@ -1162,6 +1165,8 @@ func _visa_arbete(a: Dictionary, samtal: bool) -> void:
 				val.add_child(_knapp(Text.t("ar_ta"), _svara_arbete.bind(nr,"Ta")))
 			elif a.aktiv and a.redo:
 				r.add_child(_text(Text.t("ar_atervand",[a.namn]), 16, TURKOS))
+	if samtal and a.has("school"):
+		val.add_child(_knapp(Text.t("ask_rail"), _conversation.bind(a, false, true)))
 	if nr in TEACHERS and samtal and a.aktiv and not a.redo:
 		val.add_child(_knapp(Text.t("ask_lesson" if nr == 6 else "ask_%d" % nr), _conversation.bind(a,true)))
 	if not samtal:

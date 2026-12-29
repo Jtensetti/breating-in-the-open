@@ -453,6 +453,7 @@ pub(crate) fn casting_voice(id: u64, clapper: Option<bool>) -> Option<(String, &
     const HOSTEL: usize = lanes::CAIRNFALL + 5;
     const QUARRY: usize = lanes::CAIRNFALL + 6;
     const WEIGH: usize = lanes::CAIRNFALL + 7;
+    const WEDGE: usize = lanes::CAIRNFALL + 8;
     const SOUTH: usize = 6 * 128;
     const RELAY: usize = SOUTH + 40;
     const PAIR: usize = lanes::FIRST + SOUTH + 44;
@@ -470,6 +471,7 @@ pub(crate) fn casting_voice(id: u64, clapper: Option<bool>) -> Option<(String, &
         (QUARRY, 1) => "casting_cairn_shelf",
         (WEIGH, 0) => "casting_cairn_weights",
         (WEIGH, 1) => "casting_cairn_empty",
+        (WEDGE, 0) => "casting_cairn_wedge",
         (RELAY, 0) => "casting_rim",
         (PAIR, 0) => "casting_haul",
         (CROSSING, 1) => "casting_strip",
@@ -543,12 +545,36 @@ mod tests {
     use std::{collections::HashSet, time::Instant};
 
     #[test]
+    fn low_ferry_patrols_leave_the_register_and_clerk_clear() {
+        use karna::varld::school::{self, Remnant};
+        let clerk = school::clerk();
+        let mut desk = None;
+        Varld::ny().objekt_nara(clerk, 5., |o| {
+            if school::remnant(o) == Some(Remnant::Register) {
+                desk = Some(flat(o.pos));
+            }
+        });
+        let desk = desk.expect("the ferry register is in reach of its clerk");
+        for key in lanes::CAIRNFALL..lanes::CAIRNFALL + 9 {
+            for (_, path) in atlas().sites[&key].rounds() {
+                let person = path.nearest(flat(clerk)).distance(flat(clerk));
+                let register = path.nearest(desk).distance(desk);
+                let r = path.sort.def().r;
+                assert!(person > 2. + r && register > 1.5 + r, "round {key} crosses the desk");
+                if key == lanes::CAIRNFALL + 4 {
+                    println!("Nearest ferry round to clerk {person:.2} m, register {register:.2} m");
+                }
+            }
+        }
+    }
+
+    #[test]
     fn cairnfall_residents_and_copperjaws_share_the_detour() {
         use crate::sim::Sp;
         use karna::{kropp::knapp, proto::TillKlient};
         let mut voices = HashSet::new();
         let mut mounts = 0;
-        for key in lanes::CAIRNFALL..lanes::CAIRNFALL + 8 {
+        for key in lanes::CAIRNFALL..lanes::CAIRNFALL + 9 {
             for &(slot, path) in atlas().sites[&key].rounds() {
                 let id = ROAD | (key as u64) << 4 | slot as u64;
                 let cell = Cell::vid(0, path.start);
@@ -577,8 +603,8 @@ mod tests {
                 }
             }
         }
-        assert_eq!(voices.len(), 11);
-        assert_eq!(mounts, 4);
+        assert_eq!(voices.len(), 12);
+        assert_eq!(mounts, 5);
     }
 
     #[test]

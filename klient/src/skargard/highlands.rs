@@ -8,7 +8,7 @@ use karna::{vec2, vec3};
 use std::collections::HashMap;
 
 pub(super) fn refine(o: &mut Himmelo, i: usize, turf: usize) {
-    let rim = 1 + ((OAR[i].3 * 0.58).ceil() as i32 - 1) * SEGMENT as i32;
+    let rim = 1 + (super::base_rings(OAR[i].3, false) as i32 - 1) * SEGMENT as i32;
     let outer = rim..rim + SEGMENT as i32;
     let tail = o.ix.split_off(turf);
     let mut buffer = Vec::new();
@@ -113,7 +113,7 @@ fn large_island_terrain_tracks_the_footing() {
     use super::{Order, RUTA, bygg, form};
     for (i, budget) in [(177, 32_000), (179, 100_000)] {
         let (x, z, y, r) = OAR[i];
-        let rings = (r * 0.58).ceil() as usize;
+        let rings = super::base_rings(r, false);
         let cliff = form(i, false).ix[3 * SEGMENT * (2 * rings - 1)..][..3].to_vec();
         let tile = (false, (x / RUTA).floor() as i32, (z / RUTA).floor() as i32);
         let mesh = bygg(Order {

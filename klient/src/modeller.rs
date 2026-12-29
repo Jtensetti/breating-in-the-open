@@ -2,6 +2,7 @@
 mod threshold;
 pub(crate) mod wick;
 pub(crate) mod inkwell;
+pub(crate) mod school;
 mod spill;
 mod ember_tree;
 mod hearth;
@@ -428,11 +429,13 @@ pub fn objekt(o: Objekt, detalj: u32) -> Nat {
             let colour = [0xbb4829,0x268e9d,0x406692,0x9a4772][cargo/4];
             island_trades::build(&mut b, karna::varld::roadside::LOADS[cargo], colour, usize::MAX);
         }
+        LostLoom => island_trades::lost_loom(&mut b),
         Trade => {
             let story = karna::island_life::island_story(d as usize);
             island_trades::build(&mut b, story.scene, story.accent, d as usize);
         }
         Hydda | Stall | Smedja if (d & !1) == lodges::STYLE as u32 => luftgard::bygg(&mut b, o, d % 2 == 1, true),
+        Mur if (school::FIRST..=school::LAST).contains(&(d as u8)) => school::build(&mut b,d as u8),
         Torn if (d & !1) == inkwell::STYLE as u32 => inkwell::build(&mut b, d % 2 == 1),
         Torn if (wick::STYLE as u32..=wick::STYLE as u32+1).contains(&d) => wick::build(&mut b, d % 2 == 1),
         Hydda | Stall | Smedja | Torn if d >= hometowns::FIRST as u32 => hometowns::build(&mut b, o, d),

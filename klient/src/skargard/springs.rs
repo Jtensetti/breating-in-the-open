@@ -296,11 +296,7 @@ fn water(i: usize, s: Spring, far: bool) -> Run {
 }
 
 pub(super) fn append(o: &mut Himmelo, i: usize, s: Spring, far: bool) -> usize {
-    let rings = if far {
-        5
-    } else {
-        (OAR[i].3 * 0.58).ceil() as usize
-    };
+    let rings = super::base_rings(OAR[i].3, far);
     let turf = 3 * SEGMENT * (2 * rings - 1);
     let mut banks = Banks {
         island: i,
@@ -342,7 +338,7 @@ mod tests {
                 let mut o = form(i, far);
                 let vertices = o.p.len();
                 let triangles = o.ix.len() / 3;
-                let rings = if far { 5 } else { (r * 0.58).ceil() as usize };
+                let rings = crate::skargard::base_rings(r, far);
                 let turf = SEGMENT * (2 * rings - 1);
                 let old_cliff = o.ix[3 * turf..].to_vec();
                 append(&mut o, i, s, far);
