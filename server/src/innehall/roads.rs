@@ -5,6 +5,7 @@ use Sort::*;
 use karna::kemi::Mark;
 use std::{collections::HashMap, sync::OnceLock};
 
+pub(super) mod commons;
 mod lanes;
 pub(super) mod wild;
 pub(super) use lanes::name;
@@ -276,6 +277,7 @@ fn atlas() -> &'static Atlas {
             }
         }
         lanes::extend(&mut a);
+        commons::extend(&mut a);
         a
     })
 }
@@ -312,13 +314,25 @@ impl Stop {
                     let d = self.along;
                     let origin = self.anchor + d * [-4., 4., 8.][slot];
                     let lengths: &[f32] = match self.work {
+                        _ if commons::street(self.key) => &[8., 6., 4., 3.],
                         Runner => &[18., 13., 9., 5., 3.],
                         Market => &[7., 5., 3.],
                         _ => &[9., 5., 3.],
                     };
+                    let street = commons::street(self.key);
+                    let shoulders: &[f32] = if street {
+                        &[5.5, 4., 6.5, -5.5, -4., -6.5]
+                    } else {
+                        &[4.1, 6.6, -4.1, -7., 9.2, -10.]
+                    };
+                    // Shift along a street to keep a whole beat in one cell,
+                    // including cardinal streets parallel to a cell boundary.
+                    let shifts: &[f32] = if street { &[0., -4., 4., -8.] } else { &[0.] };
+                    let ground = if street { Market } else { self.work };
                     'found: for &length in lengths {
-                        for dx in [4.1, 6.6, -4.1, -7., 9.2, -10.] {
-                            let q = origin + sign * dx * d.perp();
+                        for q in shifts.iter().flat_map(|&along| shoulders.iter().map(move |&dx| {
+                            origin + along * d + sign * dx * d.perp()
+                        })) {
                             let start = q - d * length * 0.5;
                             let end = q + d * length * 0.5;
                             if Cell::vid(0, point(start, 0.)) != Cell::vid(0, point(end, 0.)) {
@@ -335,7 +349,7 @@ impl Stop {
                                 let p = start + d * n as f32;
                                 paths.iter().all(|(_, r): &(usize, Round)| {
                                     r.nearest(p).distance(p) > sort.def().r + r.sort.def().r + 0.9
-                                }) && clear_ground(v, p, sort, self.work)
+                                }) && clear_ground(v, p, sort, ground)
                             });
                             if clear {
                                 let at = |q: Vec2| point(q, v.hojd(q.x, q.y, false));
@@ -446,6 +460,27 @@ pub(crate) fn casting_voice(id: u64, clapper: Option<bool>) -> Option<(String, &
     if id & !0xffff != ROAD {
         return None;
     }
+    if let Some((ward, role)) = commons::speaker((id as usize & 0xffff) >> 4, id & 15) {
+        let voices = [
+            ["casting_hullfast_hands", "casting_hullfast_neighbour", "casting_hullfast_drover"],
+            ["casting_pillowbank_hands", "casting_pillowbank_neighbour", "casting_pillowbank_drover"],
+            ["casting_easting_hands", "casting_easting_neighbour", "casting_easting_drover"],
+            ["casting_salt_hands", "casting_salt_neighbour", "casting_salt_drover"],
+            ["casting_vesper_hands", "casting_vesper_neighbour", "casting_vesper_drover"],
+            ["casting_kilnsea_hands", "casting_kilnsea_neighbour", "casting_kilnsea_drover"],
+            ["casting_greasewater_hands", "casting_greasewater_neighbour", "casting_greasewater_drover"],
+            ["casting_ladles_hands", "casting_ladles_neighbour", "casting_ladles_drover"],
+            ["casting_pippin_hands", "casting_pippin_neighbour", "casting_pippin_drover"],
+            ["casting_fenmarket_hands", "casting_fenmarket_neighbour", "casting_fenmarket_drover"],
+            ["casting_needle_hands", "casting_needle_neighbour", "casting_needle_drover"],
+            ["casting_winter_hands", "casting_winter_neighbour", "casting_winter_drover"],
+            ["casting_kettle_flour", "casting_kettle_wood", "casting_kettle_post"],
+            ["casting_brindle_cork", "casting_brindle_net", "casting_brindle_post"],
+            ["casting_crow_boots", "casting_crow_dogs", "casting_crow_post"],
+            ["casting_reedle_ink", "casting_reedle_meter", "casting_reedle_post"],
+        ];
+        return Some((name(id)?, voices[ward][role]));
+    }
     const PASS: usize = lanes::CAIRNFALL + 1;
     const YARD: usize = lanes::CAIRNFALL + 2;
     const SLIP: usize = lanes::CAIRNFALL + 3;
@@ -492,7 +527,8 @@ pub(super) fn moving(e: &Varelse) -> bool {
     e.rum == 0
         && e.id & !0xffff == ROAD
         && e.agare == 0
-        && (e.sort.def().lag != Lag::Kvav || matches!((e.id >> 4) & 127, 96..=98))
+        && (e.sort.def().lag != Lag::Kvav || matches!((e.id >> 4) & 127, 96..=98)
+            || commons::hunts(((e.id >> 4) & 4095) as usize))
 }
 // Scouts follow their surveyed beat only while undisturbed. Hand back to
 // normal targeting, pursuit and combat as soon as anyone enters sight.
@@ -624,6 +660,10 @@ mod tests {
                         continue;
                     }
                     for b in befolkning(cell) {
+                        // The home gate shares a cell with the first foundry bend.
+                        if commons::speaker((b.id as usize & 0xffff) >> 4, b.id & 15).is_some() {
+                            continue;
+                        }
                         if let Some((_, key)) = casting_voice(b.id, None) {
                             assert_eq!(b.sort, Folk);
                             assert!(crew.insert(key, b).is_none());

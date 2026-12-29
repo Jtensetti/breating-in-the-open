@@ -17,6 +17,9 @@ pub const HEM_R: f32 = 1450.0;
 /// Outermost charted coast. The sea beyond remains navigable.
 pub const VARLD_R: f32 = 3800.0;
 mod ytter;
+pub mod wards;
+pub mod rivers;
+pub mod woodland;
 pub use ytter::cairnfall;
 mod underfold;
 pub use underfold::{inkwell, green_lid, buried_mill};
@@ -222,7 +225,7 @@ fn segavst(p: Vec2, a: Vec2, b: Vec2) -> f32 { let ab = b - a; let t = ((p - a).
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 #[repr(u8)]
-pub enum Objekt { Lov, Gran, Sten, Dod, Svamptrad, Palm, Hydda, Pelare, Vindpelare, Port, Ring, Stubbe, Glodlok, Kristall, Askvaxt, Lager, Mur, Stall, Smedja, Andhal, Torn, Obelisk, Trade, Waypost, Spill, LostLoom }
+pub enum Objekt { Lov, Gran, Sten, Dod, Svamptrad, Palm, Hydda, Pelare, Vindpelare, Port, Ring, Stubbe, Glodlok, Kristall, Askvaxt, Lager, Mur, Stall, Smedja, Andhal, Torn, Obelisk, Trade, Waypost, Spill, LostLoom, Windfall, Alder, Fir, Rush, Litter }
 #[derive(Clone, Copy, Debug)]
 pub struct Obj { pub sort: Objekt, pub pos: Vec3, pub s: f32, pub rot: f32, pub id: u32 }
 
@@ -251,6 +254,8 @@ impl Obj {
         let (p, s) = (self.pos, self.s);
         let c = |r: f32, h: f32| Some(Hinder { id: self.id, ..Hinder::cyl(p.x, p.z, r * s, p.y - 1.5, p.y + h * s) });
         match self.sort {
+            Windfall => Some(Hinder {id:self.id, ..Hinder::lada(p.x,p.z,2.45*s,0.45*s,self.rot,p.y-0.18,p.y+0.98*s)}),
+            Stubbe => c(0.48,0.53), Alder => c(0.4,4.2), Fir => c(0.39,6.1),
             LostLoom => c(0.86, crate::island_life::Scene::Loom.height()),
             Torn if inkwell::is_pump(self) => c(2.12, 3.17),
             Spill => c([1.13, 1.02, 0.9][(self.id & 3) as usize], [1.32, 1.1, 1.68][(self.id & 3) as usize]),
@@ -267,7 +272,7 @@ impl Obj {
     pub fn ger(&self) -> Option<crate::data::Sak> {
         use crate::data::Sak;
         if let Some(sak) = skargard::fynd(self) { return Some(sak); }
-        match self.sort { Objekt::Lov | Objekt::Gran | Objekt::Dod | Objekt::Palm | Objekt::Svamptrad => Some(Sak::Tra), Objekt::Sten => Some(Sak::Sten), Objekt::Kristall => Some(Sak::Djupglod), _ => None }
+        match self.sort { Objekt::Alder | Objekt::Fir | Objekt::Windfall | Objekt::Lov | Objekt::Gran | Objekt::Dod | Objekt::Palm | Objekt::Svamptrad => Some(Sak::Tra), Objekt::Sten => Some(Sak::Sten), Objekt::Kristall => Some(Sak::Djupglod), _ => None }
     }
 }
 
@@ -331,6 +336,7 @@ pub fn hojd(x: f32, z: f32) -> f32 {
     for i in 0..VINDPELARE { h = platt(h, vindpelare(i), 16.0, 12.0); }
     h = lerp(h, 13.0, rf(r0, 90.0, GAP_R + 6.0));
     h = foundry::relief(p, h, vag);
+    h = lerp(h, 10., mjuk(36., 6., wards::home_lane(p)));
     let kust = lerp(h, -16.0, rf(r0 + (brus(x * 0.01, z * 0.01) - 0.5) * 110.0, HEM_R - 60.0, HEM_R + 40.0));
     if r0 <= HEM_R - 90. { return kust; }
     lerp(kust, ytter::hojd(p, r0), mjuk(HEM_R - 90., HEM_R, r0))
@@ -349,7 +355,7 @@ thread_local! { static VAGAR: Vec<(Vec2, Vec2)> = vagar(); }
 /// Avstånd till närmaste väg.
 pub fn vag_avst(p: Vec2) -> f32 {
     if p.length_squared() >= (HEM_R - 90.).powi(2) { return ytter::vag(p); }
-    VAGAR.with(|v| v.iter().map(|&(a, b)| segavst(p, a, b)).fold(ytter::stig(p), f32::min))
+    VAGAR.with(|v| v.iter().map(|&(a, b)| segavst(p, a, b)).fold(ytter::stig(p).min(wards::home_lane(p)), f32::min))
 }
 pub fn region_vid(p: Vec2) -> Option<usize> { (0..4).find(|&i| p.distance(REGION[i].mitt) < 400.0) }
 /// Hur starkt varje region präglar platsen, 0–1.
@@ -359,7 +365,7 @@ pub fn pragel(p: Vec2) -> [f32; 4] {
 
 pub fn mark_typ(x: f32, z: f32, h: f32, ny: f32) -> Mark {
     let p = vec2(x, z);
-    if h < 0.0 { return Mark::Vatten; }
+    if h < 0.0 || rivers::sample(p).is_some_and(|s| h < s.level) { return Mark::Vatten; }
     if ny < 0.72 { return Mark::Sten; }
     if foundry::slag(p) { return Mark::Aska; }
     if h < 1.5 { return Mark::Sand; }
@@ -443,13 +449,36 @@ impl Varld {
         } }
         let mut obj = self.platser.get(&(under, cx, cz)).cloned().unwrap_or_default();
         let bit = Bit { h, mark, obj: vec![] };
-        for n in 0..9u32 {
+        let centre=vec2(ox+16.,oz+16.);
+        let wooded=!under && matches!(woodland::survey(centre,h[8*K+8],mark[8*RAST+8]),Some(woodland::Stand::Broadleaf | woodland::Stand::Mixed | woodland::Stand::Conifer));
+        // Reserve the first nine rolls for historic objects on old saves.
+        for n in 0..if wooded { 17u32 } else { 9u32 } {
             let slump = |k: i32| hash(cx * 97 + n as i32 * 13 + k * 1009, cz * 89 + k * 31 + under as i32 * 7001);
             let (x, z) = (ox + slump(1) * BIT, oz + slump(2) * BIT);
-            let Some(sort) = vaxt(under, x, z, &bit, slump(3), slump(4)) else { continue };
+            let Some(mut sort) = vaxt(under, x, z, &bit, slump(3), slump(4)) else { continue };
+            if n>=9 && (!matches!(sort,Objekt::Lov|Objekt::Gran|Objekt::Alder|Objekt::Fir|Objekt::Litter) ||
+                obj.iter().any(|o|vec2(o.pos.x-x,o.pos.z-z).length_squared()<3.4*3.4)){continue;}
             let s = if sort == Objekt::Sten { 0.7 + slump(5) * 2.2 } else { 0.8 + slump(5) * 0.7 };
             let y = bit.hojd(x - ox, z - oz);
-            obj.push(Obj { sort, pos: vec3(x, y - 0.15, z), s, rot: slump(6) * 6.28, id: ((cx + 512) as u32) << 18 | ((cz + 512) as u32) << 8 | n << 1 | under as u32 });
+            let mut rot=slump(6)*6.28;
+            let s=if sort==Objekt::Litter {1.}else{s};
+            let drop=0.15;
+            if matches!(sort,Objekt::Windfall | Objekt::Litter) {
+                let dx=f(x+1.,z)-f(x-1.,z);
+                let dz=f(x,z+1.)-f(x,z-1.);
+                if sort==Objekt::Windfall {
+                    // Lay a trunk across the slope. Reject unsupported ends
+                    // at ledges and stream beds, even across a tile border.
+                    rot=dx.atan2(-dz);
+                    let d=vec2(rot.cos(),rot.sin())*2.45*s;
+                    if [d,-d].iter().any(|u|(f(x+u.x,z+u.y)-y).abs()>0.34 || vag_avst(vec2(x+u.x,z+u.y))<4.){
+                        sort=Objekt::Stubbe;
+                    }
+                } else {
+                    if dx*dx+dz*dz>0.14 {continue;}
+                }
+            }
+            obj.push(Obj { sort, pos: vec3(x, y - drop, z), s, rot, id: ((cx + 512) as u32) << 18 | ((cz + 512) as u32) << 8 | n << 1 | under as u32 });
         }
         Bit { obj, ..bit }
     }
@@ -493,9 +522,11 @@ fn vaxt(under: bool, x: f32, z: f32, b: &Bit, s: f32, t: f32) -> Option<Objekt> 
     if under && (p.distance_squared(NEDRE) < (VALV_R + 1.).powi(2) || p.length_squared() < 5. * 5.) { return None; }
     if under { if underfold::clear_path(vec2(x, z)) { return None; } return match mark { Mark::Sten => None, _ if s < 0.10 => Some(Objekt::Kristall), _ if s < 0.35 => Some(Objekt::Svamptrad), _ if s < 0.45 => Some(Objekt::Sten), _ if s < 0.52 => Some(Objekt::Glodlok), _ => None }; }
     if matches!(mark, Mark::Vatten | Mark::Lava | Mark::Sten) { return None; }
-    if p.length_squared() > (HEM_R - 90.).powi(2) { return ytter::vaxt(p, s, t); }
+    let grove=woodland::survey(p,b.hojd(lx,lz),mark);
+    if p.length_squared() > (HEM_R - 90.).powi(2) { return ytter::vaxt(p, s, t,grove); }
     if (0..4).any(|i| p.distance(by(i)) < 52.0 || p.distance(REGION[i].mitt) < 40.0 || p.distance(dungeon(i)) < 22.0) || p.distance(LA) < 68.0 || (0..VINDPELARE).any(|i| p.distance(vindpelare(i)) < 20.0) { return None; }
-    if foundry::clear(p) || ytter::stig(p) < 6. || VAGAR.with(|v| v.iter().any(|&(a, b)| segavst(p, a, b) < 6.0)) { return None; }
+    if wards::home_lane(p) < 7. || foundry::clear(p) || ytter::stig(p) < 6. || VAGAR.with(|v| v.iter().any(|&(a, b)| segavst(p, a, b) < 6.0)) { return None; }
+    if let Some(g)=grove {return woodland::plant(g,p,s,t);}
     if s < 0.13 { return Some(Objekt::Sten); }
     let w = pragel(p);
     let lund = brus(x * 0.012 + 50.0, z * 0.012);

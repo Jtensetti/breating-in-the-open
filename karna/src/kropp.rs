@@ -71,7 +71,7 @@ pub struct Omgivning<'a> {
 }
 impl Omgivning<'_> {
     pub fn falt_vid(&self, x: f32, z: f32) -> Option<Falt> { (self.falt)((x / RUTA).floor() as i32, (z / RUTA).floor() as i32) }
-    pub fn vatten(&self, p: Vec3) -> f32 { match self.rum { Rum::Varld => if crate::back::i_backen(p) { 330.12 } else if p.y>150. { spring_water(p).unwrap_or(-1e6) } else if ar_under(p.y) { deep_water(p).unwrap_or(-1e6) } else if p.y > 60.0 || (self.varld.gap_oppet.get() && vec2(p.x, p.z).length() < GAP_R) { -1e6 } else { 0.0 }, Rum::Instans(i) => i.vatten(p.x, p.z) } }
+    pub fn vatten(&self, p: Vec3) -> f32 { match self.rum { Rum::Varld => if crate::back::i_backen(p) { 330.12 } else if p.y>150. { spring_water(p).unwrap_or(-1e6) } else if ar_under(p.y) { deep_water(p).unwrap_or(-1e6) } else if let Some(s) = rivers::sample(vec2(p.x,p.z)) { s.level } else if p.y > 60.0 || (self.varld.gap_oppet.get() && vec2(p.x, p.z).length() < GAP_R) { -1e6 } else { 0.0 }, Rum::Instans(i) => i.vatten(p.x, p.z) } }
     pub fn mark(&self, p: Vec3) -> f32 {
         let h = match self.rum {
             Rum::Varld if let Some(y) = o_hojd(p) => y,
@@ -88,7 +88,7 @@ impl Omgivning<'_> {
                 else if island_spring(i).is_some_and(|s| s.crossing(q) && p.y >= OAR[i].2+s.deck()-0.05) { Mark::Tra }
                 else {o_marktyp(i,q)}
             }
-            Rum::Varld => self.varld.mark(p.x, p.z, ar_under(p.y)),
+            Rum::Varld => wards::deck(p).unwrap_or_else(||self.varld.mark(p.x, p.z, ar_under(p.y))),
             Rum::Instans(i) => i.mark(p.x,p.z)
         }
     }
@@ -98,6 +98,7 @@ impl Omgivning<'_> {
                 if island_spring(i).is_some_and(|s| s.crossing(q) && p.y >= OAR[i].2+s.deck()-0.05) { Vec3::Y }
                 else { o_normal(i,q) }
             }
+            Rum::Varld if wards::deck(p).is_some() => Vec3::Y,
             Rum::Varld => self.varld.normal(p.x,p.z,ar_under(p.y)),
             _ => Vec3::Y
         }
@@ -157,6 +158,7 @@ impl Omgivning<'_> {
                 }
                 else if !self.varld.gap_oppet.get() && !ar_under(p.y) && vec2(p.x, p.z).length() < GAP_R + r { ut.push(Hinder::cyl(0.0, 0.0, GAP_R, 8.0, 12.9)); }
                 crate::gard::hinder(p, r, ut);
+                crate::varld::wards::obstacles(p, r, self.borta, ut);
                 // The moving-landmark query returns the whole cluster within 30 m.
                 // Match the footprint filtering used by static obstacles so a
                 // distant vine cannot stop a hand or ray at the same elevation.
@@ -216,7 +218,7 @@ impl Omgivning<'_> {
     pub fn fri_sikt(&self, a: Vec3, b: Vec3) -> bool {
         // A timber partition can be thinner than the old outdoor ray step.
         let step = if matches!(self.rum, Rum::Varld)
-            && (a.y.max(b.y) > 150. || cairnfall::crosses_lodges(a, b) || school::crosses_hall(a, b)) { 0.12 } else { 1.2 };
+            && (a.y.max(b.y) > 150. || wards::across(a,b) || cairnfall::crosses_lodges(a, b) || school::crosses_hall(a, b)) { 0.12 } else { 1.2 };
         let n = (a.distance(b) / step).ceil().max(1.0);
         let mut buf = vec![];
         for i in 1..n as i32 {
@@ -271,7 +273,10 @@ fn steg_inre(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, 
         else if ind.har(knapp::RULLA) && pa && k.ork > 12.0 && dir != Vec2::ZERO && !f.rider && k.trott <= 0.0 { k.rull = 0.38; k.rulldir = dir.normalize(); k.ork -= 14.0; k.lage = Lage::Rulla; }
         else if simdjup {
             k.lage = Lage::Sim;
-            plan = plan.lerp(dir * if f.simmar { 8.5 } else { 3.6 }, 1.0 - (-5.0 * dt).exp());
+            let flow=if matches!(o.rum,Rum::Varld) && !ar_under(k.pos.y) && k.pos.y<100. {
+                rivers::sample(vec2(k.pos.x,k.pos.z)).map_or(Vec2::ZERO,|s|s.current)
+            } else { Vec2::ZERO };
+            plan = plan.lerp(flow + dir * if f.simmar { 8.5 } else { 3.6 }, 1.0 - (-5.0 * dt).exp());
             k.vel.y = lerp(k.vel.y, (vat - 0.9 - k.pos.y) * 5.0, 1.0 - (-8.0 * dt).exp());
             if !f.simmar && dir != Vec2::ZERO { kostnad = 4.0; }
             if nytt_hopp { k.vel.y = 6.0; }
@@ -312,6 +317,16 @@ fn steg_inre(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, 
             let trog = if o.falt_vid(k.pos.x, k.pos.z) == Some(Falt::Is) { 1.2 } else { 13.0 };
             let vad = if vat - mark > 0.4 && !f.simmar { 0.6 } else { 1.0 };
             let mut desired = dir * gait * vad;
+            // Hooves sink farther than boots in peat. A causeway, deck,
+            // packed trail or frozen crust keeps its ordinary gait.
+            if matches!(o.rum,Rum::Varld) && k.pos.y<3.6 && k.pos.y>=0.
+                && o.falt_vid(k.pos.x,k.pos.z)!=Some(Falt::Is) {
+                let p=vec2(k.pos.x,k.pos.z);
+                if woodland::survey(p,k.pos.y,o.marktyp(k.pos))==Some(woodland::Stand::Bog)
+                    && vag_avst(p)>5. && k.pos.y-o.mark(k.pos)<0.3 {
+                    desired*=if f.rider {0.62} else {0.78};
+                }
+            }
             if k.pos.y < vat && mark < vat && matches!(o.rum, Rum::Varld)
                 && let Some((i, q)) = skargard::fot(k.pos) && let Some(s) = island_spring(i)
             {

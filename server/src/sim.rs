@@ -24,6 +24,26 @@ use std::collections::HashMap;
 use std::sync::Arc;
 
 pub type Lager = (u32, bool);
+const DOOR_TIME: f32 = 9.;
+pub(crate) const WARD_TRADES: std::ops::Range<u16> = 0x4000..0x4100;
+
+/// Neither a menu nor a remembered visit is proof of proximity. Both
+/// the simulation and the ledger resolve the offer from the current lot.
+pub(crate) fn ward_terms(code: u16, place: &crate::ipc::Plats) -> Option<(Sak, u16, Sak)> {
+    if place.rum != 0 || !place.pos.is_finite() || !WARD_TRADES.contains(&code) {
+        return None;
+    }
+    let (here, cost, count, product) = wards::counter(place.pos)?.trade()?;
+    (code == here).then_some((cost, count, product))
+}
+
+impl Varelse {
+    pub(crate) fn on_foot(&self, s: &Sp) -> bool {
+        self.spelare() && self.rum == 0 && self.hp > 0. && self.k.lage == Lage::Mark
+            && !self.st.last() && s.nere <= 0. && s.fast == 0 && s.rider.is_none()
+    }
+}
+
 /// Syn och förflyttning kan följa en flygare över kanten. Ett markfält
 /// hör däremot alltid till ett golv. Eld på en ö kan aldrig bränna byn under.
 pub type Faltlager = (u32, u8);
@@ -159,9 +179,7 @@ impl Varelse {
         }
         (f, fas)
     }
-    fn spoke(&self) -> Spoke { let (flaggor, fas) = self.flaggor(); Spoke { id: self.id, sort: self.sort, rum: self.rum, pos: self.k.pos, yaw: self.yaw, hp: (self.hp / self.maxhp).clamp(0.0, 1.0), flaggor, fas, stat: self.stat.clone(), quiet: self.k.lage == Lage::Mark && self.attack.is_none()
-        && self.k.vel.length_squared() < 1.6 * 1.6 && self.st.brand <= 0.
-        && self.sp.as_ref().is_none_or(|s| s.slagvila <= 0.), blick: self.sp.as_ref().map_or(1.0, |s| if s.nere > 0.0 { 0.01 } else { s.eg().blick }) } }
+    fn spoke(&self) -> Spoke { let (flaggor, fas) = self.flaggor(); Spoke { id: self.id, sort: self.sort, rum: self.rum, pos: self.k.pos, yaw: self.yaw, hp: (self.hp / self.maxhp).clamp(0.0, 1.0), flaggor, fas, stat: self.stat.clone(), quiet: self.quiet_approach(), blick: self.sp.as_ref().map_or(1.0, |s| if s.nere > 0.0 { 0.01 } else { s.eg().blick }) } }
     pub fn jaglage(&self) -> JagLage {
         let s = self.sp.as_ref().unwrap();
         let (_, _, maxork) = av_fron(s.mer.fron);
@@ -315,7 +333,37 @@ impl Sim {
             if self.falt.contains_key(&(k.0, k.1, x, z)) { continue; }
             if self.med(k.0, q, |o| o.marktyp(q)).brinner() { self.satt_falt((k.0, k.1), x, z, Some((Falt::Eld, 6.0)), av); }
         }
-        if self.tick % 30 == 0 { self.borta.retain(|_, t| *t > tid); }
+        self.maintain_doors();
+    }
+
+    fn maintain_doors(&mut self) {
+        let now = self.tid;
+        let resource_tick = self.tick % 30 == 0;
+        self.borta.retain(|&id, until| {
+            if *until > now + 1. {
+                return true;
+            }
+            let Some(lot) = wards::door(id) else {
+                // Harvested resources retain their existing one-second cadence.
+                return !resource_tick || *until > now;
+            };
+            // Check live bodies after movement and recent neighbour sightings.
+            // Renewal is sent well before expiry, even across a cell handoff.
+            let occupied = self.v.iter().any(|e| e.spelare() && e.rum == 0 && e.hp > 0.
+                && lot.threshold(e.k.pos))
+                || self.spoken.values().any(|(s, _, seen)| now - seen < 1.5
+                    && s.sort == Sort::Spelare && s.rum == 0 && s.hp > 0. && lot.threshold(s.pos));
+            if occupied {
+                *until = now + 2.;
+                self.borta_nytt.push((id, 2.));
+            } else if *until <= now {
+                // Each node owns its expiry. A zero is a local close notification,
+                // never a command to cancel a newer opening on another node.
+                self.borta_nytt.push((id, 0.));
+                return false;
+            }
+            true
+        });
     }
 
     // ---- Ett steg ----
@@ -660,6 +708,24 @@ impl Sim {
         let p = e.k.pos;
         if s.rider.is_some() { self.kliv_av(e, s, false); return; }
         if s.fast != 0 { return; }
+        if e.on_foot(s) {
+            if let Some(lot) = wards::door_at(p) {
+                self.borta.insert(lot.id, self.tid + f64::from(DOOR_TIME));
+                self.borta_nytt.push((lot.id, DOOR_TIME));
+                return;
+            }
+            if wards::counter(p).is_some_and(|lot| lot.kind == 3) {
+                if e.strid > 0. {
+                    self.till.push((e.id, TillKlient::Nej("i_strid".into())));
+                    return;
+                }
+                e.hp = e.maxhp;
+                e.k.ork = av_fron(s.mer.fron).2;
+                e.k.trott = 0.;
+                self.till.push((e.id, TillKlient::Sag { nyckel: "stable_rest".into(), arg: vec![] }));
+                return;
+            }
+        }
         if e.rum == 0 && e.spelare() {
             if let Some((_, mal)) = hiss(p) {
                 if ar_under(mal.y) && !s.mer.valt {
@@ -904,7 +970,8 @@ impl Sim {
     }
 
     fn tank_mob(&mut self, e: &mut Varelse) {
-        if crate::innehall::islands::steer(self, e) { return; }
+        let routed = crate::innehall::islands::steer(self, e);
+        if self.read_approach(e, routed) || routed { return; }
         let d = e.sort.def();
         let p = e.k.pos;
         let hem = vec2(e.hem.x - p.x, e.hem.z - p.z);
@@ -1201,8 +1268,7 @@ impl Sim {
         // En blixt som hoppar träffar varje mål högst en gång. Annars studsar den mellan blöta vänner tills de dör.
         if f.el == Some(El::Blixt) && f.hopp < 4 { let nyss = self.tid - e.kedjad < 0.6; if f.hopp > 0 && nyss { return; } e.kedjad = self.tid; }
         if f.hopp == 7 {
-            let (tid, r) = (self.tid, f.sort.def().rid);
-            if let (Some(s), Some(r)) = (e.sp.as_mut(), r) { s.rider = Some((f.sort, f.skada)); s.ridork = r.ork; s.tamjer = if r.tam && s.mer.tam != Some(f.sort) { 1.0 } else { 0.0 }; e.nystat(tid); }
+            e.take_saddle(f, self.tid);
             return;
         }
         if f.lyft { self.lyft(e, f); return; }
@@ -1334,7 +1400,8 @@ impl Sim {
                 if e.agare != 0 && e.agare != f.av { return; }
                 if e.agare == 0 && !self.wild_contact(e, f.av) { return; }
                 // Djuret försvinner här och dyker upp under ryttaren i samma ögonblick
-                self.eff.push(Effekt { mal: f.av, av: e.id, part: None, sort: e.sort, skada: e.hp, tyngd: 0.0, el: None, knuff: Vec3::ZERO, kraft: 3.0, knut: false, hopp: 7, lyft: false });
+                // A boarding reply carries the animal's footing for an incoming glider.
+                self.eff.push(Effekt { mal: f.av, av: e.id, part: None, sort: e.sort, skada: e.hp, tyngd: 0.0, el: None, knuff: e.k.pos, kraft: 3.0, knut: false, hopp: 7, lyft: false });
                 e.hp = 0.0; e.liv = 0.0;
             }
             _ => {}

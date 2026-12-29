@@ -88,6 +88,7 @@ pub struct Varldsvy {
     /// 0 låg, 1 mellan, 2 hög
     #[export] kvalitet: i32,
     #[export] sjal: i32,
+    #[export] calling: i32,
     pibble_steg: Option<(Vec3, f32, f32)>,
     #[export] rackvidd: f32,
     grupper: HashMap<u32, Grupp>, obj_mesh: HashMap<(u8, u8), Gd<ArrayMesh>>, visade: HashMap<u64, Visad>, moln: Moln, partiklar: Option<(Grupp, Grupp)>, lampor: Vec<Gd<OmniLight3D>>,
@@ -101,7 +102,7 @@ fn json_heltal(v: serde_json::Value) -> serde_json::Value { use serde_json::Valu
 #[godot_api]
 impl INode3D for Varldsvy {
     fn init(base: Base<Node3D>) -> Self {
-        Varldsvy { base, s: None, varld: Rc::new(Varld::ny()), fabrik: None, brickor: HashMap::new(), bestallda: HashMap::new(), removed: Default::default(), mark_mat: None, vatten_mat: None, spring_mat: None, gras_mat: None, figur_mat: None, moln_mat: None, ljus_mat: None, varning_mat: None, is_mat: None, gras_mesh: None, kvalitet: 1, sjal: 0, pibble_steg: None, rackvidd: 1700.0,
+        Varldsvy { base, s: None, varld: Rc::new(Varld::ny()), fabrik: None, brickor: HashMap::new(), bestallda: HashMap::new(), removed: Default::default(), mark_mat: None, vatten_mat: None, spring_mat: None, gras_mat: None, figur_mat: None, moln_mat: None, ljus_mat: None, varning_mat: None, is_mat: None, gras_mesh: None, kvalitet: 1, sjal: 0, calling: -1, pibble_steg: None, rackvidd: 1700.0,
             grupper: HashMap::new(), obj_mesh: HashMap::new(), visade: HashMap::new(), moln: Moln::default(), partiklar: None, lampor: vec![], varning: None, faltyta: None, isyta: None, falt_sum: 0, rumsrot: None, rumsmall: -1, vaggar: vec![], statiska: vec![],
             ack: 0.0, forra: START, nu: START, mjukfel: Vec3::ZERO, jag: Default::default(), sista_yaw: 0.0, hander: VarArray::new(), mer_json: GString::new(), varld_json: GString::new(), mer_ny: false, varld_ny: false, varld_forra: None, hjarna: None, tid: 0.0, steg_ljud: 0.0, antal_figurer: 0, sista_ind: Default::default(), forra_lage: Lage::Mark }
     }
@@ -230,6 +231,9 @@ impl Varldsvy {
     #[func] fn foundry_lane(&self) -> PackedVector2Array {
         PackedVector2Array::from(&foundry::LANE[1..].iter().map(|p| Vector2::new(p.x,p.y)).collect::<Vec<_>>()[..])
     }
+    #[func] fn ward_door_open(&self, id: i64) -> bool {
+        self.s.as_ref().is_some_and(|s| s.borta.contains(&(id as u32)))
+    }
     #[func] fn cave_floor(&self, x: f32, z: f32) -> f32 { self.varld.hojd(x, z, true) }
     #[func] fn hojd(&self, x: f32, z: f32) -> f32 { karna::varld::hojd(x, z) }
     /// Materialets id, eller -1 när ingen källa är nåbar i den här riktningen.
@@ -284,6 +288,22 @@ impl Varldsvy {
         for g in s.andra.values() { let d = g.r.pos.distance(p) - g.ser.sort.def().r; let n = || if g.ser.namn.is_empty() { String::new() } else { g.ser.namn.clone() }; let so = g.ser.sort; if g.r.hp <= 0.0 && g.r.lage() != Lage::Nere { continue; }
             match so { Sort::Kista if d < 2.0 => prova(d, "oppna", n(), so as i32), Sort::Fro if d < 2.0 => prova(d, "ta_suck", n(), so as i32), Sort::Ledare | Sort::Folk if d < 2.4 => prova(d, "prata", n(), so as i32), Sort::Urandan if d < 3.6 && g.r.flaggor & flagga::STEL != 0 => prova(d, "klattra_upp", n(), so as i32), Sort::Spelare | Sort::Foljare if d < 2.2 && g.r.lage() == Lage::Nere => prova(d, "hjalp_upp", n(), so as i32), q if d < 2.6 && self.jag.rider.is_none() && q.def().rid.is_some() && !matches!(q, Sort::Urandan) => prova(d, "rid", n(), so as i32), _ => {} } }
         if s.mall.is_none() && self.jag.rider.is_none() && self.jag.fast==0 {
+            if self.jag.kropp.lage == Lage::Mark {
+                if let Some(lot)=wards::door_at(p) {
+                    if !s.borta.contains(&lot.id) {return varray!["ward_open",lot.name(),-1];}
+                } else if let Some(lot)=wards::counter(p) {
+                    if let Some((code,cost,count,item))=lot.trade() {
+                        let price=format!("{} {} for 1 {}",count,cost.namn()[0],item.namn()[0]);
+                        return varray!["ward_trade",price.as_str(),code as i32];
+                    }
+                    match lot.kind {
+                        2 => return varray!["ward_forge",lot.name(),-1],
+                        3 => return varray!["ward_rest",lot.name(),-1],
+                        5|6 => return varray!["ward_cook",lot.name(),-1],
+                        _ => {}
+                    }
+                }
+            }
             if let Some((key,mal))=hiss(p) {
                 let key=if ar_under(mal.y) && !s.mer.valt {"g_valj_folk"} else {key};
                 return varray![key,"",-1];
@@ -327,7 +347,7 @@ impl Varldsvy {
     #[func] fn zon(&self) -> i32 { let i = self.s.as_ref().is_some_and(|s| s.mall.is_some()); karna::strid::zon(i as u32, self.jag.kropp.pos) as i32 }
     #[func] fn region(&self) -> i32 { let p = self.jag.kropp.pos; region_vid(vec2(p.x, p.z)).map_or(-1, |r| r as i32) }
     /// Samma resenär i namnvalet och i den spelade världen.
-    #[func] fn provfigur(&self) -> Gd<ArrayMesh> { rita::nat(&kit::nat(0).unwrap()) }
+    #[func] fn provfigur(&self) -> Gd<ArrayMesh> { rita::nat(&kit::nat(kit::appearance_key(self.calling, 0)).unwrap()) }
     /// Alla figurer uppställda, för granskning.
     #[func] fn galleri(&mut self, p: Vector3) {
         if self.s.is_some() { return; }
@@ -549,6 +569,7 @@ impl Varldsvy {
                 plats(&mut b, o.pos - mitt, yaw, o.s);
                 let p = vec2(o.pos.x, o.pos.z);
                 let f = match sort {
+                    Objekt::Fir | Objekt::Alder | Objekt::Windfall | Objekt::Litter | Objekt::Rush | Objekt::Stubbe |
                     Objekt::Trade | Objekt::Waypost | Objekt::Spill | Objekt::LostLoom => [1., 1., 1.],
                     Objekt::Lov if stil == 240 => [1., 0.84 + 0.22 * hash(o.id as i32, 7), 0.92],
                     Objekt::Torn if matches!(stil, modeller::wick::STYLE | modeller::inkwell::STYLE) => [1., 1., 1.],
@@ -656,7 +677,7 @@ impl Varldsvy {
         if d > mellan * mellan { 2000 } else if d > nara * nara { 1000 } else { 0 }
     }
     #[allow(clippy::too_many_arguments)]
-    fn person(&mut self, id: u64, p: Vec3, yaw: f32, folk: usize, drakt: u16, vapen: u16, pose: f32, fas: f32, gang: f32, fl: f32, lage: Lage, rider: Option<Sort>, sjal: i32, bar: bool, val: Option<(u8, bool)>) {
+    fn person(&mut self, id: u64, p: Vec3, yaw: f32, folk: usize, drakt: u16, vapen: u16, pose: f32, fas: f32, gang: f32, fl: f32, lage: Lage, rider: Option<Sort>, appearance: Option<(i32, i32)>, bar: bool, val: Option<(u8, bool)>) {
         let f = farg(FOLKFARG[folk.min(4)]); let slump = (id.wrapping_mul(0x9E3779B97F4A7C15) >> 40) as f32 / 16777216.0;
         let farg = [f[0], f[1], f[2], slump];
         let lod = self.fjarr(p);
@@ -667,6 +688,7 @@ impl Varldsvy {
         let grip = val.filter(|(nr,_)| fri && (1..=5).contains(nr) && matches!(hand, 0 | 7 | 8));
         let hand = if last { 9 } else if grip.is_some() && hand == 0 { 11 }
             else if grip.is_none() && matches!(hand,7 | 8) { 0 } else { hand };
+        let (sjal, calling) = appearance.unwrap_or((0, -1));
         let egen = [fas + 8. * sjal.clamp(0, 3) as f32, gang, pose, fl % 64. + 64. * hand as f32];
         let (d, dn) = Sak(drakt).utr().map_or((0, 0), |u| (u.0 as u32 + 1, u.2 as u32)); let (v, vn) = Sak(vapen).utr().map_or((0, 0), |u| (u.0 as u32 + 1, u.2 as u32));
         let mut q = p;
@@ -675,7 +697,8 @@ impl Varldsvy {
             self.grupp(300 + r as u32).lagg(p, yaw, 1.0, farg, [fas, gang, if lage == Lage::Glid { 2.0 } else { 0.0 }, 0.0]); q += Vec3::Y * (r.def().rid.map_or(1.5, |r| r.sits) - 0.82); }
         // Håll nere antalet ritgrupper. På långt håll syns inga gradspännen
         // och på medelhåll har redskapen fortfarande sin fulla utformning.
-        self.grupp(lod + d * 3 + if lod == 2000 { 0 } else { dn }).lagg(q, yaw, 1.0, farg, egen);
+        let outfit = lod + d * 3 + if lod == 2000 { 0 } else { dn };
+        self.grupp(kit::appearance_key(calling, outfit)).lagg(q, yaw, 1.0, farg, egen);
         if let Some((nr, fylld)) = grip {
             self.grupp(verktyg::nyckel(lod, nr, fylld)).lagg(q, yaw, 1., farg, egen);
         } else if fri && lage != Lage::Sim && hand != 6 && (!tom || v > 0) {
@@ -762,8 +785,8 @@ impl Varldsvy {
             let bar = s.back.as_ref().is_some_and(|b| b.bar_sten(id));
             let fl = if self.dra(s.mote.as_ref(), id, p, yaw) { 640. + fl % 64. } else { fl };
             match so {
-                Sort::Spelare | Sort::Foljare => self.person(id, p, yaw, folk, dr, va, egen, fas, gang, fl, lage, ri, 0, bar, val),
-                Sort::Vakt => self.person(id, p, yaw, folk, Sak::rustning(0, 0, 0).0, Sak::rustning(2, 1, 0).0, egen, fas, gang, fl, lage, None, 0, false, None),
+                Sort::Spelare | Sort::Foljare => self.person(id, p, yaw, folk, dr, va, egen, fas, gang, fl, lage, ri, None, bar, val),
+                Sort::Vakt => self.person(id, p, yaw, folk, Sak::rustning(0, 0, 0).0, Sak::rustning(2, 1, 0).0, egen, fas, gang, fl, lage, None, None, false, None),
                 Sort::Ledare if let Some(key) = kit::invanare(&g.ser.namn) => {
                     self.grupp(key).lagg(p,yaw,1.,[1.,1.,1.,(id % 89) as f32 / 89.],[fas,gang,egen,fl]);
                 }
@@ -771,7 +794,7 @@ impl Varldsvy {
                     let lod = if self.fjarr(p) == 2000 { 2000 } else { 0 };
                     self.grupp(lod + key).lagg(p, yaw, langd, [1., 1., 1., (id % 89) as f32 / 89.], [fas, gang, egen, fl]);
                 }
-                Sort::Ledare => self.person(id, p, yaw, folk, Sak::rustning([0, 3, 2, 1, 1, 1][folk.min(5)], 0, 2).0, Sak::rustning([0, 3, 2, 1, 1, 1][folk.min(5)], 1, 1).0, egen, fas, gang, fl, lage, None, 0, false, None),
+                Sort::Ledare => self.person(id, p, yaw, folk, Sak::rustning([0, 3, 2, 1, 1, 1][folk.min(5)], 0, 2).0, Sak::rustning([0, 3, 2, 1, 1, 1][folk.min(5)], 1, 1).0, egen, fas, gang, fl, lage, None, None, false, None),
                 Sort::Folk => {
                     let (key, langd) = kit::bybo(id); let f = farg(FOLKFARG[folk.min(4)]);
                     let slump = (id.wrapping_mul(0x9E3779B97F4A7C15) >> 40) as f32 / 16777216.0;
@@ -806,7 +829,7 @@ impl Varldsvy {
             let (yaw, fas, gang, dold) = (u.yaw, u.fas, u.gang, u.dold); self.sista_yaw = yaw;
             let (dr, va) = (s.mer.drakt.map_or(0, |d| d.0), s.mer.vapen.map_or(0, |d| d.0)); let folk = if s.mer.valt { s.mer.folk as usize } else { 4 };
             let fl = if !dold && self.dra(s.mote.as_ref(), s.id, p, yaw) { 640. + fl % 64. } else { fl };
-            if !dold { self.person(s.id, p, yaw, folk, dr, va, pose, fas, gang, fl, lage, j.rider, self.sjal, s.back.as_ref().is_some_and(|b| b.bar_sten(s.id)), Some((nr, fylld))); }
+            if !dold { self.person(s.id, p, yaw, folk, dr, va, pose, fas, gang, fl, lage, j.rider, Some((self.sjal, self.calling)), s.back.as_ref().is_some_and(|b| b.bar_sten(s.id)), Some((nr, fylld))); }
             if j.st.brand > 0.0 { self.moln.eld(p + Vec3::Y * 0.8, 0.3); }
             // Fotsteg, landning och damm
             if j.kropp.duns > 7.0 && self.forra_lage != Lage::Mark { self.ljud("landar", p); for _ in 0..8 { self.moln.damm(p, 0xc8b898); } }
@@ -975,9 +998,41 @@ fn kartografi() -> VarDictionary {
         let q = |p: Vec2| Vector2::new(p.x, p.y);
         varray![ort.ort, q(ort.mitt), ort.land, ort.leder[0], q(ort.mal(0)), ort.leder[1], q(ort.mal(1))].to_variant()
     }).collect();
-    let places: VarArray = karna::varld::cairnfall::PLACES.iter().map(|&(name, p, radius)| {
+    let mut places: VarArray = karna::varld::cairnfall::PLACES.iter().map(|&(name, p, radius)| {
         varray![name, Vector2::new(p.x, p.y), radius, YTTRE[4].land].to_variant()
     }).collect();
+    let xy = |p:Vec3| Vector2::new(p.x,p.z);
+    let ward_centres: VarArray = wards::all().iter().map(|w|v3(w.point(0.,0.)).to_variant()).collect();
+    let estates:VarArray=wards::estates().iter().map(|lots|{
+        let cluster:VarArray=lots.iter().map(|l|{
+            varray![l.id as i64,l.theme as i32,l.kind as i32,v3(l.centre),
+                Vector2::new(l.back.x,l.back.y),l.width,l.depth,l.height].to_variant()
+        }).collect();
+        cluster.to_variant()
+    }).collect();
+    let mut crossings=VarArray::new();
+    let mut details=VarArray::new();
+    for w in wards::all(){
+        let at=w.point(0.,0.);
+        places.push(&varray![w.name,xy(at),68.,YTTRE[w.index].land].to_variant());
+        details.push(&varray![w.name,xy(at),at.y,w.index as i32].to_variant());
+        if let Some((deck,width,length))=w.span(){
+            crossings.push(&varray![w.index as i32,v3(deck),Vector2::new(w.back.x,w.back.y),width,length].to_variant());
+        }
+    }
+    let mut streams=VarArray::new();
+    for r in rivers::all(){
+        let nodes:VarArray=r.nodes.iter().map(|p|xy(*p).to_variant()).collect();
+        streams.push(&nodes.to_variant());
+        // Put the bearing in the tidal reach where the current opens
+        // into the sea. The final control point itself is offshore.
+        for (name,p) in [(r.source,r.nodes[0]),(r.mouth,r.nodes[r.nodes.len()-4])] {
+            places.push(&varray![name,xy(p),26.,r.name].to_variant());
+            details.push(&varray![name,xy(p),p.y,r.index as i32].to_variant());
+        }
+        let p=r.nodes[5];
+        places.push(&varray![r.name,xy(p),32.,YTTRE[r.index].land].to_variant());
+    }
     let deep: VarArray = karna::varld::deep_sites().iter().map(|site| {
         varray![site.name, Vector2::new(site.landmark.x, site.landmark.z), site.landmark.y].to_variant()
     }).collect();
@@ -993,7 +1048,8 @@ fn kartografi() -> VarDictionary {
     let kaj = hissar()[1].1;
     // Source shelter and combat boundaries from the same rules as the server.
     vdict! {
-        "reach_places" => &places,
+        "reach_places" => &places, "ward_centres" => &ward_centres, "estates" => &estates,
+        "crossings" => &crossings, "chart_details" => &details, "streams" => &streams,
         "shoal" => v3(pool), "sounder" => v3(inkwell::sounder()), "reef_roots" => &roots, "ford_marks" => &marks,
         "kust" => &kust, "oar" => &oar, "leder" => &leder, "deep_sites" => &deep, "regional_lifts" => &lifts,
         "kaj" => v3(kaj), "spegel" => hojd_under(0., 0.),

@@ -19,6 +19,7 @@ pub struct Ort {
 }
 
 impl Ort {
+    pub(super) fn outer_grade(&self) -> f32 { self.gard[1].2 }
     // The quay faces away from the path to the outer workplace.
     fn hav(&self) -> Vec2 {
         let ut = self.mitt.normalize();
@@ -260,17 +261,18 @@ pub(super) fn stig(p: Vec2) -> f32 {
 // Allow extra space for pedestrians and existing buildings.
 pub(crate) fn farled_fri(p: Vec2) -> bool {
     if p.length_squared() < (HEM_R - 90.).powi(2) {
-        return stig(p) > 54. && (p.x < -354. || p.x > 54. || p.y < 516. || p.y > 814.
+        return super::wards::home_lane(p) > 54. && stig(p) > 54. && (p.x < -354. || p.x > 54. || p.y < 516. || p.y > 814.
             || super::foundry::LANE.windows(2).all(|w| segavst(p,w[0],w[1]) > 54.));
     }
     let i = bygd(p);
     let ort = YTTRE[i];
-    vag(p) > 54. && p.distance(ort.mitt) > 80. && (0..2).all(|k| p.distance(ort.mal(k)) > 65.)
+    !super::wards::clear(i,p,54.) && vag(p) > 54. && p.distance(ort.mitt) > 80. && (0..2).all(|k| p.distance(ort.mal(k)) > 65.)
 }
 
 pub(super) fn vag(p: Vec2) -> f32 {
-    let (d, _, torg) = leder(p, bygd(p));
-    d.min((torg + 18.).max(0.)).min(cairnfall::distance(p))
+    let i = bygd(p);
+    let (d, _, torg) = leder(p, i);
+    d.min(super::wards::road_distance(i,p)).min((torg + 18.).max(0.)).min(cairnfall::distance(p))
 }
 
 // Broad relief from the same world and integer generator as langresa.
@@ -306,7 +308,7 @@ fn form(i: usize, p: Vec2, a: f32, b: f32, c: f32) -> f32 {
         0 => -10. + 16. * mjuk(0.34, 0.41, a) + 52. * mjuk(0.49, 0.85, a) * rygg, // pack ice
         1 => -4. + 12. * mjuk(0.34, 0.69, a) - 5. * mjuk(0.72, 0.97, rygg),       // peat islands
         2 => -13. + 51. * mjuk(0.41, 0.70, a) + 22. * (b - 0.5),                  // sheer straits
-        3 => 2. + a * 9. + 16. * (p.y * 0.066 + 14. * a).sin().abs() * b, // salt flats and dunes
+        3 => 7. + (a - 0.5) * 3. + 0.54 * (p.y * 0.049 + 5. * a).sin(), // salt pan
         4 => 10. + 92. * (rygg * rygg) * mjuk(0.32, 0.76, a) + c * 6.,    // sharp ridges
         5 => 8. + a * a * 69. - 19. * mjuk(0.82, 0.99, rygg),             // glazed fissures
         6 => 3. + a * 13. + 48. * mjuk(0.53, 0.69, b) - 42. * mjuk(0.69, 0.82, b),
@@ -351,10 +353,11 @@ pub(super) fn hojd(p: Vec2, r: f32) -> f32 {
     let sund = (r - (1670. + 127. * (a - 0.5))).abs();
     h = lerp(h, -12., mjuk(238., 72., sund));
     h = lerp(
-        h + 1.35 * (c - 0.5),
+        h + (if i == 3 { 0.19 } else { 1.35 }) * (c - 0.5),
         -16.,
         mjuk(3420. + a * 260., VARLD_R, r),
     );
+    h = super::woodland::shore(p,i,h,vag,sund);
     // Keep a gentle grade even through deep valleys. In the strait,
     // the causeway drops to a few metres above the waterline.
     let bro = mjuk(432., 110., sund);
@@ -363,11 +366,8 @@ pub(super) fn hojd(p: Vec2, r: f32) -> f32 {
     let skuldra = mjuk(22. + bredd, 6., vag);
     h = lerp(h, v, skuldra);
     let h = lerp(h, krona, mjuk(32. + bredd, 1., gard));
-    if i == 4 {
-        cairnfall::relief(p, h, b, c)
-    } else {
-        h
-    }
+    let h = if i == 4 { cairnfall::relief(p,h,b,c) } else { h };
+    super::rivers::carve(p, super::wards::relief(i,p,h,b,c))
 }
 
 /// Soil follows the folds of the land across district boundaries.
@@ -410,13 +410,14 @@ pub(super) fn pragel(p: Vec2) -> [f32; 4] {
     std::array::from_fn(|i| if i == k { 1. } else { 0. })
 }
 
-pub(super) fn vaxt(p: Vec2, s: f32, t: f32) -> Option<Objekt> {
+pub(super) fn vaxt(p: Vec2, s: f32, t: f32, grove: Option<super::woodland::Stand>) -> Option<Objekt> {
     use Objekt::*;
     let i = bygd(p);
     let (vag, _, torg) = leder(p, i);
-    if vag < 6. || torg < 3. || (i == 4 && cairnfall::clear(p)) {
+    if super::rivers::sample(p).is_some() || super::wards::clear(i,p,0.) || vag < 6. || torg < 3. || (i == 4 && cairnfall::clear(p)) {
         return None;
     }
+    if let Some(g)=grove {return super::woodland::plant(g,p,s,t);}
     let skog = brus(p.x * 0.009, p.y * 0.009) > 0.46;
     if s < 0.075 {
         return Some(Sten);
@@ -705,6 +706,39 @@ mod prov {
     use crate::instans::Rum;
     use crate::kropp::{Indata, Kropp, Lage, MANNISKA, Omgivning, steg};
     use crate::varld::Varld;
+
+    #[test]
+    fn ward_paths_and_crossings_support_carts_on_both_banks() {
+        let v = Varld::ny();
+        let jaw = crate::strid::fysik(&crate::proto::JagLage {
+            rider: Some(crate::data::Sort::Stenbagge),
+            maxork: 100., orkfaktor: 1., ..Default::default()
+        });
+        for w in crate::varld::wards::all() {
+            eprintln!("{} at {:?}", w.name, w.centre);
+            let mut path = vec![];
+            for z in (0..=216).rev().step_by(4) {
+                let p = w.point(w.lane(z as f32), z as f32);
+                assert_eq!(bygd(vec2(p.x,p.z)), w.index);
+                path.push(vec2(p.x,p.z));
+            }
+            if let Some((deck,width,_))=w.span() {
+                let water=crate::varld::rivers::sample(vec2(deck.x,deck.z)).unwrap().level;
+                let mut k=Kropp {pos:vec3(deck.x,water-0.9,deck.z)-vec3(w.right.x,0.,w.right.y)*(width+2.),
+                    ork:100., ..Default::default()};
+                let env=Omgivning {varld:&v, rum:&Rum::Varld,tid:0.,extra:&[],falt:&|_,_|None,borta:&|_|false};
+                for _ in 0..130 {
+                    if vec2(k.pos.x-deck.x,k.pos.z-deck.z).dot(w.right)>width+1. {break;}
+                    steg(&mut k,&MANNISKA,&Indata{dir:w.right,..Default::default()},&env,false,DT);
+                    assert_eq!(k.lage,Lage::Sim,"{} {:?}", w.name,k.pos);
+                }
+                assert!(vec2(k.pos.x-deck.x,k.pos.z-deck.z).dot(w.right)>width+1.);
+            }
+            ga(&v,&path);
+            path.reverse();
+            travel(&v,&path,&jaw);
+        }
+    }
 
     // Walk continuously without jumping, catching updrafts or teleporting.
     fn ga(v: &Varld, vag: &[Vec2]) {

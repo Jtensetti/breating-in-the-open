@@ -9,6 +9,9 @@ var worksites := preload("res://skript/worksites.gd").new()
 var picnic := preload("res://skript/picnic.gd").new()
 var wind_sails := preload("res://skript/wind_sails.gd").new()
 var shade := preload("res://skript/market_shade.gd").new()
+var commons_wildlife := preload("res://skript/commons_wildlife.gd").new()
+var crossings := preload("res://skript/crossings.gd").new()
+var wards := preload("res://skript/wards.gd").new()
 var orange_line := preload("res://skript/orange_line.gd").new()
 var sodra := preload("res://skript/sodra.gd").new()
 var fartfilter := ColorRect.new()
@@ -109,7 +112,8 @@ func _ready() -> void:
 	add_child(fyrar)
 	add_child(worksites)
 	add_child(picnic)
-	for site in [wind_sails, shade, orange_line]:
+	add_child(commons_wildlife)
+	for site in [wind_sails, shade, orange_line, crossings, wards]:
 		add_child(site)
 		site.setup(tabeller.atlas)
 	add_child(sodra)
@@ -338,6 +342,9 @@ func _process(dt: float) -> void:
 	wind_sails.step(dt, outdoors, p, mill_wind, still)
 	shade.step(dt, outdoors, p, vind, still, signals.has(float(shade.JOB)))
 	orange_line.step(dt, outdoors, p, still, signals.has(float(orange_line.JOB)), varld)
+	commons_wildlife.update(self, p, dt)
+	crossings.step(outdoors, p)
+	wards.step(dt, outdoors, p, still, varld)
 	gard.steg(dt,outdoors,p,tid,vind)
 	sodra.visible = gard.visible and p.y > -300.0
 	sodra.steg(p,tid,varldmer.get("klapp") if inne and sodra.visible else null)
@@ -380,7 +387,11 @@ func _knappar(s: Vector2) -> int:
 	if Input.is_action_pressed("anvand"):
 		var g: Array = varld.anvand_nu()
 		var handling := str(g[0]).trim_prefix("g_") if not g.is_empty() else ""
-		if handling in ["ga_in", "valj_folk"]:
+		if handling in ["ward_trade", "ward_forge", "ward_cook"]:
+			if Input.is_action_just_pressed("anvand"):
+				if handling == "ward_trade": kmd({"Barter": int(g[2])})
+				else: menyer.visa_flikar("tillverka")
+		elif handling in ["ga_in", "valj_folk"]:
 			if Input.is_action_just_pressed("anvand"):
 				if handling == "valj_folk": menyer.visa_valj_folk()
 				else: menyer.visa_ingang(g[2])

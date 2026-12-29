@@ -62,6 +62,7 @@ pub fn befolkning(c: Cell) -> Vec<Bo> {
     if c.rum == 0 && !c.under {
         roads::populate(c, &mut homes);
         roads::wild::populate(c, &mut homes);
+        roads::commons::keep_streets_safe(c, &mut homes);
         island_neighbours::populate(c, &mut homes);
     }
     homes

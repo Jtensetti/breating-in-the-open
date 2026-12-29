@@ -5,6 +5,8 @@ const Bilder := preload("res://skript/bilder.gd")
 var spel: Node3D
 var speaker := Vector3.INF
 var start_origin: int = 0  # Session choice for a new traveller. The server owns saved positions.
+var _calling_target := -1
+var _calling_bearing: Array = []
 var skarm := ""        # vilken meny som är öppen
 var flik := "vaska"
 var rot: Control
@@ -82,6 +84,8 @@ func stang_allt() -> void:
 # En annons är märkt med ägarskap för just den inloggade resenären.
 # Chattfält och inbjudningar ligger också utanför den vanliga menypanelen.
 func rensa_session() -> void:
+	_calling_target = -1
+	_calling_bearing = []
 	stang_allt()
 	_stang_chatt()
 	kanal = "Nara"
@@ -277,10 +281,15 @@ func _check_name(field: LineEdit) -> bool:
 	Val.v.namn = value
 	return true
 
-func _spara_resenar() -> void:
+func _apply_appearance() -> void:
 	if spel.varld.has_method("provfigur"):
+		Val.choose_calling(Val.calling())
+		spel.varld.set("calling", Val.calling())
 		Val.byt_sjal(Val.sjal())
 		spel.varld.set("sjal", Val.sjal())
+
+func _spara_resenar() -> void:
+	_apply_appearance()
 	Val.spara()
 
 func _lokalt(publik: bool, namn: LineEdit) -> void:
@@ -313,6 +322,7 @@ func visa_huvud() -> void:
 	v.add_child(val)
 	var skapare: bool = spel.varld.has_method("provfigur")
 	if skapare:
+		spel.varld.set("calling", Val.calling())
 		spel.varld.set("sjal", Val.sjal())
 		var utseende := _knapp(Text.t("utseende"), visa_utseende)
 		utseende.tooltip_text = Text.t("appearance_hint")
@@ -478,7 +488,21 @@ func _starting_point(v: VBoxContainer) -> OptionButton:
 func visa_utseende(choose_home := false) -> void:
 	var v := _startpanel("utseende")
 	v.get_parent().custom_minimum_size.y = minf(720.0, size.y - 60.0)
-	v.add_theme_constant_override("separation", 9)
+	v.add_theme_constant_override("separation", 7)
+	var choice := OptionButton.new()
+	choice.name = "Calling"
+	choice.accessibility_name = Text.t("calling")
+	choice.allow_reselect = true
+	choice.custom_minimum_size.y = 44
+	choice.add_item(Text.t("calling_0"))
+	for i in Text.BYAR.size():
+		choice.add_item("%s · %s" % [spel.tabeller.regioner[i].folk[Text.EN], Text.t("calling_%d" % (i + 1))])
+	choice.select(Val.calling() + 1)
+	v.add_child(choice)
+	var story := _text("", 15, Color("f4d296"))
+	story.name = "CallingStory"
+	story.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(story)
 	var vy := SubViewport.new()
 	vy.size = Vector2i(640, 720)
 	vy.transparent_bg = true
@@ -491,7 +515,12 @@ func visa_utseende(choose_home := false) -> void:
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.use_colors = true
 	mm.use_custom_data = true
-	mm.mesh = spel.varld.call("provfigur")
+	var show_calling := func(index: int):
+		spel.varld.set("calling", index - 1)
+		mm.mesh = spel.varld.call("provfigur")
+		story.text = Text.t("calling_story_%d" % index)
+		choice.accessibility_description = story.text + " " + Text.t("origin_rule")
+	show_calling.call(choice.selected)
 	mm.instance_count = 1
 	mm.set_instance_transform(0, Transform3D.IDENTITY)
 	mm.set_instance_color(0, Color("c9a24a", 0.17))
@@ -501,7 +530,7 @@ func visa_utseende(choose_home := false) -> void:
 	var kamera := Camera3D.new()
 	kamera.fov = 31
 	vy.add_child(kamera)
-	kamera.look_at_from_position(Vector3(0.88, 1.28, 3.6), Vector3(0, 0.91, 0))
+	kamera.look_at_from_position(Vector3(0.88, 1.28, 3.83), Vector3(0, 0.97, 0))
 	var miljo := Environment.new()
 	miljo.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	miljo.ambient_light_color = Color("bacbe2")
@@ -512,7 +541,7 @@ func visa_utseende(choose_home := false) -> void:
 	sol.light_color = Color("fff0d4")
 	sol.look_at_from_position(Vector3(-2, 3, 2), Vector3.ZERO)
 	var fot := Provfot.new()
-	fot.custom_minimum_size.y = 200
+	fot.custom_minimum_size.y = 166
 	fot.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	v.add_child(fot)
 	var modell := Bilder.bild(vy.get_texture(), 0)
@@ -520,17 +549,16 @@ func visa_utseende(choose_home := false) -> void:
 	modell.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_vridknapp(fot, scen, false)
 	_vridknapp(fot, scen, true)
-	var namn := _text("", 21, LJUS, true)
-	namn.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(namn)
+	var namn := _text("", 17, LJUS, true)
+	namn.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	var valj := func(i: int):
 		Val.byt_sjal(i)
 		spel.varld.set("sjal", i)
 		mm.set_instance_custom_data(0, Color(i * 8.0, 0, 0, 0))
 		namn.text = "%s · %s" % [Text.t("byt_sjal"), Text.t("sjal_%d" % i)]
 	var rad := HBoxContainer.new()
-	rad.alignment = BoxContainer.ALIGNMENT_CENTER
-	v.add_child(rad)
+	rad.add_theme_constant_override("separation", 6)
+	v.add_child(_hrad([namn, rad]))
 	for i in 4:
 		var b := _knapp("◆", valj.bind(i))
 		b.tooltip_text = Text.t("sjal_%d" % i)
@@ -539,9 +567,16 @@ func visa_utseende(choose_home := false) -> void:
 		b.add_theme_color_override("font_focus_color", b.get_theme_color("font_color"))
 		b.add_theme_color_override("font_hover_color", b.get_theme_color("font_color"))
 		b.add_theme_font_size_override("font_size", 28)
-		b.custom_minimum_size = Vector2(60, 48)
+		b.custom_minimum_size = Vector2(48, 48)
 		rad.add_child(b)
 	var origin := _starting_point(v)
+	# Only an explicit preset pick suggests a home. Reviewing an existing
+	# appearance never resets a manual landing or sends a pledge.
+	choice.item_selected.connect(func(index: int):
+		Val.choose_calling(index - 1)
+		show_calling.call(index)
+		origin.select(index)
+		origin.item_selected.emit(index))
 	var back := _framtradande(_knapp(Text.t("tillbaka"), _utseende_klart))
 	v.add_child(back)
 	for swatch in rad.get_children():
@@ -551,7 +586,7 @@ func visa_utseende(choose_home := false) -> void:
 	var vald := Val.sjal()
 	valj.call(vald)
 	if choose_home: origin.grab_focus()
-	else: rad.get_child(vald).grab_focus()
+	else: choice.grab_focus()
 
 func _utseende_klart() -> void:
 	Val.spara()
@@ -1109,6 +1144,11 @@ func arbeten() -> Array:
 func arbetsrad(nr: int, tack: bool, vem: String) -> void:
 	var alla := arbeten()
 	if nr < 0 or nr >= alla.size(): return
+	if nr == _calling_target:
+		# Only clear the lead we set, never a later manual map or journal pin.
+		if is_same(spel.hud.riktmarke, _calling_bearing): spel.hud.riktmarke = []
+		_calling_target = -1
+		_calling_bearing = []
 	if tack:
 		spel.hud.tal(vem, alla[nr].svar)
 	elif not oppen() and spel.inne:
@@ -1240,6 +1280,31 @@ func _people() -> void:
 	v.add_child(_knapp(Text.t("journal"), visa_flikar.bind("journal")))
 	_fokus.call_deferred(v)
 
+# First a neighbour, then a craft farther afield. These are invitations to
+# visit, independent of meeting records, shared lamps or accepted work.
+const CALLING_LEADS := [[0, 10], [1, 38], [2, 13], [3, 14]]
+
+func _calling_lead(jobs: Array) -> Dictionary:
+	var id := Val.calling()
+	if id < 0: return {}
+	var lead := {}
+	for nr: int in CALLING_LEADS[id]:
+		if nr >= jobs.size() or int(jobs[nr].nr) != nr: continue
+		var job: Dictionary = jobs[nr]
+		if job.aktiv: return {}
+		if lead.is_empty() and not job.klar: lead = job
+	return lead
+
+func _visit_lead(nr: int) -> void:
+	# The authoritative journal can change while its tab is open.
+	var lead := _calling_lead(arbeten())
+	if lead.is_empty() or int(lead.nr) != nr:
+		_fyll()
+		return
+	_peka_arbete(lead.namn, lead.pos)
+	_calling_target = nr
+	_calling_bearing = spel.hud.riktmarke
+
 func _flik_journal() -> void:
 	var alla := arbeten()
 	var links := HFlowContainer.new()
@@ -1249,6 +1314,13 @@ func _flik_journal() -> void:
 		links.add_child(_knapp(Text.t("ar_mott"), _people))
 	var r := _rulle(300.0)
 	innehall.add_child(r.get_meta("rulle"))
+	var lead := _calling_lead(alla)
+	if not lead.is_empty():
+		var detail := "%s   ·   %s\n%s" % [Text.t("calling_%d" % (Val.calling() + 1)), lead.ort, Text.t("calling_lead_%d" % int(lead.nr))]
+		var find := _knapp(Text.t("ar_hitta", [lead.namn]), _visit_lead.bind(int(lead.nr)))
+		find.name = "CallingLead"
+		find.accessibility_description = detail
+		r.add_child(_hrad([find, _text(detail, 16, Color("f5c187"))]))
 	var tom := true
 	for del in ["ar_pagar","ar_klara"]:
 		var rubrik := false

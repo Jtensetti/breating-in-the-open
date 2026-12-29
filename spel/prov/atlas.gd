@@ -213,6 +213,22 @@ func prov(k: Karta, blad: int) -> void:
 		krav(hud.riktmarke.is_empty(), "The stopover can be deselected")
 		k.centrera()
 		await check_passages(k)
+	if blad == Karta.Blad.KUST:
+		k.zooma(0.25)
+		krav(a.streams.size() == 8 and a.crossings.size() == 8, "Each river has a crossing")
+		krav(a.chart_details.size() == 28 and k.punkter.size() == 64, "Zoom reveals towns, springs and mouths")
+		for stop: Array in a.chart_details:
+			krav([stop[0],stop[1],stop[2]] in k.punkter, "Bearing for " + stop[0])
+		var mouth: Array = k.punkter.back()
+		k.knappar.back().grab_focus()
+		await vanta()
+		krav(k.ram.has_point(k._pos(mouth[1])), "Focus the river mouth")
+		klick(k.global_position + k._pos(mouth[1]))
+		krav(hud.riktmarke == mouth, "Mark the estuary")
+		klick(k.global_position + k._pos(mouth[1]))
+		krav(hud.riktmarke.is_empty(), "Clear the estuary")
+		k.zooma(64.0)
+		krav(k.punkter.size() == 3 * a.kust.size(), "Return to the harbour overview")
 	var plats := k.ram.get_center() + k.ram.size * 0.1
 	var punkt := k.mitt + k.bredd * Vector2(0.1, 0.1)
 	k.zooma(0.5, plats)

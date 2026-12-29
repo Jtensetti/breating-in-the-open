@@ -91,11 +91,68 @@ fn crew_wear(p: Vec2) -> f32 {
     wear
 }
 
+// A 16 m cell can straddle both banks. Keep an intermediate grid along
+// the channel, without raising the detail of the entire coastal shelf.
+fn crosses_river(origin: Vec2) -> bool {
+    let end = origin + Vec2::splat(RUTA);
+    rivers::all().iter().any(|river| {
+        if origin.cmpgt(river.high).any() || end.cmplt(river.low).any() {
+            return false;
+        }
+        let edge = Vec2::splat(32.);
+        river.nodes.windows(2).any(|s| {
+            let a = vec2(s[0].x, s[0].z);
+            let b = vec2(s[1].x, s[1].z);
+            (origin - edge).cmple(a.max(b)).all() && (end + edge).cmpge(a.min(b)).all()
+        })
+    })
+}
+
+fn surface_water(tile: &mut Klar, n: usize, channel: bool, ground: &[Mark]) {
+    let stride = if !channel && tile.lod == 0 { 2 } else { 1 };
+    let row = n + 1;
+    // Sample each drawn corner once, including dry banks. Dropping a dry
+    // vertex to sea level cuts a diagonal trench in an elevated river.
+    let mut cached = if channel { vec![None; row * row] } else { Vec::new() };
+    for j in (0..n).step_by(stride) {
+        for i in (0..n).step_by(stride) {
+            let a = j * row + i;
+            let corners = [a, a + stride, a + row * stride, a + (row + 1) * stride];
+            if corners.iter().all(|&k| ground[k] != Mark::Vatten && tile.p[k].y > 0.3) {
+                continue;
+            }
+            let quad = corners.map(|k| {
+                let bed = tile.p[k];
+                let stream = if channel {
+                    *cached[k].get_or_insert_with(|| rivers::sample(vec2(bed.x, bed.z)))
+                } else {
+                    None
+                };
+                if let Some(s) = stream {
+                    // R depth, G water type (sea 0, river 1/2, caverns 1),
+                    // BA signed X/Z metres per second in normalised colour.
+                    let flow = s.current * 0.25 + Vec2::splat(0.5);
+                    let depth = ((s.level - bed.y) / 7.).clamp(0., 1.);
+                    (bed.with_y(s.level), [depth, 0.5, flow.x, flow.y])
+                } else {
+                    (bed.with_y(0.), [(-bed.y / 7.).clamp(0., 1.), 0., 0., 1.])
+                }
+            });
+            for t in [0, 1, 2, 3, 2, 1] {
+                tile.vp.push(quad[t].0);
+                tile.vf.push(quad[t].1);
+            }
+        }
+    }
+}
+
 fn bygg(o: Order, varld: &Varld) -> Klar {
     let (under, tx, tz) = o.nyckel;
-    let steg = [2.0f32, 8.0, 16.0][o.lod as usize];
-    let n = (RUTA / steg) as usize;
     let (ox, oz) = (tx as f32 * RUTA, tz as f32 * RUTA);
+    let channel = !under && crosses_river(vec2(ox, oz));
+    let steg = [2.0f32, 8.0, 16.0][o.lod as usize];
+    let steg = if channel { steg.min(4.) } else { steg };
+    let n = (RUTA / steg) as usize;
     let w = n + 3;
     let h: Vec<f32> = (0..w * w).map(|i| hit(under, ox + ((i % w) as f32 - 1.0) * steg, oz + ((i / w) as f32 - 1.0) * steg)).collect();
     let hh = |i: usize, j: usize| h[(j + 1) * w + i + 1];
@@ -103,6 +160,7 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
     let mut r = Klar { nyckel: o.nyckel, lod: o.lod, p: Vec::with_capacity(k * k), n: vec![], f: vec![], ix: Vec::with_capacity(n * n * 6), vp: vec![], vf: vec![], gras: vec![], obj: vec![], oar: crate::skargard::bygg(o) };
     let mut marker = vec![Mark::Sten; k * k];
     let mut vagar = vec![f32::INFINITY; k * k];
+    let mut understory=vec![None;k*k];
     for j in 0..k { for i in 0..k {
         let (x, z, y) = (ox + i as f32 * steg, oz + j as f32 * steg, hh(i, j));
         let c = |a: usize, b: usize| h[b * w + a];
@@ -112,12 +170,23 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
         let mut f = jordfarg(under, m, x, z);
         if !under {
             let p = vec2(x, z);
+            use woodland::Stand::*;
+            let habitat=woodland::survey(p,y,m);
+            understory[j*k+i]=habitat;
+            if let Some(stand)=habitat {
+                let colour=match stand {
+                    Broadleaf=>0xa67b43, Conifer=>0x44583e, Mixed=>0x867340,
+                    Clearing=>0xb9c75d, Bog=>0x615537, Skerry=>0x7d8171,
+                };
+                let tint=if m==Mark::Sno {0.09}else{0.35+0.38*brus(x*0.095,z*0.095)};
+                for (a,b) in f[..3].iter_mut().zip(rgb(colour)) { *a=lerp(*a,b,tint); }
+            }
             // Worn earth on roads and market squares
             vagar[j * k + i] = vag_avst(p);
             let v = vagar[j * k + i] + (brus(x * 0.3, z * 0.3) - 0.5) * 2.2;
             let torg = (0..4).map(|i| p.distance(by(i)) - 22.0).chain([p.distance(LA) - 34.0]).fold(1e9, f32::min) + (brus(x * 0.2, z * 0.2) - 0.5) * 8.0;
             let t = mjuk(3.6, 1.6, v).max(mjuk(5.0, -3.0, torg)) * if y > 0.4 { 1.0 } else { 0.0 };
-            if t > 0.0 && m != Mark::Lava { let j = if m == Mark::Sno { rgb(0xc9ccd4) } else if m == Mark::Aska { rgb(0xb3825b) } else { rgb(0xc2a273) }; for q in 0..3 { f[q] = lerp(f[q], j[q], t * 0.85); } }
+            if t > 0.0 && !matches!(m, Mark::Lava | Mark::Vatten) { let j = if m == Mark::Sno { rgb(0xc9ccd4) } else if m == Mark::Aska { rgb(0xb3825b) } else { rgb(0xc2a273) }; for q in 0..3 { f[q] = lerp(f[q], j[q], t * 0.85); } }
         }
         if !under && m == Mark::Ljung && foundry::nearby(vec2(x, z)) {
             let wear = crew_wear(vec2(x, z));
@@ -134,13 +203,7 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
     } }
     // A skirt hides cracks between levels of detail.
     for s in 0..4 { let v0 = r.p.len() as i32; for i in 0..k { let q = match s { 0 => i, 1 => (k - 1) * k + i, 2 => i * k, _ => i * k + k - 1 }; let (p, no, f) = (r.p[q], r.n[q], r.f[q]); r.p.extend([p, p - Vec3::Y * steg]); r.n.extend([no, no]); r.f.extend([f, f]); } for i in 0..n as i32 { let a = v0 + i * 2; r.ix.extend([a, a + 1, a + 2, a + 2, a + 1, a + 3, a, a + 2, a + 1, a + 2, a + 3, a + 1]); } }
-    // Water colour encodes depth.
-    if !under { let vs = steg.max(4.0); let m = (RUTA / vs) as usize; for j in 0..m { for i in 0..m {
-        let q: [Vec3; 4] = std::array::from_fn(|t| vec3(ox + (i + t % 2) as f32 * vs, 0.0, oz + (j + t / 2) as f32 * vs));
-        let hs = q.map(|p| hojd(p.x, p.z));
-        if hs.iter().all(|&h| h > 0.3) { continue; }
-        for t in [0, 1, 2, 3, 2, 1] { r.vp.push(q[t]); r.vf.push([(-hs[t] / 7.0).clamp(0.0, 1.0), 0.0, 0.0, 1.0]); }
-    } } }
+    if !under { surface_water(&mut r, n, channel, &marker); }
     // Use the rendered ground triangles themselves to decide which cells
     // need water. Their dry edges hide the plane without a separate bank mesh.
     if under && vec2(ox + RUTA/2., oz + RUTA/2.).distance(inkwell::position(51.,5.)) < RUTA * 0.71 + 54. {
@@ -179,6 +242,19 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
                 f[3] = if s(4) < if bloom { 0.32 } else if under { 0.12 } else { 0.05 } { 0.25 + (s(5) * 3.0).floor() * 0.25 } else { 0.0 };
                 let mut size = if bloom { 1.07+s(6)*1.12 } else { 0.65 + s(6) * 0.75 };
                 let p = vec2(x, z);
+                use woodland::Stand::*;
+                match understory[cj*k+ci] {
+                    Some(Broadleaf|Mixed|Conifer) => {
+                        size*=0.52;
+                        f[3]=0.;
+                        let shade=if s(5)<0.45{0x88713b}else{0x63833c};
+                        for (a,b) in f[..3].iter_mut().zip(rgb(shade)){*a=lerp(*a,b,0.54);}
+                    }
+                    Some(Clearing) if s(5)<0.18=>{f[3]=0.5;}
+                    Some(Bog)=>{size*=1.45; f[3]=0.;}
+                    Some(Skerry)=>continue,
+                    _=>{}
+                }
                 if !under && foundry::nearby(p) {
                     // The corners of a 2 m grid square can miss a slag edge.
                     if foundry::slag(p) { continue; }
@@ -191,7 +267,7 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
         } }
         r.gras.push(g);
     } } }
-    for cz in 0..4 { for cx in 0..4 { r.obj.extend(varld.bit(under, tx * 4 + cx, tz * 4 + cz).obj.iter().copied()); } }
+    for cz in 0..4 { for cx in 0..4 { r.obj.extend(varld.bit(under, tx * 4 + cx, tz * 4 + cz).obj.iter().filter(|obj| o.lod==0 || !matches!(obj.sort,Objekt::Rush|Objekt::Litter)).copied()); } }
     r
 }
 pub struct Fabrik { pub order: Sender<Order>, pub klara: Receiver<Klar>, pub vantar: usize }
@@ -252,13 +328,15 @@ pub fn ytterkarta(n: usize) -> Vec<u8> {
             let d = vag_avst(p);
             let normal = vec3(hojder[k-1]-hojder[k+1], steg, hojder[k-w]-hojder[k+w]).normalize();
             let h = hojder[k];
-            let mut ton = if h < 0. {
-                let v = (-h/14.).min(1.);
+            let ground = mark_typ(p.x,p.y,h,normal.y);
+            let mut ton = if ground == Mark::Vatten {
+                let level = rivers::sample(p).map_or(0., |s| s.level);
+                let v = ((level-h)/14.).min(1.);
                 [lerp(0.35,0.08,v),lerp(0.68,0.23,v),lerp(0.74,0.34,v),0.]
             } else {
-                jordfarg(false, mark_typ(p.x,p.y,h,normal.y),p.x,p.y)
+                jordfarg(false, ground, p.x, p.y)
             };
-            let ljushet = if h < 0. {1.} else {(0.38 + normal.dot(ljus)*0.82).clamp(0.4,1.22)};
+            let ljushet = if ground == Mark::Vatten {1.} else {(0.38 + normal.dot(ljus)*0.82).clamp(0.4,1.22)};
             let vag = if h > 0.3 || p.length_squared() > HEM_R*HEM_R {mjuk(steg*0.86, steg*0.23, d)} else {0.};
             if p.length_squared() < GAP_R*GAP_R { ton = [0.09,0.08,0.16,0.]; }
             for kanal in 0..3 {
@@ -273,6 +351,47 @@ pub fn ytterkarta(n: usize) -> Vec<u8> {
 #[cfg(test)]
 mod yttre_prov {
     use super::*;
+
+    #[test]
+    fn shuttle_beck_matches_swimming_height_and_flow_across_both_banks() {
+        let world = Varld::ny();
+        let env = karna::kropp::Omgivning {
+            varld: &world,
+            rum: &karna::instans::Rum::Varld,
+            tid: 0.,
+            extra: &[],
+            falt: &|_, _| None,
+            borta: &|_| false,
+        };
+        let (bridge, _, _) = wards::all()[2].span().unwrap();
+        let key = (false, (bridge.x / RUTA).floor() as i32, (bridge.z / RUTA).floor() as i32);
+        for lod in 0..=2 {
+            let tile = bygg(Order { nyckel: key, lod }, &world);
+            assert_eq!(tile.vp.len(), tile.vf.len());
+            let mut wet = false;
+            let mut bank = false;
+            let mut high = 0_f32;
+            let mut low = f32::INFINITY;
+            for (&p, &colour) in tile.vp.iter().zip(&tile.vf) {
+                let Some(s) = rivers::sample(vec2(p.x, p.z)) else {
+                    assert_eq!((p.y, colour[1]), (0., 0.));
+                    continue;
+                };
+                assert_eq!(p.y, env.vatten(p));
+                assert_eq!(colour[1], 0.5);
+                let current = vec2(colour[2], colour[3]) * 4. - Vec2::splat(2.);
+                assert!(current.distance(s.current) < 0.001);
+                let depth = p.y - world.hojd(p.x, p.z, false);
+                assert!((colour[0] - (depth / 7.).clamp(0., 1.)).abs() < 0.001);
+                wet |= depth > 1.;
+                bank |= depth < 0. && p.y > 1.;
+                low = low.min(p.y);
+                high = high.max(p.y);
+            }
+            assert!(wet && bank && high > low + 0.1, "LOD {lod}: {low} to {high}");
+        }
+    }
+
     #[test]
     fn casting_crew_left_short_stubble_and_the_meadow_survives() {
         let world = Varld::ny();

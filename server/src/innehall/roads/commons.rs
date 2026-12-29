@@ -1,0 +1,187 @@
+//! Two neighbours walk the inner street, a drover works the outer end.
+//! Reserve consecutive pairs after all older road IDs and name slots.
+use super::*;
+
+const STREET: usize = 3760;
+const HOME: usize = 3784;
+const TRACK: usize = 3800;
+const TRACK_END: usize = TRACK + 12;
+
+pub(super) fn extend(a: &mut Atlas) {
+    // A short shift at the outer gate and a messenger on the Common
+    // side. Keep the starter tools and the central fire clear.
+    for (i, district) in [6, 9, 0, 3].into_iter().enumerate() {
+        let home = by(i);
+        let outward = home.normalize();
+        a.stop(HOME + 2 * i, home + outward * 37., outward, district, Work::Market);
+        a.stop(HOME + 2 * i + 1, home - outward * 44., -outward, district, Work::Runner);
+    }
+    for ward in wards::all() {
+        let i = ward.index;
+        let centre = flat(ward.point(0., 0.));
+        let approach = flat(ward.point(0., 32.));
+        let along = approach - centre;
+        a.stop(STREET + 2 * i, centre, along, i, Work::Market);
+        a.stop(STREET + 2 * i + 1, approach, along, i, Work::Pair);
+
+        // Across the port, inland of the first workplace. Leave the
+        // district, the harbour and the whole spoke clear of ambushes.
+        let town = YTTRE[i];
+        let leg = town.mal(0) - town.mitt;
+        let side = if i % 2 == 0 { -1. } else { 1. };
+        let hide = town.mitt + leg * 0.46 + leg.normalize().perp() * side * 111.;
+        if a.sites.values().all(|s| s.anchor.distance_squared(hide) > 48. * 48.) {
+            a.stop(TRACK + i, hide, leg, i, Work::Hunt);
+        }
+    }
+}
+
+pub(super) fn street(key: usize) -> bool {
+    (STREET..HOME).contains(&key)
+}
+
+pub(super) fn hunts(key: usize) -> bool {
+    (TRACK..TRACK_END).contains(&key)
+}
+
+pub(super) fn speaker(key: usize, slot: u64) -> Option<(usize, usize)> {
+    if !(STREET..HOME + 8).contains(&key) {
+        return None;
+    }
+    let post = key - STREET;
+    let role = match (post % 2, slot) {
+        (0, 0) => 0,
+        (0, 1) => 1,
+        (1, 0) => 2,
+        _ => return None,
+    };
+    Some((post / 2, role))
+}
+
+// Apply to ordinary random encounters, the old coastal packs and the
+// wilderness cache alike. A survey may have picked an old hunting ground
+// before the new street was cut through it.
+pub(in crate::innehall) fn keep_streets_safe(c: Cell, homes: &mut Vec<Bo>) {
+    let middle = vec2(c.x as f32 + 0.5, c.z as f32 + 0.5) * CELL;
+    for ward in wards::all() {
+        let centre = ward.centre;
+        if centre.distance_squared(middle) < (100. + CELL).powi(2) {
+            homes.retain(|b| b.sort.def().lag != Lag::Kvav
+                || flat(b.pos).distance_squared(centre) >= 100. * 100.);
+        }
+    }
+}
+
+#[test]
+fn commons_speak_to_the_visitor_and_leave_room_for_the_herd() {
+    use crate::{ipc::Op, sim::Sp};
+    use karna::{kropp::knapp, proto::TillKlient};
+    use std::collections::HashSet;
+    let mut heard = HashSet::new();
+    let mut herd = HashSet::new();
+    for ward in wards::all() {
+        let centre = ward.point(0., 0.);
+        let cell = Cell::vid(0, centre);
+        let mut speakers = 0;
+        let mut mounts = 0;
+        let mut present = HashSet::new();
+        for x in cell.x - 2..=cell.x + 2 {
+            for z in cell.z - 2..=cell.z + 2 {
+                for b in befolkning(Cell { x, z, ..cell }) {
+                    if b.sort.def().lag == Lag::Kvav {
+                        assert!(flat(centre).distance(flat(b.pos)) >= 100., "{}", ward.name);
+                    }
+                    if b.id & !0xffff != ROAD {
+                        continue;
+                    }
+                    let key = (b.id as usize & 0xffff) >> 4;
+                    if !street(key) || (key - STREET) / 2 != ward.index {
+                        continue;
+                    }
+                    assert!(present.insert(b.id));
+                    let mut sim = Sim::ny(1);
+                    let actor = ny_bo(&sim, &b);
+                    let path = patrol(&actor).unwrap();
+                    assert!(path.start.distance(path.end) >= 2.99);
+                    assert_eq!(Cell::vid(0, path.start), Cell::vid(0, path.end));
+                    if b.sort != Folk {
+                        assert!(b.sort.def().rid.is_some_and(|r| r.tam));
+                        assert!(casting_voice(b.id, None).is_none());
+                        mounts += 1;
+                        herd.insert(b.sort);
+                        continue;
+                    }
+                    let (name, voice) = casting_voice(b.id, None).unwrap();
+                    assert_eq!(actor.stat.namn, name);
+                    assert!(heard.insert(voice));
+                    speakers += 1;
+                    let mut visitor = Varelse::ny(7, Spelare, 0, actor.k.pos + Vec3::X);
+                    visitor.sp = Some(Box::new(Sp::ny(Default::default(), 1, 1, 1)));
+                    visitor.nystat(sim.tid);
+                    visitor.ind.knappar = knapp::ANVAND;
+                    sim.lagg_till(visitor);
+                    sim.lagg_till(actor);
+                    sim.steg();
+                    assert!(sim.till.iter().any(|(id, msg)| *id == 7 && matches!(msg,
+                        TillKlient::Tal { vem, nyckel } if vem == &name && nyckel == voice
+                    )), "{voice}");
+                    assert!(!sim.op.iter().any(|op| matches!(op, Op::Minne { .. })));
+                }
+            }
+        }
+        assert_eq!((speakers, mounts), (3, 1), "{}", ward.name);
+    }
+    assert_eq!(heard.len(), 36);
+    assert_eq!(herd.len(), 4);
+}
+
+#[test]
+fn off_road_hunters_leave_the_verge_clear_and_resume_their_beats() {
+    let sim = Sim::ny(1);
+    let mut packs = 0;
+    for site in atlas().sites.values().filter(|s| hunts(s.key)) {
+        if site.rounds().is_empty() {
+            continue;
+        }
+        packs += 1;
+        for &(slot, path) in site.rounds() {
+            let id = ROAD | (site.key as u64) << 4 | slot as u64;
+            let home = befolkning(Cell::vid(0, path.start))
+                .into_iter().find(|b| b.id == id).unwrap();
+            let hunter = ny_bo(&sim, &home);
+            assert_eq!(hunter.sort.def().lag, Lag::Kvav);
+            assert!(patrol(&hunter).is_some());
+            for n in 0..=20 {
+                let p = path.start.lerp(path.end, n as f32 * 0.05);
+                assert!(vag_avst(flat(p)) > 58.);
+                assert_eq!(zon(0, p), Zon::Ytan);
+            }
+        }
+    }
+    assert!(packs >= 2, "{packs} open hunting grounds");
+}
+
+#[test]
+fn starting_villages_have_an_open_square_and_two_different_rounds() {
+    let mut keys = std::collections::HashSet::new();
+    for i in 0..4 {
+        let home = by(i);
+        for post in 0..2 {
+            let key = HOME + 2 * i + post;
+            let paths = atlas().sites[&key].rounds();
+            assert_eq!(paths.len(), 2 - post, "village {i}, post {post}");
+            for &(slot, path) in paths {
+                let id = ROAD | (key as u64) << 4 | slot as u64;
+                assert_eq!(path.sort, Folk);
+                let (_, line) = casting_voice(id, None).unwrap();
+                assert!(keys.insert(line));
+                assert!(path.nearest(home).distance(home) > 20.);
+                assert_eq!(zon(0, path.start), Zon::Fred);
+                let cell = Cell::vid(0, path.start);
+                assert!(befolkning(cell).into_iter().any(|b| b.id == id));
+                assert!(!befolkning(Cell { under: true, ..cell }).into_iter().any(|b| b.id == id));
+            }
+        }
+    }
+    assert_eq!(keys.len(), 12);
+}

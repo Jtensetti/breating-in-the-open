@@ -7,7 +7,7 @@ use karna::kropp::{Indata, knapp};
 use karna::nat::{Lank, token_ur};
 use karna::proto::*;
 use karna::strid::Zon;
-use karna::varld::Objekt;
+use karna::varld::{Objekt, wards};
 use karna::{HZ, Vec3, vec2, vec3};
 use std::collections::{BTreeMap, HashMap, HashSet, VecDeque};
 use std::net::{SocketAddr, TcpListener, TcpStream, UdpSocket};
@@ -142,7 +142,14 @@ impl Nod {
             FranHjarta::Karta(k) => {
                 self.sim.agare = k.celler.iter().map(|(c, n)| ((c.x, c.z), *n)).collect();
                 self.inst = k.instanser.iter().map(|i| (i.0, (i.1, i.2, i.3, i.4))).collect();
-                for (n, mesh, _) in &k.noder { if *n != self.id && self.roren.get(n).is_none_or(|r| r.0 != *mesh || r.1.dod()) && let Ok(s) = TcpStream::connect(mesh) { let r = koppla::<Mesh, H>(s, self.tx.clone(), |_| H::Mesh(u32::MAX, None)); r.skicka(&Mesh::Hej(self.id)); self.roren.insert(*n, (mesh.clone(), r)); } }
+                for (n, mesh, _) in &k.noder { if *n != self.id && self.roren.get(n).is_none_or(|r| r.0 != *mesh || r.1.dod()) && let Ok(s) = TcpStream::connect(mesh) { let r = koppla::<Mesh, H>(s, self.tx.clone(), |_| H::Mesh(u32::MAX, None)); r.skicka(&Mesh::Hej(self.id));
+                    // A worker joining during an opening needs the remaining time.
+                    let open: Vec<_> = self.sim.borta.iter().filter_map(|(&id, &end)| {
+                        (end > self.sim.tid && wards::door(id).is_some())
+                            .then_some((id, (end - self.sim.tid) as f32))
+                    }).collect();
+                    if !open.is_empty() { r.skicka(&Mesh::Fallda(open)); }
+                    self.roren.insert(*n, (mesh.clone(), r)); } }
                 self.roren.retain(|n, _| k.noder.iter().any(|x| x.0 == *n));
                 for (rum, nod, mall, n, fyll) in &k.instanser { if *nod == self.id && !self.sim.rum.contains_key(rum) { self.sim.oppna_rum(*rum, *mall as usize, *n, *fyll, 0, 0); } }
                 self.karta = k;
@@ -222,7 +229,14 @@ impl Nod {
             Mesh::Spoken(v) => { let tid = self.sim.tid; for s in v { if !self.sim.ix.contains_key(&s.id) { self.sim.spoken.insert(s.id, (s, n, tid)); } } }
             Mesh::Effekter(v) => self.sim.eff.extend(v),
             Mesh::Falt(v) => for (l, x, z, f, av) in v { match f { Some((f, t)) => { self.sim.falt.insert((l.0, l.1, x, z), crate::sim::F { f, till: self.sim.tid + t as f64, av }); } None => { self.sim.falt.remove(&(l.0, l.1, x, z)); } } self.falt_ut(l, x, z, f.map(|f| f.0 as u8)); },
-            Mesh::Fallda(v) => for (id, t) in v { self.sim.borta.insert(id, self.sim.tid + t as f64); for k in self.klienter.values_mut() { k.ut.push(TillKlient::Fallda(vec![(id, true)])); } },
+            Mesh::Fallda(v) => for (id, t) in v {
+                let until = self.sim.tid + f64::from(t);
+                if wards::door(id).is_some() && self.sim.borta.get(&id).is_some_and(|end| *end >= until) {
+                    continue;
+                }
+                self.sim.borta.insert(id, until);
+                for k in self.klienter.values_mut() { k.ut.push(TillKlient::Fallda(vec![(id, true)])); }
+            },
             Mesh::Vidare(_, m) => self.fran_hjarta(*m),
             Mesh::Prat { rum, pos, fran, text } => self.prat(rum, pos, &fran, &text),
         }
@@ -278,10 +292,14 @@ impl Nod {
             let mut t: HashMap<u32, Vec<_>> = HashMap::new();
             for f in &nytt { if f.0.0 == 0 { let p = vec3(f.1 as f32 * 2.0, if f.0.1 == 1 { karna::varld::UNDER } else { 5.0 }, f.2 as f32 * 2.0); for n in self.grannar(p) { t.entry(n).or_default().push(*f); } } }
             for (n, v) in t { if let Some(r) = self.roren.get(&n) { r.1.skicka(&Mesh::Falt(v)); } }
-            if !self.sim.borta_nytt.is_empty() { for r in self.roren.values() { r.1.skicka(&Mesh::Fallda(self.sim.borta_nytt.clone())); } }
+            let opened: Vec<_> = self.sim.borta_nytt.iter().copied().filter(|&(_, t)| t > 0.).collect();
+            if !opened.is_empty() {
+                let message = Mesh::Fallda(opened);
+                for r in self.roren.values() { r.1.skicka(&message); }
+            }
         }
         for (l, x, z, f, _) in nytt { self.falt_ut(l, x, z, f.map(|f| f.0 as u8)); }
-        if !self.sim.borta_nytt.is_empty() { let v: Vec<_> = self.sim.borta_nytt.iter().map(|b| (b.0, true)).collect(); for k in self.klienter.values_mut() { k.ut.push(TillKlient::Fallda(v.clone())); } }
+        if !self.sim.borta_nytt.is_empty() { let v: Vec<_> = self.sim.borta_nytt.iter().map(|&(id, t)| (id, t > 0.)).collect(); for k in self.klienter.values_mut() { k.ut.push(TillKlient::Fallda(v.clone())); } }
     }
 
     // ---- Vad som bor i rutorna ----
@@ -407,6 +425,10 @@ impl Nod {
         let p = e.k.pos;
         let (mut smedja, mut lager) = (false, false);
         if e.rum == 0 { self.sim.varld.objekt_nara(p, 9.0, |o| { let d = o.pos.distance(p); if o.sort == Objekt::Smedja && d < 8.0 { smedja = true; } if o.sort == Objekt::Lager && d < 6.0 { lager = true; } }); }
+        if e.rum == 0 && let Some(lot) = wards::inside(p) {
+            smedja |= lot.kind == 2;
+            lager |= matches!(lot.kind, 5 | 6);
+        }
         self.sim.nara(e.rum, p, 9.0, |x| if x.s.sort == Sort::Byggsmedja && x.s.stat.klanid == e.stat.klanid && x.s.pos.distance(p) < 9.0 { smedja = true; });
         Some(Plats { rum: e.rum, pos: if e.rum == 0 { p } else { e.sp.as_ref()?.utepos }, smedja, lager, strid: e.strid > 0.0 })
     }
@@ -414,7 +436,18 @@ impl Nod {
         let Some(plats) = self.plats(id) else { return };
         if let Kmd::Barter(i) = &c {
             let Some(k) = self.klienter.get_mut(&t) else { return };
-            if !k.offer.accept(*i, &self.sim, id) {
+            let accepted = if crate::sim::WARD_TRADES.contains(i) {
+                let e = &self.sim.v[self.sim.ix[&id]];
+                if plats.strid {
+                    k.ut.push(TillKlient::Nej("i_strid".into()));
+                    return;
+                }
+                e.sp.as_ref().is_some_and(|s| e.on_foot(s))
+                    && crate::sim::ward_terms(*i, &plats).is_some()
+            } else {
+                k.offer.accept(*i, &self.sim, id)
+            };
+            if !accepted {
                 k.ut.push(TillKlient::Nej("for_langt".into()));
                 return;
             }
@@ -724,3 +757,6 @@ pub(crate) fn agarfack(c: Cell) -> (i16, i16) {
     }
     (axel(c.x), axel(c.z))
 }
+
+#[cfg(test)]
+mod ward_services;

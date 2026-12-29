@@ -21,6 +21,7 @@ var bilder: Dictionary
 var adress: Label
 var uppgift: Label
 var tecken: Label
+var coastal_details := false
 var skala: Label
 var mal: Label
 var lista: VBoxContainer
@@ -96,6 +97,7 @@ func visa(n: int) -> void:
 	var tb: Dictionary = spel.tabeller
 	var a: Dictionary = tb.atlas
 	punkter = []
+	coastal_details = false
 	match blad:
 		Blad.HEM:
 			punkter = [[Text.MARKNAD, tb.la], [Text.PASSAGE, Vector2.ZERO]]
@@ -170,6 +172,7 @@ func _bygg_lista() -> void:
 		if blad == Blad.KUST:
 			var kust: Array = spel.tabeller.atlas.kust
 			var nr := i if i < kust.size() else (i - kust.size()) / 2
+			if i >= 3 * kust.size(): nr = int(spel.tabeller.atlas.chart_details[i - 3 * kust.size()][3])
 			b.tooltip_text += " · " + kust[nr][2]
 		if punkt.size() > 2:
 			b.tooltip_text += " · " + Text.t("kart_hojd", [roundi(punkt[2])])
@@ -297,6 +300,15 @@ func _begransa() -> void:
 	bredd = clampf(bredd, 320.0, BREDD[blad])
 	var maxmitt: Vector2 = Vector2.ONE * (BREDD[blad] - bredd) * 0.5
 	mitt = mitt.clamp(-maxmitt, maxmitt)
+	if blad == Blad.KUST and coastal_details != (bredd <= 2400.0):
+		coastal_details = bredd <= 2400.0
+		pekad = -1
+		etiketter.clear()
+		punkter.resize(3 * spel.tabeller.atlas.kust.size())
+		if coastal_details:
+			for stop: Array in spel.tabeller.atlas.chart_details:
+				punkter.append([stop[0], stop[1], stop[2]])
+		_bygg_lista()
 	if blad == Blad.OAR:
 		_isle_key()
 	skala.text = Text.t("kart_bredd", [roundi(bredd)])
@@ -403,6 +415,8 @@ func _draw() -> void:
 		_granser(tb)
 	if blad == Blad.OAR:
 		_rita_luftleder(tb.atlas)
+	elif blad == Blad.KUST and coastal_details:
+		_watercourses(tb.atlas)
 	elif blad == Blad.HEM and v.has("vackta"):
 		for i in v.vindpelare.size():
 			var q := _pos(tb.vindpelare[i])
@@ -600,3 +614,27 @@ func _namn(p: Vector2, t: String, f: Color, n: int) -> void:
 	var bas := Vector2(roundf(p.x - w / 2), roundf(p.y + (font.get_ascent(n) - font.get_descent(n)) / 2))
 	draw_string_outline(font, bas, t, HORIZONTAL_ALIGNMENT_LEFT, -1, n, 5, Color(SVARTA, 0.92))
 	draw_string(font, bas, t, HORIZONTAL_ALIGNMENT_LEFT, -1, n, f)
+
+# Downstream chevrons and the public footbridges use the actual river course.
+func _watercourses(atlas: Dictionary) -> void:
+	var window := ram.grow(-5)
+	for nodes: Array in atlas.streams:
+		for j in range(1, nodes.size()):
+			var a := _pos(nodes[j-1])
+			var b := _pos(nodes[j])
+			if not window.has_point(a) and not window.has_point(b): continue
+			var u := a.clamp(window.position, window.end)
+			var v := b.clamp(window.position, window.end)
+			draw_line(u, v, Color("226779"), 3.8, true)
+			draw_line(u, v, Color("82dacf"), 1.8, true)
+			var mid := a.lerp(b, 0.5)
+			if j % 4 == 2 and window.grow(-7).has_point(mid) and a.distance_to(b)>8.0:
+				var d := a.direction_to(b)
+				for side: int in [-1, 1]:
+					draw_line(mid + d*2, mid - d*3 + d.orthogonal()*side*3, PAPPER, 1.6, true)
+	for row: Array in atlas.crossings:
+		var at := _pos(Vector2(row[1].x,row[1].z))
+		if window.grow(-7).has_point(at):
+			var end: Vector2 = row[2]*6
+			draw_line(at-end,at+end,SVARTA,5,true)
+			draw_line(at-end,at+end,GULD,2.4,true)

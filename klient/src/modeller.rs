@@ -5,6 +5,7 @@ pub(crate) mod inkwell;
 pub(crate) mod school;
 mod spill;
 mod ember_tree;
+mod woodland;
 mod hearth;
 mod luftgard;
 pub(crate) mod lodges;
@@ -576,7 +577,12 @@ pub fn objekt(o: Objekt, detalj: u32) -> Nat {
         Spill => spill::build(&mut b, (d % 16) as usize, d >= 16),
         Port => threshold::build(&mut b, d > 0),
         Ring => { b.f(0x8b8a86); for k in 0..7 { let a = k as f32 * 0.898; b.klot(vec3(a.cos() * 1.9, 0.25, a.sin() * 1.9), vec3(0.42, 0.5 + 0.2 * (k % 2) as f32, 0.36), 0, 0.15); } b.f(0xffffff).mask(BLAD); for k in 0..5 { let a = k as f32 * 1.3; b.klot(vec3(a.cos() * 0.8, 0.12, a.sin() * 0.8), vec3(0.2, 0.18, 0.2), 0, 0.1); } }
-        Stubbe => { b.f(0x6b4a35).kon(vec3(0.0, -0.2, 0.0), 0.5, 0.4, 0.7, 7); b.f(0xd8b88a).kon(vec3(0.0, 0.5, 0.0), 0.36, 0.34, 0.03, 7); }
+        Stubbe => woodland::stump(&mut b, d > 0),
+        Windfall => woodland::windfall(&mut b, d > 0),
+        Alder => woodland::alder(&mut b, d > 0),
+        Fir => woodland::fir(&mut b, d > 0),
+        Rush => woodland::rush(&mut b, d > 0),
+        Litter => woodland::litter(&mut b, d > 0),
         Glodlok => { b.f(0x5a7a6a).ror(vec3(0.0, -0.2, 0.0), vec3(0.2, 1.3, 0.0), 0.12, 0.07, 5).ror(vec3(0.2, 1.3, 0.0), vec3(0.75, 1.55, 0.0), 0.07, 0.04, 5); b.f(0xffb84a).mask(GLOD).klot(vec3(0.85, 1.25, 0.0), vec3(0.33, 0.4, 0.33), 1, 0.0); b.f(0x4f8a70); for k in 0..4 { let a = k as f32 * 1.57; b.duk(vec3(0.0, 0.0, 0.0), vec3(a.cos() * 0.5 - a.sin() * 0.15, 0.45, a.sin() * 0.5 + a.cos() * 0.15), vec3(a.cos(), 0.15, a.sin()), vec3(a.cos() * 0.5 + a.sin() * 0.15, 0.45, a.sin() * 0.5 - a.cos() * 0.15)); } }
         Kristall => { b.f(0x7fc8f0).mask(GLOD); for (x, z, h, r) in [(0.0, 0.0, 2.0, 0.36), (0.45, 0.2, 1.3, 0.26), (-0.4, 0.3, 1.5, 0.26), (0.0, -0.5, 1.1, 0.24)] { b.ror(vec3(x, -0.2, z), vec3(x * 1.8, h * 0.8, z * 1.8), r, r * 0.8, 5).ror(vec3(x * 1.8, h * 0.8, z * 1.8), vec3(x * 2.0, h, z * 2.0), r * 0.8, 0.0, 5); } }
         Askvaxt => { b.f(0x4a4468).ror(vec3(0.0, -0.2, 0.0), vec3(0.0, 1.5, 0.0), 0.16, 0.08, 6); b.f(0x6a5f98); for k in 0..5 { let a = k as f32 * 1.257; b.duk(vec3(0.0, 0.2, 0.0), vec3(a.cos() * 0.6 - a.sin() * 0.2, 0.65, a.sin() * 0.6 + a.cos() * 0.2), vec3(a.cos() * 1.2, 0.9, a.sin() * 1.2), vec3(a.cos() * 0.6 + a.sin() * 0.2, 0.65, a.sin() * 0.6 - a.cos() * 0.2)); } b.f(0xe0b0ff).mask(GLOD).klot(vec3(0.0, 1.75, 0.0), Vec3::splat(0.3), 1, 0.12); for k in 0..6 { let a = k as f32 * 1.047; b.ror(vec3(a.cos() * 0.2, 1.8, a.sin() * 0.2), vec3(a.cos() * 0.6, 2.25, a.sin() * 0.6), 0.04, 0.0, 3); } }
@@ -612,4 +618,4 @@ pub fn rocka() -> Nat {
     b.ben(6, vec3(0.0, -0.7, -3.6), UTAN); b.f(0x5f86b8).ror(vec3(0.0, -0.7, -3.4), vec3(0.0, -0.6, -9.5), 0.4, 0.04, 6);
     b.nat
 }
-pub const ALLA_OBJEKT: [Objekt; 22] = { use Objekt::*; [Lov, Gran, Sten, Dod, Svamptrad, Palm, Hydda, Pelare, Vindpelare, Port, Ring, Stubbe, Glodlok, Kristall, Askvaxt, Lager, Mur, Stall, Smedja, Andhal, Torn, Obelisk] };
+pub const ALLA_OBJEKT: [Objekt; 27] = { use Objekt::*; [Lov, Gran, Sten, Dod, Svamptrad, Palm, Hydda, Pelare, Vindpelare, Port, Ring, Stubbe, Glodlok, Kristall, Askvaxt, Lager, Mur, Stall, Smedja, Andhal, Torn, Obelisk, Windfall, Alder, Fir, Rush, Litter] };

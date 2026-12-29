@@ -2,6 +2,59 @@
 //! grounded movement, body widths, obstacles and stamina as a live server.
 use super::*;
 
+impl Varelse {
+    /// Also used by neighbouring cells. Measure the actual approach before
+    /// the hand arrives, so tapping walk at full speed cannot silence a run.
+    pub(super) fn quiet_approach(&self) -> bool {
+        if self.attack.is_some() || self.st.brand > 0. || self.st.last()
+            || self.ind.har(knapp::SPRING | knapp::SLAG | knapp::BRUKA)
+            || self.sp.as_ref().is_some_and(|s| {
+                s.slagvila > 0. || s.nere > 0. || s.fast != 0 || s.rider.is_some()
+            })
+        {
+            return false;
+        }
+        let speed2 = vec2(self.k.vel.x, self.k.vel.z).length_squared();
+        match self.k.lage {
+            // A gentle analogue input and standing still both work.
+            Lage::Mark => speed2 < 1.6 * 1.6
+                && (self.ind.har(knapp::WALK) || self.ind.dir.length_squared() <= 0.36),
+            Lage::Sim => speed2 < 1.6 * 1.6 && self.ind.dir.length_squared() <= 0.16,
+            Lage::Glid => self.ind.har(knapp::HOPP) && self.ind.har(knapp::WALK)
+                && self.k.luft >= 0.65 && self.k.ork > 0. && self.k.trott <= 0.
+                && (-4.5..=-0.25).contains(&self.k.vel.y)
+                && speed2 <= (kropp::TRIM + 3.).powi(2),
+            _ => false,
+        }
+    }
+
+    pub(super) fn take_saddle(&mut self, f: &Effekt, time: f64) {
+        let (Some(s), Some(r)) = (self.sp.as_mut(), f.sort.def().rid) else { return };
+        if r.tam && self.k.lage == Lage::Glid {
+            // The rider's physics body now represents the animal. Land it
+            // where the animal stood, without turning a dive into a charge.
+            self.k.pos = f.knuff;
+            self.k.vel = Vec3::ZERO;
+            self.k.luft = 0.;
+            self.k.lage = Lage::Mark;
+            self.k.hoppade = true;
+            if self.rum == 0 { s.utepos = self.k.pos; }
+        }
+        s.rider = Some((f.sort, f.skada));
+        s.ridork = r.ork;
+        s.tamjer = if r.tam && s.mer.tam != Some(f.sort) { 1. } else { 0. };
+        self.nystat(time);
+    }
+}
+
+fn facing(yaw: f32) -> Vec2 {
+    vec2(yaw.sin(), yaw.cos())
+}
+
+fn posture(s: &Spoke) -> Lage {
+    Lage::fran((s.flaggor >> bitar::LAGE & 7) as u8)
+}
+
 impl Sim {
     pub(super) fn ride_note(&mut self, id: u64, key: &str, arg: Vec<String>) {
         self.till.push((
@@ -13,6 +66,70 @@ impl Sim {
         ));
     }
 
+    /// Wild animals remember an alarm after the runner has come to rest.
+    /// Surveyed grazers keep their safe path, even when evading a runner.
+    pub(super) fn read_approach(&mut self, e: &mut Varelse, routed: bool) -> bool {
+        if e.agare != 0 || e.strid > 0. || e.st.brand > 0. || e.attack.is_some() {
+            return false;
+        }
+        let (earshot, recovery) = match e.sort {
+            Sort::Stenbagge => (4.8, 1.25),
+            Sort::Vindlopare => (7., 1.5),
+            Sort::Jattebock => (6., 2.5),
+            _ => return false,
+        };
+        let mut nearest = earshot * earshot;
+        let mut noise = None;
+        let mut stalking = false;
+        self.nara(e.rum, e.k.pos, earshot, |x| {
+            let h = &x.s;
+            if !matches!(h.sort, Sort::Spelare | Sort::Foljare) || h.hp <= 0. {
+                return;
+            }
+            let d = h.pos - e.k.pos;
+            if d.length_squared() >= nearest { return; }
+            let side = vec2(d.x, d.z).normalize_or_zero();
+            if h.quiet {
+                if side.dot(facing(e.yaw)) < -0.35 { stalking = true; }
+            } else if self.med(e.rum, e.k.pos, |o| {
+                o.fri_sikt(e.k.pos + Vec3::Y, h.pos + Vec3::Y)
+            }) {
+                nearest = d.length_squared();
+                noise = Some((h.id, side));
+            }
+        });
+        if let Some((id, toward)) = noise {
+            if e.vakt <= 0. { self.ride_note(id, "ride_spooked", vec![]); }
+            e.vakt = recovery;
+            if let Some(team) = self.holds.remove(&e.id) {
+                for h in team { self.ride_note(h, "ride_lost", vec![]); }
+            }
+            if e.sort == Sort::Vindlopare {
+                // A startled bird breaks away from the party.
+                if !routed {
+                    e.ind.dir = -toward;
+                    e.ind.knappar = 0;
+                }
+            } else {
+                // The shell and horns turn to face the disturbance.
+                e.ind = Indata::default();
+                e.yaw = toward.x.atan2(toward.y);
+            }
+            return true;
+        }
+        if e.vakt > 0. {
+            e.ind = Indata::default();
+            return true;
+        }
+        // Ease the pace of a skittish grazer in a quiet tail approach.
+        // Even a slow walking party needs to be able to close the gap.
+        if stalking && e.sort == Sort::Vindlopare {
+            e.ind.dir = e.ind.dir.clamp_length_max(0.1);
+            return true;
+        }
+        false
+    }
+
     /// Check both bodies against one simulation snapshot, even at a cell edge.
     fn hand(&self, a: &Spoke, id: u64) -> Option<Vec2> {
         let h = &self.syn_av(id)?.s;
@@ -20,20 +137,43 @@ impl Sim {
         let reach = a.sort.def().r + 2.8;
         if h.rum != a.rum
             || h.hp <= 0.
+            || !h.quiet
             || !matches!(h.sort, Sort::Spelare | Sort::Foljare)
             || h.stat.rider.is_some()
-            || h.flaggor >> bitar::LAGE & 7 != Lage::Mark as u16
             || h.flaggor & (flagga::BRAND | flagga::FRUSEN | flagga::STEL | (3 << bitar::ATTACK))
                 != 0
-            || delta.length_squared() > reach * reach
-            || delta.y.abs() > 1.8
-            || !self.med(a.rum, a.pos, |o| {
-                o.fri_sikt(a.pos + Vec3::Y, h.pos + Vec3::Y)
-            })
         {
             return None;
         }
-        vec2(delta.x, delta.z).try_normalize()
+        let side = vec2(delta.x, delta.z);
+        match posture(h) {
+            Lage::Glid => {
+                let seat = a.sort.def().rid?.sits;
+                if !(seat - 0.4..=seat + 1.1).contains(&delta.y)
+                    || side.length_squared() > (a.sort.def().r + 0.9).powi(2)
+                    || !self.med(a.rum, a.pos, |o| {
+                        o.fri_sikt(a.pos + Vec3::Y * seat, h.pos + Vec3::Y * 0.5)
+                    })
+                {
+                    return None;
+                }
+                // A glider's line of arrival defines the side it covers.
+                return Some(-facing(h.yaw));
+            }
+            Lage::Mark => {}
+            Lage::Sim if a.sort == Sort::Flotare => {}
+            _ => return None,
+        }
+        if delta.length_squared() > reach * reach || delta.y.abs() > 1.8
+            || !self.med(a.rum, a.pos, |o| o.fri_sikt(a.pos + Vec3::Y, h.pos + Vec3::Y))
+        {
+            return None;
+        }
+        if matches!(a.sort, Sort::Ragbock | Sort::Flotare) {
+            Some(side.normalize_or_zero())
+        } else {
+            side.try_normalize()
+        }
     }
 
     pub(super) fn release_holds(&mut self) {
@@ -41,6 +181,7 @@ impl Sim {
             return;
         }
         let mut holds = std::mem::take(&mut self.holds);
+        let mut released = Vec::new();
         holds.retain(|id, team| {
             let Some(a) = self.syn_av(*id).filter(|s| s.egen) else {
                 return false;
@@ -50,12 +191,19 @@ impl Sim {
                     & (flagga::BRAND | flagga::FRUSEN | flagga::STEL | (3 << bitar::ATTACK))
                     != 0
             {
+                released.extend(team.iter().copied());
                 return false;
             }
-            team.retain(|h| self.hand(&a.s, *h).is_some());
+            team.retain(|h| {
+                let keep = self.syn_av(*h).is_some_and(|x| posture(&x.s) == Lage::Mark)
+                    && self.hand(&a.s, *h).is_some();
+                if !keep { released.push(*h); }
+                keep
+            });
             !team.is_empty()
         });
         self.holds = holds;
+        for id in released { self.ride_note(id, "ride_lost", vec![]); }
     }
 
     /// E reaches for this animal only. The last person to take a hold rides.
@@ -63,21 +211,29 @@ impl Sim {
         let Some(r) = e.sort.def().rid.filter(|r| r.tam) else {
             return true;
         };
-        if e.st.brand > 0. || e.st.last() || e.attack.is_some() {
+        if e.st.brand > 0. || e.st.last() || e.attack.is_some() || e.strid > 0. {
             self.ride_note(id, "ride_contact", vec![]);
             return false;
         }
+        let Some(h) = self.syn_av(id) else { return false };
+        let flying = posture(&h.s) == Lage::Glid;
+        if !h.s.quiet || e.vakt > 0. {
+            let key = if flying && !h.s.quiet { "ride_glide" } else { "ride_spooked" };
+            self.ride_note(id, key, vec![]);
+            return false;
+        }
+        let a = e.spoke();
+        let Some(direction) = self.hand(&a, id) else {
+            self.ride_note(id, if flying { "ride_glide" } else { "ride_contact" }, vec![]);
+            return false;
+        };
         // A first ride on a meadow grazer or swimmer is deliberately easy.
         if matches!(e.sort, Sort::Ragbock | Sort::Flotare) {
             return true;
         }
-        let a = e.spoke();
-        let Some(direction) = self.hand(&a, id) else {
-            self.ride_note(id, "ride_contact", vec![]);
-            return false;
-        };
+        let forward = direction.dot(facing(e.yaw));
         if e.sort == Sort::Stenbagge {
-            if direction.dot(vec2(e.yaw.sin(), e.yaw.cos())) > 0.5 {
+            if !flying && forward > 0.5 {
                 self.ride_note(id, "ride_side", vec![]);
                 return false;
             }
@@ -104,19 +260,25 @@ impl Sim {
             right |= side_force > 0.5;
             true
         });
-        team.push(id);
-        if team.len() < r.hjalp as usize {
-            self.ride_note(
-                id,
-                "ride_hold",
-                vec![team.len().to_string(), r.hjalp.to_string()],
-            );
+        if flying && team.len() + 1 < r.hjalp as usize {
+            self.ride_note(id, "ride_anchor", vec![]);
+        } else if team.is_empty() && forward > -0.35 {
+            self.ride_note(id, "ride_rear", vec![]);
+        } else if team.len() + 1 < r.hjalp as usize {
+            let count = (team.len() + 1).to_string();
+            for h in team.iter().copied().chain([id]) {
+                self.ride_note(h, "ride_hold", vec![count.clone(), r.hjalp.to_string()]);
+            }
         } else if !opposite || (e.sort == Sort::Jattebock && !(left && right)) {
             self.ride_note(id, "ride_flanks", vec![]);
         } else {
             return true;
         }
-        self.holds.insert(e.id, team);
+        // A failed pass cannot become a persistent airborne helper.
+        if !flying && (!team.is_empty() || forward <= -0.35) {
+            team.push(id);
+        }
+        if !team.is_empty() { self.holds.insert(e.id, team); }
         false
     }
 
@@ -352,6 +514,119 @@ mod tests {
         };
         for _ in 0..steps {
             sim.steg();
+        }
+    }
+
+    fn heard(sim: &Sim, player: u64, key: &str) -> bool {
+        sim.till.iter().any(|(id, msg)| {
+            *id == player && matches!(msg, TillKlient::Sag { nyckel, .. } if nyckel == key)
+        })
+    }
+
+    #[test]
+    fn a_rushed_copperjaw_turns_and_needs_time_to_settle() {
+        let mut sim = herd(Sort::Stenbagge, &[-Vec3::Z * 2.]);
+        drive(&mut sim, 0, 3, Vec2::Y, knapp::SPRING);
+        assert!(heard(&sim, 1, "ride_spooked"));
+        assert!(facing(sim.v[1].yaw).dot(-Vec2::Y) > 0.9);
+        drive(&mut sim, 0, 12, Vec2::ZERO, 0);
+        tap(&mut sim, 0);
+        assert!(sim.v[0].jaglage().rider.is_none());
+        // Walk round to the side during the pause. A second attempt can
+        // earn the saddle but still has to complete the ordinary first ride.
+        drive(&mut sim, 0, 34, vec2(0.6, 0.8), knapp::WALK);
+        drive(&mut sim, 0, 1, vec2(0.6, 0.8), knapp::WALK | knapp::ANVAND);
+        assert_eq!(sim.v[0].jaglage().rider, Some(Sort::Stenbagge));
+        assert_eq!(sim.v[0].jaglage().tamjer, 1.);
+        assert_eq!(bonds(&sim), 0);
+    }
+
+    #[test]
+    fn rare_herds_need_a_rear_hand_and_react_to_another_runner() {
+        for sort in [Sort::Vindlopare, Sort::Jattebock] {
+            let mut sim = herd(sort, &[2. * Vec3::Z, -2. * Vec3::Z]);
+            tap(&mut sim, 0);
+            assert!(heard(&sim, 1, "ride_rear"));
+            assert!(sim.holds.is_empty());
+            tap(&mut sim, 1);
+            assert_eq!(sim.holds[&100], vec![2]);
+            drive(&mut sim, 0, 5, -Vec2::Y, knapp::SPRING);
+            assert!(sim.holds.is_empty());
+            assert!(heard(&sim, 2, "ride_lost"));
+            assert!(heard(&sim, 1, "ride_spooked"));
+            let animal = &sim.v[sim.ix[&100]];
+            if sort == Sort::Vindlopare {
+                assert!(animal.k.vel.z < -0.5);
+            } else {
+                assert_eq!(animal.ind.dir, Vec2::ZERO);
+            }
+            assert_eq!(bonds(&sim), 0);
+        }
+    }
+
+    fn fly_in(sim: &mut Sim, i: usize) {
+        // Start in free air, then open a wing and steer to the actual back.
+        let root = sim.v[sim.ix[&100]].k.pos;
+        let k = &mut sim.v[i].k;
+        k.lage = Lage::Luft;
+        k.luft = 0.8;
+        k.vel = vec3(0., -1.9, -8.);
+        k.pos = root + vec3(0., 3.8, 6.8);
+        let wing = knapp::HOPP | knapp::WALK;
+        for _ in 0..30 {
+            drive(sim, i, 1, -Vec2::Y, wing);
+            let d = sim.v[i].k.pos - sim.v[sim.ix[&100]].k.pos;
+            if d.z < 1. {
+                assert_eq!(sim.v[i].k.lage, Lage::Glid);
+                drive(sim, i, 1, -Vec2::Y, wing | knapp::ANVAND);
+                return;
+            }
+        }
+        panic!("missed the approach");
+    }
+
+    #[test]
+    fn a_trimmed_descent_can_clear_the_horns_but_never_skips_helpers_or_training() {
+        let mut sim = herd(Sort::Stenbagge, &[Vec3::Z * 2.]);
+        let root = sim.v[1].k.pos;
+        fly_in(&mut sim, 0);
+        let rider = sim.v[0].jaglage();
+        assert_eq!(rider.rider, Some(Sort::Stenbagge));
+        assert!(rider.kropp.pos.distance(root) < 0.5);
+        assert_eq!(rider.kropp.vel, Vec3::ZERO);
+        assert_eq!(rider.tamjer, 1.);
+        assert_eq!(bonds(&sim), 0);
+
+        let mut solo = herd(Sort::Vindlopare, &[Vec3::Z * 2.]);
+        fly_in(&mut solo, 0);
+        assert!(heard(&solo, 1, "ride_anchor"));
+        assert!(solo.holds.is_empty());
+        assert!(solo.v[0].jaglage().rider.is_none());
+
+        let mut team = herd(Sort::Vindlopare, &[-Vec3::Z * 2., Vec3::Z * 2.]);
+        tap(&mut team, 0);
+        fly_in(&mut team, 1);
+        assert_eq!(team.v[1].jaglage().rider, Some(Sort::Vindlopare));
+        assert!(team.holds.is_empty());
+        assert_eq!(bonds(&team), 0);
+    }
+
+    #[test]
+    fn a_dive_a_missed_pass_and_a_hop_are_not_a_glide_catch() {
+        for (height, offset, speed, air) in [
+            (2., 0., -9., 1.),
+            (2., 2.5, -1.9, 1.),
+            (1.4, 0., -1.9, 0.3),
+            (2., 0., 1., 1.),
+        ] {
+            let mut sim = herd(Sort::Ragbock, &[vec3(offset, height, 0.)]);
+            let k = &mut sim.v[0].k;
+            k.lage = Lage::Glid;
+            k.vel.y = speed;
+            k.luft = air;
+            drive(&mut sim, 0, 1, Vec2::Y, knapp::WALK | knapp::HOPP | knapp::ANVAND);
+            assert!(sim.v[0].jaglage().rider.is_none());
+            assert!(heard(&sim, 1, "ride_glide"));
         }
     }
 

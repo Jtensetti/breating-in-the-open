@@ -499,14 +499,20 @@ impl Hjarta {
         let i_la = pl.rum == 0 && p2.distance(LA) < LA_FRED && !ar_under(pl.pos.y);
         macro_rules! nej { ($s:expr) => {{ self.till(id, TillKlient::Nej($s.into())); return; }} }
         match k {
-            Kmd::Barter(i) => {
-                let i = usize::from(i);
-                let Some((cost, count, local)) = barter_terms(i) else { nej!("fel_plats") };
-                if pl.rum != 0 || !crate::innehall::islands::near_worker_path(i, pl.pos) { nej!("for_langt") }
+            Kmd::Barter(code) => {
+                let (reason, (cost, count, local)) = if crate::sim::WARD_TRADES.contains(&code) {
+                    let Some(terms) = crate::sim::ward_terms(code, &pl) else { nej!("for_langt") };
+                    ("ward barter", terms)
+                } else {
+                    let i = usize::from(code);
+                    let Some(terms) = barter_terms(i) else { nej!("fel_plats") };
+                    if pl.rum != 0 || !crate::innehall::islands::near_worker_path(i, pl.pos) { nej!("for_langt") }
+                    ("island barter", terms)
+                };
                 if pl.strid { nej!("i_strid") }
                 let n = i64::from(count);
                 let op = self.op();
-                if !self.bok.flytta(op, "island barter", &[
+                if !self.bok.flytta(op, reason, &[
                     (id as i64, cost, -n), (VARLDEN, cost, n),
                     (VARLDEN, local, -1), (id as i64, local, 1),
                 ]) { nej!("har_inte") }
@@ -1010,3 +1016,6 @@ mod test {
         for e in ["", "-wal", "-shm", ".las"] { let _ = std::fs::remove_file(format!("{fil}{e}")); }
     }
 }
+
+#[cfg(test)]
+mod ward_trade;

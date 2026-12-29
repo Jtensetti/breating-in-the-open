@@ -13,6 +13,8 @@ The four villages are open to everyone. Choosing where you first arrive leaves y
 | Crow’s Rest | The Skeld Watch | A crew tried to move a sled with a block of ice. Ask Tallis how it went. |
 | Reedle | The Stormkin | Toma Rill has made a very expensive bet on the weather. |
 
+Under **Appearance**, choose **People and craft**. Ramfolk smiths begin at Old Kettle, Finfolk divers at Brindlewick, Owlkin scouts at Crow’s Rest and Jackalfolk riders at Reedle. You can pick a different starting point. Open your journal to find a local teacher and, later, a specialist. You decide which work to take. Your body and clothes are saved with your name on this computer. Other players still see the standard traveller with your equipment.
+
 Approach someone and press **E** to talk. You can ask what happened and leave without taking a job. **Q** gathers a material at its source, **Tab** cycles through your tools, and **right-click** uses the one in hand. Aim at the surface you mean to change. You can work with another traveller.
 
 ## Kite’s End
@@ -81,6 +83,20 @@ Talk to villagers with **E**. There are four Breath Pillars to wake. If an enemy
 | Shatter an enemy | Soak it, freeze it and land a heavy strike. |
 | Hit several with lightning | Soak them first. Get close with the capacitor and stand somewhere dry yourself when you discharge it. |
 
+## Following the rivers
+
+Zoom in twice on the coast chart. The smaller settlements, springs and mouths now appear in the list. The arrows point downstream. A short gold bar across the water marks a bridge.
+
+Try **The Hollow Pear** in Tern Orchard. Follow the bank downstream and walk under the bridge. The water carries loose swimmers towards **Windfall Cove**. For a high crossing, follow the drovers’ road from Half a Bridge up to the turn below the boarding houses. The spur that climbs away from the hostel crosses **The Adze** on the way to **High Trestle**.
+
+On soft peat you lose speed. A mount sinks deeper than a walker. Look for dry hummocks and causeways. You can cut timber from a fallen trunk with **Q**.
+
+## Behind the shutters
+
+At each of the four starting villages, look just beyond the outer ring for the smaller court with a shop, smithy and stable. The twelve sea gates each have a second settlement beyond their outer workplace. At Cairnfall, take the high road.
+
+Dismount and press **E** beside a closed door. Walk to the counter at the far wall. **E** trades the amount shown in the prompt, opens crafting at a forge or cookfire, or lets you recover at the stable once you are out of combat. Shops take five Breeze for one local material. The great halls will take three pieces of timber instead. Doors slide shut after nine seconds if the threshold is clear. You can open them from inside.
+
 ## Finding a mount
 
 You normally jog. Tap **X** to walk. A fresh traveller can sprint for about six seconds with **Shift**. Walking gives you your strength back sooner than jogging does.
@@ -95,7 +111,9 @@ When you see a grazer, walk the last few strides. A friend running up behind you
 | Skerrick | Stand on opposite sides with a friend. Each of you takes hold with **E**. The second rider to reach out gets the saddle. Jump and keep **Space** held, steer through a glide and touch down gently. |
 | Bellowram | Five people can steady one. Cover both flanks and the far side before the rider takes hold. Stay at a walk until it settles, then stop completely. |
 
-For a shared catch, everyone stays close, on foot and within reach of the same animal. Fire, an attack or an obstruction can break contact. Waiting in the saddle or pushing against a wall earns no trust. If you want to make the journey alone, all the public roads can be walked.
+For a shared catch, the first person walks up quietly from behind. Helpers keep their feet on the ground within reach of the animal. If it turns on you, step away, let it settle and try again. A helper charging in can scatter the entire attempt.
+
+A practiced glider can take the last place. Keep **Space** held, tap **X** for trim, then press **E** on a shallow descent just above the saddle. On a shared catch the others must already have their hands in place. Diving at the animal or jumping beside it is too fast or too short. Fire, an attack or an obstruction can break contact. Waiting in the saddle or pushing against a wall earns no trust. If you want to make the journey alone, all the public roads can be walked.
 
 ## Trading in Leth
 

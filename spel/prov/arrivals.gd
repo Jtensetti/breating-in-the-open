@@ -2,18 +2,27 @@ extends "res://prov/auto.gd"
 ## Real first-run controls, synthetic character preview, no disk writes or connection.
 class Menu extends "res://skript/menyer.gd":
 	var saves := 0
-	func _spara_resenar() -> void: saves += 1
+	func _spara_resenar() -> void:
+		_apply_appearance()
+		saves += 1
 	func _utseende_klart() -> void: visa_huvud()
 
 class Preview:
 	var sjal := 0
+	var calling := -1
+	var rendered: Array[int] = []
+	var jobs := []
+	func arbeten() -> String: return JSON.stringify(jobs)
 	var figur_mat := StandardMaterial3D.new()
-	func provfigur() -> Mesh: return CapsuleMesh.new()
+	func provfigur() -> Mesh:
+		rendered.append(calling)
+		return CapsuleMesh.new()
 
 class Client extends Node3D:
 	var menyer: Menu
 	var inne := false
 	var varld := Preview.new()
+	var hud := {"riktmarke":[]}
 	var tabeller := {"regioner":[]}
 	var launches := []
 	var joins := []
@@ -70,6 +79,36 @@ func pick(index: int) -> void:
 	krav("New traveller summary", knapp(Text.t("arrival_at", [place])) != null)
 	check_panel()
 
+func calling_cases() -> void:
+	var choice := menu.rot.find_child("Calling", true, false) as OptionButton
+	var origin := menu.rot.find_child("StartOrigin", true, false) as OptionButton
+	var story := menu.rot.find_child("CallingStory", true, false) as Label
+	krav("Creation opens on people and craft", choice.has_focus() and choice.item_count == 5)
+	krav("An independent home does not assign a role", choice.selected == 0 and origin.selected == 4)
+	var scarf := Val.sjal()
+	for index: int in [1, 2, 3, 4, 0, 4]:
+		var before := client.varld.rendered.size()
+		await _arrow(KEY_ENTER)
+		await settle()
+		var previous := choice.get_popup().get_focused_item()
+		for i in absi(index - previous): await _arrow(KEY_DOWN if index > previous else KEY_UP)
+		await _arrow(KEY_ENTER)
+		await settle()
+		krav("One selection updates the preview", choice.selected == index and client.varld.rendered.size() == before + 1 and client.varld.rendered.back() == index - 1)
+		krav("People and craft shown", choice.text.contains(Text.t("calling_%d" % index)) and (index == 0 or choice.text.contains(client.tabeller.regioner[index - 1].folk[Text.EN])))
+		krav("Matching home and story", story.text == Text.t("calling_story_%d" % index) and menu.start_origin == index and origin.selected == index)
+		krav("Independent scarf", Val.sjal() == scarf and Val.calling() == index - 1)
+		check_panel()
+	origin.select(0)
+	origin.item_selected.emit(0)
+	krav("An independent home leaves the role intact", menu.start_origin == 0 and Val.calling() == 3)
+	menu.visa_utseende()
+	await settle()
+	choice = menu.rot.find_child("Calling", true, false) as OptionButton
+	krav("Reopening preview preserves independent home", menu.start_origin == 0 and choice.selected == 4)
+	choice.item_selected.emit(4)
+	krav("Explicitly restore the suggested home", menu.start_origin == 4)
+
 func name_cases() -> void:
 	var problems := {"":"skriv_namn","A":"name_length","Lady  Gale":"name_space",
 		"123-4":"name_letter","No!":"name_symbols","★☆":"name_symbols","OneTwoThreeFour56":"name_length"}
@@ -106,6 +145,14 @@ func name_cases() -> void:
 		field.text = " Mira-7 "
 		knapp(Text.t(action)).pressed.emit()
 		krav("Correct name and selected home", client.joins.back() == ["127.0.0.1:7777", "Mira-7", 4])
+		krav("Appearance applied on local and shared launch", client.varld.calling == 3 and Val.calling() == 3)
+	Val.v.namn = "mIRA-7"
+	krav("Profile key ignores case", Val.calling() == 3)
+	Val.v.namn = "Elsewhere"
+	krav("No role leaks into another profile", Val.calling() == -1)
+	Val.choose_calling(2)
+	Val.v.namn = "Mira-7"
+	krav("Existing look survives another profile", Val.calling() == 3)
 	krav("Each launch requested once", client.launches == [false, true] and menu.saves == 3 and client.joins.size() == 3)
 
 func correction() -> void:
@@ -125,11 +172,47 @@ func correction() -> void:
 	await settle()
 	krav("Return starts exactly once after correction", client.joins.size() == 4 and client.joins.back() == ["127.0.0.1:7777", "OneTwoThreeFour5", 4])
 
+func lead_cases() -> void:
+	var jobs := client.varld.jobs
+	for i in 39:
+		jobs.append({"nr":i, "namn":"Worker %d" % i, "ort":"Home %d" % i, "pos":[i,330,307],
+			"aktiv":false, "klar":false, "kand":false, "tand":true, "redo":false, "titel":"Work %d" % i})
+	Val.choose_calling(-1)
+	krav("No suggestion for the original traveller", menu._calling_lead(jobs).is_empty())
+	var old := ["Gate", Vector2(32,12), 18]
+	for id in 4:
+		Val.choose_calling(id)
+		client.hud.riktmarke = old
+		menu.visa_flikar("journal")
+		await settle()
+		var find := menu.rot.find_child("CallingLead", true, false) as Button
+		krav("Local suggestion preserves the current bearing", client.hud.riktmarke == old and find.accessibility_description.contains(Text.t("calling_lead_%d" % id)))
+		krav("No remote acceptance or remembered stranger", knapp(Text.t("ar_ta")) == null and knapp(Text.t("ar_mott")) == null)
+		find.pressed.emit()
+		krav("Explicit bearing includes altitude", client.hud.riktmarke == [jobs[id].namn, Vector2(id,307), 330.0])
+		if id == 1: client.hud.riktmarke = old
+		menu.arbetsrad(id, false, jobs[id].namn)
+		krav("Only the lead is retired at the worker", client.hud.riktmarke == (old if id == 1 else []))
+		client.hud.riktmarke = old
+		menu.visa_flikar("journal")
+		await settle()
+		find = menu.rot.find_child("CallingLead", true, false) as Button
+		jobs[id].aktiv = true
+		find.pressed.emit()
+		krav("A stale entry cannot replace another bearing", client.hud.riktmarke == old and menu._calling_lead(jobs).is_empty())
+		jobs[id].aktiv = false
+		jobs[id].klar = true
+		var specialist: int = [10, 38, 13, 14][id]
+		krav("Next invitation follows personal progress", menu._calling_lead(jobs).nr == specialist)
+		jobs[specialist].klar = true
+		krav("No completed work suggested", menu._calling_lead(jobs).is_empty())
+
 func _ready() -> void:
 	set_process(false)
 	val.tyst = true
 	Val.v.namn = ""
 	Val.v.adress = "127.0.0.1"
+	Val.v.callings = {}
 	spel = client
 	client.menyer = menu
 	add_child(client)
@@ -152,9 +235,10 @@ func _ready() -> void:
 	menu.size = Vector2(1280,720)
 	knapp(Text.t("utseende")).pressed.emit()
 	await settle()
-	krav("Appearance still focuses the scarf", get_viewport().gui_get_focus_owner().text == "◆")
+	await calling_cases()
 	krav("Picking a home never launches", client.joins.is_empty() and client.launches.is_empty())
 	await name_cases()
 	await correction()
+	await lead_cases()
 	print("Arrival checks · %d checks, %d failures" % [antal_krav, antal_fel])
 	get_tree().quit(1 if antal_fel else 0)

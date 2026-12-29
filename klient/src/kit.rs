@@ -6,7 +6,9 @@ use karna::data::Sort;
 use karna::{Vec3, vec3};
 use serde_json::Value;
 
+mod callings;
 mod hantverkare;
+pub use callings::appearance_key;
 pub use hantverkare::{bybo, namngiven as hantverkare};
 
 pub const PIBBLE: u32 = 410;
@@ -46,7 +48,13 @@ pub fn nat(nyckel: u32) -> Option<Nat> {
     let niva = nyckel / 1000;
     let k = nyckel % 1000;
     match k {
-        0..=14 => Some(manniska((k / 3) as usize, k % 3, niva)),
+        0..=14 => Some(manniska((k / 3) as usize, k % 3, niva, None)),
+        15..=74 if niva == 0 => Some(manniska(
+            ((k % 15) / 3) as usize,
+            k % 3,
+            0,
+            Some((k / 15 - 1) as usize),
+        )),
         100..=114 => Some(redskap(((k - 100) / 3) as usize, (k - 100) % 3, niva)),
         153..=164 => Some(pa_ryggen(((k - 150) / 3) as usize, (k - 150) % 3, niva)),
         310..=316 => Some(djur(DJUR[(k - 310) as usize], Sort::fran((k - 300) as u8))),
@@ -324,7 +332,7 @@ fn ledad(m: &Modell, namn: &str, sk: f32, spelare: bool) -> Del {
 }
 const HUDTON: u32 = 0xc6754b;
 const HARFARG: u32 = 0x231f23;
-fn manniska(roll: usize, niva: u32, avstand: u32) -> Nat {
+fn manniska(roll: usize, niva: u32, avstand: u32, calling: Option<usize>) -> Nat {
     let mut b = B::ny();
     if avstand == 2 {
         kontur(&mut b, roll);
@@ -332,6 +340,7 @@ fn manniska(roll: usize, niva: u32, avstand: u32) -> Nat {
         let m = Modell::ny(PEOPLE[roll]);
         let sk = 0.87472 / m.led("Hips").y;
         m.bygg(&mut b.nat, |namn, _| match namn {
+            "TrailPack" if calling.is_some() => None,
             "Head" | "WalkingStick" | "WardHammer" | "WayShield" | "WeaverStaff" | "Plumb"
             | "WindBow" | "SteamerLadle" => None,
             _ => Some(ledad(&m, namn, sk, true)),
@@ -340,7 +349,9 @@ fn manniska(roll: usize, niva: u32, avstand: u32) -> Nat {
         let hud = Vec3::from_array(crate::bygg::rgb(
             [HUDTON, 0xb86945, 0xc88557, 0xd98452, 0xa85d3e][roll],
         ));
-        let mal = Vec3::from_array(crate::bygg::rgb(HUDTON));
+        let mal = Vec3::from_array(crate::bygg::rgb(
+            calling.map_or(HUDTON, |id| callings::COAT[id]),
+        ));
         for f in &mut b.nat.f {
             let c = vec3(f[0], f[1], f[2]);
             for ton in [1., 0.95] {
@@ -350,7 +361,9 @@ fn manniska(roll: usize, niva: u32, avstand: u32) -> Nat {
             }
         }
     }
-    if avstand == 0 {
+    if let Some(id) = calling {
+        callings::dress(&mut b, id, roll == 0);
+    } else if avstand == 0 {
         let t = Modell::ny(TRAVELER);
         t.bygg(&mut b.nat, |namn, _| {
             (namn == "Head").then(|| ledad(&t, namn, 1., true))
