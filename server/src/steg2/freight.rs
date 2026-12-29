@@ -382,3 +382,38 @@ fn buried_mill_upper_yard_and_dry_race_join_the_old_lamp_road() {
     hall(&mut s, knapp::ANVAND, 12);
     assert!(s.v[0].k.pos.distance(lift.top) < 0.05);
 }
+
+#[test]
+fn west_mill_roads_reach_both_workers_and_return_to_the_lamp_road() {
+    use karna::varld::buried_mill::{WEST_LOWER, WEST_RIM, WEST_TERRACE, position};
+    let gate = deep_sites()[3].landmark;
+    for (number, first, last, branch) in [
+        (45u8, 2, 10, &WEST_LOWER[..]),
+        (46u8, 4, 8, &WEST_TERRACE[..]),
+    ] {
+        let job = arbete(number).unwrap();
+        let resident = befolkning(Cell::vid(0, job.pos))
+            .into_iter()
+            .find(|b| b.sort == Sort::Ledare && b.nr == u16::from(number))
+            .expect("mill worker in their own cell");
+        let mut s = Sim::ny(1);
+        s.lagg_till(spelare(gate, true));
+        s.lagg_till(ny_bo(&s, &resident));
+        for &q in WEST_RIM[..first].iter().chain(&branch[..=2]) {
+            walk(&mut s, position(q), "mill approach");
+        }
+        let stop = xz(job.pos);
+        let side = (position(branch[2]) - stop).normalize();
+        walk(&mut s, stop + side * 1.55, "western mill worker");
+        hall(&mut s, knapp::ANVAND, 1);
+        assert!(s.till.iter().any(|(id, msg)| *id == 7 && matches!(msg,
+            TillKlient::Tal { vem, nyckel } if vem == job.servernamn() && nyckel == &format!("arbete_{number}"))),
+            "missing conversation at {}", job.servernamn());
+        for &q in branch[2..].iter().chain(&WEST_RIM[last+1..]).chain(WEST_RIM.iter().rev()) {
+            walk(&mut s, position(q), "mill return");
+            assert_eq!(zon(0, s.v[0].k.pos), Zon::Under);
+        }
+        walk(&mut s, xz(gate), "mill lamp road");
+        assert!(s.v[0].hp > 0.);
+    }
+}

@@ -17,6 +17,8 @@ Zoom **Coast** in to 640 m or less. Point to a yard on the chart or focus its ro
 
 The plate shows starting locations. The patrols move and a grazing animal can have a rider by the time you arrive. The skin of the land and the strait are schematic. Positions use world metres.
 
+The [offline survey](../tools/cartography/README.md) lets a designer inspect a stretch of ground in four views. **Terrain** shows the main approach, **Street** marks the doors, **Yard** separates the worker from the herd and **Patrol** shows the turns beyond the houses. At a river, move the slider from the spring to the sea and compare the fall in the water level with the bend on the plan. This reader is separate from the in-game chart.
+
 ## Planning a crossing
 
 From Kite’s End, open **M → Isles** and choose **Little Kettle**. The solid copper line goes by way of Dumpling. If you land there, look for Kitto’s burst dumpling and the berries that escaped. **Fit route** shows the whole trip. **My position** brings the chart back to you. Your compass keeps pointing at Little Kettle.

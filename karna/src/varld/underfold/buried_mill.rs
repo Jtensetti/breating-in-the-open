@@ -94,7 +94,7 @@ pub(super) fn grade(p: Vec2, ground: f32, base: f32) -> f32 {
 
 // The old mill's west bank sank when the rescue channels were sealed.
 // A lower millstone yard and a higher lodging terrace occupy separate roads.
-const WEST_RIM: [Vec2; 12] = [
+pub const WEST_RIM: [Vec2; 12] = [
     vec2(0., -52.),
     vec2(-38., -66.),
     vec2(-82., -86.),
@@ -108,7 +108,7 @@ const WEST_RIM: [Vec2; 12] = [
     vec2(-58., 75.),
     vec2(0., 52.),
 ];
-const WEST_LOWER: [Vec2; 6] = [
+pub const WEST_LOWER: [Vec2; 6] = [
     vec2(-82., -86.),
     vec2(-95., -48.),
     vec2(-112., -10.),
@@ -116,7 +116,7 @@ const WEST_LOWER: [Vec2; 6] = [
     vec2(-88., 63.),
     vec2(-58., 75.),
 ];
-const WEST_TERRACE: [Vec2; 5] = [
+pub const WEST_TERRACE: [Vec2; 5] = [
     vec2(-181., -60.),
     vec2(-155., -36.),
     vec2(-148., 8.),

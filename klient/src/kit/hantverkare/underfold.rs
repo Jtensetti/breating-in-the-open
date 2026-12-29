@@ -1,4 +1,4 @@
-//! The rack, the kiln and the dry rim. The load, work tool and stance
+//! The rack, the kiln, the dry rim and the mill banks. The load, work tool and stance
 //! should tell the trades apart even when the small markings disappear.
 use super::*;
 
@@ -206,6 +206,106 @@ impl F {
                 &[(-0.21, 0.006), (-0.075, 0.069), (-0.01, 0.038), (0., 0.022)],
                 1.,
             );
+        });
+    }
+
+    pub(super) fn wheel_keeper(&mut self) {
+        let k = Kropp {
+            hud: 0xa96445,
+            har: 0x645450,
+            frisyr: Kort,
+            skagg: true,
+            rock: 0x415853,
+            arm: 0xb7b9a2,
+            byxa: 0x3e4143,
+            bredd: 0.224,
+            fall: 0.60,
+            vid: 0.256,
+            bara: true,
+            ..BAS
+        };
+        self.kropp(&k);
+        self.sjalett(0x87523b);
+        self.forklade(0x715547, &k);
+        self.bal();
+        // A stone eye sewn to the bib, chalk caught in the pocket seam.
+        self.ring(0xdac6a0, VAV, vec3(0., 1.181, 0.177), 0.064, 0.019, 0.01);
+        self.lada(LADER, RAK, vec3(0., 1.005, 0.176), vec3(0.103, 0.044, 0.013));
+        if self.fin {
+            for x in [-0.071, -0.037] {
+                self.lada(LINNE, RAK, vec3(x, 1.05, 0.176), vec3(0.01, 0.029, 0.01));
+            }
+        }
+        // Transfer the wheel radius to the quarry with the dividers
+        // locked open. The steel points clear both the boot and the floor.
+        self.hand(1., |f| {
+            let pin = vec3(0.072, 0.30, 0.);
+            for s in [-1., 1.] {
+                let foot = vec3(0.072 + s * 0.183, -0.465, 0.);
+                f.ror(LJUST, RAK, pin, foot, 0.029, 0.021);
+                f.ror(JARN, BRONS, foot, foot - Vec3::Y * 0.137, 0.023, 0.004);
+            }
+            f.lada(JARN, BRONS, vec3(0.072, -0.16, 0.), vec3(0.158, 0.013, 0.016));
+            f.ror(MASSING, BRONS, pin - Vec3::Z * 0.044, pin + Vec3::Z * 0.044, 0.058, 0.058);
+            if f.fin {
+                f.klot(MASSING, BRONS, vec3(0.182, -0.16, 0.027), Vec3::splat(0.021));
+                for j in -5..=5 {
+                    let x = 0.072 + j as f32 * 0.026;
+                    f.lada(LINNE, RAK, vec3(x, -0.153, 0.017), vec3(0.002, 0.006, 0.002));
+                }
+            }
+        });
+        // A round-headed mallet for sounding a stone before the lift.
+        self.hand(-1., |f| {
+            f.ror(TRA, RAK, Vec3::Y * 0.11, Vec3::Y * -0.393, 0.019, 0.017);
+            f.klot(0x573928, RAK, Vec3::Y * -0.397, Vec3::splat(0.084));
+        });
+    }
+
+    pub(super) fn night_keeper(&mut self) {
+        const COPPER: u32 = 0xb56b47;
+        self.kropp(&Kropp {
+            hud: 0xc07d58,
+            har: 0xd1b7a3,
+            frisyr: Knutar,
+            rock: 0x572f48,
+            arm: 0x7d4651,
+            krage: LINNE,
+            fall: 0.37,
+            vid: 0.271,
+            ..BAS
+        });
+        self.krage(0x305859, 1.156, 0.298);
+        self.halsduk(0xe4a451);
+        // The rim lamp has gone pale. A copper backplate shields the
+        // house side so the light can be directed across the hollow.
+        self.hand(-1., |f| {
+            let head = Vec3::Y * 1.032;
+            let hook = head - Vec3::X * 0.292;
+            f.ror(TRA, RAK, Vec3::Y * -0.638, head, 0.022, 0.017);
+            f.ror(COPPER, BRONS, head, hook, 0.023, 0.016);
+            f.ror(COPPER, BRONS, Vec3::Y * 0.87, head - Vec3::X * 0.149, 0.014, 0.012);
+            let lamp = hook - Vec3::Y * 0.303;
+            f.ring(MASSING, BRONS, hook - Vec3::Y * 0.06, 0.071, 0.013, 0.011);
+            f.svarv(COPPER, BRONS, lamp, &[(0.098, 0.149), (0.17, 0.044), (0.19, 0.027)], 1.);
+            f.svarv(0x97aaa1, RAK, lamp, &[(-0.109, 0.089), (0.1, 0.113)], 1.);
+            f.svarv(COPPER, BRONS, lamp, &[(-0.153, 0.074), (-0.105, 0.125)], 1.);
+            f.lada(0x643a36, BRONS, lamp - Vec3::Z * 0.094, vec3(0.097, 0.115, 0.014));
+            if f.fin {
+                for s in [-1., 1.] {
+                    f.ror(MASSING, BRONS, lamp + vec3(0.072 * s, -0.114, 0.076),
+                        lamp + vec3(0.084 * s, 0.104, 0.09), 0.009, 0.009);
+                }
+            }
+        });
+        // A spare wick wound around a wooden bobbin.
+        self.hand(1., |f| {
+            f.ror(TRA, RAK, Vec3::Y * 0.083, Vec3::Y * -0.347, 0.019, 0.019);
+            f.svarv(LINNE, VAV, Vec3::ZERO, &[(-0.321, 0.064), (-0.126, 0.064)], 1.);
+            for y in [-0.343, -0.129] {
+                f.svarv(LJUST, RAK, Vec3::ZERO, &[(y, 0.082), (y + 0.023, 0.082)], 1.);
+            }
+            f.ror(LINNE, VAV, vec3(0.059, -0.2, 0.), vec3(0.119, -0.479, 0.), 0.01, 0.008);
         });
     }
 }

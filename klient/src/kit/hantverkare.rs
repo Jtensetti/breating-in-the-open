@@ -2155,8 +2155,8 @@ impl F {
             36 => self.rack_keeper(),
             37 => self.kiln_tender(),
             38 => self.rim_surveyor(),
-            39 => self.weight_keeper(),
-            40 => self.lamplighter(),
+            39 => self.wheel_keeper(),
+            40 => self.night_keeper(),
             _ => unreachable!("no craftsperson at index {i}"),
         }
     }
@@ -2508,6 +2508,8 @@ mod tests {
             ("Iris Spool", 33., 0.8),
             ("Silas Flint", 34., 0.96),
             ("Nella Gauge", 33., 1.24),
+            ("Hale Millstone", 33., 0.60),
+            ("Bess Tallow", 34., 1.02),
         ] {
             let (key, _) = namngiven(name).unwrap();
             for distant in [false, true] {

@@ -27,6 +27,8 @@ The coast chart adds the twelve yards at a width of 640 metres. Zoom back out an
 
 These are working communities. A player's birthplace, appearance and later pledge remain separate decisions. The [district records](../karna/src/varld/wards/districts.rs) assign the trade, local mount, load and flying wildlife. The [surveyed patrols](../server/src/innehall/roads/commons.rs) take the far side of the settlement. Their starts sit outside the protected square, away from the animal routes. Other parts of the wilderness still use the existing terrain-based population system.
 
+The [offline field atlas](../tools/cartography/README.md) expands these locations into twelve local sheets. It samples the real ground instead of the broad colour fields on the overview. The extra street residents and animals on the sheets already lived there. The numbers below count only the additions.
+
 ## Following the work
 
 At Peat Landing the first layout gave the second Gullump no full, clear route inside a single cell. Both lanes now fit. At Graft Hollow a walker tried to climb the lip of the orchard road. The graded spur now joins the terrace. Walk the short way around the load and ride back around its far end. The load blocks a sight line at one metre and leaves both ends open. A quiet approach still matters when you come around the end. Skerricks and Copperjaws retain their own handling rules. The Brindlehorns remain approachable on the first outing.
@@ -57,9 +59,16 @@ No reference photograph or borrowed character was put into the game.
 
 The [Mac record](stage2/mac-sea-gates-20261229.txt) is for game source `0486f34`. The app, server and extension are universal binaries. Only the Apple silicon build ran here. The signature is local and ad hoc. The individual client transcripts include the archive digest so that [one command](../tools/desktop/README.md#check-one-regional-candidate) can list the outstanding routes.
 
+- **Journey.** The packaged client passed all four village starts, island commerce with an indoor reload, the school discovery and the harbour flight. From a separate fresh profile it [cleared all four pillars and The Last Exhalation](stage2/sea-gates/genomspelning.txt) in 913.9 wall seconds at 4× with four hearts left. These are automated inputs.
 - **World.** The Rust simulations exercised the twelve spurs on foot and mounted, both quarry roads, the corrected underground routes, the tow of the current in eight streams, and separation of grazers and patrols. The world, client and server unit suites passed 375 tests in total.
 - **Encounters.** The quarry Brindlehorn needs a quiet approach and a first ride. The firebox probes checked quenching, pursuit, retreat, a single reward and the cooldown across a sleeping cell. Formation trials with people are still due.
 - **Art.** The headless fixtures checked 96 thresholds, 12 hall silhouettes, cargo bounds against collision, the contact journal, the chart and the moving surface. A test-only world object is now freed when the estate checks finish. Matching the shapes at walking speed, in different weather and at low detail still needs a rendered outing.
 - **Continuity.** Ten wayside scenarios passed using the unpacked server. The old Rose Salt swimmer reached the new island. A traveller standing where the Last Shade stack now sits reappeared on top of it. Both originals stayed byte-for-byte identical until reopened with their old hosts. The ten scenarios also include a shared repair, trade, appearance and profile recovery. These rehearsals cover two specific upgrades on one operating system.
 
 The first region has retained the same nine milestones through several rounds of growth. The oldest complete journeys, the latest district work and the rendered observations belong to different builds. The route register keeps them separate. Add more landscape in parallel with reviewing a named candidate. A newly surveyed road can have its own traversal test without reopening the definition of the first region.
+
+## Cartography follow-up on the development branch
+
+The [survey exporter](../server/src/innehall/roads/commons/survey.rs) ran after the parallel [mill expansion](WORLD_REBUILD_SUNKEN_WHEEL.md). It recorded 696,972 floor heights, 84 buildings, 12 loads, 48 speaking residents, 36 grazing mounts and 30 enemies. The eight water profiles extend past the edges of the local charts to their mouths. The reader also shows the 36 older street speakers and twelve older street mounts included in those totals.
+
+Four packer tests passed. A JavaScriptCore check exercised the reader with the real export and a simulated document and drawing surface. It switched all 48 views, checked the projection against the actors' world positions and moved each river control to its spring, bridge and mouth. Sample plots were inspected separately. The full browser layout and touch interaction still need review. The reader runs outside the game.

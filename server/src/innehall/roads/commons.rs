@@ -2,6 +2,9 @@
 //! Reserve consecutive pairs after all older road IDs and name slots.
 use super::*;
 
+#[cfg(test)]
+mod survey;
+
 const STREET: usize = 3760;
 const HOME: usize = 3784;
 const TRACK: usize = 3800;
