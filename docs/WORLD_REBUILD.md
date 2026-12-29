@@ -41,3 +41,5 @@ A successful route shows what the pilot did. Whether a traveller recognises a lo
 - [The Sunken Wheel and the High Lodgings](WORLD_REBUILD_SUNKEN_WHEEL.md)
 
 - [The Salt Steps](WORLD_REBUILD_SALT_STEPS.md)
+
+- [The High Moor](WORLD_REBUILD_HIGH_MOOR.md)

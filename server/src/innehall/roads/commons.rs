@@ -11,6 +11,7 @@ const TRACK: usize = 3800;
 pub(super) const FOLD: usize = 3820;
 const OUTCROP: usize = 3840;
 pub(super) const SALT_STEPS: usize = 3860;
+pub(super) const HIGH_MOOR: usize = 3870;
 // Sites surveyed behind the halls in the ward's local axes. Beamers look
 // down from the ice and glass ridges, Bellowers stay on the low banks.
 const BEATS: [(f32,f32); 12] = [
@@ -28,6 +29,15 @@ pub(super) fn extend(a: &mut Atlas) {
         let outward = home.normalize();
         a.stop(HOME + 2 * i, home + outward * 37., outward, district, Work::Market);
         a.stop(HOME + 2 * i + 1, home - outward * 44., -outward, district, Work::Runner);
+    }
+    let moor = &wards::all()[0];
+    for (j, (x,z,along,work)) in [
+        (-104., -43., moor.back, Work::Market),
+        (-104., 34., moor.back, Work::Market),
+        (-143., 12., moor.back, Work::Pair),
+        (-70., 12., moor.back, Work::Grazing),
+    ].into_iter().enumerate() {
+        a.stop(HIGH_MOOR + j, flat(moor.point(x,z)), along, 0, work);
     }
     let salt = &wards::all()[3];
     for (j, (x,z,along,work)) in [
@@ -61,6 +71,10 @@ pub(super) fn extend(a: &mut Atlas) {
     }
 }
 
+pub(super) fn high_moor(key: usize) -> bool {
+    (HIGH_MOOR..HIGH_MOOR + 4).contains(&key)
+}
+
 pub(super) fn salt_steps(key: usize) -> bool {
     (SALT_STEPS..SALT_STEPS + 4).contains(&key)
 }
@@ -92,7 +106,7 @@ pub(super) fn speaker(key: usize, slot: u64) -> Option<(usize, usize)> {
 // before the new street was cut through it.
 pub(in crate::innehall) fn keep_streets_safe(c: Cell, homes: &mut Vec<Bo>) {
     let middle = vec2(c.x as f32 + 0.5, c.z as f32 + 0.5) * CELL;
-    homes.retain(|b| b.sort.def().lag != Lag::Kvav || !wards::salt_quarter_contains(flat(b.pos)));
+    homes.retain(|b| b.sort.def().lag != Lag::Kvav || (!wards::salt_quarter_contains(flat(b.pos)) && !wards::moor_contains(flat(b.pos))));
     for ward in wards::all() {
         let centre = ward.centre;
         if centre.distance_squared(middle) < (156. + CELL).powi(2) {

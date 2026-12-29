@@ -180,18 +180,83 @@ pub(super) fn salt_quarter_objects(objects: &mut Vec<(bool, super::Obj)>) {
     }
 }
 
+// The High Moor: a sheltered shoulder above the Whale Steps.
+const MOOR_RIM: [Vec2; 10] = [
+    vec2(6., 104.),
+    vec2(-44., 104.),
+    vec2(-85., 85.),
+    vec2(-104., 76.),
+    vec2(-143., 58.),
+    vec2(-143., -60.),
+    vec2(-104., -86.),
+    vec2(-70., -65.),
+    vec2(-70., 48.),
+    vec2(0., 48.),
+];
+const MOOR_SPINE: [Vec2; 2] = [
+    vec2(-104., 76.),
+    vec2(-104., -88.),
+];
+const MOOR_CROSS: [Vec2; 2] = [
+    vec2(-143., -8.),
+    vec2(-70., -8.),
+];
+
+fn moor_road(q: Vec2) -> f32 {
+    MOOR_RIM.windows(2).chain(MOOR_SPINE.windows(2)).chain(MOOR_CROSS.windows(2))
+        .map(|w| super::segavst(q, w[0], w[1])).fold(f32::INFINITY, f32::min)
+}
+fn moor_bounds(q: Vec2, margin: f32) -> bool {
+    q.x >= -160. - margin && q.x <= -38. + margin && q.y >= -138. - margin && q.y <= 126. + margin
+}
+pub fn moor_contains(p: Vec2) -> bool {
+    moor_bounds(all()[0].local(p), 0.)
+}
+fn moor_grade(w: &Ward, q: Vec2, old: f32) -> f32 {
+    if !moor_bounds(q, 4.) { return old; }
+    let blend = mjuk(160., 146., -q.x) * mjuk(38., 76., -q.x)
+        * mjuk(-138., -111., q.y) * mjuk(126., 90., q.y);
+    // Eight metres above the old ward; feather into the uncut ridge.
+    lerp(old, w.grade(q.y) + 8., blend)
+}
+pub(super) fn moor_objects(objects: &mut Vec<(bool, super::Obj)>) {
+    use super::Objekt::*;
+    let w = &all()[0];
+    for (n, (sort, x, z, s)) in [
+        (Torn, -126., 82., 2.1),
+        (Obelisk, -118., 57., 1.4),
+        (Gran, -130., 43., 1.7),
+        (Gran, -132., 32., 1.2),
+        (Gran, -84., 40., 1.5),
+        (Glodlok, -114., -16., 1.2),
+        (Glodlok, -93., 1., 1.2),
+        (Gran, -84., 65., 1.4),
+        (Torn, -143., -89., 1.8),
+        (Gran, -55., 84., 1.5),
+        (Gran, -58., 70., 1.3),
+    ].into_iter().enumerate() {
+        let p = w.point(x, z);
+        let q = (vec2(p.x, p.z) * 0.5).round() * 2.;
+        objects.push((false, super::Obj {
+            sort, pos: vec3(q.x, super::hojd(q.x, q.y), q.y),
+            s, rot: w.right.y.atan2(w.right.x), id: 0xe200_3590 + n as u32,
+        }));
+    }
+}
+
 pub(super) fn road_distance(i: usize, p: Vec2) -> f32 {
     let w = &all()[i];
     if w.centre.distance_squared(p) > 300. * 300. {
         return f32::INFINITY;
     }
     let q = w.local(p);
-    if i == 3 { w.road(q).min(salt_road(q)) } else { w.road(q) }
+    match i { 0 => w.road(q).min(moor_road(q)), 3 => w.road(q).min(salt_road(q)), _ => w.road(q) }
 }
 pub(super) fn clear(i: usize, p: Vec2, margin: f32) -> bool {
     let w = &all()[i];
     let q = w.local(p);
     if i == 3 && (salt_bounds(q, margin) || salt_road(q) < 7. + margin) { return true; }
+    if i == 0 && (moor_bounds(q, margin) || moor_road(q) < 7. + margin) { return true; }
     let site = district(i).offset;
     let entry = vec2(w.lane(site.y - 5.),site.y - 5.);
     q.abs().max_element() < 50. + margin || w.road(q) < 7. + margin
@@ -245,7 +310,7 @@ pub(super) fn relief(i: usize, p: Vec2, old: f32, b: f32, c: f32) -> f32 {
     let track = mjuk(8., 2.8, walk.abs()) * mjuk(3., 9., side) * mjuk(7., 1., side - run);
     let track_height = lerp(w.grade(q.y), w.grade(site.y), mjuk(3., run - 4., side));
     let result = lerp(terrace, track_height, track);
-    if i == 3 { salt_quarter_grade(w, q, result) } else { result }
+    match i { 0 => moor_grade(w, q, result), 3 => salt_quarter_grade(w, q, result), _ => result }
 }
 
 pub fn obstacles(p: Vec3, r: f32, _absent: &dyn Fn(u32) -> bool, out: &mut Vec<Hinder>) {
@@ -369,6 +434,11 @@ impl Lot {
         (p.y - self.centre.y).abs() < 3.65 && q.x.abs() < 2.4 && (q.y - self.depth).abs() < 1.9
     }
     pub fn name(&self) -> &'static str {
+        if self.theme == 0 && (DOOR_BASE + 7..DOOR_BASE + 14).contains(&self.id) {
+            return ["The Rope and Rime", "The Runners' Forge", "The Spare Mitten",
+                "The Neighbour's Table", "The Second Sledge", "The High Fold", "The Watchman's Rest"]
+                [(self.id - DOOR_BASE - 7) as usize];
+        }
         if self.theme == 3 && self.id >= DOOR_BASE + 55 {
             return ["The White Scale", "The Bent Nail", "Clothkeeper's House",
                 "The Shared Oven", "The Second Measure", "The Broad Stable",
@@ -490,6 +560,21 @@ pub fn estates() -> &'static [Vec<Lot>] {
                         let (u, v, h) = sizes[slot];
                         build(1 + slot as u8, w.point(x, z), -side * w.right, u, v, h);
                     }
+                    if theme == 0 {
+                        for (kind, x, z, bx, bz, width, depth, height) in [
+                            (1, -86., -51., -1., 0., 6.6, 5.6, 6.2),
+                            (2, -123., -51., 1., 0., 6., 5., 7.2),
+                            (4, -86., -29., -1., 0., 4.7, 4.4, 5.6),
+                            (5, -123., -29., 1., 0., 5.4, 5.6, 5.5),
+                            (1, -86., 18., -1., 0., 7.2, 5.5, 6.4),
+                            (3, -123., 18., 1., 0., 7.8, 6., 6.1),
+                            (6, -104., -100., 0., 1., 8., 7.8, 12.4),
+                        ] {
+                            let mut centre = w.point(x, z);
+                            centre.y += 8.;
+                            build(kind, centre, w.right * bx + w.back * bz, width, depth, height);
+                        }
+                    }
                     if theme == 3 {
                         for (kind, x, z, bx, bz, width, depth, height) in [
                             (1, -78., -48., -1., 0., 6.6, 5.6, 5.8),
@@ -528,7 +613,7 @@ fn nearby(p: Vec3, r: f32) -> &'static [Lot] {
     let distance = v.length_squared();
     if distance > (2900. - r).powi(2) {
         let i = super::bygd(v);
-        let reach = if i == 3 { 170. } else { 70. };
+        let reach = if matches!(i, 0 | 3) { 170. } else { 70. };
         if v.distance_squared(all()[i].centre) < (reach + r).powi(2) {
             return &estates()[i];
         }
@@ -657,7 +742,30 @@ mod tests {
                 }
             }
         }
-        assert_eq!(ids.len(), 105);
+        assert_eq!(ids.len(), 112);
+    }
+
+    #[test]
+    fn high_moor_keeps_old_door_ids_and_two_approaches() {
+        let w = &all()[0];
+        let lots = &estates()[0];
+        assert_eq!(lots.len(), 14);
+        assert_eq!(lots[6].id, DOOR_BASE + 6);
+        for (i, lot) in lots[7..].iter().enumerate() {
+            assert_eq!(lot.id, DOOR_BASE + 7 + i as u32);
+            assert_eq!(door(lot.id).unwrap().name(), lot.name());
+            assert!(moor_contains(vec2(lot.centre.x, lot.centre.z)));
+        }
+        for route in [&MOOR_RIM[..], &MOOR_SPINE[..], &MOOR_CROSS[..]] {
+            for pair in route.windows(2) {
+                for i in 0..=100 {
+                    let q = pair[0].lerp(pair[1], i as f32 / 100.);
+                    let p = w.point(q.x, q.y);
+                    assert!(super::super::hojd(p.x, p.z) > 1., "wet High Moor road at {q:?}");
+                    assert!(road_distance(0, vec2(p.x,p.z)) < 0.03);
+                }
+            }
+        }
     }
 
     #[test]

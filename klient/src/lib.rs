@@ -1005,6 +1005,13 @@ fn kartografi() -> VarDictionary {
         varray![name, Vector2::new(p.x, p.y), radius, YTTRE[4].land].to_variant()
     }).collect();
     let xy = |p:Vec3| Vector2::new(p.x,p.z);
+    let moor = &wards::all()[0];
+    for (name, p, radius) in [
+        ("The High Moor", moor.point(-104., -8.), 55.),
+        ("The Watchman's Rest", moor.point(-104., -100.), 14.),
+    ] {
+        places.push(&varray![name,xy(p),radius,YTTRE[0].land].to_variant());
+    }
     let salt = &wards::all()[3];
     for (name, p, radius) in [
         ("The Salt Steps", salt.point(-96., 4.), 55.),
