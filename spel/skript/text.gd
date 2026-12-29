@@ -525,6 +525,8 @@ const T := {
 	"casting_cairn_slip": "The lake took the bridge in one night. We ran a ferry till the herd wore a road over the top.",
 	"casting_cairn_roll": "The last room at Drovers' Rest is yours if you’re cold. There’s always a spare roll drying by the wall. Even in summer.",
 	"casting_cairn_iron": "See that cut in the ring at every door? We had to hack the ferry cable loose with the boats still on it.",
+	"casting_cairn_quarry": "Those blocks were cut for the bridge. We left the last one on the shelf when the bell went under.",
+	"casting_cairn_shelf": "The shore road takes you to the old ferry. This one stays high. The cart marks still turn towards the missing span.",
 	"casting_cairn_bells": "One bell to call the boat. One to send it back. When the water rose I could only carry one.",
 	"casting_rim": "I bound that wheel in orange canvas. Thump, thump, all the way from Old Kettle. Then one last crack.",
 	"casting_haul": "Six of us hauled the mould over the lip. From up there I could see straight into the yard.",
