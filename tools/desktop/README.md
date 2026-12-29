@@ -199,11 +199,23 @@ If the copy process stops abruptly, leave the partial directory alone. Repeat th
 
 Add `--restore` to the return visit command to test a complete recovery. This creates a fresh character in the old package, snapshots the closed profile and restores it into another temporary home. The new build plays the recovered copy. The test compares identity, world and settings byte for byte before return, checks the saved character on login and verifies that the original profile remains unchanged.
 
-### Rehearse a new island over an old save
+### Check one regional candidate
 
-Validate the previous archive against its own source revision and the new one against the matching current revision. Unpack each into its own temporary directory. Set OLD_APP and APP to the absolute paths of the two app bundles. Use the same build for each server and its workers.
+Run a single route per log in an isolated profile. Retain the SHA256 line, the pilot output and its final verdict. Keep failed attempts separately. The [route register](stage_review.py) repeats the gameplay checks against the archive digest. It rejects mixed builds, truncated and duplicate routes. It lists gaps in recorded routes and the other observations needed for each of the [nine milestones](../../docs/ETAPPER.md). It never launches a world. The logs are test records, not signed attestations.
 
 ```sh
+python3 -B tools/desktop/prova_macos.py --route islander "$ZIP" > islander.txt
+python3 -B tools/desktop/stage_review.py "$ZIP" islander.txt
+# With the matching Sea Gates archive and recorded runs
+python3 -B tools/desktop/stage_review.py "$ZIP" docs/stage2/sea-gates/*.txt
+```
+
+### Rehearse a new island over an old save
+
+Validate each archive against its own source revision. Unpack each into its own temporary directory. Set OLD_APP to the pre-strait bundle (Pass 10), PRE_YARD_APP to the pre-yard bundle (Pass 11) and APP to the current bundle. Use absolute paths. Use the same build for each server and its workers.
+
+```sh
+VEYR_PRE_YARD_SERVER="${PRE_YARD_APP:?}/Contents/MacOS/server" \
 VEYR_PRE_STRAIT_SERVER="${OLD_APP:?}/Contents/MacOS/server" \
 VEYR_WAYSIDE_SERVER="${APP:?}/Contents/MacOS/server" \
 cargo test --frozen -p server --test wayside -- --test-threads=1 strait:: windfall:: appearance:: inkwell::
@@ -211,7 +223,9 @@ cargo test --frozen -p server --test wayside -- --test-threads=1 strait:: windfa
 
 The [strait rehearsal](../../server/tests/wayside/strait.rs) uses a temporary world. It places a test profile in the former sea at Rose Salt while the previous server is stopped. It reopens that world with the original host, copies the closed database to a separate directory and logs in twice with the new host. It checks dry ground, identity, inventory and the ledger, then verifies that the source database is byte-for-byte unchanged before the original host returns to the water. Without VEYR_PRE_STRAIT_SERVER the fixture exercises a seeded swimming position on the current host alone.
 
-The other three cases cover Hettie’s shared repair, an appearance change on reconnect and the Inkwell trade and restore below. Keep the two archive digests and any failed route with the run.
+The second strait case covers a saved position on the former salt pan where a cargo stack now stands. The restored traveller should stand on the stack, then return to the old ground when the untouched original is reopened. Without VEYR_PRE_YARD_SERVER this tests only the current host with the earlier position seeded.
+
+The other cases cover Hettie’s shared repair, an appearance change on reconnect and the Inkwell trade and restore below. Keep all three archive digests and any failed route with the run. Omit the four filters after `--test-threads=1` for the whole wayside suite.
 
 ### Follow two travellers through a hosted-world restore
 

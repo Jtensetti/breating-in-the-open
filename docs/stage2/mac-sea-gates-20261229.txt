@@ -1,0 +1,57 @@
+The twelve sea gates · 29 December 2026
+Game source 0486f34e550e6a36b2255dd45ae629c1160dd122
+Development archive Veyr-Stage-2-The-Twelve-Sea-Gates-macOS.zip
+Universal macOS app, server, GDExtension and startup resources verified after unpacking.
+Ad hoc local signature verified. Godot 4.8 headless client on Apple silicon.
+Disposable profiles. One active world at a time. Individual route transcripts in sea-gates/.
+
+SHA256 e9cba173a27a84bca8e27f68c714b475bacf6339e5ce9916d35718cf9363aa20
+Headless routes on this archive only. All milestones require review.
+  harbours  78.0 wall s
+  islander  26.5 wall s
+  origins  168.0 wall s
+  school  42.0 wall s
+1  Home villages  |  Missing routes = none  |  Read the trades from the street
+2  Detour  |  Missing routes = south  |  Choose a fork without a bearing
+3  Larger map  |  Missing routes = coast  |  Twelve ports and active cell counts
+4  Sky routes  |  Missing routes = revisit  |  Recover from a missed landing
+5  People  |  Missing routes = crew, arbete  |  Revisit on a second profile
+6  Optional work  |  Missing routes = arbete  |  Restart, old save and duplicate hand-in
+7  First region  |  Missing routes = genomspelning, leth  |  Group journey and trade
+8  Lasting change  |  Missing routes = arbete  |  New arrival after a shared repair
+9  Game feel  |  Missing routes = pace  |  Free exploration, frames and return frame times
+
+Separate server scenarios on the current unpacked server
+The original copies were opened by two older packaged servers.
+  Rose Salt · 8d70bba · f6df127c3ed1af23c982165135a1fcd01baf89edfed7ef3be37c6a4435ea523b
+  Last Shade · d911d52 · e1eaedf5f8730febeaabba515063959fecdb5ff194f1ef66e6f8e3582ca5242d
+test a_pre_journal_character_can_keep_two_jobs_through_restart ... ok
+test appearance::callings_follow_the_traveller_across_reconnect_and_legacy_viewers ... ok
+test inkwell::the_orange_line_survives_trade_and_host_restore ... ok
+test joby_wren_remembers_discoveries_and_lights_turnspit_once ... ok
+test lost_receipt_recovers_once_and_a_late_neighbour_can_help ... ok
+test menu_close_keeps_sub_metre_movement ... ok
+test menu_close_keeps_the_last_walk_between_checkpoints ... ok
+test strait::swimmer_returns_on_dry_land_without_changing_the_previous_world ... ok
+test strait::the_previous_salt_pan_reopens_on_the_load_and_can_roll_back ... ok
+test windfall::the_net_is_shared_but_hettie_pays_only_the_witness ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 161.06s
+
+Rust unit suites · core, client, server in order
+test result: ok. 153 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.56s
+test result: ok. 78 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.07s
+test result: ok. 144 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 20.63s
+
+Godot 4.8 headless fixtures on source · final run per scene
+Journal contacts: 120/120
+Atlas · 10534 checks, 0 failures
+Arrival checks · 2771 checks, 0 failures
+WORKSHOPS DONE · 619 checks · 0 failures · 16 local trades · 72 blade signs
+Party HUD · 1959 checks, 0 failures
+WATERLINE DONE 443 checks, 0 failures
+ESTATES DONE · 2467 checks · 0 failures · 96 doors · 12 hall profiles
+
+Desktop tooling tests
+Ran 70 tests in 1.243s
+
+OK

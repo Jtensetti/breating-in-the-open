@@ -187,6 +187,7 @@ func _ready() -> void:
 	check(crowns.size()>=7,"Hall silhouettes lack variety")
 	_bridges(atlas)
 	_yards(atlas)
+	varld.free()
 	print("ESTATES %s · %d checks · %d failures · %d doors · %d hall profiles" % ["DONE" if failures==0 else "FAILED",checks,failures,ids.size(),crowns.size()])
 	await Ljud.stoppa()
 	await get_tree().create_timer(0.4).timeout

@@ -10,6 +10,12 @@ Develop Veyr in Jtensetti/breating-in-the-open on development/veyr-stage-2. Read
 - Compare actual engine frames to repository references; maintain bounded streaming and verify saves and traversal. Do not equate asset counts with quality.
 - Stage 2 prioritizes geography and life; Stage 3 deepens systems and encounters; Stage 4 visual identity and polish; Stage 5 release readiness. Do not declare a stage complete on isolated tests alone.
 
+## Closing the region
+
+The first region has [nine milestones](ETAPPER.md). Extra valleys and settlements belong on the world map as they are built. They do not add a tenth milestone. Keep the first region playable while the atlas grows. For a candidate, record the game revision and archive digest, retain each passed route and target the next missing observation. The [route review](../tools/desktop/stage_review.py) checks one archive at a time. A new landscape can be developed on the branch while a packaged journey is under review.
+
+A successful route shows what the pilot did. Whether a traveller recognises a local trade, chooses a detour or finds the way back without prompts needs observation in the rendered game. Record frame times and differences from the reference studies alongside that outing.
+
 ## Implementation passes
 - [Northern Underfold excursions](WORLD_REBUILD_PASS_01.md)
 - [Three-layer expansion](WORLD_REBUILD_PASS_02.md)
@@ -30,3 +36,4 @@ Develop Veyr in Jtensetti/breating-in-the-open on development/veyr-stage-2. Read
 
 - [The Long Cell's western ravine](WORLD_REBUILD_LONG_CELL_WEST.md)
 - [The Dry Gauge](WORLD_REBUILD_DRY_GAUGE.md)
+- [Pass 12 — The twelve sea gates](WORLD_REBUILD_PASS_12.md)
