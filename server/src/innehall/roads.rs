@@ -440,18 +440,27 @@ pub(super) fn populate(c: Cell, out: &mut Vec<Bo>) {
     }
 }
 
-// Use the original worker slots on the Old Kettle road, never the order
-// they arrive in, their names or the position of somebody walking past.
+// Give each witness a stable voice by station and slot, independent of
+// arrival order and the direction a traveller takes through the district.
 pub(crate) fn casting_voice(id: u64, clapper: Option<bool>) -> Option<(String, &'static str)> {
     if id & !0xffff != ROAD {
         return None;
     }
+    const PASS: usize = lanes::CAIRNFALL + 1;
+    const YARD: usize = lanes::CAIRNFALL + 2;
+    const SLIP: usize = lanes::CAIRNFALL + 3;
+    const FERRY: usize = lanes::CAIRNFALL + 4;
     const SOUTH: usize = 6 * 128;
     const RELAY: usize = SOUTH + 40;
     const PAIR: usize = lanes::FIRST + SOUTH + 44;
     const CROSSING: usize = SOUTH + 42;
     const RUNNER: usize = lanes::FIRST + SOUTH + 46;
     let key = match ((id as usize & 0xffff) >> 4, id & 15) {
+        (PASS, 0) => "casting_cairn_pass",
+        (YARD, 0) => "casting_cairn_rails",
+        (YARD, 1) => "casting_cairn_guest",
+        (SLIP, 0) => "casting_cairn_slip",
+        (FERRY, 0) => "casting_cairn_bells",
         (RELAY, 0) => "casting_rim",
         (PAIR, 0) => "casting_haul",
         (CROSSING, 1) => "casting_strip",
@@ -523,6 +532,45 @@ pub(super) fn resume(s: &Sim, e: &mut Varelse) {
 mod tests {
     use super::*;
     use std::{collections::HashSet, time::Instant};
+
+    #[test]
+    fn cairnfall_residents_and_copperjaws_share_the_detour() {
+        use crate::sim::Sp;
+        use karna::{kropp::knapp, proto::TillKlient};
+        let mut voices = HashSet::new();
+        let mut mounts = 0;
+        for key in lanes::CAIRNFALL..lanes::CAIRNFALL + 5 {
+            for &(slot, path) in atlas().sites[&key].rounds() {
+                let id = ROAD | (key as u64) << 4 | slot as u64;
+                let cell = Cell::vid(0, path.start);
+                let body = befolkning(cell).into_iter().find(|b| b.id == id).unwrap();
+                assert_eq!(body.sort, path.sort);
+                match path.sort {
+                    Folk => {
+                        let (name, voice) = casting_voice(id, None).unwrap();
+                        let mut sim = Sim::ny(1);
+                        let worker = ny_bo(&sim, &body);
+                        let mut player = Varelse::ny(7, Spelare, 0, worker.k.pos + Vec3::X);
+                        player.sp = Some(Box::new(Sp::ny(Default::default(), 1, 1, 1)));
+                        player.nystat(sim.tid);
+                        player.ind.knappar = knapp::ANVAND;
+                        sim.lagg_till(player);
+                        sim.lagg_till(worker);
+                        sim.steg();
+                        assert!(sim.till.iter().any(|(id, msg)| *id == 7 && matches!(msg,
+                            TillKlient::Tal { vem, nyckel } if vem == &name && nyckel == voice
+                        )), "{name} at {:?}", path.start);
+                        println!("{name} · {voice} at {:?}", path.start);
+                        assert!(voices.insert(voice));
+                    }
+                    Stenbagge => mounts += 1,
+                    _ => panic!("unexpected local {:?}", path.sort),
+                }
+            }
+        }
+        assert_eq!(voices.len(), 5);
+        assert_eq!(mounts, 4);
+    }
 
     #[test]
     fn casting_crew_can_be_heard_backwards_without_accepting_work() {

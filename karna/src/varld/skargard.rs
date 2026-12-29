@@ -1,5 +1,6 @@
 //! Fixed islands and rest stops in The High Drift. Each index persists.
 //! The chart suggests routes. Players can always leave them.
+mod downs;
 pub mod springs;
 use super::{Mark, Obj, Objekt};
 use crate::brus::mjuk;
@@ -9,7 +10,7 @@ use std::collections::HashMap;
 use std::sync::OnceLock;
 
 /// Center XZ, base elevation and maximum radius in meters.
-pub const OAR: [(f32, f32, f32, f32); 176] = [
+pub const OAR: [(f32, f32, f32, f32); 178] = [
     // Kite's End and the first outcrops.
     (120., 300., 330., 34.),   // 0
     (165., 262., 324., 15.),   // 1
@@ -215,6 +216,9 @@ pub const OAR: [(f32, f32, f32, f32); 176] = [
     (-2286., -1244., 238., 24.), // 174
     // Sun Lens.
     (-2294., -1402., 193., 62.), // 175
+    // The shepherds' branch north of Marlpit Green.
+    (-1504., -224., 305., 12.),  // 176 Old Wick
+    (-1504., -448., 340., 196.), // 177 Bellwether Downs
 ];
 
 /// Islands above the harbors, clockwise from the north per W-09.
@@ -292,6 +296,7 @@ pub const FLYGLEDER: &[&[usize]] = &[
     &[14, 15],
     &[12, 1],
     &[0, 2],
+    &[147, downs::WICK, downs::DOWNS],
 ];
 
 /// The vent marks the center of the updraft. The air column still
@@ -333,6 +338,12 @@ pub fn strandradie(i: usize, q: Vec2) -> f32 {
         return r;
     }
     let a = q.normalize_or(Vec2::X);
+    if i == downs::WICK {
+        return r * (0.90 + 0.08 * a.x * a.x - 0.02 * a.y);
+    }
+    if i == downs::DOWNS {
+        return r * downs::coast(a);
+    }
     let u = if i % 2 == 0 { a.y } else { a.x };
     let v = if i % 3 == 0 { -a.x } else { a.y };
     r * (0.85 + 0.078 * (2. * u * u - 1.) + 0.046 * v * (4. * v * v - 3.) + 0.026 * a.x)
@@ -374,6 +385,10 @@ pub fn o_relief(i: usize, q: Vec2) -> f32 {
     let d = q.length();
     let rim = strandradie(i, q) - d;
     if rim <= 0. { return 0.; }
+    if i == downs::DOWNS {
+        let hill = downs::ridges(q) * mjuk(0., 26., rim);
+        return downs::BROOK.carve(q, hill);
+    }
     let hill = |x, z, width| mjuk(width, 0., a.distance(vec2(x, z)));
     let side = if i % 2 == 0 { 1. } else { -1. };
     let high = if i == 0 {
@@ -426,6 +441,12 @@ pub fn o_marktyp(i: usize, q: Vec2) -> Mark {
     if let Some(s) = springs::island_spring(i) {
         if s.wet(q) { return Mark::Vatten; }
         if s.bank(q) < 0.78 || s.crossing(q) { return Mark::Sten; }
+    }
+    if i == downs::DOWNS {
+        return downs::surface(q, o_relief(i, q));
+    }
+    if i == downs::WICK {
+        return Mark::Sten;
     }
     if i <= 13 {
         let height = o_relief(i, q);
@@ -524,6 +545,7 @@ pub(super) fn fynd(obj: &Obj) -> Option<Sak> {
 fn ader(i: usize) -> Option<Obj> {
     let (x, z, y, r) = OAR[i];
     let (sort, q) = match i {
+        downs::DOWNS => (Objekt::Sten, vec2(-0.62, 0.08)),
         13 => (Objekt::Kristall, vec2(0., -0.65)),
         18 => (Objekt::Sten, vec2(-0.49, 0.42)),
         _ if r >= 30. && z < -860. => (Objekt::Kristall, vec2(0.03, -0.61)),
@@ -574,6 +596,12 @@ pub(crate) fn utrusta(v: &mut Vec<(bool, Obj)>) {
         if let Some(b) = bryggbrunn(i) {
             satt(Andhal, (b.x - x) / r, (b.z - z) / r, 1.);
             satt(Glodlok, 0.27, 0.57, 1.3);
+        }
+        if matches!(i, downs::WICK | downs::DOWNS) {
+            // The surveyed settlements include their own workstations.
+            // Reapplying the standard lots would fill the pass and the rock.
+            downs::settlement(i, |sort, dx, dz, scale| satt(sort, dx / r, dz / r, scale));
+            continue;
         }
         // Keep the southern landing strip and the courier's position
         // clear of obstacles.

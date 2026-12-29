@@ -17,6 +17,7 @@ pub const HEM_R: f32 = 1450.0;
 /// Outermost charted coast. The sea beyond remains navigable.
 pub const VARLD_R: f32 = 3800.0;
 mod ytter;
+pub use ytter::cairnfall;
 mod underfold;
 pub use underfold::{DeepSite, deep_sites};
 pub mod roadside;
@@ -320,10 +321,13 @@ pub fn hojd(x: f32, z: f32) -> f32 {
     lerp(kust, ytter::hojd(p, r0), mjuk(HEM_R - 90., HEM_R, r0))
 }
 /// Underlandet är ytan upp och ner: det högsta berget är den djupaste ravinen.
+fn under_base(x: f32, z: f32) -> f32 {
+    UNDER - hojd(x, z).max(-10.0) * 0.75 + brus(x * 0.07, z * 0.07) * 2.0
+}
 pub fn hojd_under(x: f32, z: f32) -> f32 {
-    let r = vec2(x, z).length();
-    let h = UNDER - hojd(x, z).max(-10.0) * 0.75 + brus(x * 0.07, z * 0.07) * 2.0;
-    lerp(h, UNDER + 70.0, mjuk(VARLD_R - 80.0, VARLD_R - 20.0, r))
+    let p = vec2(x, z);
+    let h = underfold::grade(p, under_base(x, z)) + underfold::relief(p);
+    lerp(h, UNDER + 70.0, mjuk(VARLD_R - 80.0, VARLD_R - 20.0, p.length()))
 }
 thread_local! { static VAGAR: Vec<(Vec2, Vec2)> = vagar(); }
 
@@ -469,7 +473,7 @@ fn vaxt(under: bool, x: f32, z: f32, b: &Bit, s: f32, t: f32) -> Option<Objekt> 
     let mark = b.mark[((lz / 2.0) as usize).min(15) * RAST + ((lx / 2.0) as usize).min(15)];
     if p.length() < 60.0 || p.length() > VARLD_R - 30.0 { return None; }
     if under && (p.distance_squared(NEDRE) < (VALV_R + 1.).powi(2) || p.length_squared() < 5. * 5.) { return None; }
-    if under { return match mark { Mark::Sten => None, _ if s < 0.10 => Some(Objekt::Kristall), _ if s < 0.35 => Some(Objekt::Svamptrad), _ if s < 0.45 => Some(Objekt::Sten), _ if s < 0.52 => Some(Objekt::Glodlok), _ => None }; }
+    if under { if underfold::clear_path(vec2(x, z)) { return None; } return match mark { Mark::Sten => None, _ if s < 0.10 => Some(Objekt::Kristall), _ if s < 0.35 => Some(Objekt::Svamptrad), _ if s < 0.45 => Some(Objekt::Sten), _ if s < 0.52 => Some(Objekt::Glodlok), _ => None }; }
     if matches!(mark, Mark::Vatten | Mark::Lava | Mark::Sten) { return None; }
     if p.length_squared() > (HEM_R - 90.).powi(2) { return ytter::vaxt(p, s, t); }
     if (0..4).any(|i| p.distance(by(i)) < 52.0 || p.distance(REGION[i].mitt) < 40.0 || p.distance(dungeon(i)) < 22.0) || p.distance(LA) < 68.0 || (0..VINDPELARE).any(|i| p.distance(vindpelare(i)) < 20.0) { return None; }

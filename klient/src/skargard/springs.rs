@@ -306,7 +306,7 @@ pub(super) fn append(o: &mut Himmelo, i: usize, s: Spring, far: bool) {
         island: i,
         spring: s,
         rim: (1 + (rings - 1) * SEGMENT) as i32,
-        resolution: if far { 2.95 } else { 0.9 },
+        resolution: if far && i == 177 { 3.65 } else if far { 2.95 } else { 0.9 },
         split: HashMap::new(),
     };
     let original = std::mem::take(&mut o.ix);

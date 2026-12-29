@@ -10,7 +10,7 @@ static func visit(p: Node) -> void:
 	var islands: Array = game.tabeller.atlas.oar
 	var names := {}
 	for island in islands: names[island[0]] = true
-	p.krav("all 176 islands have distinct names", names.size() == 176 and not names.has(""))
+	p.krav("all 178 islands have distinct names", names.size() == 178 and not names.has(""))
 	var terms: Dictionary = islands[0][5]
 	await p._walk_square(Vector3(117.,330.,313.),1.)
 	await p._walk_square(Vector3(127.,330.,313.),1.)

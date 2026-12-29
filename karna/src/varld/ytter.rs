@@ -6,6 +6,8 @@ use crate::adress::{Adress, Hojdlager};
 use crate::kust::Kust;
 use std::sync::OnceLock;
 
+pub mod cairnfall;
+
 #[derive(Clone, Copy, Debug)]
 pub struct Ort {
     pub land: &'static str,
@@ -268,7 +270,7 @@ pub(crate) fn farled_fri(p: Vec2) -> bool {
 
 pub(super) fn vag(p: Vec2) -> f32 {
     let (d, _, torg) = leder(p, bygd(p));
-    d.min((torg + 18.).max(0.))
+    d.min((torg + 18.).max(0.)).min(cairnfall::distance(p))
 }
 
 // Broad relief from the same world and integer generator as langresa.
@@ -360,7 +362,12 @@ pub(super) fn hojd(p: Vec2, r: f32) -> f32 {
     let bredd = (h - v).abs().min(68.) * 0.8;
     let skuldra = mjuk(22. + bredd, 6., vag);
     h = lerp(h, v, skuldra);
-    lerp(h, krona, mjuk(32. + bredd, 1., gard))
+    let h = lerp(h, krona, mjuk(32. + bredd, 1., gard));
+    if i == 4 {
+        cairnfall::relief(p, h, b, c)
+    } else {
+        h
+    }
 }
 
 /// Soil follows the folds of the land across district boundaries.
@@ -407,7 +414,7 @@ pub(super) fn vaxt(p: Vec2, s: f32, t: f32) -> Option<Objekt> {
     use Objekt::*;
     let i = bygd(p);
     let (vag, _, torg) = leder(p, i);
-    if vag < 6. || torg < 3. {
+    if vag < 6. || torg < 3. || (i == 4 && cairnfall::clear(p)) {
         return None;
     }
     let skog = brus(p.x * 0.009, p.y * 0.009) > 0.46;
@@ -435,6 +442,7 @@ pub(super) fn anlagg(v: &mut Vec<(bool, Obj)>) {
     v.extend_from_slice(OBJEKT.get_or_init(|| {
         let mut v = Vec::new();
         satt_ut(&mut v);
+        cairnfall::place(&mut v);
         v
     }));
 }
@@ -548,6 +556,12 @@ fn satt_ut(v: &mut Vec<(bool, Obj)>) {
         // first inland, then towards the sea.
         for k in 0..2 {
             let p = ort.mal(k);
+            // Salvaged rails leave room to turn north or continue onto
+            // the west lip. Keep the eight original slots at the crossing.
+            if i == 4 && k == 1 {
+                cairnfall::west_approach(&mut satt);
+                continue;
+            }
             let d = (p - m).normalize();
             let s = d.perp();
             let mut detalj = |slot, sort, x: f32, z: f32, skala| {
@@ -569,7 +583,6 @@ fn satt_ut(v: &mut Vec<(bool, Obj)>) {
                 (3, 0) => (Stall, Palm),
                 (3, _) => (Stall, Stall),
                 (4, 0) => (Hydda, Dod),
-                (4, _) => (Mur, Mur),
                 (5, 0) => (Smedja, Askvaxt),
                 (5, _) => (Mur, Kristall),
                 (6, 0) => (Smedja, Sten),
@@ -587,11 +600,11 @@ fn satt_ut(v: &mut Vec<(bool, Obj)>) {
             };
             detalj(0, byggnad, 0., 12., 1.16);
             detalj(1, Lager, -5., 3., 0.85);
-            // The stalls at Seven Tents, houses at The Narrow Court and abutments
-            // at Half a Bridge all have their own collision shapes.
+            // The stalls at Seven Tents and houses at The Narrow Court
+            // have their own collision shapes.
             for j in 0..3 {
                 for (n, tecken) in [-1., 1.].into_iter().enumerate() {
-                    let x = tecken * if i == 4 && k == 1 { 6. } else { 10. };
+                    let x = tecken * 10.;
                     let skala = if matches!(spor, Stall | Hydda | Mur) {
                         0.92
                     } else {
@@ -695,6 +708,10 @@ mod prov {
 
     // Walk continuously without jumping, catching updrafts or teleporting.
     fn ga(v: &Varld, vag: &[Vec2]) {
+        travel(v, vag, &MANNISKA);
+    }
+
+    fn travel(v: &Varld, vag: &[Vec2], profile: &crate::kropp::Fysik) {
         let start = vag[0];
         let mut k = Kropp {
             pos: vec3(start.x, v.hojd(start.x, start.y, false), start.y),
@@ -718,7 +735,7 @@ mod prov {
         for etapp in vag.windows(2) {
             let mal = etapp[1];
             let avstand = mal.distance(etapp[0]);
-            let grans = ((avstand + 8.) / (MANNISKA.ga * DT)).ceil() as usize;
+            let grans = ((avstand + 8.) / (profile.ga * DT)).ceil() as usize;
             for j in 0..grans {
                 let d = mal - vec2(k.pos.x, k.pos.z);
                 if d.length() < 0.45 {
@@ -728,7 +745,7 @@ mod prov {
                     dir: d.normalize(),
                     ..Indata::default()
                 };
-                steg(&mut k, &MANNISKA, &ind, &o, false, DT);
+                steg(&mut k, profile, &ind, &o, false, DT);
                 o.tid += DT as f64;
                 assert_eq!(
                     k.lage,
@@ -756,6 +773,28 @@ mod prov {
                 etapp
             );
         }
+    }
+
+    #[test]
+    fn cairnfall_drovers_and_walkers_can_reach_both_banks_and_the_ferry_house() {
+        use cairnfall::{ROAD, SLIP};
+        let v = Varld::ny();
+        assert_eq!(YTTRE[4].mal(1), ROAD[0]);
+        let mut path = vec![YTTRE[4].mitt];
+        path.extend([ROAD[0], ROAD[0] + vec2(40., -1.)]);
+        path.extend(ROAD);
+        path.extend(SLIP);
+        let door = vec2(3072., 1496.);
+        path.extend([door, door - vec2(0., 10.)]);
+        path.extend(path.clone().into_iter().rev().skip(1));
+        let jaw = crate::strid::fysik(&crate::proto::JagLage {
+            rider: Some(crate::data::Sort::Stenbagge),
+            maxork: 100.,
+            orkfaktor: 1.,
+            ..Default::default()
+        });
+        travel(&v, &path, &jaw);
+        ga(&v, &path);
     }
 
     #[test]

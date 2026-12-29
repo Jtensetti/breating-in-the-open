@@ -44,6 +44,9 @@ const T := {
 	"local_31": "The tallest stones were not the first ones we put up.",
 	"local_32": "Mind the big stems. The old hearth is under the roof they make.",
 	"local_33": "You can tell which end of the crossing they meant to repair last.",
+	"local_34": "The mill once turned on water. Now we keep a hearth beside the broken wall.",
+	"local_35": "The pale seams go down into the dark bowl. Watch your footing.",
+	"local_36": "The old orchard held up the roof. Something taller grows down here now.",
 	"ask_0": "What spoils a loaf?",
 	"ask_1": "Why from the side?",
 	"ask_2": "What did the last crew try?",
@@ -512,6 +515,11 @@ const T := {
 	"tal_ledare_3": "Thunder walks around us these days. The Emberborn has taken root in the pillar. Fill your water bottle before you go.",
 	"tal_ledare_4": "Welcome to Leth. Four peoples at one table, and every last one thinks my scales are off.",
 	"tal_ledare_5": "Keep stones off the doorstep. I tried it once. Next morning the step was down by the brook.",
+	"casting_cairn_pass": "The cairns came later. Our Copperjaws knew this way round before my grandmother laid the first stone.",
+	"casting_cairn_rails": "See those stones round the fire? They came off the east rail. Come winter we may have to fetch the west one too.",
+	"casting_cairn_guest": "Dove still sets two places at The Empty Inn. Tell her my brother sleeps down at the ferry house now.",
+	"casting_cairn_slip": "The lake took the bridge in one night. We ran a ferry till the herd wore a road over the top.",
+	"casting_cairn_bells": "One bell to call the boat. One to send it back. When the water rose I could only carry one.",
 	"casting_rim": "I bound that wheel in orange canvas. Thump, thump, all the way from Old Kettle. Then one last crack.",
 	"casting_haul": "Six of us hauled the mould over the lip. From up there I could see straight into the yard.",
 	"casting_strip": "Last summer the grass went up around my boots. The fire stopped cold at the black run below the mould.",
@@ -580,6 +588,9 @@ func plats(tb: Dictionary, p: Vector3, region: int, zon: int, mall: int) -> Arra
 	var q := Vector2(p.x, p.z)
 	if p.y < -340.0:
 		if zon == 0: return [FORRAD, DJUP, t("skydd")]
+		for site in tb.get("atlas", {}).get("deep_sites", []):
+			if q.distance_squared_to(site[1]) < 65.0 * 65.0:
+				return [site[0], DJUP, t("zon_4")]
 		if q.length() < 45: return [SPEGEL, DJUP, t("zon_4")]
 		return [DJUP, "", t("zon_4")]
 	if p.y > 125:

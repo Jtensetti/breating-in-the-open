@@ -1,5 +1,5 @@
-//! Three Underfold excursions below the northern ports.
-//! The existing terrain, collision grid and pressure rules are unchanged.
+//! Underfold excursions below northern and southern ports.
+//! Southern landforms share the terrain sampler and collision grid; northern terrain and pressure rules are unchanged.
 //! New fixed IDs occupy previously unused slots in the coastal range.
 use super::{Obj, Objekt, YTTRE, Vec2, Vec3, hojd, hojd_under, vec2, vec3};
 use std::sync::OnceLock;
@@ -20,18 +20,94 @@ fn ground(p: Vec2, below: bool) -> Vec3 {
     vec3(p.x, y, p.y)
 }
 
-pub fn deep_sites() -> &'static [DeepSite; 3] {
-    static SITES: OnceLock<[DeepSite; 3]> = OnceLock::new();
+const PORTS: [usize; 6] = [0, 1, 2, 6, 7, 8];
+
+pub fn deep_sites() -> &'static [DeepSite; 6] {
+    static SITES: OnceLock<[DeepSite; 6]> = OnceLock::new();
     SITES.get_or_init(|| std::array::from_fn(|i| {
-        let port = YTTRE[i];
+        let port = YTTRE[PORTS[i]];
         let delta = port.mal(0) - port.mitt;
         DeepSite {
-            name: ["The Rib Vault", "The Green Lid", "The Silent Span"][i],
+            name: ["The Rib Vault", "The Green Lid", "The Silent Span", "The Buried Mill", "The Inkwell", "The Long Cell"][i],
             camp: ground(port.mitt + vec2(4., -4.), true),
             landmark: ground(port.mitt + delta * 0.36, true),
             direction: delta.normalize(),
         }
     }))
+}
+
+// Keep the old harbour and its exits unchanged. The southern branches
+// develop asymmetrical ridges, one sunken bowl and a terraced grove.
+// Local coordinates are derived from the same world addresses as the roads.
+fn local(p: Vec2, port: usize) -> Vec2 {
+    let o = YTTRE[port];
+    let d = o.mal(0) - o.mitt;
+    let f = d.normalize();
+    let q = p - (o.mitt + d * 0.36);
+    vec2(q.dot(f.perp()), q.dot(f))
+}
+
+pub(super) fn relief(p: Vec2) -> f32 {
+    use crate::brus::mjuk;
+    for (i, &port) in PORTS[3..].iter().enumerate() {
+        let q = local(p, port);
+        if q.x.abs() > 84. || q.y.abs() > 95. { continue; }
+        let edge = mjuk(84., 62., q.x.abs()) * mjuk(95., 65., q.y.abs());
+        let away = mjuk(9., 29., q.x.abs());
+        let hill = |x: f32, z: f32, width: f32, depth: f32| {
+            (-(q.x - x).powi(2) / width.powi(2) - (q.y - z).powi(2) / depth.powi(2)).exp()
+        };
+        let delta = match i {
+            0 => 26. * hill(-43., 8., 23., 66.) + 9. * hill(35., -27., 17., 30.),
+            1 => -17. * hill(36., 8., 24., 41.) + 14. * hill(-38., 28., 26., 48.),
+            _ => 18. * hill(-36., -18., 19., 32.) + 24. * hill(39., 34., 23., 42.),
+        };
+        return edge * away * delta;
+    }
+    0.
+}
+
+// The old workers cut their paths into the rock. Use a gentle continuous
+// grade rather than inheriting the inverse of every surface cliff.
+// This also gives a navigable return without requiring a wing underground.
+fn southern_lane(port: usize) -> (Vec2, Vec2) {
+    let o = YTTRE[port];
+    let start = o.mitt + vec2(4., -4.);
+    let end = o.mitt + (o.mal(0) - o.mitt) * 0.36;
+    (start, end)
+}
+pub(super) fn grade(p: Vec2, original: f32) -> f32 {
+    use crate::brus::mjuk;
+    static HEIGHTS: OnceLock<[(f32, f32); 3]> = OnceLock::new();
+    let heights = HEIGHTS.get_or_init(|| std::array::from_fn(|i| {
+        let (a, b) = southern_lane(PORTS[3+i]);
+        (super::under_base(a.x,a.y), super::under_base(b.x,b.y))
+    }));
+    for (i, &port) in PORTS[3..].iter().enumerate() {
+        let (a, b) = southern_lane(port);
+        let f = (b-a).normalize();
+        let d = (b-a).length();
+        let q = p-a;
+        let along = q.dot(f);
+        let side = q.dot(f.perp()).abs();
+        if along < -20. || along > d+65. || side > 19. { continue; }
+        let (start, end) = heights[i];
+        let target = start + (end-start) * (along/d).clamp(0.,1.);
+        let blend = mjuk(19.,7.,side) * mjuk(-20.,-3.,along) * mjuk(d+65.,d+49.,along);
+        return original + (target-original) * blend;
+    }
+    original
+}
+
+// Clear fallen growth from the new inhabited paths, without deleting
+// resources anywhere else. Fixed pieces on the route shoulders remain.
+pub(super) fn clear_path(p: Vec2) -> bool {
+    PORTS[3..].iter().any(|&port| {
+        let (a,b) = southern_lane(port);
+        let f = (b-a).normalize();
+        let q = p-a;
+        q.dot(f.perp()).abs() < 7. && q.dot(f) > -4. && q.dot(f) < (b-a).length()+58.
+    })
 }
 
 // Metres to either side of the branch and along it, measured from the
@@ -79,6 +155,34 @@ const SPAN: &[Piece] = &[
     (Glodlok,-7.,37.,1.2),
 ];
 
+// The mills have work yards at different levels. The empty lane is
+// deliberately wide enough for a group to carry supplies back together.
+const MILL: &[Piece] = &[
+    (Mur,-13.,-24.,1.4), (Torn,-20.,-6.,2.8), (Mur,-15.,13.,1.8),
+    (Sten,-24.,-16.,2.4), (Smedja,15.,-20.,1.3), (Hydda,15.,-5.,1.),
+    (Stall,17.,13.,1.2), (Lager,10.,22.,1.), (Kristall,-13.,21.,1.4),
+    (Kristall,-19.,34.,0.9), (Glodlok,8.,-37.,1.2), (Glodlok,-8.,1.,1.3),
+    (Glodlok,8.,38.,1.4), (Svamptrad,36.,29.,2.7), (Svamptrad,-36.,-35.,3.4),
+];
+// A black bowl fringed with pale minerals. A second shoulder leads to
+// the pump shelter; crystals on the lower side are optional detours.
+const INKWELL: &[Piece] = &[
+    (Obelisk,-13.,-29.,1.4), (Obelisk,13.,-30.,1.1),
+    (Kristall,12.,-12.,1.6), (Kristall,25.,1.,2.4), (Kristall,35.,17.,1.8),
+    (Kristall,24.,31.,1.4), (Sten,30.,-24.,2.7), (Sten,-18.,4.,3.2),
+    (Hydda,-13.,19.,1.1), (Lager,-10.,30.,1.), (Glodlok,8.,-41.,1.3),
+    (Glodlok,-8.,-6.,1.1), (Glodlok,8.,25.,1.4), (Svamptrad,-32.,35.,2.9),
+];
+// The orchard above once sent roots through the roof. Deep fungi have
+// reclaimed the narrow terraces between the former retaining walls.
+const CELL: &[Piece] = &[
+    (Mur,-12.,-30.,1.4), (Mur,-12.,-14.,1.4), (Mur,13.,12.,1.6),
+    (Mur,13.,26.,1.4), (Svamptrad,-18.,-23.,3.5), (Svamptrad,-35.,-14.,4.8),
+    (Svamptrad,20.,-11.,3.9), (Svamptrad,35.,20.,5.), (Svamptrad,-22.,24.,3.8),
+    (Glodlok,8.,-39.,1.2), (Glodlok,-8.,-3.,1.2), (Glodlok,8.,34.,1.2),
+    (Kristall,-14.,16.,1.2), (Hydda,-16.,38.,1.1), (Lager,-10.,44.,1.),
+];
+
 pub(super) fn add_to(objects: &mut Vec<(bool, Obj)>) {
     for (i, site) in deep_sites().iter().enumerate() {
         let centre = vec2(site.landmark.x, site.landmark.z);
@@ -91,21 +195,21 @@ pub(super) fn add_to(objects: &mut Vec<(bool, Obj)>) {
                 sort: kind, pos: ground(p, below), s: scale, rot, id,
             }));
         };
-        let pieces = [RIBS, LID, SPAN][i];
+        let pieces = [RIBS, LID, SPAN, MILL, INKWELL, CELL][i];
         for (n, &(kind, x, z, scale)) in pieces.iter().enumerate() {
             place(448 + n as u32, kind, centre + side * x + forward * z,
                   scale, true, yaw);
         }
         // Three irregularly spaced lamps lead from the old port toward
         // the new excursion; the return reads the same lamps backwards.
-        let camp = YTTRE[i].mitt;
+        let camp = YTTRE[PORTS[i]].mitt;
         for (n, (t, x)) in [(0.22, -9.), (0.46, 8.), (0.70, -8.)].into_iter().enumerate() {
             place(472 + n as u32, Glodlok, camp.lerp(centre, t) + side * x,
                   1.15, true, yaw);
         }
         // Above the same address, each old industry left a different
         // trace. No new shaft is implied by these surface remains.
-        let (kind, scale) = [(Obelisk, 1.3), (Svamptrad, 1.5), (Torn, 1.2)][i];
+        let (kind, scale) = [(Obelisk, 1.3), (Svamptrad, 1.5), (Torn, 1.2), (Sten, 1.8), (Obelisk, 0.8), (Dod, 1.5)][i];
         place(480, kind, centre + side * 13., scale, false, yaw);
         place(481, Sten, centre + side * 19. + forward * 5., 1.2, false, yaw);
         place(482, Glodlok, centre - side * 8., 0.9, false, yaw);
@@ -117,13 +221,63 @@ mod tests {
     use super::*;
     use std::collections::HashSet;
     #[test]
+    fn southern_relief_has_macro_variation_and_keeps_central_lane() {
+        for &port in &PORTS[3..] {
+            let o = YTTRE[port];
+            let f = (o.mal(0) - o.mitt).normalize();
+            let centre = o.mitt + (o.mal(0) - o.mitt) * 0.36;
+            assert!(relief(centre).abs() < 0.01);
+            assert_eq!(relief(o.mitt), 0.);
+            assert!(relief(centre + f.perp()*42.).abs().max(relief(centre - f.perp()*42.).abs()) > 10.);
+            for i in -50..51 {
+                let a = centre + f * i as f32;
+                assert!(clear_path(a));
+                assert!(relief(a).abs() < 0.01);
+                assert!(super::super::ar_under(hojd_under(a.x, a.y)));
+            }
+        }
+    }
+    #[test]
+    fn southern_routes_can_be_walked_and_retraced() {
+        use crate::kropp::{Indata, Kropp, MANNISKA, Omgivning, steg};
+        use crate::instans::Rum;
+        use crate::{DT, HZ};
+        let world = super::super::Varld::ny();
+        for (i, site) in deep_sites()[3..].iter().enumerate() {
+            let start = vec2(site.camp.x, site.camp.z);
+            let end = vec2(site.landmark.x, site.landmark.z);
+            let at = |q: Vec2| vec3(q.x, world.hojd(q.x, q.y, true) + 0.1, q.y);
+            let mut body = Kropp { pos: at(start), ork: MANNISKA.maxork, ..Default::default() };
+            let mut ticks = 0;
+            // The old port obelisks stand close to the camp. Walk around
+            // them before joining the graded lane; never climb their tops.
+            let f = (end - start).normalize();
+            let a = start + f * 5. + f.perp() * 4.;
+            let b = start + f * 25. + f.perp() * 4.;
+            for goal in [a, b, end, b, a, start] {
+                for _ in 0..180 * HZ {
+                    let d = goal - vec2(body.pos.x, body.pos.z);
+                    if d.length() < 1.5 { break; }
+                    let input = Indata { dir: d.normalize(), ..Default::default() };
+                    let env = Omgivning { varld: &world, rum: &Rum::Varld,
+                        tid: 45. + ticks as f64 / HZ as f64, extra: &[], falt: &|_, _| None, borta: &|_| false };
+                    steg(&mut body, &MANNISKA, &input, &env, false, DT);
+                    ticks += 1;
+                    assert!(body.duns < 10., "hard landing at {}: {:?} heading to {:?}", site.name, body.pos, goal);
+                }
+                assert!(goal.distance(vec2(body.pos.x, body.pos.z)) < 1.5,
+                        "route {} blocked near {:?}, target {:?}", i, body.pos, goal);
+            }
+        }
+    }
+    #[test]
     fn new_excursions_keep_the_old_objects_and_leave_a_corridor() {
         let mut old = Vec::new();
         super::super::ytter::anlagg(&mut old);
         let mut ids: HashSet<_> = old.iter().map(|(_, o)| o.id).collect();
         let mut new = Vec::new();
         add_to(&mut new);
-        assert_eq!(new.len(), 69);
+        assert_eq!(new.len(), 131);
         for (below, o) in new {
             assert!(ids.insert(o.id), "Object ID reused: {:?}", o);
             let site = &deep_sites()[((o.id >> 12) & 15) as usize];

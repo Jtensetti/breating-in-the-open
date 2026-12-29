@@ -1,4 +1,4 @@
-//! Twenty-five named craftspeople and twelve villagers in travel clothes.
+//! Thirty-one named craftspeople and twelve villagers in travel clothes.
 //! All share the rig, joints and grips of the role outfits. The trade must
 //! read in the silhouette without colour. Tools are objects in the hand or
 //! on the back. No flame or glow ever appears in an empty hand.
@@ -13,7 +13,7 @@ pub const BYBOR: u32 = 12;
 
 /// Exactly the names in karna::uppdrag, in numerical order from 6.
 /// The second value is the figure's scale. The joints scale with it.
-const NAMN: [(&str, f32); 25] = [
+const NAMN: [(&str, f32); 31] = [
     ("Iven Pike", 1.0),      // carter
     ("Orla Wick", 0.96),     // hearth keeper
     ("Kit Alder", 0.94),     // basket carrier
@@ -39,6 +39,12 @@ const NAMN: [(&str, f32); 25] = [
     ("Orris Flax", 1.03),    // roof mender
     ("Sal Veer", 0.99),      // racing glider pilot
     ("Joby Wren", 0.93),     // pie baker
+    ("Sera Rime", 1.01),
+    ("Merrin Fen", 0.95),
+    ("Tess Cable", 1.04),
+    ("Edda Soot", 0.98),
+    ("Mara Chalk", 0.96),
+    ("Rowan Wicker", 1.02),
 ];
 
 pub fn namngiven(namn: &str) -> Option<(u32, f32)> {
@@ -2120,7 +2126,30 @@ impl F {
                     }
                 });
             }
+            25..=30 => self.deep_worker(i - 25),
             _ => unreachable!("no craftsperson at index {i}"),
+        }
+    }
+
+    // Distinct work clothes and carried tools for the six deep settlements.
+    fn deep_worker(&mut self, i: usize) {
+        let k = Kropp {
+            frisyr: [Flata, Knut, Kort, Knutar, Lang, Lockar][i],
+            rock: [0x52636c, 0x526b4c, 0x695a76, 0x73493e, 0x807d73, 0x706340][i],
+            arm: [0xc2b4a2, 0xa2b58b, 0xb9a6bd, 0xa36c53, 0xd8d1b4, 0xb4a070][i],
+            bredd: [0.19, 0.18, 0.225, 0.207, 0.185, 0.215][i],
+            fall: [0.34, 0.64, 0.48, 0.39, 0.68, 0.57][i],
+            vid: [0.23, 0.26, 0.22, 0.25, 0.24, 0.27][i],
+            ..BAS
+        };
+        self.kropp(&k);
+        match i {
+            0 => { self.huva(0x485d69, LINNE, VAV); self.hand(1., |f| f.stav(TRA, 0.55)); }
+            1 => { self.sjalett(0x80965c); self.hand(1., |f| f.hink(TRA)); }
+            2 => { self.hatt(0x786783, LADER, 0.19, 0.11); self.hand(1., |f| f.hammare(JARN, RAK, vec3(0.10, 0.05, 0.06))); }
+            3 => { self.forklade(LADER, &k); self.hand(-1., |f| f.hammare(JARN, RAK, vec3(0.13, 0.055, 0.055))); }
+            4 => { self.halsduk(0xbcb2a9); self.hand(1., |f| f.hink(0xa6a7a5)); }
+            _ => { self.hatt(0xa38e55, LADER, 0.22, 0.095); self.hand(-1., |f| f.korg(vec3(0., 0.05, 0.12), 0.11, None)); }
         }
     }
 
@@ -2214,7 +2243,7 @@ mod tests {
     fn alla_nya_arbeten_har_en_egen_figur() {
         let nya: Vec<_> = karna::uppdrag::alla().iter().filter(|a| a.nr >= 6).collect();
         assert_eq!(nya.len(), NAMN.len());
-        assert_eq!((NAMN.len(), BYBOR), (25, 12));
+        assert_eq!((NAMN.len(), BYBOR), (31, 12));
         let mut nycklar = HashSet::new();
         for a in nya {
             let (k, skala) =

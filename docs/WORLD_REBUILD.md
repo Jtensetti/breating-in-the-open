@@ -9,3 +9,7 @@ Develop Veyr in Jtensetti/breating-in-the-open on development/veyr-stage-2. Read
 - Design places around their history, economy and physical processes. Use macro landmarks, concealed middle-distance discoveries and micro terrain. Preserve optional onboarding and freedom.
 - Compare actual engine frames to repository references; maintain bounded streaming and verify saves and traversal. Do not equate asset counts with quality.
 - Stage 2 prioritizes geography and life; Stage 3 deepens systems and encounters; Stage 4 visual identity and polish; Stage 5 release readiness. Do not declare a stage complete on isolated tests alone.
+
+## Implementation passes
+- [Northern Underfold excursions](WORLD_REBUILD_PASS_01.md)
+- [Three-layer expansion](WORLD_REBUILD_PASS_02.md)

@@ -529,6 +529,30 @@ fn katalog() -> Vec<Arbete> {
         38,
         Sak::Malm,
     );
+    add(
+        &mut v, 34, "Edda Soot", "The Buried Mill",
+        crate::varld::deep_sites()[3].camp,
+        "The lower yard",
+        "Walk inland from here, beneath the road to Whetstone. The high bank hides the old mill yard. Bring one piece of timber for its cold hearth after you have seen where the wall ends.",
+        "The wall used to hold the millrace. The workers built on the other bank when the roof came down.",
+        vec![Bevittna(DeepSite(3)), Lamna(Sak::Tra, 1)], 28, Sak::Malm,
+    );
+    add(
+        &mut v, 35, "Mara Chalk", "The Inkwell",
+        crate::varld::deep_sites()[4].camp,
+        "Pale seams in the dark",
+        "The bowl beneath Orphan Spit has pale crystals on its low side. Take the wide lane, then look down from the rim. Bring me one piece of deepglow from any vein; leave the tallest seam for the next traveller.",
+        "My grandmother drew the well's edges with that mineral. The map survived the pump.",
+        vec![Bevittna(DeepSite(4)), Lamna(Sak::Djupglod, 1)], 30, Sak::Vass,
+    );
+    add(
+        &mut v, 36, "Rowan Wicker", "The Long Cell",
+        crate::varld::deep_sites()[5].camp,
+        "Under the orchard",
+        "Follow the lamps beneath the road to The Roost. The old retaining walls hold a much stranger orchard now. Look at the tall caps, then tell me if you have seen the mill or the mineral bowl on the southern coast.",
+        "Then the old path can carry travellers again. I'll leave the hearth lit for them.",
+        vec![Bevittna(DeepSite(5)), Antingen(DeepSite(3), DeepSite(4))], 42, Sak::Frostglas,
+    );
     v
 }
 

@@ -1,5 +1,6 @@
 //! Alla figurer, djur, fiender och ting. En funktion per form.
 mod threshold;
+pub(crate) mod wick;
 mod spill;
 mod ember_tree;
 mod hearth;
@@ -429,6 +430,7 @@ pub fn objekt(o: Objekt, detalj: u32) -> Nat {
             let story = karna::island_life::island_story(d as usize);
             island_trades::build(&mut b, story.scene, story.accent, d as usize);
         }
+        Torn if (wick::STYLE as u32..=wick::STYLE as u32+1).contains(&d) => wick::build(&mut b, d % 2 == 1),
         Hydda | Stall | Smedja | Torn if d >= hometowns::FIRST as u32 => hometowns::build(&mut b, o, d),
         Hydda | Stall | Smedja | Torn if d>=4 => hamnhus::bygg(&mut b,o,d),
         Hydda | Stall | Smedja | Torn if d>=2 => luftgard::bygg(&mut b,o,d==3),

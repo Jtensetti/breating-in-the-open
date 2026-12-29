@@ -78,7 +78,9 @@ impl Journey {
     }
 
     fn walk(&mut self, island: usize, target: Vec3) {
-        for _ in 0..33 * HZ {
+        // The Downs have a 153 m approach between the village and the lip.
+        let seconds = if island == super::downs::DOWNS { 70 } else { 33 };
+        for _ in 0..seconds * HZ {
             let d = xz(target) - xz(self.body.pos);
             if d.length() < 0.2 && self.body.vel.length() < 0.1 {
                 return;
@@ -273,4 +275,44 @@ fn miss_high_island_divert_to_lower_neighbour_and_carry_on() {
         pilot.fly(w[1], w[0], None);
     }
     pilot.home("Diversion", 0, 11);
+}
+
+#[test]
+fn old_wick_to_the_shepherds_west_pass_and_back() {
+    use super::downs::{DOWNS, DROVE, WICK};
+    use crate::varld::{Objekt, o_relief, strandradie};
+
+    let mut pilot = Journey::new();
+    let (x, z, y, _) = OAR[DOWNS];
+    let span = |i| strandradie(i, Vec2::X) + strandradie(i, -Vec2::X);
+    assert!(span(WICK) < 25. && span(DOWNS) > 370.);
+    assert!(o_relief(DOWNS, vec2(-71., -47.)) > 28.);
+    let mut tower = 0;
+    let (wx, wz, wy, wr) = OAR[WICK];
+    pilot.world.objekt_nara(vec3(wx, wy, wz), wr, |obj| {
+        if super::super::sky_houses::is_house(obj) {
+            assert_eq!(obj.sort, Objekt::Torn);
+            tower += 1;
+        }
+    });
+    assert_eq!(tower, 1);
+
+    // Begin at the existing connection. Every movement after this uses
+    // quantised player controls, including landing and crossing the brook.
+    pilot.body.pos = landning(147);
+    pilot.fly(147, WICK, None);
+    pilot.fly(WICK, DOWNS, None);
+    let at = |q: Vec2| vec3(x + q.x, y + o_relief(DOWNS, q), z + q.y);
+    for &q in DROVE[..=3]
+        .iter()
+        .rev()
+        .chain(DROVE.iter().skip(1))
+        .chain(DROVE[3..6].iter().rev())
+    {
+        pilot.walk(DOWNS, at(q));
+        assert_eq!(pilot.body.lage, Lage::Mark);
+    }
+    pilot.fly(DOWNS, WICK, None);
+    pilot.fly(WICK, 147, None);
+    assert_eq!(pilot.stats.legs, 4);
 }

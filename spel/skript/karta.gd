@@ -119,6 +119,8 @@ func visa(n: int) -> void:
 			punkter.append([Text.FORRAD, Vector2(a.kaj.x, a.kaj.z), a.kaj.y])
 			if spel.varldmer.get("gap", false) or spel.varld.pos().y < -340:
 				punkter.append([Text.SPEGEL, Vector2.ZERO, a.spegel])
+			for site in a.get("deep_sites", []):
+				punkter.append(site)
 	_bygg_lista()
 	bredd = [3000.0, 8000.0, 680.0, 400.0][blad]
 	mitt = Vector2.ZERO

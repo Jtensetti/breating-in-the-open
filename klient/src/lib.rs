@@ -515,7 +515,7 @@ impl Varldsvy {
             let stil = if o.sort == Objekt::Lov && !himmel && o.pos.y > 0.
                 && vec2(o.pos.x, o.pos.z).distance_squared(REGION[0].mitt) < 380.*380. { 240 }
                 else if o.sort == Objekt::Spill { (o.id & 3) as u8 }
-                else if o.sort == Objekt::Waypost { karna::varld::roadside::cargo(o) as u8 } else if o.sort == Objekt::Trade { (o.id >> 8) as u8 } else if himmel { 2 } else { modeller::hometowns::style(o).unwrap_or_else(|| modeller::hamnhus::stil(o)) };
+                else if o.sort == Objekt::Waypost { karna::varld::roadside::cargo(o) as u8 } else if o.sort == Objekt::Trade { (o.id >> 8) as u8 } else if modeller::wick::is_beacon(o) { modeller::wick::STYLE } else if himmel { 2 } else { modeller::hometowns::style(o).unwrap_or_else(|| modeller::hamnhus::stil(o)) };
             per.entry((o.sort as u8, stil)).or_default().push(o);
         }
         for ((_, stil), v) in per {
@@ -526,12 +526,13 @@ impl Varldsvy {
             let mut mm = godot::classes::MultiMesh::new_gd(); mm.set_transform_format(godot::classes::multi_mesh::TransformFormat::TRANSFORM_3D); mm.set_use_colors(true); mm.set_use_custom_data(true); mm.set_mesh(&mesh); mm.set_instance_count(v.len() as i32);
             let mitt = v[0].pos; let mut b = vec![];
             for o in v {
-                let yaw = if !matches!(sort, Objekt::Lov | Objekt::Trade | Objekt::Waypost) && stil >= modeller::hometowns::FIRST { modeller::hometowns::facing(stil, o) } else { -o.rot };
+                let yaw = if !matches!(sort, Objekt::Lov | Objekt::Trade | Objekt::Waypost) && (modeller::hometowns::FIRST..modeller::wick::STYLE).contains(&stil) { modeller::hometowns::facing(stil, o) } else { -o.rot };
                 plats(&mut b, o.pos - mitt, yaw, o.s);
                 let p = vec2(o.pos.x, o.pos.z);
                 let f = match sort {
                     Objekt::Trade | Objekt::Waypost | Objekt::Spill => [1., 1., 1.],
                     Objekt::Lov if stil == 240 => [1., 0.84 + 0.22 * hash(o.id as i32, 7), 0.92],
+                    Objekt::Torn if stil == modeller::wick::STYLE => [1., 1., 1.],
                     _ if stil >= modeller::hometowns::FIRST => farg(FOLKFARG[modeller::hometowns::town(stil)]),
                     _ if stil >= 4 => farg(modeller::hamnhus::garn(p)),
                     Objekt::Lov if stil == 2 => [1., 0.8 + 0.25 * hash(o.id as i32, 5), 0.92],
@@ -953,10 +954,13 @@ fn kartografi() -> VarDictionary {
         let q = |p: Vec2| Vector2::new(p.x, p.y);
         varray![ort.ort, q(ort.mitt), ort.land, ort.leder[0], q(ort.mal(0)), ort.leder[1], q(ort.mal(1))].to_variant()
     }).collect();
+    let deep: VarArray = karna::varld::deep_sites().iter().map(|site| {
+        varray![site.name, Vector2::new(site.landmark.x, site.landmark.z), site.landmark.y].to_variant()
+    }).collect();
     let kaj = hissar()[1].1;
     // Source shelter and combat boundaries from the same rules as the server.
     vdict! {
-        "kust" => &kust, "oar" => &oar, "leder" => &leder,
+        "kust" => &kust, "oar" => &oar, "leder" => &leder, "deep_sites" => &deep,
         "kaj" => v3(kaj), "spegel" => hojd_under(0., 0.),
         "byfred" => BY_FRED, "lafred" => karna::strid::LA_FRED,
         "krig" => KRIG_R, "ficka" => FICKA_R,

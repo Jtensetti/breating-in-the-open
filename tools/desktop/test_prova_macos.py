@@ -86,7 +86,7 @@ class Provlogg(unittest.TestCase):
     def test_island_routes_require_every_step_in_order(self):
         for route, typ, checks in [
             ("islander", "ISLANDER", [
-                "all 176 islands have distinct names", "the worker offers an optional trade",
+                "all 178 islands have distinct names", "the worker offers an optional trade",
                 "listening costs nothing", "the worker offers an optional trade",
                 "one exchange at the displayed rate", "no pledge, job or bearing",
                 "crossed the mill threshold", "reopened indoors with the traded goods",

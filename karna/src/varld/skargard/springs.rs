@@ -15,6 +15,9 @@ pub struct Spring {
 }
 
 pub fn island_spring(i: usize) -> Option<Spring> {
+    if i == super::downs::DOWNS {
+        return Some(super::downs::BROOK);
+    }
     let r = OAR.get(i)?.3;
     let harbour = matches!(
         i,

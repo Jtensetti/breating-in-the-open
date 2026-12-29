@@ -38,7 +38,7 @@ class IslandStories(unittest.TestCase):
             self.assertTrue(any("Atlas may contain untranslated text" in e for e in textprov.errors))
 
     def test_all_books_in_compiled_order(self):
-        self.assertEqual(self.check(), (176, ""))
+        self.assertEqual(self.check(), (178, ""))
         for book in ("inner", "north", "east", "south", "west"):
             with self.subTest(book=book):
                 def corrupt(rows):
@@ -57,12 +57,12 @@ class IslandStories(unittest.TestCase):
                     rows[-1] = "|".join(fields)
 
                 _, errors = self.check(edit=corrupt)
-                self.assertIn(f"(island 175) {key} may contain untranslated text", errors)
+                self.assertIn(f"(island 177) {key} may contain untranslated text", errors)
 
     def test_missing_story_and_repeated_story(self):
         count, errors = self.check(edit=lambda rows: rows.pop())
-        self.assertEqual(count, 175)
-        self.assertIn("Expected 176 island stories", errors)
+        self.assertEqual(count, 177)
+        self.assertIn("Expected 178 island stories", errors)
 
         def duplicate(rows):
             rows[-1] = rows[0]

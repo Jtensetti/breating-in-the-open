@@ -4,6 +4,7 @@
 use super::*;
 use Work::*;
 pub(super) const FIRST: usize = 2100;
+pub(super) const CAIRNFALL: usize = 3740;
 
 impl Atlas {
     fn lane(&mut self, key: usize, p: Vec2, along: Vec2, district: usize, job: Work) {
@@ -132,6 +133,22 @@ pub(super) fn extend(a: &mut Atlas) {
                 [Grazing, Pair, Runner][j],
             );
         }
+    }
+    // Append after the original roster so the names of older residents
+    // survive. The road and the shore trail share the terrain centreline.
+    let road = cairnfall::ROAD;
+    let slip = cairnfall::SLIP;
+    for (j, (start, end, work)) in [
+        (road[2], road[3], Grazing),
+        (road[3], road[4], Pair),
+        (road[6], road[7], Market),
+        (slip[0], slip[1], Relay),
+        (slip[4], slip[5], Runner),
+    ]
+    .into_iter()
+    .enumerate()
+    {
+        a.stop(CAIRNFALL + j, start.lerp(end, 0.5), end - start, 4, work);
     }
     for j in 0..12 {
         let angle = (j as f32 + 0.5) * std::f32::consts::TAU / 12. + 0.13;

@@ -152,7 +152,7 @@ mod test {
     use super::*;
     #[test]
     fn deep_residents_only_appear_below_their_ports() {
-        for nr in 31..=33 {
+        for nr in 31..=36 {
             let a = karna::uppdrag::arbete(nr).unwrap();
             let x = (a.pos.x / CELL).floor() as i16;
             let z = (a.pos.z / CELL).floor() as i16;
