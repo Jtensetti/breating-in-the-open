@@ -401,7 +401,7 @@ fn katalog() -> Vec<Arbete> {
         O_NAMN[2],
         oplats(14),
         "Singing stone",
-        "Two stones for my chimes. Try the cliff face or listen to the gate bell before you choose.",
+        "Two stones for my chimes. Try the cliff face or listen to the gate bell before you choose. The old counterweight crew at Easting used stone from here; their foreman went below after the road broke.",
         "Two notes. All we need now is rain.",
         vec![Lamna(Sak::Sten, 2), Antingen(Klattring, Slag)],
         11,
@@ -532,7 +532,7 @@ fn katalog() -> Vec<Arbete> {
         "The Silent Span",
         crate::varld::deep_sites()[2].camp,
         "Where the road went",
-        "Follow the lamps inland below Grey Fiddle. One bank of the old works is still standing. Have you seen the rescue stones beneath White Net, or the great caps below Mosswater? I want to know whether the old road was used as far as those places.",
+        "Follow the lamps inland below Grey Fiddle. One bank of the old works is still standing. Turn at the far lamps for the new counterweight road. Have you seen the rescue stones beneath White Net, or the great caps below Mosswater? I want to know whether the old road was used as far as those places.",
         "Then the path is older than our ropes. I'll keep the loose stones off it.",
         vec![Bevittna(DeepSite(2)), Antingen(DeepSite(0), DeepSite(1))],
         38,
@@ -578,6 +578,22 @@ fn katalog() -> Vec<Arbete> {
         "Four corks along the shallow lip. My boy picked the colour. He says the fish can keep his cap.",
         vec![Antingen(SHOAL_SWIM, SHOAL_ICE)], 26, Sak::Frostglas,
     );
+    add(
+        &mut v, 39, "Neris Plait", "The Counterweight Yard",
+        crate::varld::silent_span::resident(0),
+        "A stone in three places",
+        "The weights at the Silent Span came from the quarry on Spindle Reach. The last delivery was recorded at Grey Fiddle above Easting. I have the broken weight. Tell me if the quarry and the old tower still stand. Then look at the Span itself.",
+        "Then we can make another weight without taking apart the old tower. Leave the broken one where the first crew put it.",
+        vec![Bevittna(O(14)), Bevittna(Gard(2, 0)), Bevittna(DeepSite(2))], 48, Sak::Frostglas,
+    );
+    add(
+        &mut v, 40, "Milo Brake", "The Lantern Terrace",
+        crate::varld::silent_span::resident(1),
+        "The night shift",
+        "Neris keeps the lower yard. Ask her which weights came from above. Copperjaws have been nosing around the ore on the saddle. The lamps up here take deepglow; bring one piece from any vein, and leave the beasts alone if you can.",
+        "That will last the night. The lamps mark the rim road both ways. You needn't take the short crossing if the beasts are in your way.",
+        vec![Bevittna(Motte(39)), Lamna(Sak::Djupglod, 1)], 28, Sak::Malm,
+    );
     v
 }
 
@@ -604,7 +620,7 @@ fn hamnar(v: &mut Vec<Arbete>) {
         (
             "Pax String",
             "A broken string",
-            "Listen at Grey Fiddle. Have you heard the gate bell or spoken to Toma?",
+            "Listen at Grey Fiddle. Have you heard the gate bell or spoken to Toma? If you go down the freight cage, the counterweight crews keep a light beyond the Silent Span.",
             "We'll lower the short line.",
             Antingen(Slag, Motte(3)),
             Sak::Dansten,
@@ -760,6 +776,19 @@ mod tests {
         j.se(Spar::DeepSite(0));
         assert!(ready(&j));
         assert!(!j.se(Spar::DeepSite(0)));
+        assert!(j.aktiva.is_empty());
+    }
+
+    #[test]
+    fn the_counterweight_job_accepts_prior_visits_to_all_three_layers() {
+        let job = arbete(39).unwrap();
+        let inventory = crate::proto::JagMer::default();
+        let mut j = Journal::default();
+        let ready = |log: &Journal| job.mal.iter().all(|&m| log.uppfyllt(m, &inventory));
+        for (i, fact) in [Spar::O(14), Spar::Gard(2, 0), Spar::DeepSite(2)].into_iter().enumerate() {
+            j.se(fact);
+            assert_eq!(ready(&j), i == 2);
+        }
         assert!(j.aktiva.is_empty());
     }
 

@@ -123,6 +123,15 @@ fn original_population(c: Cell) -> Vec<Bo> {
             }
         }
     }
+    // The saddle between the Silent Span's two yards has a small
+    // Copperjaw herd. Append after all earlier underground placements.
+    if c.under {
+        for p in silent_span::herd() {
+            if inne(vec2(p.x, p.z)) {
+                v.push((Sort::Stenbagge, p + Vec3::Y * 0.3, None, 0));
+            }
+        }
+    }
     let mut homes = v.into_iter().enumerate().filter(|(_, x)| !matches!(x.0.def().lag, Lag::Kvav) || (zon(0, x.1) != Zon::Fred && (!c.under || vec2(x.1.x, x.1.z).distance(NEDRE) > VALV_R + 1.))).map(|(n, (sort, pos, folk, nr))| {
         let id = 1 << 63 | (c.under as u64) << 48 | ((c.x as u16) as u64) << 24 | ((c.z as u16) as u64) << 8 | n as u64;
         Bo { id, sort, pos, folk, nr }
@@ -153,7 +162,7 @@ mod test {
     use super::*;
     #[test]
     fn deep_residents_only_appear_below_their_ports() {
-        for nr in 31..=36 {
+        for nr in (31..=36).chain(39..=40) {
             let a = karna::uppdrag::arbete(nr).unwrap();
             let x = (a.pos.x / CELL).floor() as i16;
             let z = (a.pos.z / CELL).floor() as i16;
