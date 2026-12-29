@@ -4,9 +4,19 @@
 
 ## A choice before you leave
 
-![The character and starting point selector](stage2/appearance.png)
+![Earlier character selector before the pennants](stage2/appearance.png)
 
-For a new character, **Appearance → Starting point** offers four villages and neutral Kite’s End. The choice sets your first position. Joining a people is a separate, permanent decision. To see the other villages you can travel there or try a different character. Your returning traveller keeps their location and their commitments.
+On the main menu, choose **New travellers start at Kite's End** to browse the four villages and the neutral island. **Appearance** opens the same screen with the scarf controls in focus. Each pennant comes with a local rumour. **Back** keeps the choice for your next arrival. You can also enter a name and play straight away.
+
+The starting point only sets a new traveller’s first position. Joining a people is a separate, permanent decision. A returning traveller keeps their saved location and commitments. The picture above predates the new main menu shortcut and the pennants.
+
+The name field keeps the whole entry so you can correct it. Use 2–16 characters, including at least one letter. Numbers, hyphens and single spaces are welcome. If you press Return too early, you can carry on typing. The server still checks the name when you join.
+
+### Reading the pennants
+
+In [C1](https://github.com/Jtensetti/breating-in-the-open/blob/a72192882272c2b6fd6e76e65fcdbce54a47fae1/docs/plates/C1.webp) at `a721928`, a row of banners gives each journey a distinct silhouette. In [W022](https://github.com/Jtensetti/breating-in-the-open/blob/c334cd73aa81018f206b012e38c05f8fb2e70327/design/world-reference/wow/W022.jpg) at `c334cd7`, lamps and a cart sit at the edge of an open road. The [earlier selector](https://github.com/Jtensetti/breating-in-the-open/blob/a72192882272c2b6fd6e76e65fcdbce54a47fae1/docs/stage2/appearance.png) has a similar opening between the traveller and the bell. Keep that view clear. One stitched sign sits beside the story on the left. Look for the tuning bell, a scored loaf, a net, a sled runner or a rain gauge. None of the signs commits you to a job.
+
+Run `godot --headless --audio-driver Dummy --path spel res://prov/arrivals.tscn` to check the [menu](../spel/prov/arrivals.gd) without opening a world. The test substitutes a preview mesh and records launch requests in memory. Confirm the full character, keyboard focus and real arrivals in a later Mac package.
 
 ## Across the village fire
 

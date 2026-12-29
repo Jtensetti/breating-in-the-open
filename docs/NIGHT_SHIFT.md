@@ -6,6 +6,14 @@ Work on `development/veyr-stage-2` only. Fetch the tip before starting, preserve
 
 The current overnight session uses command-line tools and headless tests only. Leave desktop apps alone. No external costs, release, store changes or merges to main. Work in English. A traveller uses tools and the physics of the world. The pressure cycle belongs to Veyr.
 
+## Cloud follow-up · 29 December, 04:37 Stockholm time
+
+[First arrival](STAGE2_HOMES.md#reading-the-pennants) follows `a721928`. Reference heads unchanged. Studied W022 at `c334cd7`, C1 and the earlier Appearance frame at `a721928`. The main menu shows the selected place. The selector adds a local rumour and an original pennant for each start. Offline, host and join now reject common name errors before launch and keep long input editable. No changes to the protocol, choices on the server or saved positions.
+
+- Linux Godot 4.8, `godot --headless --audio-driver Dummy --fixed-fps 60 --quit-after 5000 res://prov/arrivals.tscn` passed 2,492 assertions. Real menus, fonts and keyboard input in an isolated source subset with stub audio, capsule preview and recorded launch calls. Tested five starts at 1280 × 720, 1720 × 720 and 1280 × 960 at 80%, 100%, 140% and 160%. The first pilot assumed Home reset a reopened popup and failed 111 assertions. It now checks the previous selection and navigates from there. Two further checks exposed Return ending editing on rejection. Keeping the field editable fixed Backspace and single resubmission.
+- Same command with `res://prov/people.tscn` passed 53 checks. The temporary `res://prov/route.tscn` chart fixture passed all 30,800 ordered pairs and the destination stress test. Targeted `textprov` table, client keys, jobs and stories covered 506 labels, 31 jobs and 176 island stories after registering the missing arrival placeholder. `python3 -B -m unittest discover -s tools/desktop` passed 64. Full text and Rust suites remain open.
+- All four Mac logs were unavailable. No worlds started or packages changed. Check 31–34 before the pending 32 → 34 → 32 rehearsal. In a new build, inspect the pennants, traveller size and native popup at 160%, try a corrected name, then return to a saved traveller with another home selected. No rendered, native or Mac result for this change.
+
 ## Cloud follow-up · 29 December, 03:40 Stockholm time
 
 [Leth’s two winches](REFERENCE_STUDY.md#two-winches-at-leth) follow `be557f0`. The two reference branches still point to `c334cd7` and `7984034`. Studied W041 and Veyr J1, linked in the study. The cranes now carry a water pan and a slung pallet on separate beats of the world clock. Reduced motion parks them. No collision, market, job or save changes.

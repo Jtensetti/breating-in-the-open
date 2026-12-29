@@ -86,8 +86,9 @@ def client_keys():
                     errors.append(f"{path.name}:{i} move game text to text.gd {value!r}")
     # Generated keys and labels passed through arrays rather than literal t() calls.
     for prefix, count in {"el": 5, "zon": 5, "rad": 10, "verktyg": 6, "folk": 4,
-                          "sjal": 4, "ledare": 6, "tal_ledare": 6, "tal_folk": 15}.items():
+                          "sjal": 4, "landing": 5, "ledare": 6, "tal_ledare": 6, "tal_folk": 15}.items():
         keys.update(f"{prefix}_{i}" for i in range(count))
+    keys.update("skriv_namn name_length name_space name_symbols name_letter".split())
     keys.update(f"hamta_{i}" for i in range(1, 5))
     keys.update(f"kalla_{i}" for i in range(1, 6))
     keys.update("k_" + name for name in "Nara Folk Grupp Klan Varlden Viska".split())

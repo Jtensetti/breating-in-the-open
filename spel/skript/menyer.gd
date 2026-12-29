@@ -91,6 +91,7 @@ func rensa_session() -> void:
 	flik = "vaska"
 func fel(t: String) -> void:
 	if is_instance_valid(besked):
+		if besked.has_meta("name_error"): besked.remove_meta("name_error")
 		besked.text = t
 		besked.visible = true
 	else: spel.hud.rad(t, Color(1, 0.72, 0.6))
@@ -226,15 +227,52 @@ func _framtradande(b: Button) -> Button:
 	b.custom_minimum_size.y = 48
 	return b
 
+# Invalid drafts stay in the menu, out of the saved scarf table.
+var _name_draft := ""
+
 func _namn(v: VBoxContainer) -> LineEdit:
-	var namn := _falt(Val.v.namn, Text.t("skriv_namn"), 16)
+	# Preserve excess input so a long paste cannot silently open a different traveller.
+	var namn := _falt(_name_draft if _name_draft != "" else Val.v.namn, Text.t("skriv_namn"), 0)
+	namn.accessibility_name = Text.t("skriv_namn")
+	namn.keep_editing_on_text_submit = true
+	namn.accessibility_description = Text.t("name_length")
 	namn.custom_minimum_size.y = 46
-	namn.text_changed.connect(func(t): Val.v.namn = t.strip_edges())
+	namn.text_changed.connect(func(t):
+		var value: String = t.strip_edges()
+		_name_draft = value if _name_problem(value) != "" else ""
+		Val.v.namn = value if _name_draft == "" else ""
+		if is_instance_valid(besked) and besked.get_meta("name_error", false):
+			besked.visible = false
+			besked.remove_meta("name_error"))
 	v.add_child(namn)
 	besked = _text("", 14, Color("ffc5a4"))
 	besked.visible = false
 	v.add_child(besked)
 	return namn
+
+# Match giltigt_namn before launch. The server still checks every request.
+var _unsupported := RegEx.create_from_string(r"[^\p{Alphabetic}\p{N} -]")
+var _letter := RegEx.create_from_string(r"\p{Alphabetic}")
+
+func _name_problem(value: String) -> String:
+	if value.is_empty(): return "skriv_namn"
+	if value.length() < 2 or value.length() > 16: return "name_length"
+	if value.contains("  "): return "name_space"
+	if _unsupported.search(value): return "name_symbols"
+	if not _letter.search(value): return "name_letter"
+	return ""
+
+func _check_name(field: LineEdit) -> bool:
+	var value := field.text.strip_edges()
+	var problem := _name_problem(value)
+	if problem != "":
+		fel(Text.t(problem))
+		besked.set_meta("name_error", true)
+		field.grab_focus()
+		return false
+	_name_draft = ""
+	Val.v.namn = value
+	return true
 
 func _spara_resenar() -> void:
 	if spel.varld.has_method("provfigur"):
@@ -243,10 +281,7 @@ func _spara_resenar() -> void:
 	Val.spara()
 
 func _lokalt(publik: bool, namn: LineEdit) -> void:
-	if Val.v.namn == "":
-		fel(Text.t("skriv_namn"))
-		namn.grab_focus()
-		return
+	if not _check_name(namn): return
 	_spara_resenar()
 	if not spel.starta_server(publik):
 		fel(Text.t("server_saknas"))
@@ -284,6 +319,7 @@ func visa_huvud() -> void:
 	var fler := _knapp(Text.t("flera"), visa_nat)
 	fler.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	val.add_child(fler)
+	if skapare: v.add_child(_arrival_button())
 	var r := HFlowContainer.new()
 	r.alignment = FlowContainer.ALIGNMENT_CENTER
 	r.add_theme_constant_override("h_separation", 4)
@@ -308,10 +344,7 @@ func visa_nat() -> void:
 	adr.custom_minimum_size.y = 44
 	v.add_child(adr)
 	var anslut := func():
-		if Val.v.namn == "":
-			fel(Text.t("skriv_namn"))
-			namn.grab_focus()
-			return
+		if not _check_name(namn): return
 		if adr.text.strip_edges() == "":
 			fel(Text.t("adress"))
 			adr.grab_focus()
@@ -349,6 +382,59 @@ func _vridknapp(fot: Control, scen: MultiMeshInstance3D, hoger: bool) -> void:
 	b.grow_horizontal = Control.GROW_DIRECTION_BEGIN if hoger else Control.GROW_DIRECTION_END
 	b.grow_vertical = Control.GROW_DIRECTION_BOTH
 
+# The pennant shows a local object. It never represents a pledge.
+class LandingPennant extends Control:
+	const CLOTH := ["225c62", "913f2e", "1f5671", "3e536b", "654169"]
+	const THREAD := Color("ffe6ad")
+	var port := 0
+
+	func _draw() -> void:
+		var scale_factor := minf(size.x / 52.0, size.y / 62.0)
+		draw_set_transform(size * 0.5, 0, Vector2.ONE * scale_factor)
+		var cloth := PackedVector2Array([Vector2(-19,-24),Vector2(19,-24),Vector2(19,28),Vector2(0,20),Vector2(-19,28)])
+		draw_colored_polygon(cloth, Color(CLOTH[port]))
+		cloth.append(cloth[0])
+		draw_polyline(cloth, Color("d9b36b"), 1.2, true)
+		draw_line(Vector2(-24,-25),Vector2(24,-25), Color("d9b36b"), 3, true)
+		for edge: int in [-1,1]:
+			draw_circle(Vector2(24 * edge,-25), 2, THREAD)
+			draw_dashed_line(Vector2(16 * edge,-21), Vector2(16 * edge,20), Color("ebcc84"), 1, 3)
+		match port:
+			0: # Tuning bell
+				draw_arc(Vector2(0,-5), 8, PI, TAU, 18, THREAD, 2, true)
+				draw_polyline(PackedVector2Array([Vector2(-8,-5),Vector2(-11,5),Vector2(11,5),Vector2(8,-5)]), THREAD, 2, true)
+				draw_circle(Vector2(0,9), 2.5, THREAD)
+			1: # Nella's scored loaf
+				draw_set_transform(size * 0.5, -0.35, Vector2(1.0,0.65) * scale_factor)
+				draw_circle(Vector2.ZERO, 12, THREAD, false, 2.4, true)
+				for x in [-5,0,5]: draw_line(Vector2(x - 1,-6),Vector2(x + 1,4),THREAD,2,true)
+			2: # A net with one mended knot
+				for sign_x: int in [-1,1]:
+					for x in [-12,-4,4]:
+						draw_line(Vector2(x * sign_x,-11),Vector2((x + 8) * sign_x,0),THREAD,1.6,true)
+						draw_line(Vector2((x + 8) * sign_x,0),Vector2(x * sign_x,11),THREAD,1.6,true)
+				draw_circle(Vector2(4,0), 3, THREAD)
+			3: # A raised sled runner
+				draw_line(Vector2(-10,-5),Vector2(7,-5),THREAD,3,true)
+				for x in [-7,5]: draw_line(Vector2(x,-5),Vector2(x + 2,6),THREAD,2,true)
+				draw_line(Vector2(-12,6),Vector2(5,6),THREAD,2,true)
+				draw_arc(Vector2(5,-1),7,0,PI / 2,12,THREAD,2,true)
+			4: # Toma's rain gauge
+				draw_polyline(PackedVector2Array([Vector2(-10,1),Vector2(-6,10),Vector2(6,10),Vector2(10,1)]),THREAD,2,true)
+				draw_circle(Vector2(0,-5), 4, THREAD)
+				draw_colored_polygon(PackedVector2Array([Vector2(-4,-5),Vector2(0,-14),Vector2(4,-5)]), THREAD)
+
+func _arrival_button() -> Button:
+	var place: String = Text.START if start_origin == 0 else Text.BYAR[start_origin - 1]
+	var button := _knapp(Text.t("arrival_at", [place]), func(): visa_utseende(true))
+	button.name = "NewArrival"
+	button.flat = true
+	button.add_theme_font_size_override("font_size", _storlek(15))
+	button.add_theme_color_override("font_color", Color("f4d296"))
+	button.accessibility_description = Text.t("origin_rule")
+	button.tooltip_text = button.accessibility_description
+	return button
+
 func _starting_point(v: VBoxContainer) -> OptionButton:
 	var title := _text(Text.t("origin"), 21, Color("f4d296"), true)
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -356,23 +442,37 @@ func _starting_point(v: VBoxContainer) -> OptionButton:
 	var choice := OptionButton.new()
 	choice.name = "StartOrigin"
 	choice.accessibility_name = title.text
-	choice.accessibility_description = Text.t("origin_rule")
 	choice.custom_minimum_size.y = 44
 	choice.add_item("%s · %s" % [Text.START, Text.t("origin_neutral")], 0)
 	for i in Text.BYAR.size():
 		choice.add_item("%s · %s" % [Text.BYAR[i], spel.tabeller.regioner[i].folk[Text.EN]], i + 1)
 	choice.select(start_origin)
+	v.add_child(choice)
+	var flag := LandingPennant.new()
+	flag.custom_minimum_size = Vector2(52, 62)
+	flag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var rumour := _text("", 16, LJUS, true)
+	rumour.name = "LandingStory"
+	rumour.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	var row := _hrad([flag, rumour])
+	v.add_child(row)
+	var show_place := func(index: int):
+		flag.port = index
+		flag.queue_redraw()
+		rumour.text = Text.t("landing_%d" % index)
+		choice.accessibility_description = rumour.text + " " + Text.t("origin_rule")
+	show_place.call(start_origin)
 	choice.item_selected.connect(func(index: int):
 		start_origin = index
+		show_place.call(index)
 		Ljud.klick())
-	v.add_child(choice)
 	var note := _text(Text.t("origin_rule"), 15, Color(LJUS, 0.9))
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(note)
 	return choice
 
-# Samma nät och material som den spelade resenären. Inget extra spelobjekt.
-func visa_utseende() -> void:
+# Reuse the traveller mesh and material without creating a player.
+func visa_utseende(choose_home := false) -> void:
 	var v := _startpanel("utseende")
 	v.get_parent().custom_minimum_size.y = minf(720.0, size.y - 60.0)
 	v.add_theme_constant_override("separation", 9)
@@ -447,7 +547,8 @@ func visa_utseende() -> void:
 	back.focus_neighbor_top = back.get_path_to(origin)
 	var vald := Val.sjal()
 	valj.call(vald)
-	rad.get_child(vald).grab_focus()
+	if choose_home: origin.grab_focus()
+	else: rad.get_child(vald).grab_focus()
 
 func _utseende_klart() -> void:
 	Val.spara()
