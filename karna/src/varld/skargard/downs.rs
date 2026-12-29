@@ -32,7 +32,9 @@ pub(super) fn ridges(q: Vec2) -> f32 {
     let west = 32. * hill(-71., -47., 48., 57.)
         + 17. * hill(-42., -84., 41., 31.)
         + 21. * hill(-66., 51., 46., 40.);
-    let east = 14. * hill(84., -83., 61., 50.)
+    // The exposed outer rib rises behind the old summer watch.
+    let east = 17. * hill(115., -72., 14., 25.)
+        + 14. * hill(84., -83., 61., 50.)
         + 23. * hill(102., 47., 56., 55.)
         + 8. * hill(51., 73., 23., 38.);
     let saddle = 4.5 * hill(-70., 6., 53., 38.);
@@ -109,8 +111,30 @@ pub(super) const REFUGE: Vec2 = vec2(6., -111.);
 pub(super) const HEARTH: Vec2 = vec2(16., -109.);
 pub(super) const FIREWOOD: Vec2 = vec2(22., -110.);
 
+// The bleached wool road follows the eastern shoulder. A lower lane
+// cuts back to the old Fold rather than forcing a return over the crest.
+const BLEACHED: [Vec2; 8] = [
+    vec2(70., -18.),
+    vec2(86., -30.),
+    vec2(87., -48.),
+    vec2(85., -66.),
+    vec2(85., -83.),
+    vec2(75., -100.),
+    vec2(58., -107.),
+    vec2(39., -91.),
+];
+const LOW_LANE: [Vec2; 5] = [
+    vec2(85., -66.),
+    vec2(75., -58.),
+    vec2(66., -69.),
+    vec2(56., -78.),
+    vec2(45., -69.),
+];
+
 pub(super) fn surface(q: Vec2, height: f32) -> Mark {
-    let lane = DROVE.windows(2).any(|p| segavst(q, p[0], p[1]) < 2.1)
+    let lane = BLEACHED.windows(2).any(|p| segavst(q, p[0], p[1]) < 2.1)
+        || LOW_LANE.windows(2).any(|p| segavst(q, p[0], p[1]) < 1.8)
+        || DROVE.windows(2).any(|p| segavst(q, p[0], p[1]) < 2.1)
         || q.x < -24. && q.y > 0. && (LAMPLIGHT.windows(2).any(|p| segavst(q, p[0], p[1]) < 2.)
             || segavst(q, LAMPLIGHT[4], PEN) < 1.8)
         || segavst(q, Vec2::ZERO, vec2(23.5, 127.4)) < 2.7
@@ -229,7 +253,45 @@ pub(super) fn settlement(i: usize, mut put: impl FnMut(Objekt, f32, f32, f32)) {
         (Glodlok, -30., 43., 1.05),
         (Glodlok, -29., 25., 0.95),
         (Glodlok, -31., 8., 1.3),
+        // White Fleece: watch, drying shelters and the lower winter fold.
+        // Append after the old pen and pollards to preserve harvest IDs.
+        (Torn, 99., -77., 1.5),
+        (Hydda, 69., -85., 1.12),
+        (Stall, 64., -119., 1.1),
+        (Hydda, 47., -116., 1.05),
+        (Lager, 34., -118., 1.),
+        (Glodlok, 95., -45., 1.1),
+        (Glodlok, 87., -92., 1.2),
+        (Obelisk, 73., -111., 0.8),
+        (Sten, 116., -65., 2.1),
+        (Sten, 112., -55., 1.5),
+        (Fir, 98., -52., 1.4),
+        (Fir, 105., -53., 1.1),
+        (Fir, 94., -84., 1.25),
+        (Windfall, 78., -115., 1.1),
+        (Glodlok, 68., -96., 1.),
+        (Hydda, 64., -54., 1.),
+        (Fir, 55., -89., 1.1),
+        (Alder, 55., -56., 0.95),
     ] {
         put(sort, x, z, s);
+    }
+}
+
+#[test]
+fn white_fleece_roads_connect_and_stay_inside_the_shore() {
+    assert!(segavst(BLEACHED[0], DROVE[5], DROVE[6]) < 0.01);
+    assert_eq!(BLEACHED[BLEACHED.len() - 1], FOLD[7]);
+    assert_eq!(LOW_LANE[0], BLEACHED[3]);
+    assert_eq!(LOW_LANE[LOW_LANE.len() - 1], FOLD[8]);
+    for line in [&BLEACHED[..], &LOW_LANE[..]] {
+        for leg in line.windows(2) {
+            for i in 0..=32 {
+                let q = leg[0].lerp(leg[1], i as f32 / 32.);
+                assert!(super::strandradie(DOWNS, q) - q.length() > 20.);
+                assert!(BROOK.clearance(q) > 3.);
+                assert!(matches!(surface(q, super::o_relief(DOWNS, q)), Mark::Sten));
+            }
+        }
     }
 }

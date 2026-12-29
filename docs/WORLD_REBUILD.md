@@ -47,3 +47,5 @@ A successful route shows what the pilot did. Whether a traveller recognises a lo
 - [Tally Rest](WORLD_REBUILD_TALLY_REST.md)
 
 - [Pass 13 — The Long Rein](WORLD_REBUILD_PASS_13.md)
+
+- [White Fleece and the bleached wool road](WORLD_REBUILD_WHITE_FLEECE.md)

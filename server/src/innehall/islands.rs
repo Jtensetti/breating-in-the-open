@@ -13,6 +13,9 @@ const DOWNS: usize = 177;
 pub(super) fn night_keeper(key: u64) -> bool {
     key == id(DOWNS, 4)
 }
+pub(super) fn fleece_keeper(key: u64) -> bool {
+    key == id(DOWNS, 7)
+}
 
 // Natural spawns have bit 63 set. Cell spawns use bits 0..39 and 48.
 // Island and slot give a stable identity independent of the order cells load in.
@@ -312,6 +315,12 @@ fn routes(i: usize) -> &'static [Round] {
             yard.add(Sort::Folk, vec2(-87., 72.));
             yard.add(story.wildlife, vec2(-74., 68.));
             yard.add(story.wildlife, vec2(-58., 68.));
+            // Never assign the new voice to an older round if a site
+            // could not be placed. The new rounds are strictly appended.
+            if yard.routes.len() == 7 && yard.add(Sort::Folk, vec2(76., -83.)) {
+                yard.add(story.wildlife, vec2(61., -84.));
+                yard.add(story.wildlife, vec2(60., -112.));
+            }
         }
         if i == LOOM {
             for (x,z) in [

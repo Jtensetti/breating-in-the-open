@@ -8,6 +8,8 @@ const PEN: u64 = (1 << 63) | (1 << 54);
 pub(super) fn speaker(id: u64) -> Option<(&'static str, &'static str)> {
     if islands::night_keeper(id) {
         Some(("Nell", "downs_lamp"))
+    } else if islands::fleece_keeper(id) {
+        Some(("Mara Selvedge", "white_fleece"))
     } else if id == PEN {
         Some(("Hobb Flint", "lid_salt"))
     } else {
