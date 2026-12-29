@@ -88,7 +88,10 @@ pub struct Varldsvy {
     /// 0 låg, 1 mellan, 2 hög
     #[export] kvalitet: i32,
     #[export] sjal: i32,
+    // "calling" is the original wire silhouette. A craft pack is local,
+    // like the scarf. Neither of these fields records a pledge.
     #[export] calling: i32,
+    #[export] craft: i32,
     pibble_steg: Option<(Vec3, f32, f32)>,
     #[export] rackvidd: f32,
     grupper: HashMap<u32, Grupp>, obj_mesh: HashMap<(u8, u8), Gd<ArrayMesh>>, visade: HashMap<u64, Visad>, moln: Moln, partiklar: Option<(Grupp, Grupp)>, lampor: Vec<Gd<OmniLight3D>>,
@@ -102,7 +105,7 @@ fn json_heltal(v: serde_json::Value) -> serde_json::Value { use serde_json::Valu
 #[godot_api]
 impl INode3D for Varldsvy {
     fn init(base: Base<Node3D>) -> Self {
-        Varldsvy { base, s: None, varld: Rc::new(Varld::ny()), fabrik: None, brickor: HashMap::new(), bestallda: HashMap::new(), removed: Default::default(), mark_mat: None, vatten_mat: None, spring_mat: None, gras_mat: None, figur_mat: None, moln_mat: None, ljus_mat: None, varning_mat: None, is_mat: None, gras_mesh: None, kvalitet: 1, sjal: 0, calling: -1, pibble_steg: None, rackvidd: 1700.0,
+        Varldsvy { base, s: None, varld: Rc::new(Varld::ny()), fabrik: None, brickor: HashMap::new(), bestallda: HashMap::new(), removed: Default::default(), mark_mat: None, vatten_mat: None, spring_mat: None, gras_mat: None, figur_mat: None, moln_mat: None, ljus_mat: None, varning_mat: None, is_mat: None, gras_mesh: None, kvalitet: 1, sjal: 0, calling: -1, craft: -1, pibble_steg: None, rackvidd: 1700.0,
             grupper: HashMap::new(), obj_mesh: HashMap::new(), visade: HashMap::new(), moln: Moln::default(), partiklar: None, lampor: vec![], varning: None, faltyta: None, isyta: None, falt_sum: 0, rumsrot: None, rumsmall: -1, vaggar: vec![], statiska: vec![],
             ack: 0.0, forra: START, nu: START, mjukfel: Vec3::ZERO, jag: Default::default(), sista_yaw: 0.0, hander: VarArray::new(), mer_json: GString::new(), varld_json: GString::new(), mer_ny: false, varld_ny: false, varld_forra: None, hjarna: None, tid: 0.0, steg_ljud: 0.0, antal_figurer: 0, sista_ind: Default::default(), forra_lage: Lage::Mark }
     }
@@ -348,7 +351,7 @@ impl Varldsvy {
     #[func] fn zon(&self) -> i32 { let i = self.s.as_ref().is_some_and(|s| s.mall.is_some()); karna::strid::zon(i as u32, self.jag.kropp.pos) as i32 }
     #[func] fn region(&self) -> i32 { let p = self.jag.kropp.pos; region_vid(vec2(p.x, p.z)).map_or(-1, |r| r as i32) }
     /// Samma resenär i namnvalet och i den spelade världen.
-    #[func] fn provfigur(&self) -> Gd<ArrayMesh> { rita::nat(&kit::nat(kit::appearance_key(self.calling, 0)).unwrap()) }
+    #[func] fn provfigur(&self) -> Gd<ArrayMesh> { rita::nat(&kit::nat(kit::traveller_key(self.calling, self.craft)).unwrap()) }
     /// Alla figurer uppställda, för granskning.
     #[func] fn galleri(&mut self, p: Vector3) {
         if self.s.is_some() { return; }
@@ -678,7 +681,7 @@ impl Varldsvy {
         if d > mellan * mellan { 2000 } else if d > nara * nara { 1000 } else { 0 }
     }
     #[allow(clippy::too_many_arguments)]
-    fn person(&mut self, id: u64, p: Vec3, yaw: f32, folk: usize, drakt: u16, vapen: u16, pose: f32, fas: f32, gang: f32, fl: f32, lage: Lage, rider: Option<Sort>, appearance: Option<(i32, i32)>, bar: bool, val: Option<(u8, bool)>) {
+    fn person(&mut self, id: u64, p: Vec3, yaw: f32, folk: usize, drakt: u16, vapen: u16, pose: f32, fas: f32, gang: f32, fl: f32, lage: Lage, rider: Option<Sort>, appearance: Option<(i32, i32, i32)>, bar: bool, val: Option<(u8, bool)>) {
         let f = farg(FOLKFARG[folk.min(4)]); let slump = (id.wrapping_mul(0x9E3779B97F4A7C15) >> 40) as f32 / 16777216.0;
         let farg = [f[0], f[1], f[2], slump];
         let lod = self.fjarr(p);
@@ -689,7 +692,7 @@ impl Varldsvy {
         let grip = val.filter(|(nr,_)| fri && (1..=5).contains(nr) && matches!(hand, 0 | 7 | 8));
         let hand = if last { 9 } else if grip.is_some() && hand == 0 { 11 }
             else if grip.is_none() && matches!(hand,7 | 8) { 0 } else { hand };
-        let (sjal, calling) = appearance.unwrap_or((0, -1));
+        let (sjal, ancestry, craft) = appearance.unwrap_or((0, -1, -1));
         let egen = [fas + 8. * sjal.clamp(0, 3) as f32, gang, pose, fl % 64. + 64. * hand as f32];
         let (d, dn) = Sak(drakt).utr().map_or((0, 0), |u| (u.0 as u32 + 1, u.2 as u32)); let (v, vn) = Sak(vapen).utr().map_or((0, 0), |u| (u.0 as u32 + 1, u.2 as u32));
         let mut q = p;
@@ -699,7 +702,12 @@ impl Varldsvy {
         // Keep the same silhouette across distance bands. The far rig
         // shares one mesh across all three tiers of the same outfit.
         let outfit = d * 3 + if lod == 2000 { 0 } else { dn };
-        self.grupp(lod + kit::appearance_key(calling, outfit)).lagg(q, yaw, 1.0, farg, egen);
+        let key = if outfit == 0 && lod == 0 {
+            kit::traveller_key(ancestry, craft)
+        } else {
+            lod + kit::appearance_key(ancestry, outfit)
+        };
+        self.grupp(key).lagg(q, yaw, 1.0, farg, egen);
         if let Some((nr, fylld)) = grip {
             self.grupp(verktyg::nyckel(lod, nr, fylld)).lagg(q, yaw, 1., farg, egen);
         } else if fri && lage != Lage::Sim && hand != 6 && (!tom || v > 0) {
@@ -788,8 +796,8 @@ impl Varldsvy {
             let bar = s.back.as_ref().is_some_and(|b| b.bar_sten(id));
             let fl = if self.dra(s.mote.as_ref(), id, p, yaw) { 640. + fl % 64. } else { fl };
             match so {
-                Sort::Spelare | Sort::Foljare => self.person(id, p, yaw, folk, dr, va, egen, fas, gang, fl, lage, ri, Some((0, g.look.calling())), bar, val),
-                Sort::Vakt => self.person(id, p, yaw, folk, Sak::rustning(0, 0, 0).0, Sak::rustning(2, 1, 0).0, egen, fas, gang, fl, lage, None, None, false, None),
+                Sort::Spelare | Sort::Foljare => self.person(id, p, yaw, folk, dr, va, egen, fas, gang, fl, lage, ri, Some((0, g.look.calling(), -1)), bar, val),
+                Sort::Vakt => self.person(id, p, yaw, folk, Sak::rustning(0, 0, 0).0, Sak::rustning(2, 1, 0).0, egen, fas, gang, fl, lage, None, Some((0, kit::species(id), -1)), false, None),
                 Sort::Ledare if let Some(key) = kit::invanare(&g.ser.namn) => {
                     self.grupp(key).lagg(p,yaw,1.,[1.,1.,1.,(id % 89) as f32 / 89.],[fas,gang,egen,fl]);
                 }
@@ -832,7 +840,7 @@ impl Varldsvy {
             let (yaw, fas, gang, dold) = (u.yaw, u.fas, u.gang, u.dold); self.sista_yaw = yaw;
             let (dr, va) = (s.mer.drakt.map_or(0, |d| d.0), s.mer.vapen.map_or(0, |d| d.0)); let folk = if s.mer.valt { s.mer.folk as usize } else { 4 };
             let fl = if !dold && self.dra(s.mote.as_ref(), s.id, p, yaw) { 640. + fl % 64. } else { fl };
-            if !dold { self.person(s.id, p, yaw, folk, dr, va, pose, fas, gang, fl, lage, j.rider, Some((self.sjal, self.calling)), s.back.as_ref().is_some_and(|b| b.bar_sten(s.id)), Some((nr, fylld))); }
+            if !dold { self.person(s.id, p, yaw, folk, dr, va, pose, fas, gang, fl, lage, j.rider, Some((self.sjal, self.calling, self.craft)), s.back.as_ref().is_some_and(|b| b.bar_sten(s.id)), Some((nr, fylld))); }
             if j.st.brand > 0.0 { self.moln.eld(p + Vec3::Y * 0.8, 0.3); }
             // Fotsteg, landning och damm
             if j.kropp.duns > 7.0 && self.forra_lage != Lage::Mark { self.ljud("landar", p); for _ in 0..8 { self.moln.damm(p, 0xc8b898); } }

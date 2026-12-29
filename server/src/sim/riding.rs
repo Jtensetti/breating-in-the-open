@@ -51,7 +51,7 @@ fn facing(yaw: f32) -> Vec2 {
     vec2(yaw.sin(), yaw.cos())
 }
 
-fn posture(s: &Spoke) -> Lage {
+pub(super) fn posture(s: &Spoke) -> Lage {
     Lage::fran((s.flaggor >> bitar::LAGE & 7) as u8)
 }
 
@@ -89,11 +89,17 @@ impl Sim {
             let d = h.pos - e.k.pos;
             if d.length_squared() >= nearest { return; }
             let side = vec2(d.x, d.z).normalize_or_zero();
-            if h.quiet {
-                if side.dot(facing(e.yaw)) < -0.35 { stalking = true; }
-            } else if self.med(e.rum, e.k.pos, |o| {
+            if h.quiet && (e.sort != Sort::Vindlopare || stalking || side.dot(facing(e.yaw)) >= -0.35) {
+                return;
+            }
+            if !self.med(e.rum, e.k.pos, |o| {
                 o.fri_sikt(e.k.pos + Vec3::Y, h.pos + Vec3::Y)
             }) {
+                return;
+            }
+            if h.quiet {
+                stalking = true;
+            } else {
                 nearest = d.length_squared();
                 noise = Some((h.id, side));
             }
@@ -788,6 +794,45 @@ mod tests {
                 .iter()
                 .any(|(_, m)| matches!(m,TillKlient::Sag{nyckel,..} if nyckel=="ride_rush"))
         );
+    }
+
+    #[test]
+    fn a_partition_hides_runners_but_not_a_second_runner_in_the_open() {
+        for sort in [Sort::Ragbock, Sort::Flotare, Sort::Vindlopare] {
+            let mut sim = herd(sort, &[-2. * Vec3::Z]);
+            let mut animal = sim.ta_bort(100).unwrap();
+            sim.v[0].ind.knappar = knapp::SPRING;
+            sim.lagg_till(Varelse::ny(101, Sort::Ranka, 0, pos(&sim, 1599.)));
+            sim.bygg_syn();
+            sim.tank_mob(&mut animal);
+            // Ordinary wandering is allowed, fleeing is not.
+            assert!(animal.ind.dir.length() < 0.4, "{sort:?}");
+            assert!(!heard(&sim, 1, "ride_spooked"));
+
+            let mut runner = player(2, pos(&sim, 1603.));
+            runner.ind.knappar = knapp::SPRING;
+            sim.lagg_till(runner);
+            sim.bygg_syn();
+            sim.tank_mob(&mut animal);
+            assert!(animal.ind.dir.y < -0.9, "{sort:?}");
+        }
+    }
+
+    #[test]
+    fn stalking_through_a_partition_cannot_slow_a_skerrick() {
+        let mut sim = herd(Sort::Vindlopare, &[-2. * Vec3::Z]);
+        let mut bird = sim.ta_bort(100).unwrap();
+        bird.ind.dir = Vec2::Y * 0.46;
+        sim.v[0].ind.dir = Vec2::Y;
+        sim.v[0].ind.knappar = knapp::WALK;
+        sim.lagg_till(Varelse::ny(101, Sort::Ranka, 0, pos(&sim, 1599.)));
+        sim.bygg_syn();
+        assert!(!sim.read_approach(&mut bird, true));
+        assert_eq!(bird.ind.dir, Vec2::Y * 0.46);
+        sim.ta_bort(101);
+        sim.bygg_syn();
+        assert!(sim.read_approach(&mut bird, true));
+        assert!((bird.ind.dir.y - 0.1).abs() < 0.001);
     }
 
     #[test]

@@ -984,6 +984,25 @@ impl Sim {
         }
     }
 
+    /// Surveyed scouts keep pursuing a known opponent. Each new traveller
+    /// has to give themselves away, even if a companion started the fight.
+    pub(crate) fn scout_notices(&self, scout: &Varelse, visitor: &Spoke) -> bool {
+        if scout.mal == visitor.id || !matches!(visitor.sort, Sort::Spelare | Sort::Foljare) {
+            return true;
+        }
+        let p = scout.k.pos;
+        let delta = vec2(visitor.pos.x - p.x, visitor.pos.z - p.z);
+        // A quiet walker can pass behind the patrol, but not within reach.
+        // Swimming and gliding have their own quiet mount approaches.
+        if visitor.quiet && riding::posture(visitor) == Lage::Mark
+            && delta.length_squared() > 3.5 * 3.5
+            && delta.dot(vec2(scout.yaw.sin(), scout.yaw.cos())) < 0.
+        {
+            return false;
+        }
+        self.med(scout.rum, p, |o| o.fri_sikt(p + Vec3::Y * 1.6, visitor.pos + Vec3::Y * 1.2))
+    }
+
     fn tank_mob(&mut self, e: &mut Varelse) {
         let routed = crate::innehall::islands::steer(self, e);
         if self.read_approach(e, routed) || routed { return; }
@@ -998,6 +1017,7 @@ impl Sim {
         let mut larm = false;
         if !matches!(d.hjarna, Hjarna::Ingen) {
             let syn = if e.vakt > 0.0 { d.syn * 1.8 } else { d.syn };
+            let scout = d.lag == Lag::Kvav && crate::innehall::islands::on_round(e);
             let mut kand = vec![];
             self.nara(e.rum, p, syn, |x| {
                 if x.s.id == e.id || x.s.hp <= 0.0 || x.s.sort.def().fast { return; }
@@ -1005,7 +1025,8 @@ impl Sim {
                 if dd > syn { return; }
                 if e.id == firebox::WIDOW && !firebox::in_range(e, x.s.pos) { return; }
                 let ok = match (e.stat.lag, x.s.stat.lag) {
-                    (Lag::Kvav, Lag::Folk(_)) => x.s.sort != Sort::Ledare,
+                    (Lag::Kvav, Lag::Folk(_)) => x.s.sort != Sort::Ledare
+                        && (!scout || self.scout_notices(e, &x.s)),
                     (Lag::Folk(_), Lag::Kvav) => d.hjarna == Hjarna::Jagar,
                     (Lag::Folk(_), Lag::Folk(_)) => d.hjarna == Hjarna::Jagar && fiender(e.stat.lag, e.stat.part.as_ref(), x.s.stat.lag, x.s.stat.part.as_ref(), if z == Zon::Fred { Zon::Ytan } else { z }, &self.par),
                     (Lag::Vild, Lag::Folk(_)) => true,
@@ -1033,6 +1054,7 @@ impl Sim {
                     if d.lag == Lag::Vild && let Some(k) = kand.iter().find(|k| {
                         e.vakt > 0. || k.0 < 5. && e.agare == 0
                             && self.syn_av(k.2).is_some_and(|x| !x.s.quiet)
+                            && self.med(e.rum, p, |o| o.fri_sikt(p + Vec3::Y, k.1 + Vec3::Y))
                     }) {
                         e.ind.dir = vec2(p.x - k.1.x, p.z - k.1.z).normalize_or(Vec2::X);
                         if e.vakt > 0. { e.ind.knappar |= knapp::SPRING; }

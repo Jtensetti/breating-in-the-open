@@ -283,8 +283,9 @@ func _check_name(field: LineEdit) -> bool:
 
 func _apply_appearance() -> void:
 	if spel.varld.has_method("provfigur"):
+		Val.choose_ancestry(Val.ancestry())
 		Val.choose_calling(Val.calling())
-		spel.varld.set("calling", Val.calling())
+		_preview_profile()
 		Val.byt_sjal(Val.sjal())
 		spel.varld.set("sjal", Val.sjal())
 
@@ -322,7 +323,7 @@ func visa_huvud() -> void:
 	v.add_child(val)
 	var skapare: bool = spel.varld.has_method("provfigur")
 	if skapare:
-		spel.varld.set("calling", Val.calling())
+		_preview_profile()
 		spel.varld.set("sjal", Val.sjal())
 		var utseende := _knapp(Text.t("utseende"), visa_utseende)
 		utseende.tooltip_text = Text.t("appearance_hint")
@@ -485,20 +486,29 @@ func _starting_point(v: VBoxContainer) -> OptionButton:
 	return choice
 
 # Reuse the traveller mesh and material without creating a player.
+func _preview_profile() -> void:
+	# The network's existing calling field describes the body only.
+	spel.varld.set("calling", Val.ancestry())
+	spel.varld.set("craft", Val.calling())
+
+func _profile_choice(kind: String, key: String, value: int) -> OptionButton:
+	var option := OptionButton.new()
+	option.name = kind
+	option.accessibility_name = Text.t(key)
+	option.custom_minimum_size.y = 44
+	option.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for i in 5:
+		option.add_item(Text.t("%s_%d" % [key, i]))
+	option.select(value + 1)
+	return option
+
 func visa_utseende(choose_home := false) -> void:
 	var v := _startpanel("utseende")
 	v.get_parent().custom_minimum_size.y = minf(720.0, size.y - 60.0)
 	v.add_theme_constant_override("separation", 7)
-	var choice := OptionButton.new()
-	choice.name = "Calling"
-	choice.accessibility_name = Text.t("calling")
-	choice.allow_reselect = true
-	choice.custom_minimum_size.y = 44
-	choice.add_item(Text.t("calling_0"))
-	for i in Text.BYAR.size():
-		choice.add_item("%s · %s" % [spel.tabeller.regioner[i].folk[Text.EN], Text.t("calling_%d" % (i + 1))])
-	choice.select(Val.calling() + 1)
-	v.add_child(choice)
+	var ancestry := _profile_choice("Ancestry", "ancestry", Val.ancestry())
+	var choice := _profile_choice("Calling", "calling", Val.calling())
+	v.add_child(_hrad([ancestry, choice]))
 	var story := _text("", 15, Color("f4d296"))
 	story.name = "CallingStory"
 	story.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -516,7 +526,7 @@ func visa_utseende(choose_home := false) -> void:
 	mm.use_colors = true
 	mm.use_custom_data = true
 	var show_calling := func(index: int):
-		spel.varld.set("calling", index - 1)
+		_preview_profile()
 		mm.mesh = spel.varld.call("provfigur")
 		story.text = Text.t("calling_story_%d" % index)
 		choice.accessibility_description = story.text + " " + Text.t("origin_rule")
@@ -570,13 +580,12 @@ func visa_utseende(choose_home := false) -> void:
 		b.custom_minimum_size = Vector2(48, 48)
 		rad.add_child(b)
 	var origin := _starting_point(v)
-	# Only an explicit preset pick suggests a home. Reviewing an existing
-	# appearance never resets a manual landing or sends a pledge.
+	ancestry.item_selected.connect(func(index: int):
+		Val.choose_ancestry(index - 1)
+		show_calling.call(choice.selected))
 	choice.item_selected.connect(func(index: int):
 		Val.choose_calling(index - 1)
-		show_calling.call(index)
-		origin.select(index)
-		origin.item_selected.emit(index))
+		show_calling.call(index))
 	var back := _framtradande(_knapp(Text.t("tillbaka"), _utseende_klart))
 	v.add_child(back)
 	for swatch in rad.get_children():
@@ -586,7 +595,7 @@ func visa_utseende(choose_home := false) -> void:
 	var vald := Val.sjal()
 	valj.call(vald)
 	if choose_home: origin.grab_focus()
-	else: choice.grab_focus()
+	else: ancestry.grab_focus()
 
 func _utseende_klart() -> void:
 	Val.spara()

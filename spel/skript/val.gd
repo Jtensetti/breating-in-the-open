@@ -3,7 +3,7 @@ extends Node
 
 signal andrat
 const FIL := "user://installningar.cfg"
-var v := {"volym": 0.8, "musik": 0.6, "kanslighet": 1.0, "vand_y": false, "grafik": 1, "sikt": 1, "helskarm": false, "vsync": true, "textstorlek": 1.0, "mindre_rorelse": false, "rorelseoskarpa": 0.0, "farger": false, "vaxla_spring": false, "vaxla_parera": false, "visa_natlage": false, "visa_rad": false, "sjal": 0, "sjalar": {}, "callings": {}, "namn": "", "adress": "127.0.0.1:7777"}
+var v := {"volym": 0.8, "musik": 0.6, "kanslighet": 1.0, "vand_y": false, "grafik": 1, "sikt": 1, "helskarm": false, "vsync": true, "textstorlek": 1.0, "mindre_rorelse": false, "rorelseoskarpa": 0.0, "farger": false, "vaxla_spring": false, "vaxla_parera": false, "visa_natlage": false, "visa_rad": false, "sjal": 0, "sjalar": {}, "callings": {}, "ancestries": {}, "namn": "", "adress": "127.0.0.1:7777"}
 var kontroll := false   # senaste inmatningen kom från handkontroll
 
 const HANDLINGAR := ["fram", "bak", "vanster", "hoger", "hopp", "spring", "walk", "slag", "hamta", "bruka", "parera", "rulla", "anvand", "byt", "surf", "vissla", "ata", "vaska", "karta", "chatt", "meny", "titta_v", "titta_h", "titta_u", "titta_n"]
@@ -66,6 +66,21 @@ func byt_sjal(i: int) -> void:
 # A pre-name choice belongs to the next new traveller. It cannot change a
 # saved profile and is consumed when the player commits a valid name.
 var _pending_calling := -1
+var _pending_ancestry := -1
+
+# Old profiles paired one craft with one body. Migrate once before edits.
+func ancestry() -> int:
+	if v.namn.is_empty(): return _pending_ancestry
+	var id = v.ancestries.get(v.namn.to_lower(), v.callings.get(v.namn.to_lower(), _pending_ancestry))
+	return id if id is int and id >= 0 and id < 4 else -1
+
+func choose_ancestry(id: int) -> void:
+	if id < -1 or id >= 4: return
+	if v.namn.is_empty():
+		_pending_ancestry = id
+	else:
+		v.ancestries[v.namn.to_lower()] = id
+		_pending_ancestry = -1
 
 func calling() -> int:
 	var id = v.callings.get(v.namn.to_lower(), _pending_calling)
@@ -76,6 +91,8 @@ func choose_calling(id: int) -> void:
 	if v.namn == "":
 		_pending_calling = id
 	else:
+		if not v.ancestries.has(v.namn.to_lower()):
+			choose_ancestry(ancestry())
 		v.callings[v.namn.to_lower()] = id
 		_pending_calling = -1
 

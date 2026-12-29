@@ -2,7 +2,7 @@
 //! All share the rig, joints and grips of the role outfits. The trade must
 //! read in the silhouette without colour. Tools are objects in the hand or
 //! on the back. No flame or glow ever appears in an empty hand.
-use super::{ARMBAGE, AXEL, BRONS, GREPP, PALS, VAV, sida};
+use super::{ARMBAGE, AXEL, BRONS, GREPP, PALS, VAV, callings, sida};
 use crate::bygg::{B, GLOD, HAR, HUD, M4, Nat, RAK, TYG};
 use karna::{Vec3, vec3};
 use std::f32::consts::TAU;
@@ -10,10 +10,14 @@ use std::f32::consts::TAU;
 mod underfold;
 mod wards;
 
-/// First key. The villagers follow the craftspeople in the same series.
+/// Named figures keep their keys. Put the expanded civilian range below
+/// them so it cannot collide with foundry equipment at 950 and above.
 pub const FORSTA: u32 = 800;
 const TRAVELLERS: usize = 12;
-const BYBOR: u32 = (TRAVELLERS + wards::COUNT) as u32;
+const OUTFITS: usize = TRAVELLERS + wards::COUNT;
+const SPECIES: usize = 1 + callings::COAT.len();
+const BYBOR: u32 = (OUTFITS * SPECIES) as u32;
+const CIVILIANS: u32 = FORSTA - BYBOR;
 
 /// Exactly the names in karna::uppdrag, in numerical order from 6.
 /// The second value is the figure's scale. The joints scale with it.
@@ -66,24 +70,38 @@ pub fn namngiven(namn: &str) -> Option<(u32, f32)> {
     Some((FORSTA + i as u32, NAMN[i].1))
 }
 
-/// Choose a local work outfit or one of the neutral travel sets.
+/// Same profiles as appearance_key: human (-1), ram, fin, owl and jackal.
+/// The low nibble numbers neighbours within a cell or road party. Rotate
+/// each lineup by its site so repeated slots get different faces, independent
+/// of the three trades, the person's allegiance and their current position.
+pub fn species(id: u64) -> i32 {
+    let site = (id >> 4).wrapping_mul(0x9E37_79B9_7F4A_7C15) >> 56;
+    ((site + (id & 15)) % SPECIES as u64) as i32 - 1
+}
+
+/// One cached mesh for each pairing of body and civilian outfit.
 pub fn bybo(id: u64, people: usize, arrival: Vec3) -> (u32, f32) {
-    let nyckel = FORSTA + NAMN.len() as u32 + wards::outfit(id, people, arrival) as u32;
+    let slot = (species(id) + 1) as usize * OUTFITS + wards::outfit(id, people, arrival);
+    let nyckel = CIVILIANS + slot as u32;
     (nyckel, 0.94 + (id / 5 % 11) as f32 * 0.01)
 }
 
 pub fn nat(k: u32, fjarran: bool) -> Option<Nat> {
-    let i = k.checked_sub(FORSTA)? as usize;
+    let i = k.checked_sub(CIVILIANS)? as usize;
     let mut f = F {
         b: B::ny(),
         fin: !fjarran,
     };
-    if i < NAMN.len() {
-        f.hantverkare(i);
-    } else if i < NAMN.len() + TRAVELLERS {
-        f.bybo(i - NAMN.len());
-    } else if i < NAMN.len() + BYBOR as usize {
-        f.local_crew(i - NAMN.len() - TRAVELLERS);
+    if k < FORSTA {
+        let profile = (i / OUTFITS).checked_sub(1);
+        let outfit = i % OUTFITS;
+        if outfit < TRAVELLERS {
+            f.bybo(outfit, profile);
+        } else {
+            f.local_crew(outfit - TRAVELLERS, profile);
+        }
+    } else if k < FORSTA + NAMN.len() as u32 {
+        f.hantverkare((k - FORSTA) as usize);
     } else {
         return None;
     }
@@ -109,6 +127,7 @@ struct Kropp {
     har: u32,
     /// Let the shader pick skin and hair per person. Villagers only.
     blandad: bool,
+    team_belt: bool,
     frisyr: Frisyr,
     skagg: bool,
     rock: u32,
@@ -127,6 +146,7 @@ const BAS: Kropp = Kropp {
     hud: 0xc6754b,
     har: 0x30222b,
     blandad: false,
+    team_belt: false,
     frisyr: Kort,
     skagg: false,
     rock: 0x8a6a48,
@@ -234,7 +254,7 @@ impl F {
         );
         self.svarv(
             k.balte,
-            if k.blandad { TYG } else { VAV },
+            if k.team_belt { TYG } else { VAV },
             Vec3::ZERO,
             &[(0.90, 0.84 * b + 0.012), (0.965, 0.84 * b + 0.012)],
             0.74,
@@ -2394,11 +2414,23 @@ impl F {
         }
     }
 
-    fn bybo(&mut self, i: usize) {
+    fn resident(&mut self, mut k: Kropp, profile: Option<usize>) {
+        if let Some(id) = profile {
+            k.hud = callings::COAT[id];
+            self.body(&k);
+            // Use the middle silhouette up close to leave room for tools.
+            callings::dress(&mut self.b, id, false, if self.fin { 1 } else { 2 });
+        } else {
+            k.blandad = true;
+            self.kropp(&k);
+        }
+    }
+
+    fn bybo(&mut self, i: usize, profile: Option<usize>) {
         // Five hairstyles, four garments and three loads meet in new pairs.
         // The belt takes the people's colour. Skin and hair vary per person.
         let k = Kropp {
-            blandad: true,
+            team_belt: true,
             frisyr: [Kort, Knut, Lang, Lockar, Flata][i % 5],
             rock: [
                 0xa9573a, 0x587b72, 0xd2b06a, 0x695873, 0x7d8b50, 0x476a87, 0xc0845e, 0x7f4650,
@@ -2413,13 +2445,18 @@ impl F {
             bara: i % 5 == 3,
             ..BAS
         };
-        self.kropp(&k);
+        self.resident(k, profile);
+        // Cut the brim and kerchief above the eyes of the taller profiles.
+        if profile.is_some() && matches!(i % 4, 0 | 2) {
+            self.b.m = M4::flytt(Vec3::Y * 0.065);
+        }
         match i % 4 {
             0 => self.hatt(0xd9b86d, 0x765039, 0.21, 0.085),
             1 => self.halsduk([0xd9883b, 0x3f8190, 0xa94c4b][i / 4]),
             2 => self.sjalett([0x47758b, 0xc56b3d, 0xe0c77f][i / 4]),
             _ => self.krage([0x4e5c49, 0x74513f, 0x566a83][i / 4], 1.2, 0.285),
         }
+        self.b.m = M4::ETT;
         match i % 3 {
             0 => {
                 // Rolled blanket above a small pack.
@@ -2503,6 +2540,38 @@ mod tests {
     }
 
     #[test]
+    fn civilian_faces_change_without_changing_their_kit() {
+        for distant in [false, true] {
+            for outfit in 0..OUTFITS {
+                let mut heads = HashSet::new();
+                let mut kit = None;
+                for profile in 0..SPECIES {
+                    let key = CIVILIANS + (profile * OUTFITS + outfit) as u32;
+                    let mesh = nat(key, distant).unwrap();
+                    assert_eq!(mesh.uv.iter().any(|u| u[1] == HUD), profile == 0);
+                    assert_eq!(mesh.uv.iter().any(|u| u[1] == TYG), outfit < TRAVELLERS);
+                    let mut head = Vec::new();
+                    let mut body = Vec::new();
+                    for (&p, &[joint, surface]) in mesh.p.iter().zip(&mesh.uv) {
+                        if joint == 25. {
+                            head.push(p.to_array().map(f32::to_bits));
+                        } else if joint != 27. || surface != RAK {
+                            // Exclude the jackal tail but keep the swinging cloth hem.
+                            body.push((p, joint));
+                        }
+                    }
+                    assert!(heads.insert(head), "duplicate profile for outfit {outfit}");
+                    if let Some(reference) = &kit {
+                        assert!(reference == &body, "kit changed at key {key}");
+                    } else {
+                        kit = Some(body);
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
     fn underfold_tools_stay_in_the_right_hands_at_both_distances() {
         for (name, bone, reach) in [
             ("Iris Spool", 33., 0.8),
@@ -2536,10 +2605,10 @@ mod tests {
 
     #[test]
     fn hantverkarnas_geometri() {
-        let antal = NAMN.len() as u32 + BYBOR;
+        let end = FORSTA + NAMN.len() as u32;
         for (lod, budget) in [(0, 3200), (2000, 900)] {
             let mut former = HashSet::new();
-            for k in FORSTA..FORSTA + antal {
+            for k in CIVILIANS..end {
                 let n = super::super::nat(lod + k).unwrap();
                 let tri = n.p.len() / 3;
                 assert!(n.p.len() % 3 == 0 && tri > 100 && tri <= budget, "{k}: {tri}");
@@ -2559,19 +2628,20 @@ mod tests {
                 assert!(min.y > -0.02, "{k}: through the ground {min}");
                 assert!(max.y > 1.65 && max.y < 2.5, "{k}: height {max}");
                 assert!(min.x > -1.1 && max.x < 1.1 && min.z > -0.7 && max.z < 0.85);
-                // Different outer bounds do not prove good design, but they
-                // catch names that share a mesh by mistake.
-                let form = [min, max].map(|v| (v * 1000.).as_ivec3().to_array());
-                assert!(former.insert((form, tri)), "{k} has no shape of its own");
+                // A tool or pack can set the same bounds on several profiles.
+                // Check the actual shapes, even when triangle counts also match.
+                let shape: Vec<_> = n.p.iter().map(|p| p.to_array().map(f32::to_bits)).collect();
+                assert!(former.insert(shape), "{k} has no shape of its own");
             }
         }
-        assert!(super::super::nat(FORSTA + antal).is_none());
+        assert!(super::super::nat(CIVILIANS - 1).is_none());
+        assert!(super::super::nat(end).is_none());
     }
 
     /// Every figure, new or old, keeps both hands on the shared grips.
     #[test]
     fn all_figures_share_the_grips() {
-        for k in FORSTA..FORSTA + NAMN.len() as u32 + BYBOR {
+        for k in CIVILIANS..FORSTA + NAMN.len() as u32 {
             for lod in [0, 2000] {
                 let n = super::super::nat(lod + k).unwrap();
                 for (ben, s) in [(33., 1.), (34., -1.)] {

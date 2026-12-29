@@ -464,6 +464,9 @@ pub(crate) fn casting_voice(id: u64, clapper: Option<bool>) -> Option<(String, &
         return None;
     }
     let key = (id as usize & 0xffff) >> 4;
+    if let Some(voice) = lanes::quay_voice(key, id & 15) {
+        return Some((name(id)?, voice));
+    }
     if (commons::FOLD..commons::FOLD + YTTRE.len()).contains(&key) && id & 15 == 0 {
         return Some((name(id)?, wards::district(key - commons::FOLD).saying));
     }
@@ -571,10 +574,11 @@ pub(super) fn react(sim: &Sim, e: &Varelse) -> bool {
     let sight = e.sort.def().syn;
     let mut alert = false;
     sim.nara(0, e.k.pos, sight, |x| {
-        if matches!(x.s.stat.lag, Lag::Folk(_))
+        if !alert && matches!(x.s.stat.lag, Lag::Folk(_))
             && x.s.sort != Ledare
             && x.s.hp > 0.
             && x.s.pos.distance_squared(e.k.pos) <= sight * sight
+            && sim.scout_notices(e, &x.s)
         {
             alert = true;
         }
@@ -836,6 +840,77 @@ mod tests {
                 }
                 assert!(sim.v[1].ind.dir.dot(along) > 0.6, "no flight from {button}");
             }
+        }
+    }
+
+    #[test]
+    fn scouts_notice_close_steps_and_noise_but_cannot_see_through_cover() {
+        use karna::kropp::knapp;
+        let mut sim = Sim::ny(1);
+        let p = vec3(0., sim.varld.hojd(0., 1600., false), 1600.);
+        let guard = Varelse::ny(100, Kvaving, 0, p);
+        let mut walker = Varelse::ny(1, Spelare, 0, p - Vec3::Z * 5.);
+        walker.ind.knappar = knapp::WALK;
+        walker.ind.dir = Vec2::Y;
+        sim.lagg_till(walker);
+        sim.bygg_syn();
+        assert!(!react(&sim, &guard));
+        sim.v[0].k.pos = p + Vec3::Z * 5.;
+        sim.bygg_syn();
+        assert!(react(&sim, &guard));
+        sim.v[0].k.pos = p - Vec3::Z * 3.;
+        sim.bygg_syn();
+        assert!(react(&sim, &guard));
+        sim.v[0].k.pos = p - Vec3::Z * 5.;
+        // The walk button alone must not silence a moving runner.
+        sim.v[0].k.vel = Vec3::Z * 4.;
+        sim.bygg_syn();
+        assert!(react(&sim, &guard));
+        sim.lagg_till(Varelse::ny(101, Ranka, 0, p - Vec3::Z * 2.));
+        sim.bygg_syn();
+        assert!(!react(&sim, &guard));
+    }
+
+    #[test]
+    fn a_scout_chases_the_runner_without_exposing_a_nearer_walker() {
+        use crate::sim::Sp;
+        use karna::kropp::knapp;
+        // Bring a real patrol identity to the same clear road as the control.
+        let id = (0..12).flat_map(|i| (96..=98).map(move |j| 128 * i + j))
+            .find_map(|key| {
+                let site = atlas().sites.get(&key)?;
+                let &(slot, _) = site.rounds().first()?;
+                Some(ROAD | (key as u64) << 4 | slot as u64)
+            }).unwrap();
+        for (guard, expected) in [(id, 2), (100, 1)] {
+            let mut sim = Sim::ny(1);
+            let p = vec3(0., sim.varld.hojd(0., 1600., false), 1600.);
+            sim.lagg_till(Varelse::ny(guard, Kvaving, 0, p));
+            for (who, z, button) in [(1, 1595., knapp::WALK), (2, 1612., knapp::SPRING)] {
+                let feet = vec3(0., sim.varld.hojd(0., z, false), z);
+                let mut player = Varelse::ny(who, Spelare, 0, feet);
+                player.sp = Some(Box::new(Sp::ny(Default::default(), 1, 1, 1)));
+                player.nystat(sim.tid);
+                player.ind.knappar = button;
+                player.ind.dir = Vec2::Y;
+                sim.lagg_till(player);
+            }
+            for _ in 0..6 {
+                sim.steg();
+            }
+            assert_eq!(sim.v[0].mal, expected);
+            if guard != id { continue; }
+            // Turning away from an already identified opponent does not
+            // end pursuit when the runner slows down.
+            sim.ta_bort(1);
+            sim.v[1].ind.knappar = knapp::WALK;
+            sim.v[1].k.vel = Vec3::ZERO;
+            sim.steg();
+            sim.steg();
+            // Mob zero evaluates its next target on the third tick.
+            sim.v[0].yaw = std::f32::consts::PI;
+            sim.steg();
+            assert_eq!(sim.v[0].mal, 2);
         }
     }
 

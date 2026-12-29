@@ -8,8 +8,8 @@ use serde_json::Value;
 
 mod callings;
 mod hantverkare;
-pub use callings::appearance_key;
-pub use hantverkare::{bybo, namngiven as hantverkare};
+pub use callings::{appearance_key, traveller_key};
+pub use hantverkare::{bybo, namngiven as hantverkare, species};
 
 pub const PIBBLE: u32 = 410;
 const TRAVELER: &[u8] = include_bytes!("../../design/veyr-kit/people/Traveler.glb");
@@ -47,13 +47,19 @@ pub fn nat(nyckel: u32) -> Option<Nat> {
     let niva = nyckel / 1000;
     let k = nyckel % 1000;
     match k {
-        0..=14 => Some(manniska((k / 3) as usize, k % 3, niva, None)),
+        0..=14 => Some(manniska((k / 3) as usize, k % 3, niva, None, None)),
         15..=74 if niva <= 2 => Some(manniska(
             ((k % 15) / 3) as usize,
             k % 3,
             niva,
             Some((k / 15 - 1) as usize),
+            Some((k / 15 - 1) as usize),
         )),
+        // Only the unarmoured near rig carries a visible craft pack.
+        75..=99 if niva == 0 => {
+            let code = (k - 75) as usize;
+            Some(manniska(0, 0, 0, (code / 5).checked_sub(1), (code % 5).checked_sub(1)))
+        }
         100..=114 => Some(redskap(((k - 100) / 3) as usize, (k - 100) % 3, niva)),
         153..=164 => Some(pa_ryggen(((k - 150) / 3) as usize, (k - 150) % 3, niva)),
         310..=316 => Some(djur(DJUR[(k - 310) as usize], Sort::fran((k - 300) as u8))),
@@ -331,7 +337,9 @@ fn ledad(m: &Modell, namn: &str, sk: f32, spelare: bool) -> Del {
 }
 const HUDTON: u32 = 0xc6754b;
 const HARFARG: u32 = 0x231f23;
-fn manniska(roll: usize, niva: u32, avstand: u32, calling: Option<usize>) -> Nat {
+fn manniska(
+    roll: usize, niva: u32, avstand: u32, calling: Option<usize>, craft: Option<usize>,
+) -> Nat {
     let mut b = B::ny();
     if avstand == 2 {
         kontur(&mut b, roll, calling);
@@ -339,7 +347,7 @@ fn manniska(roll: usize, niva: u32, avstand: u32, calling: Option<usize>) -> Nat
         let m = Modell::ny(PEOPLE[roll]);
         let sk = 0.87472 / m.led("Hips").y;
         m.bygg(&mut b.nat, |namn, _| match namn {
-            "TrailPack" if calling.is_some() && avstand == 0 => None,
+            "TrailPack" if craft.is_some() && roll == 0 && avstand == 0 => None,
             "Head" | "WalkingStick" | "WardHammer" | "WayShield" | "WeaverStaff" | "Plumb"
             | "WindBow" | "SteamerLadle" => None,
             _ => Some(ledad(&m, namn, sk, true)),
@@ -406,6 +414,9 @@ fn manniska(roll: usize, niva: u32, avstand: u32, calling: Option<usize>) -> Nat
                 );
             }
         }
+    }
+    if roll == 0 && avstand == 0 && let Some(id) = craft {
+        callings::pack(&mut b, id);
     }
     if roll != 0 || avstand == 2 {
         b.ben(20, Vec3::ZERO, -99.);

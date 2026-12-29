@@ -13,6 +13,14 @@ pub fn appearance_key(calling: i32, outfit: u32) -> u32 {
     }
 }
 
+/// A body and a bag, both optional. Reuse the five old meshes for
+/// established travellers. Guard armour always uses appearance_key.
+pub fn traveller_key(ancestry: i32, craft: i32) -> u32 {
+    let slot = |i: i32| if (0..4).contains(&i) { i as u32 + 1 } else { 0 };
+    let (a, c) = (slot(ancestry), slot(craft));
+    if a == c { 15 * a } else { 75 + 5 * a + c }
+}
+
 pub(super) const COAT: [u32; 4] = [0x995137, 0x359a9c, 0x61739a, 0xc97437];
 pub(super) const CLOTH: [u32; 4] = [0x884433, 0x225d7a, 0x374766, 0x6a3c64];
 const INK: u32 = 0x231e2b;
@@ -59,9 +67,9 @@ pub(super) fn dress(b: &mut B, id: usize, travelling: bool, lod: u32) {
         2 => owl(b),
         _ => jackal(b),
     }
-    if !travelling {
-        return;
-    }
+}
+
+pub(super) fn pack(b: &mut B, id: usize) {
     // A harness replaces the standard pack. The props are not usable
     // inventory and sit against the back, inside the stowed weapon plane.
     b.ben(20, Vec3::ZERO, -99.);
@@ -489,6 +497,27 @@ fn rider(b: &mut B) {
 mod tests {
     use super::*;
     use crate::kit::{GREPP, SJAL, TYG, nat, sida};
+
+    #[test]
+    fn a_different_trade_changes_the_pack_and_never_the_head() {
+        let mut keys = std::collections::BTreeSet::new();
+        for ancestry in -1..4 {
+            let face = |craft| {
+                let mesh = nat(traveller_key(ancestry, craft)).unwrap();
+                mesh.p.iter().zip(&mesh.uv).filter_map(|(&p, u)| (u[0] == 25.).then_some(p))
+                    .collect::<Vec<_>>()
+            };
+            let head = face(-1);
+            assert!(!head.is_empty());
+            assert_eq!(traveller_key(ancestry, ancestry), appearance_key(ancestry, 0));
+            for craft in -1..4 {
+                assert!(keys.insert(traveller_key(ancestry, craft)));
+                assert_eq!(face(craft), head);
+            }
+        }
+        assert_eq!(keys.len(), 25);
+        assert_eq!(traveller_key(i32::MAX, i32::MIN), 0);
+    }
 
     #[test]
     fn distant_profiles_keep_their_outline_without_adding_triangles() {

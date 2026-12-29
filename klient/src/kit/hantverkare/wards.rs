@@ -1,7 +1,6 @@
-//! Work clothes for local crews. Keep the four traveller profiles but
-//! leave weapons and player equipment off these residents.
+//! A district supplies the work clothes and tools. Each resident keeps
+//! their own profile and leaves weapons and player equipment at home.
 use super::*;
-use crate::kit::callings;
 use karna::varld::wards::{District, Screen};
 use karna::{varld, vec2};
 
@@ -59,11 +58,10 @@ pub(super) fn outfit(id: u64, people: usize, p: Vec3) -> usize {
 }
 
 impl F {
-    pub(super) fn local_crew(&mut self, slot: usize) {
+    pub(super) fn local_crew(&mut self, slot: usize, profile: Option<usize>) {
         let i = slot / TRADES;
         let trade = slot % TRADES;
         let k = Kropp {
-            hud: callings::COAT[i],
             rock: callings::CLOTH[i],
             arm: [LINNE, 0x84b9a2, 0x657899, 0xe9aa5d][i],
             byxa: [0x312c32, 0x253c45, 0x323143, 0x542d36][i],
@@ -75,10 +73,7 @@ impl F {
             bara: i == 1,
             ..BAS
         };
-        self.body(&k);
-        // Use the middle traveller profile up close so the horns and
-        // working gear together fit the smaller crowd budget.
-        callings::dress(&mut self.b, i, false, if self.fin { 1 } else { 2 });
+        self.resident(k, profile);
         match i {
             0 => self.hearthbound(trade, &k),
             1 => self.merefolk(trade),
@@ -355,6 +350,61 @@ impl F {
 mod tests {
     use super::*;
     use karna::varld::{LA, OAR, REGION, YTTRE, by, wards};
+    use std::collections::{HashMap, HashSet};
+
+    #[test]
+    fn each_starting_square_has_all_five_profiles() {
+        // Server original_population counts residents within each 64 m cell.
+        // The leader precedes eight civilians in each home square.
+        for i in 0..REGION.len() {
+            let mut cells = HashMap::new();
+            let mut resident = |q: karna::Vec2| {
+                let cell = |v: f32| (v / 64.).floor() as i16 as u16 as u64;
+                let base = 1 << 63 | cell(q.x) << 24 | cell(q.y) << 8;
+                let ordinal = cells.entry(base).or_insert(0_u64);
+                let id = base | *ordinal;
+                *ordinal += 1;
+                id
+            };
+            resident(by(i) + vec2(4., 3.));
+            let mut profiles = HashSet::new();
+            for k in 0..8 {
+                let a = k as f32 * 0.785 + 0.4;
+                let q = by(i) + vec2(a.cos(), a.sin()) * (11. + (k % 3) as f32 * 4.);
+                let id = resident(q);
+                let slot = (bybo(id, i, vec3(q.x, 8.2, q.y)).0 - CIVILIANS) as usize;
+                assert_eq!((slot % OUTFITS - TRAVELLERS) / TRADES, i);
+                profiles.insert(slot / OUTFITS);
+            }
+            assert_eq!(profiles.len(), 5, "home {i}");
+        }
+    }
+
+    #[test]
+    fn road_neighbours_keep_their_faces_when_their_tools_change() {
+        const ROAD: u64 = 1 << 63 | 1 << 50;
+        let mut drovers = HashSet::new();
+        for ward in wards::all() {
+            let i = ward.index as u64;
+            let street = ROAD | (3760 + 2 * i) << 4;
+            let yard = ROAD | (3820 + i) << 4;
+            let party = [street, street + 1, street + 16];
+            let faces: HashSet<_> = party.map(species).into_iter().collect();
+            assert_eq!(faces.len(), 3, "{}", ward.name);
+            drovers.insert(species(yard));
+            for id in party.into_iter().chain([yard]) {
+                let key = |p| (bybo(id, REGION.len(), p).0 - CIVILIANS) as usize;
+                let work = key(ward.yard());
+                let travel = key(vec3(LA.x, 8.2, LA.y));
+                assert_eq!(work / OUTFITS, travel / OUTFITS);
+                assert_eq!(work / OUTFITS, (species(id) + 1) as usize);
+                let trade = (work % OUTFITS - TRAVELLERS) % TRADES;
+                assert_eq!(trade, yard_trade(wards::district(ward.index)));
+                assert!(travel % OUTFITS < TRAVELLERS);
+            }
+        }
+        assert_eq!(drovers.len(), 5);
+    }
 
     #[test]
     fn crews_match_their_home_and_port_at_street_level_only() {
