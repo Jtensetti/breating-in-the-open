@@ -103,3 +103,18 @@ The [crossing simulation](../karna/src/varld/skargard/springs.rs) now walks two 
 | To the waiting traveller | 0.78 m | 0.78 m |
 
 Both walkers stayed dry. They step on the actual bridge and terrain. The paving is visual and travellers are not solid obstacles to each other. These are geometric clearances on two particular paths. Camera occlusion, a wing approach and a moving third person are still open. Reproduce with `cargo test --frozen -p karna --lib sawtooth_walkers -- --nocapture`. The four reference images remain on the study branch and outside the game.
+
+## Two winches at Leth
+
+In Veyr’s [J1](https://github.com/Jtensetti/breating-in-the-open/blob/be557f014857e383f7db581c46b9660fda6a3a5c/docs/plates/J1.webp) at `be557f0`, a bundle hangs against the sky. A second wheel sits much closer to the water. In [W041](https://github.com/Jtensetti/breating-in-the-open/blob/c334cd73aa81018f206b012e38c05f8fb2e70327/design/world-reference/wow/W041.jpg) at `c334cd7`, the clear approach to the quay leads the eye inland. Keep the market floor clear. Let someone coming off the road pick out a crew by the load above the roofs.
+
+The water crew lifts a copper pan. Across the square the other winch hauls three bales on five slats. Look for two gold impressions on red cloth before talking to Bram Oakes about his weights. Both wheels have a brass sleeve on one spoke so a traveller can count turns. A rise of one metre winds one metre of line. The lifts start 15 seconds apart on a 36-second cycle. They follow world time on return, ease to rest between 135 and 180 m from the square and stay still with reduced motion. The work is scenery. It neither moves inventory nor grants job credit.
+
+Run `godot --headless --audio-driver Dummy --path spel res://prov/hoists.tscn`. The [survey](../spel/prov/hoists.gd) samples each assembly 1,081 times at 30 Hz, including the first pose of the next cycle.
+
+| Load | Travel | Peak speed | Lowest point above the level apron |
+|---|---:|---:|---:|
+| Bale cradle | 4.0 m | 0.60 m/s | 6.0 m |
+| Water pan | 2.4 m | 0.36 m/s | 7.4 m |
+
+At eye height 1.65 m, rays from the centre and 24 and 58 m along each load’s bearing reached the target through the static district geometry at six phases. A vertical control ray struck the public balance. These 36 clear lines measure a single point on each load. They omit native buildings, imported props, people, shader motion and the follow camera. Check the moving silhouette from the street and a wing, especially the gap between the pan and the roof. Compare frame times with the same route at `be557f0`.

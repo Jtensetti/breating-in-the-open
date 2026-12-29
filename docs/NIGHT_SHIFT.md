@@ -6,6 +6,13 @@ Work on `development/veyr-stage-2` only. Fetch the tip before starting, preserve
 
 The current overnight session uses command-line tools and headless tests only. Leave desktop apps alone. No external costs, release, store changes or merges to main. Work in English. A traveller uses tools and the physics of the world. The pressure cycle belongs to Veyr.
 
+## Cloud follow-up · 29 December, 03:40 Stockholm time
+
+[Leth’s two winches](REFERENCE_STUDY.md#two-winches-at-leth) follow `be557f0`. The two reference branches still point to `c334cd7` and `7984034`. Studied W041 and Veyr J1, linked in the study. The cranes now carry a water pan and a slung pallet on separate beats of the world clock. Reduced motion parks them. No collision, market, job or save changes.
+
+- Godot 4.8 Linux, `godot --headless --audio-driver Dummy --fixed-fps 60 --quit-after 300 res://prov/hoists.tscn` passed 84 checks. Used the district script and real procedural meshes in a temporary subset with a flat Leth apron, stand-ins for the native class and audio, and no prop imports. The first test reversed the cylinder ends and failed twice. Corrected the endpoint order. The ray test needed an explicit float type. A deliberate 0.41 m gap in a temporary copy failed both attachment and clearance. The clean rerun passed. A separate district fixture seeded at 570950 returned the same post-Leth generator state before and after the change. `python3 -B -m unittest discover -s tools/desktop` passed 64 tests.
+- All four Mac logs were unavailable. No world started and no package changed. Keep the 31–34 results separate and check the queues before the pending 32 → 34 → 32 rehearsal. Next inspect both approaches in the native client, check the turning spokes and shadows against J1 and measure the cost of the eight moving MultiMeshes. No graphical, Mac, Rust or full journey result for this change.
+
 ## Cloud follow-up · 29 December, 02:40 Stockholm time
 
 [Reading the party](STAGE2_SIM.md#reading-the-party) builds on `a61936c`. Full raids use two columns. Each gauge reuses the current nearby nameplates and clears on a missing reading. Short companion replies leave room for the whistle and group messages. No server, save or combat changes.

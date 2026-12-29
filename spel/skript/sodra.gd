@@ -287,6 +287,7 @@ func _alarm_tick(p: Vector3, clock: float, clapper: Variant, still: bool) -> boo
 	return struck and source.distance_squared_to(p) <= 78.0 * 78.0
 
 func steg(p: Vector3, tid: float, klapp: Variant) -> void:
+	_quay_tick(p, tid, Val.v.mindre_rorelse)
 	if _alarm_tick(p, tid, klapp, Val.v.mindre_rorelse):
 		Ljud.spela("gjuten" if klapp else "sprucken", _resonans if klapp else _pan_source, 0.78)
 
@@ -615,7 +616,7 @@ func _akvedukt() -> void:
 		_lagg("klump", Transform3D(Basis(Vector3.UP, w * 3.0) * Basis.from_scale(Vector3(0.42, 0.24, 0.34)), bas + Vector3(cos(w) * 1.75, 0.08, sin(w) * 1.75)), sten, STEN)
 	_puff(bas + Vector3.UP * 0.3, Color(0.9, 0.97, 0.98, 0.35), 6, 1.6, 1.7, 5.0, 0.0)
 
-# ---- Leth: segel över torget, två kranar och en våg som aldrig väger jämnt ----
+# ---- Leth. Two working cranes and a balance that never hangs level. ----
 func _leth() -> void:
 	_borja("Leth")
 	var m := _mark(LETH)
@@ -637,7 +638,7 @@ func _leth() -> void:
 			_taktegel(3.12, 2.82, 0.75, 4.05, 6, Color("a8703a"))
 			_puff(_ram * Vector3(0, 5.0, -0.9), Color(0.6, 0.57, 0.57, 0.38), 7, 12.0, 2.8, 15.0, 0.3)
 	_ram = Transform3D.IDENTITY
-	# Mitt på torget är taket öppet. Seglen lämnar också uppvinden i söder fri.
+	# Keep the centre of the square and the southern updraft open.
 	var nav := m + Vector3.UP * 11.2
 	var ringr := 8.0
 	_lager = FJARR
@@ -659,7 +660,7 @@ func _leth() -> void:
 	_kran(hus[8], 8.0 / 12.0 * TAU + 0.13 + 0.55, true)
 	_kran(hus[1], 1.0 / 12.0 * TAU + 0.13 - 0.55, false)
 	_vagen(nav, ringr)
-	# Handelsvägarnas ros i stenläggningen: fyra färger, ett streck för varje förbindelse
+	# The paving traces the trade routes in four colours.
 	_ram = Transform3D.IDENTITY
 	_lager = GOLV
 	var hallfarg := func(p: Vector2, r: float) -> Color:
@@ -678,6 +679,10 @@ func _leth() -> void:
 		var a := float(d[1]) / 12.0 * TAU + 0.13 + float(d[3])
 		_rekvisita(d[0], _mark(LETH + Vector2(cos(a), sin(a)) * float(d[2])), PI * 0.5 - a, false)
 	_ut(220.0)
+	# Moving parts must not reseed the next district's procedural details.
+	var state := _s.state
+	for rig in _hoists: _rig_load(rig)
+	_s.state = state
 
 func _markis(farg: Color) -> void:
 	var ram := _ram
@@ -717,21 +722,132 @@ func _kran(p: Vector3, v: float, skal: bool) -> void:
 	_stang(topp, spets, 0.05, Color("cbb487"), TRA)
 	_stang(topp, p - ut * 4.6 + Vector3.UP * 9.0, 0.05, Color("cbb487"), TRA)
 	_lagg("lada", Transform3D(Basis(sid * 1.5, Vector3.UP * 1.5, sid.cross(Vector3.UP) * 1.2), p - ut * 4.5 + Vector3.UP * 8.1), Color("8f8a86"), STEN)
-	# Trampkvarnen som driver linan
-	var hjul := p + sid * 0.95 + Vector3.UP * 7.2
-	_lagg("ring", Transform3D(_axel(sid) * Basis.from_scale(Vector3(1.9, 3.4, 1.9)), hjul), ek.lightened(0.12), TRA)
+	# The drum and head sheave share a tangent. Pay out over the outer edge.
+	var wheel := p + sid * 1.55 + Vector3.UP * 7.2
+	var drum := wheel - sid * 0.53
+	var head := spets + sid * 1.02
+	var rope := Color("cbb487")
+	var brass := Color("d9a05a")
+	_lagg("ring", Transform3D(_axel(sid) * Basis.from_scale(Vector3(1.9, 3.4, 1.9)), wheel), ek.lightened(0.12), TRA)
+	for centre: Vector3 in [drum, head]:
+		_stang(centre - sid * 1.38, centre + sid * 0.68, 0.14, ek, TRA)
+		_stang(centre - sid * 0.18, centre + sid * 0.18, DRUM_RADIUS - 0.04, rope, TRA)
+		for edge: float in [-1.0, 1.0]:
+			_stang(centre + sid * (edge * 0.17), centre + sid * (edge * 0.23), DRUM_RADIUS + 0.09, brass, BRONS)
+		_stang(centre + sid * 0.65, centre + sid * 0.75, 0.19, brass, BRONS)
+	var tangent := (head - drum).cross(sid).normalized() * DRUM_RADIUS
+	_stang(drum + tangent, head + tangent, 0.04, rope, TRA)
+	var rig := Hoist.new()
+	rig.water = skal
+	rig.frame = Basis(sid, Vector3.UP, ut)
+	rig.wheel = wheel
+	rig.anchor = head + ut * DRUM_RADIUS
+	if not skal:
+		# Twin ochre bands identify the weighing crew from across the quay.
+		for height: float in [11.5, 12.2]:
+			var mark := p + Vector3.UP * height
+			_stang(mark, mark + Vector3.UP * 0.34, 0.36, Color("9b382c"), TRA)
+			_stang(mark, mark + Vector3.UP * 0.09, 0.37, brass, BRONS)
+
+	_hoists.append(rig)
+
+const DRUM_RADIUS := 0.46
+const LIFT_PERIOD := 36.0
+const SLING_HEIGHT := 2.35
+const REST_DROP := 6.25
+
+class Hoist:
+	var water: bool
+	var frame: Basis
+	var wheel: Vector3
+	var anchor: Vector3
+	var line: Node3D
+	var load_root: Node3D
+	var spokes: Node3D
+	var _rise := INF
+
+	func wind(rise: float) -> void:
+		if rise == _rise: return
+		_rise = rise
+		var drop := REST_DROP - rise
+		line.transform = Transform3D(Basis.from_scale(Vector3(1, drop, 1)), anchor)
+		load_root.transform = Transform3D(frame, anchor - Vector3.UP * drop)
+		spokes.transform = Transform3D(frame * Basis(Vector3.RIGHT, -rise / DRUM_RADIUS), wheel)
+
+var _hoists: Array[Hoist] = []
+var _parked := true
+
+func _rig_load(rig: Hoist) -> void:
+	_lager = FJARR
+	var label := "Water" if rig.water else "Bales"
+	_borja(label + "Line")
+	rig.line = _plats
+	_stang(Vector3.ZERO, Vector3.DOWN, 0.04, Color("cbb487"), TRA)
+	_ut(0.0)
+
+	_borja(label + "Spokes")
+	rig.spokes = _plats
 	for k in 5:
-		var w := k * PI / 5.0
-		var e := (ut * cos(w) + Vector3.UP * sin(w)) * 1.8
-		_stang(hjul - e, hjul + e, 0.06, ek, TRA)
-	var last := spets - Vector3.UP * 8.6
-	_stang(spets, last + Vector3.UP * 1.5, 0.045, Color("cbb487"), TRA)
-	if skal:
-		_vattenskal(last, 1.25, true)
+		var ray := Vector3(0, sin(k * PI / 5.0), cos(k * PI / 5.0)) * 1.8
+		_stang(-ray, ray, 0.065, Color("714832"), TRA)
+	# A repaired spoke carries one bright sleeve.
+	_stang(Vector3.BACK * 1.12, Vector3.BACK * 1.61, 0.09, Color("eaaf52"), BRONS)
+	_ut(0.0)
+
+	_borja(label + "Load")
+	rig.load_root = _plats
+	_stang(Vector3.DOWN * 0.15, Vector3.UP * 0.14, 0.125, Color("c88643"), BRONS)
+	if rig.water:
+		_vattenskal(Vector3.DOWN * SLING_HEIGHT, 1.25, true)
 	else:
-		for d: Vector3 in [Vector3(-0.52, 0.0, 0), Vector3(0.52, 0.0, 0), Vector3(0, 0.74, 0)]:
-			_lagg("lada", Transform3D(Basis(Vector3.UP, v) * Basis.from_scale(Vector3(1.0, 0.7, 1.3)), last + Basis(Vector3.UP, v) * d), Color("e5d6b4").darkened(_s.randf() * 0.15), BLAD)
-			_lagg("lada", Transform3D(Basis(Vector3.UP, v) * Basis.from_scale(Vector3(1.03, 0.73, 0.09)), last + Basis(Vector3.UP, v) * d), Color("8a4b32"), TRA)
+		_bale_sling()
+	_ut(0.0)
+	rig.wind(0.0)
+
+# Two stamps for the same basket. Bram can tell you why.
+func _bale_sling() -> void:
+	var canvas := [Color("c69f6a"), Color("e5d6b4"), Color("f0c98e")]
+	var base := Vector3.DOWN * SLING_HEIGHT
+	var hemp := Color("bd9764")
+	var oak := Color("71422d")
+	var red := Color("aa3a28")
+	var centres := [Vector3.LEFT * 0.52, Vector3.RIGHT * 0.52, Vector3.UP * 0.72]
+	for n in 3:
+		var p: Vector3 = base + centres[n]
+		_lagg("lada", Transform3D(Basis.from_scale(Vector3(1, 0.70, 1.3)), p), canvas[n], BLAD)
+		for z: float in [-0.38, 0.38]:
+			_lagg("lada", Transform3D(Basis.from_scale(Vector3(1.025, 0.72, 0.07)), p + Vector3.BACK * z), oak, TRA)
+	for i in range(-2, 3):
+		_lagg("lada", Transform3D(Basis.from_scale(Vector3(2.12, 0.1, 0.28)), base + Vector3(0, -0.41, i * 0.29)), oak, TRA)
+	for side: float in [-1.0, 1.0]:
+		var sill := base + Vector3(0, -0.53, side * 0.53)
+		var bar := base + Vector3(0, 1.14, side * 0.53)
+		for crossbar: Vector3 in [sill, bar]:
+			_lagg("lada", Transform3D(Basis.from_scale(Vector3(2.54, 0.14, 0.14)), crossbar), oak, TRA)
+		for x: float in [-1.14, 1.14]:
+			var offset := Vector3.RIGHT * x
+			_stang(sill + offset, bar + offset, 0.043, hemp, TRA)
+			_stang(bar + offset, Vector3.ZERO, 0.043, hemp, TRA)
+			_stang(bar + offset * 0.94, bar + offset * 1.04, 0.105, hemp, TRA)
+		var patch := base + Vector3(0, 0.72, side * 0.655)
+		_lagg("lada", Transform3D(Basis.from_scale(Vector3(0.66, 0.46, 0.024)), patch), red, TRA)
+		for x: float in [-0.13, 0.13]:
+			var stamp := patch + Vector3.RIGHT * x
+			_stang(stamp, stamp + Vector3.BACK * (side * 0.025), 0.094, Color("f4c769"), BRONS)
+
+func _quay_tick(p: Vector3, clock: float, still: bool) -> void:
+	var distance_sq := Vector2(p.x, p.z).distance_squared_to(LETH)
+	if still or not visible or distance_sq >= 180.0 * 180.0:
+		if not _parked:
+			for rig in _hoists: rig.wind(0.0)
+			_parked = true
+		return
+	_parked = false
+	var strength := 1.0 - smoothstep(135.0, 180.0, sqrt(distance_sq))
+	for rig in _hoists:
+		var t := fposmod(clock + (15.0 if rig.water else 0.0), LIFT_PERIOD)
+		var lift := smoothstep(0, 10, t) - smoothstep(16, 29, t)
+		rig.wind((lift - 0.5) * (2.4 if rig.water else 4.0) * strength)
 
 func _vattenskal(p: Vector3, s: float, vatten: bool) -> void:
 	_lagg("skal", Transform3D(Basis.from_scale(Vector3.ONE * s), p), Color("c67a45"), BRONS)
@@ -740,7 +856,7 @@ func _vattenskal(p: Vector3, s: float, vatten: bool) -> void:
 		var w := k * TAU / 3.0
 		_stang(p + Vector3(cos(w) * s, s * 0.6, sin(w) * s), p + Vector3.UP * (s * 0.6 + 1.6), 0.03, Color("cbb487"), TRA)
 
-## Torgets våg hänger över allas huvuden. Vatten i ena skålen, säd i den andra.
+## The public balance carries water in one pan and grain in the other.
 func _vagen(nav: Vector3, r: float) -> void:
 	_lager = FJARR
 	for k in 4:
