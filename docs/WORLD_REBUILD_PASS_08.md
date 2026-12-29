@@ -10,7 +10,7 @@ Reference pixels examined: [W054](https://github.com/Jtensetti/breating-in-the-o
 
 - The upper circuit measures 270.5 m in local plan coordinates; its inner branch measures 131.7 m.
 - 27 new underground object centres are at least 9.26 m from either path. Existing parsed mill object centres are at least 15.25 m from both paths. These are centre-distance checks, not collision/mesh clearance guarantees.
-- New objects have their own slot range starting at 0x2c0, and the surface remnants start at 0x2e0. Existing slot assignments are unchanged. Existing objects-count test adjusted, new shared simulation test authored.
+- New objects have their own slot range starting at 0x2c0, and the surface remnants start at 0x2e0. Existing slot assignments are unchanged. Existing objects-count test adjusted, new shared simulation test authored to exercise the actual descent, both routes, pressure and return ascent.
 - The same footprint participates in clearing procedural growth and regional recovery. Existing pressure and chemistry code is unchanged.
 
 ## Limitations

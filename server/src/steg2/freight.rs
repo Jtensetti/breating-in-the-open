@@ -348,17 +348,37 @@ fn long_cell_orchard_returns_to_white_pippin_both_ways() {
 fn buried_mill_upper_yard_and_dry_race_join_the_old_lamp_road() {
     use karna::varld::buried_mill::{RACE, RIM, position};
     let site = deep_sites()[3];
+    let lift = regional_lifts()[3];
     let mut s = Sim::ny(1);
-    s.lagg_till(spelare(site.landmark, true));
+    s.lagg_till(spelare(lift.top, true));
     let full = s.v[0].maxhp;
+    hall(&mut s, knapp::ANVAND, 12);
+    assert!(s.v[0].k.pos.distance(lift.bottom) < 0.05);
+    let camp = xz(site.camp);
+    let goal = xz(site.landmark);
+    let f = (goal - camp).normalize();
+    let shoulder = camp + f.perp() * 4.;
+    let first = shoulder + f * 5.;
+    let last = shoulder + f * 25.;
+    for q in [camp, first, last, goal] {
+        walk(&mut s, q, site.name);
+    }
     for q in RIM.into_iter().chain(RIM.into_iter().rev()) {
         walk(&mut s, position(q), "Buried Mill upper yard");
+        let p = s.v[0].k.pos;
+        assert_eq!(zon(0, p), Zon::Under);
+        assert!(s.v[0].maxhp < full && !tryckficka(p));
     }
     for q in RIM[..3].iter().copied()
         .chain(RACE).chain(RIM[8..].iter().copied()) {
         walk(&mut s, position(q), "Buried Mill dry race");
     }
-    walk(&mut s, xz(site.landmark), "old lamp road");
+    for q in [goal, last, first, camp, xz(lift.bottom)] {
+        walk(&mut s, q, "old lamp road");
+    }
+    assert!(tryckficka(s.v[0].k.pos));
     assert_eq!(s.v[0].maxhp, full);
     assert!(s.v[0].hp > 0);
+    hall(&mut s, knapp::ANVAND, 12);
+    assert!(s.v[0].k.pos.distance(lift.top) < 0.05);
 }
