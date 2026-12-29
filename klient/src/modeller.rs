@@ -1,10 +1,12 @@
 //! Alla figurer, djur, fiender och ting. En funktion per form.
 mod threshold;
 pub(crate) mod wick;
+pub(crate) mod inkwell;
 mod spill;
 mod ember_tree;
 mod hearth;
 mod luftgard;
+pub(crate) mod lodges;
 mod island_trades;
 mod road_rig;
 pub(crate) mod hamnhus;
@@ -430,10 +432,12 @@ pub fn objekt(o: Objekt, detalj: u32) -> Nat {
             let story = karna::island_life::island_story(d as usize);
             island_trades::build(&mut b, story.scene, story.accent, d as usize);
         }
+        Hydda | Stall | Smedja if (d & !1) == lodges::STYLE as u32 => luftgard::bygg(&mut b, o, d % 2 == 1, true),
+        Torn if (d & !1) == inkwell::STYLE as u32 => inkwell::build(&mut b, d % 2 == 1),
         Torn if (wick::STYLE as u32..=wick::STYLE as u32+1).contains(&d) => wick::build(&mut b, d % 2 == 1),
         Hydda | Stall | Smedja | Torn if d >= hometowns::FIRST as u32 => hometowns::build(&mut b, o, d),
         Hydda | Stall | Smedja | Torn if d>=4 => hamnhus::bygg(&mut b,o,d),
-        Hydda | Stall | Smedja | Torn if d>=2 => luftgard::bygg(&mut b,o,d==3),
+        Hydda | Stall | Smedja | Torn if d>=2 => luftgard::bygg(&mut b,o,d==3,false),
         Sten if d>=2 => {
             // Oxidized copper in dark slate. The bright veins distinguish
             // ore from ordinary stone even in shadow.

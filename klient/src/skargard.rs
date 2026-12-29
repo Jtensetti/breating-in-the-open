@@ -1,6 +1,7 @@
 //! Each island belongs to the tile containing its center. Workers
 //! prepare the cliffs, turf and flowers before Godot receives the meshes.
 mod cliffs;
+mod highlands;
 mod springs;
 use crate::modeller::{SEGMENT, radial};
 use crate::terrang::{Order, RUTA, markfarg};
@@ -27,6 +28,7 @@ pub struct Himmelo {
     f: Vec<[f32; 4]>,
     ix: Vec<i32>,
     gras: Vec<f32>,
+    grass_range: f32,
     spring: Option<springs::Run>,
 }
 
@@ -54,7 +56,10 @@ pub fn bygg(order: Order) -> Vec<Himmelo> {
             let far = order.lod == 2;
             let mut island = form(i, far);
             if let Some(s) = island_spring(i) {
-                springs::append(&mut island, i, s, far);
+                let turf = springs::append(&mut island, i, s, far);
+                if !far && OAR[i].3 > 150. {
+                    highlands::refine(&mut island, i, turf);
+                }
             }
             island
         })
@@ -72,6 +77,9 @@ fn form(i: usize, fjarr: bool) -> Himmelo {
         f: Vec::with_capacity(n),
         ix: Vec::with_capacity(3 * SEGMENT * (2 * ringar - 1)),
         gras: vec![],
+        // The entire meadow shares one visibility bound. Keep it present
+        // when standing on either end of a long island.
+        grass_range: if r > 150. { r + 150. } else { 150. },
         spring: None,
     };
     // The center vertex is shared. The outer ring always shares angle,
@@ -193,7 +201,7 @@ impl Varldsvy {
             nod.set_material_override(mat);
             nod.set_position(v3(p));
             nod.set_cast_shadows_setting(ShadowCastingSetting::OFF);
-            nod.set_visibility_range_end(150.);
+            nod.set_visibility_range_end(o.grass_range);
             rot.add_child(&nod);
         }
     }

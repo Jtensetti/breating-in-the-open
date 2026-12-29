@@ -203,3 +203,5 @@ fn nodens_grepp_omprovas_och_overlever_omstart() {
     for n in 1..=4 { efter.steg(n as f64); }
     assert!(efter.strand.bild.slag > 0);
 }
+
+mod freight;

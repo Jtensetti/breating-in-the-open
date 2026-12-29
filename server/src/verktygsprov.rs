@@ -515,3 +515,40 @@ mod worksites {
         attempt(3, 1, &[WET, HEAT, CONDENSE], false);
     }
 }
+
+#[test]
+fn inkwell_shallows_put_out_fire_supply_the_flask_and_hold_ice() {
+    use karna::varld::{inkwell, Varld};
+    let q = inkwell::position(38.,11.);
+    let p = vec3(q.x, Varld::ny().hojd(q.x,q.y,true), q.y);
+    let mut s = varld(p, TOM, [0;5]);
+    s.v[0].st.brand = 4.;
+    assert_eq!(s_marktyp(p),Mark::Vatten);
+    tryck(&mut s,knapp::FYLL);
+    assert_eq!(vatten(&s),3);
+    assert_eq!(s.v[0].st.brand,0.);
+    assert!(s.v[0].st.blot > 0.);
+    // The scoop is held to the right of the body. At 38 m the hand
+    // crosses a cell seam. One metre back, the ice forms underfoot.
+    for (across, offset) in [(38., 1.), (37., 0.)] {
+        let q = inkwell::position(across, 11.);
+        let at = vec3(q.x, s.varld.hojd(q.x, q.y, true), q.y);
+        let mut supply = [0; 5];
+        supply[El::Kold as usize] = 1;
+        let mut frost = varld(at, SKOPA, supply);
+        sikta(&mut frost, PI, -1.25);
+        tryck(&mut frost, knapp::BRUKA);
+        assert_eq!(kast(&frost), [El::Kold]);
+        let hit = at + Vec3::X * offset;
+        assert_eq!(falt(&frost, hit), Some(Falt::Is));
+        assert_eq!(frost.falt.len(), 1);
+        assert_eq!(frost.med(0, hit, |o| o.mark(hit)), inkwell::level() + 0.12);
+        assert_eq!(falt(&frost, hit.with_y(karna::varld::hojd(hit.x, hit.z))), None);
+        if offset == 0. {
+            assert_eq!(frost.v[0].k.lage, karna::kropp::Lage::Mark);
+            assert!((frost.v[0].k.pos.y - inkwell::level() - 0.12).abs() < 0.001);
+        } else {
+            assert_eq!(falt(&frost, at), None);
+        }
+    }
+}

@@ -8,6 +8,8 @@ use karna::varld::*;
 use std::collections::HashMap;
 use std::sync::OnceLock;
 
+const LOOM: usize = 179;
+
 // Natural spawns have bit 63 set. Cell spawns use bits 0..39 and 48.
 // Island and slot give a stable identity independent of the order cells load in.
 const ISLAND: u64 = (1 << 63) | (1 << 49);
@@ -70,12 +72,14 @@ fn landmarks(i: usize) -> &'static [Obj] {
     &OBJECTS.get_or_init(|| {
         let objects = fixed_island_objects();
         OAR.iter()
-            .map(|&(x, z, y, r)| {
+            .enumerate()
+            .map(|(i, &(x, z, y, r))| {
                 objects
                     .iter()
                     .copied()
                     .filter(|o| {
-                        (o.pos.y - y).abs() < 15.
+                        // Upper terrace buildings are as real as the ones in the valley.
+                        ((o.pos.y - y).abs() < 15. || i == LOOM && o.pos.y >= y)
                             && xz(o.pos).distance_squared(vec2(x, z)) < (r + 3.).powi(2)
                     })
                     .collect()
@@ -170,6 +174,15 @@ impl Yard {
                 for j in 0..20 {
                     let offset = Vec2::from_angle(j as f32 * std::f32::consts::TAU / 20.);
                     sites.push(preferred + offset * radius);
+                }
+            }
+        }
+        if i == LOOM && !trader {
+            // Give each outlying workshop and field a local round. Sampling
+            // only the usual four rings leaves the hamlets empty.
+            for x in -2..=2 {
+                for z in -2..=2 {
+                    sites.push(preferred + vec2(x as f32, z as f32) * 2.);
                 }
             }
         }
@@ -288,6 +301,22 @@ fn routes(i: usize) -> &'static [Round] {
             }
         } else if i >= 19 && r >= 24. {
             yard.add(Sort::Folk, -home);
+        }
+        if i == LOOM {
+            for (x,z) in [
+                (-31., 6.), (21., -13.), (55., -6.), (86., 10.),
+                (-98., -4.), (-215., 11.), (-229., -6.),
+                (18., -139.), (8., -149.), (202., 6.), (233., 13.),
+                (-19., 133.), (-8., 116.), (32., 195.),
+            ] {
+                yard.add(Sort::Folk, vec2(x,z));
+            }
+            for (x,z) in [
+                (-104., 30.), (-201., 32.), (-54., 76.), (45., 94.),
+                (61., 82.), (157., 41.), (225., 37.), (-85., -19.),
+            ] {
+                yard.add(story.wildlife, vec2(x,z));
+            }
         }
         yard.routes
     })
@@ -437,3 +466,20 @@ impl Offer {
 
 #[cfg(test)]
 mod tests;
+
+#[test]
+fn loom_hamlets_keep_their_own_work_rounds() {
+    let (x, z, y, _) = OAR[LOOM];
+    let rounds = routes(LOOM);
+    for hamlet in [vec2(-220., 8.), vec2(228., 8.), vec2(14., -145.), vec2(-15., 128.)] {
+        let local: Vec<_> = rounds.iter().filter(|round|
+            round.sort == Sort::Folk && (xz(round.start) - vec2(x,z)).distance(hamlet) < 30.
+        ).collect();
+        assert!(local.len() >= 2, "empty hamlet at {hamlet:?}");
+        if hamlet.y < -100. {
+            assert!(local.iter().all(|round| round.start.y > y + 30.));
+        }
+    }
+    assert!(rounds.iter().filter(|round| round.sort == Sort::Ragbock).count() >= 8);
+    eprintln!("The Crooked Loom has {} working and grazing rounds", rounds.len());
+}

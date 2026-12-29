@@ -107,7 +107,7 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
         let (x, z, y) = (ox + i as f32 * steg, oz + j as f32 * steg, hh(i, j));
         let c = |a: usize, b: usize| h[b * w + a];
         let no = vec3(c(i, j + 1) - c(i + 2, j + 1), 2.0 * steg, c(i + 1, j) - c(i + 1, j + 2)).normalize();
-        let m = if under { if no.y < 0.72 { Mark::Sten } else if brus(x * 0.03, z * 0.03) > 0.5 { Mark::Moss } else { Mark::Aska } } else { mark_typ(x, z, y, no.y) };
+        let m = if under && inkwell::plane(vec2(x,z)).is_some_and(|level| y < level) { Mark::Vatten } else if under { if no.y < 0.72 { Mark::Sten } else if brus(x * 0.03, z * 0.03) > 0.5 { Mark::Moss } else { Mark::Aska } } else { mark_typ(x, z, y, no.y) };
         marker[j * k + i] = m;
         let mut f = jordfarg(under, m, x, z);
         if !under {
@@ -141,6 +141,20 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
         if hs.iter().all(|&h| h > 0.3) { continue; }
         for t in [0, 1, 2, 3, 2, 1] { r.vp.push(q[t]); r.vf.push([(-hs[t] / 7.0).clamp(0.0, 1.0), 0.0, 0.0, 1.0]); }
     } } }
+    // Use the rendered ground triangles themselves to decide which cells
+    // need water. Their dry edges hide the plane without a separate bank mesh.
+    if under && vec2(ox + RUTA/2., oz + RUTA/2.).distance(inkwell::position(51.,5.)) < RUTA * 0.71 + 54. {
+        let water = inkwell::level();
+        for j in 0..n { for i in 0..n {
+            let a = j*k+i;
+            let q = [a,a+1,a+k,a+k+1].map(|idx| r.p[idx]);
+            if !q.iter().any(|p| p.y < water && inkwell::plane(vec2(p.x,p.z)).is_some()) {continue;}
+            for t in [0,1,2,3,2,1] {
+                r.vp.push(q[t].with_y(water));
+                r.vf.push([((water-q[t].y)/5.).clamp(0.,1.),1.,0.,1.]);
+            }
+        }}
+    }
     // Grass only grows in the near mesh.
     if o.lod == 0 { for gz in 0..4 { for gx in 0..4 {
         let mut g = vec![];
@@ -333,5 +347,32 @@ mod yttre_prov {
             assert_eq!(p,b.p[j*65]);
             assert_eq!(p.y,v.hojd(p.x,p.z,false));
         }
+    }
+}
+
+
+#[test]
+fn inkwell_water_matches_physics_and_stays_in_local_tiles() {
+    let v = Varld::ny();
+    let centre = inkwell::position(51.,5.);
+    let tx = (centre.x/RUTA).floor() as i32;
+    let tz = (centre.y/RUTA).floor() as i32;
+    for lod in 0..=2 {
+        let mut total = 0;
+        for x in tx-1..=tx+1 { for z in tz-1..=tz+1 {
+            let tile = bygg(Order {nyckel:(true,x,z),lod},&v);
+            assert_eq!(tile.vp.len(),tile.vf.len());
+            total += tile.vp.len()/3;
+            for (p,c) in tile.vp.iter().zip(tile.vf.iter()) {
+                assert_eq!(p.y, inkwell::level());
+                assert_eq!(c[1],1.);
+                if lod==0 && c[0] > 0. {
+                    assert_eq!(deep_water(*p),Some(p.y));
+                    let depth=p.y-v.hojd(p.x,p.z,true);
+                    assert!((c[0]-(depth/5.).clamp(0.,1.)).abs()<0.001);
+                }
+            }
+        }}
+        assert!(total>0 && total<=2100, "{lod}: {total} triangles");
     }
 }

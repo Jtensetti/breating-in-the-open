@@ -31,7 +31,7 @@ PROV = {
 
 ISLAND_ROUTES = {
     "islander": [
-        "all 178 islands have distinct names", "the worker offers an optional trade",
+        "all 180 islands have distinct names", "the worker offers an optional trade",
         "listening costs nothing", "the worker offers an optional trade",
         "one exchange at the displayed rate", "no pledge, job or bearing",
         "crossed the mill threshold", "reopened indoors with the traded goods",
@@ -134,9 +134,9 @@ def godkant(namn, logg):
         if len(labels) != minst or labels[-1] != slut or "lost connection" in logg:
             return False
         if namn in ISLAND_ROUTES:
-            # Older archives predate the two western landings. Accept their
+            # Earlier archives recorded two fewer or four fewer islands. Accept their
             # original exact catalogue assertion when replaying them.
-            if namn == "islander" and labels[0] == "all 176 islands have distinct names":
+            if namn == "islander" and labels[0] in ("all 176 islands have distinct names", "all 178 islands have distinct names"):
                 labels[0] = ISLAND_ROUTES[namn][0]
             if labels != ISLAND_ROUTES[namn] or resultat != [(str(minst), str(minst))]:
                 return False

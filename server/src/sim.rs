@@ -758,9 +758,22 @@ impl Sim {
             return;
         }
         if ar_under(p.y) {
-            e.k.pos = if vec2(p.x, p.z).distance(NEDRE) < VALV_R { hissar()[1].1 }
-                else if let Some(lift) = regional_lifts().iter().find(|lift|
-                    vec2(p.x - lift.bottom.x, p.z - lift.bottom.z).length() <= FICKA_R) {
+            let here = vec2(p.x, p.z);
+            // The whole flood basin drains back to the same lamp road,
+            // including the opposite bank beyond the usual recovery radius.
+            let lane = if inkwell::in_yard(here) { inkwell::position(0., 0.) } else { here };
+            e.k.pos = if here.distance(NEDRE) < VALV_R { hissar()[1].1 }
+                // Keep travellers on the same excursion even if they fell
+                // beyond the safe pressure ring. A nearby work yard is part
+                // of that route. Death must not buy a trip to Old Survey.
+                else if let Some((lift, _)) = regional_lifts().iter().zip(deep_sites()).find(|(lift, site)| {
+                    const YARD_RADIUS: f32 = 64.;
+                    let a = vec2(lift.bottom.x, lift.bottom.z);
+                    let route = vec2(site.landmark.x, site.landmark.z) - a;
+                    let q = lane - a;
+                    let along = (q.dot(route) / route.length_squared()).clamp(0., 1.);
+                    (q - route * along).length_squared() <= YARD_RADIUS.powi(2)
+                }) {
                     lift.bottom
                 } else { vec3(0., hojd_under(0., 0.), 0.) };
             return;
@@ -867,8 +880,15 @@ impl Sim {
                 self.eff.push(Effekt { mal: e.id, av: f.av.map_or(0, |a| a.id), part: f.av, sort: Sort::Spelare, skada: 0.0, tyngd: 0.0, el: Some(el), knuff: Vec3::ZERO, kraft: 0.0, knut: false, hopp: 9, lyft: false });
             }
         }
-        if e.rum == 0 && !ar_under(p.y) && (p.y < -0.3 || (karna::back::i_backen(p) && p.y < 330.07)
-            || spring_water(p).is_some_and(|y| p.y < y - 0.04)) { e.st.brand = 0.0; e.st.blot = 6.0; }
+        if e.rum == 0 {
+            let wet = if ar_under(p.y) {
+                deep_water(p).is_some_and(|y| p.y < y - 0.04)
+            } else {
+                p.y < -0.3 || (karna::back::i_backen(p) && p.y < 330.07)
+                    || spring_water(p).is_some_and(|y| p.y < y - 0.04)
+            };
+            if wet { e.st.brand = 0.0; e.st.blot = 6.0; }
+        }
     }
 
     fn tank_mob(&mut self, e: &mut Varelse) {
@@ -1423,6 +1443,27 @@ mod test {
         assert_eq!(zon(0, e.k.pos), Zon::Fred);
         assert!(e.k.pos.distance(uppdrag::start(1).unwrap()) < 4., "{:?}", e.k);
         assert_eq!(e.k.lage, Lage::Mark);
+    }
+
+    #[test]
+    fn inkwell_extinguishes_creatures_only_in_the_water() {
+        let mut sim = Sim::ny(1);
+        let q = inkwell::position(51., -7.);
+        let level = inkwell::level();
+        assert!(sim.varld.hojd(q.x, q.y, true) < level - 1.);
+        let swimmer = vec3(q.x, level - 0.9, q.y);
+        for (room, pos, wet) in [
+            (0, swimmer, true),
+            (0, swimmer + Vec3::Y, false),
+            (0, deep_sites()[4].landmark, false),
+            (1, swimmer, false),
+        ] {
+            let mut creature = Varelse::ny(11, Sort::Buse, room, pos);
+            creature.st.brand = 2.;
+            sim.falt_mot_mob(&mut creature);
+            assert_eq!(creature.st.blot > 0., wet);
+            assert_eq!(creature.st.brand == 0., wet);
+        }
     }
 
     #[test]

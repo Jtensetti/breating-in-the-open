@@ -12,11 +12,17 @@ pub const HEAD: f32 = 2.58;
 pub const CEILING: f32 = 2.76;
 
 pub(crate) fn is_house(o: &Obj) -> bool {
-    o.pos.y > 150.
-        && matches!(
-            o.sort,
-            Objekt::Hydda | Objekt::Stall | Objekt::Smedja | Objekt::Torn
-        )
+    super::cairnfall::is_lodge(o)
+        || o.pos.y > 150.
+            && matches!(
+                o.sort,
+                Objekt::Hydda | Objekt::Stall | Objekt::Smedja | Objekt::Torn
+            )
+}
+
+/// Old Wick has a locked service door and a solid shaft.
+pub fn locked_beacon(o: &Obj) -> bool {
+    o.sort == Objekt::Torn && o.id & 0xffff_ff00 == 0xd700_b000
 }
 
 #[derive(Clone, Copy)]
@@ -115,6 +121,11 @@ fn local(o: &Obj, p: Vec3, yaw: f32) -> Vec3 {
 }
 
 pub(crate) fn obstacles(o: &Obj, p: Vec3, r: f32, out: &mut Vec<Hinder>) {
+    if locked_beacon(o) {
+        // Caller already tested the footprint against the query radius.
+        out.push(o.hinder().expect("tower footprint"));
+        return;
+    }
     let plan = Plan::new(o.sort);
     let mut add = |h: Hinder| {
         if h.avst(p.x, p.z).0 < r {
@@ -350,6 +361,31 @@ mod tests {
     }
 
     #[test]
+    fn nine_cairnfall_workrooms_have_open_doors_and_closed_walls() {
+        let world = Varld::ny();
+        let scene = Omgivning {
+            varld: &world,
+            rum: &Rum::Varld,
+            tid: 28.,
+            extra: &[],
+            falt: &|_, _| None,
+            borta: &|_| false,
+        };
+        let mut rooms = vec![];
+        world.objekt_nara(vec3(3090., 80., 1230.), 130., |o| {
+            if super::super::cairnfall::is_lodge(o) {
+                rooms.push(*o);
+            }
+        });
+        assert_eq!(rooms.len(), 9);
+        for o in rooms {
+            assert!(is_house(&o));
+            inspect(&scene, &o, Plan::new(o.sort).depth, CEILING)
+                .unwrap_or_else(|e| panic!("Cairnfall {:x}: {e}", o.id));
+        }
+    }
+
+    #[test]
     fn every_high_drift_building_has_a_clear_way_in_and_out() {
         let world = Varld::ny();
         let scene = Omgivning {
@@ -377,6 +413,13 @@ mod tests {
                     Objekt::Torn => 3,
                     _ => unreachable!(),
                 };
+                if locked_beacon(&o) {
+                    let eye = o.pos + Vec3::Y * 1.6;
+                    let door = local(&o, Vec3::Z * 3., 0.).with_y(eye.y);
+                    assert!(!scene.fri_sikt(door, eye) && !camera_clear(&scene, door, eye));
+                    assert!(!inom_rackhall(&scene, door, eye));
+                    continue;
+                }
                 results[slot] += 1;
                 if let Err(e) = inspect(&scene, &o, Plan::new(o.sort).depth, CEILING) {
                     failures.push(format!("Island {i}, {:?} {:x}: {e}", o.sort, o.id));

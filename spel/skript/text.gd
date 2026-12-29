@@ -523,6 +523,8 @@ const T := {
 	"casting_cairn_rails": "See those stones round the fire? They came off the east rail. Come winter we may have to fetch the west one too.",
 	"casting_cairn_guest": "Dove still sets two places at The Empty Inn. Tell her my brother sleeps down at the ferry house now.",
 	"casting_cairn_slip": "The lake took the bridge in one night. We ran a ferry till the herd wore a road over the top.",
+	"casting_cairn_roll": "The last room at Drovers' Rest is yours if you’re cold. There’s always a spare roll drying by the wall. Even in summer.",
+	"casting_cairn_iron": "See that cut in the ring at every door? We had to hack the ferry cable loose with the boats still on it.",
 	"casting_cairn_bells": "One bell to call the boat. One to send it back. When the water rose I could only carry one.",
 	"casting_rim": "I bound that wheel in orange canvas. Thump, thump, all the way from Old Kettle. Then one last crack.",
 	"casting_haul": "Six of us hauled the mould over the lip. From up there I could see straight into the yard.",
@@ -623,6 +625,8 @@ func plats(tb: Dictionary, p: Vector3, region: int, zon: int, mall: int) -> Arra
 	if zon == 2: return [SLATT, YTA, skydd]
 	if region >= 0: return [tb.regioner[region].namn[EN], YTA, skydd]
 	if q.length_squared() > 1400.0 * 1400.0:
+		for place in tb.atlas.get("reach_places", []):
+			if q.distance_squared_to(place[1]) < pow(float(place[2]), 2): return [place[0], place[3], skydd]
 		for ort in tb.atlas.kust:
 			if q.distance_squared_to(ort[1]) < 100.0 * 100.0: return [ort[0], ort[2], skydd]
 			for i in [3, 5]:

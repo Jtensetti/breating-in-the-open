@@ -541,7 +541,7 @@ fn katalog() -> Vec<Arbete> {
         &mut v, 35, "Mara Chalk", "The Inkwell",
         crate::varld::deep_sites()[4].camp,
         "Pale seams in the dark",
-        "The bowl beneath Orphan Spit has pale crystals on its low side. Take the wide lane, then look down from the rim. Bring me one piece of deepglow from any vein; leave the tallest seam for the next traveller.",
+        "The old pump stands in the water beneath Orphan Spit. The brass wheel marks the shallows. Walk the high bank if you want to keep dry. Bring me one piece of deepglow from any vein.",
         "My grandmother drew the well's edges with that mineral. The map survived the pump.",
         vec![Bevittna(DeepSite(4)), Lamna(Sak::Djupglod, 1)], 30, Sak::Vass,
     );

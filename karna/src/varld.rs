@@ -19,6 +19,8 @@ pub const VARLD_R: f32 = 3800.0;
 mod ytter;
 pub use ytter::cairnfall;
 mod underfold;
+pub use underfold::inkwell;
+pub use inkwell::deep_water;
 pub use underfold::{DeepSite, deep_sites, RegionalLift, regional_lifts};
 pub mod roadside;
 pub mod foundry;
@@ -247,6 +249,7 @@ impl Obj {
         let (p, s) = (self.pos, self.s);
         let c = |r: f32, h: f32| Some(Hinder { id: self.id, ..Hinder::cyl(p.x, p.z, r * s, p.y - 1.5, p.y + h * s) });
         match self.sort {
+            Torn if inkwell::is_pump(self) => c(2.12, 3.17),
             Spill => c([1.13, 1.02, 0.9][(self.id & 3) as usize], [1.32, 1.1, 1.68][(self.id & 3) as usize]),
             Waypost => c(0.88, roadside::LOADS[roadside::cargo(self)].height()),
             Trade => c(0.86, crate::island_life::island_story((self.id >> 8 & 255) as usize).scene.height()),
@@ -336,7 +339,7 @@ fn under_base(x: f32, z: f32) -> f32 {
 pub fn hojd_under(x: f32, z: f32) -> f32 {
     let p = vec2(x, z);
     let h = underfold::station_grade(p, underfold::grade(p, under_base(x, z)) + underfold::relief(p));
-    lerp(h, UNDER + 70.0, mjuk(VARLD_R - 80.0, VARLD_R - 20.0, p.length()))
+    lerp(inkwell::bed(p, h), UNDER + 70.0, mjuk(VARLD_R - 80.0, VARLD_R - 20.0, p.length()))
 }
 thread_local! { static VAGAR: Vec<(Vec2, Vec2)> = vagar(); }
 
@@ -391,6 +394,7 @@ impl Varld {
         foundry::add_to(&mut objekt);
         underfold::add_to(&mut objekt);
         underfold::add_stations(&mut objekt);
+        inkwell::works(&mut objekt);
         for (i, (under, mut o)) in objekt.into_iter().enumerate() {
             if o.id == 0 { o.id = 0x8000_0000 | i as u32; }
             platser.entry((under, (o.pos.x / BIT).floor() as i32, (o.pos.z / BIT).floor() as i32)).or_default().push(o);
@@ -431,7 +435,7 @@ impl Varld {
             let (a, b, c, d) = (h[k], h[k + 1], h[k + K], h[k + K + 1]);
             let n = vec3((a + c - b - d) / 4.0, 1.0, (a + b - c - d) / 4.0).normalize();
             let (x, z) = (ox + i as f32 * 2.0 + 1.0, oz + j as f32 * 2.0 + 1.0);
-            mark[j * RAST + i] = if under { if n.y < 0.72 { Mark::Sten } else if brus(x * 0.03, z * 0.03) > 0.5 { Mark::Moss } else { Mark::Aska } } else { mark_typ(x, z, (a + b + c + d) / 4.0, n.y) };
+            mark[j * RAST + i] = if under && inkwell::plane(vec2(x,z)).is_some_and(|level| (b+c)*0.5 < level) { Mark::Vatten } else if under { if n.y < 0.72 { Mark::Sten } else if brus(x * 0.03, z * 0.03) > 0.5 { Mark::Moss } else { Mark::Aska } } else { mark_typ(x, z, (a + b + c + d) / 4.0, n.y) };
         } }
         let mut obj = self.platser.get(&(under, cx, cz)).cloned().unwrap_or_default();
         let bit = Bit { h, mark, obj: vec![] };

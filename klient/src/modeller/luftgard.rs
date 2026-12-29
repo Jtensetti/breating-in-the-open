@@ -14,7 +14,7 @@ const EK: u32 = 0x663827;
 const GLAS: u32 = 0xffc763;
 const GULD: u32 = 0xe6a944;
 
-pub(super) fn bygg(b: &mut B, sort: Objekt, nara: bool) {
+pub(super) fn bygg(b: &mut B, sort: Objekt, nara: bool, lodge: bool) {
     let plan = Plan::new(sort);
     let wood = match sort {
         Objekt::Smedja => 0x305b60,
@@ -22,10 +22,14 @@ pub(super) fn bygg(b: &mut B, sort: Objekt, nara: bool) {
         Objekt::Torn => 0xa33f29,
         _ => 0x863e34,
     };
-    let plaster = match sort {
-        Objekt::Smedja => 0xb69b87,
-        Objekt::Stall => 0xd8a267,
-        _ => KALK,
+    let plaster = if lodge {
+        0xc2aa89
+    } else {
+        match sort {
+            Objekt::Smedja => 0xb69b87,
+            Objekt::Stall => 0xd8a267,
+            _ => KALK,
+        }
     };
 
     // The foundation ends at a low, walkable threshold. The eaves
@@ -116,7 +120,9 @@ pub(super) fn bygg(b: &mut B, sort: Objekt, nara: bool) {
         interior(b, plan, sort, wood);
     }
 
-    if sort == Objekt::Torn {
+    if lodge {
+        super::lodges::ridge(b, sort, nara);
+    } else if sort == Objekt::Torn {
         fyr(b, nara);
     } else {
         tak(b, sort, nara);
@@ -302,7 +308,13 @@ mod tests {
     fn both_meshes_have_a_passable_entrance_floor_and_roof() {
         for sort in [Objekt::Hydda, Objekt::Smedja, Objekt::Stall, Objekt::Torn] {
             let plan = Plan::new(sort);
-            for detail in [2, 3] {
+            let lodge = crate::modeller::lodges::STYLE as u32;
+            let details: &[u32] = if sort == Objekt::Torn {
+                &[2, 3]
+            } else {
+                &[2, 3, lodge, lodge + 1]
+            };
+            for &detail in details {
                 let mesh = crate::modeller::objekt(sort, detail);
                 for x in [-0.75, 0., 0.75] {
                     for y in [0.33, 1.2, 1.85, 2.45] {
@@ -357,7 +369,11 @@ mod tests {
                 let eye = o.pos + Vec3::Y * 1.6 * o.s;
                 let street = eye + forward * (plan.depth + 0.5);
                 for offset in [-0.5, 0., 0.5] {
-                    assert!(scene.fri_sikt(eye, street + side * offset), "{o:?}");
+                    assert_eq!(
+                        scene.fri_sikt(eye, street + side * offset),
+                        !karna::varld::sky_houses::locked_beacon(&o),
+                        "{o:?}"
+                    );
                 }
                 assert!(
                     !scene.fri_sikt(eye, eye + side * (plan.depth + 0.5)),

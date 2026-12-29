@@ -15,6 +15,7 @@ pub struct Spring {
 }
 
 pub fn island_spring(i: usize) -> Option<Spring> {
+    if i == super::loom::LOOM { return Some(super::loom::WASH); }
     if i == super::downs::DOWNS {
         return Some(super::downs::BROOK);
     }

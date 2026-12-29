@@ -86,7 +86,7 @@ class Provlogg(unittest.TestCase):
     def test_island_routes_require_every_step_in_order(self):
         for route, typ, checks in [
             ("islander", "ISLANDER", [
-                "all 178 islands have distinct names", "the worker offers an optional trade",
+                "all 180 islands have distinct names", "the worker offers an optional trade",
                 "listening costs nothing", "the worker offers an optional trade",
                 "one exchange at the displayed rate", "no pledge, job or bearing",
                 "crossed the mill threshold", "reopened indoors with the traded goods",
@@ -103,6 +103,10 @@ class Provlogg(unittest.TestCase):
                 summary = f"{typ} DONE: {n} of {n} checks\n"
                 log = "".join(rows) + summary
                 self.assertTrue(godkant(route, log))
+                if route == "islander":
+                    for total in (176, 178):
+                        self.assertTrue(godkant(route, log.replace("180", str(total))))
+                    self.assertFalse(godkant(route, log.replace("180", "179")))
                 for row in rows:
                     self.assertFalse(godkant(route, log.replace(row, "", 1)))
                 self.assertFalse(godkant(route, "".join(rows[::-1]) + summary))

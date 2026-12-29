@@ -776,6 +776,39 @@ mod prov {
     }
 
     #[test]
+    fn cairnfall_hostel_spur_connects_both_sides_of_the_pass() {
+        use cairnfall::{HOSTEL, ROAD};
+        let v = Varld::ny();
+        let mut path = vec![ROAD[2]];
+        path.extend(HOSTEL);
+        path.push(ROAD[5]);
+        path.extend(path.clone().into_iter().rev().skip(1));
+        let jaw = crate::strid::fysik(&crate::proto::JagLage {
+            rider: Some(crate::data::Sort::Stenbagge),
+            maxork: 100., orkfaktor: 1., ..Default::default()
+        });
+        travel(&v, &path, &jaw);
+        ga(&v, &path);
+    }
+
+    #[test]
+    fn guests_can_walk_in_from_the_cart_road_and_return() {
+        let v = Varld::ny();
+        let mut rooms = vec![];
+        v.objekt_nara(vec3(3090., 80., 1230.), 130., |o| {
+            if cairnfall::is_lodge(o) {
+                rooms.push(vec2(o.pos.x, o.pos.z));
+            }
+        });
+        assert_eq!(rooms.len(), 9);
+        for centre in rooms {
+            let street = if centre.y < 1200. { cairnfall::HOSTEL[2] } else { cairnfall::ROAD[6] };
+            let approach = vec2(centre.x, street.y);
+            ga(&v, &[street, approach, centre, approach, street]);
+        }
+    }
+
+    #[test]
     fn cairnfall_drovers_and_walkers_can_reach_both_banks_and_the_ferry_house() {
         use cairnfall::{ROAD, SLIP};
         let v = Varld::ny();

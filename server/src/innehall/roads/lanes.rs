@@ -150,6 +150,8 @@ pub(super) fn extend(a: &mut Atlas) {
     {
         a.stop(CAIRNFALL + j, start.lerp(end, 0.5), end - start, 4, work);
     }
+    let inn = cairnfall::HOSTEL;
+    a.stop(CAIRNFALL + 5, inn[2].lerp(inn[3], 0.7), inn[3] - inn[2], 4, Market);
     for j in 0..12 {
         let angle = (j as f32 + 0.5) * std::f32::consts::TAU / 12. + 0.13;
         let d = vec2(angle.cos(), angle.sin());

@@ -3,13 +3,9 @@
 use crate::bygg::{B, GLOD};
 use crate::kit::BRONS;
 use karna::{Vec3, vec3};
-use karna::varld::{Obj, Objekt};
 use std::f32::consts::TAU;
 
 pub(crate) const STYLE: u8 = 34; // After the four hometowns' 24 variants.
-pub(crate) fn is_beacon(o: &Obj) -> bool {
-    o.sort == Objekt::Torn && o.id & 0xffff_ff00 == 0xd700_b000
-}
 pub(super) fn build(b: &mut B, near: bool) {
     let n = 12;
     b.f(0x454a52).kon(Vec3::Y * -0.10, 2.14, 2.14, 0.75, n);

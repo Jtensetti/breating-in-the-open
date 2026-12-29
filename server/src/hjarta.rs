@@ -24,19 +24,22 @@ use std::time::{Duration, Instant};
 #[derive(Clone, Default, Serialize, Deserialize)]
 struct Data { mer: JagMer, pos: Vec3, #[serde(default)] journal: Journal }
 
-// Before the quest journal, the floor of The Underfold rose to UNDER+70
-// near the old map edge. Restore affected characters at ground level to
-// prevent a fall from the missing shelf. Preserve X/Z and all positions
-// from newer saves, including jumps and falls.
+// The former outer shelf needs a legacy correction. In the flooded yard,
+// preserve airborne and swimming saves while lifting buried travellers to
+// the new floor or the same floating depth used by the movement solver.
 fn las_kar(s: &str) -> serde_json::Result<Data> {
     let mut d: Data = serde_json::from_str(s)?;
     let p = d.pos;
-    if ar_under(p.y) && p.x.hypot(p.z) > HEM_R - 90.
-        && serde_json::from_str::<serde_json::Value>(s)?.get("journal").is_none()
-    {
-        let golv = Varld::ny().hojd(p.x, p.z, true);
-        if p.y > golv + 3. || p.y < golv {
-            d.pos.y = golv;
+    if ar_under(p.y) && p.x.hypot(p.z) > HEM_R - 90. {
+        let legacy = serde_json::from_str::<serde_json::Value>(s)?.get("journal").is_none();
+        if legacy || inkwell::in_yard(vec2(p.x, p.z)) {
+            let floor = Varld::ny().hojd(p.x, p.z, true);
+            let water = deep_water(p);
+            let support = water.map_or(floor, |y| floor.max(y - 0.9));
+            if p.y < floor || water.is_some_and(|y| p.y < y - 1.3)
+                || (legacy && p.y > support + 3.) {
+                d.pos.y = support;
+            }
         }
     }
     Ok(d)
@@ -673,10 +676,11 @@ impl Hjarta {
         let mall = if under { let m = REGION[2].mitt; (p.distance(m - m.normalize() * 30.0) < 20.0).then_some(URANDAN) } else { (0..4).find(|&i| p.distance(dungeon(i)) < 16.0).or_else(|| (0..4).find(|&i| p.distance(REGION[i].mitt) < 18.0).map(|i| i + RAID0)) };
         let Some(mall) = mall else { self.till(id, TillKlient::Nej("ingen_ingang".into())); return };
         let g = self.kar[&id].d.mer.gruppid;
-        // Gruppen är redan där inne: gå efter
-        if let Some((&rum, i)) = self.inst.iter().find(|(_, i)| i.mall as usize == mall && ((g != 0 && i.grupp == g) || i.medlemmar.contains(&id))) { let _ = i; self.slapp_in(vec![id], rum, mall); return; }
-        // Regional freight shafts open the deep settlements, not the final raid.
-        if mall == URANDAN && !self.saml.gap { self.till(id, TillKlient::Nej("deep_gate_closed".into())); return; }
+        match entrance(&self.inst, mall, self.saml.gap, id, g) {
+            Ok(Some(room)) => { self.slapp_in(vec![id], room, mall); return; }
+            Err(reason) => { self.till(id, TillKlient::Nej(reason.into())); return; }
+            Ok(None) => {}
+        }
         let max = MALLAR[mall].grupp.1 as usize;
         let mut v = vec![id];
         if g != 0 { for &i in &self.grupper[&g] { if i != id && self.kar[&i].inne && self.kar[&i].rum == 0 && self.kar[&i].d.pos.distance(pl.pos) < 70.0 && v.len() < max { v.push(i); } } }
@@ -694,6 +698,21 @@ impl Hjarta {
         let _ = zon;
     }
 }
+// A returning party can rejoin its own encounter during a change of cycle.
+// Someone newly arriving via freight must still wait for all four pillars.
+fn entrance(rooms: &HashMap<u32, Inst>, template: usize, open: bool, id: u64, group: u32)
+    -> Result<Option<u32>, &'static str>
+{
+    let closed = template == URANDAN && !open;
+    for (&room, instance) in rooms {
+        if instance.mall as usize == template && (instance.medlemmar.contains(&id)
+            || (!closed && group != 0 && instance.grupp == group)) {
+            return Ok(Some(room));
+        }
+    }
+    if closed { Err("deep_gate_closed") } else { Ok(None) }
+}
+
 /// Karaktären som fil. Läsbar JSON, så att den är din på riktigt.
 #[derive(Serialize, Deserialize)]
 pub struct Export { pub version: u32, pub bonus: u16, pub mer: JagMer, #[serde(default)] pub varld: String, #[serde(default)] pub intyg: String }
@@ -713,6 +732,25 @@ fn ohex<const N: usize>(s: &str) -> Option<[u8; N]> { if s.len() != N * 2 || !s.
 #[cfg(test)]
 mod test {
     use super::*;
+    #[test]
+    fn regional_travel_does_not_unlock_the_final_raid() {
+        let mut world = Samhalle::default();
+        let mut rooms = HashMap::new();
+        let enter = |rooms: &HashMap<u32, Inst>, gap, id| entrance(rooms, URANDAN, gap, id, 11);
+        for pillar in [2, 0, 3, 1] {
+            assert_eq!(enter(&rooms, world.gap, 7), Err("deep_gate_closed"));
+            assert_eq!(entrance(&rooms, RAID0, world.gap, 7, 11), Ok(None));
+            world.vack(pillar);
+        }
+        assert_eq!(enter(&rooms, world.gap, 7), Ok(None));
+        rooms.insert(42, Inst { nod: 1, mall: URANDAN as u8, n: 1, fyll: 0, grupp: 11,
+            skapad: Instant::now(), medlemmar: vec![7] });
+        assert_eq!(enter(&rooms, true, 8), Ok(Some(42)));
+        assert_eq!(enter(&rooms, false, 7), Ok(Some(42)));
+        assert_eq!(enter(&rooms, false, 8), Err("deep_gate_closed"));
+        assert_eq!(entrance(&rooms, URANDAN, true, 8, 0), Ok(None));
+    }
+
     #[test]
     fn meal_replay_refreshes_the_new_owner_after_one_debit() {
         let mut h = Hjarta::ny(crate::val(0, ":memory:".into())).unwrap();
@@ -821,6 +859,33 @@ mod test {
             assert_eq!(h.kar[&id].d.pos, spawn);
             assert_eq!(h.bok.har(id as i64, Sak::Bar), 5);
         }
+    }
+
+    #[test]
+    fn inkwell_saves_respect_swimming_and_the_raised_banks() {
+        let world = Varld::ny();
+        let reload = |p: Vec3, legacy| {
+            let mut save = serde_json::to_value(Data { pos: p, ..Default::default() }).unwrap();
+            if legacy { save.as_object_mut().unwrap().remove("journal"); }
+            las_kar(&save.to_string()).unwrap().pos
+        };
+        let pool = inkwell::position(51., -7.);
+        let swim = vec3(pool.x, inkwell::level() - 0.9, pool.y);
+        assert!(world.hojd(pool.x, pool.y, true) < swim.y - 3.);
+        let bank = inkwell::position(85., 5.);
+        let dry = vec3(bank.x, world.hojd(bank.x, bank.y, true), bank.y);
+        assert!(dry.y > inkwell::level());
+        for legacy in [true, false] {
+            for dy in [-0.15, 0., 0.1] {
+                let p = swim + Vec3::Y * dy;
+                assert_eq!(reload(p, legacy), p);
+            }
+            assert_eq!(reload(swim - Vec3::Y * 3., legacy), swim);
+            assert_eq!(reload(dry - Vec3::Y * 4., legacy), dry);
+        }
+        let high = swim + Vec3::Y * 8.;
+        assert_eq!(reload(high, false), high);
+        assert_eq!(reload(high, true), swim);
     }
 
     #[test]

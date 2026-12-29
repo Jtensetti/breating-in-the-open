@@ -1,0 +1,16 @@
+# The Inkwell. Z up, dimensions in metres. A pair of forked cheeks supports
+# the broken drive wheel of a reciprocating brass lift pump.
+units("m")
+base = cyl(2.12,0.68,segs=12,z0=0) | mat("slate",color=(0.20,0.24,0.29),roughness=0.85)
+drum = cyl(1.47,2.25,segs=12,z0=0.68) | mat("fired_clay",color=(0.57,0.28,0.17),roughness=0.65)
+sill = cyl(1.72,0.24,segs=12,z0=2.93) | mat("bronze",color=(0.86,0.52,0.21),metallic=0.80,roughness=0.32)
+front = box(0.68,0.34,2.83,z0=3.17) | cut(cyl(0.235,0.6,segs=16) | rot(90,0,0) | move(0,0,5.63)) | move(0,-0.68,0) | mat("verdigris",color=(0.19,0.47,0.44),roughness=0.51)
+rear = box(0.68,0.34,2.83,z0=3.17) | cut(cyl(0.235,0.6,segs=16) | rot(90,0,0) | move(0,0,5.63)) | move(0,0.68,0) | mat("verdigris",color=(0.19,0.47,0.44),roughness=0.51)
+_spoke = box(0.15,3.38,0.22)
+wheel = cyl(1.91,0.34,segs=24) | cut(cyl(1.58,0.50,segs=24))
+  | add(_spoke) | add(_spoke | rot(0,0,60)) | add(_spoke | rot(0,0,-60))
+  | add(cyl(0.42,0.46,segs=12)) | cut(cyl(0.23,0.6,segs=16)) | rot(90,0,0) | move(0,0,5.63) | mat("bronze",color=(0.86,0.52,0.21),metallic=0.80,roughness=0.32)
+shaft = cyl(0.22,2.2,segs=10) | rot(90,0,0) | move(0,0,5.63) | mat("shaft",color=(0.35,0.24,0.16),roughness=0.55)
+rim = cyl(1.62,0.18,segs=12,z0=2.18) | cut(cyl(1.47,0.45,segs=12,z0=2.05)) | mat("bronze",color=(0.86,0.52,0.21),metallic=0.80,roughness=0.32)
+foot = cyl(1.65,0.18,segs=12,z0=0.68) | cut(cyl(1.47,0.45,segs=12,z0=0.55)) | mat("verdigris",color=(0.19,0.47,0.44),roughness=0.51)
+cap = cyl(0.31,0.10,segs=8) | rot(90,0,0) | move(0,-1.15,5.63) | mat("opal",color=(0.46,0.93,0.83),roughness=0.23)

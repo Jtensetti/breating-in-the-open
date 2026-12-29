@@ -71,7 +71,7 @@ pub struct Omgivning<'a> {
 }
 impl Omgivning<'_> {
     pub fn falt_vid(&self, x: f32, z: f32) -> Option<Falt> { (self.falt)((x / RUTA).floor() as i32, (z / RUTA).floor() as i32) }
-    pub fn vatten(&self, p: Vec3) -> f32 { match self.rum { Rum::Varld => if crate::back::i_backen(p) { 330.12 } else if p.y>150. { spring_water(p).unwrap_or(-1e6) } else if ar_under(p.y) || p.y > 60.0 || (self.varld.gap_oppet.get() && vec2(p.x, p.z).length() < GAP_R) { -1e6 } else { 0.0 }, Rum::Instans(i) => i.vatten(p.x, p.z) } }
+    pub fn vatten(&self, p: Vec3) -> f32 { match self.rum { Rum::Varld => if crate::back::i_backen(p) { 330.12 } else if p.y>150. { spring_water(p).unwrap_or(-1e6) } else if ar_under(p.y) { deep_water(p).unwrap_or(-1e6) } else if p.y > 60.0 || (self.varld.gap_oppet.get() && vec2(p.x, p.z).length() < GAP_R) { -1e6 } else { 0.0 }, Rum::Instans(i) => i.vatten(p.x, p.z) } }
     pub fn mark(&self, p: Vec3) -> f32 {
         let h = match self.rum {
             Rum::Varld if let Some(y) = o_hojd(p) => y,
@@ -124,7 +124,14 @@ impl Omgivning<'_> {
                     }
                     let Some(h) = o.hinder() else { return };
                     if h.avst(p.x, p.z).0 >= r || (self.borta)(o.id) { return; }
-                    if sky_houses::is_house(o) {
+                    if inkwell::is_pump(o) {
+                        ut.push(h);
+                        for (width,depth,top) in [(0.34,0.85,6.0),(1.91,0.18,7.54)] {
+                            let drive=Hinder { id:o.id, ..Hinder::lada(o.pos.x,o.pos.z,width,depth,o.rot,
+                                o.pos.y+3.17,o.pos.y+top) };
+                            if drive.avst(p.x,p.z).0<r { ut.push(drive); }
+                        }
+                    } else if sky_houses::is_house(o) {
                         sky_houses::obstacles(o, p, r, ut);
                     } else {
                         ut.push(h);
@@ -206,7 +213,8 @@ impl Omgivning<'_> {
     /// Fri sikt mellan två punkter (för vakter och strålar).
     pub fn fri_sikt(&self, a: Vec3, b: Vec3) -> bool {
         // A timber partition can be thinner than the old outdoor ray step.
-        let step = if a.y.max(b.y) > 150. && matches!(self.rum, Rum::Varld) { 0.12 } else { 1.2 };
+        let step = if matches!(self.rum, Rum::Varld)
+            && (a.y.max(b.y) > 150. || cairnfall::crosses_lodges(a, b)) { 0.12 } else { 1.2 };
         let n = (a.distance(b) / step).ceil().max(1.0);
         let mut buf = vec![];
         for i in 1..n as i32 {

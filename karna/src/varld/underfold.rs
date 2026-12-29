@@ -1,8 +1,9 @@
 //! Underfold excursions below northern and southern ports.
-//! Southern landforms share the terrain sampler and collision grid; northern terrain and pressure rules are unchanged.
+//! Landings and work paths use the same terrain sampler as the client.
 //! New fixed IDs occupy previously unused slots in the coastal range.
 use super::{Obj, Objekt, YTTRE, Vec2, Vec3, hojd, hojd_under, vec2, vec3};
 use std::sync::OnceLock;
+pub mod inkwell;
 
 #[derive(Clone, Copy, Debug)]
 pub struct DeepSite {
@@ -170,7 +171,7 @@ pub(super) fn grade(p: Vec2, original: f32) -> f32 {
 // Clear fallen growth from the new inhabited paths, without deleting
 // resources anywhere else. Fixed pieces on the route shoulders remain.
 pub(super) fn clear_path(p: Vec2) -> bool {
-    regional_pocket(p) || PORTS.iter().any(|&port| {
+    inkwell::cleared(p) || regional_pocket(p) || PORTS.iter().any(|&port| {
         let (a,b) = work_lane(port);
         let f = (b-a).normalize();
         let q = p-a;

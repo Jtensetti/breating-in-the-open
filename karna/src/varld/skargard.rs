@@ -1,6 +1,7 @@
 //! Fixed islands and rest stops in The High Drift. Each index persists.
 //! The chart suggests routes. Players can always leave them.
 mod downs;
+mod loom;
 pub mod springs;
 use super::{Mark, Obj, Objekt};
 use crate::brus::mjuk;
@@ -10,7 +11,7 @@ use std::collections::HashMap;
 use std::sync::OnceLock;
 
 /// Center XZ, base elevation and maximum radius in meters.
-pub const OAR: [(f32, f32, f32, f32); 178] = [
+pub const OAR: [(f32, f32, f32, f32); 180] = [
     // Kite's End and the first outcrops.
     (120., 300., 330., 34.),   // 0
     (165., 262., 324., 15.),   // 1
@@ -219,6 +220,8 @@ pub const OAR: [(f32, f32, f32, f32); 178] = [
     // The shepherds' branch north of Marlpit Green.
     (-1504., -224., 305., 12.),  // 176 Old Wick
     (-1504., -448., 340., 196.), // 177 Bellwether Downs
+    (-1504., -702., 395., 25.), // 178 Pinchgate
+    (-1504., -1056., 456., 316.), // 179 The Crooked Loom
 ];
 
 /// Islands above the harbors, clockwise from the north per W-09.
@@ -296,7 +299,7 @@ pub const FLYGLEDER: &[&[usize]] = &[
     &[14, 15],
     &[12, 1],
     &[0, 2],
-    &[147, downs::WICK, downs::DOWNS],
+    &[147, downs::WICK, downs::DOWNS, loom::GATE, loom::LOOM],
 ];
 
 /// The vent marks the center of the updraft. The air column still
@@ -344,6 +347,7 @@ pub fn strandradie(i: usize, q: Vec2) -> f32 {
     if i == downs::DOWNS {
         return r * downs::coast(a);
     }
+    if i == loom::LOOM { return r * loom::coast(a); }
     let u = if i % 2 == 0 { a.y } else { a.x };
     let v = if i % 3 == 0 { -a.x } else { a.y };
     r * (0.85 + 0.078 * (2. * u * u - 1.) + 0.046 * v * (4. * v * v - 3.) + 0.026 * a.x)
@@ -389,6 +393,7 @@ pub fn o_relief(i: usize, q: Vec2) -> f32 {
         let hill = downs::ridges(q) * mjuk(0., 26., rim);
         return downs::BROOK.carve(q, hill);
     }
+    if i == loom::LOOM { return loom::relief(q, rim); }
     let hill = |x, z, width| mjuk(width, 0., a.distance(vec2(x, z)));
     let side = if i % 2 == 0 { 1. } else { -1. };
     let high = if i == 0 {
@@ -445,6 +450,7 @@ pub fn o_marktyp(i: usize, q: Vec2) -> Mark {
     if i == downs::DOWNS {
         return downs::surface(q, o_relief(i, q));
     }
+    if i == loom::LOOM { return loom::surface(q, o_relief(i,q)); }
     if i == downs::WICK {
         return Mark::Sten;
     }
@@ -596,6 +602,10 @@ pub(crate) fn utrusta(v: &mut Vec<(bool, Obj)>) {
         if let Some(b) = bryggbrunn(i) {
             satt(Andhal, (b.x - x) / r, (b.z - z) / r, 1.);
             satt(Glodlok, 0.27, 0.57, 1.3);
+        }
+        if matches!(i, loom::GATE | loom::LOOM) {
+            loom::lots(i, |sort, dx, dz, scale| satt(sort, dx / r, dz / r, scale));
+            continue;
         }
         if matches!(i, downs::WICK | downs::DOWNS) {
             // The surveyed settlements include their own workstations.

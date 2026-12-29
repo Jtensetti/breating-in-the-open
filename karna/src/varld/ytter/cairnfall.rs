@@ -29,6 +29,45 @@ pub const SLIP: [Vec2; 6] = [
     at(146., 192.),
     at(106., 184.),
 ];
+// Copperjaw drovers carved an older, steeper spur past the summit.
+// Two rows of boarding houses face one another across the old track.
+pub const HOSTEL: [Vec2; 6] = [
+    ROAD[3],
+    at(84., -144.),
+    at(110., -160.),
+    at(140., -160.),
+    at(158., -144.),
+    ROAD[4],
+];
+
+// Local place names appear when a traveller arrives. They create no new
+// quest markers, reputation, travel points or network state.
+pub const PLACES: [(&str, Vec2, f32); 3] = [
+    ("Drovers' Rest", at(124., -160.), 36.),
+    ("East Rail Yard", at(154., 0.), 42.),
+    ("The Low Ferry", at(118., 180.), 34.),
+];
+
+pub fn is_lodge(o: &Obj) -> bool {
+    matches!(o.id, 0xe200_4800..=0xe200_4803 | 0xe200_4a00..=0xe200_4a04)
+        && matches!(o.sort, Hydda | Smedja | Stall)
+}
+
+// A sight line can start at either end of the lane or cross on a diagonal.
+pub(crate) fn crosses_lodges(a: crate::Vec3, b: crate::Vec3) -> bool {
+    let lo = a.min(b);
+    let hi = a.max(b);
+    if hi.y < 56. || lo.y > 101. {
+        return false;
+    }
+    [
+        (at(100., -178.), at(146., -142.)),
+        (at(140., -22.), at(186., 26.)),
+    ]
+    .into_iter()
+    .any(|(start, end)| lo.x < end.x && hi.x > start.x && lo.z < end.y && hi.z > start.y)
+}
+
 const WEST: [Vec2; 2] = [at(0., 0.), at(40., 0.)];
 
 pub(super) fn distance(p: Vec2) -> f32 {
@@ -38,6 +77,7 @@ pub(super) fn distance(p: Vec2) -> f32 {
     }
     ROAD.windows(2)
         .chain(SLIP.windows(2))
+        .chain(HOSTEL.windows(2))
         .chain(WEST.windows(2))
         .map(|w| segavst(p, w[0], w[1]))
         .fold(f32::INFINITY, f32::min)
@@ -76,7 +116,14 @@ pub(super) fn relief(p: Vec2, old: f32, rock: f32, grit: f32) -> f32 {
     }
     // Preserve the original inn road and square where the two paths meet.
     let west = mjuk(-34., 0., x).max(mjuk(12., 34., z.abs()));
-    lerp(old, surface, west * mjuk(46., 0., extent))
+    let valley = lerp(old, surface, west * mjuk(46., 0., extent));
+    // The lee terrace was cut flat for carts. Keep both approaches gradual
+    // and leave the main pass at its existing grade.
+    let terrace =
+        mjuk(77., 102., x) * mjuk(184., 145., x) * mjuk(-119., -145., z) * mjuk(-201., -176., z);
+    let shelf = lerp(valley, 94., terrace);
+    let yard = mjuk(132., 141., x) * mjuk(201., 185., x) * mjuk(32., 24., z.abs());
+    lerp(shelf, 59., yard)
 }
 
 pub(super) fn clear(p: Vec2) -> bool {
@@ -85,6 +132,7 @@ pub(super) fn clear(p: Vec2) -> bool {
         || ((-4. ..=206.).contains(&q.x) && q.y.abs() < 23.)
         || q.distance_squared(vec2(122., 186.)) < 26. * 26.
         || q.distance_squared(vec2(84., -128.)) < 22. * 22.
+        || ((98. ..=150.).contains(&q.x) && (-179. ..=-142.).contains(&q.y))
 }
 
 // Slots 0x600–0xaff of Cairnfall's district. The low nibble selects the
@@ -172,10 +220,10 @@ pub(super) fn place(objects: &mut Vec<(bool, Obj)>) {
     put(0x74b, Waypost, 96., -136., 1.1, N); // signal
     // The lee side faces the broken span. Salvaged rails flank the
     // hearth. The cart stands by the smith.
-    put(0x800, Smedja, 148., -12., 1.15, N);
-    put(0x801, Hydda, 160., -14., 0.98, N);
-    put(0x802, Hydda, 164., 14., 1.08, -N);
-    put(0x803, Stall, 178., 18., 1., -N);
+    put(0x800, Smedja, 148., -12., 1.15, 0.);
+    put(0x801, Hydda, 160., -14., 0.98, 0.);
+    put(0x802, Hydda, 164., 14., 1.08, PI);
+    put(0x803, Stall, 178., 18., 1., PI);
     put(0x804, Torn, 136., 14., 1.25, PI);
     put(0x805, Lager, 148., 12., 0.87, 0.);
     put(0x806, Mur, 142., 12., 1., N);
@@ -188,6 +236,27 @@ pub(super) fn place(objects: &mut Vec<(bool, Obj)>) {
     put(0x818, Waypost, 172., 12., 1., -N);
     put(0x820, Sten, 134., -8., 1.4, 0.);
     put(0x821, Sten, 136., -10., 0.9, 0.);
+    // Drovers' Rest. Guests follow two spare sets of salvaged rails
+    // off the high pass. The hearth is shared even in a quiet season.
+    put(0xa00, Stall, 108., -170., 1.2, 0.);
+    put(0xa01, Hydda, 124., -170., 1.34, 0.);
+    put(0xa02, Smedja, 136., -170., 1.1, 0.);
+    put(0xa03, Hydda, 118., -150., 1.1, PI);
+    put(0xa04, Hydda, 134., -150., 1., PI);
+    put(0xa10, Lager, 126., -152., 0.86, 0.);
+    put(0xa11, Mur, 126., -148., 1.1, 0.);
+    put(0xa12, Mur, 116., -172., 1., 0.);
+    put(0xa13, Waypost, 116., -168., 0.95, 0.);
+    put(0xa15, Waypost, 144., -166., 1., 0.);
+    put(0xa18, Waypost, 110., -150., 1., PI);
+    put(0xa20, Glodlok, 94., -144., 1.2, 0.);
+    put(0xa21, Glodlok, 102., -148., 1., 0.);
+    put(0xa22, Glodlok, 144., -150., 1., 0.);
+    put(0xa23, Glodlok, 154., -128., 1.2, 0.);
+    put(0xa24, Gran, 112., -174., 1.35, 0.);
+    put(0xa25, Gran, 140., -174., 1.12, 0.);
+    put(0xa26, Gran, 130., -176., 1.4, 0.);
+    put(0xa27, Gran, 104., -174., 1., 0.);
     // The old ferry house at lake level is walkable from both the front
     // and a breach. One bell on the bank, its mate in the shallows.
     for (i, (x, z, r)) in [
@@ -225,6 +294,35 @@ pub(super) fn place(objects: &mut Vec<(bool, Obj)>) {
     .enumerate()
     {
         put(0x940 + i as u32, Glodlok, x, z, 1.3, 0.);
+    }
+}
+
+#[test]
+fn cairnfall_addresses_cover_workrooms_and_do_not_shadow_existing_landings() {
+    let v = super::super::Varld::ny();
+    for (i, &(name, centre, radius)) in PLACES.iter().enumerate() {
+        let y = v.hojd(centre.x, centre.y, false);
+        assert!(y > 0. && y < 125., "{name} at {y}");
+        for (_, other, r) in &PLACES[..i] {
+            assert!(centre.distance(*other) > radius + r);
+        }
+        for ort in super::YTTRE {
+            assert!(centre.distance(ort.mitt) > radius + 100.);
+            for road in 0..2 {
+                assert!(centre.distance(ort.mal(road)) > radius + 60.);
+            }
+        }
+        for lift in super::super::regional_lifts() {
+            assert!(centre.distance(vec2(lift.top.x, lift.top.z)) > radius + 12.);
+        }
+    }
+    let mut objects = vec![];
+    place(&mut objects);
+    for (_, o) in objects {
+        if is_lodge(&o) {
+            let (_, centre, radius) = PLACES[if o.id & 0xf00 == 0xa00 { 0 } else { 1 }];
+            assert!(centre.distance(vec2(o.pos.x, o.pos.z)) < radius);
+        }
     }
 }
 

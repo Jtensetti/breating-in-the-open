@@ -316,3 +316,42 @@ fn old_wick_to_the_shepherds_west_pass_and_back() {
     pilot.fly(WICK, 147, None);
     assert_eq!(pilot.stats.legs, 4);
 }
+
+#[test]
+fn cloth_courier_round_trip_from_the_downs_to_the_three_yards() {
+    use super::{downs::DOWNS, loom::{CLOTH, EAST, GATE, LOOM, PRESS, RETURN}};
+    use crate::varld::{o_relief, sky_houses::FLOOR};
+    let mut pilot = Journey::new();
+    pilot.body.pos = landning(DOWNS);
+    pilot.fly(DOWNS, GATE, None);
+    pilot.fly(GATE, LOOM, None);
+    let (x,z,y,_) = OAR[LOOM];
+    let at = |q: Vec2| vec3(x + q.x, y + o_relief(LOOM,q), z + q.y);
+    let start = pilot.stats.horizontal;
+    // The main press stands at the end of the western cart track.
+    // Enter its real doorway, walk back out, then take the other fork.
+    for q in [vec2(12., 76.), vec2(5., 23.)].iter().chain(PRESS.iter()) {
+        pilot.walk(LOOM, at(*q));
+    }
+    let forge = vec2(-235.,11.);
+    pilot.walk(LOOM, at(forge));
+    assert!((pilot.body.pos.y - at(forge).y - FLOOR * 1.2).abs() < 0.01);
+    for &q in PRESS.iter().rev()
+        .chain(CLOTH[1..3].iter()).chain(EAST[1..].iter())
+        .chain(EAST[..6].iter().rev()).chain(CLOTH[3..].iter())
+        .chain(RETURN[1..].iter()).chain(PRESS[..2].iter().rev()) {
+        pilot.walk(LOOM, at(q));
+        assert_eq!(pilot.body.lage, Lage::Mark);
+    }
+    let yards = pilot.stats.horizontal - start;
+    assert!(yards > 1150.);
+    assert!(o_relief(LOOM,vec2(-75.,-83.)) > 64.);
+    // Head for the south cove in three stretches before stepping off the lip.
+    for q in [vec2(4., 70.), vec2(15., 132.), vec2(4., 205.)] {
+        pilot.walk(LOOM, at(q));
+    }
+    pilot.fly(LOOM, GATE, None);
+    pilot.fly(GATE, DOWNS, None);
+    assert_eq!(pilot.stats.legs, 4);
+    eprintln!("The Crooked Loom: {yards:.1} m on the island, {:.1} m total, peak impact {:.1} m/s", pilot.stats.horizontal, pilot.stats.impact);
+}

@@ -295,7 +295,7 @@ fn water(i: usize, s: Spring, far: bool) -> Run {
     run
 }
 
-pub(super) fn append(o: &mut Himmelo, i: usize, s: Spring, far: bool) {
+pub(super) fn append(o: &mut Himmelo, i: usize, s: Spring, far: bool) -> usize {
     let rings = if far {
         5
     } else {
@@ -314,12 +314,14 @@ pub(super) fn append(o: &mut Himmelo, i: usize, s: Spring, far: bool) {
     for tri in original[..turf].chunks_exact(3) {
         banks.triangle(o, [tri[0], tri[1], tri[2]]);
     }
+    let bank_end = o.ix.len();
     o.ix.extend_from_slice(&original[turf..]);
     boards(o, i, s, far);
     if !far {
         bankside(o, i, s);
     }
     o.spring = Some(water(i, s, far));
+    bank_end
 }
 
 #[cfg(test)]
