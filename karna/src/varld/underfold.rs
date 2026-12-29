@@ -118,6 +118,24 @@ fn lid_loop_distance(q: Vec2) -> f32 {
         .fold(f32::INFINITY, f32::min)
 }
 
+// Long Cell's eastern terraces form a separate orchard walk. The old
+// central lane remains open to travellers who do not want the climb.
+const CELL_WALK: [Vec2; 9] = [
+    vec2(0., -54.),
+    vec2(22., -68.),
+    vec2(45., -70.),
+    vec2(64., -52.),
+    vec2(68., -18.),
+    vec2(66., 20.),
+    vec2(45., 48.),
+    vec2(20., 60.),
+    vec2(0., 55.),
+];
+fn cell_walk_distance(q: Vec2) -> f32 {
+    CELL_WALK.windows(2).map(|w| super::segavst(q, w[0], w[1]))
+        .fold(f32::INFINITY, f32::min)
+}
+
 // Keep the old harbour and its exits unchanged. The southern branches
 // develop asymmetrical ridges, one sunken bowl and a terraced grove.
 // Local coordinates are derived from the same world addresses as the roads.
@@ -144,7 +162,10 @@ pub(super) fn relief(p: Vec2) -> f32 {
             1 => -17. * hill(36., 8., 24., 41.) + 14. * hill(-38., 28., 26., 48.),
             _ => 18. * hill(-36., -18., 19., 32.) + 24. * hill(39., 34., 23., 42.),
         };
-        return edge * away * delta;
+        // Suppress the steep natural ribs immediately beside the new
+        // terrace road; the surrounding hill remains an enclosing wall.
+        let road = if i == 2 { mjuk(3., 18., cell_walk_distance(q)) } else { 1. };
+        return edge * away * delta * road;
     }
     0.
 }
@@ -186,6 +207,13 @@ pub(super) fn grade(p: Vec2, original: f32) -> f32 {
         let blend = mjuk(22., 6., d) * mjuk(12., 22., q.x);
         return original + (target - original) * blend;
     }
+    let q = local(p, PORTS[5]);
+    if (0. ..86.).contains(&q.x) && (-90. ..82.).contains(&q.y) {
+        let d = cell_walk_distance(q);
+        let target = heights[5].1 + 8. * mjuk(0., 62., q.x);
+        let blend = mjuk(22., 6., d) * mjuk(8., 20., q.x);
+        return original + (target - original) * blend;
+    }
     original
 }
 
@@ -193,6 +221,9 @@ pub(super) fn grade(p: Vec2, original: f32) -> f32 {
 // resources anywhere else. Fixed pieces on the route shoulders remain.
 pub(super) fn clear_path(p: Vec2) -> bool {
     inkwell::cleared(p) || regional_pocket(p) || {
+        let q = local(p, PORTS[5]);
+        q.x > 0. && q.x < 86. && q.y > -90. && q.y < 82. && cell_walk_distance(q) < 7.
+    } || {
         let q = local(p, PORTS[1]);
         q.x > 0. && q.x < 80. && q.y > -5. && q.y < 82. && lid_loop_distance(q) < 7.
     } || PORTS.iter().any(|&port| {
@@ -288,6 +319,27 @@ const CELL: &[Piece] = &[
     (Kristall,-14.,16.,1.2), (Hydda,-16.,38.,1.1), (Lager,-10.,44.,1.),
 ];
 
+// Remains of the retaining walls, a fungal canopy and an old shelter
+// stand beside the eastern orchard walk. Both ends are ungated.
+const CELL_TERRACES: &[Piece] = &[
+    (Mur, 27., -54., 1.3),
+    (Mur, 38., -54., 1.3),
+    (Lager, 49., -49., 0.9),
+    (Svamptrad, 48., -35., 3.8),
+    (Svamptrad, 50., -15., 4.7),
+    (Svamptrad, 51., 6., 3.5),
+    (Hydda, 48., 25., 1.05),
+    (Stall, 31., 40., 1.1),
+    (Glodlok, 29., 48., 1.2),
+    (Kristall, 19., 43., 1.1),
+    (Svamptrad, 77., -35., 4.3),
+    (Svamptrad, 79., -12., 4.8),
+    (Kristall, 77., 12., 1.4),
+    (Sten, 72., 39., 1.5),
+    (Glodlok, 50., 66., 1.1),
+    (Obelisk, 36., 73., 1.5),
+];
+
 pub(super) fn add_to(objects: &mut Vec<(bool, Obj)>) {
     for (i, site) in deep_sites().iter().enumerate() {
         let centre = vec2(site.landmark.x, site.landmark.z);
@@ -309,6 +361,12 @@ pub(super) fn add_to(objects: &mut Vec<(bool, Obj)>) {
             // Use a separate range; never renumber the original corridor.
             for (n, &(kind, x, z, scale)) in LID_GLADE.iter().enumerate() {
                 place(0x280 + n as u32, kind, centre + side * x + forward * z,
+                      scale, true, yaw);
+            }
+        }
+        if i == 5 {
+            for (n, &(kind, x, z, scale)) in CELL_TERRACES.iter().enumerate() {
+                place(0x2a0 + n as u32, kind, centre + side * x + forward * z,
                       scale, true, yaw);
             }
         }
@@ -416,7 +474,7 @@ mod tests {
         let mut ids: HashSet<_> = old.iter().map(|(_, o)| o.id).collect();
         let mut new = Vec::new();
         add_to(&mut new);
-        assert_eq!(new.len(), 131 + LID_GLADE.len());
+        assert_eq!(new.len(), 131 + LID_GLADE.len() + CELL_TERRACES.len());
         for (below, o) in new {
             assert!(ids.insert(o.id), "Object ID reused: {:?}", o);
             let site = &deep_sites()[((o.id >> 12) & 15) as usize];
