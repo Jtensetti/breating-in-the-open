@@ -39,7 +39,8 @@ pub(super) fn relief(q: Vec2, rim: f32) -> f32 {
     let beach = 44. * hill(143., 99., 83., 88.)
         + 21. * hill(89., 165., 36., 46.)
         + 16. * hill(157., -31., 65., 53.)
-        + 22. * hill(224., -92., 52., 75.);
+        + 22. * hill(224., -92., 52., 75.)
+        + 12. * hill(111., 213., 42., 38.);
     let land =
         (38. * rise + (scarp + orchard + beach) * (0.94 + grain * 0.13)) * mjuk(0., 32., rim);
     WASH.carve(q, land)
@@ -87,8 +88,20 @@ pub(super) const EAST: [Vec2; 7] = [
     vec2(232., 6.),
 ];
 
+// The southern common is a second way between the landing and the ropewalk.
+// Its crest hides the coast watch until the traveller leaves the main lane.
+pub(super) const COMMON: [Vec2; 11] = [
+    vec2(30., 162.), vec2(49., 171.), vec2(77., 158.),
+    vec2(102., 147.), vec2(128., 139.), vec2(151., 122.),
+    vec2(163., 98.), vec2(180., 70.), vec2(210., 45.),
+    vec2(214., 21.), vec2(196., 8.),
+];
+pub(super) const WATCH: [Vec2; 4] = [
+    COMMON[2], vec2(95., 162.), vec2(114., 163.), vec2(118., 175.),
+];
+
 pub(super) fn surface(q: Vec2, height: f32) -> Mark {
-    let track = [&PRESS[..], &CLOTH, &EAST, &RETURN]
+    let track = [&PRESS[..], &CLOTH, &EAST, &RETURN, &COMMON, &WATCH]
         .iter()
         .any(|line| line.windows(2).any(|p| segavst(q, p[0], p[1]) < 2.75));
     if track || segavst(q, Vec2::ZERO, vec2(38., 205.4)) < 3. || height > 58. {
@@ -221,5 +234,25 @@ pub(super) fn lots(i: usize, mut put: impl FnMut(Objekt, f32, f32, f32)) {
         for (k, size) in [1.4, 0.84, 1.1, 1.6, 1.23].into_iter().enumerate() {
             put(Lov, x + dx * k as f32, z + dz * k as f32, size);
         }
+    }
+
+    // Append after the old vegetation: fixed harvest IDs must survive.
+    // The common's coast watch stands apart from the dyers' crowded yards.
+    for (sort, x, z, scale) in [
+        (Hydda, 86., 177., 1.),
+        (Stall, 104., 172., 1.1),
+        (Torn, 118., 187., 1.15),
+        (Lager, 94., 190., 0.9),
+        (Obelisk, 135., 166., 1.6),
+        (Sten, 138., 181., 1.7),
+        (Glodlok, 75., 167., 1.3),
+        (Glodlok, 144., 134., 1.1),
+        (Dod, 158., 148., 1.1),
+        (Obelisk, 158., 79., 1.1),
+        (Hydda, 226., 55., 1.1),
+        (Lager, 224., 67., 1.),
+        (Glodlok, 221., 38., 1.1),
+    ] {
+        put(sort, x, z, scale);
     }
 }
