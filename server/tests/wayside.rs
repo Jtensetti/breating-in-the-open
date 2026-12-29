@@ -7,6 +7,8 @@
 mod appearance;
 #[path = "wayside/inkwell.rs"]
 mod inkwell;
+#[path = "wayside/strait.rs"]
+mod strait;
 #[path = "wayside/windfall.rs"]
 mod windfall;
 use karna::data::{Sak, Sort};
@@ -93,6 +95,10 @@ impl Fixture {
     }
 
     fn start(&mut self, island: Option<u8>) -> Server<'_> {
+        self.launch(island, &server_binary())
+    }
+
+    fn launch(&mut self, island: Option<u8>, binary: &std::path::Path) -> Server<'_> {
         let path = self.0.join("wayside.db");
         if let Some(i) = island {
             let (x, z, y, _) = OAR[i as usize];
@@ -107,7 +113,7 @@ impl Fixture {
             assert_eq!(rows, 1);
         }
         let (port, lease) = reserve_port();
-        let child = Command::new(server_binary())
+        let child = Command::new(binary)
             .current_dir(&self.0)
             .args(["world", "--with-parent", "--port", &port.to_string(), "--file"])
             .arg(path)

@@ -199,6 +199,20 @@ If the copy process stops abruptly, leave the partial directory alone. Repeat th
 
 Add `--restore` to the return visit command to test a complete recovery. This creates a fresh character in the old package, snapshots the closed profile and restores it into another temporary home. The new build plays the recovered copy. The test compares identity, world and settings byte for byte before return, checks the saved character on login and verifies that the original profile remains unchanged.
 
+### Rehearse a new island over an old save
+
+Validate the previous archive against its own source revision and the new one against the matching current revision. Unpack each into its own temporary directory. Set OLD_APP and APP to the absolute paths of the two app bundles. Use the same build for each server and its workers.
+
+```sh
+VEYR_PRE_STRAIT_SERVER="${OLD_APP:?}/Contents/MacOS/server" \
+VEYR_WAYSIDE_SERVER="${APP:?}/Contents/MacOS/server" \
+cargo test --frozen -p server --test wayside -- --test-threads=1 strait:: windfall:: appearance:: inkwell::
+```
+
+The [strait rehearsal](../../server/tests/wayside/strait.rs) uses a temporary world. It places a test profile in the former sea at Rose Salt while the previous server is stopped. It reopens that world with the original host, copies the closed database to a separate directory and logs in twice with the new host. It checks dry ground, identity, inventory and the ledger, then verifies that the source database is byte-for-byte unchanged before the original host returns to the water. Without VEYR_PRE_STRAIT_SERVER the fixture exercises a seeded swimming position on the current host alone.
+
+The other three cases cover Hettie’s shared repair, an appearance change on reconnect and the Inkwell trade and restore below. Keep the two archive digests and any failed route with the run.
+
 ### Follow two travellers through a hosted-world restore
 
 After validating and unpacking a matching package, set `VEYR_WAYSIDE_SERVER` to the absolute path of its server binary for this command. Leaving it unset uses the local Cargo server. The same executable runs the ledger audits.

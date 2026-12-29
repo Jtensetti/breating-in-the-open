@@ -7,7 +7,10 @@ use karna::uppdrag::waterline::{self, JOB as HETTIE};
 fn the_net_is_shared_but_hettie_pays_only_the_witness() {
     let mut world = Fixture::new();
     let pair = |host: &Server<'_>| {
-        [host.login(PLAYER), host.traveller("Linn", "windfall-neighbour", 0)]
+        [
+            host.login(PLAYER),
+            host.traveller("Linn", "windfall-neighbour", 0),
+        ]
     };
     let ids = {
         let host = world.start(None);
@@ -29,15 +32,23 @@ fn the_net_is_shared_but_hettie_pays_only_the_witness() {
         let here = arbete(HETTIE).unwrap().pos;
         for (i, id) in ids.iter().enumerate() {
             let pos = serde_json::to_string(&(here + Vec3::Z * [-1., 3.][i])).unwrap();
-            assert_eq!(db.execute(
-                "UPDATE kar SET data = json_set(data, '$.pos', json(?1)) WHERE id = ?2",
-                rusqlite::params![pos, id],
-            ).unwrap(), 1);
+            assert_eq!(
+                db.execute(
+                    "UPDATE kar SET data = json_set(data, '$.pos', json(?1)) WHERE id = ?2",
+                    rusqlite::params![pos, id],
+                )
+                .unwrap(),
+                1
+            );
         }
-        assert_eq!(db.execute(
-            "UPDATE kar SET data = json_set(data, '$.journal.minnen', json(?1)) WHERE id = ?2",
-            rusqlite::params![serde_json::to_string(&traces).unwrap(), ids[0]],
-        ).unwrap(), 1);
+        assert_eq!(
+            db.execute(
+                "UPDATE kar SET data = json_set(data, '$.journal.minnen', json(?1)) WHERE id = ?2",
+                rusqlite::params![serde_json::to_string(&traces).unwrap(), ids[0]],
+            )
+            .unwrap(),
+            1
+        );
     }
     let paid = |c: &[Session]| {
         c.iter().all(|s| s.vmer.fyrar == [HETTIE])
@@ -48,13 +59,21 @@ fn the_net_is_shared_but_hettie_pays_only_the_witness() {
     {
         let host = world.start(None);
         let mut c = pair(&host);
-        until(&mut c, "both in Pearwood", |c| c[1].andra.contains_key(&c[0].id));
+        until(&mut c, "both in Pearwood", |c| {
+            c[1].andra.contains_key(&c[0].id)
+        });
         assert!(traces.iter().all(|t| c[0].journal.minnen.contains(t)));
         assert!(!c[0].journal.minnen.contains(&Spar::Motte(HETTIE)));
         talk(&mut c, HETTIE);
         accept(&mut c, HETTIE);
-        assert!(c.iter().all(|s| s.vmer.fyrar.is_empty() && s.mer.antal(Sak::Bris) == 0));
-        c[0].kmd(Kmd::Arbete { nr: HETTIE, svar: Svar::Lamna });
+        assert!(
+            c.iter()
+                .all(|s| s.vmer.fyrar.is_empty() && s.mer.antal(Sak::Bris) == 0)
+        );
+        c[0].kmd(Kmd::Arbete {
+            nr: HETTIE,
+            svar: Svar::Lamna,
+        });
         until(&mut c, "shared net and one payment", paid);
         assert!(c[1].journal.klara.is_empty() && c[1].journal.aktiva.is_empty());
         assert_eq!(c[1].mer.antal(Sak::Bris), 0);
