@@ -13,7 +13,9 @@ The four villages are open to everyone. Choosing where you first arrive leaves y
 | Crow’s Rest | The Skeld Watch | A crew tried to move a sled with a block of ice. Ask Tallis how it went. |
 | Reedle | The Stormkin | Toma Rill has made a very expensive bet on the weather. |
 
-Under **Appearance**, choose **People and craft**. Ramfolk smiths begin at Old Kettle, Finfolk divers at Brindlewick, Owlkin scouts at Crow’s Rest and Jackalfolk riders at Reedle. You can pick a different starting point. Open your journal to find a local teacher and, later, a specialist. You decide which work to take. Your body and clothes are saved with your name on this computer. Other players still see the standard traveller with your equipment.
+Under **Appearance**, choose **People and craft**. Ramfolk smiths begin at Old Kettle, Finfolk divers at Brindlewick, Owlkin scouts at Crow’s Rest and Jackalfolk riders at Reedle. You can pick a different starting point. Open your journal to find a local teacher and, later, a specialist. You decide which work to take.
+
+Your appearance is saved with your name on this computer. When you, your friends and the host use the same updated build, you can see each other’s chosen silhouettes and equipment. Your scarf colour stays private. Older version 7 builds show the standard traveller with the same equipment.
 
 Approach someone and press **E** to talk. You can ask what happened and leave without taking a job. **Q** gathers a material at its source, **Tab** cycles through your tools, and **right-click** uses the one in hand. Aim at the surface you mean to change. You can work with another traveller.
 
@@ -46,6 +48,10 @@ There are three more places worth stopping if you follow the wind routes out bey
 Cross the bridge, keep to the left of the bell and follow the compass north. On the nearest island you can see a round grate. Aim for the grass on the near side of the grate. Jump out, hold **Space** in the air and let go when you are over the grass.
 
 On Reedwake the cooking fire beside Fen Moss gives enough lift for a short crossing east. Cinder Fold is higher. Walk up to the grate. When the wind rises from the opening you can catch it with your wing. Stay in the airstream until you can see over the edge of the next island. Then steer towards it. If the wind dies away, you can wait by the grate until it turns again.
+
+### The Last Fold
+
+On **Bellwether Downs**, take the stone road from the village towards the pasture. At the west end of the bridge, turn north past the broken gateposts. The high path climbs above the source of the brook. Once you round the crag you’ll see the roof of **The Last Fold**. You can cook at the hearth or catch a little lift above it. Follow the path past the fallen spruce and down the other bank to return by the bridge.
 
 ## What are you holding?
 
@@ -85,11 +91,23 @@ Talk to villagers with **E**. There are four Breath Pillars to wake. If an enemy
 
 ## Following the rivers
 
-Zoom in twice on the coast chart. The smaller settlements, springs and mouths now appear in the list. The arrows point downstream. A short gold bar across the water marks a bridge.
+Open **M → Coast**. Use **Zoom in** or scroll up over the chart. At a span of 2,400 m or less, you can pick smaller settlements, springs and river mouths from the list. Arrows point downstream. A short gold bar across the water marks a bridge.
 
-Try **The Hollow Pear** in Tern Orchard. Follow the bank downstream and walk under the bridge. The water carries loose swimmers towards **Windfall Cove**. For a high crossing, follow the drovers’ road from Half a Bridge up to the turn below the boarding houses. The spur that climbs away from the hostel crosses **The Adze** on the way to **High Trestle**.
+At **1,200 m** or less, twelve named islands appear in the list along the inner strait. Choose one to set your compass. Try the low sands of **Rose Salt** or the basalt columns of **Kiln Choir**. You can swim ashore at either beach and walk across to the other.
 
-On soft peat you lose speed. A mount sinks deeper than a walker. Look for dry hummocks and causeways. You can cut timber from a fallen trunk with **Q**.
+On each of the eight rivers, draw water at the spring, stand in the middle of the bridge or swim beneath it, and swim out to the mouth. **I → Journal → Field notes** records what you find in any order. When you’ve visited all three places, your notes show the length of the river.
+
+For a high crossing, follow the drovers’ road from Half a Bridge up to the turn below the boarding houses. The spur that climbs away from the hostel crosses **The Adze** on the way to **High Trestle**.
+
+On soft peat you lose speed. A mount sinks deeper than a walker. Look for dry hummocks and causeways. To cut timber, stand close to a fallen trunk, face it and **left-click** for each strike until the wood breaks.
+
+### The first windfall
+
+Visit **Pearwood** in Tern Orchard. Press **E** beside Hettie Purl and choose **Need a hand?** You can follow **The Pip** before you agree to help. Your earlier discoveries still count.
+
+* At **The Hollow Pear**, aim down at the spring and press **Q**. If your bottle is full, select it with **Tab** and **right-click** to pour out a measure first.
+* Stand halfway across the bridge to look for the tipped basket, or swim underneath. Let the current carry you downstream and swim among the apples at **Windfall Cove**.
+* If you haven’t taken the job yet, choose **I’ll help** when you talk to Hettie. She pays each traveller once. Choose 36 Breeze or two Mere Reeds. After the first traveller helps, everyone can see the net in the river.
 
 ## Behind the shutters
 

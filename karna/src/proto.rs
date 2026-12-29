@@ -10,6 +10,32 @@ use serde::{Deserialize, Serialize};
 // The character and world file formats are unchanged.
 pub const VERSION: u16 = 7;
 
+/// An optional visual profile. The server keeps armour, names and pledges
+/// separate. Wire tags are stable even if the order in a menu changes.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Silhouette {
+    #[default]
+    Traveller,
+    Ramfolk,
+    Finfolk,
+    Owlkin,
+    Jackalfolk,
+}
+
+impl Silhouette {
+    pub fn from_calling(calling: i32) -> Self {
+        match calling {
+            0 => Self::Ramfolk,
+            1 => Self::Finfolk,
+            2 => Self::Owlkin,
+            3 => Self::Jackalfolk,
+            _ => Self::Traveller,
+        }
+    }
+
+    pub fn calling(self) -> i32 { self as i32 - 1 }
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub enum FranKlient {
     Logga { namn: String, nyckel: String, version: u16 },
@@ -20,6 +46,8 @@ pub enum FranKlient {
     StartAt { namn: String, nyckel: String, version: u16, origin: u8 },
     // The old unversioned Importera tag stays reserved for an explicit rejection.
     ImportAt { namn: String, nyckel: String, data: Vec<u8>, version: u16 },
+    /// Sent alone after Framme so earlier workers can ignore this extension.
+    Appearance(Silhouette),
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Kanal { Nara, Folk, Grupp, Klan, Varlden, Viska }
@@ -83,6 +111,8 @@ pub enum TillKlient {
     RensaFalt,
     Journal(crate::uppdrag::Journal),
     Mote(Box<crate::mote::Mote>),
+    /// Only sent to peers that announced Appearance on this connection.
+    Dressed(Box<Ser>, Silhouette),
 }
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Bud { pub id: u64, pub sak: u16, pub antal: u32, pub pris: u32, pub saljare: String, pub egen: bool }
@@ -211,6 +241,24 @@ pub fn packa_upp<'a, T: Deserialize<'a>>(b: &'a [u8]) -> Option<T> { postcard::f
 #[cfg(test)]
 mod test {
     use super::*;
+    #[test]
+    fn appearance_is_a_separate_optional_v7_message() {
+        for id in 0..4 {
+            let look = Silhouette::from_calling(id);
+            let wire = pack(&FranKlient::Appearance(look));
+            assert_eq!(wire, [5, (id + 1) as u8]);
+            assert_eq!(look.calling(), id);
+            assert_eq!(packa_upp(&wire), Some(FranKlient::Appearance(look)));
+        }
+        for id in [i32::MIN, -2, -1, 4, 255, i32::MAX] {
+            assert_eq!(Silhouette::from_calling(id), Silhouette::Traveller);
+        }
+        assert_eq!(packa_upp::<FranKlient>(&[5]), None);
+        assert_eq!(packa_upp::<FranKlient>(&[5, 5]), None);
+        assert_eq!(packa_upp::<FranKlient>(&[5, 255, 1]), None);
+        assert_eq!(pack(&FranKlient::Kmd(Kmd::ValjFolk(3))), [2, 0, 3]);
+    }
+
     #[test]
     fn lagen_overlever_resan() {
         let mut jag = JagLage { hp: 80.0, rider: Some(Sort::Ragbock), ..Default::default() };

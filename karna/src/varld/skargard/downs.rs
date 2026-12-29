@@ -1,6 +1,7 @@
 //! Shepherds bring flocks in past Old Wick. The stone drove crosses a saddle
 //! between the two western scarps and runs out at the old forge. On the other
 //! side of the village a bridge leads to the summer pasture and its watch.
+//! When the brook ran high, the flock had to go round by the Last Fold.
 use super::{Mark, Objekt, Vec2, mjuk, springs::Spring, vec2};
 use crate::varld::segavst;
 
@@ -36,7 +37,22 @@ pub(super) fn ridges(q: Vec2) -> f32 {
         + 8. * hill(51., 73., 23., 38.);
     let saddle = 4.5 * hill(-70., 6., 53., 38.);
     let scree = crate::brus::brus(q.x * 0.077, q.y * 0.095);
-    (west + east) * (0.91 + 0.16 * scree) + saddle
+    // Both ends of the bridge stand on raised stone approaches. Give the
+    // carved banks a shoulder to meet before easing down to the flat drove.
+    // The spring still cuts its own channel and sets the deck height.
+    let d = (q - BROOK.center).abs();
+    let shoulder = (BROOK.deck() - 0.75) * mjuk(12., 7.5, d.x) * mjuk(6., 2., d.y);
+    let land = (west + east) * (0.91 + 0.16 * scree) + saddle + shoulder;
+    if q.y >= -46. || (q.x - 12.).abs() >= 50. {
+        return land;
+    }
+    // A projecting rib hides the refuge from the bridge. The west path
+    // climbs in the cleft, the east one skirts the pasture knoll. Leave a
+    // level bench behind the rib for the hut, yard and cooking stones.
+    let bench = 10. * mjuk(-46., -96., q.y)
+        * mjuk(-139., -115., q.y)
+        * mjuk(50., 25., (q.x - 12.).abs());
+    land + bench + 13. * hill(19., -75., 22., 24.)
 }
 
 // The same waypoints drive the terrain material and the walking regression.
@@ -50,9 +66,34 @@ pub(super) const DROVE: [Vec2; 7] = [
     Vec2::new(96., -14.),
 ];
 
+// The old high track connects opposite banks above the springhead.
+pub(super) const FOLD: [Vec2; 11] = [
+    DROVE[4],
+    vec2(10., -41.),
+    vec2(-2., -59.),
+    vec2(-7., -86.),
+    vec2(5., -103.),
+    vec2(16., -105.),
+    vec2(24., -103.),
+    vec2(39., -91.),
+    vec2(45., -69.),
+    vec2(42., -44.),
+    DROVE[5],
+];
+pub(super) const REFUGE: Vec2 = vec2(6., -111.);
+pub(super) const HEARTH: Vec2 = vec2(16., -109.);
+pub(super) const FIREWOOD: Vec2 = vec2(22., -110.);
+
 pub(super) fn surface(q: Vec2, height: f32) -> Mark {
     let lane = DROVE.windows(2).any(|p| segavst(q, p[0], p[1]) < 2.1)
-        || segavst(q, Vec2::ZERO, vec2(23.5, 127.4)) < 2.7;
+        || segavst(q, Vec2::ZERO, vec2(23.5, 127.4)) < 2.7
+        || q.y < -20.
+            && q.y > -113.
+            && (-9. ..47.).contains(&q.x)
+            && (FOLD.windows(2).any(|p| segavst(q, p[0], p[1]) < 1.9)
+                || segavst(q, FOLD[4], REFUGE) < 1.5
+                || q.distance_squared(HEARTH) < 2.9 * 2.9
+                || segavst(q, FOLD[5], FIREWOOD) < 1.5);
     if lane || height > 16. {
         Mark::Sten
     } else if height > 6. {
@@ -116,5 +157,33 @@ pub(super) fn settlement(i: usize, mut put: impl FnMut(Objekt, f32, f32, f32)) {
         for (j, scale) in [1.12, 0.78, 1.27, 0.95, 1.18].into_iter().enumerate() {
             put(Lov, x + dx * j as f32, z + dz * j as f32, scale);
         }
+    }
+    // A pair of broken gateposts above each bank. One side still has
+    // timber standing, the other only the stumps of the old windbreak.
+    for (sort, x, z, s) in [
+        (Obelisk, 19., -29., 0.84),
+        (Sten, 11., -27., 0.9),
+        (Dod, 13., -47., 1.15),
+        (Dod, 9., -51., 0.76),
+        (Dod, 8., -55., 0.95),
+        (Obelisk, 47., -29., 0.56),
+        (Sten, 40., -29., 1.15),
+        (Stubbe, 38., -45., 1.27),
+        (Stubbe, 37., -50., 1.),
+        (Stubbe, 39., -55., 1.18),
+        // The last roof and a hearth open on the downhill side. The
+        // downed spruce beside the ring is still good for firewood.
+        (Hydda, REFUGE.x, REFUGE.y, 1.05),
+        (Lager, HEARTH.x, HEARTH.y, 1.),
+        (Sten, 14., -108.6, 0.55),
+        (Sten, 14.3, -110., 0.68),
+        (Sten, 15.6, -111., 0.7),
+        (Sten, 17.2, -110.6, 0.62),
+        (Sten, 18., -109.3, 0.46),
+        (Windfall, FIREWOOD.x, FIREWOOD.y, 1.),
+        (Fir, 26., -113., 1.2),
+        (Fir, 27., -109., 0.8),
+    ] {
+        put(sort, x, z, s);
     }
 }

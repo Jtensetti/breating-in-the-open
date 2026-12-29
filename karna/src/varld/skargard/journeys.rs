@@ -98,6 +98,24 @@ impl Journey {
         );
     }
 
+    fn hike(&mut self, island: usize, target: Vec3) {
+        for _ in 0..40 * HZ {
+            let d = xz(target) - xz(self.body.pos);
+            if d.length() < 0.1 && self.body.vel.length() < 0.1 && self.body.lage == Lage::Mark {
+                return;
+            }
+            self.drive(d, knapp::WALK);
+            assert_eq!(fot(self.body.pos).map(|p| p.0), Some(island));
+            assert_ne!(
+                self.body.lage,
+                Lage::Klattra,
+                "unexpected climb at {:?}",
+                self.body.pos
+            );
+        }
+        panic!("blocked on way to {target} at {:?}", self.body);
+    }
+
     fn prepare(&mut self, island: usize, target: Vec3) -> f32 {
         let vent = vindbrunn(island).unwrap();
         if island == 11 {
@@ -322,6 +340,61 @@ fn old_wick_to_the_shepherds_west_pass_and_back() {
 }
 
 #[test]
+fn last_fold_over_the_springhead_and_back_by_the_bridge() {
+    use super::downs::{DOWNS, DROVE, FIREWOOD, FOLD, HEARTH, REFUGE};
+    use crate::data::Sak;
+    use crate::kemi::Mark;
+    use crate::varld::{Objekt, o_relief, sky_houses::FLOOR};
+
+    let mut pilot = Journey::new();
+    let (x, z, y, _) = OAR[DOWNS];
+    let at = |q: Vec2| vec3(x + q.x, y + o_relief(DOWNS, q), z + q.y);
+    pilot.body.pos = landning(DOWNS);
+    pilot.walk(DOWNS, at(DROVE[3]));
+    pilot.hike(DOWNS, at(FOLD[0]));
+    let start = pilot.stats.horizontal;
+    // The crag hides the roof until the traveller rounds its shoulder.
+    let roof = at(REFUGE) + Vec3::Y * 4.;
+    assert!(!pilot.environment().fri_sikt(pilot.body.pos + Vec3::Y * 1.6, roof));
+    for &q in &FOLD[1..=4] {
+        pilot.hike(DOWNS, at(q));
+    }
+    assert!(pilot.environment().fri_sikt(pilot.body.pos + Vec3::Y * 1.6, roof));
+    let apron = REFUGE - REFUGE.normalize() * 4.;
+    pilot.hike(DOWNS, at(apron));
+    pilot.hike(DOWNS, at(REFUGE));
+    assert!((pilot.body.pos.y - y - 10. - FLOOR * 1.05).abs() < 0.01);
+    pilot.hike(DOWNS, at(apron));
+    pilot.hike(DOWNS, at(FOLD[4]));
+
+    // Step into the gap in the ring, then reach the split log on foot.
+    pilot.hike(DOWNS, at(FOLD[5]));
+    pilot.hike(DOWNS, at(HEARTH + Vec2::Y * 1.2));
+    assert_eq!(pilot.environment().marktyp(pilot.body.pos), Mark::Sten);
+    for offset in [Vec2::ZERO, Vec2::X, -Vec2::X, Vec2::Y, -Vec2::Y] {
+        assert_eq!(pilot.environment().marktyp(at(HEARTH + offset * 2.5)), Mark::Sten);
+    }
+    assert!(pilot.environment().uppvind(pilot.body.pos + Vec3::Y) > 6.);
+    pilot.hike(DOWNS, at(FOLD[5]));
+    pilot.hike(DOWNS, at(FIREWOOD + Vec2::Y * 1.6));
+    let mut timber = None;
+    pilot.world.objekt_nara(pilot.body.pos, 2., |obj| {
+        if obj.sort == Objekt::Windfall && obj.pos.distance(pilot.body.pos) < 2. {
+            timber = obj.ger();
+        }
+    });
+    assert_eq!(timber, Some(Sak::Tra));
+    for &q in &FOLD[6..] {
+        pilot.hike(DOWNS, at(q));
+    }
+    assert!(pilot.stats.horizontal - start > 200.);
+    pilot.hike(DOWNS, at(FOLD[0]));
+    // Repeat uphill from the other bank with the same body and stamina.
+    pilot.hike(DOWNS, at(DROVE[5]));
+    assert!(pilot.stats.impact < 5.);
+}
+
+#[test]
 fn cloth_courier_round_trip_from_the_downs_to_the_three_yards() {
     use super::{downs::DOWNS, loom::{CLOTH, EAST, GATE, LOOM, PRESS, RETURN}};
     use crate::varld::{o_relief, sky_houses::FLOOR};
@@ -369,23 +442,7 @@ fn coast_watch_and_northern_ridge_round_trip_through_ten_doors() {
     let mut pilot = Journey::new();
     pilot.body.pos = landning(LOOM);
     // Keep a single traveller at 5 km/h all the way from the landing.
-    let walk = |pilot: &mut Journey, target: Vec3| {
-        for _ in 0..40 * HZ {
-            let d = xz(target) - xz(pilot.body.pos);
-            if d.length() < 0.1 && pilot.body.vel.length() < 0.1 && pilot.body.lage == Lage::Mark {
-                return;
-            }
-            pilot.drive(d, knapp::WALK);
-            assert_eq!(fot(pilot.body.pos).map(|p| p.0), Some(LOOM));
-            assert_ne!(
-                pilot.body.lage,
-                Lage::Klattra,
-                "unexpected climb at {:?}",
-                pilot.body.pos
-            );
-        }
-        panic!("blocked on way to {target} at {:?}", pilot.body);
-    };
+    let walk = |pilot: &mut Journey, target| pilot.hike(LOOM, target);
     let enter = |pilot: &mut Journey, intersection: Vec2, centre: Vec2, scale: f32| {
         let apron = centre - centre.normalize() * 4.;
         walk(pilot, at(apron));

@@ -17,7 +17,7 @@ use std::time::Instant;
 struct Vag { adr: SocketAddr, lank: Lank, alias: HashMap<u32, u64>, slut: Option<u64> }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Fas { Loggar, Kopplar, Inne, Nekad }
-pub struct Granne { pub ser: Ser, pub r: Rorelse, pub sedd_ms: u64, pub fart: Vec3 }
+pub struct Granne { pub ser: Ser, pub look: Silhouette, pub r: Rorelse, pub sedd_ms: u64, pub fart: Vec3 }
 
 // Visibility is sampled before combat. A killed attacker may have no further
 // movement record before Borta, but its final position still anchors the sound
@@ -32,6 +32,7 @@ fn fallen_attacker(route: &Vag, nearby: &mut HashMap<u64, Granne>, alias: u32) {
 
 pub struct Session {
     origin: u8,
+    look: Option<Silhouette>,
     pub journal: crate::uppdrag::Journal,
     sock: UdpSocket, hjarta: SocketAddr, pub namn: String, nyckel: String, start: Instant, slump: Slump,
     vag: Vec<Vag>, pub fas: Fas, senast_lage: u64, forsok: u64,
@@ -53,7 +54,7 @@ impl Session {
         let sock = UdpSocket::bind("0.0.0.0:0")?;
         sock.set_nonblocking(true)?;
         let mut s = Session {
-            origin, sock, hjarta, namn: namn.into(), nyckel: nyckel.into(), start: Instant::now(), slump: Slump(slumpfro()), vag: vec![], fas: Fas::Loggar, senast_lage: 0, forsok: 0,
+            origin, look: None, sock, hjarta, namn: namn.into(), nyckel: nyckel.into(), start: Instant::now(), slump: Slump(slumpfro()), vag: vec![], fas: Fas::Loggar, senast_lage: 0, forsok: 0,
             journal: Default::default(), back: None, mote: None, id: 0, jag: Default::default(), har: false, mer: Default::default(), vmer: Default::default(), andra: HashMap::new(), falt: HashMap::new(), borta: HashSet::new(), varld, rum: Rum::Varld, mall: None,
             tid0: 0.0, tidms: 0, tempo: 1.0, seq: 0, ack: 0, tick: 0, historik: VecDeque::new(), ut: vec![], nekad: String::new(), dalig_in: None, dalig_ut: None, byten: 0, omlogg: 0, bytes_in: 0, max_tyst: 0, skicka_var: 1, osant: 0,
         };
@@ -79,8 +80,19 @@ impl Session {
         for v in &mut self.vag { v.slut.get_or_insert(nu + 1500); }
         let mut l = Lank::ny(token, nu);
         l.skicka(&pack(&FranKlient::Kmd(Kmd::Framme)));
+        if let Some(look) = self.look { l.skicka(&pack(&FranKlient::Appearance(look))); }
         self.vag.push(Vag { adr, lank: l, alias: HashMap::new(), slut: None });
         self.forsok = nu;
+    }
+    /// Reannounce on every worker connection, including a reconnect to the
+    /// same world. A headless observer can omit the extension entirely.
+    pub fn show_calling(&mut self, calling: i32) {
+        let look = Silhouette::from_calling(calling);
+        if self.look == Some(look) { return; }
+        self.look = Some(look);
+        if matches!(self.fas, Fas::Kopplar | Fas::Inne) && let Some(v) = self.vag.last_mut() {
+            v.lank.skicka(&pack(&FranKlient::Appearance(look)));
+        }
     }
     pub fn kmd(&mut self, k: Kmd) { let b = pack(&FranKlient::Kmd(k)); if let Some(v) = self.vag.last_mut() { v.lank.skicka(&b); } }
     pub fn importera(&mut self, data: Vec<u8>) { let b = pack(&FranKlient::ImportAt { version: VERSION, namn: self.namn.clone(), nyckel: self.nyckel.clone(), data }); if let Some(v) = self.vag.first_mut() { v.lank = Lank::ny(self.slump.nasta() | 1, 1); v.lank.skicka(&b); } }
@@ -122,6 +134,21 @@ impl Session {
             if let Some(g) = self.andra.get_mut(id) { let dt = (nu - g.sedd_ms) as f32 / 1000.0; if dt > 0.02 { g.fart = (r.pos - g.r.pos) / dt; } g.r = r; g.sedd_ms = nu; }
         }
     }
+    fn observe(&mut self, nu: u64, token: u64, ser: Ser, look: Silhouette) {
+        // An old worker may still be draining its reliable queue. Its
+        // earlier outfit must never replace a newer worker's description.
+        let Some(v) = self.vag.last_mut().filter(|v| v.lank.token == token) else { return };
+        v.alias.insert(ser.alias, ser.id);
+        let look = if ser.sort == crate::data::Sort::Spelare { look } else { Silhouette::Traveller };
+        if let Some(g) = self.andra.get_mut(&ser.id) {
+            g.ser = ser;
+            g.look = look;
+            g.sedd_ms = nu;
+        } else {
+            let r = Rorelse { alias: ser.alias, pos: ser.pos, hp: 1.0, ..Default::default() };
+            self.andra.insert(ser.id, Granne { ser, look, r, sedd_ms: nu, fart: Vec3::ZERO });
+        }
+    }
     fn meddelande(&mut self, nu: u64, token: u64, m: TillKlient) {
         let senast = self.vag.last().is_some_and(|v| v.lank.token == token);
         match m {
@@ -134,12 +161,8 @@ impl Session {
             TillKlient::Valkommen { id, adress, token } => { self.id = id; self.vag.clear(); self.anslut(&adress, token); self.fas = Fas::Kopplar; self.tick = 0; self.andra.clear(); self.falt.clear(); }
             TillKlient::Flytta { adress, token } => if senast { self.byten += 1; self.anslut(&adress, token); }
             TillKlient::Har { id, tid } => { self.id = id; self.tid0 = tid; self.tidms = nu; self.tick = 0; self.andra.retain(|_, g| nu - g.sedd_ms < 1500); }
-            TillKlient::Ser(s) => {
-                let Some(v) = self.vag.iter_mut().find(|v| v.lank.token == token) else { return };
-                v.alias.insert(s.alias, s.id);
-                let r = Rorelse { alias: s.alias, pos: s.pos, hp: 1.0, ..Default::default() };
-                match self.andra.get_mut(&s.id) { Some(g) => { g.ser = *s; g.sedd_ms = nu; } None => { self.andra.insert(s.id, Granne { ser: *s, r, sedd_ms: nu, fart: Vec3::ZERO }); } }
-            }
+            TillKlient::Ser(s) => self.observe(nu, token, *s, Silhouette::Traveller),
+            TillKlient::Dressed(s, look) => self.observe(nu, token, *s, look),
             TillKlient::Borta(a) => { if let Some(v) = self.vag.iter_mut().find(|v| v.lank.token == token) { for x in a { if let Some(id) = v.alias.remove(&x) && senast { self.andra.remove(&id); } } } }
             TillKlient::RensaFalt => if senast { self.falt.clear(); },
             TillKlient::Falt(f) => if senast { for (x, z, v) in f { match v { Some(n) => { self.falt.insert((x, z), Falt::fran(n)); } None => { self.falt.remove(&(x, z)); } } } }
@@ -238,7 +261,7 @@ mod tests {
                 alias, pos, hp: 1., flaggor: (2 << bitar::ATTACK) | (1 << bitar::SPARR),
                 fas: 12, ..Default::default()
             };
-            Granne { ser, r, sedd_ms: 10, fart: Vec3::ZERO }
+            Granne { ser, look: Silhouette::Traveller, r, sedd_ms: 10, fart: Vec3::ZERO }
         };
         let mut nearby = HashMap::from([(42, body(5, 42)), (43, body(6, 43))]);
         let alive = nearby[&42].r;

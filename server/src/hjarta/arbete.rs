@@ -183,6 +183,42 @@ mod prov {
     }
 
     #[test]
+    fn pearwood_shares_the_net_and_preserves_a_late_swimmers_own_pay() {
+        use karna::uppdrag::waterline::{JOB, ORCHARD, records};
+        let b = records(ORCHARD);
+        let mut h = Hjarta::ny(crate::val(0, ":memory:".into())).unwrap();
+        let here = vid(JOB);
+        for (id, crossing, choice, coins, reeds) in [
+            (91, b.deck, Svar::Lamna, 36, 0),
+            (92, b.below, Svar::Varor, 0, 2),
+        ] {
+            h.bok.db.execute("INSERT INTO kar(id) VALUES(?)", [id]).unwrap();
+            h.lagg_kar(id, Data::default());
+            for first in [b.mouth, crossing, Spar::Vatten, records(1).spring, Spar::Motte(JOB)] {
+                h.notera(id, first);
+            }
+            h.svara(id, JOB, Svar::Ta, &here).unwrap();
+            assert_eq!(h.svara(id, JOB, choice, &here), Err("arbete_saknas"));
+            h.svara(id, JOB, Svar::Avsta, &here).unwrap();
+            h.notera(id, b.spring);
+            h.spola();
+            let saved: String = h.bok.db.query_row("SELECT data FROM kar WHERE id=?", [id], |r| r.get(0)).unwrap();
+            h.lagg_kar(id, las_kar(&saved).unwrap());
+            assert!(h.kar[&id].d.journal.aktiva.is_empty());
+            h.svara(id, JOB, Svar::Ta, &here).unwrap();
+            h.svara(id, JOB, choice, &here).unwrap();
+            h.spola();
+            for again in [Svar::Lamna, Svar::Varor] {
+                assert_eq!(h.svara(id, JOB, again, &here), Err("arbete_klart"));
+            }
+            assert_eq!(h.bok.har(id as i64, Sak::Bris), coins);
+            assert_eq!(h.bok.har(id as i64, Sak::Vass), reeds);
+            let world: Samhalle = serde_json::from_str(&h.bok.las("samhalle").unwrap()).unwrap();
+            assert_eq!(world.fyrar, [JOB]);
+        }
+    }
+
+    #[test]
     fn tva_resenarer_ett_ljus_varsin_betalning() {
         let mut h = Hjarta::ny(crate::val(0, ":memory:".into())).unwrap();
         for id in [21, 33] {

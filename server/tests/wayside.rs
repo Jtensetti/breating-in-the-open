@@ -2,9 +2,13 @@
 //! The Kite's End journeys use ordinary starting positions throughout.
 //! Joby's detour skips inter-island flights by moving only the test character
 //! between clean shutdowns. The Inkwell starts both travellers on the bank.
-//! All discoveries, conversations and payments are live.
+//! The Windfall pair returns with earlier field observations. Conversations and payments are live.
+#[path = "wayside/appearance.rs"]
+mod appearance;
 #[path = "wayside/inkwell.rs"]
 mod inkwell;
+#[path = "wayside/windfall.rs"]
+mod windfall;
 use karna::data::{Sak, Sort};
 use karna::kropp::{Indata, knapp};
 use karna::proto::{Kmd, TillKlient};

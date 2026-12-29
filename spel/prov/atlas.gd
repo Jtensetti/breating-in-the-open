@@ -227,6 +227,19 @@ func prov(k: Karta, blad: int) -> void:
 		krav(hud.riktmarke == mouth, "Mark the estuary")
 		klick(k.global_position + k._pos(mouth[1]))
 		krav(hud.riktmarke.is_empty(), "Clear the estuary")
+		k.zooma(0.5)
+		krav(a.banks.size() == 12 and k.punkter.size() == 76, "The strait reveals a landing per coast")
+		for bank: Array in a.banks:
+			krav([bank[0],bank[1],bank[2]] in k.punkter and bank[2] > 0.0, "Dry landing on " + bank[0])
+		k.knappar.back().grab_focus()
+		await vanta()
+		var landing: Array = k.punkter.back()
+		krav(k.ram.has_point(k._pos(landing[1])), "Focus the strait")
+		klick(k.global_position + k._pos(landing[1]))
+		krav(hud.riktmarke == landing, "Mark a skerry")
+		k.zooma(2.0)
+		krav(k.punkter.size() == 64 and hud.riktmarke == landing, "Keep course while zooming out")
+		hud.riktmarke = []
 		k.zooma(64.0)
 		krav(k.punkter.size() == 3 * a.kust.size(), "Return to the harbour overview")
 	var plats := k.ram.get_center() + k.ram.size * 0.1

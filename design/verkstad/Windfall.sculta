@@ -1,0 +1,10 @@
+# Hettie's pear basket. Wicker darkens inside, old brass repairs at the handles.
+bowl = revolve([(0,0),(.21,0),(.292,.35),(.265,.35),(.188,.03),(0,.03)],segs=16) | mat("Willow",color=(.54,.208,.045),roughness=.91)
+foot = revolve([(.19,0),(.214,0),(.223,.038),(.198,.038),(.19,0)],segs=16) | mat("Trim",color=(.067,.24,.21),roughness=.81)
+reed = revolve([(.221,.064),(.232,.064),(.239,.096),(.228,.096),(.221,.064)],segs=16) | mat("Flax",color=(.96,.68,.27),roughness=.86)
+rose = revolve([(.238,.129),(.249,.126),(.264,.187),(.250,.19),(.238,.129)],segs=16) | mat("Madder",color=(.61,.079,.03),roughness=.88)
+rope = revolve([(.255,.205),(.265,.205),(.274,.238),(.264,.238),(.255,.205)],segs=16) | mat("Flax",color=(.96,.68,.27),roughness=.86)
+binding = revolve([(.271,.268),(.284,.268),(.293,.307),(.28,.307),(.271,.268)],segs=16) | mat("Trim",color=(.067,.24,.21),roughness=.81)
+lip = revolve([(.26,.316),(.295,.316),(.304,.362),(.261,.362),(.26,.316)],segs=16) | mat("Flax",color=(.96,.68,.27),roughness=.86)
+handle = extrude2d([(-.287,.33),(-.249,.493),(-.111,.592),(.111,.592),(.249,.493),(.287,.33),(.253,.33),(.222,.473),(.1,.559),(-.1,.559),(-.222,.473),(-.253,.33)],-.022,.022,plane="xz") | mat("Chestnut",color=(.25,.075,.016),roughness=.84)
+grip = extrude2d([(-.10,.546),(.1,.546),(.1,.603),(-.1,.603)],-.029,.029,plane="xz") | mat("Brass",color=(.79,.4,.074),metallic=.44,roughness=.4)

@@ -42,17 +42,16 @@ const DJUR: [&[u8]; 7] = [
     include_bytes!("../../design/veyr-kit/fauna/Bellowram.glb"),
 ];
 
-/// Hela figurer sammanställs bara när en grupp skapas. För avlägsna
-/// spelare ritas rollens silhuett, grepp och kläder från samma rigg.
+/// Build one mesh per group. Distant players keep the same rig and silhouette.
 pub fn nat(nyckel: u32) -> Option<Nat> {
     let niva = nyckel / 1000;
     let k = nyckel % 1000;
     match k {
         0..=14 => Some(manniska((k / 3) as usize, k % 3, niva, None)),
-        15..=74 if niva == 0 => Some(manniska(
+        15..=74 if niva <= 2 => Some(manniska(
             ((k % 15) / 3) as usize,
             k % 3,
-            0,
+            niva,
             Some((k / 15 - 1) as usize),
         )),
         100..=114 => Some(redskap(((k - 100) / 3) as usize, (k - 100) % 3, niva)),
@@ -335,17 +334,17 @@ const HARFARG: u32 = 0x231f23;
 fn manniska(roll: usize, niva: u32, avstand: u32, calling: Option<usize>) -> Nat {
     let mut b = B::ny();
     if avstand == 2 {
-        kontur(&mut b, roll);
+        kontur(&mut b, roll, calling);
     } else {
         let m = Modell::ny(PEOPLE[roll]);
         let sk = 0.87472 / m.led("Hips").y;
         m.bygg(&mut b.nat, |namn, _| match namn {
-            "TrailPack" if calling.is_some() => None,
+            "TrailPack" if calling.is_some() && avstand == 0 => None,
             "Head" | "WalkingStick" | "WardHammer" | "WayShield" | "WeaverStaff" | "Plumb"
             | "WindBow" | "SteamerLadle" => None,
             _ => Some(ledad(&m, namn, sk, true)),
         });
-        // Hudfärg följer personen när hen byter dräkt, även fingrarna.
+        // Hands match the traveller even after equipping armour.
         let hud = Vec3::from_array(crate::bygg::rgb(
             [HUDTON, 0xb86945, 0xc88557, 0xd98452, 0xa85d3e][roll],
         ));
@@ -362,7 +361,7 @@ fn manniska(roll: usize, niva: u32, avstand: u32, calling: Option<usize>) -> Nat
         }
     }
     if let Some(id) = calling {
-        callings::dress(&mut b, id, roll == 0);
+        callings::dress(&mut b, id, roll == 0, avstand);
     } else if avstand == 0 {
         let t = Modell::ny(TRAVELER);
         t.bygg(&mut b.nat, |namn, _| {
@@ -433,10 +432,10 @@ fn manniska(roll: usize, niva: u32, avstand: u32, calling: Option<usize>) -> Nat
     }
     b.nat
 }
-/// Långt bort upptar ett ansikte bara några pixlar. Behåll färgfält,
-/// kroppsdelar och rygglast. Gör ingen utglesning som kan ge hål i ansikten.
-fn kontur(b: &mut B, roll: usize) {
-    let rock = [0x3a6564, 0x5a5d66, 0x244864, 0x53663a, 0x652e42][roll];
+/// Retain broad colour blocks, limbs and luggage at a distance.
+fn kontur(b: &mut B, roll: usize, calling: Option<usize>) {
+    let tunic = calling.map_or(0x3a6564, |id| callings::CLOTH[id]);
+    let rock = [tunic, 0x5a5d66, 0x244864, 0x53663a, 0x652e42][roll];
     let bredd = [0.185, 0.24, 0.184, 0.185, 0.216][roll];
     b.ben(20, Vec3::ZERO, -99.);
     b.f(rock)
@@ -507,7 +506,7 @@ fn kontur(b: &mut B, roll: usize) {
         b.f(rock).ror(a, e, 0.097, 0.079, 5);
         b.ben(arm + 10, a, ARMBAGE.y);
         b.f(0x533024).ror(e, g, 0.077, 0.053, 5);
-        b.f(HUDTON).klot(g, Vec3::splat(0.065), 0, 0.);
+        b.f(calling.map_or(HUDTON, |id| callings::COAT[id])).klot(g, Vec3::splat(0.065), 0, 0.);
     }
 }
 fn granne(bytes: &[u8]) -> Nat {

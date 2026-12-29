@@ -9,6 +9,8 @@ use crate::{
 use serde::{Deserialize, Serialize};
 use std::sync::OnceLock;
 
+pub mod waterline;
+
 // The two observations use the existing journal encoding. Slots 0–3
 // still describe the four home workshops, with their original meanings.
 pub const SHOAL_SWIM: Spar = Spar::Worksite(4);
@@ -593,6 +595,16 @@ fn katalog() -> Vec<Arbete> {
         "Neris keeps the lower yard. Ask her which weights came from above. Copperjaws have been nosing around the ore on the saddle. The lamps up here take deepglow; bring one piece from any vein, and leave the beasts alone if you can.",
         "That will last the night. The lamps mark the rim road both ways. You needn't take the short crossing if the beasts are in your way.",
         vec![Bevittna(Motte(39)), Lamna(Sak::Djupglod, 1)], 28, Sak::Malm,
+    );
+    let pip = waterline::records(waterline::ORCHARD);
+    add(
+        &mut v, waterline::JOB, "Hettie Purl", "Pearwood",
+        crate::varld::wards::all()[waterline::ORCHARD].point(-6., 10.),
+        "The first windfall",
+        "Mother says I let the apples slip when I washed them. Draw a bottle at The Hollow Pear. Look over the bridge or swim under it, then swim out to the apples at Windfall Cove. If the water runs clear at the spring, where do you reckon they fell in?",
+        "Right off the cart! See how the basket leans on the turn? We’ll catch the fruit in the net. Mother owes me a pie.",
+        vec![Bevittna(pip.spring), Antingen(pip.deck, pip.below), Bevittna(pip.mouth)],
+        36, Sak::Vass,
     );
     v
 }

@@ -213,6 +213,9 @@ def check_stories():
 def check_jobs(labels, keys):
     # Residents use add(&mut v, number, ...). The twelve ports add ordered tuples.
     source = rust("karna/src/uppdrag.rs")
+    # Resolve the shared quest number before extracting the resident lines.
+    job = extract(r"pub const JOB: u8 = (\d+);", rust("karna/src/uppdrag/waterline.rs"), "river job ID")
+    source = source.replace("waterline::JOB", job)
     direct = re.findall(r"\badd\(\s*&mut v,\s*(\d+),\s*(.*?)\);", source, re.S)
     ports = extract(r"let list\s*=\s*\[(.*?)\];", source, "port jobs")
     rows = re.findall(r'\(\s*(?=")(.*?)\),\s*(?=\(\s*"|$)', ports, re.S)
@@ -251,7 +254,9 @@ def check_jobs(labels, keys):
         keys.add("ask_lesson" if i == 6 else f"ask_{i}")
         if i != 4:
             keys.add(f"next_{i}")
-    for value in re.findall(STRING, rust("klient/src/arbete.rs")):
+    # The separator between notebook sentences is typography, not a label.
+    journal = rust("klient/src/arbete.rs").replace('.join(" ")', '.join()')
+    for value in re.findall(STRING, journal):
         english("Journal", value)
     return len(jobs)
 

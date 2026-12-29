@@ -17,8 +17,10 @@ use std::time::{Duration, Instant};
 
 pub fn slump64() -> u64 { let mut b = [0u8; 8]; getrandom::fill(&mut b).unwrap(); u64::from_le_bytes(b) }
 
-struct K { alias: u32, ver: u32, prio: f32, sedd: u64 }
+struct K { alias: u32, ver: u32, look: Silhouette, prio: f32, sedd: u64 }
 struct Klient {
+    // None until this viewer has opted in on the current worker.
+    announced: Option<Silhouette>,
     offer: crate::innehall::islands::Offer,
     lank: Lank, adr: Option<SocketAddr>, id: u64, ko: VecDeque<Indata>, sist: u32, kredit: f32, kand: HashMap<u64, K>, alias: u32, bort: Option<u64>, ut: Vec<TillKlient>,
     mote: Option<karna::mote::Mote>, chatt: f32, faltplats: Vec3, rum: Option<u32>, merver: u32, vver: u32, ny: bool, sedd_input: u64,
@@ -197,7 +199,7 @@ impl Nod {
             FranHjarta::Vagn { id, agare, folk, fran, till, grupp, pos } => {
                 let _ = fran;
                 let mut e = Varelse::ny(id, Sort::Vagn, 0, pos); e.agare = agare; e.till = till;
-                e.stat = Arc::new(Stat { namn: String::new(), drakt: 0, vapen: 0, rider: None, klan: String::new(), klanid: 0, part: Some(karna::strid::Part { folk, grupp, klan: 0, styrka: 6.0, markt: false, duell: 0, id }), lag: Lag::Folk(folk), ver: 1 });
+                e.stat = Arc::new(Stat { look: Silhouette::Traveller, namn: String::new(), drakt: 0, vapen: 0, rider: None, klan: String::new(), klanid: 0, part: Some(karna::strid::Part { folk, grupp, klan: 0, styrka: 6.0, markt: false, duell: 0, id }), lag: Lag::Folk(folk), ver: 1 });
                 self.sim.lagg_till(e);
             }
         }
@@ -208,7 +210,7 @@ impl Nod {
         if self.kasta.get(&id).is_some_and(|k| *k > s.epok) { return; }
         let nu = self.nu();
         if let Some(t) = self.token.remove(&id) { self.klienter.remove(&t); }
-        let mut k = Klient { offer: Default::default(), lank: Lank::ny(s.token, nu), adr: None, id, ko: VecDeque::new(), sist: s.ack, kredit: 6.0, kand: HashMap::new(), alias: 0, bort: None, ut: vec![], mote: None, chatt: 5.0, faltplats: Vec3::splat(1e9), rum: None, merver: u32::MAX, vver: 0, ny: true, sedd_input: nu };
+        let mut k = Klient { announced: None, offer: Default::default(), lank: Lank::ny(s.token, nu), adr: None, id, ko: VecDeque::new(), sist: s.ack, kredit: 6.0, kand: HashMap::new(), alias: 0, bort: None, ut: vec![], mote: None, chatt: 5.0, faltplats: Vec3::splat(1e9), rum: None, merver: u32::MAX, vver: 0, ny: true, sedd_input: nu };
         k.ut.push(TillKlient::Har { id, tid: self.sim.tid });
         self.token.insert(id, s.token); self.klienter.insert(s.token, k); self.vidare.remove(&id);
         self.till_h(TillHjarta::Framme { id, epok: s.epok });
@@ -337,7 +339,7 @@ impl Nod {
             let c = Cell::vid(0, g.pos);
             if self.agare(c) == Some(self.id) && self.vaken.contains(&c) && !self.sim.ix.contains_key(&g.id) {
                 let mut e = Varelse::ny(g.id, g.sort, 0, g.pos); e.yaw = g.rot; e.hp = g.hp;
-                e.stat = Arc::new(Stat { namn: String::new(), drakt: 0, vapen: 0, rider: None, klan: b.namn.clone(), klanid: b.klan, part: None, lag: Lag::Ting, ver: b.klan });
+                e.stat = Arc::new(Stat { look: Silhouette::Traveller, namn: String::new(), drakt: 0, vapen: 0, rider: None, klan: b.namn.clone(), klanid: b.klan, part: None, lag: Lag::Ting, ver: b.klan });
                 nya.push(e);
             }
         } }
@@ -392,7 +394,17 @@ impl Nod {
             while k.ko.len() > 20 { k.ko.pop_front(); }
         }
         let id = k.id;
-        for b in m.meddelanden { if let Some(FranKlient::Kmd(c)) = packa_upp(&b) { self.kmd(t, id, c); } }
+        for b in m.meddelanden {
+            match packa_upp(&b) {
+                Some(FranKlient::Kmd(c)) => self.kmd(t, id, c),
+                Some(FranKlient::Appearance(look)) => {
+                    if let Some(k) = self.klienter.get_mut(&t) && k.bort.is_none() {
+                        k.announced = Some(look);
+                    }
+                }
+                _ => {}
+            }
+        }
     }
     fn indata(&mut self) {
         let nu = self.nu();
@@ -405,6 +417,11 @@ impl Nod {
             let mut ind: Option<Indata> = None;
             for j in 0..n { if k.kredit < 1.0 { break; } let Some(x) = k.ko.pop_front() else { break }; k.kredit -= 1.0; ind = Some(match (j, ind) { (1, Some(f)) => Indata { knappar: x.knappar | f.knappar, ..x }, _ => x }); }
             let e = &mut self.sim.v[i];
+            // Coalesce any revisions before a tick. The public description
+            // follows the body through worker handoff and equipment changes.
+            if let Some(look) = k.announced && look != e.stat.look {
+                Arc::make_mut(&mut e.stat).look = look;
+            }
             let kvar = k.ko.len() as u32;
             match ind {
                 Some(x) => e.ind = x,
@@ -526,6 +543,7 @@ impl Nod {
                     let mut prio: Vec<(f32, u32)> = Vec::with_capacity(128);
                     let mut nya = 0;
                     let r = if e.rum != 0 { 140.0 } else { SYN_R };
+                    let show_looks = k.announced.is_some();
                     let (kand, alias, ut) = (&mut k.kand, &mut k.alias, &mut k.ut);
                     let (syn, par) = (&self.sim.syn, &self.sim.par);
                     let bas = syn.as_ptr() as usize;
@@ -539,16 +557,25 @@ impl Nod {
                         // Fiende eller inte avgörs där den andre står, precis som skadan. Byter hen zon skickas svaret om.
                         let zz = if matches!(x.s.stat.lag, Lag::Folk(_)) { karna::strid::zon(e.rum, x.s.pos) } else { Zon::Ytan };
                         let ver = x.s.stat.ver.wrapping_mul(8).wrapping_add(zz as _);
+                        let look = if show_looks && sort == Sort::Spelare {
+                            x.s.stat.look
+                        } else {
+                            Silhouette::Traveller
+                        };
                         let c = match c {
-                            Some(c) if c.ver == ver => c,
+                            Some(c) if c.ver == ver && c.look == look => c,
                             c => {
                                 if trang || nya > 24 { return; }
                                 nya += 1;
                                 let a = match &c { Some(c) => c.alias, None => { *alias += 1; *alias } };
                                 let fientlig = match x.s.stat.lag { Lag::Kvav => true, Lag::Vild | Lag::Ting => false, _ => crate::sim::fiender(e.stat.lag, e.stat.part.as_ref(), x.s.stat.lag, x.s.stat.part.as_ref(), zz, par) };
                                 let t = &x.s.stat;
-                                ut.push(TillKlient::Ser(Box::new(Ser { alias: a, id: x.s.id, sort, namn: t.namn.clone(), lag: t.lag, drakt: t.drakt, vapen: t.vapen, rider: t.rider, klan: t.klan.clone(), grupp: t.part.map_or(0, |p| p.grupp), markt: t.part.is_some_and(|p| p.markt), fientlig, pos: x.s.pos })));
-                                kand.insert(x.s.id, K { alias: a, ver, prio: 5.0, sedd: tick });
+                                let description = Box::new(Ser { alias: a, id: x.s.id, sort, namn: t.namn.clone(), lag: t.lag, drakt: t.drakt, vapen: t.vapen, rider: t.rider, klan: t.klan.clone(), grupp: t.part.map_or(0, |p| p.grupp), markt: t.part.is_some_and(|p| p.markt), fientlig, pos: x.s.pos });
+                                ut.push(match look {
+                                    Silhouette::Traveller => TillKlient::Ser(description),
+                                    _ => TillKlient::Dressed(description, look),
+                                });
+                                kand.insert(x.s.id, K { alias: a, ver, look, prio: 5.0, sedd: tick });
                                 kand.get_mut(&x.s.id).unwrap()
                             }
                         };
@@ -760,3 +787,23 @@ pub(crate) fn agarfack(c: Cell) -> (i16, i16) {
 
 #[cfg(test)]
 mod ward_services;
+
+#[test]
+fn silhouette_survives_equipment_refresh_and_worker_transfer() {
+    use karna::data::Sak;
+    let mut e = Varelse::ny(7, Sort::Spelare, 0, karna::varld::START);
+    e.sp = Some(Box::new(Sp::ny(JagMer::default(), 1, 1, 11)));
+    e.nystat(0.);
+    Arc::make_mut(&mut e.stat).look = Silhouette::Owlkin;
+    let m = &mut e.sp.as_mut().unwrap().mer;
+    let armour = Sak::rustning(0, 0, 1);
+    let weapon = Sak::rustning(2, 1, 0);
+    m.drakt = Some(armour);
+    m.vapen = Some(weapon);
+    e.nystat(0.);
+    let wire = pack(&Mesh::Overlamna(Box::new(e)));
+    let Some(Mesh::Overlamna(body)) = packa_upp(&wire) else { panic!("missing traveller") };
+    assert_eq!(body.stat.look, Silhouette::Owlkin);
+    assert_eq!((body.stat.drakt, body.stat.vapen), (armour.0, weapon.0));
+    assert!(body.stat.part.is_none());
+}

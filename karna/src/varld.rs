@@ -20,6 +20,7 @@ mod ytter;
 pub mod wards;
 pub mod rivers;
 pub mod woodland;
+pub mod strand;
 pub use ytter::cairnfall;
 mod underfold;
 pub use underfold::{inkwell, green_lid, buried_mill, silent_span};
@@ -281,7 +282,7 @@ fn rf(d: f32, a: f32, b: f32) -> f32 { mjuk(a, b, d) }
 pub fn hojd(x: f32, z: f32) -> f32 {
     let p = vec2(x, z);
     let r0 = p.length();
-    if r0 >= HEM_R { return ytter::hojd(p, r0); }
+    if r0 >= HEM_R { return strand::form(p, ytter::hojd(p, r0)); }
     let mut h = 9.0 + (fbm(x * 0.006 + 40.0, z * 0.006 + 7.0, 4) - 0.5) * 44.0 + (brus(x * 0.05, z * 0.05) - 0.5) * 1.8;
     h = h.max(2.2 + (h - 2.2) * 0.15);
     let vag = VAGAR.with(|v| v.iter().map(|&(a, b)| segavst(p, a, b)).fold(1e9, f32::min));
@@ -343,7 +344,10 @@ pub fn hojd(x: f32, z: f32) -> f32 {
 }
 /// Underlandet är ytan upp och ner: det högsta berget är den djupaste ravinen.
 fn under_base(x: f32, z: f32) -> f32 {
-    UNDER - hojd(x, z).max(-10.0) * 0.75 + brus(x * 0.07, z * 0.07) * 2.0
+    // A new shoreline above must not lower an old cavern underneath it.
+    let p=vec2(x,z);
+    let rock=if strand::near(p) {ytter::hojd(p,p.length())} else {hojd(x,z)};
+    UNDER - rock.max(-10.0) * 0.75 + brus(x * 0.07, z * 0.07) * 2.0
 }
 pub fn hojd_under(x: f32, z: f32) -> f32 {
     let p = vec2(x, z);
@@ -368,6 +372,7 @@ pub fn mark_typ(x: f32, z: f32, h: f32, ny: f32) -> Mark {
     if h < 0.0 || rivers::sample(p).is_some_and(|s| h < s.level) { return Mark::Vatten; }
     if ny < 0.72 { return Mark::Sten; }
     if foundry::slag(p) { return Mark::Aska; }
+    if let Some(m)=strand::material(p,h) {return m;}
     if h < 1.5 { return Mark::Sand; }
     if p.length_squared() > HEM_R*HEM_R { return ytter::mark(p, h); }
     let w = pragel(p);
@@ -504,13 +509,23 @@ impl Varld {
         }
     }
 }
+/// One surface query for save recovery. Use the same triangle and vertex
+/// heights as movement without generating a whole tile and its objects.
+pub fn surface_floor(x: f32, z: f32) -> f32 {
+    let (ox, oz) = ((x / BIT).floor() * BIT, (z / BIT).floor() * BIT);
+    Bit::sample(x - ox, z - oz, |i, j| hojd(ox + i as f32 * 2., oz + j as f32 * 2.))
+}
+
 impl Bit {
     pub fn hojd(&self, x: f32, z: f32) -> f32 {
+        Self::sample(x, z, |i, j| self.h[j * K + i])
+    }
+    #[inline]
+    fn sample(x: f32, z: f32, h: impl Fn(usize, usize) -> f32) -> f32 {
         let (fx, fz) = ((x / 2.0).clamp(0.0, 15.999), (z / 2.0).clamp(0.0, 15.999));
         let (i, j) = (fx as usize, fz as usize);
-        let (u, v, k) = (fx - i as f32, fz - j as f32, j * K + i);
-        // Samma trianglar som klienten ritar
-        let (a, b, c, d) = (self.h[k], self.h[k + 1], self.h[k + K], self.h[k + K + 1]);
+        let (u, v) = (fx - i as f32, fz - j as f32);
+        let (a, b, c, d) = (h(i, j), h(i + 1, j), h(i, j + 1), h(i + 1, j + 1));
         if u + v < 1.0 { a + (b - a) * u + (c - a) * v } else { d + (c - d) * (1.0 - u) + (b - d) * (1.0 - v) }
     }
 }

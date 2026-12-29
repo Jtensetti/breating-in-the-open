@@ -154,6 +154,7 @@ impl Varldsvy {
     #[func] fn bild(&mut self, dt: f32, dir: Vector2, yaw: f32, pitch: f32, knappar: i32, kamera: Vector3) {
         self.tid += dt;
         let Some(mut s) = self.s.take() else { self.landskap(g3(kamera), self.rumsmall >= 0, &Default::default()); self.partikelsteg(dt); return };
+        s.show_calling(self.calling);
         s.las();
         let ind = Indata { dir: vec2(dir.x, dir.y), yaw, pitch, knappar: knappar as u16 }.tvatta();
         self.sista_ind = ind;
@@ -695,10 +696,10 @@ impl Varldsvy {
         if let Some(r) = rider {
             if r == Sort::Jattebock { self.grupp(kit::SADEL).lagg(p, yaw, 1., farg, [fas,gang,0.,0.]); }
             self.grupp(300 + r as u32).lagg(p, yaw, 1.0, farg, [fas, gang, if lage == Lage::Glid { 2.0 } else { 0.0 }, 0.0]); q += Vec3::Y * (r.def().rid.map_or(1.5, |r| r.sits) - 0.82); }
-        // Håll nere antalet ritgrupper. På långt håll syns inga gradspännen
-        // och på medelhåll har redskapen fortfarande sin fulla utformning.
-        let outfit = lod + d * 3 + if lod == 2000 { 0 } else { dn };
-        self.grupp(kit::appearance_key(calling, outfit)).lagg(q, yaw, 1.0, farg, egen);
+        // Keep the same silhouette across distance bands. The far rig
+        // shares one mesh across all three tiers of the same outfit.
+        let outfit = d * 3 + if lod == 2000 { 0 } else { dn };
+        self.grupp(lod + kit::appearance_key(calling, outfit)).lagg(q, yaw, 1.0, farg, egen);
         if let Some((nr, fylld)) = grip {
             self.grupp(verktyg::nyckel(lod, nr, fylld)).lagg(q, yaw, 1., farg, egen);
         } else if fri && lage != Lage::Sim && hand != 6 && (!tom || v > 0) {
@@ -785,7 +786,7 @@ impl Varldsvy {
             let bar = s.back.as_ref().is_some_and(|b| b.bar_sten(id));
             let fl = if self.dra(s.mote.as_ref(), id, p, yaw) { 640. + fl % 64. } else { fl };
             match so {
-                Sort::Spelare | Sort::Foljare => self.person(id, p, yaw, folk, dr, va, egen, fas, gang, fl, lage, ri, None, bar, val),
+                Sort::Spelare | Sort::Foljare => self.person(id, p, yaw, folk, dr, va, egen, fas, gang, fl, lage, ri, Some((0, g.look.calling())), bar, val),
                 Sort::Vakt => self.person(id, p, yaw, folk, Sak::rustning(0, 0, 0).0, Sak::rustning(2, 1, 0).0, egen, fas, gang, fl, lage, None, None, false, None),
                 Sort::Ledare if let Some(key) = kit::invanare(&g.ser.namn) => {
                     self.grupp(key).lagg(p,yaw,1.,[1.,1.,1.,(id % 89) as f32 / 89.],[fas,gang,egen,fl]);
@@ -1026,13 +1027,23 @@ fn kartografi() -> VarDictionary {
         streams.push(&nodes.to_variant());
         // Put the bearing in the tidal reach where the current opens
         // into the sea. The final control point itself is offshore.
-        for (name,p) in [(r.source,r.nodes[0]),(r.mouth,r.nodes[r.nodes.len()-4])] {
+        for (name,p) in [(r.source,r.nodes[0]),(r.mouth,karna::uppdrag::waterline::mouth(r))] {
             places.push(&varray![name,xy(p),26.,r.name].to_variant());
             details.push(&varray![name,xy(p),p.y,r.index as i32].to_variant());
         }
         let p=r.nodes[5];
         places.push(&varray![r.name,xy(p),32.,YTTRE[r.index].land].to_variant());
     }
+    let banks: VarArray = strand::islands().iter().map(|a| {
+        let t = a.centre;
+        let pos = Vector2::new(t.x,t.y);
+        places.push(&varray![a.name,pos,118.,YTTRE[a.index].land].to_variant());
+        varray![a.name,pos,hojd(t.x,t.y),a.index as i32].to_variant()
+    }).collect();
+    let waterlines: VarArray = rivers::all().iter().map(|r| {
+        let course: VarArray = r.nodes.iter().map(|p|v3(*p).to_variant()).collect();
+        varray![r.index as i32,&course].to_variant()
+    }).collect();
     let deep: VarArray = karna::varld::deep_sites().iter().map(|site| {
         varray![site.name, Vector2::new(site.landmark.x, site.landmark.z), site.landmark.y].to_variant()
     }).collect();
@@ -1049,6 +1060,7 @@ fn kartografi() -> VarDictionary {
     // Source shelter and combat boundaries from the same rules as the server.
     vdict! {
         "reach_places" => &places, "ward_centres" => &ward_centres, "estates" => &estates,
+        "banks" => &banks, "waterlines" => &waterlines,
         "crossings" => &crossings, "chart_details" => &details, "streams" => &streams,
         "shoal" => v3(pool), "sounder" => v3(inkwell::sounder()), "reef_roots" => &roots, "ford_marks" => &marks,
         "kust" => &kust, "oar" => &oar, "leder" => &leder, "deep_sites" => &deep, "regional_lifts" => &lifts,

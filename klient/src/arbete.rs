@@ -5,7 +5,7 @@ use karna::{
     data::Sak,
     session::Session,
     uppdrag::{Spar::*, *},
-    varld::{YTTRE, hissar, school},
+    varld::{YTTRE, hissar, rivers, school, wards},
     vec3,
 };
 use serde_json::{Value, json};
@@ -26,12 +26,27 @@ fn ledtrad(s: Spar) -> (String, Option<Vec3>) {
         Klattring => ("Climb a rock face", None),
         SHOAL_SWIM => ("Swim through the orange shoal", Some(karna::varld::inkwell::shoal())),
         SHOAL_ICE => ("Stand on ice above the shoal", Some(karna::varld::inkwell::shoal())),
-        Worksite(i) => ([
+        Worksite(i @ 0..=3) => ([
             "Soften the crust in the copper tray",
             "Carry steam sideways through the net",
             "Lay ice between the runners",
             "Form a drop from vapour in the rain gauge",
         ][i as usize], Some(worksites()[i as usize][2])),
+        Worksite(_) => {
+            let r = waterline::pip();
+            let b = waterline::records(r.index);
+            if s == b.spring {
+                ("Fill a bottle at The Hollow Pear. Leave room for water", Some(r.nodes[0]))
+            } else if s == b.deck {
+                ("Look from the middle of the Pearwood bridge", Some(wards::all()[r.index].span().unwrap().0))
+            } else if s == b.below {
+                ("Swim under the Pearwood bridge", Some(r.nodes[5]))
+            } else if s == b.mouth {
+                ("Swim among the apples at Windfall Cove", Some(waterline::mouth(r)))
+            } else {
+                ("Visit the work site", None)
+            }
+        }
         Motte(i) => {
             let a = arbete(i).expect("missing resident in quest catalogue");
             return (format!("Talk to {} · {}", a.namn, a.ort), Some(a.pos));
@@ -104,6 +119,9 @@ pub(super) fn lista(s: &Session) -> String {
             "svar":a.svar, "lon":format!("{} × {}", a.lon,Sak::Bris.namn()[1]), "vara":format!("2 × {}",a.vara.namn()[1]),
             "aktiv":j.aktiva.contains(&a.nr), "klar":j.klara.contains(&a.nr), "kand":j.minnen.contains(&Motte(a.nr)),
             "tand":s.vmer.fyrar.contains(&a.nr),"redo":a.mal.iter().all(|&m|j.uppfyllt(m,&s.mer)), "mal":mal});
+        if a.nr == waterline::JOB && s.vmer.fyrar.contains(&a.nr) && !j.klara.contains(&a.nr) {
+            row["fraga"] = json!("The net’s up, but my brother still finds apples in his pots. I pay every witness once. Take water at The Hollow Pear, check the bridge from above or below, and swim out to the fruit at Windfall Cove.");
+        }
         if a.nr == 5 && j.minnen.contains(&GateRail) {
             row["school"] = json!(if j.klara.contains(&school::JOB) {
                 "school_return"
@@ -195,8 +213,78 @@ pub(super) fn notes(s: &Session) -> String {
         ),
     ] {
         if seen(event) {
-            notes.push((title, detail));
+            notes.push((title, detail.to_owned()));
+        }
+    }
+    for r in rivers::all() {
+        if let Some(detail) = river_note(r, &s.journal) {
+            notes.push((r.name, detail));
         }
     }
     serde_json::to_string(&notes).unwrap()
+}
+
+// Build a single account in geographical order, even after an upstream trip.
+// An unfinished survey reveals only what the traveller has actually seen.
+fn river_note(r: &rivers::River, journal: &Journal) -> Option<String> {
+    let b = waterline::records(r.index);
+    let saw = |event| journal.minnen.contains(&event);
+    let mut lines = Vec::new();
+    if saw(b.spring) {
+        lines.push(format!("Drew water at {}, {:.1} m above the sea.", r.source, r.nodes[0].y));
+    }
+    if saw(b.deck) || saw(b.below) {
+        let detail = match r.index {
+            1 => "Moss hangs from the woven edges at Pennyreed.",
+            2 => "The tallest ropes at The Wind Court dip almost to the rail.",
+            4 => "The braces at High Trestle make a row of ten peaks.",
+            5 => "Small diamonds of tile line the bridge at Cracklewick.",
+            8 => "The first apples in the water are under the bridge at Pearwood.",
+            9 => "The Reed Exchange flies its colours below the road.",
+            10 => "The mast by Needle House carries two different colours.",
+            11 => "Icicles hang under the arch at the Blue Moraine.",
+            _ => "A road crosses the water here.",
+        };
+        lines.push(detail.to_owned());
+        if saw(b.below) {
+            lines.push("There’s room to swim beneath it.".to_owned());
+        }
+    }
+    if saw(b.mouth) {
+        lines.push(format!("Swam where the current slackens at {}.", r.mouth));
+    }
+    if saw(b.spring) && saw(b.mouth) && (saw(b.deck) || saw(b.below)) {
+        let run = r.nodes[..r.nodes.len() - 3].windows(2)
+            .map(|pair| pair[0].distance(pair[1])).sum::<f32>();
+        lines.push(format!("From spring to mouth, {run:.0} m."));
+    }
+    (!lines.is_empty()).then(|| lines.join(" "))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn river_notes_grow_upstream_and_bearings_distinguish_deck_from_water() {
+        let r = waterline::pip();
+        let b = waterline::records(r.index);
+        let mut j = Journal::default();
+        assert_eq!(river_note(r, &j), None);
+        j.se(b.mouth);
+        let text = river_note(r, &j).unwrap();
+        assert!(text.contains(r.mouth) && !text.contains(r.source));
+        j.se(b.below);
+        j.se(b.spring);
+        let complete = river_note(r, &j).unwrap();
+        assert!(complete.contains("665 m") && complete.contains("beneath"));
+        assert!(complete.find(r.source).unwrap() < complete.find(r.mouth).unwrap());
+        for other in rivers::all().iter().filter(|x| x.index != r.index) {
+            assert_eq!(river_note(other, &j), None);
+        }
+        let pos = |event| ledtrad(event).1.unwrap();
+        assert_eq!(pos(b.spring), r.nodes[0]);
+        assert_eq!(pos(b.mouth), waterline::mouth(r));
+        assert!(pos(b.deck).y > pos(b.below).y + 3.);
+    }
 }

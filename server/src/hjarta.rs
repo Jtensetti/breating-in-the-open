@@ -42,6 +42,24 @@ fn las_kar(s: &str) -> serde_json::Result<Data> {
             }
         }
     }
+    // Both save formats predate the new beaches and riverbanks. Only
+    // repair a burial, never pull a glider down or put swimmers on a deck.
+    if !ar_under(p.y) && p.y < 125. {
+        let q = vec2(p.x, p.z);
+        let r = q.length();
+        let beach = (1460. ..=1910.).contains(&r) && strand::near(q);
+        let inland = (2840. ..=VARLD_R).contains(&r) && (
+            wards::all().iter().any(|w| q.distance_squared(w.centre) < 270. * 270.)
+            || rivers::all().iter().any(|river| q.cmpge(river.low).all() && q.cmple(river.high).all())
+        );
+        if beach || inland {
+            let floor = surface_floor(p.x, p.z);
+            if p.y < floor {
+                let water = rivers::sample(q).map_or(0., |s| s.level);
+                d.pos.y = floor.max(water - 0.9);
+            }
+        }
+    }
     Ok(d)
 }
 
@@ -878,26 +896,57 @@ mod test {
 
     fn check_ledge(ledge: Vec3) {
         for legacy in [true, false] {
-            let reload = |p| {
-                let mut save = serde_json::to_value(Data { pos: p, ..Default::default() }).unwrap();
-                if legacy { save.as_object_mut().unwrap().remove("journal"); }
-                las_kar(&save.to_string()).unwrap().pos
-            };
-            assert_eq!(reload(ledge - Vec3::Y * 21.), ledge);
-            assert_eq!(reload(ledge), ledge);
+            assert_eq!(reload(ledge - Vec3::Y * 21., legacy), ledge);
+            assert_eq!(reload(ledge, legacy), ledge);
             let above = ledge + Vec3::Y * 10.;
-            assert_eq!(reload(above), if legacy { ledge } else { above });
+            assert_eq!(reload(above, legacy), if legacy { ledge } else { above });
+        }
+    }
+
+    fn reload(p: Vec3, legacy: bool) -> Vec3 {
+        let mut save = serde_json::to_value(Data { pos: p, ..Default::default() }).unwrap();
+        if legacy { save.as_object_mut().unwrap().remove("journal"); }
+        las_kar(&save.to_string()).unwrap().pos
+    }
+
+    #[test]
+    fn raised_beaches_restore_only_buried_travellers() {
+        let world = Varld::ny();
+        for island in strand::islands() {
+            let q = island.centre;
+            let dry = vec3(q.x, world.hojd(q.x, q.y, false), q.y);
+            let sea = island.point(-133., 0.);
+            let swim = vec3(sea.x, -0.9, sea.y);
+            assert!(dry.y > 0. && world.hojd(sea.x, sea.y, false) < swim.y, "{}", island.name);
+            for p in [island.point(17.37, 5.9), island.point(-19.1, 0.47)] {
+                assert_eq!(surface_floor(p.x, p.y), world.hojd(p.x, p.y, false));
+            }
+            for legacy in [true, false] {
+                assert_eq!(reload(vec3(q.x, -0.9, q.y), legacy), dry);
+                for p in [dry, dry + Vec3::Y * 4., dry + Vec3::Y * 310., swim] {
+                    assert_eq!(reload(p, legacy), p);
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn raised_riverbeds_keep_swimmers_under_the_bridge() {
+        for river in rivers::all() {
+            let at = river.nodes[5];
+            let wet = at - Vec3::Y * 0.9;
+            let deck = wards::all()[river.index].span().unwrap().0;
+            for legacy in [true, false] {
+                assert_eq!(reload(wet, legacy), wet);
+                assert_eq!(reload(deck, legacy), deck);
+                assert!(reload(at - Vec3::Y * 25., legacy).distance(wet) < 0.001);
+            }
         }
     }
 
     #[test]
     fn inkwell_saves_respect_swimming_and_the_raised_banks() {
         let world = Varld::ny();
-        let reload = |p: Vec3, legacy| {
-            let mut save = serde_json::to_value(Data { pos: p, ..Default::default() }).unwrap();
-            if legacy { save.as_object_mut().unwrap().remove("journal"); }
-            las_kar(&save.to_string()).unwrap().pos
-        };
         let pool = inkwell::position(51., -7.);
         let swim = vec3(pool.x, inkwell::level() - 0.9, pool.y);
         assert!(world.hojd(pool.x, pool.y, true) < swim.y - 3.);

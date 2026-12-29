@@ -8,6 +8,7 @@ use karna::{Vec2, Vec3, vec2, vec3};
 use std::sync::mpsc::{Receiver, Sender, channel};
 use std::sync::{Arc, Mutex};
 
+mod strandline;
 pub const RUTA: f32 = 128.0;
 pub type Nyckel = (bool, i32, i32);
 #[derive(Clone, Copy)]
@@ -171,7 +172,7 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
         if !under {
             let p = vec2(x, z);
             use woodland::Stand::*;
-            let habitat=woodland::survey(p,y,m);
+            let habitat=if strand::near(p){None}else{woodland::survey(p,y,m)};
             understory[j*k+i]=habitat;
             if let Some(stand)=habitat {
                 let colour=match stand {
@@ -181,6 +182,7 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
                 let tint=if m==Mark::Sno {0.09}else{0.35+0.38*brus(x*0.095,z*0.095)};
                 for (a,b) in f[..3].iter_mut().zip(rgb(colour)) { *a=lerp(*a,b,tint); }
             }
+            strandline::tint(p,y,&mut f);
             // Worn earth on roads and market squares
             vagar[j * k + i] = vag_avst(p);
             let v = vagar[j * k + i] + (brus(x * 0.3, z * 0.3) - 0.5) * 2.2;
@@ -218,6 +220,7 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
             }
         }}
     }
+    if !under && o.lod==0 { strandline::glass(&mut r,n); }
     // Grass only grows in the near mesh.
     if o.lod == 0 { for gz in 0..4 { for gx in 0..4 {
         let mut g = vec![];
@@ -336,6 +339,7 @@ pub fn ytterkarta(n: usize) -> Vec<u8> {
             } else {
                 jordfarg(false, ground, p.x, p.y)
             };
+            if ground!=Mark::Vatten {strandline::tint(p,h,&mut ton);}
             let ljushet = if ground == Mark::Vatten {1.} else {(0.38 + normal.dot(ljus)*0.82).clamp(0.4,1.22)};
             let vag = if h > 0.3 || p.length_squared() > HEM_R*HEM_R {mjuk(steg*0.86, steg*0.23, d)} else {0.};
             if p.length_squared() < GAP_R*GAP_R { ton = [0.09,0.08,0.16,0.]; }

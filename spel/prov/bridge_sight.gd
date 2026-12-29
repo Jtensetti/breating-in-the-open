@@ -58,4 +58,6 @@ func _ready() -> void:
 	print("Bridge sight · %d triangles · %d planks · %d checks, %d failures" % [faces.size()/3,supports,checks,failures])
 	for node in [yard.klapp,yard.blad,yard.sken]: node.free()
 	yard.free()
+	await Ljud.stoppa()
+	await get_tree().create_timer(0.4).timeout
 	get_tree().quit(1 if failures else 0)

@@ -241,4 +241,6 @@ func _ready() -> void:
 	await correction()
 	await lead_cases()
 	print("Arrival checks · %d checks, %d failures" % [antal_krav, antal_fel])
+	await Ljud.stoppa()
+	await get_tree().create_timer(0.4).timeout
 	get_tree().quit(1 if antal_fel else 0)

@@ -150,7 +150,7 @@ pub fn ny_bo(s: &Sim, b: &Bo) -> Varelse {
             else if let Some(i) = islands::worker(e.id) { karna::island_life::island_story(i).worker }
             else if b.sort == Sort::Folk { FOLKNAMN[(b.id % 97) as usize % 16] } else { "" };
         // Vakterna i Lä skyddar alla mot Kvavet, men tar aldrig parti
-        e.stat = Arc::new(Stat { namn: roads::name(b.id).unwrap_or_else(||namn.into()), drakt: 0, vapen: 0, rider: None, klan: String::new(), klanid: 0, part, lag: Lag::Folk(b.folk.unwrap_or(4)), ver: 1 });
+        e.stat = Arc::new(Stat { look: Default::default(), namn: roads::name(b.id).unwrap_or_else(||namn.into()), drakt: 0, vapen: 0, rider: None, klan: String::new(), klanid: 0, part, lag: Lag::Folk(b.folk.unwrap_or(4)), ver: 1 });
     }
     e.yaw = (b.id % 628) as f32 / 100.0;
     islands::resume(&mut e, s.tid);

@@ -22,6 +22,7 @@ var adress: Label
 var uppgift: Label
 var tecken: Label
 var coastal_details := false
+var bank_details := false
 var skala: Label
 var mal: Label
 var lista: VBoxContainer
@@ -98,6 +99,7 @@ func visa(n: int) -> void:
 	var a: Dictionary = tb.atlas
 	punkter = []
 	coastal_details = false
+	bank_details = false
 	match blad:
 		Blad.HEM:
 			punkter = [[Text.MARKNAD, tb.la], [Text.PASSAGE, Vector2.ZERO]]
@@ -172,7 +174,10 @@ func _bygg_lista() -> void:
 		if blad == Blad.KUST:
 			var kust: Array = spel.tabeller.atlas.kust
 			var nr := i if i < kust.size() else (i - kust.size()) / 2
-			if i >= 3 * kust.size(): nr = int(spel.tabeller.atlas.chart_details[i - 3 * kust.size()][3])
+			if i >= 3 * kust.size():
+				var j := i - 3 * kust.size()
+				var chart: Array = spel.tabeller.atlas.chart_details
+				nr = int(chart[j][3] if j < chart.size() else spel.tabeller.atlas.banks[j - chart.size()][3])
 			b.tooltip_text += " · " + kust[nr][2]
 		if punkt.size() > 2:
 			b.tooltip_text += " · " + Text.t("kart_hojd", [roundi(punkt[2])])
@@ -300,7 +305,8 @@ func _begransa() -> void:
 	bredd = clampf(bredd, 320.0, BREDD[blad])
 	var maxmitt: Vector2 = Vector2.ONE * (BREDD[blad] - bredd) * 0.5
 	mitt = mitt.clamp(-maxmitt, maxmitt)
-	if blad == Blad.KUST and coastal_details != (bredd <= 2400.0):
+	if blad == Blad.KUST and (coastal_details != (bredd <= 2400.0) or bank_details != (bredd <= 1200.0)):
+		bank_details = bredd <= 1200.0
 		coastal_details = bredd <= 2400.0
 		pekad = -1
 		etiketter.clear()
@@ -308,6 +314,9 @@ func _begransa() -> void:
 		if coastal_details:
 			for stop: Array in spel.tabeller.atlas.chart_details:
 				punkter.append([stop[0], stop[1], stop[2]])
+		if bank_details:
+			for bank: Array in spel.tabeller.atlas.banks:
+				punkter.append([bank[0], bank[1], bank[2]])
 		_bygg_lista()
 	if blad == Blad.OAR:
 		_isle_key()

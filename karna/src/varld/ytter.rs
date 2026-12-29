@@ -417,6 +417,7 @@ pub(super) fn vaxt(p: Vec2, s: f32, t: f32, grove: Option<super::woodland::Stand
     if super::rivers::sample(p).is_some() || super::wards::clear(i,p,0.) || vag < 6. || torg < 3. || (i == 4 && cairnfall::clear(p)) {
         return None;
     }
+    if let Some(a)=super::strand::at(p) {return super::strand::vegetation(a,p,s,t);}
     if let Some(g)=grove {return super::woodland::plant(g,p,s,t);}
     let skog = brus(p.x * 0.009, p.y * 0.009) > 0.46;
     if s < 0.075 {

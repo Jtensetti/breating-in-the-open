@@ -1,10 +1,10 @@
-//! Local traveller silhouettes. Choose a head independently of armour and
+//! Traveller silhouettes. Choose a head independently of armour and
 //! keep both hands free for the actual tool, weapon or climbing animation.
 use super::{B, BRONS, PALS, VAV};
 use karna::{Vec3, vec3};
 
-/// The owner and the preview use the near rig. Preserve the 15 existing
-/// outfit/tier keys for everyone else, including old and unnamed profiles.
+/// Apply distance after selecting the outfit. Preserve the 15 existing
+/// outfit/tier keys for old and unnamed profiles.
 pub fn appearance_key(calling: i32, outfit: u32) -> u32 {
     if (0..4).contains(&calling) && outfit < 15 {
         15 * (calling as u32 + 1) + outfit
@@ -14,7 +14,7 @@ pub fn appearance_key(calling: i32, outfit: u32) -> u32 {
 }
 
 pub(super) const COAT: [u32; 4] = [0x995137, 0x359a9c, 0x61739a, 0xc97437];
-const CLOTH: [u32; 4] = [0x884433, 0x225d7a, 0x374766, 0x6a3c64];
+pub(super) const CLOTH: [u32; 4] = [0x884433, 0x225d7a, 0x374766, 0x6a3c64];
 const INK: u32 = 0x231e2b;
 const BONE: u32 = 0xffe6bc;
 const GOLD: u32 = 0xf0af45;
@@ -34,8 +34,8 @@ fn eye(b: &mut B, at: Vec3, radius: f32, iris: u32) {
         .klot(at + v(-0.2, 0.3, 0.82), Vec3::splat(0.19 * radius), 0, 0.);
 }
 
-pub(super) fn dress(b: &mut B, id: usize, travelling: bool) {
-    if travelling {
+pub(super) fn dress(b: &mut B, id: usize, travelling: bool, lod: u32) {
+    if travelling && lod < 2 {
         // Only dye the base tunic. Equipped gear keeps its own colours.
         for color in &mut b.nat.f {
             for (from, to) in [(0x3a6564, CLOTH[id]), (0x264241, INK)] {
@@ -48,6 +48,9 @@ pub(super) fn dress(b: &mut B, id: usize, travelling: bool) {
         }
     }
     b.ben(25, vec3(0., 1.471, 0.), -99.);
+    if lod != 0 {
+        return profile(b, id, lod == 1);
+    }
     let p = vec3(0., 1.615, 0.);
     oval(b, COAT[id], p, vec3(0.153, 0.15, 0.14));
     match id {
@@ -76,6 +79,55 @@ pub(super) fn dress(b: &mut B, id: usize, travelling: bool) {
         1 => diver(b),
         2 => scout(b),
         _ => rider(b),
+    }
+}
+
+// Keep the defining outline in the same triangle allowance as the old
+// face and hair. The middle distance still shows eyes and a muzzle.
+fn profile(b: &mut B, id: usize, middle: bool) {
+    let p = vec3(0., 1.615, 0.);
+    b.f(COAT[id]).mask(PALS).klot(p, vec3(0.16, 0.156, 0.15), middle as u32, 0.);
+    for s in [-1., 1.] {
+        let v = |x: f32, y, z| vec3(s * x, y, z);
+        match id {
+            0 => {
+                let curl = v(0.242, 1.742, -0.084);
+                b.f(0x483138).ror(v(0.07, 1.735, 0.08), curl, 0.078, 0.062, 3);
+                b.f(0x674338).ror(curl, v(0.26, 1.556, 0.088), 0.07, 0., 3);
+            }
+            1 => {
+                b.f(0x57cfbf).duk(
+                    v(0.115, 1.606, 0.033), v(0.238, 1.761, -0.186),
+                    v(0.294, 1.612, -0.146), v(0.29, 1.518, -0.112),
+                );
+            }
+            2 => {
+                b.f(0x28324d).ror(v(0.068, 1.688, 0.04), v(0.199, 1.862, -0.1), 0.074, 0., 4);
+                b.f(0xede8cf).duk(
+                    v(0., 1.64, 0.154), v(0.081, 1.723, 0.148),
+                    v(0.164, 1.612, 0.123), v(0.069, 1.538, 0.141),
+                );
+            }
+            _ => {
+                b.f(INK).ror(v(0.086, 1.69, 0.), v(0.178, 1.956, -0.049), 0.09, 0., 4);
+            }
+        }
+        if middle {
+            let z = if id == 2 { 0.153 } else { 0.129 };
+            b.f(INK).klot(v(0.071, 1.628, z), Vec3::splat(0.034), 0, 0.);
+        }
+    }
+    match id {
+        1 => { b.f(0x185877).ror(p, vec3(0., 1.86, -0.16), 0.082, 0., 4); }
+        2 => { b.f(GOLD).ror(vec3(0., 1.602, 0.122), vec3(0., 1.526, 0.224), 0.049, 0., 4); }
+        _ if middle => { b.f(BONE).klot(vec3(0., 1.56, 0.147), vec3(0.08, 0.066, 0.092), 0, 0.); }
+        _ => {}
+    }
+    if id == 3 {
+        b.ben(27, Vec3::ZERO, -99.);
+        let bend = vec3(-0.299, 0.61, -0.326);
+        b.f(COAT[id]).ror(vec3(0., 0.831, -0.1), bend, 0.052, 0.09, 3);
+        b.f(INK).ror(bend, vec3(-0.368, 0.39, -0.32), 0.092, 0., 3);
     }
 }
 
@@ -437,6 +489,34 @@ fn rider(b: &mut B) {
 mod tests {
     use super::*;
     use crate::kit::{GREPP, SJAL, TYG, nat, sida};
+
+    #[test]
+    fn distant_profiles_keep_their_outline_without_adding_triangles() {
+        for lod in [1000, 2000] {
+            let mut profiles = Vec::new();
+            for calling in 0..4 {
+                let mut head = Vec::new();
+                for outfit in 0..15 {
+                    let m = nat(lod + appearance_key(calling, outfit)).unwrap();
+                    let base = nat(lod + outfit).unwrap();
+                    assert!(m.p.len() <= base.p.len());
+                    assert!(m.p.iter().all(|p| p.is_finite() && p.y < 2.));
+                    assert!(m.n.iter().all(|n| n.is_finite()));
+                    let face: Vec<_> = (0..m.p.len())
+                        .filter(|&i| m.uv[i][0] == 25.)
+                        .map(|i| m.p[i])
+                        .collect();
+                    if outfit == 0 {
+                        assert!(!face.is_empty() && !profiles.contains(&face));
+                        head = face;
+                    } else {
+                        assert_eq!(face, head);
+                    }
+                }
+                profiles.push(head);
+            }
+        }
+    }
 
     #[test]
     fn four_callings_keep_personal_silhouettes_with_any_armour() {

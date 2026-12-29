@@ -1,4 +1,4 @@
-//! Thirty-three named craftspeople and twelve villagers in travel clothes.
+//! Thirty-six named craftspeople and twelve villagers in travel clothes.
 //! All share the rig, joints and grips of the role outfits. The trade must
 //! read in the silhouette without colour. Tools are objects in the hand or
 //! on the back. No flame or glow ever appears in an empty hand.
@@ -13,7 +13,7 @@ pub const BYBOR: u32 = 12;
 
 /// Exactly the names in karna::uppdrag, in numerical order from 6.
 /// The second value is the figure's scale. The joints scale with it.
-const NAMN: [(&str, f32); 33] = [
+const NAMN: [(&str, f32); 36] = [
     ("Iven Pike", 1.0),      // carter
     ("Orla Wick", 0.96),     // hearth keeper
     ("Kit Alder", 0.94),     // basket carrier
@@ -47,6 +47,9 @@ const NAMN: [(&str, f32); 33] = [
     ("Rowan Wicker", 1.02),
     ("Etta Brill", 0.99),    // keeper of the ferry register
     ("Orin Plumb", 1.02),    // sounder
+    ("Neris Plait", 1.04),   // counterweight keeper
+    ("Milo Brake", 0.99),    // lamplighter
+    ("Hettie Purl", 0.94),   // orchard hand
 ];
 
 pub fn namngiven(namn: &str) -> Option<(u32, f32)> {
@@ -2131,8 +2134,129 @@ impl F {
             25..=30 => self.deep_worker(i - 25),
             31 => self.ferry_clerk(),
             32 => self.sounder(),
+            33 => self.weight_keeper(),
+            34 => self.lamplighter(),
+            35 => self.orchard_hand(),
             _ => unreachable!("no craftsperson at index {i}"),
         }
+    }
+
+    fn weight_keeper(&mut self) {
+        let k = Kropp {
+            hud: 0x965437,
+            har: 0x292335,
+            frisyr: Flata,
+            rock: 0x346458,
+            arm: 0xdfbb8b,
+            bredd: 0.214,
+            fall: 0.46,
+            vid: 0.25,
+            bara: true,
+            ..BAS
+        };
+        self.kropp(&k);
+        self.forklade(0x884434, &k);
+        // Keep the jaws of the sliding gauge set to the old stone's width.
+        self.hand(1., |f| {
+            f.lada(LJUST, RAK, vec3(0.13, 0., 0.), vec3(0.255, 0.018, 0.022));
+            for x in [-0.085, 0.275] {
+                f.lada(JARN, BRONS, vec3(x, -0.10, 0.), vec3(0.018, 0.118, 0.019));
+            }
+            f.lada(MASSING, BRONS, vec3(0.275, 0., 0.), Vec3::splat(0.034));
+            if f.fin {
+                for j in 1..=8 {
+                    let x = 0.05 + j as f32 * 0.022;
+                    let h = if j % 4 == 0 { 0.016 } else { 0.008 };
+                    f.lada(LADER, RAK, vec3(x, 0.018 - h, 0.023), vec3(0.003, h, 0.002));
+                }
+            }
+        });
+        // A small reference weight hangs from a forged eye.
+        self.hand(-1., |f| {
+            f.ring(JARN, BRONS, vec3(0., -0.066, 0.), 0.077, 0.02, 0.015);
+            f.svarv(0x595364, RAK, Vec3::ZERO, &[(-0.31, 0.098), (-0.19, 0.098), (-0.13, 0.048)], 0.9);
+            f.svarv(MASSING, BRONS, Vec3::ZERO, &[(-0.24, 0.102), (-0.21, 0.102)], 0.9);
+        });
+    }
+
+    fn lamplighter(&mut self) {
+        const COPPER: u32 = 0xbf6f42;
+        self.kropp(&Kropp {
+            hud: 0xbf7e50,
+            har: 0x4d3025,
+            frisyr: Kort,
+            skagg: true,
+            rock: 0x333756,
+            arm: 0x5a6788,
+            krage: 0xebbf75,
+            fall: 0.66,
+            vid: 0.225,
+            ..BAS
+        });
+        self.krage(0x456479, 1.15, 0.30);
+        self.huva(0x333756, 0xebbf75, VAV);
+        // A long offset snuffer reaches the lamps along the terrace rim.
+        self.hand(1., |f| {
+            f.stav(TRA, 1.2);
+            let bend = vec3(0.105, 1.28, 0.);
+            let end = vec3(0.23, 1.19, 0.);
+            f.ror(COPPER, BRONS, Vec3::Y * 1.18, bend, 0.025, 0.018);
+            f.ror(COPPER, BRONS, bend, end, 0.018, 0.016);
+            f.svarv(COPPER, BRONS, end, &[(-0.159, 0.105), (-0.03, 0.033), (0., 0.021)], 1.);
+            if f.fin {
+                f.svarv(MASSING, BRONS, end, &[(-0.17, 0.11), (-0.15, 0.11)], 1.);
+                f.ror(LADER, VAV, -Vec3::Y * 0.1, Vec3::Y * 0.1, 0.023, 0.023);
+            }
+        });
+        // The deepglow canister stays shut between lamps.
+        self.hand(-1., |f| {
+            for s in [-1., 1.] {
+                f.ror(JARN, BRONS, Vec3::ZERO, vec3(0., -0.12, s * 0.081), 0.011, 0.011);
+            }
+            f.svarv(0x3c5960, BRONS, Vec3::ZERO, &[(-0.38, 0.085), (-0.12, 0.085)], 1.);
+            f.svarv(COPPER, BRONS, Vec3::ZERO, &[(-0.14, 0.094), (-0.096, 0.094)], 1.);
+        });
+    }
+
+    fn orchard_hand(&mut self) {
+        self.kropp(&Kropp {
+            hud: 0xd19262,
+            har: 0x583028,
+            frisyr: Knutar,
+            rock: 0xb9573c,
+            arm: 0x8eab76,
+            byxa: 0x384950,
+            bredd: 0.18,
+            fall: 0.59,
+            vid: 0.226,
+            bara: true,
+            ..BAS
+        });
+        self.halsduk(0xf1c763);
+        // The fruit basket lists to one side, just like the cart at the bend.
+        self.hand(-1., |f| {
+            f.b.m = f.b.m.mul(&M4::rz(-0.24));
+            f.korg(Vec3::ZERO, 0.137, Some(0xc6352c));
+        });
+        // A shallow dip net for rescuing windfalls from the stream. Its
+        // tapered cords cradle one apple even at the distant level.
+        self.hand(1., |f| {
+            let rim = vec3(0.32, 0.64, 0.12);
+            let pouch = rim + vec3(0., -0.12, -0.22);
+            let handle = rim - vec3(0.077, 0.154, 0.);
+            f.ror(LJUST, RAK, -handle * 0.67, handle, 0.019, 0.015);
+            f.ring(TRA, RAK, rim, 0.19, 0.019, 0.014);
+            if f.fin {
+                f.ring(REP, VAV, rim.lerp(pouch, 0.5), 0.094, 0.008, 0.004);
+            }
+            let count = if f.fin { 14 } else { 7 };
+            for i in 0..count {
+                let a = TAU * i as f32 / count as f32;
+                let cord = vec3(a.cos(), a.sin(), 0.);
+                f.ror(REP, VAV, rim + cord * 0.18, pouch, 0.006, 0.006);
+            }
+            f.klot(0xd54327, RAK, pouch + Vec3::Z * 0.039, Vec3::splat(0.04));
+        });
     }
 
     fn sounder(&mut self) {
@@ -2340,7 +2464,7 @@ mod tests {
     fn alla_nya_arbeten_har_en_egen_figur() {
         let nya: Vec<_> = karna::uppdrag::alla().iter().filter(|a| a.nr >= 6).collect();
         assert_eq!(nya.len(), NAMN.len());
-        assert_eq!((NAMN.len(), BYBOR), (33, 12));
+        assert_eq!((NAMN.len(), BYBOR), (36, 12));
         let mut nycklar = HashSet::new();
         for a in nya {
             let (k, skala) =

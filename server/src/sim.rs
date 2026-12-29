@@ -55,7 +55,7 @@ pub fn lager(rum: u32, p: Vec3) -> Lager { (rum, rum == 0 && ar_under(p.y)) }
 
 /// Det som sällan ändras och som andra får se.
 #[derive(Clone, Debug, Serialize, Deserialize)]
-pub struct Stat { pub namn: String, pub drakt: u16, pub vapen: u16, pub rider: Option<Sort>, pub klan: String, pub klanid: u32, pub part: Option<Part>, pub lag: Lag, pub ver: u32 }
+pub struct Stat { pub look: Silhouette, pub namn: String, pub drakt: u16, pub vapen: u16, pub rider: Option<Sort>, pub klan: String, pub klanid: u32, pub part: Option<Part>, pub lag: Lag, pub ver: u32 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Spoke { pub id: u64, pub sort: Sort, pub rum: u32, pub pos: Vec3, pub yaw: f32, pub hp: f32, pub flaggor: u16, pub fas: u8, pub stat: Arc<Stat>, pub blick: f32, pub quiet: bool }
 pub struct Syn { pub s: Spoke, pub egen: bool }
@@ -145,13 +145,13 @@ impl Varelse {
 
     pub fn ny(id: u64, sort: Sort, rum: u32, pos: Vec3) -> Self {
         let d = sort.def();
-        let stat = Arc::new(Stat { namn: String::new(), drakt: 0, vapen: 0, rider: None, klan: String::new(), klanid: 0, part: None, lag: d.lag, ver: 0 });
+        let stat = Arc::new(Stat { look: Silhouette::Traveller, namn: String::new(), drakt: 0, vapen: 0, rider: None, klan: String::new(), klanid: 0, part: None, lag: d.lag, ver: 0 });
         Varelse { id, sort, rum, kedjad: -9.0, k: Kropp { pos, ork: 100.0, ..Default::default() }, yaw: 0.0, hp: d.hp, maxhp: d.hp, st: Default::default(), stat, ind: Default::default(), attack: None, vila: 1.0, mal: 0, hem: pos, sparr: None, sparr_st: Default::default(), oppen: 0.0, skala: 1.0, bidrag: vec![], agare: 0, liv: f32::INFINITY, vakt: 0.0, sista: pos, strid: 0.0, knutar: 0, avd: 0, vag: vec![], till: 0, sp: None, nr: 0 }
     }
     pub fn nystat(&mut self, nu: f64) {
         let Some(sp) = &self.sp else { return };
         let m = &sp.mer;
-        let mut s = Stat { namn: m.namn.clone(), drakt: m.drakt.map_or(0, |s| s.0), vapen: m.vapen.map_or(0, |s| s.0), rider: sp.rider.map(|r| r.0), klan: m.klannamn.clone(), klanid: m.klan, part: m.part(self.id, nu), lag: Lag::Folk(m.folk), ver: 0 };
+        let mut s = Stat { look: self.stat.look, namn: m.namn.clone(), drakt: m.drakt.map_or(0, |s| s.0), vapen: m.vapen.map_or(0, |s| s.0), rider: sp.rider.map(|r| r.0), klan: m.klannamn.clone(), klanid: m.klan, part: m.part(self.id, nu), lag: Lag::Folk(m.folk), ver: 0 };
         if self.sort == Sort::Foljare { s.part = Some(Part { folk: m.folk, grupp: m.gruppid, klan: 0, styrka: 6.0, markt: false, duell: 0, id: self.id }); }
         use std::hash::{Hash, Hasher};
         let mut h = std::collections::hash_map::DefaultHasher::new();
@@ -456,6 +456,9 @@ impl Sim {
                     self.op.push(Op::Minne { id: e.id, spar });
                 };
                 if e.k.lage == Lage::Mark && let Some(spar) = uppdrag::markbesok(e.k.pos) { se(spar); }
+                if s.fast == 0 && let Some(spar) = uppdrag::waterline::visit(e.k.pos, e.k.lage) {
+                    se(spar);
+                }
                 if ar_under(e.k.pos.y) && s.rider.is_none() {
                     let d = e.k.pos - inkwell::shoal();
                     if d.x*d.x + d.z*d.z <= 4.5*4.5 {
@@ -551,6 +554,13 @@ impl Sim {
                             s.sedda.push(spar);
                             self.op.push(Op::Minne { id: e.id, spar });
                         }
+                    }
+                    if e.spelare() && e.rum == 0 && e.hp > 0. && el == El::Vatten
+                        && ruta.is_none() && matches!(e.k.lage, Lage::Mark | Lage::Sim)
+                        && let Some(spar) = uppdrag::waterline::draw(har)
+                        && !s.sedda.contains(&spar) {
+                        s.sedda.push(spar);
+                        self.op.push(Op::Minne { id: e.id, spar });
                     }
                     self.handelse(e.rum, har, e.id, Hande::Fyllde { alias: 0, el: Some(el) });
                 }
