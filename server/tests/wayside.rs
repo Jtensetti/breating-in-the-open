@@ -1,7 +1,10 @@
 //! Quests through the real server and the game's network session.
 //! The Kite's End journeys use ordinary starting positions throughout.
 //! Joby's detour skips inter-island flights by moving only the test character
-//! between clean shutdowns. All discoveries, conversations and payments are live.
+//! between clean shutdowns. The Inkwell starts both travellers on the bank.
+//! All discoveries, conversations and payments are live.
+#[path = "wayside/inkwell.rs"]
+mod inkwell;
 use karna::data::{Sak, Sort};
 use karna::kropp::{Indata, knapp};
 use karna::proto::{Kmd, TillKlient};
@@ -51,6 +54,16 @@ fn reserve_port() -> (u16, UdpSocket) {
 
 struct Fixture(PathBuf);
 
+// An archive rehearsal can opt into the unpacked server for both play and audit.
+fn server_binary() -> PathBuf {
+    let Some(path) = std::env::var_os("VEYR_WAYSIDE_SERVER") else {
+        return PathBuf::from(env!("CARGO_BIN_EXE_server"));
+    };
+    let path = PathBuf::from(path);
+    assert!(path.is_absolute() && path.is_file(), "Expected an absolute server path");
+    path
+}
+
 impl Fixture {
     fn new() -> Self {
         static NEXT: AtomicU32 = AtomicU32::new(0);
@@ -66,7 +79,7 @@ impl Fixture {
     }
 
     fn audit(&self) {
-        let report = Command::new(env!("CARGO_BIN_EXE_server"))
+        let report = Command::new(server_binary())
             .current_dir(&self.0)
             .args(["audit", "--file", "wayside.db"])
             .output()
@@ -90,7 +103,7 @@ impl Fixture {
             assert_eq!(rows, 1);
         }
         let (port, lease) = reserve_port();
-        let child = Command::new(env!("CARGO_BIN_EXE_server"))
+        let child = Command::new(server_binary())
             .current_dir(&self.0)
             .args(["world", "--with-parent", "--port", &port.to_string(), "--file"])
             .arg(path)
@@ -153,8 +166,12 @@ impl Server<'_> {
     }
 
     fn login_at(&self, name: &str, origin: u8) -> Session {
+        self.traveller(name, "wayside-test", origin)
+    }
+
+    fn traveller(&self, name: &str, profile: &str, origin: u8) -> Session {
         let address = format!("127.0.0.1:{}", self.port);
-        let mut s = Session::with_origin(&address, name, "wayside-test", Rc::new(Varld::ny()), origin).unwrap();
+        let mut s = Session::with_origin(&address, name, profile, Rc::new(Varld::ny()), origin).unwrap();
         wait(&mut s, "login and journal", |s| {
             s.har && s.mer.namn == name && s.ut.iter().any(|m| matches!(m, TillKlient::Journal(_)))
         });

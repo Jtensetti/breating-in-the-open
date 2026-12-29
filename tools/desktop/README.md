@@ -199,6 +199,16 @@ If the copy process stops abruptly, leave the partial directory alone. Repeat th
 
 Add `--restore` to the return visit command to test a complete recovery. This creates a fresh character in the old package, snapshots the closed profile and restores it into another temporary home. The new build plays the recovered copy. The test compares identity, world and settings byte for byte before return, checks the saved character on login and verifies that the original profile remains unchanged.
 
+### Follow two travellers through a hosted-world restore
+
+After validating and unpacking a matching package, set `VEYR_WAYSIDE_SERVER` to the absolute path of its server binary for this command. Leaving it unset uses the local Cargo server. The same executable runs the ledger audits.
+
+```sh
+VEYR_WAYSIDE_SERVER="${APP:?}/Contents/MacOS/server" cargo test --frozen -p server --test wayside -- --test-threads=1 inkwell::the_orange_line
+```
+
+[The rehearsal](../../server/tests/wayside/inkwell.rs) creates two profiles on a disposable loopback host and places them on the bank while it is closed. Every subsequent action uses the regular game session. One traveller swims, the other watches. They exchange Frostglass and a berry, then the observer accepts Orin’s job. A closed SQLite backup starts in a separate directory. Both travellers return with independent jobs and balances. Check that the second traveller can still earn a reward and the original database stays unchanged. This test exercises the server and session protocol without launching Godot.
+
 ### Rehearse a market sale across versions
 
 Use a local Mac build that supports the 27-check Leth journey and a second one that includes the market return pilot. Run them in sequence on the same machine.
