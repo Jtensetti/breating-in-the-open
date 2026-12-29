@@ -1,0 +1,9 @@
+# The Dry Gauge · 29 December 2026
+
+The Inkwell now has a dry excursion above the flooded pump: a rim road with two approaches, a lower cut and a spur past an inhabited survey yard. The high tower marks the far end of the return road. Nella Gauge offers an optional job that connects Orin's current water markers with the older survey work. Three Copperjaws occupy the hollow; existing colliders, resource harvesting, pressure recovery and quest machinery are reused. The existing water plane, school and ford are not enlarged or replaced. Buildings are exterior world objects, not new enterable rooms.
+
+Authored route length 676.5 m, 37 new fixed objects and four actor placements. Static local-coordinate checks rejected 9 candidate pieces; minimum accepted object centre to a route 9.33 m. This is a geometric plan check, not a walkability measurement. Added native assertions for dry paths, recovery, clearance and IDs, plus resident-layer coverage; these remain unexecuted.
+
+Read WORLD_REBUILD, existing lore, both reference branches and the repository level-design skill. Viewed actual W054 (ruined gate frames a path through wooded terrain) and Z142 (a building's threshold occupies a different scale from its roof and rocky approach). Used a paired stone approach and a raised survey landmark. No external reference artwork added to the runtime.
+
+Linux environment: Git installed but GitHub DNS unavailable; Mac, Rust, Godot, Claude Code Opus 5.6, Codex, game-dev and Sculta executables not found. Game Development Studio instructions read. Ponytail not invoked. GitHub connector used to stage changes from a pinned parent. No paid jobs or new services invoked. No build, rendered playtest or model invocation claimed. Native collision, traversal, actor appearance and performance are unverified. Only the Underfold is extended in this pass; continent-scale geography and new accessible interiors remain open.

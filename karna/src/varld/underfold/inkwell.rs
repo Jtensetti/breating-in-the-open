@@ -84,7 +84,64 @@ pub fn deep_water(p: Vec3) -> Option<f32> {
     plane(vec2(p.x, p.z))
 }
 
+const EAST_RIM: [Vec2; 11] = [
+    vec2(85., -16.),
+    vec2(105., -35.),
+    vec2(140., -65.),
+    vec2(185., -70.),
+    vec2(230., -42.),
+    vec2(255., 0.),
+    vec2(230., 45.),
+    vec2(185., 70.),
+    vec2(140., 64.),
+    vec2(105., 36.),
+    vec2(85., 16.),
+];
+const EAST_CUT: [Vec2; 5] = [
+    vec2(140., -65.),
+    vec2(145., -20.),
+    vec2(163., 0.),
+    vec2(145., 28.),
+    vec2(140., 64.),
+];
+const EAST_SPUR: [Vec2; 4] = [
+    vec2(163., 0.),
+    vec2(195., 2.),
+    vec2(223., 4.),
+    vec2(255., 0.),
+];
+
+fn east_distance(q: Vec2) -> f32 {
+    EAST_RIM.windows(2).chain(EAST_CUT.windows(2)).chain(EAST_SPUR.windows(2))
+        .map(|w| crate::varld::segavst(q, w[0], w[1])).fold(f32::INFINITY, f32::min)
+}
+fn east_yard(q: Vec2) -> f32 { q.distance(vec2(193., 0.)) }
+fn east_extent(q: Vec2) -> bool {
+    (90. ..290.).contains(&q.x) && q.y.abs() < 115.
+}
+fn east_weight(q: Vec2) -> f32 {
+    mjuk(90., 110., q.x) * mjuk(290., 270., q.x) * mjuk(115., 96., q.y.abs())
+}
+fn east_bed(q: Vec2, original: f32) -> f32 {
+    if !east_extent(q) { return original; }
+    let lane = east_distance(q);
+    let grade = 5. + 19. * mjuk(110., 248., q.x);
+    let ridge = 12. * mjuk(100., 160., q.x) * mjuk(270., 225., q.x)
+        * mjuk(20., 58., q.y.abs());
+    let clear = mjuk(9., 30., lane) * mjuk(28., 45., east_yard(q));
+    let target = level() + grade + clear * ridge;
+    original + (target - original) * east_weight(q)
+}
+pub fn east_resident() -> Vec3 { super::ground(position(184., 10.), true) }
+pub fn east_herd() -> [Vec3; 3] {
+    [161., 174., 187.].map(|x| super::ground(position(x, -43.), true))
+}
+
 pub fn in_yard(p: Vec2) -> bool {
+    let q = local(p);
+    if east_extent(q) && (east_distance(q) < 38. || east_yard(q) < 48.) {
+        return true;
+    }
     if p.distance_squared(basin().origin) > 134. * 134. {
         return false;
     }
@@ -93,7 +150,14 @@ pub fn in_yard(p: Vec2) -> bool {
 }
 
 pub(in crate::varld) fn bed(p: Vec2, original: f32) -> f32 {
-    if !in_yard(p) {
+    let q = local(p);
+    let old = basin_bed(p, original);
+    east_bed(q, old)
+}
+
+fn basin_bed(p: Vec2, original: f32) -> f32 {
+    if p.distance_squared(basin().origin) > 134. * 134.
+        || !(7. ..112.).contains(&local(p).x) || (local(p).y - 5.).abs() >= 74. {
         return original;
     }
     let q = local(p);
@@ -124,6 +188,11 @@ pub(in crate::varld) fn bed(p: Vec2, original: f32) -> f32 {
 }
 
 pub(in crate::varld) fn cleared(p: Vec2) -> bool {
+    let q = local(p);
+    if east_extent(q) && (east_distance(q) < 8. || east_yard(q) < 43.
+        || crate::varld::segavst(q, vec2(155., -43.), vec2(193., -43.)) < 10.) {
+        return true;
+    }
     if p.distance_squared(basin().origin) > 115. * 115. {
         return false;
     }
@@ -175,6 +244,53 @@ pub(in crate::varld) fn works(out: &mut Vec<(bool, super::Obj)>) {
             },
         ));
     }
+    // Append after the original pump pieces; preserve earlier fixed IDs.
+    const EAST_BASE: u32 = 0xe200_75c0;
+    let east = [
+        (Obelisk, 123., -26., 1.5),
+        (Glodlok, 130., -44., 1.2),
+        (Svamptrad, 157., -82., 4.2),
+        (Svamptrad, 178., -89., 4.6),
+        (Svamptrad, 205., -81., 3.8),
+        (Obelisk, 268., -12., 2.8),
+        (Obelisk, 268., 13., 2.3),
+        (Sten, 251., 28., 2.1),
+        (Hydda, 178., -19., 1.2),
+        (Hydda, 190., -20., 1.),
+        (Lager, 201., -20., 1.),
+        (Stall, 215., -16., 1.2),
+        (Glodlok, 177., -9., 1.4),
+        (Glodlok, 214., -6., 1.3),
+        (Mur, 187., -30., 1.4),
+        (Mur, 201., -30., 1.4),
+        (Hydda, 173., 20., 1.1),
+        (Smedja, 187., 22., 1.25),
+        (Lager, 201., 22., 1.1),
+        (Glodlok, 172., 34., 1.3),
+        (Mur, 186., 34., 1.3),
+        (Mur, 199., 35., 1.2),
+        (Dod, 211., 29., 1.3),
+        (Svamptrad, 158., 85., 4.8),
+        (Svamptrad, 185., 91., 5.2),
+        (Svamptrad, 208., 82., 4.1),
+        (Kristall, 173., 50., 1.5),
+        (Kristall, 191., 48., 1.4),
+        (Glodlok, 155., 46., 1.1),
+        (Sten, 225., 65., 1.8),
+        (Glodlok, 126., 72., 1.2),
+        (Svamptrad, 118., 11., 3.4),
+        (Svamptrad, 125., -9., 3.1),
+        (Kristall, 108., 0., 1.2),
+        (Dod, 134., 15., 1.4),
+        (Svamptrad, 236., -66., 4.),
+        (Svamptrad, 253., 47., 3.7),
+    ];
+    for (n, (sort, x, z, s)) in east.into_iter().enumerate() {
+        out.push((true, Obj {
+            sort, pos: super::ground(position(x, z), true), s,
+            rot: f.y.atan2(f.x), id: EAST_BASE + n as u32,
+        }));
+    }
 }
 
 #[cfg(test)]
@@ -185,6 +301,35 @@ mod tests {
     use crate::kropp::{Indata, Kropp, Lage, MANNISKA, Omgivning, steg};
     use crate::varld::{Varld, hojd_under};
     use crate::{DT, HZ, vec3};
+
+    #[test]
+    fn east_rim_has_dry_recoverable_routes_and_unique_objects() {
+        let w = Varld::ny();
+        for path in [&EAST_RIM[..], &EAST_CUT[..], &EAST_SPUR[..]] {
+            for pair in path.windows(2) {
+                let steps = (pair[0].distance(pair[1]) / 2.).ceil() as usize;
+                for i in 0..=steps {
+                    let q = pair[0].lerp(pair[1], i as f32 / steps as f32);
+                    let p = position(q.x, q.y);
+                    assert!(w.hojd(p.x, p.y, true) > level(), "wet east path {q:?}");
+                    assert!(super::super::deep_yard(p).is_some());
+                    if q.x > 90. { assert!(cleared(p)); }
+                }
+            }
+        }
+        let mut ids = std::collections::HashSet::new();
+        let mut objects = vec![];
+        works(&mut objects);
+        for (under, o) in objects {
+            assert!(under && ids.insert(o.id));
+            if o.id >= 0xe200_75c0 {
+                let q = local(Vec2::new(o.pos.x, o.pos.z));
+                assert!(east_distance(q) > 7.);
+                assert!(o.pos.y > level());
+            }
+        }
+        assert!(east_resident().y > level());
+    }
 
     #[test]
     fn orange_line_clears_the_swim_lane_and_marks_the_wade() {

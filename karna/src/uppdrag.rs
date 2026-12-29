@@ -552,7 +552,7 @@ fn katalog() -> Vec<Arbete> {
         &mut v, 35, "Mara Chalk", "The Inkwell",
         crate::varld::deep_sites()[4].camp,
         "Pale seams in the dark",
-        "The old pump stands in the water beneath Orphan Spit. The brass wheel marks the shallows. Walk the high bank if you want to keep dry. Bring me one piece of deepglow from any vein.",
+        "The old pump stands in the water beneath Orphan Spit. The brass wheel marks the shallows. Walk the high bank if you want to keep dry. Two tracks behind the far bank lead up to the Dry Gauge and the survey tower. Bring me one piece of deepglow from any vein.",
         "My grandmother drew the well's edges with that mineral. The map survived the pump.",
         vec![Bevittna(DeepSite(4)), Lamna(Sak::Djupglod, 1)], 30, Sak::Vass,
     );
@@ -623,6 +623,15 @@ fn katalog() -> Vec<Arbete> {
         "One more shift. Leave the old markers alone; the little lamps are for us, not the dead.",
         vec![Bevittna(Motte(42)), Lamna(Sak::Djupglod, 1)],
         31, Sak::Malm,
+    );
+    add(
+        &mut v, 44, "Nella Gauge", "The Dry Gauge",
+        crate::varld::inkwell::east_resident(),
+        "A line above the flood",
+        "Orin keeps the orange corks down at the pump. The old surveyors walked the dry rim up here instead. Have you met him? Bring me one piece of deepglow for the spare lamp. The tower on the far ridge was built to be seen through the spray.",
+        "The water took their low road, not their measurements. We still read the old marks from the tower.",
+        vec![Bevittna(Motte(38)), Lamna(Sak::Djupglod, 1)],
+        29, Sak::Malm,
     );
     v
 }
