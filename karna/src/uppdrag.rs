@@ -506,7 +506,7 @@ fn katalog() -> Vec<Arbete> {
         "The Rib Vault",
         crate::varld::deep_sites()[0].camp,
         "A bone for the dark",
-        "The old rescue stones stand on the inland trail beneath White Net. Follow the little lamps. Bring me one piece of deepglow after you have seen the tall pair. Any vein will do.",
+        "The old rescue stones stand on the inland trail beneath White Net. Follow the little lamps. There is a second road round the quarry; the old forge stands below the rim. Bring me one piece of deepglow after you have seen the tall pair. Any vein will do.",
         "We used to count those stones on our way home. The shortest one marks the first winter we lost a sled.",
         vec![Bevittna(DeepSite(0)), Lamna(Sak::Djupglod, 1)],
         24,
