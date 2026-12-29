@@ -6,9 +6,13 @@ The [nine milestones](ETAPPER.md) describe the first playable region. The player
 
 ### Current Mac candidate
 
+[The orange line](WORLD_REBUILD_PASS_09.md) at `a7ba2b9` includes the school rail and freight chart from `2fbca04` and both paths at the Buried Mill. The universal archive passed signature and startup resource checks. The headless Mac client passed all nine island trade and indoor return checks. The Buried Mill's two paths passed in the Rust server simulation. The island trade visits a different mill. The packaged server also passed the [two-profile trade and restore](WORLD_REBUILD_PASS_09.md#two-independent-profiles-on-the-packaged-server). The new and previous Mac clients both passed the separate Leth market recovery from the same closed sale. Rendered review and frame timings for this build remain open.
+
+### Earlier candidate · One Chair Too Many
+
 [One Chair Too Many](WORLD_REBUILD_PASS_07.md) at `a362cfd` is a local universal development ZIP. The headless Mac client passed the six school checks and all nine return-flight checks. The complete four-pillar run passed on this ZIP in 880.1 wall seconds at 4×, ending with four hearts after The Last Exhalation.
 
-The subsequent source revision `2fbca04` adds the cloth roll call and freight directions, corrects the school’s location in the story and keeps the central dial hidden at other shafts. Its geometry, chart and dialogue fixtures passed. It awaits a new Mac build and rendered review.
+The subsequent source revision `2fbca04` adds the cloth roll call and freight directions, corrects the school’s location in the story and keeps the central dial hidden at other shafts. Its geometry, chart and dialogue fixtures passed. The new build includes these changes. Their rendered appearance is still unverified.
 
 ### Earlier candidate history · 28 December
 

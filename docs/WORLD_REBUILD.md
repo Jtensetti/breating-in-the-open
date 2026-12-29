@@ -21,3 +21,4 @@ Develop Veyr in Jtensetti/breating-in-the-open on development/veyr-stage-2. Read
 - [Pass 07 — One Chair Too Many](WORLD_REBUILD_PASS_07.md)
 
 - [Pass 08 — The Buried Mill's two banks](WORLD_REBUILD_PASS_08.md)
+- [Pass 09 — The orange line, Old Wick and Salt Hoof](WORLD_REBUILD_PASS_09.md)
