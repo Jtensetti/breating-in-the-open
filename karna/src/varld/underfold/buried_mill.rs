@@ -170,7 +170,7 @@ pub(super) fn west_trail(q: Vec2) -> f32 {
 
 fn west_local(p: Vec2) -> Option<Vec2> {
     let q = super::local(p, PORTS[3]);
-    ((-290. ..1.).contains(&q.x) && (-155. ..155.).contains(&q.y)).then_some(q)
+    ((-290. ..4.).contains(&q.x) && (-155. ..155.).contains(&q.y)).then_some(q)
 }
 
 const WEST_RESIDENTS: [Vec2; 2] = [vec2(-120., -8.), vec2(-157., 7.)];

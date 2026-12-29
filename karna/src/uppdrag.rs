@@ -850,6 +850,19 @@ mod tests {
     }
 
     #[test]
+    fn millstone_job_accepts_prior_evidence_from_all_three_layers() {
+        let job = arbete(45).unwrap();
+        let inventory = crate::proto::JagMer::default();
+        let mut j = Journal::default();
+        let ready = |log: &Journal| job.mal.iter().all(|&m| log.uppfyllt(m, &inventory));
+        for (i, fact) in [Spar::DeepSite(3), Spar::O(14), Spar::Gard(6, 0)].into_iter().enumerate() {
+            j.se(fact);
+            assert_eq!(ready(&j), i == 2);
+        }
+        assert!(j.aktiva.is_empty());
+    }
+
+    #[test]
     fn practice_before_meeting_orla_counts_by_either_route() {
         let job = arbete(7).unwrap();
         let inventory = crate::proto::JagMer::default();
