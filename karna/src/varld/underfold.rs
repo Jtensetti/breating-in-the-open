@@ -175,7 +175,143 @@ fn cell_walk_distance(q: Vec2) -> f32 {
         .fold(f32::INFINITY, f32::min)
 }
 
-/// The three branches extend beyond the normal 64 m lamp-road radius.
+// West of the old Long Cell, the rescue road follows a broad ravine before
+// climbing to the last watch. The two yards share the lower haul road.
+const CELL_WEST_RIM: [Vec2; 15] = [
+    vec2(0., -52.),
+    vec2(-38., -74.),
+    vec2(-110., -93.),
+    vec2(-175., -125.),
+    vec2(-258., -148.),
+    vec2(-345., -135.),
+    vec2(-415., -80.),
+    vec2(-460., 0.),
+    vec2(-428., 79.),
+    vec2(-360., 142.),
+    vec2(-272., 167.),
+    vec2(-184., 148.),
+    vec2(-108., 105.),
+    vec2(-40., 73.),
+    vec2(0., 56.),
+];
+const CELL_WEST_LOWER: [Vec2; 6] = [
+    vec2(-175., -125.),
+    vec2(-170., -55.),
+    vec2(-214., -6.),
+    vec2(-255., 20.),
+    vec2(-272., 85.),
+    vec2(-272., 167.),
+];
+const CELL_WEST_CROSS: [Vec2; 4] = [
+    vec2(-255., 20.),
+    vec2(-335., 18.),
+    vec2(-405., 10.),
+    vec2(-460., 0.),
+];
+
+const CELL_WEST_WORKS: &[Piece] = &[
+    (Obelisk, -478., -13., 4.4),
+    (Obelisk, -467., 45., 3.6),
+    (Torn, -372., 107., 2.7),
+    (Hydda, -225., 39., 1.2),
+    (Hydda, -221., 57., 1.1),
+    (Smedja, -201., 33., 1.25),
+    (Lager, -206., 54., 1.),
+    (Stall, -240., 79., 1.25),
+    (Hydda, -324., 40., 1.2),
+    (Hydda, -344., 40., 1.05),
+    (Lager, -324., 58., 1.),
+    (Smedja, -345., 58., 1.2),
+    (Stall, -367., 35., 1.2),
+    (Mur, -211., 76., 1.4),
+    (Mur, -222., 87., 1.3),
+    (Mur, -353., 80., 1.6),
+    (Mur, -368., 70., 1.4),
+    (Svamptrad, -103., -57., 4.5),
+    (Svamptrad, -129., -45., 5.5),
+    (Svamptrad, -134., 37., 4.8),
+    (Svamptrad, -165., 65., 5.8),
+    (Svamptrad, -192., 97., 5.2),
+    (Svamptrad, -300., -75., 4.),
+    (Svamptrad, -330., -81., 5.6),
+    (Svamptrad, -363., -57., 6.1),
+    (Svamptrad, -375., -26., 4.9),
+    (Svamptrad, -399., 39., 5.2),
+    (Kristall, -295., -49., 2.),
+    (Kristall, -310., -36., 1.5),
+    (Kristall, -385., -46., 1.7),
+    (Kristall, -400., -26., 2.1),
+    (Kristall, -204., -93., 1.4),
+    (Sten, -300., 111., 2.8),
+    (Sten, -325., 104., 3.1),
+    (Sten, -452., 104., 3.2),
+    (Dod, -147., 11., 1.7),
+    (Dod, -311., 82., 1.3),
+    (Glodlok, -61., -57., 1.3),
+    (Glodlok, -141., -89., 1.5),
+    (Glodlok, -231., -122., 1.4),
+    (Glodlok, -309., -113., 1.4),
+    (Glodlok, -405., -110., 1.2),
+    (Glodlok, -320., 170., 1.4),
+    (Glodlok, -255., 62., 1.3),
+    (Glodlok, -292., 122., 1.3),
+    (Glodlok, -310., 4., 1.4),
+    (Glodlok, -389., -5., 1.4),
+    (Obelisk, -66., 27., 1.9),
+    (Obelisk, -89., 40., 2.1),
+    (Obelisk, -117., 55., 2.4),
+    (Glodlok, -235., 45., 1.5),
+    (Glodlok, -335., 48., 1.6),
+];
+fn cell_west_distance(q: Vec2) -> f32 {
+    CELL_WEST_RIM.windows(2).chain(CELL_WEST_LOWER.windows(2))
+        .chain(CELL_WEST_CROSS.windows(2))
+        .map(|w| super::segavst(q, w[0], w[1])).fold(f32::INFINITY, f32::min)
+}
+fn cell_west_yards(q: Vec2) -> f32 {
+    q.distance(vec2(-224., 55.)).min(q.distance(vec2(-335., 49.)))
+}
+fn cell_west_local(p: Vec2) -> Option<Vec2> {
+    let q = local(p, PORTS[5]);
+    ((-530. ..-8.).contains(&q.x) && (-215. ..225.).contains(&q.y)).then_some(q)
+}
+fn cell_west_weight(q: Vec2) -> f32 {
+    use crate::brus::mjuk;
+    mjuk(8., 48., -q.x) * mjuk(530., 485., -q.x)
+        * mjuk(225., 185., q.y.abs())
+}
+fn cell_west_grade(p: Vec2, original: f32, base: f32) -> f32 {
+    use crate::brus::mjuk;
+    let Some(q) = cell_west_local(p) else { return original; };
+    let ravine = 30. * mjuk(45., 175., -q.x) * mjuk(385., 255., -q.x);
+    let watch = 34. * mjuk(295., 448., -q.x);
+    let shoulder = 7. * (q.y * 0.012).sin() * mjuk(30., 95., -q.x);
+    let target = base - ravine + watch + shoulder;
+    let cut = mjuk(49., 12., cell_west_distance(q)).max(mjuk(59., 38., cell_west_yards(q)));
+    // Keep an irregular surrounding hillside; never replace the whole cave.
+    original + (target - original) * cell_west_weight(q) * (0.45 + 0.55 * cut)
+}
+fn cell_west_recovery(p: Vec2) -> bool {
+    cell_west_local(p).is_some_and(|q| cell_west_distance(q) < 40. || cell_west_yards(q) < 60.)
+}
+fn cell_west_clear(p: Vec2) -> bool {
+    cell_west_local(p).is_some_and(|q| cell_west_distance(q) < 8. || cell_west_yards(q) < 48.
+        || super::segavst(q, vec2(-130., -18.), vec2(-158., -18.)) < 12.)
+}
+fn cell_west_position(q: Vec2) -> Vec2 {
+    let port = YTTRE[PORTS[5]];
+    let delta = port.mal(0) - port.mitt;
+    let f = delta.normalize();
+    port.mitt + delta * 0.36 + f.perp() * q.x + f * q.y
+}
+pub fn cell_west_resident(index: usize) -> Vec3 {
+    ground(cell_west_position([vec2(-231.,29.), vec2(-335.,30.)][index]), true)
+}
+pub fn cell_west_herd() -> [Vec3; 3] {
+    [vec2(-130.,-18.),vec2(-144.,-18.),vec2(-158.,-18.)].map(|q| ground(cell_west_position(q), true))
+}
+
+/// The branches extend beyond the normal 64 m lamp-road radius.
 /// Use the same footprint for pressure recovery and buried save repair.
 pub fn deep_yard(p: Vec2) -> Option<&'static DeepSite> {
     let site = if rib_yard(p, 35., 46.) { 0 }
@@ -183,6 +319,7 @@ pub fn deep_yard(p: Vec2) -> Option<&'static DeepSite> {
         else if green_lid::in_yard(p) { 1 }
         else if buried_mill::in_yard(p) { 3 }
         else if silent_span::in_yard(p) { 2 }
+        else if cell_west_recovery(p) { 5 }
         else {
             let q = local(p, PORTS[5]);
             if !(0. ..92.).contains(&q.x) || !(-94. ..84.).contains(&q.y) { return None; }
@@ -230,7 +367,8 @@ pub(super) fn relief(p: Vec2) -> f32 {
             2 => mjuk(3., 18., cell_walk_distance(q)),
             _ => 1.,
         };
-        return edge * away * delta * road;
+        let west = if i == 2 { 1. - cell_west_weight(q) } else { 1. };
+        return edge * away * delta * road * west;
     }
     0.
 }
@@ -276,13 +414,14 @@ pub(super) fn grade(p: Vec2, original: f32) -> f32 {
     let lane = silent_span::grade(p, lane, heights[2].0, heights[2].1);
     let lane = buried_mill::grade(p, lane, heights[3].1);
     let lane = green_lid::grade(p, lane, heights[1].1);
-    rib_grade(p, lane, heights[0].1)
+    let lane = rib_grade(p, lane, heights[0].1);
+    cell_west_grade(p, lane, heights[5].1)
 }
 
 // Clear fallen growth from the new inhabited paths, without deleting
 // resources anywhere else. Fixed pieces on the route shoulders remain.
 pub(super) fn clear_path(p: Vec2) -> bool {
-    rib_yard(p, 7., 35.) || silent_span::cleared(p) || inkwell::cleared(p) || buried_mill::cleared(p) || regional_pocket(p) || {
+    cell_west_clear(p) || rib_yard(p, 7., 35.) || silent_span::cleared(p) || inkwell::cleared(p) || buried_mill::cleared(p) || regional_pocket(p) || {
         let q = local(p, PORTS[5]);
         q.x > 0. && q.x < 86. && q.y > -90. && q.y < 82. && cell_walk_distance(q) < 7.
     } || green_lid::cleared(p) || PORTS.iter().any(|&port| {
@@ -485,6 +624,9 @@ pub(super) fn add_to(objects: &mut Vec<(bool, Obj)>) {
             }
         }
         if i == 5 {
+            for (n, &(kind, x, z, scale)) in CELL_WEST_WORKS.iter().enumerate() {
+                place(0x400 + n as u32, kind, cell_west_position(vec2(x,z)), scale, true, yaw);
+            }
             for (n, &(kind, x, z, scale)) in CELL_TERRACES.iter().enumerate() {
                 place(0x2a0 + n as u32, kind, centre + side * x + forward * z,
                       scale, true, yaw);
@@ -533,6 +675,30 @@ mod tests {
                     last = Some(h);
                 }
             }
+        }
+    }
+
+    #[test]
+    fn long_cell_west_routes_use_the_same_floor_and_clearance() {
+        let w = super::super::Varld::ny();
+        for path in [&CELL_WEST_RIM[..], &CELL_WEST_LOWER[..], &CELL_WEST_CROSS[..]] {
+            for pair in path.windows(2) {
+                let steps = (pair[0].distance(pair[1]) / 2.).ceil() as usize;
+                for i in 0..=steps {
+                    let q = pair[0].lerp(pair[1], i as f32 / steps as f32);
+                    if q.x >= -12. { continue; }
+                    let p = cell_west_position(q);
+                    assert!(super::super::ar_under(w.hojd(p.x,p.y,true)));
+                    assert!(cell_west_clear(p));
+                    assert_eq!(deep_yard(p).map(|s| s.name), Some("The Long Cell"));
+                }
+            }
+        }
+        let low = cell_west_resident(0);
+        let upper = cell_west_position(vec2(-460.,0.));
+        assert!(w.hojd(upper.x,upper.y,true) - low.y > 30.);
+        for p in [low, cell_west_resident(1)].into_iter().chain(cell_west_herd()) {
+            assert!(super::super::ar_under(p.y));
         }
     }
 
@@ -620,7 +786,7 @@ mod tests {
         let mut ids: HashSet<_> = old.iter().map(|(_, o)| o.id).collect();
         let mut new = Vec::new();
         add_to(&mut new);
-        assert_eq!(new.len(), 135 + RIB_QUARRY.len() + LID_GLADE.len() + green_lid::LEDGE.len() + CELL_TERRACES.len() + buried_mill::WORKS.len() + silent_span::WORKS.len());
+        assert_eq!(new.len(), 135 + RIB_QUARRY.len() + LID_GLADE.len() + green_lid::LEDGE.len() + CELL_TERRACES.len() + buried_mill::WORKS.len() + silent_span::WORKS.len() + CELL_WEST_WORKS.len());
         for (below, o) in new {
             assert!(ids.insert(o.id), "Object ID reused: {:?}", o);
             let site = &deep_sites()[((o.id >> 12) & 15) as usize];

@@ -27,3 +27,5 @@ Develop Veyr in Jtensetti/breating-in-the-open on development/veyr-stage-2. Read
 - [The Old Rescue Quarry](WORLD_REBUILD_RIB_QUARRY.md)
 - [The Counterweight Road](WORLD_REBUILD_COUNTERWEIGHT.md)
 - [Pass 11 — The First Windfall](WORLD_REBUILD_PASS_11.md)
+
+- [The Long Cell's western ravine](WORLD_REBUILD_LONG_CELL_WEST.md)

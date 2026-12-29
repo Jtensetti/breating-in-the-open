@@ -560,7 +560,7 @@ fn katalog() -> Vec<Arbete> {
         &mut v, 36, "Rowan Wicker", "The Long Cell",
         crate::varld::deep_sites()[5].camp,
         "Under the orchard",
-        "Follow the lamps beneath the road to The Roost. The old retaining walls hold a much stranger orchard now. The east walk goes behind the tall caps and comes out beyond the old shelter. Look at the tall caps, then tell me if you have seen the mill or the mineral bowl on the southern coast.",
+        "Follow the lamps beneath the road to The Roost. The old retaining walls hold a much stranger orchard now. The east walk goes behind the tall caps. The west lamps lead to the Split Root and the Dry Kiln; you can return by the Watch of Last Light. Look at the tall caps, then tell me if you have seen the mill or the mineral bowl on the southern coast.",
         "Then the old path can carry travellers again. I'll leave the hearth lit for them.",
         vec![Bevittna(DeepSite(5)), Antingen(DeepSite(3), DeepSite(4))], 42, Sak::Frostglas,
     );
@@ -605,6 +605,24 @@ fn katalog() -> Vec<Arbete> {
         "Right off the cart! See how the basket leans on the turn? We’ll catch the fruit in the net. Mother owes me a pie.",
         vec![Bevittna(pip.spring), Antingen(pip.deck, pip.below), Bevittna(pip.mouth)],
         36, Sak::Vass,
+    );
+    add(
+        &mut v, 42, "Iris Spool", "The Split Root",
+        crate::varld::cell_west_resident(0),
+        "The empty cradle",
+        "Rowan knows what used to grow above these roots. A crib fell down with the orchard and we used its slats for the first drying rack. Ask Rowan about the old orchard and bring me a piece of timber. The ridge road is longer, but you can avoid the herd.",
+        "The slats were marked in inches. My father could never work out why. We still dry the wood the way he did.",
+        vec![Bevittna(Motte(36)), Lamna(Sak::Tra, 1)],
+        25, Sak::Vass,
+    );
+    add(
+        &mut v, 43, "Silas Flint", "The Dry Kiln",
+        crate::varld::cell_west_resident(1),
+        "The last warm place",
+        "Iris keeps the rack in the hollow. We take dry loads up here. Have you met her? Bring one piece of deepglow for the night lamp. The watch at the end of the road has the old rescue markers. They counted the loads in both directions.",
+        "One more shift. Leave the old markers alone; the little lamps are for us, not the dead.",
+        vec![Bevittna(Motte(42)), Lamna(Sak::Djupglod, 1)],
+        31, Sak::Malm,
     );
     v
 }
