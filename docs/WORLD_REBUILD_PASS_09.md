@@ -61,9 +61,15 @@ The first float profiles intersected. Separate profiles and a longer wick passed
 
 ## The exported game
 
+[Selected Mac logs](stage2/mac-orange-line-20261229.txt) include the journey, detours and recovery results. Run each route separately with `python3 -B tools/desktop/prova_macos.py --route NAME "$ZIP"`. The main route is `genomspelning`.
+
 The local development ZIP is `outputs/Veyr-Stage-2-The-Orange-Line-macOS.zip`, SHA-256 `4bdc205b3c71a38762b5fcb6d9b98c110652726512b73bec45fecb217ba18749`. Rebuild with `python3 -B tools/desktop/build_macos.py --godot "$GODOT"` and run `python3 -B tools/desktop/check_macos_archive.py "$ZIP"`. Strict ad hoc signature and universal client, server and extension checks passed after extraction. Runtime tests used arm64. No notarisation or distribution.
 
+The complete four-pillar journey passed in **927.1 wall seconds at 4×** on this exact ZIP. A fresh traveller reached Old Kettle and cleared The Bellfoundry at 77 s, The Crucible of Kharoven at 143 s, The Sea That Swallowed Heaven at 305 s, The Court of Hollow Kings at 475 s and The Mother of Thunder at 630 s. Back home, the traveller forged and equipped both pieces of Plain Ward gear and the Fine Ward Armour. The Rift opened at 758 s. The traveller entered the Underfold at 818 s and cleared The Last Exhalation at 922 s. The final state was four hearts and zero Sighs. These are elapsed times from the headless run. They cannot establish rendering performance.
+
 The headless `islander` pilot passed 9/9 in 26.4 seconds. The traveller traded without accepting a job, entered the sky mill, reopened indoors with the purchase and left by the same door. This checks a different building from Greasewater's Buried Mill.
+
+The `school` pilot passed 6/6 in 42.2 seconds. The inscription survived leaving the gate, Mara offered the receipt without giving an order and the second traveller inherited no clue. The `harbours` pilot passed 4/4 in 77.4 seconds. It climbed to 428.2 m, landed without damage and crossed the bridge to the eastern bank.
 
 The market rehearsal used `python3 -B tools/desktop/market_return.py --rollback "$OLD" "$ZIP"`. The previous [One Chair Too Many](WORLD_REBUILD_PASS_07.md) ZIP at `a362cfd` matched SHA-256 `258ae049e4eca6000c7da4150ae14a0682b149d0ed4ca031422b589814a81942`. Its Leth sale passed 27/27 in 424.0 seconds. Both travellers reopened the sale in the new build and in the old build, six checks per traveller per build. Their identity, quay, balances, berries, seeds, delivery and alarm matched. The sold item stayed absent. The two restores used separate copies of the original closed snapshot. No older binary opened an upgraded database. The historical archive 32 to 34 rehearsal remains separate.
 
@@ -77,3 +83,14 @@ The [hosted-world rehearsal](../server/tests/wayside/inkwell.rs) at `6e66377` ra
 4. The restored host refused a second reward for Perry. Aster swam out, returned and earned 26 Breeze. The restored ledger balanced and the original closed database remained byte-for-byte unchanged.
 
 The two network sessions confirm the shared state. The headless scene separately checks how that state drives the four corks. Two rendered clients and a remote network have yet to be tested.
+
+## What remains open
+
+| Stage | Next check |
+| --- | --- |
+| 2 · Geography and travel | Start without bearings at Ladles, ride the freight cage and locate the ford from the lamp road. Measure where travellers leave the shelf and how they find the return lift. The host rehearsal starts at the bank. |
+| 3 · Interactions | Put the swimmer and scoop user in the same live pool. Drop and reconnect the scoop user during thaw. Verify the two notes and payment choices under packet loss. Continue the boss and rescue matrix with human groups. |
+| 4 · Visual quality | Compare the five sails against cloud at dawn, the market lane in rain and the fish under torchlight against rendered reference views. Check reduced motion and record frame-time tails on approach and return. |
+| 5 · Ownership and release | Simulate a worker loss during a hosted upgrade and resume on a separate backup. Repeat package and restore checks on Intel hardware, Windows and Linux. The Mac development signature covers only local testing. |
+
+All four stages remain open. No change to the live service, store, main branch or player saves.

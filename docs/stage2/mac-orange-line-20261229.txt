@@ -1,0 +1,201 @@
+Veyr · The orange line · 29 December 2026
+Game source a7ba2b975a9477cfe59f3005587db5d47f2d4217
+Host rehearsal 6e66377d78d6174a6c5b3d15eb79a17f93fb6eec
+Mac arm64, headless, disposable profiles, one active world at a time
+Selected command output, omitting lock checks and intermediate walking coordinates.
+All times are wall seconds.
+
+Candidate ZIP · Veyr-Stage-2-The-Orange-Line-macOS.zip
+SHA256 4bdc205b3c71a38762b5fcb6d9b98c110652726512b73bec45fecb217ba18749
+
+--- islander (26.4 wall s) ---
+Initialize godot-rust (API v4.6.stable.official, runtime v4.8.stable.official, safeguards balanced)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Joined as 1
+  ok  all 180 islands have distinct names
+[  11 s] market round near (131.9902, 330.0, 314.8506)
+  ok  the worker offers an optional trade
+  ok  listening costs nothing
+  ok  the worker offers an optional trade
+  ok  one exchange at the displayed rate
+  ok  no pledge, job or bearing
+  ok  crossed the mill threshold
+Joined as 1
+  ok  reopened indoors with the traded goods
+  ok  left the same doorway on foot
+ISLANDER DONE: 9 of 9 checks
+
+islander OK
+
+--- school (42.2 wall s) ---
+Initialize godot-rust (API v4.6.stable.official, runtime v4.8.stable.official, safeguards balanced)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Joined as 1
+  ok  no school clue on arrival
+  ok  read the school rail on foot
+  ok  the school and its clerk are still unknown
+Joined as 1
+  ok  the inscription survived away from the gate
+  ok  Mara remembers the receipt without giving an order
+Joined as 2
+  ok  a second traveller has no inherited evidence
+SCHOOL DONE: 6 of 6 checks
+
+school OK
+
+--- harbours (77.4 wall s) ---
+Initialize godot-rust (API v4.6.stable.official, runtime v4.8.stable.official, safeguards balanced)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Joined as 1
+[  24 s] launch from (142.1032, 330.0, 295.3849) at t=1798545669.14
+[  60 s] landed at (-60.11618, 352.0, 317.5867), peak altitude 428.2, stamina 38.3
+  ok  gained altitude on the wing
+  ok  landed without taking damage
+  ok  standing on the bridge above the spring
+  ok  reached the eastern bank
+HAV DONE: 4 of 4 checks
+
+harbours OK
+
+--- genomspelning (927.1 wall s) ---
+Initialize godot-rust (API v4.6.stable.official, runtime v4.8.stable.official, safeguards balanced)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+Joined as 1
+[   5 s] choosing a people
+[  17 s] arrived at Little Kettle
+[  18 s] arrived at Old Kettle
+[  47 s] arrived at The Bellfoundry
+[  77 s] cleared The Bellfoundry
+[ 128 s] arrived at Breath Pillar in Kharoven
+[ 143 s] cleared The Crucible of Kharoven
+[ 293 s] arrived at Breath Pillar in Merrowen
+[ 305 s] cleared The Sea That Swallowed Heaven
+[ 466 s] arrived at Breath Pillar in Skeld
+[ 475 s] cleared The Court of Hollow Kings
+[ 618 s] arrived at Breath Pillar in Tavara
+[ 630 s] cleared The Mother of Thunder
+[ 643 s] has 8 Timber
+[ 749 s] arrived at home again
+[ 751 s] arrived at the smithy
+[ 752 s] forged and equipped Plain Ward Armour
+[ 754 s] forged and equipped Plain Ward Hammer
+[ 756 s] forged and equipped Fine Ward Armour
+[ 758 s] the Rift is open
+[ 818 s] entered The Underfold
+[ 922 s] cleared The Last Exhalation
+[ 926 s] THE FIRST BREATH IS FREE. Sighs 0, hearts 4. Network limited to 127.0.0.1
+PLAYTHROUGH COMPLETE
+
+genomspelning OK
+
+Hosted trade and restored world · unpacked candidate server
+running 1 test
+test inkwell::the_orange_line_survives_trade_and_host_restore ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 48.78s
+
+Market rehearsal · sale on One Chair Too Many, returns on candidate and previous build
+Sale SHA256 258ae049e4eca6000c7da4150ae14a0682b149d0ed4ca031422b589814a81942
+Return SHA256 4bdc205b3c71a38762b5fcb6d9b98c110652726512b73bec45fecb217ba18749
+
+--- leth (424.0 wall s) ---
+Initialize godot-rust (API v4.6.stable.official, runtime v4.8.stable.official, safeguards balanced)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+  ok  traveller wearing a scarf
+Joined as 1
+  ok  scarf visible in the world
+  ok  choice reversible before confirmation
+[   7 s] arrived at the brook
+[   9 s] arrived at The Tuning Gate
+[  13 s] choosing a people
+  ok  compass destination
+[  38 s] arrived at Little Kettle
+[  41 s] arrived at Old Kettle
+[  44 s] arrived at little_kettle
+  ok  lift little_kettle
+[  44 s] lift little_kettle (-12.0, 240.0, 562.0)
+[  44 s] arrived at old_kettle
+  ok  lift old_kettle
+[  45 s] lift old_kettle (-12.0, 10.0, 562.0)
+[  48 s] arrived at mjolvalv
+  ok  lift mjolvalv
+[  49 s] lift mjolvalv (12.0, -606.5297, 562.0)
+  ok  quay is safe
+[  52 s] arrived at The Underfold
+  ok  pressure and PvP beyond the quay
+[  54 s] arrived at The Flour Vault
+  ok  pressure drops at the quay
+[  54 s] arrived at old_kettle
+  ok  lift old_kettle
+[  55 s] lift old_kettle (12.0, 10.0, 562.0)
+Joined as 1
+  ok  people and ID after restart
+[  58 s] position after restart (12.0, 10.0, 562.0)
+  ok  correct layer after restart
+  ok  berries packed before departure
+[ 126 s] arrived at Leth
+  ok  cargo reached Leth
+  ok  one item listed for five Breeze
+  ok  only the seller can withdraw the listing
+[ 128 s] listed a berry in Leth
+  ok  seller listings cleared before changing name
+Joined as 2
+[ 136 s] choosing a people
+[ 160 s] arrived at Little Kettle
+[ 163 s] arrived at Old Kettle
+[ 223 s] arrived at The Bellfoundry
+  ok  order at entrance 0
+[ 225 s] Aster · Standing by.
+  ok  whistle response ["order_fanga", "order_hall"]
+[ 225 s] Aster · We’re with you.
+  ok  whistle response ["order_folj", "order_slapp"]
+[ 279 s] cleared The Bellfoundry
+[ 417 s] arrived at Leth
+  ok  buyer sees only the purchase button
+  ok  same listing after restart
+  ok  buyer received and paid for the berry
+  ok  new balance visible immediately
+[ 419 s] bought the seller’s berry
+Joined as 1
+  ok  seller was paid while away
+[ 422 s] arrived at Leth
+  ok  sold item still absent after another restart
+JOURNEY DONE: 27 of 27 checks
+
+Closed market restored. One completed sale and no outstanding listings.
+  ok  same traveller and seeds
+  ok  same quay in Leth
+  ok  same Breeze and berries
+  ok  same foundry delivery
+  ok  one matching alarm in Old Kettle
+  ok  sold berry still absent
+MARKET RETURN DONE: 6 of 6 checks
+  ok  same traveller and seeds
+  ok  same quay in Leth
+  ok  same Breeze and berries
+  ok  same foundry delivery
+  ok  one matching alarm in Old Kettle
+  ok  sold berry still absent
+MARKET RETURN DONE: 6 of 6 checks
+Closed market restored. One completed sale and no outstanding listings.
+  ok  same traveller and seeds
+  ok  same quay in Leth
+  ok  same Breeze and berries
+  ok  same foundry delivery
+  ok  one matching alarm in Old Kettle
+  ok  sold berry still absent
+MARKET RETURN DONE: 6 of 6 checks
+  ok  same traveller and seeds
+  ok  same quay in Leth
+  ok  same Breeze and berries
+  ok  same foundry delivery
+  ok  one matching alarm in Old Kettle
+  ok  sold berry still absent
+MARKET RETURN DONE: 6 of 6 checks
+Rollback passed. Both travellers reopened the pre-upgrade snapshot.
+Market recovery passed. Both travellers, delivery, balances and postings preserved.
