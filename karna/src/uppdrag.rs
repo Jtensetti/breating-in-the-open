@@ -510,7 +510,7 @@ fn katalog() -> Vec<Arbete> {
         "The Green Lid",
         crate::varld::deep_sites()[1].camp,
         "A roof without beams",
-        "Beneath the road towards Mosswater, the tall caps shelter an old hearth. See the grove before you decide whether to take timber. I could use one piece of wood; there is no need to cut the big stems.",
+        "Beneath the road towards Mosswater, the tall caps shelter an old hearth. See the grove before you decide whether to take timber. The far path loops around the old spore rack and back to the lamps. I could use one piece of wood; there is no need to cut the big stems.",
         "Good. We can mend the rack without taking the roof off our heads.",
         vec![Bevittna(DeepSite(1)), Lamna(Sak::Tra, 1)],
         22,
