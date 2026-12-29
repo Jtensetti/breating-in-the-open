@@ -55,6 +55,7 @@ func _ready() -> void:
 	add_child(_matare)
 	_matare.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 func rensa() -> void:
+	_air_until = 0
 	party = preload("res://skript/party.gd").new()
 	_matvarde = []
 	if _matare: _matare.queue_redraw()
@@ -348,6 +349,56 @@ func _ork(q: Vector2, j: Dictionary) -> void:
 		draw_line(Vector2(-7, 4), Vector2(12, -7), Color("ff8b66"), 2.2, true)
 	draw_set_transform(Vector2.ZERO)
 
+# Air at the traveller and the wing's response are separate readings.
+# A tired traveller can still lose height in a strong column.
+var _air_at := Vector3.INF
+var _air_until := 0
+var _air_bands := 0
+
+func _read_air(p: Vector3, now: int) -> int:
+	# Refresh on a crossing even if the last sample was recent.
+	if now >= _air_until or p.distance_squared_to(_air_at) >= 0.75 * 0.75:
+		var air: float = spel.varld.uppvind()
+		_air_at = p
+		_air_until = now + 100
+		# Normal open-wing sink is 1.9 m/s. One fold marks the weak fringe.
+		_air_bands = int(air > 0.0) + int(air > 1.9) + int(air > 10.0)
+	return _air_bands
+
+func _feather_position(shoulder: Vector2) -> Vector2:
+	# Stay between the place title and the action key. Leave the aim line clear.
+	var x := clampf(shoulder.x + 64, size.x * 0.5 + 64, size.x * 0.66 - 46)
+	var y := clampf(shoulder.y, size.y * 0.32, size.y * 0.60)
+	return Vector2(x, y)
+
+func _air_gauge(feather: Vector2, p: Vector3, j: Dictionary) -> void:
+	if j.mall >= 0 or j.nere > 0 or j.rider >= 0 or j.fast or j.lage not in [0, 1, 2] or spel.menyer.oppen():
+		_air_until = 0
+		return
+	var bands := _read_air(p, Time.get_ticks_msec())
+	var flying: bool = j.lage == 2
+	if bands == 0 and not flying: return
+	var vy: float = j.fart.y
+	var climb := int(vy > 0.2) - int(vy < -0.2)
+	_draw_air(feather + Vector2(46, 0), bands, flying, climb)
+
+func _draw_air(at: Vector2, bands: int, flying: bool, climb: int) -> void:
+	var scale_ui := clampf(Val.v.textstorlek, 1.0, 1.4)
+	draw_set_transform(at, 0.0, Vector2.ONE * scale_ui)
+	for i in bands:
+		var y := 16 - i * 7
+		var fold := PackedVector2Array([Vector2(-7, y), Vector2(0, y - 4), Vector2(7, y)])
+		draw_polyline(fold, BLACK, 5.0, true)
+		draw_polyline(fold, LJUS, 2.2, true)
+	if flying:
+		# The brass keel points with actual vertical speed, even outside a column.
+		var wing := PackedVector2Array([Vector2(-12, -10), Vector2(-6, -12),
+			Vector2(0, -12 - 6 * climb), Vector2(6, -12), Vector2(12, -10)])
+		draw_polyline(wing, BLACK, 6.0, true)
+		draw_polyline(wing, GULD, 3.0, true)
+		draw_circle(wing[2], 2.0, LJUS)
+	draw_set_transform(Vector2.ZERO)
+
 func _draw() -> void:
 	var j: Dictionary = spel.forut
 	if j.is_empty(): return
@@ -416,19 +467,26 @@ func _draw() -> void:
 		if int(j.st) & s[0]: ikon(Vector2(tx + 7, y0 + 30), 8, s[1], Color(s[2])); tx += 24
 	if j.matt > 0.0: tx += 14 + skriv(Vector2(tx, y0 + 35), "%s %d s" % [Text.t("ata"), ceil(j.matt)], 12, Color(LJUS, 0.7))
 	if j.tryck > 0.01: skriv(Vector2(tx, y0 + 35), Text.t("morker", [roundi(j.tryck * 100)]), 12, Color("cee0ff"))
-	# Orken syns bara när den används
-	if j.ork < j.maxork - 0.5 or j.trott:
-		_ork(kam.unproject_position(p + Vector3.UP * 1.5) + Vector2(64, 0), j)
+	var nu: int = spel.varld.material_nu()
+	var material_visible: bool = nu > 0 and nu < EL.size() and j.nere <= 0
+	var full: bool = material_visible and j.mangd[nu] >= j.kapacitet
+	var shoulder := p + Vector3.UP * 1.5
+	if not kam.is_position_behind(shoulder):
+		var feather := _feather_position(kam.unproject_position(shoulder))
+		# A cooking fire can offer both heat for the bellows and lift.
+		if material_visible and Val.v.visa_rad and not full:
+			feather.y = minf(feather.y, h * 0.5 - 64)
+		if j.ork < j.maxork - 0.5 or j.trott:
+			_ork(feather, j)
+		_air_gauge(feather, p, j)
 	# Tomma händer lämnar bilden fri. Bälgen har inget magasin.
 	var ly := h - 58.0
 	if j.verktyg > 0:
 		_redskap(Vector2(51, ly), j)
 		skriv(Vector2(90, ly + st(5)), Text.verktyg(j.verktyg, j), 15, LJUS, fet)
 	var c := Vector2(w / 2, h / 2)
-	var nu: int = spel.varld.material_nu()
 	draw_circle(c, 2.4, Color(LJUS, 0.85))
-	if nu > 0 and nu < EL.size() and j.nere <= 0:
-		var full: bool = j.mangd[nu] >= j.kapacitet
+	if material_visible:
 		var ton := Color(EL[nu], 0.55 if full else 1.0)
 		draw_arc(c, 15, 0, TAU, 32, ton, 2, true)
 		ikon(c + Vector2(30, 0), 9, nu, ton)

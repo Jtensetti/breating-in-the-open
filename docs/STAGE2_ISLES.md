@@ -12,6 +12,12 @@
 
 For the next crossing, return to the central grate west of the lower pool and fly northwest to **The Brass Eye**. From there, the western route follows **Lark’s Bench**, **Basket Ferry**, **The Dip**, **Frogwater**, **The Bobbin** and **The Upper Belfry** before continuing towards the coast.
 
+## Reading the wing
+
+In source builds after First Landings, stand at the edge of a cooking fire and ease towards the pot. Watch the white chevrons beside your shoulder. One means the air is rising too slowly to sustain an ordinary glide. Two mark a stronger column. Three appear in a strong gust. The grate can go quiet while the fire still lifts you.
+
+Hold **Space** to jump and open the wing. Watch the centre of the little brass wing above the chevrons. It points up as you climb, flattens near level flight and dips as you descend. Try leaving the column at speed. The chevrons vanish before you lose the last of your upward momentum. If you see three chevrons and the wing still dips, check the stamina feather and ease out of a dive.
+
 ## What to try at the quarry
 
 The spring runs about 18 metres from the north shoulder to the lower basin, dropping 2.45 metres along the way. Try crossing it three ways.

@@ -415,7 +415,7 @@ const T := {
 	"rad_0": "Look around and walk with {fram}{vanster}{bak}{hoger}.",
 	"rad_1": "Press {hamta} by the campfire to take embers. You’ll equip the tongs automatically.",
 	"rad_2": "Aim at dry grass and use the tongs with {bruka}. Fire follows the wind.",
-	"rad_3": "Warm air rises. Jump into it with {hopp}, then press {hopp} again to open your wing.",
+	"rad_3": "Look for two or three white chevrons. Jump with {hopp} and keep holding {hopp} to open your wing.",
 	"rad_4": "Choose your people in the menu whenever you’re ready.",
 	"rad_5": "Heading for %s? Jump and open your wing in the air.",
 	"rad_6": "A Breath Pillar in %s needs air. You can take companions inside.",
