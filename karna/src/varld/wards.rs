@@ -244,19 +244,88 @@ pub(super) fn moor_objects(objects: &mut Vec<(bool, super::Obj)>) {
     }
 }
 
+// The Graft Court grows around an orchard rather than another market square.
+// Two roads from Pearwood meet behind the press, with a shorter working lane.
+const GRAFT_RIM: [Vec2; 12] = [
+    vec2(0., 50.),
+    vec2(42., 50.),
+    vec2(65., 57.),
+    vec2(101., 57.),
+    vec2(130., 38.),
+    vec2(137., 10.),
+    vec2(130., -28.),
+    vec2(105., -55.),
+    vec2(69., -55.),
+    vec2(49., -32.),
+    vec2(42., -20.),
+    vec2(0., -20.),
+];
+const GRAFT_LANE: [Vec2; 4] = [
+    vec2(101., 57.),
+    vec2(98., 22.),
+    vec2(98., -25.),
+    vec2(105., -55.),
+];
+
+fn graft_road(q: Vec2) -> f32 {
+    GRAFT_RIM.windows(2).chain(GRAFT_LANE.windows(2))
+        .map(|w| super::segavst(q, w[0], w[1])).fold(f32::INFINITY, f32::min)
+}
+fn graft_bounds(q: Vec2, margin: f32) -> bool {
+    q.x >= 38. - margin && q.x <= 157. + margin
+        && q.y >= -82. - margin && q.y <= 83. + margin
+}
+pub fn graft_contains(p: Vec2) -> bool {
+    graft_bounds(all()[8].local(p), 0.)
+}
+fn graft_grade(w: &Ward, q: Vec2, old: f32) -> f32 {
+    if !graft_bounds(q, 4.) { return old; }
+    // A raised, dry working terrace on the upstream side of The Pip.
+    // The existing spring, crossing and tidal channel keep their own profiles.
+    let blend = mjuk(38., 66., q.x) * mjuk(157., 134., q.x)
+        * mjuk(-82., -64., q.y) * mjuk(83., 65., q.y);
+    lerp(old, w.y + 4., blend)
+}
+pub(super) fn graft_objects(objects: &mut Vec<(bool, super::Obj)>) {
+    use super::Objekt::*;
+    let w = &all()[8];
+    for (n, (sort, x, z, s)) in [
+        (Lov, 57., 11., 1.3),
+        (Lov, 61., -5., 1.4),
+        (Lov, 61., -20., 1.1),
+        (Lov, 57., 30., 1.1),
+        (Lov, 145., 5., 1.3),
+        (Obelisk, 119., 60., 1.),
+        (Glodlok, 87., -2., 0.9),
+        (Torn, 147., -28., 1.8),
+        (Lov, 67., 39., 1.1),
+        (Lov, 66., -35., 1.2),
+        (Lov, 144., 18., 1.4),
+        (Lov, 141., -12., 1.25),
+    ].into_iter().enumerate() {
+        let p = w.point(x, z);
+        let q = (vec2(p.x, p.z) * 0.5).round() * 2.;
+        objects.push((false, super::Obj {
+            sort, pos: vec3(q.x, super::hojd(q.x, q.y), q.y),
+            s, rot: w.right.y.atan2(w.right.x), id: 0xe200_8580 + n as u32,
+        }));
+    }
+}
+
 pub(super) fn road_distance(i: usize, p: Vec2) -> f32 {
     let w = &all()[i];
     if w.centre.distance_squared(p) > 300. * 300. {
         return f32::INFINITY;
     }
     let q = w.local(p);
-    match i { 0 => w.road(q).min(moor_road(q)), 3 => w.road(q).min(salt_road(q)), _ => w.road(q) }
+    match i { 0 => w.road(q).min(moor_road(q)), 3 => w.road(q).min(salt_road(q)), 8 => w.road(q).min(graft_road(q)), _ => w.road(q) }
 }
 pub(super) fn clear(i: usize, p: Vec2, margin: f32) -> bool {
     let w = &all()[i];
     let q = w.local(p);
     if i == 3 && (salt_bounds(q, margin) || salt_road(q) < 7. + margin) { return true; }
     if i == 0 && (moor_bounds(q, margin) || moor_road(q) < 7. + margin) { return true; }
+    if i == 8 && (graft_bounds(q, margin) || graft_road(q) < 7. + margin) { return true; }
     let site = district(i).offset;
     let entry = vec2(w.lane(site.y - 5.),site.y - 5.);
     q.abs().max_element() < 50. + margin || w.road(q) < 7. + margin
@@ -310,7 +379,7 @@ pub(super) fn relief(i: usize, p: Vec2, old: f32, b: f32, c: f32) -> f32 {
     let track = mjuk(8., 2.8, walk.abs()) * mjuk(3., 9., side) * mjuk(7., 1., side - run);
     let track_height = lerp(w.grade(q.y), w.grade(site.y), mjuk(3., run - 4., side));
     let result = lerp(terrace, track_height, track);
-    match i { 0 => moor_grade(w, q, result), 3 => salt_quarter_grade(w, q, result), _ => result }
+    match i { 0 => moor_grade(w, q, result), 3 => salt_quarter_grade(w, q, result), 8 => graft_grade(w, q, result), _ => result }
 }
 
 pub fn obstacles(p: Vec3, r: f32, _absent: &dyn Fn(u32) -> bool, out: &mut Vec<Hinder>) {
@@ -444,6 +513,10 @@ impl Lot {
                 "The Shared Oven", "The Second Measure", "The Broad Stable",
                 "The Awning House", "The Saltmaker's Rest", "The Returning Inn"]
                 [(self.id - DOOR_BASE - 55) as usize];
+        }
+        if self.theme == 8 && (DOOR_BASE + 135..DOOR_BASE + 141).contains(&self.id) {
+            return ["The Graft Exchange", "Hester's Orchard House", "The Shared Press", "The Pruning Forge", "The Apple Fold", "The Keeper's Rest"]
+                [(self.id - DOOR_BASE - 135) as usize];
         }
         match self.kind {
             0 => [
@@ -592,6 +665,20 @@ pub fn estates() -> &'static [Vec<Lot>] {
                             build(kind, centre, w.right * bx + w.back * bz, width, depth, height);
                         }
                     }
+                    if theme == 8 {
+                        for (kind, x, z, bx, bz, width, depth, height) in [
+                            (1, 79., 37., 1., 0., 6.6, 5.6, 6.),
+                            (4, 78., 13., 1., 0., 4.7, 4.4, 5.),
+                            (5, 78., -15., 1., 0., 5.4, 5.6, 5.),
+                            (2, 115., 22., -1., 0., 6., 5., 6.8),
+                            (3, 115., -9., -1., 0., 7.8, 6., 5.8),
+                            (6, 83., -40., 1., 0., 6.5, 6., 9.7),
+                        ] {
+                            let mut centre = w.point(x, z);
+                            centre.y += 4.;
+                            build(kind, centre, w.right * bx + w.back * bz, width, depth, height);
+                        }
+                    }
                 }
                 lots
             })
@@ -613,7 +700,7 @@ fn nearby(p: Vec3, r: f32) -> &'static [Lot] {
     let distance = v.length_squared();
     if distance > (2900. - r).powi(2) {
         let i = super::bygd(v);
-        let reach = if matches!(i, 0 | 3) { 170. } else { 70. };
+        let reach = if matches!(i, 0 | 3 | 8) { 170. } else { 70. };
         if v.distance_squared(all()[i].centre) < (reach + r).powi(2) {
             return &estates()[i];
         }
@@ -742,7 +829,7 @@ mod tests {
                 }
             }
         }
-        assert_eq!(ids.len(), 112);
+        assert_eq!(ids.len(), 118);
     }
 
     #[test]
@@ -791,6 +878,31 @@ mod tests {
                         assert!((h - y).abs() < 0.8, "abrupt Salt Steps grade");
                     }
                     last = Some(h);
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn graft_court_connects_pearwood_without_moving_old_doors() {
+        let w = &all()[8];
+        let lots = &estates()[8];
+        assert_eq!(lots.len(), 13);
+        assert_eq!(lots[6].id, DOOR_BASE + 134);
+        for (i, lot) in lots[7..].iter().enumerate() {
+            assert_eq!(lot.id, DOOR_BASE + 135 + i as u32);
+            assert_eq!(door(lot.id).unwrap().name(), lot.name());
+            assert!(graft_contains(vec2(lot.centre.x, lot.centre.z)));
+        }
+        for route in [&GRAFT_RIM[..], &GRAFT_LANE[..]] {
+            for pair in route.windows(2) {
+                for j in 0..=100 {
+                    let q = pair[0].lerp(pair[1], j as f32 / 100.);
+                    let p = w.point(q.x, q.y);
+                    let pos = vec2(p.x,p.z);
+                    assert!(super::super::hojd(p.x,p.z) > 1., "wet Graft Court road at {q:?}");
+                    assert!(super::super::rivers::sample(pos).is_none());
+                    assert!(road_distance(8, pos) < 0.03);
                 }
             }
         }

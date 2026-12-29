@@ -51,3 +51,5 @@ A successful route shows what the pilot did. Whether a traveller recognises a lo
 - [White Fleece and the bleached wool road](WORLD_REBUILD_WHITE_FLEECE.md)
 
 - [Pass 14 — Three pulls](WORLD_REBUILD_PASS_14.md)
+
+- [The Graft Court](WORLD_REBUILD_GRAFT_COURT.md)

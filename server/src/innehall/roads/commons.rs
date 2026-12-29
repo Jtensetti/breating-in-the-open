@@ -12,6 +12,7 @@ pub(super) const FOLD: usize = 3820;
 const OUTCROP: usize = 3840;
 pub(super) const SALT_STEPS: usize = 3860;
 pub(super) const HIGH_MOOR: usize = 3870;
+pub(super) const GRAFT: usize = 3880;
 // Sites surveyed behind the halls in the ward's local axes. Beamers look
 // down from the ice and glass ridges, Bellowers stay on the low banks.
 const BEATS: [(f32,f32); 12] = [
@@ -49,6 +50,14 @@ pub(super) fn extend(a: &mut Atlas) {
     ].into_iter().enumerate() {
         a.stop(SALT_STEPS + j, flat(salt.point(x,z)), along, 3, work);
     }
+    let pear = &wards::all()[8];
+    for (j, (x,z,along,work)) in [
+        (98., 15., pear.back, Work::Market),
+        (98., -25., pear.back, Work::Pair),
+        (136., 9., pear.back, Work::Grazing),
+    ].into_iter().enumerate() {
+        a.stop(GRAFT + j, flat(pear.point(x,z)), along, 8, work);
+    }
     for ward in wards::all() {
         let i = ward.index;
         a.stop(FOLD + i, flat(ward.yard()), ward.right, i, Work::Fold);
@@ -70,6 +79,10 @@ pub(super) fn extend(a: &mut Atlas) {
             a.stop(TRACK + i, hide, leg, i, Work::Hunt);
         }
     }
+}
+
+pub(super) fn graft(key: usize) -> bool {
+    (GRAFT..GRAFT + 3).contains(&key)
 }
 
 pub(super) fn high_moor(key: usize) -> bool {
@@ -107,7 +120,7 @@ pub(super) fn speaker(key: usize, slot: u64) -> Option<(usize, usize)> {
 // before the new street was cut through it.
 pub(in crate::innehall) fn keep_streets_safe(c: Cell, homes: &mut Vec<Bo>) {
     let middle = vec2(c.x as f32 + 0.5, c.z as f32 + 0.5) * CELL;
-    homes.retain(|b| b.sort.def().lag != Lag::Kvav || (!wards::salt_quarter_contains(flat(b.pos)) && !wards::moor_contains(flat(b.pos))));
+    homes.retain(|b| b.sort.def().lag != Lag::Kvav || (!wards::salt_quarter_contains(flat(b.pos)) && !wards::moor_contains(flat(b.pos)) && !wards::graft_contains(flat(b.pos))));
     for ward in wards::all() {
         let centre = ward.centre;
         if centre.distance_squared(middle) < (156. + CELL).powi(2) {

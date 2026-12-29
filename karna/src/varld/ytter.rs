@@ -447,6 +447,7 @@ pub(super) fn anlagg(v: &mut Vec<(bool, Obj)>) {
         cairnfall::place(&mut v);
         super::wards::salt_quarter_objects(&mut v);
         super::wards::moor_objects(&mut v);
+        super::wards::graft_objects(&mut v);
         v
     }));
 }

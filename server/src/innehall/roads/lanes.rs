@@ -219,6 +219,16 @@ pub(in crate::innehall) fn name(id: u64) -> Option<String> {
     if id & !0xffff != ROAD {
         return None;
     }
+    // New named residents must not renumber the older procedural roster.
+    let key = (id as usize & 0xffff) >> 4;
+    if commons::graft(key) {
+        return match (key - commons::GRAFT, id & 15) {
+            (0, 0) => Some("Hester Pip".into()),
+            (0, 1) => Some("Rowan Graft".into()),
+            (1, 0) => Some("Ivo Branch".into()),
+            _ => None,
+        };
+    }
     const FORE: [&str; 48] = [
         "Aster", "Merrit", "Callum", "Fay", "Otis", "Iona", "Dell", "Bea", "Lew", "Dara", "Drew",
         "Oren", "Bly", "Tam", "Tamsin", "Linn", "Keir", "Aya", "Pru", "Garth", "Kip", "Mair",
@@ -235,6 +245,7 @@ pub(in crate::innehall) fn name(id: u64) -> Option<String> {
     let map = ROSTER.get_or_init(|| {
         let mut roles = Vec::new();
         for s in atlas().sites.values() {
+            if commons::graft(s.key) { continue; }
             let slots: &[u64] = match s.work {
                 Watch | Market => &[0, 1],
                 Runner | Pair | Relay | Fold => &[0],

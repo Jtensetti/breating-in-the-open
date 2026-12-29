@@ -312,12 +312,12 @@ impl Stop {
                     let d = self.along;
                     let origin = self.anchor + d * [-4., 4., 8.][slot];
                     let lengths: &[f32] = match self.work {
-                        _ if commons::street(self.key) || commons::salt_steps(self.key) || commons::high_moor(self.key) => &[8., 6., 4., 3.],
+                        _ if commons::street(self.key) || commons::salt_steps(self.key) || commons::high_moor(self.key) || commons::graft(self.key) => &[8., 6., 4., 3.],
                         Runner => &[18., 13., 9., 5., 3.],
                         Market => &[7., 5., 3.],
                         _ => &[9., 5., 3.],
                     };
-                    let street = commons::street(self.key) || commons::salt_steps(self.key) || commons::high_moor(self.key) || matches!(self.work, Fold);
+                    let street = commons::street(self.key) || commons::salt_steps(self.key) || commons::high_moor(self.key) || commons::graft(self.key) || matches!(self.work, Fold);
                     let shoulders: &[f32] = if street {
                         &[5.5, 4., 6.5, -5.5, -4., -6.5]
                     } else {
@@ -509,6 +509,15 @@ pub(crate) fn casting_voice(id: u64, clapper: Option<bool>) -> Option<(String, &
         (k, 0) if k == STEPS + 1 => Some("casting_steps_inn"),
         (k, 1) if k == STEPS + 1 => Some("casting_steps_cloth"),
         (k, 0) if k == STEPS + 2 => Some("casting_steps_herd"),
+        _ => None,
+    } {
+        return Some((name(id)?, voice));
+    }
+    const GRAFT: usize = commons::GRAFT;
+    if let Some(voice) = match (key, id & 15) {
+        (GRAFT, 0) => Some("casting_graft_press"),
+        (GRAFT, 1) => Some("casting_graft_stock"),
+        (k, 0) if k == GRAFT + 1 => Some("casting_graft_fold"),
         _ => None,
     } {
         return Some((name(id)?, voice));

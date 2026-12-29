@@ -1079,6 +1079,13 @@ fn kartografi() -> VarDictionary {
     ] {
         places.push(&varray![name,xy(p),radius,YTTRE[3].land].to_variant());
     }
+    let pear = &wards::all()[8];
+    for (name, p, radius) in [
+        ("The Graft Court", pear.point(98., 8.), 48.),
+        ("The Keeper's Rest", pear.point(83., -40.), 14.),
+    ] {
+        places.push(&varray![name,xy(p),radius,YTTRE[8].land].to_variant());
+    }
     let loom = OAR[179];
     let shelf = vec2(-132., -104.);
     let ledge = vec3(loom.0 + shelf.x, loom.2 + o_relief(179,shelf), loom.1 + shelf.y);
