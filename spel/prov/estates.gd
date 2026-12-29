@@ -8,6 +8,8 @@ class Doors:
 	func ward_door_open(id: int) -> bool:
 		return id == raised
 
+var tabeller := Varldsvy.tabeller()
+var varld := Varldsvy.new()
 var doors := Doors.new()
 var checks := 0
 var failures := 0
@@ -135,9 +137,44 @@ func _bridges(atlas: Dictionary) -> void:
 		bridges.step(false,p)
 		check(bridges._live.is_empty(),"Crossing survived disconnect")
 
+func _yards(atlas: Dictionary) -> void:
+	var yards := preload("res://skript/yards.gd").new()
+	var wildlife := preload("res://skript/commons_wildlife.gd").new()
+	add_child(yards)
+	add_child(wildlife)
+	yards.setup(atlas)
+	wildlife._index(self)
+	wildlife._select(self,atlas.loom_shelf)
+	check(wildlife.position.is_equal_approx(atlas.loom_shelf),"Swifts over the cut")
+	var kinds := {}
+	var names := {}
+	for i in atlas.yards.size():
+		var a: Dictionary = atlas.yards[i]
+		var p: Vector3 = a.site
+		yards.step(true,p)
+		var box := yards._piece.mesh.get_aabb()
+		check(yards._active==i and yards._piece.position.is_equal_approx(p),a.name)
+		check(box.size.x >= 7.59 and box.size.x < 7.8 and box.size.z < 1.75 and
+				absf(box.end.y-a.height)<0.4, "Screen misses collision volume at " + a.name)
+		check(yards._piece.mesh.get_surface_count()==1 and absf(yards._piece.basis.determinant()-1.0)<0.001,a.name)
+		check(wildlife.Kind.has(a.flock.to_upper()) and not a.mount.is_empty(),a.name)
+		wildlife._select(self,p)
+		check(wildlife.position.distance_to(p)<6.0 and wildlife._flock.visible_instance_count>0,
+				"Flock on the wrong side of town at " + a.name)
+		names[a.name] = true
+		kinds[a.screen] = true
+		yards.step(true,p+Vector3.RIGHT*205)
+		check(yards._piece.mesh==null,"Load survived eviction")
+	check(names.size()==12 and kinds.size()==8,"Distinct yards and cargo")
+	yards.step(true,atlas.yards[0].site)
+	yards.step(false,atlas.yards[0].site)
+	check(yards._piece.mesh==null,"Yard survived disconnection")
+	yards.queue_free()
+	wildlife.queue_free()
+
 func _ready() -> void:
 	await get_tree().create_timer(0.55).timeout
-	var atlas: Dictionary = Varldsvy.tabeller().atlas
+	var atlas: Dictionary = tabeller.atlas
 	var wards := Wards.new()
 	add_child(wards)
 	wards.setup(atlas)
@@ -149,6 +186,7 @@ func _ready() -> void:
 	check(ids.size()==96,"Expected 96 distinct doors")
 	check(crowns.size()>=7,"Hall silhouettes lack variety")
 	_bridges(atlas)
+	_yards(atlas)
 	print("ESTATES %s · %d checks · %d failures · %d doors · %d hall profiles" % ["DONE" if failures==0 else "FAILED",checks,failures,ids.size(),crowns.size()])
 	await Ljud.stoppa()
 	await get_tree().create_timer(0.4).timeout

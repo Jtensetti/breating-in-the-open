@@ -46,13 +46,11 @@ func _index(game: Node3D) -> void:
 		var port: Array = atlas.kust[i]
 		var harbour: Vector2 = port[1]
 		var bend: Vector2 = harbour.lerp(port[4], 0.32)
-		var kind := Kind.MOTH
-		if i in [1, 7, 9, 10]:
-			kind = Kind.DARTER
-		elif i in [0, 11]:
-			kind = Kind.SNOW
-		elif i in [2, 3, 5]:
-			kind = Kind.COPPER
+		var yard: Dictionary = atlas.yards[i]
+		var kind: int = Kind[yard.flock.to_upper()]
+		# The lee of the load, at least one full wing span off its edge.
+		var back := Vector3(yard.back.x,0,yard.back.y)
+		_place(yard.site + back * 5.2, kind)
 		_place(Vector3(bend.x, game.varld.hojd(bend.x, bend.y), bend.y), kind)
 		if i < atlas.get("ward_centres", []).size():
 			var centre: Vector3 = atlas.ward_centres[i]
@@ -66,6 +64,8 @@ func _index(game: Node3D) -> void:
 			continue
 		var land: Vector2 = island[1]
 		_place(Vector3(land.x, island[2], land.y), Kind.SWIFT)
+	# At the end of the cleft, over the sorting ledge on the Crooked Loom.
+	_place(atlas.loom_shelf, Kind.SWIFT)
 	for i in atlas.deep_sites.size():
 		var entry: Vector2 = atlas.deep_sites[i][1]
 		var quay: Vector2 = atlas.regional_lifts[i][1]

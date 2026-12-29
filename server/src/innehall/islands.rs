@@ -332,6 +332,14 @@ fn routes(i: usize) -> &'static [Round] {
             for (x,z) in [(130., -130.), (162., -85.)] {
                 yard.add(story.wildlife, vec2(x,z));
             }
+            // Keep the loaded track through the cleft and the cart road
+            // open. One hand works the fork, the other sorts the stone.
+            yard.add(Sort::Folk, vec2(-124., -36.));
+            yard.add(Sort::Folk, vec2(-153., -111.));
+            // The flat strip east of the blocks leaves space to approach
+            // quietly and ride without taking the herd onto either road.
+            yard.add(story.wildlife, vec2(-123., -106.));
+            yard.add(story.wildlife, vec2(-121., -100.));
         }
         yard.routes
     })
@@ -399,7 +407,11 @@ pub(crate) fn steer(sim: &Sim, e: &mut Varelse) -> bool {
     sim.nara(0, p, distance, |x| {
         if x.s.sort == Sort::Spelare && x.s.hp > 0. && !(grazing && x.s.quiet) {
             let d = p.distance(x.s.pos);
-            if d < distance {
+            // The same cargo that screens a quiet approach also conceals
+            // a runner on the far side. A burning animal still flees.
+            if d < distance && (!grazing || sim.med(e.rum, p, |o| {
+                o.fri_sikt(p + Vec3::Y, x.s.pos + Vec3::Y)
+            })) {
                 distance = d;
                 closest = Some(x.s.pos);
             }
@@ -498,7 +510,8 @@ fn loom_hamlets_keep_their_own_work_rounds() {
     assert!(rounds.iter().filter(|round| round.sort == Sort::Ragbock).count() >= 8);
     // Keep all 26 original slots, then five coast and six ridge rounds.
     // A failed placement would otherwise silently shift IDs.
-    assert_eq!(rounds.len(), 37);
+    let (old, quarry) = rounds.split_last_chunk::<4>().expect("missing quarry rounds");
+    assert_eq!(old.len(), 37);
     for (slot, kind, post) in [
         (26, Sort::Folk, vec2(89., 164.)),
         (27, Sort::Folk, vec2(110., 162.)),
@@ -518,6 +531,18 @@ fn loom_hamlets_keep_their_own_work_rounds() {
             (xz(round.start) - vec2(x, z)).distance(post) < 8.,
             "away from the coast or ridge: {round:?}"
         );
+    }
+    // A fallback to a distant pasture would leave the quarry empty.
+    // Pin both ends of each eight-metre run beside the roads.
+    for (round, (kind, post)) in quarry.iter().zip([
+        (Sort::Folk, vec2(-124., -36.)),
+        (Sort::Folk, vec2(-153., -111.)),
+        (Sort::Ragbock, vec2(-123., -106.)),
+        (Sort::Ragbock, vec2(-121., -100.)),
+    ]) {
+        assert_eq!(round.sort, kind);
+        assert_eq!(round.start, surface(LOOM, post));
+        assert_eq!(round.end, surface(LOOM, post + Vec2::X * 8.));
     }
     eprintln!("The Crooked Loom has {} working and grazing rounds", rounds.len());
 }

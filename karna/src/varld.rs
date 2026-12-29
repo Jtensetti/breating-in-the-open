@@ -25,7 +25,7 @@ pub use ytter::cairnfall;
 mod underfold;
 pub use underfold::{inkwell, green_lid, buried_mill, silent_span};
 pub use inkwell::deep_water;
-pub use underfold::{DeepSite, deep_sites, deep_yard, orchard_path, RegionalLift, regional_lifts, cell_west_resident, cell_west_herd};
+pub use underfold::{DeepSite, deep_sites, deep_yard, orchard_path, RegionalLift, regional_lifts, cell_west_resident, cell_west_herd, cell_west_firebox};
 pub mod roadside;
 pub mod foundry;
 pub mod school;

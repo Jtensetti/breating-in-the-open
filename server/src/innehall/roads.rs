@@ -11,11 +11,6 @@ pub(super) mod wild;
 pub(super) use lanes::name;
 
 const ROAD: u64 = 1 << 63 | 1 << 50;
-const SPECIES: [Sort; 12] = [
-    Vindlopare, Flotare, Vindlopare, Ragbock, Stenbagge, Stenbagge, Stenbagge, Flotare, Ragbock,
-    Flotare, Vindlopare, Ragbock,
-];
-
 #[derive(Clone, Copy)]
 enum Work {
     Relay,
@@ -29,6 +24,7 @@ enum Work {
     Pair,
     Grazing,
     Range,
+    Fold,
 }
 
 struct Stop {
@@ -53,8 +49,9 @@ fn flat(p: Vec3) -> Vec2 {
 
 impl Atlas {
     fn stop(&mut self, key: usize, anchor: Vec2, direction: Vec2, district: usize, work: Work) {
-        let species = SPECIES[district];
+        let species = wards::district(district).mount;
         let people = match species {
+            _ if matches!(work, Work::Fold) => u16::from(wards::district(district).people),
             _ if district == 0 || district == 11 => 2,
             Stenbagge => 0,
             Flotare => 1,
@@ -291,6 +288,7 @@ impl Stop {
                 use Work::*;
                 let a = self.species;
                 let party: &[Sort] = match self.work {
+                    Fold => &[Folk, a, a],
                     Range => unreachable!("range parties use local cells"),
                     Market => &[Folk, Folk],
                     Runner => &[Folk],
@@ -319,7 +317,7 @@ impl Stop {
                         Market => &[7., 5., 3.],
                         _ => &[9., 5., 3.],
                     };
-                    let street = commons::street(self.key);
+                    let street = commons::street(self.key) || matches!(self.work, Fold);
                     let shoulders: &[f32] = if street {
                         &[5.5, 4., 6.5, -5.5, -4., -6.5]
                     } else {
@@ -407,6 +405,11 @@ fn clear_ground(v: &Varld, p: Vec2, sort: Sort, work: Work) -> bool {
     {
         return false;
     }
+    let mut blocks = Vec::new();
+    if matches!(work, Work::Market) {
+        wards::obstacles(at, sort.def().r + 0.55, &|_| false, &mut blocks);
+        if blocks.iter().any(|h| h.y1 > y && h.y0 < y + sort.def().h) { return false; }
+    }
     let mut free = true;
     v.objekt_nara(at, 7., |o| {
         if (o.pos.y - y).abs() < 6.
@@ -459,6 +462,10 @@ pub(super) fn populate(c: Cell, out: &mut Vec<Bo>) {
 pub(crate) fn casting_voice(id: u64, clapper: Option<bool>) -> Option<(String, &'static str)> {
     if id & !0xffff != ROAD {
         return None;
+    }
+    let key = (id as usize & 0xffff) >> 4;
+    if (commons::FOLD..commons::FOLD + YTTRE.len()).contains(&key) && id & 15 == 0 {
+        return Some((name(id)?, wards::district(key - commons::FOLD).saying));
     }
     if let Some((ward, role)) = commons::speaker((id as usize & 0xffff) >> 4, id & 15) {
         let voices = [

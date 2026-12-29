@@ -741,6 +741,35 @@ mod prov {
         }
     }
 
+    #[test]
+    fn yard_spurs_can_be_walked_and_ridden_home() {
+        let v = Varld::ny();
+        for w in crate::varld::wards::all() {
+            let d = crate::varld::wards::district(w.index);
+            let q = d.offset;
+            let turn = q.y - 5.;
+            let mut path = vec![];
+            let mut stop = |x,z| {
+                let p = w.point(x,z);
+                path.push(vec2(p.x,p.z));
+            };
+            for j in 0..=12 {
+                let z = turn * j as f32 / 12.;
+                stop(w.lane(z), z);
+            }
+            stop(q.x,turn);
+            stop(q.x + q.x.signum()*7.,turn);
+            stop(q.x + q.x.signum()*7.,q.y+5.);
+            stop(q.x,q.y+5.);
+            eprintln!("{} via {:?}",d.yard,q);
+            ga(&v,&path);
+            path.reverse();
+            travel(&v,&path,&crate::strid::fysik(&crate::proto::JagLage {
+                rider: Some(d.mount), maxork:100., orkfaktor:1., ..Default::default()
+            }));
+        }
+    }
+
     // Walk continuously without jumping, catching updrafts or teleporting.
     fn ga(v: &Varld, vag: &[Vec2]) {
         travel(v, vag, &MANNISKA);

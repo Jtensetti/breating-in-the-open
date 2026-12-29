@@ -318,7 +318,7 @@ impl Nod {
             let f = self.befolkad.entry(c).or_insert_with(|| (befolkning(c), 0.0));
             if tid < f.1 { continue; }
             f.1 = tid + 25.0;
-            for b in &f.0 { if !self.sim.ix.contains_key(&b.id) && !self.sim.spoken.contains_key(&b.id) && self.sim.dod_till.get(&b.id).is_none_or(|t| *t < tid) { nya.push(ny_bo(&self.sim, b)); } }
+            for b in &f.0 { if self.sim.can_spawn(b.id) { nya.push(ny_bo(&self.sim, b)); } }
         }
         for e in nya { self.sim.lagg_till(e); }
         self.befolkad.retain(|c, _| vaken.contains(c));

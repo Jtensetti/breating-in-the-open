@@ -53,6 +53,10 @@ On Reedwake the cooking fire beside Fen Moss gives enough lift for a short cross
 
 On **Bellwether Downs**, take the stone road from the village towards the pasture. At the west end of the bridge, turn north past the broken gateposts. The high path climbs above the source of the brook. Once you round the crag you’ll see the roof of **The Last Fold**. You can cook at the hearth or catch a little lift above it. Follow the path past the fallen spruce and down the other bank to return by the bridge.
 
+### The quarry above the press
+
+On **The Crooked Loom**, leave the old press by the broken survey stones. The shortest route passes between the two tall faces. A longer haul road goes around the shoulder. Both reach the same sorting ledge. Watch the swifts dip above the blocks. Brindlehorns graze just beyond the noise of the hammers.
+
 ## What are you holding?
 
 You start with empty hands. Press **Tab** once to take out the hand bellows. Aim at the bell's clapper and press the **right mouse button**. Try again from the side. The bellows draw air straight from the surroundings.
@@ -95,6 +99,10 @@ Open **M → Coast**. Use **Zoom in** or scroll up over the chart. At a span of 
 
 At **1,200 m** or less, twelve named islands appear in the list along the inner strait. Choose one to set your compass. Try the low sands of **Rose Salt** or the basalt columns of **Kiln Choir**. You can swim ashore at either beach and walk across to the other.
 
+Zoom in to **640 m** to find the work yards. A yard’s map entry shows the local mount, the crew and the nearest hall. At **Graft Hollow**, walk around the ends of the fallen pear tree. You can keep the trunk between yourself and the herd until you’re ready to slow down.
+
+Look for a piece of ice on **Meltwater** or a copper-coloured husk on **Shuttle Beck**. You can follow one downstream under a bridge. The current slows as the banks open out. Reduced motion holds these floating signs still.
+
 On each of the eight rivers, draw water at the spring, stand in the middle of the bridge or swim beneath it, and swim out to the mouth. **I → Journal → Field notes** records what you find in any order. When you’ve visited all three places, your notes show the length of the river.
 
 For a high crossing, follow the drovers’ road from Half a Bridge up to the turn below the boarding houses. The spur that climbs away from the hostel crosses **The Adze** on the way to **High Trestle**.
@@ -108,6 +116,10 @@ Visit **Pearwood** in Tern Orchard. Press **E** beside Hettie Purl and choose **
 * At **The Hollow Pear**, aim down at the spring and press **Q**. If your bottle is full, select it with **Tab** and **right-click** to pour out a measure first.
 * Stand halfway across the bridge to look for the tipped basket, or swim underneath. Let the current carry you downstream and swim among the apples at **Windfall Cove**.
 * If you haven’t taken the job yet, choose **I’ll help** when you talk to Hettie. She pays each traveller once. Choose 36 Breeze or two Mere Reeds. After the first traveller helps, everyone can see the net in the river.
+
+### The first firebox
+
+Take the freight lift under **Tern Orchard** and look for the western rim of **The Long Cell**. Three lamps descend towards a disused kiln. Silas still tends the upper rack. Someone else keeps the first furnace alight. Bring water if you plan to go down. The road to the drying sheds stays clear.
 
 ## Behind the shutters
 

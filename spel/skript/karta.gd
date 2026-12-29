@@ -22,6 +22,7 @@ var adress: Label
 var uppgift: Label
 var tecken: Label
 var coastal_details := false
+var yard_details := false
 var bank_details := false
 var skala: Label
 var mal: Label
@@ -99,6 +100,7 @@ func visa(n: int) -> void:
 	var a: Dictionary = tb.atlas
 	punkter = []
 	coastal_details = false
+	yard_details = false
 	bank_details = false
 	match blad:
 		Blad.HEM:
@@ -177,7 +179,15 @@ func _bygg_lista() -> void:
 			if i >= 3 * kust.size():
 				var j := i - 3 * kust.size()
 				var chart: Array = spel.tabeller.atlas.chart_details
-				nr = int(chart[j][3] if j < chart.size() else spel.tabeller.atlas.banks[j - chart.size()][3])
+				var banks: Array = spel.tabeller.atlas.banks
+				if j < chart.size():
+					nr = int(chart[j][3])
+				elif j < chart.size() + banks.size():
+					nr = int(banks[j - chart.size()][3])
+				else:
+					nr = j - chart.size() - banks.size()
+					var yard: Dictionary = spel.tabeller.atlas.yards[nr]
+					b.tooltip_text += " · " + yard.mount + "\n" + yard.people + " · " + yard.hall
 			b.tooltip_text += " · " + kust[nr][2]
 		if punkt.size() > 2:
 			b.tooltip_text += " · " + Text.t("kart_hojd", [roundi(punkt[2])])
@@ -305,7 +315,8 @@ func _begransa() -> void:
 	bredd = clampf(bredd, 320.0, BREDD[blad])
 	var maxmitt: Vector2 = Vector2.ONE * (BREDD[blad] - bredd) * 0.5
 	mitt = mitt.clamp(-maxmitt, maxmitt)
-	if blad == Blad.KUST and (coastal_details != (bredd <= 2400.0) or bank_details != (bredd <= 1200.0)):
+	if blad == Blad.KUST and (coastal_details != (bredd <= 2400.0) or bank_details != (bredd <= 1200.0) or yard_details != (bredd <= 640.0)):
+		yard_details = bredd <= 640.0
 		bank_details = bredd <= 1200.0
 		coastal_details = bredd <= 2400.0
 		pekad = -1
@@ -317,6 +328,10 @@ func _begransa() -> void:
 		if bank_details:
 			for bank: Array in spel.tabeller.atlas.banks:
 				punkter.append([bank[0], bank[1], bank[2]])
+		if yard_details:
+			for yard: Dictionary in spel.tabeller.atlas.yards:
+				var p: Vector3 = yard.site
+				punkter.append([yard.name, Vector2(p.x,p.z), p.y])
 		_bygg_lista()
 	if blad == Blad.OAR:
 		_isle_key()

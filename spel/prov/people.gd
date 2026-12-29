@@ -112,7 +112,14 @@ func _ready() -> void:
 	await get_tree().process_frame
 	krav("Back to journal", menu.skarm == "flikar" and menu.flik == "journal")
 	mara.aktiv = false
-	for nr in 42:
+	# textprov checks the last voice against native jobs. Include every row
+	# through that voice here so gaps and clipped clues fail by number.
+	var job_count := 5
+	for key: String in Text.T:
+		var suffix := key.trim_prefix("local_")
+		if key.begins_with("local_") and suffix.is_valid_int():
+			job_count = maxi(job_count, suffix.to_int() + 1)
+	for nr in job_count:
 		if nr in [5, 6]: continue
 		var person := iven.duplicate(true)
 		person.merge({"nr":nr, "namn":"Worker %d" % nr, "ort":"Yard %d" % nr, "klar":false}, true)
@@ -122,13 +129,14 @@ func _ready() -> void:
 	await get_tree().process_frame
 	await _press(people)
 	krav("Still know Mara after dropping her job", knapp(Text.t("ar_hitta", [mara.namn])) != null)
-	for nr in 42:
+	for nr in job_count:
 		if nr == 6: continue
-		krav("Voice %d" % nr, _has_line(Text.t("tal_ledare_%d" % nr if nr < 5 else "local_%d" % nr)))
+		var voice := "tal_ledare_%d" % nr if nr < 5 else "local_%d" % nr
+		krav("Voice %d" % nr, Text.T.has(voice) and _has_line(Text.t(voice)))
 	var scroll: ScrollContainer = menu.rot.find_children("*", "ScrollContainer", true, false)[0]
 	var rows: VBoxContainer = scroll.get_meta("lista")
-	krav("One entry per meeting", rows.get_child_count() == 42)
-	for index in [41, 40, 39, 38, 37, 30, 2, 0]:
+	krav("One entry per meeting", rows.get_child_count() == job_count)
+	for index in range(rows.get_child_count() - 1, -1, -1):
 		var row: Control = rows.get_child(index)
 		var button: Button = row.find_children("*", "Button", true, false)[0]
 		button.grab_focus()

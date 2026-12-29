@@ -7,6 +7,7 @@ use karna::strid::{Part, Zon, zon};
 use karna::varld::*;
 use karna::{Vec2, Vec3, vec2, vec3};
 use std::sync::Arc;
+pub(crate) mod firebox;
 mod island_neighbours;
 pub(crate) mod islands;
 pub(crate) use roads::casting_voice;
@@ -64,6 +65,8 @@ pub fn befolkning(c: Cell) -> Vec<Bo> {
         roads::wild::populate(c, &mut homes);
         roads::commons::keep_streets_safe(c, &mut homes);
         island_neighbours::populate(c, &mut homes);
+    } else if c.rum == 0 && c.under {
+        firebox::populate(c, &mut homes);
     }
     homes
 }
@@ -155,6 +158,7 @@ pub fn ny_bo(s: &Sim, b: &Bo) -> Varelse {
     e.yaw = (b.id % 628) as f32 / 100.0;
     islands::resume(&mut e, s.tid);
     roads::resume(s, &mut e);
+    if e.id == firebox::WIDOW { firebox::resume(s, &mut e); }
     e
 }
 #[cfg(test)]

@@ -620,7 +620,7 @@ fn katalog() -> Vec<Arbete> {
         crate::varld::cell_west_resident(1),
         "The last warm place",
         "Iris keeps the rack in the hollow. We take dry loads up here. Have you met her? Bring one piece of deepglow for the night lamp. The watch at the end of the road has the old rescue markers. They counted the loads in both directions.",
-        "One more shift. Leave the old markers alone; the little lamps are for us, not the dead.",
+        "One more shift. See those three lamps below the rim? They lead to our first firebox. Take water. The Bellows Widow still tends that flame.",
         vec![Bevittna(Motte(42)), Lamna(Sak::Djupglod, 1)],
         31, Sak::Malm,
     );

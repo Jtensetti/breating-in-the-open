@@ -44,6 +44,7 @@ pub(super) fn relief(q: Vec2, rim: f32) -> f32 {
         + 12. * hill(111., 213., 42., 38.);
     let land =
         (38. * rise + (scarp + orchard + beach) * (0.94 + grain * 0.13)) * mjuk(0., 32., rim);
+    let land = quarry(q, land, rim);
     // A surviving northern ridge marks the old inspection road from afar.
     let crown = 19. * hill(111., -201., 39., 27.) * mjuk(0., 32., rim);
     // Two inspection houses sit on separate benches on the steep descent.
@@ -74,6 +75,42 @@ pub(super) const PRESS: [Vec2; 7] = [
     vec2(-182., -3.),
     vec2(-223., 10.),
 ];
+
+// Stone for the press weights used to come down through the cleft. The
+// empty carts took the longer road over the shoulder to stay out of its way.
+pub(super) const CUT: [Vec2; 4] = [
+    PRESS[4],
+    vec2(-132., -35.),
+    vec2(-132., -67.),
+    vec2(-132., -108.),
+];
+pub(super) const CART: [Vec2; 6] = [
+    CUT[1],
+    vec2(-163., -37.),
+    vec2(-178., -58.),
+    vec2(-176., -78.),
+    vec2(-155., -102.),
+    CUT[3],
+];
+const WEST: Vec2 = vec2(-151., -65.);
+const EAST_FACE: Vec2 = vec2(-113., -72.);
+
+fn quarry(q: Vec2, land: f32, rim: f32) -> f32 {
+    if !(-209. ..-85.).contains(&q.x) || !(-139. ..-15.).contains(&q.y) {
+        return land;
+    }
+    let apron = mjuk(-209., -182., q.x) * mjuk(-85., -108., q.x)
+        * mjuk(-139., -111., q.y) * mjuk(-15., -37., q.y) * mjuk(0., 32., rim);
+    let shoulder = mjuk(-132., -171., q.x) * mjuk(-21., -67., q.y) * mjuk(-109., -71., q.y);
+    let track = 17. * mjuk(-17., -104., q.y) + 13. * shoulder;
+    // The quarriers left a pair of tall buttresses carrying the survey
+    // stones. Keep their tops flat enough to land on from the air.
+    let face = |center: Vec2, size: Vec2| mjuk(1., 0.33, ((q - center) / size).length());
+    let west = lerp(track, 55., face(WEST, vec2(16., 21.)));
+    let bench = lerp(west, 47., face(EAST_FACE, vec2(15., 24.)));
+    lerp(land, bench, apron)
+}
+
 pub(super) const CLOTH: [Vec2; 8] = [
     Vec2::ZERO,
     vec2(15., -12.),
@@ -145,7 +182,9 @@ pub(super) const HEADLAND: [Vec2; 7] = [
 ];
 
 pub(super) fn surface(q: Vec2, height: f32) -> Mark {
-    let track = [&PRESS[..], &CLOTH, &EAST, &RETURN, &COMMON, &WATCH, &RIDGE, &HEADLAND]
+    let track = [
+        &PRESS[..], &CLOTH, &EAST, &RETURN, &COMMON, &WATCH, &RIDGE, &HEADLAND, &CUT, &CART,
+    ]
         .iter()
         .any(|line| line.windows(2).any(|p| segavst(q, p[0], p[1]) < 2.75));
     if track || segavst(q, Vec2::ZERO, vec2(38., 205.4)) < 3. || height > 58. {
@@ -327,6 +366,18 @@ pub(super) fn lots(i: usize, mut put: impl FnMut(Objekt, f32, f32, f32)) {
         (Dod, 120., 208., 1.1),
         (Dod, 100., 201., 0.85),
         (Glodlok, 84., 200., 1.2),
+        // The quarry was surveyed last. Append after every old harvest slot.
+        (Sten, -132., -109.75, 0.95),
+        (Sten, -137., -113., 1.6),
+        (Sten, -142., -110., 1.1),
+        (Obelisk, WEST.x, WEST.y, 1.7),
+        (Obelisk, EAST_FACE.x, EAST_FACE.y, 0.78),
+        (Obelisk, -138., -42., 0.57),
+        (Obelisk, -126., -42., 1.1),
+        (Lov, -184., -63., 1.4),
+        (Lov, -187., -69., 1.),
+        (Lov, -181., -81., 1.6),
+        (Lov, -161., -87., 0.96),
     ] {
         put(sort, x, z, scale);
     }

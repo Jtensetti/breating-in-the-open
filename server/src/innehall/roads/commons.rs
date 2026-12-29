@@ -5,6 +5,15 @@ use super::*;
 const STREET: usize = 3760;
 const HOME: usize = 3784;
 const TRACK: usize = 3800;
+pub(super) const FOLD: usize = 3820;
+const OUTCROP: usize = 3840;
+// Sites surveyed behind the halls in the ward's local axes. Beamers look
+// down from the ice and glass ridges, Bellowers stay on the low banks.
+const BEATS: [(f32,f32); 12] = [
+    (-108.,-87.), (128.,-46.), (157.,-78.), (84.,-125.),
+    (-161.,-115.), (128.,-46.), (-161.,-59.), (-108.,-87.),
+    (68.,-166.), (-128.,-43.), (-108.,-87.), (155.,-137.),
+];
 const TRACK_END: usize = TRACK + 12;
 
 pub(super) fn extend(a: &mut Atlas) {
@@ -18,6 +27,9 @@ pub(super) fn extend(a: &mut Atlas) {
     }
     for ward in wards::all() {
         let i = ward.index;
+        a.stop(FOLD + i, flat(ward.yard()), ward.right, i, Work::Fold);
+        let (x,z) = BEATS[i];
+        a.stop(OUTCROP + i, flat(ward.point(x,z)), ward.back, i, Work::Hunt);
         let centre = flat(ward.point(0., 0.));
         let approach = flat(ward.point(0., 32.));
         let along = approach - centre;
@@ -41,7 +53,7 @@ pub(super) fn street(key: usize) -> bool {
 }
 
 pub(super) fn hunts(key: usize) -> bool {
-    (TRACK..TRACK_END).contains(&key)
+    (TRACK..TRACK_END).contains(&key) || (OUTCROP..OUTCROP + BEATS.len()).contains(&key)
 }
 
 pub(super) fn speaker(key: usize, slot: u64) -> Option<(usize, usize)> {
@@ -65,9 +77,10 @@ pub(in crate::innehall) fn keep_streets_safe(c: Cell, homes: &mut Vec<Bo>) {
     let middle = vec2(c.x as f32 + 0.5, c.z as f32 + 0.5) * CELL;
     for ward in wards::all() {
         let centre = ward.centre;
-        if centre.distance_squared(middle) < (100. + CELL).powi(2) {
+        if centre.distance_squared(middle) < (156. + CELL).powi(2) {
             homes.retain(|b| b.sort.def().lag != Lag::Kvav
-                || flat(b.pos).distance_squared(centre) >= 100. * 100.);
+                || (flat(b.pos).distance_squared(centre) >= 100. * 100.
+                    && flat(b.pos).distance_squared(flat(ward.yard())) > 45. * 45.));
         }
     }
 }
@@ -184,4 +197,52 @@ fn starting_villages_have_an_open_square_and_two_different_rounds() {
         }
     }
     assert_eq!(keys.len(), 12);
+}
+
+#[test]
+fn every_yard_has_a_speaker_and_local_grazers_on_separate_rounds() {
+    use std::collections::HashSet;
+    let mut names = HashSet::new();
+    let mut misses = Vec::new();
+    for w in wards::all() {
+        let d = wards::district(w.index);
+        let key = FOLD + w.index;
+        let site = &atlas().sites[&key];
+        let pack = &atlas().sites[&(OUTCROP+w.index)];
+        assert!(pack.rounds().len() >= 2, "{}",w.name);
+        for &(slot,r) in pack.rounds() {
+            let hunter = ROAD | ((OUTCROP + w.index) as u64) << 4 | slot as u64;
+            let c = Cell::vid(0, r.start);
+            let residents = befolkning(c);
+            let b = residents.iter().find(|b|b.id==hunter).unwrap();
+            assert_eq!(b.sort.def().lag,Lag::Kvav);
+            assert!(r.nearest(flat(w.yard())).distance(flat(w.yard())) > 110.);
+            assert!(r.nearest(w.centre).distance(w.centre) > 100.);
+            println!("{} {:?} patrol from {:?}", w.name, r.sort, r.start);
+        }
+        if site.rounds().len() != 3 { misses.push(d.yard); }
+        for &(slot,r) in site.rounds() {
+            let id = ROAD | (key as u64) << 4 | slot as u64;
+            let c = Cell::vid(0, r.start);
+            let residents = befolkning(c);
+            assert_eq!(residents.iter().filter(|b| b.id==id).count(),1);
+            let b = residents.iter().find(|b|b.id==id).unwrap();
+            assert!(b.folk.is_none());
+            if slot == 0 {
+                assert_eq!(b.sort,Folk);
+                let (name,key)=casting_voice(id,None).unwrap();
+                assert!(names.insert(name));
+                assert_eq!(key,d.saying);
+                assert!(include_str!("../../../../spel/skript/text.gd").contains(&format!(r#""{key}":"#)));
+            } else {
+                assert_eq!(b.sort,d.mount);
+                assert!(b.sort.def().rid.unwrap().tam);
+            }
+            for p in [r.start,r.end] {
+                assert!(w.screen().avst(p.x,p.z).0 > b.sort.def().r+0.5);
+            }
+        }
+    }
+    assert!(misses.is_empty(),"Missing yard routes: {misses:?}");
+    assert_eq!(names.len(),YTTRE.len());
 }

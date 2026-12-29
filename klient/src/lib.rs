@@ -75,7 +75,7 @@ struct Tillagg;
 unsafe impl ExtensionLibrary for Tillagg {}
 
 pub const FOLKFARG: [u32; 5] = [0xd9502e, 0x2f93b8, 0x8fb4f0, 0x9a62d0, 0xc9a24a];
-struct Visad { pos: Vec3, yaw: f32, fas: f32, gang: f32, traffad: f32, stor: bool, arbete: f32, bruk: bool, redskap: u8, slag: f32, sista_attack: Option<usize>, dold: bool }
+struct Visad { pos: Vec3, yaw: f32, fas: f32, gang: f32, traffad: f32, stor: bool, arbete: f32, bruk: bool, redskap: u8, slag: f32, sista_attack: Option<usize>, dold: bool, wardrobe: Option<(u32, f32)> }
 struct Bricka { lod: u8, rot: Gd<Node3D>, obj: Vec<Obj>, dirty: bool }
 #[derive(GodotClass)]
 #[class(base = Node3D)]
@@ -730,7 +730,7 @@ impl Varldsvy {
         let mut raid = Vec::new();
         for id in ids {
             let g = &s.andra[&id]; let so = g.ser.sort; let mal = g.r.pos + g.fart.clamp_length_max(if g.r.lage() == Lage::Glid { 54. } else { 26. }) * nu_ms(g);
-            let v = self.visade.entry(id).or_insert(Visad { pos: g.r.pos, yaw: g.r.yaw, fas: (id % 628) as f32 / 100.0, gang: 0.0, traffad: -1.0, stor: g.ser.sort.boss(), arbete: 0., bruk: false, redskap: 0, slag: 0.0, sista_attack: None, dold: false });
+            let v = self.visade.entry(id).or_insert(Visad { pos: g.r.pos, yaw: g.r.yaw, fas: (id % 628) as f32 / 100.0, gang: 0.0, traffad: -1.0, stor: g.ser.sort.boss(), arbete: 0., bruk: false, redskap: 0, slag: 0.0, sista_attack: None, dold: false, wardrobe: None });
             let forra = v.pos;
             if v.pos.distance(mal) > 7.0 { v.pos = mal; } else { v.pos += (mal - v.pos) * (1.0 - (-dt * 14.0).exp()); }
             // A nearby resident turns towards the traveller. This only changes the local pose.
@@ -774,13 +774,15 @@ impl Varldsvy {
             let val = matches!(so, Sort::Spelare | Sort::Foljare).then_some((verktyg, hand == 7.));
             if g.ser.rider.is_some() { pose = 8.0; }
             let (p, yaw, fas, gang, dold) = (v.pos, v.yaw, v.fas, v.gang, v.dold); let egen = pose + prog.clamp(0.0, 0.97); let fl = fl + 64.0 * hand; let hp = g.r.hp;
+            let folk = match g.ser.lag { Lag::Folk(f) => f as usize, _ => 4 };
+            // Sample a neutral road crew's district once, never mid-stride.
+            let wardrobe = (so == Sort::Folk).then(|| *v.wardrobe.get_or_insert_with(|| kit::bybo(id, folk, g.r.pos)));
             if let Some(form) = raid_attack {
                 // Place the strike at the reported position, independent of body interpolation.
                 self.warn_raid(s, so, (form, g.r.pos, g.r.yaw, prog), &mut raid);
             }
             if dold || (hp <= 0.0 && !orrek && !matches!(so, Sort::Spelare | Sort::Foljare)) { continue; }
             n += 1;
-            let folk = match g.ser.lag { Lag::Folk(f) => f as usize, _ => 4 };
             let (dr, va, ri) = (g.ser.drakt, g.ser.vapen, g.ser.rider);
             let vild = matches!(so.def().lag, Lag::Vild);
             let bar = s.back.as_ref().is_some_and(|b| b.bar_sten(id));
@@ -796,8 +798,8 @@ impl Varldsvy {
                     self.grupp(lod + key).lagg(p, yaw, langd, [1., 1., 1., (id % 89) as f32 / 89.], [fas, gang, egen, fl]);
                 }
                 Sort::Ledare => self.person(id, p, yaw, folk, Sak::rustning([0, 3, 2, 1, 1, 1][folk.min(5)], 0, 2).0, Sak::rustning([0, 3, 2, 1, 1, 1][folk.min(5)], 1, 1).0, egen, fas, gang, fl, lage, None, None, false, None),
-                Sort::Folk => {
-                    let (key, langd) = kit::bybo(id); let f = farg(FOLKFARG[folk.min(4)]);
+                Sort::Folk if let Some((key, langd)) = wardrobe => {
+                    let f = farg(FOLKFARG[folk.min(4)]);
                     let slump = (id.wrapping_mul(0x9E3779B97F4A7C15) >> 40) as f32 / 16777216.0;
                     let lod = if self.fjarr(p) == 2000 { 2000 } else { 0 };
                     self.grupp(lod + key).lagg(p, yaw, langd, [f[0], f[1], f[2], slump], [fas, gang, egen, fl]);
@@ -810,7 +812,7 @@ impl Varldsvy {
         // Jag själv
         if s.har {
             let j = self.jag; let p = mitt; let v = vec2(j.kropp.vel.x, j.kropp.vel.z).length(); let lage = j.kropp.lage;
-            let u = self.visade.entry(s.id).or_insert(Visad { pos: p, yaw: j.kropp.yaw, fas: 0.0, gang: 0.0, traffad: -1.0, stor: false, arbete: 0., bruk: false, redskap: 0, slag: 0.0, sista_attack: None, dold: false });
+            let u = self.visade.entry(s.id).or_insert(Visad { pos: p, yaw: j.kropp.yaw, fas: 0.0, gang: 0.0, traffad: -1.0, stor: false, arbete: 0., bruk: false, redskap: 0, slag: 0.0, sista_attack: None, dold: false, wardrobe: None });
             u.pos = p; let mal = if self.sista_ind.knappar & (knapp::PARERA | knapp::BRUKA) != 0 || u.slag > 0.0 { self.sista_ind.yaw } else { j.kropp.yaw };
             let dy = (mal - u.yaw + std::f32::consts::PI).rem_euclid(std::f32::consts::TAU) - std::f32::consts::PI;
             if !u.bruk || u.arbete <= 0. { u.yaw += dy * (1.0 - (-dt * 18.0).exp()); }
@@ -1003,6 +1005,20 @@ fn kartografi() -> VarDictionary {
         varray![name, Vector2::new(p.x, p.y), radius, YTTRE[4].land].to_variant()
     }).collect();
     let xy = |p:Vec3| Vector2::new(p.x,p.z);
+    let loom = OAR[179];
+    let shelf = vec2(-132., -104.);
+    let ledge = vec3(loom.0 + shelf.x, loom.2 + o_relief(179,shelf), loom.1 + shelf.y);
+    let yards: VarArray = wards::all().iter().map(|w| {
+        let d = wards::district(w.index);
+        let h = w.screen();
+        let p = w.yard();
+        vdict! {
+            "name" => d.yard, "site" => v3(p), "back" => Vector2::new(w.back.x,w.back.y),
+            "height" => h.y1-p.y, "screen" => format!("{:?}", d.screen),
+            "mount" => d.mount.def().namn[1], "flock" => format!("{:?}", d.flock),
+            "people" => REGION[d.people as usize].folk[1], "hall" => wards::estates()[w.index][0].name(),
+        }.to_variant()
+    }).collect();
     let ward_centres: VarArray = wards::all().iter().map(|w|v3(w.point(0.,0.)).to_variant()).collect();
     let estates:VarArray=wards::estates().iter().map(|lots|{
         let cluster:VarArray=lots.iter().map(|l|{
@@ -1042,7 +1058,8 @@ fn kartografi() -> VarDictionary {
     }).collect();
     let waterlines: VarArray = rivers::all().iter().map(|r| {
         let course: VarArray = r.nodes.iter().map(|p|v3(*p).to_variant()).collect();
-        varray![r.index as i32,&course].to_variant()
+        let times = PackedFloat32Array::from(r.drift_times().as_slice());
+        varray![r.index as i32,&course,&times].to_variant()
     }).collect();
     let deep: VarArray = karna::varld::deep_sites().iter().map(|site| {
         varray![site.name, Vector2::new(site.landmark.x, site.landmark.z), site.landmark.y].to_variant()
@@ -1060,7 +1077,7 @@ fn kartografi() -> VarDictionary {
     // Source shelter and combat boundaries from the same rules as the server.
     vdict! {
         "reach_places" => &places, "ward_centres" => &ward_centres, "estates" => &estates,
-        "banks" => &banks, "waterlines" => &waterlines,
+        "banks" => &banks, "waterlines" => &waterlines, "yards" => &yards, "loom_shelf" => v3(ledge),
         "crossings" => &crossings, "chart_details" => &details, "streams" => &streams,
         "shoal" => v3(pool), "sounder" => v3(inkwell::sounder()), "reef_roots" => &roots, "ford_marks" => &marks,
         "kust" => &kust, "oar" => &oar, "leder" => &leder, "deep_sites" => &deep, "regional_lifts" => &lifts,

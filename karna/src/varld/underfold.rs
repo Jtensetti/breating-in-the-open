@@ -209,6 +209,28 @@ const CELL_WEST_CROSS: [Vec2; 4] = [
     vec2(-460., 0.),
 ];
 
+// Three lamps lead off the rescue road to the kiln's first firebox.
+// The furnace and its broken flue face an open fighting floor. Neither
+// the guards' crossing nor the timber carts need to enter that floor.
+const FIREBOX: Vec2 = vec2(-280., -62.);
+const FIREBOX_TRACK: [Vec2; 4] = [
+    CELL_WEST_RIM[4], vec2(-275., -123.), vec2(-271., -96.), FIREBOX,
+];
+const FIREBOX_WORKS: &[Piece] = &[
+    (Glodlok, -267., -146., 1.6),
+    (Glodlok, -282., -121., 1.4),
+    (Glodlok, -264., -97., 1.1),
+    (Smedja, -256., -58., 1.35),
+    (Mur, -270., -40., 1.4),
+    (Mur, -278., -41., 1.2),
+    (Obelisk, -287., -42., 2.4),
+];
+
+pub fn cell_west_firebox() -> Vec3 {
+    static HOME: OnceLock<Vec3> = OnceLock::new();
+    *HOME.get_or_init(|| ground(cell_west_position(FIREBOX), true))
+}
+
 const CELL_WEST_WORKS: &[Piece] = &[
     (Obelisk, -478., -13., 4.4),
     (Obelisk, -467., 45., 3.6),
@@ -265,15 +287,19 @@ const CELL_WEST_WORKS: &[Piece] = &[
 ];
 fn cell_west_distance(q: Vec2) -> f32 {
     CELL_WEST_RIM.windows(2).chain(CELL_WEST_LOWER.windows(2))
-        .chain(CELL_WEST_CROSS.windows(2))
+        .chain(CELL_WEST_CROSS.windows(2)).chain(FIREBOX_TRACK.windows(2))
         .map(|w| super::segavst(q, w[0], w[1])).fold(f32::INFINITY, f32::min)
 }
 fn cell_west_yards(q: Vec2) -> f32 {
+    // A smaller floor than the working yards, with the same graded apron.
     q.distance(vec2(-224., 55.)).min(q.distance(vec2(-335., 49.)))
+        .min(q.distance(FIREBOX) + 16.)
 }
+// Include both junctions with the old lamp road. The grade still begins
+// eight metres west of the centre line, leaving the harbour unchanged.
 fn cell_west_local(p: Vec2) -> Option<Vec2> {
     let q = local(p, PORTS[5]);
-    ((-530. ..-8.).contains(&q.x) && (-215. ..225.).contains(&q.y)).then_some(q)
+    ((-530. ..1.).contains(&q.x) && (-215. ..225.).contains(&q.y)).then_some(q)
 }
 fn cell_west_weight(q: Vec2) -> f32 {
     use crate::brus::mjuk;
@@ -291,12 +317,16 @@ fn cell_west_grade(p: Vec2, original: f32, base: f32) -> f32 {
     // Keep an irregular surrounding hillside; never replace the whole cave.
     original + (target - original) * cell_west_weight(q) * (0.45 + 0.55 * cut)
 }
+// Include the grazing shelf in both the save footprint and vegetation mask.
+fn cell_west_pasture(q: Vec2) -> bool {
+    super::segavst(q, vec2(-130., -18.), vec2(-158., -18.)) < 12.
+}
 fn cell_west_recovery(p: Vec2) -> bool {
-    cell_west_local(p).is_some_and(|q| cell_west_distance(q) < 40. || cell_west_yards(q) < 60.)
+    cell_west_local(p).is_some_and(|q| cell_west_distance(q) < 40. || cell_west_yards(q) < 60. || cell_west_pasture(q))
 }
 fn cell_west_clear(p: Vec2) -> bool {
     cell_west_local(p).is_some_and(|q| cell_west_distance(q) < 8. || cell_west_yards(q) < 48.
-        || super::segavst(q, vec2(-130., -18.), vec2(-158., -18.)) < 12.)
+        || cell_west_pasture(q))
 }
 fn cell_west_position(q: Vec2) -> Vec2 {
     let port = YTTRE[PORTS[5]];
@@ -627,6 +657,9 @@ pub(super) fn add_to(objects: &mut Vec<(bool, Obj)>) {
             for (n, &(kind, x, z, scale)) in CELL_WEST_WORKS.iter().enumerate() {
                 place(0x400 + n as u32, kind, cell_west_position(vec2(x,z)), scale, true, yaw);
             }
+            for (n, &(kind, x, z, scale)) in FIREBOX_WORKS.iter().enumerate() {
+                place(0x460 + n as u32, kind, cell_west_position(vec2(x,z)), scale, true, yaw);
+            }
             for (n, &(kind, x, z, scale)) in CELL_TERRACES.iter().enumerate() {
                 place(0x2a0 + n as u32, kind, centre + side * x + forward * z,
                       scale, true, yaw);
@@ -645,6 +678,43 @@ pub(super) fn add_to(objects: &mut Vec<(bool, Obj)>) {
         place(480, kind, centre + side * 13., scale, false, yaw);
         place(481, Sten, centre + side * 19. + forward * 5., 1.2, false, yaw);
         place(482, Glodlok, centre - side * 8., 0.9, false, yaw);
+    }
+}
+
+// Keep the same body at each turn, including the reversal at the far end.
+// This tests both approaches to the joins and any fixed or procedural blockers.
+#[cfg(test)]
+fn retrace_road(site: &str, path: &[Vec2], position: impl Fn(Vec2) -> Vec2) {
+    use crate::{DT, HZ, instans::Rum, kropp::{Indata, Kropp, Lage, MANNISKA, Omgivning, steg}};
+    let world = super::Varld::ny();
+    let mut env = Omgivning {
+        varld: &world, rum: &Rum::Varld, tid: 0., extra: &[],
+        falt: &|_, _| None, borta: &|_| false,
+    };
+    let p = position(path[0]);
+    let mut body = Kropp {
+        pos: vec3(p.x, world.hojd(p.x, p.y, true), p.y),
+        ork: MANNISKA.maxork,
+        ..Default::default()
+    };
+    for &q in path.iter().skip(1).chain(path.iter().rev().skip(1)) {
+        let target = position(q);
+        let distance = target.distance(vec2(body.pos.x, body.pos.z));
+        let ticks = ((distance / MANNISKA.ga + 3.) * HZ as f32).ceil() as usize;
+        for _ in 0..ticks {
+            let at = vec2(body.pos.x, body.pos.z);
+            let d = target - at;
+            if d.length() < 0.45 { break; }
+            let input = Indata { dir: d.normalize(), ..Default::default() };
+            steg(&mut body, &MANNISKA, &input, &env, false, DT);
+            env.tid += f64::from(DT);
+            assert_eq!(body.lage, Lage::Mark, "{site} lost footing at {:?} toward {q}", body.pos);
+            assert!(env.vatten(body.pos) < body.pos.y, "{site} wet at {:?} toward {q}", body.pos);
+            let p = vec2(body.pos.x, body.pos.z);
+            assert_eq!(deep_yard(p).map(|s| s.name), Some(site), "uncovered at {p} toward {q}");
+        }
+        assert!(target.distance(vec2(body.pos.x, body.pos.z)) < 0.45,
+            "{site} blocked at {:?} toward {q}", body.pos);
     }
 }
 
@@ -679,6 +749,41 @@ mod tests {
     }
 
     #[test]
+    fn firebox_is_reachable_without_blocking_the_rescue_roads() {
+        retrace_road("The Long Cell", &FIREBOX_TRACK, cell_west_position);
+        let at = cell_west_firebox();
+        let q = local(vec2(at.x, at.z), PORTS[5]);
+        // Even at the ends of the idle beat the entire bypass lies
+        // outside the normal sight radius, including the two junctions.
+        for road in [&CELL_WEST_RIM[..], &CELL_WEST_LOWER[..], &CELL_WEST_CROSS[..]] {
+            for pair in road.windows(2) {
+                let d = super::super::segavst(q, pair[0], pair[1]);
+                assert!(d > crate::data::Sort::Glodfodd.def().syn + 6.);
+            }
+        }
+        let world = super::super::Varld::ny();
+        assert_eq!(at.y, world.hojd(at.x, at.z, true));
+        world.objekt_nara(at, 26., |o| {
+            if let Some(h) = o.hinder() {
+                assert!(h.avst(at.x, at.z).0 > 15., "obstruction at {:?}", o.pos);
+            }
+        });
+    }
+
+    #[test]
+    fn retrace_long_cell_rim_haul_road_and_crossing() {
+        for road in [&CELL_WEST_RIM[..], &CELL_WEST_LOWER[..], &CELL_WEST_CROSS[..]] {
+            retrace_road("The Long Cell", road, cell_west_position);
+        }
+        // Approach both workers at their actual snapped spawn points.
+        for (i, start) in CELL_WEST_CROSS[..2].iter().enumerate() {
+            let at = cell_west_resident(i);
+            let stop = local(vec2(at.x, at.z), PORTS[5]);
+            retrace_road("The Long Cell", &[*start, stop], cell_west_position);
+        }
+    }
+
+    #[test]
     fn long_cell_west_routes_use_the_same_floor_and_clearance() {
         let w = super::super::Varld::ny();
         for path in [&CELL_WEST_RIM[..], &CELL_WEST_LOWER[..], &CELL_WEST_CROSS[..]] {
@@ -686,7 +791,6 @@ mod tests {
                 let steps = (pair[0].distance(pair[1]) / 2.).ceil() as usize;
                 for i in 0..=steps {
                     let q = pair[0].lerp(pair[1], i as f32 / steps as f32);
-                    if q.x >= -12. { continue; }
                     let p = cell_west_position(q);
                     assert!(super::super::ar_under(w.hojd(p.x,p.y,true)));
                     assert!(cell_west_clear(p));
@@ -699,6 +803,7 @@ mod tests {
         assert!(w.hojd(upper.x,upper.y,true) - low.y > 30.);
         for p in [low, cell_west_resident(1)].into_iter().chain(cell_west_herd()) {
             assert!(super::super::ar_under(p.y));
+            assert_eq!(deep_yard(vec2(p.x, p.z)).map(|s| s.name), Some("The Long Cell"));
         }
     }
 
@@ -786,7 +891,7 @@ mod tests {
         let mut ids: HashSet<_> = old.iter().map(|(_, o)| o.id).collect();
         let mut new = Vec::new();
         add_to(&mut new);
-        assert_eq!(new.len(), 135 + RIB_QUARRY.len() + LID_GLADE.len() + green_lid::LEDGE.len() + CELL_TERRACES.len() + buried_mill::WORKS.len() + silent_span::WORKS.len() + CELL_WEST_WORKS.len());
+        assert_eq!(new.len(), 135 + RIB_QUARRY.len() + LID_GLADE.len() + green_lid::LEDGE.len() + CELL_TERRACES.len() + buried_mill::WORKS.len() + silent_span::WORKS.len() + CELL_WEST_WORKS.len() + FIREBOX_WORKS.len());
         for (below, o) in new {
             assert!(ids.insert(o.id), "Object ID reused: {:?}", o);
             let site = &deep_sites()[((o.id >> 12) & 15) as usize];

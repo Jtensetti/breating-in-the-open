@@ -29,10 +29,22 @@ var _elapsed := 0.0
 var _paint: StandardMaterial3D
 var _pearl: SphereMesh
 var _line: BoxMesh
+var _courses: Array
+var _tracked := -1
+var _drifters: MultiMesh
+var _carrier: Node3D
+var _drift_time := 0.0
+var _last_still := Vector3.INF
+const LEAVES := 40
+# Seed hulls, torn reed and chips of ice. These are surface tracers only.
+const HULL := {1:"b6964e",2:"c78250",4:"efa843",5:"e7b655",8:"ef6935",9:"abc74c",10:"db945d",11:"c4efff"}
 
 func setup(atlas: Dictionary) -> void:
 	for s in sites: _remove(s)
 	sites.clear()
+	_release_course()
+	_last_still = Vector3.INF
+	_courses = atlas.waterlines
 	_paint = StandardMaterial3D.new()
 	_paint.vertex_color_use_as_albedo = true
 	_paint.vertex_color_is_srgb = true
@@ -78,10 +90,78 @@ func _remove(s: Site) -> void:
 		s.fruit = null
 		s.net = null
 
-func step(dt: float, outdoors: bool, p: Vector3, still: bool, marked: bool) -> void:
+func _release_course() -> void:
+	if _carrier:
+		_carrier.hide()
+		_carrier.queue_free()
+		_carrier = null
+		_drifters = null
+	_tracked = -1
+
+# Eight intervals per leg, timed on the server's swimming profile. Follow
+# a particular leaf over cell seams and through the opening under the deck.
+static func afloat(river: Array, t: float) -> Vector3:
+	var course: Array = river[1]
+	var times: PackedFloat32Array = river[2]
+	var i := clampi(times.bsearch(t)-1,0,times.size()-2)
+	var fraction := inverse_lerp(times[i],times[i+1],t)
+	var a: Vector3 = course[i/8]
+	return a.lerp(course[i/8+1],(i%8+fraction)/8.0)
+
+func _follow(outdoors: bool, p: Vector3, now: float) -> void:
+	var nearest := -1
+	if outdoors and p.y < 125.0 and p.y > -90.0 and p.length_squared()>2800.0*2800.0:
+		for n in _courses.size():
+			# River bounding boxes are disjoint at this distance.
+			var course: Array = _courses[n][1]
+			var limit := RELEASE if n==_tracked else RANGE
+			for i in range(1,course.size()):
+				if p.distance_squared_to(Geometry3D.get_closest_point_to_segment(p,course[i-1],course[i])) < limit*limit:
+					nearest = n
+					break
+			if nearest>=0: break
+	if nearest!=_tracked:
+		_release_course()
+		if nearest<0: return
+		_tracked = nearest
+		_carrier = Node3D.new()
+		add_child(_carrier)
+		_carrier.position = _courses[nearest][1][5]
+		_drifters = _batch(_carrier,_pearl,LEAVES*2)
+		var dye := Color(HULL[_courses[nearest][0]])
+		for i in LEAVES:
+			_drifters.set_instance_color(2*i,dye.lightened(0.06*(i%4)))
+			_drifters.set_instance_color(2*i+1,Color("d8f6ea"))
+	if nearest<0: return
+	var river: Array = _courses[nearest]
+	var times: PackedFloat32Array = river[2]
+	var used := 0
+	for i in LEAVES:
+		var t := fposmod(now + times[-1]*(i+0.18*sin(i*2.7))/LEAVES,times[-1])
+		var pos := afloat(river,t)
+		if p.distance_squared_to(pos) > RANGE*RANGE: continue
+		var forward := afloat(river,minf(t+0.5,times[-1]))-afloat(river,maxf(t-0.5,0.0))
+		var axis := Vector3(forward.x,0,forward.z).normalized()
+		var frame := Basis(axis,Vector3.UP,axis.cross(Vector3.UP))
+		var size := clampf(minf(t,times[-1]-t)*0.45,0.001,1.0)
+		var centre := pos+Vector3.UP*0.03-_carrier.position
+		_pose(_drifters,used,Transform3D(frame.scaled_local(Vector3(0.39,0.078,0.18)*size),centre))
+		_pose(_drifters,used+1,Transform3D(frame.scaled_local(Vector3(0.42,0.034,0.06)*size),centre-axis*0.38))
+		used += 2
+	_drifters.visible_instance_count = used
+
+func step(dt: float, outdoors: bool, p: Vector3, still: bool, marked: bool, clock: float = -1.0) -> void:
 	_elapsed += dt
 	var animate := not still and _elapsed >= 1.0 / 24.0
 	if animate: _time += _elapsed
+	if not outdoors:
+		_last_still = Vector3.INF
+		_release_course()
+	elif animate or (still and _last_still.distance_squared_to(p)>4.0):
+		_last_still = p if still else Vector3.INF
+		# Freeze the last visible positions while reduced motion is enabled.
+		if not still: _drift_time = _time if clock<0.0 else clock
+		_follow(outdoors,p,_drift_time)
 	if still or animate: _elapsed = 0.0
 	for s in sites:
 		var d := p.distance_squared_to(s.frame.origin)

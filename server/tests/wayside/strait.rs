@@ -17,7 +17,23 @@ fn save_position(dir: &Fixture) -> Vec3 {
 
 #[test]
 fn swimmer_returns_on_dry_land_without_changing_the_previous_world() {
-    let old = std::env::var_os("VEYR_PRE_STRAIT_SERVER").map(PathBuf::from);
+    let q = strand::islands()[3].centre;
+    let land = vec3(q.x, surface_floor(q.x, q.y), q.y);
+    assert!(land.y > 2.);
+    rehearse("VEYR_PRE_STRAIT_SERVER",vec3(q.x, -0.9, q.y),land);
+}
+
+#[test]
+fn the_previous_salt_pan_reopens_on_the_load_and_can_roll_back() {
+    let w = &karna::varld::wards::all()[3];
+    let old = w.yard();
+    let top = vec3(old.x,w.screen().y1,old.z);
+    assert!(top.y > old.y+1.5);
+    rehearse("VEYR_PRE_YARD_SERVER",old,top);
+}
+
+fn rehearse(previous: &str, before_upgrade: Vec3, land: Vec3) {
+    let old = std::env::var_os(previous).map(PathBuf::from);
     let source = old.clone().unwrap_or_else(server_binary);
     assert!(source.is_absolute() && source.is_file());
     let mut origin = Fixture::new();
@@ -26,14 +42,10 @@ fn swimmer_returns_on_dry_land_without_changing_the_previous_world() {
         let s = server.login(PLAYER);
         (s.id, s.mer.saker.clone())
     };
-    let q = strand::islands()[3].centre;
-    let land = vec3(q.x, surface_floor(q.x, q.y), q.y);
-    assert!(land.y > 2.);
-    let sea = vec3(q.x, -0.9, q.y);
     let file = origin.0.join("wayside.db");
     {
         let db = rusqlite::Connection::open(&file).unwrap();
-        let pos = serde_json::to_string(&sea).unwrap();
+        let pos = serde_json::to_string(&before_upgrade).unwrap();
         assert_eq!(
             db.execute(
                 "UPDATE kar SET data = json_set(data, '$.pos', json(?1)) WHERE id = ?2",
@@ -53,7 +65,7 @@ fn swimmer_returns_on_dry_land_without_changing_the_previous_world() {
     };
     if old.is_some() {
         visit(&origin.launch(None, &source));
-        assert!(save_position(&origin).distance(sea) < 0.35);
+        assert!(save_position(&origin).distance(before_upgrade) < 0.35);
     }
     let mut restored = Fixture::new();
     let dest = restored.0.join("wayside.db");
@@ -67,13 +79,13 @@ fn swimmer_returns_on_dry_land_without_changing_the_previous_world() {
         let p = save_position(&restored);
         assert!(
             p.distance(land) < 0.35,
-            "Rose Salt expected {land:?}, saved {p:?}"
+            "After upgrade expected {land:?}, saved {p:?}"
         );
     }
     restored.audit();
     assert_eq!(std::fs::read(&file).unwrap(), before);
     if old.is_some() {
         visit(&origin.launch(None, &source));
-        assert!(save_position(&origin).distance(sea) < 0.35);
+        assert!(save_position(&origin).distance(before_upgrade) < 0.35);
     }
 }

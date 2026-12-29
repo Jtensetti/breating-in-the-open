@@ -6,6 +6,7 @@ mod moten;
 mod riding;
 use karna::mote::{Mote, Order, Nytt, SLAPPER};
 use crate::ipc::{Bas, Cell, Op};
+use crate::innehall::firebox;
 use karna::brus::Slump;
 use karna::data::*;
 use karna::hjarna::{Hjarna as Tanke, Mal, Sedd, Sinnen, fard};
@@ -203,6 +204,10 @@ impl Sim {
         Sim { holds: HashMap::new(), agare: HashMap::new(), back: None, beror: vec![], spara_nu: vec![], nod, varld: Varld::ny(), utom: Rum::Varld, tid: 0.0, tick: 0, v: vec![], ix: HashMap::new(), spoken: HashMap::new(), syn: vec![], grid: HashMap::new(), hgrid: HashMap::new(), falt: HashMap::new(), falt_nytt: vec![], borta: HashMap::new(), borta_nytt: vec![], rum: HashMap::new(), puffar: vec![], eff: vec![], eff_ut: vec![], hande: vec![], op: vec![], till: vec![], saml: Samhalle::default(), par: Samhalle::default().par, slump: Slump(nod as u64 * 7919 + 3), tankar: HashMap::new(), baser: vec![], dod_till: HashMap::new(), nytt: vec![], nummer: 0 }
     }
     pub fn nytt_id(&mut self) -> u64 { self.nummer += 1; 1 << 62 | (self.nod as u64 & 0xffff) << 40 | (self.slump.nasta() & 0xff) << 32 | self.nummer & 0xffff_ffff }
+    pub(crate) fn can_spawn(&self, id: u64) -> bool {
+        !self.ix.contains_key(&id) && !self.spoken.contains_key(&id)
+            && self.dod_till.get(&id).is_none_or(|end| *end < self.tid)
+    }
     pub fn lagg_till(&mut self, e: Varelse) { if let Some(&i) = self.ix.get(&e.id) { self.v[i] = e; } else { self.ix.insert(e.id, self.v.len()); self.spoken.remove(&e.id); self.v.push(e); } }
     pub fn ta_bort(&mut self, id: u64) -> Option<Varelse> {
         let i = self.ix.remove(&id)?;
@@ -947,7 +952,7 @@ impl Sim {
         self.med(e.rum, k.pos, |o| kropp::steg(&mut k, &fy, &ind, o, last, dt));
         // The slow first step after a grazing stop is not a blocked path.
         if ind.dir != Vec2::ZERO && k.pos.distance(fore) < dt * 0.6 && (self.tick + e.id) % 12 == 0
-            && !crate::innehall::islands::on_round(e) { e.ind.knappar ^= knapp::HOPP; }
+            && e.id != firebox::WIDOW && !crate::innehall::islands::on_round(e) { e.ind.knappar ^= knapp::HOPP; }
         e.k = k;
         if ind.dir != Vec2::ZERO && e.attack.is_none() { e.yaw = k.yaw; }
         if k.pos.y < -80.0 && !ar_under(k.pos.y) { e.k.pos = e.hem; }
@@ -998,6 +1003,7 @@ impl Sim {
                 if x.s.id == e.id || x.s.hp <= 0.0 || x.s.sort.def().fast { return; }
                 let dd = x.s.pos.distance(p);
                 if dd > syn { return; }
+                if e.id == firebox::WIDOW && !firebox::in_range(e, x.s.pos) { return; }
                 let ok = match (e.stat.lag, x.s.stat.lag) {
                     (Lag::Kvav, Lag::Folk(_)) => x.s.sort != Sort::Ledare,
                     (Lag::Folk(_), Lag::Kvav) => d.hjarna == Hjarna::Jagar,
@@ -1037,6 +1043,7 @@ impl Sim {
                 _ => { mal = kand.first().map(|k| (k.1.distance(p), k.1, k.2)); }
             }
         }
+        if e.id == firebox::WIDOW && firebox::watch(self, e, mal.is_some()) { return; }
         if e.st.brand > 0.0 && d.hjarna == Hjarna::Skygg { e.vakt = 4.0; }
         if larm { e.vakt = 14.0; let (_, q, id) = mal.unwrap(); let mut v = vec![]; self.nara(e.rum, p, 26.0, |x| if x.s.sort == Sort::Skuggvakt { v.push(x.s.id); }); for m in v { let mut f = Effekt::ny(m, e); f.hopp = 8; f.knuff = q; f.kraft = -1.0; self.eff.push(f); } self.till.push((id, TillKlient::Sag { nyckel: "upptackt".into(), arg: vec![] })); }
         // Långt hemifrån: vänd om
@@ -1423,7 +1430,11 @@ impl Sim {
         if e.sort.bygge() { self.op.push(Op::ByggeHp { klan: e.stat.klanid, id: e.id, hp: 0.0, av: av.unwrap_or(0) as u32 }); }
         if e.vagn() { self.op.push(Op::VagnSlut { vagn: e.id, av: Some(av.unwrap_or(0)) }); return; }
         if e.sort.bygge() { return; }
-        if e.rum == 0 && e.id >> 63 == 1 { self.dod_till.insert(e.id, self.tid + if e.maxhp > 300.0 { 240.0 } else { 90.0 }); }
+        if e.rum == 0 && e.id >> 63 == 1 {
+            let delay = if e.id == firebox::WIDOW { firebox::COOLDOWN }
+                else if e.maxhp > 300.0 { 240.0 } else { 90.0 };
+            self.dod_till.insert(e.id, self.tid + delay);
+        }
         let grans = e.maxhp * 0.05;
         // Alla som hjälpte till får egna fynd. Då finns inget att bråka om eller stjäla.
         let helpers: Vec<u64> = e.bidrag.iter().filter(|b| b.1 >= grans && b.0 >> 62 == 0).map(|b| b.0).collect();
@@ -1489,7 +1500,7 @@ impl Sim {
 }
 impl Varelse { pub fn vagn(&self) -> bool { self.sort == Sort::Vagn } pub fn cell(&self) -> Cell { Cell::vid(self.rum, self.k.pos) } }
 fn el_tander(el: Option<El>) -> bool { matches!(el, Some(El::Eld | El::Vatten | El::Kold)) }
-fn bossparr(s: Sort) -> u8 { match s { Sort::Isfadern => 0, Sort::Glodfodd => 1, Sort::Slaggfadern => 2, _ => 3 } }
+pub(crate) fn bossparr(s: Sort) -> u8 { match s { Sort::Isfadern => 0, Sort::Glodfodd => 1, Sort::Slaggfadern => 2, _ => 3 } }
 fn knutmaterial(b: u8) -> Material { [IS, GLODKNUT, SLAGG, GNISTKNUT][b as usize & 3] }
 
 /// När så här mycket av måltiden är kvar är första tuggan tagen

@@ -28,6 +28,24 @@ func _ready() -> void:
 	add_child(scene)
 	scene.setup(atlas)
 	check(scene.sites.size() == 17 and scene.get_child_count() == 0, "Streamed sites")
+	for river: Array in atlas.waterlines:
+		var times: PackedFloat32Array = river[2]
+		var nodes: Array = river[1]
+		for j in nodes.size():
+			var p := Waterline.afloat(river,times[j*8])
+			check(p.distance_to(nodes[j])<0.002, "Current missed a bend")
+		var at: Vector3 = nodes[5]
+		scene.step(0.2,true,at,false,false,times[40])
+		var batch := scene._drifters
+		check(batch!=null and batch.visible_instance_count>0,"A live current under the bridge")
+		var prior := scene.read(batch,0)
+		scene.step(0.2,true,at,true,false,times[40]+1.0)
+		check(prior==scene.read(batch,0),"Still water tracers")
+		scene.step(0.2,true,at,false,false,times[40]+1.0)
+		check(prior!=scene.read(batch,0),"Drift resumes")
+		scene.step(0.1,false,at,false,false)
+		await get_tree().process_frame
+		scene.poses.clear()
 	var springs := {}
 	var mouths := {}
 	for s in scene.sites:

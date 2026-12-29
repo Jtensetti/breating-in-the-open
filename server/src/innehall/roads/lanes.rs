@@ -191,7 +191,7 @@ pub(in crate::innehall) fn name(id: u64) -> Option<String> {
         for s in atlas().sites.values() {
             let slots: &[u64] = match s.work {
                 Watch | Market => &[0, 1],
-                Runner | Pair | Relay => &[0],
+                Runner | Pair | Relay | Fold => &[0],
                 Crossing => &[1],
                 _ => &[],
             };

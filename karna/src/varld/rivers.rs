@@ -128,6 +128,24 @@ pub fn all() -> &'static [River] {
     })
 }
 
+impl River {
+    /// Travel time on the channel axis. Integrate the swimming current in
+    /// short sections so spring pools and the tidal fan slow the drift.
+    pub fn drift_times(&self) -> Vec<f32> {
+        let mut elapsed = vec![0.];
+        for pair in self.nodes.windows(2) {
+            let delta = pair[1] - pair[0];
+            let ds = vec2(delta.x,delta.z).length() / 8.;
+            for j in 0..8 {
+                let p = pair[0] + delta * ((j as f32 + 0.5) / 8.);
+                let speed = sample(vec2(p.x,p.z)).expect("water on channel axis").current.length();
+                elapsed.push(elapsed.last().unwrap() + ds / speed);
+            }
+        }
+        elapsed
+    }
+}
+
 fn field(p: Vec2) -> Option<Sample> {
     if p.length_squared() < 2840. * 2840. {
         return None;
@@ -222,6 +240,28 @@ mod tests {
         kropp::{Indata, Kropp, Lage, MANNISKA, Omgivning, steg},
         varld::Varld,
     };
+    #[test]
+    fn drift_follows_the_swimming_current_from_source_to_open_sea() {
+        let world = Varld::ny();
+        for r in all() {
+            let times = r.drift_times();
+            assert_eq!(times.len(),1+8*(r.nodes.len()-1));
+            for (j,pair) in r.nodes.windows(2).enumerate() {
+                let flow = pair[1]-pair[0];
+                assert!(flow.y <= 0.);
+                for k in 0..8 {
+                    let p = pair[0]+flow*((k as f32+0.5)/8.);
+                    let dt = times[8*j+k+1]-times[8*j+k];
+                    let water=sample(vec2(p.x,p.z)).unwrap();
+                    assert!(dt.is_finite() && dt>0.);
+                    assert!((water.level-p.y).abs() < 0.02);
+                    assert!(world.hojd(p.x,p.z,false) < p.y);
+                    assert!((water.current*dt - vec2(flow.x,flow.z)/8.).length() < 0.002);
+                }
+            }
+        }
+    }
+
     #[test]
     fn follow_the_floodplain_on_foot_from_every_spring() {
         let world = Varld::ny();

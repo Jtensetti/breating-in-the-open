@@ -399,6 +399,16 @@ func _draw_air(at: Vector2, bands: int, flying: bool, climb: int) -> void:
 		draw_circle(wing[2], 2.0, LJUS)
 	draw_set_transform(Vector2.ZERO)
 
+# A named world boss signals the approach before the 40 m fight starts.
+# Keep the rescue roads quiet and leave instance introductions unchanged.
+func _boss_title(plate: Dictionary, player: Vector3, mall: int) -> String:
+	var nameplate: String = plate.get("namn", "")
+	if nameplate.is_empty():
+		return spel.tabeller.sorter[plate.sort][Text.EN]
+	if mall < 0 and player.distance_squared_to(plate.pos) > 60.0 * 60.0:
+		return ""
+	return Text.namn(nameplate)
+
 func _draw() -> void:
 	var j: Dictionary = spel.forut
 	if j.is_empty(): return
@@ -411,9 +421,13 @@ func _draw() -> void:
 	var p: Vector3 = spel.varld.pos()
 	# --- Namn över figurer ---
 	boss = {}
+	var boss_title := ""
 	var plates: Array = spel.varld.skyltar(kam.position, 26)
 	for g in plates:
-		if g.boss and (boss.is_empty()): boss = g; continue
+		if g.boss and boss.is_empty():
+			boss_title = _boss_title(g, p, j.mall)
+			if not boss_title.is_empty(): boss = g
+			continue
 		if kam.is_position_behind(g.pos): continue
 		# Låt samma väggar som hejdar kameran också skymma fiendens mätare.
 		if g.fiende and spel.varld.kamera_fri(kam.position, g.pos) < 0.99: continue
@@ -540,7 +554,7 @@ func _draw() -> void:
 	_kompass(Vector2(w / 2, 26), p)
 	if not boss.is_empty():
 		var bb := minf(520, w * 0.5)
-		skriv(Vector2(w / 2, 74), spel.tabeller.sorter[boss.sort][sp], 22, LJUS, titel, 1)
+		skriv(Vector2(w / 2, 74), boss_title, 22, LJUS, titel, 1)
 		ruta(Rect2(w / 2 - bb / 2 - 3, 82, bb + 6, 14)); ruta(Rect2(w / 2 - bb / 2, 85, maxf(bb * boss.hp, 4), 8), Color("ff6a4a") if not boss.pa_kna else Color("7fe8d8"), 4)
 		if boss.sparr >= 0: ikon(Vector2(w / 2 + bb / 2 + 22, 88), 11, boss.sparr, EL[boss.sparr])
 	# --- Platsens namn ---

@@ -60,6 +60,24 @@ fn las_kar(s: &str) -> serde_json::Result<Data> {
             }
         }
     }
+    // A previous save can be under one of the new cargo stacks. Preserve
+    // horizontal position and place the feet on its load-bearing top.
+    if (0. ..125.).contains(&d.pos.y) && p.x.hypot(p.z) > 2840. {
+        let w = &wards::all()[bygd(vec2(p.x,p.z))];
+        let stack = w.screen();
+        if d.pos.y < stack.y1 && stack.avst(p.x,p.z).0 < karna::kropp::MANNISKA.r {
+            d.pos.y = stack.y1;
+        }
+    }
+    // Only the quarry changed on this island. Leave flights below the
+    // island alone. The visible relief and the floor use the same surface.
+    let (x,z,base,_) = OAR[179];
+    if p.y >= base - 0.5 && p.y < base + 56.
+        && (-209. ..-85.).contains(&(p.x-x)) && (-139. ..-15.).contains(&(p.z-z))
+        && let Some(h) = o_hojd(p)
+    {
+        d.pos.y = p.y.max(h);
+    }
     Ok(d)
 }
 
@@ -907,6 +925,28 @@ mod test {
         let mut save = serde_json::to_value(Data { pos: p, ..Default::default() }).unwrap();
         if legacy { save.as_object_mut().unwrap().remove("journal"); }
         las_kar(&save.to_string()).unwrap().pos
+    }
+
+    #[test]
+    fn loaded_yards_and_quarry_recover_only_obstructed_saves() {
+        for legacy in [true,false] {
+            for w in wards::all() {
+                let ground = w.yard();
+                let top = vec3(ground.x,w.screen().y1,ground.z);
+                assert_eq!(reload(ground,legacy),top);
+                assert_eq!(reload(top,legacy),top);
+                let free = ground+Vec3::Y*4.;
+                assert_eq!(reload(free,legacy),free);
+            }
+            let (x,z,y,_) = OAR[179];
+            let cliff = vec3(x-151.,y,z-65.);
+            let landed = reload(cliff,legacy);
+            assert_eq!(landed.y,o_hojd(cliff).unwrap());
+            assert!(landed.y > y+40.);
+            for p in [cliff-Vec3::Y*25.,landed,landed+Vec3::Y*5.] {
+                assert_eq!(reload(p,legacy),p);
+            }
+        }
     }
 
     #[test]

@@ -1,4 +1,4 @@
-//! Thirty-six named craftspeople and twelve villagers in travel clothes.
+//! Named craftspeople, travellers and local work crews.
 //! All share the rig, joints and grips of the role outfits. The trade must
 //! read in the silhouette without colour. Tools are objects in the hand or
 //! on the back. No flame or glow ever appears in an empty hand.
@@ -7,13 +7,17 @@ use crate::bygg::{B, GLOD, HAR, HUD, M4, Nat, RAK, TYG};
 use karna::{Vec3, vec3};
 use std::f32::consts::TAU;
 
+mod underfold;
+mod wards;
+
 /// First key. The villagers follow the craftspeople in the same series.
 pub const FORSTA: u32 = 800;
-pub const BYBOR: u32 = 12;
+const TRAVELLERS: usize = 12;
+const BYBOR: u32 = (TRAVELLERS + wards::COUNT) as u32;
 
 /// Exactly the names in karna::uppdrag, in numerical order from 6.
 /// The second value is the figure's scale. The joints scale with it.
-const NAMN: [(&str, f32); 36] = [
+const NAMN: &[(&str, f32)] = &[
     ("Iven Pike", 1.0),      // carter
     ("Orla Wick", 0.96),     // hearth keeper
     ("Kit Alder", 0.94),     // basket carrier
@@ -50,6 +54,9 @@ const NAMN: [(&str, f32); 36] = [
     ("Neris Plait", 1.04),   // counterweight keeper
     ("Milo Brake", 0.99),    // lamplighter
     ("Hettie Purl", 0.94),   // orchard hand
+    ("Iris Spool", 0.95),    // drying rack keeper
+    ("Silas Flint", 1.07),   // kiln tender
+    ("Nella Gauge", 1.0),    // rim surveyor
 ];
 
 pub fn namngiven(namn: &str) -> Option<(u32, f32)> {
@@ -57,9 +64,9 @@ pub fn namngiven(namn: &str) -> Option<(u32, f32)> {
     Some((FORSTA + i as u32, NAMN[i].1))
 }
 
-/// A villager keeps the same clothes and height for as long as the id lasts.
-pub fn bybo(id: u64) -> (u32, f32) {
-    let nyckel = FORSTA + NAMN.len() as u32 + (id % BYBOR as u64) as u32;
+/// Choose a local work outfit or one of the neutral travel sets.
+pub fn bybo(id: u64, people: usize, arrival: Vec3) -> (u32, f32) {
+    let nyckel = FORSTA + NAMN.len() as u32 + wards::outfit(id, people, arrival) as u32;
     (nyckel, 0.94 + (id / 5 % 11) as f32 * 0.01)
 }
 
@@ -71,8 +78,10 @@ pub fn nat(k: u32, fjarran: bool) -> Option<Nat> {
     };
     if i < NAMN.len() {
         f.hantverkare(i);
-    } else if i < NAMN.len() + BYBOR as usize {
+    } else if i < NAMN.len() + TRAVELLERS {
         f.bybo(i - NAMN.len());
+    } else if i < NAMN.len() + BYBOR as usize {
+        f.local_crew(i - NAMN.len() - TRAVELLERS);
     } else {
         return None;
     }
@@ -196,9 +205,9 @@ impl F {
         self.b.m = M4::ETT;
     }
 
-    fn kropp(&mut self, k: &Kropp) {
+    fn body(&mut self, k: &Kropp) {
         let b = k.bredd;
-        let (hud, har) = if k.blandad { (HUD, HAR) } else { (RAK, RAK) };
+        let hud = if k.blandad { HUD } else { RAK };
         self.bal();
         self.svarv(
             k.rock,
@@ -271,7 +280,11 @@ impl F {
             }
             self.klot(k.hud, hud, g, Vec3::splat(0.048));
         }
+    }
 
+    fn kropp(&mut self, k: &Kropp) {
+        self.body(k);
+        let (hud, har) = if k.blandad { (HUD, HAR) } else { (RAK, RAK) };
         self.huvud();
         self.klot(
             k.hud,
@@ -2137,6 +2150,9 @@ impl F {
             33 => self.weight_keeper(),
             34 => self.lamplighter(),
             35 => self.orchard_hand(),
+            36 => self.rack_keeper(),
+            37 => self.kiln_tender(),
+            38 => self.rim_surveyor(),
             _ => unreachable!("no craftsperson at index {i}"),
         }
     }
@@ -2462,9 +2478,8 @@ mod tests {
 
     #[test]
     fn alla_nya_arbeten_har_en_egen_figur() {
-        let nya: Vec<_> = karna::uppdrag::alla().iter().filter(|a| a.nr >= 6).collect();
-        assert_eq!(nya.len(), NAMN.len());
-        assert_eq!((NAMN.len(), BYBOR), (36, 12));
+        let nya = karna::uppdrag::alla().iter().filter(|a| a.nr >= 6);
+        assert_eq!(TRAVELLERS, 12);
         let mut nycklar = HashSet::new();
         for a in nya {
             let (k, skala) =
@@ -2473,11 +2488,33 @@ mod tests {
             assert!((0.9..1.1).contains(&skala));
             assert!(nycklar.insert(k));
         }
+        assert_eq!(nycklar.len(), NAMN.len(), "craftsperson without a job");
         assert!(namngiven("@ledare_0").is_none());
         assert!(namngiven("Nella Voss").is_none());
-        let bybor: HashSet<_> = (0..BYBOR as u64).map(|id| bybo(id).0).collect();
+        let bybor: HashSet<_> = (0..=karna::varld::REGION.len())
+            .flat_map(|people| (0..BYBOR as u64).map(move |id| bybo(id, people, Vec3::ZERO).0))
+            .collect();
         assert_eq!(bybor.len(), BYBOR as usize);
         assert!(nycklar.is_disjoint(&bybor));
+    }
+
+    #[test]
+    fn underfold_tools_stay_in_the_right_hands_at_both_distances() {
+        for (name, bone, reach) in [
+            ("Iris Spool", 33., 0.8),
+            ("Silas Flint", 34., 0.96),
+            ("Nella Gauge", 33., 1.24),
+        ] {
+            let (key, _) = namngiven(name).unwrap();
+            for distant in [false, true] {
+                let mesh = nat(key, distant).unwrap();
+                let grip = sida(GREPP, if bone == 33. { 1. } else { -1. });
+                assert!(mesh.uv.iter().all(|uv| uv[1] != GLOD));
+                assert!(mesh.p.iter().zip(&mesh.uv).any(|(p, uv)| {
+                    uv[0] == bone && p.distance(grip) > reach
+                }), "{name} lost a tool at distant={distant}");
+            }
+        }
     }
 
     #[test]

@@ -3,6 +3,9 @@
 use super::{Hinder, Vec2, Vec3, YTTRE, lerp, mjuk, vec2, vec3};
 use std::sync::OnceLock;
 
+mod districts;
+pub use districts::{district, District, Flock, Screen};
+
 const NAMES: [&str; 12] = [
     "The Whale Steps",
     "Pennyreed",
@@ -122,7 +125,11 @@ pub(super) fn road_distance(i: usize, p: Vec2) -> f32 {
 pub(super) fn clear(i: usize, p: Vec2, margin: f32) -> bool {
     let w = &all()[i];
     let q = w.local(p);
+    let site = district(i).offset;
+    let entry = vec2(w.lane(site.y - 5.),site.y - 5.);
     q.abs().max_element() < 50. + margin || w.road(q) < 7. + margin
+        || w.edge(q) <= 1. + margin
+        || super::segavst(q,entry,site - vec2(0.,5.)) < 4. + margin
 }
 pub(super) fn relief(i: usize, p: Vec2, old: f32, b: f32, c: f32) -> f32 {
     let w = &all()[i];
@@ -159,7 +166,18 @@ pub(super) fn relief(i: usize, p: Vec2, old: f32, b: f32, c: f32) -> f32 {
         _ => 41. * ridge - 9. * knoll + rock,
     };
     let y = (w.grade(q.y) + street * shoulder).min(116.);
-    lerp(old, y, blend)
+    let shoulder = lerp(old, y, blend);
+    // The short loading terrace follows the road grade at its centre.
+    // Feather the cut into rough ground, leaving the old road intact.
+    let cut = mjuk(10., 0., w.edge(q)) * mjuk(6., 12., dx.abs());
+    let site = district(i).offset;
+    let terrace = lerp(shoulder, w.grade(site.y), cut);
+    let walk = q.y - (site.y - 5.);
+    let side = (q.x - w.lane(q.y)) * site.x.signum();
+    let run = (site.x - w.lane(q.y)).abs();
+    let track = mjuk(8., 2.8, walk.abs()) * mjuk(3., 9., side) * mjuk(7., 1., side - run);
+    let track_height = lerp(w.grade(q.y), w.grade(site.y), mjuk(3., run - 4., side));
+    lerp(terrace, track_height, track)
 }
 
 pub fn obstacles(p: Vec3, r: f32, _absent: &dyn Fn(u32) -> bool, out: &mut Vec<Hinder>) {
@@ -173,6 +191,10 @@ pub fn obstacles(p: Vec3, r: f32, _absent: &dyn Fn(u32) -> bool, out: &mut Vec<H
     let w = &all()[super::bygd(pos)];
     if pos.distance_squared(w.centre) > (168. + r).powi(2) {
         return;
+    }
+    let screen = w.screen();
+    if screen.avst(p.x,p.z).0 < r {
+        out.push(screen);
     }
     if let Some((mid, width, length)) = w.span() {
         let angle = w.right.y.atan2(w.right.x);
@@ -458,6 +480,21 @@ mod tests {
         kropp::{Indata, Kropp, Lage, MANNISKA, Omgivning, steg},
         varld::Varld,
     };
+
+    #[test]
+    fn each_load_breaks_sight_but_leaves_both_ends_open() {
+        use crate::{instans::Rum,kropp::Omgivning,varld::Varld};
+        let world=Varld::ny();
+        let env=Omgivning {varld:&world,rum:&Rum::Varld,tid:0.,extra:&[],falt:&|_,_|None,borta:&|_|false};
+        for w in all() {
+            let at=w.yard()+Vec3::Y;
+            let sight=vec3(w.back.x,0.,w.back.y)*2.1;
+            for x in [-5.,0.,5.] {
+                let p=at+vec3(w.right.x,0.,w.right.y)*x;
+                assert_eq!(env.fri_sikt(p-sight,p+sight), x!=0., "{} at {x}",w.name);
+            }
+        }
+    }
 
     #[test]
     fn every_threshold_is_dry_and_opens_to_a_real_room() {

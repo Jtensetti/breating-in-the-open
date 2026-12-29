@@ -65,6 +65,14 @@ func _ready() -> void:
 	mer.grupp.append([42.0, "Self"])
 	for i in 15:
 		mer.grupp.append([float(i+1), "WWWWWWWWWWWWWW%d" % (i+1)])
+	# Nameplates arrive with positions above the head. Signal a world
+	# encounter before its first attack without warning the bypass.
+	var kiln := {"sort":0, "namn":"The Bellows Widow", "pos":Vector3(56, 6.35, 0)}
+	check(hud._boss_title(kiln, Vector3.ZERO, -1) == kiln.namn, "Named firebox warning before pursuit")
+	kiln.pos.x = 78.0
+	check(hud._boss_title(kiln, Vector3.ZERO, -1).is_empty(), "No firebox bar on the rescue road")
+	check(hud._boss_title(kiln, Vector3.ZERO, 0) == kiln.namn, "Instance range unchanged")
+	check(hud._boss_title({"sort":0}, Vector3.ZERO, 0) == "Guardian", "Unnamed guardian keeps its title")
 	# Put readings behind the camera and in a different order than membership.
 	varld.plates = [
 		{"id":91,"boss":true,"hp":0.5,"sort":0,"pa_kna":false,"sparr":-1,"grupp":false},
@@ -153,4 +161,6 @@ func _ready() -> void:
 	hud.rensa()
 	check(hud.party.rows.is_empty() and hud.party.readings.is_empty(), "No session carryover")
 	print("Party HUD · %d checks, %d failures" % [checks, failures])
+	await Ljud.stoppa()
+	await get_tree().create_timer(0.4).timeout
 	get_tree().quit(1 if failures else 0)

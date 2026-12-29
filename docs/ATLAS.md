@@ -9,6 +9,14 @@ Drag with the left mouse button to pan. Scroll to zoom around the pointer, or us
 - **Isles** shows possible crossings in The High Drift. Zoom in for the updraft arrows. Check the wind before leaving the edge. All 176 islands have names. Hover over one to check its height and the work done there.
 - **Depths** shows the sheltered air around the dock in The Underfold. Beyond the ring, pressure can seal hearts.
 
+## Following a trade inland
+
+Zoom **Coast** in to 640 m or less. Point to a yard on the chart or focus its row for the crew, mount and hall. Pick it to keep your compass bearing when you zoom back out. On foot the load is your landmark. At **Peat Landing** the reed traps stand between the path and the Gullumps. At **The Slack Turn** look for five rope drums on the way to the Court of the High Rope.
+
+![The twelve sea gates and their working landscapes](stage2/ward-atlas.svg)
+
+The plate shows starting locations. The patrols move and a grazing animal can have a rider by the time you arrive. The skin of the land and the strait are schematic. Positions use world metres.
+
 ## Planning a crossing
 
 From Kite’s End, open **M → Isles** and choose **Little Kettle**. The solid copper line goes by way of Dumpling. If you land there, look for Kitto’s burst dumpling and the berries that escaped. **Fit route** shows the whole trip. **My position** brings the chart back to you. Your compass keeps pointing at Little Kettle.

@@ -84,8 +84,11 @@ pub fn deep_water(p: Vec3) -> Option<f32> {
     plane(vec2(p.x, p.z))
 }
 
-const EAST_RIM: [Vec2; 11] = [
+// Turn inside the old gallery’s mushroom and broken marker, then out
+// between them. The original straight cuts passed through both colliders.
+const EAST_RIM: [Vec2; 13] = [
     vec2(85., -16.),
+    vec2(96., -13.),
     vec2(105., -35.),
     vec2(140., -65.),
     vec2(185., -70.),
@@ -95,6 +98,7 @@ const EAST_RIM: [Vec2; 11] = [
     vec2(185., 70.),
     vec2(140., 64.),
     vec2(105., 36.),
+    vec2(96., 13.),
     vec2(85., 16.),
 ];
 const EAST_CUT: [Vec2; 5] = [
@@ -117,10 +121,10 @@ fn east_distance(q: Vec2) -> f32 {
 }
 fn east_yard(q: Vec2) -> f32 { q.distance(vec2(193., 0.)) }
 fn east_extent(q: Vec2) -> bool {
-    (90. ..290.).contains(&q.x) && q.y.abs() < 115.
+    (80. ..290.).contains(&q.x) && q.y.abs() < 115.
 }
 fn east_weight(q: Vec2) -> f32 {
-    mjuk(90., 110., q.x) * mjuk(290., 270., q.x) * mjuk(115., 96., q.y.abs())
+    mjuk(80., 97., q.x) * mjuk(290., 270., q.x) * mjuk(115., 96., q.y.abs())
 }
 fn east_bed(q: Vec2, original: f32) -> f32 {
     if !east_extent(q) { return original; }
@@ -303,6 +307,16 @@ mod tests {
     use crate::{DT, HZ, vec3};
 
     #[test]
+    fn retrace_dry_gauge_rim_cut_and_spur() {
+        for road in [&EAST_RIM[..], &EAST_CUT[..], &EAST_SPUR[..]] {
+            super::super::retrace_road("The Inkwell", road, |q| position(q.x, q.y));
+        }
+        let at = east_resident();
+        let stop = local(vec2(at.x, at.z));
+        super::super::retrace_road("The Inkwell", &[EAST_SPUR[1], stop], |q| position(q.x, q.y));
+    }
+
+    #[test]
     fn east_rim_has_dry_recoverable_routes_and_unique_objects() {
         let w = Varld::ny();
         for path in [&EAST_RIM[..], &EAST_CUT[..], &EAST_SPUR[..]] {
@@ -313,7 +327,7 @@ mod tests {
                     let p = position(q.x, q.y);
                     assert!(w.hojd(p.x, p.y, true) > level(), "wet east path {q:?}");
                     assert!(super::super::deep_yard(p).is_some());
-                    if q.x > 90. { assert!(cleared(p)); }
+                    assert!(cleared(p));
                 }
             }
         }
@@ -329,6 +343,9 @@ mod tests {
             }
         }
         assert!(east_resident().y > level());
+        for p in east_herd().into_iter().chain([east_resident()]) {
+            assert!(in_yard(vec2(p.x, p.z)));
+        }
     }
 
     #[test]

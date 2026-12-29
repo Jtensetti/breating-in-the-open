@@ -573,3 +573,55 @@ fn watch_hearth_can_lift_a_wing_to_the_lost_loom() {
     assert!(pilot.body.pos.distance(target) < 1.);
     assert!(pilot.stats.impact < 5.);
 }
+
+#[test]
+fn crooked_loom_split_haul_roads_reach_the_same_stone() {
+    use super::loom::{CART, CUT, LOOM, PRESS};
+    use crate::data::Sak;
+    use crate::kemi::Mark;
+    use crate::varld::{Objekt, o_relief};
+
+    let (x, z, y, _) = OAR[LOOM];
+    let at = |q: Vec2| vec3(x + q.x, y + o_relief(LOOM, q), z + q.y);
+    let mut pilot = Journey::new();
+    pilot.body.pos = at(PRESS[3]);
+    pilot.hike(LOOM, at(CUT[0]));
+    pilot.hike(LOOM, at(CUT[1]));
+    let fork = pilot.stats.horizontal;
+    for &q in &CART[1..=3] {
+        pilot.hike(LOOM, at(q));
+        assert_eq!(pilot.environment().marktyp(pilot.body.pos), Mark::Sten);
+    }
+    let shoulder = pilot.body.pos;
+    for &q in &CART[4..] {
+        pilot.hike(LOOM, at(q));
+    }
+    let yard = pilot.stats.horizontal;
+
+    // Check an existing saved harvest and the first newly appended block.
+    for (p, id) in [(at(vec2(-112., 9.)), 0xd700_b312), (pilot.body.pos, 0xd700_b3dc)] {
+        let mut block = None;
+        pilot.world.objekt_nara(p, 2., |obj| {
+            if obj.sort == Objekt::Sten && obj.pos.distance(p) < 2. {
+                block = Some((obj.id, obj.ger()));
+            }
+        });
+        assert_eq!(block, Some((id, Some(Sak::Sten))));
+    }
+
+    pilot.hike(LOOM, at(CUT[2]));
+    let low = pilot.body.pos;
+    assert!(shoulder.y - low.y > 10.);
+    let eye = Vec3::Y * 1.6;
+    assert!(!pilot.environment().fri_sikt(low + eye, shoulder + eye));
+    pilot.hike(LOOM, at(CUT[1]));
+    let short = pilot.stats.horizontal - yard;
+    assert!(yard - fork > short + 50.);
+    pilot.hike(LOOM, at(CUT[0]));
+    assert!(pilot.stats.impact < 5.);
+    eprintln!(
+        "Quarry cart road {:.1} m, cleft {short:.1} m, difference in elevation {:.1} m",
+        yard - fork,
+        shoulder.y - low.y,
+    );
+}

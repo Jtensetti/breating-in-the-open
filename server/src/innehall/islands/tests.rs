@@ -225,3 +225,41 @@ fn island_simulation_walks_and_grazes_without_leaving_the_ground() {
     assert!(faults.is_empty(), "lost footing: {faults:?}");
     assert!(idle.is_empty(), "idle: {idle:?}");
 }
+
+#[test]
+fn island_quarry_brindlehorn_needs_a_quiet_hand_and_a_first_ride() {
+    use crate::ipc::Op;
+
+    let mut sim = Sim::ny(1);
+    for slot in 37..=40 {
+        spawn(&mut sim, LOOM, slot);
+    }
+    let grazer = id(LOOM, 39);
+    let p = sim.v[sim.ix[&grazer]].k.pos;
+    visitor(&mut sim, p - Vec3::X * 2.);
+    let drive = |sim: &mut Sim, buttons, dir| {
+        let player = &mut sim.v[sim.ix[&7]];
+        player.ind.knappar = buttons;
+        player.ind.dir = dir;
+        sim.steg();
+    };
+    drive(&mut sim, knapp::ANVAND | knapp::SPRING, Vec2::X);
+    assert!(sim.v[sim.ix[&7]].jaglage().rider.is_none());
+    assert!(sim.till.iter().any(|(id, msg)| *id == 7
+        && matches!(msg, TillKlient::Sag { nyckel, .. } if nyckel == "ride_spooked")));
+
+    drive(&mut sim, 0, Vec2::ZERO);
+    drive(&mut sim, knapp::WALK | knapp::ANVAND, Vec2::ZERO);
+    drive(&mut sim, 0, Vec2::ZERO);
+    let rider = sim.v[sim.ix[&7]].jaglage();
+    assert_eq!(rider.rider, Some(Sort::Ragbock));
+    assert_eq!(rider.tamjer, 1.);
+    for _ in 0..65 {
+        drive(&mut sim, 0, Vec2::X);
+        assert_eq!(sim.v[sim.ix[&7]].k.lage, Lage::Mark);
+    }
+    assert!(sim.v[sim.ix[&7]].k.pos.x - rider.kropp.pos.x >= 6.);
+    assert_eq!(sim.op.iter().filter(|op|
+        matches!(op, Op::Tamjd { id: 7, sort: Sort::Ragbock })
+    ).count(), 1);
+}

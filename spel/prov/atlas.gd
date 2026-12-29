@@ -239,6 +239,21 @@ func prov(k: Karta, blad: int) -> void:
 		krav(hud.riktmarke == landing, "Mark a skerry")
 		k.zooma(2.0)
 		krav(k.punkter.size() == 64 and hud.riktmarke == landing, "Keep course while zooming out")
+		k.zooma(0.25)
+		krav(a.yards.size() == 12 and k.punkter.size() == 76 + a.yards.size(), "Yards appear at walking scale")
+		for n in a.yards.size():
+			var yard: Dictionary = a.yards[n]
+			var key: Array = [yard.name,Vector2(yard.site.x,yard.site.z),yard.site.y]
+			var entry: Button = k.knappar[k.punkter.find(key)]
+			krav(key in k.punkter and entry.tooltip_text.contains(yard.mount)
+					and entry.tooltip_text.contains(a.kust[n][2]) and entry.tooltip_text.contains(yard.hall), yard.name)
+		k.knappar.back().grab_focus()
+		await vanta()
+		var fold: Array = k.punkter.back()
+		klick(k.global_position + k._pos(fold[1]))
+		krav(hud.riktmarke == fold, "Select a drover's yard")
+		k.zooma(4.0)
+		krav(k.punkter.size() == 64 and hud.riktmarke == fold, "Keep the yard while changing scale")
 		hud.riktmarke = []
 		k.zooma(64.0)
 		krav(k.punkter.size() == 3 * a.kust.size(), "Return to the harbour overview")
