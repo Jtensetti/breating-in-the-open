@@ -107,6 +107,55 @@ pub fn deep_sites() -> &'static [DeepSite; 6] {
     }))
 }
 
+// The last rescue crews quarried stone here before leaving for Hullfast.
+const RIB_RIM: [Vec2; 11] = [
+    vec2(0., -44.),
+    vec2(-30., -63.),
+    vec2(-65., -81.),
+    vec2(-112., -72.),
+    vec2(-152., -42.),
+    vec2(-168., 7.),
+    vec2(-151., 58.),
+    vec2(-116., 84.),
+    vec2(-67., 77.),
+    vec2(-30., 62.),
+    vec2(0., 48.),
+];
+const RIB_SHORTCUT: [Vec2; 5] = [
+    vec2(-65., -81.),
+    vec2(-83., -43.),
+    vec2(-97., -6.),
+    vec2(-83., 34.),
+    vec2(-67., 77.),
+];
+fn rib_distance(q: Vec2) -> f32 {
+    RIB_RIM.windows(2).chain(RIB_SHORTCUT.windows(2))
+        .map(|w| super::segavst(q, w[0], w[1]))
+        .fold(f32::INFINITY, f32::min)
+}
+fn rib_local(p: Vec2) -> Vec2 {
+    let o = YTTRE[PORTS[0]];
+    let (_, end) = work_lane(PORTS[0]);
+    let f = (end - o.mitt).normalize();
+    let q = p - (end * 0.5).round() * 2.;
+    vec2(q.dot(f.perp()), q.dot(f))
+}
+fn rib_grade(p: Vec2, original: f32, base: f32) -> f32 {
+    use crate::brus::mjuk;
+    let q = rib_local(p);
+    if q.x > -12. || q.x < -210. || q.y.abs() > 125. { return original; }
+    let rim = 18. * mjuk(35., 165., -q.x);
+    let quarry = 13. * mjuk(58., 22., q.distance(vec2(-115., 4.)));
+    let target = base + rim - quarry;
+    let road = mjuk(29., 9., rib_distance(q));
+    let yard = mjuk(48., 34., q.distance(vec2(-115., 4.)));
+    original + (target - original) * road.max(yard) * mjuk(12., 35., -q.x)
+}
+fn rib_yard(p: Vec2, road_width: f32, yard_width: f32) -> bool {
+    let q = rib_local(p);
+    q.x < -12. && (rib_distance(q) < road_width || q.distance(vec2(-115., 4.)) < yard_width)
+}
+
 // Long Cell's eastern terraces form a separate orchard walk. The old
 // central lane remains open to travellers who do not want the climb.
 const CELL_WALK: [Vec2; 9] = [
@@ -128,7 +177,8 @@ fn cell_walk_distance(q: Vec2) -> f32 {
 /// The three branches extend beyond the normal 64 m lamp-road radius.
 /// Use the same footprint for pressure recovery and buried save repair.
 pub fn deep_yard(p: Vec2) -> Option<&'static DeepSite> {
-    let site = if inkwell::in_yard(p) { 4 }
+    let site = if rib_yard(p, 35., 46.) { 0 }
+        else if inkwell::in_yard(p) { 4 }
         else if green_lid::in_yard(p) { 1 }
         else if buried_mill::in_yard(p) { 3 }
         else {
@@ -222,13 +272,14 @@ pub(super) fn grade(p: Vec2, original: f32) -> f32 {
         return lane + (target - lane) * blend;
     }
     let lane = buried_mill::grade(p, lane, heights[3].1);
-    green_lid::grade(p, lane, heights[1].1)
+    let lane = green_lid::grade(p, lane, heights[1].1);
+    rib_grade(p, lane, heights[0].1)
 }
 
 // Clear fallen growth from the new inhabited paths, without deleting
 // resources anywhere else. Fixed pieces on the route shoulders remain.
 pub(super) fn clear_path(p: Vec2) -> bool {
-    inkwell::cleared(p) || buried_mill::cleared(p) || regional_pocket(p) || {
+    rib_yard(p, 7., 35.) || inkwell::cleared(p) || buried_mill::cleared(p) || regional_pocket(p) || {
         let q = local(p, PORTS[5]);
         q.x > 0. && q.x < 86. && q.y > -90. && q.y < 82. && cell_walk_distance(q) < 7.
     } || green_lid::cleared(p) || PORTS.iter().any(|&port| {
@@ -254,6 +305,40 @@ const RIBS: &[Piece] = &[
     (Lager,-9.,-5.,1.), (Glodlok,-7.,-23.,1.3),
     (Glodlok,7.,-3.,1.2), (Glodlok,-7.,18.,1.4),
     (Glodlok,7.,37.,1.1),
+];
+
+// The last quarry shift: stores and a forge huddle in the lee of the rim.
+const RIB_QUARRY: &[Piece] = &[
+    (Glodlok, -26., -76., 1.3),
+    (Obelisk, -53., -60., 2.1),
+    (Obelisk, -76., -98., 3.8),
+    (Sten, -104., -92., 2.4),
+    (Glodlok, -124., -83., 1.3),
+    (Torn, -143., -65., 2.8),
+    (Obelisk, -174., -49., 3.5),
+    (Glodlok, -184., -20., 1.6),
+    (Sten, -186., 20., 3.1),
+    (Kristall, -170., 49., 1.6),
+    (Obelisk, -169., 73., 4.2),
+    (Glodlok, -132., 87., 1.2),
+    (Obelisk, -93., 96., 2.7),
+    (Glodlok, -54., 91., 1.3),
+    (Sten, -35., 77., 2.1),
+    (Lager, -113., -29., 1.),
+    (Hydda, -130., -26., 1.1),
+    (Mur, -119., -45., 1.1),
+    (Mur, -126., -44., 1.1),
+    (Kristall, -121., -9., 1.7),
+    (Glodlok, -111., 6., 1.3),
+    (Smedja, -132., 13., 1.1),
+    (Sten, -135., 35., 2.5),
+    (Kristall, -110., 38., 1.4),
+    (Dod, -104., 55., 1.1),
+    (Glodlok, -65., 15., 1.2),
+    (Sten, -66., -19., 2.2),
+    (Kristall, -70., -48., 1.3),
+    (Glodlok, -53., 47., 1.1),
+    (Obelisk, -40., 25., 2.4),
 ];
 
 // A roof made by organisms rather than masonry. Trunks leave a
@@ -362,6 +447,12 @@ pub(super) fn add_to(objects: &mut Vec<(bool, Obj)>) {
             place(448 + n as u32, kind, centre + side * x + forward * z,
                   scale, true, yaw);
         }
+        if i == 0 {
+            for (n, &(kind, x, z, scale)) in RIB_QUARRY.iter().enumerate() {
+                place(0x300 + n as u32, kind, centre + side * x + forward * z,
+                      scale, true, yaw);
+            }
+        }
         if i == 1 {
             // Use a separate range; never renumber the original corridor.
             for (n, &(kind, x, z, scale)) in LID_GLADE.iter().chain(green_lid::LEDGE).enumerate() {
@@ -410,6 +501,32 @@ pub(super) fn add_to(objects: &mut Vec<(bool, Obj)>) {
 mod tests {
     use super::*;
     use std::collections::HashSet;
+    #[test]
+    fn rib_quarry_routes_stay_on_the_underfold_floor() {
+        let site = &deep_sites()[0];
+        let centre = vec2(site.landmark.x, site.landmark.z);
+        for path in [&RIB_RIM[..], &RIB_SHORTCUT[..]] {
+            for pair in path.windows(2) {
+                let a = pair[0];
+                let b = pair[1];
+                let n = (a.distance(b) / 2.).ceil() as usize;
+                let mut last = None::<f32>;
+                for i in 0..=n {
+                    let q = a.lerp(b, i as f32 / n as f32);
+                    let p = centre + site.direction.perp() * q.x + site.direction * q.y;
+                    let h = hojd_under(p.x, p.y);
+                    assert!(super::super::ar_under(h));
+                    if q.x < -15. {
+                        assert!(clear_path(p));
+                        assert_eq!(deep_yard(p).map(|s| s.name), Some("The Rib Vault"));
+                    }
+                    if let Some(y) = last { assert!((h - y).abs() < 1.8, "steep quarry route: {p}"); }
+                    last = Some(h);
+                }
+            }
+        }
+    }
+
     #[test]
     fn regional_lifts_share_addresses_and_keep_old_ids() {
         let world = super::super::Varld::ny();
@@ -494,7 +611,7 @@ mod tests {
         let mut ids: HashSet<_> = old.iter().map(|(_, o)| o.id).collect();
         let mut new = Vec::new();
         add_to(&mut new);
-        assert_eq!(new.len(), 135 + LID_GLADE.len() + green_lid::LEDGE.len() + CELL_TERRACES.len() + buried_mill::WORKS.len());
+        assert_eq!(new.len(), 135 + RIB_QUARRY.len() + LID_GLADE.len() + green_lid::LEDGE.len() + CELL_TERRACES.len() + buried_mill::WORKS.len());
         for (below, o) in new {
             assert!(ids.insert(o.id), "Object ID reused: {:?}", o);
             let site = &deep_sites()[((o.id >> 12) & 15) as usize];
