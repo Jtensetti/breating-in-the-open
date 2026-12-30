@@ -321,6 +321,7 @@ def main():
                '[Elven children](elf-children.md) · '
                '[Fox cubs in motion](cub-motion.md) · '
                '[Fox cubs](fox-cubs.md) · '
+               '[Four wings in motion](glade-motion.md) · '
                '[Wingfolk](wingfolk.md) · [Orchard children](orchard-children.md) · [Dry Nave children](nave-children.md) · [Rookery children](rook-children.md) · [Young Hornfolk](crag-children.md) · '
                '[Lift mechanic in motion](V110-motion.md) · '
                '[The line rail, saddle grip, squat and ferry signal](harbour-women-motion.md) · '

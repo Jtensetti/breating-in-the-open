@@ -300,7 +300,7 @@ def wings():
             patch(rows,'ffffff')
 
 
-def membranes(parts):
+def membranes(parts,labels=WING_LABELS):
     # Draw amber veins in UV space. A single packed RGBA image supplies
     # both the colour and the varying alpha of all four translucent cards.
     width,height=256,1024
@@ -344,7 +344,7 @@ def membranes(parts):
     for target in ('Color','Alpha'):
         tree.links.new(tex.outputs[target],shader.inputs['Base Color' if target=='Color' else target])
     for ob in parts:
-        if ob.name not in WING_LABELS:continue
+        if ob.name not in labels:continue
         mesh=ob.data
         mesh.materials[0]=glass
         uv=mesh.uv_layers.active.data

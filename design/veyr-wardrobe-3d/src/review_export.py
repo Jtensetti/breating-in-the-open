@@ -21,7 +21,7 @@ CLEAR.update({
 })
 
 
-def inspect(code, sheet=True, *, action_fraction=.5, suffix=''):
+def inspect(code, sheet=True, *, action_fraction=.5, suffix='', spacing=1.46):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene=bpy.context.scene
     scene.render.fps=30
@@ -95,12 +95,14 @@ def inspect(code, sheet=True, *, action_fraction=.5, suffix=''):
     for o in list(scene.objects):bpy.data.objects.remove(o,do_unlink=True)
     bear=code in ('812','822','832','842')
     for i,(snapshot,angle) in enumerate(zip(snapshots+snapshots[-1:]*2,[-15,-52,80,-13,0,90,180])):
-        transform=Matrix.Translation(((i-3)*(1.60 if bear else 1.46),0,0))@Matrix.Rotation(math.radians(angle),4,'Z')
+        transform=Matrix.Translation(((i-3)*(1.60 if bear else spacing),0,0))@Matrix.Rotation(math.radians(angle),4,'Z')
         for data,world in snapshot:
             copy=bpy.data.objects.new('Review',data)
             scene.collection.objects.link(copy)
             copy.matrix_world=transform@world
-    if bear:
+    if spacing!=1.46:
+        setup(round(2548*spacing/1.46),575,7*spacing,.97,.045,16)
+    elif bear:
         setup(2380,545,11.28,1.10,.045,16)
         scene.cycles.samples=6
     else:

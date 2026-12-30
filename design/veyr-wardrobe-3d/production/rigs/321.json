@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "321",
+    "errors": [],
+    "warnings": [],
+    "joints": 55,
+    "weighted_joints": 43,
+    "meshes": 25,
+    "vertices": 27329,
+    "clips": {
+      "action_321_first_stroke": {
+        "seconds": 2.133,
+        "deform_m": 1.1329,
+        "shift_m": 0.9746
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0617,
+        "shift_m": 0.0647
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.402,
+        "shift_m": 0.4331
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.3437,
+        "shift_m": 0.9023,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2749,
+        "shift_m": 0.2833
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/321.png": "4bf45b091d57aebf7dd519ebbd065691d2b4f73a7f887f7e5d686c96f5f21bcc",
+    "production/poses/321.json": "1e1a0816497c21d5e00f3b2a1cbace02187eb53631fbf1425aa7c87102c6d82a",
+    "rigged/321.glb": "49f911c7fa92f57f5d1040bf81a2ad8a1869c3f1e52e1b90d3eb0c3d3d13667e"
+  },
+  "godot": "321.glb  55 bones  25 meshes  action_321_first_stroke 67°, idle-loop 4° loop, run-loop 38° loop, turn 90°, walk-loop 24° loop"
+}

@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "311",
+    "errors": [],
+    "warnings": [],
+    "joints": 55,
+    "weighted_joints": 41,
+    "meshes": 24,
+    "vertices": 27089,
+    "clips": {
+      "action_311_line_reach": {
+        "seconds": 2.133,
+        "deform_m": 0.8074,
+        "shift_m": 0.7377
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0612,
+        "shift_m": 0.0644
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4237,
+        "shift_m": 0.4123
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1819,
+        "shift_m": 0.8523,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2954,
+        "shift_m": 0.2692
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/311.png": "c0d86d3b98a1371a78fd10af7fb6e4074579e9d748b7687723c064c0c3f6e897",
+    "production/poses/311.json": "ee1076bb8e1af7dfaca294a45486e9d1fbfb75669b017b8fda0d01c160a80cec",
+    "rigged/311.glb": "81449b5b12bd6f008246629a6986ed54b117e735f3a74f0b97cfffcc49a918c5"
+  },
+  "godot": "311.glb  55 bones  24 meshes  action_311_line_reach 77°, idle-loop 4° loop, run-loop 38° loop, turn 90°, walk-loop 24° loop"
+}

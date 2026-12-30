@@ -1,0 +1,60 @@
+{
+  "id": "321",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "49f911c7fa92f57f5d1040bf81a2ad8a1869c3f1e52e1b90d3eb0c3d3d13667e",
+  "evidence": {
+    "clips": {
+      "action_321_first_stroke": {
+        "seconds": 2.133,
+        "deform_m": 1.1329,
+        "shift_m": 0.9746
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0617,
+        "shift_m": 0.0647
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.402,
+        "shift_m": 0.4331
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.3437,
+        "shift_m": 0.9023,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2749,
+        "shift_m": 0.2833
+      }
+    },
+    "action": "action_321_first_stroke",
+    "frame": 32,
+    "lowest_sole_m": {
+      "idle-loop": [
+        -0.0,
+        0.0
+      ],
+      "walk-loop": [
+        -0.0,
+        0.0
+      ],
+      "run-loop": [
+        -0.0,
+        0.0024
+      ],
+      "turn": [
+        -0.0,
+        -0.0
+      ],
+      "action_321_first_stroke": [
+        -0.0,
+        0.131
+      ]
+    }
+  }
+}
