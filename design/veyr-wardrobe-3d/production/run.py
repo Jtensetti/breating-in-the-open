@@ -207,6 +207,7 @@ def main():
                '[Elven town clothes](elf-town.md) · '
                '[Willowmere women in motion](elf-women-motion.md) · '
                '[Elven women variations](elf-women.md) · '
+               '[Hornfolk men in motion](horn-men-motion.md) · '
                '[Hornfolk men variations](horn-men.md) · '
                '[Foxfolk women variations](fox-womenswear.md) · '
                '[Bearfolk men variations in motion](bear-variations-motion.md) · '

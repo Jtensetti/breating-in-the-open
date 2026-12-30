@@ -1,0 +1,29 @@
+{
+  "id": "V313",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "8bb2fa2b0176508fafdc9661971bde11056f09e127a77681ceba09f12ecfa166",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/V313.json",
+    "pairs": [
+      "horn / Cropped embroidered jacket",
+      "horn / jacket sleeve",
+      "grip / Cropped embroidered jacket",
+      "grip / arm",
+      "hand / Gathered seat",
+      "hand / Forked apron",
+      "Gathered seat / foot",
+      "Left grip / Right grip",
+      "Left foot / Right foot",
+      "Left hand / Right grip",
+      "Right hand / Left grip",
+      "Gathered seat / leg",
+      "Forked apron / leg",
+      "hand / Geometric sash",
+      "hand / leg"
+    ],
+    "notes": "horn-men-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

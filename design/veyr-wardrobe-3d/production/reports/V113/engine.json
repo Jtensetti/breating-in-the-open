@@ -1,0 +1,13 @@
+{
+  "id": "V113",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "321d8bb7c3402d9fe0f375b06df11f49831b3b00e738ca2f1bb189c059314e9d",
+  "evidence": {
+    "smoke": "V113.glb  43 bones  40 meshes  action_V113_rail_lift 68°, idle-loop 6° loop, run-loop 48° loop, turn 90°, walk-loop 31° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/V113.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

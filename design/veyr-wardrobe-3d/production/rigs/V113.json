@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V113",
+    "errors": [],
+    "warnings": [],
+    "joints": 43,
+    "weighted_joints": 33,
+    "meshes": 40,
+    "vertices": 17561,
+    "clips": {
+      "action_V113_rail_lift": {
+        "seconds": 2.133,
+        "deform_m": 0.6059,
+        "shift_m": 0.7475
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0448,
+        "shift_m": 0.0844
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4985,
+        "shift_m": 0.5933
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2073,
+        "shift_m": 0.8389,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.3332,
+        "shift_m": 0.3647
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V113.png": "9ea67f43ea94058784e35820e99c02b19b56fe63218d276623e91cf9323ec1e3",
+    "production/poses/V113.json": "767c339642b78645219dde4ad5750fdbc0588d4889704719fc9d326947d97979",
+    "rigged/V113.glb": "321d8bb7c3402d9fe0f375b06df11f49831b3b00e738ca2f1bb189c059314e9d"
+  },
+  "godot": "V113.glb  43 bones  40 meshes  action_V113_rail_lift 68°, idle-loop 6° loop, run-loop 48° loop, turn 90°, walk-loop 31° loop"
+}

@@ -1,0 +1,60 @@
+{
+  "id": "V113",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "321d8bb7c3402d9fe0f375b06df11f49831b3b00e738ca2f1bb189c059314e9d",
+  "evidence": {
+    "clips": {
+      "action_V113_rail_lift": {
+        "seconds": 2.133,
+        "deform_m": 0.6059,
+        "shift_m": 0.7475
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0448,
+        "shift_m": 0.0844
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4985,
+        "shift_m": 0.5933
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2073,
+        "shift_m": 0.8389,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.3332,
+        "shift_m": 0.3647
+      }
+    },
+    "action": "action_V113_rail_lift",
+    "frame": 50,
+    "lowest_sole_m": {
+      "idle-loop": [
+        -0.0,
+        0.0
+      ],
+      "walk-loop": [
+        -0.0,
+        -0.0
+      ],
+      "run-loop": [
+        -0.0,
+        0.00352
+      ],
+      "turn": [
+        -0.0,
+        0.0
+      ],
+      "action_V113_rail_lift": [
+        -0.0,
+        0.0
+      ]
+    }
+  }
+}

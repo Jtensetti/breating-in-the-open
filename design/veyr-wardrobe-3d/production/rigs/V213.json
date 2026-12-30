@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V213",
+    "errors": [],
+    "warnings": [],
+    "joints": 42,
+    "weighted_joints": 32,
+    "meshes": 37,
+    "vertices": 18482,
+    "clips": {
+      "action_V213_bareback": {
+        "seconds": 2.133,
+        "deform_m": 0.1429,
+        "shift_m": 0.191
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0964,
+        "shift_m": 0.1155
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4564,
+        "shift_m": 0.5484
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1765,
+        "shift_m": 0.6647,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.3324,
+        "shift_m": 0.3425
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V213.png": "d2c853f8f99dbf4e143b54bc9703c4afcc3552d6bcdb2a3ae4c5742feda2a866",
+    "production/poses/V213.json": "c2df68630206a2ae2f92b44f4bb9582f86f92a859a5b92a96f8276cf06d6f704",
+    "rigged/V213.glb": "ec774fd2cab9b39f7279a834c78cce8c9d911a1d51325752e82d75e231d1c995"
+  },
+  "godot": "V213.glb  42 bones  37 meshes  action_V213_bareback 12°, idle-loop 12° loop, run-loop 48° loop, turn 90°, walk-loop 33° loop"
+}
