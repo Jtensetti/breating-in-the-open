@@ -1,0 +1,13 @@
+{
+  "id": "V204",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "1037b8738b601c1aebe640803ca57303a0f11a2d49bb7a8c1558aac2c93439ba",
+  "evidence": {
+    "smoke": "V204.glb  46 bones  44 meshes  action_V204_stride 49°, idle-loop 5° loop, run-loop 35° loop, turn 90°, walk-loop 24° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/V204.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

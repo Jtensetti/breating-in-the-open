@@ -334,6 +334,7 @@ def main():
                '[Springs, throw rope and sample pockets](horn-shift-motion.md) · '
                '[Hornfolk shift workers](horn-shift.md) · '
                '[Flight harness and pear reach](wing-interim-motion.md) · '
+               '[Folding collar, velvet stride and three steps](shadow-lantern-motion.md) · '
                '[Wingfolk interim studies](wing-interim.md) · '
                '[Foxfolk women variations](fox-womenswear.md) · '
                '[Bearfolk men variations in motion](bear-variations-motion.md) · '

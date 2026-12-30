@@ -1,0 +1,37 @@
+{
+  "id": "V404",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "9f70978ccd43e2e8c3d6c13d036d09183c0802ac0a3e62e640664fd47261de5b",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/V404.json",
+    "pairs": [
+      "Porcelain / sleeve",
+      "Porcelain / hand",
+      "hand / leg",
+      "Left shoe / Right shoe",
+      "Left hand / Right hand",
+      "Left boot / Right boot",
+      "Tier 1 / leg",
+      "Tier 1 / hand",
+      "Tier 1 / shoe",
+      "Tier 1 / Gold waves",
+      "Tier 2 / leg",
+      "Tier 2 / hand",
+      "Tier 2 / shoe",
+      "Tier 2 / Gold waves",
+      "Tier 3 / leg",
+      "Tier 3 / hand",
+      "Tier 3 / shoe",
+      "Tier 3 / Gold waves",
+      "Wine collar / lens",
+      "Climbers / lens",
+      "Tier 1 / Tier 3",
+      "Climbers / hand",
+      "Gold waves / Left leg"
+    ],
+    "notes": "shadow-lantern-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

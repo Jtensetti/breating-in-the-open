@@ -1,0 +1,40 @@
+{
+  "id": "V204",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "1037b8738b601c1aebe640803ca57303a0f11a2d49bb7a8c1558aac2c93439ba",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/V204.json",
+    "pairs": [
+      "Porcelain / sleeve",
+      "Porcelain / hand",
+      "hand / leg",
+      "Left shoe / Right shoe",
+      "Left hand / Right hand",
+      "Left boot / Right boot",
+      "velvet / hand",
+      "velvet / leg",
+      "velvet / shoe",
+      "velvet / boot",
+      "velvet / buckle",
+      "border / hand",
+      "border / leg",
+      "border / shoe",
+      "border / boot",
+      "border / buckle",
+      "velvet blooms / hand",
+      "velvet blooms / leg",
+      "velvet blooms / shoe",
+      "velvet blooms / boot",
+      "velvet blooms / buckle",
+      "pearl drops / lens",
+      "Black cowl / Porcelain",
+      "Brim / lens",
+      "Bow / lens",
+      "hand / Setting sun"
+    ],
+    "notes": "shadow-lantern-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

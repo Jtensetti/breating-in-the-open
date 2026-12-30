@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V404",
+    "errors": [],
+    "warnings": [],
+    "joints": 38,
+    "weighted_joints": 28,
+    "meshes": 43,
+    "vertices": 15793,
+    "clips": {
+      "action_V404_stair": {
+        "seconds": 2.133,
+        "deform_m": 0.3032,
+        "shift_m": 1.043
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0298,
+        "shift_m": 0.0403
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.38,
+        "shift_m": 0.3672
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2824,
+        "shift_m": 0.6524,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2637,
+        "shift_m": 0.2685
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V404.png": "33513988f7fffa818962cce4d101a819f41907c7b7a3727af2104d987b5c11d3",
+    "production/poses/V404.json": "0dce8cce023e624b96adce19ce512dfe0bcf3e975d318192e183e9e1cd64e7ac",
+    "rigged/V404.glb": "9f70978ccd43e2e8c3d6c13d036d09183c0802ac0a3e62e640664fd47261de5b"
+  },
+  "godot": "V404.glb  38 bones  43 meshes  action_V404_stair 94°, idle-loop 4° loop, run-loop 35° loop, turn 90°, walk-loop 24° loop"
+}

@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V104",
+    "errors": [],
+    "warnings": [],
+    "joints": 44,
+    "weighted_joints": 34,
+    "meshes": 50,
+    "vertices": 13728,
+    "clips": {
+      "action_V104_signal": {
+        "seconds": 2.133,
+        "deform_m": 0.1124,
+        "shift_m": 0.1216
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0911,
+        "shift_m": 0.0708
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.3951,
+        "shift_m": 0.3713
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2973,
+        "shift_m": 0.7883,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.277,
+        "shift_m": 0.2714
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V104.png": "1e1a6bc144efd4904856330f47e9709c084f0ea458ebedcf246340ebd7a92184",
+    "production/poses/V104.json": "e0afff862b7de01c117074512444dd3a7e9bc5ed000942ec37dbe2866fed36ce",
+    "rigged/V104.glb": "077b3750d2900c73f576044292c9f5f1fec306b83e87b9a82507725c7a9a0be3"
+  },
+  "godot": "V104.glb  44 bones  50 meshes  action_V104_signal 13°, idle-loop 4° loop, run-loop 35° loop, turn 90°, walk-loop 24° loop"
+}

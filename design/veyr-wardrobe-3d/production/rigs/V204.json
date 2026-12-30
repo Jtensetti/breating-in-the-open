@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V204",
+    "errors": [],
+    "warnings": [],
+    "joints": 46,
+    "weighted_joints": 36,
+    "meshes": 44,
+    "vertices": 19483,
+    "clips": {
+      "action_V204_stride": {
+        "seconds": 2.133,
+        "deform_m": 0.6596,
+        "shift_m": 0.401
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.1364,
+        "shift_m": 0.0971
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.393,
+        "shift_m": 0.3763
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2893,
+        "shift_m": 0.8251,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.259,
+        "shift_m": 0.2752
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V204.png": "9cb4ac5b1329a41de5a6ea88819c4841a0ebc5b61ac76ea044d4b66f43cb7226",
+    "production/poses/V204.json": "2ae56260513ebfe1c905ebb5161ee0d779cf04ad5c70bbaabffd787980eb0bea",
+    "rigged/V204.glb": "1037b8738b601c1aebe640803ca57303a0f11a2d49bb7a8c1558aac2c93439ba"
+  },
+  "godot": "V204.glb  46 bones  44 meshes  action_V204_stride 49°, idle-loop 5° loop, run-loop 35° loop, turn 90°, walk-loop 24° loop"
+}

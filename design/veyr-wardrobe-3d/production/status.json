@@ -3,12 +3,12 @@
   "verified_base_count": 213,
   "phase": "finishing",
   "verified_finishing_counts": {
-    "anatomy": 179,
-    "geometry": 179,
-    "rig": 179,
-    "animation": 179,
-    "cloth": 179,
-    "engine": 179
+    "anatomy": 182,
+    "geometry": 182,
+    "rig": 182,
+    "animation": 182,
+    "cloth": 182,
+    "engine": 182
   },
   "next_batch": [
     "312",
@@ -143,10 +143,10 @@
     "V203": "base done",
     "V303": "verified",
     "V403": "base done",
-    "V104": "base done",
-    "V204": "base done",
+    "V104": "verified",
+    "V204": "verified",
     "V304": "verified",
-    "V404": "base done",
+    "V404": "verified",
     "V105": "verified",
     "V205": "verified",
     "V305": "verified",
@@ -232,7 +232,7 @@
     "V325": "verified",
     "V425": "verified"
   },
-  "rigged_count": 179,
+  "rigged_count": 182,
   "verified_bases": {
     "V108": {
       "blender": "PASS V108 | 27 meshes | 116998 triangles | 2.1196 m",
@@ -3797,6 +3797,30 @@
       "animation": "reports/442/animation.json",
       "cloth": "reports/442/cloth.json",
       "engine": "reports/442/engine.json"
+    },
+    "V104": {
+      "anatomy": "reports/V104/anatomy.json",
+      "geometry": "reports/V104/geometry.json",
+      "rig": "reports/V104/rig.json",
+      "animation": "reports/V104/animation.json",
+      "cloth": "reports/V104/cloth.json",
+      "engine": "reports/V104/engine.json"
+    },
+    "V204": {
+      "anatomy": "reports/V204/anatomy.json",
+      "geometry": "reports/V204/geometry.json",
+      "rig": "reports/V204/rig.json",
+      "animation": "reports/V204/animation.json",
+      "cloth": "reports/V204/cloth.json",
+      "engine": "reports/V204/engine.json"
+    },
+    "V404": {
+      "anatomy": "reports/V404/anatomy.json",
+      "geometry": "reports/V404/geometry.json",
+      "rig": "reports/V404/rig.json",
+      "animation": "reports/V404/animation.json",
+      "cloth": "reports/V404/cloth.json",
+      "engine": "reports/V404/engine.json"
     }
   }
 }
