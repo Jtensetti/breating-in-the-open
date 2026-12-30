@@ -94,6 +94,7 @@ def validate(ids,records):
             ('elf-river','check_elf_river','RIV ','Elven women by the river',{'V118','V218','V318','V418'}),
             ('bird-alarm','check_bird_alarm','ALRM ','Birdfolk alarm flight',{'S106'}),
             ('elf-summer','check_elf_summer','SEAS ','Elven seasonal studies',{'S101','S301','S401'}),
+            ('horn-seeds','check_horn_seeds','SPROUT ','Hornfolk seed keepers',{'V122','V222','V322','V422'}),
             ('bear-men','check_bear_men','BRUIN ','Bearfolk men rest fit',{'812','822','832','842'}),
             ('fox-variations','check_fox_variations','DEN ','Foxfolk tailoring',{'V115','V215','V315','V415'}),
             ('fox-men','check_fox_men','DEN ','Foxfolk men fit and topology',{'712','722','732','742'}),
@@ -290,6 +291,7 @@ def main():
                '[Braking over Haldren](bird-alarm-motion.md) · '
                '[Birdfolk alarm flight](bird-alarm.md) · '
                '[Elven seasonal studies](elf-summer.md) · '
+               '[Hornfolk seed keepers](horn-seeds.md) · '
                '[Foxfolk women variations](fox-womenswear.md) · '
                '[Bearfolk men variations in motion](bear-variations-motion.md) · '
                '[Bearfolk men variations](bear-variations.md) · '
