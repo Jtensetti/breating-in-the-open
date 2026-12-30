@@ -34,7 +34,13 @@ def main():
  row['one_chain_calibration']=None;row['additive_calibration']=None
  (stage/'production').mkdir()
  (stage/'production/quality-status.json').write_text(json.dumps(reg,indent=2)+'\n')
- assert '512' not in json.loads((stage/'materials/overrides.json').read_text())['overrides'],'inspect override before migration'
- proof={'source_sha256':EXPECTED,'candidate_sha256':row['close']['sha256'],'changed_binary_bytes':changed_bytes,'allowed_accessors':[29,30],'unchanged_all_other_glb_document_fields_except_position_bounds':True,'unchanged_other_buffers':True,'excluded_distance_pair':'512','test_only':True}
+ override=stage/'materials/overrides.json';data=json.loads(override.read_text());migrated=[]
+ if '512' in data['overrides']:
+  row_override=data['overrides']['512'];assert row_override['sha256']==EXPECTED
+  # The exact-byte comparison above proved all non-beard slots unchanged.
+  assert not any(key.startswith('Forks of grey beard|') for key in row_override['surfaces'])
+  migrated=list(row_override['surfaces']);row_override['sha256']=row['close']['sha256']
+  override.write_text(json.dumps(data,indent=2,ensure_ascii=False)+'\n')
+ proof={'source_sha256':EXPECTED,'candidate_sha256':row['close']['sha256'],'changed_binary_bytes':changed_bytes,'allowed_accessors':[29,30],'unchanged_all_other_glb_document_fields_except_position_bounds':True,'unchanged_other_buffers':True,'excluded_distance_pair':'512','migrated_override_keys':migrated,'test_only':True}
  (stage/'stage-proof.json').write_text(json.dumps(proof,indent=2)+'\n');print(proof)
 if __name__=='__main__':main()
