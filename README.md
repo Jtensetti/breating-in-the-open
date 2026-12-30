@@ -8,6 +8,8 @@ Ett MMORPG i en öppen värld utan fast övre gräns för antalet spelare. Du an
 
 [Atlas över tre lager](docs/WORLD.md) · [Konst och modellblad](docs/ART_DIRECTION.md) · [Fristående 3D-studie för Godot 4.8](design/veyr-study/) · [Godkännandekrav](docs/GOAL.md)
 
+**[Veyr wardrobe atlas](design/veyr-wardrobe/README.md)** · [213 illustrated character sheets](design/veyr-wardrobe/index.md) · [Faction recognition study](design/veyr-wardrobe/recognition.md)
+
 ## En kväll i Veyr
 
 [![En Pibble visar sin blå sten vid bäcken](docs/plates/B1.webp)](docs/STORYBOARD.md#b)

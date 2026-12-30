@@ -41,3 +41,7 @@ De 72 originalillustrationerna i [docs/plates](docs/plates/) skapades med OpenAI
 ## Etapp 1.5.1
 
 [Modellarkivet](design/veyr-kit/) innehåller originalgeometri och vertexfärger framtagna med AI-stöd för Veyr. [Människorna](design/veyr-kit/people/people.py), [djuren](design/veyr-kit/fauna/build.py) och [föremålen](design/veyr-kit/props/build.py) byggdes i Blender 4.3.2. De 39 GLB-filerna och fem renderingarna i [renders](design/veyr-kit/renders/) använder dessa modeller. Ingen extern spelmodell, ljudfil eller textur ingår. Det fristående arkivet använder Godot 4.8 och systemtypsnitt. [Paketverktygen](tools/desktop/) inkluderar varken någon Steam-SDK eller Apples byggverktyg.
+
+## Veyr wardrobe atlas
+
+The 213 [character turnarounds](design/veyr-wardrobe/README.md) were generated for Veyr with OpenAI’s image generator. The English visual notes and design studies were written with AI assistance. The numbered references identify the project owner’s research collections. Those source photographs are excluded. The [rear-view study](design/veyr-wardrobe/recognition.md) records an AI review of still images. The game client does not load these drawings.
