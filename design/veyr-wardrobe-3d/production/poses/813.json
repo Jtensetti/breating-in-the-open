@@ -1,0 +1,130 @@
+{
+  "idle-loop": {
+    "last_frame": 72,
+    "render_frame": 18,
+    "lowest_sole_m": [
+      -0.0,
+      0.0
+    ],
+    "crossings": {
+      "Sled tail / Seat reinforcement": [],
+      "Sled tail / Rear brace": [],
+      "paw / knee reinforcement": [],
+      "scarf end / Wood toggle 602": [],
+      "Wood toggle 425 / paw": [],
+      "boot loop / knee reinforcement": [],
+      "Left paw / Wood toggle 517": []
+    }
+  },
+  "walk-loop": {
+    "last_frame": 30,
+    "render_frame": 15,
+    "lowest_sole_m": [
+      -0.0,
+      -0.0
+    ],
+    "crossings": {
+      "Sled tail / Seat reinforcement": [],
+      "Sled tail / Rear brace": [],
+      "paw / knee reinforcement": [],
+      "scarf end / Wood toggle 602": [],
+      "Wood toggle 425 / paw": [],
+      "boot loop / knee reinforcement": [],
+      "Left paw / Wood toggle 517": []
+    }
+  },
+  "run-loop": {
+    "last_frame": 20,
+    "render_frame": 7,
+    "lowest_sole_m": [
+      -0.0,
+      0.002
+    ],
+    "crossings": {
+      "Sled tail / Seat reinforcement": [],
+      "Sled tail / Rear brace": [],
+      "paw / knee reinforcement": [],
+      "scarf end / Wood toggle 602": [],
+      "Wood toggle 425 / paw": [],
+      "boot loop / knee reinforcement": [],
+      "Left paw / Wood toggle 517": []
+    }
+  },
+  "turn": {
+    "last_frame": 36,
+    "render_frame": 15,
+    "lowest_sole_m": [
+      -0.0,
+      0.0
+    ],
+    "crossings": {
+      "Sled tail / Seat reinforcement": [],
+      "Sled tail / Rear brace": [],
+      "paw / knee reinforcement": [],
+      "scarf end / Wood toggle 602": [],
+      "Wood toggle 425 / paw": [],
+      "boot loop / knee reinforcement": [],
+      "Left paw / Wood toggle 517": []
+    }
+  },
+  "action_813_sled": {
+    "last_frame": 64,
+    "render_frame": 32,
+    "lowest_sole_m": [
+      -0.0,
+      -0.0
+    ],
+    "crossings": {
+      "Sled tail / Seat reinforcement": [],
+      "Sled tail / Rear brace": [],
+      "paw / knee reinforcement": [],
+      "scarf end / Wood toggle 602": [],
+      "Wood toggle 425 / paw": [],
+      "boot loop / knee reinforcement": [],
+      "Left paw / Wood toggle 517": []
+    },
+    "work_check": {
+      "work_frame_count": 65,
+      "ranges": {
+        "hip_height_m": [
+          0.40027,
+          0.60881
+        ],
+        "pad_scale": [
+          0.73,
+          1.0
+        ],
+        "pad_bottom_m": [
+          0.24276,
+          0.39587
+        ],
+        "tail_to_seat_m": [
+          0.00994,
+          0.02799
+        ],
+        "toggle_gap_m": [
+          0.00403,
+          0.25329
+        ]
+      },
+      "toggle_gap_at_frame_32_m": 0.00623,
+      "mitten_allowance_m": 0.007,
+      "mitten_contact_frames": [
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42
+      ],
+      "minimum_gap_frame": 41
+    }
+  }
+}

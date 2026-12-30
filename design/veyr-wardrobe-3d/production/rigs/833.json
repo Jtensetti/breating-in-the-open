@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "833",
+    "errors": [],
+    "warnings": [],
+    "joints": 44,
+    "weighted_joints": 35,
+    "meshes": 32,
+    "vertices": 19099,
+    "clips": {
+      "action_833_pockets": {
+        "seconds": 2.133,
+        "deform_m": 0.528,
+        "shift_m": 0.5492
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0336,
+        "shift_m": 0.0475
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.2521,
+        "shift_m": 0.3104
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1326,
+        "shift_m": 0.5834,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1698,
+        "shift_m": 0.1957
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/833.png": "b4cf9ff7339d72e3ff255ae4e8e89866e45da6e9628703ce39af1554cb082164",
+    "production/poses/833.json": "af583718be9de97badd442e9206c090b7ed61a4b90d06c07ed1ac8a3b3c7b0a9",
+    "rigged/833.glb": "e8dac18dd680d8d2e3e4923c8d1ad902433112517d405779909c9591ee315114"
+  },
+  "godot": "833.glb  44 bones  32 meshes  action_833_pockets 88°, idle-loop 8° loop, run-loop 42° loop, turn 90°, walk-loop 28° loop"
+}

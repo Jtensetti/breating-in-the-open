@@ -1,0 +1,21 @@
+{
+  "id": "813",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "6b53515525ddc0f723c578d7cb30c4a7bf1da16ea065ad5379700c9bc556a338",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/813.json",
+    "pairs": [
+      "Sled tail / Seat reinforcement",
+      "Sled tail / Rear brace",
+      "paw / knee reinforcement",
+      "scarf end / Wood toggle 602",
+      "Wood toggle 425 / paw",
+      "boot loop / knee reinforcement",
+      "Left paw / Wood toggle 517"
+    ],
+    "notes": "bear-cub-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}
