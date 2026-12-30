@@ -97,6 +97,7 @@ def validate(ids,records):
             ('horn-seeds','check_horn_seeds','SPROUT ','Hornfolk seed keepers',{'V122','V222','V322','V422'}),
             ('knyt-interim','check_knyt_interim','COIL ','Knytling interim studies',{'S102','S202','S402'}),
             ('shadow-interim','check_shadow_interim','MASK ','Shadowfolk interim studies',{'S304','S404'}),
+            ('horn-shift','check_horn_shift','SHIFT ','Hornfolk shift workers',{'V105','V205','V305'}),
             ('bear-men','check_bear_men','BRUIN ','Bearfolk men rest fit',{'812','822','832','842'}),
             ('fox-variations','check_fox_variations','DEN ','Foxfolk tailoring',{'V115','V215','V315','V415'}),
             ('fox-men','check_fox_men','DEN ','Foxfolk men fit and topology',{'712','722','732','742'}),
@@ -298,6 +299,7 @@ def main():
                '[Hornfolk seed keepers](horn-seeds.md) · '
                '[Knytling interim studies](knyt-interim.md) · '
                '[Shadowfolk interim studies](shadow-interim.md) · '
+               '[Hornfolk shift workers](horn-shift.md) · '
                '[Foxfolk women variations](fox-womenswear.md) · '
                '[Bearfolk men variations in motion](bear-variations-motion.md) · '
                '[Bearfolk men variations](bear-variations.md) · '
