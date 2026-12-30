@@ -1,0 +1,60 @@
+{
+  "id": "V418",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "cf518841ab3490317d918de8020ee097cb5f2730cd653f780d9364ee43e3bf56",
+  "evidence": {
+    "clips": {
+      "action_V418_market_turn": {
+        "seconds": 2.133,
+        "deform_m": 0.3802,
+        "shift_m": 0.8524
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.1718,
+        "shift_m": 0.2531
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4854,
+        "shift_m": 0.5223
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2095,
+        "shift_m": 0.8489,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.3384,
+        "shift_m": 0.3241
+      }
+    },
+    "action": "action_V418_market_turn",
+    "frame": 22,
+    "lowest_sole_m": {
+      "idle-loop": [
+        0.0,
+        0.0
+      ],
+      "walk-loop": [
+        -0.0,
+        0.0
+      ],
+      "run-loop": [
+        -0.0,
+        0.00275
+      ],
+      "turn": [
+        0.0,
+        0.0
+      ],
+      "action_V418_market_turn": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

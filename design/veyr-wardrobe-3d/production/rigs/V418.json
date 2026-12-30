@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V418",
+    "errors": [],
+    "warnings": [],
+    "joints": 54,
+    "weighted_joints": 44,
+    "meshes": 38,
+    "vertices": 16913,
+    "clips": {
+      "action_V418_market_turn": {
+        "seconds": 2.133,
+        "deform_m": 0.3802,
+        "shift_m": 0.8524
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.1718,
+        "shift_m": 0.2531
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4854,
+        "shift_m": 0.5223
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2095,
+        "shift_m": 0.8489,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.3384,
+        "shift_m": 0.3241
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V418.png": "3da048fda9672447fb9106ab367c2faa1a5ddea654bb4461eb7be374984836e4",
+    "production/poses/V418.json": "a5ff7a41d083c3f47acb03ed78e0a5d9a6dddf359940911c46306e99381978c0",
+    "rigged/V418.glb": "cf518841ab3490317d918de8020ee097cb5f2730cd653f780d9364ee43e3bf56"
+  },
+  "godot": "V418.glb  54 bones  38 meshes  action_V418_market_turn 90°, idle-loop 14° loop, run-loop 48° loop, turn 90°, walk-loop 28° loop"
+}

@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V118",
+    "errors": [],
+    "warnings": [],
+    "joints": 46,
+    "weighted_joints": 36,
+    "meshes": 40,
+    "vertices": 15282,
+    "clips": {
+      "action_V118_zip_turn": {
+        "seconds": 2.133,
+        "deform_m": 0.29,
+        "shift_m": 0.9714
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.1445,
+        "shift_m": 0.1544
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4758,
+        "shift_m": 0.5409
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2126,
+        "shift_m": 0.7435,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2878,
+        "shift_m": 0.3357
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V118.png": "6683a5bfa94740e041318dc88392edcb5684ec0ccaa38b19673b58e883b3995a",
+    "production/poses/V118.json": "ce7e51eaf19bb321d5289c51f4574c1ae376d9f8eb821c6b1997c9b5f0a50d49",
+    "rigged/V118.glb": "ed6798914af44dd7c76b5416a92cc39a6c564e494a007b065a79313ac91edfcd"
+  },
+  "godot": "V118.glb  46 bones  40 meshes  action_V118_zip_turn 115°, idle-loop 14° loop, run-loop 48° loop, turn 90°, walk-loop 28° loop"
+}
