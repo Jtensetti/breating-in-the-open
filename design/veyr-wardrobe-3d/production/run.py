@@ -5,6 +5,7 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parent
 sys.path.insert(0,str(ROOT/'src'))
 from catalogue import PLATES,PLATE
+from validate_rig import clip_kind
 
 PHASES=('anatomy','geometry','rig','animation','cloth','engine')
 STATUS=HERE/'status.json'
@@ -237,12 +238,16 @@ def main():
         raise SystemExit('Two IDs contain the same GLB')
     rigs=set()
     hashes={}
+    verbs={}
+    triangles={}
     for path in sorted((HERE/'rigs').glob('*.json')):
         code=path.stem
         record=read(path)
         outcome=record['validator']
         if code not in bases or outcome['plate']!=code or outcome['errors'] or not record['godot'].startswith(code+'.glb  '):
             raise ValueError('Invalid rig evidence for '+code)
+        actions=[n for n in outcome['clips'] if clip_kind(n,code)=='action']
+        verbs[code]=', '.join(a.split('_',2)[-1].replace('_',' ') for a in actions)
         files=record['sha256']
         if 'rigged/'+code+'.glb' not in files or not any(k.endswith('.png') for k in files):
             raise ValueError('Missing rig or sheet for '+code)
@@ -272,6 +277,8 @@ def main():
                 raise ValueError('Recheck stage after changing the rig for '+code)
             if report.get('id')!=code or report.get('stage')!=stage or report.get('passed') is not True or not report.get('evidence'):
                 raise ValueError('Invalid finishing report for '+code)
+            if stage=='geometry':
+                triangles[code]=report['evidence']['triangles']
     pending=[code for code in ORDER if code not in bases]
     queue=pending if pending else [c for c in ORDER if len(finish.get(c,{}))<len(PHASES)]
     phase='base' if pending else ('finishing' if queue else 'final audit')
@@ -281,7 +288,9 @@ def main():
     summary=dict(plate_count=len(PLATE),verified_base_count=len(bases),phase=phase,
                  verified_finishing_counts=totals,next_batch=queue[:4],pending_base_ids=pending,
                  plate_status=states,rigged_count=len(rigs),verified_bases=bases,finishing=finish)
-    print(phase, len(bases),'of',len(PLATE),'bases verified. Next:',*queue[:4])
+    if command=='audit' and summary!=old:
+        raise ValueError('Register is stale. Review the evidence and refresh the register.')
+    print(phase, len(bases),'of',len(PLATE),'bases verified.',*(queue[:4] or ['No plates pending.']))
     if command not in ('verify','refresh'):return
     lines=['# Production register','',
            f'**{len(bases)} of {len(PLATE)}** base models verified · **{len(rigs)}** rigged · **{totals["engine"]}** passed all motion and engine checks',
@@ -355,6 +364,7 @@ def main():
                '[Elven children](elf-children.md) · '
                '[Fox cubs in motion](cub-motion.md) · '
                '[Fox cubs](fox-cubs.md) · '
+               '[Mittens, saddle fold, clasps and spring hop](glade-young-motion.md) · '
                '[Four wings in motion](glade-motion.md) · '
                '[Wingfolk](wingfolk.md) · [Orchard children](orchard-children.md) · [Three wing fittings](flight-studies.md) · [Dawn wings](dawn-wings.md) · [Orchard men](loft-men.md) · [Dry Nave masks](nave-court.md) · [Dry Nave men](nave-men.md) · [Final four masks](last-masks.md) · [Dry Nave children](nave-children.md) · [Rookery children](rook-children.md) · [Young Hornfolk](crag-children.md) · '
                '[Lift mechanic in motion](V110-motion.md) · '
@@ -390,15 +400,18 @@ def main():
         lines.append(f'| {f} | {sum(k in bases for k in keys)} | {len(keys)} | {sum("engine" in finish.get(k,{}) for k in keys)} |')
     lines+=['','## Next group','', ' · '.join(f'[{c} · {PLATE[c]["title"]}](../../veyr-wardrobe/{PLATE[c]["page"]})' for c in queue[:4]) or 'Final audit',
             '', '## Verified models','',
-            '| Design | People | Faction | Files | Triangles | Finished stages |','| --- | --- | --- | --- | ---: | --- |']
+            '| Design | People | Faction | Static study | Study triangles | Rig triangles | Plate action | Status and evidence |','| --- | --- | --- | --- | ---: | ---: | --- | --- |']
     for c in reversed(bases):
         r=rec[c]
         stage=states[c]
+        budget=f'{triangles[c]:,}' if c in triangles else '—'
+        verb=verbs.get(c,'—')
         if c in rigs:
             poses='../rigged/evidence/V108/V108-poses.png' if c=='V108' else f'poses/{c}.png'
             stage+=f' · [Animation](../rigged/{c}.glb) · [Poses]({poses}) · [Checks](rigs/{c}.json)'
-        lines.append(f'| [{c} · {r["title"]}](../{r["reference"]}) | {r["people"]} | {r["faction"]} | [Blender](../{r["blender"]}) · [GLB](../{r["glb"]}) · [Views](../{r["views"]}) | {r["triangles"]:,} | {stage} |')
+        lines.append(f'| [{c} · {r["title"]}](../{r["reference"]}) | {r["people"]} | {r["faction"]} | [Blender](../{r["blender"]}) · [GLB](../{r["glb"]}) · [Views](../{r["views"]}) | {r["triangles"]:,} | {budget} | {verb} | {stage} |')
     lines+=['','## Missing bases','']
+    if not pending:lines.append('None.')
     lines+=[f'- [{c} · {PLATE[c]["title"]}](../../veyr-wardrobe/{PLATE[c]["page"]})' for c in pending]
     (HERE/'index.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
     STATUS.write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

@@ -1,0 +1,13 @@
+{
+  "id": "323",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "3094e6411c71be7c7b28c754a82eadba95d88bfda0574a330da64f8ef0ccbc33",
+  "evidence": {
+    "smoke": "323.glb  55 bones  34 meshes  action_323_saddle_fold 76°, idle-loop 9° loop, run-loop 31° loop, turn 90°, walk-loop 20° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/323.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}
