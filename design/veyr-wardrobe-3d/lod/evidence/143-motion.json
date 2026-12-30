@@ -1,0 +1,1100 @@
+{
+  "10m": {
+    "sha256": "5ec0c322b8189668695f1b0503c522a3b302db7e7390bc14a07c71e7c6534b62",
+    "max_component_mapping_error_mm": 0,
+    "triangles_by_group": {
+      "plaitL": 920,
+      "cape": 1540,
+      "hood": 1024,
+      "body": 2120,
+      "earL": 196,
+      "bootR": 740,
+      "plaitR": 856,
+      "fastening": 464,
+      "legs": 1074,
+      "hemL": 728,
+      "earR": 196,
+      "bootL": 740,
+      "hemR": 728
+    },
+    "clips": {
+      "action_143_climb": {
+        "frames": 65,
+        "floor_mm": [
+          -0.0001,
+          0.0001
+        ],
+        "contact": {
+          "hood/earL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 7.3363
+          },
+          "hood/earR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 6.945
+          },
+          "cape/bootL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 300.4391
+          },
+          "cape/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 272.1778
+          },
+          "fastening/plaitL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 52.62
+          },
+          "fastening/plaitR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 39.3571
+          },
+          "cape/body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 16.4224
+          },
+          "cape/legs": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 112.9608
+          },
+          "cape/hemL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 83.6612
+          },
+          "cape/hemR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 47.9584
+          },
+          "cape/plaitL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 4.6533
+          },
+          "cape/plaitR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 2.7502
+          }
+        }
+      },
+      "idle-loop": {
+        "frames": 73,
+        "floor_mm": [
+          -0.0001,
+          0.0001
+        ],
+        "contact": {
+          "hood/earL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 7.3364
+          },
+          "hood/earR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 6.9447
+          },
+          "cape/bootL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 299.4444
+          },
+          "cape/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 270.8407
+          },
+          "fastening/plaitL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 51.3948
+          },
+          "fastening/plaitR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 37.6057
+          },
+          "cape/body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 16.5912
+          },
+          "cape/legs": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 112.0414
+          },
+          "cape/hemL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 72.5458
+          },
+          "cape/hemR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 44.3075
+          },
+          "cape/plaitL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 4.5836
+          },
+          "cape/plaitR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 4.1142
+          }
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "floor_mm": [
+          -0.0002,
+          6.819
+        ],
+        "contact": {
+          "hood/earL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 7.337
+          },
+          "hood/earR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 6.9452
+          },
+          "cape/bootL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 287.7953
+          },
+          "cape/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 240.3482
+          },
+          "fastening/plaitL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 62.4993
+          },
+          "fastening/plaitR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 48.4452
+          },
+          "cape/body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 15.9703
+          },
+          "cape/legs": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 95.4113
+          },
+          "cape/hemL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 83.3767
+          },
+          "cape/hemR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 70.7962
+          },
+          "cape/plaitL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 11.6402
+          },
+          "cape/plaitR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 11.1753
+          }
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "floor_mm": [
+          -0.0001,
+          0.0001
+        ],
+        "contact": {
+          "hood/earL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 7.3367
+          },
+          "hood/earR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 6.9448
+          },
+          "cape/bootL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 327.5186
+          },
+          "cape/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 306.6123
+          },
+          "fastening/plaitL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 49.5443
+          },
+          "fastening/plaitR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 40.3427
+          },
+          "cape/body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 16.5927
+          },
+          "cape/legs": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 128.175
+          },
+          "cape/hemL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 96.1719
+          },
+          "cape/hemR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 92.7424
+          },
+          "cape/plaitL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 2.73
+          },
+          "cape/plaitR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 0.9059
+          }
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "floor_mm": [
+          -0.0004,
+          0.0001
+        ],
+        "contact": {
+          "hood/earL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 7.337
+          },
+          "hood/earR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 6.9452
+          },
+          "cape/bootL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 293.503
+          },
+          "cape/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 256.4457
+          },
+          "fastening/plaitL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 56.0447
+          },
+          "fastening/plaitR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 41.8637
+          },
+          "cape/body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 16.3556
+          },
+          "cape/legs": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 105.6983
+          },
+          "cape/hemL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 90.7955
+          },
+          "cape/hemR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 78.5599
+          },
+          "cape/plaitL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 7.6951
+          },
+          "cape/plaitR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 7.4755
+          }
+        }
+      }
+    }
+  },
+  "40m": {
+    "sha256": "29407fc70a5ca3a88c58fcbe8945d119d8577797fed49aca040bcbe6d22708d5",
+    "max_component_mapping_error_mm": 0.0011193,
+    "triangles_by_group": {
+      "plaitL": 274,
+      "cape": 616,
+      "hood": 470,
+      "body": 620,
+      "earL": 100,
+      "bootR": 230,
+      "plaitR": 274,
+      "fastening": 144,
+      "legs": 370,
+      "hemL": 120,
+      "earR": 100,
+      "bootL": 230,
+      "hemR": 120
+    },
+    "clips": {
+      "action_143_climb": {
+        "frames": 65,
+        "floor_mm": [
+          -0.2246,
+          -0.2243
+        ],
+        "contact": {
+          "hood/earL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 7.6119
+          },
+          "hood/earR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 7.8197
+          },
+          "cape/bootL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 302.7191
+          },
+          "cape/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 274.5727
+          },
+          "fastening/plaitL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 53.8706
+          },
+          "fastening/plaitR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 40.3153
+          },
+          "cape/body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 17.2046
+          },
+          "cape/legs": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 112.8758
+          },
+          "cape/hemL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 89.081
+          },
+          "cape/hemR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 54.8292
+          },
+          "cape/plaitL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 8.3161
+          },
+          "cape/plaitR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 4.2569
+          }
+        }
+      },
+      "idle-loop": {
+        "frames": 73,
+        "floor_mm": [
+          -0.2246,
+          -0.2244
+        ],
+        "contact": {
+          "hood/earL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 7.6122
+          },
+          "hood/earR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 7.8199
+          },
+          "cape/bootL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 301.9036
+          },
+          "cape/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 273.23
+          },
+          "fastening/plaitL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 54.6422
+          },
+          "fastening/plaitR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 38.539
+          },
+          "cape/body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 16.9039
+          },
+          "cape/legs": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 111.9465
+          },
+          "cape/hemL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 80.6822
+          },
+          "cape/hemR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 51.2108
+          },
+          "cape/plaitL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 8.2429
+          },
+          "cape/plaitR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 7.8265
+          }
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "floor_mm": [
+          -0.2246,
+          6.6902
+        ],
+        "contact": {
+          "hood/earL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 7.6129
+          },
+          "hood/earR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 7.8201
+          },
+          "cape/bootL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 293.4529
+          },
+          "cape/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 242.6718
+          },
+          "fastening/plaitL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 64.4222
+          },
+          "fastening/plaitR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 50.4978
+          },
+          "cape/body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 16.7176
+          },
+          "cape/legs": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 104.3961
+          },
+          "cape/hemL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 84.3212
+          },
+          "cape/hemR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 71.2714
+          },
+          "cape/plaitL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 13.9794
+          },
+          "cape/plaitR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 13.5739
+          }
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "floor_mm": [
+          -0.2245,
+          -0.1285
+        ],
+        "contact": {
+          "hood/earL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 7.6123
+          },
+          "hood/earR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 7.8199
+          },
+          "cape/bootL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 333.4061
+          },
+          "cape/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 308.6602
+          },
+          "fastening/plaitL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 51.3326
+          },
+          "fastening/plaitR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 40.0263
+          },
+          "cape/body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 16.904
+          },
+          "cape/legs": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 124.6762
+          },
+          "cape/hemL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 98.6746
+          },
+          "cape/hemR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 92.1698
+          },
+          "cape/plaitL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 7.7743
+          },
+          "cape/plaitR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 3.3263
+          }
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "floor_mm": [
+          -0.2246,
+          -0.1287
+        ],
+        "contact": {
+          "hood/earL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 7.6131
+          },
+          "hood/earR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 7.8201
+          },
+          "cape/bootL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 297.7804
+          },
+          "cape/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 258.8445
+          },
+          "fastening/plaitL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 58.7147
+          },
+          "fastening/plaitR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 43.3821
+          },
+          "cape/body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 16.8387
+          },
+          "cape/legs": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 111.3602
+          },
+          "cape/hemL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 93.5037
+          },
+          "cape/hemR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 79.2182
+          },
+          "cape/plaitL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 10.7453
+          },
+          "cape/plaitR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 10.4117
+          }
+        }
+      }
+    }
+  },
+  "120m": {
+    "sha256": "66264917e4e7b77e2b194ef082fe65c66795078c3ae2ce6230a8fe8725e9ba4a",
+    "max_component_mapping_error_mm": 0.00074,
+    "triangles_by_group": {
+      "plaitL": 52,
+      "cape": 112,
+      "hood": 76,
+      "body": 160,
+      "earL": 28,
+      "bootR": 44,
+      "plaitR": 52,
+      "fastening": 8,
+      "legs": 100,
+      "hemL": 30,
+      "earR": 28,
+      "bootL": 44,
+      "hemR": 30
+    },
+    "clips": {
+      "action_143_climb": {
+        "frames": 65,
+        "floor_mm": [
+          -0.0001,
+          0.0002
+        ],
+        "contact": {
+          "hood/earL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 6.7644
+          },
+          "hood/earR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 7.5344
+          },
+          "cape/bootL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 311.0842
+          },
+          "cape/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 277.2996
+          },
+          "fastening/plaitL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 57.4554
+          },
+          "fastening/plaitR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 39.7977
+          },
+          "cape/body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 14.1187
+          },
+          "cape/legs": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 112.0745
+          },
+          "cape/hemL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 87.5754
+          },
+          "cape/hemR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 62.1914
+          },
+          "cape/plaitL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 18.5803
+          },
+          "cape/plaitR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 7.1325
+          }
+        }
+      },
+      "idle-loop": {
+        "frames": 73,
+        "floor_mm": [
+          0.0,
+          0.0001
+        ],
+        "contact": {
+          "hood/earL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 6.7644
+          },
+          "hood/earR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 7.5344
+          },
+          "cape/bootL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 310.0237
+          },
+          "cape/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 276.0958
+          },
+          "fastening/plaitL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 57.5052
+          },
+          "fastening/plaitR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 39.0357
+          },
+          "cape/body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 12.9833
+          },
+          "cape/legs": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 111.246
+          },
+          "cape/hemL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 84.0451
+          },
+          "cape/hemR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 58.9673
+          },
+          "cape/plaitL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 18.5793
+          },
+          "cape/plaitR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 13.995
+          }
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "floor_mm": [
+          -0.0001,
+          6.8189
+        ],
+        "contact": {
+          "hood/earL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 6.7666
+          },
+          "hood/earR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 7.5353
+          },
+          "cape/bootL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 296.9802
+          },
+          "cape/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 248.5486
+          },
+          "fastening/plaitL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 68.7569
+          },
+          "fastening/plaitR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 48.0964
+          },
+          "cape/body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 11.1966
+          },
+          "cape/legs": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 112.2232
+          },
+          "cape/hemL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 107.2242
+          },
+          "cape/hemR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 110.0091
+          },
+          "cape/plaitL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 24.2323
+          },
+          "cape/plaitR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 20.9768
+          }
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "floor_mm": [
+          -0.0,
+          0.0002
+        ],
+        "contact": {
+          "hood/earL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 6.7648
+          },
+          "hood/earR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 7.5344
+          },
+          "cape/bootL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 337.6618
+          },
+          "cape/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 316.7231
+          },
+          "fastening/plaitL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 55.1236
+          },
+          "fastening/plaitR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 41.0368
+          },
+          "cape/body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 13.1671
+          },
+          "cape/legs": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 130.3099
+          },
+          "cape/hemL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 113.3073
+          },
+          "cape/hemR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 103.1102
+          },
+          "cape/plaitL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 12.2638
+          },
+          "cape/plaitR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 8.0595
+          }
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "floor_mm": [
+          -0.0002,
+          0.0001
+        ],
+        "contact": {
+          "hood/earL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 6.7651
+          },
+          "hood/earR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 7.5345
+          },
+          "cape/bootL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 301.9542
+          },
+          "cape/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 263.0884
+          },
+          "fastening/plaitL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 62.4414
+          },
+          "fastening/plaitR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 42.2578
+          },
+          "cape/body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 12.4171
+          },
+          "cape/legs": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 120.9132
+          },
+          "cape/hemL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 105.5467
+          },
+          "cape/hemR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 103.1954
+          },
+          "cape/plaitL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 21.6298
+          },
+          "cape/plaitR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 17.088
+          }
+        }
+      }
+    }
+  }
+}

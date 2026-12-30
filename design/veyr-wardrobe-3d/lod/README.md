@@ -17,6 +17,8 @@ Distance meshes are separate from the individual high-detail Blender studies and
 | [133 · The First Apples](133.md) | 15,882 | 4,904 | 893 | [Acceptance](../production/lod/133.json) |
 | [141 · The Reed Cutter](141.md) | 14,520 | 4,670 | 898 | [Acceptance](../production/lod/141.json) |
 | [142 · Bells of Remembrance](142.md) | 15,454 | 4,819 | 887 | [Acceptance](../production/lod/142.json) |
+| [143 · At the Lock Gate](143.md) | 16,808 | 4,975 | 898 | [Acceptance](../production/lod/143.json) |
+| [211 · The Line Master](211.md) | 15,113 | 4,821 | 872 | [Acceptance](../production/lod/211.json) |
 | [V121 · Signal Light Operator](V121.md) | 16,993 | 4,606 | 883 | [Acceptance](../production/lod/V121.json) |
 
 The per-plate pages document the actual fitted geometry, authoring source, visually reviewed render, projection comparison, five imported animation clips, checksums and measured engine checks. The [standalone Godot preview](preview_lod.gd) implements hysteresis and animation-time continuity; the [nine-character preview reset regression](evidence/preview-reset-regression.json) checks clip selection and 16 switches per character. Headless checks do not establish rendered crowd performance. Live collision-aware secondary motion, physical response and mixed-crowd profiling remain separate gates.
