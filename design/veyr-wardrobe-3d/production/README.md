@@ -62,7 +62,7 @@ Use `python3 production/register_rig.py 712` after rendering actual exported cli
 
 ### Ground contact across the entire mesh
 
-[Ground measurements](ground.json) cover the first 46 reviewed GLBs. [The sampler](../src/check_ground.py) re-imports the clips in Blender, evaluates all bound meshes at every other frame plus each endpoint and records the lowest point of each clip in millimetres. This includes shoes, brush tips, hems and rigid fittings. A negative value means a vertex fell below the studio floor. An airborne frame can have a positive minimum. The lowest sample alone cannot prove foot planting or exclude sliding.
+[Ground measurements](ground.json) cover the first 79 reviewed GLBs. [The sampler](../src/check_ground.py) re-imports the clips in Blender, evaluates all bound meshes at every other frame plus each endpoint and records the lowest point of each clip in millimetres. This includes shoes, brush tips, hems and rigid fittings. A negative value means a vertex fell below the studio floor. An airborne frame can have a positive minimum. The lowest sample alone cannot prove foot planting or exclude sliding.
 
 ```sh
 blender -t 1 -b --factory-startup --disable-autoexec --python-exit-code 1 -P src/check_ground.py -- --json /tmp/wardrobe-ground.json

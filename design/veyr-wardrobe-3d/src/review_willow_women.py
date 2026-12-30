@@ -70,6 +70,12 @@ def probe(code):
             meshes={o.name:o.evaluated_get(graph) for o in parts}
             shoes=[min(p.z for p in pts(k+' shoe')) for k in ('Left','Right')]
             ground.append(min(shoes))
+            if code=='121':
+                for side in ('Left','Right'):
+                    height=min(p.z for p in pts(side+' dance coat'))
+                    track(action.name+' '+side+' hem',height)
+                    if height<0:
+                        raise ValueError(f'{action.name} frame {frame} {side} hem below floor {height}')
             if not action.name.startswith('action_'):continue
             if code in ('121','131'):
                 axis=joint('hips').to_3x3()@V((1,0,0))

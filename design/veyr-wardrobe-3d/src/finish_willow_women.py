@@ -611,8 +611,10 @@ class Willow(Elf):
                 spread=(8*swing+43*mount) if k==1 else 0
                 m['front'+d]=rot(front,-s*spread,-5*swing)
                 if k==1:
-                    self.move('lower'+d,(0,0,9))
-                    self.move('fall'+d,(0,0,9))
+                    # Take up the lower panel when the centre of mass drops at a run.
+                    tuck=17 if clip=='run-loop' else 9
+                    self.move('lower'+d,(0,0,tuck))
+                    self.move('fall'+d,(0,0,tuck))
                 if k==1 and work:
                     self.move('front'+d,(s*60*mount,-20*mount,-13*mount))
                     self.move('back'+d,(s*63*mount,0,-13*mount))
