@@ -1,6 +1,6 @@
 # Wardrobe production
 
-[Current register and next group](index.md) · [Verified assets](status.json) · [Illustrated sources](../../veyr-wardrobe/index.md) · [Finishing brief](HANDOFF.md)
+[Current register and next group](index.md) · [Elves and Knytlings](comparisons.md) · [Verified assets](status.json) · [Illustrated sources](../../veyr-wardrobe/index.md) · [Finishing brief](HANDOFF.md)
 
 Work from the current tip of `design/veyr-kit-1.5.1` in `Jtensetti/breating-in-the-open`. Keep source plates, high-detail studies and playable project files separate. The original eight figures remain the reference cast for the linked display case. New releases go in the same model directories and the [production register](index.md).
 

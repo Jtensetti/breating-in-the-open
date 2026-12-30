@@ -1,24 +1,28 @@
 # Production register
 
-**12 of 213** base models verified · **0** passed all motion and engine checks
+**16 of 213** base models verified · **0** passed all motion and engine checks
 
 [Procedure](README.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
 
 | Faction | Verified bases | Total plates | Finished |
 | --- | ---: | ---: | ---: |
-| Skeld Watch | 3 | 56 | 0 |
-| Stormkin | 3 | 51 | 0 |
-| Hearthbound | 3 | 53 | 0 |
-| Merefolk | 3 | 53 | 0 |
+| Skeld Watch | 4 | 56 | 0 |
+| Stormkin | 4 | 51 | 0 |
+| Hearthbound | 4 | 53 | 0 |
+| Merefolk | 4 | 53 | 0 |
 
 ## Next group
 
-[211 · The Line Master](../../veyr-wardrobe/plates/211.md) · [221 · The Saddler](../../veyr-wardrobe/plates/221.md) · [231 · The Jam Maker](../../veyr-wardrobe/plates/231.md) · [241 · The Ferry Bailiff](../../veyr-wardrobe/plates/241.md)
+[311 · In the Rope Workshop](../../veyr-wardrobe/plates/311.md) · [321 · Above the Herd](../../veyr-wardrobe/plates/321.md) · [331 · The Pollen Festival](../../veyr-wardrobe/plates/331.md) · [341 · At the Turn of the Tide](../../veyr-wardrobe/plates/341.md)
 
 ## Verified models
 
 | Design | People | Faction | Files | Triangles | Finished stages |
 | --- | --- | --- | --- | ---: | --- |
+| [241 · The Ferry Bailiff](../../veyr-wardrobe/plates/241.md) | Knytlings | Merefolk | [Blender](../blend/241.blend) · [GLB](../glb/241.glb) · [Views](../renders/241.png) | 87,022 | Base only |
+| [231 · The Jam Maker](../../veyr-wardrobe/plates/231.md) | Knytlings | Hearthbound | [Blender](../blend/231.blend) · [GLB](../glb/231.glb) · [Views](../renders/231.png) | 120,592 | Base only |
+| [221 · The Saddler](../../veyr-wardrobe/plates/221.md) | Knytlings | Stormkin | [Blender](../blend/221.blend) · [GLB](../glb/221.glb) · [Views](../renders/221.png) | 116,534 | Base only |
+| [211 · The Line Master](../../veyr-wardrobe/plates/211.md) | Knytlings | Skeld Watch | [Blender](../blend/211.blend) · [GLB](../glb/211.glb) · [Views](../renders/211.png) | 121,456 | Base only |
 | [141 · The Reed Cutter](../../veyr-wardrobe/plates/141.md) | Elves | Merefolk | [Blender](../blend/141.blend) · [GLB](../glb/141.glb) · [Views](../renders/141.png) | 91,390 | Base only |
 | [131 · The Harvest Dance](../../veyr-wardrobe/plates/131.md) | Elves | Hearthbound | [Blender](../blend/131.blend) · [GLB](../glb/131.glb) · [Views](../renders/131.png) | 119,460 | Base only |
 | [121 · The Dance in Oruun](../../veyr-wardrobe/plates/121.md) | Elves | Stormkin | [Blender](../blend/121.blend) · [GLB](../glb/121.glb) · [Views](../renders/121.png) | 115,364 | Base only |
