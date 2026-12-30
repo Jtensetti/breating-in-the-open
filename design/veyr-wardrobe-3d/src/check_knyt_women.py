@@ -1,0 +1,84 @@
+"""Rest fit of Knytling women in three factions. No posed motion implied."""
+import json
+from pathlib import Path
+import sys
+import bpy
+from mathutils.bvhtree import BVHTree
+
+SOURCE = Path(__file__).resolve().parent
+sys.path.insert(0,str(SOURCE))
+from validate_rig import Glb
+
+TESTS = {
+ 'V102':[('Grasping tail','Jacket body'),('Grasping tail','Coat braid'),
+         ('Flow wheel','Fixed grille'),('Flow wheel','Return wheel'),('Flow wheel','Jacket body'),
+         ('Flow wheel','guard'),('Flow wheel','hand'),('hand','thigh case'),('guard','thigh case'),
+         ('thigh case','shoe'),('coolant','cooling shell')],
+ 'V202':[('Grasping tail','Scalloped edge'),('Grasping tail','Wedding skirts'),('Grasping tail','leg'),
+         ('pearls','sleeve'),('pearls','eye'),('pearls','Gold clasps'),('hand','Wedding skirts'),
+         ('cap spiral','eye'),('Scalloped edge','leg')],
+ 'V302':[('Grasping tail','Notched waist'),('Grasping tail','Notch braid'),('Pleated ruff','Skull'),
+         ('Pleated ruff','eye'),('Rainbow apron','leg'),('Scallops','leg'),('Apron loops','hand'),
+         ('Rainbow apron','hand'),('Scallops','hand'),('Pointed lace','Skull')],
+ 'V402':[('Grasping tail','Ivory tassel'),('Grasping tail','Overlapping skirts'),('hand','Ivory tassel'),
+         ('Wire funnel','Skull'),('Wire funnel','eye'),('organza','platform'),('hand','Overlapping skirts'),
+         ('platform','Overlapping skirts'),('Ivory tassel','Overlapping skirts')]
+}
+
+
+def check(code):
+    root=SOURCE.parent
+    bpy.ops.wm.open_mainfile(filepath=str(root/'blend'/(code+'.blend')),load_ui=False,use_scripts=False)
+    parts={o.name:o for o in bpy.data.objects[code].children}
+    cache={}
+    def surface(part):
+        if part not in cache:
+            names=[part] if part in parts else [side+' '+part for side in ('Left','Right')]
+            verts,faces=[],[]
+            for name in names:
+                obj=parts[name]
+                start=len(verts)
+                verts.extend(obj.matrix_world@v.co for v in obj.data.vertices)
+                faces.extend(tuple(i+start for i in t.vertices) for t in obj.data.loop_triangles)
+            cache[part]=BVHTree.FromPolygons(verts,faces,all_triangles=True),faces
+        return cache[part]
+    hits={x+' vs '+y:len(surface(x)[0].overlap(surface(y)[0])) for x,y in TESTS[code]}
+    shells={}
+    for key in ('Jacket body','Left sleeve','Right sleeve','Left leg','Right leg',
+                'Left shoe','Right shoe','Grasping tail'):
+        tree,faces=surface(key)
+        shells[key]=sum(1 for i,j in tree.overlap(tree) if j>i and set(faces[i]).isdisjoint(faces[j]))
+    glb=Glb(root/'glb'/(code+'.glb'))
+    triangles=0
+    bad={}
+    for mesh in glb.get('meshes'):
+        for primitive in mesh['primitives']:
+            a=primitive['attributes']
+            indices=glb.accessor(primitive['indices'])
+            uv=glb.accessor(a['TEXCOORD_0'])
+            assert all(-.00001<=v<=1.00001 for row in uv for v in row)
+            triangles+=len(indices)//3
+            collapsed=0
+            for i in range(0,len(indices),3):
+                (a,b),(c,d),(e,f)=[uv[k[0] if isinstance(k,(tuple,list)) else k] for k in indices[i:i+3]]
+                collapsed+=int((c-a)*(f-b)==(d-b)*(e-a))
+            if collapsed:bad[mesh['name']]=collapsed
+    sheer=[m['name'] for m in glb.get('materials') if m.get('alphaMode')=='BLEND']
+    assert len(sheer)==int(code in ('V102','V402'))
+    assert len(glb.get('materials'))==2+len(sheer)
+    return dict(id=code,triangles=triangles,materials=len(glb.get('materials')),sheer=sheer,
+                intersections=hits,nonadjacent_self_crossings=shells,collapsed_uv=bad)
+
+
+if __name__=='__main__':
+    args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else list(TESTS)
+    reports=[]
+    for code in args:
+        result=check(code)
+        print('KNW '+json.dumps(result),flush=True)
+        reports.append(result)
+    if any(r['triangles']>18000 or any(r['intersections'].values()) or r['collapsed_uv'] or
+           any(r['nonadjacent_self_crossings'].values()) for r in reports):
+        raise ValueError('Knytling fit, geometry or UV check failed')
+    if '--' not in sys.argv:
+        (SOURCE.parent/'production/knyt-women-checks.json').write_text(json.dumps(reports,indent=2)+'\n')

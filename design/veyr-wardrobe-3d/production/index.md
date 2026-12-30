@@ -1,15 +1,15 @@
 # Production register
 
-**130 of 213** base models verified · **87** rigged · **87** passed all motion and engine checks
+**134 of 213** base models verified · **87** rigged · **87** passed all motion and engine checks
 
-[Procedure](README.md) · [Physics and materials](../MECHANICS.md) · [Couriers, weavers and hosts in motion](fox-womenswear-motion.md) · [The Copper Heiress on the stair](copper-heiress.md) · [Hornfolk women at work and at the feast](forge-women-motion.md) · [Hornfolk women in motion](horn-women-motion.md) · [Hornfolk women variations](horn-women.md) · [Elven town clothes in motion](elf-town-motion.md) · [Willowmere men in motion](willow-men-motion.md) · [Willowmere trail and court motions](willow-women-motion.md) · [Elven town clothes](elf-town.md) · [Willowmere women in motion](elf-women-motion.md) · [Elven women variations](elf-women.md) · [Hornfolk men at work](forge-men-motion.md) · [Hornfolk men in motion](horn-men-motion.md) · [Hornfolk men variations](horn-men.md) · [Bellman, button caster and customs clerk in motion](knyt-men-motion.md) · [Knytling men variations](knyt-men.md) · [Foxfolk women variations](fox-womenswear.md) · [Bearfolk men variations in motion](bear-variations-motion.md) · [Bearfolk men variations](bear-variations.md) · [Bearfolk women in motion](bear-dress-motion.md) · [Bearfolk women variations](bear-dress.md) · [Foxfolk women in motion](fox-women-motion.md) · [Foxfolk men](fox-men.md) · [Foxfolk variations](fox-variations.md) · [Bearfolk children in motion](bear-cub-motion.md) · [Bearfolk children](bear-cubs.md) · [Bearfolk women in motion](bear-women-motion.md) · [Bearfolk men](bear-men.md) · [Dust Rider](V207-motion.md) · [Cold store worker](V108-motion.md) · [Bearfolk motions](bear-motion.md) · [Elven children](elf-children.md) · [Fox cubs in motion](cub-motion.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Orchard children](orchard-children.md) · [Lift mechanic in motion](V110-motion.md) · [Harbour children in motion](quay-motion.md) · [Harbour children](harbour-children.md) · [Rider, founder and singer](rider-founder-singer.md) · [From the stable to the shaft](stable-to-shaft.md) · [Winter and water](winter-and-water.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
+[Procedure](README.md) · [Physics and materials](../MECHANICS.md) · [Couriers, weavers and hosts in motion](fox-womenswear-motion.md) · [The Copper Heiress on the stair](copper-heiress.md) · [Hornfolk women at work and at the feast](forge-women-motion.md) · [Hornfolk women in motion](horn-women-motion.md) · [Hornfolk women variations](horn-women.md) · [Elven town clothes in motion](elf-town-motion.md) · [Willowmere men in motion](willow-men-motion.md) · [Willowmere trail and court motions](willow-women-motion.md) · [Elven town clothes](elf-town.md) · [Willowmere women in motion](elf-women-motion.md) · [Elven women variations](elf-women.md) · [Hornfolk men at work](forge-men-motion.md) · [Hornfolk men in motion](horn-men-motion.md) · [Hornfolk men variations](horn-men.md) · [Bellman, button caster and customs clerk in motion](knyt-men-motion.md) · [Knytling men variations](knyt-men.md) · [Knytling women variations](knyt-women.md) · [Foxfolk women variations](fox-womenswear.md) · [Bearfolk men variations in motion](bear-variations-motion.md) · [Bearfolk men variations](bear-variations.md) · [Bearfolk women in motion](bear-dress-motion.md) · [Bearfolk women variations](bear-dress.md) · [Foxfolk women in motion](fox-women-motion.md) · [Foxfolk men](fox-men.md) · [Foxfolk variations](fox-variations.md) · [Bearfolk children in motion](bear-cub-motion.md) · [Bearfolk children](bear-cubs.md) · [Bearfolk women in motion](bear-women-motion.md) · [Bearfolk men](bear-men.md) · [Dust Rider](V207-motion.md) · [Cold store worker](V108-motion.md) · [Bearfolk motions](bear-motion.md) · [Elven children](elf-children.md) · [Fox cubs in motion](cub-motion.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Orchard children](orchard-children.md) · [Lift mechanic in motion](V110-motion.md) · [Harbour children in motion](quay-motion.md) · [Harbour children](harbour-children.md) · [Rider, founder and singer](rider-founder-singer.md) · [From the stable to the shaft](stable-to-shaft.md) · [Winter and water](winter-and-water.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
 
 | Faction | Verified bases | Total plates | Finished |
 | --- | ---: | ---: | ---: |
-| Skeld Watch | 33 | 56 | 23 |
-| Stormkin | 32 | 51 | 21 |
-| Hearthbound | 33 | 53 | 21 |
-| Merefolk | 32 | 53 | 22 |
+| Skeld Watch | 34 | 56 | 23 |
+| Stormkin | 33 | 51 | 21 |
+| Hearthbound | 34 | 53 | 21 |
+| Merefolk | 33 | 53 | 22 |
 
 ## Next group
 
@@ -19,6 +19,10 @@
 
 | Design | People | Faction | Files | Triangles | Finished stages |
 | --- | --- | --- | --- | ---: | --- |
+| [V402 · Tea at the Customs House](../../veyr-wardrobe/plates/V402.md) | Knytlings | Merefolk | [Blender](../blend/V402.blend) · [GLB](../glb/V402.glb) · [Views](../renders/V402.png) | 17,506 | base done |
+| [V302 · The Lacemaker Beneath the Square](../../veyr-wardrobe/plates/V302.md) | Knytlings | Hearthbound | [Blender](../blend/V302.blend) · [GLB](../glb/V302.glb) · [Views](../renders/V302.png) | 15,838 | base done |
+| [V202 · The Wedding on the Plain](../../veyr-wardrobe/plates/V202.md) | Knytlings | Stormkin | [Blender](../blend/V202.blend) · [GLB](../glb/V202.glb) · [Views](../renders/V202.png) | 16,532 | base done |
+| [V102 · The Steam Valve Cleaner](../../veyr-wardrobe/plates/V102.md) | Knytlings | Skeld Watch | [Blender](../blend/V102.blend) · [GLB](../glb/V102.glb) · [Views](../renders/V102.png) | 16,022 | base done |
 | [V410 · Chief Customs Clerk of the Canal](../../veyr-wardrobe/plates/V410.md) | Knytlings | Merefolk | [Blender](../blend/V410.blend) · [GLB](../glb/V410.glb) · [Views](../renders/V410.png) | 17,916 | verified · [Animation](../rigged/V410.glb) · [Poses](poses/V410.png) · [Checks](rigs/V410.json) |
 | [V310 · The Button Caster on His Day Off](../../veyr-wardrobe/plates/V310.md) | Knytlings | Hearthbound | [Blender](../blend/V310.blend) · [GLB](../glb/V310.glb) · [Views](../renders/V310.png) | 17,774 | verified · [Animation](../rigged/V310.glb) · [Poses](poses/V310.png) · [Checks](rigs/V310.json) |
 | [V210 · The Herd’s Bellman](../../veyr-wardrobe/plates/V210.md) | Knytlings | Stormkin | [Blender](../blend/V210.blend) · [GLB](../glb/V210.glb) · [Views](../renders/V210.png) | 17,914 | verified · [Animation](../rigged/V210.glb) · [Poses](poses/V210.png) · [Checks](rigs/V210.json) |
@@ -175,10 +179,6 @@
 - [S304 · The Night Watch in the Bell Vault](../../veyr-wardrobe/plates/S304.md)
 - [S404 · Judge of the Customs Court](../../veyr-wardrobe/plates/S404.md)
 - [S106 · The Alarm over Haldren](../../veyr-wardrobe/plates/S106.md)
-- [V102 · The Steam Valve Cleaner](../../veyr-wardrobe/plates/V102.md)
-- [V202 · The Wedding on the Plain](../../veyr-wardrobe/plates/V202.md)
-- [V302 · The Lacemaker Beneath the Square](../../veyr-wardrobe/plates/V302.md)
-- [V402 · Tea at the Customs House](../../veyr-wardrobe/plates/V402.md)
 - [V103 · The Crane Runway Inspector](../../veyr-wardrobe/plates/V103.md)
 - [V203 · The Scout in a Crosswind](../../veyr-wardrobe/plates/V203.md)
 - [V403 · The Silk Weavers’ Best Customer](../../veyr-wardrobe/plates/V403.md)
