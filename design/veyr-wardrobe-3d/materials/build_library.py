@@ -34,6 +34,8 @@ SPECS={
  "emissive": ("neutral",.48,0,0,0,0,.1,.1,0,0,0,.5,"hard",.1),
  "composite": ("neutral",.66,0,0,0,0,0,0,0,0,0,.5,"unresolved",.12)
 }
+from wardrobe_semantics import EXTRA_SPECS, refine
+SPECS.update(EXTRA_SPECS)
 FIELDS=("map","roughness","metallic","normal_strength","dye_variation","absorbency","water_film","frost_affinity","char_affinity","corrosion_affinity","flexibility","damping","contact_cue","tile_m")
 def dump(path,obj): path.write_text(json.dumps(obj,ensure_ascii=False,separators=(',',':'),sort_keys=True)+'\n')
 def profiles():
@@ -151,6 +153,7 @@ def bindings(root):
     for slot,p in enumerate(d['meshes'][node['mesh']]['primitives']):
      mat=d['materials'][p['material']]
      f,status=classify(name,mat,entry['people'])
+     if tier=='close': f,status=refine(code,name,mat,entry['people'],f,status)
      override=overrides.get(code,{}) if tier=='close' else {}
      if override and override['sha256']!=digest: raise ValueError(f"{code}: stale artist overrides")
      key=name+'|'+str(slot)

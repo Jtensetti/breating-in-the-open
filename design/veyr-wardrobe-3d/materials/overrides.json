@@ -1,5 +1,60 @@
 {
   "overrides": {
+    "112": {
+      "sha256": "e8114e64792652d938dd9eae10eca394573beb1859149c50f0b75510b6dfa76e",
+      "surfaces": {
+        "Reed ends|0": {
+          "evidence": "src/finish_willow_men.py:233 Paired FLAX strands hang from the belt. Most frequent vertex colour #e5bd85.",
+          "family": "cordage",
+          "source": "Dyed surfaces"
+        },
+        "Reed knot|0": {
+          "evidence": "src/finish_willow_men.py:230 FLAX knot and belt edging. Most frequent vertex colour #e5bd85.",
+          "family": "cordage",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "141": {
+      "sha256": "0d59ef592c8fb4c80ff93141da81689bb3541426ef62f3cd4609b1055bbf813c",
+      "surfaces": {
+        "Reed sickle|0": {
+          "evidence": "src/finish_willow_women.py:385 HIDE handle, STEEL blade on a separate slot. Most frequent vertex colour #77432c.",
+          "family": "leather",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "222": {
+      "sha256": "45e74bc7d7f495dfaed91564340de125b1754a0c64d320366345d02ee8481d48",
+      "surfaces": {
+        "Knot and weights|0": {
+          "evidence": "src/m222.py:322 Twisted three-strand pull, knot and tassels dominate the dyed slot. Most frequent vertex colour #9f2920.",
+          "family": "cordage",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "243": {
+      "sha256": "2a8bd8d4767e6ea7511e76e04974f5b8c1aebe51389ea545a954b10bf9584659",
+      "surfaces": {
+        "Three toggles|0": {
+          "evidence": "src/m243.py:87 Hide patches, trim and oak toggle share a slot. Use the fastening strap response. Most frequent vertex colour #b07038.",
+          "family": "leather",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "311": {
+      "sha256": "81449b5b12bd6f008246629a6986ed54b117e735f3a74f0b97cfffcc49a918c5",
+      "surfaces": {
+        "Hip rings and line coils|0": {
+          "evidence": "src/m311.py:444 Twisted hemp line dominates the dyed geometry beside leather tabs and separate bronze rings. Most frequent vertex colour #d8aa6d.",
+          "family": "cordage",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
     "312": {
       "sha256": "dbfaf345c94e6045680bb3bf528ff6d2fb0509b0a418dc4b80c0b2308775f74f",
       "surfaces": {
@@ -26,6 +81,51 @@
         "Right side closures|0": {
           "evidence": "src/m312.py side closures use cognac/leather/saddle straps.",
           "family": "leather",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "321": {
+      "sha256": "49f911c7fa92f57f5d1040bf81a2ad8a1869c3f1e52e1b90d3eb0c3d3d13667e",
+      "surfaces": {
+        "Twin side buckles|0": {
+          "evidence": "src/m321.py:373 Leather grid forms the strap beneath the gold loops. Most frequent vertex colour #815039.",
+          "family": "leather",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "331": {
+      "sha256": "23a65e5eb4715ac2bc4902053661e855e415c6200fe7d84dae142474a9cfd052",
+      "surfaces": {
+        "Side buckles|0": {
+          "evidence": "src/m331.py:307 Wine-coloured corset strap beneath separate gold and bronze fittings. Most frequent vertex colour #511923.",
+          "family": "leather",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "333": {
+      "sha256": "720aa9fd061ef6926e5c73de36b0a2965bd327d6da65e36386c614da944b3c32",
+      "surfaces": {
+        "Left side clasps|1": {
+          "evidence": "src/m333.py:153 CREAM beads set into separate brass bases. Most frequent vertex colour #f9dfae.",
+          "family": "jewel",
+          "source": "Dyed surfaces"
+        },
+        "Right side clasps|1": {
+          "evidence": "src/m333.py:153 CREAM beads set into separate brass bases. Most frequent vertex colour #f9dfae.",
+          "family": "jewel",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "342": {
+      "sha256": "1748811010770e82f3ba8294c37b90424ca6d0f4f3ed595b5cc34a92fb85a5ac",
+      "surfaces": {
+        "Right bound shoulder|0": {
+          "evidence": "src/m342.py:406 Navy shoulder panel bound with trim and ivory piping. Most frequent vertex colour #edd8b6.",
+          "family": "linen",
           "source": "Dyed surfaces"
         }
       }
@@ -60,6 +160,96 @@
         }
       }
     },
+    "413": {
+      "sha256": "920eba2db381be3d31e6389f573dafa9e26a4cb9acd1f11eff8f8a589563e8a8",
+      "surfaces": {
+        "Rear lock|1": {
+          "evidence": "src/m413.py:75 Five HIDE dots and a YARN centre sit on a separate metal base. Most frequent vertex colour #734125.",
+          "family": "leather",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "421": {
+      "sha256": "f4d45bec612c457214586664f6e5eb40a09212b3f90af33e58951e1acc2f9c73",
+      "surfaces": {
+        "Five slanting clasps|0": {
+          "evidence": "src/m421.py:246 Tar-coloured surrounds and saddle tan tabs dominate the dyed clasp backing. Most frequent vertex colour #2c2120.",
+          "family": "leather",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "422": {
+      "sha256": "89097a2743e39d67fc527afecae61f5eecdc34f7e4dcda6c37d66d95c3e75ac9",
+      "surfaces": {
+        "Five hammered buttons|0": {
+          "evidence": "src/m422.py:444 Only the leather mounting strips occupy this slot. Most frequent vertex colour #58352b.",
+          "family": "leather",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "432": {
+      "sha256": "2fe53d828557be9d8635ffe3ec783a15ad6c490abd62acbdfb00808e0f292e83",
+      "surfaces": {
+        "Blue pin lights|0": {
+          "evidence": "src/m432.py:156 models eye socket, blue glass bead and cyan/white catchlights. Preserve the non-emitting GLB response, with eye gloss only.",
+          "family": "eye",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "433": {
+      "sha256": "ff607f1e78b19eb812247ccda41b4fbd41a52dabd018ed27b6303a0ea430ad95",
+      "surfaces": {
+        "Flour scatter|0": {
+          "evidence": "src/m433.py:82 Flour flecks on the apron. Retain the existing pale powder colour. Most frequent vertex colour #fff7e5.",
+          "family": "neutral",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "521": {
+      "sha256": "ace0bd784891b3dd9fc19b9640a28bfb0279a6d08dc2514d7bb770082ec67305",
+      "surfaces": {
+        "Golden swing clasps|1": {
+          "evidence": "src/m521.py:309 Only the Woven gold inset colour remains on this slot. Most frequent vertex colour #ffd489.",
+          "family": "embroidery",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "531": {
+      "sha256": "2630c3cb981e322d3e1ccc3736eb3888c38d92563ade9bd2090c5743c23212c2",
+      "surfaces": {
+        "Portrait|0": {
+          "evidence": "src/m531.py:351-376 sculpts a skin-only head. The dyed slot contains only #af5f3d.",
+          "family": "skin",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "532": {
+      "sha256": "07f2856cbdc58a5a738968cbcb08d47f69c9005b6256506fcb8cc80a0726b33a",
+      "surfaces": {
+        "Forged hammer|0": {
+          "evidence": "src/finish_forge_men.py:168 Brown tapered tool haft. Wood response for handle only, forged steel separate. Most frequent vertex colour #53372b.",
+          "family": "wood",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "533": {
+      "sha256": "c6125315437fd4124c4673482a0a18bb446bbf0a9be039c87b1a031027f49562",
+      "surfaces": {
+        "Round loaf|0": {
+          "evidence": "src/finish_forge_children.py:59 Baked loaf and scored crust. Preserve their painted surface. Most frequent vertex colour #f7bb60.",
+          "family": "neutral",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
     "611": {
       "sha256": "5afdca6b006969eb7485d5ecfefc908915198ae7b6eb2259be1cd6c01febfcaf",
       "surfaces": {
@@ -70,12 +260,252 @@
         }
       }
     },
+    "612": {
+      "sha256": "41af2df4016ccd96db6b01fb33a2ddaa80c11426a28231626799583c75132051",
+      "surfaces": {
+        "Left hinges|0": {
+          "evidence": "src/bird_original_men.py:249 CHAR bands at ankle latches. Metal buckles are distinct sections. Most frequent vertex colour #413035.",
+          "family": "leather",
+          "source": "Dyed surfaces"
+        },
+        "Right hinges|0": {
+          "evidence": "src/bird_original_men.py:249 CHAR bands at ankle latches. Metal buckles are distinct sections. Most frequent vertex colour #413035.",
+          "family": "leather",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "621": {
+      "sha256": "c5c6db0ead337c138c9c0c2edbb906e021df23a11cd28d50484ef708751e38a9",
+      "surfaces": {
+        "Gold frog closures|1": {
+          "evidence": "src/bird_first_cuts.py:121 GOLD strokes on the tunic, separate brass frog loops. Most frequent vertex colour #e2ab52.",
+          "family": "embroidery",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "622": {
+      "sha256": "625c4e4c6cc384accc9cf92ffda310b17c2140c2b9d0f91959937762c7079da8",
+      "surfaces": {
+        "Tether ring|0": {
+          "evidence": "src/bird_original_men.py:297 CHAR attachment band with separate brass ring. Most frequent vertex colour #413035.",
+          "family": "leather",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "623": {
+      "sha256": "15b40360d5661aec7d61271850ac3db93792ac3fd3cd366bb8f3c240b229985e",
+      "surfaces": {
+        "Feather socket|0": {
+          "evidence": "src/m623.py:99 Solid oval socket at the back, no feather blades in this section. Most frequent vertex colour #8f4528.",
+          "family": "hard_shell",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "632": {
+      "sha256": "eb530e8e1c556b01cafd007acfb7ab70e689f0ac9b25e488370b9696660ea735",
+      "surfaces": {
+        "Left calf buckle|1": {
+          "evidence": "src/bird_original_men.py:336 LEATHER calf strap wrapping the separately rendered buckle. Most frequent vertex colour #754b31.",
+          "family": "leather",
+          "source": "Dyed surfaces"
+        },
+        "Right calf buckle|1": {
+          "evidence": "src/bird_original_men.py:336 LEATHER calf strap wrapping the separately rendered buckle. Most frequent vertex colour #754b31.",
+          "family": "leather",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
     "711": {
       "sha256": "b337105524e06192143c60c4890c47ffd39ba0469edb3d08e2a455c50c5cca98",
       "surfaces": {
         "Seat and fly|0": {
           "evidence": "src/m711.py trouser seat pigment; textile approximation.",
           "family": "linen",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "743": {
+      "sha256": "8d8d224cee84feb977c282cd54049ef848b0e8feaafedef65793a0623b9886ca",
+      "surfaces": {
+        "Clasp and short cords|1": {
+          "evidence": "src/m743.py:209 Ochre strands and lemon tassels dominate the dyed slot beside the amber inset. Most frequent vertex colour #f6cf73.",
+          "family": "cordage",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "821": {
+      "sha256": "f70f2488b7323f4542d1169ccd0cbad4f271402a219b6919580a96d90e7268ac",
+      "surfaces": {
+        "Left gusset stud|1": {
+          "evidence": "src/m821.py:510 Walnut-coloured inset petals in the metal stud rosette. Most frequent vertex colour #512b1f.",
+          "family": "jewel",
+          "source": "Dyed surfaces"
+        },
+        "Right gusset stud|1": {
+          "evidence": "src/m821.py:510 Walnut-coloured inset petals in the metal stud rosette. Most frequent vertex colour #512b1f.",
+          "family": "jewel",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "931": {
+      "sha256": "778f6697dd94a66b1a82a5f778439dbee54d6a864d3a4c51135a3f1ecc7e6fe9",
+      "surfaces": {
+        "Amber seeds|0": {
+          "evidence": "src/m931.py:273 Ochre seeds in the pocket. Preserve the seed pigment. Most frequent vertex colour #c57427.",
+          "family": "neutral",
+          "source": "Dyed surfaces"
+        },
+        "Dark seeds|0": {
+          "evidence": "src/m931.py:273 Chocolate beans in the pocket. Preserve the bean pigment. Most frequent vertex colour #63301c.",
+          "family": "neutral",
+          "source": "Dyed surfaces"
+        },
+        "Pale seeds|0": {
+          "evidence": "src/m931.py:273 Pale grain in the pocket. Preserve the grain pigment. Most frequent vertex colour #f7cd8b.",
+          "family": "neutral",
+          "source": "Dyed surfaces"
+        },
+        "Portrait|0": {
+          "evidence": "src/m931.py:373-410 skin and two narrow nostril contour strokes. Eyes and expression are separate sections.",
+          "family": "skin",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "S102": {
+      "sha256": "d86b11dc4990e4da681cda2ce6e880548eac61e2ec146bbfcb693686a87dcb2b",
+      "surfaces": {
+        "Zip|0": {
+          "evidence": "src/s102.py:30 BARK-coloured flexible tape beneath separate brass rails. Most frequent vertex colour #3f2a28.",
+          "family": "leather",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "S108": {
+      "sha256": "b2ef14d2d88323b1a02150f7dbce3017808f0508bf7bd52ddfb7dd921af990d7",
+      "surfaces": {
+        "Storm zip|0": {
+          "evidence": "src/s108.py:24 Dark tape strips and FLAX centre piping on the storm jacket. Most frequent vertex colour #411c1c.",
+          "family": "canvas",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "S202": {
+      "sha256": "bdb27bef4cae18f5248694a7e658fd789dd55e9e1ac82ba7754b3ae0338c255a",
+      "surfaces": {
+        "Left drop 0|1": {
+          "evidence": "src/s202.py:37 DROP and small pale highlight on a separate brass hanger. Most frequent vertex colour #365a85.",
+          "family": "jewel",
+          "source": "Dyed surfaces"
+        },
+        "Left drop 1|1": {
+          "evidence": "src/s202.py:37 DROP and small pale highlight on a separate brass hanger. Most frequent vertex colour #365a85.",
+          "family": "jewel",
+          "source": "Dyed surfaces"
+        },
+        "Left drop 2|1": {
+          "evidence": "src/s202.py:37 DROP and small pale highlight on a separate brass hanger. Most frequent vertex colour #365a85.",
+          "family": "jewel",
+          "source": "Dyed surfaces"
+        },
+        "Right drop 0|1": {
+          "evidence": "src/s202.py:37 DROP and small pale highlight on a separate brass hanger. Most frequent vertex colour #365a85.",
+          "family": "jewel",
+          "source": "Dyed surfaces"
+        },
+        "Right drop 1|1": {
+          "evidence": "src/s202.py:37 DROP and small pale highlight on a separate brass hanger. Most frequent vertex colour #365a85.",
+          "family": "jewel",
+          "source": "Dyed surfaces"
+        },
+        "Right drop 2|1": {
+          "evidence": "src/s202.py:37 DROP and small pale highlight on a separate brass hanger. Most frequent vertex colour #365a85.",
+          "family": "jewel",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "S404": {
+      "sha256": "90acda37e6acf44a127ea431a54d36bfaa311e75c6c99dbb3dbe5fa772ec5418",
+      "surfaces": {
+        "Fastenings|1": {
+          "evidence": "src/s404.py:34 INK inset buttons in separate iron bases. Most frequent vertex colour #16121f.",
+          "family": "hard_shell",
+          "source": "Dyed surfaces"
+        },
+        "Fluted frame|0": {
+          "evidence": "src/s404.py:6 Fluted pleated collar sheet with three pale dyes. Most frequent vertex colour #dfd2c2.",
+          "family": "silk",
+          "source": "Dyed surfaces"
+        },
+        "Stand|0": {
+          "evidence": "src/s404.py:15 Pleated inner collar sheet matching the outer frame. Most frequent vertex colour #fff0de.",
+          "family": "silk",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "V101": {
+      "sha256": "5afde9eddae4da71f4a435907c7e43c427da5126bc5b2956cb55468f927b9df6",
+      "surfaces": {
+        "Back map fold|0": {
+          "evidence": "src/v101.py:68 Bone and sand map sheets. Keep the drawn folds flat. Most frequent vertex colour #d9bd94.",
+          "family": "neutral",
+          "source": "Dyed surfaces"
+        },
+        "Detachable map|0": {
+          "evidence": "src/v101.py:52 Folded chart and ink lines. No textile grain on the map. Most frequent vertex colour #b9966d.",
+          "family": "neutral",
+          "source": "Dyed surfaces"
+        },
+        "Left measuring tool|1": {
+          "evidence": "src/v101.py:88 INK graduation ticks only. The caliper is separate steel. Most frequent vertex colour #241920.",
+          "family": "neutral",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "V104": {
+      "sha256": "077b3750d2900c73f576044292c9f5f1fec306b83e87b9a82507725c7a9a0be3",
+      "surfaces": {
+        "Left shoulder|0": {
+          "evidence": "src/lantern_v104.py:44 Opaque SMOKE shoulder panel of storm shell. Translucent shell is a different mesh. Most frequent vertex colour #635558.",
+          "family": "canvas",
+          "source": "Dyed surfaces"
+        },
+        "Right shoulder|0": {
+          "evidence": "src/lantern_v104.py:44 Opaque SMOKE shoulder panel of storm shell. Translucent shell is a different mesh. Most frequent vertex colour #635558.",
+          "family": "canvas",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "V109": {
+      "sha256": "b58114118f0135357f5fda2d690761d3d1f524e5240756b60e5b54e7cc800c54",
+      "surfaces": {
+        "Cargo case|0": {
+          "evidence": "src/v109.py:139 Box-shaped DUST case with MULBERRY band. Rigid case response. Most frequent vertex colour #976875.",
+          "family": "hard_shell",
+          "source": "Dyed surfaces"
+        },
+        "Left plug|1": {
+          "evidence": "src/elf_men.py:63 INK inset orb on separate iron plug. Most frequent vertex colour #312424.",
+          "family": "hard_shell",
+          "source": "Dyed surfaces"
+        },
+        "Right plug|1": {
+          "evidence": "src/elf_men.py:63 INK inset orb on separate iron plug. Most frequent vertex colour #312424.",
+          "family": "hard_shell",
           "source": "Dyed surfaces"
         }
       }
@@ -106,6 +536,271 @@
         "Right breastplate|0": {
           "evidence": "src/v116.py ivory plate; hard nonmetal profile, not metallic.",
           "family": "ceramic",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "V120": {
+      "sha256": "f16d746e7d05b8d2ca303214a6fd0ed6b411eabe491ab8c2d2a2eac007384287",
+      "surfaces": {
+        "Left buckle|0": {
+          "evidence": "src/v120.py:106 Ankle wrap and bands under the steel buckle. Most frequent vertex colour #bc9876.",
+          "family": "leather",
+          "source": "Dyed surfaces"
+        },
+        "Right buckle|0": {
+          "evidence": "src/v120.py:106 Ankle wrap and bands under the steel buckle. Most frequent vertex colour #bc9876.",
+          "family": "leather",
+          "source": "Dyed surfaces"
+        },
+        "Zip and pull|0": {
+          "evidence": "src/v120.py:63 INK tape and LAVA pull tab, steel teeth separate. Most frequent vertex colour #271d21.",
+          "family": "canvas",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "V123": {
+      "sha256": "6f6109d752cf3fb1f6ad486b520a77f4dc5bdcecb9e7533d4c749fa5c427dbca",
+      "surfaces": {
+        "Left buckle|0": {
+          "evidence": "src/knyt_trade.py:169 UMBER and BROWN boot bands around separate metal buckles. Most frequent vertex colour #4c3021.",
+          "family": "leather",
+          "source": "Dyed surfaces"
+        },
+        "Right buckle|0": {
+          "evidence": "src/knyt_trade.py:169 UMBER and BROWN boot bands around separate metal buckles. Most frequent vertex colour #4c3021.",
+          "family": "leather",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "V125": {
+      "sha256": "911c5b79b2016d0c7ac14c3a8f80f870bf38cc6d1eba7e4201b39b591c938456",
+      "surfaces": {
+        "Left curl|0": {
+          "evidence": "src/horn_women.py:80 Alternating hair pigment and deep brown temple curls. Most frequent vertex colour #442822.",
+          "family": "hair",
+          "source": "Dyed surfaces"
+        },
+        "Right curl|0": {
+          "evidence": "src/horn_women.py:80 Alternating hair pigment and deep brown temple curls. Most frequent vertex colour #442822.",
+          "family": "hair",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "V204": {
+      "sha256": "1037b8738b601c1aebe640803ca57303a0f11a2d49bb7a8c1558aac2c93439ba",
+      "surfaces": {
+        "Left border|0": {
+          "evidence": "src/lantern_v204.py:59 Ochre and bronze-coloured piping traces the robe edge. Most frequent vertex colour #c5904c.",
+          "family": "embroidery",
+          "source": "Dyed surfaces"
+        },
+        "Left buckle|0": {
+          "evidence": "src/shadow_lantern.py:169 Boot band under separate gold buckle. Use strap response. Most frequent vertex colour #97572d.",
+          "family": "leather",
+          "source": "Dyed surfaces"
+        },
+        "Right border|0": {
+          "evidence": "src/lantern_v204.py:59 Ochre and bronze-coloured piping traces the robe edge. Most frequent vertex colour #c5904c.",
+          "family": "embroidery",
+          "source": "Dyed surfaces"
+        },
+        "Right buckle|0": {
+          "evidence": "src/shadow_lantern.py:169 Boot band under separate gold buckle. Use strap response. Most frequent vertex colour #97572d.",
+          "family": "leather",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "V218": {
+      "sha256": "7aeb7e00ea70e65a85696657f4dc7c6aa7bcfffc6db6dbc49f461246e9904238",
+      "surfaces": {
+        "Gorget|1": {
+          "evidence": "src/v218.py:64 JADE orb, separate brass cords. Most frequent vertex colour #47826a.",
+          "family": "jewel",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "V220": {
+      "sha256": "885ee51372c13782f5e7bc93cf8c0276611135143ede2b3566e7f6863e4eb3df",
+      "surfaces": {
+        "Sloping clasp|0": {
+          "evidence": "src/v220.py:48 Navy and cream cords alongside separate silver beads. Most frequent vertex colour #1d2740.",
+          "family": "cordage",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "V222": {
+      "sha256": "1ac3d72eb70bb56d48fbf3f721f6d208e78c4650e5acb72746cc4b71ba13b95b",
+      "surfaces": {
+        "Russet crescent|0": {
+          "evidence": "src/v222.py:6 Shaped headdress sheet with rolled edge and raised trim. Most frequent vertex colour #c75a1b.",
+          "family": "canvas",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "V223": {
+      "sha256": "6f129cba519eb9ec5a7bf5cb4e0e547b7469dc11c6e62c98bc6887461ebf8cfb",
+      "surfaces": {
+        "Left buckle|0": {
+          "evidence": "src/knyt_trade.py:169 UMBER boot band. Buckle uses the hardware slot. Most frequent vertex colour #564234.",
+          "family": "leather",
+          "source": "Dyed surfaces"
+        },
+        "Right buckle|0": {
+          "evidence": "src/knyt_trade.py:169 UMBER boot band. Buckle uses the hardware slot. Most frequent vertex colour #564234.",
+          "family": "leather",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "V224": {
+      "sha256": "050ec3b507379361c7fdb2754ac20221b239976ce9080e58cbb930b90d316429",
+      "surfaces": {
+        "Oval buckle|0": {
+          "evidence": "src/v224.py:14 Brown waist belt under separate brass oval. Strap response. Most frequent vertex colour #603f2a.",
+          "family": "leather",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "V312": {
+      "sha256": "6d79b573df2398a7cb9e0da8210cd6836e34294562e59b0a9271375b137f747d",
+      "surfaces": {
+        "Blue pin lights|0": {
+          "evidence": "src/v312.py:109 models eye socket, blue glass bead and cyan/white catchlights. Preserve the non-emitting GLB response, with eye gloss only.",
+          "family": "eye",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "V313": {
+      "sha256": "8bb2fa2b0176508fafdc9661971bde11056f09e127a77681ceba09f12ecfa166",
+      "surfaces": {
+        "Left grip|0": {
+          "evidence": "src/v313.py:119 Closed tubular grip loop anchored into the sash. Use a cord response. Most frequent vertex colour #e0b784.",
+          "family": "cordage",
+          "source": "Dyed surfaces"
+        },
+        "Right grip|0": {
+          "evidence": "src/v313.py:119 Closed tubular grip loop anchored into the sash. Use a cord response. Most frequent vertex colour #e0b784.",
+          "family": "cordage",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "V318": {
+      "sha256": "48c91b66ca1090fbd93a7e960befc9ee86d5f9535db02304d49692f8d1b3d931",
+      "surfaces": {
+        "Left platform|0": {
+          "evidence": "src/elf_river.py:185 The four-tier sandal base is explicitly OAK. Most frequent vertex colour #b27a44.",
+          "family": "wood",
+          "source": "Dyed surfaces"
+        },
+        "Right platform|0": {
+          "evidence": "src/elf_river.py:185 The four-tier sandal base is explicitly OAK. Most frequent vertex colour #b27a44.",
+          "family": "wood",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "V321": {
+      "sha256": "83263b2ceb0d3acfcf7a58f5c65518f5e9ab28b46b4e05283a3d0b756e633272",
+      "surfaces": {
+        "Blue pin lights|0": {
+          "evidence": "src/v321.py:91 models eye socket, blue glass bead and cyan/white catchlights. Preserve the non-emitting GLB response, with eye gloss only.",
+          "family": "eye",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "V402": {
+      "sha256": "64a31476e66cda5d29143bc730a2d8b28f8796a73f56792cdb61a028ffa6ccce",
+      "surfaces": {
+        "Left platform|1": {
+          "evidence": "src/knyt_women.py:158 Rigid shoe platform with bloom and small ornaments. Brass rims are separate. Most frequent vertex colour #edca84.",
+          "family": "hard_shell",
+          "source": "Dyed surfaces"
+        },
+        "Right platform|1": {
+          "evidence": "src/knyt_women.py:158 Rigid shoe platform with bloom and small ornaments. Brass rims are separate. Most frequent vertex colour #edca84.",
+          "family": "hard_shell",
+          "source": "Dyed surfaces"
+        },
+        "Wire funnel|0": {
+          "evidence": "src/v402.py:11 Cream and white sheet forming the flared collar. Most frequent vertex colour #ffe7b9.",
+          "family": "linen",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "V404": {
+      "sha256": "9f70978ccd43e2e8c3d6c13d036d09183c0802ac0a3e62e640664fd47261de5b",
+      "surfaces": {
+        "Pin 1|1": {
+          "evidence": "src/lantern_v404.py:61 Nonmetal centre of flower pin on the skirt tier. Most frequent vertex colour #e2aa4d.",
+          "family": "jewel",
+          "source": "Dyed surfaces"
+        },
+        "Pin 2|1": {
+          "evidence": "src/lantern_v404.py:61 Nonmetal centre of flower pin on the skirt tier. Most frequent vertex colour #e2aa4d.",
+          "family": "jewel",
+          "source": "Dyed surfaces"
+        },
+        "Pin 3|1": {
+          "evidence": "src/lantern_v404.py:61 Nonmetal centre of flower pin on the skirt tier. Most frequent vertex colour #e2aa4d.",
+          "family": "jewel",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "V405": {
+      "sha256": "c902cace03c12e7dacb5c49d5f28d3c1d14dfa9b74b9124d630edd6dcd1628f5",
+      "surfaces": {
+        "Clasp 536|1": {
+          "evidence": "src/finish_v405.py:53 Orange-red inset orbs on separate brass clasp ends. Most frequent vertex colour #d45b23.",
+          "family": "jewel",
+          "source": "Dyed surfaces"
+        },
+        "Clasp 581|1": {
+          "evidence": "src/finish_v405.py:53 Orange-red inset orbs on separate brass clasp ends. Most frequent vertex colour #d45b23.",
+          "family": "jewel",
+          "source": "Dyed surfaces"
+        },
+        "Fitted torso|0": {
+          "evidence": "src/finish_v405.py:32-41 overrides the generic torso. Its cloth() function uses three cloth pigments and no skin.",
+          "family": "linen",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "V411": {
+      "sha256": "008a0ffc7931e33bd6891cf3eff806386d553e9b45be0759386960aadc97e101",
+      "surfaces": {
+        "Profile|0": {
+          "evidence": "src/wing_men.py:16-23 uses a skin loft and explicitly excludes V411 from the moustache. Single dye #bd7952.",
+          "family": "skin",
+          "source": "Dyed surfaces"
+        }
+      }
+    },
+    "V423": {
+      "sha256": "b9b0b98b517fe160d502f5ad0700a85dd07cf7fa809506d453fb7194feb1e626",
+      "surfaces": {
+        "Left platform|1": {
+          "evidence": "src/v423.py:87 Rigid shoe platform, raised scrolls and garnet share the dye slot. Most frequent vertex colour #f2c469.",
+          "family": "hard_shell",
+          "source": "Dyed surfaces"
+        },
+        "Right platform|1": {
+          "evidence": "src/v423.py:87 Rigid shoe platform, raised scrolls and garnet share the dye slot. Most frequent vertex colour #f2c469.",
+          "family": "hard_shell",
           "source": "Dyed surfaces"
         }
       }

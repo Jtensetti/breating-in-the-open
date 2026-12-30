@@ -14,7 +14,7 @@ var _a_bind: Transform3D
 var _b_bind: Transform3D
 var gap_m := INF
 
-func install(layer: RefCounted, rig: Skeleton3D, sha256: String) -> bool:
+func install(layer: RefCounted, rig: Skeleton3D, sha256: String, material_profile: Dictionary = {}) -> bool:
 	if sha256 != GLB_SHA256 or not is_instance_valid(rig) or _rig != null:
 		return false
 	_rig = rig
@@ -27,7 +27,7 @@ func install(layer: RefCounted, rig: Skeleton3D, sha256: String) -> bool:
 	_a_bind = rig.get_bone_global_rest(_a).affine_inverse()
 	_b_bind = rig.get_bone_global_rest(_b).affine_inverse()
 	return layer.add_chain("head", ["hair0","hair1","hair2","hair3"],
-			Vector3.DOWN, LIMIT, 2.0, check)
+			Vector3.DOWN, LIMIT, 2.0, check, false, material_profile)
 
 func check() -> bool:
 	if not is_instance_valid(_rig):
@@ -43,3 +43,4 @@ func check() -> bool:
 	var limit := minf(-0.272, -0.2755 + 0.70 * (p.y - 1.4552))
 	gap_m = minf(limit - p.z, -0.2842 - q.z)
 	return p.is_finite() and q.is_finite() and gap_m >= 0.0
+
