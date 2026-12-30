@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "611",
+    "errors": [],
+    "warnings": [],
+    "joints": 49,
+    "weighted_joints": 48,
+    "meshes": 43,
+    "vertices": 16677,
+    "clips": {
+      "action_611_landing_flare": {
+        "seconds": 2.133,
+        "deform_m": 0.8959,
+        "shift_m": 0.6387
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.1398,
+        "shift_m": 0.1554
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.2871,
+        "shift_m": 0.2677
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.257,
+        "shift_m": 1.0635,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1667,
+        "shift_m": 0.1686
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/611.png": "7a4d05cfc2034fa697b1637dfb3be7d73d813a1326d0e57b413b521bcd824eb9",
+    "production/poses/611.json": "8635101d68a58cdd0209a49ddd7612186c2386ac41957ce7efead97f0ec84599",
+    "rigged/611.glb": "5afdca6b006969eb7485d5ecfefc908915198ae7b6eb2259be1cd6c01febfcaf"
+  },
+  "godot": "611.glb  49 bones  43 meshes  action_611_landing_flare 63°, idle-loop 5° loop, run-loop 49° loop, turn 89°, walk-loop 38° loop"
+}

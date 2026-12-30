@@ -1,0 +1,13 @@
+{
+  "id": "631",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "ca17af322bfa66174ca89d5ba71f846ebab60e43ba268fddbda24ec6d504de7e",
+  "evidence": {
+    "smoke": "631.glb  54 bones  42 meshes  action_631_pear_pocket 53°, idle-loop 5° loop, run-loop 52° loop, turn 89°, walk-loop 40° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/631.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

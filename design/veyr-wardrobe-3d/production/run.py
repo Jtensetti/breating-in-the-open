@@ -303,6 +303,7 @@ def main():
                '[Bearfolk](bearfolk.md) · '
                '[Adult Foxfolk](foxfolk.md) · '
                '[The Wind Reader in motion](wind-reader.md) · '
+               '[Birdfolk women of the first collection in motion](bird-first-motion.md) · '
                '[Birdfolk](birdfolk.md) · '
                '[Hornfolk](hornfolk.md) · '
                '[Shadowfolk](shadowfolk.md) · '

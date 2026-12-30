@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "631",
+    "errors": [],
+    "warnings": [],
+    "joints": 54,
+    "weighted_joints": 53,
+    "meshes": 42,
+    "vertices": 15744,
+    "clips": {
+      "action_631_pear_pocket": {
+        "seconds": 2.133,
+        "deform_m": 0.8209,
+        "shift_m": 0.8574
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.1234,
+        "shift_m": 0.1505
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.2726,
+        "shift_m": 0.2468
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2045,
+        "shift_m": 1.0789,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1598,
+        "shift_m": 0.1626
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/631.png": "fcd2b662d17b9c186128f307f6948dc0c923d8b46a8ac6d3a6636843ee57c8e5",
+    "production/poses/631.json": "e85f7952180976fbc71240cdbfbd16f0a033d7a52e50dc185a6f8ed3a4ea9e6d",
+    "rigged/631.glb": "ca17af322bfa66174ca89d5ba71f846ebab60e43ba268fddbda24ec6d504de7e"
+  },
+  "godot": "631.glb  54 bones  42 meshes  action_631_pear_pocket 53°, idle-loop 5° loop, run-loop 52° loop, turn 89°, walk-loop 40° loop"
+}
