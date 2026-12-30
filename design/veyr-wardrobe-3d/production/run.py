@@ -378,6 +378,7 @@ def main():
                '[Fastenings, paddock rail, bread and cape](forge-children-motion.md) · '
                '[Hornfolk](hornfolk.md) · '
                '[Bench, saddle step, lunge and bells](nave-women-motion.md) · '
+               '[Rope, winter saddle, copper sheet and catch](nave-men-motion.md) · '
                '[Shadowfolk](shadowfolk.md) · '
                '[Measurements and checksums](status.json) · '
                '[Finishing](HANDOFF.md)','',
