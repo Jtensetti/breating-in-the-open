@@ -17,6 +17,8 @@ pub const HEM_R: f32 = 1450.0;
 /// Outermost charted coast. The sea beyond remains navigable.
 pub const VARLD_R: f32 = 3800.0;
 mod ytter;
+mod homeland;
+pub mod vaults;
 pub mod wards;
 pub mod rivers;
 pub mod woodland;
@@ -281,9 +283,15 @@ impl Obj {
 fn rf(d: f32, a: f32, b: f32) -> f32 { mjuk(a, b, d) }
 
 pub fn hojd(x: f32, z: f32) -> f32 {
+    surface(x, z, true)
+}
+
+// Keep the original bedrock datum for the Underfold. Cutting a new pass
+// above must not move a cavern, a lift landing or a saved character below.
+fn surface(x: f32, z: f32, shaped: bool) -> f32 {
     let p = vec2(x, z);
     let r0 = p.length();
-    if r0 >= HEM_R { return strand::form(p, ytter::hojd(p, r0)); }
+    if r0 >= HEM_R { return strand::form(p, if shaped { ytter::blockout(p, r0) } else { ytter::hojd(p, r0) }); }
     let mut h = 9.0 + (fbm(x * 0.006 + 40.0, z * 0.006 + 7.0, 4) - 0.5) * 44.0 + (brus(x * 0.05, z * 0.05) - 0.5) * 1.8;
     h = h.max(2.2 + (h - 2.2) * 0.15);
     let vag = VAGAR.with(|v| v.iter().map(|&(a, b)| segavst(p, a, b)).fold(1e9, f32::min));
@@ -332,6 +340,7 @@ pub fn hojd(x: f32, z: f32) -> f32 {
             h += w * (mjuk(0.52, 0.545, n) * 15.0 + mjuk(0.63, 0.655, n) * 14.0);
         }
     }
+    if shaped { h = vaults::carve(p, homeland::relief(p, h, r0, vag)); }
     let platt = |h: f32, m: Vec2, r: f32, y: f32| lerp(h, y, rf(p.distance(m), r + 26.0, r));
     for i in 0..4 { h = platt(h, by(i), 44.0, 10.0); h = platt(h, dungeon(i), 20.0, 12.0); }
     h = platt(h, LA, 62.0, 11.0);
@@ -347,7 +356,7 @@ pub fn hojd(x: f32, z: f32) -> f32 {
 fn under_base(x: f32, z: f32) -> f32 {
     // A new shoreline above must not lower an old cavern underneath it.
     let p=vec2(x,z);
-    let rock=if strand::near(p) {ytter::hojd(p,p.length())} else {hojd(x,z)};
+    let rock=if strand::near(p) {ytter::hojd(p,p.length())} else {surface(x,z,false)};
     UNDER - rock.max(-10.0) * 0.75 + brus(x * 0.07, z * 0.07) * 2.0
 }
 pub fn hojd_under(x: f32, z: f32) -> f32 {
@@ -461,6 +470,7 @@ impl Varld {
         for n in 0..if wooded { 17u32 } else { 9u32 } {
             let slump = |k: i32| hash(cx * 97 + n as i32 * 13 + k * 1009, cz * 89 + k * 31 + under as i32 * 7001);
             let (x, z) = (ox + slump(1) * BIT, oz + slump(2) * BIT);
+            if !under && vaults::in_cut(vec2(x,z)) { continue; }
             let Some(mut sort) = vaxt(under, x, z, &bit, slump(3), slump(4)) else { continue };
             if n>=9 && (!matches!(sort,Objekt::Lov|Objekt::Gran|Objekt::Alder|Objekt::Fir|Objekt::Litter) ||
                 obj.iter().any(|o|vec2(o.pos.x-x,o.pos.z-z).length_squared()<3.4*3.4)){continue;}
@@ -513,8 +523,14 @@ impl Varld {
 /// One surface query for save recovery. Use the same triangle and vertex
 /// heights as movement without generating a whole tile and its objects.
 pub fn surface_floor(x: f32, z: f32) -> f32 {
+    sample_floor(x, z, hojd)
+}
+pub fn under_floor(x: f32, z: f32) -> f32 {
+    sample_floor(x, z, hojd_under)
+}
+fn sample_floor(x: f32, z: f32, height: fn(f32, f32) -> f32) -> f32 {
     let (ox, oz) = ((x / BIT).floor() * BIT, (z / BIT).floor() * BIT);
-    Bit::sample(x - ox, z - oz, |i, j| hojd(ox + i as f32 * 2., oz + j as f32 * 2.))
+    Bit::sample(x - ox, z - oz, |i, j| height(ox + i as f32 * 2., oz + j as f32 * 2.))
 }
 
 impl Bit {

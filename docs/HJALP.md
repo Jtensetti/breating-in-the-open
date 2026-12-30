@@ -2,6 +2,15 @@
 
 Enter a name of 2–16 characters. Use letters, digits, hyphens and single spaces. At least one character must be a letter. Choose **Appearance** to try a different scarf or pick a starting point for a new traveller. The colour belongs to the name on this computer. Choose **Play on this computer** to create a traveller or continue in your local world with the same name.
 
+## Fly over the terrain
+
+On the title screen, choose **Terrain** or press **F8**. This opens a free camera without connecting to a server or loading a traveller. The same terrain appears in plain grey with fixed light. Buildings, plants, people and water surfaces are hidden. The dry view lets you trace the bed beneath a lake.
+
+* **1** opens The Reach, **2** The High Drift and **3** The Underfold.
+* **Left / Right** cycle through places. On The Reach, start with **Left** to look along Split Shade beneath the rock. **Home** returns to the current viewpoint.
+* Look with the mouse. Fly with **WASD**, use **Q / E** to descend or rise and hold **Shift** to cross a valley quickly.
+* **H** hides or shows the controls. **Esc** returns to the title. Choose **Play on this computer** for walking, climbing and landing with normal collisions.
+
 ## Where to begin
 
 The four villages are open to everyone. Choosing where you first arrive leaves you free to pledge allegiance later. Changing that choice leaves your existing travellers where you saved them.

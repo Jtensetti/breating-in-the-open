@@ -52,18 +52,23 @@ pub fn bygg(order: Order) -> Vec<Himmelo> {
         .get(&(tx, tz))
         .into_iter()
         .flatten()
-        .map(|&i| {
-            let far = order.lod == 2;
-            let mut island = form(i, far);
-            if let Some(s) = island_spring(i) {
-                let turf = springs::append(&mut island, i, s, far);
-                if !far && OAR[i].3 > 150. {
-                    highlands::refine(&mut island, i, turf);
-                }
-            }
-            island
-        })
+        .map(|&i| mesh(i, order.lod == 2).0)
         .collect()
+}
+
+// The first section of the index buffer is always walkable terrain.
+// Everything after it belongs to cliffs, bridges and bank props.
+fn mesh(i: usize, far: bool) -> (Himmelo, usize) {
+    let mut island = form(i, far);
+    let mut turf = if let Some(s) = island_spring(i) {
+        springs::append(&mut island, i, s, far)
+    } else {
+        3 * SEGMENT * (2 * base_rings(OAR[i].3, far) - 1)
+    };
+    if !far {
+        turf = highlands::refine(&mut island, i, turf);
+    }
+    (island, turf)
 }
 
 // Beyond this radius, spend vertices on the local curvature and road
@@ -183,6 +188,7 @@ impl Varldsvy {
         let mut m = MeshInstance3D::new_alloc();
         m.set_mesh(&rita::yta(&o.p, Some(&o.n), &o.f, Some(&o.ix)));
         m.set_material_override(self.mark_mat.as_ref().unwrap());
+        m.set_layer_mask(1 | (1 << 17));
         m.set_position(v3(p));
         if lod == 2 {
             m.set_cast_shadows_setting(ShadowCastingSetting::OFF);
@@ -224,9 +230,9 @@ mod prov {
     use crate::modeller;
     #[test]
     fn vardagsmark_och_fjarrvy_foljer_klippan() {
-        for i in [0, 11, 12, 14, 15, 16, 19, 21, 58, 77, 122, 155, 175] {
+        for i in 0..OAR.len() {
             for fjarr in [false, true] {
-                let o = form(i, fjarr);
+                let (o, end) = mesh(i, fjarr);
                 assert_eq!(o.p.len(), o.n.len());
                 assert_eq!(o.p.len(), o.f.len());
                 let rings = base_rings(OAR[i].3, fjarr);
@@ -239,7 +245,7 @@ mod prov {
                         assert!((p.y - 0.03).abs() < 0.001);
                         // One rim index serves both top and wall, including the wrap.
                         let k = (j + 1 - (turf - SEGMENT)) % SEGMENT + turf - SEGMENT;
-                        let seam = &o.ix[3 * SEGMENT * (2 * rings - 1)..];
+                        let seam = &o.ix[end..];
                         assert!(
                             seam.chunks_exact(3).any(|tri| {
                                 tri.contains(&(j as i32)) && tri.contains(&(k as i32))
@@ -250,9 +256,29 @@ mod prov {
                         assert!((y - o.mitt.y - p.y + 0.03).abs() < 0.001);
                     }
                 }
-                for tri in o.ix[..3 * SEGMENT * (2 * rings - 1)].chunks_exact(3) {
+                let mut worst = 0_f32;
+                let mut edges = HashMap::new();
+                for tri in o.ix[..end].chunks_exact(3) {
                     let [a, b, c] = [0, 1, 2].map(|j| o.p[tri[j] as usize]);
                     assert!((b - a).cross(c - a).y < 0.);
+                    if !fjarr {
+                        let p = (a + b + c) / 3.;
+                        let h = o_relief(i, vec2(p.x, p.z));
+                        worst = worst.max((p.y - h - 0.03).abs());
+                    }
+                    for j in 0..3 {
+                        let (u, v) = (tri[j], tri[(j + 1) % 3]);
+                        *edges.entry((u.min(v), u.max(v))).or_insert(0) += 1;
+                    }
+                }
+                // Banking and curvature splits must not leave T-junctions.
+                assert_eq!(edges.values().filter(|&&n| n == 1).count(), SEGMENT);
+                assert!(edges.values().all(|&n| n <= 2));
+                if !fjarr {
+                    let large = OAR[i].3 > 150.;
+                    eprintln!("worst {worst:.3} island {i}, {} triangles", end / 3);
+                    assert!(worst < if large { 0.5 } else { 0.25 }, "island {i}: {worst}");
+                    assert!(large || end / 3 <= 14_000, "island {i}: {} triangles", end / 3);
                 }
                 assert_eq!(o.gras.len() % 16, 0);
                 if fjarr {

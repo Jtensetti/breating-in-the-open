@@ -152,7 +152,13 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
     let (ox, oz) = (tx as f32 * RUTA, tz as f32 * RUTA);
     let channel = !under && crosses_river(vec2(ox, oz));
     let steg = [2.0f32, 8.0, 16.0][o.lod as usize];
-    let steg = if channel { steg.min(4.) } else { steg };
+    // A coarse tile must never fill a passage beneath a separate rock span.
+    // Keep only the tiles intersecting its throat on the collision lattice.
+    let cut = !under && vaults::CUTS.iter().any(|v| {
+        let local = v.centre - vec2(ox, oz);
+        local.distance_squared(local.clamp(Vec2::ZERO, Vec2::splat(RUTA))) < 42.*42.
+    });
+    let steg = if cut { 2. } else if channel { steg.min(4.) } else { steg };
     let n = (RUTA / steg) as usize;
     let w = n + 3;
     let h: Vec<f32> = (0..w * w).map(|i| hit(under, ox + ((i % w) as f32 - 1.0) * steg, oz + ((i / w) as f32 - 1.0) * steg)).collect();
@@ -497,5 +503,22 @@ fn inkwell_water_matches_physics_and_stays_in_local_tiles() {
             }
         }}
         assert!(total>0 && total<=2100, "{lod}: {total} triangles");
+    }
+}
+
+
+#[test]
+fn vault_floor_survives_all_three_streaming_distances() {
+    let v = Varld::ny();
+    for cut in &vaults::CUTS {
+        let x = (cut.centre.x/RUTA).floor() as i32;
+        let z = (cut.centre.y/RUTA).floor() as i32;
+        for lod in 0..=2 {
+            let tile = bygg(Order { nyckel: (false,x,z), lod }, &v);
+            assert_eq!(tile.p[1].x - tile.p[0].x, 2.);
+            for p in &tile.p[..65*65] {
+                assert_eq!(p.y, v.hojd(p.x,p.z,false));
+            }
+        }
     }
 }

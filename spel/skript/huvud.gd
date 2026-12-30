@@ -59,6 +59,7 @@ var auto: Node = null
 var fast_kamera := []           # [plats, mål] när bilder tas
 var skarm_ljus := 1.0
 var meny_kamera := true
+var survey := preload("res://skript/relief.gd").new()
 
 func _ready() -> void:
 	tabeller = Varldsvy.tabeller()
@@ -137,6 +138,8 @@ func _ready() -> void:
 	lager.add_child(hud)
 	menyer = Menyer.new(); menyer.spel = self
 	lager.add_child(menyer)
+	add_child(survey)
+	survey.setup(self)
 	Val.andrat.connect(_val)
 	_val()
 	get_tree().auto_accept_quit = false
@@ -291,6 +294,9 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e is InputEventMouseButton and e.pressed and fangad() and e.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
 		avstand = clampf(avstand + (-0.5 if e.button_index == MOUSE_BUTTON_WHEEL_UP else 0.5), 2.5, 9.0)
 func _process(dt: float) -> void:
+	if survey.active:
+		survey.fly(dt)
+		return
 	dt = minf(dt, 0.25)
 	var vill := Input.MOUSE_MODE_CAPTURED if fangad() and not Val.kontroll else (Input.MOUSE_MODE_HIDDEN if Val.kontroll else Input.MOUSE_MODE_VISIBLE)
 	mus_last = vill == Input.MOUSE_MODE_CAPTURED

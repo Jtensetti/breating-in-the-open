@@ -910,13 +910,15 @@ mod tests {
 
     #[test]
     fn a_salt_pan_woodland_and_mountain_have_different_relief() {
-        let range = |i: usize| {
+        // The Salt Steps occupy the west shoulder and Graft Court the
+        // east one. Measure equally sized plots on the ungraded sides.
+        let range = |i: usize, side: f32| {
             let w = &all()[i];
             let mut min = f32::INFINITY;
             let mut max = f32::NEG_INFINITY;
             for x in (66..=103).step_by(2) {
                 for z in (-70..60).step_by(2) {
-                    let p = w.point(x as f32, z as f32);
+                    let p = w.point(side * x as f32, z as f32);
                     let y = super::super::hojd(p.x, p.z);
                     min = min.min(y);
                     max = max.max(y);
@@ -924,7 +926,7 @@ mod tests {
             }
             max - min
         };
-        let (salt, orchard, pass) = (range(3), range(8), range(4));
+        let (salt, orchard, pass) = (range(3, 1.), range(8, -1.), range(4, 1.));
         eprintln!("Relief of equal plots in metres, salt {salt}, orchard {orchard}, pass {pass}");
         assert!(salt < 1.3 && (6.0..31.).contains(&orchard) && pass > orchard + 6.);
     }

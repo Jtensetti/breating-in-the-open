@@ -333,7 +333,17 @@ func visa_huvud() -> void:
 	var fler := _knapp(Text.t("flera"), visa_nat)
 	fler.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	val.add_child(fler)
-	if skapare: v.add_child(_arrival_button())
+	if skapare:
+		var links := HFlowContainer.new()
+		links.alignment = FlowContainer.ALIGNMENT_CENTER
+		links.add_child(_arrival_button())
+		if spel.get("survey") != null:
+			var terrain := _knapp(Text.t("survey"), func(): spel.survey.open())
+			terrain.name = "TerrainSurvey"
+			terrain.flat = true
+			terrain.add_theme_font_size_override("font_size", _storlek(15))
+			links.add_child(terrain)
+		v.add_child(links)
 	var r := HFlowContainer.new()
 	r.alignment = FlowContainer.ALIGNMENT_CENTER
 	r.add_theme_constant_override("h_separation", 4)

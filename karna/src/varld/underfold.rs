@@ -3,6 +3,7 @@
 //! New fixed IDs occupy previously unused slots in the coastal range.
 use super::{Obj, Objekt, YTTRE, Vec2, Vec3, hojd, hojd_under, vec2, vec3};
 use std::sync::OnceLock;
+mod basins;
 pub mod inkwell;
 pub mod green_lid;
 pub mod buried_mill;
@@ -414,6 +415,7 @@ fn work_lane(port: usize) -> (Vec2, Vec2) {
 }
 pub(super) fn grade(p: Vec2, original: f32) -> f32 {
     use crate::brus::mjuk;
+    let original = basins::floor(p, original);
     static HEIGHTS: OnceLock<[(f32, f32); 6]> = OnceLock::new();
     let heights = HEIGHTS.get_or_init(|| std::array::from_fn(|i| {
         let (a, b) = work_lane(PORTS[i]);
@@ -690,6 +692,13 @@ pub(super) fn add_to(objects: &mut Vec<(bool, Obj)>) {
 // This tests both approaches to the joins and any fixed or procedural blockers.
 #[cfg(test)]
 fn retrace_road(site: &str, path: &[Vec2], position: impl Fn(Vec2) -> Vec2) {
+    retrace_path(site, path, position, |p, q| {
+        assert_eq!(deep_yard(p).map(|s| s.name), Some(site), "uncovered at {p} toward {q}");
+    });
+}
+
+#[cfg(test)]
+fn retrace_path(site: &str, path: &[Vec2], position: impl Fn(Vec2) -> Vec2, check: impl Fn(Vec2, Vec2)) {
     use crate::{DT, HZ, instans::Rum, kropp::{Indata, Kropp, Lage, MANNISKA, Omgivning, steg}};
     let world = super::Varld::ny();
     let mut env = Omgivning {
@@ -716,7 +725,7 @@ fn retrace_road(site: &str, path: &[Vec2], position: impl Fn(Vec2) -> Vec2) {
             assert_eq!(body.lage, Lage::Mark, "{site} lost footing at {:?} toward {q}", body.pos);
             assert!(env.vatten(body.pos) < body.pos.y, "{site} wet at {:?} toward {q}", body.pos);
             let p = vec2(body.pos.x, body.pos.z);
-            assert_eq!(deep_yard(p).map(|s| s.name), Some(site), "uncovered at {p} toward {q}");
+            check(p, q);
         }
         assert!(target.distance(vec2(body.pos.x, body.pos.z)) < 0.45,
             "{site} blocked at {:?} toward {q}", body.pos);

@@ -7,9 +7,15 @@ use karna::varld::{OAR, o_marktyp, o_normal, o_relief};
 use karna::{vec2, vec3};
 use std::collections::HashMap;
 
-pub(super) fn refine(o: &mut Himmelo, i: usize, turf: usize) {
+pub(super) fn refine(o: &mut Himmelo, i: usize, turf: usize) -> usize {
     let rim = 1 + (super::base_rings(OAR[i].3, false) as i32 - 1) * SEGMENT as i32;
     let outer = rim..rim + SEGMENT as i32;
+    // Small springs sit against much steeper flanks than the wide
+    // valleys on the Downs and the Loom. Resolve those banks locally.
+    let small = OAR[i].3 < 150.;
+    let min_edge = if small { 0.125_f32 } else { 0.5 };
+    let tolerance = if small { 0.12 } else { 0.18 };
+    let quarter_sample_squared = if small { 0.25 } else { 4. };
     let tail = o.ix.split_off(turf);
     let mut buffer = Vec::new();
     let mut finished = Vec::with_capacity(turf * 2);
@@ -18,7 +24,8 @@ pub(super) fn refine(o: &mut Himmelo, i: usize, turf: usize) {
     let mut stone = o.p.iter().copied().map(paved).collect::<Vec<_>>();
     // Four halvings take a 30 m segment below two metres. Small
     // foundations can require further cuts to meet the hillside.
-    for _ in 0..7 {
+    let passes = if small { 12 } else { 7 };
+    for _ in 0..passes {
         edges.clear();
         buffer.clear();
         std::mem::swap(&mut o.ix, &mut buffer);
@@ -32,7 +39,7 @@ pub(super) fn refine(o: &mut Himmelo, i: usize, turf: usize) {
                 let (a, b) = (a.min(b), a.max(b));
                 let (p, q) = (o.p[a as usize], o.p[b as usize]);
                 let length = (p - q).with_y(0.).length_squared();
-                if length <= 0.25 {
+                if length <= min_edge * min_edge {
                     return None;
                 }
                 *edges.entry((a, b)).or_insert_with(|| {
@@ -50,11 +57,11 @@ pub(super) fn refine(o: &mut Himmelo, i: usize, turf: usize) {
                                     .into_iter()
                                     .any(|t| paved(p.lerp(q, t)) != road));
                     if !crossing
-                        && (mid.y - h).abs() <= 0.18
-                        && (length <= 4.
+                        && (mid.y - h).abs() <= tolerance
+                        && (length <= quarter_sample_squared
                             || [0.25, 0.75].into_iter().all(|t| {
                                 let r = p.lerp(q, t);
-                                (r.y - o_relief(i, vec2(r.x, r.z)) - 0.03).abs() < 0.22
+                                (r.y - o_relief(i, vec2(r.x, r.z)) - 0.03).abs() < tolerance + 0.04
                             }))
                     {
                         return None;
@@ -104,8 +111,10 @@ pub(super) fn refine(o: &mut Himmelo, i: usize, turf: usize) {
         }
     }
     finished.append(&mut o.ix);
+    let end = finished.len();
     finished.extend(tail);
     o.ix = finished;
+    end
 }
 
 #[test]

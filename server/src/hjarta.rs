@@ -32,8 +32,8 @@ fn las_kar(s: &str) -> serde_json::Result<Data> {
     let p = d.pos;
     if ar_under(p.y) && p.x.hypot(p.z) > HEM_R - 90. {
         let legacy = serde_json::from_str::<serde_json::Value>(s)?.get("journal").is_none();
-        if legacy || deep_yard(vec2(p.x, p.z)).is_some() {
-            let floor = Varld::ny().hojd(p.x, p.z, true);
+        if legacy || p.x.hypot(p.z) < VARLD_R {
+            let floor = under_floor(p.x, p.z);
             let water = deep_water(p);
             let support = water.map_or(floor, |y| floor.max(y - 0.9));
             if p.y < floor || water.is_some_and(|y| p.y < y - 1.3)
@@ -42,21 +42,22 @@ fn las_kar(s: &str) -> serde_json::Result<Data> {
             }
         }
     }
-    // Both save formats predate the new beaches and riverbanks. Only
-    // repair a burial, never pull a glider down or put swimmers on a deck.
-    if !ar_under(p.y) && p.y < 125. {
-        let q = vec2(p.x, p.z);
-        let r = q.length();
-        let beach = (1460. ..=1910.).contains(&r) && strand::near(q);
-        let inland = (2840. ..=VARLD_R).contains(&r) && (
-            wards::all().iter().any(|w| q.distance_squared(w.centre) < 270. * 270.)
-            || rivers::all().iter().any(|river| q.cmpge(river.low).all() && q.cmple(river.high).all())
-        );
-        if beach || inland {
-            let floor = surface_floor(p.x, p.z);
-            if p.y < floor {
-                let water = rivers::sample(q).map_or(0., |s| s.level);
-                d.pos.y = floor.max(water - 0.9);
+    // Keep airborne saves and the open shaft. A player inside a cut
+    // can stand on either side of the roof. Only resolve a real overlap.
+    let q = vec2(p.x,p.z);
+    if !ar_under(p.y) && p.y < 150. && (312. ..=VARLD_R).contains(&q.length()) {
+        let floor = surface_floor(p.x,p.z);
+        if p.y < floor {
+            let water = rivers::sample(q).map_or(0., |s| s.level);
+            d.pos.y = floor.max(water - 0.9);
+        }
+        let body = karna::kropp::MANNISKA;
+        for cut in &vaults::CUTS {
+            if q.distance_squared(cut.centre) > 32.*32. {continue;}
+            for slab in cut.spans() {
+                if slab.avst(p.x,p.z).0 < body.r && d.pos.y < slab.y1 && d.pos.y + body.h > slab.y0 {
+                    d.pos.y = slab.y1;
+                }
             }
         }
     }
@@ -69,14 +70,9 @@ fn las_kar(s: &str) -> serde_json::Result<Data> {
             d.pos.y = stack.y1;
         }
     }
-    // Only the quarry changed on this island. Leave flights below the
-    // island alone. The visible relief and the floor use the same surface.
-    let (x,z,base,_) = OAR[179];
-    if p.y >= base - 0.5 && p.y < base + 56.
-        && (-209. ..-85.).contains(&(p.x-x)) && (-139. ..-15.).contains(&(p.z-z))
-        && let Some(h) = o_hojd(p)
-    {
-        d.pos.y = p.y.max(h);
+    // o_hojd rejects positions below an island, even within its outline.
+    if let Some(deck) = o_hojd(p) {
+        d.pos.y = p.y.max(deck);
     }
     Ok(d)
 }
@@ -946,6 +942,31 @@ mod test {
             for p in [cliff-Vec3::Y*25.,landed,landed+Vec3::Y*5.] {
                 assert_eq!(reload(p,legacy),p);
             }
+        }
+    }
+
+    #[test]
+    fn relief_recovery_distinguishes_floor_roof_and_open_air() {
+        for legacy in [true, false] {
+            for cut in &vaults::CUTS {
+                for slab in cut.spans() {
+                    let p = vec3(slab.x,cut.bed,slab.z);
+                    assert_eq!(reload(p,legacy),p);
+                    assert_eq!(reload(p-Vec3::Y*8.,legacy),p);
+                    assert_eq!(reload(p.with_y(slab.y0+0.5),legacy),p.with_y(slab.y1));
+                    let air=p.with_y(slab.y1+18.);
+                    assert_eq!(reload(air,legacy),air);
+                }
+            }
+            let top = vec3(-143.,surface_floor(-143.,-1118.),-1118.);
+            assert_eq!(reload(top-Vec3::Y*37.,legacy),top);
+            let shaft = vec3(0.,-50.,0.);
+            assert_eq!(reload(shaft,legacy),shaft);
+            let (x,z,base,_) = OAR[51];
+            let below=vec3(x,base-3.,z);
+            assert_eq!(reload(below,legacy),below);
+            let ridge=vec3(1670.,under_floor(1670.,0.),0.);
+            assert_eq!(reload(ridge-Vec3::Y*40.,legacy),ridge);
         }
     }
 

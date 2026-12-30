@@ -168,6 +168,7 @@ pub(crate) fn obstacles(o: &Obj, p: Vec3, r: f32, out: &mut Vec<Hinder>) {
 #[derive(Clone, Copy)]
 struct Pad {
     center: Vec2,
+    apron: Vec2,
     height: f32,
     radius: f32,
 }
@@ -192,6 +193,7 @@ fn pads(island: usize) -> &'static [Pad] {
                 let height = (o.pos.y - OAR[i].2).min(skargard::o_relief(i, apron) + 0.55);
                 plots[i].push(Pad {
                     center,
+                    apron,
                     height,
                     radius: plan.radius * o.s,
                 });
@@ -215,25 +217,44 @@ pub fn o_marktyp(i: usize, q: Vec2) -> Mark {
 
 pub fn o_relief(i: usize, q: Vec2) -> f32 {
     let natural = skargard::o_relief(i, q);
-    let mut best = 0.;
-    let mut height = natural;
+    // On overlapping aprons, switching abruptly to the nearest house
+    // cuts a step through the path. Blend the cuts by their strength.
+    // The odds w/(1-w) preserve an isolated pad's original smoothstep
+    // and give the actual floor precedence over any neighbouring apron.
+    let mut sum = natural;
+    let mut total = 1.;
     for pad in pads(i) {
         let d = q.distance_squared(pad.center);
-        if d >= (pad.radius + 3.).powi(2) {
+        // The training docks and the shepherds' branch already have
+        // surveyed doorsteps on the grade of their approach roads.
+        let door = if (14..=175).contains(&i) {
+            q.distance_squared(pad.apron)
+        } else {
+            9.
+        };
+        if d >= (pad.radius + 3.).powi(2) && door >= 9. {
             continue;
         }
-        let weight = mjuk(pad.radius + 3., pad.radius, d.sqrt());
-        if weight > best {
-            best = weight;
-            height = pad.height;
+        // Carry the floor out to the reserved doorstep. A steep natural
+        // slope there can put an idle visitor into a slide.
+        let weight = mjuk(pad.radius + 3., pad.radius, d.sqrt())
+            .max(mjuk(3., 0.84, door.sqrt()));
+        if weight == 1. {
+            sum = pad.height;
+            total = 1.;
+            break;
         }
+        let influence = weight / (1. - weight);
+        total += influence;
+        sum += pad.height * influence;
     }
-    if best == 0. || height == natural {
+    let height = sum / total;
+    if height == natural {
         return natural;
     }
     let rim = mjuk(0., 1., strandradie(i, q) - q.length());
     let bank = island_spring(i).map_or(1., |s| mjuk(0., 2.2, s.clearance(q)));
-    natural + (height - natural) * best * rim * bank
+    natural + (height - natural) * rim * bank
 }
 
 pub(super) fn seat_props(objects: &mut [(bool, Obj)]) {

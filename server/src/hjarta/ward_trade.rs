@@ -34,7 +34,11 @@ fn ward_barter_resolves_each_counter_and_moves_goods_only_on_payment() {
         assert_eq!(balances(&h), (0, 1, before + 2));
     }
     let trades = codes.len() as u64;
-    assert_eq!(trades, 32);
+    // The Graft Exchange joined the previous 32 counters at Pearwood.
+    let graft = &wards::estates()[8][7];
+    assert_eq!(graft.name(), "The Graft Exchange");
+    assert!(codes.contains(&graft.trade().unwrap().0));
+    assert_eq!(trades, 33);
     h.bok.klar();
     assert_eq!(Bok::revision(&h.bok.db), Ok((2 * trades, trades + 1)));
 }

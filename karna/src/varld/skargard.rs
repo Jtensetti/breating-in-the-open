@@ -1,6 +1,7 @@
 //! Fixed islands and rest stops in The High Drift. Each index persists.
 //! The chart suggests routes. Players can always leave them.
 mod downs;
+mod landforms;
 mod loom;
 pub mod springs;
 use super::{Mark, Obj, Objekt};
@@ -332,8 +333,8 @@ pub fn bryggbrunn(i: usize) -> Option<Vec3> {
 }
 
 // Preserve the measured shores of the first landing strip, the docks
-// and the first two gliding trials. Other islands have two or three
-// headlands. Cliff meshes, footing, sight lines and settlements use
+// and the first two gliding trials. The other chains follow their own
+// rock strike. Cliff meshes, footing, sight lines and settlements use
 // the same coastline.
 pub fn strandradie(i: usize, q: Vec2) -> f32 {
     let r = OAR[i].3;
@@ -348,9 +349,12 @@ pub fn strandradie(i: usize, q: Vec2) -> f32 {
         return r * downs::coast(a);
     }
     if i == loom::LOOM { return r * loom::coast(a); }
-    let u = if i % 2 == 0 { a.y } else { a.x };
-    let v = if i % 3 == 0 { -a.x } else { a.y };
-    r * (0.85 + 0.078 * (2. * u * u - 1.) + 0.046 * v * (4. * v * v - 3.) + 0.026 * a.x)
+    if i == loom::GATE {
+        // Pinchgate's surveyed notch above the shepherds' branch.
+        return r * (0.85 + 0.078 * (2. * a.y * a.y - 1.)
+            + 0.046 * a.y * (4. * a.y * a.y - 3.) + 0.026 * a.x);
+    }
+    r * landforms::coast(i, a)
 }
 
 /// The oldest quays, market and brook on Kite's End follow surveyed
@@ -409,18 +413,20 @@ pub fn o_relief(i: usize, q: Vec2) -> f32 {
         } else { 1. };
         r * 0.205 * crown * path
     } else {
-        let crown = match i % 6 {
-            0 => hill(0.48, -0.23, 0.52) + hill(-0.49, -0.27, 0.46) * 0.68,
-            1 => hill(0.45, -0.36, 0.50) + hill(-0.49, 0.26, 0.47) * 0.82,
-            2 => hill(-0.46, 0.18, 0.58) + hill(0.13, -0.54, 0.40) * 0.70,
-            3 => hill(-0.46, -0.34, 0.48) + hill(-0.53, 0.15, 0.39) * 0.76,
-            4 => hill(-0.14, -0.51, 0.49) + hill(0.49, 0.08, 0.41) * 0.84,
-            _ => hill(-0.39, -0.24, 0.52) + hill(0.45, 0.31, 0.48) * 0.70,
+        let crown = if i == downs::WICK || i == loom::GATE {
+            let peaks = if i == downs::WICK {
+                hill(-0.46, 0.18, 0.58) + hill(0.13, -0.54, 0.40) * 0.70
+            } else {
+                hill(-0.14, -0.51, 0.49) + hill(0.49, 0.08, 0.41) * 0.84
+            };
+            let shoulder = hill(-0.18, -0.61, 0.32) + hill(-0.50, 0.03, 0.45);
+            r * 0.207 * (peaks + 0.24 * shoulder)
+        } else {
+            landforms::crown(i, a)
         };
         // Leave the entire southern path clear between the two vents.
         let path = mjuk(0.155, 0.365, (a.x - 0.07).abs().max(0.1 - a.y));
-        let shoulder = hill(-0.18 * side, -0.61, 0.32) + hill(-0.50, 0.03, 0.45);
-        (r * 0.207).min(12.5) * (crown + 0.24 * shoulder) * path
+        crown * path
     };
     let mut land = 0.;
     if high > 0. {

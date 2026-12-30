@@ -550,7 +550,10 @@ impl Varldsvy {
     }
     fn bricka(&mut self, k: terrang::Klar) {
         let mut rot = Node3D::new_alloc();
-        let mut m = MeshInstance3D::new_alloc(); m.set_mesh(&rita::yta(&k.p, Some(&k.n), &k.f, Some(&k.ix))); m.set_material_override(self.mark_mat.as_ref().unwrap()); if k.lod > 0 { m.set_cast_shadows_setting(godot::classes::geometry_instance_3d::ShadowCastingSetting::OFF); } rot.add_child(&m);
+        let mut m = MeshInstance3D::new_alloc(); m.set_mesh(&rita::yta(&k.p, Some(&k.n), &k.f, Some(&k.ix))); m.set_material_override(self.mark_mat.as_ref().unwrap());
+        // The title camera can isolate the terrain without hiding gameplay objects.
+        m.set_layer_mask(1 | if k.nyckel.0 { 1 << 18 } else { 1 << 16 });
+        if k.lod > 0 { m.set_cast_shadows_setting(godot::classes::geometry_instance_3d::ShadowCastingSetting::OFF); } rot.add_child(&m);
         if !k.vp.is_empty() { let mut m = MeshInstance3D::new_alloc(); m.set_mesh(&rita::yta(&k.vp, None, &k.vf, None)); m.set_material_override(self.vatten_mat.as_ref().unwrap()); m.set_cast_shadows_setting(godot::classes::geometry_instance_3d::ShadowCastingSetting::OFF); rot.add_child(&m); }
         if let (Some(gm), Some(mat)) = (&self.gras_mesh, &self.gras_mat) { for (n, g) in k.gras.iter().enumerate() {
             let g: Vec<_> = if self.kvalitet == 0 { g.iter().step_by(3).collect() } else { g.iter().collect() };
@@ -638,6 +641,26 @@ impl Varldsvy {
         v.push(lagg(b.nat, Vec3::ZERO, "gaplock"));
         let mut b = bygg::B::ny(); for k in 0..32 { let q = |k: usize, r: f32, y: f32| { let a = k as f32 / 32.0 * 6.2832; vec3(a.cos() * r, y, a.sin() * r) }; b.f(0x5a5468).fyr(q(k + 1, GAP_R, 13.0), q(k, GAP_R, 13.0), q(k, GAP_R - 3.0, -24.0), q(k + 1, GAP_R - 3.0, -24.0)); b.f(0x2a2440).fyr(q(k + 1, GAP_R - 3.0, -24.0), q(k, GAP_R - 3.0, -24.0), q(k, GAP_R - 9.0, -110.0), q(k + 1, GAP_R - 9.0, -110.0)); b.f(0x0a0814).tri(q(k, GAP_R - 9.0, -110.0), vec3(0.0, -112.0, 0.0), q(k + 1, GAP_R - 9.0, -110.0)); }
         v.push(lagg(b.nat, Vec3::ZERO, "gapet"));
+        // Static rock uses the exact extents used by the movement solver.
+        // Hinder rotates positive X towards Z, the inverse of Godot yaw.
+        for cut in &vaults::CUTS {
+            let mut rock = bygg::B::ny();
+            rock.f(0x80766c);
+            for slab in cut.spans() {
+                let centre = vec3(slab.x, (slab.y0 + slab.y1) * 0.5, slab.z);
+                let frame = bygg::M4::flytt(centre).mul(&bygg::M4::ry(-slab.rot));
+                rock.med(frame, |b| {
+                    b.lada(Vec3::ZERO, slab.hx, (slab.y1 - slab.y0) * 0.5, slab.hz);
+                });
+            }
+            let mut m = MeshInstance3D::new_alloc();
+            m.set_mesh(&rita::yta(&rock.nat.p, Some(&rock.nat.n), &rock.nat.f, None));
+            m.set_material_override(self.mark_mat.as_ref().unwrap());
+            m.set_name(cut.name);
+            m.set_layer_mask(1 | (1 << 16));
+            self.rot().add_child(&m);
+            v.push(m.upcast::<Node3D>());
+        }
         self.statiska = v;
     }
 
@@ -1109,6 +1132,11 @@ fn kartografi() -> VarDictionary {
         };
         varray![gate.theme as i32, root(-1.), root(1.)].to_variant()
     }).collect();
+    let cuts: VarArray = vaults::CUTS.iter().map(|cut| {
+        let q = cut.centre;
+        let axis = cut.axis();
+        varray![cut.name, Vector3::new(q.x,cut.bed,q.y), Vector3::new(axis.x,0.,axis.y)].to_variant()
+    }).collect();
     let rescue_lines: VarArray = rescue::sites().iter().map(|site| {
         varray![v3(site.pos), v3(site.facing())].to_variant()
     }).collect();
@@ -1171,7 +1199,7 @@ fn kartografi() -> VarDictionary {
     vdict! {
         "reach_places" => &places, "ward_centres" => &ward_centres, "estates" => &estates,
         "banks" => &banks, "waterlines" => &waterlines, "yards" => &yards, "loom_shelf" => v3(ledge),
-        "rescue_lines" => &rescue_lines,
+        "rescue_lines" => &rescue_lines, "cuts" => &cuts,
         "bridle_posts" => &reins, "crossings" => &crossings, "chart_details" => &details, "streams" => &streams,
         "shoal" => v3(pool), "sounder" => v3(inkwell::sounder()), "reef_roots" => &roots, "ford_marks" => &marks,
         "kust" => &kust, "oar" => &oar, "leder" => &leder, "deep_sites" => &deep, "regional_lifts" => &lifts,

@@ -7,6 +7,7 @@ use crate::kust::Kust;
 use std::sync::OnceLock;
 
 pub mod cairnfall;
+mod landforms;
 
 #[derive(Clone, Copy, Debug)]
 pub struct Ort {
@@ -320,7 +321,16 @@ fn form(i: usize, p: Vec2, a: f32, b: f32, c: f32) -> f32 {
     }
 }
 
+// Retain the old reference surface for underground elevations and saved sites.
 pub(super) fn hojd(p: Vec2, r: f32) -> f32 {
+    ground(p, r, false)
+}
+
+pub(super) fn blockout(p: Vec2, r: f32) -> f32 {
+    ground(p, r, true)
+}
+
+fn ground(p: Vec2, r: f32, modern: bool) -> f32 {
     if r >= VARLD_R {
         return -16.;
     }
@@ -330,9 +340,22 @@ pub(super) fn hojd(p: Vec2, r: f32) -> f32 {
     let a = (fbm(x * 0.0043, z * 0.0043, 3) + grund(p) * 0.0019).clamp(0., 1.);
     let b = fbm(x * 0.012, z * 0.012, 2);
     let c = brus(x * 0.083, z * 0.083);
-    let mut h = form(i, p, a, b, c);
+    let weight = if modern {
+        landforms::influence(p, r, vag, gard, i, j)
+    } else {
+        0.
+    };
+    let district = |k| {
+        let old = form(k, p, a, b, c);
+        if weight > 0. {
+            lerp(old, landforms::profile(k, p, a, b, old), weight)
+        } else {
+            old
+        }
+    };
+    let mut h = district(i);
     if vikt > 0. {
-        h = lerp(h, form(j, p, a, b, c), vikt);
+        h = lerp(h, district(j), vikt);
     }
     // The tidal channel widens from the quay outwards, following the lower
     // ground as it approaches the sea. Both workplaces sit on dry land.
@@ -352,12 +375,26 @@ pub(super) fn hojd(p: Vec2, r: f32) -> f32 {
     // A winding strait separates the land masses.
     let sund = (r - (1670. + 127. * (a - 0.5))).abs();
     h = lerp(h, -12., mjuk(238., 72., sund));
+    // The peat hollows and salt grit need the same crossfade as the
+    // large contours. A hard switch here otherwise cuts a 4 m step along
+    // the boundary between the Low Republic and the orchard.
+    let overlap = if modern && vikt > 0. {
+        vikt * mjuk(1860., 1880., r) * mjuk(1., 6., vag)
+    } else {
+        0.
+    };
+    let grit = |k| if k == 3 { 0.19 } else { 1.35 };
     h = lerp(
-        h + (if i == 3 { 0.19 } else { 1.35 }) * (c - 0.5),
+        h + lerp(grit(i), grit(j), overlap) * (c - 0.5),
         -16.,
         mjuk(3420. + a * 260., VARLD_R, r),
     );
-    h = super::woodland::shore(p,i,h,vag,sund);
+    let shore = |k| super::woodland::shore(p, k, h, vag, sund);
+    h = if overlap > 0. {
+        lerp(shore(i), shore(j), overlap)
+    } else {
+        shore(i)
+    };
     // Keep a gentle grade even through deep valleys. In the strait,
     // the causeway drops to a few metres above the waterline.
     let bro = mjuk(432., 110., sund);

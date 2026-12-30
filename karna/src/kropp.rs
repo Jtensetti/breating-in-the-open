@@ -110,6 +110,7 @@ impl Omgivning<'_> {
         ut.clear();
         match self.rum {
             Rum::Varld => {
+                vaults::obstacles(p, r, ut);
                 for site in rescue::sites() {
                     let q = site.pos;
                     if (p - q).with_y(0.).length_squared() < (r + site.radius).powi(2) {
