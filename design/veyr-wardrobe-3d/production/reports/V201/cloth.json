@@ -1,0 +1,24 @@
+{
+  "id": "V201",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "30b1661620963890721179f429e2124362ebaa8abe201de0cea55db8f53dd74c",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/V201.json",
+    "pairs": [
+      "long ear / Ochre brim",
+      "long ear / Creased crown",
+      "long ear / streaming ribbon",
+      "streaming ribbon / Shoulders and continuous sleeves",
+      "streaming ribbon / hand",
+      "side pocket / hand",
+      "side pocket / Racing belt",
+      "Jacket point / Scalloped yoke",
+      "Right hand / Left hand",
+      "Ochre brim / Shoulders and continuous sleeves"
+    ],
+    "notes": "elf-women-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

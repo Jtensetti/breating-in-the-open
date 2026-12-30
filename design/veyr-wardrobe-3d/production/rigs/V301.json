@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V301",
+    "errors": [],
+    "warnings": [],
+    "joints": 45,
+    "weighted_joints": 35,
+    "meshes": 32,
+    "vertices": 19282,
+    "clips": {
+      "action_V301_pluck": {
+        "seconds": 2.133,
+        "deform_m": 0.8808,
+        "shift_m": 1.1028
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0524,
+        "shift_m": 0.0797
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4669,
+        "shift_m": 0.6549
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1871,
+        "shift_m": 0.7462,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.4079,
+        "shift_m": 0.4582
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V301.png": "8afe4c4e82d1997ec4959e7f7df1ac40271c9535c40d167737d460f278335255",
+    "production/poses/V301.json": "373f39ac0c94c7a93b6e3729c00c9da919d878938fac2910f18240baf42c6b06",
+    "rigged/V301.glb": "7b340f526f6c73f74822b76109c2f995d91ce33afad3938f21729355712c5bf2"
+  },
+  "godot": "V301.glb  45 bones  32 meshes  action_V301_pluck 90°, idle-loop 9° loop, run-loop 64° loop, turn 90°, walk-loop 40° loop"
+}

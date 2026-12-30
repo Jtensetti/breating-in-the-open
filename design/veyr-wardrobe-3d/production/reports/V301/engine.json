@@ -1,0 +1,13 @@
+{
+  "id": "V301",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "7b340f526f6c73f74822b76109c2f995d91ce33afad3938f21729355712c5bf2",
+  "evidence": {
+    "smoke": "V301.glb  45 bones  32 meshes  action_V301_pluck 90°, idle-loop 9° loop, run-loop 64° loop, turn 90°, walk-loop 40° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/V301.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

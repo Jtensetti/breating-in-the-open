@@ -1,0 +1,13 @@
+{
+  "id": "V401",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "d86b286d1912d4f5d4152bb7860d0b954e55ef9915379ee20a7d29b2d841f42b",
+  "evidence": {
+    "smoke": "V401.glb  38 bones  25 meshes  action_V401_disembark 77°, idle-loop 18° loop, run-loop 69° loop, turn 90°, walk-loop 41° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/V401.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}
