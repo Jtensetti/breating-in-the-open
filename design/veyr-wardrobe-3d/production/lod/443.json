@@ -1,0 +1,40 @@
+{
+  "id": "443",
+  "close_sha256": "bed14ef0c12dc600e2434a7ce835b9fe2d7809cc16225a3684d326d78d36b411",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "4e2fa5e430696710ff1f08ea9b3af5c8e3f89fc2f99240cf758ec66bc3e2f670",
+      "triangles": 4876,
+      "bytes": 689996
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "f9b504b1ff4338177768d308e89057a0e697e7d9a629886b017d00e7b5bcff36",
+      "triangles": 849,
+      "bytes": 348884
+    }
+  },
+  "validation": "lod/evidence/443-validation.json",
+  "silhouette": "lod/evidence/443-silhouettes.json",
+  "render": "lod/evidence/443-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/443-motion.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "switch_measurements": "lod/evidence/443-switch.json",
+  "hood_measurements": "lod/evidence/443-hood.json",
+  "godot_hood": "lod/evidence/443-hood-godot.json",
+  "rail_manual_states": "lod/evidence/443-rail.json",
+  "hood_render": "lod/evidence/443-hood-review.jpg",
+  "scope": "Merefolk Shadowfolk child: individualized lapped green coat, gold hood, pale branch cape, waist sash and tall boots. Zero mesh overlaps for 17 selected surface pairs over 227 default-state frames per tier. 49,032 paired sash/coat rays per tier correctly layered; all 65 rail frames retain positive branch clearance. 130 raised/lowered action samples per tier retain branch/hood and mask/hood clearance. Folded hood intersects cape in all tiers, including immutable close source; explicit remaining close/cloth review issue, not accepted as collision-free. 41 unchanged joints, 615 exact animation channels, 5 clips, 16 Godot switches, named independent hood keys with zero defaults. Matched silhouette and enlarged visual check. Far details simplified. No close art, continuous hood transition, live cloth/weather, target renderer or crowd performance approval.",
+  "evidence_sha256": {
+    "lod/evidence/443-validation.json": "3d38064faa8f616db377fbeedcd7b5e07f4d89615eec36fbc396f267fea83a4e",
+    "lod/evidence/443-silhouettes.json": "f031eca824922706fc743e988f47df722705bea2ba5396fd7a53ba166fa63964",
+    "lod/evidence/443-motion.json": "5c73fed265741d4c8cf89fc9cbd2421e0f1ddc5310d8aee12abce9f42580d405",
+    "lod/evidence/443-switch.json": "0b2012019f3d20e751ddcf8f6b4902f461561ca84d69546fecb38eeeeca1173d",
+    "lod/evidence/443-hood.json": "254878a2197ec72686539e89a4d610e9d6afe7f7ca1049429f3ee54770c2e172",
+    "lod/evidence/443-hood-godot.json": "57e792e83adb92677453cc0788c315dff16ec932eb951220345662522ada4391",
+    "lod/evidence/443-rail.json": "554166e36a3fbb282a00e7de5d1a202b4b7be043c946d4c7b971346a49b98328",
+    "lod/evidence/443-silhouettes.jpg": "35c544b0fa7d815a50d571915627601e17150d3a75b816fc1ea4f74ae44e583b",
+    "lod/evidence/443-hood-review.jpg": "a2986652a8167cb92baee621fb2183eb6259f0707b23c4ed4836e41ecbd85329"
+  }
+}

@@ -1,0 +1,4311 @@
+{
+  "10m": {
+    "sha256": "85dfdab9218c89a549436f06aae34238b73df364a1eb29e16ed1e50c5cc0f9a9",
+    "triangles_by_section": {
+      "shoulder piece": 328,
+      "weathered hand": 912,
+      "front harness": 584,
+      "knee patch": 204,
+      "ridged horn": 1432,
+      "Upturned collar": 504,
+      "pointed rain cape": 1664,
+      "Forks of grey beard": 960,
+      "long storm flap": 1220,
+      "red breeches": 824,
+      "forearm": 232
+    },
+    "method": "exact named close sections",
+    "clips": {
+      "action_512_collar": {
+        "frames": 65,
+        "contact": {
+          "ridged horn/Upturned collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/shoulder piece": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/front harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/Upturned collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/shoulder piece": {
+            "overlap_frames": [
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51
+            ],
+            "overlap_max_pairs": 90
+          },
+          "Forks of grey beard/front harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "weathered hand/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "weathered hand/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "forearm/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "forearm/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "red breeches/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "red breeches/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee patch/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee patch/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.0002,
+            0.00016
+          ],
+          "relative_head_scan_degrees": [
+            -75.19538,
+            74.65916
+          ],
+          "collar_local_angle_degrees": [
+            0.0,
+            27.00001
+          ],
+          "cape_tip_below_knee_patch_mm": [
+            23.85351,
+            73.94752
+          ],
+          "horn_collar_gap_mm": [
+            39.69991,
+            136.19433
+          ],
+          "beard_collar_gap_mm": [
+            55.20993,
+            74.62057
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 7.086002540290792e-05,
+            "relative_head_scan_degrees": -6.304849242391128e-11,
+            "collar_local_angle_degrees": 0.0,
+            "cape_tip_below_knee_patch_mm": 61.32754683494568,
+            "horn_collar_gap_mm": 135.94695925712585,
+            "beard_collar_gap_mm": 70.8657056093216
+          },
+          {
+            "frame": 1,
+            "floor_mm": -7.619541264602958e-05,
+            "relative_head_scan_degrees": 0.3136271348067489,
+            "collar_local_angle_degrees": 0.12511451142200766,
+            "cape_tip_below_knee_patch_mm": 59.233784675598145,
+            "horn_collar_gap_mm": 136.19433343410492,
+            "beard_collar_gap_mm": 71.21720165014267
+          },
+          {
+            "frame": 2,
+            "floor_mm": -5.0069765222815477e-05,
+            "relative_head_scan_degrees": 0.6242540823090399,
+            "collar_local_angle_degrees": 1.6772028964549368,
+            "cape_tip_below_knee_patch_mm": 57.03318119049072,
+            "horn_collar_gap_mm": 135.90888679027557,
+            "beard_collar_gap_mm": 71.59988582134247
+          },
+          {
+            "frame": 3,
+            "floor_mm": -7.832087334236348e-05,
+            "relative_head_scan_degrees": 0.9288749208477254,
+            "collar_local_angle_degrees": 4.632425540399408,
+            "cape_tip_below_knee_patch_mm": 54.74293231964111,
+            "horn_collar_gap_mm": 134.7033828496933,
+            "beard_collar_gap_mm": 72.00935482978821
+          },
+          {
+            "frame": 4,
+            "floor_mm": 2.3633148771295964e-05,
+            "relative_head_scan_degrees": 1.2245682479432218,
+            "collar_local_angle_degrees": 8.542818977032075,
+            "cape_tip_below_knee_patch_mm": 52.38306522369385,
+            "horn_collar_gap_mm": 131.97293877601624,
+            "beard_collar_gap_mm": 72.44223356246948
+          },
+          {
+            "frame": 5,
+            "floor_mm": -8.307934962203944e-05,
+            "relative_head_scan_degrees": 1.5084335494208951,
+            "collar_local_angle_degrees": 12.957673964062604,
+            "cape_tip_below_knee_patch_mm": 49.973636865615845,
+            "horn_collar_gap_mm": 126.06233358383179,
+            "beard_collar_gap_mm": 72.89361953735352
+          },
+          {
+            "frame": 6,
+            "floor_mm": -7.042937966161844e-05,
+            "relative_head_scan_degrees": 1.7777957043683585,
+            "collar_local_angle_degrees": 17.426507082330097,
+            "cape_tip_below_knee_patch_mm": 47.536253929138184,
+            "horn_collar_gap_mm": 119.72109973430634,
+            "beard_collar_gap_mm": 73.35896044969559
+          },
+          {
+            "frame": 7,
+            "floor_mm": 3.894108147051156e-05,
+            "relative_head_scan_degrees": 2.030056206937414,
+            "collar_local_angle_degrees": 21.49892029003828,
+            "cape_tip_below_knee_patch_mm": 45.09425163269043,
+            "horn_collar_gap_mm": 113.71469497680664,
+            "beard_collar_gap_mm": 73.83326441049576
+          },
+          {
+            "frame": 8,
+            "floor_mm": -8.83849082811139e-06,
+            "relative_head_scan_degrees": 2.2627264275643157,
+            "collar_local_angle_degrees": 24.724559087846846,
+            "cape_tip_below_knee_patch_mm": 42.67209768295288,
+            "horn_collar_gap_mm": 108.81739854812622,
+            "beard_collar_gap_mm": 73.77967238426208
+          },
+          {
+            "frame": 9,
+            "floor_mm": -6.488136250482057e-06,
+            "relative_head_scan_degrees": 2.4736190804771576,
+            "collar_local_angle_degrees": 26.65295030187864,
+            "cape_tip_below_knee_patch_mm": 40.294528007507324,
+            "horn_collar_gap_mm": 105.70620745420456,
+            "beard_collar_gap_mm": 73.59965145587921
+          },
+          {
+            "frame": 10,
+            "floor_mm": -1.643019942321189e-05,
+            "relative_head_scan_degrees": 2.660714537590016,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 37.98729181289673,
+            "horn_collar_gap_mm": 104.81160879135132,
+            "beard_collar_gap_mm": 73.45744222402573
+          },
+          {
+            "frame": 11,
+            "floor_mm": 0.00015651257001536578,
+            "relative_head_scan_degrees": 2.8482299703765066,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 35.77527403831482,
+            "horn_collar_gap_mm": 104.37984764575958,
+            "beard_collar_gap_mm": 73.32911342382431
+          },
+          {
+            "frame": 12,
+            "floor_mm": 4.9272500746155856e-05,
+            "relative_head_scan_degrees": 5.088253038955006,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 33.68443250656128,
+            "horn_collar_gap_mm": 100.43580085039139,
+            "beard_collar_gap_mm": 71.24785333871841
+          },
+          {
+            "frame": 13,
+            "floor_mm": -4.667440833827641e-05,
+            "relative_head_scan_degrees": 10.197859550422697,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 31.738609075546265,
+            "horn_collar_gap_mm": 92.12590008974075,
+            "beard_collar_gap_mm": 66.30843132734299
+          },
+          {
+            "frame": 14,
+            "floor_mm": -4.299602096580202e-05,
+            "relative_head_scan_degrees": 17.505174074121935,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 29.962480068206787,
+            "horn_collar_gap_mm": 81.62206411361694,
+            "beard_collar_gap_mm": 59.65626984834671
+          },
+          {
+            "frame": 15,
+            "floor_mm": -7.560058179478801e-05,
+            "relative_head_scan_degrees": 26.338563055543446,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 28.377145528793335,
+            "horn_collar_gap_mm": 71.11482322216034,
+            "beard_collar_gap_mm": 56.55267834663391
+          },
+          {
+            "frame": 16,
+            "floor_mm": -2.8834321597059898e-06,
+            "relative_head_scan_degrees": 36.02671805870586,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 27.00406312942505,
+            "horn_collar_gap_mm": 60.02013385295868,
+            "beard_collar_gap_mm": 55.2099272608757
+          },
+          {
+            "frame": 17,
+            "floor_mm": -7.560058179478801e-05,
+            "relative_head_scan_degrees": 45.89868298632891,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 25.860130786895752,
+            "horn_collar_gap_mm": 51.42520368099213,
+            "beard_collar_gap_mm": 58.41653421521187
+          },
+          {
+            "frame": 18,
+            "floor_mm": -4.299602096580202e-05,
+            "relative_head_scan_degrees": 55.283753316269,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 24.96245503425598,
+            "horn_collar_gap_mm": 46.25985026359558,
+            "beard_collar_gap_mm": 63.6218786239624
+          },
+          {
+            "frame": 19,
+            "floor_mm": -4.667440833827641e-05,
+            "relative_head_scan_degrees": 63.51154810007158,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 24.322837591171265,
+            "horn_collar_gap_mm": 43.99041458964348,
+            "beard_collar_gap_mm": 67.20822304487228
+          },
+          {
+            "frame": 20,
+            "floor_mm": 4.9272500746155856e-05,
+            "relative_head_scan_degrees": 69.91206297171297,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 23.951292037963867,
+            "horn_collar_gap_mm": 42.68345981836319,
+            "beard_collar_gap_mm": 71.70981168746948
+          },
+          {
+            "frame": 21,
+            "floor_mm": 0.00015651257001536578,
+            "relative_head_scan_degrees": 73.81550036750875,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 23.85351061820984,
+            "horn_collar_gap_mm": 42.09616407752037,
+            "beard_collar_gap_mm": 73.95617663860321
+          },
+          {
+            "frame": 22,
+            "floor_mm": -1.643019942321189e-05,
+            "relative_head_scan_degrees": 74.65915583968865,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 24.033069610595703,
+            "horn_collar_gap_mm": 41.87987372279167,
+            "beard_collar_gap_mm": 74.42894577980042
+          },
+          {
+            "frame": 23,
+            "floor_mm": -6.488136250482057e-06,
+            "relative_head_scan_degrees": 74.47256553858787,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 24.50844645500183,
+            "horn_collar_gap_mm": 41.57175496220589,
+            "beard_collar_gap_mm": 74.51014965772629
+          },
+          {
+            "frame": 24,
+            "floor_mm": -8.83849082811139e-06,
+            "relative_head_scan_degrees": 74.26231454651277,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 25.2608060836792,
+            "horn_collar_gap_mm": 41.27869009971619,
+            "beard_collar_gap_mm": 74.57446306943893
+          },
+          {
+            "frame": 25,
+            "floor_mm": 3.894108147051156e-05,
+            "relative_head_scan_degrees": 74.02816657069664,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 26.274919509887695,
+            "horn_collar_gap_mm": 41.00502282381058,
+            "beard_collar_gap_mm": 74.6205747127533
+          },
+          {
+            "frame": 26,
+            "floor_mm": -7.042937966161844e-05,
+            "relative_head_scan_degrees": 72.27730728454324,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 27.539044618606567,
+            "horn_collar_gap_mm": 40.91111570596695,
+            "beard_collar_gap_mm": 73.92819225788116
+          },
+          {
+            "frame": 27,
+            "floor_mm": -8.307934962203944e-05,
+            "relative_head_scan_degrees": 67.96432708492057,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 29.036521911621094,
+            "horn_collar_gap_mm": 41.106145828962326,
+            "beard_collar_gap_mm": 71.55034691095352
+          },
+          {
+            "frame": 28,
+            "floor_mm": 2.3633148771295964e-05,
+            "relative_head_scan_degrees": 61.426462790053904,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 30.749410390853882,
+            "horn_collar_gap_mm": 41.88910499215126,
+            "beard_collar_gap_mm": 67.83445179462433
+          },
+          {
+            "frame": 29,
+            "floor_mm": -7.832087334236348e-05,
+            "relative_head_scan_degrees": 53.00113392624861,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 32.65601396560669,
+            "horn_collar_gap_mm": 44.35716196894646,
+            "beard_collar_gap_mm": 63.85409086942673
+          },
+          {
+            "frame": 30,
+            "floor_mm": -5.0069765222815477e-05,
+            "relative_head_scan_degrees": 43.025714583407044,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 34.73338484764099,
+            "horn_collar_gap_mm": 50.2677746117115,
+            "beard_collar_gap_mm": 58.78523737192154
+          },
+          {
+            "frame": 31,
+            "floor_mm": -7.619541264602958e-05,
+            "relative_head_scan_degrees": 31.83781681763686,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 36.95514798164368,
+            "horn_collar_gap_mm": 61.10846996307373,
+            "beard_collar_gap_mm": 56.70478940010071
+          },
+          {
+            "frame": 32,
+            "floor_mm": 7.086002540290792e-05,
+            "relative_head_scan_degrees": 19.775209941550795,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 39.294421672821045,
+            "horn_collar_gap_mm": 74.89662617444992,
+            "beard_collar_gap_mm": 58.73333662748337
+          },
+          {
+            "frame": 33,
+            "floor_mm": 2.8727406231610075e-05,
+            "relative_head_scan_degrees": 7.17588729580496,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 41.72363877296448,
+            "horn_collar_gap_mm": 92.89449453353882,
+            "beard_collar_gap_mm": 69.87597793340683
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.00020148122814589442,
+            "relative_head_scan_degrees": -5.622044355181389,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 44.21427845954895,
+            "horn_collar_gap_mm": 96.11565619707108,
+            "beard_collar_gap_mm": 70.24822384119034
+          },
+          {
+            "frame": 35,
+            "floor_mm": 3.4590911468512786e-05,
+            "relative_head_scan_degrees": -18.280360420958743,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 46.739012002944946,
+            "horn_collar_gap_mm": 77.30735093355179,
+            "beard_collar_gap_mm": 64.8951306939125
+          },
+          {
+            "frame": 36,
+            "floor_mm": -7.707576799020899e-06,
+            "relative_head_scan_degrees": -30.46086629170595,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 49.269139766693115,
+            "horn_collar_gap_mm": 63.179969787597656,
+            "beard_collar_gap_mm": 58.392081409692764
+          },
+          {
+            "frame": 37,
+            "floor_mm": -7.323279760385049e-07,
+            "relative_head_scan_degrees": -41.82551536356377,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 51.77801847457886,
+            "horn_collar_gap_mm": 51.492080092430115,
+            "beard_collar_gap_mm": 56.764841079711914
+          },
+          {
+            "frame": 38,
+            "floor_mm": -8.894254932556578e-05,
+            "relative_head_scan_degrees": -52.036470039734446,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 54.24061417579651,
+            "horn_collar_gap_mm": 44.9896901845932,
+            "beard_collar_gap_mm": 58.65613743662834
+          },
+          {
+            "frame": 39,
+            "floor_mm": -9.697856739876443e-06,
+            "relative_head_scan_degrees": -60.75611535601866,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 56.63236975669861,
+            "horn_collar_gap_mm": 41.60397872328758,
+            "beard_collar_gap_mm": 62.810614705085754
+          },
+          {
+            "frame": 40,
+            "floor_mm": -7.881772745577109e-05,
+            "relative_head_scan_degrees": -67.64714149665365,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 58.93075466156006,
+            "horn_collar_gap_mm": 40.072549134492874,
+            "beard_collar_gap_mm": 67.04456359148026
+          },
+          {
+            "frame": 41,
+            "floor_mm": -2.1934418725777505e-05,
+            "relative_head_scan_degrees": -72.37232490357707,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 61.11583113670349,
+            "horn_collar_gap_mm": 39.69990834593773,
+            "beard_collar_gap_mm": 70.38164138793945
+          },
+          {
+            "frame": 42,
+            "floor_mm": -9.397740541317035e-05,
+            "relative_head_scan_degrees": -74.59480211147593,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 63.170403242111206,
+            "horn_collar_gap_mm": 39.977435022592545,
+            "beard_collar_gap_mm": 71.77409529685974
+          },
+          {
+            "frame": 43,
+            "floor_mm": -6.67670221332628e-05,
+            "relative_head_scan_degrees": -74.83810771266927,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 65.0770366191864,
+            "horn_collar_gap_mm": 40.202707052230835,
+            "beard_collar_gap_mm": 71.92625105381012
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.00017281359987464384,
+            "relative_head_scan_degrees": -74.97140453336209,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 66.82226061820984,
+            "horn_collar_gap_mm": 40.44728726148605,
+            "beard_collar_gap_mm": 72.00237363576889
+          },
+          {
+            "frame": 45,
+            "floor_mm": -8.07006088621165e-05,
+            "relative_head_scan_degrees": -75.07598750404696,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 68.39430332183838,
+            "horn_collar_gap_mm": 40.71000590920448,
+            "beard_collar_gap_mm": 72.05375283956528
+          },
+          {
+            "frame": 46,
+            "floor_mm": -5.005512804245882e-05,
+            "relative_head_scan_degrees": -75.15089148536285,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 69.78332996368408,
+            "horn_collar_gap_mm": 40.987517684698105,
+            "beard_collar_gap_mm": 72.07836210727692
+          },
+          {
+            "frame": 47,
+            "floor_mm": -8.70752998594071e-05,
+            "relative_head_scan_degrees": -75.19537962429399,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 70.98126411437988,
+            "horn_collar_gap_mm": 41.27731919288635,
+            "beard_collar_gap_mm": 72.07278162240982
+          },
+          {
+            "frame": 48,
+            "floor_mm": -2.6597042790399428e-05,
+            "relative_head_scan_degrees": -73.99643958401914,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 71.98289036750793,
+            "horn_collar_gap_mm": 41.45718365907669,
+            "beard_collar_gap_mm": 71.1393803358078
+          },
+          {
+            "frame": 49,
+            "floor_mm": -8.70752998594071e-05,
+            "relative_head_scan_degrees": -67.90166513408953,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 72.78230786323547,
+            "horn_collar_gap_mm": 42.15945303440094,
+            "beard_collar_gap_mm": 66.70994311571121
+          },
+          {
+            "frame": 50,
+            "floor_mm": -5.005512804245882e-05,
+            "relative_head_scan_degrees": -57.99568877648303,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 73.37751984596252,
+            "horn_collar_gap_mm": 45.16961798071861,
+            "beard_collar_gap_mm": 59.87924709916115
+          },
+          {
+            "frame": 51,
+            "floor_mm": -8.07006088621165e-05,
+            "relative_head_scan_degrees": -45.779461885645,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 73.76617193222046,
+            "horn_collar_gap_mm": 51.14439129829407,
+            "beard_collar_gap_mm": 55.32015860080719
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.00017281359987464384,
+            "relative_head_scan_degrees": -32.75422540310015,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 73.94751906394958,
+            "horn_collar_gap_mm": 63.08697909116745,
+            "beard_collar_gap_mm": 55.78126013278961
+          },
+          {
+            "frame": 53,
+            "floor_mm": -6.67670221332628e-05,
+            "relative_head_scan_degrees": -20.421253727341718,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 73.92251491546631,
+            "horn_collar_gap_mm": 77.14829593896866,
+            "beard_collar_gap_mm": 59.82877314090729
+          },
+          {
+            "frame": 54,
+            "floor_mm": -9.397740541317035e-05,
+            "relative_head_scan_degrees": -10.281931649877363,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 73.69187474250793,
+            "horn_collar_gap_mm": 91.1293551325798,
+            "beard_collar_gap_mm": 64.75259363651276
+          },
+          {
+            "frame": 55,
+            "floor_mm": -2.1934418725777505e-05,
+            "relative_head_scan_degrees": -3.8377463011513266,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 73.27547669410706,
+            "horn_collar_gap_mm": 101.70228779315948,
+            "beard_collar_gap_mm": 67.97218322753906
+          },
+          {
+            "frame": 56,
+            "floor_mm": -7.881772745577109e-05,
+            "relative_head_scan_degrees": -2.2626338753232758,
+            "collar_local_angle_degrees": 27.000005873985327,
+            "cape_tip_below_knee_patch_mm": 72.67013192176819,
+            "horn_collar_gap_mm": 104.64287549257278,
+            "beard_collar_gap_mm": 69.40767168998718
+          },
+          {
+            "frame": 57,
+            "floor_mm": -9.697856739876443e-06,
+            "relative_head_scan_degrees": -2.0299583162466486,
+            "collar_local_angle_degrees": 26.402468481994056,
+            "cape_tip_below_knee_patch_mm": 71.8693733215332,
+            "horn_collar_gap_mm": 106.10363632440567,
+            "beard_collar_gap_mm": 69.44922357797623
+          },
+          {
+            "frame": 58,
+            "floor_mm": -8.894254932556578e-05,
+            "relative_head_scan_degrees": -1.7777065736533821,
+            "collar_local_angle_degrees": 23.68926633421299,
+            "cape_tip_below_knee_patch_mm": 70.87695598602295,
+            "horn_collar_gap_mm": 110.51919311285019,
+            "beard_collar_gap_mm": 69.5313885807991
+          },
+          {
+            "frame": 59,
+            "floor_mm": -7.323279760385049e-07,
+            "relative_head_scan_degrees": -1.5083596147151477,
+            "collar_local_angle_degrees": 19.431027584850856,
+            "cape_tip_below_knee_patch_mm": 69.69967484474182,
+            "horn_collar_gap_mm": 117.03082919120789,
+            "beard_collar_gap_mm": 69.65408474206924
+          },
+          {
+            "frame": 60,
+            "floor_mm": -7.707576799020899e-06,
+            "relative_head_scan_degrees": -1.2245137939668433,
+            "collar_local_angle_degrees": 14.343192351351677,
+            "cape_tip_below_knee_patch_mm": 68.3445930480957,
+            "horn_collar_gap_mm": 124.26867336034775,
+            "beard_collar_gap_mm": 69.81783360242844
+          },
+          {
+            "frame": 61,
+            "floor_mm": 3.4590911468512786e-05,
+            "relative_head_scan_degrees": -0.9288419591104629,
+            "collar_local_angle_degrees": 9.140922420950812,
+            "cape_tip_below_knee_patch_mm": 66.81916117668152,
+            "horn_collar_gap_mm": 131.4399093389511,
+            "beard_collar_gap_mm": 70.0221061706543
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.00020148122814589442,
+            "relative_head_scan_degrees": -0.6242381592009129,
+            "collar_local_angle_degrees": 4.539385130412318,
+            "cape_tip_below_knee_patch_mm": 65.13354182243347,
+            "horn_collar_gap_mm": 134.4820111989975,
+            "beard_collar_gap_mm": 70.26560604572296
+          },
+          {
+            "frame": 63,
+            "floor_mm": 2.8727406231610075e-05,
+            "relative_head_scan_degrees": -0.31362311040173607,
+            "collar_local_angle_degrees": 1.25365112663481,
+            "cape_tip_below_knee_patch_mm": 63.29876184463501,
+            "horn_collar_gap_mm": 135.4779750108719,
+            "beard_collar_gap_mm": 70.54755091667175
+          },
+          {
+            "frame": 64,
+            "floor_mm": 7.086002540290792e-05,
+            "relative_head_scan_degrees": -6.304849242391128e-11,
+            "collar_local_angle_degrees": 0.0,
+            "cape_tip_below_knee_patch_mm": 61.32754683494568,
+            "horn_collar_gap_mm": 135.94695925712585,
+            "beard_collar_gap_mm": 70.8657056093216
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "ridged horn/Upturned collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/shoulder piece": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/front harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/Upturned collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/shoulder piece": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/front harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "weathered hand/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "weathered hand/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "forearm/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "forearm/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "red breeches/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "red breeches/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee patch/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee patch/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00021,
+            0.00015
+          ],
+          "relative_head_scan_degrees": [
+            -3.20038,
+            3.19996
+          ],
+          "collar_local_angle_degrees": [
+            0.0,
+            0.0
+          ],
+          "cape_tip_below_knee_patch_mm": [
+            23.87363,
+            73.96153
+          ],
+          "horn_collar_gap_mm": [
+            131.9657,
+            136.4091
+          ],
+          "beard_collar_gap_mm": [
+            69.40386,
+            77.75908
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "ridged horn/Upturned collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/shoulder piece": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/front harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/Upturned collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/shoulder piece": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/front harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "weathered hand/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "weathered hand/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "forearm/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "forearm/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "red breeches/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "red breeches/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee patch/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee patch/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00145,
+            3.14841
+          ],
+          "relative_head_scan_degrees": [
+            -3.20865,
+            3.20593
+          ],
+          "collar_local_angle_degrees": [
+            0.0,
+            0.0
+          ],
+          "cape_tip_below_knee_patch_mm": [
+            -109.23612,
+            -13.6264
+          ],
+          "horn_collar_gap_mm": [
+            124.74662,
+            127.9379
+          ],
+          "beard_collar_gap_mm": [
+            79.40625,
+            85.86542
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "ridged horn/Upturned collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/shoulder piece": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/front harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/Upturned collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/shoulder piece": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/front harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "weathered hand/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "weathered hand/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "forearm/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "forearm/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "red breeches/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "red breeches/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee patch/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee patch/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00039,
+            0.00011
+          ],
+          "relative_head_scan_degrees": [
+            -11.6024,
+            11.59979
+          ],
+          "collar_local_angle_degrees": [
+            0.0,
+            0.0
+          ],
+          "cape_tip_below_knee_patch_mm": [
+            7.83542,
+            70.09155
+          ],
+          "horn_collar_gap_mm": [
+            128.04949,
+            135.94696
+          ],
+          "beard_collar_gap_mm": [
+            64.83345,
+            77.06571
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "ridged horn/Upturned collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/shoulder piece": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/front harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/Upturned collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/shoulder piece": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/front harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "weathered hand/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "weathered hand/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "forearm/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "forearm/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "red breeches/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "red breeches/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee patch/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee patch/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00091,
+            -0.00014
+          ],
+          "relative_head_scan_degrees": [
+            -3.18463,
+            3.18336
+          ],
+          "collar_local_angle_degrees": [
+            0.0,
+            0.0
+          ],
+          "cape_tip_below_knee_patch_mm": [
+            -19.80123,
+            48.43223
+          ],
+          "horn_collar_gap_mm": [
+            129.52743,
+            133.56341
+          ],
+          "beard_collar_gap_mm": [
+            72.59654,
+            80.46915
+          ]
+        }
+      }
+    },
+    "rigid_horn_arc": [
+      {
+        "degrees": -90,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 118.97016316652298
+      },
+      {
+        "degrees": -80,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 116.93107336759567
+      },
+      {
+        "degrees": -70,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 118.9328134059906
+      },
+      {
+        "degrees": -60,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 116.95084720849991
+      },
+      {
+        "degrees": -50,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 118.56142431497574
+      },
+      {
+        "degrees": -40,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 122.35943973064423
+      },
+      {
+        "degrees": -30,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 122.86209315061569
+      },
+      {
+        "degrees": -20,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 127.42632627487183
+      },
+      {
+        "degrees": -10,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 133.69566202163696
+      },
+      {
+        "degrees": 0,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 136.0795646905899
+      },
+      {
+        "degrees": 10,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 133.4238499403
+      },
+      {
+        "degrees": 20,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 127.0640641450882
+      },
+      {
+        "degrees": 30,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 123.59538674354553
+      },
+      {
+        "degrees": 40,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 123.10455739498138
+      },
+      {
+        "degrees": 50,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 119.28892880678177
+      },
+      {
+        "degrees": 60,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 117.6919937133789
+      },
+      {
+        "degrees": 70,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 119.65934187173843
+      },
+      {
+        "degrees": 80,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 117.67128854990005
+      },
+      {
+        "degrees": 90,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 119.7136640548706
+      },
+      {
+        "degrees": -90,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 111.20905727148056
+      },
+      {
+        "degrees": -80,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 109.07269269227982
+      },
+      {
+        "degrees": -70,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 111.26270890235901
+      },
+      {
+        "degrees": -60,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 109.09900814294815
+      },
+      {
+        "degrees": -50,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 110.77665537595749
+      },
+      {
+        "degrees": -40,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 114.67744410037994
+      },
+      {
+        "degrees": -30,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 115.09769409894943
+      },
+      {
+        "degrees": -20,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 119.45200711488724
+      },
+      {
+        "degrees": -10,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 126.1204481124878
+      },
+      {
+        "degrees": 0,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 128.42606008052826
+      },
+      {
+        "degrees": 10,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 125.48896670341492
+      },
+      {
+        "degrees": 20,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 118.81571263074875
+      },
+      {
+        "degrees": 30,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 115.83779752254486
+      },
+      {
+        "degrees": 40,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 115.06789177656174
+      },
+      {
+        "degrees": 50,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 111.44974827766418
+      },
+      {
+        "degrees": 60,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 109.84804481267929
+      },
+      {
+        "degrees": 70,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 111.61874979734421
+      },
+      {
+        "degrees": 80,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 109.82067883014679
+      },
+      {
+        "degrees": 90,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 111.95983737707138
+      },
+      {
+        "degrees": -90,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 106.47282004356384
+      },
+      {
+        "degrees": -80,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 104.2727530002594
+      },
+      {
+        "degrees": -70,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 106.59400373697281
+      },
+      {
+        "degrees": -60,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 104.30384427309036
+      },
+      {
+        "degrees": -50,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 106.02455586194992
+      },
+      {
+        "degrees": -40,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 109.98529195785522
+      },
+      {
+        "degrees": -30,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 110.34271121025085
+      },
+      {
+        "degrees": -20,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 114.32959884405136
+      },
+      {
+        "degrees": -10,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 121.22998386621475
+      },
+      {
+        "degrees": 0,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 123.51222336292267
+      },
+      {
+        "degrees": 10,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 120.57210505008698
+      },
+      {
+        "degrees": 20,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 113.68777602910995
+      },
+      {
+        "degrees": 30,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 111.08504980802536
+      },
+      {
+        "degrees": 40,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 109.97804999351501
+      },
+      {
+        "degrees": 50,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 106.21960461139679
+      },
+      {
+        "degrees": 60,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 105.05563765764236
+      },
+      {
+        "degrees": 70,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 106.42490535974503
+      },
+      {
+        "degrees": 80,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 105.02327978610992
+      },
+      {
+        "degrees": 90,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 107.22595453262329
+      }
+    ],
+    "rest_cape_tip_below_knee_patch_mm": 82.46046304702759
+  },
+  "40m": {
+    "sha256": "b867ed3956a9a452c9bb6360a93f88802312a60d6df0ca84e9d260a5b3ab5170",
+    "triangles_by_section": {
+      "shoulder piece": 80,
+      "weathered hand": 220,
+      "front harness": 188,
+      "knee patch": 76,
+      "ridged horn": 460,
+      "Upturned collar": 218,
+      "pointed rain cape": 410,
+      "Forks of grey beard": 248,
+      "long storm flap": 318,
+      "red breeches": 340,
+      "forearm": 140
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_512_collar": {
+        "frames": 65,
+        "contact": {
+          "ridged horn/Upturned collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/shoulder piece": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/front harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/Upturned collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/shoulder piece": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/front harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "weathered hand/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "weathered hand/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "forearm/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "forearm/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "red breeches/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "red breeches/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee patch/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee patch/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.68915,
+            0.68942
+          ],
+          "relative_head_scan_degrees": [
+            -75.19538,
+            74.65916
+          ],
+          "collar_local_angle_degrees": [
+            0.0,
+            26.99998
+          ],
+          "cape_tip_below_knee_patch_mm": [
+            20.2094,
+            70.59604
+          ],
+          "horn_collar_gap_mm": [
+            43.04831,
+            135.41117
+          ],
+          "beard_collar_gap_mm": [
+            82.23424,
+            102.05963
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 0.6894152029417455,
+            "relative_head_scan_degrees": -8.977519638026416e-11,
+            "collar_local_angle_degrees": 0.0,
+            "cape_tip_below_knee_patch_mm": 57.819247245788574,
+            "horn_collar_gap_mm": 135.41117310523987,
+            "beard_collar_gap_mm": 98.9551693201065
+          },
+          {
+            "frame": 1,
+            "floor_mm": 0.6892170058563352,
+            "relative_head_scan_degrees": 0.31362724152915644,
+            "collar_local_angle_degrees": 0.12511451142200766,
+            "cape_tip_below_knee_patch_mm": 55.70411682128906,
+            "horn_collar_gap_mm": 135.35189628601074,
+            "beard_collar_gap_mm": 99.11898523569107
+          },
+          {
+            "frame": 2,
+            "floor_mm": 0.6892658420838416,
+            "relative_head_scan_degrees": 0.6242540289506282,
+            "collar_local_angle_degrees": 1.6772028964549368,
+            "cape_tip_below_knee_patch_mm": 53.48271131515503,
+            "horn_collar_gap_mm": 134.79046523571014,
+            "beard_collar_gap_mm": 99.30544346570969
+          },
+          {
+            "frame": 3,
+            "floor_mm": 0.6892987876199186,
+            "relative_head_scan_degrees": 0.9288750275562293,
+            "collar_local_angle_degrees": 4.632425540399408,
+            "cape_tip_below_knee_patch_mm": 51.17282271385193,
+            "horn_collar_gap_mm": 133.53684544563293,
+            "beard_collar_gap_mm": 99.47984665632248
+          },
+          {
+            "frame": 4,
+            "floor_mm": 0.6892858073115349,
+            "relative_head_scan_degrees": 1.2245682479432218,
+            "collar_local_angle_degrees": 8.54291118458587,
+            "cape_tip_below_knee_patch_mm": 48.79403114318848,
+            "horn_collar_gap_mm": 130.95130026340485,
+            "beard_collar_gap_mm": 99.28636252880096
+          },
+          {
+            "frame": 5,
+            "floor_mm": 0.6892497185617685,
+            "relative_head_scan_degrees": 1.5084335494208951,
+            "collar_local_angle_degrees": 12.957673964062604,
+            "cape_tip_below_knee_patch_mm": 46.366870403289795,
+            "horn_collar_gap_mm": 124.86415356397629,
+            "beard_collar_gap_mm": 98.97082298994064
+          },
+          {
+            "frame": 6,
+            "floor_mm": 0.6892068195156753,
+            "relative_head_scan_degrees": 1.7777961310499428,
+            "collar_local_angle_degrees": 17.426507082330097,
+            "cape_tip_below_knee_patch_mm": 43.913304805755615,
+            "horn_collar_gap_mm": 118.59921365976334,
+            "beard_collar_gap_mm": 98.48680347204208
+          },
+          {
+            "frame": 7,
+            "floor_mm": 0.68933010334149,
+            "relative_head_scan_degrees": 2.030056633556272,
+            "collar_local_angle_degrees": 21.49892029003828,
+            "cape_tip_below_knee_patch_mm": 41.45646095275879,
+            "horn_collar_gap_mm": 112.77640610933304,
+            "beard_collar_gap_mm": 98.05846214294434
+          },
+          {
+            "frame": 8,
+            "floor_mm": 0.6892927340231836,
+            "relative_head_scan_degrees": 2.262726854118359,
+            "collar_local_angle_degrees": 24.724559087846846,
+            "cape_tip_below_knee_patch_mm": 39.02134299278259,
+            "horn_collar_gap_mm": 108.04373025894165,
+            "beard_collar_gap_mm": 97.69242256879807
+          },
+          {
+            "frame": 9,
+            "floor_mm": 0.6893365643918514,
+            "relative_head_scan_degrees": 2.473619801753243,
+            "collar_local_angle_degrees": 26.65295030187864,
+            "cape_tip_below_knee_patch_mm": 36.63289546966553,
+            "horn_collar_gap_mm": 105.04322499036789,
+            "beard_collar_gap_mm": 97.39092737436295
+          },
+          {
+            "frame": 10,
+            "floor_mm": 0.6893154932186007,
+            "relative_head_scan_degrees": 2.660714964016811,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 34.31615233421326,
+            "horn_collar_gap_mm": 104.17521744966507,
+            "beard_collar_gap_mm": 97.15630114078522
+          },
+          {
+            "frame": 11,
+            "floor_mm": 0.6894018733873963,
+            "relative_head_scan_degrees": 2.8482308230955296,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 32.096803188323975,
+            "horn_collar_gap_mm": 103.7498489022255,
+            "beard_collar_gap_mm": 96.96345776319504
+          },
+          {
+            "frame": 12,
+            "floor_mm": 0.6892622914165258,
+            "relative_head_scan_degrees": 5.0882538893643385,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 30.000507831573486,
+            "horn_collar_gap_mm": 99.83468055725098,
+            "beard_collar_gap_mm": 95.07504850625992
+          },
+          {
+            "frame": 13,
+            "floor_mm": 0.6892625242471695,
+            "relative_head_scan_degrees": 10.197860390708426,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 28.05149555206299,
+            "horn_collar_gap_mm": 91.57952666282654,
+            "beard_collar_gap_mm": 92.19244867563248
+          },
+          {
+            "frame": 14,
+            "floor_mm": 0.6892189267091453,
+            "relative_head_scan_degrees": 17.505174074121935,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 26.274055242538452,
+            "horn_collar_gap_mm": 81.10908418893814,
+            "beard_collar_gap_mm": 84.76973325014114
+          },
+          {
+            "frame": 15,
+            "floor_mm": 0.689229229465127,
+            "relative_head_scan_degrees": 26.338563055543446,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 24.68925714492798,
+            "horn_collar_gap_mm": 70.50169259309769,
+            "beard_collar_gap_mm": 82.23424106836319
+          },
+          {
+            "frame": 16,
+            "floor_mm": 0.6892479723319411,
+            "relative_head_scan_degrees": 36.02671529677077,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 23.318767547607422,
+            "horn_collar_gap_mm": 60.72529032826424,
+            "beard_collar_gap_mm": 82.3138877749443
+          },
+          {
+            "frame": 17,
+            "floor_mm": 0.689229229465127,
+            "relative_head_scan_degrees": 45.89868298632891,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 22.179722785949707,
+            "horn_collar_gap_mm": 54.17294800281525,
+            "beard_collar_gap_mm": 84.00102704763412
+          },
+          {
+            "frame": 18,
+            "floor_mm": 0.6892189267091453,
+            "relative_head_scan_degrees": 55.283750509114846,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 21.288305521011353,
+            "horn_collar_gap_mm": 50.70699378848076,
+            "beard_collar_gap_mm": 87.88010478019714
+          },
+          {
+            "frame": 19,
+            "floor_mm": 0.6892625242471695,
+            "relative_head_scan_degrees": 63.511548110280756,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 20.65730094909668,
+            "horn_collar_gap_mm": 48.81129041314125,
+            "beard_collar_gap_mm": 93.60621869564056
+          },
+          {
+            "frame": 20,
+            "floor_mm": 0.6892622914165258,
+            "relative_head_scan_degrees": 69.91204940005042,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 20.29561996459961,
+            "horn_collar_gap_mm": 46.036314219236374,
+            "beard_collar_gap_mm": 96.91287577152252
+          },
+          {
+            "frame": 21,
+            "floor_mm": 0.6894018733873963,
+            "relative_head_scan_degrees": 73.81550036750875,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 20.209401845932007,
+            "horn_collar_gap_mm": 45.349474996328354,
+            "beard_collar_gap_mm": 99.24053400754929
+          },
+          {
+            "frame": 22,
+            "floor_mm": 0.6893154932186007,
+            "relative_head_scan_degrees": 74.65916061956217,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 20.402073860168457,
+            "horn_collar_gap_mm": 44.98767852783203,
+            "beard_collar_gap_mm": 99.96674209833145
+          },
+          {
+            "frame": 23,
+            "floor_mm": 0.6893365643918514,
+            "relative_head_scan_degrees": 74.47256553858787,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 20.871371030807495,
+            "horn_collar_gap_mm": 44.7143018245697,
+            "beard_collar_gap_mm": 100.05228966474533
+          },
+          {
+            "frame": 24,
+            "floor_mm": 0.6892927340231836,
+            "relative_head_scan_degrees": 74.26232040356108,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 21.612584590911865,
+            "horn_collar_gap_mm": 44.4599911570549,
+            "beard_collar_gap_mm": 100.12324154376984
+          },
+          {
+            "frame": 25,
+            "floor_mm": 0.68933010334149,
+            "relative_head_scan_degrees": 74.02817173357423,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 22.617042064666748,
+            "horn_collar_gap_mm": 44.22915726900101,
+            "beard_collar_gap_mm": 100.17809271812439
+          },
+          {
+            "frame": 26,
+            "floor_mm": 0.6892068195156753,
+            "relative_head_scan_degrees": 72.27730728454324,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 23.87341856956482,
+            "horn_collar_gap_mm": 44.22860965132713,
+            "beard_collar_gap_mm": 99.33200478553772
+          },
+          {
+            "frame": 27,
+            "floor_mm": 0.6892497185617685,
+            "relative_head_scan_degrees": 67.96431185866477,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 25.364845991134644,
+            "horn_collar_gap_mm": 44.39372196793556,
+            "beard_collar_gap_mm": 97.34048694372177
+          },
+          {
+            "frame": 28,
+            "floor_mm": 0.6892858073115349,
+            "relative_head_scan_degrees": 61.426453791590305,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 27.07335352897644,
+            "horn_collar_gap_mm": 47.11896926164627,
+            "beard_collar_gap_mm": 94.49714422225952
+          },
+          {
+            "frame": 29,
+            "floor_mm": 0.6892987876199186,
+            "relative_head_scan_degrees": 53.00113392624861,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 28.97772192955017,
+            "horn_collar_gap_mm": 48.45423623919487,
+            "beard_collar_gap_mm": 89.73237872123718
+          },
+          {
+            "frame": 30,
+            "floor_mm": 0.6892658420838416,
+            "relative_head_scan_degrees": 43.025707258444434,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 31.05410933494568,
+            "horn_collar_gap_mm": 52.42227390408516,
+            "beard_collar_gap_mm": 86.75900846719742
+          },
+          {
+            "frame": 31,
+            "floor_mm": 0.6892170058563352,
+            "relative_head_scan_degrees": 31.837813915572475,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 33.2772433757782,
+            "horn_collar_gap_mm": 60.923218727111816,
+            "beard_collar_gap_mm": 85.85654944181442
+          },
+          {
+            "frame": 32,
+            "floor_mm": 0.6894152029417455,
+            "relative_head_scan_degrees": 19.775209941550795,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 35.61997413635254,
+            "horn_collar_gap_mm": 74.22680407762527,
+            "beard_collar_gap_mm": 87.47086673974991
+          },
+          {
+            "frame": 33,
+            "floor_mm": 0.6893450045026839,
+            "relative_head_scan_degrees": 7.175888143213507,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 38.05428743362427,
+            "horn_collar_gap_mm": 92.18470752239227,
+            "beard_collar_gap_mm": 98.33875298500061
+          },
+          {
+            "frame": 34,
+            "floor_mm": 0.68919692421332,
+            "relative_head_scan_degrees": -5.622043505157957,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 40.552347898483276,
+            "horn_collar_gap_mm": 98.13570231199265,
+            "beard_collar_gap_mm": 97.70084172487259
+          },
+          {
+            "frame": 35,
+            "floor_mm": 0.6893323734402657,
+            "relative_head_scan_degrees": -18.28036204305274,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 43.08605194091797,
+            "horn_collar_gap_mm": 79.68924939632416,
+            "beard_collar_gap_mm": 93.38550269603729
+          },
+          {
+            "frame": 36,
+            "floor_mm": 0.6892192759551108,
+            "relative_head_scan_degrees": -30.46086629170595,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 45.62672972679138,
+            "horn_collar_gap_mm": 65.21560996770859,
+            "beard_collar_gap_mm": 87.4137133359909
+          },
+          {
+            "frame": 37,
+            "floor_mm": 0.6892634555697441,
+            "relative_head_scan_degrees": -41.82551536356377,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 48.14824461936951,
+            "horn_collar_gap_mm": 54.64402586221695,
+            "beard_collar_gap_mm": 87.30611950159073
+          },
+          {
+            "frame": 38,
+            "floor_mm": 0.6891483208164573,
+            "relative_head_scan_degrees": -52.0364796306671,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 50.62493681907654,
+            "horn_collar_gap_mm": 48.48940297961235,
+            "beard_collar_gap_mm": 88.8664573431015
+          },
+          {
+            "frame": 39,
+            "floor_mm": 0.6892703822813928,
+            "relative_head_scan_degrees": -60.75610903663105,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 53.03192138671875,
+            "horn_collar_gap_mm": 45.30797526240349,
+            "beard_collar_gap_mm": 92.09174662828445
+          },
+          {
+            "frame": 40,
+            "floor_mm": 0.6892406963743269,
+            "relative_head_scan_degrees": -67.64713387753888,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 55.34699559211731,
+            "horn_collar_gap_mm": 44.157933443784714,
+            "beard_collar_gap_mm": 96.20514512062073
+          },
+          {
+            "frame": 41,
+            "floor_mm": 0.6892661331221461,
+            "relative_head_scan_degrees": -72.37233407866584,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 57.55022168159485,
+            "horn_collar_gap_mm": 43.313827365636826,
+            "beard_collar_gap_mm": 99.95773434638977
+          },
+          {
+            "frame": 42,
+            "floor_mm": 0.6892093224450946,
+            "relative_head_scan_degrees": -74.59480211147593,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 59.62368845939636,
+            "horn_collar_gap_mm": 43.04831475019455,
+            "beard_collar_gap_mm": 101.75471007823944
+          },
+          {
+            "frame": 43,
+            "floor_mm": 0.6892333040013909,
+            "relative_head_scan_degrees": -74.83810771266927,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 61.54981255531311,
+            "horn_collar_gap_mm": 43.26797276735306,
+            "beard_collar_gap_mm": 101.92890465259552
+          },
+          {
+            "frame": 44,
+            "floor_mm": 0.6892469245940447,
+            "relative_head_scan_degrees": -74.97142115450472,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 63.31494450569153,
+            "horn_collar_gap_mm": 43.512798845767975,
+            "beard_collar_gap_mm": 102.01094299554825
+          },
+          {
+            "frame": 45,
+            "floor_mm": 0.6891761440783739,
+            "relative_head_scan_degrees": -75.07598079200741,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 64.90755081176758,
+            "horn_collar_gap_mm": 43.77545416355133,
+            "beard_collar_gap_mm": 102.05499082803726
+          },
+          {
+            "frame": 46,
+            "floor_mm": 0.6892679375596344,
+            "relative_head_scan_degrees": -75.15088575578535,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 66.31743907928467,
+            "horn_collar_gap_mm": 44.052135199308395,
+            "beard_collar_gap_mm": 102.05962508916855
+          },
+          {
+            "frame": 47,
+            "floor_mm": 0.689217122271657,
+            "relative_head_scan_degrees": -75.19537962429399,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 67.53575801849365,
+            "horn_collar_gap_mm": 44.338807463645935,
+            "beard_collar_gap_mm": 102.02322900295258
+          },
+          {
+            "frame": 48,
+            "floor_mm": 0.6892062374390662,
+            "relative_head_scan_degrees": -73.99643958401914,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 68.55756044387817,
+            "horn_collar_gap_mm": 44.68681290745735,
+            "beard_collar_gap_mm": 101.0858416557312
+          },
+          {
+            "frame": 49,
+            "floor_mm": 0.689217122271657,
+            "relative_head_scan_degrees": -67.90166196845269,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 69.37673687934875,
+            "horn_collar_gap_mm": 46.2498664855957,
+            "beard_collar_gap_mm": 96.04933112859726
+          },
+          {
+            "frame": 50,
+            "floor_mm": 0.6892679375596344,
+            "relative_head_scan_degrees": -57.99569348450294,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 69.99093294143677,
+            "horn_collar_gap_mm": 48.46005514264107,
+            "beard_collar_gap_mm": 90.30131995677948
+          },
+          {
+            "frame": 51,
+            "floor_mm": 0.6891761440783739,
+            "relative_head_scan_degrees": -45.77947154809184,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 70.39758563041687,
+            "horn_collar_gap_mm": 54.415132850408554,
+            "beard_collar_gap_mm": 86.8547335267067
+          },
+          {
+            "frame": 52,
+            "floor_mm": 0.6892469245940447,
+            "relative_head_scan_degrees": -32.75422622670565,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 70.59603929519653,
+            "horn_collar_gap_mm": 65.28498232364655,
+            "beard_collar_gap_mm": 85.88021248579025
+          },
+          {
+            "frame": 53,
+            "floor_mm": 0.6892333040013909,
+            "relative_head_scan_degrees": -20.421253727341718,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 70.58659195899963,
+            "horn_collar_gap_mm": 79.48752492666245,
+            "beard_collar_gap_mm": 89.32603150606155
+          },
+          {
+            "frame": 54,
+            "floor_mm": 0.6892093224450946,
+            "relative_head_scan_degrees": -10.281933330520259,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 70.37019729614258,
+            "horn_collar_gap_mm": 93.24707835912704,
+            "beard_collar_gap_mm": 94.52524781227112
+          },
+          {
+            "frame": 55,
+            "floor_mm": 0.6892661331221461,
+            "relative_head_scan_degrees": -3.8377457814119253,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 69.94965672492981,
+            "horn_collar_gap_mm": 103.54940593242645,
+            "beard_collar_gap_mm": 97.42537140846252
+          },
+          {
+            "frame": 56,
+            "floor_mm": 0.6892406963743269,
+            "relative_head_scan_degrees": -2.262633448670583,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 69.32756304740906,
+            "horn_collar_gap_mm": 106.42064362764359,
+            "beard_collar_gap_mm": 98.51602464914322
+          },
+          {
+            "frame": 57,
+            "floor_mm": 0.6892703822813928,
+            "relative_head_scan_degrees": -2.0299583162466486,
+            "collar_local_angle_degrees": 26.402468481994056,
+            "cape_tip_below_knee_patch_mm": 68.50853562355042,
+            "horn_collar_gap_mm": 107.78535902500153,
+            "beard_collar_gap_mm": 98.4879806637764
+          },
+          {
+            "frame": 58,
+            "floor_mm": 0.6891483208164573,
+            "relative_head_scan_degrees": -1.7777059335270369,
+            "collar_local_angle_degrees": 23.68926633421299,
+            "cape_tip_below_knee_patch_mm": 67.49704480171204,
+            "horn_collar_gap_mm": 111.78086698055267,
+            "beard_collar_gap_mm": 98.48188608884811
+          },
+          {
+            "frame": 59,
+            "floor_mm": 0.6892634555697441,
+            "relative_head_scan_degrees": -1.508359721414084,
+            "collar_local_angle_degrees": 19.431027584850856,
+            "cape_tip_below_knee_patch_mm": 66.2994384765625,
+            "horn_collar_gap_mm": 117.64603108167648,
+            "beard_collar_gap_mm": 98.4991192817688
+          },
+          {
+            "frame": 60,
+            "floor_mm": 0.6892192759551108,
+            "relative_head_scan_degrees": -1.2245137939668433,
+            "collar_local_angle_degrees": 14.343192351351677,
+            "cape_tip_below_knee_patch_mm": 64.92334604263306,
+            "horn_collar_gap_mm": 124.42004680633545,
+            "beard_collar_gap_mm": 98.54045510292053
+          },
+          {
+            "frame": 61,
+            "floor_mm": 0.6893323734402657,
+            "relative_head_scan_degrees": -0.928841852393973,
+            "collar_local_angle_degrees": 9.140922420950812,
+            "cape_tip_below_knee_patch_mm": 63.37630748748779,
+            "horn_collar_gap_mm": 131.1771720647812,
+            "beard_collar_gap_mm": 98.60673546791077
+          },
+          {
+            "frame": 62,
+            "floor_mm": 0.68919692421332,
+            "relative_head_scan_degrees": -0.6242382125619458,
+            "collar_local_angle_degrees": 4.539385130412318,
+            "cape_tip_below_knee_patch_mm": 61.668962240219116,
+            "horn_collar_gap_mm": 133.88951122760773,
+            "beard_collar_gap_mm": 98.69813919067383
+          },
+          {
+            "frame": 63,
+            "floor_mm": 0.6893450045026839,
+            "relative_head_scan_degrees": -0.31362305703923765,
+            "collar_local_angle_degrees": 1.25365112663481,
+            "cape_tip_below_knee_patch_mm": 59.81212854385376,
+            "horn_collar_gap_mm": 135.03335416316986,
+            "beard_collar_gap_mm": 98.81452471017838
+          },
+          {
+            "frame": 64,
+            "floor_mm": 0.6894152029417455,
+            "relative_head_scan_degrees": -8.977519638026416e-11,
+            "collar_local_angle_degrees": 0.0,
+            "cape_tip_below_knee_patch_mm": 57.819247245788574,
+            "horn_collar_gap_mm": 135.41117310523987,
+            "beard_collar_gap_mm": 98.9551693201065
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "ridged horn/Upturned collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/shoulder piece": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/front harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/Upturned collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/shoulder piece": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/front harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "weathered hand/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "weathered hand/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "forearm/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "forearm/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "red breeches/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "red breeches/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee patch/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee patch/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.68911,
+            0.68951
+          ],
+          "relative_head_scan_degrees": [
+            -3.20038,
+            3.19996
+          ],
+          "collar_local_angle_degrees": [
+            0.0,
+            0.0
+          ],
+          "cape_tip_below_knee_patch_mm": [
+            20.22317,
+            70.61711
+          ],
+          "horn_collar_gap_mm": [
+            132.8616,
+            135.42335
+          ],
+          "beard_collar_gap_mm": [
+            96.86083,
+            102.99879
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "ridged horn/Upturned collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/shoulder piece": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/front harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/Upturned collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/shoulder piece": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/front harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "weathered hand/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "weathered hand/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "forearm/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "forearm/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "red breeches/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "red breeches/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee patch/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee patch/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.68784,
+            3.83781
+          ],
+          "relative_head_scan_degrees": [
+            -3.20865,
+            3.20593
+          ],
+          "collar_local_angle_degrees": [
+            0.0,
+            0.0
+          ],
+          "cape_tip_below_knee_patch_mm": [
+            -113.22707,
+            -17.58254
+          ],
+          "horn_collar_gap_mm": [
+            124.69298,
+            127.35274
+          ],
+          "beard_collar_gap_mm": [
+            110.58677,
+            114.67638
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "ridged horn/Upturned collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/shoulder piece": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/front harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/Upturned collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/shoulder piece": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/front harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "weathered hand/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "weathered hand/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "forearm/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "forearm/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "red breeches/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "red breeches/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee patch/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee patch/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.68899,
+            0.68943
+          ],
+          "relative_head_scan_degrees": [
+            -11.6024,
+            11.59979
+          ],
+          "collar_local_angle_degrees": [
+            0.0,
+            0.0
+          ],
+          "cape_tip_below_knee_patch_mm": [
+            4.16556,
+            66.76045
+          ],
+          "horn_collar_gap_mm": [
+            127.46193,
+            135.9155
+          ],
+          "beard_collar_gap_mm": [
+            90.47574,
+            102.83502
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "ridged horn/Upturned collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/shoulder piece": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/front harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/Upturned collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/shoulder piece": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/front harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "weathered hand/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "weathered hand/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "forearm/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "forearm/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "red breeches/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "red breeches/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee patch/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee patch/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.68835,
+            0.68931
+          ],
+          "relative_head_scan_degrees": [
+            -3.18463,
+            3.18336
+          ],
+          "collar_local_angle_degrees": [
+            0.0,
+            0.0
+          ],
+          "cape_tip_below_knee_patch_mm": [
+            -23.63527,
+            44.83721
+          ],
+          "horn_collar_gap_mm": [
+            130.09408,
+            132.68043
+          ],
+          "beard_collar_gap_mm": [
+            101.77214,
+            106.91838
+          ]
+        }
+      }
+    },
+    "rigid_horn_arc": [
+      {
+        "degrees": -90,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 120.06054818630219
+      },
+      {
+        "degrees": -80,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 118.49595606327057
+      },
+      {
+        "degrees": -70,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 120.07370591163635
+      },
+      {
+        "degrees": -60,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 118.37417632341385
+      },
+      {
+        "degrees": -50,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 119.52932924032211
+      },
+      {
+        "degrees": -40,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 122.97941744327545
+      },
+      {
+        "degrees": -30,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 124.6679350733757
+      },
+      {
+        "degrees": -20,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 127.20631062984467
+      },
+      {
+        "degrees": -10,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 133.2995742559433
+      },
+      {
+        "degrees": 0,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 135.62466204166412
+      },
+      {
+        "degrees": 10,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 132.43618607521057
+      },
+      {
+        "degrees": 20,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 125.87636709213257
+      },
+      {
+        "degrees": 30,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 123.36812913417816
+      },
+      {
+        "degrees": 40,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 122.45256453752518
+      },
+      {
+        "degrees": 50,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 119.33210492134094
+      },
+      {
+        "degrees": 60,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 119.89776045084
+      },
+      {
+        "degrees": 70,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 119.48215216398239
+      },
+      {
+        "degrees": 80,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 119.53552067279816
+      },
+      {
+        "degrees": 90,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 121.7561587691307
+      },
+      {
+        "degrees": -90,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 111.6832047700882
+      },
+      {
+        "degrees": -80,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 109.88118499517441
+      },
+      {
+        "degrees": -70,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 111.83049529790878
+      },
+      {
+        "degrees": -60,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 109.74358767271042
+      },
+      {
+        "degrees": -50,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 111.22453957796097
+      },
+      {
+        "degrees": -40,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 114.86833542585373
+      },
+      {
+        "degrees": -30,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 116.09867960214615
+      },
+      {
+        "degrees": -20,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 119.05239522457123
+      },
+      {
+        "degrees": -10,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 125.43648481369019
+      },
+      {
+        "degrees": 0,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 127.9451847076416
+      },
+      {
+        "degrees": 10,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 124.99896436929703
+      },
+      {
+        "degrees": 20,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 118.13570559024811
+      },
+      {
+        "degrees": 30,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 115.57426303625107
+      },
+      {
+        "degrees": 40,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 114.65275287628174
+      },
+      {
+        "degrees": 50,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 111.20080947875977
+      },
+      {
+        "degrees": 60,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 111.09869182109833
+      },
+      {
+        "degrees": 70,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 111.34576797485352
+      },
+      {
+        "degrees": 80,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 110.8207255601883
+      },
+      {
+        "degrees": 90,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 113.01205307245255
+      },
+      {
+        "degrees": -90,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 106.48327320814133
+      },
+      {
+        "degrees": -80,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 104.50875759124756
+      },
+      {
+        "degrees": -70,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 106.73061013221741
+      },
+      {
+        "degrees": -60,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 104.36005145311356
+      },
+      {
+        "degrees": -50,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 105.85352778434753
+      },
+      {
+        "degrees": -40,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 109.85668748617172
+      },
+      {
+        "degrees": -30,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 110.73952913284302
+      },
+      {
+        "degrees": -20,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 113.99396508932114
+      },
+      {
+        "degrees": -10,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 120.57267129421234
+      },
+      {
+        "degrees": 0,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 123.20585548877716
+      },
+      {
+        "degrees": 10,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 120.44975906610489
+      },
+      {
+        "degrees": 20,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 113.38701099157333
+      },
+      {
+        "degrees": 30,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 110.62724888324738
+      },
+      {
+        "degrees": 40,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 109.87330228090286
+      },
+      {
+        "degrees": 50,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 106.18733614683151
+      },
+      {
+        "degrees": 60,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 105.58266937732697
+      },
+      {
+        "degrees": 70,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 106.32821172475815
+      },
+      {
+        "degrees": 80,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 105.28963059186935
+      },
+      {
+        "degrees": 90,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 107.53166675567627
+      }
+    ],
+    "rest_cape_tip_below_knee_patch_mm": 79.1567862033844
+  },
+  "120m": {
+    "sha256": "9732c5e083f0480ed666c10237e1ed6215b50229a059fbd0c3fb08517b09849c",
+    "triangles_by_section": {
+      "shoulder piece": 10,
+      "weathered hand": 28,
+      "front harness": 24,
+      "knee patch": 20,
+      "ridged horn": 136,
+      "Upturned collar": 47,
+      "pointed rain cape": 72,
+      "Forks of grey beard": 34,
+      "long storm flap": 40,
+      "red breeches": 76,
+      "forearm": 32
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_512_collar": {
+        "frames": 65,
+        "contact": {
+          "ridged horn/Upturned collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/shoulder piece": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/front harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/Upturned collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/shoulder piece": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/front harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "weathered hand/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "weathered hand/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "forearm/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "forearm/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "red breeches/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "red breeches/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee patch/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee patch/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.00019,
+            0.00049
+          ],
+          "relative_head_scan_degrees": [
+            -75.19538,
+            74.65916
+          ],
+          "collar_local_angle_degrees": [
+            0.0,
+            26.99998
+          ],
+          "cape_tip_below_knee_patch_mm": [
+            3.55899,
+            55.49023
+          ],
+          "horn_collar_gap_mm": [
+            44.54966,
+            106.36226
+          ],
+          "beard_collar_gap_mm": [
+            71.18407,
+            98.75882
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 0.00048556131559962523,
+            "relative_head_scan_degrees": -8.977519638026416e-11,
+            "collar_local_angle_degrees": 0.0,
+            "cape_tip_below_knee_patch_mm": 42.27489233016968,
+            "horn_collar_gap_mm": 106.36226087808609,
+            "beard_collar_gap_mm": 97.51646220684052
+          },
+          {
+            "frame": 1,
+            "floor_mm": 0.000334208323238272,
+            "relative_head_scan_degrees": 0.31362724152915644,
+            "collar_local_angle_degrees": 0.12511451142200766,
+            "cape_tip_below_knee_patch_mm": 40.08933901786804,
+            "horn_collar_gap_mm": 106.2004417181015,
+            "beard_collar_gap_mm": 96.95252031087875
+          },
+          {
+            "frame": 2,
+            "floor_mm": 0.00036224110999683035,
+            "relative_head_scan_degrees": 0.6242540289506282,
+            "collar_local_angle_degrees": 1.6772028964549368,
+            "cape_tip_below_knee_patch_mm": 37.79494762420654,
+            "horn_collar_gap_mm": 105.45661300420761,
+            "beard_collar_gap_mm": 96.40282392501831
+          },
+          {
+            "frame": 3,
+            "floor_mm": 0.0003593804649426602,
+            "relative_head_scan_degrees": 0.9288750275562293,
+            "collar_local_angle_degrees": 4.632425540399408,
+            "cape_tip_below_knee_patch_mm": 35.40995717048645,
+            "horn_collar_gap_mm": 104.07218337059021,
+            "beard_collar_gap_mm": 95.87148576974869
+          },
+          {
+            "frame": 4,
+            "floor_mm": 0.00044810468580180896,
+            "relative_head_scan_degrees": 1.2245682479432218,
+            "collar_local_angle_degrees": 8.54291118458587,
+            "cape_tip_below_knee_patch_mm": 32.95502066612244,
+            "horn_collar_gap_mm": 102.1505817770958,
+            "beard_collar_gap_mm": 95.36398202180862
+          },
+          {
+            "frame": 5,
+            "floor_mm": 0.0003388843765605998,
+            "relative_head_scan_degrees": 1.5084335494208951,
+            "collar_local_angle_degrees": 12.957673964062604,
+            "cape_tip_below_knee_patch_mm": 30.45123815536499,
+            "horn_collar_gap_mm": 99.82798248529434,
+            "beard_collar_gap_mm": 94.88583356142044
+          },
+          {
+            "frame": 6,
+            "floor_mm": 0.0003678169946397247,
+            "relative_head_scan_degrees": 1.7777961310499428,
+            "collar_local_angle_degrees": 17.426507082330097,
+            "cape_tip_below_knee_patch_mm": 27.921319007873535,
+            "horn_collar_gap_mm": 97.30213135480881,
+            "beard_collar_gap_mm": 94.44151073694229
+          },
+          {
+            "frame": 7,
+            "floor_mm": 0.00038411332070609205,
+            "relative_head_scan_degrees": 2.030056633556272,
+            "collar_local_angle_degrees": 21.49892029003828,
+            "cape_tip_below_knee_patch_mm": 25.389254093170166,
+            "horn_collar_gap_mm": 94.8404148221016,
+            "beard_collar_gap_mm": 94.03851628303528
+          },
+          {
+            "frame": 8,
+            "floor_mm": 0.0003530779508764681,
+            "relative_head_scan_degrees": 2.262726854118359,
+            "collar_local_angle_degrees": 24.724559087846846,
+            "cape_tip_below_knee_patch_mm": 22.880613803863525,
+            "horn_collar_gap_mm": 92.75650233030319,
+            "beard_collar_gap_mm": 93.6938226222992
+          },
+          {
+            "frame": 9,
+            "floor_mm": 0.00036025511462867144,
+            "relative_head_scan_degrees": 2.473619801753243,
+            "collar_local_angle_degrees": 26.65295030187864,
+            "cape_tip_below_knee_patch_mm": 20.421236753463745,
+            "horn_collar_gap_mm": 91.37118607759476,
+            "beard_collar_gap_mm": 93.41125190258026
+          },
+          {
+            "frame": 10,
+            "floor_mm": 0.0004200595640213578,
+            "relative_head_scan_degrees": 2.660714964016811,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 18.03693175315857,
+            "horn_collar_gap_mm": 90.89196473360062,
+            "beard_collar_gap_mm": 93.19177269935608
+          },
+          {
+            "frame": 11,
+            "floor_mm": 0.0004138537974540668,
+            "relative_head_scan_degrees": 2.8482308230955296,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 15.753835439682007,
+            "horn_collar_gap_mm": 90.59372544288635,
+            "beard_collar_gap_mm": 93.00588816404343
+          },
+          {
+            "frame": 12,
+            "floor_mm": 0.00033414471545256674,
+            "relative_head_scan_degrees": 5.0882538893643385,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 13.598471879959106,
+            "horn_collar_gap_mm": 87.83978968858719,
+            "beard_collar_gap_mm": 90.78695625066757
+          },
+          {
+            "frame": 13,
+            "floor_mm": 0.00031920723131406703,
+            "relative_head_scan_degrees": 10.197860390708426,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 11.59551739692688,
+            "horn_collar_gap_mm": 81.91967755556107,
+            "beard_collar_gap_mm": 87.93015778064728
+          },
+          {
+            "frame": 14,
+            "floor_mm": 0.00019372848214516125,
+            "relative_head_scan_degrees": 17.505174074121935,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 9.769827127456665,
+            "horn_collar_gap_mm": 74.05796647071838,
+            "beard_collar_gap_mm": 86.03326976299286
+          },
+          {
+            "frame": 15,
+            "floor_mm": 0.0003403840764804045,
+            "relative_head_scan_degrees": 26.338563055543446,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 8.143007755279541,
+            "horn_collar_gap_mm": 65.45058637857437,
+            "beard_collar_gap_mm": 83.52547138929367
+          },
+          {
+            "frame": 16,
+            "floor_mm": 0.0003777369101953809,
+            "relative_head_scan_degrees": 36.02671529677077,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 6.737202405929565,
+            "horn_collar_gap_mm": 57.593196630477905,
+            "beard_collar_gap_mm": 84.26852524280548
+          },
+          {
+            "frame": 17,
+            "floor_mm": 0.0003403840764804045,
+            "relative_head_scan_degrees": 45.89868298632891,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 5.569577217102051,
+            "horn_collar_gap_mm": 52.88262292742729,
+            "beard_collar_gap_mm": 88.16708624362946
+          },
+          {
+            "frame": 18,
+            "floor_mm": 0.00019372848214516125,
+            "relative_head_scan_degrees": 55.283750509114846,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 4.656970500946045,
+            "horn_collar_gap_mm": 51.62261053919792,
+            "beard_collar_gap_mm": 94.1058024764061
+          },
+          {
+            "frame": 19,
+            "floor_mm": 0.00031920723131406703,
+            "relative_head_scan_degrees": 63.511548110280756,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 4.012078046798706,
+            "horn_collar_gap_mm": 49.35043305158615,
+            "beard_collar_gap_mm": 88.28067034482956
+          },
+          {
+            "frame": 20,
+            "floor_mm": 0.00033414471545256674,
+            "relative_head_scan_degrees": 69.91204940005042,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 3.644108772277832,
+            "horn_collar_gap_mm": 49.19269680976868,
+            "beard_collar_gap_mm": 79.08984273672104
+          },
+          {
+            "frame": 21,
+            "floor_mm": 0.0004138537974540668,
+            "relative_head_scan_degrees": 73.81550036750875,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 3.558993339538574,
+            "horn_collar_gap_mm": 48.48921298980713,
+            "beard_collar_gap_mm": 72.60236889123917
+          },
+          {
+            "frame": 22,
+            "floor_mm": 0.0004200595640213578,
+            "relative_head_scan_degrees": 74.65916061956217,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 3.760397434234619,
+            "horn_collar_gap_mm": 48.158831894397736,
+            "beard_collar_gap_mm": 71.18406891822815
+          },
+          {
+            "frame": 23,
+            "floor_mm": 0.00036025511462867144,
+            "relative_head_scan_degrees": 74.47256553858787,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 4.245668649673462,
+            "horn_collar_gap_mm": 47.88941144943237,
+            "beard_collar_gap_mm": 71.3924914598465
+          },
+          {
+            "frame": 24,
+            "floor_mm": 0.0003530779508764681,
+            "relative_head_scan_degrees": 74.26232040356108,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 5.010157823562622,
+            "horn_collar_gap_mm": 47.63559252023697,
+            "beard_collar_gap_mm": 71.65037095546722
+          },
+          {
+            "frame": 25,
+            "floor_mm": 0.00038411332070609205,
+            "relative_head_scan_degrees": 74.02817173357423,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 6.044864654541016,
+            "horn_collar_gap_mm": 47.399260103702545,
+            "beard_collar_gap_mm": 71.95977866649628
+          },
+          {
+            "frame": 26,
+            "floor_mm": 0.0003678169946397247,
+            "relative_head_scan_degrees": 72.27730728454324,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 7.338017225265503,
+            "horn_collar_gap_mm": 47.307100147008896,
+            "beard_collar_gap_mm": 74.72048699855804
+          },
+          {
+            "frame": 27,
+            "floor_mm": 0.0003388843765605998,
+            "relative_head_scan_degrees": 67.96431185866477,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 8.87247920036316,
+            "horn_collar_gap_mm": 47.739699482917786,
+            "beard_collar_gap_mm": 81.95231109857559
+          },
+          {
+            "frame": 28,
+            "floor_mm": 0.00044810468580180896,
+            "relative_head_scan_degrees": 61.426453791590305,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 10.629892349243164,
+            "horn_collar_gap_mm": 47.11947590112686,
+            "beard_collar_gap_mm": 89.45325762033463
+          },
+          {
+            "frame": 29,
+            "floor_mm": 0.0003593804649426602,
+            "relative_head_scan_degrees": 53.00113392624861,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 12.588411569595337,
+            "horn_collar_gap_mm": 50.41484907269478,
+            "beard_collar_gap_mm": 95.6801027059555
+          },
+          {
+            "frame": 30,
+            "floor_mm": 0.00036224110999683035,
+            "relative_head_scan_degrees": 43.025707258444434,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 14.72395658493042,
+            "horn_collar_gap_mm": 50.791967660188675,
+            "beard_collar_gap_mm": 90.66065400838852
+          },
+          {
+            "frame": 31,
+            "floor_mm": 0.000334208323238272,
+            "relative_head_scan_degrees": 31.837813915572475,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 17.01033115386963,
+            "horn_collar_gap_mm": 57.486649602651596,
+            "beard_collar_gap_mm": 86.73218637704849
+          },
+          {
+            "frame": 32,
+            "floor_mm": 0.00048556131559962523,
+            "relative_head_scan_degrees": 19.775209941550795,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 19.419997930526733,
+            "horn_collar_gap_mm": 68.43885034322739,
+            "beard_collar_gap_mm": 88.06684613227844
+          },
+          {
+            "frame": 33,
+            "floor_mm": 0.0003617448669501755,
+            "relative_head_scan_degrees": 7.175888143213507,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 21.92428708076477,
+            "horn_collar_gap_mm": 81.9908007979393,
+            "beard_collar_gap_mm": 94.84697133302689
+          },
+          {
+            "frame": 34,
+            "floor_mm": 0.0003653712496998196,
+            "relative_head_scan_degrees": -5.622043505157957,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 24.494647979736328,
+            "horn_collar_gap_mm": 97.0267802476883,
+            "beard_collar_gap_mm": 98.55949133634567
+          },
+          {
+            "frame": 35,
+            "floor_mm": 0.00045172583895691787,
+            "relative_head_scan_degrees": -18.28036204305274,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 27.10220217704773,
+            "horn_collar_gap_mm": 81.09258115291595,
+            "beard_collar_gap_mm": 89.47300910949707
+          },
+          {
+            "frame": 36,
+            "floor_mm": 0.00030457948696493986,
+            "relative_head_scan_degrees": -30.46086629170595,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 29.717952013015747,
+            "horn_collar_gap_mm": 68.69018077850342,
+            "beard_collar_gap_mm": 87.08889037370682
+          },
+          {
+            "frame": 37,
+            "floor_mm": 0.00042627885932233767,
+            "relative_head_scan_degrees": -41.82551536356377,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 32.31459856033325,
+            "horn_collar_gap_mm": 56.69423192739487,
+            "beard_collar_gap_mm": 87.82631158828735
+          },
+          {
+            "frame": 38,
+            "floor_mm": 0.00038182565731403884,
+            "relative_head_scan_degrees": -52.0364796306671,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 34.866124391555786,
+            "horn_collar_gap_mm": 49.23001304268837,
+            "beard_collar_gap_mm": 92.5150066614151
+          },
+          {
+            "frame": 39,
+            "floor_mm": 0.00037797428831254365,
+            "relative_head_scan_degrees": -60.75610903663105,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 37.34675049781799,
+            "horn_collar_gap_mm": 45.8873026072979,
+            "beard_collar_gap_mm": 94.62851285934448
+          },
+          {
+            "frame": 40,
+            "floor_mm": 0.00041344861756442697,
+            "relative_head_scan_degrees": -67.64713387753888,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 39.73358869552612,
+            "horn_collar_gap_mm": 45.903850346803665,
+            "beard_collar_gap_mm": 90.97135066986084
+          },
+          {
+            "frame": 41,
+            "floor_mm": 0.00041694090668897843,
+            "relative_head_scan_degrees": -72.37233407866584,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 42.00616478919983,
+            "horn_collar_gap_mm": 44.90799084305763,
+            "beard_collar_gap_mm": 85.70902794599533
+          },
+          {
+            "frame": 42,
+            "floor_mm": 0.0003755997681764711,
+            "relative_head_scan_degrees": -74.59480211147593,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 44.145792722702026,
+            "horn_collar_gap_mm": 44.54965516924858,
+            "beard_collar_gap_mm": 83.50963890552521
+          },
+          {
+            "frame": 43,
+            "floor_mm": 0.0003712409579748055,
+            "relative_head_scan_degrees": -74.83810771266927,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 46.13429307937622,
+            "horn_collar_gap_mm": 44.71713677048683,
+            "beard_collar_gap_mm": 83.3105817437172
+          },
+          {
+            "frame": 44,
+            "floor_mm": 0.00046518499630110455,
+            "relative_head_scan_degrees": -74.97142115450472,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 47.95745015144348,
+            "horn_collar_gap_mm": 44.92449387907982,
+            "beard_collar_gap_mm": 83.19561928510666
+          },
+          {
+            "frame": 45,
+            "floor_mm": 0.0003839700752905628,
+            "relative_head_scan_degrees": -75.07598079200741,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 49.60322380065918,
+            "horn_collar_gap_mm": 45.15263810753822,
+            "beard_collar_gap_mm": 83.08501541614532
+          },
+          {
+            "frame": 46,
+            "floor_mm": 0.0004301545004636864,
+            "relative_head_scan_degrees": -75.15088575578535,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 51.06070637702942,
+            "horn_collar_gap_mm": 45.39863392710686,
+            "beard_collar_gap_mm": 82.9787626862526
+          },
+          {
+            "frame": 47,
+            "floor_mm": 0.0003195395947841462,
+            "relative_head_scan_degrees": -75.19537962429399,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 52.32086777687073,
+            "horn_collar_gap_mm": 45.66005617380142,
+            "beard_collar_gap_mm": 82.87740498781204
+          },
+          {
+            "frame": 48,
+            "floor_mm": 0.0003299069248896558,
+            "relative_head_scan_degrees": -73.99643958401914,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 53.37819457054138,
+            "horn_collar_gap_mm": 46.171631664037704,
+            "beard_collar_gap_mm": 83.95782113075256
+          },
+          {
+            "frame": 49,
+            "floor_mm": 0.0003195395947841462,
+            "relative_head_scan_degrees": -67.90166196845269,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 54.226309061050415,
+            "horn_collar_gap_mm": 47.874633222818375,
+            "beard_collar_gap_mm": 90.47243744134903
+          },
+          {
+            "frame": 50,
+            "floor_mm": 0.0004301545004636864,
+            "relative_head_scan_degrees": -57.99569348450294,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 54.86249923706055,
+            "horn_collar_gap_mm": 48.90609160065651,
+            "beard_collar_gap_mm": 96.0332602262497
+          },
+          {
+            "frame": 51,
+            "floor_mm": 0.0003839700752905628,
+            "relative_head_scan_degrees": -45.77947154809184,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 55.284202098846436,
+            "horn_collar_gap_mm": 55.88566139340401,
+            "beard_collar_gap_mm": 88.24600279331207
+          },
+          {
+            "frame": 52,
+            "floor_mm": 0.00046518499630110455,
+            "relative_head_scan_degrees": -32.75422622670565,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 55.49022555351257,
+            "horn_collar_gap_mm": 68.44771653413773,
+            "beard_collar_gap_mm": 84.70427989959717
+          },
+          {
+            "frame": 53,
+            "floor_mm": 0.0003712409579748055,
+            "relative_head_scan_degrees": -20.421253727341718,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 55.48107624053955,
+            "horn_collar_gap_mm": 80.9592604637146,
+            "beard_collar_gap_mm": 87.10695803165436
+          },
+          {
+            "frame": 54,
+            "floor_mm": 0.0003755997681764711,
+            "relative_head_scan_degrees": -10.281933330520259,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 55.25761842727661,
+            "horn_collar_gap_mm": 92.8415060043335,
+            "beard_collar_gap_mm": 92.82281249761581
+          },
+          {
+            "frame": 55,
+            "floor_mm": 0.00041694090668897843,
+            "relative_head_scan_degrees": -3.8377457814119253,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 54.822683334350586,
+            "horn_collar_gap_mm": 97.3382517695427,
+            "beard_collar_gap_mm": 97.30266034603119
+          },
+          {
+            "frame": 56,
+            "floor_mm": 0.00041344861756442697,
+            "relative_head_scan_degrees": -2.262633448670583,
+            "collar_local_angle_degrees": 26.999976845681356,
+            "cape_tip_below_knee_patch_mm": 54.178982973098755,
+            "horn_collar_gap_mm": 95.4703763127327,
+            "beard_collar_gap_mm": 98.50817918777466
+          },
+          {
+            "frame": 57,
+            "floor_mm": 0.00037797428831254365,
+            "relative_head_scan_degrees": -2.0299583162466486,
+            "collar_local_angle_degrees": 26.402468481994056,
+            "cape_tip_below_knee_patch_mm": 53.3314049243927,
+            "horn_collar_gap_mm": 95.64793109893799,
+            "beard_collar_gap_mm": 98.50795567035675
+          },
+          {
+            "frame": 58,
+            "floor_mm": 0.00038182565731403884,
+            "relative_head_scan_degrees": -1.7777059335270369,
+            "collar_local_angle_degrees": 23.68926633421299,
+            "cape_tip_below_knee_patch_mm": 52.2845983505249,
+            "horn_collar_gap_mm": 96.83476388454437,
+            "beard_collar_gap_mm": 98.53360056877136
+          },
+          {
+            "frame": 59,
+            "floor_mm": 0.00042627885932233767,
+            "relative_head_scan_degrees": -1.508359721414084,
+            "collar_local_angle_degrees": 19.431027584850856,
+            "cape_tip_below_knee_patch_mm": 51.04508996009827,
+            "horn_collar_gap_mm": 98.72464090585709,
+            "beard_collar_gap_mm": 98.58466684818268
+          },
+          {
+            "frame": 60,
+            "floor_mm": 0.00030457948696493986,
+            "relative_head_scan_degrees": -1.2245137939668433,
+            "collar_local_angle_degrees": 14.343192351351677,
+            "cape_tip_below_knee_patch_mm": 49.62122440338135,
+            "horn_collar_gap_mm": 100.91689974069595,
+            "beard_collar_gap_mm": 98.66010397672653
+          },
+          {
+            "frame": 61,
+            "floor_mm": 0.00045172583895691787,
+            "relative_head_scan_degrees": -0.928841852393973,
+            "collar_local_angle_degrees": 9.140922420950812,
+            "cape_tip_below_knee_patch_mm": 48.020631074905396,
+            "horn_collar_gap_mm": 103.04252803325653,
+            "beard_collar_gap_mm": 98.75881671905518
+          },
+          {
+            "frame": 62,
+            "floor_mm": 0.0003653712496998196,
+            "relative_head_scan_degrees": -0.6242382125619458,
+            "collar_local_angle_degrees": 4.539385130412318,
+            "cape_tip_below_knee_patch_mm": 46.25484347343445,
+            "horn_collar_gap_mm": 104.80806231498718,
+            "beard_collar_gap_mm": 98.66642951965332
+          },
+          {
+            "frame": 63,
+            "floor_mm": 0.0003617448669501755,
+            "relative_head_scan_degrees": -0.31362305703923765,
+            "collar_local_angle_degrees": 1.25365112663481,
+            "cape_tip_below_knee_patch_mm": 44.33482885360718,
+            "horn_collar_gap_mm": 105.98612576723099,
+            "beard_collar_gap_mm": 98.089300096035
+          },
+          {
+            "frame": 64,
+            "floor_mm": 0.00048556131559962523,
+            "relative_head_scan_degrees": -8.977519638026416e-11,
+            "collar_local_angle_degrees": 0.0,
+            "cape_tip_below_knee_patch_mm": 42.27489233016968,
+            "horn_collar_gap_mm": 106.36226087808609,
+            "beard_collar_gap_mm": 97.51646220684052
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "ridged horn/Upturned collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/shoulder piece": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/front harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/Upturned collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/shoulder piece": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/front harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "weathered hand/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "weathered hand/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "forearm/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "forearm/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "red breeches/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "red breeches/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee patch/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee patch/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.00025,
+            0.00059
+          ],
+          "relative_head_scan_degrees": [
+            -3.20038,
+            3.19996
+          ],
+          "collar_local_angle_degrees": [
+            0.0,
+            0.0
+          ],
+          "cape_tip_below_knee_patch_mm": [
+            3.57121,
+            55.51234
+          ],
+          "horn_collar_gap_mm": [
+            103.366,
+            106.82397
+          ],
+          "beard_collar_gap_mm": [
+            92.91818,
+            102.24944
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "ridged horn/Upturned collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/shoulder piece": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/front harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/Upturned collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/shoulder piece": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/front harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "weathered hand/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "weathered hand/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "forearm/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "forearm/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "red breeches/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "red breeches/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee patch/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee patch/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00049,
+            3.14899
+          ],
+          "relative_head_scan_degrees": [
+            -3.20865,
+            3.20593
+          ],
+          "collar_local_angle_degrees": [
+            0.0,
+            0.0
+          ],
+          "cape_tip_below_knee_patch_mm": [
+            -131.71601,
+            -20.29598
+          ],
+          "horn_collar_gap_mm": [
+            94.8544,
+            98.39184
+          ],
+          "beard_collar_gap_mm": [
+            106.32706,
+            113.69458
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "ridged horn/Upturned collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/shoulder piece": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/front harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/Upturned collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/shoulder piece": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/front harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "weathered hand/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "weathered hand/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "forearm/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "forearm/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "red breeches/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "red breeches/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee patch/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee patch/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.00022,
+            0.00066
+          ],
+          "relative_head_scan_degrees": [
+            -11.6024,
+            11.59979
+          ],
+          "collar_local_angle_degrees": [
+            0.0,
+            0.0
+          ],
+          "cape_tip_below_knee_patch_mm": [
+            -20.39668,
+            54.51506
+          ],
+          "horn_collar_gap_mm": [
+            99.44659,
+            113.99464
+          ],
+          "beard_collar_gap_mm": [
+            87.40132,
+            101.36563
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "ridged horn/Upturned collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/shoulder piece": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/front harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/Upturned collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/shoulder piece": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forks of grey beard/front harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "weathered hand/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "weathered hand/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "forearm/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "forearm/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "red breeches/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "red breeches/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee patch/long storm flap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee patch/pointed rain cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00037,
+            0.00036
+          ],
+          "relative_head_scan_degrees": [
+            -3.18463,
+            3.18336
+          ],
+          "collar_local_angle_degrees": [
+            0.0,
+            0.0
+          ],
+          "cape_tip_below_knee_patch_mm": [
+            -38.63552,
+            46.04074
+          ],
+          "horn_collar_gap_mm": [
+            100.48643,
+            103.96958
+          ],
+          "beard_collar_gap_mm": [
+            97.37539,
+            106.02621
+          ]
+        }
+      }
+    },
+    "rigid_horn_arc": [
+      {
+        "degrees": -90,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 105.68133741617203
+      },
+      {
+        "degrees": -80,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 114.44813758134842
+      },
+      {
+        "degrees": -70,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 122.36135452985764
+      },
+      {
+        "degrees": -60,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 115.97935855388641
+      },
+      {
+        "degrees": -50,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 113.08999359607697
+      },
+      {
+        "degrees": -40,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 114.15116488933563
+      },
+      {
+        "degrees": -30,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 119.12596225738525
+      },
+      {
+        "degrees": -20,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 123.50662052631378
+      },
+      {
+        "degrees": -10,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 114.09581452608109
+      },
+      {
+        "degrees": 0,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 106.58594220876694
+      },
+      {
+        "degrees": 10,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 101.8538773059845
+      },
+      {
+        "degrees": 20,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 99.62857514619827
+      },
+      {
+        "degrees": 30,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 100.04923492670059
+      },
+      {
+        "degrees": 40,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 102.48281061649323
+      },
+      {
+        "degrees": 50,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 105.71029782295227
+      },
+      {
+        "degrees": 60,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 113.02357912063599
+      },
+      {
+        "degrees": 70,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 120.75275182723999
+      },
+      {
+        "degrees": 80,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 118.89197677373886
+      },
+      {
+        "degrees": 90,
+        "lift_mm": 0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 114.3960952758789
+      },
+      {
+        "degrees": -90,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 97.50264137983322
+      },
+      {
+        "degrees": -80,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 104.07964140176773
+      },
+      {
+        "degrees": -70,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 112.93686926364899
+      },
+      {
+        "degrees": -60,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 109.09000039100647
+      },
+      {
+        "degrees": -50,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 105.9340164065361
+      },
+      {
+        "degrees": -40,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 106.9871038198471
+      },
+      {
+        "degrees": -30,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 110.50201952457428
+      },
+      {
+        "degrees": -20,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 114.21718448400497
+      },
+      {
+        "degrees": -10,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 104.61708903312683
+      },
+      {
+        "degrees": 0,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 96.62463515996933
+      },
+      {
+        "degrees": 10,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 91.65924042463303
+      },
+      {
+        "degrees": 20,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 89.47349339723587
+      },
+      {
+        "degrees": 30,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 90.22948890924454
+      },
+      {
+        "degrees": 40,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 91.66675060987473
+      },
+      {
+        "degrees": 50,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 95.54138034582138
+      },
+      {
+        "degrees": 60,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 103.98976504802704
+      },
+      {
+        "degrees": 70,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 112.47538775205612
+      },
+      {
+        "degrees": 80,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 110.66483706235886
+      },
+      {
+        "degrees": 90,
+        "lift_mm": 12.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 105.62656074762344
+      },
+      {
+        "degrees": -90,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 92.50934422016144
+      },
+      {
+        "degrees": -80,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 97.3709300160408
+      },
+      {
+        "degrees": -70,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 106.93652927875519
+      },
+      {
+        "degrees": -60,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 105.00860214233398
+      },
+      {
+        "degrees": -50,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 101.67118161916733
+      },
+      {
+        "degrees": -40,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 102.71307080984116
+      },
+      {
+        "degrees": -30,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 104.45447266101837
+      },
+      {
+        "degrees": -20,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 108.32011699676514
+      },
+      {
+        "degrees": -10,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 98.59877824783325
+      },
+      {
+        "degrees": 0,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 90.25458246469498
+      },
+      {
+        "degrees": 10,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 85.11923253536224
+      },
+      {
+        "degrees": 20,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 82.97190815210342
+      },
+      {
+        "degrees": 30,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 83.88105779886246
+      },
+      {
+        "degrees": 40,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 84.62800830602646
+      },
+      {
+        "degrees": 50,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 89.01054412126541
+      },
+      {
+        "degrees": 60,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 98.18979352712631
+      },
+      {
+        "degrees": 70,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 107.3484793305397
+      },
+      {
+        "degrees": 80,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 105.50923645496368
+      },
+      {
+        "degrees": 90,
+        "lift_mm": 20.0,
+        "overlaps": 0,
+        "horn_vertex_gap_mm": 100.15258938074112
+      }
+    ],
+    "rest_cape_tip_below_knee_patch_mm": 63.07017803192139
+  }
+}

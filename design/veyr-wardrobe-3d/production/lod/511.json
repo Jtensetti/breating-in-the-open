@@ -1,0 +1,32 @@
+{
+  "id": "511",
+  "close_sha256": "4c1817d8aa0545bb19e08f2f955c14b61fcf4b5df9bb734e395e88a9a0acc89c",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "1a7d6ee8aad7332e0ba7b6995d0bcaa98f1f5a44f78a75b59e945d92bf905443",
+      "triangles": 4748,
+      "bytes": 738540
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "76959fab0fa44b00523efb31b9d9880f86ae791163ef9238daa1e7563140a182",
+      "triangles": 891,
+      "bytes": 374784
+    }
+  },
+  "validation": "lod/evidence/511-validation.json",
+  "silhouette": "lod/evidence/511-silhouettes.json",
+  "render": "lod/evidence/511-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/511-motion.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "switch_measurements": "lod/evidence/511-switch.json",
+  "scope": "Standalone individually fitted Hornfolk Skeld Watch adult workshop woman 40m and 120m cuts. Specific horn curves and rebuilt curls, trousers, blouse panels, boots, harness and tiered cases. 28 silhouette samples and seven visual rows; 18 original named contacts at 227 frames per tier and five extra fixture contacts over 65 action frames, zero overlaps for both tiers. Exact 675 animation channels and 45 joints, five Godot 4.8 clips and sixteen error-free switches. Close-art, live weather/cloth, whole-body continuous collision and real GPU render performance remain outside distance acceptance.",
+  "evidence_sha256": {
+    "lod/evidence/511-motion.json": "f5dbcefcfc50c80bd0e38a042bcab9186bac8841543d5c57971ba901a36f08c7",
+    "lod/evidence/511-silhouettes.jpg": "9971a207f551a4db0898d7365102e0376eae9cfe64b02322d948d66e7bb0d945",
+    "lod/evidence/511-silhouettes.json": "790f8260bff2d05a8f59ec2e28b728fba9e99d02e5df3617e1ca3216e528554b",
+    "lod/evidence/511-switch.json": "659d08f22c3af46672c00bdd28a906b9b6f4ff99027f35c04778c73c74e2a26a",
+    "lod/evidence/511-validation.json": "4e0667a6bcd740ddf417c4f182e77c2b44e0e6a67c5f18a6d6edd2bedbc45657"
+  }
+}
