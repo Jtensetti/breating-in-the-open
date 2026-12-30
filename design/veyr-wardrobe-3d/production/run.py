@@ -107,7 +107,7 @@ def main():
     if command!='verify':return
     lines=['# Production register','',
            f'**{len(bases)} of {len(PLATE)}** base models verified · **{totals["engine"]}** passed all motion and engine checks',
-           '', '[Procedure](README.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)','',
+           '', '[Procedure](README.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)','',
            '| Faction | Verified bases | Total plates | Finished |','| --- | ---: | ---: | ---: |']
     for f in ('Skeld Watch','Stormkin','Hearthbound','Merefolk'):
         keys=[p['id'] for p in PLATES if p['faction']==f]

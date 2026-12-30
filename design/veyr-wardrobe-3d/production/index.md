@@ -1,24 +1,28 @@
 # Production register
 
-**28 of 213** base models verified · **0** passed all motion and engine checks
+**32 of 213** base models verified · **0** passed all motion and engine checks
 
-[Procedure](README.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
+[Procedure](README.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
 
 | Faction | Verified bases | Total plates | Finished |
 | --- | ---: | ---: | ---: |
-| Skeld Watch | 7 | 56 | 0 |
-| Stormkin | 7 | 51 | 0 |
-| Hearthbound | 7 | 53 | 0 |
-| Merefolk | 7 | 53 | 0 |
+| Skeld Watch | 8 | 56 | 0 |
+| Stormkin | 8 | 51 | 0 |
+| Hearthbound | 8 | 53 | 0 |
+| Merefolk | 8 | 53 | 0 |
 
 ## Next group
 
-[511 · In the Anchor Workshop](../../veyr-wardrobe/plates/511.md) · [521 · At the Night Camp](../../veyr-wardrobe/plates/521.md) · [531 · The Feast by the Hearth](../../veyr-wardrobe/plates/531.md) · [541 · Pilot on the Shoal](../../veyr-wardrobe/plates/541.md)
+[611 · The Mountain Rescuer](../../veyr-wardrobe/plates/611.md) · [621 · The Herd Scout](../../veyr-wardrobe/plates/621.md) · [631 · The Pear Picker](../../veyr-wardrobe/plates/631.md) · [641 · The Channel Pilot](../../veyr-wardrobe/plates/641.md)
 
 ## Verified models
 
 | Design | People | Faction | Files | Triangles | Finished stages |
 | --- | --- | --- | --- | ---: | --- |
+| [541 · Pilot on the Shoal](../../veyr-wardrobe/plates/541.md) | Hornfolk | Merefolk | [Blender](../blend/541.blend) · [GLB](../glb/541.glb) · [Views](../renders/541.png) | 154,502 | Base only |
+| [531 · The Feast by the Hearth](../../veyr-wardrobe/plates/531.md) | Hornfolk | Hearthbound | [Blender](../blend/531.blend) · [GLB](../glb/531.glb) · [Views](../renders/531.png) | 151,782 | Base only |
+| [521 · At the Night Camp](../../veyr-wardrobe/plates/521.md) | Hornfolk | Stormkin | [Blender](../blend/521.blend) · [GLB](../glb/521.glb) · [Views](../renders/521.png) | 156,534 | Base only |
+| [511 · In the Anchor Workshop](../../veyr-wardrobe/plates/511.md) | Hornfolk | Skeld Watch | [Blender](../blend/511.blend) · [GLB](../glb/511.glb) · [Views](../renders/511.png) | 153,984 | Base only |
 | [441 · Listening for the Bells](../../veyr-wardrobe/plates/441.md) | Shadowfolk | Merefolk | [Blender](../blend/441.blend) · [GLB](../glb/441.glb) · [Views](../renders/441.png) | 152,658 | Base only |
 | [431 · The Harvest Dancer](../../veyr-wardrobe/plates/431.md) | Shadowfolk | Hearthbound | [Blender](../blend/431.blend) · [GLB](../glb/431.glb) · [Views](../renders/431.png) | 140,260 | Base only |
 | [421 · The Relay Courier](../../veyr-wardrobe/plates/421.md) | Shadowfolk | Stormkin | [Blender](../blend/421.blend) · [GLB](../glb/421.glb) · [Views](../renders/421.png) | 125,092 | Base only |
