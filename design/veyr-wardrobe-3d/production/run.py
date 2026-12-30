@@ -88,6 +88,7 @@ def validate(ids,records):
             ('bird-women','check_bird_women','AVIA ','Birdfolk women',{'V106','V206','V306','V406'}),
             ('elf-men','check_elf_men','ECAB ','Elven men variations',{'V109','V209','V309','V409'}),
             ('horn-snow','check_horn_snow','SNOW ','Hornfolk layered garments',{'V120','V220','V320','V420'}),
+            ('bird-men','check_bird_men','AVIM ','Birdfolk men',{'V114','V314','V414'}),
             ('bear-men','check_bear_men','BRUIN ','Bearfolk men rest fit',{'812','822','832','842'}),
             ('fox-variations','check_fox_variations','DEN ','Foxfolk tailoring',{'V115','V215','V315','V415'}),
             ('fox-men','check_fox_men','DEN ','Foxfolk men fit and topology',{'712','722','732','742'}),
@@ -257,6 +258,7 @@ def main():
                '[Elven performers in motion](elf-men-motion.md) · '
                '[Elven men variations](elf-men.md) · '
                '[Hornfolk layered garments](horn-snow.md) · '
+               '[Birdfolk men](bird-men.md) · '
                '[Foxfolk women variations](fox-womenswear.md) · '
                '[Bearfolk men variations in motion](bear-variations-motion.md) · '
                '[Bearfolk men variations](bear-variations.md) · '
