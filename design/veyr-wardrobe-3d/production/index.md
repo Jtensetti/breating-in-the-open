@@ -1,15 +1,15 @@
 # Production register
 
-**72 of 213** base models verified · **0** rigged · **0** passed all motion and engine checks
+**76 of 213** base models verified · **0** rigged · **0** passed all motion and engine checks
 
-[Procedure](README.md) · [Physics and materials](../MECHANICS.md) · [Foxfolk men](fox-men.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [From the stable to the shaft](stable-to-shaft.md) · [Winter and water](winter-and-water.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
+[Procedure](README.md) · [Physics and materials](../MECHANICS.md) · [Foxfolk men](fox-men.md) · [Elven children](elf-children.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [From the stable to the shaft](stable-to-shaft.md) · [Winter and water](winter-and-water.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
 
 | Faction | Verified bases | Total plates | Finished |
 | --- | ---: | ---: | ---: |
-| Skeld Watch | 19 | 56 | 0 |
-| Stormkin | 18 | 51 | 0 |
-| Hearthbound | 18 | 53 | 0 |
-| Merefolk | 17 | 53 | 0 |
+| Skeld Watch | 20 | 56 | 0 |
+| Stormkin | 19 | 51 | 0 |
+| Hearthbound | 19 | 53 | 0 |
+| Merefolk | 18 | 53 | 0 |
 
 ## Next group
 
@@ -19,6 +19,10 @@
 
 | Design | People | Faction | Files | Triangles | Finished stages |
 | --- | --- | --- | --- | ---: | --- |
+| [143 · At the Lock Gate](../../veyr-wardrobe/plates/143.md) | Elves | Merefolk | [Blender](../blend/143.blend) · [GLB](../glb/143.glb) · [Views](../renders/143.png) | 16,808 | base done |
+| [133 · The First Apples](../../veyr-wardrobe/plates/133.md) | Elves | Hearthbound | [Blender](../blend/133.blend) · [GLB](../glb/133.glb) · [Views](../renders/133.png) | 15,882 | base done |
+| [123 · On a Foal’s Back](../../veyr-wardrobe/plates/123.md) | Elves | Stormkin | [Blender](../blend/123.blend) · [GLB](../glb/123.glb) · [Views](../renders/123.png) | 15,240 | base done |
+| [113 · The Road to School](../../veyr-wardrobe/plates/113.md) | Elves | Skeld Watch | [Blender](../blend/113.blend) · [GLB](../glb/113.glb) · [Views](../renders/113.png) | 16,098 | base done |
 | [742 · Cutting Reeds at the Waterline](../../veyr-wardrobe/plates/742.md) | Foxfolk | Merefolk | [Blender](../blend/742.blend) · [GLB](../glb/742.glb) · [Views](../renders/742.png) | 15,942 | base done |
 | [732 · The Potter](../../veyr-wardrobe/plates/732.md) | Foxfolk | Hearthbound | [Blender](../blend/732.blend) · [GLB](../glb/732.glb) · [Views](../renders/732.png) | 15,974 | base done |
 | [722 · The Winter Herdsman](../../veyr-wardrobe/plates/722.md) | Foxfolk | Stormkin | [Blender](../blend/722.blend) · [GLB](../glb/722.glb) · [Views](../renders/722.png) | 17,522 | base done |
@@ -101,10 +105,6 @@
 - [822 · Night Watch over the Herd](../../veyr-wardrobe/plates/822.md)
 - [832 · The Coppersmith](../../veyr-wardrobe/plates/832.md)
 - [842 · Lyrhaven Lock Keeper](../../veyr-wardrobe/plates/842.md)
-- [113 · The Road to School](../../veyr-wardrobe/plates/113.md)
-- [123 · On a Foal’s Back](../../veyr-wardrobe/plates/123.md)
-- [133 · The First Apples](../../veyr-wardrobe/plates/133.md)
-- [143 · At the Lock Gate](../../veyr-wardrobe/plates/143.md)
 - [213 · First Snow](../../veyr-wardrobe/plates/213.md)
 - [223 · At the Well](../../veyr-wardrobe/plates/223.md)
 - [233 · Market Day](../../veyr-wardrobe/plates/233.md)
