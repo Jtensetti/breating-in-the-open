@@ -1,0 +1,13 @@
+{
+  "id": "732",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "ac3994cd1cfdfc597ea63b4ea6b0912186566379374b17bc5570b11e563827a8",
+  "evidence": {
+    "smoke": "732.glb  45 bones  28 meshes  action_732_wheel 68°, idle-loop 12° loop, run-loop 63° loop, turn 90°, walk-loop 40° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/732.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

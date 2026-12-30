@@ -29,3 +29,17 @@ The command also prints exploratory rigid rotations. They do not determine the n
 - **742** · The brush clears both layers at six sample angles from 0° to 20° in 4° increments. Check that the overlap stays outside the lower cloth as the back bends over the water.
 
 No deformation, live wind, cloth simulation or five-clip acceptance is established by these checks.
+
+## Motion review of the exported rigs
+
+The [skinned copies](../rigged/) have a seven-joint brush, articulated ears, separate front panels and rear vents. The gait and weight transfers drive the secondary motion. On 712 a sliding keeper now takes the rope around the hip as the knee comes up. The 722 skirts have separate hem controls, and the cuff studs and high lapel no longer share a forearm binding. The short jacket on 732 has extra room over the apron. The rain flap on 742 has its own allowance over the lower cloth.
+
+I inspected the actual exported poses of [712](poses/712.png), [722](poses/722.png), [732](poses/732.png) and [742](poses/742.png). Each sheet shows idle, walk, run, turn and three views of the work pose. The adjacent JSON files give intersecting frames and minimum sole heights. Across 227 frames per character at 30 fps the selected garment pairs showed no intersections, including the 722 riding skirts against the boots. This covers the character geometry. No physical cliff, saddle, wheel or water surface was present. The panels still move quite stiffly under large lifts. Loose ends use baked follow-through, with no wind solver running.
+
+Run in the studio directory to regenerate the copies and measurements.
+
+```sh
+blender -t 1 -b --factory-startup --disable-autoexec --python-exit-code 1 -P src/finish_fox.py -- 712 722 732 742
+blender -t 1 -b --factory-startup --disable-autoexec --python-exit-code 1 -P src/review_export.py -- --every-frame --fast 712 722 732 742
+python3 production/register_rig.py 712 722 732 742
+```

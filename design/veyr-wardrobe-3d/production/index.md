@@ -1,15 +1,15 @@
 # Production register
 
-**87 of 213** base models verified · **8** rigged · **8** passed all motion and engine checks
+**87 of 213** base models verified · **12** rigged · **12** passed all motion and engine checks
 
 [Procedure](README.md) · [Physics and materials](../MECHANICS.md) · [Foxfolk men](fox-men.md) · [Foxfolk variations](fox-variations.md) · [Bearfolk men](bear-men.md) · [Bearfolk motions](bear-motion.md) · [Elven children](elf-children.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Rider, founder and singer](rider-founder-singer.md) · [From the stable to the shaft](stable-to-shaft.md) · [Winter and water](winter-and-water.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
 
 | Faction | Verified bases | Total plates | Finished |
 | --- | ---: | ---: | ---: |
-| Skeld Watch | 22 | 56 | 2 |
-| Stormkin | 22 | 51 | 2 |
-| Hearthbound | 22 | 53 | 2 |
-| Merefolk | 21 | 53 | 2 |
+| Skeld Watch | 22 | 56 | 3 |
+| Stormkin | 22 | 51 | 3 |
+| Hearthbound | 22 | 53 | 3 |
+| Merefolk | 21 | 53 | 3 |
 
 ## Next group
 
@@ -34,10 +34,10 @@
 | [133 · The First Apples](../../veyr-wardrobe/plates/133.md) | Elves | Hearthbound | [Blender](../blend/133.blend) · [GLB](../glb/133.glb) · [Views](../renders/133.png) | 15,882 | verified · [Animation](../rigged/133.glb) · [Poses](poses/133.png) · [Checks](rigs/133.json) |
 | [123 · On a Foal’s Back](../../veyr-wardrobe/plates/123.md) | Elves | Stormkin | [Blender](../blend/123.blend) · [GLB](../glb/123.glb) · [Views](../renders/123.png) | 15,240 | verified · [Animation](../rigged/123.glb) · [Poses](poses/123.png) · [Checks](rigs/123.json) |
 | [113 · The Road to School](../../veyr-wardrobe/plates/113.md) | Elves | Skeld Watch | [Blender](../blend/113.blend) · [GLB](../glb/113.glb) · [Views](../renders/113.png) | 16,098 | verified · [Animation](../rigged/113.glb) · [Poses](poses/113.png) · [Checks](rigs/113.json) |
-| [742 · Cutting Reeds at the Waterline](../../veyr-wardrobe/plates/742.md) | Foxfolk | Merefolk | [Blender](../blend/742.blend) · [GLB](../glb/742.glb) · [Views](../renders/742.png) | 15,942 | base done |
-| [732 · The Potter](../../veyr-wardrobe/plates/732.md) | Foxfolk | Hearthbound | [Blender](../blend/732.blend) · [GLB](../glb/732.glb) · [Views](../renders/732.png) | 15,974 | base done |
-| [722 · The Winter Herdsman](../../veyr-wardrobe/plates/722.md) | Foxfolk | Stormkin | [Blender](../blend/722.blend) · [GLB](../glb/722.glb) · [Views](../renders/722.png) | 17,522 | base done |
-| [712 · The Cliff Climber](../../veyr-wardrobe/plates/712.md) | Foxfolk | Skeld Watch | [Blender](../blend/712.blend) · [GLB](../glb/712.glb) · [Views](../renders/712.png) | 17,206 | base done |
+| [742 · Cutting Reeds at the Waterline](../../veyr-wardrobe/plates/742.md) | Foxfolk | Merefolk | [Blender](../blend/742.blend) · [GLB](../glb/742.glb) · [Views](../renders/742.png) | 15,942 | verified · [Animation](../rigged/742.glb) · [Poses](poses/742.png) · [Checks](rigs/742.json) |
+| [732 · The Potter](../../veyr-wardrobe/plates/732.md) | Foxfolk | Hearthbound | [Blender](../blend/732.blend) · [GLB](../glb/732.glb) · [Views](../renders/732.png) | 15,974 | verified · [Animation](../rigged/732.glb) · [Poses](poses/732.png) · [Checks](rigs/732.json) |
+| [722 · The Winter Herdsman](../../veyr-wardrobe/plates/722.md) | Foxfolk | Stormkin | [Blender](../blend/722.blend) · [GLB](../glb/722.glb) · [Views](../renders/722.png) | 17,522 | verified · [Animation](../rigged/722.glb) · [Poses](poses/722.png) · [Checks](rigs/722.json) |
+| [712 · The Cliff Climber](../../veyr-wardrobe/plates/712.md) | Foxfolk | Skeld Watch | [Blender](../blend/712.blend) · [GLB](../glb/712.glb) · [Views](../renders/712.png) | 17,206 | verified · [Animation](../rigged/712.glb) · [Poses](poses/712.png) · [Checks](rigs/712.json) |
 | [612 · The Shaft Guard](../../veyr-wardrobe/plates/612.md) | Birdfolk | Skeld Watch | [Blender](../blend/612.blend) · [GLB](../glb/612.glb) · [Views](../renders/612.png) | 190,644 | base done |
 | [542 · The City Interpreter](../../veyr-wardrobe/plates/542.md) | Hornfolk | Merefolk | [Blender](../blend/542.blend) · [GLB](../glb/542.glb) · [Views](../renders/542.png) | 158,472 | base done |
 | [532 · At the Forge](../../veyr-wardrobe/plates/532.md) | Hornfolk | Hearthbound | [Blender](../blend/532.blend) · [GLB](../glb/532.glb) · [Views](../renders/532.png) | 156,720 | base done |
