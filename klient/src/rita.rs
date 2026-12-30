@@ -30,7 +30,35 @@ pub fn yta(p: &[Vec3], n: Option<&[Vec3]>, f: &[[f32; 4]], ix: Option<&[i32]>) -
     yta_med_stig(p, n, f, ix, None)
 }
 pub fn yta_med_stig(p: &[Vec3], n: Option<&[Vec3]>, f: &[[f32; 4]], ix: Option<&[i32]>, trail: Option<&[f32]>) -> Gd<ArrayMesh> {
+    terrain(p, n, f, ix, trail, None)
+}
+
+// Eight unit vectors distinguish the beds. At a shared edge, interpolation
+// fades both textures and cannot introduce an unrelated third one. UV2
+// still belongs to the survey's road wear, and colour alpha to molten rock.
+fn substrate(m: karna::kemi::Mark) -> Vector2 {
+    use karna::kemi::Mark::*;
+    const D: f32 = std::f32::consts::FRAC_1_SQRT_2;
+    match m {
+        Sten => Vector2::new(1., 0.),
+        Grus => Vector2::new(D, D),
+        Sand => Vector2::new(0., 1.),
+        Jord => Vector2::new(-D, D),
+        Lera => Vector2::new(-1., 0.),
+        Torv => Vector2::new(-D, -D),
+        Gras => Vector2::new(0., -1.),
+        Mineral => Vector2::new(D, -D),
+        _ => Vector2::ZERO,
+    }
+}
+
+pub fn terrain(p: &[Vec3], n: Option<&[Vec3]>, f: &[[f32; 4]], ix: Option<&[i32]>, trail: Option<&[f32]>, ground: Option<&[karna::kemi::Mark]>) -> Gd<ArrayMesh> {
     let mut a = tom();
+    if let Some(beds) = ground {
+        debug_assert_eq!(beds.len(), p.len());
+        let uv = beds.iter().copied().map(substrate).collect::<PackedVector2Array>();
+        a.set(ArrayType::TEX_UV.ord() as usize, &uv.to_variant());
+    }
     if let Some(weights) = trail {
         debug_assert_eq!(weights.len(), p.len());
         let uv = weights.iter().map(|&w| Vector2::new(w, 0.)).collect::<PackedVector2Array>();
@@ -114,6 +142,20 @@ impl Grupp {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn crossing_two_beds_never_paints_a_third() {
+        use karna::kemi::Mark::*;
+        let beds = [Sten, Lera, Jord, Sand, Grus, Gras, Torv, Mineral];
+        for a in beds {
+            let code = substrate(a);
+            assert!((code.length_squared() - 1.).abs() < 0.0001);
+            for b in beds {
+                if a != b { assert!(code.dot(substrate(b)) < 0.72); }
+            }
+        }
+        assert_eq!(substrate(Lava), Vector2::ZERO);
+    }
 
     #[test]
     fn culling_follows_live_instances_on_remote_tiles_and_back() {

@@ -28,6 +28,7 @@ fn mesh(o: &Isle) -> Himmelo {
     let landing = o.landing();
     let mut m = Himmelo {
         mitt: vec3(c.x, o.base, c.y),
+        ground: vec![],
         p: vec![],
         n: vec![],
         f: vec![],
@@ -51,8 +52,11 @@ fn mesh(o: &Isle) -> Himmelo {
                 m.p.push(p);
                 m.n.push(n);
                 m.f.push(if material == Mark::Gras {
-                    colour(o.exposure, m.mitt + p, o.crust(p, n, None))
+                    let crust = o.crust(p, n, None);
+                    m.ground.push(crust.ground);
+                    colour(o.exposure, m.mitt + p, crust)
                 } else {
+                    m.ground.push(material);
                     markfarg(material, c.x + p.x, c.y + p.z)
                 });
             }
@@ -120,6 +124,7 @@ fn turf(m: &mut Himmelo, o: &Isle, way: &Landing, p: Vec3, normal: Vec3) -> i32 
     m.p.push(p);
     m.n.push(normal);
     m.trail.as_mut().unwrap().push(crust.wear);
+    m.ground.push(crust.material());
     m.f.push(colour(way.exposure, m.mitt + p, crust));
     idx
 }
@@ -213,6 +218,7 @@ mod tests {
         for o in sky::all() {
             let Some(way) = o.landing() else { continue };
             let m = mesh(o);
+            assert_eq!(m.ground.len(), m.p.len());
             let weights = m.trail.as_ref().unwrap();
             assert_eq!(weights.len(), m.p.len());
             assert!(weights.iter().all(|w| (0.0..=1.0).contains(w)));
@@ -221,6 +227,7 @@ mod tests {
                 if m.n[i].y <= 0. {
                     assert_eq!(w, 0.);
                 } else if w > 0.75 {
+                    assert_eq!(m.ground[i], Mark::Sten);
                     let bare = o.crust(m.p[i], m.n[i], None);
                     let turf = colour(way.exposure, m.p[i] + m.mitt, bare);
                     let delta = (0..3).map(|k| (turf[k] - m.f[i][k]).abs()).sum::<f32>();

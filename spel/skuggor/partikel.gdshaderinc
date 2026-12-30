@@ -3,7 +3,10 @@ void vertex() {
 	uv = VERTEX.xy; c = COLOR; form = INSTANCE_CUSTOM.x; ald = INSTANCE_CUSTOM.y; fart = INSTANCE_CUSTOM.zw;
 	vec3 m = MODEL_MATRIX[3].xyz; float s = length(MODEL_MATRIX[1].xyz);
 	float v = fract(sin(dot(m.xz, vec2(12.9, 78.2))) * 43758.5) * 0.0;
-	vec2 q = VERTEX.xy; if (form > 7.5) { q *= vec2(0.16, 1.9); }
+	vec2 q = VERTEX.xy; if (form > 8.5) {
+        q *= vec2(0.095, 1.85);
+        q.x += q.y * clamp(fart.x, -0.5, 0.5);
+    } else if (form > 7.5) { q *= vec2(0.16, 1.9); }
 	VERTEX = (VIEW_MATRIX * vec4(m, 1.0)).xyz + vec3(q * s, 0.0);
 }
 float blobb(vec2 p) { return 1.0 - smoothstep(0.25, 1.0, length(p)); }

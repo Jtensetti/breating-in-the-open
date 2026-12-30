@@ -6,8 +6,8 @@ use crate::samhalle::{Belagring, Brott, Vindpelare};
 use glam::{Vec2, Vec3, vec2, vec3};
 use serde::{Deserialize, Serialize};
 
-// V8 peers share the current cycle's open shafts and tunnel collisions.
-pub const VERSION: u16 = 8;
+// Both peers must agree on substrate, weather, traction and field responses.
+pub const VERSION: u16 = 9;
 
 /// An optional visual profile. The server keeps armour, names and pledges
 /// separate. Wire tags are stable even if the order in a menu changes.

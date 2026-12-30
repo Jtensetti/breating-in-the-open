@@ -72,6 +72,20 @@ fn recept(namn: &str) -> Vec<Lager> {
             ton(0.002, 0.001, 0.025, 0.14, 460., 115., 0.018, 0.21)],
         "hoof_push" => vec![brus(0., 0.002, 0.031, 0.12, 750., 200., 0.55),
             ton(0., 0.003, 0.034, 0.19, 210., 72., 0.026, 0.12)],
+        // Match the heel strike and the release of the tread. The
+        // small delayed taps on gravel and the suction in mud are local.
+        "step_stone" => vec![brus(0.,0.001,0.015,0.37,3170.,620.,0.70), ton(0.,0.002,0.022,0.19,355.,143.,0.028,0.23)],
+        "step_ore" => vec![brus(0.,0.001,0.019,0.29,2810.,840.,0.58), klang(0.004,0.052,0.13,1367.)],
+        "step_gravel" => vec![brus(0.,0.002,0.031,0.32,1380.,570.,0.78), gnister(0.009,0.038,0.38,640.), brus(0.038,0.001,0.012,0.22,2960.,920.,0.6)],
+        "step_grass" => vec![brus(0.,0.005,0.029,0.57,650.,220.,0.82), brus(0.008,0.018,0.038,0.16,1200.,3610.,0.91)],
+        "step_sand" => vec![brus(0.,0.013,0.048,0.39,1730.,410.,0.79), brus(0.018,0.01,0.048,0.13,3120.,930.,0.88)],
+        "step_mud" => vec![brus(0.,0.007,0.044,0.66,540.,170.,0.42), brus(0.052,0.005,0.026,0.34,370.,1210.,0.18), ton(0.067,0.002,0.018,0.12,157.,358.,0.032,0.1)],
+        "step_peat" => vec![brus(0.,0.011,0.044,0.72,325.,140.,0.53), brus(0.034,0.008,0.03,0.27,940.,350.,0.47)],
+        "step_plank" => vec![ton(0.,0.002,0.045,0.21,165.,123.,0.03,0.42), brus(0.,0.001,0.024,0.44,1230.,460.,0.31)],
+        "step_snow" => vec![brus(0.,0.013,0.051,0.31,2510.,660.,0.45), gnister(0.016,0.045,0.15,1280.)],
+        "step_wade" => vec![brus(0.,0.007,0.041,0.51,640.,305.,0.43), brus(0.028,0.008,0.054,0.21,1240.,2940.,0.53), gnister(0.025,0.05,0.12,360.)],
+        "step_ice" => vec![brus(0.,0.001,0.029,0.29,3600.,1720.,0.37), ton(0.,0.003,0.024,0.1,820.,720.,0.027,0.18)],
+        "ore_arc" => vec![gnister(0.,0.055,0.57,1650.), brus(0.,0.001,0.031,0.32,4800.,530.,0.43)],
         "steg" => vec![brus(0.0, 0.004, 0.035, 0.5, 900.0, 380.0, 0.5)],
         "nej" => vec![ton(0.0, 0.005, 0.09, 0.3, 233.0, 220.0, 0.05, 0.3), ton(0.09, 0.005, 0.12, 0.3, 196.0, 185.0, 0.05, 0.3)],
         "klick" => vec![klang(0.0, 0.05, 0.25, 1240.0), brus(0.0, 0.001, 0.012, 0.25, 3000.0, 1500.0, 0.5)],
@@ -83,7 +97,8 @@ fn recept(namn: &str) -> Vec<Lager> {
         _ => vec![],
     }
 }
-pub const NAMN: [&str; 38] = ["sprucken", "gjuten", "klang", "puff_luft", "puff_eld", "puff_vatten", "puff_kold", "puff_blixt", "skott", "strale", "kross", "frys", "blixt", "anga", "knuff", "dov", "traff", "tung", "bruten", "fall", "ring", "jag_faller", "dog", "fyll", "bruka", "svep", "landar", "vinge", "steg", "nej", "klick", "stort", "fynd", "suck", "bjuden", "tal", "hoof_set", "hoof_push"];
+pub const NAMN: [&str; 50] = ["sprucken", "gjuten", "klang", "puff_luft", "puff_eld", "puff_vatten", "puff_kold", "puff_blixt", "skott", "strale", "kross", "frys", "blixt", "anga", "knuff", "dov", "traff", "tung", "bruten", "fall", "ring", "jag_faller", "dog", "fyll", "bruka", "svep", "landar", "vinge", "steg", "nej", "klick", "stort", "fynd", "suck", "bjuden", "tal", "hoof_set", "hoof_push",
+    "step_stone", "step_ore", "step_gravel", "step_grass", "step_sand", "step_mud", "step_peat", "step_plank", "step_snow", "step_wade", "step_ice", "ore_arc"];
 
 fn synt(l: &[Lager]) -> Vec<f32> {
     let slut = l.iter().map(|x| x.start + x.a + x.d * 5.0).fold(0.0, f32::max).min(4.0);

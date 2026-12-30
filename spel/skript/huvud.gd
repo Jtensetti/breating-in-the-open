@@ -76,6 +76,7 @@ func _ready() -> void:
 	var axis := run.normalized()
 	ground.set_shader_parameter("pour_frame", Vector4(sites[1].x, sites[1].y, axis.x, axis.y))
 	ground.set_shader_parameter("pour_length", run.length())
+	ground.set_shader_parameter("surface_film", Vector3.ZERO)
 	varld.mark_mat = ground
 	varld.vatten_mat = m.call("vatten"); varld.gras_mat = m.call("gras"); varld.figur_mat = m.call("figur")
 	varld.moln_mat = m.call("partikel_moln"); varld.ljus_mat = m.call("partikel_ljus"); varld.varning_mat = m.call("varning"); varld.is_mat = m.call("is")
@@ -343,6 +344,7 @@ func _process(dt: float) -> void:
 	var p := varld.pos() if inne else kam.position
 	var vind := varld.vind_vid(p) if inne else Vector2(0.55,0.26)
 	RenderingServer.global_shader_parameter_set("vind",vind)
+	varld.mark_mat.set_shader_parameter("surface_film", varld.ground_film() if inne else Vector3.ZERO)
 	gard.visible = p.y > -1000.0 and forut.get("mall", -1)<0
 	fyrar.visible = gard.visible
 	fyrar.steg(self,p)

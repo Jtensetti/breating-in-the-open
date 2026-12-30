@@ -25,6 +25,8 @@ pub mod passages;
 pub use passages::{outer_lifts, freight_quay};
 mod ytter;
 mod homeland;
+mod soil;
+pub use soil::under_mark;
 pub mod vaults;
 pub mod wards;
 pub mod rivers;
@@ -34,6 +36,11 @@ pub use ytter::cairnfall;
 mod underfold;
 pub use underfold::{inkwell, green_lid, buried_mill, silent_span};
 pub use inkwell::deep_water;
+
+/// The old haul lanes use the same clearance as the timber and stone crews.
+pub fn home_haul(p: Vec2) -> bool {
+    p.abs().max_element() <= LOCAL_HALF && underfold::clear_path(p)
+}
 pub use underfold::{DeepSite, deep_sites, deep_yard, orchard_path, RegionalLift, regional_lifts, cell_west_resident, cell_west_herd, cell_west_firebox};
 pub mod roadside;
 pub mod rescue;
@@ -389,12 +396,15 @@ pub fn mark_typ(x: f32, z: f32, h: f32, ny: f32) -> Mark {
     if p.abs().max_element() > LOCAL_HALF {
         return expanse::reach::ground(p,h,ny).material;
     }
-    if h < 0.0 || rivers::sample(p).is_some_and(|s| h < s.level) { return Mark::Vatten; }
+    if h < 0.0 { return Mark::Vatten; }
+    let river = rivers::sample(p);
+    if river.is_some_and(|s| h < s.level) { return Mark::Vatten; }
     if ny < 0.72 { return Mark::Sten; }
     if foundry::slag(p) { return Mark::Aska; }
     if let Some(m)=strand::material(p,h) {return m;}
+    if let Some(bank) = river.and_then(|s| soil::alluvium(s,h,ny)) { return bank; }
+    if p.length_squared() > HEM_R*HEM_R { return ytter::mark(p, h, ny); }
     if h < 1.5 { return Mark::Sand; }
-    if p.length_squared() > HEM_R*HEM_R { return ytter::mark(p, h); }
     let w = pragel(p);
     if w[0] > 0.5 {
         let reach = p.distance(REGION[0].mitt);
@@ -406,11 +416,17 @@ pub fn mark_typ(x: f32, z: f32, h: f32, ny: f32) -> Mark {
             && brus(x*0.037+11.,z*0.037)*0.63 + brus(x*0.106,z*0.106+7.)*0.37
                 > lerp(0.69,0.36,mjuk(135.,335.,reach))
             && vag_avst(p) > 3.6 { return Mark::Ljung; }
+        if reach > 135. && h > 10. && soil::vein(p,h) { return Mark::Mineral; }
         return Mark::Aska;
     }
     if w[2] > 0.3 && h > 26.0 + brus(x * 0.05, z * 0.05) * 9.0 { return Mark::Sno; }
-    if w[3] > 0.5 { return Mark::Ljung; }
     if p.length() < GAP_R + 8.0 { return Mark::Sten; }
+    if ny < 0.87 { return Mark::Grus; }
+    if w[3] > 0.5 { return if soil::vein(p,h) { Mark::Mineral } else { Mark::Ljung }; }
+    if w[1] > 0.5 && h < 4. && ny > 0.95 { return Mark::Lera; }
+    if w[2] > 0.45 && h > 16. { return Mark::Grus; }
+    // Cart traffic exposes soil beneath the turf on the Common.
+    if h > 3. && vag_avst(p) < 1.9 { return Mark::Jord; }
     Mark::Gras
 }
 
@@ -472,8 +488,9 @@ impl Varld {
             let (x, z) = (ox + i as f32 * 2.0 + 1.0, oz + j as f32 * 2.0 + 1.0);
             mark[j * RAST + i] = if under && vec2(x,z).abs().max_element() > LOCAL_HALF {
                 expanse::deep::ground(vec2(x,z), (a+b+c+d)*0.25, n.y).0
-            } else if under && let Some(m)=expanse::deep::approach_mark(vec2(x,z)) { m
-            } else if under && inkwell::plane(vec2(x,z)).is_some_and(|level| (b+c)*0.5 < level) { Mark::Vatten } else if under { if n.y < 0.72 { Mark::Sten } else if brus(x * 0.03, z * 0.03) > 0.5 { Mark::Moss } else { Mark::Aska } } else { mark_typ(x, z, (a + b + c + d) / 4.0, n.y) };
+            } else if under {
+                under_mark(vec2(x,z), (b+c)*0.5, n.y)
+            } else { mark_typ(x, z, (a + b + c + d) / 4.0, n.y) };
         } }
         let mut obj = self.platser.get(&(under, cx, cz)).cloned().unwrap_or_default();
         let bit = Bit { h, mark, obj: vec![] };

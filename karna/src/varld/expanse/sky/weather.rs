@@ -42,8 +42,15 @@ impl Isle {
             n.y < 0.78 || height > 0.105 + 0.025 * streak || height < 0.004 || scour > 0.48;
         // Higher trains hold snow even near the exposed shoulder.
         let frost = (self.base - 245.) / 204.;
+        // Gravel collects at the foot of the windward shoulder.
+        // On the sheltered flank, spring-fed hummocks form only where
+        // a low bench can actually hold the drifting fines.
         let ground = match self.exposure {
             _ if exposed => Mark::Sten,
+            _ if n.y < 0.88 && scour > 0.13 => Mark::Grus,
+            Exposure::Dry | Exposure::Soot if scour > 0.16 && streak.abs() < 0.065 => Mark::Mineral,
+            Exposure::Damp if n.y > 0.97 && shelter > 0.7 && height < 0.019 && y > 0. => Mark::Torv,
+            Exposure::Damp if shelter < 0.52 && streak < -0.15 => Mark::Jord,
             Exposure::Frost if shelter + 0.44 * frost > 0.38 => Mark::Sno,
             Exposure::Frost => Mark::Ljung,
             Exposure::Dry if shelter > 0.32 => Mark::Sand,

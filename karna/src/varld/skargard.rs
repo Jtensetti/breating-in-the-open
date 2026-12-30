@@ -451,7 +451,15 @@ pub fn o_marktyp(i: usize, q: Vec2) -> Mark {
     let (x, z, _, r) = OAR[i];
     if let Some(s) = springs::island_spring(i) {
         if s.wet(q) { return Mark::Vatten; }
-        if s.bank(q) < 0.78 || s.crossing(q) { return Mark::Sten; }
+        if s.crossing(q) { return Mark::Sten; }
+        // Keep the crossing bed firm. Broken fragments settle near the
+        // spring eye and the slowing outflow leaves a mud rim downstream.
+        let bank = s.bank(q);
+        if bank < 1.24 {
+            if s.along(q) > 0.49 { return Mark::Lera; }
+            if s.along(q) < -0.43 { return Mark::Grus; }
+            if bank < 0.78 { return Mark::Sten; }
+        }
     }
     if i == downs::DOWNS {
         return downs::surface(q, o_relief(i, q));

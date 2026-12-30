@@ -3,6 +3,8 @@ shader_type spatial;
 varying vec3 varld;
 uniform vec4 pour_frame = vec4(0.0);
 uniform float pour_length = 0.0;
+// Rock, fine soils and loose grit develop a surface film at different rates.
+uniform vec3 surface_film = vec3(0.0);
 varying vec2 pour_m;
 float h2(vec2 p) { p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
 float brus(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y); }
@@ -50,6 +52,61 @@ float cold_pour(inout vec3 earth, vec2 p, float grain, float broad, float px, fl
 	earth = mix(earth, mix(glass, ridge, brass + (1.0 - brass) * fold * 0.37), cover);
 	return cover * (0.18 + 0.49 * fold + 0.16 * brass + 0.16 * scale);
 }
+// The eight UV directions match rita::substrate. A dot product above
+// cos(45 degrees) is possible only if that material belongs to this face.
+float ground_detail(inout vec3 earth, vec2 bed, float fine, float broad,
+                    float metres, float near_weight, float trail, float slope) {
+    vec2 diag = vec2(bed.x + bed.y, bed.y - bed.x) * 0.70710678;
+    vec4 axes = smoothstep(vec4(0.72), vec4(0.96), vec4(bed, -bed));
+    vec4 edges = smoothstep(vec4(0.72), vec4(0.96), vec4(diag, -diag));
+    float stone = axes.x;
+    float sand = axes.y;
+    float mud = axes.z;
+    float grass = axes.w;
+    float gravel = edges.x;
+    float soil = edges.y;
+    float peat = edges.z;
+    float ore = edges.w;
+    float wet = surface_film.x * (stone + ore + grass)
+              + surface_film.y * (soil + mud + peat)
+              + surface_film.z * (sand + gravel);
+    float gloss = wet * (0.32 + 0.35 * fine) * (1.0 - 0.55 * slope);
+    float grain = near_weight * (1.0 - smoothstep(0.025, 0.14, metres));
+    vec2 q = varld.xz;
+    float tint = 1.0;
+    if (grain > 0.0) {
+        // The fall of each stroke follows the bedding, across mesh seams.
+        vec2 along = vec2(dot(q, vec2(0.80, 0.60)), dot(q, vec2(-0.60, 0.80)));
+        if (sand > 0.0) {
+            float ripple = sin(along.y * 11.0 + broad * 12.0 + fine * 1.5);
+            tint += sand * (0.105 * ripple + 0.07 * (fine - 0.5));
+        }
+        if (ore + stone > 0.0) {
+            float fault = abs(fract(along.y * 0.64 + varld.y * 0.47 + broad * 0.9 + fine * 0.24) - 0.5);
+            float seam = 1.0 - smoothstep(0.025, 0.088, fault);
+            tint -= seam * stone * 0.22;
+            float vein = ore * seam * (0.5 + 0.5 * fine) * grain;
+            earth = mix(earth, vec3(0.89, 0.76, 0.47), vein);
+            gloss += 0.43 * vein;
+        }
+        if (gravel + soil > 0.0) {
+            // Light facets and dark gaps beneath the loose shingle.
+            float chip = brus(q * 7.8 + vec2(broad, fine));
+            tint += gravel * (0.31 * smoothstep(0.41, 0.67, chip) - 0.17);
+            tint += soil * (chip - 0.5) * 0.21;
+        }
+        if (peat + mud > 0.0) {
+            float fibre = brus(along * vec2(1.7, 8.6) + broad * 3.2);
+            float pool = smoothstep(0.53, 0.71, fine + 0.13 * broad);
+            tint += peat * (fibre - 0.5) * 0.39 - mud * pool * 0.13;
+            gloss += mud * pool * 0.32 * grain;
+        }
+    }
+    earth *= mix(1.0, tint, grain * (1.0 - 0.57 * trail));
+    earth *= 1.0 - wet * near_weight * (0.14 + 0.11 * broad);
+    return min(gloss * near_weight, 0.94);
+}
+
 void fragment() {
 	float d = length(varld - CAMERA_POSITION_WORLD);
 	float nara = 1.0 - smoothstep(25.0, 110.0, d);
@@ -95,7 +152,11 @@ void fragment() {
 	f *= mix(vec3(1.),mix(vec3(0.68,0.80,0.96),vec3(0.99,0.97,1.),smoothstep(0.2,0.79,stor)),strand);
 	// Keep derivatives outside divergent branches on the compatibility renderer.
 	vec2 footprint = fwidth(pour_m);
+	vec2 world_pixel = fwidth(varld.xz);
 	float shine = 0.0;
+	if (nara > 0.0 && dot(UV, UV) > 0.5) {
+		shine = ground_detail(f, UV, n, stor, max(world_pixel.x, world_pixel.y), nara, UV2.x, brant);
+	}
 	if (pour_m.x > 0.0 && pour_m.x < pour_length && abs(pour_m.y) < 3.2
 			&& varld.y > 4.0 && varld.y < 10.0 && nara > 0.0 && brant < 1.0) {
 		shine = cold_pour(f, pour_m, n, stor, max(footprint.x, footprint.y), nara * (1.0 - brant));

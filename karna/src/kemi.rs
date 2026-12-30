@@ -157,37 +157,79 @@ pub fn slag(m: &Material, t: &mut Tillstand, bas: f32, tyngd: f32) -> Utfall {
 /// Hur långt blixten hoppar mellan blöta eller ledande mål.
 pub const KEDJA: f32 = 9.0;
 
-// ---- Marken följer samma regler, som rutor på 2 x 2 meter ----
+// Ground types are part of the shared terrain mesh. Append new codes only.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[repr(u8)]
-pub enum Mark { Gras, Ljung, Sno, Aska, Sand, Sten, Vatten, Lava, Tra, Moss }
+pub enum Mark { Gras, Ljung, Sno, Aska, Sand, Sten, Vatten, Lava, Tra, Moss, Lera, Jord, Grus, Torv, Mineral }
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[repr(u8)]
 pub enum Falt { Eld, Blott, Is, Kol, Anga, Kvav }
 impl Falt { pub fn fran(n: u8) -> Falt { [Falt::Eld, Falt::Blott, Falt::Is, Falt::Kol, Falt::Anga, Falt::Kvav][(n as usize).min(5)] } }
 pub const RUTA: f32 = 2.0;
 
+/// Game seconds for one flaskful, one patch of frost and one dry ignition.
+/// A slow-burning peat bank retains more water than a shallow root mat.
+/// Loose gravel drains first. Mineral marks a conductive seam.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct GroundChemistry {
+    pub wet: f32,
+    pub frost: f32,
+    pub burn: f32,
+}
+
 impl Mark {
-    pub fn brinner(self) -> bool { matches!(self, Mark::Gras | Mark::Ljung | Mark::Tra | Mark::Moss) }
-    /// Material som kan tas med ett verktyg inom räckhåll.
+    pub fn chemistry(self) -> GroundChemistry {
+        use Mark::*;
+        let (wet, frost, burn) = match self {
+            Sten => (11., 16., 0.),
+            Sand => (14., 18., 0.),
+            Lera => (36., 31., 0.),
+            Jord => (26., 22., 0.),
+            Grus => (7., 10., 0.),
+            Torv => (48., 34., 12.),
+            Gras | Ljung | Tra | Moss => (20., 25., 6.),
+            Mineral => (9., 13., 0.),
+            Vatten => (0., 30., 0.),
+            Sno | Aska | Lava => (20., 25., 0.),
+        };
+        GroundChemistry { wet, frost, burn }
+    }
+
+    pub fn brinner(self) -> bool { self.chemistry().burn > 0. }
+
+    /// Rain is a film, never an inventory source. Only an impact can turn
+    /// that film into a local patch of steam or ice. A stored field wins.
+    pub fn wet_film(self, field: Option<Falt>, rain: f32) -> bool {
+        field == Some(Falt::Blott)
+            || (field.is_none() && !matches!(self, Mark::Vatten | Mark::Lava | Mark::Sno) && rain >= 0.55)
+    }
+
+    /// A finite charge can pass through continuous wet ground or exposed
+    /// ore. Ice and the other overlying fields interrupt direct contact.
+    pub fn conducts(self, field: Option<Falt>, rain: f32) -> bool {
+        self.wet_film(field, rain) || (field.is_none() && matches!(self, Mark::Vatten | Mark::Mineral))
+    }
+
+    /// A seam conducts a charge but cannot fill a capacitor.
+    /// Only materials available to a tool within reach are listed here.
     pub fn material(self) -> Option<El> {
         match self { Mark::Sno => Some(El::Kold), Mark::Vatten => Some(El::Vatten), Mark::Lava => Some(El::Eld), _ => None }
     }
 }
-/// Vad en ruta blir när ett element träffar den: (nytt fält, sekunder). `Some(None)` = fältet tas bort.
+/// Local field and duration after a hit. Some(None) clears the cell.
 pub fn paverka_mark(m: Mark, nu: Option<Falt>, el: El) -> Option<Option<(Falt, f32)>> {
     use Falt::*;
     match (el, nu) {
         (El::Eld, Some(Blott)) => Some(Some((Anga, 7.0))),
-        (El::Eld, Some(Is)) => Some(if m == Mark::Vatten { None } else { Some((Blott, 12.0)) }),
+        (El::Eld, Some(Is)) => Some(if m == Mark::Vatten { None } else { Some((Blott, m.chemistry().wet.min(12.))) }),
         (El::Eld, Some(Kol | Eld | Anga | Kvav)) => None,
-        (El::Eld, None) if m.brinner() => Some(Some((Eld, 6.0))),
+        (El::Eld, None) if m.brinner() => Some(Some((Eld, m.chemistry().burn))),
         (El::Vatten | El::Kold, Some(Eld)) => Some(Some(if el == El::Vatten { (Anga, 8.0) } else { (Kol, 40.0) })),
         (El::Vatten, None | Some(Kol)) if m == Mark::Lava => Some(Some((Anga, 8.0))),
-        (El::Vatten, None | Some(Kol)) if m != Mark::Vatten => Some(Some((Blott, 20.0))),
-        (El::Kold, Some(Anga)) => Some(Some((Blott, 12.0))),
-        (El::Kold, Some(Blott)) => Some(Some((Is, 25.0))),
-        (El::Kold, None) if m == Mark::Vatten => Some(Some((Is, 30.0))),
+        (El::Vatten, None | Some(Kol)) if m != Mark::Vatten => Some(Some((Blott, m.chemistry().wet))),
+        (El::Kold, Some(Anga)) => Some(Some((Blott, if m == Mark::Vatten { 12. } else { m.chemistry().wet.min(12.) }))),
+        (El::Kold, Some(Blott)) => Some(Some((Is, m.chemistry().frost))),
+        (El::Kold, None) if m == Mark::Vatten => Some(Some((Is, m.chemistry().frost))),
         (El::Luft, Some(Anga | Kvav)) => Some(None),
         _ => None,
     }
@@ -267,6 +309,33 @@ mod test {
         assert_eq!(paverka_mark(Mark::Vatten, Some(Falt::Is), El::Eld), Some(None));
         assert_eq!(paverka_mark(Mark::Gras, Some(Falt::Anga), El::Luft), Some(None));
     }
+    #[test]
+    fn one_measure_drains_before_the_next_surface_and_never_charges_a_tool() {
+        use Mark::*;
+        let mut last = (0., 0.);
+        for m in [Grus, Mineral, Sten, Sand, Gras, Jord, Lera, Torv] {
+            let wet = paverka_mark(m, None, El::Vatten).unwrap().unwrap();
+            let frozen = paverka_mark(m, Some(wet.0), El::Kold).unwrap().unwrap();
+            let thaw = paverka_mark(m, Some(frozen.0), El::Eld).unwrap().unwrap();
+            assert_eq!((wet.0, frozen.0, thaw.0), (Falt::Blott, Falt::Is, Falt::Blott));
+            assert!(wet.1 > last.0 && thaw.1 <= wet.1);
+            assert!(frozen.1 > 0. && frozen.1 != last.1);
+            last = (wet.1, frozen.1);
+            assert_eq!(m.material(), None);
+            assert_eq!(m.brinner(), matches!(m, Gras | Torv));
+            assert_eq!(m.conducts(None, 0.), m == Mineral);
+            assert!(m.conducts(None, 0.55));
+            assert!(m.conducts(Some(Falt::Blott), 0.));
+            assert!(!m.conducts(Some(Falt::Is), 1.));
+            assert_eq!(paverka_mark(m, None, El::Kold), None);
+            assert_eq!(paverka_mark(m, None, El::Blixt), None);
+        }
+        assert!(Torv.chemistry().burn > Gras.chemistry().burn);
+        assert!(Vatten.conducts(None, 0.));
+        assert!(!Vatten.conducts(Some(Falt::Is), 1.));
+        assert!(!Lava.conducts(None, 1.));
+    }
+
     #[test]
     fn brand_gor_skada_och_slocknar() {
         let mut s = t();

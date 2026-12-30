@@ -414,8 +414,17 @@ pub fn jordbygd(p: Vec2) -> usize {
     bygd(p + p.perp() * (v / 2688.))
 }
 
-pub(super) fn mark(p: Vec2, h: f32) -> Mark {
-    match jordbygd(p) {
+pub(super) fn mark(p: Vec2, h: f32, ny: f32) -> Mark {
+    let district = jordbygd(p);
+    if matches!(district, 1 | 9) && let Some(m) = super::soil::fen(p, h, ny) { return m; }
+    if h < 1.5 { return Mark::Sand; }
+    match district {
+        // The clay pits, exposed glass faces and volcanic cuts follow the
+        // same veins that miners reach in the galleries below.
+        5 | 6 | 10 if h > 8. && super::soil::vein(p,h) => Mark::Mineral,
+        2 | 4 | 5 | 10 | 11 if ny < 0.9 => Mark::Grus,
+        // Root beds leave broad strips of soil across the pasture.
+        8 if ny > 0.93 && brus(p.x/41., p.y/19.) > 0.62 => Mark::Jord,
         0 => Mark::Sno,
         1 | 9 => Mark::Moss,
         2 | 10 if h > 25. => Mark::Sten,

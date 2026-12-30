@@ -142,6 +142,28 @@ impl Moln {
     pub fn linje(&mut self, a: Vec3, b: Vec3, farg: u32) { let n = (a.distance(b) * 3.0) as usize; for i in 0..n.min(120) { let j = self.sp(0.12); self.ny(P { pos: a.lerp(b, i as f32 / n as f32) + j, fart: j, t: 0.0, liv: 0.35, r0: 0.34, r1: 0.05, farg: c(farg, 0.95), form: 0.0, lyft: 0.0, broms: 0.0, ljus: true }); } }
     pub fn stoft(&mut self, p: Vec3, farg: u32, r: f32) { let q = p + self.sp(r); let f = self.sp(0.35); let l = self.s.mellan(2.5, 5.0); self.ny(P { pos: q, fart: f, t: 0.0, liv: l, r0: 0.05, r1: 0.05, farg: c(farg, 0.9), form: 7.0, lyft: 0.02, broms: 0.0, ljus: true }); }
     pub fn uppvind(&mut self, p: Vec3, r: f32, styrka: f32) { let a = self.s.f() * 6.28; let d = self.s.mellan(0.3, r); let l = self.s.mellan(0.8, 1.6); self.ny(P { pos: p + vec3(a.cos() * d, 0.2, a.sin() * d), fart: vec3(-a.sin() * 1.6, styrka, a.cos() * 1.6), t: 0.0, liv: l, r0: 0.35, r1: 0.6, farg: c(0xe8fff8, 0.3), form: 8.0, lyft: 0.0, broms: 0.0, ljus: false }); }
+    pub fn splash(&mut self, at: Vec3, colour: u32, count: usize) {
+        for _ in 0..count {
+            let v = self.sp(1.3).with_y(self.s.mellan(0.9, 1.8));
+            self.ny(P { pos: at + Vec3::Y * 0.05, fart: v, t: 0., liv: 2.*v.y/10.,
+                r0: 0.061, r1: 0.033, farg: c(colour, 0.84), form: 4., lyft: -10.,
+                broms: 0., ljus: false });
+        }
+    }
+
+    /// Keep a full-strength shower below 100 active streaks and leave
+    /// the remaining capacity for held tools and encounter effects.
+    pub fn shower(&mut self, origin: Vec3, wind: Vec3, rate: f32, dt: f32) {
+        let available = (self.tak / 2).saturating_sub(self.p.len());
+        let count = (rate * 160. * dt.min(0.1) + self.s.f()) as usize;
+        for _ in 0..count.min(available) {
+            let offset = self.sp(6.).with_y(self.s.mellan(4., 7.));
+            let v = (wind * 0.18).with_y(-self.s.mellan(12., 16.));
+            self.ny(P { pos: origin + offset, fart: v, t: 0., liv: -offset.y/v.y,
+                r0: 0.090, r1: 0.055, farg: c(0xbadce9, 0.58), form: 9., lyft: 0.,
+                broms: 0., ljus: false });
+        }
+    }
     pub fn damm(&mut self, p: Vec3, farg: u32) { let f = self.sp(0.7) + Vec3::Y * 0.6; self.ny(P { pos: p, fart: f, t: 0.0, liv: 0.55, r0: 0.12, r1: 0.42, farg: c(farg, 0.4), form: 2.0, lyft: 0.0, broms: 1.5, ljus: false }); }
     pub fn steg(&mut self, dt: f32, vind: Vec3) { for p in &mut self.p { p.t += dt; p.fart.y += p.lyft * dt; let b = (1.0 - p.broms * dt).max(0.0); p.fart *= b; if p.form == 2.0 || p.form == 1.0 || p.form == 7.0 { p.fart += vind * dt * 1.4; } p.pos += p.fart * dt; } self.p.retain(|p| p.t < p.liv); self.banor(dt); }
 }
@@ -149,6 +171,22 @@ impl Moln {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn showers_leave_room_for_tool_effects_and_stop_when_sheltered() {
+        let mut pool = Moln::default();
+        for _ in 0..240 {
+            pool.shower(Vec3::ZERO, Vec3::X, 1., 1./60.);
+            pool.steg(1./60., Vec3::ZERO);
+            assert!(pool.p.len() < 100);
+        }
+        assert!(!pool.p.is_empty());
+        pool.shower(Vec3::ZERO, Vec3::X, 0., 1.);
+        pool.steg(0.65, Vec3::ZERO);
+        assert!(pool.p.is_empty());
+        pool.splash(Vec3::ZERO, 0x935e46, 3);
+        assert!(pool.p.iter().all(|p| !p.ljus && p.fart.y > 0. && p.lyft < 0.));
+    }
 
     #[test]
     fn sparks_clear_the_hanging_pot_and_stay_inside_the_thermal() {

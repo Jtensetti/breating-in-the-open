@@ -14,6 +14,11 @@ void fragment() {
         vec3 relief = normalize(n * vec3(1.65, 1.0, 1.65));
         float light = max(dot(relief, normalize(vec3(-0.74, 0.62, 0.25))), 0.0);
         vec3 rgb = COLOR.rgb * mix(vec3(0.57, 0.64, 0.73), vec3(1.26, 1.21, 1.15), light);
+        // Keep mineral veins and clay distinct even where cargo has worn
+        // a light streak over the bed. The grey survey shows only grade.
+        vec2 material = smoothstep(vec2(0.72), vec2(0.96), vec2((UV.x - UV.y)*0.70710678, -UV.x));
+        rgb = mix(rgb, vec3(0.39, 0.74, 0.68), 0.25 * material.x);
+        rgb = mix(rgb, vec3(0.47, 0.28, 0.21), 0.28 * material.y);
         // Fade the last streamed tiles into the neutral horizon.
         float distance_fade = smoothstep(165.0, 970.0, length(VERTEX));
         rgb = mix(rgb, vec3(0.83, 0.86, 0.88), distance_fade * 0.95);

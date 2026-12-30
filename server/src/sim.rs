@@ -5,6 +5,7 @@
 mod moten;
 mod riding;
 mod quays;
+mod ground;
 use karna::mote::{Mote, Order, Nytt, SLAPPER};
 use crate::ipc::{Bas, Cell, Op};
 use crate::innehall::firebox;
@@ -51,7 +52,7 @@ impl Varelse {
 pub type Faltlager = (u32, u8);
 pub type Faltdelta = (Faltlager, i32, i32, Option<(Falt, f32)>, Option<Part>);
 pub fn faltlager(rum: u32, p: Vec3) -> Faltlager {
-    (rum, if rum != 0 { 0 } else if ar_under(p.y) { 1 } else if p.y > 150. { 2 } else { 0 })
+    (rum, if rum != 0 { 0 } else if ar_under(p.y) { 1 } else if kropp::ground::sky_field(p) { 2 } else { 0 })
 }
 pub fn lager(rum: u32, p: Vec3) -> Lager { (rum, rum == 0 && ar_under(p.y)) }
 
@@ -283,8 +284,8 @@ impl Sim {
             let (x, z) = (cx + i, cz + j);
             let q = vec3((x as f32 + 0.5) * RUTA, p.y, (z as f32 + 0.5) * RUTA);
             if l.1 == 2 && o_hojd(q).is_none() { continue; }
-            let m = self.med(rum, q, |o| o.marktyp(q));
-            let nu = self.falt.get(&(l.0, l.1, x, z)).map(|f| f.f);
+            let stored = self.falt.get(&(l.0, l.1, x, z)).map(|f| f.f);
+            let (m, nu) = self.impact_surface(rum, if i == 0 && j == 0 { p } else { q }, stored, el);
             if let Some(ny) = paverka_mark(m, nu, el) {
                 // Credit belongs to the player whose tool changed the surface.
                 // Neither a passing wildfire nor steam from a hot spring counts.
@@ -331,6 +332,12 @@ impl Sim {
                 2 => { let Some(y) = o_yta(px, pz) else { continue }; y },
                 _ => 5.,
             }, pz);
+            // A downpour interrupts combustion. Rain-soaked char supplies
+            // neither a flaskful of water nor a free healing plume.
+            if self.rain_suppresses(k.0, p) {
+                self.satt_falt((k.0, k.1), k.2, k.3, Some((Falt::Kol, 40.)), av);
+                continue;
+            }
             let v = if k.0 == 0 { vind(p, tid) } else { Vec2::ZERO };
             let (dx, dz) = [(1, 0), (-1, 0), (0, 1), (0, -1)][self.slump.n(4)];
             let chans = 0.16 + 0.3 * v.dot(vec2(dx as f32, dz as f32)).max(-0.4);
@@ -339,7 +346,10 @@ impl Sim {
             let q = vec3((x as f32 + 0.5) * RUTA, p.y, (z as f32 + 0.5) * RUTA);
             if k.1 == 2 && o_hojd(q).is_none() { continue; }
             if self.falt.contains_key(&(k.0, k.1, x, z)) { continue; }
-            if self.med(k.0, q, |o| o.marktyp(q)).brinner() { self.satt_falt((k.0, k.1), x, z, Some((Falt::Eld, 6.0)), av); }
+            let (bed, film) = self.impact_surface(k.0, q, None, El::Eld);
+            if let Some(Some(fire @ (Falt::Eld, _))) = paverka_mark(bed, film, El::Eld) {
+                self.satt_falt((k.0, k.1), x, z, Some(fire), av);
+            }
         }
         self.maintain_doors();
     }
@@ -1346,7 +1356,9 @@ impl Sim {
         }
         if u.pos.y < mark.max(vat) + 0.15 || vagg.is_some() || u.kvar <= 0.0 {
             let nara = u.pos.y - mark.max(vat) < if u.fien || u.el == Some(El::Luft) { 3.5 } else { 0.3 };
-            if let (Some(el), true) = (u.el, nara && (!u.fien || el_tander(u.el)))
+            if nara && !u.fien && u.el == Some(El::Blixt) && vagg.is_none() {
+                self.discharge(u);
+            } else if let (Some(el), true) = (u.el, nara && (!u.fien || el_tander(u.el)))
                 && let Some(spar) = self.element_pa_mark(u.rum, u.pos, el, 0, u.part, u.lakning)
                 && u.sort == Sort::Spelare && !u.fien {
                 self.op.push(Op::Minne { id: u.av, spar });

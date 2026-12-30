@@ -74,14 +74,76 @@ pub fn dust(ground: Mark) -> Option<u32> {
         Mark::Sand => Some(0xe9c084),
         Mark::Sno => Some(0xd5ecfb),
         Mark::Aska => Some(0x9d8b81),
+        Mark::Jord => Some(0xa87251),
+        Mark::Grus => Some(0xb09d89),
         Mark::Gras | Mark::Ljung => Some(0xbfab78),
         _ => None,
     }
 }
 
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub enum Disturbance {
+    None,
+    Dust(u32),
+    Spray(u32),
+}
+
+/// The tread comes from the bed. The surface film determines whether the
+/// heel lifts dust, shakes off drops, or skates on solid ice.
+pub fn step(m: Mark, field: Option<karna::kemi::Falt>, rain: f32) -> (&'static str, Disturbance) {
+    use karna::kemi::{Falt, Mark::*};
+    use karna::kropp::ground::wetness;
+    if field == Some(Falt::Is) {
+        return ("step_ice", Disturbance::None);
+    }
+    let wet = wetness(m, field, rain) > 0.52;
+    let sound = match m {
+        Lera => "step_mud",
+        Jord if wet => "step_mud",
+        Jord => "steg",
+        Torv => "step_peat",
+        Sten => "step_stone",
+        Grus => "step_gravel",
+        Gras | Ljung | Moss => "step_grass",
+        Sand => "step_sand",
+        Mineral => "step_ore",
+        Tra => "step_plank",
+        Vatten => "step_wade",
+        Sno => "step_snow",
+        Aska => "step_sand",
+        Lava => "steg",
+    };
+    let trail = if wet {
+        Disturbance::Spray(match m {
+            Torv => 0x796249,
+            Jord | Lera => 0x935e46,
+            Sand => 0xc3aa78,
+            _ => 0x94cbd9,
+        })
+    } else {
+        dust(m).map_or(Disturbance::None, Disturbance::Dust)
+    };
+    (sound, trail)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn dry_beds_have_individual_steps_and_wet_beds_never_puff_dust() {
+        use karna::kemi::{Falt, Mark::*};
+        let mut sounds = std::collections::HashSet::new();
+        for m in [Sten, Lera, Jord, Sand, Grus, Gras, Torv, Mineral] {
+            let (sound, _) = step(m, None, 0.);
+            assert!(sounds.insert(sound) && crate::ljud::NAMN.contains(&sound));
+            assert!(matches!(step(m, None, 1.).1, Disturbance::Spray(_)));
+            assert_eq!(step(m, Some(Falt::Blott), 0.), step(m, None, 1.));
+            assert_eq!(step(m, Some(Falt::Is), 1.), ("step_ice", Disturbance::None));
+        }
+        assert_eq!(step(Jord, None, 1.).0, step(Lera, None, 0.).0);
+        assert!(matches!(step(Vatten, None, 0.).1, Disturbance::Spray(_)));
+    }
 
     #[test]
     fn longer_reach_and_quicker_beat_without_sliding_at_mid_stance() {

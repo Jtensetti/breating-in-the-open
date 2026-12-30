@@ -23,6 +23,7 @@ use std::collections::HashMap;
 use std::sync::OnceLock;
 
 pub struct Himmelo {
+    ground: Vec<Mark>,
     mitt: Vec3,
     p: Vec<Vec3>,
     n: Vec<Vec3>,
@@ -70,6 +71,8 @@ fn mesh(i: usize, far: bool) -> (Himmelo, usize) {
     } else {
         3 * SEGMENT * (2 * base_rings(OAR[i].3, far) - 1)
     };
+    // Appended walkways and bank props use their own colour.
+    island.ground.resize(island.p.len(), Mark::Tra);
     if !far {
         turf = highlands::refine(&mut island, i, turf);
     }
@@ -93,6 +96,7 @@ fn form(i: usize, fjarr: bool) -> Himmelo {
     let n = 1 + ringar * SEGMENT;
     let mut o = Himmelo {
         mitt: vec3(x, y, z),
+        ground: Vec::with_capacity(n),
         p: Vec::with_capacity(n),
         n: Vec::with_capacity(n),
         f: Vec::with_capacity(n),
@@ -120,7 +124,9 @@ fn form(i: usize, fjarr: bool) -> Himmelo {
             let q = dir * strandradie(i, dir) * (k as f32 / ringar as f32);
             o.p.push(vec3(q.x, 0.03 + o_relief(i, q), q.y));
             o.n.push(o_normal(i, q));
-            o.f.push(markfarg(o_marktyp(i, q), x + q.x, z + q.y));
+            let material = o_marktyp(i, q);
+            o.ground.push(material);
+            o.f.push(markfarg(material, x + q.x, z + q.y));
             if k > 0 {
                 let (a, b, c, d) = (
                     punkt(k - 1, j),
@@ -136,6 +142,7 @@ fn form(i: usize, fjarr: bool) -> Himmelo {
         }
     }
     cliffs::append(&mut o, i, fjarr);
+    o.ground.resize(o.p.len(), Mark::Sten);
     if !fjarr {
         o.gras = ang(i);
     }
@@ -192,8 +199,8 @@ impl Varldsvy {
         let p = o.mitt;
         // The turf and the cliff share one static mesh, material and bound.
         let mut m = MeshInstance3D::new_alloc();
-        m.set_mesh(&rita::yta_med_stig(
-            &o.p, Some(&o.n), &o.f, Some(&o.ix), o.trail.as_deref(),
+        m.set_mesh(&rita::terrain(
+            &o.p, Some(&o.n), &o.f, Some(&o.ix), o.trail.as_deref(), Some(&o.ground),
         ));
         m.set_material_override(self.mark_mat.as_ref().unwrap());
         m.set_layer_mask(1 | (1 << 17));
@@ -236,6 +243,20 @@ impl Varldsvy {
 mod prov {
     use super::*;
     use crate::modeller;
+    #[test]
+    fn spring_shores_carry_the_deposits_of_the_playable_banks() {
+        for island in [0,19,23,48,84,111,147] {
+            for far in [false,true] {
+                let (o, turf) = mesh(island, far);
+                assert_eq!(o.p.len(), o.ground.len());
+                for &k in o.ix[..turf].iter().step_by(13) {
+                    let p = o.p[k as usize];
+                    assert_eq!(o.ground[k as usize], o_marktyp(island, vec2(p.x,p.z)));
+                }
+            }
+        }
+    }
+
     #[test]
     fn vardagsmark_och_fjarrvy_foljer_klippan() {
         for i in 0..OAR.len() {

@@ -127,6 +127,34 @@ pub fn ground(p: Vec2, h: f32, ny: f32) -> (Mark, u32) {
         return (Mark::Sten, colour(rock * 0.80));
     }
 
+    // Follow the folded seam where an exposed band carries conductive
+    // mineral inclusions. Water drains to the deeper, flatter silt beds.
+    // The hauled road and the swept turn have final say over these deposits.
+    if home > 0.5 {
+        // Keep windblown ash intact on the hot raised rim. At the
+        // bottom of a cut the mineral stratum can show through it.
+        let exposed = mark == Mark::Sten || exposure < -0.25;
+        mark = if exposed && band > 0.82 && (w.x + w.z) > 0.62 && grains < 0.67 {
+            Mark::Mineral
+        } else if ny < 0.88 {
+            Mark::Grus
+        } else if w.w > 0.56 && ny > 0.95 && low > 0.36 {
+            // Only the deepest hollows (at least half a rib below the
+            // grade) can be waterlogged enough to break up the turf.
+            if damp > 0.81 && exposure < -0.5 {
+                Mark::Lera
+            } else if damp > 0.73 && grains > 0.60 {
+                Mark::Torv
+            } else if damp < 0.62 {
+                Mark::Jord
+            } else {
+                mark
+            }
+        } else {
+            mark
+        };
+    }
+
     // Only the worn lanes and turning areas are swept clear. Keep the
     // junction bare so the inspection branch and trunk do not merge.
     let mut wear = 0.12;
@@ -150,9 +178,15 @@ pub fn ground(p: Vec2, h: f32, ny: f32) -> (Mark, u32) {
             };
         }
     }
-    if mark == Mark::Moss {
-        rock = rock.lerp(vec3(43., 126., 101.), mjuk(0.44, 0.89, damp) * 0.85);
-    }
+    rock = match mark {
+        Mark::Mineral => rock.lerp(vec3(89., 191., 166.), band * 0.82),
+        Mark::Grus => rock.lerp(vec3(142., 131., 124.), 0.45),
+        Mark::Lera => rock.lerp(vec3(108., 71., 53.), 0.74),
+        Mark::Torv => rock.lerp(vec3(66., 51., 39.), 0.75),
+        Mark::Jord => rock.lerp(vec3(138., 90., 59.), 0.69),
+        Mark::Moss => rock.lerp(vec3(43., 126., 101.), mjuk(0.44, 0.89, damp) * 0.85),
+        _ => rock,
+    };
     (mark, colour(rock))
 }
 

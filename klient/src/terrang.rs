@@ -13,7 +13,7 @@ pub const RUTA: f32 = 128.0;
 pub type Nyckel = (bool, i32, i32);
 #[derive(Clone, Copy)]
 pub struct Order { pub nyckel: Nyckel, pub lod: u8 }
-pub struct Klar { pub nyckel: Nyckel, pub lod: u8, pub p: Vec<Vec3>, pub n: Vec<Vec3>, pub f: Vec<[f32; 4]>, pub trail: Option<Vec<f32>>, pub ix: Vec<i32>, pub vp: Vec<Vec3>, pub vf: Vec<[f32; 4]>, pub gras: Vec<Vec<(Vec3, [f32; 4], f32)>>, pub obj: Vec<Obj>, pub oar: Vec<crate::skargard::Himmelo> }
+pub struct Klar { land_indices: usize, pub ground: Vec<Mark>, pub nyckel: Nyckel, pub lod: u8, pub p: Vec<Vec3>, pub n: Vec<Vec3>, pub f: Vec<[f32; 4]>, pub trail: Option<Vec<f32>>, pub ix: Vec<i32>, pub vp: Vec<Vec3>, pub vf: Vec<[f32; 4]>, pub gras: Vec<Vec<(Vec3, [f32; 4], f32)>>, pub obj: Vec<Obj>, pub oar: Vec<crate::skargard::Himmelo> }
 
 pub fn markfarg(m: Mark, x: f32, z: f32) -> [f32; 4] {
     let v = brus(x * 0.013 + 7.0, z * 0.013); let w = brus(x * 0.09, z * 0.09 + 40.0);
@@ -29,6 +29,11 @@ pub fn markfarg(m: Mark, x: f32, z: f32) -> [f32; 4] {
         Mark::Lava => [1.0, 0.36, 0.08, 1.0],
         Mark::Moss => bl(0x35605a, 0x4d4a78, mjuk(0.3, 0.7, v)),
         Mark::Tra => bl(0x8a5f3c, 0x7a5234, v),
+        Mark::Lera => bl(0x67463a, 0x976956, w),
+        Mark::Jord => bl(0x98603f, 0xc98d5c, v),
+        Mark::Grus => bl(0x897d72, 0xc1b4a1, w),
+        Mark::Torv => bl(0x3e382e, 0x716344, mjuk(0.24, 0.8, v)),
+        Mark::Mineral => bl(0x557178, 0x98b9ad, w),
     };
     for c in &mut f[..3] { *c *= 0.93 + w * 0.14; }
     f
@@ -189,7 +194,7 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
     let h: Vec<f32> = (0..w * w).map(|i| hit(under, ox + ((i % w) as f32 - 1.0) * steg, oz + ((i / w) as f32 - 1.0) * steg)).collect();
     let hh = |i: usize, j: usize| h[(j + 1) * w + i + 1];
     let k = n + 1;
-    let mut r = Klar { nyckel: o.nyckel, lod: o.lod, p: Vec::with_capacity(k * k), n: vec![], f: vec![], trail: None, ix: Vec::with_capacity(n * n * 6), vp: vec![], vf: vec![], gras: vec![], obj: vec![], oar: crate::skargard::bygg(o) };
+    let mut r = Klar { land_indices: 0, ground: Vec::new(), nyckel: o.nyckel, lod: o.lod, p: Vec::with_capacity(k * k), n: vec![], f: vec![], trail: None, ix: Vec::with_capacity(n * n * 6), vp: vec![], vf: vec![], gras: vec![], obj: vec![], oar: crate::skargard::bygg(o) };
     let mut marker = vec![Mark::Sten; k * k];
     let mut vagar = vec![f32::INFINITY; k * k];
     let mut understory=vec![None;k*k];
@@ -204,7 +209,8 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
         let m = if let Some((material,_)) = deep { material }
             else if let Some(bed) = reach { bed.material }
             else if let Some(a)=apron.filter(|a| a.wear(p)>0.12) { a.material() }
-            else if under && inkwell::plane(vec2(x,z)).is_some_and(|level| y < level) { Mark::Vatten } else if under { if no.y < 0.72 { Mark::Sten } else if brus(x * 0.03, z * 0.03) > 0.5 { Mark::Moss } else { Mark::Aska } } else { mark_typ(x, z, y, no.y) };
+            else if under { under_mark(p, y, no.y) }
+            else { mark_typ(x, z, y, no.y) };
         marker[j * k + i] = m;
         let mut f = jordfarg(under, m, x, z);
         if let Some((_,pigment)) = deep {
@@ -278,6 +284,7 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
         if !under && (vec2(ox + (i as f32 + 0.5) * steg, oz + (j as f32 + 0.5) * steg)).length() < GAP_R - 1.0 { continue; } // The Gap has its own cover
         r.ix.extend([a, b, c, d, c, b]);
     } }
+    r.land_indices = r.ix.len();
     // A skirt hides cracks between levels of detail.
     for s in 0..4 {
         let v0 = r.p.len() as i32;
@@ -288,6 +295,7 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
                 let wear = weights[q];
                 weights[r.p.len()..r.p.len()+2].fill(wear);
             }
+            marker.extend([marker[q]; 2]);
             r.p.extend([p, p - Vec3::Y * steg]); r.n.extend([no, no]); r.f.extend([f, f]);
         }
         for i in 0..n as i32 {
@@ -368,6 +376,9 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
         } }
         r.gras.push(g);
     } } }
+    // The foreshore glass has no footfall texture of its own.
+    marker.resize(r.p.len(), Mark::Tra);
+    r.ground = marker;
     // Distant tiles carry relief and islands only. Avoid materialising 16
     // collision chunks per tile just to look for home-chart objects.
     if under { passages::relay_marks(vec2(ox,oz), RUTA, |o| r.obj.push(o)); }
@@ -375,12 +386,40 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
     for cz in 0..4 { for cx in 0..4 { r.obj.extend(varld.bit(under, tx * 4 + cx, tz * 4 + cz).obj.iter().filter(|obj| o.lod==0 || !matches!(obj.sort,Objekt::Rush|Objekt::Litter)).copied()); } }
     r
 }
+// Colour follows the smoothed terrain, but the grit and wet sheen underfoot
+// belong to a two-metre contact cell. Split only the UVs at a change of bed.
+// This keeps collider triangles, normals, seam heights and trail wear intact.
+// Run after terrain generation, including the glass and skirt geometry.
+fn render_tile(order: Order, world: &Varld) -> Klar {
+    let mut tile = bygg(order, world);
+    if order.lod != 0 { return tile; }
+    let mut duplicates = std::collections::HashMap::new();
+    for cell in tile.ix[..tile.land_indices].chunks_exact_mut(6) {
+        let origin = tile.p[cell[0] as usize];
+        let bed = world.mark(origin.x + 1., origin.z + 1., tile.nyckel.0);
+        for index in cell {
+            let k = *index as usize;
+            if tile.ground[k] == bed { continue; }
+            *index = *duplicates.entry((k, bed as u8)).or_insert_with(|| {
+                let copy = tile.p.len() as i32;
+                tile.p.push(tile.p[k]);
+                tile.n.push(tile.n[k]);
+                tile.f.push(tile.f[k]);
+                tile.ground.push(bed);
+                if let Some(trail) = &mut tile.trail { trail.push(trail[k]); }
+                copy
+            });
+        }
+    }
+    tile
+}
+
 pub struct Fabrik { pub order: Sender<Order>, pub klara: Receiver<Klar>, pub vantar: usize }
 impl Fabrik {
     pub fn ny(tradar: usize) -> Self {
         let (order, ro) = channel::<Order>(); let (tk, klara) = channel();
         let ro = Arc::new(Mutex::new(ro));
-        for _ in 0..tradar { let (ro, tk) = (ro.clone(), tk.clone()); std::thread::spawn(move || { let v = Varld::ny(); loop { let o = { ro.lock().unwrap().recv() }; let Ok(o) = o else { break }; let k = bygg(o, &v); if v.antal_bitar() > 400 { v.glom(Vec3::new(0.0, 1e9, 0.0), 0.0); } if tk.send(k).is_err() { break; } } }); }
+        for _ in 0..tradar { let (ro, tk) = (ro.clone(), tk.clone()); std::thread::spawn(move || { let v = Varld::ny(); loop { let o = { ro.lock().unwrap().recv() }; let Ok(o) = o else { break }; let k = render_tile(o, &v); if v.antal_bitar() > 400 { v.glom(Vec3::new(0.0, 1e9, 0.0), 0.0); } if tk.send(k).is_err() { break; } } }); }
         Fabrik { order, klara, vantar: 0 }
     }
 }
@@ -575,6 +614,38 @@ mod yttre_prov {
     }
 }
 
+
+#[test]
+fn the_contact_mesh_tracks_eight_beds_and_both_depths() {
+    use Mark::*;
+    let world = Varld::ny();
+    let mut seen = [false; 15];
+    for (x,z,under) in [
+        (-71,-71,false), (-641,-71,false), (-633,-71,false), (-593,-39,false),
+        (49,-641,false), (1023,-63,false), (-2063,-71,false),
+        (-71,-71,true), (-18031,-85071,true), (-385521,-98421,true),
+        (12961,103065,false), (-95927,-13999,false),
+    ] {
+        let key = (under, (x as f32/RUTA).floor() as i32, (z as f32/RUTA).floor() as i32);
+        let tile = render_tile(Order {nyckel: key, lod:0}, &world);
+        assert_eq!(tile.ground.len(), tile.p.len());
+        assert_eq!(tile.ground.len(), tile.f.len());
+        let ordinary = 65 * 65 + 8 * 65;
+        println!("Contact mesh {key:?}: {} standard vertices, {} additional", ordinary, tile.p.len() - ordinary);
+        let mut contacts = 0;
+        for face in tile.ix[..tile.land_indices].chunks_exact(6) {
+            let p = tile.p[face[0] as usize];
+            let m = world.mark(p.x + 1., p.z + 1., under);
+            assert!(face.iter().all(|&i| tile.ground[i as usize] == m), "{p:?} {m:?}");
+            if !under { seen[m as usize] = true; }
+            contacts += 1;
+        }
+        assert!(contacts > 3500);
+    }
+    for bed in [Sten, Lera, Jord, Sand, Grus, Gras, Torv, Mineral] {
+        assert!(seen[bed as usize], "{bed:?}");
+    }
+}
 
 #[test]
 fn split_quay_trail_crosses_the_tile_seam_without_marking_the_cave() {

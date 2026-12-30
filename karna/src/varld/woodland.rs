@@ -14,6 +14,9 @@ pub enum Stand {
 use Stand::*;
 
 pub fn survey(p: Vec2, y: f32, m: Mark) -> Option<Stand> {
+    if matches!(m, Mark::Torv | Mark::Lera) && (0.0..7.).contains(&y) {
+        return Some(Bog);
+    }
     // The woodland survey of the home islands ends at the sea.
     // On the far chart only low western peat changes the animal's gait.
     if p.abs().max_element() > super::LOCAL_HALF {
@@ -24,7 +27,7 @@ pub fn survey(p: Vec2, y: f32, m: Mark) -> Option<Stand> {
         || y < 0.
         || !matches!(
             m,
-            Mark::Gras | Mark::Ljung | Mark::Sno | Mark::Moss | Mark::Sand
+            Mark::Gras | Mark::Jord | Mark::Ljung | Mark::Sno | Mark::Moss | Mark::Sand
         )
     {
         return None;

@@ -99,7 +99,7 @@ pub struct Varldsvy {
     skyline: horizon::Skyline,
     #[export] rackvidd: f32,
     grupper: HashMap<u32, Grupp>, obj_mesh: HashMap<(u8, u8), Gd<ArrayMesh>>, visade: HashMap<u64, Visad>, moln: Moln, partiklar: Option<(Grupp, Grupp)>, lampor: Vec<Gd<OmniLight3D>>,
-    varning: Option<Gd<MeshInstance3D>>, faltyta: Option<Gd<MeshInstance3D>>, isyta: Option<Gd<MeshInstance3D>>, falt_sum: u64, rumsrot: Option<Gd<Node3D>>, rumsmall: i32, vaggar: Vec<(Gd<Node3D>, i32, i32, f32)>, statiska: Vec<Gd<Node3D>>,
+    varning: Option<Gd<MeshInstance3D>>, faltyta: Option<Gd<MeshInstance3D>>, isyta: Option<Gd<MeshInstance3D>>, falt_sum: u64, rainfall: f32, rumsrot: Option<Gd<Node3D>>, rumsmall: i32, vaggar: Vec<(Gd<Node3D>, i32, i32, f32)>, statiska: Vec<Gd<Node3D>>,
     ack: f32, forra: Vec3, nu: Vec3, mjukfel: Vec3, jag: JagLage, sista_yaw: f32, hander: VarArray, mer_json: GString, varld_json: GString, mer_ny: bool, varld_ny: bool, varld_forra: Option<VarldMer>,
     hjarna: Option<Hjarna>, tid: f32, steg_ljud: f32, antal_figurer: i32, sista_ind: Indata, forra_lage: Lage,
 }
@@ -110,7 +110,7 @@ fn json_heltal(v: serde_json::Value) -> serde_json::Value { use serde_json::Valu
 impl INode3D for Varldsvy {
     fn init(base: Base<Node3D>) -> Self {
         Varldsvy { base, s: None, skyline: Default::default(), varld: Rc::new(Varld::ny()), fabrik: None, brickor: HashMap::new(), bestallda: HashMap::new(), removed: Default::default(), mark_mat: None, vatten_mat: None, spring_mat: None, gras_mat: None, figur_mat: None, moln_mat: None, ljus_mat: None, varning_mat: None, is_mat: None, gras_mesh: None, kvalitet: 1, sjal: 0, calling: -1, craft: -1, pibble_steg: None, rackvidd: 1700.0,
-            grupper: HashMap::new(), obj_mesh: HashMap::new(), visade: HashMap::new(), moln: Moln::default(), partiklar: None, lampor: vec![], varning: None, faltyta: None, isyta: None, falt_sum: 0, rumsrot: None, rumsmall: -1, vaggar: vec![], statiska: vec![],
+            grupper: HashMap::new(), obj_mesh: HashMap::new(), visade: HashMap::new(), moln: Moln::default(), partiklar: None, lampor: vec![], varning: None, faltyta: None, isyta: None, falt_sum: 0, rainfall: 0., rumsrot: None, rumsmall: -1, vaggar: vec![], statiska: vec![],
             ack: 0.0, forra: START, nu: START, mjukfel: Vec3::ZERO, jag: Default::default(), sista_yaw: 0.0, hander: VarArray::new(), mer_json: GString::new(), varld_json: GString::new(), mer_ny: false, varld_ny: false, varld_forra: None, hjarna: None, tid: 0.0, steg_ljud: 0.0, antal_figurer: 0, sista_ind: Default::default(), forra_lage: Lage::Mark }
     }
     fn ready(&mut self) {
@@ -434,7 +434,15 @@ impl Varldsvy {
         for g in self.grupper.values_mut() { g.skicka(); }
     }
     #[func] fn region_vid(&self, p: Vector3) -> i32 { if p.y > 125.0 || ar_under(p.y) { return -1; } region_vid(vec2(p.x, p.z)).map_or(-1, |r| r as i32) }
-    #[func] fn marktyp(&self) -> i32 { let Some(s) = &self.s else { return 0 }; match &s.rum { Rum::Instans(i) => i.mark(self.nu.x, self.nu.z) as i32, _ => self.varld.mark(self.nu.x, self.nu.z, ar_under(self.nu.y)) as i32 } }
+    #[func] fn ground_film(&self) -> Vector3 {
+        use karna::kropp::ground::wetness;
+        let film = |m| wetness(m, None, self.rainfall);
+        Vector3::new(film(Mark::Sten), film(Mark::Jord), film(Mark::Grus))
+    }
+    #[func] fn marktyp(&self) -> i32 {
+        let Some(s) = &self.s else { return 0 };
+        s.omgivning(&[], &|_,_| None, &|_| false).marktyp(self.nu) as i32
+    }
     #[func] fn uppvind(&self) -> f32 { let Some(s) = &self.s else { return 0.0 }; let f = |x: i32, z: i32| s.falt.get(&(x, z)).copied(); let b = |_: u32| false; s.omgivning(&[], &f, &b).uppvind(self.nu) }
 }
 
@@ -486,6 +494,10 @@ impl Varldsvy {
                 match vad { Handelse::Anga => for _ in 0..14 { self.moln.anga(p, 1.2); }, Handelse::Fryst | Handelse::Kyla => self.moln.small(m, 0xcff4ff, 22, 4.5, 3.0, 0.17), Handelse::Kross => { self.moln.small(m, 0xdff8ff, 46, 11.0, 3.0, 0.24); } Handelse::Kedja | Handelse::Stot => { self.moln.small(m, 0xd8b4ff, 20, 8.0, 5.0, 0.3); if jag || id != 0 { let q = m + vec3(0.0, 5.0, 0.0); self.moln.linje(q, m, 0xd8b4ff); } } Handelse::Blot => self.moln.small(m, 0x6fcaf0, 16, 5.0, 4.0, 0.13), Handelse::Brand => for _ in 0..10 { self.moln.eld(m, 0.5); }, _ => {} }
                 self.ljud(match vad { Handelse::Kross => "kross", Handelse::Fryst => "frys", Handelse::Kedja | Handelse::Stot => "blixt", Handelse::Anga => "anga", Handelse::Knuff => "knuff", _ if skada == 0 => "dov", _ if kritisk => "tung", _ => "traff" }, p);
                 self.hand(vdict! { "typ" => "traff", "pos" => v3(p + Vec3::Y * (h + 0.2)), "skada" => skada as i32, "vad" => vad as i32, "kritisk" => kritisk, "jag" => jag });
+            }
+            Hande::Small { pos, vad: Handelse::Kedja } => {
+                self.moln.small(pos + Vec3::Y * 0.09, 0x98a8ff, 11, 2.3, 5., 0.1);
+                self.ljud("ore_arc", pos);
             }
             Hande::Small { pos, vad } => { let f = match vad { Handelse::Bruten => 0x9affea, Handelse::Kross => 0xdff8ff, _ => 0xd8c8b0 }; self.moln.small(pos, f, 60, 13.0, if vad == Handelse::Bruten { 0.0 } else { 2.0 }, 0.3); self.moln.ring(pos - Vec3::Y, 6.0, f); self.ljud(if vad == Handelse::Bruten { "bruten" } else { "fall" }, pos); }
             Hande::Ring { pos, r } => { self.moln.ring(pos, r, 0xd8c8b0); self.ljud("ring", pos); }
@@ -582,7 +594,7 @@ impl Varldsvy {
     }
     fn bricka(&mut self, k: terrang::Klar) {
         let mut rot = Node3D::new_alloc();
-        let mut m = MeshInstance3D::new_alloc(); m.set_mesh(&rita::yta_med_stig(&k.p, Some(&k.n), &k.f, Some(&k.ix), k.trail.as_deref())); m.set_material_override(self.mark_mat.as_ref().unwrap());
+        let mut m = MeshInstance3D::new_alloc(); m.set_mesh(&rita::terrain(&k.p, Some(&k.n), &k.f, Some(&k.ix), k.trail.as_deref(), Some(&k.ground))); m.set_material_override(self.mark_mat.as_ref().unwrap());
         // The title camera can isolate the terrain without hiding gameplay objects.
         m.set_layer_mask(1 | if k.nyckel.0 { 1 << 18 } else { 1 << 16 });
         if k.lod > 0 { m.set_cast_shadows_setting(godot::classes::geometry_instance_3d::ShadowCastingSetting::OFF); } rot.add_child(&m);
@@ -815,6 +827,24 @@ impl Varldsvy {
         if lage == Lage::Glid && rider.is_none() { self.grupp(lod + 200).lagg(q, yaw, 1.0, farg, egen); }
         if lage == Lage::Surf { self.grupp(201).lagg(q, yaw, 1.0, farg, [0.0, 0.0, 200.0, 0.0]); }
     }
+    fn footfall(&mut self, s: &Session, at: Vec3, force: usize) {
+        let fields = |x, z| s.falt.get(&(x,z)).copied();
+        let removed = |id| s.borta.contains(&id);
+        let o = s.omgivning(&[], &fields, &removed);
+        let (sound, trail) = gait::step(o.marktyp(at), o.falt_vid(at.x, at.z), o.rain(at));
+        self.ljud(sound, at);
+        if self.kvalitet == 0 { return; }
+        match trail {
+            gait::Disturbance::Dust(colour) => {
+                for _ in 0..force { self.moln.damm(at, colour); }
+            }
+            gait::Disturbance::Spray(colour) => {
+                self.moln.splash(at.with_y(at.y.max(o.vatten(at))), colour, force.min(3) + 2);
+            }
+            gait::Disturbance::None => {}
+        }
+    }
+
     fn figurer(&mut self, s: &Session, dt: f32) {
         if let Some(m) = s.mote.as_ref() { self.motet(m, dt); }
         let mitt = self.min_pos(); let mut n = 0;
@@ -945,25 +975,21 @@ impl Varldsvy {
             let fl = if !dold && self.dra(s.mote.as_ref(), s.id, p, yaw) { 640. + fl % 64. } else { fl };
             if !dold { self.person(s.id, p, yaw, folk, dr, va, pose, fas, gang, fl, lage, j.rider, Some((self.sjal, self.calling, self.craft)), s.back.as_ref().is_some_and(|b| b.bar_sten(s.id)), Some((nr, fylld))); }
             if j.st.brand > 0.0 { self.moln.eld(p + Vec3::Y * 0.8, 0.3); }
-            // Fotsteg, landning och damm
-            if j.kropp.duns > 7.0 && self.forra_lage != Lage::Mark { self.ljud("landar", p); for _ in 0..8 { self.moln.damm(p, 0xc8b898); } }
+            // Landings and steps use the same material as the controller.
+            if j.kropp.duns > 7.0 && self.forra_lage != Lage::Mark { self.ljud("landar", p); self.footfall(s, p, 5); }
             if lage == Lage::Glid && self.forra_lage != Lage::Glid { self.ljud("vinge", p); }
             if lage == Lage::Mark && v > 1.0 {
                 if let Some(r) = j.rider.filter(|&r| gait::hoofed(r)) {
                     if let Some(hit) = gait::contact(r, yaw, fas, gang, cadence * dt) {
                         let at = p + hit.offset;
                         self.ljud(hit.sound, at);
-                        if self.kvalitet > 0 && hit.hind && v > 4.0 {
-                            let ground = s.omgivning(&[], &|_,_| None, &|_| false).marktyp(at);
-                            if let Some(colour) = gait::dust(ground) { self.moln.damm(at, colour); }
-                        }
+                        self.footfall(s, at, usize::from(hit.hind && v > 4.));
                     }
                 } else {
                     self.steg_ljud += cadence * dt;
                     if self.steg_ljud >= std::f32::consts::PI {
                         self.steg_ljud -= std::f32::consts::PI;
-                        self.ljud("steg", p);
-                        if v > 6.0 { self.moln.damm(p, 0xc8b898); }
+                        self.footfall(s, p, usize::from(v > 4.));
                     }
                 }
             }
@@ -995,16 +1021,18 @@ impl Varldsvy {
         if p.is_empty() { nod.set_visible(false); return; }
         nod.set_mesh(&rita::yta(&p, None, &c, None)); nod.set_visible(true);
     }
-    /// Is, våta fläckar och bränd mark.
+    /// Overlapping charts may carry the same cells at different heights.
     fn falten(&mut self, s: &Session) {
-        let sum = s.falt.iter().fold(s.falt.len() as u64, |a, (k, v)| a.wrapping_add((k.0 as u64).wrapping_mul(73856093) ^ (k.1 as u64).wrapping_mul(19349663) ^ (*v as u64 + 1).wrapping_mul(83492791)));
+        let pa_o = matches!(s.rum, Rum::Varld) && karna::kropp::ground::sky_field(self.nu);
+        let layer = if matches!(s.rum, Rum::Instans(_)) { 3u64 }
+            else if pa_o { 2 } else { u64::from(ar_under(self.nu.y)) };
+        let sum = s.falt.iter().fold((layer << 61) | s.falt.len() as u64, |a, (k, v)| a.wrapping_add((k.0 as u64).wrapping_mul(73856093) ^ (k.1 as u64).wrapping_mul(19349663) ^ (*v as u64 + 1).wrapping_mul(83492791)));
         if sum == self.falt_sum { return; } self.falt_sum = sum;
         let b = |_: u32| false; let f = |_: i32, _: i32| None; let o = s.omgivning(&[], &f, &b);
         let (mut p, mut c, mut ip, mut inn, mut ic) = (vec![], vec![], vec![], vec![], vec![]); let y0 = self.nu.y;
         for (&(x, z), &v) in &s.falt {
             let (x0, z0) = (x as f32 * RUTA, z as f32 * RUTA);
             let mut mitt = vec3(x0 + 1., y0, z0 + 1.);
-            let pa_o = y0 > 150. && matches!(s.rum, Rum::Varld);
             if pa_o { let Some(y) = o_yta(mitt.x, mitt.z) else { continue }; mitt.y = y; }
             let h = |dx: f32, dz: f32| {
                 let q = vec3(x0 + dx * RUTA, y0, z0 + dz * RUTA);
@@ -1053,12 +1081,21 @@ impl Varldsvy {
         }
         for (q, r) in &eldar { let d = q.distance(p); if d < 60.0 && self.moln.s.f() < dt * if d < 25.0 { 26.0 } else { 10.0 } { self.moln.eld(*q + Vec3::Y * 0.15, *r); } ljus.push((d, *q + Vec3::Y * 1.0, 0xff9a4a, 15.0)); }
         for (q, r, k) in vind { if q.distance(p) < 55.0 && self.moln.s.f() < dt * 22.0 { self.moln.uppvind(q, r, k); } }
+        let sky = !i_rum && karna::kropp::ground::sky_field(p);
         let rutor: Vec<((i32, i32), Falt)> = s.falt.iter().map(|x| (*x.0, *x.1)).collect(); let tat = (240.0 / rutor.len().max(1) as f32).min(1.0);
-        for ((x, z), v) in rutor { let m = vec3(x as f32 * RUTA + 1.0, p.y, z as f32 * RUTA + 1.0); let d = vec2(m.x - p.x, m.z - p.z).length(); if d > 65.0 || !matches!(v, Falt::Eld | Falt::Anga | Falt::Kvav) { continue; } let y = if p.y>150. && matches!(s.rum, Rum::Varld) { let Some(y)=o_yta(m.x,m.z) else {continue}; y } else {o.mark(m)}; let q = vec3(m.x, y.max(o.vatten(m)), m.z); let t = self.moln.s.f(); match v { Falt::Eld => { if t < dt * 22.0 * tat { self.moln.eld(q, 0.9); } ljus.push((d + 3.0, q + Vec3::Y, 0xff7a2a, 11.0)); } Falt::Anga => if t < dt * 7.0 * tat { self.moln.anga(q, 1.0); }, _ => if t < dt * 4.0 * tat { self.moln.kvav(q); } } }
+        for ((x, z), v) in rutor { let m = vec3(x as f32 * RUTA + 1.0, p.y, z as f32 * RUTA + 1.0); let d = vec2(m.x - p.x, m.z - p.z).length(); if d > 65.0 || !matches!(v, Falt::Eld | Falt::Anga | Falt::Kvav) { continue; } let y = if sky { let Some(y)=o_yta(m.x,m.z) else {continue}; y } else {o.mark(m)}; let q = vec3(m.x, y.max(o.vatten(m)), m.z); let t = self.moln.s.f(); match v { Falt::Eld => { if t < dt * 22.0 * tat { self.moln.eld(q, 0.9); } ljus.push((d + 3.0, q + Vec3::Y, 0xff7a2a, 11.0)); } Falt::Anga => if t < dt * 7.0 * tat { self.moln.anga(q, 1.0); }, _ => if t < dt * 4.0 * tat { self.moln.kvav(q); } } }
 
         ljus.sort_by(|a, b| a.0.total_cmp(&b.0));
         for (i, l) in self.lampor.iter_mut().enumerate() { match ljus.get(i) { Some(&(d, q, c, r)) if d < 60.0 => { let f = farg(c); l.set_visible(true); l.set_position(v3(q)); l.set_color(Color::from_rgb(f[0], f[1], f[2])); l.set_param(godot::classes::light_3d::Param::RANGE, r); l.set_param(godot::classes::light_3d::Param::ENERGY, (2.2 + (self.tid * 9.0 + i as f32 * 2.0).sin() * 0.25) * if i_rum || under { 1.4 } else { 1.0 }); } _ => l.set_visible(false) } }
-        // Svävande frön, aska, snö och sporer efter plats
+        // Use the exposed player position so the shower stops inside a mine
+        // or below a roof. The surface shader uses the same deposition rate.
+        self.rainfall = if s.har { o.rain(p) } else { 0. };
+        if self.rainfall > 0. && self.kvalitet > 0 {
+            let gust = karna::varld::vind(p, s.tid());
+            let heading = (p - kam).with_y(0.).normalize_or_zero();
+            self.moln.shower(p + heading * 2.5, vec3(gust.x, 0., gust.y), self.rainfall, dt);
+        }
+        // Windborne seeds, ash, snow and spores.
         let q = vec2(p.x, p.z); let w = pragel(q); let t = self.moln.s.f(); let nara = kam.lerp(p, 1.6);
         if !i_rum && t < dt * 9.0 { let c = if under { 0x9affd8 } else if w[0] > 0.4 { 0xff9a5a } else if w[2] > 0.4 { 0xffffff } else if w[3] > 0.4 { 0xe0b8ff } else { 0xfff4c0 }; self.moln.stoft(nara + Vec3::Y * 2.0, c, 13.0); if w[2] > 0.4 && !under { for _ in 0..5 { self.moln.stoft(nara + Vec3::Y * 4.0, 0xffffff, 15.0); } } } else if i_rum && t < dt * 5.0 { self.moln.stoft(p + Vec3::Y * 2.0, 0xe8dcc0, 9.0); }
         let _ = mjuk;

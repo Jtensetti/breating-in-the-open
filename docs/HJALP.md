@@ -107,6 +107,14 @@ You start with empty hands. Press **Tab** once to take out the hand bellows. Aim
 
 The four tools that can be filled hold three portions each from the start. A small patch on the ground gives one portion at most. The stream fills the bottle completely. You cannot fill it with steam. When you wake after falling in combat, or log in again, the containers are empty.
 
+## Read the ground
+
+Try stopping on the Merrowen bank. Pour a little water on the sand, step back and run across it again. Damp sand packs down under your boots. A few strides away, wet clay lets you slide much farther. Leave room before the edge. For a long ride in the rain, take the firm cart track across the fen. A heavy mount sinks deeper into the peat.
+
+Gravel dries quickly. Peat holds water long after the stones beside it have dried. Try embers on a dry patch of peat and on a soaked one. Watch for steam and check which way the wind blows before you light a fire.
+
+Follow the exposed mineral seam with your eye before you use the capacitor. A continuous seam or wet strip can carry the discharge along the ground. A dry gap, ice or a wall can break that path.
+
 ## When you land
 
 In the menu under **Esc → Choose your people** you can read about the four peoples. **Choose** opens a final decision where you can still go back. Once you confirm, the choice is permanent. It affects whom you can face in combat. You can travel with other peoples and learn to use all equipment.

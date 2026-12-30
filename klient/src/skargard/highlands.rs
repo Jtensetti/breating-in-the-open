@@ -71,6 +71,7 @@ pub(super) fn refine(o: &mut Himmelo, i: usize, turf: usize) -> usize {
                     o.n.push(o_normal(i, local));
                     let material = o_marktyp(i, local);
                     stone.push(material == Mark::Sten);
+                    o.ground.push(material);
                     o.f.push(markfarg(material, o.mitt.x + mid.x, o.mitt.z + mid.z));
                     Some(id)
                 })

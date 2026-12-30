@@ -6,6 +6,8 @@ use crate::varld::*;
 use glam::{Vec2, Vec3, vec2, vec3};
 use serde::{Deserialize, Serialize};
 
+pub mod ground;
+
 pub mod knapp {
     pub const HOPP: u16 = 1;
     pub const SPRING: u16 = 2;
@@ -276,10 +278,14 @@ impl Omgivning<'_> {
         }
         u.min(16.0)
     }
-    /// Högsta ytan som bär en fot på höjden p.y.
-    fn stod(&self, p: Vec3, hinder: &[Hinder]) -> (f32, Vec3) {
-        let mut b = (self.mark(p), Vec3::ZERO);
-        for h in hinder { if h.y1 > b.0 && h.y1 <= p.y + 0.6 && h.avst(p.x, p.z).0 < 0.0 { b = (h.y1, h.fart); } }
+    /// Return the top support and distinguish a raised deck from the soil beneath it.
+    fn stod(&self, p: Vec3, hinder: &[Hinder]) -> (f32, Vec3, bool) {
+        let mut b = (self.mark(p), Vec3::ZERO, false);
+        for h in hinder {
+            if h.y1 > b.0 && h.y1 <= p.y + 0.6 && h.avst(p.x, p.z).0 < 0.0 {
+                b = (h.y1, h.fart, true);
+            }
+        }
         b
     }
     /// Fri sikt mellan två punkter (för vakter och strålar).
@@ -301,15 +307,9 @@ impl Omgivning<'_> {
 
 const BRANT: f32 = 0.64;
 
+#[cfg(test)]
 fn heavy_going(o: &Omgivning, pos: Vec3, water: f32, ground: f32) -> bool {
-    if o.falt_vid(pos.x, pos.z) == Some(Falt::Is) { return false; }
-    if water > ground + 0.4 { return true; }
-    if !matches!(o.marktyp(pos), Mark::Sand | Mark::Sno | Mark::Aska) { return false; }
-    // A deck or a packed road spares the animal the effort of soft ground.
-    if matches!(o.rum, Rum::Varld) && ar_under(pos.y) && expanse::deep::packed(vec2(pos.x, pos.z)) { return false; }
-    ground <= o.mark(pos) + 0.1
-        && !(matches!(o.rum, Rum::Varld) && ((0.0..125.0).contains(&pos.y) || (distant(pos) && !ar_under(pos.y) && o_hojd(pos).is_none()))
-             && vag_avst(vec2(pos.x, pos.z)) <= 3.)
+    o.contact(pos, &[], ground > o.mark(pos) + 0.1, true).resistance(water-ground) > 0.
 }
 
 pub fn steg(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, dt: f32) {
@@ -332,7 +332,7 @@ fn steg_inre(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, 
     k.duns = 0.0;
     o.hinder_for(k.pos, f.r + 1.2, f.h, hinder);
     let vat = o.vatten(k.pos);
-    let (mark, barfart) = o.stod(k.pos, hinder);
+    let (mark, barfart, raised) = o.stod(k.pos, hinder);
     let pa = matches!(k.lage, Lage::Mark | Lage::Surf | Lage::Rulla) && k.pos.y <= mark + 0.35;
     let dir = if last || k.lage == Lage::Nere { Vec2::ZERO } else { ind.dir };
     let hopp = ind.har(knapp::HOPP) && !last;
@@ -374,12 +374,15 @@ fn steg_inre(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, 
             k.vel.y = 5.2; plan = dir * 3.5; k.lage = Lage::Luft;
         } else if ind.har(knapp::SURF) && pa && !f.rider {
             k.lage = Lage::Surf;
-            let n = o.normal(k.pos);
-            let glatt = match o.marktyp(k.pos) { Mark::Sno => 0.05, Mark::Sand | Mark::Aska => 0.35, Mark::Gras | Mark::Ljung | Mark::Moss => 0.22, _ => 0.6 };
-            let is = o.falt_vid(k.pos.x, k.pos.z) == Some(Falt::Is);
+            let surface = o.contact(k.pos, hinder, raised, false);
+            let n = surface.normal(o, k.pos, raised, mark, vat);
             plan += vec2(n.x, n.z) * G * dt * 1.1;
             let fart = plan.length();
-            if fart > 0.5 { if dir != Vec2::ZERO { plan = plan.lerp(dir * fart, 1.0 - (-1.8 * dt).exp()).normalize_or_zero() * fart; } plan *= (-if is { 0.02 } else { glatt } * dt).exp(); }
+            if fart > 0.5 && dir != Vec2::ZERO {
+                let steer = 1.8 * (surface.grip / 10.).clamp(0.35, 1.);
+                plan = plan.lerp(dir * fart, 1.0 - (-steer * dt).exp()).normalize_or_zero() * fart;
+            }
+            plan *= (-surface.drag * dt).exp();
             plan = plan.clamp_length_max(27.0);
             if nytt_hopp { k.vel.y = f.hopp; k.lage = Lage::Luft; }
         } else if pa {
@@ -391,39 +394,35 @@ fn steg_inre(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, 
             let ready = f.orkfaktor == 0. || k.ork >= 0.55 * f.maxork
                 || plan.length() > f.ga + (f.spring - f.ga) * 0.45;
             let spring = ind.har(knapp::SPRING) && moving && orkar && (!burst || ready);
-            if spring && burst {
-                kostnad = if !f.rider { 17. }
-                    else if f.orkfaktor == 0. { 0. }
-                    else if heavy_going(o, k.pos, vat, mark) { 16. }
-                    else { 11. };
+            let surface = o.contact(k.pos, hinder, raised, f.rider);
+            let n = surface.normal(o, k.pos, raised, mark, vat);
+            let (pace, grip) = surface.traverse(dir, n);
+            if spring && burst && f.orkfaktor > 0. {
+                let resistance = surface.resistance(vat - mark);
+                let rise = (-dir.dot(vec2(n.x, n.z)) - 0.21).max(0.);
+                kostnad = if f.rider { 11. + 5. * resistance } else { 17. + 3. * resistance };
+                kostnad += 5. * rise;
             }
             let slow = if !f.rider { WALK } else if f.h >= 2.5 { 10. / 3.6 } else { 6. / 3.6 };
             let gait = if spring { f.spring } else if ind.har(knapp::WALK) { slow.min(f.ga) } else { f.ga };
-            // Gather speed progressively but keep braking responsive at a drop.
-            let trog = if o.falt_vid(k.pos.x, k.pos.z) == Some(Falt::Is) { 1.2 }
-                else if f.rider && spring && f.orkfaktor > 0. && dir.dot(plan) >= 0. { 7.5 }
-                else { 13.0 };
+            // Hooves take longer to accelerate. The surface still bounds
+            // steering and braking when the forward input is released.
+            let trog = if f.rider && spring && f.orkfaktor > 0. && dir.dot(plan) >= 0. {
+                grip.min(7.5)
+            } else { grip };
             let vad = if vat - mark > 0.4 && !f.simmar { 0.6 } else { 1.0 };
-            let mut desired = dir * gait * vad;
-            // Hooves sink farther than boots in peat. A causeway, deck,
-            // packed trail or frozen crust keeps its ordinary gait.
-            if matches!(o.rum,Rum::Varld) && k.pos.y<3.6 && k.pos.y>=0.
-                && o.falt_vid(k.pos.x,k.pos.z)!=Some(Falt::Is) {
-                let p=vec2(k.pos.x,k.pos.z);
-                if woodland::survey(p,k.pos.y,o.marktyp(k.pos))==Some(woodland::Stand::Bog)
-                    && vag_avst(p)>5. && k.pos.y-o.mark(k.pos)<0.3 {
-                    desired*=if f.rider {0.62} else {0.78};
-                }
-            }
+            let mut desired = dir * gait * vad * pace;
             if k.pos.y < vat && mark < vat && matches!(o.rum, Rum::Varld)
                 && let Some((i, q)) = skargard::fot(k.pos) && let Some(s) = island_spring(i)
             {
                 desired += s.current(q);
             }
             plan = plan.lerp(desired, 1.0 - (-trog * dt).exp());
-            // Branter: klättra uppför eller hasa ner
-            let n = o.normal(k.pos);
-            if n.y < BRANT && mark <= o.mark(k.pos) + 0.01 {
+            // Ice cannot hold a stationary body on a steep face.
+            if surface.ice && n.y >= BRANT {
+                plan += vec2(n.x, n.z) * G * dt * crate::brus::mjuk(0.99, 0.86, n.y);
+            }
+            if n.y < BRANT {
                 let ned = vec2(n.x, n.z).normalize_or_zero();
                 if dir.dot(ned) < -0.2 && orkar && f.klattrar { let lut = vec2(n.x, n.z).length() / n.y; plan = plan.clamp_length_max(3.4 / lut.max(0.8)); kostnad = 7.0 * mild; k.lage = Lage::Klattra; }
                 else { plan = plan.lerp(ned * 8.0, 1.0 - (-6.0 * dt).exp()); }
@@ -535,7 +534,7 @@ fn steg_inre(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, 
     }
     if matches!(o.rum, Rum::Varld) { k.keep_in_world(); }
     if k.vagg.y < 0.0 { k.vagg = Vec3::ZERO; }
-    let (s, _) = o.stod(vec3(k.pos.x, k.pos.y.max(fore.y - 0.05), k.pos.z), hinder);
+    let (s, _, _) = o.stod(vec3(k.pos.x, k.pos.y.max(fore.y - 0.05), k.pos.z), hinder);
     let ner = if steglag && k.lage != Lage::Surf { 0.65 } else if steglag { 0.35 } else { 0.0 };
     if k.pos.y <= s + ner && k.vel.y <= 0.0 && k.lage != Lage::Sim {
         if !steglag { k.duns = -k.vel.y; }

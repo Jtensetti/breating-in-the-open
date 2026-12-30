@@ -1,5 +1,6 @@
 //! Element kommer ur verktyg, aldrig ur kroppen. Proven går genom samma
 //! knappar och steg som spelaren. Bara utgångsläget ställs in direkt.
+mod ground;
 use crate::sim::{Sim, Sp, Varelse};
 use karna::data::Sort;
 use karna::kemi::{El, Falt, Mark};

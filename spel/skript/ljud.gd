@@ -61,7 +61,7 @@ func _val() -> void:
 func spela(namn: String, pos = null, styrka := 1.0) -> void:
 	if stoppar or not ljud.has(namn): return
 	spelade[namn] = int(spelade.get(namn, 0)) + 1
-	var db := float(STYRKA.get(namn, 0.0)) + linear_to_db(maxf(styrka, 0.05)) - 4.0
+	var db := float(STYRKA.get(namn, -14.0 if namn.begins_with("step_") else 0.0)) + linear_to_db(maxf(styrka, 0.05)) - 4.0
 	var p = null
 	if pos == null:
 		for q in platta: if not q.playing: p = q; break

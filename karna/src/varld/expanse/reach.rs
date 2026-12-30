@@ -6,7 +6,7 @@ mod ground;
 use crate::brus::{brus, lerp, mjuk};
 use crate::varld::HALF_WORLD;
 use glam::{Vec2, vec2};
-pub use ground::{Bed, ground};
+pub use ground::{Bed, climate, ground};
 
 const OPEN_SEA: f32 = -16.;
 const OUTER_SEAM: f32 = HALF_WORLD - 1000.;

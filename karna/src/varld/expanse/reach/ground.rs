@@ -12,7 +12,8 @@ pub struct Bed {
     pub trace: Option<(Mark, u32, f32)>,
 }
 
-fn climate(p: Vec2) -> Vec4 {
+/// Exposure of the four sea routes, in order of frost, dry salt, soot and damp.
+pub fn climate(p: Vec2) -> Vec4 {
     // The four columns of the Reach chart follow the four sea routes.
     // The outer corners lie in rain shadows at the seams of two ranges.
     let shore = SIGHTS
@@ -109,6 +110,28 @@ pub fn ground(p: Vec2, h: f32, ny: f32) -> Bed {
         bed(Ljung, 0x9b775e)
     } else {
         bed(Gras, if grain > 0.44 { 0x819747 } else { 0x557848 })
+    };
+    // Follow the same range and wind bands as the relief. The shoulders
+    // of the moraine and volcanic slopes shed gravel below the bare face.
+    // Western pools drain from the silty edge through peat into pasture.
+    group = match group.material {
+        Sten | Aska if w.z > 0.53 && h > 8. && crate::varld::soil::vein(p, h) => {
+            bed(Mineral, 0x658882)
+        }
+        Sten | Sno | Aska if (0.82..0.92).contains(&ny) && pocket < 0.53 => {
+            bed(Grus, if w.x > 0.45 { 0x929ca6 } else { 0x88726a })
+        }
+        Sten | Sand if w.y > 0.52 && h > 18. && crate::varld::soil::vein(p, h) => {
+            bed(Mineral, 0x669183)
+        }
+        Gras | Moss | Ljung if w.w > 0.42 => match crate::varld::soil::fen(p, h, ny) {
+            Some(Lera) => bed(Lera, 0x795742),
+            Some(Torv) => bed(Torv, 0x584832),
+            _ if ny < 0.9 => bed(Grus, 0x93806a),
+            _ if grain < 0.24 && h > 6. => bed(Jord, 0x956137),
+            _ => group,
+        },
+        _ => group,
     };
     group.trace = super::super::landings::wear(p);
     if let Some((material, _, cover)) = group.trace

@@ -6,7 +6,9 @@
 
 ## Play on Mac
 
-The newest player copy is `Veyr-Stage-2-First-Landings-macOS.zip` (archive 33). Look for [the repairs and the cooking pots](STAGE2_ISLES.md#things-the-workers-kept) near the first landings. In a fight, watch where the [warnings](STAGE2_SIM.md#reading-the-other-four-raids) meet water, ice and walls. Its menu started headlessly. Its full journey and visual review remain open.
+The current development build is `Veyr-2.3-Ground-macOS.zip` (30 December 2026). Walk from sand to clay on the [Merrowen bank](STAGE2_GROUND.md) and try the same stretch after pouring water. The bundled local host and client both use protocol 9. Update both together if you host a shared world.
+
+Earlier build `Veyr-Stage-2-First-Landings-macOS.zip` (archive 33) added the first landings. Look for [the repairs and the cooking pots](STAGE2_ISLES.md#things-the-workers-kept) near the first landings. In a fight, watch where the [warnings](STAGE2_SIM.md#reading-the-other-four-raids) meet water, ice and walls. Its menu started headlessly. Its full journey and visual review remain open.
 
 The latest local build to complete the four-pillar journey is `Veyr-Stage-2-Crucible-macOS.zip` (archive 31). [Test coverage by package](stage2/mac-sails-20261228.txt) separates the new journeys from the earlier graphical runs. Archive 28, `Veyr-Stage-2-Bellfoundry-macOS.zip`, remains available for comparison. Unpack the ZIP in Downloads and open **Breathing in the open.app**. Enter a name. Under **Appearance** you can rotate the traveller and choose a scarf and a starting point. Choose **Play on this computer**. The world is saved on the computer. Choose the same name in the same world when you come back. A local Mac signature is intended for the development test. Distribution and notarisation remain.
 

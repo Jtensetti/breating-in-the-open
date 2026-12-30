@@ -75,8 +75,10 @@ impl Banks {
             let i = self.island;
             o.p.push(vec3(mid.x, 0.03 + o_relief(i, mid), mid.y));
             o.n.push(o_normal(i, mid));
+            let material = o_marktyp(i, mid);
+            o.ground.push(material);
             o.f.push(markfarg(
-                o_marktyp(i, mid),
+                material,
                 o.mitt.x + mid.x,
                 o.mitt.z + mid.y,
             ));

@@ -23,6 +23,15 @@ func streamed(mask: int) -> bool:
 				if mesh.mesh == null or mesh.mesh.get_surface_count() == 0: continue
 				var arrays: Array = mesh.mesh.surface_get_arrays(0)
 				if arrays.is_empty() or arrays[Mesh.ARRAY_COLOR] == null: continue
+				if arrays[Mesh.ARRAY_TEX_UV] == null: continue
+				var beds: PackedVector2Array = arrays[Mesh.ARRAY_TEX_UV]
+				if beds.size() != arrays[Mesh.ARRAY_VERTEX].size(): continue
+				var has_material := false
+				for code in beds:
+					if code.length_squared() > 0.96:
+						has_material = true
+						break
+				if not has_material: continue
 				for tint in arrays[Mesh.ARRAY_COLOR]:
 					if tint.r != tint.g or tint.g != tint.b: return true
 	return false
@@ -63,6 +72,8 @@ func _ready() -> void:
 	var view = game.survey
 	var mask: int = game.kam.cull_mask
 	var original: Shader = game.varld.mark_mat.shader
+	check(game.varld.ground_film() == Vector3.ZERO, "Weather persisted into the offline survey")
+	check(game.varld.mark_mat.get_shader_parameter("surface_film") == Vector3.ZERO, "Missing ground film")
 	var frame: Vector4 = game.varld.mark_mat.get_shader_parameter("pour_frame")
 	var button := game.menyer.find_child("TerrainSurvey",true,false) as Button
 	check(button != null, "Title button missing")
