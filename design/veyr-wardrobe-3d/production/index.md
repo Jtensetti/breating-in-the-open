@@ -1,24 +1,28 @@
 # Production register
 
-**60 of 213** base models verified · **0** passed all motion and engine checks
+**64 of 213** base models verified · **0** passed all motion and engine checks
 
-[Procedure](README.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
+[Procedure](README.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Winter and water](winter-and-water.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
 
 | Faction | Verified bases | Total plates | Finished |
 | --- | ---: | ---: | ---: |
-| Skeld Watch | 16 | 56 | 0 |
-| Stormkin | 15 | 51 | 0 |
-| Hearthbound | 15 | 53 | 0 |
-| Merefolk | 14 | 53 | 0 |
+| Skeld Watch | 17 | 56 | 0 |
+| Stormkin | 16 | 51 | 0 |
+| Hearthbound | 16 | 53 | 0 |
+| Merefolk | 15 | 53 | 0 |
 
 ## Next group
 
-[422 · The Winter Herdsman](../../veyr-wardrobe/plates/422.md) · [432 · The Coppersmith](../../veyr-wardrobe/plates/432.md) · [442 · The Ferryman](../../veyr-wardrobe/plates/442.md) · [512 · The Snow Clearer](../../veyr-wardrobe/plates/512.md)
+[522 · The Stallion Handler](../../veyr-wardrobe/plates/522.md) · [532 · At the Forge](../../veyr-wardrobe/plates/532.md) · [542 · The City Interpreter](../../veyr-wardrobe/plates/542.md) · [612 · The Shaft Guard](../../veyr-wardrobe/plates/612.md)
 
 ## Verified models
 
 | Design | People | Faction | Files | Triangles | Finished stages |
 | --- | --- | --- | --- | ---: | --- |
+| [512 · The Snow Clearer](../../veyr-wardrobe/plates/512.md) | Hornfolk | Skeld Watch | [Blender](../blend/512.blend) · [GLB](../glb/512.glb) · [Views](../renders/512.png) | 184,474 | Base only |
+| [442 · The Ferryman](../../veyr-wardrobe/plates/442.md) | Shadowfolk | Merefolk | [Blender](../blend/442.blend) · [GLB](../glb/442.glb) · [Views](../renders/442.png) | 155,098 | Base only |
+| [432 · The Coppersmith](../../veyr-wardrobe/plates/432.md) | Shadowfolk | Hearthbound | [Blender](../blend/432.blend) · [GLB](../glb/432.glb) · [Views](../renders/432.png) | 152,010 | Base only |
+| [422 · The Winter Herdsman](../../veyr-wardrobe/plates/422.md) | Shadowfolk | Stormkin | [Blender](../blend/422.blend) · [GLB](../glb/422.glb) · [Views](../renders/422.png) | 157,386 | Base only |
 | [412 · The Rope Maker](../../veyr-wardrobe/plates/412.md) | Shadowfolk | Skeld Watch | [Blender](../blend/412.blend) · [GLB](../glb/412.glb) · [Views](../renders/412.png) | 140,478 | Base only |
 | [342 · The Lyrhaven Courier](../../veyr-wardrobe/plates/342.md) | Wingfolk | Merefolk | [Blender](../blend/342.blend) · [GLB](../glb/342.glb) · [Views](../renders/342.png) | 154,970 | Base only |
 | [332 · At the Fruit Press](../../veyr-wardrobe/plates/332.md) | Wingfolk | Hearthbound | [Blender](../blend/332.blend) · [GLB](../glb/332.glb) · [Views](../renders/332.png) | 158,952 | Base only |
