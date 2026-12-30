@@ -144,3 +144,70 @@ fn channels_hold_water_across_tile_boundaries() {
 fn continental_waterlines() {
     probe(true);
 }
+
+// Inspect the actual 2 m collision grid off the centreline. A continuous
+// water level alone can hide a wall on the seam between two profiles.
+#[test]
+fn ice_shoulders_confluences_and_tidal_fans_have_no_steps() {
+    let mut scans = [0; 3];
+    for (i, r) in runs().iter().enumerate() {
+        let axis = (r.to - r.from).normalize();
+        let mut section = |group: usize, base: Vec2, across: Vec2, half: i32| {
+            let at = |j: i32| base + across * (2. * j as f32);
+            let floor = |p: Vec2| surface_floor(p.x, p.y);
+            let mut last = floor(at(-half - 1));
+            for j in -half..=half {
+                let p = at(j);
+                let h = floor(p);
+                assert!(
+                    (h - last).abs() <= 2.4,
+                    "step on {i} at {p:?}, {last} to {h}"
+                );
+                last = h;
+                scans[group] += 1;
+            }
+        };
+        if r.head == Head::Ice {
+            let tangent = (r.at(0.001) - r.from).normalize();
+            for back in [10., 30., 55., 70., 85.] {
+                section(0, r.from - tangent * back, tangent.perp(), 14);
+            }
+            section(0, r.from - tangent * 45., tangent, 28);
+        }
+        if r.outlet == Outlet::Join {
+            for along in [-8., 0., 8.] {
+                section(1, r.to + axis * along, axis.perp(), 15);
+            }
+        }
+        if r.outlet == Outlet::Sea {
+            section(2, r.to, axis.perp(), 34);
+            section(2, r.to, axis, 54);
+        }
+    }
+    assert!(scans.into_iter().all(|n| n > 0));
+    eprintln!("Off-axis steps checked on ice, joins and fans {scans:?}");
+}
+
+#[test]
+fn a_traveller_can_exit_each_channel_before_the_drop() {
+    for (i, r) in runs().iter().enumerate() {
+        let at = r.at(0.36);
+        let side = (r.to - r.from).normalize().perp();
+        let exit = |sign: f32| {
+            let mut previous = surface_floor(at.x, at.y);
+            for k in 1..36 {
+                let p = at + side * (sign * 2. * k as f32);
+                let h = surface_floor(p.x, p.y);
+                if (h - previous).abs() > 2.4 {
+                    return false;
+                }
+                if sample(p).is_some_and(|s| h > s.level + 0.20) {
+                    return true;
+                }
+                previous = h;
+            }
+            false
+        };
+        assert!(exit(-1.) || exit(1.), "no graded bank on {i} near {at:?}");
+    }
+}

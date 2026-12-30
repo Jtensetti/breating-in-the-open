@@ -208,6 +208,21 @@ fn landmark(p: Vec2, h: f32, teeth: f32, surf: f32) -> f32 {
     h
 }
 
+/// Intersect the actual liquid triangles, including the b-c diagonal used
+/// by the bed. The continuous profile still drives drainage and currents.
+/// Sampling it directly at a steep lip used to leave a swimmer in midair.
+pub fn contact(p: Vec2) -> Option<waters::Sample> {
+    let mut s = waters::sample(p)?;
+    let lo = (p * 0.5).floor() * 2.;
+    if !s.lava && lo != p {
+        let corners = [lo, lo + Vec2::X * 2., lo + Vec2::Y * 2., lo + Vec2::splat(2.)];
+        let levels = corners.map(|q| waters::sample(q).filter(|v| !v.lava).map_or(0., |v| v.level));
+        let d = (p - lo) * 0.5;
+        s.level = super::super::Bit::triangle(levels, d.x, d.y);
+    }
+    Some(s)
+}
+
 pub fn height(p: Vec2) -> f32 {
     waters::carve(p,dry_height(p))
 }

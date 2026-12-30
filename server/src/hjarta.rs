@@ -53,7 +53,7 @@ fn las_kar(s: &str) -> serde_json::Result<Data> {
         // Match Omgivning::vatten on this layer. A Reach fissure is
         // solid footing for movement, never a body of swimmable water.
         let water = if far {
-            match expanse::reach::waters::sample(q) {
+            match expanse::reach::contact(q) {
                 Some(s) => (!s.lava).then_some(s.level),
                 None => Some(0.),
             }
@@ -967,12 +967,18 @@ mod test {
     #[test]
     fn reach_saves_restore_swimming_depth_without_disturbing_flight_or_shallows() {
         use expanse::reach::waters::{runs, sample};
-        // A hot spring, a flowing channel and an inland lake. The old
-        // terrain may now be under the bed or suspended in the water.
-        for q in [runs()[2].from, runs()[8].at(0.4), runs()[8].to] {
+        // Compare recovery with the swimmer's actual collision surface,
+        // including the sloping triangles over the lip of a fall.
+        let world = Varld::ny();
+        let outside = karna::kropp::Omgivning {
+            varld: &world, rum: &karna::instans::Rum::Varld, tid: 0.,
+            extra: &[], falt: &|_, _| None, borta: &|_| false,
+        };
+        let fall = runs().iter().find(|r| r.has_fall() && r.low > 0.).unwrap();
+        for q in [runs()[2].from, runs()[8].at(0.4), runs()[8].to, fall.at(0.54)] {
             let at = |y| vec3(q.x, y, q.y);
-            let level = sample(q).unwrap().level;
             let floor = surface_floor(q.x, q.y);
+            let level = outside.vatten(at(floor));
             assert!(level > 0. && floor < level - 1.35);
             for legacy in [true, false] {
                 for y in [floor - 4., floor, level - 1.35] {

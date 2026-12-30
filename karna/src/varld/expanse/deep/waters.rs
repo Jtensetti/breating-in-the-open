@@ -85,11 +85,33 @@ impl Course {
             + self.axis.perp() * self.bend * (phase.sin() + 0.42 * (2. * phase).sin())
     }
 
+    fn station(&self, p: Vec2) -> f32 {
+        ((p - self.head).dot(self.axis) / self.span).clamp(0., 1.)
+    }
+
+    fn level_at(&self, t: f32) -> f32 {
+        self.level + self.rise * mjuk(0.84, 0.07, t)
+    }
+
+    // The host and the client intersect the same two-metre triangles.
+    // Evaluating the continuous curve inside a triangle can freeze a dry
+    // bank or thaw a traveller just outside the rendered mineral water.
+    fn waterline(&self, p: Vec2, t: f32) -> f32 {
+        let grid = (p * 0.5).floor() * 2.;
+        if self.lava || grid == p {
+            return self.level_at(t);
+        }
+        let uv = (p - grid) * 0.5;
+        let levels = [Vec2::ZERO, Vec2::X, Vec2::Y, Vec2::ONE]
+            .map(|offset| self.level_at(self.station(grid + offset * 2.)));
+        crate::varld::Bit::triangle(levels, uv.x, uv.y)
+    }
+
     fn survey(&self, p: Vec2) -> Option<Sample> {
         if p.cmplt(self.lo).any() || p.cmpgt(self.hi).any() {
             return None;
         }
-        let t = ((p - self.head).dot(self.axis) / self.span).clamp(0., 1.);
+        let t = self.station(p);
         let offset = p - self.at(t);
         let phase = PI * t;
         let slope = self.bend * PI / self.span * (phase.cos() + 0.84 * (2. * phase).cos());
@@ -102,7 +124,7 @@ impl Course {
         if edge > BLEND {
             return None;
         }
-        let level = self.level + self.rise * mjuk(0.84, 0.07, t);
+        let level = self.waterline(p, t);
         let depth = match self.source {
             Source::Fissure => 0.26 + 0.12 * pocket,
             Source::Thermal => 0.52 + 0.28 * pocket,
@@ -372,6 +394,52 @@ mod tests {
             courses().len()
         );
         assert!(hot >= 3 && lava >= 3 && courses().len() > SIGHTS.len());
+    }
+
+    #[test]
+    fn both_banks_meet_the_rendered_water_triangle_and_only_hot_water_thaws() {
+        use crate::{
+            varld::{deep_water, thermal},
+            vec3,
+        };
+        let mut wet = 0;
+        let mut dry = 0;
+        for c in courses().iter().filter(|c| !c.lava) {
+            for step in 0..=20 {
+                let t = step as f32 / 20.;
+                let centre = c.at(t);
+                let width = -sample(centre).unwrap().edge;
+                for side in [-1., 1.] {
+                    for d in [-1., -0.1, 0., 0.1, 1.] {
+                        let p = centre + c.axis.perp() * side * (width + d);
+                        let a = (p * 0.5).floor() * 2.;
+                        let f = (p - a) * 0.5;
+                        let mark = |v| sample(a + v * 2.).unwrap().level;
+                        let b = mark(Vec2::X);
+                        let e = mark(Vec2::Y);
+                        let shown = if f.x + f.y < 1. {
+                            mark(Vec2::ZERO) * (1. - f.x - f.y) + b * f.x + e * f.y
+                        } else {
+                            mark(Vec2::ONE) * (f.x + f.y - 1.) + b * (1. - f.y) + e * (1. - f.x)
+                        };
+                        let ground = vec3(p.x, under_floor(p.x, p.y), p.y);
+                        let actual = deep_water(ground).unwrap();
+                        assert!((actual - shown).abs() < 0.0003, "{p:?} {actual} {shown}");
+                        if actual > ground.y {
+                            wet += 1;
+                        } else {
+                            dry += 1;
+                        }
+                        assert_eq!(
+                            thermal(ground),
+                            (c.hot && actual > ground.y).then_some(Mark::Vatten)
+                        );
+                        assert_eq!(thermal(ground.with_y(330.)), None);
+                    }
+                }
+            }
+        }
+        assert!(wet > 10000 && dry > 10000);
     }
 
     #[test]

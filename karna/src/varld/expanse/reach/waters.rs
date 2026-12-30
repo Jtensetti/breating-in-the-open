@@ -135,58 +135,69 @@ impl Run {
             (self.high - ((drop - self.fall) * ramp + self.fall * spill)).clamp(self.low, self.high)
         };
         let mouth = if self.outlet == Outlet::Sea {
-            mjuk(90., 0., left)
+            mjuk(160., 0., left)
         } else {
             0.
         };
         let marsh = self.outlet == Outlet::Fen && pool > 0.22;
-        let width = self.width * (1. + 0.11 * (along * 0.045 + self.low).sin())
-            + 4. * inlet
-            + 8. * mouth
-            + pool * tail * 0.56;
-        // A tongue of compacted ice above the spring. Transverse ridges
-        // supply grip breaks and the leading edge feeds the exposed run.
-        let behind = -offset.dot(tangent);
-        let side = offset.perp_dot(tangent);
-        let ice = self.head == Head::Ice
-            && t == 0.
-            && behind > 3.
-            && ((behind - 44.) / 43.).powi(2) + (side / (19. + 3. * (behind * 0.21).sin())).powi(2)
-                < 1.;
+        // A shared neck at a confluence keeps both incoming banks flush
+        // with the receiving stream, including its bed and dry shoulders.
+        let mut channel = self.width;
+        let phase = if source {
+            along
+        } else {
+            along * mjuk(16., 80., along)
+        };
+        let mut width = channel * (1. + 0.11 * (phase * 0.045 + self.low).sin());
+        if let Some(j) = self.next
+            && left < 80.
+        {
+            let below = &runs()[j];
+            let weight = mjuk(80., 16., left);
+            channel = lerp(channel, below.width, weight);
+            width = lerp(width, below.width * (1. + 0.11 * below.low.sin()), weight);
+        }
+        let width = width + 4. * inlet + 8. * mouth + pool * tail * 0.56;
         let lip_distance = distance - width;
+        let fen = self.outlet == Outlet::Fen;
+        let peat = if fen { mjuk(0., 0.4, pool) } else { 0. };
         let depth = if lava {
             0.08
         } else {
-            let neck = (self.width * 0.19).clamp(0.74, 4.1);
-            let bed = lerp(neck, if marsh { 0.67 } else { 5.4 }, pool);
+            let neck = (channel * 0.19).clamp(0.74, 4.1);
+            let bed = lerp(neck, if fen { 0.67 } else { 5.4 }, pool);
             bed + 0.65 * inlet + mouth * 4. + cascade.min(2.) * 0.36
         };
-        let shelf = if marsh {
-            24.
-        } else {
-            (width * 0.48).clamp(4.5, 12.)
-        };
-        let bed = lerp(
+        // Ease the bog shelf into the stream. Its material boundary
+        // must never double as a step in the collision surface.
+        let shelf = lerp((width * 0.48).clamp(4.5, 12.), 24., peat);
+        let mut bed = lerp(
             -depth,
-            if marsh { 0.59 } else { 1.7 },
+            lerp(1.7, 0.59, peat),
             mjuk(-shelf.min(width * 0.73), shelf, lip_distance),
         );
-        let fade = mjuk(
-            shelf + if lava { 13. } else { 64. },
-            shelf + 1.,
-            lip_distance,
-        );
+        let mut inland = lip_distance;
+        let mut ice = false;
+        if self.head == Head::Ice && t == 0. {
+            let behind = -offset.dot(tangent);
+            let side = offset.perp_dot(tangent);
+            // Give the whole tongue a graded apron. A sharp ellipse here
+            // used to reveal the uncut cliff directly under the ice rim.
+            let edge = vec2(behind - behind.clamp(0., 86.), side).length() - 23.;
+            inland = lerp(inland, inland.min(edge), mjuk(0., 18., behind));
+            let x = (behind - 44.) / 43.;
+            let y = side / (20. + 1.5 * (behind * 0.21).sin());
+            let cap = (1. - x * x - y * y).max(0.).powi(2) * mjuk(3., 12., behind);
+            let top = 2.8 + behind * 0.10 + 0.55 * (behind * 0.7 + side * 0.18).sin();
+            bed += cap * top;
+            ice = cap > 0.001 && bed > 0.;
+        }
+        let fade = mjuk(shelf + if lava { 28. } else { 64. }, shelf + 1., inland);
         let drift = (0.32 + 0.014 * self.width + drop / length * 16. + cascade * 0.23).min(1.94)
             * mjuk(width + 1., width * 0.38, distance)
             * (1. - 0.87 * inlet)
             * (1. - pool)
             * (1. - mouth);
-        let ice_depth = if ice {
-            let cap = mjuk(3., 20., behind) * mjuk(87., 61., behind);
-            0.45 + cap * (2.5 + behind * 0.11 + 0.65 * (behind * 0.7 + side * 0.18).sin())
-        } else {
-            0.
-        };
         Sample {
             level,
             current: if lava || ice {
@@ -200,8 +211,8 @@ impl Run {
             marsh,
             cascade,
             lip: lip_distance,
-            depth: if ice { ice_depth } else { bed },
-            fade: if ice { 1. } else { fade },
+            depth: bed,
+            fade,
             mouth,
         }
     }
@@ -214,7 +225,7 @@ impl Sample {
             // A tidal fan may remove a bar. It must not lift the sea bed.
             return lerp(
                 original,
-                lerp(bed, bed.min(original), mjuk(0., 0.1, self.mouth)),
+                lerp(bed, bed.min(original), mjuk(0., 0.45, self.mouth)),
                 self.fade,
             );
         }
@@ -228,7 +239,8 @@ fn chart() -> &'static Chart {
         let runs = drainage::network();
         let mut bins = std::collections::HashMap::<i32, Vec<u32>>::new();
         for (i, r) in runs.iter().enumerate() {
-            let pad = Vec2::splat(125. + r.width + r.tail() * 0.60 + r.bend.abs() * 1.55);
+            let apron = if r.head == Head::Ice { 180. } else { 125. };
+            let pad = Vec2::splat(apron + r.width + r.tail() * 0.60 + r.bend.abs() * 1.55);
             let a = square(r.from.min(r.to) - pad);
             let b = square(r.from.max(r.to) + pad);
             for y in a.y..=b.y {
@@ -288,7 +300,9 @@ pub fn near_tile(origin: Vec2, size: f32) -> bool {
                 for id in ids {
                     let r = &data.runs[*id as usize];
                     let mid = origin + Vec2::splat(size * 0.5);
-                    let radius = size * 0.71 + 96. + r.width + r.tail() * 0.6 + r.bend.abs() * 1.55;
+                    let apron = if r.head == Head::Ice { 180. } else { 96. };
+                    let radius =
+                        size * 0.71 + apron + r.width + r.tail() * 0.6 + r.bend.abs() * 1.55;
                     let axis = r.to - r.from;
                     let closest = r.from
                         + axis * ((mid - r.from).dot(axis) / axis.length_squared()).clamp(0., 1.);
@@ -303,7 +317,39 @@ pub fn near_tile(origin: Vec2, size: f32) -> bool {
 }
 
 pub(super) fn carve(p: Vec2, h: f32) -> f32 {
-    profile(p).map_or(h, |s| s.carve(h))
+    let Some((r, t, offset)) = nearest(p) else {
+        return h;
+    };
+    let bed = r.profile(t, offset).carve(h);
+    // Several feeders may enter the same zero contour. The nearest
+    // centreline can switch in the middle of a fan. Feather their beds
+    // across the bisector without altering a channel's own centreline.
+    if r.low != 0. || p.distance_squared(r.to) >= 210. * 210. {
+        return bed;
+    }
+    let distance = offset.length();
+    let overlap = mjuk(2., 8., distance) * mjuk(210., 162., p.distance(r.to));
+    if overlap == 0. {
+        return bed;
+    }
+    let data = chart();
+    let mut total = bed;
+    let mut weight = 1.;
+    for &idx in &data.bins[&key(square(p))] {
+        let other = &data.runs[idx as usize];
+        if std::ptr::eq(r, other) || other.low != 0. || p.distance_squared(other.to) >= 210. * 210.
+        {
+            continue;
+        }
+        let Some((u, sq, d)) = other.cross(p, (distance + 18.).powi(2)) else {
+            continue;
+        };
+        let w =
+            overlap * mjuk(18., 0., sq.sqrt() - distance) * mjuk(210., 162., p.distance(other.to));
+        total += w * other.profile(u, d).carve(h);
+        weight += w;
+    }
+    total / weight
 }
 
 pub fn sample(p: Vec2) -> Option<Sample> {
@@ -312,7 +358,7 @@ pub fn sample(p: Vec2) -> Option<Sample> {
 
 pub fn ground(p: Vec2, h: f32, ny: f32) -> Option<(crate::kemi::Mark, u32)> {
     use crate::kemi::Mark::*;
-    let s = sample(p)?;
+    let s = super::contact(p)?;
     if s.glacier && h >= s.level {
         return Some((Sno, 0x93d4e4));
     }

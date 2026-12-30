@@ -88,6 +88,31 @@ pub fn sky_field(p: Vec3) -> bool {
     p.y > 150.
 }
 
+/// A fissure can cross just one corner of a two-metre field. The cooling
+/// skin covers the same cell as the steam and uses the same layer as the
+/// impact, including where the centre of the field is dry rock.
+pub fn lava_cell(world: &crate::varld::Varld, p: Vec3) -> bool {
+    use crate::kemi::RUTA;
+    if sky_field(p) {
+        return false;
+    }
+    let below = ar_under(p.y);
+    let centre = ((vec2(p.x, p.z) / RUTA).floor() + Vec2::splat(0.5)) * RUTA;
+    let lava = |q: Vec2| world.mark(q.x, q.y, below) == Mark::Lava;
+    if lava(centre) {
+        return true;
+    }
+    // The home chart stores one lava material per cell. Far channels and
+    // faults clip the two collision triangles against a moving waterline.
+    if centre.abs().max_element() <= LOCAL_HALF {
+        return false;
+    }
+    let half = RUTA * 0.5;
+    [-half, half].into_iter().any(|x| {
+        [-half, half].into_iter().any(|z| lava(centre + vec2(x, z)))
+    })
+}
+
 fn ground_ice(p:Vec3)->bool {
     if sky_field(p) {return expanse::sky::glacier(p)}
     !ar_under(p.y) && expanse::reach::waters::sample(vec2(p.x,p.z)).is_some_and(|s|s.glacier)

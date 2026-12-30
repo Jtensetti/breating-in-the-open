@@ -1083,7 +1083,7 @@ impl Varldsvy {
             let bias = Vec3::Y * if pa_o { 0.06 } else { 0.02 };
             match v {
                 Falt::Is => { let e = bias; for i in surface::FACE { ip.push(k[i] + e); inn.push(Vec3::Y); ic.push([0.72, 0.9, 1.0, 1.0]); } for i in 0..4 { let j = (i + 1) % 4; if s.falt.get(&[(x, z - 1), (x + 1, z), (x, z + 1), (x - 1, z)][i]) == Some(&Falt::Is) { continue; } let n = [vec3(0.0, 0.0, -1.0), Vec3::X, Vec3::Z, vec3(-1.0, 0.0, 0.0)][i]; let l = Vec3::Y * 0.25; for q in [k[i] + e, k[i] - l, k[j] - l, k[i] + e, k[j] - l, k[j] + e] { ip.push(q); inn.push(n); ic.push([0.55, 0.8, 0.95, 1.0]); } } }
-                Falt::Kol | Falt::Blott | Falt::Eld => { let t = match v { Falt::Kol if karna::varld::thermal(mitt) == Some(karna::kemi::Mark::Lava) => 1.0, Falt::Kol => 0.5, Falt::Eld => 0.6, _ => 0.3 }; for i in surface::FACE { p.push(k[i] + bias); c.push([[0.0, 1.0, 1.0, 0.0][i], [0.0, 0.0, 1.0, 1.0][i], 1.0, t]); } }
+                Falt::Kol | Falt::Blott | Falt::Eld => { let t = match v { Falt::Kol if matches!(s.rum, Rum::Varld) && karna::kropp::ground::lava_cell(&self.varld, mitt) => 1.0, Falt::Kol => 0.5, Falt::Eld => 0.6, _ => 0.3 }; for i in surface::FACE { p.push(k[i] + bias); c.push([[0.0, 1.0, 1.0, 0.0][i], [0.0, 0.0, 1.0, 1.0][i], 1.0, t]); } }
                 _ => {}
             }
         }

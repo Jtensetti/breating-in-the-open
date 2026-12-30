@@ -412,7 +412,7 @@ pub fn thermal(p: Vec3) -> Option<Mark> {
         if !(s.lava || s.hot) || under_floor(p.x,p.z) >= s.level { return None; }
         return Some(if s.lava {Mark::Lava} else {Mark::Vatten});
     }
-    let s=expanse::reach::waters::sample(q)?;
+    let s=expanse::reach::contact(q)?;
     if !(s.lava || s.hot) || surface_floor(p.x,p.z) >= s.level {return None;}
     Some(if s.lava {Mark::Lava} else {Mark::Vatten})
 }
@@ -586,7 +586,7 @@ impl Varld {
             level
         } else if local {
             rivers::sample(p).map_or(0., |s| s.level)
-        } else if let Some(s)=expanse::reach::waters::sample(p) {
+        } else if let Some(s)=expanse::reach::contact(p) {
             let floor = bit.hojd(u,v);
             if floor < s.level {return if s.lava {Mark::Lava} else {Mark::Vatten};}
             if !matches!(bed,Mark::Vatten|Mark::Lava) {return bed;}

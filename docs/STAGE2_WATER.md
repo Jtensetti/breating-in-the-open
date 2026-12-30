@@ -55,6 +55,16 @@ cargo test --frozen -p karna --lib every_outer_island_on_foot -- --ignored --noc
 - Godot 4.8 headless checks passed for the [water survey](../spel/prov/soundings.gd) with 65 ground, 40 sky and 32 underground stops. The survey checked a streamed mesh on each layer. Waterline passed 467 checks, river shoal 131 and atlas 12,382. The relief survey passed on all layers.
 - The universal Mac archive passed signature and structure checks. Its headless client passed 1,225 interface, eight pace and nine tool checks. The mixer test confirmed distance attenuation, left and right positioning, mute and expiry. Human listening and rendered inspection of foam, ice, mist and glow remain open.
 
+## Cross-section audit · 30 December 2026
+
+The original descent test followed each centreline. A second survey across the banks found three defects that a centreline pass could miss.
+
+- Ice ended abruptly on ungraded rock. The worst step was about 42 m over a two-metre interval. A graded shoulder and shared transitions at junctions and fans removed 5,011 steps over 2.4 m across 449,341 tested intervals. The passable-bank check tests grades on the upper stretches. It does not claim that every side of every gorge is climbable.
+- At steep falls the mathematical water profile could put a traveller 75 cm away from the visible surface at a bank. Movement, save recovery and contact now use the triangle underfoot. A repeat sweep across 2,336,736 surface points found zero wet/dry disagreements, down from 747. The [bank test](../karna/tests/fall_contact.rs) checks the camera-independent water plane, material and thermal state. The same correction closed 156 liquid contact discrepancies underground. Both exits were usable at all 249 underground water basins.
+- Water on the edge of a hot fissure raised steam but the protective crust could disappear too early. The host checks the footprint of the affected cell on the correct layer. The client uses that same rule to draw cooled rock.
+
+The 8,245,854 centreline samples passed again after regrading. These tests cover the physical and geometric rules. They do not measure final lighting, motion or the sound mix.
+
 ## Keep open during vegetation work
 
 Protect the two impact pockets, stream beds, dry exits, mouths, cargo paths and ice approaches. Use the existing peat and bank materials to place wetland plants. Preserve the open line between the ice toe and spring, and leave the steam visible where a path approaches a hot seam.

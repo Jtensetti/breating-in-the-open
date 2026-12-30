@@ -43,8 +43,9 @@ impl Sim {
         if layer.0 != 0 || layer.1 == 2 {
             return None;
         }
-        let p = vec2(x as f32 + 0.5, z as f32 + 0.5) * RUTA;
-        (self.varld.mark(p.x, p.y, layer.1 == 1) == Mark::Lava).then_some(RESIDUAL_CRUST)
+        let y = if layer.1 == 1 { UNDER } else { 0. };
+        let p = vec3((x as f32 + 0.5) * RUTA, y, (z as f32 + 0.5) * RUTA);
+        kropp::ground::lava_cell(&self.varld, p).then_some(RESIDUAL_CRUST)
     }
 
     /// The same contact rules apply to travellers, mounts and other creatures.
@@ -320,5 +321,42 @@ mod tests {
         bath(&mut sim, vec3(p.x, surface_floor(p.x, p.y), p.y));
         assert_eq!(field(&sim, vec3(p.x, UNDER, p.y)), None);
         crust(&mut sim, vec3(q.x, surface_floor(q.x, q.y), q.y));
+    }
+
+    #[test]
+    fn wet_lava_at_the_edge_of_a_cell_keeps_its_crust_after_the_plume() {
+        let surface = expanse::reach::waters::runs()[20].at(0.42);
+        let under = expanse::deep::waters::courses()[6].at(0.42);
+        for (mid, below) in [(surface, false), (under, true)] {
+            let mut sim = Sim::ny(0);
+            let edge = (0..=96)
+                .flat_map(|i| (0..=96).map(move |j| (i, j)))
+                .find_map(|(i, j)| {
+                    let v = mid + vec2(i as f32 - 48., j as f32 - 48.) * 0.25;
+                    let centre = cell_centre(v);
+                    let is_lava = |q: Vec2| sim.varld.mark(q.x, q.y, below) == Mark::Lava;
+                    if !is_lava(v) || is_lava(centre) {
+                        return None;
+                    }
+                    Some(vec3(v.x, sim.varld.hojd(v.x, v.y, below), v.y))
+                })
+                .expect("mixed lava and rock at the bank");
+            sim.element_pa_mark(0, edge, El::Vatten, 0, None, 1.);
+            assert_eq!(field(&sim, edge), Some((Falt::Anga, sim.tid + 8.)));
+            sim.tid += 8.;
+            sim.falt_tick();
+            assert_eq!(
+                field(&sim, edge),
+                Some((Falt::Kol, sim.tid + 3.)),
+                "{edge:?}"
+            );
+            let (mut user, mut s) = traveller(edge);
+            sim.faltverkan(&mut user, &mut s, DT);
+            assert_eq!(user.hp, 30.);
+            sim.tid += 3.;
+            sim.falt_tick();
+            sim.faltverkan(&mut user, &mut s, DT);
+            assert!(user.hp < 30.);
+        }
     }
 }
