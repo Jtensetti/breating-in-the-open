@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "S303",
+    "errors": [],
+    "warnings": [],
+    "joints": 57,
+    "weighted_joints": 43,
+    "meshes": 28,
+    "vertices": 14963,
+    "clips": {
+      "action_S303_reach_trunk": {
+        "seconds": 2.133,
+        "deform_m": 0.9116,
+        "shift_m": 0.8419
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0605,
+        "shift_m": 0.0605
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.3802,
+        "shift_m": 0.3793
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2722,
+        "shift_m": 0.8721,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2623,
+        "shift_m": 0.2488
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/S303.png": "265edd366fde979f61ed0ab81da807777bcdea2622d68d226e2516b7b9be8213",
+    "production/poses/S303.json": "1fe303ca2572edd4246cebbc360bd9e44dd1a2290d61c31a8b0b5fdeb53102fb",
+    "rigged/S303.glb": "5fdbdb19474369e5a4e686e68cac64345d2d7a473534ad33e0c99723373e0082"
+  },
+  "godot": "S303.glb  57 bones  28 meshes  action_S303_reach_trunk 81°, idle-loop 7° loop, run-loop 38° loop, turn 90°, walk-loop 24° loop"
+}

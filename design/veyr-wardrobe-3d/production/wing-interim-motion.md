@@ -1,0 +1,6 @@
+# Flight harness and pear reach
+
+Run `src/finish_wing_interim.py` in background Blender with `-- S103 S303`. Reimport with `src/review_wing_interim.py -- --every-frame --fast S103 S303`. Each sheet shows four travelling or standing poses and three views of the work pose. The adjacent JSON records triangle intersections for the named pairs over 227 frames per character. Distances below sample vertices over the 65 work frames. They do not bound every possible pose or wind field.
+
+* S103 spreads two pairs of wings from 594 to 1,524 mm tip span. The closest sampled wing vertex stayed 24.5 mm from the webbing and 14.5 mm from the illuminated material. The packed opacity map follows the membrane through the spread. The rear view shows four roots and an unobstructed centre strip.
+* S303 keeps both shoes on a level rung plane while passing the hands around a round trunk. The forward reach grows from 120 to 590 mm. For an upright cylinder of radius 176 mm centred 405 mm in front of the origin, the closest upper garment vertex stayed 37.7 mm clear and the nearest hand vertex stayed 76.3 mm clear. The open sleeves remain in front of the sockets. The rung and bark are analytic fixtures. No climb, grip constraint or tree collision is provided in the export.

@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "S103",
+    "errors": [],
+    "warnings": [],
+    "joints": 56,
+    "weighted_joints": 42,
+    "meshes": 32,
+    "vertices": 15663,
+    "clips": {
+      "action_S103_check_harness": {
+        "seconds": 2.133,
+        "deform_m": 0.9793,
+        "shift_m": 0.7655
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0647,
+        "shift_m": 0.065
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4142,
+        "shift_m": 0.4074
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2789,
+        "shift_m": 0.9485,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2846,
+        "shift_m": 0.2661
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/S103.png": "1ecc57203cd17e58c30e95018fc63c227bede47de1bce5142f57e4f5b8e7dc19",
+    "production/poses/S103.json": "e1b942d46645f371523cabd519935f97a7d24ecb3046762fd45fed66808c3352",
+    "rigged/S103.glb": "6aaf3c49a0c2713320052fbe1f9420d300f14d7743972b01199d94ea76b2edb5"
+  },
+  "godot": "S103.glb  56 bones  32 meshes  action_S103_check_harness 59°, idle-loop 6° loop, run-loop 38° loop, turn 90°, walk-loop 24° loop"
+}

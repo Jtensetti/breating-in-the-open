@@ -1,0 +1,13 @@
+{
+  "id": "S103",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "6aaf3c49a0c2713320052fbe1f9420d300f14d7743972b01199d94ea76b2edb5",
+  "evidence": {
+    "smoke": "S103.glb  56 bones  32 meshes  action_S103_check_harness 59°, idle-loop 6° loop, run-loop 38° loop, turn 90°, walk-loop 24° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/S103.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}
