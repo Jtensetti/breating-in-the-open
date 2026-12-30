@@ -11,7 +11,7 @@ from wing_cuts import SIZES,UPPER,LOWER,LIGHT,pivot,WINGS
 
 
 class Orchard(Glade):
-    def __init__(self,code,verb):
+    def __init__(self,code,verb,root=None):
         self.k=0
         height,reach,stance=SIZES[code]
         CUT[code]=(height/900,stance,92 if reach<180 else 113,(reach+92)/2,reach,verb)
@@ -22,7 +22,7 @@ class Orchard(Glade):
                 name=('Left ' if s>0 else 'Right ')+label
                 self.names[name]=[('fore','hind')[i]+joint+d for joint in ('_root','_mid','_tip')]
                 self.paths[name]=[pivot(code,s,i,j/3) for j in range(4)]
-        Horn.__init__(self,code)
+        Horn.__init__(self,code,root)
         self.rig.name=self.rig.data.name='Wingfolk'
         self.rig['lineage']='Wingfolk'
 

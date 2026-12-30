@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V119",
+    "errors": [],
+    "warnings": [],
+    "joints": 59,
+    "weighted_joints": 49,
+    "meshes": 30,
+    "vertices": 18488,
+    "clips": {
+      "action_V119_spread_to_tuck": {
+        "seconds": 2.133,
+        "deform_m": 1.0085,
+        "shift_m": 0.929
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.2214,
+        "shift_m": 0.1417
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4084,
+        "shift_m": 0.4076
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2822,
+        "shift_m": 0.9489,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2775,
+        "shift_m": 0.2661
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V119.png": "a7a41371b25bb38230f882787e20a5e781b6cb0390d44ddd4beb72826c64dd48",
+    "production/poses/V119.json": "5ce772dd54ddcbe149b38eccc2e5ab8f6f2da981599fef0d42933d9c037fa96c",
+    "rigged/V119.glb": "93ba4e767a4924a0a116f919ce04b02cbcc9ae6e8a47985bd90a17e0b443ae50"
+  },
+  "godot": "V119.glb  59 bones  30 meshes  action_V119_spread_to_tuck 83°, idle-loop 8° loop, run-loop 38° loop, turn 90°, walk-loop 24° loop"
+}
