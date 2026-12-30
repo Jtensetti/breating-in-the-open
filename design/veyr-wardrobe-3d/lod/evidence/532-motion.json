@@ -1,0 +1,4061 @@
+{
+  "10m": {
+    "sha256": "07f2856cbdc58a5a738968cbcb08d47f69c9005b6256506fcb8cc80a0726b33a",
+    "triangles_by_section": {
+      "ridged horn": 1432,
+      "hammer glove": 1096,
+      "protective boot": 2416,
+      "riveted vambrace": 1432,
+      "High split collar": 392,
+      "Bound plait": 600,
+      "Left riveted vambrace": 716,
+      "Checked sash": 532,
+      "gathered breeches": 696,
+      "hammer sleeve": 1328,
+      "Right riveted vambrace": 716,
+      "Rust jacket": 1020,
+      "Soot apron": 1206,
+      "Forged hammer": 374,
+      "Tucked knot and fringe": 500,
+      "Left hammer glove": 524,
+      "Right hammer glove": 572
+    },
+    "method": "exact named close sections",
+    "clips": {
+      "action_532_strike": {
+        "frames": 65,
+        "contact": {
+          "Soot apron/hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/Tucked knot and fringe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/High split collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bound plait/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bound plait/High split collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riveted vambrace/hammer sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riveted vambrace/Checked sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/hammer sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hammer glove/Checked sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/protective boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/ridged horn": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Bound plait": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Soot apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Left hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Tucked knot and fringe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00105,
+            -0.00012
+          ],
+          "hammer_height_mm": [
+            888.47166,
+            2181.53644
+          ],
+          "hammer_forward_mm": [
+            108.63751,
+            727.07516
+          ],
+          "elbow_to_guard_mm": [
+            146.47304,
+            146.47344
+          ],
+          "knot_center_to_hips_mm": [
+            346.23815,
+            367.18914
+          ],
+          "grip_nearest_vertex_mm": [
+            0.02523,
+            0.02579
+          ],
+          "hammer_right_glove_attachment_pairs": [
+            143,
+            143
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.0002215106462699623,
+            "hammer_height_mm": 888.7858390808105,
+            "hammer_forward_mm": 225.3115475177765,
+            "elbow_to_guard_mm": 146.47328853607178,
+            "knot_center_to_hips_mm": 350.5311301487006,
+            "grip_nearest_vertex_mm": 0.025437120712012984,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.0001491421528498904,
+            "hammer_height_mm": 892.2231197357178,
+            "hammer_forward_mm": 237.04969882965088,
+            "elbow_to_guard_mm": 146.47303521633148,
+            "knot_center_to_hips_mm": 350.3019662472014,
+            "grip_nearest_vertex_mm": 0.0255058184848167,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.0002145180530988,
+            "hammer_height_mm": 901.3602137565613,
+            "hammer_forward_mm": 263.0891799926758,
+            "elbow_to_guard_mm": 146.47319912910461,
+            "knot_center_to_hips_mm": 350.0607376637442,
+            "grip_nearest_vertex_mm": 0.025645309506217018,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.0003952622762426472,
+            "hammer_height_mm": 917.0787930488586,
+            "hammer_forward_mm": 301.5334904193878,
+            "elbow_to_guard_mm": 146.47310972213745,
+            "knot_center_to_hips_mm": 349.8087592822463,
+            "grip_nearest_vertex_mm": 0.02562486770329997,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.00027960868465015665,
+            "hammer_height_mm": 940.7632350921631,
+            "hammer_forward_mm": 350.0755727291107,
+            "elbow_to_guard_mm": 146.47333323955536,
+            "knot_center_to_hips_mm": 349.5478835718219,
+            "grip_nearest_vertex_mm": 0.02523700641177129,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.00024536848286516033,
+            "hammer_height_mm": 973.9778637886047,
+            "hammer_forward_mm": 405.9616029262543,
+            "elbow_to_guard_mm": 146.47310972213745,
+            "knot_center_to_hips_mm": 349.2806290201805,
+            "grip_nearest_vertex_mm": 0.025387818823219277,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.0003343513412801258,
+            "hammer_height_mm": 1018.1455612182617,
+            "hammer_forward_mm": 465.98678827285767,
+            "elbow_to_guard_mm": 146.47306501865387,
+            "knot_center_to_hips_mm": 349.0099269768819,
+            "grip_nearest_vertex_mm": 0.025568186174496077,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.00018993739558936795,
+            "hammer_height_mm": 1074.2499828338623,
+            "hammer_forward_mm": 526.561439037323,
+            "elbow_to_guard_mm": 146.47331833839417,
+            "knot_center_to_hips_mm": 348.7379031909788,
+            "grip_nearest_vertex_mm": 0.025558683773851953,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.00018316885075364553,
+            "hammer_height_mm": 1142.5877809524536,
+            "hammer_forward_mm": 583.8586091995239,
+            "elbow_to_guard_mm": 146.47319912910461,
+            "knot_center_to_hips_mm": 348.46848734421644,
+            "grip_nearest_vertex_mm": 0.025600473236409016,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.0002946274264559179,
+            "hammer_height_mm": 1222.5866317749023,
+            "hammer_forward_mm": 634.0438723564148,
+            "elbow_to_guard_mm": 146.47313952445984,
+            "knot_center_to_hips_mm": 348.2030515722052,
+            "grip_nearest_vertex_mm": 0.02568097443145234,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.00025519523205730366,
+            "hammer_height_mm": 1312.7361536026,
+            "hammer_forward_mm": 673.5627055168152,
+            "elbow_to_guard_mm": 146.47339284420013,
+            "knot_center_to_hips_mm": 347.9458688825774,
+            "grip_nearest_vertex_mm": 0.025369759896420874,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.00020867014427494723,
+            "hammer_height_mm": 1410.629153251648,
+            "hammer_forward_mm": 699.4511485099792,
+            "elbow_to_guard_mm": 146.4732587337494,
+            "knot_center_to_hips_mm": 347.6976794567398,
+            "grip_nearest_vertex_mm": 0.025358483981108293,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.00027010429448637296,
+            "hammer_height_mm": 1513.1256580352783,
+            "hammer_forward_mm": 709.6208333969116,
+            "elbow_to_guard_mm": 146.47330343723297,
+            "knot_center_to_hips_mm": 347.46353629299904,
+            "grip_nearest_vertex_mm": 0.025389968868694268,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.0002120928002113942,
+            "hammer_height_mm": 1616.624355316162,
+            "hammer_forward_mm": 703.0709385871887,
+            "elbow_to_guard_mm": 146.4732140302658,
+            "knot_center_to_hips_mm": 347.2433658874413,
+            "grip_nearest_vertex_mm": 0.02578548446763307,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.00012049932252011786,
+            "hammer_height_mm": 1717.3937559127808,
+            "hammer_forward_mm": 679.9947619438171,
+            "elbow_to_guard_mm": 146.47331833839417,
+            "knot_center_to_hips_mm": 347.04025484018814,
+            "grip_nearest_vertex_mm": 0.025512807042105123,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.0001975854218017048,
+            "hammer_height_mm": 1811.9319677352905,
+            "hammer_forward_mm": 641.7564749717712,
+            "elbow_to_guard_mm": 146.47328853607178,
+            "knot_center_to_hips_mm": 346.8576585616862,
+            "grip_nearest_vertex_mm": 0.025464179998380132,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.00018726936446000764,
+            "hammer_height_mm": 1897.2958326339722,
+            "hammer_forward_mm": 590.7465219497681,
+            "elbow_to_guard_mm": 146.47343754768372,
+            "knot_center_to_hips_mm": 346.69579884876043,
+            "grip_nearest_vertex_mm": 0.02547213080106303,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.00019897709080396453,
+            "hammer_height_mm": 1971.3472127914429,
+            "hammer_forward_mm": 530.1334261894226,
+            "elbow_to_guard_mm": 146.47336304187775,
+            "knot_center_to_hips_mm": 346.557364576247,
+            "grip_nearest_vertex_mm": 0.02547601798141841,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.0002520997668398195,
+            "hammer_height_mm": 2032.9020023345947,
+            "hammer_forward_mm": 463.56201171875,
+            "elbow_to_guard_mm": 146.47313952445984,
+            "knot_center_to_hips_mm": 346.44225747811726,
+            "grip_nearest_vertex_mm": 0.02533703991502989,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.00025432481720599753,
+            "hammer_height_mm": 2081.7534923553467,
+            "hammer_forward_mm": 394.8340117931366,
+            "elbow_to_guard_mm": 146.47312462329865,
+            "knot_center_to_hips_mm": 346.3530956487182,
+            "grip_nearest_vertex_mm": 0.025404326152056456,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.00023215528699438437,
+            "hammer_height_mm": 2118.583917617798,
+            "hammer_forward_mm": 327.63010263442993,
+            "elbow_to_guard_mm": 146.47319912910461,
+            "knot_center_to_hips_mm": 346.28868753850765,
+            "grip_nearest_vertex_mm": 0.025387467758264393,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.0002223345632046403,
+            "hammer_height_mm": 2144.7806358337402,
+            "hammer_forward_mm": 265.300452709198,
+            "elbow_to_guard_mm": 146.47328853607178,
+            "knot_center_to_hips_mm": 346.2497967276596,
+            "grip_nearest_vertex_mm": 0.025401039238204248,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.00014301463124866132,
+            "hammer_height_mm": 2162.1930599212646,
+            "hammer_forward_mm": 210.74482798576355,
+            "elbow_to_guard_mm": 146.473228931427,
+            "knot_center_to_hips_mm": 346.2381465872052,
+            "grip_nearest_vertex_mm": 0.025485220248810947,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.00036695223570859525,
+            "hammer_height_mm": 2172.8546619415283,
+            "hammer_forward_mm": 166.38904809951782,
+            "elbow_to_guard_mm": 146.47331833839417,
+            "knot_center_to_hips_mm": 346.2519337209782,
+            "grip_nearest_vertex_mm": 0.025516223104204983,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.00025368348133270047,
+            "hammer_height_mm": 2178.6932945251465,
+            "hammer_forward_mm": 134.23565030097961,
+            "elbow_to_guard_mm": 146.4732438325882,
+            "knot_center_to_hips_mm": 346.2909359028719,
+            "grip_nearest_vertex_mm": 0.025597249987185933,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.00025323521413156413,
+            "hammer_height_mm": 2181.2407970428467,
+            "hammer_forward_mm": 115.9643828868866,
+            "elbow_to_guard_mm": 146.47313952445984,
+            "knot_center_to_hips_mm": 346.35337328162666,
+            "grip_nearest_vertex_mm": 0.025443019694648683,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.0003356037154844671,
+            "hammer_height_mm": 2181.5364360809326,
+            "hammer_forward_mm": 111.72103136777878,
+            "elbow_to_guard_mm": 146.47336304187775,
+            "knot_center_to_hips_mm": 346.4399193668587,
+            "grip_nearest_vertex_mm": 0.0253514081123285,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.00032378710557168233,
+            "hammer_height_mm": 2181.414842605591,
+            "hammer_forward_mm": 110.23607850074768,
+            "elbow_to_guard_mm": 146.47339284420013,
+            "knot_center_to_hips_mm": 346.5510714061573,
+            "grip_nearest_vertex_mm": 0.025640814783400856,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.00017567325016898394,
+            "hammer_height_mm": 2181.2825202941895,
+            "hammer_forward_mm": 108.63751173019409,
+            "elbow_to_guard_mm": 146.47331833839417,
+            "knot_center_to_hips_mm": 346.6864222557422,
+            "grip_nearest_vertex_mm": 0.025455754439462908,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.00033275711075475556,
+            "hammer_height_mm": 2179.1024208068848,
+            "hammer_forward_mm": 117.46092140674591,
+            "elbow_to_guard_mm": 146.47334814071655,
+            "knot_center_to_hips_mm": 347.0248424946702,
+            "grip_nearest_vertex_mm": 0.025531824576319195,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.00023015226702227665,
+            "hammer_height_mm": 2170.4018115997314,
+            "hammer_forward_mm": 153.47230434417725,
+            "elbow_to_guard_mm": 146.47336304187775,
+            "knot_center_to_hips_mm": 347.8282840357054,
+            "grip_nearest_vertex_mm": 0.025374258257215843,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.0002124346565324231,
+            "hammer_height_mm": 2152.211904525757,
+            "hammer_forward_mm": 212.72964775562286,
+            "elbow_to_guard_mm": 146.47315442562103,
+            "knot_center_to_hips_mm": 348.97901938696833,
+            "grip_nearest_vertex_mm": 0.025457011361140758,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.0004712912868853891,
+            "hammer_height_mm": 2120.408773422241,
+            "hammer_forward_mm": 289.8922860622406,
+            "elbow_to_guard_mm": 146.47310972213745,
+            "knot_center_to_hips_mm": 350.3562585324784,
+            "grip_nearest_vertex_mm": 0.025411194656044245,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.0005711506787520193,
+            "hammer_height_mm": 2070.9266662597656,
+            "hammer_forward_mm": 378.3833086490631,
+            "elbow_to_guard_mm": 146.47327363491058,
+            "knot_center_to_hips_mm": 351.8705435749319,
+            "grip_nearest_vertex_mm": 0.025517558242427185,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.0005069259714218788,
+            "hammer_height_mm": 2000.9536743164062,
+            "hammer_forward_mm": 470.47656774520874,
+            "elbow_to_guard_mm": 146.47333323955536,
+            "knot_center_to_hips_mm": 353.45109197762844,
+            "grip_nearest_vertex_mm": 0.025410898160771467,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.0005641061306960182,
+            "hammer_height_mm": 1909.9009037017822,
+            "hammer_forward_mm": 557.8283667564392,
+            "elbow_to_guard_mm": 146.473228931427,
+            "knot_center_to_hips_mm": 355.0535294750615,
+            "grip_nearest_vertex_mm": 0.025535860913805664,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.000622932361693529,
+            "hammer_height_mm": 1799.9416589736938,
+            "hammer_forward_mm": 632.414698600769,
+            "elbow_to_guard_mm": 146.473228931427,
+            "knot_center_to_hips_mm": 356.6375429630287,
+            "grip_nearest_vertex_mm": 0.025465644284849986,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.0004953765824211587,
+            "hammer_height_mm": 1675.9799718856812,
+            "hammer_forward_mm": 687.66850233078,
+            "elbow_to_guard_mm": 146.47327363491058,
+            "knot_center_to_hips_mm": 358.17767055927993,
+            "grip_nearest_vertex_mm": 0.02554370257712435,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.0005584425935012405,
+            "hammer_height_mm": 1545.0029373168945,
+            "hammer_forward_mm": 719.5243835449219,
+            "elbow_to_guard_mm": 146.4732438325882,
+            "knot_center_to_hips_mm": 359.648789415698,
+            "grip_nearest_vertex_mm": 0.025556233595125377,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.000843056852772861,
+            "hammer_height_mm": 1414.9692058563232,
+            "hammer_forward_mm": 727.0751595497131,
+            "elbow_to_guard_mm": 146.47333323955536,
+            "knot_center_to_hips_mm": 361.0349445172144,
+            "grip_nearest_vertex_mm": 0.025479521355009638,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.0007717237622273387,
+            "hammer_height_mm": 1293.5025691986084,
+            "hammer_forward_mm": 712.6505374908447,
+            "elbow_to_guard_mm": 146.47328853607178,
+            "knot_center_to_hips_mm": 362.31576383373203,
+            "grip_nearest_vertex_mm": 0.025227784135495313,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.000760361672291765,
+            "hammer_height_mm": 1186.7420673370361,
+            "hammer_forward_mm": 681.3099980354309,
+            "elbow_to_guard_mm": 146.47319912910461,
+            "knot_center_to_hips_mm": 363.477233607325,
+            "grip_nearest_vertex_mm": 0.02573176425357815,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.0008549214953745832,
+            "hammer_height_mm": 1098.6347198486328,
+            "hammer_forward_mm": 639.9152278900146,
+            "elbow_to_guard_mm": 146.4732587337494,
+            "knot_center_to_hips_mm": 364.5023031673808,
+            "grip_nearest_vertex_mm": 0.02550300632719882,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.0008530375907866983,
+            "hammer_height_mm": 1030.8183431625366,
+            "hammer_forward_mm": 596.04811668396,
+            "elbow_to_guard_mm": 146.47315442562103,
+            "knot_center_to_hips_mm": 365.3748402806428,
+            "grip_nearest_vertex_mm": 0.02556354957050644,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.0010530422969168285,
+            "hammer_height_mm": 983.0915331840515,
+            "hammer_forward_mm": 557.0416450500488,
+            "elbow_to_guard_mm": 146.473228931427,
+            "knot_center_to_hips_mm": 366.0791770413248,
+            "grip_nearest_vertex_mm": 0.02545245661167428,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.0009844618489296408,
+            "hammer_height_mm": 954.347550868988,
+            "hammer_forward_mm": 529.2860865592957,
+            "elbow_to_guard_mm": 146.47334814071655,
+            "knot_center_to_hips_mm": 366.5949232509303,
+            "grip_nearest_vertex_mm": 0.025486475351499394,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.0008513777629559627,
+            "hammer_height_mm": 943.7741041183472,
+            "hammer_forward_mm": 517.8031921386719,
+            "elbow_to_guard_mm": 146.47316932678223,
+            "knot_center_to_hips_mm": 366.9040516746944,
+            "grip_nearest_vertex_mm": 0.025482797354925424,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.0009829698228713823,
+            "hammer_height_mm": 943.8068866729736,
+            "hammer_forward_mm": 517.383873462677,
+            "elbow_to_guard_mm": 146.47313952445984,
+            "knot_center_to_hips_mm": 367.0793878903547,
+            "grip_nearest_vertex_mm": 0.02548830525483936,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.0010274809483235003,
+            "hammer_height_mm": 943.5702562332153,
+            "hammer_forward_mm": 516.1340832710266,
+            "elbow_to_guard_mm": 146.47318422794342,
+            "knot_center_to_hips_mm": 367.1891410263402,
+            "grip_nearest_vertex_mm": 0.025618854124331847,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.0009236867981599062,
+            "hammer_height_mm": 941.8122172355652,
+            "hammer_forward_mm": 509.97859239578247,
+            "elbow_to_guard_mm": 146.4732438325882,
+            "knot_center_to_hips_mm": 367.0615528080828,
+            "grip_nearest_vertex_mm": 0.025554010790074244,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.0009651474783822778,
+            "hammer_height_mm": 938.6747479438782,
+            "hammer_forward_mm": 499.0968704223633,
+            "elbow_to_guard_mm": 146.47331833839417,
+            "knot_center_to_hips_mm": 366.7018473768435,
+            "grip_nearest_vertex_mm": 0.025525423552608117,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.00093889252639201,
+            "hammer_height_mm": 934.4472289085388,
+            "hammer_forward_mm": 483.9985966682434,
+            "elbow_to_guard_mm": 146.47315442562103,
+            "knot_center_to_hips_mm": 366.1331310268796,
+            "grip_nearest_vertex_mm": 0.025425939384149387,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.0008163027018781577,
+            "hammer_height_mm": 929.4329881668091,
+            "hammer_forward_mm": 465.1850461959839,
+            "elbow_to_guard_mm": 146.47328853607178,
+            "knot_center_to_hips_mm": 365.37291454306654,
+            "grip_nearest_vertex_mm": 0.02542698712204583,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.0007664991130695853,
+            "hammer_height_mm": 923.933744430542,
+            "hammer_forward_mm": 443.1953430175781,
+            "elbow_to_guard_mm": 146.47327363491058,
+            "knot_center_to_hips_mm": 364.43926328974356,
+            "grip_nearest_vertex_mm": 0.02541823596402537,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.0008101130219984043,
+            "hammer_height_mm": 918.2369709014893,
+            "hammer_forward_mm": 418.64025592803955,
+            "elbow_to_guard_mm": 146.47318422794342,
+            "knot_center_to_hips_mm": 363.34925958369143,
+            "grip_nearest_vertex_mm": 0.02546662108215969,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.0005020576168135449,
+            "hammer_height_mm": 912.6086235046387,
+            "hammer_forward_mm": 392.223060131073,
+            "elbow_to_guard_mm": 146.47319912910461,
+            "knot_center_to_hips_mm": 362.12001062718025,
+            "grip_nearest_vertex_mm": 0.025291796191595495,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.000685240706843615,
+            "hammer_height_mm": 907.278299331665,
+            "hammer_forward_mm": 364.7457957267761,
+            "elbow_to_guard_mm": 146.47310972213745,
+            "knot_center_to_hips_mm": 360.7725976374822,
+            "grip_nearest_vertex_mm": 0.025473036657785997,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.0004673391913456726,
+            "hammer_height_mm": 902.4349451065063,
+            "hammer_forward_mm": 337.10330724716187,
+            "elbow_to_guard_mm": 146.47319912910461,
+            "knot_center_to_hips_mm": 359.3263243280816,
+            "grip_nearest_vertex_mm": 0.02549248529248871,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.0004896476184512721,
+            "hammer_height_mm": 898.2203602790833,
+            "hammer_forward_mm": 310.27013063430786,
+            "elbow_to_guard_mm": 146.47315442562103,
+            "knot_center_to_hips_mm": 357.8094188430507,
+            "grip_nearest_vertex_mm": 0.025450803150306456,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.0005648345222653006,
+            "hammer_height_mm": 894.7279453277588,
+            "hammer_forward_mm": 285.2784991264343,
+            "elbow_to_guard_mm": 146.47316932678223,
+            "knot_center_to_hips_mm": 356.2589432509848,
+            "grip_nearest_vertex_mm": 0.025462386474828236,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.00032714791586840875,
+            "hammer_height_mm": 892.0069336891174,
+            "hammer_forward_mm": 263.19557428359985,
+            "elbow_to_guard_mm": 146.4732587337494,
+            "knot_center_to_hips_mm": 354.72060560549835,
+            "grip_nearest_vertex_mm": 0.025445040591876023,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.0004343841624177003,
+            "hammer_height_mm": 890.0678753852844,
+            "hammer_forward_mm": 245.10009586811066,
+            "elbow_to_guard_mm": 146.47319912910461,
+            "knot_center_to_hips_mm": 353.26616629899416,
+            "grip_nearest_vertex_mm": 0.02534928898967337,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.0003810854423136334,
+            "hammer_height_mm": 888.8964653015137,
+            "hammer_forward_mm": 232.06433653831482,
+            "elbow_to_guard_mm": 146.47336304187775,
+            "knot_center_to_hips_mm": 351.9933272739017,
+            "grip_nearest_vertex_mm": 0.02545869028836023,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.0002525258366858907,
+            "hammer_height_mm": 888.4716629981995,
+            "hammer_forward_mm": 225.13365745544434,
+            "elbow_to_guard_mm": 146.4732140302658,
+            "knot_center_to_hips_mm": 351.0302421923311,
+            "grip_nearest_vertex_mm": 0.025579856810509227,
+            "hammer_right_glove_attachment_pairs": 143
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.0002215106462699623,
+            "hammer_height_mm": 888.7858390808105,
+            "hammer_forward_mm": 225.3115475177765,
+            "elbow_to_guard_mm": 146.47328853607178,
+            "knot_center_to_hips_mm": 350.5311301487006,
+            "grip_nearest_vertex_mm": 0.025437120712012984,
+            "hammer_right_glove_attachment_pairs": 143
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Soot apron/hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/Tucked knot and fringe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/High split collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bound plait/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bound plait/High split collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riveted vambrace/hammer sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riveted vambrace/Checked sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/hammer sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hammer glove/Checked sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/protective boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/ridged horn": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Bound plait": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Soot apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Left hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Tucked knot and fringe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00039,
+            -0.00013
+          ],
+          "hammer_height_mm": [
+            881.04779,
+            895.12694
+          ],
+          "hammer_forward_mm": [
+            181.63022,
+            264.16114
+          ],
+          "elbow_to_guard_mm": [
+            146.47304,
+            146.47341
+          ],
+          "knot_center_to_hips_mm": [
+            345.8155,
+            351.58184
+          ],
+          "grip_nearest_vertex_mm": [
+            0.02532,
+            0.02566
+          ],
+          "hammer_right_glove_attachment_pairs": [
+            143,
+            143
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Soot apron/hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/Tucked knot and fringe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/High split collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bound plait/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bound plait/High split collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riveted vambrace/hammer sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riveted vambrace/Checked sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/hammer sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hammer glove/Checked sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/protective boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/ridged horn": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Bound plait": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Soot apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Left hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Tucked knot and fringe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00163,
+            3.32997
+          ],
+          "hammer_height_mm": [
+            795.77273,
+            847.78237
+          ],
+          "hammer_forward_mm": [
+            38.89687,
+            300.73559
+          ],
+          "elbow_to_guard_mm": [
+            146.47308,
+            146.47339
+          ],
+          "knot_center_to_hips_mm": [
+            368.9084,
+            385.18333
+          ],
+          "grip_nearest_vertex_mm": [
+            0.02551,
+            0.0257
+          ],
+          "hammer_right_glove_attachment_pairs": [
+            143,
+            143
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Soot apron/hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/Tucked knot and fringe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/High split collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bound plait/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bound plait/High split collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riveted vambrace/hammer sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riveted vambrace/Checked sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/hammer sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hammer glove/Checked sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/protective boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/ridged horn": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Bound plait": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Soot apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Left hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Tucked knot and fringe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00076,
+            -2e-05
+          ],
+          "hammer_height_mm": [
+            843.40292,
+            889.83947
+          ],
+          "hammer_forward_mm": [
+            225.31155,
+            578.17668
+          ],
+          "elbow_to_guard_mm": [
+            146.47309,
+            146.47341
+          ],
+          "knot_center_to_hips_mm": [
+            348.04676,
+            366.10347
+          ],
+          "grip_nearest_vertex_mm": [
+            0.02531,
+            0.02562
+          ],
+          "hammer_right_glove_attachment_pairs": [
+            143,
+            143
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Soot apron/hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/Tucked knot and fringe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/High split collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bound plait/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bound plait/High split collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riveted vambrace/hammer sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riveted vambrace/Checked sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/hammer sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hammer glove/Checked sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/protective boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/ridged horn": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Bound plait": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Soot apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Left hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Tucked knot and fringe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.0012,
+            -0.00023
+          ],
+          "hammer_height_mm": [
+            834.70994,
+            875.7785
+          ],
+          "hammer_forward_mm": [
+            124.76584,
+            285.34716
+          ],
+          "elbow_to_guard_mm": [
+            146.47311,
+            146.47335
+          ],
+          "knot_center_to_hips_mm": [
+            357.16682,
+            377.16761
+          ],
+          "grip_nearest_vertex_mm": [
+            0.02548,
+            0.02579
+          ],
+          "hammer_right_glove_attachment_pairs": [
+            143,
+            143
+          ]
+        }
+      }
+    },
+    "scope": "named clearances and grip attachment samples through actual exported clips; no physical anvil or live impacts"
+  },
+  "40m": {
+    "sha256": "30d0c9d97b2bcfab85835a728afe91621b2178183527f7db813b6d1e7c29a017",
+    "triangles_by_section": {
+      "ridged horn": 440,
+      "hammer glove": 279,
+      "protective boot": 388,
+      "riveted vambrace": 344,
+      "High split collar": 144,
+      "Bound plait": 180,
+      "Left riveted vambrace": 172,
+      "Checked sash": 288,
+      "gathered breeches": 220,
+      "hammer sleeve": 348,
+      "Right riveted vambrace": 172,
+      "Rust jacket": 350,
+      "Soot apron": 429,
+      "Forged hammer": 174,
+      "Tucked knot and fringe": 189,
+      "Left hammer glove": 139,
+      "Right hammer glove": 140
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_532_strike": {
+        "frames": 65,
+        "contact": {
+          "Soot apron/hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/Tucked knot and fringe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/High split collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bound plait/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bound plait/High split collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riveted vambrace/hammer sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riveted vambrace/Checked sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/hammer sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hammer glove/Checked sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/protective boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/ridged horn": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Bound plait": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Soot apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Left hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Tucked knot and fringe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.00228,
+            0.00314
+          ],
+          "hammer_height_mm": [
+            888.47184,
+            2181.5362
+          ],
+          "hammer_forward_mm": [
+            108.63759,
+            727.0751
+          ],
+          "elbow_to_guard_mm": [
+            148.05804,
+            148.05846
+          ],
+          "knot_center_to_hips_mm": [
+            349.11238,
+            370.02744
+          ],
+          "grip_nearest_vertex_mm": [
+            0.02584,
+            0.02622
+          ],
+          "hammer_right_glove_attachment_pairs": [
+            149,
+            149
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 0.0030054518447286682,
+            "hammer_height_mm": 888.7860178947449,
+            "hammer_forward_mm": 225.31145811080933,
+            "elbow_to_guard_mm": 148.058220744133,
+            "knot_center_to_hips_mm": 353.38989875233244,
+            "grip_nearest_vertex_mm": 0.02599542131065391,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 1,
+            "floor_mm": 0.0029750071917078458,
+            "hammer_height_mm": 892.223060131073,
+            "hammer_forward_mm": 237.04960942268372,
+            "elbow_to_guard_mm": 148.05816113948822,
+            "knot_center_to_hips_mm": 353.16087181368096,
+            "grip_nearest_vertex_mm": 0.0259318057942437,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 2,
+            "floor_mm": 0.002988150072269491,
+            "hammer_height_mm": 901.360273361206,
+            "hammer_forward_mm": 263.089120388031,
+            "elbow_to_guard_mm": 148.05826544761658,
+            "knot_center_to_hips_mm": 352.91924411034415,
+            "grip_nearest_vertex_mm": 0.025961791834561154,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 3,
+            "floor_mm": 0.0029814814297424164,
+            "hammer_height_mm": 917.0787930488586,
+            "hammer_forward_mm": 301.53343081474304,
+            "elbow_to_guard_mm": 148.05825054645538,
+            "knot_center_to_hips_mm": 352.66689244337385,
+            "grip_nearest_vertex_mm": 0.025959243430406787,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 4,
+            "floor_mm": 0.003007516625075368,
+            "hammer_height_mm": 940.7632350921631,
+            "hammer_forward_mm": 350.07548332214355,
+            "elbow_to_guard_mm": 148.05825054645538,
+            "knot_center_to_hips_mm": 352.40620000981295,
+            "grip_nearest_vertex_mm": 0.02599015351734124,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 5,
+            "floor_mm": 0.0029828793230990414,
+            "hammer_height_mm": 973.9778637886047,
+            "hammer_forward_mm": 405.9615731239319,
+            "elbow_to_guard_mm": 148.0582356452942,
+            "knot_center_to_hips_mm": 352.13915632291776,
+            "grip_nearest_vertex_mm": 0.02611793934192974,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 6,
+            "floor_mm": 0.002984839738928713,
+            "hammer_height_mm": 1018.1457996368408,
+            "hammer_forward_mm": 465.9867286682129,
+            "elbow_to_guard_mm": 148.05826544761658,
+            "knot_center_to_hips_mm": 351.86837718195625,
+            "grip_nearest_vertex_mm": 0.02596151716716122,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 7,
+            "floor_mm": 0.0029889024517615326,
+            "hammer_height_mm": 1074.250340461731,
+            "hammer_forward_mm": 526.5613794326782,
+            "elbow_to_guard_mm": 148.05814623832703,
+            "knot_center_to_hips_mm": 351.59740076080254,
+            "grip_nearest_vertex_mm": 0.025987077606259845,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 8,
+            "floor_mm": 0.0030285641514637973,
+            "hammer_height_mm": 1142.5879001617432,
+            "hammer_forward_mm": 583.8585495948792,
+            "elbow_to_guard_mm": 148.05811643600464,
+            "knot_center_to_hips_mm": 351.32773163510274,
+            "grip_nearest_vertex_mm": 0.025892370103974827,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 9,
+            "floor_mm": 0.0029857176286895992,
+            "hammer_height_mm": 1222.586750984192,
+            "hammer_forward_mm": 634.0436339378357,
+            "elbow_to_guard_mm": 148.05807173252106,
+            "knot_center_to_hips_mm": 351.0636227246217,
+            "grip_nearest_vertex_mm": 0.025952211217372678,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 10,
+            "floor_mm": 0.0030463850180240115,
+            "hammer_height_mm": 1312.7361536026,
+            "hammer_forward_mm": 673.5625863075256,
+            "elbow_to_guard_mm": 148.05811643600464,
+            "knot_center_to_hips_mm": 350.80614187497565,
+            "grip_nearest_vertex_mm": 0.025954794182325713,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 11,
+            "floor_mm": 0.0029992729650984984,
+            "hammer_height_mm": 1410.6296300888062,
+            "hammer_forward_mm": 699.451208114624,
+            "elbow_to_guard_mm": 148.05829524993896,
+            "knot_center_to_hips_mm": 350.55928075814114,
+            "grip_nearest_vertex_mm": 0.02606088310130872,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 12,
+            "floor_mm": 0.0030694443466927623,
+            "hammer_height_mm": 1513.126015663147,
+            "hammer_forward_mm": 709.6208930015564,
+            "elbow_to_guard_mm": 148.05832505226135,
+            "knot_center_to_hips_mm": 350.3254650708816,
+            "grip_nearest_vertex_mm": 0.02610418050608132,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 13,
+            "floor_mm": 0.003014234152942663,
+            "hammer_height_mm": 1616.624355316162,
+            "hammer_forward_mm": 703.0709385871887,
+            "elbow_to_guard_mm": 148.05816113948822,
+            "knot_center_to_hips_mm": 350.10621992780966,
+            "grip_nearest_vertex_mm": 0.02594276338641066,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 14,
+            "floor_mm": 0.0031438173664355418,
+            "hammer_height_mm": 1717.3938751220703,
+            "hammer_forward_mm": 679.9947023391724,
+            "elbow_to_guard_mm": 148.05831015110016,
+            "knot_center_to_hips_mm": 349.904634290944,
+            "grip_nearest_vertex_mm": 0.025968205591198057,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 15,
+            "floor_mm": 0.003002840685439878,
+            "hammer_height_mm": 1811.9322061538696,
+            "hammer_forward_mm": 641.7564749717712,
+            "elbow_to_guard_mm": 148.05816113948822,
+            "knot_center_to_hips_mm": 349.72310414112115,
+            "grip_nearest_vertex_mm": 0.025969437047024257,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 16,
+            "floor_mm": 0.003008226485690102,
+            "hammer_height_mm": 1897.2957134246826,
+            "hammer_forward_mm": 590.7463431358337,
+            "elbow_to_guard_mm": 148.05832505226135,
+            "knot_center_to_hips_mm": 349.56210898444493,
+            "grip_nearest_vertex_mm": 0.02599707295303233,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 17,
+            "floor_mm": 0.0030468743261735654,
+            "hammer_height_mm": 1971.3469743728638,
+            "hammer_forward_mm": 530.1334857940674,
+            "elbow_to_guard_mm": 148.0582356452942,
+            "knot_center_to_hips_mm": 349.42509546873924,
+            "grip_nearest_vertex_mm": 0.025930006813723594,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 18,
+            "floor_mm": 0.003112910235358868,
+            "hammer_height_mm": 2032.9017639160156,
+            "hammer_forward_mm": 463.56210112571716,
+            "elbow_to_guard_mm": 148.05829524993896,
+            "knot_center_to_hips_mm": 349.31120931285733,
+            "grip_nearest_vertex_mm": 0.025947127141989768,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 19,
+            "floor_mm": 0.003069421154577867,
+            "hammer_height_mm": 2081.753730773926,
+            "hammer_forward_mm": 394.8340713977814,
+            "elbow_to_guard_mm": 148.0581760406494,
+            "knot_center_to_hips_mm": 349.22289064478656,
+            "grip_nearest_vertex_mm": 0.026024596081697382,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 20,
+            "floor_mm": 0.003040800265807775,
+            "hammer_height_mm": 2118.583917617798,
+            "hammer_forward_mm": 327.63001322746277,
+            "elbow_to_guard_mm": 148.05829524993896,
+            "knot_center_to_hips_mm": 349.16042093039795,
+            "grip_nearest_vertex_mm": 0.02616252277221065,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 21,
+            "floor_mm": 0.003056810328416759,
+            "hammer_height_mm": 2144.7806358337402,
+            "hammer_forward_mm": 265.3004229068756,
+            "elbow_to_guard_mm": 148.05808663368225,
+            "knot_center_to_hips_mm": 349.1233972326728,
+            "grip_nearest_vertex_mm": 0.02610418050608132,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 22,
+            "floor_mm": 0.0031184611088974634,
+            "hammer_height_mm": 2162.1928215026855,
+            "hammer_forward_mm": 210.74487268924713,
+            "elbow_to_guard_mm": 148.0581909418106,
+            "knot_center_to_hips_mm": 349.1123765243935,
+            "grip_nearest_vertex_mm": 0.025937015379895456,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 23,
+            "floor_mm": 0.0030123528631520458,
+            "hammer_height_mm": 2172.8546619415283,
+            "hammer_forward_mm": 166.38913750648499,
+            "elbow_to_guard_mm": 148.05816113948822,
+            "knot_center_to_hips_mm": 349.12749998177196,
+            "grip_nearest_vertex_mm": 0.025991359507315792,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 24,
+            "floor_mm": 0.003059265509364195,
+            "hammer_height_mm": 2178.6932945251465,
+            "hammer_forward_mm": 134.2356652021408,
+            "elbow_to_guard_mm": 148.05829524993896,
+            "knot_center_to_hips_mm": 349.1667810970153,
+            "grip_nearest_vertex_mm": 0.02601680353109259,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 25,
+            "floor_mm": 0.0029596890271932352,
+            "hammer_height_mm": 2181.241035461426,
+            "hammer_forward_mm": 115.96422642469406,
+            "elbow_to_guard_mm": 148.05832505226135,
+            "knot_center_to_hips_mm": 349.2311564264285,
+            "grip_nearest_vertex_mm": 0.026062578399432823,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 26,
+            "floor_mm": 0.0030603430332121206,
+            "hammer_height_mm": 2181.5361976623535,
+            "hammer_forward_mm": 111.72118782997131,
+            "elbow_to_guard_mm": 148.0582058429718,
+            "knot_center_to_hips_mm": 349.31870716500674,
+            "grip_nearest_vertex_mm": 0.026037781935883686,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 27,
+            "floor_mm": 0.0030879873520461842,
+            "hammer_height_mm": 2181.4141273498535,
+            "hammer_forward_mm": 110.23613810539246,
+            "elbow_to_guard_mm": 148.05836975574493,
+            "knot_center_to_hips_mm": 349.4312482587448,
+            "grip_nearest_vertex_mm": 0.026076984795508906,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 28,
+            "floor_mm": 0.0030423068437812617,
+            "hammer_height_mm": 2181.2822818756104,
+            "hammer_forward_mm": 108.63758623600006,
+            "elbow_to_guard_mm": 148.05828034877777,
+            "knot_center_to_hips_mm": 349.5673282209027,
+            "grip_nearest_vertex_mm": 0.02611395211715717,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 29,
+            "floor_mm": 0.002938460966106504,
+            "hammer_height_mm": 2179.1024208068848,
+            "hammer_forward_mm": 117.46099591255188,
+            "elbow_to_guard_mm": 148.0581909418106,
+            "knot_center_to_hips_mm": 349.9070683585403,
+            "grip_nearest_vertex_mm": 0.02597906677692663,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 30,
+            "floor_mm": 0.002985132141475333,
+            "hammer_height_mm": 2170.4015731811523,
+            "hammer_forward_mm": 153.47236394882202,
+            "elbow_to_guard_mm": 148.05810153484344,
+            "knot_center_to_hips_mm": 350.7106248470484,
+            "grip_nearest_vertex_mm": 0.02606193083920516,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 31,
+            "floor_mm": 0.0031191573270916706,
+            "hammer_height_mm": 2152.211904525757,
+            "hammer_forward_mm": 212.72960305213928,
+            "elbow_to_guard_mm": 148.05829524993896,
+            "knot_center_to_hips_mm": 351.8602468032248,
+            "grip_nearest_vertex_mm": 0.026085341232828796,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 32,
+            "floor_mm": 0.0027803282591776224,
+            "hammer_height_mm": 2120.408773422241,
+            "hammer_forward_mm": 289.89219665527344,
+            "elbow_to_guard_mm": 148.05825054645538,
+            "knot_center_to_hips_mm": 353.23527255319493,
+            "grip_nearest_vertex_mm": 0.02601291998871602,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 33,
+            "floor_mm": 0.002727465471252799,
+            "hammer_height_mm": 2070.9269046783447,
+            "hammer_forward_mm": 378.3833682537079,
+            "elbow_to_guard_mm": 148.05825054645538,
+            "knot_center_to_hips_mm": 354.74713211252043,
+            "grip_nearest_vertex_mm": 0.026032103050965816,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 34,
+            "floor_mm": 0.002799987441903795,
+            "hammer_height_mm": 2000.9539127349854,
+            "hammer_forward_mm": 470.47650814056396,
+            "elbow_to_guard_mm": 148.05825054645538,
+            "knot_center_to_hips_mm": 356.32678438878304,
+            "grip_nearest_vertex_mm": 0.025903429559548385,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 35,
+            "floor_mm": 0.002795892214635387,
+            "hammer_height_mm": 1909.9007844924927,
+            "hammer_forward_mm": 557.8283071517944,
+            "elbow_to_guard_mm": 148.05826544761658,
+            "knot_center_to_hips_mm": 357.92568467139756,
+            "grip_nearest_vertex_mm": 0.026028399588540196,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 36,
+            "floor_mm": 0.002719751591939712,
+            "hammer_height_mm": 1799.9417781829834,
+            "hammer_forward_mm": 632.4145793914795,
+            "elbow_to_guard_mm": 148.05825054645538,
+            "knot_center_to_hips_mm": 359.5071243926812,
+            "grip_nearest_vertex_mm": 0.025971010472858325,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 37,
+            "floor_mm": 0.002646866505529033,
+            "hammer_height_mm": 1675.9802103042603,
+            "hammer_forward_mm": 687.6684427261353,
+            "elbow_to_guard_mm": 148.0581760406494,
+            "knot_center_to_hips_mm": 361.04364601845265,
+            "grip_nearest_vertex_mm": 0.025920962798409164,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 38,
+            "floor_mm": 0.0027133271487400634,
+            "hammer_height_mm": 1545.003056526184,
+            "hammer_forward_mm": 719.5244431495667,
+            "elbow_to_guard_mm": 148.05825054645538,
+            "knot_center_to_hips_mm": 362.51225399401494,
+            "grip_nearest_vertex_mm": 0.025838131477939896,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 39,
+            "floor_mm": 0.0024508938167855376,
+            "hammer_height_mm": 1414.969563484192,
+            "hammer_forward_mm": 727.0750999450684,
+            "elbow_to_guard_mm": 148.05826544761658,
+            "knot_center_to_hips_mm": 363.89431701281706,
+            "grip_nearest_vertex_mm": 0.025979437850764953,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 40,
+            "floor_mm": 0.0025441343041165965,
+            "hammer_height_mm": 1293.502688407898,
+            "hammer_forward_mm": 712.6504778862,
+            "elbow_to_guard_mm": 148.05829524993896,
+            "knot_center_to_hips_mm": 365.17218963069547,
+            "grip_nearest_vertex_mm": 0.026006500775110908,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 41,
+            "floor_mm": 0.002506488272047136,
+            "hammer_height_mm": 1186.7423057556152,
+            "hammer_forward_mm": 681.3099384307861,
+            "elbow_to_guard_mm": 148.0584591627121,
+            "knot_center_to_hips_mm": 366.3297930801725,
+            "grip_nearest_vertex_mm": 0.025958148398785852,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 42,
+            "floor_mm": 0.0024604282771178987,
+            "hammer_height_mm": 1098.634958267212,
+            "hammer_forward_mm": 639.9152278900146,
+            "elbow_to_guard_mm": 148.0581909418106,
+            "knot_center_to_hips_mm": 367.3515549381846,
+            "grip_nearest_vertex_mm": 0.025915685910149477,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 43,
+            "floor_mm": 0.002348706857446814,
+            "hammer_height_mm": 1030.8184623718262,
+            "hammer_forward_mm": 596.0481762886047,
+            "elbow_to_guard_mm": 148.0582058429718,
+            "knot_center_to_hips_mm": 368.2214542956689,
+            "grip_nearest_vertex_mm": 0.026046785933431238,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 44,
+            "floor_mm": 0.0023752188553771703,
+            "hammer_height_mm": 983.0915927886963,
+            "hammer_forward_mm": 557.0417642593384,
+            "elbow_to_guard_mm": 148.05816113948822,
+            "knot_center_to_hips_mm": 368.9224441048608,
+            "grip_nearest_vertex_mm": 0.025911915145115927,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 45,
+            "floor_mm": 0.0023711734229436843,
+            "hammer_height_mm": 954.3477892875671,
+            "hammer_forward_mm": 529.2859673500061,
+            "elbow_to_guard_mm": 148.05816113948822,
+            "knot_center_to_hips_mm": 369.436648671575,
+            "grip_nearest_vertex_mm": 0.026223910026601516,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 46,
+            "floor_mm": 0.0023504462660639547,
+            "hammer_height_mm": 943.7743425369263,
+            "hammer_forward_mm": 517.8031921386719,
+            "elbow_to_guard_mm": 148.05810153484344,
+            "knot_center_to_hips_mm": 369.7438974543468,
+            "grip_nearest_vertex_mm": 0.026048133804579265,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 47,
+            "floor_mm": 0.002312818196514854,
+            "hammer_height_mm": 943.8069462776184,
+            "hammer_forward_mm": 517.3839330673218,
+            "elbow_to_guard_mm": 148.05829524993896,
+            "knot_center_to_hips_mm": 369.9183533872492,
+            "grip_nearest_vertex_mm": 0.02608718023111578,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 48,
+            "floor_mm": 0.0022816352611698676,
+            "hammer_height_mm": 943.570613861084,
+            "hammer_forward_mm": 516.1339640617371,
+            "elbow_to_guard_mm": 148.05814623832703,
+            "knot_center_to_hips_mm": 370.02743561296637,
+            "grip_nearest_vertex_mm": 0.025967110559577122,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 49,
+            "floor_mm": 0.0023366435470961733,
+            "hammer_height_mm": 941.8123364448547,
+            "hammer_forward_mm": 509.97841358184814,
+            "elbow_to_guard_mm": 148.05831015110016,
+            "knot_center_to_hips_mm": 369.89919236438675,
+            "grip_nearest_vertex_mm": 0.026006500775110908,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 50,
+            "floor_mm": 0.002405939540039981,
+            "hammer_height_mm": 938.6748671531677,
+            "hammer_forward_mm": 499.0968406200409,
+            "elbow_to_guard_mm": 148.05826544761658,
+            "knot_center_to_hips_mm": 369.54001235855964,
+            "grip_nearest_vertex_mm": 0.026007388441939838,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 51,
+            "floor_mm": 0.0023879897526057903,
+            "hammer_height_mm": 934.4472885131836,
+            "hammer_forward_mm": 483.9986562728882,
+            "elbow_to_guard_mm": 148.05813133716583,
+            "knot_center_to_hips_mm": 368.9710843327492,
+            "grip_nearest_vertex_mm": 0.025955478122341447,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 52,
+            "floor_mm": 0.0024799223865556996,
+            "hammer_height_mm": 929.4331669807434,
+            "hammer_forward_mm": 465.18492698669434,
+            "elbow_to_guard_mm": 148.05810153484344,
+            "knot_center_to_hips_mm": 368.2121541413369,
+            "grip_nearest_vertex_mm": 0.02597129969217349,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 53,
+            "floor_mm": 0.0025546512461005477,
+            "hammer_height_mm": 923.9338636398315,
+            "hammer_forward_mm": 443.1953728199005,
+            "elbow_to_guard_mm": 148.05813133716583,
+            "knot_center_to_hips_mm": 367.2803763859808,
+            "grip_nearest_vertex_mm": 0.026034165784949437,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 54,
+            "floor_mm": 0.0025307274427177617,
+            "hammer_height_mm": 918.2370901107788,
+            "hammer_forward_mm": 418.6401963233948,
+            "elbow_to_guard_mm": 148.05832505226135,
+            "knot_center_to_hips_mm": 366.1924599118572,
+            "grip_nearest_vertex_mm": 0.026026797058875673,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 55,
+            "floor_mm": 0.0027468022381071933,
+            "hammer_height_mm": 912.6087427139282,
+            "hammer_forward_mm": 392.2228813171387,
+            "elbow_to_guard_mm": 148.05816113948822,
+            "knot_center_to_hips_mm": 364.9656153512515,
+            "grip_nearest_vertex_mm": 0.026122021154151298,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 56,
+            "floor_mm": 0.0026008581244241213,
+            "hammer_height_mm": 907.2784781455994,
+            "hammer_forward_mm": 364.74573612213135,
+            "elbow_to_guard_mm": 148.05828034877777,
+            "knot_center_to_hips_mm": 363.61937015826567,
+            "grip_nearest_vertex_mm": 0.02610799128888175,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 57,
+            "floor_mm": 0.00273753084911732,
+            "hammer_height_mm": 902.4351239204407,
+            "hammer_forward_mm": 337.1032476425171,
+            "elbow_to_guard_mm": 148.05825054645538,
+            "knot_center_to_hips_mm": 362.17565629452264,
+            "grip_nearest_vertex_mm": 0.026097344743902795,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 58,
+            "floor_mm": 0.0027466119263408473,
+            "hammer_height_mm": 898.2202410697937,
+            "hammer_forward_mm": 310.2701008319855,
+            "elbow_to_guard_mm": 148.05814623832703,
+            "knot_center_to_hips_mm": 360.66107005734335,
+            "grip_nearest_vertex_mm": 0.026024070393759757,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 59,
+            "floor_mm": 0.00282118935501785,
+            "hammer_height_mm": 894.7281241416931,
+            "hammer_forward_mm": 285.27843952178955,
+            "elbow_to_guard_mm": 148.0581909418106,
+            "knot_center_to_hips_mm": 359.11193904140606,
+            "grip_nearest_vertex_mm": 0.025971356080845,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 60,
+            "floor_mm": 0.0029450227430061204,
+            "hammer_height_mm": 892.0069336891174,
+            "hammer_forward_mm": 263.19554448127747,
+            "elbow_to_guard_mm": 148.05833995342255,
+            "knot_center_to_hips_mm": 357.576902048638,
+            "grip_nearest_vertex_mm": 0.025981147700804286,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 61,
+            "floor_mm": 0.0028814417873945786,
+            "hammer_height_mm": 890.0679349899292,
+            "hammer_forward_mm": 245.10005116462708,
+            "elbow_to_guard_mm": 148.0581760406494,
+            "knot_center_to_hips_mm": 356.12457685957594,
+            "grip_nearest_vertex_mm": 0.02599682193249464,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 62,
+            "floor_mm": 0.003034497240150813,
+            "hammer_height_mm": 888.8965845108032,
+            "hammer_forward_mm": 232.06421732902527,
+            "elbow_to_guard_mm": 148.05816113948822,
+            "knot_center_to_hips_mm": 354.85212781763715,
+            "grip_nearest_vertex_mm": 0.025921168344211765,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 63,
+            "floor_mm": 0.002921123268606607,
+            "hammer_height_mm": 888.4718418121338,
+            "hammer_forward_mm": 225.13359785079956,
+            "elbow_to_guard_mm": 148.05804193019867,
+            "knot_center_to_hips_mm": 353.8897606553505,
+            "grip_nearest_vertex_mm": 0.02597634374978952,
+            "hammer_right_glove_attachment_pairs": 149
+          },
+          {
+            "frame": 64,
+            "floor_mm": 0.0030054518447286682,
+            "hammer_height_mm": 888.7860178947449,
+            "hammer_forward_mm": 225.31145811080933,
+            "elbow_to_guard_mm": 148.058220744133,
+            "knot_center_to_hips_mm": 353.38989875233244,
+            "grip_nearest_vertex_mm": 0.02599542131065391,
+            "hammer_right_glove_attachment_pairs": 149
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Soot apron/hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/Tucked knot and fringe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/High split collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bound plait/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bound plait/High split collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riveted vambrace/hammer sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riveted vambrace/Checked sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/hammer sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hammer glove/Checked sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/protective boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/ridged horn": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Bound plait": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Soot apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Left hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Tucked knot and fringe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.00281,
+            0.00311
+          ],
+          "hammer_height_mm": [
+            881.04796,
+            895.12712
+          ],
+          "hammer_forward_mm": [
+            181.63013,
+            264.16105
+          ],
+          "elbow_to_guard_mm": [
+            148.05798,
+            148.05843
+          ],
+          "knot_center_to_hips_mm": [
+            348.6901,
+            354.44877
+          ],
+          "grip_nearest_vertex_mm": [
+            0.02587,
+            0.0262
+          ],
+          "hammer_right_glove_attachment_pairs": [
+            149,
+            149
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Soot apron/hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/Tucked knot and fringe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/High split collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bound plait/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bound plait/High split collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riveted vambrace/hammer sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riveted vambrace/Checked sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/hammer sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hammer glove/Checked sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/protective boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/ridged horn": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Bound plait": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Soot apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Left hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Tucked knot and fringe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.00172,
+            3.33357
+          ],
+          "hammer_height_mm": [
+            795.77261,
+            847.78231
+          ],
+          "hammer_forward_mm": [
+            38.89674,
+            300.73553
+          ],
+          "elbow_to_guard_mm": [
+            148.05812,
+            148.05828
+          ],
+          "knot_center_to_hips_mm": [
+            371.74587,
+            387.95088
+          ],
+          "grip_nearest_vertex_mm": [
+            0.02577,
+            0.02598
+          ],
+          "hammer_right_glove_attachment_pairs": [
+            149,
+            149
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Soot apron/hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/Tucked knot and fringe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/High split collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bound plait/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bound plait/High split collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riveted vambrace/hammer sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riveted vambrace/Checked sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/hammer sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hammer glove/Checked sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/protective boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/ridged horn": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Bound plait": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Soot apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Left hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Tucked knot and fringe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.00265,
+            0.00325
+          ],
+          "hammer_height_mm": [
+            843.40292,
+            889.83965
+          ],
+          "hammer_forward_mm": [
+            225.31146,
+            578.17674
+          ],
+          "elbow_to_guard_mm": [
+            148.05806,
+            148.05849
+          ],
+          "knot_center_to_hips_mm": [
+            350.929,
+            368.94286
+          ],
+          "grip_nearest_vertex_mm": [
+            0.02594,
+            0.02614
+          ],
+          "hammer_right_glove_attachment_pairs": [
+            149,
+            149
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Soot apron/hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/Tucked knot and fringe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/High split collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bound plait/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bound plait/High split collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riveted vambrace/hammer sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riveted vambrace/Checked sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/hammer sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hammer glove/Checked sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/protective boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/ridged horn": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Bound plait": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Soot apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Left hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Tucked knot and fringe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.00213,
+            0.00318
+          ],
+          "hammer_height_mm": [
+            834.71,
+            875.77844
+          ],
+          "hammer_forward_mm": [
+            124.76581,
+            285.34713
+          ],
+          "elbow_to_guard_mm": [
+            148.05803,
+            148.05838
+          ],
+          "knot_center_to_hips_mm": [
+            360.01502,
+            379.96511
+          ],
+          "grip_nearest_vertex_mm": [
+            0.02581,
+            0.02598
+          ],
+          "hammer_right_glove_attachment_pairs": [
+            149,
+            149
+          ]
+        }
+      }
+    },
+    "scope": "named clearances and grip attachment samples through actual exported clips; no physical anvil or live impacts"
+  },
+  "120m": {
+    "sha256": "a9257f289ef1db36a0e582ebeb6dee8bc526cbf0af8b624a7a0eac86e77494fa",
+    "triangles_by_section": {
+      "ridged horn": 96,
+      "hammer glove": 48,
+      "protective boot": 72,
+      "riveted vambrace": 52,
+      "High split collar": 29,
+      "Bound plait": 28,
+      "Left riveted vambrace": 26,
+      "Checked sash": 60,
+      "gathered breeches": 68,
+      "hammer sleeve": 72,
+      "Right riveted vambrace": 26,
+      "Rust jacket": 62,
+      "Soot apron": 56,
+      "Forged hammer": 38,
+      "Tucked knot and fringe": 32,
+      "Left hammer glove": 24,
+      "Right hammer glove": 24
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_532_strike": {
+        "frames": 65,
+        "contact": {
+          "Soot apron/hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/Tucked knot and fringe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/High split collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bound plait/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bound plait/High split collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riveted vambrace/hammer sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riveted vambrace/Checked sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/hammer sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hammer glove/Checked sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/protective boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/ridged horn": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Bound plait": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Soot apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Left hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Tucked knot and fringe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.0005,
+            0.00045
+          ],
+          "hammer_height_mm": [
+            888.47184,
+            2181.5362
+          ],
+          "hammer_forward_mm": [
+            108.63759,
+            727.0751
+          ],
+          "elbow_to_guard_mm": [
+            150.03996,
+            150.04034
+          ],
+          "knot_center_to_hips_mm": [
+            359.13498,
+            391.51829
+          ],
+          "grip_nearest_vertex_mm": [
+            2.01817,
+            2.01849
+          ],
+          "hammer_right_glove_attachment_pairs": [
+            21,
+            21
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 0.0002917536505719909,
+            "hammer_height_mm": 888.7860178947449,
+            "hammer_forward_mm": 225.31145811080933,
+            "elbow_to_guard_mm": 150.04004538059235,
+            "knot_center_to_hips_mm": 365.80787507455784,
+            "grip_nearest_vertex_mm": 2.018291037529707,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 1,
+            "floor_mm": 0.00025857781338345376,
+            "hammer_height_mm": 892.223060131073,
+            "hammer_forward_mm": 237.04960942268372,
+            "elbow_to_guard_mm": 150.04007518291473,
+            "knot_center_to_hips_mm": 365.4482147439143,
+            "grip_nearest_vertex_mm": 2.0183073356747627,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 2,
+            "floor_mm": 0.00027713406325347023,
+            "hammer_height_mm": 901.360273361206,
+            "hammer_forward_mm": 263.089120388031,
+            "elbow_to_guard_mm": 150.04019439220428,
+            "knot_center_to_hips_mm": 365.06874107718653,
+            "grip_nearest_vertex_mm": 2.018281491473317,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 3,
+            "floor_mm": 0.0002622902286475437,
+            "hammer_height_mm": 917.0787930488586,
+            "hammer_forward_mm": 301.53343081474304,
+            "elbow_to_guard_mm": 150.04028379917145,
+            "knot_center_to_hips_mm": 364.6725938973197,
+            "grip_nearest_vertex_mm": 2.0183403976261616,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 4,
+            "floor_mm": 0.00029703508630518627,
+            "hammer_height_mm": 940.7632350921631,
+            "hammer_forward_mm": 350.07548332214355,
+            "elbow_to_guard_mm": 150.04034340381622,
+            "knot_center_to_hips_mm": 364.26332900392987,
+            "grip_nearest_vertex_mm": 2.0182873122394085,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 5,
+            "floor_mm": 0.0002676611075003166,
+            "hammer_height_mm": 973.9778637886047,
+            "hammer_forward_mm": 405.9615731239319,
+            "elbow_to_guard_mm": 150.04034340381622,
+            "knot_center_to_hips_mm": 363.8448708398341,
+            "grip_nearest_vertex_mm": 2.018266823142767,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 6,
+            "floor_mm": 0.00027135888558404986,
+            "hammer_height_mm": 1018.1457996368408,
+            "hammer_forward_mm": 465.9867286682129,
+            "elbow_to_guard_mm": 150.04019439220428,
+            "knot_center_to_hips_mm": 363.4212267323912,
+            "grip_nearest_vertex_mm": 2.018245868384838,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 7,
+            "floor_mm": 0.0002763699455954338,
+            "hammer_height_mm": 1074.250340461731,
+            "hammer_forward_mm": 526.5613794326782,
+            "elbow_to_guard_mm": 150.04019439220428,
+            "knot_center_to_hips_mm": 362.9964708422213,
+            "grip_nearest_vertex_mm": 2.0182353910058737,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 8,
+            "floor_mm": 0.00031436729841516353,
+            "hammer_height_mm": 1142.5879001617432,
+            "hammer_forward_mm": 583.8585495948792,
+            "elbow_to_guard_mm": 150.04010498523712,
+            "knot_center_to_hips_mm": 362.57499767348804,
+            "grip_nearest_vertex_mm": 2.0184230525046587,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 9,
+            "floor_mm": 0.00026820197263077716,
+            "hammer_height_mm": 1222.586750984192,
+            "hammer_forward_mm": 634.0436339378357,
+            "elbow_to_guard_mm": 150.04000067710876,
+            "knot_center_to_hips_mm": 362.1609878702992,
+            "grip_nearest_vertex_mm": 2.0184782333672047,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 10,
+            "floor_mm": 0.0003278045710430888,
+            "hammer_height_mm": 1312.7361536026,
+            "hammer_forward_mm": 673.5625863075256,
+            "elbow_to_guard_mm": 150.04006028175354,
+            "knot_center_to_hips_mm": 361.7589614738908,
+            "grip_nearest_vertex_mm": 2.0183103624731302,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 11,
+            "floor_mm": 0.0002823566660481447,
+            "hammer_height_mm": 1410.6296300888062,
+            "hammer_forward_mm": 699.451208114624,
+            "elbow_to_guard_mm": 150.04023909568787,
+            "knot_center_to_hips_mm": 361.37310888603537,
+            "grip_nearest_vertex_mm": 2.0182456355541945,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 12,
+            "floor_mm": 0.00034804202186933253,
+            "hammer_height_mm": 1513.126015663147,
+            "hammer_forward_mm": 709.6208930015564,
+            "elbow_to_guard_mm": 150.0401496887207,
+            "knot_center_to_hips_mm": 361.00735296127766,
+            "grip_nearest_vertex_mm": 2.0181764848530293,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 13,
+            "floor_mm": 0.00029779778287775116,
+            "hammer_height_mm": 1616.624355316162,
+            "hammer_forward_mm": 703.0709385871887,
+            "elbow_to_guard_mm": 150.04019439220428,
+            "knot_center_to_hips_mm": 360.6659793137896,
+            "grip_nearest_vertex_mm": 2.0184488967061043,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 14,
+            "floor_mm": 0.0004206444828014355,
+            "hammer_height_mm": 1717.3938751220703,
+            "hammer_forward_mm": 679.9947023391724,
+            "elbow_to_guard_mm": 150.0401347875595,
+            "knot_center_to_hips_mm": 360.35225554466797,
+            "grip_nearest_vertex_mm": 2.018359489738941,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 15,
+            "floor_mm": 0.0003806341055678786,
+            "hammer_height_mm": 1811.9322061538696,
+            "hammer_forward_mm": 641.7564749717712,
+            "elbow_to_guard_mm": 150.04001557826996,
+            "knot_center_to_hips_mm": 360.06943219441405,
+            "grip_nearest_vertex_mm": 2.0183026790618896,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 16,
+            "floor_mm": 0.0002839852868419257,
+            "hammer_height_mm": 1897.2957134246826,
+            "hammer_forward_mm": 590.7463431358337,
+            "elbow_to_guard_mm": 150.04025399684906,
+            "knot_center_to_hips_mm": 359.8204218258996,
+            "grip_nearest_vertex_mm": 2.018247963860631,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 17,
+            "floor_mm": 0.00031516020726485294,
+            "hammer_height_mm": 1971.3469743728638,
+            "hammer_forward_mm": 530.1334857940674,
+            "elbow_to_guard_mm": 150.0401794910431,
+            "knot_center_to_hips_mm": 359.6075300354623,
+            "grip_nearest_vertex_mm": 2.018416067585349,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 18,
+            "floor_mm": 0.0004382407041703118,
+            "hammer_height_mm": 2032.9017639160156,
+            "hammer_forward_mm": 463.56210112571716,
+            "elbow_to_guard_mm": 150.04020929336548,
+            "knot_center_to_hips_mm": 359.4325963090799,
+            "grip_nearest_vertex_mm": 2.0182651933282614,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 19,
+            "floor_mm": 0.0003657739853224484,
+            "hammer_height_mm": 2081.753730773926,
+            "hammer_forward_mm": 394.8340713977814,
+            "elbow_to_guard_mm": 150.04007518291473,
+            "knot_center_to_hips_mm": 359.2973380132221,
+            "grip_nearest_vertex_mm": 2.0183399319648743,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 20,
+            "floor_mm": 0.0003786620936807594,
+            "hammer_height_mm": 2118.583917617798,
+            "hammer_forward_mm": 327.63001322746277,
+            "elbow_to_guard_mm": 150.04025399684906,
+            "knot_center_to_hips_mm": 359.20229259080315,
+            "grip_nearest_vertex_mm": 2.0182502921670675,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 21,
+            "floor_mm": 0.0003245160087317345,
+            "hammer_height_mm": 2144.7806358337402,
+            "hammer_forward_mm": 265.3004229068756,
+            "elbow_to_guard_mm": 150.0401347875595,
+            "knot_center_to_hips_mm": 359.14833263300073,
+            "grip_nearest_vertex_mm": 2.0183934830129147,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 22,
+            "floor_mm": 0.00045254461156218895,
+            "hammer_height_mm": 2162.1928215026855,
+            "hammer_forward_mm": 210.74487268924713,
+            "elbow_to_guard_mm": 150.04011988639832,
+            "knot_center_to_hips_mm": 359.13498394410965,
+            "grip_nearest_vertex_mm": 2.0182961598038673,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 23,
+            "floor_mm": 0.0002766597333447862,
+            "hammer_height_mm": 2172.8546619415283,
+            "hammer_forward_mm": 166.38913750648499,
+            "elbow_to_guard_mm": 150.0401794910431,
+            "knot_center_to_hips_mm": 359.1621587561491,
+            "grip_nearest_vertex_mm": 2.01823515817523,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 24,
+            "floor_mm": 0.000323647157074447,
+            "hammer_height_mm": 2178.6932945251465,
+            "hammer_forward_mm": 134.2356652021408,
+            "elbow_to_guard_mm": 150.04026889801025,
+            "knot_center_to_hips_mm": 359.2286630737523,
+            "grip_nearest_vertex_mm": 2.0183036103844643,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 25,
+            "floor_mm": 0.00027518447609509167,
+            "hammer_height_mm": 2181.241035461426,
+            "hammer_forward_mm": 115.96422642469406,
+            "elbow_to_guard_mm": 150.04023909568787,
+            "knot_center_to_hips_mm": 359.3332933599358,
+            "grip_nearest_vertex_mm": 2.0183369051665068,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 26,
+            "floor_mm": 0.00033976607483054977,
+            "hammer_height_mm": 2181.5361976623535,
+            "hammer_forward_mm": 111.72118782997131,
+            "elbow_to_guard_mm": 150.0401794910431,
+            "knot_center_to_hips_mm": 359.4746708165783,
+            "grip_nearest_vertex_mm": 2.0182894077152014,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 27,
+            "floor_mm": 0.00034639089108168264,
+            "hammer_height_mm": 2181.4141273498535,
+            "hammer_forward_mm": 110.23613810539246,
+            "elbow_to_guard_mm": 150.04029870033264,
+            "knot_center_to_hips_mm": 359.6544801132269,
+            "grip_nearest_vertex_mm": 2.0182407461106777,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 28,
+            "floor_mm": 0.00040566021652921336,
+            "hammer_height_mm": 2181.2822818756104,
+            "hammer_forward_mm": 108.63758623600006,
+            "elbow_to_guard_mm": 150.04032850265503,
+            "knot_center_to_hips_mm": 359.8715688690569,
+            "grip_nearest_vertex_mm": 2.0182563457638025,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 29,
+            "floor_mm": 0.000340011411026353,
+            "hammer_height_mm": 2179.1024208068848,
+            "hammer_forward_mm": 117.46099591255188,
+            "elbow_to_guard_mm": 150.04022419452667,
+            "knot_center_to_hips_mm": 360.40872641219687,
+            "grip_nearest_vertex_mm": 2.018288942053914,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 30,
+            "floor_mm": 0.00023521477032772964,
+            "hammer_height_mm": 2170.4015731811523,
+            "hammer_forward_mm": 153.47236394882202,
+            "elbow_to_guard_mm": 150.04009008407593,
+            "knot_center_to_hips_mm": 361.6735304816849,
+            "grip_nearest_vertex_mm": 2.018282189965248,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 31,
+            "floor_mm": 0.00036062090202904074,
+            "hammer_height_mm": 2152.211904525757,
+            "hammer_forward_mm": 212.72960305213928,
+            "elbow_to_guard_mm": 150.04029870033264,
+            "knot_center_to_hips_mm": 363.4756442830419,
+            "grip_nearest_vertex_mm": 2.0181965082883835,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 32,
+            "floor_mm": 0.0001309985862008034,
+            "hammer_height_mm": 2120.408773422241,
+            "hammer_forward_mm": 289.89219665527344,
+            "elbow_to_guard_mm": 150.04023909568787,
+            "knot_center_to_hips_mm": 365.6293661064972,
+            "grip_nearest_vertex_mm": 2.0182011649012566,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 33,
+            "floor_mm": 0.00015894966054474935,
+            "hammer_height_mm": 2070.9269046783447,
+            "hammer_forward_mm": 378.3833682537079,
+            "elbow_to_guard_mm": 150.04020929336548,
+            "knot_center_to_hips_mm": 367.9892291811065,
+            "grip_nearest_vertex_mm": 2.018325263634324,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 34,
+            "floor_mm": 8.854966893068195e-05,
+            "hammer_height_mm": 2000.9539127349854,
+            "hammer_forward_mm": 470.47650814056396,
+            "elbow_to_guard_mm": 150.0401794910431,
+            "knot_center_to_hips_mm": 370.4489381622619,
+            "grip_nearest_vertex_mm": 2.0184251479804516,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 35,
+            "floor_mm": 5.2774126402255206e-05,
+            "hammer_height_mm": 1909.9007844924927,
+            "hammer_forward_mm": 557.8283071517944,
+            "elbow_to_guard_mm": 150.04032850265503,
+            "knot_center_to_hips_mm": 372.9317812727484,
+            "grip_nearest_vertex_mm": 2.0183653105050325,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 36,
+            "floor_mm": -4.676320486396435e-05,
+            "hammer_height_mm": 1799.9417781829834,
+            "hammer_forward_mm": 632.4145793914795,
+            "elbow_to_guard_mm": 150.04020929336548,
+            "knot_center_to_hips_mm": 375.38196623697127,
+            "grip_nearest_vertex_mm": 2.0183436572551727,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.00014779342905058002,
+            "hammer_height_mm": 1675.9802103042603,
+            "hammer_forward_mm": 687.6684427261353,
+            "elbow_to_guard_mm": 150.0401496887207,
+            "knot_center_to_hips_mm": 377.75613714458484,
+            "grip_nearest_vertex_mm": 2.0184889435768127,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 38,
+            "floor_mm": -7.721105532709771e-05,
+            "hammer_height_mm": 1545.003056526184,
+            "hammer_forward_mm": 719.5244431495667,
+            "elbow_to_guard_mm": 150.0401794910431,
+            "knot_center_to_hips_mm": 380.02061535588047,
+            "grip_nearest_vertex_mm": 2.0183436572551727,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.00033839870638985303,
+            "hammer_height_mm": 1414.969563484192,
+            "hammer_forward_mm": 727.0750999450684,
+            "elbow_to_guard_mm": 150.04029870033264,
+            "knot_center_to_hips_mm": 382.14615503362796,
+            "grip_nearest_vertex_mm": 2.018439583480358,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.00025799067771004047,
+            "hammer_height_mm": 1293.502688407898,
+            "hammer_forward_mm": 712.6504778862,
+            "elbow_to_guard_mm": 150.04019439220428,
+            "knot_center_to_hips_mm": 384.1075419060738,
+            "grip_nearest_vertex_mm": 2.018233062699437,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.00017749253800047882,
+            "hammer_height_mm": 1186.7423057556152,
+            "hammer_forward_mm": 681.3099384307861,
+            "elbow_to_guard_mm": 150.04026889801025,
+            "knot_center_to_hips_mm": 385.88142371921634,
+            "grip_nearest_vertex_mm": 2.0181741565465927,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.0002806820589285053,
+            "hammer_height_mm": 1098.634958267212,
+            "hammer_forward_mm": 639.9152278900146,
+            "elbow_to_guard_mm": 150.0401645898819,
+            "knot_center_to_hips_mm": 387.44401729855036,
+            "grip_nearest_vertex_mm": 2.0184703171253204,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.00044894861161992594,
+            "hammer_height_mm": 1030.8184623718262,
+            "hammer_forward_mm": 596.0481762886047,
+            "elbow_to_guard_mm": 150.04010498523712,
+            "knot_center_to_hips_mm": 388.7722882178088,
+            "grip_nearest_vertex_mm": 2.018208848312497,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.0004233789354657347,
+            "hammer_height_mm": 983.0915927886963,
+            "hammer_forward_mm": 557.0417642593384,
+            "elbow_to_guard_mm": 150.04011988639832,
+            "knot_center_to_hips_mm": 389.8413929994633,
+            "grip_nearest_vertex_mm": 2.018324565142393,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.0003765844951431063,
+            "hammer_height_mm": 954.3477892875671,
+            "hammer_forward_mm": 529.2859673500061,
+            "elbow_to_guard_mm": 150.04010498523712,
+            "knot_center_to_hips_mm": 390.624233632528,
+            "grip_nearest_vertex_mm": 2.0182114094495773,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.0004487293381316704,
+            "hammer_height_mm": 943.7743425369263,
+            "hammer_forward_mm": 517.8031921386719,
+            "elbow_to_guard_mm": 150.0401496887207,
+            "knot_center_to_hips_mm": 391.0908138951343,
+            "grip_nearest_vertex_mm": 2.0183247979730368,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.0004950539391757047,
+            "hammer_height_mm": 943.8069462776184,
+            "hammer_forward_mm": 517.3839330673218,
+            "elbow_to_guard_mm": 150.0401496887207,
+            "knot_center_to_hips_mm": 391.3537374502695,
+            "grip_nearest_vertex_mm": 2.01835366897285,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.00045182193275650206,
+            "hammer_height_mm": 943.570613861084,
+            "hammer_forward_mm": 516.1339640617371,
+            "elbow_to_guard_mm": 150.04007518291473,
+            "knot_center_to_hips_mm": 391.51828818668196,
+            "grip_nearest_vertex_mm": 2.0183187443763018,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.0004647399123314244,
+            "hammer_height_mm": 941.8123364448547,
+            "hammer_forward_mm": 509.97841358184814,
+            "elbow_to_guard_mm": 150.04028379917145,
+            "knot_center_to_hips_mm": 391.31983753836306,
+            "grip_nearest_vertex_mm": 2.018256112933159,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.00038017668657630566,
+            "hammer_height_mm": 938.6748671531677,
+            "hammer_forward_mm": 499.0968406200409,
+            "elbow_to_guard_mm": 150.04010498523712,
+            "knot_center_to_hips_mm": 390.76944601148654,
+            "grip_nearest_vertex_mm": 2.0183073356747627,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.0004126027590700687,
+            "hammer_height_mm": 934.4472885131836,
+            "hammer_forward_mm": 483.9986562728882,
+            "elbow_to_guard_mm": 150.04006028175354,
+            "knot_center_to_hips_mm": 389.89913808909046,
+            "grip_nearest_vertex_mm": 2.018317813053727,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.0003081491399825609,
+            "hammer_height_mm": 929.4331669807434,
+            "hammer_forward_mm": 465.18492698669434,
+            "elbow_to_guard_mm": 150.04026889801025,
+            "knot_center_to_hips_mm": 388.7371732921549,
+            "grip_nearest_vertex_mm": 2.0183792803436518,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.00023541097959878243,
+            "hammer_height_mm": 923.9338636398315,
+            "hammer_forward_mm": 443.1953728199005,
+            "elbow_to_guard_mm": 150.04009008407593,
+            "knot_center_to_hips_mm": 387.30906997659696,
+            "grip_nearest_vertex_mm": 2.018292434513569,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.00017422742359940457,
+            "hammer_height_mm": 918.2370901107788,
+            "hammer_forward_mm": 418.6401963233948,
+            "elbow_to_guard_mm": 150.04022419452667,
+            "knot_center_to_hips_mm": 385.6400470769981,
+            "grip_nearest_vertex_mm": 2.0182994194328785,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 55,
+            "floor_mm": -3.300664275229792e-05,
+            "hammer_height_mm": 912.6087427139282,
+            "hammer_forward_mm": 392.2228813171387,
+            "elbow_to_guard_mm": 150.04009008407593,
+            "knot_center_to_hips_mm": 383.7559742775093,
+            "grip_nearest_vertex_mm": 2.018193481490016,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.00017656373074714793,
+            "hammer_height_mm": 907.2784781455994,
+            "hammer_forward_mm": 364.74573612213135,
+            "elbow_to_guard_mm": 150.0401496887207,
+            "knot_center_to_hips_mm": 381.68432364153085,
+            "grip_nearest_vertex_mm": 2.0182442385703325,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 57,
+            "floor_mm": -2.0128112510064966e-05,
+            "hammer_height_mm": 902.4351239204407,
+            "hammer_forward_mm": 337.1032476425171,
+            "elbow_to_guard_mm": 150.04020929336548,
+            "knot_center_to_hips_mm": 379.45832019412285,
+            "grip_nearest_vertex_mm": 2.018189523369074,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 58,
+            "floor_mm": 1.7593990264686e-05,
+            "hammer_height_mm": 898.2202410697937,
+            "hammer_forward_mm": 310.2701008319855,
+            "elbow_to_guard_mm": 150.04007518291473,
+            "knot_center_to_hips_mm": 377.1188618984704,
+            "grip_nearest_vertex_mm": 2.018256578594446,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 59,
+            "floor_mm": 6.48482938458983e-05,
+            "hammer_height_mm": 894.7281241416931,
+            "hammer_forward_mm": 285.27843952178955,
+            "elbow_to_guard_mm": 150.04011988639832,
+            "knot_center_to_hips_mm": 374.7200128639438,
+            "grip_nearest_vertex_mm": 2.0183043088763952,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 60,
+            "floor_mm": 0.00019976289422629634,
+            "hammer_height_mm": 892.0069336891174,
+            "hammer_forward_mm": 263.19554448127747,
+            "elbow_to_guard_mm": 150.04023909568787,
+            "knot_center_to_hips_mm": 372.33724422737697,
+            "grip_nearest_vertex_mm": 2.0183550659567118,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 61,
+            "floor_mm": 0.0001448983368845802,
+            "hammer_height_mm": 890.0679349899292,
+            "hammer_forward_mm": 245.10005116462708,
+            "elbow_to_guard_mm": 150.0401645898819,
+            "knot_center_to_hips_mm": 370.0776808011828,
+            "grip_nearest_vertex_mm": 2.0183376036584377,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 62,
+            "floor_mm": 0.000307395623622142,
+            "hammer_height_mm": 888.8965845108032,
+            "hammer_forward_mm": 232.06421732902527,
+            "elbow_to_guard_mm": 150.04029870033264,
+            "knot_center_to_hips_mm": 368.09414680672035,
+            "grip_nearest_vertex_mm": 2.018328756093979,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 63,
+            "floor_mm": 0.00020140490164521907,
+            "hammer_height_mm": 888.4718418121338,
+            "hammer_forward_mm": 225.13359785079956,
+            "elbow_to_guard_mm": 150.03995597362518,
+            "knot_center_to_hips_mm": 366.5914421584876,
+            "grip_nearest_vertex_mm": 2.0183268934488297,
+            "hammer_right_glove_attachment_pairs": 21
+          },
+          {
+            "frame": 64,
+            "floor_mm": 0.0002917536505719909,
+            "hammer_height_mm": 888.7860178947449,
+            "hammer_forward_mm": 225.31145811080933,
+            "elbow_to_guard_mm": 150.04004538059235,
+            "knot_center_to_hips_mm": 365.80787507455784,
+            "grip_nearest_vertex_mm": 2.018291037529707,
+            "hammer_right_glove_attachment_pairs": 21
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Soot apron/hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/Tucked knot and fringe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/High split collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bound plait/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bound plait/High split collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riveted vambrace/hammer sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riveted vambrace/Checked sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/hammer sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hammer glove/Checked sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/protective boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/ridged horn": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Bound plait": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Soot apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Left hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Tucked knot and fringe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.0001,
+            0.0004
+          ],
+          "hammer_height_mm": [
+            881.04796,
+            895.12712
+          ],
+          "hammer_forward_mm": [
+            181.63013,
+            264.16105
+          ],
+          "elbow_to_guard_mm": [
+            150.03994,
+            150.0404
+          ],
+          "knot_center_to_hips_mm": [
+            358.47124,
+            367.48778
+          ],
+          "grip_nearest_vertex_mm": [
+            2.01821,
+            2.01839
+          ],
+          "hammer_right_glove_attachment_pairs": [
+            21,
+            21
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Soot apron/hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/Tucked knot and fringe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/High split collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bound plait/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bound plait/High split collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riveted vambrace/hammer sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riveted vambrace/Checked sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/hammer sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hammer glove/Checked sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/protective boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/ridged horn": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Bound plait": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Soot apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Left hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Tucked knot and fringe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00069,
+            3.33067
+          ],
+          "hammer_height_mm": [
+            795.77261,
+            847.78231
+          ],
+          "hammer_forward_mm": [
+            38.89674,
+            300.73553
+          ],
+          "elbow_to_guard_mm": [
+            150.04003,
+            150.0403
+          ],
+          "knot_center_to_hips_mm": [
+            394.14592,
+            418.51311
+          ],
+          "grip_nearest_vertex_mm": [
+            2.01826,
+            2.0184
+          ],
+          "hammer_right_glove_attachment_pairs": [
+            21,
+            21
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Soot apron/hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/Tucked knot and fringe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/High split collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bound plait/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bound plait/High split collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riveted vambrace/hammer sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riveted vambrace/Checked sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/hammer sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hammer glove/Checked sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/protective boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/ridged horn": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Bound plait": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Soot apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Left hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Tucked knot and fringe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            5e-05,
+            0.00068
+          ],
+          "hammer_height_mm": [
+            843.40292,
+            889.83965
+          ],
+          "hammer_forward_mm": [
+            225.31146,
+            578.17674
+          ],
+          "elbow_to_guard_mm": [
+            150.03999,
+            150.04043
+          ],
+          "knot_center_to_hips_mm": [
+            362.02033,
+            389.85928
+          ],
+          "grip_nearest_vertex_mm": [
+            2.01822,
+            2.01842
+          ],
+          "hammer_right_glove_attachment_pairs": [
+            21,
+            21
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Soot apron/hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked knot and fringe/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/Tucked knot and fringe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/High split collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bound plait/Rust jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bound plait/High split collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riveted vambrace/hammer sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riveted vambrace/Checked sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/hammer sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hammer glove/Checked sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot apron/protective boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/riveted vambrace": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/ridged horn": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Bound plait": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Soot apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Left hammer glove": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Forged hammer/Tucked knot and fringe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00045,
+            0.00054
+          ],
+          "hammer_height_mm": [
+            834.71,
+            875.77844
+          ],
+          "hammer_forward_mm": [
+            124.76581,
+            285.34713
+          ],
+          "elbow_to_guard_mm": [
+            150.04005,
+            150.04034
+          ],
+          "knot_center_to_hips_mm": [
+            376.10512,
+            406.54423
+          ],
+          "grip_nearest_vertex_mm": [
+            2.01829,
+            2.01845
+          ],
+          "hammer_right_glove_attachment_pairs": [
+            21,
+            21
+          ]
+        }
+      }
+    },
+    "scope": "named clearances and grip attachment samples through actual exported clips; no physical anvil or live impacts"
+  }
+}

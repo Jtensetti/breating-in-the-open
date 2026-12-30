@@ -35,3 +35,5 @@ godot --headless --script "$PWD/src/test_eye_V406.gd" -- "$PWD/rigged/V406.glb" 
 ```
 
 For the isolated one-ID portrait, use [the existing portrait procedure](../../../portrait/README.md), original master GLBs, a new empty tailored folder, the staged rigged folder and an independently compiled `occlusion.so`. Build only V406, then call `portrait/hero/audit.py` module's `one((source, output, record, masters, tailored))` as the full CLI expects all 213. Rebuild and revalidate the active controller and all candidate-specific hash dependencies before any promotion; current active controller remains bound to the approved source. No full art, live physics, target GPU or client approval.
+
+**Post-build live dependency recheck:** [candidate-specific refitted crest/gaze probes and final weather traces](live-recheck/README.md) pass scoped sampled contacts and lifecycle tests. Neither the candidate nor its regenerated controller dependencies have been promoted to the active registry.

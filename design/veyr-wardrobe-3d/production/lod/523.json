@@ -1,0 +1,34 @@
+{
+  "id": "523",
+  "close_sha256": "76e4ad2b7e387f8fe199801a8798be709e38919f4ce3468121045752aa9eecf2",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "55ce0282b0dbb6f4d44e47fe6eb3bb6d51fa9bf5bdc3c2858d5d446f8b56edba",
+      "triangles": 4645,
+      "bytes": 637380
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "c5dce34e50133ae18b786d16a9726b7d4707ffb11e73f98d317dfac33d84a9ea",
+      "triangles": 888,
+      "bytes": 280684
+    }
+  },
+  "validation": "lod/evidence/523-validation.json",
+  "silhouette": "lod/evidence/523-silhouettes.json",
+  "render": "lod/evidence/523-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/523-motion.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "switch_measurements": "lod/evidence/523-switch.json",
+  "paddock_render": "lod/evidence/523-paddock-review.jpg",
+  "scope": "Stormkin Hornfolk child: individually fitted split woad coat with gold horse embroidery, standing collar, horn curves, flared sleeves, four independently weighted felt discs, tan breeches and boots. All 14 original BVH clearance pairs \u00d7 227 frames per tier zero intersections; both sleeves and hands and horns clear. Whole-mesh probe over 65 paddock frames confirms no triangle overlap with original rail, and measured positive second-disc-to-rail gap, plus measurable compression of four discs; additional 27 rigid horn sweep poses clear. 34 joints and 510 exact animation channels, 5 clips, 16 Godot switches, measured silhouette and enlarged visual comparison. Initial far collar/crown intersection corrected by lifted rear hair edge and repeated checks. Far horse geometry, facial relief, horn ridges and boots simplified. No close art, continuous whole-body collision, live cloth/weather, target renderer or crowd performance approval.",
+  "evidence_sha256": {
+    "lod/evidence/523-validation.json": "853618fbd4c2aa904ed45bc18ab85b4e9f9bab532bf3d1a0c97859b9752d1068",
+    "lod/evidence/523-silhouettes.json": "81053a594a62df404bc3d0c6ecd45bc7757cc1daa14ed894458521ebc6060b26",
+    "lod/evidence/523-motion.json": "2cba196392f66800dea5b7d680712716b5a32435908a00ffae51c002a449ddaf",
+    "lod/evidence/523-switch.json": "9b4e03c15bb4c9d8d10b051285d518190274e3fdc867981b46a061a37a21ac6e",
+    "lod/evidence/523-silhouettes.jpg": "16f6f60da127dd321508a773838c4da679c2956597f174e63b9c32a7aec65436",
+    "lod/evidence/523-paddock-review.jpg": "b56865a8a8140d82f4a0ce63aa50995d16d25dc4d80c4823219778632076b842"
+  }
+}

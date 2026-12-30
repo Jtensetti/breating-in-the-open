@@ -1,0 +1,32 @@
+{
+  "id": "531",
+  "close_sha256": "2630c3cb981e322d3e1ccc3736eb3888c38d92563ade9bd2090c5743c23212c2",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "59c4a4eac2e4c489bf4f461af28ce0d6d2d596c9e1f1e88a962ceea57b23bc8b",
+      "triangles": 4496,
+      "bytes": 699136
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "dc7c397ce3cf38370bf2a1f93e0304c0d4ccc3a7e7fcb26fd485302071414589",
+      "triangles": 856,
+      "bytes": 357880
+    }
+  },
+  "validation": "lod/evidence/531-validation.json",
+  "silhouette": "lod/evidence/531-silhouettes.json",
+  "render": "lod/evidence/531-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/531-motion.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "switch_measurements": "lod/evidence/531-switch.json",
+  "scope": "Standalone individually fitted Hornfolk Hearthbound adult feast woman 40m and 120m cuts. Specific horn curves and rebuilt floral headscarf, fringe, striped apron, trailing bow, three separate lace runs and clogs. 28 silhouette samples and seven visual rows; thirteen named pairs sampled at 227 frames per tier and 65 plate-specific dance frames, no named triangle overlaps. Exact 630 animation channels and 42 joints, five Godot 4.8 clips and sixteen error-free switches. Close-art, live weather/cloth, whole-body continuous collision and real GPU render performance remain outside distance acceptance.",
+  "evidence_sha256": {
+    "lod/evidence/531-motion.json": "1aad3fd318bf70e1333d1012786799daf3387b8fa8d46c49459dd23c6a7f0495",
+    "lod/evidence/531-silhouettes.jpg": "d2b162bdf1278cf64292864997a5cfe48917af32e7c678a45364cf8c98b8974d",
+    "lod/evidence/531-silhouettes.json": "bae5ee15aaf1991a12da3970c085e309b5e1bf1e1ee1c191f894e92ef3d579b1",
+    "lod/evidence/531-switch.json": "ff6a4b59eae0186220ddec00abbfbb906a661e9786ac522dd8f5dd4e548846ff",
+    "lod/evidence/531-validation.json": "0590083f49bf32e26a92fe4fdbb8ad003e9a3fd3703586242aaf29d717e20517"
+  }
+}

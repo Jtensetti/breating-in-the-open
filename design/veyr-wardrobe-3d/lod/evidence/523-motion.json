@@ -1,0 +1,4520 @@
+{
+  "10m": {
+    "sha256": "76e4ad2b7e387f8fe199801a8798be709e38919f4ce3468121045752aa9eecf2",
+    "triangles_by_section": {
+      "Third felt disc": 250,
+      "First felt disc": 248,
+      "embroidered pony": 272,
+      "Right fingers": 228,
+      "horn": 1052,
+      "Cheeks and nose bridge": 752,
+      "Joined seat and gathered legs": 1074,
+      "Second felt disc": 250,
+      "Right boot and bindings": 266,
+      "flared sleeve": 418,
+      "Left fingers": 228,
+      "Left vent panel": 1174,
+      "fingers": 456,
+      "Standing cross collar": 363,
+      "vent panel": 2347,
+      "Fourth felt disc": 248,
+      "Right vent panel": 1173,
+      "Curled crown": 2707,
+      "Left boot and bindings": 266
+    },
+    "method": "exact named close sections",
+    "clips": {
+      "action_523_paddock": {
+        "frames": 65,
+        "contact": {
+          "Left vent panel/Right vent panel": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/vent panel": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vent panel/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Standing cross collar/Curled crown": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Standing cross collar/First felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "horn/Standing cross collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot and bindings/Right boot and bindings": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "fingers/embroidered pony": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "fingers/Joined seat and gathered legs": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/First felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Second felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Third felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Fourth felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00018,
+            2e-05
+          ],
+          "horn_collar_gap_mm": [
+            70.39176,
+            70.92061
+          ],
+          "finger_sleeve_gap_mm": [
+            72.21268,
+            73.15684
+          ],
+          "First_depth_mm": [
+            35.23819,
+            39.15347
+          ],
+          "Second_depth_mm": [
+            30.19435,
+            39.38402
+          ],
+          "Third_depth_mm": [
+            35.44555,
+            39.38397
+          ],
+          "Fourth_depth_mm": [
+            35.56474,
+            39.51639
+          ],
+          "rail_gap_mm": [
+            0.16936,
+            18.35345
+          ],
+          "rail_tip_height_mm": [
+            782.90474,
+            802.39844
+          ],
+          "rail_hits": [
+            0,
+            0
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -4.055988256368437e-05,
+            "horn_collar_gap_mm": 70.73783874511719,
+            "finger_sleeve_gap_mm": 73.11470061540604,
+            "First_depth_mm": 39.15339762949088,
+            "Second_depth_mm": 39.383971215585234,
+            "Third_depth_mm": 39.383962750434875,
+            "Fourth_depth_mm": 39.5163893699646,
+            "rail_gap_mm": 18.213821494579314,
+            "rail_tip_height_mm": 802.3984432220459,
+            "rail_hits": 0
+          },
+          {
+            "frame": 1,
+            "floor_mm": -3.166971396240115e-05,
+            "horn_collar_gap_mm": 70.70508599281311,
+            "finger_sleeve_gap_mm": 73.13289493322372,
+            "First_depth_mm": 39.153410398284905,
+            "Second_depth_mm": 39.38396170269698,
+            "Third_depth_mm": 39.383962750434875,
+            "Fourth_depth_mm": 39.5163893699646,
+            "rail_gap_mm": 17.896322453022,
+            "rail_tip_height_mm": 802.2931814193726,
+            "rail_hits": 0
+          },
+          {
+            "frame": 2,
+            "floor_mm": -3.358005074005632e-05,
+            "horn_collar_gap_mm": 70.67878544330597,
+            "finger_sleeve_gap_mm": 73.14614951610565,
+            "First_depth_mm": 39.15337749640457,
+            "Second_depth_mm": 39.38397380989045,
+            "Third_depth_mm": 39.383962750434875,
+            "Fourth_depth_mm": 39.5163893699646,
+            "rail_gap_mm": 17.416505062580107,
+            "rail_tip_height_mm": 801.9751310348511,
+            "rail_hits": 0
+          },
+          {
+            "frame": 3,
+            "floor_mm": 1.5974322309375566e-05,
+            "horn_collar_gap_mm": 70.6600472331047,
+            "finger_sleeve_gap_mm": 73.15408438444138,
+            "First_depth_mm": 39.153410456492566,
+            "Second_depth_mm": 39.383965617162175,
+            "Third_depth_mm": 39.383962750434875,
+            "Fourth_depth_mm": 39.5163893699646,
+            "rail_gap_mm": 16.793547117710112,
+            "rail_tip_height_mm": 801.4577031135559,
+            "rail_hits": 0
+          },
+          {
+            "frame": 4,
+            "floor_mm": -8.929870887186553e-05,
+            "horn_collar_gap_mm": 70.6494078040123,
+            "finger_sleeve_gap_mm": 73.15684109926224,
+            "First_depth_mm": 39.15338794467971,
+            "Second_depth_mm": 39.38396445300896,
+            "Third_depth_mm": 39.383962750434875,
+            "Fourth_depth_mm": 39.5163893699646,
+            "rail_gap_mm": 16.04618682861328,
+            "rail_tip_height_mm": 800.7544279098511,
+            "rail_hits": 0
+          },
+          {
+            "frame": 5,
+            "floor_mm": -3.957204341986653e-05,
+            "horn_collar_gap_mm": 70.64607739448547,
+            "finger_sleeve_gap_mm": 73.15418869256973,
+            "First_depth_mm": 39.15338622755371,
+            "Second_depth_mm": 39.38397535239346,
+            "Third_depth_mm": 39.38397020101547,
+            "Fourth_depth_mm": 39.5163893699646,
+            "rail_gap_mm": 15.192380094528197,
+            "rail_tip_height_mm": 799.8794913291931,
+            "rail_hits": 0
+          },
+          {
+            "frame": 6,
+            "floor_mm": -3.6830684280175774e-05,
+            "horn_collar_gap_mm": 70.64973562955856,
+            "finger_sleeve_gap_mm": 73.14634323120117,
+            "First_depth_mm": 39.15339897503145,
+            "Second_depth_mm": 39.38398149330169,
+            "Third_depth_mm": 39.38397020101547,
+            "Fourth_depth_mm": 39.5163893699646,
+            "rail_gap_mm": 14.249240899085997,
+            "rail_tip_height_mm": 798.846185207367,
+            "rail_hits": 0
+          },
+          {
+            "frame": 7,
+            "floor_mm": -8.324950329097192e-05,
+            "horn_collar_gap_mm": 70.65808027982712,
+            "finger_sleeve_gap_mm": 73.13365489244461,
+            "First_depth_mm": 39.15338922524825,
+            "Second_depth_mm": 39.384020055877045,
+            "Third_depth_mm": 39.38397020101547,
+            "Fourth_depth_mm": 39.5163893699646,
+            "rail_gap_mm": 13.23260917663574,
+            "rail_tip_height_mm": 797.6683974266052,
+            "rail_hits": 0
+          },
+          {
+            "frame": 8,
+            "floor_mm": 4.4518344566313317e-07,
+            "horn_collar_gap_mm": 70.66956907510757,
+            "finger_sleeve_gap_mm": 73.11584800481796,
+            "First_depth_mm": 39.15336081990972,
+            "Second_depth_mm": 39.383987576002255,
+            "Third_depth_mm": 39.38397020101547,
+            "Fourth_depth_mm": 39.5163893699646,
+            "rail_gap_mm": 12.157371187210082,
+            "rail_tip_height_mm": 796.3604927062988,
+            "rail_hits": 0
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.00010462478883255244,
+            "horn_collar_gap_mm": 70.68035006523132,
+            "finger_sleeve_gap_mm": 73.09352606534958,
+            "First_depth_mm": 39.153399848146364,
+            "Second_depth_mm": 39.383932802593336,
+            "Third_depth_mm": 39.38397020101547,
+            "Fourth_depth_mm": 39.5163893699646,
+            "rail_gap_mm": 11.03716149330139,
+            "rail_tip_height_mm": 794.93647813797,
+            "rail_hits": 0
+          },
+          {
+            "frame": 10,
+            "floor_mm": -4.1042227394427755e-05,
+            "horn_collar_gap_mm": 70.68881392478943,
+            "finger_sleeve_gap_mm": 73.06690514087677,
+            "First_depth_mm": 39.153414632892236,
+            "Second_depth_mm": 39.38399732578546,
+            "Third_depth_mm": 39.38397020101547,
+            "Fourth_depth_mm": 39.5163893699646,
+            "rail_gap_mm": 9.884243750572203,
+            "rail_tip_height_mm": 793.411135673523,
+            "rail_hits": 0
+          },
+          {
+            "frame": 11,
+            "floor_mm": -7.636161569735123e-05,
+            "horn_collar_gap_mm": 70.69125026464462,
+            "finger_sleeve_gap_mm": 73.03627580404282,
+            "First_depth_mm": 39.15339318336919,
+            "Second_depth_mm": 39.38396365265362,
+            "Third_depth_mm": 39.38397020101547,
+            "Fourth_depth_mm": 39.49752449989319,
+            "rail_gap_mm": 8.710404777526854,
+            "rail_tip_height_mm": 791.7991876602173,
+            "rail_hits": 0
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.0001235001718669082,
+            "horn_collar_gap_mm": 70.68512588739395,
+            "finger_sleeve_gap_mm": 73.00212979316711,
+            "First_depth_mm": 39.15340744424611,
+            "Second_depth_mm": 39.38397311139852,
+            "Third_depth_mm": 39.38397020101547,
+            "Fourth_depth_mm": 39.32704031467438,
+            "rail_gap_mm": 7.525702857971189,
+            "rail_tip_height_mm": 790.1157140731812,
+            "rail_hits": 0
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.00011796780086115177,
+            "horn_collar_gap_mm": 70.66768407821655,
+            "finger_sleeve_gap_mm": 72.96482473611832,
+            "First_depth_mm": 39.15346413850784,
+            "Second_depth_mm": 39.383978728437796,
+            "Third_depth_mm": 39.38397020101547,
+            "Fourth_depth_mm": 39.009302854537964,
+            "rail_gap_mm": 6.339689636230466,
+            "rail_tip_height_mm": 788.3758544921875,
+            "rail_hits": 0
+          },
+          {
+            "frame": 14,
+            "floor_mm": -3.540407078617136e-06,
+            "horn_collar_gap_mm": 70.63689827919006,
+            "finger_sleeve_gap_mm": 72.92494922876358,
+            "First_depth_mm": 39.15342400432564,
+            "Second_depth_mm": 39.3839523603674,
+            "Third_depth_mm": 39.35375064611435,
+            "Fourth_depth_mm": 38.581088185310364,
+            "rail_gap_mm": 5.160828971862791,
+            "rail_tip_height_mm": 786.595344543457,
+            "rail_hits": 0
+          },
+          {
+            "frame": 15,
+            "floor_mm": -5.71456268971815e-05,
+            "horn_collar_gap_mm": 70.59144973754883,
+            "finger_sleeve_gap_mm": 72.88293540477753,
+            "First_depth_mm": 39.15342508116737,
+            "Second_depth_mm": 39.38397881574929,
+            "Third_depth_mm": 39.164282381534576,
+            "Fourth_depth_mm": 38.07923197746277,
+            "rail_gap_mm": 3.9968694686889625,
+            "rail_tip_height_mm": 784.7894430160522,
+            "rail_hits": 0
+          },
+          {
+            "frame": 16,
+            "floor_mm": -6.34321679626737e-05,
+            "horn_collar_gap_mm": 70.5312192440033,
+            "finger_sleeve_gap_mm": 72.83925265073776,
+            "First_depth_mm": 39.15340732783079,
+            "Second_depth_mm": 39.38397570163943,
+            "Third_depth_mm": 38.83244842290878,
+            "Fourth_depth_mm": 37.54056990146637,
+            "rail_gap_mm": 2.7912314176559425,
+            "rail_tip_height_mm": 794.5427298545837,
+            "rail_hits": 0
+          },
+          {
+            "frame": 17,
+            "floor_mm": -8.168741771896748e-05,
+            "horn_collar_gap_mm": 70.47729939222336,
+            "finger_sleeve_gap_mm": 72.79438525438309,
+            "First_depth_mm": 39.15339580271393,
+            "Second_depth_mm": 39.28074409486726,
+            "Third_depth_mm": 38.39492052793503,
+            "Fourth_depth_mm": 37.00190782546997,
+            "rail_gap_mm": 1.6655977010726908,
+            "rail_tip_height_mm": 792.7456498146057,
+            "rail_hits": 0
+          },
+          {
+            "frame": 18,
+            "floor_mm": 1.609237187949475e-06,
+            "horn_collar_gap_mm": 70.43680548667908,
+            "finger_sleeve_gap_mm": 72.7488175034523,
+            "First_depth_mm": 39.15339300874621,
+            "Second_depth_mm": 38.79432969551999,
+            "Third_depth_mm": 37.88841515779495,
+            "Fourth_depth_mm": 36.50006651878357,
+            "rail_gap_mm": 0.9439642667770365,
+            "rail_tip_height_mm": 791.0236120223999,
+            "rail_hits": 0
+          },
+          {
+            "frame": 19,
+            "floor_mm": -4.9281482006335864e-05,
+            "horn_collar_gap_mm": 70.40973752737045,
+            "finger_sleeve_gap_mm": 72.70292192697525,
+            "First_depth_mm": 39.1534134541871,
+            "Second_depth_mm": 37.98593320243526,
+            "Third_depth_mm": 37.349633872509,
+            "Fourth_depth_mm": 36.07185184955597,
+            "rail_gap_mm": 0.5730296611785868,
+            "rail_tip_height_mm": 789.394199848175,
+            "rail_hits": 0
+          },
+          {
+            "frame": 20,
+            "floor_mm": -5.5748159866197966e-05,
+            "horn_collar_gap_mm": 70.39526849985123,
+            "finger_sleeve_gap_mm": 72.6572573184967,
+            "First_depth_mm": 39.09296172787435,
+            "Second_depth_mm": 36.94118978455663,
+            "Third_depth_mm": 36.81520372629166,
+            "Fourth_depth_mm": 35.75409948825836,
+            "rail_gap_mm": 0.47667875289916783,
+            "rail_tip_height_mm": 787.8683805465698,
+            "rail_hits": 0
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.00018394328549220518,
+            "horn_collar_gap_mm": 70.39175927639008,
+            "finger_sleeve_gap_mm": 72.61227816343307,
+            "First_depth_mm": 38.86738333676476,
+            "Second_depth_mm": 35.74576602841262,
+            "Third_depth_mm": 36.32193058729172,
+            "Fourth_depth_mm": 35.583630204200745,
+            "rail_gap_mm": 0.5791987419128397,
+            "rail_tip_height_mm": 786.4535450935364,
+            "rail_hits": 0
+          },
+          {
+            "frame": 22,
+            "floor_mm": -2.1255658566587954e-05,
+            "horn_collar_gap_mm": 70.39769738912582,
+            "finger_sleeve_gap_mm": 72.56831973791122,
+            "First_depth_mm": 38.50891679758206,
+            "Second_depth_mm": 34.48529875458917,
+            "Third_depth_mm": 35.90642660856247,
+            "Fourth_depth_mm": 35.564735531806946,
+            "rail_gap_mm": 0.8056367874145487,
+            "rail_tip_height_mm": 785.1545810699463,
+            "rail_hits": 0
+          },
+          {
+            "frame": 23,
+            "floor_mm": -9.050094718077162e-05,
+            "horn_collar_gap_mm": 70.4105794429779,
+            "finger_sleeve_gap_mm": 72.52561300992966,
+            "First_depth_mm": 38.05419315904146,
+            "Second_depth_mm": 33.245344977331115,
+            "Third_depth_mm": 35.60542315244675,
+            "Fourth_depth_mm": 35.564735531806946,
+            "rail_gap_mm": 1.0818447113037089,
+            "rail_tip_height_mm": 783.9720249176025,
+            "rail_hits": 0
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.00011451436421339167,
+            "horn_collar_gap_mm": 70.42859494686127,
+            "finger_sleeve_gap_mm": 72.48469442129135,
+            "First_depth_mm": 37.53961770416936,
+            "Second_depth_mm": 32.11160558566917,
+            "Third_depth_mm": 35.4556068778038,
+            "Fourth_depth_mm": 35.564735531806946,
+            "rail_gap_mm": 1.3347472190856913,
+            "rail_tip_height_mm": 782.9047441482544,
+            "rail_hits": 0
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.00010922697413207061,
+            "horn_collar_gap_mm": 70.44894248247147,
+            "finger_sleeve_gap_mm": 72.44597375392914,
+            "First_depth_mm": 37.001730110205244,
+            "Second_depth_mm": 31.16967164896778,
+            "Third_depth_mm": 35.445548593997955,
+            "Fourth_depth_mm": 35.564735531806946,
+            "rail_gap_mm": 1.4319623947143534,
+            "rail_tip_height_mm": 789.4429564476013,
+            "rail_hits": 0
+          },
+          {
+            "frame": 26,
+            "floor_mm": 3.8105980593172717e-06,
+            "horn_collar_gap_mm": 70.46990096569061,
+            "finger_sleeve_gap_mm": 72.40932434797287,
+            "First_depth_mm": 36.4769636089477,
+            "Second_depth_mm": 30.50511289620772,
+            "Third_depth_mm": 35.44557839632034,
+            "Fourth_depth_mm": 35.564735531806946,
+            "rail_gap_mm": 1.353850507736204,
+            "rail_tip_height_mm": 788.5888814926147,
+            "rail_hits": 0
+          },
+          {
+            "frame": 27,
+            "floor_mm": -8.411092267124332e-05,
+            "horn_collar_gap_mm": 70.4895555973053,
+            "finger_sleeve_gap_mm": 72.3753347992897,
+            "First_depth_mm": 36.00176270992961,
+            "Second_depth_mm": 30.203613732737722,
+            "Third_depth_mm": 35.44557839632034,
+            "Fourth_depth_mm": 35.564735531806946,
+            "rail_gap_mm": 1.0615195274353006,
+            "rail_tip_height_mm": 787.8389954566956,
+            "rail_hits": 0
+          },
+          {
+            "frame": 28,
+            "floor_mm": -5.7570545664020756e-05,
+            "horn_collar_gap_mm": 70.50596177577972,
+            "finger_sleeve_gap_mm": 72.34412431716919,
+            "First_depth_mm": 35.61264687050425,
+            "Second_depth_mm": 30.194396013484948,
+            "Third_depth_mm": 35.44556349515915,
+            "Fourth_depth_mm": 35.564735531806946,
+            "rail_gap_mm": 0.6313230037689188,
+            "rail_tip_height_mm": 787.2183322906494,
+            "rail_hits": 0
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.0001223629766400336,
+            "horn_collar_gap_mm": 70.51882147789001,
+            "finger_sleeve_gap_mm": 72.31588661670685,
+            "First_depth_mm": 35.346234435337465,
+            "Second_depth_mm": 30.19439442766725,
+            "Third_depth_mm": 35.44557839632034,
+            "Fourth_depth_mm": 35.564735531806946,
+            "rail_gap_mm": 0.33125832080840856,
+            "rail_tip_height_mm": 786.7951393127441,
+            "rail_hits": 0
+          },
+          {
+            "frame": 30,
+            "floor_mm": -2.3231308432514197e-05,
+            "horn_collar_gap_mm": 70.52744925022125,
+            "finger_sleeve_gap_mm": 72.29072600603104,
+            "First_depth_mm": 35.23873977560754,
+            "Second_depth_mm": 30.194349387237196,
+            "Third_depth_mm": 35.44557839632034,
+            "Fourth_depth_mm": 35.564735531806946,
+            "rail_gap_mm": 0.18305137157439977,
+            "rail_tip_height_mm": 786.5880131721497,
+            "rail_hits": 0
+          },
+          {
+            "frame": 31,
+            "floor_mm": -4.8060229573820834e-05,
+            "horn_collar_gap_mm": 70.53182274103165,
+            "finger_sleeve_gap_mm": 72.26886600255966,
+            "First_depth_mm": 35.23819148540497,
+            "Second_depth_mm": 30.19442430017319,
+            "Third_depth_mm": 35.44557839632034,
+            "Fourth_depth_mm": 35.564735531806946,
+            "rail_gap_mm": 0.16935720443725377,
+            "rail_tip_height_mm": 786.5689992904663,
+            "rail_hits": 0
+          },
+          {
+            "frame": 32,
+            "floor_mm": -4.8060229573820834e-05,
+            "horn_collar_gap_mm": 70.53343951702118,
+            "finger_sleeve_gap_mm": 72.25046306848526,
+            "First_depth_mm": 35.23819148540497,
+            "Second_depth_mm": 30.19442430017319,
+            "Third_depth_mm": 35.44557839632034,
+            "Fourth_depth_mm": 35.564735531806946,
+            "rail_gap_mm": 0.16935720443725377,
+            "rail_tip_height_mm": 786.5689992904663,
+            "rail_hits": 0
+          },
+          {
+            "frame": 33,
+            "floor_mm": -4.8060229573820834e-05,
+            "horn_collar_gap_mm": 70.53182274103165,
+            "finger_sleeve_gap_mm": 72.23555445671082,
+            "First_depth_mm": 35.23819148540497,
+            "Second_depth_mm": 30.19442430017319,
+            "Third_depth_mm": 35.44557839632034,
+            "Fourth_depth_mm": 35.564735531806946,
+            "rail_gap_mm": 0.16935720443725377,
+            "rail_tip_height_mm": 786.5689992904663,
+            "rail_hits": 0
+          },
+          {
+            "frame": 34,
+            "floor_mm": -7.605920870901173e-05,
+            "horn_collar_gap_mm": 70.52742689847946,
+            "finger_sleeve_gap_mm": 72.22433388233185,
+            "First_depth_mm": 35.23871472434337,
+            "Second_depth_mm": 30.19438976897959,
+            "Third_depth_mm": 35.44557839632034,
+            "Fourth_depth_mm": 35.564735531806946,
+            "rail_gap_mm": 0.18348350524902135,
+            "rail_tip_height_mm": 786.5878939628601,
+            "rail_hits": 0
+          },
+          {
+            "frame": 35,
+            "floor_mm": -6.685897346869751e-05,
+            "horn_collar_gap_mm": 70.52026689052582,
+            "finger_sleeve_gap_mm": 72.21661508083344,
+            "First_depth_mm": 35.34614936836533,
+            "Second_depth_mm": 30.194405726774676,
+            "Third_depth_mm": 35.44557839632034,
+            "Fourth_depth_mm": 35.564735531806946,
+            "rail_gap_mm": 0.3390516281127909,
+            "rail_tip_height_mm": 786.7955565452576,
+            "rail_hits": 0
+          },
+          {
+            "frame": 36,
+            "floor_mm": -2.091873341214523e-05,
+            "horn_collar_gap_mm": 70.51149010658264,
+            "finger_sleeve_gap_mm": 72.21277058124542,
+            "First_depth_mm": 35.61264890959137,
+            "Second_depth_mm": 30.194461664905248,
+            "Third_depth_mm": 35.44556349515915,
+            "Fourth_depth_mm": 35.564735531806946,
+            "rail_gap_mm": 0.6607229948043802,
+            "rail_tip_height_mm": 787.2194647789001,
+            "rail_hits": 0
+          },
+          {
+            "frame": 37,
+            "floor_mm": 3.8105980593172717e-06,
+            "horn_collar_gap_mm": 70.50193846225739,
+            "finger_sleeve_gap_mm": 72.21268117427826,
+            "First_depth_mm": 36.00174632447306,
+            "Second_depth_mm": 30.20355055014079,
+            "Third_depth_mm": 35.44556349515915,
+            "Fourth_depth_mm": 35.564735531806946,
+            "rail_gap_mm": 1.1328513860702494,
+            "rail_tip_height_mm": 787.8416180610657,
+            "rail_hits": 0
+          },
+          {
+            "frame": 38,
+            "floor_mm": -4.498193106883264e-05,
+            "horn_collar_gap_mm": 70.4929530620575,
+            "finger_sleeve_gap_mm": 72.2164735198021,
+            "First_depth_mm": 36.47687299599056,
+            "Second_depth_mm": 30.505131207974046,
+            "Third_depth_mm": 35.44557839632034,
+            "Fourth_depth_mm": 35.564735531806946,
+            "rail_gap_mm": 1.4918501615524271,
+            "rail_tip_height_mm": 788.5938286781311,
+            "rail_hits": 0
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.0001155862321411405,
+            "horn_collar_gap_mm": 70.48561424016953,
+            "finger_sleeve_gap_mm": 72.22437113523483,
+            "First_depth_mm": 37.00170057709329,
+            "Second_depth_mm": 31.169634698017035,
+            "Third_depth_mm": 35.445548593997955,
+            "Fourth_depth_mm": 35.564735531806946,
+            "rail_gap_mm": 1.66470363140106,
+            "rail_tip_height_mm": 789.4511818885803,
+            "rail_hits": 0
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.00012108802138754982,
+            "horn_collar_gap_mm": 70.48135995864868,
+            "finger_sleeve_gap_mm": 72.23585993051529,
+            "First_depth_mm": 37.539603137702215,
+            "Second_depth_mm": 32.11166733672144,
+            "Third_depth_mm": 35.4556068778038,
+            "Fourth_depth_mm": 35.564735531806946,
+            "rail_gap_mm": 1.6745085954666117,
+            "rail_tip_height_mm": 782.9186320304871,
+            "rail_hits": 0
+          },
+          {
+            "frame": 41,
+            "floor_mm": -6.685897346869751e-05,
+            "horn_collar_gap_mm": 70.48042118549347,
+            "finger_sleeve_gap_mm": 72.25126028060913,
+            "First_depth_mm": 38.054222852224484,
+            "Second_depth_mm": 33.2454046147177,
+            "Third_depth_mm": 35.60542315244675,
+            "Fourth_depth_mm": 35.564735531806946,
+            "rail_gap_mm": 1.5687848567962626,
+            "rail_tip_height_mm": 783.993661403656,
+            "rail_hits": 0
+          },
+          {
+            "frame": 42,
+            "floor_mm": 3.6728522445628187e-06,
+            "horn_collar_gap_mm": 70.48368453979492,
+            "finger_sleeve_gap_mm": 72.27043807506561,
+            "First_depth_mm": 38.5089538176544,
+            "Second_depth_mm": 34.485310039599426,
+            "Third_depth_mm": 35.90642660856247,
+            "Fourth_depth_mm": 35.564735531806946,
+            "rail_gap_mm": 1.46730794906616,
+            "rail_tip_height_mm": 785.186767578125,
+            "rail_hits": 0
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.00013959197531221434,
+            "horn_collar_gap_mm": 70.4915001988411,
+            "finger_sleeve_gap_mm": 72.29340821504593,
+            "First_depth_mm": 38.86734695697669,
+            "Second_depth_mm": 35.74574757658411,
+            "Third_depth_mm": 36.32193058729172,
+            "Fourth_depth_mm": 35.583630204200745,
+            "rail_gap_mm": 1.440903091430662,
+            "rail_tip_height_mm": 786.4992022514343,
+            "rail_hits": 0
+          },
+          {
+            "frame": 44,
+            "floor_mm": -4.064392555847007e-05,
+            "horn_collar_gap_mm": 70.5045834183693,
+            "finger_sleeve_gap_mm": 72.31990993022919,
+            "First_depth_mm": 39.09298748476431,
+            "Second_depth_mm": 36.94124390312936,
+            "Third_depth_mm": 36.81521862745285,
+            "Fourth_depth_mm": 35.75409948825836,
+            "rail_gap_mm": 1.5599782705306986,
+            "rail_tip_height_mm": 787.9284024238586,
+            "rail_hits": 0
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.0001778174549826872,
+            "horn_collar_gap_mm": 70.52291184663773,
+            "finger_sleeve_gap_mm": 72.34996557235718,
+            "First_depth_mm": 39.153473888291046,
+            "Second_depth_mm": 37.98596819979139,
+            "Third_depth_mm": 37.34961897134781,
+            "Fourth_depth_mm": 36.07185184955597,
+            "rail_gap_mm": 1.89455404281616,
+            "rail_tip_height_mm": 789.4691228866577,
+            "rail_hits": 0
+          },
+          {
+            "frame": 46,
+            "floor_mm": 1.1471684047137387e-05,
+            "horn_collar_gap_mm": 70.54682075977325,
+            "finger_sleeve_gap_mm": 72.38319516181946,
+            "First_depth_mm": 39.15347048314288,
+            "Second_depth_mm": 38.794340536696836,
+            "Third_depth_mm": 37.88841515779495,
+            "Fourth_depth_mm": 36.50006651878357,
+            "rail_gap_mm": 2.514457249641416,
+            "rail_tip_height_mm": 791.1112308502197,
+            "rail_hits": 0
+          },
+          {
+            "frame": 47,
+            "floor_mm": -2.450627789585269e-05,
+            "horn_collar_gap_mm": 70.57611644268036,
+            "finger_sleeve_gap_mm": 72.41957634687424,
+            "First_depth_mm": 39.15342775871977,
+            "Second_depth_mm": 39.28081030608155,
+            "Third_depth_mm": 38.39492052793503,
+            "Fourth_depth_mm": 37.00190782546997,
+            "rail_gap_mm": 3.488695168495176,
+            "rail_tip_height_mm": 792.8406000137329,
+            "rail_hits": 0
+          },
+          {
+            "frame": 48,
+            "floor_mm": -2.6382352302789513e-05,
+            "horn_collar_gap_mm": 70.58505713939667,
+            "finger_sleeve_gap_mm": 72.45871424674988,
+            "First_depth_mm": 39.153412100858986,
+            "Second_depth_mm": 39.38394074793905,
+            "Third_depth_mm": 38.83244842290878,
+            "Fourth_depth_mm": 37.54056990146637,
+            "rail_gap_mm": 4.78156461715698,
+            "rail_tip_height_mm": 783.0684781074524,
+            "rail_hits": 0
+          },
+          {
+            "frame": 49,
+            "floor_mm": -2.803240306548105e-05,
+            "horn_collar_gap_mm": 70.58587670326233,
+            "finger_sleeve_gap_mm": 72.50029593706131,
+            "First_depth_mm": 39.15341111132875,
+            "Second_depth_mm": 39.38397692400031,
+            "Third_depth_mm": 39.16426748037338,
+            "Fourth_depth_mm": 38.07923197746277,
+            "rail_gap_mm": 6.143024110794065,
+            "rail_tip_height_mm": 784.8795056343079,
+            "rail_hits": 0
+          },
+          {
+            "frame": 50,
+            "floor_mm": -6.213427639067959e-05,
+            "horn_collar_gap_mm": 70.6029087305069,
+            "finger_sleeve_gap_mm": 72.5439265370369,
+            "First_depth_mm": 39.15341862011701,
+            "Second_depth_mm": 39.383983705192804,
+            "Third_depth_mm": 39.353735744953156,
+            "Fourth_depth_mm": 38.581088185310364,
+            "rail_gap_mm": 7.50564589500427,
+            "rail_tip_height_mm": 786.6775393486023,
+            "rail_hits": 0
+          },
+          {
+            "frame": 51,
+            "floor_mm": -3.9108712712732085e-05,
+            "horn_collar_gap_mm": 70.63581049442291,
+            "finger_sleeve_gap_mm": 72.5894495844841,
+            "First_depth_mm": 39.15342455729842,
+            "Second_depth_mm": 39.38397177262232,
+            "Third_depth_mm": 39.38397020101547,
+            "Fourth_depth_mm": 39.009302854537964,
+            "rail_gap_mm": 8.85348572731018,
+            "rail_tip_height_mm": 788.446843624115,
+            "rail_hits": 0
+          },
+          {
+            "frame": 52,
+            "floor_mm": -8.658808781092375e-05,
+            "horn_collar_gap_mm": 70.67171484231949,
+            "finger_sleeve_gap_mm": 72.63626903295517,
+            "First_depth_mm": 39.15343387052417,
+            "Second_depth_mm": 39.383953204378486,
+            "Third_depth_mm": 39.38397020101547,
+            "Fourth_depth_mm": 39.32704031467438,
+            "rail_gap_mm": 10.170480155944823,
+            "rail_tip_height_mm": 790.1728749275208,
+            "rail_hits": 0
+          },
+          {
+            "frame": 53,
+            "floor_mm": -6.502112626094458e-05,
+            "horn_collar_gap_mm": 70.70612162351608,
+            "finger_sleeve_gap_mm": 72.68385589122772,
+            "First_depth_mm": 39.15339254308492,
+            "Second_depth_mm": 39.38398280297406,
+            "Third_depth_mm": 39.38397020101547,
+            "Fourth_depth_mm": 39.49752449989319,
+            "rail_gap_mm": 11.440446519851683,
+            "rail_tip_height_mm": 791.840672492981,
+            "rail_hits": 0
+          },
+          {
+            "frame": 54,
+            "floor_mm": -3.42080284099211e-05,
+            "horn_collar_gap_mm": 70.74065506458282,
+            "finger_sleeve_gap_mm": 72.73170351982117,
+            "First_depth_mm": 39.15340278763324,
+            "Second_depth_mm": 39.38395658042282,
+            "Third_depth_mm": 39.38397020101547,
+            "Fourth_depth_mm": 39.5163893699646,
+            "rail_gap_mm": 12.647321367263793,
+            "rail_tip_height_mm": 793.4359908103943,
+            "rail_hits": 0
+          },
+          {
+            "frame": 55,
+            "floor_mm": -7.842130855806317e-05,
+            "horn_collar_gap_mm": 70.7775428891182,
+            "finger_sleeve_gap_mm": 72.77946174144745,
+            "First_depth_mm": 39.153427234850824,
+            "Second_depth_mm": 39.38397241290659,
+            "Third_depth_mm": 39.38397020101547,
+            "Fourth_depth_mm": 39.5163893699646,
+            "rail_gap_mm": 13.775518083572386,
+            "rail_tip_height_mm": 794.9451208114624,
+            "rail_hits": 0
+          },
+          {
+            "frame": 56,
+            "floor_mm": -4.022294319838693e-05,
+            "horn_collar_gap_mm": 70.81877440214157,
+            "finger_sleeve_gap_mm": 72.82659411430359,
+            "First_depth_mm": 39.153417747002095,
+            "Second_depth_mm": 39.383982511935756,
+            "Third_depth_mm": 39.38397020101547,
+            "Fourth_depth_mm": 39.5163893699646,
+            "rail_gap_mm": 14.80976297855377,
+            "rail_tip_height_mm": 796.354353427887,
+            "rail_hits": 0
+          },
+          {
+            "frame": 57,
+            "floor_mm": 2.4094816808428732e-05,
+            "horn_collar_gap_mm": 70.86604833602905,
+            "finger_sleeve_gap_mm": 72.8723406791687,
+            "First_depth_mm": 39.15338305523619,
+            "Second_depth_mm": 39.38396801822819,
+            "Third_depth_mm": 39.38397020101547,
+            "Fourth_depth_mm": 39.5163893699646,
+            "rail_gap_mm": 15.735885047912596,
+            "rail_tip_height_mm": 797.6502776145935,
+            "rail_hits": 0
+          },
+          {
+            "frame": 58,
+            "floor_mm": 7.719549444118456e-06,
+            "horn_collar_gap_mm": 70.92060893774033,
+            "finger_sleeve_gap_mm": 72.91647046804428,
+            "First_depth_mm": 39.15338916704059,
+            "Second_depth_mm": 39.383982511935756,
+            "Third_depth_mm": 39.38397020101547,
+            "Fourth_depth_mm": 39.5163893699646,
+            "rail_gap_mm": 16.54042854309082,
+            "rail_tip_height_mm": 798.8190054893494,
+            "rail_hits": 0
+          },
+          {
+            "frame": 59,
+            "floor_mm": -2.364485851558129e-05,
+            "horn_collar_gap_mm": 70.91452181339264,
+            "finger_sleeve_gap_mm": 72.95813411474228,
+            "First_depth_mm": 39.153381425421685,
+            "Second_depth_mm": 39.38397465390153,
+            "Third_depth_mm": 39.38397020101547,
+            "Fourth_depth_mm": 39.5163893699646,
+            "rail_gap_mm": 17.211271369457243,
+            "rail_tip_height_mm": 799.8475432395935,
+            "rail_hits": 0
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.000165630822834828,
+            "horn_collar_gap_mm": 70.88667154312134,
+            "finger_sleeve_gap_mm": 72.99697399139404,
+            "First_depth_mm": 39.15339952800423,
+            "Second_depth_mm": 39.383974188240245,
+            "Third_depth_mm": 39.383962750434875,
+            "Fourth_depth_mm": 39.5163893699646,
+            "rail_gap_mm": 17.73717805147171,
+            "rail_tip_height_mm": 800.7220029830933,
+            "rail_hits": 0
+          },
+          {
+            "frame": 61,
+            "floor_mm": -5.536145408768789e-05,
+            "horn_collar_gap_mm": 70.85222750902176,
+            "finger_sleeve_gap_mm": 73.03247600793839,
+            "First_depth_mm": 39.15338433580473,
+            "Second_depth_mm": 39.383956711390056,
+            "Third_depth_mm": 39.383962750434875,
+            "Fourth_depth_mm": 39.5163893699646,
+            "rail_gap_mm": 18.108358526229857,
+            "rail_tip_height_mm": 801.4287352561951,
+            "rail_hits": 0
+          },
+          {
+            "frame": 62,
+            "floor_mm": -6.048421141713334e-05,
+            "horn_collar_gap_mm": 70.81416994333267,
+            "finger_sleeve_gap_mm": 73.06408882141113,
+            "First_depth_mm": 39.153379504568875,
+            "Second_depth_mm": 39.38399156322703,
+            "Third_depth_mm": 39.383962750434875,
+            "Fourth_depth_mm": 39.5163893699646,
+            "rail_gap_mm": 18.316214823722838,
+            "rail_tip_height_mm": 801.9536137580872,
+            "rail_hits": 0
+          },
+          {
+            "frame": 63,
+            "floor_mm": 9.427765235159313e-07,
+            "horn_collar_gap_mm": 70.77529281377792,
+            "finger_sleeve_gap_mm": 73.09168577194214,
+            "First_depth_mm": 39.153394049208146,
+            "Second_depth_mm": 39.38395886507351,
+            "Third_depth_mm": 39.383962750434875,
+            "Fourth_depth_mm": 39.5163893699646,
+            "rail_gap_mm": 18.353445374965666,
+            "rail_tip_height_mm": 802.2816777229309,
+            "rail_hits": 0
+          },
+          {
+            "frame": 64,
+            "floor_mm": -4.055988256368437e-05,
+            "horn_collar_gap_mm": 70.73783874511719,
+            "finger_sleeve_gap_mm": 73.11470061540604,
+            "First_depth_mm": 39.15339762949088,
+            "Second_depth_mm": 39.383971215585234,
+            "Third_depth_mm": 39.383962750434875,
+            "Fourth_depth_mm": 39.5163893699646,
+            "rail_gap_mm": 18.213821494579314,
+            "rail_tip_height_mm": 802.3984432220459,
+            "rail_hits": 0
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Left vent panel/Right vent panel": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/vent panel": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vent panel/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Standing cross collar/Curled crown": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Standing cross collar/First felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "horn/Standing cross collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot and bindings/Right boot and bindings": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "fingers/embroidered pony": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "fingers/Joined seat and gathered legs": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/First felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Second felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Third felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Fourth felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00014,
+            4e-05
+          ],
+          "horn_collar_gap_mm": [
+            70.55294,
+            71.3429
+          ],
+          "finger_sleeve_gap_mm": [
+            72.21233,
+            73.15636
+          ],
+          "First_depth_mm": [
+            39.1534,
+            39.15342
+          ],
+          "Second_depth_mm": [
+            39.38396,
+            39.384
+          ],
+          "Third_depth_mm": [
+            39.38396,
+            39.38396
+          ],
+          "Fourth_depth_mm": [
+            39.51639,
+            39.51639
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Left vent panel/Right vent panel": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/vent panel": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vent panel/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Standing cross collar/Curled crown": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Standing cross collar/First felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "horn/Standing cross collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot and bindings/Right boot and bindings": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "fingers/embroidered pony": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "fingers/Joined seat and gathered legs": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/First felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Second felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Third felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Fourth felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00024,
+            5.97627
+          ],
+          "horn_collar_gap_mm": [
+            70.40209,
+            71.00428
+          ],
+          "finger_sleeve_gap_mm": [
+            72.21562,
+            73.15516
+          ],
+          "First_depth_mm": [
+            39.15337,
+            39.15343
+          ],
+          "Second_depth_mm": [
+            39.38395,
+            39.38399
+          ],
+          "Third_depth_mm": [
+            39.38396,
+            39.38396
+          ],
+          "Fourth_depth_mm": [
+            39.51639,
+            39.51639
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Left vent panel/Right vent panel": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/vent panel": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vent panel/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Standing cross collar/Curled crown": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Standing cross collar/First felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "horn/Standing cross collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot and bindings/Right boot and bindings": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "fingers/embroidered pony": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "fingers/Joined seat and gathered legs": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/First felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Second felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Third felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Fourth felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00012,
+            0.05072
+          ],
+          "horn_collar_gap_mm": [
+            68.21839,
+            71.3862
+          ],
+          "finger_sleeve_gap_mm": [
+            72.21365,
+            73.1563
+          ],
+          "First_depth_mm": [
+            39.15338,
+            39.15343
+          ],
+          "Second_depth_mm": [
+            39.38396,
+            39.384
+          ],
+          "Third_depth_mm": [
+            39.38395,
+            39.38399
+          ],
+          "Fourth_depth_mm": [
+            39.51638,
+            39.51641
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Left vent panel/Right vent panel": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/vent panel": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vent panel/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Standing cross collar/Curled crown": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Standing cross collar/First felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "horn/Standing cross collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot and bindings/Right boot and bindings": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "fingers/embroidered pony": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "fingers/Joined seat and gathered legs": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/First felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Second felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Third felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Fourth felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -7e-05,
+            0.05066
+          ],
+          "horn_collar_gap_mm": [
+            70.57054,
+            71.23905
+          ],
+          "finger_sleeve_gap_mm": [
+            72.21257,
+            73.15665
+          ],
+          "First_depth_mm": [
+            39.15337,
+            39.15343
+          ],
+          "Second_depth_mm": [
+            39.38397,
+            39.38401
+          ],
+          "Third_depth_mm": [
+            39.38396,
+            39.38396
+          ],
+          "Fourth_depth_mm": [
+            39.51639,
+            39.51639
+          ]
+        }
+      }
+    },
+    "rigid_horn_arc": [
+      {
+        "yaw_deg": -60,
+        "nod_deg": 0,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 64.34624642133713
+      },
+      {
+        "yaw_deg": -60,
+        "nod_deg": 10,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 70.10990381240845
+      },
+      {
+        "yaw_deg": -60,
+        "nod_deg": 20,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 75.72703063488007
+      },
+      {
+        "yaw_deg": -45,
+        "nod_deg": 0,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 64.371757209301
+      },
+      {
+        "yaw_deg": -45,
+        "nod_deg": 10,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 69.60473209619522
+      },
+      {
+        "yaw_deg": -45,
+        "nod_deg": 20,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 73.02071899175644
+      },
+      {
+        "yaw_deg": -30,
+        "nod_deg": 0,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 63.36505711078644
+      },
+      {
+        "yaw_deg": -30,
+        "nod_deg": 10,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 68.74259561300278
+      },
+      {
+        "yaw_deg": -30,
+        "nod_deg": 20,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 72.60631024837494
+      },
+      {
+        "yaw_deg": -15,
+        "nod_deg": 0,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 66.48152321577072
+      },
+      {
+        "yaw_deg": -15,
+        "nod_deg": 10,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 69.66325640678406
+      },
+      {
+        "yaw_deg": -15,
+        "nod_deg": 20,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 72.5819543004036
+      },
+      {
+        "yaw_deg": 0,
+        "nod_deg": 0,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 71.01845741271973
+      },
+      {
+        "yaw_deg": 0,
+        "nod_deg": 10,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 72.56436347961426
+      },
+      {
+        "yaw_deg": 0,
+        "nod_deg": 20,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 72.66069948673248
+      },
+      {
+        "yaw_deg": 15,
+        "nod_deg": 0,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 65.35685807466507
+      },
+      {
+        "yaw_deg": 15,
+        "nod_deg": 10,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 68.6202198266983
+      },
+      {
+        "yaw_deg": 15,
+        "nod_deg": 20,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 71.53091579675674
+      },
+      {
+        "yaw_deg": 30,
+        "nod_deg": 0,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 63.331760466098785
+      },
+      {
+        "yaw_deg": 30,
+        "nod_deg": 10,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 68.68588924407959
+      },
+      {
+        "yaw_deg": 30,
+        "nod_deg": 20,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 72.27738201618195
+      },
+      {
+        "yaw_deg": 45,
+        "nod_deg": 0,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 64.33948129415512
+      },
+      {
+        "yaw_deg": 45,
+        "nod_deg": 10,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 68.63464415073395
+      },
+      {
+        "yaw_deg": 45,
+        "nod_deg": 20,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 72.13585823774338
+      },
+      {
+        "yaw_deg": 60,
+        "nod_deg": 0,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 64.34691697359085
+      },
+      {
+        "yaw_deg": 60,
+        "nod_deg": 10,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 70.08139789104462
+      },
+      {
+        "yaw_deg": 60,
+        "nod_deg": 20,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 75.31742751598358
+      }
+    ],
+    "neck_pivot_z_mm": 1051.903247833252
+  },
+  "40m": {
+    "sha256": "55ce0282b0dbb6f4d44e47fe6eb3bb6d51fa9bf5bdc3c2858d5d446f8b56edba",
+    "triangles_by_section": {
+      "Third felt disc": 112,
+      "First felt disc": 113,
+      "embroidered pony": 198,
+      "Right fingers": 80,
+      "horn": 360,
+      "Cheeks and nose bridge": 400,
+      "Joined seat and gathered legs": 380,
+      "Second felt disc": 112,
+      "Right boot and bindings": 123,
+      "flared sleeve": 222,
+      "Left fingers": 80,
+      "Left vent panel": 220,
+      "fingers": 160,
+      "Standing cross collar": 151,
+      "vent panel": 440,
+      "Fourth felt disc": 113,
+      "Right vent panel": 220,
+      "Curled crown": 509,
+      "Left boot and bindings": 123
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_523_paddock": {
+        "frames": 65,
+        "contact": {
+          "Left vent panel/Right vent panel": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/vent panel": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vent panel/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Standing cross collar/Curled crown": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Standing cross collar/First felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "horn/Standing cross collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot and bindings/Right boot and bindings": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "fingers/embroidered pony": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "fingers/Joined seat and gathered legs": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/First felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Second felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Third felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Fourth felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.11108,
+            0.1113
+          ],
+          "horn_collar_gap_mm": [
+            69.42978,
+            73.15975
+          ],
+          "finger_sleeve_gap_mm": [
+            72.51495,
+            73.64871
+          ],
+          "First_depth_mm": [
+            34.7937,
+            38.65475
+          ],
+          "Second_depth_mm": [
+            30.27482,
+            39.46453
+          ],
+          "Third_depth_mm": [
+            35.50386,
+            39.44226
+          ],
+          "Fourth_depth_mm": [
+            35.50383,
+            39.44226
+          ],
+          "rail_gap_mm": [
+            0.17274,
+            18.3534
+          ],
+          "rail_tip_height_mm": [
+            782.90504,
+            802.39868
+          ],
+          "rail_hits": [
+            0,
+            0
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 0.11121849092887715,
+            "horn_collar_gap_mm": 69.51834261417389,
+            "finger_sleeve_gap_mm": 73.45853745937347,
+            "First_depth_mm": 38.6547074372989,
+            "Second_depth_mm": 39.464496076107025,
+            "Third_depth_mm": 39.442263543605804,
+            "Fourth_depth_mm": 39.44225614404417,
+            "rail_gap_mm": 18.213776791095732,
+            "rail_tip_height_mm": 802.398681640625,
+            "rail_hits": 0
+          },
+          {
+            "frame": 1,
+            "floor_mm": 0.11126379831694067,
+            "horn_collar_gap_mm": 69.47537511587143,
+            "finger_sleeve_gap_mm": 73.50039482116699,
+            "First_depth_mm": 38.654698022583034,
+            "Second_depth_mm": 39.46450131479651,
+            "Third_depth_mm": 39.442263543605804,
+            "Fourth_depth_mm": 39.442256144044286,
+            "rail_gap_mm": 17.89627774953842,
+            "rail_tip_height_mm": 802.2933602333069,
+            "rail_hits": 0
+          },
+          {
+            "frame": 2,
+            "floor_mm": 0.11118114343844354,
+            "horn_collar_gap_mm": 69.44620609283447,
+            "finger_sleeve_gap_mm": 73.53777438402176,
+            "First_depth_mm": 38.6546829395229,
+            "Second_depth_mm": 39.46451607043855,
+            "Third_depth_mm": 39.442263543605804,
+            "Fourth_depth_mm": 39.44225614404417,
+            "rail_gap_mm": 17.41645290851593,
+            "rail_tip_height_mm": 801.9753694534302,
+            "rail_hits": 0
+          },
+          {
+            "frame": 3,
+            "floor_mm": 0.1111518795369193,
+            "horn_collar_gap_mm": 69.4311186671257,
+            "finger_sleeve_gap_mm": 73.56996089220047,
+            "First_depth_mm": 38.65468280855566,
+            "Second_depth_mm": 39.464497662265785,
+            "Third_depth_mm": 39.442263543605804,
+            "Fourth_depth_mm": 39.44225614404417,
+            "rail_gap_mm": 16.793494963645934,
+            "rail_tip_height_mm": 801.4578819274902,
+            "rail_hits": 0
+          },
+          {
+            "frame": 4,
+            "floor_mm": 0.11116421956103295,
+            "horn_collar_gap_mm": 69.42977756261826,
+            "finger_sleeve_gap_mm": 73.59722256660461,
+            "First_depth_mm": 38.654702046187595,
+            "Second_depth_mm": 39.46448763599619,
+            "Third_depth_mm": 39.442263543605804,
+            "Fourth_depth_mm": 39.442256144044144,
+            "rail_gap_mm": 16.0461421251297,
+            "rail_tip_height_mm": 800.754725933075,
+            "rail_hits": 0
+          },
+          {
+            "frame": 5,
+            "floor_mm": 0.1112541722250171,
+            "horn_collar_gap_mm": 69.4427415728569,
+            "finger_sleeve_gap_mm": 73.61868768930435,
+            "First_depth_mm": 38.65469343145378,
+            "Second_depth_mm": 39.46451598312706,
+            "Third_depth_mm": 39.442263543605804,
+            "Fourth_depth_mm": 39.4422561440442,
+            "rail_gap_mm": 15.192335391044615,
+            "rail_tip_height_mm": 799.8796701431274,
+            "rail_hits": 0
+          },
+          {
+            "frame": 6,
+            "floor_mm": 0.11120413546450436,
+            "horn_collar_gap_mm": 69.47114318609238,
+            "finger_sleeve_gap_mm": 73.63452762365341,
+            "First_depth_mm": 38.654676667647436,
+            "Second_depth_mm": 39.46451854426414,
+            "Third_depth_mm": 39.442263543605804,
+            "Fourth_depth_mm": 39.44225614404417,
+            "rail_gap_mm": 14.249181294441222,
+            "rail_tip_height_mm": 798.8463640213013,
+            "rail_hits": 0
+          },
+          {
+            "frame": 7,
+            "floor_mm": 0.11112495849374682,
+            "horn_collar_gap_mm": 69.51528042554855,
+            "finger_sleeve_gap_mm": 73.6444890499115,
+            "First_depth_mm": 38.65469613811001,
+            "Second_depth_mm": 39.464508125092834,
+            "Third_depth_mm": 39.442263543605804,
+            "Fourth_depth_mm": 39.442256144044144,
+            "rail_gap_mm": 13.232579374313353,
+            "rail_tip_height_mm": 797.6685762405396,
+            "rail_hits": 0
+          },
+          {
+            "frame": 8,
+            "floor_mm": 0.11121849092887715,
+            "horn_collar_gap_mm": 69.57627087831497,
+            "finger_sleeve_gap_mm": 73.64870607852936,
+            "First_depth_mm": 38.65469750599004,
+            "Second_depth_mm": 39.464485860662535,
+            "Third_depth_mm": 39.442263543605804,
+            "Fourth_depth_mm": 39.442256144044144,
+            "rail_gap_mm": 12.1573264837265,
+            "rail_tip_height_mm": 796.3606715202332,
+            "rail_hits": 0
+          },
+          {
+            "frame": 9,
+            "floor_mm": 0.11123463627882302,
+            "horn_collar_gap_mm": 69.65478509664536,
+            "finger_sleeve_gap_mm": 73.64721596240997,
+            "First_depth_mm": 38.65466368733905,
+            "Second_depth_mm": 39.46448239730671,
+            "Third_depth_mm": 39.442263543605804,
+            "Fourth_depth_mm": 39.44225614404417,
+            "rail_gap_mm": 11.037101888656615,
+            "rail_tip_height_mm": 794.9365973472595,
+            "rail_hits": 0
+          },
+          {
+            "frame": 10,
+            "floor_mm": 0.11117156827822328,
+            "horn_collar_gap_mm": 69.75173205137253,
+            "finger_sleeve_gap_mm": 73.63972812891006,
+            "First_depth_mm": 38.65470006712712,
+            "Second_depth_mm": 39.464503672206774,
+            "Third_depth_mm": 39.442263543605804,
+            "Fourth_depth_mm": 39.44225614404417,
+            "rail_gap_mm": 9.884199047088622,
+            "rail_tip_height_mm": 793.4112548828125,
+            "rail_hits": 0
+          },
+          {
+            "frame": 11,
+            "floor_mm": 0.11121881834696978,
+            "horn_collar_gap_mm": 69.86743211746216,
+            "finger_sleeve_gap_mm": 73.62686842679977,
+            "First_depth_mm": 38.65469922311604,
+            "Second_depth_mm": 39.46450955118053,
+            "Third_depth_mm": 39.442263543605804,
+            "Fourth_depth_mm": 39.42345087861754,
+            "rail_gap_mm": 8.710330271720885,
+            "rail_tip_height_mm": 791.7993664741516,
+            "rail_hits": 0
+          },
+          {
+            "frame": 12,
+            "floor_mm": 0.11117786198155954,
+            "horn_collar_gap_mm": 70.00230997800827,
+            "finger_sleeve_gap_mm": 73.60868155956268,
+            "First_depth_mm": 38.654695148579776,
+            "Second_depth_mm": 39.46449724026024,
+            "Third_depth_mm": 39.442263543605804,
+            "Fourth_depth_mm": 39.253547838685286,
+            "rail_gap_mm": 7.525643253326414,
+            "rail_tip_height_mm": 790.1158928871155,
+            "rail_hits": 0
+          },
+          {
+            "frame": 13,
+            "floor_mm": 0.11125850869575515,
+            "horn_collar_gap_mm": 70.15536725521088,
+            "finger_sleeve_gap_mm": 73.58546555042267,
+            "First_depth_mm": 38.65471651079133,
+            "Second_depth_mm": 39.46449237992056,
+            "Third_depth_mm": 39.442263543605804,
+            "Fourth_depth_mm": 38.936868360993635,
+            "rail_gap_mm": 6.339630031585691,
+            "rail_tip_height_mm": 788.3760333061218,
+            "rail_hits": 0
+          },
+          {
+            "frame": 14,
+            "floor_mm": 0.11125129094580188,
+            "horn_collar_gap_mm": 70.32740861177444,
+            "finger_sleeve_gap_mm": 73.55748116970062,
+            "First_depth_mm": 38.65468592266552,
+            "Second_depth_mm": 39.464483386836946,
+            "Third_depth_mm": 39.41204398870468,
+            "Fourth_depth_mm": 38.51008420324059,
+            "rail_gap_mm": 5.160754466056821,
+            "rail_tip_height_mm": 786.5955233573914,
+            "rail_hits": 0
+          },
+          {
+            "frame": 15,
+            "floor_mm": 0.11112399079138413,
+            "horn_collar_gap_mm": 70.5154687166214,
+            "finger_sleeve_gap_mm": 73.52513819932938,
+            "First_depth_mm": 38.65475388010964,
+            "Second_depth_mm": 39.46451505180448,
+            "Third_depth_mm": 39.2225906252861,
+            "Fourth_depth_mm": 38.00992672776915,
+            "rail_gap_mm": 3.9967949628829933,
+            "rail_tip_height_mm": 784.7896218299866,
+            "rail_hits": 0
+          },
+          {
+            "frame": 16,
+            "floor_mm": 0.1111579331336543,
+            "horn_collar_gap_mm": 70.71836292743683,
+            "finger_sleeve_gap_mm": 73.48888367414474,
+            "First_depth_mm": 38.65467442665249,
+            "Second_depth_mm": 39.46450099465437,
+            "Third_depth_mm": 38.89075666666031,
+            "Fourth_depth_mm": 37.47308259343834,
+            "rail_gap_mm": 2.7911569118499733,
+            "rail_tip_height_mm": 794.5429682731628,
+            "rail_hits": 0
+          },
+          {
+            "frame": 17,
+            "floor_mm": 0.1111220772145316,
+            "horn_collar_gap_mm": 70.93410938978195,
+            "finger_sleeve_gap_mm": 73.44900816679001,
+            "First_depth_mm": 38.654735137242824,
+            "Second_depth_mm": 39.36129974317737,
+            "Third_depth_mm": 38.45321387052536,
+            "Fourth_depth_mm": 36.93619375562404,
+            "rail_gap_mm": 1.6655231952667215,
+            "rail_tip_height_mm": 792.7458882331848,
+            "rail_hits": 0
+          },
+          {
+            "frame": 18,
+            "floor_mm": 0.11122802970930934,
+            "horn_collar_gap_mm": 71.15885615348816,
+            "finger_sleeve_gap_mm": 73.40605556964874,
+            "First_depth_mm": 38.6546470108442,
+            "Second_depth_mm": 38.87485095765442,
+            "Third_depth_mm": 37.94672340154648,
+            "Fourth_depth_mm": 36.43603628015254,
+            "rail_gap_mm": 0.9438599586486796,
+            "rail_tip_height_mm": 791.0237908363342,
+            "rail_hits": 0
+          },
+          {
+            "frame": 19,
+            "floor_mm": 0.11117613757960498,
+            "horn_collar_gap_mm": 71.38952612876892,
+            "finger_sleeve_gap_mm": 73.36020469665527,
+            "First_depth_mm": 38.654698320897296,
+            "Second_depth_mm": 38.06643634743523,
+            "Third_depth_mm": 37.407927215099335,
+            "Fourth_depth_mm": 36.00926702356083,
+            "rail_gap_mm": 0.5729253530502298,
+            "rail_tip_height_mm": 789.3943190574646,
+            "rail_hits": 0
+          },
+          {
+            "frame": 20,
+            "floor_mm": 0.11117180838482454,
+            "horn_collar_gap_mm": 71.62164896726608,
+            "finger_sleeve_gap_mm": 73.31226766109467,
+            "First_depth_mm": 38.59510696202051,
+            "Second_depth_mm": 37.02171660552267,
+            "Third_depth_mm": 36.87351197004318,
+            "Fourth_depth_mm": 35.692572644708044,
+            "rail_gap_mm": 0.4765744447708109,
+            "rail_tip_height_mm": 787.8685593605042,
+            "rail_hits": 0
+          },
+          {
+            "frame": 21,
+            "floor_mm": 0.1111477758968249,
+            "horn_collar_gap_mm": 71.8517005443573,
+            "finger_sleeve_gap_mm": 73.26250523328781,
+            "First_depth_mm": 38.372570037608966,
+            "Second_depth_mm": 35.826283594360575,
+            "Third_depth_mm": 36.38023883104324,
+            "Fourth_depth_mm": 35.522654703614485,
+            "rail_gap_mm": 0.5791391372680643,
+            "rail_tip_height_mm": 786.4537835121155,
+            "rail_hits": 0
+          },
+          {
+            "frame": 22,
+            "floor_mm": 0.11120540875708684,
+            "horn_collar_gap_mm": 72.0747634768486,
+            "finger_sleeve_gap_mm": 73.21137189865112,
+            "First_depth_mm": 38.019140702090226,
+            "Second_depth_mm": 34.565828762424644,
+            "Third_depth_mm": 35.9647199511528,
+            "Fourth_depth_mm": 35.50383453702671,
+            "rail_gap_mm": 0.8055324792861918,
+            "rail_tip_height_mm": 785.1547002792358,
+            "rail_hits": 0
+          },
+          {
+            "frame": 23,
+            "floor_mm": 0.11122243449790403,
+            "horn_collar_gap_mm": 72.28656858205795,
+            "finger_sleeve_gap_mm": 73.15938919782639,
+            "First_depth_mm": 37.57071347354213,
+            "Second_depth_mm": 33.32588292687433,
+            "Third_depth_mm": 35.66371649503708,
+            "Fourth_depth_mm": 35.503834537026655,
+            "rail_gap_mm": 1.0817553043365458,
+            "rail_tip_height_mm": 783.9721441268921,
+            "rail_hits": 0
+          },
+          {
+            "frame": 24,
+            "floor_mm": 0.11111167259514332,
+            "horn_collar_gap_mm": 72.4828764796257,
+            "finger_sleeve_gap_mm": 73.10687005519867,
+            "First_depth_mm": 37.06331412831787,
+            "Second_depth_mm": 32.192116414080374,
+            "Third_depth_mm": 35.513900220394135,
+            "Fourth_depth_mm": 35.503849438187906,
+            "rail_gap_mm": 1.3346131086349466,
+            "rail_tip_height_mm": 782.9050421714783,
+            "rail_hits": 0
+          },
+          {
+            "frame": 25,
+            "floor_mm": 0.11110728519270197,
+            "horn_collar_gap_mm": 72.65978306531906,
+            "finger_sleeve_gap_mm": 73.05443286895752,
+            "First_depth_mm": 36.53281641891226,
+            "Second_depth_mm": 31.250167368853,
+            "Third_depth_mm": 35.50385683774948,
+            "Fourth_depth_mm": 35.50384943818779,
+            "rail_gap_mm": 1.4509315729141214,
+            "rail_tip_height_mm": 789.1038656234741,
+            "rail_hits": 0
+          },
+          {
+            "frame": 26,
+            "floor_mm": 0.11129095946671441,
+            "horn_collar_gap_mm": 72.81358540058136,
+            "finger_sleeve_gap_mm": 73.00230115652084,
+            "First_depth_mm": 36.01528814579069,
+            "Second_depth_mm": 30.585645537939854,
+            "Third_depth_mm": 35.503871738910675,
+            "Fourth_depth_mm": 35.50383453702677,
+            "rail_gap_mm": 1.3596470594406107,
+            "rail_tip_height_mm": 788.2468104362488,
+            "rail_hits": 0
+          },
+          {
+            "frame": 27,
+            "floor_mm": 0.1111871242756024,
+            "horn_collar_gap_mm": 72.94144481420517,
+            "finger_sleeve_gap_mm": 72.95101135969162,
+            "First_depth_mm": 35.54670389985404,
+            "Second_depth_mm": 30.284096103969205,
+            "Third_depth_mm": 35.503871738910675,
+            "Fourth_depth_mm": 35.50384943818796,
+            "rail_gap_mm": 1.0622198820114115,
+            "rail_tip_height_mm": 787.4953746795654,
+            "rail_hits": 0
+          },
+          {
+            "frame": 28,
+            "floor_mm": 0.11115449160570279,
+            "horn_collar_gap_mm": 73.04038852453232,
+            "finger_sleeve_gap_mm": 72.90074229240417,
+            "First_depth_mm": 35.16295466306474,
+            "Second_depth_mm": 30.2749614647837,
+            "Third_depth_mm": 35.50385683774948,
+            "Fourth_depth_mm": 35.50384943818785,
+            "rail_gap_mm": 0.633260154724119,
+            "rail_tip_height_mm": 786.8747115135193,
+            "rail_hits": 0
+          },
+          {
+            "frame": 29,
+            "floor_mm": 0.11110404739156365,
+            "horn_collar_gap_mm": 73.1092169880867,
+            "finger_sleeve_gap_mm": 72.85212725400925,
+            "First_depth_mm": 34.90020729725529,
+            "Second_depth_mm": 30.27488161671954,
+            "Third_depth_mm": 35.503871738910675,
+            "Fourth_depth_mm": 35.50384943818796,
+            "rail_gap_mm": 0.33416404724120885,
+            "rail_tip_height_mm": 786.451518535614,
+            "rail_hits": 0
+          },
+          {
+            "frame": 30,
+            "floor_mm": 0.11124749289592728,
+            "horn_collar_gap_mm": 73.14687222242355,
+            "finger_sleeve_gap_mm": 72.8054791688919,
+            "First_depth_mm": 34.79414584644047,
+            "Second_depth_mm": 30.274817447825342,
+            "Third_depth_mm": 35.503871738910675,
+            "Fourth_depth_mm": 35.50384943818779,
+            "rail_gap_mm": 0.1863743305206278,
+            "rail_tip_height_mm": 786.2443923950195,
+            "rail_hits": 0
+          },
+          {
+            "frame": 31,
+            "floor_mm": 0.11117415124317631,
+            "horn_collar_gap_mm": 73.15712422132492,
+            "finger_sleeve_gap_mm": 72.7611780166626,
+            "First_depth_mm": 34.79369743197555,
+            "Second_depth_mm": 30.274882912635803,
+            "Third_depth_mm": 35.503871738910675,
+            "Fourth_depth_mm": 35.5038345370266,
+            "rail_gap_mm": 0.1727397680282572,
+            "rail_tip_height_mm": 786.2253785133362,
+            "rail_hits": 0
+          },
+          {
+            "frame": 32,
+            "floor_mm": 0.11117415124317631,
+            "horn_collar_gap_mm": 73.15974682569504,
+            "finger_sleeve_gap_mm": 72.71948456764221,
+            "First_depth_mm": 34.79369743197555,
+            "Second_depth_mm": 30.274882912635803,
+            "Third_depth_mm": 35.503871738910675,
+            "Fourth_depth_mm": 35.5038345370266,
+            "rail_gap_mm": 0.1727397680282572,
+            "rail_tip_height_mm": 786.2253785133362,
+            "rail_hits": 0
+          },
+          {
+            "frame": 33,
+            "floor_mm": 0.11117415124317631,
+            "horn_collar_gap_mm": 73.15712422132492,
+            "finger_sleeve_gap_mm": 72.68080115318298,
+            "First_depth_mm": 34.79369743197555,
+            "Second_depth_mm": 30.274882912635803,
+            "Third_depth_mm": 35.503871738910675,
+            "Fourth_depth_mm": 35.5038345370266,
+            "rail_gap_mm": 0.1727397680282572,
+            "rail_tip_height_mm": 786.2253785133362,
+            "rail_hits": 0
+          },
+          {
+            "frame": 34,
+            "floor_mm": 0.11119859846075997,
+            "horn_collar_gap_mm": 73.14697653055191,
+            "finger_sleeve_gap_mm": 72.645403444767,
+            "First_depth_mm": 34.794277198784584,
+            "Second_depth_mm": 30.274873882554232,
+            "Third_depth_mm": 35.503871738910675,
+            "Fourth_depth_mm": 35.50384943818802,
+            "rail_gap_mm": 0.18682136535644323,
+            "rail_tip_height_mm": 786.2443923950195,
+            "rail_hits": 0
+          },
+          {
+            "frame": 35,
+            "floor_mm": 0.11120077397208661,
+            "horn_collar_gap_mm": 73.11316579580307,
+            "finger_sleeve_gap_mm": 72.6136788725853,
+            "First_depth_mm": 34.90013299688144,
+            "Second_depth_mm": 30.27491413365624,
+            "Third_depth_mm": 35.503871738910675,
+            "Fourth_depth_mm": 35.50384943818785,
+            "rail_gap_mm": 0.3420020580291727,
+            "rail_tip_height_mm": 786.4519357681274,
+            "rail_hits": 0
+          },
+          {
+            "frame": 36,
+            "floor_mm": 0.11114250082755461,
+            "horn_collar_gap_mm": 73.05493950843811,
+            "finger_sleeve_gap_mm": 72.58599251508713,
+            "First_depth_mm": 35.16293214670441,
+            "Second_depth_mm": 30.274925314188295,
+            "Third_depth_mm": 35.50385683774948,
+            "Fourth_depth_mm": 35.50384943818796,
+            "rail_gap_mm": 0.6629432678222635,
+            "rail_tip_height_mm": 786.87584400177,
+            "rail_hits": 0
+          },
+          {
+            "frame": 37,
+            "floor_mm": 0.11130092025268823,
+            "horn_collar_gap_mm": 72.9757770895958,
+            "finger_sleeve_gap_mm": 72.56239652633667,
+            "First_depth_mm": 35.54665627962095,
+            "Second_depth_mm": 30.284030704933684,
+            "Third_depth_mm": 35.50385683774948,
+            "Fourth_depth_mm": 35.50384943818785,
+            "rail_gap_mm": 1.134252095222471,
+            "rail_tip_height_mm": 787.4981164932251,
+            "rail_hits": 0
+          },
+          {
+            "frame": 38,
+            "floor_mm": 0.11117492249468341,
+            "horn_collar_gap_mm": 72.87938892841339,
+            "finger_sleeve_gap_mm": 72.54322618246078,
+            "First_depth_mm": 36.01521950804454,
+            "Second_depth_mm": 30.585626465835958,
+            "Third_depth_mm": 35.503871738910675,
+            "Fourth_depth_mm": 35.503834537026655,
+            "rail_gap_mm": 1.4989580154418924,
+            "rail_tip_height_mm": 788.2516384124756,
+            "rail_hits": 0
+          },
+          {
+            "frame": 39,
+            "floor_mm": 0.11108689068350941,
+            "horn_collar_gap_mm": 72.76859134435654,
+            "finger_sleeve_gap_mm": 72.5288912653923,
+            "First_depth_mm": 36.53274929820327,
+            "Second_depth_mm": 31.25015208570403,
+            "Third_depth_mm": 35.50385683774948,
+            "Fourth_depth_mm": 35.50384943818779,
+            "rail_gap_mm": 1.6859079837799051,
+            "rail_tip_height_mm": 789.1120910644531,
+            "rail_hits": 0
+          },
+          {
+            "frame": 40,
+            "floor_mm": 0.11114147491753101,
+            "horn_collar_gap_mm": 72.64634966850281,
+            "finger_sleeve_gap_mm": 72.51943647861481,
+            "First_depth_mm": 37.063310483063105,
+            "Second_depth_mm": 32.19216452998808,
+            "Third_depth_mm": 35.513900220394135,
+            "Fourth_depth_mm": 35.50384943818779,
+            "rail_gap_mm": 1.6744191884994486,
+            "rail_tip_height_mm": 782.9189300537109,
+            "rail_hits": 0
+          },
+          {
+            "frame": 41,
+            "floor_mm": 0.11112743959529325,
+            "horn_collar_gap_mm": 72.51503318548203,
+            "finger_sleeve_gap_mm": 72.51495122909546,
+            "First_depth_mm": 37.570718937786296,
+            "Second_depth_mm": 33.32585497992113,
+            "Third_depth_mm": 35.66371649503708,
+            "Fourth_depth_mm": 35.50383453702677,
+            "rail_gap_mm": 1.5686954498290995,
+            "rail_tip_height_mm": 783.9938402175903,
+            "rail_hits": 0
+          },
+          {
+            "frame": 42,
+            "floor_mm": 0.11121697025373578,
+            "horn_collar_gap_mm": 72.3768100142479,
+            "finger_sleeve_gap_mm": 72.51577824354172,
+            "First_depth_mm": 38.01914176438004,
+            "Second_depth_mm": 34.56586672109552,
+            "Third_depth_mm": 35.9647199511528,
+            "Fourth_depth_mm": 35.5038345370266,
+            "rail_gap_mm": 1.467218542098997,
+            "rail_tip_height_mm": 785.1870059967041,
+            "rail_hits": 0
+          },
+          {
+            "frame": 43,
+            "floor_mm": 0.11115861707367003,
+            "horn_collar_gap_mm": 72.23299890756607,
+            "finger_sleeve_gap_mm": 72.52182066440582,
+            "First_depth_mm": 38.372545430320315,
+            "Second_depth_mm": 35.82628513686359,
+            "Third_depth_mm": 36.38023883104324,
+            "Fourth_depth_mm": 35.52265470361454,
+            "rail_gap_mm": 1.440798783302305,
+            "rail_tip_height_mm": 786.4993214607239,
+            "rail_hits": 0
+          },
+          {
+            "frame": 44,
+            "floor_mm": 0.11118841939605772,
+            "horn_collar_gap_mm": 72.08529859781265,
+            "finger_sleeve_gap_mm": 72.53318279981613,
+            "First_depth_mm": 38.5951352363918,
+            "Second_depth_mm": 37.02174009231385,
+            "Third_depth_mm": 36.873526871204376,
+            "Fourth_depth_mm": 35.69257264470787,
+            "rail_gap_mm": 1.5599037647247294,
+            "rail_tip_height_mm": 787.9286408424377,
+            "rail_hits": 0
+          },
+          {
+            "frame": 45,
+            "floor_mm": 0.11107877071481198,
+            "horn_collar_gap_mm": 71.93463295698166,
+            "finger_sleeve_gap_mm": 72.54987210035324,
+            "First_depth_mm": 38.65472399047576,
+            "Second_depth_mm": 38.066449254984036,
+            "Third_depth_mm": 37.407927215099335,
+            "Fourth_depth_mm": 36.00926702356083,
+            "rail_gap_mm": 1.894464635848997,
+            "rail_tip_height_mm": 789.469301700592,
+            "rail_hits": 0
+          },
+          {
+            "frame": 46,
+            "floor_mm": 0.11125470336992294,
+            "horn_collar_gap_mm": 71.78200781345367,
+            "finger_sleeve_gap_mm": 72.5720226764679,
+            "First_depth_mm": 38.65473106270656,
+            "Second_depth_mm": 38.874847115948796,
+            "Third_depth_mm": 37.94672340154648,
+            "Fourth_depth_mm": 36.43603628015257,
+            "rail_gap_mm": 2.514382743835447,
+            "rail_tip_height_mm": 791.1114692687988,
+            "rail_hits": 0
+          },
+          {
+            "frame": 47,
+            "floor_mm": 0.11124975571874529,
+            "horn_collar_gap_mm": 71.62812352180481,
+            "finger_sleeve_gap_mm": 72.598896920681,
+            "First_depth_mm": 38.654728909023106,
+            "Second_depth_mm": 39.36127663473599,
+            "Third_depth_mm": 38.45321387052536,
+            "Fourth_depth_mm": 36.93619375562407,
+            "rail_gap_mm": 3.4886206626892067,
+            "rail_tip_height_mm": 792.840838432312,
+            "rail_hits": 0
+          },
+          {
+            "frame": 48,
+            "floor_mm": 0.1112010795623064,
+            "horn_collar_gap_mm": 71.47330045700073,
+            "finger_sleeve_gap_mm": 72.63091206550598,
+            "First_depth_mm": 38.65474835038185,
+            "Second_depth_mm": 39.464476896682754,
+            "Third_depth_mm": 38.89075666666031,
+            "Fourth_depth_mm": 37.4730825934384,
+            "rail_gap_mm": 4.781490111351011,
+            "rail_tip_height_mm": 783.068597316742,
+            "rail_hits": 0
+          },
+          {
+            "frame": 49,
+            "floor_mm": 0.1112090321839787,
+            "horn_collar_gap_mm": 71.3186115026474,
+            "finger_sleeve_gap_mm": 72.66755402088165,
+            "First_depth_mm": 38.65469299489632,
+            "Second_depth_mm": 39.46453059324995,
+            "Third_depth_mm": 39.22257572412491,
+            "Fourth_depth_mm": 38.009926727769205,
+            "rail_gap_mm": 6.142949604988096,
+            "rail_tip_height_mm": 784.8796248435974,
+            "rail_hits": 0
+          },
+          {
+            "frame": 50,
+            "floor_mm": 0.11117842223029584,
+            "horn_collar_gap_mm": 71.16451114416122,
+            "finger_sleeve_gap_mm": 72.70856946706772,
+            "First_depth_mm": 38.654677919112146,
+            "Second_depth_mm": 39.4644663319923,
+            "Third_depth_mm": 39.41204398870468,
+            "Fourth_depth_mm": 38.51008420324059,
+            "rail_gap_mm": 7.505586290359495,
+            "rail_tip_height_mm": 786.6777181625366,
+            "rail_hits": 0
+          },
+          {
+            "frame": 51,
+            "floor_mm": 0.11118815746158361,
+            "horn_collar_gap_mm": 71.01116329431534,
+            "finger_sleeve_gap_mm": 72.75360822677612,
+            "First_depth_mm": 38.65472576580942,
+            "Second_depth_mm": 39.46449764771387,
+            "Third_depth_mm": 39.442263543605804,
+            "Fourth_depth_mm": 38.93686836099369,
+            "rail_gap_mm": 8.85341122150421,
+            "rail_tip_height_mm": 788.4471416473389,
+            "rail_hits": 0
+          },
+          {
+            "frame": 52,
+            "floor_mm": 0.1111102246795781,
+            "horn_collar_gap_mm": 70.85970789194107,
+            "finger_sleeve_gap_mm": 72.80232757329941,
+            "First_depth_mm": 38.65470737218857,
+            "Second_depth_mm": 39.46448169881478,
+            "Third_depth_mm": 39.442263543605804,
+            "Fourth_depth_mm": 39.25354783868523,
+            "rail_gap_mm": 10.170420551300047,
+            "rail_tip_height_mm": 790.1730537414551,
+            "rail_hits": 0
+          },
+          {
+            "frame": 53,
+            "floor_mm": 0.11130092025268823,
+            "horn_collar_gap_mm": 70.71077823638916,
+            "finger_sleeve_gap_mm": 72.85411655902863,
+            "First_depth_mm": 38.65472279721871,
+            "Second_depth_mm": 39.46452052332461,
+            "Third_depth_mm": 39.442263543605804,
+            "Fourth_depth_mm": 39.42345087861754,
+            "rail_gap_mm": 11.440386915206908,
+            "rail_tip_height_mm": 791.8408513069153,
+            "rail_hits": 0
+          },
+          {
+            "frame": 54,
+            "floor_mm": 0.11120875569758937,
+            "horn_collar_gap_mm": 70.5651044845581,
+            "finger_sleeve_gap_mm": 72.90837913751602,
+            "First_depth_mm": 38.65468694129959,
+            "Second_depth_mm": 39.46448693750426,
+            "Third_depth_mm": 39.442263543605804,
+            "Fourth_depth_mm": 39.44225614404417,
+            "rail_gap_mm": 12.647261762619017,
+            "rail_tip_height_mm": 793.4361100196838,
+            "rail_hits": 0
+          },
+          {
+            "frame": 55,
+            "floor_mm": 0.11116582027170807,
+            "horn_collar_gap_mm": 70.4239085316658,
+            "finger_sleeve_gap_mm": 72.96483218669891,
+            "First_depth_mm": 38.65471907192841,
+            "Second_depth_mm": 39.46449444629252,
+            "Third_depth_mm": 39.442263543605804,
+            "Fourth_depth_mm": 39.44225614404417,
+            "rail_gap_mm": 13.77545847892761,
+            "rail_tip_height_mm": 794.9453592300415,
+            "rail_hits": 0
+          },
+          {
+            "frame": 56,
+            "floor_mm": 0.11127137986477464,
+            "horn_collar_gap_mm": 70.28810679912567,
+            "finger_sleeve_gap_mm": 73.02259653806686,
+            "First_depth_mm": 38.65470882738009,
+            "Second_depth_mm": 39.46450550574809,
+            "Third_depth_mm": 39.442263543605804,
+            "Fourth_depth_mm": 39.44225614404417,
+            "rail_gap_mm": 14.809718275070189,
+            "rail_tip_height_mm": 796.3545918464661,
+            "rail_hits": 0
+          },
+          {
+            "frame": 57,
+            "floor_mm": 0.11115130473626778,
+            "horn_collar_gap_mm": 70.15848159790039,
+            "finger_sleeve_gap_mm": 73.08119535446167,
+            "First_depth_mm": 38.65468571893871,
+            "Second_depth_mm": 39.4644959596917,
+            "Third_depth_mm": 39.442263543605804,
+            "Fourth_depth_mm": 39.442256144044116,
+            "rail_gap_mm": 15.73582544326782,
+            "rail_tip_height_mm": 797.6504564285278,
+            "rail_hits": 0
+          },
+          {
+            "frame": 58,
+            "floor_mm": 0.11118841939605772,
+            "horn_collar_gap_mm": 70.03651559352875,
+            "finger_sleeve_gap_mm": 73.13986867666245,
+            "First_depth_mm": 38.654709176626056,
+            "Second_depth_mm": 39.46450728108175,
+            "Third_depth_mm": 39.442263543605804,
+            "Fourth_depth_mm": 39.442256144044116,
+            "rail_gap_mm": 16.540391290187834,
+            "rail_tip_height_mm": 798.8191843032837,
+            "rail_hits": 0
+          },
+          {
+            "frame": 59,
+            "floor_mm": 0.11126433673780411,
+            "horn_collar_gap_mm": 69.92344558238983,
+            "finger_sleeve_gap_mm": 73.19803535938263,
+            "First_depth_mm": 38.6546776862815,
+            "Second_depth_mm": 39.46449910290539,
+            "Third_depth_mm": 39.442263543605804,
+            "Fourth_depth_mm": 39.44225614404417,
+            "rail_gap_mm": 17.211226665973662,
+            "rail_tip_height_mm": 799.8478412628174,
+            "rail_hits": 0
+          },
+          {
+            "frame": 60,
+            "floor_mm": 0.11111510684713721,
+            "horn_collar_gap_mm": 69.81972604990005,
+            "finger_sleeve_gap_mm": 73.25494289398193,
+            "First_depth_mm": 38.65471720928326,
+            "Second_depth_mm": 39.464491594117135,
+            "Third_depth_mm": 39.442263543605804,
+            "Fourth_depth_mm": 39.44225614404417,
+            "rail_gap_mm": 17.737133347988127,
+            "rail_tip_height_mm": 800.7222414016724,
+            "rail_hits": 0
+          },
+          {
+            "frame": 61,
+            "floor_mm": 0.11113655637018383,
+            "horn_collar_gap_mm": 69.7263553738594,
+            "finger_sleeve_gap_mm": 73.31020385026932,
+            "First_depth_mm": 38.654670905089006,
+            "Second_depth_mm": 39.464498215238564,
+            "Third_depth_mm": 39.442263543605804,
+            "Fourth_depth_mm": 39.44225614404417,
+            "rail_gap_mm": 18.10829892158508,
+            "rail_tip_height_mm": 801.4289140701294,
+            "rail_hits": 0
+          },
+          {
+            "frame": 62,
+            "floor_mm": 0.11118819384137169,
+            "horn_collar_gap_mm": 69.64439153671265,
+            "finger_sleeve_gap_mm": 73.36290180683136,
+            "First_depth_mm": 38.65468634467106,
+            "Second_depth_mm": 39.464531815610826,
+            "Third_depth_mm": 39.442263543605804,
+            "Fourth_depth_mm": 39.44225614404417,
+            "rail_gap_mm": 18.31616266965866,
+            "rail_tip_height_mm": 801.9537925720215,
+            "rail_hits": 0
+          },
+          {
+            "frame": 63,
+            "floor_mm": 0.11120463750557974,
+            "horn_collar_gap_mm": 69.57492977380753,
+            "finger_sleeve_gap_mm": 73.41258227825165,
+            "First_depth_mm": 38.65470796881709,
+            "Second_depth_mm": 39.464480520109646,
+            "Third_depth_mm": 39.442263543605804,
+            "Fourth_depth_mm": 39.44225614404417,
+            "rail_gap_mm": 18.353400671482085,
+            "rail_tip_height_mm": 802.2818565368652,
+            "rail_hits": 0
+          },
+          {
+            "frame": 64,
+            "floor_mm": 0.11121849092887715,
+            "horn_collar_gap_mm": 69.51834261417389,
+            "finger_sleeve_gap_mm": 73.45853745937347,
+            "First_depth_mm": 38.6547074372989,
+            "Second_depth_mm": 39.464496076107025,
+            "Third_depth_mm": 39.442263543605804,
+            "Fourth_depth_mm": 39.44225614404417,
+            "rail_gap_mm": 18.213776791095732,
+            "rail_tip_height_mm": 802.398681640625,
+            "rail_hits": 0
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Left vent panel/Right vent panel": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/vent panel": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vent panel/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Standing cross collar/Curled crown": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Standing cross collar/First felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "horn/Standing cross collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot and bindings/Right boot and bindings": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "fingers/embroidered pony": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "fingers/Joined seat and gathered legs": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/First felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Second felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Third felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Fourth felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.11113,
+            0.11127
+          ],
+          "horn_collar_gap_mm": [
+            69.2758,
+            70.58683
+          ],
+          "finger_sleeve_gap_mm": [
+            72.51506,
+            73.64871
+          ],
+          "First_depth_mm": [
+            38.65468,
+            38.65473
+          ],
+          "Second_depth_mm": [
+            39.46449,
+            39.46452
+          ],
+          "Third_depth_mm": [
+            39.44226,
+            39.44226
+          ],
+          "Fourth_depth_mm": [
+            39.44226,
+            39.44226
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Left vent panel/Right vent panel": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/vent panel": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vent panel/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Standing cross collar/Curled crown": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Standing cross collar/First felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "horn/Standing cross collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot and bindings/Right boot and bindings": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "fingers/embroidered pony": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "fingers/Joined seat and gathered legs": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/First felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Second felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Third felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Fourth felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.11115,
+            6.75461
+          ],
+          "horn_collar_gap_mm": [
+            69.7468,
+            71.3142
+          ],
+          "finger_sleeve_gap_mm": [
+            72.51488,
+            73.64341
+          ],
+          "First_depth_mm": [
+            38.65468,
+            38.65473
+          ],
+          "Second_depth_mm": [
+            39.46448,
+            39.46451
+          ],
+          "Third_depth_mm": [
+            39.44226,
+            39.44226
+          ],
+          "Fourth_depth_mm": [
+            39.44226,
+            39.44226
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Left vent panel/Right vent panel": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/vent panel": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vent panel/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Standing cross collar/Curled crown": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Standing cross collar/First felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "horn/Standing cross collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot and bindings/Right boot and bindings": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "fingers/embroidered pony": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "fingers/Joined seat and gathered legs": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/First felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Second felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Third felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Fourth felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.11108,
+            0.82912
+          ],
+          "horn_collar_gap_mm": [
+            67.51437,
+            70.7513
+          ],
+          "finger_sleeve_gap_mm": [
+            72.51514,
+            73.64751
+          ],
+          "First_depth_mm": [
+            38.65467,
+            38.65473
+          ],
+          "Second_depth_mm": [
+            39.46449,
+            39.46453
+          ],
+          "Third_depth_mm": [
+            39.44224,
+            39.44228
+          ],
+          "Fourth_depth_mm": [
+            39.44225,
+            39.44229
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Left vent panel/Right vent panel": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/vent panel": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vent panel/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Standing cross collar/Curled crown": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Standing cross collar/First felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "horn/Standing cross collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot and bindings/Right boot and bindings": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "fingers/embroidered pony": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "fingers/Joined seat and gathered legs": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/First felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Second felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Third felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Fourth felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.11105,
+            0.82914
+          ],
+          "horn_collar_gap_mm": [
+            69.45176,
+            70.89057
+          ],
+          "finger_sleeve_gap_mm": [
+            72.51654,
+            73.64867
+          ],
+          "First_depth_mm": [
+            38.65467,
+            38.65472
+          ],
+          "Second_depth_mm": [
+            39.46449,
+            39.46453
+          ],
+          "Third_depth_mm": [
+            39.44226,
+            39.44226
+          ],
+          "Fourth_depth_mm": [
+            39.44226,
+            39.44226
+          ]
+        }
+      }
+    },
+    "rigid_horn_arc": [
+      {
+        "yaw_deg": -60,
+        "nod_deg": 0,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 65.9036785364151
+      },
+      {
+        "yaw_deg": -60,
+        "nod_deg": 10,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 72.2610279917717
+      },
+      {
+        "yaw_deg": -60,
+        "nod_deg": 20,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 78.09194177389145
+      },
+      {
+        "yaw_deg": -45,
+        "nod_deg": 0,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 66.2035420536995
+      },
+      {
+        "yaw_deg": -45,
+        "nod_deg": 10,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 72.07641005516052
+      },
+      {
+        "yaw_deg": -45,
+        "nod_deg": 20,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 76.06013864278793
+      },
+      {
+        "yaw_deg": -30,
+        "nod_deg": 0,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 64.5356997847557
+      },
+      {
+        "yaw_deg": -30,
+        "nod_deg": 10,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 70.51629573106766
+      },
+      {
+        "yaw_deg": -30,
+        "nod_deg": 20,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 74.38799738883972
+      },
+      {
+        "yaw_deg": -15,
+        "nod_deg": 0,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 67.39472597837448
+      },
+      {
+        "yaw_deg": -15,
+        "nod_deg": 10,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 72.33809679746628
+      },
+      {
+        "yaw_deg": -15,
+        "nod_deg": 20,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 74.6401771903038
+      },
+      {
+        "yaw_deg": 0,
+        "nod_deg": 0,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 70.51955163478851
+      },
+      {
+        "yaw_deg": 0,
+        "nod_deg": 10,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 71.54077291488647
+      },
+      {
+        "yaw_deg": 0,
+        "nod_deg": 20,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 72.15435057878494
+      },
+      {
+        "yaw_deg": 15,
+        "nod_deg": 0,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 65.24234265089035
+      },
+      {
+        "yaw_deg": 15,
+        "nod_deg": 10,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 69.76798921823502
+      },
+      {
+        "yaw_deg": 15,
+        "nod_deg": 20,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 73.45160841941833
+      },
+      {
+        "yaw_deg": 30,
+        "nod_deg": 0,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 64.15264308452606
+      },
+      {
+        "yaw_deg": 30,
+        "nod_deg": 10,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 69.60149854421616
+      },
+      {
+        "yaw_deg": 30,
+        "nod_deg": 20,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 73.52612912654877
+      },
+      {
+        "yaw_deg": 45,
+        "nod_deg": 0,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 65.31502306461334
+      },
+      {
+        "yaw_deg": 45,
+        "nod_deg": 10,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 70.46157866716385
+      },
+      {
+        "yaw_deg": 45,
+        "nod_deg": 20,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 75.06301999092102
+      },
+      {
+        "yaw_deg": 60,
+        "nod_deg": 0,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 65.8683329820633
+      },
+      {
+        "yaw_deg": 60,
+        "nod_deg": 10,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 71.40067964792252
+      },
+      {
+        "yaw_deg": 60,
+        "nod_deg": 20,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 76.46691054105759
+      }
+    ],
+    "neck_pivot_z_mm": 1051.8566370010376
+  },
+  "120m": {
+    "sha256": "c5dce34e50133ae18b786d16a9726b7d4707ffb11e73f98d317dfac33d84a9ea",
+    "triangles_by_section": {
+      "Third felt disc": 36,
+      "First felt disc": 36,
+      "embroidered pony": 68,
+      "Right fingers": 14,
+      "horn": 108,
+      "Cheeks and nose bridge": 42,
+      "Joined seat and gathered legs": 84,
+      "Second felt disc": 36,
+      "Right boot and bindings": 34,
+      "flared sleeve": 48,
+      "Left fingers": 14,
+      "Left vent panel": 48,
+      "fingers": 28,
+      "Standing cross collar": 32,
+      "vent panel": 96,
+      "Fourth felt disc": 36,
+      "Right vent panel": 48,
+      "Curled crown": 32,
+      "Left boot and bindings": 34
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_523_paddock": {
+        "frames": 65,
+        "contact": {
+          "Left vent panel/Right vent panel": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/vent panel": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vent panel/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Standing cross collar/Curled crown": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Standing cross collar/First felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "horn/Standing cross collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot and bindings/Right boot and bindings": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "fingers/embroidered pony": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "fingers/Joined seat and gathered legs": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/First felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Second felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Third felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Fourth felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.00012,
+            0.00034
+          ],
+          "horn_collar_gap_mm": [
+            71.84429,
+            72.5536
+          ],
+          "finger_sleeve_gap_mm": [
+            67.2095,
+            68.46747
+          ],
+          "First_depth_mm": [
+            31.62863,
+            35.14292
+          ],
+          "Second_depth_mm": [
+            26.94282,
+            35.14292
+          ],
+          "Third_depth_mm": [
+            31.62858,
+            35.14286
+          ],
+          "Fourth_depth_mm": [
+            31.62855,
+            35.14285
+          ],
+          "rail_gap_mm": [
+            0.48055,
+            21.20393
+          ],
+          "rail_tip_height_mm": [
+            784.4305,
+            819.09913
+          ],
+          "rail_hits": [
+            0,
+            0
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 0.0002409548756077129,
+            "horn_collar_gap_mm": 72.24570959806442,
+            "finger_sleeve_gap_mm": 68.17404925823212,
+            "First_depth_mm": 35.1428563707043,
+            "Second_depth_mm": 35.14289855957031,
+            "Third_depth_mm": 35.14286130666733,
+            "Fourth_depth_mm": 35.14284692029251,
+            "rail_gap_mm": 21.103223705291747,
+            "rail_tip_height_mm": 819.0991282463074,
+            "rail_hits": 0
+          },
+          {
+            "frame": 1,
+            "floor_mm": 0.0003140731905659777,
+            "horn_collar_gap_mm": 72.21121340990067,
+            "finger_sleeve_gap_mm": 68.2271420955658,
+            "First_depth_mm": 35.14286068821093,
+            "Second_depth_mm": 35.142892909789225,
+            "Third_depth_mm": 35.14286130666733,
+            "Fourth_depth_mm": 35.14284692029257,
+            "rail_gap_mm": 20.75156375169754,
+            "rail_tip_height_mm": 810.5950355529785,
+            "rail_hits": 0
+          },
+          {
+            "frame": 2,
+            "floor_mm": 0.0002865204464796989,
+            "horn_collar_gap_mm": 72.18528538942337,
+            "finger_sleeve_gap_mm": 68.27609241008759,
+            "First_depth_mm": 35.142825698130764,
+            "Second_depth_mm": 35.14291228202637,
+            "Third_depth_mm": 35.14286130666733,
+            "Fourth_depth_mm": 35.142846920292456,
+            "rail_gap_mm": 20.227691078186034,
+            "rail_tip_height_mm": 810.2872967720032,
+            "rail_hits": 0
+          },
+          {
+            "frame": 3,
+            "floor_mm": 0.00025321728003291355,
+            "horn_collar_gap_mm": 72.16912508010864,
+            "finger_sleeve_gap_mm": 68.31999868154526,
+            "First_depth_mm": 35.14285050914623,
+            "Second_depth_mm": 35.142915323376656,
+            "Third_depth_mm": 35.14286130666733,
+            "Fourth_depth_mm": 35.142846920292406,
+            "rail_gap_mm": 19.547900104522704,
+            "rail_tip_height_mm": 818.1882500648499,
+            "rail_hits": 0
+          },
+          {
+            "frame": 4,
+            "floor_mm": 0.00022143336764202104,
+            "horn_collar_gap_mm": 72.1627026796341,
+            "finger_sleeve_gap_mm": 68.35898011922836,
+            "First_depth_mm": 35.1428566937102,
+            "Second_depth_mm": 35.14290014572907,
+            "Third_depth_mm": 35.14286130666733,
+            "Fourth_depth_mm": 35.142846920292484,
+            "rail_gap_mm": 18.71821835041046,
+            "rail_tip_height_mm": 817.5001740455627,
+            "rail_hits": 0
+          },
+          {
+            "frame": 5,
+            "floor_mm": 0.00027280961489850597,
+            "horn_collar_gap_mm": 72.16666638851166,
+            "finger_sleeve_gap_mm": 68.39219480752945,
+            "First_depth_mm": 35.14284416451119,
+            "Second_depth_mm": 35.14291997271357,
+            "Third_depth_mm": 35.14286130666733,
+            "Fourth_depth_mm": 35.14284692029254,
+            "rail_gap_mm": 17.766354525089262,
+            "rail_tip_height_mm": 816.6418671607971,
+            "rail_hits": 0
+          },
+          {
+            "frame": 6,
+            "floor_mm": 0.0002087105031023384,
+            "horn_collar_gap_mm": 72.18010723590851,
+            "finger_sleeve_gap_mm": 68.41970235109329,
+            "First_depth_mm": 35.1428428402869,
+            "Second_depth_mm": 35.14291289320681,
+            "Third_depth_mm": 35.14286130666733,
+            "Fourth_depth_mm": 35.142846920292456,
+            "rail_gap_mm": 16.711113893985747,
+            "rail_tip_height_mm": 815.626323223114,
+            "rail_hits": 0
+          },
+          {
+            "frame": 7,
+            "floor_mm": 0.00018166832660426735,
+            "horn_collar_gap_mm": 72.20181077718735,
+            "finger_sleeve_gap_mm": 68.44084709882736,
+            "First_depth_mm": 35.14285615528934,
+            "Second_depth_mm": 35.14291034662165,
+            "Third_depth_mm": 35.14286130666733,
+            "Fourth_depth_mm": 35.142846920292406,
+            "rail_gap_mm": 15.570050024986266,
+            "rail_tip_height_mm": 814.4667744636536,
+            "rail_hits": 0
+          },
+          {
+            "frame": 8,
+            "floor_mm": 0.0002409548756077129,
+            "horn_collar_gap_mm": 72.22988456487656,
+            "finger_sleeve_gap_mm": 68.45608353614807,
+            "First_depth_mm": 35.14284087577835,
+            "Second_depth_mm": 35.142905500833876,
+            "Third_depth_mm": 35.14286130666733,
+            "Fourth_depth_mm": 35.142846920292456,
+            "rail_gap_mm": 14.359524393081664,
+            "rail_tip_height_mm": 813.1771087646484,
+            "rail_hits": 0
+          },
+          {
+            "frame": 9,
+            "floor_mm": 0.00023595094944539596,
+            "horn_collar_gap_mm": 72.26216048002243,
+            "finger_sleeve_gap_mm": 68.4649720788002,
+            "First_depth_mm": 35.14285170240328,
+            "Second_depth_mm": 35.142891290888656,
+            "Third_depth_mm": 35.14286130666733,
+            "Fourth_depth_mm": 35.142846920292484,
+            "rail_gap_mm": 13.09477343559265,
+            "rail_tip_height_mm": 811.771035194397,
+            "rail_hits": 0
+          },
+          {
+            "frame": 10,
+            "floor_mm": 0.00017856353906609002,
+            "horn_collar_gap_mm": 72.29629904031754,
+            "finger_sleeve_gap_mm": 68.46746802330017,
+            "First_depth_mm": 35.14285321580246,
+            "Second_depth_mm": 35.142919106874615,
+            "Third_depth_mm": 35.14286130666733,
+            "Fourth_depth_mm": 35.14284692029243,
+            "rail_gap_mm": 11.789610528945921,
+            "rail_tip_height_mm": 810.26291847229,
+            "rail_hits": 0
+          },
+          {
+            "frame": 11,
+            "floor_mm": 0.00023870111931501015,
+            "horn_collar_gap_mm": 72.32966274023056,
+            "finger_sleeve_gap_mm": 68.46390664577484,
+            "First_depth_mm": 35.14287032885477,
+            "Second_depth_mm": 35.14290220482508,
+            "Third_depth_mm": 35.14286130666733,
+            "Fourth_depth_mm": 35.126075663368646,
+            "rail_gap_mm": 10.457163596153258,
+            "rail_tip_height_mm": 808.6673617362976,
+            "rail_hits": 0
+          },
+          {
+            "frame": 12,
+            "floor_mm": 0.00014575439877262397,
+            "horn_collar_gap_mm": 72.35951721668243,
+            "finger_sleeve_gap_mm": 68.45439225435257,
+            "First_depth_mm": 35.1428339490667,
+            "Second_depth_mm": 35.14290035673184,
+            "Third_depth_mm": 35.14286130666733,
+            "Fourth_depth_mm": 34.97445634822122,
+            "rail_gap_mm": 9.109025740623473,
+            "rail_tip_height_mm": 806.9988489151001,
+            "rail_hits": 0
+          },
+          {
+            "frame": 13,
+            "floor_mm": 0.0002483213847881416,
+            "horn_collar_gap_mm": 72.3833367228508,
+            "finger_sleeve_gap_mm": 68.43890249729156,
+            "First_depth_mm": 35.14286986319348,
+            "Second_depth_mm": 35.14290356542915,
+            "Third_depth_mm": 35.14285385608673,
+            "Fourth_depth_mm": 34.691893079083044,
+            "rail_gap_mm": 7.7560152053832985,
+            "rail_tip_height_mm": 805.2725195884705,
+            "rail_hits": 0
+          },
+          {
+            "frame": 14,
+            "floor_mm": 0.0003448992060839373,
+            "horn_collar_gap_mm": 72.40002602338791,
+            "finger_sleeve_gap_mm": 68.41786950826645,
+            "First_depth_mm": 35.142862994689494,
+            "Second_depth_mm": 35.1428845024202,
+            "Third_depth_mm": 35.115890204906464,
+            "Fourth_depth_mm": 34.311079003612996,
+            "rail_gap_mm": 6.40798165798187,
+            "rail_tip_height_mm": 803.5041689872742,
+            "rail_hits": 0
+          },
+          {
+            "frame": 15,
+            "floor_mm": 0.00021381484316407295,
+            "horn_collar_gap_mm": 72.40678369998932,
+            "finger_sleeve_gap_mm": 68.39152425527573,
+            "First_depth_mm": 35.1428865105845,
+            "Second_depth_mm": 35.142910841386765,
+            "Third_depth_mm": 34.94684398174286,
+            "Fourth_depth_mm": 33.86475942353484,
+            "rail_gap_mm": 5.0739850044250465,
+            "rail_tip_height_mm": 801.7086982727051,
+            "rail_hits": 0
+          },
+          {
+            "frame": 16,
+            "floor_mm": 0.00021304148845047166,
+            "horn_collar_gap_mm": 72.40283489227295,
+            "finger_sleeve_gap_mm": 68.36023181676865,
+            "First_depth_mm": 35.14285400160588,
+            "Second_depth_mm": 35.14288667065557,
+            "Third_depth_mm": 34.65074300765991,
+            "Fourth_depth_mm": 33.38570944289446,
+            "rail_gap_mm": 3.7627126216888405,
+            "rail_tip_height_mm": 799.902081489563,
+            "rail_hits": 0
+          },
+          {
+            "frame": 17,
+            "floor_mm": 0.00020265665057195292,
+            "horn_collar_gap_mm": 72.38829880952835,
+            "finger_sleeve_gap_mm": 68.32438707351685,
+            "First_depth_mm": 35.14291933970526,
+            "Second_depth_mm": 35.0508055271348,
+            "Third_depth_mm": 34.26031768321991,
+            "Fourth_depth_mm": 32.9066594622541,
+            "rail_gap_mm": 2.5767143011093117,
+            "rail_tip_height_mm": 798.1128692626953,
+            "rail_hits": 0
+          },
+          {
+            "frame": 18,
+            "floor_mm": 0.00027676819058797264,
+            "horn_collar_gap_mm": 72.36279547214508,
+            "finger_sleeve_gap_mm": 68.28448921442032,
+            "First_depth_mm": 35.14280603849329,
+            "Second_depth_mm": 34.616774777532555,
+            "Third_depth_mm": 33.80835801362991,
+            "Fourth_depth_mm": 32.46033988217592,
+            "rail_gap_mm": 1.7803515434265116,
+            "rail_tip_height_mm": 796.3958978652954,
+            "rail_hits": 0
+          },
+          {
+            "frame": 19,
+            "floor_mm": 0.00016501370225796563,
+            "horn_collar_gap_mm": 72.32701778411865,
+            "finger_sleeve_gap_mm": 68.24057549238205,
+            "First_depth_mm": 35.14282844844274,
+            "Second_depth_mm": 33.89539929048624,
+            "Third_depth_mm": 33.32758694887161,
+            "Fourth_depth_mm": 32.07951835612543,
+            "rail_gap_mm": 1.3234521389007547,
+            "rail_tip_height_mm": 794.7685718536377,
+            "rail_hits": 0
+          },
+          {
+            "frame": 20,
+            "floor_mm": 0.0001950723884647232,
+            "horn_collar_gap_mm": 72.28249311447144,
+            "finger_sleeve_gap_mm": 68.1934505701065,
+            "First_depth_mm": 35.088629912934266,
+            "Second_depth_mm": 32.96319642686285,
+            "Third_depth_mm": 32.85074234008789,
+            "Fourth_depth_mm": 31.7969550869871,
+            "rail_gap_mm": 1.133670949935911,
+            "rail_tip_height_mm": 793.2422757148743,
+            "rail_hits": 0
+          },
+          {
+            "frame": 21,
+            "floor_mm": 0.00018893699404998188,
+            "horn_collar_gap_mm": 72.23128527402878,
+            "finger_sleeve_gap_mm": 68.14345717430115,
+            "First_depth_mm": 34.886111883679405,
+            "Second_depth_mm": 31.89647974795662,
+            "Third_depth_mm": 32.41056948900223,
+            "Fourth_depth_mm": 31.64534322242024,
+            "rail_gap_mm": 1.1393631935119608,
+            "rail_tip_height_mm": 791.8246984481812,
+            "rail_hits": 0
+          },
+          {
+            "frame": 22,
+            "floor_mm": 0.00019966819309047423,
+            "horn_collar_gap_mm": 72.17511534690857,
+            "finger_sleeve_gap_mm": 68.09101998806,
+            "First_depth_mm": 34.56441326125059,
+            "Second_depth_mm": 30.77178810053738,
+            "Third_depth_mm": 32.03979879617691,
+            "Fourth_depth_mm": 31.62854961375483,
+            "rail_gap_mm": 1.2693013191223124,
+            "rail_tip_height_mm": 790.520966053009,
+            "rail_hits": 0
+          },
+          {
+            "frame": 23,
+            "floor_mm": 0.0002122474995758239,
+            "horn_collar_gap_mm": 72.1166655421257,
+            "finger_sleeve_gap_mm": 68.03654134273529,
+            "First_depth_mm": 34.15624919580296,
+            "Second_depth_mm": 29.665327554539545,
+            "Third_depth_mm": 31.771205365657806,
+            "Fourth_depth_mm": 31.628549613754664,
+            "rail_gap_mm": 1.4533604621887186,
+            "rail_tip_height_mm": 789.3326878547668,
+            "rail_hits": 0
+          },
+          {
+            "frame": 24,
+            "floor_mm": 0.00012789695347237284,
+            "horn_collar_gap_mm": 72.05847650766373,
+            "finger_sleeve_gap_mm": 67.98060983419418,
+            "First_depth_mm": 33.69438688241644,
+            "Second_depth_mm": 28.65365428260702,
+            "Third_depth_mm": 31.637512147426605,
+            "Fourth_depth_mm": 31.628549613754885,
+            "rail_gap_mm": 1.6221906185150126,
+            "rail_tip_height_mm": 788.2593870162964,
+            "rail_hits": 0
+          },
+          {
+            "frame": 25,
+            "floor_mm": 0.00015033276667963946,
+            "horn_collar_gap_mm": 72.00317829847336,
+            "finger_sleeve_gap_mm": 67.92359054088593,
+            "First_depth_mm": 33.21159345796332,
+            "Second_depth_mm": 27.813120286737103,
+            "Third_depth_mm": 31.628578901290894,
+            "Fourth_depth_mm": 31.628549613754775,
+            "rail_gap_mm": 1.7074550628662089,
+            "rail_tip_height_mm": 787.2986197471619,
+            "rail_hits": 0
+          },
+          {
+            "frame": 26,
+            "floor_mm": 0.00025828634875324497,
+            "horn_collar_gap_mm": 71.95313274860382,
+            "finger_sleeve_gap_mm": 67.86590069532394,
+            "First_depth_mm": 32.74056133705017,
+            "Second_depth_mm": 27.220161935474607,
+            "Third_depth_mm": 31.628578901290894,
+            "Fourth_depth_mm": 31.628549613754775,
+            "rail_gap_mm": 1.64181544780731,
+            "rail_tip_height_mm": 786.4466309547424,
+            "rail_hits": 0
+          },
+          {
+            "frame": 27,
+            "floor_mm": 0.00025352997568006685,
+            "horn_collar_gap_mm": 71.91075384616852,
+            "finger_sleeve_gap_mm": 67.8081214427948,
+            "First_depth_mm": 32.31405639053264,
+            "Second_depth_mm": 26.951118619763292,
+            "Third_depth_mm": 31.628578901290894,
+            "Fourth_depth_mm": 31.62854961375494,
+            "rail_gap_mm": 1.3590063095092753,
+            "rail_tip_height_mm": 785.6982350349426,
+            "rail_hits": 0
+          },
+          {
+            "frame": 28,
+            "floor_mm": 0.00021711142039748665,
+            "horn_collar_gap_mm": 71.8771442770958,
+            "finger_sleeve_gap_mm": 67.75038689374924,
+            "First_depth_mm": 31.964752096882876,
+            "Second_depth_mm": 26.942943398807984,
+            "Third_depth_mm": 31.628578901290894,
+            "Fourth_depth_mm": 31.62854961375472,
+            "rail_gap_mm": 0.9353364944457987,
+            "rail_tip_height_mm": 785.0786447525024,
+            "rail_hits": 0
+          },
+          {
+            "frame": 29,
+            "floor_mm": 0.0001966078002624272,
+            "horn_collar_gap_mm": 71.85476273298264,
+            "finger_sleeve_gap_mm": 67.6935613155365,
+            "First_depth_mm": 31.72563657608407,
+            "Second_depth_mm": 26.94291627437906,
+            "Third_depth_mm": 31.628578901290894,
+            "Fourth_depth_mm": 31.62854961375483,
+            "rail_gap_mm": 0.6398762702941874,
+            "rail_tip_height_mm": 784.6561670303345,
+            "rail_hits": 0
+          },
+          {
+            "frame": 30,
+            "floor_mm": 0.00028312803124208585,
+            "horn_collar_gap_mm": 71.84445858001709,
+            "finger_sleeve_gap_mm": 67.63788312673569,
+            "First_depth_mm": 31.629092991934726,
+            "Second_depth_mm": 26.942819357124392,
+            "Third_depth_mm": 31.628578901290894,
+            "Fourth_depth_mm": 31.62854961375483,
+            "rail_gap_mm": 0.4940237045288065,
+            "rail_tip_height_mm": 784.4494581222534,
+            "rail_hits": 0
+          },
+          {
+            "frame": 31,
+            "floor_mm": 0.00019397188566472323,
+            "horn_collar_gap_mm": 71.84428721666336,
+            "finger_sleeve_gap_mm": 67.58379936218262,
+            "First_depth_mm": 31.628631180757928,
+            "Second_depth_mm": 26.942916214466095,
+            "Third_depth_mm": 31.628578901290894,
+            "Fourth_depth_mm": 31.62854961375483,
+            "rail_gap_mm": 0.4805530548095682,
+            "rail_tip_height_mm": 784.4305038452148,
+            "rail_hits": 0
+          },
+          {
+            "frame": 32,
+            "floor_mm": 0.00019397188566472323,
+            "horn_collar_gap_mm": 71.84448838233948,
+            "finger_sleeve_gap_mm": 67.53171980381012,
+            "First_depth_mm": 31.628631180757928,
+            "Second_depth_mm": 26.942916214466095,
+            "Third_depth_mm": 31.628578901290894,
+            "Fourth_depth_mm": 31.62854961375483,
+            "rail_gap_mm": 0.4805530548095682,
+            "rail_tip_height_mm": 784.4305038452148,
+            "rail_hits": 0
+          },
+          {
+            "frame": 33,
+            "floor_mm": 0.00019397188566472323,
+            "horn_collar_gap_mm": 71.84428721666336,
+            "finger_sleeve_gap_mm": 67.48218089342117,
+            "First_depth_mm": 31.628631180757928,
+            "Second_depth_mm": 26.942916214466095,
+            "Third_depth_mm": 31.628578901290894,
+            "Fourth_depth_mm": 31.62854961375483,
+            "rail_gap_mm": 0.4805530548095682,
+            "rail_tip_height_mm": 784.4305038452148,
+            "rail_hits": 0
+          },
+          {
+            "frame": 34,
+            "floor_mm": 0.0001626434880108718,
+            "horn_collar_gap_mm": 71.84439152479172,
+            "finger_sleeve_gap_mm": 67.43544340133667,
+            "First_depth_mm": 31.629183374477066,
+            "Second_depth_mm": 26.94289862979815,
+            "Third_depth_mm": 31.628578901290894,
+            "Fourth_depth_mm": 31.628549613754885,
+            "rail_gap_mm": 0.4943962335586527,
+            "rail_tip_height_mm": 784.4493389129639,
+            "rail_hits": 0
+          },
+          {
+            "frame": 35,
+            "floor_mm": 0.00021019801010879746,
+            "horn_collar_gap_mm": 71.8538835644722,
+            "finger_sleeve_gap_mm": 67.39205121994019,
+            "First_depth_mm": 31.7255693014431,
+            "Second_depth_mm": 26.942917568192115,
+            "Third_depth_mm": 31.628578901290894,
+            "Fourth_depth_mm": 31.628549613754775,
+            "rail_gap_mm": 0.6472076416015604,
+            "rail_tip_height_mm": 784.6565246582031,
+            "rail_hits": 0
+          },
+          {
+            "frame": 36,
+            "floor_mm": 0.00023102188606571872,
+            "horn_collar_gap_mm": 71.87330722808838,
+            "finger_sleeve_gap_mm": 67.35259294509888,
+            "First_depth_mm": 31.96476497214462,
+            "Second_depth_mm": 26.942933452573925,
+            "Third_depth_mm": 31.628578901290894,
+            "Fourth_depth_mm": 31.628549613754885,
+            "rail_gap_mm": 0.9630675554275492,
+            "rail_tip_height_mm": 785.0797176361084,
+            "rail_hits": 0
+          },
+          {
+            "frame": 37,
+            "floor_mm": 0.0002696345120511978,
+            "horn_collar_gap_mm": 71.90129905939102,
+            "finger_sleeve_gap_mm": 67.31709092855453,
+            "First_depth_mm": 32.314025704181404,
+            "Second_depth_mm": 26.951079920763732,
+            "Third_depth_mm": 31.628578901290894,
+            "Fourth_depth_mm": 31.628549613754775,
+            "rail_gap_mm": 1.4262403488159159,
+            "rail_tip_height_mm": 785.7007384300232,
+            "rail_hits": 0
+          },
+          {
+            "frame": 38,
+            "floor_mm": 0.00022555286705028266,
+            "horn_collar_gap_mm": 71.93627208471298,
+            "finger_sleeve_gap_mm": 67.28598475456238,
+            "First_depth_mm": 32.74051152220636,
+            "Second_depth_mm": 27.220197263886803,
+            "Third_depth_mm": 31.628578901290894,
+            "Fourth_depth_mm": 31.62854961375483,
+            "rail_gap_mm": 1.7719174861907938,
+            "rail_tip_height_mm": 786.4512205123901,
+            "rail_hits": 0
+          },
+          {
+            "frame": 39,
+            "floor_mm": 0.0001214690286133191,
+            "horn_collar_gap_mm": 71.97671383619308,
+            "finger_sleeve_gap_mm": 67.25988537073135,
+            "First_depth_mm": 33.21158027029014,
+            "Second_depth_mm": 27.813157299533486,
+            "Third_depth_mm": 31.628578901290894,
+            "Fourth_depth_mm": 31.628549613754775,
+            "rail_gap_mm": 1.9269640684127787,
+            "rail_tip_height_mm": 787.3064279556274,
+            "rail_hits": 0
+          },
+          {
+            "frame": 40,
+            "floor_mm": 0.00015769927586006816,
+            "horn_collar_gap_mm": 72.021484375,
+            "finger_sleeve_gap_mm": 67.23885983228683,
+            "First_depth_mm": 33.69440083770314,
+            "Second_depth_mm": 28.65369780920446,
+            "Third_depth_mm": 31.637512147426605,
+            "Fourth_depth_mm": 31.628549613754775,
+            "rail_gap_mm": 1.9592399835586527,
+            "rail_tip_height_mm": 788.2723808288574,
+            "rail_hits": 0
+          },
+          {
+            "frame": 41,
+            "floor_mm": 0.00015296731703529076,
+            "horn_collar_gap_mm": 72.0691829919815,
+            "finger_sleeve_gap_mm": 67.22325831651688,
+            "First_depth_mm": 34.15626988862641,
+            "Second_depth_mm": 29.66534476581728,
+            "Third_depth_mm": 31.771205365657806,
+            "Fourth_depth_mm": 31.628549613755,
+            "rail_gap_mm": 1.936426305770872,
+            "rail_tip_height_mm": 789.3527150154114,
+            "rail_hits": 0
+          },
+          {
+            "frame": 42,
+            "floor_mm": 0.00027174371552973753,
+            "horn_collar_gap_mm": 72.11913168430328,
+            "finger_sleeve_gap_mm": 67.21345335245132,
+            "First_depth_mm": 34.564397763460875,
+            "Second_depth_mm": 30.771743979130406,
+            "Third_depth_mm": 32.039813697338104,
+            "Fourth_depth_mm": 31.62854961375472,
+            "rail_gap_mm": 1.9258017778396586,
+            "rail_tip_height_mm": 790.5507683753967,
+            "rail_hits": 0
+          },
+          {
+            "frame": 43,
+            "floor_mm": 0.00018389653178019216,
+            "horn_collar_gap_mm": 72.16973602771759,
+            "finger_sleeve_gap_mm": 67.20949709415436,
+            "First_depth_mm": 34.88606870814692,
+            "Second_depth_mm": 31.89649221167201,
+            "Third_depth_mm": 32.41056948900223,
+            "Fourth_depth_mm": 31.64534322242024,
+            "rail_gap_mm": 1.9943620204925516,
+            "rail_tip_height_mm": 791.8663620948792,
+            "rail_hits": 0
+          },
+          {
+            "frame": 44,
+            "floor_mm": 0.00022239652253119857,
+            "horn_collar_gap_mm": 72.2208097577095,
+            "finger_sleeve_gap_mm": 67.21160560846329,
+            "First_depth_mm": 35.08866796619259,
+            "Second_depth_mm": 32.963186196866445,
+            "Third_depth_mm": 32.85074234008789,
+            "Fourth_depth_mm": 31.79695508698699,
+            "rail_gap_mm": 2.208700323104856,
+            "rail_tip_height_mm": 793.2966947555542,
+            "rail_hits": 0
+          },
+          {
+            "frame": 45,
+            "floor_mm": 0.0001369712094856368,
+            "horn_collar_gap_mm": 72.27100431919098,
+            "finger_sleeve_gap_mm": 67.21977144479752,
+            "First_depth_mm": 35.142904409440234,
+            "Second_depth_mm": 33.89541035721777,
+            "Third_depth_mm": 33.32758694887161,
+            "Fourth_depth_mm": 32.07951835612549,
+            "rail_gap_mm": 2.6349331378936744,
+            "rail_tip_height_mm": 794.8356866836548,
+            "rail_hits": 0
+          },
+          {
+            "frame": 46,
+            "floor_mm": 0.00031207451911541284,
+            "horn_collar_gap_mm": 72.31978327035904,
+            "finger_sleeve_gap_mm": 67.23424047231674,
+            "First_depth_mm": 35.142850916599855,
+            "Second_depth_mm": 34.616765900864266,
+            "Third_depth_mm": 33.80835801362991,
+            "Fourth_depth_mm": 32.460339882175894,
+            "rail_gap_mm": 3.33902790546417,
+            "rail_tip_height_mm": 796.4732646942139,
+            "rail_hits": 0
+          },
+          {
+            "frame": 47,
+            "floor_mm": 0.00024003225007618312,
+            "horn_collar_gap_mm": 72.36631959676743,
+            "finger_sleeve_gap_mm": 67.25458055734634,
+            "First_depth_mm": 35.14288167934865,
+            "Second_depth_mm": 35.050794715061784,
+            "Third_depth_mm": 34.2603325843811,
+            "Fourth_depth_mm": 32.906659462254076,
+            "rail_gap_mm": 4.386102700233457,
+            "rail_tip_height_mm": 798.194944858551,
+            "rail_hits": 0
+          },
+          {
+            "frame": 48,
+            "floor_mm": 0.00021730392063545878,
+            "horn_collar_gap_mm": 72.40939140319824,
+            "finger_sleeve_gap_mm": 67.281074821949,
+            "First_depth_mm": 35.14286913559772,
+            "Second_depth_mm": 35.1429003640078,
+            "Third_depth_mm": 34.65074300765991,
+            "Fourth_depth_mm": 33.38570944289443,
+            "rail_gap_mm": 5.818327808380125,
+            "rail_tip_height_mm": 799.980878829956,
+            "rail_hits": 0
+          },
+          {
+            "frame": 49,
+            "floor_mm": 0.00020734321992676996,
+            "horn_collar_gap_mm": 72.44856655597687,
+            "finger_sleeve_gap_mm": 67.3132836818695,
+            "First_depth_mm": 35.14285897836089,
+            "Second_depth_mm": 35.14291705505457,
+            "Third_depth_mm": 34.94684398174286,
+            "Fourth_depth_mm": 33.86475942353506,
+            "rail_gap_mm": 7.362356328964231,
+            "rail_tip_height_mm": 801.7784357070923,
+            "rail_hits": 0
+          },
+          {
+            "frame": 50,
+            "floor_mm": 0.00022099305851952522,
+            "horn_collar_gap_mm": 72.48277962207794,
+            "finger_sleeve_gap_mm": 67.35116988420486,
+            "First_depth_mm": 35.14284850098193,
+            "Second_depth_mm": 35.14291302417405,
+            "Third_depth_mm": 35.115890204906464,
+            "Fourth_depth_mm": 34.31107900361297,
+            "rail_gap_mm": 8.9062358379364,
+            "rail_tip_height_mm": 803.5610914230347,
+            "rail_hits": 0
+          },
+          {
+            "frame": 51,
+            "floor_mm": 0.00021227944557722367,
+            "horn_collar_gap_mm": 72.5112333893776,
+            "finger_sleeve_gap_mm": 67.39412993192673,
+            "First_depth_mm": 35.142865031957626,
+            "Second_depth_mm": 35.14289454324171,
+            "Third_depth_mm": 35.14285385608673,
+            "Fourth_depth_mm": 34.691893079082995,
+            "rail_gap_mm": 10.432248854637145,
+            "rail_tip_height_mm": 805.3132891654968,
+            "rail_hits": 0
+          },
+          {
+            "frame": 52,
+            "floor_mm": 0.00018921591049547715,
+            "horn_collar_gap_mm": 72.53298163414001,
+            "finger_sleeve_gap_mm": 67.44211167097092,
+            "First_depth_mm": 35.14286887366325,
+            "Second_depth_mm": 35.14290909515694,
+            "Third_depth_mm": 35.14286130666733,
+            "Fourth_depth_mm": 34.97445634822138,
+            "rail_gap_mm": 11.922603392601012,
+            "rail_tip_height_mm": 807.0207834243774,
+            "rail_hits": 0
+          },
+          {
+            "frame": 53,
+            "floor_mm": 0.00026299062483303715,
+            "horn_collar_gap_mm": 72.54747301340103,
+            "finger_sleeve_gap_mm": 67.49439239501953,
+            "First_depth_mm": 35.14288418227807,
+            "Second_depth_mm": 35.142894805176184,
+            "Third_depth_mm": 35.14286130666733,
+            "Fourth_depth_mm": 35.12607566336878,
+            "rail_gap_mm": 13.359418058395384,
+            "rail_tip_height_mm": 808.6692094802856,
+            "rail_hits": 0
+          },
+          {
+            "frame": 54,
+            "floor_mm": 0.00024097084860841278,
+            "horn_collar_gap_mm": 72.5536048412323,
+            "finger_sleeve_gap_mm": 67.55034625530243,
+            "First_depth_mm": 35.142833075951785,
+            "Second_depth_mm": 35.14291194733232,
+            "Third_depth_mm": 35.14286130666733,
+            "Fourth_depth_mm": 35.14284692029251,
+            "rail_gap_mm": 14.724930667877196,
+            "rail_tip_height_mm": 810.244619846344,
+            "rail_hits": 0
+          },
+          {
+            "frame": 55,
+            "floor_mm": 0.00021219116774773283,
+            "horn_collar_gap_mm": 72.55160063505173,
+            "finger_sleeve_gap_mm": 67.60965287685394,
+            "First_depth_mm": 35.14286788413301,
+            "Second_depth_mm": 35.142894950695336,
+            "Third_depth_mm": 35.14286130666733,
+            "Fourth_depth_mm": 35.14284692029257,
+            "rail_gap_mm": 16.001989984512328,
+            "rail_tip_height_mm": 811.7341995239258,
+            "rail_hits": 0
+          },
+          {
+            "frame": 56,
+            "floor_mm": 0.00022740925942343893,
+            "horn_collar_gap_mm": 72.54102826118469,
+            "finger_sleeve_gap_mm": 67.67155975103378,
+            "First_depth_mm": 35.14285385608673,
+            "Second_depth_mm": 35.142901702784,
+            "Third_depth_mm": 35.14286130666733,
+            "Fourth_depth_mm": 35.142846920292456,
+            "rail_gap_mm": 17.17376514673233,
+            "rail_tip_height_mm": 813.1243586540222,
+            "rail_hits": 0
+          },
+          {
+            "frame": 57,
+            "floor_mm": 0.0002546888140386727,
+            "horn_collar_gap_mm": 72.52159714698792,
+            "finger_sleeve_gap_mm": 67.73527711629868,
+            "First_depth_mm": 35.142838838510215,
+            "Second_depth_mm": 35.142905049724504,
+            "Third_depth_mm": 35.14286130666733,
+            "Fourth_depth_mm": 35.142846920292406,
+            "rail_gap_mm": 18.21678682565689,
+            "rail_tip_height_mm": 805.9982657432556,
+            "rail_hits": 0
+          },
+          {
+            "frame": 58,
+            "floor_mm": 0.00021369885416788748,
+            "horn_collar_gap_mm": 72.49417901039124,
+            "finger_sleeve_gap_mm": 67.80018657445908,
+            "First_depth_mm": 35.14285746496171,
+            "Second_depth_mm": 35.14290707244072,
+            "Third_depth_mm": 35.14286130666733,
+            "Fourth_depth_mm": 35.142846920292456,
+            "rail_gap_mm": 19.095314586162566,
+            "rail_tip_height_mm": 807.15012550354,
+            "rail_hits": 0
+          },
+          {
+            "frame": 59,
+            "floor_mm": 0.0002147887698811246,
+            "horn_collar_gap_mm": 72.45999574661255,
+            "finger_sleeve_gap_mm": 67.86563992500305,
+            "First_depth_mm": 35.142832493875176,
+            "Second_depth_mm": 35.142908949637786,
+            "Third_depth_mm": 35.14286130666733,
+            "Fourth_depth_mm": 35.14284692029251,
+            "rail_gap_mm": 19.836923027038573,
+            "rail_tip_height_mm": 808.1644773483276,
+            "rail_hits": 0
+          },
+          {
+            "frame": 60,
+            "floor_mm": 0.00016653311263326032,
+            "horn_collar_gap_mm": 72.42008298635483,
+            "finger_sleeve_gap_mm": 67.93073564767838,
+            "First_depth_mm": 35.142857319442555,
+            "Second_depth_mm": 35.1428992144065,
+            "Third_depth_mm": 35.14286130666733,
+            "Fourth_depth_mm": 35.14284692029251,
+            "rail_gap_mm": 20.42931123971939,
+            "rail_tip_height_mm": 809.0275526046753,
+            "rail_hits": 0
+          },
+          {
+            "frame": 61,
+            "floor_mm": 0.00018498725751214806,
+            "horn_collar_gap_mm": 72.37616181373596,
+            "finger_sleeve_gap_mm": 67.99492239952087,
+            "First_depth_mm": 35.14282937976532,
+            "Second_depth_mm": 35.14290195016656,
+            "Third_depth_mm": 35.14286130666733,
+            "Fourth_depth_mm": 35.142846920292406,
+            "rail_gap_mm": 20.861467266082762,
+            "rail_tip_height_mm": 809.7261786460876,
+            "rail_hits": 0
+          },
+          {
+            "frame": 62,
+            "floor_mm": 0.00021430875563055451,
+            "horn_collar_gap_mm": 72.33059406280518,
+            "finger_sleeve_gap_mm": 68.05732101202011,
+            "First_depth_mm": 35.14284596894868,
+            "Second_depth_mm": 35.14292248291895,
+            "Third_depth_mm": 35.14286130666733,
+            "Fourth_depth_mm": 35.142846920292456,
+            "rail_gap_mm": 21.12353398799896,
+            "rail_tip_height_mm": 810.246467590332,
+            "rail_hits": 0
+          },
+          {
+            "frame": 63,
+            "floor_mm": 0.0002795549107759143,
+            "horn_collar_gap_mm": 72.2864493727684,
+            "finger_sleeve_gap_mm": 68.11722368001938,
+            "First_depth_mm": 35.14285246637883,
+            "Second_depth_mm": 35.142888518748805,
+            "Third_depth_mm": 35.14286130666733,
+            "Fourth_depth_mm": 35.142846920292456,
+            "rail_gap_mm": 21.20392575263977,
+            "rail_tip_height_mm": 796.972930431366,
+            "rail_hits": 0
+          },
+          {
+            "frame": 64,
+            "floor_mm": 0.0002409548756077129,
+            "horn_collar_gap_mm": 72.24570959806442,
+            "finger_sleeve_gap_mm": 68.17404925823212,
+            "First_depth_mm": 35.1428563707043,
+            "Second_depth_mm": 35.14289855957031,
+            "Third_depth_mm": 35.14286130666733,
+            "Fourth_depth_mm": 35.14284692029251,
+            "rail_gap_mm": 21.103223705291747,
+            "rail_tip_height_mm": 819.0991282463074,
+            "rail_hits": 0
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Left vent panel/Right vent panel": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/vent panel": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vent panel/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Standing cross collar/Curled crown": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Standing cross collar/First felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "horn/Standing cross collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot and bindings/Right boot and bindings": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "fingers/embroidered pony": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "fingers/Joined seat and gathered legs": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/First felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Second felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Third felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Fourth felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.00014,
+            0.00035
+          ],
+          "horn_collar_gap_mm": [
+            72.04102,
+            72.92382
+          ],
+          "finger_sleeve_gap_mm": [
+            67.20981,
+            68.46745
+          ],
+          "First_depth_mm": [
+            35.14284,
+            35.14288
+          ],
+          "Second_depth_mm": [
+            35.14289,
+            35.14292
+          ],
+          "Third_depth_mm": [
+            35.14286,
+            35.14286
+          ],
+          "Fourth_depth_mm": [
+            35.14285,
+            35.14285
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Left vent panel/Right vent panel": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/vent panel": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vent panel/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Standing cross collar/Curled crown": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Standing cross collar/First felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "horn/Standing cross collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot and bindings/Right boot and bindings": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "fingers/embroidered pony": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "fingers/Joined seat and gathered legs": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/First felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Second felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Third felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Fourth felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            7e-05,
+            5.9259
+          ],
+          "horn_collar_gap_mm": [
+            72.25054,
+            72.77838
+          ],
+          "finger_sleeve_gap_mm": [
+            67.21671,
+            68.46735
+          ],
+          "First_depth_mm": [
+            35.14283,
+            35.1429
+          ],
+          "Second_depth_mm": [
+            35.14288,
+            35.14292
+          ],
+          "Third_depth_mm": [
+            35.14286,
+            35.14286
+          ],
+          "Fourth_depth_mm": [
+            35.14285,
+            35.14285
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Left vent panel/Right vent panel": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/vent panel": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vent panel/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Standing cross collar/Curled crown": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Standing cross collar/First felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "horn/Standing cross collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot and bindings/Right boot and bindings": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "fingers/embroidered pony": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "fingers/Joined seat and gathered legs": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/First felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Second felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Third felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Fourth felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.00014,
+            0.00036
+          ],
+          "horn_collar_gap_mm": [
+            70.16383,
+            74.29159
+          ],
+          "finger_sleeve_gap_mm": [
+            67.21018,
+            68.4659
+          ],
+          "First_depth_mm": [
+            35.14285,
+            35.1429
+          ],
+          "Second_depth_mm": [
+            35.14288,
+            35.14293
+          ],
+          "Third_depth_mm": [
+            35.14286,
+            35.14289
+          ],
+          "Fourth_depth_mm": [
+            35.14284,
+            35.14289
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Left vent panel/Right vent panel": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/vent panel": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vent panel/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Standing cross collar/Curled crown": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Standing cross collar/First felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "horn/Standing cross collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot and bindings/Right boot and bindings": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "fingers/embroidered pony": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "fingers/Joined seat and gathered legs": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/First felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Second felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Third felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "flared sleeve/Fourth felt disc": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            8e-05,
+            0.00034
+          ],
+          "horn_collar_gap_mm": [
+            72.16422,
+            72.88635
+          ],
+          "finger_sleeve_gap_mm": [
+            67.21026,
+            68.46592
+          ],
+          "First_depth_mm": [
+            35.14283,
+            35.14286
+          ],
+          "Second_depth_mm": [
+            35.1429,
+            35.14293
+          ],
+          "Third_depth_mm": [
+            35.14286,
+            35.14286
+          ],
+          "Fourth_depth_mm": [
+            35.14285,
+            35.14285
+          ]
+        }
+      }
+    },
+    "rigid_horn_arc": [
+      {
+        "yaw_deg": -60,
+        "nod_deg": 0,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 79.77649569511414
+      },
+      {
+        "yaw_deg": -60,
+        "nod_deg": 10,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 84.96513217687607
+      },
+      {
+        "yaw_deg": -60,
+        "nod_deg": 20,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 86.11897379159927
+      },
+      {
+        "yaw_deg": -45,
+        "nod_deg": 0,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 76.20522379875183
+      },
+      {
+        "yaw_deg": -45,
+        "nod_deg": 10,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 82.92865008115768
+      },
+      {
+        "yaw_deg": -45,
+        "nod_deg": 20,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 82.83751457929611
+      },
+      {
+        "yaw_deg": -30,
+        "nod_deg": 0,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 75.62482357025146
+      },
+      {
+        "yaw_deg": -30,
+        "nod_deg": 10,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 80.53068816661835
+      },
+      {
+        "yaw_deg": -30,
+        "nod_deg": 20,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 83.82521569728851
+      },
+      {
+        "yaw_deg": -15,
+        "nod_deg": 0,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 76.01270079612732
+      },
+      {
+        "yaw_deg": -15,
+        "nod_deg": 10,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 79.38364893198013
+      },
+      {
+        "yaw_deg": -15,
+        "nod_deg": 20,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 81.95461332798004
+      },
+      {
+        "yaw_deg": 0,
+        "nod_deg": 0,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 72.54890352487564
+      },
+      {
+        "yaw_deg": 0,
+        "nod_deg": 10,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 75.24555921554565
+      },
+      {
+        "yaw_deg": 0,
+        "nod_deg": 20,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 77.30007916688919
+      },
+      {
+        "yaw_deg": 15,
+        "nod_deg": 0,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 68.31914186477661
+      },
+      {
+        "yaw_deg": 15,
+        "nod_deg": 10,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 71.93130254745483
+      },
+      {
+        "yaw_deg": 15,
+        "nod_deg": 20,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 75.17316192388535
+      },
+      {
+        "yaw_deg": 30,
+        "nod_deg": 0,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 70.11798769235611
+      },
+      {
+        "yaw_deg": 30,
+        "nod_deg": 10,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 74.39606636762619
+      },
+      {
+        "yaw_deg": 30,
+        "nod_deg": 20,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 78.15785706043243
+      },
+      {
+        "yaw_deg": 45,
+        "nod_deg": 0,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 72.91264832019806
+      },
+      {
+        "yaw_deg": 45,
+        "nod_deg": 10,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 76.63005590438843
+      },
+      {
+        "yaw_deg": 45,
+        "nod_deg": 20,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 79.79635894298553
+      },
+      {
+        "yaw_deg": 60,
+        "nod_deg": 0,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 72.01740145683289
+      },
+      {
+        "yaw_deg": 60,
+        "nod_deg": 10,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 75.75007528066635
+      },
+      {
+        "yaw_deg": 60,
+        "nod_deg": 20,
+        "overlaps": 0,
+        "horn_collar_gap_mm": 79.06690239906311
+      }
+    ],
+    "neck_pivot_z_mm": 1052.2466897964478
+  }
+}
