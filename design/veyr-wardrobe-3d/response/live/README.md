@@ -112,3 +112,7 @@ for real exit results, diagnostics and negative controls;
 [performance](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/main/skills/disciplines/performance-optimization/SKILL.md)
 for the remaining target-hardware gate. The existing project tooling and
 source layout were retained; no plugin installer or external code was run.
+
+## 313 membrane fit
+
+[The individually fitted four-wing controller for 313](wing-313-fit.md) adds opt-in signed wind/carrier response, wet attenuation and frozen/thaw behavior on the actual close imported rig. The independently audited rotating and reversed traces, still control and unguarded comparison each cover 809 paired poses and all 66 selected named mesh pairs. No sampled intersections occurred; lifecycle and forced-guard checks also pass. This is a partial membrane result only; coat, keeper cords, braid, antennae, weather materials, live distance tiers and rendering remain open. No full per-plate live verdict has been added.
