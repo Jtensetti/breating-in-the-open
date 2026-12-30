@@ -27,16 +27,27 @@ static func valid_mask(mi: MeshInstance3D, spec: Dictionary) -> bool:
 		return false
 	var d0 := _rgb(spec.test_linear.front())
 	var d1 := _rgb(spec.test_linear.back())
+	var has_third := spec.has("third")
+	var d2:=Vector3.ZERO
+	var d3:=Vector3.ZERO
+	if has_third:
+		d2=_rgb(spec.third_linear.front())
+		d3=_rgb(spec.third_linear.back())
 	var mask := PackedByteArray()
 	for col in colors:
-		mask.append(1 if _match(col, d0) or _match(col, d1) else 0)
+		var accent:=_match(col,d0) or _match(col,d1)
+		var third:=has_third and (_match(col,d2) or _match(col,d3))
+		if accent and third:return false
+		mask.append(2 if third else 1 if accent else 0)
 	var total := 0
+	var total_third:=0
 	for i in range(0, ids.size(), 3):
 		var bit := mask[ids[i]]
 		if bit != mask[ids[i+1]] or bit != mask[ids[i+2]]:
 			return false
-		total += bit
-	return total == int(spec.accent_triangles)
+		total += int(bit==1)
+		total_third += int(bit==2)
+	return total == int(spec.accent_triangles) and total_third==int(spec.get('third_triangles',0))
 
 func _material(lib: Library, spec: Dictionary) -> ShaderMaterial:
 	var key := JSON.stringify(spec)
@@ -44,7 +55,8 @@ func _material(lib: Library, spec: Dictionary) -> ShaderMaterial:
 		return _cache[key]
 	var mat := ShaderMaterial.new()
 	mat.shader = MASK_SHADER
-	for layer in ["main", "accent"]:
+	var layers:=["main", "accent", "third"] if spec.has("third") else ["main", "accent"]
+	for layer in layers:
 		var p := lib.response_profile(spec[layer])
 		if p.is_empty():
 			return null
@@ -57,6 +69,11 @@ func _material(lib: Library, spec: Dictionary) -> ShaderMaterial:
 	mat.set_shader_parameter("repeats_corrosion", Vector4(spec.main_tiles, lib.profiles[spec.main].corrosion_affinity, spec.accent_tiles, lib.profiles[spec.accent].corrosion_affinity))
 	mat.set_shader_parameter("dye_a", _rgb(spec.test_linear.front()))
 	mat.set_shader_parameter("dye_b", _rgb(spec.test_linear.back()))
+	mat.set_shader_parameter("has_third",spec.has("third"))
+	if spec.has("third"):
+		mat.set_shader_parameter("dye_c",_rgb(spec.third_linear.front()))
+		mat.set_shader_parameter("dye_d",_rgb(spec.third_linear.back()))
+		mat.set_shader_parameter("third_repeats_corrosion",Vector2(spec.third_tiles,lib.profiles[spec.third].corrosion_affinity))
 	_cache[key] = mat
 	return mat
 

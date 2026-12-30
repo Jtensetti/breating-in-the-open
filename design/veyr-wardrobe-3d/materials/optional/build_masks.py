@@ -1,4 +1,4 @@
-"""Generate optional two-profile masks for reviewed, flat-dyed close slots only."""
+"""Generate optional two- or three-profile masks for reviewed, flat-dyed close slots only."""
 from pathlib import Path
 import sys, json, re
 import numpy as np
@@ -9,7 +9,7 @@ ROOT = Path(sys.argv[1])
 assets = {k:v for p in (HERE.parent/'bindings').glob('close-*.json')
           for k,v in json.loads(p.read_text())['assets'].items()}
 masks = {}
-def mask(code,name,main,accent,tones,evidence):
+def mask(code,name,main,accent,tones,evidence,third=None,third_tones=""):
     asset=assets[code]
     d,b,sha=load_glb(ROOT/'rigged'/(code+'.glb'))
     if sha!=asset['sha256']:raise ValueError(code+' stale binding')
@@ -21,7 +21,7 @@ def mask(code,name,main,accent,tones,evidence):
     rgb=a.astype(float)/(np.iinfo(a.dtype).max if a.dtype.kind=='u' else 1)
     srgb=np.rint(np.where(rgb<.0031308,12.92*rgb,1.055*np.maximum(0,rgb)**(1/2.4)-.055)*255).astype(int)
     names=np.array([''.join('%02x'%i for i in q) for q in srgb])
-    bases=sorted(set(names)-set(tones.split()))
+    bases=sorted(set(names)-set(tones.split())-set(third_tones.split()))
     if not bases or not set(tones.split())<=set(names): raise ValueError((code,name))
     colors=np.unique(rgb[np.isin(names,tones.split())],axis=0)
     if len(colors)>2: raise ValueError((code,name,len(colors)))
@@ -29,8 +29,18 @@ def mask(code,name,main,accent,tones,evidence):
     assert np.array_equal(select,np.isin(names,tones.split())), (code,name,'too close')
     other=rgb[~select]
     assert np.min(np.max(np.abs(other[:,None,:]-colors[None,:,:]),axis=2))>.014,(code,name)
+    third_colors=[];third_select=np.zeros(len(rgb),dtype=bool)
+    if third:
+        assert set(third_tones.split())<=set(names) and not set(third_tones.split())&set(tones.split())
+        third_colors=np.unique(rgb[np.isin(names,third_tones.split())],axis=0)
+        assert 0<len(third_colors)<=2
+        third_select=np.min(np.max(np.abs(rgb[:,None,:]-third_colors[None,:,:]),axis=2),axis=1)<.008
+        assert np.array_equal(third_select,np.isin(names,third_tones.split())) and not (select&third_select).any()
+        assert np.min(np.max(np.abs(rgb[~third_select,None,:]-third_colors[None,:,:]),axis=2))>.014
     ids=accessor(d,b,p['indices']).reshape(-1,3)
     idx=select[ids]
+    idx3=third_select[ids]
+    assert np.all(idx3==idx3[:,0:1]),(code,name,'mixed third triangle')
     if not np.all(idx==idx[:,0:1]): raise ValueError((code,name,'mixed triangle'))
     def tiles(f):
         r,ok=tile_repeats(d,b,p,f)
@@ -39,6 +49,9 @@ def mask(code,name,main,accent,tones,evidence):
     data['slots'][name]={'main':main,'accent':accent,'main_tiles':tiles(main),'accent_tiles':tiles(accent),
                        'main_srgb':bases,'accent_srgb':tones.split(),'test_linear':colors.tolist(),
                        'triangles':len(idx),'accent_triangles':int(idx[:,0].sum()),'evidence':evidence}
+    if third:
+        data['slots'][name].update(third=third,third_tiles=tiles(third),third_srgb=third_tones.split(),
+                                  third_linear=third_colors.tolist(),third_triangles=int(idx3[:,0].sum()))
 def both(c,n,*args):
     for side in ('Left ','Right '):mask(c,side+n,*args)
 for code,shade in zip('113 123 133 143 313 323 343 423 443 523 533 543'.split(),
@@ -54,6 +67,13 @@ both('V109','leg','linen','skin','c27f5d','v109.py:113-122. SKIN below the trous
 both('V302','leg','linen','scale','778f36','v302.py:115-125. GREEN ankle under patterned trousers.')
 mask('V116','Amber visor','leather','glass','cc6d16','v116.py:18-27. Amber glass patch inside leather surround.')
 both('V116','vambrace','ceramic','leather','93683d','v116.py:64-70. Welt backing and five ivory pigments.')
+for k in range(1,4):
+    mask('V116','Right lamellar row '+str(k),'composite','ceramic','ead0a7',
+         'v116.py:10,75-86: right central lamellar panel explicitly uses ivory[0], the first panel uses leather. Dark panel and welt stay neutral pending material/edge review.',
+         third='leather',third_tones='52362b')
+    mask('V116','Left lamellar row '+str(k),'composite','leather','52362b',
+         'v116.py:10,75-86: the first panel explicitly uses leather. Red/dark panels and welt stay neutral pending material/edge review.')
+
 mask('V110','Twin inspection lenses','leather','glass','e1f3ea fbe4b7','v110.py:180-193. Painted catchlights over remaining hide. Hardware is unchanged.')
 for group, file in [
     ('S106 f8e6d3 745549 907769;611 bb9171 ce7820 ffc559;621 ceb095 af7951 d4a47f;631 fbdfad 875538 b48c69;641 f8e6d3 56403a 81675a','bird_first.py:55-134'),
@@ -62,11 +82,15 @@ for group, file in [
     ('V106 1f1923 b46327 e49340;V206 844121 94623d c58b58;V306 766b6c 65402b 915d43;V406 f8e6d3 987254 b58764','bird_women.py:94-198')]:
     for row in group.split(';'):
         c,cover,a,b=row.split()
-        # Ivory is reused on the V406 coat. V106 lower uses a third leather band.
+        # Ivory is reused on the V406 coat. V106 lower requires distinct leather bands.
         if c!='V406':
             mask(c,'Joined chest and wing roots','linen','feather',cover,file+' Wing coverts use FLIGHT[k][4], distinct from coat dye.')
         if c!='V106':
             mask(c,'Joined legs and scaled ankles','linen','scale',a+' '+b,file+' Ankle scale and shade are distinct from pants.')
+        else:
+            mask(c,'Joined legs and scaled ankles','linen','scale',a+' '+b,
+                 'bird_women.py:40-44,149-192 lower(k=0): CHALK linen, alternating scale/shade, LEATHER bands at z=324 and z=376.',
+                 third='leather',third_tones='754b31')
 out=HERE/'palettes.json'
 if out.exists():
     old=json.loads(out.read_text())

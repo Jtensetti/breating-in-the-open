@@ -35,15 +35,12 @@
   "calibrated_one_chain": 213,
   "close_budget_count": 213,
   "additive_calibrated_count": 213,
-  "distance_pair_count": 28,
+  "distance_pair_count": 31,
   "live_collision_count": 0,
   "crowd_verified_count": 0,
   "pending": {
     "close_over_budget": [],
     "distance_missing_or_unaccepted": [
-      "321",
-      "322",
-      "323",
       "331",
       "332",
       "333",
@@ -3049,7 +3046,44 @@
         ],
         "within_budget": true
       },
-      "distance": {},
+      "distance": {
+        "40m": {
+          "sha256": "06b5b693d99e58bfdff2a20e93e8589fe951afea8c673987fbd4cc830f3611f6",
+          "bytes": 946500,
+          "triangles": 4979,
+          "vertices": 7380,
+          "surfaces": 5,
+          "materials": 2,
+          "joints": 55,
+          "clips": [
+            "action_321_first_stroke",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        },
+        "120m": {
+          "sha256": "78c0b58635bab3f9c650fc4f2562d411af9b9679d2b96381f72f284443b41ff8",
+          "bytes": 526832,
+          "triangles": 897,
+          "vertices": 1194,
+          "surfaces": 5,
+          "materials": 2,
+          "joints": 55,
+          "clips": [
+            "action_321_first_stroke",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        }
+      },
       "one_chain_calibration": {
         "chain": [
           "fore_root.L",
@@ -3096,7 +3130,44 @@
         ],
         "within_budget": true
       },
-      "distance": {},
+      "distance": {
+        "40m": {
+          "sha256": "24c710747c3b485a958aa15e4c5eb0c832640f0dc35f69abfc44399c0a2171cf",
+          "bytes": 973748,
+          "triangles": 4927,
+          "vertices": 7374,
+          "surfaces": 5,
+          "materials": 2,
+          "joints": 55,
+          "clips": [
+            "action_322_well_reach",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        },
+        "120m": {
+          "sha256": "d4096828a571e7ecc418400ce89da39a1005a444c5379c49fa2e0de834d03af3",
+          "bytes": 553820,
+          "triangles": 898,
+          "vertices": 1179,
+          "surfaces": 5,
+          "materials": 2,
+          "joints": 55,
+          "clips": [
+            "action_322_well_reach",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        }
+      },
       "one_chain_calibration": {
         "chain": [
           "hem_0",
@@ -3141,7 +3212,44 @@
         ],
         "within_budget": true
       },
-      "distance": {},
+      "distance": {
+        "40m": {
+          "sha256": "ab51929a7c464d7f885a18df77c15e5c1911b852aedee5d4705e8df9a42dbf60",
+          "bytes": 885364,
+          "triangles": 4948,
+          "vertices": 5710,
+          "surfaces": 5,
+          "materials": 2,
+          "joints": 55,
+          "clips": [
+            "action_323_saddle_fold",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        },
+        "120m": {
+          "sha256": "57ffeb68a137e1c2b651c5a1bbc5afd5a14ca2d339905f16e1bdb4ddcb7f1ebe",
+          "bytes": 559292,
+          "triangles": 896,
+          "vertices": 1230,
+          "surfaces": 5,
+          "materials": 2,
+          "joints": 55,
+          "clips": [
+            "action_323_saddle_fold",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        }
+      },
       "one_chain_calibration": {
         "chain": [
           "hem_0",

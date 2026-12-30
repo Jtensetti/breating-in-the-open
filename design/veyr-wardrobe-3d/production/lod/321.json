@@ -1,0 +1,32 @@
+{
+  "id": "321",
+  "close_sha256": "49f911c7fa92f57f5d1040bf81a2ad8a1869c3f1e52e1b90d3eb0c3d3d13667e",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "06b5b693d99e58bfdff2a20e93e8589fe951afea8c673987fbd4cc830f3611f6",
+      "triangles": 4979,
+      "bytes": 946500
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "78c0b58635bab3f9c650fc4f2562d411af9b9679d2b96381f72f284443b41ff8",
+      "triangles": 897,
+      "bytes": 526832
+    }
+  },
+  "validation": "lod/evidence/321-validation.json",
+  "silhouette": "lod/evidence/321-silhouettes.json",
+  "render": "lod/evidence/321-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/321-motion.json",
+  "switch_measurements": "lod/evidence/321-switch.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone individually fitted adult Wingfolk Stormkin scout distance cuts, brown tilted plume hat, antennae, dark plaits, high gold frog riding coat, poppy embroidery and front/rear split skirts, tall riding boots, independent wing pivot sockets and exact baked first-downstroke clips. Four individually skinned amber membranes share the original alpha texture. Six enlarged reimported view/pose samples, projected silhouettes, 38 selected clearance pairs over 227 actual exported clip frames per tier (all zero overlaps), four independently measured own-root socket attachment pairs (all contact in all frames), 65-frame first-stroke measurements including span, hem lift and foot datum, Godot 4.8 five-clip and four membrane material imports plus 16-switch continuity. Far face detail, plume/boot/hand form and fine embroidery are simplified. No claim of whole-body continuous collision, live cloth, physical saddle contact or mixed crowd rendering performance.",
+  "evidence_sha256": {
+    "lod/evidence/321-validation.json": "2b3af2a42bfdd0514a2c4c2a27c47566e26efe14c6e3eb609505b5349f885d6f",
+    "lod/evidence/321-silhouettes.json": "03fcba74e6056400df724293c81d04f7a5bc5bb37320b8cadc77e22857424eb2",
+    "lod/evidence/321-silhouettes.jpg": "52ae72145915c6e4dee11c1f2cbb0c3d6ccc24b60ea848f9d96d2ac380210fce",
+    "lod/evidence/321-motion.json": "73c2271403c636a76df8e66b4b965251923d4138aec83033b3627c7fdbdb5791",
+    "lod/evidence/321-switch.json": "3807452db542097311bba11edd5c097e7277e9a283250e1d8fc659e7e3a82858"
+  }
+}

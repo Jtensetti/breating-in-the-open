@@ -1,9 +1,16 @@
 shader_type spatial;
 render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 
-// Experimental adapter for flat-dyed, opaque two-profile triangles only.
+// Experimental adapter for flat-dyed, opaque two- or three-profile triangles only.
 uniform sampler2D main_map : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D accent_map : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform sampler2D third_map : filter_linear_mipmap_anisotropic, repeat_enable;
+uniform bool has_third = false;
+uniform vec3 dye_c;
+uniform vec3 dye_d;
+uniform vec4 third_surface;
+uniform vec4 third_reaction;
+uniform vec2 third_repeats_corrosion;
 uniform vec3 dye_a;
 uniform vec3 dye_b;
 uniform vec4 main_surface;
@@ -14,6 +21,7 @@ uniform vec4 repeats_corrosion;
 instance uniform vec4 veyr_weather : instance_index(0) = vec4(0.0);
 instance uniform vec2 veyr_wear : instance_index(1) = vec2(0.0);
 varying flat float use_accent;
+varying flat float use_third;
 
 float delta(vec3 a, vec3 b) {
     vec3 d = abs(a-b);
@@ -22,12 +30,16 @@ float delta(vec3 a, vec3 b) {
 
 void vertex() {
     use_accent = min(delta(COLOR.rgb, dye_a), delta(COLOR.rgb, dye_b)) < 0.008 ? 1.0 : 0.0;
+    use_third = has_third && min(delta(COLOR.rgb, dye_c), delta(COLOR.rgb, dye_d)) < 0.008 ? 1.0 : 0.0;
 }
 
 void fragment() {
     vec4 surface = mix(main_surface, accent_surface, use_accent);
     vec4 reaction_a = mix(main_reaction, accent_reaction, use_accent);
     vec2 params = mix(repeats_corrosion.xy, repeats_corrosion.zw, use_accent);
+    surface = mix(surface, third_surface, use_third);
+    reaction_a = mix(reaction_a, third_reaction, use_third);
+    params = mix(params, third_repeats_corrosion, use_third);
     float corrosion_affinity = params.y;
     vec3 base = COLOR.rgb;
     float rough = surface.x;
@@ -37,7 +49,9 @@ void fragment() {
     vec2 dy = dFdy(UV) * params.x;
     vec2 uv = UV * params.x;
     vec4 detail;
-    if (use_accent > 0.5) {
+    if (use_third > 0.5) {
+        detail = textureGrad(third_map, uv, dx, dy);
+    } else if (use_accent > 0.5) {
         detail = textureGrad(accent_map, uv, dx, dy);
     } else {
         detail = textureGrad(main_map, uv, dx, dy);

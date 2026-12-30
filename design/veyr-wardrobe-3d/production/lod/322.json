@@ -1,0 +1,32 @@
+{
+  "id": "322",
+  "close_sha256": "770f8c6449c2049bf678deb5592394d7ebf4cf42d7d36994317fc9078c2046a3",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "24c710747c3b485a958aa15e4c5eb0c832640f0dc35f69abfc44399c0a2171cf",
+      "triangles": 4927,
+      "bytes": 973748
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "d4096828a571e7ecc418400ce89da39a1005a444c5379c49fa2e0de834d03af3",
+      "triangles": 898,
+      "bytes": 553820
+    }
+  },
+  "validation": "lod/evidence/322-validation.json",
+  "silhouette": "lod/evidence/322-silhouettes.json",
+  "render": "lod/evidence/322-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/322-motion.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "switch_measurements": "lod/evidence/322-switch.json",
+  "scope": "Standalone individually fitted adult Wingfolk Stormkin noonday well worker cut, curled hat, open two-panel green vest and gold fastenings, lowered red floral motifs, individually refitted flight trousers and continuous high boots. Four independent amber alpha membrane meshes with exact UV sample weights, separately fitted low-distance roots, decoded RGBA identical to accepted close texture. Godot 4.8 headless checks four separately skinned materials with alpha-depth-prepass and disabled backface culling, five identical bake clips and 16 switches; six actual reimported enlarged view/pose samples and 28 measured projected silhouettes; 43 selected BVH contacts across 227 integer frames per tier all overlap-free, original plate wrist lift, flower-to-hinge clearance and membrane-to-side-fastener clearance. Enlarged far folds, seam relief, nose and lips, hands and flowers simplified. No claim of full body continuous collision, live cloth, GPU transparency sorting or mixed crowd rendering performance.",
+  "evidence_sha256": {
+    "lod/evidence/322-validation.json": "97458a62f6d98b9e4a48af5bc57d110594104d09a0b17d105281317bf58520c0",
+    "lod/evidence/322-silhouettes.json": "1626bfce261c1a300e91a291799c27b73300cc615cd84c1a8def76a68891ea60",
+    "lod/evidence/322-silhouettes.jpg": "8c079a3c5b8f292c80c4964646e47ff43a1e400bba332636feadc1390196ac0b",
+    "lod/evidence/322-motion.json": "a83a61b8edace73508375d1b3fe24d46b4c36347c68b7cbe0aedb015caf754af",
+    "lod/evidence/322-switch.json": "f18b10002a6e7da18ac51a6a7537621c6d01bf16f36be62bc1038913002229bc"
+  }
+}
