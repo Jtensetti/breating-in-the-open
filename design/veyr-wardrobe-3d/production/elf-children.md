@@ -1,8 +1,8 @@
 # Four children of Willowmere
 
-[Register](index.md) · [Atlas](../../veyr-wardrobe/index.md) · [Shared child block](../src/elf_children.py) · [Finishing](../FINISHING.md)
+[Register](index.md) · [Atlas](../../veyr-wardrobe/catalog.json) · [Shared child block](../src/elf_children.py) · [Finishing](../FINISHING.md)
 
-These are static studies. The four outfits start from a child's rounded facial planes, short neck, broad cranium, shorter forearms and narrow palm. The shoulders, sleeves, wrist and palm share one surface. The two trouser legs meet through a common inseam bridge. Fingers, ears, plaits, fitted hardware and loose cloth remain accessible for fitting. The four children vary in stature, face width, ear sweep, skin tone and cut.
+The Blender studies and their exports under `glb/` are static. The [animation pass](#animation-pass) has its own files under `rigged/`. The four outfits start from a child's rounded facial planes, short neck, broad cranium, shorter forearms and narrow palm. The shoulders, sleeves, wrist and palm share one surface. The two trouser legs meet through a common inseam bridge. Fingers, ears, plaits, fitted hardware and loose cloth remain accessible for fitting. The four children vary in stature, face width, ear sweep, skin tone and cut.
 
 ## 113 · The Road to School
 
@@ -36,6 +36,36 @@ I kept the two front plaits and a single low corner on the child's right as seen
 
 Turn the head beneath the hood. Measure both ear clearances as the cloth lags. Follow the rear corner past the boot on steep steps and through the recovery.
 
-## Limits of the checks
+## Animation pass
 
-The rest-pose checks cover selected pairs only. Hair clumps overlap the ear roots where they frame the head. Plaits, curled locks and small relief motifs need further fitting during skinning. The open panels are thin. Inspect the reverse side during movement. None of these studies contains a skeleton, weights, a moving clip or a live cloth solver.
+[Blender script](../src/finish_elf.py) · [Pose review](../src/review_export.py)
+
+| Rigged child | Height at rest | Triangles | Joints | Plate action | Evidence |
+| --- | ---: | ---: | ---: | --- | --- |
+| [113](../rigged/113.glb) | 1.2662 m | 16,098 | 57 | `action_113_gust` | [Poses](poses/113.png) · [Measurements](poses/113.json) |
+| [123](../rigged/123.glb) | 1.3114 m | 15,240 | 50 | `action_123_lean` | [Poses](poses/123.png) · [Measurements](poses/123.json) |
+| [133](../rigged/133.glb) | 1.2077 m | 15,882 | 38 | `action_133_scoop` | [Poses](poses/133.png) · [Measurements](poses/133.json) |
+| [143](../rigged/143.glb) | 1.2963 m | 16,808 | 53 | `action_143_climb` | [Poses](poses/143.png) · [Measurements](poses/143.json) |
+
+Each rig carries `idle-loop`, `walk-loop`, `run-loop`, `turn` and the listed action, keyed at 30 fps. Locomotion is in place. The hips turn a quarter circle. The two materials use vertex colours and UVs. Connected pieces of metal each follow a single bone.
+
+- **113** turns into the wind. The hood follows the head, with extra motion in the ears. Both cape wings lift over the sleeves. The harness rides the centre of the cape, with two mitten controls under the front point. A separate rear control keeps the back clear of the legs.
+- **123** leans forwards with the boots off the ground in the saddle pose. The two shirt panels fold separately from the jacket and the rear vent stays open. A spherical pommel gauge of radius 35 mm follows the seat marker, 220 mm forwards and 170 mm above it. The closest point on the set of closures was 20.25 mm clear of this sphere across all 65 action frames. This is a proposed fit. A real mount and saddle still need checking.
+- **133** scoops the front hem with both hands. Two corner controls gather the fabric to the fingers through the lift, while the middle hangs from four linked bones. The rear panel has its own control. The closest finger vertex on each hand stayed 1.40–2.97 mm from the front apron through frames 17–47. There were no finger intersections with it in any of the 65 action frames. The sling is empty. The clip has no simulated load or moving fruit.
+- **143** turns under the hood and lifts the left boot about 207 mm. The split coat and sash follow the bent knee. The rear cape point trails behind. The test checks the boots against this cape without a physical stair.
+
+### Run from the wardrobe studio
+
+```sh
+"$BLENDER" -t 1 -b --factory-startup --disable-autoexec --python-exit-code 1 -P src/finish_elf.py -- 113 123 133 143
+"$BLENDER" -t 1 -b --factory-startup --disable-autoexec --python-exit-code 1 -P src/finish_elf.py -- --check-contacts
+"$BLENDER" -t 1 -b --factory-startup --disable-autoexec --python-exit-code 1 -P src/review_export.py -- --fast 113 123 133 143
+python3 src/validate_rig.py rigged/113.glb rigged/123.glb rigged/133.glb rigged/143.glb
+"$GODOT" --headless --script "$PWD/rig_smoke.gd" -- "$PWD/rigged"
+```
+
+All four files passed the Python validator and the Godot 4.8 smoke test. The `--check-contacts` pass reloaded the exports, checked both gauges above and tested the two capes against the sleeves, trousers, coat panels, plaits and any loose shirttails on every integer frame of all five clips. Those pairs were clear. The sash on 143 overlaps the coat where it wraps around the waist.
+
+All four static sheets and four exported pose sheets were visually inspected. The inspection caught a sleeve through the rain cape, a folded front point on the school cape and a drifting apron grip. The new cape weights, clearance for the plaits and two apron corner controls address those issues. The final sheets showed no obvious tearing or anatomy faults. The static sheets used 4–6 samples. The pose sheets for 113 and 143 used `--fast`, 123 used four samples and 133 used three. The run view for 123 uses frame 4. A fresh run of the shared review now selects frame 7.
+
+The pose review reloads each GLB in Blender 5.3.1 and measures named pairs every second frame, plus the selected view and final frame of each clip. Each sheet shows idle, walk, run, turn and the same action frame from three directions. The review uses triangle intersections. It does not measure penetration depth or cover every pair of layers. Hair overlaps the ear roots where it frames the face. The hoods, braids and hanging cloth have baked motion. No live cloth, weather or game-client integration was tested.
