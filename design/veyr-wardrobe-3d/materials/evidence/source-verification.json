@@ -1,7 +1,9 @@
 {
   "branch": "design/veyr-kit-1.5.1",
-  "source_commit": "a0999c0f96ff1ae839328c1ffc516226411928c6",
+  "source_commit": "a527eb59a1f20931c5162cef632947266a5c768e",
+  "registry_sha256": "a02cb4ed919556bc8925c741ac0c3e5efa7ecc265908a335d0d4ceaa0aa5df69",
   "close_matches": 213,
-  "distance_matches": 32,
-  "method": "Compared all 245 material binding SHA-256 values with the corresponding close, 40m and 120m entries in production/quality-status.json of the stated commit."
+  "distance_matches": 38,
+  "surfaces": 8281,
+  "method": "Matched actual GLB files, material bindings and production/quality-status.json by tier, ID, SHA-256 and surface count. Imported the set in Godot headless."
 }
