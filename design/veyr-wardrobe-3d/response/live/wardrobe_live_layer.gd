@@ -26,7 +26,7 @@ func _init(rig: Skeleton3D) -> void:
 ## calibration=true (no garment collision claim).
 func add_chain(anchor: StringName, names: PackedStringArray, tip: Vector3,
 		limit_degrees: float, frequency_hz: float, clearance: Callable,
-		calibration := false) -> bool:
+		calibration := false, material_profile: Dictionary = {}) -> bool:
 	if _started or not is_instance_valid(_rig) or names.is_empty():
 		return false
 	if not tip.is_finite() or tip.length_squared() < 0.000001:
@@ -37,6 +37,22 @@ func add_chain(anchor: StringName, names: PackedStringArray, tip: Vector3,
 		return false
 	if not clearance.is_valid() and not calibration:
 		return false
+	# Optional shared material coefficients. Keep the historical default profile
+	# exactly when none is supplied. These are normalized presentation parameters.
+	var response := {"flexibility": 1.0, "wet_factor": 0.6, "dry_damping": 0.85, "wet_damping": 1.1}
+	if not material_profile.is_empty():
+		for field in ["flexibility", "absorbency", "damping"]:
+			if not material_profile.has(field):
+				return false
+			var coefficient: Variant = material_profile[field]
+			if not (coefficient is float or coefficient is int) or not is_finite(float(coefficient)) or float(coefficient) < 0.0 or float(coefficient) > 1.0:
+				return false
+		if float(material_profile.flexibility) <= 0.0:
+			return false
+		response.flexibility = float(material_profile.flexibility)
+		response.wet_factor = 1.0 - 0.5 * float(material_profile.absorbency)
+		response.dry_damping = lerpf(0.55, 1.05, float(material_profile.damping))
+		response.wet_damping = response.dry_damping + 0.35 * float(material_profile.absorbency)
 	var parent := _rig.find_bone(anchor)
 	if parent < 0:
 		return false
@@ -61,7 +77,7 @@ func add_chain(anchor: StringName, names: PackedStringArray, tip: Vector3,
 		"names": names.duplicate(), "tip": tip.normalized(),
 		"limit": deg_to_rad(limit_degrees) / names.size(),
 		"omega": TAU * frequency_hz, "joints": joints, "guard": clearance,
-		"calibration": calibration})
+		"calibration": calibration, "response": response})
 	return true
 
 ## Restore the last unmodified pose before the animator evaluates a new frame.
@@ -130,8 +146,9 @@ func end_pose(delta: float, air_world: Vector3, actor_velocity: Vector3,
 		var target := Vector3.ZERO
 		if cross.length_squared() > 0.00000001:
 			target = cross.normalized() * float(chain.limit) * tanh(cross.length() / 3.0)
+		target *= float(chain.response.flexibility)
 		if wet:
-			target *= 0.6
+			target *= float(chain.response.wet_factor)
 		for i in chain.joints.size():
 			var j: Dictionary = chain.joints[i]
 			if frozen:
@@ -139,7 +156,7 @@ func end_pose(delta: float, air_world: Vector3, actor_velocity: Vector3,
 			else:
 				var omega: float = float(chain.omega) / (1.0 + i * 0.25)
 				for tick in ticks:
-					_integrate(j, target, omega, 1.1 if wet else 0.85, chain.limit)
+					_integrate(j, target, omega, float(chain.response.wet_damping) if wet else float(chain.response.dry_damping), chain.limit)
 		_apply_guarded(chain, strength)
 	# A later chain may interfere with an earlier chain's guard. Check the
 	# combined result; if it fails, discard all additive changes for this pose.
