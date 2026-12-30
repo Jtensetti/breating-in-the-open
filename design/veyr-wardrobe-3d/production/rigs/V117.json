@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V117",
+    "errors": [],
+    "warnings": [],
+    "joints": 56,
+    "weighted_joints": 44,
+    "meshes": 41,
+    "vertices": 17023,
+    "clips": {
+      "action_V117_scan": {
+        "seconds": 2.133,
+        "deform_m": 1.0673,
+        "shift_m": 1.1898
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0276,
+        "shift_m": 0.0491
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4554,
+        "shift_m": 0.4174
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1197,
+        "shift_m": 0.5539,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.3085,
+        "shift_m": 0.2788
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V117.png": "655dcc55e5069422e406399a00024f323cf29cc34c8f9908bdba10c67318df2d",
+    "production/poses/V117.json": "1884851167cff4ca930193428f8b955ad240eded1a2b5cb448af87731a322b42",
+    "rigged/V117.glb": "dcd7ab47647b955d1d64ca6f0e1a5ab2e530e46abd08d3c53cfabf06581f3e81"
+  },
+  "godot": "V117.glb  56 bones  41 meshes  action_V117_scan 146°, idle-loop 7° loop, run-loop 38° loop, turn 90°, walk-loop 28° loop"
+}

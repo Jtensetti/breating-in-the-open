@@ -247,6 +247,7 @@ def main():
                '[Knytling women variations](knyt-women.md) · '
                '[Pipe, procession, ice and pivot](knyt-trade-motion.md) · '
                '[Knytling trades](knyt-trade.md) · '
+               '[Forest guardians in motion](horn-garden-motion.md) · '
                '[Hornfolk garden workers](horn-garden.md) · '
                '[Foxfolk women variations](fox-womenswear.md) · '
                '[Bearfolk men variations in motion](bear-variations-motion.md) · '

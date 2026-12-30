@@ -1,0 +1,35 @@
+{
+  "id": "V317",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "b86d4f5a6a34de7c6f5b9bf90a4604d73430e0a1bbd6460f3dfe4765925be43c",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/V317.json",
+    "pairs": [
+      "turned fold / hand",
+      "turned fold / sleeve",
+      "turned fold / Rust placket",
+      "turned fold / Placket stitch",
+      "turned fold / Front buckles",
+      "turned fold / leg",
+      "turned fold / shoe",
+      "hand / Fluted skirt",
+      "hand / Hanging ties",
+      "Fluted skirt / shoe",
+      "Fluted skirt / leg",
+      "Heavy plait / Bodice",
+      "Heavy plait / Geometric sash",
+      "Left shoe / Right shoe",
+      "hand / antler",
+      "turned fold / Bodice",
+      "Rust placket / leg",
+      "Left turned fold / Seedbed",
+      "Left hand / Seedbed",
+      "Fluted skirt / Seedbed",
+      "Left shoe / Seedbed"
+    ],
+    "notes": "horn-garden-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}
