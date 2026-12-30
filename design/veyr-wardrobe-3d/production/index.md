@@ -1,15 +1,15 @@
 # Production register
 
-**95 of 213** base models verified · **29** rigged · **29** passed all motion and engine checks
+**99 of 213** base models verified · **29** rigged · **29** passed all motion and engine checks
 
-[Procedure](README.md) · [Physics and materials](../MECHANICS.md) · [Foxfolk women variations](fox-womenswear.md) · [Foxfolk women in motion](fox-women-motion.md) · [Foxfolk men](fox-men.md) · [Foxfolk variations](fox-variations.md) · [Bearfolk children in motion](bear-cub-motion.md) · [Bearfolk children](bear-cubs.md) · [Bearfolk men](bear-men.md) · [Cold store worker](V108-motion.md) · [Bearfolk motions](bear-motion.md) · [Elven children](elf-children.md) · [Fox cubs in motion](cub-motion.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Rider, founder and singer](rider-founder-singer.md) · [From the stable to the shaft](stable-to-shaft.md) · [Winter and water](winter-and-water.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
+[Procedure](README.md) · [Physics and materials](../MECHANICS.md) · [Foxfolk women variations](fox-womenswear.md) · [Bearfolk men variations](bear-variations.md) · [Foxfolk women in motion](fox-women-motion.md) · [Foxfolk men](fox-men.md) · [Foxfolk variations](fox-variations.md) · [Bearfolk children in motion](bear-cub-motion.md) · [Bearfolk children](bear-cubs.md) · [Bearfolk men](bear-men.md) · [Cold store worker](V108-motion.md) · [Bearfolk motions](bear-motion.md) · [Elven children](elf-children.md) · [Fox cubs in motion](cub-motion.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Rider, founder and singer](rider-founder-singer.md) · [From the stable to the shaft](stable-to-shaft.md) · [Winter and water](winter-and-water.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
 
 | Faction | Verified bases | Total plates | Finished |
 | --- | ---: | ---: | ---: |
-| Skeld Watch | 25 | 56 | 8 |
-| Stormkin | 23 | 51 | 7 |
-| Hearthbound | 24 | 53 | 7 |
-| Merefolk | 23 | 53 | 7 |
+| Skeld Watch | 26 | 56 | 8 |
+| Stormkin | 24 | 51 | 7 |
+| Hearthbound | 25 | 53 | 7 |
+| Merefolk | 24 | 53 | 7 |
 
 ## Next group
 
@@ -19,6 +19,10 @@
 
 | Design | People | Faction | Files | Triangles | Finished stages |
 | --- | --- | --- | --- | ---: | --- |
+| [V416 · Grain King on the Quay](../../veyr-wardrobe/plates/V416.md) | Bearfolk | Merefolk | [Blender](../blend/V416.blend) · [GLB](../glb/V416.glb) · [Views](../renders/V416.png) | 17,244 | base done |
+| [V316 · The Master Pleater](../../veyr-wardrobe/plates/V316.md) | Bearfolk | Hearthbound | [Blender](../blend/V316.blend) · [GLB](../glb/V316.glb) · [Views](../renders/V316.png) | 13,588 | base done |
+| [V216 · The Golden Hoof](../../veyr-wardrobe/plates/V216.md) | Bearfolk | Stormkin | [Blender](../blend/V216.blend) · [GLB](../glb/V216.glb) · [Views](../renders/V216.png) | 17,712 | base done |
+| [V116 · The Gatekeeper at the Pass](../../veyr-wardrobe/plates/V116.md) | Bearfolk | Skeld Watch | [Blender](../blend/V116.blend) · [GLB](../glb/V116.glb) · [Views](../renders/V116.png) | 14,754 | base done |
 | [V407 · Host of the Winter Regatta](../../veyr-wardrobe/plates/V407.md) | Foxfolk | Merefolk | [Blender](../blend/V407.blend) · [GLB](../glb/V407.glb) · [Views](../renders/V407.png) | 17,676 | base done |
 | [V307 · The Memory Weaver at Her Loom](../../veyr-wardrobe/plates/V307.md) | Foxfolk | Hearthbound | [Blender](../blend/V307.blend) · [GLB](../glb/V307.glb) · [Views](../renders/V307.png) | 17,166 | base done |
 | [V107 · The Shortcut through the Tunnel](../../veyr-wardrobe/plates/V107.md) | Foxfolk | Skeld Watch | [Blender](../blend/V107.blend) · [GLB](../glb/V107.glb) · [Views](../renders/V107.png) | 17,350 | base done |
@@ -195,10 +199,6 @@
 - [V114 · The Lookout](../../veyr-wardrobe/plates/V114.md)
 - [V314 · The Chimney Sweep on His Way Home](../../veyr-wardrobe/plates/V314.md)
 - [V414 · Honorary Admiral of the Fleet](../../veyr-wardrobe/plates/V414.md)
-- [V116 · The Gatekeeper at the Pass](../../veyr-wardrobe/plates/V116.md)
-- [V216 · The Golden Hoof](../../veyr-wardrobe/plates/V216.md)
-- [V316 · The Master Pleater](../../veyr-wardrobe/plates/V316.md)
-- [V416 · Grain King on the Quay](../../veyr-wardrobe/plates/V416.md)
 - [V117 · The Mycelium Seeker](../../veyr-wardrobe/plates/V117.md)
 - [V217 · The Green Guest](../../veyr-wardrobe/plates/V217.md)
 - [V317 · She Who Opens the Cones](../../veyr-wardrobe/plates/V317.md)
