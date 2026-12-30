@@ -1,0 +1,13 @@
+{
+  "id": "V306",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "e92976b50cc960783341fe962076899662e978378d7e694d2839c80f6d8a32e9",
+  "evidence": {
+    "smoke": "V306.glb  52 bones  41 meshes  action_V306_gate_steps 100°, idle-loop 10° loop, run-loop 52° loop, turn 89°, walk-loop 29° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/V306.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

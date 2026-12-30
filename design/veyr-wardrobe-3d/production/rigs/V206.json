@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V206",
+    "errors": [],
+    "warnings": [],
+    "joints": 52,
+    "weighted_joints": 51,
+    "meshes": 43,
+    "vertices": 15936,
+    "clips": {
+      "action_V206_rider_turn": {
+        "seconds": 2.133,
+        "deform_m": 0.3803,
+        "shift_m": 1.5314
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.1428,
+        "shift_m": 0.1679
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.5078,
+        "shift_m": 0.4365
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.3267,
+        "shift_m": 1.0558,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.3179,
+        "shift_m": 0.2526
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V206.png": "881632249b60df896b584a25af56083a9c375ff13cfdc81c789ae6b49d1dd708",
+    "production/poses/V206.json": "cb8c581a773844cb62547d76223f7aae67bbe2f8fd71135ebd74a3e0a209658d",
+    "rigged/V206.glb": "82ebecce7bd648a6bd1d1ac17a3dc852f9864e97053b6cf67ab14a2312626e88"
+  },
+  "godot": "V206.glb  52 bones  43 meshes  action_V206_rider_turn 180°, idle-loop 7° loop, run-loop 48° loop, turn 89°, walk-loop 27° loop"
+}

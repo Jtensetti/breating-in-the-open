@@ -1,0 +1,13 @@
+{
+  "id": "V406",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "34b6e1bc0eed7eab438b1ad17d1190964ca5328c9ed34b0614a1a58a3529e5f0",
+  "evidence": {
+    "smoke": "V406.glb  52 bones  39 meshes  action_V406_final_note 45°, idle-loop 7° loop, run-loop 37° loop, turn 89°, walk-loop 29° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/V406.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

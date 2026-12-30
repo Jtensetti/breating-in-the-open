@@ -251,6 +251,7 @@ def main():
                '[Knytling trades](knyt-trade.md) · '
                '[Forest guardians in motion](horn-garden-motion.md) · '
                '[Hornfolk garden workers](horn-garden.md) · '
+               '[Birdfolk women in motion](bird-women-motion.md) · '
                '[Birdfolk women](bird-women.md) · '
                '[Elven men variations](elf-men.md) · '
                '[Foxfolk women variations](fox-womenswear.md) · '

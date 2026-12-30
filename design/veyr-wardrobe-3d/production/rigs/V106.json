@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V106",
+    "errors": [],
+    "warnings": [],
+    "joints": 45,
+    "weighted_joints": 44,
+    "meshes": 40,
+    "vertices": 17774,
+    "clips": {
+      "action_V106_thermal_scan": {
+        "seconds": 2.133,
+        "deform_m": 0.2131,
+        "shift_m": 0.2321
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.1303,
+        "shift_m": 0.1513
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.3417,
+        "shift_m": 0.3484
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.3088,
+        "shift_m": 0.9512,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1994,
+        "shift_m": 0.2094
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V106.png": "cdccf046a0196eae1d4418d0727530181c0fd9c8f09acb9365722bcc74bec1b9",
+    "production/poses/V106.json": "fbdaaa6262181102754a8d36ad31a984614fced878b18024969d9bf2d8a0cd84",
+    "rigged/V106.glb": "cc26a23eaff10f9eb0844c7f64937ca78ebc4167e4d2ecd94a5c796c8f267db6"
+  },
+  "godot": "V106.glb  45 bones  40 meshes  action_V106_thermal_scan 24°, idle-loop 7° loop, run-loop 38° loop, turn 89°, walk-loop 22° loop"
+}

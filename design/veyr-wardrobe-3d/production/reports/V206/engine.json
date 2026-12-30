@@ -1,0 +1,13 @@
+{
+  "id": "V206",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "82ebecce7bd648a6bd1d1ac17a3dc852f9864e97053b6cf67ab14a2312626e88",
+  "evidence": {
+    "smoke": "V206.glb  52 bones  43 meshes  action_V206_rider_turn 180°, idle-loop 7° loop, run-loop 48° loop, turn 89°, walk-loop 27° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/V206.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}
