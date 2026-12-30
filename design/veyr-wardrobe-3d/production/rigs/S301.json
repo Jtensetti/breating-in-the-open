@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "S301",
+    "errors": [],
+    "warnings": [],
+    "joints": 51,
+    "weighted_joints": 41,
+    "meshes": 36,
+    "vertices": 17897,
+    "clips": {
+      "action_S301_bell_swing": {
+        "seconds": 2.133,
+        "deform_m": 0.4168,
+        "shift_m": 0.4837
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0774,
+        "shift_m": 0.1211
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4104,
+        "shift_m": 0.5187
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1068,
+        "shift_m": 0.8614,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2957,
+        "shift_m": 0.3217
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/S301.png": "3506576e849415b7461e1a1c961acb76430b5de3dcc7be22c0f3dadb2ae74f67",
+    "production/poses/S301.json": "9f6b52ec492712c9d6a66c356aa8eecb2921fc6d304966a41515fd9f538133a7",
+    "rigged/S301.glb": "501507e3de80976ab08ee93201a878e54b88146ba3ea18c6e3b9c6e80e115838"
+  },
+  "godot": "S301.glb  51 bones  36 meshes  action_S301_bell_swing 40°, idle-loop 11° loop, run-loop 48° loop, turn 90°, walk-loop 28° loop"
+}

@@ -290,6 +290,7 @@ def main():
                '[Elven women by the river](elf-river.md) · '
                '[Braking over Haldren](bird-alarm-motion.md) · '
                '[Birdfolk alarm flight](bird-alarm.md) · '
+               '[Summer fittings in motion](elf-summer-motion.md) · '
                '[Elven seasonal studies](elf-summer.md) · '
                '[Hornfolk seed keepers](horn-seeds.md) · '
                '[Foxfolk women variations](fox-womenswear.md) · '

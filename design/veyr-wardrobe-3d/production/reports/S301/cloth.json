@@ -1,0 +1,35 @@
+{
+  "id": "S301",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "501507e3de80976ab08ee93201a878e54b88146ba3ea18c6e3b9c6e80e115838",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/S301.json",
+    "pairs": [
+      "bell / Rosette",
+      "bell / Striped sash",
+      "bell / Slit skirt",
+      "bell / Sash tails",
+      "bell / hand",
+      "bell / leg",
+      "Slit skirt / leg",
+      "Slit skirt / shoe",
+      "hand / Rosette",
+      "hand / Sash tails",
+      "Rosette / Slit skirt",
+      "Silk brush / Striped sash",
+      "Braided hair / Bodice",
+      "Right shoe / Left shoe",
+      "Sash tails / leg",
+      "Sash tails / shoe",
+      "hand / Slit skirt",
+      "hand / leg",
+      "Rosette / leg",
+      "Rosette / Left sleeve",
+      "Silk brush / Bodice"
+    ],
+    "notes": "elf-summer-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "S101",
+    "errors": [],
+    "warnings": [],
+    "joints": 48,
+    "weighted_joints": 38,
+    "meshes": 47,
+    "vertices": 18600,
+    "clips": {
+      "action_S101_line_change": {
+        "seconds": 2.133,
+        "deform_m": 0.5313,
+        "shift_m": 0.5004
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0341,
+        "shift_m": 0.0668
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4044,
+        "shift_m": 0.5414
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2091,
+        "shift_m": 0.7715,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2985,
+        "shift_m": 0.3359
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/S101.png": "c6456ad83a7731a4f8fdf6019f5072bafbfa07b8f9fba7d2ef81cf919505e274",
+    "production/poses/S101.json": "62fae1a191812edb58fd7da256330d248cf5b8705fc7c33a155bcf9b51e420ed",
+    "rigged/S101.glb": "388d715b3caff02b6b0efc22b5c8eaf0664496865ddaa542090c6a4320388dec"
+  },
+  "godot": "S101.glb  48 bones  47 meshes  action_S101_line_change 39°, idle-loop 8° loop, run-loop 48° loop, turn 90°, walk-loop 28° loop"
+}

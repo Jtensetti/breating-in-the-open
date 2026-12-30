@@ -1,0 +1,32 @@
+{
+  "id": "S101",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "388d715b3caff02b6b0efc22b5c8eaf0664496865ddaa542090c6a4320388dec",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/S101.json",
+    "pairs": [
+      "Left gathered cuff / Hinge",
+      "Left gathered cuff / Upper casing",
+      "Left gathered cuff / Forearm casing",
+      "Left gathered cuff / Shoulder cup",
+      "gathered cuff / Bodice",
+      "Right inner pad / Right outer pad",
+      "Left inner pad / Left outer pad",
+      "Left inner pad / Right inner pad",
+      "Guide light / Nape drop",
+      "Guide light / Bodice",
+      "Left hand / leg",
+      "Left shoe / Right shoe",
+      "Left yellow tabs / Hinge",
+      "Left gathered cuff / Mechanical root",
+      "Left gathered cuff / Left sleeve",
+      "Right gathered cuff / Right sleeve",
+      "Left yellow tabs / Upper casing",
+      "Left hand / Right hand"
+    ],
+    "notes": "elf-summer-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

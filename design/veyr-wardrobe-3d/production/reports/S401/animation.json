@@ -1,0 +1,60 @@
+{
+  "id": "S401",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "e8caafdcd2c58caa686c06cfaa01f6bf20a7a31ae7f1aa4d3bdf49b93a2d8efb",
+  "evidence": {
+    "clips": {
+      "action_S401_pearl_turn": {
+        "seconds": 2.133,
+        "deform_m": 0.2801,
+        "shift_m": 0.8876
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.1618,
+        "shift_m": 0.163
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4113,
+        "shift_m": 0.5237
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2748,
+        "shift_m": 0.8091,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2992,
+        "shift_m": 0.3248
+      }
+    },
+    "action": "action_S401_pearl_turn",
+    "frame": 24,
+    "lowest_sole_m": {
+      "idle-loop": [
+        0.0,
+        0.0
+      ],
+      "walk-loop": [
+        0.0,
+        0.0
+      ],
+      "run-loop": [
+        0.0,
+        0.00217
+      ],
+      "turn": [
+        -0.0,
+        0.0
+      ],
+      "action_S401_pearl_turn": [
+        -0.0,
+        0.0
+      ]
+    }
+  }
+}
