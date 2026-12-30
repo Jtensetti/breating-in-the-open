@@ -1,0 +1,36 @@
+{
+  "id": "V322",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "8f0d6aec7547f878a541414be192dcad35dea103a44d6ce00c30b7af95040c2b",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/V322.json",
+    "pairs": [
+      "antler / sleeve",
+      "antler / hand",
+      "hand / leg",
+      "Left shoe / Right shoe",
+      "Left hand / Right hand",
+      "Woven rim / leg",
+      "Woven rim / hand",
+      "Upper bindings / leg",
+      "Upper bindings / hand",
+      "Upright rods / leg",
+      "Upright rods / hand",
+      "Between ribs / leg",
+      "Between ribs / hand",
+      "Cross lashings / leg",
+      "Cross lashings / hand",
+      "Petal apron / leg",
+      "Petal apron / hand",
+      "Petal piping / leg",
+      "Petal piping / hand",
+      "Woven rim / shoe",
+      "Flowered wrap / hand",
+      "Petal apron / sleeve"
+    ],
+    "notes": "horn-seeds-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

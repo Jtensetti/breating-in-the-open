@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V122",
+    "errors": [],
+    "warnings": [],
+    "joints": 57,
+    "weighted_joints": 45,
+    "meshes": 46,
+    "vertices": 16547,
+    "clips": {
+      "action_V122_step": {
+        "seconds": 2.133,
+        "deform_m": 0.3952,
+        "shift_m": 0.4776
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0347,
+        "shift_m": 0.0498
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.3859,
+        "shift_m": 0.3975
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1271,
+        "shift_m": 0.6525,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.275,
+        "shift_m": 0.2685
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V122.png": "53487fd561ba0808e609810780cdc0d3222762a5d74ded2f9deb59693e38acf2",
+    "production/poses/V122.json": "901180646098782a2408726dd88fa58a9fdc463f899a622168a75348b3c08f0f",
+    "rigged/V122.glb": "2d23e0691426b4ef7b314fd439b2f82be5ee7cba69eff1b49bdcb863da9e2d08"
+  },
+  "godot": "V122.glb  57 bones  46 meshes  action_V122_step 73°, idle-loop 7° loop, run-loop 38° loop, turn 90°, walk-loop 27° loop"
+}

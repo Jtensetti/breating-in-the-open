@@ -292,6 +292,7 @@ def main():
                '[Birdfolk alarm flight](bird-alarm.md) · '
                '[Summer fittings in motion](elf-summer-motion.md) · '
                '[Elven seasonal studies](elf-summer.md) · '
+               '[Seed keepers in motion](horn-seeds-motion.md) · '
                '[Hornfolk seed keepers](horn-seeds.md) · '
                '[Foxfolk women variations](fox-womenswear.md) · '
                '[Bearfolk men variations in motion](bear-variations-motion.md) · '
