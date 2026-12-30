@@ -1,6 +1,6 @@
 # Wardrobe production
 
-[Current register and next group](index.md) · [Elves and Knytlings](comparisons.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Orchard children](orchard-children.md) · [Three wing fittings](flight-studies.md) · [Orchard men](loft-men.md) · [Dry Nave children](nave-children.md) · [Rookery children](rook-children.md) · [Young Hornfolk](crag-children.md) · [Harbour children](harbour-children.md) · [Rider, founder and singer](rider-founder-singer.md) · [From the stable to the shaft](stable-to-shaft.md) · [Winter and water](winter-and-water.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Verified assets](status.json) · [Illustrated sources](../../veyr-wardrobe/index.md) · [Finishing brief](HANDOFF.md) · [Rig validator controls](validator-check.md)
+[Current register and next group](index.md) · [Elves and Knytlings](comparisons.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Orchard children](orchard-children.md) · [Three wing fittings](flight-studies.md) · [Orchard men](loft-men.md) · [Dry Nave masks](nave-court.md) · [Dry Nave children](nave-children.md) · [Rookery children](rook-children.md) · [Young Hornfolk](crag-children.md) · [Harbour children](harbour-children.md) · [Rider, founder and singer](rider-founder-singer.md) · [From the stable to the shaft](stable-to-shaft.md) · [Winter and water](winter-and-water.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Verified assets](status.json) · [Illustrated sources](../../veyr-wardrobe/index.md) · [Finishing brief](HANDOFF.md) · [Rig validator controls](validator-check.md)
 
 Work from the current tip of `design/veyr-kit-1.5.1` in `Jtensetti/breating-in-the-open`. Keep source plates, high-detail studies and playable project files separate. The original eight figures remain the reference cast for the linked display case. New releases go in the same model directories and the [production register](index.md).
 
@@ -41,6 +41,7 @@ The selected checks use saved Blender meshes. Run a focused check with the same 
 | 613, 623, 633, 643 | Wing and tail clearances, fastenings and web contact | [Fittings](rook-checks.json) |
 | V103, V203, V403 | Paired wing excursions and tailoring | [Fittings](flight-checks.json) · [Membranes](flight-film-checks.json) · [Godot](flight-godot.json) |
 | V111, V211, V311, V411 | Wing travel and garment fastenings | [Fittings](loft-checks.json) · [Membranes](loft-film-checks.json) · [Godot](loft-godot.json) |
+| V104, V204, V404 | Mask sightlines, tailoring and import | [Fittings](court-checks.json) · [Godot](court-godot.json) |
 | 513, 523, 533, 543 | Horn clearance at 27 head poses per child, fastenings and pouch gauge | [Fittings](crag-checks.json) |
 | 313, 323, 333, 343 | Slot contacts, rigid wing arcs, material alpha | [Fittings](orchard-checks.json) · [Membranes](young-wings-checks.json) · [Godot](young-wings-godot.json) |
 | 322, 332, 342 | Wing surface separation, opaque veins, exported and imported alpha | [Membranes](airmen-checks.json) · [Godot import](airmen-godot.json) |
@@ -67,7 +68,7 @@ Use `python3 production/register_rig.py 712` after rendering actual exported cli
 
 ### Ground contact across the entire mesh
 
-[Ground measurements](ground.json) cover the first 154 reviewed GLBs. [The sampler](../src/check_ground.py) re-imports the clips in Blender, evaluates all bound meshes at every other frame plus each endpoint and records the lowest point of each clip in millimetres. This includes shoes, brush tips, hems and rigid fittings. A negative value means a vertex fell below the studio floor. An airborne frame can have a positive minimum. The lowest sample alone cannot prove foot planting or exclude sliding.
+[Ground measurements](ground.json) cover the first 175 reviewed GLBs. [The sampler](../src/check_ground.py) re-imports the clips in Blender, evaluates all bound meshes at every other frame plus each endpoint and records the lowest point of each clip in millimetres. This includes shoes, brush tips, hems and rigid fittings. A negative value means a vertex fell below the studio floor. An airborne frame can have a positive minimum. The lowest sample alone cannot prove foot planting or exclude sliding.
 
 ```sh
 blender -t 1 -b --factory-startup --disable-autoexec --python-exit-code 1 -P src/check_ground.py -- --json /tmp/wardrobe-ground.json
