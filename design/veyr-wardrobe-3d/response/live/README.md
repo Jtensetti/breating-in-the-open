@@ -120,3 +120,7 @@ source layout were retained; no plugin installer or external code was run.
 ## 341 membrane fit
 
 [The individually fitted 341 near-pair controller](wing-341-fit.md) adds signed wind/carrier response, wet attenuation and frozen/thaw behavior with a tighter three-degree chain budget, hash-bound to the actual imported adult Merefolk Wingfolk close rig. The 25 fitted skin-weighted point-pair guards, four active traces of 809 paired poses and all 70 selected mesh pairs per pose yield zero sampled crossings; the lifecycle test runs 23,533 checks, zero failures, and exercises forced guard rejection. Shoulder fall, wrap, sash, hair, feelers, material/weather rendering, live distance tiers and hardware remain separate tasks; no full live verdict is added.
+
+## 342 combined cape, sash and membrane fit
+
+[The 342 courier controller](courier-342-fit.md) tests four membranes and the embroidered cape and sash at the same time. It preserves an actual failed point-only reverse-wind trace (two new cape/sleeve intersections) and adds an exact skin-weighted local triangle patch. The three final traces have zero *newly intersecting named pairs* in 415,017 sampled pair/pose tests. Baseline sleeve/coat/hair and attachment contacts remain visible in the evidence. No whole-character live approval.

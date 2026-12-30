@@ -41,6 +41,9 @@ Distance meshes are separate from the individual high-detail Blender studies and
 | [333 · On the Way to the Harvest Festival](333.md) | 17,821 | 4,925 | 900 | [Acceptance](../production/lod/333.json) |
 | [341 · At the Turn of the Tide](341.md) | 17,860 | 4,807 | 886 | [Acceptance](../production/lod/341.json) |
 | [342 · The Lyrhaven Courier](342.md) | 17,558 | 4,205 | 884 | [Acceptance](../production/lod/342.json) |
+| [343 · First Spring Rain](343.md) | 17,822 | 4,863 | 890 | [Acceptance](../production/lod/343.json) |
+| [411 · The Pass Guard](411.md) | 17,652 | 4,916 | 894 | [Acceptance](../production/lod/411.json) |
+| [412 · The Rope Maker](412.md) | 12,318 | 4,491 | 890 | [Acceptance](../production/lod/412.json) |
 | [V121 · Signal Light Operator](V121.md) | 16,993 | 4,606 | 883 | [Acceptance](../production/lod/V121.json) |
 
 The per-plate pages document the actual fitted geometry, authoring source, visually reviewed render, projection comparison, five imported animation clips, checksums and measured engine checks. The [standalone Godot preview](preview_lod.gd) implements hysteresis and animation-time continuity; the [nine-character preview reset regression](evidence/preview-reset-regression.json) checks clip selection and 16 switches per character. Headless checks do not establish rendered crowd performance. Live collision-aware secondary motion, physical response and mixed-crowd profiling remain separate gates.

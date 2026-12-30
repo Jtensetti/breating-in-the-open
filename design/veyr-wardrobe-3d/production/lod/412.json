@@ -1,0 +1,32 @@
+{
+  "id": "412",
+  "close_sha256": "1cab534d84f6eae1e8c0b04e08d924a71b316994330d304536c77184025a61d6",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "b76b0dcf1dade059e322a577b5b465e34da1210c7d7bbb21d2b3a79f8cb046ec",
+      "triangles": 4491,
+      "bytes": 637296
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "8d61cdd6c23e39a057ab0b20e464dcabcada99ee36606e1f8704caa6cc0fed5d",
+      "triangles": 890,
+      "bytes": 318616
+    }
+  },
+  "validation": "lod/evidence/412-validation.json",
+  "silhouette": "lod/evidence/412-silhouettes.json",
+  "render": "lod/evidence/412-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/412-motion.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "switch_measurements": "lod/evidence/412-switch.json",
+  "scope": "Standalone individually fitted adult Skeld Watch Rope Maker distance cuts with open orange jerkin, rigid pale carved face mask and cyan lens openings, individually skin-bound low-spoke bare arms, side pocket, crossed Y-back/front braces and closely tucked cowl. Seven enlarged pose/view samples, 28 geometric silhouettes, 15 selected contact pairs across 227 actual exported frames and 454 head-forward lens-to-cowl rays per tier (zero overlaps or occluded rays); exact 555 animation channels and 37 joints, 16 Godot 4.8 switches. Far fingers, gold-fleck skin detail, cloth creases and calf fittings simplified; no whole-body continuous collision, live cloth/weather simulation, player camera visibility or mixed crowd rendering performance claim.",
+  "evidence_sha256": {
+    "lod/evidence/412-validation.json": "d5170e4019666bb9fd6d5fe4c9947cbf132cb489e80778a786e67b598b2ec604",
+    "lod/evidence/412-silhouettes.json": "066884bd0903935e2954a53e15a34234898c4a4c1a5ba5477bb7d6890668f0c6",
+    "lod/evidence/412-silhouettes.jpg": "35d4e1e37e970a17ef94ae66ba3f76f7e89787545adfb0a3c10df9adeab36810",
+    "lod/evidence/412-motion.json": "3660f779422b8405536c0f9fd77daf62db2d68c842b4298dfcf36c6d2e682e72",
+    "lod/evidence/412-switch.json": "5574dfca45eb42b386cfefb37ae5cb7bc22a051a3d45633d2f47419b0d4fd9cc"
+  }
+}

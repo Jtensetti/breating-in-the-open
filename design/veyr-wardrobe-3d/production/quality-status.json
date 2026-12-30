@@ -35,15 +35,12 @@
   "calibrated_one_chain": 213,
   "close_budget_count": 213,
   "additive_calibrated_count": 213,
-  "distance_pair_count": 36,
+  "distance_pair_count": 39,
   "live_collision_count": 0,
   "crowd_verified_count": 0,
   "pending": {
     "close_over_budget": [],
     "distance_missing_or_unaccepted": [
-      "343",
-      "411",
-      "412",
       "413",
       "421",
       "422",
@@ -3703,7 +3700,44 @@
         ],
         "within_budget": true
       },
-      "distance": {},
+      "distance": {
+        "40m": {
+          "sha256": "b513c500781bfe12d08322aa0f26c3d02b83ae3434f6cb195baa49a0c6e229c8",
+          "bytes": 926976,
+          "triangles": 4863,
+          "vertices": 6145,
+          "surfaces": 5,
+          "materials": 2,
+          "joints": 57,
+          "clips": [
+            "action_343_spring_hop",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        },
+        "120m": {
+          "sha256": "680690066002010f042942b1b6606d90869f9101347bf60e2a89d2b78a3cd969",
+          "bytes": 569624,
+          "triangles": 890,
+          "vertices": 1198,
+          "surfaces": 5,
+          "materials": 2,
+          "joints": 57,
+          "clips": [
+            "action_343_spring_hop",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        }
+      },
       "one_chain_calibration": {
         "chain": [
           "hem_0",
@@ -3748,7 +3782,44 @@
         ],
         "within_budget": true
       },
-      "distance": {},
+      "distance": {
+        "40m": {
+          "sha256": "7f2f0f9523d91b64bcab96d4d02779f34c4dc50d1e7ddbd445da734ff4212e17",
+          "bytes": 737832,
+          "triangles": 4916,
+          "vertices": 6582,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 42,
+          "clips": [
+            "action_411_bench",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        },
+        "120m": {
+          "sha256": "aa519e3b3668dc3a17afb05d3f4b21f74bdbaa2380f132e9d085a38d67d0311e",
+          "bytes": 360528,
+          "triangles": 894,
+          "vertices": 1389,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 42,
+          "clips": [
+            "action_411_bench",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        }
+      },
       "one_chain_calibration": {
         "chain": [
           "panel.L"
@@ -3791,7 +3862,44 @@
         ],
         "within_budget": true
       },
-      "distance": {},
+      "distance": {
+        "40m": {
+          "sha256": "b76b0dcf1dade059e322a577b5b465e34da1210c7d7bbb21d2b3a79f8cb046ec",
+          "bytes": 637296,
+          "triangles": 4491,
+          "vertices": 5593,
+          "surfaces": 2,
+          "materials": 2,
+          "joints": 37,
+          "clips": [
+            "action_412_pull",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        },
+        "120m": {
+          "sha256": "8d61cdd6c23e39a057ab0b20e464dcabcada99ee36606e1f8704caa6cc0fed5d",
+          "bytes": 318616,
+          "triangles": 890,
+          "vertices": 1225,
+          "surfaces": 2,
+          "materials": 2,
+          "joints": 37,
+          "clips": [
+            "action_412_pull",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        }
+      },
       "one_chain_calibration": {
         "chain": [
           "nape"
