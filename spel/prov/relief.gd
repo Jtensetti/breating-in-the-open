@@ -23,6 +23,36 @@ func streamed(mask: int) -> bool:
 				return true
 	return false
 
+# Look for a rig's real local origin, rather than the terrain tile under it.
+func shore_mesh(at: Vector2, bridge: bool) -> bool:
+	for mesh in game.varld.find_children("*","MeshInstance3D",true,false):
+		if (mesh.layers & (1 << 16)) == 0 or mesh.material_override != game.varld.mark_mat:
+			continue
+		var m: Vector3 = mesh.global_position
+		if Vector2(m.x,m.z).distance_to(at) > 0.05: continue
+		var size: Vector3 = mesh.get_aabb().size
+		if bridge:
+			return absf(size.x - 26.) < 0.05 and absf(size.z - 5.6) < 0.05
+		return size.y > 1. and absf(m.y - game.varld.survey_floor(at.x,at.y)) < 0.05
+	return false
+
+func check_work_routes(view) -> void:
+	var aims := [Vector2(-41,-151), Vector2(-80,107), Vector2(-8,209), Vector2(-74,-125)]
+	for n in aims.size():
+		view.travel(0,n)
+		var pin: Vector2 = view.sheet.pins[n][1]
+		var f := pin.normalized()
+		var at: Vector2 = pin + f*aims[n].x + Vector2(-f.y,f.x)*aims[n].y
+		var eye: float = view.eye_height(at)
+		game.kam.position = Vector3(at.x,eye,at.y)
+		var until := Time.get_ticks_msec()+16000
+		while Time.get_ticks_msec()<until and not shore_mesh(at,n==3):
+			await get_tree().create_timer(0.1).timeout
+		check(shore_mesh(at,n==3), "Harbour geometry missing at %s"%at)
+		if n==3:
+			check(game.varld.hojd(at.x,at.y) < -2. and absf(eye-4.05)<0.02, "Survey lost the deck over the channel")
+		print("Harbour stop ", n, " at ", at, " eye ",eye)
+
 func _ready() -> void:
 	add_child(game)
 	await get_tree().process_frame
@@ -61,6 +91,7 @@ func _ready() -> void:
 	check(view.distant and view.sheet.pins.size()==20, "Outer stops missing")
 	press(KEY_G)
 	check(view.walking, "Eye level did not open")
+	await check_work_routes(view)
 	for n in 20:
 		for level in 3:
 			view.travel(level,n)

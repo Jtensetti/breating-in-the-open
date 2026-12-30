@@ -1,9 +1,12 @@
 //! The wind trains of the High Drift. Index outlines, never meshes or actors.
 //! The same top triangles drive the rendered silhouette, footing and normals.
+mod landing;
 use super::reach;
 use crate::brus::{hash, mjuk};
 use crate::varld::{HALF_WORLD, Hinder, LOCAL_HALF};
 use glam::{Vec2, Vec3, vec2, vec3};
+use landing::ARRIVAL;
+pub use landing::{Exposure, Landing};
 use std::collections::HashMap;
 use std::f32::consts::TAU;
 use std::sync::OnceLock;
@@ -196,7 +199,9 @@ impl Isle {
         (normal, normal.dot(a))
     }
 
-    fn deck(self, q: Vec2) -> Option<(f32, Vec3)> {
+    /// World height and normal at a local XZ offset. Keep small samples in
+    /// island space to avoid losing centimetres at the edge of the chart.
+    pub fn deck(self, q: Vec2) -> Option<(f32, Vec3)> {
         let j = Self::sector(q);
         let a = self.outline(j);
         let b = self.outline(j + 1);
@@ -340,7 +345,7 @@ fn nearby(pos: Vec2, margin: f32) -> Option<(Isle, Vec2)> {
 
 /// Windward arrival facing the ridge, with the upper silhouette in view.
 pub fn approach(p: Vec2) -> Vec2 {
-    nearby(p, 0.).map_or(p, |(o, _)| o.centre + o.wind * (o.radius * 0.48))
+    nearby(p, 0.).map_or(p, |(o, _)| o.centre + o.local(ARRIVAL))
 }
 
 pub fn bearing(p: Vec2) -> Vec2 {
@@ -389,6 +394,7 @@ pub fn obstacle(p: Vec3, r: f32, height: f32) -> Option<Hinder> {
 
 #[cfg(test)]
 mod tests {
+    use super::landing::BASIN;
     use super::*;
     fn terrain(o: Isle, p: Vec2) -> (f32, Vec3) {
         o.deck((o.wind * p.x + o.wind.perp() * p.y) * o.radius)
@@ -459,24 +465,33 @@ mod tests {
         }
     }
 
+    fn low_way(o: Isle) -> Vec<Vec2> {
+        if let Some(landing) = o.landing() {
+            return landing.points.to_vec();
+        }
+        [
+            ARRIVAL,
+            vec2(0.34, -0.25),
+            vec2(0.11, -0.39),
+            vec2(-0.17, -0.27),
+            BASIN,
+        ]
+        .map(|q| o.local(q))
+        .to_vec()
+    }
+
     #[test]
     fn shoulder_hides_a_basin_then_opens_two_routes() {
         for &o in all() {
-            let a = vec2(0.48, 0.);
-            let b = vec2(-0.4, -0.05);
+            let a = ARRIVAL;
+            let b = BASIN;
             let crest = vec2(o.shoulder - 0.045, 0.);
-            let trail = [
-                a,
-                vec2(0.34, -0.25),
-                vec2(0.11, -0.39),
-                vec2(-0.17, -0.27),
-                b,
-            ];
+            let trail = low_way(o);
             let mut height = 0_f32;
             let mut gentle = 1_f32;
             for step in trail.windows(2) {
                 for q in along(step[0], step[1]) {
-                    let (y, n) = terrain(o, q);
+                    let (y, n) = o.deck(q).unwrap();
                     height = height.max(y);
                     gentle = gentle.min(n.y);
                 }
@@ -486,7 +501,9 @@ mod tests {
                 .fold(1_f32, f32::min);
             assert!(clearance(o, a, b, 1.6) < 0., "{o:?}");
             assert!(clearance(o, crest, b, 1.6) > 0., "{o:?}");
-            assert!(clearance(o, trail[3], b, 1.6) > 0., "{o:?}");
+            let turn = trail[trail.len() - 2] / o.radius;
+            let turn = vec2(turn.dot(o.wind), turn.dot(o.wind.perp()));
+            assert!(clearance(o, turn, b, 1.6) > 0., "{o:?}");
             assert!(visible_summit(o, a), "{o:?}");
             assert!(gentle > 0.72, "{o:?}");
             // All named landings also have a full-height blind side and a
@@ -501,85 +518,132 @@ mod tests {
 
     /// Test both approaches through ordinary movement. Some small islands
     /// admit a walk over the top as well. Report which ones need the climb.
-    fn walk_island(island: Isle) -> bool {
-        use crate::instans::Rum;
-        use crate::kropp::{Indata, Kropp, Lage, MANNISKA, Omgivning, steg};
-        use crate::varld::Varld;
-        let world = Varld::ny();
-        let env = Omgivning {
-            varld: &world,
-            rum: &Rum::Varld,
-            tid: 28.,
-            extra: &[],
-            falt: &|_, _| None,
-            borta: &|_| false,
+    fn walk_island(world: &crate::varld::Varld, island: Isle) -> (bool, f32, f32) {
+        use super::super::traverse::observe;
+        use crate::data::Sort;
+        use crate::kropp::MANNISKA;
+        use crate::proto::JagLage;
+        use crate::strid::fysik;
+        use crate::varld::o_yta;
+
+        let centre = island.centre;
+        let walk = |steps: &[Vec2], profile: &crate::kropp::Fysik| {
+            let from = steps[0];
+            let mut last = vec3(from.x, o_yta(from.x, from.y).unwrap(), from.y);
+            let mut metres = 0.;
+            let climb = observe(
+                world,
+                steps,
+                |p| o_yta(p.x, p.y).unwrap(),
+                profile,
+                |body| {
+                    assert!(body.pos.y >= island.base, "Lost footing at {centre:?}");
+                    metres += body.pos.distance(last);
+                    last = body.pos;
+                },
+            )
+            .unwrap_or_else(|| panic!("Blocked at {centre:?} on {steps:?}"));
+            (climb, metres)
         };
-        let p = island.centre;
-        let mut direct_climb = false;
-        let start = approach(p);
-        let mut initial = vec3(start.x, island.base, start.y);
-        initial.y = support(initial).unwrap().0;
-        let end = vec2(-0.4, -0.05);
-        let trail = [
-            vec2(0.34, -0.25),
-            vec2(0.11, -0.39),
-            vec2(-0.17, -0.27),
-            end,
-        ];
-        let climb = [vec2(island.shoulder - 0.045, 0.), end];
-        for path in [&climb[..], &trail[..]] {
-            let mut k = Kropp {
-                pos: initial,
-                ork: 100.,
-                lage: Lage::Mark,
-                ..Default::default()
-            };
-            let mut climbed = false;
-            for &q in path {
-                let target = p + (island.wind * q.x + island.wind.perp() * q.y) * island.radius;
-                let mut ticks = 0;
-                while target.distance(vec2(k.pos.x, k.pos.z)) > 0.5 {
-                    let dir = (target - vec2(k.pos.x, k.pos.z)).normalize();
-                    steg(
-                        &mut k,
-                        &MANNISKA,
-                        &Indata {
-                            dir,
-                            ..Default::default()
-                        },
-                        &env,
-                        false,
-                        crate::DT,
-                    );
-                    climbed |= k.lage == Lage::Klattra;
-                    ticks += 1;
-                    assert!(
-                        ticks < 4000 && k.pos.y >= island.base,
-                        "{p:?} {path:?} {k:?}"
-                    );
-                }
-            }
-            if path.len() == 2 {
-                direct_climb = climbed;
-            } else {
-                assert!(!climbed, "Steep detour at {p:?}");
-            }
+        let mut trail = low_way(island);
+        for p in &mut trail {
+            *p += centre;
         }
-        direct_climb
+        let start = approach(centre);
+        let basin = centre + island.local(BASIN);
+        assert_eq!(trail[0], start);
+        assert_eq!(trail.last().copied(), Some(basin));
+        // Carry momentum and stamina through the return, with no reset.
+        for i in (0..trail.len() - 1).rev() {
+            trail.push(trail[i]);
+        }
+        let (climbed, walked) = walk(&trail, &MANNISKA);
+        assert!(!climbed, "{centre:?}");
+        let mut ridden = 0.;
+        if island.landing().is_some() {
+            let mount = fysik(&JagLage {
+                rider: Some(Sort::Stenbagge),
+                maxork: MANNISKA.maxork,
+                orkfaktor: 1.,
+                ..Default::default()
+            });
+            assert!(mount.rider && !mount.klattrar);
+            let (climbed, metres) = walk(&trail, &mount);
+            assert!(!climbed, "Copperjaw at {centre:?}");
+            ridden = metres;
+        }
+        let crest = centre + island.local(vec2(island.shoulder - 0.045, 0.));
+        (walk(&[start, crest, basin], &MANNISKA).0, walked, ridden)
     }
 
     #[test]
-    fn both_traverses_work_with_player_physics() {
+    fn low_ways_have_walking_room_and_clear_crests() {
+        for &o in all() {
+            let Some(way) = o.landing() else { continue };
+            let crest = o.local(vec2(o.shoulder - 0.045, 0.));
+            assert_eq!(way.wear(crest), 0.);
+            for step in way.points.windows(2) {
+                let normal = (step[1] - step[0]).normalize().perp();
+                for q in along(step[0], step[1]) {
+                    for side in [-0.5, 0., 0.5] {
+                        let p = q + side * normal;
+                        assert!(way.wear(p) >= 0.59, "{o:?} {p:?}");
+                        assert!(o.deck(p).unwrap().1.y > 0.90, "{o:?} {p:?}");
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn harbour_work_leaves_distinct_traces_in_the_drift() {
+        let print = |index: usize, back: f32, across: f32| {
+            let centre = reach::SIGHTS[index].1;
+            let way = nearby(centre, 0.).unwrap().0.landing().unwrap();
+            let end = way.points[7];
+            let v = (end - way.points[6]).normalize();
+            way.wear(end - v * back + v.perp() * across)
+        };
+        // A broad turning circle, a seed wedge, two wheel grooves and
+        // paired fastening patches beyond the edge of the path.
+        assert!(print(0, -2., 0.) > 0.5);
+        assert!(print(1, 1., 2.) > 0.7 && print(1, 7., 2.) < 0.2);
+        for sign in [-1., 1.] {
+            assert!(print(2, 3., sign * 0.88) > print(2, 3., 0.) + 0.3);
+            assert!(print(3, 0., sign * 2.) > 0.9 && print(3, 2., sign * 2.) == 0.);
+        }
+    }
+
+    #[test]
+    fn direct_climb_and_low_way_round_trip_with_player_physics() {
+        assert_eq!(
+            all().iter().filter(|o| o.landing().is_some()).count(),
+            SIGHTS.len()
+        );
+        let world = crate::varld::Varld::ny();
+        let (mut length, mut walk, mut ride) = (0., 0., 0.);
         for (i, &(_, p)) in reach::SIGHTS.iter().enumerate() {
             let island = all().iter().find(|o| o.centre == p).copied().unwrap();
-            assert!(walk_island(island), "{}", SIGHTS[i]);
+            let (climbed, walked, ridden) = walk_island(&world, island);
+            assert!(climbed, "{}", SIGHTS[i]);
+            let points = island.landing().unwrap().points.map(|q| p + q);
+            length += points.windows(2).map(|p| p[0].distance(p[1])).sum::<f32>();
+            walk += walked;
+            ride += ridden;
         }
+        println!(
+            "{length:.1} m in plan, round trips {walk:.1} m on foot and {ride:.1} m on Copperjaw"
+        );
     }
 
     #[test]
     #[ignore = "Two full controller journeys on every outer island"]
     fn every_outer_island_on_foot() {
-        let climbs = all().iter().filter(|&&island| walk_island(island)).count();
+        let world = crate::varld::Varld::ny();
+        let climbs = all()
+            .iter()
+            .filter(|&&island| walk_island(&world, island).0)
+            .count();
         println!(
             "{} arrivals, {climbs} direct climbs, {} gentle detours",
             2 * all().len(),

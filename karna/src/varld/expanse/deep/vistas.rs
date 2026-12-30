@@ -6,7 +6,7 @@ use glam::Vec2;
 // Bearing in degrees from +X, distance to the high formation, its rise,
 // distance to the first crest, skew and the side of the shallow approach.
 // Positions follow deep::SIGHTS. All distances and heights are in metres.
-const SHAPES: [(f32, f32, f32, f32, f32, f32); 16] = [
+pub(super) const SHAPES: [(f32, f32, f32, f32, f32, f32); 16] = [
     (-20., 140., 53., 52., -0.15, 1.),  // Wick
     (-77., 164., 56., 63., 0.21, -1.),  // Knife
     (167., 126., 45., 47., 0.04, -1.),  // Kiln
@@ -153,6 +153,8 @@ mod tests {
                     })
             });
             let views = [junction, ridge, turn].map(|p| shelves.map(|q| visible(p, q)));
+            let bend = super::super::trails()[i].path[3];
+            assert!(shelves.iter().all(|&q| visible(bend, q)), "{name}: bend hides a shelf");
             if !framed
                 || views != [[false; 2], [true; 2], [true; 2]]
                 || high != Some(true)

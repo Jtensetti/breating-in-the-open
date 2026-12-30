@@ -165,7 +165,21 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
         let local = p - vec2(ox, oz);
         local.distance_squared(local.clamp(Vec2::ZERO, Vec2::splat(RUTA))) < 320.*320.
     });
-    let steg = if cut { 2. } else if channel || shoulder { steg.min(4.) } else { steg };
+    let harbour = !under && expanse::landings::near_tile(vec2(ox, oz), RUTA);
+    let steg = if cut || harbour { 2. } else if channel || shoulder { steg.min(4.) } else { steg };
+    // A single-file inspection path can disappear between two 8 m vertices.
+    // Keep only the tiles touching an underground bypass on the collision grid.
+    let gallery = if under {
+        let lo = vec2(ox, oz);
+        expanse::deep::trails().iter().find(|t| t.overlaps(lo, lo + Vec2::splat(RUTA)))
+    } else { None };
+    // A tile can contain both an inland road and the end of a side trail.
+    // The four inland roads lie in separate quarters of the outer world.
+    let trunk = if under {
+        let lo = vec2(ox, oz);
+        expanse::deep::roads().iter().find(|r| r.overlaps(lo, lo + Vec2::splat(RUTA)))
+    } else { None };
+    let steg = if gallery.is_some() || trunk.is_some() { 2. } else { steg };
     let n = (RUTA / steg) as usize;
     let w = n + 3;
     let h: Vec<f32> = (0..w * w).map(|i| hit(under, ox + ((i % w) as f32 - 1.0) * steg, oz + ((i / w) as f32 - 1.0) * steg)).collect();
@@ -212,6 +226,23 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
                     let tint = if m == Mark::Sno { rgb(0xc9ccd4) } else if m == Mark::Aska { rgb(0xb3825b) } else { rgb(0xc2a273) };
                     for q in 0..3 { f[q] = lerp(f[q], tint[q], t * 0.85); }
                 }
+            }
+        } else if m != Mark::Vatten && (trunk.is_some() || gallery.is_some()) {
+            use expanse::deep::Grit::*;
+            let pos = vec2(x, z);
+            let branch = gallery.map_or(0.,|t| t.wear(pos));
+            let road = trunk.map_or(0.,|r| r.wear(pos));
+            let wear = branch.max(road);
+            if wear > 0. {
+                let weights = r.trail.get_or_insert_with(|| vec![0.; k*k + 8*k]);
+                weights[j*k + i] = wear;
+                let material = if branch >= road { gallery.unwrap().grit } else { trunk.unwrap().grit };
+                let grit = rgb(match material {
+                    Slate => 0x9caec6, Salt => 0xe7d8ab,
+                    Cinder => 0xc48568, Silt => 0x91bba6,
+                });
+                let polish = wear * (0.72 + 0.16 * brus(x * 0.3, z * 0.3));
+                for q in 0..3 { f[q] = lerp(f[q], grit[q], polish); }
             }
         }
         if !under && m == Mark::Ljung && foundry::nearby(vec2(x, z)) {
@@ -278,6 +309,9 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
                 let (x, z) = (x0 + s(1) * 2.0, z0 + s(2) * 2.0);
                 // Only test individual blades in cells close enough to touch a road.
                 if !under && ((vagar[cj*k+ci] < 9. && vag_avst(vec2(x, z)) < 3.4) || (0..4).any(|i| by(i).distance(vec2(x, z)) < 24.0) || LA.distance(vec2(x, z)) < 36.0) { continue; }
+                if harbour && expanse::landings::fixtures().iter().any(|s| s.solid.avst(x,z).0 < 0.25) { continue; }
+                if gallery.is_some_and(|track| track.wear(vec2(x, z)) > 0.12)
+                    || trunk.is_some_and(|road| road.wear(vec2(x, z)) > 0.12) { continue; }
                 let (u, v) = ((x - x0) / 2.0, (z - z0) / 2.0); let (a, b, c, d) = (hh(ci, cj), hh(ci + 1, cj), hh(ci, cj + 1), hh(ci + 1, cj + 1));
                 let y = if u + v < 1.0 { a + (b - a) * u + (c - a) * v } else { d + (c - d) * (1.0 - u) + (b - d) * (1.0 - v) };
                 let mut f = jordfarg(under, m, x, z);
@@ -553,6 +587,53 @@ fn split_quay_trail_crosses_the_tile_seam_without_marking_the_cave() {
 }
 
 #[test]
+fn lower_gallery_wear_survives_tile_changes_on_the_collision_floor() {
+    let world = Varld::ny();
+    for track in expanse::deep::trails() {
+        for lod in 0..=2 {
+            let mut tiles = std::collections::BTreeMap::new();
+            for w in track.path.windows(2) {
+                let n = w[0].distance(w[1]).ceil() as usize;
+                for i in 0..=n {
+                    let p = w[0].lerp(w[1], i as f32 / n as f32);
+                    // The initial few metres belong to the unmarked through passage.
+                    if p.distance(track.path[0]) < 12. { continue; }
+                    let q = (p / RUTA).floor();
+                    let key = (true, q.x as i32, q.y as i32);
+                    let tile = tiles.entry(key).or_insert_with(|| {
+                        let tile = bygg(Order { nyckel: key, lod }, &world);
+                        assert_eq!(tile.p[1].x - tile.p[0].x, 2.);
+                        let weights = tile.trail.as_ref().unwrap();
+                        assert_eq!(weights.len(), tile.p.len());
+                        for (pos, _, _) in tile.gras.iter().flatten() {
+                            assert!(track.wear(vec2(pos.x, pos.z)) <= 0.12);
+                        }
+                        tile
+                    });
+                    // Read back the wear interpolated on the drawn triangle.
+                    let local = (p - q * RUTA) * 0.5;
+                    let j = local.x as usize + local.y as usize * 65;
+                    let (u, v) = (local.x.fract(), local.y.fract());
+                    let weights = tile.trail.as_ref().unwrap();
+                    let [a,b,c,d] = [j,j+1,j+65,j+66].map(|idx| {
+                        let vertex = tile.p[idx];
+                        assert_eq!(vertex.y, world.hojd(vertex.x, vertex.z, true));
+                        assert_eq!(tile.f[idx][3], 0.);
+                        weights[idx]
+                    });
+                    let wear = if u + v < 1. {
+                        a + (b-a)*u + (c-a)*v
+                    } else {
+                        d + (c-d)*(1.-u) + (b-d)*(1.-v)
+                    };
+                    assert!(wear > 0.6, "broken trail at {p:?}, LOD {lod}: {wear}");
+                }
+            }
+        }
+    }
+}
+
+#[test]
 fn inkwell_water_matches_physics_and_stays_in_local_tiles() {
     let v = Varld::ny();
     let centre = inkwell::position(51.,5.);
@@ -678,6 +759,52 @@ fn the_sunken_crown_keeps_its_second_shelf_at_low_detail() {
             let (u,v) = (local.x.fract(),local.y.fract());
             let h = if u+v < 1. { a+(b-a)*u+(c-a)*v } else { d+(c-d)*(1.-u)+(b-d)*(1.-v) };
             assert!(h < lerp(start,end,t), "Shelf hidden at {t} by level {lod}");
+        }
+    }
+}
+
+#[test]
+fn split_quay_preserves_water_below_the_deck_at_every_detail() {
+    let v = Varld::ny();
+    let h = expanse::landings::gangway();
+    let p = vec2(h.x,h.z);
+    let tile = (p/RUTA).floor();
+    for lod in 0..=2 {
+        let t = bygg(Order { nyckel: (false, tile.x as i32, tile.y as i32), lod }, &v);
+        assert_eq!(t.p[1].x - t.p[0].x, 2.);
+        let near = |q: &Vec3| (p - vec2(q.x,q.z)).length() < 3.;
+        assert!(t.p.iter().any(|q| near(q) && q.y < -2. && q.y == v.hojd(q.x,q.z,false)));
+        assert!(t.vp.iter().any(|q| near(q) && q.y == 0.));
+        assert!(t.vp.iter().all(|q| q.y < h.y0));
+        for (q,_,_) in t.gras.iter().flatten() {
+            assert!(expanse::landings::fixtures().iter().all(|s| s.solid.avst(q.x,q.z).0 >= 0.25));
+        }
+    }
+}
+
+#[test]
+fn freight_and_rescue_roads_render_over_the_same_bends_as_the_controller() {
+    let v = Varld::ny();
+    for road in expanse::deep::roads() {
+        for t in [0.02, 0.5, 0.97] {
+            let at = road.point(t);
+            let tile = (at/RUTA).floor();
+            for lod in 0..=2 {
+                let mesh = bygg(Order { nyckel: (true, tile.x as i32, tile.y as i32), lod }, &v);
+                let weights = mesh.trail.as_ref().unwrap();
+                assert_eq!(mesh.p[1].x - mesh.p[0].x, 2.);
+                let mut count = 0;
+                for (p, &weight) in mesh.p[..65*65].iter().zip(weights) {
+                    let ground = vec2(p.x,p.z);
+                    assert_eq!(weight, road.wear(ground));
+                    if weight > 0.5 {
+                        count += 1;
+                        assert_eq!(p.y, v.hojd(p.x, p.z, true));
+                    }
+                }
+                assert!(count > 0);
+                assert!(mesh.gras.iter().flatten().all(|(p,_,_)| road.wear(vec2(p.x,p.z)) <= 0.12));
+            }
         }
     }
 }

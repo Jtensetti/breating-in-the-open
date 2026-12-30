@@ -28,6 +28,7 @@ pub struct Himmelo {
     n: Vec<Vec3>,
     f: Vec<[f32; 4]>,
     ix: Vec<i32>,
+    trail: Option<Vec<f32>>,
     gras: Vec<f32>,
     grass_range: f32,
     spring: Option<springs::Run>,
@@ -96,6 +97,7 @@ fn form(i: usize, fjarr: bool) -> Himmelo {
         n: Vec::with_capacity(n),
         f: Vec::with_capacity(n),
         ix: Vec::with_capacity(3 * SEGMENT * (2 * ringar - 1)),
+        trail: None,
         gras: vec![],
         // The entire meadow shares one visibility bound. Keep it present
         // when standing on either end of a long island.
@@ -190,7 +192,9 @@ impl Varldsvy {
         let p = o.mitt;
         // The turf and the cliff share one static mesh, material and bound.
         let mut m = MeshInstance3D::new_alloc();
-        m.set_mesh(&rita::yta(&o.p, Some(&o.n), &o.f, Some(&o.ix)));
+        m.set_mesh(&rita::yta_med_stig(
+            &o.p, Some(&o.n), &o.f, Some(&o.ix), o.trail.as_deref(),
+        ));
         m.set_material_override(self.mark_mat.as_ref().unwrap());
         m.set_layer_mask(1 | (1 << 17));
         m.set_position(v3(p));

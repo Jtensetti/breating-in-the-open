@@ -4,9 +4,9 @@
 
 ## The outer world
 
-The [Reach](../karna/src/varld/expanse/reach.rs) has four navigable channels. Follow the cold northern crossing to Candlewick Reach or turn east towards the benches above Pelican’s Table. South of Ovenbird Harbour, a fault cuts through volcanic rims. Beyond the Split Quay in the west the ground rolls into wooded country. The outer sites mark terrain for later construction. Harbour names describe planned landing sites.
+The [Reach](../karna/src/varld/expanse/reach.rs) has four navigable channels. Follow the cold northern crossing to Candlewick Reach or turn east towards the benches above Pelican’s Table. South of Ovenbird Harbour, a fault cuts through volcanic rims. Beyond the Split Quay in the west the ground rolls into wooded country. The first four ports now have working tracks and equipment. Settlement buildings remain to be placed.
 
-The [High Drift](../karna/src/varld/expanse/sky.rs) contains 1,468 outer islands along the crossings and inland spurs. The server and renderer share the rims, stepped crowns and cliff profiles. The 180 established home islands retain their identities, settlements and trade routes. The outer islands have geometry and collision. Their individual stories, transport and inhabitants remain to be built.
+The [High Drift](../karna/src/varld/expanse/sky.rs) contains 1,468 outer islands along the crossings and inland spurs. The server and renderer share the rims, stepped crowns and cliff profiles. The 180 established home islands retain their identities, settlements and trade routes. Twenty named outer islands have landing paths. Transport links and inhabitants remain to be built.
 
 The [Underfold](../karna/src/varld/expanse/deep.rs) has 16 outer sites and 20 graded connections. Four galleries leave the central area, cross under the sea and rise towards the ports. An outer circuit connects the far corners. Differences in the bedrock invert large surface features. A common address alone never creates a lift or shaft.
 
@@ -89,6 +89,44 @@ The movement controller covers two approaches at 20 ground sites, 20 sky landing
 
 The longer controller run covers both lines on every outer island. All 2,936 arrivals succeeded. Each of the 1,468 detours stayed walkable. The short approach triggered a climb on 1,454 islands and a walk on 14. This includes the 20 sky landings above. The test starts on the windward side of each island and stops in its basin. Travel between islands is a separate question.
 
+## Stage 2.2 · From the quays to the hinterland · 30 December 2026
+
+At the first four outer stops turn towards the sea, away from the high landmark. Follow the worn surface to the work site. Switch to the upper layer for the landing track, or the lower layer for the road inland. Switching layers here is a survey tool. A shared chart position does not provide in-game transport.
+
+These routes use [ES-15](ENVIRONMENTAL_STORYTELLING.md#es-15--beyond-the-last-known-harbour) and the rescue years in [L-02](LORE.md). The trade ties in the table are proposed reasons for the layouts. The current build places the tracks, the equipment and the crossing. It does not simulate deliveries or working crews.
+
+| Port and conditions | What to look for | Who would use the route |
+|---|---|---|
+| Candlewick Reach · pack ice and fog | Three stranded buoys mark the old haul. The sled track turns inland around the new cove and passes two upright repair cradles on the sheltered bank. | Crews from Winter Ferry need the sound buoys before they risk a crossing. Below, the stretcher trail widens where the slate gallery has room to change bearers. |
+| Pelican’s Table · dry salt coast | A bundled spar rests above the beach. Downhill a wedge of yellow seeds collects at the six pockets sewn into the working sail. | Windfall Quay can use the seed stock. Two polished lanes in the salt below show where carts bring cloth back. |
+| Ovenbird Harbour · volcanic coast | A broken axle lies below the broad bends. Higher up, damp hems hang on wheeled racks at two cracks. Watch the steam change sides before jumping into the lift. | Varnhold can supply replacement ironwork. Inspectors below widen the path over low seams of fractured basalt. |
+| The Split Quay · wet reef | Follow the matched ironwork across the 26 m timber gangway or take the longer bend around the inlet. If you fall off the seaward edge, follow the shingle up either bank. | The quay needs replacement beams. Long timbers from Larkwood scour the centre of the silt track. |
+
+In normal play the two Ovenbird columns alternate with the world pressure cycle and fall quiet at the pauses. Each column has a limited radius and height. The gangway is fixed at low water for this pass. Tidal access, ferry service, moving the gear and world changes after a player's intervention remain open.
+
+### Underfold roads
+
+The four roads reuse the existing graded passages. Worn ground tapers at the bare rock of each junction. The 16 shorter branches turn towards the hidden shelves, with space for a stretcher exchange, a heat inspection or a loaded turn. A mount spends less effort on packed ash while the ground is dry.
+
+| From below the port | Inland destination | Plan length | Jog | Copperjaw |
+|---|---|---|---|---|
+| The Snuffed Wick | Broken Strings | 125.79 km | 13.98 h | 5.99 h |
+| The Salt Knife | The Inverted Cup | 153.11 km | 17.01 h | 7.29 h |
+| The Cold Kiln | The Clinker Ring | 142.52 km | 15.84 h | 6.79 h |
+| The Joined Keels | Larkwood’s Roots | 161.14 km | 17.90 h | 7.67 h |
+
+These are one-way times measured in simulation ticks at the normal gait, without sprints, fights or stops. Even the shortest crossing takes six hours on a trained mount. A routine job would need a nearer destination. When placing service stops, look for the wide carrier bays below the northern ridges, the cart lanes in the salt, the heat checks along the southern fault and the timber turns beneath the forest. The full haul could pass between crews.
+
+The geography example measures 582.56 km along the four curves in two-metre steps. The 41 local tracks add 6.39 km across the three layers. The local count includes the cart detour, 20 windward descents into island hollows and 16 chamber branches. The 24 earlier pass trails are separate.
+
+### Repeating the checks
+
+* Run `cargo run --frozen -p karna --example geography` to check the alignments. Run `cargo test --frozen -p karna --lib -- --include-ignored` for the controller journeys. Each long test steers one body to the inland chamber and back, then repeats on a Copperjaw. These trials start at the junctions, at fixed world time, with no network or other travellers.
+* At Split Quay test the walk and the ride on both alignments. The recovery test steers off midspan and swims out on each side. The floor beneath the boards stays submerged. In the terrain viewer, the eye follows the deck while the neutral shader exposes the bed.
+* The client checks the worn tracks against the collision grid and the original island triangles. The Godot relief scene visits all four ports and checks the streamed work meshes and the eye height over the gap.
+* Run `cargo test --frozen -p server --test wayside expanse::` for the network round trip. A temporary world starts the traveller on one bank. The test walks to midspan, restarts the server, walks to the opposite bank and verifies the next login. A second test repeats the save check on all three layers at a distant address.
+* Next, trace the approaches from the home chart and the outer circuit. Measure uninterrupted travel and frame pacing with a live client and server. Test whether a player can find the return route without a map.
+
 ## Live review and the first trails of 2.2 · 30 December 2026
 
 The Mac build of `902c825` opened on the desktop. In the offline survey at Candlewick Reach the far summit showed above the shoulder. The climbing face briefly filled the view, then the hollow and two low ridges appeared from the crest. The other three harbour approaches, the island and chamber above and below Candlewick, and all four home openings were inspected. These were developer camera checks. The walking camera follows the floor without a collision body.
@@ -99,7 +137,7 @@ The first 24 ground trails cover 4,418 m in plan. Four pass through the home cut
 
 * The geography example checked 8,883 dry centreline samples. The controller completed 48 journeys on foot and 48 with a Copperjaw, covering both directions on every trail. These tests start at each trailhead.
 * The client checked all three detail levels along the home cuts. At Split Quay it matched trail weights across the tile seam and checked that the corresponding cave had none. The revised Godot survey and 12,382 atlas checks passed headless. One survey run warned of two objects at shutdown. A verbose rerun finished cleanly.
-* Review the revised bends and the trail contrast in a rendered build. Crossing frame times, a return journey without a map and independent player observations remain open. The local trails do not connect the whole continent. Pass 2.2 still needs longer links, bridges, sky and underground approaches, and recovery after missing a crossing.
+* Review the revised bends and the trail contrast in a rendered build. Crossing frame times, a return journey without a map and independent player observations remain open. The first 24 local trails left the longer links and bridge recovery for the port build.
 
 ## Ridge and sight line build · 30 December 2026
 

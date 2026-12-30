@@ -1,6 +1,6 @@
 //! Distant High Drift terrain, in metres relative to the owning island.
 use super::*;
-use expanse::sky::{self, Isle, SIDES};
+use expanse::sky::{self, Exposure, Isle, Landing, SIDES};
 
 pub(super) fn tiles(key: (i32, i32)) -> Vec<Himmelo> {
     static TILES: OnceLock<HashMap<(i32, i32), Vec<Isle>>> = OnceLock::new();
@@ -25,12 +25,14 @@ pub(super) fn tiles(key: (i32, i32)) -> Vec<Himmelo> {
 
 fn mesh(o: &Isle) -> Himmelo {
     let c = o.centre;
+    let landing = o.landing();
     let mut m = Himmelo {
         mitt: vec3(c.x, o.base, c.y),
         p: vec![],
         n: vec![],
         f: vec![],
         ix: vec![],
+        trail: landing.as_ref().map(|_| Vec::new()),
         gras: vec![],
         grass_range: 0.,
         spring: None,
@@ -38,13 +40,23 @@ fn mesh(o: &Isle) -> Himmelo {
     // Clockwise from outside. Flat normals match the plane used by support().
     let mut emit = |a: Vec3, b: Vec3, d: Vec3, material: Mark| {
         let n = (d - a).cross(b - a).normalize();
-        let at = m.p.len() as i32;
-        for p in [a, b, d] {
-            m.p.push(p);
-            m.n.push(n);
-            m.f.push(markfarg(material, c.x + p.x, c.y + p.z));
+        if let Some(way) = &landing
+            && material == Mark::Gras
+        {
+            let ids = [a, b, d].map(|p| turf(&mut m, way, p, n));
+            refine(&mut m, way, ids, n);
+        } else {
+            let at = m.p.len() as i32;
+            for p in [a, b, d] {
+                m.p.push(p);
+                m.n.push(n);
+                m.f.push(markfarg(material, c.x + p.x, c.y + p.z));
+            }
+            if let Some(weights) = &mut m.trail {
+                weights.extend([0.; 3]);
+            }
+            m.ix.extend([at, at + 1, at + 2]);
         }
-        m.ix.extend([at, at + 1, at + 2]);
     };
     let mut inner = [o.top(0, 0); SIDES];
     for k in 1..=sky::STEPS {
@@ -73,6 +85,67 @@ fn mesh(o: &Isle) -> Himmelo {
     m
 }
 
+// These are local weathering colours on the same load-bearing grass.
+// Keep alpha reserved for the terrain shader. F8 reads only the UV2 mask.
+fn colour(exposure: Exposure, p: Vec3, wear: f32) -> [f32; 4] {
+    use Exposure::*;
+    let (bloom, track) = match exposure {
+        Frost => (Mark::Sno, Mark::Sten),
+        Dry => (Mark::Sand, Mark::Tra),
+        Soot => (Mark::Aska, Mark::Sand),
+        Damp => (Mark::Moss, Mark::Sten),
+    };
+    let mut turf = markfarg(Mark::Gras, p.x, p.z);
+    let tint = markfarg(bloom, p.x, p.z);
+    let worn = markfarg(track, p.x, p.z);
+    let weather = 0.64 + 0.28 * brus(p.x * 0.06, p.z * 0.06);
+    for i in 0..3 {
+        turf[i] += weather * (tint[i] - turf[i]);
+        turf[i] += wear * (worn[i] - turf[i]);
+    }
+    turf
+}
+
+fn turf(m: &mut Himmelo, way: &Landing, p: Vec3, normal: Vec3) -> i32 {
+    let wear = way.wear(vec2(p.x, p.z));
+    let idx = m.p.len() as i32;
+    m.p.push(p);
+    m.n.push(normal);
+    m.trail.as_mut().unwrap().push(wear);
+    m.f.push(colour(way.exposure, m.mitt + p, wear));
+    idx
+}
+
+// Outer spokes can be over 20 metres apart. Bisect locally in the original
+// plane, preserving its exact normal and the welded edge of the cliff.
+// The split decision uses only the edge, so neighbours agree on each cut.
+fn refine(m: &mut Himmelo, way: &Landing, [a, b, c]: [i32; 3], normal: Vec3) {
+    let mut cut = None;
+    let mut longest = 0.6_f32.powi(2);
+    for [u, v, w] in [[a, b, c], [b, c, a], [c, a, b]] {
+        let p = m.p[u as usize];
+        let q = m.p[v as usize];
+        let length = (p - q).with_y(0.).length_squared();
+        if length <= longest || (p.y == 0. && q.y == 0.) {
+            continue;
+        }
+        let mid = (p + q) * 0.5;
+        // A broad unloading apron fits within four metres of the survey.
+        // Include long edges that span the whole trail between samples.
+        if way.distance(vec2(mid.x, mid.z)) <= 4. + 0.65 * length.sqrt() {
+            longest = length;
+            cut = Some((u, v, w, mid));
+        }
+    }
+    if let Some((u, v, w, mid)) = cut {
+        let r = turf(m, way, mid, normal);
+        refine(m, way, [u, r, w], normal);
+        refine(m, way, [r, v, w], normal);
+    } else {
+        m.ix.extend([a, b, c]);
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -82,16 +155,81 @@ mod tests {
             let m = mesh(o);
             assert!(m.n.iter().all(|v| v.is_normalized()));
             assert!(m.n[0].y > 0. && m.n.last().unwrap().y < 0.);
-            for t in m.ix.chunks_exact(3).take(SIDES * (2 * sky::STEPS - 1)) {
-                let p =
-                    m.mitt + (m.p[t[0] as usize] + m.p[t[1] as usize] + m.p[t[2] as usize]) / 3.;
-                let (y, n) = sky::support(p).unwrap();
-                // Position rounding at 400 km shifts XZ by up to 2 cm.
-                // Compare at the exact XZ represented in the game.
-                let local = vec3(p.x, y, p.z) - m.mitt;
+            assert_eq!(m.trail.is_some(), o.landing().is_some());
+            for t in
+                m.ix.chunks_exact(3)
+                    .take_while(|t| m.n[t[0] as usize].y > 0.)
+            {
+                // Refined slivers can be thinner than 2 cm at 400 km.
+                // Compare each original plane at the exact local centroid.
+                let p = (m.p[t[0] as usize] + m.p[t[1] as usize] + m.p[t[2] as usize]) / 3.;
+                let (y, n) = o.deck(vec2(p.x, p.z)).unwrap();
+                let local = vec3(p.x, y - m.mitt.y, p.z);
                 let plane = (local - m.p[t[0] as usize]).dot(m.n[t[0] as usize]);
                 assert!(plane.abs() < 0.0001, "{t:?} {p:?} {n:?} {plane}");
                 assert!(n.dot(m.n[t[0] as usize]) > 0.99);
+            }
+        }
+    }
+
+    // Sample the indexed triangles and the UV2 values sent to the renderer,
+    // including points between vertices. A painted vertex alone can disappear
+    // into the gaps between spokes.
+    fn rendered(m: &Himmelo, q: karna::Vec2) -> Option<(f32, f32)> {
+        let mask = m.trail.as_ref()?;
+        let xz = |i: usize| vec2(m.p[i].x, m.p[i].z);
+        for t in m.ix.chunks_exact(3) {
+            let (i, j, k) = (t[0] as usize, t[1] as usize, t[2] as usize);
+            if mask[i] == 0. && mask[j] == 0. && mask[k] == 0. {
+                continue;
+            }
+            let a = xz(i);
+            let b = xz(j) - a;
+            let c = xz(k) - a;
+            let det = b.perp_dot(c);
+            let u = (q - a).perp_dot(c) / det;
+            let v = b.perp_dot(q - a) / det;
+            let w = 1. - u - v;
+            if u.min(v).min(w) >= -0.0001 {
+                return Some((
+                    w * m.p[i].y + u * m.p[j].y + v * m.p[k].y + m.mitt.y,
+                    w * mask[i] + u * mask[j] + v * mask[k],
+                ));
+            }
+        }
+        None
+    }
+
+    #[test]
+    fn named_landings_keep_visible_wear_on_the_supporting_mesh() {
+        for o in sky::all() {
+            let Some(way) = o.landing() else { continue };
+            let m = mesh(o);
+            let weights = m.trail.as_ref().unwrap();
+            assert_eq!(weights.len(), m.p.len());
+            assert!(weights.iter().all(|w| (0.0..=1.0).contains(w)));
+            let mut exposed = 0;
+            for (i, &w) in weights.iter().enumerate() {
+                if m.n[i].y <= 0. {
+                    assert_eq!(w, 0.);
+                } else if w > 0.75 {
+                    let turf = colour(way.exposure, m.p[i] + m.mitt, 0.);
+                    let delta = (0..3).map(|k| (turf[k] - m.f[i][k]).abs()).sum::<f32>();
+                    assert!(delta > 0.04 && m.f[i][3] == turf[3], "{o:?} {w} {delta}");
+                    exposed += 1;
+                }
+            }
+            assert!(exposed > 100, "{o:?} {exposed}");
+            for step in way.points.windows(2) {
+                for k in 0..=6 {
+                    let p = o.centre + step[0].lerp(step[1], k as f32 / 6.);
+                    let (h, w) = rendered(&m, p - o.centre).unwrap();
+                    let (support, _) = sky::support(vec3(p.x, o.base, p.y)).unwrap();
+                    assert!(
+                        (h - support).abs() < 0.0001 && w > 0.5,
+                        "{o:?} {p:?} {h} {support} {w}"
+                    );
+                }
             }
         }
     }

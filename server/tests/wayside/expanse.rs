@@ -21,17 +21,7 @@ fn three_floors_at_one_distant_address_survive_a_real_walk_and_restart() {
         };
         let start = vec3(p.x, floor(p.y - 2.), p.y - 2.);
         let goal = vec3(p.x, floor(p.y + 2.), p.y + 2.);
-        {
-            let db = rusqlite::Connection::open(world.0.join("wayside.db")).unwrap();
-            let position = serde_json::to_string(&start).unwrap();
-            let changed = db
-                .execute(
-                    "UPDATE kar SET data = json_set(data, '$.pos', json(?1)) WHERE namn = ?2",
-                    [position.as_str(), PLAYER],
-                )
-                .unwrap();
-            assert_eq!(changed, 1);
-        }
+        place_before_login(&world, start);
         let stopped = {
             let server = world.start(None);
             let mut s = server.login(PLAYER);
@@ -50,6 +40,58 @@ fn three_floors_at_one_distant_address_survive_a_real_walk_and_restart() {
         let s = server.login(PLAYER);
         assert_eq!(s.id, id);
         assert!(s.jag.kropp.pos.distance(stopped) < 0.1);
+    }
+    world.audit();
+}
+
+fn place_before_login(world: &Fixture, start: Vec3) {
+    let db = rusqlite::Connection::open(world.0.join("wayside.db")).unwrap();
+    let position = serde_json::to_string(&start).unwrap();
+    let changed = db
+        .execute(
+            "UPDATE kar SET data = json_set(data, '$.pos', json(?1)) WHERE namn = ?2",
+            [position.as_str(), PLAYER],
+        )
+        .unwrap();
+    assert_eq!(changed, 1);
+}
+
+#[test]
+fn split_quay_save_on_the_gangway_and_finish_on_the_far_bank() {
+    let deck = karna::varld::expanse::landings::gangway();
+    let centre = vec3(deck.x, deck.y1, deck.z);
+    let forward = vec3(deck.rot.cos(), 0., deck.rot.sin());
+    let bank = |side: f32| {
+        let v = centre + forward * side * (deck.hx + 4.);
+        v.with_y(surface_floor(v.x, v.z))
+    };
+    assert!(surface_floor(centre.x, centre.z) < -2.);
+    let mut world = Fixture::new();
+    let id = {
+        let server = world.start(None);
+        server.login(PLAYER).id
+    };
+    // Place the test traveller once. Only normal session input and saves
+    // are used from the near bank onwards, including both server restarts.
+    place_before_login(&world, bank(-1.));
+    let mut saved = bank(-1.);
+    for to in [centre, bank(1.)] {
+        let server = world.start(None);
+        let mut s = server.login(PLAYER);
+        assert_eq!(s.id, id);
+        assert!(s.jag.kropp.pos.distance(saved) < 0.1);
+        walk(from_mut(&mut s), to);
+        wait(&mut s, "coming to rest", |s| {
+            s.jag.kropp.vel.length() < 0.001
+        });
+        saved = s.jag.kropp.pos;
+        assert!(saved.distance(to) < 0.75 && saved.y > 2.);
+    }
+    {
+        let server = world.start(None);
+        let s = server.login(PLAYER);
+        assert_eq!(s.id, id);
+        assert!(s.jag.kropp.pos.distance(saved) < 0.1);
     }
     world.audit();
 }

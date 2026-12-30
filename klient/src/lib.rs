@@ -1,6 +1,7 @@
 //! Kopplingen till Godot: tar emot inmatning, kör samma regler som servern och ritar världen.
 mod ljud;
 mod gait;
+mod foreshore;
 mod arbete;
 mod skargard;
 mod streaming;
@@ -245,7 +246,10 @@ impl Varldsvy {
     #[func] fn ward_door_open(&self, id: i64) -> bool {
         self.s.as_ref().is_some_and(|s| s.borta.contains(&(id as u32)))
     }
-    #[func] fn survey_floor(&self, x: f32, z: f32) -> f32 { surface_floor(x, z) }
+    #[func] fn survey_floor(&self, x: f32, z: f32) -> f32 {
+        let deck = expanse::landings::gangway();
+        if deck.avst(x,z).0 <= 0. { deck.y1 } else { surface_floor(x,z) }
+    }
     #[func] fn cave_floor(&self, x: f32, z: f32) -> f32 { self.varld.hojd(x, z, true) }
     #[func] fn hojd(&self, x: f32, z: f32) -> f32 { karna::varld::hojd(x, z) }
     /// Materialets id, eller -1 när ingen källa är nåbar i den här riktningen.
@@ -560,6 +564,20 @@ impl Varldsvy {
         // The title camera can isolate the terrain without hiding gameplay objects.
         m.set_layer_mask(1 | if k.nyckel.0 { 1 << 18 } else { 1 << 16 });
         if k.lod > 0 { m.set_cast_shadows_setting(godot::classes::geometry_instance_3d::ShadowCastingSetting::OFF); } rot.add_child(&m);
+        if !k.nyckel.0 {
+            foreshore::populate(k.nyckel, |nat, solid, base| {
+                let mut m = MeshInstance3D::new_alloc();
+                let tread = (!solid.klattra).then(|| nat.p.iter().map(|p| {
+                    if base + p.y >= solid.y1 - 0.01 { 1. } else { 0. }
+                }).collect::<Vec<_>>());
+                m.set_mesh(&rita::yta_med_stig(&nat.p, Some(&nat.n), &nat.f, None, tread.as_deref()));
+                m.set_material_override(self.mark_mat.as_ref().unwrap());
+                m.set_position(Vector3::new(solid.x, base, solid.z));
+                m.set_rotation(Vector3::new(0., -solid.rot, 0.));
+                m.set_layer_mask(1 | (1 << 16));
+                rot.add_child(&m);
+            });
+        }
         if !k.vp.is_empty() { let mut m = MeshInstance3D::new_alloc(); m.set_mesh(&rita::yta(&k.vp, None, &k.vf, None)); m.set_material_override(self.vatten_mat.as_ref().unwrap()); m.set_cast_shadows_setting(godot::classes::geometry_instance_3d::ShadowCastingSetting::OFF); rot.add_child(&m); }
         if let (Some(gm), Some(mat)) = (&self.gras_mesh, &self.gras_mat) { for (n, g) in k.gras.iter().enumerate() {
             let g: Vec<_> = if self.kvalitet == 0 { g.iter().step_by(3).collect() } else { g.iter().collect() };
@@ -1002,6 +1020,14 @@ impl Varldsvy {
                     }
                 }
                 Objekt::Glodlok => ljus.push((d, x.pos + Vec3::Y * 1.3, 0xffb84a, 14.0)), Objekt::Kristall => ljus.push((d + 12.0, x.pos + Vec3::Y, 0x7fc8f0, 8.0)), Objekt::Askvaxt => ljus.push((d + 14.0, x.pos + Vec3::Y * 1.8, 0xc08bff, 6.0)), Objekt::Andhal if a > 0.05 => vind.push((x.pos, 2.4 * x.s, 15.0 * a)), Objekt::Hydda => ljus.push((d + 20.0, x.pos + Vec3::Y * 1.8, 0xffcf80, 9.0)), _ => {} } }),
+        }
+        if !i_rum && !under {
+            for (vent, flow) in expanse::landings::steam(p, s.tid()) {
+                if vent.distance(p) < 65. && self.moln.s.f() < dt * 18. * flow {
+                    self.moln.anga(vent, 0.66);
+                    self.moln.uppvind(vent, 1.15, 3.8 * flow);
+                }
+            }
         }
         for (q, r) in &eldar { let d = q.distance(p); if d < 60.0 && self.moln.s.f() < dt * if d < 25.0 { 26.0 } else { 10.0 } { self.moln.eld(*q + Vec3::Y * 0.15, *r); } ljus.push((d, *q + Vec3::Y * 1.0, 0xff9a4a, 15.0)); }
         for (q, r, k) in vind { if q.distance(p) < 55.0 && self.moln.s.f() < dt * 22.0 { self.moln.uppvind(q, r, k); } }

@@ -39,6 +39,7 @@ fn main() {
         expanse::deep::SIGHTS.len()
     );
     dry_trails();
+    work_routes();
     println!("Home chart:");
 
     let mut surface = Vec::with_capacity(N * N);
@@ -167,4 +168,127 @@ fn dry_trails() {
         check(cut.name, path);
     }
     println!("{count} dry trails, {length:.1} horizontal metres, {points} samples");
+}
+
+#[derive(Default)]
+struct Survey {
+    routes: usize,
+    metres: f64,
+    samples: usize,
+}
+
+impl Survey {
+    fn trace(&mut self, path: &[Vec2], mut check: impl FnMut(Vec2)) {
+        assert!(path.len() >= 2);
+        self.routes += 1;
+        for w in path.windows(2) {
+            let span = w[0].distance(w[1]);
+            assert!(span.is_finite() && span > 0.);
+            let steps = (span * 2.).ceil() as usize;
+            self.metres += f64::from(span);
+            self.samples += steps;
+            for k in 1..=steps {
+                check(w[0].lerp(w[1], k as f32 / steps as f32));
+            }
+        }
+    }
+
+    fn report(self, label: &str) {
+        println!(
+            "{} {label}, {:.1} horizontal metres, {} samples",
+            self.routes, self.metres, self.samples
+        );
+    }
+}
+
+fn work_routes() {
+    use expanse::{deep, landings, reach, sky};
+
+    let mut shore = Survey::default();
+    let tracks = landings::tracks();
+    assert_eq!(tracks.len(), 5);
+    let deck = landings::gangway();
+    let mid = Vec2::new(deck.x, deck.z);
+    let axis = Vec2::from_angle(deck.rot);
+    assert!(axis.dot(reach::SIGHTS[3].1.normalize().perp()).abs() > 0.999);
+    assert!(surface_floor(mid.x, mid.y) < 0.);
+    for bank in [mid - axis * deck.hx, mid + axis * deck.hx] {
+        assert!((surface_floor(bank.x, bank.y) - deck.y1).abs() < 0.05);
+    }
+    for (i, path) in tracks.iter().enumerate() {
+        let mut crossed = false;
+        shore.trace(path, |p| {
+            assert!(vag_avst(p) < 0.1, "lost harbour track {i} at {p}");
+            if deck.avst(p.x, p.y).0 <= 0. {
+                assert_eq!(i, 3, "unexpected gangway on track {i}");
+                crossed |= p.distance(mid) < 0.3;
+            } else {
+                assert!(surface_floor(p.x, p.y) > 0., "wet track {i} at {p}");
+            }
+        });
+        assert_eq!(crossed, i == 3, "Split Quay crossing on track {i}");
+    }
+    shore.report("harbour work tracks");
+
+    let mut drift = Survey::default();
+    for &isle in sky::all() {
+        let Some(way) = isle.landing() else { continue };
+        assert_eq!(isle.centre + way.points[0], sky::approach(isle.centre));
+        drift.trace(&way.points, |q| {
+            let p = isle.centre + q;
+            let local = p - isle.centre;
+            let (height, normal) = isle.deck(local).expect("low way off island");
+            assert_eq!(o_yta(p.x, p.y), Some(height));
+            assert!(
+                normal.y > 0.9 && way.wear(local) >= 0.59,
+                "lost low way at {p}"
+            );
+        });
+    }
+    assert_eq!(drift.routes, sky::SIGHTS.len());
+    drift.report("sky low ways");
+
+    let mut below = Survey::default();
+    for (i, trail) in deep::trails().iter().enumerate() {
+        let (name, junction) = deep::SIGHTS[i];
+        let bearing = deep::chamber_bearing(i);
+        let end = trail.path[4] - junction;
+        assert_eq!(trail.path[0], junction);
+        assert!(
+            end.dot(bearing) > 0. && end.perp_dot(bearing).abs() < 0.05,
+            "wrong chamber at {name}"
+        );
+        below.trace(&trail.path, |p| {
+            assert!(ar_under(under_floor(p.x, p.y)), "{name} at {p}");
+            // The through gallery deliberately remains bare at the junction.
+            if p.distance(junction) >= 10. {
+                assert!(trail.wear(p) >= 0.5 && deep::packed(p), "{name} at {p}");
+            }
+        });
+    }
+    below.report("Underfold branches");
+
+    // Sum the curved alignment in short chords. A two metre spacing
+    // limits f32 rounding on the far chart and matches the collision grid.
+    let mut total = 0.;
+    for (i, road) in deep::roads().iter().enumerate() {
+        let (from, start) = deep::SIGHTS[i];
+        let (to, end) = deep::SIGHTS[4 + i];
+        assert_eq!(road.point(0.), start);
+        assert_eq!(road.point(1.), end);
+        let count = (road.length() / 2.).ceil() as usize;
+        let mut last = start;
+        let mut metres = 0.;
+        for k in 1..=count {
+            let at = road.point(k as f32 / count as f32);
+            metres += f64::from(last.distance(at));
+            if at.distance(start).min(at.distance(end)) > 12. {
+                assert!(deep::packed(at), "lost road from {from} to {to} at {at}");
+            }
+            last = at;
+        }
+        total += metres;
+        println!("{from} to {to} {:.2} km", metres / 1000.);
+    }
+    println!("Underfold port roads {:.2} km in plan", total / 1000.);
 }

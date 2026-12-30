@@ -201,7 +201,7 @@ fn landmark(p: Vec2, h: f32, teeth: f32, surf: f32) -> f32 {
 }
 
 pub fn height(p: Vec2) -> f32 {
-    super::prospect::shape(p, bedrock(p))
+    super::landings::grade(p, super::prospect::shape(p, bedrock(p)))
 }
 
 pub(super) fn bedrock(p: Vec2) -> f32 {

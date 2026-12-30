@@ -166,6 +166,7 @@ impl Omgivning<'_> {
         match self.rum {
             Rum::Varld => {
                 vaults::obstacles(p, r, ut);
+                expanse::landings::obstacles(p, r, ut);
                 for site in rescue::sites() {
                     let q = site.pos;
                     if (p - q).with_y(0.).length_squared() < (r + site.radius).powi(2) {
@@ -243,6 +244,7 @@ impl Omgivning<'_> {
         let mut u: f32 = 0.0;
         if let Rum::Varld = self.rum {
             let below = ar_under(p.y);
+            u = expanse::landings::draft(p, self.tid);
             let wave = if below { 0. } else { andning(self.tid).max(0.) };
             self.varld.objekt_nara(p, 5., |o| match o.sort {
                 Objekt::Andhal if wave > 0.05 && p.y + 0.5 >= o.pos.y
@@ -303,6 +305,7 @@ fn heavy_going(o: &Omgivning, pos: Vec3, water: f32, ground: f32) -> bool {
     if water > ground + 0.4 { return true; }
     if !matches!(o.marktyp(pos), Mark::Sand | Mark::Sno | Mark::Aska) { return false; }
     // A deck or a packed road spares the animal the effort of soft ground.
+    if matches!(o.rum, Rum::Varld) && ar_under(pos.y) && expanse::deep::packed(vec2(pos.x, pos.z)) { return false; }
     ground <= o.mark(pos) + 0.1
         && !(matches!(o.rum, Rum::Varld) && ((0.0..125.0).contains(&pos.y) || (distant(pos) && !ar_under(pos.y) && o_hojd(pos).is_none()))
              && vag_avst(vec2(pos.x, pos.z)) <= 3.)
@@ -546,6 +549,23 @@ fn steg_inre(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, 
 #[cfg(test)]
 mod test {
     use super::*;
+
+    #[test]
+    fn gallery_wear_only_spares_dry_ash_below() {
+        let v = Varld::ny();
+        let o = Omgivning { varld: &v, rum: &Rum::Varld, tid: 0.,
+            extra: &[], falt: &|_, _| None, borta: &|_| false };
+        // A vent inspection track beneath the untouched sand of Copper Basin.
+        let p = expanse::deep::trails()[5].path[2];
+        let below = vec3(p.x, under_floor(p.x, p.y), p.y);
+        let above = below.with_y(surface_floor(p.x, p.y));
+        assert_eq!(o.marktyp(below), Mark::Aska);
+        assert_eq!(o.marktyp(above), Mark::Sand);
+        assert!(vag_avst(p) > 3.);
+        assert!(!heavy_going(&o, below, o.vatten(below), below.y));
+        assert!(heavy_going(&o, below, below.y + 0.5, below.y));
+        assert!(heavy_going(&o, above, o.vatten(above), above.y));
+    }
 
     #[test]
     fn distant_gaits_integrate_at_the_same_speed_in_all_quadrants() {
