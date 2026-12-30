@@ -1,24 +1,28 @@
 # Production register
 
-**24 of 213** base models verified · **0** passed all motion and engine checks
+**28 of 213** base models verified · **0** passed all motion and engine checks
 
-[Procedure](README.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
+[Procedure](README.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
 
 | Faction | Verified bases | Total plates | Finished |
 | --- | ---: | ---: | ---: |
-| Skeld Watch | 6 | 56 | 0 |
-| Stormkin | 6 | 51 | 0 |
-| Hearthbound | 6 | 53 | 0 |
-| Merefolk | 6 | 53 | 0 |
+| Skeld Watch | 7 | 56 | 0 |
+| Stormkin | 7 | 51 | 0 |
+| Hearthbound | 7 | 53 | 0 |
+| Merefolk | 7 | 53 | 0 |
 
 ## Next group
 
-[411 · The Pass Guard](../../veyr-wardrobe/plates/411.md) · [421 · The Relay Courier](../../veyr-wardrobe/plates/421.md) · [431 · The Harvest Dancer](../../veyr-wardrobe/plates/431.md) · [441 · Listening for the Bells](../../veyr-wardrobe/plates/441.md)
+[511 · In the Anchor Workshop](../../veyr-wardrobe/plates/511.md) · [521 · At the Night Camp](../../veyr-wardrobe/plates/521.md) · [531 · The Feast by the Hearth](../../veyr-wardrobe/plates/531.md) · [541 · Pilot on the Shoal](../../veyr-wardrobe/plates/541.md)
 
 ## Verified models
 
 | Design | People | Faction | Files | Triangles | Finished stages |
 | --- | --- | --- | --- | ---: | --- |
+| [441 · Listening for the Bells](../../veyr-wardrobe/plates/441.md) | Shadowfolk | Merefolk | [Blender](../blend/441.blend) · [GLB](../glb/441.glb) · [Views](../renders/441.png) | 152,658 | Base only |
+| [431 · The Harvest Dancer](../../veyr-wardrobe/plates/431.md) | Shadowfolk | Hearthbound | [Blender](../blend/431.blend) · [GLB](../glb/431.glb) · [Views](../renders/431.png) | 140,260 | Base only |
+| [421 · The Relay Courier](../../veyr-wardrobe/plates/421.md) | Shadowfolk | Stormkin | [Blender](../blend/421.blend) · [GLB](../glb/421.glb) · [Views](../renders/421.png) | 125,092 | Base only |
+| [411 · The Pass Guard](../../veyr-wardrobe/plates/411.md) | Shadowfolk | Skeld Watch | [Blender](../blend/411.blend) · [GLB](../glb/411.glb) · [Views](../renders/411.png) | 145,230 | Base only |
 | [341 · At the Turn of the Tide](../../veyr-wardrobe/plates/341.md) | Wingfolk | Merefolk | [Blender](../blend/341.blend) · [GLB](../glb/341.glb) · [Views](../renders/341.png) | 146,478 | Base only |
 | [331 · The Pollen Festival](../../veyr-wardrobe/plates/331.md) | Wingfolk | Hearthbound | [Blender](../blend/331.blend) · [GLB](../glb/331.glb) · [Views](../renders/331.png) | 120,840 | Base only |
 | [321 · Above the Herd](../../veyr-wardrobe/plates/321.md) | Wingfolk | Stormkin | [Blender](../blend/321.blend) · [GLB](../glb/321.glb) · [Views](../renders/321.png) | 112,154 | Base only |
