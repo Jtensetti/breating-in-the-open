@@ -246,6 +246,7 @@ def main():
                '[Fox cubs](fox-cubs.md) · '
                '[Wingfolk](wingfolk.md) · [Orchard children](orchard-children.md) · '
                '[Lift mechanic in motion](V110-motion.md) · '
+               '[The line rail, saddle grip, squat and ferry signal](harbour-women-motion.md) · '
                '[Harbour children in motion](quay-motion.md) · '
                '[Harbour children](harbour-children.md) · '
                '[Rider, founder and singer](rider-founder-singer.md) · '

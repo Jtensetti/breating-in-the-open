@@ -1,0 +1,27 @@
+{
+  "id": "231",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "697f12cb6c4e8a475df6b102328d12ea0f9dd7f4105003e0bb7bdbe151cd9b85",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/231.json",
+    "pairs": [
+      "Prehensile tail / Striped back panel",
+      "Prehensile tail / forearm and digits",
+      "Prehensile tail / shoe",
+      "Prehensile tail / ankle",
+      "forearm and digits / Striped front apron",
+      "forearm and digits / Laced placket",
+      "forearm and digits / Claret underskirt",
+      "forearm and digits / Olive skirt",
+      "shoe / Olive skirt",
+      "shoe / Striped front apron",
+      "shoe / Striped back panel",
+      "Left shoe / Right shoe",
+      "Left ankle / Right ankle"
+    ],
+    "notes": "harbour-women-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

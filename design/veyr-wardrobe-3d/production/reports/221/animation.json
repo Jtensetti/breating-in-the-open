@@ -1,0 +1,60 @@
+{
+  "id": "221",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "7085f320b7f780ca8db879067af3d424a5e5cacb5cbfbdfa60a9bd617e764bb8",
+  "evidence": {
+    "clips": {
+      "action_221_saddle_grip": {
+        "seconds": 2.133,
+        "deform_m": 0.276,
+        "shift_m": 0.2386
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.025,
+        "shift_m": 0.0309
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.2548,
+        "shift_m": 0.2737
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1442,
+        "shift_m": 0.4871,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1628,
+        "shift_m": 0.179
+      }
+    },
+    "action": "action_221_saddle_grip",
+    "frame": 32,
+    "lowest_sole_m": {
+      "idle-loop": [
+        -0.0,
+        0.0
+      ],
+      "walk-loop": [
+        -0.0,
+        0.0
+      ],
+      "run-loop": [
+        -0.0,
+        0.0014
+      ],
+      "turn": [
+        -0.0,
+        0.0
+      ],
+      "action_221_saddle_grip": [
+        -0.0,
+        0.0
+      ]
+    }
+  }
+}

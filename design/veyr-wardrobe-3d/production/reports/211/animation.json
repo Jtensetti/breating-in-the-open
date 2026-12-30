@@ -1,0 +1,45 @@
+{
+  "id": "211",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "1ab0456f9839120eb8b4411886811b6b0bed4641046e5564932f6eb8ab3c059d",
+  "evidence": {
+    "clips": {
+      "action_211_reach_rail": {
+        "seconds": 2.133,
+        "deform_m": 0.2629,
+        "shift_m": 0.2708
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0348,
+        "shift_m": 0.0311
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.2012,
+        "shift_m": 0.242
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1002,
+        "shift_m": 0.4818,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1287,
+        "shift_m": 0.1577
+      }
+    },
+    "action": "action_211_reach_rail",
+    "frame": 32,
+    "lowest_sole_m": {
+      "idle-loop": null,
+      "walk-loop": null,
+      "run-loop": null,
+      "turn": null,
+      "action_211_reach_rail": null
+    }
+  }
+}
