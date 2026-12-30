@@ -1,24 +1,28 @@
 # Production register
 
-**48 of 213** base models verified · **0** passed all motion and engine checks
+**52 of 213** base models verified · **0** passed all motion and engine checks
 
-[Procedure](README.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
+[Procedure](README.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
 
 | Faction | Verified bases | Total plates | Finished |
 | --- | ---: | ---: | ---: |
-| Skeld Watch | 12 | 56 | 0 |
-| Stormkin | 12 | 51 | 0 |
-| Hearthbound | 12 | 53 | 0 |
+| Skeld Watch | 14 | 56 | 0 |
+| Stormkin | 13 | 51 | 0 |
+| Hearthbound | 13 | 53 | 0 |
 | Merefolk | 12 | 53 | 0 |
 
 ## Next group
 
-[112 · Bathing at Hushfell](../../veyr-wardrobe/plates/112.md) · [122 · The Winter Migration](../../veyr-wardrobe/plates/122.md) · [132 · The Malt Carrier](../../veyr-wardrobe/plates/132.md) · [212 · A Break by the Cableway](../../veyr-wardrobe/plates/212.md)
+[222 · The Herd Counter](../../veyr-wardrobe/plates/222.md) · [232 · At the Apple Scales](../../veyr-wardrobe/plates/232.md) · [242 · Under the Jetty](../../veyr-wardrobe/plates/242.md) · [312 · The Glacier Pilot](../../veyr-wardrobe/plates/312.md)
 
 ## Verified models
 
 | Design | People | Faction | Files | Triangles | Finished stages |
 | --- | --- | --- | --- | ---: | --- |
+| [212 · A Break by the Cableway](../../veyr-wardrobe/plates/212.md) | Knytlings | Skeld Watch | [Blender](../blend/212.blend) · [GLB](../glb/212.glb) · [Views](../renders/212.png) | 175,272 | Base only |
+| [132 · The Malt Carrier](../../veyr-wardrobe/plates/132.md) | Elves | Hearthbound | [Blender](../blend/132.blend) · [GLB](../glb/132.glb) · [Views](../renders/132.png) | 159,252 | Base only |
+| [122 · The Winter Migration](../../veyr-wardrobe/plates/122.md) | Elves | Stormkin | [Blender](../blend/122.blend) · [GLB](../glb/122.glb) · [Views](../renders/122.png) | 155,642 | Base only |
+| [112 · Bathing at Hushfell](../../veyr-wardrobe/plates/112.md) | Elves | Skeld Watch | [Blender](../blend/112.blend) · [GLB](../glb/112.glb) · [Views](../renders/112.png) | 157,506 | Base only |
 | [941 · Guardian at the Water’s Edge](../../veyr-wardrobe/plates/941.md) | Hornfolk | Merefolk | [Blender](../blend/941.blend) · [GLB](../glb/941.glb) · [Views](../renders/941.png) | 264,902 | Base only |
 | [931 · The Seed Bearer](../../veyr-wardrobe/plates/931.md) | Hornfolk | Hearthbound | [Blender](../blend/931.blend) · [GLB](../glb/931.glb) · [Views](../renders/931.png) | 157,666 | Base only |
 | [921 · The Guardian at the Spring](../../veyr-wardrobe/plates/921.md) | Hornfolk | Stormkin | [Blender](../blend/921.blend) · [GLB](../glb/921.glb) · [Views](../renders/921.png) | 153,892 | Base only |

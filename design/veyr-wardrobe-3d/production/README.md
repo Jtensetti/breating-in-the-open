@@ -1,6 +1,6 @@
 # Wardrobe production
 
-[Current register and next group](index.md) · [Elves and Knytlings](comparisons.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Verified assets](status.json) · [Illustrated sources](../../veyr-wardrobe/index.md) · [Finishing brief](HANDOFF.md)
+[Current register and next group](index.md) · [Elves and Knytlings](comparisons.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Verified assets](status.json) · [Illustrated sources](../../veyr-wardrobe/index.md) · [Finishing brief](HANDOFF.md)
 
 Work from the current tip of `design/veyr-kit-1.5.1` in `Jtensetti/breating-in-the-open`. Keep source plates, high-detail studies and playable project files separate. The original eight figures remain the reference cast for the linked display case. New releases go in the same model directories and the [production register](index.md).
 
@@ -32,6 +32,7 @@ The selected checks use saved Blender meshes. Run a focused check with the same 
 
 | Plates | Coverage | Measurements |
 | --- | --- | --- |
+| 112, 122, 132, 212 | Waist ties, winter overlap, horse panels, beard, apron, braces and tail opening | [From Hushfell to Leth](travellers-checks.json) |
 | 311–341 | Transparent membranes and exported material settings | [Wingfolk](wing-checks.json) |
 | 611–641 | Specific surfaces near the harness, tail, coat, apron and crest | [Birdfolk](birdfolk-checks.json) |
 | 711–741 | Tail openings, shoulder cloth and separate rigid ear rotations | [Foxfolk](foxfolk-checks.json) |
