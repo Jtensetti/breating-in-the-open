@@ -80,6 +80,7 @@ def validate(ids,records):
             ('elf-town','check_elf_town','TOWN ','Elven town clothes',{'V124','V224','V324','V424'}),
             ('elf-women','check_elf_women','ELF ','Elven women variations',{'V101','V201','V301','V401'}),
             ('horn-men','check_horn_men','HORN ','Hornfolk men variations',{'V113','V213','V313','V413'}),
+            ('knyt-men','check_knyt_men','KNYT ','Knytling men variations',{'V210','V310','V410'}),
             ('bear-men','check_bear_men','BRUIN ','Bearfolk men rest fit',{'812','822','832','842'}),
             ('fox-variations','check_fox_variations','DEN ','Foxfolk tailoring',{'V115','V215','V315','V415'}),
             ('fox-men','check_fox_men','DEN ','Foxfolk men fit and topology',{'712','722','732','742'}),
@@ -213,6 +214,7 @@ def main():
                '[Hornfolk men at work](forge-men-motion.md) · '
                '[Hornfolk men in motion](horn-men-motion.md) · '
                '[Hornfolk men variations](horn-men.md) · '
+               '[Knytling men variations](knyt-men.md) · '
                '[Foxfolk women variations](fox-womenswear.md) · '
                '[Bearfolk men variations in motion](bear-variations-motion.md) · '
                '[Bearfolk men variations](bear-variations.md) · '
