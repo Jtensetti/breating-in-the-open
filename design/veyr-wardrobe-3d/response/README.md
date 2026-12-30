@@ -48,6 +48,8 @@ godot --headless --script "$PWD/response/test_exports.gd" -- "$PWD/rigged"
 
 It then stops playback and resets the skeleton. Each stage applies a 5 m/s calibration wind along the attachment's local X axis for 90 ticks at 60 Hz. The test checks movement, a frozen hold during reversal, a thawed reversal, weaker wet deflection and a final reset. For example, the V425 fur root moved 8.38° dry and 5.028° wet. The wet response is a tuning choice. The test does not measure real wind fields, the entire garment, fur strands, collisions, lighting or sound.
 
+For V105, use the raised tips of the short crest. The rigid ears follow the head and the heel springs belong to the action. The exposed hair tips now have their own weighted joint.
+
 ## Test metal contact on the council bell
 
 ```sh

@@ -4,6 +4,13 @@ const Response = preload("wardrobe_response.gd")
 # On these skeletons the ears stay rigid with the head. Pick the actual
 # driven pieces so this exercises both ownership and the released joint.
 const GARMENTS = {
+	"411": ["panel.L"],
+	"421": ["vent.L", "edge.L"],
+	"431": ["sash", "fringe"],
+	"441": ["mantle"],
+	"V105": ["crest"],
+	"V205": ["shaft", "barbs"],
+	"V305": ["apron"],
 	"S304": ["chain", "coin"],
 	"S404": ["silk", "pearls"],
 	"S402": ["plume", "plume_mid", "plume_tip"],

@@ -22,6 +22,7 @@ class Guardian(Horn):
         self.k=int(self.plate[1])-1
         self.rig['lineage']='Hornfolk'
         if self.k==0:
+            bone('crest','head',(0,-32,864),(0,12,900))
             for s,d in SIDES:
                 bone('coil'+d,'foot'+d,(s*84,29,15),(s*84,29,49))
             obj=bpy.data.objects['Left hand']
@@ -62,7 +63,8 @@ class Guardian(Horn):
         d='.L' if name.startswith('Left ') or not name.startswith('Right ') and x>0 else '.R'
         if name in ('Nape','Cheeks and nose bridge'):
             return chain(['chest','neck','head'],(z-705)/37)
-        if name in ('Combed hair','Brows and mouth','Braided knot','Short crest',
+        if name=='Short crest':return mix('head','crest',ease((z-873)/23))
+        if name in ('Combed hair','Brows and mouth','Braided knot',
                     'High plait','Left feather ferrule') or name.endswith((
                     ' temple wave',' horn',' temple curl',' tapered ear')):return {'head':1}
         if name=='Left feather fan':
@@ -174,6 +176,8 @@ class Guardian(Horn):
            'chest':rot(.43*lean+.52*sin(p-.32),0,twist),
            'neck':rot(-.34*lean+cos(p)+8*reach-5*cast+6*watch,0,.42*gaze),
            'head':rot(-.32*lean+sin(p-.5)+9*reach-6*cast+9*watch,0,.58*gaze)}
+        if self.k==0:
+            m['crest']=rot(x=-(5 if run else 2)*sin(p-.9),y=2*cos(p-.64)+3*reach)
         angles=[]
         for s,d in SIDES:
             progress=(t+(.5 if s<0 else 0))%1
