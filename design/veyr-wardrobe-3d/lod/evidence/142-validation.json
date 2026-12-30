@@ -1,0 +1,328 @@
+{
+  "10m": {
+    "path": "rigged/142.glb",
+    "sha256": "9490c8b84790b62c44c86606b9459a7ab25825e0712f24e5f1476cdd4bfdf67c",
+    "triangles": 15454,
+    "bytes": 1430332,
+    "materials": 2,
+    "mesh_nodes": 27,
+    "primitives": 28,
+    "clips": 5,
+    "joints": 45,
+    "joint_names": [
+      "root",
+      "hips",
+      "back.L",
+      "fall.L",
+      "back.R",
+      "fall.R",
+      "front.L",
+      "lower.L",
+      "front.R",
+      "lower.R",
+      "Seat",
+      "spine",
+      "chest",
+      "cape",
+      "border",
+      "neck",
+      "head",
+      "ear.L",
+      "ear_tip.L",
+      "ear.R",
+      "ear_tip.R",
+      "hair0",
+      "hair1",
+      "hair2",
+      "hair3",
+      "shoulder.L",
+      "upper_arm.L",
+      "forearm.L",
+      "hand.L",
+      "GripL",
+      "shoulder.R",
+      "upper_arm.R",
+      "forearm.R",
+      "hand.R",
+      "GripR",
+      "thigh.L",
+      "shin.L",
+      "foot.L",
+      "Sole.L",
+      "toe.L",
+      "thigh.R",
+      "shin.R",
+      "foot.R",
+      "Sole.R",
+      "toe.R"
+    ],
+    "clip_duration_s": {
+      "action_142_memorial_bow": 2.133333444595337,
+      "idle-loop": 2.4000000953674316,
+      "run-loop": 0.6666666865348816,
+      "turn": 1.2000000476837158,
+      "walk-loop": 1.0
+    },
+    "validator": {
+      "plate": "142",
+      "errors": [],
+      "warnings": [],
+      "joints": 45,
+      "weighted_joints": 35,
+      "meshes": 27,
+      "vertices": 16012,
+      "clips": {
+        "action_142_memorial_bow": {
+          "seconds": 2.133,
+          "deform_m": 0.4449,
+          "shift_m": 0.6565
+        },
+        "idle-loop": {
+          "seconds": 2.4,
+          "deform_m": 0.1992,
+          "shift_m": 0.2159
+        },
+        "run-loop": {
+          "seconds": 0.667,
+          "deform_m": 0.6626,
+          "shift_m": 0.5611
+        },
+        "turn": {
+          "seconds": 1.2,
+          "deform_m": 0.229,
+          "shift_m": 0.7695,
+          "yaw_deg": 90.0
+        },
+        "walk-loop": {
+          "seconds": 1.0,
+          "deform_m": 0.4983,
+          "shift_m": 0.3903
+        }
+      }
+    },
+    "godot": [
+      "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org",
+      "",
+      "142.glb  45 bones  27 meshes  action_142_memorial_bow 35\u00b0, idle-loop 10\u00b0 loop, run-loop 64\u00b0 loop, turn 90\u00b0, walk-loop 38\u00b0 loop",
+      "Checked 1 files. Failures: 0"
+    ]
+  },
+  "40m": {
+    "path": "lod/40m/142.glb",
+    "sha256": "f84eb59bb4150139220628b6bbc76cee89e9c0686841a59ff89313e94c8cb6ab",
+    "triangles": 4819,
+    "bytes": 755368,
+    "materials": 2,
+    "mesh_nodes": 1,
+    "primitives": 2,
+    "clips": 5,
+    "joints": 45,
+    "joint_names": [
+      "root",
+      "hips",
+      "back.L",
+      "fall.L",
+      "back.R",
+      "fall.R",
+      "front.L",
+      "lower.L",
+      "front.R",
+      "lower.R",
+      "Seat",
+      "spine",
+      "chest",
+      "cape",
+      "border",
+      "neck",
+      "head",
+      "ear.L",
+      "ear_tip.L",
+      "ear.R",
+      "ear_tip.R",
+      "hair0",
+      "hair1",
+      "hair2",
+      "hair3",
+      "shoulder.L",
+      "upper_arm.L",
+      "forearm.L",
+      "hand.L",
+      "GripL",
+      "shoulder.R",
+      "upper_arm.R",
+      "forearm.R",
+      "hand.R",
+      "GripR",
+      "thigh.L",
+      "shin.L",
+      "foot.L",
+      "Sole.L",
+      "toe.L",
+      "thigh.R",
+      "shin.R",
+      "foot.R",
+      "Sole.R",
+      "toe.R"
+    ],
+    "clip_duration_s": {
+      "action_142_memorial_bow": 2.133333444595337,
+      "idle-loop": 2.4000000953674316,
+      "run-loop": 0.6666666865348816,
+      "turn": 1.2000000476837158,
+      "walk-loop": 1.0
+    },
+    "reduction_pct": 68.817,
+    "validator": {
+      "plate": "142",
+      "errors": [],
+      "warnings": [],
+      "joints": 45,
+      "weighted_joints": 35,
+      "meshes": 1,
+      "vertices": 6828,
+      "clips": {
+        "action_142_memorial_bow": {
+          "seconds": 2.133,
+          "deform_m": 0.3985,
+          "shift_m": 0.6554
+        },
+        "idle-loop": {
+          "seconds": 2.4,
+          "deform_m": 0.2025,
+          "shift_m": 0.2179
+        },
+        "run-loop": {
+          "seconds": 0.667,
+          "deform_m": 0.6467,
+          "shift_m": 0.5611
+        },
+        "turn": {
+          "seconds": 1.2,
+          "deform_m": 0.2365,
+          "shift_m": 0.7637,
+          "yaw_deg": 90.0
+        },
+        "walk-loop": {
+          "seconds": 1.0,
+          "deform_m": 0.4767,
+          "shift_m": 0.3903
+        }
+      }
+    },
+    "godot": [
+      "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org",
+      "",
+      "142.glb  45 bones  1 meshes  action_142_memorial_bow 35\u00b0, idle-loop 10\u00b0 loop, run-loop 64\u00b0 loop, turn 90\u00b0, walk-loop 38\u00b0 loop",
+      "Checked 1 files. Failures: 0"
+    ]
+  },
+  "120m": {
+    "path": "lod/120m/142.glb",
+    "sha256": "5da4fd97afc517d6fc37361de30b6df70e1a670bdfbd94f4bc025f252d95e48d",
+    "triangles": 887,
+    "bytes": 374020,
+    "materials": 2,
+    "mesh_nodes": 1,
+    "primitives": 2,
+    "clips": 5,
+    "joints": 45,
+    "joint_names": [
+      "root",
+      "hips",
+      "back.L",
+      "fall.L",
+      "back.R",
+      "fall.R",
+      "front.L",
+      "lower.L",
+      "front.R",
+      "lower.R",
+      "Seat",
+      "spine",
+      "chest",
+      "cape",
+      "border",
+      "neck",
+      "head",
+      "ear.L",
+      "ear_tip.L",
+      "ear.R",
+      "ear_tip.R",
+      "hair0",
+      "hair1",
+      "hair2",
+      "hair3",
+      "shoulder.L",
+      "upper_arm.L",
+      "forearm.L",
+      "hand.L",
+      "GripL",
+      "shoulder.R",
+      "upper_arm.R",
+      "forearm.R",
+      "hand.R",
+      "GripR",
+      "thigh.L",
+      "shin.L",
+      "foot.L",
+      "Sole.L",
+      "toe.L",
+      "thigh.R",
+      "shin.R",
+      "foot.R",
+      "Sole.R",
+      "toe.R"
+    ],
+    "clip_duration_s": {
+      "action_142_memorial_bow": 2.133333444595337,
+      "idle-loop": 2.4000000953674316,
+      "run-loop": 0.6666666865348816,
+      "turn": 1.2000000476837158,
+      "walk-loop": 1.0
+    },
+    "reduction_pct": 94.26,
+    "validator": {
+      "plate": "142",
+      "errors": [],
+      "warnings": [],
+      "joints": 45,
+      "weighted_joints": 35,
+      "meshes": 1,
+      "vertices": 1239,
+      "clips": {
+        "action_142_memorial_bow": {
+          "seconds": 2.133,
+          "deform_m": 0.3894,
+          "shift_m": 0.6552
+        },
+        "idle-loop": {
+          "seconds": 2.4,
+          "deform_m": 0.195,
+          "shift_m": 0.2163
+        },
+        "run-loop": {
+          "seconds": 0.667,
+          "deform_m": 0.6563,
+          "shift_m": 0.5611
+        },
+        "turn": {
+          "seconds": 1.2,
+          "deform_m": 0.2314,
+          "shift_m": 0.7698,
+          "yaw_deg": 90.0
+        },
+        "walk-loop": {
+          "seconds": 1.0,
+          "deform_m": 0.4881,
+          "shift_m": 0.3903
+        }
+      }
+    },
+    "godot": [
+      "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org",
+      "",
+      "142.glb  45 bones  1 meshes  action_142_memorial_bow 35\u00b0, idle-loop 10\u00b0 loop, run-loop 64\u00b0 loop, turn 90\u00b0, walk-loop 38\u00b0 loop",
+      "Checked 1 files. Failures: 0"
+    ]
+  }
+}

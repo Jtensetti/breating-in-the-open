@@ -35,15 +35,12 @@
   "calibrated_one_chain": 213,
   "close_budget_count": 213,
   "additive_calibrated_count": 213,
-  "distance_pair_count": 9,
+  "distance_pair_count": 12,
   "live_collision_count": 0,
   "crowd_verified_count": 0,
   "pending": {
     "close_over_budget": [],
     "distance_missing_or_unaccepted": [
-      "133",
-      "141",
-      "142",
       "143",
       "211",
       "212",
@@ -1384,7 +1381,44 @@
         ],
         "within_budget": true
       },
-      "distance": {},
+      "distance": {
+        "40m": {
+          "sha256": "071f3265d670c08e4f26d45d5287f9220f475513ee8be07199da34e6edfbbaf7",
+          "bytes": 681544,
+          "triangles": 4904,
+          "vertices": 6645,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 38,
+          "clips": [
+            "action_133_scoop",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        },
+        "120m": {
+          "sha256": "2ad144a65c550e2610de8231e1daf790598b6937aebb711e584db0943b776104",
+          "bytes": 319392,
+          "triangles": 893,
+          "vertices": 1363,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 38,
+          "clips": [
+            "action_133_scoop",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        }
+      },
       "one_chain_calibration": {
         "chain": [
           "apron0",
@@ -1433,7 +1467,44 @@
         ],
         "within_budget": true
       },
-      "distance": {},
+      "distance": {
+        "40m": {
+          "sha256": "a7de67df7b8e4c0bbff0b02dc18a960c354257ae0d6f3fdb07cd1033d84f9d66",
+          "bytes": 718840,
+          "triangles": 4670,
+          "vertices": 6093,
+          "surfaces": 2,
+          "materials": 2,
+          "joints": 47,
+          "clips": [
+            "action_141_reap",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        },
+        "120m": {
+          "sha256": "bf086bb2342734537af7088cb37026c5a9a20ffcfec528b6d69c97cd4e3601b0",
+          "bytes": 379960,
+          "triangles": 898,
+          "vertices": 1153,
+          "surfaces": 2,
+          "materials": 2,
+          "joints": 47,
+          "clips": [
+            "action_141_reap",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        }
+      },
       "one_chain_calibration": {
         "chain": [
           "hair0",
@@ -1482,7 +1553,44 @@
         ],
         "within_budget": true
       },
-      "distance": {},
+      "distance": {
+        "40m": {
+          "sha256": "f84eb59bb4150139220628b6bbc76cee89e9c0686841a59ff89313e94c8cb6ab",
+          "bytes": 755368,
+          "triangles": 4819,
+          "vertices": 6828,
+          "surfaces": 2,
+          "materials": 2,
+          "joints": 45,
+          "clips": [
+            "action_142_memorial_bow",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        },
+        "120m": {
+          "sha256": "5da4fd97afc517d6fc37361de30b6df70e1a670bdfbd94f4bc025f252d95e48d",
+          "bytes": 374020,
+          "triangles": 887,
+          "vertices": 1239,
+          "surfaces": 2,
+          "materials": 2,
+          "joints": 45,
+          "clips": [
+            "action_142_memorial_bow",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        }
+      },
       "one_chain_calibration": {
         "chain": [
           "hair0",

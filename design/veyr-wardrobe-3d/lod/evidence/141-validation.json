@@ -1,0 +1,147 @@
+{
+  "id": "141",
+  "tools": {
+    "godot": "4.8.stable.official.6b1d9928d",
+    "blender_review": "5.3.1"
+  },
+  "tiers": {
+    "10m": {
+      "sha256": "0d59ef592c8fb4c80ff93141da81689bb3541426ef62f3cd4609b1055bbf813c",
+      "bytes": 1351460,
+      "triangles": 14520,
+      "vertices": 14732,
+      "surfaces": 26,
+      "materials": 2,
+      "joints": 47,
+      "clips": [
+        "action_141_reap",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "named_joint_palette_equal": true,
+      "joint_hierarchy_equal": true,
+      "clip_duration_max_error_s": 0.0,
+      "all_primitives_have_uvs": true
+    },
+    "40m": {
+      "sha256": "a7de67df7b8e4c0bbff0b02dc18a960c354257ae0d6f3fdb07cd1033d84f9d66",
+      "bytes": 718840,
+      "triangles": 4670,
+      "vertices": 6093,
+      "surfaces": 2,
+      "materials": 2,
+      "joints": 47,
+      "clips": [
+        "action_141_reap",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "named_joint_palette_equal": true,
+      "joint_hierarchy_equal": true,
+      "clip_duration_max_error_s": 0.0,
+      "all_primitives_have_uvs": true,
+      "godot_smoke": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\n141.glb  47 bones  1 meshes  action_141_reap 78\u00b0, idle-loop 10\u00b0 loop, run-loop 64\u00b0 loop, turn 90\u00b0, walk-loop 38\u00b0 loop\nChecked 1 files. Failures: 0",
+      "python_validator": {
+        "plate": "141",
+        "file": "lod/40m/141.glb",
+        "errors": [],
+        "warnings": [],
+        "joints": 47,
+        "weighted_joints": 37,
+        "meshes": 1,
+        "vertices": 6093,
+        "clips": {
+          "action_141_reap": {
+            "seconds": 2.133,
+            "deform_m": 0.6899,
+            "shift_m": 0.8978
+          },
+          "idle-loop": {
+            "seconds": 2.4,
+            "deform_m": 0.1225,
+            "shift_m": 0.1617
+          },
+          "run-loop": {
+            "seconds": 0.667,
+            "deform_m": 0.5075,
+            "shift_m": 0.567
+          },
+          "turn": {
+            "seconds": 1.2,
+            "deform_m": 0.1683,
+            "shift_m": 0.7784,
+            "yaw_deg": 90.0
+          },
+          "walk-loop": {
+            "seconds": 1.0,
+            "deform_m": 0.3489,
+            "shift_m": 0.3941
+          }
+        }
+      }
+    },
+    "120m": {
+      "sha256": "bf086bb2342734537af7088cb37026c5a9a20ffcfec528b6d69c97cd4e3601b0",
+      "bytes": 379960,
+      "triangles": 898,
+      "vertices": 1153,
+      "surfaces": 2,
+      "materials": 2,
+      "joints": 47,
+      "clips": [
+        "action_141_reap",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "named_joint_palette_equal": true,
+      "joint_hierarchy_equal": true,
+      "clip_duration_max_error_s": 0.0,
+      "all_primitives_have_uvs": true,
+      "godot_smoke": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\n141.glb  47 bones  1 meshes  action_141_reap 78\u00b0, idle-loop 10\u00b0 loop, run-loop 64\u00b0 loop, turn 90\u00b0, walk-loop 38\u00b0 loop\nChecked 1 files. Failures: 0",
+      "python_validator": {
+        "plate": "141",
+        "file": "lod/120m/141.glb",
+        "errors": [],
+        "warnings": [],
+        "joints": 47,
+        "weighted_joints": 37,
+        "meshes": 1,
+        "vertices": 1153,
+        "clips": {
+          "action_141_reap": {
+            "seconds": 2.133,
+            "deform_m": 0.6543,
+            "shift_m": 0.8978
+          },
+          "idle-loop": {
+            "seconds": 2.4,
+            "deform_m": 0.1268,
+            "shift_m": 0.1617
+          },
+          "run-loop": {
+            "seconds": 0.667,
+            "deform_m": 0.5716,
+            "shift_m": 0.5731
+          },
+          "turn": {
+            "seconds": 1.2,
+            "deform_m": 0.2021,
+            "shift_m": 0.7898,
+            "yaw_deg": 90.0
+          },
+          "walk-loop": {
+            "seconds": 1.0,
+            "deform_m": 0.4166,
+            "shift_m": 0.399
+          }
+        }
+      }
+    }
+  }
+}

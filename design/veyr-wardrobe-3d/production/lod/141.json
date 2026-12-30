@@ -1,0 +1,30 @@
+{
+  "id": "141",
+  "close_sha256": "0d59ef592c8fb4c80ff93141da81689bb3541426ef62f3cd4609b1055bbf813c",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "a7de67df7b8e4c0bbff0b02dc18a960c354257ae0d6f3fdb07cd1033d84f9d66",
+      "triangles": 4670,
+      "bytes": 718840
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "bf086bb2342734537af7088cb37026c5a9a20ffcfec528b6d69c97cd4e3601b0",
+      "triangles": 898,
+      "bytes": 379960
+    }
+  },
+  "validation": "lod/evidence/141-validation.json",
+  "silhouette": "lod/evidence/141-silhouettes.json",
+  "render": "lod/evidence/141-silhouettes.jpg",
+  "switch_preview": "lod/preview_lod.gd",
+  "switch_measurements": "lod/evidence/141-switch.json",
+  "scope": "Standalone individually fitted distance models, re-imported pose comparison and selected sickle-versus-mantle/wrap BVH intersection checks across all reaping frames, isolated Python/Godot motion and distance switch continuity. No live cloth, global contact map, continuous swept collision, or rendered crowd benchmark.",
+  "evidence_sha256": {
+    "lod/evidence/141-validation.json": "d546d5bfdc93d360643d923495e7d6ea5eb394984e0e7e555c66c87984f468f9",
+    "lod/evidence/141-silhouettes.json": "522b9a1b715f9315a7c16021af82760ece0631ae24f52f828530d35d3de9954f",
+    "lod/evidence/141-silhouettes.jpg": "4fc9a9d639b4138b245985716cbbcd93e8ed4d07e8ddeacd4a2c17d92ef5b679",
+    "lod/evidence/141-switch.json": "14af195455afb2b3e3f5b762f8abc82f668ba6e121966d69a4b7be7ce3ad9e0d"
+  }
+}

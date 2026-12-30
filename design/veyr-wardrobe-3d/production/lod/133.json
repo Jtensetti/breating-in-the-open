@@ -1,0 +1,25 @@
+{
+  "id": "133",
+  "close_sha256": "e817b5fbaf6f849974d5819938cd346cc9a34a5bd0b5706af7a2daf5777672c8",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "071f3265d670c08e4f26d45d5287f9220f475513ee8be07199da34e6edfbbaf7",
+      "triangles": 4904,
+      "bytes": 681544
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "2ad144a65c550e2610de8231e1daf790598b6937aebb711e584db0943b776104",
+      "triangles": 893,
+      "bytes": 319392
+    }
+  },
+  "validation": "lod/evidence/133-validation.json",
+  "silhouette": "lod/evidence/133-silhouettes.json",
+  "render": "lod/evidence/133-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/133-motion.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "switch_measurements": "lod/evidence/133-switch.json",
+  "scope": "Standalone individually fitted child distance geometry, skinned animations, visual samples, sampled floor, two-handed apron clearance, rear panel joint and switch continuity. Far right fingertip clearance peaks at 3.58 mm rather than the close 3 mm target; distant visual concession. No live cloth, whole-body collision or crowd benchmark."
+}
