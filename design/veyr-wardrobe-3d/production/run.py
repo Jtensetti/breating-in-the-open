@@ -82,6 +82,7 @@ def validate(ids,records):
             ('horn-men','check_horn_men','HORN ','Hornfolk men variations',{'V113','V213','V313','V413'}),
             ('knyt-men','check_knyt_men','KNYT ','Knytling men variations',{'V210','V310','V410'}),
             ('knyt-women','check_knyt_women','KNW ','Knytling women variations',{'V102','V202','V302','V402'}),
+            ('knyt-trade','check_knyt_trade','KTR ','Knytling trades',{'V123','V223','V323','V423'}),
             ('bear-men','check_bear_men','BRUIN ','Bearfolk men rest fit',{'812','822','832','842'}),
             ('fox-variations','check_fox_variations','DEN ','Foxfolk tailoring',{'V115','V215','V315','V415'}),
             ('fox-men','check_fox_men','DEN ','Foxfolk men fit and topology',{'712','722','732','742'}),
@@ -224,6 +225,7 @@ def main():
                '[Knytling men variations](knyt-men.md) · '
                '[Knytling women in motion](knyt-women-motion.md) · '
                '[Knytling women variations](knyt-women.md) · '
+               '[Knytling trades](knyt-trade.md) · '
                '[Foxfolk women variations](fox-womenswear.md) · '
                '[Bearfolk men variations in motion](bear-variations-motion.md) · '
                '[Bearfolk men variations](bear-variations.md) · '
