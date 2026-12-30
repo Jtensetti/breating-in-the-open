@@ -1,6 +1,6 @@
 # Wardrobe production
 
-[Current register and next group](index.md) · [Elves and Knytlings](comparisons.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Verified assets](status.json) · [Illustrated sources](../../veyr-wardrobe/index.md) · [Finishing brief](HANDOFF.md)
+[Current register and next group](index.md) · [Elves and Knytlings](comparisons.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Verified assets](status.json) · [Illustrated sources](../../veyr-wardrobe/index.md) · [Finishing brief](HANDOFF.md)
 
 Work from the current tip of `design/veyr-kit-1.5.1` in `Jtensetti/breating-in-the-open`. Keep source plates, high-detail studies and playable project files separate. The original eight figures remain the reference cast for the linked display case. New releases go in the same model directories and the [production register](index.md).
 
@@ -25,6 +25,19 @@ A numeric ID uses `src/m111.py`, a lettered ID uses `src/v108.py` or `src/s101.p
 Check the four views visually before recording a batch. The verification command reopens every selected native file, loads the GLB with Godot and records actual checksums for mesh sources, editable files, exports and sheets. The command keeps previously verified records. `python3 production/run.py audit` rechecks every registered model against the stored digests, including earlier batches. A partial working copy may run targeted checks. A full checkout is required for a collection audit.
 
 Publish the updated sources, `blend/`, `glb/`, `renders/`, catalogue, per-plate links, English notes, status and index together. Check the latest branch tip before publishing. Reconcile concurrent additions by ID, never by replacing another batch. Verify the resulting tree and commit on GitHub. Do not treat unsent output as complete.
+
+### Fit checks in the base audit
+
+The selected checks use saved Blender meshes. Run a focused check with the same IDs passed to the relevant script, for example `blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P src/check_foxfolk.py -- 721`. Both `verify` and `audit` compare the recorded measurements with the script output. Only update a measurement after inspecting the corresponding change in the model.
+
+| Plates | Coverage | Measurements |
+| --- | --- | --- |
+| 311–341 | Transparent membranes and exported material settings | [Wingfolk](wing-checks.json) |
+| 611–641 | Specific surfaces near the harness, tail, coat, apron and crest | [Birdfolk](birdfolk-checks.json) |
+| 711–741 | Tail openings, shoulder cloth and separate rigid ear rotations | [Foxfolk](foxfolk-checks.json) |
+| 811–841 | Harness fit, hat and kerchief openings, gussets, clasps and rigid bell orientations | [Bearfolk](bearfolk-checks.json) |
+
+The listed surface tests exclude intentional contacts at selected seams and fasteners. Samples of rigid orientations cannot establish deformation, dynamics or uninterrupted clearance between samples. Preserve the motion checks on the original plates for the finishing pass.
 
 ## Pass 2 · Deformation and motion
 
