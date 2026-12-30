@@ -72,6 +72,7 @@ def validate(ids,records):
             ('flight-film','check_wings','WING ','Adult membrane separation',{'V103','V203','V403'}),
             ('loft','check_loft','LOFT ','Orchard menswear',{'V111','V211','V311','V411'}),
             ('loft-film','check_wings','WING ','Orchard membrane separation',{'V111','V211','V311','V411'}),
+            ('court','check_court','COURT ','Dry Nave tailoring',{'V104','V204','V404'}),
             ('airmen','check_wings','WING ','Three membrane sets and GLB alpha',{'322','332','342'}),
             ('ropewalk','check_ropewalk','WALK ','Fittings, wing spread and mask tilt',{'322','332','342','412'}),
             ('snow','check_snow','SNOW ','Masks, lacing, rigid reach and horn turns',{'422','432','442','512'}),
@@ -142,6 +143,28 @@ def validate(ids,records):
             if actual!=expected:
                 raise ValueError('Godot alpha values differ from GLB on '+code)
         print('Godot membrane checks passed for',*wing_ids)
+    court_ids=[code for code in ids if code in {'V104','V204','V404'}]
+    if court_ids:
+        saved={r['id']:r for r in read(HERE/'court-godot.json')}
+        fits={r['id']:r for r in read(HERE/'court-checks.json')}
+        checked=subprocess.run([os.getenv('GODOT','godot'),'--headless','--script',
+            str(ROOT/'src/check_court.gd'),'--',str(ROOT),*court_ids],cwd=ROOT,
+            stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+        measured=[json.loads(line[5:]) for line in checked.stdout.splitlines() if line.startswith('MASK ')]
+        if checked.returncode or measured!=[saved[code] for code in court_ids]:
+            print(checked.stdout)
+            raise ValueError('Dry Nave import changed')
+        for code in court_ids:
+            fit_record,godot_record=fits[code],saved[code]
+            if fit_record['alpha_milli']!=godot_record['alpha_milli']:
+                raise ValueError('Shell transmission changed on '+code)
+            for test,actual in zip(fit_record['probes'],godot_record['bounds_mm'],strict=True):
+                boxes=test['bounds_mm']
+                if len(boxes)!=7 or len(actual)!=7 or any(
+                        len(x)!=6 or len(y)!=6 or max(abs(i-j) for i,j in zip(x,y))>1
+                        for x,y in zip(boxes,actual)):
+                    raise ValueError('Dry Nave bounds differ by more than 1 mm on '+code)
+        print('Godot Dry Nave checks passed for',*court_ids)
     rook_ids=[code for code in ids if code in {'613','623','633','643'}]
     if rook_ids:
         saved={r['id']:r for r in read(HERE/'rook-godot.json')}
@@ -329,7 +352,7 @@ def main():
                '[Fox cubs in motion](cub-motion.md) · '
                '[Fox cubs](fox-cubs.md) · '
                '[Four wings in motion](glade-motion.md) · '
-               '[Wingfolk](wingfolk.md) · [Orchard children](orchard-children.md) · [Three wing fittings](flight-studies.md) · [Orchard men](loft-men.md) · [Dry Nave children](nave-children.md) · [Rookery children](rook-children.md) · [Young Hornfolk](crag-children.md) · '
+               '[Wingfolk](wingfolk.md) · [Orchard children](orchard-children.md) · [Three wing fittings](flight-studies.md) · [Orchard men](loft-men.md) · [Dry Nave masks](nave-court.md) · [Dry Nave children](nave-children.md) · [Rookery children](rook-children.md) · [Young Hornfolk](crag-children.md) · '
                '[Lift mechanic in motion](V110-motion.md) · '
                '[The line rail, saddle grip, squat and ferry signal](harbour-women-motion.md) · '
                '[Canal workers in motion](canal-men-motion.md) · '
