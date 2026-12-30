@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "612",
+    "errors": [],
+    "warnings": [],
+    "joints": 54,
+    "weighted_joints": 53,
+    "meshes": 45,
+    "vertices": 15978,
+    "clips": {
+      "action_612_release_fleece": {
+        "seconds": 2.133,
+        "deform_m": 0.4923,
+        "shift_m": 0.533
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.1449,
+        "shift_m": 0.1707
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.2455,
+        "shift_m": 0.2881
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.3044,
+        "shift_m": 1.1727,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.151,
+        "shift_m": 0.1907
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/612.png": "a10ed6b3b6888db12af7d7514ea476b7416c1bccd9a9fa0b9b9dad914fca38fb",
+    "production/poses/612.json": "be33fed3920e59a512d41d99a1fd6226587df330690a1698a9a40f989346eae2",
+    "rigged/612.glb": "41af2df4016ccd96db6b01fb33a2ddaa80c11426a28231626799583c75132051"
+  },
+  "godot": "612.glb  54 bones  45 meshes  action_612_release_fleece 61°, idle-loop 5° loop, run-loop 55° loop, turn 89°, walk-loop 41° loop"
+}

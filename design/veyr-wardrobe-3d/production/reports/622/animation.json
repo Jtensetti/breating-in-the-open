@@ -1,0 +1,60 @@
+{
+  "id": "622",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "625c4e4c6cc384accc9cf92ffda310b17c2140c2b9d0f91959937762c7079da8",
+  "evidence": {
+    "clips": {
+      "action_622_fold_headwind": {
+        "seconds": 2.133,
+        "deform_m": 0.5063,
+        "shift_m": 0.6248
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.1889,
+        "shift_m": 0.1687
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.299,
+        "shift_m": 0.2837
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2448,
+        "shift_m": 1.1574,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1965,
+        "shift_m": 0.1869
+      }
+    },
+    "action": "action_622_fold_headwind",
+    "frame": 33,
+    "lowest_sole_m": {
+      "idle-loop": [
+        -0.0,
+        -0.0
+      ],
+      "walk-loop": [
+        -0.0,
+        0.0
+      ],
+      "run-loop": [
+        -0.0,
+        0.0007
+      ],
+      "turn": [
+        -0.0,
+        0.0
+      ],
+      "action_622_fold_headwind": [
+        -0.0,
+        0.0
+      ]
+    }
+  }
+}
