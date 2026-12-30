@@ -36,6 +36,14 @@ def record(ids):
                 images = [HERE/'poses'/(code+ext) for ext in ('.png','.json')]
                 if set(read(images[1])) != set(result['clips']):
                     raise ValueError('Pose coverage does not match the export for '+code)
+            if code in ('V115','V315','V415'):
+                tables = HERE/'poses/tables.json'
+                test = read(tables)[code]
+                if test['action'] not in result['clips'] or any(test['intersections'].values()):
+                    raise ValueError('Check the furniture clearances for '+code)
+                images.append(tables)
+                if code == 'V315':
+                    images.append(HERE/'poses/V315-candle.png')
             evidence = {str(f.relative_to(ROOT)):digest(f) for f in images}
             evidence[str(source.relative_to(ROOT))] = digest(target)
             reports[code] = dict(validator=result, sha256=evidence)

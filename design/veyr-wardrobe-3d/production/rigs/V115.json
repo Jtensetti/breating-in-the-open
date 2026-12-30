@@ -1,0 +1,46 @@
+{
+  "validator": {
+    "plate": "V115",
+    "errors": [],
+    "warnings": [],
+    "joints": 45,
+    "weighted_joints": 28,
+    "meshes": 26,
+    "vertices": 17882,
+    "clips": {
+      "action_V115_drive": {
+        "seconds": 2.133,
+        "deform_m": 0.2711,
+        "shift_m": 0.4363
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.1307,
+        "shift_m": 0.2486
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.6115,
+        "shift_m": 0.684
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2217,
+        "shift_m": 0.7157,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.4091,
+        "shift_m": 0.4799
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V115.png": "232ccfacca24baf6aed36c2ac55a122427482e579ec90c4dcc28ebd9067d5b64",
+    "production/poses/V115.json": "e09f7913c78efef10451c8c7fc2c3997a9d3973e9123db567fe2bb5cdbba291a",
+    "production/poses/tables.json": "0821a5a764294f51c8678e5b9a3b414e61f0f48e91935b9f5891d37719f8bbb1",
+    "rigged/V115.glb": "4a399f44fa1f6cf222160840c37ecdddc31ee7aa19707fcad54f0b7dcae33650"
+  },
+  "godot": "V115.glb  45 bones  26 meshes  action_V115_drive 23°, idle-loop 12° loop, run-loop 63° loop, turn 90°, walk-loop 40° loop"
+}

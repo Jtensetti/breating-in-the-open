@@ -1,15 +1,15 @@
 # Production register
 
-**87 of 213** base models verified · **13** rigged · **13** passed all motion and engine checks
+**87 of 213** base models verified · **17** rigged · **17** passed all motion and engine checks
 
 [Procedure](README.md) · [Physics and materials](../MECHANICS.md) · [Foxfolk men](fox-men.md) · [Foxfolk variations](fox-variations.md) · [Bearfolk men](bear-men.md) · [Cold store worker](V108-motion.md) · [Bearfolk motions](bear-motion.md) · [Elven children](elf-children.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Rider, founder and singer](rider-founder-singer.md) · [From the stable to the shaft](stable-to-shaft.md) · [Winter and water](winter-and-water.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
 
 | Faction | Verified bases | Total plates | Finished |
 | --- | ---: | ---: | ---: |
-| Skeld Watch | 22 | 56 | 4 |
-| Stormkin | 22 | 51 | 3 |
-| Hearthbound | 22 | 53 | 3 |
-| Merefolk | 21 | 53 | 3 |
+| Skeld Watch | 22 | 56 | 5 |
+| Stormkin | 22 | 51 | 4 |
+| Hearthbound | 22 | 53 | 4 |
+| Merefolk | 21 | 53 | 4 |
 
 ## Next group
 
@@ -19,10 +19,10 @@
 
 | Design | People | Faction | Files | Triangles | Finished stages |
 | --- | --- | --- | --- | ---: | --- |
-| [V415 · The Gaming House’s Youngest Partner](../../veyr-wardrobe/plates/V415.md) | Foxfolk | Merefolk | [Blender](../blend/V415.blend) · [GLB](../glb/V415.glb) · [Views](../renders/V415.png) | 16,604 | base done |
-| [V315 · The Banquet Speaker at the Long Table](../../veyr-wardrobe/plates/V315.md) | Foxfolk | Hearthbound | [Blender](../blend/V315.blend) · [GLB](../glb/V315.glb) · [Views](../renders/V315.png) | 17,720 | base done |
-| [V215 · The Head Coachman](../../veyr-wardrobe/plates/V215.md) | Foxfolk | Stormkin | [Blender](../blend/V215.blend) · [GLB](../glb/V215.glb) · [Views](../renders/V215.png) | 17,582 | base done |
-| [V115 · The Snowdrift Driver](../../veyr-wardrobe/plates/V115.md) | Foxfolk | Skeld Watch | [Blender](../blend/V115.blend) · [GLB](../glb/V115.glb) · [Views](../renders/V115.png) | 15,668 | base done |
+| [V415 · The Gaming House’s Youngest Partner](../../veyr-wardrobe/plates/V415.md) | Foxfolk | Merefolk | [Blender](../blend/V415.blend) · [GLB](../glb/V415.glb) · [Views](../renders/V415.png) | 16,604 | verified · [Animation](../rigged/V415.glb) · [Poses](poses/V415.png) · [Checks](rigs/V415.json) |
+| [V315 · The Banquet Speaker at the Long Table](../../veyr-wardrobe/plates/V315.md) | Foxfolk | Hearthbound | [Blender](../blend/V315.blend) · [GLB](../glb/V315.glb) · [Views](../renders/V315.png) | 17,720 | verified · [Animation](../rigged/V315.glb) · [Poses](poses/V315.png) · [Checks](rigs/V315.json) |
+| [V215 · The Head Coachman](../../veyr-wardrobe/plates/V215.md) | Foxfolk | Stormkin | [Blender](../blend/V215.blend) · [GLB](../glb/V215.glb) · [Views](../renders/V215.png) | 17,582 | verified · [Animation](../rigged/V215.glb) · [Poses](poses/V215.png) · [Checks](rigs/V215.json) |
+| [V115 · The Snowdrift Driver](../../veyr-wardrobe/plates/V115.md) | Foxfolk | Skeld Watch | [Blender](../blend/V115.blend) · [GLB](../glb/V115.glb) · [Views](../renders/V115.png) | 15,668 | verified · [Animation](../rigged/V115.glb) · [Poses](poses/V115.png) · [Checks](rigs/V115.json) |
 | [642 · The Bell Singer](../../veyr-wardrobe/plates/642.md) | Birdfolk | Merefolk | [Blender](../blend/642.blend) · [GLB](../glb/642.glb) · [Views](../renders/642.png) | 157,214 | base done |
 | [632 · The Bell Founder](../../veyr-wardrobe/plates/632.md) | Birdfolk | Hearthbound | [Blender](../blend/632.blend) · [GLB](../glb/632.glb) · [Views](../renders/632.png) | 156,666 | base done |
 | [622 · The Winter Migration](../../veyr-wardrobe/plates/622.md) | Birdfolk | Stormkin | [Blender](../blend/622.blend) · [GLB](../glb/622.glb) · [Views](../renders/622.png) | 147,722 | base done |

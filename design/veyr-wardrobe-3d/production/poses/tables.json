@@ -1,0 +1,168 @@
+{
+  "V115": {
+    "action": "action_V115_drive",
+    "frames": 65,
+    "props_m": {
+      "Headrest": {
+        "centre": [
+          0,
+          0.35,
+          1.27
+        ],
+        "dimensions": [
+          0.42,
+          0.06,
+          0.3
+        ]
+      },
+      "Seat": {
+        "centre": [
+          0,
+          -0.01,
+          0.38
+        ],
+        "dimensions": [
+          0.46,
+          0.32,
+          0.06
+        ]
+      }
+    },
+    "intersections": {
+      "Headrest": {},
+      "Seat": {}
+    },
+    "vertex_gap_mm_and_frame": {
+      "Padded hood over Headrest": [
+        20.46,
+        0
+      ]
+    }
+  },
+  "V315": {
+    "action": "action_V315_banquet",
+    "frames": 65,
+    "props_m": {
+      "Bench left": {
+        "centre": [
+          0.25,
+          0.025,
+          0.38
+        ],
+        "dimensions": [
+          0.15,
+          0.23,
+          0.06
+        ]
+      },
+      "Bench right": {
+        "centre": [
+          -0.25,
+          0.025,
+          0.38
+        ],
+        "dimensions": [
+          0.15,
+          0.23,
+          0.06
+        ]
+      },
+      "Bench front": {
+        "centre": [
+          0,
+          -0.054,
+          0.38
+        ],
+        "dimensions": [
+          0.35,
+          0.072,
+          0.06
+        ]
+      },
+      "West platter": {
+        "centre": [
+          -0.42,
+          -0.55,
+          0.66
+        ],
+        "dimensions": [
+          0.265,
+          0.265,
+          0.024
+        ]
+      },
+      "East platter": {
+        "centre": [
+          0.42,
+          -0.55,
+          0.66
+        ],
+        "dimensions": [
+          0.265,
+          0.265,
+          0.024
+        ]
+      }
+    },
+    "intersections": {
+      "Bench left": {},
+      "Bench right": {},
+      "Bench front": {},
+      "West platter": {},
+      "East platter": {}
+    },
+    "vertex_gap_mm_and_frame": {
+      "Left working paw over East platter": [
+        88.21,
+        19
+      ],
+      "Right working paw over West platter": [
+        87.26,
+        19
+      ],
+      "Shoulders and continuous sleeves over West platter": [
+        239.93,
+        27
+      ],
+      "Shoulders and continuous sleeves over East platter": [
+        238.86,
+        27
+      ]
+    }
+  },
+  "V415": {
+    "action": "action_V415_depart",
+    "frames": 65,
+    "props_m": {
+      "Chair seat": {
+        "centre": [
+          -0.54,
+          -0.52,
+          0.435
+        ],
+        "dimensions": [
+          0.43,
+          0.4,
+          0.05
+        ]
+      },
+      "Chair back": {
+        "centre": [
+          -0.54,
+          -0.73,
+          0.73
+        ],
+        "dimensions": [
+          0.43,
+          0.05,
+          0.59
+        ]
+      }
+    },
+    "intersections": {
+      "Chair seat": {},
+      "Chair back": {}
+    },
+    "vertex_gap_mm_and_frame": {}
+  }
+}

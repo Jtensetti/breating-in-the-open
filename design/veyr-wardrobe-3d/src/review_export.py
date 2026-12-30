@@ -36,7 +36,9 @@ def inspect(code, sheet=True):
     snapshots=[]
     if code in ('V115','V215','V315','V415'):
         from check_fox_variations import CASES
-        pairs=CASES[code]
+        pairs=CASES[code].copy()
+        if code=='V315':
+            pairs.append(('Front apron','banquet skirt'))
     elif code in ('812','822','832','842'):
         from check_bear_men import TESTS
         pairs=TESTS[code]
@@ -50,6 +52,7 @@ def inspect(code, sheet=True):
         end=round(a.frame_range[1])
         chosen=round(end*{'idle-loop':.25,'walk-loop':.50,'run-loop':.33,'turn':.42}.get(name,.5))
         low,high=100,-100
+        brush_low=(100,None)
         collisions={x+' / '+y:[] for x,y in pairs}
         for frame in sorted(set(range(0,end+1,1 if "--every-frame" in sys.argv else 2))|{chosen,end}):
             scene.frame_set(frame)
@@ -73,10 +76,17 @@ def inspect(code, sheet=True):
             if boots:
                 ground=min((ob.matrix_world@v.co).z for ob in boots for v in ob.data.vertices)
                 low,high=min(low,ground),max(high,ground)
+            if 'White tipped brush' in mesh:
+                brush=mesh['White tipped brush']
+                height=min((brush.matrix_world@v.co).z for v in brush.data.vertices)
+                brush_low=min(brush_low,(height,frame))
             if frame==chosen and sheet:
                 snapshots.append([(bpy.data.meshes.new_from_object(o,depsgraph=graph),o.matrix_world.copy()) for o in mesh.values()])
         report[name]=dict(last_frame=end,render_frame=chosen,lowest_sole_m=[round(low,4),round(high,4)] if boots else None,
                           crossings=collisions)
+        if brush_low[1] is not None:
+            report[name]['brush_floor_mm']=[round(brush_low[0]*1000,2),brush_low[1]]
+            print('BRUSH',code,name,report[name]['brush_floor_mm'],flush=True)
         print('POSE',code,name,{k:len(v) for k,v in collisions.items() if v},report[name]['lowest_sole_m'],flush=True)
     dest=ROOT/'production'/'poses'
     dest.mkdir(parents=True,exist_ok=True)

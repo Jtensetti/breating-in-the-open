@@ -35,3 +35,25 @@ The following measurements come from rigid rotations of isolated pieces with sta
 - **V415** · I narrowed the stockings and refitted the calf ribbons after they disappeared into the legs. The brush cleared both panels from −18° to +18° at 3° intervals. Swinging the purse inward cleared the panels at +9° and reached 23 intersecting triangle pairs by +12°. Turn away from a chair with the chain outside the hip and drive the two gold borders apart as the brush swings.
 
 For all four outfits, each brush cleared its selected targets at six X rotations from 0° to 20° in 4° steps. The probe did not test a seat, headrest, bench, platter or chair. It provides no evidence of working animation, live cloth, game collisions or wind response.
+
+## Motion review of the exported rigs
+
+The [driver](poses/V115.png), [coachman](poses/V215.png), [banquet speaker](poses/V315.png) and [partner](poses/V415.png) have separate animated copies. The sheets were rendered after re-importing the GLBs. I inspected the gait, turn, working poses and a [warm point-light view](poses/V315-candle.png) of the rise. The brush follows seven animated segments. The hem, ear, pendant and purse motions are baked.
+
+For each character the adjacent JSON records 227 sampled frames at 30 fps. There were no intersections in the 22 selected garment pairs across the four outfits. The brush stayed above the ground in every sample. The [furniture checks](poses/tables.json) cover 65 frames each on V115, V315 and V415. These boxes and discs are studio proxies. They do not appear in the deliverable GLBs.
+
+| Plate | Corrections and measurements |
+| --- | --- |
+| V115 | Lifted the distal brush while seated. Minimum clearance to the floor was 49.16 mm. The hood stayed at least 20.46 mm in front of the headrest plane throughout the glance. |
+| V215 | Bound the maroon points to the breeches. Reassigned a gold buckle flourish that shared a mesh with a boot spur and moved away from the belt in the first running poses. The arms extend for reins. No physical reins were attached. |
+| V315 | Gathered the linen corners between the outer panels. Kept the boots planted and moved the pelvis forward on the rise. A solid bench crossed the brush. The test bench has a 350 mm opening at the back. The brush stayed at least 103.71 mm above the floor. The nearest sampled paw and sleeve vertices projected over the platters cleared their upper faces by 87.26 and 238.86 mm respectively. Both pendants are visible under the warm lights. |
+| V415 | The purse follows a separate pivot and the brocade panels part at the rear. The turn clears the test chair. The shirt and long throat fur still form a very narrow outline against the standing collar. |
+
+Run from the wardrobe studio directory. The measurements describe only these poses, surfaces and prop positions.
+
+```sh
+blender -t 1 -b --factory-startup --disable-autoexec --python-exit-code 1 -P src/finish_tailoring.py -- V115 V215 V315 V415
+blender -t 1 -b --factory-startup --disable-autoexec --python-exit-code 1 -P src/review_export.py -- --every-frame --fast V115 V215 V315 V415
+blender -t 1 -b --factory-startup --disable-autoexec --python-exit-code 1 -P src/check_tables.py
+python3 production/register_rig.py V115 V215 V315 V415
+```
