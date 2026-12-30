@@ -31,12 +31,14 @@ def pulse(t,start,stop,end,finish):
 
 class Horn(Bear):
     """Use the shared rigid hardware rule, clip sampler and GLB exporter."""
-    def __init__(self,plate):
+    def __init__(self,plate,root=None):
         self.plate=plate
         self.unit,self.stance,shoulder,elbow,wrist,self.verb=CUT[plate]
         self.shoulder,self.elbow,self.wrist,self.waist=695,589,467,522
-        bpy.ops.wm.open_mainfile(filepath=str(ROOT/'blend'/(plate+'.blend')),load_ui=False,use_scripts=False)
-        self.root=root=bpy.data.objects[plate]
+        if root is None:
+            bpy.ops.wm.open_mainfile(filepath=str(ROOT/'blend'/(plate+'.blend')),load_ui=False,use_scripts=False)
+            root=bpy.data.objects[plate]
+        self.root=root
         self.parts=list(root.children)
         arm=bpy.data.armatures.new('Hornfolk')
         self.rig=bpy.data.objects.new('Hornfolk',arm)
@@ -105,6 +107,7 @@ class Horn(Bear):
             bone('skirt_front','hips',(0,-61,486),(0,-90,105))
             bone('skirt_back','hips',(0,61,486),(0,90,105))
             bone('train','skirt_back',(0,92,400),(0,122,102))
+        self.accessories(bone)
         bpy.ops.object.mode_set(mode='OBJECT')
         self.rest={bone.name:bone.matrix_local.to_quaternion() for bone in arm.bones}
         self.fit()
@@ -122,6 +125,9 @@ class Horn(Bear):
                     groups[n].add([v.index],w,'REPLACE')
         self.rig.animation_data_create()
         bpy.context.scene.render.fps=30
+
+    def accessories(self,bone):
+        pass
 
     def fit(self):
         for obj in self.parts:

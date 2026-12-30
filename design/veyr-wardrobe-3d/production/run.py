@@ -204,6 +204,7 @@ def main():
            '', '[Procedure](README.md) · '
                '[Physics and materials](../MECHANICS.md) · '
                '[Couriers, weavers and hosts in motion](fox-womenswear-motion.md) · '
+               '[The Copper Heiress on the stair](copper-heiress.md) · '
                '[Hornfolk women in motion](horn-women-motion.md) · '
                '[Hornfolk women variations](horn-women.md) · '
                '[Elven town clothes in motion](elf-town-motion.md) · '

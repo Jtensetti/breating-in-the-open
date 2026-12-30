@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V405",
+    "errors": [],
+    "warnings": [],
+    "joints": 41,
+    "weighted_joints": 33,
+    "meshes": 32,
+    "vertices": 17918,
+    "clips": {
+      "action_V405_lift": {
+        "seconds": 2.133,
+        "deform_m": 0.6848,
+        "shift_m": 0.4279
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0353,
+        "shift_m": 0.0498
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4369,
+        "shift_m": 0.4707
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1636,
+        "shift_m": 0.7599,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.3074,
+        "shift_m": 0.3106
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V405.png": "9b4a42b9b561e59e220699258150867031970727ab6b83f5c5e6c59eb9c6907c",
+    "production/poses/V405.json": "b8eaa212382227335a5b868d464d60704f13e1e6ba3b95d1cb7ba6a24967eef4",
+    "rigged/V405.glb": "c902cace03c12e7dacb5c49d5f28d3c1d14dfa9b74b9124d630edd6dcd1628f5"
+  },
+  "godot": "V405.glb  41 bones  32 meshes  action_V405_lift 62°, idle-loop 4° loop, run-loop 58° loop, turn 90°, walk-loop 34° loop"
+}
