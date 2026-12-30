@@ -54,11 +54,12 @@ timeout 300 godot --headless --script "$PWD/response/live/test_live_exports.gd" 
 timeout 60 godot --headless --script "$PWD/response/live/test_live_blend.gd" -- "$PWD/rigged/111.glb"
 ```
 
-[Calibration evidence](calibration-results.json): 179 actual GLBs × five clips × 12
-samples = 10,740 poses. Every imported chain had movement in each clip;
-10,609 individual samples exceeded the reporting threshold. Unowned local
-rotations and owned joint positions remained unchanged; restoration returned
-the animation-only rotation. The independent 111 instance also matched the
+[Full calibration](calibration-roster.json) covered 213 actual GLBs with five
+clips and 12 samples per clip, for a total of 12,780 poses. Every imported
+chain moved in each clip. In 12,649 samples the movement exceeded the
+reporting threshold. The [initial run](calibration-results.json) covered
+179 rigs. Unowned local rotations and owned joint positions remained
+unchanged. Restoration returned the animation-only rotation. The independent 111 instance also matched the
 restored pose through three actual 0.2 s crossfades (180 frames, 723 checks).
 The synthetic guard stopped 83 of 240 high-wind steps with no sampled
 collision. The negative control exited nonzero.

@@ -72,11 +72,15 @@ Use `python3 production/register_rig.py 712` after rendering actual exported cli
 
 ### Ground contact across the entire mesh
 
-[Ground measurements](ground.json) cover the first 175 reviewed GLBs. [The sampler](../src/check_ground.py) re-imports the clips in Blender, evaluates all bound meshes at every other frame plus each endpoint and records the lowest point of each clip in millimetres. This includes shoes, brush tips, hems and rigid fittings. A negative value means a vertex fell below the studio floor. An airborne frame can have a positive minimum. The lowest sample alone cannot prove foot planting or exclude sliding.
+[Ground measurements](ground.json) cover all 213 reviewed GLBs. [The sampler](../src/check_ground.py) re-imports the clips in Blender, evaluates all bound meshes at every other frame plus each endpoint and records the lowest point of each clip in millimetres. This includes shoes, brush tips, hems and rigid fittings. A negative value means a vertex fell below the studio floor. An airborne frame can have a positive minimum. The lowest sample alone cannot prove foot planting or exclude sliding.
 
 ```sh
 blender -t 1 -b --factory-startup --disable-autoexec --python-exit-code 1 -P src/check_ground.py -- --json /tmp/wardrobe-ground.json
 ```
+
+[Delivery checks](check_delivery.py) compare the actual GLBs with the 213 atlas entries, six review records per character and the latest measurements. Run `python3 production/check_delivery.py` from the 3D directory. It checks UV area and bounds, normal and skin attributes, core joints, clip roles, file digests and the 18,000-triangle close limit. The current range is 12,150 to 17,988 triangles.
+
+For flat ground the measured tolerance is 0.25 mm. The lowest flat-ground vertex belongs to the right boot on V121, 0.232 mm below zero. This is a geometric tolerance on the sampled poses. The controller still needs to provide foot planting and displacement. The following three actions use other supports.
 
 The V107 action deploys its studs on a banked surface. Its lowest stud reaches 17.891 mm below the flat studio datum. In the [separate bank measurement](poses/V107-support.json), the lowest stud is 0.0032 mm below its moving support plane and the shoe is 0.0029 mm below it. Use this action with a matching slope.
 
