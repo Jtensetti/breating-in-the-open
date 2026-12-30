@@ -55,6 +55,7 @@ Run from the repository root with the project toolchain.
 cargo run --frozen -p karna --example geography
 cargo test --frozen -p karna -p server --lib --bins
 cargo test --frozen -p klient --lib
+cargo test --frozen -p karna --lib every_outer_island_on_foot -- --ignored --nocapture
 cargo test --frozen -p server --test wayside expanse::
 cargo test --frozen -p server --bin server count_post_filter_population -- --ignored --nocapture
 python3 -B tools/textprov.py
@@ -86,9 +87,20 @@ On all 1,468 outer islands a sampled line from the approach passes behind the sh
 
 The movement controller covers two approaches at 20 ground sites, 20 sky landings and 16 underground chambers. All 112 outward routes and 20 ground returns reach their waypoints. The direct route requires climbing on 10 ground approaches, all 20 named sky approaches and all 16 chambers. The others have gentler terrain. These are targeted checks rather than a traversal of every part of the world.
 
+The longer controller run covers both lines on every outer island. All 2,936 arrivals succeeded. Each of the 1,468 detours stayed walkable. The short approach triggered a climb on 1,454 islands and a walk on 14. This includes the 20 sky landings above. The test starts on the windward side of each island and stops in its basin. Travel between islands is a separate question.
+
 Before closing 2.1, observe a player exploring in the rendered game. Ask which new goals they can identify and how they would return without opening a map. Repeat from the opposite direction and check the home passages, especially Ice Window. Verify the skyline handoff and frame times on a live crossing. The visual review and pass 2.2 remain open.
 
-## Shared world test record
+## Ridge and sight line build · 30 December 2026
+
+Playable revision `902c825ffce8fadcd712d5c2bbe8c75f6553d345`, universal Mac archive SHA-256 `dbd488ee2d87128215bf95cca7200caff184660c216f9f0f66998b0176f03d0b`. The follow-up adds the exhaustive controller test and this record. The test only changes code compiled under `cfg(test)`.
+
+* Passed 203 core, 95 client and 163 server checks, plus both optional server surveys. The game copy check found no errors. The source atlas completed 12,382 checks. The archived game pack and extension passed the Godot 4.8 headless survey, including 60 eye-level transforms and the switch back to the menu.
+* The packaged server passed all 13 Wayside checks on Apple Silicon. One restored a traveller on each of the three floors at (−350, −340) km, then walked, saved and restarted. Intel code and the local signature were checked after unpacking.
+* The first pace trial measured 28.15 km/h over the sprint window and passed 7 of 8 checks. Two independent fresh profiles on the same archive passed 8 of 8 with 24.77 and 23.32 km/h. The sprint target remains 24 km/h. The cause of the outlier remains open.
+* Software projections of the terrain helped identify repeated silhouettes. The native window exited with code 134 in the build session. Direct comparison with the visual references in a live window remains outstanding.
+
+## Earlier shared world test record
 
 Build `aa09b57081caa39f4fec4c7698c0c2328d0bc8e4` · macOS archive SHA-256 `9cdd5909c0148cb2e4555ae0b731234902b1491cc6e3e41745d3bef95f3680e7`. The client, extension and server include Apple Silicon and Intel code. The local signature and structure passed after unpacking. Runtime tests used Apple Silicon.
 

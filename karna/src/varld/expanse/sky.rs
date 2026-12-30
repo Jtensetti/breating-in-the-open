@@ -499,8 +499,9 @@ mod tests {
         }
     }
 
-    #[test]
-    fn both_traverses_work_with_player_physics() {
+    /// Test both approaches through ordinary movement. Some small islands
+    /// admit a walk over the top as well. Report which ones need the climb.
+    fn walk_island(island: Isle) -> bool {
         use crate::instans::Rum;
         use crate::kropp::{Indata, Kropp, Lage, MANNISKA, Omgivning, steg};
         use crate::varld::Varld;
@@ -513,54 +514,76 @@ mod tests {
             falt: &|_, _| None,
             borta: &|_| false,
         };
-        for (i, &(_, p)) in reach::SIGHTS.iter().enumerate() {
-            let island = all().iter().find(|o| o.centre == p).copied().unwrap();
-            let start = approach(p);
-            let mut initial = vec3(start.x, island.base, start.y);
-            initial.y = support(initial).unwrap().0;
-            let end = vec2(-0.4, -0.05);
-            let trail = [
-                vec2(0.34, -0.25),
-                vec2(0.11, -0.39),
-                vec2(-0.17, -0.27),
-                end,
-            ];
-            let climb = [vec2(island.shoulder - 0.045, 0.), end];
-            for path in [&climb[..], &trail[..]] {
-                let mut k = Kropp {
-                    pos: initial,
-                    ork: 100.,
-                    lage: Lage::Mark,
-                    ..Default::default()
-                };
-                let mut climbed = false;
-                for &q in path {
-                    let target = p + (island.wind * q.x + island.wind.perp() * q.y) * island.radius;
-                    let mut ticks = 0;
-                    while target.distance(vec2(k.pos.x, k.pos.z)) > 0.5 {
-                        let dir = (target - vec2(k.pos.x, k.pos.z)).normalize();
-                        steg(
-                            &mut k,
-                            &MANNISKA,
-                            &Indata {
-                                dir,
-                                ..Default::default()
-                            },
-                            &env,
-                            false,
-                            crate::DT,
-                        );
-                        climbed |= k.lage == Lage::Klattra;
-                        ticks += 1;
-                        assert!(
-                            ticks < 4000 && k.pos.y >= island.base,
-                            "{} {path:?} {k:?}",
-                            SIGHTS[i]
-                        );
-                    }
+        let p = island.centre;
+        let mut direct_climb = false;
+        let start = approach(p);
+        let mut initial = vec3(start.x, island.base, start.y);
+        initial.y = support(initial).unwrap().0;
+        let end = vec2(-0.4, -0.05);
+        let trail = [
+            vec2(0.34, -0.25),
+            vec2(0.11, -0.39),
+            vec2(-0.17, -0.27),
+            end,
+        ];
+        let climb = [vec2(island.shoulder - 0.045, 0.), end];
+        for path in [&climb[..], &trail[..]] {
+            let mut k = Kropp {
+                pos: initial,
+                ork: 100.,
+                lage: Lage::Mark,
+                ..Default::default()
+            };
+            let mut climbed = false;
+            for &q in path {
+                let target = p + (island.wind * q.x + island.wind.perp() * q.y) * island.radius;
+                let mut ticks = 0;
+                while target.distance(vec2(k.pos.x, k.pos.z)) > 0.5 {
+                    let dir = (target - vec2(k.pos.x, k.pos.z)).normalize();
+                    steg(
+                        &mut k,
+                        &MANNISKA,
+                        &Indata {
+                            dir,
+                            ..Default::default()
+                        },
+                        &env,
+                        false,
+                        crate::DT,
+                    );
+                    climbed |= k.lage == Lage::Klattra;
+                    ticks += 1;
+                    assert!(
+                        ticks < 4000 && k.pos.y >= island.base,
+                        "{p:?} {path:?} {k:?}"
+                    );
                 }
-                assert_eq!(climbed, path.len() == 2, "{} {path:?}", SIGHTS[i]);
+            }
+            if path.len() == 2 {
+                direct_climb = climbed;
+            } else {
+                assert!(!climbed, "Steep detour at {p:?}");
             }
         }
+        direct_climb
+    }
+
+    #[test]
+    fn both_traverses_work_with_player_physics() {
+        for (i, &(_, p)) in reach::SIGHTS.iter().enumerate() {
+            let island = all().iter().find(|o| o.centre == p).copied().unwrap();
+            assert!(walk_island(island), "{}", SIGHTS[i]);
+        }
+    }
+
+    #[test]
+    #[ignore = "Two full controller journeys on every outer island"]
+    fn every_outer_island_on_foot() {
+        let climbs = all().iter().filter(|&&island| walk_island(island)).count();
+        println!(
+            "{} arrivals, {climbs} direct climbs, {} gentle detours",
+            2 * all().len(),
+            all().len()
+        );
     }
 }
