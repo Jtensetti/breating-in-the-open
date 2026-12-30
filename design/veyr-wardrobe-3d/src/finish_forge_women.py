@@ -412,6 +412,9 @@ class Forge(Bear):
                         f=ease((551-z)/119)
                         y*=1+.17*f*ease(-y/105)
                     if name=='Gold sunset and embroidered peaks':y+=5
+                    if name.endswith((' long coat panel',' ochre facing and fleece')) or name=='Gold sunset and embroidered peaks':
+                        # Shorten both returns and their trim together. Preserve the cut at the buckle.
+                        z+=14*ease((256-z)/158)
                     if name=='Rear plait and silver clasp':
                         y+=13*ease((836-z)/100)
                         z+=12*ease((778-z)/248)

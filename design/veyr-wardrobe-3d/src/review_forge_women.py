@@ -124,10 +124,17 @@ def probe(code):
         soles=[]
         shoulders=[]
         sandal_extent=[]
+        floor=[]
+        panels=[]
         rows=[]
         for tick in range(item['last_frame']+1):
             f=Frame(rig,objects,tick)
             soles.append(min(p.z for side in ('Left ','Right ') for p in f.vertices(side+SHOES[code])))
+            if code=='521':
+                # Include every deformed vertex, even if a sole already touches the floor.
+                lows={part:min(v.z for v in f.vertices(part)) for part in f.mesh}
+                floor.append(min((z,part,tick) for part,z in lows.items()))
+                panels.append(min(z for part,z in lows.items() if part.endswith(' long coat panel')))
             if code=='531':
                 shoulders.append(min(len(f.tree(side+' arm').overlap(f.tree('Neck and upper torso')))
                                      for side in ('Left','Right')))
@@ -139,6 +146,11 @@ def probe(code):
                 for part in targets:
                     hits=fixture.overlap(f.tree(part))
                     if hits:item['crossings'][part+' / Winch'].append([tick,len(hits)])
+        if floor:
+            z,part,frame=min(floor)
+            item['ground_check']=dict(frames=len(floor),min_mm=round(z*1000,3),
+                                      part=part,frame=frame,min_coat_mm=round(min(panels)*1000,3))
+            assert z>=-.00001 and min(panels)>0, (code,name,item['ground_check'])
         if shoulders:item['min_shoulder_contacts']=min(shoulders)
         if sandal_extent:item['max_sandal_above_foot_m']=round(max(sandal_extent),6)
         item['lowest_sole_m']=[round(fn(soles),5) for fn in (min,max)]

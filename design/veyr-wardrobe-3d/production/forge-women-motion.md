@@ -24,6 +24,8 @@ The drawing leaves the coat open below the buckle. The movement brief calls for 
 
 Work frame 36 shows the front edges closed. The maximum projected overlap was 69 mm. The edges are separated in depth, so this measures coverage without implying a seal. The smallest sampled front plait gap to a clasp was 38 mm. The lowest part of the rear plait stayed at least 71 mm above the top ray of the sun.
 
+A floor check on the whole character caught the right coat panel 16.289 mm below the floor in the run and 6.575 mm below in the turn. The revised pattern raises both lower panels and their trim by up to 28.4 mm. The review now checks all vertices against the floor on all 227 integer frames. Minimum coat clearance was 12.004 mm in the run and 21.738 mm in the turn. The lowest vertex across all clips was on a boot at −0.001 mm, within the 0.01 mm tolerance. The separate `check_ground.py` scan also found only boots at floor level.
+
 ## 531 · The Feast by the Hearth
 
 [Sheet](poses/531.png) · [Measurements](poses/531.json) · [Rig](../rigged/531.glb)
@@ -61,4 +63,4 @@ blender -t 1 -b --factory-startup --disable-autoexec --python-exit-code 1 -P src
 python3 src/validate_rig.py rigged/511.glb rigged/521.glb rigged/531.glb rigged/541.glb
 ```
 
-For the Godot smoke test, put the four rigged GLBs in a temporary directory. Pass its absolute path after `--` to `godot --headless --script "$PWD/rig_smoke.gd"`. The per-clip JSON uses metres and degrees. Surface gaps are measured from sampled vertices to the closest triangle on the target. Named triangle intersections exclude intended seams and attachments. Locomotion is in place and the secondary motions are baked. The review does not cover every surface, blends, arbitrary equipment, live wind, cloth simulation, water effects or contact audio.
+For the Godot smoke test, put the four rigged GLBs in a temporary directory. Pass its absolute path after `--` to `godot --headless --script "$PWD/rig_smoke.gd"`. The per-clip JSON uses metres and degrees except for the floor measurements marked in millimetres. Surface gaps are measured from sampled vertices to the closest triangle on the target. Named triangle intersections exclude intended seams and attachments. Locomotion is in place and the secondary motions are baked. The review does not cover every surface, blends, arbitrary equipment, live wind, cloth simulation, water effects or contact audio.
