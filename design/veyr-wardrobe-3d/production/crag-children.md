@@ -8,7 +8,7 @@ The four children share rounded cheeks, a short neck and a low shoulder line. Ea
 
 ## What the tests cover
 
-The Blender check reopens each master, checks selected seams for contact and checks nearby surfaces for unwanted intersections. For each child it moves the horns rigidly around a pivot 27 mm above the chin, sampling nine yaw angles from −60° to 60° at 0°, 10° and 20° of forward nod. No horn triangles intersected the named garment surfaces at the 108 sampled poses. The measurements list those surfaces for each child. These are base meshes. The fitting tests leave skin deformation, moving fasteners and fabric response for the animation pass.
+The Blender check reopens each master, checks selected seams for contact and checks nearby surfaces for unwanted intersections. For each child it moves the horns rigidly around a pivot 27 mm above the world-space chin minimum, sampling nine yaw angles from −60° to 60° at 0°, 10° and 20° of forward nod. No horn triangles intersected the named garment surfaces at the 108 sampled poses. The measurements list those surfaces for each child. These are base meshes. The fitting tests leave skin deformation, moving fasteners and fabric response for the animation pass.
 
 Run `python3 production/run.py verify 513 523 533 543` from the 3D wardrobe directory with Blender and Godot 4.8 available.
 

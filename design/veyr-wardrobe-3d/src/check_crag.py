@@ -45,7 +45,9 @@ def test(code):
     guard=tree(fixed)
     r['guard']=fixed
     samples=r['rigid_samples']=[]
-    pivot=Matrix.Translation(Vector((0,0,min(v.co.z for v in ob['Cheeks and nose bridge'].data.vertices)+.027)))
+    pivot=Matrix.Translation(Vector((0,0,min((ob['Cheeks and nose bridge'].matrix_world @ v.co).z for v in ob['Cheeks and nose bridge'].data.vertices)+.027)))
+    r['neck_pivot_z_mm']=round(pivot.translation.z*1000,3)
+    if not .88 < pivot.translation.z < 1.15:raise ValueError((code,'Neck pivot outside expected height range'))
     clasp=tree(['Low shell clasp']) if code=='543' else None
     for yaw in range(-60,61,15):
         for pitch in [0,10,20]:
