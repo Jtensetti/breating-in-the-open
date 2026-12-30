@@ -70,6 +70,7 @@ def validate(ids,records):
             ('cliff','check_cliff','CLIFF ','Rider, founder and singer fit',{'622','632','642'}),
             ('bearfolk','check_bearfolk','BEAR ','Bearfolk garment and rigid bell',{'811','821','831','841'}),
             ('bear-men','check_bear_men','BRUIN ','Bearfolk men rest fit',{'812','822','832','842'}),
+            ('fox-variations','check_fox_variations','DEN ','Foxfolk tailoring',{'V115','V215','V315','V415'}),
             ('fox-men','check_fox_men','DEN ','Foxfolk men fit and topology',{'712','722','732','742'}),
             ('foxfolk','check_foxfolk','FOX ','Foxfolk garment and rigid ear',{'711','721','731','741'})]:
         reports={item['id']:item for item in read(HERE/(report_stem+'-checks.json'))}
@@ -129,8 +130,11 @@ def main():
         for k in rec:
             if current[k]['sha256']!=bases[k]['sha256']:raise SystemExit('Asset changed since review '+k)
         print('All registered base assets match their recorded checksums.')
+    elif command=='refresh':
+        if set(bases)!=set(rec):
+            raise SystemExit('Verify the new bases before refreshing the rig register')
     elif command!='next':
-        raise SystemExit('Use next, verify [IDs], or audit')
+        raise SystemExit('Use next, verify [IDs], refresh or audit')
     if not set(bases)<=set(rec) or not set(finish)<=set(bases):
         raise SystemExit('Status references an unregistered ID')
     if len({v['sha256']['glb'] for v in bases.values()})!=len(bases):
@@ -178,10 +182,10 @@ def main():
                  verified_finishing_counts=totals,next_batch=queue[:4],pending_base_ids=pending,
                  plate_status=states,rigged_count=len(rigs),verified_bases=bases,finishing=finish)
     print(phase, len(bases),'of',len(PLATE),'bases verified. Next:',*queue[:4])
-    if command!='verify':return
+    if command not in ('verify','refresh'):return
     lines=['# Production register','',
            f'**{len(bases)} of {len(PLATE)}** base models verified · **{len(rigs)}** rigged · **{totals["engine"]}** passed all motion and engine checks',
-           '', '[Procedure](README.md) · [Physics and materials](../MECHANICS.md) · [Foxfolk men](fox-men.md) · [Bearfolk men](bear-men.md) · [Elven children](elf-children.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Rider, founder and singer](rider-founder-singer.md) · [From the stable to the shaft](stable-to-shaft.md) · [Winter and water](winter-and-water.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)','',
+           '', '[Procedure](README.md) · [Physics and materials](../MECHANICS.md) · [Foxfolk men](fox-men.md) · [Foxfolk variations](fox-variations.md) · [Bearfolk men](bear-men.md) · [Elven children](elf-children.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Rider, founder and singer](rider-founder-singer.md) · [From the stable to the shaft](stable-to-shaft.md) · [Winter and water](winter-and-water.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)','',
            '| Faction | Verified bases | Total plates | Finished |','| --- | ---: | ---: | ---: |']
     for f in ('Skeld Watch','Stormkin','Hearthbound','Merefolk'):
         keys=[p['id'] for p in PLATES if p['faction']==f]

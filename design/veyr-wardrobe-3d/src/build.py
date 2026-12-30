@@ -20,7 +20,7 @@ def model(code):
     group=bpy.data.collections.new(name)
     bpy.context.scene.collection.children.link(group)
     parts=form.finish(group)
-    compact = code in {"113","123","133","143","712","722","732","742","812","822","832","842"}
+    compact = code in {"113","123","133","143","712","722","732","742","812","822","832","842","V115","V215","V315","V415"}
     if compact:
         from surface import prepare
         prepare(parts)

@@ -1,15 +1,15 @@
 # Production register
 
-**83 of 213** base models verified · **0** rigged · **0** passed all motion and engine checks
+**87 of 213** base models verified · **0** rigged · **0** passed all motion and engine checks
 
-[Procedure](README.md) · [Physics and materials](../MECHANICS.md) · [Foxfolk men](fox-men.md) · [Bearfolk men](bear-men.md) · [Elven children](elf-children.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Rider, founder and singer](rider-founder-singer.md) · [From the stable to the shaft](stable-to-shaft.md) · [Winter and water](winter-and-water.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
+[Procedure](README.md) · [Physics and materials](../MECHANICS.md) · [Foxfolk men](fox-men.md) · [Foxfolk variations](fox-variations.md) · [Bearfolk men](bear-men.md) · [Elven children](elf-children.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Rider, founder and singer](rider-founder-singer.md) · [From the stable to the shaft](stable-to-shaft.md) · [Winter and water](winter-and-water.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
 
 | Faction | Verified bases | Total plates | Finished |
 | --- | ---: | ---: | ---: |
-| Skeld Watch | 21 | 56 | 0 |
-| Stormkin | 21 | 51 | 0 |
-| Hearthbound | 21 | 53 | 0 |
-| Merefolk | 20 | 53 | 0 |
+| Skeld Watch | 22 | 56 | 0 |
+| Stormkin | 22 | 51 | 0 |
+| Hearthbound | 22 | 53 | 0 |
+| Merefolk | 21 | 53 | 0 |
 
 ## Next group
 
@@ -19,6 +19,10 @@
 
 | Design | People | Faction | Files | Triangles | Finished stages |
 | --- | --- | --- | --- | ---: | --- |
+| [V415 · The Gaming House’s Youngest Partner](../../veyr-wardrobe/plates/V415.md) | Foxfolk | Merefolk | [Blender](../blend/V415.blend) · [GLB](../glb/V415.glb) · [Views](../renders/V415.png) | 16,604 | base done |
+| [V315 · The Banquet Speaker at the Long Table](../../veyr-wardrobe/plates/V315.md) | Foxfolk | Hearthbound | [Blender](../blend/V315.blend) · [GLB](../glb/V315.glb) · [Views](../renders/V315.png) | 17,720 | base done |
+| [V215 · The Head Coachman](../../veyr-wardrobe/plates/V215.md) | Foxfolk | Stormkin | [Blender](../blend/V215.blend) · [GLB](../glb/V215.glb) · [Views](../renders/V215.png) | 17,582 | base done |
+| [V115 · The Snowdrift Driver](../../veyr-wardrobe/plates/V115.md) | Foxfolk | Skeld Watch | [Blender](../blend/V115.blend) · [GLB](../glb/V115.glb) · [Views](../renders/V115.png) | 15,668 | base done |
 | [642 · The Bell Singer](../../veyr-wardrobe/plates/642.md) | Birdfolk | Merefolk | [Blender](../blend/642.blend) · [GLB](../glb/642.glb) · [Views](../renders/642.png) | 157,214 | base done |
 | [632 · The Bell Founder](../../veyr-wardrobe/plates/632.md) | Birdfolk | Hearthbound | [Blender](../blend/632.blend) · [GLB](../glb/632.glb) · [Views](../renders/632.png) | 156,666 | base done |
 | [622 · The Winter Migration](../../veyr-wardrobe/plates/622.md) | Birdfolk | Stormkin | [Blender](../blend/622.blend) · [GLB](../glb/622.glb) · [Views](../renders/622.png) | 147,722 | base done |
@@ -191,10 +195,6 @@
 - [V114 · The Lookout](../../veyr-wardrobe/plates/V114.md)
 - [V314 · The Chimney Sweep on His Way Home](../../veyr-wardrobe/plates/V314.md)
 - [V414 · Honorary Admiral of the Fleet](../../veyr-wardrobe/plates/V414.md)
-- [V115 · The Snowdrift Driver](../../veyr-wardrobe/plates/V115.md)
-- [V215 · The Head Coachman](../../veyr-wardrobe/plates/V215.md)
-- [V315 · The Banquet Speaker at the Long Table](../../veyr-wardrobe/plates/V315.md)
-- [V415 · The Gaming House’s Youngest Partner](../../veyr-wardrobe/plates/V415.md)
 - [V116 · The Gatekeeper at the Pass](../../veyr-wardrobe/plates/V116.md)
 - [V216 · The Golden Hoof](../../veyr-wardrobe/plates/V216.md)
 - [V316 · The Master Pleater](../../veyr-wardrobe/plates/V316.md)
