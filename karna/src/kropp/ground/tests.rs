@@ -348,3 +348,39 @@ fn the_eight_ward_spans_keep_their_own_grip_above_ice() {
     }
     assert_eq!((stone, timber), (4, 4));
 }
+
+#[test]
+fn wet_duff_loses_grip_and_fern_brakes_slow_the_feet_below_a_deck() {
+    use crate::varld::{ecology::Kind, expanse::reach};
+    let world = Varld::ny();
+    let mut scene = outside(&world);
+    let at = reach::SIGHTS[11].1;
+    let mut duff = None;
+    let mut brake = None;
+    world.plants_near(vec3(at.x, 30., at.y), 96., |plant| {
+        if !matches!(scene.marktyp(plant.pos), Gras | Moss | Jord | Ljung) {
+            return;
+        }
+        match plant.kind {
+            Kind::Litter | Kind::Needle => duff = Some(plant.pos),
+            Kind::Fern => brake = Some(plant.pos),
+            _ => {}
+        }
+    });
+    let (a, b) = (duff.unwrap(), brake.unwrap());
+    for mounted in [false, true] {
+        scene.falt = &|_, _| Some(Falt::Blott);
+        let wet = scene.contact(a, &[], None, mounted);
+        assert!(
+            wet.grip < Contact::new(scene.marktyp(a), Some(Falt::Blott), 1., false, mounted).grip
+        );
+        let brush = scene.contact(b, &[], None, mounted);
+        assert!(
+            brush.pace < Contact::new(scene.marktyp(b), Some(Falt::Blott), 1., false, mounted).pace
+        );
+        assert_eq!(scene.contact(b, &[], Some(Tra), mounted).pace, 1.);
+        scene.falt = &|_, _| Some(Falt::Is);
+        assert!(scene.contact(a, &[], None, mounted).ice);
+        assert_eq!(scene.contact(b, &[], None, mounted).pace, 1.);
+    }
+}

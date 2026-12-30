@@ -8,6 +8,7 @@ On the title screen, choose **Terrain** or press **F8**. This opens a free camer
 
 * **C** switches between grey relief and the colours of the nearby ground. Compare the two rows of buoys at Candlewick or look for the double wheel marks at Ovenbird. The colour setting follows you between layers until you close the survey.
 * **Tab** switches between the home chart and the outer world. Pick one of twenty outer locations with **Left / Right**. Switch layers to look up or down at the same location.
+* **V** shows the vegetation and water at an outer location. At Larkwood, switch between the valley, Sky Larch and the roots below. Use **R** to follow the flow with the canopy in view. **Home** clears both overlays. The living world shows vegetation automatically.
 * At an outer landmark press **G** for eye level. Use **WASD** and the mouse, hold **Shift** to move faster. Go over the ridge or follow its lower end, then turn around to find the return landmark. **Home** resets the view. Press **G** again to fly. This camera follows the ground without simulating stamina or climbing.
 * **M** opens a relief of the 800 × 800 km world. Choose a dot to see all three layers there, or click anywhere to move the survey camera. A patch of open sky can be empty. Press **M** again to close the relief without moving.
 * **1** opens The Reach, **2** The High Drift and **3** The Underfold.

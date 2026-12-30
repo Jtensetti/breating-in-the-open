@@ -17,10 +17,8 @@ pub fn survey(p: Vec2, y: f32, m: Mark) -> Option<Stand> {
     if matches!(m, Mark::Torv | Mark::Lera) && (0.0..7.).contains(&y) {
         return Some(Bog);
     }
-    // The woodland survey of the home islands ends at the sea.
-    // On the far chart only low western peat changes the animal's gait.
     if p.abs().max_element() > super::LOCAL_HALF {
-        return (m == Mark::Moss && (0.0..3.6).contains(&y)).then_some(Bog);
+        return super::ecology::stand(p,y,m);
     }
     let d = p.length_squared();
     if d < 240. * 240.

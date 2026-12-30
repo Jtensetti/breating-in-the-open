@@ -6,6 +6,7 @@ pub(crate) mod school;
 mod spill;
 mod ember_tree;
 mod woodland;
+pub(crate) mod ecology;
 mod hearth;
 mod luftgard;
 pub(crate) mod lodges;

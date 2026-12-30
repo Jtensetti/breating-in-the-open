@@ -18,7 +18,7 @@ Each pass covers all three layers of the playable world. Preserve existing journ
 | [2.2 Infrastructure](STAGE2_GEOGRAPHY.md#stage-22--the-coast-exit-and-the-long-roads--30-december-2026) | Trace roads, trails, bridges, passes, tunnels, fords, flight paths and crossings between layers. | Walk and ride both ways. Test failure and recovery at a crossing. |
 | [2.3 Ground](STAGE2_GROUND.md) | Place stone, sand, clay, soil, gravel, peat, grass and mineral seams. Give each physical and chemical properties. | Compare footing, slopes, weather and tool effects on all eight surfaces. Check both rider and walker on all three layers. |
 | [2.4 Natural processes](STAGE2_WATER.md) | Connect seas, lakes, rivers, streams, waterfalls, wetlands, snow, glaciers, lava and hot springs to their basins. | Follow each stream from a visible source to a real outlet. Check banks, ice, snow and vents. |
-| 2.5 Vegetation | Connect ecosystems, forest types, glades, understory, fallen trees, stumps and ground cover. | Check habitat edges, sight lines and movement at walking and riding speed. |
+| [2.5 Vegetation](STAGE2_VEGETATION.md) | Connect ecosystems, forest types, glades, understory, fallen trees, stumps and ground cover. | Check habitat edges, sight lines and movement at walking and riding speed. |
 | 2.6 Building volumes | Block out towns, villages, farms, castles, palaces, monuments, ruins, camps and dungeons at full scale. | Check streets, door clearances and approaches with the largest intended body. |
 | 2.7 Architecture | Build floors, stairs, roofs, doors, windows, interiors, shops, forges and stables. | Enter, use and leave each space, then reload. |
 | 2.8 Population | Anchor mixed communities, merchants, patrols, wild animals, mounts, critters, monsters, camps and bosses. | Verify routes, density, habitat, group behaviour and persistent identities. |
@@ -29,6 +29,8 @@ Each pass covers all three layers of the playable world. Preserve existing journ
 **[2.3 Ground](STAGE2_GROUND.md) passed its gameplay checks on 30 December 2026** after the shoreline, slope, shelter and tool fixes. Keep the three-layer tests active during 2.4. Rendered crossings and an in-game listening pass remain open.
 
 **[2.4 Natural processes](STAGE2_WATER.md) passed its gameplay checks on 30 December 2026.** The continental drainage, ice, geothermal contacts, waterfall landings and layer surveys are in the client and host. Keep the stream corridors, dry banks, island approaches and vent clearances open during 2.5. The visual review and listening pass remain open.
+
+**[2.5 Vegetation](STAGE2_VEGETATION.md) is in play on all three layers.** Test the turn at the timber road and the return view through the trees. The first pass covers habitat, collision, wet litter and undergrowth. Check canopy density, wind and distant transitions in a rendered client before closing the stage.
 
 ## Stage 2 · A world to travel in
 

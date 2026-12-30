@@ -14,6 +14,7 @@ mod kit;
 mod smedja;
 mod warning;
 mod verktyg;
+mod groves;
 mod bygg; mod effekter; mod modeller; mod rita; mod terrang;
 use crate::effekter::{Moln, elfarg};
 use crate::rita::*;
@@ -655,6 +656,7 @@ impl Varldsvy {
             mm.set_buffer(&PackedFloat32Array::from(b.as_slice()));
             let mut nod = MultiMeshInstance3D::new_alloc(); nod.set_multimesh(&mm); nod.set_material_override(mat); nod.set_position(v3(mitt)); nod.set_cast_shadows_setting(godot::classes::geometry_instance_3d::ShadowCastingSetting::OFF); nod.set_visibility_range_end(118.0); rot.add_child(&nod);
         } }
+        self.groves(&mut rot, &k.vegetation, k.lod);
         for o in k.oar { self.himmelo(&mut rot, o, k.lod); }
         self.ting(&mut rot, &k.obj, k.lod);
         self.rot().add_child(&rot);

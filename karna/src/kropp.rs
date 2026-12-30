@@ -185,6 +185,11 @@ impl Omgivning<'_> {
                 if ar_under(p.y) && vec2(p.x, p.z).distance_squared(NEDRE) <= (VALV_R + r).powi(2) {
                     ut.push(Hinder { klattra: false, ..Hinder::cyl(NEDRE.x, NEDRE.y, VALV_R, -590., -588.) });
                 }
+                self.varld.plants_near(p, r + 5., |plant| {
+                    if let Some(h) = plant.obstacle() && h.avst(p.x, p.z).0 < r {
+                        ut.push(h);
+                    }
+                });
                 self.varld.objekt_nara(p, r + 7.0, |o| {
                     if self.varld.gap_oppet.get() && SLUSS.contains(&o.id) { return; }
                     if o.sort == Objekt::Waypost {

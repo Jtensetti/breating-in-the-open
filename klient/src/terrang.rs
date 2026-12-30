@@ -8,13 +8,15 @@ use karna::{Vec2, Vec3, vec2, vec3};
 use std::sync::mpsc::{Receiver, Sender, channel};
 use std::sync::{Arc, Mutex};
 
+#[cfg(test)]
+mod growth_tests;
 mod strandline;
 mod underwater;
 pub const RUTA: f32 = 128.0;
 pub type Nyckel = (bool, i32, i32);
 #[derive(Clone, Copy)]
 pub struct Order { pub nyckel: Nyckel, pub lod: u8 }
-pub struct Klar { land_indices: usize, pub ground: Vec<Mark>, pub nyckel: Nyckel, pub lod: u8, pub p: Vec<Vec3>, pub n: Vec<Vec3>, pub f: Vec<[f32; 4]>, pub trail: Option<Vec<f32>>, pub ix: Vec<i32>, pub vp: Vec<Vec3>, pub vf: Vec<[f32; 4]>, pub gras: Vec<Vec<(Vec3, [f32; 4], f32)>>, pub obj: Vec<Obj>, pub oar: Vec<crate::skargard::Himmelo> }
+pub struct Klar { pub vegetation: Vec<ecology::Plant>, land_indices: usize, pub ground: Vec<Mark>, pub nyckel: Nyckel, pub lod: u8, pub p: Vec<Vec3>, pub n: Vec<Vec3>, pub f: Vec<[f32; 4]>, pub trail: Option<Vec<f32>>, pub ix: Vec<i32>, pub vp: Vec<Vec3>, pub vf: Vec<[f32; 4]>, pub gras: Vec<Vec<(Vec3, [f32; 4], f32)>>, pub obj: Vec<Obj>, pub oar: Vec<crate::skargard::Himmelo> }
 
 pub fn markfarg(m: Mark, x: f32, z: f32) -> [f32; 4] {
     let v = brus(x * 0.013 + 7.0, z * 0.013); let w = brus(x * 0.09, z * 0.09 + 40.0);
@@ -231,7 +233,7 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
     let h: Vec<f32> = (0..w * w).map(|i| hit(under, ox + ((i % w) as f32 - 1.0) * steg, oz + ((i / w) as f32 - 1.0) * steg)).collect();
     let hh = |i: usize, j: usize| h[(j + 1) * w + i + 1];
     let k = n + 1;
-    let mut r = Klar { land_indices: 0, ground: Vec::new(), nyckel: o.nyckel, lod: o.lod, p: Vec::with_capacity(k * k), n: vec![], f: vec![], trail: None, ix: Vec::with_capacity(n * n * 6), vp: vec![], vf: vec![], gras: vec![], obj: vec![], oar: crate::skargard::bygg(o) };
+    let mut r = Klar { vegetation: Vec::new(), land_indices: 0, ground: Vec::new(), nyckel: o.nyckel, lod: o.lod, p: Vec::with_capacity(k * k), n: vec![], f: vec![], trail: None, ix: Vec::with_capacity(n * n * 6), vp: vec![], vf: vec![], gras: vec![], obj: vec![], oar: crate::skargard::bygg(o) };
     let mut marker = vec![Mark::Sten; k * k];
     let mut vagar = vec![f32::INFINITY; k * k];
     let mut understory=vec![None;k*k];
@@ -418,8 +420,27 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
     // The foreshore glass has no footfall texture of its own.
     marker.resize(r.p.len(), Mark::Tra);
     r.ground = marker;
-    // Distant tiles carry relief and islands only. Avoid materialising 16
-    // collision chunks per tile just to look for home-chart objects.
+    // Keep roots on the rendered triangle even as the distant relief coarsens.
+    // Sky islands have their own mesh and never project down to the sea bed.
+    for cz in 0..4 { for cx in 0..4 {
+        ecology::scatter_view(under, tx*4+cx, tz*4+cz, o.lod == 0, |mut plant| {
+            use ecology::Kind::*;
+            if o.lod == 2 && (plant.obstacle().is_none() || matches!(plant.kind, Log | Stump)) {return;}
+            if o.lod == 1 && matches!(plant.kind, Litter | Needle | Fern | Moss | Heath | Thistle) {return;}
+            if steg>2. && plant.pos.y<150. {
+                let x=(plant.pos.x-ox)/steg;
+                let z=(plant.pos.z-oz)/steg;
+                let (i,j) = ((x as usize).min(n-1),(z as usize).min(n-1));
+                let (u,v)=(x-i as f32,z-j as f32);
+                let [a,b,c,d]=[hh(i,j),hh(i+1,j),hh(i,j+1),hh(i+1,j+1)];
+                let h=if u+v<1. {a+(b-a)*u+(c-a)*v} else {d+(c-d)*(1.-u)+(b-d)*(1.-v)};
+                if (plant.pos.y-h).abs()>1.5 {return;}
+                plant.pos.y=h;
+            }
+            r.vegetation.push(plant);
+        });
+    } }
+    // Avoid materialising 16 collision chunks just to look for home objects.
     if under { passages::relay_marks(vec2(ox,oz), RUTA, |o| r.obj.push(o)); }
     if ox.abs().max(oz.abs()) > LOCAL_HALF + RUTA { return r; }
     for cz in 0..4 { for cx in 0..4 { r.obj.extend(varld.bit(under, tx * 4 + cx, tz * 4 + cz).obj.iter().filter(|obj| o.lod==0 || !matches!(obj.sort,Objekt::Rush|Objekt::Litter)).copied()); } }

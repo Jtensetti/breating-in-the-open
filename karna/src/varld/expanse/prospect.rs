@@ -295,6 +295,37 @@ impl Pass {
     }
 }
 
+/// The crest is visible before the fork. Beyond the spur both shelves,
+/// the hollow and the return marker appear from two different approaches.
+/// Only crowns that could cross one of those views need a height limit.
+pub(in crate::varld) fn crosses_view(p: Vec2, radius: f32) -> bool {
+    use crate::varld::segavst;
+    let Some(pass) = passes()
+        .iter()
+        .find(|pass| p.distance_squared(pass.start) < (pass.run * 4. + 12.).powi(2))
+    else {
+        return false;
+    };
+    let inset = match pass.rock {
+        Salt => 0.,
+        Bench => 0.185,
+        _ => 0.13,
+    };
+    let crest = pass.point(pass.crown - Vec2::X * inset);
+    if segavst(p, pass.start, crest) < radius + 3.5 {
+        return true;
+    }
+    let [a, b] = pass.shelves();
+    let targets = [a, b, HOLLOW, pass.home() + vec2(0.065, 0.)].map(|q| pass.point(q));
+    [pass.point(Vec2::X), pass.point(pass.lip())]
+        .into_iter()
+        .any(|from| {
+            targets
+                .iter()
+                .any(|&to| segavst(p, from, to) < radius + 0.5)
+        })
+}
+
 /// Packed ground in world metres, indexed like the Reach survey stops.
 pub fn trail(index: usize) -> [Vec2; 7] {
     passes()[index].trail()

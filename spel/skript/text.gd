@@ -266,6 +266,7 @@ const T := {
 	"calling_lead_14": "Test a strap on a ride or an updraught.",
 	"origin": "Starting point",
 	"survey": "Terrain  ·  F8",
+	"survey_groves": "V  Vegetation",
 	"survey_river": "R  Follow water",
 	"survey_stand": "G  Eye level",
 	"survey_walk": "WASD  Walk     Mouse  Look     Shift  Run     G  Fly     C  Terrain colours",

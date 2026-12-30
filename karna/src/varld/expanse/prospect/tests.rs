@@ -235,3 +235,57 @@ fn the_four_harbour_outcrops_differ_even_without_scale_or_bearing() {
         profiles.push(profile);
     }
 }
+
+// Protect the half-hidden shelves when both paths come round the spur.
+// Test a conservative crown envelope including the outer boughs.
+#[test]
+fn branches_frame_both_reveals_and_the_return_marker() {
+    use crate::varld::{BIT, ecology::Kind};
+    use glam::Vec3Swizzles;
+    let mut blocked = Vec::new();
+    for (pass, &(name, anchor)) in passes().iter().zip(reach::SIGHTS) {
+        let c = (anchor / BIT).floor().as_ivec2();
+        let mut stems = Vec::new();
+        for z in c.y - 8..=c.y + 8 {
+            for x in c.x - 8..=c.x + 8 {
+                crate::varld::ecology::scatter(false, x, z, |p| {
+                    if p.pos.y < 150.
+                        && p.obstacle().is_some()
+                        && !matches!(p.kind, Kind::Log | Kind::Stump)
+                    {
+                        stems.push(p);
+                    }
+                });
+            }
+        }
+        let [a, b] = pass.shelves();
+        let targets = [a, b, HOLLOW, pass.home() + vec2(0.065, 0.)];
+        for eye in [pass.point(Vec2::X), pass.point(pass.lip())] {
+            let eye_y = ground(eye) + 1.65;
+            for target in targets.map(|p| pass.point(p)) {
+                let target_y = ground(target) + 0.25;
+                if stems.iter().any(|tree| {
+                    let p = tree.pos.xz();
+                    let t = ((target - eye).dot(p - eye) / (target - eye).length_squared())
+                        .clamp(0., 1.);
+                    let y = lerp(eye_y, target_y, t);
+                    let span = match tree.kind {
+                        Kind::Snag => 1.35,
+                        Kind::Birch | Kind::Fir => 3.,
+                        _ => 4.8,
+                    };
+                    tree.pos.y + tree.scale * 11. >= y
+                        && p.distance(eye.lerp(target, t)) < span * tree.scale
+                }) {
+                    blocked.push((name, eye, target));
+                }
+            }
+        }
+    }
+    assert!(
+        blocked.is_empty(),
+        "{} blocked of 160 rays, first {:?}",
+        blocked.len(),
+        blocked.first()
+    );
+}

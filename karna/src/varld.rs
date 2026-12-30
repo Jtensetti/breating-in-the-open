@@ -21,6 +21,7 @@ pub const HALF_WORLD: f32 = 400_000.;
 /// Half-width of the original chart. Its coast and settlements stay at 1:1 scale.
 pub const LOCAL_HALF: f32 = 4_000.;
 pub mod expanse;
+pub mod ecology;
 pub mod passages;
 pub use passages::{outer_lifts, freight_quay};
 mod ytter;
@@ -456,7 +457,7 @@ pub fn mark_typ(x: f32, z: f32, h: f32, ny: f32) -> Mark {
     Mark::Gras
 }
 
-pub struct Bit { pub h: [f32; K * K], pub mark: [Mark; RAST * RAST], pub obj: Vec<Obj> }
+pub struct Bit { pub h: [f32; K * K], pub mark: [Mark; RAST * RAST], pub obj: Vec<Obj>, growth: std::cell::OnceCell<Vec<ecology::Plant>> }
 pub struct Varld { bitar: RefCell<HashMap<(bool, i32, i32), Rc<Bit>>>, platser: HashMap<(bool, i32, i32), Vec<Obj>>, pub gap_oppet: Cell<bool> }
 impl Default for Varld { fn default() -> Self { Self::ny() } }
 
@@ -522,7 +523,7 @@ impl Varld {
             } else { mark_typ(x, z, floor, ny) };
         } }
         let mut obj = self.platser.get(&(under, cx, cz)).cloned().unwrap_or_default();
-        let bit = Bit { h, mark, obj: vec![] };
+        let bit = Bit { h, mark, obj: vec![], growth: Default::default() };
         let centre=vec2(ox+16.,oz+16.);
         if centre.abs().max_element() > LOCAL_HALF {return bit;}
         let wooded=!under && matches!(woodland::survey(centre,h[8*K+8],mark[8*RAST+8]),Some(woodland::Stand::Broadleaf | woodland::Stand::Mixed | woodland::Stand::Conifer));

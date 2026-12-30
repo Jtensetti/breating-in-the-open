@@ -287,7 +287,36 @@ impl Omgivning<'_> {
         ) || (wet > 0.
             && matches!(m, Mark::Jord | Mark::Moss | Mark::Gras | Mark::Ljung));
         let packed = world && soft && on_road(p);
-        Contact::new(m, field, wet, packed, mounted)
+        let mut contact = Contact::new(m, field, wet, packed, mounted);
+        // Slick duff and tangled stems belong to the bed, never a deck or
+        // a frozen field above it. Use the strongest patch, independent of order.
+        if world && support.is_none() && !packed && !contact.ice
+            && matches!(m, Mark::Gras | Mark::Moss | Mark::Jord | Mark::Ljung | Mark::Torv | Mark::Lera)
+            && !matches!(field, Some(Falt::Eld | Falt::Kol))
+            && p.x.abs().max(p.z.abs()) > LOCAL_HALF
+        {
+            use crate::varld::ecology::Kind;
+            let mut slip = 0f32;
+            let mut brush = 0f32;
+            self.varld.plants_near(p, 2.5, |plant| {
+                let delta = plant.pos - p;
+                if delta.y.abs() > 0.45 {return;}
+                let radius = vec2(delta.x, delta.z).length() / plant.scale;
+                match plant.kind {
+                    Kind::Litter | Kind::Needle | Kind::Moss => {
+                        slip = slip.max(mjuk(1.25, 0.4, radius) * wet);
+                    }
+                    Kind::Reed | Kind::Rush | Kind::Fern => {
+                        brush = brush.max(mjuk(0.94, 0.22, radius));
+                    }
+                    _ => {}
+                }
+            });
+            contact.grip *= 1. - 0.23 * slip;
+            contact.pace *= 1. - brush * if mounted {0.045} else {0.09};
+            contact.effort += brush * 0.25;
+        }
+        contact
     }
 }
 
