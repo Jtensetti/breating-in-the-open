@@ -63,6 +63,7 @@ Distance meshes are separate from the individual high-detail Blender studies and
 | [531 · The Feast by the Hearth](531.md) | 17,362 | 4,496 | 856 | [Acceptance](../production/lod/531.json) |
 | [532 · At the Forge](532.md) | 17,492 | 4,879 | 889 | [Acceptance](../production/lod/532.json) |
 | [533 · On Bread Day](533.md) | 17,723 | 4,915 | 850 | [Acceptance](../production/lod/533.json) |
+| [541 · Pilot on the Shoal](541.md) | 17,891 | 4,410 | 865 | [Acceptance](../production/lod/541.json) |
 | [542 · The City Interpreter](542.md) | 17,130 | 4,541 | 875 | [Acceptance](../production/lod/542.json) |
 | [V121 · Signal Light Operator](V121.md) | 16,993 | 4,606 | 883 | [Acceptance](../production/lod/V121.json) |
 

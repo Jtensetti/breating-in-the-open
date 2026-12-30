@@ -1,0 +1,40 @@
+[
+  {
+    "plate": "512",
+    "file": "work/beard512/v5/512.glb",
+    "errors": [],
+    "warnings": [],
+    "joints": 43,
+    "weighted_joints": 29,
+    "meshes": 37,
+    "vertices": 17920,
+    "clips": {
+      "action_512_collar": {
+        "seconds": 2.133,
+        "deform_m": 0.1812,
+        "shift_m": 0.2571
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.102,
+        "shift_m": 0.1075
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.366,
+        "shift_m": 0.3587
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1865,
+        "shift_m": 0.7956,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2419,
+        "shift_m": 0.2492
+      }
+    }
+  }
+]
