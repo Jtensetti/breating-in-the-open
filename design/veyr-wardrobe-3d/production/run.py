@@ -64,6 +64,7 @@ def validate(ids,records):
             ('harbour','check_harbour','QUAY ','Harbour fittings and rigid wing spread',{'222','232','242','312'}),
             ('pilot','check_wings','WING ','Pilot membranes and GLB alpha',{'312'}),
             ('nave','check_nave','NAVE ','Dry Nave masks and hoods',{'413','423','433','443'}),
+            ('crag','check_crag','CRAG ','Young Hornfolk fit',{'513','523','533','543'}),
             ('orchard','check_orchard','ORCHARD ','Orchard attachments and rigid wing arcs',{'313','323','333','343'}),
             ('young-wings','check_wings','WING ','Young wing surfaces',{'313','323','333','343'}),
             ('airmen','check_wings','WING ','Three membrane sets and GLB alpha',{'322','332','342'}),
@@ -285,7 +286,7 @@ def main():
                '[Elven children](elf-children.md) · '
                '[Fox cubs in motion](cub-motion.md) · '
                '[Fox cubs](fox-cubs.md) · '
-               '[Wingfolk](wingfolk.md) · [Orchard children](orchard-children.md) · [Dry Nave children](nave-children.md) · '
+               '[Wingfolk](wingfolk.md) · [Orchard children](orchard-children.md) · [Dry Nave children](nave-children.md) · [Young Hornfolk](crag-children.md) · '
                '[Lift mechanic in motion](V110-motion.md) · '
                '[The line rail, saddle grip, squat and ferry signal](harbour-women-motion.md) · '
                '[Canal workers in motion](canal-men-motion.md) · '
