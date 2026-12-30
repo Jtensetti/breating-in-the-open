@@ -1,0 +1,32 @@
+{
+  "id": "611",
+  "close_sha256": "5afdca6b006969eb7485d5ecfefc908915198ae7b6eb2259be1cd6c01febfcaf",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "c9f86b91cbe0ba31c7193ab680defc3e8fb014331bc9bbf8cd43030b17bd2abb",
+      "triangles": 4681,
+      "bytes": 863300
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "058e9f76fa7d8e46f62be83b48e872a8ba61b4025671e91ec2a5f940b82fec71",
+      "triangles": 887,
+      "bytes": 447876
+    }
+  },
+  "validation": "lod/evidence/611-validation.json",
+  "silhouette": "lod/evidence/611-silhouettes.json",
+  "render": "lod/evidence/611-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/611-motion.json",
+  "switch_measurements": "lod/evidence/611-switch.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone individually fitted adult Skeld falcon Birdfolk rescue worker. 40m source-section reduction and 120m independently authored flight and tail vanes, Y harness and rigid high rescuer rope loops. Zero overlaps across 57 original named pairs and 227 integer frames per tier; maximum rope-mount drift under 0.001mm and preserved 2057mm peak flight span. Original 49 joints and 735 channels preserved; five Godot clips, sixteen error-free switches and 28 visual silhouettes. Far tail and rope profile flatter than source, measured 83.33% worst silhouette. Close art, whole-body collision, live weather and GPU profiling remain separate.",
+  "evidence_sha256": {
+    "lod/evidence/611-validation.json": "529c03b13f5d7b29cd1def208fdcee088ae039964f391084fc4f60168d6e1c17",
+    "lod/evidence/611-silhouettes.json": "f54f4c66e38b1cc3d1bad262129c475d1c601a186cade22394d2bfd1e26066a0",
+    "lod/evidence/611-silhouettes.jpg": "6afd05c0466b4cc7ee8b21d9ac9eb99769312eeff33b01b5ad20c23e83b0a6e7",
+    "lod/evidence/611-motion.json": "361a40f24021bada27f4a3934919d18110c54749f597e0efa0dae32d5543066f",
+    "lod/evidence/611-switch.json": "cb24cef0c6f3bd54c386b37de854372d728152c5d8a26ad3edda70c2ca1cc486"
+  }
+}
