@@ -1,6 +1,6 @@
 {
   "plate_count": 213,
-  "verified_base_count": 201,
+  "verified_base_count": 205,
   "phase": "base",
   "verified_finishing_counts": {
     "anatomy": 179,
@@ -11,16 +11,12 @@
     "engine": 179
   },
   "next_batch": [
-    "V112",
-    "V212",
-    "V312",
-    "V412"
+    "V119",
+    "V219",
+    "V319",
+    "V419"
   ],
   "pending_base_ids": [
-    "V112",
-    "V212",
-    "V312",
-    "V412",
     "V119",
     "V219",
     "V319",
@@ -188,10 +184,10 @@
     "V211": "base done",
     "V311": "base done",
     "V411": "base done",
-    "V112": "missing",
-    "V212": "missing",
-    "V312": "missing",
-    "V412": "missing",
+    "V112": "base done",
+    "V212": "base done",
+    "V312": "base done",
+    "V412": "base done",
     "V113": "verified",
     "V213": "verified",
     "V313": "verified",
@@ -2255,6 +2251,46 @@
         "blender": "71c0bbb68ac3431b598ef034d229650424364fc961d4c42d0e4038ed3d7f1980",
         "glb": "0297f0d6eb2a3206edb6a64912b543f13844daa4c5bf2ef881db0811aea61ffe",
         "views": "61a7dea0c643c43e1d5ffb2d6d45a92377e47c9ba6ba2dc7b0c581d9a48fb9ab"
+      }
+    },
+    "V112": {
+      "blender": "PASS V112 | 38 meshes | 80742 triangles | 1.8559 m",
+      "godot": "PASS V112  38 meshes  63 assignments  7 materials  80742 triangles  Ymin 0.000000 m  H 1.855855 m",
+      "sha256": {
+        "source": "39f23dcb2bb42e50b5d9fd0d9fe730a784f66486a552d08f46bd5718d6b53519",
+        "blender": "c55f2eacfdd1c0485a1d98ed7721a641c4731f4b09115fb96433075abbafa456",
+        "glb": "31cfba02141aac05483bd67dd2a3767a047236991d24e5ec0e5076092c412edc",
+        "views": "561ffb4abc05c7c6a4c50afa0a7f310cd2cc9428cde97295f62b454044a456f8"
+      }
+    },
+    "V212": {
+      "blender": "PASS V212 | 41 meshes | 74104 triangles | 1.8939 m",
+      "godot": "PASS V212  41 meshes  41 assignments  1 materials  74104 triangles  Ymin 0.000000 m  H 1.893851 m",
+      "sha256": {
+        "source": "50ef548f98f950e08954dde1760c748922235765160a5e0aa252c40ab1e325b0",
+        "blender": "4e4dcfc8781f861f9117cac232e6607c88df0c9fa5f6a3a2493b01fbc73d8e28",
+        "glb": "6c7cfbd09cb04061fe51322382b36f14b334d6bf76f1b4451bb0468a3e05eb3b",
+        "views": "adf937e7bbe493ece5b4827ef19a4a2bd0b586bdc002b38bb67ef998168999cf"
+      }
+    },
+    "V312": {
+      "blender": "PASS V312 | 29 meshes | 164236 triangles | 1.8966 m",
+      "godot": "PASS V312  29 meshes  29 assignments  1 materials  164236 triangles  Ymin 0.000000 m  H 1.896595 m",
+      "sha256": {
+        "source": "3b5a0b32ce37b64839a884e74d79865eda0961bf68d34dd5c657f41df9878e1f",
+        "blender": "5d9b5301769f0e713db621cb0dd381ed35f9fac7f03987e7846aff2f0524840f",
+        "glb": "69ac4c722639e36e07baed44ad1f00d73f136373a2ab16acf8482d179b103d77",
+        "views": "029ffaa5e91c2f7b547b693b65a2c99e7501b97bbc0d2a61882497d423096eed"
+      }
+    },
+    "V412": {
+      "blender": "PASS V412 | 27 meshes | 151948 triangles | 1.8821 m",
+      "godot": "PASS V412  27 meshes  38 assignments  2 materials  151948 triangles  Ymin 0.000000 m  H 1.882123 m",
+      "sha256": {
+        "source": "abdd1ce930c4417eae2e7f41c11f6340248f89a5d6168f5d2db91582364ca8e9",
+        "blender": "4fa4475f5c30ece3fddc751dd4fa4738d2e8a228bd305c1f1974870df9ca6be9",
+        "glb": "531e866d6ae7bf01c7dfa55c35da4f93c849ee1a348f2a00ec0bf6e6cb72a4f0",
+        "views": "e1c4fa09ef454a899f4eeb39c47e02b92053e362e4d3b992ec47e6eb0156a033"
       }
     }
   },

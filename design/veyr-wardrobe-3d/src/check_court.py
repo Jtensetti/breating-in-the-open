@@ -100,6 +100,31 @@ def inspect(code):
             probes.append(probe(ob[name],centre(ob[pin])))
         layers=[fit.mesh_tree([ob[n]],Matrix.Identity(4)) for n in ('Top lock','Middle lock','Lower lock')]
         result['overlapping_trim_pairs']=[len(a.overlap(b)) for a,b in zip(layers,layers[1:])]
+    if code=='V112':
+        if len(surfaces)!=6:failures.append('Expected six transparent sections')
+        probes.extend(probe(ob[n],centre(ob[n])) for n in sorted(surfaces))
+        probes.extend(probe(ob[s+' front skirt'],centre(ob[s+' front skirt'])) for s in sides)
+    if code=='V212':
+        pivot=Vector((0,0,792))*1.86/910
+        pieces=[ob[name] for name in ('Left turquoise drops','Right turquoise drops','Porcelain')]
+        probes.extend(probe(o,pivot) for o in pieces)
+        stop=fit.mesh_tree([o for name,o in ob.items() if name.endswith(('Raised collar','shoulder','Crimson doublet'))],Matrix.Identity(4))
+        rows=[]
+        for yaw in range(-75,76,5):
+            mat=Matrix.Translation(pivot)@Matrix.Rotation(radians(yaw),4,'Z')@Matrix.Translation(-pivot)
+            hits=len(fit.mesh_tree(pieces,mat).overlap(stop))
+            rows.append([yaw,hits])
+            if hits:failures.append(rows[-1])
+        result['bead_turn']=rows
+    if code=='V312':
+        for s in sides:
+            probes.append(probe(ob[s+' checked tail'],centre(ob['Woven belt'])))
+            probes.append(probe(ob[s+' kneeband'],centre(ob[s+' kneeband'])))
+    if code=='V412':
+        for s in sides:
+            pivot=centre(ob[s+' layered sleeve'])
+            for name in ('layered sleeve','lily lining','lilies','outer fall'):
+                probes.append(probe(ob[s+' '+name],pivot))
     result['probes']=probes
     if failures:print('HITS',code,failures,flush=True)
     print('COURT '+json.dumps(result),flush=True)
@@ -132,6 +157,40 @@ fit.CONTACT['V204']=(
      ('Velvet bow','Folded stock'),('Porcelain','Face lining')]
     +[(s+' pearl drops','Great brim') for s in sides]+[(s+' boot buckle',s+' scarlet boot') for s in sides]
     +[('Solar embroidery',s+' vented skirt') for s in sides]+[(s+' hand',s+' gauntlet') for s in sides])
+
+fit.CLEAR.update({
+    'V112':[('wash boot',p) for p in ['front skirt','Rear skirt','side gusset','front zip','back zip']]
+           +[('turquoise pockets',p) for p in ['gauntlet','upper arm']]
+           +[('Carved mask','Rolled hood'),('Right swab bag','gauntlet')],
+    'V212':[('turquoise drops','Raised collar'),('turquoise drops','shoulder'),('Porcelain','Raised collar'),
+            ('Right saddle skirt','Left saddle skirt'),('saddle skirt','trail boot'),
+            ('saddle skirt','breeches'),('saddle skirt','hand')],
+    'V312':[('Gathered hood',a) for a in ('Ivory mask','Horn mask seat','Wild rose cheeks','Blue pin lights')]
+           +[(s+' checked tail',s+' '+a) for s in sides for a in ('leggings','kneeband','balloon sleeve','crescent hand','cuff')]
+           +[(s+' pointed lapel',s+' leggings') for s in sides],
+    'V412':[('Oval mask with two tactile crests',k) for k in ('Inner indigo','folded lapel')]
+           +[('crescent hand',k) for k in ('layered sleeve','lilies','lily lining','half stole','outer fall','Black sash')]
+           +[('bare arm',k) for k in ('lily lining','outer fall','Black sash')]+[('half stole','mourning boot')]
+})
+fit.CONTACT.update({
+    'V112':[('Carved mask','Red sweep'),('Carved mask','Azure sockets'),('Rolled hood','Hood point'),
+            ('Right swab bag','Right turquoise pockets')]
+           +[(s+' '+a,s+' '+b) for s in sides for a,b in [('front skirt','front zip'),('front zip','side gusset'),
+             ('back zip','side gusset'),('wash boot','trouser'),('turquoise pockets','turquoise waistcoat'),
+             ('turquoise shoulder','turquoise waistcoat')]]+[(s+' back zip','Rear skirt') for s in sides],
+    'V212':[('Crimson doublet','Gold tree'),('Crimson doublet','Diagonal closure'),('Crimson doublet','Raised collar')]
+           +[(s+' turquoise drops','Fur brim') for s in sides]
+           +[(s+' '+a,s+' '+b) for s in sides for a,b in [('saddle skirt','gold scrolls'),
+             ('trail boot','leg wraps'),('hand','fitted sleeve')]],
+    'V312':[('Gathered hood','Burgundy waistcoat'),('Left checked tail','Right checked tail'),
+            ('Ivory mask','Wild rose cheeks'),('Woven belt','Burgundy waistcoat')]
+           +[('Woven belt',s+' checked tail') for s in sides]+[(s+' '+a,s+' '+b) for s in sides
+             for a,b in [('kneeband','leggings'),('soft shoe','leggings'),('balloon sleeve','cuff'),('cuff','crescent hand')]],
+    'V412':[('Oval mask with two tactile crests',k) for k in ('Dark mask seat','Inlaid lenses')]
+           +[('Black sash',k) for k in ('Inner indigo','Midnight cascade','Train')]
+           +[(s+' '+a,s+' '+b) for s in sides for a,b in [('lily lining','lilies'),('outer fall','lily lining'),
+             ('layered sleeve','lily lining'),('crescent hand','bare arm')]]
+})
 
 if __name__=='__main__':
     if not all([inspect(code) for code in sys.argv[sys.argv.index('--')+1:]]):
