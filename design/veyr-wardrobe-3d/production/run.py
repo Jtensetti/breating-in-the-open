@@ -63,6 +63,7 @@ def validate(ids,records):
             ('travellers','check_travellers','TRAVEL ','Travellers garment and hardware',{'112','122','132','212'}),
             ('harbour','check_harbour','QUAY ','Harbour fittings and rigid wing spread',{'222','232','242','312'}),
             ('pilot','check_wings','WING ','Pilot membranes and GLB alpha',{'312'}),
+            ('nave','check_nave','NAVE ','Dry Nave masks and hoods',{'413','423','433','443'}),
             ('orchard','check_orchard','ORCHARD ','Orchard attachments and rigid wing arcs',{'313','323','333','343'}),
             ('young-wings','check_wings','WING ','Young wing surfaces',{'313','323','333','343'}),
             ('airmen','check_wings','WING ','Three membrane sets and GLB alpha',{'322','332','342'}),
@@ -122,6 +123,24 @@ def validate(ids,records):
             if actual!=expected:
                 raise ValueError('Godot alpha values differ from GLB on '+code)
         print('Godot membrane checks passed for',*wing_ids)
+    hood_ids=[code for code in ids if code in {'413','423','433','443'}]
+    if hood_ids:
+        saved={r['id']:r for r in read(HERE/'nave-godot.json')}
+        fits={r['id']:r for r in read(HERE/'nave-checks.json')}
+        checked=subprocess.run([os.getenv('GODOT','godot'),'--headless','--script',
+            str(ROOT/'src/check_hood.gd'),'--',str(ROOT),*hood_ids],cwd=ROOT,
+            stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+        measured=[json.loads(line[5:]) for line in checked.stdout.splitlines() if line.startswith('FOLD ')]
+        if checked.returncode or measured!=[saved[code] for code in hood_ids]:
+            print(checked.stdout)
+            raise ValueError('Imported hood keys changed')
+        for code in hood_ids:
+            poses=fits[code]['samples']
+            offsets=saved[code]['top_offsets_mm']
+            if len(poses)!=21 or len(offsets)!=21 or any(
+                    abs(1000*(poses[0]['top_m']-p['top_m'])-d)>1 for p,d in zip(poses,offsets)):
+                raise ValueError('Hood travel differs by more than 1 mm on '+code)
+        print('Godot hood travel passed for',*hood_ids)
     return {code:{'blender':a[code],'godot':b[code],
                   'sha256':{k:digest(ROOT/records[code][k]) for k in ('source','blender','glb','views')}} for code in ids}
 
@@ -245,7 +264,7 @@ def main():
                '[Elven children](elf-children.md) · '
                '[Fox cubs in motion](cub-motion.md) · '
                '[Fox cubs](fox-cubs.md) · '
-               '[Wingfolk](wingfolk.md) · [Orchard children](orchard-children.md) · '
+               '[Wingfolk](wingfolk.md) · [Orchard children](orchard-children.md) · [Dry Nave children](nave-children.md) · '
                '[Lift mechanic in motion](V110-motion.md) · '
                '[The line rail, saddle grip, squat and ferry signal](harbour-women-motion.md) · '
                '[Harbour children in motion](quay-motion.md) · '
