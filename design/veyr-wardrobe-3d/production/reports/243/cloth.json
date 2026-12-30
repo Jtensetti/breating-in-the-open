@@ -1,0 +1,31 @@
+{
+  "id": "243",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "2a8bd8d4767e6ea7511e76e04974f5b8c1aebe51389ea545a954b10bf9584659",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/243.json",
+    "pairs": [
+      "Port spiral / Ferry bag",
+      "Port spiral / Satchel strap",
+      "Port spiral / gripping hand",
+      "Port spiral / divided coat",
+      "Port spiral / gathers",
+      "Port spiral / Tunic lining",
+      "gripping hand / Ferry bag",
+      "gripping hand / Satchel strap",
+      "gripping hand / Three toggles",
+      "gripping hand / Ticket pocket",
+      "Three toggles / Satchel strap",
+      "Three toggles / Ticket pocket",
+      "Violet shoulder cape / cap sleeve",
+      "Violet shoulder cape / under sleeve",
+      "Violet shoulder cape / divided coat",
+      "Ferry bag / divided coat",
+      "Ferry bag / gathers"
+    ],
+    "notes": "quay-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

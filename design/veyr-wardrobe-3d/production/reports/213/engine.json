@@ -1,0 +1,13 @@
+{
+  "id": "213",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "d7f1a634b46f4c2397df0bbe1379a60ab17d3e01992e93b2d9732e544d87275e",
+  "evidence": {
+    "smoke": "213.glb  35 bones  32 meshes  action_213_sledge 61°, idle-loop 12° loop, run-loop 57° loop, turn 90°, walk-loop 42° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/213.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

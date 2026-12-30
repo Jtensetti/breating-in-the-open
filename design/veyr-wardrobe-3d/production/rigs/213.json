@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "213",
+    "errors": [],
+    "warnings": [],
+    "joints": 35,
+    "weighted_joints": 31,
+    "meshes": 32,
+    "vertices": 28701,
+    "clips": {
+      "action_213_sledge": {
+        "seconds": 2.133,
+        "deform_m": 0.0882,
+        "shift_m": 0.09
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0323,
+        "shift_m": 0.0466
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.1062,
+        "shift_m": 0.1035
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.0405,
+        "shift_m": 0.3438,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.0681,
+        "shift_m": 0.0734
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/213.png": "5d25fcd6eda305bf5b58b312d924842908a24d954c6b3d86d1a29a3534824786",
+    "production/poses/213.json": "216a50fc8f4bb973bffeb363e8184a0fe6d84b9a976c551be84386d91fac5926",
+    "rigged/213.glb": "d7f1a634b46f4c2397df0bbe1379a60ab17d3e01992e93b2d9732e544d87275e"
+  },
+  "godot": "213.glb  35 bones  32 meshes  action_213_sledge 61°, idle-loop 12° loop, run-loop 57° loop, turn 90°, walk-loop 42° loop"
+}
