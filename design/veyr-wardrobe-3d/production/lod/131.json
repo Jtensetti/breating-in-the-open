@@ -1,0 +1,25 @@
+{
+  "id": "131",
+  "close_sha256": "db4d236b6fc27898c104fb34c8db7e37c9eaa011700c5404973f10c94ee8b6a0",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "e3f98aad68ce70c7cff7e030f7a46ab01d4bc801220f670e8588a0014864c015",
+      "triangles": 4927,
+      "bytes": 754072
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "5c8e0ef652457af5a0b90c9c0b987f26bed2ceee85d238903320581066567a73",
+      "triangles": 900,
+      "bytes": 365248
+    }
+  },
+  "validation": "lod/evidence/131-validation.json",
+  "silhouette": "lod/evidence/131-silhouettes.json",
+  "render": "lod/evidence/131-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/131-motion.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "switch_measurements": "lod/evidence/131-switch.json",
+  "scope": "Standalone individually fitted distance geometry, skinned animations, visual samples, sampled floor, actual pinned gather and skirt-clearance checks, and switch continuity. No live cloth, whole-body collision or crowd benchmark."
+}

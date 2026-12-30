@@ -1,0 +1,25 @@
+{
+  "id": "132",
+  "close_sha256": "3bc2f1d78932ba3c42475a3cc8d837a7dded6ef52563db294dd74d383312806a",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "dc8e4f337241390c6a65e24a4ebf4f73821d690f66c681f5a8afaf43c8c0ccb2",
+      "triangles": 4849,
+      "bytes": 766708
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "e77694979de552e525eccf226523ac8ea7b57e9ec817b13716c95dc7e21b775b",
+      "triangles": 896,
+      "bytes": 371808
+    }
+  },
+  "validation": "lod/evidence/132-validation.json",
+  "silhouette": "lod/evidence/132-silhouettes.json",
+  "render": "lod/evidence/132-silhouettes.jpg",
+  "switch_preview": "lod/preview_lod.gd",
+  "switch_measurements": "lod/evidence/132-switch.json",
+  "source": "src/lod_132.py",
+  "scope": "Standalone distance geometry, animated skin, four visual samples including the plate action and Godot distance switch continuity. No live cloth or crowd benchmark."
+}

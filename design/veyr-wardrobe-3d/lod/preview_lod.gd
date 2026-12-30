@@ -85,6 +85,11 @@ func select_clip(name: String) -> void:
     clip=name
     time=0.0
     var p:=players[active]
+    # A track constant at rest may be skipped by Godot's glTF importer.
+    # Reset all local poses before switching clips, rather than carrying
+    # an unkeyed joint's previous action into the next clip.
+    p.stop()
+    rigs[active].reset_bone_poses()
     p.play(clip)
     p.seek(time,true)
     p.pause()
@@ -127,6 +132,9 @@ func tick(delta: float,d: float) -> void:
         active=next
         var p:=players[active]
         p.active=true
+        # Hidden tier may still have the last played clip's local pose.
+        p.stop()
+        rigs[active].reset_bone_poses()
         p.play(clip)
         p.seek(time,true)
         p.pause()

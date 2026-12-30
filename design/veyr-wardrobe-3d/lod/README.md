@@ -10,8 +10,12 @@ Distance meshes are separate from the individual high-detail Blender studies and
 | [112 · Bathing at Hushfell](112.md) | 16,138 | 4,851 | 889 | [Acceptance](../production/lod/112.json) |
 | [113 · The Road to School](113.md) | 16,098 | 4,797 | 900 | [Acceptance](../production/lod/113.json) |
 | [121 · The Dance in Oruun](121.md) | 15,626 | 4,753 | 893 | [Acceptance](../production/lod/121.json) |
+| [122 · The Winter Migration](122.md) | 14,692 | 4,950 | 896 | [Acceptance](../production/lod/122.json) |
+| [123 · On a Foal’s Back](123.md) | 15,240 | 4,676 | 894 | [Acceptance](../production/lod/123.json) |
+| [131 · The Harvest Dance](131.md) | 14,768 | 4,927 | 900 | [Acceptance](../production/lod/131.json) |
+| [132 · The Malt Carrier](132.md) | 17,460 | 4,849 | 896 | [Acceptance](../production/lod/132.json) |
 | [V121 · Signal Light Operator](V121.md) | 16,993 | 4,606 | 883 | [Acceptance](../production/lod/V121.json) |
 
-The per-plate pages document the actual fitted geometry, authoring source, visually reviewed render, projection comparison, five imported animation clips, checksums and measured engine checks. The [standalone Godot preview](preview_lod.gd) implements hysteresis and animation-time continuity; headless checks do not establish rendered crowd performance. Live collision-aware secondary motion, physical response and mixed-crowd profiling remain separate gates.
+The per-plate pages document the actual fitted geometry, authoring source, visually reviewed render, projection comparison, five imported animation clips, checksums and measured engine checks. The [standalone Godot preview](preview_lod.gd) implements hysteresis and animation-time continuity; the [nine-character preview reset regression](evidence/preview-reset-regression.json) checks clip selection and 16 switches per character. Headless checks do not establish rendered crowd performance. Live collision-aware secondary motion, physical response and mixed-crowd profiling remain separate gates.
 
 On partial working copies, the [targeted inventory updater](../production/update_distance_inventory.py) verifies the exact close digest and accepted distance evidence for selected characters against a current branch inventory, preserving other workers' entries. Use the complete [quality inventory audit](../production/quality_gate.py) on a fresh full checkout.
