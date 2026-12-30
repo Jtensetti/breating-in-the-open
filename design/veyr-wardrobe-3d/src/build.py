@@ -20,14 +20,22 @@ def model(code):
     group=bpy.data.collections.new(name)
     bpy.context.scene.collection.children.link(group)
     parts=form.finish(group)
-    compact = code in {"613","623","633","643","513","523","533","543","413","423","433","443","213","223","233","243","113","123","133","143","712","722","732","742","812","822","832","842","V115","V215","V315","V415","813","823","833","843","S107","V107","V307","V407","V116","V216","V316","V416","S108","V208","V308","V408","V125","V225","V325","V425","V124","V224","V324","V424","V101","V201","V301","V401","V113","V213","V313","V413","V210","V310","V410","V102","V202","V302","V402","V123","V223","V323","V423","V117","V217","V317","V417","V106","V206","V306","V406","V109","V209","V309","V409","V120","V220","V320","V420","V114","V314","V414","V118","V218","V318","V418","S106","S101","S301","S401","V122","V222","V322","V422","S102","S202","S402","S304","S404","V105","V205","V305"}
+    compact = code in {"613","623","633","643","513","523","533","543","413","423","433","443","213","223","233","243","113","123","133","143","712","722","732","742","812","822","832","842","V115","V215","V315","V415","813","823","833","843","S107","V107","V307","V407","V116","V216","V316","V416","S108","V208","V308","V408","V125","V225","V325","V425","V124","V224","V324","V424","V101","V201","V301","V401","V113","V213","V313","V413","V210","V310","V410","V102","V202","V302","V402","V123","V223","V323","V423","V117","V217","V317","V417","V106","V206","V306","V406","V109","V209","V309","V409","V120","V220","V320","V420","V114","V314","V414","V118","V218","V318","V418","S106","S101","S301","S401","V122","V222","V322","V422","S102","S202","S402","S304","S404","V105","V205","V305","S103","S303"}
     if code in {"313","323","333","343"}:
         # orchard_child models keep the two membrane opacities separate from the vertex-colour atlas.
         from surface import prepare
         prepare([o for o in parts if not o.name.endswith(" wing")])
     if compact:
         from surface import prepare
-        prepare(parts)
+        if code in ('S103','S303'):
+            from wing_cuts import bake
+            wings=[o for o in parts if o.name.endswith(' wing')]
+            assert len(wings)==4
+            prepare([o for o in parts if o not in wings])
+            for o in wings:o.data.uv_layers.new()
+            bake(parts)
+        else:
+            prepare(parts)
         if code=='V118':
             from elf_river import patent
             patent(parts)

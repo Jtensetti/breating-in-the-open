@@ -38,6 +38,8 @@ func _initialize() -> void:
         records = subset
     var converter := GLTFDocumentExtensionConvertImporterMesh.new()
     GLTFDocument.register_gltf_document_extension(converter)
+    # Let the rendering server initialise before importing packed RGBA maps.
+    await process_frame
     var seen := {}
     for entry in records:
         if not entry is Dictionary or not _valid_entry(entry):
@@ -82,6 +84,8 @@ func _check_model(path: String, entry: Dictionary) -> void:
     var initial_failures := failures
     var document := GLTFDocument.new()
     var state := GLTFState.new()
+    # Keep packed membrane maps in memory, including in read-only exports.
+    state.handle_binary_image = GLTFState.HANDLE_BINARY_EMBED_AS_UNCOMPRESSED
     var error := document.append_from_file(path, state)
     if error != OK:
         _fail(code, "Cannot load %s (%s)" % [path, error_string(error)])

@@ -4,6 +4,7 @@ Run from the studio directory with Blender 4.3:
     blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P src/verify.py
 """
 from pathlib import Path
+import hashlib
 import json
 import math
 import sys
@@ -32,7 +33,18 @@ def verify(record):
 
     # Check data blocks even if they are hidden or unused in the active view.
     images = [im.name for im in bpy.data.images if im.type not in {"RENDER_RESULT", "COMPOSITING"}]
-    require(not images, f"Unexpected images {images}")
+    if code in {'S103','S303'}:
+        # The four membranes share exactly one generated RGBA vein atlas.
+        # The hash binds it to the packed PNG produced by finish_v303.membranes.
+        require(images == ['Amber tracery'], f"Missing atlas or unexpected images {images}")
+        image = bpy.data.images[images[0]]
+        require(image.packed_file and not image.filepath and tuple(image.size) == (256, 1024),
+                "Vein atlas must be packed with no external path")
+        require(hashlib.sha256(image.packed_file.data).hexdigest() ==
+                "4c184137bb02c89e8490f5c9cbe59cb8a7109533ab2f81257137e80739e06e29",
+                "Amber vein atlas content changed")
+    else:
+        require(not images, f"Unexpected images {images}")
     require(not bpy.data.libraries, "The model uses linked libraries")
     paths = [p for p in bpy.utils.blend_paths(absolute=True, packed=True) if p]
     require(not paths, f"External dependencies {paths}")

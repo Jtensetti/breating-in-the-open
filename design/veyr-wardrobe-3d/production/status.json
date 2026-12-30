@@ -1,6 +1,6 @@
 {
   "plate_count": 213,
-  "verified_base_count": 189,
+  "verified_base_count": 191,
   "phase": "base",
   "verified_finishing_counts": {
     "anatomy": 165,
@@ -11,14 +11,12 @@
     "engine": 165
   },
   "next_batch": [
-    "S103",
-    "S303",
     "V103",
-    "V203"
+    "V203",
+    "V403",
+    "V104"
   ],
   "pending_base_ids": [
-    "S103",
-    "S303",
     "V103",
     "V203",
     "V403",
@@ -149,8 +147,8 @@
     "S102": "verified",
     "S202": "verified",
     "S402": "verified",
-    "S103": "missing",
-    "S303": "missing",
+    "S103": "base done",
+    "S303": "base done",
     "S304": "verified",
     "S404": "verified",
     "S106": "verified",
@@ -2147,6 +2145,26 @@
         "blender": "fd4a47438812e044f26ef90cd12ea045e8c8a56c9914abc52c12061d8f2f1e3b",
         "glb": "a99c8c779604b15ee9722348f57ee9fdf20f43bcef2cd76bb0829aa59fdfce9a",
         "views": "09552bef71c3b39ce2f567a4adc36ebfc58af7f2b693f933858393f68e93a4f5"
+      }
+    },
+    "S103": {
+      "blender": "PASS S103 | 32 meshes | 14996 triangles | 1.7691 m",
+      "godot": "PASS S103  32 meshes  42 assignments  4 materials  14996 triangles  Ymin 0.000000 m  H 1.769089 m",
+      "sha256": {
+        "source": "1bad9f6b860e6e684ecdf81ca3166f3098f05277735a7f35c5800495e1b2eb2d",
+        "blender": "3e7c0c02a9bf27e1ff8cb5945f2f69c1bb735c5c23745fe78f9b20127bf053ef",
+        "glb": "6db91a83cbc4b8f6d1d4aa1f58a5f82f82f3ff091449af1e5a80778fdee765c2",
+        "views": "e5ef9ac3a5146647d05ca7d4a39c5d4bcb6f357b39e83d2681feb1516245c9b5"
+      }
+    },
+    "S303": {
+      "blender": "PASS S303 | 28 meshes | 13640 triangles | 1.6285 m",
+      "godot": "PASS S303  28 meshes  28 assignments  2 materials  13640 triangles  Ymin 0.000000 m  H 1.628472 m",
+      "sha256": {
+        "source": "abe1e1c7a6d7666900ffb50394c38fd5cd4df6da32472a2682e8c79147fbd217",
+        "blender": "7e43dbe34b91afff1da4ec0dcf15236f8200d0d19526ac2a5de9b2bf2a83bc12",
+        "glb": "cf258891e80e94368544300a438d302ace86196a103b127dd16d0957f46f660d",
+        "views": "5814ab4f47a9a4e1071333c88de9174ce3ca2aa74f532c2fabac979a05b34e7a"
       }
     }
   },
