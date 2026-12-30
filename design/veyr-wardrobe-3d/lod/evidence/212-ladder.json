@@ -1,0 +1,4844 @@
+{
+  "10m": {
+    "sha256": "e3bceb031f9ca84644dfda39423f7fce14f9d16d796238d0f3f7cdec6bd426f4",
+    "selection": "named close sections",
+    "triangles": {
+      "belt": 283,
+      "tail": 728,
+      "tail_distal": 684,
+      "seat": 591,
+      "Left vest": 1195,
+      "Left brace": 223,
+      "Left grip": 272,
+      "Left arm": 503,
+      "Right vest": 1194,
+      "Right brace": 223,
+      "Right grip": 272,
+      "Right arm": 503
+    },
+    "samples": 65,
+    "summary_columns": [
+      "start",
+      "middle",
+      "minimum",
+      "maximum"
+    ],
+    "summary": {
+      "Left": {
+        "brace_span_mm": [
+          355.353,
+          353.6463,
+          353.6463,
+          355.3607
+        ],
+        "brace_belt_nearest_vertex_mm": [
+          0.1279,
+          0.1279,
+          0.1279,
+          0.1279
+        ],
+        "brace_belt_pairs": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "vest_hem_above_belt_mm": [
+          -33.5874,
+          -3.6905,
+          -33.5968,
+          -3.6905
+        ],
+        "arm_vest_overlap_pairs": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "hand_height_mm": [
+          492.1382,
+          1096.3588,
+          491.8691,
+          1097.7956
+        ],
+        "rung_radial_nearest_vertex_mm": [
+          610.8571,
+          7.5827,
+          3.0643,
+          611.3184
+        ]
+      },
+      "Right": {
+        "brace_span_mm": [
+          355.5742,
+          353.8257,
+          353.8257,
+          355.5825
+        ],
+        "brace_belt_nearest_vertex_mm": [
+          0.0858,
+          0.0858,
+          0.0858,
+          0.0858
+        ],
+        "brace_belt_pairs": [
+          6,
+          6,
+          6,
+          6
+        ],
+        "vest_hem_above_belt_mm": [
+          -32.9528,
+          -3.1036,
+          -32.9666,
+          -3.1036
+        ],
+        "arm_vest_overlap_pairs": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "hand_height_mm": [
+          491.2144,
+          1095.2685,
+          490.8608,
+          1098.5693
+        ],
+        "rung_radial_nearest_vertex_mm": [
+          612.0211,
+          7.3126,
+          2.2839,
+          612.9433
+        ]
+      }
+    },
+    "tail_seat_overlap_frames": 0,
+    "tail_distal_seat_overlap_frames": 0,
+    "frames": [
+      {
+        "frame": 0,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 355.353,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -33.5874,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 492.1382,
+          "rung_radial_nearest_vertex_mm": 610.8571
+        },
+        "Right": {
+          "brace_span_mm": 355.5742,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -32.9528,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 491.2144,
+          "rung_radial_nearest_vertex_mm": 612.0211
+        }
+      },
+      {
+        "frame": 1,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 355.3556,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -33.5828,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 492.2731,
+          "rung_radial_nearest_vertex_mm": 611.0109
+        },
+        "Right": {
+          "brace_span_mm": 355.5708,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -32.9576,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 491.3929,
+          "rung_radial_nearest_vertex_mm": 611.5652
+        }
+      },
+      {
+        "frame": 2,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 355.3582,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -33.5783,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 492.4068,
+          "rung_radial_nearest_vertex_mm": 611.1651
+        },
+        "Right": {
+          "brace_span_mm": 355.5675,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -32.9622,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 491.5705,
+          "rung_radial_nearest_vertex_mm": 611.1149
+        }
+      },
+      {
+        "frame": 3,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 355.3607,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -33.5737,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 492.5377,
+          "rung_radial_nearest_vertex_mm": 611.3184
+        },
+        "Right": {
+          "brace_span_mm": 355.5642,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -32.9666,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 491.7451,
+          "rung_radial_nearest_vertex_mm": 610.6751
+        }
+      },
+      {
+        "frame": 4,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 355.3584,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -33.4482,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 493.4288,
+          "rung_radial_nearest_vertex_mm": 610.1055
+        },
+        "Right": {
+          "brace_span_mm": 355.5564,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -32.8493,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 492.6879,
+          "rung_radial_nearest_vertex_mm": 608.9135
+        }
+      },
+      {
+        "frame": 5,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 355.3414,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -32.9716,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 496.7585,
+          "rung_radial_nearest_vertex_mm": 604.7872
+        },
+        "Right": {
+          "brace_span_mm": 355.5351,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -32.379,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 496.118,
+          "rung_radial_nearest_vertex_mm": 603.1678
+        }
+      },
+      {
+        "frame": 6,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 355.3101,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -32.1721,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 503.1004,
+          "rung_radial_nearest_vertex_mm": 595.2296
+        },
+        "Right": {
+          "brace_span_mm": 355.5015,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -31.583,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 502.6463,
+          "rung_radial_nearest_vertex_mm": 593.3237
+        }
+      },
+      {
+        "frame": 7,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 355.2649,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -31.0855,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 513.3157,
+          "rung_radial_nearest_vertex_mm": 581.2048
+        },
+        "Right": {
+          "brace_span_mm": 355.4558,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -30.4962,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 513.157,
+          "rung_radial_nearest_vertex_mm": 579.1523
+        }
+      },
+      {
+        "frame": 8,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 355.2063,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -29.746,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 528.3525,
+          "rung_radial_nearest_vertex_mm": 562.438
+        },
+        "Right": {
+          "brace_span_mm": 355.3986,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -29.1537,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 528.6063,
+          "rung_radial_nearest_vertex_mm": 560.3566
+        }
+      },
+      {
+        "frame": 9,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 355.1344,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -28.1888,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 549.0075,
+          "rung_radial_nearest_vertex_mm": 538.7285
+        },
+        "Right": {
+          "brace_span_mm": 355.3298,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -27.5908,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 549.7819,
+          "rung_radial_nearest_vertex_mm": 536.6953
+        }
+      },
+      {
+        "frame": 10,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 355.0502,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -26.4484,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 575.7169,
+          "rung_radial_nearest_vertex_mm": 510.0482
+        },
+        "Right": {
+          "brace_span_mm": 355.2497,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -25.8431,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 577.0944,
+          "rung_radial_nearest_vertex_mm": 508.0859
+        }
+      },
+      {
+        "frame": 11,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 354.9544,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -24.5604,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 608.5173,
+          "rung_radial_nearest_vertex_mm": 476.5845
+        },
+        "Right": {
+          "brace_span_mm": 355.1584,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -23.9468,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 610.9961,
+          "rung_radial_nearest_vertex_mm": 474.6869
+        }
+      },
+      {
+        "frame": 12,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 354.8483,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -22.5602,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 649.1151,
+          "rung_radial_nearest_vertex_mm": 437.0425
+        },
+        "Right": {
+          "brace_span_mm": 355.0566,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -21.9386,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 655.6959,
+          "rung_radial_nearest_vertex_mm": 434.1851
+        }
+      },
+      {
+        "frame": 13,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 354.7336,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -20.4835,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 696.439,
+          "rung_radial_nearest_vertex_mm": 393.4539
+        },
+        "Right": {
+          "brace_span_mm": 354.9452,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -19.8556,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 704.4398,
+          "rung_radial_nearest_vertex_mm": 388.1017
+        }
+      },
+      {
+        "frame": 14,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 354.6118,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -18.3683,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 746.0981,
+          "rung_radial_nearest_vertex_mm": 345.8256
+        },
+        "Right": {
+          "brace_span_mm": 354.8254,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -17.7358,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 756.8665,
+          "rung_radial_nearest_vertex_mm": 339.4021
+        }
+      },
+      {
+        "frame": 15,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 354.4855,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -16.2515,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 798.745,
+          "rung_radial_nearest_vertex_mm": 297.0802
+        },
+        "Right": {
+          "brace_span_mm": 354.6993,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -15.6171,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 811.3794,
+          "rung_radial_nearest_vertex_mm": 289.6173
+        }
+      },
+      {
+        "frame": 16,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 354.3571,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -14.1719,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 858.1071,
+          "rung_radial_nearest_vertex_mm": 247.7536
+        },
+        "Right": {
+          "brace_span_mm": 354.5693,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -13.5388,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 870.1249,
+          "rung_radial_nearest_vertex_mm": 236.8037
+        }
+      },
+      {
+        "frame": 17,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 354.2295,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -12.1692,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 914.385,
+          "rung_radial_nearest_vertex_mm": 197.7031
+        },
+        "Right": {
+          "brace_span_mm": 354.4385,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -11.54,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 925.2788,
+          "rung_radial_nearest_vertex_mm": 186.1743
+        }
+      },
+      {
+        "frame": 18,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 354.1058,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -10.2831,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 963.199,
+          "rung_radial_nearest_vertex_mm": 146.7336
+        },
+        "Right": {
+          "brace_span_mm": 354.3103,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -9.6598,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 972.721,
+          "rung_radial_nearest_vertex_mm": 136.8699
+        }
+      },
+      {
+        "frame": 19,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 353.9895,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -8.5546,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1003.4807,
+          "rung_radial_nearest_vertex_mm": 97.3147
+        },
+        "Right": {
+          "brace_span_mm": 354.1886,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -7.9389,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1011.5223,
+          "rung_radial_nearest_vertex_mm": 86.56
+        }
+      },
+      {
+        "frame": 20,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 353.8842,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -7.0246,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1035.0127,
+          "rung_radial_nearest_vertex_mm": 54.835
+        },
+        "Right": {
+          "brace_span_mm": 354.0776,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -6.4169,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1041.5976,
+          "rung_radial_nearest_vertex_mm": 45.7885
+        }
+      },
+      {
+        "frame": 21,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 353.7935,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -5.7341,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1059.835,
+          "rung_radial_nearest_vertex_mm": 26.8978
+        },
+        "Right": {
+          "brace_span_mm": 353.9816,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -5.1341,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1066.1535,
+          "rung_radial_nearest_vertex_mm": 20.5828
+        }
+      },
+      {
+        "frame": 22,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 353.7214,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -4.7244,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1078.1987,
+          "rung_radial_nearest_vertex_mm": 6.8822
+        },
+        "Right": {
+          "brace_span_mm": 353.9053,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -4.1309,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1083.1509,
+          "rung_radial_nearest_vertex_mm": 2.2839
+        }
+      },
+      {
+        "frame": 23,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 353.6717,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -4.0367,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1089.5454,
+          "rung_radial_nearest_vertex_mm": 3.0643
+        },
+        "Right": {
+          "brace_span_mm": 353.8524,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -3.4478,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1093.9547,
+          "rung_radial_nearest_vertex_mm": 4.1982
+        }
+      },
+      {
+        "frame": 24,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 353.6479,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -3.7117,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1094.6343,
+          "rung_radial_nearest_vertex_mm": 5.6536
+        },
+        "Right": {
+          "brace_span_mm": 353.8273,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -3.1245,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1098.5693,
+          "rung_radial_nearest_vertex_mm": 5.4064
+        }
+      },
+      {
+        "frame": 25,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 353.6463,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -3.6906,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1095.0942,
+          "rung_radial_nearest_vertex_mm": 6.2372
+        },
+        "Right": {
+          "brace_span_mm": 353.8257,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -3.1037,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1098.5161,
+          "rung_radial_nearest_vertex_mm": 5.5544
+        }
+      },
+      {
+        "frame": 26,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 353.6463,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -3.6905,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1095.2545,
+          "rung_radial_nearest_vertex_mm": 6.5331
+        },
+        "Right": {
+          "brace_span_mm": 353.8257,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -3.1036,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1098.1183,
+          "rung_radial_nearest_vertex_mm": 5.7877
+        }
+      },
+      {
+        "frame": 27,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 353.6463,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -3.6905,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1095.4249,
+          "rung_radial_nearest_vertex_mm": 6.8559
+        },
+        "Right": {
+          "brace_span_mm": 353.8257,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -3.1036,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1097.6917,
+          "rung_radial_nearest_vertex_mm": 6.0556
+        }
+      },
+      {
+        "frame": 28,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 353.6463,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -3.6906,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1095.6032,
+          "rung_radial_nearest_vertex_mm": 7.2036
+        },
+        "Right": {
+          "brace_span_mm": 353.8257,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -3.1037,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1097.24,
+          "rung_radial_nearest_vertex_mm": 6.3582
+        }
+      },
+      {
+        "frame": 29,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 353.6463,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -3.6906,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1095.788,
+          "rung_radial_nearest_vertex_mm": 7.4888
+        },
+        "Right": {
+          "brace_span_mm": 353.8257,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -3.1037,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1096.7672,
+          "rung_radial_nearest_vertex_mm": 6.6519
+        }
+      },
+      {
+        "frame": 30,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 353.6463,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -3.6906,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1095.9768,
+          "rung_radial_nearest_vertex_mm": 7.5059
+        },
+        "Right": {
+          "brace_span_mm": 353.8257,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -3.1037,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1096.2782,
+          "rung_radial_nearest_vertex_mm": 6.9417
+        }
+      },
+      {
+        "frame": 31,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 353.6463,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -3.6906,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1096.1676,
+          "rung_radial_nearest_vertex_mm": 7.5372
+        },
+        "Right": {
+          "brace_span_mm": 353.8257,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -3.1037,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1095.7768,
+          "rung_radial_nearest_vertex_mm": 7.2569
+        }
+      },
+      {
+        "frame": 32,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 353.6463,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -3.6905,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1096.3588,
+          "rung_radial_nearest_vertex_mm": 7.5827
+        },
+        "Right": {
+          "brace_span_mm": 353.8257,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -3.1036,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1095.2685,
+          "rung_radial_nearest_vertex_mm": 7.3126
+        }
+      },
+      {
+        "frame": 33,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 353.6463,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -3.6906,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1096.5481,
+          "rung_radial_nearest_vertex_mm": 7.6421
+        },
+        "Right": {
+          "brace_span_mm": 353.8257,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -3.1037,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1094.7573,
+          "rung_radial_nearest_vertex_mm": 7.2093
+        }
+      },
+      {
+        "frame": 34,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 353.6463,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -3.6907,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1096.7336,
+          "rung_radial_nearest_vertex_mm": 7.7148
+        },
+        "Right": {
+          "brace_span_mm": 353.8257,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -3.1037,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1094.2484,
+          "rung_radial_nearest_vertex_mm": 7.1315
+        }
+      },
+      {
+        "frame": 35,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 353.6463,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -3.6905,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1096.9141,
+          "rung_radial_nearest_vertex_mm": 7.7988
+        },
+        "Right": {
+          "brace_span_mm": 353.8257,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -3.1036,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1093.7471,
+          "rung_radial_nearest_vertex_mm": 7.0789
+        }
+      },
+      {
+        "frame": 36,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 353.6463,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -3.6907,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1097.0871,
+          "rung_radial_nearest_vertex_mm": 7.8927
+        },
+        "Right": {
+          "brace_span_mm": 353.8257,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -3.1037,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1093.2577,
+          "rung_radial_nearest_vertex_mm": 7.051
+        }
+      },
+      {
+        "frame": 37,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 353.6463,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -3.6906,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1097.2519,
+          "rung_radial_nearest_vertex_mm": 7.9936
+        },
+        "Right": {
+          "brace_span_mm": 353.8257,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -3.1037,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1092.7861,
+          "rung_radial_nearest_vertex_mm": 7.0457
+        }
+      },
+      {
+        "frame": 38,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 353.6463,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -3.6906,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1097.4067,
+          "rung_radial_nearest_vertex_mm": 8.099
+        },
+        "Right": {
+          "brace_span_mm": 353.8257,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -3.1037,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1092.3359,
+          "rung_radial_nearest_vertex_mm": 7.0605
+        }
+      },
+      {
+        "frame": 39,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 353.6463,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -3.6905,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1097.5504,
+          "rung_radial_nearest_vertex_mm": 8.2061
+        },
+        "Right": {
+          "brace_span_mm": 353.8257,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -3.1036,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1091.9125,
+          "rung_radial_nearest_vertex_mm": 7.0919
+        }
+      },
+      {
+        "frame": 40,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 353.6463,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -3.6906,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1097.682,
+          "rung_radial_nearest_vertex_mm": 8.3118
+        },
+        "Right": {
+          "brace_span_mm": 353.8257,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -3.1037,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1091.5197,
+          "rung_radial_nearest_vertex_mm": 7.1364
+        }
+      },
+      {
+        "frame": 41,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 353.6464,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -3.6908,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1097.7956,
+          "rung_radial_nearest_vertex_mm": 8.411
+        },
+        "Right": {
+          "brace_span_mm": 353.8257,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -3.1039,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1091.1566,
+          "rung_radial_nearest_vertex_mm": 7.1878
+        }
+      },
+      {
+        "frame": 42,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 353.6638,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -3.9198,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1094.5723,
+          "rung_radial_nearest_vertex_mm": 7.9257
+        },
+        "Right": {
+          "brace_span_mm": 353.8428,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -3.3336,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1087.2319,
+          "rung_radial_nearest_vertex_mm": 5.2871
+        }
+      },
+      {
+        "frame": 43,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 353.7108,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -4.543,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1085.0548,
+          "rung_radial_nearest_vertex_mm": 5.085
+        },
+        "Right": {
+          "brace_span_mm": 353.8887,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -3.9589,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1076.9264,
+          "rung_radial_nearest_vertex_mm": 8.4306
+        }
+      },
+      {
+        "frame": 44,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 353.7835,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -5.516,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1068.5107,
+          "rung_radial_nearest_vertex_mm": 17.963
+        },
+        "Right": {
+          "brace_span_mm": 353.9597,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -4.9351,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1059.7265,
+          "rung_radial_nearest_vertex_mm": 27.5423
+        }
+      },
+      {
+        "frame": 45,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 353.8771,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -6.795,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1044.0924,
+          "rung_radial_nearest_vertex_mm": 42.415
+        },
+        "Right": {
+          "brace_span_mm": 354.0514,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -6.218,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1034.3841,
+          "rung_radial_nearest_vertex_mm": 53.5718
+        }
+      },
+      {
+        "frame": 46,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 353.9872,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -8.3355,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1013.9732,
+          "rung_radial_nearest_vertex_mm": 83.0505
+        },
+        "Right": {
+          "brace_span_mm": 354.1599,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -7.7617,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1003.1607,
+          "rung_radial_nearest_vertex_mm": 95.0704
+        }
+      },
+      {
+        "frame": 47,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 354.1089,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -10.093,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 974.5936,
+          "rung_radial_nearest_vertex_mm": 133.7863
+        },
+        "Right": {
+          "brace_span_mm": 354.281,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -9.5213,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 962.782,
+          "rung_radial_nearest_vertex_mm": 145.8611
+        }
+      },
+      {
+        "frame": 48,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 354.2377,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -12.024,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 925.9636,
+          "rung_radial_nearest_vertex_mm": 185.4169
+        },
+        "Right": {
+          "brace_span_mm": 354.4106,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -11.4521,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 913.3625,
+          "rung_radial_nearest_vertex_mm": 197.5689
+        }
+      },
+      {
+        "frame": 49,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 354.3696,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -14.0841,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 869.0456,
+          "rung_radial_nearest_vertex_mm": 238.7824
+        },
+        "Right": {
+          "brace_span_mm": 354.5449,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -13.5093,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 855.9898,
+          "rung_radial_nearest_vertex_mm": 248.3565
+        }
+      },
+      {
+        "frame": 50,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 354.5007,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -16.2299,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 808.8154,
+          "rung_radial_nearest_vertex_mm": 293.9467
+        },
+        "Right": {
+          "brace_span_mm": 354.6806,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -15.6495,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 795.7232,
+          "rung_radial_nearest_vertex_mm": 298.3142
+        }
+      },
+      {
+        "frame": 51,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 354.6279,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -18.4186,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 751.1609,
+          "rung_radial_nearest_vertex_mm": 345.5671
+        },
+        "Right": {
+          "brace_span_mm": 354.8143,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -17.8289,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 743.1944,
+          "rung_radial_nearest_vertex_mm": 349.0858
+        }
+      },
+      {
+        "frame": 52,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 354.7486,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -20.6071,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 696.6138,
+          "rung_radial_nearest_vertex_mm": 395.0354
+        },
+        "Right": {
+          "brace_span_mm": 354.9432,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -20.0058,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 691.6577,
+          "rung_radial_nearest_vertex_mm": 398.7043
+        }
+      },
+      {
+        "frame": 53,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 354.8607,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -22.7535,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 647.4496,
+          "rung_radial_nearest_vertex_mm": 440.9458
+        },
+        "Right": {
+          "brace_span_mm": 355.0647,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -22.1388,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 642.4106,
+          "rung_radial_nearest_vertex_mm": 444.8818
+        }
+      },
+      {
+        "frame": 54,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 354.9626,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -24.8163,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 604.7963,
+          "rung_radial_nearest_vertex_mm": 480.2659
+        },
+        "Right": {
+          "brace_span_mm": 355.1764,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -24.1875,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 599.5711,
+          "rung_radial_nearest_vertex_mm": 485.6183
+        }
+      },
+      {
+        "frame": 55,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 355.0535,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -26.7546,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 571.3125,
+          "rung_radial_nearest_vertex_mm": 513.9746
+        },
+        "Right": {
+          "brace_span_mm": 355.277,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -26.1122,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 566.8977,
+          "rung_radial_nearest_vertex_mm": 519.1125
+        }
+      },
+      {
+        "frame": 56,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 355.1327,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -28.5285,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 544.313,
+          "rung_radial_nearest_vertex_mm": 542.5122
+        },
+        "Right": {
+          "brace_span_mm": 355.3648,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -27.8739,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 540.8365,
+          "rung_radial_nearest_vertex_mm": 547.4243
+        }
+      },
+      {
+        "frame": 57,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 355.1999,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -30.0983,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 523.8276,
+          "rung_radial_nearest_vertex_mm": 565.7544
+        },
+        "Right": {
+          "brace_span_mm": 355.4386,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -29.4345,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 521.1697,
+          "rung_radial_nearest_vertex_mm": 570.4255
+        }
+      },
+      {
+        "frame": 58,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 355.2549,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -31.425,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 509.3108,
+          "rung_radial_nearest_vertex_mm": 583.8347
+        },
+        "Right": {
+          "brace_span_mm": 355.4977,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -30.7557,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 507.3118,
+          "rung_radial_nearest_vertex_mm": 588.2067
+        }
+      },
+      {
+        "frame": 59,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 355.2974,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -32.47,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 499.8384,
+          "rung_radial_nearest_vertex_mm": 597.041
+        },
+        "Right": {
+          "brace_span_mm": 355.5417,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -31.7993,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 498.3202,
+          "rung_radial_nearest_vertex_mm": 601.0295
+        }
+      },
+      {
+        "frame": 60,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 355.3273,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -33.195,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 494.361,
+          "rung_radial_nearest_vertex_mm": 605.6897
+        },
+        "Right": {
+          "brace_span_mm": 355.5702,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -32.527,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 493.1491,
+          "rung_radial_nearest_vertex_mm": 609.204
+        }
+      },
+      {
+        "frame": 61,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 355.3436,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -33.5615,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 491.9899,
+          "rung_radial_nearest_vertex_mm": 609.978
+        },
+        "Right": {
+          "brace_span_mm": 355.5825,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -32.8998,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 490.931,
+          "rung_radial_nearest_vertex_mm": 612.9433
+        }
+      },
+      {
+        "frame": 62,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 355.3477,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -33.5968,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 491.8691,
+          "rung_radial_nearest_vertex_mm": 610.5576
+        },
+        "Right": {
+          "brace_span_mm": 355.5809,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -32.9437,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 490.8608,
+          "rung_radial_nearest_vertex_mm": 612.9334
+        }
+      },
+      {
+        "frame": 63,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 355.3504,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -33.5921,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 492.003,
+          "rung_radial_nearest_vertex_mm": 610.7056
+        },
+        "Right": {
+          "brace_span_mm": 355.5776,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -32.9481,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 491.0363,
+          "rung_radial_nearest_vertex_mm": 612.4788
+        }
+      },
+      {
+        "frame": 64,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 355.353,
+          "brace_belt_nearest_vertex_mm": 0.1279,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -33.5874,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 492.1382,
+          "rung_radial_nearest_vertex_mm": 610.8571
+        },
+        "Right": {
+          "brace_span_mm": 355.5742,
+          "brace_belt_nearest_vertex_mm": 0.0858,
+          "brace_belt_pairs": 6,
+          "vest_hem_above_belt_mm": -32.9528,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 491.2144,
+          "rung_radial_nearest_vertex_mm": 612.0211
+        }
+      }
+    ]
+  },
+  "40m": {
+    "sha256": "5f92d4dd0b30f5006a2797f750a2ae34e43611daa9ae4fb4fe4c033f6c1a24fd",
+    "selection": "consolidated triangle centroid, vertex colour and dominant skin groups; approximate selected surface subsets",
+    "triangles": {
+      "belt": 204,
+      "tail": 206,
+      "tail_distal": 191,
+      "seat": 294,
+      "Left vest": 203,
+      "Left brace": 164,
+      "Left grip": 123,
+      "Left arm": 193,
+      "Right vest": 203,
+      "Right brace": 155,
+      "Right grip": 124,
+      "Right arm": 188
+    },
+    "samples": 65,
+    "summary_columns": [
+      "start",
+      "middle",
+      "minimum",
+      "maximum"
+    ],
+    "summary": {
+      "Left": {
+        "brace_span_mm": [
+          357.7541,
+          356.0474,
+          356.0474,
+          357.7618
+        ],
+        "brace_belt_nearest_vertex_mm": [
+          0.3023,
+          0.3069,
+          0.3022,
+          0.3069
+        ],
+        "brace_belt_pairs": [
+          12,
+          12,
+          12,
+          12
+        ],
+        "vest_hem_above_belt_mm": [
+          -47.9155,
+          -17.0352,
+          -47.9246,
+          -17.0352
+        ],
+        "arm_vest_overlap_pairs": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "hand_height_mm": [
+          483.2265,
+          1096.3588,
+          482.9583,
+          1097.7955
+        ],
+        "rung_radial_nearest_vertex_mm": [
+          619.4678,
+          7.7839,
+          4.4811,
+          619.9439
+        ]
+      },
+      "Right": {
+        "brace_span_mm": [
+          373.3872,
+          371.6806,
+          371.6805,
+          373.3933
+        ],
+        "brace_belt_nearest_vertex_mm": [
+          0.2263,
+          0.2263,
+          0.2263,
+          0.2263
+        ],
+        "brace_belt_pairs": [
+          13,
+          13,
+          11,
+          13
+        ],
+        "vest_hem_above_belt_mm": [
+          -47.886,
+          -16.9469,
+          -47.8995,
+          -16.9469
+        ],
+        "arm_vest_overlap_pairs": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "hand_height_mm": [
+          482.3987,
+          1094.2776,
+          482.0637,
+          1097.5324
+        ],
+        "rung_radial_nearest_vertex_mm": [
+          618.3628,
+          7.2845,
+          4.1031,
+          619.2547
+        ]
+      }
+    },
+    "tail_seat_overlap_frames": 65,
+    "tail_distal_seat_overlap_frames": 0,
+    "frames": [
+      {
+        "frame": 0,
+        "tail_seat_pairs": 24,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 357.7541,
+          "brace_belt_nearest_vertex_mm": 0.3023,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -47.9155,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 483.2265,
+          "rung_radial_nearest_vertex_mm": 619.4678
+        },
+        "Right": {
+          "brace_span_mm": 373.3872,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -47.886,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 482.3987,
+          "rung_radial_nearest_vertex_mm": 618.3628
+        }
+      },
+      {
+        "frame": 1,
+        "tail_seat_pairs": 24,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 357.7567,
+          "brace_belt_nearest_vertex_mm": 0.3024,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -47.9109,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 483.3606,
+          "rung_radial_nearest_vertex_mm": 619.6263
+        },
+        "Right": {
+          "brace_span_mm": 373.3846,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -47.8904,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 482.5672,
+          "rung_radial_nearest_vertex_mm": 617.9179
+        }
+      },
+      {
+        "frame": 2,
+        "tail_seat_pairs": 24,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 357.7593,
+          "brace_belt_nearest_vertex_mm": 0.3024,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -47.9064,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 483.4931,
+          "rung_radial_nearest_vertex_mm": 619.7856
+        },
+        "Right": {
+          "brace_span_mm": 373.3819,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 11,
+          "vest_hem_above_belt_mm": -47.8951,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 482.7344,
+          "rung_radial_nearest_vertex_mm": 617.479
+        }
+      },
+      {
+        "frame": 3,
+        "tail_seat_pairs": 24,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 357.7618,
+          "brace_belt_nearest_vertex_mm": 0.3025,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -47.9019,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 483.6227,
+          "rung_radial_nearest_vertex_mm": 619.9439
+        },
+        "Right": {
+          "brace_span_mm": 373.3794,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 11,
+          "vest_hem_above_belt_mm": -47.8995,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 482.8985,
+          "rung_radial_nearest_vertex_mm": 617.0505
+        }
+      },
+      {
+        "frame": 4,
+        "tail_seat_pairs": 24,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 357.7594,
+          "brace_belt_nearest_vertex_mm": 0.3026,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -47.7722,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 484.5269,
+          "rung_radial_nearest_vertex_mm": 618.7015
+        },
+        "Right": {
+          "brace_span_mm": 373.3723,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 11,
+          "vest_hem_above_belt_mm": -47.7775,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 483.6578,
+          "rung_radial_nearest_vertex_mm": 615.19
+        }
+      },
+      {
+        "frame": 5,
+        "tail_seat_pairs": 24,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 357.7424,
+          "brace_belt_nearest_vertex_mm": 0.3027,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -47.279,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 487.9255,
+          "rung_radial_nearest_vertex_mm": 613.2455
+        },
+        "Right": {
+          "brace_span_mm": 373.3523,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -47.2888,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 487.263,
+          "rung_radial_nearest_vertex_mm": 609.0237
+        }
+      },
+      {
+        "frame": 6,
+        "tail_seat_pairs": 24,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 357.7112,
+          "brace_belt_nearest_vertex_mm": 0.3029,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -46.4517,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 494.4313,
+          "rung_radial_nearest_vertex_mm": 603.4294
+        },
+        "Right": {
+          "brace_span_mm": 373.3198,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -46.462,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 494.799,
+          "rung_radial_nearest_vertex_mm": 598.4545
+        }
+      },
+      {
+        "frame": 7,
+        "tail_seat_pairs": 24,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 357.666,
+          "brace_belt_nearest_vertex_mm": 0.303,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -45.3271,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 504.9598,
+          "rung_radial_nearest_vertex_mm": 589.0096
+        },
+        "Right": {
+          "brace_span_mm": 373.2757,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -45.3334,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 506.7472,
+          "rung_radial_nearest_vertex_mm": 583.2698
+        }
+      },
+      {
+        "frame": 8,
+        "tail_seat_pairs": 24,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 357.6073,
+          "brace_belt_nearest_vertex_mm": 0.3032,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -43.9412,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 520.5197,
+          "rung_radial_nearest_vertex_mm": 569.6945
+        },
+        "Right": {
+          "brace_span_mm": 373.2199,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -43.9398,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 524.0602,
+          "rung_radial_nearest_vertex_mm": 563.1872
+        }
+      },
+      {
+        "frame": 9,
+        "tail_seat_pairs": 24,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 357.5355,
+          "brace_belt_nearest_vertex_mm": 0.3035,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -42.3303,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 541.962,
+          "rung_radial_nearest_vertex_mm": 545.2679
+        },
+        "Right": {
+          "brace_span_mm": 373.1526,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -42.3178,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 547.5038,
+          "rung_radial_nearest_vertex_mm": 537.9788
+        }
+      },
+      {
+        "frame": 10,
+        "tail_seat_pairs": 24,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 357.4512,
+          "brace_belt_nearest_vertex_mm": 0.3038,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -40.5304,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 569.7613,
+          "rung_radial_nearest_vertex_mm": 515.6893
+        },
+        "Right": {
+          "brace_span_mm": 373.0741,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -40.5044,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 577.4351,
+          "rung_radial_nearest_vertex_mm": 507.5803
+        }
+      },
+      {
+        "frame": 11,
+        "tail_seat_pairs": 24,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 357.3554,
+          "brace_belt_nearest_vertex_mm": 0.3041,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -38.5783,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 605.818,
+          "rung_radial_nearest_vertex_mm": 480.0488
+        },
+        "Right": {
+          "brace_span_mm": 372.9847,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -38.5373,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 613.6459,
+          "rung_radial_nearest_vertex_mm": 472.1712
+        }
+      },
+      {
+        "frame": 12,
+        "tail_seat_pairs": 24,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 357.2493,
+          "brace_belt_nearest_vertex_mm": 0.3044,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -36.5105,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 649.115,
+          "rung_radial_nearest_vertex_mm": 438.5906
+        },
+        "Right": {
+          "brace_span_mm": 372.8848,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -36.4547,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 655.6959,
+          "rung_radial_nearest_vertex_mm": 432.2338
+        }
+      },
+      {
+        "frame": 13,
+        "tail_seat_pairs": 20,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 357.1346,
+          "brace_belt_nearest_vertex_mm": 0.3047,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -34.3647,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 696.439,
+          "rung_radial_nearest_vertex_mm": 393.4539
+        },
+        "Right": {
+          "brace_span_mm": 372.7756,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -34.295,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 704.4396,
+          "rung_radial_nearest_vertex_mm": 388.1018
+        }
+      },
+      {
+        "frame": 14,
+        "tail_seat_pairs": 20,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 357.0128,
+          "brace_belt_nearest_vertex_mm": 0.305,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -32.1797,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 746.098,
+          "rung_radial_nearest_vertex_mm": 345.8256
+        },
+        "Right": {
+          "brace_span_mm": 372.6582,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -32.098,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 756.9687,
+          "rung_radial_nearest_vertex_mm": 339.4022
+        }
+      },
+      {
+        "frame": 15,
+        "tail_seat_pairs": 20,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 356.8865,
+          "brace_belt_nearest_vertex_mm": 0.3053,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -29.9936,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 798.7447,
+          "rung_radial_nearest_vertex_mm": 297.0804
+        },
+        "Right": {
+          "brace_span_mm": 372.5346,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -29.9026,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 812.3625,
+          "rung_radial_nearest_vertex_mm": 289.6174
+        }
+      },
+      {
+        "frame": 16,
+        "tail_seat_pairs": 20,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 356.7582,
+          "brace_belt_nearest_vertex_mm": 0.3056,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -27.8465,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 857.7943,
+          "rung_radial_nearest_vertex_mm": 247.7536
+        },
+        "Right": {
+          "brace_span_mm": 372.4074,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -27.7494,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 867.013,
+          "rung_radial_nearest_vertex_mm": 236.5775
+        }
+      },
+      {
+        "frame": 17,
+        "tail_seat_pairs": 20,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 356.6305,
+          "brace_belt_nearest_vertex_mm": 0.3058,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -25.7798,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 912.7495,
+          "rung_radial_nearest_vertex_mm": 197.7033
+        },
+        "Right": {
+          "brace_span_mm": 372.2794,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -25.6793,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 922.3914,
+          "rung_radial_nearest_vertex_mm": 185.1705
+        }
+      },
+      {
+        "frame": 18,
+        "tail_seat_pairs": 20,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 356.5069,
+          "brace_belt_nearest_vertex_mm": 0.3061,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -23.8335,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 960.3684,
+          "rung_radial_nearest_vertex_mm": 146.7337
+        },
+        "Right": {
+          "brace_span_mm": 372.154,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -23.7325,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 970.1512,
+          "rung_radial_nearest_vertex_mm": 137.6372
+        }
+      },
+      {
+        "frame": 19,
+        "tail_seat_pairs": 20,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 356.3906,
+          "brace_belt_nearest_vertex_mm": 0.3063,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -22.0507,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1000.5294,
+          "rung_radial_nearest_vertex_mm": 97.5427
+        },
+        "Right": {
+          "brace_span_mm": 372.0352,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -21.9509,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1009.3251,
+          "rung_radial_nearest_vertex_mm": 89.6598
+        }
+      },
+      {
+        "frame": 20,
+        "tail_seat_pairs": 20,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 356.2852,
+          "brace_belt_nearest_vertex_mm": 0.3065,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -20.4726,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1033.4882,
+          "rung_radial_nearest_vertex_mm": 57.384
+        },
+        "Right": {
+          "brace_span_mm": 371.9267,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -20.3754,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1040.0765,
+          "rung_radial_nearest_vertex_mm": 48.3299
+        }
+      },
+      {
+        "frame": 21,
+        "tail_seat_pairs": 20,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 356.1945,
+          "brace_belt_nearest_vertex_mm": 0.3067,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -19.142,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1059.8347,
+          "rung_radial_nearest_vertex_mm": 29.4483
+        },
+        "Right": {
+          "brace_span_mm": 371.8329,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -19.0479,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1065.2398,
+          "rung_radial_nearest_vertex_mm": 22.9045
+        }
+      },
+      {
+        "frame": 22,
+        "tail_seat_pairs": 20,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 356.1225,
+          "brace_belt_nearest_vertex_mm": 0.3068,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -18.1011,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1078.1984,
+          "rung_radial_nearest_vertex_mm": 6.8824
+        },
+        "Right": {
+          "brace_span_mm": 371.7583,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -18.01,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1082.5754,
+          "rung_radial_nearest_vertex_mm": 4.8459
+        }
+      },
+      {
+        "frame": 23,
+        "tail_seat_pairs": 20,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 356.0726,
+          "brace_belt_nearest_vertex_mm": 0.3069,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -17.3921,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1089.5452,
+          "rung_radial_nearest_vertex_mm": 4.4811
+        },
+        "Right": {
+          "brace_span_mm": 371.7066,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -17.303,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1093.0858,
+          "rung_radial_nearest_vertex_mm": 4.1031
+        }
+      },
+      {
+        "frame": 24,
+        "tail_seat_pairs": 20,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 356.0489,
+          "brace_belt_nearest_vertex_mm": 0.3069,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -17.0569,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1094.6343,
+          "rung_radial_nearest_vertex_mm": 5.4408
+        },
+        "Right": {
+          "brace_span_mm": 371.6821,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -16.9685,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1097.5324,
+          "rung_radial_nearest_vertex_mm": 6.2803
+        }
+      },
+      {
+        "frame": 25,
+        "tail_seat_pairs": 20,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 356.0474,
+          "brace_belt_nearest_vertex_mm": 0.3069,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -17.0352,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1095.0943,
+          "rung_radial_nearest_vertex_mm": 5.8606
+        },
+        "Right": {
+          "brace_span_mm": 371.6806,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -16.9469,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1097.4749,
+          "rung_radial_nearest_vertex_mm": 6.394
+        }
+      },
+      {
+        "frame": 26,
+        "tail_seat_pairs": 20,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 356.0474,
+          "brace_belt_nearest_vertex_mm": 0.3069,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -17.0353,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1095.2547,
+          "rung_radial_nearest_vertex_mm": 6.0796
+        },
+        "Right": {
+          "brace_span_mm": 371.6805,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -16.947,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1097.084,
+          "rung_radial_nearest_vertex_mm": 6.7483
+        }
+      },
+      {
+        "frame": 27,
+        "tail_seat_pairs": 20,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 356.0474,
+          "brace_belt_nearest_vertex_mm": 0.3069,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -17.0352,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1095.4248,
+          "rung_radial_nearest_vertex_mm": 6.3204
+        },
+        "Right": {
+          "brace_span_mm": 371.6805,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -16.9469,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1096.6647,
+          "rung_radial_nearest_vertex_mm": 7.1398
+        }
+      },
+      {
+        "frame": 28,
+        "tail_seat_pairs": 20,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 356.0474,
+          "brace_belt_nearest_vertex_mm": 0.3069,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -17.0353,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1095.6033,
+          "rung_radial_nearest_vertex_mm": 6.5809
+        },
+        "Right": {
+          "brace_span_mm": 371.6805,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -16.947,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1096.2203,
+          "rung_radial_nearest_vertex_mm": 7.5665
+        }
+      },
+      {
+        "frame": 29,
+        "tail_seat_pairs": 20,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 356.0474,
+          "brace_belt_nearest_vertex_mm": 0.3069,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -17.0353,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1095.7878,
+          "rung_radial_nearest_vertex_mm": 6.8603
+        },
+        "Right": {
+          "brace_span_mm": 371.6806,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -16.947,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1095.755,
+          "rung_radial_nearest_vertex_mm": 7.7294
+        }
+      },
+      {
+        "frame": 30,
+        "tail_seat_pairs": 20,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 356.0474,
+          "brace_belt_nearest_vertex_mm": 0.3069,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -17.0353,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1095.9768,
+          "rung_radial_nearest_vertex_mm": 7.1555
+        },
+        "Right": {
+          "brace_span_mm": 371.6805,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -16.947,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1095.2731,
+          "rung_radial_nearest_vertex_mm": 7.5625
+        }
+      },
+      {
+        "frame": 31,
+        "tail_seat_pairs": 20,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 356.0474,
+          "brace_belt_nearest_vertex_mm": 0.3069,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -17.0352,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1096.1679,
+          "rung_radial_nearest_vertex_mm": 7.4644
+        },
+        "Right": {
+          "brace_span_mm": 371.6806,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -16.9469,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1094.7793,
+          "rung_radial_nearest_vertex_mm": 7.4133
+        }
+      },
+      {
+        "frame": 32,
+        "tail_seat_pairs": 20,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 356.0474,
+          "brace_belt_nearest_vertex_mm": 0.3069,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -17.0352,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1096.3588,
+          "rung_radial_nearest_vertex_mm": 7.7839
+        },
+        "Right": {
+          "brace_span_mm": 371.6806,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -16.9469,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1094.2776,
+          "rung_radial_nearest_vertex_mm": 7.2845
+        }
+      },
+      {
+        "frame": 33,
+        "tail_seat_pairs": 20,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 356.0474,
+          "brace_belt_nearest_vertex_mm": 0.3069,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -17.0353,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1096.5481,
+          "rung_radial_nearest_vertex_mm": 8.1105
+        },
+        "Right": {
+          "brace_span_mm": 371.6805,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -16.947,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1093.7731,
+          "rung_radial_nearest_vertex_mm": 7.1783
+        }
+      },
+      {
+        "frame": 34,
+        "tail_seat_pairs": 20,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 356.0474,
+          "brace_belt_nearest_vertex_mm": 0.3069,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -17.0353,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1096.7338,
+          "rung_radial_nearest_vertex_mm": 8.4405
+        },
+        "Right": {
+          "brace_span_mm": 371.6806,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -16.947,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1093.2708,
+          "rung_radial_nearest_vertex_mm": 7.0957
+        }
+      },
+      {
+        "frame": 35,
+        "tail_seat_pairs": 20,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 356.0474,
+          "brace_belt_nearest_vertex_mm": 0.3069,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -17.0353,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1096.9141,
+          "rung_radial_nearest_vertex_mm": 8.7703
+        },
+        "Right": {
+          "brace_span_mm": 371.6805,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -16.947,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1092.7753,
+          "rung_radial_nearest_vertex_mm": 7.037
+        }
+      },
+      {
+        "frame": 36,
+        "tail_seat_pairs": 20,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 356.0474,
+          "brace_belt_nearest_vertex_mm": 0.3069,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -17.0353,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1097.0873,
+          "rung_radial_nearest_vertex_mm": 9.0955
+        },
+        "Right": {
+          "brace_span_mm": 371.6806,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -16.947,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1092.2916,
+          "rung_radial_nearest_vertex_mm": 7.0011
+        }
+      },
+      {
+        "frame": 37,
+        "tail_seat_pairs": 20,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 356.0474,
+          "brace_belt_nearest_vertex_mm": 0.3069,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -17.0353,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1097.2519,
+          "rung_radial_nearest_vertex_mm": 9.1058
+        },
+        "Right": {
+          "brace_span_mm": 371.6806,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -16.947,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1091.8245,
+          "rung_radial_nearest_vertex_mm": 6.9872
+        }
+      },
+      {
+        "frame": 38,
+        "tail_seat_pairs": 20,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 356.0474,
+          "brace_belt_nearest_vertex_mm": 0.3069,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -17.0353,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1097.4066,
+          "rung_radial_nearest_vertex_mm": 8.9698
+        },
+        "Right": {
+          "brace_span_mm": 371.6806,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -16.947,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1091.3789,
+          "rung_radial_nearest_vertex_mm": 6.9921
+        }
+      },
+      {
+        "frame": 39,
+        "tail_seat_pairs": 20,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 356.0474,
+          "brace_belt_nearest_vertex_mm": 0.3069,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -17.0352,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1097.5505,
+          "rung_radial_nearest_vertex_mm": 8.8517
+        },
+        "Right": {
+          "brace_span_mm": 371.6805,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -16.9469,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1090.9593,
+          "rung_radial_nearest_vertex_mm": 7.013
+        }
+      },
+      {
+        "frame": 40,
+        "tail_seat_pairs": 20,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 356.0474,
+          "brace_belt_nearest_vertex_mm": 0.3069,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -17.0353,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1097.6822,
+          "rung_radial_nearest_vertex_mm": 8.7508
+        },
+        "Right": {
+          "brace_span_mm": 371.6806,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -16.947,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1090.5697,
+          "rung_radial_nearest_vertex_mm": 7.0467
+        }
+      },
+      {
+        "frame": 41,
+        "tail_seat_pairs": 20,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 356.0475,
+          "brace_belt_nearest_vertex_mm": 0.3069,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -17.0355,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1097.7955,
+          "rung_radial_nearest_vertex_mm": 8.6689
+        },
+        "Right": {
+          "brace_span_mm": 371.6806,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -16.9471,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1090.2092,
+          "rung_radial_nearest_vertex_mm": 7.0873
+        }
+      },
+      {
+        "frame": 42,
+        "tail_seat_pairs": 20,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 356.0649,
+          "brace_belt_nearest_vertex_mm": 0.3069,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -17.2717,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1094.5724,
+          "rung_radial_nearest_vertex_mm": 7.1054
+        },
+        "Right": {
+          "brace_span_mm": 371.6974,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -17.1848,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1086.4075,
+          "rung_radial_nearest_vertex_mm": 7.0677
+        }
+      },
+      {
+        "frame": 43,
+        "tail_seat_pairs": 20,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 356.1119,
+          "brace_belt_nearest_vertex_mm": 0.3068,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -17.9143,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1085.0549,
+          "rung_radial_nearest_vertex_mm": 5.8001
+        },
+        "Right": {
+          "brace_span_mm": 371.7427,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -17.8316,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1076.076,
+          "rung_radial_nearest_vertex_mm": 9.6242
+        }
+      },
+      {
+        "frame": 44,
+        "tail_seat_pairs": 20,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 356.1845,
+          "brace_belt_nearest_vertex_mm": 0.3066,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -18.9176,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1068.5108,
+          "rung_radial_nearest_vertex_mm": 17.9629
+        },
+        "Right": {
+          "brace_span_mm": 371.8127,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -18.8416,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1058.5203,
+          "rung_radial_nearest_vertex_mm": 29.7468
+        }
+      },
+      {
+        "frame": 45,
+        "tail_seat_pairs": 20,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 356.2782,
+          "brace_belt_nearest_vertex_mm": 0.3064,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -20.2365,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1043.8435,
+          "rung_radial_nearest_vertex_mm": 45.3342
+        },
+        "Right": {
+          "brace_span_mm": 371.9032,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -20.1688,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1032.8648,
+          "rung_radial_nearest_vertex_mm": 55.7066
+        }
+      },
+      {
+        "frame": 46,
+        "tail_seat_pairs": 20,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 356.3883,
+          "brace_belt_nearest_vertex_mm": 0.3062,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -21.8254,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1011.1488,
+          "rung_radial_nearest_vertex_mm": 84.1674
+        },
+        "Right": {
+          "brace_span_mm": 372.0101,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -21.7664,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1001.3283,
+          "rung_radial_nearest_vertex_mm": 97.6356
+        }
+      },
+      {
+        "frame": 47,
+        "tail_seat_pairs": 20,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 356.51,
+          "brace_belt_nearest_vertex_mm": 0.3059,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -23.6385,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 971.6533,
+          "rung_radial_nearest_vertex_mm": 133.7865
+        },
+        "Right": {
+          "brace_span_mm": 372.1291,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -23.5878,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 960.6225,
+          "rung_radial_nearest_vertex_mm": 146.3754
+        }
+      },
+      {
+        "frame": 48,
+        "tail_seat_pairs": 20,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 356.6387,
+          "brace_belt_nearest_vertex_mm": 0.3055,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -25.6311,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 923.8096,
+          "rung_radial_nearest_vertex_mm": 185.4169
+        },
+        "Right": {
+          "brace_span_mm": 372.2561,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -25.5869,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 910.929,
+          "rung_radial_nearest_vertex_mm": 197.0264
+        }
+      },
+      {
+        "frame": 49,
+        "tail_seat_pairs": 20,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 356.7706,
+          "brace_belt_nearest_vertex_mm": 0.3052,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -27.7572,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 868.2401,
+          "rung_radial_nearest_vertex_mm": 238.7824
+        },
+        "Right": {
+          "brace_span_mm": 372.3877,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -27.7176,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 853.6056,
+          "rung_radial_nearest_vertex_mm": 248.3566
+        }
+      },
+      {
+        "frame": 50,
+        "tail_seat_pairs": 20,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 356.9018,
+          "brace_belt_nearest_vertex_mm": 0.3048,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -29.9724,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 808.8154,
+          "rung_radial_nearest_vertex_mm": 294.4576
+        },
+        "Right": {
+          "brace_span_mm": 372.5202,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -29.9348,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 796.2305,
+          "rung_radial_nearest_vertex_mm": 298.3143
+        }
+      },
+      {
+        "frame": 51,
+        "tail_seat_pairs": 24,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 357.029,
+          "brace_belt_nearest_vertex_mm": 0.3045,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -32.2325,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 751.1609,
+          "rung_radial_nearest_vertex_mm": 345.5672
+        },
+        "Right": {
+          "brace_span_mm": 372.6504,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -32.1935,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 743.1943,
+          "rung_radial_nearest_vertex_mm": 349.0858
+        }
+      },
+      {
+        "frame": 52,
+        "tail_seat_pairs": 24,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 357.1496,
+          "brace_belt_nearest_vertex_mm": 0.3041,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -34.4929,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 696.6137,
+          "rung_radial_nearest_vertex_mm": 395.0355
+        },
+        "Right": {
+          "brace_span_mm": 372.7755,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -34.4502,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 691.6575,
+          "rung_radial_nearest_vertex_mm": 397.7123
+        }
+      },
+      {
+        "frame": 53,
+        "tail_seat_pairs": 24,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 357.2618,
+          "brace_belt_nearest_vertex_mm": 0.3038,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -36.7106,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 647.4496,
+          "rung_radial_nearest_vertex_mm": 441.6
+        },
+        "Right": {
+          "brace_span_mm": 372.8933,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -36.6621,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 644.0219,
+          "rung_radial_nearest_vertex_mm": 442.1207
+        }
+      },
+      {
+        "frame": 54,
+        "tail_seat_pairs": 24,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 357.3636,
+          "brace_belt_nearest_vertex_mm": 0.3035,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -38.8424,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 602.6585,
+          "rung_radial_nearest_vertex_mm": 483.9838
+        },
+        "Right": {
+          "brace_span_mm": 373.0013,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -38.7872,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 602.5227,
+          "rung_radial_nearest_vertex_mm": 482.592
+        }
+      },
+      {
+        "frame": 55,
+        "tail_seat_pairs": 24,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 357.4545,
+          "brace_belt_nearest_vertex_mm": 0.3031,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -40.846,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 564.8023,
+          "rung_radial_nearest_vertex_mm": 520.3073
+        },
+        "Right": {
+          "brace_span_mm": 373.0982,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -40.7843,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 566.9919,
+          "rung_radial_nearest_vertex_mm": 518.2303
+        }
+      },
+      {
+        "frame": 56,
+        "tail_seat_pairs": 24,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 357.5338,
+          "brace_belt_nearest_vertex_mm": 0.3029,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -42.6804,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 536.8472,
+          "rung_radial_nearest_vertex_mm": 549.5676
+        },
+        "Right": {
+          "brace_span_mm": 373.1827,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -42.613,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 538.196,
+          "rung_radial_nearest_vertex_mm": 548.4961
+        }
+      },
+      {
+        "frame": 57,
+        "tail_seat_pairs": 24,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 357.6009,
+          "brace_belt_nearest_vertex_mm": 0.3026,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -44.304,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 515.7039,
+          "rung_radial_nearest_vertex_mm": 573.3648
+        },
+        "Right": {
+          "brace_span_mm": 373.2537,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -44.2332,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 516.2001,
+          "rung_radial_nearest_vertex_mm": 573.1789
+        }
+      },
+      {
+        "frame": 58,
+        "tail_seat_pairs": 24,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 357.6559,
+          "brace_belt_nearest_vertex_mm": 0.3024,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -45.6767,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 500.7765,
+          "rung_radial_nearest_vertex_mm": 591.856
+        },
+        "Right": {
+          "brace_span_mm": 373.3107,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -45.6049,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 500.4721,
+          "rung_radial_nearest_vertex_mm": 592.3408
+        }
+      },
+      {
+        "frame": 59,
+        "tail_seat_pairs": 24,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 357.6985,
+          "brace_belt_nearest_vertex_mm": 0.3023,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -46.758,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 491.0774,
+          "rung_radial_nearest_vertex_mm": 605.3512
+        },
+        "Right": {
+          "brace_span_mm": 373.3532,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -46.6887,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 490.0883,
+          "rung_radial_nearest_vertex_mm": 606.2219
+        }
+      },
+      {
+        "frame": 60,
+        "tail_seat_pairs": 24,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 357.7284,
+          "brace_belt_nearest_vertex_mm": 0.3022,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -47.5085,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 485.4929,
+          "rung_radial_nearest_vertex_mm": 614.1854
+        },
+        "Right": {
+          "brace_span_mm": 373.381,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -47.4444,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 484.0012,
+          "rung_radial_nearest_vertex_mm": 615.1154
+        }
+      },
+      {
+        "frame": 61,
+        "tail_seat_pairs": 24,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 357.7446,
+          "brace_belt_nearest_vertex_mm": 0.3022,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -47.888,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 483.0828,
+          "rung_radial_nearest_vertex_mm": 618.5662
+        },
+        "Right": {
+          "brace_span_mm": 373.3933,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -47.8315,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 482.0877,
+          "rung_radial_nearest_vertex_mm": 619.2176
+        }
+      },
+      {
+        "frame": 62,
+        "tail_seat_pairs": 24,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 357.7488,
+          "brace_belt_nearest_vertex_mm": 0.3023,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -47.9246,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 482.9583,
+          "rung_radial_nearest_vertex_mm": 619.1593
+        },
+        "Right": {
+          "brace_span_mm": 373.3925,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -47.8768,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 482.0637,
+          "rung_radial_nearest_vertex_mm": 619.2547
+        }
+      },
+      {
+        "frame": 63,
+        "tail_seat_pairs": 24,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 357.7514,
+          "brace_belt_nearest_vertex_mm": 0.3023,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -47.92,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 483.0918,
+          "rung_radial_nearest_vertex_mm": 619.3118
+        },
+        "Right": {
+          "brace_span_mm": 373.3898,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -47.8814,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 482.2302,
+          "rung_radial_nearest_vertex_mm": 618.81
+        }
+      },
+      {
+        "frame": 64,
+        "tail_seat_pairs": 24,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 357.7541,
+          "brace_belt_nearest_vertex_mm": 0.3023,
+          "brace_belt_pairs": 12,
+          "vest_hem_above_belt_mm": -47.9155,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 483.2265,
+          "rung_radial_nearest_vertex_mm": 619.4678
+        },
+        "Right": {
+          "brace_span_mm": 373.3872,
+          "brace_belt_nearest_vertex_mm": 0.2263,
+          "brace_belt_pairs": 13,
+          "vest_hem_above_belt_mm": -47.886,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 482.3987,
+          "rung_radial_nearest_vertex_mm": 618.3628
+        }
+      }
+    ]
+  },
+  "120m": {
+    "sha256": "17e25ac476b54801d093933e036dcf32c8f5e8a71d771099d8303533dd5ca708",
+    "selection": "consolidated triangle centroid, vertex colour and dominant skin groups; approximate selected surface subsets",
+    "triangles": {
+      "belt": 18,
+      "tail": 100,
+      "tail_distal": 89,
+      "seat": 37,
+      "Left vest": 40,
+      "Left brace": 17,
+      "Left grip": 19,
+      "Left arm": 16,
+      "Right vest": 40,
+      "Right brace": 17,
+      "Right grip": 19,
+      "Right arm": 16
+    },
+    "samples": 65,
+    "summary_columns": [
+      "start",
+      "middle",
+      "minimum",
+      "maximum"
+    ],
+    "summary": {
+      "Left": {
+        "brace_span_mm": [
+          336.4529,
+          337.7294,
+          336.4477,
+          337.7294
+        ],
+        "brace_belt_nearest_vertex_mm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "brace_belt_pairs": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "vest_hem_above_belt_mm": [
+          -22.0616,
+          7.8405,
+          -22.0707,
+          7.8405
+        ],
+        "arm_vest_overlap_pairs": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "hand_height_mm": [
+          489.5933,
+          1097.87,
+          489.3,
+          1099.0858
+        ],
+        "rung_radial_nearest_vertex_mm": [
+          613.9973,
+          4.7911,
+          2.1011,
+          614.449
+        ]
+      },
+      "Right": {
+        "brace_span_mm": [
+          336.4576,
+          337.7294,
+          336.45,
+          337.7294
+        ],
+        "brace_belt_nearest_vertex_mm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "brace_belt_pairs": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "vest_hem_above_belt_mm": [
+          -22.0321,
+          7.9288,
+          -22.0456,
+          7.9288
+        ],
+        "arm_vest_overlap_pairs": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "hand_height_mm": [
+          489.5364,
+          1098.5407,
+          489.2024,
+          1101.6062
+        ],
+        "rung_radial_nearest_vertex_mm": [
+          614.0118,
+          6.7706,
+          2.2717,
+          614.9201
+        ]
+      }
+    },
+    "tail_seat_overlap_frames": 12,
+    "tail_distal_seat_overlap_frames": 0,
+    "frames": [
+      {
+        "frame": 0,
+        "tail_seat_pairs": 2,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 336.4529,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -22.0616,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 489.5933,
+          "rung_radial_nearest_vertex_mm": 613.9973
+        },
+        "Right": {
+          "brace_span_mm": 336.4576,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": -22.0321,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 489.5364,
+          "rung_radial_nearest_vertex_mm": 614.0118
+        }
+      },
+      {
+        "frame": 1,
+        "tail_seat_pairs": 2,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 336.4562,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -22.057,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 489.74,
+          "rung_radial_nearest_vertex_mm": 614.1477
+        },
+        "Right": {
+          "brace_span_mm": 336.455,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": -22.0366,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 489.7043,
+          "rung_radial_nearest_vertex_mm": 613.5583
+        }
+      },
+      {
+        "frame": 2,
+        "tail_seat_pairs": 2,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 336.4594,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -22.0525,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 489.885,
+          "rung_radial_nearest_vertex_mm": 614.2988
+        },
+        "Right": {
+          "brace_span_mm": 336.4525,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": -22.0412,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 489.8709,
+          "rung_radial_nearest_vertex_mm": 613.1107
+        }
+      },
+      {
+        "frame": 3,
+        "tail_seat_pairs": 2,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 336.4627,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -22.0481,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 490.0267,
+          "rung_radial_nearest_vertex_mm": 614.449
+        },
+        "Right": {
+          "brace_span_mm": 336.45,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": -22.0456,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 490.0345,
+          "rung_radial_nearest_vertex_mm": 612.6734
+        }
+      },
+      {
+        "frame": 4,
+        "tail_seat_pairs": 2,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 336.4732,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -21.9225,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 490.7327,
+          "rung_radial_nearest_vertex_mm": 613.2054
+        },
+        "Right": {
+          "brace_span_mm": 336.4553,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": -21.9278,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 490.783,
+          "rung_radial_nearest_vertex_mm": 610.8777
+        }
+      },
+      {
+        "frame": 5,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 336.5048,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -21.4455,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 493.3196,
+          "rung_radial_nearest_vertex_mm": 607.7737
+        },
+        "Right": {
+          "brace_span_mm": 336.4832,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": -21.4552,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 493.4917,
+          "rung_radial_nearest_vertex_mm": 604.9902
+        }
+      },
+      {
+        "frame": 6,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 336.5547,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -20.6453,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 499.5616,
+          "rung_radial_nearest_vertex_mm": 598.0204
+        },
+        "Right": {
+          "brace_span_mm": 336.5314,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": -20.6556,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 500.1533,
+          "rung_radial_nearest_vertex_mm": 594.9029
+        }
+      },
+      {
+        "frame": 7,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 336.6196,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -19.5576,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 510.1177,
+          "rung_radial_nearest_vertex_mm": 583.718
+        },
+        "Right": {
+          "brace_span_mm": 336.5969,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": -19.564,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 511.1312,
+          "rung_radial_nearest_vertex_mm": 580.3918
+        }
+      },
+      {
+        "frame": 8,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 336.6961,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -18.2171,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 525.6176,
+          "rung_radial_nearest_vertex_mm": 564.5921
+        },
+        "Right": {
+          "brace_span_mm": 336.6761,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": -18.2157,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 527.1888,
+          "rung_radial_nearest_vertex_mm": 561.1649
+        }
+      },
+      {
+        "frame": 9,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 336.7809,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -16.6587,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 546.8622,
+          "rung_radial_nearest_vertex_mm": 540.4429
+        },
+        "Right": {
+          "brace_span_mm": 336.7653,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": -16.6462,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 549.1092,
+          "rung_radial_nearest_vertex_mm": 536.9841
+        }
+      },
+      {
+        "frame": 10,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 336.8713,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -14.9173,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 574.2828,
+          "rung_radial_nearest_vertex_mm": 511.2449
+        },
+        "Right": {
+          "brace_span_mm": 336.8613,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": -14.8913,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 577.2871,
+          "rung_radial_nearest_vertex_mm": 507.7728
+        }
+      },
+      {
+        "frame": 11,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 336.9644,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -13.0282,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 607.7821,
+          "rung_radial_nearest_vertex_mm": 477.2197
+        },
+        "Right": {
+          "brace_span_mm": 336.9606,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": -12.9872,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 611.5749,
+          "rung_radial_nearest_vertex_mm": 473.6951
+        }
+      },
+      {
+        "frame": 12,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.0588,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -11.0269,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 646.6553,
+          "rung_radial_nearest_vertex_mm": 438.8816
+        },
+        "Right": {
+          "brace_span_mm": 337.0614,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": -10.9712,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 651.2084,
+          "rung_radial_nearest_vertex_mm": 435.215
+        }
+      },
+      {
+        "frame": 13,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.1534,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -8.9497,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 689.6123,
+          "rung_radial_nearest_vertex_mm": 397.0542
+        },
+        "Right": {
+          "brace_span_mm": 337.1621,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": -8.88,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 694.8367,
+          "rung_radial_nearest_vertex_mm": 393.1243
+        }
+      },
+      {
+        "frame": 14,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.2443,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -6.834,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 741.9876,
+          "rung_radial_nearest_vertex_mm": 352.867
+        },
+        "Right": {
+          "brace_span_mm": 337.2579,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": -6.7524,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 751.947,
+          "rung_radial_nearest_vertex_mm": 348.549
+        }
+      },
+      {
+        "frame": 15,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.3297,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -4.717,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 802.0716,
+          "rung_radial_nearest_vertex_mm": 307.177
+        },
+        "Right": {
+          "brace_span_mm": 337.3463,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": -4.626,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 811.9723,
+          "rung_radial_nearest_vertex_mm": 299.9743
+        }
+      },
+      {
+        "frame": 16,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.4084,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -2.6373,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 859.2074,
+          "rung_radial_nearest_vertex_mm": 249.9323
+        },
+        "Right": {
+          "brace_span_mm": 337.4265,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": -2.5402,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 868.7117,
+          "rung_radial_nearest_vertex_mm": 242.2102
+        }
+      },
+      {
+        "frame": 17,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.4795,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -0.635,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 911.0264,
+          "rung_radial_nearest_vertex_mm": 194.3974
+        },
+        "Right": {
+          "brace_span_mm": 337.4971,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": -0.5346,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 919.8605,
+          "rung_radial_nearest_vertex_mm": 186.2534
+        }
+      },
+      {
+        "frame": 18,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.5422,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": 1.2509,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 959.9274,
+          "rung_radial_nearest_vertex_mm": 142.7468
+        },
+        "Right": {
+          "brace_span_mm": 337.5579,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": 1.3518,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 970.4944,
+          "rung_radial_nearest_vertex_mm": 134.4262
+        }
+      },
+      {
+        "frame": 19,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.5962,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": 2.9786,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1003.189,
+          "rung_radial_nearest_vertex_mm": 97.7685
+        },
+        "Right": {
+          "brace_span_mm": 337.6089,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": 3.0784,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1012.7634,
+          "rung_radial_nearest_vertex_mm": 89.8225
+        }
+      },
+      {
+        "frame": 20,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.6411,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": 4.5082,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1037.3986,
+          "rung_radial_nearest_vertex_mm": 62.0149
+        },
+        "Right": {
+          "brace_span_mm": 337.6504,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": 4.6054,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1045.9148,
+          "rung_radial_nearest_vertex_mm": 51.7726
+        }
+      },
+      {
+        "frame": 21,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.6768,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": 5.798,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1062.9234,
+          "rung_radial_nearest_vertex_mm": 25.0503
+        },
+        "Right": {
+          "brace_span_mm": 337.6827,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": 5.8921,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1070.418,
+          "rung_radial_nearest_vertex_mm": 15.8178
+        }
+      },
+      {
+        "frame": 22,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.7035,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": 6.8071,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1080.6187,
+          "rung_radial_nearest_vertex_mm": 6.6
+        },
+        "Right": {
+          "brace_span_mm": 337.7064,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": 6.8983,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1087.2056,
+          "rung_radial_nearest_vertex_mm": 3.7463
+        }
+      },
+      {
+        "frame": 23,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.7208,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": 7.4945,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1091.4962,
+          "rung_radial_nearest_vertex_mm": 2.5001
+        },
+        "Right": {
+          "brace_span_mm": 337.7218,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": 7.5836,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1097.3337,
+          "rung_radial_nearest_vertex_mm": 2.2717
+        }
+      },
+      {
+        "frame": 24,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.7289,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": 7.8195,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1096.3516,
+          "rung_radial_nearest_vertex_mm": 6.471
+        },
+        "Right": {
+          "brace_span_mm": 337.7289,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": 7.9079,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1101.6062,
+          "rung_radial_nearest_vertex_mm": 2.591
+        }
+      },
+      {
+        "frame": 25,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.7294,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": 7.8405,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1096.7784,
+          "rung_radial_nearest_vertex_mm": 7.103
+        },
+        "Right": {
+          "brace_span_mm": 337.7294,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": 7.9288,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1101.557,
+          "rung_radial_nearest_vertex_mm": 2.4997
+        }
+      },
+      {
+        "frame": 26,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.7294,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": 7.8405,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1096.9176,
+          "rung_radial_nearest_vertex_mm": 6.9647
+        },
+        "Right": {
+          "brace_span_mm": 337.7294,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": 7.9288,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1101.1888,
+          "rung_radial_nearest_vertex_mm": 3.0325
+        }
+      },
+      {
+        "frame": 27,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.7294,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": 7.8405,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1097.065,
+          "rung_radial_nearest_vertex_mm": 6.6244
+        },
+        "Right": {
+          "brace_span_mm": 337.7294,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": 7.9288,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1100.7935,
+          "rung_radial_nearest_vertex_mm": 3.6002
+        }
+      },
+      {
+        "frame": 28,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.7294,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": 7.8405,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1097.2197,
+          "rung_radial_nearest_vertex_mm": 6.2698
+        },
+        "Right": {
+          "brace_span_mm": 337.7294,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": 7.9288,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1100.3743,
+          "rung_radial_nearest_vertex_mm": 4.1981
+        }
+      },
+      {
+        "frame": 29,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.7294,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": 7.8405,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1097.379,
+          "rung_radial_nearest_vertex_mm": 5.9054
+        },
+        "Right": {
+          "brace_span_mm": 337.7294,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": 7.9288,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1099.9355,
+          "rung_radial_nearest_vertex_mm": 4.82
+        }
+      },
+      {
+        "frame": 30,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.7294,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": 7.8405,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1097.542,
+          "rung_radial_nearest_vertex_mm": 5.5346
+        },
+        "Right": {
+          "brace_span_mm": 337.7294,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": 7.9288,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1099.4809,
+          "rung_radial_nearest_vertex_mm": 5.4603
+        }
+      },
+      {
+        "frame": 31,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.7294,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": 7.8405,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1097.7063,
+          "rung_radial_nearest_vertex_mm": 5.1618
+        },
+        "Right": {
+          "brace_span_mm": 337.7294,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": 7.9288,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1099.0146,
+          "rung_radial_nearest_vertex_mm": 6.1124
+        }
+      },
+      {
+        "frame": 32,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.7294,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": 7.8405,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1097.87,
+          "rung_radial_nearest_vertex_mm": 4.7911
+        },
+        "Right": {
+          "brace_span_mm": 337.7294,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": 7.9288,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1098.5407,
+          "rung_radial_nearest_vertex_mm": 6.7706
+        }
+      },
+      {
+        "frame": 33,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.7294,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": 7.8405,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1098.032,
+          "rung_radial_nearest_vertex_mm": 4.4258
+        },
+        "Right": {
+          "brace_span_mm": 337.7294,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": 7.9288,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1098.0639,
+          "rung_radial_nearest_vertex_mm": 6.7338
+        }
+      },
+      {
+        "frame": 34,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.7294,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": 7.8405,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1098.1904,
+          "rung_radial_nearest_vertex_mm": 4.0698
+        },
+        "Right": {
+          "brace_span_mm": 337.7294,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": 7.9288,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1097.5888,
+          "rung_radial_nearest_vertex_mm": 6.4963
+        }
+      },
+      {
+        "frame": 35,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.7294,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": 7.8405,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1098.3438,
+          "rung_radial_nearest_vertex_mm": 3.7265
+        },
+        "Right": {
+          "brace_span_mm": 337.7294,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": 7.9288,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1097.1199,
+          "rung_radial_nearest_vertex_mm": 6.2776
+        }
+      },
+      {
+        "frame": 36,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.7294,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": 7.8405,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1098.4907,
+          "rung_radial_nearest_vertex_mm": 3.3992
+        },
+        "Right": {
+          "brace_span_mm": 337.7294,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": 7.9288,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1096.662,
+          "rung_radial_nearest_vertex_mm": 6.0793
+        }
+      },
+      {
+        "frame": 37,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.7294,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": 7.8405,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1098.63,
+          "rung_radial_nearest_vertex_mm": 3.0909
+        },
+        "Right": {
+          "brace_span_mm": 337.7294,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": 7.9288,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1096.2197,
+          "rung_radial_nearest_vertex_mm": 5.9027
+        }
+      },
+      {
+        "frame": 38,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.7294,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": 7.8405,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1098.7604,
+          "rung_radial_nearest_vertex_mm": 2.8042
+        },
+        "Right": {
+          "brace_span_mm": 337.7294,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": 7.9288,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1095.7973,
+          "rung_radial_nearest_vertex_mm": 5.7475
+        }
+      },
+      {
+        "frame": 39,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.7294,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": 7.8405,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1098.8814,
+          "rung_radial_nearest_vertex_mm": 2.5407
+        },
+        "Right": {
+          "brace_span_mm": 337.7294,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": 7.9288,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1095.3995,
+          "rung_radial_nearest_vertex_mm": 5.6137
+        }
+      },
+      {
+        "frame": 40,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.7294,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": 7.8405,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1098.9916,
+          "rung_radial_nearest_vertex_mm": 2.3028
+        },
+        "Right": {
+          "brace_span_mm": 337.7294,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": 7.9288,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1095.0298,
+          "rung_radial_nearest_vertex_mm": 5.5009
+        }
+      },
+      {
+        "frame": 41,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.7294,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": 7.8403,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1099.0858,
+          "rung_radial_nearest_vertex_mm": 2.1011
+        },
+        "Right": {
+          "brace_span_mm": 337.7294,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": 7.9287,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1094.6877,
+          "rung_radial_nearest_vertex_mm": 5.402
+        }
+      },
+      {
+        "frame": 42,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.7244,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": 7.6113,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1095.9961,
+          "rung_radial_nearest_vertex_mm": 7.6787
+        },
+        "Right": {
+          "brace_span_mm": 337.7238,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": 7.6982,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1091.0397,
+          "rung_radial_nearest_vertex_mm": 2.9325
+        }
+      },
+      {
+        "frame": 43,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.7106,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": 6.9883,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1086.8719,
+          "rung_radial_nearest_vertex_mm": 4.8051
+        },
+        "Right": {
+          "brace_span_mm": 337.708,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": 7.071,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1081.089,
+          "rung_radial_nearest_vertex_mm": 7.7305
+        }
+      },
+      {
+        "frame": 44,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.6878,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": 6.0158,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1070.9467,
+          "rung_radial_nearest_vertex_mm": 14.1361
+        },
+        "Right": {
+          "brace_span_mm": 337.6823,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": 6.0918,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1064.0937,
+          "rung_radial_nearest_vertex_mm": 22.6929
+        }
+      },
+      {
+        "frame": 45,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.6562,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": 4.7375,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1047.0808,
+          "rung_radial_nearest_vertex_mm": 47.3264
+        },
+        "Right": {
+          "brace_span_mm": 337.6471,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": 4.8052,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1038.9724,
+          "rung_radial_nearest_vertex_mm": 58.7381
+        }
+      },
+      {
+        "frame": 46,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.6147,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": 3.1976,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1014.1964,
+          "rung_radial_nearest_vertex_mm": 87.9625
+        },
+        "Right": {
+          "brace_span_mm": 337.602,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": 3.2566,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 1004.7437,
+          "rung_radial_nearest_vertex_mm": 95.9879
+        }
+      },
+      {
+        "frame": 47,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.5632,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": 1.4405,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 971.6846,
+          "rung_radial_nearest_vertex_mm": 132.6913
+        },
+        "Right": {
+          "brace_span_mm": 337.5475,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": 1.4912,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 960.9236,
+          "rung_radial_nearest_vertex_mm": 141.4315
+        }
+      },
+      {
+        "frame": 48,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.5011,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -0.4901,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 919.7297,
+          "rung_radial_nearest_vertex_mm": 185.6126
+        },
+        "Right": {
+          "brace_span_mm": 337.4835,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": -0.4459,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 910.6781,
+          "rung_radial_nearest_vertex_mm": 194.3144
+        }
+      },
+      {
+        "frame": 49,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.4286,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -2.5499,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 867.1483,
+          "rung_radial_nearest_vertex_mm": 243.161
+        },
+        "Right": {
+          "brace_span_mm": 337.4107,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": -2.5102,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 857.4913,
+          "rung_radial_nearest_vertex_mm": 251.499
+        }
+      },
+      {
+        "frame": 50,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.346,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -4.6957,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 808.7667,
+          "rung_radial_nearest_vertex_mm": 302.7155
+        },
+        "Right": {
+          "brace_span_mm": 337.3296,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": -4.658,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 798.6278,
+          "rung_radial_nearest_vertex_mm": 310.5608
+        }
+      },
+      {
+        "frame": 51,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.2545,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -6.8845,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 746.9285,
+          "rung_radial_nearest_vertex_mm": 353.2172
+        },
+        "Right": {
+          "brace_span_mm": 337.2415,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": -6.8456,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 736.6729,
+          "rung_radial_nearest_vertex_mm": 357.3888
+        }
+      },
+      {
+        "frame": 52,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.1557,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -9.0734,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 688.7871,
+          "rung_radial_nearest_vertex_mm": 399.0256
+        },
+        "Right": {
+          "brace_span_mm": 337.1476,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": -9.0306,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 683.8323,
+          "rung_radial_nearest_vertex_mm": 402.7658
+        }
+      },
+      {
+        "frame": 53,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 337.0515,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -11.2205,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 644.1813,
+          "rung_radial_nearest_vertex_mm": 442.0692
+        },
+        "Right": {
+          "brace_span_mm": 337.0497,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": -11.172,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 639.9466,
+          "rung_radial_nearest_vertex_mm": 445.5175
+        }
+      },
+      {
+        "frame": 54,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 336.9473,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -13.2841,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 604.0257,
+          "rung_radial_nearest_vertex_mm": 481.1422
+        },
+        "Right": {
+          "brace_span_mm": 336.9529,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": -13.229,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 600.5727,
+          "rung_radial_nearest_vertex_mm": 484.4287
+        }
+      },
+      {
+        "frame": 55,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 336.8446,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -15.2233,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 569.7317,
+          "rung_radial_nearest_vertex_mm": 515.4189
+        },
+        "Right": {
+          "brace_span_mm": 336.8579,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": -15.1616,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 567.0582,
+          "rung_radial_nearest_vertex_mm": 518.633
+        }
+      },
+      {
+        "frame": 56,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 336.7461,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -16.9984,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 542.0349,
+          "rung_radial_nearest_vertex_mm": 544.4437
+        },
+        "Right": {
+          "brace_span_mm": 336.766,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": -16.9309,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 540.0794,
+          "rung_radial_nearest_vertex_mm": 547.6182
+        }
+      },
+      {
+        "frame": 57,
+        "tail_seat_pairs": 0,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 336.6553,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -18.5691,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 520.9799,
+          "rung_radial_nearest_vertex_mm": 568.0913
+        },
+        "Right": {
+          "brace_span_mm": 336.6803,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": -18.4984,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 519.6359,
+          "rung_radial_nearest_vertex_mm": 571.1974
+        }
+      },
+      {
+        "frame": 58,
+        "tail_seat_pairs": 2,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 336.5763,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -19.897,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 506.0242,
+          "rung_radial_nearest_vertex_mm": 586.4949
+        },
+        "Right": {
+          "brace_span_mm": 336.6042,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": -19.8252,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 505.1582,
+          "rung_radial_nearest_vertex_mm": 589.4516
+        }
+      },
+      {
+        "frame": 59,
+        "tail_seat_pairs": 2,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 336.5131,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -20.9429,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 496.2369,
+          "rung_radial_nearest_vertex_mm": 599.9431
+        },
+        "Right": {
+          "brace_span_mm": 336.5414,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": -20.8735,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 495.7078,
+          "rung_radial_nearest_vertex_mm": 602.6356
+        }
+      },
+      {
+        "frame": 60,
+        "tail_seat_pairs": 2,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 336.4691,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -21.6686,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 491.0957,
+          "rung_radial_nearest_vertex_mm": 608.7527
+        },
+        "Right": {
+          "brace_span_mm": 336.4953,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": -21.6045,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 490.9137,
+          "rung_radial_nearest_vertex_mm": 611.0541
+        }
+      },
+      {
+        "frame": 61,
+        "tail_seat_pairs": 2,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 336.4477,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -22.0355,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 489.3436,
+          "rung_radial_nearest_vertex_mm": 613.1196
+        },
+        "Right": {
+          "brace_span_mm": 336.4697,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": -21.979,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 489.2238,
+          "rung_radial_nearest_vertex_mm": 614.9155
+        }
+      },
+      {
+        "frame": 62,
+        "tail_seat_pairs": 2,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 336.4478,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -22.0707,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 489.3,
+          "rung_radial_nearest_vertex_mm": 613.7044
+        },
+        "Right": {
+          "brace_span_mm": 336.4642,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": -22.023,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 489.2024,
+          "rung_radial_nearest_vertex_mm": 614.9201
+        }
+      },
+      {
+        "frame": 63,
+        "tail_seat_pairs": 2,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 336.4503,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -22.0661,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 489.446,
+          "rung_radial_nearest_vertex_mm": 613.8491
+        },
+        "Right": {
+          "brace_span_mm": 336.4609,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": -22.0275,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 489.3684,
+          "rung_radial_nearest_vertex_mm": 614.4674
+        }
+      },
+      {
+        "frame": 64,
+        "tail_seat_pairs": 2,
+        "tail_distal_seat_pairs": 0,
+        "Left": {
+          "brace_span_mm": 336.4529,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 3,
+          "vest_hem_above_belt_mm": -22.0616,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 489.5933,
+          "rung_radial_nearest_vertex_mm": 613.9973
+        },
+        "Right": {
+          "brace_span_mm": 336.4576,
+          "brace_belt_nearest_vertex_mm": 0.0,
+          "brace_belt_pairs": 1,
+          "vest_hem_above_belt_mm": -22.0321,
+          "arm_vest_overlap_pairs": 0,
+          "hand_height_mm": 489.5364,
+          "rung_radial_nearest_vertex_mm": 614.0118
+        }
+      }
+    ]
+  }
+}

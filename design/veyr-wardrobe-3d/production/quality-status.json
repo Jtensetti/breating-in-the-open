@@ -35,14 +35,12 @@
   "calibrated_one_chain": 213,
   "close_budget_count": 213,
   "additive_calibrated_count": 213,
-  "distance_pair_count": 14,
+  "distance_pair_count": 16,
   "live_collision_count": 0,
   "crowd_verified_count": 0,
   "pending": {
     "close_over_budget": [],
     "distance_missing_or_unaccepted": [
-      "212",
-      "213",
       "221",
       "222",
       "223",
@@ -1805,7 +1803,44 @@
         ],
         "within_budget": true
       },
-      "distance": {},
+      "distance": {
+        "40m": {
+          "sha256": "5f92d4dd0b30f5006a2797f750a2ae34e43611daa9ae4fb4fe4c033f6c1a24fd",
+          "bytes": 969900,
+          "triangles": 4737,
+          "vertices": 10113,
+          "surfaces": 2,
+          "materials": 2,
+          "joints": 49,
+          "clips": [
+            "action_212_ladder",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        },
+        "120m": {
+          "sha256": "17e25ac476b54801d093933e036dcf32c8f5e8a71d771099d8303533dd5ca708",
+          "bytes": 380892,
+          "triangles": 897,
+          "vertices": 1293,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 49,
+          "clips": [
+            "action_212_ladder",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        }
+      },
       "one_chain_calibration": {
         "chain": [
           "tail_0",
@@ -1866,7 +1901,44 @@
         ],
         "within_budget": true
       },
-      "distance": {},
+      "distance": {
+        "40m": {
+          "sha256": "bb01f6e0441cc54c4b8392ff76ce06cf3fde0270fbdfcc410337ba4d167c392f",
+          "bytes": 686572,
+          "triangles": 4917,
+          "vertices": 7134,
+          "surfaces": 2,
+          "materials": 2,
+          "joints": 35,
+          "clips": [
+            "action_213_sledge",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        },
+        "120m": {
+          "sha256": "975e41f9ca79db67bf7996d2f88e27836a4cc8ad92ca40929b7b417e65e1b7af",
+          "bytes": 306708,
+          "triangles": 893,
+          "vertices": 1600,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 35,
+          "clips": [
+            "action_213_sledge",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        }
+      },
       "one_chain_calibration": {
         "chain": [
           "tail",
