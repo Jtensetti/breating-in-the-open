@@ -1,0 +1,60 @@
+{
+  "id": "V114",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "dbeb271880e96c82a26ee61a39ea4b2ac713aca944eb7e2c3ae4120e4d02d80d",
+  "evidence": {
+    "clips": {
+      "action_V114_lower_wings": {
+        "seconds": 2.133,
+        "deform_m": 0.7413,
+        "shift_m": 0.6587
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.1592,
+        "shift_m": 0.1734
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.2738,
+        "shift_m": 0.2917
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.3108,
+        "shift_m": 1.1898,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1726,
+        "shift_m": 0.1891
+      }
+    },
+    "action": "action_V114_lower_wings",
+    "frame": 32,
+    "lowest_sole_m": {
+      "idle-loop": [
+        -0.0,
+        0.0
+      ],
+      "walk-loop": [
+        -0.0,
+        0.0
+      ],
+      "run-loop": [
+        -0.0,
+        0.0008
+      ],
+      "turn": [
+        0.0,
+        0.0
+      ],
+      "action_V114_lower_wings": [
+        -0.0,
+        0.0
+      ]
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V114",
+    "errors": [],
+    "warnings": [],
+    "joints": 52,
+    "weighted_joints": 51,
+    "meshes": 44,
+    "vertices": 16630,
+    "clips": {
+      "action_V114_lower_wings": {
+        "seconds": 2.133,
+        "deform_m": 0.7413,
+        "shift_m": 0.6587
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.1592,
+        "shift_m": 0.1734
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.2738,
+        "shift_m": 0.2917
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.3108,
+        "shift_m": 1.1898,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1726,
+        "shift_m": 0.1891
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V114.png": "396ba14982d32b439a25888a435487e1f1dd5642bc0fb89e21fb2f04e9af275d",
+    "production/poses/V114.json": "2f1d38aba453487a34be3f96ac23be8bef7104bdd88774e31ddfc31ab6123171",
+    "rigged/V114.glb": "dbeb271880e96c82a26ee61a39ea4b2ac713aca944eb7e2c3ae4120e4d02d80d"
+  },
+  "godot": "V114.glb  52 bones  44 meshes  action_V114_lower_wings 26°, idle-loop 5° loop, run-loop 52° loop, turn 89°, walk-loop 40° loop"
+}

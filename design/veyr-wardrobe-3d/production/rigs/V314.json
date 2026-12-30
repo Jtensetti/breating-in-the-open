@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V314",
+    "errors": [],
+    "warnings": [],
+    "joints": 54,
+    "weighted_joints": 51,
+    "meshes": 45,
+    "vertices": 20819,
+    "clips": {
+      "action_V314_hitch_lining": {
+        "seconds": 2.133,
+        "deform_m": 0.883,
+        "shift_m": 0.8939
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.1597,
+        "shift_m": 0.1708
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.2698,
+        "shift_m": 0.2882
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2332,
+        "shift_m": 1.173,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1965,
+        "shift_m": 0.1909
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V314.png": "e28af65ae1b198927342299be80e92fe86903bef3f434f1bc81c3f7dfc4d9643",
+    "production/poses/V314.json": "d5e373f8b6e0553b90ff502b32daa15f8d947ed2d5a9d2dcf2cd45129e58fb80",
+    "rigged/V314.glb": "1d91712c2209df4e4c56c3f3e72597e48838a990fe6e71ec49c1f326bee961e9"
+  },
+  "godot": "V314.glb  54 bones  45 meshes  action_V314_hitch_lining 174°, idle-loop 8° loop, run-loop 55° loop, turn 89°, walk-loop 41° loop"
+}

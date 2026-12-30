@@ -1,0 +1,13 @@
+{
+  "id": "V314",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "1d91712c2209df4e4c56c3f3e72597e48838a990fe6e71ec49c1f326bee961e9",
+  "evidence": {
+    "smoke": "V314.glb  54 bones  45 meshes  action_V314_hitch_lining 174°, idle-loop 8° loop, run-loop 55° loop, turn 89°, walk-loop 41° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/V314.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

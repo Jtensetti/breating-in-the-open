@@ -259,6 +259,7 @@ def main():
                '[Elven performers in motion](elf-men-motion.md) · '
                '[Elven men variations](elf-men.md) · '
                '[Hornfolk layered garments](horn-snow.md) · '
+               '[Birdfolk men in motion](bird-men-motion.md) · '
                '[Birdfolk men](bird-men.md) · '
                '[Elven women by the river](elf-river.md) · '
                '[Foxfolk women variations](fox-womenswear.md) · '

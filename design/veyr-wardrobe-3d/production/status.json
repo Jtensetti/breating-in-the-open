@@ -3,12 +3,12 @@
   "verified_base_count": 165,
   "phase": "base",
   "verified_finishing_counts": {
-    "anatomy": 118,
-    "geometry": 118,
-    "rig": 118,
-    "animation": 118,
-    "cloth": 118,
-    "engine": 118
+    "anatomy": 121,
+    "geometry": 121,
+    "rig": 121,
+    "animation": 121,
+    "cloth": 121,
+    "engine": 121
   },
   "next_batch": [
     "513",
@@ -232,10 +232,10 @@
     "V213": "verified",
     "V313": "verified",
     "V413": "verified",
-    "V114": "base done",
+    "V114": "verified",
     "V214": "verified",
-    "V314": "base done",
-    "V414": "base done",
+    "V314": "verified",
+    "V414": "verified",
     "V115": "verified",
     "V215": "verified",
     "V315": "verified",
@@ -281,7 +281,7 @@
     "V325": "verified",
     "V425": "verified"
   },
-  "rigged_count": 118,
+  "rigged_count": 121,
   "verified_bases": {
     "V108": {
       "blender": "PASS V108 | 27 meshes | 116998 triangles | 2.1196 m",
@@ -1747,7 +1747,7 @@
       "blender": "PASS V106 | 40 meshes | 15846 triangles | 2.0116 m",
       "godot": "PASS V106  40 meshes  46 assignments  2 materials  15846 triangles  Ymin 0.000000 m  H 2.011623 m",
       "sha256": {
-        "source": "0818f28897559327bf89722f3cb2e78123bfc100fa73d38de4f1547c5f358b4e",
+        "source": "df58835abcd9ac7cc2ab8b41e72d562c6c26f2c5cf15af20e886ce210c92c4df",
         "blender": "dbf6548dd4a13122585fa4eadf41dbb0c8539e5abe7f17867e728877ce2a845b",
         "glb": "cec6819334eaa89bfaf8d32ca134d992ce6fd8a88e5e43c3631a6ddeefa77ec8",
         "views": "8ae3dca9bf4471fc7c7ba0074fddff637fcb4bc042342e15898b1ea801d9de68"
@@ -1757,7 +1757,7 @@
       "blender": "PASS V206 | 43 meshes | 15742 triangles | 2.1970 m",
       "godot": "PASS V206  43 meshes  48 assignments  2 materials  15742 triangles  Ymin 0.000000 m  H 2.197026 m",
       "sha256": {
-        "source": "50610c6251f1fddae867ce0f8ec92f56c8ff884aa7b361cd6152b83e36761b31",
+        "source": "ba97a126c0d3d827c3d7066108411b71db256a93a900ca84c68f840ac29b07e3",
         "blender": "4ade0e95c26e8c48fa6076cbb58fc226f2ac560c329b14db8dd8bebaaaabb5ff",
         "glb": "ddcb9de552c98780eacb02267cdadbd33df1c71819ad9a5a130a97d3aca26635",
         "views": "a67515fae8ff9ad5348db9d628116efeaccde0b1f2cb4aae966aacd16498d322"
@@ -1767,7 +1767,7 @@
       "blender": "PASS V306 | 41 meshes | 17384 triangles | 2.0517 m",
       "godot": "PASS V306  41 meshes  44 assignments  2 materials  17384 triangles  Ymin 0.000000 m  H 2.051748 m",
       "sha256": {
-        "source": "b05eb713b5457c6c2024e96865d2e5ce87e633dc5eed140948019b4e93ea0253",
+        "source": "5c28d57e5e58e2f08ba14f57433331ada55081aff28dc7e5fbde28dbacea6b96",
         "blender": "9557e76bd33fb5b618f439bea28d049dbe7df77943052e2eadfe8446cf1867c4",
         "glb": "b37c8ab83d1e377c15892d70b22aede2106eeaa7b4f648e4a0bf3ee0a3648308",
         "views": "1b6321d91ebc241cb07ae9ea7265592b166bb5d933b2ab6396b5ee414168eea4"
@@ -1777,7 +1777,7 @@
       "blender": "PASS V406 | 39 meshes | 17654 triangles | 2.0005 m",
       "godot": "PASS V406  39 meshes  45 assignments  2 materials  17654 triangles  Ymin 0.000000 m  H 2.000514 m",
       "sha256": {
-        "source": "f2f337d97ffda9039389c211d947b936cb37c567ee9c672b7815c3a7cfdf0733",
+        "source": "d2549b705b7095edc68e179b5afc717c641a7d4343307db5c0a48cfce18ea018",
         "blender": "1d7e0ddc6e7864199c7e439d0582f4ad4ce0878fdf63994ad3f81d795c9cb68b",
         "glb": "fb44c8f83e7a92ae8b882158cec90ac4a511e24956113083b8fed39cc2c961ee",
         "views": "49de5a734bcbe41faf1d9e697e8aea0941979ad79b2ab86255c3f9edd41ebec8"
@@ -2878,6 +2878,30 @@
       "animation": "reports/242/animation.json",
       "cloth": "reports/242/cloth.json",
       "engine": "reports/242/engine.json"
+    },
+    "V114": {
+      "anatomy": "reports/V114/anatomy.json",
+      "geometry": "reports/V114/geometry.json",
+      "rig": "reports/V114/rig.json",
+      "animation": "reports/V114/animation.json",
+      "cloth": "reports/V114/cloth.json",
+      "engine": "reports/V114/engine.json"
+    },
+    "V314": {
+      "anatomy": "reports/V314/anatomy.json",
+      "geometry": "reports/V314/geometry.json",
+      "rig": "reports/V314/rig.json",
+      "animation": "reports/V314/animation.json",
+      "cloth": "reports/V314/cloth.json",
+      "engine": "reports/V314/engine.json"
+    },
+    "V414": {
+      "anatomy": "reports/V414/anatomy.json",
+      "geometry": "reports/V414/geometry.json",
+      "rig": "reports/V414/rig.json",
+      "animation": "reports/V414/animation.json",
+      "cloth": "reports/V414/cloth.json",
+      "engine": "reports/V414/engine.json"
     }
   }
 }

@@ -1,0 +1,13 @@
+{
+  "id": "V114",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "dbeb271880e96c82a26ee61a39ea4b2ac713aca944eb7e2c3ae4120e4d02d80d",
+  "evidence": {
+    "smoke": "V114.glb  52 bones  44 meshes  action_V114_lower_wings 26°, idle-loop 5° loop, run-loop 52° loop, turn 89°, walk-loop 40° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/V114.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}
