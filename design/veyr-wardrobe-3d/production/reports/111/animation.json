@@ -1,0 +1,60 @@
+{
+  "id": "111",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "d7bd39acd164f85bbda4b3b41831ae5981c176d2142a388aa7b48024f30022b6",
+  "evidence": {
+    "clips": {
+      "action_111_ascent": {
+        "seconds": 2.133,
+        "deform_m": 0.4541,
+        "shift_m": 0.6157
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0767,
+        "shift_m": 0.122
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4914,
+        "shift_m": 0.6491
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.165,
+        "shift_m": 0.6042,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.3667,
+        "shift_m": 0.4549
+      }
+    },
+    "action": "action_111_ascent",
+    "frame": 32,
+    "lowest_sole_m": {
+      "idle-loop": [
+        -0.0,
+        0.0
+      ],
+      "walk-loop": [
+        -0.0,
+        0.0
+      ],
+      "run-loop": [
+        -0.0,
+        0.0111
+      ],
+      "turn": [
+        -0.0,
+        0.0
+      ],
+      "action_111_ascent": [
+        -0.0,
+        0.0
+      ]
+    }
+  }
+}

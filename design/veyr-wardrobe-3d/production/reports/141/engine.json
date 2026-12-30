@@ -1,0 +1,13 @@
+{
+  "id": "141",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "0d59ef592c8fb4c80ff93141da81689bb3541426ef62f3cd4609b1055bbf813c",
+  "evidence": {
+    "smoke": "141.glb  47 bones  24 meshes  action_141_reap 78°, idle-loop 10° loop, run-loop 64° loop, turn 90°, walk-loop 38° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/141.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

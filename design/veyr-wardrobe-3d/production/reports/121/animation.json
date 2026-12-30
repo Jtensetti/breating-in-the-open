@@ -1,0 +1,60 @@
+{
+  "id": "121",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "0288cba1cb6445a7c457ae94d63764d0704deb01c14a688713b985431c534f7d",
+  "evidence": {
+    "clips": {
+      "action_121_mounted_dance": {
+        "seconds": 2.133,
+        "deform_m": 1.4227,
+        "shift_m": 1.6717
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.1306,
+        "shift_m": 0.2338
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.5038,
+        "shift_m": 0.6574
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1848,
+        "shift_m": 0.6684,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.3308,
+        "shift_m": 0.4602
+      }
+    },
+    "action": "action_121_mounted_dance",
+    "frame": 9,
+    "lowest_sole_m": {
+      "idle-loop": [
+        -0.0,
+        0.0
+      ],
+      "walk-loop": [
+        -0.0,
+        0.0
+      ],
+      "run-loop": [
+        -0.0,
+        0.0113
+      ],
+      "turn": [
+        -0.0,
+        0.0
+      ],
+      "action_121_mounted_dance": [
+        -0.0,
+        0.0656
+      ]
+    }
+  }
+}

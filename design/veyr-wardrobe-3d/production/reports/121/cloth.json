@@ -1,0 +1,25 @@
+{
+  "id": "121",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "0288cba1cb6445a7c457ae94d63764d0704deb01c14a688713b985431c534f7d",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/121.json",
+    "pairs": [
+      "long ear / Flax hat",
+      "long ear / Rust ribbons",
+      "long ear / Ribbon knot",
+      "Rust ribbons / Shoulders and continuous sleeves",
+      "Rust ribbons / hand",
+      "Rust ribbons / dance coat",
+      "dance coat / shoe",
+      "dance coat / Joined seat and folded trousers",
+      "dance coat / hand",
+      "Left shoe / Right shoe",
+      "hip cord / hand"
+    ],
+    "notes": "willow-women-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}
