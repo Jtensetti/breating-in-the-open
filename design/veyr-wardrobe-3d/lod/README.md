@@ -26,6 +26,8 @@ Distance meshes are separate from the individual high-detail Blender studies and
 | [223 · At the Well](223.md) | 17,037 | 4,652 | 898 | [Acceptance](../production/lod/223.json) |
 | [231 · The Jam Maker](231.md) | 15,859 | 4,977 | 897 | [Acceptance](../production/lod/231.json) |
 | [232 · At the Apple Scales](232.md) | 15,627 | 4,440 | 887 | [Acceptance](../production/lod/232.json) |
+| [233 · Market Day](233.md) | 17,193 | 4,902 | 900 | [Acceptance](../production/lod/233.json) |
+| [241 · The Ferry Bailiff](241.md) | 17,165 | 4,966 | 890 | [Acceptance](../production/lod/241.json) |
 | [V121 · Signal Light Operator](V121.md) | 16,993 | 4,606 | 883 | [Acceptance](../production/lod/V121.json) |
 
 The per-plate pages document the actual fitted geometry, authoring source, visually reviewed render, projection comparison, five imported animation clips, checksums and measured engine checks. The [standalone Godot preview](preview_lod.gd) implements hysteresis and animation-time continuity; the [nine-character preview reset regression](evidence/preview-reset-regression.json) checks clip selection and 16 switches per character. Headless checks do not establish rendered crowd performance. Live collision-aware secondary motion, physical response and mixed-crowd profiling remain separate gates.

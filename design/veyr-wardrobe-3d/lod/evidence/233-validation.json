@@ -1,0 +1,162 @@
+{
+  "id": "233",
+  "tools": {
+    "godot": "4.8.stable.official.6b1d9928d",
+    "blender_review": "5.3.1"
+  },
+  "tiers": {
+    "10m": {
+      "sha256": "20ae192b79a9854149ac498b66a5c136a8820a2ec54a89baae42f86ac568b89c",
+      "bytes": 2211064,
+      "triangles": 17193,
+      "vertices": 28829,
+      "surfaces": 49,
+      "materials": 2,
+      "joints": 36,
+      "clips": [
+        "action_233_thread",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "animation_samples_identical": true,
+      "zero_uv_area_triangles": 0,
+      "out_of_bounds_uvs": 0,
+      "maximum_weight_sum_error": 6.925256457179785e-08,
+      "maximum_influences": 3,
+      "named_joint_palette_equal": true,
+      "joint_hierarchy_equal": true,
+      "clip_duration_max_error_s": 0.0,
+      "all_primitives_have_uvs": true
+    },
+    "40m": {
+      "sha256": "ada1cb3b416560da01191557e8697cc45f1854337bc1bf58495d7ebda862c1c9",
+      "bytes": 738064,
+      "triangles": 4902,
+      "vertices": 7899,
+      "surfaces": 2,
+      "materials": 2,
+      "joints": 36,
+      "clips": [
+        "action_233_thread",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "animation_samples_identical": true,
+      "zero_uv_area_triangles": 0,
+      "out_of_bounds_uvs": 0,
+      "maximum_weight_sum_error": 8.42846930027008e-08,
+      "maximum_influences": 4,
+      "named_joint_palette_equal": true,
+      "joint_hierarchy_equal": true,
+      "clip_duration_max_error_s": 0.0,
+      "all_primitives_have_uvs": true,
+      "godot_smoke": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\n233.glb  36 bones  1 meshes  action_233_thread 114\u00b0, idle-loop 12\u00b0 loop, run-loop 51\u00b0 loop, turn 90\u00b0, walk-loop 38\u00b0 loop\nChecked 1 files. Failures: 0",
+      "python_validator": {
+        "plate": "233",
+        "file": "lod/40m/233.glb",
+        "errors": [],
+        "warnings": [],
+        "joints": 36,
+        "weighted_joints": 32,
+        "meshes": 1,
+        "vertices": 7899,
+        "clips": {
+          "action_233_thread": {
+            "seconds": 2.133,
+            "deform_m": 0.2313,
+            "shift_m": 0.273
+          },
+          "idle-loop": {
+            "seconds": 2.4,
+            "deform_m": 0.0333,
+            "shift_m": 0.039
+          },
+          "run-loop": {
+            "seconds": 0.667,
+            "deform_m": 0.1045,
+            "shift_m": 0.108
+          },
+          "turn": {
+            "seconds": 1.2,
+            "deform_m": 0.0623,
+            "shift_m": 0.3108,
+            "yaw_deg": 90.0
+          },
+          "walk-loop": {
+            "seconds": 1.0,
+            "deform_m": 0.0733,
+            "shift_m": 0.0734
+          }
+        }
+      }
+    },
+    "120m": {
+      "sha256": "7335781a6d2e27cc4c075ecec3c31fae0860bab45ed31ce3901bd20500a21315",
+      "bytes": 294276,
+      "triangles": 900,
+      "vertices": 1364,
+      "surfaces": 1,
+      "materials": 1,
+      "joints": 36,
+      "clips": [
+        "action_233_thread",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "animation_samples_identical": true,
+      "zero_uv_area_triangles": 0,
+      "out_of_bounds_uvs": 0,
+      "maximum_weight_sum_error": 4.9476511776447296e-08,
+      "maximum_influences": 4,
+      "named_joint_palette_equal": true,
+      "joint_hierarchy_equal": true,
+      "clip_duration_max_error_s": 0.0,
+      "all_primitives_have_uvs": true,
+      "godot_smoke": "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org\n\n233.glb  36 bones  1 meshes  action_233_thread 114\u00b0, idle-loop 12\u00b0 loop, run-loop 51\u00b0 loop, turn 90\u00b0, walk-loop 38\u00b0 loop\nChecked 1 files. Failures: 0",
+      "python_validator": {
+        "plate": "233",
+        "file": "lod/120m/233.glb",
+        "errors": [],
+        "warnings": [],
+        "joints": 36,
+        "weighted_joints": 31,
+        "meshes": 1,
+        "vertices": 1364,
+        "clips": {
+          "action_233_thread": {
+            "seconds": 2.133,
+            "deform_m": 0.2189,
+            "shift_m": 0.2576
+          },
+          "idle-loop": {
+            "seconds": 2.4,
+            "deform_m": 0.0333,
+            "shift_m": 0.0369
+          },
+          "run-loop": {
+            "seconds": 0.667,
+            "deform_m": 0.0972,
+            "shift_m": 0.1087
+          },
+          "turn": {
+            "seconds": 1.2,
+            "deform_m": 0.0678,
+            "shift_m": 0.3086,
+            "yaw_deg": 90.0
+          },
+          "walk-loop": {
+            "seconds": 1.0,
+            "deform_m": 0.0744,
+            "shift_m": 0.0771
+          }
+        }
+      }
+    }
+  }
+}

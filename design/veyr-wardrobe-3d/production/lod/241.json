@@ -1,0 +1,32 @@
+{
+  "id": "241",
+  "close_sha256": "d060a6bc9986eda652e38632a4fed81b83b1bf421828c6ee4a2d6626ba8ec497",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "23f1ebe9069617c348e3df79e5e831fb6c0f57dcaddfb6e94f13ed730a1cfb9a",
+      "triangles": 4966,
+      "bytes": 805136
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "24b2513a2bd69b570fe994f5bcd0ebde26d3962df06341589fd3a1d9f90c7819",
+      "triangles": 890,
+      "bytes": 348276
+    }
+  },
+  "validation": "lod/evidence/241-validation.json",
+  "silhouette": "lod/evidence/241-silhouettes.json",
+  "render": "lod/evidence/241-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/241-motion.json",
+  "switch_measurements": "lod/evidence/241-switch.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone individually redrafted adult Merefolk Knytling court distance meshes, high collar, split navy coat, royal half cape with gold edging, five ceremonial fastenings and visible tail. 227 sampled frames per tier across five baked clips, all four selected triangle overlap pairs clear. Jaw and overhead signal checks pass, 16 Godot switches, exact clip channels. At enlarged far view, scutes and individual damask disappear and some lower fastenings are occluded. No continuous whole-body, live collision or crowd verification claim.",
+  "evidence_sha256": {
+    "lod/evidence/241-validation.json": "74db134234f16f6f75620ecffccc7917f700308350c85d8e078bd7a1716de8ef",
+    "lod/evidence/241-silhouettes.json": "4ef0703ede09cc9b8cb29a36a3775c6ebe96855bb135582b2b763a2b16adb66b",
+    "lod/evidence/241-silhouettes.jpg": "7f5ac7d0a491f553b590628f61dfcdfb3fdf18cbf9a379fde9c380db8457c0da",
+    "lod/evidence/241-motion.json": "c9fec99fa2f4ebd75853813ce4237b18b8430525ee5be45749034222058142ce",
+    "lod/evidence/241-switch.json": "a48ef79f95321c18dcc36d92beffec785f5575d8df2e06a76327b45a72a29c16"
+  }
+}
