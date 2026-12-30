@@ -102,6 +102,11 @@ class Buyer(Horn):
                 if name=='Cross wrap':
                     p.y*=1+.60*ease((445-p.z)/74)
                     p.x*=1+.10*ease((448-p.z)/74)
+                if name=='Sash':
+                    # Rear pleats rise behind the sash. Keep its lower folds outside the wrap.
+                    back=ease((p.y+14)/53)
+                    p.y+=back*13
+                    p.x*=1+.044*back
                 if name=='Brocade':
                     p.x*=.93
                 if name.endswith(' arm'):

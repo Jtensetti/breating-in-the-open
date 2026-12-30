@@ -9,7 +9,7 @@ The buyer has acquired five houses. Each seal has its own grip on the belt and i
 ## What changed from the study
 
 - The [motion build](../src/finish_v421.py) opens a copy of the saved figure. It narrows the inner folds of the trousers, moves the elbow and hand pivots forward and shortens the upper arm mesh hidden inside the sleeve. The right hand has a channel between the wrap and the silk.
-- On the first run the cloth crossed the advancing knee and the right forearm caught the long panel. The lower wrap now flares below the seals. The leg weights fade into the seat earlier and the stride fits the shortened hem. The west panel hangs farther out and higher than in the drawing. This costs some of the dragging silhouette at rest.
+- On the first run the cloth crossed the advancing knee and the right forearm caught the long panel. The lower wrap now flares below the seals. The leg weights fade into the seat earlier and the stride fits the shortened hem. The west panel hangs farther out and higher than in the drawing. A second fitting pushed the rear of the wrap clear of the trouser gathers after two ivory patches showed through in the procession. This costs some of the dragging silhouette at rest.
 - The near model has 14,287 triangles, down from 62,760. It retains one opaque material and per-corner colour. Reduction thins the embroidery. Each metal tablet is rigid, the mask follows the head, and the panel blends across three bones. The 46 joints include paired hand and foot sockets. Of these joints, 26 carry vertex weights.
 - Five damped pendulums with different effective lengths and three linked silk springs respond to a periodic driver. The integrator runs at 120 Hz, settles for twelve cycles and samples the last cycle at 30 Hz. Angular stops limit inward travel. The GLB carries baked keys. Do not apply a second live driver to these channels during playback.
 
@@ -17,7 +17,7 @@ The buyer has acquired five houses. Each seal has its own grip on the belt and i
 
 | Clip | Frames including endpoints | Lowest panel point (mm) | Minimum lateral gap (mm) | Highest lower sole (mm) |
 | --- | ---: | ---: | ---: | ---: |
-| Idle | 73 | 72.047 | 254.270 | 0 |
+| Idle | 73 | 72.048 | 254.271 | 0 |
 | Walk | 31 | 47.389 | 254.108 | 0 |
 | Run | 21 | 39.615 | 253.375 | 6.164 |
 | Turn | 37 | 65.860 | 254.804 | 0 |
