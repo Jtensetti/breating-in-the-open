@@ -1,24 +1,28 @@
 # Production register
 
-**123 of 213** base models verified · **67** rigged · **67** passed all motion and engine checks
+**127 of 213** base models verified · **67** rigged · **67** passed all motion and engine checks
 
-[Procedure](README.md) · [Physics and materials](../MECHANICS.md) · [Couriers, weavers and hosts in motion](fox-womenswear-motion.md) · [Hornfolk women in motion](horn-women-motion.md) · [Hornfolk women variations](horn-women.md) · [Elven town clothes in motion](elf-town-motion.md) · [Elven town clothes](elf-town.md) · [Willowmere women in motion](elf-women-motion.md) · [Elven women variations](elf-women.md) · [Hornfolk men in motion](horn-men-motion.md) · [Hornfolk men variations](horn-men.md) · [Foxfolk women variations](fox-womenswear.md) · [Bearfolk men variations in motion](bear-variations-motion.md) · [Bearfolk men variations](bear-variations.md) · [Bearfolk women in motion](bear-dress-motion.md) · [Bearfolk women variations](bear-dress.md) · [Foxfolk women in motion](fox-women-motion.md) · [Foxfolk men](fox-men.md) · [Foxfolk variations](fox-variations.md) · [Bearfolk children in motion](bear-cub-motion.md) · [Bearfolk children](bear-cubs.md) · [Bearfolk women in motion](bear-women-motion.md) · [Bearfolk men](bear-men.md) · [Dust Rider](V207-motion.md) · [Cold store worker](V108-motion.md) · [Bearfolk motions](bear-motion.md) · [Elven children](elf-children.md) · [Fox cubs in motion](cub-motion.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Lift mechanic in motion](V110-motion.md) · [Harbour children in motion](quay-motion.md) · [Harbour children](harbour-children.md) · [Rider, founder and singer](rider-founder-singer.md) · [From the stable to the shaft](stable-to-shaft.md) · [Winter and water](winter-and-water.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
+[Procedure](README.md) · [Physics and materials](../MECHANICS.md) · [Couriers, weavers and hosts in motion](fox-womenswear-motion.md) · [Hornfolk women in motion](horn-women-motion.md) · [Hornfolk women variations](horn-women.md) · [Elven town clothes in motion](elf-town-motion.md) · [Elven town clothes](elf-town.md) · [Willowmere women in motion](elf-women-motion.md) · [Elven women variations](elf-women.md) · [Hornfolk men in motion](horn-men-motion.md) · [Hornfolk men variations](horn-men.md) · [Foxfolk women variations](fox-womenswear.md) · [Bearfolk men variations in motion](bear-variations-motion.md) · [Bearfolk men variations](bear-variations.md) · [Bearfolk women in motion](bear-dress-motion.md) · [Bearfolk women variations](bear-dress.md) · [Foxfolk women in motion](fox-women-motion.md) · [Foxfolk men](fox-men.md) · [Foxfolk variations](fox-variations.md) · [Bearfolk children in motion](bear-cub-motion.md) · [Bearfolk children](bear-cubs.md) · [Bearfolk women in motion](bear-women-motion.md) · [Bearfolk men](bear-men.md) · [Dust Rider](V207-motion.md) · [Cold store worker](V108-motion.md) · [Bearfolk motions](bear-motion.md) · [Elven children](elf-children.md) · [Fox cubs in motion](cub-motion.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Orchard children](orchard-children.md) · [Lift mechanic in motion](V110-motion.md) · [Harbour children in motion](quay-motion.md) · [Harbour children](harbour-children.md) · [Rider, founder and singer](rider-founder-singer.md) · [From the stable to the shaft](stable-to-shaft.md) · [Winter and water](winter-and-water.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
 
 | Faction | Verified bases | Total plates | Finished |
 | --- | ---: | ---: | ---: |
-| Skeld Watch | 32 | 56 | 19 |
-| Stormkin | 30 | 51 | 16 |
-| Hearthbound | 31 | 53 | 16 |
-| Merefolk | 30 | 53 | 16 |
+| Skeld Watch | 33 | 56 | 19 |
+| Stormkin | 31 | 51 | 16 |
+| Hearthbound | 32 | 53 | 16 |
+| Merefolk | 31 | 53 | 16 |
 
 ## Next group
 
-[313 · On Frosty Ground](../../veyr-wardrobe/plates/313.md) · [323 · Along the Herding Path](../../veyr-wardrobe/plates/323.md) · [333 · On the Way to the Harvest Festival](../../veyr-wardrobe/plates/333.md) · [343 · First Spring Rain](../../veyr-wardrobe/plates/343.md)
+[413 · On the Way to School](../../veyr-wardrobe/plates/413.md) · [423 · The First Riding Lesson](../../veyr-wardrobe/plates/423.md) · [433 · Baking Day in Old Kettle](../../veyr-wardrobe/plates/433.md) · [443 · On the Canal Bridge](../../veyr-wardrobe/plates/443.md)
 
 ## Verified models
 
 | Design | People | Faction | Files | Triangles | Finished stages |
 | --- | --- | --- | --- | ---: | --- |
+| [343 · First Spring Rain](../../veyr-wardrobe/plates/343.md) | Wingfolk | Merefolk | [Blender](../blend/343.blend) · [GLB](../glb/343.glb) · [Views](../renders/343.png) | 80,624 | base done |
+| [333 · On the Way to the Harvest Festival](../../veyr-wardrobe/plates/333.md) | Wingfolk | Hearthbound | [Blender](../blend/333.blend) · [GLB](../glb/333.glb) · [Views](../renders/333.png) | 84,904 | base done |
+| [323 · Along the Herding Path](../../veyr-wardrobe/plates/323.md) | Wingfolk | Stormkin | [Blender](../blend/323.blend) · [GLB](../glb/323.glb) · [Views](../renders/323.png) | 60,326 | base done |
+| [313 · On Frosty Ground](../../veyr-wardrobe/plates/313.md) | Wingfolk | Skeld Watch | [Blender](../blend/313.blend) · [GLB](../glb/313.glb) · [Views](../renders/313.png) | 84,642 | base done |
 | [V413 · The Wine Importer at the Baths](../../veyr-wardrobe/plates/V413.md) | Hornfolk | Merefolk | [Blender](../blend/V413.blend) · [GLB](../glb/V413.glb) · [Views](../renders/V413.png) | 17,758 | verified · [Animation](../rigged/V413.glb) · [Poses](poses/V413.png) · [Checks](rigs/V413.json) |
 | [V313 · The Wrestler Before Roll Call](../../veyr-wardrobe/plates/V313.md) | Hornfolk | Hearthbound | [Blender](../blend/V313.blend) · [GLB](../glb/V313.glb) · [Views](../renders/V313.png) | 17,578 | verified · [Animation](../rigged/V313.glb) · [Poses](poses/V313.png) · [Checks](rigs/V313.json) |
 | [V213 · The Bareback Rider](../../veyr-wardrobe/plates/V213.md) | Hornfolk | Stormkin | [Blender](../blend/V213.blend) · [GLB](../glb/V213.glb) · [Views](../renders/V213.png) | 17,584 | verified · [Animation](../rigged/V213.glb) · [Poses](poses/V213.png) · [Checks](rigs/V213.json) |
@@ -145,10 +149,6 @@
 
 ## Missing bases
 
-- [313 · On Frosty Ground](../../veyr-wardrobe/plates/313.md)
-- [323 · Along the Herding Path](../../veyr-wardrobe/plates/323.md)
-- [333 · On the Way to the Harvest Festival](../../veyr-wardrobe/plates/333.md)
-- [343 · First Spring Rain](../../veyr-wardrobe/plates/343.md)
 - [413 · On the Way to School](../../veyr-wardrobe/plates/413.md)
 - [423 · The First Riding Lesson](../../veyr-wardrobe/plates/423.md)
 - [433 · Baking Day in Old Kettle](../../veyr-wardrobe/plates/433.md)

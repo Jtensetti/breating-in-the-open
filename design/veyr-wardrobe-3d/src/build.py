@@ -21,6 +21,10 @@ def model(code):
     bpy.context.scene.collection.children.link(group)
     parts=form.finish(group)
     compact = code in {"213","223","233","243","113","123","133","143","712","722","732","742","812","822","832","842","V115","V215","V315","V415","813","823","833","843","S107","V107","V307","V407","V116","V216","V316","V416","S108","V208","V308","V408","V125","V225","V325","V425","V124","V224","V324","V424","V101","V201","V301","V401","V113","V213","V313","V413"}
+    if code in {"313","323","333","343"}:
+        # orchard_child models keep the two membrane opacities separate from the vertex-colour atlas.
+        from surface import prepare
+        prepare([o for o in parts if not o.name.endswith(" wing")])
     if compact:
         from surface import prepare
         prepare(parts)
