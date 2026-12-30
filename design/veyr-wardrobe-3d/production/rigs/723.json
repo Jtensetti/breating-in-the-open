@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "723",
+    "errors": [],
+    "warnings": [],
+    "joints": 63,
+    "weighted_joints": 53,
+    "meshes": 21,
+    "vertices": 25129,
+    "clips": {
+      "action_723_highstep": {
+        "seconds": 2.133,
+        "deform_m": 0.3306,
+        "shift_m": 0.3455
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.036,
+        "shift_m": 0.0712
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.2337,
+        "shift_m": 0.2436
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1142,
+        "shift_m": 0.4131,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1749,
+        "shift_m": 0.1743
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/723.png": "3cab7d7798841fd65b7e29ad817382237ccde65a96d3111f35a618a2797fc96d",
+    "production/poses/723.json": "c67035d80fc140b5ff20273b518c7e5ea8659d4829aeca0a8fad61ea29c78e05",
+    "rigged/723.glb": "40fbdefb5f348b00333304b789cf80fc7d9fedfcb3efe59400547e42bd256b5f"
+  },
+  "godot": "723.glb  63 bones  21 meshes  action_723_highstep 80°, idle-loop 7° loop, run-loop 49° loop, turn 90°, walk-loop 26° loop"
+}

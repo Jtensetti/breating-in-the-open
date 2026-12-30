@@ -57,3 +57,11 @@ Start finishing each reviewed group while work on other bases continues. Preserv
 The register has a `plate_status` entry for every atlas ID. **Missing** means there is no checked base. **Base done** means the static study passed. **Rigged** means a separate export has passed the Python and Godot checks with pose evidence available. A rig can still have fit or playback defects. **Verified** requires the final reviewed stages, including visual and engine acceptance. Counts of bases and rigs are cumulative.
 
 Use `python3 production/register_rig.py 712` after rendering actual exported clips. This checks an isolated copy with both tools and records hashes for the tested file, measurements and pose sheet. Run `python3 production/run.py verify 712` to refresh both registers. A full audit requires all registered files and reruns the rig checks. For the final roster gate also run `python3 src/validate_rig.py rigged --catalog ../veyr-wardrobe/catalog.json` and inspect all poses.
+
+### Ground contact across the entire mesh
+
+[Ground measurements](ground.json) cover the first 25 reviewed GLBs. [The sampler](../src/check_ground.py) re-imports the clips in Blender, evaluates all bound meshes at every other frame plus each endpoint and records the lowest point of each clip in millimetres. This includes shoes, brush tips, hems and rigid fittings. A negative value means a vertex fell below the studio floor. An airborne frame can have a positive minimum. The lowest sample alone cannot prove foot planting or exclude sliding.
+
+```sh
+blender -t 1 -b --factory-startup --disable-autoexec --python-exit-code 1 -P src/check_ground.py -- --json /tmp/wardrobe-ground.json
+```

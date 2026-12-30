@@ -1,15 +1,15 @@
 # Production register
 
-**87 of 213** base models verified · **21** rigged · **21** passed all motion and engine checks
+**87 of 213** base models verified · **25** rigged · **25** passed all motion and engine checks
 
-[Procedure](README.md) · [Physics and materials](../MECHANICS.md) · [Foxfolk women in motion](fox-women-motion.md) · [Foxfolk men](fox-men.md) · [Foxfolk variations](fox-variations.md) · [Bearfolk men](bear-men.md) · [Cold store worker](V108-motion.md) · [Bearfolk motions](bear-motion.md) · [Elven children](elf-children.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Rider, founder and singer](rider-founder-singer.md) · [From the stable to the shaft](stable-to-shaft.md) · [Winter and water](winter-and-water.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
+[Procedure](README.md) · [Physics and materials](../MECHANICS.md) · [Foxfolk women in motion](fox-women-motion.md) · [Foxfolk men](fox-men.md) · [Foxfolk variations](fox-variations.md) · [Bearfolk men](bear-men.md) · [Cold store worker](V108-motion.md) · [Bearfolk motions](bear-motion.md) · [Elven children](elf-children.md) · [Fox cubs in motion](cub-motion.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Rider, founder and singer](rider-founder-singer.md) · [From the stable to the shaft](stable-to-shaft.md) · [Winter and water](winter-and-water.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
 
 | Faction | Verified bases | Total plates | Finished |
 | --- | ---: | ---: | ---: |
-| Skeld Watch | 22 | 56 | 6 |
-| Stormkin | 22 | 51 | 5 |
-| Hearthbound | 22 | 53 | 5 |
-| Merefolk | 21 | 53 | 5 |
+| Skeld Watch | 22 | 56 | 7 |
+| Stormkin | 22 | 51 | 6 |
+| Hearthbound | 22 | 53 | 6 |
+| Merefolk | 21 | 53 | 6 |
 
 ## Next group
 
@@ -86,10 +86,10 @@
 | [331 · The Pollen Festival](../../veyr-wardrobe/plates/331.md) | Wingfolk | Hearthbound | [Blender](../blend/331.blend) · [GLB](../glb/331.glb) · [Views](../renders/331.png) | 120,840 | base done |
 | [321 · Above the Herd](../../veyr-wardrobe/plates/321.md) | Wingfolk | Stormkin | [Blender](../blend/321.blend) · [GLB](../glb/321.glb) · [Views](../renders/321.png) | 112,154 | base done |
 | [311 · In the Rope Workshop](../../veyr-wardrobe/plates/311.md) | Wingfolk | Skeld Watch | [Blender](../blend/311.blend) · [GLB](../glb/311.glb) · [Views](../renders/311.png) | 121,866 | base done |
-| [743 · The Wet Gangway](../../veyr-wardrobe/plates/743.md) | Foxfolk | Merefolk | [Blender](../blend/743.blend) · [GLB](../glb/743.glb) · [Views](../renders/743.png) | 86,210 | base done |
-| [733 · The Harvest Dance](../../veyr-wardrobe/plates/733.md) | Foxfolk | Hearthbound | [Blender](../blend/733.blend) · [GLB](../glb/733.glb) · [Views](../renders/733.png) | 118,712 | base done |
-| [723 · On the Way to the Paddock](../../veyr-wardrobe/plates/723.md) | Foxfolk | Stormkin | [Blender](../blend/723.blend) · [GLB](../glb/723.glb) · [Views](../renders/723.png) | 94,016 | base done |
-| [713 · In the First Snowdrift](../../veyr-wardrobe/plates/713.md) | Foxfolk | Skeld Watch | [Blender](../blend/713.blend) · [GLB](../glb/713.glb) · [Views](../renders/713.png) | 90,158 | base done |
+| [743 · The Wet Gangway](../../veyr-wardrobe/plates/743.md) | Foxfolk | Merefolk | [Blender](../blend/743.blend) · [GLB](../glb/743.glb) · [Views](../renders/743.png) | 86,210 | verified · [Animation](../rigged/743.glb) · [Poses](poses/743.png) · [Checks](rigs/743.json) |
+| [733 · The Harvest Dance](../../veyr-wardrobe/plates/733.md) | Foxfolk | Hearthbound | [Blender](../blend/733.blend) · [GLB](../glb/733.glb) · [Views](../renders/733.png) | 118,712 | verified · [Animation](../rigged/733.glb) · [Poses](poses/733.png) · [Checks](rigs/733.json) |
+| [723 · On the Way to the Paddock](../../veyr-wardrobe/plates/723.md) | Foxfolk | Stormkin | [Blender](../blend/723.blend) · [GLB](../glb/723.glb) · [Views](../renders/723.png) | 94,016 | verified · [Animation](../rigged/723.glb) · [Poses](poses/723.png) · [Checks](rigs/723.json) |
+| [713 · In the First Snowdrift](../../veyr-wardrobe/plates/713.md) | Foxfolk | Skeld Watch | [Blender](../blend/713.blend) · [GLB](../glb/713.glb) · [Views](../renders/713.png) | 90,158 | verified · [Animation](../rigged/713.glb) · [Poses](poses/713.png) · [Checks](rigs/713.json) |
 | [241 · The Ferry Bailiff](../../veyr-wardrobe/plates/241.md) | Knytlings | Merefolk | [Blender](../blend/241.blend) · [GLB](../glb/241.glb) · [Views](../renders/241.png) | 87,022 | base done |
 | [231 · The Jam Maker](../../veyr-wardrobe/plates/231.md) | Knytlings | Hearthbound | [Blender](../blend/231.blend) · [GLB](../glb/231.glb) · [Views](../renders/231.png) | 120,592 | base done |
 | [221 · The Saddler](../../veyr-wardrobe/plates/221.md) | Knytlings | Stormkin | [Blender](../blend/221.blend) · [GLB](../glb/221.glb) · [Views](../renders/221.png) | 116,534 | base done |

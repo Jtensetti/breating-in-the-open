@@ -1,0 +1,60 @@
+{
+  "id": "723",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "40fbdefb5f348b00333304b789cf80fc7d9fedfcb3efe59400547e42bd256b5f",
+  "evidence": {
+    "clips": {
+      "action_723_highstep": {
+        "seconds": 2.133,
+        "deform_m": 0.3306,
+        "shift_m": 0.3455
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.036,
+        "shift_m": 0.0712
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.2337,
+        "shift_m": 0.2436
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1142,
+        "shift_m": 0.4131,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1749,
+        "shift_m": 0.1743
+      }
+    },
+    "action": "action_723_highstep",
+    "frame": 32,
+    "lowest_sole_m": {
+      "idle-loop": [
+        0.0,
+        0.0
+      ],
+      "walk-loop": [
+        -0.0,
+        0.0
+      ],
+      "run-loop": [
+        -0.0,
+        0.002
+      ],
+      "turn": [
+        0.0,
+        0.0
+      ],
+      "action_723_highstep": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}
