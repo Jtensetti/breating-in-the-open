@@ -1,0 +1,19 @@
+{
+  "id": "V121",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "f9f1c9f839a1cc9fcae50c0e43916c383847135e501c69ac4e0ba272371d5d37",
+  "evidence": {
+    "smoke": "V121.glb  34 bones  32 meshes  action_V121_switch_lead 113\u00b0, idle-loop 4\u00b0 loop, run-loop 23\u00b0 loop, turn 90\u00b0, walk-loop 14\u00b0 loop",
+    "version": "4.8-stable (official)",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/V121.json",
+    "cpu_skin_test": "poses/V121-godot.json",
+    "preview": {
+      "script": "src/preview_v121.gd",
+      "headless_smoke": "Five preview clips ready.",
+      "check_command": "godot --headless --script src/preview_v121.gd -- rigged/V121.glb --check"
+    },
+    "scope": "Godot 4.8 headless import and clip playback; independently sampled actual CPU skin transforms on left digits, left palm, lid and cowl. No GPU or game-client benchmarks."
+  }
+}

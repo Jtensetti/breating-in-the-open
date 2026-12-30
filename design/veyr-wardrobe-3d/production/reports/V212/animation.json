@@ -1,0 +1,90 @@
+{
+  "id": "V212",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "fa735cfbb9050a8a818858a13eed6c0eac49b99e42551cb5fcaaf6ea1ad78051",
+  "evidence": {
+    "clips": {
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0477,
+        "shift_m": 0.0537
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2583,
+        "shift_m": 0.2677
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.3842,
+        "shift_m": 0.3667
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.3551,
+        "shift_m": 0.8532,
+        "yaw_deg": 90.0
+      },
+      "action_V212_saddle": {
+        "seconds": 2.133,
+        "deform_m": 0.7967,
+        "shift_m": 0.9516
+      }
+    },
+    "action": "action_V212_saddle",
+    "action_ranges": {
+      "left_sole_mm": [
+        -0.058,
+        -0.054
+      ],
+      "right_sole_mm": [
+        -0.506,
+        -0.502
+      ],
+      "head_yaw_deg": [
+        -56.963,
+        56.963
+      ],
+      "left_thigh_rays_covered": [
+        6,
+        6
+      ],
+      "left_bead_min_gap_mm": [
+        31.761,
+        74.476
+      ],
+      "right_thigh_rays_covered": [
+        6,
+        6
+      ],
+      "right_bead_min_gap_mm": [
+        43.881,
+        63.285
+      ]
+    },
+    "samples": 227,
+    "lowest_sole_m": {
+      "idle-loop": [
+        -0.000502,
+        -0.000502
+      ],
+      "walk-loop": [
+        -0.000502,
+        -5.4e-05
+      ],
+      "run-loop": [
+        -0.000502,
+        -5.4e-05
+      ],
+      "turn": [
+        -0.000502,
+        -5.4e-05
+      ],
+      "action_V212_saddle": [
+        -0.000506,
+        -0.000502
+      ]
+    }
+  }
+}

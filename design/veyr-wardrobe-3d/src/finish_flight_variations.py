@@ -74,6 +74,15 @@ class Flight(Glade):
             bpy.context.view_layer.objects.active=o
             mod=o.modifiers.new('Reduced close fit','DECIMATE');mod.ratio=min(1.,target*scores[o]/total/len(o.data.loop_triangles));mod.use_collapse_triangulate=True
             bpy.ops.object.modifier_apply(modifier=mod.name);o.data.update()
+        if code=='V403':
+            # The upper seat stays underneath both the hip wrap and pleats;
+            # delete its unseen faces rather than let the sleeve reveal a
+            # hidden skin surface through the edge during the action pose.
+            import bmesh
+            seat=bpy.data.objects['Joined seat and folded trousers']
+            bm=bmesh.new();bm.from_mesh(seat.data)
+            hidden=[f for f in bm.faces if all((seat.matrix_world@v.co).z/self.unit>465 for v in f.verts)]
+            bmesh.ops.delete(bm,geom=hidden,context='FACES');bm.to_mesh(seat.data);bm.free();seat.data.update()
         self.springs={}
         Horn.__init__(self,code,root)
         self.rig.name=self.rig.data.name='Wingfolk';self.rig['lineage']='Wingfolk'

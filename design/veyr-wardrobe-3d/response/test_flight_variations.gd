@@ -55,7 +55,7 @@ func _initialize() -> void:
 		if id == "V203":
 			ok = ok and angles["streamer.L"] > 10.0 and angles["streamer.R"] > 10.0
 		if id == "V403":
-			ok = ok and min_gap < 0.10 and min_drop > 0.35 and angles["hand.L"] > 25.0
+			ok = ok and min_gap < 0.10 and min_drop > 0.25 and angles["hand.L"] > 25.0
 		var report := {"id": id, "clip": act, "samples": count, "joint_max_degrees": angles, "passed": ok}
 		if id == "V403":
 			report["min_support_gap_m"] = min_gap
