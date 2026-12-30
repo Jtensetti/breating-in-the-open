@@ -12,7 +12,7 @@ From Old Kettle, take the trail to The Bellfoundry. At the gate, turn along the 
 
 ### Extent and limits
 
-The coastal chart covers 8 × 8 km. Land fades into the ocean at a radius of 3,800 m. Sampling the surface once per 16 × 16 m square gives about 30.13 km² of land above sea level when viewed from above. Roughly 6.33 km² lies inside the old 1,450 m radius and 23.80 km² outside. This estimate includes mountains, skerries and hard-to-reach terrain. It excludes the sea, sky islands and The Underfold.
+This historical survey covers the 8 × 8 km home chart within the [current 800 × 800 km world](STAGE2_GEOGRAPHY.md). Land fades into the ocean at a radius of 3,800 m. Sampling the surface once per 16 × 16 m square gives about 30.13 km² of land above sea level when viewed from above. Roughly 6.33 km² lies inside the old 1,450 m radius and 23.80 km² outside. This estimate includes mountains, skerries and hard-to-reach terrain. It excludes the sea, sky islands and The Underfold.
 
 * [World generation](../karna/src/varld.rs) preserves surface heights out to 1,360 m, then blends the old coastline into the new terrain. A 65 × 65 height field from Kust, using seed 5729 and generator version 1, shapes the major landforms. Roads, outposts and local relief use world coordinates. The Underfold mirrors the outer coast too.
 * [Terrain workers](../klient/src/terrang.rs) build 128 m tiles around the player. The client can now load tiles beyond the former range of −13 to 12. Physics still uses 32 m chunks and a 2 m grid. The map, renderer and collision system share a height function. The client simplifies distant geometry.

@@ -6,7 +6,7 @@ Working decision, 28 December 2026. The stages govern what is prioritised in dev
 
 Lore starts with the first road. The [Still Accord](LORE.md) explains why a shepherd above the clouds, a sled crew in Skeld and a keeper below ground remember the same rescue. In stage 2 a traveller can walk up to the evidence, inspect it in any order and hear each witness. In stage 3 we ask how choices affect those people, including a companion who arrives later. In stage 4 we check whether the cloth catches the eye in fog and whether the witness can be recognised by movement and dress. In stage 5 the same story and its separate readers must survive an upgrade or a move to a private host.
 
-The nine milestones below set the finish line for stage 2. They require a playable first region with working physics, chemistry, encounters, inhabitants and stories across the three layers. The rest of the continent can keep growing. Completing every dungeon, raid and boss belongs to stage 3. We can work on later stages while the first region is still in review.
+The nine milestones below set the finish line for stage 2. They require a playable first region with working physics, chemistry, encounters, inhabitants and stories across the three layers. Further settlement and travel routes stay inside the shared [800 × 800 km world](WORLD.md#w-02--one-map-at-three-heights). Completing every dungeon, raid and boss belongs to stage 3. We can work on later stages while the first region is still in review.
 
 ## Stage 2 production order · 30 December 2026
 
@@ -14,7 +14,7 @@ Each pass covers all three layers of the playable world. Preserve existing journ
 
 | Pass | Work | Evidence before moving on |
 |---|---|---|
-| [2.1 Geography](STAGE2_GEOGRAPHY.md) | Block out the current continent, sky and underground. Reserve routes, beds and sites. | Inspect the live grey terrain. Check distinct profiles, joins, collision, buried saves and the existing journeys. |
+| [2.1 Geography](STAGE2_GEOGRAPHY.md) | Block out all 640,000 km² once across the three overlapping layers. Reserve routes, beds and sites. | Inspect the live grey terrain. Check distinct profiles, joins, collision, buried saves and the existing journeys. |
 | 2.2 Routes | Trace paths, roads, bridges, passes and landing approaches against the relief. | Walk and ride both ways. Test failure and recovery at a crossing. |
 | 2.3 Ground | Assign material, slope, grip and chemical response. | Compare footing, weather and tool interactions on rock, mud, sand and turf. |
 | 2.4 Water, snow and lava | Fill basins and follow the gradient. | Follow each stream from a visible source to a real outlet. Check banks, ice, snow and vents. |

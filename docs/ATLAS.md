@@ -4,9 +4,10 @@ Press **M** to open the map. Select a place on the chart or in the list to set a
 
 Drag with the left mouse button to pan. Scroll to zoom around the pointer, or use **−** and **+**. **My position** brings you back to your current layer. With the Map tab focused, press **Down** to return to the selected chart.
 
+- **World** covers the full 800 × 800 km square. Use its twenty outer bearings and Leth to plan long crossings. The surface silhouette stays in place. The outer labels and heights follow your layer when you open the chart. The smaller charts below give details of the original 8 × 8 km home area.
 - **Homelands** shows the routes between the villages, Leth and Old Survey. Solid rings mark sheltered ground. Dashes mark the war zone.
 - **Coast** shows the roads between the twelve harbours. Zoom in for the smaller settlements along each branch.
-- **Isles** shows possible crossings in The High Drift. Zoom in for the updraft arrows. Check the wind before leaving the edge. All 180 islands have names. Hover over one to check its height and the work done there.
+- **Isles** shows possible crossings in The High Drift. Zoom in for the updraft arrows. Check the wind before leaving the edge. All 180 home islands have names. Hover over one to check its height and the work done there.
 - **Depths** shows the sheltered air around the dock in The Underfold. Beyond the ring, pressure can seal hearts.
 
 ## Following a trade inland

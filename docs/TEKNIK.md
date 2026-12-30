@@ -1,6 +1,12 @@
 # Engineering a world without a fixed player cap
 
-## What an uncapped world means
+## World size and precision
+
+The [playable square](STAGE2_GEOGRAPHY.md) has a common XZ limit of ±400,000 m, measured from the centre. The 128 m terrain tiles and 32 m collision chunks are local to the camera and simulation. The 64 m server cells at the extreme addresses have indices ±6250. The ownership grid still groups distant cells at its edges, so test concurrent loads before estimating outer-region capacity.
+
+Near an edge, adjacent single-precision positions are 0.03125 m apart. Moving bodies retain the fractional XZ displacement from each step outside the home chart. This local correction resets on deserialisation and preserves the existing packet and character layouts. A fresh prediction may differ by one position step per axis. The square limits remove outward momentum while preserving motion parallel to the edge.
+
+## Player capacity
 
 - **Design.** No number in code, protocol or content sets a ceiling on the world's population. A server owner can set a limit for their own machine.
 - **The world as a whole.** Add processes and machines to accommodate more players.

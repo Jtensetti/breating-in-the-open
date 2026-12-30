@@ -22,6 +22,8 @@ Open water can bring real solitude. A distant sail, a shift in the current and a
 
 ## W-02 · One map at three heights
 
+**Veyr occupies one 800 × 800 km square.** X runs from −400 to +400 km west to east, Z from −400 to +400 km north to south. Its horizontal area is 640,000 km², including the seas. The Reach, the High Drift and the Underfold share each address. Count a square kilometre once even when it contains a summit, a floating island and a cavern. Some sky is empty.
+
 Every destination has a horizontal address. Each island has a fixed anchorage above the surface, a visible course if it drifts and a landmark below. Looking down should let you find that very valley again. Mountains correspond to deep shafts, lakes to dry halls or ridges. Any playable exception needs a visible geological or historical cause.
 
 | Layer | What draws you there | What can go wrong | The way back |
@@ -36,14 +38,14 @@ In The Underfold, players should be able to place lights at a distance, carry em
 
 ## W-03 · Distance, return routes and power
 
-**The Common** is the busiest area. Four homelands stretch from the plain towards the points of the compass. A cross-route links each pair of neighbours. Beyond them lie twelve great landscapes, four seas, then new coasts, inland territories and island groups as far as anyone chooses to travel. These first estimates need measuring on the test map. Preserve the choices that travel time creates even if the scale changes.
+**The Common** is the busiest area. Four homelands stretch from the plain towards the points of the compass. A cross-route links each pair of neighbours. Beyond them lie twelve great landscapes, four seas, distant coasts and inland territories. The [home chart](STAGE2_GEOGRAPHY.md) occupies the central 8 × 8 km at its established physical scale. The table preserves early travel estimates for comparison with the built routes. The current villages, roads and capitals keep their positions.
 
 | Area | Proposed extent in the game world | Rhythm of travel |
 |---|---|---|
 | The Common and Leth | About 4 km across | Short journeys between five contested positions. The neutral trading post lies on the south-east road out. |
 | Homelands | Capitals 5–9 km from the centre. Outer passes about 14 km away. | An evening stroll from the home village to the first trouble. Quick access to your own people from the first landing. |
 | Outer landscapes | From the passes to coasts that sometimes lie over 40 km from the centre | A day out in the game world can turn into an expedition with route choices, changes of mount and camps. |
-| Open sea routes | The design has no final sea | Named distant ports help navigation. Reaching one never sends the boat back to the start. |
+| Open sea routes | Inside the shared ±400 km bounds | Named distant ports help navigation. Reaching one never sends the boat back to the start. |
 
 **The Common** has two networks. The first is a wagon circuit where five Windspires govern control of the plain. The second is an older footpath through hedges, mills and orchards. A lone walker can cross the plain independently of the wagons. Exactly four regional Breath Pillars advance the world's story. Adding regions never changes the rule that control requires four of the five contested positions.
 
@@ -218,7 +220,7 @@ Local weather and time of day can determine when a route is fastest. A player ca
 
 ## W-11 · Beyond the charted coasts
 
-**Travellers must always be able to continue.** A finite computer can keep only part of the world active. When this requirement was written, the [terrain code](../karna/src/varld.rs) set `VARLD_R` to 1,450 metres and tapered the terrain at the edge. The [map](../spel/skript/karta.gd) covered 3,000 metres. The current coastal build extends those limits as described in [Long journeys](STAGE2_DISTANCE.md). A larger radius alone leaves long-distance precision, variety, route choice, storage and finding the way home unresolved.
+**Every outer journey needs a return route.** The [terrain](../karna/src/varld.rs) uses a square boundary on all three layers. The original 1,450 m home radius and 3,800 m coastal radius still locate the established journeys. The outer world reaches 400 km on each axis, including its corners. At a boundary a traveller can turn or continue along it. Do not wrap them to the opposite side or move them to the centre. See the [current survey](STAGE2_GEOGRAPHY.md) and [earlier coastal measurements](STAGE2_DISTANCE.md).
 
 1. **Geography before decoration.** Form drainage basins, ranges, coastlines, weather and connected roads before placing individual houses and plants. Neighbours compute the same crossing from a shared boundary address. Give settlements two ways onwards, at least one usable with local equipment. A hidden dead end inside a district is fine.
 2. **A memory for each district.** Pick a former industry, the trace it left, a present livelihood and a difficulty arising from both. Old dye baths might leave blue stones and leaking pigment near today's mussel farms. Give the village a trade, a counterpart in a neighbouring district and a visual trait someone could use in directions. Recolouring the same buildings is insufficient.
@@ -236,7 +238,7 @@ These tests are planned for later development. With consent, collect travel trac
 |---|---|
 | First edge | Give five new players ten minutes each without a waypoint marker. At least four must choose a detour on their own and then point out two new destinations. Ask what sparked their curiosity. |
 | Three-dimensional navigation | At three distinct places, players should be able to predict a route at another height. Test landing, ascent, descent and a cycle change with someone still below. A blocked exit fails the test. |
-| Sustained travel | Travel in eight directions from the centre, across at least two seas and beyond the last charted routes. Repeat at negative coordinates and far from the origin. Log precision, loading spikes, active memory, file size, seams and interrupted routes. A single test route can never prove infinity. |
+| Sustained travel | Travel in eight directions from the centre, across at least two seas and beyond the last charted routes. Repeat at negative coordinates and far from the origin. Log precision, loading spikes, active memory, file size, seams and interrupted routes. Test turning, stopping and returning from each side and corner. |
 | Shared world | Two clients approach the same unknown island from different directions. Restart, move between processes and reverse the visit order on a copy of the same seed. Settlement, path, ground destination, items and shared change must match. Repeat offline on a self-hosted server. |
 | Variation | Send three groups independently far beyond the named ports. Ask each to describe three places without place names or colour words. If texture or enemy strength provides the main difference, revise the terrain, history or conflict. |
 | Population | Travel the same route alone and in a world with many active travellers. Measure waits, encounters and which jobs actually change the outcome. A ferry that needs another human online to depart breaks the ownership promise. |

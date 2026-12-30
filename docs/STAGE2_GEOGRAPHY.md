@@ -1,14 +1,28 @@
 # Stage 2.1 · The shape of Veyr
 
-30 December 2026 · Current playable extent, 8 km by 8 km. This pass covers The Reach, The High Drift and The Underfold inside that square. The distant coast studies in the design atlas remain expansion proposals. The sea continues past the survey boundary.
+30 December 2026 · The [world](WORLD.md#w-02--one-map-at-three-heights) is a single 800 × 800 km square. It includes the sea. Ground, sky islands and underground share the same 640,000 km² footprint. The home chart remains 8 × 8 km at its original scale.
+
+## The outer world
+
+The [Reach](../karna/src/varld/expanse/reach.rs) has four navigable channels. Follow the cold northern crossing to Candlewick Reach or turn east towards the benches above Pelican’s Table. South of Ovenbird Harbour, a fault cuts through volcanic rims. Beyond the Split Quay in the west the ground rolls into wooded country. The outer sites mark terrain for later construction. Harbour names describe planned landing sites.
+
+The [High Drift](../karna/src/varld/expanse/sky.rs) contains 1,468 outer islands along the crossings and inland spurs. The server and renderer share the rims, stepped crowns and cliff profiles. The 180 established home islands retain their identities, settlements and trade routes. The outer islands have geometry and collision. Their individual stories, transport and inhabitants remain to be built.
+
+The [Underfold](../karna/src/varld/expanse/deep.rs) has 16 outer sites and 20 graded connections. Four galleries leave the central area, cross under the sea and rise towards the ports. An outer circuit connects the far corners. Differences in the bedrock invert large surface features. A common address alone never creates a lift or shaft.
 
 ## Inspect the ground
 
-Choose **Terrain** on the title screen or press **F8**. Use **1 / 2 / 3** for ground, sky and underground. The arrow keys cycle through the 21, 180 and 18 viewpoints respectively. On the first screen, press **Left** to see the mouth of Split Shade. Fly with WASD, look with the mouse, climb with E, descend with Q and hold Shift for speed. Home returns to the selected point. H hides the caption. Esc restores the menu.
+Choose **Terrain** on the title screen or press **F8**. **Tab** switches between the home and world stops. In the outer world, use the arrows to choose one of 20 places. Press **1 / 2 / 3** to inspect ground, sky and underground at the same XZ. Try **The Cold Anvil**, **The Bellows** and **The Hammer Scar** at (−350, −340) km. Press **M** to point the camera at any location. Dots mark vertical comparisons. The ordinary **World** chart lets a traveller set a compass bearing.
+
+The home chart retains 21 ground, 180 sky and 18 underground views. Press **Left** at the first ground view to see Split Shade. Fly with WASD, look with the mouse, climb with E, descend with Q and hold Shift or Ctrl for speed. Home returns to the selected point. H hides the caption. Esc restores the menu.
 
 The camera uses the live terrain streamer, one neutral shader and separate visibility layers for ground, islands and cave floors. It hides water and scenery, so the bottom of Merrowen is visible. The viewer stays offline and has no player collision. Return to normal play to test walking, climbing, swimming and landing on the same geometry.
 
-## What to look for
+## Regional contrast
+
+At the 2 km sampling radius, Copper Basin varies by less than 4 m. Harp Spine varies by more than 55 m, and Larkwood by more than 20 m. The crater at the Ember Bowl rises above 80 m while its northern breach reaches below sea level. The local two-metre collision grid still governs footsteps. These differences are a baseline for road grades and drainage in the next passes.
+
+## Home chart landmarks
 
 | Place | Landform and test |
 |---|---|
@@ -20,7 +34,7 @@ The camera uses the live terrain streamer, one neutral shader and separate visib
 | The High Drift | Twelve outward chains and the inner group have different ridges, indentations and shelves. 162 islands changed. The surveyed initial islands and special approaches keep their profiles. |
 | The Underfold | Cross the ridge beneath the strait through one of twelve saddles. Each outer basin has two exits. Six additional hollows or shelves extend towards the interior. |
 
-The old ground datum remains available beneath the new relief. Cutting a ridge on the surface therefore leaves established underground floors in place. The four cut floors use the two-metre collision lattice even in distant tiles. Each rock roof uses the same dimensions for triangles, climbing, landing, sight and collision. The roof blocks are deliberately simple at this stage. Existing village, gate, road and landing locations remain in use.
+The old ground datum remains available beneath the new relief on the home chart. Cutting a ridge on the surface therefore leaves established underground floors in place. The four cut floors use the two-metre collision lattice even in distant tiles. Each rock roof uses the same dimensions for triangles, climbing, landing, sight and collision. The roof blocks are deliberately simple at this stage. Existing village, gate, road and landing locations remain in use.
 
 ## Checks
 
@@ -30,22 +44,36 @@ Run from the repository root with the project toolchain.
 cargo run --frozen -p karna --example geography
 cargo test --frozen -p karna -p server --lib --bins
 cargo test --frozen -p klient --lib
+cargo test --frozen -p server --test wayside expanse::
 cargo test --frozen -p server --bin server count_post_filter_population -- --ignored --nocapture
 python3 -B tools/textprov.py
 godot --headless --path spel res://prov/relief.tscn
+godot --headless --path spel res://prov/atlas.tscn
 ```
 
-The last command requires the matching client extension. The survey runs the real menu, changes layers, checks that geometry arrives, visits each camera transform and restores the original material and session state.
+The two Godot scenes require the matching client extension. The survey runs the real menu, changes layers, checks that geometry arrives, visits each camera transform and restores the original material and session state.
 
-The 16 m grid returned 250,000 samples per floor. The surface ranged from −20.57 to 125.33 m and the Underfold from −725.68 to −530.00 m. About 30.81 km² was above sea level. The largest connected group of samples occupied 29.53 km² and included the four homes, Leth and all twelve ports. This is a geometric estimate. Inland water and cliffs can still interrupt a walk. Separate movement tests cover the four causeways, coastal journeys, twelve return flights, cut floors and roof landings. The sky check sampled 63,360 points across all 180 islands.
+Across the whole square, one point at the centre of each 1 km cell gave 406,934 samples above sea level and 233,066 at or below it. The resulting 63.6% estimate includes inland basins above sea level. The surface sample ranged from −74.91 to 117.04 m and the Underfold from −758.28 to −471.39 m. Narrow features can fall between samples. These measurements do not establish walking distances or population density.
+
+On the home chart the 16 m grid returned 250,000 samples per floor. The surface ranged from −20.57 to 125.33 m and the Underfold from −725.68 to −530.00 m. About 30.81 km² was above sea level. The largest connected group of samples occupied 29.53 km² and included the four homes, Leth and all twelve ports. This is a geometric estimate. Inland water and cliffs can still interrupt a walk. Separate movement tests cover the four causeways, coastal journeys, twelve return flights, cut floors and roof landings. The sky check sampled 63,360 points across all 180 islands.
 
 The first run also caught two stale Graft Court checks. The orchard transect crossed a graded street. Its mirror on the opposite bank gives 14.66 m relief under the original limits. The barter test now checks the Graft Exchange explicitly as the 33rd counter.
 
 These checks cover the geography pass. Paths and crossings come next. At walking speed, review the approach to each narrow cut from both ends, particularly the sight line under Ice Window. Full visual sign-off and the remaining stage 2 outcomes stay open.
 
-## Mac test record
+## Shared world test record
 
-The geography pass is complete for the playable square at `6a7d1aec05e05978aec5c86997f8b343cccf5e15`. The local universal Mac test package has SHA-256 `bf9c6674b6f8ef51218976be686336efab367160595dde15831403cc13c8f5b4`. Its client, extension and server carry arm64 and x86_64 slices. The ad hoc signature and archive structure passed after unpacking. Playthroughs ran on Apple Silicon.
+Build `aa09b57081caa39f4fec4c7698c0c2328d0bc8e4` · macOS archive SHA-256 `9cdd5909c0148cb2e4555ae0b731234902b1491cc6e3e41745d3bef95f3680e7`. The client, extension and server include Apple Silicon and Intel code. The local signature and structure passed after unpacking. Runtime tests used Apple Silicon.
+
+* The regular Rust suites passed 196 core, 90 client and 163 server tests. Both optional population and ward checks passed. The English text check covered 798 labels.
+* All 13 Wayside checks passed against the packaged server. For the outer test a temporary save places the same traveller at (−350, −340) km before each leg. Walk four metres across a 32 m chunk boundary on each layer, stop, restart the server and compare the saved position. Travel to the region itself is outside this test.
+* The exported content and extension ran under Godot 4.8 headless. The survey loaded all three layers at (−350, +340) km, jumped to an arbitrary point, exercised the square limits and restored the menu. The atlas passed 12,382 checks and arrivals passed 2,970.
+* Fresh profiles from the ZIP passed all four starting journeys (39/39), movement and stamina (8/8), White Fleece (7/7) and the journal (22/22).
+* Graphical review of the running build, frame pacing on long crossings, and a continuous home-to-edge journey remain open. The terrain blockout establishes the extent for 2.2. Routes and landing access across the outer world still need work.
+
+## Earlier home chart test record
+
+The first 8 × 8 km home chart pass ran at `6a7d1aec05e05978aec5c86997f8b343cccf5e15`. The local universal Mac test package has SHA-256 `bf9c6674b6f8ef51218976be686336efab367160595dde15831403cc13c8f5b4`. Its client, extension and server carry arm64 and x86_64 slices. The ad hoc signature and archive structure passed after unpacking. Playthroughs ran on Apple Silicon.
 
 | Exercise | Result |
 |---|---|
