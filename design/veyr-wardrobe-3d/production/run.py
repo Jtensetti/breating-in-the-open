@@ -194,7 +194,39 @@ def main():
     if command not in ('verify','refresh'):return
     lines=['# Production register','',
            f'**{len(bases)} of {len(PLATE)}** base models verified · **{len(rigs)}** rigged · **{totals["engine"]}** passed all motion and engine checks',
-           '', '[Procedure](README.md) · [Physics and materials](../MECHANICS.md) · [Foxfolk women variations](fox-womenswear.md) · [Bearfolk men variations](bear-variations.md) · [Bearfolk women variations](bear-dress.md) · [Foxfolk women in motion](fox-women-motion.md) · [Foxfolk men](fox-men.md) · [Foxfolk variations](fox-variations.md) · [Bearfolk children in motion](bear-cub-motion.md) · [Bearfolk children](bear-cubs.md) · [Bearfolk men](bear-men.md) · [Cold store worker](V108-motion.md) · [Bearfolk motions](bear-motion.md) · [Elven children](elf-children.md) · [Fox cubs in motion](cub-motion.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Harbour children](harbour-children.md) · [Rider, founder and singer](rider-founder-singer.md) · [From the stable to the shaft](stable-to-shaft.md) · [Winter and water](winter-and-water.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)','',
+           '', '[Procedure](README.md) · '
+               '[Physics and materials](../MECHANICS.md) · '
+               '[Foxfolk women variations](fox-womenswear.md) · '
+               '[Bearfolk men variations](bear-variations.md) · '
+               '[Bearfolk women in motion](bear-dress-motion.md) · '
+               '[Bearfolk women variations](bear-dress.md) · '
+               '[Foxfolk women in motion](fox-women-motion.md) · '
+               '[Foxfolk men](fox-men.md) · '
+               '[Foxfolk variations](fox-variations.md) · '
+               '[Bearfolk children in motion](bear-cub-motion.md) · '
+               '[Bearfolk children](bear-cubs.md) · '
+               '[Bearfolk men](bear-men.md) · '
+               '[Cold store worker](V108-motion.md) · '
+               '[Bearfolk motions](bear-motion.md) · '
+               '[Elven children](elf-children.md) · '
+               '[Fox cubs in motion](cub-motion.md) · '
+               '[Fox cubs](fox-cubs.md) · '
+               '[Wingfolk](wingfolk.md) · '
+               '[Harbour children](harbour-children.md) · '
+               '[Rider, founder and singer](rider-founder-singer.md) · '
+               '[From the stable to the shaft](stable-to-shaft.md) · '
+               '[Winter and water](winter-and-water.md) · '
+               '[From the well to the ropewalk](well-to-ropewalk.md) · '
+               '[Harbour and sky](harbour-and-sky.md) · '
+               '[From Hushfell to Leth](hushfell-to-leth.md) · '
+               '[Forest guardians](forest-guardians.md) · '
+               '[Bearfolk](bearfolk.md) · '
+               '[Adult Foxfolk](foxfolk.md) · '
+               '[Birdfolk](birdfolk.md) · '
+               '[Hornfolk](hornfolk.md) · '
+               '[Shadowfolk](shadowfolk.md) · '
+               '[Measurements and checksums](status.json) · '
+               '[Finishing](HANDOFF.md)','',
            '| Faction | Verified bases | Total plates | Finished |','| --- | ---: | ---: | ---: |']
     for f in ('Skeld Watch','Stormkin','Hearthbound','Merefolk'):
         keys=[p['id'] for p in PLATES if p['faction']==f]

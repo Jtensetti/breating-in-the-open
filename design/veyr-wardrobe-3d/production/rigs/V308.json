@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V308",
+    "errors": [],
+    "warnings": [],
+    "joints": 45,
+    "weighted_joints": 37,
+    "meshes": 35,
+    "vertices": 17879,
+    "clips": {
+      "action_V308_train": {
+        "seconds": 2.133,
+        "deform_m": 0.8477,
+        "shift_m": 0.928
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.1,
+        "shift_m": 0.1243
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.3889,
+        "shift_m": 0.4545
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2579,
+        "shift_m": 0.8586,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.252,
+        "shift_m": 0.2607
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V308.png": "da3e602ae0d1ee4a5eb636ea86f3e0d21886bfa574176cdbb6503124006140e1",
+    "production/poses/V308.json": "707724408efcb8dea4dbeb715a8aaea6f3a836b72f9f3388582cc3ec0947ec0f",
+    "rigged/V308.glb": "175dcf7ce3f88917e0d41d6a5d6eeb2eb1468ec7838e65d598583edba92e1495"
+  },
+  "godot": "V308.glb  45 bones  35 meshes  action_V308_train 64°, idle-loop 8° loop, run-loop 36° loop, turn 90°, walk-loop 22° loop"
+}

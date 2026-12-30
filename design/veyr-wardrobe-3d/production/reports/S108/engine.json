@@ -1,0 +1,13 @@
+{
+  "id": "S108",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "b2ef14d2d88323b1a02150f7dbce3017808f0508bf7bd52ddfb7dd921af990d7",
+  "evidence": {
+    "smoke": "S108.glb  40 bones  39 meshes  action_S108_snow 82°, idle-loop 5° loop, run-loop 36° loop, turn 90°, walk-loop 22° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/S108.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

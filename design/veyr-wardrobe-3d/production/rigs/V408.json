@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V408",
+    "errors": [],
+    "warnings": [],
+    "joints": 44,
+    "weighted_joints": 36,
+    "meshes": 38,
+    "vertices": 18661,
+    "clips": {
+      "action_V408_bids": {
+        "seconds": 2.133,
+        "deform_m": 1.062,
+        "shift_m": 1.2141
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0848,
+        "shift_m": 0.1389
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4917,
+        "shift_m": 0.458
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2597,
+        "shift_m": 1.1686,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2743,
+        "shift_m": 0.2625
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V408.png": "d750c74ec2808853407d2f59bf55ff7a32b43149182023f9f838b59f708c5899",
+    "production/poses/V408.json": "904d529742b5996a9854bb86eeeb874e5e0647515b34cc7d44b80eac2b2c0997",
+    "rigged/V408.glb": "362846831f109be7ca535180b9d3e43f93b2c3147b78964aae91ca364f40e249"
+  },
+  "godot": "V408.glb  44 bones  38 meshes  action_V408_bids 94°, idle-loop 5° loop, run-loop 36° loop, turn 90°, walk-loop 22° loop"
+}

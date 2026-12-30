@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "S108",
+    "errors": [],
+    "warnings": [],
+    "joints": 40,
+    "weighted_joints": 32,
+    "meshes": 39,
+    "vertices": 18797,
+    "clips": {
+      "action_S108_snow": {
+        "seconds": 2.133,
+        "deform_m": 0.8351,
+        "shift_m": 1.3068
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0407,
+        "shift_m": 0.0616
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.3917,
+        "shift_m": 0.4649
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2462,
+        "shift_m": 0.9242,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2534,
+        "shift_m": 0.2667
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/S108.png": "603f907582fc008ed99d54a1fc48a4a5d9ebc038fbcac2a8c384b87c131222fd",
+    "production/poses/S108.json": "19f074d5098d00c407090bb39b0cafc4fe569a680b48223423318867aa475abd",
+    "rigged/S108.glb": "b2ef14d2d88323b1a02150f7dbce3017808f0508bf7bd52ddfb7dd921af990d7"
+  },
+  "godot": "S108.glb  40 bones  39 meshes  action_S108_snow 82°, idle-loop 5° loop, run-loop 36° loop, turn 90°, walk-loop 22° loop"
+}
