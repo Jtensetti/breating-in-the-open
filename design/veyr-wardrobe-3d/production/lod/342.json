@@ -1,0 +1,32 @@
+{
+  "id": "342",
+  "close_sha256": "1748811010770e82f3ba8294c37b90424ca6d0f4f3ed595b5cc34a92fb85a5ac",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "25ad6597467fc2a2e9b3c8b92e0fc78b7f0af1f89dbbd90db0d65979d1f2b853",
+      "triangles": 4205,
+      "bytes": 814084
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "da833ef79a0e65f9adb28978a96459284049ad2e861c407017800ef7c7f6549f",
+      "triangles": 884,
+      "bytes": 489680
+    }
+  },
+  "validation": "lod/evidence/342-validation.json",
+  "silhouette": "lod/evidence/342-silhouettes.json",
+  "render": "lod/evidence/342-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/342-motion.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "switch_measurements": "lod/evidence/342-switch.json",
+  "scope": "Standalone individually fitted adult Lyrhaven Wingfolk dock courier distance cuts, with fitted midnight coat bars, distinct leaf cape and knotted ochre sash, striped balloon trousers, four individually skinned amber membrane wings with exact decoded original RGBA. Seven enlarged pose/view samples, 28 geometric silhouettes, 42 selected contact pairs across 227 actual exported frames per tier (all zero overlaps), cape lift, socket, floor and wing-span measurements; exact 630 animation channels and 42 joints, actual Godot texture/material import and 16 switches. Far face, fingers, cloth and close stitch relief simplified; no whole-body continuous collision, live cloth or mixed crowd rendering performance claim.",
+  "evidence_sha256": {
+    "lod/evidence/342-validation.json": "4dec639ef84a58b2b55c2bfe37ecc107bf2a78543d66b372247bc3c6e5426137",
+    "lod/evidence/342-silhouettes.json": "978138796eb65a1b0795afe4e8c25f58b387c1572485cb8e434de045a8541cbb",
+    "lod/evidence/342-silhouettes.jpg": "4e6a4a9a9f9115bba0ea52d642c305c222f8e049f8a0a3ef4556a692ebc5aa7a",
+    "lod/evidence/342-motion.json": "44d339a2c0cf324f0b7a8b9c95936b54797401d07ca34992fdf9bcd782542340",
+    "lod/evidence/342-switch.json": "f3c8293ccc91ffaee6e2772e7eddce716139f3d07215b3e5ace4b5ee765604cd"
+  }
+}
