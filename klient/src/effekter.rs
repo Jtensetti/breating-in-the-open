@@ -153,13 +153,15 @@ impl Moln {
 
     /// Keep a full-strength shower below 100 active streaks and leave
     /// the remaining capacity for held tools and encounter effects.
-    pub fn shower(&mut self, origin: Vec3, wind: Vec3, rate: f32, dt: f32) {
+    pub fn shower(&mut self, origin: Vec3, wind: Vec3, rate: f32, dt: f32, exposed: impl Fn(Vec3) -> bool) {
         let available = (self.tak / 2).saturating_sub(self.p.len());
         let count = (rate * 160. * dt.min(0.1) + self.s.f()) as usize;
         for _ in 0..count.min(available) {
             let offset = self.sp(6.).with_y(self.s.mellan(4., 7.));
             let v = (wind * 0.18).with_y(-self.s.mellan(12., 16.));
-            self.ny(P { pos: origin + offset, fart: v, t: 0., liv: -offset.y/v.y,
+            let life = -offset.y / v.y;
+            if !exposed(origin + offset) || !exposed(origin + offset + v * life) { continue; }
+            self.ny(P { pos: origin + offset, fart: v, t: 0., liv: life,
                 r0: 0.090, r1: 0.055, farg: c(0xbadce9, 0.58), form: 9., lyft: 0.,
                 broms: 0., ljus: false });
         }
@@ -176,14 +178,19 @@ mod tests {
     fn showers_leave_room_for_tool_effects_and_stop_when_sheltered() {
         let mut pool = Moln::default();
         for _ in 0..240 {
-            pool.shower(Vec3::ZERO, Vec3::X, 1., 1./60.);
+            pool.shower(Vec3::ZERO, Vec3::X, 1., 1./60., |_| true);
             pool.steg(1./60., Vec3::ZERO);
             assert!(pool.p.len() < 100);
         }
         assert!(!pool.p.is_empty());
-        pool.shower(Vec3::ZERO, Vec3::X, 0., 1.);
+        pool.shower(Vec3::ZERO, Vec3::X, 0., 1., |_| true);
         pool.steg(0.65, Vec3::ZERO);
         assert!(pool.p.is_empty());
+        pool.shower(Vec3::ZERO, Vec3::X, 1., 0.1, |_| false);
+        assert!(pool.p.is_empty());
+        pool.shower(Vec3::ZERO, Vec3::X, 1., 0.1, |q| q.x > 0.);
+        assert!(!pool.p.is_empty() && pool.p.iter().all(|p| p.pos.x > 0.));
+        pool.steg(0.65, Vec3::ZERO);
         pool.splash(Vec3::ZERO, 0x935e46, 3);
         assert!(pool.p.iter().all(|p| !p.ljus && p.fart.y > 0. && p.lyft < 0.));
     }

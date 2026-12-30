@@ -24,7 +24,9 @@ Each pass covers all three layers of the playable world. Preserve existing journ
 | 2.8 Population | Anchor mixed communities, merchants, patrols, wild animals, mounts, critters, monsters, camps and bosses. | Verify routes, density, habitat, group behaviour and persistent identities. |
 | 2.9 Living world | Connect dialogue, local stories, quests, trade, daily routines, conflict and shared game systems. | Revisit events out of order, with a second traveller and after a restart. |
 
-**2.2 closed on 30 December 2026** at `1de76c7`. Keep the route tests active through the remaining passes. The [playtest backlog](STAGE2_ACCEPTANCE.md#infrastructure-follow-up) carries the remaining checks. [2.3 ground](STAGE2_GROUND.md) is playable across the three layers. Visual and audio review remain open.
+**2.2 closed on 30 December 2026** at `1de76c7`. Keep the route tests active through the remaining passes. The [playtest backlog](STAGE2_ACCEPTANCE.md#infrastructure-follow-up) carries the remaining checks.
+
+**[2.3 Ground](STAGE2_GROUND.md) passed its gameplay checks on 30 December 2026** after the shoreline, slope, shelter and tool fixes. Keep the three-layer tests active during 2.4. Rendered crossings and an in-game listening pass remain open.
 
 ## Stage 2 · A world to travel in
 

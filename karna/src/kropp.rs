@@ -279,11 +279,11 @@ impl Omgivning<'_> {
         u.min(16.0)
     }
     /// Return the top support and distinguish a raised deck from the soil beneath it.
-    fn stod(&self, p: Vec3, hinder: &[Hinder]) -> (f32, Vec3, bool) {
-        let mut b = (self.mark(p), Vec3::ZERO, false);
+    pub fn stod(&self, p: Vec3, hinder: &[Hinder]) -> (f32, Vec3, Option<Mark>) {
+        let mut b = (self.mark(p), Vec3::ZERO, None);
         for h in hinder {
             if h.y1 > b.0 && h.y1 <= p.y + 0.6 && h.avst(p.x, p.z).0 < 0.0 {
-                b = (h.y1, h.fart, true);
+                b = (h.y1, h.fart, Some(h.surface));
             }
         }
         b
@@ -309,7 +309,7 @@ const BRANT: f32 = 0.64;
 
 #[cfg(test)]
 fn heavy_going(o: &Omgivning, pos: Vec3, water: f32, ground: f32) -> bool {
-    o.contact(pos, &[], ground > o.mark(pos) + 0.1, true).resistance(water-ground) > 0.
+    o.contact(pos, &[], (ground > o.mark(pos) + 0.1).then_some(Mark::Tra), true).resistance(water-ground) > 0.
 }
 
 pub fn steg(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, dt: f32) {
@@ -375,7 +375,7 @@ fn steg_inre(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, 
         } else if ind.har(knapp::SURF) && pa && !f.rider {
             k.lage = Lage::Surf;
             let surface = o.contact(k.pos, hinder, raised, false);
-            let n = surface.normal(o, k.pos, raised, mark, vat);
+            let n = surface.normal(o, k.pos, raised.is_some(), mark, vat);
             plan += vec2(n.x, n.z) * G * dt * 1.1;
             let fart = plan.length();
             if fart > 0.5 && dir != Vec2::ZERO {
@@ -395,8 +395,8 @@ fn steg_inre(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, 
                 || plan.length() > f.ga + (f.spring - f.ga) * 0.45;
             let spring = ind.har(knapp::SPRING) && moving && orkar && (!burst || ready);
             let surface = o.contact(k.pos, hinder, raised, f.rider);
-            let n = surface.normal(o, k.pos, raised, mark, vat);
-            let (pace, grip) = surface.traverse(dir, n);
+            let n = surface.normal(o, k.pos, raised.is_some(), mark, vat);
+            let (pace, grip) = surface.traverse(dir, plan, n);
             if spring && burst && f.orkfaktor > 0. {
                 let resistance = surface.resistance(vat - mark);
                 let rise = (-dir.dot(vec2(n.x, n.z)) - 0.21).max(0.);

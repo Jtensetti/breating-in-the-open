@@ -5,6 +5,8 @@ uniform vec4 pour_frame = vec4(0.0);
 uniform float pour_length = 0.0;
 // Rock, fine soils and loose grit develop a surface film at different rates.
 uniform vec3 surface_film = vec3(0.0);
+uniform sampler2D rain_mask : hint_default_white, filter_linear, repeat_disable;
+uniform vec3 rain_frame = vec3(0.0);
 varying vec2 pour_m;
 float h2(vec2 p) { p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
 float brus(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y); }
@@ -70,6 +72,12 @@ float ground_detail(inout vec3 earth, vec2 bed, float fine, float broad,
     float wet = surface_film.x * (stone + ore + grass)
               + surface_film.y * (soil + mud + peat)
               + surface_film.z * (sand + gravel);
+    if (wet > 0.0 && rain_frame.z > 0.0) {
+        vec2 uv = (varld.xz - rain_frame.xy) / rain_frame.z;
+        vec2 radial = abs(uv - vec2(0.5));
+        float outside = smoothstep(0.39, 0.5, max(radial.x, radial.y));
+        wet *= mix(textureLod(rain_mask, uv, 0.0).r, 1.0, outside);
+    }
     float gloss = wet * (0.32 + 0.35 * fine) * (1.0 - 0.55 * slope);
     float grain = near_weight * (1.0 - smoothstep(0.025, 0.14, metres));
     vec2 q = varld.xz;

@@ -11,6 +11,7 @@ var wind_sails := preload("res://skript/wind_sails.gd").new()
 var shade := preload("res://skript/market_shade.gd").new()
 var commons_wildlife := preload("res://skript/commons_wildlife.gd").new()
 var crossings := preload("res://skript/crossings.gd").new()
+var rain_mask: ImageTexture
 var rescue_lines := preload("res://skript/rescue_lines.gd").new()
 var rescue_seen := 0
 var wards := preload("res://skript/wards.gd").new()
@@ -77,6 +78,7 @@ func _ready() -> void:
 	ground.set_shader_parameter("pour_frame", Vector4(sites[1].x, sites[1].y, axis.x, axis.y))
 	ground.set_shader_parameter("pour_length", run.length())
 	ground.set_shader_parameter("surface_film", Vector3.ZERO)
+	ground.set_shader_parameter("rain_frame", Vector3.ZERO)
 	varld.mark_mat = ground
 	varld.vatten_mat = m.call("vatten"); varld.gras_mat = m.call("gras"); varld.figur_mat = m.call("figur")
 	varld.moln_mat = m.call("partikel_moln"); varld.ljus_mat = m.call("partikel_ljus"); varld.varning_mat = m.call("varning"); varld.is_mat = m.call("is")
@@ -246,9 +248,18 @@ func stoppa_server() -> void:
 	if OS.is_process_running(pid):
 		OS.kill(pid)
 	hjalpserver = {}
+func _connect_session() -> void:
+	# Only a host launched by this client can supply a local time scale.
+	var rate := 1.0
+	if not hjalpserver.is_empty() and anslutning[0] == "127.0.0.1:%d" % port:
+		var option := extra_server.find("--tempo")
+		if option >= 0 and option + 1 < extra_server.size():
+			rate = float(extra_server[option + 1])
+	varld.anslut(anslutning[0], anslutning[1], nyckel(), anslutning[2], rate)
+
 func anslut(adress: String, namn: String) -> void:
 	anslutning = [adress, namn, menyer.start_origin]
-	varld.anslut(adress, namn, nyckel(), anslutning[2])
+	_connect_session()
 	if importfil.size() > 0:
 		varld.importera(importfil)
 		importfil = PackedByteArray()
@@ -344,6 +355,15 @@ func _process(dt: float) -> void:
 	var p := varld.pos() if inne else kam.position
 	var vind := varld.vind_vid(p) if inne else Vector2(0.55,0.26)
 	RenderingServer.global_shader_parameter_set("vind",vind)
+	if inne:
+		var cover: Image = varld.rain_cover()
+		if cover != null:
+			if rain_mask == null:
+				rain_mask = ImageTexture.create_from_image(cover)
+			else:
+				rain_mask.update(cover)
+			varld.mark_mat.set_shader_parameter("rain_mask", rain_mask)
+			varld.mark_mat.set_shader_parameter("rain_frame", varld.rain_frame())
 	varld.mark_mat.set_shader_parameter("surface_film", varld.ground_film() if inne else Vector3.ZERO)
 	gard.visible = p.y > -1000.0 and forut.get("mall", -1)<0
 	fyrar.visible = gard.visible
@@ -448,7 +468,7 @@ func _forbindelse(dt: float) -> void:
 		if n == "ingen_varld" and omstart < 25.0:
 			omstart += dt
 			if fmod(omstart, 1.0) < dt:
-				varld.anslut(anslutning[0], anslutning[1], nyckel(), anslutning[2])
+				_connect_session()
 		else:
 			lamna_varlden()
 			menyer.fel(Text.t("n_" + n) if Text.finns("n_" + n) else Text.t("n_fel"))

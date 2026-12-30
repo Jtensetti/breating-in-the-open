@@ -244,10 +244,10 @@ pub struct Obj { pub sort: Objekt, pub pos: Vec3, pub s: f32, pub rot: f32, pub 
 
 /// Något fast man kan stå på, gå in i eller klättra på.
 #[derive(Clone, Copy, Debug)]
-pub struct Hinder { pub x: f32, pub z: f32, pub r: f32, pub hx: f32, pub hz: f32, pub rot: f32, pub y0: f32, pub y1: f32, pub klattra: bool, pub fart: Vec3, pub id: u32 }
+pub struct Hinder { pub x: f32, pub z: f32, pub r: f32, pub hx: f32, pub hz: f32, pub rot: f32, pub y0: f32, pub y1: f32, pub klattra: bool, pub fart: Vec3, pub id: u32, pub surface: Mark }
 impl Hinder {
-    pub fn cyl(x: f32, z: f32, r: f32, y0: f32, y1: f32) -> Self { Hinder { x, z, r, hx: 0.0, hz: 0.0, rot: 0.0, y0, y1, klattra: true, fart: Vec3::ZERO, id: 0 } }
-    pub fn lada(x: f32, z: f32, hx: f32, hz: f32, rot: f32, y0: f32, y1: f32) -> Self { Hinder { x, z, r: 0.0, hx, hz, rot, y0, y1, klattra: true, fart: Vec3::ZERO, id: 0 } }
+    pub fn cyl(x: f32, z: f32, r: f32, y0: f32, y1: f32) -> Self { Hinder { x, z, r, hx: 0.0, hz: 0.0, rot: 0.0, y0, y1, klattra: true, fart: Vec3::ZERO, id: 0, surface: Mark::Tra } }
+    pub fn lada(x: f32, z: f32, hx: f32, hz: f32, rot: f32, y0: f32, y1: f32) -> Self { Hinder { x, z, r: 0.0, hx, hz, rot, y0, y1, klattra: true, fart: Vec3::ZERO, id: 0, surface: Mark::Tra } }
     /// Avstånd utanför kanten (negativt = innanför) och riktning ut.
     pub fn avst(&self, x: f32, z: f32) -> (f32, Vec2) {
         let d = vec2(x - self.x, z - self.z);
@@ -265,7 +265,12 @@ impl Obj {
         use Objekt::*;
         if let Some(part) = school::remnant(self) { return Some(school::bounds(self, part)); }
         let (p, s) = (self.pos, self.s);
-        let c = |r: f32, h: f32| Some(Hinder { id: self.id, ..Hinder::cyl(p.x, p.z, r * s, p.y - 1.5, p.y + h * s) });
+        let surface = match self.sort {
+            Sten | Pelare | Vindpelare | Obelisk | Mur | Torn => Mark::Sten,
+            Kristall => Mark::Mineral,
+            _ => Mark::Tra,
+        };
+        let c = |r: f32, h: f32| Some(Hinder { id: self.id, surface, ..Hinder::cyl(p.x, p.z, r * s, p.y - 1.5, p.y + h * s) });
         match self.sort {
             Windfall => Some(Hinder {id:self.id, ..Hinder::lada(p.x,p.z,2.45*s,0.45*s,self.rot,p.y-0.18,p.y+0.98*s)}),
             Stubbe => c(0.48,0.53), Alder => c(0.4,4.2), Fir => c(0.39,6.1),
@@ -276,8 +281,8 @@ impl Obj {
             Trade => c(0.86, crate::island_life::island_story((self.id >> 8 & 255) as usize).scene.height()),
             Lov => c(0.45, 3.0), Gran => c(0.42, 6.0), Dod => c(0.35, 4.0), Palm => c(0.35, 6.0), Svamptrad => c(0.5, 4.4), Sten => c(1.05, 1.15),
             Hydda | Smedja | Stall => c(2.6, 3.4), Pelare => c(6.0, 34.0), Vindpelare => c(1.6, 11.0), Kristall => c(0.8, 2.0), Obelisk => c(0.9, 6.0), Torn => c(2.2, 9.0),
-            Mur if ar_under(p.y) => Some(Hinder { id: self.id, klattra: false, ..Hinder::lada(p.x, p.z, 3. * s, 0.6 * s, self.rot, p.y - 2. * s, p.y + 3.2 * s) }),
-            Mur => Some(Hinder { id: self.id, ..Hinder::lada(p.x, p.z, 3.0 * s, 0.6, self.rot, p.y - 2.0, p.y + 3.2) }),
+            Mur if ar_under(p.y) => Some(Hinder { id: self.id, surface, klattra: false, ..Hinder::lada(p.x, p.z, 3. * s, 0.6 * s, self.rot, p.y - 2. * s, p.y + 3.2 * s) }),
+            Mur => Some(Hinder { id: self.id, surface, ..Hinder::lada(p.x, p.z, 3.0 * s, 0.6, self.rot, p.y - 2.0, p.y + 3.2) }),
             _ => None,
         }
     }
@@ -483,14 +488,17 @@ impl Varld {
         let mut mark = [Mark::Gras; RAST * RAST];
         for j in 0..RAST { for i in 0..RAST {
             let k = j * K + i;
-            let (a, b, c, d) = (h[k], h[k + 1], h[k + K], h[k + K + 1]);
-            let n = vec3((a + c - b - d) / 4.0, 1.0, (a + b - c - d) / 4.0).normalize();
+            let corners = [h[k], h[k + 1], h[k + K], h[k + K + 1]];
+            let ny = Bit::normal_y(corners);
             let (x, z) = (ox + i as f32 * 2.0 + 1.0, oz + j as f32 * 2.0 + 1.0);
+            // The centre lies on the shared diagonal of the collision
+            // triangles. A four-corner average can put a dry bank underwater.
+            let floor = Bit::triangle(corners, 0.5, 0.5);
             mark[j * RAST + i] = if under && vec2(x,z).abs().max_element() > LOCAL_HALF {
-                expanse::deep::ground(vec2(x,z), (a+b+c+d)*0.25, n.y).0
+                expanse::deep::ground(vec2(x,z), floor, ny).0
             } else if under {
-                under_mark(vec2(x,z), (b+c)*0.5, n.y)
-            } else { mark_typ(x, z, (a + b + c + d) / 4.0, n.y) };
+                under_mark(vec2(x,z), floor, ny)
+            } else { mark_typ(x, z, floor, ny) };
         } }
         let mut obj = self.platser.get(&(under, cx, cz)).cloned().unwrap_or_default();
         let bit = Bit { h, mark, obj: vec![] };
@@ -535,8 +543,30 @@ impl Varld {
     }
     pub fn mark(&self, x: f32, z: f32, under: bool) -> Mark {
         let (cx, cz) = ((x / BIT).floor(), (z / BIT).floor());
-        let (i, j) = ((((x - cx * BIT) / 2.0) as usize).min(RAST - 1), (((z - cz * BIT) / 2.0) as usize).min(RAST - 1));
-        self.bit(under, cx as i32, cz as i32).mark[j * RAST + i]
+        let (u, v) = (x - cx * BIT, z - cz * BIT);
+        let (i, j) = (((u / 2.) as usize).min(RAST - 1), ((v / 2.) as usize).min(RAST - 1));
+        let bit = self.bit(under, cx as i32, cz as i32);
+        let bed = bit.mark[j * RAST + i];
+        // Tile meshes and field centres use the exact sample cached above.
+        if u == i as f32 * 2. + 1. && v == j as f32 * 2. + 1. { return bed; }
+        // At a bank the waterline can cut through a cell. Touching its dry
+        // corner must not complete a circuit or fill the traveller's bottle.
+        let p = vec2(x, z);
+        let local = p.abs().max_element() <= LOCAL_HALF;
+        let level = if under {
+            if !local { return bed; }
+            let Some(level) = inkwell::plane(p) else { return bed };
+            level
+        } else if local {
+            rivers::sample(p).map_or(0., |s| s.level)
+        } else { 0. };
+        let floor = bit.hojd(u, v);
+        if floor < level { return Mark::Vatten; }
+        if bed != Mark::Vatten { return bed; }
+        // Only a dry contact in a submerged cell needs a fresh bed survey.
+        let k = j * K + i;
+        let ny = Bit::normal_y([bit.h[k], bit.h[k+1], bit.h[k+K], bit.h[k+K+1]]);
+        if under { under_mark(p, floor, ny) } else { mark_typ(x, z, floor, ny) }
     }
     pub fn normal(&self, x: f32, z: f32, under: bool) -> Vec3 {
         let e = 1.0;
@@ -573,7 +603,14 @@ impl Bit {
         let (fx, fz) = ((x / 2.0).clamp(0.0, 15.999), (z / 2.0).clamp(0.0, 15.999));
         let (i, j) = (fx as usize, fz as usize);
         let (u, v) = (fx - i as f32, fz - j as f32);
-        let (a, b, c, d) = (h(i, j), h(i + 1, j), h(i, j + 1), h(i + 1, j + 1));
+        Self::triangle([h(i, j), h(i + 1, j), h(i, j + 1), h(i + 1, j + 1)], u, v)
+    }
+    #[inline]
+    fn normal_y([a, b, c, d]: [f32; 4]) -> f32 {
+        vec3((a + c - b - d) * 0.25, 1., (a + b - c - d) * 0.25).normalize().y
+    }
+    #[inline]
+    fn triangle([a, b, c, d]: [f32; 4], u: f32, v: f32) -> f32 {
         if u + v < 1.0 { a + (b - a) * u + (c - a) * v } else { d + (c - d) * (1.0 - u) + (b - d) * (1.0 - v) }
     }
 }
@@ -742,7 +779,7 @@ pub fn vandrar_hinder(p: Vec3, t: f64, ut: &mut Vec<Hinder>) {
         let (sort, q, r, rot) = a[i];
         if (q.x - p.x).hypot(q.z - p.z) > 30.0 { continue; }
         let fart = (b[i].1 - q) / 0.05;
-        ut.push(Hinder { fart, id: 0xF000_0000 + i as u32, ..Hinder::cyl(q.x, q.z, r, q.y - if sort == Vandrare::Berg { 5.0 } else { 1.0 }, q.y) });
+        ut.push(Hinder { fart, surface: if sort == Vandrare::Berg {Mark::Sten} else {Mark::Tra}, id: 0xF000_0000 + i as u32, ..Hinder::cyl(q.x, q.z, r, q.y - if sort == Vandrare::Berg { 5.0 } else { 1.0 }, q.y) });
         if sort == Vandrare::Berg {
             // Rankor längs sidan att klättra i
             for k in 0..4 { let v = rot + k as f32 * 1.57; let (x, z) = (q.x + v.cos() * (r + 0.4), q.z + v.sin() * (r + 0.4)); ut.push(Hinder { fart, id: 0xF000_0100 + (i * 4 + k) as u32, ..Hinder::cyl(x, z, 0.9, q.y - 22.0, q.y) }); }

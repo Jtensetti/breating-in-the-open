@@ -172,8 +172,13 @@ fn a_supported_deck_and_a_hard_lane_carry_weight_over_soft_ground() {
         assert_eq!(solid.pace, 1.);
         assert_eq!(solid.resistance(0.), 0.);
         let slope = vec3(-0.5, 0.8660254, 0.);
-        assert!(wet.traverse(Vec2::X, slope).0 < wet.traverse(Vec2::Y, slope).0);
-        assert!(wet.traverse(-Vec2::X, slope).1 < wet.traverse(Vec2::Y, slope).1);
+        assert!(
+            wet.traverse(Vec2::X, Vec2::ZERO, slope).0 < wet.traverse(Vec2::Y, Vec2::ZERO, slope).0
+        );
+        assert!(
+            wet.traverse(Vec2::ZERO, -Vec2::X, slope).1
+                < wet.traverse(Vec2::ZERO, Vec2::Y, slope).1
+        );
     }
 }
 
@@ -263,4 +268,83 @@ fn the_same_wet_peat_catches_boots_and_hooves_on_three_different_floors() {
             );
         }
     }
+}
+
+#[test]
+fn releasing_the_controls_keeps_the_downhill_braking_penalty() {
+    // Same shingle, same entry speed, no held direction to tell the solver
+    // which way the body is travelling after the reins go slack.
+    let world = Varld::ny();
+    let o = outside(&world);
+    let p = vec3(-1103., world.hojd(-1103., -899., false), -899.);
+    assert_eq!(o.marktyp(p), Grus);
+    assert!(!on_road(p));
+    let n = o.normal(p);
+    let downhill = n.with_y(0.).normalize();
+    assert!(o.mark(p + downhill * 0.75) < p.y - 0.2 && n.y > 0.7);
+    let mount = fysik(&JagLage {
+        rider: Some(Sort::Stenbagge),
+        maxork: 100.,
+        orkfaktor: 1.,
+        ..Default::default()
+    });
+    for f in [MANNISKA, mount] {
+        for field in [None, Some(Falt::Blott)] {
+            let film = |_, _| field;
+            let o = Omgivning { falt: &film, ..o };
+            let stop = |dir: Vec3| {
+                let mut k = Kropp {
+                    pos: p,
+                    vel: dir * 2.5,
+                    ork: 100.,
+                    ..Default::default()
+                };
+                for _ in 0..30 {
+                    steg(&mut k, &f, &Indata::default(), &o, false, DT);
+                    assert_eq!(o.marktyp(k.pos), Grus);
+                    assert_eq!(k.vagg, Vec3::ZERO);
+                    assert_eq!(k.lage, Lage::Mark);
+                }
+                (k.pos - p).dot(dir)
+            };
+            let (down, up) = (stop(downhill), stop(-downhill));
+            println!(
+                "Shingle mounted={} {field:?} up={up:.3} m down={down:.3} m",
+                f.rider
+            );
+            assert!(down > up * 1.2 && down < 0.8);
+        }
+    }
+}
+
+#[test]
+fn the_eight_ward_spans_keep_their_own_grip_above_ice() {
+    let v = Varld::ny();
+    let mut stone = 0;
+    let mut timber = 0;
+    for w in wards::all() {
+        let Some((mid, _, _)) = w.span() else {
+            continue;
+        };
+        let o = Omgivning {
+            falt: &|_, _| Some(Falt::Is),
+            ..outside(&v)
+        };
+        let mut h = vec![];
+        o.hinder(mid, 0.2, &mut h);
+        let (height, _, support) = o.stod(mid, &h);
+        assert_eq!(height, mid.y);
+        let bed = wards::deck(mid).unwrap();
+        if bed == Sten {
+            stone += 1;
+        } else {
+            assert_eq!(bed, Tra);
+            timber += 1;
+        }
+        let c = o.contact(mid, &h, support, false);
+        assert!(!c.ice, "ice beneath span {}", w.index);
+        let expected = Contact::new(bed, None, wetness(bed, None, o.rain(mid)), false, false);
+        assert_eq!(c.grip, expected.grip, "span {} {bed:?}", w.index);
+    }
+    assert_eq!((stone, timber), (4, 4));
 }

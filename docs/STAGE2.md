@@ -6,7 +6,7 @@
 
 ## Play on Mac
 
-The current development build is `Veyr-2.3-Ground-macOS.zip` (30 December 2026). Walk from sand to clay on the [Merrowen bank](STAGE2_GROUND.md) and try the same stretch after pouring water. The bundled local host and client both use protocol 9. Update both together if you host a shared world.
+The current development build is `Veyr-2.3.1-macOS.zip` (30 December 2026). Walk from sand to clay on the [Merrowen bank](STAGE2_GROUND.md) and try the same stretch after pouring water. The bundled local host and client both use protocol 9. Update both together if you host a shared world.
 
 Earlier build `Veyr-Stage-2-First-Landings-macOS.zip` (archive 33) added the first landings. Look for [the repairs and the cooking pots](STAGE2_ISLES.md#things-the-workers-kept) near the first landings. In a fight, watch where the [warnings](STAGE2_SIM.md#reading-the-other-four-raids) meet water, ice and walls. Its menu started headlessly. Its full journey and visual review remain open.
 
@@ -26,7 +26,7 @@ Choose Old Kettle under **Appearance** with a fresh name, or travel there from t
 
 Choose **Appearance → Starting point** to begin at one of four villages or on neutral Kite’s End. The choice only matters on a new character’s first connection. Read the [player guide](HJALP.md), [map guide](ATLAS.md), [island registry notes](STAGE2_ISLES.md) and [stage goals](ETAPPER.md).
 
-Use a matching client and server. Protocol 7 keeps ground speed, flight, terrain and roadside collision in sync. Older worlds still load locally. For a first visit, try Brindlewick. Ask Edda about her sister’s net. Walk away if you like. Anything you discover at her workbench can still help you later.
+Use a matching client and server on protocol 9. Older worlds still load locally. For a first visit, try Brindlewick. Ask Edda about her sister’s net. Walk away if you like. Anything you discover at her workbench can still help you later.
 
 [Four village arrivals, optional work and Mac results](STAGE2_HOMES.md) · [Earlier builds and measurements](STAGE2_ARCHIVE.md)
 

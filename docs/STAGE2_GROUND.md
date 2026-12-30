@@ -25,13 +25,15 @@ These are gameplay measurements in metres. Starting at 2.5 m/s (9 km/h), release
 
 The three timers assume no further interaction. A bottle leaves water on a patch. An ice scoop freezes that film. Embers on soaked peat make steam. Rain can cut a burn short. A charged capacitor can arc through a connected wet strip or an exposed seam. Test a dry break, a wall, ice and a jump before relying on that path.
 
-The client and host share the same ground, slope and weather rules. Packed paths support weight. A bridge carries the rider above its bed and ice on water stays level over a sloped channel. During the first simulated hour the weather test records 1,408 seconds of steady liquid rain in Wispwater Fen, 209 in Copper Basin and none on Harp Spine. The roof test checks cover at the point of contact. The client estimates visible rain around the player, so the visual edge at shelter is approximate. Weather wetness tracks the passing front. The table gives persistence for water applied by a tool.
+The client and host share the same ground, slope and weather rules. Packed paths support weight. A bridge carries the rider above its bed and ice on water stays level over a sloped channel. During the first simulated hour the weather test records 1,408 seconds of steady liquid rain in Wispwater Fen, 209 in Copper Basin and none on Harp Spine. The roof test checks cover at the point of contact. The shader samples a 21 × 21 metre shelter mask in one-metre cells. An eave can look soft at its edge. Foot contact and tools still check exact cover. Weather wetness tracks the passing front. The table gives persistence for water applied by a tool.
 
 ## Reproduce the checks
 
 Use matching client and server builds (protocol 9). Existing terrain tags keep their numbers. The five added tags follow the original ten.
 
 ```sh
+cargo test --frozen --workspace
+cargo test --frozen -p karna --lib every_outer_island_on_foot -- --ignored --nocapture
 cargo test --frozen -p karna --lib kropp::ground::tests -- --nocapture
 cargo test --frozen -p karna --lib varld::soil:: -- --nocapture
 cargo test --frozen -p server --bin server -- ground::
@@ -41,10 +43,23 @@ cargo test --frozen -p server --test wayside
 
 The tests sample all eight beds under live controls. They compare the eight home rivers and 39 island springs, revisit the same horizontal address on separate floors, and check wet peat under both walker and mount in the Reach, High Drift and Underfold. Host trials use actual tool portions and record the first impact. Check the same routes after a restart.
 
-## Mac verification · 30 December 2026
+## Audit and retest · 30 December 2026
 
-The core passed 247 tests, the host 178, the client 109 and the packaged host 16 integration tests. The 25 opt-in stress and endurance cases remain separate. Godot 4.8 passed 12,382 atlas checks and the three-layer relief survey. The near terrain samples used 13.6% more vertices on average across eleven tiles to isolate material edges. Triangle counts stayed fixed. Frame time still needs a rendered crossing.
+The original build at `e53a12c` failed the gameplay gate. The corrected build passed the following tests.
 
-Two local exports have byte-identical server and client libraries. The second includes the new player help. On the first, the interface passed 1,225 checks, the spring bridge journey passed four and the quarry flight passed six. On the second, pace and stamina passed eight checks, tool use passed nine and the four starts passed 39, including settlement of each task and re-entry as the first traveller. These runs used the local host, automated input and fresh saves.
+| Check | Observation and correction |
+|---|---|
+| Shoreline | A four-corner average crossed the collision diagonal at banks. A two-metre cell could also be wet at only one foot. The material now follows the terrain triangle at the contact point. A separate sweep found 1,716 mismatches before the fix and zero afterwards across 49,002 river, 21,108 flooded mine and 48,400 coastal positions. |
+| Placement | A separate terrain sweep sampled 102,400 surface, 102,400 underground and 317,460 sky points. It found no burnable deposits on the steep faces tested. These are samples of the shared 800 × 800 km footprint. |
+| Braking | Previously, coasting uphill and downhill on dry shingle at (−1103, −899) took 0.248 m each way. The same 9 km/h test now gives 0.248 m uphill and 0.349 m downhill. Wet results are 0.280 and 0.393 m for both boots and hooves. Ash again costs stamina off the road. |
+| Support | Four stone and four wooden spans retain the grip of their decks above frozen water. The same support drives steps and splashes. Ice follows the water level at each corner. Entering shelter no longer dries the surrounding view. |
+| Tools | Walls block heat spreading to other patches or vines and block arcs between bodies. Airborne targets neither absorb a ground hit nor spend its target budget. Steam has a vertical limit. Immersion extinguishes creatures in all eight rivers, including reaches above sea level. |
+| Clock | The accelerated local host and the test client now advance at the same rate. The packaged trial measured 4.98, 8.93 and 23.88 km/h for walk, jog and sprint. Normal connections stay at real time. Speed thresholds are unchanged. |
 
-For visual review, open **Terrain** with **F8** and press **C** for bed colours. Compare near and distant terrain on each layer. Return to play for rain, sounds, tracks and tool effects. Headless checks cannot assess the final image or mix. Watercourses used here belong to the existing terrain. Stage 2.4 covers their sources, outlets and flow along with the other natural processes.
+All 576 regular Rust tests passed across the core (251), host (184), client (111) and integration suites (30). An additional endurance run completed low-route round trips on foot and on Copperjaw on all 1,468 outer islands. Direct climbs worked on 1,453. The other 24 opt-in load and endurance cases were outside this retest.
+
+## Mac verification
+
+The ad hoc signed archive `Veyr-2.3.1-macOS.zip` passed unpacking, structure and signature checks. With fresh saves and a local host, the packaged trials passed all 1,225 interface checks, eight pace checks, nine tool checks, four bridge checks and 39 checks for the four starts, quests and re-entry. Godot 4.8 passed 12,382 atlas checks and the three-layer relief survey. The audio probe found 12 distinct step buffers with no clipped samples.
+
+The windowed run could not start in the test environment. Headless results establish behaviour and sample generation. Image quality, frame time at a crossing and the in-game mix still need a rendered and audible pass. In **Terrain** (F8), press **C** for bed colours. Compare near and distant terrain on each layer, then return to play for rain, sounds, tracks and tool effects.

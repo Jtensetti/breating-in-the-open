@@ -1,6 +1,7 @@
 //! Kopplingen till Godot: tar emot inmatning, kör samma regler som servern och ritar världen.
 mod ljud;
 mod gait;
+mod surface;
 mod foreshore;
 mod arbete;
 mod skargard;
@@ -99,7 +100,7 @@ pub struct Varldsvy {
     skyline: horizon::Skyline,
     #[export] rackvidd: f32,
     grupper: HashMap<u32, Grupp>, obj_mesh: HashMap<(u8, u8), Gd<ArrayMesh>>, visade: HashMap<u64, Visad>, moln: Moln, partiklar: Option<(Grupp, Grupp)>, lampor: Vec<Gd<OmniLight3D>>,
-    varning: Option<Gd<MeshInstance3D>>, faltyta: Option<Gd<MeshInstance3D>>, isyta: Option<Gd<MeshInstance3D>>, falt_sum: u64, rainfall: f32, rumsrot: Option<Gd<Node3D>>, rumsmall: i32, vaggar: Vec<(Gd<Node3D>, i32, i32, f32)>, statiska: Vec<Gd<Node3D>>,
+    varning: Option<Gd<MeshInstance3D>>, faltyta: Option<Gd<MeshInstance3D>>, isyta: Option<Gd<MeshInstance3D>>, falt_sum: u64, rainfall: f32, cover: surface::Cover, rumsrot: Option<Gd<Node3D>>, rumsmall: i32, vaggar: Vec<(Gd<Node3D>, i32, i32, f32)>, statiska: Vec<Gd<Node3D>>,
     ack: f32, forra: Vec3, nu: Vec3, mjukfel: Vec3, jag: JagLage, sista_yaw: f32, hander: VarArray, mer_json: GString, varld_json: GString, mer_ny: bool, varld_ny: bool, varld_forra: Option<VarldMer>,
     hjarna: Option<Hjarna>, tid: f32, steg_ljud: f32, antal_figurer: i32, sista_ind: Indata, forra_lage: Lage,
 }
@@ -110,7 +111,7 @@ fn json_heltal(v: serde_json::Value) -> serde_json::Value { use serde_json::Valu
 impl INode3D for Varldsvy {
     fn init(base: Base<Node3D>) -> Self {
         Varldsvy { base, s: None, skyline: Default::default(), varld: Rc::new(Varld::ny()), fabrik: None, brickor: HashMap::new(), bestallda: HashMap::new(), removed: Default::default(), mark_mat: None, vatten_mat: None, spring_mat: None, gras_mat: None, figur_mat: None, moln_mat: None, ljus_mat: None, varning_mat: None, is_mat: None, gras_mesh: None, kvalitet: 1, sjal: 0, calling: -1, craft: -1, pibble_steg: None, rackvidd: 1700.0,
-            grupper: HashMap::new(), obj_mesh: HashMap::new(), visade: HashMap::new(), moln: Moln::default(), partiklar: None, lampor: vec![], varning: None, faltyta: None, isyta: None, falt_sum: 0, rainfall: 0., rumsrot: None, rumsmall: -1, vaggar: vec![], statiska: vec![],
+            grupper: HashMap::new(), obj_mesh: HashMap::new(), visade: HashMap::new(), moln: Moln::default(), partiklar: None, lampor: vec![], varning: None, faltyta: None, isyta: None, falt_sum: 0, rainfall: 0., cover: Default::default(), rumsrot: None, rumsmall: -1, vaggar: vec![], statiska: vec![],
             ack: 0.0, forra: START, nu: START, mjukfel: Vec3::ZERO, jag: Default::default(), sista_yaw: 0.0, hander: VarArray::new(), mer_json: GString::new(), varld_json: GString::new(), mer_ny: false, varld_ny: false, varld_forra: None, hjarna: None, tid: 0.0, steg_ljud: 0.0, antal_figurer: 0, sista_ind: Default::default(), forra_lage: Lage::Mark }
     }
     fn ready(&mut self) {
@@ -125,10 +126,15 @@ impl INode3D for Varldsvy {
 #[godot_api]
 impl Varldsvy {
     #[func]
-    fn anslut(&mut self, adress: GString, namn: GString, nyckel: GString, origin: i32) -> bool {
-        let Ok(s) = Session::with_origin(&adress.to_string(), &namn.to_string(), &nyckel.to_string(), self.varld.clone(), origin.clamp(0,4) as u8) else { return false };
-        // Ett automatiskt nytt försök får aldrig visa det första försökets
-        // nekande eller en annan karaktärs senaste rörelse på skärmen.
+    fn anslut(&mut self, adress: GString, namn: GString, nyckel: GString, origin: i32, local_rate: f64) -> bool {
+        let Ok(mut s) = Session::with_origin(&adress.to_string(), &namn.to_string(), &nyckel.to_string(), self.varld.clone(), origin.clamp(0,4) as u8) else { return false };
+        // A local time-scaled host advances the same fixed movement ticks
+        // as prediction. Otherwise the clock snaps on every sync and a
+        // steady sprint measures as alternating long and short strides.
+        if local_rate.is_finite() && local_rate > 0. {
+            s.tempo = local_rate;
+        }
+        // Never show an earlier refusal or a different traveller's last step.
         self.hander = VarArray::new();
         self.varld.gap_oppet.set(false);
         self.visade.clear();
@@ -434,6 +440,15 @@ impl Varldsvy {
         for g in self.grupper.values_mut() { g.skicka(); }
     }
     #[func] fn region_vid(&self, p: Vector3) -> i32 { if p.y > 125.0 || ar_under(p.y) { return -1; } region_vid(vec2(p.x, p.z)).map_or(-1, |r| r as i32) }
+    #[func] fn rain_cover(&mut self) -> Option<Gd<Image>> {
+        if !self.cover.dirty { return None; }
+        self.cover.dirty = false;
+        let size = surface::SIDE as i32;
+        Image::create_from_data(size, size, false, image::Format::R8, &PackedByteArray::from(self.cover.mask.as_slice()))
+    }
+    #[func] fn rain_frame(&self) -> Vector3 {
+        Vector3::new(self.cover.corner.x, self.cover.corner.y, surface::SIDE as f32)
+    }
     #[func] fn ground_film(&self) -> Vector3 {
         use karna::kropp::ground::wetness;
         let film = |m| wetness(m, None, self.rainfall);
@@ -830,8 +845,9 @@ impl Varldsvy {
     fn footfall(&mut self, s: &Session, at: Vec3, force: usize) {
         let fields = |x, z| s.falt.get(&(x,z)).copied();
         let removed = |id| s.borta.contains(&id);
-        let o = s.omgivning(&[], &fields, &removed);
-        let (sound, trail) = gait::step(o.marktyp(at), o.falt_vid(at.x, at.z), o.rain(at));
+        let dynamic = s.hinder();
+        let o = s.omgivning(&dynamic, &fields, &removed);
+        let (sound, trail) = surface::tread(&o, at);
         self.ljud(sound, at);
         if self.kvalitet == 0 { return; }
         match trail {
@@ -1041,12 +1057,15 @@ impl Varldsvy {
                     // to the cell center to keep the overlay on the island.
                     o_yta(q.x, q.z).unwrap_or(mitt.y)
                 } else if matches!(s.rum, Rum::Instans(_)) { o.mark(mitt) } else { o.mark(q) };
-                vec3(q.x, m.max(o.vatten(mitt)), q.z)
+                let water = o.vatten(q.with_y(m));
+                vec3(q.x, surface::top(m, water, v == Falt::Is), q.z)
             };
             let k = [h(0.0, 0.0), h(1.0, 0.0), h(1.0, 1.0), h(0.0, 1.0)];
+            // Island meshes have a 3 cm visual offset above their relief.
+            let bias = Vec3::Y * if pa_o { 0.06 } else { 0.02 };
             match v {
-                Falt::Is => { let e = Vec3::Y * 0.14; for i in [0, 1, 2, 0, 2, 3] { ip.push(k[i] + e); inn.push(Vec3::Y); ic.push([0.72, 0.9, 1.0, 1.0]); } for i in 0..4 { let j = (i + 1) % 4; if s.falt.get(&[(x, z - 1), (x + 1, z), (x, z + 1), (x - 1, z)][i]) == Some(&Falt::Is) { continue; } let n = [vec3(0.0, 0.0, -1.0), Vec3::X, Vec3::Z, vec3(-1.0, 0.0, 0.0)][i]; let l = Vec3::Y * 0.25; for q in [k[i] + e, k[i] - l, k[j] - l, k[i] + e, k[j] - l, k[j] + e] { ip.push(q); inn.push(n); ic.push([0.55, 0.8, 0.95, 1.0]); } } }
-                Falt::Kol | Falt::Blott | Falt::Eld => { let t = match v { Falt::Kol => 0.5, Falt::Eld => 0.6, _ => 0.3 }; for i in [0, 1, 2, 0, 2, 3] { p.push(k[i] + Vec3::Y * 0.06); c.push([[0.0, 1.0, 1.0, 0.0][i], [0.0, 0.0, 1.0, 1.0][i], 1.0, t]); } }
+                Falt::Is => { let e = bias; for i in surface::FACE { ip.push(k[i] + e); inn.push(Vec3::Y); ic.push([0.72, 0.9, 1.0, 1.0]); } for i in 0..4 { let j = (i + 1) % 4; if s.falt.get(&[(x, z - 1), (x + 1, z), (x, z + 1), (x - 1, z)][i]) == Some(&Falt::Is) { continue; } let n = [vec3(0.0, 0.0, -1.0), Vec3::X, Vec3::Z, vec3(-1.0, 0.0, 0.0)][i]; let l = Vec3::Y * 0.25; for q in [k[i] + e, k[i] - l, k[j] - l, k[i] + e, k[j] - l, k[j] + e] { ip.push(q); inn.push(n); ic.push([0.55, 0.8, 0.95, 1.0]); } } }
+                Falt::Kol | Falt::Blott | Falt::Eld => { let t = match v { Falt::Kol => 0.5, Falt::Eld => 0.6, _ => 0.3 }; for i in surface::FACE { p.push(k[i] + bias); c.push([[0.0, 1.0, 1.0, 0.0][i], [0.0, 0.0, 1.0, 1.0][i], 1.0, t]); } }
                 _ => {}
             }
         }
@@ -1087,13 +1106,19 @@ impl Varldsvy {
 
         ljus.sort_by(|a, b| a.0.total_cmp(&b.0));
         for (i, l) in self.lampor.iter_mut().enumerate() { match ljus.get(i) { Some(&(d, q, c, r)) if d < 60.0 => { let f = farg(c); l.set_visible(true); l.set_position(v3(q)); l.set_color(Color::from_rgb(f[0], f[1], f[2])); l.set_param(godot::classes::light_3d::Param::RANGE, r); l.set_param(godot::classes::light_3d::Param::ENERGY, (2.2 + (self.tid * 9.0 + i as f32 * 2.0).sin() * 0.25) * if i_rum || under { 1.4 } else { 1.0 }); } _ => l.set_visible(false) } }
-        // Use the exposed player position so the shower stops inside a mine
-        // or below a roof. The surface shader uses the same deposition rate.
-        self.rainfall = if s.har { o.rain(p) } else { 0. };
-        if self.rainfall > 0. && self.kvalitet > 0 {
-            let gust = karna::varld::vind(p, s.tid());
-            let heading = (p - kam).with_y(0.).normalize_or_zero();
-            self.moln.shower(p + heading * 2.5, vec3(gust.x, 0., gust.y), self.rainfall, dt);
+        // Outside the eaves the rain stays visible even when the traveller
+        // takes shelter. Share the local cover mask with the ground shader.
+        self.rainfall = if s.har && !i_rum { karna::kropp::ground::rain(p, s.tid()) } else { 0. };
+        if self.rainfall > 0. {
+            let removed = |id| s.borta.contains(&id);
+            let scene = s.omgivning(&[], &f, &removed);
+            self.cover.update(&scene, p);
+            if self.kvalitet > 0 {
+                let gust = karna::varld::vind(p, s.tid());
+                let heading = (p - kam).with_y(0.).normalize_or_zero();
+                let cover = &self.cover;
+                self.moln.shower(p + heading * 2.5, vec3(gust.x, 0., gust.y), self.rainfall, dt, |at| cover.open(at));
+            }
         }
         // Windborne seeds, ash, snow and spores.
         let q = vec2(p.x, p.z); let w = pragel(q); let t = self.moln.s.f(); let nara = kam.lerp(p, 1.6);

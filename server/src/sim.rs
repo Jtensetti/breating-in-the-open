@@ -325,7 +325,6 @@ impl Sim {
         // Elden sprids med vinden. Taket per process hindrar att en skogsbrand äter upp alla spelares tid.
         let manga = sprid.len() > 900;
         for (k, av) in sprid {
-            if manga && self.slump.f() < 0.7 { continue; }
             let (px, pz) = ((k.2 as f32 + 0.5) * RUTA, (k.3 as f32 + 0.5) * RUTA);
             let p = vec3(px, match k.1 {
                 1 => UNDER,
@@ -338,6 +337,8 @@ impl Sim {
                 self.satt_falt((k.0, k.1), k.2, k.3, Some((Falt::Kol, 40.)), av);
                 continue;
             }
+            // The spread budget never delays a rain front.
+            if manga && self.slump.f() < 0.7 { continue; }
             let v = if k.0 == 0 { vind(p, tid) } else { Vec2::ZERO };
             let (dx, dz) = [(1, 0), (-1, 0), (0, 1), (0, -1)][self.slump.n(4)];
             let chans = 0.16 + 0.3 * v.dot(vec2(dx as f32, dz as f32)).max(-0.4);
@@ -347,7 +348,8 @@ impl Sim {
             if k.1 == 2 && o_hojd(q).is_none() { continue; }
             if self.falt.contains_key(&(k.0, k.1, x, z)) { continue; }
             let (bed, film) = self.impact_surface(k.0, q, None, El::Eld);
-            if let Some(Some(fire @ (Falt::Eld, _))) = paverka_mark(bed, film, El::Eld) {
+            if let Some(Some(fire @ (Falt::Eld, _))) = paverka_mark(bed, film, El::Eld)
+                && self.med(k.0, p, |o| ground::open_path(o, p, q)) {
                 self.satt_falt((k.0, k.1), x, z, Some(fire), av);
             }
         }
@@ -676,12 +678,15 @@ impl Sim {
     fn faltverkan(&mut self, e: &mut Varelse, s: &mut Sp, dt: f32) {
         let p = e.k.pos;
         let l = faltlager(e.rum, p);
-        let hojd = self.med(e.rum, p, |o| p.y - o.mark(p).max(o.vatten(p) - 1.0));
-        if hojd > 2.5 { return; }
         let k = ((p.x / RUTA).floor() as i32, (p.z / RUTA).floor() as i32);
-        let lava = self.med(e.rum, p, |o| o.marktyp(p)) == Mark::Lava;
         let f = self.falt.get(&(l.0, l.1, k.0, k.1)).copied();
-        if let Some(f) = f {
+        let (water, lava, contact) = self.med(e.rum, p, |o| {
+            let water = o.vatten(p);
+            let floor = o.mark(p).max(water);
+            (water, p.y - floor < 0.4 && o.marktyp(p) == Mark::Lava,
+                f.filter(|f| ground::reaches(o, p, floor, f.f)))
+        });
+        if let Some(f) = contact {
             if f.f == Falt::Anga && s.nere <= 0.0 { e.hp = (e.hp + ANGA_LAKER * dt).min(e.maxhp); }
             if let Some(el) = falt_verkan(f.f) && s.nere <= 0.0 && !quays::sheltered(e.rum, p) {
                 // Någon annans eld skadar bara den som får skadas. Annars kunde eld bli ett sätt att plåga nybörjare.
@@ -689,8 +694,8 @@ impl Sim {
                 if far { paverka(&KOTT, &mut e.st, el, true); }
             }
         }
-        if lava && hojd < 0.4 && !matches!(f.map(|f| f.f), Some(Falt::Anga | Falt::Is)) && s.nere <= 0.0 { paverka(&KOTT, &mut e.st, El::Eld, true); e.hp -= 3.0; if e.hp <= 0.0 { e.hp = 0.0; self.fall(e, s, None); } }
-        if self.med(e.rum, p, |o| o.vatten(p) > p.y + 0.05) { e.st.brand = 0.0; e.st.blot = 6.0; }
+        if lava && !matches!(f.map(|f| f.f), Some(Falt::Anga | Falt::Is)) && s.nere <= 0.0 { paverka(&KOTT, &mut e.st, El::Eld, true); e.hp -= 3.0; if e.hp <= 0.0 { e.hp = 0.0; self.fall(e, s, None); } }
+        if water > p.y + 0.05 { e.st.brand = 0.0; e.st.blot = 6.0; }
     }
 
     fn slagtraff(&mut self, e: &mut Varelse, s: &mut Sp, eg: &Egenskaper, ind: &Indata) {
@@ -1034,27 +1039,42 @@ impl Sim {
     fn mark_mot_ting(&mut self, e: &mut Varelse) {
         let p = e.k.pos; let l = faltlager(e.rum, p);
         let (cx, cz) = ((p.x / RUTA).floor() as i32, (p.z / RUTA).floor() as i32);
-        for i in -1..=1 { for j in -1..=1 { if let Some(f) = self.falt.get(&(l.0, l.1, cx + i, cz + j)).copied() && f.f == Falt::Eld && e.st.brand <= 0.0 {
+        if e.st.brand > 0. { return; }
+        for i in -1..=1 { for j in -1..=1 {
+            let (x, z) = (cx + i, cz + j);
+            let Some(f) = self.falt.get(&(l.0, l.1, x, z)).copied() else { continue; };
+            if f.f != Falt::Eld { continue; }
+            // A vine can be the first obstruction. A wall in front of it
+            // catches the heat even when both share a neighbouring cell.
+            let from = vec3((x as f32 + 0.5) * RUTA, p.y, (z as f32 + 0.5) * RUTA);
+            if l.1 == 2 && o_hojd(from).is_none() { continue; }
+            let clear = self.med(e.rum, from, |o| {
+                let y = o.mark(from);
+                (y - p.y).abs() <= RUTA && forsta_stopp(o, from.with_y(y + 0.35), p + Vec3::Y * 0.35)
+                    .is_none_or(|hit| self.fast_mal(e.rum, hit) == Some(e.id))
+            });
+            if !clear { continue; }
             self.eff.push(Effekt { mal: e.id, av: f.av.map_or(0, |a| a.id), part: f.av, sort: Sort::Spelare, skada: 0.0, tyngd: 1.0, el: Some(El::Eld), knuff: Vec3::ZERO, kraft: 1.0, knut: false, hopp: 0, lyft: false }); return;
-        } } }
+        } }
     }
     fn falt_mot_mob(&mut self, e: &mut Varelse) {
         let p = e.k.pos; let l = faltlager(e.rum, p);
         let k = ((p.x / RUTA).floor() as i32, (p.z / RUTA).floor() as i32);
-        if let Some(f) = self.falt.get(&(l.0, l.1, k.0, k.1)).copied() {
-            if f.f == Falt::Anga { e.hp = (e.hp + ANGA_LAKER * 0.33).min(e.maxhp); }
-            if let Some(el) = falt_verkan(f.f) && self.med(e.rum, p, |o| p.y - o.mark(p)) < 1.5 {
+        let f = self.falt.get(&(l.0, l.1, k.0, k.1)).copied();
+        let (water, contact) = self.med(e.rum, p, |o| {
+            let water = o.vatten(p);
+            (water, f.filter(|f| ground::reaches(o, p, o.mark(p).max(water), f.f)))
+        });
+        if let Some(f) = contact {
+            if f.f == Falt::Anga { e.hp = (e.hp + ANGA_LAKER * (10. * DT)).min(e.maxhp); }
+            if let Some(el) = falt_verkan(f.f) {
                 self.eff.push(Effekt { mal: e.id, av: f.av.map_or(0, |a| a.id), part: f.av, sort: Sort::Spelare, skada: 0.0, tyngd: 0.0, el: Some(el), knuff: Vec3::ZERO, kraft: 0.0, knut: false, hopp: 9, lyft: false });
             }
         }
-        if e.rum == 0 {
-            let wet = if ar_under(p.y) {
-                deep_water(p).is_some_and(|y| p.y < y - 0.04)
-            } else {
-                p.y < -0.3 || (karna::back::i_backen(p) && p.y < 330.07)
-                    || spring_water(p).is_some_and(|y| p.y < y - 0.04)
-            };
-            if wet { e.st.brand = 0.0; e.st.blot = 6.0; }
+        // A missing instance must never borrow water from the outdoor fallback.
+        if (e.rum == 0 || self.rum.contains_key(&e.rum)) && water > p.y + 0.05 {
+            e.st.brand = 0.;
+            e.st.blot = 6.;
         }
     }
 
@@ -1460,9 +1480,31 @@ impl Sim {
         }
     }
     fn kedja(&mut self, fran: u64, rum: u32, p: Vec3, f: &Effekt) {
-        let mut v = vec![];
-        self.nara(rum, p, KEDJA, |x| if x.s.id != fran && x.s.pos.distance(p) < KEDJA && x.s.hp > 0.0 && (x.s.flaggor & flagga::BLOT != 0 || x.s.sort.def().material.leder) { v.push(x.s.id); });
-        for id in v.into_iter().take(8) { let mut g = f.clone(); g.mal = id; g.hopp = f.hopp + 1; g.skada = 0.0; g.knuff = Vec3::ZERO; g.kraft = f.kraft * 0.8; self.eff.push(g); }
+        // A body arc can jump through open air. Solid walls still break it.
+        let mut hits = vec![];
+        self.nara(rum, p, KEDJA, |x| {
+            let b = &x.s;
+            let d = b.pos.distance_squared(p);
+            if b.id != fran && d < KEDJA * KEDJA && b.hp > 0.
+                && (b.flaggor & flagga::BLOT != 0 || b.sort.def().material.leder) {
+                hits.push((d, b.id, b.pos));
+            }
+        });
+        hits.sort_unstable_by(|a,b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)));
+        let recipients = self.med(rum, p, |o| {
+            let chest = Vec3::Y * 0.7;
+            hits.into_iter().filter(|&(_, _, to)| inom_rackhall(o, p + chest, to + chest))
+                .take(8).map(|(_, id, _)| id).collect::<Vec<_>>()
+        });
+        for id in recipients {
+            let mut g = f.clone();
+            g.mal = id;
+            g.hopp = f.hopp + 1;
+            g.skada = 0.;
+            g.knuff = Vec3::ZERO;
+            g.kraft = f.kraft * 0.8;
+            self.eff.push(g);
+        }
     }
 
     fn traffa_spelare(&mut self, e: &mut Varelse, f: &Effekt) {

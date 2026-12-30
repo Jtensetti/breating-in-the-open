@@ -72,6 +72,8 @@ func _ready() -> void:
 	var view = game.survey
 	var mask: int = game.kam.cull_mask
 	var original: Shader = game.varld.mark_mat.shader
+	check(game.varld.rain_cover() == null, "Offline survey sampled live weather")
+	check(game.varld.mark_mat.get_shader_parameter("rain_frame") == Vector3.ZERO, "Rain mask is not idle")
 	check(game.varld.ground_film() == Vector3.ZERO, "Weather persisted into the offline survey")
 	check(game.varld.mark_mat.get_shader_parameter("surface_film") == Vector3.ZERO, "Missing ground film")
 	var frame: Vector4 = game.varld.mark_mat.get_shader_parameter("pour_frame")

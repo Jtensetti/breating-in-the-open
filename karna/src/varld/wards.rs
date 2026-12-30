@@ -52,6 +52,9 @@ impl Ward {
         };
         lerp(self.approach, self.y, t)
     }
+    fn deck_material(&self) -> super::Mark {
+        if matches!(self.index, 2 | 5 | 9 | 11) { super::Mark::Sten } else { super::Mark::Tra }
+    }
     // Deck centre, half width, half length. The river occupies the ground
     // mesh. The bridge is a separate solid so people can pass beneath it.
     pub fn span(&self) -> Option<(Vec3, f32, f32)> {
@@ -405,15 +408,10 @@ pub fn obstacles(p: Vec3, r: f32, _absent: &dyn Fn(u32) -> bool, out: &mut Vec<H
                 out.push(h);
             }
         };
-        push(Hinder::lada(
-            mid.x,
-            mid.z,
-            width,
-            length,
-            angle,
-            mid.y - 0.48,
-            mid.y,
-        ));
+        push(Hinder {
+            surface: w.deck_material(),
+            ..Hinder::lada(mid.x, mid.z, width, length, angle, mid.y - 0.48, mid.y)
+        });
         for sign in [-1., 1.] {
             let at = vec2(mid.x, mid.z) + w.right * sign * (width - 0.1);
             push(Hinder::lada(
@@ -442,11 +440,7 @@ pub fn deck(p: Vec3) -> Option<super::Mark> {
     ((p.y - mid.y).abs() <= 0.55
         && (q.x - w.lane(122.)).abs() <= width + 0.15
         && (q.y - 122.).abs() <= length + 0.35)
-        .then_some(if matches!(w.index, 2 | 5 | 9 | 11) {
-            super::Mark::Sten
-        } else {
-            super::Mark::Tra
-        })
+        .then_some(w.deck_material())
 }
 
 // Short spurs from the four starting settlements, on the side opposite

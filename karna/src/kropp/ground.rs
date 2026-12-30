@@ -40,7 +40,8 @@ pub fn rain(p: Vec3, time: f64) -> f32 {
     liquid * mjuk(threshold, (threshold + 0.24).min(1.), front)
 }
 
-fn exposed(p: Vec3, obstacles: &[Hinder]) -> bool {
+/// Check point cover using the same nearby colliders as the locomotion pass.
+pub fn exposed(p: Vec3, obstacles: &[Hinder]) -> bool {
     !obstacles
         .iter()
         .any(|h| h.y0 > p.y + 0.08 && h.avst(p.x, p.z).0 <= 0.)
@@ -159,7 +160,8 @@ impl Contact {
             Tra => (lerp(13., 6.8, wet), lerp(0.46, 0.19, wet), 0., 0.),
             Moss => (lerp(11., 5., wet), 0.22, 0.07 * wet, 0.),
             Sno => (10., 0.05, 0., 1.),
-            Aska => (11., 0.35, 0., 1.),
+            // The loose ash crust carries boots. A galloping hoof breaks through.
+            Aska => (11., 0.35, 0., if mounted { 1. } else { 0. }),
             Vatten | Lava => (13., 0.6, 0., 0.),
         };
         let load = if mounted { 1.48 } else { 1. };
@@ -185,12 +187,14 @@ impl Contact {
         }
     }
 
-    /// The uphill component costs effort even when crossing diagonally.
-    /// On the descent the same surface sets the braking distance.
-    pub fn traverse(self, direction: Vec2, n: Vec3) -> (f32, f32) {
-        let incline = -direction.dot(vec2(n.x, n.z));
-        let uphill = (incline - 0.18).max(0.);
-        let descent = (-incline - 0.12).max(0.);
+    /// The chosen heading sets the uphill target. Existing momentum sets
+    /// braking on a descent even when the player lets go or turns back.
+    pub fn traverse(self, direction: Vec2, velocity: Vec2, n: Vec3) -> (f32, f32) {
+        let grade = vec2(n.x, n.z);
+        let heading = direction.normalize_or_zero();
+        let rolling = velocity.try_normalize().unwrap_or(heading);
+        let uphill = (-heading.dot(grade) - 0.18).max(0.);
+        let descent = (rolling.dot(grade) - 0.12).max(0.);
         let loss = uphill * (0.32 + (13. - self.grip).max(0.) * 0.018);
         (self.pace * (1. - loss), self.grip / (1. + 0.86 * descent))
     }
@@ -209,21 +213,24 @@ fn on_road(p: Vec3) -> bool {
 }
 
 impl Omgivning<'_> {
+    /// A solid raised support shields feet from a field on the lower bed.
+    /// Both step effects and locomotion use the material on the top face.
+    pub fn footing(&self, p: Vec3, support: Option<Mark>) -> (Mark, Option<Falt>) {
+        match support {
+            Some(m) => (m, None),
+            None => (self.marktyp(p), self.falt_vid(p.x, p.z)),
+        }
+    }
+
     pub(super) fn contact(
         &self,
         p: Vec3,
         obstacles: &[Hinder],
-        raised: bool,
+        support: Option<Mark>,
         mounted: bool,
     ) -> Contact {
         let world = matches!(self.rum, Rum::Varld);
-        let bed = self.marktyp(p);
-        let field = if raised && bed != Mark::Tra {
-            None
-        } else {
-            self.falt_vid(p.x, p.z)
-        };
-        let m = if raised { Mark::Tra } else { bed };
+        let (m, field) = self.footing(p, support);
         let rate = if world && matches!(field, None | Some(Falt::Anga | Falt::Kvav)) {
             rain(p, self.tid)
         } else {

@@ -218,6 +218,68 @@ mod tests {
     }
 
     #[test]
+    fn wet_beds_follow_the_collision_diagonal_at_river_and_ocean_edges() {
+        let w = Varld::ny();
+        let verify = |p: Vec2, level: f32, name: &str| {
+            let floor = w.hojd(p.x, p.y, false);
+            let material = w.mark(p.x, p.y, false);
+            assert_eq!(
+                material == Vatten,
+                floor < level,
+                "{name} at {p:?} has {material:?} on floor {floor} with water at {level}"
+            );
+        };
+        // Both cells straddle sea level along the western shore.
+        for p in [vec2(-354999., 22501.), vec2(-264999., 267501.)] {
+            verify(p, 0., "Western shore");
+        }
+        // Sample actual two-metre cells, including steep diagonal cuts.
+        for river in rivers::all() {
+            for pair in river.nodes.windows(2) {
+                let d = pair[1] - pair[0];
+                let across = vec2(d.x, d.z).normalize().perp();
+                for j in 0..15 {
+                    let q = pair[0] + d * (j as f32 / 15.);
+                    for i in -10..=10 {
+                        let p = vec2(q.x, q.z) + across * (2. * i as f32);
+                        let centre = (p * 0.5).floor() * 2. + Vec2::ONE;
+                        if let Some(s) = rivers::sample(centre) {
+                            verify(centre, s.level, river.name);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn a_single_cell_can_have_both_a_dry_lip_and_a_submerged_foot() {
+        let w = Varld::ny();
+        let env = scene(&w);
+        // Keep both probes inside the same two-metre contact cell. These
+        // are the sea shore, the Bobbin, Milk Run and the flooded pump yard.
+        for (x, z, below) in [
+            (-355000., 22500., false),
+            (1926., -2482., false),
+            (3000., 1080., false),
+            (-1370., 2138., true),
+        ] {
+            let mut wet = 0;
+            for i in 0..8 {
+                for j in 0..8 {
+                    let x = x + 0.25 * i as f32;
+                    let z = z + 0.25 * j as f32;
+                    let at = vec3(x, w.hojd(x, z, below), z);
+                    let under_water = at.y < env.vatten(at);
+                    wet += usize::from(under_water);
+                    assert_eq!(env.marktyp(at) == Vatten, under_water, "{at:?}");
+                }
+            }
+            assert!((1..64).contains(&wet), "no shoreline at {x} {z}");
+        }
+    }
+
+    #[test]
     fn fast_rivers_have_more_shingle_than_mud_on_walkable_banks() {
         let w = Varld::ny();
         let env = scene(&w);

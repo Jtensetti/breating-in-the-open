@@ -156,7 +156,7 @@ func bilder() -> void:
 func titta() -> void:
 	var adress: String = val.adress
 	spel.menyer.stang_allt(); spel.menyer.visa_laddar()
-	spel.anslutning = [adress, "Kamera", 0]; spel.varld.anslut(adress, "Kamera", "hemlig-Kamera", 0)
+	spel.anslutning = [adress, "Kamera", 0]; spel.varld.anslut(adress, "Kamera", "hemlig-Kamera", 0, 1.0)
 	while not spel.inne: await get_tree().process_frame
 	spel.klocka = 0.42; spel.hud.modulate.a = 1.0
 	await vanta(float(val.get("t", "6")))
