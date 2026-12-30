@@ -2,13 +2,13 @@
   "id": "V321",
   "stage": "geometry",
   "passed": true,
-  "asset_sha256": "bf2638dc211c83599b1e37affcc53f4603185a72e20356785fdf256b5511c1d9",
+  "asset_sha256": "83263b2ceb0d3acfcf7a58f5c65518f5e9ab28b46b4e05283a3d0b756e633272",
   "evidence": {
-    "triangles": 22477,
+    "triangles": 17434,
     "base_triangles": 179560,
     "materials": 1,
-    "bytes": 2311972,
-    "uv": "All 34 meshes have normal vectors and unit square UVs.",
-    "scope": "Close model. Decimated embroidery; 18,000 triangle budget and distance meshes remain future optimisation."
+    "bytes": 1927156,
+    "uv": "All 34 meshes have normals and UV0 inside the unit square. No collapsed UV triangles.",
+    "scope": "Near model inside 18,000 triangles. The hands, eye highlights and four apron leaves retain the previous moving densities. No distance meshes."
   }
 }

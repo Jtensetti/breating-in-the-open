@@ -10,6 +10,15 @@ from finish_horn_women import Horn,CUT,rot,ease,mix,chain,SIDES
 CUT['V321']=(1.896571/910,62,112,151,164,'fold')
 DUR={'idle-loop':72,'walk-loop':30,'run-loop':20,'turn':36,'action_V321_fold':64}
 
+# Fraction of the standing study retained by the moving cut.
+REDUCTION={
+    'Ivory mask':.148, 'Blue pin lights':.22, 'Horn mask seat':.052,
+    'Nape and speckled head':.107, 'Lowered hood':.05,
+    'charcoal gathers':.158, 'forearm':.25, 'crescent hand':.25,
+    'bare ankle':.25, 'rolled cuff':.046, 'maple clog':.081,
+    'front apron':.11, 'rear apron':.11, 'Plum back':.055,
+}
+
 @lru_cache(None)
 def leather(clip):
     # Independent damped responses to periodic belt acceleration. Soft
@@ -75,11 +84,11 @@ class Glass(Horn):
                     # Keep lower blousing above folded leather.
                     p.z+=8*ease((634-p.z)/60)
                 v.co=inv@(p*self.unit)
-            if name in ('Ivory mask','Blue pin lights'):ratio=.22
-            elif name in ('Horn mask seat','Nape and speckled head'):ratio=.15
-            elif name.endswith(('charcoal gathers','forearm','crescent hand','bare ankle')):ratio=.25
-            elif name.endswith(('apron','maple clog')):ratio=.11
-            else:ratio=.075
+            # Keep the hands, the four embroidered leaves and the eye inlays
+            # at their original moving density. Take most of the savings from
+            # the mask backing, the loose trouser folds and the hood.
+            section=name.removeprefix('Left ').removeprefix('Right ')
+            ratio=REDUCTION.get(section,.075)
             mod=o.modifiers.new('Reduced moving cut','DECIMATE');mod.ratio=ratio
             bpy.context.view_layer.objects.active=o;bpy.ops.object.modifier_apply(modifier=mod.name)
             o.data.validate();o.data.update()
@@ -168,4 +177,3 @@ if __name__=='__main__':
     model=Glass('V321');model.rig.name=model.rig.data.name='Shadowfolk'
     model.rig['lineage']='Shadowfolk'
     model.animate();model.save()
-
