@@ -1,0 +1,13 @@
+{
+  "id": "V411",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "008a0ffc7931e33bd6891cf3eff806386d553e9b45be0759386960aadc97e101",
+  "evidence": {
+    "smoke": "V411.glb  60 bones  30 meshes  action_V411_reluctant_beat 43°, idle-loop 5° loop, run-loop 38° loop, turn 90°, walk-loop 24° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/V411.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

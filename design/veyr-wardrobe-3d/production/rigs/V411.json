@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V411",
+    "errors": [],
+    "warnings": [],
+    "joints": 60,
+    "weighted_joints": 48,
+    "meshes": 30,
+    "vertices": 17239,
+    "clips": {
+      "action_V411_reluctant_beat": {
+        "seconds": 2.133,
+        "deform_m": 0.7774,
+        "shift_m": 0.6119
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0695,
+        "shift_m": 0.0696
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4444,
+        "shift_m": 0.4356
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.3444,
+        "shift_m": 1.0071,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.3058,
+        "shift_m": 0.2844
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V411.png": "206255aca889f3f3b920e7a1242fd4022994e3a2d4db842dfb069f9b0b6d6ed0",
+    "production/poses/V411.json": "337010898f67142b1eaf4baa3db80663ffc0f52b1bb93c275717124f704be3bd",
+    "rigged/V411.glb": "008a0ffc7931e33bd6891cf3eff806386d553e9b45be0759386960aadc97e101"
+  },
+  "godot": "V411.glb  60 bones  30 meshes  action_V411_reluctant_beat 43°, idle-loop 5° loop, run-loop 38° loop, turn 90°, walk-loop 24° loop"
+}

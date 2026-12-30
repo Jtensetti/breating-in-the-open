@@ -345,6 +345,7 @@ def main():
                '[Flight harness and pear reach](wing-interim-motion.md) · '
                '[Folding collar, velvet stride and three steps](shadow-lantern-motion.md) · '
                '[Free fall, fan, soloist and pivot](wing-evening-motion.md) · '
+               '[Survey, sprint, hop bag and one wingbeat](wing-men-motion.md) · '
                '[Wingfolk interim studies](wing-interim.md) · '
                '[Foxfolk women variations](fox-womenswear.md) · '
                '[Bearfolk men variations in motion](bear-variations-motion.md) · '
