@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "931",
+    "errors": [],
+    "warnings": [],
+    "joints": 48,
+    "weighted_joints": 35,
+    "meshes": 44,
+    "vertices": 30030,
+    "clips": {
+      "action_931_sow": {
+        "seconds": 2.133,
+        "deform_m": 0.4048,
+        "shift_m": 0.4066
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0373,
+        "shift_m": 0.0442
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.3942,
+        "shift_m": 0.4226
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.313,
+        "shift_m": 0.8064,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.244,
+        "shift_m": 0.2767
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/931.png": "f93197f5838159fd99c1a350c0ccafa8f1e3e338351a32e1b4db4651423a5b8e",
+    "production/poses/931.json": "2fe969bbd1df36d3fcd94252a243f94318e2a496f5ee1796704668cf8869387e",
+    "rigged/931.glb": "778f6697dd94a66b1a82a5f778439dbee54d6a864d3a4c51135a3f1ecc7e6fe9"
+  },
+  "godot": "931.glb  48 bones  44 meshes  action_931_sow 41°, idle-loop 4° loop, run-loop 38° loop, turn 90°, walk-loop 24° loop"
+}

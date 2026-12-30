@@ -1,0 +1,13 @@
+{
+  "id": "911",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "e535b38eea05e588363b1550aed72967aa68a1854b129414cadcef0161571f42",
+  "evidence": {
+    "smoke": "911.glb  49 bones  36 meshes  action_911_lookout 21°, idle-loop 5° loop, run-loop 38° loop, turn 90°, walk-loop 24° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/911.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

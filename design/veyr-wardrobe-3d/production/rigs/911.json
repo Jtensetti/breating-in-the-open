@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "911",
+    "errors": [],
+    "warnings": [],
+    "joints": 49,
+    "weighted_joints": 37,
+    "meshes": 36,
+    "vertices": 29857,
+    "clips": {
+      "action_911_lookout": {
+        "seconds": 2.133,
+        "deform_m": 0.1486,
+        "shift_m": 0.2041
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0378,
+        "shift_m": 0.04
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4084,
+        "shift_m": 0.4325
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.3223,
+        "shift_m": 0.6617,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2599,
+        "shift_m": 0.2862
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/911.png": "6cb15d1dbb92144904e743f5ec0d141fbb01cf5473774c375e5be4284897f3d9",
+    "production/poses/911.json": "b903cf3061c362baa5b8c18a51d011fcaf55a47640b4e3f0f4508b828148f0b5",
+    "rigged/911.glb": "e535b38eea05e588363b1550aed72967aa68a1854b129414cadcef0161571f42"
+  },
+  "godot": "911.glb  49 bones  36 meshes  action_911_lookout 21°, idle-loop 5° loop, run-loop 38° loop, turn 90°, walk-loop 24° loop"
+}

@@ -297,6 +297,7 @@ def main():
                '[From the well to the ropewalk](well-to-ropewalk.md) · '
                '[Harbour and sky](harbour-and-sky.md) · '
                '[From Hushfell to Leth](hushfell-to-leth.md) · '
+               '[Antlers, plaits and seed pockets in motion](forest-motion.md) · '
                '[Forest guardians](forest-guardians.md) · '
                '[Bearfolk](bearfolk.md) · '
                '[Adult Foxfolk](foxfolk.md) · '
