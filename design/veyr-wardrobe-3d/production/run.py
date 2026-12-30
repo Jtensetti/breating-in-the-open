@@ -196,6 +196,7 @@ def main():
            f'**{len(bases)} of {len(PLATE)}** base models verified · **{len(rigs)}** rigged · **{totals["engine"]}** passed all motion and engine checks',
            '', '[Procedure](README.md) · '
                '[Physics and materials](../MECHANICS.md) · '
+               '[Couriers, weavers and hosts in motion](fox-womenswear-motion.md) · '
                '[Foxfolk women variations](fox-womenswear.md) · '
                '[Bearfolk men variations](bear-variations.md) · '
                '[Bearfolk women in motion](bear-dress-motion.md) · '

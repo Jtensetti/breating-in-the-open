@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "S107",
+    "errors": [],
+    "warnings": [],
+    "joints": 47,
+    "weighted_joints": 30,
+    "meshes": 34,
+    "vertices": 17698,
+    "clips": {
+      "action_S107_cutback": {
+        "seconds": 2.133,
+        "deform_m": 0.6863,
+        "shift_m": 1.1324
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.1012,
+        "shift_m": 0.1941
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.577,
+        "shift_m": 0.6413
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2082,
+        "shift_m": 0.7276,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.3797,
+        "shift_m": 0.4502
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/S107.png": "09a9fa2f3a0431e2ba65ed56f27cab23724bd2a077918e61b7a7f2b8d7012fd0",
+    "production/poses/S107.json": "b1c4810033501828c2ac1b6d28c9138219f2751b71118fd15144e05d6cd13194",
+    "rigged/S107.glb": "5b2d30dbdd70117aa53dd58ba69ce1ed43845485ee76d471ea237b89ec72f926"
+  },
+  "godot": "S107.glb  47 bones  34 meshes  action_S107_cutback 135°, idle-loop 12° loop, run-loop 63° loop, turn 90°, walk-loop 40° loop"
+}
