@@ -11,8 +11,8 @@ def build():
     lower(3,'53223b',GOLD,'472a23',86)
     body=torso(3,wine,iris,fur)
     skirt(3,'493432','372528',INK,66,182,144,419,fur)
-    section('Parted crown')
     for s,side in SIDES:
+        section('Parted crown')
         orb((s*65,-23,877),(7,6,8),b.brass,8,4)
         for k in range(5):
             pipe([(s*3,-37+9*k,891),(s*35,-50+10*k,886),(s*65,-35+10*k,856),
