@@ -57,6 +57,19 @@ def validate(ids,records):
             print(checked.stdout)
             raise ValueError('Unexpected wing intersections or membrane measurements')
         print('Wing membrane and GLB alpha checks passed for',*check_ids)
+    bird_reports={item['id']:item for item in read(HERE/'birdfolk-checks.json')}
+    if set(bird_reports)!={'611','621','631','641'}:
+        raise ValueError('Missing Birdfolk measurements')
+    check_ids=[code for code in ids if code in bird_reports]
+    if check_ids:
+        checked=subprocess.run([os.getenv('BLENDER','blender'),'-b','--factory-startup','--disable-autoexec',
+                 '--python-exit-code','1','-P',str(ROOT/'src/check_birdfolk.py'),'--',*check_ids],
+                 cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+        measured=[json.loads(line[5:]) for line in checked.stdout.splitlines() if line.startswith('BIRD ')]
+        if checked.returncode or measured!=[bird_reports[code] for code in check_ids]:
+            print(checked.stdout)
+            raise ValueError('Birdfolk clearance measurements changed')
+        print('Birdfolk rest-pose checks passed for',*check_ids)
     return {code:{'blender':a[code],'godot':b[code],
                   'sha256':{k:digest(ROOT/records[code][k]) for k in ('source','blender','glb','views')}} for code in ids}
 
@@ -107,7 +120,7 @@ def main():
     if command!='verify':return
     lines=['# Production register','',
            f'**{len(bases)} of {len(PLATE)}** base models verified · **{totals["engine"]}** passed all motion and engine checks',
-           '', '[Procedure](README.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)','',
+           '', '[Procedure](README.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)','',
            '| Faction | Verified bases | Total plates | Finished |','| --- | ---: | ---: | ---: |']
     for f in ('Skeld Watch','Stormkin','Hearthbound','Merefolk'):
         keys=[p['id'] for p in PLATES if p['faction']==f]
