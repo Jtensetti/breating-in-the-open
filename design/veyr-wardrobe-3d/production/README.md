@@ -1,6 +1,6 @@
 # Wardrobe production
 
-[Current register and next group](index.md) · [Elves and Knytlings](comparisons.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Verified assets](status.json) · [Illustrated sources](../../veyr-wardrobe/index.md) · [Finishing brief](HANDOFF.md)
+[Current register and next group](index.md) · [Elves and Knytlings](comparisons.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Verified assets](status.json) · [Illustrated sources](../../veyr-wardrobe/index.md) · [Finishing brief](HANDOFF.md)
 
 Work from the current tip of `design/veyr-kit-1.5.1` in `Jtensetti/breating-in-the-open`. Keep source plates, high-detail studies and playable project files separate. The original eight figures remain the reference cast for the linked display case. New releases go in the same model directories and the [production register](index.md).
 
@@ -34,6 +34,8 @@ The selected checks use saved Blender meshes. Run a focused check with the same 
 | --- | --- | --- |
 | 112, 122, 132, 212 | Waist ties, winter overlap, horse panels, beard, apron, braces and tail opening | [From Hushfell to Leth](travellers-checks.json) |
 | 222, 232, 242, 312 | Tail openings, closures, hood, harness and ten rigid wing orientations | [Harbour and sky](harbour-checks.json) · [Pilot membranes](pilot-checks.json) |
+| 322, 332, 342, 412 | Wing sweeps, embroidery height, apron, cape, braces and eleven rigid mask inclinations | [The well and the ropewalk](ropewalk-checks.json) |
+| 322, 332, 342 | Wing surface separation, opaque veins, exported and imported alpha | [Membranes](airmen-checks.json) · [Godot import](airmen-godot.json) |
 | 311–341 and 312 | Godot wing transparency, alpha values and opaque surface counts | [Imported membranes](godot-membranes.json) |
 | 311–341 | Transparent membranes and exported material settings | [Wingfolk](wing-checks.json) |
 | 611–641 | Specific surfaces near the harness, tail, coat, apron and crest | [Birdfolk](birdfolk-checks.json) |

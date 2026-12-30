@@ -42,10 +42,20 @@ def validate(ids,records):
         data=(ROOT/r['views']).read_bytes()
         if data[:8]!=b'\x89PNG\r\n\x1a\n' or struct.unpack('>II',data[16:24])!=(2120,840):
             raise ValueError('Expected a rendered four-view PNG for '+code)
-    a=run([os.getenv('BLENDER','blender'),'-b','--factory-startup','--disable-autoexec',
-           '--python-exit-code','1','-P',str(ROOT/'src/verify.py'),'--',*ids])
-    b=run([os.getenv('GODOT','godot'),'--headless','--script',str(ROOT/'check.gd'),'--',str(ROOT),*ids])
-    if set(a)!=set(ids) or set(b)!=set(ids):raise ValueError('Incomplete tool results')
+    # Bound memory and keep Blender's buffered file-read diagnostics from
+    # splitting a PASS line on long runs. Require both tools for every ID.
+    a,b={},{}
+    for start in range(0,len(ids),24):
+        batch=ids[start:start+24]
+        for engine,output,cmd in (
+            ('Blender',a,[os.getenv('BLENDER','blender'),'-b','--factory-startup','--disable-autoexec',
+                 '--python-exit-code','1','-P',str(ROOT/'src/verify.py'),'--']),
+            ('Godot',b,[os.getenv('GODOT','godot'),'--headless','--script',
+                 str(ROOT/'check.gd'),'--',str(ROOT)])):
+            rows=run([*cmd,*batch])
+            if set(rows)!=set(batch):
+                raise ValueError(f'{engine} result mismatch: {sorted(set(rows)^set(batch))}')
+            output.update(rows)
     for report_stem, script, prefix, label, expected_ids in [
             ('wing','check_wings','WING ','Wing membrane and GLB alpha',{'311','321','331','341'}),
             ('birdfolk','check_birdfolk','BIRD ','Birdfolk rest-pose',{'611','621','631','641'}),
@@ -53,6 +63,8 @@ def validate(ids,records):
             ('travellers','check_travellers','TRAVEL ','Travellers garment and hardware',{'112','122','132','212'}),
             ('harbour','check_harbour','QUAY ','Harbour fittings and rigid wing spread',{'222','232','242','312'}),
             ('pilot','check_wings','WING ','Pilot membranes and GLB alpha',{'312'}),
+            ('airmen','check_wings','WING ','Three membrane sets and GLB alpha',{'322','332','342'}),
+            ('ropewalk','check_ropewalk','WALK ','Fittings, wing spread and mask tilt',{'322','332','342','412'}),
             ('bearfolk','check_bearfolk','BEAR ','Bearfolk garment and rigid bell',{'811','821','831','841'}),
             ('foxfolk','check_foxfolk','FOX ','Foxfolk garment and rigid ear',{'711','721','731','741'})]:
         reports={item['id']:item for item in read(HERE/(report_stem+'-checks.json'))}
@@ -69,9 +81,9 @@ def validate(ids,records):
                 raise ValueError(label+' measurements changed')
             print(label+' checks passed for',*check_ids)
     # Check the generated Godot materials as well as the GLB declarations.
-    membranes={item['id']:item for name in ('wing','pilot')
+    membranes={item['id']:item for name in ('wing','pilot','airmen')
                for item in read(HERE/(name+'-checks.json'))}
-    runtime={item['id']:item for item in read(HERE/'godot-membranes.json')}
+    runtime={item['id']:item for item in read(HERE/'godot-membranes.json')+read(HERE/'airmen-godot.json')}
     if set(runtime)!=set(membranes):
         raise ValueError('Godot membrane records incomplete')
     wing_ids=[code for code in ids if code in runtime]
@@ -140,7 +152,7 @@ def main():
     if command!='verify':return
     lines=['# Production register','',
            f'**{len(bases)} of {len(PLATE)}** base models verified · **{totals["engine"]}** passed all motion and engine checks',
-           '', '[Procedure](README.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)','',
+           '', '[Procedure](README.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)','',
            '| Faction | Verified bases | Total plates | Finished |','| --- | ---: | ---: | ---: |']
     for f in ('Skeld Watch','Stormkin','Hearthbound','Merefolk'):
         keys=[p['id'] for p in PLATES if p['faction']==f]
