@@ -1,6 +1,6 @@
 {
   "plate_count": 213,
-  "verified_base_count": 165,
+  "verified_base_count": 166,
   "phase": "base",
   "verified_finishing_counts": {
     "anatomy": 129,
@@ -35,7 +35,6 @@
     "S303",
     "S304",
     "S404",
-    "S106",
     "V103",
     "V203",
     "V403",
@@ -177,7 +176,7 @@
     "S303": "missing",
     "S304": "missing",
     "S404": "missing",
-    "S106": "missing",
+    "S106": "base done",
     "S107": "verified",
     "S108": "verified",
     "V101": "verified",
@@ -1931,6 +1930,16 @@
         "blender": "f3925273b4aecc493043766da73d1f681ea5cbe6cdd0a13ebca6e08e5c8ef96e",
         "glb": "6db31c834c27c7c5ec6d10ba7ca6ca4647a7b56a52e6572a1f84eb319f770c24",
         "views": "85058e8df8e4aafc79101a24cff6d8dc55266c3789cbfb67b1d2c621d1a638e7"
+      }
+    },
+    "S106": {
+      "blender": "PASS S106 | 43 meshes | 16044 triangles | 2.0357 m",
+      "godot": "PASS S106  43 meshes  49 assignments  3 materials  16044 triangles  Ymin 0.000000 m  H 2.035685 m",
+      "sha256": {
+        "source": "065a4c6b31253b7dd28473a0ddd95df66be4520d15f06495a92998c48efcfe04",
+        "blender": "f42d819f4308beb4623b0b5554cbff4cea48d0995aff03efe8e5174d3e5f97a3",
+        "glb": "bad6db13514649b4c682b8d161f3fabbf42cfd436560e8a557aa9ad39723845d",
+        "views": "d97bb8302497669961f63a2fb349a69120a3cd8db95b92349b8597b819d9b7ce"
       }
     }
   },
