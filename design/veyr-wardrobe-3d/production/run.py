@@ -64,6 +64,7 @@ def validate(ids,records):
             ('harbour','check_harbour','QUAY ','Harbour fittings and rigid wing spread',{'222','232','242','312'}),
             ('pilot','check_wings','WING ','Pilot membranes and GLB alpha',{'312'}),
             ('nave','check_nave','NAVE ','Dry Nave masks and hoods',{'413','423','433','443'}),
+            ('rook','check_rook','ROOK ','Rookery children fit',{'613','623','633','643'}),
             ('crag','check_crag','CRAG ','Young Hornfolk fit',{'513','523','533','543'}),
             ('orchard','check_orchard','ORCHARD ','Orchard attachments and rigid wing arcs',{'313','323','333','343'}),
             ('young-wings','check_wings','WING ','Young wing surfaces',{'313','323','333','343'}),
@@ -131,6 +132,25 @@ def validate(ids,records):
             if actual!=expected:
                 raise ValueError('Godot alpha values differ from GLB on '+code)
         print('Godot membrane checks passed for',*wing_ids)
+    rook_ids=[code for code in ids if code in {'613','623','633','643'}]
+    if rook_ids:
+        saved={r['id']:r for r in read(HERE/'rook-godot.json')}
+        fits={r['id']:r for r in read(HERE/'rook-checks.json')}
+        checked=subprocess.run([os.getenv('GODOT','godot'),'--headless','--script',
+            str(ROOT/'src/check_rook.gd'),'--',str(ROOT),*rook_ids],cwd=ROOT,
+            stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+        measured=[json.loads(line[5:]) for line in checked.stdout.splitlines() if line.startswith('FANS ')]
+        if checked.returncode or measured!=[saved[code] for code in rook_ids]:
+            print(checked.stdout)
+            raise ValueError('Imported feather sweep changed')
+        for code in rook_ids:
+            aabb=fits[code]['bounds_mm']
+            imported=saved[code]['bounds_mm']
+            if len(aabb)!=26 or len(imported)!=26 or any(
+                    len(x)!=6 or len(y)!=6 or max(abs(i-j) for i,j in zip(x,y))>1
+                    for x,y in zip(aabb,imported)):
+                raise ValueError('Feather bounds differ by more than 1 mm on '+code)
+        print('Godot feather sweeps passed for',*rook_ids)
     hood_ids=[code for code in ids if code in {'413','423','433','443'}]
     if hood_ids:
         saved={r['id']:r for r in read(HERE/'nave-godot.json')}
@@ -286,7 +306,7 @@ def main():
                '[Elven children](elf-children.md) · '
                '[Fox cubs in motion](cub-motion.md) · '
                '[Fox cubs](fox-cubs.md) · '
-               '[Wingfolk](wingfolk.md) · [Orchard children](orchard-children.md) · [Dry Nave children](nave-children.md) · [Young Hornfolk](crag-children.md) · '
+               '[Wingfolk](wingfolk.md) · [Orchard children](orchard-children.md) · [Dry Nave children](nave-children.md) · [Rookery children](rook-children.md) · [Young Hornfolk](crag-children.md) · '
                '[Lift mechanic in motion](V110-motion.md) · '
                '[The line rail, saddle grip, squat and ferry signal](harbour-women-motion.md) · '
                '[Canal workers in motion](canal-men-motion.md) · '
