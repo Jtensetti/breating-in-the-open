@@ -1,0 +1,13 @@
+{
+  "id": "V207",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "dac87b5549e7c20451e6c7a5b4e70e194479a0a4b48158cc9ec81ccb01ee219b",
+  "evidence": {
+    "smoke": "V207.glb  42 bones  19 meshes  action_V207_trot 19°, idle-loop 4° loop, run-loop 57° loop, turn 90°, walk-loop 36° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/V207.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

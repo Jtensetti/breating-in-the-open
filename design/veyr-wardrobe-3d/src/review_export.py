@@ -21,7 +21,7 @@ CLEAR.update({
 })
 
 
-def inspect(code, sheet=True):
+def inspect(code, sheet=True, *, action_fraction=.5, suffix=''):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene=bpy.context.scene
     scene.render.fps=30
@@ -50,7 +50,7 @@ def inspect(code, sheet=True):
         if hasattr(a,'slots') and len(a.slots):
             rig.animation_data.action_slot=a.slots[0]
         end=round(a.frame_range[1])
-        chosen=round(end*{'idle-loop':.25,'walk-loop':.50,'run-loop':.33,'turn':.42}.get(name,.5))
+        chosen=round(end*{'idle-loop':.25,'walk-loop':.50,'run-loop':.33,'turn':.42}.get(name,action_fraction))
         low,high=100,-100
         brush_low=(100,None)
         collisions={x+' / '+y:[] for x,y in pairs}
@@ -90,7 +90,7 @@ def inspect(code, sheet=True):
         print('POSE',code,name,{k:len(v) for k,v in collisions.items() if v},report[name]['lowest_sole_m'],flush=True)
     dest=ROOT/'production'/'poses'
     dest.mkdir(parents=True,exist_ok=True)
-    (dest/(code+'.json')).write_text(json.dumps(report,indent=2)+'\n')
+    (dest/(code+suffix+'.json')).write_text(json.dumps(report,indent=2)+'\n')
     if not sheet:return
     for o in list(scene.objects):bpy.data.objects.remove(o,do_unlink=True)
     bear=code in ('812','822','832','842')
@@ -109,7 +109,7 @@ def inspect(code, sheet=True):
         scene.cycles.samples=6
         scene.cycles.max_bounces=2
         scene.render.resolution_percentage=80
-    render(dest/(code+'.png'))
+    render(dest/(code+suffix+'.png'))
 
 
 if __name__=='__main__':

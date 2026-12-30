@@ -208,6 +208,7 @@ def main():
                '[Bearfolk children in motion](bear-cub-motion.md) · '
                '[Bearfolk children](bear-cubs.md) · '
                '[Bearfolk men](bear-men.md) · '
+               '[Dust Rider](V207-motion.md) · '
                '[Cold store worker](V108-motion.md) · '
                '[Bearfolk motions](bear-motion.md) · '
                '[Elven children](elf-children.md) · '
