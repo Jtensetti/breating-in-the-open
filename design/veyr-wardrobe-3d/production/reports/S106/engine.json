@@ -1,0 +1,13 @@
+{
+  "id": "S106",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "01f3c4bad652654507ec13b8903eeb46d5fce18a81f94beb58a5bf30fb00ccb3",
+  "evidence": {
+    "smoke": "S106.glb  46 bones  43 meshes  action_S106_braking_stroke 69°, idle-loop 5° loop, run-loop 58° loop, turn 89°, walk-loop 44° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/S106.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

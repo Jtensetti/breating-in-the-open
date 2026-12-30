@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "S106",
+    "errors": [],
+    "warnings": [],
+    "joints": 46,
+    "weighted_joints": 45,
+    "meshes": 43,
+    "vertices": 16912,
+    "clips": {
+      "action_S106_braking_stroke": {
+        "seconds": 2.133,
+        "deform_m": 0.8896,
+        "shift_m": 0.5986
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.1434,
+        "shift_m": 0.17
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.2365,
+        "shift_m": 0.3245
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2943,
+        "shift_m": 1.1938,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1534,
+        "shift_m": 0.2337
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/S106.png": "211c88a2a882dcad833c97144b7934514e5115f0b9f9937b2b961213408d4909",
+    "production/poses/S106.json": "8680070403e4873df6e47908d41d65d6b8e6d913402b551d77c6fccb0c49d1d6",
+    "rigged/S106.glb": "01f3c4bad652654507ec13b8903eeb46d5fce18a81f94beb58a5bf30fb00ccb3"
+  },
+  "godot": "S106.glb  46 bones  43 meshes  action_S106_braking_stroke 69°, idle-loop 5° loop, run-loop 58° loop, turn 89°, walk-loop 44° loop"
+}
