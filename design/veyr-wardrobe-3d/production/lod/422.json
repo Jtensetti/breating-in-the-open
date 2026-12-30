@@ -1,0 +1,32 @@
+{
+  "id": "422",
+  "close_sha256": "89097a2743e39d67fc527afecae61f5eecdc34f7e4dcda6c37d66d95c3e75ac9",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "48300839bbe191f61c416a285e8d5e1e58d4a952484bef6b9a52fa82813db449",
+      "triangles": 4581,
+      "bytes": 704940
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "f1aac0163fb48f6ecda7721076d71e6b29bf9b2d36b87c2bbbc1da554e11986d",
+      "triangles": 879,
+      "bytes": 382364
+    }
+  },
+  "validation": "lod/evidence/422-validation.json",
+  "silhouette": "lod/evidence/422-silhouettes.json",
+  "render": "lod/evidence/422-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/422-motion.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "switch_measurements": "lod/evidence/422-switch.json",
+  "scope": "Standalone adult Winter Herdsman Shadowfolk individually fitted distance geometry: asymmetric separate riding coat panels, broad fleece mantle, pointed tilted winter hat, continuous sleeve, boot, scarf and belt meshes; coherent scarlet shoot geometry and retained pale mask. 16 selected BVH contacts across 227 imported poses per tier with zero mesh overlaps, saddle thigh coverage maintained in all 65 frames, exact 46 joints and 690 animation channels, 16 Godot switches, measured geometric silhouette at distances and visually inspected enlarged matched-pose comparison. Fur curls, eyes, tiny hardware and far relief simplified; no approval of live cloth/weather, target renderer or crowd performance.",
+  "evidence_sha256": {
+    "lod/evidence/422-validation.json": "52a73aa4b3c3509f5c10e0889bab3bdb782b00767b1a7fb23f2085a35620ace9",
+    "lod/evidence/422-silhouettes.json": "ad11ce9c5dec5e1ce229b380f71f3d7ba5adec796c4a2bcbe298fb6baa57cce1",
+    "lod/evidence/422-motion.json": "d41fe5ecd26459bdb33d94ea2498e600cea81097efaeda5e9dfedcb15a832fc9",
+    "lod/evidence/422-switch.json": "3e3b480f8eed4579c6c69633017e7e36d90cd4726307c4c0f46e1e471467a17f",
+    "lod/evidence/422-silhouettes.jpg": "f95ad03531ea3dfe4cf09974528bbf0ff04a5b9f46dbe568fad6989c5e12dd3e"
+  }
+}

@@ -1,0 +1,313 @@
+{
+  "10m": {
+    "channel_count": 600,
+    "channel_digest": "f111575b4e74843d182c000f6c24d3ff3ab0db2df643c571444dc77eb3eb911b",
+    "hood_morphs": [
+      [
+        "Lowered",
+        "Clearance"
+      ]
+    ],
+    "path": "rigged/413.glb",
+    "sha256": "920eba2db381be3d31e6389f573dafa9e26a4cb9acd1f11eff8f8a589563e8a8",
+    "triangles": 17069,
+    "vertices": 22984,
+    "bytes": 1930804,
+    "materials": 2,
+    "mesh_nodes": 35,
+    "primitives": 38,
+    "clips": {
+      "action_413_sledge": 2.133333444595337,
+      "idle-loop": 2.4000000953674316,
+      "run-loop": 0.6666666865348816,
+      "turn": 1.2000000476837158,
+      "walk-loop": 1.0
+    },
+    "joints": 40,
+    "joint_names": [
+      "root",
+      "hips",
+      "lap.L",
+      "lap.R",
+      "Seat",
+      "spine",
+      "bag",
+      "chest",
+      "neck",
+      "head",
+      "shoulder.L",
+      "upper_arm.L",
+      "forearm.L",
+      "forearm_twist1.L",
+      "forearm_twist2.L",
+      "hand.L",
+      "GripL",
+      "upper_arm_twist1.L",
+      "upper_arm_twist2.L",
+      "shoulder.R",
+      "upper_arm.R",
+      "forearm.R",
+      "forearm_twist1.R",
+      "forearm_twist2.R",
+      "hand.R",
+      "GripR",
+      "upper_arm_twist1.R",
+      "upper_arm_twist2.R",
+      "thigh.L",
+      "shin.L",
+      "foot.L",
+      "Sole.L",
+      "toe.L",
+      "thigh.R",
+      "shin.R",
+      "foot.R",
+      "Sole.R",
+      "toe.R",
+      "vent.L",
+      "vent.R"
+    ],
+    "max_weight_sum_error": 8.172355592250824e-08,
+    "max_influences": 3,
+    "zero_uv_area_triangles": 0
+  },
+  "40m": {
+    "channel_count": 600,
+    "channel_digest": "f111575b4e74843d182c000f6c24d3ff3ab0db2df643c571444dc77eb3eb911b",
+    "hood_morphs": [
+      [
+        "Lowered",
+        "Clearance"
+      ]
+    ],
+    "path": "lod/40m/413.glb",
+    "sha256": "99600070b313493ac55749e12fcbba1c5b170fe340868a197b09cd3bd0620c7f",
+    "triangles": 4419,
+    "vertices": 5094,
+    "bytes": 636460,
+    "materials": 1,
+    "mesh_nodes": 2,
+    "primitives": 2,
+    "clips": {
+      "action_413_sledge": 2.133333444595337,
+      "idle-loop": 2.4000000953674316,
+      "run-loop": 0.6666666865348816,
+      "turn": 1.2000000476837158,
+      "walk-loop": 1.0
+    },
+    "joints": 40,
+    "joint_names": [
+      "root",
+      "hips",
+      "lap.L",
+      "lap.R",
+      "Seat",
+      "spine",
+      "bag",
+      "chest",
+      "neck",
+      "head",
+      "shoulder.L",
+      "upper_arm.L",
+      "forearm.L",
+      "forearm_twist1.L",
+      "forearm_twist2.L",
+      "hand.L",
+      "GripL",
+      "upper_arm_twist1.L",
+      "upper_arm_twist2.L",
+      "shoulder.R",
+      "upper_arm.R",
+      "forearm.R",
+      "forearm_twist1.R",
+      "forearm_twist2.R",
+      "hand.R",
+      "GripR",
+      "upper_arm_twist1.R",
+      "upper_arm_twist2.R",
+      "thigh.L",
+      "shin.L",
+      "foot.L",
+      "Sole.L",
+      "toe.L",
+      "thigh.R",
+      "shin.R",
+      "foot.R",
+      "Sole.R",
+      "toe.R",
+      "vent.L",
+      "vent.R"
+    ],
+    "max_weight_sum_error": 8.195638656616211e-08,
+    "max_influences": 4,
+    "zero_uv_area_triangles": 0,
+    "reduction_pct": 74.1109613919972,
+    "python_command_output": [
+      "PASS 413 | 40 joints | 5094 vertices | 5 clips measured",
+      "1 passed, 0 failed"
+    ],
+    "validator": {
+      "plate": "413",
+      "file": "lod/40m/413.glb",
+      "errors": [],
+      "warnings": [],
+      "joints": 40,
+      "weighted_joints": 30,
+      "meshes": 2,
+      "vertices": 5094,
+      "clips": {
+        "action_413_sledge": {
+          "seconds": 2.133,
+          "deform_m": 0.4458,
+          "shift_m": 0.3395
+        },
+        "idle-loop": {
+          "seconds": 2.4,
+          "deform_m": 0.0239,
+          "shift_m": 0.0401
+        },
+        "run-loop": {
+          "seconds": 0.667,
+          "deform_m": 0.2306,
+          "shift_m": 0.2825
+        },
+        "turn": {
+          "seconds": 1.2,
+          "deform_m": 0.201,
+          "shift_m": 0.466,
+          "yaw_deg": 90.0
+        },
+        "walk-loop": {
+          "seconds": 1.0,
+          "deform_m": 0.1463,
+          "shift_m": 0.185
+        }
+      }
+    },
+    "godot": [
+      "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org",
+      "",
+      "413.glb  40 bones  2 meshes  action_413_sledge 64\u00b0, idle-loop 3\u00b0 loop, run-loop 38\u00b0 loop, turn 90\u00b0, walk-loop 24\u00b0 loop",
+      "Checked 1 files. Failures: 0"
+    ]
+  },
+  "120m": {
+    "channel_count": 600,
+    "channel_digest": "f111575b4e74843d182c000f6c24d3ff3ab0db2df643c571444dc77eb3eb911b",
+    "hood_morphs": [
+      [
+        "Lowered",
+        "Clearance"
+      ]
+    ],
+    "path": "lod/120m/413.glb",
+    "sha256": "a0a674ac3784b367daf31b6a2bb16bf895b74848f3c1cfbb24b04d9a659f8abb",
+    "triangles": 896,
+    "vertices": 1194,
+    "bytes": 343844,
+    "materials": 1,
+    "mesh_nodes": 2,
+    "primitives": 2,
+    "clips": {
+      "action_413_sledge": 2.133333444595337,
+      "idle-loop": 2.4000000953674316,
+      "run-loop": 0.6666666865348816,
+      "turn": 1.2000000476837158,
+      "walk-loop": 1.0
+    },
+    "joints": 40,
+    "joint_names": [
+      "root",
+      "hips",
+      "lap.L",
+      "lap.R",
+      "Seat",
+      "spine",
+      "bag",
+      "chest",
+      "neck",
+      "head",
+      "shoulder.L",
+      "upper_arm.L",
+      "forearm.L",
+      "forearm_twist1.L",
+      "forearm_twist2.L",
+      "hand.L",
+      "GripL",
+      "upper_arm_twist1.L",
+      "upper_arm_twist2.L",
+      "shoulder.R",
+      "upper_arm.R",
+      "forearm.R",
+      "forearm_twist1.R",
+      "forearm_twist2.R",
+      "hand.R",
+      "GripR",
+      "upper_arm_twist1.R",
+      "upper_arm_twist2.R",
+      "thigh.L",
+      "shin.L",
+      "foot.L",
+      "Sole.L",
+      "toe.L",
+      "thigh.R",
+      "shin.R",
+      "foot.R",
+      "Sole.R",
+      "toe.R",
+      "vent.L",
+      "vent.R"
+    ],
+    "max_weight_sum_error": 6.399932317435741e-08,
+    "max_influences": 4,
+    "zero_uv_area_triangles": 0,
+    "reduction_pct": 94.75071767531783,
+    "python_command_output": [
+      "PASS 413 | 40 joints | 1194 vertices | 5 clips measured",
+      "1 passed, 0 failed"
+    ],
+    "validator": {
+      "plate": "413",
+      "file": "lod/120m/413.glb",
+      "errors": [],
+      "warnings": [],
+      "joints": 40,
+      "weighted_joints": 30,
+      "meshes": 2,
+      "vertices": 1194,
+      "clips": {
+        "action_413_sledge": {
+          "seconds": 2.133,
+          "deform_m": 0.4547,
+          "shift_m": 0.3395
+        },
+        "idle-loop": {
+          "seconds": 2.4,
+          "deform_m": 0.0188,
+          "shift_m": 0.0402
+        },
+        "run-loop": {
+          "seconds": 0.667,
+          "deform_m": 0.2306,
+          "shift_m": 0.2844
+        },
+        "turn": {
+          "seconds": 1.2,
+          "deform_m": 0.201,
+          "shift_m": 0.4605,
+          "yaw_deg": 90.0
+        },
+        "walk-loop": {
+          "seconds": 1.0,
+          "deform_m": 0.1463,
+          "shift_m": 0.1865
+        }
+      }
+    },
+    "godot": [
+      "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org",
+      "",
+      "413.glb  40 bones  2 meshes  action_413_sledge 64\u00b0, idle-loop 3\u00b0 loop, run-loop 38\u00b0 loop, turn 90\u00b0, walk-loop 24\u00b0 loop",
+      "Checked 1 files. Failures: 0"
+    ]
+  }
+}

@@ -1,0 +1,3780 @@
+{
+  "10m": {
+    "sha256": "f4d45bec612c457214586664f6e5eb40a09212b3f90af33e58951e1acc2f9c73",
+    "triangles_by_section": {
+      "embroidered swallow": 648,
+      "breeches": 808,
+      "boot shaft": 880,
+      "sprig cuff": 536,
+      "Ivory mask with open eye slits": 1412,
+      "riding shoe": 1076,
+      "Left riding shoe": 538,
+      "Cream saddle breeches": 164,
+      "split coat skirt": 2064,
+      "forearm and moon hand": 1060,
+      "Travel scarf": 1000,
+      "Right riding shoe": 538,
+      "Right embroidered swallow": 324,
+      "Left embroidered swallow": 324,
+      "Chased belt buckle": 284
+    },
+    "method": "exact named close sections",
+    "clips": {
+      "action_421_mount": {
+        "frames": 65,
+        "contact": {
+          "Right riding shoe/Left riding shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Ivory mask with open eye slits/Travel scarf": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right embroidered swallow/Left embroidered swallow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/split coat skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/boot shaft": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/sprig cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/riding shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/boot shaft": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chased belt buckle/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chased belt buckle/sprig cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding shoe/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/Cream saddle breeches": {
+            "overlap_frames": [
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37
+            ],
+            "overlap_max_pairs": 6
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -4e-05,
+            0.00036
+          ],
+          "hip_z_m": [
+            0.9577,
+            1.00044
+          ],
+          "smallest_projected_ratio": [
+            0.83677,
+            0.97372
+          ],
+          "largest_plane_rms_mm": [
+            2.66484,
+            2.66485
+          ],
+          "swallow_skirt_gap_mm": [
+            15.71298,
+            15.7131
+          ],
+          "foot_out_m": [
+            0.10102,
+            0.57501
+          ],
+          "foot_forward_m": [
+            0.0,
+            0.33598
+          ],
+          "right_sole_mm": [
+            6e-05,
+            351.6117
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 6e-05,
+            "hip_z_m": 1.0004414319992065,
+            "smallest_projected_ratio": 0.9733592639327528,
+            "largest_plane_rms_mm": 2.6648509157358946,
+            "swallow_skirt_gap_mm": 15.713071450591087,
+            "foot_out_m": 0.10101520270109177,
+            "foot_forward_m": 2.3952085825840186e-07,
+            "right_sole_mm": 5.710380435175466e-05
+          },
+          {
+            "frame": 1,
+            "floor_mm": 0.00036,
+            "hip_z_m": 1.0003385543823242,
+            "smallest_projected_ratio": 0.9737197585890021,
+            "largest_plane_rms_mm": 2.6648488518614277,
+            "swallow_skirt_gap_mm": 15.713034197688103,
+            "foot_out_m": 0.1021563932299614,
+            "foot_forward_m": 0.0006871117511764169,
+            "right_sole_mm": 0.8467306033708155
+          },
+          {
+            "frame": 2,
+            "floor_mm": 0.00017,
+            "hip_z_m": 1.0000308752059937,
+            "smallest_projected_ratio": 0.9736845896717763,
+            "largest_plane_rms_mm": 2.6648505954923842,
+            "swallow_skirt_gap_mm": 15.713011845946312,
+            "foot_out_m": 0.105569027364254,
+            "foot_forward_m": 0.0029036132618784904,
+            "right_sole_mm": 3.37816565297544
+          },
+          {
+            "frame": 3,
+            "floor_mm": 0.00017,
+            "hip_z_m": 0.9995213150978088,
+            "smallest_projected_ratio": 0.973253451345433,
+            "largest_plane_rms_mm": 2.6648481971787934,
+            "swallow_skirt_gap_mm": 15.71303978562355,
+            "foot_out_m": 0.11122025549411774,
+            "foot_forward_m": 0.006864786613732576,
+            "right_sole_mm": 7.570241577923298
+          },
+          {
+            "frame": 4,
+            "floor_mm": 8e-05,
+            "hip_z_m": 0.9988148212432861,
+            "smallest_projected_ratio": 0.9724215081815194,
+            "largest_plane_rms_mm": 2.6648492041599456,
+            "swallow_skirt_gap_mm": 15.713028609752655,
+            "foot_out_m": 0.11905553936958313,
+            "foot_forward_m": 0.012750161811709404,
+            "right_sole_mm": 13.38247861713171
+          },
+          {
+            "frame": 5,
+            "floor_mm": 2e-05,
+            "hip_z_m": 0.9979181885719299,
+            "smallest_projected_ratio": 0.9711809334102556,
+            "largest_plane_rms_mm": 2.664850258269016,
+            "swallow_skirt_gap_mm": 15.713032335042953,
+            "foot_out_m": 0.1289995163679123,
+            "foot_forward_m": 0.02069365419447422,
+            "right_sole_mm": 20.758938044309616
+          },
+          {
+            "frame": 6,
+            "floor_mm": 8e-05,
+            "hip_z_m": 0.9968401789665222,
+            "smallest_projected_ratio": 0.9695209064484759,
+            "largest_plane_rms_mm": 2.6648490578885946,
+            "swallow_skirt_gap_mm": 15.713013708591461,
+            "foot_out_m": 0.1409563571214676,
+            "foot_forward_m": 0.030775470659136772,
+            "right_sole_mm": 29.628634452819824
+          },
+          {
+            "frame": 7,
+            "floor_mm": 9e-05,
+            "hip_z_m": 0.9955909252166748,
+            "smallest_projected_ratio": 0.9674281898420758,
+            "largest_plane_rms_mm": 2.664848710604125,
+            "swallow_skirt_gap_mm": 15.713036060333252,
+            "foot_out_m": 0.15481097996234894,
+            "foot_forward_m": 0.04301473870873451,
+            "right_sole_mm": 39.905790239572525
+          },
+          {
+            "frame": 8,
+            "floor_mm": 8e-05,
+            "hip_z_m": 0.9941825866699219,
+            "smallest_projected_ratio": 0.9648895305093844,
+            "largest_plane_rms_mm": 2.664848477751985,
+            "swallow_skirt_gap_mm": 15.713024884462357,
+            "foot_out_m": 0.17043007910251617,
+            "foot_forward_m": 0.05736524611711502,
+            "right_sole_mm": 51.49213224649429
+          },
+          {
+            "frame": 9,
+            "floor_mm": -1e-05,
+            "hip_z_m": 0.9926288723945618,
+            "smallest_projected_ratio": 0.9618920346366359,
+            "largest_plane_rms_mm": 2.664849155446178,
+            "swallow_skirt_gap_mm": 15.713052824139595,
+            "foot_out_m": 0.18766306340694427,
+            "foot_forward_m": 0.07371284812688828,
+            "right_sole_mm": 64.27562981843948
+          },
+          {
+            "frame": 10,
+            "floor_mm": 0.00021,
+            "hip_z_m": 0.9909446239471436,
+            "smallest_projected_ratio": 0.95842598101193,
+            "largest_plane_rms_mm": 2.6648503438239968,
+            "swallow_skirt_gap_mm": 15.71306586265564,
+            "foot_out_m": 0.20634396374225616,
+            "foot_forward_m": 0.09187600016593933,
+            "right_sole_mm": 78.1332179903984
+          },
+          {
+            "frame": 11,
+            "floor_mm": 0.00013,
+            "hip_z_m": 0.9891459345817566,
+            "smallest_projected_ratio": 0.9544851863822318,
+            "largest_plane_rms_mm": 2.6648483068060553,
+            "swallow_skirt_gap_mm": 15.71301743388176,
+            "foot_out_m": 0.22629280388355255,
+            "foot_forward_m": 0.11160808056592941,
+            "right_sole_mm": 92.931367456913
+          },
+          {
+            "frame": 12,
+            "floor_mm": 0.00013,
+            "hip_z_m": 0.9872502088546753,
+            "smallest_projected_ratio": 0.9500689503220542,
+            "largest_plane_rms_mm": 2.6648494650486882,
+            "swallow_skirt_gap_mm": 15.713032335042953,
+            "foot_out_m": 0.24731789529323578,
+            "foot_forward_m": 0.1326030045747757,
+            "right_sole_mm": 108.5277572274208
+          },
+          {
+            "frame": 13,
+            "floor_mm": -1e-05,
+            "hip_z_m": 0.9852757453918457,
+            "smallest_projected_ratio": 0.9451854432680353,
+            "largest_plane_rms_mm": 2.664849393027153,
+            "swallow_skirt_gap_mm": 15.713023021817207,
+            "foot_out_m": 0.26921600103378296,
+            "foot_forward_m": 0.1545020192861557,
+            "right_sole_mm": 124.77174401283264
+          },
+          {
+            "frame": 14,
+            "floor_mm": 1e-05,
+            "hip_z_m": 0.9832415580749512,
+            "smallest_projected_ratio": 0.9398500823783162,
+            "largest_plane_rms_mm": 2.664843857129486,
+            "swallow_skirt_gap_mm": 15.71301743388176,
+            "foot_out_m": 0.2917768955230713,
+            "foot_forward_m": 0.17690299451351166,
+            "right_sole_mm": 141.50741696357727
+          },
+          {
+            "frame": 15,
+            "floor_mm": 0.00011,
+            "hip_z_m": 0.9811673164367676,
+            "smallest_projected_ratio": 0.9340881630685235,
+            "largest_plane_rms_mm": 2.6648502052583716,
+            "swallow_skirt_gap_mm": 15.713019296526909,
+            "foot_out_m": 0.3147830069065094,
+            "foot_forward_m": 0.19937315583229065,
+            "right_sole_mm": 158.57350826263428
+          },
+          {
+            "frame": 16,
+            "floor_mm": 4e-05,
+            "hip_z_m": 0.9790728092193604,
+            "smallest_projected_ratio": 0.9279358257617911,
+            "largest_plane_rms_mm": 2.6648492061032982,
+            "swallow_skirt_gap_mm": 15.713019296526909,
+            "foot_out_m": 0.33801329135894775,
+            "foot_forward_m": 0.22145938873291016,
+            "right_sole_mm": 175.80580711364746
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.0,
+            "hip_z_m": 0.9769782423973083,
+            "smallest_projected_ratio": 0.9214400810844909,
+            "largest_plane_rms_mm": 2.6648492538355035,
+            "swallow_skirt_gap_mm": 15.713030472397804,
+            "foot_out_m": 0.36124303936958313,
+            "foot_forward_m": 0.24270397424697876,
+            "right_sole_mm": 193.03745031356812
+          },
+          {
+            "frame": 18,
+            "floor_mm": 0.00011,
+            "hip_z_m": 0.97490394115448,
+            "smallest_projected_ratio": 0.9146583416241014,
+            "largest_plane_rms_mm": 2.6648504252419167,
+            "swallow_skirt_gap_mm": 15.712985768914223,
+            "foot_out_m": 0.3842495083808899,
+            "foot_forward_m": 0.26265642046928406,
+            "right_sole_mm": 210.10388433933258
+          },
+          {
+            "frame": 19,
+            "floor_mm": 2e-05,
+            "hip_z_m": 0.9728697538375854,
+            "smallest_projected_ratio": 0.9076578699131147,
+            "largest_plane_rms_mm": 2.6648465943771797,
+            "swallow_skirt_gap_mm": 15.713043510913849,
+            "foot_out_m": 0.4068104326725006,
+            "foot_forward_m": 0.28088852763175964,
+            "right_sole_mm": 226.83945298194885
+          },
+          {
+            "frame": 20,
+            "floor_mm": 0.0001,
+            "hip_z_m": 0.9708952903747559,
+            "smallest_projected_ratio": 0.9005172913254352,
+            "largest_plane_rms_mm": 2.6648468604546456,
+            "swallow_skirt_gap_mm": 15.713080763816833,
+            "foot_out_m": 0.42870888113975525,
+            "foot_forward_m": 0.2970072031021118,
+            "right_sole_mm": 243.08377504348755
+          },
+          {
+            "frame": 21,
+            "floor_mm": 0.00013,
+            "hip_z_m": 0.9689996838569641,
+            "smallest_projected_ratio": 0.8933221088606478,
+            "largest_plane_rms_mm": 2.6648454756623754,
+            "swallow_skirt_gap_mm": 15.713047236204147,
+            "foot_out_m": 0.4497336745262146,
+            "foot_forward_m": 0.31066614389419556,
+            "right_sole_mm": 258.680135011673
+          },
+          {
+            "frame": 22,
+            "floor_mm": 9e-05,
+            "hip_z_m": 0.9672009944915771,
+            "smallest_projected_ratio": 0.8861635958295769,
+            "largest_plane_rms_mm": 2.6648478779932456,
+            "swallow_skirt_gap_mm": 15.713006258010864,
+            "foot_out_m": 0.46968281269073486,
+            "foot_forward_m": 0.3215777277946472,
+            "right_sole_mm": 273.47850799560547
+          },
+          {
+            "frame": 23,
+            "floor_mm": 5e-05,
+            "hip_z_m": 0.9655166268348694,
+            "smallest_projected_ratio": 0.8791400920001949,
+            "largest_plane_rms_mm": 2.664846066779519,
+            "swallow_skirt_gap_mm": 15.713047236204147,
+            "foot_out_m": 0.48836374282836914,
+            "foot_forward_m": 0.3295201361179352,
+            "right_sole_mm": 287.336140871048
+          },
+          {
+            "frame": 24,
+            "floor_mm": 9e-05,
+            "hip_z_m": 0.9639629125595093,
+            "smallest_projected_ratio": 0.8723511451214966,
+            "largest_plane_rms_mm": 2.6648441176246274,
+            "swallow_skirt_gap_mm": 15.713023021817207,
+            "foot_out_m": 0.5055965781211853,
+            "foot_forward_m": 0.33434534072875977,
+            "right_sole_mm": 300.119549036026
+          },
+          {
+            "frame": 25,
+            "floor_mm": 3e-05,
+            "hip_z_m": 0.9625545740127563,
+            "smallest_projected_ratio": 0.8658973086824706,
+            "largest_plane_rms_mm": 2.6648495134046417,
+            "swallow_skirt_gap_mm": 15.713028609752655,
+            "foot_out_m": 0.5212159156799316,
+            "foot_forward_m": 0.3359828591346741,
+            "right_sole_mm": 311.7058277130127
+          },
+          {
+            "frame": 26,
+            "floor_mm": 9e-05,
+            "hip_z_m": 0.9613054394721985,
+            "smallest_projected_ratio": 0.8598769140773811,
+            "largest_plane_rms_mm": 2.664846246732786,
+            "swallow_skirt_gap_mm": 15.713069587945938,
+            "foot_out_m": 0.5350704789161682,
+            "foot_forward_m": 0.33444100618362427,
+            "right_sole_mm": 321.9832181930542
+          },
+          {
+            "frame": 27,
+            "floor_mm": -1e-05,
+            "hip_z_m": 0.9602273106575012,
+            "smallest_projected_ratio": 0.8543844894166513,
+            "largest_plane_rms_mm": 2.664845080080067,
+            "swallow_skirt_gap_mm": 15.712982043623924,
+            "foot_out_m": 0.5470277667045593,
+            "foot_forward_m": 0.3298061490058899,
+            "right_sole_mm": 330.85307478904724
+          },
+          {
+            "frame": 28,
+            "floor_mm": -2e-05,
+            "hip_z_m": 0.959330677986145,
+            "smallest_projected_ratio": 0.8495087286090462,
+            "largest_plane_rms_mm": 2.664848411921747,
+            "swallow_skirt_gap_mm": 15.713036060333252,
+            "foot_out_m": 0.5569716691970825,
+            "foot_forward_m": 0.32223957777023315,
+            "right_sole_mm": 338.22938799858093
+          },
+          {
+            "frame": 29,
+            "floor_mm": 0.00015,
+            "hip_z_m": 0.9586243033409119,
+            "smallest_projected_ratio": 0.8453289633827227,
+            "largest_plane_rms_mm": 2.6648482978069383,
+            "swallow_skirt_gap_mm": 15.713103115558624,
+            "foot_out_m": 0.5648067593574524,
+            "foot_forward_m": 0.3119703531265259,
+            "right_sole_mm": 344.0415561199188
+          },
+          {
+            "frame": 30,
+            "floor_mm": 5e-05,
+            "hip_z_m": 0.958114743232727,
+            "smallest_projected_ratio": 0.8419151754534255,
+            "largest_plane_rms_mm": 2.664847990632685,
+            "swallow_skirt_gap_mm": 15.713056549429893,
+            "foot_out_m": 0.5704579949378967,
+            "foot_forward_m": 0.29928845167160034,
+            "right_sole_mm": 348.23378920555115
+          },
+          {
+            "frame": 31,
+            "floor_mm": 0.00012,
+            "hip_z_m": 0.9578070640563965,
+            "smallest_projected_ratio": 0.8393237833520619,
+            "largest_plane_rms_mm": 2.664849534354771,
+            "swallow_skirt_gap_mm": 15.713069587945938,
+            "foot_out_m": 0.5738705992698669,
+            "foot_forward_m": 0.28453320264816284,
+            "right_sole_mm": 350.7649898529053
+          },
+          {
+            "frame": 32,
+            "floor_mm": -4e-05,
+            "hip_z_m": 0.9577040672302246,
+            "smallest_projected_ratio": 0.8375989978470356,
+            "largest_plane_rms_mm": 2.6648495561520034,
+            "swallow_skirt_gap_mm": 15.713002532720566,
+            "foot_out_m": 0.5750117897987366,
+            "foot_forward_m": 0.2680831253528595,
+            "right_sole_mm": 351.6117036342621
+          },
+          {
+            "frame": 33,
+            "floor_mm": 0.00012,
+            "hip_z_m": 0.9578070640563965,
+            "smallest_projected_ratio": 0.8367700205627239,
+            "largest_plane_rms_mm": 2.664841404355074,
+            "swallow_skirt_gap_mm": 15.713024884462357,
+            "foot_out_m": 0.5738704204559326,
+            "foot_forward_m": 0.25034230947494507,
+            "right_sole_mm": 350.7649004459381
+          },
+          {
+            "frame": 34,
+            "floor_mm": 5e-05,
+            "hip_z_m": 0.958114743232727,
+            "smallest_projected_ratio": 0.8368512256479849,
+            "largest_plane_rms_mm": 2.664844710839788,
+            "swallow_skirt_gap_mm": 15.713060274720192,
+            "foot_out_m": 0.5704578757286072,
+            "foot_forward_m": 0.23172704875469208,
+            "right_sole_mm": 348.2336103916168
+          },
+          {
+            "frame": 35,
+            "floor_mm": 0.00015,
+            "hip_z_m": 0.9586243033409119,
+            "smallest_projected_ratio": 0.8378409894443855,
+            "largest_plane_rms_mm": 2.664849154508941,
+            "swallow_skirt_gap_mm": 15.713049098849297,
+            "foot_out_m": 0.5648068785667419,
+            "foot_forward_m": 0.21265247464179993,
+            "right_sole_mm": 344.0415561199188
+          },
+          {
+            "frame": 36,
+            "floor_mm": -2e-05,
+            "hip_z_m": 0.959330677986145,
+            "smallest_projected_ratio": 0.8397228430476096,
+            "largest_plane_rms_mm": 2.6648485934619304,
+            "swallow_skirt_gap_mm": 15.713023021817207,
+            "foot_out_m": 0.5569711923599243,
+            "foot_forward_m": 0.19352033734321594,
+            "right_sole_mm": 338.22888135910034
+          },
+          {
+            "frame": 37,
+            "floor_mm": -1e-05,
+            "hip_z_m": 0.9602273106575012,
+            "smallest_projected_ratio": 0.8424644783171936,
+            "largest_plane_rms_mm": 2.664845411638209,
+            "swallow_skirt_gap_mm": 15.713062137365341,
+            "foot_out_m": 0.5470271706581116,
+            "foot_forward_m": 0.17470549046993256,
+            "right_sole_mm": 330.8524489402771
+          },
+          {
+            "frame": 38,
+            "floor_mm": 9e-05,
+            "hip_z_m": 0.9613054394721985,
+            "smallest_projected_ratio": 0.846019299545658,
+            "largest_plane_rms_mm": 2.6648435842373543,
+            "swallow_skirt_gap_mm": 15.713067725300789,
+            "foot_out_m": 0.5350703001022339,
+            "foot_forward_m": 0.156545490026474,
+            "right_sole_mm": 321.9826817512512
+          },
+          {
+            "frame": 39,
+            "floor_mm": 3e-05,
+            "hip_z_m": 0.9625545740127563,
+            "smallest_projected_ratio": 0.8503282269729213,
+            "largest_plane_rms_mm": 2.664848814650411,
+            "swallow_skirt_gap_mm": 15.713097527623177,
+            "foot_out_m": 0.5212156176567078,
+            "foot_forward_m": 0.1393316686153412,
+            "right_sole_mm": 311.70499324798584
+          },
+          {
+            "frame": 40,
+            "floor_mm": 9e-05,
+            "hip_z_m": 0.9639629125595093,
+            "smallest_projected_ratio": 0.8553200666723889,
+            "largest_plane_rms_mm": 2.6648465366939207,
+            "swallow_skirt_gap_mm": 15.713045373558998,
+            "foot_out_m": 0.5055964589118958,
+            "foot_forward_m": 0.123301662504673,
+            "right_sole_mm": 300.11874437332153
+          },
+          {
+            "frame": 41,
+            "floor_mm": 5e-05,
+            "hip_z_m": 0.9655166268348694,
+            "smallest_projected_ratio": 0.8609126383152088,
+            "largest_plane_rms_mm": 2.6648483647281247,
+            "swallow_skirt_gap_mm": 15.713028609752655,
+            "foot_out_m": 0.48836350440979004,
+            "foot_forward_m": 0.10863388329744339,
+            "right_sole_mm": 287.33545541763306
+          },
+          {
+            "frame": 42,
+            "floor_mm": 9e-05,
+            "hip_z_m": 0.9672009944915771,
+            "smallest_projected_ratio": 0.8670171128101988,
+            "largest_plane_rms_mm": 2.6648472781736436,
+            "swallow_skirt_gap_mm": 15.713052824139595,
+            "foot_out_m": 0.4696824252605438,
+            "foot_forward_m": 0.09544520825147629,
+            "right_sole_mm": 273.47758412361145
+          },
+          {
+            "frame": 43,
+            "floor_mm": 0.00013,
+            "hip_z_m": 0.9689996838569641,
+            "smallest_projected_ratio": 0.8735383054277235,
+            "largest_plane_rms_mm": 2.6648489003071916,
+            "swallow_skirt_gap_mm": 15.71306586265564,
+            "foot_out_m": 0.44973334670066833,
+            "foot_forward_m": 0.08379118889570236,
+            "right_sole_mm": 258.67944955825806
+          },
+          {
+            "frame": 44,
+            "floor_mm": 0.0001,
+            "hip_z_m": 0.9708952903747559,
+            "smallest_projected_ratio": 0.8803763588848779,
+            "largest_plane_rms_mm": 2.6648497346966775,
+            "swallow_skirt_gap_mm": 15.713028609752655,
+            "foot_out_m": 0.42870837450027466,
+            "foot_forward_m": 0.07366780191659927,
+            "right_sole_mm": 243.08304488658905
+          },
+          {
+            "frame": 45,
+            "floor_mm": 2e-05,
+            "hip_z_m": 0.9728697538375854,
+            "smallest_projected_ratio": 0.8874313178312541,
+            "largest_plane_rms_mm": 2.664849698950103,
+            "swallow_skirt_gap_mm": 15.713045373558998,
+            "foot_out_m": 0.4068099856376648,
+            "foot_forward_m": 0.06501603126525879,
+            "right_sole_mm": 226.83881223201752
+          },
+          {
+            "frame": 46,
+            "floor_mm": 0.00011,
+            "hip_z_m": 0.97490394115448,
+            "smallest_projected_ratio": 0.8946032252519572,
+            "largest_plane_rms_mm": 2.6648485466482668,
+            "swallow_skirt_gap_mm": 15.713069587945938,
+            "foot_out_m": 0.38424915075302124,
+            "foot_forward_m": 0.05772804841399193,
+            "right_sole_mm": 210.1030945777893
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.0,
+            "hip_z_m": 0.9769782423973083,
+            "smallest_projected_ratio": 0.9017956947046241,
+            "largest_plane_rms_mm": 2.6648468471948115,
+            "swallow_skirt_gap_mm": 15.71301557123661,
+            "foot_out_m": 0.3612428605556488,
+            "foot_forward_m": 0.051656901836395264,
+            "right_sole_mm": 193.0370181798935
+          },
+          {
+            "frame": 48,
+            "floor_mm": 4e-05,
+            "hip_z_m": 0.9790728092193604,
+            "smallest_projected_ratio": 0.9089171463330074,
+            "largest_plane_rms_mm": 2.6648496768592738,
+            "swallow_skirt_gap_mm": 15.713032335042953,
+            "foot_out_m": 0.3380129635334015,
+            "foot_forward_m": 0.04662486910820007,
+            "right_sole_mm": 175.8052557706833
+          },
+          {
+            "frame": 49,
+            "floor_mm": 0.00011,
+            "hip_z_m": 0.9811673164367676,
+            "smallest_projected_ratio": 0.9158835940017152,
+            "largest_plane_rms_mm": 2.664849956286957,
+            "swallow_skirt_gap_mm": 15.713021159172058,
+            "foot_out_m": 0.314782977104187,
+            "foot_forward_m": 0.042434532195329666,
+            "right_sole_mm": 158.57328474521637
+          },
+          {
+            "frame": 50,
+            "floor_mm": 1e-05,
+            "hip_z_m": 0.9832415580749512,
+            "smallest_projected_ratio": 0.9226192610391177,
+            "largest_plane_rms_mm": 2.6648483304567323,
+            "swallow_skirt_gap_mm": 15.713069587945938,
+            "foot_out_m": 0.29177698493003845,
+            "foot_forward_m": 0.038880784064531326,
+            "right_sole_mm": 141.5073275566101
+          },
+          {
+            "frame": 51,
+            "floor_mm": -1e-05,
+            "hip_z_m": 0.9852757453918457,
+            "smallest_projected_ratio": 0.9290579009955507,
+            "largest_plane_rms_mm": 2.664847031066595,
+            "swallow_skirt_gap_mm": 15.713050961494446,
+            "foot_out_m": 0.26921600103378296,
+            "foot_forward_m": 0.03576185181736946,
+            "right_sole_mm": 124.77146089076996
+          },
+          {
+            "frame": 52,
+            "floor_mm": 0.00013,
+            "hip_z_m": 0.9872502088546753,
+            "smallest_projected_ratio": 0.9351438253252361,
+            "largest_plane_rms_mm": 2.6648488396199084,
+            "swallow_skirt_gap_mm": 15.713006258010864,
+            "foot_out_m": 0.24731756746768951,
+            "foot_forward_m": 0.03289029747247696,
+            "right_sole_mm": 108.52734744548798
+          },
+          {
+            "frame": 53,
+            "floor_mm": 0.00013,
+            "hip_z_m": 0.9891459345817566,
+            "smallest_projected_ratio": 0.9408320939035367,
+            "largest_plane_rms_mm": 2.6648487982869957,
+            "swallow_skirt_gap_mm": 15.713073313236237,
+            "foot_out_m": 0.2262927144765854,
+            "foot_forward_m": 0.030102679505944252,
+            "right_sole_mm": 92.93118864297867
+          },
+          {
+            "frame": 54,
+            "floor_mm": 0.00021,
+            "hip_z_m": 0.9909446239471436,
+            "smallest_projected_ratio": 0.946088830614021,
+            "largest_plane_rms_mm": 2.6648501718800577,
+            "swallow_skirt_gap_mm": 15.713034197688103,
+            "foot_out_m": 0.20634382963180542,
+            "foot_forward_m": 0.027269180864095688,
+            "right_sole_mm": 78.13320308923721
+          },
+          {
+            "frame": 55,
+            "floor_mm": -1e-05,
+            "hip_z_m": 0.9926288723945618,
+            "smallest_projected_ratio": 0.9508901234767213,
+            "largest_plane_rms_mm": 2.664848009011625,
+            "swallow_skirt_gap_mm": 15.71301557123661,
+            "foot_out_m": 0.18766291439533234,
+            "foot_forward_m": 0.024301588535308838,
+            "right_sole_mm": 64.27553296089172
+          },
+          {
+            "frame": 56,
+            "floor_mm": 8e-05,
+            "hip_z_m": 0.9941825866699219,
+            "smallest_projected_ratio": 0.9552217628225494,
+            "largest_plane_rms_mm": 2.6648503814763105,
+            "swallow_skirt_gap_mm": 15.713077038526535,
+            "foot_out_m": 0.17043010890483856,
+            "foot_forward_m": 0.021155597642064095,
+            "right_sole_mm": 51.49198696017265
+          },
+          {
+            "frame": 57,
+            "floor_mm": 9e-05,
+            "hip_z_m": 0.9955909252166748,
+            "smallest_projected_ratio": 0.9590778900301398,
+            "largest_plane_rms_mm": 2.6648457311524294,
+            "swallow_skirt_gap_mm": 15.713047236204147,
+            "foot_out_m": 0.1548110395669937,
+            "foot_forward_m": 0.017838237807154655,
+            "right_sole_mm": 39.90587964653969
+          },
+          {
+            "frame": 58,
+            "floor_mm": 8e-05,
+            "hip_z_m": 0.9968401789665222,
+            "smallest_projected_ratio": 0.9624600022210006,
+            "largest_plane_rms_mm": 2.6648475932266034,
+            "swallow_skirt_gap_mm": 15.713045373558998,
+            "foot_out_m": 0.14095626771450043,
+            "foot_forward_m": 0.014405414462089539,
+            "right_sole_mm": 29.628587886691093
+          },
+          {
+            "frame": 59,
+            "floor_mm": 2e-05,
+            "hip_z_m": 0.9979181885719299,
+            "smallest_projected_ratio": 0.9653749916474046,
+            "largest_plane_rms_mm": 2.6648513196792982,
+            "swallow_skirt_gap_mm": 15.713043510913849,
+            "foot_out_m": 0.12899945676326752,
+            "foot_forward_m": 0.010962034575641155,
+            "right_sole_mm": 20.758921280503273
+          },
+          {
+            "frame": 60,
+            "floor_mm": 8e-05,
+            "hip_z_m": 0.9988148212432861,
+            "smallest_projected_ratio": 0.967833115885276,
+            "largest_plane_rms_mm": 2.6648484252319498,
+            "swallow_skirt_gap_mm": 15.713050961494446,
+            "foot_out_m": 0.11905541270971298,
+            "foot_forward_m": 0.007657280191779137,
+            "right_sole_mm": 13.38243205100298
+          },
+          {
+            "frame": 61,
+            "floor_mm": 0.00017,
+            "hip_z_m": 0.9995213150978088,
+            "smallest_projected_ratio": 0.9698477467909041,
+            "largest_plane_rms_mm": 2.66484722203024,
+            "swallow_skirt_gap_mm": 15.713043510913849,
+            "foot_out_m": 0.11122021079063416,
+            "foot_forward_m": 0.0046795690432190895,
+            "right_sole_mm": 7.57017033174634
+          },
+          {
+            "frame": 62,
+            "floor_mm": 0.00017,
+            "hip_z_m": 1.0000308752059937,
+            "smallest_projected_ratio": 0.9714322965187148,
+            "largest_plane_rms_mm": 2.664847728237535,
+            "swallow_skirt_gap_mm": 15.713077038526535,
+            "foot_out_m": 0.1055690199136734,
+            "foot_forward_m": 0.0022482825443148613,
+            "right_sole_mm": 3.378189168870449
+          },
+          {
+            "frame": 63,
+            "floor_mm": 0.00036,
+            "hip_z_m": 1.0003385543823242,
+            "smallest_projected_ratio": 0.9725993626571888,
+            "largest_plane_rms_mm": 2.66484683061033,
+            "swallow_skirt_gap_mm": 15.713002532720566,
+            "foot_out_m": 0.10215634852647781,
+            "foot_forward_m": 0.0006046934286132455,
+            "right_sole_mm": 0.8467286825180054
+          },
+          {
+            "frame": 64,
+            "floor_mm": 6e-05,
+            "hip_z_m": 1.0004414319992065,
+            "smallest_projected_ratio": 0.9733592639327528,
+            "largest_plane_rms_mm": 2.6648509157358946,
+            "swallow_skirt_gap_mm": 15.713071450591087,
+            "foot_out_m": 0.10101520270109177,
+            "foot_forward_m": 2.3952085825840186e-07,
+            "right_sole_mm": 5.710380435175466e-05
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Right riding shoe/Left riding shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Ivory mask with open eye slits/Travel scarf": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right embroidered swallow/Left embroidered swallow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/split coat skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/boot shaft": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/sprig cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/riding shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/boot shaft": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chased belt buckle/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chased belt buckle/sprig cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding shoe/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/Cream saddle breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00011,
+            0.00019
+          ],
+          "hip_z_m": [
+            0.99928,
+            1.00549
+          ],
+          "smallest_projected_ratio": [
+            0.96989,
+            0.97625
+          ],
+          "largest_plane_rms_mm": [
+            2.66484,
+            2.66485
+          ],
+          "swallow_skirt_gap_mm": [
+            15.71301,
+            15.71308
+          ],
+          "foot_out_m": [
+            0.10102,
+            0.10102
+          ],
+          "foot_forward_m": [
+            0.0,
+            0.0
+          ],
+          "right_sole_mm": [
+            -0.0001,
+            0.00019
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Right riding shoe/Left riding shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Ivory mask with open eye slits/Travel scarf": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right embroidered swallow/Left embroidered swallow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/split coat skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/boot shaft": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/sprig cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/riding shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/boot shaft": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chased belt buckle/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chased belt buckle/sprig cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding shoe/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/Cream saddle breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00038,
+            2.08477
+          ],
+          "hip_z_m": [
+            0.95188,
+            0.97441
+          ],
+          "smallest_projected_ratio": [
+            0.94418,
+            0.95179
+          ],
+          "largest_plane_rms_mm": [
+            2.66484,
+            2.66485
+          ],
+          "swallow_skirt_gap_mm": [
+            15.71303,
+            15.71308
+          ],
+          "foot_out_m": [
+            0.10101,
+            0.10102
+          ],
+          "foot_forward_m": [
+            -0.14764,
+            0.14569
+          ],
+          "right_sole_mm": [
+            -5e-05,
+            79.41312
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Right riding shoe/Left riding shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Ivory mask with open eye slits/Travel scarf": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right embroidered swallow/Left embroidered swallow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/split coat skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/boot shaft": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/sprig cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/riding shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/boot shaft": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chased belt buckle/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chased belt buckle/sprig cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding shoe/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/Cream saddle breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -9e-05,
+            0.00019
+          ],
+          "hip_z_m": [
+            0.98275,
+            1.00424
+          ],
+          "smallest_projected_ratio": [
+            0.07322,
+            0.97357
+          ],
+          "largest_plane_rms_mm": [
+            2.66484,
+            2.66485
+          ],
+          "swallow_skirt_gap_mm": [
+            15.71301,
+            15.71307
+          ],
+          "foot_out_m": [
+            -0.00178,
+            0.15
+          ],
+          "foot_forward_m": [
+            -0.12014,
+            0.00839
+          ],
+          "right_sole_mm": [
+            -3e-05,
+            30.9766
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Right riding shoe/Left riding shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Ivory mask with open eye slits/Travel scarf": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right embroidered swallow/Left embroidered swallow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/split coat skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/boot shaft": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/sprig cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/riding shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/boot shaft": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chased belt buckle/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chased belt buckle/sprig cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding shoe/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/Cream saddle breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00026,
+            0.00012
+          ],
+          "hip_z_m": [
+            0.9713,
+            0.98976
+          ],
+          "smallest_projected_ratio": [
+            0.94411,
+            0.95219
+          ],
+          "largest_plane_rms_mm": [
+            2.66484,
+            2.66485
+          ],
+          "swallow_skirt_gap_mm": [
+            15.71302,
+            15.71308
+          ],
+          "foot_out_m": [
+            0.10101,
+            0.10102
+          ],
+          "foot_forward_m": [
+            -0.11073,
+            0.11073
+          ],
+          "right_sole_mm": [
+            -0.00017,
+            54.39271
+          ]
+        }
+      }
+    }
+  },
+  "40m": {
+    "sha256": "7ceb81c374d830406bf02a32130519d81858274dbb76cbc92fbf9159883712be",
+    "triangles_by_section": {
+      "embroidered swallow": 197,
+      "breeches": 288,
+      "boot shaft": 240,
+      "sprig cuff": 139,
+      "Ivory mask with open eye slits": 579,
+      "riding shoe": 248,
+      "Left riding shoe": 124,
+      "Cream saddle breeches": 74,
+      "split coat skirt": 959,
+      "forearm and moon hand": 240,
+      "Travel scarf": 329,
+      "Right riding shoe": 124,
+      "Right embroidered swallow": 99,
+      "Left embroidered swallow": 98,
+      "Chased belt buckle": 110
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_421_mount": {
+        "frames": 65,
+        "contact": {
+          "Right riding shoe/Left riding shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Ivory mask with open eye slits/Travel scarf": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right embroidered swallow/Left embroidered swallow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/split coat skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/boot shaft": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/sprig cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/riding shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/boot shaft": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chased belt buckle/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chased belt buckle/sprig cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding shoe/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/Cream saddle breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -5e-05,
+            0.00033
+          ],
+          "hip_z_m": [
+            0.9577,
+            1.00044
+          ],
+          "smallest_projected_ratio": [
+            0.84147,
+            0.97522
+          ],
+          "largest_plane_rms_mm": [
+            3.13916,
+            3.13917
+          ],
+          "swallow_skirt_gap_mm": [
+            15.30582,
+            15.30596
+          ],
+          "foot_out_m": [
+            0.10102,
+            0.57501
+          ],
+          "foot_forward_m": [
+            0.0,
+            0.33598
+          ],
+          "right_sole_mm": [
+            0.00022,
+            351.61176
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 0.00022,
+            "hip_z_m": 1.0004414319992065,
+            "smallest_projected_ratio": 0.974871062980987,
+            "largest_plane_rms_mm": 3.139159914601474,
+            "swallow_skirt_gap_mm": 15.305890701711178,
+            "foot_out_m": 0.10101520270109177,
+            "foot_forward_m": 2.6407778364045953e-07,
+            "right_sole_mm": 0.00022485407669137203
+          },
+          {
+            "frame": 1,
+            "floor_mm": 0.00033,
+            "hip_z_m": 1.0003385543823242,
+            "smallest_projected_ratio": 0.9752176981207638,
+            "largest_plane_rms_mm": 3.1391604574338903,
+            "swallow_skirt_gap_mm": 15.305852517485619,
+            "foot_out_m": 0.1021563708782196,
+            "foot_forward_m": 0.0006871299119666219,
+            "right_sole_mm": 0.8467494626529515
+          },
+          {
+            "frame": 2,
+            "floor_mm": 0.00031,
+            "hip_z_m": 1.0000308752059937,
+            "smallest_projected_ratio": 0.9751840760480243,
+            "largest_plane_rms_mm": 3.139161340417396,
+            "swallow_skirt_gap_mm": 15.305875800549984,
+            "foot_out_m": 0.10556900501251221,
+            "foot_forward_m": 0.0029036307241767645,
+            "right_sole_mm": 3.378148190677166
+          },
+          {
+            "frame": 3,
+            "floor_mm": 0.00026,
+            "hip_z_m": 0.9995213150978088,
+            "smallest_projected_ratio": 0.97476918992402,
+            "largest_plane_rms_mm": 3.139159121877297,
+            "swallow_skirt_gap_mm": 15.305822715163231,
+            "foot_out_m": 0.11122019588947296,
+            "foot_forward_m": 0.0068648457527160645,
+            "right_sole_mm": 7.570269517600536
+          },
+          {
+            "frame": 4,
+            "floor_mm": 0.00012,
+            "hip_z_m": 0.9988148212432861,
+            "smallest_projected_ratio": 0.9739685255940197,
+            "largest_plane_rms_mm": 3.1391610282689153,
+            "swallow_skirt_gap_mm": 15.30585065484047,
+            "foot_out_m": 0.11905549466609955,
+            "foot_forward_m": 0.012750188820064068,
+            "right_sole_mm": 13.382366858422756
+          },
+          {
+            "frame": 5,
+            "floor_mm": 0.00011,
+            "hip_z_m": 0.9979181885719299,
+            "smallest_projected_ratio": 0.972773800544398,
+            "largest_plane_rms_mm": 3.139160331029289,
+            "swallow_skirt_gap_mm": 15.30585065484047,
+            "foot_out_m": 0.1289994865655899,
+            "foot_forward_m": 0.020693650469183922,
+            "right_sole_mm": 20.758893340826035
+          },
+          {
+            "frame": 6,
+            "floor_mm": 0.00019,
+            "hip_z_m": 0.9968401789665222,
+            "smallest_projected_ratio": 0.9711740565963536,
+            "largest_plane_rms_mm": 3.139159553593344,
+            "swallow_skirt_gap_mm": 15.305834822356701,
+            "foot_out_m": 0.1409563273191452,
+            "foot_forward_m": 0.030775422230362892,
+            "right_sole_mm": 29.62866984307766
+          },
+          {
+            "frame": 7,
+            "floor_mm": 0.00012,
+            "hip_z_m": 0.9955909252166748,
+            "smallest_projected_ratio": 0.9691550157264965,
+            "largest_plane_rms_mm": 3.1391603262659387,
+            "swallow_skirt_gap_mm": 15.305886045098305,
+            "foot_out_m": 0.15481099486351013,
+            "foot_forward_m": 0.043014753609895706,
+            "right_sole_mm": 39.90593925118446
+          },
+          {
+            "frame": 8,
+            "floor_mm": 5e-05,
+            "hip_z_m": 0.9941825866699219,
+            "smallest_projected_ratio": 0.9667028268070657,
+            "largest_plane_rms_mm": 3.139157831786864,
+            "swallow_skirt_gap_mm": 15.305913053452969,
+            "foot_out_m": 0.17043006420135498,
+            "foot_forward_m": 0.05736524611711502,
+            "right_sole_mm": 51.49220675230026
+          },
+          {
+            "frame": 9,
+            "floor_mm": 5e-05,
+            "hip_z_m": 0.9926288723945618,
+            "smallest_projected_ratio": 0.963804959932006,
+            "largest_plane_rms_mm": 3.1391596307648104,
+            "swallow_skirt_gap_mm": 15.305854380130768,
+            "foot_out_m": 0.18766306340694427,
+            "foot_forward_m": 0.07371290028095245,
+            "right_sole_mm": 64.27550315856934
+          },
+          {
+            "frame": 10,
+            "floor_mm": 0.0003,
+            "hip_z_m": 0.9909446239471436,
+            "smallest_projected_ratio": 0.9604491553146047,
+            "largest_plane_rms_mm": 3.139162227865818,
+            "swallow_skirt_gap_mm": 15.305846929550171,
+            "foot_out_m": 0.2063438445329666,
+            "foot_forward_m": 0.0918760746717453,
+            "right_sole_mm": 78.13325524330139
+          },
+          {
+            "frame": 11,
+            "floor_mm": 0.0003,
+            "hip_z_m": 0.9891459345817566,
+            "smallest_projected_ratio": 0.9566290997047685,
+            "largest_plane_rms_mm": 3.1391607995749875,
+            "swallow_skirt_gap_mm": 15.3058972209692,
+            "foot_out_m": 0.22629278898239136,
+            "foot_forward_m": 0.1116080954670906,
+            "right_sole_mm": 92.93141961097717
+          },
+          {
+            "frame": 12,
+            "floor_mm": 0.0002,
+            "hip_z_m": 0.9872502088546753,
+            "smallest_projected_ratio": 0.9523431594173329,
+            "largest_plane_rms_mm": 3.1391610033834225,
+            "swallow_skirt_gap_mm": 15.305865556001663,
+            "foot_out_m": 0.2473178505897522,
+            "foot_forward_m": 0.1326029747724533,
+            "right_sole_mm": 108.52769017219543
+          },
+          {
+            "frame": 13,
+            "floor_mm": 1e-05,
+            "hip_z_m": 0.9852757453918457,
+            "smallest_projected_ratio": 0.9475979862069361,
+            "largest_plane_rms_mm": 3.139161516416839,
+            "swallow_skirt_gap_mm": 15.305834822356701,
+            "foot_out_m": 0.26921597123146057,
+            "foot_forward_m": 0.1545020192861557,
+            "right_sole_mm": 124.77176636457443
+          },
+          {
+            "frame": 14,
+            "floor_mm": 0.0001,
+            "hip_z_m": 0.9832415580749512,
+            "smallest_projected_ratio": 0.942407276034835,
+            "largest_plane_rms_mm": 3.139160536340289,
+            "swallow_skirt_gap_mm": 15.305895358324051,
+            "foot_out_m": 0.2917768359184265,
+            "foot_forward_m": 0.17690305411815643,
+            "right_sole_mm": 141.50740206241608
+          },
+          {
+            "frame": 15,
+            "floor_mm": 0.00013,
+            "hip_z_m": 0.9811673164367676,
+            "smallest_projected_ratio": 0.9367954509872636,
+            "largest_plane_rms_mm": 3.139160912896463,
+            "swallow_skirt_gap_mm": 15.305922366678715,
+            "foot_out_m": 0.3147830367088318,
+            "foot_forward_m": 0.19937312602996826,
+            "right_sole_mm": 158.5736721754074
+          },
+          {
+            "frame": 16,
+            "floor_mm": 0.00022,
+            "hip_z_m": 0.9790728092193604,
+            "smallest_projected_ratio": 0.930797698769053,
+            "largest_plane_rms_mm": 3.139160084037219,
+            "swallow_skirt_gap_mm": 15.305901877582073,
+            "foot_out_m": 0.3380132019519806,
+            "foot_forward_m": 0.22145944833755493,
+            "right_sole_mm": 175.80567300319672
+          },
+          {
+            "frame": 17,
+            "floor_mm": -5e-05,
+            "hip_z_m": 0.9769782423973083,
+            "smallest_projected_ratio": 0.9244586690455688,
+            "largest_plane_rms_mm": 3.1391625292938925,
+            "swallow_skirt_gap_mm": 15.305880457162857,
+            "foot_out_m": 0.36124303936958313,
+            "foot_forward_m": 0.24270401895046234,
+            "right_sole_mm": 193.0374652147293
+          },
+          {
+            "frame": 18,
+            "floor_mm": 9e-05,
+            "hip_z_m": 0.97490394115448,
+            "smallest_projected_ratio": 0.9178342649620446,
+            "largest_plane_rms_mm": 3.1391589538113016,
+            "swallow_skirt_gap_mm": 15.30595775693655,
+            "foot_out_m": 0.3842494785785675,
+            "foot_forward_m": 0.26265645027160645,
+            "right_sole_mm": 210.103839635849
+          },
+          {
+            "frame": 19,
+            "floor_mm": 0.00012,
+            "hip_z_m": 0.9728697538375854,
+            "smallest_projected_ratio": 0.9109911972361202,
+            "largest_plane_rms_mm": 3.13916371522017,
+            "swallow_skirt_gap_mm": 15.305875800549984,
+            "foot_out_m": 0.40681037306785583,
+            "foot_forward_m": 0.28088855743408203,
+            "right_sole_mm": 226.83952748775482
+          },
+          {
+            "frame": 20,
+            "floor_mm": 0.00012,
+            "hip_z_m": 0.9708952903747559,
+            "smallest_projected_ratio": 0.9040051056855704,
+            "largest_plane_rms_mm": 3.1391564837531076,
+            "swallow_skirt_gap_mm": 15.305859968066216,
+            "foot_out_m": 0.4287087917327881,
+            "foot_forward_m": 0.2970072031021118,
+            "right_sole_mm": 243.08380484580994
+          },
+          {
+            "frame": 21,
+            "floor_mm": 0.00011,
+            "hip_z_m": 0.9689996838569641,
+            "smallest_projected_ratio": 0.8969606043168428,
+            "largest_plane_rms_mm": 3.1391640048479688,
+            "swallow_skirt_gap_mm": 15.30587300658226,
+            "foot_out_m": 0.44973376393318176,
+            "foot_forward_m": 0.31066617369651794,
+            "right_sole_mm": 258.6802542209625
+          },
+          {
+            "frame": 22,
+            "floor_mm": 0.00012,
+            "hip_z_m": 0.9672009944915771,
+            "smallest_projected_ratio": 0.8899484532917397,
+            "largest_plane_rms_mm": 3.139158672386185,
+            "swallow_skirt_gap_mm": 15.305903740227222,
+            "foot_out_m": 0.4696827530860901,
+            "foot_forward_m": 0.3215777575969696,
+            "right_sole_mm": 273.47853779792786
+          },
+          {
+            "frame": 23,
+            "floor_mm": 0.00012,
+            "hip_z_m": 0.9655166268348694,
+            "smallest_projected_ratio": 0.8830639895612368,
+            "largest_plane_rms_mm": 3.139160403442603,
+            "swallow_skirt_gap_mm": 15.305864624679089,
+            "foot_out_m": 0.48836374282836914,
+            "foot_forward_m": 0.3295201361179352,
+            "right_sole_mm": 287.3361110687256
+          },
+          {
+            "frame": 24,
+            "floor_mm": 2e-05,
+            "hip_z_m": 0.9639629125595093,
+            "smallest_projected_ratio": 0.8764066551136952,
+            "largest_plane_rms_mm": 3.139160301731422,
+            "swallow_skirt_gap_mm": 15.305830165743828,
+            "foot_out_m": 0.5055966377258301,
+            "foot_forward_m": 0.33434543013572693,
+            "right_sole_mm": 300.1195788383484
+          },
+          {
+            "frame": 25,
+            "floor_mm": 5e-05,
+            "hip_z_m": 0.9625545740127563,
+            "smallest_projected_ratio": 0.8700748568481657,
+            "largest_plane_rms_mm": 3.1391619027730346,
+            "swallow_skirt_gap_mm": 15.305835753679276,
+            "foot_out_m": 0.5212159156799316,
+            "foot_forward_m": 0.3359828591346741,
+            "right_sole_mm": 311.70588731765747
+          },
+          {
+            "frame": 26,
+            "floor_mm": 0.00011,
+            "hip_z_m": 0.9613054394721985,
+            "smallest_projected_ratio": 0.8641657979222854,
+            "largest_plane_rms_mm": 3.1391626730985434,
+            "swallow_skirt_gap_mm": 15.305859036743641,
+            "foot_out_m": 0.5350703001022339,
+            "foot_forward_m": 0.33444100618362427,
+            "right_sole_mm": 321.98312878608704
+          },
+          {
+            "frame": 27,
+            "floor_mm": 7e-05,
+            "hip_z_m": 0.9602273106575012,
+            "smallest_projected_ratio": 0.8587733866283136,
+            "largest_plane_rms_mm": 3.1391611573550393,
+            "swallow_skirt_gap_mm": 15.305876731872559,
+            "foot_out_m": 0.547027587890625,
+            "foot_forward_m": 0.32980623841285706,
+            "right_sole_mm": 330.8531939983368
+          },
+          {
+            "frame": 28,
+            "floor_mm": 0.00014,
+            "hip_z_m": 0.959330677986145,
+            "smallest_projected_ratio": 0.8539854602434708,
+            "largest_plane_rms_mm": 3.139159365961999,
+            "swallow_skirt_gap_mm": 15.305927954614162,
+            "foot_out_m": 0.5569714307785034,
+            "foot_forward_m": 0.32223963737487793,
+            "right_sole_mm": 338.22932839393616
+          },
+          {
+            "frame": 29,
+            "floor_mm": 0.00015,
+            "hip_z_m": 0.9586243033409119,
+            "smallest_projected_ratio": 0.8498794607458771,
+            "largest_plane_rms_mm": 3.1391630355979,
+            "swallow_skirt_gap_mm": 15.305889770388603,
+            "foot_out_m": 0.5648068785667419,
+            "foot_forward_m": 0.31197044253349304,
+            "right_sole_mm": 344.0416157245636
+          },
+          {
+            "frame": 30,
+            "floor_mm": 0.0001,
+            "hip_z_m": 0.958114743232727,
+            "smallest_projected_ratio": 0.8465252600172749,
+            "largest_plane_rms_mm": 3.139160668896735,
+            "swallow_skirt_gap_mm": 15.305908396840096,
+            "foot_out_m": 0.5704582929611206,
+            "foot_forward_m": 0.29928839206695557,
+            "right_sole_mm": 348.2339382171631
+          },
+          {
+            "frame": 31,
+            "floor_mm": 0.00014,
+            "hip_z_m": 0.9578070640563965,
+            "smallest_projected_ratio": 0.8439788858297174,
+            "largest_plane_rms_mm": 3.1391602410494124,
+            "swallow_skirt_gap_mm": 15.305901877582073,
+            "foot_out_m": 0.5738704800605774,
+            "foot_forward_m": 0.28453320264816284,
+            "right_sole_mm": 350.76501965522766
+          },
+          {
+            "frame": 32,
+            "floor_mm": 8e-05,
+            "hip_z_m": 0.9577040672302246,
+            "smallest_projected_ratio": 0.8422841086864218,
+            "largest_plane_rms_mm": 3.139159602766761,
+            "swallow_skirt_gap_mm": 15.305878594517708,
+            "foot_out_m": 0.5750118494033813,
+            "foot_forward_m": 0.2680831551551819,
+            "right_sole_mm": 351.61176323890686
+          },
+          {
+            "frame": 33,
+            "floor_mm": 0.00014,
+            "hip_z_m": 0.9578070640563965,
+            "smallest_projected_ratio": 0.841469282528242,
+            "largest_plane_rms_mm": 3.1391616255933945,
+            "swallow_skirt_gap_mm": 15.305867418646812,
+            "foot_out_m": 0.5738704800605774,
+            "foot_forward_m": 0.25034233927726746,
+            "right_sole_mm": 350.76504945755005
+          },
+          {
+            "frame": 34,
+            "floor_mm": 0.0001,
+            "hip_z_m": 0.958114743232727,
+            "smallest_projected_ratio": 0.8415491428816624,
+            "largest_plane_rms_mm": 3.1391625317235126,
+            "swallow_skirt_gap_mm": 15.305881388485432,
+            "foot_out_m": 0.5704578757286072,
+            "foot_forward_m": 0.2317270040512085,
+            "right_sole_mm": 348.2336103916168
+          },
+          {
+            "frame": 35,
+            "floor_mm": 0.00015,
+            "hip_z_m": 0.9586243033409119,
+            "smallest_projected_ratio": 0.8425221727064286,
+            "largest_plane_rms_mm": 3.1391621560820107,
+            "swallow_skirt_gap_mm": 15.305869281291962,
+            "foot_out_m": 0.5648066997528076,
+            "foot_forward_m": 0.2126525342464447,
+            "right_sole_mm": 344.0415859222412
+          },
+          {
+            "frame": 36,
+            "floor_mm": 0.00014,
+            "hip_z_m": 0.959330677986145,
+            "smallest_projected_ratio": 0.8443710522299024,
+            "largest_plane_rms_mm": 3.1391594635205453,
+            "swallow_skirt_gap_mm": 15.305859968066216,
+            "foot_out_m": 0.5569713711738586,
+            "foot_forward_m": 0.19352036714553833,
+            "right_sole_mm": 338.22891116142273
+          },
+          {
+            "frame": 37,
+            "floor_mm": 7e-05,
+            "hip_z_m": 0.9602273106575012,
+            "smallest_projected_ratio": 0.8470645583975515,
+            "largest_plane_rms_mm": 3.1391616589068705,
+            "swallow_skirt_gap_mm": 15.305904671549797,
+            "foot_out_m": 0.547027051448822,
+            "foot_forward_m": 0.17470555007457733,
+            "right_sole_mm": 330.8525085449219
+          },
+          {
+            "frame": 38,
+            "floor_mm": 0.00011,
+            "hip_z_m": 0.9613054394721985,
+            "smallest_projected_ratio": 0.8505575489317674,
+            "largest_plane_rms_mm": 3.1391612529353767,
+            "swallow_skirt_gap_mm": 15.305902808904648,
+            "foot_out_m": 0.5350702404975891,
+            "foot_forward_m": 0.15654554963111877,
+            "right_sole_mm": 321.9826817512512
+          },
+          {
+            "frame": 39,
+            "floor_mm": 5e-05,
+            "hip_z_m": 0.9625545740127563,
+            "smallest_projected_ratio": 0.8547899814595412,
+            "largest_plane_rms_mm": 3.1391597444392794,
+            "swallow_skirt_gap_mm": 15.305845066905022,
+            "foot_out_m": 0.521215558052063,
+            "foot_forward_m": 0.13933172821998596,
+            "right_sole_mm": 311.7051124572754
+          },
+          {
+            "frame": 40,
+            "floor_mm": 2e-05,
+            "hip_z_m": 0.9639629125595093,
+            "smallest_projected_ratio": 0.8596921541572009,
+            "largest_plane_rms_mm": 3.139161329305894,
+            "swallow_skirt_gap_mm": 15.305928885936737,
+            "foot_out_m": 0.5055963397026062,
+            "foot_forward_m": 0.12330180406570435,
+            "right_sole_mm": 300.1188039779663
+          },
+          {
+            "frame": 41,
+            "floor_mm": 0.00012,
+            "hip_z_m": 0.9655166268348694,
+            "smallest_projected_ratio": 0.8651826419766401,
+            "largest_plane_rms_mm": 3.139162042396907,
+            "swallow_skirt_gap_mm": 15.305856242775917,
+            "foot_out_m": 0.48836350440979004,
+            "foot_forward_m": 0.10863381624221802,
+            "right_sole_mm": 287.3353958129883
+          },
+          {
+            "frame": 42,
+            "floor_mm": 0.00012,
+            "hip_z_m": 0.9672009944915771,
+            "smallest_projected_ratio": 0.871173769975491,
+            "largest_plane_rms_mm": 3.1391622609438405,
+            "swallow_skirt_gap_mm": 15.305864624679089,
+            "foot_out_m": 0.4696824252605438,
+            "foot_forward_m": 0.09544526040554047,
+            "right_sole_mm": 273.4775245189667
+          },
+          {
+            "frame": 43,
+            "floor_mm": 0.00011,
+            "hip_z_m": 0.9689996838569641,
+            "smallest_projected_ratio": 0.8775710654608001,
+            "largest_plane_rms_mm": 3.1391615371360553,
+            "swallow_skirt_gap_mm": 15.305840410292149,
+            "foot_out_m": 0.44973331689834595,
+            "foot_forward_m": 0.08379126340150833,
+            "right_sole_mm": 258.67947936058044
+          },
+          {
+            "frame": 44,
+            "floor_mm": 0.00012,
+            "hip_z_m": 0.9708952903747559,
+            "smallest_projected_ratio": 0.884276090232709,
+            "largest_plane_rms_mm": 3.1391617574571393,
+            "swallow_skirt_gap_mm": 15.305879525840282,
+            "foot_out_m": 0.42870843410491943,
+            "foot_forward_m": 0.07366775721311569,
+            "right_sole_mm": 243.08305978775024
+          },
+          {
+            "frame": 45,
+            "floor_mm": 0.00012,
+            "hip_z_m": 0.9728697538375854,
+            "smallest_projected_ratio": 0.8911908311388838,
+            "largest_plane_rms_mm": 3.139160772945227,
+            "swallow_skirt_gap_mm": 15.305821783840656,
+            "foot_out_m": 0.40680992603302,
+            "foot_forward_m": 0.06501617282629013,
+            "right_sole_mm": 226.83864831924438
+          },
+          {
+            "frame": 46,
+            "floor_mm": 9e-05,
+            "hip_z_m": 0.97490394115448,
+            "smallest_projected_ratio": 0.8982155826981961,
+            "largest_plane_rms_mm": 3.1391569998234283,
+            "swallow_skirt_gap_mm": 15.305857174098492,
+            "foot_out_m": 0.38424909114837646,
+            "foot_forward_m": 0.0577281154692173,
+            "right_sole_mm": 210.1031243801117
+          },
+          {
+            "frame": 47,
+            "floor_mm": -5e-05,
+            "hip_z_m": 0.9769782423973083,
+            "smallest_projected_ratio": 0.9052560402794321,
+            "largest_plane_rms_mm": 3.1391620484215323,
+            "swallow_skirt_gap_mm": 15.305840410292149,
+            "foot_out_m": 0.3612428307533264,
+            "foot_forward_m": 0.05165693536400795,
+            "right_sole_mm": 193.03692877292633
+          },
+          {
+            "frame": 48,
+            "floor_mm": 0.00022,
+            "hip_z_m": 0.9790728092193604,
+            "smallest_projected_ratio": 0.9122222706911984,
+            "largest_plane_rms_mm": 3.1391597878210415,
+            "swallow_skirt_gap_mm": 15.305866487324238,
+            "foot_out_m": 0.3380128741264343,
+            "foot_forward_m": 0.04662486910820007,
+            "right_sole_mm": 175.80509185791016
+          },
+          {
+            "frame": 49,
+            "floor_mm": 0.00013,
+            "hip_z_m": 0.9811673164367676,
+            "smallest_projected_ratio": 0.9190315594149222,
+            "largest_plane_rms_mm": 3.1391618287416048,
+            "swallow_skirt_gap_mm": 15.305855311453342,
+            "foot_out_m": 0.3147829473018646,
+            "foot_forward_m": 0.04243454337120056,
+            "right_sole_mm": 158.5731953382492
+          },
+          {
+            "frame": 50,
+            "floor_mm": 0.0001,
+            "hip_z_m": 0.9832415580749512,
+            "smallest_projected_ratio": 0.9256097147763258,
+            "largest_plane_rms_mm": 3.1391592325285034,
+            "swallow_skirt_gap_mm": 15.305889770388603,
+            "foot_out_m": 0.29177677631378174,
+            "foot_forward_m": 0.038880880922079086,
+            "right_sole_mm": 141.50729775428772
+          },
+          {
+            "frame": 51,
+            "floor_mm": 1e-05,
+            "hip_z_m": 0.9852757453918457,
+            "smallest_projected_ratio": 0.931892183806245,
+            "largest_plane_rms_mm": 3.1391596808717037,
+            "swallow_skirt_gap_mm": 15.305881388485432,
+            "foot_out_m": 0.2692159116268158,
+            "foot_forward_m": 0.03576193377375603,
+            "right_sole_mm": 124.77153539657593
+          },
+          {
+            "frame": 52,
+            "floor_mm": 0.0002,
+            "hip_z_m": 0.9872502088546753,
+            "smallest_projected_ratio": 0.9378241671926878,
+            "largest_plane_rms_mm": 3.1391592252325413,
+            "swallow_skirt_gap_mm": 15.305855311453342,
+            "foot_out_m": 0.24731764197349548,
+            "foot_forward_m": 0.032890237867832184,
+            "right_sole_mm": 108.52749645709991
+          },
+          {
+            "frame": 53,
+            "floor_mm": 0.0003,
+            "hip_z_m": 0.9891459345817566,
+            "smallest_projected_ratio": 0.9433631913266349,
+            "largest_plane_rms_mm": 3.1391577329245157,
+            "swallow_skirt_gap_mm": 15.30587486922741,
+            "foot_out_m": 0.2262926697731018,
+            "foot_forward_m": 0.030102720484137535,
+            "right_sole_mm": 92.93128550052643
+          },
+          {
+            "frame": 54,
+            "floor_mm": 0.0003,
+            "hip_z_m": 0.9909446239471436,
+            "smallest_projected_ratio": 0.9484761368503337,
+            "largest_plane_rms_mm": 3.1391579717713674,
+            "swallow_skirt_gap_mm": 15.305913053452969,
+            "foot_out_m": 0.20634381473064423,
+            "foot_forward_m": 0.02726924791932106,
+            "right_sole_mm": 78.13309878110886
+          },
+          {
+            "frame": 55,
+            "floor_mm": 5e-05,
+            "hip_z_m": 0.9926288723945618,
+            "smallest_projected_ratio": 0.9531403574992143,
+            "largest_plane_rms_mm": 3.139159895633115,
+            "swallow_skirt_gap_mm": 15.305890701711178,
+            "foot_out_m": 0.18766286969184875,
+            "foot_forward_m": 0.02430163323879242,
+            "right_sole_mm": 64.27552551031113
+          },
+          {
+            "frame": 56,
+            "floor_mm": 5e-05,
+            "hip_z_m": 0.9941825866699219,
+            "smallest_projected_ratio": 0.9573433885576015,
+            "largest_plane_rms_mm": 3.1391590845101005,
+            "swallow_skirt_gap_mm": 15.305877663195133,
+            "foot_out_m": 0.17043007910251617,
+            "foot_forward_m": 0.02115560881793499,
+            "right_sole_mm": 51.49206891655922
+          },
+          {
+            "frame": 57,
+            "floor_mm": 0.00012,
+            "hip_z_m": 0.9955909252166748,
+            "smallest_projected_ratio": 0.9610806414082619,
+            "largest_plane_rms_mm": 3.1391654591937126,
+            "swallow_skirt_gap_mm": 15.305846929550171,
+            "foot_out_m": 0.15481102466583252,
+            "foot_forward_m": 0.01783830113708973,
+            "right_sole_mm": 39.90592062473297
+          },
+          {
+            "frame": 58,
+            "floor_mm": 0.00019,
+            "hip_z_m": 0.9968401789665222,
+            "smallest_projected_ratio": 0.9643540681103193,
+            "largest_plane_rms_mm": 3.1391603629718428,
+            "swallow_skirt_gap_mm": 15.305879525840282,
+            "foot_out_m": 0.14095620810985565,
+            "foot_forward_m": 0.014405429363250732,
+            "right_sole_mm": 29.62864562869072
+          },
+          {
+            "frame": 59,
+            "floor_mm": 0.00011,
+            "hip_z_m": 0.9979181885719299,
+            "smallest_projected_ratio": 0.967172032900739,
+            "largest_plane_rms_mm": 3.139159604260118,
+            "swallow_skirt_gap_mm": 15.305871143937111,
+            "foot_out_m": 0.12899942696094513,
+            "foot_forward_m": 0.010962036438286304,
+            "right_sole_mm": 20.758897066116333
+          },
+          {
+            "frame": 60,
+            "floor_mm": 0.00012,
+            "hip_z_m": 0.9988148212432861,
+            "smallest_projected_ratio": 0.969545862173475,
+            "largest_plane_rms_mm": 3.139158620541493,
+            "swallow_skirt_gap_mm": 15.305851586163044,
+            "foot_out_m": 0.11905539780855179,
+            "foot_forward_m": 0.007657299283891916,
+            "right_sole_mm": 13.382522389292717
+          },
+          {
+            "frame": 61,
+            "floor_mm": 0.00026,
+            "hip_z_m": 0.9995213150978088,
+            "smallest_projected_ratio": 0.9714888288173947,
+            "largest_plane_rms_mm": 3.1391597077800064,
+            "swallow_skirt_gap_mm": 15.305880457162857,
+            "foot_out_m": 0.11122018098831177,
+            "foot_forward_m": 0.004679582547396421,
+            "right_sole_mm": 7.570174988359213
+          },
+          {
+            "frame": 62,
+            "floor_mm": 0.00031,
+            "hip_z_m": 1.0000308752059937,
+            "smallest_projected_ratio": 0.9730157007941724,
+            "largest_plane_rms_mm": 3.139161616851068,
+            "swallow_skirt_gap_mm": 15.305832959711552,
+            "foot_out_m": 0.10556900501251221,
+            "foot_forward_m": 0.002248284872621298,
+            "right_sole_mm": 3.3782492391765118
+          },
+          {
+            "frame": 63,
+            "floor_mm": 0.00033,
+            "hip_z_m": 1.0003385543823242,
+            "smallest_projected_ratio": 0.9741395978112893,
+            "largest_plane_rms_mm": 3.13915875466034,
+            "swallow_skirt_gap_mm": 15.3058972209692,
+            "foot_out_m": 0.1021563783288002,
+            "foot_forward_m": 0.0006046929047442973,
+            "right_sole_mm": 0.8466765284538269
+          },
+          {
+            "frame": 64,
+            "floor_mm": 0.00022,
+            "hip_z_m": 1.0004414319992065,
+            "smallest_projected_ratio": 0.974871062980987,
+            "largest_plane_rms_mm": 3.139159914601474,
+            "swallow_skirt_gap_mm": 15.305890701711178,
+            "foot_out_m": 0.10101520270109177,
+            "foot_forward_m": 2.6407778364045953e-07,
+            "right_sole_mm": 0.00022485407669137203
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Right riding shoe/Left riding shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Ivory mask with open eye slits/Travel scarf": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right embroidered swallow/Left embroidered swallow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/split coat skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/boot shaft": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/sprig cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/riding shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/boot shaft": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chased belt buckle/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chased belt buckle/sprig cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding shoe/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/Cream saddle breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -8e-05,
+            0.00024
+          ],
+          "hip_z_m": [
+            0.99928,
+            1.00549
+          ],
+          "smallest_projected_ratio": [
+            0.97104,
+            0.97751
+          ],
+          "largest_plane_rms_mm": [
+            3.13916,
+            3.13916
+          ],
+          "swallow_skirt_gap_mm": [
+            15.30582,
+            15.30594
+          ],
+          "foot_out_m": [
+            0.10102,
+            0.10102
+          ],
+          "foot_forward_m": [
+            0.0,
+            0.0
+          ],
+          "right_sole_mm": [
+            -8e-05,
+            0.00024
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Right riding shoe/Left riding shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Ivory mask with open eye slits/Travel scarf": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right embroidered swallow/Left embroidered swallow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/split coat skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/boot shaft": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/sprig cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/riding shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/boot shaft": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chased belt buckle/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chased belt buckle/sprig cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding shoe/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/Cream saddle breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.0003,
+            2.0848
+          ],
+          "hip_z_m": [
+            0.95188,
+            0.97441
+          ],
+          "smallest_projected_ratio": [
+            0.9459,
+            0.95402
+          ],
+          "largest_plane_rms_mm": [
+            3.13916,
+            3.13916
+          ],
+          "swallow_skirt_gap_mm": [
+            15.30583,
+            15.30595
+          ],
+          "foot_out_m": [
+            0.10101,
+            0.10102
+          ],
+          "foot_forward_m": [
+            -0.14764,
+            0.14569
+          ],
+          "right_sole_mm": [
+            -0.00012,
+            79.41315
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Right riding shoe/Left riding shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Ivory mask with open eye slits/Travel scarf": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right embroidered swallow/Left embroidered swallow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/split coat skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/boot shaft": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/sprig cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/riding shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/boot shaft": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chased belt buckle/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chased belt buckle/sprig cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding shoe/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/Cream saddle breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -3e-05,
+            0.00025
+          ],
+          "hip_z_m": [
+            0.98275,
+            1.00424
+          ],
+          "smallest_projected_ratio": [
+            0.09392,
+            0.97501
+          ],
+          "largest_plane_rms_mm": [
+            3.13916,
+            3.13917
+          ],
+          "swallow_skirt_gap_mm": [
+            15.30582,
+            15.30593
+          ],
+          "foot_out_m": [
+            -0.00178,
+            0.15
+          ],
+          "foot_forward_m": [
+            -0.12014,
+            0.00839
+          ],
+          "right_sole_mm": [
+            -3e-05,
+            30.97655
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Right riding shoe/Left riding shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Ivory mask with open eye slits/Travel scarf": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right embroidered swallow/Left embroidered swallow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/split coat skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/boot shaft": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/sprig cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/riding shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/boot shaft": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chased belt buckle/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chased belt buckle/sprig cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding shoe/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/Cream saddle breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00016,
+            0.00015
+          ],
+          "hip_z_m": [
+            0.9713,
+            0.98976
+          ],
+          "smallest_projected_ratio": [
+            0.94583,
+            0.9544
+          ],
+          "largest_plane_rms_mm": [
+            3.13916,
+            3.13916
+          ],
+          "swallow_skirt_gap_mm": [
+            15.3058,
+            15.30595
+          ],
+          "foot_out_m": [
+            0.10101,
+            0.10102
+          ],
+          "foot_forward_m": [
+            -0.11073,
+            0.11073
+          ],
+          "right_sole_mm": [
+            -0.00015,
+            54.39282
+          ]
+        }
+      }
+    }
+  },
+  "120m": {
+    "sha256": "92d4fa7e092d6acdca20398e47ec9aae447da52713aed8222e4b75936f2b09a3",
+    "triangles_by_section": {
+      "embroidered swallow": 40,
+      "breeches": 92,
+      "boot shaft": 72,
+      "sprig cuff": 36,
+      "Ivory mask with open eye slits": 69,
+      "riding shoe": 56,
+      "Left riding shoe": 28,
+      "Cream saddle breeches": 18,
+      "split coat skirt": 176,
+      "forearm and moon hand": 52,
+      "Travel scarf": 47,
+      "Right riding shoe": 28,
+      "Right embroidered swallow": 20,
+      "Left embroidered swallow": 20,
+      "Chased belt buckle": 26
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_421_mount": {
+        "frames": 65,
+        "contact": {
+          "Right riding shoe/Left riding shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Ivory mask with open eye slits/Travel scarf": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right embroidered swallow/Left embroidered swallow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/split coat skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/boot shaft": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/sprig cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/riding shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/boot shaft": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chased belt buckle/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chased belt buckle/sprig cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding shoe/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/Cream saddle breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00029,
+            0.00015
+          ],
+          "hip_z_m": [
+            0.9577,
+            1.00044
+          ],
+          "smallest_projected_ratio": [
+            0.82029,
+            0.9678
+          ],
+          "largest_plane_rms_mm": [
+            4.42671,
+            4.42673
+          ],
+          "swallow_skirt_gap_mm": [
+            21.20369,
+            21.27125
+          ],
+          "foot_out_m": [
+            0.10102,
+            0.57501
+          ],
+          "foot_forward_m": [
+            0.0,
+            0.33598
+          ],
+          "right_sole_mm": [
+            3e-05,
+            351.61155
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 3e-05,
+            "hip_z_m": 1.0004414319992065,
+            "smallest_projected_ratio": 0.9673867365576353,
+            "largest_plane_rms_mm": 4.426714882829716,
+            "swallow_skirt_gap_mm": 21.20368927717209,
+            "foot_out_m": 0.10101520270109177,
+            "foot_forward_m": 2.6407778364045953e-07,
+            "right_sole_mm": 3.316925756280398e-05
+          },
+          {
+            "frame": 1,
+            "floor_mm": 0.00013,
+            "hip_z_m": 1.0003385543823242,
+            "smallest_projected_ratio": 0.9677983368965853,
+            "largest_plane_rms_mm": 4.426715981371386,
+            "swallow_skirt_gap_mm": 21.203750744462013,
+            "foot_out_m": 0.1021563708782196,
+            "foot_forward_m": 0.0006871299119666219,
+            "right_sole_mm": 0.8465880528092384
+          },
+          {
+            "frame": 2,
+            "floor_mm": 0.00015,
+            "hip_z_m": 1.0000308752059937,
+            "smallest_projected_ratio": 0.9677583039066207,
+            "largest_plane_rms_mm": 4.426716370495752,
+            "swallow_skirt_gap_mm": 21.204108372330666,
+            "foot_out_m": 0.10556900501251221,
+            "foot_forward_m": 0.0029036307241767645,
+            "right_sole_mm": 3.3780017402023077
+          },
+          {
+            "frame": 3,
+            "floor_mm": 7e-05,
+            "hip_z_m": 0.9995213150978088,
+            "smallest_projected_ratio": 0.9672658358314236,
+            "largest_plane_rms_mm": 4.426712404911365,
+            "swallow_skirt_gap_mm": 21.204737946391106,
+            "foot_out_m": 0.11122019588947296,
+            "foot_forward_m": 0.0068648457527160645,
+            "right_sole_mm": 7.570057641714811
+          },
+          {
+            "frame": 4,
+            "floor_mm": -2e-05,
+            "hip_z_m": 0.9988148212432861,
+            "smallest_projected_ratio": 0.9663169389045634,
+            "largest_plane_rms_mm": 4.426713806670727,
+            "swallow_skirt_gap_mm": 21.205643191933632,
+            "foot_out_m": 0.11905549466609955,
+            "foot_forward_m": 0.012750188820064068,
+            "right_sole_mm": 13.382179662585258
+          },
+          {
+            "frame": 5,
+            "floor_mm": -8e-05,
+            "hip_z_m": 0.9979181885719299,
+            "smallest_projected_ratio": 0.964905228822146,
+            "largest_plane_rms_mm": 4.426718932635276,
+            "swallow_skirt_gap_mm": 21.206840872764587,
+            "foot_out_m": 0.1289994865655899,
+            "foot_forward_m": 0.020693650469183922,
+            "right_sole_mm": 20.758654922246933
+          },
+          {
+            "frame": 6,
+            "floor_mm": 1e-05,
+            "hip_z_m": 0.9968401789665222,
+            "smallest_projected_ratio": 0.9630216355683238,
+            "largest_plane_rms_mm": 4.426716540788106,
+            "swallow_skirt_gap_mm": 21.208390593528748,
+            "foot_out_m": 0.1409563273191452,
+            "foot_forward_m": 0.030775422230362892,
+            "right_sole_mm": 29.6284519135952
+          },
+          {
+            "frame": 7,
+            "floor_mm": 0.0,
+            "hip_z_m": 0.9955909252166748,
+            "smallest_projected_ratio": 0.9606556513267206,
+            "largest_plane_rms_mm": 4.426712868779522,
+            "swallow_skirt_gap_mm": 21.210143342614174,
+            "foot_out_m": 0.15481099486351013,
+            "foot_forward_m": 0.043014753609895706,
+            "right_sole_mm": 39.905764162540436
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.00014,
+            "hip_z_m": 0.9941825866699219,
+            "smallest_projected_ratio": 0.9577973132823309,
+            "largest_plane_rms_mm": 4.42671863466639,
+            "swallow_skirt_gap_mm": 21.212179213762283,
+            "foot_out_m": 0.17043006420135498,
+            "foot_forward_m": 0.05736524611711502,
+            "right_sole_mm": 51.492009311914444
+          },
+          {
+            "frame": 9,
+            "floor_mm": -9e-05,
+            "hip_z_m": 0.9926288723945618,
+            "smallest_projected_ratio": 0.9544380760080675,
+            "largest_plane_rms_mm": 4.426723044244692,
+            "swallow_skirt_gap_mm": 21.21449075639248,
+            "foot_out_m": 0.18766306340694427,
+            "foot_forward_m": 0.07371290028095245,
+            "right_sole_mm": 64.27536904811859
+          },
+          {
+            "frame": 10,
+            "floor_mm": 0.00014,
+            "hip_z_m": 0.9909446239471436,
+            "smallest_projected_ratio": 0.9505712614152544,
+            "largest_plane_rms_mm": 4.426720014963544,
+            "swallow_skirt_gap_mm": 21.217025816440582,
+            "foot_out_m": 0.2063438445329666,
+            "foot_forward_m": 0.0918760746717453,
+            "right_sole_mm": 78.13309878110886
+          },
+          {
+            "frame": 11,
+            "floor_mm": 0.0001,
+            "hip_z_m": 0.9891459345817566,
+            "smallest_projected_ratio": 0.9461956916831555,
+            "largest_plane_rms_mm": 4.426719528712079,
+            "swallow_skirt_gap_mm": 21.219786256551743,
+            "foot_out_m": 0.22629278898239136,
+            "foot_forward_m": 0.1116080954670906,
+            "right_sole_mm": 92.93119609355927
+          },
+          {
+            "frame": 12,
+            "floor_mm": 1e-05,
+            "hip_z_m": 0.9872502088546753,
+            "smallest_projected_ratio": 0.9413158083671587,
+            "largest_plane_rms_mm": 4.426717685366253,
+            "swallow_skirt_gap_mm": 21.2228000164032,
+            "foot_out_m": 0.2473178505897522,
+            "foot_forward_m": 0.1326029747724533,
+            "right_sole_mm": 108.52747410535812
+          },
+          {
+            "frame": 13,
+            "floor_mm": -9e-05,
+            "hip_z_m": 0.9852757453918457,
+            "smallest_projected_ratio": 0.9359456492005707,
+            "largest_plane_rms_mm": 4.426712958501436,
+            "swallow_skirt_gap_mm": 21.225962787866592,
+            "foot_out_m": 0.26921597123146057,
+            "foot_forward_m": 0.1545020192861557,
+            "right_sole_mm": 124.7716099023819
+          },
+          {
+            "frame": 14,
+            "floor_mm": -9e-05,
+            "hip_z_m": 0.9832415580749512,
+            "smallest_projected_ratio": 0.9301047516353789,
+            "largest_plane_rms_mm": 4.4267159910514735,
+            "swallow_skirt_gap_mm": 21.22923545539379,
+            "foot_out_m": 0.2917768359184265,
+            "foot_forward_m": 0.17690305411815643,
+            "right_sole_mm": 141.5073126554489
+          },
+          {
+            "frame": 15,
+            "floor_mm": -3e-05,
+            "hip_z_m": 0.9811673164367676,
+            "smallest_projected_ratio": 0.9238252548845648,
+            "largest_plane_rms_mm": 4.4267115275086795,
+            "swallow_skirt_gap_mm": 21.232526749372482,
+            "foot_out_m": 0.3147830367088318,
+            "foot_forward_m": 0.19937312602996826,
+            "right_sole_mm": 158.57359766960144
+          },
+          {
+            "frame": 16,
+            "floor_mm": 2e-05,
+            "hip_z_m": 0.9790728092193604,
+            "smallest_projected_ratio": 0.917148442073628,
+            "largest_plane_rms_mm": 4.426711781615839,
+            "swallow_skirt_gap_mm": 21.235981956124306,
+            "foot_out_m": 0.3380132019519806,
+            "foot_forward_m": 0.22145944833755493,
+            "right_sole_mm": 175.8054941892624
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.00029,
+            "hip_z_m": 0.9769782423973083,
+            "smallest_projected_ratio": 0.9101269447458359,
+            "largest_plane_rms_mm": 4.426710987873065,
+            "swallow_skirt_gap_mm": 21.239478141069412,
+            "foot_out_m": 0.36124303936958313,
+            "foot_forward_m": 0.24270401895046234,
+            "right_sole_mm": 193.03739070892334
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.00013,
+            "hip_z_m": 0.97490394115448,
+            "smallest_projected_ratio": 0.9028234105578762,
+            "largest_plane_rms_mm": 4.426714506914077,
+            "swallow_skirt_gap_mm": 21.24282717704773,
+            "foot_out_m": 0.3842494785785675,
+            "foot_forward_m": 0.26265645027160645,
+            "right_sole_mm": 210.10370552539825
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.0,
+            "hip_z_m": 0.9728697538375854,
+            "smallest_projected_ratio": 0.8953109001629362,
+            "largest_plane_rms_mm": 4.4267136254264665,
+            "swallow_skirt_gap_mm": 21.246235817670822,
+            "foot_out_m": 0.40681037306785583,
+            "foot_forward_m": 0.28088855743408203,
+            "right_sole_mm": 226.83937847614288
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.00019,
+            "hip_z_m": 0.9708952903747559,
+            "smallest_projected_ratio": 0.8876717340501364,
+            "largest_plane_rms_mm": 4.426715572477752,
+            "swallow_skirt_gap_mm": 21.249471232295036,
+            "foot_out_m": 0.4287087917327881,
+            "foot_forward_m": 0.2970072031021118,
+            "right_sole_mm": 243.0836707353592
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.00015,
+            "hip_z_m": 0.9689996838569641,
+            "smallest_projected_ratio": 0.8799967696193834,
+            "largest_plane_rms_mm": 4.4267185765221795,
+            "swallow_skirt_gap_mm": 21.252604201436043,
+            "foot_out_m": 0.44973376393318176,
+            "foot_forward_m": 0.31066617369651794,
+            "right_sole_mm": 258.6801052093506
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.00011,
+            "hip_z_m": 0.9672009944915771,
+            "smallest_projected_ratio": 0.872382752670814,
+            "largest_plane_rms_mm": 4.4267118861072605,
+            "swallow_skirt_gap_mm": 21.255597472190857,
+            "foot_out_m": 0.4696827530860901,
+            "foot_forward_m": 0.3215777575969696,
+            "right_sole_mm": 273.47835898399353
+          },
+          {
+            "frame": 23,
+            "floor_mm": -9e-05,
+            "hip_z_m": 0.9655166268348694,
+            "smallest_projected_ratio": 0.8649300917713434,
+            "largest_plane_rms_mm": 4.426721683271153,
+            "swallow_skirt_gap_mm": 21.25827595591545,
+            "foot_out_m": 0.48836374282836914,
+            "foot_forward_m": 0.3295201361179352,
+            "right_sole_mm": 287.33596205711365
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.00023,
+            "hip_z_m": 0.9639629125595093,
+            "smallest_projected_ratio": 0.8577422211607129,
+            "largest_plane_rms_mm": 4.426726992033957,
+            "swallow_skirt_gap_mm": 21.260788664221764,
+            "foot_out_m": 0.5055966377258301,
+            "foot_forward_m": 0.33434543013572693,
+            "right_sole_mm": 300.1195192337036
+          },
+          {
+            "frame": 25,
+            "floor_mm": -5e-05,
+            "hip_z_m": 0.9625545740127563,
+            "smallest_projected_ratio": 0.8509226433755948,
+            "largest_plane_rms_mm": 4.4267245195461085,
+            "swallow_skirt_gap_mm": 21.26307226717472,
+            "foot_out_m": 0.5212159156799316,
+            "foot_forward_m": 0.3359828591346741,
+            "right_sole_mm": 311.70570850372314
+          },
+          {
+            "frame": 26,
+            "floor_mm": -2e-05,
+            "hip_z_m": 0.9613054394721985,
+            "smallest_projected_ratio": 0.8445723422410366,
+            "largest_plane_rms_mm": 4.426717806299373,
+            "swallow_skirt_gap_mm": 21.265115588903427,
+            "foot_out_m": 0.5350703001022339,
+            "foot_forward_m": 0.33444100618362427,
+            "right_sole_mm": 321.9830393791199
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.00011,
+            "hip_z_m": 0.9602273106575012,
+            "smallest_projected_ratio": 0.8387879540158744,
+            "largest_plane_rms_mm": 4.426715203400224,
+            "swallow_skirt_gap_mm": 21.266913041472435,
+            "foot_out_m": 0.547027587890625,
+            "foot_forward_m": 0.32980623841285706,
+            "right_sole_mm": 330.8529853820801
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.0,
+            "hip_z_m": 0.959330677986145,
+            "smallest_projected_ratio": 0.8336603982754751,
+            "largest_plane_rms_mm": 4.426718187301503,
+            "swallow_skirt_gap_mm": 21.268269047141075,
+            "foot_out_m": 0.5569714307785034,
+            "foot_forward_m": 0.32223963737487793,
+            "right_sole_mm": 338.2292091846466
+          },
+          {
+            "frame": 29,
+            "floor_mm": -8e-05,
+            "hip_z_m": 0.9586243033409119,
+            "smallest_projected_ratio": 0.8292692970274117,
+            "largest_plane_rms_mm": 4.426713806924217,
+            "swallow_skirt_gap_mm": 21.26952074468136,
+            "foot_out_m": 0.5648068785667419,
+            "foot_forward_m": 0.31197044253349304,
+            "right_sole_mm": 344.0414369106293
+          },
+          {
+            "frame": 30,
+            "floor_mm": -5e-05,
+            "hip_z_m": 0.958114743232727,
+            "smallest_projected_ratio": 0.8256857527485056,
+            "largest_plane_rms_mm": 4.4267192643162945,
+            "swallow_skirt_gap_mm": 21.270286291837692,
+            "foot_out_m": 0.5704582929611206,
+            "foot_forward_m": 0.29928839206695557,
+            "right_sole_mm": 348.23375940322876
+          },
+          {
+            "frame": 31,
+            "floor_mm": -2e-05,
+            "hip_z_m": 0.9578070640563965,
+            "smallest_projected_ratio": 0.8229675919226477,
+            "largest_plane_rms_mm": 4.426712300547504,
+            "swallow_skirt_gap_mm": 21.27094194293022,
+            "foot_out_m": 0.5738704800605774,
+            "foot_forward_m": 0.28453320264816284,
+            "right_sole_mm": 350.7649302482605
+          },
+          {
+            "frame": 32,
+            "floor_mm": -8e-05,
+            "hip_z_m": 0.9577040672302246,
+            "smallest_projected_ratio": 0.8211600351913765,
+            "largest_plane_rms_mm": 4.426714812988989,
+            "swallow_skirt_gap_mm": 21.271247416734695,
+            "foot_out_m": 0.5750118494033813,
+            "foot_forward_m": 0.2680831551551819,
+            "right_sole_mm": 351.61155462265015
+          },
+          {
+            "frame": 33,
+            "floor_mm": -2e-05,
+            "hip_z_m": 0.9578070640563965,
+            "smallest_projected_ratio": 0.8202907717398967,
+            "largest_plane_rms_mm": 4.426715527530266,
+            "swallow_skirt_gap_mm": 21.271133795380592,
+            "foot_out_m": 0.5738704800605774,
+            "foot_forward_m": 0.25034233927726746,
+            "right_sole_mm": 350.7649004459381
+          },
+          {
+            "frame": 34,
+            "floor_mm": -5e-05,
+            "hip_z_m": 0.958114743232727,
+            "smallest_projected_ratio": 0.820375761682239,
+            "largest_plane_rms_mm": 4.426712539467984,
+            "swallow_skirt_gap_mm": 21.27075009047985,
+            "foot_out_m": 0.5704578757286072,
+            "foot_forward_m": 0.2317270040512085,
+            "right_sole_mm": 348.2334017753601
+          },
+          {
+            "frame": 35,
+            "floor_mm": -8e-05,
+            "hip_z_m": 0.9586243033409119,
+            "smallest_projected_ratio": 0.8214134183982521,
+            "largest_plane_rms_mm": 4.42671244925082,
+            "swallow_skirt_gap_mm": 21.27010188996792,
+            "foot_out_m": 0.5648066997528076,
+            "foot_forward_m": 0.2126525342464447,
+            "right_sole_mm": 344.0413475036621
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.0,
+            "hip_z_m": 0.959330677986145,
+            "smallest_projected_ratio": 0.8233855086344524,
+            "largest_plane_rms_mm": 4.426729527318522,
+            "swallow_skirt_gap_mm": 21.26903459429741,
+            "foot_out_m": 0.5569713711738586,
+            "foot_forward_m": 0.19352036714553833,
+            "right_sole_mm": 338.22864294052124
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.00011,
+            "hip_z_m": 0.9602273106575012,
+            "smallest_projected_ratio": 0.8262615838445186,
+            "largest_plane_rms_mm": 4.426720764682939,
+            "swallow_skirt_gap_mm": 21.267933771014214,
+            "foot_out_m": 0.547027051448822,
+            "foot_forward_m": 0.17470555007457733,
+            "right_sole_mm": 330.85229992866516
+          },
+          {
+            "frame": 38,
+            "floor_mm": -2e-05,
+            "hip_z_m": 0.9613054394721985,
+            "smallest_projected_ratio": 0.8299941725887359,
+            "largest_plane_rms_mm": 4.426713954068449,
+            "swallow_skirt_gap_mm": 21.266387775540352,
+            "foot_out_m": 0.5350702404975891,
+            "foot_forward_m": 0.15654554963111877,
+            "right_sole_mm": 321.9824731349945
+          },
+          {
+            "frame": 39,
+            "floor_mm": -5e-05,
+            "hip_z_m": 0.9625545740127563,
+            "smallest_projected_ratio": 0.8345221059788682,
+            "largest_plane_rms_mm": 4.426715123099413,
+            "swallow_skirt_gap_mm": 21.26445062458515,
+            "foot_out_m": 0.521215558052063,
+            "foot_forward_m": 0.13933172821998596,
+            "right_sole_mm": 311.7048442363739
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.00023,
+            "hip_z_m": 0.9639629125595093,
+            "smallest_projected_ratio": 0.8397728237598269,
+            "largest_plane_rms_mm": 4.426723483645043,
+            "swallow_skirt_gap_mm": 21.26234397292137,
+            "foot_out_m": 0.5055963397026062,
+            "foot_forward_m": 0.12330180406570435,
+            "right_sole_mm": 300.1185655593872
+          },
+          {
+            "frame": 41,
+            "floor_mm": -9e-05,
+            "hip_z_m": 0.9655166268348694,
+            "smallest_projected_ratio": 0.8456644941727186,
+            "largest_plane_rms_mm": 4.426715165704138,
+            "swallow_skirt_gap_mm": 21.260010078549385,
+            "foot_out_m": 0.48836350440979004,
+            "foot_forward_m": 0.10863381624221802,
+            "right_sole_mm": 287.3351573944092
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.00011,
+            "hip_z_m": 0.9672009944915771,
+            "smallest_projected_ratio": 0.8521054144178469,
+            "largest_plane_rms_mm": 4.426712948603261,
+            "swallow_skirt_gap_mm": 21.25742845237255,
+            "foot_out_m": 0.4696824252605438,
+            "foot_forward_m": 0.09544526040554047,
+            "right_sole_mm": 273.4772861003876
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.00015,
+            "hip_z_m": 0.9689996838569641,
+            "smallest_projected_ratio": 0.8589975968030918,
+            "largest_plane_rms_mm": 4.426713563513805,
+            "swallow_skirt_gap_mm": 21.25454880297184,
+            "foot_out_m": 0.44973331689834595,
+            "foot_forward_m": 0.08379126340150833,
+            "right_sole_mm": 258.6793005466461
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.00019,
+            "hip_z_m": 0.9708952903747559,
+            "smallest_projected_ratio": 0.8662405386479411,
+            "largest_plane_rms_mm": 4.426721592545639,
+            "swallow_skirt_gap_mm": 21.251486614346504,
+            "foot_out_m": 0.42870843410491943,
+            "foot_forward_m": 0.07366775721311569,
+            "right_sole_mm": 243.08282136917114
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.0,
+            "hip_z_m": 0.9728697538375854,
+            "smallest_projected_ratio": 0.8737295989396192,
+            "largest_plane_rms_mm": 4.426715047977857,
+            "swallow_skirt_gap_mm": 21.248385310173035,
+            "foot_out_m": 0.40680992603302,
+            "foot_forward_m": 0.06501617282629013,
+            "right_sole_mm": 226.83852910995483
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.00013,
+            "hip_z_m": 0.97490394115448,
+            "smallest_projected_ratio": 0.8813617881609096,
+            "largest_plane_rms_mm": 4.426712762985767,
+            "swallow_skirt_gap_mm": 21.24503068625927,
+            "foot_out_m": 0.38424909114837646,
+            "foot_forward_m": 0.0577281154692173,
+            "right_sole_mm": 210.10297536849976
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.00029,
+            "hip_z_m": 0.9769782423973083,
+            "smallest_projected_ratio": 0.8890374518700801,
+            "largest_plane_rms_mm": 4.426715806398687,
+            "swallow_skirt_gap_mm": 21.241677924990654,
+            "foot_out_m": 0.3612428307533264,
+            "foot_forward_m": 0.05165693536400795,
+            "right_sole_mm": 193.0367350578308
+          },
+          {
+            "frame": 48,
+            "floor_mm": 2e-05,
+            "hip_z_m": 0.9790728092193604,
+            "smallest_projected_ratio": 0.8966599823681369,
+            "largest_plane_rms_mm": 4.426716367794972,
+            "swallow_skirt_gap_mm": 21.238137036561966,
+            "foot_out_m": 0.3380128741264343,
+            "foot_forward_m": 0.04662486910820007,
+            "right_sole_mm": 175.80494284629822
+          },
+          {
+            "frame": 49,
+            "floor_mm": -3e-05,
+            "hip_z_m": 0.9811673164367676,
+            "smallest_projected_ratio": 0.9041409444223475,
+            "largest_plane_rms_mm": 4.426712079447078,
+            "swallow_skirt_gap_mm": 21.234752610325813,
+            "foot_out_m": 0.3147829473018646,
+            "foot_forward_m": 0.04243454337120056,
+            "right_sole_mm": 158.57304632663727
+          },
+          {
+            "frame": 50,
+            "floor_mm": -9e-05,
+            "hip_z_m": 0.9832415580749512,
+            "smallest_projected_ratio": 0.9113995167944245,
+            "largest_plane_rms_mm": 4.42671657692357,
+            "swallow_skirt_gap_mm": 21.231267601251602,
+            "foot_out_m": 0.29177677631378174,
+            "foot_forward_m": 0.038880880922079086,
+            "right_sole_mm": 141.5071040391922
+          },
+          {
+            "frame": 51,
+            "floor_mm": -9e-05,
+            "hip_z_m": 0.9852757453918457,
+            "smallest_projected_ratio": 0.9183639516989617,
+            "largest_plane_rms_mm": 4.426715725297005,
+            "swallow_skirt_gap_mm": 21.227918565273285,
+            "foot_out_m": 0.2692159116268158,
+            "foot_forward_m": 0.03576193377375603,
+            "right_sole_mm": 124.77131932973862
+          },
+          {
+            "frame": 52,
+            "floor_mm": 1e-05,
+            "hip_z_m": 0.9872502088546753,
+            "smallest_projected_ratio": 0.9249740173365731,
+            "largest_plane_rms_mm": 4.4267124301560195,
+            "swallow_skirt_gap_mm": 21.224724128842354,
+            "foot_out_m": 0.24731764197349548,
+            "foot_forward_m": 0.032890237867832184,
+            "right_sole_mm": 108.5272952914238
+          },
+          {
+            "frame": 53,
+            "floor_mm": 0.0001,
+            "hip_z_m": 0.9891459345817566,
+            "smallest_projected_ratio": 0.9311781116426487,
+            "largest_plane_rms_mm": 4.426715549835164,
+            "swallow_skirt_gap_mm": 21.221600472927094,
+            "foot_out_m": 0.2262926697731018,
+            "foot_forward_m": 0.030102720484137535,
+            "right_sole_mm": 92.9311141371727
+          },
+          {
+            "frame": 54,
+            "floor_mm": 0.00014,
+            "hip_z_m": 0.9909446239471436,
+            "smallest_projected_ratio": 0.9369369488527995,
+            "largest_plane_rms_mm": 4.4267153331237825,
+            "swallow_skirt_gap_mm": 21.21872268617153,
+            "foot_out_m": 0.20634381473064423,
+            "foot_forward_m": 0.02726924791932106,
+            "right_sole_mm": 78.13286781311035
+          },
+          {
+            "frame": 55,
+            "floor_mm": -9e-05,
+            "hip_z_m": 0.9926288723945618,
+            "smallest_projected_ratio": 0.9422213189249079,
+            "largest_plane_rms_mm": 4.426716255961,
+            "swallow_skirt_gap_mm": 21.216027438640594,
+            "foot_out_m": 0.18766286969184875,
+            "foot_forward_m": 0.02430163323879242,
+            "right_sole_mm": 64.27537649869919
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.00014,
+            "hip_z_m": 0.9941825866699219,
+            "smallest_projected_ratio": 0.9470119196880373,
+            "largest_plane_rms_mm": 4.426720158167403,
+            "swallow_skirt_gap_mm": 21.213529631495476,
+            "foot_out_m": 0.17043007910251617,
+            "foot_forward_m": 0.02115560881793499,
+            "right_sole_mm": 51.491878926754
+          },
+          {
+            "frame": 57,
+            "floor_mm": 0.0,
+            "hip_z_m": 0.9955909252166748,
+            "smallest_projected_ratio": 0.95129664467092,
+            "largest_plane_rms_mm": 4.426714043360536,
+            "swallow_skirt_gap_mm": 21.21136710047722,
+            "foot_out_m": 0.15481102466583252,
+            "foot_forward_m": 0.01783830113708973,
+            "right_sole_mm": 39.905719459056854
+          },
+          {
+            "frame": 58,
+            "floor_mm": 1e-05,
+            "hip_z_m": 0.9968401789665222,
+            "smallest_projected_ratio": 0.9550730974627202,
+            "largest_plane_rms_mm": 4.426717478340515,
+            "swallow_skirt_gap_mm": 21.209418773651123,
+            "foot_out_m": 0.14095620810985565,
+            "foot_forward_m": 0.014405429363250732,
+            "right_sole_mm": 29.62842397391796
+          },
+          {
+            "frame": 59,
+            "floor_mm": -8e-05,
+            "hip_z_m": 0.9979181885719299,
+            "smallest_projected_ratio": 0.9583431897972384,
+            "largest_plane_rms_mm": 4.426718478526473,
+            "swallow_skirt_gap_mm": 21.20770700275898,
+            "foot_out_m": 0.12899942696094513,
+            "foot_forward_m": 0.010962036438286304,
+            "right_sole_mm": 20.758701488375664
+          },
+          {
+            "frame": 60,
+            "floor_mm": -2e-05,
+            "hip_z_m": 0.9988148212432861,
+            "smallest_projected_ratio": 0.9611127705870605,
+            "largest_plane_rms_mm": 4.426715012085506,
+            "swallow_skirt_gap_mm": 21.206362172961235,
+            "foot_out_m": 0.11905539780855179,
+            "foot_forward_m": 0.007657299283891916,
+            "right_sole_mm": 13.382391072809696
+          },
+          {
+            "frame": 61,
+            "floor_mm": 7e-05,
+            "hip_z_m": 0.9995213150978088,
+            "smallest_projected_ratio": 0.9633918117462635,
+            "largest_plane_rms_mm": 4.4267177435829055,
+            "swallow_skirt_gap_mm": 21.205274388194084,
+            "foot_out_m": 0.11122018098831177,
+            "foot_forward_m": 0.004679582547396421,
+            "right_sole_mm": 7.5700185261666775
+          },
+          {
+            "frame": 62,
+            "floor_mm": 0.00015,
+            "hip_z_m": 1.0000308752059937,
+            "smallest_projected_ratio": 0.9651906671389043,
+            "largest_plane_rms_mm": 4.426710757549057,
+            "swallow_skirt_gap_mm": 21.20446413755417,
+            "foot_out_m": 0.10556900501251221,
+            "foot_forward_m": 0.002248284872621298,
+            "right_sole_mm": 3.3780576195567846
+          },
+          {
+            "frame": 63,
+            "floor_mm": 0.00013,
+            "hip_z_m": 1.0003385543823242,
+            "smallest_projected_ratio": 0.9665194762306372,
+            "largest_plane_rms_mm": 4.426714016325718,
+            "swallow_skirt_gap_mm": 21.20393142104149,
+            "foot_out_m": 0.1021563783288002,
+            "foot_forward_m": 0.0006046929047442973,
+            "right_sole_mm": 0.8465603459626436
+          },
+          {
+            "frame": 64,
+            "floor_mm": 3e-05,
+            "hip_z_m": 1.0004414319992065,
+            "smallest_projected_ratio": 0.9673867365576353,
+            "largest_plane_rms_mm": 4.426714882829716,
+            "swallow_skirt_gap_mm": 21.20368927717209,
+            "foot_out_m": 0.10101520270109177,
+            "foot_forward_m": 2.6407778364045953e-07,
+            "right_sole_mm": 3.316925756280398e-05
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Right riding shoe/Left riding shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Ivory mask with open eye slits/Travel scarf": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right embroidered swallow/Left embroidered swallow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/split coat skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/boot shaft": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/sprig cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/riding shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/boot shaft": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chased belt buckle/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chased belt buckle/sprig cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding shoe/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/Cream saddle breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00025,
+            6e-05
+          ],
+          "hip_z_m": [
+            0.99928,
+            1.00549
+          ],
+          "smallest_projected_ratio": [
+            0.96343,
+            0.97069
+          ],
+          "largest_plane_rms_mm": [
+            4.42671,
+            4.42672
+          ],
+          "swallow_skirt_gap_mm": [
+            21.20217,
+            21.20426
+          ],
+          "foot_out_m": [
+            0.10102,
+            0.10102
+          ],
+          "foot_forward_m": [
+            0.0,
+            0.0
+          ],
+          "right_sole_mm": [
+            -0.00025,
+            6e-05
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Right riding shoe/Left riding shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Ivory mask with open eye slits/Travel scarf": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right embroidered swallow/Left embroidered swallow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/split coat skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/boot shaft": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/sprig cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/riding shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/boot shaft": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chased belt buckle/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chased belt buckle/sprig cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding shoe/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/Cream saddle breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00047,
+            2.08464
+          ],
+          "hip_z_m": [
+            0.95188,
+            0.97441
+          ],
+          "smallest_projected_ratio": [
+            0.93485,
+            0.94322
+          ],
+          "largest_plane_rms_mm": [
+            4.42671,
+            4.42672
+          ],
+          "swallow_skirt_gap_mm": [
+            21.20552,
+            21.2076
+          ],
+          "foot_out_m": [
+            0.10101,
+            0.10102
+          ],
+          "foot_forward_m": [
+            -0.14764,
+            0.14569
+          ],
+          "right_sole_mm": [
+            -0.00034,
+            79.41299
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Right riding shoe/Left riding shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Ivory mask with open eye slits/Travel scarf": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right embroidered swallow/Left embroidered swallow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/split coat skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/boot shaft": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/sprig cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/riding shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/boot shaft": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chased belt buckle/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chased belt buckle/sprig cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding shoe/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/Cream saddle breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00021,
+            9e-05
+          ],
+          "hip_z_m": [
+            0.98275,
+            1.00424
+          ],
+          "smallest_projected_ratio": [
+            0.11914,
+            0.96753
+          ],
+          "largest_plane_rms_mm": [
+            4.42671,
+            4.42672
+          ],
+          "swallow_skirt_gap_mm": [
+            21.20217,
+            21.20424
+          ],
+          "foot_out_m": [
+            -0.00178,
+            0.15
+          ],
+          "foot_forward_m": [
+            -0.12014,
+            0.00839
+          ],
+          "right_sole_mm": [
+            -0.00021,
+            30.97634
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Right riding shoe/Left riding shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Ivory mask with open eye slits/Travel scarf": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right embroidered swallow/Left embroidered swallow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/split coat skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "embroidered swallow/boot shaft": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/sprig cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/riding shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/boot shaft": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chased belt buckle/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chased belt buckle/sprig cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding shoe/forearm and moon hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split coat skirt/Cream saddle breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00036,
+            -1e-05
+          ],
+          "hip_z_m": [
+            0.9713,
+            0.98976
+          ],
+          "smallest_projected_ratio": [
+            0.93477,
+            0.94366
+          ],
+          "largest_plane_rms_mm": [
+            4.42671,
+            4.42672
+          ],
+          "swallow_skirt_gap_mm": [
+            21.20549,
+            21.20763
+          ],
+          "foot_out_m": [
+            0.10101,
+            0.10102
+          ],
+          "foot_forward_m": [
+            -0.11073,
+            0.11073
+          ],
+          "right_sole_mm": [
+            -0.00036,
+            54.3926
+          ]
+        }
+      }
+    }
+  }
+}

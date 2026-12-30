@@ -1,0 +1,3929 @@
+{
+  "10m": {
+    "sha256": "920eba2db381be3d31e6389f573dafa9e26a4cb9acd1f11eff8f8a589563e8a8",
+    "triangles_by_section": {
+      "Shell mask": 2724,
+      "Chest satchel": 146,
+      "Shoulder wrap": 924,
+      "Right mitten": 356,
+      "snow gaiter": 1336,
+      "Rear lock": 176,
+      "knee repair": 590,
+      "Rear satchel": 146,
+      "Chest lock": 176,
+      "Folding hood": 1332,
+      "mitten": 712,
+      "Joined seat and gathered legs": 1074,
+      "Snow coat border": 1144,
+      "Left boot and bindings": 356,
+      "Sun pin": 252,
+      "Blue snow coat": 330,
+      "Right boot and bindings": 356,
+      "blue sleeve": 2668,
+      "Left mitten": 356
+    },
+    "method": "exact named close sections / separately skinned hood",
+    "clips": {
+      "action_413_sledge": {
+        "frames": 65,
+        "contact": {
+          "Right boot and bindings/Left boot and bindings": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Shoulder wrap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Sun pin": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chest satchel/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chest lock/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear satchel/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear lock/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear satchel/blue sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left mitten/Right mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee repair/snow gaiter": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Blue snow coat/knee repair": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Snow coat border/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00062,
+            2e-05
+          ],
+          "hip_z_mm": [
+            414.26367,
+            589.89
+          ],
+          "hood_mask_gap_mm": [
+            11.49703,
+            11.49723
+          ],
+          "left_sole_mm": [
+            -0.00062,
+            2e-05
+          ],
+          "right_sole_mm": [
+            0.04936,
+            0.04999
+          ],
+          "lean_deg": [
+            -4.2747,
+            14.35246
+          ],
+          "bag_backrest_gap_mm": [
+            123.06881,
+            391.26298
+          ],
+          "coat_seat_gap_mm": [
+            32.27675,
+            181.41919
+          ],
+          "seat_gap_mm": [
+            2.35695,
+            112.53749
+          ],
+          "seat_crossings": [
+            0,
+            0
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -2e-05,
+            "hip_z_mm": 589.8900032043457,
+            "hood_mask_gap_mm": 11.497157625854015,
+            "left_sole_mm": -1.7284783382365276e-05,
+            "right_sole_mm": 0.04998135773348622,
+            "lean_deg": 0.22649605171105083,
+            "bag_backrest_gap_mm": 391.2629783153534,
+            "coat_seat_gap_mm": 181.17864429950714,
+            "seat_gap_mm": 80.1335796713829,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 1,
+            "floor_mm": -2e-05,
+            "hip_z_mm": 589.8900032043457,
+            "hood_mask_gap_mm": 11.497101746499538,
+            "left_sole_mm": -1.7284783382365276e-05,
+            "right_sole_mm": 0.04998135773348622,
+            "lean_deg": 0.07997179258566338,
+            "bag_backrest_gap_mm": 390.8672630786896,
+            "coat_seat_gap_mm": 181.25207722187042,
+            "seat_gap_mm": 80.1335796713829,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 2,
+            "floor_mm": -2e-05,
+            "hip_z_mm": 589.8900032043457,
+            "hood_mask_gap_mm": 11.497137136757374,
+            "left_sole_mm": -1.7284783382365276e-05,
+            "right_sole_mm": 0.04998135773348622,
+            "lean_deg": -0.12027771265737025,
+            "bag_backrest_gap_mm": 390.49333333969116,
+            "coat_seat_gap_mm": 181.3323199748993,
+            "seat_gap_mm": 80.1335796713829,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 3,
+            "floor_mm": -2e-05,
+            "hip_z_mm": 589.8900032043457,
+            "hood_mask_gap_mm": 11.497103609144688,
+            "left_sole_mm": -1.7284783382365276e-05,
+            "right_sole_mm": 0.04998135773348622,
+            "lean_deg": -0.3722960526429738,
+            "bag_backrest_gap_mm": 390.14604687690735,
+            "coat_seat_gap_mm": 181.41919374465942,
+            "seat_gap_mm": 80.1335796713829,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 4,
+            "floor_mm": 1e-05,
+            "hip_z_mm": 589.7191762924194,
+            "hood_mask_gap_mm": 11.497070081532001,
+            "left_sole_mm": 8.401032758342808e-06,
+            "right_sole_mm": 0.04996735151507892,
+            "lean_deg": -0.6600478782077857,
+            "bag_backrest_gap_mm": 389.5651698112488,
+            "coat_seat_gap_mm": 181.35109543800354,
+            "seat_gap_mm": 80.50123602151871,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 5,
+            "floor_mm": -2e-05,
+            "hip_z_mm": 589.0383720397949,
+            "hood_mask_gap_mm": 11.497119441628456,
+            "left_sole_mm": -1.7393077200722473e-05,
+            "right_sole_mm": 0.04993626134819351,
+            "lean_deg": -0.9535540983756325,
+            "bag_backrest_gap_mm": 388.2277309894562,
+            "coat_seat_gap_mm": 180.82457780838013,
+            "seat_gap_mm": 81.9249376654625,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 6,
+            "floor_mm": -3e-05,
+            "hip_z_mm": 587.8612995147705,
+            "hood_mask_gap_mm": 11.49706356227398,
+            "left_sole_mm": -2.9420476721497835e-05,
+            "right_sole_mm": 0.049923746701097116,
+            "lean_deg": -1.250545431343147,
+            "bag_backrest_gap_mm": 386.1567974090576,
+            "coat_seat_gap_mm": 179.6012818813324,
+            "seat_gap_mm": 84.2442736029625,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 7,
+            "floor_mm": 0.0,
+            "hip_z_mm": 586.2123966217041,
+            "hood_mask_gap_mm": 11.497103609144688,
+            "left_sole_mm": 3.078056920458039e-06,
+            "right_sole_mm": 0.0499892994412221,
+            "lean_deg": -1.5491919626897237,
+            "bag_backrest_gap_mm": 383.3920955657959,
+            "coat_seat_gap_mm": 177.95686423778534,
+            "seat_gap_mm": 87.23566681146622,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.0,
+            "hip_z_mm": 584.1161012649536,
+            "hood_mask_gap_mm": 11.497173458337784,
+            "left_sole_mm": -1.3545466970299458e-06,
+            "right_sole_mm": 0.04995556810172275,
+            "lean_deg": -1.8472850507939707,
+            "bag_backrest_gap_mm": 379.97302412986755,
+            "coat_seat_gap_mm": 175.96927285194397,
+            "seat_gap_mm": 90.52074700593948,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 9,
+            "floor_mm": 2e-05,
+            "hip_z_mm": 581.5969705581665,
+            "hood_mask_gap_mm": 11.497109197080135,
+            "left_sole_mm": 2.071152493954287e-05,
+            "right_sole_mm": 0.04998229996999726,
+            "lean_deg": -2.142335886358231,
+            "bag_backrest_gap_mm": 375.938355922699,
+            "coat_seat_gap_mm": 173.62205684185028,
+            "seat_gap_mm": 93.45994144678116,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.0001,
+            "hip_z_mm": 578.6793231964111,
+            "hood_mask_gap_mm": 11.497082188725471,
+            "left_sole_mm": -9.518027610511126e-05,
+            "right_sole_mm": 0.04986458225175738,
+            "lean_deg": -2.4314985814241674,
+            "bag_backrest_gap_mm": 371.3264763355255,
+            "coat_seat_gap_mm": 168.99271309375763,
+            "seat_gap_mm": 96.49551659822464,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.0,
+            "hip_z_mm": 575.3878355026245,
+            "hood_mask_gap_mm": 11.49718463420868,
+            "left_sole_mm": -3.1162983304966474e-07,
+            "right_sole_mm": 0.049959060561377555,
+            "lean_deg": -2.7117472679344568,
+            "bag_backrest_gap_mm": 366.17568135261536,
+            "coat_seat_gap_mm": 164.02417421340942,
+            "seat_gap_mm": 99.53664243221283,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.00011,
+            "hip_z_mm": 571.7468857765198,
+            "hood_mask_gap_mm": 11.49716880172491,
+            "left_sole_mm": -0.00010780943426880185,
+            "right_sole_mm": 0.04985406849300489,
+            "lean_deg": -2.979810582467016,
+            "bag_backrest_gap_mm": 360.5235815048218,
+            "coat_seat_gap_mm": 158.83716940879822,
+            "seat_gap_mm": 102.51273214817047,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 13,
+            "floor_mm": -4e-05,
+            "hip_z_mm": 567.7808523178101,
+            "hood_mask_gap_mm": 11.497129686176777,
+            "left_sole_mm": -4.430487621220891e-05,
+            "right_sole_mm": 0.04988309956388548,
+            "lean_deg": -3.2323134490953023,
+            "bag_backrest_gap_mm": 354.4076383113861,
+            "coat_seat_gap_mm": 153.56162190437317,
+            "seat_gap_mm": 105.36918044090271,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 14,
+            "floor_mm": -9e-05,
+            "hip_z_mm": 563.5143518447876,
+            "hood_mask_gap_mm": 11.497140862047672,
+            "left_sole_mm": -9.037304238290744e-05,
+            "right_sole_mm": 0.049867430789163336,
+            "lean_deg": -3.46572237587803,
+            "bag_backrest_gap_mm": 347.8650152683258,
+            "coat_seat_gap_mm": 148.33706617355347,
+            "seat_gap_mm": 108.06378722190857,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.00016,
+            "hip_z_mm": 558.9717626571655,
+            "hood_mask_gap_mm": 11.49709615856409,
+            "left_sole_mm": -0.00015900937455626263,
+            "right_sole_mm": 0.04980561061529443,
+            "lean_deg": -3.676531677199008,
+            "bag_backrest_gap_mm": 340.9327566623688,
+            "coat_seat_gap_mm": 143.2679444551468,
+            "seat_gap_mm": 110.56298017501831,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.00017,
+            "hip_z_mm": 554.1775822639465,
+            "hood_mask_gap_mm": 11.497121304273605,
+            "left_sole_mm": -0.00016521721590834204,
+            "right_sole_mm": 0.049826263420982286,
+            "lean_deg": -3.861171863855734,
+            "bag_backrest_gap_mm": 333.6474895477295,
+            "coat_seat_gap_mm": 136.91242039203644,
+            "seat_gap_mm": 112.53748834133148,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.00022,
+            "hip_z_mm": 549.1563081741333,
+            "hood_mask_gap_mm": 11.497095227241516,
+            "left_sole_mm": -0.00021567097974184435,
+            "right_sole_mm": 0.04974650437361561,
+            "lean_deg": -4.016167373988936,
+            "bag_backrest_gap_mm": 326.04631781578064,
+            "coat_seat_gap_mm": 130.7300478219986,
+            "seat_gap_mm": 109.67203229665756,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.00018,
+            "hip_z_mm": 543.9324378967285,
+            "hood_mask_gap_mm": 11.497226543724537,
+            "left_sole_mm": -0.0001815775192426372,
+            "right_sole_mm": 0.04977587377652526,
+            "lean_deg": -4.138181152595242,
+            "bag_backrest_gap_mm": 318.16601753234863,
+            "coat_seat_gap_mm": 124.89049136638641,
+            "seat_gap_mm": 106.26354068517685,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 19,
+            "floor_mm": -6e-05,
+            "hip_z_mm": 538.5304093360901,
+            "hood_mask_gap_mm": 11.497112922370434,
+            "left_sole_mm": -5.990501961150585e-05,
+            "right_sole_mm": 0.0499018860864453,
+            "lean_deg": -4.22389725673275,
+            "bag_backrest_gap_mm": 310.04366278648376,
+            "coat_seat_gap_mm": 119.5785403251648,
+            "seat_gap_mm": 102.8873547911644,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.00029,
+            "hip_z_mm": 532.9746007919312,
+            "hood_mask_gap_mm": 11.497159488499165,
+            "left_sole_mm": -0.0002869644788461301,
+            "right_sole_mm": 0.04967759014107287,
+            "lean_deg": -4.270317146981332,
+            "bag_backrest_gap_mm": 301.7163276672363,
+            "coat_seat_gap_mm": 114.73274230957031,
+            "seat_gap_mm": 99.55374151468277,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.00033,
+            "hip_z_mm": 527.289628982544,
+            "hood_mask_gap_mm": 11.497155763208866,
+            "left_sole_mm": -0.00033116046438408375,
+            "right_sole_mm": 0.049675469199428335,
+            "lean_deg": -4.274702991204606,
+            "bag_backrest_gap_mm": 293.2218313217163,
+            "coat_seat_gap_mm": 109.97483134269714,
+            "seat_gap_mm": 96.26942127943039,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.00039,
+            "hip_z_mm": 521.4998722076416,
+            "hood_mask_gap_mm": 11.497141793370247,
+            "left_sole_mm": -0.0003867539817292709,
+            "right_sole_mm": 0.049584690714254975,
+            "lean_deg": -4.234527170343608,
+            "bag_backrest_gap_mm": 284.5980226993561,
+            "coat_seat_gap_mm": 105.32522201538086,
+            "seat_gap_mm": 93.03819388151169,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.00026,
+            "hip_z_mm": 515.6300067901611,
+            "hood_mask_gap_mm": 11.497152969241142,
+            "left_sole_mm": -0.00025513176638014556,
+            "right_sole_mm": 0.049711321480572224,
+            "lean_deg": -4.147683333361263,
+            "bag_backrest_gap_mm": 275.8834660053253,
+            "coat_seat_gap_mm": 100.81213712692261,
+            "seat_gap_mm": 89.86084163188934,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.00031,
+            "hip_z_mm": 509.7041726112366,
+            "hood_mask_gap_mm": 11.497092433273792,
+            "left_sole_mm": -0.0003093800842179917,
+            "right_sole_mm": 0.049655729526421055,
+            "lean_deg": -4.012409434434515,
+            "bag_backrest_gap_mm": 267.11684465408325,
+            "coat_seat_gap_mm": 96.00401669740677,
+            "seat_gap_mm": 86.73612773418427,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.00033,
+            "hip_z_mm": 503.7471055984497,
+            "hood_mask_gap_mm": 11.497164145112038,
+            "left_sole_mm": -0.0003311601233235706,
+            "right_sole_mm": 0.049642156227491796,
+            "lean_deg": -3.827363808183448,
+            "bag_backrest_gap_mm": 258.33773612976074,
+            "coat_seat_gap_mm": 89.03910964727402,
+            "seat_gap_mm": 83.66178721189499,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.00045,
+            "hip_z_mm": 497.7831542491913,
+            "hood_mask_gap_mm": 11.49707194417715,
+            "left_sole_mm": -0.00044689954847854096,
+            "right_sole_mm": 0.04952078961650841,
+            "lean_deg": -3.5916775102430374,
+            "bag_backrest_gap_mm": 249.586284160614,
+            "coat_seat_gap_mm": 82.53871649503708,
+            "seat_gap_mm": 78.55602353811264,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.00031,
+            "hip_z_mm": 491.836816072464,
+            "hood_mask_gap_mm": 11.49702537804842,
+            "left_sole_mm": -0.0003135157555789192,
+            "right_sole_mm": 0.04965830157743767,
+            "lean_deg": -3.3050024306770265,
+            "bag_backrest_gap_mm": 240.90290069580078,
+            "coat_seat_gap_mm": 76.61836594343185,
+            "seat_gap_mm": 73.04111123085022,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.00036,
+            "hip_z_mm": 485.9325885772705,
+            "hood_mask_gap_mm": 11.49711199104786,
+            "left_sole_mm": -0.00035709047097043367,
+            "right_sole_mm": 0.04961196464137174,
+            "lean_deg": -2.967384879575373,
+            "bag_backrest_gap_mm": 232.32854902744293,
+            "coat_seat_gap_mm": 71.40157371759415,
+            "seat_gap_mm": 67.60601699352264,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.00039,
+            "hip_z_mm": 480.09490966796875,
+            "hood_mask_gap_mm": 11.497142724692822,
+            "left_sole_mm": -0.0003898912552813272,
+            "right_sole_mm": 0.04958219869877212,
+            "lean_deg": -2.5795489322867104,
+            "bag_backrest_gap_mm": 223.904550075531,
+            "coat_seat_gap_mm": 67.0127272605896,
+            "seat_gap_mm": 62.26123496890068,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.00033,
+            "hip_z_mm": 474.3482768535614,
+            "hood_mask_gap_mm": 11.497188359498978,
+            "left_sole_mm": -0.00032535467653360683,
+            "right_sole_mm": 0.049617014155955985,
+            "lean_deg": -2.142683431446164,
+            "bag_backrest_gap_mm": 215.67220985889435,
+            "coat_seat_gap_mm": 63.372254371643066,
+            "seat_gap_mm": 57.01734870672226,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.00038,
+            "hip_z_mm": 468.71715784072876,
+            "hood_mask_gap_mm": 11.497095227241516,
+            "left_sole_mm": -0.0003772950947222853,
+            "right_sole_mm": 0.049599413614487275,
+            "lean_deg": -1.6585611231186552,
+            "bag_backrest_gap_mm": 207.67328143119812,
+            "coat_seat_gap_mm": 59.965819120407104,
+            "seat_gap_mm": 51.88576877117157,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.0004,
+            "hip_z_mm": 463.2260203361511,
+            "hood_mask_gap_mm": 11.49709802120924,
+            "left_sole_mm": -0.0004005206051260757,
+            "right_sole_mm": 0.049576548917684704,
+            "lean_deg": -1.129513163815998,
+            "bag_backrest_gap_mm": 199.94880259037018,
+            "coat_seat_gap_mm": 56.75956606864929,
+            "seat_gap_mm": 46.87924310564995,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.00055,
+            "hip_z_mm": 457.8993320465088,
+            "hood_mask_gap_mm": 11.497223749756813,
+            "left_sole_mm": -0.0005507582159225421,
+            "right_sole_mm": 0.049425576435169205,
+            "lean_deg": -0.5583841565372658,
+            "bag_backrest_gap_mm": 192.53915548324585,
+            "coat_seat_gap_mm": 53.75427007675171,
+            "seat_gap_mm": 42.0122928917408,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.00041,
+            "hip_z_mm": 452.76159048080444,
+            "hood_mask_gap_mm": 11.497131548821926,
+            "left_sole_mm": -0.0004140432565691299,
+            "right_sole_mm": 0.04952752715325914,
+            "lean_deg": 0.051432515769133595,
+            "bag_backrest_gap_mm": 185.483917593956,
+            "coat_seat_gap_mm": 50.949811935424805,
+            "seat_gap_mm": 37.30121627449989,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.00041,
+            "hip_z_mm": 447.837233543396,
+            "hood_mask_gap_mm": 11.497109197080135,
+            "left_sole_mm": -0.00041371856696059695,
+            "right_sole_mm": 0.049564765504328534,
+            "lean_deg": 0.6959676492564195,
+            "bag_backrest_gap_mm": 178.82080376148224,
+            "coat_seat_gap_mm": 48.34538698196411,
+            "seat_gap_mm": 32.76464343070984,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.00052,
+            "hip_z_mm": 443.15069913864136,
+            "hood_mask_gap_mm": 11.497100815176964,
+            "left_sole_mm": -0.0005187395117900451,
+            "right_sole_mm": 0.04946028275298886,
+            "lean_deg": 1.3708068058996206,
+            "bag_backrest_gap_mm": 172.13258147239685,
+            "coat_seat_gap_mm": 45.93971371650696,
+            "seat_gap_mm": 28.423691168427467,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.00041,
+            "hip_z_mm": 438.72660398483276,
+            "hood_mask_gap_mm": 11.49712223559618,
+            "left_sole_mm": -0.0004145453544879274,
+            "right_sole_mm": 0.04956084376317449,
+            "lean_deg": 2.0710499105048603,
+            "bag_backrest_gap_mm": 165.80767929553986,
+            "coat_seat_gap_mm": 43.7314510345459,
+            "seat_gap_mm": 24.302108213305473,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.00053,
+            "hip_z_mm": 434.58932638168335,
+            "hood_mask_gap_mm": 11.497142724692822,
+            "left_sole_mm": -0.000529815679328749,
+            "right_sole_mm": 0.049447466153651476,
+            "lean_deg": 2.791360890391126,
+            "bag_backrest_gap_mm": 159.97490286827087,
+            "coat_seat_gap_mm": 41.71907901763916,
+            "seat_gap_mm": 20.426424220204353,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.00048,
+            "hip_z_mm": 430.76324462890625,
+            "hood_mask_gap_mm": 11.497169733047485,
+            "left_sole_mm": -0.00047529533730994444,
+            "right_sole_mm": 0.049519883759785444,
+            "lean_deg": 3.5259994442869047,
+            "bag_backrest_gap_mm": 154.6667516231537,
+            "coat_seat_gap_mm": 39.901137351989746,
+            "seat_gap_mm": 16.826335340738297,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.00043,
+            "hip_z_mm": 427.27309465408325,
+            "hood_mask_gap_mm": 11.497115716338158,
+            "left_sole_mm": -0.00042504416342126206,
+            "right_sole_mm": 0.04955763142788783,
+            "lean_deg": 4.26887988627575,
+            "bag_backrest_gap_mm": 149.9125212430954,
+            "coat_seat_gap_mm": 38.27694058418274,
+            "seat_gap_mm": 13.535554520785809,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.00033,
+            "hip_z_mm": 424.14313554763794,
+            "hood_mask_gap_mm": 11.497114785015583,
+            "left_sole_mm": -0.00032731850296841003,
+            "right_sole_mm": 0.04964486652170308,
+            "lean_deg": 5.0135570659020186,
+            "bag_backrest_gap_mm": 145.09475231170654,
+            "coat_seat_gap_mm": 36.845862865448,
+            "seat_gap_mm": 10.592618025839329,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.00048,
+            "hip_z_mm": 421.39774560928345,
+            "hood_mask_gap_mm": 11.497174389660358,
+            "left_sole_mm": -0.0004812843030777003,
+            "right_sole_mm": 0.04949481080984697,
+            "lean_deg": 5.7533852382790815,
+            "bag_backrest_gap_mm": 140.4755264520645,
+            "coat_seat_gap_mm": 35.608142614364624,
+            "seat_gap_mm": 8.043798618018627,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.00047,
+            "hip_z_mm": 419.06166076660156,
+            "hood_mask_gap_mm": 11.49711199104786,
+            "left_sole_mm": -0.0004748044375446625,
+            "right_sole_mm": 0.04950273796566762,
+            "lean_deg": 6.481382019563427,
+            "bag_backrest_gap_mm": 136.50745153427124,
+            "coat_seat_gap_mm": 34.56532955169678,
+            "seat_gap_mm": 5.9483773075044155,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.00046,
+            "hip_z_mm": 417.15919971466064,
+            "hood_mask_gap_mm": 11.497125029563904,
+            "left_sole_mm": -0.00045561216666101245,
+            "right_sole_mm": 0.04953768439008854,
+            "lean_deg": 7.190462523776454,
+            "bag_backrest_gap_mm": 133.22696089744568,
+            "coat_seat_gap_mm": 33.7195098400116,
+            "seat_gap_mm": 4.379468970000744,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.00044,
+            "hip_z_mm": 415.71491956710815,
+            "hood_mask_gap_mm": 11.497111059725285,
+            "left_sole_mm": -0.0004437816301106068,
+            "right_sole_mm": 0.04954449104843661,
+            "lean_deg": 7.873375137928066,
+            "bag_backrest_gap_mm": 130.66904246807098,
+            "coat_seat_gap_mm": 33.07455778121948,
+            "seat_gap_mm": 3.356844186782837,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.00051,
+            "hip_z_mm": 414.7531986236572,
+            "hood_mask_gap_mm": 11.497074738144875,
+            "left_sole_mm": -0.0005130726208335545,
+            "right_sole_mm": 0.04947221532347612,
+            "lean_deg": 8.522752908224561,
+            "bag_backrest_gap_mm": 128.86738777160645,
+            "coat_seat_gap_mm": 32.63556957244873,
+            "seat_gap_mm": 2.6943087577819824,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.00044,
+            "hip_z_mm": 414.29853439331055,
+            "hood_mask_gap_mm": 11.497068218886852,
+            "left_sole_mm": -0.00043565987084548397,
+            "right_sole_mm": 0.04954584073857404,
+            "lean_deg": 9.131211482892416,
+            "bag_backrest_gap_mm": 127.85518169403076,
+            "coat_seat_gap_mm": 32.409489154815674,
+            "seat_gap_mm": 2.3811161518096924,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.00055,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 11.497150175273418,
+            "left_sole_mm": -0.000546883143215382,
+            "right_sole_mm": 0.04944026659359224,
+            "lean_deg": 9.700245333789402,
+            "bag_backrest_gap_mm": 127.49192118644714,
+            "coat_seat_gap_mm": 32.35986828804016,
+            "seat_gap_mm": 2.3570656776428223,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.00055,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 11.497107334434986,
+            "left_sole_mm": -0.000546883143215382,
+            "right_sole_mm": 0.04944026659359224,
+            "lean_deg": 10.255067457609536,
+            "bag_backrest_gap_mm": 127.17939913272858,
+            "coat_seat_gap_mm": 32.33057260513306,
+            "seat_gap_mm": 2.3570656776428223,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.00055,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 11.497151106595993,
+            "left_sole_mm": -0.000546883143215382,
+            "right_sole_mm": 0.04944026659359224,
+            "lean_deg": 10.793208836159664,
+            "bag_backrest_gap_mm": 126.86470150947571,
+            "coat_seat_gap_mm": 32.30750560760498,
+            "seat_gap_mm": 2.3570656776428223,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.00055,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 11.497125029563904,
+            "left_sole_mm": -0.000546883143215382,
+            "right_sole_mm": 0.04944026659359224,
+            "lean_deg": 11.309465970088189,
+            "bag_backrest_gap_mm": 126.54928863048553,
+            "coat_seat_gap_mm": 32.29087591171265,
+            "seat_gap_mm": 2.3570656776428223,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.00055,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 11.497098952531815,
+            "left_sole_mm": -0.000546883143215382,
+            "right_sole_mm": 0.04944026659359224,
+            "lean_deg": 11.79886577835179,
+            "bag_backrest_gap_mm": 126.2342780828476,
+            "coat_seat_gap_mm": 32.280564308166504,
+            "seat_gap_mm": 2.3570656776428223,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.00055,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 11.497094295918941,
+            "left_sole_mm": -0.000546883143215382,
+            "right_sole_mm": 0.04944026659359224,
+            "lean_deg": 12.25671947279106,
+            "bag_backrest_gap_mm": 125.9210854768753,
+            "coat_seat_gap_mm": 32.27674961090088,
+            "seat_gap_mm": 2.3570656776428223,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.00055,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 11.497135274112225,
+            "left_sole_mm": -0.000546883143215382,
+            "right_sole_mm": 0.04944026659359224,
+            "lean_deg": 12.678569005527994,
+            "bag_backrest_gap_mm": 125.61075389385223,
+            "coat_seat_gap_mm": 32.279372215270996,
+            "seat_gap_mm": 2.3570656776428223,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.00055,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 11.497109197080135,
+            "left_sole_mm": -0.000546883143215382,
+            "right_sole_mm": 0.04944026659359224,
+            "lean_deg": 13.060358530772715,
+            "bag_backrest_gap_mm": 125.30480325222015,
+            "coat_seat_gap_mm": 32.28846192359924,
+            "seat_gap_mm": 2.3570656776428223,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.00055,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 11.497138999402523,
+            "left_sole_mm": -0.000546883143215382,
+            "right_sole_mm": 0.04944026659359224,
+            "lean_deg": 13.39828284171539,
+            "bag_backrest_gap_mm": 125.00475347042084,
+            "coat_seat_gap_mm": 32.30398893356323,
+            "seat_gap_mm": 2.3570656776428223,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.00055,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 11.497126892209053,
+            "left_sole_mm": -0.000546883143215382,
+            "right_sole_mm": 0.04944026659359224,
+            "lean_deg": 13.689044384818214,
+            "bag_backrest_gap_mm": 124.71218407154083,
+            "coat_seat_gap_mm": 32.32583403587341,
+            "seat_gap_mm": 2.3570656776428223,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.00055,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 11.497165076434612,
+            "left_sole_mm": -0.000546883143215382,
+            "right_sole_mm": 0.04944026659359224,
+            "lean_deg": 13.929804421202887,
+            "bag_backrest_gap_mm": 124.42924827337265,
+            "coat_seat_gap_mm": 32.35393762588501,
+            "seat_gap_mm": 2.3570656776428223,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.00055,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 11.497105471789837,
+            "left_sole_mm": -0.000546883143215382,
+            "right_sole_mm": 0.04944026659359224,
+            "lean_deg": 14.118115495879414,
+            "bag_backrest_gap_mm": 124.15798753499985,
+            "coat_seat_gap_mm": 32.38821029663086,
+            "seat_gap_mm": 2.3570656776428223,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.00055,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 11.497137136757374,
+            "left_sole_mm": -0.000546883143215382,
+            "right_sole_mm": 0.04944026659359224,
+            "lean_deg": 14.25216281970145,
+            "bag_backrest_gap_mm": 123.90083819627762,
+            "coat_seat_gap_mm": 32.42850303649902,
+            "seat_gap_mm": 2.3570656776428223,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.00055,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 11.497115716338158,
+            "left_sole_mm": -0.000546883143215382,
+            "right_sole_mm": 0.04944026659359224,
+            "lean_deg": 14.330541000955542,
+            "bag_backrest_gap_mm": 123.66034835577011,
+            "coat_seat_gap_mm": 32.47466683387756,
+            "seat_gap_mm": 2.3570656776428223,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.00055,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 11.497109197080135,
+            "left_sole_mm": -0.000546883143215382,
+            "right_sole_mm": 0.04944026659359224,
+            "lean_deg": 14.352460057751209,
+            "bag_backrest_gap_mm": 123.43954294919968,
+            "coat_seat_gap_mm": 32.526373863220215,
+            "seat_gap_mm": 2.3570656776428223,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.00055,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 11.497105471789837,
+            "left_sole_mm": -0.000546883143215382,
+            "right_sole_mm": 0.04944026659359224,
+            "lean_deg": 14.317671051345691,
+            "bag_backrest_gap_mm": 123.24130535125732,
+            "coat_seat_gap_mm": 32.58335590362549,
+            "seat_gap_mm": 2.3570656776428223,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.00062,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 11.497127823531628,
+            "left_sole_mm": -0.0006225955644367787,
+            "right_sole_mm": 0.0493632469442673,
+            "lean_deg": 14.226489477970992,
+            "bag_backrest_gap_mm": 123.06880950927734,
+            "coat_seat_gap_mm": 32.64525532722473,
+            "seat_gap_mm": 2.3569464683532715,
+            "seat_crossings": 0
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Right boot and bindings/Left boot and bindings": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Shoulder wrap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Sun pin": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chest satchel/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chest lock/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear satchel/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear lock/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear satchel/blue sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left mitten/Right mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee repair/snow gaiter": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Blue snow coat/knee repair": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Snow coat border/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            1e-05,
+            0.00021
+          ],
+          "hip_z_mm": [
+            590.42627,
+            594.71637
+          ],
+          "hood_mask_gap_mm": [
+            11.49705,
+            11.49719
+          ],
+          "left_sole_mm": [
+            1e-05,
+            0.00021
+          ],
+          "right_sole_mm": [
+            0.04997,
+            0.05017
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Right boot and bindings/Left boot and bindings": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Shoulder wrap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Sun pin": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chest satchel/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chest lock/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear satchel/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear lock/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear satchel/blue sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left mitten/Right mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee repair/snow gaiter": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Blue snow coat/knee repair": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Snow coat border/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00024,
+            1.87465
+          ],
+          "hip_z_mm": [
+            557.71416,
+            573.26573
+          ],
+          "hood_mask_gap_mm": [
+            11.49704,
+            11.49718
+          ],
+          "left_sole_mm": [
+            -0.00024,
+            69.50958
+          ],
+          "right_sole_mm": [
+            0.04975,
+            69.5596
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Right boot and bindings/Left boot and bindings": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Shoulder wrap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Sun pin": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chest satchel/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chest lock/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear satchel/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear lock/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear satchel/blue sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left mitten/Right mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee repair/snow gaiter": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Blue snow coat/knee repair": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Snow coat border/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -4e-05,
+            0.05014
+          ],
+          "hip_z_mm": [
+            579.0202,
+            593.85294
+          ],
+          "hood_mask_gap_mm": [
+            11.49705,
+            11.49721
+          ],
+          "left_sole_mm": [
+            -4e-05,
+            21.37811
+          ],
+          "right_sole_mm": [
+            0.04997,
+            21.42806
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Right boot and bindings/Left boot and bindings": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Shoulder wrap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Sun pin": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chest satchel/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chest lock/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear satchel/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear lock/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear satchel/blue sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left mitten/Right mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee repair/snow gaiter": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Blue snow coat/knee repair": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Snow coat border/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.0002,
+            0.04986
+          ],
+          "hip_z_mm": [
+            571.12074,
+            583.86213
+          ],
+          "hood_mask_gap_mm": [
+            11.49702,
+            11.49725
+          ],
+          "left_sole_mm": [
+            -0.0002,
+            38.87891
+          ],
+          "right_sole_mm": [
+            0.04964,
+            38.92888
+          ]
+        }
+      }
+    }
+  },
+  "40m": {
+    "sha256": "99600070b313493ac55749e12fcbba1c5b170fe340868a197b09cd3bd0620c7f",
+    "triangles_by_section": {
+      "Shell mask": 660,
+      "Chest satchel": 40,
+      "Shoulder wrap": 192,
+      "Right mitten": 108,
+      "snow gaiter": 240,
+      "Rear lock": 8,
+      "knee repair": 125,
+      "Rear satchel": 40,
+      "Chest lock": 8,
+      "Folding hood": 252,
+      "mitten": 216,
+      "Joined seat and gathered legs": 450,
+      "Snow coat border": 220,
+      "Left boot and bindings": 156,
+      "Sun pin": 56,
+      "Blue snow coat": 480,
+      "Right boot and bindings": 156,
+      "blue sleeve": 544,
+      "Left mitten": 108
+    },
+    "method": "exported exact _SECTION provenance and separately skinned hood",
+    "clips": {
+      "action_413_sledge": {
+        "frames": 65,
+        "contact": {
+          "Right boot and bindings/Left boot and bindings": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Shoulder wrap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Sun pin": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chest satchel/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chest lock/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear satchel/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear lock/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear satchel/blue sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left mitten/Right mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee repair/snow gaiter": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Blue snow coat/knee repair": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Snow coat border/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00076,
+            -0.00011
+          ],
+          "hip_z_mm": [
+            414.26367,
+            589.89
+          ],
+          "hood_mask_gap_mm": [
+            13.39942,
+            13.39956
+          ],
+          "left_sole_mm": [
+            -0.00071,
+            -0.0001
+          ],
+          "right_sole_mm": [
+            -0.00076,
+            -0.00011
+          ],
+          "lean_deg": [
+            -4.2747,
+            14.35246
+          ],
+          "bag_backrest_gap_mm": [
+            128.30016,
+            386.63962
+          ],
+          "coat_seat_gap_mm": [
+            33.09679,
+            181.09147
+          ],
+          "seat_gap_mm": [
+            2.71505,
+            113.0988
+          ],
+          "seat_crossings": [
+            0,
+            0
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.00016,
+            "hip_z_mm": 589.8900032043457,
+            "hood_mask_gap_mm": 13.399475254118443,
+            "left_sole_mm": -0.0001436046659364365,
+            "right_sole_mm": -0.00015622435967088677,
+            "lean_deg": 0.22649605171105083,
+            "bag_backrest_gap_mm": 386.63962483406067,
+            "coat_seat_gap_mm": 180.90085685253143,
+            "seat_gap_mm": 80.81015944480896,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.00016,
+            "hip_z_mm": 589.8900032043457,
+            "hood_mask_gap_mm": 13.39942216873169,
+            "left_sole_mm": -0.0001436046659364365,
+            "right_sole_mm": -0.00015622435967088677,
+            "lean_deg": 0.07997179258566338,
+            "bag_backrest_gap_mm": 386.182576417923,
+            "coat_seat_gap_mm": 180.95827102661133,
+            "seat_gap_mm": 80.81015944480896,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.00016,
+            "hip_z_mm": 589.8900032043457,
+            "hood_mask_gap_mm": 13.399535790085793,
+            "left_sole_mm": -0.0001436046659364365,
+            "right_sole_mm": -0.00015622435967088677,
+            "lean_deg": -0.12027771265737025,
+            "bag_backrest_gap_mm": 385.74451208114624,
+            "coat_seat_gap_mm": 181.02183938026428,
+            "seat_gap_mm": 80.81015944480896,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.00016,
+            "hip_z_mm": 589.8900032043457,
+            "hood_mask_gap_mm": 13.399439863860607,
+            "left_sole_mm": -0.0001436046659364365,
+            "right_sole_mm": -0.00015622435967088677,
+            "lean_deg": -0.3722960526429738,
+            "bag_backrest_gap_mm": 385.33085584640503,
+            "coat_seat_gap_mm": 181.09147250652313,
+            "seat_gap_mm": 80.81015944480896,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.00014,
+            "hip_z_mm": 589.7191762924194,
+            "hood_mask_gap_mm": 13.399552553892136,
+            "left_sole_mm": -0.0001250815699904706,
+            "right_sole_mm": -0.000135000377099459,
+            "lean_deg": -0.6600478782077857,
+            "bag_backrest_gap_mm": 384.6835196018219,
+            "coat_seat_gap_mm": 180.9983104467392,
+            "seat_gap_mm": 81.17910474538803,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.00016,
+            "hip_z_mm": 589.0383720397949,
+            "hood_mask_gap_mm": 13.39942030608654,
+            "left_sole_mm": -0.0001554895305844184,
+            "right_sole_mm": -0.00012464430199088383,
+            "lean_deg": -0.9535540983756325,
+            "bag_backrest_gap_mm": 383.2823932170868,
+            "coat_seat_gap_mm": 180.4245263338089,
+            "seat_gap_mm": 82.60747045278549,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.00018,
+            "hip_z_mm": 587.8612995147705,
+            "hood_mask_gap_mm": 13.399518094956875,
+            "left_sole_mm": -0.0001608722186574596,
+            "right_sole_mm": -0.00017618326353385783,
+            "lean_deg": -1.250545431343147,
+            "bag_backrest_gap_mm": 381.1512291431427,
+            "coat_seat_gap_mm": 179.2382001876831,
+            "seat_gap_mm": 84.93334800004959,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.00011,
+            "hip_z_mm": 586.2123966217041,
+            "hood_mask_gap_mm": 13.399475254118443,
+            "left_sole_mm": -0.00010324160371055768,
+            "right_sole_mm": -0.00010782406434373115,
+            "lean_deg": -1.5491919626897237,
+            "bag_backrest_gap_mm": 378.32996249198914,
+            "coat_seat_gap_mm": 177.6302307844162,
+            "seat_gap_mm": 87.93134242296219,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.00018,
+            "hip_z_mm": 584.1161012649536,
+            "hood_mask_gap_mm": 13.399469666182995,
+            "left_sole_mm": -0.00016662737323258625,
+            "right_sole_mm": -0.0001804856708531588,
+            "lean_deg": -1.8472850507939707,
+            "bag_backrest_gap_mm": 374.8584985733032,
+            "coat_seat_gap_mm": 175.69296061992645,
+            "seat_gap_mm": 91.38470143079758,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.00012,
+            "hip_z_mm": 581.5969705581665,
+            "hood_mask_gap_mm": 13.399478979408741,
+            "left_sole_mm": -0.00011705299129971536,
+            "right_sole_mm": -0.00012368434454401722,
+            "lean_deg": -2.142335886358231,
+            "bag_backrest_gap_mm": 370.77596783638,
+            "coat_seat_gap_mm": 173.51779341697693,
+            "seat_gap_mm": 94.55631673336029,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.00025,
+            "hip_z_mm": 578.6793231964111,
+            "hood_mask_gap_mm": 13.399500399827957,
+            "left_sole_mm": -0.00022783356712352543,
+            "right_sole_mm": -0.00024687940936019004,
+            "lean_deg": -2.4314985814241674,
+            "bag_backrest_gap_mm": 366.121381521225,
+            "coat_seat_gap_mm": 169.52349245548248,
+            "seat_gap_mm": 97.5549966096878,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.00014,
+            "hip_z_mm": 575.3878355026245,
+            "hood_mask_gap_mm": 13.39950691908598,
+            "left_sole_mm": -9.909749110192934e-05,
+            "right_sole_mm": -0.00013573583146353485,
+            "lean_deg": -2.7117472679344568,
+            "bag_backrest_gap_mm": 360.9333336353302,
+            "coat_seat_gap_mm": 164.30222988128662,
+            "seat_gap_mm": 100.56068003177643,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.00024,
+            "hip_z_mm": 571.7468857765198,
+            "hood_mask_gap_mm": 13.399499468505383,
+            "left_sole_mm": -0.0002423138880658371,
+            "right_sole_mm": -0.0001835759348978172,
+            "lean_deg": -2.979810582467016,
+            "bag_backrest_gap_mm": 355.2498519420624,
+            "coat_seat_gap_mm": 158.80775451660156,
+            "seat_gap_mm": 103.50388288497925,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.00026,
+            "hip_z_mm": 567.7808523178101,
+            "hood_mask_gap_mm": 13.399484567344189,
+            "left_sole_mm": -0.00022477840389001358,
+            "right_sole_mm": -0.0002649373982421821,
+            "lean_deg": -3.2323134490953023,
+            "bag_backrest_gap_mm": 349.10866618156433,
+            "coat_seat_gap_mm": 153.16294133663177,
+            "seat_gap_mm": 106.33078217506409,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.00024,
+            "hip_z_mm": 563.5143518447876,
+            "hood_mask_gap_mm": 13.39948270469904,
+            "left_sole_mm": -0.00023199581278277037,
+            "right_sole_mm": -0.0002386830431078124,
+            "lean_deg": -3.46572237587803,
+            "bag_backrest_gap_mm": 342.54756569862366,
+            "coat_seat_gap_mm": 147.50003814697266,
+            "seat_gap_mm": 108.99978876113892,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.00021,
+            "hip_z_mm": 558.9717626571655,
+            "hood_mask_gap_mm": 13.39944638311863,
+            "left_sole_mm": -0.00020315258097980404,
+            "right_sole_mm": -0.00021204701283750182,
+            "lean_deg": -3.676531677199008,
+            "bag_backrest_gap_mm": 335.603803396225,
+            "coat_seat_gap_mm": 141.96079969406128,
+            "seat_gap_mm": 111.47774755954742,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.00032,
+            "hip_z_mm": 554.1775822639465,
+            "hood_mask_gap_mm": 13.399430550634861,
+            "left_sole_mm": -0.00026565322741589625,
+            "right_sole_mm": -0.0003229669687243586,
+            "lean_deg": -3.861171863855734,
+            "bag_backrest_gap_mm": 328.3146023750305,
+            "coat_seat_gap_mm": 136.56257092952728,
+            "seat_gap_mm": 113.09880018234253,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.00037,
+            "hip_z_mm": 549.1563081741333,
+            "hood_mask_gap_mm": 13.399501331150532,
+            "left_sole_mm": -0.0003565046426956542,
+            "right_sole_mm": -0.00037036295452708146,
+            "lean_deg": -4.016167373988936,
+            "bag_backrest_gap_mm": 320.71706652641296,
+            "coat_seat_gap_mm": 130.81294298171997,
+            "seat_gap_mm": 109.67221111059189,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.00031,
+            "hip_z_mm": 543.9324378967285,
+            "hood_mask_gap_mm": 13.399471528828144,
+            "left_sole_mm": -0.0003140641808840883,
+            "right_sole_mm": -0.00029607127771669184,
+            "lean_deg": -4.138181152595242,
+            "bag_backrest_gap_mm": 312.84862756729126,
+            "coat_seat_gap_mm": 125.49534440040588,
+            "seat_gap_mm": 106.26376420259476,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.00029,
+            "hip_z_mm": 538.5304093360901,
+            "hood_mask_gap_mm": 13.399453833699226,
+            "left_sole_mm": -0.0002935103395884653,
+            "right_sole_mm": -0.00029269114065755275,
+            "lean_deg": -4.22389725673275,
+            "bag_backrest_gap_mm": 304.74650859832764,
+            "coat_seat_gap_mm": 120.66420912742615,
+            "seat_gap_mm": 102.88754850625992,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.00041,
+            "hip_z_mm": 532.9746007919312,
+            "hood_mask_gap_mm": 13.399496674537659,
+            "left_sole_mm": -0.00035344828575034626,
+            "right_sole_mm": -0.0004095138876891724,
+            "lean_deg": -4.270317146981332,
+            "bag_backrest_gap_mm": 296.4482605457306,
+            "coat_seat_gap_mm": 115.92596769332886,
+            "seat_gap_mm": 99.5538979768753,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.00048,
+            "hip_z_mm": 527.289628982544,
+            "hood_mask_gap_mm": 13.399563729763031,
+            "left_sole_mm": -0.00040391762468061643,
+            "right_sole_mm": -0.00048481217618245864,
+            "lean_deg": -4.274702991204606,
+            "bag_backrest_gap_mm": 287.9921495914459,
+            "coat_seat_gap_mm": 111.26765608787537,
+            "seat_gap_mm": 96.26956284046173,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.00052,
+            "hip_z_mm": 521.4998722076416,
+            "hood_mask_gap_mm": 13.399465009570122,
+            "left_sole_mm": -0.0005083365408609097,
+            "right_sole_mm": -0.0005186932412470924,
+            "lean_deg": -4.234527170343608,
+            "bag_backrest_gap_mm": 279.41614389419556,
+            "coat_seat_gap_mm": 106.71988129615784,
+            "seat_gap_mm": 93.03834289312363,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.00038,
+            "hip_z_mm": 515.6300067901611,
+            "hood_mask_gap_mm": 13.399522751569748,
+            "left_sole_mm": -0.00037853916978747293,
+            "right_sole_mm": -0.0003222594386897981,
+            "lean_deg": -4.147683333361263,
+            "bag_backrest_gap_mm": 270.7592844963074,
+            "coat_seat_gap_mm": 102.31092572212219,
+            "seat_gap_mm": 89.8609384894371,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.00056,
+            "hip_z_mm": 509.7041726112366,
+            "hood_mask_gap_mm": 13.399508781731129,
+            "left_sole_mm": -0.0005419856279331725,
+            "right_sole_mm": -0.0005550336936721578,
+            "lean_deg": -4.012409434434515,
+            "bag_backrest_gap_mm": 262.06088066101074,
+            "coat_seat_gap_mm": 98.0650782585144,
+            "seat_gap_mm": 86.7362767457962,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.00046,
+            "hip_z_mm": 503.7471055984497,
+            "hood_mask_gap_mm": 13.399491086602211,
+            "left_sole_mm": -0.0004552774441890506,
+            "right_sole_mm": -0.00046460971248052374,
+            "lean_deg": -3.827363808183448,
+            "bag_backrest_gap_mm": 253.36062908172607,
+            "coat_seat_gap_mm": 94.00403499603271,
+            "seat_gap_mm": 83.66189152002335,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.00058,
+            "hip_z_mm": 497.7831542491913,
+            "hood_mask_gap_mm": 13.399476185441017,
+            "left_sole_mm": -0.0005655842301166558,
+            "right_sole_mm": -0.0005778830427516368,
+            "lean_deg": -3.5916775102430374,
+            "bag_backrest_gap_mm": 244.6991205215454,
+            "coat_seat_gap_mm": 87.63483166694641,
+            "seat_gap_mm": 79.25035804510117,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.00046,
+            "hip_z_mm": 491.836816072464,
+            "hood_mask_gap_mm": 13.399443589150906,
+            "left_sole_mm": -0.000456442393215184,
+            "right_sole_mm": -0.0004225334180318896,
+            "lean_deg": -3.3050024306770265,
+            "bag_backrest_gap_mm": 236.11725866794586,
+            "coat_seat_gap_mm": 80.99688589572906,
+            "seat_gap_mm": 73.74734431505203,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.00044,
+            "hip_z_mm": 485.9325885772705,
+            "hood_mask_gap_mm": 13.399472460150719,
+            "left_sole_mm": -0.0004332144385443826,
+            "right_sole_mm": -0.0004444019623406348,
+            "lean_deg": -2.967384879575373,
+            "bag_backrest_gap_mm": 227.65639424324036,
+            "coat_seat_gap_mm": 74.85096156597137,
+            "seat_gap_mm": 68.32228600978851,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.00057,
+            "hip_z_mm": 480.09490966796875,
+            "hood_mask_gap_mm": 13.399536721408367,
+            "left_sole_mm": -0.0005675275360772503,
+            "right_sole_mm": -0.0005473923465615371,
+            "lean_deg": -2.5795489322867104,
+            "bag_backrest_gap_mm": 219.3581908941269,
+            "coat_seat_gap_mm": 69.30135935544968,
+            "seat_gap_mm": 62.98575550317764,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.00053,
+            "hip_z_mm": 474.3482768535614,
+            "hood_mask_gap_mm": 13.399464078247547,
+            "left_sole_mm": -0.00047357548282889184,
+            "right_sole_mm": -0.0005316322244652838,
+            "lean_deg": -2.142683431446164,
+            "bag_backrest_gap_mm": 211.26428246498108,
+            "coat_seat_gap_mm": 64.45762515068054,
+            "seat_gap_mm": 57.74842947721481,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.00056,
+            "hip_z_mm": 468.71715784072876,
+            "hood_mask_gap_mm": 13.399495743215084,
+            "left_sole_mm": -0.0005555496045417385,
+            "right_sole_mm": -0.000495844460601802,
+            "lean_deg": -1.6585611231186552,
+            "bag_backrest_gap_mm": 203.4166306257248,
+            "coat_seat_gap_mm": 60.42683497071266,
+            "seat_gap_mm": 52.6217520236969,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.00058,
+            "hip_z_mm": 463.2260203361511,
+            "hood_mask_gap_mm": 13.399556279182434,
+            "left_sole_mm": -0.0005831983571624733,
+            "right_sole_mm": -0.0005623394372378243,
+            "lean_deg": -1.129513163815998,
+            "bag_backrest_gap_mm": 195.85628807544708,
+            "coat_seat_gap_mm": 57.17951059341431,
+            "seat_gap_mm": 47.61851578950882,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.00062,
+            "hip_z_mm": 457.8993320465088,
+            "hood_mask_gap_mm": 13.399498537182808,
+            "left_sole_mm": -0.0006188756742631085,
+            "right_sole_mm": -0.0005936797151662176,
+            "lean_deg": -0.5583841565372658,
+            "bag_backrest_gap_mm": 188.2959008216858,
+            "coat_seat_gap_mm": 54.16014790534973,
+            "seat_gap_mm": 42.75329411029816,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.0006,
+            "hip_z_mm": 452.76159048080444,
+            "hood_mask_gap_mm": 13.399509713053703,
+            "left_sole_mm": -0.0005995325409458019,
+            "right_sole_mm": -0.0006021581953064015,
+            "lean_deg": 0.051432515769133595,
+            "bag_backrest_gap_mm": 181.10032379627228,
+            "coat_seat_gap_mm": 51.361083984375,
+            "seat_gap_mm": 38.04245963692665,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.00058,
+            "hip_z_mm": 447.837233543396,
+            "hood_mask_gap_mm": 13.39946873486042,
+            "left_sole_mm": -0.0005797148219244264,
+            "right_sole_mm": -0.0005847871875630517,
+            "lean_deg": 0.6959676492564195,
+            "bag_backrest_gap_mm": 174.309641122818,
+            "coat_seat_gap_mm": 48.78169298171997,
+            "seat_gap_mm": 33.50471705198288,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.00067,
+            "hip_z_mm": 443.15069913864136,
+            "hood_mask_gap_mm": 13.399526476860046,
+            "left_sole_mm": -0.0006720234750901,
+            "right_sole_mm": -0.0006671985488537757,
+            "lean_deg": 1.3708068058996206,
+            "bag_backrest_gap_mm": 167.96201467514038,
+            "coat_seat_gap_mm": 46.42009735107422,
+            "seat_gap_mm": 29.161006212234497,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.00065,
+            "hip_z_mm": 438.72660398483276,
+            "hood_mask_gap_mm": 13.399493880569935,
+            "left_sole_mm": -0.0006443050892812607,
+            "right_sole_mm": -0.0006512677259706834,
+            "lean_deg": 2.0710499105048603,
+            "bag_backrest_gap_mm": 162.09235787391663,
+            "coat_seat_gap_mm": 44.2737340927124,
+            "seat_gap_mm": 25.0349473208189,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.00069,
+            "hip_z_mm": 434.58932638168335,
+            "hood_mask_gap_mm": 13.39948270469904,
+            "left_sole_mm": -0.000681316180362046,
+            "right_sole_mm": -0.0006879818101879209,
+            "lean_deg": 2.791360890391126,
+            "bag_backrest_gap_mm": 156.73193335533142,
+            "coat_seat_gap_mm": 42.28949546813965,
+            "seat_gap_mm": 21.152539178729057,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.00068,
+            "hip_z_mm": 430.76324462890625,
+            "hood_mask_gap_mm": 13.399489223957062,
+            "left_sole_mm": -0.0006756758921255823,
+            "right_sole_mm": -0.0006813759796386876,
+            "lean_deg": 3.5259994442869047,
+            "bag_backrest_gap_mm": 151.90736949443817,
+            "coat_seat_gap_mm": 40.49479961395264,
+            "seat_gap_mm": 17.542753368616104,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.00061,
+            "hip_z_mm": 427.27309465408325,
+            "hood_mask_gap_mm": 13.399455696344376,
+            "left_sole_mm": -0.0006042798759153811,
+            "right_sole_mm": -0.0006109454488978372,
+            "lean_deg": 4.26887988627575,
+            "bag_backrest_gap_mm": 147.64083921909332,
+            "coat_seat_gap_mm": 38.89346122741699,
+            "seat_gap_mm": 14.237618073821068,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.00056,
+            "hip_z_mm": 424.14313554763794,
+            "hood_mask_gap_mm": 13.399500399827957,
+            "left_sole_mm": -0.0005590999307969469,
+            "right_sole_mm": -0.0005629489692182688,
+            "lean_deg": 5.0135570659020186,
+            "bag_backrest_gap_mm": 143.9492553472519,
+            "coat_seat_gap_mm": 37.48464584350586,
+            "seat_gap_mm": 11.272733099758625,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.00064,
+            "hip_z_mm": 421.39774560928345,
+            "hood_mask_gap_mm": 13.399473391473293,
+            "left_sole_mm": -0.0006208933882589918,
+            "right_sole_mm": -0.0006369904212988331,
+            "lean_deg": 5.7533852382790815,
+            "bag_backrest_gap_mm": 140.84427058696747,
+            "coat_seat_gap_mm": 36.26883029937744,
+            "seat_gap_mm": 8.688822388648987,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.00066,
+            "hip_z_mm": 419.06166076660156,
+            "hood_mask_gap_mm": 13.399463146924973,
+            "left_sole_mm": -0.0006587011398551113,
+            "right_sole_mm": -0.0006648279509136046,
+            "lean_deg": 6.481382019563427,
+            "bag_backrest_gap_mm": 138.33342492580414,
+            "coat_seat_gap_mm": 35.2473258972168,
+            "seat_gap_mm": 6.533498410135508,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.00059,
+            "hip_z_mm": 417.15919971466064,
+            "hood_mask_gap_mm": 13.39949294924736,
+            "left_sole_mm": -0.0005806887202197686,
+            "right_sole_mm": -0.0005868547532372759,
+            "lean_deg": 7.190462523776454,
+            "bag_backrest_gap_mm": 136.42075657844543,
+            "coat_seat_gap_mm": 34.42224860191345,
+            "seat_gap_mm": 4.861336667090654,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.00061,
+            "hip_z_mm": 415.71491956710815,
+            "hood_mask_gap_mm": 13.399479910731316,
+            "left_sole_mm": -0.0006081188530515647,
+            "right_sole_mm": -0.0005835738079440489,
+            "lean_deg": 7.873375137928066,
+            "bag_backrest_gap_mm": 134.61260497570038,
+            "coat_seat_gap_mm": 33.79741311073303,
+            "seat_gap_mm": 3.718866501003504,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.00067,
+            "hip_z_mm": 414.7531986236572,
+            "hood_mask_gap_mm": 13.399497605860233,
+            "left_sole_mm": -0.0006328996278170962,
+            "right_sole_mm": -0.0006729807751071348,
+            "lean_deg": 8.522752908224561,
+            "bag_backrest_gap_mm": 133.13888013362885,
+            "coat_seat_gap_mm": 33.37785601615906,
+            "seat_gap_mm": 3.05214524269104,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.00058,
+            "hip_z_mm": 414.29853439331055,
+            "hood_mask_gap_mm": 13.399475254118443,
+            "left_sole_mm": -0.0005312623443387565,
+            "right_sole_mm": -0.0005840005883328558,
+            "lean_deg": 9.131211482892416,
+            "bag_backrest_gap_mm": 132.40602612495422,
+            "coat_seat_gap_mm": 33.17040205001831,
+            "seat_gap_mm": 2.7391910552978516,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.00069,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 13.399513438344002,
+            "left_sole_mm": -0.0006304137514234753,
+            "right_sole_mm": -0.0006863776320642501,
+            "lean_deg": 9.700245333789402,
+            "bag_backrest_gap_mm": 132.2760283946991,
+            "coat_seat_gap_mm": 33.13818573951721,
+            "seat_gap_mm": 2.715170383453369,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.00069,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 13.399522751569748,
+            "left_sole_mm": -0.0006304137514234753,
+            "right_sole_mm": -0.0006863776320642501,
+            "lean_deg": 10.255067457609536,
+            "bag_backrest_gap_mm": 132.18066096305847,
+            "coat_seat_gap_mm": 33.12346339225769,
+            "seat_gap_mm": 2.715170383453369,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.00069,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 13.399498537182808,
+            "left_sole_mm": -0.0006304137514234753,
+            "right_sole_mm": -0.0006863776320642501,
+            "lean_deg": 10.793208836159664,
+            "bag_backrest_gap_mm": 132.02816247940063,
+            "coat_seat_gap_mm": 33.11198949813843,
+            "seat_gap_mm": 2.715170383453369,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.00069,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 13.39947059750557,
+            "left_sole_mm": -0.0006304137514234753,
+            "right_sole_mm": -0.0006863776320642501,
+            "lean_deg": 11.309465970088189,
+            "bag_backrest_gap_mm": 131.7359060049057,
+            "coat_seat_gap_mm": 33.103734254837036,
+            "seat_gap_mm": 2.715170383453369,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.00069,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 13.399493880569935,
+            "left_sole_mm": -0.0006304137514234753,
+            "right_sole_mm": -0.0006863776320642501,
+            "lean_deg": 11.79886577835179,
+            "bag_backrest_gap_mm": 131.44154846668243,
+            "coat_seat_gap_mm": 33.09863805770874,
+            "seat_gap_mm": 2.715170383453369,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.00069,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 13.399499468505383,
+            "left_sole_mm": -0.0006304137514234753,
+            "right_sole_mm": -0.0006863776320642501,
+            "lean_deg": 12.25671947279106,
+            "bag_backrest_gap_mm": 131.14593923091888,
+            "coat_seat_gap_mm": 33.0967903137207,
+            "seat_gap_mm": 2.715170383453369,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.00069,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 13.399513438344002,
+            "left_sole_mm": -0.0006304137514234753,
+            "right_sole_mm": -0.0006863776320642501,
+            "lean_deg": 12.678569005527994,
+            "bag_backrest_gap_mm": 130.85061311721802,
+            "coat_seat_gap_mm": 33.098042011260986,
+            "seat_gap_mm": 2.715170383453369,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.00069,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 13.39946873486042,
+            "left_sole_mm": -0.0006304137514234753,
+            "right_sole_mm": -0.0006863776320642501,
+            "lean_deg": 13.060358530772715,
+            "bag_backrest_gap_mm": 130.55674731731415,
+            "coat_seat_gap_mm": 33.10251235961914,
+            "seat_gap_mm": 2.715170383453369,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.00069,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 13.399449177086353,
+            "left_sole_mm": -0.0006304137514234753,
+            "right_sole_mm": -0.0006863776320642501,
+            "lean_deg": 13.39828284171539,
+            "bag_backrest_gap_mm": 130.26590645313263,
+            "coat_seat_gap_mm": 33.110201358795166,
+            "seat_gap_mm": 2.715170383453369,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.00069,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 13.399478979408741,
+            "left_sole_mm": -0.0006304137514234753,
+            "right_sole_mm": -0.0006863776320642501,
+            "lean_deg": 13.689044384818214,
+            "bag_backrest_gap_mm": 129.97983396053314,
+            "coat_seat_gap_mm": 33.12110900878906,
+            "seat_gap_mm": 2.715170383453369,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.00069,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 13.399475254118443,
+            "left_sole_mm": -0.0006304137514234753,
+            "right_sole_mm": -0.0006863776320642501,
+            "lean_deg": 13.929804421202887,
+            "bag_backrest_gap_mm": 129.7004371881485,
+            "coat_seat_gap_mm": 33.135175704956055,
+            "seat_gap_mm": 2.715170383453369,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.00069,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 13.399443589150906,
+            "left_sole_mm": -0.0006304137514234753,
+            "right_sole_mm": -0.0006863776320642501,
+            "lean_deg": 14.118115495879414,
+            "bag_backrest_gap_mm": 129.42981719970703,
+            "coat_seat_gap_mm": 33.15252065658569,
+            "seat_gap_mm": 2.715170383453369,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.00069,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 13.399459421634674,
+            "left_sole_mm": -0.0006304137514234753,
+            "right_sole_mm": -0.0006863776320642501,
+            "lean_deg": 14.25216281970145,
+            "bag_backrest_gap_mm": 129.1705071926117,
+            "coat_seat_gap_mm": 33.1730842590332,
+            "seat_gap_mm": 2.715170383453369,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.00069,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 13.399510644376278,
+            "left_sole_mm": -0.0006304137514234753,
+            "right_sole_mm": -0.0006863776320642501,
+            "lean_deg": 14.330541000955542,
+            "bag_backrest_gap_mm": 128.92498075962067,
+            "coat_seat_gap_mm": 33.196985721588135,
+            "seat_gap_mm": 2.715170383453369,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.00069,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 13.399449177086353,
+            "left_sole_mm": -0.0006304137514234753,
+            "right_sole_mm": -0.0006863776320642501,
+            "lean_deg": 14.352460057751209,
+            "bag_backrest_gap_mm": 128.6960244178772,
+            "coat_seat_gap_mm": 33.22404623031616,
+            "seat_gap_mm": 2.715170383453369,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.00069,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 13.399457558989525,
+            "left_sole_mm": -0.0006304137514234753,
+            "right_sole_mm": -0.0006863776320642501,
+            "lean_deg": 14.317671051345691,
+            "bag_backrest_gap_mm": 128.4867525100708,
+            "coat_seat_gap_mm": 33.25432538986206,
+            "seat_gap_mm": 2.715170383453369,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.00076,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 13.399464078247547,
+            "left_sole_mm": -0.0007145750373638293,
+            "right_sole_mm": -0.0007581965633107757,
+            "lean_deg": 14.226489477970992,
+            "bag_backrest_gap_mm": 128.30016016960144,
+            "coat_seat_gap_mm": 33.28758478164673,
+            "seat_gap_mm": 2.7150511741638184,
+            "seat_crossings": 0
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Right boot and bindings/Left boot and bindings": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Shoulder wrap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Sun pin": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chest satchel/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chest lock/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear satchel/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear lock/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear satchel/blue sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left mitten/Right mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee repair/snow gaiter": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Blue snow coat/knee repair": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Snow coat border/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00015,
+            4e-05
+          ],
+          "hip_z_mm": [
+            590.42627,
+            594.71637
+          ],
+          "hood_mask_gap_mm": [
+            13.39942,
+            13.39954
+          ],
+          "left_sole_mm": [
+            -0.00013,
+            6e-05
+          ],
+          "right_sole_mm": [
+            -0.00015,
+            7e-05
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Right boot and bindings/Left boot and bindings": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Shoulder wrap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Sun pin": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chest satchel/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chest lock/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear satchel/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear lock/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear satchel/blue sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left mitten/Right mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee repair/snow gaiter": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Blue snow coat/knee repair": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Snow coat border/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00036,
+            1.82459
+          ],
+          "hip_z_mm": [
+            557.71416,
+            573.26573
+          ],
+          "hood_mask_gap_mm": [
+            13.39943,
+            13.39951
+          ],
+          "left_sole_mm": [
+            -0.00033,
+            69.50938
+          ],
+          "right_sole_mm": [
+            -0.00036,
+            69.50949
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Right boot and bindings/Left boot and bindings": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Shoulder wrap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Sun pin": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chest satchel/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chest lock/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear satchel/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear lock/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear satchel/blue sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left mitten/Right mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee repair/snow gaiter": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Blue snow coat/knee repair": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Snow coat border/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00017,
+            5e-05
+          ],
+          "hip_z_mm": [
+            579.0202,
+            593.85294
+          ],
+          "hood_mask_gap_mm": [
+            13.3994,
+            13.39954
+          ],
+          "left_sole_mm": [
+            -0.00017,
+            21.37795
+          ],
+          "right_sole_mm": [
+            -0.00014,
+            21.37802
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Right boot and bindings/Left boot and bindings": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Shoulder wrap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Sun pin": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chest satchel/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chest lock/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear satchel/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear lock/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear satchel/blue sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left mitten/Right mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee repair/snow gaiter": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Blue snow coat/knee repair": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Snow coat border/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00049,
+            -0.00014
+          ],
+          "hip_z_mm": [
+            571.12074,
+            583.86213
+          ],
+          "hood_mask_gap_mm": [
+            13.39942,
+            13.39952
+          ],
+          "left_sole_mm": [
+            -0.00031,
+            38.87877
+          ],
+          "right_sole_mm": [
+            -0.00049,
+            38.87871
+          ]
+        }
+      }
+    }
+  },
+  "120m": {
+    "sha256": "a0a674ac3784b367daf31b6a2bb16bf895b74848f3c1cfbb24b04d9a659f8abb",
+    "triangles_by_section": {
+      "Shell mask": 88,
+      "Chest satchel": 26,
+      "Shoulder wrap": 36,
+      "Right mitten": 36,
+      "snow gaiter": 64,
+      "Rear lock": 4,
+      "knee repair": 12,
+      "Rear satchel": 26,
+      "Chest lock": 4,
+      "Folding hood": 80,
+      "mitten": 72,
+      "Joined seat and gathered legs": 100,
+      "Snow coat border": 34,
+      "Left boot and bindings": 28,
+      "Sun pin": 4,
+      "Blue snow coat": 80,
+      "Right boot and bindings": 28,
+      "blue sleeve": 126,
+      "Left mitten": 36
+    },
+    "method": "exported exact _SECTION provenance and separately skinned hood",
+    "clips": {
+      "action_413_sledge": {
+        "frames": 65,
+        "contact": {
+          "Right boot and bindings/Left boot and bindings": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Shoulder wrap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Sun pin": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chest satchel/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chest lock/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear satchel/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear lock/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear satchel/blue sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left mitten/Right mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee repair/snow gaiter": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Blue snow coat/knee repair": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Snow coat border/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00073,
+            -0.00011
+          ],
+          "hip_z_mm": [
+            414.26367,
+            589.89
+          ],
+          "hood_mask_gap_mm": [
+            10.32831,
+            10.32842
+          ],
+          "left_sole_mm": [
+            -0.00069,
+            -0.0001
+          ],
+          "right_sole_mm": [
+            -0.00073,
+            -0.00011
+          ],
+          "lean_deg": [
+            -4.2747,
+            14.35246
+          ],
+          "bag_backrest_gap_mm": [
+            128.30016,
+            386.63962
+          ],
+          "coat_seat_gap_mm": [
+            33.09679,
+            181.39508
+          ],
+          "seat_gap_mm": [
+            20.54429,
+            125.93392
+          ],
+          "seat_crossings": [
+            0,
+            0
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.00016,
+            "hip_z_mm": 589.8900032043457,
+            "hood_mask_gap_mm": 10.328389704227448,
+            "left_sole_mm": -0.0001436046659364365,
+            "right_sole_mm": -0.00015622435967088677,
+            "lean_deg": 0.22649605171105083,
+            "bag_backrest_gap_mm": 386.63962483406067,
+            "coat_seat_gap_mm": 180.76594173908234,
+            "seat_gap_mm": 86.57673001289368,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.00016,
+            "hip_z_mm": 589.8900032043457,
+            "hood_mask_gap_mm": 10.32835803925991,
+            "left_sole_mm": -0.0001436046659364365,
+            "right_sole_mm": -0.00015622435967088677,
+            "lean_deg": 0.07997179258566338,
+            "bag_backrest_gap_mm": 386.182576417923,
+            "coat_seat_gap_mm": 180.93763291835785,
+            "seat_gap_mm": 86.57673001289368,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.00016,
+            "hip_z_mm": 589.8900032043457,
+            "hood_mask_gap_mm": 10.32835803925991,
+            "left_sole_mm": -0.0001436046659364365,
+            "right_sole_mm": -0.00015622435967088677,
+            "lean_deg": -0.12027771265737025,
+            "bag_backrest_gap_mm": 385.74451208114624,
+            "coat_seat_gap_mm": 181.12032115459442,
+            "seat_gap_mm": 86.57673001289368,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.00016,
+            "hip_z_mm": 589.8900032043457,
+            "hood_mask_gap_mm": 10.328331030905247,
+            "left_sole_mm": -0.0001436046659364365,
+            "right_sole_mm": -0.00015622435967088677,
+            "lean_deg": -0.3722960526429738,
+            "bag_backrest_gap_mm": 385.33085584640503,
+            "coat_seat_gap_mm": 181.31256103515625,
+            "seat_gap_mm": 86.57673001289368,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.00014,
+            "hip_z_mm": 589.7191762924194,
+            "hood_mask_gap_mm": 10.328361764550209,
+            "left_sole_mm": -0.0001250815699904706,
+            "right_sole_mm": -0.000135000377099459,
+            "lean_deg": -0.6600478782077857,
+            "bag_backrest_gap_mm": 384.6835196018219,
+            "coat_seat_gap_mm": 181.39508366584778,
+            "seat_gap_mm": 86.87563240528107,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.00016,
+            "hip_z_mm": 589.0383720397949,
+            "hood_mask_gap_mm": 10.328360833227634,
+            "left_sole_mm": -0.0001554895305844184,
+            "right_sole_mm": -0.00012464430199088383,
+            "lean_deg": -0.9535540983756325,
+            "bag_backrest_gap_mm": 383.2823932170868,
+            "coat_seat_gap_mm": 181.04591965675354,
+            "seat_gap_mm": 88.03288638591766,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.00018,
+            "hip_z_mm": 587.8612995147705,
+            "hood_mask_gap_mm": 10.32833568751812,
+            "left_sole_mm": -0.0001608722186574596,
+            "right_sole_mm": -0.00017618326353385783,
+            "lean_deg": -1.250545431343147,
+            "bag_backrest_gap_mm": 381.1512291431427,
+            "coat_seat_gap_mm": 180.03207445144653,
+            "seat_gap_mm": 89.91765975952148,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.00011,
+            "hip_z_mm": 586.2123966217041,
+            "hood_mask_gap_mm": 10.32831147313118,
+            "left_sole_mm": -0.00010324160371055768,
+            "right_sole_mm": -0.00010782406434373115,
+            "lean_deg": -1.5491919626897237,
+            "bag_backrest_gap_mm": 378.32996249198914,
+            "coat_seat_gap_mm": 178.69916558265686,
+            "seat_gap_mm": 92.34751760959625,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.00018,
+            "hip_z_mm": 584.1161012649536,
+            "hood_mask_gap_mm": 10.328330099582672,
+            "left_sole_mm": -0.00016662737323258625,
+            "right_sole_mm": -0.0001804856708531588,
+            "lean_deg": -1.8472850507939707,
+            "bag_backrest_gap_mm": 374.8584985733032,
+            "coat_seat_gap_mm": 177.07335948944092,
+            "seat_gap_mm": 95.1465368270874,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.00012,
+            "hip_z_mm": 581.5969705581665,
+            "hood_mask_gap_mm": 10.32837200909853,
+            "left_sole_mm": -0.00011705299129971536,
+            "right_sole_mm": -0.00012368434454401722,
+            "lean_deg": -2.142335886358231,
+            "bag_backrest_gap_mm": 370.77596783638,
+            "coat_seat_gap_mm": 175.18332600593567,
+            "seat_gap_mm": 98.16427528858185,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.00025,
+            "hip_z_mm": 578.6793231964111,
+            "hood_mask_gap_mm": 10.328365489840508,
+            "left_sole_mm": -0.00022783356712352543,
+            "right_sole_mm": -0.00024687940936019004,
+            "lean_deg": -2.4314985814241674,
+            "bag_backrest_gap_mm": 366.121381521225,
+            "coat_seat_gap_mm": 173.06029796600342,
+            "seat_gap_mm": 101.28024220466614,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.00014,
+            "hip_z_mm": 575.3878355026245,
+            "hood_mask_gap_mm": 10.328340344130993,
+            "left_sole_mm": -9.909749110192934e-05,
+            "right_sole_mm": -0.00013573583146353485,
+            "lean_deg": -2.7117472679344568,
+            "bag_backrest_gap_mm": 360.9333336353302,
+            "coat_seat_gap_mm": 170.7371175289154,
+            "seat_gap_mm": 104.40126806497574,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.00024,
+            "hip_z_mm": 571.7468857765198,
+            "hood_mask_gap_mm": 10.328381322324276,
+            "left_sole_mm": -0.0002423138880658371,
+            "right_sole_mm": -0.0001835759348978172,
+            "lean_deg": -2.979810582467016,
+            "bag_backrest_gap_mm": 355.2498519420624,
+            "coat_seat_gap_mm": 168.24796795845032,
+            "seat_gap_mm": 107.45514929294586,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.00026,
+            "hip_z_mm": 567.7808523178101,
+            "hood_mask_gap_mm": 10.32832358032465,
+            "left_sole_mm": -0.00022477840389001358,
+            "right_sole_mm": -0.0002649373982421821,
+            "lean_deg": -3.2323134490953023,
+            "bag_backrest_gap_mm": 349.10866618156433,
+            "coat_seat_gap_mm": 165.62744975090027,
+            "seat_gap_mm": 110.38612574338913,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.00024,
+            "hip_z_mm": 563.5143518447876,
+            "hood_mask_gap_mm": 10.328338481485844,
+            "left_sole_mm": -0.00023199581278277037,
+            "right_sole_mm": -0.0002386830431078124,
+            "lean_deg": -3.46572237587803,
+            "bag_backrest_gap_mm": 342.54756569862366,
+            "coat_seat_gap_mm": 162.91099786758423,
+            "seat_gap_mm": 113.15112560987473,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.00021,
+            "hip_z_mm": 558.9717626571655,
+            "hood_mask_gap_mm": 10.328349657356739,
+            "left_sole_mm": -0.00020315258097980404,
+            "right_sole_mm": -0.00021204701283750182,
+            "lean_deg": -3.676531677199008,
+            "bag_backrest_gap_mm": 335.603803396225,
+            "coat_seat_gap_mm": 160.13342142105103,
+            "seat_gap_mm": 115.7158762216568,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.00032,
+            "hip_z_mm": 554.1775822639465,
+            "hood_mask_gap_mm": 10.328350588679314,
+            "left_sole_mm": -0.00026565322741589625,
+            "right_sole_mm": -0.0003229669687243586,
+            "lean_deg": -3.861171863855734,
+            "bag_backrest_gap_mm": 328.3146023750305,
+            "coat_seat_gap_mm": 157.32893347740173,
+            "seat_gap_mm": 118.05371940135956,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.00037,
+            "hip_z_mm": 549.1563081741333,
+            "hood_mask_gap_mm": 10.328391566872597,
+            "left_sole_mm": -0.0003565046426956542,
+            "right_sole_mm": -0.00037036295452708146,
+            "lean_deg": -4.016167373988936,
+            "bag_backrest_gap_mm": 320.71706652641296,
+            "coat_seat_gap_mm": 154.5303463935852,
+            "seat_gap_mm": 120.14348804950714,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.00031,
+            "hip_z_mm": 543.9324378967285,
+            "hood_mask_gap_mm": 10.32835803925991,
+            "left_sole_mm": -0.0003140641808840883,
+            "right_sole_mm": -0.00029607127771669184,
+            "lean_deg": -4.138181152595242,
+            "bag_backrest_gap_mm": 312.84862756729126,
+            "coat_seat_gap_mm": 148.60285818576813,
+            "seat_gap_mm": 121.96920812129974,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.00029,
+            "hip_z_mm": 538.5304093360901,
+            "hood_mask_gap_mm": 10.328393429517746,
+            "left_sole_mm": -0.0002935103395884653,
+            "right_sole_mm": -0.00029269114065755275,
+            "lean_deg": -4.22389725673275,
+            "bag_backrest_gap_mm": 304.74650859832764,
+            "coat_seat_gap_mm": 140.8497840166092,
+            "seat_gap_mm": 123.5186755657196,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.00041,
+            "hip_z_mm": 532.9746007919312,
+            "hood_mask_gap_mm": 10.328374803066254,
+            "left_sole_mm": -0.00035344828575034626,
+            "right_sole_mm": -0.0004095138876891724,
+            "lean_deg": -4.270317146981332,
+            "bag_backrest_gap_mm": 296.4482605457306,
+            "coat_seat_gap_mm": 133.013978600502,
+            "seat_gap_mm": 124.78353828191757,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.00048,
+            "hip_z_mm": 527.289628982544,
+            "hood_mask_gap_mm": 10.328318923711777,
+            "left_sole_mm": -0.00040391762468061643,
+            "right_sole_mm": -0.00048481217618245864,
+            "lean_deg": -4.274702991204606,
+            "bag_backrest_gap_mm": 287.9921495914459,
+            "coat_seat_gap_mm": 125.15215575695038,
+            "seat_gap_mm": 125.7588267326355,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.00052,
+            "hip_z_mm": 521.4998722076416,
+            "hood_mask_gap_mm": 10.328320786356926,
+            "left_sole_mm": -0.0005083365408609097,
+            "right_sole_mm": -0.0005186932412470924,
+            "lean_deg": -4.234527170343608,
+            "bag_backrest_gap_mm": 279.41614389419556,
+            "coat_seat_gap_mm": 117.32280254364014,
+            "seat_gap_mm": 125.93391537666321,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.00038,
+            "hip_z_mm": 515.6300067901611,
+            "hood_mask_gap_mm": 10.328381322324276,
+            "left_sole_mm": -0.00037853916978747293,
+            "right_sole_mm": -0.0003222594386897981,
+            "lean_deg": -4.147683333361263,
+            "bag_backrest_gap_mm": 270.7592844963074,
+            "coat_seat_gap_mm": 109.58778858184814,
+            "seat_gap_mm": 121.33569270372391,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.00056,
+            "hip_z_mm": 509.7041726112366,
+            "hood_mask_gap_mm": 10.328375734388828,
+            "left_sole_mm": -0.0005419856279331725,
+            "right_sole_mm": -0.0005550336936721578,
+            "lean_deg": -4.012409434434515,
+            "bag_backrest_gap_mm": 262.06088066101074,
+            "coat_seat_gap_mm": 102.01270133256912,
+            "seat_gap_mm": 114.55177515745163,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.00046,
+            "hip_z_mm": 503.7471055984497,
+            "hood_mask_gap_mm": 10.328330099582672,
+            "left_sole_mm": -0.0004552774441890506,
+            "right_sole_mm": -0.00046460971248052374,
+            "lean_deg": -3.827363808183448,
+            "bag_backrest_gap_mm": 253.36062908172607,
+            "coat_seat_gap_mm": 94.66896206140518,
+            "seat_gap_mm": 107.96797275543213,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.00057,
+            "hip_z_mm": 497.7831542491913,
+            "hood_mask_gap_mm": 10.328340344130993,
+            "left_sole_mm": -0.0005654737833538093,
+            "right_sole_mm": -0.0005727013103751233,
+            "lean_deg": -3.5916775102430374,
+            "bag_backrest_gap_mm": 244.6991205215454,
+            "coat_seat_gap_mm": 87.63483166694641,
+            "seat_gap_mm": 101.54843330383301,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.00046,
+            "hip_z_mm": 491.836816072464,
+            "hood_mask_gap_mm": 10.328352451324463,
+            "left_sole_mm": -0.000456442393215184,
+            "right_sole_mm": -0.0004225334180318896,
+            "lean_deg": -3.3050024306770265,
+            "bag_backrest_gap_mm": 236.11725866794586,
+            "coat_seat_gap_mm": 80.99688589572906,
+            "seat_gap_mm": 95.25555372238159,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.00043,
+            "hip_z_mm": 485.9325885772705,
+            "hood_mask_gap_mm": 10.328357107937336,
+            "left_sole_mm": -0.0004262877837390988,
+            "right_sole_mm": -0.0004343814907770138,
+            "lean_deg": -2.967384879575373,
+            "bag_backrest_gap_mm": 227.65639424324036,
+            "coat_seat_gap_mm": 74.85096156597137,
+            "seat_gap_mm": 89.10825848579407,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.00056,
+            "hip_z_mm": 480.09490966796875,
+            "hood_mask_gap_mm": 10.328339412808418,
+            "left_sole_mm": -0.0005578557420449215,
+            "right_sole_mm": -0.0005346848297449469,
+            "lean_deg": -2.5795489322867104,
+            "bag_backrest_gap_mm": 219.3581908941269,
+            "coat_seat_gap_mm": 69.30135935544968,
+            "seat_gap_mm": 83.12404155731201,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.00053,
+            "hip_z_mm": 474.3482768535614,
+            "hood_mask_gap_mm": 10.328378528356552,
+            "left_sole_mm": -0.0004696493078881758,
+            "right_sole_mm": -0.0005252866230875952,
+            "lean_deg": -2.142683431446164,
+            "bag_backrest_gap_mm": 211.26428246498108,
+            "coat_seat_gap_mm": 64.45762515068054,
+            "seat_gap_mm": 77.31926441192627,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.00055,
+            "hip_z_mm": 468.71715784072876,
+            "hood_mask_gap_mm": 10.32833382487297,
+            "left_sole_mm": -0.000547610454759706,
+            "right_sole_mm": -0.0004844857812713599,
+            "lean_deg": -1.6585611231186552,
+            "bag_backrest_gap_mm": 203.4166306257248,
+            "coat_seat_gap_mm": 60.42683497071266,
+            "seat_gap_mm": 71.70966267585754,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.00057,
+            "hip_z_mm": 463.2260203361511,
+            "hood_mask_gap_mm": 10.328354313969612,
+            "left_sole_mm": -0.0005727464440496988,
+            "right_sole_mm": -0.0005493519665833446,
+            "lean_deg": -1.129513163815998,
+            "bag_backrest_gap_mm": 195.85628807544708,
+            "coat_seat_gap_mm": 57.17951059341431,
+            "seat_gap_mm": 66.30992889404297,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.0006,
+            "hip_z_mm": 457.8993320465088,
+            "hood_mask_gap_mm": 10.328374803066254,
+            "left_sole_mm": -0.0006035269279891509,
+            "right_sole_mm": -0.0005766212325397646,
+            "lean_deg": -0.5583841565372658,
+            "bag_backrest_gap_mm": 188.2959008216858,
+            "coat_seat_gap_mm": 54.16014790534973,
+            "seat_gap_mm": 61.13442778587341,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.00058,
+            "hip_z_mm": 452.76159048080444,
+            "hood_mask_gap_mm": 10.32835990190506,
+            "left_sole_mm": -0.0005729249323849217,
+            "right_sole_mm": -0.0005807219167763833,
+            "lean_deg": 0.051432515769133595,
+            "bag_backrest_gap_mm": 181.10032379627228,
+            "coat_seat_gap_mm": 51.361083984375,
+            "seat_gap_mm": 56.197166442871094,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.00057,
+            "hip_z_mm": 447.837233543396,
+            "hood_mask_gap_mm": 10.328362695872784,
+            "left_sole_mm": -0.0005659015300807368,
+            "right_sole_mm": -0.0005665541493726778,
+            "lean_deg": 0.6959676492564195,
+            "bag_backrest_gap_mm": 174.309641122818,
+            "coat_seat_gap_mm": 48.78169298171997,
+            "seat_gap_mm": 51.51212215423584,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.00066,
+            "hip_z_mm": 443.15069913864136,
+            "hood_mask_gap_mm": 10.328375734388828,
+            "left_sole_mm": -0.0006565461490026792,
+            "right_sole_mm": -0.0006506048748633475,
+            "lean_deg": 1.3708068058996206,
+            "bag_backrest_gap_mm": 167.96201467514038,
+            "coat_seat_gap_mm": 46.42009735107422,
+            "seat_gap_mm": 47.09318280220032,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.00064,
+            "hip_z_mm": 438.72660398483276,
+            "hood_mask_gap_mm": 10.328398086130619,
+            "left_sole_mm": -0.0006160504426588886,
+            "right_sole_mm": -0.0006370679557221592,
+            "lean_deg": 2.0710499105048603,
+            "bag_backrest_gap_mm": 162.09235787391663,
+            "coat_seat_gap_mm": 44.2737340927124,
+            "seat_gap_mm": 42.95492172241211,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.00067,
+            "hip_z_mm": 434.58932638168335,
+            "hood_mask_gap_mm": 10.328325442969799,
+            "left_sole_mm": -0.0006516024768643547,
+            "right_sole_mm": -0.0006650978434663557,
+            "lean_deg": 2.791360890391126,
+            "bag_backrest_gap_mm": 156.73193335533142,
+            "coat_seat_gap_mm": 42.28949546813965,
+            "seat_gap_mm": 39.111971855163574,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.00067,
+            "hip_z_mm": 430.76324462890625,
+            "hood_mask_gap_mm": 10.328377597033978,
+            "left_sole_mm": -0.0006592565569008002,
+            "right_sole_mm": -0.0006652824140473967,
+            "lean_deg": 3.5259994442869047,
+            "bag_backrest_gap_mm": 151.90736949443817,
+            "coat_seat_gap_mm": 40.49479961395264,
+            "seat_gap_mm": 35.579562187194824,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.00058,
+            "hip_z_mm": 427.27309465408325,
+            "hood_mask_gap_mm": 10.328357107937336,
+            "left_sole_mm": -0.0005812767653878836,
+            "right_sole_mm": -0.0005844065640303597,
+            "lean_deg": 4.26887988627575,
+            "bag_backrest_gap_mm": 147.64083921909332,
+            "coat_seat_gap_mm": 38.89346122741699,
+            "seat_gap_mm": 32.37396478652954,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.00053,
+            "hip_z_mm": 424.14313554763794,
+            "hood_mask_gap_mm": 10.328360833227634,
+            "left_sole_mm": -0.0005310607775754761,
+            "right_sole_mm": -0.0005321417120285332,
+            "lean_deg": 5.0135570659020186,
+            "bag_backrest_gap_mm": 143.9492553472519,
+            "coat_seat_gap_mm": 37.48464584350586,
+            "seat_gap_mm": 29.511690139770508,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.00061,
+            "hip_z_mm": 421.39774560928345,
+            "hood_mask_gap_mm": 10.328320786356926,
+            "left_sole_mm": -0.0005873411055290489,
+            "right_sole_mm": -0.0006133063266133831,
+            "lean_deg": 5.7533852382790815,
+            "bag_backrest_gap_mm": 140.84427058696747,
+            "coat_seat_gap_mm": 36.26883029937744,
+            "seat_gap_mm": 27.010083198547363,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.00063,
+            "hip_z_mm": 419.06166076660156,
+            "hood_mask_gap_mm": 10.32839436084032,
+            "left_sole_mm": -0.0006289521934377262,
+            "right_sole_mm": -0.0006333111741696484,
+            "lean_deg": 6.481382019563427,
+            "bag_backrest_gap_mm": 138.33342492580414,
+            "coat_seat_gap_mm": 35.2473258972168,
+            "seat_gap_mm": 24.88759160041809,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.00056,
+            "hip_z_mm": 417.15919971466064,
+            "hood_mask_gap_mm": 10.328352451324463,
+            "left_sole_mm": -0.0005537659717447241,
+            "right_sole_mm": -0.0005575478212449525,
+            "lean_deg": 7.190462523776454,
+            "bag_backrest_gap_mm": 136.42075657844543,
+            "coat_seat_gap_mm": 34.42224860191345,
+            "seat_gap_mm": 23.16299080848694,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.00058,
+            "hip_z_mm": 415.71491956710815,
+            "hood_mask_gap_mm": 10.32835990190506,
+            "left_sole_mm": -0.0005758572001468565,
+            "right_sole_mm": -0.0005481603011503466,
+            "lean_deg": 7.873375137928066,
+            "bag_backrest_gap_mm": 134.61260497570038,
+            "coat_seat_gap_mm": 33.79741311073303,
+            "seat_gap_mm": 21.855950355529785,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.00064,
+            "hip_z_mm": 414.7531986236572,
+            "hood_mask_gap_mm": 10.328325442969799,
+            "left_sole_mm": -0.0006013475513100275,
+            "right_sole_mm": -0.0006375672683134326,
+            "lean_deg": 8.522752908224561,
+            "bag_backrest_gap_mm": 133.13888013362885,
+            "coat_seat_gap_mm": 33.37785601615906,
+            "seat_gap_mm": 20.986616611480713,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.00055,
+            "hip_z_mm": 414.29853439331055,
+            "hood_mask_gap_mm": 10.32830961048603,
+            "left_sole_mm": -0.0004970584654984123,
+            "right_sole_mm": -0.0005549458705900179,
+            "lean_deg": 9.131211482892416,
+            "bag_backrest_gap_mm": 132.40602612495422,
+            "coat_seat_gap_mm": 33.17040205001831,
+            "seat_gap_mm": 20.575881004333496,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.00066,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 10.328334756195545,
+            "left_sole_mm": -0.0006027813697073725,
+            "right_sole_mm": -0.0006565935564140091,
+            "lean_deg": 9.700245333789402,
+            "bag_backrest_gap_mm": 132.2760283946991,
+            "coat_seat_gap_mm": 33.13818573951721,
+            "seat_gap_mm": 20.54440975189209,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.00066,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 10.328354313969612,
+            "left_sole_mm": -0.0006027813697073725,
+            "right_sole_mm": -0.0006565935564140091,
+            "lean_deg": 10.255067457609536,
+            "bag_backrest_gap_mm": 132.18066096305847,
+            "coat_seat_gap_mm": 33.12346339225769,
+            "seat_gap_mm": 20.54440975189209,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.00066,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 10.328313335776329,
+            "left_sole_mm": -0.0006027813697073725,
+            "right_sole_mm": -0.0006565935564140091,
+            "lean_deg": 10.793208836159664,
+            "bag_backrest_gap_mm": 132.02816247940063,
+            "coat_seat_gap_mm": 33.11198949813843,
+            "seat_gap_mm": 20.54440975189209,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.00066,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 10.328336618840694,
+            "left_sole_mm": -0.0006027813697073725,
+            "right_sole_mm": -0.0006565935564140091,
+            "lean_deg": 11.309465970088189,
+            "bag_backrest_gap_mm": 131.7359060049057,
+            "coat_seat_gap_mm": 33.103734254837036,
+            "seat_gap_mm": 20.54440975189209,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.00066,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 10.32832358032465,
+            "left_sole_mm": -0.0006027813697073725,
+            "right_sole_mm": -0.0006565935564140091,
+            "lean_deg": 11.79886577835179,
+            "bag_backrest_gap_mm": 131.44154846668243,
+            "coat_seat_gap_mm": 33.09863805770874,
+            "seat_gap_mm": 20.54440975189209,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.00066,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 10.328377597033978,
+            "left_sole_mm": -0.0006027813697073725,
+            "right_sole_mm": -0.0006565935564140091,
+            "lean_deg": 12.25671947279106,
+            "bag_backrest_gap_mm": 131.14593923091888,
+            "coat_seat_gap_mm": 33.0967903137207,
+            "seat_gap_mm": 20.54440975189209,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.00066,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 10.328326374292374,
+            "left_sole_mm": -0.0006027813697073725,
+            "right_sole_mm": -0.0006565935564140091,
+            "lean_deg": 12.678569005527994,
+            "bag_backrest_gap_mm": 130.85061311721802,
+            "coat_seat_gap_mm": 33.098042011260986,
+            "seat_gap_mm": 20.54440975189209,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.00066,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 10.328356176614761,
+            "left_sole_mm": -0.0006027813697073725,
+            "right_sole_mm": -0.0006565935564140091,
+            "lean_deg": 13.060358530772715,
+            "bag_backrest_gap_mm": 130.55674731731415,
+            "coat_seat_gap_mm": 33.10251235961914,
+            "seat_gap_mm": 20.54440975189209,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.00066,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 10.328415781259537,
+            "left_sole_mm": -0.0006027813697073725,
+            "right_sole_mm": -0.0006565935564140091,
+            "lean_deg": 13.39828284171539,
+            "bag_backrest_gap_mm": 130.26590645313263,
+            "coat_seat_gap_mm": 33.110201358795166,
+            "seat_gap_mm": 20.54440975189209,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.00066,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 10.328339412808418,
+            "left_sole_mm": -0.0006027813697073725,
+            "right_sole_mm": -0.0006565935564140091,
+            "lean_deg": 13.689044384818214,
+            "bag_backrest_gap_mm": 129.97983396053314,
+            "coat_seat_gap_mm": 33.12110900878906,
+            "seat_gap_mm": 20.54440975189209,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.00066,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 10.328305885195732,
+            "left_sole_mm": -0.0006027813697073725,
+            "right_sole_mm": -0.0006565935564140091,
+            "lean_deg": 13.929804421202887,
+            "bag_backrest_gap_mm": 129.7004371881485,
+            "coat_seat_gap_mm": 33.135175704956055,
+            "seat_gap_mm": 20.54440975189209,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.00066,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 10.328314267098904,
+            "left_sole_mm": -0.0006027813697073725,
+            "right_sole_mm": -0.0006565935564140091,
+            "lean_deg": 14.118115495879414,
+            "bag_backrest_gap_mm": 129.42981719970703,
+            "coat_seat_gap_mm": 33.15252065658569,
+            "seat_gap_mm": 20.54440975189209,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.00066,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 10.328330099582672,
+            "left_sole_mm": -0.0006027813697073725,
+            "right_sole_mm": -0.0006565935564140091,
+            "lean_deg": 14.25216281970145,
+            "bag_backrest_gap_mm": 129.1705071926117,
+            "coat_seat_gap_mm": 33.1730842590332,
+            "seat_gap_mm": 20.54440975189209,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.00066,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 10.328348726034164,
+            "left_sole_mm": -0.0006027813697073725,
+            "right_sole_mm": -0.0006565935564140091,
+            "lean_deg": 14.330541000955542,
+            "bag_backrest_gap_mm": 128.92498075962067,
+            "coat_seat_gap_mm": 33.196985721588135,
+            "seat_gap_mm": 20.54440975189209,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.00066,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 10.328361764550209,
+            "left_sole_mm": -0.0006027813697073725,
+            "right_sole_mm": -0.0006565935564140091,
+            "lean_deg": 14.352460057751209,
+            "bag_backrest_gap_mm": 128.6960244178772,
+            "coat_seat_gap_mm": 33.22404623031616,
+            "seat_gap_mm": 20.54440975189209,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.00066,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 10.328313335776329,
+            "left_sole_mm": -0.0006027813697073725,
+            "right_sole_mm": -0.0006565935564140091,
+            "lean_deg": 14.317671051345691,
+            "bag_backrest_gap_mm": 128.4867525100708,
+            "coat_seat_gap_mm": 33.25432538986206,
+            "seat_gap_mm": 20.54440975189209,
+            "seat_crossings": 0
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.00073,
+            "hip_z_mm": 414.26366567611694,
+            "hood_mask_gap_mm": 10.328385047614574,
+            "left_sole_mm": -0.0006870006927783834,
+            "right_sole_mm": -0.0007254928959810059,
+            "lean_deg": 14.226489477970992,
+            "bag_backrest_gap_mm": 128.30016016960144,
+            "coat_seat_gap_mm": 33.28758478164673,
+            "seat_gap_mm": 20.54429054260254,
+            "seat_crossings": 0
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Right boot and bindings/Left boot and bindings": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Shoulder wrap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Sun pin": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chest satchel/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chest lock/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear satchel/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear lock/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear satchel/blue sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left mitten/Right mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee repair/snow gaiter": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Blue snow coat/knee repair": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Snow coat border/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00015,
+            4e-05
+          ],
+          "hip_z_mm": [
+            590.42627,
+            594.71637
+          ],
+          "hood_mask_gap_mm": [
+            10.32831,
+            10.3284
+          ],
+          "left_sole_mm": [
+            -0.00013,
+            6e-05
+          ],
+          "right_sole_mm": [
+            -0.00015,
+            7e-05
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Right boot and bindings/Left boot and bindings": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Shoulder wrap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Sun pin": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chest satchel/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chest lock/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear satchel/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear lock/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear satchel/blue sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left mitten/Right mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee repair/snow gaiter": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Blue snow coat/knee repair": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Snow coat border/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00036,
+            1.82459
+          ],
+          "hip_z_mm": [
+            557.71416,
+            573.26573
+          ],
+          "hood_mask_gap_mm": [
+            10.32831,
+            10.3284
+          ],
+          "left_sole_mm": [
+            -0.00033,
+            69.50938
+          ],
+          "right_sole_mm": [
+            -0.00036,
+            69.50949
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Right boot and bindings/Left boot and bindings": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Shoulder wrap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Sun pin": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chest satchel/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chest lock/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear satchel/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear lock/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear satchel/blue sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left mitten/Right mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee repair/snow gaiter": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Blue snow coat/knee repair": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Snow coat border/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00017,
+            5e-05
+          ],
+          "hip_z_mm": [
+            579.0202,
+            593.85294
+          ],
+          "hood_mask_gap_mm": [
+            10.32832,
+            10.3284
+          ],
+          "left_sole_mm": [
+            -0.00017,
+            21.37795
+          ],
+          "right_sole_mm": [
+            -0.00014,
+            21.37802
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Right boot and bindings/Left boot and bindings": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Shoulder wrap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Sun pin": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chest satchel/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Chest lock/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear satchel/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear lock/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear satchel/blue sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left mitten/Right mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "knee repair/snow gaiter": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Blue snow coat/knee repair": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Snow coat border/mitten": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00049,
+            -0.00014
+          ],
+          "hip_z_mm": [
+            571.12074,
+            583.86213
+          ],
+          "hood_mask_gap_mm": [
+            10.32829,
+            10.32841
+          ],
+          "left_sole_mm": [
+            -0.00031,
+            38.87877
+          ],
+          "right_sole_mm": [
+            -0.00049,
+            38.87871
+          ]
+        }
+      }
+    }
+  }
+}
