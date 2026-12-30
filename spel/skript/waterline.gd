@@ -34,6 +34,8 @@ var _tracked := -1
 var _drifters: MultiMesh
 var _carrier: Node3D
 var _drift_time := 0.0
+var _last_clock := 0.0
+var _travel := PackedFloat64Array()
 var _last_still := Vector3.INF
 const LEAVES := 40
 # Seed hulls, torn reed and chips of ice. These are surface tracers only.
@@ -108,7 +110,21 @@ static func afloat(river: Array, t: float) -> Vector3:
 	var a: Vector3 = course[i/8]
 	return a.lerp(course[i/8+1],(i%8+fraction)/8.0)
 
-func _follow(outdoors: bool, p: Vector3, now: float) -> void:
+# Keep each chip's time on its own course while it is in view. A frozen
+# patch holds it at the upstream edge. Thawing never repays the lost time.
+func _advance(river: Array, t: float, dt: float, period: float, ice: Callable) -> float:
+	if not ice.is_valid(): return fposmod(t+dt,period)
+	# Even the Adze advances less than 19 cm per substep.
+	if ice.call(afloat(river,t)): return t
+	while dt>0.0:
+		var step_time := minf(0.125,dt)
+		var target := fposmod(t+step_time,period)
+		if ice.call(afloat(river,target)): break
+		t = target
+		dt -= step_time
+	return t
+
+func _follow(outdoors: bool, p: Vector3, now: float, ice: Callable) -> void:
 	var nearest := -1
 	if outdoors and p.y < 125.0 and p.y > -90.0 and p.length_squared()>2800.0*2800.0:
 		for n in _courses.size():
@@ -124,6 +140,11 @@ func _follow(outdoors: bool, p: Vector3, now: float) -> void:
 		_release_course()
 		if nearest<0: return
 		_tracked = nearest
+		_last_clock = now
+		_travel.resize(LEAVES)
+		var profile: PackedFloat32Array = _courses[nearest][2]
+		for i in LEAVES:
+			_travel[i] = fposmod(now + profile[-1]*(i+0.18*sin(i*2.7))/LEAVES,profile[-1])
 		_carrier = Node3D.new()
 		add_child(_carrier)
 		_carrier.position = _courses[nearest][1][5]
@@ -135,10 +156,20 @@ func _follow(outdoors: bool, p: Vector3, now: float) -> void:
 	if nearest<0: return
 	var river: Array = _courses[nearest]
 	var times: PackedFloat32Array = river[2]
+	# Resuming a suspended window must not simulate hours in one frame.
+	var dt := clampf(now-_last_clock,0.0,2.0)
+	_last_clock = now
 	var used := 0
 	for i in LEAVES:
-		var t := fposmod(now + times[-1]*(i+0.18*sin(i*2.7))/LEAVES,times[-1])
+		var t := _travel[i]
 		var pos := afloat(river,t)
+		if dt>0.0:
+			if p.distance_squared_to(pos) <= RELEASE*RELEASE:
+				t = _advance(river,t,dt,times[-1],ice)
+			else:
+				t = fposmod(t+dt,times[-1])
+			_travel[i] = t
+			pos = afloat(river,t)
 		if p.distance_squared_to(pos) > RANGE*RANGE: continue
 		var forward := afloat(river,minf(t+0.5,times[-1]))-afloat(river,maxf(t-0.5,0.0))
 		var axis := Vector3(forward.x,0,forward.z).normalized()
@@ -150,7 +181,7 @@ func _follow(outdoors: bool, p: Vector3, now: float) -> void:
 		used += 2
 	_drifters.visible_instance_count = used
 
-func step(dt: float, outdoors: bool, p: Vector3, still: bool, marked: bool, clock: float = -1.0) -> void:
+func step(dt: float, outdoors: bool, p: Vector3, still: bool, marked: bool, clock: float = -1.0, ice: Callable = Callable()) -> void:
 	_elapsed += dt
 	var animate := not still and _elapsed >= 1.0 / 24.0
 	if animate: _time += _elapsed
@@ -161,7 +192,7 @@ func step(dt: float, outdoors: bool, p: Vector3, still: bool, marked: bool, cloc
 		_last_still = p if still else Vector3.INF
 		# Freeze the last visible positions while reduced motion is enabled.
 		if not still: _drift_time = _time if clock<0.0 else clock
-		_follow(outdoors,p,_drift_time)
+		_follow(outdoors,p,_drift_time,ice)
 	if still or animate: _elapsed = 0.0
 	for s in sites:
 		var d := p.distance_squared_to(s.frame.origin)

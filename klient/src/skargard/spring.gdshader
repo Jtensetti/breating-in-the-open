@@ -2,31 +2,41 @@ shader_type spatial;
 render_mode cull_disabled, depth_draw_opaque;
 global uniform vec2 vind;
 global uniform float rorelse;
-varying vec3 bank;
+varying vec4 bank;
 varying vec3 world;
 
 void vertex() {
-    // Measured depth, position across the channel, distance downstream.
-    bank = COLOR.rgb;
+    // Depth, cross-stream position, downstream position, 32 * dv/dt.
+    bank = COLOR;
     world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
 
 void fragment() {
     float x = bank.g * 2.0 - 1.0;
     float t = bank.b * 2.0 - 1.0;
-    // Slower bands on the broad pools, accelerating through the neck.
-    float clock = TIME * rorelse;
-    float travel = (t + t * t * t * 0.42) * 28.0 - clock * 2.05;
-    float chop = sin(dot(world.xz, vind) * 2.6 - clock * 3.1) * rorelse;
+    // A vertex carries the same current as a wading foot. The two
+    // shoulders keep their ripples but have no downstream drift. Fade
+    // the last strip to zero even where a coarse triangle crosses a pool.
+    float rate = bank.a * (1.0 - smoothstep(0.73, 0.77, abs(t))) / 16.0;
+    // Two short, overlapping passes prevent adjacent speeds from pulling
+    // the pattern apart during long sessions. Each resets at zero weight.
+    vec2 age = fract(TIME * rorelse / 8.0 + vec2(0.0, 0.5)) - 0.5;
+    float blend = smoothstep(0.0, 0.5, abs(age.x));
+    vec2 from = t - age * (8.0 * rate);
+    vec2 travel = (from + from * from * from * 0.42) * 28.0;
+    float chop = sin(dot(world.xz, vind) * 2.6) * rorelse;
     travel += chop * 0.19;
-    float ripple = sin(travel * 1.73 - x * x * 5.2 + sin(9.0 * x + t * 12.0));
-    float sweep = sin(travel - x * x * 3.2 + ripple * 0.76);
+    vec2 ripples = sin(travel * 1.73 - x * x * 5.2 + sin(9.0 * x + from * 12.0));
+    vec2 sweeps = sin(travel - x * x * 3.2 + ripples * 0.76);
+    float ripple = mix(ripples.x, ripples.y, blend);
+    float sweep = mix(sweeps.x, sweeps.y, blend);
     float near_view = 1.0 - smoothstep(25.0, 98.0, distance(CAMERA_POSITION_WORLD, world));
     float wet = smoothstep(0.0, 0.64, bank.r);
     // Short, broken flecks travel with the flow. A second band curls
     // around the shallow rim, where the stones show through.
     float crosswave = sin(x * 29.0 + world.z * 2.2 + ripple + 0.8 * chop);
-    float eddy = sin(travel * 3.3 + crosswave * 1.8 + x * 10.0);
+    vec2 eddies = sin(travel * 3.3 + crosswave * 1.8 + x * 10.0);
+    float eddy = mix(eddies.x, eddies.y, blend);
     float bank_froth = 1.0 - smoothstep(0.0, 0.13, bank.r);
     float flake = smoothstep(0.68, 0.98, 0.46 * ripple + 0.27 * eddy + 0.27 * crosswave);
     float foam = bank_froth * (0.37 + 0.19 * eddy) + near_view * flake * 0.73;

@@ -19,13 +19,17 @@ pub struct River {
 #[derive(Clone, Copy, Debug)]
 pub struct Sample {
     pub level: f32,
+    /// Local downstream velocity in m/s before the wader's feet touch bottom.
     pub current: Vec2,
+    /// The main channel transports sediment to both margins of the reach.
+    pub(super) channel_speed_squared: f32,
     distance: f32,
     width: f32,
     bank: f32,
     lip: f32,
     apron: f32,
     shelf: f32,
+    shoal: f32,
 }
 
 pub fn all() -> &'static [River] {
@@ -146,6 +150,11 @@ impl River {
     }
 }
 
+// Inner and outer edges of the old floodplain's submerged slope.
+fn shelf_limits(shoal: f32) -> (f32, f32) {
+    (lerp(3.9, 1.6, shoal), lerp(7.1, 8.55, shoal))
+}
+
 fn field(p: Vec2) -> Option<Sample> {
     if p.length_squared() < 2840. * 2840. {
         return None;
@@ -193,15 +202,39 @@ fn field(p: Vec2) -> Option<Sample> {
             1.6 + pool
         };
         let speed = river.speed * (1. - pool * 0.85) * (1. - apron * 0.72);
+        let direction = delta.normalize();
+        let channel = direction * speed;
+        let distance = best.sqrt();
+        let shelf = if towpath { mjuk(21., 19.5, s) } else { 0. };
+        // Bank friction follows the two different cross-sections below.
+        // Leave the central stream untouched for the timed downstream drift.
+        // Sediment fans out on the towpath side below the bridge.
+        // Leave the opposite cut steep and the dry 9.6 m path intact.
+        let shoal = mjuk(5.45, 6.35, s) * mjuk(8.15, 6.8, s);
+        let (inner, outer) = shelf_limits(shoal);
+        let core = lerp(width * 0.45, inner, shelf);
+        let rim = lerp(bank, outer, shelf);
+        let shear = mjuk(rim, core, distance);
+        // Beyond either endpoint the nearest point is fixed. Fade along
+        // the tangent too, so no plume ends abruptly against still water.
+        let cap = if s == 0. || s == (river.nodes.len() - 1) as f32 {
+            let end = river.nodes[s as usize];
+            let past = (p - vec2(end.x, end.z)).dot(direction).abs();
+            mjuk(width * 0.9, 0., past)
+        } else {
+            1.
+        };
         return Some(Sample {
             level,
-            current: delta.normalize() * speed,
-            distance: best.sqrt(),
+            current: channel * (shear * cap),
+            channel_speed_squared: channel.length_squared(),
+            distance,
             width,
             bank,
             lip,
             apron,
-            shelf: if towpath { mjuk(21., 19.5, s) } else { 0. },
+            shoal,
+            shelf,
         });
     }
     None
@@ -226,7 +259,8 @@ pub(super) fn carve(p: Vec2, old: f32) -> f32 {
     // other, rock can drop directly into the water. Leave headroom for
     // walkers where the shelf runs under the approach to a bridge.
     let ledge = s.level + 0.96 + 0.14 * (p.x * 0.19 + p.y * 0.09).sin();
-    let edge = lerp(bed, ledge, mjuk(3.9, 7.1, d));
+    let (inner, outer) = shelf_limits(s.shoal);
+    let edge = lerp(bed, ledge, mjuk(inner, outer, d));
     let bank = lerp(edge, rim, mjuk(12.1, s.bank.max(16.), d));
     lerp(channel, bank, s.shelf)
 }
@@ -240,6 +274,69 @@ mod tests {
         kropp::{Indata, Kropp, Lage, MANNISKA, Omgivning, steg},
         varld::Varld,
     };
+    #[test]
+    fn current_fades_across_banks_and_beyond_the_spring_and_mouth() {
+        for r in all() {
+            let at = |i: usize| vec2(r.nodes[i].x, r.nodes[i].z);
+            let last = r.nodes.len() - 1;
+            for (end, adjacent) in [(0, 1), (last, last - 1)] {
+                let p = at(end);
+                let out = (p - at(adjacent)).normalize();
+                let here = sample(p).unwrap();
+                let beyond = |u| sample(p + out * (here.width * u)).unwrap().current.length();
+                let mid = beyond(0.5);
+                assert!(mid > 0. && mid < here.current.length(), "{} at {end}", r.name);
+                assert_eq!(beyond(1.), 0., "{} at {end}", r.name);
+            }
+            // Cross a straight reach above the bridge. The abandoned
+            // floodplain on the left reaches dry ground before the right bank.
+            let p = (at(4) + at(5)) * 0.5;
+            let info = sample(p).unwrap();
+            let left = (at(5) - at(4)).normalize().perp();
+            for side in [left, -left] {
+                let mut last_speed = info.current.length();
+                for i in 1..=16 {
+                    let along = p + side * ((info.bank + 1.) * i as f32 / 16.);
+                    let speed = sample(along).unwrap().current.length();
+                    assert!(speed <= last_speed + 0.0001, "{} {i}", r.name);
+                    last_speed = speed;
+                }
+                assert_eq!(last_speed, 0., "{}", r.name);
+            }
+        }
+    }
+
+    #[test]
+    fn halfway_to_the_sea_both_swimmers_and_waders_get_a_downstream_current() {
+        let world = Varld::ny();
+        for r in all() {
+            let xz = |p: Vec3| vec2(p.x, p.z);
+            let length = |pair: &[Vec3]| xz(pair[0]).distance(xz(pair[1]));
+            let mut left = r.nodes.windows(2).map(length).sum::<f32>() * 0.5;
+            let pair = r.nodes.windows(2).find(|pair| {
+                let d = length(pair);
+                if left <= d { return true; }
+                left -= d;
+                false
+            }).unwrap();
+            let direction = xz(pair[1] - pair[0]).normalize();
+            let axis = xz(pair[0]) + direction * left;
+            let along = |p: Vec2| {
+                let s = sample(p)?;
+                Some((s.level - world.hojd(p.x, p.y, false), s.current.dot(direction)))
+            };
+            let (depth, swim) = along(axis).unwrap();
+            assert!(depth > 1.1 && swim > 0., "{} depth {depth}, swim {swim}", r.name);
+            let wade = (1..=200).find_map(|i| {
+                let p = axis + direction.perp() * (i as f32 * 0.05);
+                let (depth, speed) = along(p)?;
+                (0.25..1.0).contains(&depth).then_some(speed)
+            }).expect("a shallow margin on the towpath side");
+            assert!(wade > 0. && wade < swim, "{} wade {wade}, swim {swim}", r.name);
+            eprintln!("{} midpoint swim {swim:.3} m/s, shallows {wade:.3} m/s", r.name);
+        }
+    }
+
     #[test]
     fn drift_follows_the_swimming_current_from_source_to_open_sea() {
         let world = Varld::ny();

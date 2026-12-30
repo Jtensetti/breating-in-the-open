@@ -6,7 +6,9 @@
 
 ## Play on Mac
 
-The current development build is `Veyr-2.3.1-macOS.zip` (30 December 2026). Walk from sand to clay on the [Merrowen bank](STAGE2_GROUND.md) and try the same stretch after pouring water. The bundled local host and client both use protocol 9. Update both together if you host a shared world.
+The [river preview](STAGE2_WATER.md) is `Veyr-2.4-River-Preview-macOS.zip` (30 December 2026). On Kite’s End, follow either arm of the brook from the bubbling spring to the edge of the island.
+
+The audited ground build is `Veyr-2.3.1-macOS.zip` (30 December 2026). Walk from sand to clay on the [Merrowen bank](STAGE2_GROUND.md) and try the same stretch after pouring water. The bundled local host and client both use protocol 9. Update both together if you host a shared world.
 
 Earlier build `Veyr-Stage-2-First-Landings-macOS.zip` (archive 33) added the first landings. Look for [the repairs and the cooking pots](STAGE2_ISLES.md#things-the-workers-kept) near the first landings. In a fight, watch where the [warnings](STAGE2_SIM.md#reading-the-other-four-raids) meet water, ice and walls. Its menu started headlessly. Its full journey and visual review remain open.
 

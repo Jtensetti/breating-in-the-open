@@ -380,7 +380,7 @@ func _process(dt: float) -> void:
 		mill_wind = varld.vind_vid(wind_sails.anchor)
 	wind_sails.step(dt, outdoors, p, mill_wind, still)
 	shade.step(dt, outdoors, p, vind, still, signals.has(float(shade.JOB)))
-	waterline.step(dt, outdoors, p, still, signals.has(float(waterline.JOB)), varld.tid())
+	waterline.step(dt, outdoors, p, still, signals.has(float(waterline.JOB)), varld.tid(), varld.river_ice)
 	var pace: Vector3 = forut.get("fart", Vector3.ZERO)
 	river_shoal.step(dt, outdoors, p, still, pace.length(), tid)
 	orange_line.step(dt, outdoors, p, still, signals.has(float(orange_line.JOB)), varld)

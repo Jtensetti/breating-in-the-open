@@ -21,7 +21,7 @@ pub(super) fn alluvium(s: rivers::Sample, h: f32, ny: f32) -> Option<Mark> {
     }
     Some(if ny < 0.82 {
         Sten
-    } else if ny < 0.94 || s.current.length_squared() > 0.87 * 0.87 {
+    } else if ny < 0.94 || s.channel_speed_squared > 0.87 * 0.87 {
         Grus
     } else if rise < 1.05 {
         Lera

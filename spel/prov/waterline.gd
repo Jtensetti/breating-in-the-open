@@ -43,6 +43,19 @@ func _ready() -> void:
 		check(prior==scene.read(batch,0),"Still water tracers")
 		scene.step(0.2,true,at,false,false,times[40]+1.0)
 		check(prior!=scene.read(batch,0),"Drift resumes")
+		# The leading chip encounters a narrow frozen band during a slow
+		# frame. Check the real batch origin as well as the travel time.
+		var barrier := Waterline.afloat(river, times[40]+1.5)
+		var radius := 0.2 * barrier.distance_to(Waterline.afloat(river,times[40]+2.5))
+		var frozen := func(point: Vector3) -> bool: return point.distance_to(barrier) <= radius
+		scene.step(1.0,true,at,false,false,times[40]+2.0,frozen)
+		var stopped := scene._travel[0]
+		var caught := scene.read(batch,0)
+		check(stopped > times[40]+1.0 and stopped < times[40]+1.5,"Stop upstream of ice")
+		scene.step(0.25,true,at,false,false,times[40]+2.25,frozen)
+		check(stopped==scene._travel[0] and caught==scene.read(batch,0),"No drift through ice")
+		scene.step(0.25,true,at,false,false,times[40]+2.5,func(_point: Vector3) -> bool: return false)
+		check(absf(scene._travel[0]-stopped-0.25)<0.0001 and caught!=scene.read(batch,0),"Thaw without a jump")
 		scene.step(0.1,false,at,false,false)
 		await get_tree().process_frame
 		scene.poses.clear()

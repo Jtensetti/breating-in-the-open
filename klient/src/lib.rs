@@ -212,6 +212,14 @@ impl Varldsvy {
         let (x, z) = ((c.x / RUTA).floor() as i32, (c.z / RUTA).floor() as i32);
         (x-2..=x+2).any(|i| (z-2..=z+2).any(|j| s.falt.get(&(i, j)) == Some(&Falt::Is)))
     }
+    /// The same two-metre cells as boot contact and the visible ice skin.
+    #[func] fn river_ice(&self, p: Vector3) -> bool {
+        let Some(s) = &self.s else { return false };
+        if !matches!(s.rum, Rum::Varld) || ar_under(self.nu.y)
+            || karna::kropp::ground::sky_field(self.nu) { return false; }
+        let cell = ((p.x / RUTA).floor() as i32, (p.z / RUTA).floor() as i32);
+        s.falt.get(&cell) == Some(&Falt::Is)
+    }
     #[func] fn picnic_spots(&self) -> VarArray {
         [117, 133].into_iter().map(|i| v3(karna::uppdrag::oplats(i)).to_variant()).collect()
     }

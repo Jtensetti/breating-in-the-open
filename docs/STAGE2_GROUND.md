@@ -60,6 +60,6 @@ All 576 regular Rust tests passed across the core (251), host (184), client (111
 
 ## Mac verification
 
-The ad hoc signed archive `Veyr-2.3.1-macOS.zip` passed unpacking, structure and signature checks. With fresh saves and a local host, the packaged trials passed all 1,225 interface checks, eight pace checks, nine tool checks, four bridge checks and 39 checks for the four starts, quests and re-entry. Godot 4.8 passed 12,382 atlas checks and the three-layer relief survey. The audio probe found 12 distinct step buffers with no clipped samples.
+The ad hoc signed archive `Veyr-2.3.1-macOS.zip` passed unpacking, structure and signature checks. With fresh saves and a local host, the packaged trials passed all 1,225 interface checks, eight pace checks, nine tool checks, four bridge checks, six quarry flight checks and 39 checks for the four starts, quests and re-entry. Godot 4.8 passed 12,382 atlas checks and the three-layer relief survey. The audio probe found 12 distinct step buffers with no clipped samples.
 
 The windowed run could not start in the test environment. Headless results establish behaviour and sample generation. Image quality, frame time at a crossing and the in-game mix still need a rendered and audible pass. In **Terrain** (F8), press **C** for bed colours. Compare near and distant terrain on each layer, then return to play for rain, sounds, tracks and tool effects.

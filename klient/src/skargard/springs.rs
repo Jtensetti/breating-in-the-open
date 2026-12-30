@@ -282,7 +282,11 @@ fn water(i: usize, s: Spring, far: bool) -> Run {
             let depth = (level - o_relief(i, q)).clamp(0., 1.);
             let a = run.p.len() as i32;
             run.p.push(vec3(q.x, level + 0.044, q.y));
-            run.f.push([depth, u, v, 1.]);
+            // The channel coordinate v advances along local Z. Its curved
+            // rows already follow the bend. Store dv/dt in the spare alpha
+            // byte, scaled for slow currents on long islands.
+            let flow = s.current(q).y * 32. / s.length;
+            run.f.push([depth, u, v, flow]);
             if j > 0 && k > 0 {
                 let b = a - cols - 1;
                 if j > 1 {
@@ -327,6 +331,47 @@ mod tests {
     use super::*;
     use crate::skargard::form;
     use karna::varld::{island_spring, spring_water};
+
+    #[test]
+    fn both_spring_meshes_carry_the_current_and_rest_in_the_end_pools() {
+        let mut count = 0;
+        for i in 0..OAR.len() {
+            let Some(s) = island_spring(i) else { continue };
+            count += 1;
+            for far in [false, true] {
+                let mesh = water(i, s, far);
+                let mut head = 0;
+                let mut sink = 0;
+                let mut moving = 0;
+                for (p, &[depth, u, v, flow]) in mesh.p.iter().zip(&mesh.f) {
+                    let q = vec2(p.x, p.z);
+                    let t = s.along(q);
+                    assert!((v * 2. - 1. - t).abs() < 0.00001);
+                    assert!(
+                        (p.x - s.line(t).x - (u * 2. - 1.) * s.width(v * 2. - 1.)).abs() < 0.0001
+                    );
+                    assert!((depth - (s.level(t) - o_relief(i, q)).clamp(0., 1.)).abs() < 0.0001);
+                    assert!((0.0..=1.0).contains(&flow), "spring {i} clips at {flow}");
+                    let decoded = (flow * 255.).round() / 255. * s.length / 32.;
+                    assert!((decoded - s.current(q).y).abs() <= s.length / (32. * 510.) + 1e-6);
+                    if t.abs() >= 0.77 {
+                        assert_eq!(flow, 0.);
+                        if t < 0. {
+                            head += 1;
+                        } else {
+                            sink += 1;
+                        }
+                    }
+                    if u == 0.5 && t.abs() < 0.25 {
+                        assert!(decoded > 0.);
+                        moving += 1;
+                    }
+                }
+                assert!(head > 0 && sink > 0 && moving > 0);
+            }
+        }
+        assert_eq!(count, 39);
+    }
 
     #[test]
     fn bounded_spring_mesh_matches_bed_surface_and_walkway() {

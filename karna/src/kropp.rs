@@ -7,6 +7,7 @@ use glam::{Vec2, Vec3, vec2, vec3};
 use serde::{Deserialize, Serialize};
 
 pub mod ground;
+mod current;
 
 pub mod knapp {
     pub const HOPP: u16 = 1;
@@ -306,6 +307,7 @@ impl Omgivning<'_> {
 }
 
 const BRANT: f32 = 0.64;
+const SWIM_DEPTH: f32 = 1.1;
 
 #[cfg(test)]
 fn heavy_going(o: &Omgivning, pos: Vec3, water: f32, ground: f32) -> bool {
@@ -345,17 +347,14 @@ fn steg_inre(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, 
     let mild = if f.i_strid { 0.55 } else { 1.0 };
 
     if k.lage != Lage::Nere {
-        let simdjup = mark < vat - 1.1 && k.pos.y < vat - 0.55;
+        let simdjup = mark < vat - SWIM_DEPTH && k.pos.y < vat - 0.55;
         let mot_vagg = k.vagg != Vec3::ZERO && dir.dot(vec2(k.vagg.x, k.vagg.z)) < -0.35;
         k.tryck = if mot_vagg { k.tryck + dt } else { 0.0 };
         if k.rull > 0.0 { k.rull -= dt; k.lage = Lage::Rulla; plan = k.rulldir * 12.0; }
         else if ind.har(knapp::RULLA) && pa && k.ork > 12.0 && dir != Vec2::ZERO && !f.rider && k.trott <= 0.0 { k.rull = 0.38; k.rulldir = dir.normalize(); k.ork -= 14.0; k.lage = Lage::Rulla; }
         else if simdjup {
             k.lage = Lage::Sim;
-            let flow=if matches!(o.rum,Rum::Varld) && !ar_under(k.pos.y)
-                && (k.pos.y < 100. || (distant(k.pos) && o_hojd(k.pos).is_none())) {
-                rivers::sample(vec2(k.pos.x,k.pos.z)).map_or(Vec2::ZERO,|s|s.current)
-            } else { Vec2::ZERO };
+            let flow = o.drift(k.pos, vat, mark);
             plan = plan.lerp(flow + dir * if f.simmar { 8.5 } else { 3.6 }, 1.0 - (-5.0 * dt).exp());
             k.vel.y = lerp(k.vel.y, (vat - 0.9 - k.pos.y) * 5.0, 1.0 - (-8.0 * dt).exp());
             if !f.simmar && dir != Vec2::ZERO { kostnad = 4.0; }
@@ -411,12 +410,7 @@ fn steg_inre(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, 
                 grip.min(7.5)
             } else { grip };
             let vad = if vat - mark > 0.4 && !f.simmar { 0.6 } else { 1.0 };
-            let mut desired = dir * gait * vad * pace;
-            if k.pos.y < vat && mark < vat && matches!(o.rum, Rum::Varld)
-                && let Some((i, q)) = skargard::fot(k.pos) && let Some(s) = island_spring(i)
-            {
-                desired += s.current(q);
-            }
+            let desired = dir * gait * vad * pace + o.drift(k.pos, vat, mark);
             plan = plan.lerp(desired, 1.0 - (-trog * dt).exp());
             // Ice cannot hold a stationary body on a steep face.
             if surface.ice && n.y >= BRANT {

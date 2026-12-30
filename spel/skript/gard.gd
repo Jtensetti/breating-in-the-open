@@ -456,18 +456,50 @@ func _metall(c: Color, rough: float, metal: float) -> StandardMaterial3D:
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
 	return m
 
-func _vatten(p: Vector3, storlek: Vector2, lodrat := false) -> void:
-	var yta := PlaneMesh.new()
-	yta.size = storlek
-	yta.subdivide_width = 64 if lodrat else 224
-	yta.subdivide_depth = 18
+# Kite's End is the first 34 m island in OAR. Use the same 25 cross
+# sections for the gravel, the water sheet and both waterfall curtains.
+const BROOK_EYE := Vector3(120.0,330.12,307.0)
+const BROOK_DROP := 44.0
+
+func _brook_lip(z: float) -> float:
+	var offset := z - 300.0
+	return sqrt(34.0 * 34.0 - offset * offset)
+
+func _brook_mesh(side: int, bed := false) -> ArrayMesh:
+	var curtain := side != 0
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(BROOK_DROP if curtain else 2.0,3.0)
+	plane.subdivide_width = 63 if curtain else (0 if bed else 223)
+	plane.subdivide_depth = 23
+	var data := plane.get_mesh_arrays()
+	var points: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
+	var mid := _brook_lip(BROOK_EYE.z)
+	for i in points.size():
+		var v := points[i]
+		var lip := _brook_lip(BROOK_EYE.z + v.z)
+		if curtain:
+			# The local -Y axis points east after rotation. Space the rows
+			# evenly in flight time to resolve the curve at the crest.
+			var elapsed := 0.5 - v.x / BROOK_DROP
+			v.x = BROOK_DROP * (0.5 - elapsed * elapsed)
+			v.y = side * (mid - lip)
+		else:
+			v.x *= lip - (0.025 if bed else 0.0)
+		points[i] = v
+	data[Mesh.ARRAY_VERTEX] = points
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,data)
+	return mesh
+
+func _vatten(side: int) -> void:
 	var nod := MeshInstance3D.new()
-	nod.mesh = yta
-	nod.position = p
+	nod.mesh = _brook_mesh(side)
+	nod.position = BROOK_EYE
 	var mat := ShaderMaterial.new()
 	mat.shader = preload("res://skuggor/back.gdshader")
-	mat.set_shader_parameter("fall",lodrat)
-	if lodrat:
+	mat.set_shader_parameter("fall",side != 0)
+	if side != 0:
+		nod.position += Vector3(side * _brook_lip(BROOK_EYE.z),-BROOK_DROP * 0.5,0.0)
 		nod.rotation.z = PI/2
 		nod.extra_cull_margin = 5.0
 	nod.material_override = mat
@@ -609,10 +641,18 @@ func _hall() -> ArrayMesh:
 	return yta.commit()
 
 func _backbotten() -> void:
-	# Lägg mörk sand över den gröna markytan. Gruset ligger helt under
-	# vattnet och har en egen färgskala skild från Pibbles lösa stenar.
-	bit("box",Vector3(120,330.015,307),Vector3(67.59,0.055,3.0),Color("355955"))
+	# The dark sand follows the same shoreline as the sheet above it.
+	former["streambed"] = _brook_mesh(0,true)
+	bit("streambed",BROOK_EYE - Y * 0.078,Vector3.ONE,Color("355955"))
 	bygg_del("Sand",320,false)
+	# A broken rim of embedded stone identifies the spring. Leave both
+	# channels open and preserve the seeded layout of Pibble's shore.
+	for side: int in [-1,1]:
+		for i in 6:
+			var a := 0.72 + i * 0.34 + side * 0.08
+			var offset := Vector3(0.65*cos(a),-0.058,side*0.49*sin(a))
+			var r := 0.13 + 0.04*sin(i*3.1+side)
+			bit("sten",BROOK_EYE+offset,Vector3(r,0.078,r*0.74),Color("597975"),Basis(Y,-side*a))
 	for i in 1580:
 		var x := f(87.55,152.45)
 		var z := f(-1.39,1.39)
@@ -684,9 +724,9 @@ func _strand() -> void:
 	plats(O)
 	former["hall"] = _hall()
 	_backbotten()
-	_vatten(Vector3(120,330.12,307),Vector2(67.6,3.0))
+	_vatten(0)
 	for sida: int in [-1,1]:
-		_vatten(Vector3(120+sida*33.8,308.12,307),Vector2(44,3.02),true)
+		_vatten(sida)
 		for i in 112:
 			var x := 87.9+i*0.577+f(-0.10,0.10)
 			if x>108.4 and x<111.6: continue

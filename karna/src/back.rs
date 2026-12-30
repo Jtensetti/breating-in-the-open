@@ -1,6 +1,6 @@
 //! Kite's End. Varje sten finns en gång i världens rad. Ett grepp flyttar
 //! just den stenen. Ingen av åtgärderna skapar föremål i en väska.
-use crate::{DT, Vec3, vec2, vec3};
+use crate::{DT, Vec2, Vec3, vec2, vec3};
 use serde::{Deserialize, Serialize};
 
 pub const AXEL: Vec3 = Vec3::new(115., 332.9, 297.);
@@ -218,14 +218,62 @@ fn pendel(fart: &mut f32, v: f32, massa: f32, vind: f32, hinder: impl Fn(Vec3) -
     (ny, None)
 }
 
+const EYE: Vec2 = Vec2::new(120., 307.);
+
 pub fn i_backen(p: Vec3) -> bool {
-    (p.z - 307.).abs() <= 1.5 && (328.5..332.).contains(&p.y)
-        && vec2(p.x - 120., p.z - 300.).length_squared() <= 34. * 34.
+    let (x, z, y, radius) = crate::varld::OAR[0];
+    (p.z - EYE.y).abs() <= 1.5 && (y - 1.5..y + 2.).contains(&p.y)
+        && vec2(p.x - x, p.z - z).length_squared() <= radius * radius
+}
+
+/// An upwelling divides at the eye, then accelerates towards each curved lip.
+/// This is the water's velocity. The controller handles ice, depth and support.
+/// The clapper and Pibble's shoreline stones do not operate a sluice.
+pub fn brook_current(p: Vec3) -> Vec2 {
+    if !i_backen(p) {
+        return Vec2::ZERO;
+    }
+    let (_, z, _, radius) = crate::varld::OAR[0];
+    let edge = (radius * radius - (p.z - z).powi(2)).sqrt();
+    let x = p.x - EYE.x;
+    let run = ((x.abs() - 27.) / (edge - 27.)).clamp(0., 1.);
+    let speed = (0.78 + 0.37 * run) * (x / 0.65).clamp(-1., 1.);
+    vec2(speed, 0.)
 }
 
 #[cfg(test)]
 mod prov {
     use super::*;
+    #[test]
+    fn both_arms_run_from_the_eye_to_the_curved_island_edge() {
+        let (x, z, y, radius) = crate::varld::OAR[0];
+        let eye = vec3(EYE.x, y + 0.12, EYE.y);
+        assert_eq!(brook_current(eye), Vec2::ZERO);
+        for off in [Vec3::Y * 20., -Vec3::Y * 330., Vec3::Z * 1.51, -Vec3::Z * 1.51] {
+            assert_eq!(brook_current(eye + off), Vec2::ZERO);
+        }
+        // Every cross-section used by the water sheet and both curtains.
+        for row in 0..=24 {
+            let bank = EYE.y - 1.5 + row as f32 * 0.125;
+            let end = (radius * radius - (bank - z).powi(2)).sqrt();
+            for side in [-1., 1.] {
+                let at = |d: f32| vec3(x + d * side, y + 0.12, bank);
+                let mut previous = 0.;
+                for i in 1..=200 {
+                    let p = at((end - 0.001) * i as f32 / 200.);
+                    let v = brook_current(p);
+                    assert_eq!(v.y, 0.);
+                    assert!(side * v.x > 0. && side * v.x >= previous);
+                    assert_eq!(crate::varld::o_hojd(p), Some(y));
+                    previous = side * v.x;
+                }
+                assert!((previous - 1.15).abs() < 0.001);
+                assert_eq!(brook_current(at(end + 0.001)), Vec2::ZERO);
+                assert!(crate::varld::o_hojd(at(end + 0.001)).is_none());
+            }
+        }
+    }
+
     fn kor(s: &mut Strand, n: usize, t: f64) {
         for i in 0..n { s.steg(t + i as f64 * DT as f64, |_| false); }
     }

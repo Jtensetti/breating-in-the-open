@@ -82,4 +82,6 @@ func _ready() -> void:
 	fish.setup({"waterlines":[]})
 	check(fish._runs.is_empty(),"Old courses retained")
 	print("River shoal: %d checks, %d failures" % [checks,failures])
+	await Ljud.stoppa()
+	await get_tree().create_timer(0.4).timeout
 	get_tree().quit(1 if failures else 0)
