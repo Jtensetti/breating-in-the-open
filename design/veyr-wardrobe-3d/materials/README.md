@@ -4,6 +4,8 @@
 
 ## What ships in this checkpoint
 
+Visual revision 2 adds broader grain and stronger material-specific microstructure after the first offline group review. It retains the same physical-response coefficients and source binding identities. This remains a material pass, not a reconstruction of high-detail geometry.
+
 - 21 parameters/presets (neutral fallback, skin, Foxfolk/Bearfolk variants of one shared fur map, hair, feather, scale, wool, linen, canvas, silk, leather, metal, ceramic, wood, rubber, eyes, membrane, glass, emissive, composite). These are artistic normalized first-pass values, not measured physical constants.
 - 13 original deterministic 256×256 repeatable data maps. RG = tangent normal XY, B = roughness modulation, A = dye modulation; alpha is data, **not transparency**. No third-party textures. Full RGBA8 mip chains would occupy approximately 4.33 MiB before driver overhead/compression. Import as **linear, channel-packed, repeat/mipmapped data**, no sRGB transform, premultiply or alpha-border fix; do not strip alpha. Engine import configuration must be checked on the actual target renderer. External diagnostic loader uses raw PNG and generates mipmaps.
 - One shared opaque shader, discrete UV repeat scales from glTF triangle-area/UV-area ratio, and three shading tiers. Close samples tangent normal + colour/roughness, mid omits normal detail, far/unknown UV skips the detail sample. UV charts were not reauthored, so grain scale/orientation can still be uneven. Material caches share ShaderMaterial/texture resources between actors; individual surface state is stored in geometry-instance uniforms. State is quantized to 8 bits and sent only on change.

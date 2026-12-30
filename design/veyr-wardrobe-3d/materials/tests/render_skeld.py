@@ -25,7 +25,7 @@ def material(original, family, repeats):
     original_color=tuple(input.default_value)
     img=images.get(p['map'])
     if img is None:
-        img=bpy.data.images.load(str(library/'maps'/f"{p['map']}.png"),check_existing=True);img.colorspace_settings.name='Non-Color';images[p['map']]=img
+        img=bpy.data.images.load(str(library/'maps'/f"{p['map']}.png"),check_existing=True);img.colorspace_settings.name='Non-Color';img.alpha_mode='CHANNEL_PACKED';images[p['map']]=img
     uv=nd.new('ShaderNodeTexCoord');mul=nd.new('ShaderNodeVectorMath');mul.operation='SCALE';mul.inputs['Scale'].default_value=repeats;lk.new(uv.outputs['UV'],mul.inputs[0])
     tex=nd.new('ShaderNodeTexImage');tex.image=img;tex.extension='REPEAT';lk.new(mul.outputs['Vector'],tex.inputs['Vector'])
     mf=nd.new('ShaderNodeMath');mf.operation='MULTIPLY_ADD';mf.inputs[1].default_value=2*p['dye_variation'];mf.inputs[2].default_value=1-p['dye_variation'];lk.new(tex.outputs['Alpha'],mf.inputs[0])
@@ -68,4 +68,10 @@ target=Vector((2.30,-.04,1.11));cam.rotation_euler=(target-cam.location).to_trac
 cam.data.lens=53
 sc.render.resolution_x=1440;sc.render.resolution_y=1024
 sc.render.filepath=str(output.with_name('Veyr-Material-Closeup.png'))
+bpy.ops.render.render(write_still=True)
+cam.location=(1.68,-2.62,1.49)
+target=Vector((1.64,-.83,1.48));cam.rotation_euler=(target-cam.location).to_track_quat('-Z','Y').to_euler()
+cam.data.lens=62
+sc.render.resolution_x=1024;sc.render.resolution_y=1024
+sc.render.filepath=str(output.with_name('Veyr-Foxfolk-Material-Detail.png'))
 bpy.ops.render.render(write_still=True)

@@ -13,21 +13,21 @@ HERE=Path(__file__).resolve().parent
 # char susceptibility, corrosion susceptibility, flexibility, relative damping, foley, tile size (m)
 SPECS={
  "neutral": ("neutral",.66,0,.0,.0,0,0,0,0,0,.0,.5,"muted",.12),
- "skin": ("skin",.62,0,.13,.04,.12,.65,.16,.12,0,.0,.5,"soft",.10),
- "fur_fox": ("fur",.88,0,.48,.13,.72,.24,.8,.77,0,.78,.62,"fur",.075),
- "fur_bear": ("fur",.92,0,.58,.15,.82,.18,.9,.82,0,.57,.72,"fur",.12),
- "hair": ("hair",.59,0,.38,.09,.58,.48,.72,.76,0,.86,.48,"hair",.10),
- "feather": ("feather",.71,0,.36,.10,.25,.57,.57,.75,0,.65,.47,"feather",.11),
- "scale": ("scale",.48,0,.34,.08,.08,.7,.41,.13,0,.05,.62,"soft",.07),
- "wool": ("wool",.89,0,.44,.12,.88,.18,.93,.8,0,.72,.75,"cloth",.075),
- "linen": ("weave",.84,0,.34,.10,.7,.27,.68,.85,0,.78,.56,"cloth",.08),
- "canvas": ("weave",.83,0,.43,.12,.72,.22,.74,.87,0,.37,.8,"cloth",.10),
- "silk": ("silk",.42,0,.18,.05,.42,.55,.42,.71,0,.93,.33,"cloth",.10),
- "leather": ("leather",.65,0,.4,.12,.32,.6,.48,.63,0,.34,.78,"leather",.12),
- "metal": ("metal",.36,.70,.2,.08,0,.82,.53,0,.7,.0,.12,"metal",.16),
- "ceramic": ("ceramic",.45,0,.15,.06,.02,.72,.48,0,0,.0,.38,"hard",.15),
- "wood": ("wood",.78,0,.33,.13,.5,.25,.63,.95,0,.06,.65,"wood",.16),
- "rubber": ("leather",.74,0,.18,.04,.04,.57,.38,.6,0,.25,.85,"soft",.12),
+ "skin": ("skin",.62,0,.20,.10,.12,.65,.16,.12,0,.0,.5,"soft",.10),
+ "fur_fox": ("fur",.88,0,.72,.29,.72,.24,.8,.77,0,.78,.62,"fur",.075),
+ "fur_bear": ("fur",.92,0,.78,.32,.82,.18,.9,.82,0,.57,.72,"fur",.12),
+ "hair": ("hair",.59,0,.62,.25,.58,.48,.72,.76,0,.86,.48,"hair",.10),
+ "feather": ("feather",.71,0,.56,.25,.25,.57,.57,.75,0,.65,.47,"feather",.11),
+ "scale": ("scale",.48,0,.52,.21,.08,.7,.41,.13,0,.05,.62,"soft",.07),
+ "wool": ("wool",.89,0,.66,.29,.88,.18,.93,.8,0,.72,.75,"cloth",.075),
+ "linen": ("weave",.84,0,.52,.24,.7,.27,.68,.85,0,.78,.56,"cloth",.08),
+ "canvas": ("weave",.83,0,.64,.29,.72,.22,.74,.87,0,.37,.8,"cloth",.10),
+ "silk": ("silk",.42,0,.30,.13,.42,.55,.42,.71,0,.93,.33,"cloth",.10),
+ "leather": ("leather",.65,0,.63,.28,.32,.6,.48,.63,0,.34,.78,"leather",.12),
+ "metal": ("metal",.36,.70,.38,.19,0,.82,.53,0,.7,.0,.12,"metal",.16),
+ "ceramic": ("ceramic",.45,0,.26,.13,.02,.72,.48,0,0,.0,.38,"hard",.15),
+ "wood": ("wood",.78,0,.48,.28,.5,.25,.63,.95,0,.06,.65,"wood",.16),
+ "rubber": ("leather",.74,0,.33,.13,.04,.57,.38,.6,0,.25,.85,"soft",.12),
  "eye": ("neutral",.28,0,0,0,0,.55,.05,0,0,0,.5,"soft",.05),
  "membrane": ("neutral",.41,0,0,0,.05,.68,.46,.31,0,.8,.36,"membrane",.10),
  "glass": ("neutral",.22,0,0,0,0,.7,.65,0,0,0,.25,"hard",.1),
@@ -49,16 +49,17 @@ def maps():
  for i,name in enumerate(sorted(set(v[0] for v in SPECS.values()))):
   rng=np.random.default_rng(20261230+i)
   p=periodic_noise(rng,n,(.11,.11)); q=periodic_noise(rng,n,(.025,.025)); fine=periodic_noise(rng,n,(.24,.24))
-  streak=periodic_noise(rng,n,(.21,.016))
+  streak=periodic_noise(rng,n,(.21,.016)); macro=periodic_noise(rng,n,(.012,.012))
+  bands=periodic_noise(rng,n,(.055,.009))
   if name=="neutral": h=np.zeros_like(p)
-  elif name=="fur": h=.55*streak+.18*p+.10*fine+.25*np.sin(xx*43+q*.5)
-  elif name=="hair": h=.7*streak+.18*np.sin(xx*68+q*.3)+.09*fine
-  elif name=="feather": h=.48*np.sin(xx*40+yy*6+q*.5)+.28*np.sin(xx*40-yy*6)+.14*streak
-  elif name=="weave": h=.55*np.sin(xx*32)*np.cos(yy*32)+.28*np.sin(xx*32+yy*32)+.14*fine
-  elif name=="wool": h=.62*np.sin(xx*22+q*.3)*np.cos(yy*22)+.42*p+.22*fine
+  elif name=="fur": h=.47*streak+.17*p+.10*fine+.24*np.sin(xx*43+q*.5)+.46*bands+.28*np.sin(xx*11+.45*q)
+  elif name=="hair": h=.58*streak+.18*np.sin(xx*68+q*.3)+.09*fine+.36*bands
+  elif name=="feather": h=.44*np.sin(xx*40+yy*6+q*.5)+.28*np.sin(xx*40-yy*6)+.14*streak+.38*bands
+  elif name=="weave": h=.55*np.sin(xx*24)*np.cos(yy*24)+.28*np.sin(xx*24+yy*24)+.14*fine+.35*q
+  elif name=="wool": h=.62*np.sin(xx*17+q*.3)*np.cos(yy*17)+.42*p+.22*fine+.33*q
   elif name=="silk": h=.21*np.sin(xx*55+yy*12)+.12*streak+.06*fine
   elif name=="scale": h=.55*np.cos(xx*13+1.6*np.cos(yy*10))+.4*np.cos(yy*20)+.13*p
-  elif name=="leather": h=.58*np.tanh(1.7*p)+.24*q+.16*fine
+  elif name=="leather": h=.58*np.tanh(1.7*p)+.30*q+.16*fine+.26*macro
   elif name=="metal": h=.45*periodic_noise(rng,n,(.12,.009))+.10*fine+.12*q
   elif name=="wood": h=.48*np.sin(xx*9+1.6*q+.3*np.sin(yy*3))+.28*streak+.11*fine
   elif name=="skin": h=.21*p+.10*fine+.12*q
@@ -67,7 +68,7 @@ def maps():
   dx=(np.roll(h,-1,1)-np.roll(h,1,1))*.42; dy=(np.roll(h,-1,0)-np.roll(h,1,0))*.42
   norm=np.sqrt(1+dx*dx+dy*dy)
   # Linear data: RG tangent normal, B roughness perturbation, A dye modulation.
-  arr=np.stack([.5-.5*dx/norm,.5+.5*dy/norm,np.clip(.5+.18*h,0,1),np.clip(.5+.20*h+.035*q,0,1)],-1)
+  arr=np.stack([.5-.5*dx/norm,.5+.5*dy/norm,np.clip(.5+.23*h+.07*q,0,1),np.clip(.5+.20*h+.12*q+.09*macro,0,1)],-1)
   if name=="neutral": arr[:]=.5
   Image.fromarray(np.uint8(np.round(arr*255)),"RGBA").save(HERE/"maps"/(name+".png"),optimize=True)
 def load_glb(path):
@@ -173,6 +174,8 @@ def bindings(root):
    tiers[tier]+=1
  assert tiers['close']==213
  assert used=={(k,key) for k,v in overrides.items() for key in v['surfaces']}, 'Unused or stale source-reviewed overrides'
+ for stale in (HERE/'bindings').glob('*.json'):
+  if re.fullmatch(r'(?:close|40m|120m)-[0-9SV]',stale.stem) and stale.stem not in groups: stale.unlink()
  for k,entries in groups.items(): dump(HERE/'bindings'/f'{k}.json',{'schema':1,'tier':k.split('-')[0],'assets':entries})
  dump(HERE/'evidence'/'review-queue.json',queue)
  dump(HERE/'evidence'/'binding-audit.json',{'tiers':dict(tiers),'surface_policies':dict(stats),'families':dict(family_count),'review':dict(review),'source':'actual GLB byte hashes; name/primitive semantic heuristic; not individually art approved'})
