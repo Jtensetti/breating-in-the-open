@@ -82,16 +82,23 @@ def review(code,sheet=True):
     if not sheet:return
     for o in list(sc.objects):bpy.data.objects.remove(o,do_unlink=True)
     snap.append(snap[-2]);snap.append(snap[-3]);count=len(snap)
+    spacing=1.83 if code=="V212" else 1.25
     for i,(snapshot,angle) in enumerate(zip(snap,[-18,-55,75,-18,0,20,90,180])):
-        m=Matrix.Translation(((i-(count-1)/2)*1.25,0,0))@Matrix.Rotation(radians(angle),4,'Z')
+        m=Matrix.Translation(((i-(count-1)/2)*spacing,0,0))@Matrix.Rotation(radians(angle),4,'Z')
         for data,world in snapshot:
             o=bpy.data.objects.new('Review',data);sc.collection.objects.link(o);o.matrix_world=m@world
-    setup(2400,600,count*1.25,.95,.045,12);sc.cycles.samples=6;sc.cycles.max_bounces=2
+    if code=="V212":
+        setup(2832,448,count*spacing,.95,.045,16)
+        sc.cycles.samples=3
+    else:
+        setup(2400,600,count*spacing,.95,.045,12)
+        sc.cycles.samples=6
+    sc.cycles.max_bounces=2
     if code=='V112':
         from form import _material
         # The final action sample has both feet on the rise. Show the top at
         # 207.68mm and the isolated step footprint, not an asserted world prop.
-        i=5;angle=20;tr=Matrix.Translation(((i-(count-1)/2)*1.25,0,0))@Matrix.Rotation(radians(angle),4,'Z')
+        i=5;angle=20;tr=Matrix.Translation(((i-(count-1)/2)*spacing,0,0))@Matrix.Rotation(radians(angle),4,'Z')
         bpy.ops.mesh.primitive_cube_add(size=1,location=tr@V((0,-.31,.1025)))
         block=bpy.context.object;block.rotation_euler.z=radians(angle);block.scale=(.61,.52,.205);block.data.materials.append(_material('8f8683'))
     render(dest/(code+'.png'))

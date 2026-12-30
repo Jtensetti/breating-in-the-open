@@ -2,13 +2,23 @@
   "id": "V212",
   "stage": "engine",
   "passed": true,
-  "asset_sha256": "c80f30d7351e241add436fd94c05bc383fd968ec88b4e0032e0d03d4699c04d8",
+  "asset_sha256": "2e82f7dacc58341cd20ab7ab5cece96a8081b6b1365d7343ac48cbe5b27299f5",
   "evidence": {
     "smoke": "V212.glb  43 bones  41 meshes  action_V212_saddle 73°, idle-loop 4° loop, run-loop 28° loop, turn 90°, walk-loop 24° loop",
     "version": "Godot 4.8 headless",
     "validator": "src/validate_rig.py",
     "evidence": "rigs/V212.json",
     "sampled_playback": "poses/V212-godot.json",
-    "scope": "GLB import, skin deformation validation and actual sampled joint playback plus V112 transparent material alpha. No GPU benchmark or runtime cloth solver."
+    "wind": {
+      "chain": [
+        "beads.L",
+        "drop.L"
+      ],
+      "clip_samples": 5,
+      "dry_deg": 8.38,
+      "id": "V212",
+      "wet_deg": 5.028
+    },
+    "scope": "Skinning, joint playback, free bead response and clip ownership in isolation. No client integration or GPU benchmark."
   }
 }

@@ -2,9 +2,9 @@
   "id": "V212",
   "stage": "cloth",
   "passed": true,
-  "asset_sha256": "c80f30d7351e241add436fd94c05bc383fd968ec88b4e0032e0d03d4699c04d8",
+  "asset_sha256": "2e82f7dacc58341cd20ab7ab5cece96a8081b6b1365d7343ac48cbe5b27299f5",
   "evidence": {
-    "motion": "Baked damped hinge response (120-Hz semi-implicit integration), dominant thigh follow plus independently weighted panels and pendulum bead chains.",
+    "motion": "The two pendant chains and the coat panels use the original damped, baked response at 30 Hz.",
     "pairs": [
       "turquoise drops / Raised collar",
       "turquoise drops / shoulder",
@@ -21,6 +21,6 @@
     "intersection_samples": 0,
     "measurements": "poses/V212.json",
     "notes": "nave-variants-motion.md",
-    "scope": "Named triangle surface overlaps only, not global mesh self-collision. No live cloth simulation or game client integration."
+    "scope": "Selected surface pairs and six outward thigh rays per leg. No mount, live cloth or global self-collision test."
   }
 }

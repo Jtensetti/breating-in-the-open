@@ -2,45 +2,45 @@
   "id": "V212",
   "stage": "animation",
   "passed": true,
-  "asset_sha256": "c80f30d7351e241add436fd94c05bc383fd968ec88b4e0032e0d03d4699c04d8",
+  "asset_sha256": "2e82f7dacc58341cd20ab7ab5cece96a8081b6b1365d7343ac48cbe5b27299f5",
   "evidence": {
     "clips": {
       "idle-loop": {
         "seconds": 2.4,
-        "deform_m": 0.0615,
+        "deform_m": 0.0476,
         "shift_m": 0.0537
       },
       "walk-loop": {
         "seconds": 1.0,
-        "deform_m": 0.2583,
-        "shift_m": 0.2677
+        "deform_m": 0.2577,
+        "shift_m": 0.268
       },
       "run-loop": {
         "seconds": 0.667,
-        "deform_m": 0.3965,
-        "shift_m": 0.3667
+        "deform_m": 0.3726,
+        "shift_m": 0.3618
       },
       "turn": {
         "seconds": 1.2,
-        "deform_m": 0.3687,
-        "shift_m": 0.8541,
+        "deform_m": 0.3376,
+        "shift_m": 0.8502,
         "yaw_deg": 90.0
       },
       "action_V212_saddle": {
         "seconds": 2.133,
-        "deform_m": 0.8062,
-        "shift_m": 0.9516
+        "deform_m": 0.7868,
+        "shift_m": 0.9524
       }
     },
     "action": "action_V212_saddle",
     "action_ranges": {
       "left_sole_mm": [
-        -0.058,
-        -0.054
+        0.006,
+        0.01
       ],
       "right_sole_mm": [
-        -0.506,
-        -0.502
+        0.006,
+        0.01
       ],
       "head_yaw_deg": [
         -56.963,
@@ -51,7 +51,7 @@
         6
       ],
       "left_bead_min_gap_mm": [
-        31.926,
+        31.48,
         74.059
       ],
       "right_thigh_rays_covered": [
@@ -66,25 +66,26 @@
     "samples": 227,
     "lowest_sole_m": {
       "idle-loop": [
-        -0.000502,
-        -0.000502
+        1e-05,
+        1e-05
       ],
       "walk-loop": [
-        -0.000502,
-        -5.4e-05
+        1e-05,
+        1e-05
       ],
       "run-loop": [
-        -0.000502,
-        -5.4e-05
+        1e-05,
+        1e-05
       ],
       "turn": [
-        -0.000502,
-        -5.4e-05
+        1e-05,
+        1e-05
       ],
       "action_V212_saddle": [
-        -0.000506,
-        -0.000502
+        6e-06,
+        1e-05
       ]
-    }
+    },
+    "scope": "Baked movement. The previous and current 43-joint animation channels agree to within 1.5e-7 per component after accounting for equivalent quaternion signs."
   }
 }

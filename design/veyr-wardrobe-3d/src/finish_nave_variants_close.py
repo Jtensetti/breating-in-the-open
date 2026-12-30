@@ -27,13 +27,12 @@ class Variant(Fox):
         self.unit,self.stance,self.hipx,self.knee,self.hip,self.waist,self.chest,self.neck,self.head,a,b,c,self.verb=FIT[id]
         bpy.ops.wm.open_mainfile(filepath=str(ROOT/'blend'/(id+'.blend')),load_ui=False,use_scripts=False)
         self.root=bpy.data.objects[id];self.parts=list(self.root.children)
-        # Preserve panel topology, alpha/material boundaries and original facing silhouette.
-        for ob in self.parts:
-            name=ob.name
-            # Use section-specific targets rather than blanket decimation.
-            # Keep facial apertures, alpha seams, layered panels and joint-ring
-            # correspondence. Reduce dense embroidery islands and repeated wraps.
-            if self.doc:
+        if id == 'V212':
+            from winter_rider import recut
+            recut(self.parts)
+        else:
+            for ob in self.parts:
+                name=ob.name
                 if name in ('Carved mask','Nape and speckled head'):ratio=.10
                 elif name in ('Mask seat','Azure sockets','Red sweep'):ratio=.19
                 elif name.endswith(('turquoise waistcoat','turquoise shoulder')):ratio=.29
@@ -46,20 +45,9 @@ class Variant(Fox):
                 elif name=='Hood point':ratio=.24
                 elif name.endswith(('hand','trouser','gauntlet')) or name=='Seat':ratio=.5
                 else:ratio=.24
-            else:
-                if name.endswith('saddle skirt'):ratio=.33
-                elif name.endswith('leg wraps'):ratio=.21
-                elif name.endswith(('gold scrolls','sleeve braid','fur tips')) or name in ('Gold tree','Breast embroidery'):ratio=.10
-                elif name.endswith('turquoise drops'):ratio=.26
-                elif name=='Raised collar':ratio=.48
-                elif name in ('Diagonal closure','Back tab'):ratio=.30
-                elif name in ('Nape','Night crown','Freckles','Face lining','Porcelain','Brow ridges','Embroidered cap','Fur brim') or 'lens' in name or 'ear' in name:ratio=.25
-                elif name.endswith(('boot','hand')):ratio=.48
-                elif name=='Crimson doublet':ratio=1
-                else:ratio=.5
-            if ratio<1:
-                bpy.context.view_layer.objects.active=ob;mod=ob.modifiers.new('Close mesh reduction','DECIMATE');mod.ratio=ratio
-                bpy.ops.object.modifier_apply(modifier=mod.name);ob.data.validate();ob.data.update()
+                if ratio<1:
+                    bpy.context.view_layer.objects.active=ob;mod=ob.modifiers.new('Close mesh reduction','DECIMATE');mod.ratio=ratio
+                    bpy.ops.object.modifier_apply(modifier=mod.name);ob.data.validate();ob.data.update()
         arm=bpy.data.armatures.new('Dry Nave variant');self.rig=bpy.data.objects.new('Dry Nave variant',arm)
         self.root.users_collection[0].objects.link(self.rig);self.rig.parent=self.root;self.rig['motion_owner']='baked'
         bpy.context.view_layer.objects.active=self.rig;bpy.ops.object.mode_set(mode='EDIT');self.points={}
