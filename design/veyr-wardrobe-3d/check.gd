@@ -9,7 +9,7 @@ var failures := 0
 
 func _initialize() -> void:
     var args := OS.get_cmdline_user_args()
-    if args.size() != 1:
+    if args.size() < 1:
         printerr("Usage: godot --headless --script check.gd -- /absolute/path/to/studio")
         quit(2)
         return
@@ -26,6 +26,16 @@ func _initialize() -> void:
         quit(2)
         return
     # Headless scripts can otherwise receive editor-only ImporterMeshInstance3D nodes.
+    if args.size() > 1:
+        var subset: Array = []
+        for record in records:
+            if record is Dictionary and record.get("code") in args.slice(1):
+                subset.append(record)
+        if subset.size() != args.size()-1:
+            printerr("Missing or repeated plate in selection")
+            quit(2)
+            return
+        records = subset
     var converter := GLTFDocumentExtensionConvertImporterMesh.new()
     GLTFDocument.register_gltf_document_extension(converter)
     var seen := {}

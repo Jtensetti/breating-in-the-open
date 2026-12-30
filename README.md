@@ -10,7 +10,7 @@ Ett MMORPG i en öppen värld utan fast övre gräns för antalet spelare. Du an
 
 **[Veyr wardrobe atlas](design/veyr-wardrobe/README.md)** · [213 illustrated character sheets](design/veyr-wardrobe/index.md) · [Faction recognition study](design/veyr-wardrobe/recognition.md)
 
-**[Eight Blender character studies](design/veyr-wardrobe-3d/README.md)** · [Cast at one scale](design/veyr-wardrobe-3d/renders/collection.jpg) · [GLB exports](design/veyr-wardrobe-3d/glb/)
+**[Blender wardrobe production](design/veyr-wardrobe-3d/production/index.md)** · [Original eight studies](design/veyr-wardrobe-3d/README.md) · [Cast at one scale](design/veyr-wardrobe-3d/renders/collection.jpg) · [GLB exports](design/veyr-wardrobe-3d/glb/)
 
 ## En kväll i Veyr
 

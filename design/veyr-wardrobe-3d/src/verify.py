@@ -12,7 +12,7 @@ import bpy
 
 
 STUDIO = Path(__file__).resolve().parents[1]
-CODES = {"V108", "V110", "V207", "V214", "V303", "V304", "142", "V405"}
+CODES = {r["id"] for r in json.loads((STUDIO/"production"/"plates.json").read_text(encoding="utf-8"))}
 
 
 def require(condition, message):
@@ -97,8 +97,12 @@ def verify(record):
 
 def main():
     records = json.loads((STUDIO / "catalog.json").read_text(encoding="utf-8"))
-    require(len(records) == len(CODES) and {r["code"] for r in records} == CODES,
-            "The catalogue must contain exactly one entry for each of the eight models")
+    available={r["code"] for r in records}
+    require(available and available<=CODES and len(records)==len(available), "Invalid catalogue IDs")
+    if "--" in sys.argv:
+        selected=set(sys.argv[sys.argv.index("--")+1:])
+        require(selected and selected<=available, "Unregistered selection")
+        records=[r for r in records if r["code"] in selected]
     failures = []
     for record in records:
         try:
@@ -107,7 +111,7 @@ def main():
             failures.append(record["code"])
             print(f"FAIL {record['code']} | {exc}", file=sys.stderr, flush=True)
     require(not failures, f"Failed models {failures}")
-    print(f"Verified all {len(records)} Blender files.", flush=True)
+    print(f"Verified {len(records)} Blender files.", flush=True)
 
 
 if __name__ == "__main__":

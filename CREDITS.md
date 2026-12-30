@@ -49,3 +49,5 @@ The 213 [character turnarounds](design/veyr-wardrobe/README.md) were generated f
 ## Veyr character models
 
 The [eight character studies](design/veyr-wardrobe-3d/README.md) interpret eight original plates from the wardrobe atlas. The mesh geometry, materials and display case were authored with AI assistance using Blender 4.3.2 and the included Python sources. All nine previews are Blender renders. The eight GLB exports were checked in Godot 4.8. No third-party character meshes, textures or reference photographs are embedded. The models are design studies outside the playable client.
+
+The [production register](design/veyr-wardrobe-3d/production/index.md) extends the same collection with individual Blender models, mesh scripts, rendered sheets and Godot-tested GLBs. These are AI-assisted originals based on the Veyr wardrobe drawings. The register distinguishes static studies from characters tested in motion.

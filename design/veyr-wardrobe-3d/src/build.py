@@ -8,14 +8,13 @@ DIR=SRC.parent
 WORK=DIR.parent/'work'
 sys.path.insert(0,str(SRC))
 import form
-names={'V110':'The Lift Mechanic','V108':'The Cold Store by the Harbour','V207':'The Dust Rider',
-       'V214':'The Wind Reader','V303':'The Basket Dancer','V304':'The Candle Maker',
-       '142':'Bells of Remembrance','V405':'The Copper Heiress'}
+names={r['id']:r['title'] for r in json.loads(
+    (DIR/'production'/'plates.json').read_text(encoding='utf-8'))}
 
 
 def model(code):
     form.reset()
-    script=code.lower() if code.startswith('V') else 'm'+code
+    script=code.lower() if code[0].isalpha() else 'm'+code
     importlib.import_module(script).build()
     name=code+' · '+names[code]
     group=bpy.data.collections.new(name)

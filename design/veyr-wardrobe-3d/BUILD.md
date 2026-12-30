@@ -1,6 +1,6 @@
 # Working with the figure studies
 
-[Eight figures](README.md) · [Catalogue](catalog.json) · [Atlas](../veyr-wardrobe/README.md)
+[Original eight](README.md) · [Production register](production/index.md) · [Catalogue](catalog.json) · [Atlas](../veyr-wardrobe/README.md)
 
 ## Opening the files
 
@@ -11,14 +11,14 @@
 
 ## Rebuild
 
-The original build used Blender 4.3.2 with its glTF exporter, Python 3 and Godot 4.8. Run these commands in this directory.
+The original build used Blender 4.3.2 with its glTF exporter, Python 3 and Godot 4.8. Run these commands in this directory. They rebuild the original eight. For all other IDs, follow the [batch procedure](production/README.md).
 
 ```sh
 for plate in V108 V110 V207 V214 V303 V304 142 V405
 do
   blender -b --factory-startup --python-exit-code 1 -P src/build.py -- "$plate" final || exit 1
 done
-python3 src/catalogue.py
+python3 src/catalogue.py V108 V110 V207 V214 V303 V304 142 V405
 blender -b --factory-startup --python-exit-code 1 -P src/gallery.py -- final
 ```
 
@@ -41,6 +41,6 @@ godot --headless --script "$PWD/check.gd" -- "$PWD"
 
 The Blender check reopens every individual file. It checks editable sections, dependencies, triangle counts, the ground plane, height and camera framing. The gallery check resolves all eight collections and compares their geometry counts. Godot loads each GLB with `GLTFDocument`, instantiates it and checks section names, materials, surface assignments, triangle counts, height, ground contact and absence of animation.
 
-The test run covered **8 figures, 165 mesh sections and 965,056 triangles**. Section and material counts are per asset. The mesh section count does not predict draw calls. The Godot check runs headless and does not measure frame rate, transparency sorting or cloth behaviour.
+The original test run covered **8 figures, 165 mesh sections and 965,056 triangles**. Section and material counts are per asset. The mesh section count does not predict draw calls. The Godot check runs headless and does not measure frame rate, transparency sorting or cloth behaviour.
 
 Geometry and material work was authored with AI assistance in Blender for this project. The scripts use the [form library](src/form.py) for surfaces and sweeps. [court.py](src/court.py) supplies portrait, hand and ornament modelling for the two Merefolk studies. Source and image credits are in [CREDITS.md](../../CREDITS.md).

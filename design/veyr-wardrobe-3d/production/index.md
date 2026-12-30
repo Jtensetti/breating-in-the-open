@@ -1,0 +1,33 @@
+# Production register
+
+**12 of 213** base models verified · **0** passed all motion and engine checks
+
+[Procedure](README.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
+
+| Faction | Verified bases | Total plates | Finished |
+| --- | ---: | ---: | ---: |
+| Skeld Watch | 3 | 56 | 0 |
+| Stormkin | 3 | 51 | 0 |
+| Hearthbound | 3 | 53 | 0 |
+| Merefolk | 3 | 53 | 0 |
+
+## Next group
+
+[211 · The Line Master](../../veyr-wardrobe/plates/211.md) · [221 · The Saddler](../../veyr-wardrobe/plates/221.md) · [231 · The Jam Maker](../../veyr-wardrobe/plates/231.md) · [241 · The Ferry Bailiff](../../veyr-wardrobe/plates/241.md)
+
+## Verified models
+
+| Design | People | Faction | Files | Triangles | Finished stages |
+| --- | --- | --- | --- | ---: | --- |
+| [141 · The Reed Cutter](../../veyr-wardrobe/plates/141.md) | Elves | Merefolk | [Blender](../blend/141.blend) · [GLB](../glb/141.glb) · [Views](../renders/141.png) | 91,390 | Base only |
+| [131 · The Harvest Dance](../../veyr-wardrobe/plates/131.md) | Elves | Hearthbound | [Blender](../blend/131.blend) · [GLB](../glb/131.glb) · [Views](../renders/131.png) | 119,460 | Base only |
+| [121 · The Dance in Oruun](../../veyr-wardrobe/plates/121.md) | Elves | Stormkin | [Blender](../blend/121.blend) · [GLB](../glb/121.glb) · [Views](../renders/121.png) | 115,364 | Base only |
+| [111 · The Pass Runner](../../veyr-wardrobe/plates/111.md) | Elves | Skeld Watch | [Blender](../blend/111.blend) · [GLB](../glb/111.glb) · [Views](../renders/111.png) | 118,714 | Base only |
+| [V405 · The Copper Heiress](../../veyr-wardrobe/plates/V405.md) | Hornfolk | Merefolk | [Blender](../blend/V405.blend) · [GLB](../glb/V405.glb) · [Views](../renders/V405.png) | 156,972 | Base only |
+| [142 · Bells of Remembrance](../../veyr-wardrobe/plates/142.md) | Elves | Merefolk | [Blender](../blend/142.blend) · [GLB](../glb/142.glb) · [Views](../renders/142.png) | 72,526 | Base only |
+| [V304 · The Candle Maker](../../veyr-wardrobe/plates/V304.md) | Shadowfolk | Hearthbound | [Blender](../blend/V304.blend) · [GLB](../glb/V304.glb) · [Views](../renders/V304.png) | 148,622 | Base only |
+| [V303 · The Basket Dancer](../../veyr-wardrobe/plates/V303.md) | Wingfolk | Hearthbound | [Blender](../blend/V303.blend) · [GLB](../glb/V303.glb) · [Views](../renders/V303.png) | 146,998 | Base only |
+| [V214 · The Wind Reader](../../veyr-wardrobe/plates/V214.md) | Birdfolk | Stormkin | [Blender](../blend/V214.blend) · [GLB](../glb/V214.glb) · [Views](../renders/V214.png) | 128,396 | Base only |
+| [V207 · The Dust Rider](../../veyr-wardrobe/plates/V207.md) | Foxfolk | Stormkin | [Blender](../blend/V207.blend) · [GLB](../glb/V207.glb) · [Views](../renders/V207.png) | 87,284 | Base only |
+| [V110 · The Lift Mechanic](../../veyr-wardrobe/plates/V110.md) | Knytlings | Skeld Watch | [Blender](../blend/V110.blend) · [GLB](../glb/V110.glb) · [Views](../renders/V110.png) | 107,260 | Base only |
+| [V108 · The Cold Store by the Harbour](../../veyr-wardrobe/plates/V108.md) | Bearfolk | Skeld Watch | [Blender](../blend/V108.blend) · [GLB](../glb/V108.glb) · [Views](../renders/V108.png) | 116,998 | Base only |

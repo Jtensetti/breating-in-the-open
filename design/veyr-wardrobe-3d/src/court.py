@@ -33,7 +33,7 @@ def tendril(fn,leaves,col,width=.0022,spread=.024):
     leaf(stem(.88),stem(1),spread*.2,col)
 
 
-def portrait(z,elf):
+def portrait(z,elf,beard=True):
     skin='8f5339' if elf else 'c76c49'
     bronze='723b2a' if elf else 'a44831'
     brows='574038' if elf else '311b1b'
@@ -62,7 +62,7 @@ def portrait(z,elf):
     fs.append(tuple(reversed(range(n))))
     mesh(vs,fs,skin)
     # Bridge, tip and nostrils
-    tip=-.147 if elf else -.132
+    tip=-.147 if elf and beard else -.132
     loft([(z+h,w,d,0,y) for h,w,d,y in [(.071,.006,.007,-.103),(.077,.015,.013,-.106),(.085,.019,.016,tip+.016),(.091,.018,.017,tip+.017),(.105,.012,.014,-.106),(.132,.011,.01,-.098),(.153,.016,.009,-.092)]],skin,24)
     for s in [-1,1]:
         ball(p(.012*s,-.113,.081),(.01,.012,.0085),skin,n=12,m=7)
@@ -115,6 +115,8 @@ def portrait(z,elf):
             points=[p(s*(.007+.084*f),-.087+.05*f**2,.206-.055*f**3),p(s*(.016+.089*f),-.044+.056*f**2,.241-.089*f**2),p(s*(.012+.085*f),.045,.249-.083*f**2),p(s*(.01+.058*f),.123,.192-.068*f**2),p(s*.012,.127,.097)]
             curve(points,[.013,.018,.021,.022,.009],hair if i%2 else strand if elf else hair,9,4)
             curve([Vector(a)+Vector((.008*s,-.005,.014)) for a in points],[.001,.002,.0028,.002,.001],sheen if i%3==0 else strand,5,4)
+        if elf and not beard:
+            continue
         if elf:
             curve([p(.09*s,-.022,.114),p(.087*s,-.04,.061),p(.055*s,-.082,.025),p(.015*s,-.095,.006)],[.008,.009,.012,.013],strand)
             curve([p(.002*s,-.113,.067),p(.022*s,-.112,.064),p(.039*s,-.102,.052),p(.051*s,-.092,.039)],[.003,.0074,.005,.0008],hair)
@@ -125,6 +127,7 @@ def portrait(z,elf):
                 curve(curl,[.013,.017,.012,.001],hair,10,5)
                 curve([Vector(a)+Vector((0,-.013,.001)) for a in curl],[.001,.002,.001,.0002],strand,5)
             curve([p(.072*s,-.066,.176),p(.087*s,-.051,.146),p(.082*s,-.059,.118),p(.091*s,-.046,.093),p(.083*s,-.041,.064)],[.017,.011,.006,.005,.0008],hair)
+    if elf and not beard:return skin
     if elf:
         for i in range(-5,6):
             f=i/5

@@ -1,26 +1,43 @@
-"""Refresh the machine-readable design catalogue after building all eight studies."""
+"""Merge freshly measured Blender assets without rebuilding earlier batches."""
 from pathlib import Path
 import json
+import sys
 
-root = Path(__file__).resolve().parents[1]
-cast = [
-    ('V108','Bearfolk','Skeld Watch','Skeld'),
-    ('V110','Knytlings','Skeld Watch','Skeld'),
-    ('V207','Foxfolk','Stormkin','Tavara'),
-    ('V214','Birdfolk','Stormkin','Tavara'),
-    ('V303','Wingfolk','Hearthbound','Kharoven'),
-    ('V304','Shadowfolk','Hearthbound','Kharoven'),
-    ('142','Elves','Merefolk','Merrowen'),
-    ('V405','Hornfolk','Merefolk','Merrowen'),
-]
+ROOT = Path(__file__).resolve().parents[1]
+PLATES = json.loads((ROOT/'production'/'plates.json').read_text(encoding='utf-8'))
+PLATE = {p['id']:p for p in PLATES}
+if len(PLATE)!=213 or len(PLATES)!=len(PLATE):
+    raise ValueError('Expected the 213 distinct IDs of the wardrobe atlas')
 
-records = []
-for code,people,faction,place in cast:
-    data = json.loads((root.parent/'work'/f'{code}.json').read_text(encoding='utf-8'))
-    assert data['code'] == code
-    module = code.lower() if code.startswith('V') else 'm'+code
-    records.append(dict(**data,people=people,faction=faction,region=place,
-                        reference=f'../veyr-wardrobe/plates/{code}.md',
-                        blender=f'blend/{code}.blend',glb=f'glb/{code}.glb',
-                        views=f'renders/{code}.png',source=f'src/{module}.py'))
-(root/'catalog.json').write_text(json.dumps(records,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+
+def record(code):
+    p=PLATE[code]
+    data=json.loads((ROOT.parent/'work'/f'{code}.json').read_text(encoding='utf-8'))
+    if data['code']!=code or data['title']!=p['title']:
+        raise ValueError('Wrong Blender build for '+code)
+    module=code.lower() if code[0].isalpha() else 'm'+code
+    result=dict(**data,people=p['people'],faction=p['faction'],region=p['region'],
+                reference='../veyr-wardrobe/'+p['page'],
+                blender=f'blend/{code}.blend',glb=f'glb/{code}.glb',
+                views=f'renders/{code}.png',source=f'src/{module}.py')
+    for key in ('blender','glb','views','source'):
+        if not (ROOT/result[key]).is_file():
+            raise FileNotFoundError(result[key])
+    return result
+
+
+def update(codes):
+    path=ROOT/'catalog.json'
+    rows=json.loads(path.read_text(encoding='utf-8')) if path.exists() else []
+    by_id={r['code']:r for r in rows}
+    if len(by_id)!=len(rows) or not set(by_id)<=set(PLATE):
+        raise ValueError('Unknown or repeated ID in existing catalogue')
+    for code in codes:
+        by_id[code]=record(code)
+    path.write_text(json.dumps(list(by_id.values()),ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+
+
+if __name__=='__main__':
+    codes=sys.argv[1:] or [c for c in PLATE if (ROOT.parent/'work'/f'{c}.json').is_file() and (ROOT/'blend'/f'{c}.blend').is_file()]
+    if not codes:raise SystemExit('Specify at least one newly built plate')
+    update(codes)

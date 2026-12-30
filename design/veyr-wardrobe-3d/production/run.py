@@ -1,0 +1,115 @@
+"""Publish checks and a deterministic work list for the wardrobe. No network access."""
+from pathlib import Path
+import hashlib, json, os, struct, subprocess, sys
+HERE=Path(__file__).resolve().parent
+ROOT=HERE.parent
+sys.path.insert(0,str(ROOT/'src'))
+from catalogue import PLATES,PLATE
+
+PHASES=('anatomy','geometry','rig','animation','cloth','engine')
+STATUS=HERE/'status.json'
+ORDER=sorted(PLATE,key=lambda c:(0,int(c[2]),int(c[0]),int(c[1])) if c.isdigit() else
+             (1 if c[0]=='S' else 2,int(c[2:]),int(c[1]),0))
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def read(path):
+    return json.loads(path.read_text(encoding='utf-8'))
+
+
+def run(cmd):
+    r=subprocess.run(cmd,cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+    if r.returncode:
+        print(r.stdout)
+        raise SystemExit(r.returncode)
+    lines=[x for x in r.stdout.splitlines() if x.startswith('PASS ')]
+    print(*lines,sep='\n')
+    return {x.split()[1]:x for x in lines}
+
+
+def validate(ids,records):
+    if not ids or len(ids)!=len(set(ids)) or not set(ids)<=set(records):
+        raise SystemExit('Specify unique IDs present in catalog.json')
+    for code in ids:
+        r=records[code]
+        if any(r[k]!=PLATE[code][k] for k in ('title','people','faction','region')):
+            raise ValueError('Identity mismatch for '+code)
+        for k in ('source','blender','glb','views'):
+            if not (ROOT/r[k]).is_file():raise FileNotFoundError(r[k])
+        data=(ROOT/r['views']).read_bytes()
+        if data[:8]!=b'\x89PNG\r\n\x1a\n' or struct.unpack('>II',data[16:24])!=(2120,840):
+            raise ValueError('Expected a rendered four-view PNG for '+code)
+    a=run([os.getenv('BLENDER','blender'),'-b','--factory-startup','--disable-autoexec',
+           '--python-exit-code','1','-P',str(ROOT/'src/verify.py'),'--',*ids])
+    b=run([os.getenv('GODOT','godot'),'--headless','--script',str(ROOT/'check.gd'),'--',str(ROOT),*ids])
+    if set(a)!=set(ids) or set(b)!=set(ids):raise ValueError('Incomplete tool results')
+    return {code:{'blender':a[code],'godot':b[code],
+                  'sha256':{k:digest(ROOT/records[code][k]) for k in ('source','blender','glb','views')}} for code in ids}
+
+
+def main():
+    args=sys.argv[1:]
+    command=args[0] if args else 'next'
+    old=read(STATUS) if STATUS.exists() else {}
+    records=read(ROOT/'catalog.json')
+    rec={r['code']:r for r in records}
+    if not set(rec)<=set(PLATE) or len(rec)!=len(records):raise ValueError('Catalogue ID mismatch')
+    bases=old.get('verified_bases',{})
+    finish=old.get('finishing',{})
+    if command=='verify':
+        ids=args[1:] or list(rec)
+        bases.update(validate(ids,rec))
+    elif command=='audit':
+        if set(bases)!=set(rec):raise SystemExit('Unexpected or unverified records')
+        current=validate(list(rec),rec)
+        for k in rec:
+            if current[k]['sha256']!=bases[k]['sha256']:raise SystemExit('Asset changed since review '+k)
+        print('All registered base assets match their recorded checksums.')
+    elif command!='next':
+        raise SystemExit('Use next, verify [IDs], or audit')
+    if not set(bases)<=set(rec) or not set(finish)<=set(bases):
+        raise SystemExit('Status references an unregistered ID')
+    if len({v['sha256']['glb'] for v in bases.values()})!=len(bases):
+        raise SystemExit('Two IDs contain the same GLB')
+    if finish and set(bases)!=set(PLATE):
+        raise SystemExit('Finish work on figures starts after the full base set')
+    for code,stages in finish.items():
+        if set(stages)!=set(PHASES[:len(stages)]):raise ValueError('Unexpected finishing stages '+code)
+        for stage,file in stages.items():
+            path=(HERE/file).resolve()
+            if HERE not in path.parents or not path.is_file() or path.suffix!='.json':
+                raise ValueError('Missing finishing report for '+code)
+            report=read(path)
+            if report.get('id')!=code or report.get('stage')!=stage or report.get('passed') is not True or not report.get('evidence'):
+                raise ValueError('Invalid finishing report for '+code)
+    pending=[code for code in ORDER if code not in bases]
+    queue=pending if pending else [c for c in ORDER if len(finish.get(c,{}))<len(PHASES)]
+    phase='base' if pending else ('finishing' if queue else 'final audit')
+    totals={k:sum(k in stages for stages in finish.values()) for k in PHASES}
+    summary=dict(plate_count=len(PLATE),verified_base_count=len(bases),phase=phase,
+                 verified_finishing_counts=totals,next_batch=queue[:4],pending_base_ids=pending,
+                 verified_bases=bases,finishing=finish)
+    print(phase, len(bases),'of',len(PLATE),'bases verified. Next:',*queue[:4])
+    if command!='verify':return
+    lines=['# Production register','',
+           f'**{len(bases)} of {len(PLATE)}** base models verified · **{totals["engine"]}** passed all motion and engine checks',
+           '', '[Procedure](README.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)','',
+           '| Faction | Verified bases | Total plates | Finished |','| --- | ---: | ---: | ---: |']
+    for f in ('Skeld Watch','Stormkin','Hearthbound','Merefolk'):
+        keys=[p['id'] for p in PLATES if p['faction']==f]
+        lines.append(f'| {f} | {sum(k in bases for k in keys)} | {len(keys)} | {sum("engine" in finish.get(k,{}) for k in keys)} |')
+    lines+=['','## Next group','', ' · '.join(f'[{c} · {PLATE[c]["title"]}](../../veyr-wardrobe/{PLATE[c]["page"]})' for c in queue[:4]) or 'Final audit',
+            '', '## Verified models','',
+            '| Design | People | Faction | Files | Triangles | Finished stages |','| --- | --- | --- | --- | ---: | --- |']
+    for c in reversed(bases):
+        r=rec[c]
+        stage=', '.join(finish.get(c,{})) or 'Base only'
+        lines.append(f'| [{c} · {r["title"]}](../{r["reference"]}) | {r["people"]} | {r["faction"]} | [Blender](../{r["blender"]}) · [GLB](../{r["glb"]}) · [Views](../{r["views"]}) | {r["triangles"]:,} | {stage} |')
+    (HERE/'index.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
+    STATUS.write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+
+
+if __name__=='__main__':main()

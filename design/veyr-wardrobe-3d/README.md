@@ -1,10 +1,14 @@
-# Veyr · Eight figures in Blender
+# Veyr · Character studies in Blender
+
+**[All available figures and production status](production/index.md)** · [How to add a model](production/README.md) · [Finishing and motion](production/HANDOFF.md)
+
+## Original eight at one scale
 
 [Wardrobe atlas](../veyr-wardrobe/README.md) · [Blender scene](Veyr.blend) · [Model files](blend/) · [Godot exports](glb/) · [Build and verification](BUILD.md)
 
 [![Eight figures at a common scale. Skeld Watch and Stormkin above Hearthbound and Merefolk.](renders/collection.jpg)](renders/collection.jpg)
 
-Open **[Veyr.blend](Veyr.blend)** with the [blend](blend/) folder beside it to see the entire cast. To edit one character, open its individual Blender file below. Each one works on its own and includes a portrait camera and lights. Press **F12** to render it.
+Open **[Veyr.blend](Veyr.blend)** with the [blend](blend/) folder beside it to see the original eight. To edit one character, open its individual Blender file below. Each one works on its own and includes a portrait camera and lights. Press **F12** to render it.
 
 These are static costume studies. The scene uses one common scale. The four-view sheets frame each figure separately, from front to left-facing profile, back and right-facing profile. All four views come from one mesh assembly.
 
