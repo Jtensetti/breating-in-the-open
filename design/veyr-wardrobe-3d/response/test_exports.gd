@@ -9,6 +9,7 @@ const CANDIDATES = [
 	["silk", "silk_tip", "fringe"],
 	["apron", "border"], ["lock0.L", "lock1.L", "lock2.L", "lock3.L"],
 	["tail_0", "tail_1", "tail_2", "tail_3", "tail_4", "tail_5", "tail_6", "tail_7", "tail_8", "tail_9", "tail_10"],
+	["tail_0", "tail_1", "tail_2", "tail_3", "tail_4", "tail_5", "tail_6", "tail_7", "tail_8", "tail_9"],
 	["plume", "plume_mid", "plume_tip"],
 	["brush_00", "brush_01", "brush_02", "brush_03", "brush_04", "brush_05", "brush_06"],
 	["braid0.L", "braid1.L", "braid2.L", "braid3.L", "braid4.L"],
