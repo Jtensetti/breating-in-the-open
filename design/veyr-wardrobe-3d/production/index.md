@@ -1,15 +1,15 @@
 # Production register
 
-**87 of 213** base models verified · **17** rigged · **17** passed all motion and engine checks
+**87 of 213** base models verified · **21** rigged · **21** passed all motion and engine checks
 
-[Procedure](README.md) · [Physics and materials](../MECHANICS.md) · [Foxfolk men](fox-men.md) · [Foxfolk variations](fox-variations.md) · [Bearfolk men](bear-men.md) · [Cold store worker](V108-motion.md) · [Bearfolk motions](bear-motion.md) · [Elven children](elf-children.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Rider, founder and singer](rider-founder-singer.md) · [From the stable to the shaft](stable-to-shaft.md) · [Winter and water](winter-and-water.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
+[Procedure](README.md) · [Physics and materials](../MECHANICS.md) · [Foxfolk women in motion](fox-women-motion.md) · [Foxfolk men](fox-men.md) · [Foxfolk variations](fox-variations.md) · [Bearfolk men](bear-men.md) · [Cold store worker](V108-motion.md) · [Bearfolk motions](bear-motion.md) · [Elven children](elf-children.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Rider, founder and singer](rider-founder-singer.md) · [From the stable to the shaft](stable-to-shaft.md) · [Winter and water](winter-and-water.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
 
 | Faction | Verified bases | Total plates | Finished |
 | --- | ---: | ---: | ---: |
-| Skeld Watch | 22 | 56 | 5 |
-| Stormkin | 22 | 51 | 4 |
-| Hearthbound | 22 | 53 | 4 |
-| Merefolk | 21 | 53 | 4 |
+| Skeld Watch | 22 | 56 | 6 |
+| Stormkin | 22 | 51 | 5 |
+| Hearthbound | 22 | 53 | 5 |
+| Merefolk | 21 | 53 | 5 |
 
 ## Next group
 
@@ -66,10 +66,10 @@
 | [831 · The Baker of Old Kettle](../../veyr-wardrobe/plates/831.md) | Bearfolk | Hearthbound | [Blender](../blend/831.blend) · [GLB](../glb/831.glb) · [Views](../renders/831.png) | 145,268 | base done |
 | [821 · The Well Keeper of Oruun](../../veyr-wardrobe/plates/821.md) | Bearfolk | Stormkin | [Blender](../blend/821.blend) · [GLB](../glb/821.glb) · [Views](../renders/821.png) | 157,746 | base done |
 | [811 · The Ice Rescuer of Hullfast](../../veyr-wardrobe/plates/811.md) | Bearfolk | Skeld Watch | [Blender](../blend/811.blend) · [GLB](../glb/811.glb) · [Views](../renders/811.png) | 133,090 | base done |
-| [741 · Pilot of the Narrows](../../veyr-wardrobe/plates/741.md) | Foxfolk | Merefolk | [Blender](../blend/741.blend) · [GLB](../glb/741.glb) · [Views](../renders/741.png) | 137,720 | base done |
-| [731 · The Cherry Picker](../../veyr-wardrobe/plates/731.md) | Foxfolk | Hearthbound | [Blender](../blend/731.blend) · [GLB](../glb/731.glb) · [Views](../renders/731.png) | 157,964 | base done |
-| [721 · The Courier Across the Salt Flats](../../veyr-wardrobe/plates/721.md) | Foxfolk | Stormkin | [Blender](../blend/721.blend) · [GLB](../glb/721.glb) · [Views](../renders/721.png) | 149,032 | base done |
-| [711 · The Tracker in the Snow Pass](../../veyr-wardrobe/plates/711.md) | Foxfolk | Skeld Watch | [Blender](../blend/711.blend) · [GLB](../glb/711.glb) · [Views](../renders/711.png) | 142,158 | base done |
+| [741 · Pilot of the Narrows](../../veyr-wardrobe/plates/741.md) | Foxfolk | Merefolk | [Blender](../blend/741.blend) · [GLB](../glb/741.glb) · [Views](../renders/741.png) | 137,720 | verified · [Animation](../rigged/741.glb) · [Poses](poses/741.png) · [Checks](rigs/741.json) |
+| [731 · The Cherry Picker](../../veyr-wardrobe/plates/731.md) | Foxfolk | Hearthbound | [Blender](../blend/731.blend) · [GLB](../glb/731.glb) · [Views](../renders/731.png) | 157,964 | verified · [Animation](../rigged/731.glb) · [Poses](poses/731.png) · [Checks](rigs/731.json) |
+| [721 · The Courier Across the Salt Flats](../../veyr-wardrobe/plates/721.md) | Foxfolk | Stormkin | [Blender](../blend/721.blend) · [GLB](../glb/721.glb) · [Views](../renders/721.png) | 149,032 | verified · [Animation](../rigged/721.glb) · [Poses](poses/721.png) · [Checks](rigs/721.json) |
+| [711 · The Tracker in the Snow Pass](../../veyr-wardrobe/plates/711.md) | Foxfolk | Skeld Watch | [Blender](../blend/711.blend) · [GLB](../glb/711.glb) · [Views](../renders/711.png) | 142,158 | verified · [Animation](../rigged/711.glb) · [Poses](poses/711.png) · [Checks](rigs/711.json) |
 | [641 · The Channel Pilot](../../veyr-wardrobe/plates/641.md) | Birdfolk | Merefolk | [Blender](../blend/641.blend) · [GLB](../glb/641.glb) · [Views](../renders/641.png) | 149,076 | base done |
 | [631 · The Pear Picker](../../veyr-wardrobe/plates/631.md) | Birdfolk | Hearthbound | [Blender](../blend/631.blend) · [GLB](../glb/631.glb) · [Views](../renders/631.png) | 151,638 | base done |
 | [621 · The Herd Scout](../../veyr-wardrobe/plates/621.md) | Birdfolk | Stormkin | [Blender](../blend/621.blend) · [GLB](../glb/621.glb) · [Views](../renders/621.png) | 150,400 | base done |

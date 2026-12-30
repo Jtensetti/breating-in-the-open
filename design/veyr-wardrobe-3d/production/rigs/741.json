@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "741",
+    "errors": [],
+    "warnings": [],
+    "joints": 46,
+    "weighted_joints": 36,
+    "meshes": 27,
+    "vertices": 27386,
+    "clips": {
+      "action_741_signal": {
+        "seconds": 2.133,
+        "deform_m": 0.7178,
+        "shift_m": 0.7494
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0746,
+        "shift_m": 0.1402
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.5165,
+        "shift_m": 0.5735
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1936,
+        "shift_m": 0.6557,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.3399,
+        "shift_m": 0.3863
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/741.png": "759e625cdf18b69d8edcfabd6573f3f9b49594e99790e4c5b4b5af080f2a5c28",
+    "production/poses/741.json": "a13f5374fe21c0e39bc8b90e4a325b190785139fb2dc16773856634f7103404f",
+    "rigged/741.glb": "a713f11f82d7c0154e4d46654729c0b3eda40b16402ca89bc2f6917b50c94c74"
+  },
+  "godot": "741.glb  46 bones  27 meshes  action_741_signal 59°, idle-loop 10° loop, run-loop 57° loop, turn 90°, walk-loop 36° loop"
+}
