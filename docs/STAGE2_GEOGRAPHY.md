@@ -89,7 +89,17 @@ The movement controller covers two approaches at 20 ground sites, 20 sky landing
 
 The longer controller run covers both lines on every outer island. All 2,936 arrivals succeeded. Each of the 1,468 detours stayed walkable. The short approach triggered a climb on 1,454 islands and a walk on 14. This includes the 20 sky landings above. The test starts on the windward side of each island and stops in its basin. Travel between islands is a separate question.
 
-Before closing 2.1, observe a player exploring in the rendered game. Ask which new goals they can identify and how they would return without opening a map. Repeat from the opposite direction and check the home passages, especially Ice Window. Verify the skyline handoff and frame times on a live crossing. The visual review and pass 2.2 remain open.
+## Live review and the first trails of 2.2 · 30 December 2026
+
+The Mac build of `902c825` opened on the desktop. In the offline survey at Candlewick Reach the far summit showed above the shoulder. The climbing face briefly filled the view, then the hollow and two low ridges appeared from the crest. The other three harbour approaches, the island and chamber above and below Candlewick, and all four home openings were inspected. These were developer camera checks. The walking camera follows the floor without a collision body.
+
+The original home test stopped just beyond each roof. At Ice Window the floor rose from 46 to 90 m between 40 and 60 m along the cut. The longer controller test required a climb. Ice Window now bends west around the southern horn. Split Shade descends from the high bench to the lower wash. Both use the same local grade for collision and rendering. The client keeps tiles along the bends on the two-metre grid even at low detail.
+
+The first 24 ground trails cover 4,418 m in plan. Four pass through the home cuts. At 20 outer landfalls the worn line follows the lower way around the shoulder, leaving the scramble bare. In ordinary play the trails clear grass and spare a running mount the soft-ground stamina surcharge where it applies. In the survey they show as lighter clay. A visible trail grants no speed bonus.
+
+* The geography example checked 8,883 dry centreline samples. The controller completed 48 journeys on foot and 48 with a Copperjaw, covering both directions on every trail. These tests start at each trailhead.
+* The client checked all three detail levels along the home cuts. At Split Quay it matched trail weights across the tile seam and checked that the corresponding cave had none. The revised Godot survey and 12,382 atlas checks passed headless. One survey run warned of two objects at shutdown. A verbose rerun finished cleanly.
+* Review the revised bends and the trail contrast in a rendered build. Crossing frame times, a return journey without a map and independent player observations remain open. The local trails do not connect the whole continent. Pass 2.2 still needs longer links, bridges, sky and underground approaches, and recovery after missing a crossing.
 
 ## Ridge and sight line build · 30 December 2026
 

@@ -556,7 +556,7 @@ impl Varldsvy {
     }
     fn bricka(&mut self, k: terrang::Klar) {
         let mut rot = Node3D::new_alloc();
-        let mut m = MeshInstance3D::new_alloc(); m.set_mesh(&rita::yta(&k.p, Some(&k.n), &k.f, Some(&k.ix))); m.set_material_override(self.mark_mat.as_ref().unwrap());
+        let mut m = MeshInstance3D::new_alloc(); m.set_mesh(&rita::yta_med_stig(&k.p, Some(&k.n), &k.f, Some(&k.ix), k.trail.as_deref())); m.set_material_override(self.mark_mat.as_ref().unwrap());
         // The title camera can isolate the terrain without hiding gameplay objects.
         m.set_layer_mask(1 | if k.nyckel.0 { 1 << 18 } else { 1 << 16 });
         if k.lod > 0 { m.set_cast_shadows_setting(godot::classes::geometry_instance_3d::ShadowCastingSetting::OFF); } rot.add_child(&m);

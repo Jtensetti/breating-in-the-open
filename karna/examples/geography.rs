@@ -1,6 +1,6 @@
 //! Run with cargo run --frozen -p karna --example geography.
 //! Survey the shared square and the original home chart without building actors.
-use karna::{Vec2, varld::*};
+use karna::{Vec2, kemi::Mark, varld::*};
 use std::collections::VecDeque;
 
 const STEP: usize = 16;
@@ -38,6 +38,7 @@ fn main() {
         expanse::sky::all().len(),
         expanse::deep::SIGHTS.len()
     );
+    dry_trails();
     println!("Home chart:");
 
     let mut surface = Vec::with_capacity(N * N);
@@ -132,4 +133,38 @@ fn main() {
         OAR.len(),
         OAR.len() * 32 * 11
     );
+}
+
+/// Sample the ground every half metre along each unbridged centreline.
+/// Gaps on either side of a tile boundary must not turn a trail into soft ground.
+fn dry_trails() {
+    let mut length = 0_f64;
+    let mut points = 0;
+    let mut count = 0;
+    let mut check = |name: &str, path: &[Vec2]| {
+        count += 1;
+        for pair in path.windows(2) {
+            let [a, b] = [pair[0], pair[1]];
+            let span = a.distance(b);
+            let steps = (span * 2.).ceil() as usize;
+            length += f64::from(span);
+            for i in 1..=steps {
+                let p = a.lerp(b, i as f32 / steps as f32);
+                let h = surface_floor(p.x, p.y);
+                assert!(vag_avst(p) < 0.1, "trail gap at {name} {p:?}");
+                assert!(
+                    h > 0.4 && !matches!(mark_typ(p.x, p.y, h, 1.), Mark::Vatten | Mark::Lava),
+                    "trail needs a crossing at {name} {p:?}"
+                );
+                points += 1;
+            }
+        }
+    };
+    for (i, &(name, _)) in expanse::reach::SIGHTS.iter().enumerate() {
+        check(name, &expanse::prospect::trail(i));
+    }
+    for (cut, path) in vaults::CUTS.iter().zip(vaults::approaches()) {
+        check(cut.name, path);
+    }
+    println!("{count} dry trails, {length:.1} horizontal metres, {points} samples");
 }

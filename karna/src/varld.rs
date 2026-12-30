@@ -376,9 +376,9 @@ thread_local! { static VAGAR: Vec<(Vec2, Vec2)> = vagar(); }
 
 /// Avstånd till närmaste väg.
 pub fn vag_avst(p: Vec2) -> f32 {
-    if p.abs().max_element() > LOCAL_HALF { return 1e9; }
+    if p.abs().max_element() > LOCAL_HALF { return expanse::prospect::trail_distance(p); }
     if p.length_squared() >= (HEM_R - 90.).powi(2) { return ytter::vag(p); }
-    VAGAR.with(|v| v.iter().map(|&(a, b)| segavst(p, a, b)).fold(ytter::stig(p).min(wards::home_lane(p)), f32::min))
+    VAGAR.with(|v| v.iter().map(|&(a, b)| segavst(p, a, b)).fold(ytter::stig(p).min(wards::home_lane(p)).min(vaults::trail_distance(p)), f32::min))
 }
 pub fn region_vid(p: Vec2) -> Option<usize> { (0..4).find(|&i| p.distance(REGION[i].mitt) < 400.0) }
 /// Hur starkt varje region präglar platsen, 0–1.

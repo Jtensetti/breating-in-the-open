@@ -228,6 +228,41 @@ pub fn bearing(index: usize) -> Vec2 {
     passes()[index].axis
 }
 
+// The trail rounds the shoulder, climbs the lip and turns into the hollow.
+// The direct scramble over the crest stays unmarked.
+const LIP: Vec2 = vec2(1.30, 1.06);
+const HOLLOW: Vec2 = vec2(1.76, 0.12);
+
+impl Pass {
+    fn point(&self, local: Vec2) -> Vec2 {
+        self.start + (self.axis * local.x + self.side * local.y) * self.run
+    }
+
+    fn trail(&self) -> [Vec2; 5] {
+        [Vec2::ZERO, vec2(0.27, 0.65), vec2(0.86, 1.16), LIP, HOLLOW].map(|p| self.point(p))
+    }
+}
+
+/// Packed ground in world metres, indexed like the Reach survey stops.
+pub fn trail(index: usize) -> [Vec2; 5] {
+    passes()[index].trail()
+}
+
+pub(in crate::varld) fn trail_distance(p: Vec2) -> f32 {
+    // All four legs sit within two runs. Keep a margin for verge queries
+    // and skip the segment projections on remote terrain tiles.
+    for pass in passes() {
+        if p.distance_squared(pass.start) <= (2. * pass.run + 96.).powi(2) {
+            return pass
+                .trail()
+                .windows(2)
+                .map(|w| crate::varld::segavst(p, w[0], w[1]))
+                .fold(f32::INFINITY, f32::min);
+        }
+    }
+    1e9
+}
+
 /// Asymmetric silhouette of an exposed formation. Break the skyline on the
 /// far side so the cut, saddle or second horn also reads on the way back.
 fn outline(rock: Rock, p: Vec2, skew: f32) -> f32 {
@@ -334,7 +369,7 @@ impl Pass {
         let lip = if salt {
             0.
         } else {
-            0.056 * self.run * mjuk(0.55, 0., (q - vec2(1.30, 1.06)).length())
+            0.056 * self.run * mjuk(0.55, 0., (q - LIP).length())
         };
         let valley = self.base + screen.max(crown).max(back).max(lip) + ledges + folds;
         let ground = lerp(h, valley, weight);

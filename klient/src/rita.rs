@@ -27,7 +27,15 @@ pub fn nat(n: &Nat) -> Gd<ArrayMesh> {
     m
 }
 pub fn yta(p: &[Vec3], n: Option<&[Vec3]>, f: &[[f32; 4]], ix: Option<&[i32]>) -> Gd<ArrayMesh> {
+    yta_med_stig(p, n, f, ix, None)
+}
+pub fn yta_med_stig(p: &[Vec3], n: Option<&[Vec3]>, f: &[[f32; 4]], ix: Option<&[i32]>, trail: Option<&[f32]>) -> Gd<ArrayMesh> {
     let mut a = tom();
+    if let Some(weights) = trail {
+        debug_assert_eq!(weights.len(), p.len());
+        let uv = weights.iter().map(|&w| Vector2::new(w, 0.)).collect::<PackedVector2Array>();
+        a.set(ArrayType::TEX_UV2.ord() as usize, &uv.to_variant());
+    }
     a.set(ArrayType::VERTEX.ord() as usize, &pv(p).to_variant());
     let upp: Vec<Vec3>; let n = match n { Some(n) => n, None => { upp = vec![Vec3::Y; p.len()]; &upp } };
     a.set(ArrayType::NORMAL.ord() as usize, &pv(n).to_variant());

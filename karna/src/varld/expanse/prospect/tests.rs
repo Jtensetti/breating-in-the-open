@@ -27,12 +27,6 @@ fn visible(eye: Vec2, y: f32, target: Vec2) -> bool {
 }
 
 impl Pass {
-    fn point(&self, local: Vec2) -> Vec2 {
-        self.start + (self.axis * local.x + self.side * local.y) * self.run
-    }
-    fn reveal(&self) -> Vec2 {
-        self.point(vec2(1.30, 1.06))
-    }
     fn first_view(&self, offset: f32, boom: f32) -> [bool; 4] {
         let step = self.start + self.side * offset;
         let eye =
@@ -50,7 +44,7 @@ impl Pass {
                     0.,
                 ),
         );
-        let foot = self.point(vec2(1.76, 0.12));
+        let foot = self.point(HOLLOW);
         let patch = |p: Vec2, yes: bool| {
             [-1.4, 0., 1.4]
                 .into_iter()
@@ -65,7 +59,7 @@ impl Pass {
     }
     fn second_view(&self, eye: Vec2) -> [bool; 4] {
         let [a, b] = self.shelves();
-        [a, b, vec2(1.76, 0.12), self.home() + vec2(0.065, 0.)]
+        [a, b, HOLLOW, self.home() + vec2(0.065, 0.)]
             .map(|p| visible(eye, ground(eye) + 1.65, self.point(p)))
     }
 }
@@ -82,7 +76,7 @@ fn silhouette_hides_the_foot_and_flanks_across_the_approach() {
                 );
             }
         }
-        for eye in [pass.point(Vec2::X), pass.reveal()] {
+        for eye in [pass.point(Vec2::X), pass.point(LIP)] {
             assert_eq!(pass.second_view(eye), [true; 4], "{name} from {eye}");
         }
     }
@@ -93,15 +87,8 @@ fn two_routes_reach_the_same_hollow_on_foot() {
     let world = Varld::ny();
     let mut failures = Vec::new();
     for (pass, &(name, _)) in passes().iter().zip(reach::SIGHTS) {
-        let foot = pass.point(vec2(1.76, 0.12));
-        let over = [pass.start, pass.point(Vec2::X), foot];
-        let around = [
-            pass.start,
-            pass.point(vec2(0.27, 0.65)),
-            pass.point(vec2(0.86, 1.16)),
-            pass.reveal(),
-            foot,
-        ];
+        let over = [pass.start, pass.point(Vec2::X), pass.point(HOLLOW)];
+        let around = pass.trail();
         let short = traverse(&world, &over, ground);
         let long = traverse(&world, &around, ground);
         let mut back = around;
@@ -112,4 +99,30 @@ fn two_routes_reach_the_same_hollow_on_foot() {
         }
     }
     assert!(failures.is_empty(), "{failures:?}");
+}
+
+#[test]
+fn packed_trails_follow_the_low_route_and_leave_the_crest_bare() {
+    use crate::varld::vag_avst;
+
+    for (i, &(name, start)) in reach::SIGHTS.iter().enumerate() {
+        let path = trail(i);
+        assert_eq!(path[0], start);
+        for leg in path.windows(2) {
+            let normal = (leg[1] - leg[0]).normalize().perp();
+            for n in 0..=16 {
+                let p = leg[0].lerp(leg[1], n as f32 / 16.);
+                assert!(vag_avst(p) < 0.1, "gap at {name} {p:?}");
+            }
+            let mid = leg[0].lerp(leg[1], 0.5);
+            for side in [normal, -normal] {
+                assert!(vag_avst(mid + side * 2.8) <= 3., "narrow trail at {name}");
+                assert!(vag_avst(mid + side * 4.) > 3.6, "wide trail at {name}");
+            }
+        }
+        assert!(
+            vag_avst(passes()[i].point(Vec2::X)) > 9.,
+            "paved crest at {name}"
+        );
+    }
 }

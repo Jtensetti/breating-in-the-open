@@ -13,7 +13,7 @@ pub const RUTA: f32 = 128.0;
 pub type Nyckel = (bool, i32, i32);
 #[derive(Clone, Copy)]
 pub struct Order { pub nyckel: Nyckel, pub lod: u8 }
-pub struct Klar { pub nyckel: Nyckel, pub lod: u8, pub p: Vec<Vec3>, pub n: Vec<Vec3>, pub f: Vec<[f32; 4]>, pub ix: Vec<i32>, pub vp: Vec<Vec3>, pub vf: Vec<[f32; 4]>, pub gras: Vec<Vec<(Vec3, [f32; 4], f32)>>, pub obj: Vec<Obj>, pub oar: Vec<crate::skargard::Himmelo> }
+pub struct Klar { pub nyckel: Nyckel, pub lod: u8, pub p: Vec<Vec3>, pub n: Vec<Vec3>, pub f: Vec<[f32; 4]>, pub trail: Option<Vec<f32>>, pub ix: Vec<i32>, pub vp: Vec<Vec3>, pub vf: Vec<[f32; 4]>, pub gras: Vec<Vec<(Vec3, [f32; 4], f32)>>, pub obj: Vec<Obj>, pub oar: Vec<crate::skargard::Himmelo> }
 
 pub fn markfarg(m: Mark, x: f32, z: f32) -> [f32; 4] {
     let v = brus(x * 0.013 + 7.0, z * 0.013); let w = brus(x * 0.09, z * 0.09 + 40.0);
@@ -152,11 +152,12 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
     let (ox, oz) = (tx as f32 * RUTA, tz as f32 * RUTA);
     let channel = !under && crosses_river(vec2(ox, oz));
     let steg = [2.0f32, 8.0, 16.0][o.lod as usize];
-    // A coarse tile must never fill a passage beneath a separate rock span.
-    // Keep only the tiles intersecting its throat on the collision lattice.
-    let cut = !under && vaults::CUTS.iter().any(|v| {
-        let local = v.centre - vec2(ox, oz);
-        local.distance_squared(local.clamp(Vec2::ZERO, Vec2::splat(RUTA))) < 42.*42.
+    // Keep both the roof and the bends into the pass on the collision
+    // lattice. A coarse tile can otherwise seal the exit beyond the roof.
+    let cut = !under && o.lod != 0 && vaults::approaches().iter().any(|path| {
+        let lo = vec2(ox, oz) - Vec2::splat(8.);
+        let hi = vec2(ox, oz) + Vec2::splat(RUTA + 8.);
+        path.windows(2).any(|w| w[0].min(w[1]).cmple(hi).all() && w[0].max(w[1]).cmpge(lo).all())
     });
     // The small saddles can disappear in the 8 m mesh at low draw distance.
     // Preserve a 4 m intermediate mesh only near the named landfalls.
@@ -170,7 +171,7 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
     let h: Vec<f32> = (0..w * w).map(|i| hit(under, ox + ((i % w) as f32 - 1.0) * steg, oz + ((i / w) as f32 - 1.0) * steg)).collect();
     let hh = |i: usize, j: usize| h[(j + 1) * w + i + 1];
     let k = n + 1;
-    let mut r = Klar { nyckel: o.nyckel, lod: o.lod, p: Vec::with_capacity(k * k), n: vec![], f: vec![], ix: Vec::with_capacity(n * n * 6), vp: vec![], vf: vec![], gras: vec![], obj: vec![], oar: crate::skargard::bygg(o) };
+    let mut r = Klar { nyckel: o.nyckel, lod: o.lod, p: Vec::with_capacity(k * k), n: vec![], f: vec![], trail: None, ix: Vec::with_capacity(n * n * 6), vp: vec![], vf: vec![], gras: vec![], obj: vec![], oar: crate::skargard::bygg(o) };
     let mut marker = vec![Mark::Sten; k * k];
     let mut vagar = vec![f32::INFINITY; k * k];
     let mut understory=vec![None;k*k];
@@ -199,8 +200,19 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
             vagar[j * k + i] = vag_avst(p);
             let v = vagar[j * k + i] + (brus(x * 0.3, z * 0.3) - 0.5) * 2.2;
             let torg = (0..4).map(|i| p.distance(by(i)) - 22.0).chain([p.distance(LA) - 34.0]).fold(1e9, f32::min) + (brus(x * 0.2, z * 0.2) - 0.5) * 8.0;
-            let t = mjuk(3.6, 1.6, v).max(mjuk(5.0, -3.0, torg)) * if y > 0.4 { 1.0 } else { 0.0 };
-            if t > 0.0 && !matches!(m, Mark::Lava | Mark::Vatten) { let j = if m == Mark::Sno { rgb(0xc9ccd4) } else if m == Mark::Aska { rgb(0xb3825b) } else { rgb(0xc2a273) }; for q in 0..3 { f[q] = lerp(f[q], j[q], t * 0.85); } }
+            if y > 0.4 && !matches!(m, Mark::Lava | Mark::Vatten) {
+                let road = mjuk(3.6, 1.6, v);
+                if road > 0. {
+                    // Carry the same wear into the survey, excluding market squares.
+                    let weights = r.trail.get_or_insert_with(|| vec![0.; k*k + 8*k]);
+                    weights[j*k + i] = road;
+                }
+                let t = road.max(mjuk(5.0, -3.0, torg));
+                if t > 0. {
+                    let tint = if m == Mark::Sno { rgb(0xc9ccd4) } else if m == Mark::Aska { rgb(0xb3825b) } else { rgb(0xc2a273) };
+                    for q in 0..3 { f[q] = lerp(f[q], tint[q], t * 0.85); }
+                }
+            }
         }
         if !under && m == Mark::Ljung && foundry::nearby(vec2(x, z)) {
             let wear = crew_wear(vec2(x, z));
@@ -216,7 +228,22 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
         r.ix.extend([a, b, c, d, c, b]);
     } }
     // A skirt hides cracks between levels of detail.
-    for s in 0..4 { let v0 = r.p.len() as i32; for i in 0..k { let q = match s { 0 => i, 1 => (k - 1) * k + i, 2 => i * k, _ => i * k + k - 1 }; let (p, no, f) = (r.p[q], r.n[q], r.f[q]); r.p.extend([p, p - Vec3::Y * steg]); r.n.extend([no, no]); r.f.extend([f, f]); } for i in 0..n as i32 { let a = v0 + i * 2; r.ix.extend([a, a + 1, a + 2, a + 2, a + 1, a + 3, a, a + 2, a + 1, a + 2, a + 3, a + 1]); } }
+    for s in 0..4 {
+        let v0 = r.p.len() as i32;
+        for i in 0..k {
+            let q = match s { 0 => i, 1 => (k - 1) * k + i, 2 => i * k, _ => i * k + k - 1 };
+            let (p, no, f) = (r.p[q], r.n[q], r.f[q]);
+            if let Some(weights) = &mut r.trail {
+                let wear = weights[q];
+                weights[r.p.len()..r.p.len()+2].fill(wear);
+            }
+            r.p.extend([p, p - Vec3::Y * steg]); r.n.extend([no, no]); r.f.extend([f, f]);
+        }
+        for i in 0..n as i32 {
+            let a = v0 + i * 2;
+            r.ix.extend([a, a + 1, a + 2, a + 2, a + 1, a + 3, a, a + 2, a + 1, a + 2, a + 3, a + 1]);
+        }
+    }
     if !under { surface_water(&mut r, n, channel, &marker); }
     // Use the rendered ground triangles themselves to decide which cells
     // need water. Their dry edges hide the plane without a separate bank mesh.
@@ -232,7 +259,11 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
             }
         }}
     }
-    if !under && o.lod==0 { strandline::glass(&mut r,n); }
+    if !under && o.lod==0 {
+        strandline::glass(&mut r,n);
+        // Beach glass appends its own unmarked vertices after the skirt.
+        if let Some(weights) = &mut r.trail { weights.resize(r.p.len(), 0.); }
+    }
     // Grass only grows in the near mesh.
     if o.lod == 0 { for gz in 0..4 { for gx in 0..4 {
         let mut g = vec![];
@@ -490,6 +521,38 @@ mod yttre_prov {
 
 
 #[test]
+fn split_quay_trail_crosses_the_tile_seam_without_marking_the_cave() {
+    let world = Varld::ny();
+    // The landing is on a vertical tile edge at both local detail levels.
+    let p = expanse::reach::SIGHTS[3].1;
+    let x = (p.x / RUTA).floor() as i32;
+    let z = (p.y / RUTA).floor() as i32;
+    let tile = |under, tx, lod| bygg(Order { nyckel: (under, tx, z), lod }, &world);
+    for lod in [0, 1] {
+        let left = tile(false, x-1, lod);
+        let right = tile(false, x, lod);
+        let west = left.trail.as_ref().unwrap();
+        let east = right.trail.as_ref().unwrap();
+        assert_eq!(west.len(), left.p.len());
+        assert_eq!(east.len(), right.p.len());
+        let step = right.p[1].x - right.p[0].x;
+        let k = (RUTA / step) as usize + 1;
+        let row = ((p.y - z as f32 * RUTA) / step) as usize;
+        assert_eq!(right.p[row*k].x, p.x);
+        assert_eq!(right.p[row*k].z, p.y);
+        assert!(east[row*k] > 0.9);
+        for j in 0..k {
+            let weight = east[j*k];
+            assert_eq!(west[j*k + k-1], weight);
+            let skirt = k*k + 2*(2*k+j);
+            assert_eq!(east[skirt..skirt+2], [weight, weight]);
+        }
+        assert!(tile(true, x, lod).trail.is_none());
+        assert!(tile(false, x+8, lod).trail.is_none());
+    }
+}
+
+#[test]
 fn inkwell_water_matches_physics_and_stays_in_local_tiles() {
     let v = Varld::ny();
     let centre = inkwell::position(51.,5.);
@@ -519,9 +582,16 @@ fn inkwell_water_matches_physics_and_stays_in_local_tiles() {
 #[test]
 fn vault_floor_survives_all_three_streaming_distances() {
     let v = Varld::ny();
-    for cut in &vaults::CUTS {
-        let x = (cut.centre.x/RUTA).floor() as i32;
-        let z = (cut.centre.y/RUTA).floor() as i32;
+    let mut tiles = std::collections::BTreeSet::new();
+    for path in vaults::approaches() {
+        for w in path.windows(2) {
+            for i in 0..=32 {
+                let tile = (w[0].lerp(w[1], i as f32 / 32.) / RUTA).floor();
+                tiles.insert((tile.x as i32, tile.y as i32));
+            }
+        }
+    }
+    for (x,z) in tiles {
         for lod in 0..=2 {
             let tile = bygg(Order { nyckel: (false,x,z), lod }, &v);
             assert_eq!(tile.p[1].x - tile.p[0].x, 2.);
