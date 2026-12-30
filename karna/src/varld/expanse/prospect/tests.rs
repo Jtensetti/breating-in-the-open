@@ -9,8 +9,8 @@ fn ground(p: Vec2) -> f32 {
 // The height difference is linear inside each collision triangle. Test the
 // three families of edges, including the x+z diagonal of every two-metre cell.
 // Use f64 to calculate crossings near the edge of the chart.
-fn visible(eye: Vec2, y: f32, target: Vec2) -> bool {
-    let end = ground(target) + 0.25;
+fn visible(eye: Vec2, y: f32, target: Vec2, lift: f32) -> bool {
+    let end = ground(target) + lift;
     let a = eye.as_dvec2();
     let b = target.as_dvec2();
     for (from, to) in [(a.x, b.x), (a.y, b.y), (a.x + a.y, b.x + b.y)] {
@@ -48,7 +48,7 @@ impl Pass {
         let patch = |p: Vec2, yes: bool| {
             [-1.4, 0., 1.4]
                 .into_iter()
-                .all(|d| visible(eye, y, p + self.side * d) == yes)
+                .all(|d| visible(eye, y, p + self.side * d, 0.25) == yes)
         };
         [
             patch(top, true),
@@ -60,12 +60,13 @@ impl Pass {
     fn second_view(&self, eye: Vec2) -> [bool; 4] {
         let [a, b] = self.shelves();
         [a, b, HOLLOW, self.home() + vec2(0.065, 0.)]
-            .map(|p| visible(eye, ground(eye) + 1.65, self.point(p)))
+            .map(|p| visible(eye, ground(eye) + 1.65, self.point(p), 0.25))
     }
 }
 
 #[test]
 fn silhouette_hides_the_foot_and_flanks_across_the_approach() {
+    let mut failures = Vec::new();
     for (pass, &(name, _)) in passes().iter().zip(reach::SIGHTS) {
         for d in [-2., 0., 2.] {
             for boom in [0., 1.] {
@@ -77,9 +78,13 @@ fn silhouette_hides_the_foot_and_flanks_across_the_approach() {
             }
         }
         for eye in [pass.point(Vec2::X), pass.point(LIP)] {
-            assert_eq!(pass.second_view(eye), [true; 4], "{name} from {eye}");
+            let view = pass.second_view(eye);
+            if view != [true; 4] {
+                failures.push((name, eye, view));
+            }
         }
     }
+    assert!(failures.is_empty(), "{failures:?}");
 }
 
 #[test]
@@ -124,5 +129,63 @@ fn packed_trails_follow_the_low_route_and_leave_the_crest_bare() {
             vag_avst(passes()[i].point(Vec2::X)) > 9.,
             "paved crest at {name}"
         );
+    }
+}
+
+#[test]
+fn the_low_way_enters_the_frame_before_it_rounds_the_shoulder() {
+    // At 65 degrees vertical even a 4:3 view has a 40 degree half-angle.
+    // Keep the eye on the distant summit and leave margin at the edge.
+    for (pass, &(name, _)) in passes().iter().zip(reach::SIGHTS) {
+        let start = pass.start;
+        let eye = ground(start) + 1.65;
+        let path = pass.trail();
+        let delta = path[1] - start;
+        let direction = delta.normalize();
+        let angle = direction.dot(pass.axis).acos().to_degrees();
+        assert!((18.0..37.0).contains(&angle), "{name} first bend {angle}");
+        assert!(delta.length() >= 7., "{name} turns too early");
+        for metres in [5., 7.] {
+            assert!(
+                visible(start, eye, start + metres * direction, 0.),
+                "{name} at {metres} m"
+            );
+        }
+    }
+}
+
+#[test]
+fn the_four_harbour_outcrops_differ_even_without_scale_or_bearing() {
+    // Sample the collision surface in the local frame. A taller or rotated
+    // copy of the same cone should not pass as a new wayfinding feature.
+    let mut profiles: Vec<Vec<f32>> = Vec::new();
+    for pass in &passes()[..4] {
+        let mut profile = Vec::new();
+        for x in -3..=3 {
+            for y in -4..=4 {
+                let local = pass.home() + vec2(x as f32, y as f32) * 0.085;
+                profile.push((ground(pass.point(local)) - pass.base).max(0.));
+            }
+        }
+        let peak = profile.iter().copied().fold(0., f32::max);
+        assert!(peak > 5.);
+        for sample in &mut profile {
+            *sample /= peak;
+        }
+        for (i, other) in profiles.iter().enumerate() {
+            let mean = profile
+                .iter()
+                .zip(other)
+                .map(|(a, b)| (a - b).abs())
+                .sum::<f32>()
+                / profile.len() as f32;
+            assert!(
+                mean > 0.08,
+                "{} and {} differ by {mean}",
+                reach::SIGHTS[i].0,
+                reach::SIGHTS[profiles.len()].0
+            );
+        }
+        profiles.push(profile);
     }
 }

@@ -808,3 +808,33 @@ fn freight_and_rescue_roads_render_over_the_same_bends_as_the_controller() {
         }
     }
 }
+
+#[test]
+fn the_pass_approach_has_worn_ground_in_the_foreground() {
+    // Surface paint may be suppressed by e.g. water or lava even where the
+    // centreline test succeeds. Sample the triangles the near camera sees.
+    let world = Varld::ny();
+    for (i, &(name, start)) in expanse::reach::SIGHTS.iter().enumerate() {
+        let dir = (expanse::prospect::trail(i)[1] - start).normalize();
+        let mut tiles = std::collections::BTreeMap::new();
+        for metres in 4..=8 {
+            let p = start + dir * metres as f32;
+            let grid = (p / RUTA).floor();
+            let key = (false, grid.x as i32, grid.y as i32);
+            let tile = tiles.entry(key).or_insert_with(|| bygg(Order { nyckel: key, lod: 0 }, &world));
+            let local = (p - grid * RUTA) * 0.5;
+            let row = (RUTA / 2.) as usize;
+            let block = 6 * (local.x as usize + local.y as usize * row);
+            let (u, v) = (local.x.fract(), local.y.fract());
+            let (offset, x, y) = if u + v < 1. {
+                (block, u, v)
+            } else {
+                (block + 3, 1.-u, 1.-v)
+            };
+            let weights = tile.trail.as_ref().expect(name);
+            let [a, b, c] = [0, 1, 2].map(|i| weights[tile.ix[offset+i] as usize]);
+            let wear = a + (b-a)*x + (c-a)*y;
+            assert!(wear > 0.55, "{name} at {metres} m, wear {wear}");
+        }
+    }
+}

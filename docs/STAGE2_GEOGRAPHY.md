@@ -127,13 +127,25 @@ The geography example measures 582.56 km along the four curves in two-metre step
 * Run `cargo test --frozen -p server --test wayside expanse::` for the network round trip. A temporary world starts the traveller on one bank. The test walks to midspan, restarts the server, walks to the opposite bank and verifies the next login. A second test repeats the save check on all three layers at a distant address.
 * Next, trace the approaches from the home chart and the outer circuit. Measure uninterrupted travel and frame pacing with a live client and server. Test whether a player can find the return route without a map.
 
+## Reading the first bend · 30 December 2026
+
+In the Mac terrain survey of `1192571`, the low trail at Candlewick Reach and The Split Quay left the frame at eye level. Each trail turned 67° from the line to the crest. From above, the same cone marked the way back at all four harbours.
+
+The 20 outer passes now lead towards the first fold before the trail follows the contour. The start, camera bearing, scramble and sheltered destination stay in place. The return landmark follows the local rock. Look for a fractured blade at Candlewick, a stepped shelf at Pelican’s Table, a broken cinder rim at Ovenbird and a rounded spur at The Split Quay. Copper Basin keeps a low salt crust.
+
+The 24 dry trails now measure 4,482.5 m in plan across 9,031 samples. The sight test checks the actual surface five and seven metres ahead. The client samples the wear on the drawn triangles from four to eight metres. The return test compares 63 points on each harbour outcrop after removing scale and bearing. The ridge must still hide the hollow and reveal it from both upper approaches.
+
+The rebuilt Mac client was inspected at 1280 × 720 in the neutral terrain view. From eye level the worn foreground runs right at Candlewick and The Split Quay, left at Pelican’s Table and Ovenbird. The summit remains above the intervening shoulder at Candlewick. From above, the four return landmarks have distinct outlines and both ways across the inlet are visible at The Split Quay. Near the feet the trail is still faint, particularly at Pelican’s Table. Check it again with ordinary ground materials, water and vegetation. The offline camera cannot establish how easily an unfamiliar player will find the route.
+
+Universal Mac archive SHA-256 `7d80da723bc9206037d9e2e8b8eb9ff34e269c09eeb3fe6850b645a636cfd41c`. Both architectures were packaged. The rendered check ran on Apple Silicon.
+
 ## Live review and the first trails of 2.2 · 30 December 2026
 
 The Mac build of `902c825` opened on the desktop. In the offline survey at Candlewick Reach the far summit showed above the shoulder. The climbing face briefly filled the view, then the hollow and two low ridges appeared from the crest. The other three harbour approaches, the island and chamber above and below Candlewick, and all four home openings were inspected. These were developer camera checks. The walking camera follows the floor without a collision body.
 
 The original home test stopped just beyond each roof. At Ice Window the floor rose from 46 to 90 m between 40 and 60 m along the cut. The longer controller test required a climb. Ice Window now bends west around the southern horn. Split Shade descends from the high bench to the lower wash. Both use the same local grade for collision and rendering. The client keeps tiles along the bends on the two-metre grid even at low detail.
 
-The first 24 ground trails cover 4,418 m in plan. Four pass through the home cuts. At 20 outer landfalls the worn line follows the lower way around the shoulder, leaving the scramble bare. In ordinary play the trails clear grass and spare a running mount the soft-ground stamina surcharge where it applies. In the survey they show as lighter clay. A visible trail grants no speed bonus.
+Before the first bends changed, the 24 ground trails covered 4,418 m in plan. Four pass through the home cuts. At 20 outer landfalls the worn line follows the lower way around the shoulder, leaving the scramble bare. In ordinary play the trails clear grass and spare a running mount the soft-ground stamina surcharge where it applies. In the survey they show as lighter clay. A visible trail grants no speed bonus.
 
 * The geography example checked 8,883 dry centreline samples. The controller completed 48 journeys on foot and 48 with a Copperjaw, covering both directions on every trail. These tests start at each trailhead.
 * The client checked all three detail levels along the home cuts. At Split Quay it matched trail weights across the tile seam and checked that the corresponding cave had none. The revised Godot survey and 12,382 atlas checks passed headless. One survey run warned of two objects at shutdown. A verbose rerun finished cleanly.

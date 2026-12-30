@@ -238,13 +238,25 @@ impl Pass {
         self.start + (self.axis * local.x + self.side * local.y) * self.run
     }
 
-    fn trail(&self) -> [Vec2; 5] {
-        [Vec2::ZERO, vec2(0.27, 0.65), vec2(0.86, 1.16), LIP, HOLLOW].map(|p| self.point(p))
+    fn trail(&self) -> [Vec2; 7] {
+        // Walk towards the first fold before turning along its contour.
+        // Leave the summit in front of the traveller as the two routes part.
+        let bend = vec2(0.20 + 0.08 * self.skew, 0.11 - 0.05 * self.skew);
+        [
+            Vec2::ZERO,
+            bend,
+            vec2(bend.x + 0.08, 0.29),
+            vec2(0.31 + self.skew * 0.22, 0.65),
+            vec2(0.86, 1.16),
+            LIP,
+            HOLLOW,
+        ]
+        .map(|p| self.point(p))
     }
 }
 
 /// Packed ground in world metres, indexed like the Reach survey stops.
-pub fn trail(index: usize) -> [Vec2; 5] {
+pub fn trail(index: usize) -> [Vec2; 7] {
     passes()[index].trail()
 }
 
@@ -302,6 +314,49 @@ impl Pass {
         vec2(-0.31, 0.93 + self.skew * 0.52)
     }
 
+    // The outcrop identifies the landing on the way back. Follow the local
+    // bedding and keep the eroded foot clear of the strand and the low road.
+    fn remnant(&self, q: Vec2, erosion: f32) -> f32 {
+        let d = q - self.home();
+        if d.length_squared() >= 0.64 * 0.64 {
+            return 0.;
+        }
+        let edge = mjuk(0.64, 0.38, d.length());
+        let wear = erosion * mjuk(0.11, 0.36, d.length());
+        let cross = d.x + self.skew * d.y + wear;
+        let along = d.y - self.skew * d.x;
+        let profile = match self.rock {
+            // A glacial blade fractured across the grain.
+            Horn => {
+                let blade = |x: f32, y: f32| (1. - 4.2 * x.abs() - 1.68 * y.abs()).max(0.);
+                blade(cross, along).max(0.73 * blade(cross + 0.08, along - 0.26))
+            }
+            // Two wind-cut steps above the sand. The upper one retreats
+            // towards the pass, leaving a broad shelf on the seaward side.
+            Bench => {
+                let step = (3.3 * cross.abs()).max(1.95 * along.abs()) + 0.45 * d.length();
+                0.47 * mjuk(1.32, 0.71, step) + 0.42 * mjuk(0.76, 0.45, step - 0.94 * cross)
+            }
+            // A cinder rim breached towards the beach.
+            Vent => {
+                let rim = vec2(3.1 * (cross + 0.14), 2.45 * along).length();
+                mjuk(1.34, 0.60, rim)
+                    * (0.32 + 0.68 * mjuk(0.09, 0.52, rim))
+                    * mjuk(-0.41, -0.02, cross)
+            }
+            // The western ridge descends in two overlapping rounded spurs.
+            Spur => {
+                let knoll = |x: f32, y: f32| mjuk(1., -0.08, vec2(3.2 * x, 1.94 * y).length());
+                0.76 * knoll(cross, along).max(0.68 * knoll(cross - 0.16, along + 0.28))
+            }
+            Salt => return 2.37 * edge * mjuk(0.38, 0.12, cross.abs() + 0.47 * along.abs()),
+        };
+        // The inland face slopes down towards both return routes. Keep
+        // the break visible above the near edge even on a flat ledge.
+        let slope = 1. - 0.23 * mjuk(-0.02, 0.21, d.x);
+        self.run * 0.46 * edge * profile * slope
+    }
+
     fn sculpt(&self, p: Vec2, q: Vec2, h: f32) -> f32 {
         let u = q.x;
         let v = q.y;
@@ -347,8 +402,7 @@ impl Pass {
         };
         let crown =
             self.run * self.rise * outline(self.rock, spur + vec2(wear, wear * 0.68), self.skew);
-        let back = if salt { 2.37 } else { 0.46 * self.run }
-            * (1. - (q - self.home()).length() * 2.36).max(0.);
+        let back = self.remnant(q, erosion);
         let [a, b] = self.shelves();
         let crag = |p: Vec2| mjuk(0.34, 0., p.length());
         let twins =
