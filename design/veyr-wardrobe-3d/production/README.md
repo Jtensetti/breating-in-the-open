@@ -1,6 +1,6 @@
 # Wardrobe production
 
-[Current register and next group](index.md) · [Elves and Knytlings](comparisons.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Winter and water](winter-and-water.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Verified assets](status.json) · [Illustrated sources](../../veyr-wardrobe/index.md) · [Finishing brief](HANDOFF.md)
+[Current register and next group](index.md) · [Elves and Knytlings](comparisons.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [From the stable to the shaft](stable-to-shaft.md) · [Winter and water](winter-and-water.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Verified assets](status.json) · [Illustrated sources](../../veyr-wardrobe/index.md) · [Finishing brief](HANDOFF.md)
 
 Work from the current tip of `design/veyr-kit-1.5.1` in `Jtensetti/breating-in-the-open`. Keep source plates, high-detail studies and playable project files separate. The original eight figures remain the reference cast for the linked display case. New releases go in the same model directories and the [production register](index.md).
 
@@ -39,6 +39,7 @@ The selected checks use saved Blender meshes. Run a focused check with the same 
 | 311–341 and 312 | Godot wing transparency, alpha values and opaque surface counts | [Imported membranes](godot-membranes.json) |
 | 311–341 | Transparent membranes and exported material settings | [Wingfolk](wing-checks.json) |
 | 422, 432, 442, 512 | Mask and skirt fit, side lacing setback, reach, knee coverage and horn turns | [Winter and water](snow-checks.json) |
+| 522, 532, 542, 612 | Embroidery above belt, arm guards, signing cuffs, folded wings and latch offsets | [From the stable to the shaft](shaft-checks.json) |
 | 611–641 | Specific surfaces near the harness, tail, coat, apron and crest | [Birdfolk](birdfolk-checks.json) |
 | 711–741 | Tail openings, shoulder cloth and separate rigid ear rotations | [Foxfolk](foxfolk-checks.json) |
 | 811–841 | Harness fit, hat and kerchief openings, gussets, clasps and rigid bell orientations | [Bearfolk](bearfolk-checks.json) |
