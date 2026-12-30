@@ -348,6 +348,7 @@ def main():
                '[Shaft guard, migrant, founder and singer](bird-original-men-motion.md) · '
                '[Rookery Stair children in motion](rook-motion.md) · '
                '[Birdfolk](birdfolk.md) · '
+               '[Fastenings, paddock rail, bread and cape](forge-children-motion.md) · '
                '[Hornfolk](hornfolk.md) · '
                '[Bench, saddle step, lunge and bells](nave-women-motion.md) · '
                '[Shadowfolk](shadowfolk.md) · '

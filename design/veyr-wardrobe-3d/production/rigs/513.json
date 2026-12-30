@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "513",
+    "errors": [],
+    "warnings": [],
+    "joints": 36,
+    "weighted_joints": 28,
+    "meshes": 35,
+    "vertices": 20631,
+    "clips": {
+      "action_513_release": {
+        "seconds": 2.133,
+        "deform_m": 0.4005,
+        "shift_m": 0.3259
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0186,
+        "shift_m": 0.0291
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.2624,
+        "shift_m": 0.2674
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1326,
+        "shift_m": 0.4601,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2028,
+        "shift_m": 0.1895
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/513.png": "ebce55e59a0232ddb9b22bd2ea4aaca87a2aa35b30d493ffbf54d8f7baa023d0",
+    "production/poses/513.json": "30a9af4a64b27e8c6770d47ca888f1b8a2533d314cd166ea56b91d4f69db429c",
+    "rigged/513.glb": "bf6781ea407a2d2dbfc4ffffe8b580ca1e7ee9b5a5f330cedccbf5af817764ec"
+  },
+  "godot": "513.glb  36 bones  35 meshes  action_513_release 78°, idle-loop 6° loop, run-loop 46° loop, turn 90°, walk-loop 25° loop"
+}

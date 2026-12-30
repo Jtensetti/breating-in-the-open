@@ -1,0 +1,30 @@
+{
+  "id": "543",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "e1d374133544e8f3aedd9b06fddc17fc4899da2883f9e9de1b81f130a0801a9f",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/543.json",
+    "pairs": [
+      "Lift cape / Joined shoulders sleeves wrists and palms",
+      "Lift cape / fingers",
+      "Lift cape / Curled crown",
+      "Lift cape / Fringed tails",
+      "Lift cape / horn",
+      "Lift cape / Joined seat and gathered legs",
+      "Fringed tails / fingers",
+      "horn / Standing collar",
+      "horn / Low shell clasp",
+      "Low shell clasp / Cheeks and nose bridge",
+      "Left boot and bindings / Right boot and bindings",
+      "Leaf binding / fingers",
+      "Leaf binding / Joined shoulders sleeves wrists and palms",
+      "Leaf binding / Fringed tails",
+      "Fringed tails / Joined seat and gathered legs",
+      "Lift cape / boot welt"
+    ],
+    "notes": "forge-children-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}
