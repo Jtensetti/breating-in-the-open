@@ -25,6 +25,8 @@ pub const LOADS: [Scene; 16] = [
     Scene::Cloth,
 ];
 
+mod freight;
+const FIRST_RELAY: usize = 256;
 const ROAD_ID: u32 = 0xd300_0000;
 pub fn cargo(o: &Obj) -> usize {
     (o.id & 15) as usize
@@ -54,7 +56,16 @@ fn survey(v: &Varld) -> Vec<Obj> {
         let side = along.perp() * if index % 2 == 0 { 1. } else { -1. };
         // Check the actual collision terrain, other stalls and grown trees.
         // On a steep bank, move the whole group to the other shoulder.
-        for shoulder in [11.5, 8.8, 15.5, 18.] {
+        // Preserve the original harvest slots and their positions. The lighter
+        // relay racks can use the dry inner edge of a steep cut.
+        let relay = index >= FIRST_RELAY;
+        let min_normal = if relay { 0.94 } else { 0.966 };
+        let shoulders: &[f32] = if relay {
+            &[8.8, 7.3, 11.5, 15.5, 18., 7.05, 6.7, 6.4, 6.1]
+        } else {
+            &[11.5, 8.8, 15.5, 18.]
+        };
+        for &shoulder in shoulders {
             for sign in [1., -1.] {
                 let outer = side * sign;
                 for shift in [0., -5., 6., -10., 11.] {
@@ -64,7 +75,7 @@ fn survey(v: &Varld) -> Vec<Obj> {
                         let pos = here(p);
                         if pos.y < 0.7
                             || vag_avst(p) < 7.
-                            || v.normal(pos.x, pos.z, false).y < 0.966
+                            || v.normal(pos.x, pos.z, false).y < min_normal
                             || matches!(v.mark(pos.x, pos.z, false), Mark::Vatten | Mark::Lava)
                         {
                             return false;
@@ -93,7 +104,7 @@ fn survey(v: &Varld) -> Vec<Obj> {
                         id,
                     }];
                     let next = p - along * 4.6 + outer * 0.9;
-                    if free(next) {
+                    if !relay && free(next) {
                         let sort = match LOADS[load] {
                             Scene::Forge | Scene::Bake | Scene::Glass | Scene::Signal => {
                                 Objekt::Lager
@@ -123,13 +134,7 @@ fn survey(v: &Varld) -> Vec<Obj> {
         // Cart leaving the market, casting bed, a finished bell at the gate.
         for (j, t) in [0.23, 0.54, 0.82].into_iter().enumerate() {
             let (site, tangent) = foundry::on_road(start, gate, t);
-            stop(
-                i * 32 + j,
-                site,
-                tangent,
-                4 * i + [0, 2, 3][j],
-                1.22,
-            );
+            stop(i * 32 + j, site, tangent, 4 * i + [0, 2, 3][j], 1.22);
         }
         let trail = INLAND_TRAIL.map(|q| out * q.x + out.perp() * q.y);
         for (j, w) in trail.windows(2).enumerate().skip(1) {
@@ -177,6 +182,7 @@ fn survey(v: &Varld) -> Vec<Obj> {
             );
         }
     }
+    freight::place(stop);
     loads
 }
 

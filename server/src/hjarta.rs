@@ -22,7 +22,7 @@ use std::sync::mpsc::{Receiver, channel};
 use std::time::{Duration, Instant};
 
 #[derive(Clone, Default, Serialize, Deserialize)]
-struct Data { mer: JagMer, pos: Vec3, #[serde(default)] journal: Journal }
+struct Data { #[serde(default)] refuge: Option<Vec3>, mer: JagMer, pos: Vec3, #[serde(default)] journal: Journal }
 
 // The former outer shelf needs a legacy correction. In the flooded yard,
 // preserve airborne and swimming saves while lifting buried travellers to
@@ -309,7 +309,9 @@ impl Hjarta {
                 if !bort.is_empty() { for r in bort { self.inst.remove(&r); } self.karta_ny = true; }
             }
             TillHjarta::Framme { id, epok } => { if let Some(k) = self.kar.get_mut(&id) { if k.epok == epok { k.nod = Some(n); k.inne = true; k.sedd = Instant::now(); let j = k.d.journal.clone(); self.till(id, TillKlient::Journal(j)); } else { let e = k.epok; self.ut.push((n, FranHjarta::Kasta { id, epok: e })); } } }
-            TillHjarta::Punkt { id, epok, rum, pos } => { if let Some(k) = self.kar.get_mut(&id) && k.epok == epok { k.rum = rum; k.sedd = Instant::now(); if pos.is_finite() { if k.d.pos.distance(pos) > 1.0 { k.smutsig = true; } k.d.pos = pos; } } }
+            TillHjarta::Punkt { id, epok, rum, pos, refuge } => { if let Some(k) = self.kar.get_mut(&id) && k.epok == epok { k.rum = rum; k.sedd = Instant::now(); if pos.is_finite() { if k.d.pos.distance(pos) > 1.0 || k.d.refuge != refuge { k.smutsig = true; }
+                k.d.refuge = refuge;
+                k.d.pos = pos; } } }
             TillHjarta::Loggade { id, epok } => { if self.kar.get(&id).is_some_and(|k| k.epok == epok) { self.ut_loggad(id); } }
             TillHjarta::Op(nr, op) => { let ok = self.gor(nr, op); self.ut.push((n, FranHjarta::Klar { op: nr, ok })); self.ops += 1; }
             TillHjarta::Kmd { id, kmd, plats } => { if let Some(k) = self.kar.get_mut(&id) && k.nod == Some(n) { if plats.pos.is_finite() { k.d.pos = plats.pos; } self.kmd(id, kmd, plats); } }
@@ -356,7 +358,7 @@ impl Hjarta {
         let id = match self.hitta(namn) {
             Some(id) => { let r: String = self.bok.db.query_row("SELECT nyckel FROM kar WHERE id=?", [id as i64], |r| r.get(0)).map_err(|_| "fel")?; if r != h { return Err("fel_nyckel"); } if import.is_some() { return Err("namn_upptaget"); } id }
             None => {
-                let mut d = Data { journal: Journal::default(), mer: JagMer { namn: namn.into(), ..Default::default() }, pos: karna::uppdrag::start(origin).ok_or("fel_plats")? };
+                let mut d = Data { refuge: None, journal: Journal::default(), mer: JagMer { namn: namn.into(), ..Default::default() }, pos: karna::uppdrag::start(origin).ok_or("fel_plats")? };
                 let mut saker = vec![(Sak::Bar, 5)];
                 if let Some(b) = import {
                     if !self.val.importera { return Err("import_av"); }
@@ -389,7 +391,7 @@ impl Hjarta {
         let mer = self.mer(id);
         let k = self.kar.get_mut(&id).unwrap(); k.nod = Some(n); k.inne = true; k.sedd = Instant::now(); k.rum = rum;
         let p = if rum != 0 { karna::instans::Instans::ny(self.inst[&rum].mall as usize).start } else { pos };
-        self.ut.push((n, FranHjarta::Skapa { id, epok, token, mer: Box::new(mer), rum, pos: p }));
+        self.ut.push((n, FranHjarta::Skapa { refuge: k.d.refuge, id, epok, token, mer: Box::new(mer), rum, pos: p }));
         self.andra(id);
         if !akta { self.sag(id, "fil_andrad", &[]); }
         Ok(TillKlient::Valkommen { id, adress, token })
@@ -412,7 +414,7 @@ impl Hjarta {
     }
     fn sag_varlden(&mut self) {
         let nu = self.tid();
-        let v = VarldMer { fyrar: self.saml.fyrar.clone(), klapp: self.saml.klapp, par: self.saml.par.map(|p| p.floor()), vindpelare: self.saml.vindpelare, vackta: self.saml.vackta, gap: self.saml.gap, utandning: nu < self.saml.utandning_till, overmakt: self.saml.overmakt(), cykel: self.saml.cykel, baser: self.baser.iter().map(|b| (b.klan, b.namn.clone(), b.pos, b.skydd.belagring.filter(|x| nu < x.slut))).collect(), inloggade: self.kar.values().filter(|k| k.inne).count() as u32 };
+        let v = VarldMer { released: self.saml.released, fyrar: self.saml.fyrar.clone(), klapp: self.saml.klapp, par: self.saml.par.map(|p| p.floor()), vindpelare: self.saml.vindpelare, vackta: self.saml.vackta, gap: self.saml.gap, utandning: nu < self.saml.utandning_till, overmakt: self.saml.overmakt(), cykel: self.saml.cykel, baser: self.baser.iter().map(|b| (b.klan, b.namn.clone(), b.pos, b.skydd.belagring.filter(|x| nu < x.slut))).collect(), inloggade: self.kar.values().filter(|k| k.inne).count() as u32 };
         let s = Samhalle { nyss: HashMap::new(), ..self.saml.clone() };
         for n in self.noder.values() { n.ror.skicka(&FranHjarta::Samhalle(Box::new(s.clone()), Box::new(v.clone()))); }
     }
@@ -431,6 +433,13 @@ impl Hjarta {
     fn gor(&mut self, nr: u64, op: Op) -> bool {
         let nu = self.tid();
         match op {
+            Op::Unbolt { cycle, slot } => {
+                if self.saml.release(cycle, slot as usize) {
+                    self.andrat.insert("samhalle");
+                    self.sag_varlden();
+                }
+                true
+            }
             Op::Minne { id, spar } => self.notera(id, spar),
             Op::Fynd { till, saker, orsak } => self.ge(nr, till, &saker, &orsak),
             Op::At { id, sak } => {

@@ -817,9 +817,110 @@ func _vattenskalar() -> void:
 		skalar.append(skal)
 	bygg_del("Skalstod",48.0)
 
+# Gallery walls, ceilings and the climb use the server's actual footprints.
+# No map marker or pillar of light gives away a cut from the next ridge.
+func _mine_cuts() -> void:
+	for cut: Array in varld.mine_cuts():
+		var index: int = cut[0]
+		var line: Array = cut[1]
+		var rock: Color = [Color("c69059"),Color("616579"),Color("503734")][index]
+		var trim: Color = [Color("fff0bc"),Color("b0c7ce"),Color("c97544")][index]
+		var mouth: Vector3 = line[0]
+		var below := mouth.y < -340.0
+		if below: rock = rock.darkened(0.35)
+		for slab: Array in cut[2]:
+			var size: Vector3 = slab[1]
+			var centre: Vector3 = slab[0]
+			plats(centre)
+			bit("box",O,size,rock)
+			# Sandstone ledges, slate flakes and dark clinker break the silhouette.
+			for j in 3:
+				var broad := size.x > size.z
+				var side := Z if broad else X
+				var axis := X if broad else Z
+				var off := axis * ((j-1)*2.21) + Y * (0.32 - 0.28*j)
+				var ledge := Vector3(1.63,0.68,1.10) if broad else Vector3(1.10,0.68,1.63)
+				if size.y < 2.0:
+					off += Y * 1.06
+					ledge = Vector3(2.42,1.19,3.98)
+				bit("klot",off,ledge,rock.lightened(0.04*j),Basis(side,0.18*(j-1)))
+		for i in line.size():
+			var p: Vector3 = line[i]
+			var dir: Vector3 = p-line[i-1] if i>0 else line[1]-p
+			dir.y = 0
+			dir = dir.normalized()
+			plats(p,atan2(dir.x,dir.z))
+			for signum in [-1,1]:
+				var foot: Vector3 = X * (1.87*signum)
+				stav(foot-Y*0.55,foot+Y*4.22,0.133,SHADE)
+				stav(foot+Y*2.83,foot*0.46+Y*4.04,0.103,SHADE)
+				bit("box",foot+Y*2.48,Vector3(0.32,0.12,0.32),trim)
+			stav(-X*2.+4.12*Y,X*2.+4.12*Y,0.19,SHADE)
+			if i%2==1:
+				stav(X*1.72+Y*4.04,X*1.72+Y*2.36,0.025,BRASS)
+				bit("klot",X*1.72+Y*2.3,Vector3(0.11,0.19,0.11),trim,Basis.IDENTITY,3)
+			if i==0:
+				# The wash of shells reaches the sand. The mines have broken haul rails.
+				for j in 13:
+					var v := Vector3(sin(1.7*j)*0.74,0,-0.43*j)
+					var w := ort*v
+					v.y = (varld.cave_floor(w.x,w.z) if below else varld.survey_floor(w.x,w.z))-p.y+0.07
+					if index==0:
+						bit("klot",v,Vector3(0.14,0.08,0.19),trim,Basis(Y,j*0.73))
+					elif j%2==0:
+						bit("box",v,Vector3(1.94,0.16,0.21),SHADE,Basis(Y,j*0.012))
+			if i==line.size()-1:
+				for x in [-0.5,0.5]:
+					stav(Vector3(x,-0.45,1.42),Vector3(x,4.7,1.87),0.074,BRASS)
+				for k in 13:
+					var a := Vector3(0,k*0.36,1.46+k*0.031)
+					stav(a-X*0.51,a+X*0.51,0.047,trim)
+				for leaf in 4:
+					bit("box",Vector3(1.18,1.33+leaf*0.19,1.97),Vector3(0.53,0.12,0.12),BRASS)
+		bygg_del("MineCut",380.0)
+
+# The two village lifts precede the ten paired freight stations. Match the
+# landing to the old load with an overhead sign that leaves room on the deck.
+func _freight_head(slot: int, lower: bool) -> void:
+	for i in 4:
+		bit("box",Vector3(-0.45+0.3*i,4.0,0.2),Vector3(0.18,0.33,0.065),BRASS,Basis(Z,PI*0.25))
+	if slot < 6: return
+	if lower:
+		for j in 12:
+			var u := radie(j*PI/6.0)*12.0
+			var world := ort*u
+			u.y = varld.cave_floor(world.x,world.z)-ort.origin.y+0.09
+			ring(u,0.42)
+	match slot:
+		6:
+			for z in [-0.34,0.34]:
+				stav(Vector3(-2.2,4.6,z),Vector3(2.2,4.6,z),0.065,SHADE)
+			for k in 6:
+				bit("box",Vector3(-1.25+k*0.5,4.58,0),Vector3(0.47,0.1,0.84),IVORY)
+		7:
+			stav(Y*4,Y*5.2,0.08,BRASS)
+			stav(Y*5-X*1.6,Y*5+X*1.6,0.06,BRASS)
+			for x in [-1.4,1.4]:
+				for j in [-1,1]:
+					stav(Vector3(x,5,0),Vector3(x+j*0.36,4.28,0),0.02,BRASS)
+				bit("rund",Vector3(x,4.26,0),Vector3(0.45,0.08,0.45),BLUE)
+		8:
+			for k in 11:
+				var u := Vector3((k-5)*0.28,4.16+sin(k*PI/10.)*0.78,0)
+				ring(u,0.23,BRASS if k%2==0 else SHADE,Basis(X,PI/2.0)*Basis(Z,0.3))
+		9:
+			for x in [-1.24,0.,1.24]:
+				var u := Vector3(x,4.07,0.0)
+				bit("gren",u+Y*0.31,Vector3(0.43,0.63,0.43),SHADE)
+				for k in 4:
+					ring(u+Y*(0.1+0.13*k),0.43-0.032*k,BRASS)
+				for k in 5:
+					bit("klot",u+radie(k*1.26)*0.18+Y*0.65,Vector3.ONE*0.13,TILE)
+
 func _schakt() -> void:
-	for q in varld.stationer():
-		var p: Vector3 = q
+	var stations: Array = varld.stationer()
+	for number in stations.size():
+		var p: Vector3 = stations[number]
 		plats(p)
 		for i in 3:
 			ring(Y*(0.075+i*0.011),2.16-i*0.35,BRASS if i!=1 else BLUE)
@@ -836,6 +937,7 @@ func _schakt() -> void:
 		for i in 16:
 			var b := Basis(Y,i*PI/8.)
 			bit("box",b.z*1.04+Y*0.088,Vector3(0.091,0.025,0.81),Color("85dfca"),b,3)
+		if number >= 4: _freight_head((number-4)>>1, p.y < -340.)
 		last("RedLantern",Y*3.34)
 		bygg_del("Hiss",520)
 	plats(Vector3(12,-590,562))
@@ -871,6 +973,7 @@ func bygg(v: Varldsvy) -> void:
 		nr += 1
 	bygg_del("Gard",490)
 	_schakt()
+	_mine_cuts()
 	_vattenskalar()
 	preload("res://skript/drakar.gd").new().bygg(self,v)
 	add_child(blad)

@@ -76,12 +76,16 @@ mod tests {
     #[test]
     fn carry_a_load_from_each_approach_to_the_last_shelf_and_back() {
         let world = Varld::ny();
-        let mount = fysik(&JagLage {
-            rider: Some(Sort::Stenbagge),
-            maxork: MANNISKA.maxork,
-            orkfaktor: 1.,
-            ..Default::default()
-        });
+        let mounted = |sort| {
+            fysik(&JagLage {
+                rider: Some(sort),
+                maxork: MANNISKA.maxork,
+                orkfaktor: 1.,
+                ..Default::default()
+            })
+        };
+        let copperjaw = mounted(Sort::Stenbagge);
+        let bellowram = mounted(Sort::Jattebock);
         let mut metres = 0.;
         let mut failed = vec![];
         for (i, &(name, _)) in reach::SIGHTS.iter().enumerate() {
@@ -105,9 +109,13 @@ mod tests {
             steps.extend_from_within(..steps.len() - 1);
             let half = steps.len() / 2 + 1;
             steps[half..].reverse();
-            for f in [&MANNISKA, &mount] {
+            for (who, f) in [
+                ("walker", &MANNISKA),
+                ("Copperjaw", &copperjaw),
+                ("Bellowram", &bellowram),
+            ] {
                 if travel(&world, &steps, |p| surface_floor(p.x, p.y), f) != Some(false) {
-                    failed.push((name, f.rider));
+                    failed.push((name, who));
                 }
             }
         }

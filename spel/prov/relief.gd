@@ -36,7 +36,7 @@ func shore_mesh(at: Vector2, bridge: bool) -> bool:
 		if Vector2(m.x,m.z).distance_to(at) > 0.05: continue
 		var size: Vector3 = mesh.get_aabb().size
 		if bridge:
-			return absf(size.x - 26.) < 0.05 and absf(size.z - 5.6) < 0.05
+			return absf(size.x - 26.) < 0.05 and absf(size.z - 8.6) < 0.05
 		return size.y > 1. and absf(m.y - game.varld.survey_floor(at.x,at.y)) < 0.05
 	return false
 
@@ -164,4 +164,7 @@ func _ready() -> void:
 	press(KEY_F8)
 	check(not view.active and not game.inne and game.hjalpserver.is_empty() and game.anslutning.is_empty(),"Unexpected session")
 	print("Geography survey failures: ", failures)
+	# Let the final menu transition and its audio reach the mixer before teardown.
+	await get_tree().process_frame
+	await get_tree().process_frame
 	game.avsluta(int(failures > 0))

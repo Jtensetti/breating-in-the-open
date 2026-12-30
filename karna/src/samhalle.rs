@@ -22,6 +22,8 @@ pub struct Samhalle {
     /// Vilka andpelare som är väckta i denna cykel.
     pub vackta: [bool; 4],
     pub gap: bool,
+    /// Lower catches released during this cycle. An old save starts sealed.
+    #[serde(default)] pub released: u16,
     /// Världen andas ut till denna tid: vapenvila och överflöd.
     pub utandning_till: f64,
     /// Old Kettle har fått en hel kläpp (true), ett gjutmönster
@@ -39,8 +41,16 @@ pub enum Gemensamt { Handel, Dungeon, Raid, Karavanskydd }
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
 pub enum Svek { Drap, Ran, Erovring }
 
-impl Default for Samhalle { fn default() -> Self { Samhalle { fyrar: Vec::new(), par: [28.0, 40.0, 50.0, 50.0, 30.0, 42.0], vindpelare: Default::default(), vackta: [false; 4], gap: false, utandning_till: 0.0, klapp: None, cykel: 1, nasta_kvav: 0.0, nyss: HashMap::new() } } }
+impl Default for Samhalle { fn default() -> Self { Samhalle { fyrar: Vec::new(), par: [28.0, 40.0, 50.0, 50.0, 30.0, 42.0], vindpelare: Default::default(), vackta: [false; 4], gap: false, released: 0, utandning_till: 0.0, klapp: None, cykel: 1, nasta_kvav: 0.0, nyss: HashMap::new() } } }
 impl Samhalle {
+    /// Called by the world owner after an ascent, including from another worker.
+    pub fn release(&mut self, cycle: u32, slot: usize) -> bool {
+        if self.cykel != cycle || !self.gap || slot >= crate::varld::passages::COUNT { return false; }
+        let bit = 1 << slot;
+        let new = self.released & bit == 0;
+        self.released |= bit;
+        new
+    }
     fn andra(&mut self, a: u8, b: u8, d: f32) { if a != b { let v = &mut self.par[par(a, b)]; *v = (*v + d).clamp(0.0, 100.0); } }
     /// Två spelare gör något bra ihop. Samma par räknas högst tre gånger per dygn, med fallande värde.
     pub fn samarbete(&mut self, a: (u64, u8), b: (u64, u8), vad: Gemensamt, nu: f64) -> bool {
@@ -63,7 +73,7 @@ impl Samhalle {
         // Efter utandningen smyger Kvavet tillbaka, en pelare i taget
         if self.utandning_till > 0.0 && nu > self.utandning_till && nu > self.nasta_kvav {
             if let Some(i) = self.vackta.iter().position(|&v| v) { self.vackta[i] = false; self.nasta_kvav = nu + 2.0 * TIMME; }
-            else { self.gap = false; self.utandning_till = 0.0; self.cykel += 1; self.klapp = None; }
+            else { self.gap = false; self.released = 0; self.utandning_till = 0.0; self.cykel += 1; self.klapp = None; }
         }
     }
     pub fn relation(&self, a: u8, b: u8, nu: f64) -> Relation {

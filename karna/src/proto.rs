@@ -6,9 +6,8 @@ use crate::samhalle::{Belagring, Brott, Vindpelare};
 use glam::{Vec2, Vec3, vec2, vec3};
 use serde::{Deserialize, Serialize};
 
-// Ground speeds, thermal dives and road collisions must match on both peers.
-// The character and world file formats are unchanged.
-pub const VERSION: u16 = 7;
+// V8 peers share the current cycle's open shafts and tunnel collisions.
+pub const VERSION: u16 = 8;
 
 /// An optional visual profile. The server keeps armour, names and pledges
 /// separate. Wire tags are stable even if the order in a menu changes.
@@ -142,7 +141,7 @@ impl JagMer {
     pub fn part(&self, id: u64, nu: f64) -> Option<crate::strid::Part> { self.valt.then(|| crate::strid::Part { folk: self.folk, grupp: self.gruppid, klan: self.klan, styrka: self.styrka(), markt: self.brott.markt(nu), duell: self.duell, id }) }
 }
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
-pub struct VarldMer { #[serde(default)] pub fyrar: Vec<u8>, pub klapp: Option<bool>, pub par: [f32; 6], pub vindpelare: [Vindpelare; 5], pub vackta: [bool; 4], pub gap: bool, pub utandning: bool, pub overmakt: Option<u8>, pub cykel: u32, pub baser: Vec<(u32, String, Vec2, Option<Belagring>)>, pub inloggade: u32 }
+pub struct VarldMer { #[serde(default)] pub fyrar: Vec<u8>, pub klapp: Option<bool>, pub par: [f32; 6], pub vindpelare: [Vindpelare; 5], pub vackta: [bool; 4], pub gap: bool, #[serde(default)] pub released: u16, pub utandning: bool, pub overmakt: Option<u8>, pub cykel: u32, pub baser: Vec<(u32, String, Vec2, Option<Belagring>)>, pub inloggade: u32 }
 
 /// Hela den egna kroppen, skickas i varje läge så att klienten kan rätta sin förutsägelse.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]

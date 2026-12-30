@@ -370,6 +370,7 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
     } } }
     // Distant tiles carry relief and islands only. Avoid materialising 16
     // collision chunks per tile just to look for home-chart objects.
+    if under { passages::relay_marks(vec2(ox,oz), RUTA, |o| r.obj.push(o)); }
     if ox.abs().max(oz.abs()) > LOCAL_HALF + RUTA { return r; }
     for cz in 0..4 { for cx in 0..4 { r.obj.extend(varld.bit(under, tx * 4 + cx, tz * 4 + cz).obj.iter().filter(|obj| o.lod==0 || !matches!(obj.sort,Objekt::Rush|Objekt::Litter)).copied()); } }
     r

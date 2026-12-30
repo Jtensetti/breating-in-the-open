@@ -20,6 +20,7 @@ use Rock::*;
 
 #[derive(Clone, Copy)]
 struct Pass {
+    turns: [Vec2; 4],
     ribs: &'static [Rib],
     start: Vec2,
     axis: Vec2,
@@ -204,10 +205,12 @@ fn passes() -> &'static [Pass] {
             .into_iter()
             .zip(reach::SIGHTS)
             .zip(RIDGES)
+            .zip(LOW_WAYS)
             .map(
-                |(((angle, step, rock, u, v, rise, skew, wall), &(_, start)), ribs)| {
+                |((((angle, step, rock, u, v, rise, skew, wall), &(_, start)), ribs), turns)| {
                     let axis = Vec2::from_angle(angle.to_radians());
                     Pass {
+                        turns,
                         ribs,
                         start,
                         axis,
@@ -232,7 +235,46 @@ pub fn bearing(index: usize) -> Vec2 {
 
 // The trail rounds the shoulder, climbs the lip and turns into the hollow.
 // The direct scramble over the crest stays unmarked.
-const LIP: Vec2 = vec2(1.30, 1.06);
+// From the first bend to the lip. Each line uses the local bearing and
+// scale of its pass. The last point also locates the actual rock shoulder.
+const fn way(a: (f32, f32), b: (f32, f32), c: (f32, f32), lip: (f32, f32)) -> [Vec2; 4] {
+    [
+        vec2(a.0, a.1),
+        vec2(b.0, b.1),
+        vec2(c.0, c.1),
+        vec2(lip.0, lip.1),
+    ]
+}
+
+#[rustfmt::skip]
+const LOW_WAYS: [[Vec2; 4]; 20] = [
+    // Ports. Anchor sleds need a long level pull, seed carriers cut inside.
+    way((0.31, 0.44), (0.25, 1.08), (0.92, 1.22), (1.42, 1.10)), // Candlewick
+    way((0.39, 0.25), (0.67, 0.77), (1.05, 0.89), (1.36, 0.81)), // Pelican
+    way((0.37, 0.32), (0.10, 0.77), (0.46, 1.23), (1.31, 1.16)), // Ovenbird, around the hot rim
+    way((0.38, 0.27), (0.61, 0.74), (1.04, 0.97), (1.48, 0.91)), // Split Quay, wide beam turn
+    // Island watches. Lookouts keep close to the ridge in bad weather.
+    way((0.33, 0.31), (0.55, 0.66), (0.91, 0.90), (1.32, 0.95)), // Singing Floes
+    way((0.27, 0.35), (0.46, 0.91), (1.01, 1.13), (1.37, 1.02)), // Leeward Sail
+    way((0.38, 0.33), (0.37, 0.74), (0.88, 1.02), (1.36, 0.89)), // Coal Petrel
+    way((0.44, 0.36), (0.71, 0.83), (1.02, 0.89), (1.39, 0.78)), // Lantern Reef
+    // A broad stretcher turn, a dry salt rim, a vent bypass, logging bends.
+    way((0.33, 0.33), (0.41, 0.88), (0.86, 1.19), (1.44, 1.11)), // Harp Spine
+    way((0.47, 0.29), (0.76, 0.57), (0.96, 0.63), (1.25, 0.61)), // Copper Basin
+    way((0.29, 0.45), (0.62, 0.93), (1.05, 1.04), (1.29, 0.92)), // Ember Bowl
+    way((0.48, 0.37), (0.10, 0.92), (0.73, 1.38), (1.39, 1.24)), // Larkwood
+    // Outer shores. Drop into shelter on the stair and above the ash.
+    way((0.25, 0.39), (0.44, 0.72), (0.84, 0.87), (1.28, 0.85)), // Winter Stair
+    way((0.32, 0.47), (0.20, 0.84), (0.85, 1.32), (1.39, 1.17)), // Salt Ledge, packing turn
+    way((0.49, 0.36), (0.76, 0.82), (1.09, 0.88), (1.37, 0.74)), // Sootveil
+    way((0.37, 0.39), (0.27, 0.83), (0.81, 1.12), (1.29, 1.13)), // Wispwater, keep to dry ground
+    // The four corners. Leave room for the rescue line and the brine carts.
+    way((0.29, 0.43), (0.35, 1.05), (0.78, 1.27), (1.30, 1.16)), // Cold Anvil
+    way((0.42, 0.27), (0.54, 0.71), (0.94, 1.14), (1.49, 1.00)), // Sunken Crown
+    way((0.40, 0.38), (0.34, 0.84), (0.92, 1.00), (1.35, 0.96)), // Cinder Hooks, breach in the rim
+    way((0.48, 0.44), (0.78, 0.83), (1.14, 0.99), (1.50, 0.85)), // Last Orchard, hand baskets
+];
+
 const HOLLOW: Vec2 = vec2(1.76, 0.12);
 
 impl Pass {
@@ -240,20 +282,16 @@ impl Pass {
         self.start + (self.axis * local.x + self.side * local.y) * self.run
     }
 
+    fn lip(&self) -> Vec2 {
+        self.turns[3]
+    }
+
     fn trail(&self) -> [Vec2; 7] {
         // Walk towards the first fold before turning along its contour.
         // Leave the summit in front of the traveller as the two routes part.
         let bend = vec2(0.20 + 0.08 * self.skew, 0.11 - 0.05 * self.skew);
-        [
-            Vec2::ZERO,
-            bend,
-            vec2(bend.x + 0.08, 0.29),
-            vec2(0.31 + self.skew * 0.22, 0.65),
-            vec2(0.86, 1.16),
-            LIP,
-            HOLLOW,
-        ]
-        .map(|p| self.point(p))
+        let [a, b, c, lip] = self.turns;
+        [Vec2::ZERO, bend, a, b, c, lip, HOLLOW].map(|p| self.point(p))
     }
 }
 
@@ -369,7 +407,12 @@ impl Pass {
         let salt = matches!(self.rock, Salt);
         // The narrowest faces need a real climb. The flank fans out into
         // a walkable ramp. The flat basin only has low salt crust and pans.
-        let edge = 1. + self.skew * v - 0.22 * v * v;
+        let edge = if salt {
+            // The leeward arm curls around the far cart pan.
+            1. + 0.10 * mjuk(0.08, 0.24, v) - 0.22 * v * v
+        } else {
+            1. + self.skew * v - 0.22 * v * v
+        };
         let toe = if self.wall {
             0.111 + 0.34 * v.abs()
         } else {
@@ -383,7 +426,9 @@ impl Pass {
             vec2((u - 0.94) * 1.21, (v + 0.43) * 0.84).length(),
         );
         let bar = if salt {
-            2.16
+            // The eroded centre frames the distant crown even at walking
+            // height. The intact flanks screen the two pans from a saddle.
+            2.16 + 0.93 * mjuk(0.10, 0.24, v.abs())
         } else {
             self.run * (if self.wall { 0.193 } else { 0.145 } + 0.045 * self.skew)
         };
@@ -426,7 +471,7 @@ impl Pass {
         let lip = if salt {
             0.
         } else {
-            0.056 * self.run * mjuk(0.55, 0., (q - LIP).length())
+            0.056 * self.run * mjuk(0.55, 0., (q - self.lip()).length())
         };
         let valley = self.base + screen.max(crown).max(back).max(lip) + ledges + folds;
         let ground = lerp(h, valley, weight);

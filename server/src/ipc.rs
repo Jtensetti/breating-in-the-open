@@ -34,6 +34,7 @@ pub struct Plats { pub rum: u32, pub pos: Vec3, pub smedja: bool, pub lager: boo
 /// Allt som ändrar vad någon äger eller är. Varje sådan sak har ett eget nummer och räknas en gång.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub enum Op {
+    Unbolt { cycle: u32, slot: u8 },
     Minne { id: u64, spar: karna::uppdrag::Spar },
     Fynd { till: u64, saker: Vec<(Sak, u32)>, orsak: String },
     At { id: u64, sak: Sak },
@@ -55,7 +56,7 @@ pub enum TillHjarta {
     Nod { udp: String, mesh: String, id: Option<u32> },
     Laddning { ms: f32, maxms: f32, efter: u32, byten: u32, varelser: u32, celler: Vec<(Cell, u32)>, narvaro: [[u32; 4]; 5], vagnar: Vec<u64>, rum: Vec<(u32, u16)>, spelare: u32 },
     Framme { id: u64, epok: u32 },
-    Punkt { id: u64, epok: u32, rum: u32, pos: Vec3 },
+    Punkt { refuge: Option<Vec3>, id: u64, epok: u32, rum: u32, pos: Vec3 },
     Loggade { id: u64, epok: u32 },
     Op(u64, Op),
     Kmd { id: u64, kmd: Kmd, plats: Plats },
@@ -66,7 +67,7 @@ pub enum FranHjarta {
     Du { nod: u32 },
     Klocka { tid: f64, tempo: f64 },
     Karta(Karta),
-    Skapa { id: u64, epok: u32, token: u64, mer: Box<JagMer>, rum: u32, pos: Vec3 },
+    Skapa { refuge: Option<Vec3>, id: u64, epok: u32, token: u64, mer: Box<JagMer>, rum: u32, pos: Vec3 },
     Kasta { id: u64, epok: u32 },
     Mer { id: u64, ver: u32, mer: Box<JagMer> },
     Till { id: u64, m: Vec<TillKlient> },

@@ -184,7 +184,7 @@ func prov(k: Karta, blad: int) -> void:
 			expected.append_array(a.regional_lifts)
 			krav(k.punkter == expected, "Exact public list including all works, quays and only an open Rift")
 			krav(k.punkter.has(dial) == varldmer.gap, "Sealed passage hides the dial at spawn")
-			krav(a.deep_sites.size() == 6 and a.regional_lifts.size() == 6, "Six public freight connections")
+			krav(a.deep_sites.size() == 6 and a.regional_lifts.size() == 10, "Six port lifts and four outer depots")
 	var ruta := get_viewport().get_visible_rect().grow(1)
 	for b in [k, k.adress, k.uppgift, k.tecken, k.skala, k.lista.get_meta("rulle")]:
 		krav(ruta.encloses(b.get_global_rect()), "The complete map panel fits on chart %d" % blad)

@@ -21,6 +21,8 @@ pub const HALF_WORLD: f32 = 400_000.;
 /// Half-width of the original chart. Its coast and settlements stay at 1:1 scale.
 pub const LOCAL_HALF: f32 = 4_000.;
 pub mod expanse;
+pub mod passages;
+pub use passages::{outer_lifts, freight_quay};
 mod ytter;
 mod homeland;
 pub mod vaults;
@@ -165,18 +167,12 @@ pub fn hiss(p: Vec3) -> Option<(&'static str, Vec3)> {
             else { None }
         }) { return Some(travel); }
     }
-    // Avoid initializing distant station terrain for ordinary interactions.
-    if !underfold::regional_pocket(vec2(p.x, p.z)) { return None; }
-    regional_lifts().iter().find_map(|lift| {
-        if p.distance(lift.top) < 3. { Some(("g_regional_down", lift.bottom)) }
-        else if p.distance(lift.bottom) < 3. { Some(("g_regional_up", lift.top)) }
-        else { None }
-    })
+    passages::crossing(p).map(|(i,to)| (passages::instruction(i,ar_under(to.y)),to))
 }
 
 pub fn tryckficka(p: Vec3) -> bool {
     ar_under(p.y) && (vec2(p.x, p.z).distance_squared(NEDRE) <= FICKA_R * FICKA_R
-        || underfold::regional_pocket(vec2(p.x, p.z)))
+        || passages::near_freight(vec2(p.x, p.z)) || passages::sheltered(p))
 }
 
 /// Förseglade hjärtan i The Underfold (P-01). Ljus ändrar sikten,

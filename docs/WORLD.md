@@ -145,6 +145,10 @@ The Stormkin move half the city with the herds, leaving wells, paved courtyards 
 
 The first three columns correspond to the three layers. At each fixed anchor, players should recognise the connection, predict something about another height and test their theory. Four closed leaves identify crossings that require the world to awaken. Once all Breath Pillars have awakened, the main passage at Old Survey opens. Local shafts open from within for later travel in the same cycle. A closing passage must always let remaining travellers out.
 
+The four outer depots operate at The Hammer Scar, The Three Prongs, The Hooked Rift and The Pith. Their counterweights once carried stretchers, salt, inspection chains and orchard baskets. The six home freight shafts and these four depots have independent catches. The enclosed store at Old Kettle keeps its public practice lift. Its inner gate follows Old Survey.
+
+Three older routes have no public chart entry. In **The Shell Drain**, crews lowered empty baskets weighted with shells to stop them snagging on the crooked sides of the salt shaft. The broken shells continue onto the sand. **The Last Splint** once served the slate cutters under Harp Spine. The wood they used for stretcher poles still braces the turns. **Ashman's Wicket** turns twice to keep the blast of grit away from the inspection ladder. Follow the sleepers into the ash. The lower catches work even when power is lost.
+
 | The High Drift | The Reach | The Underfold | What the layers reveal |
 |---|---|---|---|
 | Kite's End | Old Survey | The Inverted Dial | As the sun passes the bell, its shadow points to the hole in the compass rose that leads to a ledge at the bottom. |
@@ -183,7 +187,7 @@ Follow the coast clockwise from northern Skeld. Each row gives a local way to tr
 | **The Porcelain Hills**, from The Glassfields | Kilnsea, Blue Handle, The Crazed Road | Painted Lip / The Glaze Run | Rain fills cracks and makes the mountain conductive. Place a vessel in the right spot or float on the cooling glaze. |
 | **The Black Aprons**, south of Varnhold | Greasewater, Whetstone, The Ash Tables | Soot Garden / The Buried Mill | The wheel churns up soot in the fishers' pond. Divert the millrace or collect soot to make ink for ferry charts. |
 | **The Thirsting Coast**, from Widow's Crossing | Ladles, Orphan Spit, The Bitter Pump | Cistern Nine / The Inkwell | Choose which well gets the cloud water. A reversed pump reveals an older vein of fresh water. |
-| **Tern Orchard**, from The Salt Gardens | White Pippin, The Roost, Windfall Quay | The Wicker Ark / The Long Cellar | Birds steal the harvest but carry pips to new islands. Protect the crop with nets or follow the seeds to a rare graft. |
+| **Tern Orchard**, from The Salt Gardens | White Pippin, The Roost, Windfall Quay | The Wicker Ark / The Long Cell | Birds steal the harvest but carry pips to new islands. Protect the crop with nets or follow the seeds to a rare graft. |
 | **The Low Republic**, west of Lyrhaven | Fenmarket, The Narrow Court, Goose Island | The Upper House / The Deep Jury | A trial takes place in three boats. Sail the evidence to court or lower the water until all three boats rest on the same bed. |
 | **Gannetglass**, from The Sleeping Fleet | Needle Port, The Splinter, Honey Shoal | Sun Lens / The Wax Galleries | Beacons blind seabirds. Turn the lens with the sun or light small lamps in the coral cavities to guide boats. |
 | **The Thawing March**, from Saint Orla's Steps | Winter Ferry, Broken Ladle, Foxglove Tarn | The Snow Sieve / The Blue Orchard | Meltwater cuts the village off from its boats. Build an ice pier or drag the fence to shore to make rafts. |

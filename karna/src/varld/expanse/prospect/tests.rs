@@ -27,11 +27,7 @@ fn visible(eye: Vec2, y: f32, target: Vec2, lift: f32) -> bool {
 }
 
 impl Pass {
-    fn first_view(&self, offset: f32, boom: f32) -> [bool; 4] {
-        let step = self.start + self.side * offset;
-        let eye =
-            step - self.axis * (4.45 * 0.18_f32.cos() * boom) + self.axis.perp() * 0.38 * boom;
-        let y = ground(step) + lerp(1.65, 1.82 + 4.45 * 0.18_f32.sin(), boom);
+    fn first_view(&self, eye: Vec2, y: f32) -> [bool; 4] {
         let [a, b] = self.shelves();
         let top = self.point(
             self.crown
@@ -69,15 +65,32 @@ fn silhouette_hides_the_foot_and_flanks_across_the_approach() {
     let mut failures = Vec::new();
     for (pass, &(name, _)) in passes().iter().zip(reach::SIGHTS) {
         for d in [-2., 0., 2.] {
-            for boom in [0., 1.] {
-                assert_eq!(
-                    pass.first_view(d, boom),
-                    [true; 4],
-                    "{name} lateral {d}, boom {boom}"
-                );
+            let at = pass.start + pass.side * d;
+            assert_eq!(
+                pass.first_view(at, ground(at) + 1.65),
+                [true; 4],
+                "{name} lateral {d}"
+            );
+
+            // Settled, unobstructed shoulder boom in huvud.gd. A taller
+            // saddle sees over the salt crust long before a walker does.
+            use crate::data::Sort::{Jattebock, Stenbagge};
+            for mount in [None, Some(Stenbagge), Some(Jattebock)] {
+                let saddle = mount.map_or(0., |s| s.def().rid.unwrap().sits);
+                let boom = 4.45 + (0.82 * saddle).min(4.8);
+                let pivot = if mount.is_some() { saddle + 1.08 } else { 1.47 };
+                for pitch in [-0.121_f32, -0.15, -0.18] {
+                    let eye = at - pass.axis * (boom * pitch.cos()) + pass.axis.perp() * 0.38;
+                    let y = ground(at) + pivot + 0.35 - boom * pitch.sin();
+                    assert_eq!(
+                        pass.first_view(eye, y),
+                        [true; 4],
+                        "{name} lateral {d} mount {mount:?} pitch {pitch}"
+                    );
+                }
             }
         }
-        for eye in [pass.point(Vec2::X), pass.point(LIP)] {
+        for eye in [pass.point(Vec2::X), pass.point(pass.lip())] {
             let view = pass.second_view(eye);
             if view != [true; 4] {
                 failures.push((name, eye, view));
@@ -85,6 +98,39 @@ fn silhouette_hides_the_foot_and_flanks_across_the_approach() {
         }
     }
     assert!(failures.is_empty(), "{failures:?}");
+}
+
+#[test]
+fn the_dry_cart_pan_and_the_timber_switchback_offer_different_tradeoffs() {
+    // Compare route lengths relative to each local crest. Scaling a single
+    // path to match the run of every hill used to give a 71–73% premium.
+    let mut groups = [0; 3];
+    for (pass, &(name, _)) in passes().iter().zip(reach::SIGHTS) {
+        let low: f32 = pass.trail().windows(2).map(|p| p[0].distance(p[1])).sum();
+        let direct = pass.run + pass.point(Vec2::X).distance(pass.point(HOLLOW));
+        let relative = low / direct;
+        assert!(relative > 1., "{name} low way no longer a detour");
+        if name == "Copper Basin" {
+            assert!(
+                relative < 1.35,
+                "the salt cart should stay close to the rim"
+            );
+        }
+        if name == "Larkwood" {
+            assert!(relative > 2., "the log skid should double back");
+        }
+        groups[if relative < 1.5 {
+            0
+        } else if relative < 1.8 {
+            1
+        } else {
+            2
+        }] += 1;
+    }
+    assert!(
+        groups.iter().all(|&count| count >= 3),
+        "detours by cost {groups:?}"
+    );
 }
 
 #[test]

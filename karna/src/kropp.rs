@@ -166,6 +166,7 @@ impl Omgivning<'_> {
         match self.rum {
             Rum::Varld => {
                 vaults::obstacles(p, r, ut);
+                passages::obstacles(p, r, ut);
                 expanse::landings::obstacles(p, r, ut);
                 for site in rescue::sites() {
                     let q = site.pos;

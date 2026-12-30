@@ -127,6 +127,18 @@ The geography example measures 582.56 km along the four curves in two-metre step
 * Run `cargo test --frozen -p server --test wayside expanse::` for the network round trip. A temporary world starts the traveller on one bank. The test walks to midspan, restarts the server, walks to the opposite bank and verifies the next login. A second test repeats the save check on all three layers at a distant address.
 * The lower quay approaches and the outer circuit now continue these four roads. See the route checks below. Long multiplayer frame pacing and independent wayfinding still need a separate playthrough.
 
+## Stage 2.2 · The coast exit and the long roads · 30 December 2026
+
+At [Pelican’s Table](WORLD.md) a line of broken shells leads out of a salt shaft onto dry sand. The two turns hide the water from the ladder. At Harp Spine the slate cutters left splints and timbers. In the Ember Bowl the inspection crew bent their gallery twice to keep grit off the rungs. Each route has a walkable gallery at each end. **E** crosses the vertical span. None has a chart pin.
+
+Six home freight stations, four new outer depots and the three ladders follow W-08. Enter through Old Survey first. Opening a local catch from below lets other travellers use that crossing until the cycle ends. The escape direction always works. Client and server now use protocol 8. Older JSON saves start with no catches released and no remembered shelter.
+
+* In the controller, all three routes passed both ways. The beach test checks the material, dry footing ten metres out and water beyond. The packaged server restored the shared bolt and the lower refuge after a restart with two travellers.
+* On 20 underground roads, 180 recovery tests found a stop within the previous two kilometres and checked the return to that stop. They inject the last visit. The network test records an actual visit. Marked shelters limit the cost of a loss. The long travel times below still matter.
+* Across 540 simulated approaches on foot and on two mounts, each of the 20 passes kept the summit and the low trail in frame while hiding the destination. The road test counts visible work, wayposts and the flooded gap on the causeway. At Split Quay the deck now spans 8.6 metres across. Ovenbird has a tested ascent, abort and return. The other island approaches still need equivalent flight trials.
+* With 500 local clients using one, four and ten freight lifts in separate runs, each run produced 500 distinct standing positions. Everyone remained at full health after a minute of simulated waiting and all positions survived restart. Repeat with `AUDIT_N=500 cargo test --frozen -p server --test wayside quays::freight_crowd_survives_unloading_and_restart -- --ignored --nocapture --test-threads=1`. This measures loopback traffic starting at usable lifts. First access through Old Survey and sustained arrivals over a network still need testing.
+* The universal Mac build started headless on Apple Silicon. All four packaged restart probes, 513 regular Rust unit tests and 12,382 atlas checks passed. A test-only change after packaging lets the last menu transition settle for two frames before quitting. Three consecutive headless geography runs then finished without audio warnings. Visual legibility in a running window and frame times remain open. Archive SHA-256 `00c9b4714bb4620dfa866d2fa8854dc686d76766caacd9d7d78404cf4691595c`.
+
 ## Stage 2.2 · From the lifts to the outer circuit · 30 December 2026
 
 ### Reading the ground
@@ -155,7 +167,7 @@ The four ramps begin at existing lower lift landings. They skirt the working yar
 | Greasewater | The Cold Kiln | The Clinker Ring | The Black Curtain | The Hooked Rift and The Pith |
 | White Pippin | The Joined Keels | Larkwood's Roots | The Lantern Pool | The Pith and The Hammer Scar |
 
-From the old chart boundary to the first port, a Copperjaw takes 4.01–5.52 hours each way at its ordinary gait. The shaft lies another 2–3.5 km back along the ramp. For the first short hauls, use the change of bearers at Hullfast, the loaded turn at Easting, the inspection bend at Greasewater and the timber bend at White Pippin. The long roads still need places to stop and work between ports.
+From the old chart boundary to the first port, a Copperjaw takes 4.01–5.52 hours each way at its ordinary gait. The shaft lies another 2–3.5 km back along the ramp. For the first short hauls, use the change of bearers at Hullfast, the loaded turn at Easting, the inspection bend at Greasewater and the timber bend at White Pippin. The later shelter pass adds stops between ports. Jobs along these stretches remain open.
 
 ### Repeating the checks
 

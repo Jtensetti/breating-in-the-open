@@ -41,6 +41,8 @@ pub(super) fn walk(s: &mut Sim, to: Vec2, name: &str) {
 fn six_regional_freight_excursions_are_walkable_both_ways() {
     for (i, (lift, site)) in regional_lifts().iter().zip(deep_sites()).enumerate() {
         let mut s = Sim::ny(1);
+        for pillar in 0..4 { s.saml.vack(pillar); }
+        assert!(s.saml.release(s.saml.cykel, i));
         let nr = 31 + i as u8;
         let job = arbete(nr).unwrap();
         let camp = xz(site.camp);
@@ -117,7 +119,7 @@ fn six_regional_freight_excursions_are_walkable_both_ways() {
         assert!(s.v[0].k.pos.distance(lift.top) < 0.05);
         assert_eq!(s.v[0].sp.as_ref().unwrap().utepos, lift.top);
         assert_eq!(s.spara_nu, [7, 7]);
-        assert!(!s.varld.gap_oppet.get());
+        assert!(s.saml.gap && s.saml.released == 1 << i);
         eprintln!(
             "{} to {} and back in {} ticks",
             lift.name, site.name, s.tick
@@ -306,6 +308,8 @@ fn long_cell_orchard_returns_to_white_pippin_both_ways() {
     let lift = regional_lifts()[5];
     let site = deep_sites()[5];
     let mut s = Sim::ny(1);
+    for pillar in 0..4 { s.saml.vack(pillar); }
+    assert!(s.saml.release(s.saml.cykel, 5));
     s.lagg_till(spelare(lift.top, true));
     let full = s.v[0].maxhp;
     hall(&mut s, knapp::ANVAND, 12);
@@ -351,6 +355,8 @@ fn buried_mill_upper_yard_and_dry_race_join_the_old_lamp_road() {
     let site = deep_sites()[3];
     let lift = regional_lifts()[3];
     let mut s = Sim::ny(1);
+    for pillar in 0..4 { s.saml.vack(pillar); }
+    assert!(s.saml.release(s.saml.cykel, 3));
     s.lagg_till(spelare(lift.top, true));
     let full = s.v[0].maxhp;
     hall(&mut s, knapp::ANVAND, 12);

@@ -19,7 +19,11 @@ During play, the **World** tab shows the same extent and lets you set a compass 
 
 ## Finding the long roads
 
-Four of the freight lifts lead to old through roads. Look for the trail leaving the lower quay on its seaward side. The lamps behind you mark the lift back to the surface. The little brass rings around it mark the edge of shelter. Check your health before leaving them.
+A bolt with no handle opens from the other side. Once the four Breath Pillars wake, enter through Old Survey. At a lower station, dismount and press **E** to draw the bolt and climb out. The next traveller can use that way down for the rest of the cycle. You can always leave from below, even when the shutters close. The practice lift at Old Kettle still serves its enclosed flour store.
+
+Two lamps across from a brass ring mark a place to rest on a long underground journey. Walk or ride between the lamps and the ring to remember it. Losing a fight on the road takes you back to the last shelter you reached on this trip. Watch what happens to your maximum health as you leave the shelter.
+
+Four of the six home freight lifts lead to old through roads. Look for the trail leaving the lower quay on its seaward side. The lamps behind you mark the lift back to the surface. The little brass rings around it mark the edge of shelter. Check your health before leaving them.
 
 | Lift | Ground to follow | First chamber | Road beyond |
 |---|---|---|---|

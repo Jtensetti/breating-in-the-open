@@ -28,6 +28,10 @@ fn hall(s: &mut Sim, knappar: u16, steg: usize) {
 fn stationerna_stammer_med_terrangen_och_e_ar_en_handling() {
     for (by, mal, nyckel) in hissar().into_iter().chain(regional_lifts().iter().map(|lift| (lift.top, lift.bottom, "g_regional_down"))) {
         let mut s = Sim::ny(1);
+        if let Some((slot,_))=passages::crossing(by) {
+            for i in 0..4 {s.saml.vack(i);}
+            s.saml.release(s.saml.cykel,slot);
+        }
         assert!(hiss(by + Vec3::Y * 4.).is_none());
         assert_eq!(hiss(by), Some((nyckel, mal)));
         for p in [by, mal] {
@@ -211,3 +215,5 @@ mod waterline;
 mod saddle;
 
 mod rescue;
+
+mod passages_test { include!("steg2/passages.rs"); }

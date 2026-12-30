@@ -79,6 +79,21 @@ pub fn befolkning(c: Cell) -> Vec<Bo> {
         firebox::populate(c, &mut homes);
         drovers::below(c, &mut homes);
     }
+    // Preserve the saved cell ordinals. Keep a wandering square (7 m per
+    // axis) and a full body clear of the brass ring at each end.
+    if c.rum == 0 {
+        homes.retain(|b| {
+            let d = b.sort.def();
+            if d.lag != Lag::Kvav { return true; }
+            if tryckficka(b.pos) || freight_quay(b.pos) { return false; }
+            let clearance = FICKA_R + 10. + d.r;
+            regional_lifts().iter().chain(outer_lifts()).all(|lift| {
+                let centre = if c.under { lift.bottom } else { lift.top };
+                (b.pos.y - centre.y).abs() > 25.
+                    || (b.pos - centre).with_y(0.).length_squared() > clearance * clearance
+            })
+        });
+    }
     homes
 }
 

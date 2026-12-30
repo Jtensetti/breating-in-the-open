@@ -156,7 +156,7 @@ impl Nod {
                 for (rum, nod, mall, n, fyll) in &k.instanser { if *nod == self.id && !self.sim.rum.contains_key(rum) { self.sim.oppna_rum(*rum, *mall as usize, *n, *fyll, 0, 0); } }
                 self.karta = k;
             }
-            FranHjarta::Skapa { id, epok, token, mer, rum, pos } => {
+            FranHjarta::Skapa { id, epok, token, mer, rum, pos, refuge } => {
                 self.kasta.insert(id, epok); self.vidare.remove(&id);
                 let mut e = Varelse::ny(id, Sort::Spelare, rum, pos);
                 if rum == 0 && (pos == karna::varld::START ||
@@ -167,6 +167,7 @@ impl Nod {
                 let ver = 0;
                 let mut sp = Sp::ny(*mer, ver, epok, token);
                 if rum == 0 { sp.utepos = pos; }
+                sp.refuge = refuge.filter(|p| p.is_finite() && karna::varld::passages::refuge(*p)==Some(*p));
                 e.sp = Some(Box::new(sp)); e.nystat(self.sim.tid); e.hp = e.maxhp;
                 self.ny_spelare(e);
             }
@@ -611,7 +612,7 @@ impl Nod {
             if k.bort.is_none() && self.token.get(&k.id) == Some(&t) { self.token.remove(&k.id); if let Some(e) = self.sim.ta_bort(k.id) { let epok = e.sp.as_ref().unwrap().epok; self.punkt(&e); self.till_h(TillHjarta::Loggade { id: k.id, epok }); } }
         }
     }
-    fn punkt(&self, e: &Varelse) { let s = e.sp.as_ref().unwrap(); self.till_h(TillHjarta::Punkt { id: e.id, epok: s.epok, rum: e.rum, pos: s.utepos }); }
+    fn punkt(&self, e: &Varelse) { let s = e.sp.as_ref().unwrap(); self.till_h(TillHjarta::Punkt { refuge: s.refuge, id: e.id, epok: s.epok, rum: e.rum, pos: s.utepos }); }
     fn varje_sekund(&mut self) {
         let sek = self.sim.tick / 30;
         for e in self.sim.v.iter().filter(|e| e.spelare() && e.id % 5 == sek % 5) { self.punkt(e); }

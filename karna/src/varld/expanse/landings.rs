@@ -55,6 +55,9 @@ const OVENBIRD: &[Vec2] = &[
 const VENTS: [Vec2; 2] = [vec2(-11., 209.), vec2(-12., 226.)];
 const CUT: Vec2 = vec2(-74., -125.);
 const HALF_SPAN: f32 = 13.;
+// The repaired deck has room for a pair of Bellowrams with a half metre
+// of board beyond either flank. Long timber still takes the cart bend.
+const HALF_BEAM: f32 = 4.3;
 const LEVEL: f32 = 2.4;
 const QUAY: &[Vec2] = &[
     Vec2::ZERO,
@@ -314,7 +317,7 @@ pub fn gangway() -> Hinder {
     let yaw = SIGHTS[3].1.perp().to_angle();
     Hinder {
         klattra: false,
-        ..Hinder::lada(p.x, p.y, HALF_SPAN, 2.8, yaw, LEVEL - 0.48, LEVEL)
+        ..Hinder::lada(p.x, p.y, HALF_SPAN, HALF_BEAM, yaw, LEVEL - 0.48, LEVEL)
     }
 }
 
@@ -338,43 +341,12 @@ pub(crate) fn obstacles(p: Vec3, r: f32, out: &mut Vec<Hinder>) {
     }
 }
 
-/// The two cracks under the drying run vent at opposite phases. Both the
-/// steam on the client and the glider on the server use the world clock.
-pub fn steam(p: Vec3, time: f64) -> impl Iterator<Item = (Vec3, f32)> {
-    let q = vec2(p.x, p.z);
-    let nearby = (-2.0..46.).contains(&p.y) && q.distance_squared(SIGHTS[2].1) < 340. * 340.;
-    let flow = if nearby {
-        crate::varld::andning(time)
-    } else {
-        0.
-    };
-    static MOUTHS: OnceLock<[Vec3; 2]> = OnceLock::new();
-    let vents = MOUTHS.get_or_init(|| {
-        VENTS.map(|v| {
-            let c = world(2, v);
-            vec3(c.x, crate::varld::surface_floor(c.x, c.y), c.y)
-        })
-    });
-    vents
-        .iter()
-        .copied()
-        .zip([flow, -flow])
-        .filter(|(_, strength)| *strength > 0.01)
-}
-
-pub(crate) fn draft(p: Vec3, time: f64) -> f32 {
-    if p.y > 40. || p.y < 0. || vec2(p.x, p.z).distance_squared(SIGHTS[2].1) > 340. * 340. {
-        return 0.;
-    }
-    let Some((vent, strength)) = steam(p, time).next() else {
-        return 0.;
-    };
-    let d = p - vent;
-    if d.y < -0.3 {
-        return 0.;
-    }
-    9. * strength * mjuk(3.2, 1.35, d.x.hypot(d.z)) * mjuk(23., 14., d.y)
-}
+// The two crack mouths dry the racks in turn. Above the racks their
+// steam follows the same chimney. A wing must cross to its centre as
+// the two streams meet and leave the column above the rim of the Roost.
+mod ovenbird;
+pub use ovenbird::steam;
+pub(crate) use ovenbird::draft;
 
 #[cfg(test)]
 mod tests {
@@ -487,6 +459,36 @@ mod tests {
             }
         }
         println!("Outer working tracks, including the cart bend: {length:.1} m");
+    }
+
+    #[test]
+    fn split_quay_supports_both_flanks_in_oncoming_traffic() {
+        let map = Varld::ny();
+        let deck = gangway();
+        let ram = fysik(&JagLage {
+            rider: Some(Sort::Jattebock),
+            maxork: MANNISKA.maxork,
+            orkfaktor: 1.,
+            ..Default::default()
+        });
+        let lane = 2.;
+        assert!(lane - ram.r >= 0.19 && deck.hz - lane - ram.r >= 0.49);
+        for sign in [-1., 1.] {
+            let line = [-23., 23.].map(|y| world(3, CUT + sign * vec2(lane, y)));
+            let mut crossed = false;
+            let trip = observe(&map, &line, |p| surface_floor(p.x, p.y), &ram, |k| {
+                assert_ne!(k.lage, Lage::Sim);
+                let (_, q) = local(vec2(k.pos.x, k.pos.z)).unwrap();
+                let offset = q - CUT;
+                if offset.y.abs() < deck.hx - ram.r {
+                    assert!(offset.x * sign > ram.r);
+                    assert!(offset.x.abs() + ram.r < deck.hz);
+                    assert!((k.pos.y - LEVEL).abs() < 0.05);
+                    crossed = true;
+                }
+            });
+            assert!(crossed && trip == Some(false));
+        }
     }
 
     #[test]

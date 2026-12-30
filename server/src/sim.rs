@@ -4,6 +4,7 @@
 //! skickas samma effekt dit, så regler ser likadana ut mitt i en ruta och över en gräns.
 mod moten;
 mod riding;
+mod quays;
 use karna::mote::{Mote, Order, Nytt, SLAPPER};
 use crate::ipc::{Bas, Cell, Op};
 use crate::innehall::firebox;
@@ -73,6 +74,7 @@ pub(crate) enum Meal {
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Sp {
+    pub refuge: Option<Vec3>,
     sedda: Vec<Spar>,
     pub mer: JagMer, pub merver: u32, pub epok: u32, pub token: u64, pub kit: Faltkit, pub matt: f32, pub ater: f32, pub atersak: u16, pub(crate) meal: Meal,
     pub nere: f32, pub rider: Option<(Sort, f32)>, pub ridork: f32, pub tamjer: f32, pub fast: u64, pub forra: u16, pub kombo: u8, pub slagvila: f32, pub slagkvar: f32, pub slagidag: f32,
@@ -94,6 +96,7 @@ pub struct F { pub f: Falt, pub till: f64, pub av: Option<Part> }
 pub struct RumI { eldar: Vec<moten::Lagereld>, sista_eld: Option<usize>, pub rum: Rum, pub mall: usize, pub klar: bool, pub tom: f32, pub har_haft: bool, pub mote: Option<Mote>, pub order: HashMap<u64, Order>, deltagare: usize }
 
 pub struct Sim {
+    unloading: HashMap<[u32; 3], quays::Unloading>,
     // Live holds on this node's wild animals. Moving out of reach releases them.
     holds: HashMap<u64, Vec<u64>>,
     pub agare: HashMap<(i16, i16), u32>,
@@ -118,7 +121,7 @@ impl Sp {
 
     pub fn ny(mer: JagMer, merver: u32, epok: u32, token: u64) -> Self {
         let kit = Faltkit { kapacitet: 2 + av_fron(mer.fron).1 as u8, ..Default::default() };
-        Sp { sedda: Vec::new(), mer, merver, epok, token, kit, matt: 0.0, ater: 0.0, atersak: 0, meal: Meal::Idle, nere: 0.0, rider: None, ridork: 0.0, tamjer: 0.0, fast: 0, forra: 0, kombo: 0, slagvila: 0.0, slagkvar: 0.0, slagidag: 0.0, parera: 0.0, motslag: 0.0, ack: 0, utepos: START, morker: 0.0, roll: 1, lyft: 0.0, skord: (0, 0), varme: 0.0, svalka: 0.0 }
+        Sp { refuge: None, sedda: Vec::new(), mer, merver, epok, token, kit, matt: 0.0, ater: 0.0, atersak: 0, meal: Meal::Idle, nere: 0.0, rider: None, ridork: 0.0, tamjer: 0.0, fast: 0, forra: 0, kombo: 0, slagvila: 0.0, slagkvar: 0.0, slagidag: 0.0, parera: 0.0, motslag: 0.0, ack: 0, utepos: START, morker: 0.0, roll: 1, lyft: 0.0, skord: (0, 0), varme: 0.0, svalka: 0.0 }
     }
     pub fn eg(&self) -> Egenskaper { egenskaper(self.mer.drakt, self.mer.vapen) }
 }
@@ -201,7 +204,7 @@ pub fn fiender(a: Lag, ap: Option<&Part>, b: Lag, bp: Option<&Part>, z: Zon, par
 
 impl Sim {
     pub fn ny(nod: u32) -> Self {
-        Sim { holds: HashMap::new(), agare: HashMap::new(), back: None, beror: vec![], spara_nu: vec![], nod, varld: Varld::ny(), utom: Rum::Varld, tid: 0.0, tick: 0, v: vec![], ix: HashMap::new(), spoken: HashMap::new(), syn: vec![], grid: HashMap::new(), hgrid: HashMap::new(), falt: HashMap::new(), falt_nytt: vec![], borta: HashMap::new(), borta_nytt: vec![], rum: HashMap::new(), puffar: vec![], eff: vec![], eff_ut: vec![], hande: vec![], op: vec![], till: vec![], saml: Samhalle::default(), par: Samhalle::default().par, slump: Slump(nod as u64 * 7919 + 3), tankar: HashMap::new(), baser: vec![], dod_till: HashMap::new(), nytt: vec![], nummer: 0 }
+        Sim { unloading: HashMap::new(), holds: HashMap::new(), agare: HashMap::new(), back: None, beror: vec![], spara_nu: vec![], nod, varld: Varld::ny(), utom: Rum::Varld, tid: 0.0, tick: 0, v: vec![], ix: HashMap::new(), spoken: HashMap::new(), syn: vec![], grid: HashMap::new(), hgrid: HashMap::new(), falt: HashMap::new(), falt_nytt: vec![], borta: HashMap::new(), borta_nytt: vec![], rum: HashMap::new(), puffar: vec![], eff: vec![], eff_ut: vec![], hande: vec![], op: vec![], till: vec![], saml: Samhalle::default(), par: Samhalle::default().par, slump: Slump(nod as u64 * 7919 + 3), tankar: HashMap::new(), baser: vec![], dod_till: HashMap::new(), nytt: vec![], nummer: 0 }
     }
     pub fn nytt_id(&mut self) -> u64 { self.nummer += 1; 1 << 62 | (self.nod as u64 & 0xffff) << 40 | (self.slump.nasta() & 0xff) << 32 | self.nummer & 0xffff_ffff }
     pub(crate) fn can_spawn(&self, id: u64) -> bool {
@@ -377,6 +380,7 @@ impl Sim {
         self.tid += DT as f64;
         self.bygg_syn();
         self.release_holds();
+        self.unloading.clear();
         let mut v = std::mem::take(&mut self.v);
         for (i, e) in v.iter_mut().enumerate() {
             if e.sp.is_some() { self.spelarsteg(e); } else { self.mobsteg(e, i); }
@@ -463,6 +467,14 @@ impl Sim {
         if e.rum == 0 && ar_under(e.k.pos.y) && e.k.lage == Lage::Klattra && vec2(p.x, p.z).length() < 30.0 && e.k.pos.y > UNDER + 200.0 { e.k.pos = vec3(40.0, 16.0, 0.0); }
         if e.rum == 0 {
             s.utepos = e.k.pos;
+            if e.spelare() && e.hp > 0. && s.nere <= 0. && s.fast == 0
+                && ar_under(e.k.pos.y) && e.k.lage == Lage::Mark && s.mer.valt
+                && self.tick % 6 == e.id % 6
+                && let Some(stop) = passages::refuge(e.k.pos)
+                && s.refuge != Some(stop) {
+                s.refuge = Some(stop);
+                self.spara_nu.push(e.id);
+            }
             if e.spelare() && e.hp > 0. && self.tick % 6 == e.id % 6 {
                 // Skicka varje konstaterad händelse högst en gång per session.
                 let mut se = |spar| if !s.sedda.contains(&spar) {
@@ -584,7 +596,7 @@ impl Sim {
                     }
                     self.handelse(e.rum, har, e.id, Hande::Fyllde { alias: 0, el: Some(el) });
                 }
-            } else if tryck(ny, forra, knapp::BRUKA) {
+            } else if tryck(ny, forra, knapp::BRUKA) && !quays::sheltered(e.rum, e.k.pos) {
                 let spets = verktyg::grepp(har, sikte);
                 let stopp = if s.fast != 0 { None } else {
                     self.med(e.rum, har, |o| forsta_stopp(o, har + Vec3::Y, spets))
@@ -630,7 +642,8 @@ impl Sim {
         // Rammen: ett stort djur i full fart är ett tungt slag
         if let Some((sort, _)) = s.rider && let Some(r) = sort.def().rid {
             let fart = vec2(e.k.vel.x, e.k.vel.z).length();
-            if r.ramm > 0.0 && fart > r.spring * 0.75 && self.tick % 10 == e.id % 10 {
+            if r.ramm > 0.0 && fart > r.spring * 0.75 && self.tick % 10 == e.id % 10
+                && !quays::sheltered(e.rum, e.k.pos) && !quays::sheltered(e.rum, p) {
                 let mut m = vec![]; self.nara(e.rum, p, 4.0, |x| if x.s.id != e.id && x.s.pos.distance(p) < sort.def().r + x.s.sort.def().r + 1.0 { m.push(x.s.id); });
                 for id in m { let mut f = Effekt::ny(id, e); f.skada = r.ramm; f.tyngd = 10.0; f.knuff = e.k.vel.normalize_or_zero() * 14.0 + Vec3::Y * 6.0; self.eff.push(f); }
             }
@@ -660,7 +673,7 @@ impl Sim {
         let f = self.falt.get(&(l.0, l.1, k.0, k.1)).copied();
         if let Some(f) = f {
             if f.f == Falt::Anga && s.nere <= 0.0 { e.hp = (e.hp + ANGA_LAKER * dt).min(e.maxhp); }
-            if let Some(el) = falt_verkan(f.f) && s.nere <= 0.0 {
+            if let Some(el) = falt_verkan(f.f) && s.nere <= 0.0 && !quays::sheltered(e.rum, p) {
                 // Någon annans eld skadar bara den som får skadas. Annars kunde eld bli ett sätt att plåga nybörjare.
                 let far = match (f.av, e.part()) { (Some(a), Some(b)) => a.id == b.id || el != El::Eld || far_skada(&a, &b, self.zon(e.rum, p), &self.par), (None, _) => el != El::Eld || self.zon(e.rum, p) != Zon::Fred, (Some(_), None) => el != El::Eld };
                 if far { paverka(&KOTT, &mut e.st, el, true); }
@@ -672,6 +685,7 @@ impl Sim {
 
     fn slagtraff(&mut self, e: &mut Varelse, s: &mut Sp, eg: &Egenskaper, ind: &Indata) {
         let p = e.k.pos;
+        if quays::sheltered(e.rum, p) { return; }
         let i = s.slagidag as usize;
         if s.fast != 0 { let mut f = Effekt::ny(s.fast, e); f.skada = SLAGSKADA[i] * eg.skada; f.tyngd = 2.0; f.knut = true; self.eff.push(f); return; }
         let fram = vec2(ind.yaw.sin(), ind.yaw.cos());
@@ -762,6 +776,22 @@ impl Sim {
                     self.till.push((e.id, TillKlient::Sag { nyckel: "g_valj_folk".into(), arg: vec![] }));
                     return;
                 }
+                if let Some((slot, _)) = passages::crossing(p) {
+                    if !e.on_foot(s) { return; }
+                    if ar_under(mal.y) {
+                        if !self.saml.gap || self.saml.released & (1 << slot) == 0 {
+                            let key = if self.saml.gap {"g_latched"} else {"g_four_leaves"};
+                            self.till.push((e.id, TillKlient::Sag { nyckel: key.into(), arg: vec![] }));
+                            return;
+                        }
+                    } else if s.mer.valt && self.saml.release(self.saml.cykel, slot) {
+                        // Only the server can witness an ascent. The owner rejects
+                        // delayed operations from the previous world cycle.
+                        self.op.push(Op::Unbolt {cycle:self.saml.cykel, slot:slot as u8});
+                    }
+                }
+                s.refuge = passages::refuge(mal);
+                let mal = self.unload_at(e.id, mal);
                 // Greppet finns bara på denna station. Ett hållet E eller
                 // ett försenat paket får inte utlösa en andra färd.
                 e.k = Kropp { pos: mal, ork: e.k.ork, yaw: e.k.yaw, trott: e.k.trott, ..Default::default() };
@@ -879,7 +909,8 @@ impl Sim {
         if ar_under(p.y) {
             let here = vec2(p.x, p.z);
             let lane = deep_yard(here).map_or(here, |site| vec2(site.landmark.x, site.landmark.z));
-            e.k.pos = if here.distance(NEDRE) < VALV_R { hissar()[1].1 }
+            let home = if here.distance(NEDRE) < VALV_R { hissar()[1].1 }
+                else if let Some(stop) = s.refuge { stop }
                 // Keep travellers on the same excursion even if they fell
                 // beyond the safe pressure ring. A nearby work yard is part
                 // of that route. Death must not buy a trip to Old Survey.
@@ -892,7 +923,16 @@ impl Sim {
                     (q - route * along).length_squared() <= YARD_RADIUS.powi(2)
                 }) {
                     lift.bottom
-                } else { vec3(0., hojd_under(0., 0.), 0.) };
+                } else if here.length() <= HEM_R {
+                    vec3(0., hojd_under(0., 0.), 0.)
+                } else {
+                    // Legacy saves lack a visited station. Rescue in place on
+                    // the sampled floor. Never grant a new exit or cross a wall.
+                    vec3(p.x, under_floor(p.x,p.z), p.z)
+                };
+            e.k.pos = self.unload_at(e.id, home);
+            s.utepos = e.k.pos;
+            self.spara_nu.push(e.id);
             return;
         }
         let q = vec2(p.x, p.z);
@@ -956,7 +996,7 @@ impl Sim {
         if d.fast && d.hjarna != Hjarna::Skjuter { if (self.tick + e.id) % 15 == 0 && d.material.bransle > 0.0 { self.mark_mot_ting(e); } return; }
         let kna = e.sort == Sort::Urandan && e.oppen > 0.0;
         if !e.st.last() && !kna {
-            if (self.tick + ordning as u64) % 3 == 0 { self.tank_mob(e); }
+            if !self.break_pursuit(e) && (self.tick + ordning as u64) % 3 == 0 { self.tank_mob(e); }
             if let Some((a, kvar)) = e.attack {
                 e.ind.dir = Vec2::ZERO;
                 let k = kvar - dt;
@@ -1011,6 +1051,7 @@ impl Sim {
     /// Surveyed scouts keep pursuing a known opponent. Each new traveller
     /// has to give themselves away, even if a companion started the fight.
     pub(crate) fn scout_notices(&self, scout: &Varelse, visitor: &Spoke) -> bool {
+        if quays::sheltered(visitor.rum, visitor.pos) { return false; }
         if scout.mal == visitor.id || !matches!(visitor.sort, Sort::Spelare | Sort::Foljare) {
             return true;
         }
@@ -1046,7 +1087,7 @@ impl Sim {
             self.nara(e.rum, p, syn, |x| {
                 if x.s.id == e.id || x.s.hp <= 0.0 || x.s.sort.def().fast { return; }
                 let dd = x.s.pos.distance(p);
-                if dd > syn { return; }
+                if dd > syn || quays::sheltered(x.s.rum, x.s.pos) { return; }
                 if e.id == firebox::WIDOW && !firebox::in_range(e, x.s.pos) { return; }
                 let ok = match (e.stat.lag, x.s.stat.lag) {
                     (Lag::Kvav, Lag::Folk(_)) => x.s.sort != Sort::Ledare
@@ -1328,6 +1369,13 @@ impl Sim {
         let d = e.sort.def();
         let p = e.k.pos;
         if f.hopp == 8 { e.sista = f.knuff; e.vakt = if f.kraft == -1.0 { 14.0 } else { e.vakt.max(5.0) }; return; }
+        // Re-check the recipient on the owning worker. A projectile or a
+        // remote hit can arrive after the player has crossed the ring.
+        if !f.lyft && f.hopp != 7 && (e.sp.is_some() || e.stat.lag == Lag::Kvav)
+            && quays::sheltered(e.rum, p) {
+            if f.el == Some(El::Vatten) { e.st.brand = 0.; }
+            return;
+        }
         // En blixt som hoppar träffar varje mål högst en gång. Annars studsar den mellan blöta vänner tills de dör.
         if f.el == Some(El::Blixt) && f.hopp < 4 { let nyss = self.tid - e.kedjad < 0.6; if f.hopp > 0 && nyss { return; } e.kedjad = self.tid; }
         if f.hopp == 7 {

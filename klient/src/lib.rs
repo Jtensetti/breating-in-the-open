@@ -275,7 +275,22 @@ impl Varldsvy {
     }
     #[func] fn stationer(&self) -> VarArray {
         hissar().into_iter().flat_map(|(a,b,_)| [v3(a).to_variant(),v3(b).to_variant()])
-            .chain(regional_lifts().iter().flat_map(|lift| [v3(lift.top).to_variant(),v3(lift.bottom).to_variant()])).collect()
+            .chain(regional_lifts().iter().chain(outer_lifts()).flat_map(|lift| [v3(lift.top).to_variant(),v3(lift.bottom).to_variant()])).collect()
+    }
+    /// Unmarked galleries are built from the same slabs used by the movement solver.
+    #[func] fn mine_cuts(&self) -> VarArray {
+        passages::cuts().iter().enumerate().flat_map(|(i,c)| {
+            [&c.surface,&c.lower].into_iter().map(move |line| {
+                let below = ar_under(line[0].y);
+                let route: VarArray = line.iter().map(|p| v3(*p).to_variant()).collect();
+                let stone: VarArray = c.rock.iter().filter(|h| ar_under(h.y0) == below).map(|h| {
+                    let centre = Vector3::new(h.x, (h.y0+h.y1)*0.5, h.z);
+                    let size = Vector3::new(h.hx*2., h.y1-h.y0, h.hz*2.);
+                    varray![centre, size].to_variant()
+                }).collect();
+                varray![i as i32, &route, &stone].to_variant()
+            })
+        }).collect()
     }
     #[func] fn vind_vid(&self, p: Vector3) -> Vector2 {
         let v = vind(g3(p), self.tid()); Vector2::new(v.x,v.y)
@@ -339,7 +354,14 @@ impl Varldsvy {
                 }
             }
             if let Some((key,mal))=hiss(p) {
-                let key=if ar_under(mal.y) && !s.mer.valt {"g_valj_folk"} else {key};
+                let key=if ar_under(mal.y) && !s.mer.valt {"g_valj_folk"}
+                    else if let Some((i,_))=passages::crossing(p) {
+                        let sealed = s.vmer.released & (1<<i)==0;
+                        if ar_under(mal.y) && !s.vmer.gap {"g_four_leaves"}
+                        else if ar_under(mal.y) && sealed {"g_latched"}
+                        else if !ar_under(mal.y) && s.vmer.gap && s.mer.valt && sealed {"g_pull_catch"}
+                        else {key}
+                    } else {key};
                 return varray![key,"",-1];
             }
             if let Some(key)=s.back.as_ref().and_then(|q|q.val(s.id,p)) {return varray![key,"",-1];}
@@ -1228,7 +1250,7 @@ fn kartografi() -> VarDictionary {
     let deep: VarArray = karna::varld::deep_sites().iter().map(|site| {
         varray![site.name, Vector2::new(site.landmark.x, site.landmark.z), site.landmark.y].to_variant()
     }).collect();
-    let lifts: VarArray = regional_lifts().iter().map(|lift|
+    let lifts: VarArray = regional_lifts().iter().chain(outer_lifts()).map(|lift|
         varray![lift.name, Vector2::new(lift.bottom.x, lift.bottom.z), lift.bottom.y].to_variant()
     ).collect();
     let pool = inkwell::shoal();
