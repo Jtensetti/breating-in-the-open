@@ -21,7 +21,7 @@ const CANDIDATES = [
 	["plait", "tip"], ["curls"], ["beard"], ["fall", "fold"], ["train"],
 	["tail", "curl", "curl_02", "curl_03", "curl_04", "curl_05", "curl_06", "curl_07", "curl_08"],
 	["tail", "curl", "curl_02", "curl_03", "curl_04", "curl_05", "curl_06", "curl_07"],
-	["tail", "curl"], ["tail"], ["ear.L", "ear_tip.L"], ["ear.L"]
+	["leaf_outer0.L"], ["fan4.L"], ["tail", "curl"], ["tail"], ["ear.L", "ear_tip.L"], ["ear.L"]
 ]
 var failures := 0
 var count := 0

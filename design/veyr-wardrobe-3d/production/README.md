@@ -63,12 +63,14 @@ Use `python3 production/register_rig.py 712` after rendering actual exported cli
 
 ### Ground contact across the entire mesh
 
-[Ground measurements](ground.json) cover the first 102 reviewed GLBs. [The sampler](../src/check_ground.py) re-imports the clips in Blender, evaluates all bound meshes at every other frame plus each endpoint and records the lowest point of each clip in millimetres. This includes shoes, brush tips, hems and rigid fittings. A negative value means a vertex fell below the studio floor. An airborne frame can have a positive minimum. The lowest sample alone cannot prove foot planting or exclude sliding.
+[Ground measurements](ground.json) cover the first 114 reviewed GLBs. [The sampler](../src/check_ground.py) re-imports the clips in Blender, evaluates all bound meshes at every other frame plus each endpoint and records the lowest point of each clip in millimetres. This includes shoes, brush tips, hems and rigid fittings. A negative value means a vertex fell below the studio floor. An airborne frame can have a positive minimum. The lowest sample alone cannot prove foot planting or exclude sliding.
 
 ```sh
 blender -t 1 -b --factory-startup --disable-autoexec --python-exit-code 1 -P src/check_ground.py -- --json /tmp/wardrobe-ground.json
 ```
 
 The V107 action deploys its studs on a banked surface. Its lowest stud reaches 17.891 mm below the flat studio datum. In the [separate bank measurement](poses/V107-support.json), the lowest stud is 0.0032 mm below its moving support plane and the shoe is 0.0029 mm below it. Use this action with a matching slope.
+
+Two [performer actions](elf-men-motion.md) need narrow supports. The toe hooks on [V109](poses/V109.json) descend 28.471 mm below the cable crown. The hooks wrap past the axis of the 16.41 mm radius wire without crossing it in the 65 sampled frames. On [V309](poses/V309.json) a shoe edge dips 12.678 mm below the rope crown as the sole rolls through ±11°. The lowest vertices of the supporting shoe stay within 0.001 mm of the moving tangent plane. Use the ordinary stance clips on flat ground.
 
 [Wind measurements](wind.json) record the free-joint and clip playback checks by plate ID. The [bell test](../response/test_bell.gd) follows the imported 841 clapper and verifies the contact cues. See the [reproduction steps](../response/README.md).
