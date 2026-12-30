@@ -1,0 +1,37 @@
+{
+  "id": "V205",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "432e63951b8042f702e05b141c74373dae1c0eb6512f9b3b7944c4b21a2aa424",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/V205.json",
+    "pairs": [
+      "horn / sleeve",
+      "horn / hand",
+      "hand / leg",
+      "Left shoe / Right shoe",
+      "Left hand / Right hand",
+      "Left feather fan / hand",
+      "Left feather fan / sleeve",
+      "Left feather fan / sleeve roses",
+      "Left feather ferrule / hand",
+      "Left feather ferrule / sleeve",
+      "Left feather ferrule / sleeve roses",
+      "Lariat / horn",
+      "Lariat / Left feather fan",
+      "Lariat / Left feather ferrule",
+      "Lariat / Copper fall",
+      "Lariat / sleeve",
+      "Lariat / sleeve roses",
+      "Lariat / Left hand",
+      "Lariat / leg",
+      "Lariat / Fitted jacket",
+      "Lariat / shoe",
+      "Copper fall / sleeve",
+      "Copper fall / sleeve roses"
+    ],
+    "notes": "horn-shift-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V305",
+    "errors": [],
+    "warnings": [],
+    "joints": 48,
+    "weighted_joints": 36,
+    "meshes": 48,
+    "vertices": 20127,
+    "clips": {
+      "action_V305_sort": {
+        "seconds": 2.133,
+        "deform_m": 0.6175,
+        "shift_m": 0.6299
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0332,
+        "shift_m": 0.0516
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.325,
+        "shift_m": 0.3759
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1376,
+        "shift_m": 0.7734,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2153,
+        "shift_m": 0.2286
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V305.png": "65641870b40b99bb62a7c92f96ab88aa4a4880e07c191c213f5ac9926d097017",
+    "production/poses/V305.json": "1b347f93f0df16cf455f428cb2d8ba3889dcb2ec124659196f8284634d03ded2",
+    "rigged/V305.glb": "a21f34a5b2007c60ef2fb0b288f3fbb105452436bfcb35322c32e008b075f97b"
+  },
+  "godot": "V305.glb  48 bones  48 meshes  action_V305_sort 116°, idle-loop 4° loop, run-loop 38° loop, turn 90°, walk-loop 23° loop"
+}

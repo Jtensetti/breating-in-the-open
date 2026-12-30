@@ -301,6 +301,7 @@ def main():
                '[Knytling interim studies](knyt-interim.md) · '
                '[Listening guard and approaching judge](shadow-interim-motion.md) · '
                '[Shadowfolk interim studies](shadow-interim.md) · '
+               '[Springs, throw rope and sample pockets](horn-shift-motion.md) · '
                '[Hornfolk shift workers](horn-shift.md) · '
                '[Foxfolk women variations](fox-womenswear.md) · '
                '[Bearfolk men variations in motion](bear-variations-motion.md) · '
