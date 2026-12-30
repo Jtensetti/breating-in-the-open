@@ -1,0 +1,31 @@
+{
+  "id": "V123",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "6f6109d752cf3fb1f6ad486b520a77f4dc5bdcecb9e7533d4c749fa5c427dbca",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/V123.json",
+    "pairs": [
+      "Grasping tail / Air tank",
+      "Grasping tail / Tank harness",
+      "Air tank / Skull",
+      "Breathing tube / Skull",
+      "Tube ribs / Skull",
+      "Goggles / eye",
+      "hand / Tool pouch",
+      "hand / Thigh plate",
+      "guard / Tool pouch",
+      "guard / Thigh plate",
+      "Right hand / Left hand",
+      "Tool pouch / shoe",
+      "Air tank / hand",
+      "guard / Breathing tube",
+      "guard / Jacket body",
+      "hand / Jacket body",
+      "Left guard / Right guard"
+    ],
+    "notes": "knyt-trade-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "V123",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "6f6109d752cf3fb1f6ad486b520a77f4dc5bdcecb9e7533d4c749fa5c427dbca",
+  "evidence": {
+    "smoke": "V123.glb  59 bones  31 meshes  action_V123_seal 54°, idle-loop 3° loop, run-loop 40° loop, turn 90°, walk-loop 23° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/V123.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

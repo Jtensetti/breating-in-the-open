@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V423",
+    "errors": [],
+    "warnings": [],
+    "joints": 61,
+    "weighted_joints": 49,
+    "meshes": 40,
+    "vertices": 20499,
+    "clips": {
+      "action_V423_platform_pivot": {
+        "seconds": 2.133,
+        "deform_m": 0.2823,
+        "shift_m": 0.6314
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0442,
+        "shift_m": 0.0468
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.2141,
+        "shift_m": 0.2075
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1127,
+        "shift_m": 0.5178,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1308,
+        "shift_m": 0.1257
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V423.png": "16d941915a82d4d277bc93836fc2e4542da5b15a829eba5ca8bec4a7d44daa91",
+    "production/poses/V423.json": "dc83adafd365b4e793c6051802426af4ca75f1ea206d6489f9a3d6312b8b0f9d",
+    "rigged/V423.glb": "b9b0b98b517fe160d502f5ad0700a85dd07cf7fa809506d453fb7194feb1e626"
+  },
+  "godot": "V423.glb  61 bones  40 meshes  action_V423_platform_pivot 103°, idle-loop 13° loop, run-loop 38° loop, turn 90°, walk-loop 22° loop"
+}

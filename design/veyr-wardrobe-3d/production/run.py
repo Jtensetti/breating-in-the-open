@@ -225,6 +225,7 @@ def main():
                '[Knytling men variations](knyt-men.md) · '
                '[Knytling women in motion](knyt-women-motion.md) · '
                '[Knytling women variations](knyt-women.md) · '
+               '[Pipe, procession, ice and pivot](knyt-trade-motion.md) · '
                '[Knytling trades](knyt-trade.md) · '
                '[Foxfolk women variations](fox-womenswear.md) · '
                '[Bearfolk men variations in motion](bear-variations-motion.md) · '

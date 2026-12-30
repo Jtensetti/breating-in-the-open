@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V123",
+    "errors": [],
+    "warnings": [],
+    "joints": 59,
+    "weighted_joints": 49,
+    "meshes": 31,
+    "vertices": 17756,
+    "clips": {
+      "action_V123_seal": {
+        "seconds": 2.133,
+        "deform_m": 0.4369,
+        "shift_m": 0.4491
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0169,
+        "shift_m": 0.0285
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.2172,
+        "shift_m": 0.2439
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1,
+        "shift_m": 0.5281,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1327,
+        "shift_m": 0.1471
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V123.png": "63b783651a5aba29320a95906a3d6355c22482da6c12ec0375022dd6b654e939",
+    "production/poses/V123.json": "6cf28b00fe048dc70a71fa9a7343c35b5574cf7ef455370e56ec8d620b9317a4",
+    "rigged/V123.glb": "6f6109d752cf3fb1f6ad486b520a77f4dc5bdcecb9e7533d4c749fa5c427dbca"
+  },
+  "godot": "V123.glb  59 bones  31 meshes  action_V123_seal 54°, idle-loop 3° loop, run-loop 40° loop, turn 90°, walk-loop 23° loop"
+}
