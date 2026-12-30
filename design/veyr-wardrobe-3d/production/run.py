@@ -63,6 +63,8 @@ def validate(ids,records):
             ('travellers','check_travellers','TRAVEL ','Travellers garment and hardware',{'112','122','132','212'}),
             ('harbour','check_harbour','QUAY ','Harbour fittings and rigid wing spread',{'222','232','242','312'}),
             ('pilot','check_wings','WING ','Pilot membranes and GLB alpha',{'312'}),
+            ('orchard','check_orchard','ORCHARD ','Orchard attachments and rigid wing arcs',{'313','323','333','343'}),
+            ('young-wings','check_wings','WING ','Young wing surfaces',{'313','323','333','343'}),
             ('airmen','check_wings','WING ','Three membrane sets and GLB alpha',{'322','332','342'}),
             ('ropewalk','check_ropewalk','WALK ','Fittings, wing spread and mask tilt',{'322','332','342','412'}),
             ('snow','check_snow','SNOW ','Masks, lacing, rigid reach and horn turns',{'422','432','442','512'}),
@@ -96,9 +98,9 @@ def validate(ids,records):
                 raise ValueError(label+' measurements changed')
             print(label+' checks passed for',*check_ids)
     # Check the generated Godot materials as well as the GLB declarations.
-    membranes={item['id']:item for name in ('wing','pilot','airmen')
+    membranes={item['id']:item for name in ('wing','pilot','airmen','young-wings')
                for item in read(HERE/(name+'-checks.json'))}
-    runtime={item['id']:item for item in read(HERE/'godot-membranes.json')+read(HERE/'airmen-godot.json')}
+    runtime={item['id']:item for item in read(HERE/'godot-membranes.json')+read(HERE/'airmen-godot.json')+read(HERE/'young-wings-godot.json')}
     if set(runtime)!=set(membranes):
         raise ValueError('Godot membrane records incomplete')
     wing_ids=[code for code in ids if code in runtime]
@@ -228,7 +230,7 @@ def main():
                '[Elven children](elf-children.md) · '
                '[Fox cubs in motion](cub-motion.md) · '
                '[Fox cubs](fox-cubs.md) · '
-               '[Wingfolk](wingfolk.md) · '
+               '[Wingfolk](wingfolk.md) · [Orchard children](orchard-children.md) · '
                '[Lift mechanic in motion](V110-motion.md) · '
                '[Harbour children in motion](quay-motion.md) · '
                '[Harbour children](harbour-children.md) · '
