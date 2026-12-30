@@ -59,6 +59,20 @@ func _ready() -> void:
 			check(game.kam.transform.is_finite(),"Invalid survey position")
 	press(KEY_TAB)
 	check(view.distant and view.sheet.pins.size()==20, "Outer stops missing")
+	press(KEY_G)
+	check(view.walking, "Eye level did not open")
+	for n in 20:
+		for level in 3:
+			view.travel(level,n)
+			var place: Array = view.sheet.pins[n]
+			var here: Vector2 = place[8] if level == 1 else place[1]
+			var pos: Vector3 = game.kam.position
+			var heading: Vector3 = -game.kam.basis.z
+			check(Vector2(pos.x,pos.z).distance_to(here)<0.05, "Approach moved")
+			check(absf(pos.y-view.eye_height(here))<0.02 and (level!=1 or pos.y>150.), "Eye above wrong floor")
+			check(Vector2(heading.x,heading.z).normalized().dot(place[7][level])>0.999,"Wrong bearing")
+	press(KEY_G)
+	check(not view.walking,"Fly mode did not return")
 	for n in [0,16,17,18,19]:
 		view.travel(0,n)
 		var pin: Vector2 = view.sheet.pins[n][1]

@@ -1,7 +1,7 @@
 //! The wind trains of the High Drift. Index outlines, never meshes or actors.
-//! A single polygon and its homothetic rings drive both rendering and footing.
+//! The same top triangles drive the rendered silhouette, footing and normals.
 use super::reach;
-use crate::brus::hash;
+use crate::brus::{hash, mjuk};
 use crate::varld::{HALF_WORLD, Hinder, LOCAL_HALF};
 use glam::{Vec2, Vec3, vec2, vec3};
 use std::collections::HashMap;
@@ -9,6 +9,7 @@ use std::f32::consts::TAU;
 use std::sync::OnceLock;
 
 pub const SIDES: usize = 48;
+pub const STEPS: usize = 20;
 const SECTOR: f32 = 2048.;
 pub const SIGHTS: &[&str] = &[
     "The Wick Above",
@@ -39,29 +40,144 @@ pub struct Isle {
     pub base: f32,
     pub radius: f32,
     phase: f32,
+    // Direction from the centre towards the incoming satellite.
+    wind: Vec2,
+    kind: Profile,
+    bend: f32,
+    shoulder: f32,
     rise: f32,
 }
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+enum Profile {
+    Needle,
+    Table,
+    Caldera,
+    Fork,
+    Scarp,
+    Comb,
+    Hook,
+    Saddle,
+}
+use Profile::*;
+
+// Pin the large silhouettes to the terrain below their anchorage.
+const ANCHORS: [Profile; 20] = [
+    Needle, Table, Caldera, Fork, Scarp, Hook, Comb, Saddle, Comb, Table, Caldera, Hook, Scarp,
+    Saddle, Fork, Needle, Table, Hook, Needle, Saddle,
+];
 
 impl Isle {
     pub fn outline(self, j: usize) -> Vec2 {
         let a = TAU * (j % SIDES) as f32 / SIDES as f32;
         let t = a - self.phase;
-        Vec2::from_angle(a)
-            * self.radius
-            * (0.79
-                + 0.125 * (2. * t).cos()
-                + 0.055 * (3. * t + self.phase).sin()
-                + 0.03 * (7. * t).cos())
+        // The large, low-frequency cuts describe the island from a distance.
+        // Leave the inner half intact on every bearing for the lower traverse.
+        let lobe = match self.kind {
+            Needle => 0.81 + 0.15 * (2. * t - 0.42).cos() + 0.065 * t.cos(),
+            Table => 0.90 - 0.082 * (4. * t + 0.5).cos(),
+            Caldera => 0.87 + 0.085 * (3. * t).sin() - 0.13 * mjuk(0.7, 1., t.sin()),
+            Fork => 0.81 + 0.14 * (3. * t + 0.8).cos() - 0.034 * (5. * t).sin(),
+            Scarp => 0.79 + 0.16 * (2. * t).cos() + 0.055 * (4. * t).sin(),
+            Comb => 0.82 + 0.11 * (2. * t).cos() - 0.083 * (6. * t + 0.3).sin(),
+            Hook => 0.89 + 0.083 * t.sin() - 0.34 * mjuk(0.55, 0.98, (t + 1.3).cos()),
+            Saddle => 0.78 + 0.18 * (2. * t).cos() - 0.045 * (3. * t).sin(),
+        };
+        let scallops =
+            0.04 * (5. * t + self.bend * 7.).sin() + 0.021 * (9. * t + self.shoulder * 8.).cos();
+        Vec2::from_angle(a) * self.radius * (lobe + scallops).clamp(0.56, 1.)
     }
 
-    /// The crown, shoulder, terrace, rim and three narrowing cliff bands.
+    fn relief(self, q: Vec2, t: f32) -> f32 {
+        if t >= 1. {
+            return 0.;
+        }
+        let x = q.dot(self.wind) / self.radius;
+        let y = q.dot(self.wind.perp()) / self.radius;
+        // A windward shoulder splits the climb from the lower, longer way
+        // round. Its far lip screens the basin but leaves the skyline readable.
+        let spine = match self.kind {
+            Needle => 0.055 * (7. * y).sin(),
+            Table => -0.75 * y.abs(),
+            Caldera => -2.7 * y * y,
+            Fork => 0.03 * (18. * y).sin(),
+            Scarp => 0.62 * y,
+            Comb => 0.021 * (28. * y).sin(),
+            Hook => 1.65 * y * y + 0.62 * y,
+            Saddle => 0.3 * y - 0.036 * (12. * y).sin(),
+        };
+        let crest = x - self.shoulder - self.bend * y - spine;
+        let lip = if crest > 0. {
+            0.067 + 0.026 * self.bend.abs()
+        } else {
+            0.21
+        };
+        let knuckle =
+            mjuk(lip, 0.016, crest.abs()) * mjuk(-0.243, -0.055, y) * mjuk(0.135, 0.002, y);
+        let u = x + 0.30 + 0.09 * self.bend;
+        let v = y - 0.235;
+        let cap = |a: f32, b: f32| mjuk(1., 0., a.hypot(b));
+        let shelf = |d: f32, w: f32| mjuk(w, 0.4 * w, d.abs());
+        // Break the far rim into different skylines, gaps and secondary folds.
+        let back = match self.kind {
+            Needle => {
+                0.24 * cap(u / 0.24, v / 0.23) + 0.085 * cap((u + 0.16) / 0.15, (v - 0.21) / 0.17)
+            }
+            Table => 0.15 * shelf(u + 0.25 * v, 0.24) * shelf(v - 0.06, 0.33),
+            Caldera => 0.14 * shelf(u.hypot(v) - 0.25, 0.136) * mjuk(-0.2, 0.04, v + 0.34 * u),
+            Fork => {
+                0.175 * cap((u + 0.11) / 0.215, (v + 0.04) / 0.165)
+                    + 0.22 * cap((u - 0.13) / 0.21, (v - 0.16) / 0.19)
+            }
+            Scarp => 0.19 * mjuk(0.21, -0.01, u + 0.41 * v) * mjuk(-0.24, 0.04, v),
+            Comb => {
+                0.204
+                    * shelf(v + 0.20 * u, 0.25)
+                    * mjuk(0.44, 0.07, u.abs())
+                    * (0.66 + 0.34 * (u * 27. + 3. * v).cos())
+            }
+            Hook => 0.175 * shelf(u - 1.6 * v * v, 0.19) * mjuk(0.42, 0.06, (v - 0.11).abs()),
+            Saddle => {
+                0.13 * cap((u + 0.04) / 0.29, (v + 0.02) / 0.23)
+                    + 0.165 * cap((u - 0.35) / 0.27, (v - 0.22) / 0.18)
+            }
+        };
+        let folds = 0.005 * (27. * x + 7. * y + self.bend * 9.).sin() * (19. * y - 5. * x).cos()
+            + 0.003 * (11. * x - 26. * y + self.phase).cos();
+        let foot = 0.018 + 0.012 * mjuk(0.72, 0., t);
+        let edge = 1. - mjuk(0.68, 1., t);
+        self.radius * edge * (foot + folds + back) + edge * self.rise * knuckle
+    }
+
+    /// Ring zero is a shared vertex. The last ring is welded to the cliff.
+    pub fn top(self, j: usize, k: usize) -> Vec3 {
+        self.vertex(self.outline(j), k)
+    }
+
+    fn vertex(self, rim: Vec2, k: usize) -> Vec3 {
+        let t = k as f32 / STEPS as f32;
+        let p = rim * t;
+        vec3(p.x, self.relief(p, t), p.y)
+    }
+
+    /// Crown and perimeter datums, then three narrowing cliff bands. The
+    /// interior heights live in top(). Keep the original keel and rim levels.
     pub fn rings(self) -> [(f32, f32); 7] {
-        let h = self.rise;
+        let [rim, face, foot, keel] = self.cliff();
+        [
+            (0., self.relief(Vec2::ZERO, 0.)),
+            (0.35, self.top(0, 7).y),
+            (0.65, self.top(0, 13).y),
+            rim,
+            face,
+            foot,
+            keel,
+        ]
+    }
+
+    pub fn cliff(self) -> [(f32, f32); 4] {
         let drop = self.radius * 0.48;
         [
-            (0., h),
-            (0.37, 0.93 * h),
-            (0.61, 0.24 * h),
             (1., 0.),
             (0.88, -0.36 * drop),
             (0.49, -0.65 * drop),
@@ -69,31 +185,41 @@ impl Isle {
         ]
     }
 
-    // Projection onto an edge normal gives the radial fraction for every
-    // point of the wedge, including both vertices of a rendered triangle.
+    fn sector(q: Vec2) -> usize {
+        ((q.y.atan2(q.x) / TAU).rem_euclid(1.) * SIDES as f32) as usize
+    }
+
     fn edge(self, q: Vec2) -> (Vec2, f32) {
-        let j = ((q.y.atan2(q.x) / TAU).rem_euclid(1.) * SIDES as f32) as usize;
+        let j = Self::sector(q);
         let a = self.outline(j);
         let normal = (a - self.outline(j + 1)).perp().normalize();
         (normal, normal.dot(a))
     }
 
     fn deck(self, q: Vec2) -> Option<(f32, Vec3)> {
-        let (axis, width) = self.edge(q);
-        let t = axis.dot(q) / width;
-        let rings = self.rings();
-        for pair in rings[..4].windows(2) {
-            let ((u, h), (v, k)) = (pair[0], pair[1]);
-            if t <= v + 0.00001 {
-                let slope = (k - h) / (v - u);
-                let d = axis * (-slope / width);
-                return Some((
-                    self.base + h + slope * (t - u),
-                    vec3(d.x, 1., d.y).normalize(),
-                ));
-            }
+        let j = Self::sector(q);
+        let a = self.outline(j);
+        let b = self.outline(j + 1);
+        // Express q in the basis of its two rim vectors. Their coefficients
+        // sum to the radial coordinate. The second selects the triangle on
+        // the diagonal shared with the renderer.
+        let scale = STEPS as f32 / a.perp_dot(b);
+        let beta = a.perp_dot(q) * scale;
+        let s = q.perp_dot(b) * scale + beta;
+        if s > STEPS as f32 + 0.0001 {
+            return None;
         }
-        None
+        let k = (s as usize).min(STEPS - 1);
+        let one = self.vertex(a, k);
+        let opposite = self.vertex(b, k + 1);
+        let n = if k == 0 || beta <= (k + 1) as f32 * (s - k as f32) {
+            (opposite - one).cross(self.vertex(a, k + 1) - one)
+        } else {
+            (self.vertex(b, k) - one).cross(opposite - one)
+        }
+        .normalize();
+        let y = one.y + ((one.x - q.x) * n.x + (one.z - q.y) * n.z) / n.y;
+        Some((self.base + y, n))
     }
 }
 
@@ -110,7 +236,14 @@ fn build() -> Vec<Isle> {
             base,
             radius,
             phase,
-            rise: radius * (0.05 + 0.12 * rand(6)),
+            wind,
+            kind: ANCHORS
+                .get(seed as usize)
+                .copied()
+                .unwrap_or_else(|| ANCHORS[(rand(75) * 20.) as usize]),
+            bend: 0.84 * (rand(44) - 0.5),
+            shoulder: 0.14 + 0.075 * rand(47),
+            rise: radius * (0.078 + 0.034 * rand(6)),
         });
         let mut centre = p;
         for n in 0..(1 + (rand(10) * 3.) as i32) {
@@ -126,7 +259,11 @@ fn build() -> Vec<Isle> {
                 base: base + 90. * (rand(61 + n) - 0.5),
                 radius: size,
                 phase: TAU * rand(41 + n),
-                rise: size * 0.12,
+                wind: (p - centre).normalize(),
+                kind: ANCHORS[(rand(51 + n) * 20.) as usize],
+                bend: 0.95 * (rand(55 + n) - 0.5),
+                shoulder: 0.16 + 0.057 * rand(37 + n),
+                rise: size * (0.092 + 0.026 * rand(64 + n)),
             });
         }
     };
@@ -167,8 +304,14 @@ pub fn all() -> &'static [Isle] {
 }
 
 fn near(p: Vec3, margin: f32) -> Option<(Isle, Vec2)> {
-    let pos = vec2(p.x, p.z);
-    if p.y < 120. || pos.abs().max_element() <= LOCAL_HALF {
+    if p.y < 120. {
+        return None;
+    }
+    nearby(vec2(p.x, p.z), margin)
+}
+
+fn nearby(pos: Vec2, margin: f32) -> Option<(Isle, Vec2)> {
+    if pos.abs().max_element() <= LOCAL_HALF {
         return None;
     }
     static INDEX: OnceLock<HashMap<(i32, i32), Vec<usize>>> = OnceLock::new();
@@ -195,6 +338,17 @@ fn near(p: Vec3, margin: f32) -> Option<(Isle, Vec2)> {
     None
 }
 
+/// Windward arrival facing the ridge, with the upper silhouette in view.
+pub fn approach(p: Vec2) -> Vec2 {
+    nearby(p, 0.).map_or(p, |(o, _)| o.centre + o.wind * (o.radius * 0.48))
+}
+
+pub fn bearing(p: Vec2) -> Vec2 {
+    nearby(p, 0.).map_or(Vec2::NEG_Y, |(o, _)| {
+        (-o.wind + o.wind.perp() * 0.2).normalize()
+    })
+}
+
 pub fn support(p: Vec3) -> Option<(f32, Vec3)> {
     let (o, q) = near(p, 0.)?;
     if p.y < o.base - 0.5 {
@@ -205,7 +359,7 @@ pub fn support(p: Vec3) -> Option<(f32, Vec3)> {
 
 pub fn obstacle(p: Vec3, r: f32, height: f32) -> Option<Hinder> {
     let (o, q) = near(p, r)?;
-    let rings = o.rings();
+    let rings = o.cliff();
     let level = (p.y + height - o.base).min(0.);
     let (axis, width) = o.edge(q);
     let length = q.length();
@@ -214,7 +368,7 @@ pub fn obstacle(p: Vec3, r: f32, height: f32) -> Option<Hinder> {
     } else {
         width * length / axis.dot(q)
     };
-    for pair in rings[3..].windows(2) {
+    for pair in rings.windows(2) {
         let ((u, h), (v, k)) = (pair[0], pair[1]);
         if level >= k {
             let radius = rim * (u + (v - u) * (level - h) / (k - h));
@@ -225,10 +379,188 @@ pub fn obstacle(p: Vec3, r: f32, height: f32) -> Option<Hinder> {
                 o.centre.x,
                 o.centre.y,
                 radius,
-                o.base + rings[6].1,
+                o.base + rings[3].1,
                 o.base,
             ));
         }
     }
     None
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    fn terrain(o: Isle, p: Vec2) -> (f32, Vec3) {
+        o.deck((o.wind * p.x + o.wind.perp() * p.y) * o.radius)
+            .unwrap()
+    }
+    fn along(a: Vec2, b: Vec2) -> impl Iterator<Item = Vec2> {
+        (0..=160).map(move |i| a.lerp(b, i as f32 / 160.))
+    }
+    fn clearance(o: Isle, a: Vec2, b: Vec2, target_height: f32) -> f32 {
+        let start = terrain(o, a).0 + 1.6;
+        let end = terrain(o, b).0 + target_height;
+        along(a, b)
+            .take(160)
+            .enumerate()
+            .map(|(i, p)| start + (end - start) * (i as f32 / 160.) - terrain(o, p).0)
+            .fold(f32::INFINITY, f32::min)
+    }
+
+    fn visible_summit(o: Isle, a: Vec2) -> bool {
+        (0..SIDES)
+            .flat_map(|j| (1..STEPS).map(move |k| o.top(j, k)))
+            .any(|v| {
+                let q = vec2(v.x, v.z) / o.radius;
+                let peak = vec2(q.dot(o.wind), q.dot(o.wind.perp()));
+                v.y > 0.14 * o.radius
+                    && peak.x < 0.1
+                    && peak.y > 0.1
+                    && clearance(o, a, peak, 0.) > 0.
+            })
+    }
+
+    #[test]
+    fn outlines_and_heights_vary_after_removing_radius_and_rotation() {
+        use std::collections::HashSet;
+        let mut rims = HashSet::new();
+        let mut heights = HashSet::new();
+        for o in all() {
+            let first = (o.phase * SIDES as f32 / TAU).round() as usize;
+            let index = |i| first + i * SIDES / 16;
+            let rim: [i32; 16] = std::array::from_fn(|i| {
+                (o.outline(index(i)).length() / o.radius * 100.).round() as i32
+            });
+            let surface: [i32; 16] =
+                std::array::from_fn(|i| (o.top(index(i), 8).y / o.radius * 1000.).round() as i32);
+            rims.insert(rim);
+            heights.insert(surface);
+        }
+        assert!(rims.len() > all().len() * 9 / 10, "{}", rims.len());
+        assert!(heights.len() > all().len() * 9 / 10, "{}", heights.len());
+    }
+
+    #[test]
+    fn survey_bearings_look_across_walkable_landings() {
+        assert_eq!(approach(Vec2::ZERO), Vec2::ZERO);
+        assert_eq!(bearing(Vec2::ZERO), Vec2::NEG_Y);
+        for &(name, centre) in reach::SIGHTS {
+            let at = approach(centre);
+            let dir = bearing(centre);
+            assert!(
+                dir.is_normalized() && dir.dot((centre - at).normalize()) > 0.95,
+                "{name}"
+            );
+            assert_eq!(dir, bearing(at));
+            let (o, _) = nearby(centre, 0.).unwrap();
+            assert_eq!(o.centre, centre);
+            let (_, n) = support(vec3(at.x, o.base, at.y)).unwrap();
+            assert!(n.y > 0.85, "{name}");
+        }
+    }
+
+    #[test]
+    fn shoulder_hides_a_basin_then_opens_two_routes() {
+        for &o in all() {
+            let a = vec2(0.48, 0.);
+            let b = vec2(-0.4, -0.05);
+            let crest = vec2(o.shoulder - 0.045, 0.);
+            let trail = [
+                a,
+                vec2(0.34, -0.25),
+                vec2(0.11, -0.39),
+                vec2(-0.17, -0.27),
+                b,
+            ];
+            let mut height = 0_f32;
+            let mut gentle = 1_f32;
+            for step in trail.windows(2) {
+                for q in along(step[0], step[1]) {
+                    let (y, n) = terrain(o, q);
+                    height = height.max(y);
+                    gentle = gentle.min(n.y);
+                }
+            }
+            let direct = along(a, crest)
+                .map(|p| terrain(o, p).1.y)
+                .fold(1_f32, f32::min);
+            assert!(clearance(o, a, b, 1.6) < 0., "{o:?}");
+            assert!(clearance(o, crest, b, 1.6) > 0., "{o:?}");
+            assert!(clearance(o, trail[3], b, 1.6) > 0., "{o:?}");
+            assert!(visible_summit(o, a), "{o:?}");
+            assert!(gentle > 0.72, "{o:?}");
+            // All named landings also have a full-height blind side and a
+            // direct climb. Small satellite islands can have two easy paths.
+            if let Some(i) = reach::SIGHTS.iter().position(|&(_, p)| p == o.centre) {
+                assert!(clearance(o, a, b, 1.6) < -5., "{}", SIGHTS[i]);
+                assert!(terrain(o, crest).0 - height > 6., "{}", SIGHTS[i]);
+                assert!(gentle > 0.90 && direct < 0.64, "{}", SIGHTS[i]);
+            }
+        }
+    }
+
+    #[test]
+    fn both_traverses_work_with_player_physics() {
+        use crate::instans::Rum;
+        use crate::kropp::{Indata, Kropp, Lage, MANNISKA, Omgivning, steg};
+        use crate::varld::Varld;
+        let world = Varld::ny();
+        let env = Omgivning {
+            varld: &world,
+            rum: &Rum::Varld,
+            tid: 28.,
+            extra: &[],
+            falt: &|_, _| None,
+            borta: &|_| false,
+        };
+        for (i, &(_, p)) in reach::SIGHTS.iter().enumerate() {
+            let island = all().iter().find(|o| o.centre == p).copied().unwrap();
+            let start = approach(p);
+            let mut initial = vec3(start.x, island.base, start.y);
+            initial.y = support(initial).unwrap().0;
+            let end = vec2(-0.4, -0.05);
+            let trail = [
+                vec2(0.34, -0.25),
+                vec2(0.11, -0.39),
+                vec2(-0.17, -0.27),
+                end,
+            ];
+            let climb = [vec2(island.shoulder - 0.045, 0.), end];
+            for path in [&climb[..], &trail[..]] {
+                let mut k = Kropp {
+                    pos: initial,
+                    ork: 100.,
+                    lage: Lage::Mark,
+                    ..Default::default()
+                };
+                let mut climbed = false;
+                for &q in path {
+                    let target = p + (island.wind * q.x + island.wind.perp() * q.y) * island.radius;
+                    let mut ticks = 0;
+                    while target.distance(vec2(k.pos.x, k.pos.z)) > 0.5 {
+                        let dir = (target - vec2(k.pos.x, k.pos.z)).normalize();
+                        steg(
+                            &mut k,
+                            &MANNISKA,
+                            &Indata {
+                                dir,
+                                ..Default::default()
+                            },
+                            &env,
+                            false,
+                            crate::DT,
+                        );
+                        climbed |= k.lage == Lage::Klattra;
+                        ticks += 1;
+                        assert!(
+                            ticks < 4000 && k.pos.y >= island.base,
+                            "{} {path:?} {k:?}",
+                            SIGHTS[i]
+                        );
+                    }
+                }
+                assert_eq!(climbed, path.len() == 2, "{} {path:?}", SIGHTS[i]);
+            }
+        }
+    }
 }

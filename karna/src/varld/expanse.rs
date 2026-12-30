@@ -1,7 +1,10 @@
 //! The shared square beyond the home chart. World metres in all three strata.
 pub mod deep;
+pub mod prospect;
 pub mod reach;
 pub mod sky;
+#[cfg(test)]
+mod traverse;
 
 #[cfg(test)]
 mod tests {

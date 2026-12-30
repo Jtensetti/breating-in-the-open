@@ -4,6 +4,7 @@ mod gait;
 mod arbete;
 mod skargard;
 mod streaming;
+mod horizon;
 #[cfg(test)]
 mod sightlines;
 mod kit;
@@ -94,6 +95,7 @@ pub struct Varldsvy {
     #[export] calling: i32,
     #[export] craft: i32,
     pibble_steg: Option<(Vec3, f32, f32)>,
+    skyline: horizon::Skyline,
     #[export] rackvidd: f32,
     grupper: HashMap<u32, Grupp>, obj_mesh: HashMap<(u8, u8), Gd<ArrayMesh>>, visade: HashMap<u64, Visad>, moln: Moln, partiklar: Option<(Grupp, Grupp)>, lampor: Vec<Gd<OmniLight3D>>,
     varning: Option<Gd<MeshInstance3D>>, faltyta: Option<Gd<MeshInstance3D>>, isyta: Option<Gd<MeshInstance3D>>, falt_sum: u64, rumsrot: Option<Gd<Node3D>>, rumsmall: i32, vaggar: Vec<(Gd<Node3D>, i32, i32, f32)>, statiska: Vec<Gd<Node3D>>,
@@ -106,7 +108,7 @@ fn json_heltal(v: serde_json::Value) -> serde_json::Value { use serde_json::Valu
 #[godot_api]
 impl INode3D for Varldsvy {
     fn init(base: Base<Node3D>) -> Self {
-        Varldsvy { base, s: None, varld: Rc::new(Varld::ny()), fabrik: None, brickor: HashMap::new(), bestallda: HashMap::new(), removed: Default::default(), mark_mat: None, vatten_mat: None, spring_mat: None, gras_mat: None, figur_mat: None, moln_mat: None, ljus_mat: None, varning_mat: None, is_mat: None, gras_mesh: None, kvalitet: 1, sjal: 0, calling: -1, craft: -1, pibble_steg: None, rackvidd: 1700.0,
+        Varldsvy { base, s: None, skyline: Default::default(), varld: Rc::new(Varld::ny()), fabrik: None, brickor: HashMap::new(), bestallda: HashMap::new(), removed: Default::default(), mark_mat: None, vatten_mat: None, spring_mat: None, gras_mat: None, figur_mat: None, moln_mat: None, ljus_mat: None, varning_mat: None, is_mat: None, gras_mesh: None, kvalitet: 1, sjal: 0, calling: -1, craft: -1, pibble_steg: None, rackvidd: 1700.0,
             grupper: HashMap::new(), obj_mesh: HashMap::new(), visade: HashMap::new(), moln: Moln::default(), partiklar: None, lampor: vec![], varning: None, faltyta: None, isyta: None, falt_sum: 0, rumsrot: None, rumsmall: -1, vaggar: vec![], statiska: vec![],
             ack: 0.0, forra: START, nu: START, mjukfel: Vec3::ZERO, jag: Default::default(), sista_yaw: 0.0, hander: VarArray::new(), mer_json: GString::new(), varld_json: GString::new(), mer_ny: false, varld_ny: false, varld_forra: None, hjarna: None, tid: 0.0, steg_ljud: 0.0, antal_figurer: 0, sista_ind: Default::default(), forra_lage: Lage::Mark }
     }
@@ -157,7 +159,7 @@ impl Varldsvy {
     /// Ett bildsteg: läs nätet, räkna framåt i fasta steg, rita.
     #[func] fn bild(&mut self, dt: f32, dir: Vector2, yaw: f32, pitch: f32, knappar: i32, kamera: Vector3) {
         self.tid += dt;
-        let Some(mut s) = self.s.take() else { self.landskap(g3(kamera), self.rumsmall >= 0, &Default::default()); self.partikelsteg(dt); return };
+        let Some(mut s) = self.s.take() else { self.landskap(g3(kamera), self.rumsmall >= 0, &Default::default()); self.skyline(g3(kamera), self.rumsmall >= 0); self.partikelsteg(dt); return };
         s.show_calling(self.calling);
         s.las();
         let ind = Indata { dir: vec2(dir.x, dir.y), yaw, pitch, knappar: knappar as u16 }.tvatta();
@@ -171,6 +173,7 @@ impl Varldsvy {
         let i_rum = matches!(s.rum, Rum::Instans(_));
         let p = self.min_pos();
         self.landskap(if s.har { p } else { g3(kamera) }, i_rum, &s.borta);
+        self.skyline(g3(kamera), i_rum);
         self.rum(&s);
         self.figurer(&s, dt);
         self.falten(&s);
@@ -242,6 +245,7 @@ impl Varldsvy {
     #[func] fn ward_door_open(&self, id: i64) -> bool {
         self.s.as_ref().is_some_and(|s| s.borta.contains(&(id as u32)))
     }
+    #[func] fn survey_floor(&self, x: f32, z: f32) -> f32 { surface_floor(x, z) }
     #[func] fn cave_floor(&self, x: f32, z: f32) -> f32 { self.varld.hojd(x, z, true) }
     #[func] fn hojd(&self, x: f32, z: f32) -> f32 { karna::varld::hojd(x, z) }
     /// Materialets id, eller -1 när ingen källa är nåbar i den här riktningen.
@@ -1185,10 +1189,15 @@ fn kartografi() -> VarDictionary {
         varray![r.index as i32,&course,&times].to_variant()
     }).collect();
     let far: VarArray = expanse::reach::SIGHTS.iter().enumerate().map(|(i,&(name, q))| {
-        let cave = expanse::deep::SIGHTS.iter().find(|s| s.1 == q).map_or(name, |s| s.0);
+        let station = expanse::deep::SIGHTS.iter().position(|s| s.1 == q);
+        let cave = station.map_or(name, |n| expanse::deep::SIGHTS[n].0);
+        let vector = |p: Vec2| Vector2::new(p.x,p.y);
+        let deep_axis = station.map_or(Vec2::NEG_Y, expanse::deep::chamber_bearing);
+        let bearings = varray![vector(expanse::prospect::bearing(i)),
+                                vector(expanse::sky::bearing(q)),vector(deep_axis)];
         let y = o_yta(q.x,q.y).expect("a sky landing for each outer survey stop");
         varray![name, Vector2::new(q.x,q.y), surface_floor(q.x,q.y), y, under_floor(q.x,q.y),
-                expanse::sky::SIGHTS[i], cave].to_variant()
+                expanse::sky::SIGHTS[i], cave, &bearings, vector(expanse::sky::approach(q))].to_variant()
     }).collect();
     let deep: VarArray = karna::varld::deep_sites().iter().map(|site| {
         varray![site.name, Vector2::new(site.landmark.x, site.landmark.z), site.landmark.y].to_variant()

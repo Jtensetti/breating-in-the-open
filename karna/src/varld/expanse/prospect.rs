@@ -1,0 +1,382 @@
+//! Walk-scale erosion and the named landfalls on the outer chart.
+//! Local coordinates follow the direction of travel. Across is positive on
+//! the lower side of the pass. One unit is the distance to the first crest.
+use super::reach;
+use crate::brus::{brus, lerp, mjuk};
+use glam::{Vec2, vec2};
+use std::sync::OnceLock;
+
+#[derive(Clone, Copy)]
+enum Rock {
+    Horn,
+    Bench,
+    Vent,
+    Spur,
+    Salt,
+}
+use Rock::*;
+
+#[derive(Clone, Copy)]
+struct Pass {
+    ribs: &'static [Rib],
+    start: Vec2,
+    axis: Vec2,
+    side: Vec2,
+    run: f32,
+    base: f32,
+    rock: Rock,
+    crown: Vec2,
+    rise: f32,
+    skew: f32,
+    wall: bool,
+}
+
+// Branches of each ridge in the same frame as the pass. Each tuple locates
+// the centre, two half-widths and the rise, in local units. Leave room for
+// the dry saddle and the return spur. On the flats only the salt crust rises.
+type Rib = (f32, f32, f32, f32, f32);
+const RIDGES: [&[Rib]; 20] = [
+    &[
+        (1.55, -1.34, 1.3, 0.93, 0.93),
+        (2.28, -1.69, 0.82, 0.96, 1.29),
+        (3.8, 1.29, 1.26, 1.68, 0.56),
+    ],
+    &[
+        (2.91, 2.1, 1.16, 1.13, 0.7),
+        (1.24, -1.51, 0.77, 0.89, 0.33),
+        (3.04, -1.35, 0.86, 1.45, 0.53),
+    ],
+    &[
+        (3.6, -0.98, 1.19, 1.24, 0.92),
+        (3.69, 1.68, 1.25, 1.71, 0.86),
+        (2.21, 2.65, 0.55, 0.86, 1.12),
+    ],
+    &[
+        (2.7, -1.77, 1.7, 1.33, 0.61),
+        (2.27, -1.18, 0.58, 0.55, 0.31),
+        (3.73, -1.5, 1.74, 2.26, 0.74),
+    ],
+    &[
+        (1.12, -0.84, 0.7, 0.61, 0.43),
+        (2.07, -1.64, 1.0, 1.42, 0.6),
+        (3.04, 1.18, 1.12, 1.38, 1.21),
+    ],
+    &[
+        (1.68, -1.41, 1.22, 0.81, 1.03),
+        (2.36, 1.78, 1.45, 0.62, 0.57),
+        (3.74, -1.26, 0.8, 1.54, 0.92),
+    ],
+    &[
+        (2.57, -1.91, 0.8, 1.32, 1.42),
+        (3.01, -1.16, 0.91, 1.17, 0.52),
+        (3.85, 1.14, 0.85, 1.65, 0.87),
+    ],
+    &[
+        (1.47, -1.09, 0.77, 0.61, 0.49),
+        (2.91, -2.36, 1.33, 1.08, 0.45),
+        (3.63, 1.4, 1.31, 1.81, 0.39),
+    ],
+    &[
+        (1.04, -1.10, 1.21, 0.76, 0.92),
+        (2.45, -1.63, 1.79, 1.67, 1.04),
+        (2.44, 1.97, 1.41, 1.02, 0.88),
+        (3.48, 1., 1.24, 1.05, 0.68),
+    ],
+    &[
+        (1.10, -1.07, 0.87, 0.87, 0.063),
+        (2.78, 1.67, 0.85, 1.17, 0.052),
+    ],
+    &[
+        (1.82, -1.28, 1.23, 0.84, 0.74),
+        (3.59, -1.8, 0.88, 1.41, 0.79),
+        (3.78, 0.97, 0.78, 1.32, 0.92),
+    ],
+    &[
+        (1.39, -1.57, 1.29, 0.99, 0.32),
+        (2.32, 2.31, 1.62, 1.06, 0.72),
+        (3.88, -1.39, 1.71, 1.87, 0.96),
+    ],
+    &[
+        (1.78, -1.02, 0.52, 0.65, 0.81),
+        (2.46, -1.63, 1.27, 1.16, 0.53),
+        (3.77, -0.68, 1.29, 1.28, 0.84),
+    ],
+    &[
+        (1.51, -1.1, 0.91, 0.79, 0.69),
+        (2.76, -1.81, 1.76, 1.52, 1.13),
+        (3.84, 1.87, 1.36, 1.45, 0.37),
+    ],
+    &[
+        (1.25, -1.47, 1.32, 0.95, 0.57),
+        (3.02, 1.42, 1.16, 1.1, 1.32),
+        (3.41, -1.92, 0.62, 1.63, 0.47),
+    ],
+    &[
+        (1.85, -1.67, 1.76, 1.45, 0.57),
+        (3.76, 0.93, 1.19, 1.64, 0.44),
+    ],
+    &[
+        (2.48, -1.65, 1.32, 1.43, 0.92),
+        (2.1, 2.21, 1.4, 0.89, 1.01),
+        (3.48, 1.09, 1.43, 1.14, 0.89),
+    ],
+    &[
+        (2.41, 1.98, 1.22, 0.92, 1.28),
+        (3.76, -1.19, 1.23, 1.62, 0.83),
+        (1.55, -1.76, 0.7, 0.74, 0.39),
+    ],
+    &[
+        (1.04, -0.93, 0.68, 0.57, 0.58),
+        (2.71, -1.47, 1.31, 1.25, 1.17),
+        (3.36, 1.72, 1.43, 1.19, 0.66),
+    ],
+    &[
+        (1.21, -1.13, 0.89, 0.83, 0.49),
+        (2.82, -1.95, 1.4, 1.63, 0.81),
+        (3.59, 1.09, 1.11, 1.98, 0.59),
+    ],
+];
+
+impl Pass {
+    fn branches(&self, p: Vec2, q: Vec2) -> f32 {
+        let n = brus(p.x / 41., p.y / 41.) - 0.5;
+        let grain = brus(p.y / 11., p.x / 11.) - 0.5;
+        let mut high = 0_f32;
+        for &(x, y, run, width, rise) in self.ribs {
+            let across = (q.y - y) / width;
+            let along = (q.x - x) / run + across * self.skew;
+            let r = vec2(along, across).length();
+            if r > 1.3 {
+                continue;
+            }
+            let t = (r + (0.19 * n + 0.07 * grain) * mjuk(0., 0.4, r)).max(0.);
+            let profile = match self.rock {
+                Horn => (1. - t).max(0.) * (1. + 0.17 * n),
+                Vent => 0.6 * mjuk(1., 0.12, t) + 0.4 * mjuk(0.52, 0.24, t),
+                Bench | Salt => {
+                    0.28 * mjuk(1., 0.62, t)
+                        + 0.43 * mjuk(0.71, 0.52, t)
+                        + 0.29 * mjuk(0.4, 0.28, t)
+                }
+                Spur => mjuk(1., -0.06, t),
+            };
+            high = high.max(profile * rise);
+        }
+        let toe = mjuk(0.61, 1.05, -q.y)
+            .max(mjuk(1.23, 1.67, q.y))
+            .max(mjuk(2.31, 2.74, q.x));
+        self.run * high * toe
+    }
+}
+
+fn passes() -> &'static [Pass] {
+    static LANDFALLS: OnceLock<Vec<Pass>> = OnceLock::new();
+    LANDFALLS.get_or_init(|| {
+        // Compass angle from east, signed run, formation, setback, stagger,
+        // relief, bend of the screen and exposed climbing face. Keep the four
+        // sea approaches open behind the traveller.
+        let designs: [(f32, f32, Rock, f32, f32, f32, f32, bool); 20] = [
+            (-104., 68., Horn, 3.44, -0.31, 0.94, 0.21, true),
+            (17., -53., Bench, 3.10, 0.22, 0.69, -0.14, false),
+            (101., -79., Vent, 3.48, -0.18, 1.01, 0.23, true),
+            (-156., 61., Spur, 3.17, 0.15, 0.72, -0.16, false),
+            (132., -42., Horn, 2.98, 0.12, 0.78, -0.17, false),
+            (-43., 49., Bench, 3.31, -0.33, 0.83, 0.18, true),
+            (29., 39., Vent, 3.22, 0.32, 0.76, 0.09, true),
+            (-13., -55., Spur, 3.66, -0.15, 0.84, -0.24, false),
+            (-61., 52., Horn, 3.23, -0.39, 1.00, 0.24, true),
+            (38., -43., Salt, 3.23, 0.18, 0.07, -0.16, false),
+            (149., -44., Vent, 3.35, 0.35, 0.91, -0.23, true),
+            (69., 86., Spur, 3.46, 0.20, 0.77, 0.12, false),
+            (-126., -61., Horn, 3.56, 0.25, 0.84, -0.22, true),
+            (31., 83., Bench, 3.51, 0.10, 0.80, 0.14, true),
+            (-8., 73., Vent, 3.08, -0.24, 0.76, 0.16, false),
+            (54., -51., Spur, 3.00, -0.29, 0.63, 0.23, false),
+            (92., -48., Horn, 3.02, -0.12, 1.02, 0.10, true),
+            (159., 80., Bench, 3.65, -0.25, 0.96, -0.26, false),
+            (-52., -64., Vent, 3.52, 0.17, 0.89, -0.09, true),
+            (19., 71., Spur, 3.27, -0.34, 0.73, 0.19, false),
+        ];
+        assert_eq!(designs.len(), reach::SIGHTS.len());
+        designs
+            .into_iter()
+            .zip(reach::SIGHTS)
+            .zip(RIDGES)
+            .map(
+                |(((angle, step, rock, u, v, rise, skew, wall), &(_, start)), ribs)| {
+                    let axis = Vec2::from_angle(angle.to_radians());
+                    Pass {
+                        ribs,
+                        start,
+                        axis,
+                        side: axis.perp() * step.signum(),
+                        run: step.abs(),
+                        base: reach::bedrock(start),
+                        rock,
+                        crown: vec2(u, v),
+                        rise,
+                        skew,
+                        wall,
+                    }
+                },
+            )
+            .collect()
+    })
+}
+
+pub fn bearing(index: usize) -> Vec2 {
+    passes()[index].axis
+}
+
+/// Asymmetric silhouette of an exposed formation. Break the skyline on the
+/// far side so the cut, saddle or second horn also reads on the way back.
+fn outline(rock: Rock, p: Vec2, skew: f32) -> f32 {
+    let q = vec2(p.x + skew * p.y, p.y);
+    match rock {
+        Horn => {
+            let needle = |a: Vec2| (1. - (1.38 * a.x.abs() + 0.91 * a.y.abs())).max(0.);
+            needle(q).max(0.69 * needle(q - vec2(0.18, 0.65 + skew)))
+        }
+        Vent => {
+            let r = vec2(1.2 * q.x, q.y).length();
+            (1. - 0.68 * r).max(0.)
+                * mjuk(1., 0.54, r)
+                * (0.76 + 0.24 * mjuk(0.04, 0.26, (q - vec2(0.16, 0.)).length()))
+                    .max(0.67 * mjuk(0.4, 0.03, (r - 0.64).abs()) * mjuk(-0.2, 0.37, q.x))
+        }
+        Bench | Salt => {
+            let r = (q.x.abs() * 1.42).max(q.y.abs() * 0.79) + 0.26 * q.length();
+            0.34 * mjuk(1.14, 0.42, r) + 0.66 * mjuk(0.55, 0.25, r)
+        }
+        Spur => {
+            let r = vec2(q.x * 1.14, q.y * 0.82).length();
+            mjuk(1., -0.22, r).max(0.54 * mjuk(0.71, 0., (q - vec2(-0.02, -0.75)).length()))
+        }
+    }
+}
+
+impl Pass {
+    fn shelves(&self) -> [Vec2; 2] {
+        [
+            vec2(1.91 + self.skew, -0.59 + self.skew * 0.43),
+            vec2(2.07 - self.skew * 0.6, 0.57 + self.crown.y * 0.36),
+        ]
+    }
+
+    fn home(&self) -> Vec2 {
+        vec2(-0.31, 0.93 + self.skew * 0.52)
+    }
+
+    fn sculpt(&self, p: Vec2, q: Vec2, h: f32) -> f32 {
+        let u = q.x;
+        let v = q.y;
+        let weight =
+            mjuk(-1.3, -0.41, u) * mjuk(1.87, 1.08, v.abs()) * mjuk(1.82, 0.73, u - self.crown.x);
+
+        let salt = matches!(self.rock, Salt);
+        // The narrowest faces need a real climb. The flank fans out into
+        // a walkable ramp. The flat basin only has low salt crust and pans.
+        let edge = 1. + self.skew * v - 0.22 * v * v;
+        let toe = if self.wall {
+            0.111 + 0.34 * v.abs()
+        } else {
+            0.69
+        };
+        let bank =
+            mjuk(edge - toe, edge, u) * mjuk(edge + 0.63, edge, u) * mjuk(1.04, 0.33, v.abs());
+        let shoulder = mjuk(
+            1.,
+            0.07,
+            vec2((u - 0.94) * 1.21, (v + 0.43) * 0.84).length(),
+        );
+        let bar = if salt {
+            2.16
+        } else {
+            self.run * (if self.wall { 0.193 } else { 0.145 } + 0.045 * self.skew)
+        };
+        // Basalt splits cleanly at the upper break. Keep talus on its
+        // outboard shoulder, clear of the vertical line of the climb.
+        let talus = if self.wall {
+            0.69 * mjuk(0., -0.46, v)
+        } else {
+            0.69
+        };
+        let screen = bar * bank.max(talus * shoulder);
+        let spur = q - self.crown;
+        let erosion =
+            0.16 * (brus(p.x / 27., p.y / 27.) - 0.5) + 0.064 * (brus(p.y / 10., p.x / 10.) - 0.5);
+        let wear = if salt {
+            0.
+        } else {
+            erosion * mjuk(0.1, 0.4, spur.length())
+        };
+        let crown =
+            self.run * self.rise * outline(self.rock, spur + vec2(wear, wear * 0.68), self.skew);
+        let back = if salt { 2.37 } else { 0.46 * self.run }
+            * (1. - (q - self.home()).length() * 2.36).max(0.);
+        let [a, b] = self.shelves();
+        let crag = |p: Vec2| mjuk(0.34, 0., p.length());
+        let twins =
+            crag(q - a) * (0.102 + self.skew * 0.14) + crag(q - b) * (0.076 - self.skew * 0.14);
+        let hollow = mjuk(0.78, 1.64, u) * mjuk(2.85, 2.24, u);
+        let ledges = if salt {
+            twins * 3. - 0.65 * hollow
+        } else {
+            self.run * (twins - 0.019 * hollow)
+        };
+        let folds = 0.024
+            * self.run
+            * (mjuk(0.18, 0., (u - 0.23 + v * 0.19).abs())
+                + 0.51 * mjuk(0.17, 0., (u - 0.48 - v * 0.09).abs()))
+            * mjuk(1.36, 0., v.abs());
+        // A remnant of the descending rib looks over the cut on the far
+        // side. Its back is shallow enough to walk from the lower path.
+        let lip = if salt {
+            0.
+        } else {
+            0.056 * self.run * mjuk(0.55, 0., (q - vec2(1.30, 1.06)).length())
+        };
+        let valley = self.base + screen.max(crown).max(back).max(lip) + ledges + folds;
+        let ground = lerp(h, valley, weight);
+        let rib = self.branches(p, q);
+        let edge = mjuk(4.05, 3.54, v.abs()) * mjuk(5.96, 4.87, u) * mjuk(-0.74, 0., u);
+        // Fade into the existing wall or beach at the foot of each rib.
+        let ridge = (self.base + rib - ground).max(0.) * mjuk(0., 0.045 * self.run, rib);
+        ground + edge * ridge
+    }
+}
+
+/// Keep channels and the sea seam intact. Weathering is weakest on the
+/// eastern flats and strongest in high country. Short ridges taper off
+/// independently on each side so a walker can skirt their ends.
+pub(super) fn shape(p: Vec2, h: f32) -> f32 {
+    if p.abs().max_element() < 390_000. && p.length_squared() > 9000. * 9000. {
+        for pass in passes() {
+            let d = p - pass.start;
+            if d.length_squared() < (7.3 * pass.run).powi(2) {
+                let q = vec2(d.dot(pass.axis), d.dot(pass.side)) / pass.run;
+                if q.x > -1.3 && q.x < 5.96 && q.y.abs() < 4.05 {
+                    return pass.sculpt(p, q, weather(p, h)).min(135.);
+                }
+            }
+        }
+    }
+    weather(p, h)
+}
+
+fn weather(p: Vec2, h: f32) -> f32 {
+    if h <= 1.5 {
+        return h;
+    }
+    let s = vec2(0.8 * p.x - 0.6 * p.y, 0.6 * p.x + 0.8 * p.y);
+    let desert = mjuk(0., 90000., p.x - p.y.abs());
+    let relief = lerp(2.9, 0.29, desert) + 4.8 * mjuk(14., 75., h);
+    let wind = brus(p.x / 170., p.y / 170.);
+    let ridge = (brus(s.x / 88. + wind, s.y / 140.) - 0.52).abs();
+    let cut = mjuk(0.22, 0., ridge) * mjuk(0.29, 0.72, wind);
+    let rolls = brus(p.y / 12., p.x / 17.) - 0.5;
+    (h + mjuk(1.5, 5., h) * relief * (cut + 0.19 * rolls)).min(135.)
+}
+
+#[cfg(test)]
+mod tests;

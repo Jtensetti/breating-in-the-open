@@ -259,6 +259,8 @@ const T := {
 	"calling_lead_14": "Test a strap on a ride or an updraught.",
 	"origin": "Starting point",
 	"survey": "Terrain  ·  F8",
+	"survey_stand": "G  Eye level",
+	"survey_walk": "WASD  Walk     Mouse  Look     Shift  Run     G  Fly",
 	"survey_move": "WASD  Fly     Mouse  Look     Q / E  Down / Up     Shift / Ctrl  Speed",
 	"survey_overview": "Veyr    /    800 × 800 km",
 	"survey_pick": "Click to fly here     •     Dots mark all three layers     •     Grid 100 km     •     M  Return",

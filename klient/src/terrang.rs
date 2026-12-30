@@ -158,7 +158,13 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
         let local = v.centre - vec2(ox, oz);
         local.distance_squared(local.clamp(Vec2::ZERO, Vec2::splat(RUTA))) < 42.*42.
     });
-    let steg = if cut { 2. } else if channel { steg.min(4.) } else { steg };
+    // The small saddles can disappear in the 8 m mesh at low draw distance.
+    // Preserve a 4 m intermediate mesh only near the named landfalls.
+    let shoulder = !under && o.lod == 1 && expanse::reach::SIGHTS.iter().any(|&(_,p)| {
+        let local = p - vec2(ox, oz);
+        local.distance_squared(local.clamp(Vec2::ZERO, Vec2::splat(RUTA))) < 320.*320.
+    });
+    let steg = if cut { 2. } else if channel || shoulder { steg.min(4.) } else { steg };
     let n = (RUTA / steg) as usize;
     let w = n + 3;
     let h: Vec<f32> = (0..w * w).map(|i| hit(under, ox + ((i % w) as f32 - 1.0) * steg, oz + ((i / w) as f32 - 1.0) * steg)).collect();
@@ -573,6 +579,35 @@ fn distant_tiles_and_collision_share_the_same_world_addresses() {
                     assert_eq!(v.hojd(vertex.x,vertex.z,under),vertex.y);
                 }
             }
+        }
+    }
+}
+
+#[test]
+fn the_sunken_crown_keeps_its_second_shelf_at_low_detail() {
+    // At a 150 m detail radius the shelf and the crest lie on opposite
+    // sides of the transition. Intersect the actual triangles at the lip.
+    let world = Varld::ny();
+    let eye = vec2(349925.3, -339971.34);
+    let goal = vec2(349820., -339972.);
+    let start = surface_floor(eye.x, eye.y) + 1.65;
+    let end = surface_floor(goal.x, goal.y) + 0.25;
+    for x in [2732,2733] {
+        let centre = vec2(x as f32 + 0.5,-2656.5) * RUTA;
+        let lod = u8::from(centre.distance(eye) >= 150.);
+        let tile = bygg(Order { nyckel: (false,x,-2657), lod }, &world);
+        let step = tile.p[1].x - tile.p[0].x;
+        assert!(step <= 4.);
+        let k = (RUTA/step) as usize + 1;
+        for i in 1..=512 {
+            let t = i as f32 / 512.;
+            let local = (eye.lerp(goal,t) - centre + Vec2::splat(RUTA * 0.5)) / step;
+            if local.x < 0. || local.x >= (k - 1) as f32 { continue; }
+            let at = local.y as usize * k + local.x as usize;
+            let [a,b,c,d] = [at,at+1,at+k,at+k+1].map(|j| tile.p[j].y);
+            let (u,v) = (local.x.fract(),local.y.fract());
+            let h = if u+v < 1. { a+(b-a)*u+(c-a)*v } else { d+(c-d)*(1.-u)+(b-d)*(1.-v) };
+            assert!(h < lerp(start,end,t), "Shelf hidden at {t} by level {lod}");
         }
     }
 }

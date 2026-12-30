@@ -201,6 +201,10 @@ fn landmark(p: Vec2, h: f32, teeth: f32, surf: f32) -> f32 {
 }
 
 pub fn height(p: Vec2) -> f32 {
+    super::prospect::shape(p, bedrock(p))
+}
+
+pub(super) fn bedrock(p: Vec2) -> f32 {
     let edge = p.abs().max_element();
     let r = p.length();
     if r <= 5700. || edge >= OUTER_SEAM {

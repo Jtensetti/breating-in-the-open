@@ -1,6 +1,9 @@
 //! W-02, W-08 and W-11. The far Underfold shares the Reach's XZ coordinates.
 //! The inverted relief, galleries and their approaches are all part of the
 //! collision height field. There is no separate floor mesh for the paths.
+mod vistas;
+pub use vistas::chamber_bearing;
+
 use super::reach;
 use crate::brus::{brus, lerp, mjuk};
 use crate::varld::HALF_WORLD;
@@ -164,6 +167,7 @@ fn galleries(p: Vec2, mut rock: f32) -> f32 {
     let mut grade = -616.
         + 59. * (brus(p.x / 5970., p.y / 7100.) - 0.5)
         + 11. * (brus(p.x / 391., p.y / 465.) - 0.5);
+    let mut vista = None;
     if let Some(i) = site {
         let local = p - SIGHTS[i].1;
         let weight = mjuk(2100., 1130., local.length());
@@ -178,9 +182,13 @@ fn galleries(p: Vec2, mut rock: f32) -> f32 {
                 _ => 0.,
             };
         rock = lerp(rock, grade + chamber(i, local), weight);
+        vista = vistas::shape(i, local, dist);
     }
     let width = 10. + 36. * brus(p.x / 550., p.y / 820.);
-    lerp(rock, grade, mjuk(width + 238., width, dist))
+    let floor = lerp(rock, grade, mjuk(width + 238., width, dist));
+    vista.map_or(floor, |(height, weight)| {
+        lerp(floor, grade + height, weight)
+    })
 }
 
 #[cfg(test)]
