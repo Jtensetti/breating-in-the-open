@@ -1,0 +1,3192 @@
+{
+  "10m": {
+    "sha256": "71dd412087a40c5a7e6cd03b650408fbadcc7cf707630b425da206ec64d9d0d7",
+    "triangles_by_section": {
+      "Left fingers": 228,
+      "riding skirt": 1858,
+      "Second horn button": 326,
+      "Shell mask": 2724,
+      "riding boot": 880,
+      "Left riding boot": 440,
+      "Riding cowl": 956,
+      "Right fingers": 228,
+      "breeches": 516,
+      "galloping foal": 458,
+      "Right riding boot": 440,
+      "Swept placket": 256,
+      "cuff braid": 752,
+      "Folding hood": 1332,
+      "First horn button": 326,
+      "fingers": 456
+    },
+    "method": "exact named close sections / separately skinned hood",
+    "clips": {
+      "action_423_button": {
+        "frames": 65,
+        "contact": {
+          "Right riding boot/Left riding boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Riding cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Second horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Riding cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Swept placket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Right fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/riding boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "galloping foal/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "cuff braid/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.0002,
+            4e-05
+          ],
+          "hip_z_mm": [
+            603.3076,
+            614.42846
+          ],
+          "hood_mask_gap_mm": [
+            16.01284,
+            16.01303
+          ],
+          "left_sole_mm": [
+            -0.0002,
+            4e-05
+          ],
+          "right_sole_mm": [
+            0.01226,
+            0.01251
+          ],
+          "min_pinch_gap_mm": [
+            1.71907,
+            358.86961
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -6e-05,
+            "hip_z_mm": 614.428460597992,
+            "hood_mask_gap_mm": 16.01289212703705,
+            "left_sole_mm": -6.19858440131793e-05,
+            "right_sole_mm": 0.01238779896084452,
+            "min_pinch_gap_mm": 358.60884189605713
+          },
+          {
+            "frame": 1,
+            "floor_mm": -9e-05,
+            "hip_z_mm": 614.4016981124878,
+            "hood_mask_gap_mm": 16.01290889084339,
+            "left_sole_mm": -9.149117374818161e-05,
+            "right_sole_mm": 0.01242194321093848,
+            "min_pinch_gap_mm": 358.7406873703003
+          },
+          {
+            "frame": 2,
+            "floor_mm": -4e-05,
+            "hip_z_mm": 614.3216490745544,
+            "hood_mask_gap_mm": 16.01290889084339,
+            "left_sole_mm": -3.828021988283581e-05,
+            "right_sole_mm": 0.012352041267149616,
+            "min_pinch_gap_mm": 358.86961221694946
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.00011,
+            "hip_z_mm": 614.1890287399292,
+            "hood_mask_gap_mm": 16.012996435165405,
+            "left_sole_mm": -0.00010765485569663724,
+            "right_sole_mm": 0.012363353562250268,
+            "min_pinch_gap_mm": 358.82213711738586
+          },
+          {
+            "frame": 4,
+            "floor_mm": -3e-05,
+            "hip_z_mm": 614.0052676200867,
+            "hood_mask_gap_mm": 16.012903302907944,
+            "left_sole_mm": -3.095581746492826e-05,
+            "right_sole_mm": 0.012420064194884617,
+            "min_pinch_gap_mm": 357.30189085006714
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.00015,
+            "hip_z_mm": 613.7718558311462,
+            "hood_mask_gap_mm": 16.012893989682198,
+            "left_sole_mm": -0.0001501651070157095,
+            "right_sole_mm": 0.012284372132853605,
+            "min_pinch_gap_mm": 354.0997505187988
+          },
+          {
+            "frame": 6,
+            "floor_mm": 2e-05,
+            "hip_z_mm": 613.491415977478,
+            "hood_mask_gap_mm": 16.013026237487793,
+            "left_sole_mm": 1.7141161379186087e-05,
+            "right_sole_mm": 0.012464754945540335,
+            "min_pinch_gap_mm": 349.2570221424103
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.0001,
+            "hip_z_mm": 613.166332244873,
+            "hood_mask_gap_mm": 16.01289212703705,
+            "left_sole_mm": -9.74494014371885e-05,
+            "right_sole_mm": 0.012331544894550461,
+            "min_pinch_gap_mm": 342.7799344062805
+          },
+          {
+            "frame": 8,
+            "floor_mm": -8e-05,
+            "hip_z_mm": 612.7998232841492,
+            "hood_mask_gap_mm": 16.012966632843018,
+            "left_sole_mm": -7.785494915424351e-05,
+            "right_sole_mm": 0.01239574976352742,
+            "min_pinch_gap_mm": 334.56501364707947
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.0,
+            "hip_z_mm": 612.3955845832825,
+            "hood_mask_gap_mm": 16.012869775295258,
+            "left_sole_mm": -4.481805149225693e-06,
+            "right_sole_mm": 0.012508032341429498,
+            "min_pinch_gap_mm": 324.7354030609131
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.00019,
+            "hip_z_mm": 611.9572520256042,
+            "hood_mask_gap_mm": 16.012949869036674,
+            "left_sole_mm": -0.00018665443235477142,
+            "right_sole_mm": 0.012296366548980586,
+            "min_pinch_gap_mm": 313.392698764801
+          },
+          {
+            "frame": 11,
+            "floor_mm": -4e-05,
+            "hip_z_mm": 611.4892363548279,
+            "hood_mask_gap_mm": 16.012871637940407,
+            "left_sole_mm": -3.5741678061640414e-05,
+            "right_sole_mm": 0.012453290764824487,
+            "min_pinch_gap_mm": 300.6601333618164
+          },
+          {
+            "frame": 12,
+            "floor_mm": 4e-05,
+            "hip_z_mm": 610.9959483146667,
+            "hood_mask_gap_mm": 16.012955456972122,
+            "left_sole_mm": 4.075543813542026e-05,
+            "right_sole_mm": 0.01238406457559904,
+            "min_pinch_gap_mm": 286.6942286491394
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.00013,
+            "hip_z_mm": 610.4821562767029,
+            "hood_mask_gap_mm": 16.012901440262794,
+            "left_sole_mm": -0.00012548778727250465,
+            "right_sole_mm": 0.01238215099874651,
+            "min_pinch_gap_mm": 270.93616127967834
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.00012,
+            "hip_z_mm": 609.9528074264526,
+            "hood_mask_gap_mm": 16.012897714972496,
+            "left_sole_mm": -0.00012468697718759358,
+            "right_sole_mm": 0.012325337593210861,
+            "min_pinch_gap_mm": 252.87970900535583
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.00011,
+            "hip_z_mm": 609.4130277633667,
+            "hood_mask_gap_mm": 16.012951731681824,
+            "left_sole_mm": -0.00011420954137975059,
+            "right_sole_mm": 0.012347755728114862,
+            "min_pinch_gap_mm": 233.31916332244873
+          },
+          {
+            "frame": 16,
+            "floor_mm": -7e-05,
+            "hip_z_mm": 608.8680624961853,
+            "hood_mask_gap_mm": 16.012901440262794,
+            "left_sole_mm": -7.036715032882057e-05,
+            "right_sole_mm": 0.012395831618050579,
+            "min_pinch_gap_mm": 213.47087621688843
+          },
+          {
+            "frame": 17,
+            "floor_mm": -8e-05,
+            "hip_z_mm": 608.3230376243591,
+            "hood_mask_gap_mm": 16.012853011488914,
+            "left_sole_mm": -7.509275690154027e-05,
+            "right_sole_mm": 0.012321249414526392,
+            "min_pinch_gap_mm": 191.85733795166016
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.00011,
+            "hip_z_mm": 607.7832579612732,
+            "hood_mask_gap_mm": 16.012871637940407,
+            "left_sole_mm": -0.00011188153337116091,
+            "right_sole_mm": 0.012341762158030178,
+            "min_pinch_gap_mm": 170.33855617046356
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.00016,
+            "hip_z_mm": 607.2539687156677,
+            "hood_mask_gap_mm": 16.01293683052063,
+            "left_sole_mm": -0.00015551957233128633,
+            "right_sole_mm": 0.012361120752757415,
+            "min_pinch_gap_mm": 149.78346228599548
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.0002,
+            "hip_z_mm": 606.7401170730591,
+            "hood_mask_gap_mm": 16.01286232471466,
+            "left_sole_mm": -0.00020235371778198896,
+            "right_sole_mm": 0.01226413769472856,
+            "min_pinch_gap_mm": 129.48083877563477
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.00018,
+            "hip_z_mm": 606.246829032898,
+            "hood_mask_gap_mm": 16.012869775295258,
+            "left_sole_mm": -0.00018216310593288654,
+            "right_sole_mm": 0.012328079719736706,
+            "min_pinch_gap_mm": 109.13942009210587
+          },
+          {
+            "frame": 22,
+            "floor_mm": -7e-05,
+            "hip_z_mm": 605.7788729667664,
+            "hood_mask_gap_mm": 16.0128865391016,
+            "left_sole_mm": -7.389986933503678e-05,
+            "right_sole_mm": 0.012465481631807052,
+            "min_pinch_gap_mm": 90.59211611747742
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.00015,
+            "hip_z_mm": 605.3405404090881,
+            "hood_mask_gap_mm": 16.01293683052063,
+            "left_sole_mm": -0.00015229565519803145,
+            "right_sole_mm": 0.012353588317637332,
+            "min_pinch_gap_mm": 74.18245822191238
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.00012,
+            "hip_z_mm": 604.9362421035767,
+            "hood_mask_gap_mm": 16.012875363230705,
+            "left_sole_mm": -0.0001244547007672736,
+            "right_sole_mm": 0.012369127944111824,
+            "min_pinch_gap_mm": 59.74917858839035
+          },
+          {
+            "frame": 25,
+            "floor_mm": -9e-05,
+            "hip_z_mm": 604.5697927474976,
+            "hood_mask_gap_mm": 16.012899577617645,
+            "left_sole_mm": -8.783305815995845e-05,
+            "right_sole_mm": 0.012411552233970724,
+            "min_pinch_gap_mm": 46.49388790130615
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.00019,
+            "hip_z_mm": 604.2446494102478,
+            "hood_mask_gap_mm": 16.012942418456078,
+            "left_sole_mm": -0.00019141484131068864,
+            "right_sole_mm": 0.012384949513943866,
+            "min_pinch_gap_mm": 36.075253039598465
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.00012,
+            "hip_z_mm": 603.9642095565796,
+            "hood_mask_gap_mm": 16.012918204069138,
+            "left_sole_mm": -0.00011853128967231896,
+            "right_sole_mm": 0.012366495866444893,
+            "min_pinch_gap_mm": 28.04294228553772
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.0001,
+            "hip_z_mm": 603.7309169769287,
+            "hood_mask_gap_mm": 16.012907028198242,
+            "left_sole_mm": -9.684805490906001e-05,
+            "right_sole_mm": 0.012433233678166289,
+            "min_pinch_gap_mm": 21.768830716609955
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.00011,
+            "hip_z_mm": 603.5470366477966,
+            "hood_mask_gap_mm": 16.01295731961727,
+            "left_sole_mm": -0.00010637424452397681,
+            "right_sole_mm": 0.012383813555061352,
+            "min_pinch_gap_mm": 18.25089193880558
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.00015,
+            "hip_z_mm": 603.4144759178162,
+            "hood_mask_gap_mm": 16.012882813811302,
+            "left_sole_mm": -0.00015090324723132653,
+            "right_sole_mm": 0.012383390640025027,
+            "min_pinch_gap_mm": 17.821600660681725
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.0001,
+            "hip_z_mm": 603.3344268798828,
+            "hood_mask_gap_mm": 16.01293496787548,
+            "left_sole_mm": -9.934319677995518e-05,
+            "right_sole_mm": 0.01239500124938786,
+            "min_pinch_gap_mm": 15.299461781978607
+          },
+          {
+            "frame": 32,
+            "floor_mm": -8e-05,
+            "hip_z_mm": 603.3076047897339,
+            "hood_mask_gap_mm": 16.01298339664936,
+            "left_sole_mm": -8.20792109834656e-05,
+            "right_sole_mm": 0.012322124348429497,
+            "min_pinch_gap_mm": 11.345593258738518
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.0001,
+            "hip_z_mm": 603.3344268798828,
+            "hood_mask_gap_mm": 16.012907028198242,
+            "left_sole_mm": -9.934319677995518e-05,
+            "right_sole_mm": 0.01239500124938786,
+            "min_pinch_gap_mm": 6.898531224578619
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.00015,
+            "hip_z_mm": 603.4144759178162,
+            "hood_mask_gap_mm": 16.012882813811302,
+            "left_sole_mm": -0.00015090324723132653,
+            "right_sole_mm": 0.012383390640025027,
+            "min_pinch_gap_mm": 3.3443516585975885
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.00011,
+            "hip_z_mm": 603.5470366477966,
+            "hood_mask_gap_mm": 16.01291447877884,
+            "left_sole_mm": -0.00010637424452397681,
+            "right_sole_mm": 0.012383813555061352,
+            "min_pinch_gap_mm": 2.0380886271595955
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.0001,
+            "hip_z_mm": 603.7309169769287,
+            "hood_mask_gap_mm": 16.012921929359436,
+            "left_sole_mm": -9.684805490906001e-05,
+            "right_sole_mm": 0.012433233678166289,
+            "min_pinch_gap_mm": 1.7192319501191378
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.00012,
+            "hip_z_mm": 603.9642095565796,
+            "hood_mask_gap_mm": 16.01298525929451,
+            "left_sole_mm": -0.00011853128967231896,
+            "right_sole_mm": 0.012366495866444893,
+            "min_pinch_gap_mm": 1.7193092498928308
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.00019,
+            "hip_z_mm": 604.2446494102478,
+            "hood_mask_gap_mm": 16.01295731961727,
+            "left_sole_mm": -0.00019141484131068864,
+            "right_sole_mm": 0.012384949513943866,
+            "min_pinch_gap_mm": 1.7191661754623055
+          },
+          {
+            "frame": 39,
+            "floor_mm": -9e-05,
+            "hip_z_mm": 604.5697927474976,
+            "hood_mask_gap_mm": 16.012921929359436,
+            "left_sole_mm": -8.783305815995845e-05,
+            "right_sole_mm": 0.012411552233970724,
+            "min_pinch_gap_mm": 1.7190738581120968
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.00012,
+            "hip_z_mm": 604.9362421035767,
+            "hood_mask_gap_mm": 16.01293496787548,
+            "left_sole_mm": -0.0001244547007672736,
+            "right_sole_mm": 0.012369127944111824,
+            "min_pinch_gap_mm": 1.7534615471959114
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.00015,
+            "hip_z_mm": 605.3405404090881,
+            "hood_mask_gap_mm": 16.01284183561802,
+            "left_sole_mm": -0.00015229565519803145,
+            "right_sole_mm": 0.012353588317637332,
+            "min_pinch_gap_mm": 2.2489025723189116
+          },
+          {
+            "frame": 42,
+            "floor_mm": -7e-05,
+            "hip_z_mm": 605.7788729667664,
+            "hood_mask_gap_mm": 16.012946143746376,
+            "left_sole_mm": -7.389986933503678e-05,
+            "right_sole_mm": 0.012465481631807052,
+            "min_pinch_gap_mm": 3.578372998163104
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.00018,
+            "hip_z_mm": 606.246829032898,
+            "hood_mask_gap_mm": 16.01288840174675,
+            "left_sole_mm": -0.00018216310593288654,
+            "right_sole_mm": 0.012328079719736706,
+            "min_pinch_gap_mm": 6.585183087736368
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.0002,
+            "hip_z_mm": 606.7401170730591,
+            "hood_mask_gap_mm": 16.012927517294884,
+            "left_sole_mm": -0.00020235371778198896,
+            "right_sole_mm": 0.01226413769472856,
+            "min_pinch_gap_mm": 10.286765173077583
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.00016,
+            "hip_z_mm": 607.2539687156677,
+            "hood_mask_gap_mm": 16.012972220778465,
+            "left_sole_mm": -0.00015551957233128633,
+            "right_sole_mm": 0.012361120752757415,
+            "min_pinch_gap_mm": 13.808980584144592
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.00011,
+            "hip_z_mm": 607.7832579612732,
+            "hood_mask_gap_mm": 16.012899577617645,
+            "left_sole_mm": -0.00011188153337116091,
+            "right_sole_mm": 0.012341762158030178,
+            "min_pinch_gap_mm": 16.607176512479782
+          },
+          {
+            "frame": 47,
+            "floor_mm": -8e-05,
+            "hip_z_mm": 608.3230376243591,
+            "hood_mask_gap_mm": 16.01289212703705,
+            "left_sole_mm": -7.509275690154027e-05,
+            "right_sole_mm": 0.012321249414526392,
+            "min_pinch_gap_mm": 19.882315769791603
+          },
+          {
+            "frame": 48,
+            "floor_mm": -7e-05,
+            "hip_z_mm": 608.8680624961853,
+            "hood_mask_gap_mm": 16.012975946068764,
+            "left_sole_mm": -7.036715032882057e-05,
+            "right_sole_mm": 0.012395831618050579,
+            "min_pinch_gap_mm": 29.187854379415512
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.00011,
+            "hip_z_mm": 609.4130277633667,
+            "hood_mask_gap_mm": 16.012907028198242,
+            "left_sole_mm": -0.00011420954137975059,
+            "right_sole_mm": 0.012347755728114862,
+            "min_pinch_gap_mm": 42.85866767168045
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.00012,
+            "hip_z_mm": 609.9528074264526,
+            "hood_mask_gap_mm": 16.01293496787548,
+            "left_sole_mm": -0.00012468697718759358,
+            "right_sole_mm": 0.012325337593210861,
+            "min_pinch_gap_mm": 62.72558122873306
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.00013,
+            "hip_z_mm": 610.4821562767029,
+            "hood_mask_gap_mm": 16.012921929359436,
+            "left_sole_mm": -0.00012548778727250465,
+            "right_sole_mm": 0.01238215099874651,
+            "min_pinch_gap_mm": 86.0491693019867
+          },
+          {
+            "frame": 52,
+            "floor_mm": 4e-05,
+            "hip_z_mm": 610.9959483146667,
+            "hood_mask_gap_mm": 16.01291075348854,
+            "left_sole_mm": 4.075543813542026e-05,
+            "right_sole_mm": 0.01238406457559904,
+            "min_pinch_gap_mm": 114.11881446838379
+          },
+          {
+            "frame": 53,
+            "floor_mm": -4e-05,
+            "hip_z_mm": 611.4892363548279,
+            "hood_mask_gap_mm": 16.012903302907944,
+            "left_sole_mm": -3.5741678061640414e-05,
+            "right_sole_mm": 0.012453290764824487,
+            "min_pinch_gap_mm": 145.6235945224762
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.00019,
+            "hip_z_mm": 611.9572520256042,
+            "hood_mask_gap_mm": 16.012979671359062,
+            "left_sole_mm": -0.00018665443235477142,
+            "right_sole_mm": 0.012296366548980586,
+            "min_pinch_gap_mm": 176.69597268104553
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.0,
+            "hip_z_mm": 612.3955845832825,
+            "hood_mask_gap_mm": 16.01288840174675,
+            "left_sole_mm": -4.481805149225693e-06,
+            "right_sole_mm": 0.012508032341429498,
+            "min_pinch_gap_mm": 208.7080478668213
+          },
+          {
+            "frame": 56,
+            "floor_mm": -8e-05,
+            "hip_z_mm": 612.7998232841492,
+            "hood_mask_gap_mm": 16.012895852327347,
+            "left_sole_mm": -7.785494915424351e-05,
+            "right_sole_mm": 0.01239574976352742,
+            "min_pinch_gap_mm": 238.4968250989914
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.0001,
+            "hip_z_mm": 613.166332244873,
+            "hood_mask_gap_mm": 16.01293496787548,
+            "left_sole_mm": -9.74494014371885e-05,
+            "right_sole_mm": 0.012331544894550461,
+            "min_pinch_gap_mm": 266.4140462875366
+          },
+          {
+            "frame": 58,
+            "floor_mm": 2e-05,
+            "hip_z_mm": 613.491415977478,
+            "hood_mask_gap_mm": 16.01298898458481,
+            "left_sole_mm": 1.7141161379186087e-05,
+            "right_sole_mm": 0.012464754945540335,
+            "min_pinch_gap_mm": 290.7741963863373
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.00015,
+            "hip_z_mm": 613.7718558311462,
+            "hood_mask_gap_mm": 16.012944281101227,
+            "left_sole_mm": -0.0001501651070157095,
+            "right_sole_mm": 0.012284372132853605,
+            "min_pinch_gap_mm": 310.6573522090912
+          },
+          {
+            "frame": 60,
+            "floor_mm": -3e-05,
+            "hip_z_mm": 614.0052676200867,
+            "hood_mask_gap_mm": 16.01293496787548,
+            "left_sole_mm": -3.095581746492826e-05,
+            "right_sole_mm": 0.012420064194884617,
+            "min_pinch_gap_mm": 327.4875283241272
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.00011,
+            "hip_z_mm": 614.1890287399292,
+            "hood_mask_gap_mm": 16.012923792004585,
+            "left_sole_mm": -0.00010765485569663724,
+            "right_sole_mm": 0.012363353562250268,
+            "min_pinch_gap_mm": 340.9135341644287
+          },
+          {
+            "frame": 62,
+            "floor_mm": -4e-05,
+            "hip_z_mm": 614.3216490745544,
+            "hood_mask_gap_mm": 16.012929379940033,
+            "left_sole_mm": -3.828021988283581e-05,
+            "right_sole_mm": 0.012352041267149616,
+            "min_pinch_gap_mm": 350.5607843399048
+          },
+          {
+            "frame": 63,
+            "floor_mm": -9e-05,
+            "hip_z_mm": 614.4016981124878,
+            "hood_mask_gap_mm": 16.012921929359436,
+            "left_sole_mm": -9.149117374818161e-05,
+            "right_sole_mm": 0.01242194321093848,
+            "min_pinch_gap_mm": 356.48179054260254
+          },
+          {
+            "frame": 64,
+            "floor_mm": -6e-05,
+            "hip_z_mm": 614.428460597992,
+            "hood_mask_gap_mm": 16.01289212703705,
+            "left_sole_mm": -6.19858440131793e-05,
+            "right_sole_mm": 0.01238779896084452,
+            "min_pinch_gap_mm": 358.60884189605713
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Right riding boot/Left riding boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Riding cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Second horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Riding cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Swept placket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Right fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/riding boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "galloping foal/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "cuff braid/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00022,
+            -7e-05
+          ],
+          "hip_z_mm": [
+            616.37467,
+            620.82303
+          ],
+          "hood_mask_gap_mm": [
+            16.01285,
+            16.01299
+          ],
+          "left_sole_mm": [
+            -0.00022,
+            -7e-05
+          ],
+          "right_sole_mm": [
+            0.0122,
+            0.01237
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Right riding boot/Left riding boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Riding cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Second horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Riding cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Swept placket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Right fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/riding boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "galloping foal/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "cuff braid/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00039,
+            1.90441
+          ],
+          "hip_z_mm": [
+            582.45599,
+            598.58125
+          ],
+          "hood_mask_gap_mm": [
+            16.01286,
+            16.01297
+          ],
+          "left_sole_mm": [
+            -0.00039,
+            72.07336
+          ],
+          "right_sole_mm": [
+            0.0122,
+            72.08601
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Right riding boot/Left riding boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Riding cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Second horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Riding cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Swept placket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Right fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/riding boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "galloping foal/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "cuff braid/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00026,
+            0.01235
+          ],
+          "hip_z_mm": [
+            604.54786,
+            619.9277
+          ],
+          "hood_mask_gap_mm": [
+            16.01281,
+            16.01299
+          ],
+          "left_sole_mm": [
+            -0.00026,
+            22.16637
+          ],
+          "right_sole_mm": [
+            0.01219,
+            22.17884
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Right riding boot/Left riding boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Riding cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Second horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Riding cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Swept placket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Right fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/riding boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "galloping foal/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "cuff braid/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00024,
+            0.01246
+          ],
+          "hip_z_mm": [
+            596.35699,
+            609.56842
+          ],
+          "hood_mask_gap_mm": [
+            16.01284,
+            16.01297
+          ],
+          "left_sole_mm": [
+            -0.00024,
+            40.31277
+          ],
+          "right_sole_mm": [
+            0.01228,
+            40.32529
+          ]
+        }
+      }
+    }
+  },
+  "40m": {
+    "sha256": "dcfbf5ff893d91e3561c31dbfc7df402019981ab0cdbceb93ee36ee3c7057475",
+    "triangles_by_section": {
+      "Left fingers": 180,
+      "riding skirt": 400,
+      "Second horn button": 67,
+      "Shell mask": 579,
+      "riding boot": 352,
+      "Left riding boot": 176,
+      "Riding cowl": 223,
+      "Right fingers": 100,
+      "breeches": 360,
+      "galloping foal": 156,
+      "Right riding boot": 176,
+      "Swept placket": 100,
+      "cuff braid": 176,
+      "Folding hood": 252,
+      "First horn button": 210,
+      "fingers": 280
+    },
+    "method": "exported exact _SECTION provenance and separately skinned hood",
+    "clips": {
+      "action_423_button": {
+        "frames": 65,
+        "contact": {
+          "Right riding boot/Left riding boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Riding cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Second horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Riding cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Swept placket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Right fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/riding boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "galloping foal/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "cuff braid/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00034,
+            -9e-05
+          ],
+          "hip_z_mm": [
+            603.3076,
+            614.42846
+          ],
+          "hood_mask_gap_mm": [
+            18.68313,
+            18.68323
+          ],
+          "left_sole_mm": [
+            -0.00026,
+            -9e-05
+          ],
+          "right_sole_mm": [
+            -0.00034,
+            -7e-05
+          ],
+          "min_pinch_gap_mm": [
+            2.50117,
+            358.07666
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.00015,
+            "hip_z_mm": 614.428460597992,
+            "hood_mask_gap_mm": 18.683141097426414,
+            "left_sole_mm": -0.0001419170700955874,
+            "right_sole_mm": -0.0001493979908673282,
+            "min_pinch_gap_mm": 357.81797766685486
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.00017,
+            "hip_z_mm": 614.4016981124878,
+            "hood_mask_gap_mm": 18.683187663555145,
+            "left_sole_mm": -0.00015886438120560342,
+            "right_sole_mm": -0.00016501934396728757,
+            "min_pinch_gap_mm": 357.9486906528473
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.00014,
+            "hip_z_mm": 614.3216490745544,
+            "hood_mask_gap_mm": 18.68322119116783,
+            "left_sole_mm": -0.0001106514133653036,
+            "right_sole_mm": -0.00014417730653804028,
+            "min_pinch_gap_mm": 358.07666182518005
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.00023,
+            "hip_z_mm": 614.1890287399292,
+            "hood_mask_gap_mm": 18.68317648768425,
+            "left_sole_mm": -0.0001709671408889335,
+            "right_sole_mm": -0.0002262619602788618,
+            "min_pinch_gap_mm": 358.0256402492523
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.00017,
+            "hip_z_mm": 614.0052676200867,
+            "hood_mask_gap_mm": 18.68315413594246,
+            "left_sole_mm": -9.769502185008605e-05,
+            "right_sole_mm": -0.00016700137450698094,
+            "min_pinch_gap_mm": 356.4828038215637
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.00022,
+            "hip_z_mm": 613.7718558311462,
+            "hood_mask_gap_mm": 18.683163449168205,
+            "left_sole_mm": -0.00022261163223902258,
+            "right_sole_mm": -0.00021132871097506722,
+            "min_pinch_gap_mm": 353.2373011112213
+          },
+          {
+            "frame": 6,
+            "floor_mm": -9e-05,
+            "hip_z_mm": 613.491415977478,
+            "hood_mask_gap_mm": 18.683169037103653,
+            "left_sole_mm": -8.948306629008584e-05,
+            "right_sole_mm": -9.321574623299966e-05,
+            "min_pinch_gap_mm": 348.3332693576813
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.0002,
+            "hip_z_mm": 613.166332244873,
+            "hood_mask_gap_mm": 18.683170899748802,
+            "left_sole_mm": -0.00020444838355615502,
+            "right_sole_mm": -0.0001530591617893151,
+            "min_pinch_gap_mm": 341.7981266975403
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.0002,
+            "hip_z_mm": 612.7998232841492,
+            "hood_mask_gap_mm": 18.68315041065216,
+            "left_sole_mm": -0.0001775549662852427,
+            "right_sole_mm": -0.00019799620076810243,
+            "min_pinch_gap_mm": 333.66063237190247
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.00013,
+            "hip_z_mm": 612.3955845832825,
+            "hood_mask_gap_mm": 18.683193251490593,
+            "left_sole_mm": -0.0001298693348417146,
+            "right_sole_mm": -6.61385968214745e-05,
+            "min_pinch_gap_mm": 323.96700978279114
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.00026,
+            "hip_z_mm": 611.9572520256042,
+            "hood_mask_gap_mm": 18.68315227329731,
+            "left_sole_mm": -0.00025958459559660696,
+            "right_sole_mm": -0.0002543851564951183,
+            "min_pinch_gap_mm": 312.7932846546173
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.00017,
+            "hip_z_mm": 611.4892363548279,
+            "hood_mask_gap_mm": 18.683183938264847,
+            "left_sole_mm": -0.00011340864602971124,
+            "right_sole_mm": -0.00017330926027625537,
+            "min_pinch_gap_mm": 300.2532124519348
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.00014,
+            "hip_z_mm": 610.9959483146667,
+            "hood_mask_gap_mm": 18.68312992155552,
+            "left_sole_mm": -0.00013090152606309857,
+            "right_sole_mm": -0.00013691911249225086,
+            "min_pinch_gap_mm": 286.50182485580444
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.0002,
+            "hip_z_mm": 610.4821562767029,
+            "hood_mask_gap_mm": 18.68315413594246,
+            "left_sole_mm": -0.00020274629264349642,
+            "right_sole_mm": -0.00017007971564453328,
+            "min_pinch_gap_mm": 270.93616127967834
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.00019,
+            "hip_z_mm": 609.9528074264526,
+            "hood_mask_gap_mm": 18.6831746250391,
+            "left_sole_mm": -0.00019175416809957824,
+            "right_sole_mm": -0.00014725564767559263,
+            "min_pinch_gap_mm": 252.87985801696777
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.00024,
+            "hip_z_mm": 609.4130277633667,
+            "hood_mask_gap_mm": 18.6831783503294,
+            "left_sole_mm": -0.00018530843703956634,
+            "right_sole_mm": -0.00024405773046964896,
+            "min_pinch_gap_mm": 233.31938683986664
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.00018,
+            "hip_z_mm": 608.8680624961853,
+            "hood_mask_gap_mm": 18.68315599858761,
+            "left_sole_mm": -0.00017537144003654248,
+            "right_sole_mm": -0.00013965339462629345,
+            "min_pinch_gap_mm": 213.47104012966156
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.00019,
+            "hip_z_mm": 608.3230376243591,
+            "hood_mask_gap_mm": 18.683195114135742,
+            "left_sole_mm": -0.00018975391924413998,
+            "right_sole_mm": -0.00014313600615878386,
+            "min_pinch_gap_mm": 191.85754656791687
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.00023,
+            "hip_z_mm": 607.7832579612732,
+            "hood_mask_gap_mm": 18.683193251490593,
+            "left_sole_mm": -0.0001921441281638181,
+            "right_sole_mm": -0.00022604615423915675,
+            "min_pinch_gap_mm": 170.3384667634964
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.00016,
+            "hip_z_mm": 607.2539687156677,
+            "hood_mask_gap_mm": 18.683210015296936,
+            "left_sole_mm": -0.00012129036974783958,
+            "right_sole_mm": -0.00015515121276621358,
+            "min_pinch_gap_mm": 149.78350698947906
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.0002,
+            "hip_z_mm": 606.7401170730591,
+            "hood_mask_gap_mm": 18.683139234781265,
+            "left_sole_mm": -0.00015943808762131084,
+            "right_sole_mm": -0.00020246071130713972,
+            "min_pinch_gap_mm": 130.43655455112457
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.00026,
+            "hip_z_mm": 606.246829032898,
+            "hood_mask_gap_mm": 18.683219328522682,
+            "left_sole_mm": -0.000258552404375223,
+            "right_sole_mm": -0.00023052368192111317,
+            "min_pinch_gap_mm": 109.82383042573929
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.00019,
+            "hip_z_mm": 605.7788729667664,
+            "hood_mask_gap_mm": 18.68319697678089,
+            "left_sole_mm": -0.00017634815208111831,
+            "right_sole_mm": -0.00019002692397407372,
+            "min_pinch_gap_mm": 90.84522724151611
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.00023,
+            "hip_z_mm": 605.3405404090881,
+            "hood_mask_gap_mm": 18.683170899748802,
+            "left_sole_mm": -0.00021757421109214192,
+            "right_sole_mm": -0.00022703716240357608,
+            "min_pinch_gap_mm": 74.26188886165619
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.00025,
+            "hip_z_mm": 604.9362421035767,
+            "hood_mask_gap_mm": 18.68317276239395,
+            "left_sole_mm": -0.00015896057448117062,
+            "right_sole_mm": -0.0002450487386340683,
+            "min_pinch_gap_mm": 59.41198393702507
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.00017,
+            "hip_z_mm": 604.5697927474976,
+            "hood_mask_gap_mm": 18.68313178420067,
+            "left_sole_mm": -0.00015997454738680972,
+            "right_sole_mm": -0.00016743251762818545,
+            "min_pinch_gap_mm": 46.303730458021164
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.00034,
+            "hip_z_mm": 604.2446494102478,
+            "hood_mask_gap_mm": 18.683191388845444,
+            "left_sole_mm": -0.0002559463894158398,
+            "right_sole_mm": -0.0003390064762243128,
+            "min_pinch_gap_mm": 35.90010851621628
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.00016,
+            "hip_z_mm": 603.9642095565796,
+            "hood_mask_gap_mm": 18.683189526200294,
+            "left_sole_mm": -0.00012402465188188216,
+            "right_sole_mm": -0.00015857361290727567,
+            "min_pinch_gap_mm": 27.83246710896492
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.0002,
+            "hip_z_mm": 603.7309169769287,
+            "hood_mask_gap_mm": 18.68320070207119,
+            "left_sole_mm": -0.0001989065907537224,
+            "right_sole_mm": -0.00018511823896005808,
+            "min_pinch_gap_mm": 21.96144498884678
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.00019,
+            "hip_z_mm": 603.5470366477966,
+            "hood_mask_gap_mm": 18.683159723877907,
+            "left_sole_mm": -0.0001676729937116761,
+            "right_sole_mm": -0.0001938535945100739,
+            "min_pinch_gap_mm": 18.687700852751732
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.00018,
+            "hip_z_mm": 603.4144759178162,
+            "hood_mask_gap_mm": 18.68320442736149,
+            "left_sole_mm": -0.00014387568114671012,
+            "right_sole_mm": -0.00017697041698738758,
+            "min_pinch_gap_mm": 18.25827732682228
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.00017,
+            "hip_z_mm": 603.3344268798828,
+            "hood_mask_gap_mm": 18.68314854800701,
+            "left_sole_mm": -0.00017326981094356597,
+            "right_sole_mm": -0.0001646752849637778,
+            "min_pinch_gap_mm": 15.725880861282349
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.0002,
+            "hip_z_mm": 603.3076047897339,
+            "hood_mask_gap_mm": 18.683159723877907,
+            "left_sole_mm": -0.00019115311999939877,
+            "right_sole_mm": -0.00019826703123726475,
+            "min_pinch_gap_mm": 11.71157881617546
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.00017,
+            "hip_z_mm": 603.3344268798828,
+            "hood_mask_gap_mm": 18.683187663555145,
+            "left_sole_mm": -0.00017326981094356597,
+            "right_sole_mm": -0.0001646752849637778,
+            "min_pinch_gap_mm": 7.147537544369698
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.00018,
+            "hip_z_mm": 603.4144759178162,
+            "hood_mask_gap_mm": 18.683135509490967,
+            "left_sole_mm": -0.00014387568114671012,
+            "right_sole_mm": -0.00017697041698738758,
+            "min_pinch_gap_mm": 3.430128563195467
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.00019,
+            "hip_z_mm": 603.5470366477966,
+            "hood_mask_gap_mm": 18.683183938264847,
+            "left_sole_mm": -0.0001676729937116761,
+            "right_sole_mm": -0.0001938535945100739,
+            "min_pinch_gap_mm": 2.6469766162335873
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.0002,
+            "hip_z_mm": 603.7309169769287,
+            "hood_mask_gap_mm": 18.68315599858761,
+            "left_sole_mm": -0.0001989065907537224,
+            "right_sole_mm": -0.00018511823896005808,
+            "min_pinch_gap_mm": 3.1304999720305204
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.00016,
+            "hip_z_mm": 603.9642095565796,
+            "hood_mask_gap_mm": 18.683144822716713,
+            "left_sole_mm": -0.00012402465188188216,
+            "right_sole_mm": -0.00015857361290727567,
+            "min_pinch_gap_mm": 3.1305947341024876
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.00034,
+            "hip_z_mm": 604.2446494102478,
+            "hood_mask_gap_mm": 18.683183938264847,
+            "left_sole_mm": -0.0002559463894158398,
+            "right_sole_mm": -0.0003390064762243128,
+            "min_pinch_gap_mm": 3.1305190641433
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.00017,
+            "hip_z_mm": 604.5697927474976,
+            "hood_mask_gap_mm": 18.68317648768425,
+            "left_sole_mm": -0.00015997454738680972,
+            "right_sole_mm": -0.00016743251762818545,
+            "min_pinch_gap_mm": 3.1304359436035156
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.00025,
+            "hip_z_mm": 604.9362421035767,
+            "hood_mask_gap_mm": 18.683135509490967,
+            "left_sole_mm": -0.00015896057448117062,
+            "right_sole_mm": -0.0002450487386340683,
+            "min_pinch_gap_mm": 3.0667074024677277
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.00023,
+            "hip_z_mm": 605.3405404090881,
+            "hood_mask_gap_mm": 18.6831746250391,
+            "left_sole_mm": -0.00021757421109214192,
+            "right_sole_mm": -0.00022703716240357608,
+            "min_pinch_gap_mm": 2.5011675897985697
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.00019,
+            "hip_z_mm": 605.7788729667664,
+            "hood_mask_gap_mm": 18.68320442736149,
+            "left_sole_mm": -0.00017634815208111831,
+            "right_sole_mm": -0.00019002692397407372,
+            "min_pinch_gap_mm": 3.699692664667964
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.00026,
+            "hip_z_mm": 606.246829032898,
+            "hood_mask_gap_mm": 18.683230504393578,
+            "left_sole_mm": -0.000258552404375223,
+            "right_sole_mm": -0.00023052368192111317,
+            "min_pinch_gap_mm": 6.823898293077946
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.0002,
+            "hip_z_mm": 606.7401170730591,
+            "hood_mask_gap_mm": 18.683159723877907,
+            "left_sole_mm": -0.00015943808762131084,
+            "right_sole_mm": -0.00020246071130713972,
+            "min_pinch_gap_mm": 10.629118420183659
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.00016,
+            "hip_z_mm": 607.2539687156677,
+            "hood_mask_gap_mm": 18.68314854800701,
+            "left_sole_mm": -0.00012129036974783958,
+            "right_sole_mm": -0.00015515121276621358,
+            "min_pinch_gap_mm": 14.220462180674076
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.00023,
+            "hip_z_mm": 607.7832579612732,
+            "hood_mask_gap_mm": 18.683217465877533,
+            "left_sole_mm": -0.0001921441281638181,
+            "right_sole_mm": -0.00022604615423915675,
+            "min_pinch_gap_mm": 17.040956765413284
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.00019,
+            "hip_z_mm": 608.3230376243591,
+            "hood_mask_gap_mm": 18.68315413594246,
+            "left_sole_mm": -0.00018975391924413998,
+            "right_sole_mm": -0.00014313600615878386,
+            "min_pinch_gap_mm": 20.19907347857952
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.00018,
+            "hip_z_mm": 608.8680624961853,
+            "hood_mask_gap_mm": 18.68319883942604,
+            "left_sole_mm": -0.00017537144003654248,
+            "right_sole_mm": -0.00013965339462629345,
+            "min_pinch_gap_mm": 28.93707901239395
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.00024,
+            "hip_z_mm": 609.4130277633667,
+            "hood_mask_gap_mm": 18.683163449168205,
+            "left_sole_mm": -0.00018530843703956634,
+            "right_sole_mm": -0.00024405773046964896,
+            "min_pinch_gap_mm": 42.727794498205185
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.00019,
+            "hip_z_mm": 609.9528074264526,
+            "hood_mask_gap_mm": 18.683232367038727,
+            "left_sole_mm": -0.00019175416809957824,
+            "right_sole_mm": -0.00014725564767559263,
+            "min_pinch_gap_mm": 62.23661080002785
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.0002,
+            "hip_z_mm": 610.4821562767029,
+            "hood_mask_gap_mm": 18.68317648768425,
+            "left_sole_mm": -0.00020274629264349642,
+            "right_sole_mm": -0.00017007971564453328,
+            "min_pinch_gap_mm": 86.19067072868347
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.00014,
+            "hip_z_mm": 610.9959483146667,
+            "hood_mask_gap_mm": 18.6831746250391,
+            "left_sole_mm": -0.00013090152606309857,
+            "right_sole_mm": -0.00013691911249225086,
+            "min_pinch_gap_mm": 114.8863360285759
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.00017,
+            "hip_z_mm": 611.4892363548279,
+            "hood_mask_gap_mm": 18.683139234781265,
+            "left_sole_mm": -0.00011340864602971124,
+            "right_sole_mm": -0.00017330926027625537,
+            "min_pinch_gap_mm": 145.5468088388443
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.00026,
+            "hip_z_mm": 611.9572520256042,
+            "hood_mask_gap_mm": 18.683187663555145,
+            "left_sole_mm": -0.00025958459559660696,
+            "right_sole_mm": -0.0002543851564951183,
+            "min_pinch_gap_mm": 176.6960471868515
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.00013,
+            "hip_z_mm": 612.3955845832825,
+            "hood_mask_gap_mm": 18.68320442736149,
+            "left_sole_mm": -0.0001298693348417146,
+            "right_sole_mm": -6.61385968214745e-05,
+            "min_pinch_gap_mm": 208.70816707611084
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.0002,
+            "hip_z_mm": 612.7998232841492,
+            "hood_mask_gap_mm": 18.683167174458504,
+            "left_sole_mm": -0.0001775549662852427,
+            "right_sole_mm": -0.00019799620076810243,
+            "min_pinch_gap_mm": 238.49700391292572
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.0002,
+            "hip_z_mm": 613.166332244873,
+            "hood_mask_gap_mm": 18.683161586523056,
+            "left_sole_mm": -0.00020444838355615502,
+            "right_sole_mm": -0.0001530591617893151,
+            "min_pinch_gap_mm": 266.4141654968262
+          },
+          {
+            "frame": 58,
+            "floor_mm": -9e-05,
+            "hip_z_mm": 613.491415977478,
+            "hood_mask_gap_mm": 18.68315599858761,
+            "left_sole_mm": -8.948306629008584e-05,
+            "right_sole_mm": -9.321574623299966e-05,
+            "min_pinch_gap_mm": 290.7177805900574
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.00022,
+            "hip_z_mm": 613.7718558311462,
+            "hood_mask_gap_mm": 18.68315227329731,
+            "left_sole_mm": -0.00022261163223902258,
+            "right_sole_mm": -0.00021132871097506722,
+            "min_pinch_gap_mm": 310.2641999721527
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.00017,
+            "hip_z_mm": 614.0052676200867,
+            "hood_mask_gap_mm": 18.68317276239395,
+            "left_sole_mm": -9.769502185008605e-05,
+            "right_sole_mm": -0.00016700137450698094,
+            "min_pinch_gap_mm": 326.8168866634369
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.00023,
+            "hip_z_mm": 614.1890287399292,
+            "hood_mask_gap_mm": 18.683159723877907,
+            "left_sole_mm": -0.0001709671408889335,
+            "right_sole_mm": -0.0002262619602788618,
+            "min_pinch_gap_mm": 340.0183618068695
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.00014,
+            "hip_z_mm": 614.3216490745544,
+            "hood_mask_gap_mm": 18.683185800909996,
+            "left_sole_mm": -0.0001106514133653036,
+            "right_sole_mm": -0.00014417730653804028,
+            "min_pinch_gap_mm": 349.67491030693054
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.00017,
+            "hip_z_mm": 614.4016981124878,
+            "hood_mask_gap_mm": 18.68320070207119,
+            "left_sole_mm": -0.00015886438120560342,
+            "right_sole_mm": -0.00016501934396728757,
+            "min_pinch_gap_mm": 355.66607117652893
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.00015,
+            "hip_z_mm": 614.428460597992,
+            "hood_mask_gap_mm": 18.683141097426414,
+            "left_sole_mm": -0.0001419170700955874,
+            "right_sole_mm": -0.0001493979908673282,
+            "min_pinch_gap_mm": 357.81797766685486
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Right riding boot/Left riding boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Riding cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Second horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Riding cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Swept placket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Right fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/riding boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "galloping foal/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "cuff braid/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00033,
+            -0.0002
+          ],
+          "hip_z_mm": [
+            616.37467,
+            620.82303
+          ],
+          "hood_mask_gap_mm": [
+            18.6831,
+            18.68323
+          ],
+          "left_sole_mm": [
+            -0.00033,
+            -0.00018
+          ],
+          "right_sole_mm": [
+            -0.00033,
+            -0.00019
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Right riding boot/Left riding boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Riding cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Second horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Riding cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Swept placket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Right fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/riding boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "galloping foal/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "cuff braid/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00043,
+            1.89184
+          ],
+          "hip_z_mm": [
+            582.45599,
+            598.58125
+          ],
+          "hood_mask_gap_mm": [
+            18.68317,
+            18.68323
+          ],
+          "left_sole_mm": [
+            -0.00043,
+            72.07327
+          ],
+          "right_sole_mm": [
+            -0.00034,
+            72.0734
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Right riding boot/Left riding boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Riding cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Second horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Riding cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Swept placket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Right fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/riding boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "galloping foal/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "cuff braid/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00033,
+            -0.00017
+          ],
+          "hip_z_mm": [
+            604.54786,
+            619.9277
+          ],
+          "hood_mask_gap_mm": [
+            18.68314,
+            18.68322
+          ],
+          "left_sole_mm": [
+            -0.00033,
+            22.16631
+          ],
+          "right_sole_mm": [
+            -0.00033,
+            22.16627
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Right riding boot/Left riding boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Riding cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Second horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Riding cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Swept placket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Right fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/riding boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "galloping foal/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "cuff braid/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00031,
+            -7e-05
+          ],
+          "hip_z_mm": [
+            596.35699,
+            609.56842
+          ],
+          "hood_mask_gap_mm": [
+            18.68312,
+            18.68323
+          ],
+          "left_sole_mm": [
+            -0.00031,
+            40.31268
+          ],
+          "right_sole_mm": [
+            -0.00029,
+            40.31276
+          ]
+        }
+      }
+    }
+  },
+  "120m": {
+    "sha256": "777d3d36a6ec23c907c37242761e835e668ec4f45619fd0cda5e46446878e375",
+    "triangles_by_section": {
+      "Left fingers": 48,
+      "riding skirt": 96,
+      "Second horn button": 5,
+      "Shell mask": 88,
+      "riding boot": 88,
+      "Left riding boot": 44,
+      "Riding cowl": 48,
+      "Right fingers": 16,
+      "breeches": 88,
+      "galloping foal": 60,
+      "Right riding boot": 44,
+      "Swept placket": 9,
+      "cuff braid": 0,
+      "Folding hood": 80,
+      "First horn button": 31,
+      "fingers": 64
+    },
+    "method": "exported exact _SECTION provenance and separately skinned hood",
+    "clips": {
+      "action_423_button": {
+        "frames": 65,
+        "contact": {
+          "Right riding boot/Left riding boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Riding cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Second horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Riding cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Swept placket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Right fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/riding boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "galloping foal/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00034,
+            -9e-05
+          ],
+          "hip_z_mm": [
+            603.3076,
+            614.42846
+          ],
+          "hood_mask_gap_mm": [
+            14.23481,
+            14.2349
+          ],
+          "left_sole_mm": [
+            -0.00026,
+            -9e-05
+          ],
+          "right_sole_mm": [
+            -0.00034,
+            -7e-05
+          ],
+          "min_pinch_gap_mm": [
+            2.58083,
+            359.34627
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.00015,
+            "hip_z_mm": 614.428460597992,
+            "hood_mask_gap_mm": 14.234818518161774,
+            "left_sole_mm": -0.0001419170700955874,
+            "right_sole_mm": -0.0001493979908673282,
+            "min_pinch_gap_mm": 359.0584397315979
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.00017,
+            "hip_z_mm": 614.4016981124878,
+            "hood_mask_gap_mm": 14.234844595193863,
+            "left_sole_mm": -0.00015886438120560342,
+            "right_sole_mm": -0.00016501934396728757,
+            "min_pinch_gap_mm": 359.20393466949463
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.00014,
+            "hip_z_mm": 614.3216490745544,
+            "hood_mask_gap_mm": 14.234845526516438,
+            "left_sole_mm": -0.0001106514133653036,
+            "right_sole_mm": -0.00014417730653804028,
+            "min_pinch_gap_mm": 359.34627056121826
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.00023,
+            "hip_z_mm": 614.1890287399292,
+            "hood_mask_gap_mm": 14.23485018312931,
+            "left_sole_mm": -0.0001709671408889335,
+            "right_sole_mm": -0.0002262619602788618,
+            "min_pinch_gap_mm": 359.30055379867554
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.00017,
+            "hip_z_mm": 614.0052676200867,
+            "hood_mask_gap_mm": 14.23482596874237,
+            "left_sole_mm": -9.769502185008605e-05,
+            "right_sole_mm": -0.00016700137450698094,
+            "min_pinch_gap_mm": 357.68723487854004
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.00022,
+            "hip_z_mm": 613.7718558311462,
+            "hood_mask_gap_mm": 14.234849251806736,
+            "left_sole_mm": -0.00022261163223902258,
+            "right_sole_mm": -0.00021132871097506722,
+            "min_pinch_gap_mm": 354.2836010456085
+          },
+          {
+            "frame": 6,
+            "floor_mm": -9e-05,
+            "hip_z_mm": 613.491415977478,
+            "hood_mask_gap_mm": 14.23485018312931,
+            "left_sole_mm": -8.948306629008584e-05,
+            "right_sole_mm": -9.321574623299966e-05,
+            "min_pinch_gap_mm": 349.1339981555939
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.0002,
+            "hip_z_mm": 613.166332244873,
+            "hood_mask_gap_mm": 14.23486229032278,
+            "left_sole_mm": -0.00020444838355615502,
+            "right_sole_mm": -0.0001530591617893151,
+            "min_pinch_gap_mm": 342.26498007774353
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.0002,
+            "hip_z_mm": 612.7998232841492,
+            "hood_mask_gap_mm": 14.234848320484161,
+            "left_sole_mm": -0.0001775549662852427,
+            "right_sole_mm": -0.00019799620076810243,
+            "min_pinch_gap_mm": 333.70494842529297
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.00013,
+            "hip_z_mm": 612.3955845832825,
+            "hood_mask_gap_mm": 14.234814792871475,
+            "left_sole_mm": -0.0001298693348417146,
+            "right_sole_mm": -6.61385968214745e-05,
+            "min_pinch_gap_mm": 323.50173592567444
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.00026,
+            "hip_z_mm": 611.9572520256042,
+            "hood_mask_gap_mm": 14.234859496355057,
+            "left_sole_mm": -0.00025958459559660696,
+            "right_sole_mm": -0.0002543851564951183,
+            "min_pinch_gap_mm": 311.7358982563019
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.00017,
+            "hip_z_mm": 611.4892363548279,
+            "hood_mask_gap_mm": 14.234825037419796,
+            "left_sole_mm": -0.00011340864602971124,
+            "right_sole_mm": -0.00017330926027625537,
+            "min_pinch_gap_mm": 298.5300123691559
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.00014,
+            "hip_z_mm": 610.9959483146667,
+            "hood_mask_gap_mm": 14.234891161322594,
+            "left_sole_mm": -0.00013090152606309857,
+            "right_sole_mm": -0.00013691911249225086,
+            "min_pinch_gap_mm": 284.05192494392395
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.0002,
+            "hip_z_mm": 610.4821562767029,
+            "hood_mask_gap_mm": 14.234855771064758,
+            "left_sole_mm": -0.00020274629264349642,
+            "right_sole_mm": -0.00017007971564453328,
+            "min_pinch_gap_mm": 268.51311326026917
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.00019,
+            "hip_z_mm": 609.9528074264526,
+            "hood_mask_gap_mm": 14.234863221645355,
+            "left_sole_mm": -0.00019175416809957824,
+            "right_sole_mm": -0.00014725564767559263,
+            "min_pinch_gap_mm": 252.16233730316162
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.00024,
+            "hip_z_mm": 609.4130277633667,
+            "hood_mask_gap_mm": 14.23486415296793,
+            "left_sole_mm": -0.00018530843703956634,
+            "right_sole_mm": -0.00024405773046964896,
+            "min_pinch_gap_mm": 235.27267575263977
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.00018,
+            "hip_z_mm": 608.8680624961853,
+            "hood_mask_gap_mm": 14.234846457839012,
+            "left_sole_mm": -0.00017537144003654248,
+            "right_sole_mm": -0.00013965339462629345,
+            "min_pinch_gap_mm": 217.73198246955872
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.00019,
+            "hip_z_mm": 608.3230376243591,
+            "hood_mask_gap_mm": 14.23488650470972,
+            "left_sole_mm": -0.00018975391924413998,
+            "right_sole_mm": -0.00014313600615878386,
+            "min_pinch_gap_mm": 197.57628440856934
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.00023,
+            "hip_z_mm": 607.7832579612732,
+            "hood_mask_gap_mm": 14.234857633709908,
+            "left_sole_mm": -0.0001921441281638181,
+            "right_sole_mm": -0.00022604615423915675,
+            "min_pinch_gap_mm": 176.93305015563965
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.00016,
+            "hip_z_mm": 607.2539687156677,
+            "hood_mask_gap_mm": 14.23487439751625,
+            "left_sole_mm": -0.00012129036974783958,
+            "right_sole_mm": -0.00015515121276621358,
+            "min_pinch_gap_mm": 155.02557158470154
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.0002,
+            "hip_z_mm": 606.7401170730591,
+            "hood_mask_gap_mm": 14.234848320484161,
+            "left_sole_mm": -0.00015943808762131084,
+            "right_sole_mm": -0.00020246071130713972,
+            "min_pinch_gap_mm": 132.15844333171844
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.00026,
+            "hip_z_mm": 606.246829032898,
+            "hood_mask_gap_mm": 14.23486229032278,
+            "left_sole_mm": -0.000258552404375223,
+            "right_sole_mm": -0.00023052368192111317,
+            "min_pinch_gap_mm": 110.44517159461975
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.00019,
+            "hip_z_mm": 605.7788729667664,
+            "hood_mask_gap_mm": 14.234881848096848,
+            "left_sole_mm": -0.00017634815208111831,
+            "right_sole_mm": -0.00019002692397407372,
+            "min_pinch_gap_mm": 90.8450186252594
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.00023,
+            "hip_z_mm": 605.3405404090881,
+            "hood_mask_gap_mm": 14.234854839742184,
+            "left_sole_mm": -0.00021757421109214192,
+            "right_sole_mm": -0.00022703716240357608,
+            "min_pinch_gap_mm": 73.6430287361145
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.00025,
+            "hip_z_mm": 604.9362421035767,
+            "hood_mask_gap_mm": 14.234841801226139,
+            "left_sole_mm": -0.00015896057448117062,
+            "right_sole_mm": -0.0002450487386340683,
+            "min_pinch_gap_mm": 59.07485634088516
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.00017,
+            "hip_z_mm": 604.5697927474976,
+            "hood_mask_gap_mm": 14.23487439751625,
+            "left_sole_mm": -0.00015997454738680972,
+            "right_sole_mm": -0.00016743251762818545,
+            "min_pinch_gap_mm": 46.451810747385025
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.00034,
+            "hip_z_mm": 604.2446494102478,
+            "hood_mask_gap_mm": 14.234844595193863,
+            "left_sole_mm": -0.0002559463894158398,
+            "right_sole_mm": -0.0003390064762243128,
+            "min_pinch_gap_mm": 36.24594211578369
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.00016,
+            "hip_z_mm": 603.9642095565796,
+            "hood_mask_gap_mm": 14.23482596874237,
+            "left_sole_mm": -0.00012402465188188216,
+            "right_sole_mm": -0.00015857361290727567,
+            "min_pinch_gap_mm": 28.962992131710052
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.0002,
+            "hip_z_mm": 603.7309169769287,
+            "hood_mask_gap_mm": 14.234830625355244,
+            "left_sole_mm": -0.0001989065907537224,
+            "right_sole_mm": -0.00018511823896005808,
+            "min_pinch_gap_mm": 24.267369881272316
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.00019,
+            "hip_z_mm": 603.5470366477966,
+            "hood_mask_gap_mm": 14.23486415296793,
+            "left_sole_mm": -0.0001676729937116761,
+            "right_sole_mm": -0.0001938535945100739,
+            "min_pinch_gap_mm": 21.176395937800407
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.00018,
+            "hip_z_mm": 603.4144759178162,
+            "hood_mask_gap_mm": 14.23486415296793,
+            "left_sole_mm": -0.00014387568114671012,
+            "right_sole_mm": -0.00017697041698738758,
+            "min_pinch_gap_mm": 20.77506296336651
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.00017,
+            "hip_z_mm": 603.3344268798828,
+            "hood_mask_gap_mm": 14.234872534871101,
+            "left_sole_mm": -0.00017326981094356597,
+            "right_sole_mm": -0.0001646752849637778,
+            "min_pinch_gap_mm": 18.47018301486969
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.0002,
+            "hip_z_mm": 603.3076047897339,
+            "hood_mask_gap_mm": 14.234851114451885,
+            "left_sole_mm": -0.00019115311999939877,
+            "right_sole_mm": -0.00019826703123726475,
+            "min_pinch_gap_mm": 15.119312331080437
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.00017,
+            "hip_z_mm": 603.3344268798828,
+            "hood_mask_gap_mm": 14.234866946935654,
+            "left_sole_mm": -0.00017326981094356597,
+            "right_sole_mm": -0.0001646752849637778,
+            "min_pinch_gap_mm": 12.082728557288647
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.00018,
+            "hip_z_mm": 603.4144759178162,
+            "hood_mask_gap_mm": 14.234877191483974,
+            "left_sole_mm": -0.00014387568114671012,
+            "right_sole_mm": -0.00017697041698738758,
+            "min_pinch_gap_mm": 7.698146626353264
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.00019,
+            "hip_z_mm": 603.5470366477966,
+            "hood_mask_gap_mm": 14.234835281968117,
+            "left_sole_mm": -0.0001676729937116761,
+            "right_sole_mm": -0.0001938535945100739,
+            "min_pinch_gap_mm": 3.7395593244582415
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.0002,
+            "hip_z_mm": 603.7309169769287,
+            "hood_mask_gap_mm": 14.23486415296793,
+            "left_sole_mm": -0.0001989065907537224,
+            "right_sole_mm": -0.00018511823896005808,
+            "min_pinch_gap_mm": 2.5808303616940975
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.00016,
+            "hip_z_mm": 603.9642095565796,
+            "hood_mask_gap_mm": 14.23483807593584,
+            "left_sole_mm": -0.00012402465188188216,
+            "right_sole_mm": -0.00015857361290727567,
+            "min_pinch_gap_mm": 2.580901375040412
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.00034,
+            "hip_z_mm": 604.2446494102478,
+            "hood_mask_gap_mm": 14.2348762601614,
+            "left_sole_mm": -0.0002559463894158398,
+            "right_sole_mm": -0.0003390064762243128,
+            "min_pinch_gap_mm": 2.580832690000534
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.00017,
+            "hip_z_mm": 604.5697927474976,
+            "hood_mask_gap_mm": 14.234863221645355,
+            "left_sole_mm": -0.00015997454738680972,
+            "right_sole_mm": -0.00016743251762818545,
+            "min_pinch_gap_mm": 2.580825239419937
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.00025,
+            "hip_z_mm": 604.9362421035767,
+            "hood_mask_gap_mm": 14.23485204577446,
+            "left_sole_mm": -0.00015896057448117062,
+            "right_sole_mm": -0.0002450487386340683,
+            "min_pinch_gap_mm": 2.7051889337599277
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.00023,
+            "hip_z_mm": 605.3405404090881,
+            "hood_mask_gap_mm": 14.234844595193863,
+            "left_sole_mm": -0.00021757421109214192,
+            "right_sole_mm": -0.00022703716240357608,
+            "min_pinch_gap_mm": 4.50931629166007
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.00019,
+            "hip_z_mm": 605.7788729667664,
+            "hood_mask_gap_mm": 14.234868809580803,
+            "left_sole_mm": -0.00017634815208111831,
+            "right_sole_mm": -0.00019002692397407372,
+            "min_pinch_gap_mm": 8.195580914616585
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.00026,
+            "hip_z_mm": 606.246829032898,
+            "hood_mask_gap_mm": 14.234843663871288,
+            "left_sole_mm": -0.000258552404375223,
+            "right_sole_mm": -0.00023052368192111317,
+            "min_pinch_gap_mm": 11.91119197756052
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.0002,
+            "hip_z_mm": 606.7401170730591,
+            "hood_mask_gap_mm": 14.23486415296793,
+            "left_sole_mm": -0.00015943808762131084,
+            "right_sole_mm": -0.00020246071130713972,
+            "min_pinch_gap_mm": 14.306814409792423
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.00016,
+            "hip_z_mm": 607.2539687156677,
+            "hood_mask_gap_mm": 14.234880916774273,
+            "left_sole_mm": -0.00012129036974783958,
+            "right_sole_mm": -0.00015515121276621358,
+            "min_pinch_gap_mm": 17.161527648568153
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.00023,
+            "hip_z_mm": 607.7832579612732,
+            "hood_mask_gap_mm": 14.234843663871288,
+            "left_sole_mm": -0.0001921441281638181,
+            "right_sole_mm": -0.00022604615423915675,
+            "min_pinch_gap_mm": 19.652865827083588
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.00019,
+            "hip_z_mm": 608.3230376243591,
+            "hood_mask_gap_mm": 14.234851114451885,
+            "left_sole_mm": -0.00018975391924413998,
+            "right_sole_mm": -0.00014313600615878386,
+            "min_pinch_gap_mm": 22.6017814129591
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.00018,
+            "hip_z_mm": 608.8680624961853,
+            "hood_mask_gap_mm": 14.234852977097034,
+            "left_sole_mm": -0.00017537144003654248,
+            "right_sole_mm": -0.00013965339462629345,
+            "min_pinch_gap_mm": 29.950322583317757
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.00024,
+            "hip_z_mm": 609.4130277633667,
+            "hood_mask_gap_mm": 14.23482783138752,
+            "left_sole_mm": -0.00018530843703956634,
+            "right_sole_mm": -0.00024405773046964896,
+            "min_pinch_gap_mm": 42.95990616083145
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.00019,
+            "hip_z_mm": 609.9528074264526,
+            "hood_mask_gap_mm": 14.234848320484161,
+            "left_sole_mm": -0.00019175416809957824,
+            "right_sole_mm": -0.00014725564767559263,
+            "min_pinch_gap_mm": 61.91670522093773
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.0002,
+            "hip_z_mm": 610.4821562767029,
+            "hood_mask_gap_mm": 14.234865084290504,
+            "left_sole_mm": -0.00020274629264349642,
+            "right_sole_mm": -0.00017007971564453328,
+            "min_pinch_gap_mm": 85.93171834945679
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.00014,
+            "hip_z_mm": 610.9959483146667,
+            "hood_mask_gap_mm": 14.234871603548527,
+            "left_sole_mm": -0.00013090152606309857,
+            "right_sole_mm": -0.00013691911249225086,
+            "min_pinch_gap_mm": 115.55603891611099
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.00017,
+            "hip_z_mm": 611.4892363548279,
+            "hood_mask_gap_mm": 14.234896749258041,
+            "left_sole_mm": -0.00011340864602971124,
+            "right_sole_mm": -0.00017330926027625537,
+            "min_pinch_gap_mm": 149.6863216161728
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.00026,
+            "hip_z_mm": 611.9572520256042,
+            "hood_mask_gap_mm": 14.23486229032278,
+            "left_sole_mm": -0.00025958459559660696,
+            "right_sole_mm": -0.0002543851564951183,
+            "min_pinch_gap_mm": 182.70714581012726
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.00013,
+            "hip_z_mm": 612.3955845832825,
+            "hood_mask_gap_mm": 14.234878122806549,
+            "left_sole_mm": -0.0001298693348417146,
+            "right_sole_mm": -6.61385968214745e-05,
+            "min_pinch_gap_mm": 213.14120292663574
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.0002,
+            "hip_z_mm": 612.7998232841492,
+            "hood_mask_gap_mm": 14.234875328838825,
+            "left_sole_mm": -0.0001775549662852427,
+            "right_sole_mm": -0.00019799620076810243,
+            "min_pinch_gap_mm": 240.29508233070374
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.0002,
+            "hip_z_mm": 613.166332244873,
+            "hood_mask_gap_mm": 14.234845526516438,
+            "left_sole_mm": -0.00020444838355615502,
+            "right_sole_mm": -0.0001530591617893151,
+            "min_pinch_gap_mm": 265.1864290237427
+          },
+          {
+            "frame": 58,
+            "floor_mm": -9e-05,
+            "hip_z_mm": 613.491415977478,
+            "hood_mask_gap_mm": 14.23488650470972,
+            "left_sole_mm": -8.948306629008584e-05,
+            "right_sole_mm": -9.321574623299966e-05,
+            "min_pinch_gap_mm": 288.337379693985
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.00022,
+            "hip_z_mm": 613.7718558311462,
+            "hood_mask_gap_mm": 14.23486415296793,
+            "left_sole_mm": -0.00022261163223902258,
+            "right_sole_mm": -0.00021132871097506722,
+            "min_pinch_gap_mm": 308.9427947998047
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.00017,
+            "hip_z_mm": 614.0052676200867,
+            "hood_mask_gap_mm": 14.23486229032278,
+            "left_sole_mm": -9.769502185008605e-05,
+            "right_sole_mm": -0.00016700137450698094,
+            "min_pinch_gap_mm": 326.3956904411316
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.00023,
+            "hip_z_mm": 614.1890287399292,
+            "hood_mask_gap_mm": 14.234854839742184,
+            "left_sole_mm": -0.0001709671408889335,
+            "right_sole_mm": -0.0002262619602788618,
+            "min_pinch_gap_mm": 340.3097093105316
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.00014,
+            "hip_z_mm": 614.3216490745544,
+            "hood_mask_gap_mm": 14.23487439751625,
+            "left_sole_mm": -0.0001106514133653036,
+            "right_sole_mm": -0.00014417730653804028,
+            "min_pinch_gap_mm": 350.48091411590576
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.00017,
+            "hip_z_mm": 614.4016981124878,
+            "hood_mask_gap_mm": 14.234877191483974,
+            "left_sole_mm": -0.00015886438120560342,
+            "right_sole_mm": -0.00016501934396728757,
+            "min_pinch_gap_mm": 356.7890226840973
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.00015,
+            "hip_z_mm": 614.428460597992,
+            "hood_mask_gap_mm": 14.234818518161774,
+            "left_sole_mm": -0.0001419170700955874,
+            "right_sole_mm": -0.0001493979908673282,
+            "min_pinch_gap_mm": 359.0584397315979
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Right riding boot/Left riding boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Riding cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Second horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Riding cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Swept placket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Right fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/riding boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "galloping foal/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00033,
+            -0.0002
+          ],
+          "hip_z_mm": [
+            616.37467,
+            620.82303
+          ],
+          "hood_mask_gap_mm": [
+            14.2348,
+            14.2349
+          ],
+          "left_sole_mm": [
+            -0.00033,
+            -0.00018
+          ],
+          "right_sole_mm": [
+            -0.00033,
+            -0.00019
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Right riding boot/Left riding boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Riding cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Second horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Riding cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Swept placket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Right fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/riding boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "galloping foal/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00043,
+            1.89184
+          ],
+          "hip_z_mm": [
+            582.45599,
+            598.58125
+          ],
+          "hood_mask_gap_mm": [
+            14.23482,
+            14.23489
+          ],
+          "left_sole_mm": [
+            -0.00043,
+            72.07327
+          ],
+          "right_sole_mm": [
+            -0.00034,
+            72.0734
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Right riding boot/Left riding boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Riding cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Second horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Riding cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Swept placket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Right fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/riding boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "galloping foal/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00033,
+            -0.00017
+          ],
+          "hip_z_mm": [
+            604.54786,
+            619.9277
+          ],
+          "hood_mask_gap_mm": [
+            14.23481,
+            14.23489
+          ],
+          "left_sole_mm": [
+            -0.00033,
+            22.16631
+          ],
+          "right_sole_mm": [
+            -0.00033,
+            22.16627
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Right riding boot/Left riding boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Riding cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shell mask/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/First horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Second horn button": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Folding hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Riding cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Swept placket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left fingers/Right fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/riding boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "riding skirt/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "galloping foal/fingers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00031,
+            -7e-05
+          ],
+          "hip_z_mm": [
+            596.35699,
+            609.56842
+          ],
+          "hood_mask_gap_mm": [
+            14.23482,
+            14.23491
+          ],
+          "left_sole_mm": [
+            -0.00031,
+            40.31268
+          ],
+          "right_sole_mm": [
+            -0.00029,
+            40.31276
+          ]
+        }
+      }
+    }
+  }
+}

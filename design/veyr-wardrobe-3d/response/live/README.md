@@ -124,3 +124,7 @@ source layout were retained; no plugin installer or external code was run.
 ## 342 combined cape, sash and membrane fit
 
 [The 342 courier controller](courier-342-fit.md) tests four membranes and the embroidered cape and sash at the same time. It preserves an actual failed point-only reverse-wind trace (two new cape/sleeve intersections) and adds an exact skin-weighted local triangle patch. The three final traces have zero *newly intersecting named pairs* in 415,017 sampled pair/pose tests. Baseline sleeve/coat/hair and attachment contacts remain visible in the evidence. No whole-character live approval.
+
+## 421 relay coat and scarf
+
+[The individually fitted riding coat and scarf controller](relay-421-fit.md) covers both front panels, both rear vents with their rigid swallow embroidery and the scarf. The point-only gust control exposed a new waist contact; a fitted six-by-six triangle patch prevents it. Final signed wind and still traces retain measurable movement without new named contacts in 303,375 pair/pose comparisons. The separate [saddle-insert trial](../../production/refinement/421-insert/README.md) removes the original overlap in authored and replayed live poses, without replacing the approved rig.

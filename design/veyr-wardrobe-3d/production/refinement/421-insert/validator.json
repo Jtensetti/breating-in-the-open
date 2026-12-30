@@ -1,0 +1,40 @@
+[
+  {
+    "plate": "421",
+    "file": "work/relay421/v16/421.glb",
+    "errors": [],
+    "warnings": [],
+    "joints": 44,
+    "weighted_joints": 34,
+    "meshes": 28,
+    "vertices": 15185,
+    "clips": {
+      "action_421_mount": {
+        "seconds": 2.133,
+        "deform_m": 0.6811,
+        "shift_m": 0.737
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0469,
+        "shift_m": 0.0565
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.3485,
+        "shift_m": 0.4384
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2347,
+        "shift_m": 0.6344,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.249,
+        "shift_m": 0.3114
+      }
+    }
+  }
+]
