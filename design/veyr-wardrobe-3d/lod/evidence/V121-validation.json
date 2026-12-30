@@ -1,0 +1,123 @@
+{
+  "10m": {
+    "path": "rigged/V121.glb",
+    "sha256": "f9f1c9f839a1cc9fcae50c0e43916c383847135e501c69ac4e0ba272371d5d37",
+    "triangles": 16993,
+    "bytes": 2173260,
+    "materials": 2,
+    "mesh_nodes": 32,
+    "primitives": 41,
+    "clips": 5,
+    "joints": 34
+  },
+  "40m": {
+    "path": "lod/40m/V121.glb",
+    "sha256": "205245b3ab1cdc5024de6f50e1a250aa520d313333475ed6103c8d7e3a6e4a5b",
+    "triangles": 4606,
+    "bytes": 775876,
+    "materials": 2,
+    "mesh_nodes": 1,
+    "primitives": 2,
+    "clips": 5,
+    "joints": 34,
+    "validator": {
+      "plate": "V121",
+      "errors": [],
+      "warnings": [],
+      "joints": 34,
+      "weighted_joints": 22,
+      "meshes": 1,
+      "vertices": 8978,
+      "clips": {
+        "action_V121_switch_lead": {
+          "seconds": 2.133,
+          "deform_m": 0.3142,
+          "shift_m": 0.3159
+        },
+        "idle-loop": {
+          "seconds": 2.4,
+          "deform_m": 0.0215,
+          "shift_m": 0.0347
+        },
+        "run-loop": {
+          "seconds": 0.667,
+          "deform_m": 0.2468,
+          "shift_m": 0.2849
+        },
+        "turn": {
+          "seconds": 1.2,
+          "deform_m": 0.0216,
+          "shift_m": 0.7504,
+          "yaw_deg": 90.0
+        },
+        "walk-loop": {
+          "seconds": 1.0,
+          "deform_m": 0.1592,
+          "shift_m": 0.1827
+        }
+      }
+    },
+    "godot": [
+      "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org",
+      "",
+      "V121.glb  34 bones  1 meshes  action_V121_switch_lead 113\u00b0, idle-loop 4\u00b0 loop, run-loop 23\u00b0 loop, turn 90\u00b0, walk-loop 14\u00b0 loop",
+      "Checked 1 files. Failures: 0"
+    ],
+    "reduction_pct": 72.895
+  },
+  "120m": {
+    "path": "lod/120m/V121.glb",
+    "sha256": "2a8161b4d1a9584b15c2419874195fbffc90323949cb9e4bdabbba8a9975264c",
+    "triangles": 883,
+    "bytes": 225344,
+    "materials": 2,
+    "mesh_nodes": 1,
+    "primitives": 2,
+    "clips": 5,
+    "joints": 34,
+    "validator": {
+      "plate": "V121",
+      "errors": [],
+      "warnings": [],
+      "joints": 34,
+      "weighted_joints": 21,
+      "meshes": 1,
+      "vertices": 731,
+      "clips": {
+        "action_V121_switch_lead": {
+          "seconds": 2.133,
+          "deform_m": 0.3183,
+          "shift_m": 0.3308
+        },
+        "idle-loop": {
+          "seconds": 2.4,
+          "deform_m": 0.0191,
+          "shift_m": 0.0348
+        },
+        "run-loop": {
+          "seconds": 0.667,
+          "deform_m": 0.1986,
+          "shift_m": 0.2846
+        },
+        "turn": {
+          "seconds": 1.2,
+          "deform_m": 0.0191,
+          "shift_m": 0.7533,
+          "yaw_deg": 90.0
+        },
+        "walk-loop": {
+          "seconds": 1.0,
+          "deform_m": 0.1358,
+          "shift_m": 0.1825
+        }
+      }
+    },
+    "godot": [
+      "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org",
+      "",
+      "V121.glb  34 bones  1 meshes  action_V121_switch_lead 113\u00b0, idle-loop 4\u00b0 loop, run-loop 23\u00b0 loop, turn 90\u00b0, walk-loop 14\u00b0 loop",
+      "Checked 1 files. Failures: 0"
+    ],
+    "reduction_pct": 94.804
+  }
+}

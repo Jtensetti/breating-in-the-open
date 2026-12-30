@@ -295,6 +295,7 @@ def main():
     lines=['# Production register','',
            f'**{len(bases)} of {len(PLATE)}** base models verified · **{len(rigs)}** rigged · **{totals["engine"]}** passed all motion and engine checks',
            '', '[Procedure](README.md) · '
+               '[Quality gate](QUALITY-GATE.md) · [Collection audit](collection-audit.md) · '
                '[Physics and materials](../MECHANICS.md) · '
                '[Couriers, weavers and hosts in motion](fox-womenswear-motion.md) · '
                '[The Basket Dancer turns](basket-dancer.md) · '

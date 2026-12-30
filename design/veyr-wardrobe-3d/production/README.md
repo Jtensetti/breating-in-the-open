@@ -4,6 +4,10 @@
 
 Work from the current tip of `design/veyr-kit-1.5.1` in `Jtensetti/breating-in-the-open`. Keep source plates, high-detail studies and playable project files separate. The original eight figures remain the reference cast for the linked display case. New releases go in the same model directories and the [production register](index.md).
 
+## Current continuation
+
+The full close-model motion roster has reached 213 of 213. Continue with the [production quality gate](QUALITY-GATE.md) and [measured queue](quality-status.json); the motion register alone does not establish distance LODs, live collision-aware garment response or rendering performance.
+
 ## Pass 1 · 213 individual studies
 
 The roster in [plates.json](plates.json) is a compact index of the 213 original atlas IDs. Each plate stands for one person in one outfit, across all collections. The twelve forest guardians belong to the hornfolk. Preserve their women-only lineage. All 32 children have age-appropriate proportions and clothing.

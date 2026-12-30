@@ -2,13 +2,17 @@
   "id": "V212",
   "stage": "geometry",
   "passed": true,
-  "asset_sha256": "fa735cfbb9050a8a818858a13eed6c0eac49b99e42551cb5fcaaf6ea1ad78051",
+  "asset_sha256": "c80f30d7351e241add436fd94c05bc383fd968ec88b4e0032e0d03d4699c04d8",
   "evidence": {
-    "triangles": 32957,
+    "triangles": 15964,
     "base_triangles": 74104,
-    "reduction_pct": 55.5,
+    "reduction_pct": 78.5,
     "materials": 1,
-    "bytes": 2923564,
-    "scope": "Close view reduction preserving traditional mask, embroidered trim, transparent material seams and original garment shapes; lower-distance LODs not included."
+    "bytes": 1750132,
+    "scope": "Reduced close mesh within 18,000-triangle target. Section-specific decimation of surface grids and repeated embroidery, hardware and trims; alpha boundaries and separate motion parts retained. No distant LODs included.",
+    "previous_rig_triangles": 32957,
+    "close_budget": 18000,
+    "close_budget_passed": true,
+    "source": "src/finish_nave_variants_close.py"
   }
 }

@@ -6,11 +6,11 @@
     "joints": 43,
     "weighted_joints": 33,
     "meshes": 41,
-    "vertices": 37849,
+    "vertices": 21110,
     "clips": {
       "idle-loop": {
         "seconds": 2.4,
-        "deform_m": 0.0477,
+        "deform_m": 0.0615,
         "shift_m": 0.0537
       },
       "walk-loop": {
@@ -20,26 +20,26 @@
       },
       "run-loop": {
         "seconds": 0.667,
-        "deform_m": 0.3842,
+        "deform_m": 0.3965,
         "shift_m": 0.3667
       },
       "turn": {
         "seconds": 1.2,
-        "deform_m": 0.3551,
-        "shift_m": 0.8532,
+        "deform_m": 0.3687,
+        "shift_m": 0.8541,
         "yaw_deg": 90.0
       },
       "action_V212_saddle": {
         "seconds": 2.133,
-        "deform_m": 0.7967,
+        "deform_m": 0.8062,
         "shift_m": 0.9516
       }
     }
   },
   "sha256": {
-    "production/poses/V212.png": "8aad7f018a6b2296b17a31f25a8f36662ce8284a00d45f36b7dacc7168f37f40",
-    "production/poses/V212.json": "6456a6a2d3b472ac1e08f6b18932b012daae08c1e79934afb829f6da69be2738",
-    "rigged/V212.glb": "fa735cfbb9050a8a818858a13eed6c0eac49b99e42551cb5fcaaf6ea1ad78051"
+    "production/poses/V212.png": "d02483eeab93983ca1c3f5f077332f03a5240e98b6aec0bbe514487905467078",
+    "production/poses/V212.json": "4e5a55fd9c21ab320606a920d9740f29d04107cbb2b7b0224dfe35e497e4ad21",
+    "rigged/V212.glb": "c80f30d7351e241add436fd94c05bc383fd968ec88b4e0032e0d03d4699c04d8"
   },
   "godot": "V212.glb  43 bones  41 meshes  action_V212_saddle 73°, idle-loop 4° loop, run-loop 28° loop, turn 90°, walk-loop 24° loop"
 }

@@ -2,84 +2,84 @@
   "id": "V112",
   "stage": "animation",
   "passed": true,
-  "asset_sha256": "37f534218469b23d14ddc2aec2880b42a485044f188f7b30c54912e5884acd2e",
+  "asset_sha256": "3d2bd7db203bb767e601e71e954ff13784eb38906c25424e2e3f2835f81d157a",
   "evidence": {
     "clips": {
       "idle-loop": {
         "seconds": 2.4,
-        "deform_m": 0.0459,
+        "deform_m": 0.0461,
         "shift_m": 0.0591
       },
       "walk-loop": {
         "seconds": 1.0,
-        "deform_m": 0.3192,
+        "deform_m": 0.3164,
         "shift_m": 0.2982
       },
       "run-loop": {
         "seconds": 0.667,
-        "deform_m": 0.5014,
+        "deform_m": 0.5042,
         "shift_m": 0.341
       },
       "turn": {
         "seconds": 1.2,
-        "deform_m": 0.3355,
+        "deform_m": 0.3201,
         "shift_m": 0.722,
         "yaw_deg": 90.0
       },
       "action_V112_stairs": {
         "seconds": 2.133,
-        "deform_m": 0.768,
+        "deform_m": 0.7687,
         "shift_m": 0.807
       }
     },
     "action": "action_V112_stairs",
     "action_ranges": {
       "left_sole_mm": [
-        -0.007,
-        207.686
+        -0.158,
+        207.535
       ],
       "right_sole_mm": [
-        -0.008,
-        207.684
+        -0.205,
+        207.488
       ],
       "Left front_opening_mm": [
-        50.503,
-        161.855
+        49.689,
+        129.729
       ],
       "Left back_opening_mm": [
-        25.657,
-        334.826
+        26.457,
+        329.245
       ],
       "Right front_opening_mm": [
-        51.05,
-        97.92
+        75.491,
+        133.073
       ],
       "Right back_opening_mm": [
-        31.213,
-        190.098
+        33.462,
+        195.17
       ]
     },
     "samples": 227,
     "lowest_sole_m": {
       "idle-loop": [
-        -8e-06,
-        -8e-06
+        -0.000205,
+        -0.000205
       ],
       "walk-loop": [
-        -8e-06,
-        -7e-06
+        -0.000205,
+        -0.000158
       ],
       "run-loop": [
-        -8e-06,
-        -7e-06
+        -0.000205,
+        -0.000158
       ],
       "turn": [
-        -8e-06,
-        -7e-06
+        -0.000205,
+        -0.000157
       ],
       "action_V112_stairs": [
-        -8e-06,
-        0.207684
+        -0.000205,
+        0.207488
       ]
     }
   }

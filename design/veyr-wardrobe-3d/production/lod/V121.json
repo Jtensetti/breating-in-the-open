@@ -1,0 +1,24 @@
+{
+  "id": "V121",
+  "close_sha256": "f9f1c9f839a1cc9fcae50c0e43916c383847135e501c69ac4e0ba272371d5d37",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "205245b3ab1cdc5024de6f50e1a250aa520d313333475ed6103c8d7e3a6e4a5b",
+      "triangles": 4606,
+      "bytes": 775876
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "2a8161b4d1a9584b15c2419874195fbffc90323949cb9e4bdabbba8a9975264c",
+      "triangles": 883,
+      "bytes": 225344
+    }
+  },
+  "validation": "lod/evidence/V121-validation.json",
+  "silhouette": "lod/evidence/V121-silhouettes.json",
+  "render": "lod/evidence/V121-silhouettes.png",
+  "scope": "Standalone distance geometry, animated skin, visual samples and distance switch continuity. No live cloth or crowd benchmark.",
+  "switch_preview": "lod/preview_lod.gd",
+  "switch_measurements": "lod/evidence/V121-switch.json"
+}
