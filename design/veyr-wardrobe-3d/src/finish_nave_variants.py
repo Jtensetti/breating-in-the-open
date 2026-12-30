@@ -128,7 +128,11 @@ class Variant(Fox):
                 elif name=='Rear skirt':kind='rear'
                 else:
                     # Teeth near the adjoining edge follow the fabric on their own side.
-                    a=abs(atan2(x/1.125,-y/1.03))
+                    v=(483-z)/391
+                    t=ease((self.waist-z)/210);f=ease((482-z)/35)
+                    xr=x/((1+.14*t)*(1+.11*f))
+                    yr=(y-(1 if y>0 else -1)*20*f*ease(abs(y)/48))/((1+.24*t)*(1+.25*f))
+                    a=abs(atan2(xr/(83+42*v),-yr/(66+28*v)))
                     if 'front zip' in name:kind='front' if a<1.06 else 'side'
                     else:kind='side' if a<2.077 else 'rear'
 
@@ -195,6 +199,9 @@ class Variant(Fox):
                 pose['hem'+d]=rot((lead*.18-follow-7*stair) if clip!='idle-loop' else swing*.2,y=-s*7*stair)
                 pose['sidehem'+d]=rot(4*stair+swing*.7,y=-s*17*stair)
                 pose['rearhem'+d]=rot((-follow+12+(7 if run else 2)+18*stair) if clip!='idle-loop' else swing*.2,y=-s*4*stair)
+                if clip=='idle-loop':
+                    pose['side'+d]=a.inverted()
+                    for key in ('hem','sidehem','rearhem'):pose[key+d]=rot(swing*.22)
             if not self.doc:
                 pose['beads'+d]=rot(x=-2+swing*.4,y=s*3+swing*.32,z=-glance*.10)
                 pose['drop'+d]=rot(x=-swing*.35,y=swing*.40)

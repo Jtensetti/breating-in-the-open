@@ -34,6 +34,8 @@ const GARMENTS = {
 	"V421": ["silk_mid","silk_edge"],
 	"V121": ["lead"],
 	"V212": ["beads.L","drop.L"],
+	"V112": ["side.L","sidehem.L"],
+	"V312": ["tail.L","tail_tip.L"],
 
 
 	"513": ["flap.L"],

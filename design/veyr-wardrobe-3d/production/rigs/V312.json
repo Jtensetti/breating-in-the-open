@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V312",
+    "errors": [],
+    "warnings": [],
+    "joints": 33,
+    "weighted_joints": 24,
+    "meshes": 29,
+    "vertices": 24834,
+    "clips": {
+      "action_V312_tread_bellows": {
+        "seconds": 2.133,
+        "deform_m": 0.288,
+        "shift_m": 0.3536
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.035,
+        "shift_m": 0.0363
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.3103,
+        "shift_m": 0.3476
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.144,
+        "shift_m": 0.7803,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2414,
+        "shift_m": 0.3476
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V312.png": "542ebad09bee78bce231debd7c62bfc05527afe6e07bbaaf78003909d4c14cf8",
+    "production/poses/V312.json": "f1793da69b01b4d034f9b3575b90928fafbaa0678e58c9679ae381159c15ac88",
+    "rigged/V312.glb": "6d79b573df2398a7cb9e0da8210cd6836e34294562e59b0a9271375b137f747d"
+  },
+  "godot": "V312.glb  33 bones  29 meshes  action_V312_tread_bellows 68°, idle-loop 3° loop, run-loop 28° loop, turn 90°, walk-loop 26° loop"
+}
