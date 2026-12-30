@@ -1,6 +1,6 @@
 {
   "plate_count": 213,
-  "verified_base_count": 184,
+  "verified_base_count": 186,
   "phase": "base",
   "verified_finishing_counts": {
     "anatomy": 145,
@@ -13,14 +13,12 @@
   "next_batch": [
     "S103",
     "S303",
-    "S304",
-    "S404"
+    "V103",
+    "V203"
   ],
   "pending_base_ids": [
     "S103",
     "S303",
-    "S304",
-    "S404",
     "V103",
     "V203",
     "V403",
@@ -156,8 +154,8 @@
     "S402": "base done",
     "S103": "missing",
     "S303": "missing",
-    "S304": "missing",
-    "S404": "missing",
+    "S304": "base done",
+    "S404": "base done",
     "S106": "verified",
     "S107": "verified",
     "S108": "verified",
@@ -2102,6 +2100,26 @@
         "blender": "69643ad960ff66ca992ef3189e897913ac9e29e78c8360d2af3fe34cca84957e",
         "glb": "63dca15ffe373bc005c96c9ac9b28f44e4bc4ab7a3b0e28dd6895377bfa34951",
         "views": "fa0afad2cc518f57579d6a7d8668894652ad3af0c8d58053675fad522cbc8a82"
+      }
+    },
+    "S304": {
+      "blender": "PASS S304 | 39 meshes | 14382 triangles | 1.7471 m",
+      "godot": "PASS S304  39 meshes  40 assignments  2 materials  14382 triangles  Ymin 0.000000 m  H 1.747127 m",
+      "sha256": {
+        "source": "e0ecae3cb63f13239784f06539158d6be83b88e516cbf8350d77c12283fbb3f1",
+        "blender": "47d2363644ccb2b3629c984ff0ca40ddefd282b906900f2d615c80bd8216e232",
+        "glb": "85a7957cbd02ba1a6761219c868b3b0ad285eb2ddd6dbd1b14ef6f943cc1d997",
+        "views": "35b82f1de47d687606547c513e84efa993f3d5f9f793f1595238b1636dd55536"
+      }
+    },
+    "S404": {
+      "blender": "PASS S404 | 41 meshes | 17296 triangles | 1.7242 m",
+      "godot": "PASS S404  41 meshes  45 assignments  2 materials  17296 triangles  Ymin 0.000000 m  H 1.724211 m",
+      "sha256": {
+        "source": "d758a6ceeda51b8509283b84b24f6999c8d0ba4cbb6581710ea767a9681c7130",
+        "blender": "d469e388e5b40f775948f91b9215f76481f08ac7d694028583231ce4a09fd28d",
+        "glb": "7582c4ea8b18618c75ce1d06239d9f2a115a57f981c5a69cb937c0867bd73899",
+        "views": "4e92345f286cfeb016c70240c937d1227a41714d9f48dde93ae473c674c33f77"
       }
     }
   },
