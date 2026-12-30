@@ -1,0 +1,280 @@
+{
+  "10m": {
+    "path": "rigged/111.glb",
+    "sha256": "d7bd39acd164f85bbda4b3b41831ae5981c176d2142a388aa7b48024f30022b6",
+    "triangles": 13376,
+    "vertices": 13916,
+    "bytes": 1236848,
+    "materials": 2,
+    "mesh_nodes": 30,
+    "primitives": 33,
+    "clips": {
+      "action_111_ascent": 2.133333444595337,
+      "idle-loop": 2.4000000953674316,
+      "run-loop": 0.6666666865348816,
+      "turn": 1.2000000476837158,
+      "walk-loop": 1.0
+    },
+    "joints": 37,
+    "joint_names": [
+      "root",
+      "hips",
+      "jacket",
+      "Seat",
+      "spine",
+      "chest",
+      "neck",
+      "head",
+      "ear.L",
+      "ear_tip.L",
+      "ear.R",
+      "ear_tip.R",
+      "hair0",
+      "hair1",
+      "hair2",
+      "hair3",
+      "pack",
+      "shoulder.L",
+      "upper_arm.L",
+      "forearm.L",
+      "hand.L",
+      "GripL",
+      "shoulder.R",
+      "upper_arm.R",
+      "forearm.R",
+      "hand.R",
+      "GripR",
+      "thigh.L",
+      "shin.L",
+      "foot.L",
+      "Sole.L",
+      "toe.L",
+      "thigh.R",
+      "shin.R",
+      "foot.R",
+      "Sole.R",
+      "toe.R"
+    ],
+    "max_weight_sum_error": 2.9802322387695312e-08,
+    "max_influences": 2,
+    "zero_uv_area_triangles": 0
+  },
+  "40m": {
+    "path": "lod/40m/111.glb",
+    "sha256": "77f3e7038ef5667281350ba4ecdb77b9374374dd135e0cb2f27a9ab572f345cc",
+    "triangles": 4825,
+    "vertices": 6683,
+    "bytes": 690624,
+    "materials": 2,
+    "mesh_nodes": 1,
+    "primitives": 2,
+    "clips": {
+      "action_111_ascent": 2.133333444595337,
+      "idle-loop": 2.4000000953674316,
+      "run-loop": 0.6666666865348816,
+      "turn": 1.2000000476837158,
+      "walk-loop": 1.0
+    },
+    "joints": 37,
+    "joint_names": [
+      "root",
+      "hips",
+      "jacket",
+      "Seat",
+      "spine",
+      "chest",
+      "neck",
+      "head",
+      "ear.L",
+      "ear_tip.L",
+      "ear.R",
+      "ear_tip.R",
+      "hair0",
+      "hair1",
+      "hair2",
+      "hair3",
+      "pack",
+      "shoulder.L",
+      "upper_arm.L",
+      "forearm.L",
+      "hand.L",
+      "GripL",
+      "shoulder.R",
+      "upper_arm.R",
+      "forearm.R",
+      "hand.R",
+      "GripR",
+      "thigh.L",
+      "shin.L",
+      "foot.L",
+      "Sole.L",
+      "toe.L",
+      "thigh.R",
+      "shin.R",
+      "foot.R",
+      "Sole.R",
+      "toe.R"
+    ],
+    "max_weight_sum_error": 8.940696716308594e-08,
+    "max_influences": 3,
+    "zero_uv_area_triangles": 0,
+    "reduction_pct": 63.92793062200957,
+    "python_command_output": [
+      "PASS 111 | 37 joints | 6683 vertices | 5 clips measured",
+      "1 passed, 0 failed"
+    ],
+    "validator": {
+      "plate": "111",
+      "file": "lod/40m/111.glb",
+      "errors": [],
+      "warnings": [],
+      "joints": 37,
+      "weighted_joints": 27,
+      "meshes": 1,
+      "vertices": 6683,
+      "clips": {
+        "action_111_ascent": {
+          "seconds": 2.133,
+          "deform_m": 0.4522,
+          "shift_m": 0.6145
+        },
+        "idle-loop": {
+          "seconds": 2.4,
+          "deform_m": 0.0812,
+          "shift_m": 0.1203
+        },
+        "run-loop": {
+          "seconds": 0.667,
+          "deform_m": 0.4966,
+          "shift_m": 0.6483
+        },
+        "turn": {
+          "seconds": 1.2,
+          "deform_m": 0.1621,
+          "shift_m": 0.6193,
+          "yaw_deg": 90.0
+        },
+        "walk-loop": {
+          "seconds": 1.0,
+          "deform_m": 0.3642,
+          "shift_m": 0.4548
+        }
+      }
+    },
+    "godot": [
+      "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org",
+      "",
+      "111.glb  37 bones  1 meshes  action_111_ascent 75\u00b0, idle-loop 8\u00b0 loop, run-loop 63\u00b0 loop, turn 90\u00b0, walk-loop 40\u00b0 loop",
+      "Checked 1 files. Failures: 0"
+    ]
+  },
+  "120m": {
+    "path": "lod/120m/111.glb",
+    "sha256": "205f4f332a7e7e05503c3dac330134bc9c24f070a28ec76d5530a5f70246cb43",
+    "triangles": 898,
+    "vertices": 1283,
+    "bytes": 319984,
+    "materials": 1,
+    "mesh_nodes": 1,
+    "primitives": 1,
+    "clips": {
+      "action_111_ascent": 2.133333444595337,
+      "idle-loop": 2.4000000953674316,
+      "run-loop": 0.6666666865348816,
+      "turn": 1.2000000476837158,
+      "walk-loop": 1.0
+    },
+    "joints": 37,
+    "joint_names": [
+      "root",
+      "hips",
+      "jacket",
+      "Seat",
+      "spine",
+      "chest",
+      "neck",
+      "head",
+      "ear.L",
+      "ear_tip.L",
+      "ear.R",
+      "ear_tip.R",
+      "hair0",
+      "hair1",
+      "hair2",
+      "hair3",
+      "pack",
+      "shoulder.L",
+      "upper_arm.L",
+      "forearm.L",
+      "hand.L",
+      "GripL",
+      "shoulder.R",
+      "upper_arm.R",
+      "forearm.R",
+      "hand.R",
+      "GripR",
+      "thigh.L",
+      "shin.L",
+      "foot.L",
+      "Sole.L",
+      "toe.L",
+      "thigh.R",
+      "shin.R",
+      "foot.R",
+      "Sole.R",
+      "toe.R"
+    ],
+    "max_weight_sum_error": 1.0543590178713202e-07,
+    "max_influences": 4,
+    "zero_uv_area_triangles": 0,
+    "reduction_pct": 93.28648325358851,
+    "python_command_output": [
+      "PASS 111 | 37 joints | 1283 vertices | 5 clips measured",
+      "1 passed, 0 failed"
+    ],
+    "validator": {
+      "plate": "111",
+      "file": "lod/120m/111.glb",
+      "errors": [],
+      "warnings": [],
+      "joints": 37,
+      "weighted_joints": 26,
+      "meshes": 1,
+      "vertices": 1283,
+      "clips": {
+        "action_111_ascent": {
+          "seconds": 2.133,
+          "deform_m": 0.4634,
+          "shift_m": 0.6153
+        },
+        "idle-loop": {
+          "seconds": 2.4,
+          "deform_m": 0.0826,
+          "shift_m": 0.1207
+        },
+        "run-loop": {
+          "seconds": 0.667,
+          "deform_m": 0.4856,
+          "shift_m": 0.6484
+        },
+        "turn": {
+          "seconds": 1.2,
+          "deform_m": 0.1716,
+          "shift_m": 0.6356,
+          "yaw_deg": 90.0
+        },
+        "walk-loop": {
+          "seconds": 1.0,
+          "deform_m": 0.3579,
+          "shift_m": 0.4534
+        }
+      }
+    },
+    "godot": [
+      "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org",
+      "",
+      "111.glb  37 bones  1 meshes  action_111_ascent 75\u00b0, idle-loop 8\u00b0 loop, run-loop 63\u00b0 loop, turn 90\u00b0, walk-loop 40\u00b0 loop",
+      "Checked 1 files. Failures: 0"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+# Veyr wardrobe distance models
+
+[Close-motion production register](../production/status.json) · [Measured quality inventory and remaining queue](../production/quality-status.json) · [Quality gate](../production/QUALITY-GATE.md)
+
+Distance meshes are separate from the individual high-detail Blender studies and verified near rigs. The acceptance budget is 5,000 triangles at 40 m and 900 triangles at 120 m. Use a character's own rig, motion and individually fitted distance geometry; do not substitute another character or treat a triangle target as sufficient proof.
+
+| Plate | Near study | 40 m triangles | 120 m triangles | Evidence |
+|---|---:|---:|---:|---|
+| [111 · The Pass Runner](111.md) | 13,376 | 4,825 | 898 | [Acceptance](../production/lod/111.json) |
+| [112 · Bathing at Hushfell](112.md) | 16,138 | 4,851 | 889 | [Acceptance](../production/lod/112.json) |
+| [113 · The Road to School](113.md) | 16,098 | 4,797 | 900 | [Acceptance](../production/lod/113.json) |
+| [121 · The Dance in Oruun](121.md) | 15,626 | 4,753 | 893 | [Acceptance](../production/lod/121.json) |
+| [V121 · Signal Light Operator](V121.md) | 16,993 | 4,606 | 883 | [Acceptance](../production/lod/V121.json) |
+
+The per-plate pages document the actual fitted geometry, authoring source, visually reviewed render, projection comparison, five imported animation clips, checksums and measured engine checks. The [standalone Godot preview](preview_lod.gd) implements hysteresis and animation-time continuity; headless checks do not establish rendered crowd performance. Live collision-aware secondary motion, physical response and mixed-crowd profiling remain separate gates.
+
+On partial working copies, the [targeted inventory updater](../production/update_distance_inventory.py) verifies the exact close digest and accepted distance evidence for selected characters against a current branch inventory, preserving other workers' entries. Use the complete [quality inventory audit](../production/quality_gate.py) on a fresh full checkout.
