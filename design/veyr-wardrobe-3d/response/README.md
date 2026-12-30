@@ -47,3 +47,15 @@ godot --headless --script "$PWD/response/test_exports.gd" -- "$PWD/rigged"
 [Export evidence](../production/wind.json) gives the selected joint names and the measured angle at the first free joint. The test imports each GLB, registers one recognised chain, reserves tracks from all its clips and samples playback 41% into each clip. The driver must leave the keyed joint alone.
 
 It then stops playback and resets the skeleton. Each stage applies a 5 m/s calibration wind along the attachment's local X axis for 90 ticks at 60 Hz. The test checks movement, a frozen hold during reversal, a thawed reversal, weaker wet deflection and a final reset. For example, the V425 fur root moved 8.38° dry and 5.028° wet. The wet response is a tuning choice. The test does not measure real wind fields, the entire garment, fur strands, collisions, lighting or sound.
+
+## Test metal contact on the council bell
+
+```sh
+godot --headless --script "$PWD/response/test_bell.gd" -- "$PWD/rigged/841.glb"
+```
+
+[The bell test](test_bell.gd) follows the bell and clapper joints from the imported Bearfolk rig. The collision proxy uses the spherical striker and a circular section of the lower inner lip, sized from [the study](../src/m841.py). Relative velocity is measured in the bell frame. World movement of the wearer therefore cannot trigger a strike by itself.
+
+The five authored clips give 893 samples at 120 Hz including endpoints. The smallest measured gap to the proxy rim was 24.871 mm. None fired a cue. With playback stopped, the calibration pass swung the bell and held the clapper fixed relative to it. This also stayed silent. A separate ±21° sweep of the free clapper fired exactly two `metal_clink` events, at 0.342 and 1.025 seconds. Holding the striker at either limit did not retrigger. The synthetic sweep intentionally goes 1.283 mm into the proxy to test the contact edge. Neither calibration motion is written to the GLB.
+
+The contact preview identifies when a sound could play. The game still needs to choose a sound and place it at the reported world position. It would also need to supply actual collider data and establish whether an event has gameplay consequences.

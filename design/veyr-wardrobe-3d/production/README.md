@@ -69,4 +69,4 @@ blender -t 1 -b --factory-startup --disable-autoexec --python-exit-code 1 -P src
 
 The V107 action deploys its studs on a banked surface. Its lowest stud reaches 17.891 mm below the flat studio datum. In the [separate bank measurement](poses/V107-support.json), the lowest stud is 0.0032 mm below its moving support plane and the shoe is 0.0029 mm below it. Use this action with a matching slope.
 
-[Wind measurements](wind.json) record the free-joint and clip playback checks for the same exports. See the [reproduction steps](../response/README.md).
+[Wind measurements](wind.json) record the free-joint and clip playback checks by plate ID. The [bell test](../response/test_bell.gd) follows the imported 841 clapper and verifies the contact cues. See the [reproduction steps](../response/README.md).

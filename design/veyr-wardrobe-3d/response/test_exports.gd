@@ -7,7 +7,13 @@ const CANDIDATES = [
 	["braid0.L", "braid1.L", "braid2.L", "braid3.L", "braid4.L"],
 	["apron0", "apron1", "apron2", "apron3"],
 	["cape_a", "cape_b"], ["fur.L", "tip.L"], ["veil"], ["Spoon cloth 01"],
-	["tail"], ["ear.L", "ear_tip.L"], ["ear.L"]
+	["locks", "ends"], ["ribbon.L", "fringe.L"], ["plait", "plait_tip"],
+	["plait", "beard_tip"], ["mane", "curl"], ["apron", "apron_tip"],
+	["hair0", "hair1", "hair2", "hair3"], ["ribbon", "tail"], ["storm", "point"],
+	["plait", "tip"], ["curls"], ["beard"], ["fall", "fold"], ["train"],
+	["tail", "curl", "curl_02", "curl_03", "curl_04", "curl_05", "curl_06", "curl_07", "curl_08"],
+	["tail", "curl", "curl_02", "curl_03", "curl_04", "curl_05", "curl_06", "curl_07"],
+	["tail", "curl"], ["tail"], ["ear.L", "ear_tip.L"], ["ear.L"]
 ]
 var failures := 0
 var count := 0
