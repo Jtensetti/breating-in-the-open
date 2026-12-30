@@ -2,9 +2,11 @@ extends SceneTree
 ## Exercise real imported joints without writing back to the GLB or changing the client.
 const Response = preload("wardrobe_response.gd")
 const CANDIDATES = [
+	["fore_root.L", "fore_mid.L", "fore_tip.L"],
+	["hood.L", "fold.L"], ["point.L"], ["earflap.L", "tassel.L"], ["earflap.L"],
 	["flag_0_0", "flag_0_1", "flag_0_2", "flag_0_3"],
 	["temple.L", "tip.L"], ["kerchief", "fringe"], ["nape"],
-	["earflap.L", "tassel.L"], ["silk", "silk_tip", "fringe"],
+	["silk", "silk_tip", "fringe"],
 	["apron", "border"], ["lock0.L", "lock1.L", "lock2.L", "lock3.L"],
 	["tail_0", "tail_1", "tail_2", "tail_3", "tail_4", "tail_5", "tail_6", "tail_7", "tail_8", "tail_9", "tail_10"],
 	["plume", "plume_mid", "plume_tip"],
