@@ -347,6 +347,7 @@ def main():
                '[Rookery Stair children in motion](rook-motion.md) · '
                '[Birdfolk](birdfolk.md) · '
                '[Hornfolk](hornfolk.md) · '
+               '[Bench, saddle step, lunge and bells](nave-women-motion.md) · '
                '[Shadowfolk](shadowfolk.md) · '
                '[Measurements and checksums](status.json) · '
                '[Finishing](HANDOFF.md)','',
