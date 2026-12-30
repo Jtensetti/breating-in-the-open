@@ -36,6 +36,7 @@ const GARMENTS = {
 	"V212": ["beads.L","drop.L"],
 	"V112": ["side.L","sidehem.L"],
 	"V312": ["tail.L","tail_tip.L"],
+	"V412": ["lily.L","lily_tip.L"],
 
 
 	"513": ["flap.L"],

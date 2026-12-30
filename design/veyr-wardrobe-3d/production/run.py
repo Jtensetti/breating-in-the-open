@@ -345,6 +345,7 @@ def main():
                '[Flight variations](flight-variation-motion.md) · [Tentmaker](V221-motion.md) · '
                '[Signal operator](V121-motion.md) · [Dry Nave variants](nave-variants-motion.md) · '
                '[Bellows tread](v312-motion.md) · '
+               '[Memorial guest](V412-motion.md) · '
                '[Flight harness and pear reach](wing-interim-motion.md) · '
                '[Folding collar, velvet stride and three steps](shadow-lantern-motion.md) · '
                '[Free fall, fan, soloist and pivot](wing-evening-motion.md) · '
