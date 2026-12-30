@@ -1,0 +1,32 @@
+{
+  "id": "232",
+  "close_sha256": "314e3f06ead4a31ec617a706717b7b3f889129be7e33645f435adb1526da258e",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "9ee44d4bed102e564053cc330ad4be20f8fbac151cdbd6f4a88955f763aec3b8",
+      "triangles": 4440,
+      "bytes": 754148
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "7d487da1fd6bf2a759263bb2f15e309ff7d0f98a58ee0b1e3139354aa9bfcddb",
+      "triangles": 887,
+      "bytes": 401916
+    }
+  },
+  "validation": "lod/evidence/232-validation.json",
+  "silhouette": "lod/evidence/232-silhouettes.json",
+  "render": "lod/evidence/232-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/232-motion.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "switch_measurements": "lod/evidence/232-switch.json",
+  "scope": "Standalone individually fitted adult Hearthbound Knytling distance meshes; source close digest, named joint hierarchy and exact copied clip channels, re-imported sampled ground, tagged fitted cloth and hand surfaces, full-mesh crate-gauge intersections, knot-to-knee and tail-to-rear-apron fit, visual projection and actual Godot switching. No continuous collision, general garment clipping, live cloth or mixed crowd benchmark.",
+  "evidence_sha256": {
+    "lod/evidence/232-validation.json": "51c309d770c85e7ce48cf22aa8c6a236148bd7bde12ccc7bad4795a7cde535f1",
+    "lod/evidence/232-silhouettes.json": "559719d8e6f00232eb47133f67ffde2822411af8100ca3373734f1a74178f6bf",
+    "lod/evidence/232-silhouettes.jpg": "35cc881c4b6b3a6643e3cceb40c1a935c8b2768b769e04356a7e4187ca60c6f8",
+    "lod/evidence/232-motion.json": "72232ddad5d601c382fd155b2573bc366af2f4d9166640dc4478c9ee7b46f4f7",
+    "lod/evidence/232-switch.json": "ff2e02b9dbc61b4d805c21688649cd741481db034c0f83d3cc3ed0e43a8c1705"
+  }
+}
