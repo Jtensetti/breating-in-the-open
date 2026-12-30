@@ -1,4 +1,4 @@
-"""Neutral fastening, sightline and rigid import probes for three Dry Nave plates."""
+"""Neutral fastening, sightline and rigid import probes for Dry Nave plates."""
 from pathlib import Path
 import sys,bpy,json
 from mathutils import Matrix,Vector
@@ -125,6 +125,46 @@ def inspect(code):
             pivot=centre(ob[s+' layered sleeve'])
             for name in ('layered sleeve','lily lining','lilies','outer fall'):
                 probes.append(probe(ob[s+' '+name],pivot))
+
+    if code=='V121':
+        for name in ('Left forearm','Left palm','Left digits'):
+            probes.append(probe(ob[name],centre(ob['Elbow pivot'])))
+        probes.append(probe(ob['Sight strip'],Vector((0,0,782))*1.91/910))
+    if code=='V221':
+        pivot=Vector((0,0,792))*1.86/910
+        probes.extend([probe(ob['Porcelain'],pivot),probe(ob['Wound roll'],centre(ob['Wound roll']))])
+        hood=fit.mesh_tree([o for n,o in ob.items() if n.endswith(
+            ('Market hood','Canvas peak','Ridge pins','Inner folds','Neck wrap'))],Matrix.Identity(4))
+        face=[o for n,o in ob.items() if n.endswith(
+            ('Night crown','Freckles','small ear','Face lining','Porcelain','Brow ridges','lens'))]
+        turns=[]
+        for angle in range(-75,76,5):
+            mat=Matrix.Translation(pivot)@Matrix.Rotation(radians(angle),4,'Z')@Matrix.Translation(-pivot)
+            hits=len(hood.overlap(fit.mesh_tree(face,mat)))
+            turns.append([angle,hits])
+            if hits:failures.append(turns[-1])
+        result['hood_turn']=turns
+    if code=='V321':
+        for s in sides:
+            for n in ('front apron','rear apron'):
+                probes.append(probe(ob[s+' '+n],centre(ob['Double sash'])))
+    if code=='V421':
+        if sorted(n for n in ob if n.startswith('House seal'))!=seals:failures.append('Seal count')
+        wrap=fit.mesh_tree([ob['Cross wrap'],ob['Brocade']],Matrix.Identity(4))
+        rows=[]
+        for n in seals:
+            item=ob[n]
+            pivot=max([item.matrix_world@v.co for v in item.data.vertices],key=lambda p:p.z)
+            probes.append(probe(item,pivot))
+            # Sweep one link at a time toward and away from the stationary wrap.
+            others=fit.mesh_tree([ob[m] for m in seals if m!=n],Matrix.Identity(4))
+            for a in range(-15,16,5):
+                mat=Matrix.Translation(pivot)@Matrix.Rotation(radians(a),4,'X')@Matrix.Translation(-pivot)
+                moved=fit.mesh_tree([item],mat)
+                hits=len(moved.overlap(others))
+                rows.append([n,a,hits,len(moved.overlap(wrap))])
+                if hits or rows[-1][-1]:failures.append(rows[-1])
+        result['seal_sweep']=rows
     result['probes']=probes
     if failures:print('HITS',code,failures,flush=True)
     print('COURT '+json.dumps(result),flush=True)
@@ -190,6 +230,40 @@ fit.CONTACT.update({
            +[('Black sash',k) for k in ('Inner indigo','Midnight cascade','Train')]
            +[(s+' '+a,s+' '+b) for s in sides for a,b in [('lily lining','lilies'),('outer fall','lily lining'),
              ('layered sleeve','lily lining'),('crescent hand','bare arm')]]
+})
+
+seals=['House seal '+str(i) for i in range(1,6)]
+fit.CLEAR.update({
+    'V121':[('Cowl',p) for p in ['Sight strip','lens','Ivory shell']]
+           +[('Lead coil',p) for p in ['Elbow pivot','forearm','upper pocket','digits']]
+           +[('Left digits','Left upper pocket'),('Left palm','Left upper pocket')],
+    'V221':[('Wound roll',w) for w in ('Market hood','Waistband','Breeches','full sleeve','hand','Gathered shirt')]
+           +[('Porcelain',w) for w in ('Market hood','Canvas peak','Ridge pins','Inner folds','Neck wrap')],
+    'V321':[('Lowered hood','Ivory mask'),('Right charcoal gathers','Left charcoal gathers')]
+           +[(s+' '+a,s+' '+b) for s in sides for a in ('front apron','rear apron')
+             for b in ('gathered linen','crescent hand','charcoal gathers','forearm')]
+           +[(s+' rolled cuff',s+' gathered linen') for s in sides],
+    'V421':[('West fall',p) for p in ('shoe','Right hand','Right arm','gathers')]
+           +[('Sash','arm'),('Hood','Porcelain'),('hand','Cross wrap')]
+           +[(n,'Cross wrap') for n in seals]+list(zip(seals,seals[1:]))
+})
+fit.CONTACT.update({
+    'V121':[('Ivory shell','Visor gasket'),('Sight strip','Ivory shell'),('Cowl','Rib knit'),
+            ('Lead coil','Rib knit'),('Elbow pivot','Left forearm'),('Elbow pivot','Left shoulder')]
+           +[(s+' lens','Sight strip') for s in sides]
+           +[(s+' culotte',s+' '+p) for p in ['upper pocket','lower pocket','stocking'] for s in sides]
+           +[(s+' palm',s+' digits') for s in sides],
+    'V221':[('Market hood','Canvas peak'),('Ridge pins','Canvas peak'),('Market hood','Inner folds'),
+            ('Inner folds','Neck wrap'),('Tool flower','Wound roll')]
+           +[(s+' '+k,v) for s in sides for k,v in [('harness','Wound roll'),('harness','Waistband'),
+              ('harness',s+' brace'),('wound end','Wound roll'),('hand',s+' full sleeve'),
+              ('turned cuff',s+' riding boot'),('trouser spray','Breeches')]],
+    'V321':[('Lowered hood','Plum back'),('Tan bow','Double sash')]
+           +[('Double sash',s+' '+a) for s in sides for a in ('front apron','rear apron')]
+           +[(s+' '+a,s+' '+b) for s in sides for a,b in [('work sleeve','rolled cuff'),
+             ('rolled cuff','forearm'),('forearm','crescent hand'),('bare ankle','maple clog')]],
+    'V421':[('Hood','West fall'),('West fall','Right sleeve'),('Porcelain','Gold repairs'),('Sash','Cross wrap')]
+           +[(n,'Sash') for n in seals]+[(s+' hand',s+' arm') for s in sides]
 })
 
 if __name__=='__main__':

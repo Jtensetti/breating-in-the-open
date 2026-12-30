@@ -72,7 +72,7 @@ def validate(ids,records):
             ('flight-film','check_wings','WING ','Adult membrane separation',{'V103','V203','V403','V119','V219','V319','V419'}),
             ('loft','check_loft','LOFT ','Orchard menswear',{'V111','V211','V311','V411'}),
             ('loft-film','check_wings','WING ','Orchard membrane separation',{'V111','V211','V311','V411'}),
-            ('court','check_court','COURT ','Dry Nave tailoring',{'V104','V204','V404','V112','V212','V312','V412'}),
+            ('court','check_court','COURT ','Dry Nave tailoring',{'V104','V204','V404','V112','V212','V312','V412','V121','V221','V321','V421'}),
             ('airmen','check_wings','WING ','Three membrane sets and GLB alpha',{'322','332','342'}),
             ('ropewalk','check_ropewalk','WALK ','Fittings, wing spread and mask tilt',{'322','332','342','412'}),
             ('snow','check_snow','SNOW ','Masks, lacing, rigid reach and horn turns',{'422','432','442','512'}),
@@ -143,7 +143,7 @@ def validate(ids,records):
             if actual!=expected:
                 raise ValueError('Godot alpha values differ from GLB on '+code)
         print('Godot membrane checks passed for',*wing_ids)
-    court_ids=[code for code in ids if code in {'V104','V204','V404','V112','V212','V312','V412'}]
+    court_ids=[code for code in ids if code in {'V104','V204','V404','V112','V212','V312','V412','V121','V221','V321','V421'}]
     if court_ids:
         saved={r['id']:r for r in read(HERE/'court-godot.json')}
         fits={r['id']:r for r in read(HERE/'court-checks.json')}
@@ -354,7 +354,7 @@ def main():
                '[Fox cubs in motion](cub-motion.md) · '
                '[Fox cubs](fox-cubs.md) · '
                '[Four wings in motion](glade-motion.md) · '
-               '[Wingfolk](wingfolk.md) · [Orchard children](orchard-children.md) · [Three wing fittings](flight-studies.md) · [Dawn wings](dawn-wings.md) · [Orchard men](loft-men.md) · [Dry Nave masks](nave-court.md) · [Dry Nave men](nave-men.md) · [Dry Nave children](nave-children.md) · [Rookery children](rook-children.md) · [Young Hornfolk](crag-children.md) · '
+               '[Wingfolk](wingfolk.md) · [Orchard children](orchard-children.md) · [Three wing fittings](flight-studies.md) · [Dawn wings](dawn-wings.md) · [Orchard men](loft-men.md) · [Dry Nave masks](nave-court.md) · [Dry Nave men](nave-men.md) · [Final four masks](last-masks.md) · [Dry Nave children](nave-children.md) · [Rookery children](rook-children.md) · [Young Hornfolk](crag-children.md) · '
                '[Lift mechanic in motion](V110-motion.md) · '
                '[The line rail, saddle grip, squat and ferry signal](harbour-women-motion.md) · '
                '[Canal workers in motion](canal-men-motion.md) · '
