@@ -8,6 +8,22 @@ Lore starts with the first road. The [Still Accord](LORE.md) explains why a shep
 
 The nine milestones below set the finish line for stage 2. They require a playable first region with working physics, chemistry, encounters, inhabitants and stories across the three layers. The rest of the continent can keep growing. Completing every dungeon, raid and boss belongs to stage 3. We can work on later stages while the first region is still in review.
 
+## Stage 2 production order · 30 December 2026
+
+Each pass covers all three layers of the playable world. Preserve existing journeys as each layer changes. The order below guides construction. The nine player outcomes in the next table remain the acceptance tests for stage 2 as a whole.
+
+| Pass | Work | Evidence before moving on |
+|---|---|---|
+| [2.1 Geography](STAGE2_GEOGRAPHY.md) | Block out the current continent, sky and underground. Reserve routes, beds and sites. | Inspect the live grey terrain. Check distinct profiles, joins, collision, buried saves and the existing journeys. |
+| 2.2 Routes | Trace paths, roads, bridges, passes and landing approaches against the relief. | Walk and ride both ways. Test failure and recovery at a crossing. |
+| 2.3 Ground | Assign material, slope, grip and chemical response. | Compare footing, weather and tool interactions on rock, mud, sand and turf. |
+| 2.4 Water, snow and lava | Fill basins and follow the gradient. | Follow each stream from a visible source to a real outlet. Check banks, ice, snow and vents. |
+| 2.5 Vegetation | Place habitat edges, canopy, glades and debris. | Check sight lines and movement at walking and riding speed. |
+| 2.6 Building volumes | Set footprints, scale and settlement silhouettes. | Check streets, door clearances and approaches with the largest intended body. |
+| 2.7 Buildings | Open interiors, doors, windows and service spaces. | Enter, use and leave each space, then reload. |
+| 2.8 Inhabitants | Anchor mixed communities, herds, wildlife, enemy camps and encounters. | Verify routes, density, habitat, group behaviour and persistent identities. |
+| 2.9 Stories | Bind local work, witnesses and events to the world. | Revisit events out of order, with a second traveller and after a restart. |
+
 ## Stage 2 · A world to travel in
 
 A new traveller should be able to stay among the islands, trade or set off on foot without first completing a story. It should pay to recognise a wind, a workshop and the face of the person who works there.

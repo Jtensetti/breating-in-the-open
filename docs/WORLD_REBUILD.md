@@ -2,6 +2,8 @@
 
 Develop Veyr in Jtensetti/breating-in-the-open on development/veyr-stage-2. Read reference branches and actual images, existing lore and docs/WORLD_REBUILD.md. Implement playable content, not just plans or isolated UI tests. Rebuild all three layers, including The Reach and The Underfold, with radically varied geography, settlements, interiors, NPCs, wildlife, optional quests, environmental stories and connected routes. Use Claude Code Opus 5.6 explicitly if available, verify model identity, coordinate with Codex, gamedev skills, ponytail and sculta. Preserve physics and chemistry, English only, Godot and Mac target. Work in isolated checkout, push coherent tested changes, never change main or incur costs without approval. Verify access to actual engine and Mac, distinguish source tests from rendered playtests. If blocked, pursue concrete implementation through GitHub and record blockers; never claim a build or model invocation without evidence. Prioritize content over repeated tests, record commit and actual playable improvements each run.
 
+The [production sequence](ETAPPER.md) now separates the nine construction passes from the nine player outcomes. See [2.1 Geography](STAGE2_GEOGRAPHY.md) for the playable boundary, survey controls and repeatable measurements.
+
 ## Acceptance
 - Each layer has a distinct playable region with meaningful local journeys, not merely a transit corridor.
 - Sky islands vary from solitary lighthouse rocks to vast inhabited landmasses; proposed scales 20 m to 30 km are guidance, not uniform templates.
