@@ -1,0 +1,25 @@
+{
+  "id": "V410",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "69f902d4875b6460cfab031b23c38d55685c3a592406a1506ba9b09521f532b0",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/V410.json",
+    "pairs": [
+      "Grasping tail / Jacket body",
+      "Grasping tail / Coat braid",
+      "Grasping tail / Trailing silk",
+      "Grasping tail / Sash fringe",
+      "Tail cuff / Trailing silk",
+      "Sash fringe / leg",
+      "Trailing silk / leg",
+      "Sash return / hand",
+      "Ostrich plume / sleeve",
+      "hand / Waist wraps",
+      "Coat braid / leg"
+    ],
+    "notes": "knyt-men-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

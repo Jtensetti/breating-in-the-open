@@ -1,0 +1,60 @@
+{
+  "id": "V310",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "4ee7eb242cdfa3a3234eed2c974b7615376fcb6fb8e3e70c2cebd8c2c6585fd8",
+  "evidence": {
+    "clips": {
+      "action_V310_seated_bend": {
+        "seconds": 2.133,
+        "deform_m": 0.2233,
+        "shift_m": 0.2002
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.027,
+        "shift_m": 0.0392
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.244,
+        "shift_m": 0.2918
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1234,
+        "shift_m": 0.5553,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1672,
+        "shift_m": 0.1914
+      }
+    },
+    "action": "action_V310_seated_bend",
+    "frame": 32,
+    "lowest_sole_m": {
+      "idle-loop": [
+        -0.0,
+        0.0
+      ],
+      "walk-loop": [
+        -0.0,
+        -0.0
+      ],
+      "run-loop": [
+        -0.0,
+        0.00158
+      ],
+      "turn": [
+        -0.0,
+        0.0
+      ],
+      "action_V310_seated_bend": [
+        -0.0,
+        0.0
+      ]
+    }
+  }
+}
