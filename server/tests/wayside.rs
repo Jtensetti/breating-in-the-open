@@ -3,6 +3,8 @@
 //! Joby's detour skips inter-island flights by moving only the test character
 //! between clean shutdowns. The Inkwell starts both travellers on the bank.
 //! The Windfall pair returns with earlier field observations. Conversations and payments are live.
+#[path = "wayside/expanse.rs"]
+mod expanse;
 #[path = "wayside/appearance.rs"]
 mod appearance;
 #[path = "wayside/relay.rs"]

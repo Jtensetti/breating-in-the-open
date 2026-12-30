@@ -6,10 +6,14 @@ Enter a name of 2–16 characters. Use letters, digits, hyphens and single space
 
 On the title screen, choose **Terrain** or press **F8**. This opens a free camera without connecting to a server or loading a traveller. The same terrain appears in plain grey with fixed light. Buildings, plants, people and water surfaces are hidden. The dry view lets you trace the bed beneath a lake.
 
+* **Tab** switches between the home chart and the outer world. Pick one of twenty outer locations with **Left / Right**. Switch layers to look up or down at the same location.
+* **M** opens a relief of the 800 × 800 km world. Choose a dot to see all three layers there, or click anywhere to move the survey camera. A patch of open sky can be empty. Press **M** again to close the relief without moving.
 * **1** opens The Reach, **2** The High Drift and **3** The Underfold.
 * **Left / Right** cycle through places. On The Reach, start with **Left** to look along Split Shade beneath the rock. **Home** returns to the current viewpoint.
-* Look with the mouse. Fly with **WASD**, use **Q / E** to descend or rise and hold **Shift** to cross a valley quickly.
+* Look with the mouse. Fly with **WASD**, use **Q / E** to descend or rise and hold **Shift** to cross a valley quickly. **Ctrl** adds a second speed boost.
 * **H** hides or shows the controls. **Esc** returns to the title. Choose **Play on this computer** for walking, climbing and landing with normal collisions.
+
+During play, the **World** tab shows the same extent and lets you set a compass bearing. **Leth** marks the way home. Zoom in on the regional charts for roads and individual settlements. The normal map keeps your traveller in place.
 
 ## Where to begin
 

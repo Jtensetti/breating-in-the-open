@@ -48,6 +48,48 @@ pub struct Kropp {
     pub tryck: f32,
     /// Farten nedåt vid senaste landning, 0 om ingen landning detta steg.
     pub duns: f32,
+    /// Locally accumulated fractions of a horizontal position step. The
+    /// authoritative position and the existing save and packet layouts stay intact.
+    #[serde(skip)]
+    pub motion_remainder: Vec2,
+}
+
+fn distant(p: Vec3) -> bool { p.x.abs().max(p.z.abs()) > LOCAL_HALF }
+
+impl Kropp {
+    fn advance(&mut self, movement: Vec3) {
+        // Near 400 km, adjacent f32 positions are 3.125 cm apart. Preserve
+        // the unrepresented part of each move, even for tiny analog inputs.
+        // Leave the original area's movement and contact rounding unchanged.
+        if !distant(self.pos) {
+            self.motion_remainder = Vec2::ZERO;
+            self.pos += movement;
+            return;
+        }
+        let before = self.pos;
+        let delta = self.motion_remainder + vec2(movement.x, movement.z);
+        self.pos += vec3(delta.x, movement.y, delta.y);
+        self.motion_remainder = delta - vec2(self.pos.x - before.x, self.pos.z - before.z);
+    }
+
+    fn keep_in_world(&mut self) {
+        // Each layer shares the same square. Stop outward momentum only,
+        // keeping motion along the edge, including climbing and free fall.
+        for (p, speed, carry) in [
+            (&mut self.pos.x, &mut self.vel.x, &mut self.motion_remainder.x),
+            (&mut self.pos.z, &mut self.vel.z, &mut self.motion_remainder.y),
+        ] {
+            if *p >= HALF_WORLD {
+                *p = HALF_WORLD;
+                *speed = speed.min(0.);
+                *carry = carry.min(0.);
+            } else if *p <= -HALF_WORLD {
+                *p = -HALF_WORLD;
+                *speed = speed.max(0.);
+                *carry = carry.max(0.);
+            }
+        }
+    }
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Fysik { pub r: f32, pub h: f32, pub ga: f32, pub spring: f32, pub hopp: f32, pub simmar: bool, pub glider: bool, pub klattrar: bool, pub maxork: f32, pub i_strid: bool, pub orkfaktor: f32, pub rider: bool }
@@ -71,7 +113,18 @@ pub struct Omgivning<'a> {
 }
 impl Omgivning<'_> {
     pub fn falt_vid(&self, x: f32, z: f32) -> Option<Falt> { (self.falt)((x / RUTA).floor() as i32, (z / RUTA).floor() as i32) }
-    pub fn vatten(&self, p: Vec3) -> f32 { match self.rum { Rum::Varld => if crate::back::i_backen(p) { 330.12 } else if p.y>150. { spring_water(p).unwrap_or(-1e6) } else if ar_under(p.y) { deep_water(p).unwrap_or(-1e6) } else if let Some(s) = rivers::sample(vec2(p.x,p.z)) { s.level } else if p.y > 60.0 || (self.varld.gap_oppet.get() && vec2(p.x, p.z).length() < GAP_R) { -1e6 } else { 0.0 }, Rum::Instans(i) => i.vatten(p.x, p.z) } }
+    pub fn vatten(&self, p: Vec3) -> f32 {
+        match self.rum {
+            Rum::Instans(i) => i.vatten(p.x, p.z),
+            Rum::Varld if crate::back::i_backen(p) => 330.12,
+            Rum::Varld if ar_under(p.y) => deep_water(p).unwrap_or(-1e6),
+            Rum::Varld if p.y > 150. && !distant(p) => spring_water(p).unwrap_or(-1e6),
+            Rum::Varld if p.y > 120. && o_hojd(p).is_some() => -1e6,
+            Rum::Varld if let Some(s) = rivers::sample(vec2(p.x, p.z)) => s.level,
+            Rum::Varld if p.y > 60. || (self.varld.gap_oppet.get() && vec2(p.x, p.z).length() < GAP_R) => -1e6,
+            Rum::Varld => 0.,
+        }
+    }
     pub fn mark(&self, p: Vec3) -> f32 {
         let h = match self.rum {
             Rum::Varld if let Some(y) = o_hojd(p) => y,
@@ -83,6 +136,7 @@ impl Omgivning<'_> {
     }
     pub fn marktyp(&self, p: Vec3) -> Mark {
         match self.rum {
+            Rum::Varld if p.y > 120. && distant(p) && expanse::sky::support(p).is_some() => Mark::Gras,
             Rum::Varld if let Some((i,q))=skargard::fot(p) => {
                 if i==0 && crate::back::i_backen(vec3(p.x,OAR[i].2,p.z)) {Mark::Vatten}
                 else if island_spring(i).is_some_and(|s| s.crossing(q) && p.y >= OAR[i].2+s.deck()-0.05) { Mark::Tra }
@@ -94,6 +148,7 @@ impl Omgivning<'_> {
     }
     pub fn normal(&self, p: Vec3) -> Vec3 {
         match self.rum {
+            Rum::Varld if p.y > 120. && distant(p) && let Some((_, n)) = expanse::sky::support(p) => n,
             Rum::Varld if let Some((i,q))=skargard::fot(p) => {
                 if island_spring(i).is_some_and(|s| s.crossing(q) && p.y >= OAR[i].2+s.deck()-0.05) { Vec3::Y }
                 else { o_normal(i,q) }
@@ -148,7 +203,9 @@ impl Omgivning<'_> {
                         ut.push(h);
                     }
                 });
-                if p.y > 120.0 {
+                if p.y > 120. && distant(p) {
+                    if let Some(h) = expanse::sky::obstacle(p, r, hojd) { ut.push(h); }
+                } else if p.y > 120.0 {
                     skargard::nara(p,r,|i| {
                         let (x,z,y,rr)=OAR[i];
                         let q=vec2(p.x-x,p.z-z);
@@ -247,7 +304,7 @@ fn heavy_going(o: &Omgivning, pos: Vec3, water: f32, ground: f32) -> bool {
     if !matches!(o.marktyp(pos), Mark::Sand | Mark::Sno | Mark::Aska) { return false; }
     // A deck or a packed road spares the animal the effort of soft ground.
     ground <= o.mark(pos) + 0.1
-        && !(matches!(o.rum, Rum::Varld) && (0.0..125.0).contains(&pos.y)
+        && !(matches!(o.rum, Rum::Varld) && ((0.0..125.0).contains(&pos.y) || (distant(pos) && !ar_under(pos.y) && o_hojd(pos).is_none()))
              && vag_avst(vec2(pos.x, pos.z)) <= 3.)
 }
 
@@ -291,7 +348,8 @@ fn steg_inre(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, 
         else if ind.har(knapp::RULLA) && pa && k.ork > 12.0 && dir != Vec2::ZERO && !f.rider && k.trott <= 0.0 { k.rull = 0.38; k.rulldir = dir.normalize(); k.ork -= 14.0; k.lage = Lage::Rulla; }
         else if simdjup {
             k.lage = Lage::Sim;
-            let flow=if matches!(o.rum,Rum::Varld) && !ar_under(k.pos.y) && k.pos.y<100. {
+            let flow=if matches!(o.rum,Rum::Varld) && !ar_under(k.pos.y)
+                && (k.pos.y < 100. || (distant(k.pos) && o_hojd(k.pos).is_none())) {
                 rivers::sample(vec2(k.pos.x,k.pos.z)).map_or(Vec2::ZERO,|s|s.current)
             } else { Vec2::ZERO };
             plan = plan.lerp(flow + dir * if f.simmar { 8.5 } else { 3.6 }, 1.0 - (-5.0 * dt).exp());
@@ -432,10 +490,16 @@ fn steg_inre(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, 
     let fore = k.pos;
     k.vel.x = plan.x; k.vel.z = plan.y;
     let steglag = matches!(k.lage, Lage::Mark | Lage::Surf | Lage::Rulla) || (k.lage == Lage::Klattra && k.vagg == Vec3::ZERO);
-    if steglag { k.vel.y = 0.0; k.pos += barfart * dt; }
-    k.pos += k.vel * dt;
-    if k.lage == Lage::Klattra { if let Some(h) = hinder.iter().find(|h| h.fart != Vec3::ZERO && h.avst(k.pos.x, k.pos.z).0 < f.r + 0.3) { k.pos += h.fart * dt; } }
-    if fore.distance_squared(k.pos) > 1.0 { o.hinder_for(k.pos, f.r + 1.2, f.h, hinder); }
+    if steglag { k.vel.y = 0.0; k.advance(barfart * dt); }
+    k.advance(k.vel * dt);
+    if k.lage == Lage::Klattra { if let Some(h) = hinder.iter().find(|h| h.fart != Vec3::ZERO && h.avst(k.pos.x, k.pos.z).0 < f.r + 0.3) { k.advance(h.fart * dt); } }
+    // A rising head can enter the tapered tip of a distant island within
+    // a single short step. Its cross-section was empty at the old height.
+    if fore.distance_squared(k.pos) > 1.0
+        || (matches!(o.rum, Rum::Varld) && k.vel.y > 0. && k.pos.y > 120. && distant(k.pos))
+    {
+        o.hinder_for(k.pos, f.r + 1.2, f.h, hinder);
+    }
     k.vagg = Vec3::ZERO;
     for _ in 0..2 {
         for h in hinder.iter() {
@@ -453,6 +517,8 @@ fn steg_inre(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, 
             }
             if fore.y + f.h <= h.y0 + 0.5 && k.vel.y > 0.0 { k.pos.y = h.y0 - f.h; k.vel.y = 0.0; continue; }
             k.pos.x += n.x * (f.r - d); k.pos.z += n.y * (f.r - d);
+            // Keep only the sub-step along the wall after contact.
+            k.motion_remainder -= n * k.motion_remainder.dot(n);
             // A stopped mount cannot store a charge against a fence. Keep
             // tangential motion so it can still run along the rail.
             if f.rider && k.lage == Lage::Mark {
@@ -463,6 +529,7 @@ fn steg_inre(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, 
             if h.klattra || k.vagg == Vec3::ZERO { k.vagg = vec3(n.x, if h.klattra { 1.0 } else { -1.0 }, n.y); }
         }
     }
+    if matches!(o.rum, Rum::Varld) { k.keep_in_world(); }
     if k.vagg.y < 0.0 { k.vagg = Vec3::ZERO; }
     let (s, _) = o.stod(vec3(k.pos.x, k.pos.y.max(fore.y - 0.05), k.pos.z), hinder);
     let ner = if steglag && k.lage != Lage::Surf { 0.65 } else if steglag { 0.35 } else { 0.0 };
@@ -479,6 +546,69 @@ fn steg_inre(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, 
 #[cfg(test)]
 mod test {
     use super::*;
+
+    #[test]
+    fn distant_gaits_integrate_at_the_same_speed_in_all_quadrants() {
+        let v = Varld::ny();
+        for (dir, buttons, speed) in [
+            (vec2(0.01, 0.08), knapp::WALK, WALK),
+            (vec2(-1., 0.), knapp::WALK, WALK),
+            (vec2(0.6, -0.8), 0, JOG),
+            (vec2(-0.8, -0.6), knapp::SPRING, SPRINT),
+        ] {
+            let start = vec3(dir.x.signum() * 399_000., 1000., dir.y.signum() * 399_000.);
+            // A level test platform isolates locomotion from surface relief.
+            let platform = Hinder::cyl(start.x, start.z, 80., start.y - 1., start.y);
+            let o = Omgivning { varld: &v, rum: &Rum::Varld, tid: 0.,
+                extra: &[platform], falt: &|_, _| None, borta: &|_| false };
+            let vel = vec3(dir.x, 0., dir.y) * speed;
+            let mut k = Kropp { pos: start, vel, ork: 100., ..Default::default() };
+            let input = Indata { dir, knappar: buttons, ..Default::default() };
+            for _ in 0..4 * crate::HZ {
+                steg(&mut k, &MANNISKA, &input, &o, false, crate::DT);
+            }
+            assert_eq!(k.lage, Lage::Mark);
+            assert!((k.pos - start - vel * 4.).abs().max_element() < 0.016, "{k:?}");
+        }
+    }
+
+    #[test]
+    fn the_world_edge_preserves_fall_and_tangential_motion() {
+        let v = Varld::ny();
+        let o = Omgivning { varld: &v, rum: &Rum::Varld, tid: 0.,
+            extra: &[], falt: &|_, _| None, borta: &|_| false };
+        for sign in [-1., 1.] {
+            let mut k = Kropp { pos: vec3(sign * (HALF_WORLD - 0.0625), 1000., -399_999.),
+                vel: vec3(sign * 12., -5., -4.), lage: Lage::Luft, ..Default::default() };
+            steg(&mut k, &MANNISKA, &Indata::default(), &o, false, crate::DT);
+            assert_eq!(k.pos.x, sign * HALF_WORLD);
+            assert_eq!(k.vel.x, 0.);
+            assert!(k.pos.y < 1000. && k.vel.y < -5. && k.pos.z < -399_999.);
+            k.pos.z = -sign * HALF_WORLD;
+            k.vel.z = -sign * 10.;
+            steg(&mut k, &MANNISKA, &Indata::default(), &o, false, crate::DT);
+            assert_eq!(k.pos.z, -sign * HALF_WORLD);
+            assert_eq!(k.vel.z, 0.);
+            // Tiny inward inputs must accumulate even while rounded onto the edge.
+            for _ in 0..10 {
+                k.advance(vec3(-sign * 0.004, 0., sign * 0.004));
+                k.keep_in_world();
+            }
+            assert!(k.pos.x.abs() < HALF_WORLD && k.pos.z.abs() < HALF_WORLD);
+        }
+    }
+
+    #[test]
+    fn rounding_is_local_to_each_body_and_not_part_of_the_wire_format() {
+        let legacy = [0_u8; 74]; // 18 floats, Lage::Mark and hoppade.
+        let mut k: Kropp = postcard::from_bytes(&legacy).unwrap();
+        assert_eq!(k, Kropp::default());
+        k.motion_remainder = vec2(0.01, -0.012);
+        assert_eq!(postcard::to_allocvec(&k).unwrap(), legacy);
+        k.advance(vec3(0.25, 1., -0.5));
+        assert_eq!(k.pos, vec3(0.25, 1., -0.5));
+        assert_eq!(k.motion_remainder, Vec2::ZERO);
+    }
 
     #[test]
     fn nearby_mountain_vines_block_only_their_actual_footprint() {
@@ -610,6 +740,36 @@ mod test {
 #[cfg(test)]
 mod himlaoar {
     use super::*;
+
+    #[test]
+    fn far_island_has_its_own_surface_and_stops_an_ascent_at_the_keel() {
+        let v = Varld::ny();
+        let o = Omgivning { varld: &v, rum: &Rum::Varld, tid: 28.,
+            extra: &[], falt: &|_, _| None, borta: &|_| false };
+        let isle = expanse::sky::all().iter()
+            .max_by(|a, b| a.centre.length_squared().total_cmp(&b.centre.length_squared())).unwrap();
+        let top = vec3(isle.centre.x, isle.base + isle.rings()[0].1, isle.centre.y);
+        assert!(distant(top));
+        let (_, normal) = expanse::sky::support(top).unwrap();
+        assert_eq!(o.marktyp(top), Mark::Gras);
+        assert_eq!(o.normal(top), normal);
+        assert_eq!(o.mark(top), top.y);
+        assert!(o.vatten(top) < 0.);
+        let mut k = Kropp { pos: top + Vec3::Y * 0.25, vel: -Vec3::Y * 40.,
+            lage: Lage::Luft, luft: 1., ork: 100., ..Default::default() };
+        steg(&mut k, &MANNISKA, &Indata::default(), &o, false, crate::DT);
+        assert_eq!(k.pos, top);
+        assert_eq!(k.lage, Lage::Mark);
+        assert!(k.duns >= 40.);
+        let keel = isle.base + isle.rings()[6].1;
+        k.pos.y = keel - MANNISKA.h - 0.1;
+        k.vel.y = 9.;
+        k.lage = Lage::Luft;
+        assert!(o.mark(k.pos) < k.pos.y);
+        steg(&mut k, &MANNISKA, &Indata::default(), &o, false, crate::DT);
+        assert_eq!(k.vel.y, 0.);
+        assert!((k.pos.y + MANNISKA.h - keel).abs() < 0.001);
+    }
 
     #[test]
     fn fast_descent_lands_on_tolley_and_the_quarry_bridge_with_full_impact() {

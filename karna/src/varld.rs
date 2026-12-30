@@ -14,8 +14,13 @@ pub const UNDER: f32 = -600.0;
 pub const GAP_R: f32 = 26.0;
 /// Original coast. Existing discoveries keep their IDs within this radius.
 pub const HEM_R: f32 = 1450.0;
-/// Outermost charted coast. The sea beyond remains navigable.
+/// Home coast used by existing objects, roads and encounters.
 pub const VARLD_R: f32 = 3800.0;
+/// X and Z limits in metres, shared by every elevation of Veyr.
+pub const HALF_WORLD: f32 = 400_000.;
+/// Half-width of the original chart. Its coast and settlements stay at 1:1 scale.
+pub const LOCAL_HALF: f32 = 4_000.;
+pub mod expanse;
 mod ytter;
 mod homeland;
 pub mod vaults;
@@ -185,6 +190,7 @@ pub fn maxliv(rum: u32, p: Vec3, grund: f32) -> f32 {
 /// Golv som kan bära ett fält på himlaöarna. Under en ö finns
 /// fortfarande den verkliga marken med egen kemi.
 pub fn o_hojd(p: Vec3) -> Option<f32> {
+    if p.x.abs().max(p.z.abs()) > LOCAL_HALF { return expanse::sky::support(p).map(|s|s.0); }
     skargard::fot(p).map(|(i,q)| OAR[i].2 + o_relief(i,q))
 }
 
@@ -290,6 +296,7 @@ pub fn hojd(x: f32, z: f32) -> f32 {
 // above must not move a cavern, a lift landing or a saved character below.
 fn surface(x: f32, z: f32, shaped: bool) -> f32 {
     let p = vec2(x, z);
+    if p.abs().max_element() > LOCAL_HALF { return expanse::reach::height(p); }
     let r0 = p.length();
     if r0 >= HEM_R { return strand::form(p, if shaped { ytter::blockout(p, r0) } else { ytter::hojd(p, r0) }); }
     let mut h = 9.0 + (fbm(x * 0.006 + 40.0, z * 0.006 + 7.0, 4) - 0.5) * 44.0 + (brus(x * 0.05, z * 0.05) - 0.5) * 1.8;
@@ -361,6 +368,7 @@ fn under_base(x: f32, z: f32) -> f32 {
 }
 pub fn hojd_under(x: f32, z: f32) -> f32 {
     let p = vec2(x, z);
+    if p.abs().max_element() > LOCAL_HALF { return expanse::deep::height(p, expanse::reach::height(p)); }
     let h = underfold::station_grade(p, underfold::grade(p, under_base(x, z)) + underfold::relief(p));
     lerp(inkwell::bed(p, h), UNDER + 70.0, mjuk(VARLD_R - 80.0, VARLD_R - 20.0, p.length()))
 }
@@ -368,17 +376,27 @@ thread_local! { static VAGAR: Vec<(Vec2, Vec2)> = vagar(); }
 
 /// Avstånd till närmaste väg.
 pub fn vag_avst(p: Vec2) -> f32 {
+    if p.abs().max_element() > LOCAL_HALF { return 1e9; }
     if p.length_squared() >= (HEM_R - 90.).powi(2) { return ytter::vag(p); }
     VAGAR.with(|v| v.iter().map(|&(a, b)| segavst(p, a, b)).fold(ytter::stig(p).min(wards::home_lane(p)), f32::min))
 }
 pub fn region_vid(p: Vec2) -> Option<usize> { (0..4).find(|&i| p.distance(REGION[i].mitt) < 400.0) }
 /// Hur starkt varje region präglar platsen, 0–1.
 pub fn pragel(p: Vec2) -> [f32; 4] {
+    if p.abs().max_element() > LOCAL_HALF { return [0.;4]; }
     if p.length_squared() > HEM_R*HEM_R { return ytter::pragel(p); }
     std::array::from_fn(|i| mjuk(430.0, 330.0, p.distance(REGION[i].mitt))) }
 
 pub fn mark_typ(x: f32, z: f32, h: f32, ny: f32) -> Mark {
     let p = vec2(x, z);
+    if p.abs().max_element() > LOCAL_HALF {
+        return if h < 0. { Mark::Vatten }
+            else if ny < 0.72 { Mark::Sten }
+            else if h < 1.5 || (x > z.abs() && h < 32.) { Mark::Sand }
+            else if -z > x.abs() && h > 42. { Mark::Sno }
+            else if z > x.abs() && h > 32. { Mark::Aska }
+            else { Mark::Gras };
+    }
     if h < 0.0 || rivers::sample(p).is_some_and(|s| h < s.level) { return Mark::Vatten; }
     if ny < 0.72 { return Mark::Sten; }
     if foundry::slag(p) { return Mark::Aska; }
@@ -465,6 +483,7 @@ impl Varld {
         let mut obj = self.platser.get(&(under, cx, cz)).cloned().unwrap_or_default();
         let bit = Bit { h, mark, obj: vec![] };
         let centre=vec2(ox+16.,oz+16.);
+        if centre.abs().max_element() > LOCAL_HALF {return bit;}
         let wooded=!under && matches!(woodland::survey(centre,h[8*K+8],mark[8*RAST+8]),Some(woodland::Stand::Broadleaf | woodland::Stand::Mixed | woodland::Stand::Conifer));
         // Reserve the first nine rolls for historic objects on old saves.
         for n in 0..if wooded { 17u32 } else { 9u32 } {

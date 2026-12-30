@@ -41,18 +41,41 @@ pub fn yta(p: &[Vec3], n: Option<&[Vec3]>, f: &[[f32; 4]], ix: Option<&[i32]>) -
 pub fn plats(b: &mut Vec<f32>, p: Vec3, yaw: f32, s: f32) { let (si, c) = yaw.sin_cos(); b.extend([c * s, 0.0, si * s, p.x, 0.0, s, 0.0, p.y, -si * s, 0.0, c * s, p.z]); }
 
 /// Alla figurer av samma form ritas i ett enda anrop.
-pub struct Grupp { pub mm: Gd<MultiMesh>, pub nod: Gd<MultiMeshInstance3D>, pub buf: Vec<f32>, tak: usize }
+pub struct Grupp {
+    pub mm: Gd<MultiMesh>, pub nod: Gd<MultiMeshInstance3D>, pub buf: Vec<f32>, tak: usize,
+    bounds: (Vec3, Vec3),
+}
 pub const TAL: usize = 20;
+
+// Retain the original bounds for local groups, including the static meshes
+// with hand-set boxes. Dynamic groups can travel beyond the old coast.
+const LOCAL_BOX: Vec3 = Vec3::new(4000., 2000., 4000.);
+fn batch_bounds(buf: &[f32], current: (Vec3, Vec3)) -> (Vec3, Vec3) {
+    let (mut lo, mut hi) = (Vec3::splat(f32::MAX), Vec3::splat(f32::MIN));
+    for instance in buf.chunks_exact(TAL) {
+        let origin = Vec3::new(instance[3], instance[7], instance[11]);
+        lo = lo.min(origin);
+        hi = hi.max(origin);
+    }
+    // Leave room for animated poses, mounts and particles. Additional slack
+    // avoids a spatial index update every frame as the group moves.
+    let margin = Vec3::splat(128.);
+    if (lo - margin).cmpge(current.0).all() && (hi + margin).cmple(current.1).all() {
+        current
+    } else {
+        (lo - 2. * margin, hi + 2. * margin)
+    }
+}
 impl Grupp {
     pub fn ny(foralder: &mut Gd<Node3D>, mesh: &Gd<ArrayMesh>, mat: &Gd<Material>, skugga: bool) -> Self {
         let mut mm = MultiMesh::new_gd();
         mm.set_transform_format(TransformFormat::TRANSFORM_3D); mm.set_use_colors(true); mm.set_use_custom_data(true); mm.set_mesh(mesh);
         let mut nod = MultiMeshInstance3D::new_alloc();
         nod.set_multimesh(&mm); nod.set_material_override(mat);
-        nod.set_custom_aabb(Aabb::new(Vector3::new(-4000.0, -2000.0, -4000.0), Vector3::new(8000.0, 4000.0, 8000.0)));
+        nod.set_custom_aabb(Aabb::new(v3(-LOCAL_BOX), v3(2. * LOCAL_BOX)));
         if !skugga { nod.set_cast_shadows_setting(godot::classes::geometry_instance_3d::ShadowCastingSetting::OFF); }
         foralder.add_child(&nod);
-        Grupp { mm, nod, buf: vec![], tak: 0 }
+        Grupp { mm, nod, buf: vec![], tak: 0, bounds: (-LOCAL_BOX, LOCAL_BOX) }
     }
     pub fn lagg(&mut self, p: Vec3, yaw: f32, s: f32, farg: [f32; 4], egen: [f32; 4]) { plats(&mut self.buf, p, yaw, s); self.buf.extend(farg); self.buf.extend(egen); }
     /// Independent vertical scale keeps a strike's height correct over
@@ -66,7 +89,40 @@ impl Grupp {
         let n = self.buf.len() / TAL;
         if n > self.tak { self.tak = n.next_power_of_two().max(8); self.mm.set_instance_count(self.tak as i32); }
         self.mm.set_visible_instance_count(n as i32);
-        if n > 0 { self.buf.resize(self.tak * TAL, 0.0); self.mm.set_buffer(&PackedFloat32Array::from(self.buf.as_slice())); }
+        if n > 0 {
+            // Exclude the zero-filled reserve capacity from the bounds.
+            let (lo, hi) = batch_bounds(&self.buf, self.bounds);
+            if (lo, hi) != self.bounds {
+                self.nod.set_custom_aabb(Aabb::new(v3(lo), v3(hi - lo)));
+                self.bounds = (lo, hi);
+            }
+            self.buf.resize(self.tak * TAL, 0.0);
+            self.mm.set_buffer(&PackedFloat32Array::from(self.buf.as_slice()));
+        }
         self.buf.clear();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn culling_follows_live_instances_on_remote_tiles_and_back() {
+        let local = (-LOCAL_BOX, LOCAL_BOX);
+        let mut buf = vec![];
+        let p = Vec3::new(-399_900., 322., 399_000.);
+        for origin in [p, p + Vec3::Z * 300.] {
+            plats(&mut buf, origin, 0., 1.);
+            buf.extend([0.; 8]);
+        }
+        let remote = batch_bounds(&buf, local);
+        assert!(remote.0.z > 398_000. && remote.1.z > 399_300.);
+        assert!(remote.0.x < p.x && remote.1.x < -399_000.);
+        buf[3] += 1.;
+        assert_eq!(batch_bounds(&buf, remote), remote);
+        let home = batch_bounds(&[0.; TAL], remote);
+        assert!(home.0.cmplt(Vec3::ZERO).all() && home.1.cmpgt(Vec3::ZERO).all());
+        assert_eq!(batch_bounds(&[0.; TAL], local), local);
     }
 }

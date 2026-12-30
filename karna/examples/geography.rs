@@ -1,16 +1,50 @@
 //! Run with cargo run --frozen -p karna --example geography.
-//! Sample the playable square on the collision grid without building actors.
+//! Survey the shared square and the original home chart without building actors.
 use karna::{Vec2, varld::*};
 use std::collections::VecDeque;
 
 const STEP: usize = 16;
-const N: usize = 8000 / STEP;
+const N: usize = 2 * LOCAL_HALF as usize / STEP;
 fn main() {
+    let width = 2 * HALF_WORLD as usize / 1000;
+    let mut dry = [0; 4];
+    let mut range = [(f32::MAX, f32::MIN); 2];
+    for j in 0..width {
+        for i in 0..width {
+            let metre = |k| (k as f32 + 0.5) * 1000. - HALF_WORLD;
+            let (x, z) = (metre(i), metre(j));
+            let floors = [hojd(x, z), hojd_under(x, z)];
+            assert!(floors[0] > -100. && floors[0] < 150. && ar_under(floors[1]));
+            for ((low, high), h) in range.iter_mut().zip(floors) {
+                assert!(h.is_finite());
+                *low = low.min(h);
+                *high = high.max(h);
+            }
+            if floors[0] > 0. {
+                dry[(i >= width / 2) as usize + 2 * (j >= width / 2) as usize] += 1;
+            }
+        }
+    }
+    let land = dry.iter().sum::<usize>();
+    println!(
+        "Shared square {width} x {width} km, {} one-kilometre cells, {land} dry, {} wet. Dry by quadrant {dry:?}",
+        width * width,
+        width * width - land
+    );
+    println!("Sampled height ranges (Reach, Underfold) {range:?}");
+    println!(
+        "Outer sights {}, remote islands {}, deep sites {}",
+        expanse::reach::SIGHTS.len(),
+        expanse::sky::all().len(),
+        expanse::deep::SIGHTS.len()
+    );
+    println!("Home chart:");
+
     let mut surface = Vec::with_capacity(N * N);
     let mut deep = Vec::with_capacity(N * N);
     for z in 0..N {
         for x in 0..N {
-            let pos = |v: usize| (v * STEP + STEP / 2) as f32 - 4000.;
+            let pos = |v: usize| (v * STEP + STEP / 2) as f32 - LOCAL_HALF;
             let (x, z) = (pos(x), pos(z));
             let (above, below) = (hojd(x, z), hojd_under(x, z));
             assert!(
@@ -60,7 +94,7 @@ fn main() {
         }
     }
     let land = |p: Vec2| {
-        let at = |x: f32| ((x + 4000.) / STEP as f32) as usize;
+        let at = |x: f32| ((x + LOCAL_HALF) / STEP as f32) as usize;
         let id = labels[at(p.x) + N * at(p.y)];
         assert_ne!(id, 0, "submerged settlement {p:?}");
         id

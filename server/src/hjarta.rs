@@ -29,10 +29,13 @@ struct Data { mer: JagMer, pos: Vec3, #[serde(default)] journal: Journal }
 // the new floor or the same floating depth used by the movement solver.
 fn las_kar(s: &str) -> serde_json::Result<Data> {
     let mut d: Data = serde_json::from_str(s)?;
+    d.pos.x = d.pos.x.clamp(-HALF_WORLD, HALF_WORLD);
+    d.pos.z = d.pos.z.clamp(-HALF_WORLD, HALF_WORLD);
     let p = d.pos;
+    let far = p.x.abs().max(p.z.abs()) > LOCAL_HALF;
     if ar_under(p.y) && p.x.hypot(p.z) > HEM_R - 90. {
         let legacy = serde_json::from_str::<serde_json::Value>(s)?.get("journal").is_none();
-        if legacy || p.x.hypot(p.z) < VARLD_R {
+        if legacy || far || p.x.hypot(p.z) < VARLD_R {
             let floor = under_floor(p.x, p.z);
             let water = deep_water(p);
             let support = water.map_or(floor, |y| floor.max(y - 0.9));
@@ -45,9 +48,9 @@ fn las_kar(s: &str) -> serde_json::Result<Data> {
     // Keep airborne saves and the open shaft. A player inside a cut
     // can stand on either side of the roof. Only resolve a real overlap.
     let q = vec2(p.x,p.z);
-    if !ar_under(p.y) && p.y < 150. && (312. ..=VARLD_R).contains(&q.length()) {
+    if !ar_under(p.y) && p.y < 150. && (far || (312. ..=VARLD_R).contains(&q.length())) {
         let floor = surface_floor(p.x,p.z);
-        if p.y < floor {
+        if p.y < floor || (far && p.y < -45.) {
             let water = rivers::sample(q).map_or(0., |s| s.level);
             d.pos.y = floor.max(water - 0.9);
         }
@@ -63,7 +66,7 @@ fn las_kar(s: &str) -> serde_json::Result<Data> {
     }
     // A previous save can be under one of the new cargo stacks. Preserve
     // horizontal position and place the feet on its load-bearing top.
-    if (0. ..125.).contains(&d.pos.y) && p.x.hypot(p.z) > 2840. {
+    if !far && (0. ..125.).contains(&d.pos.y) && p.x.hypot(p.z) > 2840. {
         let w = &wards::all()[bygd(vec2(p.x,p.z))];
         let stack = w.screen();
         if d.pos.y < stack.y1 && stack.avst(p.x,p.z).0 < karna::kropp::MANNISKA.r {
@@ -921,6 +924,26 @@ mod test {
         let mut save = serde_json::to_value(Data { pos: p, ..Default::default() }).unwrap();
         if legacy { save.as_object_mut().unwrap().remove("journal"); }
         las_kar(&save.to_string()).unwrap().pos
+    }
+
+    #[test]
+    fn distant_saves_keep_their_layer_and_stop_at_the_square() {
+        for &(_, q) in expanse::reach::SIGHTS {
+            let at = |y| vec3(q.x, y, q.y);
+            let ground = surface_floor(q.x,q.y);
+            let bottom = under_floor(q.x,q.y);
+            let island = o_yta(q.x,q.y).unwrap();
+            for y in [ground,bottom,island,island+37.,ground+31.] {
+                assert_eq!(reload(at(y),false),at(y));
+            }
+            assert_eq!(reload(at(ground-4.),false),at(ground));
+            assert_eq!(reload(at(bottom-4.),false),at(bottom));
+        }
+        let offshore = vec3(28000., -57., -17000.);
+        assert!(surface_floor(offshore.x,offshore.z) < -57.);
+        assert_eq!(reload(offshore,false),vec3(offshore.x,-0.9,offshore.z));
+        let edge=vec3(-HALF_WORLD,12.,HALF_WORLD);
+        assert_eq!(reload(edge+vec3(-1.,0.,1.),false),edge);
     }
 
     #[test]

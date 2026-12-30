@@ -448,9 +448,18 @@ impl Sim {
             && m.haller(e.id).is_some() && (last || ny & SLAPPER != 0 || !m.nar(e.id, e.k.pos)) {
             m.slapp(e.id);
         }
-        // Ur världen: tillbaka upp
-        if e.rum == 0 && !ar_under(e.k.pos.y) && e.k.pos.y < -60.0 && !self.varld.gap_oppet.get() { e.k.pos = START; }
-        if e.rum == 0 && self.varld.gap_oppet.get() && e.k.pos.y < -45.0 && !ar_under(e.k.pos.y) { let r = vec2(p.x, p.z).clamp_length_max(20.0); e.k.pos = vec3(r.x, UNDER + 120.0, r.y); }
+        // Offshore basins descend past the old shaft thresholds. Keep the
+        // swimmer in the same sea even if the central shaft is open.
+        if e.rum == 0 && !ar_under(e.k.pos.y) && e.k.pos.y < -45. {
+            let at = vec2(e.k.pos.x,e.k.pos.z);
+            if self.varld.gap_oppet.get() && at.length() <= GAP_R + 4. {
+                let r = at.clamp_length_max(20.);
+                e.k.pos = vec3(r.x, UNDER+120., r.y);
+            } else if at.abs().max_element() > LOCAL_HALF {
+                e.k.pos.y = surface_floor(at.x,at.y).max(-0.9);
+                e.k.vel.y = 0.;
+            } else if e.k.pos.y < -60. { e.k.pos = START; }
+        }
         if e.rum == 0 && ar_under(e.k.pos.y) && e.k.lage == Lage::Klattra && vec2(p.x, p.z).length() < 30.0 && e.k.pos.y > UNDER + 200.0 { e.k.pos = vec3(40.0, 16.0, 0.0); }
         if e.rum == 0 {
             s.utepos = e.k.pos;

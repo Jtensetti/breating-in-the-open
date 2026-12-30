@@ -153,6 +153,14 @@ func prov(k: Karta, blad: int) -> void:
 	var a: Dictionary = tabeller.atlas
 	var mal: Array
 	match blad:
+		Karta.Blad.WORLD:
+			krav(k.bredd==800000. and k.punkter.size()==21,"One full chart with a home bearing")
+			mal = k.punkter[0]
+			for place in a.far_places:
+				for layer in 3:
+					var here := Vector3(place[1].x,place[layer+2],place[1].y)
+					var district := Text.plats(tabeller,here,-1,1,-1)
+					krav(district[0]==place[[0,5,6][layer]],"Vertical address")
 		Karta.Blad.HEM:
 			krav(k.etiketter.size() == k.punkter.size(), "All homeland labels are visible")
 			mal = [Text.BYAR[0], tabeller.byar[0]]
@@ -262,7 +270,8 @@ func prov(k: Karta, blad: int) -> void:
 	k.zooma(0.5, plats)
 	krav(k._pos(punkt).distance_to(plats) < 0.01, "Zoom keeps the point under the cursor")
 	k.zooma(64.0)
-	krav(k.bredd == Karta.BREDD[blad] and k.mitt == Vector2.ZERO, "Zoom fits the entire chart")
+	var full_span: float = 800000. if blad == Karta.Blad.WORLD else Karta.BREDD[blad]
+	krav(k.bredd == full_span and k.mitt == Vector2.ZERO, "Zoom fits the entire chart")
 
 func _ready() -> void:
 	for arg in OS.get_cmdline_user_args():
@@ -302,7 +311,7 @@ func _ready() -> void:
 					if barn is Karta: karta = barn
 				krav(karta != null, "Map opens")
 				if karta:
-					for blad in 4: await prov(karta, blad)
+					for blad in 5: await prov(karta, blad)
 				menyer.stang_allt()
 	print("Atlas · %d checks, %d failures" % [antal, fel])
 	get_tree().quit(0 if fel == 0 else 1)

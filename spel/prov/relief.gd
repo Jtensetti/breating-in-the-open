@@ -57,6 +57,40 @@ func _ready() -> void:
 		for n in view.stops[level].size():
 			view.jump(level,n)
 			check(game.kam.transform.is_finite(),"Invalid survey position")
+	press(KEY_TAB)
+	check(view.distant and view.sheet.pins.size()==20, "Outer stops missing")
+	for n in [0,16,17,18,19]:
+		view.travel(0,n)
+		var pin: Vector2 = view.sheet.pins[n][1]
+		for level in 3:
+			press([KEY_1,KEY_2,KEY_3][level])
+			check(view.focus==pin and game.kam.cull_mask==1 << (16+level), "Stack shifted")
+			check(game.kam.transform.is_finite(),"Invalid world transform")
+			if n==19:
+				var until := Time.get_ticks_msec()+20000
+				while Time.get_ticks_msec()<until and not streamed(game.kam.cull_mask):
+					await get_tree().create_timer(0.1).timeout
+				check(streamed(game.kam.cull_mask),"No distant terrain on layer %d"%level)
+				print("Outer survey layer ",level," at ",pin)
+	press(KEY_RIGHT)
+	check(view.index==0, "Outer stop wrapping")
+	press(KEY_M)
+	await get_tree().process_frame
+	check(view.sheet.visible and view.sheet.relief.get_width()==512, "World view did not open")
+	var q := Vector2(-335000,392000)
+	view.sheet.point(view.sheet.pixel(q),true)
+	check(not view.sheet.visible and view.index==-1 and view.focus.distance_to(q)<0.2,"Free positioning")
+	press(KEY_1)
+	check(view.focus.distance_to(q)<0.2,"Free vertical navigation")
+	press(KEY_M)
+	var corner: Vector2 = view.sheet.pins[16][1]
+	view.sheet.point(view.sheet.pixel(corner),true)
+	check(view.focus==corner and view.index==16,"Landmark selection")
+	game.kam.position = Vector3(404000.,120.,-401000.)
+	view.fly(0.01)
+	check(game.kam.position.x==400000. and game.kam.position.z==-400000.,"Square limits")
+	press(KEY_TAB)
+	check(not view.distant, "Home chart did not return")
 	press(KEY_ESCAPE)
 	check(not view.active and game.menyer.visible and game.kam.cull_mask==mask, "Camera or UI leaked")
 	check(game.varld.mark_mat.shader == original and game.varld.mark_mat.get_shader_parameter("pour_frame")==frame, "Ground changed")

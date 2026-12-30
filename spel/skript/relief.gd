@@ -9,6 +9,12 @@ var stratum := 0
 var index := 0
 var stops := [[], [], []]
 var caption := Label.new()
+var sheet := preload("res://skript/survey_sheet.gd").new()
+var distant := false
+var focus := Vector2.ZERO
+var last_home := 0
+var last_layer := 0
+var last_far := 0
 var game: Node
 var camera: Camera3D
 var ground: ShaderMaterial
@@ -45,6 +51,12 @@ func setup(host: Node) -> void:
 	caption.add_theme_color_override("font_outline_color", Color("171b20"))
 	caption.add_theme_constant_override("outline_size", 5)
 	add_child(caption)
+	add_child(sheet)
+	sheet.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	sheet.half_span = atlas.world_half
+	sheet.pins = atlas.far_places
+	sheet.selected.connect(select_point)
+	sheet.hide()
 	hide()
 
 func open() -> void:
@@ -71,6 +83,7 @@ func open() -> void:
 func close() -> void:
 	if not active: return
 	active = false
+	sheet.hide()
 	hide()
 	ground.shader = regular
 	ground.set_shader_parameter("pour_frame", previous.frame)
@@ -86,6 +99,7 @@ func close() -> void:
 	if is_instance_valid(normal_focus): normal_focus.grab_focus()
 
 func jump(which: int, n: int) -> void:
+	distant = false
 	stratum = which
 	index = posmod(n, stops[stratum].size())
 	var stop: Array = stops[stratum][index]
@@ -94,19 +108,84 @@ func jump(which: int, n: int) -> void:
 	camera.look_at(stop[1])
 	caption.text = "%s    /    %s    %d of %d\n%s\n%s" % [layers[stratum],stop[0],index+1,stops[stratum].size(),Text.t("survey_move"),Text.t("survey_jump")]
 
+func select_point(q: Vector2, pin: int) -> void:
+	if not distant:
+		last_home = index
+		last_layer = stratum
+	if pin >= 0:
+		travel(stratum,pin)
+		return
+	focus = q
+	travel(stratum,-1,true)
+
+func travel(which: int, n: int, free := false) -> void:
+	distant = true
+	stratum = which
+	camera.cull_mask = 1 << (16 + stratum)
+	var nameplate: String = layers[stratum]
+	var y: float
+	if free:
+		index = -1
+		match stratum:
+			0: y = game.varld.hojd(focus.x,focus.y)
+			1:
+				y = game.varld.sky_floor(focus.x,focus.y)
+				if y==0.:
+					nameplate = Text.t("survey_clear")
+					y = 295.
+			2: y = game.varld.cave_floor(focus.x,focus.y)
+	else:
+		index = posmod(n,sheet.pins.size())
+		last_far = index
+		var place: Array = sheet.pins[index]
+		focus = place[1]
+		y = place[2+stratum]
+		nameplate = "%s    /    %s    %d of %d" % [layers[stratum],place[[0,5,6][stratum]],index+1,sheet.pins.size()]
+	var centre := Vector3(focus.x,y,focus.y)
+	camera.position = centre + Vector3(-124.,[115.,147.,112.][stratum],188.)
+	camera.position.x = clampf(camera.position.x,-sheet.half_span,sheet.half_span)
+	camera.position.z = clampf(camera.position.z,-sheet.half_span,sheet.half_span)
+	if Vector2(camera.position.x,camera.position.z).distance_squared_to(focus)<1.:
+		camera.position.x -= signf(focus.x)*124.
+		camera.position.z -= signf(focus.y)*188.
+	camera.look_at(centre)
+	caption.text = "%s     X %.2f km    Z %.2f km\n%s\n%s" % [nameplate,focus.x/1000.,focus.y/1000.,Text.t("survey_move"),Text.t("survey_jump")]
+
 func _input(e: InputEvent) -> void:
 	if not active:
 		if e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_F8:
 			open()
 		if active: get_viewport().set_input_as_handled()
 		return
+	if sheet.visible:
+		if e is InputEventKey and e.pressed and not e.echo and e.keycode in [KEY_ESCAPE,KEY_M,KEY_F8]:
+			sheet.hide()
+			if e.keycode == KEY_F8: close()
+		elif e is InputEventMouseMotion:
+			sheet.point(e.position,false)
+		elif e is InputEventMouseButton and e.pressed and e.button_index==MOUSE_BUTTON_LEFT:
+			sheet.point(e.position,true)
+		get_viewport().set_input_as_handled()
+		return
 	if e is InputEventKey and e.pressed and not e.echo:
 		match e.keycode:
 			KEY_ESCAPE, KEY_F8: close()
-			KEY_1, KEY_2, KEY_3: jump(e.keycode - KEY_1,0)
-			KEY_LEFT: jump(stratum,index-1)
-			KEY_RIGHT: jump(stratum,index+1)
-			KEY_HOME: jump(stratum,index)
+			KEY_M:
+				var p := camera.position
+				sheet.show_at(game.varld,Vector2(p.x,p.z))
+			KEY_TAB:
+				if distant: jump(last_layer,last_home)
+				else:
+					last_home = index
+					last_layer = stratum
+					travel(stratum,last_far)
+			KEY_1, KEY_2, KEY_3:
+				if distant: travel(e.keycode - KEY_1,index,index<0)
+				else: jump(e.keycode - KEY_1,0)
+			KEY_LEFT, KEY_RIGHT, KEY_HOME:
+				var delta := int(e.keycode==KEY_RIGHT)-int(e.keycode==KEY_LEFT)
+				if distant: travel(stratum,maxi(0,index)+delta,index<0 and delta==0)
+				else: jump(stratum,index+delta)
 			KEY_H: caption.visible = not caption.visible
 	elif e is InputEventMouseMotion:
 		camera.rotation.y -= 0.0026*e.relative.x
@@ -114,16 +193,18 @@ func _input(e: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 
 func fly(dt: float) -> void:
+	if sheet.visible: return
 	if DisplayServer.get_name() != "headless": Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	var right := float(Input.is_physical_key_pressed(KEY_D))-float(Input.is_physical_key_pressed(KEY_A))
 	var ahead := float(Input.is_physical_key_pressed(KEY_W))-float(Input.is_physical_key_pressed(KEY_S))
 	var rise := float(Input.is_physical_key_pressed(KEY_E))-float(Input.is_physical_key_pressed(KEY_Q))
 	var velocity := camera.basis.x*right-camera.basis.z*ahead+Vector3.UP*rise
 	var speed := 165.0 if Input.is_key_pressed(KEY_SHIFT) else 17.0
+	if Input.is_key_pressed(KEY_CTRL): speed *= 6.
 	camera.position += velocity.limit_length(1.)*speed*minf(dt,0.07)
 	var p := camera.position
-	p.x = clampf(p.x,-4000.,4000.)
-	p.z = clampf(p.z,-4000.,4000.)
+	p.x = clampf(p.x,-sheet.half_span,sheet.half_span)
+	p.z = clampf(p.z,-sheet.half_span,sheet.half_span)
 	if stratum == 2:
 		p.y = clampf(p.y,game.varld.cave_floor(p.x,p.z)+1.55,-365.)
 	else:

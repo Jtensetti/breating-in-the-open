@@ -1443,8 +1443,9 @@ func _flik_karta() -> void:
 	var blad := HFlowContainer.new()
 	v.add_child(blad)
 	var grupp := ButtonGroup.new()
-	for i in 4:
-		var b := _knapp(Text.t(["kart_hem", "kart_kust", "kart_ovre", "kart_djup"][i]), k.visa.bind(i))
+	var charts := ["kart_hem","kart_kust","kart_ovre","kart_djup","kart_world"]
+	for i in charts.size():
+		var b := _knapp(Text.t(charts[i]), k.visa.bind(i))
 		b.toggle_mode = true
 		b.button_group = grupp
 		b.add_theme_color_override("font_pressed_color", TURKOS)

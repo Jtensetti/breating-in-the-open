@@ -276,6 +276,9 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
         } }
         r.gras.push(g);
     } } }
+    // Distant tiles carry relief and islands only. Avoid materialising 16
+    // collision chunks per tile just to look for home-chart objects.
+    if ox.abs().max(oz.abs()) > LOCAL_HALF + RUTA { return r; }
     for cz in 0..4 { for cx in 0..4 { r.obj.extend(varld.bit(under, tx * 4 + cx, tz * 4 + cz).obj.iter().filter(|obj| o.lod==0 || !matches!(obj.sort,Objekt::Rush|Objekt::Litter)).copied()); } }
     r
 }
@@ -518,6 +521,57 @@ fn vault_floor_survives_all_three_streaming_distances() {
             assert_eq!(tile.p[1].x - tile.p[0].x, 2.);
             for p in &tile.p[..65*65] {
                 assert_eq!(p.y, v.hojd(p.x,p.z,false));
+            }
+        }
+    }
+}
+
+/// Sample the same height functions as the streamed tiles. One XZ pixel
+/// covers all three bands. No physics chunks or objects are allocated here.
+pub fn world_relief(n: usize) -> Vec<u8> {
+    let step = (2. * HALF_WORLD) / n as f32;
+    let mut image = Vec::with_capacity(n*n*3);
+    let mut previous = vec![0.;n];
+    for j in 0..n {
+        let z = (j as f32+0.5)*step-HALF_WORLD;
+        let mut west = 0.;
+        for (i,north) in previous.iter_mut().enumerate() {
+            let x = (i as f32+0.5)*step-HALF_WORLD;
+            let h = hojd(x,z);
+            let slope = if i==0 || j==0 {0.} else {(h-*north)*0.46+(h-west)*0.53};
+            let colour = if h<=0. {
+                let depth = (1.+h/76.).clamp(0.,1.);
+                [21.+depth*31., 41.+depth*45., 53.+depth*50.]
+            } else {
+                let light = (h*0.68+slope).clamp(-39.,100.);
+                [155.+light, 156.+light*0.96, 136.+light*1.12]
+            };
+            image.extend(colour.map(|v|v as u8));
+            *north=h;
+            west=h;
+        }
+    }
+    image
+}
+
+#[test]
+fn distant_tiles_and_collision_share_the_same_world_addresses() {
+    let v = Varld::ny();
+    for &(_,p) in expanse::reach::SIGHTS.iter().skip(16) {
+        let q = (p/RUTA).floor();
+        for under in [false,true] {
+            for lod in 0..=2 {
+                let key = (under,q.x as i32,q.y as i32);
+                let tile = bygg(Order{nyckel:key,lod},&v);
+                let stride = [65,17,9][lod as usize];
+                assert_eq!(tile.oar.is_empty(),under);
+                assert!(tile.obj.is_empty());
+                for idx in 0..stride*stride {
+                    let vertex = tile.p[idx];
+                    assert!(tile.n[idx].is_normalized());
+                    assert!(vertex.is_finite());
+                    assert_eq!(v.hojd(vertex.x,vertex.z,under),vertex.y);
+                }
             }
         }
     }

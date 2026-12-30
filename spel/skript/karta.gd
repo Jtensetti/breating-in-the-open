@@ -1,6 +1,6 @@
 extends Control
 ## Public routes only. Personal discoveries stay off the chart.
-enum Blad { HEM, KUST, OAR, DJUP }
+enum Blad { HEM, KUST, OAR, DJUP, WORLD }
 const GULD := Color("ffe6a9")
 const SVARTA := Color("102330")
 const GRON := Color("91ebcf")
@@ -54,6 +54,12 @@ func _plats() -> Vector2:
 	var p: Vector3 = spel.varld.pos()
 	return Vector2(p.x, p.z)
 
+func _span() -> float:
+	return 2.*spel.tabeller.atlas.world_half if blad == Blad.WORLD else BREDD[blad]
+
+func _outside(q: Vector2) -> bool:
+	return maxf(absf(q.x),absf(q.y)) > BREDD[Blad.KUST]*0.5
+
 func oppna() -> void:
 	# A wrapped destination can shrink the list under the focused button.
 	var scroll: ScrollContainer = lista.get_meta("rulle")
@@ -67,6 +73,7 @@ func oppna() -> void:
 		lage = Blad.KUST if valt[1].length() > 1410.0 else Blad.HEM
 		if valt.size() >= 3 and valt[2] > 125: lage = Blad.OAR
 		elif valt.size() >= 3 and valt[2] < -340: lage = Blad.DJUP
+	if _outside(_plats()) or (not valt.is_empty() and _outside(valt[1])): lage = Blad.WORLD
 	visa(lage)
 	# A journal bearing can lie beyond the nearest settlement.
 	if not valt.is_empty():
@@ -87,13 +94,14 @@ func visa(n: int) -> void:
 	pekad = -1
 	etiketter.clear()
 	strander.clear()
-	tecken.text = Text.t(["kart_grans", "kart_gren", "kart_led", "kart_kaj"][n])
+	tecken.text = Text.t(["kart_grans", "kart_gren", "kart_led", "kart_kaj", "kart_global"][n])
 	var lager := _lager()
 	if not bilder.has(lager):
 		var bild: Image
 		match lager:
 			Blad.HEM: bild = spel.varld.kartbild(640)
 			Blad.KUST: bild = spel.varld.kustbild(640)
+			Blad.WORLD: bild = spel.varld.survey_relief(800)
 			Blad.DJUP: bild = spel.varld.djupbild(768)
 		bilder[lager] = ImageTexture.create_from_image(bild)
 	var tb: Dictionary = spel.tabeller
@@ -103,6 +111,12 @@ func visa(n: int) -> void:
 	yard_details = false
 	bank_details = false
 	match blad:
+		Blad.WORLD:
+			var y: float = spel.varld.pos().y
+			var height := 4 if y < -340. else (3 if y>150. else 2)
+			for pin in a.far_places:
+				punkter.append([pin[[0,5,6][height-2]],pin[1],pin[height]])
+			punkter.append([Text.MARKNAD,tb.la])
 		Blad.HEM:
 			punkter = [[Text.MARKNAD, tb.la], [Text.PASSAGE, Vector2.ZERO]]
 			for i in 4:
@@ -131,7 +145,7 @@ func visa(n: int) -> void:
 			for lift in a.get("regional_lifts", []):
 				punkter.append(lift)
 	_bygg_lista()
-	bredd = [3000.0, 8000.0, 680.0, 400.0][blad]
+	bredd = _span() if blad == Blad.WORLD else [3000.0, 8000.0, 680.0, 400.0][blad]
 	mitt = Vector2.ZERO
 	if blad == Blad.OAR or blad == Blad.DJUP:
 		mitt = _plats() if blad == Blad.OAR or spel.varld.pos().y < -340 else punkter[0][1]
@@ -312,8 +326,8 @@ func _process(d: float) -> void:
 		_las_plats()
 
 func _begransa() -> void:
-	bredd = clampf(bredd, 320.0, BREDD[blad])
-	var maxmitt: Vector2 = Vector2.ONE * (BREDD[blad] - bredd) * 0.5
+	bredd = clampf(bredd, 80000. if blad == Blad.WORLD else 320., _span())
+	var maxmitt: Vector2 = Vector2.ONE * (_span() - bredd) * 0.5
 	mitt = mitt.clamp(-maxmitt, maxmitt)
 	if blad == Blad.KUST and (coastal_details != (bredd <= 2400.0) or bank_details != (bredd <= 1200.0) or yard_details != (bredd <= 640.0)):
 		yard_details = bredd <= 640.0
@@ -335,20 +349,21 @@ func _begransa() -> void:
 		_bygg_lista()
 	if blad == Blad.OAR:
 		_isle_key()
-	skala.text = Text.t("kart_bredd", [roundi(bredd)])
+	skala.text = Text.t("kart_km", [roundi(bredd/1000.)]) if blad == Blad.WORLD else Text.t("kart_bredd", [roundi(bredd)])
 	queue_redraw()
 
 func centrera() -> void:
 	var har := Blad.KUST if _plats().length() > 1410.0 else Blad.HEM
 	if spel.varld.pos().y > 125: har = Blad.OAR
 	elif spel.varld.pos().y < -340: har = Blad.DJUP
+	if _outside(_plats()): har = Blad.WORLD
 	if blad != har: visa(har)
 	bredd = minf(bredd, 900.0 if blad == Blad.OAR else 1600.0)
 	mitt = _plats()
 	_begransa()
 
 func zooma(faktor: float, mus := Vector2.ZERO) -> void:
-	var ny := clampf(bredd * faktor, 320.0, BREDD[blad])
+	var ny := clampf(bredd * faktor, 80000. if blad == Blad.WORLD else 320., _span())
 	if ram.has_point(mus) and mus != Vector2.ZERO:
 		mitt += (mus - ram.get_center()) * ((bredd - ny) / ram.size.x)
 	elif ny < bredd and spel.hud.riktmarke in punkter:
@@ -411,10 +426,10 @@ func _draw() -> void:
 	if sida < 20.0: return
 	ram = Rect2((size - Vector2.ONE * sida) * 0.5, Vector2.ONE * sida)
 	var bild: Texture2D = bilder[_lager()]
-	var skala_px: Vector2 = bild.get_size() / BREDD[blad]
+	var skala_px: Vector2 = bild.get_size() / _span()
 	var utsnitt := Rect2(bild.get_size() * 0.5 + (mitt - Vector2.ONE * bredd * 0.5) * skala_px, bredd * skala_px)
 	# Align terrain samples with pixel centres, including at high magnification.
-	utsnitt.position += Vector2(0.5, 0.5)
+	if blad != Blad.WORLD: utsnitt.position += Vector2(0.5, 0.5)
 	draw_texture_rect_region(bild, ram, utsnitt)
 	if blad == Blad.OAR: draw_rect(ram, Color("102b46cb"))
 	# Two folds in the paper and a north mark with a bell weight.

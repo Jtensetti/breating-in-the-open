@@ -354,6 +354,8 @@ impl Varldsvy {
         v.into_iter().filter_map(|(_, i)| { let g = &s.andra[&i]; let p = self.visade.get(&i)?.pos; Some(vdict! { "id" => i as i64, "namn" => g.ser.namn.as_str(), "klan" => g.ser.klan.as_str(), "sort" => g.ser.sort as i32, "hp" => g.r.hp, "fiende" => g.ser.fientlig, "markt" => g.ser.markt, "grupp" => g.ser.grupp != 0 && g.ser.grupp == s.mer.gruppid, "folk" => match g.ser.lag { Lag::Folk(f) => f as i32, _ => -1 }, "boss" => g.ser.sort.boss(), "sparr" => g.r.sparr().map_or(-1, |s| s as i32), "pa_kna" => g.r.flaggor & flagga::STEL != 0, "pos" => v3(p + Vec3::Y * (g.ser.sort.def().h + if g.ser.rider.is_some() { 1.6 } else { 0.35 })) }.to_variant()) }).collect()
     }
     #[func] fn narliggande(&self) -> VarArray { let Some(s) = &self.s else { return VarArray::new() }; let p = self.jag.kropp.pos; let mut v: Vec<_> = s.andra.values().filter(|g| g.ser.sort == Sort::Spelare).map(|g| (g.r.pos.distance(p), g.ser.namn.as_str())).collect(); v.sort_by(|a, b| a.0.total_cmp(&b.0)); v.truncate(12); v.into_iter().map(|x| x.1.to_variant()).collect() }
+    #[func] fn survey_relief(&self, n: i32) -> Option<Gd<Image>> { kartblad(n, terrang::world_relief) }
+    #[func] fn sky_floor(&self, x: f32, z: f32) -> f32 { o_yta(x,z).unwrap_or(0.) }
     #[func] fn kartbild(&self, n: i32) -> Option<Gd<Image>> { kartblad(n, terrang::karta) }
     #[func] fn kustbild(&self, n: i32) -> Option<Gd<Image>> { kartblad(n, terrang::ytterkarta) }
     #[func] fn djupbild(&self, n: i32) -> Option<Gd<Image>> { kartblad(n, djupkarta) }
@@ -1182,6 +1184,12 @@ fn kartografi() -> VarDictionary {
         let times = PackedFloat32Array::from(r.drift_times().as_slice());
         varray![r.index as i32,&course,&times].to_variant()
     }).collect();
+    let far: VarArray = expanse::reach::SIGHTS.iter().enumerate().map(|(i,&(name, q))| {
+        let cave = expanse::deep::SIGHTS.iter().find(|s| s.1 == q).map_or(name, |s| s.0);
+        let y = o_yta(q.x,q.y).expect("a sky landing for each outer survey stop");
+        varray![name, Vector2::new(q.x,q.y), surface_floor(q.x,q.y), y, under_floor(q.x,q.y),
+                expanse::sky::SIGHTS[i], cave].to_variant()
+    }).collect();
     let deep: VarArray = karna::varld::deep_sites().iter().map(|site| {
         varray![site.name, Vector2::new(site.landmark.x, site.landmark.z), site.landmark.y].to_variant()
     }).collect();
@@ -1197,6 +1205,7 @@ fn kartografi() -> VarDictionary {
     let kaj = hissar()[1].1;
     // Source shelter and combat boundaries from the same rules as the server.
     vdict! {
+        "world_half" => HALF_WORLD, "far_places" => &far,
         "reach_places" => &places, "ward_centres" => &ward_centres, "estates" => &estates,
         "banks" => &banks, "waterlines" => &waterlines, "yards" => &yards, "loom_shelf" => v3(ledge),
         "rescue_lines" => &rescue_lines, "cuts" => &cuts,

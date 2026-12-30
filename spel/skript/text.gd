@@ -259,8 +259,11 @@ const T := {
 	"calling_lead_14": "Test a strap on a ride or an updraught.",
 	"origin": "Starting point",
 	"survey": "Terrain  ·  F8",
-	"survey_move": "WASD  Fly     Mouse  Look     Q / E  Down / Up     Shift  Fast",
-	"survey_jump": "1–3  Layers     ← / →  Places     Home  Reset     H  Hide     Esc  Return",
+	"survey_move": "WASD  Fly     Mouse  Look     Q / E  Down / Up     Shift / Ctrl  Speed",
+	"survey_overview": "Veyr    /    800 × 800 km",
+	"survey_pick": "Click to fly here     •     Dots mark all three layers     •     Grid 100 km     •     M  Return",
+	"survey_clear": "Open sky",
+	"survey_jump": "Tab  Home / World     M  Map     1–3  Layers     ← / →  Places     Home  Reset     H  Hide     Esc  Return",
 	"arrival_at": "New travellers start at %s  ›",
 	"landing_0": "The water in the bridge bowl stirs before the sails do.",
 	"landing_1": "Nella still has the last loaf her father baked.",
@@ -791,6 +794,9 @@ const T := {
 	"tal_folk_13": "I have sold to all four factions today. They complain about the same things.",
 	"tal_folk_14": "Have you been down in the dark? Nor have I. But those who come back up pay well.",
 	"kart_hem": "Homelands",
+	"kart_world": "World",
+	"kart_global": "Veyr · the three layers share one chart",
+	"kart_km": "Span %d km",
 	"kart_kust": "Coast",
 	"kart_ovre": "Isles",
 	"kart_djup": "Depths",
@@ -836,6 +842,14 @@ func plats(tb: Dictionary, p: Vector3, region: int, zon: int, mall: int) -> Arra
 	if mall >= 0:
 		return [tb.mallar[mall].namn[EN], "", ""]
 	var q := Vector2(p.x, p.z)
+	if maxf(absf(p.x),absf(p.z)) > 4000.:
+		var layer := 2 if p.y < -340. else (1 if p.y > 150. else 0)
+		var title: String = [YTA,HOG,DJUP][layer]
+		var status := t("zon_%d" % [1,2,3,4,1][zon])
+		for pin in tb.get("atlas",{}).get("far_places",[]):
+			if q.distance_squared_to(pin[1]) <= 180.*180.:
+				return [pin[[0,5,6][layer]],title,status]
+		return [title,"",status]
 	if p.y < -340.0:
 		if zon == 0:
 			for lift in tb.get("atlas", {}).get("regional_lifts", []):

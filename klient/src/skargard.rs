@@ -1,6 +1,7 @@
 //! Each island belongs to the tile containing its center. Workers
 //! prepare the cliffs, turf and flowers before Godot receives the meshes.
 mod cliffs;
+mod far;
 mod highlands;
 mod springs;
 use crate::modeller::{SEGMENT, radial};
@@ -36,6 +37,9 @@ pub fn bygg(order: Order) -> Vec<Himmelo> {
     let (under, tx, tz) = order.nyckel;
     if under {
         return vec![];
+    }
+    if tx.abs().max(tz.abs()) as f32 * RUTA > LOCAL_HALF + RUTA {
+        return far::tiles((tx,tz));
     }
     static OGRUPPER: OnceLock<HashMap<(i32, i32), Vec<usize>>> = OnceLock::new();
     let register = OGRUPPER.get_or_init(|| {
