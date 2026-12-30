@@ -2,6 +2,8 @@
 //! The same top triangles drive the rendered silhouette, footing and normals.
 mod landing;
 mod weather;
+mod waters;
+pub use waters::{Run, glacier, water};
 use super::reach;
 use crate::brus::{hash, mjuk};
 use crate::varld::{HALF_WORLD, Hinder, LOCAL_HALF};
@@ -152,7 +154,9 @@ impl Isle {
             + 0.003 * (11. * x - 26. * y + self.phase).cos();
         let foot = 0.018 + 0.012 * mjuk(0.72, 0., t);
         let edge = 1. - mjuk(0.68, 1., t);
-        self.radius * edge * (foot + folds + back) + edge * self.rise * knuckle
+        let high = self.radius * edge * (foot + folds + back) + edge * self.rise * knuckle;
+        if y < 0.068 || t > 0.978 { return high; }
+        self.run().map_or(high, |run| run.carve(q, high))
     }
 
     /// Ring zero is a shared vertex. The last ring is welded to the cliff.

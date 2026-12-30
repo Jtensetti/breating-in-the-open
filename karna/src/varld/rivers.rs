@@ -3,6 +3,7 @@
 //! a river, so the two banks agree even when loaded in reverse order.
 use super::{Vec2, Vec3, lerp, mjuk, vec2, vec3, wards};
 use std::sync::OnceLock;
+pub mod plunge;
 
 pub struct River {
     pub name: &'static str,
@@ -241,6 +242,7 @@ fn field(p: Vec2) -> Option<Sample> {
 }
 
 pub fn sample(p: Vec2) -> Option<Sample> {
+    if p.length_squared() < 2840. * 2840. { return plunge::sample(p); }
     field(p).filter(|s| s.distance < s.bank + 3.)
 }
 pub(super) fn carve(p: Vec2, old: f32) -> f32 {

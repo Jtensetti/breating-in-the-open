@@ -47,6 +47,7 @@ pub fn ground(p: Vec2, h: f32, ny: f32) -> Bed {
         tint,
         trace: None,
     };
+    if let Some((material,tint))=super::waters::ground(p,h,ny) {return bed(material,tint);}
     if h < 0. {
         return bed(Vatten, 0x897e66);
     }

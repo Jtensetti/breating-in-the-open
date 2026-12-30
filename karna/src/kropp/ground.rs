@@ -88,6 +88,11 @@ pub fn sky_field(p: Vec3) -> bool {
     p.y > 150.
 }
 
+fn ground_ice(p:Vec3)->bool {
+    if sky_field(p) {return expanse::sky::glacier(p)}
+    !ar_under(p.y) && expanse::reach::waters::sample(vec2(p.x,p.z)).is_some_and(|s|s.glacier)
+}
+
 /// Rate of convergence on a new velocity (1/s), drag on a shield (1/s),
 /// fraction of free pace, and extra effort of one second of running.
 #[derive(Clone, Copy, Debug)]
@@ -218,7 +223,13 @@ impl Omgivning<'_> {
     pub fn footing(&self, p: Vec3, support: Option<Mark>) -> (Mark, Option<Falt>) {
         match support {
             Some(m) => (m, None),
-            None => (self.marktyp(p), self.falt_vid(p.x, p.z)),
+            None => {
+                let material = self.marktyp(p);
+                let field = self.falt_vid(p.x,p.z);
+                let ice = material == Mark::Sno && matches!(self.rum, Rum::Varld)
+                    && ground_ice(p);
+                (material, field.or(ice.then_some(Falt::Is)))
+            }
         }
     }
 

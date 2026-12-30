@@ -1,5 +1,10 @@
 //! The shared square beyond the home chart. World metres in all three strata.
 pub mod deep;
+
+// Keep the Underfold independent of later erosion at the surface.
+pub(crate) fn underground(p: glam::Vec2) -> f32 {
+    deep::height(p, reach::dry_height(p))
+}
 pub mod landings;
 pub mod prospect;
 pub mod reach;

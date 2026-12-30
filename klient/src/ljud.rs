@@ -1,4 +1,5 @@
-//! Allt ljud i spelet. Inga inspelningar: varje ljud är några rader om hur det uppstår, och musiken komponeras här.
+//! Local synthesis of sound effects, ambience and music. No recorded samples.
+mod river;
 use godot::prelude::*;
 use std::f32::consts::TAU;
 pub const HZ: f32 = 32000.0;
@@ -185,6 +186,7 @@ impl Ljudverk {
     /// Mono, 16 bitar, 32 kHz.
     #[func] fn ljud(namn: GString) -> PackedByteArray { pcm(synt(&recept(&namn.to_string())).into_iter()) }
     #[func] fn vind() -> PackedByteArray { pcm(vind().into_iter()) }
+    #[func] fn river(kind: i32) -> PackedByteArray { pcm(river::ambience(kind).into_iter()) }
     /// Stereo, 16 bitar, 32 kHz, sömlös slinga.
     /// Görs i en egen tråd. Svarar tomt tills stycket är klart.
     #[func] fn musik(&mut self, nr: i32) -> PackedByteArray {

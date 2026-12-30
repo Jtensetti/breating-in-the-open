@@ -12,8 +12,9 @@ void vertex() {
 	varld = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	// Decode before interpolation so tidal water blends into a still
 	// estuary instead of picking up the sea's unused colour channels.
-	float river = step(0.25, COLOR.g) * (1.0 - step(0.75, COLOR.g));
-	stream = vec3((COLOR.ba - vec2(0.5)) * 4.0, 1.0) * river;
+	float flowing = step(0.09, COLOR.g) * (1.0 - step(0.96, COLOR.g));
+	float river = flowing * step(0.25, COLOR.g);
+	stream = vec3((COLOR.ba - vec2(0.5)) * 4.0, 1.0) * flowing;
 	float t = TIME * rorelse;
 	float lift = (sin(varld.x * 0.35 + t * 1.1) + sin(varld.z * 0.27 - t * 0.9));
 	VERTEX.y += lift * mix(0.05, 0.018, COLOR.g) * (1.0 - river) * rorelse;
@@ -30,7 +31,7 @@ void fragment() {
 	// In the flooded workings, only faint ripples reach the pump.
 	float below = step(0.75, COLOR.g);
 	float t = TIME * rorelse;
-	vec2 p = varld.xz; vec2 v = mix(vind * 0.25, vec2(0.032, 0.017), below) * (1.0 - stream.z);
+	vec2 p = varld.xz; vec2 v = mix(vind * 0.25, vec2(0.032, 0.017), below) * (1.0 - stream.z * step(0.25, COLOR.g));
 	float e = 0.25;
 	float a = brus(p * 0.5 + v * t) + brus(p * 1.3 - v.yx * t * 1.4) * 0.5;
 	float ax = brus((p + vec2(e, 0)) * 0.5 + v * t) + brus((p + vec2(e, 0)) * 1.3 - v.yx * t * 1.4) * 0.5;
@@ -60,8 +61,15 @@ void fragment() {
 	}
 	vec3 mineral = mix(lin(vec3(0.25,0.72,0.65)), lin(vec3(0.035,0.12,0.21)), smoothstep(0.0,0.84,djup));
 	f = mix(f, mineral, below);
+	// Peat stains the slow water. Air caught in a drop whitens the lip.
+	float fen = 1.0 - smoothstep(0.01, 0.065, abs(COLOR.g - 0.36));
+	float fall = 1.0 - smoothstep(0.01, 0.055, abs(COLOR.g - 0.60));
+	float vent = 1.0 - smoothstep(0.006, 0.05, min(abs(COLOR.g - 0.68), abs(COLOR.g - 0.90)));
+	f = mix(f, lin(vec3(0.33, 0.35, 0.18)), fen * (0.7 + 0.15 * a));
+	skum = mix(skum, 0.7 + 0.14 * a, fall * smoothstep(0.15, 1.40, length(tilt)));
+	f = mix(f, lin(vec3(0.31, 0.88, 0.73)), vent * (0.43 + 0.17 * a));
 	f = mix(f, mix(lin(himmel), lin(vec3(0.11,0.24,0.28)), below), fres * 0.65);
-	EMISSION = mineral * below * (0.17 + 0.04 * a);
+	EMISSION = mineral * below * (0.17 + 0.04 * a) + vent * vec3(0.014, 0.07, 0.04);
 	f = mix(f, vec3(0.9), skum * 0.75);
 	// Solglitter
 	float g = smoothstep(1.12, 1.3, a) * (1.0 - smoothstep(60.0, 260.0, length(varld - CAMERA_POSITION_WORLD)));

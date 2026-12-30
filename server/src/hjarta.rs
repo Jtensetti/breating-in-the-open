@@ -50,9 +50,18 @@ fn las_kar(s: &str) -> serde_json::Result<Data> {
     let q = vec2(p.x,p.z);
     if !ar_under(p.y) && p.y < 150. && (far || (312. ..=VARLD_R).contains(&q.length())) {
         let floor = surface_floor(p.x,p.z);
-        if p.y < floor || (far && p.y < -45.) {
-            let water = rivers::sample(q).map_or(0., |s| s.level);
-            d.pos.y = floor.max(water - 0.9);
+        // Match Omgivning::vatten on this layer. A Reach fissure is
+        // solid footing for movement, never a body of swimmable water.
+        let water = if far {
+            match expanse::reach::waters::sample(q) {
+                Some(s) => (!s.lava).then_some(s.level),
+                None => Some(0.),
+            }
+        } else {
+            Some(rivers::sample(q).map_or(0., |s| s.level))
+        };
+        if p.y < floor || water.is_some_and(|level| p.y < level - 1.3) {
+            d.pos.y = water.map_or(floor, |level| floor.max(level - 0.9));
         }
         let body = karna::kropp::MANNISKA;
         for cut in &vaults::CUTS {
@@ -953,6 +962,39 @@ mod test {
         assert_eq!(reload(offshore,false),vec3(offshore.x,-0.9,offshore.z));
         let edge=vec3(-HALF_WORLD,12.,HALF_WORLD);
         assert_eq!(reload(edge+vec3(-1.,0.,1.),false),edge);
+    }
+
+    #[test]
+    fn reach_saves_restore_swimming_depth_without_disturbing_flight_or_shallows() {
+        use expanse::reach::waters::{runs, sample};
+        // A hot spring, a flowing channel and an inland lake. The old
+        // terrain may now be under the bed or suspended in the water.
+        for q in [runs()[2].from, runs()[8].at(0.4), runs()[8].to] {
+            let at = |y| vec3(q.x, y, q.y);
+            let level = sample(q).unwrap().level;
+            let floor = surface_floor(q.x, q.y);
+            assert!(level > 0. && floor < level - 1.35);
+            for legacy in [true, false] {
+                for y in [floor - 4., floor, level - 1.35] {
+                    assert_eq!(reload(at(y), legacy), at(level - 0.9));
+                }
+                for y in [level - 1.1, level - 0.9, level - 0.7, level + 8., 650.] {
+                    assert_eq!(reload(at(y), legacy), at(y));
+                }
+            }
+        }
+        let fen = runs()[11].to;
+        let vent = runs()[20].at(0.42);
+        assert!(sample(fen).unwrap().marsh);
+        assert!(sample(vent).unwrap().lava);
+        for q in [fen, vent] {
+            let support = vec3(q.x, surface_floor(q.x, q.y), q.y);
+            assert!(support.y > sample(q).unwrap().level - 0.9);
+            for legacy in [true, false] {
+                assert_eq!(reload(support - Vec3::Y * 4., legacy), support);
+                assert_eq!(reload(support, legacy), support);
+            }
+        }
     }
 
     #[test]

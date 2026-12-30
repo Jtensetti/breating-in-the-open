@@ -214,6 +214,7 @@ impl Varldsvy {
             let mut water = MeshInstance3D::new_alloc();
             water.set_mesh(&rita::yta(&run.p, None, &run.f, Some(&run.ix)));
             water.set_material_override(&*material);
+            water.set_layer_mask(1 | (1 << 14));
             water.set_position(v3(p));
             water.set_cast_shadows_setting(ShadowCastingSetting::OFF);
             rot.add_child(&water);

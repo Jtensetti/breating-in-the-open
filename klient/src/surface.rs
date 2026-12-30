@@ -9,6 +9,123 @@ use karna::{
     vec2, vec3,
 };
 
+/// Stable sound and particle positions in world coordinates. Select the
+/// layer before testing distance. A mine can sit under a thermal spring.
+pub fn river_signs(p: Vec3) -> Option<(Vec3, i32)> {
+    use karna::varld::{
+        LOCAL_HALF, ar_under,
+        expanse::{deep, reach::waters, sky},
+        rivers,
+    };
+    let q = vec2(p.x, p.z);
+    let far = q.abs().max_element() > LOCAL_HALF;
+    let cue = |at: Vec2, y: f32, kind: i32| {
+        let v = vec3(at.x, y, at.y);
+        (p.distance_squared(v) < if kind == 2 { 85. * 85. } else { 46. * 46. }).then_some((v, kind))
+    };
+    if ar_under(p.y) {
+        if !far {
+            return None;
+        }
+        let mut nearest = None;
+        let mut sq = 46. * 46.;
+        for c in deep::waters::courses() {
+            if c.at(0.5).distance_squared(q) > 400. * 400. {
+                continue;
+            }
+            for k in 0..=16 {
+                let v = c.at(k as f32 / 16.);
+                let d = q.distance_squared(v);
+                if d < sq {
+                    sq = d;
+                    nearest = Some(v);
+                }
+            }
+        }
+        let v = nearest?;
+        let s = deep::waters::sample(v)?;
+        return cue(
+            v,
+            s.level,
+            if s.lava {
+                4
+            } else if s.hot {
+                3
+            } else {
+                1
+            },
+        );
+    }
+    if ground::sky_field(p) {
+        if far {
+            let island = sky::all()
+                .iter()
+                .find(|i| q.distance_squared(i.centre) < (i.radius + 46.).powi(2))?;
+            let run = island.run()?;
+            let t = (0..=8).map(|i| i as f32 / 8.).min_by(|a, b| {
+                let dist = |u| q.distance_squared(island.centre + run.spine(u));
+                dist(*a).total_cmp(&dist(*b))
+            })?;
+            return cue(island.centre + run.spine(t), island.base + run.level(t), 1);
+        }
+        if q.distance_squared(vec2(120., 307.)) < 60. * 60. {
+            let edge = if p.x < 120. { 86.73 } else { 153.27 };
+            return if (p.x - edge).abs() < 13. {
+                cue(vec2(edge, 307.), 330.12, 2)
+            } else {
+                cue(vec2(120., 307.), 330.12, 1)
+            };
+        }
+        let h = karna::varld::spring_water(p)?;
+        return cue(q, h, 1);
+    }
+    if far {
+        let (r, t, _) = waters::nearest(q)?;
+        let point = |u, kind| {
+            let a = r.at(u);
+            cue(a, waters::sample(a)?.level, kind)
+        };
+        if r.has_fall() && (t - 0.54).abs() * r.length() < 80. {
+            return point(0.54 + 3. / r.length(), 2);
+        }
+        if r.head == waters::Head::Hot && t * r.length() < 39. {
+            return point(0., 3);
+        }
+        if r.head == waters::Head::Fissure {
+            return point(t, 4);
+        }
+        let s = waters::sample(r.at(t))?;
+        return (s.current.length_squared() > 0.01)
+            .then(|| point(t, 1))
+            .flatten();
+    }
+    for x in [80.66, 159.31] {
+        let v = vec2(x, 307.);
+        if q.distance_squared(v) < 85. * 85. {
+            if let Some(pool) = rivers::sample(v) {
+                if let Some(sound) = cue(v, pool.level, 2) {
+                    return Some(sound);
+                }
+            }
+        }
+    }
+    for r in rivers::all() {
+        if q.cmplt(r.low).any() || q.cmpgt(r.high).any() {
+            continue;
+        }
+        let v = r
+            .nodes
+            .windows(2)
+            .map(|pair| {
+                let d = pair[1] - pair[0];
+                pair[0] + d * ((p - pair[0]).dot(d) / d.length_squared()).clamp(0., 1.)
+            })
+            .min_by(|a, b| a.distance_squared(p).total_cmp(&b.distance_squared(p)))?;
+        return cue(vec2(v.x, v.z), v.y, 1);
+    }
+    None
+}
+
 pub fn tread(o: &Omgivning, at: Vec3) -> (&'static str, Disturbance) {
     let mut nearby = Vec::new();
     o.hinder(at, 0.05, &mut nearby);

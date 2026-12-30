@@ -2,32 +2,59 @@
 
 30 December 2026 · [Production order](ETAPPER.md) · [Ground audit](STAGE2_GROUND.md) · [Island crossings](STAGE2_ISLES.md)
 
-## Try the river preview
+## Follow the water
 
-At Kite’s End, start between the stepping stones near (120, 307). The upwelling sends water in opposite directions. Each arm ends at a curved lip. The water gathers speed over the last few metres, reaching 1.15 m/s at the falls. The brook is only 12 cm deep, so a traveller feels a small fraction of that pull.
+From the title screen press **F8**, **Tab**, then **R**. Each press of **R** visits the next point on a course. Fly along it with **WASD** and the mouse. **C** switches the terrain colours. **Home** returns to the landing. Use **Left** and **Right** to change places and **1**, **2**, **3** to switch between ground, sky and the Underfold. **Esc** returns to the title. This survey uses the streamed world without loading or moving a traveller.
 
-On the surface, follow the Pip from the Hollow Pear to Windfall Cove. On the towpath side, walk downstream from the bridge to the first wide patch of shoal. Stand in the shallows, release the controls and watch the bank. Step farther in to feel the current strengthen. Freeze the path of a floating chip with the ice scoop. When the ice melts, the chip should set off again from the edge.
+| Place | What to look for |
+|---|---|
+| Candlewick Reach | Follow Wickwater from the ridged blue ice to its estuary. On the island above, the lee collects a smaller pool. |
+| Ovenbird Harbour | The Scald rises beside a mineral seam. Cycle past the estuary to see the separate lava channel. Look below for the flooded hearth of the Cold Kiln. |
+| Copper Basin | Follow the spring into the Dye Pan. Fresh water collects in a closed hollow beside the salt country. |
+| The Ember Bowl | The old axle road passes above Axlewater. Below the bowl, molten rock follows the Clinker Ring. |
+| Larkwood and Wispwater Fen | The Log Pool and Wispwater spread into peat. Try turning on the soft bank, then compare the gravel near the faster water. |
 
-On Sawtooth Quarry, compare the neck under the bridge with the broad pools at each end. The surface pattern slows with the current. The water in the flooded Inkwell workings below the Reach remains still.
+In play at **Kite’s End**, start between the stepping stones near (120, 307). The current divides at the spring. Each arm leaves the island at 1.15 m/s. Follow one down with the wing. Each curtain reaches a separate pool, deep enough to swim. Step out on the sloping apron. Wind moves the spray across the impact pocket.
 
-## Scope of this pass
+On the surface, follow the Pip from the Hollow Pear to Windfall Cove. Wade out from the towpath below the bridge, release the controls and watch the bank. Step farther in to feel the current strengthen. Freeze the path of a floating chip with the ice scoop. When the ice melts, the chip can leave the edge again. On Sawtooth Quarry, compare the neck under the bridge with the broad pools at each end.
 
-- Eight home rivers have a sloping underwater shelf below their bridges. Bank friction reduces flow on both sides, with a gentler approach on the towpath side. The current fades beyond the spring and as it meets the sea. Sediment uses the speed in the channel so slow water at the edge can still leave shingle beside a fast run.
-- Client and host share motion from wading to swimming at 1.1 metres of depth. The actual supporting height keeps boots steady on ice or a deck.
-- The 39 island springs carry their own flow into the water mesh at both distances. The spring on Kite’s End has two exits and a separate flow profile.
-- Surface chips follow the swimming profile while their river is in view. Each keeps its own progress through a freeze and thaw. These visual traces reset when unloaded and have no inventory or save data.
+## How the water fits the terrain
 
-The outer chart still needs catchments, traceable tributaries and named outlets. Water falling off Kite’s End has no simulated receiving basin below. This pass leaves wider sea and lake behaviour, wetland drainage, snow, glaciers, lava and hot springs open. The natural processes stage remains in progress.
+| Layer | Survey of the outer world |
+|---|---|
+| Reach | 4,920 water sources feed 7,666 sections, including continuations after confluences. The water runs for approximately 16,723 km. There are 816 drops and five separate lava channels. |
+| High Drift | 1,032 perched streams and pools across 1,468 islands. 369 islands have glacial tongues. The other 436 islands without surface water drain through their keels. |
+| Underfold | 273 courses. Seepage, brine and meltwater supply 185. Another 64 are geothermal and 24 carry lava. Sixteen courses follow the rock and working history of named chambers. |
 
-## Regression checks
+The first twenty surface courses have surveyed bearings beside the landings, passes and work sites. Elsewhere the original relief sets the divides. Exposure, altitude and accumulated runoff determine which hollows feed streams. A branch can only enter another at the same position and level. The next descent must be lower. A hollow can retain a lake or fen. Coastal runs must open into salt water. The 305 sea, 2,865 lake and 1,471 fen counts describe terminal sections. Two courses can enter a shared basin.
 
-The Rust workspace passed 582 regular tests. A further [shoreline integration test](../karna/tests/shoreline.rs) repeats the original 118,510 contact probes across river, mine and coast. It passed after the shoals changed. The 25 opt-in stress and endurance cases are separate.
+The [drainage network](../karna/src/varld/expanse/reach/waters/drainage.rs) is independent of tile order. The upper course, the lower bed and the ice shelf use the same [profile](../karna/src/varld/expanse/reach/waters.rs). The Underfold keeps the previous rock datum, so a stream cut on the surface cannot move the mine beneath it. The eight home rivers, the 39 earlier island springs and the split brook on Kite’s End are separate from the outer totals.
+
+## What changes during play
+
+- Water slows at the banks. Depth increases the pull up to the transition to swimming at 1.1 m. A deck or a sheet of ice supports the traveller above it. Offshore currents weaken near the beach.
+- Glacial tongues have low grip. An ember on snow leaves a wet patch for 12 seconds. Water can be collected there or frozen again. A hot spring thaws an immersed traveller or creature. Ice on the hot water lasts three seconds.
+- Cold seals exposed lava for nine seconds. Water raises steam, followed by three seconds of crust. Cooled rock protects a crossing and cannot supply embers. A high jump or a raised walkway also clears the heat.
+- The [host](../server/src/sim/nature.rs) owns these temporary changes. Recovery after a save uses the local waterline. The renderer follows the same current and keeps the layers separate. Local spray, steam and sparks follow the motion setting. The effects mixer positions running water, falls, springs and lava in space.
+
+The beds, glacier outlines and lava corridors stay fixed. Local effects change during play. The game does not simulate seasonal glacier growth, changing reservoir volumes or lava spreading into new terrain.
+
+## Verification
+
+The regular Rust suites passed 608 tests across core, client, server and integration targets. A parallel launch hit a busy port. The server suite passed serially, including the four Kite’s End scenarios and sixteen active save, restart and multiplayer cases. The following commands reproduce the split suite and two additional long routes.
 
 ```sh
-cargo test --frozen --workspace
-cargo test --frozen -p karna --test shoreline -- --nocapture
-cargo test --frozen -p karna --lib kropp::current
-cargo test --frozen -p karna --lib varld::rivers
+cargo test --frozen --workspace --exclude server
+RUST_TEST_THREADS=1 cargo test --frozen -p server
+cargo test --frozen -p karna --lib continental_waterlines -- --ignored --nocapture
+cargo test --frozen -p karna --lib every_outer_island_on_foot -- --ignored --nocapture
 ```
 
-Godot 4.8 headless checks passed for waterline (467), river shoal (131), atlas (12,382) and the three-layer relief survey. The freeze test injects a narrow ice band into the real tracer update. In play, the client queries the local two-metre ice cells. A separate mesh probe measured 50 pairs along the two waterfall seams with a maximum offset below 0.1 mm. The Mac preview passed 1,225 interface checks, eight pace checks and nine tool checks. These tests do not establish rendered quality or the final sound mix.
+- The [continental test](../karna/src/varld/expanse/reach/waters/tests.rs) sampled 8,245,854 bed contacts. The interval along each section’s axis is at most 2 m, or 0.5 m at the twenty named courses and five neighbouring fissures. It found no dry centreline, uphill step beyond 1 mm, reversed current or water and lava overlap. A separate test checks each connection and 70 m beyond each sea outlet.
+- The [shoreline test](../karna/tests/shoreline.rs) checked 118,510 contacts. All 1,468 low island routes worked both ways on foot and on Copperjaw. The 15 previously known exceptions on direct climbs remain.
+- Godot 4.8 headless checks passed for the [water survey](../spel/prov/soundings.gd) with 65 ground, 40 sky and 32 underground stops. The survey checked a streamed mesh on each layer. Waterline passed 467 checks, river shoal 131 and atlas 12,382. The relief survey passed on all layers.
+- The universal Mac archive passed signature and structure checks. Its headless client passed 1,225 interface, eight pace and nine tool checks. The mixer test confirmed distance attenuation, left and right positioning, mute and expiry. Human listening and rendered inspection of foam, ice, mist and glow remain open.
+
+## Keep open during vegetation work
+
+Protect the two impact pockets, stream beds, dry exits, mouths, cargo paths and ice approaches. Use the existing peat and bank materials to place wetland plants. Preserve the open line between the ice toe and spring, and leave the steam visible where a path approaches a hot seam.

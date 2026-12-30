@@ -1,6 +1,7 @@
 shader_type spatial;
 render_mode cull_disabled;
 uniform bool fall = false;
+uniform bool plunge = false;
 global uniform float rorelse;
 global uniform vec3 spelare;
 global uniform vec2 vind;
@@ -38,6 +39,8 @@ void vertex() {
 		float drift = flight*flight*0.06;
 		VERTEX.y -= sign(p.x-120.0)*flight*(1.15+0.09*sin(13.0*p.z+t)) + vind.x*drift;
 		VERTEX.z += vind.y*drift;
+	} else if (plunge) {
+		VERTEX.xz += vind*0.06*(2.0*(330.12-p.y)/23.0);
 	} else {
 		float wave = sin(3.1*stream_phase+4.8*p.z-t*3.1)+0.4*sin(6.6*stream_phase-3.1*p.z-t*3.5);
 		float eye = length(p.xz-vec2(120.0,307.0));
@@ -62,11 +65,21 @@ void fragment() {
 		float flight = sqrt(2.0*max(0.0,330.12-p.y)/23.0);
 		vec2 q = vec2(flight-t,z+0.035*sin(8.0*flight-t));
 		float streak = 0.62*noise(q*vec2(4.0,7.0))+0.38*noise(q*vec2(11.0,23.0));
-		float spray = smoothstep(0.38,0.77,streak+0.13*flight);
+		float spray = smoothstep(0.38,0.77,streak+0.18*min(1.0,flight));
 		ALBEDO = mix(vec3(0.035,0.39,0.46),vec3(0.83,0.98,1.0),spray);
 		EMISSION = ALBEDO*0.15;
-		ALPHA = (0.32+0.61*spray)*smoothstep(286.0,318.0,p.y+streak*6.0)
+		ALPHA = (0.32+0.61*spray)
 			*(1.0-smoothstep(1.13,1.50,abs(z)-0.15*streak));
+	} else if (plunge) {
+		vec2 local = (UV-0.5)*9.0;
+		float grain = noise(local*4.8+vec2(t,-t));
+		float d = length(local*vec2(1.1,0.83))+0.32*(grain-0.5);
+		float ring = sin(d*12.0-t*5.1+grain);
+		float burst = 1.0-smoothstep(0.5,1.9,d);
+		float ripple = smoothstep(0.62,1.0,ring)*(1.0-smoothstep(1.5,3.45,d));
+		ALBEDO = mix(vec3(0.34,0.82,0.86),vec3(0.92,1.0,1.0),grain);
+		EMISSION = ALBEDO*0.17;
+		ALPHA = max(burst,ripple*0.55)*(0.42+0.58*grain);
 	} else {
 		float x = abs(p.x-120.0);
 		float near_detail = 1.0-smoothstep(13.0,39.0,distance(p,CAMERA_POSITION_WORLD));

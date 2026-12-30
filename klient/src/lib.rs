@@ -2,6 +2,7 @@
 mod ljud;
 mod gait;
 mod surface;
+mod soundings;
 mod foreshore;
 mod arbete;
 mod skargard;
@@ -91,6 +92,7 @@ pub struct Varldsvy {
     #[export] mark_mat: Option<Gd<Material>>, #[export] vatten_mat: Option<Gd<Material>>, #[export] gras_mat: Option<Gd<Material>>, #[export] figur_mat: Option<Gd<Material>>, #[export] moln_mat: Option<Gd<Material>>, #[export] ljus_mat: Option<Gd<Material>>, #[export] varning_mat: Option<Gd<Material>>, #[export] is_mat: Option<Gd<Material>>, #[export] gras_mesh: Option<Gd<ArrayMesh>>,
     /// 0 låg, 1 mellan, 2 hög
     #[export] kvalitet: i32,
+    #[export] reduced_motion: bool,
     #[export] sjal: i32,
     // "calling" is the original wire silhouette. A craft pack is local,
     // like the scarf. Neither of these fields records a pledge.
@@ -110,7 +112,7 @@ fn json_heltal(v: serde_json::Value) -> serde_json::Value { use serde_json::Valu
 #[godot_api]
 impl INode3D for Varldsvy {
     fn init(base: Base<Node3D>) -> Self {
-        Varldsvy { base, s: None, skyline: Default::default(), varld: Rc::new(Varld::ny()), fabrik: None, brickor: HashMap::new(), bestallda: HashMap::new(), removed: Default::default(), mark_mat: None, vatten_mat: None, spring_mat: None, gras_mat: None, figur_mat: None, moln_mat: None, ljus_mat: None, varning_mat: None, is_mat: None, gras_mesh: None, kvalitet: 1, sjal: 0, calling: -1, craft: -1, pibble_steg: None, rackvidd: 1700.0,
+        Varldsvy { base, s: None, skyline: Default::default(), varld: Rc::new(Varld::ny()), fabrik: None, brickor: HashMap::new(), bestallda: HashMap::new(), removed: Default::default(), mark_mat: None, vatten_mat: None, spring_mat: None, gras_mat: None, figur_mat: None, moln_mat: None, ljus_mat: None, varning_mat: None, is_mat: None, gras_mesh: None, kvalitet: 1, reduced_motion: false, sjal: 0, calling: -1, craft: -1, pibble_steg: None, rackvidd: 1700.0,
             grupper: HashMap::new(), obj_mesh: HashMap::new(), visade: HashMap::new(), moln: Moln::default(), partiklar: None, lampor: vec![], varning: None, faltyta: None, isyta: None, falt_sum: 0, rainfall: 0., cover: Default::default(), rumsrot: None, rumsmall: -1, vaggar: vec![], statiska: vec![],
             ack: 0.0, forra: START, nu: START, mjukfel: Vec3::ZERO, jag: Default::default(), sista_yaw: 0.0, hander: VarArray::new(), mer_json: GString::new(), varld_json: GString::new(), mer_ny: false, varld_ny: false, varld_forra: None, hjarna: None, tid: 0.0, steg_ljud: 0.0, antal_figurer: 0, sista_ind: Default::default(), forra_lage: Lage::Mark }
     }
@@ -219,6 +221,14 @@ impl Varldsvy {
             || karna::kropp::ground::sky_field(self.nu) { return false; }
         let cell = ((p.x / RUTA).floor() as i32, (p.z / RUTA).floor() as i32);
         s.falt.get(&cell) == Some(&Falt::Is)
+    }
+    #[func] fn river_signs(&self) -> Vector4 {
+        let Some(s) = &self.s else {return Vector4::ZERO};
+        if !matches!(s.rum,Rum::Varld) {return Vector4::ZERO;}
+        let Some((at,kind))=surface::river_signs(self.nu) else {return Vector4::ZERO};
+        let cell=((at.x/RUTA).floor() as i32,(at.z/RUTA).floor() as i32);
+        if matches!(s.falt.get(&cell),Some(Falt::Is|Falt::Kol)){return Vector4::ZERO;}
+        Vector4::new(at.x,at.y,at.z,kind as f32)
     }
     #[func] fn picnic_spots(&self) -> VarArray {
         [117, 133].into_iter().map(|i| v3(karna::uppdrag::oplats(i)).to_variant()).collect()
@@ -635,7 +645,7 @@ impl Varldsvy {
                 rot.add_child(&m);
             });
         }
-        if !k.vp.is_empty() { let mut m = MeshInstance3D::new_alloc(); m.set_mesh(&rita::yta(&k.vp, None, &k.vf, None)); m.set_material_override(self.vatten_mat.as_ref().unwrap()); m.set_cast_shadows_setting(godot::classes::geometry_instance_3d::ShadowCastingSetting::OFF); rot.add_child(&m); }
+        if !k.vp.is_empty() { let mut m = MeshInstance3D::new_alloc(); m.set_mesh(&rita::yta(&k.vp, None, &k.vf, None)); m.set_layer_mask(1 | if k.nyckel.0 { 1 << 15 } else { 1 << 13 }); m.set_material_override(self.vatten_mat.as_ref().unwrap()); m.set_cast_shadows_setting(godot::classes::geometry_instance_3d::ShadowCastingSetting::OFF); rot.add_child(&m); }
         if let (Some(gm), Some(mat)) = (&self.gras_mesh, &self.gras_mat) { for (n, g) in k.gras.iter().enumerate() {
             let g: Vec<_> = if self.kvalitet == 0 { g.iter().step_by(3).collect() } else { g.iter().collect() };
             if g.is_empty() { continue; }
@@ -1073,7 +1083,7 @@ impl Varldsvy {
             let bias = Vec3::Y * if pa_o { 0.06 } else { 0.02 };
             match v {
                 Falt::Is => { let e = bias; for i in surface::FACE { ip.push(k[i] + e); inn.push(Vec3::Y); ic.push([0.72, 0.9, 1.0, 1.0]); } for i in 0..4 { let j = (i + 1) % 4; if s.falt.get(&[(x, z - 1), (x + 1, z), (x, z + 1), (x - 1, z)][i]) == Some(&Falt::Is) { continue; } let n = [vec3(0.0, 0.0, -1.0), Vec3::X, Vec3::Z, vec3(-1.0, 0.0, 0.0)][i]; let l = Vec3::Y * 0.25; for q in [k[i] + e, k[i] - l, k[j] - l, k[i] + e, k[j] - l, k[j] + e] { ip.push(q); inn.push(n); ic.push([0.55, 0.8, 0.95, 1.0]); } } }
-                Falt::Kol | Falt::Blott | Falt::Eld => { let t = match v { Falt::Kol => 0.5, Falt::Eld => 0.6, _ => 0.3 }; for i in surface::FACE { p.push(k[i] + bias); c.push([[0.0, 1.0, 1.0, 0.0][i], [0.0, 0.0, 1.0, 1.0][i], 1.0, t]); } }
+                Falt::Kol | Falt::Blott | Falt::Eld => { let t = match v { Falt::Kol if karna::varld::thermal(mitt) == Some(karna::kemi::Mark::Lava) => 1.0, Falt::Kol => 0.5, Falt::Eld => 0.6, _ => 0.3 }; for i in surface::FACE { p.push(k[i] + bias); c.push([[0.0, 1.0, 1.0, 0.0][i], [0.0, 0.0, 1.0, 1.0][i], 1.0, t]); } }
                 _ => {}
             }
         }
@@ -1097,6 +1107,9 @@ impl Varldsvy {
                     }
                 }
                 Objekt::Glodlok => ljus.push((d, x.pos + Vec3::Y * 1.3, 0xffb84a, 14.0)), Objekt::Kristall => ljus.push((d + 12.0, x.pos + Vec3::Y, 0x7fc8f0, 8.0)), Objekt::Askvaxt => ljus.push((d + 14.0, x.pos + Vec3::Y * 1.8, 0xc08bff, 6.0)), Objekt::Andhal if a > 0.05 => vind.push((x.pos, 2.4 * x.s, 15.0 * a)), Objekt::Hydda => ljus.push((d + 20.0, x.pos + Vec3::Y * 1.8, 0xffcf80, 9.0)), _ => {} } }),
+        }
+        if let Some(groups) = &mut self.partiklar {
+            self.moln.river_cues(groups, p, kam, s, self.kvalitet == 0, self.reduced_motion);
         }
         if !i_rum && !under {
             for (vent, flow) in expanse::landings::steam(p, s.tid()) {
@@ -1315,7 +1328,7 @@ fn kartografi() -> VarDictionary {
                                 vector(expanse::sky::bearing(q)),vector(deep_axis)];
         let y = o_yta(q.x,q.y).expect("a sky landing for each outer survey stop");
         varray![name, Vector2::new(q.x,q.y), surface_floor(q.x,q.y), y, under_floor(q.x,q.y),
-                expanse::sky::SIGHTS[i], cave, &bearings, vector(expanse::sky::approach(q))].to_variant()
+                expanse::sky::SIGHTS[i], cave, &bearings, vector(expanse::sky::approach(q)), &soundings::stops(i,station)].to_variant()
     }).collect();
     let deep: VarArray = karna::varld::deep_sites().iter().map(|site| {
         varray![site.name, Vector2::new(site.landmark.x, site.landmark.z), site.landmark.y].to_variant()

@@ -28,6 +28,8 @@ Each pass covers all three layers of the playable world. Preserve existing journ
 
 **[2.3 Ground](STAGE2_GROUND.md) passed its gameplay checks on 30 December 2026** after the shoreline, slope, shelter and tool fixes. Keep the three-layer tests active during 2.4. Rendered crossings and an in-game listening pass remain open.
 
+**[2.4 Natural processes](STAGE2_WATER.md) passed its gameplay checks on 30 December 2026.** The continental drainage, ice, geothermal contacts, waterfall landings and layer surveys are in the client and host. Keep the stream corridors, dry banks, island approaches and vent clearances open during 2.5. The visual review and listening pass remain open.
+
 ## Stage 2 · A world to travel in
 
 A new traveller should be able to stay among the islands, trade or set off on foot without first completing a story. It should pay to recognise a wind, a workshop and the face of the person who works there.

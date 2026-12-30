@@ -12,6 +12,7 @@ var caption := Label.new()
 var sheet := preload("res://skript/survey_sheet.gd").new()
 var distant := false
 var walking := false
+var sounding := -1
 var focus := Vector2.ZERO
 var last_home := 0
 var last_layer := 0
@@ -103,6 +104,7 @@ func close() -> void:
 
 func jump(which: int, n: int) -> void:
 	distant = false
+	sounding = -1
 	walking = false
 	stratum = which
 	index = posmod(n, stops[stratum].size())
@@ -124,6 +126,7 @@ func select_point(q: Vector2, pin: int) -> void:
 
 func travel(which: int, n: int, free := false) -> void:
 	distant = true
+	sounding = -1
 	if free: walking = false
 	stratum = which
 	camera.cull_mask = 1 << (16 + stratum)
@@ -146,6 +149,8 @@ func travel(which: int, n: int, free := false) -> void:
 		focus = place[1]
 		y = place[2+stratum]
 		nameplate = "%s    /    %s    %d of %d" % [layers[stratum],place[[0,5,6][stratum]],index+1,sheet.pins.size()]
+	if not free and not sheet.pins[index][9][stratum].is_empty():
+		nameplate += "     " + Text.t("survey_river")
 	if walking:
 		var place: Array = sheet.pins[index]
 		var at: Vector2 = place[8] if stratum == 1 else focus
@@ -163,6 +168,30 @@ func travel(which: int, n: int, free := false) -> void:
 		camera.position.z -= signf(focus.y)*188.
 	camera.look_at(centre)
 	caption.text = "%s     X %.2f km    Z %.2f km\n%s\n%s" % [nameplate,focus.x/1000.,focus.y/1000.,Text.t("survey_move") + ("     " + Text.t("survey_stand") if index >= 0 else ""),Text.t("survey_jump")]
+
+# Use the terrain and water from just one layer. Keep the world pin so
+# Home and the vertical layer keys return to the original landing.
+func follow_water() -> void:
+	if not distant or index < 0: return
+	var pin: Array = sheet.pins[index]
+	var points: Array = pin[9][stratum]
+	if points.is_empty(): return
+	walking = false
+	sounding = (sounding + 1) % points.size()
+	var point: Array = points[sounding]
+	var target: Vector3 = point[1]
+	var title: String = pin[9][3] if stratum == 0 else pin[5 if stratum == 1 else 6]
+	var other: Vector3 = points[1 if sounding == 0 else 0][1]
+	var axis := (other - target) if sounding == 0 else (target - other)
+	axis.y = 0.
+	axis = axis.normalized()
+	var offset := Vector3(-axis.z, 0., axis.x) * 0.66 - axis * 0.75
+	var eye: Vector3 = target + offset * [37., 14., 18.][stratum]
+	eye.y = maxf(target.y + [18., 8., 10.][stratum], eye_height(Vector2(eye.x,eye.z)) + 4.)
+	camera.position = eye
+	camera.cull_mask = (1 << (16 + stratum)) | (1 << (13 + stratum))
+	camera.look_at(target)
+	caption.text = "%s    /    %s    /    %s    %d of %d     %s\n%s\n%s" % [layers[stratum],title,point[0],sounding+1,points.size(),Text.t("survey_river"),Text.t("survey_move"),Text.t("survey_jump")]
 
 func eye_height(q: Vector2) -> float:
 	if stratum == 2: return game.varld.cave_floor(q.x,q.y) + 1.65
@@ -204,6 +233,7 @@ func _input(e: InputEvent) -> void:
 				var delta := int(e.keycode==KEY_RIGHT)-int(e.keycode==KEY_LEFT)
 				if distant: travel(stratum,maxi(0,index)+delta,index<0 and delta==0)
 				else: jump(stratum,index+delta)
+			KEY_R: follow_water()
 			KEY_G:
 				if distant and index >= 0:
 					walking = not walking

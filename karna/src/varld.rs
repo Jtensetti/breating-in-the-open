@@ -35,7 +35,12 @@ pub mod strand;
 pub use ytter::cairnfall;
 mod underfold;
 pub use underfold::{inkwell, green_lid, buried_mill, silent_span};
-pub use inkwell::deep_water;
+pub fn deep_water(p: Vec3) -> Option<f32> {
+    if !ar_under(p.y) { return None; }
+    let q = vec2(p.x,p.z);
+    if q.abs().max_element() <= LOCAL_HALF { return inkwell::deep_water(p); }
+    expanse::deep::waters::sample(q).filter(|s| !s.lava).map(|s| s.level)
+}
 
 /// The old haul lanes use the same clearance as the timber and stone crews.
 pub fn home_haul(p: Vec2) -> bool {
@@ -363,6 +368,7 @@ fn surface(x: f32, z: f32, shaped: bool) -> f32 {
     h = lerp(h, 13.0, rf(r0, 90.0, GAP_R + 6.0));
     h = foundry::relief(p, h, vag);
     h = lerp(h, 10., mjuk(36., 6., wards::home_lane(p)));
+    if shaped { h = rivers::plunge::carve(p, h); }
     let kust = lerp(h, -16.0, rf(r0 + (brus(x * 0.01, z * 0.01) - 0.5) * 110.0, HEM_R - 60.0, HEM_R + 40.0));
     if r0 <= HEM_R - 90. { return kust; }
     lerp(kust, ytter::hojd(p, r0), mjuk(HEM_R - 90., HEM_R, r0))
@@ -376,7 +382,7 @@ fn under_base(x: f32, z: f32) -> f32 {
 }
 pub fn hojd_under(x: f32, z: f32) -> f32 {
     let p = vec2(x, z);
-    if p.abs().max_element() > LOCAL_HALF { return expanse::deep::height(p, expanse::reach::height(p)); }
+    if p.abs().max_element() > LOCAL_HALF { return expanse::underground(p); }
     let h = underfold::station_grade(p, underfold::grade(p, under_base(x, z)) + underfold::relief(p));
     let rim=lerp(inkwell::bed(p, h), UNDER + 70.0, mjuk(VARLD_R - 80.0, VARLD_R - 20.0, p.length()));
     expanse::deep::approach_grade(p,rim)
@@ -395,6 +401,21 @@ pub fn pragel(p: Vec2) -> [f32; 4] {
     if p.abs().max_element() > LOCAL_HALF { return [0.;4]; }
     if p.length_squared() > HEM_R*HEM_R { return ytter::pragel(p); }
     std::array::from_fn(|i| mjuk(430.0, 330.0, p.distance(REGION[i].mitt))) }
+
+/// Geothermal beds only. Position selects the layer. The caller checks
+/// actual contact so a glider above the vent receives no ground effect.
+pub fn thermal(p: Vec3) -> Option<Mark> {
+    let q = vec2(p.x,p.z);
+    if q.abs().max_element() <= LOCAL_HALF || p.y>150. { return None; }
+    if ar_under(p.y) {
+        let s=expanse::deep::waters::sample(q)?;
+        if !(s.lava || s.hot) || under_floor(p.x,p.z) >= s.level { return None; }
+        return Some(if s.lava {Mark::Lava} else {Mark::Vatten});
+    }
+    let s=expanse::reach::waters::sample(q)?;
+    if !(s.lava || s.hot) || surface_floor(p.x,p.z) >= s.level {return None;}
+    Some(if s.lava {Mark::Lava} else {Mark::Vatten})
+}
 
 pub fn mark_typ(x: f32, z: f32, h: f32, ny: f32) -> Mark {
     let p = vec2(x, z);
@@ -554,11 +575,22 @@ impl Varld {
         let p = vec2(x, z);
         let local = p.abs().max_element() <= LOCAL_HALF;
         let level = if under {
-            if !local { return bed; }
+            if !local {
+                let Some(s) = expanse::deep::waters::sample(p) else { return bed };
+                let floor=bit.hojd(u,v);
+                if floor < s.level {return if s.lava {Mark::Lava} else {Mark::Vatten};}
+                if !matches!(bed,Mark::Vatten|Mark::Lava) {return bed;}
+                return expanse::deep::ground(p,floor,self.normal(x,z,true).y).0;
+            }
             let Some(level) = inkwell::plane(p) else { return bed };
             level
         } else if local {
             rivers::sample(p).map_or(0., |s| s.level)
+        } else if let Some(s)=expanse::reach::waters::sample(p) {
+            let floor = bit.hojd(u,v);
+            if floor < s.level {return if s.lava {Mark::Lava} else {Mark::Vatten};}
+            if !matches!(bed,Mark::Vatten|Mark::Lava) {return bed;}
+            return mark_typ(x,z,floor,self.normal(x,z,false).y);
         } else { 0. };
         let floor = bit.hojd(u, v);
         if floor < level { return Mark::Vatten; }

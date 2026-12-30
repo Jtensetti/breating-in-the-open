@@ -45,7 +45,13 @@ impl Isle {
         // Gravel collects at the foot of the windward shoulder.
         // On the sheltered flank, spring-fed hummocks form only where
         // a low bench can actually hold the drifting fines.
+        let bank = if y > 0. {
+            self.run().and_then(|r| r.deposit(q, p.y, n.y))
+        } else {
+            None
+        };
         let ground = match self.exposure {
+            _ if let Some(material) = bank => material,
             _ if exposed => Mark::Sten,
             _ if n.y < 0.88 && scour > 0.13 => Mark::Grus,
             Exposure::Dry | Exposure::Soot if scour > 0.16 && streak.abs() < 0.065 => Mark::Mineral,

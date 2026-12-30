@@ -6,6 +6,7 @@ mod moten;
 mod riding;
 mod quays;
 mod ground;
+mod nature;
 use karna::mote::{Mote, Order, Nytt, SLAPPER};
 use crate::ipc::{Bas, Cell, Op};
 use crate::innehall::firebox;
@@ -285,8 +286,9 @@ impl Sim {
             let q = vec3((x as f32 + 0.5) * RUTA, p.y, (z as f32 + 0.5) * RUTA);
             if l.1 == 2 && o_hojd(q).is_none() { continue; }
             let stored = self.falt.get(&(l.0, l.1, x, z)).map(|f| f.f);
-            let (m, nu) = self.impact_surface(rum, if i == 0 && j == 0 { p } else { q }, stored, el);
-            if let Some(ny) = paverka_mark(m, nu, el) {
+            let at = if i == 0 && j == 0 { p } else { q };
+            let (m, nu) = self.impact_surface(rum, at, stored, el);
+            if let Some(ny) = nature::impact(rum, at, m, nu, el) {
                 // Credit belongs to the player whose tool changed the surface.
                 // Neither a passing wildfire nor steam from a hot spring counts.
                 match (el, nu, ny) {
@@ -321,7 +323,14 @@ impl Sim {
         // HashMap har ett annat frö eller fälten kom i omvänd nätordning.
         ut.sort_unstable_by_key(|(k, _, _)| *k);
         sprid.sort_unstable_by_key(|(k, _)| *k);
-        for (k, f, av) in ut { self.satt_falt((k.0, k.1), k.2, k.3, if f == Falt::Eld { Some((Falt::Kol, 40.0)) } else { None }, av); }
+        for (k, f, av) in ut {
+            let rest = match f {
+                Falt::Eld => Some((Falt::Kol, 40.)),
+                Falt::Anga => self.after_steam((k.0, k.1), k.2, k.3),
+                _ => None,
+            };
+            self.satt_falt((k.0, k.1), k.2, k.3, rest, av);
+        }
         // Elden sprids med vinden. Taket per process hindrar att en skogsbrand äter upp alla spelares tid.
         let manga = sprid.len() > 900;
         for (k, av) in sprid {
@@ -677,15 +686,7 @@ impl Sim {
 
     fn faltverkan(&mut self, e: &mut Varelse, s: &mut Sp, dt: f32) {
         let p = e.k.pos;
-        let l = faltlager(e.rum, p);
-        let k = ((p.x / RUTA).floor() as i32, (p.z / RUTA).floor() as i32);
-        let f = self.falt.get(&(l.0, l.1, k.0, k.1)).copied();
-        let (water, lava, contact) = self.med(e.rum, p, |o| {
-            let water = o.vatten(p);
-            let floor = o.mark(p).max(water);
-            (water, p.y - floor < 0.4 && o.marktyp(p) == Mark::Lava,
-                f.filter(|f| ground::reaches(o, p, floor, f.f)))
-        });
+        let (contact, lava) = self.exposure(e);
         if let Some(f) = contact {
             if f.f == Falt::Anga && s.nere <= 0.0 { e.hp = (e.hp + ANGA_LAKER * dt).min(e.maxhp); }
             if let Some(el) = falt_verkan(f.f) && s.nere <= 0.0 && !quays::sheltered(e.rum, p) {
@@ -694,8 +695,7 @@ impl Sim {
                 if far { paverka(&KOTT, &mut e.st, el, true); }
             }
         }
-        if lava && !matches!(f.map(|f| f.f), Some(Falt::Anga | Falt::Is)) && s.nere <= 0.0 { paverka(&KOTT, &mut e.st, El::Eld, true); e.hp -= 3.0; if e.hp <= 0.0 { e.hp = 0.0; self.fall(e, s, None); } }
-        if water > p.y + 0.05 { e.st.brand = 0.0; e.st.blot = 6.0; }
+        if lava && s.nere <= 0.0 { paverka(&KOTT, &mut e.st, El::Eld, true); e.hp -= 3.0; if e.hp <= 0.0 { e.hp = 0.0; self.fall(e, s, None); } }
     }
 
     fn slagtraff(&mut self, e: &mut Varelse, s: &mut Sp, eg: &Egenskaper, ind: &Indata) {
@@ -1058,23 +1058,19 @@ impl Sim {
         } }
     }
     fn falt_mot_mob(&mut self, e: &mut Varelse) {
-        let p = e.k.pos; let l = faltlager(e.rum, p);
-        let k = ((p.x / RUTA).floor() as i32, (p.z / RUTA).floor() as i32);
-        let f = self.falt.get(&(l.0, l.1, k.0, k.1)).copied();
-        let (water, contact) = self.med(e.rum, p, |o| {
-            let water = o.vatten(p);
-            (water, f.filter(|f| ground::reaches(o, p, o.mark(p).max(water), f.f)))
-        });
+        let (contact, lava) = self.exposure(e);
         if let Some(f) = contact {
             if f.f == Falt::Anga { e.hp = (e.hp + ANGA_LAKER * (10. * DT)).min(e.maxhp); }
             if let Some(el) = falt_verkan(f.f) {
                 self.eff.push(Effekt { mal: e.id, av: f.av.map_or(0, |a| a.id), part: f.av, sort: Sort::Spelare, skada: 0.0, tyngd: 0.0, el: Some(el), knuff: Vec3::ZERO, kraft: 0.0, knut: false, hopp: 9, lyft: false });
             }
         }
-        // A missing instance must never borrow water from the outdoor fallback.
-        if (e.rum == 0 || self.rum.contains_key(&e.rum)) && water > p.y + 0.05 {
-            e.st.brand = 0.;
-            e.st.blot = 6.;
+        if lava {
+            // Use the ordinary damage path for resistances, deaths and
+            // knockout rules. No traveller earns credit for standing nearby.
+            self.eff.push(Effekt { mal: e.id, av: 0, part: None, sort: Sort::Spelare,
+                skada: 0., tyngd: 0., el: Some(El::Eld), knuff: Vec3::ZERO,
+                kraft: 0., knut: false, hopp: 9, lyft: false });
         }
     }
 
@@ -1281,7 +1277,7 @@ impl Sim {
             (h - y).abs() <= 1. && inom_rackhall(o, mitt.with_y(y + 0.75), mal.with_y(h + 0.75))
         });
         if fri {
-            self.satt_falt(l, x, z, None, None);
+            self.satt_falt(l, x, z, self.after_steam(l, x, z), None);
             self.satt_falt(l, a, b, Some((Falt::Anga, (f.till - self.tid) as f32)), f.av);
             // This proof belongs to whoever steered the plume, even if a friend made it.
             if let Some(id) = player && l == (0, 0)

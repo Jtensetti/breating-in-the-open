@@ -112,6 +112,9 @@ pub fn hamta_material(o: &Omgivning, p: Vec3, sikte: Vec3) -> Option<(El, Option
         if (p.y - y).abs() > 1.35 { continue; }
         let r = ((q.x / RUTA).floor() as i32, (q.z / RUTA).floor() as i32);
         let f = (o.falt)(r.0, r.1);
+        // A quenched vent cannot supply fresh embers while the crust holds.
+        if matches!(f, Some(crate::kemi::Falt::Kol | crate::kemi::Falt::Anga))
+            && o.marktyp(q) == crate::kemi::Mark::Lava { continue; }
         let rest = f.and_then(falt_material);
         let Some(el) = rest.or_else(|| o.marktyp(q).material()) else { continue };
         if inom_rackhall(o, hand, q.with_y(y + 0.1)) { return Some((el, rest.map(|_| r))); }

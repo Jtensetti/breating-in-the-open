@@ -459,7 +459,10 @@ func _metall(c: Color, rough: float, metal: float) -> StandardMaterial3D:
 # Kite's End is the first 34 m island in OAR. Use the same 25 cross
 # sections for the gravel, the water sheet and both waterfall curtains.
 const BROOK_EYE := Vector3(120.0,330.12,307.0)
-const BROOK_DROP := 44.0
+# Still water levels in rivers::plunge. Extend the curtain a handspan
+# beneath either surface so the last row cannot expose daylight.
+func _pool_level(side: int) -> float:
+	return 11.3 if side < 0 else 13.5
 
 func _brook_lip(z: float) -> float:
 	var offset := z - 300.0
@@ -467,9 +470,10 @@ func _brook_lip(z: float) -> float:
 
 func _brook_mesh(side: int, bed := false) -> ArrayMesh:
 	var curtain := side != 0
+	var drop := BROOK_EYE.y - _pool_level(side) + 0.18
 	var plane := PlaneMesh.new()
-	plane.size = Vector2(BROOK_DROP if curtain else 2.0,3.0)
-	plane.subdivide_width = 63 if curtain else (0 if bed else 223)
+	plane.size = Vector2(drop if curtain else 2.0,3.0)
+	plane.subdivide_width = 127 if curtain else (0 if bed else 223)
 	plane.subdivide_depth = 23
 	var data := plane.get_mesh_arrays()
 	var points: PackedVector3Array = data[Mesh.ARRAY_VERTEX]
@@ -480,8 +484,8 @@ func _brook_mesh(side: int, bed := false) -> ArrayMesh:
 		if curtain:
 			# The local -Y axis points east after rotation. Space the rows
 			# evenly in flight time to resolve the curve at the crest.
-			var elapsed := 0.5 - v.x / BROOK_DROP
-			v.x = BROOK_DROP * (0.5 - elapsed * elapsed)
+			var elapsed := 0.5 - v.x / drop
+			v.x = drop * (0.5 - elapsed * elapsed)
 			v.y = side * (mid - lip)
 		else:
 			v.x *= lip - (0.025 if bed else 0.0)
@@ -499,9 +503,27 @@ func _vatten(side: int) -> void:
 	mat.shader = preload("res://skuggor/back.gdshader")
 	mat.set_shader_parameter("fall",side != 0)
 	if side != 0:
-		nod.position += Vector3(side * _brook_lip(BROOK_EYE.z),-BROOK_DROP * 0.5,0.0)
+		var level := _pool_level(side)
+		var drop := BROOK_EYE.y - level + 0.18
+		var lip := _brook_lip(BROOK_EYE.z)
+		nod.position += Vector3(side * lip,-drop * 0.5,0.0)
 		nod.rotation.z = PI/2
-		nod.extra_cull_margin = 5.0
+		nod.extra_cull_margin = 9.0
+		# Only the spreading foam is drawn here. Terrain tiles own the
+		# permanent pool, including its shore, depth and outgoing current.
+		var foam := MeshInstance3D.new()
+		var patch := PlaneMesh.new()
+		patch.size = Vector2(9.0,9.0)
+		foam.mesh = patch
+		var flight := sqrt(2.0 * (BROOK_EYE.y - level) / 23.0)
+		foam.position = Vector3(BROOK_EYE.x + side * (lip + 1.15 * flight),level + 0.07,BROOK_EYE.z)
+		var spray := ShaderMaterial.new()
+		spray.shader = mat.shader
+		spray.set_shader_parameter("plunge",true)
+		foam.material_override = spray
+		foam.extra_cull_margin = 2.0
+		foam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(foam)
 	nod.material_override = mat
 	nod.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(nod)

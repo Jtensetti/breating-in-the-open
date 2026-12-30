@@ -8,7 +8,7 @@ use glam::{Vec2, Vec3, Vec4, vec2, vec3, vec4};
 
 // Proportions of slate, salt, cinder and river silt, respectively. Warp
 // the divides along the same 3:4 strike as the large folds in deep::strata.
-fn beds(p: Vec2, chamber: Option<&Trail>) -> Vec4 {
+pub(super) fn beds(p: Vec2, chamber: Option<&Trail>) -> Vec4 {
     let a = p.dot(vec2(0.8, 0.6));
     let b = p.dot(vec2(-0.6, 0.8));
     let fault = 46000. * (brus(a / 31000., b / 14600.) - 0.5);
@@ -83,6 +83,9 @@ fn colour(rgb: Vec3) -> u32 {
 /// actual Underfold floor in metres. Damp seams support moss but do not
 /// introduce water, ice or heat without a corresponding simulation volume.
 pub fn ground(p: Vec2, h: f32, ny: f32) -> (Mark, u32) {
+    if let Some(bed) = super::waters::ground(p, h, ny) {
+        return bed;
+    }
     let home = mjuk(5700., 8100., p.length());
     let grains = brus(p.x * 0.03, p.y * 0.03);
     let station = trails()

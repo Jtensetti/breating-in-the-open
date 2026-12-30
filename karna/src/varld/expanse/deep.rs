@@ -6,6 +6,7 @@ mod substrate;
 mod trails;
 mod trunk;
 mod vistas;
+pub mod waters;
 pub use apron::{Apron, aprons};
 pub(in crate::varld) use apron::{approach_grade, approach_mark, cleared};
 pub use substrate::ground;
@@ -67,6 +68,10 @@ fn strata(p: Vec2) -> f32 {
 /// Broad terrain slopes in the opposite direction to the Reach. A river
 /// cutting a surface valley leaves a raised causeway directly beneath it.
 pub fn height(p: Vec2, ground: f32) -> f32 {
+    waters::carve(p, dry_height(p, ground))
+}
+
+fn dry_height(p: Vec2, ground: f32) -> f32 {
     let edge = p.abs().max_element();
     let radius = p.length();
     if radius <= 5700. || edge >= HALF_WORLD - 500. {

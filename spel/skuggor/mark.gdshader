@@ -1,6 +1,8 @@
 shader_type spatial;
 #include "ljus.gdshaderinc"
 varying vec3 varld;
+global uniform float rorelse;
+varying vec3 molten;
 uniform vec4 pour_frame = vec4(0.0);
 uniform float pour_length = 0.0;
 // Rock, fine soils and loose grit develop a surface film at different rates.
@@ -20,6 +22,16 @@ vec3 angsfarg(float f) {
 // the pour. Affine coordinates stay continuous across tile and LOD seams.
 void vertex() {
 	varld = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	// Decode the angle on the vertex, so east and just south of east
+	// interpolate across the wrap as vectors rather than opposing bearings.
+	molten = vec3(0.0);
+	if (COLOR.a > 0.0 && COLOR.a < 1.0 && varld.y < 150.0
+			&& max(abs(varld.x), abs(varld.z)) > 4000.0) {
+		float code = floor(COLOR.a * 255.0 + 0.5);
+		float angle = (code - 1.0) * TAU / 240.0;
+		molten = vec3(vec2(cos(angle), sin(angle)) * step(code, 240.0), 1.0);
+		COLOR.a = 1.0;
+	}
 	vec2 offset_m = varld.xz - pour_frame.xy;
 	pour_m = vec2(dot(offset_m, pour_frame.zw), dot(offset_m, vec2(-pour_frame.w, pour_frame.z)));
 }
@@ -115,6 +127,15 @@ float ground_detail(inout vec3 earth, vec2 bed, float fine, float broad,
     return min(gloss * near_weight, 0.94);
 }
 
+// Stretch a moving hot seam along the current. Reset its displacement in
+// two overlapping passes to avoid shearing the texture around bends.
+float ribbon(vec2 p, vec2 flow, float cycle) {
+	vec2 q = p - flow * (cycle * 3.6);
+	float core = brus(q);
+	float edge = brus(q - flow * 0.54) + brus(q + flow * 0.54);
+	return smoothstep(0.46, 0.75, core * 0.5 + edge * 0.25);
+}
+
 void fragment() {
 	float d = length(varld - CAMERA_POSITION_WORLD);
 	float nara = 1.0 - smoothstep(25.0, 110.0, d);
@@ -171,7 +192,17 @@ void fragment() {
 	}
 	ALBEDO = lin(f);
 	float glod = COLOR.a;
-	if (glod > 0.0) {
+	if (molten.z > 0.0) {
+		// Lower motion settings hold the molten pattern still.
+		vec2 flow = molten.xy / max(molten.z, 0.001);
+		float cycle = fract(TIME * 0.125 * step(0.5, rorelse));
+		vec2 p = varld.xz * 1.3;
+		float line = mix(ribbon(p, flow, cycle), ribbon(p, flow, fract(cycle + 0.5)),
+				abs(2.0 * cycle - 1.0));
+		float seam = mix(stor, line, nara);
+		ALBEDO *= 1.0 - 0.55 * glod * (1.0 - seam);
+		EMISSION = glod * lin(mix(vec3(0.46, 0.07, 0.015), vec3(1.0, 0.68, 0.17), seam)) * 1.6;
+	} else if (glod > 0.0) {
 		float puls = 0.75 + 0.25 * sin(TIME * 0.9 + varld.x * 0.4 + brus(varld.xz * 0.5) * 6.0);
 		EMISSION = glod * lin(mix(vec3(0.35, 0.07, 0.03), vec3(1.0, 0.5, 0.1), smoothstep(0.35, 0.7, brus(varld.xz * 0.7 + TIME * 0.12)))) * 1.5 * puls;
 	}

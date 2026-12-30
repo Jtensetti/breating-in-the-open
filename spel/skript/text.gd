@@ -266,6 +266,7 @@ const T := {
 	"calling_lead_14": "Test a strap on a ride or an updraught.",
 	"origin": "Starting point",
 	"survey": "Terrain  ·  F8",
+	"survey_river": "R  Follow water",
 	"survey_stand": "G  Eye level",
 	"survey_walk": "WASD  Walk     Mouse  Look     Shift  Run     G  Fly     C  Terrain colours",
 	"survey_move": "WASD  Fly     Mouse  Look     Q / E  Down / Up     Shift / Ctrl  Speed     C  Terrain colours",
@@ -858,6 +859,13 @@ func plats(tb: Dictionary, p: Vector3, region: int, zon: int, mall: int) -> Arra
 		for pin in tb.get("atlas",{}).get("far_places",[]):
 			if q.distance_squared_to(pin[1]) <= 180.*180.:
 				return [pin[[0,5,6][layer]],title,status]
+		if layer == 0:
+			for pin in tb.get("atlas",{}).get("far_places",[]):
+				if pin.size() < 10 or q.distance_squared_to(pin[1]) > 2200.*2200.: continue
+				for spot in pin[9][0]:
+					var at: Vector3 = spot[1]
+					if q.distance_squared_to(Vector2(at.x,at.z)) <= 100.*100.:
+						return [pin[9][3],pin[0],status]
 		return [title,"",status]
 	if p.y < -340.0:
 		if zon == 0:

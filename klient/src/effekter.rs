@@ -1,4 +1,5 @@
 //! Eld, ånga, stänk, frost, gnistor och vind. En enda partikelpöl, ritad i två anrop.
+mod river;
 use karna::brus::Slump;
 use karna::kemi::El;
 use karna::{Vec3, vec3};
@@ -11,8 +12,8 @@ struct Bana {
     id: Kast,
     pos: Vec3, vel: Vec3, el: El, kraft: f32, kvar: f32, ack: f32,
 }
-pub struct Moln { banor: Vec<Bana>, avslutade: std::collections::VecDeque<(Kast, f32)>, pub p: Vec<P>, pub s: Slump, pub tak: usize }
-impl Default for Moln { fn default() -> Self { Moln { banor: vec![], avslutade: Default::default(), p: vec![], s: Slump(3), tak: 3500 } } }
+pub struct Moln { river: river::Cache, banor: Vec<Bana>, avslutade: std::collections::VecDeque<(Kast, f32)>, pub p: Vec<P>, pub s: Slump, pub tak: usize }
+impl Default for Moln { fn default() -> Self { Moln { river: Default::default(), banor: vec![], avslutade: Default::default(), p: vec![], s: Slump(3), tak: 3500 } } }
 fn c(h: u32, a: f32) -> [f32; 4] { let f = crate::bygg::rgb(h); [f[0], f[1], f[2], a] }
 pub fn elfarg(e: El) -> u32 { match e { El::Luft => 0xe8fff8, El::Eld => 0xff8a2a, El::Vatten => 0x4fb8e8, El::Kold => 0xbfeeff, El::Blixt => 0xc89aff } }
 // Separate around the pot, then curl back into the steady column above it.

@@ -122,7 +122,11 @@ impl Omgivning<'_> {
             Rum::Varld if crate::back::i_backen(p) => 330.12,
             Rum::Varld if ar_under(p.y) => deep_water(p).unwrap_or(-1e6),
             Rum::Varld if p.y > 150. && !distant(p) => spring_water(p).unwrap_or(-1e6),
+            Rum::Varld if p.y > 150. => expanse::sky::water(p).map_or(-1e6, |w| w.0),
             Rum::Varld if p.y > 120. && o_hojd(p).is_some() => -1e6,
+            Rum::Varld if distant(p) && let Some(s)=expanse::reach::waters::sample(vec2(p.x,p.z)) => {
+                if s.lava {-1e6} else {s.level}
+            }
             Rum::Varld if let Some(s) = rivers::sample(vec2(p.x, p.z)) => s.level,
             Rum::Varld if p.y > 60. || (self.varld.gap_oppet.get() && vec2(p.x, p.z).length() < GAP_R) => -1e6,
             Rum::Varld => 0.,

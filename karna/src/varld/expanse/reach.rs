@@ -3,6 +3,7 @@
 //! and the long axes of the ranges use kilometres.
 
 mod ground;
+pub mod waters;
 use crate::brus::{brus, lerp, mjuk};
 use crate::varld::HALF_WORLD;
 use glam::{Vec2, vec2};
@@ -208,6 +209,11 @@ fn landmark(p: Vec2, h: f32, teeth: f32, surf: f32) -> f32 {
 }
 
 pub fn height(p: Vec2) -> f32 {
+    waters::carve(p,dry_height(p))
+}
+
+// The Underfold keeps this datum when a new channel cuts the surface.
+pub(super) fn dry_height(p: Vec2) -> f32 {
     super::landings::grade(p, super::prospect::shape(p, bedrock(p)))
 }
 

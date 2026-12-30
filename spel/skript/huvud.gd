@@ -18,6 +18,7 @@ var wards := preload("res://skript/wards.gd").new()
 var yards := preload("res://skript/yards.gd").new()
 var yard_family := preload("res://skript/yard_family.gd").new()
 var river_shoal := preload("res://skript/river_shoal.gd").new()
+var _water_sound := 0.0
 var waterline := preload("res://skript/waterline.gd").new()
 var orange_line := preload("res://skript/orange_line.gd").new()
 var sodra := preload("res://skript/sodra.gd").new()
@@ -380,6 +381,11 @@ func _process(dt: float) -> void:
 		mill_wind = varld.vind_vid(wind_sails.anchor)
 	wind_sails.step(dt, outdoors, p, mill_wind, still)
 	shade.step(dt, outdoors, p, vind, still, signals.has(float(shade.JOB)))
+	varld.reduced_motion = still
+	_water_sound -= dt
+	if _water_sound <= 0.0:
+		_water_sound = 0.2
+		Ljud.river_signs(varld.river_signs() if outdoors else Vector4.ZERO)
 	waterline.step(dt, outdoors, p, still, signals.has(float(waterline.JOB)), varld.tid(), varld.river_ice)
 	var pace: Vector3 = forut.get("fart", Vector3.ZERO)
 	river_shoal.step(dt, outdoors, p, still, pace.length(), tid)

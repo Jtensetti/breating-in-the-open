@@ -9,6 +9,7 @@ use std::sync::mpsc::{Receiver, Sender, channel};
 use std::sync::{Arc, Mutex};
 
 mod strandline;
+mod underwater;
 pub const RUTA: f32 = 128.0;
 pub type Nyckel = (bool, i32, i32);
 #[derive(Clone, Copy)]
@@ -100,6 +101,7 @@ fn crew_wear(p: Vec2) -> f32 {
 // A 16 m cell can straddle both banks. Keep an intermediate grid along
 // the channel, without raising the detail of the entire coastal shelf.
 fn crosses_river(origin: Vec2) -> bool {
+    if rivers::plunge::near_tile(origin, RUTA) { return true; }
     let end = origin + Vec2::splat(RUTA);
     rivers::all().iter().any(|river| {
         if origin.cmpgt(river.high).any() || end.cmplt(river.low).any() {
@@ -114,7 +116,8 @@ fn crosses_river(origin: Vec2) -> bool {
     })
 }
 
-fn surface_water(tile: &mut Klar, n: usize, channel: bool, ground: &[Mark]) {
+fn surface_water(tile: &mut Klar, n: usize, channel: bool, far: bool, ground: &[Mark]) {
+    use expanse::reach::waters;
     let stride = if !channel && tile.lod == 0 { 2 } else { 1 };
     let row = n + 1;
     // Sample each drawn corner once, including dry banks. Dropping a dry
@@ -130,19 +133,31 @@ fn surface_water(tile: &mut Klar, n: usize, channel: bool, ground: &[Mark]) {
             let quad = corners.map(|k| {
                 let bed = tile.p[k];
                 let stream = if channel {
-                    *cached[k].get_or_insert_with(|| rivers::sample(vec2(bed.x, bed.z)))
+                    *cached[k].get_or_insert_with(|| {
+                        let at = vec2(bed.x, bed.z);
+                        if !far {
+                            return rivers::sample(at).map(|s| (s.level, 0.5, s.current));
+                        }
+                        let s = waters::sample(at).filter(|s| !s.lava)?;
+                        let kind = if s.hot { 0.68 } else if s.marsh { 0.36 }
+                            else if s.cascade > 0. { 0.60 } else { 0.5 };
+                        Some((s.level, kind, s.current))
+                    })
                 } else {
                     None
                 };
-                if let Some(s) = stream {
-                    // R depth, G water type (sea 0, river 1/2, caverns 1),
-                    // BA signed X/Z metres per second in normalised colour.
-                    let flow = s.current * 0.25 + Vec2::splat(0.5);
-                    let depth = ((s.level - bed.y) / 7.).clamp(0., 1.);
-                    (bed.with_y(s.level), [depth, 0.5, flow.x, flow.y])
-                } else {
-                    (bed.with_y(0.), [(-bed.y / 7.).clamp(0., 1.), 0., 0., 1.])
-                }
+                // R is depth, G identifies the water, BA carry signed X/Z m/s.
+                let at = vec2(bed.x, bed.z);
+                let (level, kind, velocity) = stream.unwrap_or_else(|| {
+                    if at.length_squared() <= 6100. * 6100. {
+                        (0., 0., Vec2::ZERO)
+                    } else {
+                        (0., 0.125, waters::sea_current(at) * mjuk(1.,8.,-bed.y))
+                    }
+                });
+                let flow = velocity * 0.25 + Vec2::splat(0.5);
+                let depth = ((level - bed.y) / 7.).clamp(0., 1.);
+                (bed.with_y(level), [depth, kind, flow.x, flow.y])
             });
             for t in [0, 1, 2, 3, 2, 1] {
                 tile.vp.push(quad[t].0);
@@ -152,10 +167,32 @@ fn surface_water(tile: &mut Klar, n: usize, channel: bool, ground: &[Mark]) {
     }
 }
 
+// Only lava owns colour alpha. Preserve the survey RGB, rock UV and road
+// UV2. Bytes 1..=240 encode the downhill bearing, 254 is a still pool.
+// mark.gdshader restores the glow at each vertex before interpolation.
+fn molten_alpha(p: Vec2, under: bool) -> f32 {
+    let heading = if under {
+        expanse::deep::waters::sample(p)
+            .filter(|s| s.lava)
+            .and_then(|s| s.current.try_normalize())
+    } else {
+        use expanse::reach::waters::{Head, nearest};
+        nearest(p).and_then(|(run, t, _)| {
+            if run.head != Head::Fissure || t >= 0.97 { return None; }
+            (run.at((t+0.005).min(1.)) - run.at((t-0.005).max(0.))).try_normalize()
+        })
+    };
+    let Some(axis) = heading else { return 254. / 255. };
+    let turns = axis.to_angle() / std::f32::consts::TAU;
+    (1. + (turns * 240.).round().rem_euclid(240.)) / 255.
+}
+
 fn bygg(o: Order, varld: &Varld) -> Klar {
     let (under, tx, tz) = o.nyckel;
     let (ox, oz) = (tx as f32 * RUTA, tz as f32 * RUTA);
-    let channel = !under && crosses_river(vec2(ox, oz));
+    let deep_channel = under && expanse::deep::waters::near_tile(vec2(ox,oz),RUTA);
+    let far_channel = !under && expanse::reach::waters::near_tile(vec2(ox,oz),RUTA);
+    let channel = !under && (far_channel || crosses_river(vec2(ox, oz)));
     let steg = [2.0f32, 8.0, 16.0][o.lod as usize];
     // Keep both the roof and the bends into the pass on the collision
     // lattice. A coarse tile can otherwise seal the exit beyond the roof.
@@ -172,7 +209,7 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
     });
     let harbour = !under && expanse::landings::near_tile(vec2(ox, oz), RUTA);
     let pass = !under && expanse::prospect::near_tile(vec2(ox,oz), RUTA);
-    let steg = if cut || harbour || pass { 2. } else if channel || shoulder { steg.min(4.) } else { steg };
+    let steg = if cut || harbour || pass || deep_channel || far_channel { 2. } else if channel || shoulder { steg.min(4.) } else { steg };
     // A single-file inspection path can disappear between two 8 m vertices.
     // Keep only the tiles touching an underground bypass on the collision grid.
     let gallery = if under {
@@ -277,6 +314,7 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
                 *channel = lerp(*channel, earth, wear * 0.78);
             }
         }
+        if far && m == Mark::Lava { f[3] = molten_alpha(p, under); }
         r.p.push(vec3(x, y, z)); r.n.push(no); r.f.push(f);
     } }
     for j in 0..n { for i in 0..n {
@@ -303,7 +341,8 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
             r.ix.extend([a, a + 1, a + 2, a + 2, a + 1, a + 3, a, a + 2, a + 1, a + 2, a + 3, a + 1]);
         }
     }
-    if !under { surface_water(&mut r, n, channel, &marker); }
+    if deep_channel { underwater::draw(&mut r,n); }
+    if !under { surface_water(&mut r, n, channel, far_channel, &marker); }
     // Use the rendered ground triangles themselves to decide which cells
     // need water. Their dry edges hide the plane without a separate bank mesh.
     if under && vec2(ox + RUTA/2., oz + RUTA/2.).distance(inkwell::position(51.,5.)) < RUTA * 0.71 + 54. {
@@ -474,7 +513,9 @@ pub fn ytterkarta(n: usize) -> Vec<u8> {
             let h = hojder[k];
             let ground = mark_typ(p.x,p.y,h,normal.y);
             let mut ton = if ground == Mark::Vatten {
-                let level = rivers::sample(p).map_or(0., |s| s.level);
+                let level = if p.abs().max_element() > LOCAL_HALF {
+                    expanse::reach::waters::sample(p).map_or(0., |s| s.level)
+                } else { rivers::sample(p).map_or(0., |s| s.level) };
                 let v = ((level-h)/14.).min(1.);
                 [lerp(0.35,0.08,v),lerp(0.68,0.23,v),lerp(0.74,0.34,v),0.]
             } else {
@@ -496,6 +537,77 @@ pub fn ytterkarta(n: usize) -> Vec<u8> {
 #[cfg(test)]
 mod yttre_prov {
     use super::*;
+
+    #[test]
+    fn molten_bearings_follow_both_fissures_after_byte_packing() {
+        let world = Varld::ny();
+        let lower = expanse::deep::waters::courses().iter().find(|r| r.lava).unwrap();
+        let upper = expanse::reach::waters::runs().iter()
+            .find(|r| r.head == expanse::reach::waters::Head::Fissure).unwrap();
+        for under in [false, true] {
+            let at = |t| if under { lower.at(t) } else { upper.at(t) };
+            for t in [0.26, 0.5, 0.62] {
+                let p = at(t);
+                let heading = (at(t + 0.01) - at(t - 0.01)).normalize();
+                let b = (p / RUTA).floor().as_ivec2();
+                let tile = bygg(Order { nyckel: (under, b.x, b.y), lod: 1 }, &world);
+                let mut count = 0;
+                for ((v, tint), material) in tile.p.iter().zip(&tile.f).zip(&tile.ground) {
+                    if *material != Mark::Lava {
+                        assert_eq!(tint[3], 0.);
+                    } else if vec2(v.x,v.z).distance(p) <= 3. {
+                        let code = (255. * tint[3]).round();
+                        assert!((1. ..=240.).contains(&code));
+                        let angle = (code - 1.) * std::f32::consts::TAU / 240.;
+                        assert!(Vec2::from_angle(angle).dot(heading) > 0.99);
+                        count += 1;
+                    }
+                }
+                assert!(count > 0);
+            }
+            assert_eq!(molten_alpha(at(1.), under), 254. / 255.);
+        }
+    }
+
+    #[test]
+    fn runoff_matches_collision_and_flow_at_every_detail() {
+        use expanse::reach::waters;
+        let world = Varld::ny();
+        let env = karna::kropp::Omgivning {
+            varld: &world, rum: &karna::instans::Rum::Varld, tid: 0.,
+            extra: &[], falt: &|_, _| None, borta: &|_| false,
+        };
+        let fall = waters::runs().iter().position(|r| r.has_fall()).unwrap();
+        for (i,t) in [(0,0.28),(2,0.),(10,0.99),(15,0.96),(20,0.42),(fall,0.54)] {
+            let at = waters::runs()[i].at(t);
+            let block = (at / RUTA).floor().as_ivec2();
+            let nyckel = (false, block.x, block.y);
+            let mut reference = None;
+            for lod in 0..=2 {
+                let tile = bygg(Order {nyckel, lod}, &world);
+                assert_eq!(tile.vp.len(),tile.vf.len());
+                let mut visible = false;
+                for (&v,c) in tile.vp.iter().zip(&tile.vf) {
+                    if c[0] <= 0. {continue;}
+                    let q=vec2(v.x,v.z);
+                    assert_eq!(v.y,env.vatten(v));
+                    if q.distance(at) > 5. {continue;}
+                    let s=waters::sample(q).unwrap();
+                    assert!(!s.lava);
+                    let flow = vec2(c[2], c[3])*4.-Vec2::splat(2.);
+                    assert!(flow.distance(s.current)<0.001);
+                    assert_eq!(world.mark(v.x,v.z,false),Mark::Vatten);
+                    assert!(v.y>world.hojd(v.x,v.z,false));
+                    visible=true;
+                }
+                if i==20 {
+                    assert!(tile.ground.contains(&Mark::Lava));
+                    assert!(!visible);
+                } else { assert!(visible, "missing water at {at:?} LOD {lod}"); }
+                assert_eq!(*reference.get_or_insert(tile.vp.len()),tile.vp.len());
+            }
+        }
+    }
 
     #[test]
     fn shuttle_beck_matches_swimming_height_and_flow_across_both_banks() {
