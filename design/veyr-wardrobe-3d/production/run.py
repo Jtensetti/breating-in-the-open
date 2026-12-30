@@ -49,6 +49,7 @@ def validate(ids,records):
     for report_stem, script, prefix, label, expected_ids in [
             ('wing','check_wings','WING ','Wing membrane and GLB alpha',{'311','321','331','341'}),
             ('birdfolk','check_birdfolk','BIRD ','Birdfolk rest-pose',{'611','621','631','641'}),
+            ('guardian','check_guardians','GROVE ','Forest guardian clearance',{'911','921','931','941'}),
             ('bearfolk','check_bearfolk','BEAR ','Bearfolk garment and rigid bell',{'811','821','831','841'}),
             ('foxfolk','check_foxfolk','FOX ','Foxfolk garment and rigid ear',{'711','721','731','741'})]:
         reports={item['id']:item for item in read(HERE/(report_stem+'-checks.json'))}
@@ -114,7 +115,7 @@ def main():
     if command!='verify':return
     lines=['# Production register','',
            f'**{len(bases)} of {len(PLATE)}** base models verified · **{totals["engine"]}** passed all motion and engine checks',
-           '', '[Procedure](README.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)','',
+           '', '[Procedure](README.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)','',
            '| Faction | Verified bases | Total plates | Finished |','| --- | ---: | ---: | ---: |']
     for f in ('Skeld Watch','Stormkin','Hearthbound','Merefolk'):
         keys=[p['id'] for p in PLATES if p['faction']==f]

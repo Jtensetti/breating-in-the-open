@@ -1,24 +1,28 @@
 # Production register
 
-**44 of 213** base models verified · **0** passed all motion and engine checks
+**48 of 213** base models verified · **0** passed all motion and engine checks
 
-[Procedure](README.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
+[Procedure](README.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
 
 | Faction | Verified bases | Total plates | Finished |
 | --- | ---: | ---: | ---: |
-| Skeld Watch | 11 | 56 | 0 |
-| Stormkin | 11 | 51 | 0 |
-| Hearthbound | 11 | 53 | 0 |
-| Merefolk | 11 | 53 | 0 |
+| Skeld Watch | 12 | 56 | 0 |
+| Stormkin | 12 | 51 | 0 |
+| Hearthbound | 12 | 53 | 0 |
+| Merefolk | 12 | 53 | 0 |
 
 ## Next group
 
-[911 · The Northern Fire Lookout](../../veyr-wardrobe/plates/911.md) · [921 · The Guardian at the Spring](../../veyr-wardrobe/plates/921.md) · [931 · The Seed Bearer](../../veyr-wardrobe/plates/931.md) · [941 · Guardian at the Water’s Edge](../../veyr-wardrobe/plates/941.md)
+[112 · Bathing at Hushfell](../../veyr-wardrobe/plates/112.md) · [122 · The Winter Migration](../../veyr-wardrobe/plates/122.md) · [132 · The Malt Carrier](../../veyr-wardrobe/plates/132.md) · [212 · A Break by the Cableway](../../veyr-wardrobe/plates/212.md)
 
 ## Verified models
 
 | Design | People | Faction | Files | Triangles | Finished stages |
 | --- | --- | --- | --- | ---: | --- |
+| [941 · Guardian at the Water’s Edge](../../veyr-wardrobe/plates/941.md) | Hornfolk | Merefolk | [Blender](../blend/941.blend) · [GLB](../glb/941.glb) · [Views](../renders/941.png) | 264,902 | Base only |
+| [931 · The Seed Bearer](../../veyr-wardrobe/plates/931.md) | Hornfolk | Hearthbound | [Blender](../blend/931.blend) · [GLB](../glb/931.glb) · [Views](../renders/931.png) | 157,666 | Base only |
+| [921 · The Guardian at the Spring](../../veyr-wardrobe/plates/921.md) | Hornfolk | Stormkin | [Blender](../blend/921.blend) · [GLB](../glb/921.glb) · [Views](../renders/921.png) | 153,892 | Base only |
+| [911 · The Northern Fire Lookout](../../veyr-wardrobe/plates/911.md) | Hornfolk | Skeld Watch | [Blender](../blend/911.blend) · [GLB](../glb/911.glb) · [Views](../renders/911.png) | 155,326 | Base only |
 | [841 · Envoy of the Bellfounders](../../veyr-wardrobe/plates/841.md) | Bearfolk | Merefolk | [Blender](../blend/841.blend) · [GLB](../glb/841.glb) · [Views](../renders/841.png) | 133,412 | Base only |
 | [831 · The Baker of Old Kettle](../../veyr-wardrobe/plates/831.md) | Bearfolk | Hearthbound | [Blender](../blend/831.blend) · [GLB](../glb/831.glb) · [Views](../renders/831.png) | 145,268 | Base only |
 | [821 · The Well Keeper of Oruun](../../veyr-wardrobe/plates/821.md) | Bearfolk | Stormkin | [Blender](../blend/821.blend) · [GLB](../glb/821.glb) · [Views](../renders/821.png) | 157,746 | Base only |
