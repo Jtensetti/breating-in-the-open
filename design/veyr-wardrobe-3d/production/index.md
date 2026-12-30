@@ -1,24 +1,28 @@
 # Production register
 
-**68 of 213** base models verified · **0** passed all motion and engine checks
+**72 of 213** base models verified · **0** passed all motion and engine checks
 
 [Procedure](README.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [From the stable to the shaft](stable-to-shaft.md) · [Winter and water](winter-and-water.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
 
 | Faction | Verified bases | Total plates | Finished |
 | --- | ---: | ---: | ---: |
-| Skeld Watch | 18 | 56 | 0 |
-| Stormkin | 17 | 51 | 0 |
-| Hearthbound | 17 | 53 | 0 |
-| Merefolk | 16 | 53 | 0 |
+| Skeld Watch | 19 | 56 | 0 |
+| Stormkin | 18 | 51 | 0 |
+| Hearthbound | 18 | 53 | 0 |
+| Merefolk | 17 | 53 | 0 |
 
 ## Next group
 
-[622 · The Winter Migration](../../veyr-wardrobe/plates/622.md) · [632 · The Bell Founder](../../veyr-wardrobe/plates/632.md) · [642 · The Bell Singer](../../veyr-wardrobe/plates/642.md) · [712 · The Cliff Climber](../../veyr-wardrobe/plates/712.md)
+[622 · The Winter Migration](../../veyr-wardrobe/plates/622.md) · [632 · The Bell Founder](../../veyr-wardrobe/plates/632.md) · [642 · The Bell Singer](../../veyr-wardrobe/plates/642.md) · [812 · The Guide in the Spruce Forest](../../veyr-wardrobe/plates/812.md)
 
 ## Verified models
 
 | Design | People | Faction | Files | Triangles | Finished stages |
 | --- | --- | --- | --- | ---: | --- |
+| [742 · Cutting Reeds at the Waterline](../../veyr-wardrobe/plates/742.md) | Foxfolk | Merefolk | [Blender](../blend/742.blend) · [GLB](../glb/742.glb) · [Views](../renders/742.png) | 15,942 | Base only |
+| [732 · The Potter](../../veyr-wardrobe/plates/732.md) | Foxfolk | Hearthbound | [Blender](../blend/732.blend) · [GLB](../glb/732.glb) · [Views](../renders/732.png) | 15,974 | Base only |
+| [722 · The Winter Herdsman](../../veyr-wardrobe/plates/722.md) | Foxfolk | Stormkin | [Blender](../blend/722.blend) · [GLB](../glb/722.glb) · [Views](../renders/722.png) | 17,522 | Base only |
+| [712 · The Cliff Climber](../../veyr-wardrobe/plates/712.md) | Foxfolk | Skeld Watch | [Blender](../blend/712.blend) · [GLB](../glb/712.glb) · [Views](../renders/712.png) | 17,206 | Base only |
 | [612 · The Shaft Guard](../../veyr-wardrobe/plates/612.md) | Birdfolk | Skeld Watch | [Blender](../blend/612.blend) · [GLB](../glb/612.glb) · [Views](../renders/612.png) | 190,644 | Base only |
 | [542 · The City Interpreter](../../veyr-wardrobe/plates/542.md) | Hornfolk | Merefolk | [Blender](../blend/542.blend) · [GLB](../glb/542.glb) · [Views](../renders/542.png) | 158,472 | Base only |
 | [532 · At the Forge](../../veyr-wardrobe/plates/532.md) | Hornfolk | Hearthbound | [Blender](../blend/532.blend) · [GLB](../glb/532.glb) · [Views](../renders/532.png) | 156,720 | Base only |

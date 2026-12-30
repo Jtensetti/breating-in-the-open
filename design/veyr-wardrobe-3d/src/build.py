@@ -20,6 +20,10 @@ def model(code):
     group=bpy.data.collections.new(name)
     bpy.context.scene.collection.children.link(group)
     parts=form.finish(group)
+    compact = code in {"113","123","133","143","712","722","732","742","812","822","832","842"}
+    if compact:
+        from surface import prepare
+        prepare(parts)
     root=bpy.data.objects.new(code,None)
     root.empty_display_size=.08
     root['plate']=code
@@ -62,7 +66,11 @@ def setup(width,height,span,z,tilt=.075,samples=6):
     scene.cycles.adaptive_threshold=.025
     scene.cycles.filter_width=1.95
     scene.cycles.use_light_tree=False
-    if samples>=16:
+    if samples>=16 and bpy.app.version >= (5,0,0):
+        # Blender 5 replaced the scene compositor. Denoise the Cycles pass directly.
+        scene.cycles.use_denoising=True
+        scene.cycles.denoiser='OPENIMAGEDENOISE'
+    elif samples>=16:
         scene.use_nodes=True
         nt=scene.node_tree
         nt.nodes.clear()
@@ -153,7 +161,7 @@ def save(code,root,parts,h,record):
         for a in s.areas:
             if a.type=='VIEW_3D':
                 sp=a.spaces.active
-                sp.shading.type='SOLID';sp.shading.color_type='MATERIAL'
+                sp.shading.type='SOLID';sp.shading.color_type='VERTEX' if parts[0].data.color_attributes else 'MATERIAL'
                 sp.shading.light='STUDIO'
                 sp.shading.show_cavity=True
                 sp.shading.cavity_type='WORLD'
