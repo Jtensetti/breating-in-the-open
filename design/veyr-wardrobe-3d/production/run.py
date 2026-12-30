@@ -219,6 +219,7 @@ def main():
                '[Foxfolk variations](fox-variations.md) · '
                '[Bearfolk children in motion](bear-cub-motion.md) · '
                '[Bearfolk children](bear-cubs.md) · '
+               '[Bearfolk women in motion](bear-women-motion.md) · '
                '[Bearfolk men](bear-men.md) · '
                '[Dust Rider](V207-motion.md) · '
                '[Cold store worker](V108-motion.md) · '
