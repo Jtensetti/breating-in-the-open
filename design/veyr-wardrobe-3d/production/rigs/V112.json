@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V112",
+    "errors": [],
+    "warnings": [],
+    "joints": 39,
+    "weighted_joints": 25,
+    "meshes": 38,
+    "vertices": 40503,
+    "clips": {
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0459,
+        "shift_m": 0.0591
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.3192,
+        "shift_m": 0.2982
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.5014,
+        "shift_m": 0.341
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.3355,
+        "shift_m": 0.722,
+        "yaw_deg": 90.0
+      },
+      "action_V112_stairs": {
+        "seconds": 2.133,
+        "deform_m": 0.768,
+        "shift_m": 0.807
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V112.png": "0aed12fc1ffef4344c1d1b8a1f8751bdd851c190e9dae25e18f76ea346fc9d5e",
+    "production/poses/V112.json": "e70e7abb3ccfe903b5b6221c2a8a61b0a27e562bd001b1145ab7a15ece34e1cb",
+    "rigged/V112.glb": "37f534218469b23d14ddc2aec2880b42a485044f188f7b30c54912e5884acd2e"
+  },
+  "godot": "V112.glb  39 bones  38 meshes  action_V112_stairs 58°, idle-loop 4° loop, run-loop 28° loop, turn 90°, walk-loop 24° loop"
+}

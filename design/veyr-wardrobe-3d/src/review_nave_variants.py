@@ -19,7 +19,10 @@ def zip_indexes(f):
     for side in SIDES:
         s=1 if side=='Left' else -1
         for which,n1,n2,a in [('front','front skirt','side gusset',1.06),('back','side gusset','Rear skirt',2.077)]:
-            target=V((s*125*__import__('math').sin(a),-94*__import__('math').cos(a),105))*u
+            z=177;v=(483-z)/391;d=2*__import__('math').sin(8*s*a+v*1.4)+4*v*__import__('math').cos(11*s*a-v)
+            x=(83+42*v+d)*__import__('math').sin(s*a);y=-(66+28*v+d)*__import__('math').cos(s*a)
+            x*=1.14*1.11;y*=1.24*1.25;y+=(1 if y>0 else -1)*20
+            target=V((x,y,z))*u
             name1=side+' '+n1;name2=n2 if n2=='Rear skirt' else side+' '+n2
             a1=f.vertices(name1);a2=f.vertices(name2)
             ix1=sorted(range(len(a1)),key=lambda i:(a1[i]-target).length)[:24]
@@ -57,6 +60,10 @@ def review(code,sheet=True):
     rig=next(o for o in sc.objects if o.type=='ARMATURE');objects=[o for o in sc.objects if o.type=='MESH' and o.find_armature()==rig]
     for tr in rig.animation_data.nla_tracks:tr.mute=True
     clips=list(DUR.items())+[('action_'+code+'_'+FIT[code][-1],64)];report={};snap=[];zi={}
+    if code=='V112':
+        rig.animation_data.action=None
+        for b in rig.pose.bones:b.matrix_basis.identity()
+        zi=zip_indexes(Frame(rig,objects,0))
     for clip,n in clips:
         a=next(a for a in bpy.data.actions if a.name.startswith(clip));rig.animation_data.action=a;rig.animation_data.action_slot=a.slots[0]
         hits={a+' / '+b:[] for a,b in PAIRS[code]};rows=[];chosen=round(n*(.28 if clip.startswith('action') else .32))
@@ -79,7 +86,15 @@ def review(code,sheet=True):
         m=Matrix.Translation(((i-(count-1)/2)*1.25,0,0))@Matrix.Rotation(radians(angle),4,'Z')
         for data,world in snapshot:
             o=bpy.data.objects.new('Review',data);sc.collection.objects.link(o);o.matrix_world=m@world
-    setup(2400,600,count*1.25,.95,.045,12);sc.cycles.samples=6;sc.cycles.max_bounces=2;render(dest/(code+'.png'))
+    setup(2400,600,count*1.25,.95,.045,12);sc.cycles.samples=6;sc.cycles.max_bounces=2
+    if code=='V112':
+        from form import _material
+        # The final action sample has both feet on the rise. Show the top at
+        # 207.68mm and the isolated step footprint, not an asserted world prop.
+        i=5;angle=20;tr=Matrix.Translation(((i-(count-1)/2)*1.25,0,0))@Matrix.Rotation(radians(angle),4,'Z')
+        bpy.ops.mesh.primitive_cube_add(size=1,location=tr@V((0,-.31,.1025)))
+        block=bpy.context.object;block.rotation_euler.z=radians(angle);block.scale=(.61,.52,.205);block.data.materials.append(_material('8f8683'))
+    render(dest/(code+'.png'))
 if __name__=='__main__':
     args=sys.argv[sys.argv.index('--')+1:]
     for code in args:

@@ -1,0 +1,14 @@
+{
+  "id": "V112",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "37f534218469b23d14ddc2aec2880b42a485044f188f7b30c54912e5884acd2e",
+  "evidence": {
+    "smoke": "V112.glb  39 bones  38 meshes  action_V112_stairs 58°, idle-loop 4° loop, run-loop 28° loop, turn 90°, walk-loop 24° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/V112.json",
+    "sampled_playback": "poses/V112-godot.json",
+    "scope": "GLB import, skin deformation validation and actual sampled joint playback plus V112 transparent material alpha. No GPU benchmark or runtime cloth solver."
+  }
+}
