@@ -1,0 +1,343 @@
+{
+  "idle-loop": {
+    "last_frame": 72,
+    "render_frame": 18,
+    "lowest_sole_m": [
+      -0.0,
+      -0.0
+    ],
+    "crossings": {
+      "horn / sleeve": [],
+      "horn / hand": [],
+      "hand / leg": [],
+      "Left shoe / Right shoe": [],
+      "Left hand / Right hand": [],
+      "Cream collar / horn": [],
+      "Cream collar / Rolled fleece": [],
+      "hand / jacket tail": [],
+      "hand / racing cord": [],
+      "hand / Fitted jacket": [],
+      "hand / Sloping clasp": [],
+      "racing cord / jacket tail": [],
+      "Ice cap / sleeve": [],
+      "boot thistle / jacket tail": [],
+      "hand / boot thistle": [],
+      "Rolled fleece / sleeve": []
+    },
+    "ground_check": {
+      "frames": 73,
+      "min_mm": -0.0,
+      "part": "Right shoe",
+      "frame": 48
+    }
+  },
+  "walk-loop": {
+    "last_frame": 30,
+    "render_frame": 15,
+    "lowest_sole_m": [
+      -0.0,
+      -0.0
+    ],
+    "crossings": {
+      "horn / sleeve": [],
+      "horn / hand": [],
+      "hand / leg": [],
+      "Left shoe / Right shoe": [],
+      "Left hand / Right hand": [],
+      "Cream collar / horn": [],
+      "Cream collar / Rolled fleece": [],
+      "hand / jacket tail": [],
+      "hand / racing cord": [],
+      "hand / Fitted jacket": [],
+      "hand / Sloping clasp": [],
+      "racing cord / jacket tail": [],
+      "Ice cap / sleeve": [],
+      "boot thistle / jacket tail": [],
+      "hand / boot thistle": [],
+      "Rolled fleece / sleeve": []
+    },
+    "ground_check": {
+      "frames": 31,
+      "min_mm": -0.001,
+      "part": "Left shoe",
+      "frame": 1
+    }
+  },
+  "run-loop": {
+    "last_frame": 20,
+    "render_frame": 7,
+    "lowest_sole_m": [
+      -0.0,
+      0.00226
+    ],
+    "crossings": {
+      "horn / sleeve": [],
+      "horn / hand": [],
+      "hand / leg": [],
+      "Left shoe / Right shoe": [],
+      "Left hand / Right hand": [],
+      "Cream collar / horn": [],
+      "Cream collar / Rolled fleece": [],
+      "hand / jacket tail": [],
+      "hand / racing cord": [],
+      "hand / Fitted jacket": [],
+      "hand / Sloping clasp": [],
+      "racing cord / jacket tail": [],
+      "Ice cap / sleeve": [],
+      "boot thistle / jacket tail": [],
+      "hand / boot thistle": [],
+      "Rolled fleece / sleeve": []
+    },
+    "ground_check": {
+      "frames": 21,
+      "min_mm": -0.001,
+      "part": "Left shoe",
+      "frame": 1
+    }
+  },
+  "turn": {
+    "last_frame": 36,
+    "render_frame": 15,
+    "lowest_sole_m": [
+      -0.0,
+      -0.0
+    ],
+    "crossings": {
+      "horn / sleeve": [],
+      "horn / hand": [],
+      "hand / leg": [],
+      "Left shoe / Right shoe": [],
+      "Left hand / Right hand": [],
+      "Cream collar / horn": [],
+      "Cream collar / Rolled fleece": [],
+      "hand / jacket tail": [],
+      "hand / racing cord": [],
+      "hand / Fitted jacket": [],
+      "hand / Sloping clasp": [],
+      "racing cord / jacket tail": [],
+      "Ice cap / sleeve": [],
+      "boot thistle / jacket tail": [],
+      "hand / boot thistle": [],
+      "Rolled fleece / sleeve": []
+    },
+    "ground_check": {
+      "frames": 37,
+      "min_mm": -0.001,
+      "part": "Right shoe",
+      "frame": 18
+    }
+  },
+  "action_V220_race": {
+    "last_frame": 64,
+    "render_frame": 32,
+    "lowest_sole_m": [
+      -0.0,
+      0.01099
+    ],
+    "crossings": {
+      "horn / sleeve": [],
+      "horn / hand": [],
+      "hand / leg": [],
+      "Left shoe / Right shoe": [],
+      "Left hand / Right hand": [],
+      "Cream collar / horn": [],
+      "Cream collar / Rolled fleece": [],
+      "hand / jacket tail": [],
+      "hand / racing cord": [],
+      "hand / Fitted jacket": [],
+      "hand / Sloping clasp": [],
+      "racing cord / jacket tail": [],
+      "Ice cap / sleeve": [],
+      "boot thistle / jacket tail": [],
+      "hand / boot thistle": [],
+      "Rolled fleece / sleeve": []
+    },
+    "ground_check": {
+      "frames": 65,
+      "min_mm": -0.001,
+      "part": "Left shoe",
+      "frame": 26
+    },
+    "work_check": {
+      "work_frame_count": 65,
+      "ranges": {
+        "Left_knee_deg": [
+          23.587059,
+          107.573772
+        ],
+        "Left_boot_contacts": [
+          18,
+          18
+        ],
+        "Left_cord_pieces": [
+          1,
+          1
+        ],
+        "Left_cord_max_distance_m": [
+          0.022275,
+          0.022275
+        ],
+        "Left_cord_to_binding_m": [
+          0.000479,
+          0.000479
+        ],
+        "back_vine_vertices": [
+          93,
+          93
+        ],
+        "back_vine_gap_m": [
+          0.009483,
+          0.009507
+        ],
+        "Right_knee_deg": [
+          23.587059,
+          107.573779
+        ],
+        "Right_boot_contacts": [
+          18,
+          18
+        ],
+        "Right_cord_pieces": [
+          1,
+          1
+        ],
+        "Right_cord_max_distance_m": [
+          0.022049,
+          0.022049
+        ],
+        "Right_cord_to_binding_m": [
+          0.001034,
+          0.001035
+        ]
+      },
+      "samples": {
+        "0": {
+          "Left_knee_deg": 42.41902,
+          "Left_boot_contacts": 18,
+          "Left_cord_pieces": 1,
+          "Left_cord_max_distance_m": 0.02227,
+          "Left_cord_to_binding_m": 0.00048,
+          "back_vine_vertices": 93,
+          "back_vine_gap_m": 0.00949,
+          "Right_knee_deg": 106.90926,
+          "Right_boot_contacts": 18,
+          "Right_cord_pieces": 1,
+          "Right_cord_max_distance_m": 0.02205,
+          "Right_cord_to_binding_m": 0.00103
+        },
+        "8": {
+          "Left_knee_deg": 45.93529,
+          "Left_boot_contacts": 18,
+          "Left_cord_pieces": 1,
+          "Left_cord_max_distance_m": 0.02227,
+          "Left_cord_to_binding_m": 0.00048,
+          "back_vine_vertices": 93,
+          "back_vine_gap_m": 0.0095,
+          "Right_knee_deg": 34.76198,
+          "Right_boot_contacts": 18,
+          "Right_cord_pieces": 1,
+          "Right_cord_max_distance_m": 0.02205,
+          "Right_cord_to_binding_m": 0.00103
+        },
+        "16": {
+          "Left_knee_deg": 106.90925,
+          "Left_boot_contacts": 18,
+          "Left_cord_pieces": 1,
+          "Left_cord_max_distance_m": 0.02227,
+          "Left_cord_to_binding_m": 0.00048,
+          "back_vine_vertices": 93,
+          "back_vine_gap_m": 0.00951,
+          "Right_knee_deg": 42.41902,
+          "Right_boot_contacts": 18,
+          "Right_cord_pieces": 1,
+          "Right_cord_max_distance_m": 0.02205,
+          "Right_cord_to_binding_m": 0.00103
+        },
+        "24": {
+          "Left_knee_deg": 34.76198,
+          "Left_boot_contacts": 18,
+          "Left_cord_pieces": 1,
+          "Left_cord_max_distance_m": 0.02227,
+          "Left_cord_to_binding_m": 0.00048,
+          "back_vine_vertices": 93,
+          "back_vine_gap_m": 0.0095,
+          "Right_knee_deg": 45.93528,
+          "Right_boot_contacts": 18,
+          "Right_cord_pieces": 1,
+          "Right_cord_max_distance_m": 0.02205,
+          "Right_cord_to_binding_m": 0.00103
+        },
+        "32": {
+          "Left_knee_deg": 42.41902,
+          "Left_boot_contacts": 18,
+          "Left_cord_pieces": 1,
+          "Left_cord_max_distance_m": 0.02227,
+          "Left_cord_to_binding_m": 0.00048,
+          "back_vine_vertices": 93,
+          "back_vine_gap_m": 0.0095,
+          "Right_knee_deg": 106.90926,
+          "Right_boot_contacts": 18,
+          "Right_cord_pieces": 1,
+          "Right_cord_max_distance_m": 0.02205,
+          "Right_cord_to_binding_m": 0.00103
+        },
+        "40": {
+          "Left_knee_deg": 45.93529,
+          "Left_boot_contacts": 18,
+          "Left_cord_pieces": 1,
+          "Left_cord_max_distance_m": 0.02227,
+          "Left_cord_to_binding_m": 0.00048,
+          "back_vine_vertices": 93,
+          "back_vine_gap_m": 0.00949,
+          "Right_knee_deg": 34.76198,
+          "Right_boot_contacts": 18,
+          "Right_cord_pieces": 1,
+          "Right_cord_max_distance_m": 0.02205,
+          "Right_cord_to_binding_m": 0.00103
+        },
+        "48": {
+          "Left_knee_deg": 106.90925,
+          "Left_boot_contacts": 18,
+          "Left_cord_pieces": 1,
+          "Left_cord_max_distance_m": 0.02227,
+          "Left_cord_to_binding_m": 0.00048,
+          "back_vine_vertices": 93,
+          "back_vine_gap_m": 0.00948,
+          "Right_knee_deg": 42.41902,
+          "Right_boot_contacts": 18,
+          "Right_cord_pieces": 1,
+          "Right_cord_max_distance_m": 0.02205,
+          "Right_cord_to_binding_m": 0.00103
+        },
+        "56": {
+          "Left_knee_deg": 34.76198,
+          "Left_boot_contacts": 18,
+          "Left_cord_pieces": 1,
+          "Left_cord_max_distance_m": 0.02227,
+          "Left_cord_to_binding_m": 0.00048,
+          "back_vine_vertices": 93,
+          "back_vine_gap_m": 0.00949,
+          "Right_knee_deg": 45.93528,
+          "Right_boot_contacts": 18,
+          "Right_cord_pieces": 1,
+          "Right_cord_max_distance_m": 0.02205,
+          "Right_cord_to_binding_m": 0.00103
+        },
+        "64": {
+          "Left_knee_deg": 42.41902,
+          "Left_boot_contacts": 18,
+          "Left_cord_pieces": 1,
+          "Left_cord_max_distance_m": 0.02227,
+          "Left_cord_to_binding_m": 0.00048,
+          "back_vine_vertices": 93,
+          "back_vine_gap_m": 0.00949,
+          "Right_knee_deg": 106.90926,
+          "Right_boot_contacts": 18,
+          "Right_cord_pieces": 1,
+          "Right_cord_max_distance_m": 0.02205,
+          "Right_cord_to_binding_m": 0.00103
+        }
+      }
+    }
+  }
+}

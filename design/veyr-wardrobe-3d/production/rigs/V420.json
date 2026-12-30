@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V420",
+    "errors": [],
+    "warnings": [],
+    "joints": 42,
+    "weighted_joints": 30,
+    "meshes": 33,
+    "vertices": 17590,
+    "clips": {
+      "action_V420_theatre": {
+        "seconds": 2.133,
+        "deform_m": 1.5307,
+        "shift_m": 1.1341
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0479,
+        "shift_m": 0.0731
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4349,
+        "shift_m": 0.4228
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1178,
+        "shift_m": 0.8052,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.3123,
+        "shift_m": 0.2813
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V420.png": "64fcb08db309b714d04939afad4a8c80c976d77742bb794c7dccf8ee6128ea52",
+    "production/poses/V420.json": "3827cfd3a3521ff6ca090a1df20c6cbb2464096f23e6693ee6015c2309e48a3d",
+    "rigged/V420.glb": "93b0d5eb984427867b9146ae98aaa35cf245d53c2372942c96b0dcee9a8baced"
+  },
+  "godot": "V420.glb  42 bones  33 meshes  action_V420_theatre 77°, idle-loop 5° loop, run-loop 38° loop, turn 90°, walk-loop 28° loop"
+}

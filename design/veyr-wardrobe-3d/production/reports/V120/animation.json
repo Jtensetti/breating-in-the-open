@@ -1,0 +1,60 @@
+{
+  "id": "V120",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "f16d746e7d05b8d2ca303214a6fd0ed6b411eabe491ab8c2d2a2eac007384287",
+  "evidence": {
+    "clips": {
+      "action_V120_crosswind": {
+        "seconds": 2.133,
+        "deform_m": 0.3478,
+        "shift_m": 0.3665
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0383,
+        "shift_m": 0.0426
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.3285,
+        "shift_m": 0.311
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1152,
+        "shift_m": 0.6874,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2152,
+        "shift_m": 0.2066
+      }
+    },
+    "action": "action_V120_crosswind",
+    "frame": 32,
+    "lowest_sole_m": {
+      "idle-loop": [
+        -0.0,
+        0.0
+      ],
+      "walk-loop": [
+        -0.0,
+        0.0
+      ],
+      "run-loop": [
+        -0.0,
+        0.00232
+      ],
+      "turn": [
+        -0.0,
+        0.0
+      ],
+      "action_V120_crosswind": [
+        -0.0,
+        0.0
+      ]
+    }
+  }
+}

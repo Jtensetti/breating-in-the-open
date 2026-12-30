@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V220",
+    "errors": [],
+    "warnings": [],
+    "joints": 41,
+    "weighted_joints": 29,
+    "meshes": 36,
+    "vertices": 16593,
+    "clips": {
+      "action_V220_race": {
+        "seconds": 2.133,
+        "deform_m": 0.5204,
+        "shift_m": 0.4146
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0159,
+        "shift_m": 0.0454
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.3911,
+        "shift_m": 0.4079
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1123,
+        "shift_m": 0.5647,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2786,
+        "shift_m": 0.2713
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V220.png": "b9902a8f0831cc1f5aa4ef125a1215d7aa42608850bf47859753393dcc47ea06",
+    "production/poses/V220.json": "d0e325bb9c6a1d6d5f43b97c592ad77af768b343595b66aee093497d03482c64",
+    "rigged/V220.glb": "885ee51372c13782f5e7bc93cf8c0276611135143ede2b3566e7f6863e4eb3df"
+  },
+  "godot": "V220.glb  41 bones  36 meshes  action_V220_race 82°, idle-loop 6° loop, run-loop 38° loop, turn 90°, walk-loop 28° loop"
+}

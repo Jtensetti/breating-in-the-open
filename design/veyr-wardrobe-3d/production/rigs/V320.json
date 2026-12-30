@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V320",
+    "errors": [],
+    "warnings": [],
+    "joints": 44,
+    "weighted_joints": 32,
+    "meshes": 34,
+    "vertices": 17383,
+    "clips": {
+      "action_V320_bench": {
+        "seconds": 2.133,
+        "deform_m": 0.5703,
+        "shift_m": 0.6507
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0336,
+        "shift_m": 0.046
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.3348,
+        "shift_m": 0.379
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2382,
+        "shift_m": 0.6054,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2193,
+        "shift_m": 0.2305
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V320.png": "7fda366787cf1df85cb50f769bd04279fd1db8ff05ed3159c6433a05e25129e5",
+    "production/poses/V320.json": "f6723e1460fd01d09aadb7b356c03bd60944a7338c34282e67aac9bf218827f6",
+    "rigged/V320.glb": "408366c58488cb3162bb83b55cbfb97278bdde96db49f0f22e8fb6fa5ba08ecf"
+  },
+  "godot": "V320.glb  44 bones  34 meshes  action_V320_bench 71°, idle-loop 6° loop, run-loop 38° loop, turn 90°, walk-loop 24° loop"
+}

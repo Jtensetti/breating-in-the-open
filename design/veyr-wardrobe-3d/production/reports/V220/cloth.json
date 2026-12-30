@@ -1,0 +1,30 @@
+{
+  "id": "V220",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "885ee51372c13782f5e7bc93cf8c0276611135143ede2b3566e7f6863e4eb3df",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/V220.json",
+    "pairs": [
+      "horn / sleeve",
+      "horn / hand",
+      "hand / leg",
+      "Left shoe / Right shoe",
+      "Left hand / Right hand",
+      "Cream collar / horn",
+      "Cream collar / Rolled fleece",
+      "hand / jacket tail",
+      "hand / racing cord",
+      "hand / Fitted jacket",
+      "hand / Sloping clasp",
+      "racing cord / jacket tail",
+      "Ice cap / sleeve",
+      "boot thistle / jacket tail",
+      "hand / boot thistle",
+      "Rolled fleece / sleeve"
+    ],
+    "notes": "horn-snow-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "V320",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "408366c58488cb3162bb83b55cbfb97278bdde96db49f0f22e8fb6fa5ba08ecf",
+  "evidence": {
+    "smoke": "V320.glb  44 bones  34 meshes  action_V320_bench 71°, idle-loop 6° loop, run-loop 38° loop, turn 90°, walk-loop 24° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/V320.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "V120",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "f16d746e7d05b8d2ca303214a6fd0ed6b411eabe491ab8c2d2a2eac007384287",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/V120.json",
+    "pairs": [
+      "horn / sleeve",
+      "horn / hand",
+      "hand / leg",
+      "Left shoe / Right shoe",
+      "Left hand / Right hand",
+      "Storm collar / horn",
+      "Closed cape / leg",
+      "Closed cape / shoe",
+      "Closed cape / hand",
+      "Square field pocket / hand",
+      "Zip and pull / hand",
+      "point 0 / hand",
+      "point 1 / hand",
+      "point 2 / hand",
+      "point 0 / leg",
+      "point 1 / leg",
+      "point 2 / leg",
+      "point 1 / shoe",
+      "point 2 / shoe"
+    ],
+    "notes": "horn-snow-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

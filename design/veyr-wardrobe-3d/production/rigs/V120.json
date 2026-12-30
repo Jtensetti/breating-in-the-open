@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V120",
+    "errors": [],
+    "warnings": [],
+    "joints": 47,
+    "weighted_joints": 35,
+    "meshes": 41,
+    "vertices": 17746,
+    "clips": {
+      "action_V120_crosswind": {
+        "seconds": 2.133,
+        "deform_m": 0.3478,
+        "shift_m": 0.3665
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0383,
+        "shift_m": 0.0426
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.3285,
+        "shift_m": 0.311
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1152,
+        "shift_m": 0.6874,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2152,
+        "shift_m": 0.2066
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V120.png": "88ac2dde955dadbb92444c935ecbd6b0e66f1a2c7142a7bc35268c4c665462b7",
+    "production/poses/V120.json": "364cbdb3bab612977cfcc6cdd109847b82bc4715fa11c76b4db20a7874503e88",
+    "rigged/V120.glb": "f16d746e7d05b8d2ca303214a6fd0ed6b411eabe491ab8c2d2a2eac007384287"
+  },
+  "godot": "V120.glb  47 bones  41 meshes  action_V120_crosswind 30°, idle-loop 6° loop, run-loop 28° loop, turn 90°, walk-loop 24° loop"
+}
