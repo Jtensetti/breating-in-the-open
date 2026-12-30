@@ -95,6 +95,7 @@ def validate(ids,records):
             ('bird-alarm','check_bird_alarm','ALRM ','Birdfolk alarm flight',{'S106'}),
             ('elf-summer','check_elf_summer','SEAS ','Elven seasonal studies',{'S101','S301','S401'}),
             ('horn-seeds','check_horn_seeds','SPROUT ','Hornfolk seed keepers',{'V122','V222','V322','V422'}),
+            ('knyt-interim','check_knyt_interim','COIL ','Knytling interim studies',{'S102','S202','S402'}),
             ('bear-men','check_bear_men','BRUIN ','Bearfolk men rest fit',{'812','822','832','842'}),
             ('fox-variations','check_fox_variations','DEN ','Foxfolk tailoring',{'V115','V215','V315','V415'}),
             ('fox-men','check_fox_men','DEN ','Foxfolk men fit and topology',{'712','722','732','742'}),
@@ -294,6 +295,7 @@ def main():
                '[Elven seasonal studies](elf-summer.md) · '
                '[Seed keepers in motion](horn-seeds-motion.md) · '
                '[Hornfolk seed keepers](horn-seeds.md) · '
+               '[Knytling interim studies](knyt-interim.md) · '
                '[Foxfolk women variations](fox-womenswear.md) · '
                '[Bearfolk men variations in motion](bear-variations-motion.md) · '
                '[Bearfolk men variations](bear-variations.md) · '
