@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V202",
+    "errors": [],
+    "warnings": [],
+    "joints": 53,
+    "weighted_joints": 43,
+    "meshes": 36,
+    "vertices": 17324,
+    "clips": {
+      "action_V202_wedding_curl": {
+        "seconds": 2.133,
+        "deform_m": 0.3539,
+        "shift_m": 0.3919
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0924,
+        "shift_m": 0.0705
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.1977,
+        "shift_m": 0.2349
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.0966,
+        "shift_m": 0.5052,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1276,
+        "shift_m": 0.1509
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V202.png": "15bc62fc390d82a9065ea0e4a1254cbb1620f810bd624a5e2ae967361800a3e4",
+    "production/poses/V202.json": "73d802a62489ddd008ba07bf075a664f6292ffac61649c7ad0d8921263083ad1",
+    "rigged/V202.glb": "dcf0f2db81cdce50846a1efa97d489b9aaa6058130ac204dafa1c7cf96608346"
+  },
+  "godot": "V202.glb  53 bones  36 meshes  action_V202_wedding_curl 168°, idle-loop 19° loop, run-loop 39° loop, turn 90°, walk-loop 23° loop"
+}

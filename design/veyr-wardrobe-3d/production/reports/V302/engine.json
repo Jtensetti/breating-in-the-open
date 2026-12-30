@@ -1,0 +1,13 @@
+{
+  "id": "V302",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "78b9e7b2f1941ba285a1cb065ec59e6b96d4391b2d189cea4bb0e9156e7351ec",
+  "evidence": {
+    "smoke": "V302.glb  49 bones  34 meshes  action_V302_make_lace 72°, idle-loop 4° loop, run-loop 40° loop, turn 90°, walk-loop 23° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/V302.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

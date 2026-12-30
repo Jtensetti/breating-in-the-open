@@ -1,0 +1,25 @@
+{
+  "id": "V402",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "64a31476e66cda5d29143bc730a2d8b28f8796a73f56792cdb61a028ffa6ccce",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/V402.json",
+    "pairs": [
+      "Grasping tail / Ivory tassel",
+      "Grasping tail / Overlapping skirts",
+      "hand / Ivory tassel",
+      "Wire funnel / Skull",
+      "Wire funnel / eye",
+      "organza / platform",
+      "hand / Overlapping skirts",
+      "platform / Overlapping skirts",
+      "Ivory tassel / Overlapping skirts",
+      "shoe / Overlapping skirts",
+      "Grasping tail / Tassel setting"
+    ],
+    "notes": "knyt-women-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

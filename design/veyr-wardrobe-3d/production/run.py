@@ -220,6 +220,7 @@ def main():
                '[Hornfolk men variations](horn-men.md) · '
                '[Bellman, button caster and customs clerk in motion](knyt-men-motion.md) · '
                '[Knytling men variations](knyt-men.md) · '
+               '[Knytling women in motion](knyt-women-motion.md) · '
                '[Knytling women variations](knyt-women.md) · '
                '[Foxfolk women variations](fox-womenswear.md) · '
                '[Bearfolk men variations in motion](bear-variations-motion.md) · '
