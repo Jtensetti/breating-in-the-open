@@ -1,12 +1,12 @@
 # Production register
 
-**87 of 213** base models verified · **12** rigged · **12** passed all motion and engine checks
+**87 of 213** base models verified · **13** rigged · **13** passed all motion and engine checks
 
-[Procedure](README.md) · [Physics and materials](../MECHANICS.md) · [Foxfolk men](fox-men.md) · [Foxfolk variations](fox-variations.md) · [Bearfolk men](bear-men.md) · [Bearfolk motions](bear-motion.md) · [Elven children](elf-children.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Rider, founder and singer](rider-founder-singer.md) · [From the stable to the shaft](stable-to-shaft.md) · [Winter and water](winter-and-water.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
+[Procedure](README.md) · [Physics and materials](../MECHANICS.md) · [Foxfolk men](fox-men.md) · [Foxfolk variations](fox-variations.md) · [Bearfolk men](bear-men.md) · [Cold store worker](V108-motion.md) · [Bearfolk motions](bear-motion.md) · [Elven children](elf-children.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Rider, founder and singer](rider-founder-singer.md) · [From the stable to the shaft](stable-to-shaft.md) · [Winter and water](winter-and-water.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
 
 | Faction | Verified bases | Total plates | Finished |
 | --- | ---: | ---: | ---: |
-| Skeld Watch | 22 | 56 | 3 |
+| Skeld Watch | 22 | 56 | 4 |
 | Stormkin | 22 | 51 | 3 |
 | Hearthbound | 22 | 53 | 3 |
 | Merefolk | 21 | 53 | 3 |
@@ -105,7 +105,7 @@
 | [V214 · The Wind Reader](../../veyr-wardrobe/plates/V214.md) | Birdfolk | Stormkin | [Blender](../blend/V214.blend) · [GLB](../glb/V214.glb) · [Views](../renders/V214.png) | 128,396 | base done |
 | [V207 · The Dust Rider](../../veyr-wardrobe/plates/V207.md) | Foxfolk | Stormkin | [Blender](../blend/V207.blend) · [GLB](../glb/V207.glb) · [Views](../renders/V207.png) | 87,284 | base done |
 | [V110 · The Lift Mechanic](../../veyr-wardrobe/plates/V110.md) | Knytlings | Skeld Watch | [Blender](../blend/V110.blend) · [GLB](../glb/V110.glb) · [Views](../renders/V110.png) | 107,260 | base done |
-| [V108 · The Cold Store by the Harbour](../../veyr-wardrobe/plates/V108.md) | Bearfolk | Skeld Watch | [Blender](../blend/V108.blend) · [GLB](../glb/V108.glb) · [Views](../renders/V108.png) | 116,998 | base done |
+| [V108 · The Cold Store by the Harbour](../../veyr-wardrobe/plates/V108.md) | Bearfolk | Skeld Watch | [Blender](../blend/V108.blend) · [GLB](../glb/V108.glb) · [Views](../renders/V108.png) | 116,998 | verified · [Animation](../rigged/V108.glb) · [Poses](../rigged/evidence/V108/V108-poses.png) · [Checks](rigs/V108.json) |
 
 ## Missing bases
 

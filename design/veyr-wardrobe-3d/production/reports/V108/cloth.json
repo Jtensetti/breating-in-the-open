@@ -1,0 +1,18 @@
+{
+  "id": "V108",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "d4be1354a255d894277d82410b965d3d4c137bf95fa3335b87186521ef9c908e",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "../rigged/evidence/V108/contacts.json",
+    "worst": {
+      "new_depth_mm": 4.6,
+      "clip": "action_v108_reach",
+      "frame": 48,
+      "pair": "sleeve_upper.R / torso"
+    },
+    "notes": "V108-motion.md",
+    "scope": "BVH overlap, then vertex depth along the nearest face normal, every second frame, minus the rest pose. Vertex sampling can miss edge-on-edge crossings and misread open edges: use with the pose sheet."
+  }
+}

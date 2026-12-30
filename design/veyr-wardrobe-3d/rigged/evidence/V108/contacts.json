@@ -1,0 +1,144 @@
+{
+  "method": "BVH overlap, then vertex depth along the nearest face normal, every second frame, minus the rest pose. Vertex sampling can miss edge-on-edge crossings and misread open edges: use with the pose sheet.",
+  "rest_overlap_mm": {
+    "head / collar": 93.6,
+    "tail / seat": 15.0,
+    "sleeve_upper.L / torso": 56.7,
+    "sleeve_fore.L / belt": 8.6,
+    "gaiter.L / boot.L": 34.0,
+    "sleeve_upper.R / torso": 60.1,
+    "sleeve_fore.R / belt": 8.6,
+    "gaiter.R / boot.R": 34.0
+  },
+  "new_contact": {
+    "idle-loop": [],
+    "walk-loop": [],
+    "run-loop": [
+      {
+        "pair": [
+          "sleeve_upper.R",
+          "torso"
+        ],
+        "new_depth_mm": 0.6,
+        "frame": 0,
+        "within_5_mm": true
+      }
+    ],
+    "turn": [],
+    "action_v108_reach": [
+      {
+        "pair": [
+          "sleeve_upper.R",
+          "torso"
+        ],
+        "new_depth_mm": 4.6,
+        "frame": 48,
+        "within_5_mm": true
+      },
+      {
+        "pair": [
+          "sleeve_upper.R",
+          "collar"
+        ],
+        "new_depth_mm": 2.9,
+        "frame": 48,
+        "within_5_mm": true
+      }
+    ]
+  },
+  "sole_below_ground_mm": {
+    "idle-loop": 0.0,
+    "walk-loop": 0.0,
+    "run-loop": 0.0,
+    "turn": 0.0,
+    "action_v108_reach": 0.0
+  },
+  "leg_short_of_target_mm": {
+    "idle-loop": 0.0,
+    "walk-loop": 0.0,
+    "run-loop": 0.0,
+    "turn": 0.0,
+    "action_v108_reach": 0.0
+  },
+  "elbow": {
+    "limit_deg": 100.0,
+    "hold_frame": 56,
+    "arm_pose_deg": [
+      21.1,
+      57.2,
+      19.5,
+      -110,
+      100.0,
+      -13.4,
+      11.1
+    ],
+    "upper_sleeve_volume_ratio": 0.9291
+  },
+  "worst": {
+    "new_depth_mm": 4.6,
+    "clip": "action_v108_reach",
+    "frame": 48,
+    "pair": "sleeve_upper.R / torso"
+  },
+  "blender_pose_vs_solver_mm": 0.0034,
+  "pose_sheet": {
+    "source": "V108.glb",
+    "views": [
+      "front",
+      "left",
+      "back",
+      "three-quarter right"
+    ],
+    "rows": [
+      {
+        "row": 1,
+        "clip": "rest",
+        "frame": 0,
+        "bounds_difference_mm": 0.0
+      },
+      {
+        "row": 2,
+        "clip": "idle-loop",
+        "frame": 30,
+        "bounds_difference_mm": 0.0
+      },
+      {
+        "row": 3,
+        "clip": "walk-loop",
+        "frame": 0,
+        "bounds_difference_mm": 0.0
+      },
+      {
+        "row": 4,
+        "clip": "run-loop",
+        "frame": 6,
+        "bounds_difference_mm": 0.0
+      },
+      {
+        "row": 5,
+        "clip": "turn",
+        "frame": 27,
+        "bounds_difference_mm": 0.0
+      },
+      {
+        "row": 6,
+        "clip": "action_v108_reach",
+        "frame": 29,
+        "bounds_difference_mm": 0.0
+      },
+      {
+        "row": 7,
+        "clip": "action_v108_reach",
+        "frame": 56,
+        "bounds_difference_mm": 0.0
+      },
+      {
+        "row": 8,
+        "clip": "action_v108_reach",
+        "frame": 48,
+        "bounds_difference_mm": 0.0
+      }
+    ],
+    "largest_bounds_difference_mm": 0.0
+  }
+}
