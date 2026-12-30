@@ -1,0 +1,32 @@
+{
+  "id": "312",
+  "close_sha256": "dbfaf345c94e6045680bb3bf528ff6d2fb0509b0a418dc4b80c0b2308775f74f",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "31e40066249949a19db067131481351e21a3929344b1867fda0041429d193017",
+      "triangles": 4551,
+      "bytes": 804316
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "a5637bb014ec1dc59a24669608b82d316658b04b9e11554c1660721c9fdb8b7c",
+      "triangles": 885,
+      "bytes": 466432
+    }
+  },
+  "validation": "lod/evidence/312-validation.json",
+  "silhouette": "lod/evidence/312-silhouettes.json",
+  "render": "lod/evidence/312-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/312-motion.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "switch_measurements": "lod/evidence/312-switch.json",
+  "scope": "Standalone individually fitted adult Skeld Watch Wingfolk Glacier Pilot distance cuts, continuous refitted asymmetric fly coat, scarf, hair and flight boots; independent V/Y harness, chest-fixed rear webbing ladder and wing apertures; four separately skinned translucent amber membrane surfaces with exact decoded RGBA texture. Six enlarged reimported pose/view samples, 28 geometric silhouette positions, 47 selected BVH contact pairs over 227 actual exported frames per tier (all zero overlaps), original hand/pouch reach gaps, stationary buckle drift, floor and wing-span measurements; exact 615 animation channel digest and 41 named joints, actual Godot material/texture import and 16 switches. Far face, fingers, quilting and fine clasps simplified. No claim of whole-body continuous collision, live cloth or mixed crowd rendering performance.",
+  "evidence_sha256": {
+    "lod/evidence/312-validation.json": "fb4ed5ec6628440fbd951e3586a769f633ce6686ff4e4c09ac28cd26cf09a772",
+    "lod/evidence/312-silhouettes.json": "737e7df298f4addd9b109806621b2da6e4175281c7d37083e09ea29e05498ded",
+    "lod/evidence/312-silhouettes.jpg": "1539ea2c9c518502d7387fa0c7223f271545f44b6f24138879b84d57f7ad4135",
+    "lod/evidence/312-motion.json": "61f62d45480f1d3e67f3bcb2aab66bec3aeee9c9213d54ef546a03c7ae41bd01",
+    "lod/evidence/312-switch.json": "85e35ba6c2e377089d78b3a90a6884e3b1830094406332ade309f6c127847d95"
+  }
+}

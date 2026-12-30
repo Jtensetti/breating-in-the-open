@@ -29,6 +29,10 @@ Distance meshes are separate from the individual high-detail Blender studies and
 | [233 · Market Day](233.md) | 17,193 | 4,902 | 900 | [Acceptance](../production/lod/233.json) |
 | [241 · The Ferry Bailiff](241.md) | 17,165 | 4,966 | 890 | [Acceptance](../production/lod/241.json) |
 | [242 · Under the Jetty](242.md) | 15,271 | 4,795 | 886 | [Acceptance](../production/lod/242.json) |
+| [243 · Off to the Ferry](243.md) | 17,190 | 4,764 | 893 | [Acceptance](../production/lod/243.json) |
+| [311 · In the Rope Workshop](311.md) | 17,131 | 4,889 | 898 | [Acceptance](../production/lod/311.json) |
+| [312 · The Glacier Pilot](312.md) | 16,651 | 4,551 | 885 | [Acceptance](../production/lod/312.json) |
+| [313 · On Frosty Ground](313.md) | 17,766 | 4,969 | 898 | [Acceptance](../production/lod/313.json) |
 | [V121 · Signal Light Operator](V121.md) | 16,993 | 4,606 | 883 | [Acceptance](../production/lod/V121.json) |
 
 The per-plate pages document the actual fitted geometry, authoring source, visually reviewed render, projection comparison, five imported animation clips, checksums and measured engine checks. The [standalone Godot preview](preview_lod.gd) implements hysteresis and animation-time continuity; the [nine-character preview reset regression](evidence/preview-reset-regression.json) checks clip selection and 16 switches per character. Headless checks do not establish rendered crowd performance. Live collision-aware secondary motion, physical response and mixed-crowd profiling remain separate gates.
