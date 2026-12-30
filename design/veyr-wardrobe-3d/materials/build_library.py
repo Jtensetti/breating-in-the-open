@@ -149,6 +149,11 @@ def bindings(root):
    for node in d['nodes']:
     if 'mesh' not in node: continue
     name=node.get('name'); assert name and name not in names,(code,name); names.add(name)
+    # Godot 4.8 sanitises dots in imported Node names (e.g. Blender's .001).
+    # Retain exact glTF names for classification/overrides; use the tested
+    # runtime name for bindings, and reject collisions rather than guessing.
+    runtime_name=name.replace('.', '_')
+    assert runtime_name not in meshes,(code,tier,name,runtime_name)
     rows=[]
     for slot,p in enumerate(d['meshes'][node['mesh']]['primitives']):
      mat=d['materials'][p['material']]
@@ -172,7 +177,7 @@ def bindings(root):
      if status not in ('semantic','standard-metal','source-reviewed'):
       review[f'{tier}:{status}']+=1
       queue.append({'tier':tier,'plate':code,'node':name,'surface':slot,'source':mat['name'],'family':f,'policy':status})
-    meshes[name]=rows
+    meshes[runtime_name]=rows
    groups[tier+'-'+code[0]][code]={'sha256':digest,'people':entry['people'],'faction':entry['faction'],'meshes':meshes}
    tiers[tier]+=1
  assert tiers['close']==213
