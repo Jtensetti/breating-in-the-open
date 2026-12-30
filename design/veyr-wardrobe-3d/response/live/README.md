@@ -116,3 +116,7 @@ source layout were retained; no plugin installer or external code was run.
 ## 313 membrane fit
 
 [The individually fitted four-wing controller for 313](wing-313-fit.md) adds opt-in signed wind/carrier response, wet attenuation and frozen/thaw behavior on the actual close imported rig. The independently audited rotating and reversed traces, still control and unguarded comparison each cover 809 paired poses and all 66 selected named mesh pairs. No sampled intersections occurred; lifecycle and forced-guard checks also pass. This is a partial membrane result only; coat, keeper cords, braid, antennae, weather materials, live distance tiers and rendering remain open. No full per-plate live verdict has been added.
+
+## 341 membrane fit
+
+[The individually fitted 341 near-pair controller](wing-341-fit.md) adds signed wind/carrier response, wet attenuation and frozen/thaw behavior with a tighter three-degree chain budget, hash-bound to the actual imported adult Merefolk Wingfolk close rig. The 25 fitted skin-weighted point-pair guards, four active traces of 809 paired poses and all 70 selected mesh pairs per pose yield zero sampled crossings; the lifecycle test runs 23,533 checks, zero failures, and exercises forced guard rejection. Shoulder fall, wrap, sash, hair, feelers, material/weather rendering, live distance tiers and hardware remain separate tasks; no full live verdict is added.

@@ -1,0 +1,5315 @@
+{
+  "10m": {
+    "sha256": "23a65e5eb4715ac2bc4902053661e855e415c6200fe7d84dae142474a9cfd052",
+    "triangles_by_section": {
+      "Left long wing": 144,
+      "Gathered marigold skirt": 905,
+      "arm": 904,
+      "muslin sleeve": 2380,
+      "Striped apron": 637,
+      "Saffron underskirt": 906,
+      "Burgundy gathering bows": 318,
+      "Right embroidered slipper": 706,
+      "Right lesser wing": 144,
+      "leg": 792,
+      "Wing sockets": 198,
+      "Striped back drape": 638,
+      "Cascading curls": 826,
+      "Left lesser wing": 144,
+      "Left embroidered slipper": 706,
+      "Right long wing": 144
+    },
+    "method": "exact named close sections / separately skinned membranes",
+    "clips": {
+      "action_331_gather_lift": {
+        "frames": 65,
+        "contact": {
+          "Left long wing/Left lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Right long wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Right long wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "muslin sleeve/Wing sockets": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "leg/Saffron underskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left embroidered slipper/Right embroidered slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            9e-05,
+            0.00034
+          ],
+          "wrist_height_mm": [
+            912.5582,
+            1423.24984
+          ],
+          "hem_difference_mm": [
+            38.82623,
+            42.27909
+          ],
+          "sleeve_gap_mm": [
+            58.2422,
+            61.91567
+          ],
+          "mutual_gap_mm": [
+            9.97026,
+            18.98724
+          ],
+          "span_mm": [
+            578.65691,
+            1676.61381
+          ],
+          "root_to_vane_gap_mm": [
+            0.00013,
+            0.00028
+          ],
+          "socket_drift_mm": [
+            1e-05,
+            0.00012
+          ],
+          "fore_socket_gap_mm": [
+            1.00826,
+            1.0083
+          ],
+          "hind_socket_gap_mm": [
+            7.83138,
+            7.83142
+          ],
+          "inner_skirt_leg_gap_mm": [
+            33.31158,
+            33.56412
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 0.00019,
+            "wrist_height_mm": 913.533091545105,
+            "hem_difference_mm": 39.435356855392456,
+            "sleeve_gap_mm": 61.74595281481743,
+            "mutual_gap_mm": 18.961580470204353,
+            "span_mm": 589.6809101104736,
+            "root_to_vane_gap_mm": 0.0002640492482441914,
+            "socket_drift_mm": 7.450580596923828e-06,
+            "fore_socket_gap_mm": 1.008295570500195,
+            "hind_socket_gap_mm": 7.83141516149044,
+            "inner_skirt_leg_gap_mm": 33.42393413186073
+          },
+          {
+            "frame": 1,
+            "floor_mm": 0.00029,
+            "wrist_height_mm": 913.7864112854004,
+            "hem_difference_mm": 39.56910967826843,
+            "sleeve_gap_mm": 61.7409385740757,
+            "mutual_gap_mm": 18.954375758767128,
+            "span_mm": 592.6705300807953,
+            "root_to_vane_gap_mm": 0.00014770201062219712,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.008270075544715,
+            "hind_socket_gap_mm": 7.831411436200142,
+            "inner_skirt_leg_gap_mm": 33.436279743909836
+          },
+          {
+            "frame": 2,
+            "floor_mm": 0.00021,
+            "wrist_height_mm": 914.0386581420898,
+            "hem_difference_mm": 39.71204161643982,
+            "sleeve_gap_mm": 61.73628941178322,
+            "mutual_gap_mm": 18.947269767522812,
+            "span_mm": 595.7972407341003,
+            "root_to_vane_gap_mm": 0.00019039113396956964,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.008261344395578,
+            "hind_socket_gap_mm": 7.831389084458351,
+            "inner_skirt_leg_gap_mm": 33.44891965389252
+          },
+          {
+            "frame": 3,
+            "floor_mm": 0.00027,
+            "wrist_height_mm": 914.2867922782898,
+            "hem_difference_mm": 39.86296057701111,
+            "sleeve_gap_mm": 61.73190101981163,
+            "mutual_gap_mm": 18.939930945634842,
+            "span_mm": 599.2774069309235,
+            "root_to_vane_gap_mm": 0.0001519626238177807,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.0082792723551393,
+            "hind_socket_gap_mm": 7.83140305429697,
+            "inner_skirt_leg_gap_mm": 33.46165642142296
+          },
+          {
+            "frame": 4,
+            "floor_mm": 0.00018,
+            "wrist_height_mm": 915.886640548706,
+            "hem_difference_mm": 40.02043604850769,
+            "sleeve_gap_mm": 61.71290948987007,
+            "mutual_gap_mm": 18.916631117463112,
+            "span_mm": 608.3896160125732,
+            "root_to_vane_gap_mm": 0.0002702825838696299,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.0082735680043697,
+            "hind_socket_gap_mm": 7.831414230167866,
+            "inner_skirt_leg_gap_mm": 33.474307507276535
+          },
+          {
+            "frame": 5,
+            "floor_mm": 0.00018,
+            "wrist_height_mm": 921.5476512908936,
+            "hem_difference_mm": 40.182918310165405,
+            "sleeve_gap_mm": 61.666060239076614,
+            "mutual_gap_mm": 18.844906240701675,
+            "span_mm": 633.5165798664093,
+            "root_to_vane_gap_mm": 0.0002590617214082158,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.0082907974720001,
+            "hind_socket_gap_mm": 7.831420749425888,
+            "inner_skirt_leg_gap_mm": 33.48676860332489
+          },
+          {
+            "frame": 6,
+            "floor_mm": 0.0003,
+            "wrist_height_mm": 931.3762187957764,
+            "hem_difference_mm": 40.34873843193054,
+            "sleeve_gap_mm": 61.640117317438126,
+            "mutual_gap_mm": 18.724219873547554,
+            "span_mm": 672.8001236915588,
+            "root_to_vane_gap_mm": 0.00014542952442297974,
+            "socket_drift_mm": 0.00011944189326376765,
+            "fore_socket_gap_mm": 1.0082857916131616,
+            "hind_socket_gap_mm": 7.83141702413559,
+            "inner_skirt_leg_gap_mm": 33.498868346214294
+          },
+          {
+            "frame": 7,
+            "floor_mm": 0.00016,
+            "wrist_height_mm": 945.5739259719849,
+            "hem_difference_mm": 40.516555309295654,
+            "sleeve_gap_mm": 61.230890452861786,
+            "mutual_gap_mm": 18.548917025327682,
+            "span_mm": 726.7471551895142,
+            "root_to_vane_gap_mm": 0.0002583106777365174,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.0082784574478865,
+            "hind_socket_gap_mm": 7.831405848264694,
+            "inner_skirt_leg_gap_mm": 33.5104763507843
+          },
+          {
+            "frame": 8,
+            "floor_mm": 0.00016,
+            "wrist_height_mm": 964.3794298171997,
+            "hem_difference_mm": 40.68475961685181,
+            "sleeve_gap_mm": 60.48136204481125,
+            "mutual_gap_mm": 18.31972971558571,
+            "span_mm": 792.1314239501953,
+            "root_to_vane_gap_mm": 0.0002642593983637198,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.0082835797220469,
+            "hind_socket_gap_mm": 7.831391878426075,
+            "inner_skirt_leg_gap_mm": 33.521395176649094
+          },
+          {
+            "frame": 9,
+            "floor_mm": 0.00022,
+            "wrist_height_mm": 987.9375696182251,
+            "hem_difference_mm": 40.8516526222229,
+            "sleeve_gap_mm": 59.73546952009201,
+            "mutual_gap_mm": 18.03824119269848,
+            "span_mm": 865.5200600624084,
+            "root_to_vane_gap_mm": 0.000149197759924391,
+            "socket_drift_mm": 0.00011920928955078125,
+            "fore_socket_gap_mm": 1.0082840453833342,
+            "hind_socket_gap_mm": 7.831389084458351,
+            "inner_skirt_leg_gap_mm": 33.531367778778076
+          },
+          {
+            "frame": 10,
+            "floor_mm": 0.00013,
+            "wrist_height_mm": 1016.1925554275513,
+            "hem_difference_mm": 41.01571440696716,
+            "sleeve_gap_mm": 59.07294154167175,
+            "mutual_gap_mm": 17.70021580159664,
+            "span_mm": 948.9959478378296,
+            "root_to_vane_gap_mm": 0.0002699743220091477,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.0082779917865992,
+            "hind_socket_gap_mm": 7.8313881531357765,
+            "inner_skirt_leg_gap_mm": 33.54021534323692
+          },
+          {
+            "frame": 11,
+            "floor_mm": 0.00032,
+            "wrist_height_mm": 1048.8111972808838,
+            "hem_difference_mm": 41.17536544799805,
+            "sleeve_gap_mm": 58.56698006391525,
+            "mutual_gap_mm": 17.283769324421883,
+            "span_mm": 1034.5932245254517,
+            "root_to_vane_gap_mm": 0.00026697625798988156,
+            "socket_drift_mm": 1.666000468656264e-05,
+            "fore_socket_gap_mm": 1.0082843946292996,
+            "hind_socket_gap_mm": 7.831406779587269,
+            "inner_skirt_leg_gap_mm": 33.54804962873459
+          },
+          {
+            "frame": 12,
+            "floor_mm": 0.00023,
+            "wrist_height_mm": 1085.1532220840454,
+            "hem_difference_mm": 41.32917523384094,
+            "sleeve_gap_mm": 58.277107775211334,
+            "mutual_gap_mm": 16.792042180895805,
+            "span_mm": 1119.323968887329,
+            "root_to_vane_gap_mm": 0.000137583796799845,
+            "socket_drift_mm": 1.4901161193847656e-05,
+            "fore_socket_gap_mm": 1.0082963854074478,
+            "hind_socket_gap_mm": 7.831381633877754,
+            "inner_skirt_leg_gap_mm": 33.554356545209885
+          },
+          {
+            "frame": 13,
+            "floor_mm": 0.00028,
+            "wrist_height_mm": 1124.2822408676147,
+            "hem_difference_mm": 41.47562384605408,
+            "sleeve_gap_mm": 58.242201805114746,
+            "mutual_gap_mm": 16.22048392891884,
+            "span_mm": 1200.6683945655823,
+            "root_to_vane_gap_mm": 0.00027516759359969,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.008296967484057,
+            "hind_socket_gap_mm": 7.831422612071037,
+            "inner_skirt_leg_gap_mm": 33.55925530195236
+          },
+          {
+            "frame": 14,
+            "floor_mm": 0.00021,
+            "wrist_height_mm": 1165.0245189666748,
+            "hem_difference_mm": 41.61339998245239,
+            "sleeve_gap_mm": 58.47549065947533,
+            "mutual_gap_mm": 15.576614998281002,
+            "span_mm": 1283.6413383483887,
+            "root_to_vane_gap_mm": 0.00013348812899494078,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.0082963854074478,
+            "hind_socket_gap_mm": 7.83140305429697,
+            "inner_skirt_leg_gap_mm": 33.562514930963516
+          },
+          {
+            "frame": 15,
+            "floor_mm": 0.00029,
+            "wrist_height_mm": 1206.0645818710327,
+            "hem_difference_mm": 41.74116253852844,
+            "sleeve_gap_mm": 58.96327644586563,
+            "mutual_gap_mm": 14.876285567879677,
+            "span_mm": 1360.365629196167,
+            "root_to_vane_gap_mm": 0.00013534651088775718,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.0082818334922194,
+            "hind_socket_gap_mm": 7.831403985619545,
+            "inner_skirt_leg_gap_mm": 33.56412053108215
+          },
+          {
+            "frame": 16,
+            "floor_mm": 0.0003,
+            "wrist_height_mm": 1246.0577487945557,
+            "hem_difference_mm": 41.85757040977478,
+            "sleeve_gap_mm": 59.667959809303284,
+            "mutual_gap_mm": 14.139358885586262,
+            "span_mm": 1428.11119556427,
+            "root_to_vane_gap_mm": 0.0002633124154272082,
+            "socket_drift_mm": 0.00011944189326376765,
+            "fore_socket_gap_mm": 1.0082591325044632,
+            "hind_socket_gap_mm": 7.831395603716373,
+            "inner_skirt_leg_gap_mm": 33.56410935521126
+          },
+          {
+            "frame": 17,
+            "floor_mm": 0.00029,
+            "wrist_height_mm": 1283.7473154067993,
+            "hem_difference_mm": 41.96169972419739,
+            "sleeve_gap_mm": 60.53409352898598,
+            "mutual_gap_mm": 13.389294035732746,
+            "span_mm": 1486.0860705375671,
+            "root_to_vane_gap_mm": 0.00018995328332493955,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.0082818334922194,
+            "hind_socket_gap_mm": 7.831403985619545,
+            "inner_skirt_leg_gap_mm": 33.56232866644859
+          },
+          {
+            "frame": 18,
+            "floor_mm": 0.00021,
+            "wrist_height_mm": 1318.0607557296753,
+            "hem_difference_mm": 42.05232858657837,
+            "sleeve_gap_mm": 61.49502098560333,
+            "mutual_gap_mm": 12.652129866182804,
+            "span_mm": 1534.0940356254578,
+            "root_to_vane_gap_mm": 0.00016344644393484486,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.0082963854074478,
+            "hind_socket_gap_mm": 7.83140305429697,
+            "inner_skirt_leg_gap_mm": 33.558882772922516
+          },
+          {
+            "frame": 19,
+            "floor_mm": 0.00028,
+            "wrist_height_mm": 1348.1744527816772,
+            "hem_difference_mm": 42.12889075279236,
+            "sleeve_gap_mm": 61.681389808654785,
+            "mutual_gap_mm": 11.95485983043909,
+            "span_mm": 1572.477638721466,
+            "root_to_vane_gap_mm": 0.0002586328093912016,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.008296967484057,
+            "hind_socket_gap_mm": 7.831422612071037,
+            "inner_skirt_leg_gap_mm": 33.5538424551487
+          },
+          {
+            "frame": 20,
+            "floor_mm": 0.00023,
+            "wrist_height_mm": 1373.5337257385254,
+            "hem_difference_mm": 42.190372943878174,
+            "sleeve_gap_mm": 61.62513792514801,
+            "mutual_gap_mm": 11.324319057166576,
+            "span_mm": 1602.016568183899,
+            "root_to_vane_gap_mm": 0.00018189184913808276,
+            "socket_drift_mm": 1.4901161193847656e-05,
+            "fore_socket_gap_mm": 1.0082963854074478,
+            "hind_socket_gap_mm": 7.831381633877754,
+            "inner_skirt_leg_gap_mm": 33.54726359248161
+          },
+          {
+            "frame": 21,
+            "floor_mm": 0.00032,
+            "wrist_height_mm": 1393.8252925872803,
+            "hem_difference_mm": 42.236149311065674,
+            "sleeve_gap_mm": 61.76872178912163,
+            "mutual_gap_mm": 10.786973871290684,
+            "span_mm": 1623.7768530845642,
+            "root_to_vane_gap_mm": 0.0002781771684112755,
+            "socket_drift_mm": 1.666000468656264e-05,
+            "fore_socket_gap_mm": 1.0082843946292996,
+            "hind_socket_gap_mm": 7.831406779587269,
+            "inner_skirt_leg_gap_mm": 33.539291471242905
+          },
+          {
+            "frame": 22,
+            "floor_mm": 0.00013,
+            "wrist_height_mm": 1408.9113473892212,
+            "hem_difference_mm": 42.26577281951904,
+            "sleeve_gap_mm": 61.88564747571945,
+            "mutual_gap_mm": 10.36743726581335,
+            "span_mm": 1638.9260292053223,
+            "root_to_vane_gap_mm": 0.0002154235829721074,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.0082779917865992,
+            "hind_socket_gap_mm": 7.8313881531357765,
+            "inner_skirt_leg_gap_mm": 33.52990373969078
+          },
+          {
+            "frame": 23,
+            "floor_mm": 0.00022,
+            "wrist_height_mm": 1418.7248945236206,
+            "hem_difference_mm": 42.27909445762634,
+            "sleeve_gap_mm": 61.911690980196,
+            "mutual_gap_mm": 10.088108479976654,
+            "span_mm": 1648.5145092010498,
+            "root_to_vane_gap_mm": 0.0002230201658903752,
+            "socket_drift_mm": 0.00011920928955078125,
+            "fore_socket_gap_mm": 1.0082840453833342,
+            "hind_socket_gap_mm": 7.831389084458351,
+            "inner_skirt_leg_gap_mm": 33.51956978440285
+          },
+          {
+            "frame": 24,
+            "floor_mm": 0.00016,
+            "wrist_height_mm": 1423.1477975845337,
+            "hem_difference_mm": 42.275696992874146,
+            "sleeve_gap_mm": 61.91566586494446,
+            "mutual_gap_mm": 9.970263577997684,
+            "span_mm": 1653.2337665557861,
+            "root_to_vane_gap_mm": 0.00022114548414720048,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.0082835797220469,
+            "hind_socket_gap_mm": 7.831391878426075,
+            "inner_skirt_leg_gap_mm": 33.50822255015373
+          },
+          {
+            "frame": 25,
+            "floor_mm": 0.00016,
+            "wrist_height_mm": 1423.2498407363892,
+            "hem_difference_mm": 42.25587844848633,
+            "sleeve_gap_mm": 61.87243014574051,
+            "mutual_gap_mm": 9.989133104681969,
+            "span_mm": 1654.3585658073425,
+            "root_to_vane_gap_mm": 0.00025122932356680394,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.0082784574478865,
+            "hind_socket_gap_mm": 7.831405848264694,
+            "inner_skirt_leg_gap_mm": 33.49610045552254
+          },
+          {
+            "frame": 26,
+            "floor_mm": 0.0003,
+            "wrist_height_mm": 1423.0413436889648,
+            "hem_difference_mm": 42.219579219818115,
+            "sleeve_gap_mm": 61.82212755084038,
+            "mutual_gap_mm": 10.019583627581596,
+            "span_mm": 1655.3983688354492,
+            "root_to_vane_gap_mm": 0.0002174752893324694,
+            "socket_drift_mm": 0.00011944189326376765,
+            "fore_socket_gap_mm": 1.0082857916131616,
+            "hind_socket_gap_mm": 7.83141702413559,
+            "inner_skirt_leg_gap_mm": 33.48340839147568
+          },
+          {
+            "frame": 27,
+            "floor_mm": 0.00018,
+            "wrist_height_mm": 1422.8185415267944,
+            "hem_difference_mm": 42.16715693473816,
+            "sleeve_gap_mm": 61.76881492137909,
+            "mutual_gap_mm": 10.052327066659927,
+            "span_mm": 1656.5934419631958,
+            "root_to_vane_gap_mm": 0.00012644053981603065,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.0082907974720001,
+            "hind_socket_gap_mm": 7.831420749425888,
+            "inner_skirt_leg_gap_mm": 33.47039222717285
+          },
+          {
+            "frame": 28,
+            "floor_mm": 0.00018,
+            "wrist_height_mm": 1422.583818435669,
+            "hem_difference_mm": 42.09902882575989,
+            "sleeve_gap_mm": 61.71277165412903,
+            "mutual_gap_mm": 10.08696760982275,
+            "span_mm": 1657.9216122627258,
+            "root_to_vane_gap_mm": 0.00019443017151843378,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.0082735680043697,
+            "hind_socket_gap_mm": 7.831414230167866,
+            "inner_skirt_leg_gap_mm": 33.45714136958122
+          },
+          {
+            "frame": 29,
+            "floor_mm": 0.00027,
+            "wrist_height_mm": 1422.339677810669,
+            "hem_difference_mm": 42.015910148620605,
+            "sleeve_gap_mm": 61.65483593940735,
+            "mutual_gap_mm": 10.123424232006073,
+            "span_mm": 1659.3632698059082,
+            "root_to_vane_gap_mm": 0.0002772777349946409,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.0082792723551393,
+            "hind_socket_gap_mm": 7.83140305429697,
+            "inner_skirt_leg_gap_mm": 33.4438718855381
+          },
+          {
+            "frame": 30,
+            "floor_mm": 0.00021,
+            "wrist_height_mm": 1422.0881462097168,
+            "hem_difference_mm": 41.918545961380005,
+            "sleeve_gap_mm": 61.59547343850136,
+            "mutual_gap_mm": 10.16048714518547,
+            "span_mm": 1660.8954668045044,
+            "root_to_vane_gap_mm": 0.000149197759924391,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.008261344395578,
+            "hind_socket_gap_mm": 7.831389084458351,
+            "inner_skirt_leg_gap_mm": 33.430684357881546
+          },
+          {
+            "frame": 31,
+            "floor_mm": 0.00029,
+            "wrist_height_mm": 1421.8313694000244,
+            "hem_difference_mm": 41.80788993835449,
+            "sleeve_gap_mm": 61.535317450761795,
+            "mutual_gap_mm": 10.198826901614666,
+            "span_mm": 1662.4967455863953,
+            "root_to_vane_gap_mm": 0.00023806907734069682,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.008270075544715,
+            "hind_socket_gap_mm": 7.831411436200142,
+            "inner_skirt_leg_gap_mm": 33.417824655771255
+          },
+          {
+            "frame": 32,
+            "floor_mm": 0.00019,
+            "wrist_height_mm": 1421.5725660324097,
+            "hem_difference_mm": 41.68498516082764,
+            "sleeve_gap_mm": 61.4747516810894,
+            "mutual_gap_mm": 10.237321257591248,
+            "span_mm": 1664.142906665802,
+            "root_to_vane_gap_mm": 0.00019385832672469405,
+            "socket_drift_mm": 7.450580596923828e-06,
+            "fore_socket_gap_mm": 1.008295570500195,
+            "hind_socket_gap_mm": 7.83141516149044,
+            "inner_skirt_leg_gap_mm": 33.40538218617439
+          },
+          {
+            "frame": 33,
+            "floor_mm": 0.00018,
+            "wrist_height_mm": 1421.3106632232666,
+            "hem_difference_mm": 41.550904512405396,
+            "sleeve_gap_mm": 61.41449138522148,
+            "mutual_gap_mm": 10.276246815919876,
+            "span_mm": 1665.8130288124084,
+            "root_to_vane_gap_mm": 0.00020674522716035426,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.0082811350002885,
+            "hind_socket_gap_mm": 7.831402122974396,
+            "inner_skirt_leg_gap_mm": 33.39356556534767
+          },
+          {
+            "frame": 34,
+            "floor_mm": 0.0002,
+            "wrist_height_mm": 1421.0519790649414,
+            "hem_difference_mm": 41.4070188999176,
+            "sleeve_gap_mm": 61.355505138635635,
+            "mutual_gap_mm": 10.314518585801125,
+            "span_mm": 1667.4854159355164,
+            "root_to_vane_gap_mm": 0.00019428736663940072,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.0082917287945747,
+            "hind_socket_gap_mm": 7.83139280974865,
+            "inner_skirt_leg_gap_mm": 33.38230028748512
+          },
+          {
+            "frame": 35,
+            "floor_mm": 0.00026,
+            "wrist_height_mm": 1420.7978248596191,
+            "hem_difference_mm": 41.25484824180603,
+            "sleeve_gap_mm": 61.29786744713783,
+            "mutual_gap_mm": 10.352523066103458,
+            "span_mm": 1669.141411781311,
+            "root_to_vane_gap_mm": 0.0002022664489231829,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.0082555236294866,
+            "hind_socket_gap_mm": 7.8314123675227165,
+            "inner_skirt_leg_gap_mm": 33.37179496884346
+          },
+          {
+            "frame": 36,
+            "floor_mm": 0.00021,
+            "wrist_height_mm": 1420.551061630249,
+            "hem_difference_mm": 41.09576344490051,
+            "sleeve_gap_mm": 61.24230474233627,
+            "mutual_gap_mm": 10.389273054897785,
+            "span_mm": 1670.7619428634644,
+            "root_to_vane_gap_mm": 0.0001627231398515505,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.0082690278068185,
+            "hind_socket_gap_mm": 7.831421680748463,
+            "inner_skirt_leg_gap_mm": 33.36211293935776
+          },
+          {
+            "frame": 37,
+            "floor_mm": 0.00017,
+            "wrist_height_mm": 1420.3146696090698,
+            "hem_difference_mm": 40.9313440322876,
+            "sleeve_gap_mm": 61.189230531454086,
+            "mutual_gap_mm": 10.424502193927765,
+            "span_mm": 1672.3321080207825,
+            "root_to_vane_gap_mm": 0.0001523274733017388,
+            "socket_drift_mm": 0.00011944189326376765,
+            "fore_socket_gap_mm": 1.0082946391776204,
+            "hind_socket_gap_mm": 7.83141516149044,
+            "inner_skirt_leg_gap_mm": 33.35326537489891
+          },
+          {
+            "frame": 38,
+            "floor_mm": 0.00029,
+            "wrist_height_mm": 1420.0901985168457,
+            "hem_difference_mm": 40.763139724731445,
+            "sleeve_gap_mm": 61.139289289712906,
+            "mutual_gap_mm": 10.458027943968773,
+            "span_mm": 1673.8382577896118,
+            "root_to_vane_gap_mm": 0.0002290371980961936,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.0082680964842439,
+            "hind_socket_gap_mm": 7.831408642232418,
+            "inner_skirt_leg_gap_mm": 33.34522619843483
+          },
+          {
+            "frame": 39,
+            "floor_mm": 0.00022,
+            "wrist_height_mm": 1419.8802709579468,
+            "hem_difference_mm": 40.592849254608154,
+            "sleeve_gap_mm": 61.09242141246796,
+            "mutual_gap_mm": 10.489806532859802,
+            "span_mm": 1675.2682328224182,
+            "root_to_vane_gap_mm": 0.0001523274733017388,
+            "socket_drift_mm": 1.4901161193847656e-05,
+            "fore_socket_gap_mm": 1.0082810185849667,
+            "hind_socket_gap_mm": 7.83141516149044,
+            "inner_skirt_leg_gap_mm": 33.338047564029694
+          },
+          {
+            "frame": 40,
+            "floor_mm": 0.00023,
+            "wrist_height_mm": 1419.6865558624268,
+            "hem_difference_mm": 40.422141551971436,
+            "sleeve_gap_mm": 61.049722135066986,
+            "mutual_gap_mm": 10.519009083509445,
+            "span_mm": 1676.6138076782227,
+            "root_to_vane_gap_mm": 0.00018925794620372471,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.00827740970999,
+            "hind_socket_gap_mm": 7.831384427845478,
+            "inner_skirt_leg_gap_mm": 33.33166614174843
+          },
+          {
+            "frame": 41,
+            "floor_mm": 9e-05,
+            "wrist_height_mm": 1418.0197715759277,
+            "hem_difference_mm": 40.25277495384216,
+            "sleeve_gap_mm": 60.99996715784073,
+            "mutual_gap_mm": 10.591329075396061,
+            "span_mm": 1676.2064695358276,
+            "root_to_vane_gap_mm": 0.00025647750589996576,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.0082756634801626,
+            "hind_socket_gap_mm": 7.831416092813015,
+            "inner_skirt_leg_gap_mm": 33.32618996500969
+          },
+          {
+            "frame": 42,
+            "floor_mm": 0.00027,
+            "wrist_height_mm": 1410.45081615448,
+            "hem_difference_mm": 40.0862991809845,
+            "sleeve_gap_mm": 60.928475111722946,
+            "mutual_gap_mm": 10.835787281394005,
+            "span_mm": 1668.8197255134583,
+            "root_to_vane_gap_mm": 0.000149197759924391,
+            "socket_drift_mm": 0.00011944189326376765,
+            "fore_socket_gap_mm": 1.008282066322863,
+            "hind_socket_gap_mm": 7.831381633877754,
+            "inner_skirt_leg_gap_mm": 33.32163393497467
+          },
+          {
+            "frame": 43,
+            "floor_mm": 0.00023,
+            "wrist_height_mm": 1396.8963623046875,
+            "hem_difference_mm": 39.924442768096924,
+            "sleeve_gap_mm": 60.9036460518837,
+            "mutual_gap_mm": 11.238547042012215,
+            "span_mm": 1653.483510017395,
+            "root_to_vane_gap_mm": 0.0001578749788677669,
+            "socket_drift_mm": 1.666000468656264e-05,
+            "fore_socket_gap_mm": 1.0082899825647473,
+            "hind_socket_gap_mm": 7.831414230167866,
+            "inner_skirt_leg_gap_mm": 33.3179347217083
+          },
+          {
+            "frame": 44,
+            "floor_mm": 0.00016,
+            "wrist_height_mm": 1377.4535655975342,
+            "hem_difference_mm": 39.768725633621216,
+            "sleeve_gap_mm": 60.73389947414398,
+            "mutual_gap_mm": 11.772059835493565,
+            "span_mm": 1629.1019916534424,
+            "root_to_vane_gap_mm": 0.00014638068535077764,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.008303021080792,
+            "hind_socket_gap_mm": 7.8313881531357765,
+            "inner_skirt_leg_gap_mm": 33.3150252699852
+          },
+          {
+            "frame": 45,
+            "floor_mm": 0.0001,
+            "wrist_height_mm": 1352.2398471832275,
+            "hem_difference_mm": 39.62063789367676,
+            "sleeve_gap_mm": 60.75131148099899,
+            "mutual_gap_mm": 12.406976893544197,
+            "span_mm": 1594.4371819496155,
+            "root_to_vane_gap_mm": 0.00014057727071303816,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.0082995286211371,
+            "hind_socket_gap_mm": 7.831414230167866,
+            "inner_skirt_leg_gap_mm": 33.31301361322403
+          },
+          {
+            "frame": 46,
+            "floor_mm": 0.00034,
+            "wrist_height_mm": 1321.5465545654297,
+            "hem_difference_mm": 39.48181867599487,
+            "sleeve_gap_mm": 61.11617386341095,
+            "mutual_gap_mm": 13.112923130393028,
+            "span_mm": 1548.4129190444946,
+            "root_to_vane_gap_mm": 0.00025484905563644134,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.0082762455567718,
+            "hind_socket_gap_mm": 7.831395603716373,
+            "inner_skirt_leg_gap_mm": 33.3118736743927
+          },
+          {
+            "frame": 47,
+            "floor_mm": 0.00024,
+            "wrist_height_mm": 1285.9489917755127,
+            "hem_difference_mm": 39.35346007347107,
+            "sleeve_gap_mm": 61.457082629203796,
+            "mutual_gap_mm": 13.857943937182426,
+            "span_mm": 1490.3817176818848,
+            "root_to_vane_gap_mm": 0.00027171645911039377,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.00827740970999,
+            "hind_socket_gap_mm": 7.831397466361523,
+            "inner_skirt_leg_gap_mm": 33.31157565116882
+          },
+          {
+            "frame": 48,
+            "floor_mm": 0.00021,
+            "wrist_height_mm": 1246.3631629943848,
+            "hem_difference_mm": 39.23684358596802,
+            "sleeve_gap_mm": 60.43325737118721,
+            "mutual_gap_mm": 14.610831625759602,
+            "span_mm": 1420.3143119812012,
+            "root_to_vane_gap_mm": 0.00015359765370703826,
+            "socket_drift_mm": 1.4901161193847656e-05,
+            "fore_socket_gap_mm": 1.0082736844196916,
+            "hind_socket_gap_mm": 7.831402122974396,
+            "inner_skirt_leg_gap_mm": 33.312030136585236
+          },
+          {
+            "frame": 49,
+            "floor_mm": 0.00024,
+            "wrist_height_mm": 1204.0324211120605,
+            "hem_difference_mm": 39.13307189941406,
+            "sleeve_gap_mm": 59.55725163221359,
+            "mutual_gap_mm": 15.343003906309605,
+            "span_mm": 1338.9238119125366,
+            "root_to_vane_gap_mm": 0.0001423431399416586,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.00827740970999,
+            "hind_socket_gap_mm": 7.831397466361523,
+            "inner_skirt_leg_gap_mm": 33.313389867544174
+          },
+          {
+            "frame": 50,
+            "floor_mm": 0.00034,
+            "wrist_height_mm": 1160.451054573059,
+            "hem_difference_mm": 39.043128490448,
+            "sleeve_gap_mm": 58.9032806456089,
+            "mutual_gap_mm": 16.028208658099174,
+            "span_mm": 1248.730719089508,
+            "root_to_vane_gap_mm": 0.00026915060402643576,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.0082762455567718,
+            "hind_socket_gap_mm": 7.831395603716373,
+            "inner_skirt_leg_gap_mm": 33.3155021071434
+          },
+          {
+            "frame": 51,
+            "floor_mm": 0.0001,
+            "wrist_height_mm": 1117.235541343689,
+            "hem_difference_mm": 38.968026638031006,
+            "sleeve_gap_mm": 58.52576345205307,
+            "mutual_gap_mm": 16.645224764943123,
+            "span_mm": 1159.1735482215881,
+            "root_to_vane_gap_mm": 0.0002495666535651253,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.0082995286211371,
+            "hind_socket_gap_mm": 7.831414230167866,
+            "inner_skirt_leg_gap_mm": 33.318404108285904
+          },
+          {
+            "frame": 52,
+            "floor_mm": 0.00016,
+            "wrist_height_mm": 1075.9681463241577,
+            "hem_difference_mm": 38.908302783966064,
+            "sleeve_gap_mm": 58.4508553147316,
+            "mutual_gap_mm": 17.17943139374256,
+            "span_mm": 1064.8682713508606,
+            "root_to_vane_gap_mm": 0.00016676656855452165,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.008303021080792,
+            "hind_socket_gap_mm": 7.8313881531357765,
+            "inner_skirt_leg_gap_mm": 33.32212194800377
+          },
+          {
+            "frame": 53,
+            "floor_mm": 0.00023,
+            "wrist_height_mm": 1038.0414724349976,
+            "hem_difference_mm": 38.864463567733765,
+            "sleeve_gap_mm": 58.67060273885727,
+            "mutual_gap_mm": 17.6263228058815,
+            "span_mm": 968.7644839286804,
+            "root_to_vane_gap_mm": 0.00018566751691651007,
+            "socket_drift_mm": 1.666000468656264e-05,
+            "fore_socket_gap_mm": 1.0082899825647473,
+            "hind_socket_gap_mm": 7.831414230167866,
+            "inner_skirt_leg_gap_mm": 33.326636999845505
+          },
+          {
+            "frame": 54,
+            "floor_mm": 0.00027,
+            "wrist_height_mm": 1004.5329332351685,
+            "hem_difference_mm": 38.8370156288147,
+            "sleeve_gap_mm": 59.14323404431343,
+            "mutual_gap_mm": 17.99261011183262,
+            "span_mm": 876.0077059268951,
+            "root_to_vane_gap_mm": 0.00027395452661949093,
+            "socket_drift_mm": 0.00011944189326376765,
+            "fore_socket_gap_mm": 1.008282066322863,
+            "hind_socket_gap_mm": 7.831381633877754,
+            "inner_skirt_leg_gap_mm": 33.33192318677902
+          },
+          {
+            "frame": 55,
+            "floor_mm": 9e-05,
+            "wrist_height_mm": 976.134717464447,
+            "hem_difference_mm": 38.82622718811035,
+            "sleeve_gap_mm": 59.799063950777054,
+            "mutual_gap_mm": 18.290571868419647,
+            "span_mm": 793.4021353721619,
+            "root_to_vane_gap_mm": 0.00023946401483954105,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.0082756634801626,
+            "hind_socket_gap_mm": 7.831416092813015,
+            "inner_skirt_leg_gap_mm": 33.337969332933426
+          },
+          {
+            "frame": 56,
+            "floor_mm": 0.00023,
+            "wrist_height_mm": 953.1477689743042,
+            "hem_difference_mm": 38.83206844329834,
+            "sleeve_gap_mm": 60.54996699094772,
+            "mutual_gap_mm": 18.534351140260696,
+            "span_mm": 719.3301320075989,
+            "root_to_vane_gap_mm": 0.00015359765370703826,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.00827740970999,
+            "hind_socket_gap_mm": 7.831384427845478,
+            "inner_skirt_leg_gap_mm": 33.34477171301842
+          },
+          {
+            "frame": 57,
+            "floor_mm": 0.00022,
+            "wrist_height_mm": 935.5430006980896,
+            "hem_difference_mm": 38.85442018508911,
+            "sleeve_gap_mm": 61.29991263151169,
+            "mutual_gap_mm": 18.72902177274227,
+            "span_mm": 660.5660021305084,
+            "root_to_vane_gap_mm": 0.00027253241796643124,
+            "socket_drift_mm": 1.4901161193847656e-05,
+            "fore_socket_gap_mm": 1.0082810185849667,
+            "hind_socket_gap_mm": 7.83141516149044,
+            "inner_skirt_leg_gap_mm": 33.352311700582504
+          },
+          {
+            "frame": 58,
+            "floor_mm": 0.00029,
+            "wrist_height_mm": 923.0800271034241,
+            "hem_difference_mm": 38.89325261116028,
+            "sleeve_gap_mm": 61.658140271902084,
+            "mutual_gap_mm": 18.870104104280472,
+            "span_mm": 615.6103610992432,
+            "root_to_vane_gap_mm": 0.00017349617564832442,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.0082680964842439,
+            "hind_socket_gap_mm": 7.831408642232418,
+            "inner_skirt_leg_gap_mm": 33.360596746206284
+          },
+          {
+            "frame": 59,
+            "floor_mm": 0.00017,
+            "wrist_height_mm": 915.4689311981201,
+            "hem_difference_mm": 38.947880268096924,
+            "sleeve_gap_mm": 61.72947213053703,
+            "mutual_gap_mm": 18.955936655402184,
+            "span_mm": 588.4293019771576,
+            "root_to_vane_gap_mm": 0.00015997075308860076,
+            "socket_drift_mm": 0.00011944189326376765,
+            "fore_socket_gap_mm": 1.0082946391776204,
+            "hind_socket_gap_mm": 7.83141516149044,
+            "inner_skirt_leg_gap_mm": 33.36962312459946
+          },
+          {
+            "frame": 60,
+            "floor_mm": 0.00021,
+            "wrist_height_mm": 912.5581979751587,
+            "hem_difference_mm": 39.01788592338562,
+            "sleeve_gap_mm": 61.76674738526344,
+            "mutual_gap_mm": 18.987243995070457,
+            "span_mm": 578.6569118499756,
+            "root_to_vane_gap_mm": 0.00027847636374644935,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.0082690278068185,
+            "hind_socket_gap_mm": 7.831421680748463,
+            "inner_skirt_leg_gap_mm": 33.379241824150085
+          },
+          {
+            "frame": 61,
+            "floor_mm": 0.00026,
+            "wrist_height_mm": 912.7448201179504,
+            "hem_difference_mm": 39.102524518966675,
+            "sleeve_gap_mm": 61.762068420648575,
+            "mutual_gap_mm": 18.981782719492912,
+            "span_mm": 581.0648500919342,
+            "root_to_vane_gap_mm": 0.00017647026595568605,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.0082555236294866,
+            "hind_socket_gap_mm": 7.8314123675227165,
+            "inner_skirt_leg_gap_mm": 33.389560878276825
+          },
+          {
+            "frame": 62,
+            "floor_mm": 0.0002,
+            "wrist_height_mm": 913.0024909973145,
+            "hem_difference_mm": 39.200931787490845,
+            "sleeve_gap_mm": 61.75655126571655,
+            "mutual_gap_mm": 18.975427374243736,
+            "span_mm": 583.8477313518524,
+            "root_to_vane_gap_mm": 0.0002773778078335454,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.0082917287945747,
+            "hind_socket_gap_mm": 7.83139280974865,
+            "inner_skirt_leg_gap_mm": 33.400487154722214
+          },
+          {
+            "frame": 63,
+            "floor_mm": 0.00018,
+            "wrist_height_mm": 913.2657051086426,
+            "hem_difference_mm": 39.31230306625366,
+            "sleeve_gap_mm": 61.75118312239647,
+            "mutual_gap_mm": 18.96854303777218,
+            "span_mm": 586.7297053337097,
+            "root_to_vane_gap_mm": 0.00015359765370703826,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 1.0082811350002885,
+            "hind_socket_gap_mm": 7.831402122974396,
+            "inner_skirt_leg_gap_mm": 33.41199457645416
+          },
+          {
+            "frame": 64,
+            "floor_mm": 0.00019,
+            "wrist_height_mm": 913.533091545105,
+            "hem_difference_mm": 39.435356855392456,
+            "sleeve_gap_mm": 61.74595281481743,
+            "mutual_gap_mm": 18.961580470204353,
+            "span_mm": 589.6809101104736,
+            "root_to_vane_gap_mm": 0.0002640492482441914,
+            "socket_drift_mm": 7.450580596923828e-06,
+            "fore_socket_gap_mm": 1.008295570500195,
+            "hind_socket_gap_mm": 7.83141516149044,
+            "inner_skirt_leg_gap_mm": 33.42393413186073
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Left long wing/Left lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Right long wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Right long wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "muslin sleeve/Wing sockets": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "leg/Saffron underskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left embroidered slipper/Right embroidered slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.00011,
+            0.00036
+          ],
+          "wrist_height_mm": [
+            910.85476,
+            916.16637
+          ],
+          "hem_difference_mm": [
+            38.82608,
+            42.27954
+          ],
+          "sleeve_gap_mm": [
+            61.70691,
+            61.81021
+          ],
+          "mutual_gap_mm": [
+            18.87193,
+            19.01916
+          ],
+          "span_mm": [
+            564.30382,
+            632.09176
+          ],
+          "root_to_vane_gap_mm": [
+            0.00013,
+            0.0004
+          ],
+          "socket_drift_mm": [
+            1e-05,
+            0.00012
+          ],
+          "fore_socket_gap_mm": [
+            1.00826,
+            1.00831
+          ],
+          "hind_socket_gap_mm": [
+            7.83138,
+            7.83142
+          ],
+          "inner_skirt_leg_gap_mm": [
+            33.3116,
+            33.56423
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Left long wing/Left lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Right long wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Right long wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "muslin sleeve/Wing sockets": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "leg/Saffron underskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left embroidered slipper/Right embroidered slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00023,
+            2.23455
+          ],
+          "wrist_height_mm": [
+            872.94948,
+            899.61684
+          ],
+          "hem_difference_mm": [
+            62.49616,
+            66.82375
+          ],
+          "sleeve_gap_mm": [
+            60.28748,
+            62.27748
+          ],
+          "mutual_gap_mm": [
+            18.71306,
+            19.16227
+          ],
+          "span_mm": [
+            530.22158,
+            670.15615
+          ],
+          "root_to_vane_gap_mm": [
+            0.00013,
+            0.00039
+          ],
+          "socket_drift_mm": [
+            0.0,
+            1e-05
+          ],
+          "fore_socket_gap_mm": [
+            1.00825,
+            1.00827
+          ],
+          "hind_socket_gap_mm": [
+            7.83133,
+            7.83138
+          ],
+          "inner_skirt_leg_gap_mm": [
+            20.50653,
+            33.53341
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Left long wing/Left lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Right long wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Right long wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "muslin sleeve/Wing sockets": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "leg/Saffron underskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left embroidered slipper/Right embroidered slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            9e-05,
+            0.00041
+          ],
+          "wrist_height_mm": [
+            881.28418,
+            914.841
+          ],
+          "hem_difference_mm": [
+            11.73741,
+            100.94777
+          ],
+          "sleeve_gap_mm": [
+            61.70686,
+            61.81025
+          ],
+          "mutual_gap_mm": [
+            18.87213,
+            19.01926
+          ],
+          "span_mm": [
+            543.31814,
+            648.23242
+          ],
+          "root_to_vane_gap_mm": [
+            3e-05,
+            0.00028
+          ],
+          "socket_drift_mm": [
+            1e-05,
+            0.00012
+          ],
+          "fore_socket_gap_mm": [
+            1.00825,
+            1.00831
+          ],
+          "hind_socket_gap_mm": [
+            7.83138,
+            7.83144
+          ],
+          "inner_skirt_leg_gap_mm": [
+            21.21431,
+            33.54574
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Left long wing/Left lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Right long wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Right long wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "muslin sleeve/Wing sockets": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "leg/Saffron underskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left embroidered slipper/Right embroidered slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00015,
+            0.00012
+          ],
+          "wrist_height_mm": [
+            880.16653,
+            897.40515
+          ],
+          "hem_difference_mm": [
+            52.33848,
+            65.68843
+          ],
+          "sleeve_gap_mm": [
+            60.85932,
+            62.01136
+          ],
+          "mutual_gap_mm": [
+            18.71096,
+            19.1623
+          ],
+          "span_mm": [
+            528.61315,
+            670.62119
+          ],
+          "root_to_vane_gap_mm": [
+            0.00014,
+            0.00029
+          ],
+          "socket_drift_mm": [
+            1e-05,
+            0.00012
+          ],
+          "fore_socket_gap_mm": [
+            1.00831,
+            1.00834
+          ],
+          "hind_socket_gap_mm": [
+            7.83133,
+            7.83138
+          ],
+          "inner_skirt_leg_gap_mm": [
+            15.68897,
+            33.37331
+          ]
+        }
+      }
+    }
+  },
+  "40m": {
+    "sha256": "32da55161a3b4b678728a831a6a66ede2d53c0111142739d2febbd63a8496f41",
+    "triangles_by_section": {
+      "Left long wing": 80,
+      "Gathered marigold skirt": 240,
+      "arm": 346,
+      "muslin sleeve": 336,
+      "Striped apron": 192,
+      "Saffron underskirt": 240,
+      "Burgundy gathering bows": 56,
+      "Right embroidered slipper": 143,
+      "Right lesser wing": 80,
+      "leg": 300,
+      "Wing sockets": 82,
+      "Striped back drape": 192,
+      "Cascading curls": 307,
+      "Left lesser wing": 80,
+      "Left embroidered slipper": 143,
+      "Right long wing": 80
+    },
+    "method": "exported exact _SECTION provenance and separately skinned membranes",
+    "clips": {
+      "action_331_gather_lift": {
+        "frames": 65,
+        "contact": {
+          "Left long wing/Left lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Right long wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Right long wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "muslin sleeve/Wing sockets": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "leg/Saffron underskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left embroidered slipper/Right embroidered slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -8e-05,
+            0.00014
+          ],
+          "wrist_height_mm": [
+            912.5582,
+            1423.2496
+          ],
+          "hem_difference_mm": [
+            39.08002,
+            42.05972
+          ],
+          "sleeve_gap_mm": [
+            57.99383,
+            64.52762
+          ],
+          "mutual_gap_mm": [
+            9.97007,
+            18.98717
+          ],
+          "span_mm": [
+            575.89591,
+            1676.61345
+          ],
+          "root_to_vane_gap_mm": [
+            0.00014,
+            0.00044
+          ],
+          "socket_drift_mm": [
+            1e-05,
+            0.00012
+          ],
+          "fore_socket_gap_mm": [
+            0.00048,
+            0.00072
+          ],
+          "hind_socket_gap_mm": [
+            0.00018,
+            0.00029
+          ],
+          "inner_skirt_leg_gap_mm": [
+            43.44425,
+            46.31096
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -7e-05,
+            "wrist_height_mm": 913.5327339172363,
+            "hem_difference_mm": 39.60233926773071,
+            "sleeve_gap_mm": 59.6313439309597,
+            "mutual_gap_mm": 18.961524590849876,
+            "span_mm": 588.683009147644,
+            "root_to_vane_gap_mm": 0.00026708019618126855,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.00020874925610314676,
+            "inner_skirt_leg_gap_mm": 44.8899120092392
+          },
+          {
+            "frame": 1,
+            "floor_mm": 9e-05,
+            "wrist_height_mm": 913.7864112854004,
+            "hem_difference_mm": 39.71746563911438,
+            "sleeve_gap_mm": 59.625107795000076,
+            "mutual_gap_mm": 18.954358994960785,
+            "span_mm": 592.1969711780548,
+            "root_to_vane_gap_mm": 0.0002821400073571567,
+            "socket_drift_mm": 0.0001194999734487045,
+            "fore_socket_gap_mm": 0.0005998064693812921,
+            "hind_socket_gap_mm": 0.0002936133682851505,
+            "inner_skirt_leg_gap_mm": 44.749487191438675
+          },
+          {
+            "frame": 2,
+            "floor_mm": -7e-05,
+            "wrist_height_mm": 914.038360118866,
+            "hem_difference_mm": 39.84060883522034,
+            "sleeve_gap_mm": 59.61920693516731,
+            "mutual_gap_mm": 18.947061151266098,
+            "span_mm": 595.7405865192413,
+            "root_to_vane_gap_mm": 0.0001399836975224389,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005990192448734888,
+            "hind_socket_gap_mm": 0.00021490760104825313,
+            "inner_skirt_leg_gap_mm": 44.61018741130829
+          },
+          {
+            "frame": 3,
+            "floor_mm": 0.00014,
+            "wrist_height_mm": 914.2864942550659,
+            "hem_difference_mm": 39.970725774765015,
+            "sleeve_gap_mm": 59.61349233984947,
+            "mutual_gap_mm": 18.939979374408722,
+            "span_mm": 599.2774367332458,
+            "root_to_vane_gap_mm": 0.0002821400073571567,
+            "socket_drift_mm": 0.00011920928955078125,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.00020874925610314676,
+            "inner_skirt_leg_gap_mm": 44.4733202457428
+          },
+          {
+            "frame": 4,
+            "floor_mm": 6e-05,
+            "wrist_height_mm": 915.8863425254822,
+            "hem_difference_mm": 40.10644555091858,
+            "sleeve_gap_mm": 59.578463435173035,
+            "mutual_gap_mm": 18.916599452495575,
+            "span_mm": 608.3896160125732,
+            "root_to_vane_gap_mm": 0.00040876469142858696,
+            "socket_drift_mm": 1.4901161193847656e-05,
+            "fore_socket_gap_mm": 0.00048152890030905837,
+            "hind_socket_gap_mm": 0.00020267771105864085,
+            "inner_skirt_leg_gap_mm": 44.34024542570114
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.0,
+            "wrist_height_mm": 921.5474128723145,
+            "hem_difference_mm": 40.24651646614075,
+            "sleeve_gap_mm": 59.4710037112236,
+            "mutual_gap_mm": 18.844764679670334,
+            "span_mm": 633.5166692733765,
+            "root_to_vane_gap_mm": 0.00028085824510526436,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048152890030905837,
+            "hind_socket_gap_mm": 0.00020267771105864085,
+            "inner_skirt_leg_gap_mm": 44.21223700046539
+          },
+          {
+            "frame": 6,
+            "floor_mm": 8e-05,
+            "wrist_height_mm": 931.376039981842,
+            "hem_difference_mm": 40.38959741592407,
+            "sleeve_gap_mm": 59.338461607694626,
+            "mutual_gap_mm": 18.724236637353897,
+            "span_mm": 672.8001236915588,
+            "root_to_vane_gap_mm": 0.0004210731674447743,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005983238224871457,
+            "hind_socket_gap_mm": 0.0002936133682851505,
+            "inner_skirt_leg_gap_mm": 44.09056901931763
+          },
+          {
+            "frame": 7,
+            "floor_mm": -1e-05,
+            "wrist_height_mm": 945.5735683441162,
+            "hem_difference_mm": 40.53443670272827,
+            "sleeve_gap_mm": 59.04572084546089,
+            "mutual_gap_mm": 18.548794090747833,
+            "span_mm": 723.8410413265228,
+            "root_to_vane_gap_mm": 0.00026593460233925725,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005990192448734888,
+            "hind_socket_gap_mm": 0.00020874925610314676,
+            "inner_skirt_leg_gap_mm": 43.976444751024246
+          },
+          {
+            "frame": 8,
+            "floor_mm": -3e-05,
+            "wrist_height_mm": 964.3792510032654,
+            "hem_difference_mm": 40.67954421043396,
+            "sleeve_gap_mm": 58.61296132206917,
+            "mutual_gap_mm": 18.31968128681183,
+            "span_mm": 786.7361605167389,
+            "root_to_vane_gap_mm": 0.00039516183392152016,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.00020267771105864085,
+            "inner_skirt_leg_gap_mm": 43.870959430933
+          },
+          {
+            "frame": 9,
+            "floor_mm": 5e-05,
+            "wrist_height_mm": 987.9376292228699,
+            "hem_difference_mm": 40.82357883453369,
+            "sleeve_gap_mm": 58.2488588988781,
+            "mutual_gap_mm": 18.038230016827583,
+            "span_mm": 865.3811514377594,
+            "root_to_vane_gap_mm": 0.0003904274876731506,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005998064693812921,
+            "hind_socket_gap_mm": 0.00020888218443815276,
+            "inner_skirt_leg_gap_mm": 43.77520829439163
+          },
+          {
+            "frame": 10,
+            "floor_mm": 1e-05,
+            "wrist_height_mm": 1016.1921977996826,
+            "hem_difference_mm": 40.965259075164795,
+            "sleeve_gap_mm": 58.0228716135025,
+            "mutual_gap_mm": 17.699912190437317,
+            "span_mm": 948.99582862854,
+            "root_to_vane_gap_mm": 0.0003904274876731506,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00047968086391847464,
+            "hind_socket_gap_mm": 0.00017896908843795245,
+            "inner_skirt_leg_gap_mm": 43.69018226861954
+          },
+          {
+            "frame": 11,
+            "floor_mm": 5e-05,
+            "wrist_height_mm": 1048.8111972808838,
+            "hem_difference_mm": 41.10312461853027,
+            "sleeve_gap_mm": 57.99382925033569,
+            "mutual_gap_mm": 17.283441498875618,
+            "span_mm": 1034.5933437347412,
+            "root_to_vane_gap_mm": 0.00014077457421990403,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.00020888218443815276,
+            "inner_skirt_leg_gap_mm": 43.61666738986969
+          },
+          {
+            "frame": 12,
+            "floor_mm": 6e-05,
+            "wrist_height_mm": 1085.1529836654663,
+            "hem_difference_mm": 41.23598337173462,
+            "sleeve_gap_mm": 58.20241570472717,
+            "mutual_gap_mm": 16.792140901088715,
+            "span_mm": 1119.3240284919739,
+            "root_to_vane_gap_mm": 0.00016357375898223836,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.0002028146042221124,
+            "inner_skirt_leg_gap_mm": 43.55547949671745
+          },
+          {
+            "frame": 13,
+            "floor_mm": 1e-05,
+            "wrist_height_mm": 1124.281883239746,
+            "hem_difference_mm": 41.36261343955994,
+            "sleeve_gap_mm": 58.66598337888718,
+            "mutual_gap_mm": 16.22023433446884,
+            "span_mm": 1200.6683945655823,
+            "root_to_vane_gap_mm": 0.00027607393349171616,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005990192448734888,
+            "hind_socket_gap_mm": 0.0002028146042221124,
+            "inner_skirt_leg_gap_mm": 43.5071662068367
+          },
+          {
+            "frame": 14,
+            "floor_mm": 9e-05,
+            "wrist_height_mm": 1165.0242805480957,
+            "hem_difference_mm": 41.48167371749878,
+            "sleeve_gap_mm": 59.37597528100014,
+            "mutual_gap_mm": 15.5764976516366,
+            "span_mm": 1283.6414575576782,
+            "root_to_vane_gap_mm": 0.000442541903566962,
+            "socket_drift_mm": 8.33000234328132e-06,
+            "fore_socket_gap_mm": 0.0005990192448734888,
+            "hind_socket_gap_mm": 0.00028942412200194667,
+            "inner_skirt_leg_gap_mm": 43.472349643707275
+          },
+          {
+            "frame": 15,
+            "floor_mm": 6e-05,
+            "wrist_height_mm": 1206.0643434524536,
+            "hem_difference_mm": 41.592150926589966,
+            "sleeve_gap_mm": 60.30050665140152,
+            "mutual_gap_mm": 14.876086264848709,
+            "span_mm": 1360.365629196167,
+            "root_to_vane_gap_mm": 0.00027161428306499147,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0007183920729403326,
+            "hind_socket_gap_mm": 0.00019684202356984315,
+            "inner_skirt_leg_gap_mm": 43.45126450061798
+          },
+          {
+            "frame": 16,
+            "floor_mm": 6e-05,
+            "wrist_height_mm": 1246.0577487945557,
+            "hem_difference_mm": 41.69300198554993,
+            "sleeve_gap_mm": 61.38875335454941,
+            "mutual_gap_mm": 14.139238744974136,
+            "span_mm": 1428.1110167503357,
+            "root_to_vane_gap_mm": 0.00026193850999334245,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005983238224871457,
+            "hind_socket_gap_mm": 0.000293707898890716,
+            "inner_skirt_leg_gap_mm": 43.44424977898598
+          },
+          {
+            "frame": 17,
+            "floor_mm": 6e-05,
+            "wrist_height_mm": 1283.7470769882202,
+            "hem_difference_mm": 41.783154010772705,
+            "sleeve_gap_mm": 62.57779151201248,
+            "mutual_gap_mm": 13.389136642217636,
+            "span_mm": 1486.0863089561462,
+            "root_to_vane_gap_mm": 0.00016049041562382627,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0007183920729403326,
+            "hind_socket_gap_mm": 0.00019684202356984315,
+            "inner_skirt_leg_gap_mm": 43.45126450061798
+          },
+          {
+            "frame": 18,
+            "floor_mm": 9e-05,
+            "wrist_height_mm": 1318.0605173110962,
+            "hem_difference_mm": 41.86174273490906,
+            "sleeve_gap_mm": 63.80023807287216,
+            "mutual_gap_mm": 12.651991099119186,
+            "span_mm": 1534.0940952301025,
+            "root_to_vane_gap_mm": 0.000280066529967371,
+            "socket_drift_mm": 8.33000234328132e-06,
+            "fore_socket_gap_mm": 0.0005990192448734888,
+            "hind_socket_gap_mm": 0.00028942412200194667,
+            "inner_skirt_leg_gap_mm": 43.472349643707275
+          },
+          {
+            "frame": 19,
+            "floor_mm": 1e-05,
+            "wrist_height_mm": 1348.1742143630981,
+            "hem_difference_mm": 41.92820191383362,
+            "sleeve_gap_mm": 64.11708891391754,
+            "mutual_gap_mm": 11.954707093536854,
+            "span_mm": 1572.4776983261108,
+            "root_to_vane_gap_mm": 0.0002700771233321575,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005990192448734888,
+            "hind_socket_gap_mm": 0.0002028146042221124,
+            "inner_skirt_leg_gap_mm": 43.5071662068367
+          },
+          {
+            "frame": 20,
+            "floor_mm": 6e-05,
+            "wrist_height_mm": 1373.5336065292358,
+            "hem_difference_mm": 41.98160767555237,
+            "sleeve_gap_mm": 64.04047459363937,
+            "mutual_gap_mm": 11.324170045554638,
+            "span_mm": 1602.0165085792542,
+            "root_to_vane_gap_mm": 0.00028904028681608906,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.0002028146042221124,
+            "inner_skirt_leg_gap_mm": 43.55547949671745
+          },
+          {
+            "frame": 21,
+            "floor_mm": 5e-05,
+            "wrist_height_mm": 1393.8254117965698,
+            "hem_difference_mm": 42.02157258987427,
+            "sleeve_gap_mm": 64.13925439119339,
+            "mutual_gap_mm": 10.786700062453747,
+            "span_mm": 1623.7769722938538,
+            "root_to_vane_gap_mm": 0.00023806907734069682,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.00020888218443815276,
+            "inner_skirt_leg_gap_mm": 43.61666738986969
+          },
+          {
+            "frame": 22,
+            "floor_mm": 1e-05,
+            "wrist_height_mm": 1408.9112281799316,
+            "hem_difference_mm": 42.0476496219635,
+            "sleeve_gap_mm": 64.31108713150024,
+            "mutual_gap_mm": 10.367214679718018,
+            "span_mm": 1638.9262676239014,
+            "root_to_vane_gap_mm": 0.00033253303399760625,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00047968086391847464,
+            "hind_socket_gap_mm": 0.00017896908843795245,
+            "inner_skirt_leg_gap_mm": 43.69018226861954
+          },
+          {
+            "frame": 23,
+            "floor_mm": 5e-05,
+            "wrist_height_mm": 1418.7248945236206,
+            "hem_difference_mm": 42.05971956253052,
+            "sleeve_gap_mm": 64.46434557437897,
+            "mutual_gap_mm": 10.087994858622551,
+            "span_mm": 1648.5146284103394,
+            "root_to_vane_gap_mm": 0.0003221030056010932,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005998064693812921,
+            "hind_socket_gap_mm": 0.00020888218443815276,
+            "inner_skirt_leg_gap_mm": 43.77520829439163
+          },
+          {
+            "frame": 24,
+            "floor_mm": -3e-05,
+            "wrist_height_mm": 1423.1476783752441,
+            "hem_difference_mm": 42.057305574417114,
+            "sleeve_gap_mm": 64.52762335538864,
+            "mutual_gap_mm": 9.970070794224739,
+            "span_mm": 1653.233826160431,
+            "root_to_vane_gap_mm": 0.0002803636789394659,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.00020267771105864085,
+            "inner_skirt_leg_gap_mm": 43.870959430933
+          },
+          {
+            "frame": 25,
+            "floor_mm": -1e-05,
+            "wrist_height_mm": 1423.24960231781,
+            "hem_difference_mm": 42.04076528549194,
+            "sleeve_gap_mm": 64.49125707149506,
+            "mutual_gap_mm": 9.989049285650253,
+            "span_mm": 1654.3588042259216,
+            "root_to_vane_gap_mm": 0.00028904028681608906,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005990192448734888,
+            "hind_socket_gap_mm": 0.00020874925610314676,
+            "inner_skirt_leg_gap_mm": 43.976444751024246
+          },
+          {
+            "frame": 26,
+            "floor_mm": 8e-05,
+            "wrist_height_mm": 1423.0411052703857,
+            "hem_difference_mm": 42.00989007949829,
+            "sleeve_gap_mm": 64.44443017244339,
+            "mutual_gap_mm": 10.01958642154932,
+            "span_mm": 1655.3987860679626,
+            "root_to_vane_gap_mm": 0.00030800740091763146,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005983238224871457,
+            "hind_socket_gap_mm": 0.0002936133682851505,
+            "inner_skirt_leg_gap_mm": 44.09056901931763
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.0,
+            "wrist_height_mm": 1422.8184223175049,
+            "hem_difference_mm": 41.965216398239136,
+            "sleeve_gap_mm": 64.39460068941116,
+            "mutual_gap_mm": 10.052196681499481,
+            "span_mm": 1656.5932631492615,
+            "root_to_vane_gap_mm": 0.0002772777349946409,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048152890030905837,
+            "hind_socket_gap_mm": 0.00020267771105864085,
+            "inner_skirt_leg_gap_mm": 44.21223700046539
+          },
+          {
+            "frame": 28,
+            "floor_mm": 6e-05,
+            "wrist_height_mm": 1422.5836992263794,
+            "hem_difference_mm": 41.906923055648804,
+            "sleeve_gap_mm": 64.34231251478195,
+            "mutual_gap_mm": 10.086918249726295,
+            "span_mm": 1657.9214334487915,
+            "root_to_vane_gap_mm": 0.0002867263901862316,
+            "socket_drift_mm": 1.4901161193847656e-05,
+            "fore_socket_gap_mm": 0.00048152890030905837,
+            "hind_socket_gap_mm": 0.00020267771105864085,
+            "inner_skirt_leg_gap_mm": 44.34024542570114
+          },
+          {
+            "frame": 29,
+            "floor_mm": 0.00014,
+            "wrist_height_mm": 1422.3394393920898,
+            "hem_difference_mm": 41.83575510978699,
+            "sleeve_gap_mm": 64.28791582584381,
+            "mutual_gap_mm": 10.12318767607212,
+            "span_mm": 1659.3637466430664,
+            "root_to_vane_gap_mm": 0.0002300046304526404,
+            "socket_drift_mm": 0.00011920928955078125,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.00020874925610314676,
+            "inner_skirt_leg_gap_mm": 44.4733202457428
+          },
+          {
+            "frame": 30,
+            "floor_mm": -7e-05,
+            "wrist_height_mm": 1422.0879077911377,
+            "hem_difference_mm": 41.7521595954895,
+            "sleeve_gap_mm": 64.23207372426987,
+            "mutual_gap_mm": 10.160629637539387,
+            "span_mm": 1660.895824432373,
+            "root_to_vane_gap_mm": 0.0003362680729424028,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005990192448734888,
+            "hind_socket_gap_mm": 0.00021490760104825313,
+            "inner_skirt_leg_gap_mm": 44.61018741130829
+          },
+          {
+            "frame": 31,
+            "floor_mm": 9e-05,
+            "wrist_height_mm": 1421.831488609314,
+            "hem_difference_mm": 41.65711998939514,
+            "sleeve_gap_mm": 64.17553871870041,
+            "mutual_gap_mm": 10.19880548119545,
+            "span_mm": 1662.4966859817505,
+            "root_to_vane_gap_mm": 0.00029820944291714113,
+            "socket_drift_mm": 0.0001194999734487045,
+            "fore_socket_gap_mm": 0.0005998064693812921,
+            "hind_socket_gap_mm": 0.0002936133682851505,
+            "inner_skirt_leg_gap_mm": 44.749487191438675
+          },
+          {
+            "frame": 32,
+            "floor_mm": -7e-05,
+            "wrist_height_mm": 1421.5724468231201,
+            "hem_difference_mm": 41.55147075653076,
+            "sleeve_gap_mm": 64.11852687597275,
+            "mutual_gap_mm": 10.23737620562315,
+            "span_mm": 1664.1428470611572,
+            "root_to_vane_gap_mm": 0.0004441695864443318,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.00020874925610314676,
+            "inner_skirt_leg_gap_mm": 44.8899120092392
+          },
+          {
+            "frame": 33,
+            "floor_mm": 4e-05,
+            "wrist_height_mm": 1421.3109016418457,
+            "hem_difference_mm": 41.43616557121277,
+            "sleeve_gap_mm": 64.06167149543762,
+            "mutual_gap_mm": 10.27611643075943,
+            "span_mm": 1665.8126711845398,
+            "root_to_vane_gap_mm": 0.00018995328332493955,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005990192448734888,
+            "hind_socket_gap_mm": 0.000285173342717826,
+            "inner_skirt_leg_gap_mm": 45.0301431119442
+          },
+          {
+            "frame": 34,
+            "floor_mm": 5e-05,
+            "wrist_height_mm": 1421.0516214370728,
+            "hem_difference_mm": 41.31239652633667,
+            "sleeve_gap_mm": 64.00568783283234,
+            "mutual_gap_mm": 10.314316488802433,
+            "span_mm": 1667.4855947494507,
+            "root_to_vane_gap_mm": 0.0002920019426255749,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005990192448734888,
+            "hind_socket_gap_mm": 0.00020267771105864085,
+            "inner_skirt_leg_gap_mm": 45.168761163949966
+          },
+          {
+            "frame": 35,
+            "floor_mm": 4e-05,
+            "wrist_height_mm": 1420.7977056503296,
+            "hem_difference_mm": 41.1812961101532,
+            "sleeve_gap_mm": 63.95089626312256,
+            "mutual_gap_mm": 10.352282784879208,
+            "span_mm": 1669.141411781311,
+            "root_to_vane_gap_mm": 0.00027767785582000215,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.00021490760104825313,
+            "inner_skirt_leg_gap_mm": 45.304518193006516
+          },
+          {
+            "frame": 36,
+            "floor_mm": 7e-05,
+            "wrist_height_mm": 1420.5511808395386,
+            "hem_difference_mm": 41.04423522949219,
+            "sleeve_gap_mm": 63.89809399843216,
+            "mutual_gap_mm": 10.389060713350773,
+            "span_mm": 1670.7622408866882,
+            "root_to_vane_gap_mm": 0.0003113237312390993,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.00021490760104825313,
+            "inner_skirt_leg_gap_mm": 45.436084270477295
+          },
+          {
+            "frame": 37,
+            "floor_mm": -8e-05,
+            "wrist_height_mm": 1420.3145503997803,
+            "hem_difference_mm": 40.90246558189392,
+            "sleeve_gap_mm": 63.84749710559845,
+            "mutual_gap_mm": 10.424260050058365,
+            "span_mm": 1672.332227230072,
+            "root_to_vane_gap_mm": 0.00023899994516796141,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048152890030905837,
+            "hind_socket_gap_mm": 0.00020267771105864085,
+            "inner_skirt_leg_gap_mm": 45.56228592991829
+          },
+          {
+            "frame": 38,
+            "floor_mm": 3e-05,
+            "wrist_height_mm": 1420.0903177261353,
+            "hem_difference_mm": 40.75735807418823,
+            "sleeve_gap_mm": 63.79954516887665,
+            "mutual_gap_mm": 10.45814249664545,
+            "span_mm": 1673.8383173942566,
+            "root_to_vane_gap_mm": 0.00026257350782543654,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005990192448734888,
+            "hind_socket_gap_mm": 0.0002936133682851505,
+            "inner_skirt_leg_gap_mm": 45.68182677030563
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.0,
+            "wrist_height_mm": 1419.8800325393677,
+            "hem_difference_mm": 40.61049222946167,
+            "sleeve_gap_mm": 63.75489383935928,
+            "mutual_gap_mm": 10.489578358829021,
+            "span_mm": 1675.268530845642,
+            "root_to_vane_gap_mm": 0.00026257350782543654,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005983238224871457,
+            "hind_socket_gap_mm": 0.0002936133682851505,
+            "inner_skirt_leg_gap_mm": 45.79365998506546
+          },
+          {
+            "frame": 40,
+            "floor_mm": -2e-05,
+            "wrist_height_mm": 1419.6865558624268,
+            "hem_difference_mm": 40.463149547576904,
+            "sleeve_gap_mm": 63.71384114027023,
+            "mutual_gap_mm": 10.518843308091164,
+            "span_mm": 1676.613450050354,
+            "root_to_vane_gap_mm": 0.0002151657554350095,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00047968086391847464,
+            "hind_socket_gap_mm": 0.00020267771105864085,
+            "inner_skirt_leg_gap_mm": 45.8967387676239
+          },
+          {
+            "frame": 41,
+            "floor_mm": -8e-05,
+            "wrist_height_mm": 1418.0197715759277,
+            "hem_difference_mm": 40.31679034233093,
+            "sleeve_gap_mm": 63.64535540342331,
+            "mutual_gap_mm": 10.59103012084961,
+            "span_mm": 1676.2065291404724,
+            "root_to_vane_gap_mm": 0.00036317283047537785,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048152890030905837,
+            "hind_socket_gap_mm": 0.00021503672087419545,
+            "inner_skirt_leg_gap_mm": 45.99006846547127
+          },
+          {
+            "frame": 42,
+            "floor_mm": 7e-05,
+            "wrist_height_mm": 1410.4509353637695,
+            "hem_difference_mm": 40.17293453216553,
+            "sleeve_gap_mm": 63.474059104919434,
+            "mutual_gap_mm": 10.835733264684677,
+            "span_mm": 1668.8200235366821,
+            "root_to_vane_gap_mm": 0.00020674522716035426,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.00017896908843795245,
+            "inner_skirt_leg_gap_mm": 46.072814613580704
+          },
+          {
+            "frame": 43,
+            "floor_mm": 0.00011,
+            "wrist_height_mm": 1396.8961238861084,
+            "hem_difference_mm": 40.0330126285553,
+            "sleeve_gap_mm": 63.26121836900711,
+            "mutual_gap_mm": 11.238369159400463,
+            "span_mm": 1653.4836292266846,
+            "root_to_vane_gap_mm": 0.00018280512392720993,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.00021503672087419545,
+            "inner_skirt_leg_gap_mm": 46.14413157105446
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.0,
+            "wrist_height_mm": 1377.4535655975342,
+            "hem_difference_mm": 39.898306131362915,
+            "sleeve_gap_mm": 63.10638785362244,
+            "mutual_gap_mm": 11.771955527365208,
+            "span_mm": 1629.1022300720215,
+            "root_to_vane_gap_mm": 0.000298395519848782,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.0002028146042221124,
+            "inner_skirt_leg_gap_mm": 46.203453093767166
+          },
+          {
+            "frame": 45,
+            "floor_mm": -2e-05,
+            "wrist_height_mm": 1352.239966392517,
+            "hem_difference_mm": 39.7702157497406,
+            "sleeve_gap_mm": 63.126832246780396,
+            "mutual_gap_mm": 12.407049536705017,
+            "span_mm": 1594.4371819496155,
+            "root_to_vane_gap_mm": 0.0002472201003911323,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005990192448734888,
+            "hind_socket_gap_mm": 0.00019684202356984315,
+            "inner_skirt_leg_gap_mm": 46.25013843178749
+          },
+          {
+            "frame": 46,
+            "floor_mm": 8e-05,
+            "wrist_height_mm": 1321.5464353561401,
+            "hem_difference_mm": 39.65005278587341,
+            "sleeve_gap_mm": 63.44275921583176,
+            "mutual_gap_mm": 13.112875632941723,
+            "span_mm": 1548.4126210212708,
+            "root_to_vane_gap_mm": 0.0003090868574417982,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005990192448734888,
+            "hind_socket_gap_mm": 0.0002852706586509157,
+            "inner_skirt_leg_gap_mm": 46.28382995724678
+          },
+          {
+            "frame": 47,
+            "floor_mm": 1e-05,
+            "wrist_height_mm": 1285.9487533569336,
+            "hem_difference_mm": 39.53886032104492,
+            "sleeve_gap_mm": 63.58807533979416,
+            "mutual_gap_mm": 13.857823796570301,
+            "span_mm": 1490.381896495819,
+            "root_to_vane_gap_mm": 0.0003036511486698146,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0007177349630183016,
+            "hind_socket_gap_mm": 0.00020888218443815276,
+            "inner_skirt_leg_gap_mm": 46.30414396524429
+          },
+          {
+            "frame": 48,
+            "floor_mm": -4e-05,
+            "wrist_height_mm": 1246.3629245758057,
+            "hem_difference_mm": 39.43780064582825,
+            "sleeve_gap_mm": 62.252845615148544,
+            "mutual_gap_mm": 14.611076563596725,
+            "span_mm": 1420.3143119812012,
+            "root_to_vane_gap_mm": 0.0002684277831122017,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005990308409309364,
+            "hind_socket_gap_mm": 0.000293707898890716,
+            "inner_skirt_leg_gap_mm": 46.31095752120018
+          },
+          {
+            "frame": 49,
+            "floor_mm": 1e-05,
+            "wrist_height_mm": 1204.032301902771,
+            "hem_difference_mm": 39.34773802757263,
+            "sleeve_gap_mm": 60.99708750844002,
+            "mutual_gap_mm": 15.343006700277328,
+            "span_mm": 1338.9238715171814,
+            "root_to_vane_gap_mm": 0.0002874031963528978,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0007177349630183016,
+            "hind_socket_gap_mm": 0.00020888218443815276,
+            "inner_skirt_leg_gap_mm": 46.30414396524429
+          },
+          {
+            "frame": 50,
+            "floor_mm": 8e-05,
+            "wrist_height_mm": 1160.4509353637695,
+            "hem_difference_mm": 39.269715547561646,
+            "sleeve_gap_mm": 59.900615364313126,
+            "mutual_gap_mm": 16.028033569455147,
+            "span_mm": 1248.7305402755737,
+            "root_to_vane_gap_mm": 0.00027717763373402704,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005990192448734888,
+            "hind_socket_gap_mm": 0.0002852706586509157,
+            "inner_skirt_leg_gap_mm": 46.28382995724678
+          },
+          {
+            "frame": 51,
+            "floor_mm": -2e-05,
+            "wrist_height_mm": 1117.235541343689,
+            "hem_difference_mm": 39.20435905456543,
+            "sleeve_gap_mm": 59.031542390584946,
+            "mutual_gap_mm": 16.645224764943123,
+            "span_mm": 1159.1733694076538,
+            "root_to_vane_gap_mm": 0.00027607393349171616,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005990192448734888,
+            "hind_socket_gap_mm": 0.00019684202356984315,
+            "inner_skirt_leg_gap_mm": 46.25013843178749
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.0,
+            "wrist_height_mm": 1075.9680271148682,
+            "hem_difference_mm": 39.15226459503174,
+            "sleeve_gap_mm": 58.43644216656685,
+            "mutual_gap_mm": 17.179112881422043,
+            "span_mm": 1064.8683309555054,
+            "root_to_vane_gap_mm": 0.00027446063199931814,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.0002028146042221124,
+            "inner_skirt_leg_gap_mm": 46.203453093767166
+          },
+          {
+            "frame": 53,
+            "floor_mm": 0.00011,
+            "wrist_height_mm": 1038.0412340164185,
+            "hem_difference_mm": 39.11399841308594,
+            "sleeve_gap_mm": 58.13242122530937,
+            "mutual_gap_mm": 17.62635074555874,
+            "span_mm": 968.7644839286804,
+            "root_to_vane_gap_mm": 0.0002736504143285856,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.00021503672087419545,
+            "inner_skirt_leg_gap_mm": 46.14413157105446
+          },
+          {
+            "frame": 54,
+            "floor_mm": 7e-05,
+            "wrist_height_mm": 1004.5328140258789,
+            "hem_difference_mm": 39.08979892730713,
+            "sleeve_gap_mm": 58.1032894551754,
+            "mutual_gap_mm": 17.99234002828598,
+            "span_mm": 874.3354678153992,
+            "root_to_vane_gap_mm": 0.0002642593983637198,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.00017896908843795245,
+            "inner_skirt_leg_gap_mm": 46.072814613580704
+          },
+          {
+            "frame": 55,
+            "floor_mm": -8e-05,
+            "wrist_height_mm": 976.1346578598022,
+            "hem_difference_mm": 39.080023765563965,
+            "sleeve_gap_mm": 58.30244719982147,
+            "mutual_gap_mm": 18.2904414832592,
+            "span_mm": 788.1878912448883,
+            "root_to_vane_gap_mm": 0.0002703852430840925,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048152890030905837,
+            "hind_socket_gap_mm": 0.00021503672087419545,
+            "inner_skirt_leg_gap_mm": 45.99006846547127
+          },
+          {
+            "frame": 56,
+            "floor_mm": -2e-05,
+            "wrist_height_mm": 953.1475901603699,
+            "hem_difference_mm": 39.08452391624451,
+            "sleeve_gap_mm": 58.65928530693054,
+            "mutual_gap_mm": 18.53419654071331,
+            "span_mm": 719.1615700721741,
+            "root_to_vane_gap_mm": 0.0002666641876203357,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00047968086391847464,
+            "hind_socket_gap_mm": 0.00020267771105864085,
+            "inner_skirt_leg_gap_mm": 45.8967387676239
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.0,
+            "wrist_height_mm": 935.5427622795105,
+            "hem_difference_mm": 39.103418588638306,
+            "sleeve_gap_mm": 59.08891558647156,
+            "mutual_gap_mm": 18.72883550822735,
+            "span_mm": 660.565972328186,
+            "root_to_vane_gap_mm": 0.00026193850999334245,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005983238224871457,
+            "hind_socket_gap_mm": 0.0002936133682851505,
+            "inner_skirt_leg_gap_mm": 45.79365998506546
+          },
+          {
+            "frame": 58,
+            "floor_mm": 3e-05,
+            "wrist_height_mm": 923.0798482894897,
+            "hem_difference_mm": 39.136409759521484,
+            "sleeve_gap_mm": 59.430163353681564,
+            "mutual_gap_mm": 18.86996440589428,
+            "span_mm": 615.3741776943207,
+            "root_to_vane_gap_mm": 0.0002821400073571567,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005990192448734888,
+            "hind_socket_gap_mm": 0.0002936133682851505,
+            "inner_skirt_leg_gap_mm": 45.68182677030563
+          },
+          {
+            "frame": 59,
+            "floor_mm": -8e-05,
+            "wrist_height_mm": 915.4685139656067,
+            "hem_difference_mm": 39.183199405670166,
+            "sleeve_gap_mm": 59.58563834428787,
+            "mutual_gap_mm": 18.955955281853676,
+            "span_mm": 586.3271951675415,
+            "root_to_vane_gap_mm": 0.00027847636374644935,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048152890030905837,
+            "hind_socket_gap_mm": 0.00020267771105864085,
+            "inner_skirt_leg_gap_mm": 45.56228592991829
+          },
+          {
+            "frame": 60,
+            "floor_mm": 7e-05,
+            "wrist_height_mm": 912.5581979751587,
+            "hem_difference_mm": 39.24328088760376,
+            "sleeve_gap_mm": 59.65583771467209,
+            "mutual_gap_mm": 18.98716576397419,
+            "span_mm": 575.8959054946899,
+            "root_to_vane_gap_mm": 0.0002799673950448778,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.00021490760104825313,
+            "inner_skirt_leg_gap_mm": 45.436084270477295
+          },
+          {
+            "frame": 61,
+            "floor_mm": 4e-05,
+            "wrist_height_mm": 912.7447009086609,
+            "hem_difference_mm": 39.31593894958496,
+            "sleeve_gap_mm": 59.65086072683334,
+            "mutual_gap_mm": 18.9816914498806,
+            "span_mm": 578.6725580692291,
+            "root_to_vane_gap_mm": 0.00026708019618126855,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.00021490760104825313,
+            "inner_skirt_leg_gap_mm": 45.304518193006516
+          },
+          {
+            "frame": 62,
+            "floor_mm": 5e-05,
+            "wrist_height_mm": 913.0021929740906,
+            "hem_difference_mm": 39.40054774284363,
+            "sleeve_gap_mm": 59.64428931474686,
+            "mutual_gap_mm": 18.97527649998665,
+            "span_mm": 581.8853676319122,
+            "root_to_vane_gap_mm": 0.000285950903844423,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005990192448734888,
+            "hind_socket_gap_mm": 0.00020267771105864085,
+            "inner_skirt_leg_gap_mm": 45.168761163949966
+          },
+          {
+            "frame": 63,
+            "floor_mm": 4e-05,
+            "wrist_height_mm": 913.2658839225769,
+            "hem_difference_mm": 39.496392011642456,
+            "sleeve_gap_mm": 59.63774025440216,
+            "mutual_gap_mm": 18.968548625707626,
+            "span_mm": 585.2337777614594,
+            "root_to_vane_gap_mm": 0.00027847636374644935,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005990192448734888,
+            "hind_socket_gap_mm": 0.000285173342717826,
+            "inner_skirt_leg_gap_mm": 45.0301431119442
+          },
+          {
+            "frame": 64,
+            "floor_mm": -7e-05,
+            "wrist_height_mm": 913.5327339172363,
+            "hem_difference_mm": 39.60233926773071,
+            "sleeve_gap_mm": 59.6313439309597,
+            "mutual_gap_mm": 18.961524590849876,
+            "span_mm": 588.683009147644,
+            "root_to_vane_gap_mm": 0.00026708019618126855,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.00020874925610314676,
+            "inner_skirt_leg_gap_mm": 44.8899120092392
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Left long wing/Left lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Right long wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Right long wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "muslin sleeve/Wing sockets": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "leg/Saffron underskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left embroidered slipper/Right embroidered slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00011,
+            0.00017
+          ],
+          "wrist_height_mm": [
+            910.85464,
+            916.16607
+          ],
+          "hem_difference_mm": [
+            39.07982,
+            42.06017
+          ],
+          "sleeve_gap_mm": [
+            59.5778,
+            59.70576
+          ],
+          "mutual_gap_mm": [
+            18.87204,
+            19.019
+          ],
+          "span_mm": [
+            562.34562,
+            632.09173
+          ],
+          "root_to_vane_gap_mm": [
+            0.00014,
+            0.00053
+          ],
+          "socket_drift_mm": [
+            1e-05,
+            0.00012
+          ],
+          "fore_socket_gap_mm": [
+            0.00048,
+            0.00072
+          ],
+          "hind_socket_gap_mm": [
+            0.00016,
+            0.0003
+          ],
+          "inner_skirt_leg_gap_mm": [
+            43.44425,
+            46.31096
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Left long wing/Left lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Right long wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Right long wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "muslin sleeve/Wing sockets": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "leg/Saffron underskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left embroidered slipper/Right embroidered slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00045,
+            2.23421
+          ],
+          "wrist_height_mm": [
+            872.9496,
+            899.6169
+          ],
+          "hem_difference_mm": [
+            59.59961,
+            68.54519
+          ],
+          "sleeve_gap_mm": [
+            58.8508,
+            60.63067
+          ],
+          "mutual_gap_mm": [
+            18.71311,
+            19.16213
+          ],
+          "span_mm": [
+            529.96372,
+            668.32435
+          ],
+          "root_to_vane_gap_mm": [
+            0.00026,
+            0.00041
+          ],
+          "socket_drift_mm": [
+            1e-05,
+            0.00012
+          ],
+          "fore_socket_gap_mm": [
+            0.00048,
+            0.0006
+          ],
+          "hind_socket_gap_mm": [
+            0.0002,
+            0.00035
+          ],
+          "inner_skirt_leg_gap_mm": [
+            30.49194,
+            51.93728
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Left long wing/Left lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Right long wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Right long wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "muslin sleeve/Wing sockets": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "leg/Saffron underskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left embroidered slipper/Right embroidered slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00013,
+            0.00022
+          ],
+          "wrist_height_mm": [
+            881.28388,
+            914.84064
+          ],
+          "hem_difference_mm": [
+            51.33891,
+            102.90214
+          ],
+          "sleeve_gap_mm": [
+            59.57776,
+            59.70583
+          ],
+          "mutual_gap_mm": [
+            18.87194,
+            19.01907
+          ],
+          "span_mm": [
+            543.31852,
+            648.23279
+          ],
+          "root_to_vane_gap_mm": [
+            0.00015,
+            0.0004
+          ],
+          "socket_drift_mm": [
+            1e-05,
+            0.00012
+          ],
+          "fore_socket_gap_mm": [
+            0.00048,
+            0.0006
+          ],
+          "hind_socket_gap_mm": [
+            0.00017,
+            0.0003
+          ],
+          "inner_skirt_leg_gap_mm": [
+            28.53864,
+            53.28623
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Left long wing/Left lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Right long wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Right long wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "muslin sleeve/Wing sockets": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "leg/Saffron underskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left embroidered slipper/Right embroidered slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00039,
+            -7e-05
+          ],
+          "wrist_height_mm": [
+            880.16635,
+            897.40503
+          ],
+          "hem_difference_mm": [
+            50.82262,
+            70.3257
+          ],
+          "sleeve_gap_mm": [
+            58.93804,
+            59.80831
+          ],
+          "mutual_gap_mm": [
+            18.71109,
+            19.16236
+          ],
+          "span_mm": [
+            527.68193,
+            669.41309
+          ],
+          "root_to_vane_gap_mm": [
+            0.00014,
+            0.00043
+          ],
+          "socket_drift_mm": [
+            1e-05,
+            0.00012
+          ],
+          "fore_socket_gap_mm": [
+            0.00037,
+            0.00049
+          ],
+          "hind_socket_gap_mm": [
+            0.00016,
+            0.0002
+          ],
+          "inner_skirt_leg_gap_mm": [
+            37.71802,
+            51.91696
+          ]
+        }
+      }
+    }
+  },
+  "120m": {
+    "sha256": "b68e80d20d12b115f961f88441e40d2e43a6adf97b9b10f1602d0ff25e31953e",
+    "triangles_by_section": {
+      "Left long wing": 28,
+      "Gathered marigold skirt": 56,
+      "arm": 68,
+      "muslin sleeve": 72,
+      "Striped apron": 32,
+      "Saffron underskirt": 56,
+      "Burgundy gathering bows": 24,
+      "Right embroidered slipper": 28,
+      "Right lesser wing": 28,
+      "leg": 84,
+      "Wing sockets": 24,
+      "Striped back drape": 32,
+      "Cascading curls": 42,
+      "Left lesser wing": 28,
+      "Left embroidered slipper": 28,
+      "Right long wing": 28
+    },
+    "method": "exported exact _SECTION provenance and separately skinned membranes",
+    "clips": {
+      "action_331_gather_lift": {
+        "frames": 65,
+        "contact": {
+          "Left long wing/Left lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Right long wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Right long wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "muslin sleeve/Wing sockets": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "leg/Saffron underskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left embroidered slipper/Right embroidered slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00014,
+            9e-05
+          ],
+          "wrist_height_mm": [
+            912.5582,
+            1423.2496
+          ],
+          "hem_difference_mm": [
+            39.09889,
+            42.18221
+          ],
+          "sleeve_gap_mm": [
+            79.06599,
+            85.01325
+          ],
+          "mutual_gap_mm": [
+            10.00515,
+            19.05076
+          ],
+          "span_mm": [
+            578.65697,
+            1676.61345
+          ],
+          "root_to_vane_gap_mm": [
+            0.00014,
+            0.00045
+          ],
+          "socket_drift_mm": [
+            1e-05,
+            2e-05
+          ],
+          "fore_socket_gap_mm": [
+            0.00048,
+            0.0006
+          ],
+          "hind_socket_gap_mm": [
+            0.00018,
+            0.0003
+          ],
+          "inner_skirt_leg_gap_mm": [
+            52.13455,
+            53.15623
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.00011,
+            "wrist_height_mm": 913.5327339172363,
+            "hem_difference_mm": 39.65049982070923,
+            "sleeve_gap_mm": 79.21170443296432,
+            "mutual_gap_mm": 19.029047340154648,
+            "span_mm": 589.6809697151184,
+            "root_to_vane_gap_mm": 0.0002640492482441914,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.00020874925610314676,
+            "inner_skirt_leg_gap_mm": 52.61809378862381
+          },
+          {
+            "frame": 1,
+            "floor_mm": 4e-05,
+            "wrist_height_mm": 913.7864112854004,
+            "hem_difference_mm": 39.770543575286865,
+            "sleeve_gap_mm": 79.1626125574112,
+            "mutual_gap_mm": 19.02308315038681,
+            "span_mm": 592.6705598831177,
+            "root_to_vane_gap_mm": 0.00028322008915893093,
+            "socket_drift_mm": 7.450580596923828e-06,
+            "fore_socket_gap_mm": 0.0005998064693812921,
+            "hind_socket_gap_mm": 0.0002936133682851505,
+            "inner_skirt_leg_gap_mm": 52.568163722753525
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.00011,
+            "wrist_height_mm": 914.038360118866,
+            "hem_difference_mm": 39.898812770843506,
+            "sleeve_gap_mm": 79.11384850740433,
+            "mutual_gap_mm": 19.016804173588753,
+            "span_mm": 595.6689417362213,
+            "root_to_vane_gap_mm": 0.00014057727071303816,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.00020874925610314676,
+            "inner_skirt_leg_gap_mm": 52.51925066113472
+          },
+          {
+            "frame": 3,
+            "floor_mm": 9e-05,
+            "wrist_height_mm": 914.2864942550659,
+            "hem_difference_mm": 40.03411531448364,
+            "sleeve_gap_mm": 79.06598597764969,
+            "mutual_gap_mm": 19.010743126273155,
+            "span_mm": 598.6453592777252,
+            "root_to_vane_gap_mm": 0.0002816477149281127,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.0002936133682851505,
+            "inner_skirt_leg_gap_mm": 52.471768110990524
+          },
+          {
+            "frame": 4,
+            "floor_mm": 2e-05,
+            "wrist_height_mm": 915.8863425254822,
+            "hem_difference_mm": 40.17513990402222,
+            "sleeve_gap_mm": 79.17232811450958,
+            "mutual_gap_mm": 18.992362543940544,
+            "span_mm": 606.7622601985931,
+            "root_to_vane_gap_mm": 0.00040494435893378977,
+            "socket_drift_mm": 1.666000468656264e-05,
+            "fore_socket_gap_mm": 0.00048152890030905837,
+            "hind_socket_gap_mm": 0.00020267771105864085,
+            "inner_skirt_leg_gap_mm": 52.426185458898544
+          },
+          {
+            "frame": 5,
+            "floor_mm": -3e-05,
+            "wrist_height_mm": 921.5474128723145,
+            "hem_difference_mm": 40.32054543495178,
+            "sleeve_gap_mm": 79.70839738845825,
+            "mutual_gap_mm": 18.937325105071068,
+            "span_mm": 629.666417837143,
+            "root_to_vane_gap_mm": 0.0002799673950448778,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048152890030905837,
+            "hind_socket_gap_mm": 0.00020267771105864085,
+            "inner_skirt_leg_gap_mm": 52.38286778330803
+          },
+          {
+            "frame": 6,
+            "floor_mm": 4e-05,
+            "wrist_height_mm": 931.376039981842,
+            "hem_difference_mm": 40.46890139579773,
+            "sleeve_gap_mm": 80.58538287878036,
+            "mutual_gap_mm": 18.8443623483181,
+            "span_mm": 665.6248569488525,
+            "root_to_vane_gap_mm": 0.0004206774804060842,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005983238224871457,
+            "hind_socket_gap_mm": 0.0002936133682851505,
+            "inner_skirt_leg_gap_mm": 52.34219878911972
+          },
+          {
+            "frame": 7,
+            "floor_mm": -5e-05,
+            "wrist_height_mm": 945.5735683441162,
+            "hem_difference_mm": 40.618896484375,
+            "sleeve_gap_mm": 81.68625831604004,
+            "mutual_gap_mm": 18.704835325479507,
+            "span_mm": 712.3966217041016,
+            "root_to_vane_gap_mm": 0.00026593460233925725,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005983238224871457,
+            "hind_socket_gap_mm": 0.00020874925610314676,
+            "inner_skirt_leg_gap_mm": 52.30449512600899
+          },
+          {
+            "frame": 8,
+            "floor_mm": -7e-05,
+            "wrist_height_mm": 964.3792510032654,
+            "hem_difference_mm": 40.76918959617615,
+            "sleeve_gap_mm": 82.88724720478058,
+            "mutual_gap_mm": 18.50355789065361,
+            "span_mm": 767.6055729389191,
+            "root_to_vane_gap_mm": 0.00039198835111164954,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00047968086391847464,
+            "hind_socket_gap_mm": 0.00020874925610314676,
+            "inner_skirt_leg_gap_mm": 52.27003991603851
+          },
+          {
+            "frame": 9,
+            "floor_mm": 1e-05,
+            "wrist_height_mm": 987.9376292228699,
+            "hem_difference_mm": 40.9180223941803,
+            "sleeve_gap_mm": 84.05881375074387,
+            "mutual_gap_mm": 18.22994090616703,
+            "span_mm": 832.074373960495,
+            "root_to_vane_gap_mm": 0.00038857473327880143,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005998064693812921,
+            "hind_socket_gap_mm": 0.00020888218443815276,
+            "inner_skirt_leg_gap_mm": 52.239082753658295
+          },
+          {
+            "frame": 10,
+            "floor_mm": -4e-05,
+            "wrist_height_mm": 1016.1921977996826,
+            "hem_difference_mm": 41.064321994781494,
+            "sleeve_gap_mm": 84.68745648860931,
+            "mutual_gap_mm": 17.8760327398777,
+            "span_mm": 922.6664304733276,
+            "root_to_vane_gap_mm": 0.00038491461396006343,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00047968086391847464,
+            "hind_socket_gap_mm": 0.00017896908843795245,
+            "inner_skirt_leg_gap_mm": 52.21185460686684
+          },
+          {
+            "frame": 11,
+            "floor_mm": 2e-05,
+            "wrist_height_mm": 1048.8111972808838,
+            "hem_difference_mm": 41.20659828186035,
+            "sleeve_gap_mm": 84.99223738908768,
+            "mutual_gap_mm": 17.43706502020359,
+            "span_mm": 1016.2363648414612,
+            "root_to_vane_gap_mm": 0.00014057727071303816,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.00021490760104825313,
+            "inner_skirt_leg_gap_mm": 52.18852683901787
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.0,
+            "wrist_height_mm": 1085.1529836654663,
+            "hem_difference_mm": 41.343510150909424,
+            "sleeve_gap_mm": 84.8466083407402,
+            "mutual_gap_mm": 16.913946717977524,
+            "span_mm": 1109.388530254364,
+            "root_to_vane_gap_mm": 0.00016609949682333536,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048152890030905837,
+            "hind_socket_gap_mm": 0.00020888218443815276,
+            "inner_skirt_leg_gap_mm": 52.16924473643303
+          },
+          {
+            "frame": 13,
+            "floor_mm": -4e-05,
+            "wrist_height_mm": 1124.281883239746,
+            "hem_difference_mm": 41.473835706710815,
+            "sleeve_gap_mm": 84.26625281572342,
+            "mutual_gap_mm": 16.31220057606697,
+            "span_mm": 1199.3321180343628,
+            "root_to_vane_gap_mm": 0.0002634178031257761,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005990192448734888,
+            "hind_socket_gap_mm": 0.0002028146042221124,
+            "inner_skirt_leg_gap_mm": 52.15412750840187
+          },
+          {
+            "frame": 14,
+            "floor_mm": 4e-05,
+            "wrist_height_mm": 1165.0242805480957,
+            "hem_difference_mm": 41.596174240112305,
+            "sleeve_gap_mm": 83.54774862527847,
+            "mutual_gap_mm": 15.643114224076271,
+            "span_mm": 1283.6414575576782,
+            "root_to_vane_gap_mm": 0.00044883176997245755,
+            "socket_drift_mm": 7.450580596923828e-06,
+            "fore_socket_gap_mm": 0.0005990192448734888,
+            "hind_socket_gap_mm": 0.00019684202356984315,
+            "inner_skirt_leg_gap_mm": 52.14327201247215
+          },
+          {
+            "frame": 15,
+            "floor_mm": 2e-05,
+            "wrist_height_mm": 1206.0643434524536,
+            "hem_difference_mm": 41.70951247215271,
+            "sleeve_gap_mm": 82.95298367738724,
+            "mutual_gap_mm": 14.922662638127804,
+            "span_mm": 1360.365629196167,
+            "root_to_vane_gap_mm": 0.00025777285372896586,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005990192448734888,
+            "hind_socket_gap_mm": 0.0002028146042221124,
+            "inner_skirt_leg_gap_mm": 52.13673785328865
+          },
+          {
+            "frame": 16,
+            "floor_mm": 2e-05,
+            "wrist_height_mm": 1246.0577487945557,
+            "hem_difference_mm": 41.8127179145813,
+            "sleeve_gap_mm": 82.49234408140182,
+            "mutual_gap_mm": 14.171251095831394,
+            "span_mm": 1428.1110167503357,
+            "root_to_vane_gap_mm": 0.00027486484555083734,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005983238224871457,
+            "hind_socket_gap_mm": 0.00029811633339704713,
+            "inner_skirt_leg_gap_mm": 52.13455110788345
+          },
+          {
+            "frame": 17,
+            "floor_mm": 2e-05,
+            "wrist_height_mm": 1283.7470769882202,
+            "hem_difference_mm": 41.90480709075928,
+            "sleeve_gap_mm": 82.16538280248642,
+            "mutual_gap_mm": 13.412147760391235,
+            "span_mm": 1486.0863089561462,
+            "root_to_vane_gap_mm": 0.00019796684114226082,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005990192448734888,
+            "hind_socket_gap_mm": 0.0002028146042221124,
+            "inner_skirt_leg_gap_mm": 52.13673785328865
+          },
+          {
+            "frame": 18,
+            "floor_mm": 4e-05,
+            "wrist_height_mm": 1318.0605173110962,
+            "hem_difference_mm": 41.98482632637024,
+            "sleeve_gap_mm": 81.96132630109787,
+            "mutual_gap_mm": 12.671132571995258,
+            "span_mm": 1534.0940952301025,
+            "root_to_vane_gap_mm": 0.00024234438456005591,
+            "socket_drift_mm": 7.450580596923828e-06,
+            "fore_socket_gap_mm": 0.0005990192448734888,
+            "hind_socket_gap_mm": 0.00019684202356984315,
+            "inner_skirt_leg_gap_mm": 52.14327201247215
+          },
+          {
+            "frame": 19,
+            "floor_mm": -4e-05,
+            "wrist_height_mm": 1348.1742143630981,
+            "hem_difference_mm": 42.05220937728882,
+            "sleeve_gap_mm": 81.8609893321991,
+            "mutual_gap_mm": 11.973363347351551,
+            "span_mm": 1572.4776983261108,
+            "root_to_vane_gap_mm": 0.0002679102806268929,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005990192448734888,
+            "hind_socket_gap_mm": 0.0002028146042221124,
+            "inner_skirt_leg_gap_mm": 52.15412750840187
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.0,
+            "wrist_height_mm": 1373.5336065292358,
+            "hem_difference_mm": 42.10600256919861,
+            "sleeve_gap_mm": 81.838957965374,
+            "mutual_gap_mm": 11.345144361257553,
+            "span_mm": 1602.0165085792542,
+            "root_to_vane_gap_mm": 0.0002803636789394659,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048152890030905837,
+            "hind_socket_gap_mm": 0.00020888218443815276,
+            "inner_skirt_leg_gap_mm": 52.16924473643303
+          },
+          {
+            "frame": 21,
+            "floor_mm": 2e-05,
+            "wrist_height_mm": 1393.8254117965698,
+            "hem_difference_mm": 42.145878076553345,
+            "sleeve_gap_mm": 81.86732977628708,
+            "mutual_gap_mm": 10.811825282871723,
+            "span_mm": 1623.7769722938538,
+            "root_to_vane_gap_mm": 0.00027767785582000215,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.00021490760104825313,
+            "inner_skirt_leg_gap_mm": 52.18852683901787
+          },
+          {
+            "frame": 22,
+            "floor_mm": -4e-05,
+            "wrist_height_mm": 1408.9112281799316,
+            "hem_difference_mm": 42.171359062194824,
+            "sleeve_gap_mm": 81.91812038421631,
+            "mutual_gap_mm": 10.396775789558887,
+            "span_mm": 1638.9262676239014,
+            "root_to_vane_gap_mm": 0.0003681069529193337,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00047968086391847464,
+            "hind_socket_gap_mm": 0.00017896908843795245,
+            "inner_skirt_leg_gap_mm": 52.21185460686684
+          },
+          {
+            "frame": 23,
+            "floor_mm": 1e-05,
+            "wrist_height_mm": 1418.7248945236206,
+            "hem_difference_mm": 42.182207107543945,
+            "sleeve_gap_mm": 81.96617662906647,
+            "mutual_gap_mm": 10.121306404471397,
+            "span_mm": 1648.5146284103394,
+            "root_to_vane_gap_mm": 0.000325957586255754,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005998064693812921,
+            "hind_socket_gap_mm": 0.00020888218443815276,
+            "inner_skirt_leg_gap_mm": 52.239082753658295
+          },
+          {
+            "frame": 24,
+            "floor_mm": -7e-05,
+            "wrist_height_mm": 1423.1476783752441,
+            "hem_difference_mm": 42.178213596343994,
+            "sleeve_gap_mm": 81.99214190244675,
+            "mutual_gap_mm": 10.005146265029907,
+            "span_mm": 1653.233826160431,
+            "root_to_vane_gap_mm": 0.00026749555104288447,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00047968086391847464,
+            "hind_socket_gap_mm": 0.00020874925610314676,
+            "inner_skirt_leg_gap_mm": 52.27003991603851
+          },
+          {
+            "frame": 25,
+            "floor_mm": -5e-05,
+            "wrist_height_mm": 1423.24960231781,
+            "hem_difference_mm": 42.15949773788452,
+            "sleeve_gap_mm": 81.99283480644226,
+            "mutual_gap_mm": 10.024212300777435,
+            "span_mm": 1654.3588042259216,
+            "root_to_vane_gap_mm": 0.0002920019426255749,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005983238224871457,
+            "hind_socket_gap_mm": 0.00020874925610314676,
+            "inner_skirt_leg_gap_mm": 52.30449512600899
+          },
+          {
+            "frame": 26,
+            "floor_mm": 4e-05,
+            "wrist_height_mm": 1423.0411052703857,
+            "hem_difference_mm": 42.12602972984314,
+            "sleeve_gap_mm": 81.99163526296616,
+            "mutual_gap_mm": 10.054636746644974,
+            "span_mm": 1655.3987860679626,
+            "root_to_vane_gap_mm": 0.0003014494325270789,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005983238224871457,
+            "hind_socket_gap_mm": 0.0002936133682851505,
+            "inner_skirt_leg_gap_mm": 52.34219878911972
+          },
+          {
+            "frame": 27,
+            "floor_mm": -3e-05,
+            "wrist_height_mm": 1422.8184223175049,
+            "hem_difference_mm": 42.078375816345215,
+            "sleeve_gap_mm": 81.99024945497513,
+            "mutual_gap_mm": 10.08710078895092,
+            "span_mm": 1656.5932631492615,
+            "root_to_vane_gap_mm": 0.0002608767317724414,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048152890030905837,
+            "hind_socket_gap_mm": 0.00020267771105864085,
+            "inner_skirt_leg_gap_mm": 52.38286778330803
+          },
+          {
+            "frame": 28,
+            "floor_mm": 2e-05,
+            "wrist_height_mm": 1422.5836992263794,
+            "hem_difference_mm": 42.016685009002686,
+            "sleeve_gap_mm": 81.98899775743484,
+            "mutual_gap_mm": 10.121647268533707,
+            "span_mm": 1657.9214334487915,
+            "root_to_vane_gap_mm": 0.0002867263901862316,
+            "socket_drift_mm": 1.666000468656264e-05,
+            "fore_socket_gap_mm": 0.00048152890030905837,
+            "hind_socket_gap_mm": 0.00020267771105864085,
+            "inner_skirt_leg_gap_mm": 52.426185458898544
+          },
+          {
+            "frame": 29,
+            "floor_mm": 9e-05,
+            "wrist_height_mm": 1422.3394393920898,
+            "hem_difference_mm": 41.94173216819763,
+            "sleeve_gap_mm": 81.98751509189606,
+            "mutual_gap_mm": 10.157867334783077,
+            "span_mm": 1659.3637466430664,
+            "root_to_vane_gap_mm": 0.0001627231398515505,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.0002936133682851505,
+            "inner_skirt_leg_gap_mm": 52.471768110990524
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.00011,
+            "wrist_height_mm": 1422.0879077911377,
+            "hem_difference_mm": 41.85408353805542,
+            "sleeve_gap_mm": 81.98612928390503,
+            "mutual_gap_mm": 10.195023380219936,
+            "span_mm": 1660.895824432373,
+            "root_to_vane_gap_mm": 0.0003004348911872512,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.00020874925610314676,
+            "inner_skirt_leg_gap_mm": 52.51925066113472
+          },
+          {
+            "frame": 31,
+            "floor_mm": 4e-05,
+            "wrist_height_mm": 1421.831488609314,
+            "hem_difference_mm": 41.75460338592529,
+            "sleeve_gap_mm": 81.98477327823639,
+            "mutual_gap_mm": 10.233070701360703,
+            "span_mm": 1662.4966859817505,
+            "root_to_vane_gap_mm": 0.00029512199262171634,
+            "socket_drift_mm": 7.450580596923828e-06,
+            "fore_socket_gap_mm": 0.0005998064693812921,
+            "hind_socket_gap_mm": 0.0002936133682851505,
+            "inner_skirt_leg_gap_mm": 52.568163722753525
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.00011,
+            "wrist_height_mm": 1421.5724468231201,
+            "hem_difference_mm": 41.644275188446045,
+            "sleeve_gap_mm": 81.98348432779312,
+            "mutual_gap_mm": 10.271416045725346,
+            "span_mm": 1664.1428470611572,
+            "root_to_vane_gap_mm": 0.0004320052084949566,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.00020874925610314676,
+            "inner_skirt_leg_gap_mm": 52.61809378862381
+          },
+          {
+            "frame": 33,
+            "floor_mm": 0.0,
+            "wrist_height_mm": 1421.3109016418457,
+            "hem_difference_mm": 41.524142026901245,
+            "sleeve_gap_mm": 81.98200166225433,
+            "mutual_gap_mm": 10.310029610991478,
+            "span_mm": 1665.8126711845398,
+            "root_to_vane_gap_mm": 0.00019443017151843378,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005990192448734888,
+            "hind_socket_gap_mm": 0.000285173342717826,
+            "inner_skirt_leg_gap_mm": 52.668552845716476
+          },
+          {
+            "frame": 34,
+            "floor_mm": 1e-05,
+            "wrist_height_mm": 1421.0516214370728,
+            "hem_difference_mm": 41.395366191864014,
+            "sleeve_gap_mm": 81.98077976703644,
+            "mutual_gap_mm": 10.348079726099968,
+            "span_mm": 1667.4855947494507,
+            "root_to_vane_gap_mm": 0.00028604796398212784,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048152890030905837,
+            "hind_socket_gap_mm": 0.00020874925610314676,
+            "inner_skirt_leg_gap_mm": 52.719004452228546
+          },
+          {
+            "frame": 35,
+            "floor_mm": -1e-05,
+            "wrist_height_mm": 1420.7977056503296,
+            "hem_difference_mm": 41.259199380874634,
+            "sleeve_gap_mm": 81.97961002588272,
+            "mutual_gap_mm": 10.385820642113686,
+            "span_mm": 1669.141411781311,
+            "root_to_vane_gap_mm": 0.0002608767317724414,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.0002893282271543285,
+            "inner_skirt_leg_gap_mm": 52.76899039745331
+          },
+          {
+            "frame": 36,
+            "floor_mm": 3e-05,
+            "wrist_height_mm": 1420.5511808395386,
+            "hem_difference_mm": 41.116952896118164,
+            "sleeve_gap_mm": 81.97842538356781,
+            "mutual_gap_mm": 10.422302410006523,
+            "span_mm": 1670.7622408866882,
+            "root_to_vane_gap_mm": 0.0003014494325270789,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.00020874925610314676,
+            "inner_skirt_leg_gap_mm": 52.817948162555695
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.00011,
+            "wrist_height_mm": 1420.3145503997803,
+            "hem_difference_mm": 40.96999764442444,
+            "sleeve_gap_mm": 81.9772481918335,
+            "mutual_gap_mm": 10.457407683134079,
+            "span_mm": 1672.332227230072,
+            "root_to_vane_gap_mm": 0.0001627231398515505,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048152890030905837,
+            "hind_socket_gap_mm": 0.00020267771105864085,
+            "inner_skirt_leg_gap_mm": 52.86537483334541
+          },
+          {
+            "frame": 38,
+            "floor_mm": -1e-05,
+            "wrist_height_mm": 1420.0903177261353,
+            "hem_difference_mm": 40.81973433494568,
+            "sleeve_gap_mm": 81.97622001171112,
+            "mutual_gap_mm": 10.491056367754936,
+            "span_mm": 1673.8383173942566,
+            "root_to_vane_gap_mm": 0.00026257350782543654,
+            "socket_drift_mm": 8.33000234328132e-06,
+            "fore_socket_gap_mm": 0.0005990192448734888,
+            "hind_socket_gap_mm": 0.0002936133682851505,
+            "inner_skirt_leg_gap_mm": 52.91074886918068
+          },
+          {
+            "frame": 39,
+            "floor_mm": -4e-05,
+            "wrist_height_mm": 1419.8800325393677,
+            "hem_difference_mm": 40.66777229309082,
+            "sleeve_gap_mm": 81.97528123855591,
+            "mutual_gap_mm": 10.52234135568142,
+            "span_mm": 1675.268530845642,
+            "root_to_vane_gap_mm": 0.00026257350782543654,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005990192448734888,
+            "hind_socket_gap_mm": 0.0002936133682851505,
+            "inner_skirt_leg_gap_mm": 52.95355245471001
+          },
+          {
+            "frame": 40,
+            "floor_mm": -8e-05,
+            "wrist_height_mm": 1419.6865558624268,
+            "hem_difference_mm": 40.51542282104492,
+            "sleeve_gap_mm": 81.97434991598129,
+            "mutual_gap_mm": 10.55140234529972,
+            "span_mm": 1676.613450050354,
+            "root_to_vane_gap_mm": 0.00028904028681608906,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00047968086391847464,
+            "hind_socket_gap_mm": 0.00020267771105864085,
+            "inner_skirt_leg_gap_mm": 52.99333110451698
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.00014,
+            "wrist_height_mm": 1418.0197715759277,
+            "hem_difference_mm": 40.36432504653931,
+            "sleeve_gap_mm": 81.96618407964706,
+            "mutual_gap_mm": 10.62296237796545,
+            "span_mm": 1676.2065291404724,
+            "root_to_vane_gap_mm": 0.0003113237312390993,
+            "socket_drift_mm": 8.33000234328132e-06,
+            "fore_socket_gap_mm": 0.00048152890030905837,
+            "hind_socket_gap_mm": 0.00021490760104825313,
+            "inner_skirt_leg_gap_mm": 53.0296191573143
+          },
+          {
+            "frame": 42,
+            "floor_mm": 1e-05,
+            "wrist_height_mm": 1410.4509353637695,
+            "hem_difference_mm": 40.215909481048584,
+            "sleeve_gap_mm": 81.93321526050568,
+            "mutual_gap_mm": 10.86457446217537,
+            "span_mm": 1668.8200235366821,
+            "root_to_vane_gap_mm": 0.0002586328093912016,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.00017896908843795245,
+            "inner_skirt_leg_gap_mm": 53.06198075413704
+          },
+          {
+            "frame": 43,
+            "floor_mm": 8e-05,
+            "wrist_height_mm": 1396.8961238861084,
+            "hem_difference_mm": 40.07163643836975,
+            "sleeve_gap_mm": 81.89314603805542,
+            "mutual_gap_mm": 11.262882500886917,
+            "span_mm": 1653.4836292266846,
+            "root_to_vane_gap_mm": 0.00018745281238352618,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.00021490760104825313,
+            "inner_skirt_leg_gap_mm": 53.090039640665054
+          },
+          {
+            "frame": 44,
+            "floor_mm": -5e-05,
+            "wrist_height_mm": 1377.4535655975342,
+            "hem_difference_mm": 39.93299603462219,
+            "sleeve_gap_mm": 81.87364786863327,
+            "mutual_gap_mm": 11.792185716331005,
+            "span_mm": 1629.1022300720215,
+            "root_to_vane_gap_mm": 0.00029219197017482657,
+            "socket_drift_mm": 7.450580596923828e-06,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.0002028146042221124,
+            "inner_skirt_leg_gap_mm": 53.11349779367447
+          },
+          {
+            "frame": 45,
+            "floor_mm": -7e-05,
+            "wrist_height_mm": 1352.239966392517,
+            "hem_difference_mm": 39.80123996734619,
+            "sleeve_gap_mm": 81.90660923719406,
+            "mutual_gap_mm": 12.424898333847523,
+            "span_mm": 1594.4371819496155,
+            "root_to_vane_gap_mm": 0.0002679102806268929,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005990192448734888,
+            "hind_socket_gap_mm": 0.0002028146042221124,
+            "inner_skirt_leg_gap_mm": 53.13200503587723
+          },
+          {
+            "frame": 46,
+            "floor_mm": 4e-05,
+            "wrist_height_mm": 1321.5464353561401,
+            "hem_difference_mm": 39.67776894569397,
+            "sleeve_gap_mm": 82.00088888406754,
+            "mutual_gap_mm": 13.131031766533852,
+            "span_mm": 1548.4126210212708,
+            "root_to_vane_gap_mm": 0.0003554481509127072,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005983238224871457,
+            "hind_socket_gap_mm": 0.00020888218443815276,
+            "inner_skirt_leg_gap_mm": 53.14542353153229
+          },
+          {
+            "frame": 47,
+            "floor_mm": -5e-05,
+            "wrist_height_mm": 1285.9487533569336,
+            "hem_difference_mm": 39.56368565559387,
+            "sleeve_gap_mm": 82.18969404697418,
+            "mutual_gap_mm": 13.879919424653053,
+            "span_mm": 1490.381896495819,
+            "root_to_vane_gap_mm": 0.00033253303399760625,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005998064693812921,
+            "hind_socket_gap_mm": 0.00020888218443815276,
+            "inner_skirt_leg_gap_mm": 53.15351113677025
+          },
+          {
+            "frame": 48,
+            "floor_mm": -9e-05,
+            "wrist_height_mm": 1246.3629245758057,
+            "hem_difference_mm": 39.46015238761902,
+            "sleeve_gap_mm": 82.5142040848732,
+            "mutual_gap_mm": 14.642518945038319,
+            "span_mm": 1420.3143119812012,
+            "root_to_vane_gap_mm": 0.00026708019618126855,
+            "socket_drift_mm": 7.450580596923828e-06,
+            "fore_socket_gap_mm": 0.0005990192448734888,
+            "hind_socket_gap_mm": 0.000293707898890716,
+            "inner_skirt_leg_gap_mm": 53.15622687339783
+          },
+          {
+            "frame": 49,
+            "floor_mm": -5e-05,
+            "wrist_height_mm": 1204.032301902771,
+            "hem_difference_mm": 39.368122816085815,
+            "sleeve_gap_mm": 82.98875391483307,
+            "mutual_gap_mm": 15.390421263873577,
+            "span_mm": 1338.9238715171814,
+            "root_to_vane_gap_mm": 0.0003120361498076818,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005998064693812921,
+            "hind_socket_gap_mm": 0.00020888218443815276,
+            "inner_skirt_leg_gap_mm": 53.15351113677025
+          },
+          {
+            "frame": 50,
+            "floor_mm": 4e-05,
+            "wrist_height_mm": 1160.4509353637695,
+            "hem_difference_mm": 39.28852081298828,
+            "sleeve_gap_mm": 83.61511677503586,
+            "mutual_gap_mm": 16.09756052494049,
+            "span_mm": 1247.7073073387146,
+            "root_to_vane_gap_mm": 0.00027161428306499147,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005983238224871457,
+            "hind_socket_gap_mm": 0.00020888218443815276,
+            "inner_skirt_leg_gap_mm": 53.14542353153229
+          },
+          {
+            "frame": 51,
+            "floor_mm": -7e-05,
+            "wrist_height_mm": 1117.235541343689,
+            "hem_difference_mm": 39.222151041030884,
+            "sleeve_gap_mm": 84.3743234872818,
+            "mutual_gap_mm": 16.74267277121544,
+            "span_mm": 1148.9112973213196,
+            "root_to_vane_gap_mm": 0.00027089802756563586,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005990192448734888,
+            "hind_socket_gap_mm": 0.0002028146042221124,
+            "inner_skirt_leg_gap_mm": 53.13200503587723
+          },
+          {
+            "frame": 52,
+            "floor_mm": -5e-05,
+            "wrist_height_mm": 1075.9680271148682,
+            "hem_difference_mm": 39.16957974433899,
+            "sleeve_gap_mm": 84.90529656410217,
+            "mutual_gap_mm": 17.30976067483425,
+            "span_mm": 1045.4266667366028,
+            "root_to_vane_gap_mm": 0.00026656007889869215,
+            "socket_drift_mm": 7.450580596923828e-06,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.0002028146042221124,
+            "inner_skirt_leg_gap_mm": 53.11349779367447
+          },
+          {
+            "frame": 53,
+            "floor_mm": 8e-05,
+            "wrist_height_mm": 1038.0412340164185,
+            "hem_difference_mm": 39.1312837600708,
+            "sleeve_gap_mm": 85.013248026371,
+            "mutual_gap_mm": 17.78922788798809,
+            "span_mm": 940.6348466873169,
+            "root_to_vane_gap_mm": 0.00026749555104288447,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.00021490760104825313,
+            "inner_skirt_leg_gap_mm": 53.090039640665054
+          },
+          {
+            "frame": 54,
+            "floor_mm": 1e-05,
+            "wrist_height_mm": 1004.5328140258789,
+            "hem_difference_mm": 39.10765051841736,
+            "sleeve_gap_mm": 84.67309921979904,
+            "mutual_gap_mm": 18.17757450044155,
+            "span_mm": 844.8312878608704,
+            "root_to_vane_gap_mm": 0.00026151431598009367,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.00017896908843795245,
+            "inner_skirt_leg_gap_mm": 53.06198075413704
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.00014,
+            "wrist_height_mm": 976.1346578598022,
+            "hem_difference_mm": 39.098888635635376,
+            "sleeve_gap_mm": 83.99511873722076,
+            "mutual_gap_mm": 18.477972596883774,
+            "span_mm": 774.7610807418823,
+            "root_to_vane_gap_mm": 0.0002682209014892578,
+            "socket_drift_mm": 8.33000234328132e-06,
+            "fore_socket_gap_mm": 0.00048152890030905837,
+            "hind_socket_gap_mm": 0.00021490760104825313,
+            "inner_skirt_leg_gap_mm": 53.0296191573143
+          },
+          {
+            "frame": 56,
+            "floor_mm": -8e-05,
+            "wrist_height_mm": 953.1475901603699,
+            "hem_difference_mm": 39.104968309402466,
+            "sleeve_gap_mm": 82.75887370109558,
+            "mutual_gap_mm": 18.698301166296005,
+            "span_mm": 711.2178206443787,
+            "root_to_vane_gap_mm": 0.00026541223974163586,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00047968086391847464,
+            "hind_socket_gap_mm": 0.00020267771105864085,
+            "inner_skirt_leg_gap_mm": 52.99333110451698
+          },
+          {
+            "frame": 57,
+            "floor_mm": -4e-05,
+            "wrist_height_mm": 935.5427622795105,
+            "hem_difference_mm": 39.12582993507385,
+            "sleeve_gap_mm": 81.5371572971344,
+            "mutual_gap_mm": 18.854154273867607,
+            "span_mm": 657.1555435657501,
+            "root_to_vane_gap_mm": 0.00026289043830729497,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005990192448734888,
+            "hind_socket_gap_mm": 0.0002936133682851505,
+            "inner_skirt_leg_gap_mm": 52.95355245471001
+          },
+          {
+            "frame": 58,
+            "floor_mm": -1e-05,
+            "wrist_height_mm": 923.0798482894897,
+            "hem_difference_mm": 39.161354303359985,
+            "sleeve_gap_mm": 80.48462867736816,
+            "mutual_gap_mm": 18.962860107421875,
+            "span_mm": 615.3674125671387,
+            "root_to_vane_gap_mm": 0.0002816477149281127,
+            "socket_drift_mm": 8.33000234328132e-06,
+            "fore_socket_gap_mm": 0.0005990192448734888,
+            "hind_socket_gap_mm": 0.0002936133682851505,
+            "inner_skirt_leg_gap_mm": 52.91074886918068
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.00011,
+            "wrist_height_mm": 915.4685139656067,
+            "hem_difference_mm": 39.21103477478027,
+            "sleeve_gap_mm": 79.74447309970856,
+            "mutual_gap_mm": 19.02773790061474,
+            "span_mm": 588.4293615818024,
+            "root_to_vane_gap_mm": 0.0002781771684112755,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048152890030905837,
+            "hind_socket_gap_mm": 0.00020267771105864085,
+            "inner_skirt_leg_gap_mm": 52.86537483334541
+          },
+          {
+            "frame": 60,
+            "floor_mm": 3e-05,
+            "wrist_height_mm": 912.5581979751587,
+            "hem_difference_mm": 39.27445411682129,
+            "sleeve_gap_mm": 79.40869778394699,
+            "mutual_gap_mm": 19.050762057304382,
+            "span_mm": 578.6569714546204,
+            "root_to_vane_gap_mm": 0.0002781771684112755,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.00020874925610314676,
+            "inner_skirt_leg_gap_mm": 52.817948162555695
+          },
+          {
+            "frame": 61,
+            "floor_mm": -1e-05,
+            "wrist_height_mm": 912.7447009086609,
+            "hem_difference_mm": 39.35086727142334,
+            "sleeve_gap_mm": 79.35605198144913,
+            "mutual_gap_mm": 19.046051427721977,
+            "span_mm": 581.064909696579,
+            "root_to_vane_gap_mm": 0.0002684277831122017,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.0002893282271543285,
+            "inner_skirt_leg_gap_mm": 52.76899039745331
+          },
+          {
+            "frame": 62,
+            "floor_mm": 1e-05,
+            "wrist_height_mm": 913.0021929740906,
+            "hem_difference_mm": 39.4396185874939,
+            "sleeve_gap_mm": 79.30886745452881,
+            "mutual_gap_mm": 19.040675833821297,
+            "span_mm": 583.84770154953,
+            "root_to_vane_gap_mm": 0.0002816477149281127,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048152890030905837,
+            "hind_socket_gap_mm": 0.00020874925610314676,
+            "inner_skirt_leg_gap_mm": 52.719004452228546
+          },
+          {
+            "frame": 63,
+            "floor_mm": 0.0,
+            "wrist_height_mm": 913.2658839225769,
+            "hem_difference_mm": 39.53981399536133,
+            "sleeve_gap_mm": 79.2604610323906,
+            "mutual_gap_mm": 19.03505250811577,
+            "span_mm": 586.7297351360321,
+            "root_to_vane_gap_mm": 0.0002781771684112755,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.0005990192448734888,
+            "hind_socket_gap_mm": 0.000285173342717826,
+            "inner_skirt_leg_gap_mm": 52.668552845716476
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.00011,
+            "wrist_height_mm": 913.5327339172363,
+            "hem_difference_mm": 39.65049982070923,
+            "sleeve_gap_mm": 79.21170443296432,
+            "mutual_gap_mm": 19.029047340154648,
+            "span_mm": 589.6809697151184,
+            "root_to_vane_gap_mm": 0.0002640492482441914,
+            "socket_drift_mm": 1.0536712127723508e-05,
+            "fore_socket_gap_mm": 0.00048054801027319627,
+            "hind_socket_gap_mm": 0.00020874925610314676,
+            "inner_skirt_leg_gap_mm": 52.61809378862381
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Left long wing/Left lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Right long wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Right long wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "muslin sleeve/Wing sockets": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "leg/Saffron underskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left embroidered slipper/Right embroidered slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00015,
+            0.00012
+          ],
+          "wrist_height_mm": [
+            910.85464,
+            916.16607
+          ],
+          "hem_difference_mm": [
+            39.09877,
+            42.18251
+          ],
+          "sleeve_gap_mm": [
+            78.70457,
+            79.42047
+          ],
+          "mutual_gap_mm": [
+            18.95059,
+            19.07612
+          ],
+          "span_mm": [
+            564.25187,
+            624.78584
+          ],
+          "root_to_vane_gap_mm": [
+            0.00014,
+            0.00053
+          ],
+          "socket_drift_mm": [
+            1e-05,
+            0.00012
+          ],
+          "fore_socket_gap_mm": [
+            0.00048,
+            0.0006
+          ],
+          "hind_socket_gap_mm": [
+            0.00016,
+            0.0003
+          ],
+          "inner_skirt_leg_gap_mm": [
+            52.13455,
+            53.15623
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Left long wing/Left lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Right long wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Right long wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "muslin sleeve/Wing sockets": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "leg/Saffron underskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left embroidered slipper/Right embroidered slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00053,
+            2.23419
+          ],
+          "wrist_height_mm": [
+            872.9496,
+            899.6169
+          ],
+          "hem_difference_mm": [
+            59.93772,
+            63.35115
+          ],
+          "sleeve_gap_mm": [
+            67.20984,
+            79.2301
+          ],
+          "mutual_gap_mm": [
+            18.81517,
+            19.20031
+          ],
+          "span_mm": [
+            530.18786,
+            658.53643
+          ],
+          "root_to_vane_gap_mm": [
+            0.00025,
+            0.00041
+          ],
+          "socket_drift_mm": [
+            1e-05,
+            0.00012
+          ],
+          "fore_socket_gap_mm": [
+            0.00048,
+            0.0006
+          ],
+          "hind_socket_gap_mm": [
+            0.0002,
+            0.00027
+          ],
+          "inner_skirt_leg_gap_mm": [
+            51.16243,
+            62.99184
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Left long wing/Left lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Right long wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Right long wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "muslin sleeve/Wing sockets": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "leg/Saffron underskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left embroidered slipper/Right embroidered slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00017,
+            0.0002
+          ],
+          "wrist_height_mm": [
+            881.28388,
+            914.84064
+          ],
+          "hem_difference_mm": [
+            51.65946,
+            105.37601
+          ],
+          "sleeve_gap_mm": [
+            78.70454,
+            79.38174
+          ],
+          "mutual_gap_mm": [
+            18.95065,
+            19.07616
+          ],
+          "span_mm": [
+            547.24874,
+            651.28449
+          ],
+          "root_to_vane_gap_mm": [
+            0.00015,
+            0.0004
+          ],
+          "socket_drift_mm": [
+            1e-05,
+            0.00012
+          ],
+          "fore_socket_gap_mm": [
+            0.00048,
+            0.0006
+          ],
+          "hind_socket_gap_mm": [
+            0.00017,
+            0.0003
+          ],
+          "inner_skirt_leg_gap_mm": [
+            54.05651,
+            59.29065
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Left long wing/Left lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Right long wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Right long wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Right lesser wing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left long wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left lesser wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right long wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/muslin sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Gathered marigold skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Striped back drape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/Cascading curls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right lesser wing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "muslin sleeve/Wing sockets": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "leg/Saffron underskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left embroidered slipper/Right embroidered slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00047,
+            -0.00012
+          ],
+          "wrist_height_mm": [
+            880.16635,
+            897.40503
+          ],
+          "hem_difference_mm": [
+            50.99896,
+            54.27766
+          ],
+          "sleeve_gap_mm": [
+            73.84516,
+            79.16741
+          ],
+          "mutual_gap_mm": [
+            18.81454,
+            19.20054
+          ],
+          "span_mm": [
+            528.7023,
+            659.38792
+          ],
+          "root_to_vane_gap_mm": [
+            0.00014,
+            0.00043
+          ],
+          "socket_drift_mm": [
+            1e-05,
+            1e-05
+          ],
+          "fore_socket_gap_mm": [
+            0.00037,
+            0.00049
+          ],
+          "hind_socket_gap_mm": [
+            0.00016,
+            0.00021
+          ],
+          "inner_skirt_leg_gap_mm": [
+            49.65318,
+            58.9501
+          ]
+        }
+      }
+    }
+  }
+}

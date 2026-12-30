@@ -1,6 +1,6 @@
 # Optional material masks for joined close surfaces
 
-This experiment is off by default. It leaves the original GLBs, library, binding table and review queue unchanged. Run the normal library first. A shared mask adapter can then replace only the 63 source-reviewed two- or three-profile slots on 38 plates. The baseline still records all 68 mixed surfaces as pending review.
+This experiment is off by default. It leaves the original GLBs, library, binding table and review queue unchanged. Run the normal library first. A shared mask adapter can then replace only the 68 source-reviewed two- or three-profile slots on 42 plates. The baseline still records all 68 mixed surfaces as pending review.
 
 ## How to try it
 
@@ -26,7 +26,7 @@ Attachment returns zero without changing the actor if the slot contract, source 
 
 The sidecar stores plate hashes, source references, linear colour tests, expected triangle counts, main, accent and optional third profiles and UV repeats. The builder checks disjoint dye sets and requires all three vertices of a triangle to agree. The runtime validates these tests against Godot's imported mesh colours before changing any material. All existing surfaces, bones and weights stay in place. The mask shader uses flat per-triangle profile flags and a single selected detail sample per fragment.
 
-The current set covers 86,846 triangles, including 36,432 accent and 236 third-profile triangles. Examples include skin under sleeves, scales below trouser hems and wing coverts next to coat panels. 63 of 68 mixed slots now have some optional source-reviewed separation, with the original 68 still queued for art review.
+The current set covers 94,146 triangles, including 40,587 accent and 530 third-profile triangles. Examples include skin under sleeves, scales below trouser hems and wing coverts next to coat panels. 68 of 68 mixed slots now have some optional source-reviewed separation, with the original 68 still queued for art review.
 
 ### Seven additional slots
 
@@ -35,7 +35,14 @@ The current set covers 86,846 triangles, including 36,432 accent and 236 third-p
 
 [Same-pose rendered partition review](mask-review-V106-V116.jpg) shows the reimported isolated named sections at frame 18 of idle, in two angles. Columns: authored dyes front, diagnostic mask front, authored dyes 45°, diagnostic mask 45°. Rows: V106 trousers/ankles; V116 lamellar panels. Diagnostic colors are deliberately exaggerated to reveal boundaries: blue linen, green scales, orange leather, purple ivory/ceramic and grey neutral composite. This is a Blender visual check of the actual assigned triangle partition, **not** a Godot weather-shader render. The image's triangle counts are checked by [the render script](render_mask_review.py).
 
-Five untouched slots remain: four complex portraits (321, 541, 941, V303), and V406 torso where garment and wing share ivory. Six V116 partially separated rows still need the ambiguous remaining panels/edges reviewed. Real shader rendering and final art approval remain outstanding for all mixed slots.
+### Five further source-reviewed partitions
+
+- **321, 541, 941, V303 · Portrait:** the authored base skin and the distinct sclera/highlight pigments are now isolated from the rest of the mixed face. Source: `m321.py:70-144`, `m541.py:7` + `court.py:36-108`, `m941.py:29-47` + the same court portrait, and `finish_v303.py:29,68-92`. The exact triangle counts are 775/55, 1,320/84, 368/19 and 1,264/136 skin/eye respectively. Lips, brows, iris, shadow, cheek markings and any other non-distinct pigments deliberately remain conservative composite; white highlights are not a claim that the iris is correctly material-separated. The V303 high-impact eye and skin pigments come from the approved fitted export, not the pre-fit photograph.
+- **V406 · Joined chest and wing roots:** `bird_women.py:32-49,94-126` establishes OCEAN as the deep blue coat. It maps 428 linen triangles; the 1,052 remaining IVORY triangles are shared by the coat and wing coverts, so remain neutral composite. Do not classify their material from pigment alone.
+
+[Reimported source and diagnostic partitions](mask-review-portraits-V406.jpg) show the four portrait rows and V406 torso, each at idle frame 18 viewed front and 45 degrees. Orange skin and cyan sclera/highlight distinguish the source-confirmed surface families; blue linen and grey composite show V406's unresolved shared ivory. The [render script](render_mask_review_portraits.py) checks all assigned triangle counts; the Godot [regression](../evidence/mask-test.txt) independently imports all 68 slots across 42 actors, including eight three-profile masks, with zero failures. This is sampled material-mask evidence, not actual shader weather render or final face-art approval.
+
+All 68 mixed slots now have some accepted optional source-reviewed partitioning, but not all triangles within them are semantically isolated. The ambiguous six V116 lamellar row regions, remaining facial composite (iris, lips, shadows and markings), and V406 shared ivory still require geometry/material-boundary authoring. Real shader rendering and final art approval remain outstanding for all mixed slots.
 
 The batcher skips nodes using the optional shader, leaving their individual material choices intact. This may raise draw calls compared with batching those nodes under a generic composite. Cache use and GPU time must be measured on target hardware. Real renderer tests must also confirm colour space, transition seams, weather and normal maps before shipping. The headless test checks shader uniform reflection, imported masks, stale-hash refusal, weather parameter updates, consolidation and restoration. It cannot certify rendered appearance or GPU timing.
 
@@ -47,6 +54,7 @@ From the project directory containing `materials/`, supply the path to the folde
 python materials/optional/build_masks.py /path/to/wardrobe
 godot --headless --script materials/optional/test_masks.gd -- /path/to/wardrobe
 blender -b -t 3 --python-exit-code 1 -P materials/optional/render_mask_review.py -- "$PWD" /tmp/mask-review-V106-V116.jpg "$PWD/src"
+blender -b -t 3 --python-exit-code 1 -P materials/optional/render_mask_review_portraits.py -- "$PWD" /tmp/mask-review-portraits-V406.jpg "$PWD/src"
 ```
 
 Rebuild after generating standard bindings. Existing palette hashes must match the inputs. If a reviewed asset changes, inspect its source, colours and triangle boundaries again before updating the tracked palette. When the baseline weather shader changes, port its weather equations to this optional shader before visual comparison.

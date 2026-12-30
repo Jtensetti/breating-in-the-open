@@ -1,0 +1,32 @@
+{
+  "id": "331",
+  "close_sha256": "23a65e5eb4715ac2bc4902053661e855e415c6200fe7d84dae142474a9cfd052",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "32da55161a3b4b678728a831a6a66ede2d53c0111142739d2febbd63a8496f41",
+      "triangles": 4897,
+      "bytes": 899212
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "b68e80d20d12b115f961f88441e40d2e43a6adf97b9b10f1602d0ff25e31953e",
+      "triangles": 900,
+      "bytes": 532568
+    }
+  },
+  "validation": "lod/evidence/331-validation.json",
+  "silhouette": "lod/evidence/331-silhouettes.json",
+  "render": "lod/evidence/331-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/331-motion.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "switch_measurements": "lod/evidence/331-switch.json",
+  "scope": "Standalone individually fitted adult Hearthbound Wingfolk Pollen Festival distance cuts. Two distinct lifted marigold skirt layers, unequal burgundy bows, cream puff sleeves, back and front madder panels, chestnut curled-hair volumes and pale blossoms, fitted burgundy lacing and slippers; exact original wing UV and decoded RGBA texture. Seven enlarged reimported pose/view samples, 28 geometric silhouette positions, original 29 selected BVH contact pairs over 227 actual exported frames per tier (all zero overlaps), paired wrist/hem and wing spread measurements, root/socket gaps, floor and wing-span checks; exact 825 animation channel digest and 55 named joints, actual Godot material/texture import and 16 switches. Far fine curls, finger, face, stitch and clasp relief simplified. No claim of whole-body continuous collision, live cloth or mixed crowd rendering performance.",
+  "evidence_sha256": {
+    "lod/evidence/331-validation.json": "94394200899bd54eb7a453a4be396dd76c29674a8ba22317985f39268976cb76",
+    "lod/evidence/331-silhouettes.json": "89856d53910ecaec77d100dcc8572022122b8f73af646ad17bf7f0ad3b024ce6",
+    "lod/evidence/331-silhouettes.jpg": "11d171706a697d6006fb3fc1320fcec00dd58552e515ca216a8ec868214b48a5",
+    "lod/evidence/331-motion.json": "a2e8580b3463f2e77d83bb1b93c056378825f76a7bddf81d28d82ee486d6f9d7",
+    "lod/evidence/331-switch.json": "9a3df506ec4aae3f2fe8b950ea3dc6b63b1dec6813fa3d88f0fa2f79968d5432"
+  }
+}

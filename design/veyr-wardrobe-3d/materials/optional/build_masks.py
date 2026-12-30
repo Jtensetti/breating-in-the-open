@@ -91,11 +91,21 @@ for group, file in [
             mask(c,'Joined legs and scaled ankles','linen','scale',a+' '+b,
                  'bird_women.py:40-44,149-192 lower(k=0): CHALK linen, alternating scale/shade, LEATHER bands at z=324 and z=376.',
                  third='leather',third_tones='754b31')
+# Exact author-defined skin and sclera/highlight pigments, leave remaining makeup,
+# iris, lashes and other ambiguous shades as neutral composite.
+for code,skin,eye,source in (
+ ('321','bb6d49','f9d8b7 fff8df','m321.py:70-144 portrait: skin, painted sclera and catchlight'),
+ ('541','c76c49','f9d8b7','m541.py:7 and court.py:36-108: court portrait skin and sclera'),
+ ('941','8f4931','f9d8b7 fff8df','m941.py:29-47 remaps court skin to warm umber; court.py:36-108 sclera and catchlight'),
+ ('V303','bc7049','fff0cc ffffff','finish_v303.py:29,68-92 exact portrait skin, sclera and highlight')):
+    mask(code,'Portrait','composite','skin',skin,source,third='eye',third_tones=eye)
+# Only OCEAN has unambiguous linen ownership; ivory spans coat AND wing roots.
+mask('V406','Joined chest and wing roots','composite','linen','103f54','bird_women.py:32-49,94-126 body(k=3): OCEAN coat; shared IVORY remains neutral composite.')
 out=HERE/'palettes.json'
 if out.exists():
     old=json.loads(out.read_text())
     for c,doc in masks.items():
-        if old.get(c,{}).get('sha256')!=doc['sha256']:
+        if c in old and old[c]['sha256']!=doc['sha256']:
             raise ValueError(c+' source changed. Re-review before replacing palettes.json.')
 dump(out,masks)
 print(len(masks),'plates',sum(len(v['slots']) for v in masks.values()),'slots')

@@ -36,6 +36,10 @@ Distance meshes are separate from the individual high-detail Blender studies and
 | [321 · Above the Herd](321.md) | 17,897 | 4,979 | 897 | [Acceptance](../production/lod/321.json) |
 | [322 · At the Noonday Well](322.md) | 17,239 | 4,927 | 898 | [Acceptance](../production/lod/322.json) |
 | [323 · Along the Herding Path](323.md) | 17,840 | 4,948 | 896 | [Acceptance](../production/lod/323.json) |
+| [331 · The Pollen Festival](331.md) | 17,819 | 4,897 | 900 | [Acceptance](../production/lod/331.json) |
+| [332 · At the Fruit Press](332.md) | 17,455 | 4,950 | 899 | [Acceptance](../production/lod/332.json) |
+| [333 · On the Way to the Harvest Festival](333.md) | 17,821 | 4,925 | 900 | [Acceptance](../production/lod/333.json) |
+| [341 · At the Turn of the Tide](341.md) | 17,860 | 4,807 | 886 | [Acceptance](../production/lod/341.json) |
 | [V121 · Signal Light Operator](V121.md) | 16,993 | 4,606 | 883 | [Acceptance](../production/lod/V121.json) |
 
 The per-plate pages document the actual fitted geometry, authoring source, visually reviewed render, projection comparison, five imported animation clips, checksums and measured engine checks. The [standalone Godot preview](preview_lod.gd) implements hysteresis and animation-time continuity; the [nine-character preview reset regression](evidence/preview-reset-regression.json) checks clip selection and 16 switches per character. Headless checks do not establish rendered crowd performance. Live collision-aware secondary motion, physical response and mixed-crowd profiling remain separate gates.

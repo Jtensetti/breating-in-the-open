@@ -38,7 +38,7 @@ func run():
 			for mi in planned:
 				var spec: Dictionary=masks.plates[code].slots[String(mi.name)]
 				if spec.has("third"):
-					assert((code=="V106" and String(mi.name)=="Joined legs and scaled ankles") or (code=="V116" and String(mi.name).begins_with("Right lamellar row ")))
+					assert((code=="V106" and String(mi.name)=="Joined legs and scaled ankles") or (code=="V116" and String(mi.name).begins_with("Right lamellar row ")) or (code in ["321","541","941","V303"] and String(mi.name)=="Portrait"))
 					assert(planned[mi][1].get_shader_parameter("has_third")==true)
 					assert(spec.third_triangles>0)
 					var wrong: Dictionary=spec.duplicate(true)
@@ -59,4 +59,4 @@ func run():
 				assert(mi.get_surface_override_material(0)==planned[mi][0])
 		actor.free()
 	print("MASK_RESULT ",replaced," slots, ",failed," failed, ",batched," batched actors, ",three_layer_slots," three-profile slots")
-	quit(1 if failed>0 or replaced!=63 or batched!=38 or three_layer_slots!=4 else 0)
+	quit(1 if failed>0 or replaced!=68 or batched!=42 or three_layer_slots!=8 else 0)

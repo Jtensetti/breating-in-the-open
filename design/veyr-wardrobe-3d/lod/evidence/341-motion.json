@@ -1,0 +1,4235 @@
+{
+  "10m": {
+    "sha256": "3fbd11dc9108b059671f7b98c58d803cc57927a10250b07c3db60ea962de58c1",
+    "triangles_by_section": {
+      "leg": 1240,
+      "Left strapped sandal": 886,
+      "Clasped shoulder fall": 1156,
+      "Left forewing": 144,
+      "arm": 652,
+      "Right hindwing": 144,
+      "Crossed pale sash": 1361,
+      "Trailing wrap and high step opening": 2531,
+      "Right strapped sandal": 886,
+      "Left hindwing": 144,
+      "Right forewing": 144
+    },
+    "method": "exact named close sections / separately skinned membranes",
+    "clips": {
+      "action_341_near_open": {
+        "frames": 65,
+        "contact": {
+          "Left forewing/Left hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Right forewing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Right forewing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left strapped sandal/Right strapped sandal": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "leg/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00027,
+            4e-05
+          ],
+          "left_reach_mm": [
+            210.79737,
+            686.28645
+          ],
+          "right_reach_mm": [
+            202.04791,
+            812.35182
+          ],
+          "wing_mutual_gap_mm": [
+            6.45728,
+            23.57715
+          ],
+          "flap_gap_mm": [
+            22.4283,
+            29.01213
+          ],
+          "fold_gap_mm": [
+            167.32985,
+            224.87213
+          ],
+          "leg_skirt_vertex_gap_mm": [
+            4.6206,
+            4.87722
+          ],
+          "root_gap_mm": [
+            3e-05,
+            0.00037
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -2e-05,
+            "left_reach_mm": 211.3647758960724,
+            "right_reach_mm": 211.3647758960724,
+            "wing_mutual_gap_mm": 6.805299315601587,
+            "flap_gap_mm": 28.731035068631172,
+            "fold_gap_mm": 169.61617767810822,
+            "leg_skirt_vertex_gap_mm": 4.768196027725935,
+            "root_gap_mm": 2.9802322387695312e-05
+          },
+          {
+            "frame": 1,
+            "floor_mm": -7e-05,
+            "left_reach_mm": 211.5803062915802,
+            "right_reach_mm": 213.86440098285675,
+            "wing_mutual_gap_mm": 6.763669196516275,
+            "flap_gap_mm": 28.693901374936104,
+            "fold_gap_mm": 169.7915941476822,
+            "leg_skirt_vertex_gap_mm": 4.755862522870302,
+            "root_gap_mm": 0.00014180589857915038
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.0001,
+            "left_reach_mm": 213.8230800628662,
+            "right_reach_mm": 216.36581420898438,
+            "wing_mutual_gap_mm": 6.761821452528238,
+            "flap_gap_mm": 28.655966743826866,
+            "fold_gap_mm": 169.96653378009796,
+            "leg_skirt_vertex_gap_mm": 4.743631929159164,
+            "root_gap_mm": 0.00025156055016850587
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.00012,
+            "left_reach_mm": 223.1205403804779,
+            "right_reach_mm": 218.84417533874512,
+            "wing_mutual_gap_mm": 6.726495455950499,
+            "flap_gap_mm": 28.617946431040764,
+            "fold_gap_mm": 170.13955116271973,
+            "leg_skirt_vertex_gap_mm": 4.731612280011177,
+            "root_gap_mm": 0.00013033192658440385
+          },
+          {
+            "frame": 4,
+            "floor_mm": -4e-05,
+            "left_reach_mm": 239.73704874515533,
+            "right_reach_mm": 221.56988084316254,
+            "wing_mutual_gap_mm": 6.6879005171358585,
+            "flap_gap_mm": 28.586363419890404,
+            "fold_gap_mm": 170.28048634529114,
+            "leg_skirt_vertex_gap_mm": 4.719836637377739,
+            "root_gap_mm": 0.00025023305738614
+          },
+          {
+            "frame": 5,
+            "floor_mm": -2e-05,
+            "left_reach_mm": 261.82377338409424,
+            "right_reach_mm": 225.0809371471405,
+            "wing_mutual_gap_mm": 6.651309318840504,
+            "flap_gap_mm": 28.573310002684593,
+            "fold_gap_mm": 170.33545672893524,
+            "leg_skirt_vertex_gap_mm": 4.70822025090456,
+            "root_gap_mm": 0.0002523592002035002
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.00019,
+            "left_reach_mm": 289.94542360305786,
+            "right_reach_mm": 229.33121025562286,
+            "wing_mutual_gap_mm": 6.616690661758184,
+            "flap_gap_mm": 28.577351942658424,
+            "fold_gap_mm": 170.31455039978027,
+            "leg_skirt_vertex_gap_mm": 4.696880932897329,
+            "root_gap_mm": 0.00013033192658440385
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.00017,
+            "left_reach_mm": 322.2753405570984,
+            "right_reach_mm": 234.50985550880432,
+            "wing_mutual_gap_mm": 6.5845465287566185,
+            "flap_gap_mm": 28.596771880984306,
+            "fold_gap_mm": 170.22927105426788,
+            "leg_skirt_vertex_gap_mm": 4.685931373387575,
+            "root_gap_mm": 0.0002511464742838143
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.0001,
+            "left_reach_mm": 358.21640491485596,
+            "right_reach_mm": 240.17468094825745,
+            "wing_mutual_gap_mm": 6.554927211254835,
+            "flap_gap_mm": 28.63038145005703,
+            "fold_gap_mm": 170.091450214386,
+            "leg_skirt_vertex_gap_mm": 4.67549217864871,
+            "root_gap_mm": 0.00024792080921542947
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.00014,
+            "left_reach_mm": 394.88351345062256,
+            "right_reach_mm": 246.20679020881653,
+            "wing_mutual_gap_mm": 6.528486497700214,
+            "flap_gap_mm": 28.676843270659447,
+            "fold_gap_mm": 169.91205513477325,
+            "leg_skirt_vertex_gap_mm": 4.665694665163755,
+            "root_gap_mm": 0.0002574496420493233
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.00019,
+            "left_reach_mm": 430.9939742088318,
+            "right_reach_mm": 252.48774886131287,
+            "wing_mutual_gap_mm": 6.505274213850498,
+            "flap_gap_mm": 28.735065832734108,
+            "fold_gap_mm": 169.70132291316986,
+            "leg_skirt_vertex_gap_mm": 4.656648263335228,
+            "root_gap_mm": 0.00025255161517634406
+          },
+          {
+            "frame": 11,
+            "floor_mm": 4e-05,
+            "left_reach_mm": 468.9422845840454,
+            "right_reach_mm": 258.9004933834076,
+            "wing_mutual_gap_mm": 6.485847756266594,
+            "flap_gap_mm": 28.803708031773567,
+            "fold_gap_mm": 169.4684624671936,
+            "leg_skirt_vertex_gap_mm": 4.648413509130478,
+            "root_gap_mm": 0.0002521391309073806
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.00014,
+            "left_reach_mm": 504.03571128845215,
+            "right_reach_mm": 265.3301954269409,
+            "wing_mutual_gap_mm": 6.469696294516325,
+            "flap_gap_mm": 28.881462290883064,
+            "fold_gap_mm": 169.22153532505035,
+            "leg_skirt_vertex_gap_mm": 4.641098901629448,
+            "root_gap_mm": 0.00012780515135091264
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.00014,
+            "left_reach_mm": 535.3666543960571,
+            "right_reach_mm": 271.6648578643799,
+            "wing_mutual_gap_mm": 6.457279901951551,
+            "flap_gap_mm": 28.96718867123127,
+            "fold_gap_mm": 168.9668744802475,
+            "leg_skirt_vertex_gap_mm": 4.6347808092832565,
+            "root_gap_mm": 0.00024487940208928194
+          },
+          {
+            "frame": 14,
+            "floor_mm": -3e-05,
+            "left_reach_mm": 562.3058676719666,
+            "right_reach_mm": 279.4468104839325,
+            "wing_mutual_gap_mm": 6.473385263234377,
+            "flap_gap_mm": 29.012134298682213,
+            "fold_gap_mm": 168.70564222335815,
+            "leg_skirt_vertex_gap_mm": 4.629550036042929,
+            "root_gap_mm": 0.00024073563054116676
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.00015,
+            "left_reach_mm": 584.5293402671814,
+            "right_reach_mm": 294.530987739563,
+            "wing_mutual_gap_mm": 6.62974501028657,
+            "flap_gap_mm": 28.802581131458282,
+            "fold_gap_mm": 168.472021818161,
+            "leg_skirt_vertex_gap_mm": 4.625463858246803,
+            "root_gap_mm": 0.00013514129193481494
+          },
+          {
+            "frame": 16,
+            "floor_mm": -3e-05,
+            "left_reach_mm": 602.0232439041138,
+            "right_reach_mm": 316.56646728515625,
+            "wing_mutual_gap_mm": 6.934256758540869,
+            "flap_gap_mm": 28.339551761746407,
+            "fold_gap_mm": 168.43180358409882,
+            "leg_skirt_vertex_gap_mm": 4.6225921250879765,
+            "root_gap_mm": 0.00012693348594439158
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.00015,
+            "left_reach_mm": 615.0555610656738,
+            "right_reach_mm": 345.2245891094208,
+            "wing_mutual_gap_mm": 7.383111864328384,
+            "flap_gap_mm": 27.663681656122208,
+            "fold_gap_mm": 168.81684958934784,
+            "leg_skirt_vertex_gap_mm": 4.620940424501896,
+            "root_gap_mm": 0.00025386697188878316
+          },
+          {
+            "frame": 18,
+            "floor_mm": -3e-05,
+            "left_reach_mm": 624.1270303726196,
+            "right_reach_mm": 379.9396753311157,
+            "wing_mutual_gap_mm": 7.972579449415207,
+            "flap_gap_mm": 26.829885318875313,
+            "fold_gap_mm": 169.8741465806961,
+            "leg_skirt_vertex_gap_mm": 4.620598163455725,
+            "root_gap_mm": 0.00013514129193481494
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.00014,
+            "left_reach_mm": 629.8961639404297,
+            "right_reach_mm": 418.23869943618774,
+            "wing_mutual_gap_mm": 8.67348350584507,
+            "flap_gap_mm": 25.912022218108177,
+            "fold_gap_mm": 171.8183159828186,
+            "leg_skirt_vertex_gap_mm": 4.621589556336403,
+            "root_gap_mm": 0.0001341104507446289
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.00014,
+            "left_reach_mm": 633.0852508544922,
+            "right_reach_mm": 458.7553143501282,
+            "wing_mutual_gap_mm": 9.507447481155396,
+            "flap_gap_mm": 25.006894022226334,
+            "fold_gap_mm": 174.78761076927185,
+            "leg_skirt_vertex_gap_mm": 4.623915068805218,
+            "root_gap_mm": 0.0002599174422357464
+          },
+          {
+            "frame": 21,
+            "floor_mm": 4e-05,
+            "left_reach_mm": 634.3713998794556,
+            "right_reach_mm": 501.96051597595215,
+            "wing_mutual_gap_mm": 10.56639663875103,
+            "flap_gap_mm": 24.230044335126877,
+            "fold_gap_mm": 178.81111800670624,
+            "leg_skirt_vertex_gap_mm": 4.627591464668512,
+            "root_gap_mm": 0.00016492563759129553
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.00019,
+            "left_reach_mm": 634.2663764953613,
+            "right_reach_mm": 546.4200973510742,
+            "wing_mutual_gap_mm": 11.808819137513638,
+            "flap_gap_mm": 23.704200983047485,
+            "fold_gap_mm": 183.79996716976166,
+            "leg_skirt_vertex_gap_mm": 4.632622469216585,
+            "root_gap_mm": 0.0001281846380152274
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.00014,
+            "left_reach_mm": 633.4565877914429,
+            "right_reach_mm": 589.2353057861328,
+            "wing_mutual_gap_mm": 13.165618292987347,
+            "flap_gap_mm": 23.53670634329319,
+            "fold_gap_mm": 189.55957889556885,
+            "leg_skirt_vertex_gap_mm": 4.638997837901115,
+            "root_gap_mm": 0.00028361179715830076
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.0001,
+            "left_reach_mm": 633.9013576507568,
+            "right_reach_mm": 629.2210817337036,
+            "wing_mutual_gap_mm": 14.57163318991661,
+            "flap_gap_mm": 23.790918290615082,
+            "fold_gap_mm": 195.8046406507492,
+            "leg_skirt_vertex_gap_mm": 4.646688234061003,
+            "root_gap_mm": 0.0001497548112183722
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.00017,
+            "left_reach_mm": 635.5878114700317,
+            "right_reach_mm": 665.5820608139038,
+            "wing_mutual_gap_mm": 15.971869230270386,
+            "flap_gap_mm": 24.47444014251232,
+            "fold_gap_mm": 202.1726667881012,
+            "leg_skirt_vertex_gap_mm": 4.6555837616324425,
+            "root_gap_mm": 0.00026749555104288447
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.00019,
+            "left_reach_mm": 637.550950050354,
+            "right_reach_mm": 698.206901550293,
+            "wing_mutual_gap_mm": 17.320655286312103,
+            "flap_gap_mm": 25.558490306138992,
+            "fold_gap_mm": 208.52120220661163,
+            "leg_skirt_vertex_gap_mm": 4.665294196456671,
+            "root_gap_mm": 0.00016619345899471227
+          },
+          {
+            "frame": 27,
+            "floor_mm": -2e-05,
+            "left_reach_mm": 639.6979093551636,
+            "right_reach_mm": 726.6393899917603,
+            "wing_mutual_gap_mm": 18.58368143439293,
+            "flap_gap_mm": 25.683900341391563,
+            "fold_gap_mm": 214.60328996181488,
+            "leg_skirt_vertex_gap_mm": 4.675719421356916,
+            "root_gap_mm": 0.0001474316349003857
+          },
+          {
+            "frame": 28,
+            "floor_mm": -4e-05,
+            "left_reach_mm": 642.0023441314697,
+            "right_reach_mm": 750.636100769043,
+            "wing_mutual_gap_mm": 19.7344571352005,
+            "flap_gap_mm": 25.7769413292408,
+            "fold_gap_mm": 219.81659531593323,
+            "leg_skirt_vertex_gap_mm": 4.686747677624226,
+            "root_gap_mm": 0.00020459442851006315
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.00012,
+            "left_reach_mm": 644.4374322891235,
+            "right_reach_mm": 770.1995372772217,
+            "wing_mutual_gap_mm": 20.75430564582348,
+            "flap_gap_mm": 26.066452264785767,
+            "fold_gap_mm": 224.0685671567917,
+            "leg_skirt_vertex_gap_mm": 4.698297940194607,
+            "root_gap_mm": 0.00023012526639831776
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.0001,
+            "left_reach_mm": 646.9746828079224,
+            "right_reach_mm": 785.5398654937744,
+            "wing_mutual_gap_mm": 21.629879251122475,
+            "flap_gap_mm": 26.488356292247772,
+            "fold_gap_mm": 224.6619164943695,
+            "leg_skirt_vertex_gap_mm": 4.710246808826923,
+            "root_gap_mm": 0.0001627231398515505
+          },
+          {
+            "frame": 31,
+            "floor_mm": -7e-05,
+            "left_reach_mm": 649.5850086212158,
+            "right_reach_mm": 797.0178127288818,
+            "wing_mutual_gap_mm": 22.351333871483803,
+            "flap_gap_mm": 26.966016739606857,
+            "fold_gap_mm": 224.75752234458923,
+            "leg_skirt_vertex_gap_mm": 4.722476936876774,
+            "root_gap_mm": 0.0002004746164629978
+          },
+          {
+            "frame": 32,
+            "floor_mm": -2e-05,
+            "left_reach_mm": 652.2393226623535,
+            "right_reach_mm": 805.0647974014282,
+            "wing_mutual_gap_mm": 22.910863161087036,
+            "flap_gap_mm": 27.419984340667725,
+            "fold_gap_mm": 224.83296692371368,
+            "leg_skirt_vertex_gap_mm": 4.734859801828861,
+            "root_gap_mm": 0.0002004746164629978
+          },
+          {
+            "frame": 33,
+            "floor_mm": -6e-05,
+            "left_reach_mm": 654.9081802368164,
+            "right_reach_mm": 810.0864887237549,
+            "wing_mutual_gap_mm": 23.300347849726677,
+            "flap_gap_mm": 27.777280658483505,
+            "fold_gap_mm": 224.87212717533112,
+            "leg_skirt_vertex_gap_mm": 4.747326485812664,
+            "root_gap_mm": 0.00020165660430393473
+          },
+          {
+            "frame": 34,
+            "floor_mm": -1e-05,
+            "left_reach_mm": 657.5638055801392,
+            "right_reach_mm": 812.3518228530884,
+            "wing_mutual_gap_mm": 23.509979248046875,
+            "flap_gap_mm": 27.975663542747498,
+            "fold_gap_mm": 224.86133873462677,
+            "leg_skirt_vertex_gap_mm": 4.759694449603558,
+            "root_gap_mm": 0.0001838648699958867
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.00011,
+            "left_reach_mm": 660.178542137146,
+            "right_reach_mm": 812.1532201766968,
+            "wing_mutual_gap_mm": 23.546705022454262,
+            "flap_gap_mm": 27.991749346256256,
+            "fold_gap_mm": 224.79544579982758,
+            "leg_skirt_vertex_gap_mm": 4.771864507347345,
+            "root_gap_mm": 0.00028180164690638776
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.00015,
+            "left_reach_mm": 662.726640701294,
+            "right_reach_mm": 811.5319013595581,
+            "wing_mutual_gap_mm": 23.551862686872482,
+            "flap_gap_mm": 27.97735296189785,
+            "fold_gap_mm": 224.71940517425537,
+            "leg_skirt_vertex_gap_mm": 4.783735144883394,
+            "root_gap_mm": 0.0001611807078916172
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.00013,
+            "left_reach_mm": 665.1839017868042,
+            "right_reach_mm": 810.9378814697266,
+            "wing_mutual_gap_mm": 23.556804284453392,
+            "flap_gap_mm": 27.967337518930435,
+            "fold_gap_mm": 224.64346885681152,
+            "leg_skirt_vertex_gap_mm": 4.795174114406109,
+            "root_gap_mm": 0.00016361617838356324
+          },
+          {
+            "frame": 38,
+            "floor_mm": -8e-05,
+            "left_reach_mm": 667.5281524658203,
+            "right_reach_mm": 810.3755712509155,
+            "wing_mutual_gap_mm": 23.561256006360054,
+            "flap_gap_mm": 27.96175703406334,
+            "fold_gap_mm": 224.56921637058258,
+            "leg_skirt_vertex_gap_mm": 4.806086886674166,
+            "root_gap_mm": 0.00013697726330974547
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.00018,
+            "left_reach_mm": 669.7385311126709,
+            "right_reach_mm": 809.8509311676025,
+            "wing_mutual_gap_mm": 23.565249517560005,
+            "flap_gap_mm": 27.960730716586113,
+            "fold_gap_mm": 224.4969755411148,
+            "leg_skirt_vertex_gap_mm": 4.816330038011074,
+            "root_gap_mm": 0.00020768284514360857
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.00019,
+            "left_reach_mm": 671.7976331710815,
+            "right_reach_mm": 809.3698024749756,
+            "wing_mutual_gap_mm": 23.569144308567047,
+            "flap_gap_mm": 27.964472770690918,
+            "fold_gap_mm": 224.42705929279327,
+            "leg_skirt_vertex_gap_mm": 4.825838375836611,
+            "root_gap_mm": 0.0001587952738191234
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.00027,
+            "left_reach_mm": 674.0099191665649,
+            "right_reach_mm": 808.7271451950073,
+            "wing_mutual_gap_mm": 23.572199046611786,
+            "flap_gap_mm": 27.964835986495018,
+            "fold_gap_mm": 224.3637591600418,
+            "leg_skirt_vertex_gap_mm": 4.8346081748604774,
+            "root_gap_mm": 0.00017172739319448738
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.00024,
+            "left_reach_mm": 677.2770881652832,
+            "right_reach_mm": 807.3190450668335,
+            "wing_mutual_gap_mm": 23.575078696012497,
+            "flap_gap_mm": 27.938198298215866,
+            "fold_gap_mm": 224.31741654872894,
+            "leg_skirt_vertex_gap_mm": 4.842832684516907,
+            "root_gap_mm": 0.0001611807078916172
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.0001,
+            "left_reach_mm": 681.4911365509033,
+            "right_reach_mm": 805.1899671554565,
+            "wing_mutual_gap_mm": 23.57715182006359,
+            "flap_gap_mm": 27.88611873984337,
+            "fold_gap_mm": 224.29083287715912,
+            "leg_skirt_vertex_gap_mm": 4.850451368838549,
+            "root_gap_mm": 0.0001647572531737751
+          },
+          {
+            "frame": 44,
+            "floor_mm": -8e-05,
+            "left_reach_mm": 685.8657598495483,
+            "right_reach_mm": 801.8263578414917,
+            "wing_mutual_gap_mm": 23.542040959000587,
+            "flap_gap_mm": 27.770135551691055,
+            "fold_gap_mm": 224.27299618721008,
+            "leg_skirt_vertex_gap_mm": 4.857286810874939,
+            "root_gap_mm": 0.00011949997258398071
+          },
+          {
+            "frame": 45,
+            "floor_mm": -7e-05,
+            "left_reach_mm": 686.286449432373,
+            "right_reach_mm": 793.4056520462036,
+            "wing_mutual_gap_mm": 23.243354633450508,
+            "flap_gap_mm": 27.348944917321205,
+            "fold_gap_mm": 224.19196367263794,
+            "leg_skirt_vertex_gap_mm": 4.86326077952981,
+            "root_gap_mm": 0.00018055172290587507
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.00012,
+            "left_reach_mm": 681.4922094345093,
+            "right_reach_mm": 778.9008617401123,
+            "wing_mutual_gap_mm": 22.66250178217888,
+            "flap_gap_mm": 26.68716572225094,
+            "fold_gap_mm": 224.06263649463654,
+            "leg_skirt_vertex_gap_mm": 4.86828712746501,
+            "root_gap_mm": 0.0002103717378076908
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.00012,
+            "left_reach_mm": 670.4872846603394,
+            "right_reach_mm": 757.533073425293,
+            "wing_mutual_gap_mm": 21.81779593229294,
+            "flap_gap_mm": 25.950446724891663,
+            "fold_gap_mm": 219.62213516235352,
+            "leg_skirt_vertex_gap_mm": 4.872242454439402,
+            "root_gap_mm": 0.00026689826881920453
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.0002,
+            "left_reach_mm": 652.212381362915,
+            "right_reach_mm": 728.4543514251709,
+            "wing_mutual_gap_mm": 20.725978538393974,
+            "flap_gap_mm": 25.334633886814117,
+            "fold_gap_mm": 213.8947695493698,
+            "leg_skirt_vertex_gap_mm": 4.875090904533863,
+            "root_gap_mm": 0.0002816477149281127
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.00012,
+            "left_reach_mm": 625.8918046951294,
+            "right_reach_mm": 691.0979747772217,
+            "wing_mutual_gap_mm": 19.40820924937725,
+            "flap_gap_mm": 25.032760575413704,
+            "fold_gap_mm": 207.2267085313797,
+            "leg_skirt_vertex_gap_mm": 4.876761231571436,
+            "root_gap_mm": 0.00015072471626353945
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.00012,
+            "left_reach_mm": 591.3006067276001,
+            "right_reach_mm": 645.4484462738037,
+            "wing_mutual_gap_mm": 17.89688505232334,
+            "flap_gap_mm": 24.899551644921303,
+            "fold_gap_mm": 200.0015527009964,
+            "leg_skirt_vertex_gap_mm": 4.877216182649136,
+            "root_gap_mm": 0.0002579074305231188
+          },
+          {
+            "frame": 51,
+            "floor_mm": -7e-05,
+            "left_reach_mm": 548.9282608032227,
+            "right_reach_mm": 592.2044515609741,
+            "wing_mutual_gap_mm": 16.242146492004395,
+            "flap_gap_mm": 23.299232125282288,
+            "fold_gap_mm": 192.7238404750824,
+            "leg_skirt_vertex_gap_mm": 4.876440390944481,
+            "root_gap_mm": 0.00015997075308860076
+          },
+          {
+            "frame": 52,
+            "floor_mm": -8e-05,
+            "left_reach_mm": 500.0266432762146,
+            "right_reach_mm": 532.8332781791687,
+            "wing_mutual_gap_mm": 14.517201110720634,
+            "flap_gap_mm": 22.447599098086357,
+            "fold_gap_mm": 185.92648208141327,
+            "leg_skirt_vertex_gap_mm": 4.8744105733931065,
+            "root_gap_mm": 0.00015269147013441398
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.0001,
+            "left_reach_mm": 447.7408528327942,
+            "right_reach_mm": 469.93303298950195,
+            "wing_mutual_gap_mm": 12.822429649531841,
+            "flap_gap_mm": 22.428296506404877,
+            "fold_gap_mm": 179.01848256587982,
+            "leg_skirt_vertex_gap_mm": 4.8711346462368965,
+            "root_gap_mm": 0.00013534651088775718
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.00024,
+            "left_reach_mm": 396.77733182907104,
+            "right_reach_mm": 410.2572202682495,
+            "wing_mutual_gap_mm": 11.283372528851032,
+            "flap_gap_mm": 23.122966289520264,
+            "fold_gap_mm": 173.39082062244415,
+            "leg_skirt_vertex_gap_mm": 4.866636358201504,
+            "root_gap_mm": 0.0002440847026718984
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.00027,
+            "left_reach_mm": 346.22666239738464,
+            "right_reach_mm": 352.0180583000183,
+            "wing_mutual_gap_mm": 10.0308358669281,
+            "flap_gap_mm": 24.274924769997597,
+            "fold_gap_mm": 169.65912282466888,
+            "leg_skirt_vertex_gap_mm": 4.860937595367432,
+            "root_gap_mm": 0.00025386697188878316
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.00019,
+            "left_reach_mm": 301.10812187194824,
+            "right_reach_mm": 300.47205090522766,
+            "wing_mutual_gap_mm": 9.014091454446316,
+            "flap_gap_mm": 25.600207969546318,
+            "fold_gap_mm": 167.7655577659607,
+            "leg_skirt_vertex_gap_mm": 4.854082129895687,
+            "root_gap_mm": 0.00013374777552144224
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.00018,
+            "left_reach_mm": 263.76721262931824,
+            "right_reach_mm": 258.45837593078613,
+            "wing_mutual_gap_mm": 8.192243054509163,
+            "flap_gap_mm": 26.86271443963051,
+            "fold_gap_mm": 167.3298478126526,
+            "leg_skirt_vertex_gap_mm": 4.846132360398769,
+            "root_gap_mm": 0.00036893541732752055
+          },
+          {
+            "frame": 58,
+            "floor_mm": -8e-05,
+            "left_reach_mm": 235.8996868133545,
+            "right_reach_mm": 227.74037718772888,
+            "wing_mutual_gap_mm": 7.573793176561594,
+            "flap_gap_mm": 27.89473906159401,
+            "fold_gap_mm": 167.77123510837555,
+            "leg_skirt_vertex_gap_mm": 4.837121348828077,
+            "root_gap_mm": 0.000127370071822952
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.00013,
+            "left_reach_mm": 218.21996569633484,
+            "right_reach_mm": 208.7908387184143,
+            "wing_mutual_gap_mm": 7.164793089032173,
+            "flap_gap_mm": 28.58542650938034,
+            "fold_gap_mm": 168.473482131958,
+            "leg_skirt_vertex_gap_mm": 4.827150609344244,
+            "root_gap_mm": 0.00025255161517634406
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.00015,
+            "left_reach_mm": 210.79827845096588,
+            "right_reach_mm": 202.0479142665863,
+            "wing_mutual_gap_mm": 6.972860544919968,
+            "flap_gap_mm": 28.86004000902176,
+            "fold_gap_mm": 168.9397394657135,
+            "leg_skirt_vertex_gap_mm": 4.816266708076,
+            "root_gap_mm": 0.0002440847026718984
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.00011,
+            "left_reach_mm": 210.79736948013306,
+            "right_reach_mm": 204.11980152130127,
+            "wing_mutual_gap_mm": 6.929713301360607,
+            "flap_gap_mm": 28.83526124060154,
+            "fold_gap_mm": 169.10593211650848,
+            "leg_skirt_vertex_gap_mm": 4.804681986570358,
+            "root_gap_mm": 0.00014062662501146406
+          },
+          {
+            "frame": 62,
+            "floor_mm": -1e-05,
+            "left_reach_mm": 210.96989512443542,
+            "right_reach_mm": 206.46849274635315,
+            "wing_mutual_gap_mm": 6.888739764690399,
+            "flap_gap_mm": 28.80214899778366,
+            "fold_gap_mm": 169.27163302898407,
+            "leg_skirt_vertex_gap_mm": 4.792727995663881,
+            "root_gap_mm": 0.00024792080921542947
+          },
+          {
+            "frame": 63,
+            "floor_mm": -6e-05,
+            "left_reach_mm": 211.16019785404205,
+            "right_reach_mm": 208.8913470506668,
+            "wing_mutual_gap_mm": 6.847220938652754,
+            "flap_gap_mm": 28.767339885234833,
+            "fold_gap_mm": 169.4422960281372,
+            "leg_skirt_vertex_gap_mm": 4.780535586178303,
+            "root_gap_mm": 0.0002523592002035002
+          },
+          {
+            "frame": 64,
+            "floor_mm": -2e-05,
+            "left_reach_mm": 211.3647758960724,
+            "right_reach_mm": 211.3647758960724,
+            "wing_mutual_gap_mm": 6.805299315601587,
+            "flap_gap_mm": 28.731035068631172,
+            "fold_gap_mm": 169.61617767810822,
+            "leg_skirt_vertex_gap_mm": 4.768196027725935,
+            "root_gap_mm": 2.9802322387695312e-05
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Left forewing/Left hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Right forewing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Right forewing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left strapped sandal/Right strapped sandal": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "leg/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00025,
+            2e-05
+          ],
+          "left_reach_mm": [
+            210.32111,
+            218.346
+          ],
+          "right_reach_mm": [
+            189.15299,
+            241.69827
+          ],
+          "wing_mutual_gap_mm": [
+            6.40044,
+            7.24986
+          ],
+          "flap_gap_mm": [
+            28.2462,
+            29.00446
+          ],
+          "fold_gap_mm": [
+            167.88378,
+            171.4378
+          ],
+          "leg_skirt_vertex_gap_mm": [
+            4.64031,
+            4.89216
+          ],
+          "root_gap_mm": [
+            2e-05,
+            0.00037
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Left forewing/Left hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Right forewing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Right forewing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left strapped sandal/Right strapped sandal": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "leg/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00021,
+            2.30748
+          ],
+          "left_reach_mm": [
+            200.03216,
+            226.46174
+          ],
+          "right_reach_mm": [
+            158.85416,
+            276.51411
+          ],
+          "wing_mutual_gap_mm": [
+            5.58253,
+            8.15013
+          ],
+          "flap_gap_mm": [
+            27.94071,
+            29.44354
+          ],
+          "fold_gap_mm": [
+            167.90561,
+            183.06458
+          ],
+          "leg_skirt_vertex_gap_mm": [
+            5.13862,
+            5.50783
+          ],
+          "root_gap_mm": [
+            0.00012,
+            0.00037
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Left forewing/Left hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Right forewing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Right forewing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left strapped sandal/Right strapped sandal": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "leg/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00026,
+            3e-05
+          ],
+          "left_reach_mm": [
+            104.81338,
+            513.8905
+          ],
+          "right_reach_mm": [
+            211.36478,
+            513.8905
+          ],
+          "wing_mutual_gap_mm": [
+            6.40032,
+            7.24993
+          ],
+          "flap_gap_mm": [
+            28.24685,
+            29.00439
+          ],
+          "fold_gap_mm": [
+            167.88381,
+            171.43786
+          ],
+          "leg_skirt_vertex_gap_mm": [
+            4.95573,
+            5.21813
+          ],
+          "root_gap_mm": [
+            3e-05,
+            0.00037
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Left forewing/Left hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Right forewing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Right forewing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left strapped sandal/Right strapped sandal": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "leg/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00029,
+            4e-05
+          ],
+          "left_reach_mm": [
+            190.43237,
+            235.91402
+          ],
+          "right_reach_mm": [
+            169.56957,
+            263.11779
+          ],
+          "wing_mutual_gap_mm": [
+            5.58356,
+            8.14742
+          ],
+          "flap_gap_mm": [
+            27.9407,
+            29.44971
+          ],
+          "fold_gap_mm": [
+            163.04626,
+            178.97405
+          ],
+          "leg_skirt_vertex_gap_mm": [
+            4.95607,
+            5.21777
+          ],
+          "root_gap_mm": [
+            4e-05,
+            0.00037
+          ]
+        }
+      }
+    }
+  },
+  "40m": {
+    "sha256": "b61f7b1d79f14c3e1aa2ca25a583174733f66c2bbea74607beafee880e188e20",
+    "triangles_by_section": {
+      "leg": 488,
+      "Left strapped sandal": 203,
+      "Clasped shoulder fall": 248,
+      "Left forewing": 80,
+      "arm": 380,
+      "Right hindwing": 80,
+      "Crossed pale sash": 208,
+      "Trailing wrap and high step opening": 488,
+      "Right strapped sandal": 203,
+      "Left hindwing": 80,
+      "Right forewing": 80
+    },
+    "method": "exported exact _SECTION provenance and separately skinned membranes",
+    "clips": {
+      "action_341_near_open": {
+        "frames": 65,
+        "contact": {
+          "Left forewing/Left hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Right forewing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Right forewing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left strapped sandal/Right strapped sandal": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "leg/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00017,
+            0.0001
+          ],
+          "left_reach_mm": [
+            210.21411,
+            686.28651
+          ],
+          "right_reach_mm": [
+            201.86593,
+            812.35194
+          ],
+          "wing_mutual_gap_mm": [
+            6.41339,
+            23.57708
+          ],
+          "flap_gap_mm": [
+            23.8051,
+            28.56253
+          ],
+          "fold_gap_mm": [
+            166.13613,
+            224.21803
+          ],
+          "leg_skirt_vertex_gap_mm": [
+            8.07779,
+            8.601
+          ],
+          "root_gap_mm": [
+            0.00017,
+            0.00049
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -2e-05,
+            "left_reach_mm": 210.34371852874756,
+            "right_reach_mm": 210.34373342990875,
+            "wing_mutual_gap_mm": 6.805078592151403,
+            "flap_gap_mm": 27.69734337925911,
+            "fold_gap_mm": 167.8217649459839,
+            "leg_skirt_vertex_gap_mm": 8.3386842161417,
+            "root_gap_mm": 0.00036893541732752055
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.00011,
+            "left_reach_mm": 210.39491891860962,
+            "right_reach_mm": 212.59935200214386,
+            "wing_mutual_gap_mm": 6.763635668903589,
+            "flap_gap_mm": 27.63921394944191,
+            "fold_gap_mm": 168.0578738451004,
+            "leg_skirt_vertex_gap_mm": 8.313044905662537,
+            "root_gap_mm": 0.00037068042502141907
+          },
+          {
+            "frame": 2,
+            "floor_mm": 6e-05,
+            "left_reach_mm": 212.56712079048157,
+            "right_reach_mm": 215.10109305381775,
+            "wing_mutual_gap_mm": 6.722770631313324,
+            "flap_gap_mm": 27.57796086370945,
+            "fold_gap_mm": 168.2933121919632,
+            "leg_skirt_vertex_gap_mm": 8.28766543418169,
+            "root_gap_mm": 0.0002575843609520234
+          },
+          {
+            "frame": 3,
+            "floor_mm": -7e-05,
+            "left_reach_mm": 222.81739115715027,
+            "right_reach_mm": 217.8722620010376,
+            "wing_mutual_gap_mm": 6.682783830910921,
+            "flap_gap_mm": 27.514291927218437,
+            "fold_gap_mm": 168.52596402168274,
+            "leg_skirt_vertex_gap_mm": 8.262785151600838,
+            "root_gap_mm": 0.00037068042502141907
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.00014,
+            "left_reach_mm": 239.73703384399414,
+            "right_reach_mm": 220.90579569339752,
+            "wing_mutual_gap_mm": 6.644277833402157,
+            "flap_gap_mm": 27.463166043162346,
+            "fold_gap_mm": 168.73255372047424,
+            "leg_skirt_vertex_gap_mm": 8.238647133111954,
+            "root_gap_mm": 0.00037237998640193837
+          },
+          {
+            "frame": 5,
+            "floor_mm": 0.0,
+            "left_reach_mm": 261.65568828582764,
+            "right_reach_mm": 224.75731372833252,
+            "wing_mutual_gap_mm": 6.60753482952714,
+            "flap_gap_mm": 27.45315246284008,
+            "fold_gap_mm": 168.87453198432922,
+            "leg_skirt_vertex_gap_mm": 8.215511217713356,
+            "root_gap_mm": 0.00037081144910189323
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.00017,
+            "left_reach_mm": 288.4070873260498,
+            "right_reach_mm": 229.33118045330048,
+            "wing_mutual_gap_mm": 6.572775077074766,
+            "flap_gap_mm": 27.480803430080414,
+            "fold_gap_mm": 168.95906627178192,
+            "leg_skirt_vertex_gap_mm": 8.193548768758774,
+            "root_gap_mm": 0.0003691046401854692
+          },
+          {
+            "frame": 7,
+            "floor_mm": -8e-05,
+            "left_reach_mm": 322.2752809524536,
+            "right_reach_mm": 234.5098853111267,
+            "wing_mutual_gap_mm": 6.540540140122175,
+            "flap_gap_mm": 27.54244953393936,
+            "fold_gap_mm": 168.99560391902924,
+            "leg_skirt_vertex_gap_mm": 8.173009380698204,
+            "root_gap_mm": 0.00036893541732752055
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.00013,
+            "left_reach_mm": 358.21643471717834,
+            "right_reach_mm": 240.17465114593506,
+            "wing_mutual_gap_mm": 6.511117797344923,
+            "flap_gap_mm": 27.63419970870018,
+            "fold_gap_mm": 168.99317502975464,
+            "leg_skirt_vertex_gap_mm": 8.154050447046757,
+            "root_gap_mm": 0.0003668417889457487
+          },
+          {
+            "frame": 9,
+            "floor_mm": -5e-05,
+            "left_reach_mm": 394.88351345062256,
+            "right_reach_mm": 246.20679020881653,
+            "wing_mutual_gap_mm": 6.4846789464354515,
+            "flap_gap_mm": 27.752669528126717,
+            "fold_gap_mm": 168.9600795507431,
+            "leg_skirt_vertex_gap_mm": 8.136889897286892,
+            "root_gap_mm": 0.0003772120749090391
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.0001,
+            "left_reach_mm": 430.99382519721985,
+            "right_reach_mm": 252.48771905899048,
+            "wing_mutual_gap_mm": 6.461482960730791,
+            "flap_gap_mm": 27.89384312927723,
+            "fold_gap_mm": 168.90433430671692,
+            "leg_skirt_vertex_gap_mm": 8.12165904790163,
+            "root_gap_mm": 0.00037237998640193837
+          },
+          {
+            "frame": 11,
+            "floor_mm": 0.0001,
+            "left_reach_mm": 468.94219517707825,
+            "right_reach_mm": 258.9004933834076,
+            "wing_mutual_gap_mm": 6.441930774599314,
+            "flap_gap_mm": 28.054261580109596,
+            "fold_gap_mm": 168.83186995983124,
+            "leg_skirt_vertex_gap_mm": 8.108514361083508,
+            "root_gap_mm": 0.00037081144910189323
+          },
+          {
+            "frame": 12,
+            "floor_mm": 1e-05,
+            "left_reach_mm": 504.03547286987305,
+            "right_reach_mm": 265.3301954269409,
+            "wing_mutual_gap_mm": 6.425827741622925,
+            "flap_gap_mm": 28.230486437678337,
+            "fold_gap_mm": 168.74828934669495,
+            "leg_skirt_vertex_gap_mm": 8.097606711089611,
+            "root_gap_mm": 0.0003776349331019446
+          },
+          {
+            "frame": 13,
+            "floor_mm": 3e-05,
+            "left_reach_mm": 535.3665947914124,
+            "right_reach_mm": 271.6648578643799,
+            "wing_mutual_gap_mm": 6.413387134671211,
+            "flap_gap_mm": 28.41859497129917,
+            "fold_gap_mm": 168.65716874599457,
+            "leg_skirt_vertex_gap_mm": 8.088992908596992,
+            "root_gap_mm": 0.0003776349331019446
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.00011,
+            "left_reach_mm": 562.3056888580322,
+            "right_reach_mm": 279.07347679138184,
+            "wing_mutual_gap_mm": 6.429406814277172,
+            "flap_gap_mm": 28.562534600496292,
+            "fold_gap_mm": 168.57707500457764,
+            "leg_skirt_vertex_gap_mm": 8.082795888185501,
+            "root_gap_mm": 0.00037097981930855894
+          },
+          {
+            "frame": 15,
+            "floor_mm": -5e-05,
+            "left_reach_mm": 584.5295190811157,
+            "right_reach_mm": 293.1612432003021,
+            "wing_mutual_gap_mm": 6.585626397281885,
+            "flap_gap_mm": 28.426559641957283,
+            "fold_gap_mm": 168.6309278011322,
+            "leg_skirt_vertex_gap_mm": 8.079038932919502,
+            "root_gap_mm": 0.00037068042502141907
+          },
+          {
+            "frame": 16,
+            "floor_mm": 3e-05,
+            "left_reach_mm": 602.0231246948242,
+            "right_reach_mm": 315.43442606925964,
+            "wing_mutual_gap_mm": 6.889303680509329,
+            "flap_gap_mm": 28.029710054397583,
+            "fold_gap_mm": 168.9855307340622,
+            "leg_skirt_vertex_gap_mm": 8.077791891992092,
+            "root_gap_mm": 0.0004915689828521863
+          },
+          {
+            "frame": 17,
+            "floor_mm": -5e-05,
+            "left_reach_mm": 615.0551438331604,
+            "right_reach_mm": 345.2245891094208,
+            "wing_mutual_gap_mm": 7.336828857660294,
+            "flap_gap_mm": 27.45060808956623,
+            "fold_gap_mm": 169.85613107681274,
+            "leg_skirt_vertex_gap_mm": 8.079038932919502,
+            "root_gap_mm": 0.00038180135675247584
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.00011,
+            "left_reach_mm": 624.1269111633301,
+            "right_reach_mm": 379.93964552879333,
+            "wing_mutual_gap_mm": 7.9248035326600075,
+            "flap_gap_mm": 26.735952123999596,
+            "fold_gap_mm": 171.4673489332199,
+            "leg_skirt_vertex_gap_mm": 8.082795888185501,
+            "root_gap_mm": 0.0003705868039105553
+          },
+          {
+            "frame": 19,
+            "floor_mm": 3e-05,
+            "left_reach_mm": 629.8960447311401,
+            "right_reach_mm": 418.2387590408325,
+            "wing_mutual_gap_mm": 8.649367839097977,
+            "flap_gap_mm": 26.0373055934906,
+            "fold_gap_mm": 174.00141060352325,
+            "leg_skirt_vertex_gap_mm": 8.088992908596992,
+            "root_gap_mm": 0.00030071191758906934
+          },
+          {
+            "frame": 20,
+            "floor_mm": 1e-05,
+            "left_reach_mm": 633.0851316452026,
+            "right_reach_mm": 458.7553143501282,
+            "wing_mutual_gap_mm": 9.5071941614151,
+            "flap_gap_mm": 25.46640858054161,
+            "fold_gap_mm": 177.55864560604095,
+            "leg_skirt_vertex_gap_mm": 8.097606711089611,
+            "root_gap_mm": 0.0003198601632448117
+          },
+          {
+            "frame": 21,
+            "floor_mm": 0.0001,
+            "left_reach_mm": 634.371280670166,
+            "right_reach_mm": 501.9606351852417,
+            "wing_mutual_gap_mm": 10.5664087459445,
+            "flap_gap_mm": 25.1194778829813,
+            "fold_gap_mm": 182.1283996105194,
+            "leg_skirt_vertex_gap_mm": 8.108514361083508,
+            "root_gap_mm": 0.0004462891638468136
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.0001,
+            "left_reach_mm": 634.2660784721375,
+            "right_reach_mm": 546.4200973510742,
+            "wing_mutual_gap_mm": 11.808672919869423,
+            "flap_gap_mm": 25.06197616457939,
+            "fold_gap_mm": 187.58557736873627,
+            "leg_skirt_vertex_gap_mm": 8.12165904790163,
+            "root_gap_mm": 0.0003214182981992053
+          },
+          {
+            "frame": 23,
+            "floor_mm": -5e-05,
+            "left_reach_mm": 633.4565281867981,
+            "right_reach_mm": 589.2353057861328,
+            "wing_mutual_gap_mm": 13.165459036827087,
+            "flap_gap_mm": 25.317534804344177,
+            "fold_gap_mm": 193.2278275489807,
+            "leg_skirt_vertex_gap_mm": 8.136889897286892,
+            "root_gap_mm": 0.00041871004441418336
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.00013,
+            "left_reach_mm": 633.9015364646912,
+            "right_reach_mm": 629.2210221290588,
+            "wing_mutual_gap_mm": 14.57161083817482,
+            "flap_gap_mm": 25.864562019705772,
+            "fold_gap_mm": 198.99854063987732,
+            "leg_skirt_vertex_gap_mm": 8.154050447046757,
+            "root_gap_mm": 0.0003197028490831144
+          },
+          {
+            "frame": 25,
+            "floor_mm": -8e-05,
+            "left_reach_mm": 635.5878114700317,
+            "right_reach_mm": 665.5819416046143,
+            "wing_mutual_gap_mm": 15.971558168530464,
+            "flap_gap_mm": 26.149287819862366,
+            "fold_gap_mm": 204.66841757297516,
+            "leg_skirt_vertex_gap_mm": 8.173009380698204,
+            "root_gap_mm": 0.0003179890484261705
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.00017,
+            "left_reach_mm": 637.5508308410645,
+            "right_reach_mm": 698.2067823410034,
+            "wing_mutual_gap_mm": 17.320476472377777,
+            "flap_gap_mm": 25.772593915462494,
+            "fold_gap_mm": 209.98407900333405,
+            "leg_skirt_vertex_gap_mm": 8.193548768758774,
+            "root_gap_mm": 0.0002841068180714501
+          },
+          {
+            "frame": 27,
+            "floor_mm": 0.0,
+            "left_reach_mm": 639.6975517272949,
+            "right_reach_mm": 726.6391515731812,
+            "wing_mutual_gap_mm": 18.583495169878006,
+            "flap_gap_mm": 25.512130931019783,
+            "fold_gap_mm": 215.18442034721375,
+            "leg_skirt_vertex_gap_mm": 8.215511217713356,
+            "root_gap_mm": 0.00035832567846227903
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.00014,
+            "left_reach_mm": 642.0021653175354,
+            "right_reach_mm": 750.636100769043,
+            "wing_mutual_gap_mm": 19.73435841500759,
+            "flap_gap_mm": 25.377118960022926,
+            "fold_gap_mm": 219.9353724718094,
+            "leg_skirt_vertex_gap_mm": 8.238647133111954,
+            "root_gap_mm": 0.00033598422533032135
+          },
+          {
+            "frame": 29,
+            "floor_mm": -7e-05,
+            "left_reach_mm": 644.4371938705444,
+            "right_reach_mm": 770.1996564865112,
+            "wing_mutual_gap_mm": 20.754192024469376,
+            "flap_gap_mm": 25.360485538840294,
+            "fold_gap_mm": 223.25964272022247,
+            "leg_skirt_vertex_gap_mm": 8.262785151600838,
+            "root_gap_mm": 0.0002785324113574461
+          },
+          {
+            "frame": 30,
+            "floor_mm": 6e-05,
+            "left_reach_mm": 646.9744443893433,
+            "right_reach_mm": 785.5398058891296,
+            "wing_mutual_gap_mm": 21.62996679544449,
+            "flap_gap_mm": 25.437433272600174,
+            "fold_gap_mm": 223.58471155166626,
+            "leg_skirt_vertex_gap_mm": 8.28766543418169,
+            "root_gap_mm": 0.0003765308349557017
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.00011,
+            "left_reach_mm": 649.5850086212158,
+            "right_reach_mm": 797.0179319381714,
+            "wing_mutual_gap_mm": 22.351255640387535,
+            "flap_gap_mm": 25.57203359901905,
+            "fold_gap_mm": 223.86598587036133,
+            "leg_skirt_vertex_gap_mm": 8.313044905662537,
+            "root_gap_mm": 0.0004355404428224574
+          },
+          {
+            "frame": 32,
+            "floor_mm": -2e-05,
+            "left_reach_mm": 652.239203453064,
+            "right_reach_mm": 805.0646781921387,
+            "wing_mutual_gap_mm": 22.910572588443756,
+            "flap_gap_mm": 25.721222162246704,
+            "fold_gap_mm": 224.0799069404602,
+            "leg_skirt_vertex_gap_mm": 8.3386842161417,
+            "root_gap_mm": 0.00035778305118583376
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.0001,
+            "left_reach_mm": 654.9081206321716,
+            "right_reach_mm": 810.0865483283997,
+            "wing_mutual_gap_mm": 23.300133645534515,
+            "flap_gap_mm": 25.841714814305305,
+            "fold_gap_mm": 224.20412302017212,
+            "leg_skirt_vertex_gap_mm": 8.364317938685417,
+            "root_gap_mm": 0.0003485884576548415
+          },
+          {
+            "frame": 34,
+            "floor_mm": 8e-05,
+            "left_reach_mm": 657.5637459754944,
+            "right_reach_mm": 812.3519420623779,
+            "wing_mutual_gap_mm": 23.510107770562172,
+            "flap_gap_mm": 25.896264240145683,
+            "fold_gap_mm": 224.21802580356598,
+            "leg_skirt_vertex_gap_mm": 8.38971883058548,
+            "root_gap_mm": 0.000264993587961726
+          },
+          {
+            "frame": 35,
+            "floor_mm": 3e-05,
+            "left_reach_mm": 660.1786613464355,
+            "right_reach_mm": 812.1529817581177,
+            "wing_mutual_gap_mm": 23.546621203422546,
+            "flap_gap_mm": 25.86927078664303,
+            "fold_gap_mm": 224.11812841892242,
+            "leg_skirt_vertex_gap_mm": 8.414669893682003,
+            "root_gap_mm": 0.00035162082667739014
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.0001,
+            "left_reach_mm": 662.7263426780701,
+            "right_reach_mm": 811.532199382782,
+            "wing_mutual_gap_mm": 23.551803082227707,
+            "flap_gap_mm": 25.828052312135696,
+            "fold_gap_mm": 223.9975929260254,
+            "leg_skirt_vertex_gap_mm": 8.43888334929943,
+            "root_gap_mm": 0.00035576033496909076
+          },
+          {
+            "frame": 37,
+            "floor_mm": -5e-05,
+            "left_reach_mm": 665.1837229728699,
+            "right_reach_mm": 810.9378218650818,
+            "wing_mutual_gap_mm": 23.556699976325035,
+            "flap_gap_mm": 25.788666680455208,
+            "fold_gap_mm": 223.87848794460297,
+            "leg_skirt_vertex_gap_mm": 8.46215058118105,
+            "root_gap_mm": 0.0003437778843817796
+          },
+          {
+            "frame": 38,
+            "floor_mm": -9e-05,
+            "left_reach_mm": 667.5280928611755,
+            "right_reach_mm": 810.3755116462708,
+            "wing_mutual_gap_mm": 23.561105132102966,
+            "flap_gap_mm": 25.7518719881773,
+            "fold_gap_mm": 223.76185655593872,
+            "leg_skirt_vertex_gap_mm": 8.484234102070332,
+            "root_gap_mm": 0.0003775614345613576
+          },
+          {
+            "frame": 39,
+            "floor_mm": -6e-05,
+            "left_reach_mm": 669.7385311126709,
+            "right_reach_mm": 809.8509907722473,
+            "wing_mutual_gap_mm": 23.565243929624557,
+            "flap_gap_mm": 25.717739015817642,
+            "fold_gap_mm": 223.64908456802368,
+            "leg_skirt_vertex_gap_mm": 8.504923433065414,
+            "root_gap_mm": 0.0004018481547518604
+          },
+          {
+            "frame": 40,
+            "floor_mm": -9e-05,
+            "left_reach_mm": 671.7973947525024,
+            "right_reach_mm": 809.3700408935547,
+            "wing_mutual_gap_mm": 23.5690139234066,
+            "flap_gap_mm": 25.686440989375114,
+            "fold_gap_mm": 223.54121506214142,
+            "leg_skirt_vertex_gap_mm": 8.524029515683651,
+            "root_gap_mm": 0.0002740558215919009
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.00017,
+            "left_reach_mm": 674.0097403526306,
+            "right_reach_mm": 808.7270855903625,
+            "wing_mutual_gap_mm": 23.572122678160667,
+            "flap_gap_mm": 25.65755695104599,
+            "fold_gap_mm": 223.43774139881134,
+            "leg_skirt_vertex_gap_mm": 8.541347458958626,
+            "root_gap_mm": 0.0002164839258966822
+          },
+          {
+            "frame": 42,
+            "floor_mm": -3e-05,
+            "left_reach_mm": 677.2772073745728,
+            "right_reach_mm": 807.318925857544,
+            "wing_mutual_gap_mm": 23.574791848659515,
+            "flap_gap_mm": 25.627486407756805,
+            "fold_gap_mm": 223.33656251430511,
+            "leg_skirt_vertex_gap_mm": 8.556696586310863,
+            "root_gap_mm": 0.0003960738865771418
+          },
+          {
+            "frame": 43,
+            "floor_mm": -9e-05,
+            "left_reach_mm": 681.4910769462585,
+            "right_reach_mm": 805.1900267601013,
+            "wing_mutual_gap_mm": 23.577075451612473,
+            "flap_gap_mm": 25.596940889954567,
+            "fold_gap_mm": 223.2416719198227,
+            "leg_skirt_vertex_gap_mm": 8.56994092464447,
+            "root_gap_mm": 0.0003129243850708008
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.0001,
+            "left_reach_mm": 685.8657598495483,
+            "right_reach_mm": 801.8263578414917,
+            "wing_mutual_gap_mm": 23.54196086525917,
+            "flap_gap_mm": 25.548966601490974,
+            "fold_gap_mm": 223.13177585601807,
+            "leg_skirt_vertex_gap_mm": 8.580980822443962,
+            "root_gap_mm": 0.0003495624696370214
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.0001,
+            "left_reach_mm": 686.2865090370178,
+            "right_reach_mm": 793.4057712554932,
+            "wing_mutual_gap_mm": 23.243268951773643,
+            "flap_gap_mm": 25.386422872543335,
+            "fold_gap_mm": 222.8514552116394,
+            "leg_skirt_vertex_gap_mm": 8.589676581323147,
+            "root_gap_mm": 0.00030955794727560715
+          },
+          {
+            "frame": 46,
+            "floor_mm": -3e-05,
+            "left_reach_mm": 681.492030620575,
+            "right_reach_mm": 778.9009213447571,
+            "wing_mutual_gap_mm": 22.662313655018806,
+            "flap_gap_mm": 25.156648829579353,
+            "fold_gap_mm": 222.41652011871338,
+            "leg_skirt_vertex_gap_mm": 8.595933206379414,
+            "root_gap_mm": 0.0002560713596722053
+          },
+          {
+            "frame": 47,
+            "floor_mm": -2e-05,
+            "left_reach_mm": 670.4872250556946,
+            "right_reach_mm": 757.5331926345825,
+            "wing_mutual_gap_mm": 21.81754820048809,
+            "flap_gap_mm": 24.956611916422844,
+            "fold_gap_mm": 221.88431024551392,
+            "leg_skirt_vertex_gap_mm": 8.599737659096718,
+            "root_gap_mm": 0.000320223307426204
+          },
+          {
+            "frame": 48,
+            "floor_mm": -5e-05,
+            "left_reach_mm": 652.2124409675598,
+            "right_reach_mm": 728.4544110298157,
+            "wing_mutual_gap_mm": 20.725935697555542,
+            "flap_gap_mm": 24.887846782803535,
+            "fold_gap_mm": 218.85785460472107,
+            "leg_skirt_vertex_gap_mm": 8.600999601185322,
+            "root_gap_mm": 0.0002327635826304686
+          },
+          {
+            "frame": 49,
+            "floor_mm": -2e-05,
+            "left_reach_mm": 625.8918046951294,
+            "right_reach_mm": 691.0978555679321,
+            "wing_mutual_gap_mm": 19.40816082060337,
+            "flap_gap_mm": 25.030462071299553,
+            "fold_gap_mm": 212.44752407073975,
+            "leg_skirt_vertex_gap_mm": 8.599737659096718,
+            "root_gap_mm": 0.00025167085482280527
+          },
+          {
+            "frame": 50,
+            "floor_mm": -3e-05,
+            "left_reach_mm": 591.3006067276001,
+            "right_reach_mm": 645.4483270645142,
+            "wing_mutual_gap_mm": 17.896877601742744,
+            "flap_gap_mm": 25.420142337679863,
+            "fold_gap_mm": 205.3370326757431,
+            "leg_skirt_vertex_gap_mm": 8.595933206379414,
+            "root_gap_mm": 0.0003802899186666764
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.0001,
+            "left_reach_mm": 548.9282608032227,
+            "right_reach_mm": 592.2044515609741,
+            "wing_mutual_gap_mm": 16.24199189245701,
+            "flap_gap_mm": 25.656843557953835,
+            "fold_gap_mm": 197.97790050506592,
+            "leg_skirt_vertex_gap_mm": 8.589676581323147,
+            "root_gap_mm": 0.00027577215178098413
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.0001,
+            "left_reach_mm": 500.0265836715698,
+            "right_reach_mm": 532.8332185745239,
+            "wing_mutual_gap_mm": 14.51699435710907,
+            "flap_gap_mm": 24.58810992538929,
+            "fold_gap_mm": 189.1946643590927,
+            "leg_skirt_vertex_gap_mm": 8.580980822443962,
+            "root_gap_mm": 0.00026637778205440554
+          },
+          {
+            "frame": 53,
+            "floor_mm": -9e-05,
+            "left_reach_mm": 447.7407932281494,
+            "right_reach_mm": 469.93309259414673,
+            "wing_mutual_gap_mm": 12.822373770177364,
+            "flap_gap_mm": 23.935776203870773,
+            "fold_gap_mm": 181.2092810869217,
+            "leg_skirt_vertex_gap_mm": 8.56994092464447,
+            "root_gap_mm": 0.0003668985470994812
+          },
+          {
+            "frame": 54,
+            "floor_mm": -3e-05,
+            "left_reach_mm": 396.7772126197815,
+            "right_reach_mm": 410.25716066360474,
+            "wing_mutual_gap_mm": 11.283362284302711,
+            "flap_gap_mm": 23.805096745491028,
+            "fold_gap_mm": 174.70791935920715,
+            "leg_skirt_vertex_gap_mm": 8.556696586310863,
+            "root_gap_mm": 0.0003725290298461914
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.00017,
+            "left_reach_mm": 346.22663259506226,
+            "right_reach_mm": 352.0180881023407,
+            "wing_mutual_gap_mm": 10.030609555542469,
+            "flap_gap_mm": 24.195969104766846,
+            "fold_gap_mm": 170.07023096084595,
+            "leg_skirt_vertex_gap_mm": 8.541347458958626,
+            "root_gap_mm": 0.00036955555060558254
+          },
+          {
+            "frame": 56,
+            "floor_mm": -9e-05,
+            "left_reach_mm": 299.34942722320557,
+            "right_reach_mm": 298.7324595451355,
+            "wing_mutual_gap_mm": 9.01411660015583,
+            "flap_gap_mm": 24.99047853052616,
+            "fold_gap_mm": 167.33591258525848,
+            "leg_skirt_vertex_gap_mm": 8.524029515683651,
+            "root_gap_mm": 0.0003711855072197068
+          },
+          {
+            "frame": 57,
+            "floor_mm": -6e-05,
+            "left_reach_mm": 263.7671232223511,
+            "right_reach_mm": 258.45831632614136,
+            "wing_mutual_gap_mm": 8.19199625402689,
+            "flap_gap_mm": 25.955183431506157,
+            "fold_gap_mm": 166.20293259620667,
+            "leg_skirt_vertex_gap_mm": 8.504923433065414,
+            "root_gap_mm": 0.00024811663479340496
+          },
+          {
+            "frame": 58,
+            "floor_mm": -9e-05,
+            "left_reach_mm": 235.37248373031616,
+            "right_reach_mm": 226.95636749267578,
+            "wing_mutual_gap_mm": 7.573955692350864,
+            "flap_gap_mm": 26.900121942162514,
+            "fold_gap_mm": 166.13613069057465,
+            "leg_skirt_vertex_gap_mm": 8.484234102070332,
+            "root_gap_mm": 0.0003726035231466085
+          },
+          {
+            "frame": 59,
+            "floor_mm": -5e-05,
+            "left_reach_mm": 217.2178030014038,
+            "right_reach_mm": 208.10160040855408,
+            "wing_mutual_gap_mm": 7.164508569985628,
+            "flap_gap_mm": 27.595384046435356,
+            "fold_gap_mm": 166.5368378162384,
+            "leg_skirt_vertex_gap_mm": 8.46215058118105,
+            "root_gap_mm": 0.0001687519528559278
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.0001,
+            "left_reach_mm": 210.32413840293884,
+            "right_reach_mm": 201.86592638492584,
+            "wing_mutual_gap_mm": 6.97288615629077,
+            "flap_gap_mm": 27.881035581231117,
+            "fold_gap_mm": 166.91313683986664,
+            "leg_skirt_vertex_gap_mm": 8.43888334929943,
+            "root_gap_mm": 0.0003726966326667025
+          },
+          {
+            "frame": 61,
+            "floor_mm": 3e-05,
+            "left_reach_mm": 210.21410822868347,
+            "right_reach_mm": 203.76116037368774,
+            "wing_mutual_gap_mm": 6.929461844265461,
+            "flap_gap_mm": 27.84731797873974,
+            "fold_gap_mm": 167.13283956050873,
+            "leg_skirt_vertex_gap_mm": 8.414669893682003,
+            "root_gap_mm": 0.00037743276948276616
+          },
+          {
+            "frame": 62,
+            "floor_mm": 8e-05,
+            "left_reach_mm": 210.25162935256958,
+            "right_reach_mm": 205.9028595685959,
+            "wing_mutual_gap_mm": 6.888592150062323,
+            "flap_gap_mm": 27.80192159116268,
+            "fold_gap_mm": 167.3569679260254,
+            "leg_skirt_vertex_gap_mm": 8.38971883058548,
+            "root_gap_mm": 0.0003798517695940973
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.0001,
+            "left_reach_mm": 210.2954536676407,
+            "right_reach_mm": 208.1041932106018,
+            "wing_mutual_gap_mm": 6.846829317510128,
+            "flap_gap_mm": 27.751773595809937,
+            "fold_gap_mm": 167.58756339550018,
+            "leg_skirt_vertex_gap_mm": 8.364317938685417,
+            "root_gap_mm": 0.00037081144910189323
+          },
+          {
+            "frame": 64,
+            "floor_mm": -2e-05,
+            "left_reach_mm": 210.34371852874756,
+            "right_reach_mm": 210.34373342990875,
+            "wing_mutual_gap_mm": 6.805078592151403,
+            "flap_gap_mm": 27.69734337925911,
+            "fold_gap_mm": 167.8217649459839,
+            "leg_skirt_vertex_gap_mm": 8.3386842161417,
+            "root_gap_mm": 0.00036893541732752055
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Left forewing/Left hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Right forewing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Right forewing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left strapped sandal/Right strapped sandal": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "leg/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00025,
+            5e-05
+          ],
+          "left_reach_mm": [
+            210.15802,
+            218.34594
+          ],
+          "right_reach_mm": [
+            189.15299,
+            241.69827
+          ],
+          "wing_mutual_gap_mm": [
+            6.40032,
+            7.24969
+          ],
+          "flap_gap_mm": [
+            26.62661,
+            28.00143
+          ],
+          "fold_gap_mm": [
+            165.50268,
+            170.29127
+          ],
+          "leg_skirt_vertex_gap_mm": [
+            8.07779,
+            8.601
+          ],
+          "root_gap_mm": [
+            0.00025,
+            0.0005
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Left forewing/Left hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Right forewing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Right forewing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left strapped sandal/Right strapped sandal": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "leg/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -7e-05,
+            2.30748
+          ],
+          "left_reach_mm": [
+            199.05122,
+            226.00609
+          ],
+          "right_reach_mm": [
+            158.85414,
+            275.2808
+          ],
+          "wing_mutual_gap_mm": [
+            5.58241,
+            8.15015
+          ],
+          "flap_gap_mm": [
+            26.69086,
+            28.10152
+          ],
+          "fold_gap_mm": [
+            165.51021,
+            182.52499
+          ],
+          "leg_skirt_vertex_gap_mm": [
+            10.16231,
+            10.50581
+          ],
+          "root_gap_mm": [
+            0.0002,
+            0.00049
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Left forewing/Left hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Right forewing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Right forewing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left strapped sandal/Right strapped sandal": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "leg/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00016,
+            0.0001
+          ],
+          "left_reach_mm": [
+            104.81331,
+            513.89039
+          ],
+          "right_reach_mm": [
+            210.34373,
+            513.89039
+          ],
+          "wing_mutual_gap_mm": [
+            6.40019,
+            7.24981
+          ],
+          "flap_gap_mm": [
+            26.62841,
+            27.99945
+          ],
+          "fold_gap_mm": [
+            165.5027,
+            170.2913
+          ],
+          "leg_skirt_vertex_gap_mm": [
+            8.82694,
+            9.35779
+          ],
+          "root_gap_mm": [
+            0.00025,
+            0.0005
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Left forewing/Left hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Right forewing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Right forewing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left strapped sandal/Right strapped sandal": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "leg/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00016,
+            6e-05
+          ],
+          "left_reach_mm": [
+            190.43237,
+            235.91393
+          ],
+          "right_reach_mm": [
+            169.56955,
+            262.47424
+          ],
+          "wing_mutual_gap_mm": [
+            5.58359,
+            8.14733
+          ],
+          "flap_gap_mm": [
+            26.68749,
+            28.10152
+          ],
+          "fold_gap_mm": [
+            160.10587,
+            178.21707
+          ],
+          "leg_skirt_vertex_gap_mm": [
+            8.82841,
+            9.35632
+          ],
+          "root_gap_mm": [
+            0.00024,
+            0.00051
+          ]
+        }
+      }
+    }
+  },
+  "120m": {
+    "sha256": "d7320c024b62aa90d9c02e37984d41774fd5e78d446235f8682f57d108a27d72",
+    "triangles_by_section": {
+      "leg": 88,
+      "Left strapped sandal": 36,
+      "Clasped shoulder fall": 46,
+      "Left forewing": 28,
+      "arm": 64,
+      "Right hindwing": 28,
+      "Crossed pale sash": 44,
+      "Trailing wrap and high step opening": 108,
+      "Right strapped sandal": 36,
+      "Left hindwing": 28,
+      "Right forewing": 28
+    },
+    "method": "exported exact _SECTION provenance and separately skinned membranes",
+    "clips": {
+      "action_341_near_open": {
+        "frames": 65,
+        "contact": {
+          "Left forewing/Left hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Right forewing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Right forewing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left strapped sandal/Right strapped sandal": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "leg/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00029,
+            -1e-05
+          ],
+          "left_reach_mm": [
+            210.79732,
+            686.28651
+          ],
+          "right_reach_mm": [
+            202.04791,
+            812.35194
+          ],
+          "wing_mutual_gap_mm": [
+            6.73682,
+            23.57708
+          ],
+          "flap_gap_mm": [
+            28.36428,
+            34.69801
+          ],
+          "fold_gap_mm": [
+            168.23505,
+            226.36575
+          ],
+          "leg_skirt_vertex_gap_mm": [
+            2.55076,
+            2.69018
+          ],
+          "root_gap_mm": [
+            0.00017,
+            0.00049
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -9e-05,
+            "left_reach_mm": 211.3647609949112,
+            "right_reach_mm": 211.3647758960724,
+            "wing_mutual_gap_mm": 7.156708277761936,
+            "flap_gap_mm": 33.94414484500885,
+            "fold_gap_mm": 169.43752765655518,
+            "leg_skirt_vertex_gap_mm": 2.6195186655968428,
+            "root_gap_mm": 0.00036931137969986594
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.00019,
+            "left_reach_mm": 211.580291390419,
+            "right_reach_mm": 213.86438608169556,
+            "wing_mutual_gap_mm": 7.1123214438557625,
+            "flap_gap_mm": 33.888112753629684,
+            "fold_gap_mm": 169.7467416524887,
+            "leg_skirt_vertex_gap_mm": 2.6126843877136707,
+            "root_gap_mm": 0.00037142845599191787
+          },
+          {
+            "frame": 2,
+            "floor_mm": -1e-05,
+            "left_reach_mm": 213.82302045822144,
+            "right_reach_mm": 216.365784406662,
+            "wing_mutual_gap_mm": 7.068580482155085,
+            "flap_gap_mm": 33.82893651723862,
+            "fold_gap_mm": 170.16048729419708,
+            "leg_skirt_vertex_gap_mm": 2.6059504598379135,
+            "root_gap_mm": 0.00036931137969986594
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.00024,
+            "left_reach_mm": 223.12049567699432,
+            "right_reach_mm": 218.84414553642273,
+            "wing_mutual_gap_mm": 7.025795057415962,
+            "flap_gap_mm": 33.76731276512146,
+            "fold_gap_mm": 170.98456621170044,
+            "leg_skirt_vertex_gap_mm": 2.59935250505805,
+            "root_gap_mm": 0.000373719217350299
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.00019,
+            "left_reach_mm": 238.5595589876175,
+            "right_reach_mm": 221.56986594200134,
+            "wing_mutual_gap_mm": 6.984579376876354,
+            "flap_gap_mm": 33.71794894337654,
+            "fold_gap_mm": 172.30014503002167,
+            "leg_skirt_vertex_gap_mm": 2.5929701514542103,
+            "root_gap_mm": 0.00037344059933275275
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.00012,
+            "left_reach_mm": 258.5624158382416,
+            "right_reach_mm": 225.0809669494629,
+            "wing_mutual_gap_mm": 6.94515835493803,
+            "flap_gap_mm": 33.709075301885605,
+            "fold_gap_mm": 174.2020845413208,
+            "leg_skirt_vertex_gap_mm": 2.5868513621389866,
+            "root_gap_mm": 0.00037142845599191787
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.00022,
+            "left_reach_mm": 282.11262822151184,
+            "right_reach_mm": 229.28597033023834,
+            "wing_mutual_gap_mm": 6.908114068210125,
+            "flap_gap_mm": 33.737462013959885,
+            "fold_gap_mm": 176.81735754013062,
+            "leg_skirt_vertex_gap_mm": 2.5810478255152702,
+            "root_gap_mm": 0.00036893541732752055
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.00019,
+            "left_reach_mm": 312.12157011032104,
+            "right_reach_mm": 234.07219350337982,
+            "wing_mutual_gap_mm": 6.873337551951408,
+            "flap_gap_mm": 33.799100667238235,
+            "fold_gap_mm": 178.52237820625305,
+            "leg_skirt_vertex_gap_mm": 2.5756594259291887,
+            "root_gap_mm": 0.00036870966368951485
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.00021,
+            "left_reach_mm": 351.2374758720398,
+            "right_reach_mm": 239.32617902755737,
+            "wing_mutual_gap_mm": 6.8418472073972225,
+            "flap_gap_mm": 33.88979285955429,
+            "fold_gap_mm": 178.7727326154709,
+            "leg_skirt_vertex_gap_mm": 2.5706870947033167,
+            "root_gap_mm": 0.00037133503383302013
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.00012,
+            "left_reach_mm": 391.32580161094666,
+            "right_reach_mm": 244.93467807769775,
+            "wing_mutual_gap_mm": 6.813431158661842,
+            "flap_gap_mm": 34.00558978319168,
+            "fold_gap_mm": 178.99489402770996,
+            "leg_skirt_vertex_gap_mm": 2.5661916006356478,
+            "root_gap_mm": 0.00036691744753625244
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.00021,
+            "left_reach_mm": 430.99382519721985,
+            "right_reach_mm": 250.7847547531128,
+            "wing_mutual_gap_mm": 6.788601167500019,
+            "flap_gap_mm": 34.14212539792061,
+            "fold_gap_mm": 179.18381094932556,
+            "leg_skirt_vertex_gap_mm": 2.5622134562581778,
+            "root_gap_mm": 0.0003717085519383545
+          },
+          {
+            "frame": 11,
+            "floor_mm": -2e-05,
+            "left_reach_mm": 468.94219517707825,
+            "right_reach_mm": 256.7653954029083,
+            "wing_mutual_gap_mm": 6.767636630684137,
+            "flap_gap_mm": 34.29538011550903,
+            "fold_gap_mm": 179.33416366577148,
+            "leg_skirt_vertex_gap_mm": 2.5587775744497776,
+            "root_gap_mm": 0.000373719217350299
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.00012,
+            "left_reach_mm": 504.03547286987305,
+            "right_reach_mm": 262.7676725387573,
+            "wing_mutual_gap_mm": 6.75030006095767,
+            "flap_gap_mm": 34.461550414562225,
+            "fold_gap_mm": 179.44350838661194,
+            "leg_skirt_vertex_gap_mm": 2.555885585024953,
+            "root_gap_mm": 0.0003698370960592001
+          },
+          {
+            "frame": 13,
+            "floor_mm": -4e-05,
+            "left_reach_mm": 535.3665947914124,
+            "right_reach_mm": 268.6856985092163,
+            "wing_mutual_gap_mm": 6.736820563673973,
+            "flap_gap_mm": 34.636713564395905,
+            "fold_gap_mm": 179.50986325740814,
+            "leg_skirt_vertex_gap_mm": 2.5536578614264727,
+            "root_gap_mm": 0.0003268292232405656
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.00014,
+            "left_reach_mm": 562.3056888580322,
+            "right_reach_mm": 275.59953927993774,
+            "wing_mutual_gap_mm": 6.748546846210957,
+            "flap_gap_mm": 34.698013216257095,
+            "fold_gap_mm": 179.54997718334198,
+            "leg_skirt_vertex_gap_mm": 2.55203852429986,
+            "root_gap_mm": 0.0003698370960592001
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.00016,
+            "left_reach_mm": 584.5295190811157,
+            "right_reach_mm": 288.6953353881836,
+            "wing_mutual_gap_mm": 6.880487781018019,
+            "flap_gap_mm": 34.55640748143196,
+            "fold_gap_mm": 179.64093387126923,
+            "leg_skirt_vertex_gap_mm": 2.551075303927064,
+            "root_gap_mm": 0.0003717085519383545
+          },
+          {
+            "frame": 16,
+            "floor_mm": -9e-05,
+            "left_reach_mm": 602.0231246948242,
+            "right_reach_mm": 307.7540695667267,
+            "wing_mutual_gap_mm": 7.140798028558493,
+            "flap_gap_mm": 34.05077010393143,
+            "fold_gap_mm": 179.8163801431656,
+            "leg_skirt_vertex_gap_mm": 2.550762612372637,
+            "root_gap_mm": 0.0004924151539853483
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.00016,
+            "left_reach_mm": 615.0551438331604,
+            "right_reach_mm": 335.01291275024414,
+            "wing_mutual_gap_mm": 7.5287711806595325,
+            "flap_gap_mm": 33.316679298877716,
+            "fold_gap_mm": 180.13910949230194,
+            "leg_skirt_vertex_gap_mm": 2.551075303927064,
+            "root_gap_mm": 0.00038180135675247584
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.00014,
+            "left_reach_mm": 624.1269111633301,
+            "right_reach_mm": 372.2653388977051,
+            "wing_mutual_gap_mm": 8.04499164223671,
+            "flap_gap_mm": 32.44568407535553,
+            "fold_gap_mm": 180.3787350654602,
+            "leg_skirt_vertex_gap_mm": 2.55203852429986,
+            "root_gap_mm": 0.00036870966368951485
+          },
+          {
+            "frame": 19,
+            "floor_mm": -4e-05,
+            "left_reach_mm": 629.8960447311401,
+            "right_reach_mm": 413.46433758735657,
+            "wing_mutual_gap_mm": 8.689163252711296,
+            "flap_gap_mm": 31.539496034383774,
+            "fold_gap_mm": 180.86397647857666,
+            "leg_skirt_vertex_gap_mm": 2.5536578614264727,
+            "root_gap_mm": 0.0002988602432196785
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.00012,
+            "left_reach_mm": 633.0851316452026,
+            "right_reach_mm": 457.17519521713257,
+            "wing_mutual_gap_mm": 9.5071941614151,
+            "flap_gap_mm": 30.70259653031826,
+            "fold_gap_mm": 182.24941194057465,
+            "leg_skirt_vertex_gap_mm": 2.555885585024953,
+            "root_gap_mm": 0.0003198601632448117
+          },
+          {
+            "frame": 21,
+            "floor_mm": -2e-05,
+            "left_reach_mm": 634.371280670166,
+            "right_reach_mm": 501.9606351852417,
+            "wing_mutual_gap_mm": 10.5664087459445,
+            "flap_gap_mm": 30.032405629754066,
+            "fold_gap_mm": 184.64483320713043,
+            "leg_skirt_vertex_gap_mm": 2.5587775744497776,
+            "root_gap_mm": 0.00044016792344336864
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.00021,
+            "left_reach_mm": 634.2660784721375,
+            "right_reach_mm": 546.4200973510742,
+            "wing_mutual_gap_mm": 11.808672919869423,
+            "flap_gap_mm": 29.60583195090294,
+            "fold_gap_mm": 188.0488246679306,
+            "leg_skirt_vertex_gap_mm": 2.5622134562581778,
+            "root_gap_mm": 0.00029813961077707063
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.00012,
+            "left_reach_mm": 633.4565281867981,
+            "right_reach_mm": 589.2353057861328,
+            "wing_mutual_gap_mm": 13.165459036827087,
+            "flap_gap_mm": 29.468262568116188,
+            "fold_gap_mm": 192.3472136259079,
+            "leg_skirt_vertex_gap_mm": 2.5661916006356478,
+            "root_gap_mm": 0.00041871004441418336
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.00021,
+            "left_reach_mm": 633.9015364646912,
+            "right_reach_mm": 629.2210221290588,
+            "wing_mutual_gap_mm": 14.57161083817482,
+            "flap_gap_mm": 29.62600439786911,
+            "fold_gap_mm": 197.24734127521515,
+            "leg_skirt_vertex_gap_mm": 2.5706870947033167,
+            "root_gap_mm": 0.00030034249220989295
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.00019,
+            "left_reach_mm": 635.5878114700317,
+            "right_reach_mm": 665.5819416046143,
+            "wing_mutual_gap_mm": 15.971558168530464,
+            "flap_gap_mm": 29.528100043535233,
+            "fold_gap_mm": 202.54658162593842,
+            "leg_skirt_vertex_gap_mm": 2.5756594259291887,
+            "root_gap_mm": 0.00029923728561698226
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.00022,
+            "left_reach_mm": 637.5508308410645,
+            "right_reach_mm": 698.2067823410034,
+            "wing_mutual_gap_mm": 17.320476472377777,
+            "flap_gap_mm": 29.203064739704132,
+            "fold_gap_mm": 207.99247920513153,
+            "leg_skirt_vertex_gap_mm": 2.5810478255152702,
+            "root_gap_mm": 0.0002841068180714501
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.00012,
+            "left_reach_mm": 639.6975517272949,
+            "right_reach_mm": 726.6391515731812,
+            "wing_mutual_gap_mm": 18.583495169878006,
+            "flap_gap_mm": 29.041387140750885,
+            "fold_gap_mm": 213.33326399326324,
+            "leg_skirt_vertex_gap_mm": 2.5868513621389866,
+            "root_gap_mm": 0.0003728269462044409
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.00019,
+            "left_reach_mm": 642.0021653175354,
+            "right_reach_mm": 750.636100769043,
+            "wing_mutual_gap_mm": 19.73435841500759,
+            "flap_gap_mm": 29.04176525771618,
+            "fold_gap_mm": 218.3474898338318,
+            "leg_skirt_vertex_gap_mm": 2.5929701514542103,
+            "root_gap_mm": 0.00033598422533032135
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.00024,
+            "left_reach_mm": 644.4371938705444,
+            "right_reach_mm": 770.1996564865112,
+            "wing_mutual_gap_mm": 20.754192024469376,
+            "flap_gap_mm": 29.18262407183647,
+            "fold_gap_mm": 222.85842895507812,
+            "leg_skirt_vertex_gap_mm": 2.59935250505805,
+            "root_gap_mm": 0.0002770023286302603
+          },
+          {
+            "frame": 30,
+            "floor_mm": -1e-05,
+            "left_reach_mm": 646.9744443893433,
+            "right_reach_mm": 785.5398058891296,
+            "wing_mutual_gap_mm": 21.62996679544449,
+            "flap_gap_mm": 29.42305989563465,
+            "fold_gap_mm": 226.36574506759644,
+            "leg_skirt_vertex_gap_mm": 2.6059504598379135,
+            "root_gap_mm": 0.0003765308349557017
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.00019,
+            "left_reach_mm": 649.5850086212158,
+            "right_reach_mm": 797.0179319381714,
+            "wing_mutual_gap_mm": 22.351255640387535,
+            "flap_gap_mm": 29.711656272411346,
+            "fold_gap_mm": 226.28866136074066,
+            "leg_skirt_vertex_gap_mm": 2.6126843877136707,
+            "root_gap_mm": 0.0004355404428224574
+          },
+          {
+            "frame": 32,
+            "floor_mm": -9e-05,
+            "left_reach_mm": 652.239203453064,
+            "right_reach_mm": 805.0646781921387,
+            "wing_mutual_gap_mm": 22.910572588443756,
+            "flap_gap_mm": 29.99190054833889,
+            "fold_gap_mm": 226.20807588100433,
+            "leg_skirt_vertex_gap_mm": 2.6195186655968428,
+            "root_gap_mm": 0.00031689063462181366
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.00018,
+            "left_reach_mm": 654.9081206321716,
+            "right_reach_mm": 810.0865483283997,
+            "wing_mutual_gap_mm": 23.300133645534515,
+            "flap_gap_mm": 30.209748074412346,
+            "fold_gap_mm": 226.1253148317337,
+            "leg_skirt_vertex_gap_mm": 2.626335248351097,
+            "root_gap_mm": 0.0003395536225525575
+          },
+          {
+            "frame": 34,
+            "floor_mm": -3e-05,
+            "left_reach_mm": 657.5637459754944,
+            "right_reach_mm": 812.3519420623779,
+            "wing_mutual_gap_mm": 23.510107770562172,
+            "flap_gap_mm": 30.319029465317726,
+            "fold_gap_mm": 226.0405272245407,
+            "leg_skirt_vertex_gap_mm": 2.633137861266732,
+            "root_gap_mm": 0.000264993587961726
+          },
+          {
+            "frame": 35,
+            "floor_mm": -5e-05,
+            "left_reach_mm": 660.1786613464355,
+            "right_reach_mm": 812.1529817581177,
+            "wing_mutual_gap_mm": 23.546621203422546,
+            "flap_gap_mm": 30.30211664736271,
+            "fold_gap_mm": 225.9553074836731,
+            "leg_skirt_vertex_gap_mm": 2.6398124173283577,
+            "root_gap_mm": 0.0003424887324854353
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.00021,
+            "left_reach_mm": 662.7263426780701,
+            "right_reach_mm": 811.532199382782,
+            "wing_mutual_gap_mm": 23.551803082227707,
+            "flap_gap_mm": 30.263375490903854,
+            "fold_gap_mm": 225.8700430393219,
+            "leg_skirt_vertex_gap_mm": 2.6463305111974478,
+            "root_gap_mm": 0.0003478910457488382
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.00019,
+            "left_reach_mm": 665.1837229728699,
+            "right_reach_mm": 810.9378218650818,
+            "wing_mutual_gap_mm": 23.556699976325035,
+            "flap_gap_mm": 30.227364972233772,
+            "fold_gap_mm": 225.78537464141846,
+            "leg_skirt_vertex_gap_mm": 2.6525952853262424,
+            "root_gap_mm": 0.0003336163274525461
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.00018,
+            "left_reach_mm": 667.5280928611755,
+            "right_reach_mm": 810.3755116462708,
+            "wing_mutual_gap_mm": 23.561105132102966,
+            "flap_gap_mm": 30.19465133547783,
+            "fold_gap_mm": 225.70189833641052,
+            "leg_skirt_vertex_gap_mm": 2.6585287414491177,
+            "root_gap_mm": 0.0003521532505601499
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.0002,
+            "left_reach_mm": 669.7385311126709,
+            "right_reach_mm": 809.8509907722473,
+            "wing_mutual_gap_mm": 23.565243929624557,
+            "flap_gap_mm": 30.165420845150948,
+            "fold_gap_mm": 225.62097012996674,
+            "leg_skirt_vertex_gap_mm": 2.664123196154833,
+            "root_gap_mm": 0.00043501438540261006
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.00022,
+            "left_reach_mm": 671.7973947525024,
+            "right_reach_mm": 809.3700408935547,
+            "wing_mutual_gap_mm": 23.5690139234066,
+            "flap_gap_mm": 30.139751732349396,
+            "fold_gap_mm": 225.54261982440948,
+            "leg_skirt_vertex_gap_mm": 2.669290406629443,
+            "root_gap_mm": 0.0002740558215919009
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.00029,
+            "left_reach_mm": 674.0097403526306,
+            "right_reach_mm": 808.7270855903625,
+            "wing_mutual_gap_mm": 23.572122678160667,
+            "flap_gap_mm": 30.115054920315742,
+            "fold_gap_mm": 225.4730463027954,
+            "leg_skirt_vertex_gap_mm": 2.6739586610347033,
+            "root_gap_mm": 0.0002327635826304686
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.00016,
+            "left_reach_mm": 677.2772073745728,
+            "right_reach_mm": 807.318925857544,
+            "wing_mutual_gap_mm": 23.574791848659515,
+            "flap_gap_mm": 30.081845819950104,
+            "fold_gap_mm": 225.42735934257507,
+            "leg_skirt_vertex_gap_mm": 2.6781223714351654,
+            "root_gap_mm": 0.0003960738865771418
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.00016,
+            "left_reach_mm": 681.4910769462585,
+            "right_reach_mm": 805.1900267601013,
+            "wing_mutual_gap_mm": 23.577075451612473,
+            "flap_gap_mm": 30.04097193479538,
+            "fold_gap_mm": 225.40825605392456,
+            "leg_skirt_vertex_gap_mm": 2.6817326433956623,
+            "root_gap_mm": 0.00029748721885880514
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.00018,
+            "left_reach_mm": 685.8657598495483,
+            "right_reach_mm": 801.8263578414917,
+            "wing_mutual_gap_mm": 23.54196086525917,
+            "flap_gap_mm": 29.966138303279877,
+            "fold_gap_mm": 225.39113461971283,
+            "leg_skirt_vertex_gap_mm": 2.6847361586987972,
+            "root_gap_mm": 0.00033941054766728485
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.00019,
+            "left_reach_mm": 686.2865090370178,
+            "right_reach_mm": 793.4057712554932,
+            "wing_mutual_gap_mm": 23.243268951773643,
+            "flap_gap_mm": 29.69784289598465,
+            "fold_gap_mm": 225.21041333675385,
+            "leg_skirt_vertex_gap_mm": 2.687077270820737,
+            "root_gap_mm": 0.00029552143132605124
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.00015,
+            "left_reach_mm": 681.492030620575,
+            "right_reach_mm": 778.9009213447571,
+            "wing_mutual_gap_mm": 22.662313655018806,
+            "flap_gap_mm": 29.28733266890049,
+            "fold_gap_mm": 224.86186027526855,
+            "leg_skirt_vertex_gap_mm": 2.6887927670031786,
+            "root_gap_mm": 0.00029876736107325996
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.00015,
+            "left_reach_mm": 670.4872250556946,
+            "right_reach_mm": 757.5331926345825,
+            "wing_mutual_gap_mm": 21.81754820048809,
+            "flap_gap_mm": 28.855010867118835,
+            "fold_gap_mm": 224.37837719917297,
+            "leg_skirt_vertex_gap_mm": 2.6898332871496677,
+            "root_gap_mm": 0.0003134561268325342
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.00015,
+            "left_reach_mm": 652.2124409675598,
+            "right_reach_mm": 728.4544110298157,
+            "wing_mutual_gap_mm": 20.725935697555542,
+            "flap_gap_mm": 28.535038232803345,
+            "fold_gap_mm": 219.2057967185974,
+            "leg_skirt_vertex_gap_mm": 2.6901750825345516,
+            "root_gap_mm": 0.00026541223974163586
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.00015,
+            "left_reach_mm": 625.8918046951294,
+            "right_reach_mm": 691.0978555679321,
+            "wing_mutual_gap_mm": 19.40816082060337,
+            "flap_gap_mm": 28.447501361370087,
+            "fold_gap_mm": 212.93656527996063,
+            "leg_skirt_vertex_gap_mm": 2.6898332871496677,
+            "root_gap_mm": 0.00020928042943069158
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.00015,
+            "left_reach_mm": 591.3006067276001,
+            "right_reach_mm": 645.4483270645142,
+            "wing_mutual_gap_mm": 17.896877601742744,
+            "flap_gap_mm": 28.66811491549015,
+            "fold_gap_mm": 206.1578333377838,
+            "leg_skirt_vertex_gap_mm": 2.6887927670031786,
+            "root_gap_mm": 0.0003335331371090433
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.00019,
+            "left_reach_mm": 548.9282608032227,
+            "right_reach_mm": 592.2044515609741,
+            "wing_mutual_gap_mm": 16.24199189245701,
+            "flap_gap_mm": 29.047008603811264,
+            "fold_gap_mm": 199.3989646434784,
+            "leg_skirt_vertex_gap_mm": 2.687077270820737,
+            "root_gap_mm": 0.000254740143645904
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.00018,
+            "left_reach_mm": 500.0265836715698,
+            "right_reach_mm": 532.8332185745239,
+            "wing_mutual_gap_mm": 14.51699435710907,
+            "flap_gap_mm": 28.479719534516335,
+            "fold_gap_mm": 192.6194280385971,
+            "leg_skirt_vertex_gap_mm": 2.6847361586987972,
+            "root_gap_mm": 0.000250343930474628
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.00016,
+            "left_reach_mm": 446.5521275997162,
+            "right_reach_mm": 469.50727701187134,
+            "wing_mutual_gap_mm": 12.822373770177364,
+            "flap_gap_mm": 28.364283964037895,
+            "fold_gap_mm": 186.51600182056427,
+            "leg_skirt_vertex_gap_mm": 2.6817326433956623,
+            "root_gap_mm": 0.0003688037395477295
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.00016,
+            "left_reach_mm": 391.00730419158936,
+            "right_reach_mm": 404.94921803474426,
+            "wing_mutual_gap_mm": 11.283362284302711,
+            "flap_gap_mm": 28.742583468556404,
+            "fold_gap_mm": 181.5357357263565,
+            "leg_skirt_vertex_gap_mm": 2.6781223714351654,
+            "root_gap_mm": 0.0003694053134495334
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.00029,
+            "left_reach_mm": 336.23379468917847,
+            "right_reach_mm": 342.2233462333679,
+            "wing_mutual_gap_mm": 10.035560466349125,
+            "flap_gap_mm": 29.56029772758484,
+            "fold_gap_mm": 177.75170505046844,
+            "leg_skirt_vertex_gap_mm": 2.6739586610347033,
+            "root_gap_mm": 0.00037142845599191787
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.00022,
+            "left_reach_mm": 294.79920864105225,
+            "right_reach_mm": 294.20095682144165,
+            "wing_mutual_gap_mm": 9.119941852986813,
+            "flap_gap_mm": 30.67500703036785,
+            "fold_gap_mm": 174.64084923267365,
+            "leg_skirt_vertex_gap_mm": 2.669290406629443,
+            "root_gap_mm": 0.0003748501171685348
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.0002,
+            "left_reach_mm": 262.08236813545227,
+            "right_reach_mm": 256.9349706172943,
+            "wing_mutual_gap_mm": 8.397238329052925,
+            "flap_gap_mm": 31.889967620372772,
+            "fold_gap_mm": 171.28483951091766,
+            "leg_skirt_vertex_gap_mm": 2.664123196154833,
+            "root_gap_mm": 0.00024769678930169903
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.00018,
+            "left_reach_mm": 235.8996719121933,
+            "right_reach_mm": 227.7403473854065,
+            "wing_mutual_gap_mm": 7.859988138079643,
+            "flap_gap_mm": 32.993488013744354,
+            "fold_gap_mm": 169.29858922958374,
+            "leg_skirt_vertex_gap_mm": 2.6585287414491177,
+            "root_gap_mm": 0.00037299440691640484
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.00019,
+            "left_reach_mm": 218.21992099285126,
+            "right_reach_mm": 208.7908238172531,
+            "wing_mutual_gap_mm": 7.505136542022228,
+            "flap_gap_mm": 33.78991410136223,
+            "fold_gap_mm": 168.3778315782547,
+            "leg_skirt_vertex_gap_mm": 2.6525952853262424,
+            "root_gap_mm": 0.00016609949682333536
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.00021,
+            "left_reach_mm": 210.7982635498047,
+            "right_reach_mm": 202.0479142665863,
+            "wing_mutual_gap_mm": 7.335347589105368,
+            "flap_gap_mm": 34.12000834941864,
+            "fold_gap_mm": 168.23504865169525,
+            "leg_skirt_vertex_gap_mm": 2.6463305111974478,
+            "root_gap_mm": 0.0003717085519383545
+          },
+          {
+            "frame": 61,
+            "floor_mm": -5e-05,
+            "left_reach_mm": 210.79732477664948,
+            "right_reach_mm": 204.11983132362366,
+            "wing_mutual_gap_mm": 7.2897495701909065,
+            "flap_gap_mm": 34.088581800460815,
+            "fold_gap_mm": 168.51970553398132,
+            "leg_skirt_vertex_gap_mm": 2.6398124173283577,
+            "root_gap_mm": 0.00040193447148340056
+          },
+          {
+            "frame": 62,
+            "floor_mm": -3e-05,
+            "left_reach_mm": 210.96983551979065,
+            "right_reach_mm": 206.46846294403076,
+            "wing_mutual_gap_mm": 7.245943415910006,
+            "flap_gap_mm": 34.04485061764717,
+            "fold_gap_mm": 168.82094740867615,
+            "leg_skirt_vertex_gap_mm": 2.633137861266732,
+            "root_gap_mm": 0.00049427177373218
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.00018,
+            "left_reach_mm": 211.16016805171967,
+            "right_reach_mm": 208.89131724834442,
+            "wing_mutual_gap_mm": 7.201437372714281,
+            "flap_gap_mm": 33.99655595421791,
+            "fold_gap_mm": 169.12801563739777,
+            "leg_skirt_vertex_gap_mm": 2.626335248351097,
+            "root_gap_mm": 0.00037142845599191787
+          },
+          {
+            "frame": 64,
+            "floor_mm": -9e-05,
+            "left_reach_mm": 211.3647609949112,
+            "right_reach_mm": 211.3647758960724,
+            "wing_mutual_gap_mm": 7.156708277761936,
+            "flap_gap_mm": 33.94414484500885,
+            "fold_gap_mm": 169.43752765655518,
+            "leg_skirt_vertex_gap_mm": 2.6195186655968428,
+            "root_gap_mm": 0.00036931137969986594
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Left forewing/Left hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Right forewing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Right forewing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left strapped sandal/Right strapped sandal": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "leg/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00033,
+            -8e-05
+          ],
+          "left_reach_mm": [
+            210.32107,
+            216.95514
+          ],
+          "right_reach_mm": [
+            188.69314,
+            239.37741
+          ],
+          "wing_mutual_gap_mm": [
+            6.72258,
+            7.63115
+          ],
+          "flap_gap_mm": [
+            32.86381,
+            34.23964
+          ],
+          "fold_gap_mm": [
+            166.24194,
+            172.55314
+          ],
+          "leg_skirt_vertex_gap_mm": [
+            2.55076,
+            2.69018
+          ],
+          "root_gap_mm": [
+            0.00025,
+            0.0005
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Left forewing/Left hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Right forewing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Right forewing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left strapped sandal/Right strapped sandal": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "leg/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00025,
+            2.30744
+          ],
+          "left_reach_mm": [
+            200.03213,
+            226.46171
+          ],
+          "right_reach_mm": [
+            156.47459,
+            270.91926
+          ],
+          "wing_mutual_gap_mm": [
+            5.84661,
+            8.57045
+          ],
+          "flap_gap_mm": [
+            32.95784,
+            34.3525
+          ],
+          "fold_gap_mm": [
+            164.40047,
+            185.52519
+          ],
+          "leg_skirt_vertex_gap_mm": [
+            3.14069,
+            3.30792
+          ],
+          "root_gap_mm": [
+            0.0002,
+            0.00049
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Left forewing/Left hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Right forewing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Right forewing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left strapped sandal/Right strapped sandal": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "leg/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00033,
+            0.0
+          ],
+          "left_reach_mm": [
+            104.38734,
+            513.84521
+          ],
+          "right_reach_mm": [
+            211.36478,
+            513.84521
+          ],
+          "wing_mutual_gap_mm": [
+            6.72245,
+            7.63127
+          ],
+          "flap_gap_mm": [
+            32.86576,
+            34.23837
+          ],
+          "fold_gap_mm": [
+            166.24196,
+            172.55308
+          ],
+          "leg_skirt_vertex_gap_mm": [
+            2.75228,
+            2.90235
+          ],
+          "root_gap_mm": [
+            0.00025,
+            0.0005
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Left forewing/Left hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Right forewing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Right forewing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Right hindwing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left forewing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hindwing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right forewing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Clasped shoulder fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/Crossed pale sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right hindwing/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left strapped sandal/Right strapped sandal": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "leg/Trailing wrap and high step opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00031,
+            -3e-05
+          ],
+          "left_reach_mm": [
+            190.28613,
+            234.4265
+          ],
+          "right_reach_mm": [
+            167.60099,
+            258.69805
+          ],
+          "wing_mutual_gap_mm": [
+            5.84824,
+            8.56734
+          ],
+          "flap_gap_mm": [
+            32.95777,
+            34.3525
+          ],
+          "fold_gap_mm": [
+            159.40773,
+            181.18207
+          ],
+          "leg_skirt_vertex_gap_mm": [
+            2.75267,
+            2.90196
+          ],
+          "root_gap_mm": [
+            0.00024,
+            0.00051
+          ]
+        }
+      }
+    }
+  }
+}
