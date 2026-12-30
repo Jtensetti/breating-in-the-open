@@ -2,6 +2,8 @@
 
 **213 illustrated turnaround sheets** · [All plates](index.md) · [Rear-view review](recognition.md) · [Catalogue](catalog.json)
 
+[Eight figures in Blender](../veyr-wardrobe-3d/README.md) · [Scale comparison](../veyr-wardrobe-3d/renders/collection.jpg) · [Individual GLBs](../veyr-wardrobe-3d/glb/)
+
 Choose a picture to open its four views and notes. Follow the links beneath each drawing to compare the same body type across factions or the same tradition across collections.
 
 | [Skeld Watch](factions/skeld-watch.md) | [Stormkin](factions/stormkin.md) | [Hearthbound](factions/hearthbound.md) | [Merefolk](factions/merefolk.md) |
