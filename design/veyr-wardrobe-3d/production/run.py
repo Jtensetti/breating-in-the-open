@@ -253,6 +253,7 @@ def main():
                '[Hornfolk garden workers](horn-garden.md) · '
                '[Birdfolk women in motion](bird-women-motion.md) · '
                '[Birdfolk women](bird-women.md) · '
+               '[Elven performers in motion](elf-men-motion.md) · '
                '[Elven men variations](elf-men.md) · '
                '[Foxfolk women variations](fox-womenswear.md) · '
                '[Bearfolk men variations in motion](bear-variations-motion.md) · '

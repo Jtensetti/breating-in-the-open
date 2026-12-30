@@ -1,0 +1,13 @@
+{
+  "id": "V109",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "b58114118f0135357f5fda2d690761d3d1f524e5240756b60e5b54e7cc800c54",
+  "evidence": {
+    "smoke": "V109.glb  48 bones  41 meshes  action_V109_cable_step 70°, idle-loop 14° loop, run-loop 48° loop, turn 90°, walk-loop 28° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/V109.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}
