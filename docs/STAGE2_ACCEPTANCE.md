@@ -108,3 +108,11 @@ With the revised server running on its own, **1,100 clients out of 1,100** staye
 ## Continuing from this build
 
 Keep the curved road and the cross-country climb in the same test. Revisit the passes at dusk and in rain before increasing the range of signs or lamps. Follow a herd after the traveller stops. Check how a returning group reads the bell and its brake from different sides. Use the same named places, persistent state and footings when adding the Stage 3 encounters. [Streaming and graphics](STREAMING.md) separates present limits from experiments for later builds.
+
+## Infrastructure follow-up
+
+Stage 2.2 closed on 30 December 2026. Preserve these distinct checks alongside the [route evidence](STAGE2_GEOGRAPHY.md).
+
+* Revisit the passes and hidden mouths in a rendered window with ordinary ground materials, then again with canopy. Measure frame times during crossings. Check whether a new traveller can find the low way back without opening the map.
+* Repeat the climb, missed approach and return from Ovenbird at the other nineteen outer island landings.
+* Exercise the first opening at Old Survey and sustained arrivals on remote hosts. The 500-client local test starts at working freight lifts and covers an idle minute and a restart.

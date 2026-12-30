@@ -14,15 +14,17 @@ Each pass covers all three layers of the playable world. Preserve existing journ
 
 | Pass | Work | Evidence before moving on |
 |---|---|---|
-| [2.1 Geography](STAGE2_GEOGRAPHY.md) | Block out all 640,000 km² once across the three overlapping layers. Reserve routes, beds and sites. | Inspect the live grey terrain. Check distinct profiles, joins, collision, buried saves and the existing journeys. |
-| [2.2 Routes](STAGE2_GEOGRAPHY.md#stage-22--from-the-lifts-to-the-outer-circuit--30-december-2026) | Trace paths, roads, bridges, passes and landing approaches against the relief. | Walk and ride both ways. Test failure and recovery at a crossing. |
-| 2.3 Ground | Assign material, slope, grip and chemical response. | Compare footing, weather and tool interactions on rock, mud, sand and turf. |
-| 2.4 Water, snow and lava | Fill basins and follow the gradient. | Follow each stream from a visible source to a real outlet. Check banks, ice, snow and vents. |
-| 2.5 Vegetation | Place habitat edges, canopy, glades and debris. | Check sight lines and movement at walking and riding speed. |
-| 2.6 Building volumes | Set footprints, scale and settlement silhouettes. | Check streets, door clearances and approaches with the largest intended body. |
-| 2.7 Buildings | Open interiors, doors, windows and service spaces. | Enter, use and leave each space, then reload. |
-| 2.8 Inhabitants | Anchor mixed communities, herds, wildlife, enemy camps and encounters. | Verify routes, density, habitat, group behaviour and persistent identities. |
-| 2.9 Stories | Bind local work, witnesses and events to the world. | Revisit events out of order, with a second traveller and after a restart. |
+| [2.1 Geography](STAGE2_GEOGRAPHY.md) | Shape the 800 × 800 km continent, mountain chains, valleys, cliffs, coastlines, caves and floating islands in grey relief. | Inspect distinct profiles, joins, collision, buried saves and existing journeys. |
+| [2.2 Infrastructure](STAGE2_GEOGRAPHY.md#stage-22--the-coast-exit-and-the-long-roads--30-december-2026) | Trace roads, trails, bridges, passes, tunnels, fords, flight paths and crossings between layers. | Walk and ride both ways. Test failure and recovery at a crossing. |
+| 2.3 Ground | Place stone, sand, clay, soil, gravel, peat, grass and mineral seams. Give each physical and chemical properties. | Compare footing, slopes, weather and tool effects on all eight surfaces. Check both rider and walker on all three layers. |
+| 2.4 Natural processes | Connect seas, lakes, rivers, streams, waterfalls, wetlands, snow, glaciers, lava and hot springs to their basins. | Follow each stream from a visible source to a real outlet. Check banks, ice, snow and vents. |
+| 2.5 Vegetation | Connect ecosystems, forest types, glades, understory, fallen trees, stumps and ground cover. | Check habitat edges, sight lines and movement at walking and riding speed. |
+| 2.6 Building volumes | Block out towns, villages, farms, castles, palaces, monuments, ruins, camps and dungeons at full scale. | Check streets, door clearances and approaches with the largest intended body. |
+| 2.7 Architecture | Build floors, stairs, roofs, doors, windows, interiors, shops, forges and stables. | Enter, use and leave each space, then reload. |
+| 2.8 Population | Anchor mixed communities, merchants, patrols, wild animals, mounts, critters, monsters, camps and bosses. | Verify routes, density, habitat, group behaviour and persistent identities. |
+| 2.9 Living world | Connect dialogue, local stories, quests, trade, daily routines, conflict and shared game systems. | Revisit events out of order, with a second traveller and after a restart. |
+
+**2.2 closed on 30 December 2026** at `1de76c7`. Keep the route tests active through the remaining passes. The [playtest backlog](STAGE2_ACCEPTANCE.md#infrastructure-follow-up) carries the remaining checks. Work continues on 2.3.
 
 ## Stage 2 · A world to travel in
 
