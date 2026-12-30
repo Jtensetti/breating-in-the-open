@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V303",
+    "errors": [],
+    "warnings": [],
+    "joints": 63,
+    "weighted_joints": 53,
+    "meshes": 26,
+    "vertices": 17857,
+    "clips": {
+      "action_V303_basket_turn": {
+        "seconds": 2.133,
+        "deform_m": 0.6359,
+        "shift_m": 1.2398
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.1241,
+        "shift_m": 0.1173
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.3701,
+        "shift_m": 0.3722
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2267,
+        "shift_m": 0.7296,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2817,
+        "shift_m": 0.2644
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V303.png": "beca851d5f3abba7da7112c3ceea81cfd0c3326070b5ca505b52edeae0067e0f",
+    "production/poses/V303.json": "98d2fad9b3a9d6847c64fe53136001ea3eed098d8397338b6d11391ba9df9df9",
+    "rigged/V303.glb": "ba81f0c72d0a3700c34552587a3cb80c130dbf973ec3d5203b8ea53cf104b1c1"
+  },
+  "godot": "V303.glb  63 bones  26 meshes  action_V303_basket_turn 178°, idle-loop 10° loop, run-loop 39° loop, turn 90°, walk-loop 24° loop"
+}
