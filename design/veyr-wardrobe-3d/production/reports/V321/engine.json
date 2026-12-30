@@ -1,0 +1,13 @@
+{
+  "id": "V321",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "bf2638dc211c83599b1e37affcc53f4603185a72e20356785fdf256b5511c1d9",
+  "evidence": {
+    "smoke": "V321.glb  47 bones  34 meshes  action_V321_fold 90°, idle-loop 11° loop, run-loop 40° loop, turn 90°, walk-loop 28° loop",
+    "version": "4.8-stable (official)",
+    "evidence": "poses/V321-godot.json",
+    "check": "src/test_v321.gd",
+    "scope": "Imported weights and pose sampling for four leaves, clogs, sash and hands. Independent leaf displacement relative to hips and zero sash drift in every clip. No GPU or game-client benchmark."
+  }
+}

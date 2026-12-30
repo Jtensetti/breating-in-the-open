@@ -34,7 +34,7 @@ The mask, ears and head cleared the ridge, peak, internal folds and neck wrap in
 
 The cream hood is down in all views, following the plate’s motion instruction. Loose linen opens between two short plum fronts. An adapted 432 head and crescent hands frame four separately edged leather leaves. The tie stands proud of the apron. The gold vines repeat more regularly and the maple soles are deeper than on the sheet.
 
-The sash touches all four leaves. Their raised edges clear the loose shirt, forearms, hands and charcoal trousers in the neutral stance. Fold the apron into the waist while breathing and bending to test the clearance dynamically.
+The sash touches all four leaves. Their raised edges clear the loose shirt, forearms, hands and charcoal trousers in the neutral stance. The [motion study](V321-motion.md) tests the folded apron during bending and reach.
 
 ## V421 · The Harbour Buyer · Merefolk
 

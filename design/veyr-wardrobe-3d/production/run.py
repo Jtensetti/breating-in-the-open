@@ -360,6 +360,7 @@ def main():
                '[Bearfolk women in motion](bear-women-motion.md) · '
                '[Bearfolk men](bear-men.md) · '
                '[Dust Rider](V207-motion.md) · '
+               '[The glassblower at rest](V321-motion.md) · '
                '[Five merchant seals](V421-motion.md) · '
                '[Cold store worker](V108-motion.md) · '
                '[Bearfolk motions](bear-motion.md) · '
