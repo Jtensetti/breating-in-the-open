@@ -59,6 +59,20 @@ blender -b --python-exit-code 1 -P portrait/hero/group.py -- "$D/output" "$D/Ske
 
 The optional GLES probe requires Mesa, libEGL.so.1 and libGLESv2.so.2. The group set uses frozen evaluated poses and a temporary cableway scene. The snapshots are offline reviews. Repeat the review with the game camera and representative motion. Archive ZIP timestamps, exporter versions and platform arithmetic may change file digests. Audit the bytes actually delivered.
 
+## Inspection catalogue
+
+The offline catalogue matches the GLB IDs to the original wardrobe plates. It records which portraits have rebuilt sections, restored parts and fibre cards. The concept notes and motion briefs describe intent. Compare them to the rendered assets before accepting a design.
+
+Run in the same shell after building the portraits above. The renderer uses Mesa EGL and GLES 3. The last command requires Node.js.
+
+```bash
+LIBGL_ALWAYS_SOFTWARE=1 LP_NUM_THREADS=4 python3 portrait/hero/inspect_poses.py "$D/output" "$D/views"
+python3 portrait/hero/gallery.py "$D/output/portrait.json" ../veyr-wardrobe/catalog.json "$D/views" "$D/Veyr-213.html"
+node portrait/hero/check_gallery.js "$D/Veyr-213.html" "$D/views"
+```
+
+The renderer checks each source digest and triangle count and evaluates the skinned mesh one third of the way through idle. It uses two orthographic angles, four colour samples per pixel and simplified studio lighting. Each character is framed independently. These views cannot establish relative height, gameplay lighting, normal-map quality, collision clearance or performance. The [view log](evidence/views.json) records the foreground fraction for each of the 426 frames. The script rejects blank views and visible content touching an edge. The Node test compares the embedded bytes against both views for each ID and exercises the controls using a DOM fixture. Check layout in a browser separately.
+
 ## Next review
 
 Check each ID against its individual plate, including close and profile views, equipment and motion brief. The input audit reports 17,191 close triangles and 1,286 tailored input triangles with vertex normals facing away from their geometric winding. Treat these as shading warnings requiring inspection. A further 22 very small nonzero triangles occur on 713. The four patterns 531, 541, 543 and 931 use standard refinement after dense re-export exceeded the bind tolerance. Keep the two-tone mask experiment on the ordinary close rigs until the masks are independently authored for the new topology and cavity colours.
