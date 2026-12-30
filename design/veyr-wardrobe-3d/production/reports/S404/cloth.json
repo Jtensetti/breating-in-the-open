@@ -1,0 +1,41 @@
+{
+  "id": "S404",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "90acda37e6acf44a127ea431a54d36bfaa311e75c6c99dbb3dbe5fa772ec5418",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/S404.json",
+    "pairs": [
+      "Left square tail / Right square tail",
+      "square tail / leg",
+      "square tail / shoe",
+      "square tail / hand",
+      "Inner pearls / square tail",
+      "Outside pearls / square tail",
+      "Iris sash / square tail",
+      "Inner pearls / hand",
+      "Outside pearls / hand",
+      "Iris sash / hand",
+      "Iris sash / Right sleeve",
+      "Inner pearls / leg",
+      "Outside pearls / leg",
+      "Iris sash / leg",
+      "Right shoe / Left shoe",
+      "Fluted frame / Porcelain",
+      "Stand / Porcelain",
+      "Fluted frame / small ear",
+      "Inner pearls / Right sleeve",
+      "Outside pearls / Right sleeve",
+      "Outside pearls / shoe",
+      "Inner pearls / shoe",
+      "Overlapping front / leg",
+      "Overlapping front / hand",
+      "Right heel / Left heel",
+      "Right heel / Left shoe",
+      "Right shoe / Left heel"
+    ],
+    "notes": "shadow-interim-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "S304",
+    "errors": [],
+    "warnings": [],
+    "joints": 48,
+    "weighted_joints": 38,
+    "meshes": 39,
+    "vertices": 15637,
+    "clips": {
+      "action_S304_listen": {
+        "seconds": 2.133,
+        "deform_m": 0.3062,
+        "shift_m": 0.5191
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0838,
+        "shift_m": 0.073
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.3865,
+        "shift_m": 0.4105
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2823,
+        "shift_m": 0.6685,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2735,
+        "shift_m": 0.2922
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/S304.png": "fb65474f8d0448259b9d526195bb8e017cfc21484a0210569a5705a4eb5fcc55",
+    "production/poses/S304.json": "42fce4665f050e2a77c4fa9987bee61a8e24847302b0807b6354ddf340a05cca",
+    "rigged/S304.glb": "5e06b2121c26f47518008c26deeb71e2555cc7bd49fadbcfac439b1593624ed5"
+  },
+  "godot": "S304.glb  48 bones  39 meshes  action_S304_listen 27°, idle-loop 8° loop, run-loop 38° loop, turn 90°, walk-loop 26° loop"
+}

@@ -299,6 +299,7 @@ def main():
                '[Hornfolk seed keepers](horn-seeds.md) · '
                '[Coils below the pack, ribbons and pearls](knyt-interim-motion.md) · '
                '[Knytling interim studies](knyt-interim.md) · '
+               '[Listening guard and approaching judge](shadow-interim-motion.md) · '
                '[Shadowfolk interim studies](shadow-interim.md) · '
                '[Hornfolk shift workers](horn-shift.md) · '
                '[Foxfolk women variations](fox-womenswear.md) · '
