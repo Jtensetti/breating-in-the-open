@@ -75,6 +75,7 @@ def validate(ids,records):
             ('bear-variations','check_bear_variations','CONTACT ','Bearfolk menswear',{'V116','V216','V316','V416'}),
             ('bear-dress','check_bear_dress','DRESS ','Bearfolk ceremonial dress',{'S108','V208','V308','V408'}),
             ('horn-women','check_horn_women','RAM ','Hornfolk women variations',{'V125','V225','V325','V425'}),
+            ('elf-town','check_elf_town','TOWN ','Elven town clothes',{'V124','V224','V324','V424'}),
             ('bear-men','check_bear_men','BRUIN ','Bearfolk men rest fit',{'812','822','832','842'}),
             ('fox-variations','check_fox_variations','DEN ','Foxfolk tailoring',{'V115','V215','V315','V415'}),
             ('fox-men','check_fox_men','DEN ','Foxfolk men fit and topology',{'712','722','732','742'}),
@@ -200,6 +201,7 @@ def main():
                '[Couriers, weavers and hosts in motion](fox-womenswear-motion.md) · '
                '[Hornfolk women in motion](horn-women-motion.md) · '
                '[Hornfolk women variations](horn-women.md) · '
+               '[Elven town clothes](elf-town.md) · '
                '[Foxfolk women variations](fox-womenswear.md) · '
                '[Bearfolk men variations in motion](bear-variations-motion.md) · '
                '[Bearfolk men variations](bear-variations.md) · '

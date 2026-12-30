@@ -1,15 +1,15 @@
 # Production register
 
-**111 of 213** base models verified · **46** rigged · **46** passed all motion and engine checks
+**115 of 213** base models verified · **46** rigged · **46** passed all motion and engine checks
 
-[Procedure](README.md) · [Physics and materials](../MECHANICS.md) · [Couriers, weavers and hosts in motion](fox-womenswear-motion.md) · [Hornfolk women in motion](horn-women-motion.md) · [Hornfolk women variations](horn-women.md) · [Foxfolk women variations](fox-womenswear.md) · [Bearfolk men variations in motion](bear-variations-motion.md) · [Bearfolk men variations](bear-variations.md) · [Bearfolk women in motion](bear-dress-motion.md) · [Bearfolk women variations](bear-dress.md) · [Foxfolk women in motion](fox-women-motion.md) · [Foxfolk men](fox-men.md) · [Foxfolk variations](fox-variations.md) · [Bearfolk children in motion](bear-cub-motion.md) · [Bearfolk children](bear-cubs.md) · [Bearfolk men](bear-men.md) · [Dust Rider](V207-motion.md) · [Cold store worker](V108-motion.md) · [Bearfolk motions](bear-motion.md) · [Elven children](elf-children.md) · [Fox cubs in motion](cub-motion.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Harbour children](harbour-children.md) · [Rider, founder and singer](rider-founder-singer.md) · [From the stable to the shaft](stable-to-shaft.md) · [Winter and water](winter-and-water.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
+[Procedure](README.md) · [Physics and materials](../MECHANICS.md) · [Couriers, weavers and hosts in motion](fox-womenswear-motion.md) · [Hornfolk women in motion](horn-women-motion.md) · [Hornfolk women variations](horn-women.md) · [Elven town clothes](elf-town.md) · [Foxfolk women variations](fox-womenswear.md) · [Bearfolk men variations in motion](bear-variations-motion.md) · [Bearfolk men variations](bear-variations.md) · [Bearfolk women in motion](bear-dress-motion.md) · [Bearfolk women variations](bear-dress.md) · [Foxfolk women in motion](fox-women-motion.md) · [Foxfolk men](fox-men.md) · [Foxfolk variations](fox-variations.md) · [Bearfolk children in motion](bear-cub-motion.md) · [Bearfolk children](bear-cubs.md) · [Bearfolk men](bear-men.md) · [Dust Rider](V207-motion.md) · [Cold store worker](V108-motion.md) · [Bearfolk motions](bear-motion.md) · [Elven children](elf-children.md) · [Fox cubs in motion](cub-motion.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Harbour children](harbour-children.md) · [Rider, founder and singer](rider-founder-singer.md) · [From the stable to the shaft](stable-to-shaft.md) · [Winter and water](winter-and-water.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
 
 | Faction | Verified bases | Total plates | Finished |
 | --- | ---: | ---: | ---: |
-| Skeld Watch | 29 | 56 | 13 |
-| Stormkin | 27 | 51 | 11 |
-| Hearthbound | 28 | 53 | 11 |
-| Merefolk | 27 | 53 | 11 |
+| Skeld Watch | 30 | 56 | 13 |
+| Stormkin | 28 | 51 | 11 |
+| Hearthbound | 29 | 53 | 11 |
+| Merefolk | 28 | 53 | 11 |
 
 ## Next group
 
@@ -19,6 +19,10 @@
 
 | Design | People | Faction | Files | Triangles | Finished stages |
 | --- | --- | --- | --- | ---: | --- |
+| [V424 · The Lock Baron’s Wedding Morning](../../veyr-wardrobe/plates/V424.md) | Elves | Merefolk | [Blender](../blend/V424.blend) · [GLB](../glb/V424.glb) · [Views](../renders/V424.png) | 17,546 | base done |
+| [V324 · The Portrait Painter at the Wedding](../../veyr-wardrobe/plates/V324.md) | Elves | Hearthbound | [Blender](../blend/V324.blend) · [GLB](../glb/V324.glb) · [Views](../renders/V324.png) | 15,336 | base done |
+| [V224 · The Saddle Auction](../../veyr-wardrobe/plates/V224.md) | Elves | Stormkin | [Blender](../blend/V224.blend) · [GLB](../glb/V224.glb) · [Views](../renders/V224.png) | 14,356 | base done |
+| [V124 · After Closing](../../veyr-wardrobe/plates/V124.md) | Elves | Skeld Watch | [Blender](../blend/V124.blend) · [GLB](../glb/V124.glb) · [Views](../renders/V124.png) | 12,150 | base done |
 | [V425 · The Countess’s Last Winter](../../veyr-wardrobe/plates/V425.md) | Hornfolk | Merefolk | [Blender](../blend/V425.blend) · [GLB](../glb/V425.glb) · [Views](../renders/V425.png) | 17,736 | verified · [Animation](../rigged/V425.glb) · [Poses](poses/V425.png) · [Checks](rigs/V425.json) |
 | [V325 · The Taster at the Cooking Pots](../../veyr-wardrobe/plates/V325.md) | Hornfolk | Hearthbound | [Blender](../blend/V325.blend) · [GLB](../glb/V325.glb) · [Views](../renders/V325.png) | 17,146 | verified · [Animation](../rigged/V325.glb) · [Poses](poses/V325.png) · [Checks](rigs/V325.json) |
 | [V225 · Before the Last Race](../../veyr-wardrobe/plates/V225.md) | Hornfolk | Stormkin | [Blender](../blend/V225.blend) · [GLB](../glb/V225.glb) · [Views](../renders/V225.png) | 14,378 | verified · [Animation](../rigged/V225.glb) · [Poses](poses/V225.png) · [Checks](rigs/V225.json) |
@@ -231,7 +235,3 @@
 - [V223 · The Bride of the Little House](../../veyr-wardrobe/plates/V223.md)
 - [V323 · The First Dance on Ice](../../veyr-wardrobe/plates/V323.md)
 - [V423 · The Jeweller at the Races](../../veyr-wardrobe/plates/V423.md)
-- [V124 · After Closing](../../veyr-wardrobe/plates/V124.md)
-- [V224 · The Saddle Auction](../../veyr-wardrobe/plates/V224.md)
-- [V324 · The Portrait Painter at the Wedding](../../veyr-wardrobe/plates/V324.md)
-- [V424 · The Lock Baron’s Wedding Morning](../../veyr-wardrobe/plates/V424.md)
