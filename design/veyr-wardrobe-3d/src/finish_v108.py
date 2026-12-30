@@ -273,7 +273,11 @@ def add(part, co, faces, uvs, cell, wt, smooth=True, out=None, wind=0., fur=0.):
         MASK.append((wind[i] if isinstance(wind, list) else wind, fur))
     for k, (f, uv) in enumerate(zip(faces, uvs)):
         u0, v0, u1, v1 = RECT[cell if isinstance(cell, str) else cell[k]]
-        uv = [(lerp(u0, u1, min(1., max(0., u))), lerp(v0, v1, min(1., max(0., v)))) for u, v in uv]
+        # Raised rims and hidden closing strips use the inner half of the 0.004
+        # cell margin. Clamping these coordinates folds the border to a line.
+        uv = [(lerp(u0, u1, u), lerp(v0, v1, v)) for u, v in uv]
+        if any(not (u0 - .002 <= u <= u1 + .002 and v0 - .002 <= v <= v1 + .002) for u, v in uv):
+            raise ValueError(f"Outside the inset of the atlas cell at face {len(FACES)}")
         f = [base + i for i in f]
         if score < 0:
             f.reverse()
@@ -289,6 +293,11 @@ def cap_uv(points):
     lo = [min(p[k] for p in points) for k in range(3)]
     size = [max(p[k] for p in points) - lo[k] for k in range(3)]
     thin = size.index(min(size))
+    # A shallow case lid at the side of the belt is wider than it is high in
+    # both horizontal axes. Keep the existing projection unless it is edge-on.
+    n = sum(((a - points[0]).cross(b - points[0]) for a, b in zip(points[1:], points[2:])), Vector())
+    if abs(n[thin]) < 1e-4 * n.length:
+        thin = max(range(3), key=lambda k: abs(n[k]))
     a, b = [k for k in range(3) if k != thin]
     return [((p[a] - lo[a]) / (size[a] or 1), (p[b] - lo[b]) / (size[b] or 1)) for p in points]
 
@@ -301,6 +310,8 @@ def loft(part, rings, cell, wt, caps=(True, True), smooth=True, closed=False, wi
     for j in range(m if closed else m - 1):
         a, b = j * n, ((j + 1) % m) * n
         v0, v1 = 1 - j / max(1, m - 1), 1 - (j + 1) / max(1, m - 1)
+        if closed and j == m - 1:
+            v1 = -1 / 128  # Return to the first ring in the collar or strap lining.
         for i in range(n):
             h = (i + 1) % n
             faces.append((a + i, a + h, b + h, b + i))
@@ -338,9 +349,15 @@ def ball(part, p, r, cell, wt, n=10, m=6, q=None, planar=False, **kw):
     loft(part, rings, cell, wt, **kw)
     if planar:                                              # front projection, used for the eyes
         u0, v0, u1, v1 = RECT[cell]
+        def eye_uv(v):
+            # Leave the iris at its original texels. A shallow perspective on
+            # the caps and rear separates points sharing the same front view.
+            x, y, z = ((v[k] - p[k]) / r[k] for k in range(3))
+            scale = .48 / (1 + .04 * y) if y > 0 or abs(z) > .95 else .48
+            return lerp(u0, u1, .5 + scale * x), lerp(v0, v1, .5 + scale * z)
+
         for k in range(start, len(FACES)):
-            FACE_UV[k] = [(lerp(u0, u1, .5 + .48 * (VERTS[i].x - p[0]) / r[0]),
-                           lerp(v0, v1, .5 + .48 * (VERTS[i].z - p[2]) / r[2])) for i in FACES[k]]
+            FACE_UV[k] = [eye_uv(VERTS[i]) for i in FACES[k]]
 
 
 def slab(part, p, q, w, d, h, cell, wt, bevel=2., corner=0.):
@@ -399,7 +416,11 @@ def panel(part, f, nu, nv, cell, wt, off=4., back=-3., smooth=True, wind=None):
         faces.append((loop[h], loop[k], base + k, base + h))
     out = f(.5, .5, 10.) - f(.5, .5, 0.)
     weights = wt if isinstance(wt, str) else [wt(p, u, v) for p, (u, v) in zip(co, uv)]
-    add(part, co, faces, [[uv[i] for i in q] for q in faces], cell, weights, smooth, out,
+    # Unfold only the underside. Keep the front stitching, rig weights and
+    # WindFur inputs tied to the unmodified construction grid.
+    rim = 1 / 128
+    tex = grid + [((1 + 2 * rim) * u - rim, (1 + 2 * rim) * v - rim) for u, v in uv[base:]]
+    add(part, co, faces, [[tex[i] for i in q] for q in faces], cell, weights, smooth, out,
         [wind(u, v) for u, v in uv] if wind else 0.)
 
 
@@ -1236,6 +1257,11 @@ def make_objects():
     body.modifiers.new("Rig", "ARMATURE").object = rig
     me.calc_loop_triangles()
     triangles = len(me.loop_triangles)
+    atlas_uv = me.uv_layers["UVMap"].data
+    for tri in me.loop_triangles:
+        (u, v), (x, y), (a, b) = [atlas_uv[i].uv for i in tri.loops]
+        if not abs((x - u) * (b - v) - (y - v) * (a - u)) > 2e-12:
+            raise ValueError(f"Collapsed atlas UV on triangle {tri.index} of {PART[tri.polygon_index]}")
     print("GEOMETRY", len(VERTS), "vertices", triangles, "triangles", len(BONES), "bones", flush=True)
     if triangles > BUDGET:
         raise RuntimeError(f"{triangles} triangles exceed the budget of {BUDGET}")

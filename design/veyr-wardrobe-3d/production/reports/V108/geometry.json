@@ -2,12 +2,17 @@
   "id": "V108",
   "stage": "geometry",
   "passed": true,
-  "asset_sha256": "d4be1354a255d894277d82410b965d3d4c137bf95fa3335b87186521ef9c908e",
+  "asset_sha256": "ade488ddd6d578c43c29f7fbf481e3341d60975fcc2ff0b4614b25e532f83eea",
   "evidence": {
     "triangles": 15411,
     "materials": 1,
     "bytes": 4249048,
-    "uv": "All primitives have normals and finite TEXCOORD_0 in the unit square.",
-    "scope": "Close model. The 40 m and 120 m reductions are not included."
+    "uv": "All 15,411 triangles have finite, nonzero TEXCOORD_0 area within the unit square. UVs reuse atlas swatches. TEXCOORD_1 carries the wind and fur mask.",
+    "scope": "Close model. The 40 m and 120 m reductions are not included.",
+    "minimum_uv_area": 6.433843644515491e-07,
+    "collapsed_uv_triangles": 0,
+    "uv_vertices_changed": 615,
+    "previous_sha256": "d4be1354a255d894277d82410b965d3d4c137bf95fa3335b87186521ef9c908e",
+    "comparison": "The GLB is byte-identical outside the primary UV buffer with the same indices, positions, normals, textures, secondary UVs, rig, weights and animation."
   }
 }
