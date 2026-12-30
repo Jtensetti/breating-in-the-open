@@ -297,6 +297,7 @@ def main():
                '[Elven seasonal studies](elf-summer.md) · '
                '[Seed keepers in motion](horn-seeds-motion.md) · '
                '[Hornfolk seed keepers](horn-seeds.md) · '
+               '[Coils below the pack, ribbons and pearls](knyt-interim-motion.md) · '
                '[Knytling interim studies](knyt-interim.md) · '
                '[Shadowfolk interim studies](shadow-interim.md) · '
                '[Hornfolk shift workers](horn-shift.md) · '

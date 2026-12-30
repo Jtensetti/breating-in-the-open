@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "S202",
+    "errors": [],
+    "warnings": [],
+    "joints": 59,
+    "weighted_joints": 49,
+    "meshes": 40,
+    "vertices": 17901,
+    "clips": {
+      "action_S202_reach_below_ribbons": {
+        "seconds": 2.133,
+        "deform_m": 0.2739,
+        "shift_m": 0.2787
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0656,
+        "shift_m": 0.0816
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.1946,
+        "shift_m": 0.2341
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.166,
+        "shift_m": 0.496,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1393,
+        "shift_m": 0.1435
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/S202.png": "517b7bca9a5d0e6bf500acfce75dcd1abf946b1ed8fb8dba5cd87fb573221bba",
+    "production/poses/S202.json": "06009f36bf7e853bf69d7377ceb1493d9a67fdad5981e317017a04a18ff87f88",
+    "rigged/S202.glb": "bdb27bef4cae18f5248694a7e658fd789dd55e9e1ac82ba7754b3ae0338c255a"
+  },
+  "godot": "S202.glb  59 bones  40 meshes  action_S202_reach_below_ribbons 132°, idle-loop 9° loop, run-loop 38° loop, turn 90°, walk-loop 22° loop"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "S202",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "bdb27bef4cae18f5248694a7e658fd789dd55e9e1ac82ba7754b3ae0338c255a",
+  "evidence": {
+    "smoke": "S202.glb  59 bones  40 meshes  action_S202_reach_below_ribbons 132°, idle-loop 9° loop, run-loop 38° loop, turn 90°, walk-loop 22° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/S202.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

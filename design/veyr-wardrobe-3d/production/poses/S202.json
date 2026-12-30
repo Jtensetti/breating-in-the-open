@@ -1,0 +1,158 @@
+{
+  "idle-loop": {
+    "last_frame": 72,
+    "render_frame": 18,
+    "lowest_sole_m": [
+      0.0485,
+      0.0485
+    ],
+    "crossings": {
+      "Grasping tail / ribbon": [],
+      "Grasping tail / coat point": [],
+      "Grasping tail / Belt": [],
+      "ribbon / hand": [],
+      "ribbon / sleeve": [],
+      "hand / coat point": [],
+      "Left shoe / Right shoe": [],
+      "Left drop 0 / Left drop 1": [],
+      "Left drop 1 / Left drop 2": [],
+      "Right drop 0 / Right drop 1": [],
+      "Right drop 1 / Right drop 2": [],
+      "drop 2 / eye": [],
+      "drop 2 / sleeve": []
+    }
+  },
+  "walk-loop": {
+    "last_frame": 30,
+    "render_frame": 15,
+    "lowest_sole_m": [
+      0.0485,
+      0.0485
+    ],
+    "crossings": {
+      "Grasping tail / ribbon": [],
+      "Grasping tail / coat point": [],
+      "Grasping tail / Belt": [],
+      "ribbon / hand": [],
+      "ribbon / sleeve": [],
+      "hand / coat point": [],
+      "Left shoe / Right shoe": [],
+      "Left drop 0 / Left drop 1": [],
+      "Left drop 1 / Left drop 2": [],
+      "Right drop 0 / Right drop 1": [],
+      "Right drop 1 / Right drop 2": [],
+      "drop 2 / eye": [],
+      "drop 2 / sleeve": []
+    }
+  },
+  "run-loop": {
+    "last_frame": 20,
+    "render_frame": 7,
+    "lowest_sole_m": [
+      0.0485,
+      0.0492
+    ],
+    "crossings": {
+      "Grasping tail / ribbon": [],
+      "Grasping tail / coat point": [],
+      "Grasping tail / Belt": [],
+      "ribbon / hand": [],
+      "ribbon / sleeve": [],
+      "hand / coat point": [],
+      "Left shoe / Right shoe": [],
+      "Left drop 0 / Left drop 1": [],
+      "Left drop 1 / Left drop 2": [],
+      "Right drop 0 / Right drop 1": [],
+      "Right drop 1 / Right drop 2": [],
+      "drop 2 / eye": [],
+      "drop 2 / sleeve": []
+    }
+  },
+  "turn": {
+    "last_frame": 36,
+    "render_frame": 15,
+    "lowest_sole_m": [
+      0.0485,
+      0.0485
+    ],
+    "crossings": {
+      "Grasping tail / ribbon": [],
+      "Grasping tail / coat point": [],
+      "Grasping tail / Belt": [],
+      "ribbon / hand": [],
+      "ribbon / sleeve": [],
+      "hand / coat point": [],
+      "Left shoe / Right shoe": [],
+      "Left drop 0 / Left drop 1": [],
+      "Left drop 1 / Left drop 2": [],
+      "Right drop 0 / Right drop 1": [],
+      "Right drop 1 / Right drop 2": [],
+      "drop 2 / eye": [],
+      "drop 2 / sleeve": []
+    }
+  },
+  "action_S202_reach_below_ribbons": {
+    "last_frame": 64,
+    "render_frame": 32,
+    "lowest_sole_m": [
+      0.0485,
+      0.0485
+    ],
+    "crossings": {
+      "Grasping tail / ribbon": [],
+      "Grasping tail / coat point": [],
+      "Grasping tail / Belt": [],
+      "ribbon / hand": [],
+      "ribbon / sleeve": [],
+      "hand / coat point": [],
+      "Left shoe / Right shoe": [],
+      "Left drop 0 / Left drop 1": [],
+      "Left drop 1 / Left drop 2": [],
+      "Right drop 0 / Right drop 1": [],
+      "Right drop 1 / Right drop 2": [],
+      "drop 2 / eye": [],
+      "drop 2 / sleeve": []
+    },
+    "checks": {
+      "frames": 65,
+      "ranges": {
+        "tail_reach_mm": [
+          350.258,
+          553.356
+        ],
+        "ribbon_gap_mm": [
+          102.729,
+          200.341
+        ],
+        "ribbon_clearance_mm": [
+          53.078,
+          118.554
+        ],
+        "pendant0.L_deg": [
+          1.027,
+          15.946
+        ],
+        "pendant1.L_deg": [
+          1.016,
+          15.993
+        ],
+        "pendant2.L_deg": [
+          1.141,
+          16.008
+        ],
+        "pendant0.R_deg": [
+          1.027,
+          15.946
+        ],
+        "pendant1.R_deg": [
+          0.999,
+          15.999
+        ],
+        "pendant2.R_deg": [
+          0.995,
+          15.988
+        ]
+      }
+    }
+  }
+}

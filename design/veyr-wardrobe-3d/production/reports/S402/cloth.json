@@ -1,0 +1,35 @@
+{
+  "id": "S402",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "e853de1866fdb4d0932986ff817d85f701f000b3d8bffd573baaf794827a7630",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/S402.json",
+    "pairs": [
+      "Grasping tail / Rear pearls",
+      "Grasping tail / Front pearls",
+      "Grasping tail / Rear diagonal sash",
+      "Grasping tail / Jacket body",
+      "Grasping tail / Vent bezel",
+      "White plume / Company ship",
+      "White plume / eye",
+      "hand / Jacket body",
+      "hand / Front pearls",
+      "hand / Rear pearls",
+      "Left shoe / Right shoe",
+      "leg / Jacket body",
+      "Company ship / Rear diagonal sash",
+      "Front diagonal sash / Jacket body",
+      "Front diagonal sash / Gold brocade",
+      "Rear diagonal sash / Jacket body",
+      "Rear diagonal sash / Gold brocade",
+      "Front pearls / Jacket body",
+      "Front pearls / Gold brocade",
+      "Rear pearls / Jacket body",
+      "Rear pearls / Gold brocade"
+    ],
+    "notes": "knyt-interim-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

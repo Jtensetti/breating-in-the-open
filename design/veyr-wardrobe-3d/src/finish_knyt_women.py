@@ -16,7 +16,7 @@ from v102 import CONTROL
 
 class Knytw(Knyt):
     """Reuse the spiral skinning, arm twist weights, leg solver and GLB exporter."""
-    def __init__(self,plate):
+    def __init__(self,plate,*,accessories=None,spiral=None):
         self.plate=plate
         self.k=int(plate[1])
         self.verb={1:'regulate',2:'wedding_curl',3:'make_lace',4:'three_steps'}[self.k]
@@ -50,9 +50,10 @@ class Knytw(Knyt):
         bone('neck','chest',(0,0,self.neck+17),(0,0,670+lift))
         bone('head','neck',(0,0,670+lift),(0,0,805+lift))
         bone('Seat','hips',(0,18,hip-51),(0,18,hip-21))
-        self.path=tail_path(self.k)[0]
+        self.path=tail_path(self.k)[0] if spiral is None else spiral
         self.tail_names=[]
         self.tail_steps=[0,2,4,7,10,14,18,22,27,32,36,39]
+        if spiral is not None:self.tail_steps=[0,2,4,7,10,14,18,23,29,35,39]
         for j,(a,b) in enumerate(zip(self.tail_steps,self.tail_steps[1:])):
             key='tail_'+str(j)
             bone(key,self.tail_names[-1] if j else 'hips',self.path[a],self.path[b])
@@ -76,6 +77,7 @@ class Knytw(Knyt):
             bone('foot'+d,'shin'+d,ankle,toe)
             bone('toe'+d,'foot'+d,toe,(toe[0],-79,toe[2]))
             bone('Sole'+d,'foot'+d,(s*self.stance,-24,0),(s*self.stance,-55,0))
+            if accessories:continue
             if self.k==1:
                 bone('case'+d,'thigh'+d,(s*113,-57,380),(s*113,-57,284))
             if self.k==2:
@@ -85,21 +87,23 @@ class Knytw(Knyt):
             if self.k==4:
                 bone('drape'+d,'chest',(s*111,-6,661),(s*171,6,412))
                 bone('train'+d,'drape'+d,(s*171,6,412),(s*184,50,154))
-        if self.k==1:
+        if accessories:
+            accessories(bone)
+        elif self.k==1:
             bone('valve','chest',CONTROL,V(CONTROL)+V((0,-26,0)))
-        if self.k==2:bone('rear','hips',(0,94,452),(0,139,292))
+        if not accessories and self.k==2:bone('rear','hips',(0,94,452),(0,139,292))
         if self.k==3:
             bone('lap','hips',(0,-101,467),(0,-143,323))
             bone('lace','lap',(0,-143,323),(0,-166,211))
             bone('flounce','hips',(0,0,481),(0,-101,439))
-        if self.k==4:
+        if not accessories and self.k==4:
             bone('tassel','hips',(66,112,535),(82,157,466))
             bone('fringe','tassel',(82,157,466),(89,172,349))
             bone('silk','hips',(0,-81,557),(0,-137,335))
             bone('silk_rear','hips',(0,91,557),(0,139,279))
         bpy.ops.object.mode_set(mode='OBJECT')
         self.rest={bone.name:bone.matrix_local.to_quaternion() for bone in arm.bones}
-        for o in self.parts:
+        for o in (() if accessories else self.parts):
             name=o.name
             tr=o.matrix_world.copy()
             inv=tr.inverted()

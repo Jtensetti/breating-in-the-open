@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "S102",
+    "errors": [],
+    "warnings": [],
+    "joints": 47,
+    "weighted_joints": 37,
+    "meshes": 31,
+    "vertices": 16560,
+    "clips": {
+      "action_S102_charge_coil": {
+        "seconds": 2.133,
+        "deform_m": 0.2102,
+        "shift_m": 0.2121
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0258,
+        "shift_m": 0.0322
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.2248,
+        "shift_m": 0.2537
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1583,
+        "shift_m": 0.4924,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1376,
+        "shift_m": 0.1524
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/S102.png": "5b483185e4d0a42baa6eba10e162fd9937f3d795f68b35dddd4064faeebf43db",
+    "production/poses/S102.json": "dceec4f5e229621cdb7816c17c0dcafb55519f30d2263449468bb01ff70d0472",
+    "rigged/S102.glb": "d86b11dc4990e4da681cda2ce6e880548eac61e2ec146bbfcb693686a87dcb2b"
+  },
+  "godot": "S102.glb  47 bones  31 meshes  action_S102_charge_coil 168°, idle-loop 6° loop, run-loop 38° loop, turn 90°, walk-loop 22° loop"
+}
