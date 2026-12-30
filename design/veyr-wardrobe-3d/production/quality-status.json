@@ -35,15 +35,12 @@
   "calibrated_one_chain": 213,
   "close_budget_count": 213,
   "additive_calibrated_count": 213,
-  "distance_pair_count": 16,
+  "distance_pair_count": 19,
   "live_collision_count": 0,
   "crowd_verified_count": 0,
   "pending": {
     "close_over_budget": [],
     "distance_missing_or_unaccepted": [
-      "221",
-      "222",
-      "223",
       "231",
       "232",
       "233",
@@ -1995,7 +1992,44 @@
         ],
         "within_budget": true
       },
-      "distance": {},
+      "distance": {
+        "40m": {
+          "sha256": "59d2e9f8e81c7baff63fce51df0ac9ad73b1db1e25639a725663a403851ddc90",
+          "bytes": 819332,
+          "triangles": 4942,
+          "vertices": 8230,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 48,
+          "clips": [
+            "action_221_saddle_grip",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        },
+        "120m": {
+          "sha256": "33d2bb0edaaf7b1935c44943feba10dbf5bd14f7e8baac0a2f419c5983656b06",
+          "bytes": 343912,
+          "triangles": 893,
+          "vertices": 1182,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 48,
+          "clips": [
+            "action_221_saddle_grip",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        }
+      },
       "one_chain_calibration": {
         "chain": [
           "point.L"
@@ -2038,7 +2072,44 @@
         ],
         "within_budget": true
       },
-      "distance": {},
+      "distance": {
+        "40m": {
+          "sha256": "2678346d921fcd04c23ff0847a359618f5a4d1b647feb119a78dea3877e8e30d",
+          "bytes": 768112,
+          "triangles": 4715,
+          "vertices": 6844,
+          "surfaces": 2,
+          "materials": 2,
+          "joints": 50,
+          "clips": [
+            "action_222_sit",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        },
+        "120m": {
+          "sha256": "86fe886d2312516cc509a8068e3e2c506077af7715e9277ebef2ee0e0c591584",
+          "bytes": 393504,
+          "triangles": 894,
+          "vertices": 1372,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 50,
+          "clips": [
+            "action_222_sit",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        }
+      },
       "one_chain_calibration": {
         "chain": [
           "tail_0",
@@ -2099,7 +2170,44 @@
         ],
         "within_budget": true
       },
-      "distance": {},
+      "distance": {
+        "40m": {
+          "sha256": "9cefaa45e6a81ba0a4f04300bbea54b616dc48838d5c35da908034d502a75f1c",
+          "bytes": 700792,
+          "triangles": 4652,
+          "vertices": 7359,
+          "surfaces": 2,
+          "materials": 2,
+          "joints": 35,
+          "clips": [
+            "action_223_button",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        },
+        "120m": {
+          "sha256": "49ec41130eb21a51b669d29dfbe09eab058f3effb1599f5f98c3c5bf36045e61",
+          "bytes": 287316,
+          "triangles": 898,
+          "vertices": 1275,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 35,
+          "clips": [
+            "action_223_button",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        }
+      },
       "one_chain_calibration": {
         "chain": [
           "tail",

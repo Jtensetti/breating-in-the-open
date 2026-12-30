@@ -1,0 +1,5588 @@
+{
+  "10m": {
+    "sha256": "7085f320b7f780ca8db879067af3d424a5e5cacb5cbfbdfa60a9bd617e764bb8",
+    "max_component_mapping_error_mm": 0,
+    "triangles_by_group": {
+      "tail": 1496,
+      "handL": 776,
+      "handR": 776,
+      "brim": 1396,
+      "bootL": 592,
+      "sleeveR": 674,
+      "breeches": 876,
+      "coat": 2138,
+      "bootR": 592,
+      "poppies": 635,
+      "sleeveL": 674,
+      "buckle": 370
+    },
+    "clips": {
+      "action_221_saddle_grip": {
+        "frames": 65,
+        "floor_mm": [
+          0.0,
+          0.0002
+        ],
+        "contact": {
+          "tail/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 7.2853
+          },
+          "tail/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 16.3495
+          },
+          "tail/handL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 254.4363
+          },
+          "tail/handR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 253.6283
+          },
+          "tail/bootL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 212.7861
+          },
+          "tail/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 212.9494
+          },
+          "handL/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 157.4077
+          },
+          "handR/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 159.277
+          },
+          "handL/buckle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 137.6249
+          },
+          "handR/buckle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 136.3444
+          },
+          "handL/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 82.3794
+          },
+          "handR/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 85.9726
+          },
+          "handL/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 71.2866
+          },
+          "handR/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 70.2232
+          },
+          "bootL/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 90.9942
+          },
+          "brim/sleeveL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 166.0892
+          },
+          "brim/sleeveR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 147.7996
+          }
+        },
+        "control_excursion": [
+          {
+            "frame": 0,
+            "tail_tip_from_start_mm": 0.0,
+            "coat_left_from_start_deg": 0.0,
+            "coat_right_from_start_deg": 0.0
+          },
+          {
+            "frame": 1,
+            "tail_tip_from_start_mm": 1.4266,
+            "coat_left_from_start_deg": 0.181308,
+            "coat_right_from_start_deg": 0.181308
+          },
+          {
+            "frame": 2,
+            "tail_tip_from_start_mm": 2.82694,
+            "coat_left_from_start_deg": 0.375344,
+            "coat_right_from_start_deg": 0.377423
+          },
+          {
+            "frame": 3,
+            "tail_tip_from_start_mm": 4.1935,
+            "coat_left_from_start_deg": 0.571981,
+            "coat_right_from_start_deg": 0.573347
+          },
+          {
+            "frame": 4,
+            "tail_tip_from_start_mm": 5.86203,
+            "coat_left_from_start_deg": 0.896123,
+            "coat_right_from_start_deg": 0.706649
+          },
+          {
+            "frame": 5,
+            "tail_tip_from_start_mm": 8.72148,
+            "coat_left_from_start_deg": 1.593934,
+            "coat_right_from_start_deg": 0.663226
+          },
+          {
+            "frame": 6,
+            "tail_tip_from_start_mm": 13.00174,
+            "coat_left_from_start_deg": 2.639648,
+            "coat_right_from_start_deg": 0.512817
+          },
+          {
+            "frame": 7,
+            "tail_tip_from_start_mm": 18.64658,
+            "coat_left_from_start_deg": 3.990354,
+            "coat_right_from_start_deg": 0.509756
+          },
+          {
+            "frame": 8,
+            "tail_tip_from_start_mm": 25.48606,
+            "coat_left_from_start_deg": 5.598505,
+            "coat_right_from_start_deg": 0.935438
+          },
+          {
+            "frame": 9,
+            "tail_tip_from_start_mm": 33.32707,
+            "coat_left_from_start_deg": 7.413839,
+            "coat_right_from_start_deg": 1.641352
+          },
+          {
+            "frame": 10,
+            "tail_tip_from_start_mm": 41.97643,
+            "coat_left_from_start_deg": 9.384209,
+            "coat_right_from_start_deg": 2.53528
+          },
+          {
+            "frame": 11,
+            "tail_tip_from_start_mm": 51.24432,
+            "coat_left_from_start_deg": 11.455652,
+            "coat_right_from_start_deg": 3.59357
+          },
+          {
+            "frame": 12,
+            "tail_tip_from_start_mm": 60.94641,
+            "coat_left_from_start_deg": 13.57522,
+            "coat_right_from_start_deg": 4.808723
+          },
+          {
+            "frame": 13,
+            "tail_tip_from_start_mm": 70.90475,
+            "coat_left_from_start_deg": 15.690956,
+            "coat_right_from_start_deg": 6.17512
+          },
+          {
+            "frame": 14,
+            "tail_tip_from_start_mm": 80.94983,
+            "coat_left_from_start_deg": 17.75341,
+            "coat_right_from_start_deg": 7.686364
+          },
+          {
+            "frame": 15,
+            "tail_tip_from_start_mm": 90.92118,
+            "coat_left_from_start_deg": 19.716238,
+            "coat_right_from_start_deg": 9.333472
+          },
+          {
+            "frame": 16,
+            "tail_tip_from_start_mm": 100.66889,
+            "coat_left_from_start_deg": 21.537704,
+            "coat_right_from_start_deg": 11.104335
+          },
+          {
+            "frame": 17,
+            "tail_tip_from_start_mm": 110.05359,
+            "coat_left_from_start_deg": 23.180649,
+            "coat_right_from_start_deg": 12.981502
+          },
+          {
+            "frame": 18,
+            "tail_tip_from_start_mm": 118.94676,
+            "coat_left_from_start_deg": 24.613707,
+            "coat_right_from_start_deg": 14.942938
+          },
+          {
+            "frame": 19,
+            "tail_tip_from_start_mm": 127.22922,
+            "coat_left_from_start_deg": 25.811136,
+            "coat_right_from_start_deg": 16.960574
+          },
+          {
+            "frame": 20,
+            "tail_tip_from_start_mm": 134.79069,
+            "coat_left_from_start_deg": 26.753277,
+            "coat_right_from_start_deg": 19.000437
+          },
+          {
+            "frame": 21,
+            "tail_tip_from_start_mm": 141.52746,
+            "coat_left_from_start_deg": 27.426416,
+            "coat_right_from_start_deg": 21.022588
+          },
+          {
+            "frame": 22,
+            "tail_tip_from_start_mm": 147.33966,
+            "coat_left_from_start_deg": 27.822484,
+            "coat_right_from_start_deg": 22.981438
+          },
+          {
+            "frame": 23,
+            "tail_tip_from_start_mm": 152.1286,
+            "coat_left_from_start_deg": 27.93881,
+            "coat_right_from_start_deg": 24.825712
+          },
+          {
+            "frame": 24,
+            "tail_tip_from_start_mm": 155.79305,
+            "coat_left_from_start_deg": 27.777305,
+            "coat_right_from_start_deg": 26.499495
+          },
+          {
+            "frame": 25,
+            "tail_tip_from_start_mm": 158.22517,
+            "coat_left_from_start_deg": 27.343807,
+            "coat_right_from_start_deg": 27.942516
+          },
+          {
+            "frame": 26,
+            "tail_tip_from_start_mm": 159.30522,
+            "coat_left_from_start_deg": 26.646549,
+            "coat_right_from_start_deg": 29.091681
+          },
+          {
+            "frame": 27,
+            "tail_tip_from_start_mm": 159.34862,
+            "coat_left_from_start_deg": 25.77475,
+            "coat_right_from_start_deg": 29.988629
+          },
+          {
+            "frame": 28,
+            "tail_tip_from_start_mm": 159.34862,
+            "coat_left_from_start_deg": 24.924086,
+            "coat_right_from_start_deg": 30.849956
+          },
+          {
+            "frame": 29,
+            "tail_tip_from_start_mm": 159.34862,
+            "coat_left_from_start_deg": 24.110641,
+            "coat_right_from_start_deg": 31.677174
+          },
+          {
+            "frame": 30,
+            "tail_tip_from_start_mm": 159.34862,
+            "coat_left_from_start_deg": 23.342084,
+            "coat_right_from_start_deg": 32.462165
+          },
+          {
+            "frame": 31,
+            "tail_tip_from_start_mm": 159.34862,
+            "coat_left_from_start_deg": 22.625639,
+            "coat_right_from_start_deg": 33.197055
+          },
+          {
+            "frame": 32,
+            "tail_tip_from_start_mm": 159.34862,
+            "coat_left_from_start_deg": 21.967949,
+            "coat_right_from_start_deg": 33.874497
+          },
+          {
+            "frame": 33,
+            "tail_tip_from_start_mm": 159.34862,
+            "coat_left_from_start_deg": 21.374939,
+            "coat_right_from_start_deg": 34.487859
+          },
+          {
+            "frame": 34,
+            "tail_tip_from_start_mm": 159.34862,
+            "coat_left_from_start_deg": 20.851774,
+            "coat_right_from_start_deg": 35.030975
+          },
+          {
+            "frame": 35,
+            "tail_tip_from_start_mm": 159.34862,
+            "coat_left_from_start_deg": 20.403059,
+            "coat_right_from_start_deg": 35.498501
+          },
+          {
+            "frame": 36,
+            "tail_tip_from_start_mm": 159.34862,
+            "coat_left_from_start_deg": 20.032557,
+            "coat_right_from_start_deg": 35.885787
+          },
+          {
+            "frame": 37,
+            "tail_tip_from_start_mm": 159.34862,
+            "coat_left_from_start_deg": 19.743307,
+            "coat_right_from_start_deg": 36.188914
+          },
+          {
+            "frame": 38,
+            "tail_tip_from_start_mm": 159.34862,
+            "coat_left_from_start_deg": 19.537589,
+            "coat_right_from_start_deg": 36.40497
+          },
+          {
+            "frame": 39,
+            "tail_tip_from_start_mm": 159.34864,
+            "coat_left_from_start_deg": 19.417019,
+            "coat_right_from_start_deg": 36.531817
+          },
+          {
+            "frame": 40,
+            "tail_tip_from_start_mm": 158.55058,
+            "coat_left_from_start_deg": 19.278252,
+            "coat_right_from_start_deg": 36.37323
+          },
+          {
+            "frame": 41,
+            "tail_tip_from_start_mm": 156.09221,
+            "coat_left_from_start_deg": 19.008505,
+            "coat_right_from_start_deg": 35.730953
+          },
+          {
+            "frame": 42,
+            "tail_tip_from_start_mm": 152.08407,
+            "coat_left_from_start_deg": 18.617596,
+            "coat_right_from_start_deg": 34.654809
+          },
+          {
+            "frame": 43,
+            "tail_tip_from_start_mm": 146.64446,
+            "coat_left_from_start_deg": 18.111676,
+            "coat_right_from_start_deg": 33.199207
+          },
+          {
+            "frame": 44,
+            "tail_tip_from_start_mm": 139.9029,
+            "coat_left_from_start_deg": 17.493962,
+            "coat_right_from_start_deg": 31.421507
+          },
+          {
+            "frame": 45,
+            "tail_tip_from_start_mm": 132.00432,
+            "coat_left_from_start_deg": 16.76605,
+            "coat_right_from_start_deg": 29.380912
+          },
+          {
+            "frame": 46,
+            "tail_tip_from_start_mm": 123.11023,
+            "coat_left_from_start_deg": 15.928694,
+            "coat_right_from_start_deg": 27.137264
+          },
+          {
+            "frame": 47,
+            "tail_tip_from_start_mm": 113.3989,
+            "coat_left_from_start_deg": 14.983487,
+            "coat_right_from_start_deg": 24.749622
+          },
+          {
+            "frame": 48,
+            "tail_tip_from_start_mm": 103.06244,
+            "coat_left_from_start_deg": 13.933326,
+            "coat_right_from_start_deg": 22.275298
+          },
+          {
+            "frame": 49,
+            "tail_tip_from_start_mm": 92.3038,
+            "coat_left_from_start_deg": 12.783816,
+            "coat_right_from_start_deg": 19.768669
+          },
+          {
+            "frame": 50,
+            "tail_tip_from_start_mm": 81.33127,
+            "coat_left_from_start_deg": 11.544142,
+            "coat_right_from_start_deg": 17.280358
+          },
+          {
+            "frame": 51,
+            "tail_tip_from_start_mm": 70.35403,
+            "coat_left_from_start_deg": 10.22809,
+            "coat_right_from_start_deg": 14.856546
+          },
+          {
+            "frame": 52,
+            "tail_tip_from_start_mm": 59.5784,
+            "coat_left_from_start_deg": 8.853821,
+            "coat_right_from_start_deg": 12.538269
+          },
+          {
+            "frame": 53,
+            "tail_tip_from_start_mm": 49.20599,
+            "coat_left_from_start_deg": 7.44536,
+            "coat_right_from_start_deg": 10.36094
+          },
+          {
+            "frame": 54,
+            "tail_tip_from_start_mm": 39.43341,
+            "coat_left_from_start_deg": 6.032072,
+            "coat_right_from_start_deg": 8.354685
+          },
+          {
+            "frame": 55,
+            "tail_tip_from_start_mm": 30.45646,
+            "coat_left_from_start_deg": 4.64879,
+            "coat_right_from_start_deg": 6.543553
+          },
+          {
+            "frame": 56,
+            "tail_tip_from_start_mm": 22.47748,
+            "coat_left_from_start_deg": 3.336479,
+            "coat_right_from_start_deg": 4.946761
+          },
+          {
+            "frame": 57,
+            "tail_tip_from_start_mm": 15.72148,
+            "coat_left_from_start_deg": 2.14055,
+            "coat_right_from_start_deg": 3.578289
+          },
+          {
+            "frame": 58,
+            "tail_tip_from_start_mm": 10.46129,
+            "coat_left_from_start_deg": 1.113453,
+            "coat_right_from_start_deg": 2.448266
+          },
+          {
+            "frame": 59,
+            "tail_tip_from_start_mm": 6.99759,
+            "coat_left_from_start_deg": 0.331022,
+            "coat_right_from_start_deg": 1.562191
+          },
+          {
+            "frame": 60,
+            "tail_tip_from_start_mm": 5.27996,
+            "coat_left_from_start_deg": 0.29342,
+            "coat_right_from_start_deg": 0.925343
+          },
+          {
+            "frame": 61,
+            "tail_tip_from_start_mm": 4.27859,
+            "coat_left_from_start_deg": 0.473125,
+            "coat_right_from_start_deg": 0.536682
+          },
+          {
+            "frame": 62,
+            "tail_tip_from_start_mm": 2.90031,
+            "coat_left_from_start_deg": 0.349426,
+            "coat_right_from_start_deg": 0.351659
+          },
+          {
+            "frame": 63,
+            "tail_tip_from_start_mm": 1.44507,
+            "coat_left_from_start_deg": 0.181308,
+            "coat_right_from_start_deg": 0.176939
+          },
+          {
+            "frame": 64,
+            "tail_tip_from_start_mm": 0.0,
+            "coat_left_from_start_deg": 0.0,
+            "coat_right_from_start_deg": 0.0
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "floor_mm": [
+          0.0,
+          0.0002
+        ],
+        "contact": {
+          "tail/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 6.0073
+          },
+          "tail/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 11.4031
+          },
+          "tail/handL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 250.3802
+          },
+          "tail/handR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 250.3696
+          },
+          "tail/bootL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 206.25
+          },
+          "tail/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 209.6748
+          },
+          "handL/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 153.1112
+          },
+          "handR/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 153.1238
+          },
+          "handL/buckle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 137.352
+          },
+          "handR/buckle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 135.9147
+          },
+          "handL/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 78.2319
+          },
+          "handR/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 78.3945
+          },
+          "handL/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 63.7313
+          },
+          "handR/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 62.9762
+          },
+          "bootL/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 90.9942
+          },
+          "brim/sleeveL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 161.7541
+          },
+          "brim/sleeveR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 164.0169
+          }
+        },
+        "control_excursion": [
+          {
+            "frame": 0,
+            "tail_tip_from_start_mm": 0.0,
+            "coat_left_from_start_deg": 0.0,
+            "coat_right_from_start_deg": 0.0
+          },
+          {
+            "frame": 1,
+            "tail_tip_from_start_mm": 1.26926,
+            "coat_left_from_start_deg": 0.163129,
+            "coat_right_from_start_deg": 0.163129
+          },
+          {
+            "frame": 2,
+            "tail_tip_from_start_mm": 2.51844,
+            "coat_left_from_start_deg": 0.333378,
+            "coat_right_from_start_deg": 0.333378
+          },
+          {
+            "frame": 3,
+            "tail_tip_from_start_mm": 3.74217,
+            "coat_left_from_start_deg": 0.508218,
+            "coat_right_from_start_deg": 0.506676
+          },
+          {
+            "frame": 4,
+            "tail_tip_from_start_mm": 4.93567,
+            "coat_left_from_start_deg": 0.681846,
+            "coat_right_from_start_deg": 0.681846
+          },
+          {
+            "frame": 5,
+            "tail_tip_from_start_mm": 6.09434,
+            "coat_left_from_start_deg": 0.856831,
+            "coat_right_from_start_deg": 0.856831
+          },
+          {
+            "frame": 6,
+            "tail_tip_from_start_mm": 7.21402,
+            "coat_left_from_start_deg": 1.029446,
+            "coat_right_from_start_deg": 1.029446
+          },
+          {
+            "frame": 7,
+            "tail_tip_from_start_mm": 8.29127,
+            "coat_left_from_start_deg": 1.201365,
+            "coat_right_from_start_deg": 1.200714
+          },
+          {
+            "frame": 8,
+            "tail_tip_from_start_mm": 9.32307,
+            "coat_left_from_start_deg": 1.367138,
+            "coat_right_from_start_deg": 1.367138
+          },
+          {
+            "frame": 9,
+            "tail_tip_from_start_mm": 10.30696,
+            "coat_left_from_start_deg": 1.529789,
+            "coat_right_from_start_deg": 1.5303
+          },
+          {
+            "frame": 10,
+            "tail_tip_from_start_mm": 11.24101,
+            "coat_left_from_start_deg": 1.685582,
+            "coat_right_from_start_deg": 1.685582
+          },
+          {
+            "frame": 11,
+            "tail_tip_from_start_mm": 12.12387,
+            "coat_left_from_start_deg": 1.833705,
+            "coat_right_from_start_deg": 1.833278
+          },
+          {
+            "frame": 12,
+            "tail_tip_from_start_mm": 12.955,
+            "coat_left_from_start_deg": 1.973108,
+            "coat_right_from_start_deg": 1.972712
+          },
+          {
+            "frame": 13,
+            "tail_tip_from_start_mm": 13.73429,
+            "coat_left_from_start_deg": 2.102549,
+            "coat_right_from_start_deg": 2.102921
+          },
+          {
+            "frame": 14,
+            "tail_tip_from_start_mm": 14.46206,
+            "coat_left_from_start_deg": 2.222359,
+            "coat_right_from_start_deg": 2.222007
+          },
+          {
+            "frame": 15,
+            "tail_tip_from_start_mm": 15.13962,
+            "coat_left_from_start_deg": 2.330329,
+            "coat_right_from_start_deg": 2.329994
+          },
+          {
+            "frame": 16,
+            "tail_tip_from_start_mm": 15.76858,
+            "coat_left_from_start_deg": 2.425138,
+            "coat_right_from_start_deg": 2.425138
+          },
+          {
+            "frame": 17,
+            "tail_tip_from_start_mm": 16.35072,
+            "coat_left_from_start_deg": 2.507652,
+            "coat_right_from_start_deg": 2.50734
+          },
+          {
+            "frame": 18,
+            "tail_tip_from_start_mm": 16.88888,
+            "coat_left_from_start_deg": 2.57632,
+            "coat_right_from_start_deg": 2.57632
+          },
+          {
+            "frame": 19,
+            "tail_tip_from_start_mm": 17.38581,
+            "coat_left_from_start_deg": 2.63044,
+            "coat_right_from_start_deg": 2.63044
+          },
+          {
+            "frame": 20,
+            "tail_tip_from_start_mm": 17.84486,
+            "coat_left_from_start_deg": 2.670017,
+            "coat_right_from_start_deg": 2.669724
+          },
+          {
+            "frame": 21,
+            "tail_tip_from_start_mm": 18.26925,
+            "coat_left_from_start_deg": 2.69453,
+            "coat_right_from_start_deg": 2.694821
+          },
+          {
+            "frame": 22,
+            "tail_tip_from_start_mm": 18.6629,
+            "coat_left_from_start_deg": 2.7041,
+            "coat_right_from_start_deg": 2.7041
+          },
+          {
+            "frame": 23,
+            "tail_tip_from_start_mm": 19.02919,
+            "coat_left_from_start_deg": 2.698304,
+            "coat_right_from_start_deg": 2.698304
+          },
+          {
+            "frame": 24,
+            "tail_tip_from_start_mm": 19.37181,
+            "coat_left_from_start_deg": 2.677628,
+            "coat_right_from_start_deg": 2.677336
+          },
+          {
+            "frame": 25,
+            "tail_tip_from_start_mm": 19.69426,
+            "coat_left_from_start_deg": 2.64202,
+            "coat_right_from_start_deg": 2.64202
+          },
+          {
+            "frame": 26,
+            "tail_tip_from_start_mm": 19.99959,
+            "coat_left_from_start_deg": 2.591466,
+            "coat_right_from_start_deg": 2.591164
+          },
+          {
+            "frame": 27,
+            "tail_tip_from_start_mm": 20.29072,
+            "coat_left_from_start_deg": 2.526001,
+            "coat_right_from_start_deg": 2.526001
+          },
+          {
+            "frame": 28,
+            "tail_tip_from_start_mm": 20.57004,
+            "coat_left_from_start_deg": 2.446987,
+            "coat_right_from_start_deg": 2.446987
+          },
+          {
+            "frame": 29,
+            "tail_tip_from_start_mm": 20.83948,
+            "coat_left_from_start_deg": 2.355054,
+            "coat_right_from_start_deg": 2.355054
+          },
+          {
+            "frame": 30,
+            "tail_tip_from_start_mm": 21.1005,
+            "coat_left_from_start_deg": 2.250707,
+            "coat_right_from_start_deg": 2.250359
+          },
+          {
+            "frame": 31,
+            "tail_tip_from_start_mm": 21.35362,
+            "coat_left_from_start_deg": 2.133958,
+            "coat_right_from_start_deg": 2.133591
+          },
+          {
+            "frame": 32,
+            "tail_tip_from_start_mm": 21.59913,
+            "coat_left_from_start_deg": 2.006544,
+            "coat_right_from_start_deg": 2.006154
+          },
+          {
+            "frame": 33,
+            "tail_tip_from_start_mm": 21.83641,
+            "coat_left_from_start_deg": 1.869635,
+            "coat_right_from_start_deg": 1.869635
+          },
+          {
+            "frame": 34,
+            "tail_tip_from_start_mm": 22.06436,
+            "coat_left_from_start_deg": 1.723239,
+            "coat_right_from_start_deg": 1.722784
+          },
+          {
+            "frame": 35,
+            "tail_tip_from_start_mm": 22.28114,
+            "coat_left_from_start_deg": 1.569688,
+            "coat_right_from_start_deg": 1.568691
+          },
+          {
+            "frame": 36,
+            "tail_tip_from_start_mm": 22.48448,
+            "coat_left_from_start_deg": 1.408867,
+            "coat_right_from_start_deg": 1.408311
+          },
+          {
+            "frame": 37,
+            "tail_tip_from_start_mm": 22.67143,
+            "coat_left_from_start_deg": 1.242362,
+            "coat_right_from_start_deg": 1.242992
+          },
+          {
+            "frame": 38,
+            "tail_tip_from_start_mm": 22.83891,
+            "coat_left_from_start_deg": 1.073367,
+            "coat_right_from_start_deg": 1.072637
+          },
+          {
+            "frame": 39,
+            "tail_tip_from_start_mm": 22.98317,
+            "coat_left_from_start_deg": 0.900479,
+            "coat_right_from_start_deg": 0.900479
+          },
+          {
+            "frame": 40,
+            "tail_tip_from_start_mm": 23.10045,
+            "coat_left_from_start_deg": 0.724154,
+            "coat_right_from_start_deg": 0.726312
+          },
+          {
+            "frame": 41,
+            "tail_tip_from_start_mm": 23.18664,
+            "coat_left_from_start_deg": 0.551073,
+            "coat_right_from_start_deg": 0.549651
+          },
+          {
+            "frame": 42,
+            "tail_tip_from_start_mm": 23.23766,
+            "coat_left_from_start_deg": 0.377423,
+            "coat_right_from_start_deg": 0.375344
+          },
+          {
+            "frame": 43,
+            "tail_tip_from_start_mm": 23.24924,
+            "coat_left_from_start_deg": 0.205584,
+            "coat_right_from_start_deg": 0.205584
+          },
+          {
+            "frame": 44,
+            "tail_tip_from_start_mm": 23.21739,
+            "coat_left_from_start_deg": 0.0,
+            "coat_right_from_start_deg": 0.0
+          },
+          {
+            "frame": 45,
+            "tail_tip_from_start_mm": 23.13808,
+            "coat_left_from_start_deg": 0.111906,
+            "coat_right_from_start_deg": 0.118694
+          },
+          {
+            "frame": 46,
+            "tail_tip_from_start_mm": 23.00759,
+            "coat_left_from_start_deg": 0.276953,
+            "coat_right_from_start_deg": 0.274112
+          },
+          {
+            "frame": 47,
+            "tail_tip_from_start_mm": 22.82248,
+            "coat_left_from_start_deg": 0.422435,
+            "coat_right_from_start_deg": 0.422435
+          },
+          {
+            "frame": 48,
+            "tail_tip_from_start_mm": 22.57957,
+            "coat_left_from_start_deg": 0.56232,
+            "coat_right_from_start_deg": 0.56232
+          },
+          {
+            "frame": 49,
+            "tail_tip_from_start_mm": 22.27622,
+            "coat_left_from_start_deg": 0.6921,
+            "coat_right_from_start_deg": 0.6921
+          },
+          {
+            "frame": 50,
+            "tail_tip_from_start_mm": 21.91008,
+            "coat_left_from_start_deg": 0.811801,
+            "coat_right_from_start_deg": 0.812765
+          },
+          {
+            "frame": 51,
+            "tail_tip_from_start_mm": 21.47931,
+            "coat_left_from_start_deg": 0.920253,
+            "coat_right_from_start_deg": 0.920253
+          },
+          {
+            "frame": 52,
+            "tail_tip_from_start_mm": 20.98272,
+            "coat_left_from_start_deg": 1.015668,
+            "coat_right_from_start_deg": 1.015668
+          },
+          {
+            "frame": 53,
+            "tail_tip_from_start_mm": 20.41942,
+            "coat_left_from_start_deg": 1.098592,
+            "coat_right_from_start_deg": 1.098592
+          },
+          {
+            "frame": 54,
+            "tail_tip_from_start_mm": 19.78931,
+            "coat_left_from_start_deg": 1.166325,
+            "coat_right_from_start_deg": 1.166995
+          },
+          {
+            "frame": 55,
+            "tail_tip_from_start_mm": 19.09277,
+            "coat_left_from_start_deg": 1.220754,
+            "coat_right_from_start_deg": 1.221395
+          },
+          {
+            "frame": 56,
+            "tail_tip_from_start_mm": 18.33066,
+            "coat_left_from_start_deg": 1.261121,
+            "coat_right_from_start_deg": 1.2605
+          },
+          {
+            "frame": 57,
+            "tail_tip_from_start_mm": 17.50469,
+            "coat_left_from_start_deg": 1.285707,
+            "coat_right_from_start_deg": 1.285098
+          },
+          {
+            "frame": 58,
+            "tail_tip_from_start_mm": 16.61685,
+            "coat_left_from_start_deg": 1.294201,
+            "coat_right_from_start_deg": 1.294201
+          },
+          {
+            "frame": 59,
+            "tail_tip_from_start_mm": 15.66986,
+            "coat_left_from_start_deg": 1.288747,
+            "coat_right_from_start_deg": 1.288747
+          },
+          {
+            "frame": 60,
+            "tail_tip_from_start_mm": 14.66693,
+            "coat_left_from_start_deg": 1.268547,
+            "coat_right_from_start_deg": 1.26793
+          },
+          {
+            "frame": 61,
+            "tail_tip_from_start_mm": 13.6117,
+            "coat_left_from_start_deg": 1.232241,
+            "coat_right_from_start_deg": 1.232876
+          },
+          {
+            "frame": 62,
+            "tail_tip_from_start_mm": 12.50848,
+            "coat_left_from_start_deg": 1.182321,
+            "coat_right_from_start_deg": 1.182321
+          },
+          {
+            "frame": 63,
+            "tail_tip_from_start_mm": 11.36192,
+            "coat_left_from_start_deg": 1.116261,
+            "coat_right_from_start_deg": 1.116261
+          },
+          {
+            "frame": 64,
+            "tail_tip_from_start_mm": 10.17688,
+            "coat_left_from_start_deg": 1.037775,
+            "coat_right_from_start_deg": 1.038529
+          },
+          {
+            "frame": 65,
+            "tail_tip_from_start_mm": 8.95885,
+            "coat_left_from_start_deg": 0.944596,
+            "coat_right_from_start_deg": 0.945425
+          },
+          {
+            "frame": 66,
+            "tail_tip_from_start_mm": 7.71345,
+            "coat_left_from_start_deg": 0.841159,
+            "coat_right_from_start_deg": 0.841159
+          },
+          {
+            "frame": 67,
+            "tail_tip_from_start_mm": 6.44642,
+            "coat_left_from_start_deg": 0.723072,
+            "coat_right_from_start_deg": 0.724154
+          },
+          {
+            "frame": 68,
+            "tail_tip_from_start_mm": 5.16388,
+            "coat_left_from_start_deg": 0.596103,
+            "coat_right_from_start_deg": 0.596103
+          },
+          {
+            "frame": 69,
+            "tail_tip_from_start_mm": 3.87183,
+            "coat_left_from_start_deg": 0.4597,
+            "coat_right_from_start_deg": 0.457995
+          },
+          {
+            "frame": 70,
+            "tail_tip_from_start_mm": 2.57644,
+            "coat_left_from_start_deg": 0.311533,
+            "coat_right_from_start_deg": 0.311533
+          },
+          {
+            "frame": 71,
+            "tail_tip_from_start_mm": 1.28393,
+            "coat_left_from_start_deg": 0.153233,
+            "coat_right_from_start_deg": 0.153233
+          },
+          {
+            "frame": 72,
+            "tail_tip_from_start_mm": 0.0,
+            "coat_left_from_start_deg": 0.0,
+            "coat_right_from_start_deg": 0.0
+          }
+        ]
+      },
+      "run-loop": {
+        "frames": 21,
+        "floor_mm": [
+          0.0,
+          1.3612
+        ],
+        "contact": {
+          "tail/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 6.1271
+          },
+          "tail/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 11.3981
+          },
+          "tail/handL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 234.6771
+          },
+          "tail/handR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 234.3537
+          },
+          "tail/bootL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 150.4819
+          },
+          "tail/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 144.1547
+          },
+          "handL/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 120.7695
+          },
+          "handR/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 120.7751
+          },
+          "handL/buckle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 132.168
+          },
+          "handR/buckle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 132.6716
+          },
+          "handL/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 54.6814
+          },
+          "handR/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 57.5228
+          },
+          "handL/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 42.6142
+          },
+          "handR/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 43.3853
+          },
+          "bootL/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 101.7199
+          },
+          "brim/sleeveL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 157.2039
+          },
+          "brim/sleeveR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 159.7108
+          }
+        },
+        "control_excursion": [
+          {
+            "frame": 0,
+            "tail_tip_from_start_mm": 0.0,
+            "coat_left_from_start_deg": 0.0,
+            "coat_right_from_start_deg": 0.0
+          },
+          {
+            "frame": 1,
+            "tail_tip_from_start_mm": 4.46212,
+            "coat_left_from_start_deg": 0.611656,
+            "coat_right_from_start_deg": 0.611656
+          },
+          {
+            "frame": 2,
+            "tail_tip_from_start_mm": 8.50138,
+            "coat_left_from_start_deg": 1.234779,
+            "coat_right_from_start_deg": 1.234779
+          },
+          {
+            "frame": 3,
+            "tail_tip_from_start_mm": 11.95136,
+            "coat_left_from_start_deg": 1.804446,
+            "coat_right_from_start_deg": 1.804879
+          },
+          {
+            "frame": 4,
+            "tail_tip_from_start_mm": 14.73911,
+            "coat_left_from_start_deg": 2.266648,
+            "coat_right_from_start_deg": 2.266648
+          },
+          {
+            "frame": 5,
+            "tail_tip_from_start_mm": 16.88881,
+            "coat_left_from_start_deg": 2.57632,
+            "coat_right_from_start_deg": 2.57632
+          },
+          {
+            "frame": 6,
+            "tail_tip_from_start_mm": 18.50895,
+            "coat_left_from_start_deg": 2.701783,
+            "coat_right_from_start_deg": 2.701783
+          },
+          {
+            "frame": 7,
+            "tail_tip_from_start_mm": 19.75649,
+            "coat_left_from_start_deg": 2.633116,
+            "coat_right_from_start_deg": 2.632522
+          },
+          {
+            "frame": 8,
+            "tail_tip_from_start_mm": 20.7863,
+            "coat_left_from_start_deg": 2.374912,
+            "coat_right_from_start_deg": 2.374912
+          },
+          {
+            "frame": 9,
+            "tail_tip_from_start_mm": 21.69506,
+            "coat_left_from_start_deg": 1.952371,
+            "coat_right_from_start_deg": 1.952371
+          },
+          {
+            "frame": 10,
+            "tail_tip_from_start_mm": 22.48447,
+            "coat_left_from_start_deg": 1.408867,
+            "coat_right_from_start_deg": 1.408311
+          },
+          {
+            "frame": 11,
+            "tail_tip_from_start_mm": 23.05705,
+            "coat_left_from_start_deg": 0.795242,
+            "coat_right_from_start_deg": 0.795242
+          },
+          {
+            "frame": 12,
+            "tail_tip_from_start_mm": 23.2465,
+            "coat_left_from_start_deg": 0.167859,
+            "coat_right_from_start_deg": 0.167859
+          },
+          {
+            "frame": 13,
+            "tail_tip_from_start_mm": 22.86405,
+            "coat_left_from_start_deg": 0.393664,
+            "coat_right_from_start_deg": 0.395647
+          },
+          {
+            "frame": 14,
+            "tail_tip_from_start_mm": 21.74564,
+            "coat_left_from_start_deg": 0.856831,
+            "coat_right_from_start_deg": 0.857744
+          },
+          {
+            "frame": 15,
+            "tail_tip_from_start_mm": 19.78935,
+            "coat_left_from_start_deg": 1.166325,
+            "coat_right_from_start_deg": 1.166995
+          },
+          {
+            "frame": 16,
+            "tail_tip_from_start_mm": 16.97929,
+            "coat_left_from_start_deg": 1.292386,
+            "coat_right_from_start_deg": 1.292386
+          },
+          {
+            "frame": 17,
+            "tail_tip_from_start_mm": 13.39486,
+            "coat_left_from_start_deg": 1.223956,
+            "coat_right_from_start_deg": 1.223316
+          },
+          {
+            "frame": 18,
+            "tail_tip_from_start_mm": 9.20497,
+            "coat_left_from_start_deg": 0.965089,
+            "coat_right_from_start_deg": 0.964278
+          },
+          {
+            "frame": 19,
+            "tail_tip_from_start_mm": 4.64783,
+            "coat_left_from_start_deg": 0.543925,
+            "coat_right_from_start_deg": 0.542484
+          },
+          {
+            "frame": 20,
+            "tail_tip_from_start_mm": 0.0,
+            "coat_left_from_start_deg": 0.0,
+            "coat_right_from_start_deg": 0.0
+          }
+        ]
+      },
+      "turn": {
+        "frames": 37,
+        "floor_mm": [
+          0.0,
+          0.0002
+        ],
+        "contact": {
+          "tail/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 6.4743
+          },
+          "tail/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 11.1806
+          },
+          "tail/handL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 249.8282
+          },
+          "tail/handR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 250.8255
+          },
+          "tail/bootL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 161.4301
+          },
+          "tail/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 169.9996
+          },
+          "handL/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 153.1385
+          },
+          "handR/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 153.1511
+          },
+          "handL/buckle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 137.3519
+          },
+          "handR/buckle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 135.9147
+          },
+          "handL/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 67.3609
+          },
+          "handR/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 65.1996
+          },
+          "handL/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 63.7401
+          },
+          "handR/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 62.9856
+          },
+          "bootL/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 23.3518
+          },
+          "brim/sleeveL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 161.7655
+          },
+          "brim/sleeveR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 164.0169
+          }
+        },
+        "control_excursion": [
+          {
+            "frame": 0,
+            "tail_tip_from_start_mm": 0.0,
+            "coat_left_from_start_deg": 0.0,
+            "coat_right_from_start_deg": 0.0
+          },
+          {
+            "frame": 1,
+            "tail_tip_from_start_mm": 2.47497,
+            "coat_left_from_start_deg": 0.333378,
+            "coat_right_from_start_deg": 0.333378
+          },
+          {
+            "frame": 2,
+            "tail_tip_from_start_mm": 4.79511,
+            "coat_left_from_start_deg": 0.680698,
+            "coat_right_from_start_deg": 0.680698
+          },
+          {
+            "frame": 3,
+            "tail_tip_from_start_mm": 6.97726,
+            "coat_left_from_start_deg": 1.029446,
+            "coat_right_from_start_deg": 1.029446
+          },
+          {
+            "frame": 4,
+            "tail_tip_from_start_mm": 9.0502,
+            "coat_left_from_start_deg": 1.367711,
+            "coat_right_from_start_deg": 1.367138
+          },
+          {
+            "frame": 5,
+            "tail_tip_from_start_mm": 11.0525,
+            "coat_left_from_start_deg": 1.685582,
+            "coat_right_from_start_deg": 1.685582
+          },
+          {
+            "frame": 6,
+            "tail_tip_from_start_mm": 13.02884,
+            "coat_left_from_start_deg": 1.972712,
+            "coat_right_from_start_deg": 1.972712
+          },
+          {
+            "frame": 7,
+            "tail_tip_from_start_mm": 15.02268,
+            "coat_left_from_start_deg": 2.222359,
+            "coat_right_from_start_deg": 2.222007
+          },
+          {
+            "frame": 8,
+            "tail_tip_from_start_mm": 17.06856,
+            "coat_left_from_start_deg": 2.425138,
+            "coat_right_from_start_deg": 2.425138
+          },
+          {
+            "frame": 9,
+            "tail_tip_from_start_mm": 19.1842,
+            "coat_left_from_start_deg": 2.57632,
+            "coat_right_from_start_deg": 2.576016
+          },
+          {
+            "frame": 10,
+            "tail_tip_from_start_mm": 21.36667,
+            "coat_left_from_start_deg": 2.670017,
+            "coat_right_from_start_deg": 2.670017
+          },
+          {
+            "frame": 11,
+            "tail_tip_from_start_mm": 23.59079,
+            "coat_left_from_start_deg": 2.7041,
+            "coat_right_from_start_deg": 2.7041
+          },
+          {
+            "frame": 12,
+            "tail_tip_from_start_mm": 25.812,
+            "coat_left_from_start_deg": 2.677628,
+            "coat_right_from_start_deg": 2.677336
+          },
+          {
+            "frame": 13,
+            "tail_tip_from_start_mm": 27.97091,
+            "coat_left_from_start_deg": 2.591466,
+            "coat_right_from_start_deg": 2.591164
+          },
+          {
+            "frame": 14,
+            "tail_tip_from_start_mm": 29.9996,
+            "coat_left_from_start_deg": 2.446987,
+            "coat_right_from_start_deg": 2.446987
+          },
+          {
+            "frame": 15,
+            "tail_tip_from_start_mm": 31.82833,
+            "coat_left_from_start_deg": 2.250359,
+            "coat_right_from_start_deg": 2.250707
+          },
+          {
+            "frame": 16,
+            "tail_tip_from_start_mm": 33.39065,
+            "coat_left_from_start_deg": 2.006934,
+            "coat_right_from_start_deg": 2.006544
+          },
+          {
+            "frame": 17,
+            "tail_tip_from_start_mm": 34.62899,
+            "coat_left_from_start_deg": 1.723693,
+            "coat_right_from_start_deg": 1.723239
+          },
+          {
+            "frame": 18,
+            "tail_tip_from_start_mm": 35.49711,
+            "coat_left_from_start_deg": 1.408311,
+            "coat_right_from_start_deg": 1.408311
+          },
+          {
+            "frame": 19,
+            "tail_tip_from_start_mm": 35.96249,
+            "coat_left_from_start_deg": 1.073367,
+            "coat_right_from_start_deg": 1.072637
+          },
+          {
+            "frame": 20,
+            "tail_tip_from_start_mm": 36.00717,
+            "coat_left_from_start_deg": 0.725234,
+            "coat_right_from_start_deg": 0.726312
+          },
+          {
+            "frame": 21,
+            "tail_tip_from_start_mm": 35.62728,
+            "coat_left_from_start_deg": 0.375344,
+            "coat_right_from_start_deg": 0.375344
+          },
+          {
+            "frame": 22,
+            "tail_tip_from_start_mm": 34.83154,
+            "coat_left_from_start_deg": 0.0,
+            "coat_right_from_start_deg": 0.039565
+          },
+          {
+            "frame": 23,
+            "tail_tip_from_start_mm": 33.63961,
+            "coat_left_from_start_deg": 0.276953,
+            "coat_right_from_start_deg": 0.276953
+          },
+          {
+            "frame": 24,
+            "tail_tip_from_start_mm": 32.07967,
+            "coat_left_from_start_deg": 0.56232,
+            "coat_right_from_start_deg": 0.56232
+          },
+          {
+            "frame": 25,
+            "tail_tip_from_start_mm": 30.18696,
+            "coat_left_from_start_deg": 0.811801,
+            "coat_right_from_start_deg": 0.812765
+          },
+          {
+            "frame": 26,
+            "tail_tip_from_start_mm": 28.00112,
+            "coat_left_from_start_deg": 1.016438,
+            "coat_right_from_start_deg": 1.015668
+          },
+          {
+            "frame": 27,
+            "tail_tip_from_start_mm": 25.56528,
+            "coat_left_from_start_deg": 1.166995,
+            "coat_right_from_start_deg": 1.166995
+          },
+          {
+            "frame": 28,
+            "tail_tip_from_start_mm": 22.92459,
+            "coat_left_from_start_deg": 1.261121,
+            "coat_right_from_start_deg": 1.2605
+          },
+          {
+            "frame": 29,
+            "tail_tip_from_start_mm": 20.12562,
+            "coat_left_from_start_deg": 1.294201,
+            "coat_right_from_start_deg": 1.294201
+          },
+          {
+            "frame": 30,
+            "tail_tip_from_start_mm": 17.21569,
+            "coat_left_from_start_deg": 1.268547,
+            "coat_right_from_start_deg": 1.26793
+          },
+          {
+            "frame": 31,
+            "tail_tip_from_start_mm": 14.24245,
+            "coat_left_from_start_deg": 1.181659,
+            "coat_right_from_start_deg": 1.181659
+          },
+          {
+            "frame": 32,
+            "tail_tip_from_start_mm": 11.25319,
+            "coat_left_from_start_deg": 1.037775,
+            "coat_right_from_start_deg": 1.038529
+          },
+          {
+            "frame": 33,
+            "tail_tip_from_start_mm": 8.29398,
+            "coat_left_from_start_deg": 0.840228,
+            "coat_right_from_start_deg": 0.841159
+          },
+          {
+            "frame": 34,
+            "tail_tip_from_start_mm": 5.40788,
+            "coat_left_from_start_deg": 0.596103,
+            "coat_right_from_start_deg": 0.597414
+          },
+          {
+            "frame": 35,
+            "tail_tip_from_start_mm": 2.63312,
+            "coat_left_from_start_deg": 0.311533,
+            "coat_right_from_start_deg": 0.311533
+          },
+          {
+            "frame": 36,
+            "tail_tip_from_start_mm": 0.0001,
+            "coat_left_from_start_deg": 0.0,
+            "coat_right_from_start_deg": 0.0
+          }
+        ]
+      },
+      "walk-loop": {
+        "frames": 31,
+        "floor_mm": [
+          0.0,
+          0.0002
+        ],
+        "contact": {
+          "tail/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 6.0169
+          },
+          "tail/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 11.398
+          },
+          "tail/handL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 238.1179
+          },
+          "tail/handR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 237.8512
+          },
+          "tail/bootL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 162.8599
+          },
+          "tail/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 174.1614
+          },
+          "handL/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 125.0015
+          },
+          "handR/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 125.0094
+          },
+          "handL/buckle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 135.9103
+          },
+          "handR/buckle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 135.2861
+          },
+          "handL/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 69.5604
+          },
+          "handR/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 63.5212
+          },
+          "handL/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 46.786
+          },
+          "handR/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 46.7759
+          },
+          "bootL/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 96.0254
+          },
+          "brim/sleeveL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 159.0544
+          },
+          "brim/sleeveR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 161.4416
+          }
+        },
+        "control_excursion": [
+          {
+            "frame": 0,
+            "tail_tip_from_start_mm": 0.0,
+            "coat_left_from_start_deg": 0.0,
+            "coat_right_from_start_deg": 0.0
+          },
+          {
+            "frame": 1,
+            "tail_tip_from_start_mm": 3.01117,
+            "coat_left_from_start_deg": 0.401538,
+            "coat_right_from_start_deg": 0.401538
+          },
+          {
+            "frame": 2,
+            "tail_tip_from_start_mm": 5.86551,
+            "coat_left_from_start_deg": 0.822338,
+            "coat_right_from_start_deg": 0.821386
+          },
+          {
+            "frame": 3,
+            "tail_tip_from_start_mm": 8.50136,
+            "coat_left_from_start_deg": 1.234779,
+            "coat_right_from_start_deg": 1.234779
+          },
+          {
+            "frame": 4,
+            "tail_tip_from_start_mm": 10.87337,
+            "coat_left_from_start_deg": 1.624094,
+            "coat_right_from_start_deg": 1.624094
+          },
+          {
+            "frame": 5,
+            "tail_tip_from_start_mm": 12.95494,
+            "coat_left_from_start_deg": 1.973108,
+            "coat_right_from_start_deg": 1.972712
+          },
+          {
+            "frame": 6,
+            "tail_tip_from_start_mm": 14.73909,
+            "coat_left_from_start_deg": 2.266648,
+            "coat_right_from_start_deg": 2.266648
+          },
+          {
+            "frame": 7,
+            "tail_tip_from_start_mm": 16.23787,
+            "coat_left_from_start_deg": 2.491996,
+            "coat_right_from_start_deg": 2.49231
+          },
+          {
+            "frame": 8,
+            "tail_tip_from_start_mm": 17.48045,
+            "coat_left_from_start_deg": 2.639352,
+            "coat_right_from_start_deg": 2.639352
+          },
+          {
+            "frame": 9,
+            "tail_tip_from_start_mm": 18.50896,
+            "coat_left_from_start_deg": 2.701783,
+            "coat_right_from_start_deg": 2.701783
+          },
+          {
+            "frame": 10,
+            "tail_tip_from_start_mm": 19.37178,
+            "coat_left_from_start_deg": 2.677628,
+            "coat_right_from_start_deg": 2.677336
+          },
+          {
+            "frame": 11,
+            "tail_tip_from_start_mm": 20.11749,
+            "coat_left_from_start_deg": 2.566884,
+            "coat_right_from_start_deg": 2.567189
+          },
+          {
+            "frame": 12,
+            "tail_tip_from_start_mm": 20.7863,
+            "coat_left_from_start_deg": 2.374912,
+            "coat_right_from_start_deg": 2.374912
+          },
+          {
+            "frame": 13,
+            "tail_tip_from_start_mm": 21.40334,
+            "coat_left_from_start_deg": 2.109239,
+            "coat_right_from_start_deg": 2.109239
+          },
+          {
+            "frame": 14,
+            "tail_tip_from_start_mm": 21.97439,
+            "coat_left_from_start_deg": 1.782625,
+            "coat_right_from_start_deg": 1.782625
+          },
+          {
+            "frame": 15,
+            "tail_tip_from_start_mm": 22.48449,
+            "coat_left_from_start_deg": 1.408867,
+            "coat_right_from_start_deg": 1.408311
+          },
+          {
+            "frame": 16,
+            "tail_tip_from_start_mm": 22.89957,
+            "coat_left_from_start_deg": 1.003262,
+            "coat_right_from_start_deg": 1.004042
+          },
+          {
+            "frame": 17,
+            "tail_tip_from_start_mm": 23.17209,
+            "coat_left_from_start_deg": 0.585504,
+            "coat_right_from_start_deg": 0.585504
+          },
+          {
+            "frame": 18,
+            "tail_tip_from_start_mm": 23.24651,
+            "coat_left_from_start_deg": 0.167859,
+            "coat_right_from_start_deg": 0.167859
+          },
+          {
+            "frame": 19,
+            "tail_tip_from_start_mm": 23.06619,
+            "coat_left_from_start_deg": 0.216705,
+            "coat_right_from_start_deg": 0.216705
+          },
+          {
+            "frame": 20,
+            "tail_tip_from_start_mm": 22.57957,
+            "coat_left_from_start_deg": 0.56232,
+            "coat_right_from_start_deg": 0.56232
+          },
+          {
+            "frame": 21,
+            "tail_tip_from_start_mm": 21.74564,
+            "coat_left_from_start_deg": 0.856831,
+            "coat_right_from_start_deg": 0.857744
+          },
+          {
+            "frame": 22,
+            "tail_tip_from_start_mm": 20.53744,
+            "coat_left_from_start_deg": 1.082805,
+            "coat_right_from_start_deg": 1.082805
+          },
+          {
+            "frame": 23,
+            "tail_tip_from_start_mm": 18.94558,
+            "coat_left_from_start_deg": 1.229698,
+            "coat_right_from_start_deg": 1.229698
+          },
+          {
+            "frame": 24,
+            "tail_tip_from_start_mm": 16.97929,
+            "coat_left_from_start_deg": 1.292386,
+            "coat_right_from_start_deg": 1.292386
+          },
+          {
+            "frame": 25,
+            "tail_tip_from_start_mm": 14.66697,
+            "coat_left_from_start_deg": 1.268547,
+            "coat_right_from_start_deg": 1.26793
+          },
+          {
+            "frame": 26,
+            "tail_tip_from_start_mm": 12.0548,
+            "coat_left_from_start_deg": 1.158244,
+            "coat_right_from_start_deg": 1.158244
+          },
+          {
+            "frame": 27,
+            "tail_tip_from_start_mm": 9.20497,
+            "coat_left_from_start_deg": 0.965089,
+            "coat_right_from_start_deg": 0.964278
+          },
+          {
+            "frame": 28,
+            "tail_tip_from_start_mm": 6.19095,
+            "coat_left_from_start_deg": 0.698853,
+            "coat_right_from_start_deg": 0.699972
+          },
+          {
+            "frame": 29,
+            "tail_tip_from_start_mm": 3.09464,
+            "coat_left_from_start_deg": 0.37115,
+            "coat_right_from_start_deg": 0.37115
+          },
+          {
+            "frame": 30,
+            "tail_tip_from_start_mm": 0.0,
+            "coat_left_from_start_deg": 0.0,
+            "coat_right_from_start_deg": 0.0
+          }
+        ]
+      }
+    }
+  },
+  "40m": {
+    "sha256": "59d2e9f8e81c7baff63fce51df0ac9ad73b1db1e25639a725663a403851ddc90",
+    "max_component_mapping_error_mm": 0.0002853,
+    "triangles_by_group": {
+      "tail": 320,
+      "handL": 189,
+      "handR": 189,
+      "brim": 288,
+      "bootL": 209,
+      "sleeveR": 271,
+      "breeches": 469,
+      "coat": 408,
+      "bootR": 210,
+      "poppies": 56,
+      "sleeveL": 271,
+      "buckle": 165
+    },
+    "clips": {
+      "action_221_saddle_grip": {
+        "frames": 65,
+        "floor_mm": [
+          0.0499,
+          0.0501
+        ],
+        "contact": {
+          "tail/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 13.1726
+          },
+          "tail/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 40.4754
+          },
+          "tail/handL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 255.4001
+          },
+          "tail/handR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 256.946
+          },
+          "tail/bootL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 215.0003
+          },
+          "tail/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 211.5944
+          },
+          "handL/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 188.573
+          },
+          "handR/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 189.7998
+          },
+          "handL/buckle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 137.0629
+          },
+          "handR/buckle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 139.2409
+          },
+          "handL/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 92.2925
+          },
+          "handR/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 89.2987
+          },
+          "handL/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 75.9209
+          },
+          "handR/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 77.0258
+          },
+          "bootL/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 86.015
+          },
+          "brim/sleeveL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 175.2823
+          },
+          "brim/sleeveR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 153.5449
+          }
+        },
+        "control_excursion": [
+          {
+            "frame": 0,
+            "tail_tip_from_start_mm": 0.0,
+            "coat_left_from_start_deg": 0.0,
+            "coat_right_from_start_deg": 0.0
+          },
+          {
+            "frame": 1,
+            "tail_tip_from_start_mm": 1.42663,
+            "coat_left_from_start_deg": 0.185575,
+            "coat_right_from_start_deg": 0.185575
+          },
+          {
+            "frame": 2,
+            "tail_tip_from_start_mm": 2.82692,
+            "coat_left_from_start_deg": 0.377423,
+            "coat_right_from_start_deg": 0.375344
+          },
+          {
+            "frame": 3,
+            "tail_tip_from_start_mm": 4.19362,
+            "coat_left_from_start_deg": 0.571981,
+            "coat_right_from_start_deg": 0.573347
+          },
+          {
+            "frame": 4,
+            "tail_tip_from_start_mm": 5.86205,
+            "coat_left_from_start_deg": 0.896996,
+            "coat_right_from_start_deg": 0.706649
+          },
+          {
+            "frame": 5,
+            "tail_tip_from_start_mm": 8.72157,
+            "coat_left_from_start_deg": 1.594425,
+            "coat_right_from_start_deg": 0.662045
+          },
+          {
+            "frame": 6,
+            "tail_tip_from_start_mm": 13.00181,
+            "coat_left_from_start_deg": 2.639352,
+            "coat_right_from_start_deg": 0.511289
+          },
+          {
+            "frame": 7,
+            "tail_tip_from_start_mm": 18.64666,
+            "coat_left_from_start_deg": 3.990158,
+            "coat_right_from_start_deg": 0.509756
+          },
+          {
+            "frame": 8,
+            "tail_tip_from_start_mm": 25.48618,
+            "coat_left_from_start_deg": 5.598505,
+            "coat_right_from_start_deg": 0.935438
+          },
+          {
+            "frame": 9,
+            "tail_tip_from_start_mm": 33.32713,
+            "coat_left_from_start_deg": 7.413945,
+            "coat_right_from_start_deg": 1.641352
+          },
+          {
+            "frame": 10,
+            "tail_tip_from_start_mm": 41.97648,
+            "coat_left_from_start_deg": 9.384209,
+            "coat_right_from_start_deg": 2.534972
+          },
+          {
+            "frame": 11,
+            "tail_tip_from_start_mm": 51.24438,
+            "coat_left_from_start_deg": 11.455652,
+            "coat_right_from_start_deg": 3.59357
+          },
+          {
+            "frame": 12,
+            "tail_tip_from_start_mm": 60.94642,
+            "coat_left_from_start_deg": 13.575278,
+            "coat_right_from_start_deg": 4.808723
+          },
+          {
+            "frame": 13,
+            "tail_tip_from_start_mm": 70.90479,
+            "coat_left_from_start_deg": 15.691006,
+            "coat_right_from_start_deg": 6.17512
+          },
+          {
+            "frame": 14,
+            "tail_tip_from_start_mm": 80.9498,
+            "coat_left_from_start_deg": 17.753321,
+            "coat_right_from_start_deg": 7.686467
+          },
+          {
+            "frame": 15,
+            "tail_tip_from_start_mm": 90.9213,
+            "coat_left_from_start_deg": 19.716238,
+            "coat_right_from_start_deg": 9.333556
+          },
+          {
+            "frame": 16,
+            "tail_tip_from_start_mm": 100.66886,
+            "coat_left_from_start_deg": 21.537666,
+            "coat_right_from_start_deg": 11.104335
+          },
+          {
+            "frame": 17,
+            "tail_tip_from_start_mm": 110.0537,
+            "coat_left_from_start_deg": 23.180684,
+            "coat_right_from_start_deg": 12.981563
+          },
+          {
+            "frame": 18,
+            "tail_tip_from_start_mm": 118.9468,
+            "coat_left_from_start_deg": 24.613739,
+            "coat_right_from_start_deg": 14.942885
+          },
+          {
+            "frame": 19,
+            "tail_tip_from_start_mm": 127.22918,
+            "coat_left_from_start_deg": 25.811167,
+            "coat_right_from_start_deg": 16.960574
+          },
+          {
+            "frame": 20,
+            "tail_tip_from_start_mm": 134.79077,
+            "coat_left_from_start_deg": 26.753277,
+            "coat_right_from_start_deg": 19.000396
+          },
+          {
+            "frame": 21,
+            "tail_tip_from_start_mm": 141.52754,
+            "coat_left_from_start_deg": 27.426387,
+            "coat_right_from_start_deg": 21.022624
+          },
+          {
+            "frame": 22,
+            "tail_tip_from_start_mm": 147.33968,
+            "coat_left_from_start_deg": 27.822455,
+            "coat_right_from_start_deg": 22.981473
+          },
+          {
+            "frame": 23,
+            "tail_tip_from_start_mm": 152.12871,
+            "coat_left_from_start_deg": 27.93881,
+            "coat_right_from_start_deg": 24.825743
+          },
+          {
+            "frame": 24,
+            "tail_tip_from_start_mm": 155.79316,
+            "coat_left_from_start_deg": 27.777333,
+            "coat_right_from_start_deg": 26.499437
+          },
+          {
+            "frame": 25,
+            "tail_tip_from_start_mm": 158.22521,
+            "coat_left_from_start_deg": 27.343749,
+            "coat_right_from_start_deg": 27.942545
+          },
+          {
+            "frame": 26,
+            "tail_tip_from_start_mm": 159.30536,
+            "coat_left_from_start_deg": 26.646549,
+            "coat_right_from_start_deg": 29.091627
+          },
+          {
+            "frame": 27,
+            "tail_tip_from_start_mm": 159.34867,
+            "coat_left_from_start_deg": 25.77475,
+            "coat_right_from_start_deg": 29.988605
+          },
+          {
+            "frame": 28,
+            "tail_tip_from_start_mm": 159.34867,
+            "coat_left_from_start_deg": 24.924086,
+            "coat_right_from_start_deg": 30.849905
+          },
+          {
+            "frame": 29,
+            "tail_tip_from_start_mm": 159.34867,
+            "coat_left_from_start_deg": 24.110641,
+            "coat_right_from_start_deg": 31.677198
+          },
+          {
+            "frame": 30,
+            "tail_tip_from_start_mm": 159.34867,
+            "coat_left_from_start_deg": 23.342084,
+            "coat_right_from_start_deg": 32.462141
+          },
+          {
+            "frame": 31,
+            "tail_tip_from_start_mm": 159.34867,
+            "coat_left_from_start_deg": 22.625604,
+            "coat_right_from_start_deg": 33.197055
+          },
+          {
+            "frame": 32,
+            "tail_tip_from_start_mm": 159.34867,
+            "coat_left_from_start_deg": 21.967949,
+            "coat_right_from_start_deg": 33.874545
+          },
+          {
+            "frame": 33,
+            "tail_tip_from_start_mm": 159.34867,
+            "coat_left_from_start_deg": 21.374865,
+            "coat_right_from_start_deg": 34.487879
+          },
+          {
+            "frame": 34,
+            "tail_tip_from_start_mm": 159.34867,
+            "coat_left_from_start_deg": 20.851774,
+            "coat_right_from_start_deg": 35.030975
+          },
+          {
+            "frame": 35,
+            "tail_tip_from_start_mm": 159.34867,
+            "coat_left_from_start_deg": 20.403097,
+            "coat_right_from_start_deg": 35.498501
+          },
+          {
+            "frame": 36,
+            "tail_tip_from_start_mm": 159.34867,
+            "coat_left_from_start_deg": 20.032557,
+            "coat_right_from_start_deg": 35.885742
+          },
+          {
+            "frame": 37,
+            "tail_tip_from_start_mm": 159.34867,
+            "coat_left_from_start_deg": 19.743307,
+            "coat_right_from_start_deg": 36.188914
+          },
+          {
+            "frame": 38,
+            "tail_tip_from_start_mm": 159.34867,
+            "coat_left_from_start_deg": 19.53755,
+            "coat_right_from_start_deg": 36.404949
+          },
+          {
+            "frame": 39,
+            "tail_tip_from_start_mm": 159.34869,
+            "coat_left_from_start_deg": 19.417019,
+            "coat_right_from_start_deg": 36.531772
+          },
+          {
+            "frame": 40,
+            "tail_tip_from_start_mm": 158.55069,
+            "coat_left_from_start_deg": 19.278211,
+            "coat_right_from_start_deg": 36.373254
+          },
+          {
+            "frame": 41,
+            "tail_tip_from_start_mm": 156.09234,
+            "coat_left_from_start_deg": 19.008464,
+            "coat_right_from_start_deg": 35.730977
+          },
+          {
+            "frame": 42,
+            "tail_tip_from_start_mm": 152.0842,
+            "coat_left_from_start_deg": 18.617637,
+            "coat_right_from_start_deg": 34.654857
+          },
+          {
+            "frame": 43,
+            "tail_tip_from_start_mm": 146.64441,
+            "coat_left_from_start_deg": 18.111676,
+            "coat_right_from_start_deg": 33.199207
+          },
+          {
+            "frame": 44,
+            "tail_tip_from_start_mm": 139.90296,
+            "coat_left_from_start_deg": 17.494006,
+            "coat_right_from_start_deg": 31.421455
+          },
+          {
+            "frame": 45,
+            "tail_tip_from_start_mm": 132.00429,
+            "coat_left_from_start_deg": 16.766096,
+            "coat_right_from_start_deg": 29.380912
+          },
+          {
+            "frame": 46,
+            "tail_tip_from_start_mm": 123.11023,
+            "coat_left_from_start_deg": 15.928694,
+            "coat_right_from_start_deg": 27.137235
+          },
+          {
+            "frame": 47,
+            "tail_tip_from_start_mm": 113.39896,
+            "coat_left_from_start_deg": 14.983434,
+            "coat_right_from_start_deg": 24.749592
+          },
+          {
+            "frame": 48,
+            "tail_tip_from_start_mm": 103.06251,
+            "coat_left_from_start_deg": 13.933326,
+            "coat_right_from_start_deg": 22.275263
+          },
+          {
+            "frame": 49,
+            "tail_tip_from_start_mm": 92.30384,
+            "coat_left_from_start_deg": 12.783816,
+            "coat_right_from_start_deg": 19.768669
+          },
+          {
+            "frame": 50,
+            "tail_tip_from_start_mm": 81.33129,
+            "coat_left_from_start_deg": 11.544142,
+            "coat_right_from_start_deg": 17.280312
+          },
+          {
+            "frame": 51,
+            "tail_tip_from_start_mm": 70.35403,
+            "coat_left_from_start_deg": 10.228167,
+            "coat_right_from_start_deg": 14.856546
+          },
+          {
+            "frame": 52,
+            "tail_tip_from_start_mm": 59.57849,
+            "coat_left_from_start_deg": 8.853821,
+            "coat_right_from_start_deg": 12.538206
+          },
+          {
+            "frame": 53,
+            "tail_tip_from_start_mm": 49.20608,
+            "coat_left_from_start_deg": 7.44536,
+            "coat_right_from_start_deg": 10.361015
+          },
+          {
+            "frame": 54,
+            "tail_tip_from_start_mm": 39.43346,
+            "coat_left_from_start_deg": 6.031813,
+            "coat_right_from_start_deg": 8.354591
+          },
+          {
+            "frame": 55,
+            "tail_tip_from_start_mm": 30.45649,
+            "coat_left_from_start_deg": 4.648453,
+            "coat_right_from_start_deg": 6.543672
+          },
+          {
+            "frame": 56,
+            "tail_tip_from_start_mm": 22.47752,
+            "coat_left_from_start_deg": 3.336244,
+            "coat_right_from_start_deg": 4.946919
+          },
+          {
+            "frame": 57,
+            "tail_tip_from_start_mm": 15.72151,
+            "coat_left_from_start_deg": 2.14055,
+            "coat_right_from_start_deg": 3.578508
+          },
+          {
+            "frame": 58,
+            "tail_tip_from_start_mm": 10.46131,
+            "coat_left_from_start_deg": 1.114156,
+            "coat_right_from_start_deg": 2.447946
+          },
+          {
+            "frame": 59,
+            "tail_tip_from_start_mm": 6.99759,
+            "coat_left_from_start_deg": 0.328649,
+            "coat_right_from_start_deg": 1.562692
+          },
+          {
+            "frame": 60,
+            "tail_tip_from_start_mm": 5.27992,
+            "coat_left_from_start_deg": 0.29342,
+            "coat_right_from_start_deg": 0.924496
+          },
+          {
+            "frame": 61,
+            "tail_tip_from_start_mm": 4.27865,
+            "coat_left_from_start_deg": 0.474777,
+            "coat_right_from_start_deg": 0.535222
+          },
+          {
+            "frame": 62,
+            "tail_tip_from_start_mm": 2.90032,
+            "coat_left_from_start_deg": 0.351659,
+            "coat_right_from_start_deg": 0.351659
+          },
+          {
+            "frame": 63,
+            "tail_tip_from_start_mm": 1.44497,
+            "coat_left_from_start_deg": 0.181308,
+            "coat_right_from_start_deg": 0.181308
+          },
+          {
+            "frame": 64,
+            "tail_tip_from_start_mm": 0.0,
+            "coat_left_from_start_deg": 0.0,
+            "coat_right_from_start_deg": 0.0
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "floor_mm": [
+          0.0499,
+          0.0501
+        ],
+        "contact": {
+          "tail/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 9.7352
+          },
+          "tail/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 36.8725
+          },
+          "tail/handL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 251.7218
+          },
+          "tail/handR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 253.9054
+          },
+          "tail/bootL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 208.0613
+          },
+          "tail/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 208.4982
+          },
+          "handL/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 183.6828
+          },
+          "handR/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 183.8826
+          },
+          "handL/buckle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 136.6643
+          },
+          "handR/buckle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 138.7039
+          },
+          "handL/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 87.6804
+          },
+          "handR/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 81.9652
+          },
+          "handL/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 72.7626
+          },
+          "handR/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 73.0348
+          },
+          "bootL/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 86.015
+          },
+          "brim/sleeveL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 171.506
+          },
+          "brim/sleeveR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 169.4786
+          }
+        },
+        "control_excursion": [
+          {
+            "frame": 0,
+            "tail_tip_from_start_mm": 0.0,
+            "coat_left_from_start_deg": 0.0,
+            "coat_right_from_start_deg": 0.0
+          },
+          {
+            "frame": 1,
+            "tail_tip_from_start_mm": 1.26934,
+            "coat_left_from_start_deg": 0.163129,
+            "coat_right_from_start_deg": 0.167859
+          },
+          {
+            "frame": 2,
+            "tail_tip_from_start_mm": 2.5185,
+            "coat_left_from_start_deg": 0.333378,
+            "coat_right_from_start_deg": 0.333378
+          },
+          {
+            "frame": 3,
+            "tail_tip_from_start_mm": 3.74221,
+            "coat_left_from_start_deg": 0.506676,
+            "coat_right_from_start_deg": 0.508218
+          },
+          {
+            "frame": 4,
+            "tail_tip_from_start_mm": 4.93576,
+            "coat_left_from_start_deg": 0.680698,
+            "coat_right_from_start_deg": 0.681846
+          },
+          {
+            "frame": 5,
+            "tail_tip_from_start_mm": 6.09435,
+            "coat_left_from_start_deg": 0.855917,
+            "coat_right_from_start_deg": 0.856831
+          },
+          {
+            "frame": 6,
+            "tail_tip_from_start_mm": 7.2141,
+            "coat_left_from_start_deg": 1.029446,
+            "coat_right_from_start_deg": 1.030206
+          },
+          {
+            "frame": 7,
+            "tail_tip_from_start_mm": 8.29137,
+            "coat_left_from_start_deg": 1.200714,
+            "coat_right_from_start_deg": 1.200714
+          },
+          {
+            "frame": 8,
+            "tail_tip_from_start_mm": 9.32318,
+            "coat_left_from_start_deg": 1.367138,
+            "coat_right_from_start_deg": 1.367711
+          },
+          {
+            "frame": 9,
+            "tail_tip_from_start_mm": 10.30704,
+            "coat_left_from_start_deg": 1.529277,
+            "coat_right_from_start_deg": 1.5303
+          },
+          {
+            "frame": 10,
+            "tail_tip_from_start_mm": 11.24099,
+            "coat_left_from_start_deg": 1.685582,
+            "coat_right_from_start_deg": 1.685118
+          },
+          {
+            "frame": 11,
+            "tail_tip_from_start_mm": 12.12397,
+            "coat_left_from_start_deg": 1.833278,
+            "coat_right_from_start_deg": 1.833278
+          },
+          {
+            "frame": 12,
+            "tail_tip_from_start_mm": 12.95511,
+            "coat_left_from_start_deg": 1.972712,
+            "coat_right_from_start_deg": 1.973108
+          },
+          {
+            "frame": 13,
+            "tail_tip_from_start_mm": 13.73434,
+            "coat_left_from_start_deg": 2.102921,
+            "coat_right_from_start_deg": 2.102549
+          },
+          {
+            "frame": 14,
+            "tail_tip_from_start_mm": 14.46217,
+            "coat_left_from_start_deg": 2.222359,
+            "coat_right_from_start_deg": 2.222007
+          },
+          {
+            "frame": 15,
+            "tail_tip_from_start_mm": 15.13975,
+            "coat_left_from_start_deg": 2.329994,
+            "coat_right_from_start_deg": 2.330329
+          },
+          {
+            "frame": 16,
+            "tail_tip_from_start_mm": 15.76866,
+            "coat_left_from_start_deg": 2.42546,
+            "coat_right_from_start_deg": 2.42546
+          },
+          {
+            "frame": 17,
+            "tail_tip_from_start_mm": 16.35087,
+            "coat_left_from_start_deg": 2.507652,
+            "coat_right_from_start_deg": 2.507964
+          },
+          {
+            "frame": 18,
+            "tail_tip_from_start_mm": 16.8889,
+            "coat_left_from_start_deg": 2.57632,
+            "coat_right_from_start_deg": 2.576016
+          },
+          {
+            "frame": 19,
+            "tail_tip_from_start_mm": 17.38592,
+            "coat_left_from_start_deg": 2.63044,
+            "coat_right_from_start_deg": 2.630142
+          },
+          {
+            "frame": 20,
+            "tail_tip_from_start_mm": 17.84497,
+            "coat_left_from_start_deg": 2.670017,
+            "coat_right_from_start_deg": 2.67031
+          },
+          {
+            "frame": 21,
+            "tail_tip_from_start_mm": 18.26939,
+            "coat_left_from_start_deg": 2.694821,
+            "coat_right_from_start_deg": 2.69453
+          },
+          {
+            "frame": 22,
+            "tail_tip_from_start_mm": 18.66299,
+            "coat_left_from_start_deg": 2.7041,
+            "coat_right_from_start_deg": 2.70381
+          },
+          {
+            "frame": 23,
+            "tail_tip_from_start_mm": 19.02921,
+            "coat_left_from_start_deg": 2.698594,
+            "coat_right_from_start_deg": 2.698594
+          },
+          {
+            "frame": 24,
+            "tail_tip_from_start_mm": 19.37189,
+            "coat_left_from_start_deg": 2.677336,
+            "coat_right_from_start_deg": 2.677628
+          },
+          {
+            "frame": 25,
+            "tail_tip_from_start_mm": 19.69432,
+            "coat_left_from_start_deg": 2.64202,
+            "coat_right_from_start_deg": 2.641427
+          },
+          {
+            "frame": 26,
+            "tail_tip_from_start_mm": 19.99962,
+            "coat_left_from_start_deg": 2.591164,
+            "coat_right_from_start_deg": 2.591466
+          },
+          {
+            "frame": 27,
+            "tail_tip_from_start_mm": 20.29079,
+            "coat_left_from_start_deg": 2.526311,
+            "coat_right_from_start_deg": 2.526001
+          },
+          {
+            "frame": 28,
+            "tail_tip_from_start_mm": 20.57008,
+            "coat_left_from_start_deg": 2.447307,
+            "coat_right_from_start_deg": 2.447307
+          },
+          {
+            "frame": 29,
+            "tail_tip_from_start_mm": 20.83951,
+            "coat_left_from_start_deg": 2.354722,
+            "coat_right_from_start_deg": 2.355386
+          },
+          {
+            "frame": 30,
+            "tail_tip_from_start_mm": 21.10054,
+            "coat_left_from_start_deg": 2.250707,
+            "coat_right_from_start_deg": 2.250011
+          },
+          {
+            "frame": 31,
+            "tail_tip_from_start_mm": 21.35369,
+            "coat_left_from_start_deg": 2.133958,
+            "coat_right_from_start_deg": 2.133958
+          },
+          {
+            "frame": 32,
+            "tail_tip_from_start_mm": 21.59921,
+            "coat_left_from_start_deg": 2.006934,
+            "coat_right_from_start_deg": 2.006154
+          },
+          {
+            "frame": 33,
+            "tail_tip_from_start_mm": 21.83648,
+            "coat_left_from_start_deg": 1.869635,
+            "coat_right_from_start_deg": 1.869216
+          },
+          {
+            "frame": 34,
+            "tail_tip_from_start_mm": 22.06442,
+            "coat_left_from_start_deg": 1.723693,
+            "coat_right_from_start_deg": 1.723239
+          },
+          {
+            "frame": 35,
+            "tail_tip_from_start_mm": 22.28118,
+            "coat_left_from_start_deg": 1.56919,
+            "coat_right_from_start_deg": 1.56919
+          },
+          {
+            "frame": 36,
+            "tail_tip_from_start_mm": 22.48448,
+            "coat_left_from_start_deg": 1.408311,
+            "coat_right_from_start_deg": 1.408867
+          },
+          {
+            "frame": 37,
+            "tail_tip_from_start_mm": 22.67146,
+            "coat_left_from_start_deg": 1.242992,
+            "coat_right_from_start_deg": 1.242362
+          },
+          {
+            "frame": 38,
+            "tail_tip_from_start_mm": 22.83891,
+            "coat_left_from_start_deg": 1.073367,
+            "coat_right_from_start_deg": 1.073367
+          },
+          {
+            "frame": 39,
+            "tail_tip_from_start_mm": 22.98316,
+            "coat_left_from_start_deg": 0.89961,
+            "coat_right_from_start_deg": 0.89961
+          },
+          {
+            "frame": 40,
+            "tail_tip_from_start_mm": 23.10044,
+            "coat_left_from_start_deg": 0.724154,
+            "coat_right_from_start_deg": 0.725234
+          },
+          {
+            "frame": 41,
+            "tail_tip_from_start_mm": 23.18666,
+            "coat_left_from_start_deg": 0.551073,
+            "coat_right_from_start_deg": 0.549651
+          },
+          {
+            "frame": 42,
+            "tail_tip_from_start_mm": 23.23763,
+            "coat_left_from_start_deg": 0.377423,
+            "coat_right_from_start_deg": 0.375344
+          },
+          {
+            "frame": 43,
+            "tail_tip_from_start_mm": 23.24923,
+            "coat_left_from_start_deg": 0.209357,
+            "coat_right_from_start_deg": 0.209357
+          },
+          {
+            "frame": 44,
+            "tail_tip_from_start_mm": 23.21739,
+            "coat_left_from_start_deg": 0.0,
+            "coat_right_from_start_deg": 0.039565
+          },
+          {
+            "frame": 45,
+            "tail_tip_from_start_mm": 23.13806,
+            "coat_left_from_start_deg": 0.111906,
+            "coat_right_from_start_deg": 0.118694
+          },
+          {
+            "frame": 46,
+            "tail_tip_from_start_mm": 23.0076,
+            "coat_left_from_start_deg": 0.274112,
+            "coat_right_from_start_deg": 0.276953
+          },
+          {
+            "frame": 47,
+            "tail_tip_from_start_mm": 22.82246,
+            "coat_left_from_start_deg": 0.424284,
+            "coat_right_from_start_deg": 0.424284
+          },
+          {
+            "frame": 48,
+            "tail_tip_from_start_mm": 22.57957,
+            "coat_left_from_start_deg": 0.563711,
+            "coat_right_from_start_deg": 0.563711
+          },
+          {
+            "frame": 49,
+            "tail_tip_from_start_mm": 22.27622,
+            "coat_left_from_start_deg": 0.69323,
+            "coat_right_from_start_deg": 0.69323
+          },
+          {
+            "frame": 50,
+            "tail_tip_from_start_mm": 21.91004,
+            "coat_left_from_start_deg": 0.811801,
+            "coat_right_from_start_deg": 0.811801
+          },
+          {
+            "frame": 51,
+            "tail_tip_from_start_mm": 21.47929,
+            "coat_left_from_start_deg": 0.920253,
+            "coat_right_from_start_deg": 0.920253
+          },
+          {
+            "frame": 52,
+            "tail_tip_from_start_mm": 20.98269,
+            "coat_left_from_start_deg": 1.016438,
+            "coat_right_from_start_deg": 1.016438
+          },
+          {
+            "frame": 53,
+            "tail_tip_from_start_mm": 20.41935,
+            "coat_left_from_start_deg": 1.09788,
+            "coat_right_from_start_deg": 1.098592
+          },
+          {
+            "frame": 54,
+            "tail_tip_from_start_mm": 19.78927,
+            "coat_left_from_start_deg": 1.166325,
+            "coat_right_from_start_deg": 1.166325
+          },
+          {
+            "frame": 55,
+            "tail_tip_from_start_mm": 19.09271,
+            "coat_left_from_start_deg": 1.221395,
+            "coat_right_from_start_deg": 1.221395
+          },
+          {
+            "frame": 56,
+            "tail_tip_from_start_mm": 18.33066,
+            "coat_left_from_start_deg": 1.2605,
+            "coat_right_from_start_deg": 1.2605
+          },
+          {
+            "frame": 57,
+            "tail_tip_from_start_mm": 17.50471,
+            "coat_left_from_start_deg": 1.285707,
+            "coat_right_from_start_deg": 1.285707
+          },
+          {
+            "frame": 58,
+            "tail_tip_from_start_mm": 16.61679,
+            "coat_left_from_start_deg": 1.294806,
+            "coat_right_from_start_deg": 1.294201
+          },
+          {
+            "frame": 59,
+            "tail_tip_from_start_mm": 15.66981,
+            "coat_left_from_start_deg": 1.289354,
+            "coat_right_from_start_deg": 1.289354
+          },
+          {
+            "frame": 60,
+            "tail_tip_from_start_mm": 14.66689,
+            "coat_left_from_start_deg": 1.26793,
+            "coat_right_from_start_deg": 1.268547
+          },
+          {
+            "frame": 61,
+            "tail_tip_from_start_mm": 13.61167,
+            "coat_left_from_start_deg": 1.232241,
+            "coat_right_from_start_deg": 1.232241
+          },
+          {
+            "frame": 62,
+            "tail_tip_from_start_mm": 12.50848,
+            "coat_left_from_start_deg": 1.181659,
+            "coat_right_from_start_deg": 1.182321
+          },
+          {
+            "frame": 63,
+            "tail_tip_from_start_mm": 11.36183,
+            "coat_left_from_start_deg": 1.116962,
+            "coat_right_from_start_deg": 1.116962
+          },
+          {
+            "frame": 64,
+            "tail_tip_from_start_mm": 10.17686,
+            "coat_left_from_start_deg": 1.038529,
+            "coat_right_from_start_deg": 1.037775
+          },
+          {
+            "frame": 65,
+            "tail_tip_from_start_mm": 8.95888,
+            "coat_left_from_start_deg": 0.945425,
+            "coat_right_from_start_deg": 0.946252
+          },
+          {
+            "frame": 66,
+            "tail_tip_from_start_mm": 7.7134,
+            "coat_left_from_start_deg": 0.841159,
+            "coat_right_from_start_deg": 0.840228
+          },
+          {
+            "frame": 67,
+            "tail_tip_from_start_mm": 6.4464,
+            "coat_left_from_start_deg": 0.723072,
+            "coat_right_from_start_deg": 0.724154
+          },
+          {
+            "frame": 68,
+            "tail_tip_from_start_mm": 5.16382,
+            "coat_left_from_start_deg": 0.597414,
+            "coat_right_from_start_deg": 0.596103
+          },
+          {
+            "frame": 69,
+            "tail_tip_from_start_mm": 3.87181,
+            "coat_left_from_start_deg": 0.4597,
+            "coat_right_from_start_deg": 0.457995
+          },
+          {
+            "frame": 70,
+            "tail_tip_from_start_mm": 2.57644,
+            "coat_left_from_start_deg": 0.314035,
+            "coat_right_from_start_deg": 0.311533
+          },
+          {
+            "frame": 71,
+            "tail_tip_from_start_mm": 1.28389,
+            "coat_left_from_start_deg": 0.158259,
+            "coat_right_from_start_deg": 0.153233
+          },
+          {
+            "frame": 72,
+            "tail_tip_from_start_mm": 0.0,
+            "coat_left_from_start_deg": 0.0,
+            "coat_right_from_start_deg": 0.0
+          }
+        ]
+      },
+      "run-loop": {
+        "frames": 21,
+        "floor_mm": [
+          0.05,
+          1.4112
+        ],
+        "contact": {
+          "tail/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 9.758
+          },
+          "tail/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 36.9249
+          },
+          "tail/handL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 237.9343
+          },
+          "tail/handR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 240.9635
+          },
+          "tail/bootL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 149.8205
+          },
+          "tail/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 141.4589
+          },
+          "handL/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 152.4439
+          },
+          "handR/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 154.1136
+          },
+          "handL/buckle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 133.6461
+          },
+          "handR/buckle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 135.8063
+          },
+          "handL/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 57.7015
+          },
+          "handR/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 58.2338
+          },
+          "handL/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 52.9198
+          },
+          "handR/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 54.219
+          },
+          "bootL/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 101.6145
+          },
+          "brim/sleeveL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 162.5902
+          },
+          "brim/sleeveR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 162.3918
+          }
+        },
+        "control_excursion": [
+          {
+            "frame": 0,
+            "tail_tip_from_start_mm": 0.0,
+            "coat_left_from_start_deg": 0.0,
+            "coat_right_from_start_deg": 0.0
+          },
+          {
+            "frame": 1,
+            "tail_tip_from_start_mm": 4.46219,
+            "coat_left_from_start_deg": 0.611656,
+            "coat_right_from_start_deg": 0.610375
+          },
+          {
+            "frame": 2,
+            "tail_tip_from_start_mm": 8.50149,
+            "coat_left_from_start_deg": 1.234779,
+            "coat_right_from_start_deg": 1.234779
+          },
+          {
+            "frame": 3,
+            "tail_tip_from_start_mm": 11.95145,
+            "coat_left_from_start_deg": 1.804446,
+            "coat_right_from_start_deg": 1.804879
+          },
+          {
+            "frame": 4,
+            "tail_tip_from_start_mm": 14.7392,
+            "coat_left_from_start_deg": 2.266993,
+            "coat_right_from_start_deg": 2.266993
+          },
+          {
+            "frame": 5,
+            "tail_tip_from_start_mm": 16.8889,
+            "coat_left_from_start_deg": 2.57632,
+            "coat_right_from_start_deg": 2.576016
+          },
+          {
+            "frame": 6,
+            "tail_tip_from_start_mm": 18.50907,
+            "coat_left_from_start_deg": 2.702073,
+            "coat_right_from_start_deg": 2.701783
+          },
+          {
+            "frame": 7,
+            "tail_tip_from_start_mm": 19.75661,
+            "coat_left_from_start_deg": 2.632819,
+            "coat_right_from_start_deg": 2.632819
+          },
+          {
+            "frame": 8,
+            "tail_tip_from_start_mm": 20.78641,
+            "coat_left_from_start_deg": 2.374583,
+            "coat_right_from_start_deg": 2.374583
+          },
+          {
+            "frame": 9,
+            "tail_tip_from_start_mm": 21.69512,
+            "coat_left_from_start_deg": 1.952772,
+            "coat_right_from_start_deg": 1.952772
+          },
+          {
+            "frame": 10,
+            "tail_tip_from_start_mm": 22.48449,
+            "coat_left_from_start_deg": 1.408311,
+            "coat_right_from_start_deg": 1.408867
+          },
+          {
+            "frame": 11,
+            "tail_tip_from_start_mm": 23.05704,
+            "coat_left_from_start_deg": 0.795242,
+            "coat_right_from_start_deg": 0.795242
+          },
+          {
+            "frame": 12,
+            "tail_tip_from_start_mm": 23.24649,
+            "coat_left_from_start_deg": 0.172458,
+            "coat_right_from_start_deg": 0.172458
+          },
+          {
+            "frame": 13,
+            "tail_tip_from_start_mm": 22.86402,
+            "coat_left_from_start_deg": 0.395647,
+            "coat_right_from_start_deg": 0.395647
+          },
+          {
+            "frame": 14,
+            "tail_tip_from_start_mm": 21.7456,
+            "coat_left_from_start_deg": 0.857744,
+            "coat_right_from_start_deg": 0.856831
+          },
+          {
+            "frame": 15,
+            "tail_tip_from_start_mm": 19.7893,
+            "coat_left_from_start_deg": 1.166325,
+            "coat_right_from_start_deg": 1.166325
+          },
+          {
+            "frame": 16,
+            "tail_tip_from_start_mm": 16.97924,
+            "coat_left_from_start_deg": 1.292386,
+            "coat_right_from_start_deg": 1.292386
+          },
+          {
+            "frame": 17,
+            "tail_tip_from_start_mm": 13.39478,
+            "coat_left_from_start_deg": 1.223956,
+            "coat_right_from_start_deg": 1.223956
+          },
+          {
+            "frame": 18,
+            "tail_tip_from_start_mm": 9.20491,
+            "coat_left_from_start_deg": 0.964278,
+            "coat_right_from_start_deg": 0.964278
+          },
+          {
+            "frame": 19,
+            "tail_tip_from_start_mm": 4.64782,
+            "coat_left_from_start_deg": 0.543925,
+            "coat_right_from_start_deg": 0.543925
+          },
+          {
+            "frame": 20,
+            "tail_tip_from_start_mm": 0.0,
+            "coat_left_from_start_deg": 0.0,
+            "coat_right_from_start_deg": 0.0
+          }
+        ]
+      },
+      "turn": {
+        "frames": 37,
+        "floor_mm": [
+          0.0499,
+          0.0502
+        ],
+        "contact": {
+          "tail/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 10.4764
+          },
+          "tail/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 36.2594
+          },
+          "tail/handL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 251.2646
+          },
+          "tail/handR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 254.26
+          },
+          "tail/bootL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 164.8349
+          },
+          "tail/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 168.3808
+          },
+          "handL/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 183.6828
+          },
+          "handR/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 183.8826
+          },
+          "handL/buckle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 136.6658
+          },
+          "handR/buckle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 138.7047
+          },
+          "handL/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 69.8027
+          },
+          "handR/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 66.8017
+          },
+          "handL/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 72.7715
+          },
+          "handR/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 73.0412
+          },
+          "bootL/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 25.4969
+          },
+          "brim/sleeveL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 171.5061
+          },
+          "brim/sleeveR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 169.4877
+          }
+        },
+        "control_excursion": [
+          {
+            "frame": 0,
+            "tail_tip_from_start_mm": 0.0,
+            "coat_left_from_start_deg": 0.0,
+            "coat_right_from_start_deg": 0.0
+          },
+          {
+            "frame": 1,
+            "tail_tip_from_start_mm": 2.47503,
+            "coat_left_from_start_deg": 0.335718,
+            "coat_right_from_start_deg": 0.333378
+          },
+          {
+            "frame": 2,
+            "tail_tip_from_start_mm": 4.7952,
+            "coat_left_from_start_deg": 0.680698,
+            "coat_right_from_start_deg": 0.680698
+          },
+          {
+            "frame": 3,
+            "tail_tip_from_start_mm": 6.97729,
+            "coat_left_from_start_deg": 1.029446,
+            "coat_right_from_start_deg": 1.030206
+          },
+          {
+            "frame": 4,
+            "tail_tip_from_start_mm": 9.05027,
+            "coat_left_from_start_deg": 1.367138,
+            "coat_right_from_start_deg": 1.367711
+          },
+          {
+            "frame": 5,
+            "tail_tip_from_start_mm": 11.05256,
+            "coat_left_from_start_deg": 1.685582,
+            "coat_right_from_start_deg": 1.685118
+          },
+          {
+            "frame": 6,
+            "tail_tip_from_start_mm": 13.02889,
+            "coat_left_from_start_deg": 1.972712,
+            "coat_right_from_start_deg": 1.973108
+          },
+          {
+            "frame": 7,
+            "tail_tip_from_start_mm": 15.02279,
+            "coat_left_from_start_deg": 2.222359,
+            "coat_right_from_start_deg": 2.222007
+          },
+          {
+            "frame": 8,
+            "tail_tip_from_start_mm": 17.06862,
+            "coat_left_from_start_deg": 2.42546,
+            "coat_right_from_start_deg": 2.42546
+          },
+          {
+            "frame": 9,
+            "tail_tip_from_start_mm": 19.18432,
+            "coat_left_from_start_deg": 2.57632,
+            "coat_right_from_start_deg": 2.576016
+          },
+          {
+            "frame": 10,
+            "tail_tip_from_start_mm": 21.36675,
+            "coat_left_from_start_deg": 2.670017,
+            "coat_right_from_start_deg": 2.669724
+          },
+          {
+            "frame": 11,
+            "tail_tip_from_start_mm": 23.59091,
+            "coat_left_from_start_deg": 2.7041,
+            "coat_right_from_start_deg": 2.70381
+          },
+          {
+            "frame": 12,
+            "tail_tip_from_start_mm": 25.81207,
+            "coat_left_from_start_deg": 2.677336,
+            "coat_right_from_start_deg": 2.677628
+          },
+          {
+            "frame": 13,
+            "tail_tip_from_start_mm": 27.97093,
+            "coat_left_from_start_deg": 2.591164,
+            "coat_right_from_start_deg": 2.591466
+          },
+          {
+            "frame": 14,
+            "tail_tip_from_start_mm": 29.9997,
+            "coat_left_from_start_deg": 2.447307,
+            "coat_right_from_start_deg": 2.447307
+          },
+          {
+            "frame": 15,
+            "tail_tip_from_start_mm": 31.82837,
+            "coat_left_from_start_deg": 2.250707,
+            "coat_right_from_start_deg": 2.250359
+          },
+          {
+            "frame": 16,
+            "tail_tip_from_start_mm": 33.39069,
+            "coat_left_from_start_deg": 2.006154,
+            "coat_right_from_start_deg": 2.006544
+          },
+          {
+            "frame": 17,
+            "tail_tip_from_start_mm": 34.62906,
+            "coat_left_from_start_deg": 1.723693,
+            "coat_right_from_start_deg": 1.723239
+          },
+          {
+            "frame": 18,
+            "tail_tip_from_start_mm": 35.49705,
+            "coat_left_from_start_deg": 1.408867,
+            "coat_right_from_start_deg": 1.408867
+          },
+          {
+            "frame": 19,
+            "tail_tip_from_start_mm": 35.96248,
+            "coat_left_from_start_deg": 1.072637,
+            "coat_right_from_start_deg": 1.073367
+          },
+          {
+            "frame": 20,
+            "tail_tip_from_start_mm": 36.00717,
+            "coat_left_from_start_deg": 0.724154,
+            "coat_right_from_start_deg": 0.726312
+          },
+          {
+            "frame": 21,
+            "tail_tip_from_start_mm": 35.62728,
+            "coat_left_from_start_deg": 0.377423,
+            "coat_right_from_start_deg": 0.375344
+          },
+          {
+            "frame": 22,
+            "tail_tip_from_start_mm": 34.83155,
+            "coat_left_from_start_deg": 0.0,
+            "coat_right_from_start_deg": 0.0
+          },
+          {
+            "frame": 23,
+            "tail_tip_from_start_mm": 33.63961,
+            "coat_left_from_start_deg": 0.274112,
+            "coat_right_from_start_deg": 0.276953
+          },
+          {
+            "frame": 24,
+            "tail_tip_from_start_mm": 32.07963,
+            "coat_left_from_start_deg": 0.563711,
+            "coat_right_from_start_deg": 0.56232
+          },
+          {
+            "frame": 25,
+            "tail_tip_from_start_mm": 30.18693,
+            "coat_left_from_start_deg": 0.811801,
+            "coat_right_from_start_deg": 0.811801
+          },
+          {
+            "frame": 26,
+            "tail_tip_from_start_mm": 28.00113,
+            "coat_left_from_start_deg": 1.016438,
+            "coat_right_from_start_deg": 1.016438
+          },
+          {
+            "frame": 27,
+            "tail_tip_from_start_mm": 25.56524,
+            "coat_left_from_start_deg": 1.166325,
+            "coat_right_from_start_deg": 1.166325
+          },
+          {
+            "frame": 28,
+            "tail_tip_from_start_mm": 22.92459,
+            "coat_left_from_start_deg": 1.2605,
+            "coat_right_from_start_deg": 1.2605
+          },
+          {
+            "frame": 29,
+            "tail_tip_from_start_mm": 20.12554,
+            "coat_left_from_start_deg": 1.294806,
+            "coat_right_from_start_deg": 1.294201
+          },
+          {
+            "frame": 30,
+            "tail_tip_from_start_mm": 17.21569,
+            "coat_left_from_start_deg": 1.26793,
+            "coat_right_from_start_deg": 1.268547
+          },
+          {
+            "frame": 31,
+            "tail_tip_from_start_mm": 14.24239,
+            "coat_left_from_start_deg": 1.181659,
+            "coat_right_from_start_deg": 1.181659
+          },
+          {
+            "frame": 32,
+            "tail_tip_from_start_mm": 11.25313,
+            "coat_left_from_start_deg": 1.038529,
+            "coat_right_from_start_deg": 1.037775
+          },
+          {
+            "frame": 33,
+            "tail_tip_from_start_mm": 8.2939,
+            "coat_left_from_start_deg": 0.841159,
+            "coat_right_from_start_deg": 0.840228
+          },
+          {
+            "frame": 34,
+            "tail_tip_from_start_mm": 5.4078,
+            "coat_left_from_start_deg": 0.597414,
+            "coat_right_from_start_deg": 0.597414
+          },
+          {
+            "frame": 35,
+            "tail_tip_from_start_mm": 2.6331,
+            "coat_left_from_start_deg": 0.311533,
+            "coat_right_from_start_deg": 0.311533
+          },
+          {
+            "frame": 36,
+            "tail_tip_from_start_mm": 0.00012,
+            "coat_left_from_start_deg": 0.0,
+            "coat_right_from_start_deg": 0.0
+          }
+        ]
+      },
+      "walk-loop": {
+        "frames": 31,
+        "floor_mm": [
+          0.05,
+          0.0502
+        ],
+        "contact": {
+          "tail/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 9.7581
+          },
+          "tail/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 36.8879
+          },
+          "tail/handL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 241.4659
+          },
+          "tail/handR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 244.6098
+          },
+          "tail/bootL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 162.988
+          },
+          "tail/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 172.0109
+          },
+          "handL/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 159.242
+          },
+          "handR/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 160.6551
+          },
+          "handL/buckle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 135.8626
+          },
+          "handR/buckle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 138.023
+          },
+          "handL/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 71.342
+          },
+          "handR/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 68.8682
+          },
+          "handL/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 55.1
+          },
+          "handR/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 57.9823
+          },
+          "bootL/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 92.8593
+          },
+          "brim/sleeveL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 166.8375
+          },
+          "brim/sleeveR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 165.9184
+          }
+        },
+        "control_excursion": [
+          {
+            "frame": 0,
+            "tail_tip_from_start_mm": 0.0,
+            "coat_left_from_start_deg": 0.0,
+            "coat_right_from_start_deg": 0.0
+          },
+          {
+            "frame": 1,
+            "tail_tip_from_start_mm": 3.01127,
+            "coat_left_from_start_deg": 0.403482,
+            "coat_right_from_start_deg": 0.401538
+          },
+          {
+            "frame": 2,
+            "tail_tip_from_start_mm": 5.86561,
+            "coat_left_from_start_deg": 0.822338,
+            "coat_right_from_start_deg": 0.822338
+          },
+          {
+            "frame": 3,
+            "tail_tip_from_start_mm": 8.50145,
+            "coat_left_from_start_deg": 1.234779,
+            "coat_right_from_start_deg": 1.234779
+          },
+          {
+            "frame": 4,
+            "tail_tip_from_start_mm": 10.87343,
+            "coat_left_from_start_deg": 1.62313,
+            "coat_right_from_start_deg": 1.623612
+          },
+          {
+            "frame": 5,
+            "tail_tip_from_start_mm": 12.95504,
+            "coat_left_from_start_deg": 1.972712,
+            "coat_right_from_start_deg": 1.973108
+          },
+          {
+            "frame": 6,
+            "tail_tip_from_start_mm": 14.73917,
+            "coat_left_from_start_deg": 2.266993,
+            "coat_right_from_start_deg": 2.266993
+          },
+          {
+            "frame": 7,
+            "tail_tip_from_start_mm": 16.23793,
+            "coat_left_from_start_deg": 2.491996,
+            "coat_right_from_start_deg": 2.491996
+          },
+          {
+            "frame": 8,
+            "tail_tip_from_start_mm": 17.48053,
+            "coat_left_from_start_deg": 2.639648,
+            "coat_right_from_start_deg": 2.639648
+          },
+          {
+            "frame": 9,
+            "tail_tip_from_start_mm": 18.50904,
+            "coat_left_from_start_deg": 2.702073,
+            "coat_right_from_start_deg": 2.701783
+          },
+          {
+            "frame": 10,
+            "tail_tip_from_start_mm": 19.3718,
+            "coat_left_from_start_deg": 2.677336,
+            "coat_right_from_start_deg": 2.677628
+          },
+          {
+            "frame": 11,
+            "tail_tip_from_start_mm": 20.11764,
+            "coat_left_from_start_deg": 2.566884,
+            "coat_right_from_start_deg": 2.566884
+          },
+          {
+            "frame": 12,
+            "tail_tip_from_start_mm": 20.78635,
+            "coat_left_from_start_deg": 2.374583,
+            "coat_right_from_start_deg": 2.374583
+          },
+          {
+            "frame": 13,
+            "tail_tip_from_start_mm": 21.40338,
+            "coat_left_from_start_deg": 2.109239,
+            "coat_right_from_start_deg": 2.109239
+          },
+          {
+            "frame": 14,
+            "tail_tip_from_start_mm": 21.97439,
+            "coat_left_from_start_deg": 1.783064,
+            "coat_right_from_start_deg": 1.782186
+          },
+          {
+            "frame": 15,
+            "tail_tip_from_start_mm": 22.48446,
+            "coat_left_from_start_deg": 1.408311,
+            "coat_right_from_start_deg": 1.408867
+          },
+          {
+            "frame": 16,
+            "tail_tip_from_start_mm": 22.89955,
+            "coat_left_from_start_deg": 1.003262,
+            "coat_right_from_start_deg": 1.004042
+          },
+          {
+            "frame": 17,
+            "tail_tip_from_start_mm": 23.17209,
+            "coat_left_from_start_deg": 0.58684,
+            "coat_right_from_start_deg": 0.58684
+          },
+          {
+            "frame": 18,
+            "tail_tip_from_start_mm": 23.24645,
+            "coat_left_from_start_deg": 0.172458,
+            "coat_right_from_start_deg": 0.172458
+          },
+          {
+            "frame": 19,
+            "tail_tip_from_start_mm": 23.06615,
+            "coat_left_from_start_deg": 0.213062,
+            "coat_right_from_start_deg": 0.216705
+          },
+          {
+            "frame": 20,
+            "tail_tip_from_start_mm": 22.57955,
+            "coat_left_from_start_deg": 0.563711,
+            "coat_right_from_start_deg": 0.563711
+          },
+          {
+            "frame": 21,
+            "tail_tip_from_start_mm": 21.74559,
+            "coat_left_from_start_deg": 0.857744,
+            "coat_right_from_start_deg": 0.856831
+          },
+          {
+            "frame": 22,
+            "tail_tip_from_start_mm": 20.53734,
+            "coat_left_from_start_deg": 1.082805,
+            "coat_right_from_start_deg": 1.083527
+          },
+          {
+            "frame": 23,
+            "tail_tip_from_start_mm": 18.94549,
+            "coat_left_from_start_deg": 1.229698,
+            "coat_right_from_start_deg": 1.229698
+          },
+          {
+            "frame": 24,
+            "tail_tip_from_start_mm": 16.97919,
+            "coat_left_from_start_deg": 1.292386,
+            "coat_right_from_start_deg": 1.292386
+          },
+          {
+            "frame": 25,
+            "tail_tip_from_start_mm": 14.66689,
+            "coat_left_from_start_deg": 1.26793,
+            "coat_right_from_start_deg": 1.268547
+          },
+          {
+            "frame": 26,
+            "tail_tip_from_start_mm": 12.05476,
+            "coat_left_from_start_deg": 1.156891,
+            "coat_right_from_start_deg": 1.157568
+          },
+          {
+            "frame": 27,
+            "tail_tip_from_start_mm": 9.2049,
+            "coat_left_from_start_deg": 0.964278,
+            "coat_right_from_start_deg": 0.964278
+          },
+          {
+            "frame": 28,
+            "tail_tip_from_start_mm": 6.19086,
+            "coat_left_from_start_deg": 0.699972,
+            "coat_right_from_start_deg": 0.699972
+          },
+          {
+            "frame": 29,
+            "tail_tip_from_start_mm": 3.09456,
+            "coat_left_from_start_deg": 0.37115,
+            "coat_right_from_start_deg": 0.373253
+          },
+          {
+            "frame": 30,
+            "tail_tip_from_start_mm": 0.0,
+            "coat_left_from_start_deg": 0.0,
+            "coat_right_from_start_deg": 0.0
+          }
+        ]
+      }
+    }
+  },
+  "120m": {
+    "sha256": "33d2bb0edaaf7b1935c44943feba10dbf5bd14f7e8baac0a2f419c5983656b06",
+    "max_component_mapping_error_mm": 0.0002692,
+    "triangles_by_group": {
+      "tail": 148,
+      "handL": 20,
+      "handR": 20,
+      "brim": 96,
+      "bootL": 32,
+      "sleeveR": 40,
+      "breeches": 91,
+      "coat": 96,
+      "bootR": 32,
+      "poppies": 16,
+      "sleeveL": 40,
+      "buckle": 8
+    },
+    "clips": {
+      "action_221_saddle_grip": {
+        "frames": 65,
+        "floor_mm": [
+          0.1557,
+          0.1559
+        ],
+        "contact": {
+          "tail/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 15.7154
+          },
+          "tail/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 54.5508
+          },
+          "tail/handL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 260.6222
+          },
+          "tail/handR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 255.9753
+          },
+          "tail/bootL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 210.0764
+          },
+          "tail/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 218.1494
+          },
+          "handL/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 185.5211
+          },
+          "handR/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 184.3191
+          },
+          "handL/buckle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 232.3048
+          },
+          "handR/buckle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 212.6772
+          },
+          "handL/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 74.8827
+          },
+          "handR/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 93.4511
+          },
+          "handL/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 72.4907
+          },
+          "handR/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 74.4472
+          },
+          "bootL/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 95.1357
+          },
+          "brim/sleeveL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 175.9566
+          },
+          "brim/sleeveR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 157.2787
+          }
+        },
+        "control_excursion": [
+          {
+            "frame": 0,
+            "tail_tip_from_start_mm": 0.0,
+            "coat_left_from_start_deg": 0.0,
+            "coat_right_from_start_deg": 0.0
+          },
+          {
+            "frame": 1,
+            "tail_tip_from_start_mm": 1.42663,
+            "coat_left_from_start_deg": 0.185575,
+            "coat_right_from_start_deg": 0.185575
+          },
+          {
+            "frame": 2,
+            "tail_tip_from_start_mm": 2.82692,
+            "coat_left_from_start_deg": 0.377423,
+            "coat_right_from_start_deg": 0.375344
+          },
+          {
+            "frame": 3,
+            "tail_tip_from_start_mm": 4.19362,
+            "coat_left_from_start_deg": 0.571981,
+            "coat_right_from_start_deg": 0.573347
+          },
+          {
+            "frame": 4,
+            "tail_tip_from_start_mm": 5.86205,
+            "coat_left_from_start_deg": 0.896996,
+            "coat_right_from_start_deg": 0.706649
+          },
+          {
+            "frame": 5,
+            "tail_tip_from_start_mm": 8.72157,
+            "coat_left_from_start_deg": 1.594425,
+            "coat_right_from_start_deg": 0.662045
+          },
+          {
+            "frame": 6,
+            "tail_tip_from_start_mm": 13.00181,
+            "coat_left_from_start_deg": 2.639352,
+            "coat_right_from_start_deg": 0.511289
+          },
+          {
+            "frame": 7,
+            "tail_tip_from_start_mm": 18.64666,
+            "coat_left_from_start_deg": 3.990158,
+            "coat_right_from_start_deg": 0.509756
+          },
+          {
+            "frame": 8,
+            "tail_tip_from_start_mm": 25.48618,
+            "coat_left_from_start_deg": 5.598505,
+            "coat_right_from_start_deg": 0.935438
+          },
+          {
+            "frame": 9,
+            "tail_tip_from_start_mm": 33.32713,
+            "coat_left_from_start_deg": 7.413945,
+            "coat_right_from_start_deg": 1.641352
+          },
+          {
+            "frame": 10,
+            "tail_tip_from_start_mm": 41.97648,
+            "coat_left_from_start_deg": 9.384209,
+            "coat_right_from_start_deg": 2.534972
+          },
+          {
+            "frame": 11,
+            "tail_tip_from_start_mm": 51.24438,
+            "coat_left_from_start_deg": 11.455652,
+            "coat_right_from_start_deg": 3.59357
+          },
+          {
+            "frame": 12,
+            "tail_tip_from_start_mm": 60.94642,
+            "coat_left_from_start_deg": 13.575278,
+            "coat_right_from_start_deg": 4.808723
+          },
+          {
+            "frame": 13,
+            "tail_tip_from_start_mm": 70.90479,
+            "coat_left_from_start_deg": 15.691006,
+            "coat_right_from_start_deg": 6.17512
+          },
+          {
+            "frame": 14,
+            "tail_tip_from_start_mm": 80.9498,
+            "coat_left_from_start_deg": 17.753321,
+            "coat_right_from_start_deg": 7.686467
+          },
+          {
+            "frame": 15,
+            "tail_tip_from_start_mm": 90.9213,
+            "coat_left_from_start_deg": 19.716238,
+            "coat_right_from_start_deg": 9.333556
+          },
+          {
+            "frame": 16,
+            "tail_tip_from_start_mm": 100.66886,
+            "coat_left_from_start_deg": 21.537666,
+            "coat_right_from_start_deg": 11.104335
+          },
+          {
+            "frame": 17,
+            "tail_tip_from_start_mm": 110.0537,
+            "coat_left_from_start_deg": 23.180684,
+            "coat_right_from_start_deg": 12.981563
+          },
+          {
+            "frame": 18,
+            "tail_tip_from_start_mm": 118.9468,
+            "coat_left_from_start_deg": 24.613739,
+            "coat_right_from_start_deg": 14.942885
+          },
+          {
+            "frame": 19,
+            "tail_tip_from_start_mm": 127.22918,
+            "coat_left_from_start_deg": 25.811167,
+            "coat_right_from_start_deg": 16.960574
+          },
+          {
+            "frame": 20,
+            "tail_tip_from_start_mm": 134.79077,
+            "coat_left_from_start_deg": 26.753277,
+            "coat_right_from_start_deg": 19.000396
+          },
+          {
+            "frame": 21,
+            "tail_tip_from_start_mm": 141.52754,
+            "coat_left_from_start_deg": 27.426387,
+            "coat_right_from_start_deg": 21.022624
+          },
+          {
+            "frame": 22,
+            "tail_tip_from_start_mm": 147.33968,
+            "coat_left_from_start_deg": 27.822455,
+            "coat_right_from_start_deg": 22.981473
+          },
+          {
+            "frame": 23,
+            "tail_tip_from_start_mm": 152.12871,
+            "coat_left_from_start_deg": 27.93881,
+            "coat_right_from_start_deg": 24.825743
+          },
+          {
+            "frame": 24,
+            "tail_tip_from_start_mm": 155.79316,
+            "coat_left_from_start_deg": 27.777333,
+            "coat_right_from_start_deg": 26.499437
+          },
+          {
+            "frame": 25,
+            "tail_tip_from_start_mm": 158.22521,
+            "coat_left_from_start_deg": 27.343749,
+            "coat_right_from_start_deg": 27.942545
+          },
+          {
+            "frame": 26,
+            "tail_tip_from_start_mm": 159.30536,
+            "coat_left_from_start_deg": 26.646549,
+            "coat_right_from_start_deg": 29.091627
+          },
+          {
+            "frame": 27,
+            "tail_tip_from_start_mm": 159.34867,
+            "coat_left_from_start_deg": 25.77475,
+            "coat_right_from_start_deg": 29.988605
+          },
+          {
+            "frame": 28,
+            "tail_tip_from_start_mm": 159.34867,
+            "coat_left_from_start_deg": 24.924086,
+            "coat_right_from_start_deg": 30.849905
+          },
+          {
+            "frame": 29,
+            "tail_tip_from_start_mm": 159.34867,
+            "coat_left_from_start_deg": 24.110641,
+            "coat_right_from_start_deg": 31.677198
+          },
+          {
+            "frame": 30,
+            "tail_tip_from_start_mm": 159.34867,
+            "coat_left_from_start_deg": 23.342084,
+            "coat_right_from_start_deg": 32.462141
+          },
+          {
+            "frame": 31,
+            "tail_tip_from_start_mm": 159.34867,
+            "coat_left_from_start_deg": 22.625604,
+            "coat_right_from_start_deg": 33.197055
+          },
+          {
+            "frame": 32,
+            "tail_tip_from_start_mm": 159.34867,
+            "coat_left_from_start_deg": 21.967949,
+            "coat_right_from_start_deg": 33.874545
+          },
+          {
+            "frame": 33,
+            "tail_tip_from_start_mm": 159.34867,
+            "coat_left_from_start_deg": 21.374865,
+            "coat_right_from_start_deg": 34.487879
+          },
+          {
+            "frame": 34,
+            "tail_tip_from_start_mm": 159.34867,
+            "coat_left_from_start_deg": 20.851774,
+            "coat_right_from_start_deg": 35.030975
+          },
+          {
+            "frame": 35,
+            "tail_tip_from_start_mm": 159.34867,
+            "coat_left_from_start_deg": 20.403097,
+            "coat_right_from_start_deg": 35.498501
+          },
+          {
+            "frame": 36,
+            "tail_tip_from_start_mm": 159.34867,
+            "coat_left_from_start_deg": 20.032557,
+            "coat_right_from_start_deg": 35.885742
+          },
+          {
+            "frame": 37,
+            "tail_tip_from_start_mm": 159.34867,
+            "coat_left_from_start_deg": 19.743307,
+            "coat_right_from_start_deg": 36.188914
+          },
+          {
+            "frame": 38,
+            "tail_tip_from_start_mm": 159.34867,
+            "coat_left_from_start_deg": 19.53755,
+            "coat_right_from_start_deg": 36.404949
+          },
+          {
+            "frame": 39,
+            "tail_tip_from_start_mm": 159.34869,
+            "coat_left_from_start_deg": 19.417019,
+            "coat_right_from_start_deg": 36.531772
+          },
+          {
+            "frame": 40,
+            "tail_tip_from_start_mm": 158.55069,
+            "coat_left_from_start_deg": 19.278211,
+            "coat_right_from_start_deg": 36.373254
+          },
+          {
+            "frame": 41,
+            "tail_tip_from_start_mm": 156.09234,
+            "coat_left_from_start_deg": 19.008464,
+            "coat_right_from_start_deg": 35.730977
+          },
+          {
+            "frame": 42,
+            "tail_tip_from_start_mm": 152.0842,
+            "coat_left_from_start_deg": 18.617637,
+            "coat_right_from_start_deg": 34.654857
+          },
+          {
+            "frame": 43,
+            "tail_tip_from_start_mm": 146.64441,
+            "coat_left_from_start_deg": 18.111676,
+            "coat_right_from_start_deg": 33.199207
+          },
+          {
+            "frame": 44,
+            "tail_tip_from_start_mm": 139.90296,
+            "coat_left_from_start_deg": 17.494006,
+            "coat_right_from_start_deg": 31.421455
+          },
+          {
+            "frame": 45,
+            "tail_tip_from_start_mm": 132.00429,
+            "coat_left_from_start_deg": 16.766096,
+            "coat_right_from_start_deg": 29.380912
+          },
+          {
+            "frame": 46,
+            "tail_tip_from_start_mm": 123.11023,
+            "coat_left_from_start_deg": 15.928694,
+            "coat_right_from_start_deg": 27.137235
+          },
+          {
+            "frame": 47,
+            "tail_tip_from_start_mm": 113.39896,
+            "coat_left_from_start_deg": 14.983434,
+            "coat_right_from_start_deg": 24.749592
+          },
+          {
+            "frame": 48,
+            "tail_tip_from_start_mm": 103.06251,
+            "coat_left_from_start_deg": 13.933326,
+            "coat_right_from_start_deg": 22.275263
+          },
+          {
+            "frame": 49,
+            "tail_tip_from_start_mm": 92.30384,
+            "coat_left_from_start_deg": 12.783816,
+            "coat_right_from_start_deg": 19.768669
+          },
+          {
+            "frame": 50,
+            "tail_tip_from_start_mm": 81.33129,
+            "coat_left_from_start_deg": 11.544142,
+            "coat_right_from_start_deg": 17.280312
+          },
+          {
+            "frame": 51,
+            "tail_tip_from_start_mm": 70.35403,
+            "coat_left_from_start_deg": 10.228167,
+            "coat_right_from_start_deg": 14.856546
+          },
+          {
+            "frame": 52,
+            "tail_tip_from_start_mm": 59.57849,
+            "coat_left_from_start_deg": 8.853821,
+            "coat_right_from_start_deg": 12.538206
+          },
+          {
+            "frame": 53,
+            "tail_tip_from_start_mm": 49.20608,
+            "coat_left_from_start_deg": 7.44536,
+            "coat_right_from_start_deg": 10.361015
+          },
+          {
+            "frame": 54,
+            "tail_tip_from_start_mm": 39.43346,
+            "coat_left_from_start_deg": 6.031813,
+            "coat_right_from_start_deg": 8.354591
+          },
+          {
+            "frame": 55,
+            "tail_tip_from_start_mm": 30.45649,
+            "coat_left_from_start_deg": 4.648453,
+            "coat_right_from_start_deg": 6.543672
+          },
+          {
+            "frame": 56,
+            "tail_tip_from_start_mm": 22.47752,
+            "coat_left_from_start_deg": 3.336244,
+            "coat_right_from_start_deg": 4.946919
+          },
+          {
+            "frame": 57,
+            "tail_tip_from_start_mm": 15.72151,
+            "coat_left_from_start_deg": 2.14055,
+            "coat_right_from_start_deg": 3.578508
+          },
+          {
+            "frame": 58,
+            "tail_tip_from_start_mm": 10.46131,
+            "coat_left_from_start_deg": 1.114156,
+            "coat_right_from_start_deg": 2.447946
+          },
+          {
+            "frame": 59,
+            "tail_tip_from_start_mm": 6.99759,
+            "coat_left_from_start_deg": 0.328649,
+            "coat_right_from_start_deg": 1.562692
+          },
+          {
+            "frame": 60,
+            "tail_tip_from_start_mm": 5.27992,
+            "coat_left_from_start_deg": 0.29342,
+            "coat_right_from_start_deg": 0.924496
+          },
+          {
+            "frame": 61,
+            "tail_tip_from_start_mm": 4.27865,
+            "coat_left_from_start_deg": 0.474777,
+            "coat_right_from_start_deg": 0.535222
+          },
+          {
+            "frame": 62,
+            "tail_tip_from_start_mm": 2.90032,
+            "coat_left_from_start_deg": 0.351659,
+            "coat_right_from_start_deg": 0.351659
+          },
+          {
+            "frame": 63,
+            "tail_tip_from_start_mm": 1.44497,
+            "coat_left_from_start_deg": 0.181308,
+            "coat_right_from_start_deg": 0.181308
+          },
+          {
+            "frame": 64,
+            "tail_tip_from_start_mm": 0.0,
+            "coat_left_from_start_deg": 0.0,
+            "coat_right_from_start_deg": 0.0
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "floor_mm": [
+          0.1557,
+          0.1559
+        ],
+        "contact": {
+          "tail/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 11.9323
+          },
+          "tail/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 47.4288
+          },
+          "tail/handL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 257.2661
+          },
+          "tail/handR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 252.9773
+          },
+          "tail/bootL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 204.1153
+          },
+          "tail/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 214.8669
+          },
+          "handL/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 180.9602
+          },
+          "handR/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 178.3669
+          },
+          "handL/buckle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 228.9813
+          },
+          "handR/buckle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 237.2499
+          },
+          "handL/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 69.559
+          },
+          "handR/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 91.0895
+          },
+          "handL/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 66.5795
+          },
+          "handR/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 68.826
+          },
+          "bootL/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 95.1357
+          },
+          "brim/sleeveL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 170.8039
+          },
+          "brim/sleeveR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 173.4058
+          }
+        },
+        "control_excursion": [
+          {
+            "frame": 0,
+            "tail_tip_from_start_mm": 0.0,
+            "coat_left_from_start_deg": 0.0,
+            "coat_right_from_start_deg": 0.0
+          },
+          {
+            "frame": 1,
+            "tail_tip_from_start_mm": 1.26934,
+            "coat_left_from_start_deg": 0.163129,
+            "coat_right_from_start_deg": 0.167859
+          },
+          {
+            "frame": 2,
+            "tail_tip_from_start_mm": 2.5185,
+            "coat_left_from_start_deg": 0.333378,
+            "coat_right_from_start_deg": 0.333378
+          },
+          {
+            "frame": 3,
+            "tail_tip_from_start_mm": 3.74221,
+            "coat_left_from_start_deg": 0.506676,
+            "coat_right_from_start_deg": 0.508218
+          },
+          {
+            "frame": 4,
+            "tail_tip_from_start_mm": 4.93576,
+            "coat_left_from_start_deg": 0.680698,
+            "coat_right_from_start_deg": 0.681846
+          },
+          {
+            "frame": 5,
+            "tail_tip_from_start_mm": 6.09435,
+            "coat_left_from_start_deg": 0.855917,
+            "coat_right_from_start_deg": 0.856831
+          },
+          {
+            "frame": 6,
+            "tail_tip_from_start_mm": 7.2141,
+            "coat_left_from_start_deg": 1.029446,
+            "coat_right_from_start_deg": 1.030206
+          },
+          {
+            "frame": 7,
+            "tail_tip_from_start_mm": 8.29137,
+            "coat_left_from_start_deg": 1.200714,
+            "coat_right_from_start_deg": 1.200714
+          },
+          {
+            "frame": 8,
+            "tail_tip_from_start_mm": 9.32318,
+            "coat_left_from_start_deg": 1.367138,
+            "coat_right_from_start_deg": 1.367711
+          },
+          {
+            "frame": 9,
+            "tail_tip_from_start_mm": 10.30704,
+            "coat_left_from_start_deg": 1.529277,
+            "coat_right_from_start_deg": 1.5303
+          },
+          {
+            "frame": 10,
+            "tail_tip_from_start_mm": 11.24099,
+            "coat_left_from_start_deg": 1.685582,
+            "coat_right_from_start_deg": 1.685118
+          },
+          {
+            "frame": 11,
+            "tail_tip_from_start_mm": 12.12397,
+            "coat_left_from_start_deg": 1.833278,
+            "coat_right_from_start_deg": 1.833278
+          },
+          {
+            "frame": 12,
+            "tail_tip_from_start_mm": 12.95511,
+            "coat_left_from_start_deg": 1.972712,
+            "coat_right_from_start_deg": 1.973108
+          },
+          {
+            "frame": 13,
+            "tail_tip_from_start_mm": 13.73434,
+            "coat_left_from_start_deg": 2.102921,
+            "coat_right_from_start_deg": 2.102549
+          },
+          {
+            "frame": 14,
+            "tail_tip_from_start_mm": 14.46217,
+            "coat_left_from_start_deg": 2.222359,
+            "coat_right_from_start_deg": 2.222007
+          },
+          {
+            "frame": 15,
+            "tail_tip_from_start_mm": 15.13975,
+            "coat_left_from_start_deg": 2.329994,
+            "coat_right_from_start_deg": 2.330329
+          },
+          {
+            "frame": 16,
+            "tail_tip_from_start_mm": 15.76866,
+            "coat_left_from_start_deg": 2.42546,
+            "coat_right_from_start_deg": 2.42546
+          },
+          {
+            "frame": 17,
+            "tail_tip_from_start_mm": 16.35087,
+            "coat_left_from_start_deg": 2.507652,
+            "coat_right_from_start_deg": 2.507964
+          },
+          {
+            "frame": 18,
+            "tail_tip_from_start_mm": 16.8889,
+            "coat_left_from_start_deg": 2.57632,
+            "coat_right_from_start_deg": 2.576016
+          },
+          {
+            "frame": 19,
+            "tail_tip_from_start_mm": 17.38592,
+            "coat_left_from_start_deg": 2.63044,
+            "coat_right_from_start_deg": 2.630142
+          },
+          {
+            "frame": 20,
+            "tail_tip_from_start_mm": 17.84497,
+            "coat_left_from_start_deg": 2.670017,
+            "coat_right_from_start_deg": 2.67031
+          },
+          {
+            "frame": 21,
+            "tail_tip_from_start_mm": 18.26939,
+            "coat_left_from_start_deg": 2.694821,
+            "coat_right_from_start_deg": 2.69453
+          },
+          {
+            "frame": 22,
+            "tail_tip_from_start_mm": 18.66299,
+            "coat_left_from_start_deg": 2.7041,
+            "coat_right_from_start_deg": 2.70381
+          },
+          {
+            "frame": 23,
+            "tail_tip_from_start_mm": 19.02921,
+            "coat_left_from_start_deg": 2.698594,
+            "coat_right_from_start_deg": 2.698594
+          },
+          {
+            "frame": 24,
+            "tail_tip_from_start_mm": 19.37189,
+            "coat_left_from_start_deg": 2.677336,
+            "coat_right_from_start_deg": 2.677628
+          },
+          {
+            "frame": 25,
+            "tail_tip_from_start_mm": 19.69432,
+            "coat_left_from_start_deg": 2.64202,
+            "coat_right_from_start_deg": 2.641427
+          },
+          {
+            "frame": 26,
+            "tail_tip_from_start_mm": 19.99962,
+            "coat_left_from_start_deg": 2.591164,
+            "coat_right_from_start_deg": 2.591466
+          },
+          {
+            "frame": 27,
+            "tail_tip_from_start_mm": 20.29079,
+            "coat_left_from_start_deg": 2.526311,
+            "coat_right_from_start_deg": 2.526001
+          },
+          {
+            "frame": 28,
+            "tail_tip_from_start_mm": 20.57008,
+            "coat_left_from_start_deg": 2.447307,
+            "coat_right_from_start_deg": 2.447307
+          },
+          {
+            "frame": 29,
+            "tail_tip_from_start_mm": 20.83951,
+            "coat_left_from_start_deg": 2.354722,
+            "coat_right_from_start_deg": 2.355386
+          },
+          {
+            "frame": 30,
+            "tail_tip_from_start_mm": 21.10054,
+            "coat_left_from_start_deg": 2.250707,
+            "coat_right_from_start_deg": 2.250011
+          },
+          {
+            "frame": 31,
+            "tail_tip_from_start_mm": 21.35369,
+            "coat_left_from_start_deg": 2.133958,
+            "coat_right_from_start_deg": 2.133958
+          },
+          {
+            "frame": 32,
+            "tail_tip_from_start_mm": 21.59921,
+            "coat_left_from_start_deg": 2.006934,
+            "coat_right_from_start_deg": 2.006154
+          },
+          {
+            "frame": 33,
+            "tail_tip_from_start_mm": 21.83648,
+            "coat_left_from_start_deg": 1.869635,
+            "coat_right_from_start_deg": 1.869216
+          },
+          {
+            "frame": 34,
+            "tail_tip_from_start_mm": 22.06442,
+            "coat_left_from_start_deg": 1.723693,
+            "coat_right_from_start_deg": 1.723239
+          },
+          {
+            "frame": 35,
+            "tail_tip_from_start_mm": 22.28118,
+            "coat_left_from_start_deg": 1.56919,
+            "coat_right_from_start_deg": 1.56919
+          },
+          {
+            "frame": 36,
+            "tail_tip_from_start_mm": 22.48448,
+            "coat_left_from_start_deg": 1.408311,
+            "coat_right_from_start_deg": 1.408867
+          },
+          {
+            "frame": 37,
+            "tail_tip_from_start_mm": 22.67146,
+            "coat_left_from_start_deg": 1.242992,
+            "coat_right_from_start_deg": 1.242362
+          },
+          {
+            "frame": 38,
+            "tail_tip_from_start_mm": 22.83891,
+            "coat_left_from_start_deg": 1.073367,
+            "coat_right_from_start_deg": 1.073367
+          },
+          {
+            "frame": 39,
+            "tail_tip_from_start_mm": 22.98316,
+            "coat_left_from_start_deg": 0.89961,
+            "coat_right_from_start_deg": 0.89961
+          },
+          {
+            "frame": 40,
+            "tail_tip_from_start_mm": 23.10044,
+            "coat_left_from_start_deg": 0.724154,
+            "coat_right_from_start_deg": 0.725234
+          },
+          {
+            "frame": 41,
+            "tail_tip_from_start_mm": 23.18666,
+            "coat_left_from_start_deg": 0.551073,
+            "coat_right_from_start_deg": 0.549651
+          },
+          {
+            "frame": 42,
+            "tail_tip_from_start_mm": 23.23763,
+            "coat_left_from_start_deg": 0.377423,
+            "coat_right_from_start_deg": 0.375344
+          },
+          {
+            "frame": 43,
+            "tail_tip_from_start_mm": 23.24923,
+            "coat_left_from_start_deg": 0.209357,
+            "coat_right_from_start_deg": 0.209357
+          },
+          {
+            "frame": 44,
+            "tail_tip_from_start_mm": 23.21739,
+            "coat_left_from_start_deg": 0.0,
+            "coat_right_from_start_deg": 0.039565
+          },
+          {
+            "frame": 45,
+            "tail_tip_from_start_mm": 23.13806,
+            "coat_left_from_start_deg": 0.111906,
+            "coat_right_from_start_deg": 0.118694
+          },
+          {
+            "frame": 46,
+            "tail_tip_from_start_mm": 23.0076,
+            "coat_left_from_start_deg": 0.274112,
+            "coat_right_from_start_deg": 0.276953
+          },
+          {
+            "frame": 47,
+            "tail_tip_from_start_mm": 22.82246,
+            "coat_left_from_start_deg": 0.424284,
+            "coat_right_from_start_deg": 0.424284
+          },
+          {
+            "frame": 48,
+            "tail_tip_from_start_mm": 22.57957,
+            "coat_left_from_start_deg": 0.563711,
+            "coat_right_from_start_deg": 0.563711
+          },
+          {
+            "frame": 49,
+            "tail_tip_from_start_mm": 22.27622,
+            "coat_left_from_start_deg": 0.69323,
+            "coat_right_from_start_deg": 0.69323
+          },
+          {
+            "frame": 50,
+            "tail_tip_from_start_mm": 21.91004,
+            "coat_left_from_start_deg": 0.811801,
+            "coat_right_from_start_deg": 0.811801
+          },
+          {
+            "frame": 51,
+            "tail_tip_from_start_mm": 21.47929,
+            "coat_left_from_start_deg": 0.920253,
+            "coat_right_from_start_deg": 0.920253
+          },
+          {
+            "frame": 52,
+            "tail_tip_from_start_mm": 20.98269,
+            "coat_left_from_start_deg": 1.016438,
+            "coat_right_from_start_deg": 1.016438
+          },
+          {
+            "frame": 53,
+            "tail_tip_from_start_mm": 20.41935,
+            "coat_left_from_start_deg": 1.09788,
+            "coat_right_from_start_deg": 1.098592
+          },
+          {
+            "frame": 54,
+            "tail_tip_from_start_mm": 19.78927,
+            "coat_left_from_start_deg": 1.166325,
+            "coat_right_from_start_deg": 1.166325
+          },
+          {
+            "frame": 55,
+            "tail_tip_from_start_mm": 19.09271,
+            "coat_left_from_start_deg": 1.221395,
+            "coat_right_from_start_deg": 1.221395
+          },
+          {
+            "frame": 56,
+            "tail_tip_from_start_mm": 18.33066,
+            "coat_left_from_start_deg": 1.2605,
+            "coat_right_from_start_deg": 1.2605
+          },
+          {
+            "frame": 57,
+            "tail_tip_from_start_mm": 17.50471,
+            "coat_left_from_start_deg": 1.285707,
+            "coat_right_from_start_deg": 1.285707
+          },
+          {
+            "frame": 58,
+            "tail_tip_from_start_mm": 16.61679,
+            "coat_left_from_start_deg": 1.294806,
+            "coat_right_from_start_deg": 1.294201
+          },
+          {
+            "frame": 59,
+            "tail_tip_from_start_mm": 15.66981,
+            "coat_left_from_start_deg": 1.289354,
+            "coat_right_from_start_deg": 1.289354
+          },
+          {
+            "frame": 60,
+            "tail_tip_from_start_mm": 14.66689,
+            "coat_left_from_start_deg": 1.26793,
+            "coat_right_from_start_deg": 1.268547
+          },
+          {
+            "frame": 61,
+            "tail_tip_from_start_mm": 13.61167,
+            "coat_left_from_start_deg": 1.232241,
+            "coat_right_from_start_deg": 1.232241
+          },
+          {
+            "frame": 62,
+            "tail_tip_from_start_mm": 12.50848,
+            "coat_left_from_start_deg": 1.181659,
+            "coat_right_from_start_deg": 1.182321
+          },
+          {
+            "frame": 63,
+            "tail_tip_from_start_mm": 11.36183,
+            "coat_left_from_start_deg": 1.116962,
+            "coat_right_from_start_deg": 1.116962
+          },
+          {
+            "frame": 64,
+            "tail_tip_from_start_mm": 10.17686,
+            "coat_left_from_start_deg": 1.038529,
+            "coat_right_from_start_deg": 1.037775
+          },
+          {
+            "frame": 65,
+            "tail_tip_from_start_mm": 8.95888,
+            "coat_left_from_start_deg": 0.945425,
+            "coat_right_from_start_deg": 0.946252
+          },
+          {
+            "frame": 66,
+            "tail_tip_from_start_mm": 7.7134,
+            "coat_left_from_start_deg": 0.841159,
+            "coat_right_from_start_deg": 0.840228
+          },
+          {
+            "frame": 67,
+            "tail_tip_from_start_mm": 6.4464,
+            "coat_left_from_start_deg": 0.723072,
+            "coat_right_from_start_deg": 0.724154
+          },
+          {
+            "frame": 68,
+            "tail_tip_from_start_mm": 5.16382,
+            "coat_left_from_start_deg": 0.597414,
+            "coat_right_from_start_deg": 0.596103
+          },
+          {
+            "frame": 69,
+            "tail_tip_from_start_mm": 3.87181,
+            "coat_left_from_start_deg": 0.4597,
+            "coat_right_from_start_deg": 0.457995
+          },
+          {
+            "frame": 70,
+            "tail_tip_from_start_mm": 2.57644,
+            "coat_left_from_start_deg": 0.314035,
+            "coat_right_from_start_deg": 0.311533
+          },
+          {
+            "frame": 71,
+            "tail_tip_from_start_mm": 1.28389,
+            "coat_left_from_start_deg": 0.158259,
+            "coat_right_from_start_deg": 0.153233
+          },
+          {
+            "frame": 72,
+            "tail_tip_from_start_mm": 0.0,
+            "coat_left_from_start_deg": 0.0,
+            "coat_right_from_start_deg": 0.0
+          }
+        ]
+      },
+      "run-loop": {
+        "frames": 21,
+        "floor_mm": [
+          0.1558,
+          1.5552
+        ],
+        "contact": {
+          "tail/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 12.0031
+          },
+          "tail/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 47.4533
+          },
+          "tail/handL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 244.6292
+          },
+          "tail/handR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 240.3799
+          },
+          "tail/bootL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 148.6514
+          },
+          "tail/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 151.326
+          },
+          "handL/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 152.7445
+          },
+          "handR/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 148.733
+          },
+          "handL/buckle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 201.9426
+          },
+          "handR/buckle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 210.6338
+          },
+          "handL/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 55.4046
+          },
+          "handR/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 73.5614
+          },
+          "handL/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 48.1974
+          },
+          "handR/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 50.2137
+          },
+          "bootL/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 103.3949
+          },
+          "brim/sleeveL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 165.5167
+          },
+          "brim/sleeveR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 166.7032
+          }
+        },
+        "control_excursion": [
+          {
+            "frame": 0,
+            "tail_tip_from_start_mm": 0.0,
+            "coat_left_from_start_deg": 0.0,
+            "coat_right_from_start_deg": 0.0
+          },
+          {
+            "frame": 1,
+            "tail_tip_from_start_mm": 4.46219,
+            "coat_left_from_start_deg": 0.611656,
+            "coat_right_from_start_deg": 0.610375
+          },
+          {
+            "frame": 2,
+            "tail_tip_from_start_mm": 8.50149,
+            "coat_left_from_start_deg": 1.234779,
+            "coat_right_from_start_deg": 1.234779
+          },
+          {
+            "frame": 3,
+            "tail_tip_from_start_mm": 11.95145,
+            "coat_left_from_start_deg": 1.804446,
+            "coat_right_from_start_deg": 1.804879
+          },
+          {
+            "frame": 4,
+            "tail_tip_from_start_mm": 14.7392,
+            "coat_left_from_start_deg": 2.266993,
+            "coat_right_from_start_deg": 2.266993
+          },
+          {
+            "frame": 5,
+            "tail_tip_from_start_mm": 16.8889,
+            "coat_left_from_start_deg": 2.57632,
+            "coat_right_from_start_deg": 2.576016
+          },
+          {
+            "frame": 6,
+            "tail_tip_from_start_mm": 18.50907,
+            "coat_left_from_start_deg": 2.702073,
+            "coat_right_from_start_deg": 2.701783
+          },
+          {
+            "frame": 7,
+            "tail_tip_from_start_mm": 19.75661,
+            "coat_left_from_start_deg": 2.632819,
+            "coat_right_from_start_deg": 2.632819
+          },
+          {
+            "frame": 8,
+            "tail_tip_from_start_mm": 20.78641,
+            "coat_left_from_start_deg": 2.374583,
+            "coat_right_from_start_deg": 2.374583
+          },
+          {
+            "frame": 9,
+            "tail_tip_from_start_mm": 21.69512,
+            "coat_left_from_start_deg": 1.952772,
+            "coat_right_from_start_deg": 1.952772
+          },
+          {
+            "frame": 10,
+            "tail_tip_from_start_mm": 22.48449,
+            "coat_left_from_start_deg": 1.408311,
+            "coat_right_from_start_deg": 1.408867
+          },
+          {
+            "frame": 11,
+            "tail_tip_from_start_mm": 23.05704,
+            "coat_left_from_start_deg": 0.795242,
+            "coat_right_from_start_deg": 0.795242
+          },
+          {
+            "frame": 12,
+            "tail_tip_from_start_mm": 23.24649,
+            "coat_left_from_start_deg": 0.172458,
+            "coat_right_from_start_deg": 0.172458
+          },
+          {
+            "frame": 13,
+            "tail_tip_from_start_mm": 22.86402,
+            "coat_left_from_start_deg": 0.395647,
+            "coat_right_from_start_deg": 0.395647
+          },
+          {
+            "frame": 14,
+            "tail_tip_from_start_mm": 21.7456,
+            "coat_left_from_start_deg": 0.857744,
+            "coat_right_from_start_deg": 0.856831
+          },
+          {
+            "frame": 15,
+            "tail_tip_from_start_mm": 19.7893,
+            "coat_left_from_start_deg": 1.166325,
+            "coat_right_from_start_deg": 1.166325
+          },
+          {
+            "frame": 16,
+            "tail_tip_from_start_mm": 16.97924,
+            "coat_left_from_start_deg": 1.292386,
+            "coat_right_from_start_deg": 1.292386
+          },
+          {
+            "frame": 17,
+            "tail_tip_from_start_mm": 13.39478,
+            "coat_left_from_start_deg": 1.223956,
+            "coat_right_from_start_deg": 1.223956
+          },
+          {
+            "frame": 18,
+            "tail_tip_from_start_mm": 9.20491,
+            "coat_left_from_start_deg": 0.964278,
+            "coat_right_from_start_deg": 0.964278
+          },
+          {
+            "frame": 19,
+            "tail_tip_from_start_mm": 4.64782,
+            "coat_left_from_start_deg": 0.543925,
+            "coat_right_from_start_deg": 0.543925
+          },
+          {
+            "frame": 20,
+            "tail_tip_from_start_mm": 0.0,
+            "coat_left_from_start_deg": 0.0,
+            "coat_right_from_start_deg": 0.0
+          }
+        ]
+      },
+      "turn": {
+        "frames": 37,
+        "floor_mm": [
+          0.1557,
+          0.1942
+        ],
+        "contact": {
+          "tail/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 12.8479
+          },
+          "tail/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 46.2521
+          },
+          "tail/handL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 256.8464
+          },
+          "tail/handR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 253.3467
+          },
+          "tail/bootL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 160.6706
+          },
+          "tail/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 174.3319
+          },
+          "handL/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 180.9603
+          },
+          "handR/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 178.3669
+          },
+          "handL/buckle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 228.9813
+          },
+          "handR/buckle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 237.2499
+          },
+          "handL/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 63.0639
+          },
+          "handR/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 85.2552
+          },
+          "handL/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 66.5835
+          },
+          "handR/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 68.8294
+          },
+          "bootL/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 26.6709
+          },
+          "brim/sleeveL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 170.8365
+          },
+          "brim/sleeveR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 173.4058
+          }
+        },
+        "control_excursion": [
+          {
+            "frame": 0,
+            "tail_tip_from_start_mm": 0.0,
+            "coat_left_from_start_deg": 0.0,
+            "coat_right_from_start_deg": 0.0
+          },
+          {
+            "frame": 1,
+            "tail_tip_from_start_mm": 2.47503,
+            "coat_left_from_start_deg": 0.335718,
+            "coat_right_from_start_deg": 0.333378
+          },
+          {
+            "frame": 2,
+            "tail_tip_from_start_mm": 4.7952,
+            "coat_left_from_start_deg": 0.680698,
+            "coat_right_from_start_deg": 0.680698
+          },
+          {
+            "frame": 3,
+            "tail_tip_from_start_mm": 6.97729,
+            "coat_left_from_start_deg": 1.029446,
+            "coat_right_from_start_deg": 1.030206
+          },
+          {
+            "frame": 4,
+            "tail_tip_from_start_mm": 9.05027,
+            "coat_left_from_start_deg": 1.367138,
+            "coat_right_from_start_deg": 1.367711
+          },
+          {
+            "frame": 5,
+            "tail_tip_from_start_mm": 11.05256,
+            "coat_left_from_start_deg": 1.685582,
+            "coat_right_from_start_deg": 1.685118
+          },
+          {
+            "frame": 6,
+            "tail_tip_from_start_mm": 13.02889,
+            "coat_left_from_start_deg": 1.972712,
+            "coat_right_from_start_deg": 1.973108
+          },
+          {
+            "frame": 7,
+            "tail_tip_from_start_mm": 15.02279,
+            "coat_left_from_start_deg": 2.222359,
+            "coat_right_from_start_deg": 2.222007
+          },
+          {
+            "frame": 8,
+            "tail_tip_from_start_mm": 17.06862,
+            "coat_left_from_start_deg": 2.42546,
+            "coat_right_from_start_deg": 2.42546
+          },
+          {
+            "frame": 9,
+            "tail_tip_from_start_mm": 19.18432,
+            "coat_left_from_start_deg": 2.57632,
+            "coat_right_from_start_deg": 2.576016
+          },
+          {
+            "frame": 10,
+            "tail_tip_from_start_mm": 21.36675,
+            "coat_left_from_start_deg": 2.670017,
+            "coat_right_from_start_deg": 2.669724
+          },
+          {
+            "frame": 11,
+            "tail_tip_from_start_mm": 23.59091,
+            "coat_left_from_start_deg": 2.7041,
+            "coat_right_from_start_deg": 2.70381
+          },
+          {
+            "frame": 12,
+            "tail_tip_from_start_mm": 25.81207,
+            "coat_left_from_start_deg": 2.677336,
+            "coat_right_from_start_deg": 2.677628
+          },
+          {
+            "frame": 13,
+            "tail_tip_from_start_mm": 27.97093,
+            "coat_left_from_start_deg": 2.591164,
+            "coat_right_from_start_deg": 2.591466
+          },
+          {
+            "frame": 14,
+            "tail_tip_from_start_mm": 29.9997,
+            "coat_left_from_start_deg": 2.447307,
+            "coat_right_from_start_deg": 2.447307
+          },
+          {
+            "frame": 15,
+            "tail_tip_from_start_mm": 31.82837,
+            "coat_left_from_start_deg": 2.250707,
+            "coat_right_from_start_deg": 2.250359
+          },
+          {
+            "frame": 16,
+            "tail_tip_from_start_mm": 33.39069,
+            "coat_left_from_start_deg": 2.006154,
+            "coat_right_from_start_deg": 2.006544
+          },
+          {
+            "frame": 17,
+            "tail_tip_from_start_mm": 34.62906,
+            "coat_left_from_start_deg": 1.723693,
+            "coat_right_from_start_deg": 1.723239
+          },
+          {
+            "frame": 18,
+            "tail_tip_from_start_mm": 35.49705,
+            "coat_left_from_start_deg": 1.408867,
+            "coat_right_from_start_deg": 1.408867
+          },
+          {
+            "frame": 19,
+            "tail_tip_from_start_mm": 35.96248,
+            "coat_left_from_start_deg": 1.072637,
+            "coat_right_from_start_deg": 1.073367
+          },
+          {
+            "frame": 20,
+            "tail_tip_from_start_mm": 36.00717,
+            "coat_left_from_start_deg": 0.724154,
+            "coat_right_from_start_deg": 0.726312
+          },
+          {
+            "frame": 21,
+            "tail_tip_from_start_mm": 35.62728,
+            "coat_left_from_start_deg": 0.377423,
+            "coat_right_from_start_deg": 0.375344
+          },
+          {
+            "frame": 22,
+            "tail_tip_from_start_mm": 34.83155,
+            "coat_left_from_start_deg": 0.0,
+            "coat_right_from_start_deg": 0.0
+          },
+          {
+            "frame": 23,
+            "tail_tip_from_start_mm": 33.63961,
+            "coat_left_from_start_deg": 0.274112,
+            "coat_right_from_start_deg": 0.276953
+          },
+          {
+            "frame": 24,
+            "tail_tip_from_start_mm": 32.07963,
+            "coat_left_from_start_deg": 0.563711,
+            "coat_right_from_start_deg": 0.56232
+          },
+          {
+            "frame": 25,
+            "tail_tip_from_start_mm": 30.18693,
+            "coat_left_from_start_deg": 0.811801,
+            "coat_right_from_start_deg": 0.811801
+          },
+          {
+            "frame": 26,
+            "tail_tip_from_start_mm": 28.00113,
+            "coat_left_from_start_deg": 1.016438,
+            "coat_right_from_start_deg": 1.016438
+          },
+          {
+            "frame": 27,
+            "tail_tip_from_start_mm": 25.56524,
+            "coat_left_from_start_deg": 1.166325,
+            "coat_right_from_start_deg": 1.166325
+          },
+          {
+            "frame": 28,
+            "tail_tip_from_start_mm": 22.92459,
+            "coat_left_from_start_deg": 1.2605,
+            "coat_right_from_start_deg": 1.2605
+          },
+          {
+            "frame": 29,
+            "tail_tip_from_start_mm": 20.12554,
+            "coat_left_from_start_deg": 1.294806,
+            "coat_right_from_start_deg": 1.294201
+          },
+          {
+            "frame": 30,
+            "tail_tip_from_start_mm": 17.21569,
+            "coat_left_from_start_deg": 1.26793,
+            "coat_right_from_start_deg": 1.268547
+          },
+          {
+            "frame": 31,
+            "tail_tip_from_start_mm": 14.24239,
+            "coat_left_from_start_deg": 1.181659,
+            "coat_right_from_start_deg": 1.181659
+          },
+          {
+            "frame": 32,
+            "tail_tip_from_start_mm": 11.25313,
+            "coat_left_from_start_deg": 1.038529,
+            "coat_right_from_start_deg": 1.037775
+          },
+          {
+            "frame": 33,
+            "tail_tip_from_start_mm": 8.2939,
+            "coat_left_from_start_deg": 0.841159,
+            "coat_right_from_start_deg": 0.840228
+          },
+          {
+            "frame": 34,
+            "tail_tip_from_start_mm": 5.4078,
+            "coat_left_from_start_deg": 0.597414,
+            "coat_right_from_start_deg": 0.597414
+          },
+          {
+            "frame": 35,
+            "tail_tip_from_start_mm": 2.6331,
+            "coat_left_from_start_deg": 0.311533,
+            "coat_right_from_start_deg": 0.311533
+          },
+          {
+            "frame": 36,
+            "tail_tip_from_start_mm": 0.00012,
+            "coat_left_from_start_deg": 0.0,
+            "coat_right_from_start_deg": 0.0
+          }
+        ]
+      },
+      "walk-loop": {
+        "frames": 31,
+        "floor_mm": [
+          0.1558,
+          0.1943
+        ],
+        "contact": {
+          "tail/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 11.9324
+          },
+          "tail/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 47.4273
+          },
+          "tail/handL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 248.3305
+          },
+          "tail/handR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 244.067
+          },
+          "tail/bootL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 161.2624
+          },
+          "tail/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 181.8496
+          },
+          "handL/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 159.0482
+          },
+          "handR/poppies": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 155.2456
+          },
+          "handL/buckle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 217.9352
+          },
+          "handR/buckle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 226.5079
+          },
+          "handL/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 58.544
+          },
+          "handR/breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 86.4634
+          },
+          "handL/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 49.3534
+          },
+          "handR/coat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 52.0455
+          },
+          "bootL/bootR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 99.1871
+          },
+          "brim/sleeveL": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 168.5752
+          },
+          "brim/sleeveR": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0,
+            "min_vertex_clearance_mm": 169.8831
+          }
+        },
+        "control_excursion": [
+          {
+            "frame": 0,
+            "tail_tip_from_start_mm": 0.0,
+            "coat_left_from_start_deg": 0.0,
+            "coat_right_from_start_deg": 0.0
+          },
+          {
+            "frame": 1,
+            "tail_tip_from_start_mm": 3.01127,
+            "coat_left_from_start_deg": 0.403482,
+            "coat_right_from_start_deg": 0.401538
+          },
+          {
+            "frame": 2,
+            "tail_tip_from_start_mm": 5.86561,
+            "coat_left_from_start_deg": 0.822338,
+            "coat_right_from_start_deg": 0.822338
+          },
+          {
+            "frame": 3,
+            "tail_tip_from_start_mm": 8.50145,
+            "coat_left_from_start_deg": 1.234779,
+            "coat_right_from_start_deg": 1.234779
+          },
+          {
+            "frame": 4,
+            "tail_tip_from_start_mm": 10.87343,
+            "coat_left_from_start_deg": 1.62313,
+            "coat_right_from_start_deg": 1.623612
+          },
+          {
+            "frame": 5,
+            "tail_tip_from_start_mm": 12.95504,
+            "coat_left_from_start_deg": 1.972712,
+            "coat_right_from_start_deg": 1.973108
+          },
+          {
+            "frame": 6,
+            "tail_tip_from_start_mm": 14.73917,
+            "coat_left_from_start_deg": 2.266993,
+            "coat_right_from_start_deg": 2.266993
+          },
+          {
+            "frame": 7,
+            "tail_tip_from_start_mm": 16.23793,
+            "coat_left_from_start_deg": 2.491996,
+            "coat_right_from_start_deg": 2.491996
+          },
+          {
+            "frame": 8,
+            "tail_tip_from_start_mm": 17.48053,
+            "coat_left_from_start_deg": 2.639648,
+            "coat_right_from_start_deg": 2.639648
+          },
+          {
+            "frame": 9,
+            "tail_tip_from_start_mm": 18.50904,
+            "coat_left_from_start_deg": 2.702073,
+            "coat_right_from_start_deg": 2.701783
+          },
+          {
+            "frame": 10,
+            "tail_tip_from_start_mm": 19.3718,
+            "coat_left_from_start_deg": 2.677336,
+            "coat_right_from_start_deg": 2.677628
+          },
+          {
+            "frame": 11,
+            "tail_tip_from_start_mm": 20.11764,
+            "coat_left_from_start_deg": 2.566884,
+            "coat_right_from_start_deg": 2.566884
+          },
+          {
+            "frame": 12,
+            "tail_tip_from_start_mm": 20.78635,
+            "coat_left_from_start_deg": 2.374583,
+            "coat_right_from_start_deg": 2.374583
+          },
+          {
+            "frame": 13,
+            "tail_tip_from_start_mm": 21.40338,
+            "coat_left_from_start_deg": 2.109239,
+            "coat_right_from_start_deg": 2.109239
+          },
+          {
+            "frame": 14,
+            "tail_tip_from_start_mm": 21.97439,
+            "coat_left_from_start_deg": 1.783064,
+            "coat_right_from_start_deg": 1.782186
+          },
+          {
+            "frame": 15,
+            "tail_tip_from_start_mm": 22.48446,
+            "coat_left_from_start_deg": 1.408311,
+            "coat_right_from_start_deg": 1.408867
+          },
+          {
+            "frame": 16,
+            "tail_tip_from_start_mm": 22.89955,
+            "coat_left_from_start_deg": 1.003262,
+            "coat_right_from_start_deg": 1.004042
+          },
+          {
+            "frame": 17,
+            "tail_tip_from_start_mm": 23.17209,
+            "coat_left_from_start_deg": 0.58684,
+            "coat_right_from_start_deg": 0.58684
+          },
+          {
+            "frame": 18,
+            "tail_tip_from_start_mm": 23.24645,
+            "coat_left_from_start_deg": 0.172458,
+            "coat_right_from_start_deg": 0.172458
+          },
+          {
+            "frame": 19,
+            "tail_tip_from_start_mm": 23.06615,
+            "coat_left_from_start_deg": 0.213062,
+            "coat_right_from_start_deg": 0.216705
+          },
+          {
+            "frame": 20,
+            "tail_tip_from_start_mm": 22.57955,
+            "coat_left_from_start_deg": 0.563711,
+            "coat_right_from_start_deg": 0.563711
+          },
+          {
+            "frame": 21,
+            "tail_tip_from_start_mm": 21.74559,
+            "coat_left_from_start_deg": 0.857744,
+            "coat_right_from_start_deg": 0.856831
+          },
+          {
+            "frame": 22,
+            "tail_tip_from_start_mm": 20.53734,
+            "coat_left_from_start_deg": 1.082805,
+            "coat_right_from_start_deg": 1.083527
+          },
+          {
+            "frame": 23,
+            "tail_tip_from_start_mm": 18.94549,
+            "coat_left_from_start_deg": 1.229698,
+            "coat_right_from_start_deg": 1.229698
+          },
+          {
+            "frame": 24,
+            "tail_tip_from_start_mm": 16.97919,
+            "coat_left_from_start_deg": 1.292386,
+            "coat_right_from_start_deg": 1.292386
+          },
+          {
+            "frame": 25,
+            "tail_tip_from_start_mm": 14.66689,
+            "coat_left_from_start_deg": 1.26793,
+            "coat_right_from_start_deg": 1.268547
+          },
+          {
+            "frame": 26,
+            "tail_tip_from_start_mm": 12.05476,
+            "coat_left_from_start_deg": 1.156891,
+            "coat_right_from_start_deg": 1.157568
+          },
+          {
+            "frame": 27,
+            "tail_tip_from_start_mm": 9.2049,
+            "coat_left_from_start_deg": 0.964278,
+            "coat_right_from_start_deg": 0.964278
+          },
+          {
+            "frame": 28,
+            "tail_tip_from_start_mm": 6.19086,
+            "coat_left_from_start_deg": 0.699972,
+            "coat_right_from_start_deg": 0.699972
+          },
+          {
+            "frame": 29,
+            "tail_tip_from_start_mm": 3.09456,
+            "coat_left_from_start_deg": 0.37115,
+            "coat_right_from_start_deg": 0.373253
+          },
+          {
+            "frame": 30,
+            "tail_tip_from_start_mm": 0.0,
+            "coat_left_from_start_deg": 0.0,
+            "coat_right_from_start_deg": 0.0
+          }
+        ]
+      }
+    }
+  }
+}
