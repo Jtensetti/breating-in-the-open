@@ -1,4 +1,4 @@
-"""Motion fitting for two Dry Nave male variants. Retains the base material assignments.
+"""Motion fitting for two Dry Nave male variants. Groups opaque trim by surface response.
 The coat/flap movement and bead pendulum response are baked at 30 Hz.
 """
 import sys,bpy
@@ -12,6 +12,73 @@ from finish_fox import Fox,SIDES,rot,ease,mix,chain
 FIT={'V112':(1.89/910,56,52,256,445,505,610,720,780,(98,0,700),(118,-10,557),(136,-29,444),'stairs'),
      'V212':(1.86/910,58,47,275,445,547,632,721,785,(95,0,692),(125,-12,555),(144,-34,457),'saddle')}
 DUR={'idle-loop':72,'walk-loop':30,'run-loop':20,'turn':36}
+def fit_uv(parts):
+    # The standing study skipped the transparent sections. Give the
+    # reduced coat and vest a common atlas after simplifying the panels.
+    bpy.ops.object.select_all(action='DESELECT')
+    for part in parts:
+        part.select_set(True)
+    bpy.context.view_layer.objects.active = parts[0]
+    bpy.ops.object.mode_set(mode='EDIT')
+    try:
+        bpy.ops.mesh.select_all(action='SELECT')
+        bpy.ops.uv.smart_project(angle_limit=pi/3, island_margin=.0014,
+                                 margin_method='ADD', scale_to_bounds=True)
+    finally:
+        bpy.ops.object.mode_set(mode='OBJECT')
+    for part in parts:
+        for pt in part.data.uv_layers.active.data:
+            pt.uv = tuple(.001 + coord * .998 for coord in pt.uv)
+            if not all(0 <= coord <= 1 for coord in pt.uv):
+                raise ValueError('UV outside sheet on ' + part.name)
+
+
+def palette(mesh):
+    # Reuse the two opaque shaders. The two transparent plies retain
+    # their distinct alphas in Godot and in the pose sheets.
+    for i, mat in enumerate(mesh.materials):
+        if not (mat.name.startswith('Pigment ') or mat.name == 'Steel pulls'):
+            continue
+        colour = next(n for n in mat.node_tree.nodes if n.type == 'BSDF_PRINCIPLED').inputs['Base Color'].default_value[:]
+        dye = mesh.color_attributes.get('Dye')
+        if dye is None:
+            dye = mesh.color_attributes.new(name='Dye', type='BYTE_COLOR', domain='CORNER')
+        for face in mesh.polygons:
+            if face.material_index == i:
+                for corner in face.loop_indices:
+                    dye.data[corner].color = colour
+        mesh.materials[i] = bpy.data.materials['Hardware' if mat.name == 'Steel pulls' else 'Dyed surfaces']
+
+
+# Retain the density at the knee, hand and sole. Remove more loops
+# from the doubled transparent shell and the hidden head lining.
+# These multipliers apply to the existing per-material budgets.
+SHAFT_DETAIL = {
+    'turquoise waistcoat': 0.28,
+    'Carved mask': 0.4,
+    'Rolled hood': 0.26,
+    'Nape and speckled head': 0.36,
+    'White wrap coat': 0.55,
+    'wash boot': 0.37,
+    'front skirt': 0.52,
+    'turquoise pockets': 0.49,
+    'zip': 0.42,
+    'Pointed front overlap': 0.46,
+    'Hood point': 0.31,
+    'upper arm': 0.48,
+    'turquoise shoulder': 0.34,
+    'Snap placket': 0.45,
+    'side gusset': 0.53,
+    'Rinse seams': 0.43,
+    'gauntlet': 0.54,
+    'Azure sockets': 0.62,
+    'Rear skirt': 0.75,
+    'swab bag': 0.72,
+    'Mask seat': 0.55,
+    'Red sweep': 0.87,
+}
+
+
 @lru_cache(None)
 def spring(clip,n):
     x,v=0.,0.;out=[]
@@ -33,21 +100,25 @@ class Variant(Fox):
         else:
             for ob in self.parts:
                 name=ob.name
-                if name in ('Carved mask','Nape and speckled head'):ratio=.10
-                elif name in ('Mask seat','Azure sockets','Red sweep'):ratio=.19
-                elif name.endswith(('turquoise waistcoat','turquoise shoulder')):ratio=.29
-                elif name.endswith('turquoise pockets'):ratio=.22
-                elif name.endswith(('front zip','back zip')):ratio=.20
-                elif name.endswith(('wash boot','upper arm')):ratio=.22
-                elif name.endswith(('front skirt','side gusset')) or name=='Pointed front overlap':ratio=.43
-                elif name=='Rear skirt':ratio=.26
-                elif name in ('Rolled hood','White wrap coat'):ratio=.33
-                elif name=='Hood point':ratio=.24
-                elif name.endswith(('hand','trouser','gauntlet')) or name=='Seat':ratio=.5
-                else:ratio=.24
+                if name in ('Nape','Nape and speckled head','Night crown','Freckles','Face lining','Mask seat','Carved mask','Porcelain','Brow ridges','Embroidered cap','Fur brim','Red sweep','Azure sockets') or 'lens' in name or 'ear' in name:ratio=.25
+                elif name.endswith(('front zip','back zip','turquoise drops')):ratio=.45
+                elif name.endswith(('gold scrolls','sleeve braid','fur tips')) or name in ('Gold tree','Breast embroidery'):ratio=.24
+                elif name.endswith(('boot','leg wraps','hand','turquoise pockets')):ratio=.48
+                elif name.endswith(('front skirt','side gusset','saddle skirt','turquoise waistcoat','turquoise shoulder')) or name in ('Rear skirt','White wrap coat','Crimson doublet','Pointed front overlap','Rolled hood','Raised collar'):ratio=1
+                else:ratio=.5
+                label = name.removeprefix('Left ').removeprefix('Right ')
+                if label.endswith(' zip'):
+                    label = 'zip'
+                ratio *= SHAFT_DETAIL.get(label, 1.0)
                 if ratio<1:
                     bpy.context.view_layer.objects.active=ob;mod=ob.modifiers.new('Close mesh reduction','DECIMATE');mod.ratio=ratio
                     bpy.ops.object.modifier_apply(modifier=mod.name);ob.data.validate();ob.data.update()
+                palette(ob.data)
+                if name.endswith('wash boot'):
+                    floor = min((ob.matrix_world @ v.co).z for v in ob.data.vertices)
+                    ob.location.z += .00001 - floor
+            bpy.context.view_layer.update()
+            fit_uv(self.parts)
         arm=bpy.data.armatures.new('Dry Nave variant');self.rig=bpy.data.objects.new('Dry Nave variant',arm)
         self.root.users_collection[0].objects.link(self.rig);self.rig.parent=self.root;self.rig['motion_owner']='baked'
         bpy.context.view_layer.objects.active=self.rig;bpy.ops.object.mode_set(mode='EDIT');self.points={}

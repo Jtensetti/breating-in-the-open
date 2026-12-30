@@ -10,7 +10,11 @@ The existing editable static Blend files are unmodified. Separate rigged GLBs ca
 
 ![Shaft doctor in the standing and stair poses with the final step-height gauge](poses/V112.png)
 
-The pale wrap and dark-purple, speckled head preserve the shaft medic identity; the visibly double-layered turquoise vest sits above the waist and its pockets retain the original independent attachments. Godot 4.8 imports the two transparent material alpha values, 0.48 and 0.66. The existing base zip teeth and pulls are retained. The upper seams share the same side weighting and the lower panels spread independently where the zip rails begin. At standing idle, the measured lower-zip edge landmark pairs stay 7.060–34.809 mm apart. Their separations increase in the stair clip: maxima 129.729 mm at the left front, 329.245 mm at left rear, 133.073 mm at right front and 195.170 mm at right rear. These are geometric measurements between sampled lower-edge landmarks, not a zipper interlock simulation. The left/right sole peaks reach 207.535 and 207.488 mm. The render includes an illustrative step-height block at the final pose; the motion has not been checked against production stair geometry or a physical collision proxy at every frame. All named lower garment, zip-rail, trouser, boot, hand/pocket, gauntlet/vest and hood/mask surface tests have zero triangle overlaps across all five imported clips. The lower coat is deliberately more flared at the hips and the trouser width/depth inside the coat is reduced for clearance versus the plate's narrower wrap. Detached-looking rails in the wider gait pose depict the opened fasteners; they are not simulated metal tooth chains. The 17,590-triangle close-view mesh reduces the earlier 41,783 triangles while retaining those attachments and transparent seams. The edge landmark positions are reselected on the sparser geometry: this increases the measured resting landmark distance without an equivalent visible open zip. The sampled action still opens them substantially. Distant LODs remain outside scope.
+The turquoise pockets and the outer shell retain two levels of transparency over the white wrap. Godot reads alpha 0.66 and 0.48. The close fit places all transparent sections on the same UV sheet as the coat and replaces the separate trim pigments with per-corner colour. There are four materials and 17,128 triangles. The editable study remains unchanged.
+
+The four lower openings spread as the knee rises. The two sides of each measured seam are 7.605–15.112 mm apart at idle. Maximum stair openings are 123.305 mm and 519.768 mm on the left, 83.694 mm and 176.543 mm on the right, front then rear. Each sole reaches 207.702 mm. These distances track landmarks near the hem. The fasteners use baked movement without individual metal teeth interlocking. No triangle crossings occurred in 14 named pairs at 227 integer frames, including both boots and the zip rails.
+
+The hood, pouch and raised hand remain distinct. The step block in the sixth view is a height gauge for the final stance. Its position does not establish collision clearance against a moving staircase.
 
 ## V212 · Lord of the Winter Trail · Stormkin
 
@@ -31,7 +35,7 @@ I checked the idle, walk, run, turn and four saddle views. The mask turns clear 
 ```sh
 blender -b -P src/finish_nave_variants_close.py -- V112 V212
 blender -b -P src/review_nave_variants.py -- V112 V212
-godot --headless --script src/test_nave_variants.gd -- "$PWD" V212
+godot --headless --script src/test_nave_variants.gd -- "$PWD" V112 V212
 python3 production/register_rig.py V112 V212
 ```
 

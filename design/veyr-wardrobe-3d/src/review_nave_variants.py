@@ -82,7 +82,7 @@ def review(code,sheet=True):
     if not sheet:return
     for o in list(sc.objects):bpy.data.objects.remove(o,do_unlink=True)
     snap.append(snap[-2]);snap.append(snap[-3]);count=len(snap)
-    spacing=1.83 if code=="V212" else 1.25
+    spacing=1.83 if code=="V212" else 1.65
     for i,(snapshot,angle) in enumerate(zip(snap,[-18,-55,75,-18,0,20,90,180])):
         m=Matrix.Translation(((i-(count-1)/2)*spacing,0,0))@Matrix.Rotation(radians(angle),4,'Z')
         for data,world in snapshot:
@@ -91,8 +91,8 @@ def review(code,sheet=True):
         setup(2832,448,count*spacing,.95,.045,16)
         sc.cycles.samples=3
     else:
-        setup(2400,600,count*spacing,.95,.045,12)
-        sc.cycles.samples=6
+        setup(2760,534,count*spacing,1.05,.045,16)
+        sc.cycles.samples=4
     sc.cycles.max_bounces=2
     if code=='V112':
         from form import _material
