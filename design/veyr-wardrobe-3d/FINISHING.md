@@ -2,7 +2,7 @@
 
 [Figure studies](README.md) · [Build notes](BUILD.md) · [Catalogue](../veyr-wardrobe/catalog.json)
 
-This is a plan. The tools below have been tested. The per-people work starts once all base models are verified.
+Finishing proceeds by people and faction as each set of bases passes review. See the [production register](production/index.md) for individual states and the [handoff](production/HANDOFF.md) for ownership.
 
 ## Tools
 

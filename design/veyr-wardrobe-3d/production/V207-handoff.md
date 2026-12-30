@@ -1,0 +1,9 @@
+# Finishing assignment for Claude · V207
+
+Use the Dust Rider at Jtensetti/breating-in-the-open commit 8f7bdc75289752f864d60505fffe2c4830a498f3 on design/veyr-kit-1.5.1. The register at this revision records 103 bases, including the eight preserved original studies. Codex rechecked the last twelve static additions in Blender and Godot with the fit scripts, inspected four views each and reran the 25 validator tests. Twenty-nine other exports passed both motion tools and pose review. These results do not cover a mounted V207.
+
+Return a source patch through this session for V207 alone. Use the supplied copies of the reference, drawing notes, static render, original construction and finishing modules. Leave all branches, the game client and the original studies alone. Do not commit, publish, request a PR or change any other figure.
+
+Adapt the adult Foxfolk finishing approach to the actual rider. Keep the pointed jacket clear of the root of the brush and below the paired blue flowers at the back. Give the brush a lateral sweep, the ear tips and chin cords secondary movement and the seated hips a credible rise and fall through a trot. Inspect the four views for conflicts and document choices. Correct anatomy, weight each vertex and preserve rigid buckles. Reduce the working copy to the 18,000 triangle budget and one or two materials, with usable UVs and clean loops. Retain the protected V207 files unmodified. Produce the core hierarchy, idle-loop, walk-loop, run-loop, turn and action_V207_trot. Include collision checks and a sheet for the exported poses.
+
+Codex will run the source in Blender 5.3.1, then verify the GLB with validate_rig.py, rig_smoke.gd in Godot 4.8 and inspect the resulting poses before accepting anything. Report any untested assumptions, especially horse, saddle, garment and brush contact. Only claim tests actually run.
