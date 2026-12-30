@@ -4,6 +4,8 @@
 
 The white brush tip, upright ears and short muzzle identify the children across the four outfits. Their proportions and coverings change with the activity. The fur is sculpted in tufts and the cloth is modelled in its resting shape. Each test below belongs to the later motion pass.
 
+![Four cubs at the same scale, in faction order](fox-cubs.jpg)
+
 ## 713 · In the First Snowdrift
 
 [Drawing](../../veyr-wardrobe/plates/713.md) · [Blend](../blend/713.blend) · [GLB](../glb/713.glb) · [Source](../src/m713.py)

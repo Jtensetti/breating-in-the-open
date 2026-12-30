@@ -6,6 +6,8 @@ Both groups use the same order. The first comparison tests what still reads when
 
 ## Elves
 
+![Elves in the four factions at a common scale](elves.jpg)
+
 ### Skeld Watch · The Pass Runner
 
 [111 · Drawing](../../veyr-wardrobe/plates/111.md) · [Blender](../blend/111.blend) · [GLB](../glb/111.glb)
@@ -39,6 +41,8 @@ The striped apron hangs from the waist while a separate knot gathers one side of
 The indigo cloth passes over one shoulder, leaving the working arm uncovered. The two lower wraps end at different heights. The outer panel was widened over the hip after the first side view showed the underlying leg through the cloth. Check the knot under tension during a wading stride.
 
 ## Knytlings
+
+![Knytlings in the four factions at a common scale](knytlings.jpg)
 
 ### Skeld Watch · The Line Master
 
