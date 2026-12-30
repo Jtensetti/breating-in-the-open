@@ -1,15 +1,15 @@
 # Production register
 
-**16 of 213** base models verified · **0** passed all motion and engine checks
+**20 of 213** base models verified · **0** passed all motion and engine checks
 
-[Procedure](README.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
+[Procedure](README.md) · [Fox cubs](fox-cubs.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
 
 | Faction | Verified bases | Total plates | Finished |
 | --- | ---: | ---: | ---: |
-| Skeld Watch | 4 | 56 | 0 |
-| Stormkin | 4 | 51 | 0 |
-| Hearthbound | 4 | 53 | 0 |
-| Merefolk | 4 | 53 | 0 |
+| Skeld Watch | 5 | 56 | 0 |
+| Stormkin | 5 | 51 | 0 |
+| Hearthbound | 5 | 53 | 0 |
+| Merefolk | 5 | 53 | 0 |
 
 ## Next group
 
@@ -19,6 +19,10 @@
 
 | Design | People | Faction | Files | Triangles | Finished stages |
 | --- | --- | --- | --- | ---: | --- |
+| [743 · The Wet Gangway](../../veyr-wardrobe/plates/743.md) | Foxfolk | Merefolk | [Blender](../blend/743.blend) · [GLB](../glb/743.glb) · [Views](../renders/743.png) | 86,210 | Base only |
+| [733 · The Harvest Dance](../../veyr-wardrobe/plates/733.md) | Foxfolk | Hearthbound | [Blender](../blend/733.blend) · [GLB](../glb/733.glb) · [Views](../renders/733.png) | 118,712 | Base only |
+| [723 · On the Way to the Paddock](../../veyr-wardrobe/plates/723.md) | Foxfolk | Stormkin | [Blender](../blend/723.blend) · [GLB](../glb/723.glb) · [Views](../renders/723.png) | 94,016 | Base only |
+| [713 · In the First Snowdrift](../../veyr-wardrobe/plates/713.md) | Foxfolk | Skeld Watch | [Blender](../blend/713.blend) · [GLB](../glb/713.glb) · [Views](../renders/713.png) | 90,158 | Base only |
 | [241 · The Ferry Bailiff](../../veyr-wardrobe/plates/241.md) | Knytlings | Merefolk | [Blender](../blend/241.blend) · [GLB](../glb/241.glb) · [Views](../renders/241.png) | 87,022 | Base only |
 | [231 · The Jam Maker](../../veyr-wardrobe/plates/231.md) | Knytlings | Hearthbound | [Blender](../blend/231.blend) · [GLB](../glb/231.glb) · [Views](../renders/231.png) | 120,592 | Base only |
 | [221 · The Saddler](../../veyr-wardrobe/plates/221.md) | Knytlings | Stormkin | [Blender](../blend/221.blend) · [GLB](../glb/221.glb) · [Views](../renders/221.png) | 116,534 | Base only |
