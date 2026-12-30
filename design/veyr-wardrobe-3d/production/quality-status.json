@@ -35,15 +35,12 @@
   "calibrated_one_chain": 213,
   "close_budget_count": 213,
   "additive_calibrated_count": 213,
-  "distance_pair_count": 63,
+  "distance_pair_count": 66,
   "live_collision_count": 0,
   "crowd_verified_count": 0,
   "pending": {
     "close_over_budget": [],
     "distance_missing_or_unaccepted": [
-      "613",
-      "621",
-      "622",
       "623",
       "631",
       "632",
@@ -5858,7 +5855,44 @@
         ],
         "within_budget": true
       },
-      "distance": {},
+      "distance": {
+        "40m": {
+          "sha256": "d09cfb1e686269547ca6dbd77b367cac2fbf18c9ab2b6f41d1faf01fc257084d",
+          "bytes": 821944,
+          "triangles": 4949,
+          "vertices": 6738,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 53,
+          "clips": [
+            "action_613_step_patch",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        },
+        "120m": {
+          "sha256": "71acc4fa7ba2d29903332dc38627d5f03e70ff7a02458024171143d4f8742933",
+          "bytes": 451628,
+          "triangles": 885,
+          "vertices": 1651,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 53,
+          "clips": [
+            "action_613_step_patch",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        }
+      },
       "one_chain_calibration": {
         "chain": [
           "fan4.L"
@@ -5901,7 +5935,44 @@
         ],
         "within_budget": true
       },
-      "distance": {},
+      "distance": {
+        "40m": {
+          "sha256": "23a3c6ae68f73da4bf87a3bb9be31b239da07881a4a7131e424065776ec9fb37",
+          "bytes": 782312,
+          "triangles": 4490,
+          "vertices": 6336,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 50,
+          "clips": [
+            "action_621_saddle_fan",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        },
+        "120m": {
+          "sha256": "0de02b2ed50352a4133085d7b455c6c8891a1270b7a36e0625e0e2c746ee5e4e",
+          "bytes": 436032,
+          "triangles": 894,
+          "vertices": 1561,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 50,
+          "clips": [
+            "action_621_saddle_fan",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        }
+      },
       "one_chain_calibration": {
         "chain": [
           "fan4.L"
@@ -5944,7 +6015,44 @@
         ],
         "within_budget": true
       },
-      "distance": {},
+      "distance": {
+        "40m": {
+          "sha256": "8278be6f806d56e24db4fba9b10009c5abab441052b1a618099ef2cc96bdff8b",
+          "bytes": 866200,
+          "triangles": 4953,
+          "vertices": 7203,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 53,
+          "clips": [
+            "action_622_fold_headwind",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        },
+        "120m": {
+          "sha256": "5f94bce4a8c33e389472f214a703691f4a42db8acc39f78c78e12e72f6daf598",
+          "bytes": 452088,
+          "triangles": 898,
+          "vertices": 1471,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 53,
+          "clips": [
+            "action_622_fold_headwind",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        }
+      },
       "one_chain_calibration": {
         "chain": [
           "fan4.L"
