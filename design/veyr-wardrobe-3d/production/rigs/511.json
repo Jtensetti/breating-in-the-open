@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "511",
+    "errors": [],
+    "warnings": [],
+    "joints": 45,
+    "weighted_joints": 35,
+    "meshes": 35,
+    "vertices": 19642,
+    "clips": {
+      "action_511_winch": {
+        "seconds": 2.133,
+        "deform_m": 0.5098,
+        "shift_m": 0.5297
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0241,
+        "shift_m": 0.0669
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4216,
+        "shift_m": 0.5362
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.194,
+        "shift_m": 0.669,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2863,
+        "shift_m": 0.3088
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/511.png": "031a68d3c6232876d79b9415a55f5f36f50ef90e4b8832f50be5919e1c2ada99",
+    "production/poses/511.json": "99906627631b9d71ddefcd773bedff1fbbe4e71d4eb94391f96341c6dd770cb3",
+    "rigged/511.glb": "4c1817d8aa0545bb19e08f2f955c14b61fcf4b5df9bb734e395e88a9a0acc89c"
+  },
+  "godot": "511.glb  45 bones  35 meshes  action_511_winch 95°, idle-loop 6° loop, run-loop 48° loop, turn 90°, walk-loop 31° loop"
+}

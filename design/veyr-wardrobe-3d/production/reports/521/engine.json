@@ -1,0 +1,13 @@
+{
+  "id": "521",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "e249404acace27b8a141aa7e38a0c6d4c8f3b65b7b98942e91e32e577b5697a3",
+  "evidence": {
+    "smoke": "521.glb  50 bones  27 meshes  action_521_overlap 44°, idle-loop 6° loop, run-loop 48° loop, turn 90°, walk-loop 27° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/521.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}
