@@ -29,7 +29,7 @@ def model(code):
         from surface import prepare
         prepare([o for o in parts if "smoke" not in o.name.lower()])
     if code in ("V204","V404"):compact=True
-    if code in {"V111","V211","V311","V411","V103","V203","V403","313","323","333","343"}:
+    if code in {"V119","V219","V319","V419","V111","V211","V311","V411","V103","V203","V403","313","323","333","343"}:
         # orchard_child models keep the two membrane opacities separate from the vertex-colour atlas.
         from surface import prepare
         prepare([o for o in parts if not o.name.endswith(" wing")])

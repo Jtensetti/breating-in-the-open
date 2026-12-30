@@ -29,9 +29,36 @@ fit.CONTACT.update({
            +[(s+' vest flower','Cropped vest') for s in sides]+[(s+' stirrup braid',s+' shoe') for s in sides]
 })
 
+fit.CLEAR.update({
+    'V119':[(a,b) for a in ('Plait','Rust ribbons','pouch') for b in ('wing socket','fore wing','hind wing')]
+           +[('pouch','hand'),('pouch',torso),('wing socket','Halter back')],
+    'V219':[('Left straw fan',p) for p in ('feelers','fore wing','hind wing')]
+           +[('Waist knot','Tack belt'),('Waist knot','Joined seat and folded trousers'),
+             ('hand','pocket flaps'),('fore wing','hind wing')],
+    'V319':[(a,b) for a in ('Right cascade','Left cascade') for b in
+            ('Front blossom point','Rear blossom point','Right hand','Left hand')]+[('Right cascade','Left cascade')]
+           +[(s+' '+w,b) for s in sides for w in ('fore wing','hind wing')
+             for b in ('Orchard pleats','Right cascade','Left cascade','Front blossom point','Rear blossom point')],
+    'V419':[('Right spiral','Coral wrap'),('hand','Coral wrap'),('Hip rosette','hand'),
+            ('fore wing','Pearl backed silk'),('hind wing','Pearl backed silk')]
+})
+fit.CONTACT.update({
+    'V119':[('Plait','Swept locks'),('Plait','Rust ribbons'),('Right knee brace','Right pouch'),
+            ('Right knee brace','Right thigh straps')]+[(s+' pouch','Waist facing') for s in sides]
+           +[(s+' halter','Orange ties') for s in sides]+[(s+' gaiter',s+' jump shoe') for s in sides],
+    'V219':[('Left straw fan','Woven brim')]+[(s+' '+a,b) for s in sides for a,b in
+            [('feelers','Woven brim'),('gold ties','Halter back'),('gold ties',s+' halter'),('halter','Waist knot'),
+             ('boot vine',s+' shoe'),('pocket flaps','Joined seat and folded trousers')]],
+    'V319':[('Pleat belt',a) for a in ('Right cascade','Left cascade','Orchard pleats','Front blossom point','Rear blossom point')]
+           +[(s+' '+a,s+' '+b) for s in sides for a,b in [('satin tapes','shoe'),('side laces','indigo cup')]],
+    'V419':[('Right spiral','Joined seat and folded trousers'),('Right spiral','Right ankle'),('Hip rosette','Coral wrap'),
+            ('Pearl backed silk',torso)]+[(s+' ankle',s+' shoe') for s in sides]+[(s+' cuffs',torso) for s in sides]
+})
+
 def check(code):
     for s in sides:
-        cloth={'V403':torso,'V103':s+' lapel','V203':'Cropped vest'}[code]
+        cloth={'V119':torso,'V219':'Halter back','V319':'Embroidered back','V419':'Pearl backed silk',
+               'V403':torso,'V103':s+' lapel','V203':'Cropped vest'}[code]
         socket=s+' wing socket'
         fit.CONTACT[code].append((socket,cloth))
         for kind in (' fore wing',' hind wing'):
@@ -90,3 +117,4 @@ def check(code):
 if __name__=='__main__':
     if not all([check(code) for code in sys.argv[sys.argv.index('--')+1:]]):
         raise ValueError('Check flight clearances')
+

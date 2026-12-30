@@ -68,8 +68,8 @@ def validate(ids,records):
             ('crag','check_crag','CRAG ','Young Hornfolk fit',{'513','523','533','543'}),
             ('orchard','check_orchard','ORCHARD ','Orchard attachments and rigid wing arcs',{'313','323','333','343'}),
             ('young-wings','check_wings','WING ','Young wing surfaces',{'313','323','333','343'}),
-            ('flight','check_flight','FLIGHT ','Adult wing excursion',{'V103','V203','V403'}),
-            ('flight-film','check_wings','WING ','Adult membrane separation',{'V103','V203','V403'}),
+            ('flight','check_flight','FLIGHT ','Adult wing excursion',{'V103','V203','V403','V119','V219','V319','V419'}),
+            ('flight-film','check_wings','WING ','Adult membrane separation',{'V103','V203','V403','V119','V219','V319','V419'}),
             ('loft','check_loft','LOFT ','Orchard menswear',{'V111','V211','V311','V411'}),
             ('loft-film','check_wings','WING ','Orchard membrane separation',{'V111','V211','V311','V411'}),
             ('court','check_court','COURT ','Dry Nave tailoring',{'V104','V204','V404','V112','V212','V312','V412'}),
@@ -354,7 +354,7 @@ def main():
                '[Fox cubs in motion](cub-motion.md) · '
                '[Fox cubs](fox-cubs.md) · '
                '[Four wings in motion](glade-motion.md) · '
-               '[Wingfolk](wingfolk.md) · [Orchard children](orchard-children.md) · [Three wing fittings](flight-studies.md) · [Orchard men](loft-men.md) · [Dry Nave masks](nave-court.md) · [Dry Nave men](nave-men.md) · [Dry Nave children](nave-children.md) · [Rookery children](rook-children.md) · [Young Hornfolk](crag-children.md) · '
+               '[Wingfolk](wingfolk.md) · [Orchard children](orchard-children.md) · [Three wing fittings](flight-studies.md) · [Dawn wings](dawn-wings.md) · [Orchard men](loft-men.md) · [Dry Nave masks](nave-court.md) · [Dry Nave men](nave-men.md) · [Dry Nave children](nave-children.md) · [Rookery children](rook-children.md) · [Young Hornfolk](crag-children.md) · '
                '[Lift mechanic in motion](V110-motion.md) · '
                '[The line rail, saddle grip, squat and ferry signal](harbour-women-motion.md) · '
                '[Canal workers in motion](canal-men-motion.md) · '
