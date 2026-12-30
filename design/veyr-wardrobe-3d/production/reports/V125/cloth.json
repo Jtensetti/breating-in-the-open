@@ -1,0 +1,25 @@
+{
+  "id": "V125",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "911c5b79b2016d0c7ac14c3a8f80f870bf38cc6d1eba7e4201b39b591c938456",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/V125.json",
+    "pairs": [
+      "Left spring leaves / Right leg",
+      "Left spring leaves / Left shoe",
+      "horn / Raised collar",
+      "Left sleeve / Left racing panel",
+      "hand / racing panel",
+      "horn / Nape",
+      "Left spring leaves / Right shoe",
+      "hand / Left carbon socket",
+      "Right sleeve / Right racing panel",
+      "Left sleeve / Left inner arm",
+      "racing panel / leg"
+    ],
+    "notes": "horn-women-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}
