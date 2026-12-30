@@ -6,6 +6,7 @@ Enter a name of 2–16 characters. Use letters, digits, hyphens and single space
 
 On the title screen, choose **Terrain** or press **F8**. This opens a free camera without connecting to a server or loading a traveller. The same terrain appears in plain grey with fixed light. Buildings, plants, people and water surfaces are hidden. The dry view lets you trace the bed beneath a lake.
 
+* **C** switches between grey relief and the colours of the nearby ground. Compare the two rows of buoys at Candlewick or look for the double wheel marks at Ovenbird. The colour setting follows you between layers until you close the survey.
 * **Tab** switches between the home chart and the outer world. Pick one of twenty outer locations with **Left / Right**. Switch layers to look up or down at the same location.
 * At an outer landmark press **G** for eye level. Use **WASD** and the mouse, hold **Shift** to move faster. Go over the ridge or follow its lower end, then turn around to find the return landmark. **Home** resets the view. Press **G** again to fly. This camera follows the ground without simulating stamina or climbing.
 * **M** opens a relief of the 800 × 800 km world. Choose a dot to see all three layers there, or click anywhere to move the survey camera. A patch of open sky can be empty. Press **M** again to close the relief without moving.
@@ -15,6 +16,19 @@ On the title screen, choose **Terrain** or press **F8**. This opens a free camer
 * **H** hides or shows the controls. **Esc** returns to the title. Choose **Play on this computer** for walking, climbing and landing with normal collisions.
 
 During play, the **World** tab shows the same extent and lets you set a compass bearing. **Leth** marks the way home. Zoom in on the regional charts for roads and individual settlements. The normal map keeps your traveller in place.
+
+## Finding the long roads
+
+Four of the freight lifts lead to old through roads. Look for the trail leaving the lower quay on its seaward side. The lamps behind you mark the lift back to the surface. The little brass rings around it mark the edge of shelter. Check your health before leaving them.
+
+| Lift | Ground to follow | First chamber | Road beyond |
+|---|---|---|---|
+| Hullfast | Blue slate with broad places to change bearers | The Snuffed Wick | Broken Strings |
+| Easting | Pale salt polished by wheels | The Salt Knife | The Inverted Cup |
+| Greasewater | A narrow red track with room to set down tools | The Cold Kiln | The Clinker Ring |
+| White Pippin | A long green scrape left by timber | The Joined Keels | Larkwood's Roots |
+
+At a junction the tracks fade for a few steps. A short branch usually ends at a working shelf. Look past the bare patch for the through road. The first chamber can take hours to reach even on a Copperjaw. Try riding out to the top of the ramp and back before committing to a long journey.
 
 ## Where to begin
 

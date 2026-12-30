@@ -7,6 +7,9 @@ use crate::varld::{Hinder, segavst};
 use glam::{Vec2, Vec3, vec2, vec3};
 use std::sync::OnceLock;
 
+mod wear;
+pub use wear::wear;
+
 // Keep the sleds on the old buoy line until the cut into the new repair cove.
 // On the far side the track turns back towards the lee of the spit.
 const CANDLEWICK: &[Vec2] = &[
@@ -49,7 +52,9 @@ const OVENBIRD: &[Vec2] = &[
     vec2(-42., 270.),
 ];
 
+const VENTS: [Vec2; 2] = [vec2(-11., 209.), vec2(-12., 226.)];
 const CUT: Vec2 = vec2(-74., -125.);
+const HALF_SPAN: f32 = 13.;
 const LEVEL: f32 = 2.4;
 const QUAY: &[Vec2] = &[
     Vec2::ZERO,
@@ -309,7 +314,7 @@ pub fn gangway() -> Hinder {
     let yaw = SIGHTS[3].1.perp().to_angle();
     Hinder {
         klattra: false,
-        ..Hinder::lada(p.x, p.y, 13., 2.8, yaw, LEVEL - 0.48, LEVEL)
+        ..Hinder::lada(p.x, p.y, HALF_SPAN, 2.8, yaw, LEVEL - 0.48, LEVEL)
     }
 }
 
@@ -345,7 +350,7 @@ pub fn steam(p: Vec3, time: f64) -> impl Iterator<Item = (Vec3, f32)> {
     };
     static MOUTHS: OnceLock<[Vec3; 2]> = OnceLock::new();
     let vents = MOUTHS.get_or_init(|| {
-        [vec2(-11., 209.), vec2(-12., 226.)].map(|v| {
+        VENTS.map(|v| {
             let c = world(2, v);
             vec3(c.x, crate::varld::surface_floor(c.x, c.y), c.y)
         })

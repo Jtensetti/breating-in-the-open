@@ -370,7 +370,8 @@ pub fn hojd_under(x: f32, z: f32) -> f32 {
     let p = vec2(x, z);
     if p.abs().max_element() > LOCAL_HALF { return expanse::deep::height(p, expanse::reach::height(p)); }
     let h = underfold::station_grade(p, underfold::grade(p, under_base(x, z)) + underfold::relief(p));
-    lerp(inkwell::bed(p, h), UNDER + 70.0, mjuk(VARLD_R - 80.0, VARLD_R - 20.0, p.length()))
+    let rim=lerp(inkwell::bed(p, h), UNDER + 70.0, mjuk(VARLD_R - 80.0, VARLD_R - 20.0, p.length()));
+    expanse::deep::approach_grade(p,rim)
 }
 thread_local! { static VAGAR: Vec<(Vec2, Vec2)> = vagar(); }
 
@@ -390,12 +391,7 @@ pub fn pragel(p: Vec2) -> [f32; 4] {
 pub fn mark_typ(x: f32, z: f32, h: f32, ny: f32) -> Mark {
     let p = vec2(x, z);
     if p.abs().max_element() > LOCAL_HALF {
-        return if h < 0. { Mark::Vatten }
-            else if ny < 0.72 { Mark::Sten }
-            else if h < 1.5 || (x > z.abs() && h < 32.) { Mark::Sand }
-            else if -z > x.abs() && h > 42. { Mark::Sno }
-            else if z > x.abs() && h > 32. { Mark::Aska }
-            else { Mark::Gras };
+        return expanse::reach::ground(p,h,ny).material;
     }
     if h < 0.0 || rivers::sample(p).is_some_and(|s| h < s.level) { return Mark::Vatten; }
     if ny < 0.72 { return Mark::Sten; }
@@ -478,7 +474,10 @@ impl Varld {
             let (a, b, c, d) = (h[k], h[k + 1], h[k + K], h[k + K + 1]);
             let n = vec3((a + c - b - d) / 4.0, 1.0, (a + b - c - d) / 4.0).normalize();
             let (x, z) = (ox + i as f32 * 2.0 + 1.0, oz + j as f32 * 2.0 + 1.0);
-            mark[j * RAST + i] = if under && inkwell::plane(vec2(x,z)).is_some_and(|level| (b+c)*0.5 < level) { Mark::Vatten } else if under { if n.y < 0.72 { Mark::Sten } else if brus(x * 0.03, z * 0.03) > 0.5 { Mark::Moss } else { Mark::Aska } } else { mark_typ(x, z, (a + b + c + d) / 4.0, n.y) };
+            mark[j * RAST + i] = if under && vec2(x,z).abs().max_element() > LOCAL_HALF {
+                expanse::deep::ground(vec2(x,z), (a+b+c+d)*0.25, n.y).0
+            } else if under && let Some(m)=expanse::deep::approach_mark(vec2(x,z)) { m
+            } else if under && inkwell::plane(vec2(x,z)).is_some_and(|level| (b+c)*0.5 < level) { Mark::Vatten } else if under { if n.y < 0.72 { Mark::Sten } else if brus(x * 0.03, z * 0.03) > 0.5 { Mark::Moss } else { Mark::Aska } } else { mark_typ(x, z, (a + b + c + d) / 4.0, n.y) };
         } }
         let mut obj = self.platser.get(&(under, cx, cz)).cloned().unwrap_or_default();
         let bit = Bit { h, mark, obj: vec![] };
@@ -571,7 +570,7 @@ fn vaxt(under: bool, x: f32, z: f32, b: &Bit, s: f32, t: f32) -> Option<Objekt> 
     let mark = b.mark[((lz / 2.0) as usize).min(15) * RAST + ((lx / 2.0) as usize).min(15)];
     if p.length() < 60.0 || p.length() > VARLD_R - 30.0 { return None; }
     if under && (p.distance_squared(NEDRE) < (VALV_R + 1.).powi(2) || p.length_squared() < 5. * 5.) { return None; }
-    if under { if underfold::clear_path(vec2(x, z)) { return None; } return match mark { Mark::Sten => None, _ if s < 0.10 => Some(Objekt::Kristall), _ if s < 0.35 => Some(Objekt::Svamptrad), _ if s < 0.45 => Some(Objekt::Sten), _ if s < 0.52 => Some(Objekt::Glodlok), _ => None }; }
+    if under { if expanse::deep::cleared(vec2(x,z)) || underfold::clear_path(vec2(x, z)) { return None; } return match mark { Mark::Sten => None, _ if s < 0.10 => Some(Objekt::Kristall), _ if s < 0.35 => Some(Objekt::Svamptrad), _ if s < 0.45 => Some(Objekt::Sten), _ if s < 0.52 => Some(Objekt::Glodlok), _ => None }; }
     if matches!(mark, Mark::Vatten | Mark::Lava | Mark::Sten) { return None; }
     let grove=woodland::survey(p,b.hojd(lx,lz),mark);
     if p.length_squared() > (HEM_R - 90.).powi(2) { return ytter::vaxt(p, s, t,grove); }

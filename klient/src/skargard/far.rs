@@ -1,6 +1,6 @@
 //! Distant High Drift terrain, in metres relative to the owning island.
 use super::*;
-use expanse::sky::{self, Exposure, Isle, Landing, SIDES};
+use expanse::sky::{self, Crust, Exposure, Isle, Landing, SIDES};
 
 pub(super) fn tiles(key: (i32, i32)) -> Vec<Himmelo> {
     static TILES: OnceLock<HashMap<(i32, i32), Vec<Isle>>> = OnceLock::new();
@@ -43,14 +43,18 @@ fn mesh(o: &Isle) -> Himmelo {
         if let Some(way) = &landing
             && material == Mark::Gras
         {
-            let ids = [a, b, d].map(|p| turf(&mut m, way, p, n));
-            refine(&mut m, way, ids, n);
+            let ids = [a, b, d].map(|p| turf(&mut m, o, way, p, n));
+            refine(&mut m, o, way, ids, n);
         } else {
             let at = m.p.len() as i32;
             for p in [a, b, d] {
                 m.p.push(p);
                 m.n.push(n);
-                m.f.push(markfarg(material, c.x + p.x, c.y + p.z));
+                m.f.push(if material == Mark::Gras {
+                    colour(o.exposure, m.mitt + p, o.crust(p, n, None))
+                } else {
+                    markfarg(material, c.x + p.x, c.y + p.z)
+                });
             }
             if let Some(weights) = &mut m.trail {
                 weights.extend([0.; 3]);
@@ -85,41 +89,45 @@ fn mesh(o: &Isle) -> Himmelo {
     m
 }
 
-// These are local weathering colours on the same load-bearing grass.
 // Keep alpha reserved for the terrain shader. F8 reads only the UV2 mask.
-fn colour(exposure: Exposure, p: Vec3, wear: f32) -> [f32; 4] {
+// The substrate shows through at the margins. The scoured stone in the
+// middle carries local iron, spilled cargo or the imprint of wheels.
+fn colour(exposure: Exposure, p: Vec3, crust: Crust) -> [f32; 4] {
+    use crate::bygg::rgb;
     use Exposure::*;
-    let (bloom, track) = match exposure {
-        Frost => (Mark::Sno, Mark::Sten),
-        Dry => (Mark::Sand, Mark::Tra),
-        Soot => (Mark::Aska, Mark::Sand),
-        Damp => (Mark::Moss, Mark::Sten),
-    };
-    let mut turf = markfarg(Mark::Gras, p.x, p.z);
-    let tint = markfarg(bloom, p.x, p.z);
-    let worn = markfarg(track, p.x, p.z);
-    let weather = 0.64 + 0.28 * brus(p.x * 0.06, p.z * 0.06);
-    for i in 0..3 {
-        turf[i] += weather * (tint[i] - turf[i]);
-        turf[i] += wear * (worn[i] - turf[i]);
+    let mut surface = markfarg(crust.ground, p.x, p.z);
+    if crust.wear == 0. {
+        return surface;
     }
-    turf
+    let (stone, trace) = match exposure {
+        Frost => (0x4c6076, 0x952f19),
+        Dry => (0xac5731, 0xe6a12c),
+        Soot => (0xe9b789, 0xb8612a),
+        Damp => (0xb7cabf, 0xac4c31),
+    };
+    let (stone, trace) = (rgb(stone), rgb(trace));
+    let weather = 0.91 + 0.15 * brus(p.x * 0.21, p.z * 0.21);
+    for i in 0..3 {
+        let worn = stone[i] + crust.trace * (trace[i] - stone[i]);
+        surface[i] += crust.wear * (weather * worn - surface[i]);
+    }
+    surface
 }
 
-fn turf(m: &mut Himmelo, way: &Landing, p: Vec3, normal: Vec3) -> i32 {
-    let wear = way.wear(vec2(p.x, p.z));
+fn turf(m: &mut Himmelo, o: &Isle, way: &Landing, p: Vec3, normal: Vec3) -> i32 {
+    let crust = o.crust(p, normal, Some(way));
     let idx = m.p.len() as i32;
     m.p.push(p);
     m.n.push(normal);
-    m.trail.as_mut().unwrap().push(wear);
-    m.f.push(colour(way.exposure, m.mitt + p, wear));
+    m.trail.as_mut().unwrap().push(crust.wear);
+    m.f.push(colour(way.exposure, m.mitt + p, crust));
     idx
 }
 
 // Outer spokes can be over 20 metres apart. Bisect locally in the original
 // plane, preserving its exact normal and the welded edge of the cliff.
 // The split decision uses only the edge, so neighbours agree on each cut.
-fn refine(m: &mut Himmelo, way: &Landing, [a, b, c]: [i32; 3], normal: Vec3) {
+fn refine(m: &mut Himmelo, o: &Isle, way: &Landing, [a, b, c]: [i32; 3], normal: Vec3) {
     let mut cut = None;
     let mut longest = 0.6_f32.powi(2);
     for [u, v, w] in [[a, b, c], [b, c, a], [c, a, b]] {
@@ -138,9 +146,9 @@ fn refine(m: &mut Himmelo, way: &Landing, [a, b, c]: [i32; 3], normal: Vec3) {
         }
     }
     if let Some((u, v, w, mid)) = cut {
-        let r = turf(m, way, mid, normal);
-        refine(m, way, [u, r, w], normal);
-        refine(m, way, [r, v, w], normal);
+        let r = turf(m, o, way, mid, normal);
+        refine(m, o, way, [u, r, w], normal);
+        refine(m, o, way, [r, v, w], normal);
     } else {
         m.ix.extend([a, b, c]);
     }
@@ -213,7 +221,8 @@ mod tests {
                 if m.n[i].y <= 0. {
                     assert_eq!(w, 0.);
                 } else if w > 0.75 {
-                    let turf = colour(way.exposure, m.p[i] + m.mitt, 0.);
+                    let bare = o.crust(m.p[i], m.n[i], None);
+                    let turf = colour(way.exposure, m.p[i] + m.mitt, bare);
                     let delta = (0..3).map(|k| (turf[k] - m.f[i][k]).abs()).sum::<f32>();
                     assert!(delta > 0.04 && m.f[i][3] == turf[3], "{o:?} {w} {delta}");
                     exposed += 1;

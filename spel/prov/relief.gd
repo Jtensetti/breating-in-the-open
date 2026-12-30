@@ -20,7 +20,11 @@ func streamed(mask: int) -> bool:
 	for mesh in game.varld.find_children("*","MeshInstance3D",true,false):
 		if mesh.layers & mask and mesh.get_parent() != game.varld and mesh.material_override == game.varld.mark_mat:
 			if mesh.get_aabb().get_center().distance_to(mesh.to_local(game.kam.position)) < 680.:
-				return true
+				if mesh.mesh == null or mesh.mesh.get_surface_count() == 0: continue
+				var arrays: Array = mesh.mesh.surface_get_arrays(0)
+				if arrays.is_empty() or arrays[Mesh.ARRAY_COLOR] == null: continue
+				for tint in arrays[Mesh.ARRAY_COLOR]:
+					if tint.r != tint.g or tint.g != tint.b: return true
 	return false
 
 # Look for a rig's real local origin, rather than the terrain tile under it.
@@ -67,6 +71,7 @@ func _ready() -> void:
 		return
 	button.pressed.emit()
 	check(view.active and not game.menyer.visible, "Menu stayed visible")
+	check(game.varld.mark_mat.get_shader_parameter("survey_colours") == false, "Expected grey relief by default")
 	check(view.stops[0].size()==21 and view.stops[1].size()==180 and view.stops[2].size()==18,"Missing region")
 	for level in 3:
 		press([KEY_1,KEY_2,KEY_3][level])
@@ -78,12 +83,21 @@ func _ready() -> void:
 		var until := Time.get_ticks_msec()+16000
 		while Time.get_ticks_msec() < until and not streamed(game.kam.cull_mask):
 			await get_tree().create_timer(0.1).timeout
-		check(streamed(game.kam.cull_mask),"No terrain on layer %d"%level)
+		check(streamed(game.kam.cull_mask),"No coloured terrain mesh on layer %d"%level)
 		print("Survey layer ", level, "  ", view.stops[level].size()," places")
 		if DisplayServer.get_name() != "headless":
 			await get_tree().create_timer(3.0).timeout
 			await RenderingServer.frame_post_draw
 			get_viewport().get_texture().get_image().save_png("user://terrain-%d.png"%level)
+		var pose: Transform3D = game.kam.transform
+		press(KEY_C)
+		check(game.varld.mark_mat.get_shader_parameter("survey_colours") == true, "Missing terrain colours on layer %d"%level)
+		check(game.kam.transform == pose, "Colour switch moved the camera")
+		if DisplayServer.get_name() != "headless":
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_png("user://terrain-colour-%d.png"%level)
+		press(KEY_C)
+		check(game.varld.mark_mat.get_shader_parameter("survey_colours") == false, "Grey relief did not return")
 		for n in view.stops[level].size():
 			view.jump(level,n)
 			check(game.kam.transform.is_finite(),"Invalid survey position")
@@ -91,6 +105,8 @@ func _ready() -> void:
 	check(view.distant and view.sheet.pins.size()==20, "Outer stops missing")
 	press(KEY_G)
 	check(view.walking, "Eye level did not open")
+	press(KEY_C)
+	check(view.walking and game.varld.mark_mat.get_shader_parameter("survey_colours") == true, "Eye-level colour switch")
 	await check_work_routes(view)
 	for n in 20:
 		for level in 3:
@@ -115,13 +131,15 @@ func _ready() -> void:
 				var until := Time.get_ticks_msec()+20000
 				while Time.get_ticks_msec()<until and not streamed(game.kam.cull_mask):
 					await get_tree().create_timer(0.1).timeout
-				check(streamed(game.kam.cull_mask),"No distant terrain on layer %d"%level)
+				check(streamed(game.kam.cull_mask),"No distant coloured terrain mesh on layer %d"%level)
 				print("Outer survey layer ",level," at ",pin)
 	press(KEY_RIGHT)
 	check(view.index==0, "Outer stop wrapping")
 	press(KEY_M)
 	await get_tree().process_frame
 	check(view.sheet.visible and view.sheet.relief.get_width()==512, "World view did not open")
+	press(KEY_C)
+	check(game.varld.mark_mat.get_shader_parameter("survey_colours") == true, "Map swallowed the active colour mode")
 	var q := Vector2(-335000,392000)
 	view.sheet.point(view.sheet.pixel(q),true)
 	check(not view.sheet.visible and view.index==-1 and view.focus.distance_to(q)<0.2,"Free positioning")
@@ -136,11 +154,13 @@ func _ready() -> void:
 	check(game.kam.position.x==400000. and game.kam.position.z==-400000.,"Square limits")
 	press(KEY_TAB)
 	check(not view.distant, "Home chart did not return")
+	check(game.varld.mark_mat.get_shader_parameter("survey_colours") == true, "Navigation lost terrain colours")
 	press(KEY_ESCAPE)
 	check(not view.active and game.menyer.visible and game.kam.cull_mask==mask, "Camera or UI leaked")
 	check(game.varld.mark_mat.shader == original and game.varld.mark_mat.get_shader_parameter("pour_frame")==frame, "Ground changed")
 	press(KEY_F8)
 	check(view.active, "F8 did not reopen")
+	check(game.varld.mark_mat.get_shader_parameter("survey_colours") == false, "Terrain colours leaked across sessions")
 	press(KEY_F8)
 	check(not view.active and not game.inne and game.hjalpserver.is_empty() and game.anslutning.is_empty(),"Unexpected session")
 	print("Geography survey failures: ", failures)

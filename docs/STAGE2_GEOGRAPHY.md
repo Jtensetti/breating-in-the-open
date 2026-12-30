@@ -125,7 +125,61 @@ The geography example measures 582.56 km along the four curves in two-metre step
 * At Split Quay test the walk and the ride on both alignments. The recovery test steers off midspan and swims out on each side. The floor beneath the boards stays submerged. In the terrain viewer, the eye follows the deck while the neutral shader exposes the bed.
 * The client checks the worn tracks against the collision grid and the original island triangles. The Godot relief scene visits all four ports and checks the streamed work meshes and the eye height over the gap.
 * Run `cargo test --frozen -p server --test wayside expanse::` for the network round trip. A temporary world starts the traveller on one bank. The test walks to midspan, restarts the server, walks to the opposite bank and verifies the next login. A second test repeats the save check on all three layers at a distant address.
-* Next, trace the approaches from the home chart and the outer circuit. Measure uninterrupted travel and frame pacing with a live client and server. Test whether a player can find the return route without a map.
+* The lower quay approaches and the outer circuit now continue these four roads. See the route checks below. Long multiplayer frame pacing and independent wayfinding still need a separate playthrough.
+
+## Stage 2.2 · From the lifts to the outer circuit · 30 December 2026
+
+### Reading the ground
+
+In the title screen terrain survey use **Tab** to move out to sea, **G** to stand at the approach and **C** to alternate grey relief and terrain colours. Walking, riding, falling and swimming use the normal controller during play. The survey camera follows the same ground without running that controller.
+
+At each of the 20 outer passes the low way now continues from the hollow to one or both shelves. The ribs that hide the destination on approach still break the skyline when returning. The shortcut up the face stays bare. These layouts interpret [W-09 to W-11](WORLD.md) and [ES-15](ENVIRONMENTAL_STORYTELLING.md). The jobs below explain the physical traces in this build. Actual crews, cargo deliveries and seasonal changes remain later work.
+
+| Approach | Local history and ground | Consequence on the way back |
+|---|---|---|
+| Candlewick Reach and Harp Spine | Rescue crews hauled the old anchors over the ice before the cove took over buoy repairs. Scoured slate interrupts the snow. | Look for paired runner marks and the wide bend where the bearers change over. A single path ends at the listening shelf on the Singing Floes. |
+| Pelican’s Table and Copper Basin | Sailcloth catches seeds above the salt coast. Dry pods build a combustible wedge below the sail. The loading turn in the pan stays wide. | Follow the spar drag to the shore. In the basin, the loaded turn meets the crust before the shaded shelf. |
+| Ovenbird Harbour and the Ember Bowl | Mineral crust remains over both cracks when the steam pauses. The broken axle lies below the rack run. | Follow the twin grooves down from the drying slope. A single inspection trail ends on the fracture in the bowl. |
+| Split Quay and Larkwood | Ropes scored both halves of the former landing. The long timber loads need a wider turn than the crossing on foot. | Match the anchor marks or follow the cart bend to the other bank. In the forest, the long bends lead to the sorting shelf. |
+
+The relief and the ground share the same directional weights. Around a named landfall its local exposure takes precedence, fading out across the neighbouring slopes. A cold landing can carry snow at sea level. The western fens retain peat near water. Altitude, wind and shelter control deposits in the Drift. The 20 surveyed islands carry working traces. Smaller satellites share the local climate and keep their natural low approaches.
+
+### Leaving the old chart
+
+The four ramps begin at existing lower lift landings. They skirt the working yards, pass through the old coast rim and meet the original curved gallery at the chart boundary. The 20 main roads consist of four to the ports, four inland, four to the outer coasts and eight around the perimeter. Every outer chamber has at least two ways out. Short working branches may still end at a shelf.
+
+| Lower quay | Port | Inland | Coast | Two adjacent corner chambers |
+|---|---|---|---|---|
+| Hullfast | The Snuffed Wick | Broken Strings | Summer Steps | The Hammer Scar and The Three Prongs |
+| Easting | The Salt Knife | The Inverted Cup | The White Shelf | The Three Prongs and The Hooked Rift |
+| Greasewater | The Cold Kiln | The Clinker Ring | The Black Curtain | The Hooked Rift and The Pith |
+| White Pippin | The Joined Keels | Larkwood's Roots | The Lantern Pool | The Pith and The Hammer Scar |
+
+From the old chart boundary to the first port, a Copperjaw takes 4.01–5.52 hours each way at its ordinary gait. The shaft lies another 2–3.5 km back along the ramp. For the first short hauls, use the change of bearers at Hullfast, the loaded turn at Easting, the inspection bend at Greasewater and the timber bend at White Pippin. The long roads still need places to stop and work between ports.
+
+### Repeating the checks
+
+* Run `cargo run --frozen -p karna --example geography` for the alignment lengths. The local tracks use half-metre samples. The main roads use two-metre chords.
+* Run `cargo test --frozen -p karna --lib -- --include-ignored`. One set of journeys starts at a working lift, crosses the old rim, travels 180 metres along the next gallery, turns round and checks that the lift accepts the returning traveller. The long journeys start at the junctions and carry one body along each full road and back on foot, then repeat on a Copperjaw. The 1,468 island checks start at the windward landing, follow the low way to the basin and return in both modes. They also attempt the direct ascent on foot.
+* Run `cargo test --frozen -p klient --lib` to compare terrain tiles, including all arms at junctions, with the collision grid. Run `cargo test --frozen -p server --test wayside expanse::` for restarts on the gangway, at all three heights and on the cinder inspection road beyond The Hooked Rift.
+* The road trials steer by known points. They do not measure free navigation, a single online trek across the continent or flight between islands. An address shared between layers does not unlock a lift.
+
+### Distance and travel time
+
+On 30 December the survey measured 4,561.04 km of main gallery centreline across 20 roads. The four ramps add 10.90 km. Local routes include 44 dry trails, five harbour tracks, 20 sky paths and 16 chamber branches. The controller completed the main roads in both directions at a jog and on a Copperjaw. On all 1,468 outer islands it made the low approach and return in both modes. The direct approach required climbing on 1,454 of them.
+
+For the slower trial, the controller held the walk button from each lower lift all the way to its first port and back. The clock counts simulation ticks without stops. Distances are one way in plan.
+
+| Lower lift | First port | km | Walk out (h) | Walk back (h) |
+|---|---|---:|---:|---:|
+| Hullfast | The Snuffed Wick | 86.21 | 17.24 | 17.24 |
+| Easting | The Salt Knife | 119.44 | 23.89 | 23.89 |
+| Greasewater | The Cold Kiln | 103.64 | 20.73 | 20.73 |
+| White Pippin | The Joined Keels | 97.84 | 19.57 | 19.57 |
+
+A theoretical 800 km level walk takes 160 hours at the game's 5 km/h walking pace. Jogging at 9 km/h is a separate input mode. The square includes sea, so its width alone cannot predict a cross-world itinerary.
+
+The packaged Mac server restored travellers on the Split Quay deck, at three elevations at one address and on the Hooked Rift cinder road. The terrain survey and the 12,382 atlas checks reported zero failures.
 
 ## Reading the first bend · 30 December 2026
 

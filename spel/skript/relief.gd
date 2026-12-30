@@ -73,6 +73,7 @@ func open() -> void:
 	game.fartfilter.hide()
 	regular = ground.shader
 	ground.shader = CLAY
+	ground.set_shader_parameter("survey_colours", false)
 	camera.environment = Environment.new()
 	camera.environment.background_mode = Environment.BG_COLOR
 	camera.environment.background_color = Color("f2f2f2")
@@ -86,6 +87,7 @@ func close() -> void:
 	active = false
 	sheet.hide()
 	hide()
+	ground.set_shader_parameter("survey_colours", null)
 	ground.shader = regular
 	ground.set_shader_parameter("pour_frame", previous.frame)
 	ground.set_shader_parameter("pour_length", previous.length)
@@ -206,6 +208,8 @@ func _input(e: InputEvent) -> void:
 				if distant and index >= 0:
 					walking = not walking
 					travel(stratum,index)
+			KEY_C:
+				ground.set_shader_parameter("survey_colours", not ground.get_shader_parameter("survey_colours"))
 			KEY_H: caption.visible = not caption.visible
 	elif e is InputEventMouseMotion:
 		camera.rotation.y -= 0.0026*e.relative.x

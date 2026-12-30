@@ -163,6 +163,7 @@ fn dry_trails() {
     };
     for (i, &(name, _)) in expanse::reach::SIGHTS.iter().enumerate() {
         check(name, &expanse::prospect::trail(i));
+        check(name, expanse::prospect::work_path(i));
     }
     for (cut, path) in vaults::CUTS.iter().zip(vaults::approaches()) {
         check(cut.name, path);
@@ -267,15 +268,25 @@ fn work_routes() {
         });
     }
     below.report("Underfold branches");
+    let mut aprons = Survey::default();
+    for (i,a) in deep::aprons().iter().enumerate() {
+        let start = YTTRE[a.port].mitt;
+        assert_eq!(a.path[0],start);
+        assert_eq!(a.path[8],deep::roads()[4+i].point(0.));
+        aprons.trace(&a.path, |p|{
+            if p.distance(start)>10. && p.distance(a.path[8])>0.5 {
+                assert!(deep::packed(p), "lost {} exit at {p}",YTTRE[a.port].ort);
+            }
+        });
+    }
+    aprons.report("Lower quay approaches");
 
     // Sum the curved alignment in short chords. A two metre spacing
     // limits f32 rounding on the far chart and matches the collision grid.
     let mut total = 0.;
-    for (i, road) in deep::roads().iter().enumerate() {
-        let (from, start) = deep::SIGHTS[i];
-        let (to, end) = deep::SIGHTS[4 + i];
-        assert_eq!(road.point(0.), start);
-        assert_eq!(road.point(1.), end);
+    for road in deep::roads() {
+        let (from, start) = (road.from, road.point(0.));
+        let (to, end) = (road.to, road.point(1.));
         let count = (road.length() / 2.).ceil() as usize;
         let mut last = start;
         let mut metres = 0.;
@@ -290,5 +301,5 @@ fn work_routes() {
         total += metres;
         println!("{from} to {to} {:.2} km", metres / 1000.);
     }
-    println!("Underfold port roads {:.2} km in plan", total / 1000.);
+    println!("Underfold main roads {:.2} km in plan", total / 1000.);
 }

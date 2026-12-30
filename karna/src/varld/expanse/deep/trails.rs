@@ -15,7 +15,7 @@ pub enum Grit {
 }
 
 #[derive(Clone, Copy)]
-enum Traffic {
+pub(super) enum Traffic {
     Rescue,
     Inspection,
     Freight,
@@ -24,7 +24,7 @@ enum Traffic {
 pub struct Trail {
     pub path: [Vec2; 5],
     pub grit: Grit,
-    traffic: Traffic,
+    pub(super) traffic: Traffic,
 }
 
 pub fn trails() -> &'static [Trail; SIGHTS.len()] {
@@ -89,6 +89,8 @@ pub fn packed(p: Vec2) -> bool {
     trails()
         .iter()
         .any(|t| p.distance_squared(t.path[0]) < 128. * 128. && t.wear(p) >= 0.5)
+        || (p.abs().max_element() <= crate::varld::LOCAL_HALF
+            && super::aprons().iter().any(|a| a.wear(p) >= 0.5))
         || super::roads().iter().any(|r| r.wear(p) >= 0.5)
 }
 

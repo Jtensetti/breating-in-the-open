@@ -2,9 +2,11 @@
 //! World coordinates and heights are in metres. Only the continental shelf
 //! and the long axes of the ranges use kilometres.
 
+mod ground;
 use crate::brus::{brus, lerp, mjuk};
 use crate::varld::HALF_WORLD;
 use glam::{Vec2, vec2};
+pub use ground::{Bed, ground};
 
 const OPEN_SEA: f32 = -16.;
 const OUTER_SEAM: f32 = HALF_WORLD - 1000.;
@@ -139,11 +141,16 @@ fn relief(p: Vec2, fold: f32, teeth: f32, surf: f32) -> f32 {
         + 3.8 * surf
         + 2.5 * stone;
     // Broad overlaps let ranges run into their neighbouring lowlands.
+    let (e, s, vertical) = exposure(p, fold, teeth);
+    lerp(lerp(woodland, east, e), lerp(north, south, s), vertical)
+}
+
+fn exposure(p: Vec2, fold: f32, teeth: f32) -> (f32, f32, f32) {
     let axis = p / p.length();
     let e = mjuk(-0.24, 0.24, axis.x + 0.14 * fold);
     let s = mjuk(-0.24, 0.24, axis.y + 0.12 * teeth);
     let vertical = mjuk(-0.31, 0.31, axis.y.abs() - axis.x.abs() + 0.19 * fold);
-    lerp(lerp(woodland, east, e), lerp(north, south, s), vertical)
+    (e, s, vertical)
 }
 
 // Four named formations. Work in a local frame so narrow passes and lips

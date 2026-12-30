@@ -136,7 +136,7 @@ impl Omgivning<'_> {
     }
     pub fn marktyp(&self, p: Vec3) -> Mark {
         match self.rum {
-            Rum::Varld if p.y > 120. && distant(p) && expanse::sky::support(p).is_some() => Mark::Gras,
+            Rum::Varld if p.y > 120. && distant(p) && let Some(m) = expanse::sky::footing(p) => m,
             Rum::Varld if let Some((i,q))=skargard::fot(p) => {
                 if i==0 && crate::back::i_backen(vec3(p.x,OAR[i].2,p.z)) {Mark::Vatten}
                 else if island_spring(i).is_some_and(|s| s.crossing(q) && p.y >= OAR[i].2+s.deck()-0.05) { Mark::Tra }
@@ -771,7 +771,7 @@ mod himlaoar {
         let top = vec3(isle.centre.x, isle.base + isle.rings()[0].1, isle.centre.y);
         assert!(distant(top));
         let (_, normal) = expanse::sky::support(top).unwrap();
-        assert_eq!(o.marktyp(top), Mark::Gras);
+        assert_eq!(Some(o.marktyp(top)), expanse::sky::footing(top));
         assert_eq!(o.normal(top), normal);
         assert_eq!(o.mark(top), top.y);
         assert!(o.vatten(top) < 0.);

@@ -1,9 +1,14 @@
 //! W-02, W-08 and W-11. The far Underfold shares the Reach's XZ coordinates.
 //! The inverted relief, galleries and their approaches are all part of the
 //! collision height field. There is no separate floor mesh for the paths.
+mod apron;
+mod substrate;
 mod trails;
 mod trunk;
 mod vistas;
+pub use apron::{Apron, aprons};
+pub(in crate::varld) use apron::{approach_grade, approach_mark, cleared};
+pub use substrate::ground;
 pub use trails::{Grit, Trail, packed, trails};
 pub use trunk::{Road, roads};
 pub use vistas::chamber_bearing;

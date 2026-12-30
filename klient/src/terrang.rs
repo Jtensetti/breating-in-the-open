@@ -48,7 +48,7 @@ fn jordfarg(under: bool, m: Mark, x: f32, z: f32) -> [f32; 4] {
         for i in 0..3 { f[i] = lerp(a[i], b[i], dye); }
         return f;
     }
-    if under || p.length_squared() <= HEM_R * HEM_R || m == Mark::Vatten { return f; }
+    if under || p.abs().max_element() > LOCAL_HALF || p.length_squared() <= HEM_R * HEM_R || m == Mark::Vatten { return f; }
     let ton = match (jordbygd(p), m) {
         (0, Mark::Sno) => 0xb8e6e5, // glacier
         (1, Mark::Moss) => 0x997565, // red peat islands
@@ -166,20 +166,24 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
         local.distance_squared(local.clamp(Vec2::ZERO, Vec2::splat(RUTA))) < 320.*320.
     });
     let harbour = !under && expanse::landings::near_tile(vec2(ox, oz), RUTA);
-    let steg = if cut || harbour { 2. } else if channel || shoulder { steg.min(4.) } else { steg };
+    let pass = !under && expanse::prospect::near_tile(vec2(ox,oz), RUTA);
+    let steg = if cut || harbour || pass { 2. } else if channel || shoulder { steg.min(4.) } else { steg };
     // A single-file inspection path can disappear between two 8 m vertices.
     // Keep only the tiles touching an underground bypass on the collision grid.
     let gallery = if under {
         let lo = vec2(ox, oz);
         expanse::deep::trails().iter().find(|t| t.overlaps(lo, lo + Vec2::splat(RUTA)))
     } else { None };
-    // A tile can contain both an inland road and the end of a side trail.
-    // The four inland roads lie in separate quarters of the outer world.
-    let trunk = if under {
+    // Up to three roads and a short branch can enter the same junction tile.
+    let trunks: Vec<_> = if under {
         let lo = vec2(ox, oz);
-        expanse::deep::roads().iter().find(|r| r.overlaps(lo, lo + Vec2::splat(RUTA)))
-    } else { None };
-    let steg = if gallery.is_some() || trunk.is_some() { 2. } else { steg };
+        expanse::deep::roads().iter().filter(|r| r.overlaps(lo, lo + Vec2::splat(RUTA))).collect()
+    } else { Vec::new() };
+    let apron = if under {
+        let lo=vec2(ox,oz);
+        expanse::deep::aprons().iter().find(|r| r.overlaps(lo,lo+Vec2::splat(RUTA)))
+    } else {None};
+    let steg = if gallery.is_some() || apron.is_some() || !trunks.is_empty() { 2. } else { steg };
     let n = (RUTA / steg) as usize;
     let w = n + 3;
     let h: Vec<f32> = (0..w * w).map(|i| hit(under, ox + ((i % w) as f32 - 1.0) * steg, oz + ((i / w) as f32 - 1.0) * steg)).collect();
@@ -193,11 +197,24 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
         let (x, z, y) = (ox + i as f32 * steg, oz + j as f32 * steg, hh(i, j));
         let c = |a: usize, b: usize| h[b * w + a];
         let no = vec3(c(i, j + 1) - c(i + 2, j + 1), 2.0 * steg, c(i + 1, j) - c(i + 1, j + 2)).normalize();
-        let m = if under && inkwell::plane(vec2(x,z)).is_some_and(|level| y < level) { Mark::Vatten } else if under { if no.y < 0.72 { Mark::Sten } else if brus(x * 0.03, z * 0.03) > 0.5 { Mark::Moss } else { Mark::Aska } } else { mark_typ(x, z, y, no.y) };
+        let p = vec2(x,z);
+        let far = p.abs().max_element() > LOCAL_HALF;
+        let deep = (under && far).then(|| expanse::deep::ground(p,y,no.y));
+        let reach = (!under && far).then(|| expanse::reach::ground(p,y,no.y));
+        let m = if let Some((material,_)) = deep { material }
+            else if let Some(bed) = reach { bed.material }
+            else if let Some(a)=apron.filter(|a| a.wear(p)>0.12) { a.material() }
+            else if under && inkwell::plane(vec2(x,z)).is_some_and(|level| y < level) { Mark::Vatten } else if under { if no.y < 0.72 { Mark::Sten } else if brus(x * 0.03, z * 0.03) > 0.5 { Mark::Moss } else { Mark::Aska } } else { mark_typ(x, z, y, no.y) };
         marker[j * k + i] = m;
         let mut f = jordfarg(under, m, x, z);
+        if let Some((_,pigment)) = deep {
+            let blend=0.72*mjuk(5700.,8100.,p.length());
+            for (a,b) in f[..3].iter_mut().zip(rgb(pigment)) { *a=lerp(*a,b,blend); }
+        }
+        if let Some(bed) = reach {
+            for (a,b) in f[..3].iter_mut().zip(rgb(bed.tint)) { *a=lerp(*a,b,0.67); }
+        }
         if !under {
-            let p = vec2(x, z);
             use woodland::Stand::*;
             let habitat=if strand::near(p){None}else{woodland::survey(p,y,m)};
             understory[j*k+i]=habitat;
@@ -227,16 +244,19 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
                     for q in 0..3 { f[q] = lerp(f[q], tint[q], t * 0.85); }
                 }
             }
-        } else if m != Mark::Vatten && (trunk.is_some() || gallery.is_some()) {
+            if let Some((_,colour,cover))=reach.and_then(|bed| bed.trace) {
+                for (a,b) in f[..3].iter_mut().zip(rgb(colour)) { *a=lerp(*a,b,0.89*cover); }
+            }
+        } else if m != Mark::Vatten && (!trunks.is_empty() || gallery.is_some() || apron.is_some()) {
             use expanse::deep::Grit::*;
             let pos = vec2(x, z);
-            let branch = gallery.map_or(0.,|t| t.wear(pos));
-            let road = trunk.map_or(0.,|r| r.wear(pos));
-            let wear = branch.max(road);
-            if wear > 0. {
+            let print = trunks.iter().map(|r| (r.wear(pos),r.grit))
+                .chain(apron.map(|a|(a.wear(pos),a.grit)))
+                .chain(gallery.map(|g|(g.wear(pos),g.grit)))
+                .max_by(|a,b| a.0.total_cmp(&b.0));
+            if let Some((wear,material)) = print && wear > 0. {
                 let weights = r.trail.get_or_insert_with(|| vec![0.; k*k + 8*k]);
                 weights[j*k + i] = wear;
-                let material = if branch >= road { gallery.unwrap().grit } else { trunk.unwrap().grit };
                 let grit = rgb(match material {
                     Slate => 0x9caec6, Salt => 0xe7d8ab,
                     Cinder => 0xc48568, Silt => 0x91bba6,
@@ -311,7 +331,8 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
                 if !under && ((vagar[cj*k+ci] < 9. && vag_avst(vec2(x, z)) < 3.4) || (0..4).any(|i| by(i).distance(vec2(x, z)) < 24.0) || LA.distance(vec2(x, z)) < 36.0) { continue; }
                 if harbour && expanse::landings::fixtures().iter().any(|s| s.solid.avst(x,z).0 < 0.25) { continue; }
                 if gallery.is_some_and(|track| track.wear(vec2(x, z)) > 0.12)
-                    || trunk.is_some_and(|road| road.wear(vec2(x, z)) > 0.12) { continue; }
+                    || apron.is_some_and(|a| a.wear(vec2(x,z)) > 0.12)
+                    || trunks.iter().any(|road| road.wear(vec2(x, z)) > 0.12) { continue; }
                 let (u, v) = ((x - x0) / 2.0, (z - z0) / 2.0); let (a, b, c, d) = (hh(ci, cj), hh(ci + 1, cj), hh(ci, cj + 1), hh(ci + 1, cj + 1));
                 let y = if u + v < 1.0 { a + (b - a) * u + (c - a) * v } else { d + (c - d) * (1.0 - u) + (b - d) * (1.0 - v) };
                 let mut f = jordfarg(under, m, x, z);
@@ -581,7 +602,18 @@ fn split_quay_trail_crosses_the_tile_seam_without_marking_the_cave() {
             let skirt = k*k + 2*(2*k+j);
             assert_eq!(east[skirt..skirt+2], [weight, weight]);
         }
-        assert!(tile(true, x, lod).trail.is_none());
+        // The new route to White Pippin leaves this same XZ tile below.
+        // Its junction must stay bare directly under the busy surface crossing.
+        let lower=tile(true,x,lod);
+        let marks=lower.trail.as_ref().unwrap();
+        assert_eq!(marks[row*k],0.);
+        for (at,&paint) in lower.p[..k*k].iter().zip(marks) {
+            let at=vec2(at.x,at.z);
+            let expected=expanse::deep::roads().iter().map(|r|r.wear(at))
+                .chain(expanse::deep::trails().iter().map(|t|t.wear(at)))
+                .fold(0.,f32::max);
+            assert_eq!(paint,expected,"ground trail leaked into the cave at {at:?}");
+        }
         assert!(tile(false, x+8, lod).trail.is_none());
     }
 }
@@ -779,6 +811,37 @@ fn split_quay_preserves_water_below_the_deck_at_every_detail() {
         for (q,_,_) in t.gras.iter().flatten() {
             assert!(expanse::landings::fixtures().iter().all(|s| s.solid.avst(q.x,q.z).0 >= 0.25));
         }
+    }
+}
+
+#[test]
+fn every_arm_of_a_junction_reaches_the_rendered_floor() {
+    use expanse::deep::{aprons, roads, trails};
+    let world = Varld::ny();
+    let mut tiles = std::collections::BTreeMap::new();
+    let mut sample = |at: Vec2| {
+        let p=(at*0.5).round()*2.;
+        let t=(p/RUTA).floor();
+        let k=(true,t.x as i32,t.y as i32);
+        let mesh=tiles.entry(k).or_insert_with(|| bygg(Order {nyckel:k,lod:2},&world));
+        let offset=(p-t*RUTA)*0.5;
+        let v=offset.x as usize + offset.y as usize * 65;
+        assert_eq!(mesh.p[v],vec3(p.x,world.hojd(p.x,p.y,true),p.y));
+        let strongest=roads().iter().map(|r|r.wear(p))
+            .chain(trails().iter().map(|r|r.wear(p)))
+            .chain(aprons().iter().map(|r|r.wear(p)))
+            .fold(0.,f32::max);
+        assert!(strongest>0.5,"unmarked {at:?}");
+        assert_eq!(mesh.trail.as_ref().unwrap()[v],strongest,"lost turn at {at:?}");
+    };
+    for r in roads() {
+        for d in [14.,32.,50.] {
+            sample(r.point(d/r.length()));
+            sample(r.point(1.-d/r.length()));
+        }
+    }
+    for a in aprons() {
+        for pair in a.path.windows(2) { sample(pair[0].lerp(pair[1],0.5)); }
     }
 }
 

@@ -15,7 +15,7 @@ Each pass covers all three layers of the playable world. Preserve existing journ
 | Pass | Work | Evidence before moving on |
 |---|---|---|
 | [2.1 Geography](STAGE2_GEOGRAPHY.md) | Block out all 640,000 km² once across the three overlapping layers. Reserve routes, beds and sites. | Inspect the live grey terrain. Check distinct profiles, joins, collision, buried saves and the existing journeys. |
-| 2.2 Routes | Trace paths, roads, bridges, passes and landing approaches against the relief. | Walk and ride both ways. Test failure and recovery at a crossing. |
+| [2.2 Routes](STAGE2_GEOGRAPHY.md#stage-22--from-the-lifts-to-the-outer-circuit--30-december-2026) | Trace paths, roads, bridges, passes and landing approaches against the relief. | Walk and ride both ways. Test failure and recovery at a crossing. |
 | 2.3 Ground | Assign material, slope, grip and chemical response. | Compare footing, weather and tool interactions on rock, mud, sand and turf. |
 | 2.4 Water, snow and lava | Fill basins and follow the gradient. | Follow each stream from a visible source to a real outlet. Check banks, ice, snow and vents. |
 | 2.5 Vegetation | Place habitat edges, canopy, glades and debris. | Check sight lines and movement at walking and riding speed. |

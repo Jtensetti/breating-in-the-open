@@ -2,9 +2,11 @@
 //! Local coordinates follow the direction of travel. Across is positive on
 //! the lower side of the pass. One unit is the distance to the first crest.
 use super::reach;
+mod ways;
 use crate::brus::{brus, lerp, mjuk};
 use glam::{Vec2, vec2};
 use std::sync::OnceLock;
+pub use ways::{near_tile, work_path};
 
 #[derive(Clone, Copy)]
 enum Rock {
@@ -261,13 +263,14 @@ pub fn trail(index: usize) -> [Vec2; 7] {
 }
 
 pub(in crate::varld) fn trail_distance(p: Vec2) -> f32 {
-    // All four legs sit within two runs. Keep a margin for verge queries
+    // Both shelves sit within two and a half runs. Keep a margin for verge queries
     // and skip the segment projections on remote terrain tiles.
-    for pass in passes() {
-        if p.distance_squared(pass.start) <= (2. * pass.run + 96.).powi(2) {
+    for (i, pass) in passes().iter().enumerate() {
+        if p.distance_squared(pass.start) <= (2.55 * pass.run + 96.).powi(2) {
             return pass
                 .trail()
                 .windows(2)
+                .chain(work_path(i).windows(2))
                 .map(|w| crate::varld::segavst(p, w[0], w[1]))
                 .fold(f32::INFINITY, f32::min);
         }

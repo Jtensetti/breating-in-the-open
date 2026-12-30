@@ -1,6 +1,7 @@
 //! The wind trains of the High Drift. Index outlines, never meshes or actors.
 //! The same top triangles drive the rendered silhouette, footing and normals.
 mod landing;
+mod weather;
 use super::reach;
 use crate::brus::{hash, mjuk};
 use crate::varld::{HALF_WORLD, Hinder, LOCAL_HALF};
@@ -10,6 +11,7 @@ pub use landing::{Exposure, Landing};
 use std::collections::HashMap;
 use std::f32::consts::TAU;
 use std::sync::OnceLock;
+pub use weather::{Crust, footing};
 
 pub const SIDES: usize = 48;
 pub const STEPS: usize = 20;
@@ -42,6 +44,7 @@ pub struct Isle {
     pub centre: Vec2,
     pub base: f32,
     pub radius: f32,
+    pub exposure: Exposure,
     phase: f32,
     // Direction from the centre towards the incoming satellite.
     wind: Vec2,
@@ -230,13 +233,16 @@ impl Isle {
 
 fn build() -> Vec<Isle> {
     let mut out = Vec::new();
-    let train = |out: &mut Vec<Isle>, p: Vec2, seed: i32| {
+    let train = |out: &mut Vec<Isle>, p: Vec2, seed: i32, anchor: usize| {
+        // Each current carries the climate of its landfall, including the satellites.
+        let exposure = landing::exposure(anchor);
         let rand = |n| hash(seed, n);
         let phase = TAU * rand(5);
         let wind = Vec2::from_angle(phase);
         let base = 245. + rand(8) * 204.;
         let radius = 78. + rand(9) * 91.;
         out.push(Isle {
+            exposure,
             centre: p,
             base,
             radius,
@@ -260,6 +266,7 @@ fn build() -> Vec<Isle> {
                     165. + rand(23 + n) * 60.
                 }) + wind.perp() * (rand(31 + n) - 0.5) * 150.;
             out.push(Isle {
+                exposure,
                 centre,
                 base: base + 90. * (rand(61 + n) - 0.5),
                 radius: size,
@@ -273,7 +280,7 @@ fn build() -> Vec<Isle> {
         }
     };
     for (i, &(_, p)) in reach::SIGHTS.iter().enumerate() {
-        train(&mut out, p, i as i32);
+        train(&mut out, p, i as i32, i);
     }
     // Follow the four crossings and their landward spurs. Leave broad gaps
     // between currents, and a clear separation around every named train.
@@ -294,7 +301,7 @@ fn build() -> Vec<Isle> {
                         .iter()
                         .any(|o| o.centre.distance_squared(p) < 1400. * 1400.)
                 {
-                    train(&mut out, p, id);
+                    train(&mut out, p, id, idx);
                 }
             }
             a = b;
@@ -354,12 +361,17 @@ pub fn bearing(p: Vec2) -> Vec2 {
     })
 }
 
-pub fn support(p: Vec3) -> Option<(f32, Vec3)> {
+fn deck_at(p: Vec3) -> Option<(Isle, Vec2, f32, Vec3)> {
     let (o, q) = near(p, 0.)?;
     if p.y < o.base - 0.5 {
         return None;
     }
-    o.deck(q)
+    let (h, n) = o.deck(q)?;
+    Some((o, q, h, n))
+}
+
+pub fn support(p: Vec3) -> Option<(f32, Vec3)> {
+    deck_at(p).map(|(_, _, h, n)| (h, n))
 }
 
 pub fn obstacle(p: Vec3, r: f32, height: f32) -> Option<Hinder> {
@@ -559,19 +571,15 @@ mod tests {
         }
         let (climbed, walked) = walk(&trail, &MANNISKA);
         assert!(!climbed, "{centre:?}");
-        let mut ridden = 0.;
-        if island.landing().is_some() {
-            let mount = fysik(&JagLage {
-                rider: Some(Sort::Stenbagge),
-                maxork: MANNISKA.maxork,
-                orkfaktor: 1.,
-                ..Default::default()
-            });
-            assert!(mount.rider && !mount.klattrar);
-            let (climbed, metres) = walk(&trail, &mount);
-            assert!(!climbed, "Copperjaw at {centre:?}");
-            ridden = metres;
-        }
+        let mount = fysik(&JagLage {
+            rider: Some(Sort::Stenbagge),
+            maxork: MANNISKA.maxork,
+            orkfaktor: 1.,
+            ..Default::default()
+        });
+        assert!(mount.rider && !mount.klattrar);
+        let (climbed, ridden) = walk(&trail, &mount);
+        assert!(!climbed, "Copperjaw at {centre:?}");
         let crest = centre + island.local(vec2(island.shoulder - 0.045, 0.));
         (walk(&[start, crest, basin], &MANNISKA).0, walked, ridden)
     }
@@ -637,7 +645,7 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "Two full controller journeys on every outer island"]
+    #[ignore = "Human climb and low-way round trips on foot and mounted on every outer island"]
     fn every_outer_island_on_foot() {
         let world = crate::varld::Varld::ny();
         let climbs = all()
@@ -645,8 +653,9 @@ mod tests {
             .filter(|&&island| walk_island(&world, island).0)
             .count();
         println!(
-            "{} arrivals, {climbs} direct climbs, {} gentle detours",
-            2 * all().len(),
+            "{} direct approaches, {climbs} direct climbs, {} low-way round trips on foot and {} on Copperjaw",
+            all().len(),
+            all().len(),
             all().len()
         );
     }

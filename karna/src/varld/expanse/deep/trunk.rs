@@ -1,6 +1,6 @@
-//! The old port-to-interior roads share the gallery's graded cross-section.
+//! The haul roads from the home chart to the outer circuit share the gallery's graded cross-section.
 //! Neither their wear nor their working bays cut into a chamber wall.
-use super::{Grit, LEGS, bend, gallery_width, strata};
+use super::{Grit, LEGS, SIGHTS, bend, gallery_width, strata};
 use crate::brus::mjuk;
 use glam::Vec2;
 use std::sync::OnceLock;
@@ -11,22 +11,55 @@ pub struct Road {
     end: Vec2,
     axis: Vec2,
     length: f32,
+    offset: f32,
+    pub from: &'static str,
+    pub to: &'static str,
     pub grit: Grit,
 }
 
-pub fn roads() -> &'static [Road; 4] {
-    static ROADS: OnceLock<[Road; 4]> = OnceLock::new();
+pub fn roads() -> &'static [Road; LEGS.len()] {
+    static ROADS: OnceLock<[Road; LEGS.len()]> = OnceLock::new();
     ROADS.get_or_init(|| {
         std::array::from_fn(|i| {
-            let (start, end) = LEGS[4 + i];
+            // Keep the first four inland journeys stable for the survey.
+            let leg = if i < 8 { i ^ 4 } else { i };
+            let (start, end) = LEGS[leg];
+            let name = |p| {
+                SIGHTS
+                    .iter()
+                    .find(|(_, q)| *q == p)
+                    .map_or("Home shelf", |s| s.0)
+            };
+            let grit = [Grit::Slate, Grit::Salt, Grit::Cinder, Grit::Silt];
+            // The handover is on the coast. The same crews run both legs
+            // from their corner depots to the adjacent shores.
+            let crew = if leg >= 16 { (leg + 1) % 4 } else { leg % 4 };
             let length = start.distance(end);
-            Road {
+            let mut road = Road {
                 start,
                 end,
                 length,
                 axis: (end - start) / length,
-                grit: [Grit::Slate, Grit::Salt, Grit::Cinder, Grit::Silt][i],
+                grit: grit[crew],
+                from: name(start),
+                to: name(end),
+                offset: 0.,
+            };
+            // Keep the original bend phase, clipping only the part inside
+            // the square home chart. The four mouths lie on its flat shelf.
+            if leg < 4 {
+                let (mut lo, mut hi) = (0., 5700.);
+                for _ in 0..22 {
+                    let mid = (lo + hi) * 0.5;
+                    if road.point(mid / length).abs().max_element() < crate::varld::LOCAL_HALF {
+                        lo = mid;
+                    } else {
+                        hi = mid;
+                    }
+                }
+                road.offset = hi;
             }
+            road
         })
     })
 }
@@ -34,10 +67,11 @@ pub fn roads() -> &'static [Road; 4] {
 impl Road {
     /// Length along the straight axis, not the distance walked around bends.
     pub fn length(&self) -> f32 {
-        self.length
+        self.length - self.offset
     }
 
     pub fn point(&self, t: f32) -> Vec2 {
+        let t = self.offset / self.length * (1. - t) + t;
         self.start.lerp(self.end, t) + self.axis.perp() * bend(t, t * self.length)
     }
 
@@ -47,19 +81,19 @@ impl Road {
         let local = p - self.start;
         let x = local.dot(self.axis);
         let y = local.dot(self.axis.perp());
-        if x < -radius || x > self.length + radius || y.abs() > 3800. + radius {
+        if x < self.offset - radius || x > self.length + radius || y.abs() > 3800. + radius {
             return None;
         }
-        let x = x.clamp(0., self.length);
+        let x = x.clamp(self.offset, self.length);
         Some((x, (y - bend(x / self.length, x)).abs()))
     }
 
     pub fn overlaps(&self, lo: Vec2, hi: Vec2) -> bool {
         let r = 0.5 * (hi - lo).length();
-        // On these >120 km legs, |bend'| < 0.71 including the end taper.
-        // Over a tile radius r the offset changes by at most r + 0.71r.
+        // On these >86 km legs, |bend'| < 0.76 including the end taper.
+        // Over a tile radius r the offset changes by at most r + 0.76r.
         self.section((lo + hi) * 0.5, r)
-            .is_some_and(|(_, d)| d <= r * 1.72 + 7.)
+            .is_some_and(|(_, d)| d <= r * 1.77 + 7.)
     }
 
     pub fn wear(&self, p: Vec2) -> f32 {
@@ -87,7 +121,7 @@ impl Road {
             // Larkwood's long logs scour the middle and brush both verges.
             Grit::Silt => 0.65 * mjuk(5.8, 3.1, d) + 0.35 * mjuk(3., 1., d),
         };
-        wear * mjuk(5., 10., x.min(self.length - x))
+        wear * mjuk(5., 10., (x - self.offset).min(self.length - x))
     }
 }
 
@@ -96,10 +130,17 @@ mod tests {
     use super::*;
 
     #[test]
-    fn port_roads_follow_the_old_grade_between_bare_junctions() {
+    fn all_roads_follow_the_old_grade_between_bare_junctions() {
         for (i, road) in roads().iter().enumerate() {
-            let (a, b) = LEGS[i + 4];
-            assert_eq!(road.point(0.), a);
+            let leg = if i < 8 { i ^ 4 } else { i };
+            let (origin, b) = LEGS[leg];
+            let a = road.point(0.);
+            if leg < 4 {
+                assert!((a.abs().max_element() - crate::varld::LOCAL_HALF).abs() < 0.01);
+                assert!(road.wear(a - road.axis * 12.) == 0.);
+            } else {
+                assert_eq!(a, origin);
+            }
             assert_eq!(road.point(1.), b);
             assert_eq!(road.wear(a), 0.);
             assert_eq!(road.wear(b), 0.);

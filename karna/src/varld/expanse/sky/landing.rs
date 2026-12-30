@@ -56,6 +56,10 @@ const WAYS: [Survey; super::SIGHTS.len()] = [
     (Damp,  Rack,    1.49, [(0.39, -0.23), (0.09, -0.41), (-0.23, -0.31)]), // Apple Pip
 ];
 
+pub(super) fn exposure(anchor: usize) -> Exposure {
+    WAYS[anchor].0
+}
+
 #[derive(Debug)]
 pub struct Landing {
     /// Local XZ metres, following the lower way from windward to leeward.
@@ -70,7 +74,7 @@ impl Isle {
         (self.wind * q.x + self.wind.perp() * q.y) * self.radius
     }
 
-    /// The other islands, including the satellites, have undisturbed turf.
+    /// Only the named islands have cargo tracks.
     pub fn landing(self) -> Option<Landing> {
         let i = reach::SIGHTS.iter().position(|&(_, p)| self.centre == p)?;
         let (exposure, traffic, width, bends) = WAYS[i];
@@ -117,6 +121,11 @@ impl Landing {
 
     /// Track and local traces of the last few metres of handling cargo.
     pub fn wear(&self, q: Vec2) -> f32 {
+        self.imprint(q).0
+    }
+
+    /// The broad area cleared by traffic and the smaller traces inside it.
+    pub(super) fn imprint(&self, q: Vec2) -> (f32, f32) {
         let d = self.distance(q);
         let path = mjuk(self.width, 0.45 * self.width, d);
         let end = self.points[7];
@@ -124,7 +133,7 @@ impl Landing {
         let delta = q - end;
         let across = v.perp_dot(delta).abs();
         let along = -v.dot(delta);
-        match self.traffic {
+        let wear = match self.traffic {
             // Dragging a buoy or log, then slewing it around in the hollow.
             Tow => path.max(mjuk(3.2, 1.3, delta.length()) * 0.85),
             // Cloth and seed spill fan out as the sail is laid flat.
@@ -137,6 +146,20 @@ impl Landing {
             // The gangway ends rest on separate pads on the same contour.
             Gangway => path.max(mjuk(1.05, 0.48, (across - 2.).hypot(along))),
             Foot => path,
-        }
+        };
+        let trace = match self.traffic {
+            // The tow rope scours an arc where the buoy is turned.
+            Tow => mjuk(0.61, 0.13, (delta.length() - 1.48).abs()) * mjuk(-0.2, 0.6, -along),
+            // Seeds collect inside the trailing hem of the sail.
+            Sail => {
+                mjuk(5., 1., along)
+                    * mjuk(-0.2, 0.6, along)
+                    * mjuk(1., 0.3, (across - 1.85 + 0.33 * along).abs())
+            }
+            Rack => mjuk(0.42, 0.10, (d - 0.88).abs()),
+            Gangway => mjuk(0.8, 0.28, (across - 2.).hypot(along)),
+            Foot => 0.,
+        };
+        (wear, trace * wear)
     }
 }
