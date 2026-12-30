@@ -198,6 +198,7 @@ def main():
                '[Physics and materials](../MECHANICS.md) · '
                '[Couriers, weavers and hosts in motion](fox-womenswear-motion.md) · '
                '[Foxfolk women variations](fox-womenswear.md) · '
+               '[Bearfolk men variations in motion](bear-variations-motion.md) · '
                '[Bearfolk men variations](bear-variations.md) · '
                '[Bearfolk women in motion](bear-dress-motion.md) · '
                '[Bearfolk women variations](bear-dress.md) · '
