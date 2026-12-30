@@ -20,13 +20,16 @@ def model(code):
     group=bpy.data.collections.new(name)
     bpy.context.scene.collection.children.link(group)
     parts=form.finish(group)
-    compact = code in {"213","223","233","243","113","123","133","143","712","722","732","742","812","822","832","842","V115","V215","V315","V415","813","823","833","843","S107","V107","V307","V407","V116","V216","V316","V416","S108","V208","V308","V408"}
+    compact = code in {"213","223","233","243","113","123","133","143","712","722","732","742","812","822","832","842","V115","V215","V315","V415","813","823","833","843","S107","V107","V307","V407","V116","V216","V316","V416","S108","V208","V308","V408","V125","V225","V325","V425"}
     if compact:
         from surface import prepare
         prepare(parts)
         if code=="S108":
             import s108
             s108.lights(parts)
+        if code=="V125":
+            import v125
+            v125.veil(parts)
     root=bpy.data.objects.new(code,None)
     root.empty_display_size=.08
     root['plate']=code
