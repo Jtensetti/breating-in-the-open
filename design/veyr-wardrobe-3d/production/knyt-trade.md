@@ -8,8 +8,8 @@ Each woman has her own shoulder, elbow, wrist, hip and ankle placement. The arms
 | --- | --- | --- | --- | ---: | ---: |
 | V123 | [GLB](../glb/V123.glb) · [Blend](../blend/V123.blend) | [Pipe sealer](../src/v123.py) | [Sheet](../renders/V123.png) | 15,824 | 3 |
 | V223 | [GLB](../glb/V223.glb) · [Blend](../blend/V223.blend) | [Bride](../src/v223.py) | [Sheet](../renders/V223.png) | 15,850 | 2 |
-| V323 | [GLB](../glb/V323.glb) · [Blend](../blend/V323.blend) | [Skater](../src/v323.py) | [Sheet](../renders/V323.png) | 15,584 | 2 |
-| V423 | [GLB](../glb/V423.glb) · [Blend](../blend/V423.blend) | [Jeweller](../src/v423.py) | [Sheet](../renders/V423.png) | 17,666 | 3 |
+| V323 | [GLB](../glb/V323.glb) · [Blend](../blend/V323.blend) | [Skater](../src/v323.py) | [Sheet](../renders/V323.png) | 15,570 | 2 |
+| V423 | [GLB](../glb/V423.glb) · [Blend](../blend/V423.blend) | [Jeweller](../src/v423.py) | [Sheet](../renders/V423.png) | 17,730 | 3 |
 
 ## Drawing choices
 
@@ -23,7 +23,7 @@ Each woman has her own shoulder, elbow, wrist, hip and ankle placement. The arms
 
 ## Rest fit
 
-The GLBs were checked for nonzero triangle area in object and UV space, unit-square UV bounds and the intended material split. The checks cover 43 named contact pairs and eight principal surfaces per plate in neutral pose. All passed. These checks exclude intentional joins between trim or equipment and its supporting surface. The four-view sheets are 2120 × 840.
+The GLBs were checked for nonzero triangle area in object and UV space, unit-square UV bounds and the intended material split. The checks cover 44 named contact pairs and eight principal surfaces per plate in neutral pose. All passed. These checks exclude intentional joins between trim or equipment and its supporting surface. The four-view sheets are 2120 × 840.
 
 ```sh
 blender -t 1 -b --factory-startup --disable-autoexec --python-exit-code 1 -P src/check_knyt_trade.py

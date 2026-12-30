@@ -19,8 +19,8 @@
 
 | Design | People | Faction | Files | Triangles | Finished stages |
 | --- | --- | --- | --- | ---: | --- |
-| [V423 · The Jeweller at the Races](../../veyr-wardrobe/plates/V423.md) | Knytlings | Merefolk | [Blender](../blend/V423.blend) · [GLB](../glb/V423.glb) · [Views](../renders/V423.png) | 17,666 | base done |
-| [V323 · The First Dance on Ice](../../veyr-wardrobe/plates/V323.md) | Knytlings | Hearthbound | [Blender](../blend/V323.blend) · [GLB](../glb/V323.glb) · [Views](../renders/V323.png) | 15,584 | base done |
+| [V423 · The Jeweller at the Races](../../veyr-wardrobe/plates/V423.md) | Knytlings | Merefolk | [Blender](../blend/V423.blend) · [GLB](../glb/V423.glb) · [Views](../renders/V423.png) | 17,730 | base done |
+| [V323 · The First Dance on Ice](../../veyr-wardrobe/plates/V323.md) | Knytlings | Hearthbound | [Blender](../blend/V323.blend) · [GLB](../glb/V323.glb) · [Views](../renders/V323.png) | 15,570 | base done |
 | [V223 · The Bride of the Little House](../../veyr-wardrobe/plates/V223.md) | Knytlings | Stormkin | [Blender](../blend/V223.blend) · [GLB](../glb/V223.glb) · [Views](../renders/V223.png) | 15,850 | base done |
 | [V123 · The Pipe Sealer](../../veyr-wardrobe/plates/V123.md) | Knytlings | Skeld Watch | [Blender](../blend/V123.blend) · [GLB](../glb/V123.glb) · [Views](../renders/V123.png) | 15,824 | base done |
 | [V402 · Tea at the Customs House](../../veyr-wardrobe/plates/V402.md) | Knytlings | Merefolk | [Blender](../blend/V402.blend) · [GLB](../glb/V402.glb) · [Views](../renders/V402.png) | 17,506 | verified · [Animation](../rigged/V402.glb) · [Poses](poses/V402.png) · [Checks](rigs/V402.json) |

@@ -66,7 +66,7 @@ def hoop():
     section('Rear lining')
     shape([(402,114,158,0,69),(419,110,152,0,64),(438,99,92,0,36)],
           LILAC,18,cap=False)
-    shape([(412,93,84),(441,93,83),(501,81,75)],BROCADE,16,cap=False)
+    shape([(412,92,58,0,-13),(441,92,58,0,-13),(501,81,58,0,-13)],BROCADE,16,cap=False)
     section('Front sash')
     def edge(t,u):
         bulge=sin(t*pi)
