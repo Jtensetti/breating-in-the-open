@@ -35,3 +35,15 @@ Check both return values. Register chains before selecting clips. Each chain is 
 Call `response.contact(pair_id, seconds, gap_m, normal, velocity, point)` on both approach and separation. Use the normal from B to A and the point velocity of A minus B. Register the effective mass in kilograms and damping from 0 to 1. The caller supplies contact geometry. A separation over 2 mm arms the pair. A subsequent touch closing at 0.05 m/s or more can produce one event. Initial overlap, chatter and prolonged contact are silent. These are preview thresholds.
 
 The returned dictionary is empty for silence. Otherwise it includes the plate and pair, two surfaces, cue, time, world point, closing speed and gain. Route it to a local sound system. A metal pair produces `metal_clink`, fabric or fur produces `rustle`, and other pairs produce `impact`. Gain scales with the square root of impact energy before saturation and damping. No sound files, simulated hearing, damage or game rules are included.
+
+## Test the imported skeletons
+
+From the wardrobe 3D directory, run the following against the rigged GLBs. Append individual plate IDs to restrict the run.
+
+```sh
+godot --headless --script "$PWD/response/test_exports.gd" -- "$PWD/rigged"
+```
+
+[Export evidence](../production/wind.json) gives the selected joint names and the measured angle at the first free joint. The test imports each GLB, registers one recognised chain, reserves tracks from all its clips and samples playback 41% into each clip. The driver must leave the keyed joint alone.
+
+It then stops playback and resets the skeleton. Each stage applies a 5 m/s calibration wind along the attachment's local X axis for 90 ticks at 60 Hz. The test checks movement, a frozen hold during reversal, a thawed reversal, weaker wet deflection and a final reset. For example, the V425 fur root moved 8.38° dry and 5.028° wet. The wet response is a tuning choice. The test does not measure real wind fields, the entire garment, fur strands, collisions, lighting or sound.

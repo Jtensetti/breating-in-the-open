@@ -526,6 +526,37 @@
     "id": "812",
     "sha256": "2f9b205858b9342c91e85c780a10ca82574a729b3ec6748b844bfe9921038e1e"
   },
+  "813": {
+    "clips": {
+      "action_813_sled": {
+        "frame": 34,
+        "min_mm": -0.001,
+        "part": "Right boot"
+      },
+      "idle-loop": {
+        "frame": 12,
+        "min_mm": -0.0,
+        "part": "Right boot"
+      },
+      "run-loop": {
+        "frame": 12,
+        "min_mm": -0.0,
+        "part": "Right boot"
+      },
+      "turn": {
+        "frame": 28,
+        "min_mm": -0.0,
+        "part": "Left boot"
+      },
+      "walk-loop": {
+        "frame": 20,
+        "min_mm": -0.0,
+        "part": "Right boot"
+      }
+    },
+    "id": "813",
+    "sha256": "6b53515525ddc0f723c578d7cb30c4a7bf1da16ea065ad5379700c9bc556a338"
+  },
   "822": {
     "clips": {
       "action_822_watch": {
@@ -556,6 +587,37 @@
     },
     "id": "822",
     "sha256": "155dd28929477c4fdf963f151eb423964ea0153a969bf222ea674185a40f3a6e"
+  },
+  "823": {
+    "clips": {
+      "action_823_lean": {
+        "frame": 36,
+        "min_mm": -0.005,
+        "part": "Left boot"
+      },
+      "idle-loop": {
+        "frame": 42,
+        "min_mm": -0.001,
+        "part": "Left boot"
+      },
+      "run-loop": {
+        "frame": 0,
+        "min_mm": -0.002,
+        "part": "Left boot"
+      },
+      "turn": {
+        "frame": 22,
+        "min_mm": -0.001,
+        "part": "Left boot"
+      },
+      "walk-loop": {
+        "frame": 0,
+        "min_mm": -0.002,
+        "part": "Left boot"
+      }
+    },
+    "id": "823",
+    "sha256": "ff093b3dcc52419c61073211da898122944eca615c1c19e0a4d49a19983ae8be"
   },
   "832": {
     "clips": {
@@ -588,6 +650,37 @@
     "id": "832",
     "sha256": "44633ae6f652f30deae946188f1cc7f1c8e9690f70ef6997d8908c5e63e43777"
   },
+  "833": {
+    "clips": {
+      "action_833_pockets": {
+        "frame": 50,
+        "min_mm": -0.001,
+        "part": "Right boot"
+      },
+      "idle-loop": {
+        "frame": 52,
+        "min_mm": -0.001,
+        "part": "Left boot"
+      },
+      "run-loop": {
+        "frame": 0,
+        "min_mm": -0.002,
+        "part": "Left boot"
+      },
+      "turn": {
+        "frame": 24,
+        "min_mm": -0.0,
+        "part": "Left boot"
+      },
+      "walk-loop": {
+        "frame": 0,
+        "min_mm": -0.001,
+        "part": "Left boot"
+      }
+    },
+    "id": "833",
+    "sha256": "e8dac18dd680d8d2e3e4923c8d1ad902433112517d405779909c9591ee315114"
+  },
   "842": {
     "clips": {
       "action_842_lever": {
@@ -618,6 +711,130 @@
     },
     "id": "842",
     "sha256": "7d321b7674aa0a6ceddd362211e9c85c58a1a26ba35991c468e35a55ab89ad74"
+  },
+  "843": {
+    "clips": {
+      "action_843_skim": {
+        "frame": 24,
+        "min_mm": -0.004,
+        "part": "Left boot"
+      },
+      "idle-loop": {
+        "frame": 46,
+        "min_mm": -0.0,
+        "part": "Right boot"
+      },
+      "run-loop": {
+        "frame": 10,
+        "min_mm": -0.002,
+        "part": "Right boot"
+      },
+      "turn": {
+        "frame": 30,
+        "min_mm": -0.0,
+        "part": "Left boot"
+      },
+      "walk-loop": {
+        "frame": 16,
+        "min_mm": -0.001,
+        "part": "Right boot"
+      }
+    },
+    "id": "843",
+    "sha256": "04471867216d20547b91bd53f4d455bd90f209495b63fe2173f3d4aff48ba91d"
+  },
+  "S107": {
+    "clips": {
+      "action_S107_cutback": {
+        "frame": 12,
+        "min_mm": -0.002,
+        "part": "Right heeled boot"
+      },
+      "idle-loop": {
+        "frame": 52,
+        "min_mm": -0.001,
+        "part": "Left heeled boot"
+      },
+      "run-loop": {
+        "frame": 12,
+        "min_mm": -0.002,
+        "part": "Right heeled boot"
+      },
+      "turn": {
+        "frame": 26,
+        "min_mm": -0.001,
+        "part": "Left heeled boot"
+      },
+      "walk-loop": {
+        "frame": 2,
+        "min_mm": -0.002,
+        "part": "Left heeled boot"
+      }
+    },
+    "id": "S107",
+    "sha256": "5b2d30dbdd70117aa53dd58ba69ce1ed43845485ee76d471ea237b89ec72f926"
+  },
+  "S108": {
+    "clips": {
+      "action_S108_snow": {
+        "frame": 60,
+        "min_mm": -0.001,
+        "part": "Right boot"
+      },
+      "idle-loop": {
+        "frame": 10,
+        "min_mm": -0.001,
+        "part": "Right boot"
+      },
+      "run-loop": {
+        "frame": 8,
+        "min_mm": -0.001,
+        "part": "Left boot"
+      },
+      "turn": {
+        "frame": 10,
+        "min_mm": -0.001,
+        "part": "Right boot"
+      },
+      "walk-loop": {
+        "frame": 2,
+        "min_mm": -0.001,
+        "part": "Right boot"
+      }
+    },
+    "id": "S108",
+    "sha256": "b2ef14d2d88323b1a02150f7dbce3017808f0508bf7bd52ddfb7dd921af990d7"
+  },
+  "V107": {
+    "clips": {
+      "action_V107_deploy": {
+        "frame": 28,
+        "min_mm": -17.891,
+        "part": "Left retracting studs"
+      },
+      "idle-loop": {
+        "frame": 52,
+        "min_mm": -0.001,
+        "part": "Left heeled boot"
+      },
+      "run-loop": {
+        "frame": 12,
+        "min_mm": -0.002,
+        "part": "Right heeled boot"
+      },
+      "turn": {
+        "frame": 20,
+        "min_mm": -0.001,
+        "part": "Left heeled boot"
+      },
+      "walk-loop": {
+        "frame": 0,
+        "min_mm": -0.002,
+        "part": "Left heeled boot"
+      }
+    },
+    "id": "V107",
+    "sha256": "c693c8e4f464bb1428d18ab5cc4e55cd76095020ca6bfd78e97a849523f568f5"
   },
   "V108": {
     "clips": {
@@ -681,6 +898,130 @@
     "id": "V115",
     "sha256": "4a399f44fa1f6cf222160840c37ecdddc31ee7aa19707fcad54f0b7dcae33650"
   },
+  "V116": {
+    "clips": {
+      "action_V116_kneel": {
+        "frame": 38,
+        "min_mm": -0.021,
+        "part": "Left welted boot"
+      },
+      "idle-loop": {
+        "frame": 52,
+        "min_mm": -0.001,
+        "part": "Left welted boot"
+      },
+      "run-loop": {
+        "frame": 0,
+        "min_mm": -0.006,
+        "part": "Left welted boot"
+      },
+      "turn": {
+        "frame": 26,
+        "min_mm": -0.002,
+        "part": "Left welted boot"
+      },
+      "walk-loop": {
+        "frame": 0,
+        "min_mm": -0.004,
+        "part": "Left welted boot"
+      }
+    },
+    "id": "V116",
+    "sha256": "cfb8b49639f8970c2deffd26ef7773d96473c2e32b79526d17a28cd048c29d5c"
+  },
+  "V125": {
+    "clips": {
+      "action_V125_launch": {
+        "frame": 12,
+        "min_mm": -0.002,
+        "part": "Left shoe"
+      },
+      "idle-loop": {
+        "frame": 50,
+        "min_mm": -0.0,
+        "part": "Right shoe"
+      },
+      "run-loop": {
+        "frame": 0,
+        "min_mm": -0.002,
+        "part": "Left shoe"
+      },
+      "turn": {
+        "frame": 16,
+        "min_mm": -0.0,
+        "part": "Right shoe"
+      },
+      "walk-loop": {
+        "frame": 16,
+        "min_mm": -0.001,
+        "part": "Right shoe"
+      }
+    },
+    "id": "V125",
+    "sha256": "911c5b79b2016d0c7ac14c3a8f80f870bf38cc6d1eba7e4201b39b591c938456"
+  },
+  "V207": {
+    "clips": {
+      "action_V207_trot": {
+        "frame": 18,
+        "min_mm": -0.001,
+        "part": "Right riding boot"
+      },
+      "idle-loop": {
+        "frame": 44,
+        "min_mm": 0.0,
+        "part": "Right riding boot"
+      },
+      "run-loop": {
+        "frame": 0,
+        "min_mm": -0.0,
+        "part": "Left riding boot"
+      },
+      "turn": {
+        "frame": 10,
+        "min_mm": 0.0,
+        "part": "Right riding boot"
+      },
+      "walk-loop": {
+        "frame": 2,
+        "min_mm": -0.0,
+        "part": "Left riding boot"
+      }
+    },
+    "id": "V207",
+    "sha256": "dac87b5549e7c20451e6c7a5b4e70e194479a0a4b48158cc9ec81ccb01ee219b"
+  },
+  "V208": {
+    "clips": {
+      "action_V208_ride": {
+        "frame": 2,
+        "min_mm": -0.001,
+        "part": "Right boot"
+      },
+      "idle-loop": {
+        "frame": 10,
+        "min_mm": -0.001,
+        "part": "Right boot"
+      },
+      "run-loop": {
+        "frame": 18,
+        "min_mm": -0.001,
+        "part": "Right boot"
+      },
+      "turn": {
+        "frame": 12,
+        "min_mm": -0.001,
+        "part": "Right boot"
+      },
+      "walk-loop": {
+        "frame": 16,
+        "min_mm": -0.001,
+        "part": "Left boot"
+      }
+    },
+    "id": "V208",
+    "sha256": "2e17904d258382ebd173694118919ddf4c2cd29a950875bb599bb06c1af3ebc4"
+  },
   "V215": {
     "clips": {
       "action_V215_reins": {
@@ -711,6 +1052,130 @@
     },
     "id": "V215",
     "sha256": "26450ef512a2f71eb02fb4732e6d0d4a588f83cb9a121474f98f8bba41279c6b"
+  },
+  "V216": {
+    "clips": {
+      "action_V216_dismount": {
+        "frame": 64,
+        "min_mm": -0.001,
+        "part": "Left welted boot"
+      },
+      "idle-loop": {
+        "frame": 52,
+        "min_mm": -0.001,
+        "part": "Right welted boot"
+      },
+      "run-loop": {
+        "frame": 12,
+        "min_mm": -0.003,
+        "part": "Right welted boot"
+      },
+      "turn": {
+        "frame": 24,
+        "min_mm": -0.002,
+        "part": "Left welted boot"
+      },
+      "walk-loop": {
+        "frame": 0,
+        "min_mm": -0.003,
+        "part": "Left welted boot"
+      }
+    },
+    "id": "V216",
+    "sha256": "4959aeb37846570791fcd62f6790ff7d13b18fe7b9f754b5d2ebdf49dc8f51de"
+  },
+  "V225": {
+    "clips": {
+      "action_V225_gallop": {
+        "frame": 0,
+        "min_mm": -0.0,
+        "part": "Left shoe"
+      },
+      "idle-loop": {
+        "frame": 44,
+        "min_mm": -0.0,
+        "part": "Left shoe"
+      },
+      "run-loop": {
+        "frame": 12,
+        "min_mm": -0.001,
+        "part": "Right shoe"
+      },
+      "turn": {
+        "frame": 22,
+        "min_mm": -0.0,
+        "part": "Left shoe"
+      },
+      "walk-loop": {
+        "frame": 0,
+        "min_mm": -0.001,
+        "part": "Left shoe"
+      }
+    },
+    "id": "V225",
+    "sha256": "df27ddb58ee7b1a6afeab7a3bd87659a99024df4d5316eb93244c88ab09accfe"
+  },
+  "V307": {
+    "clips": {
+      "action_V307_treadle": {
+        "frame": 0,
+        "min_mm": 27.056,
+        "part": "Right bare treadle paw"
+      },
+      "idle-loop": {
+        "frame": 54,
+        "min_mm": -0.0,
+        "part": "Right bare treadle paw"
+      },
+      "run-loop": {
+        "frame": 12,
+        "min_mm": -0.002,
+        "part": "Right bare treadle paw"
+      },
+      "turn": {
+        "frame": 26,
+        "min_mm": -0.001,
+        "part": "Left bare treadle paw"
+      },
+      "walk-loop": {
+        "frame": 16,
+        "min_mm": -0.001,
+        "part": "Right bare treadle paw"
+      }
+    },
+    "id": "V307",
+    "sha256": "7cd56c713db88d4457199b3a645cf72be99806d947f9cff36fc0ed4172e09594"
+  },
+  "V308": {
+    "clips": {
+      "action_V308_train": {
+        "frame": 20,
+        "min_mm": -0.002,
+        "part": "Right boot"
+      },
+      "idle-loop": {
+        "frame": 50,
+        "min_mm": -0.001,
+        "part": "Left boot"
+      },
+      "run-loop": {
+        "frame": 10,
+        "min_mm": -0.002,
+        "part": "Right boot"
+      },
+      "turn": {
+        "frame": 18,
+        "min_mm": -0.001,
+        "part": "Left boot"
+      },
+      "walk-loop": {
+        "frame": 0,
+        "min_mm": -0.002,
+        "part": "Left boot"
+      }
+    },
+    "id": "V308",
+    "sha256": "175dcf7ce3f88917e0d41d6a5d6eeb2eb1468ec7838e65d598583edba92e1495"
   },
   "V315": {
     "clips": {
@@ -743,6 +1208,130 @@
     "id": "V315",
     "sha256": "cd3db00914dda60d21e6d12176e0c06d5858cb705a5755284f077f3b3a03810b"
   },
+  "V316": {
+    "clips": {
+      "action_V316_unfold": {
+        "frame": 16,
+        "min_mm": -0.001,
+        "part": "Right welted boot"
+      },
+      "idle-loop": {
+        "frame": 46,
+        "min_mm": -0.0,
+        "part": "Right welted boot"
+      },
+      "run-loop": {
+        "frame": 10,
+        "min_mm": -0.002,
+        "part": "Right welted boot"
+      },
+      "turn": {
+        "frame": 16,
+        "min_mm": -0.001,
+        "part": "Right welted boot"
+      },
+      "walk-loop": {
+        "frame": 16,
+        "min_mm": -0.001,
+        "part": "Right welted boot"
+      }
+    },
+    "id": "V316",
+    "sha256": "1216e5f56134ce60875bdabdbe37210b2aeb332ec960ded1fdfbd27e329eb5d2"
+  },
+  "V325": {
+    "clips": {
+      "action_V325_taste": {
+        "frame": 0,
+        "min_mm": -0.0,
+        "part": "Left shoe"
+      },
+      "idle-loop": {
+        "frame": 38,
+        "min_mm": -0.0,
+        "part": "Left shoe"
+      },
+      "run-loop": {
+        "frame": 6,
+        "min_mm": -0.0,
+        "part": "Left shoe"
+      },
+      "turn": {
+        "frame": 6,
+        "min_mm": -0.0,
+        "part": "Right shoe"
+      },
+      "walk-loop": {
+        "frame": 2,
+        "min_mm": -0.0,
+        "part": "Left shoe"
+      }
+    },
+    "id": "V325",
+    "sha256": "2d40914711b3f9cc055f98e8c585933454010ceb8b625779d90f7e8d16472926"
+  },
+  "V407": {
+    "clips": {
+      "action_V407_glance": {
+        "frame": 2,
+        "min_mm": -0.023,
+        "part": "Left heeled boot"
+      },
+      "idle-loop": {
+        "frame": 54,
+        "min_mm": -0.0,
+        "part": "Left heeled boot"
+      },
+      "run-loop": {
+        "frame": 2,
+        "min_mm": -0.002,
+        "part": "Left heeled boot"
+      },
+      "turn": {
+        "frame": 12,
+        "min_mm": -0.0,
+        "part": "Right heeled boot"
+      },
+      "walk-loop": {
+        "frame": 16,
+        "min_mm": -0.001,
+        "part": "Right heeled boot"
+      }
+    },
+    "id": "V407",
+    "sha256": "0cd466af5fb9f07a919922d4c1f9c4e91b2493acc0a96c0442eb341a613938be"
+  },
+  "V408": {
+    "clips": {
+      "action_V408_bids": {
+        "frame": 0,
+        "min_mm": -0.0,
+        "part": "Left boot"
+      },
+      "idle-loop": {
+        "frame": 42,
+        "min_mm": -0.001,
+        "part": "Left boot"
+      },
+      "run-loop": {
+        "frame": 18,
+        "min_mm": -0.0,
+        "part": "Right boot"
+      },
+      "turn": {
+        "frame": 14,
+        "min_mm": -0.001,
+        "part": "Right boot"
+      },
+      "walk-loop": {
+        "frame": 10,
+        "min_mm": -0.001,
+        "part": "Left boot"
+      }
+    },
+    "id": "V408",
+    "sha256": "362846831f109be7ca535180b9d3e43f93b2c3147b78964aae91ca364f40e249"
+  },
   "V415": {
     "clips": {
       "action_V415_depart": {
@@ -773,5 +1362,67 @@
     },
     "id": "V415",
     "sha256": "d70856f5fd1c94ba6b07c6cefd4eeeacf9a6cc6b66a8f23d33b84442cda2c5aa"
+  },
+  "V416": {
+    "clips": {
+      "action_V416_procession": {
+        "frame": 18,
+        "min_mm": -0.001,
+        "part": "Right court shoe"
+      },
+      "idle-loop": {
+        "frame": 52,
+        "min_mm": -0.0,
+        "part": "Left court shoe"
+      },
+      "run-loop": {
+        "frame": 10,
+        "min_mm": -0.002,
+        "part": "Right court shoe"
+      },
+      "turn": {
+        "frame": 16,
+        "min_mm": -0.001,
+        "part": "Right court shoe"
+      },
+      "walk-loop": {
+        "frame": 16,
+        "min_mm": -0.001,
+        "part": "Right court shoe"
+      }
+    },
+    "id": "V416",
+    "sha256": "9ebd43176e81a9fc6e36dd42b32c43965c47ab6bade05c6595f1b3a1c45132b1"
+  },
+  "V425": {
+    "clips": {
+      "action_V425_greet": {
+        "frame": 0,
+        "min_mm": -0.0,
+        "part": "Left shoe"
+      },
+      "idle-loop": {
+        "frame": 8,
+        "min_mm": -0.0,
+        "part": "Left shoe"
+      },
+      "run-loop": {
+        "frame": 2,
+        "min_mm": -0.0,
+        "part": "Left shoe"
+      },
+      "turn": {
+        "frame": 18,
+        "min_mm": -0.0,
+        "part": "Right shoe"
+      },
+      "walk-loop": {
+        "frame": 10,
+        "min_mm": -0.0,
+        "part": "Left shoe"
+      }
+    },
+    "id": "V425",
+    "sha256": "d1bea11b74318b53161fc7c108ed8498c1fed02ac8afa07b01775fd60f3841a3"
   }
 }

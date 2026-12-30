@@ -65,3 +65,5 @@ For a later crowd trial, [A-07](../../docs/ART_DIRECTION.md) sets starting budge
 ## Reproduce the response tests
 
 The [Godot preview](response/README.md) exercises relative wind, separate updraft, clip ownership, contact events and isolated material state on a synthetic skeleton. It can be used without opening the game project.
+
+[The export test](response/test_exports.gd) also exercises one secondary chain per imported character. [Measurements](production/wind.json) separate baked animation ownership from a free-joint response to wind, water and freezing. To use live wind, leave the chosen links free in the active clips or provide a separately tested additive layer. The exported bakes remain playable on their own. Gameplay still needs to supply velocity, wind, contact and material state, then route the resulting events to rendering and sound.
