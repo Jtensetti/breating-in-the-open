@@ -1,0 +1,61 @@
+{
+  "id": "V421",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "c0ad6bfecb398042af61fde43be7f919edc8784d67e3d3a96f5c8e069dd59fdb",
+  "evidence": {
+    "clips": {
+      "action_V421_procession": {
+        "seconds": 2.133,
+        "deform_m": 0.2184,
+        "shift_m": 0.2601
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0499,
+        "shift_m": 0.0676
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.2945,
+        "shift_m": 0.3312
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.0576,
+        "shift_m": 0.9175,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2419,
+        "shift_m": 0.2829
+      }
+    },
+    "action": "action_V421_procession",
+    "frame": 19,
+    "lowest_sole_m": {
+      "idle-loop": [
+        0.0,
+        0.0
+      ],
+      "walk-loop": [
+        -0.0,
+        0.0
+      ],
+      "run-loop": [
+        -0.0,
+        0.0062
+      ],
+      "turn": [
+        -0.0,
+        0.0
+      ],
+      "action_V421_procession": [
+        -0.0,
+        0.0
+      ]
+    },
+    "scope": "In-place gait. The controller supplies travel."
+  }
+}
