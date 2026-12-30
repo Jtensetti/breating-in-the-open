@@ -1,0 +1,30 @@
+{
+  "id": "222",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "45e74bc7d7f495dfaed91564340de125b1754a0c64d320366345d02ee8481d48",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/222.json",
+    "pairs": [
+      "Curl / skirt",
+      "Curl / Bound hem",
+      "Curl / Mirror sprays",
+      "Curl / Rear piping",
+      "Curl / Rope girdle",
+      "Curl / Knot and weights",
+      "grip / skirt",
+      "grip / Knot and weights",
+      "Right skirt / Left skirt",
+      "Knot and weights / skirt",
+      "Rope girdle / sleeve",
+      "Hood / Smile and eyes",
+      "Crown fleece / Brow crowns",
+      "ankle boot / Bound hem",
+      "ankle boot / Knot and weights",
+      "Left ankle boot / Right ankle boot"
+    ],
+    "notes": "canal-men-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

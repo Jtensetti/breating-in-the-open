@@ -117,11 +117,19 @@ def reweave(ob):
 
 
 class Harbour(Bear):
+    cuts=CUTS
+    spline=staticmethod(spline)
+
+    def plan_tail(self,k):
+        self.path=self.spline(k)
+        self.steps=[0,2,4,8,14,21,28,36,45,56,len(self.path)-1]
+        if k==2:self.steps=[0,2,4,6,10,14,18,27,37,48,len(self.path)-1]
+
     def __init__(self,plate):
         self.plate=plate
         self.k=k=int(plate[1])
         self.unit=.001
-        self.hip,stance,self.knee,self.ankle,self.neck,shoulder,elbow,wrist,self.verb=CUTS[plate]
+        self.hip,stance,self.knee,self.ankle,self.neck,shoulder,elbow,wrist,self.verb=self.cuts[plate]
         self.shoulder,self.elbow,self.wrist=shoulder[2],elbow[2],wrist[2]
         bpy.ops.wm.open_mainfile(filepath=str(ROOT/'blend'/(plate+'.blend')),load_ui=False,use_scripts=False)
         self.root=root=bpy.data.objects[plate]
@@ -156,9 +164,7 @@ class Harbour(Bear):
         bone('neck','chest',(0,0,self.neck),(0,0,self.neck+63))
         bone('head','neck',(0,0,self.neck+63),(0,0,self.neck+202))
         bone('Seat','hips',(0,18,hip-51),(0,18,hip-21))
-        self.path=spline(k)
-        self.steps=[0,2,4,8,14,21,28,36,45,56,len(self.path)-1]
-        if k==2:self.steps=[0,2,4,6,10,14,18,27,37,48,len(self.path)-1]
+        self.plan_tail(k)
         self.tails=[]
         for j,(a,b) in enumerate(zip(self.steps,self.steps[1:])):
             key='tail_'+str(j)
@@ -184,8 +190,19 @@ class Harbour(Bear):
             bone('foot'+d,'shin'+d,ankle,toe)
             bone('toe'+d,'foot'+d,toe,(toe[0],-123,12))
             bone('Sole'+d,'foot'+d,(s*stance,-24,0),(s*stance,-55,0))
-            if k==1:bone('earflap'+d,'head',(s*113,0,994),(s*136,-42,826))
-            if k==2:bone('point'+d,'hips',(s*76,116,602),(s*83,198,349))
+            self.side_controls(bone,k,s,d)
+        self.controls(bone,k)
+        bpy.ops.object.mode_set(mode='OBJECT')
+        self.rest={bone.name:bone.matrix_local.to_quaternion() for bone in arm.bones}
+        self.bind()
+        self.rig.animation_data_create()
+        bpy.context.scene.render.fps=30
+
+    def side_controls(self,bone,k,s,d):
+        if k==1:bone('earflap'+d,'head',(s*113,0,994),(s*136,-42,826))
+        if k==2:bone('point'+d,'hips',(s*76,116,602),(s*83,198,349))
+
+    def controls(self,bone,k):
         if k==3:
             bone('apron','hips',(0,-124,570),(0,-188,325))
             bone('border','apron',(0,-188,325),(0,-186,249))
@@ -194,11 +211,6 @@ class Harbour(Bear):
             bone('cape_a','chest',(-124,0,880),(-209,38,542))
             bone('cape_b','cape_a',(-209,38,542),(-222,83,99))
             bone('coat','hips',(0,-105,601),(0,-139,239))
-        bpy.ops.object.mode_set(mode='OBJECT')
-        self.rest={bone.name:bone.matrix_local.to_quaternion() for bone in arm.bones}
-        self.bind()
-        self.rig.animation_data_create()
-        bpy.context.scene.render.fps=30
 
     def refit(self):
         for o in self.parts:

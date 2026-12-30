@@ -278,6 +278,7 @@ def main():
                '[Wingfolk](wingfolk.md) · [Orchard children](orchard-children.md) · [Dry Nave children](nave-children.md) · '
                '[Lift mechanic in motion](V110-motion.md) · '
                '[The line rail, saddle grip, squat and ferry signal](harbour-women-motion.md) · '
+               '[Canal workers in motion](canal-men-motion.md) · '
                '[Harbour children in motion](quay-motion.md) · '
                '[Harbour children](harbour-children.md) · '
                '[Rider, founder and singer](rider-founder-singer.md) · '
