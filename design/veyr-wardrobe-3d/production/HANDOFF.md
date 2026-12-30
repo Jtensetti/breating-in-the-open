@@ -4,7 +4,7 @@
 
 Codex owns the 213 base studies, integration and publishing on `design/veyr-kit-1.5.1`. Claude Opus 5.6 has the technical preparation brief. Its first assignment is to build and test checks for GLB joints, weights and moving clips against known static examples and a working positive control. A delegated assignment counts as work in progress until its output is available and verified.
 
-After the base audit, give Opus an explicit list of IDs from the register and the applicable atlas pages. Keep other workers on distinct IDs. Return source, test fixtures, observed results and unresolved defects to the integration owner. Keep sessions private. Codex tests and publishes the accepted changes and continues any unclaimed or blocked work. Use the current branch tip, preserve previous studies and leave gameplay and release branches untouched.
+After each base batch is checked, give Opus an explicit list of IDs from the register and the applicable atlas pages. Keep other workers on distinct IDs. Return source, test fixtures, observed results and unresolved defects to the integration owner. Keep sessions private. Codex tests and publishes the accepted changes and continues any unclaimed or blocked work. Use the current branch tip, preserve previous studies and leave gameplay and release branches untouched.
 
 ## One acceptance record per character
 

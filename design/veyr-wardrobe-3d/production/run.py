@@ -68,6 +68,7 @@ def validate(ids,records):
             ('snow','check_snow','SNOW ','Masks, lacing, rigid reach and horn turns',{'422','432','442','512'}),
             ('shaft','check_shaft','SHAFT ','Hem, plait, elbow arcs and side buckles',{'522','532','542','612'}),
             ('bearfolk','check_bearfolk','BEAR ','Bearfolk garment and rigid bell',{'811','821','831','841'}),
+            ('fox-men','check_fox_men','DEN ','Foxfolk men fit and topology',{'712','722','732','742'}),
             ('foxfolk','check_foxfolk','FOX ','Foxfolk garment and rigid ear',{'711','721','731','741'})]:
         reports={item['id']:item for item in read(HERE/(report_stem+'-checks.json'))}
         if set(reports)!=expected_ids:
@@ -132,8 +133,30 @@ def main():
         raise SystemExit('Status references an unregistered ID')
     if len({v['sha256']['glb'] for v in bases.values()})!=len(bases):
         raise SystemExit('Two IDs contain the same GLB')
-    if finish and set(bases)!=set(PLATE):
-        raise SystemExit('Finish work on figures starts after the full base set')
+    rigs=set()
+    for path in sorted((HERE/'rigs').glob('*.json')):
+        code=path.stem
+        record=read(path)
+        outcome=record['validator']
+        if code not in bases or outcome['plate']!=code or outcome['errors'] or not record['godot'].startswith(code+'.glb  '):
+            raise ValueError('Invalid rig evidence for '+code)
+        files=record['sha256']
+        if 'rigged/'+code+'.glb' not in files or not any(k.endswith('.png') for k in files):
+            raise ValueError('Missing rig or sheet for '+code)
+        for name,value in files.items():
+            f=(ROOT/name).resolve()
+            if ROOT not in f.parents or (command=='audit' or f.exists()) and digest(f)!=value:
+                raise ValueError('Changed export or pose evidence for '+code)
+        rigs.add(code)
+    if command=='audit':
+        if rigs!={p.stem for p in (ROOT/'rigged').glob('*.glb')}:
+            raise ValueError('Rig exports and test records differ')
+        if rigs:
+            subprocess.run([sys.executable,str(ROOT/'src/validate_rig.py'),str(ROOT/'rigged')],check=True)
+            subprocess.run([os.getenv('GODOT','godot'),'--headless','--script',str(ROOT/'rig_smoke.gd'),
+                            '--',str(ROOT/'rigged')],check=True)
+    if any('engine' in stages and code not in rigs for code,stages in finish.items()):
+        raise ValueError('Final approval requires a tested export and pose evidence')
     for code,stages in finish.items():
         if set(stages)!=set(PHASES[:len(stages)]):raise ValueError('Unexpected finishing stages '+code)
         for stage,file in stages.items():
@@ -147,14 +170,16 @@ def main():
     queue=pending if pending else [c for c in ORDER if len(finish.get(c,{}))<len(PHASES)]
     phase='base' if pending else ('finishing' if queue else 'final audit')
     totals={k:sum(k in stages for stages in finish.values()) for k in PHASES}
+    states={c:('verified' if 'engine' in finish.get(c,{}) else 'rigged' if c in rigs else
+               'base done' if c in bases else 'missing') for c in ORDER}
     summary=dict(plate_count=len(PLATE),verified_base_count=len(bases),phase=phase,
                  verified_finishing_counts=totals,next_batch=queue[:4],pending_base_ids=pending,
-                 verified_bases=bases,finishing=finish)
+                 plate_status=states,rigged_count=len(rigs),verified_bases=bases,finishing=finish)
     print(phase, len(bases),'of',len(PLATE),'bases verified. Next:',*queue[:4])
     if command!='verify':return
     lines=['# Production register','',
-           f'**{len(bases)} of {len(PLATE)}** base models verified · **{totals["engine"]}** passed all motion and engine checks',
-           '', '[Procedure](README.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [From the stable to the shaft](stable-to-shaft.md) · [Winter and water](winter-and-water.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)','',
+           f'**{len(bases)} of {len(PLATE)}** base models verified · **{len(rigs)}** rigged · **{totals["engine"]}** passed all motion and engine checks',
+           '', '[Procedure](README.md) · [Physics and materials](../MECHANICS.md) · [Foxfolk men](fox-men.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [From the stable to the shaft](stable-to-shaft.md) · [Winter and water](winter-and-water.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)','',
            '| Faction | Verified bases | Total plates | Finished |','| --- | ---: | ---: | ---: |']
     for f in ('Skeld Watch','Stormkin','Hearthbound','Merefolk'):
         keys=[p['id'] for p in PLATES if p['faction']==f]
@@ -164,8 +189,13 @@ def main():
             '| Design | People | Faction | Files | Triangles | Finished stages |','| --- | --- | --- | --- | ---: | --- |']
     for c in reversed(bases):
         r=rec[c]
-        stage=', '.join(finish.get(c,{})) or 'Base only'
+        stage=states[c]
+        if c in rigs:
+            poses='../rigged/evidence/V108/V108-poses.png' if c=='V108' else f'poses/{c}.png'
+            stage+=f' · [Animation](../rigged/{c}.glb) · [Poses]({poses}) · [Checks](rigs/{c}.json)'
         lines.append(f'| [{c} · {r["title"]}](../{r["reference"]}) | {r["people"]} | {r["faction"]} | [Blender](../{r["blender"]}) · [GLB](../{r["glb"]}) · [Views](../{r["views"]}) | {r["triangles"]:,} | {stage} |')
+    lines+=['','## Missing bases','']
+    lines+=[f'- [{c} · {PLATE[c]["title"]}](../../veyr-wardrobe/{PLATE[c]["page"]})' for c in pending]
     (HERE/'index.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
     STATUS.write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 

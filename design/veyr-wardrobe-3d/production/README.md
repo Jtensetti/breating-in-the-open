@@ -49,4 +49,8 @@ The listed surface tests exclude intentional contacts at selected seams and fast
 
 ## Pass 2 · Deformation and motion
 
-Begin changes to the figures only when all 213 high-detail studies pass the full audit. Keep the high-detail sources. Publish the optimised and animated work separately in `finished/<ID>/` within this 3D directory. [The finishing brief](HANDOFF.md) sets out checks for every figure. A finished character must pass all six stages including an actual engine motion test. Recheck the entire collection before closing production.
+Start finishing each reviewed group while work on other bases continues. Preserve the editable studies. Publish the animations separately in `rigged/<ID>.glb`. [The finishing brief](HANDOFF.md) sets out checks for every figure. See the [simulation notes](../MECHANICS.md) and [technical contract](../FINISHING.md).
+
+The register has a `plate_status` entry for every atlas ID. **Missing** means there is no checked base. **Base done** means the static study passed. **Rigged** means a separate export has passed the Python and Godot checks with pose evidence available. A rig can still have fit or playback defects. **Verified** requires the final reviewed stages, including visual and engine acceptance. Counts of bases and rigs are cumulative.
+
+Use `python3 production/register_rig.py 712` after rendering actual exported clips. This checks an isolated copy with both tools and records hashes for the tested file, measurements and pose sheet. Run `python3 production/run.py verify 712` to refresh both registers. A full audit requires all registered files and reruns the rig checks. For the final roster gate also run `python3 src/validate_rig.py rigged --catalog ../veyr-wardrobe/catalog.json` and inspect all poses.
