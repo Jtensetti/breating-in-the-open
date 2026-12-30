@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "423",
+    "errors": [],
+    "warnings": [],
+    "joints": 41,
+    "weighted_joints": 27,
+    "meshes": 31,
+    "vertices": 21270,
+    "clips": {
+      "action_423_button": {
+        "seconds": 2.133,
+        "deform_m": 0.4804,
+        "shift_m": 0.4891
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0227,
+        "shift_m": 0.0434
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.2756,
+        "shift_m": 0.296
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2082,
+        "shift_m": 0.5078,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1794,
+        "shift_m": 0.1936
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/423.png": "f038fe944eb84d7923d210cc87b216e8bc9c2a0b3f3fa1cc44313535eb3d82ed",
+    "production/poses/423.json": "0073755e7e6f320c45a48b0b3ae6317394881319e939cc9e29d38b2bbd6352ec",
+    "rigged/423.glb": "71dd412087a40c5a7e6cd03b650408fbadcc7cf707630b425da206ec64d9d0d7"
+  },
+  "godot": "423.glb  41 bones  31 meshes  action_423_button 123°, idle-loop 3° loop, run-loop 38° loop, turn 90°, walk-loop 24° loop"
+}
