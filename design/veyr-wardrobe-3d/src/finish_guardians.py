@@ -41,6 +41,16 @@ class Wildwood(Horn):
                 bm.to_mesh(o.data)
                 bm.free()
                 o.data.update()
+        if code=='941':
+            # The continuous braid is gold thread, even though its pigment
+            # is shared with the rigid sun pin in the editable study.
+            for o in parts:
+                if o.name not in ('Reed skirt','Root embroidery','Cross grain overskirt','Saffron lining'):continue
+                for i,m in enumerate(o.data.materials):
+                    if m.name=='Hammered coin':
+                        yarn=m.copy()
+                        yarn.metallic=.23
+                        o.data.materials[i]=yarn
         tailor(parts,code)
         prepare(parts)
         super().__init__(code,root)
@@ -119,6 +129,12 @@ class Wildwood(Horn):
                 elif self.kind==4 and name in ('Rope fall','Nape ropes','Shoulder ropes'):
                     y+=(33 if name=='Rope fall' else 16)*ease((814-z)/66)
                 elif self.kind==4 and name in ('Cross grain overskirt','Saffron lining','Reed skirt','Root embroidery'):
+                    # Fan the shortened hem out below the calf so the inner
+                    # edge also clears the returning foot during the stride.
+                    flare=ease((190-z)/140)
+                    x*=1+.12*flare
+                    y*=1+.15*flare
+                    z+=44*ease((180-z)/129)
                     f=ease((548-z)/151)
                     x*=1+.24*f
                     y*=1+.29*f

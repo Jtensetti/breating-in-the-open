@@ -1,6 +1,14 @@
 extends SceneTree
 ## Exercise real imported joints without writing back to the GLB or changing the client.
 const Response = preload("wardrobe_response.gd")
+# On these skeletons the ears stay rigid with the head. Pick the actual
+# driven pieces so this exercises both ownership and the released joint.
+const GARMENTS = {
+	"V120": ["point0.L"],
+	"V220": ["skirt.L"],
+	"V320": ["opening"],
+	"V420": ["train.L", "ruffle.L"]
+}
 const CANDIDATES = [
 	["fore_root.L", "fore_mid.L", "fore_tip.L"],
 	["hood.L", "fold.L"], ["point.L"], ["earflap.L", "tassel.L"], ["earflap.L"],
@@ -79,7 +87,7 @@ func exercise(plate: String, rig: Skeleton3D, player: AnimationPlayer) -> void:
 	var actor := Response.new(plate, rig)
 	var chain := PackedStringArray()
 	var parent := -1
-	for names in CANDIDATES:
+	for names in [GARMENTS[plate]] if GARMENTS.has(plate) else CANDIDATES:
 		var i := rig.find_bone(names[0])
 		if i < 0:
 			continue
