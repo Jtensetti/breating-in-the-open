@@ -1,0 +1,90 @@
+"""Actual re-imported listening action and all original surface-contact pairs."""
+from pathlib import Path
+import bpy,sys,json,hashlib,itertools,math
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
+ROOT=Path(__file__).resolve().parents[1]
+OUT=ROOT/'lod/evidence/441-motion.json'
+PAIRS=[('Right bell slipper', 'Left bell slipper'), ('Pierced porcelain mask', 'Gathered throat wraps'), ('Pierced porcelain mask', 'Lowered hood'), ('Pierced porcelain mask', 'Bell clasp'), ('Lowered hood', 'ear'), ('Inset eyes', 'Lowered hood'), ('Leaf edged shoulder panel', 'crescent hand'), ('Leaf edged shoulder panel', 'speckled arm'), ('Column skirt', 'Ankles'), ('Column skirt', 'bell slipper'), ('Sweeping robe overlap', 'Ankles'), ('Sweeping robe overlap', 'Column skirt'), ('Column skirt', 'crescent hand'), ('Sweeping robe overlap', 'crescent hand'), ('Knot and fringed ends', 'Column skirt'), ('Knot and fringed ends', 'crescent hand'), ('Knot and fringed ends', 'flaring sleeve'), ('Six horn toggles', 'crescent hand')]
+GROUPS=set(sum((list(p) for p in PAIRS),[]))
+def load(path):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    scene=bpy.context.scene;scene.render.fps=30
+    bpy.ops.import_scene.gltf(filepath=str(path))
+    rig,=[o for o in scene.objects if o.type=='ARMATURE']
+    parts=[o for o in scene.objects if o.type=='MESH' and o.find_armature()==rig]
+    for tr in rig.animation_data.nla_tracks:tr.mute=True
+    rig.animation_data.action=None
+    for b in rig.pose.bones:b.matrix_basis.identity()
+    bpy.context.view_layer.update()
+    return scene,rig,parts
+def probe(tier,path):
+    scene,rig,parts=load(path)
+    mapping={};rest={k:[] for k in GROUPS}
+    for ob in parts:
+        current={};mapping[ob.name]=current
+        tag=ob.data.attributes.get('_SECTION')
+        labels=json.loads(ob['source_sections']) if tag else {}
+        for face in ob.data.loop_triangles:
+            idx=tuple(face.vertices)
+            if tag:
+                values={round(tag.data[i].value) for i in idx}
+                assert len(values)==1,(tier,ob.name,idx,values)
+                name=labels[str(values.pop())]
+            else:name=ob.name.split('.')[0]
+            for k in GROUPS:
+                if name==k or (name.endswith(k)):current.setdefault(k,[]).append(idx)
+    # Compact per-section indexing avoids duplication and nearest distance to irrelevant vertices.
+    compact={}
+    for ob in parts:
+        for k,tri in mapping[ob.name].items():
+            ids=sorted({i for t in tri for i in t});remap={i:j for j,i in enumerate(ids)}
+            compact[ob.name,k]=(ids,[tuple(remap[i] for i in t) for t in tri])
+            rest[k].extend(ob.matrix_world@ob.data.vertices[i].co for i in ids)
+    counts={k:sum(len(tr) for (o,s),(_,tr) in compact.items() if s==k) for k in GROUPS}
+    active=PAIRS;groups=GROUPS
+    assert all(counts[k]>0 for k in groups),counts
+    result={}
+    for action in bpy.data.actions:
+        rig.animation_data.action=action;rig.animation_data.action_slot=action.slots[0]
+        record={a+'/'+b:{'overlap_frames':[],'overlap_max_pairs':0} for a,b in active};rows=[]
+        for frame in range(round(action.frame_range[1])+1):
+            scene.frame_set(frame)
+            graph=bpy.context.evaluated_depsgraph_get();floor=99
+            ps={k:[] for k in groups};fs={k:[] for k in groups}
+            for ob in parts:
+                ev=ob.evaluated_get(graph);coords=[ev.matrix_world@v.co for v in ev.data.vertices]
+                floor=min(floor,min(v.z for v in coords))
+                for k,tri in mapping[ob.name].items():
+                    ids,tr=compact[ob.name,k];off=len(ps[k]);ps[k].extend(coords[i] for i in ids)
+                    fs[k].extend(tuple(i+off for i in t) for t in tr)
+            trees={k:BVHTree.FromPolygons(ps[k],fs[k],all_triangles=True) for k in groups}
+            for a,b in active:
+                n=len(trees[a].overlap(trees[b]));m=record[a+'/'+b]
+                if n:m['overlap_frames'].append(frame)
+                m['overlap_max_pairs']=max(m['overlap_max_pairs'],n)
+            def pos(b):return rig.matrix_world@rig.pose.bones[b].head
+            def gap(k,pts):return 1000*min(trees[k].find_nearest(p)[-1] for p in pts)
+            chest=rig.pose.bones['chest']
+            m=rig.matrix_world@chest.matrix@chest.bone.matrix_local.inverted()@rig.matrix_world.inverted()
+            up=m.to_3x3()@Vector((0,0,1))
+            row={'frame':frame,'floor_mm':round(1000*floor,5),'hip_z_mm':1000*pos('hips').z,
+                 'hood_mask_gap_mm':gap('Lowered hood',ps['Pierced porcelain mask']),
+                 'left_sole_mm':1000*min(p.z for p in ps['Left bell slipper']),
+                 'right_sole_mm':1000*min(p.z for p in ps['Right bell slipper'])}
+            if action.name=='action_441_listen':
+                head=rig.pose.bones['head']; hm=rig.matrix_world@head.matrix@head.bone.matrix_local.inverted()@rig.matrix_world.inverted(); z=hm.to_3x3()@Vector((0,0,1)); row.update(mask_wraps_gap_mm=gap('Gathered throat wraps',ps['Pierced porcelain mask']),roll_degrees=math.degrees(math.atan2(z.x,z.z)))
+            rows.append(row)
+        keys=[k for k in rows[0] if k!='frame']
+        clips={'frames':len(rows),'contact':record,'controls':{k:[round(min(r[k] for r in rows),5),round(max(r[k] for r in rows),5)] for k in keys}}
+        if action.name=='action_441_listen':clips['frame_samples']=rows
+        result[action.name]=clips
+    return {'sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'triangles_by_section':counts,
+       'method':'exact named close sections' if tier=='10m' else 'exported exact _SECTION provenance','clips':result}
+if __name__=='__main__':
+    args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else ['10m','40m','120m']
+    records={}
+    for tier in args:
+        records[tier]=probe(tier,ROOT/('rigged/441.glb' if tier=='10m' else f'lod/{tier}/441.glb'))
+        print('CONTACT',tier,{c:{k:v['overlap_max_pairs'] for k,v in d['contact'].items() if v['overlap_max_pairs']} for c,d in records[tier]['clips'].items()},flush=True)
+    OUT.write_text(json.dumps(records,indent=2)+'\n')

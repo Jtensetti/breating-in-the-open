@@ -1,0 +1,38 @@
+{
+  "id": "433",
+  "close_sha256": "ff607f1e78b19eb812247ccda41b4fbd41a52dabd018ed27b6303a0ea430ad95",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "8423c578a678ccd85ff5c8179d39435023da646352fd28f41b5dba0a2ac4c5ce",
+      "triangles": 4801,
+      "bytes": 689708
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "02bf649926a6c23695a41dbbb48c270d268432fa464a41244e0212ad02798e5d",
+      "triangles": 871,
+      "bytes": 344712
+    }
+  },
+  "validation": "lod/evidence/433-validation.json",
+  "silhouette": "lod/evidence/433-silhouettes.json",
+  "render": "lod/evidence/433-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/433-motion.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "switch_measurements": "lod/evidence/433-switch.json",
+  "hood_measurements": "lod/evidence/433-hood.json",
+  "godot_hood": "lod/evidence/433-hood-godot.json",
+  "hood_render": "lod/evidence/433-hood-review.jpg",
+  "scope": "Hearthbound Shadowfolk child: individually fitted striped front/rear apron panels, plum laced embroidered vest, gathered ivory sleeves, wheat kerchief, dark moon-marked hands, blue breeches, ash clogs and independent hood. 16 selected BVH pairs x 227 imported poses per tier with zero mesh overlaps. 65 climb frames on original stool proxy with zero apron or sole penetrations and both sole finals at 172.36 mm. 12,939 paired rear sash/apron rays per tier with correct layering. 27 state/frame/tier hood samples and sightline probes with no mask/hood intersections. Exact 40 joints and 600 channels; all 5 clips; both named hood morphs reimported with zero defaults, 16 Godot switches. Measured silhouette and visually inspected enlarged matched-pose comparison. Far fabric relief and eye detail are simplified. No close art, continuous hood transition, live cloth/weather, target renderer or crowd performance approval.",
+  "evidence_sha256": {
+    "lod/evidence/433-validation.json": "d189b853883f5c1757eb17933f039398203a37bd4cfe63c224d320695e83fd01",
+    "lod/evidence/433-silhouettes.json": "854ecaa98fe84b214d958b34754a24ff45b87416f7f7b64e555a93eeb5140dfb",
+    "lod/evidence/433-motion.json": "bf95191d86e234d4fdc164544e82715cea5d9ab3a43fd9281bfd8d237eee1b8a",
+    "lod/evidence/433-switch.json": "b7241c8a307e0a60cf92dd2783e3943830df283e41942830644df4a518f76541",
+    "lod/evidence/433-hood.json": "a432f63deceb5aefbf94e00997fa84b0d6a1188b0f77005a60a6c556fa63b80d",
+    "lod/evidence/433-hood-godot.json": "991fd264a8eb491f32ac89fd673094b453200028b2dd138fdfc9810621a35e16",
+    "lod/evidence/433-silhouettes.jpg": "5003713889f92e277ab25d6c3d80b46d75130b8122c528c5155f23e79c22f804",
+    "lod/evidence/433-hood-review.jpg": "eb4a49a204056da8dccd191f5c882ce8ce9505cf0b709080e7a7a14918eeb8e9"
+  }
+}

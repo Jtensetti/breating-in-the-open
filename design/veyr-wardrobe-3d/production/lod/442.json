@@ -1,0 +1,32 @@
+{
+  "id": "442",
+  "close_sha256": "c99f5f2c2c2509a2dc55d420a144235b65a67aca6e26b75d2ad665c4a124a146",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "5cbd4df993f25c7a50dac60d736b4ff4143531b02e96e4f8a084750c70d8a62d",
+      "triangles": 4813,
+      "bytes": 660128
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "c179477f439b7c1acc1ca9362d312155349a445ffaf7c24b77a7794669f70c7d",
+      "triangles": 896,
+      "bytes": 337132
+    }
+  },
+  "validation": "lod/evidence/442-validation.json",
+  "silhouette": "lod/evidence/442-silhouettes.json",
+  "render": "lod/evidence/442-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/442-motion.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "switch_measurements": "lod/evidence/442-switch.json",
+  "scope": "Standalone individually fitted adult Merefolk Shadowfolk Ferryman 40 m/120 m distance cuts. Individually reconstructed mitt contours, two split trouser panels per leg, broad vine right mantle, crossed rope sandals and separate patterned hip-wrap ends. Hidden upper calf geometry refitted to clear trousers through run-loop. 28 silhouette samples and seven visual rows, sixteen original named contacts per 227 sampled frames, zero overlaps for both tiers. Exact 585 original animation channels, 39 joints, Blender 5.3.1 and actual Godot 4.8 five clips and 16 switches. Close-art, live weather/cloth, whole-body continuous collision and real GPU render performance remain outside distance acceptance.",
+  "evidence_sha256": {
+    "lod/evidence/442-validation.json": "02eb8d013f9310ed85dce57763e67604c614828ea80fca751b463d7d633cbb10",
+    "lod/evidence/442-silhouettes.json": "de4490b9d74de01bf56f5f260149bdd951277624b243645f965ea718e9e22ba0",
+    "lod/evidence/442-motion.json": "70e6ecc815ad43ceb38e962b0571f43a5e7f31b6378b4416eaa28964a71a7701",
+    "lod/evidence/442-switch.json": "8a838db2514addaaa2d3fd4d59535a9691f232c77e2ff1e8da27cbb45cf34267",
+    "lod/evidence/442-silhouettes.jpg": "28a655084b1aa7d1c6727fa969be3c9fe2887d33864885c365d64645318f7886"
+  }
+}
