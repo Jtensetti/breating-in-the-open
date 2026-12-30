@@ -140,6 +140,7 @@ def main():
     if len({v['sha256']['glb'] for v in bases.values()})!=len(bases):
         raise SystemExit('Two IDs contain the same GLB')
     rigs=set()
+    hashes={}
     for path in sorted((HERE/'rigs').glob('*.json')):
         code=path.stem
         record=read(path)
@@ -153,6 +154,7 @@ def main():
             f=(ROOT/name).resolve()
             if ROOT not in f.parents or (command=='audit' or f.exists()) and digest(f)!=value:
                 raise ValueError('Changed export or pose evidence for '+code)
+        hashes[code]=files['rigged/'+code+'.glb']
         rigs.add(code)
     if command=='audit':
         if rigs!={p.stem for p in (ROOT/'rigged').glob('*.glb')}:
@@ -170,6 +172,8 @@ def main():
             if HERE not in path.parents or not path.is_file() or path.suffix!='.json':
                 raise ValueError('Missing finishing report for '+code)
             report=read(path)
+            if code in rigs and report.get('asset_sha256')!=hashes[code]:
+                raise ValueError('Recheck stage after changing the rig for '+code)
             if report.get('id')!=code or report.get('stage')!=stage or report.get('passed') is not True or not report.get('evidence'):
                 raise ValueError('Invalid finishing report for '+code)
     pending=[code for code in ORDER if code not in bases]
@@ -185,7 +189,7 @@ def main():
     if command not in ('verify','refresh'):return
     lines=['# Production register','',
            f'**{len(bases)} of {len(PLATE)}** base models verified · **{len(rigs)}** rigged · **{totals["engine"]}** passed all motion and engine checks',
-           '', '[Procedure](README.md) · [Physics and materials](../MECHANICS.md) · [Foxfolk men](fox-men.md) · [Foxfolk variations](fox-variations.md) · [Bearfolk men](bear-men.md) · [Elven children](elf-children.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Rider, founder and singer](rider-founder-singer.md) · [From the stable to the shaft](stable-to-shaft.md) · [Winter and water](winter-and-water.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)','',
+           '', '[Procedure](README.md) · [Physics and materials](../MECHANICS.md) · [Foxfolk men](fox-men.md) · [Foxfolk variations](fox-variations.md) · [Bearfolk men](bear-men.md) · [Bearfolk motions](bear-motion.md) · [Elven children](elf-children.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Rider, founder and singer](rider-founder-singer.md) · [From the stable to the shaft](stable-to-shaft.md) · [Winter and water](winter-and-water.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)','',
            '| Faction | Verified bases | Total plates | Finished |','| --- | ---: | ---: | ---: |']
     for f in ('Skeld Watch','Stormkin','Hearthbound','Merefolk'):
         keys=[p['id'] for p in PLATES if p['faction']==f]

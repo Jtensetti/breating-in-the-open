@@ -1,0 +1,13 @@
+{
+  "id": "812",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "2f9b205858b9342c91e85c780a10ca82574a729b3ec6748b844bfe9921038e1e",
+  "evidence": {
+    "smoke": "812.glb  43 bones  29 meshes  action_812_runoff 30°, idle-loop 8° loop, run-loop 48° loop, turn 90°, walk-loop 32° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/812.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

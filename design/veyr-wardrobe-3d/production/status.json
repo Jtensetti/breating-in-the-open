@@ -3,12 +3,12 @@
   "verified_base_count": 87,
   "phase": "base",
   "verified_finishing_counts": {
-    "anatomy": 0,
-    "geometry": 0,
-    "rig": 0,
-    "animation": 0,
-    "cloth": 0,
-    "engine": 0
+    "anatomy": 4,
+    "geometry": 4,
+    "rig": 4,
+    "animation": 4,
+    "cloth": 4,
+    "engine": 4
   },
   "next_batch": [
     "213",
@@ -209,10 +209,10 @@
     "722": "base done",
     "732": "base done",
     "742": "base done",
-    "812": "base done",
-    "822": "base done",
-    "832": "base done",
-    "842": "base done",
+    "812": "verified",
+    "822": "verified",
+    "832": "verified",
+    "842": "verified",
     "113": "base done",
     "123": "base done",
     "133": "base done",
@@ -359,7 +359,7 @@
     "V325": "missing",
     "V425": "missing"
   },
-  "rigged_count": 0,
+  "rigged_count": 4,
   "verified_bases": {
     "V108": {
       "blender": "PASS V108 | 27 meshes | 116998 triangles | 2.1196 m",
@@ -1232,5 +1232,38 @@
       }
     }
   },
-  "finishing": {}
+  "finishing": {
+    "812": {
+      "anatomy": "reports/812/anatomy.json",
+      "geometry": "reports/812/geometry.json",
+      "rig": "reports/812/rig.json",
+      "animation": "reports/812/animation.json",
+      "cloth": "reports/812/cloth.json",
+      "engine": "reports/812/engine.json"
+    },
+    "822": {
+      "anatomy": "reports/822/anatomy.json",
+      "geometry": "reports/822/geometry.json",
+      "rig": "reports/822/rig.json",
+      "animation": "reports/822/animation.json",
+      "cloth": "reports/822/cloth.json",
+      "engine": "reports/822/engine.json"
+    },
+    "832": {
+      "anatomy": "reports/832/anatomy.json",
+      "geometry": "reports/832/geometry.json",
+      "rig": "reports/832/rig.json",
+      "animation": "reports/832/animation.json",
+      "cloth": "reports/832/cloth.json",
+      "engine": "reports/832/engine.json"
+    },
+    "842": {
+      "anatomy": "reports/842/anatomy.json",
+      "geometry": "reports/842/geometry.json",
+      "rig": "reports/842/rig.json",
+      "animation": "reports/842/animation.json",
+      "cloth": "reports/842/cloth.json",
+      "engine": "reports/842/engine.json"
+    }
+  }
 }
