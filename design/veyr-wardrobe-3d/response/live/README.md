@@ -1,0 +1,109 @@
+# Wardrobe live response layer — isolated production checkpoint
+
+This module supplements the baked five-clip GLBs on the design branch. It does
+not change any authored GLB, existing model acceptance records, or game client.
+It bridges a previously missing case: a bounded environmental offset while
+the animator is still driving the secondary joints.
+
+## How to integrate
+
+1. Instantiate one `wardrobe_live_layer.gd` for one imported Skeleton3D.
+2. Register each individually reviewed chain; give the rest-space anchor-to-tip
+   vector, a conservative total angular budget (25 degrees is the hard safety
+   maximum, not a recommended fitting value), frequency and an explicit
+   clearance callback. The capsule/probe helper `bone_clearance.gd` is one
+   option. Its dimensions must come from the actual mesh; do not reuse the
+   synthetic fixture dimensions.
+3. Switch the AnimationPlayer or AnimationTree to manual evaluation and drive
+   it at the presentation tick. Call `begin_pose()` before evaluating the
+   animator; call `end_pose(delta, world_air, world_velocity, flags)` only
+   after the evaluation. The old additive pose is stripped before evaluation,
+   and the new offset is applied to the newly evaluated base. No second
+   free-chain driver can own the same bones.
+4. World wind minus carrier/attachment velocity drives a two-axis bounded
+   spring at 120 Hz. Wet offsets attenuate and damp; frozen offsets hold.
+   Pass optional complete anchor velocities for turning heads or moving
+   carriers. `strength` in [0,1] can fade out the contribution at distance.
+   Call `reset()` before a seek, teleport or replacement. Recreate it for a
+   different skeleton. Do not call reset after a newer animation evaluation.
+5. The guard checks the authored base, then the candidate from base to full
+   increment at five fractions. It backs off at the first rejection, and
+   rechecks the combined result. An unsafe base is reported separately and
+   not silently repaired. A missing or invalid callback fails closed except
+   for explicit calibration tests.
+
+The callback must check all relevant pairs (including cross-chain contacts)
+and use the current pose. Capsules are skeleton-space, not physics colliders.
+This is **sampled proxy clearance**, not continuous collision detection or
+surface cloth simulation. The layer does not change gameplay status, hitboxes,
+mass, reach, damage or conductivity. No audio or surface shader work is implied.
+
+## Reproduce the current checks
+
+Run from the wardrobe 3D directory with Godot 4.8 and Blender 5.3.1:
+
+```sh
+set -euo pipefail
+timeout 60 godot --headless --script "$PWD/response/live/test_live_layer.gd" 2>&1 | tee live.log
+grep -q '233 passed, 0 failed' live.log
+! grep -E '^[[:space:]]*(SCRIPT ERROR:|ERROR:|Parse Error:)' live.log
+# Negative control must exit 1, not 0.
+timeout 60 godot --headless --script "$PWD/response/live/test_live_layer.gd" -- --negative-control || test "$?" -eq 1
+timeout 300 godot --headless --script "$PWD/response/live/test_live_exports.gd" -- "$PWD/rigged" "$PWD/production/wind.json" 2>&1 | tee exports.log
+! grep -E '^[[:space:]]*(SCRIPT ERROR:|ERROR:|Parse Error:)' exports.log
+timeout 60 godot --headless --script "$PWD/response/live/test_live_blend.gd" -- "$PWD/rigged/111.glb"
+```
+
+[Calibration evidence](calibration-results.json): 179 actual GLBs × five clips × 12
+samples = 10,740 poses. Every imported chain had movement in each clip;
+10,609 individual samples exceeded the reporting threshold. Unowned local
+rotations and owned joint positions remained unchanged; restoration returned
+the animation-only rotation. The independent 111 instance also matched the
+restored pose through three actual 0.2 s crossfades (180 frames, 723 checks).
+The synthetic guard stopped 83 of 240 high-wind steps with no sampled
+collision. The negative control exited nonzero.
+
+**Do not turn calibration into a shipping profile.** The 111 braid has a
+known close fit against the top flap. I captured actual CPU-skinned GLB
+triangles at 30 Hz, with no wind, four 8 m/s horizontal directions, and 8 m/s
+updraft, settling first at the start of each clip. Each wind has 227 samples
+and five named braid/garment pairs. The offline Blender BVH cross-check found:
+
+| Total additive budget | No-wind collisions | Wind poses with crossings |
+| --- | ---: | ---: |
+| 10° | 0 / 227 | 105 / 1,135 |
+| 3° | 0 / 227 | 18 / 1,135 |
+
+[10° evidence](mesh10.json) · [3° evidence](mesh3.json). Both fail the
+actual mesh fitting gate. No live profile has been approved for 111.
+A production fitting pass must build real, measured contact guards or
+rework the braid/flap clearance; reducing the cap alone is insufficient.
+
+```sh
+# Expect exit 1 on these known negative controls, and a complete JSON report.
+mkdir -p /tmp/veyr-111-capture
+godot --headless --script "$PWD/response/live/capture_live_111.gd" -- "$PWD/rigged/111.glb" /tmp/veyr-111-capture 3
+blender -b --python-exit-code 1 -P "$PWD/response/live/audit_live_111.py" -- /tmp/veyr-111-capture /tmp/veyr-111-report.json
+```
+
+The compact JSON records retain GLB hashes. The temporary full vertex capture
+is not committed; the two scripts regenerate it. The offline audit checks
+selected triangle intersections at sample times, not penetration depth,
+continuous collisions, rendered appearance, cloth self-collision, the
+world-space simulation, or performance on target hardware. Full per-plate
+profiles, live integration and target CPU/GPU crowd measurements remain
+separate production gates.
+
+## External skill review
+
+The following open-source guidance was consulted from
+[awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills):
+[animation](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/main/skills/godot/godot-animation/SKILL.md)
+for explicit pose ownership and real transition tests;
+[physics tuning](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/main/skills/disciplines/physics-tuning/SKILL.md)
+for fixed steps, relative motion and bounded hitch handling;
+[headless testing](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/main/skills/godot/godot-gdscript-headless-testing/SKILL.md)
+for real exit results, diagnostics and negative controls;
+[performance](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/main/skills/disciplines/performance-optimization/SKILL.md)
+for the remaining target-hardware gate. The existing project tooling and
+source layout were retained; no plugin installer or external code was run.
