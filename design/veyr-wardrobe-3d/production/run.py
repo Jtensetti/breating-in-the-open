@@ -85,6 +85,7 @@ def validate(ids,records):
             ('knyt-women','check_knyt_women','KNW ','Knytling women variations',{'V102','V202','V302','V402'}),
             ('knyt-trade','check_knyt_trade','KTR ','Knytling trades',{'V123','V223','V323','V423'}),
             ('horn-garden','check_horn_garden','GRDN ','Hornfolk garden workers',{'V117','V217','V317','V417'}),
+            ('bird-women','check_bird_women','AVIA ','Birdfolk women',{'V106','V206','V306','V406'}),
             ('bear-men','check_bear_men','BRUIN ','Bearfolk men rest fit',{'812','822','832','842'}),
             ('fox-variations','check_fox_variations','DEN ','Foxfolk tailoring',{'V115','V215','V315','V415'}),
             ('fox-men','check_fox_men','DEN ','Foxfolk men fit and topology',{'712','722','732','742'}),
@@ -249,6 +250,7 @@ def main():
                '[Knytling trades](knyt-trade.md) · '
                '[Forest guardians in motion](horn-garden-motion.md) · '
                '[Hornfolk garden workers](horn-garden.md) · '
+               '[Birdfolk women](bird-women.md) · '
                '[Foxfolk women variations](fox-womenswear.md) · '
                '[Bearfolk men variations in motion](bear-variations-motion.md) · '
                '[Bearfolk men variations](bear-variations.md) · '
