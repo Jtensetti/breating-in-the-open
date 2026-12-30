@@ -1,0 +1,26 @@
+{
+  "id": "112",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "e8114e64792652d938dd9eae10eca394573beb1859149c50f0b75510b6dfa76e",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/112.json",
+    "pairs": [
+      "long ear / shoulder join",
+      "long ear / Loose silver hair",
+      "Left front waistcoat / Right front waistcoat",
+      "front waistcoat / hand",
+      "Left rope coil / hand",
+      "bellows pocket / hand",
+      "Left shoe / Right calf wraps",
+      "Right shoe / Left calf wraps",
+      "Left shoe / Right shoe",
+      "Left loose cord / Right hand",
+      "Left loose cord / Right calf wraps",
+      "Left loose cord / Left shoe"
+    ],
+    "notes": "willow-men-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}
