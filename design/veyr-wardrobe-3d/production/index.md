@@ -1,15 +1,15 @@
 # Production register
 
-**119 of 213** base models verified · **46** rigged · **46** passed all motion and engine checks
+**123 of 213** base models verified · **46** rigged · **46** passed all motion and engine checks
 
-[Procedure](README.md) · [Physics and materials](../MECHANICS.md) · [Couriers, weavers and hosts in motion](fox-womenswear-motion.md) · [Hornfolk women in motion](horn-women-motion.md) · [Hornfolk women variations](horn-women.md) · [Elven town clothes](elf-town.md) · [Elven women variations](elf-women.md) · [Foxfolk women variations](fox-womenswear.md) · [Bearfolk men variations in motion](bear-variations-motion.md) · [Bearfolk men variations](bear-variations.md) · [Bearfolk women in motion](bear-dress-motion.md) · [Bearfolk women variations](bear-dress.md) · [Foxfolk women in motion](fox-women-motion.md) · [Foxfolk men](fox-men.md) · [Foxfolk variations](fox-variations.md) · [Bearfolk children in motion](bear-cub-motion.md) · [Bearfolk children](bear-cubs.md) · [Bearfolk men](bear-men.md) · [Dust Rider](V207-motion.md) · [Cold store worker](V108-motion.md) · [Bearfolk motions](bear-motion.md) · [Elven children](elf-children.md) · [Fox cubs in motion](cub-motion.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Harbour children](harbour-children.md) · [Rider, founder and singer](rider-founder-singer.md) · [From the stable to the shaft](stable-to-shaft.md) · [Winter and water](winter-and-water.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
+[Procedure](README.md) · [Physics and materials](../MECHANICS.md) · [Couriers, weavers and hosts in motion](fox-womenswear-motion.md) · [Hornfolk women in motion](horn-women-motion.md) · [Hornfolk women variations](horn-women.md) · [Elven town clothes](elf-town.md) · [Elven women variations](elf-women.md) · [Hornfolk men variations](horn-men.md) · [Foxfolk women variations](fox-womenswear.md) · [Bearfolk men variations in motion](bear-variations-motion.md) · [Bearfolk men variations](bear-variations.md) · [Bearfolk women in motion](bear-dress-motion.md) · [Bearfolk women variations](bear-dress.md) · [Foxfolk women in motion](fox-women-motion.md) · [Foxfolk men](fox-men.md) · [Foxfolk variations](fox-variations.md) · [Bearfolk children in motion](bear-cub-motion.md) · [Bearfolk children](bear-cubs.md) · [Bearfolk men](bear-men.md) · [Dust Rider](V207-motion.md) · [Cold store worker](V108-motion.md) · [Bearfolk motions](bear-motion.md) · [Elven children](elf-children.md) · [Fox cubs in motion](cub-motion.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Harbour children](harbour-children.md) · [Rider, founder and singer](rider-founder-singer.md) · [From the stable to the shaft](stable-to-shaft.md) · [Winter and water](winter-and-water.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
 
 | Faction | Verified bases | Total plates | Finished |
 | --- | ---: | ---: | ---: |
-| Skeld Watch | 31 | 56 | 13 |
-| Stormkin | 29 | 51 | 11 |
-| Hearthbound | 30 | 53 | 11 |
-| Merefolk | 29 | 53 | 11 |
+| Skeld Watch | 32 | 56 | 13 |
+| Stormkin | 30 | 51 | 11 |
+| Hearthbound | 31 | 53 | 11 |
+| Merefolk | 30 | 53 | 11 |
 
 ## Next group
 
@@ -19,6 +19,10 @@
 
 | Design | People | Faction | Files | Triangles | Finished stages |
 | --- | --- | --- | --- | ---: | --- |
+| [V413 · The Wine Importer at the Baths](../../veyr-wardrobe/plates/V413.md) | Hornfolk | Merefolk | [Blender](../blend/V413.blend) · [GLB](../glb/V413.glb) · [Views](../renders/V413.png) | 17,758 | base done |
+| [V313 · The Wrestler Before Roll Call](../../veyr-wardrobe/plates/V313.md) | Hornfolk | Hearthbound | [Blender](../blend/V313.blend) · [GLB](../glb/V313.glb) · [Views](../renders/V313.png) | 17,578 | base done |
+| [V213 · The Bareback Rider](../../veyr-wardrobe/plates/V213.md) | Hornfolk | Stormkin | [Blender](../blend/V213.blend) · [GLB](../glb/V213.glb) · [Views](../renders/V213.png) | 17,584 | base done |
+| [V113 · The Rail Breaker](../../veyr-wardrobe/plates/V113.md) | Hornfolk | Skeld Watch | [Blender](../blend/V113.blend) · [GLB](../glb/V113.glb) · [Views](../renders/V113.png) | 16,242 | base done |
 | [V401 · Presiding Judge of the Water Court](../../veyr-wardrobe/plates/V401.md) | Elves | Merefolk | [Blender](../blend/V401.blend) · [GLB](../glb/V401.glb) · [Views](../renders/V401.png) | 16,782 | base done |
 | [V301 · The First Cherries of Summer](../../veyr-wardrobe/plates/V301.md) | Elves | Hearthbound | [Blender](../blend/V301.blend) · [GLB](../glb/V301.glb) · [Views](../renders/V301.png) | 17,124 | base done |
 | [V201 · The Race in Oruun](../../veyr-wardrobe/plates/V201.md) | Elves | Stormkin | [Blender](../blend/V201.blend) · [GLB](../glb/V201.glb) · [Views](../renders/V201.png) | 17,250 | base done |
@@ -200,10 +204,6 @@
 - [V212 · Lord of the Winter Trail](../../veyr-wardrobe/plates/V212.md)
 - [V312 · The Organ Bellows Treader at Dawn](../../veyr-wardrobe/plates/V312.md)
 - [V412 · Guest at the Memorial](../../veyr-wardrobe/plates/V412.md)
-- [V113 · The Rail Breaker](../../veyr-wardrobe/plates/V113.md)
-- [V213 · The Bareback Rider](../../veyr-wardrobe/plates/V213.md)
-- [V313 · The Wrestler Before Roll Call](../../veyr-wardrobe/plates/V313.md)
-- [V413 · The Wine Importer at the Baths](../../veyr-wardrobe/plates/V413.md)
 - [V114 · The Lookout](../../veyr-wardrobe/plates/V114.md)
 - [V314 · The Chimney Sweep on His Way Home](../../veyr-wardrobe/plates/V314.md)
 - [V414 · Honorary Admiral of the Fleet](../../veyr-wardrobe/plates/V414.md)
