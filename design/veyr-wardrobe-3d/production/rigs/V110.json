@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V110",
+    "errors": [],
+    "warnings": [],
+    "joints": 39,
+    "weighted_joints": 35,
+    "meshes": 33,
+    "vertices": 28777,
+    "clips": {
+      "action_V110_land": {
+        "seconds": 2.133,
+        "deform_m": 0.249,
+        "shift_m": 0.2356
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0395,
+        "shift_m": 0.037
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.1585,
+        "shift_m": 0.1634
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.0897,
+        "shift_m": 0.5116,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1198,
+        "shift_m": 0.1197
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V110.png": "c60a3208400a6dfa05d6590859ba60b15a87faed8558e7f845744d0e173039c7",
+    "production/poses/V110.json": "402a3706f997b1e68878f5f5314c49808f1f7428acb3ffce1b1d6260fb3b5f74",
+    "rigged/V110.glb": "10dd2c987f918c8d8a709041153a8eea226fc5bc86f2b5efafff8498411cb30b"
+  },
+  "godot": "V110.glb  39 bones  33 meshes  action_V110_land 64°, idle-loop 6° loop, run-loop 60° loop, turn 90°, walk-loop 48° loop"
+}

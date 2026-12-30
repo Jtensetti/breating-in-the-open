@@ -228,6 +228,7 @@ def main():
                '[Fox cubs in motion](cub-motion.md) · '
                '[Fox cubs](fox-cubs.md) · '
                '[Wingfolk](wingfolk.md) · '
+               '[Lift mechanic in motion](V110-motion.md) · '
                '[Harbour children in motion](quay-motion.md) · '
                '[Harbour children](harbour-children.md) · '
                '[Rider, founder and singer](rider-founder-singer.md) · '
