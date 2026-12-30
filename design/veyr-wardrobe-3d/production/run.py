@@ -51,6 +51,8 @@ def validate(ids,records):
             ('birdfolk','check_birdfolk','BIRD ','Birdfolk rest-pose',{'611','621','631','641'}),
             ('guardian','check_guardians','GROVE ','Forest guardian clearance',{'911','921','931','941'}),
             ('travellers','check_travellers','TRAVEL ','Travellers garment and hardware',{'112','122','132','212'}),
+            ('harbour','check_harbour','QUAY ','Harbour fittings and rigid wing spread',{'222','232','242','312'}),
+            ('pilot','check_wings','WING ','Pilot membranes and GLB alpha',{'312'}),
             ('bearfolk','check_bearfolk','BEAR ','Bearfolk garment and rigid bell',{'811','821','831','841'}),
             ('foxfolk','check_foxfolk','FOX ','Foxfolk garment and rigid ear',{'711','721','731','741'})]:
         reports={item['id']:item for item in read(HERE/(report_stem+'-checks.json'))}
@@ -66,6 +68,28 @@ def validate(ids,records):
                 print(checked.stdout)
                 raise ValueError(label+' measurements changed')
             print(label+' checks passed for',*check_ids)
+    # Check the generated Godot materials as well as the GLB declarations.
+    membranes={item['id']:item for name in ('wing','pilot')
+               for item in read(HERE/(name+'-checks.json'))}
+    runtime={item['id']:item for item in read(HERE/'godot-membranes.json')}
+    if set(runtime)!=set(membranes):
+        raise ValueError('Godot membrane records incomplete')
+    wing_ids=[code for code in ids if code in runtime]
+    if wing_ids:
+        checked=subprocess.run([os.getenv('GODOT','godot'),'--headless','--script',
+            str(ROOT/'src/check_membranes.gd'),'--',str(ROOT),*wing_ids],cwd=ROOT,
+            stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+        measured=[json.loads(line[len('MEMBRANES '):]) for line in checked.stdout.splitlines()
+                  if line.startswith('MEMBRANES ')]
+        if checked.returncode or measured!=[runtime[code] for code in wing_ids]:
+            print(checked.stdout)
+            raise ValueError('Godot wing material settings changed')
+        for code in wing_ids:
+            expected={m['name']:sorted(m['alpha']) for m in membranes[code]['membranes']}
+            actual={name:sorted(m['alpha']) for name,m in runtime[code]['wings'].items()}
+            if actual!=expected:
+                raise ValueError('Godot alpha values differ from GLB on '+code)
+        print('Godot membrane checks passed for',*wing_ids)
     return {code:{'blender':a[code],'godot':b[code],
                   'sha256':{k:digest(ROOT/records[code][k]) for k in ('source','blender','glb','views')}} for code in ids}
 
@@ -116,7 +140,7 @@ def main():
     if command!='verify':return
     lines=['# Production register','',
            f'**{len(bases)} of {len(PLATE)}** base models verified · **{totals["engine"]}** passed all motion and engine checks',
-           '', '[Procedure](README.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)','',
+           '', '[Procedure](README.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)','',
            '| Faction | Verified bases | Total plates | Finished |','| --- | ---: | ---: | ---: |']
     for f in ('Skeld Watch','Stormkin','Hearthbound','Merefolk'):
         keys=[p['id'] for p in PLATES if p['faction']==f]

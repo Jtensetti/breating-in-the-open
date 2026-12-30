@@ -1,24 +1,28 @@
 # Production register
 
-**52 of 213** base models verified · **0** passed all motion and engine checks
+**56 of 213** base models verified · **0** passed all motion and engine checks
 
-[Procedure](README.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
+[Procedure](README.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
 
 | Faction | Verified bases | Total plates | Finished |
 | --- | ---: | ---: | ---: |
-| Skeld Watch | 14 | 56 | 0 |
-| Stormkin | 13 | 51 | 0 |
-| Hearthbound | 13 | 53 | 0 |
-| Merefolk | 12 | 53 | 0 |
+| Skeld Watch | 15 | 56 | 0 |
+| Stormkin | 14 | 51 | 0 |
+| Hearthbound | 14 | 53 | 0 |
+| Merefolk | 13 | 53 | 0 |
 
 ## Next group
 
-[222 · The Herd Counter](../../veyr-wardrobe/plates/222.md) · [232 · At the Apple Scales](../../veyr-wardrobe/plates/232.md) · [242 · Under the Jetty](../../veyr-wardrobe/plates/242.md) · [312 · The Glacier Pilot](../../veyr-wardrobe/plates/312.md)
+[322 · At the Noonday Well](../../veyr-wardrobe/plates/322.md) · [332 · At the Fruit Press](../../veyr-wardrobe/plates/332.md) · [342 · The Lyrhaven Courier](../../veyr-wardrobe/plates/342.md) · [412 · The Rope Maker](../../veyr-wardrobe/plates/412.md)
 
 ## Verified models
 
 | Design | People | Faction | Files | Triangles | Finished stages |
 | --- | --- | --- | --- | ---: | --- |
+| [312 · The Glacier Pilot](../../veyr-wardrobe/plates/312.md) | Wingfolk | Skeld Watch | [Blender](../blend/312.blend) · [GLB](../glb/312.glb) · [Views](../renders/312.png) | 154,052 | Base only |
+| [242 · Under the Jetty](../../veyr-wardrobe/plates/242.md) | Knytlings | Merefolk | [Blender](../blend/242.blend) · [GLB](../glb/242.glb) · [Views](../renders/242.png) | 187,384 | Base only |
+| [232 · At the Apple Scales](../../veyr-wardrobe/plates/232.md) | Knytlings | Hearthbound | [Blender](../blend/232.blend) · [GLB](../glb/232.glb) · [Views](../renders/232.png) | 152,798 | Base only |
+| [222 · The Herd Counter](../../veyr-wardrobe/plates/222.md) | Knytlings | Stormkin | [Blender](../blend/222.blend) · [GLB](../glb/222.glb) · [Views](../renders/222.png) | 155,772 | Base only |
 | [212 · A Break by the Cableway](../../veyr-wardrobe/plates/212.md) | Knytlings | Skeld Watch | [Blender](../blend/212.blend) · [GLB](../glb/212.glb) · [Views](../renders/212.png) | 175,272 | Base only |
 | [132 · The Malt Carrier](../../veyr-wardrobe/plates/132.md) | Elves | Hearthbound | [Blender](../blend/132.blend) · [GLB](../glb/132.glb) · [Views](../renders/132.png) | 159,252 | Base only |
 | [122 · The Winter Migration](../../veyr-wardrobe/plates/122.md) | Elves | Stormkin | [Blender](../blend/122.blend) · [GLB](../glb/122.glb) · [Views](../renders/122.png) | 155,642 | Base only |
