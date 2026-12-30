@@ -1,24 +1,28 @@
 # Production register
 
-**76 of 213** base models verified · **0** rigged · **0** passed all motion and engine checks
+**80 of 213** base models verified · **0** rigged · **0** passed all motion and engine checks
 
-[Procedure](README.md) · [Physics and materials](../MECHANICS.md) · [Foxfolk men](fox-men.md) · [Elven children](elf-children.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [From the stable to the shaft](stable-to-shaft.md) · [Winter and water](winter-and-water.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
+[Procedure](README.md) · [Physics and materials](../MECHANICS.md) · [Foxfolk men](fox-men.md) · [Bearfolk men](bear-men.md) · [Elven children](elf-children.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [From the stable to the shaft](stable-to-shaft.md) · [Winter and water](winter-and-water.md) · [From the well to the ropewalk](well-to-ropewalk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Measurements and checksums](status.json) · [Finishing](HANDOFF.md)
 
 | Faction | Verified bases | Total plates | Finished |
 | --- | ---: | ---: | ---: |
-| Skeld Watch | 20 | 56 | 0 |
-| Stormkin | 19 | 51 | 0 |
-| Hearthbound | 19 | 53 | 0 |
-| Merefolk | 18 | 53 | 0 |
+| Skeld Watch | 21 | 56 | 0 |
+| Stormkin | 20 | 51 | 0 |
+| Hearthbound | 20 | 53 | 0 |
+| Merefolk | 19 | 53 | 0 |
 
 ## Next group
 
-[622 · The Winter Migration](../../veyr-wardrobe/plates/622.md) · [632 · The Bell Founder](../../veyr-wardrobe/plates/632.md) · [642 · The Bell Singer](../../veyr-wardrobe/plates/642.md) · [812 · The Guide in the Spruce Forest](../../veyr-wardrobe/plates/812.md)
+[622 · The Winter Migration](../../veyr-wardrobe/plates/622.md) · [632 · The Bell Founder](../../veyr-wardrobe/plates/632.md) · [642 · The Bell Singer](../../veyr-wardrobe/plates/642.md) · [213 · First Snow](../../veyr-wardrobe/plates/213.md)
 
 ## Verified models
 
 | Design | People | Faction | Files | Triangles | Finished stages |
 | --- | --- | --- | --- | ---: | --- |
+| [842 · Lyrhaven Lock Keeper](../../veyr-wardrobe/plates/842.md) | Bearfolk | Merefolk | [Blender](../blend/842.blend) · [GLB](../glb/842.glb) · [Views](../renders/842.png) | 15,604 | base done |
+| [832 · The Coppersmith](../../veyr-wardrobe/plates/832.md) | Bearfolk | Hearthbound | [Blender](../blend/832.blend) · [GLB](../glb/832.glb) · [Views](../renders/832.png) | 15,538 | base done |
+| [822 · Night Watch over the Herd](../../veyr-wardrobe/plates/822.md) | Bearfolk | Stormkin | [Blender](../blend/822.blend) · [GLB](../glb/822.glb) · [Views](../renders/822.png) | 17,604 | base done |
+| [812 · The Guide in the Spruce Forest](../../veyr-wardrobe/plates/812.md) | Bearfolk | Skeld Watch | [Blender](../blend/812.blend) · [GLB](../glb/812.glb) · [Views](../renders/812.png) | 13,602 | base done |
 | [143 · At the Lock Gate](../../veyr-wardrobe/plates/143.md) | Elves | Merefolk | [Blender](../blend/143.blend) · [GLB](../glb/143.glb) · [Views](../renders/143.png) | 16,808 | base done |
 | [133 · The First Apples](../../veyr-wardrobe/plates/133.md) | Elves | Hearthbound | [Blender](../blend/133.blend) · [GLB](../glb/133.glb) · [Views](../renders/133.png) | 15,882 | base done |
 | [123 · On a Foal’s Back](../../veyr-wardrobe/plates/123.md) | Elves | Stormkin | [Blender](../blend/123.blend) · [GLB](../glb/123.glb) · [Views](../renders/123.png) | 15,240 | base done |
@@ -101,10 +105,6 @@
 - [622 · The Winter Migration](../../veyr-wardrobe/plates/622.md)
 - [632 · The Bell Founder](../../veyr-wardrobe/plates/632.md)
 - [642 · The Bell Singer](../../veyr-wardrobe/plates/642.md)
-- [812 · The Guide in the Spruce Forest](../../veyr-wardrobe/plates/812.md)
-- [822 · Night Watch over the Herd](../../veyr-wardrobe/plates/822.md)
-- [832 · The Coppersmith](../../veyr-wardrobe/plates/832.md)
-- [842 · Lyrhaven Lock Keeper](../../veyr-wardrobe/plates/842.md)
 - [213 · First Snow](../../veyr-wardrobe/plates/213.md)
 - [223 · At the Well](../../veyr-wardrobe/plates/223.md)
 - [233 · Market Day](../../veyr-wardrobe/plates/233.md)
