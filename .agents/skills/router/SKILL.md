@@ -70,6 +70,12 @@ files, mixed dependencies and version locations, consult [engine detection](refe
 
 ## Pick the skill for the current step
 
+For the Veyr wardrobe, use the [character workflows](../../../design/veyr-wardrobe-3d/portrait/living/README.md).
+Choose `veyr-character-design` for identity and pose, `veyr-fur-grooming` for hair and coat,
+`veyr-facial-animation` for acting, `veyr-cloth-simulation` for garments,
+`veyr-material-library` for shared profiles or `veyr-character-audit` for batch verification.
+Each has a project-local SKILL.md under both .agents/skills and .claude/skills.
+
 Use the installed names and descriptions first. If the host shows names only or cuts
 descriptions short, pick from [all skills](#all-skills) below. For an uncertain match, look
 up the relevant row of the [full routing table](references/routing-table.md). It maps every
