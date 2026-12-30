@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V221",
+    "errors": [],
+    "warnings": [],
+    "joints": 39,
+    "weighted_joints": 19,
+    "meshes": 40,
+    "vertices": 19125,
+    "clips": {
+      "action_V221_saddle": {
+        "seconds": 2.133,
+        "deform_m": 0.4866,
+        "shift_m": 0.4961
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0384,
+        "shift_m": 0.0507
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4627,
+        "shift_m": 0.4157
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.0384,
+        "shift_m": 0.6153,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.3516,
+        "shift_m": 0.292
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V221.png": "725ba8dcabd8994482ea6bb7bc0bfa3249d44095fb628a2323ce4dedcf75b598",
+    "production/poses/V221.json": "761b785cba2235f19d26095dfd83002b955f2cc96916a251367d0817aa1479d4",
+    "rigged/V221.glb": "88de55c2143b6de531591bd0e46e5498eecf6995a4d72393a22c22206ae0320c"
+  },
+  "godot": "V221.glb  39 bones  40 meshes  action_V221_saddle 81°, idle-loop 13° loop, run-loop 41° loop, turn 90°, walk-loop 30° loop"
+}

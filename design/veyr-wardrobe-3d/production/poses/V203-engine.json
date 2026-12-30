@@ -1,0 +1,30 @@
+{
+  "id": "V203",
+  "sha256": "0f2fc7af48306280296225c859f2d543ce2d8d0a7159258de98f8487facb7986",
+  "motion": {
+    "clip": "action_V203_crosswind",
+    "id": "V203",
+    "joint_max_degrees": {
+      "fore_root.L": 41.0056929652373,
+      "fore_root.R": 41.0035277952704,
+      "head": 12.646760337949,
+      "hind_root.L": 29.1219117151292,
+      "hind_root.R": 29.1219117151292,
+      "streamer.L": 17.5807412915254,
+      "streamer.R": 17.5806507915189
+    },
+    "passed": true,
+    "samples": 65
+  },
+  "wind_response": {
+    "chain": [
+      "fore_root.L",
+      "fore_mid.L",
+      "fore_tip.L"
+    ],
+    "clip_samples": 5,
+    "dry_deg": 5.587,
+    "id": "V203",
+    "wet_deg": 3.352
+  }
+}

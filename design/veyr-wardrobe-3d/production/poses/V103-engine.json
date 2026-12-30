@@ -1,0 +1,28 @@
+{
+  "id": "V103",
+  "sha256": "5207a1ecc96de099aebaec4b7b9ca918f155e69a149cd6b573c9b93f8c8e26d4",
+  "motion": {
+    "clip": "action_V103_overhead_inspect",
+    "id": "V103",
+    "joint_max_degrees": {
+      "fore_root.L": 41.0057237010885,
+      "fore_root.R": 41.0035585311217,
+      "head": 24.1101528361529,
+      "hind_root.L": 29.1219936773993,
+      "hind_root.R": 29.1219936773993
+    },
+    "passed": true,
+    "samples": 65
+  },
+  "wind_response": {
+    "chain": [
+      "fore_root.L",
+      "fore_mid.L",
+      "fore_tip.L"
+    ],
+    "clip_samples": 5,
+    "dry_deg": 5.587,
+    "id": "V103",
+    "wet_deg": 3.352
+  }
+}

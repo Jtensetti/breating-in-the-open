@@ -22,7 +22,9 @@ const GARMENTS = {
 	"V120": ["point0.L"],
 	"V220": ["skirt.L"],
 	"V320": ["opening"],
-	"V420": ["train.L", "ruffle.L"]
+	"V420": ["train.L", "ruffle.L"],
+	"V221": ["tent"],
+	"V321": ["front.L", "front_tip.L"]
 }
 const CANDIDATES = [
 	["fore_root.L", "fore_mid.L", "fore_tip.L"],
@@ -108,7 +110,7 @@ func exercise(plate: String, rig: Skeleton3D, player: AnimationPlayer) -> void:
 			continue
 		parent = rig.get_bone_parent(i)
 		if parent >= 0 and actor.add_chain(rig.get_bone_name(parent), PackedStringArray(names),
-				Vector3.BACK, Vector3.DOWN, 18.0):
+				Vector3.BACK, Vector3.DOWN, 2.2 if plate=="V221" else 18.0):
 			chain = PackedStringArray(names)
 			break
 	if chain.is_empty():
