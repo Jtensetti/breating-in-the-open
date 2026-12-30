@@ -368,6 +368,7 @@ def main():
                '[Fox cubs in motion](cub-motion.md) · '
                '[Fox cubs](fox-cubs.md) · '
                '[Mittens, saddle fold, clasps and spring hop](glade-young-motion.md) · '
+               '[Pouch reach, brim, press pedal and dock launch](glade-men-motion.md) · '
                '[Four wings in motion](glade-motion.md) · '
                '[Wingfolk](wingfolk.md) · [Orchard children](orchard-children.md) · [Three wing fittings](flight-studies.md) · [Dawn wings](dawn-wings.md) · [Orchard men](loft-men.md) · [Dry Nave masks](nave-court.md) · [Dry Nave men](nave-men.md) · [Final four masks](last-masks.md) · [Dry Nave children](nave-children.md) · [Rookery children](rook-children.md) · [Young Hornfolk](crag-children.md) · '
                '[Lift mechanic in motion](V110-motion.md) · '

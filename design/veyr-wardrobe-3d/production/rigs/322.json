@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "322",
+    "errors": [],
+    "warnings": [],
+    "joints": 55,
+    "weighted_joints": 51,
+    "meshes": 37,
+    "vertices": 27320,
+    "clips": {
+      "action_322_well_reach": {
+        "seconds": 2.133,
+        "deform_m": 0.7847,
+        "shift_m": 0.8379
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.1424,
+        "shift_m": 0.1127
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.3755,
+        "shift_m": 0.3696
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.266,
+        "shift_m": 0.9411,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2577,
+        "shift_m": 0.2469
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/322.png": "32df513d348abfd96ab43f3f693e685ccda9e8106d1e3ace10d57c669f59f438",
+    "production/poses/322.json": "1a339cb3c060dc80e93cf750ffafb796edfd00af53235471581dfa982ce02a1b",
+    "rigged/322.glb": "770f8c6449c2049bf678deb5592394d7ebf4cf42d7d36994317fc9078c2046a3"
+  },
+  "godot": "322.glb  55 bones  37 meshes  action_322_well_reach 91°, idle-loop 9° loop, run-loop 34° loop, turn 90°, walk-loop 22° loop"
+}

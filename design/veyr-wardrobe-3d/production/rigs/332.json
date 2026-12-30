@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "332",
+    "errors": [],
+    "warnings": [],
+    "joints": 57,
+    "weighted_joints": 54,
+    "meshes": 42,
+    "vertices": 29481,
+    "clips": {
+      "action_332_press_pedal": {
+        "seconds": 2.133,
+        "deform_m": 0.3989,
+        "shift_m": 0.4149
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.1174,
+        "shift_m": 0.1151
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.3283,
+        "shift_m": 0.3861
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2514,
+        "shift_m": 0.9532,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2164,
+        "shift_m": 0.2572
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/332.png": "a753b4de20ba53d3592d0dbbd92e787c565777c50159e29449ca65c87bde3d0c",
+    "production/poses/332.json": "99a291284dfb96078d6deaa6babdfc60a546cc11885930e01727f1a7006a6e14",
+    "rigged/332.glb": "fae09c9f13211be549af5a31eb957d5b48af08f355018da3f6610f5b71a6c5e9"
+  },
+  "godot": "332.glb  57 bones  42 meshes  action_332_press_pedal 90°, idle-loop 9° loop, run-loop 34° loop, turn 90°, walk-loop 22° loop"
+}
