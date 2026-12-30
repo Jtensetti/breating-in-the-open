@@ -1,0 +1,13 @@
+{
+  "id": "613",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "79ab3ac2058cc31f051f405385da4542d2ea802bca38a969cb15d55d8ddceab3",
+  "evidence": {
+    "smoke": "613.glb  53 bones  42 meshes  action_613_step_patch 131°, idle-loop 7° loop, run-loop 42° loop, turn 89°, walk-loop 23° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/613.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

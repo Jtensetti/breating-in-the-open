@@ -340,6 +340,7 @@ def main():
                '[The Wind Reader in motion](wind-reader.md) · '
                '[Birdfolk women of the first collection in motion](bird-first-motion.md) · '
                '[Shaft guard, migrant, founder and singer](bird-original-men-motion.md) · '
+               '[Rookery Stair children in motion](rook-motion.md) · '
                '[Birdfolk](birdfolk.md) · '
                '[Hornfolk](hornfolk.md) · '
                '[Shadowfolk](shadowfolk.md) · '

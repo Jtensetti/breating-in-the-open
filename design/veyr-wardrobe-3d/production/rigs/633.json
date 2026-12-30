@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "633",
+    "errors": [],
+    "warnings": [],
+    "joints": 54,
+    "weighted_joints": 53,
+    "meshes": 47,
+    "vertices": 19334,
+    "clips": {
+      "action_633_stride_pivot": {
+        "seconds": 2.133,
+        "deform_m": 0.3203,
+        "shift_m": 0.8245
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0825,
+        "shift_m": 0.0862
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.155,
+        "shift_m": 0.1618
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1485,
+        "shift_m": 0.6514,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1004,
+        "shift_m": 0.1064
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/633.png": "bbe42c68c0c4f505e6567a9c482941214f3dc5293019192a197cc3dc28c2222e",
+    "production/poses/633.json": "c0745237175f8d34e3902d7c7492373d8b09dfe97ea6429a47ca9c4a47202729",
+    "rigged/633.glb": "014e758bc52a7cfa6cdfde26ee955fc1b735abfe63a6214a257daa308a27e3ee"
+  },
+  "godot": "633.glb  54 bones  47 meshes  action_633_stride_pivot 125°, idle-loop 7° loop, run-loop 44° loop, turn 89°, walk-loop 25° loop"
+}
