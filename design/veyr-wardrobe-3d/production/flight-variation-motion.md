@@ -19,6 +19,7 @@ See the [V103 export](../rigged/V103.glb), [pose sheet](poses/V103.png), [surfac
 
 ```sh
 blender -t 1 -b --factory-startup --disable-autoexec --python-exit-code 1 -P src/finish_flight_variations.py -- V103 V203 V403
+python3 src/finish_uv.py V103 V403
 blender -t 1 -b --factory-startup --disable-autoexec --python-exit-code 1 -P src/check_flight_variations.py -- V103 V203 --every-frame --fast
 blender -t 1 -b --factory-startup --disable-autoexec --python-exit-code 1 -P src/measure_flight_variations.py -- V103 V203 V403
 python3 production/register_rig.py V103 V203 V403
@@ -29,3 +30,5 @@ godot --headless --script response/test_exports.gd -- "$(pwd)/rigged" V103 V203 
 The named contact pairs are evaluated from the re-imported skinned mesh in Blender at every frame of every clip. The floor measurements include the entire exported mesh at every other frame plus both endpoints. These are geometry contact samples, not a proof of no contact between frames or between unlisted surfaces.
 
 Accessory motion uses bounded angular springs driven by periodic excitation, with explicit damping integrated at 120 Hz and sampled at 30 Hz. GLB carries baked quaternion tracks. Godot 4.8 replays and independently checks the atlas action joint excursions and uses the project's response adapter to drive a free wing chain under dry/wet wind and freeze flags without overriding keyed tracks. This is intentionally a bounded skeletal approximation rather than a live collision-aware cloth simulation. No player scene, game client or reference file is changed.
+
+The final pass insets only the inspector’s left lapel and the customer’s left lace panel. The amber vein maps stay unchanged. A uniform vertical correction at the pelvis lifts the inspector by 0.214 mm and the customer by 1.063 mm in all five clips, based on the lowest deformed shoe vertices. The measured floor minima now round to zero.

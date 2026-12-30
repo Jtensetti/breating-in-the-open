@@ -2,12 +2,12 @@
   "id": "V103",
   "stage": "engine",
   "passed": true,
-  "asset_sha256": "5207a1ecc96de099aebaec4b7b9ca918f155e69a149cd6b573c9b93f8c8e26d4",
+  "asset_sha256": "c42ef678bf8945ee9477df6daefd12bd4381d641927e46a3124307420ee69ec0",
   "evidence": {
     "checks": "rigs/V103.json",
     "specific_motion": "poses/V103-engine.json",
     "godot": "4.8.stable.official.6b1d9928d",
-    "result": "V103.glb  56 bones  39 meshes  action_V103_overhead_inspect 41\u00b0, idle-loop 3\u00b0 loop, run-loop 28\u00b0 loop, turn 90\u00b0, walk-loop 18\u00b0 loop",
+    "result": "V103.glb  56 bones  39 meshes  action_V103_overhead_inspect 41°, idle-loop 3° loop, run-loop 28° loop, turn 90°, walk-loop 18° loop",
     "wind_response": {
       "chain": [
         "fore_root.L",
@@ -19,6 +19,7 @@
       "id": "V103",
       "wet_deg": 3.352
     },
-    "scope": "GLTFDocument playback, all 5 clips, 65 paired wing/accessory action samples and isolated response chain dry/wet/frozen ownership checks. No change to client."
+    "scope": "GLTFDocument playback, all 5 clips, 65 paired wing/accessory action samples and isolated response chain dry/wet/frozen ownership checks. No change to client.",
+    "smoke": "V103.glb  56 bones  39 meshes  action_V103_overhead_inspect 41°, idle-loop 3° loop, run-loop 28° loop, turn 90°, walk-loop 18° loop"
   }
 }

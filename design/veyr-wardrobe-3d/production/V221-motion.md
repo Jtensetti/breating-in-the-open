@@ -16,6 +16,7 @@ From the wardrobe 3D directory:
 
 ~~~sh
 blender -t 2 -b --python-exit-code 1 -P src/finish_v221.py -- V221
+python3 src/finish_uv.py V221
 blender -t 2 -b --python-exit-code 1 -P src/review_v221.py -- --every-frame --fast
 python3 production/register_rig.py V221
 godot --headless --script src/test_v221.gd -- "$(pwd)/rigged/V221.glb"
@@ -23,3 +24,5 @@ godot --headless --script response/test_exports.gd -- "$(pwd)/rigged" V221
 godot --script src/preview_v221.gd -- "$(pwd)/rigged/V221.glb"
 ~~~
 
+
+The two full sleeves use inset UVs to keep the simplified edges inside the atlas. All positions, normals, indices and skinning tracks remain unchanged.

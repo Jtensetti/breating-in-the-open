@@ -2,12 +2,15 @@
   "id": "V103",
   "stage": "geometry",
   "passed": true,
-  "asset_sha256": "5207a1ecc96de099aebaec4b7b9ca918f155e69a149cd6b573c9b93f8c8e26d4",
+  "asset_sha256": "c42ef678bf8945ee9477df6daefd12bd4381d641927e46a3124307420ee69ec0",
   "evidence": {
     "triangles": 17974,
     "materials": 3,
-    "bytes": 1886860,
+    "bytes": 1886892,
     "uv": "All primitives have normals and finite TEXCOORD_0 within [0,1]. 95 vertices and packed amber vein atlas per wing leaf.",
-    "scope": "Close mesh only; distant LODs not included. Hardware keeps a separate shader where present."
+    "scope": "Close mesh only; distant LODs not included. Hardware keeps a separate shader where present.",
+    "uv_inset": [
+      "Left lapel"
+    ]
   }
 }
