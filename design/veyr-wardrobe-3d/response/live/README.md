@@ -128,3 +128,7 @@ source layout were retained; no plugin installer or external code was run.
 ## 421 relay coat and scarf
 
 [The individually fitted riding coat and scarf controller](relay-421-fit.md) covers both front panels, both rear vents with their rigid swallow embroidery and the scarf. The point-only gust control exposed a new waist contact; a fitted six-by-six triangle patch prevents it. Final signed wind and still traces retain measurable movement without new named contacts in 303,375 pair/pose comparisons. The separate [saddle-insert trial](../../production/refinement/421-insert/README.md) removes the original overlap in authored and replayed live poses, without replacing the approved rig.
+
+## V406 pinned silk, linen train and white crest
+
+[First Voice of the Opera — individually fitted live response](opera-V406-fit.md) preserves the pin and drives silk/fringe, the linen gown/train and pleat, and crest feather offsets. Actual Godot 60 Hz gust, reverse and still traces, plus independent Blender BVH tests, cover 354,342 selected named pair/pose comparisons without new pair contacts. The final-note attachment test measures 58 exact cloth anchors, pin immobility, rigid metal fringe shape and silk-to-tail sampled gaps. Pose-matched visual proxy and 24,501 lifecycle checks accompany the work; inherited source contacts remain and full live quality approval is not added.

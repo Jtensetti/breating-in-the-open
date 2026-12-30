@@ -1,0 +1,86 @@
+[
+  {
+    "scenario": "gust",
+    "sha256": "34b6e1bc0eed7eab438b1ad17d1190964ca5328c9ed34b0614a1a58a3529e5f0",
+    "samples": 129,
+    "anchor_vertex_count": 58,
+    "hardware_vertex_count": 315,
+    "anchor_pair_max_delta_mm": 0.0,
+    "pin_mesh_pair_max_delta_mm": 0.0,
+    "fringe_pair_max_delta_mm": 44.89072036743164,
+    "fringe_rigidity_max_radial_difference_mm": 0.0002384185791015625,
+    "silk_tail_vertex_surface_clearance_mm": {
+      "Tail fan 0": {
+        "authored_min": 340.97233414649963,
+        "candidate_min": 340.97880125045776,
+        "minimum_paired_gap_change": -2.8430521488189697
+      },
+      "Tail fan 1": {
+        "authored_min": 368.01475286483765,
+        "candidate_min": 367.8963780403137,
+        "minimum_paired_gap_change": -2.461254596710205
+      },
+      "Tail fan -1": {
+        "authored_min": 317.3486590385437,
+        "candidate_min": 317.61157512664795,
+        "minimum_paired_gap_change": -2.8298795223236084
+      }
+    }
+  },
+  {
+    "scenario": "reverse",
+    "sha256": "34b6e1bc0eed7eab438b1ad17d1190964ca5328c9ed34b0614a1a58a3529e5f0",
+    "samples": 129,
+    "anchor_vertex_count": 58,
+    "hardware_vertex_count": 315,
+    "anchor_pair_max_delta_mm": 0.0,
+    "pin_mesh_pair_max_delta_mm": 0.0,
+    "fringe_pair_max_delta_mm": 44.98527908325195,
+    "fringe_rigidity_max_radial_difference_mm": 0.0002384185791015625,
+    "silk_tail_vertex_surface_clearance_mm": {
+      "Tail fan 0": {
+        "authored_min": 340.97233414649963,
+        "candidate_min": 341.0411477088928,
+        "minimum_paired_gap_change": -2.6417672634124756
+      },
+      "Tail fan 1": {
+        "authored_min": 368.01475286483765,
+        "candidate_min": 368.20632219314575,
+        "minimum_paired_gap_change": -2.478301525115967
+      },
+      "Tail fan -1": {
+        "authored_min": 317.3486590385437,
+        "candidate_min": 317.2225058078766,
+        "minimum_paired_gap_change": -2.632021903991699
+      }
+    }
+  },
+  {
+    "scenario": "still",
+    "sha256": "34b6e1bc0eed7eab438b1ad17d1190964ca5328c9ed34b0614a1a58a3529e5f0",
+    "samples": 129,
+    "anchor_vertex_count": 58,
+    "hardware_vertex_count": 315,
+    "anchor_pair_max_delta_mm": 0.0,
+    "pin_mesh_pair_max_delta_mm": 0.0,
+    "fringe_pair_max_delta_mm": 0.0003424026072025299,
+    "fringe_rigidity_max_radial_difference_mm": 0.0002384185791015625,
+    "silk_tail_vertex_surface_clearance_mm": {
+      "Tail fan 0": {
+        "authored_min": 340.97233414649963,
+        "candidate_min": 340.97230434417725,
+        "minimum_paired_gap_change": -2.9802322387695312e-05
+      },
+      "Tail fan 1": {
+        "authored_min": 368.01475286483765,
+        "candidate_min": 368.01475286483765,
+        "minimum_paired_gap_change": -5.9604644775390625e-05
+      },
+      "Tail fan -1": {
+        "authored_min": 317.3486590385437,
+        "candidate_min": 317.3486292362213,
+        "minimum_paired_gap_change": -8.940696716308594e-05
+      }
+    }
+  }
+]
