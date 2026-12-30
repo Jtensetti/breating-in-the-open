@@ -35,15 +35,12 @@
   "calibrated_one_chain": 213,
   "close_budget_count": 213,
   "additive_calibrated_count": 213,
-  "distance_pair_count": 51,
+  "distance_pair_count": 54,
   "live_collision_count": 0,
   "crowd_verified_count": 0,
   "pending": {
     "close_over_budget": [],
     "distance_missing_or_unaccepted": [
-      "513",
-      "521",
-      "522",
       "523",
       "531",
       "532",
@@ -4900,7 +4897,44 @@
         ],
         "within_budget": true
       },
-      "distance": {},
+      "distance": {
+        "40m": {
+          "sha256": "8245199fad7791fa0508a8fcd798232a1e35441553d595f8a5a2e138e9edd335",
+          "bytes": 628984,
+          "triangles": 4788,
+          "vertices": 5989,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 36,
+          "clips": [
+            "action_513_release",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        },
+        "120m": {
+          "sha256": "8563dc6f78594b7b1b07733714e0339f518e149578cc4a247d8e6ab8b34f28b7",
+          "bytes": 285848,
+          "triangles": 892,
+          "vertices": 1287,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 36,
+          "clips": [
+            "action_513_release",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        }
+      },
       "one_chain_calibration": {
         "chain": [
           "flap.L"
@@ -4943,7 +4977,44 @@
         ],
         "within_budget": true
       },
-      "distance": {},
+      "distance": {
+        "40m": {
+          "sha256": "f68046fcf389f71199f9335c816844d6e283ea1425b1ab5e1d1fe982653ca286",
+          "bytes": 766432,
+          "triangles": 4907,
+          "vertices": 6337,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 50,
+          "clips": [
+            "action_521_overlap",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        },
+        "120m": {
+          "sha256": "a544043279c79d85b7140b15ced9424b525fdaa27e66cb62fb07cd2f1a2f7d9d",
+          "bytes": 410996,
+          "triangles": 893,
+          "vertices": 1465,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 50,
+          "clips": [
+            "action_521_overlap",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        }
+      },
       "one_chain_calibration": {
         "chain": [
           "temple.L",
@@ -4988,7 +5059,44 @@
         ],
         "within_budget": true
       },
-      "distance": {},
+      "distance": {
+        "40m": {
+          "sha256": "7191773d3116777c210c6bb06bfcfbdc5b8171371ae6c599cc97f5ddeaf8d950",
+          "bytes": 700700,
+          "triangles": 4772,
+          "vertices": 6562,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 38,
+          "clips": [
+            "action_522_reins",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        },
+        "120m": {
+          "sha256": "cf7455d722abb59ad57c2e4ba1cf03cdaa7f32c92b3dacbb7a82b382bb98f587",
+          "bytes": 328492,
+          "triangles": 899,
+          "vertices": 1431,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 38,
+          "clips": [
+            "action_522_reins",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        }
+      },
       "one_chain_calibration": {
         "chain": [
           "curls"
