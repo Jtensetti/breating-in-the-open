@@ -74,10 +74,14 @@ and five named braid/garment pairs. The offline Blender BVH cross-check found:
 | 10° | 0 / 227 | 105 / 1,135 |
 | 3° | 0 / 227 | 18 / 1,135 |
 
-[10° evidence](mesh10.json) · [3° evidence](mesh3.json). Both fail the
-actual mesh fitting gate. No live profile has been approved for 111.
-A production fitting pass must build real, measured contact guards or
-rework the braid/flap clearance; reducing the cap alone is insufficient.
+[10° control](mesh10.json) · [3° control](mesh3.json). Both controls
+cross the flap. The [plate-specific guard](pass-runner-fit.md) follows
+two points on the skinned braid relative to the pack. With the same 3°
+limit, [the guarded audit](guarded3.json) found zero crossings in 227
+still-air poses and 1,135 windy poses. All five wind directions retained
+measurable movement. These results cover the exact 111 mesh, the five
+tested surface pairs and steady wind. Gusts, transitions and continuous
+collision clearance still need separate checks.
 
 ```sh
 # Expect exit 1 on these known negative controls, and a complete JSON report.
