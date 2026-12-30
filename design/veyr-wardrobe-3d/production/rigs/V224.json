@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V224",
+    "errors": [],
+    "warnings": [],
+    "joints": 45,
+    "weighted_joints": 37,
+    "meshes": 39,
+    "vertices": 15158,
+    "clips": {
+      "action_V224_auction": {
+        "seconds": 2.133,
+        "deform_m": 0.73,
+        "shift_m": 1.1646
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0826,
+        "shift_m": 0.1108
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4799,
+        "shift_m": 0.5248
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2067,
+        "shift_m": 0.6807,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.3515,
+        "shift_m": 0.327
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V224.png": "938e8b5f23350e5a16521cfca0444e8307c518f79f276992051b69901c9b02ac",
+    "production/poses/V224.json": "73b3381fb0664142ad78ea29777ee5349243022ab39c12a3298f06d64458e37f",
+    "rigged/V224.glb": "050ec3b507379361c7fdb2754ac20221b239976ce9080e58cbb930b90d316429"
+  },
+  "godot": "V224.glb  45 bones  39 meshes  action_V224_auction 90°, idle-loop 11° loop, run-loop 48° loop, turn 90°, walk-loop 28° loop"
+}

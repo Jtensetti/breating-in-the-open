@@ -203,6 +203,7 @@ def main():
                '[Couriers, weavers and hosts in motion](fox-womenswear-motion.md) · '
                '[Hornfolk women in motion](horn-women-motion.md) · '
                '[Hornfolk women variations](horn-women.md) · '
+               '[Elven town clothes in motion](elf-town-motion.md) · '
                '[Elven town clothes](elf-town.md) · '
                '[Elven women variations](elf-women.md) · '
                '[Hornfolk men variations](horn-men.md) · '

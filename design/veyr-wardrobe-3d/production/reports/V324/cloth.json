@@ -1,0 +1,23 @@
+{
+  "id": "V324",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "f017c786c527f4979f5352042e0af9ada90d42a6defe19a434a955cb5f21d57f",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/V324.json",
+    "pairs": [
+      "Paint apron / hand",
+      "Paint apron / sleeve",
+      "Paint apron / leg",
+      "Rear petal apron / leg",
+      "Paint apron / shoe",
+      "waist cord / hand",
+      "Rear petal apron / hand",
+      "cuff bouquet / Paint apron",
+      "Loose locks / Jacket body"
+    ],
+    "notes": "elf-town-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

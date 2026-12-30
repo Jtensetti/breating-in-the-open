@@ -1,0 +1,13 @@
+{
+  "id": "V324",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "f017c786c527f4979f5352042e0af9ada90d42a6defe19a434a955cb5f21d57f",
+  "evidence": {
+    "smoke": "V324.glb  45 bones  38 meshes  action_V324_paint 57°, idle-loop 7° loop, run-loop 48° loop, turn 90°, walk-loop 28° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/V324.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}
