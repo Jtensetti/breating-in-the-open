@@ -7,6 +7,8 @@ src=Path(__file__).resolve().parent
 sys.path.insert(0,str(src))
 from build import setup,render,DIR,WORK
 args=sys.argv[sys.argv.index('--')+1:]
+lowered='--hood-down' in args
+if lowered:args.remove('--hood-down')
 codes=args[1:]
 if not (1<=len(codes)<=8):raise ValueError('Specify an angle followed by 1–8 IDs')
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -19,6 +21,9 @@ for i,code in enumerate(codes):
     group=chosen.collections[0]
     sc.collection.children.link(group)
     root=next(o for o in group.objects if o.type=='EMPTY')
+    if lowered:
+        hood=next(o for o in root.children if o.name.startswith('Folding hood'))
+        hood.data.shape_keys.key_blocks['Lowered'].value=1.0
     root.rotation_euler.z=math.radians(float(args[0])+(-1)**i*12)
     bpy.context.view_layer.update()
     points=[o.matrix_world@v.co for o in root.children for v in o.data.vertices]
@@ -36,4 +41,4 @@ setup(round(1200*w/h),1200,max(w,h),max_z*.505,.05,30)
 sc.render.image_settings.file_format='JPEG'
 sc.render.image_settings.quality=95
 WORK.mkdir(exist_ok=True)
-render(WORK/('Veyr-'+'-'.join(args)+'.jpg'))
+render(WORK/(('Veyr-down-' if lowered else 'Veyr-')+'-'.join(args)+'.jpg'))
