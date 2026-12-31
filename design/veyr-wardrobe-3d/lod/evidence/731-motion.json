@@ -1,0 +1,2765 @@
+{
+  "10m": {
+    "sha256": "9c3db448694ba5595d598d9bdd468c4821a70669c2a7ce3416ad02429ec09970",
+    "triangles_by_section": {
+      "shoe and sole": 560,
+      "Open cherry fold": 648,
+      "Striped apron and tail opening": 1512,
+      "White-tipped tail": 914,
+      "Clove skirt": 803
+    },
+    "method": "exact named close sections",
+    "clips": {
+      "action_731_pick": {
+        "frames": 65,
+        "contact": {
+          "White-tipped tail/Striped apron and tail opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped tail/Clove skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Open cherry fold/Striped apron and tail opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped tail/shoe and sole": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00019,
+            2e-05
+          ],
+          "load_angle_deg": [
+            0.0,
+            7.99996
+          ],
+          "fold_apron_min_gap_mm": [
+            11.71294,
+            12.03568
+          ],
+          "hand_height.L": [
+            -537.37003,
+            252.9819
+          ],
+          "hand_height.R": [
+            -537.23907,
+            249.56465
+          ],
+          "fold_front_apron_depth_mm": [
+            -283.89406,
+            -280.76994
+          ],
+          "sole_ground_mm": [
+            -0.00019,
+            2e-05
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -2.3008936977930716e-05,
+            "load_angle_deg": 0.0,
+            "fold_apron_min_gap_mm": 11.74145843833685,
+            "hand_height.L": -537.0697975158691,
+            "hand_height.R": -537.0696783065796,
+            "fold_front_apron_depth_mm": -282.54207223653793,
+            "sole_ground_mm": -2.3008936977930716e-05
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.00012923632652928063,
+            "load_angle_deg": 0.0,
+            "fold_apron_min_gap_mm": 11.735751293599606,
+            "hand_height.L": -537.2298955917358,
+            "hand_height.R": -537.1798872947693,
+            "fold_front_apron_depth_mm": -282.41265565156937,
+            "sole_ground_mm": -0.00012923632652928063
+          },
+          {
+            "frame": 2,
+            "floor_mm": -1.414306893821049e-05,
+            "load_angle_deg": 0.07912936237050427,
+            "fold_apron_min_gap_mm": 11.730466037988663,
+            "hand_height.L": -537.3286604881287,
+            "hand_height.R": -537.237286567688,
+            "fold_front_apron_depth_mm": -282.2817638516426,
+            "sole_ground_mm": -1.414306893821049e-05
+          },
+          {
+            "frame": 3,
+            "floor_mm": -5.706036176889029e-05,
+            "load_angle_deg": 0.17245846124184028,
+            "fold_apron_min_gap_mm": 11.725704185664654,
+            "hand_height.L": -537.3700261116028,
+            "hand_height.R": -537.2390747070312,
+            "fold_front_apron_depth_mm": -282.1500599384308,
+            "sole_ground_mm": -5.706036176889029e-05
+          },
+          {
+            "frame": 4,
+            "floor_mm": -5.842099426445202e-05,
+            "load_angle_deg": 0.3039021701262829,
+            "fold_apron_min_gap_mm": 11.721482500433922,
+            "hand_height.L": -537.358283996582,
+            "hand_height.R": -537.1828079223633,
+            "fold_front_apron_depth_mm": -282.0182368159294,
+            "sole_ground_mm": -5.842099426445202e-05
+          },
+          {
+            "frame": 5,
+            "floor_mm": -7.966244197632477e-05,
+            "load_angle_deg": 0.47146794808614617,
+            "fold_apron_min_gap_mm": 11.71798538416624,
+            "hand_height.L": -537.1206402778625,
+            "hand_height.R": -536.8447303771973,
+            "fold_front_apron_depth_mm": -281.8871736526489,
+            "sole_ground_mm": -7.966244197632477e-05
+          },
+          {
+            "frame": 6,
+            "floor_mm": -2.4195685455197236e-05,
+            "load_angle_deg": 0.6737632102631145,
+            "fold_apron_min_gap_mm": 11.715319938957691,
+            "hand_height.L": -536.1411571502686,
+            "hand_height.R": -535.5564951896667,
+            "fold_front_apron_depth_mm": -281.7578762769699,
+            "sole_ground_mm": -2.4195685455197236e-05
+          },
+          {
+            "frame": 7,
+            "floor_mm": -8.330721357197035e-05,
+            "load_angle_deg": 0.9074061058835323,
+            "fold_apron_min_gap_mm": 11.713581159710884,
+            "hand_height.L": -533.5404872894287,
+            "hand_height.R": -532.2803854942322,
+            "fold_front_apron_depth_mm": -281.631201505661,
+            "sole_ground_mm": -8.330721357197035e-05
+          },
+          {
+            "frame": 8,
+            "floor_mm": -6.402635222002573e-05,
+            "load_angle_deg": 1.1710127745885315,
+            "fold_apron_min_gap_mm": 11.7129385471344,
+            "hand_height.L": -527.4362564086914,
+            "hand_height.R": -524.9699950218201,
+            "fold_front_apron_depth_mm": -281.5081849694252,
+            "sole_ground_mm": -6.402635222002573e-05
+          },
+          {
+            "frame": 9,
+            "floor_mm": -4.488026661420008e-05,
+            "load_angle_deg": 1.4622982512964786,
+            "fold_apron_min_gap_mm": 11.71355415135622,
+            "hand_height.L": -514.5739316940308,
+            "hand_height.R": -510.23757457733154,
+            "fold_front_apron_depth_mm": -281.38989955186844,
+            "sole_ground_mm": -4.488026661420008e-05
+          },
+          {
+            "frame": 10,
+            "floor_mm": 1.566536411701236e-05,
+            "load_angle_deg": 1.7773486241695446,
+            "fold_apron_min_gap_mm": 11.715516448020935,
+            "hand_height.L": -490.38493633270264,
+            "hand_height.R": -483.46781730651855,
+            "fold_front_apron_depth_mm": -281.2776416540146,
+            "sole_ground_mm": 1.566536411701236e-05
+          },
+          {
+            "frame": 11,
+            "floor_mm": 6.130477459009853e-06,
+            "load_angle_deg": 2.1136876294684823,
+            "fold_apron_min_gap_mm": 11.718924157321453,
+            "hand_height.L": -449.80549812316895,
+            "hand_height.R": -439.70227241516113,
+            "fold_front_apron_depth_mm": -281.1727151274681,
+            "sole_ground_mm": 6.130477459009853e-06
+          },
+          {
+            "frame": 12,
+            "floor_mm": -5.9603337376756826e-05,
+            "load_angle_deg": 2.4689599191466955,
+            "fold_apron_min_gap_mm": 11.723924428224564,
+            "hand_height.L": -388.97252082824707,
+            "hand_height.R": -375.37944316864014,
+            "fold_front_apron_depth_mm": -281.07649087905884,
+            "sole_ground_mm": -5.9603337376756826e-05
+          },
+          {
+            "frame": 13,
+            "floor_mm": -7.352204534072371e-05,
+            "load_angle_deg": 2.8388212794486445,
+            "fold_apron_min_gap_mm": 11.730645783245564,
+            "hand_height.L": -307.3843717575073,
+            "hand_height.R": -290.48407077789307,
+            "fold_front_apron_depth_mm": -280.99047392606735,
+            "sole_ground_mm": -7.352204534072371e-05
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.0001130788120917714,
+            "load_angle_deg": 3.219465374015928,
+            "fold_apron_min_gap_mm": 11.739052832126617,
+            "hand_height.L": -209.50424671173096,
+            "hand_height.R": -190.04583358764648,
+            "fold_front_apron_depth_mm": -280.9162139892578,
+            "sole_ground_mm": -0.0001130788120917714
+          },
+          {
+            "frame": 15,
+            "floor_mm": -9.923175525727856e-05,
+            "load_angle_deg": 3.607918509238652,
+            "fold_apron_min_gap_mm": 11.749206110835075,
+            "hand_height.L": -104.57313060760498,
+            "hand_height.R": -83.76932144165039,
+            "fold_front_apron_depth_mm": -280.8554172515869,
+            "sole_ground_mm": -9.923175525727856e-05
+          },
+          {
+            "frame": 16,
+            "floor_mm": -3.626468014772399e-05,
+            "load_angle_deg": 3.999955572784928,
+            "fold_apron_min_gap_mm": 11.76109816879034,
+            "hand_height.L": -4.180312156677246,
+            "hand_height.R": 16.572237014770508,
+            "fold_front_apron_depth_mm": -280.8097377419472,
+            "sole_ground_mm": -3.626468014772399e-05
+          },
+          {
+            "frame": 17,
+            "floor_mm": -7.505494181714312e-05,
+            "load_angle_deg": 4.391770228296355,
+            "fold_apron_min_gap_mm": 11.774660088121891,
+            "hand_height.L": 81.45225048065186,
+            "hand_height.R": 100.92580318450928,
+            "fold_front_apron_depth_mm": -280.78076243400574,
+            "sole_ground_mm": -7.505494181714312e-05
+          },
+          {
+            "frame": 18,
+            "floor_mm": -3.754252020371496e-05,
+            "load_angle_deg": 4.780310234987585,
+            "fold_apron_min_gap_mm": 11.789792217314243,
+            "hand_height.L": 146.52526378631592,
+            "hand_height.R": 163.94054889678955,
+            "fold_front_apron_depth_mm": -280.7699367403984,
+            "sole_ground_mm": -3.754252020371496e-05
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.00012881992006441578,
+            "load_angle_deg": 5.160859774123546,
+            "fold_apron_min_gap_mm": 11.80640421807766,
+            "hand_height.L": 190.5273199081421,
+            "hand_height.R": 205.65533638000488,
+            "fold_front_apron_depth_mm": -280.7786539196968,
+            "sole_ground_mm": -0.00012881992006441578
+          },
+          {
+            "frame": 20,
+            "floor_mm": -2.625517936394317e-05,
+            "load_angle_deg": 5.5306829280548255,
+            "fold_apron_min_gap_mm": 11.82425394654274,
+            "hand_height.L": 216.82989597320557,
+            "hand_height.R": 229.91347312927246,
+            "fold_front_apron_depth_mm": -280.8077409863472,
+            "sole_ground_mm": -2.625517936394317e-05
+          },
+          {
+            "frame": 21,
+            "floor_mm": -2.485862182766141e-05,
+            "load_angle_deg": 5.885419474770016,
+            "fold_apron_min_gap_mm": 11.843124404549599,
+            "hand_height.L": 230.16130924224854,
+            "hand_height.R": 241.7306900024414,
+            "fold_front_apron_depth_mm": -280.8578312397003,
+            "sole_ground_mm": -2.485862182766141e-05
+          },
+          {
+            "frame": 22,
+            "floor_mm": -4.0451197946822504e-05,
+            "load_angle_deg": 6.22224000840544,
+            "fold_apron_min_gap_mm": 11.862736195325851,
+            "hand_height.L": 234.47883129119873,
+            "hand_height.R": 245.12839317321777,
+            "fold_front_apron_depth_mm": -280.9287905693054,
+            "sole_ground_mm": -4.0451197946822504e-05
+          },
+          {
+            "frame": 23,
+            "floor_mm": -7.566575277451193e-05,
+            "load_angle_deg": 6.537565936722833,
+            "fold_apron_min_gap_mm": 11.882795952260494,
+            "hand_height.L": 236.23979091644287,
+            "hand_height.R": 246.09708786010742,
+            "fold_front_apron_depth_mm": -281.0200974345207,
+            "sole_ground_mm": -7.566575277451193e-05
+          },
+          {
+            "frame": 24,
+            "floor_mm": -4.776890705215919e-05,
+            "load_angle_deg": 6.828411613281255,
+            "fold_apron_min_gap_mm": 11.902927421033382,
+            "hand_height.L": 237.97869682312012,
+            "hand_height.R": 246.9571828842163,
+            "fold_front_apron_depth_mm": -281.1305969953537,
+            "sole_ground_mm": -4.776890705215919e-05
+          },
+          {
+            "frame": 25,
+            "floor_mm": 6.230379767657723e-06,
+            "load_angle_deg": 7.0918246888119665,
+            "fold_apron_min_gap_mm": 11.92278228700161,
+            "hand_height.L": 239.68040943145752,
+            "hand_height.R": 247.7024793624878,
+            "fold_front_apron_depth_mm": -281.2585085630417,
+            "sole_ground_mm": 6.230379767657723e-06
+          },
+          {
+            "frame": 26,
+            "floor_mm": -1.170266727967828e-05,
+            "load_angle_deg": 7.325844899023175,
+            "fold_apron_min_gap_mm": 11.941991746425629,
+            "hand_height.L": 241.32966995239258,
+            "hand_height.R": 248.32797050476074,
+            "fold_front_apron_depth_mm": -281.40169382095337,
+            "sole_ground_mm": -1.170266727967828e-05
+          },
+          {
+            "frame": 27,
+            "floor_mm": -6.346772352117114e-05,
+            "load_angle_deg": 7.527695772017269,
+            "fold_apron_min_gap_mm": 11.960159055888653,
+            "hand_height.L": 242.91276931762695,
+            "hand_height.R": 248.82924556732178,
+            "fold_front_apron_depth_mm": -281.5576195716858,
+            "sole_ground_mm": -6.346772352117114e-05
+          },
+          {
+            "frame": 28,
+            "floor_mm": -8.91489264631673e-05,
+            "load_angle_deg": 7.695530595397408,
+            "fold_apron_min_gap_mm": 11.976933106780052,
+            "hand_height.L": 244.41611766815186,
+            "hand_height.R": 249.20332431793213,
+            "fold_front_apron_depth_mm": -281.7235141992569,
+            "sole_ground_mm": -8.91489264631673e-05
+          },
+          {
+            "frame": 29,
+            "floor_mm": -4.5455237795977155e-05,
+            "load_angle_deg": 7.82773232187759,
+            "fold_apron_min_gap_mm": 11.99207454919815,
+            "hand_height.L": 245.8282709121704,
+            "hand_height.R": 249.44889545440674,
+            "fold_front_apron_depth_mm": -281.8964645266533,
+            "sole_ground_mm": -4.5455237795977155e-05
+          },
+          {
+            "frame": 30,
+            "floor_mm": -3.7802010410814546e-05,
+            "load_angle_deg": 7.923115059863171,
+            "fold_apron_min_gap_mm": 12.005218304693699,
+            "hand_height.L": 247.13778495788574,
+            "hand_height.R": 249.56464767456055,
+            "fold_front_apron_depth_mm": -282.07362443208694,
+            "sole_ground_mm": -3.7802010410814546e-05
+          },
+          {
+            "frame": 31,
+            "floor_mm": -5.9196509027970023e-05,
+            "load_angle_deg": 7.98064318192125,
+            "fold_apron_min_gap_mm": 12.016170658171177,
+            "hand_height.L": 248.3346462249756,
+            "hand_height.R": 249.5511770248413,
+            "fold_front_apron_depth_mm": -282.2522446513176,
+            "sole_ground_mm": -5.9196509027970023e-05
+          },
+          {
+            "frame": 32,
+            "floor_mm": -4.420201094035292e-05,
+            "load_angle_deg": 7.999955541799461,
+            "fold_apron_min_gap_mm": 12.02478539198637,
+            "hand_height.L": 249.40943717956543,
+            "hand_height.R": 249.40943717956543,
+            "fold_front_apron_depth_mm": -282.42967277765274,
+            "sole_ground_mm": -4.420201094035292e-05
+          },
+          {
+            "frame": 33,
+            "floor_mm": -3.5780658436124213e-06,
+            "load_angle_deg": 7.98064318192125,
+            "fold_apron_min_gap_mm": 12.03098800033331,
+            "hand_height.L": 250.35512447357178,
+            "hand_height.R": 249.14193153381348,
+            "fold_front_apron_depth_mm": -282.60350227355957,
+            "sole_ground_mm": -3.5780658436124213e-06
+          },
+          {
+            "frame": 34,
+            "floor_mm": -3.0655144200864015e-05,
+            "load_angle_deg": 7.923115059863171,
+            "fold_apron_min_gap_mm": 12.034586630761623,
+            "hand_height.L": 251.16419792175293,
+            "hand_height.R": 248.7509250640869,
+            "fold_front_apron_depth_mm": -282.771535217762,
+            "sole_ground_mm": -3.0655144200864015e-05
+          },
+          {
+            "frame": 35,
+            "floor_mm": -8.145494234668149e-05,
+            "load_angle_deg": 7.82773232187759,
+            "fold_apron_min_gap_mm": 12.035677209496498,
+            "hand_height.L": 251.8303394317627,
+            "hand_height.R": 248.24047088623047,
+            "fold_front_apron_depth_mm": -282.93194621801376,
+            "sole_ground_mm": -8.145494234668149e-05
+          },
+          {
+            "frame": 36,
+            "floor_mm": -2.063131887553027e-05,
+            "load_angle_deg": 7.6953273972696,
+            "fold_apron_min_gap_mm": 12.034361250698566,
+            "hand_height.L": 252.3491382598877,
+            "hand_height.R": 247.61486053466797,
+            "fold_front_apron_depth_mm": -283.0829620361328,
+            "sole_ground_mm": -2.063131887553027e-05
+          },
+          {
+            "frame": 37,
+            "floor_mm": -4.599317549036641e-05,
+            "load_angle_deg": 7.527695772017269,
+            "fold_apron_min_gap_mm": 12.030658312141895,
+            "hand_height.L": 252.7158260345459,
+            "hand_height.R": 246.87933921813965,
+            "fold_front_apron_depth_mm": -283.2232639193535,
+            "sole_ground_mm": -4.599317549036641e-05
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.00019298127540423593,
+            "load_angle_deg": 7.325844899023175,
+            "fold_apron_min_gap_mm": 12.024828232824802,
+            "hand_height.L": 252.9275417327881,
+            "hand_height.R": 246.0395097732544,
+            "fold_front_apron_depth_mm": -283.3516150712967,
+            "sole_ground_mm": -0.00019298127540423593
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.00013588481806436903,
+            "load_angle_deg": 7.0918246888119665,
+            "fold_apron_min_gap_mm": 12.016917578876019,
+            "hand_height.L": 252.98190116882324,
+            "hand_height.R": 245.10228633880615,
+            "fold_front_apron_depth_mm": -283.46727788448334,
+            "sole_ground_mm": -0.00013588481806436903
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.00018883656593970954,
+            "load_angle_deg": 6.828411613281255,
+            "fold_apron_min_gap_mm": 12.007292360067368,
+            "hand_height.L": 252.8775930404663,
+            "hand_height.R": 244.07482147216797,
+            "fold_front_apron_depth_mm": -283.56949239969254,
+            "sole_ground_mm": -0.00018883656593970954
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.0001813208143630618,
+            "load_angle_deg": 6.537565936722833,
+            "fold_apron_min_gap_mm": 11.996127665042877,
+            "hand_height.L": 252.61473655700684,
+            "hand_height.R": 242.96557903289795,
+            "fold_front_apron_depth_mm": -283.6579233407974,
+            "sole_ground_mm": -0.0001813208143630618
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.00014030806028131337,
+            "load_angle_deg": 6.22224000840544,
+            "fold_apron_min_gap_mm": 11.983735486865044,
+            "hand_height.L": 252.19428539276123,
+            "hand_height.R": 241.7830228805542,
+            "fold_front_apron_depth_mm": -283.7321236729622,
+            "sole_ground_mm": -0.00014030806028131337
+          },
+          {
+            "frame": 43,
+            "floor_mm": -2.7431923399490188e-05,
+            "load_angle_deg": 5.885419474770016,
+            "fold_apron_min_gap_mm": 11.970332823693752,
+            "hand_height.L": 249.5553493499756,
+            "hand_height.R": 238.24632167816162,
+            "fold_front_apron_depth_mm": -283.7922275066376,
+            "sole_ground_mm": -2.7431923399490188e-05
+          },
+          {
+            "frame": 44,
+            "floor_mm": -4.3233541191511904e-05,
+            "load_angle_deg": 5.5306829280548255,
+            "fold_apron_min_gap_mm": 11.956187896430492,
+            "hand_height.L": 239.28749561309814,
+            "hand_height.R": 226.46021842956543,
+            "fold_front_apron_depth_mm": -283.83819013834,
+            "sole_ground_mm": -4.3233541191511904e-05
+          },
+          {
+            "frame": 45,
+            "floor_mm": -4.1781618165259715e-06,
+            "load_angle_deg": 5.160859774123546,
+            "fold_apron_min_gap_mm": 11.941598728299141,
+            "hand_height.L": 217.3537015914917,
+            "hand_height.R": 202.44193077087402,
+            "fold_front_apron_depth_mm": -283.87024253606796,
+            "sole_ground_mm": -4.1781618165259715e-06
+          },
+          {
+            "frame": 46,
+            "floor_mm": -8.187129196812748e-05,
+            "load_angle_deg": 4.780310234987585,
+            "fold_apron_min_gap_mm": 11.926785111427307,
+            "hand_height.L": 178.49254608154297,
+            "hand_height.R": 161.20433807373047,
+            "fold_front_apron_depth_mm": -283.88871997594833,
+            "sole_ground_mm": -8.187129196812748e-05
+          },
+          {
+            "frame": 47,
+            "floor_mm": -5.403279601523536e-05,
+            "load_angle_deg": 4.391770228296355,
+            "fold_apron_min_gap_mm": 11.912012472748756,
+            "hand_height.L": 118.39413642883301,
+            "hand_height.R": 98.90258312225342,
+            "fold_front_apron_depth_mm": -283.8940620422363,
+            "sole_ground_mm": -5.403279601523536e-05
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.00011426558899074735,
+            "load_angle_deg": 3.999955572784928,
+            "fold_apron_min_gap_mm": 11.897399090230465,
+            "hand_height.L": 36.41247749328613,
+            "hand_height.R": 15.445709228515625,
+            "fold_front_apron_depth_mm": -283.8866785168648,
+            "sole_ground_mm": -0.00011426558899074735
+          },
+          {
+            "frame": 49,
+            "floor_mm": -7.210573471638781e-05,
+            "load_angle_deg": 3.607918509238652,
+            "fold_apron_min_gap_mm": 11.883200146257877,
+            "hand_height.L": -62.67368793487549,
+            "hand_height.R": -83.91904830932617,
+            "fold_front_apron_depth_mm": -283.8672548532486,
+            "sole_ground_mm": -7.210573471638781e-05
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.00014859074326523114,
+            "load_angle_deg": 3.219465374015928,
+            "fold_apron_min_gap_mm": 11.869439855217934,
+            "hand_height.L": -169.15059089660645,
+            "hand_height.R": -189.27454948425293,
+            "fold_front_apron_depth_mm": -283.8362529873848,
+            "sole_ground_mm": -0.00014859074326523114
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.00010923980653387844,
+            "load_angle_deg": 2.8388212794486445,
+            "fold_apron_min_gap_mm": 11.85631100088358,
+            "hand_height.L": -271.2205648422241,
+            "hand_height.R": -288.97035121917725,
+            "fold_front_apron_depth_mm": -283.7943658232689,
+            "sole_ground_mm": -0.00010923980653387844
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.00012891521805613593,
+            "load_angle_deg": 2.4689599191466955,
+            "fold_apron_min_gap_mm": 11.84382475912571,
+            "hand_height.L": -358.81590843200684,
+            "hand_height.R": -373.3748197555542,
+            "fold_front_apron_depth_mm": -283.742219209671,
+            "sole_ground_mm": -0.00012891521805613593
+          },
+          {
+            "frame": 53,
+            "floor_mm": 2.1166357555557624e-05,
+            "load_angle_deg": 2.1136876294684823,
+            "fold_apron_min_gap_mm": 11.832076124846935,
+            "hand_height.L": -426.3573884963989,
+            "hand_height.R": -437.4645948410034,
+            "fold_front_apron_depth_mm": -283.68040174245834,
+            "sole_ground_mm": 2.1166357555557624e-05
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.00013424829603536637,
+            "load_angle_deg": 1.7773486241695446,
+            "fold_apron_min_gap_mm": 11.821039952337742,
+            "hand_height.L": -473.3198285102844,
+            "hand_height.R": -481.20683431625366,
+            "fold_front_apron_depth_mm": -283.6095914244652,
+            "sole_ground_mm": -0.00013424829603536637
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.00010427200436424755,
+            "load_angle_deg": 1.4622982512964786,
+            "fold_apron_min_gap_mm": 11.81066781282425,
+            "hand_height.L": -502.87508964538574,
+            "hand_height.R": -508.0927610397339,
+            "fold_front_apron_depth_mm": -283.53045880794525,
+            "sole_ground_mm": -0.00010427200436424755
+          },
+          {
+            "frame": 56,
+            "floor_mm": -7.568678483949043e-05,
+            "load_angle_deg": 1.1710127745885315,
+            "fold_apron_min_gap_mm": 11.80101465433836,
+            "hand_height.L": -519.7914242744446,
+            "hand_height.R": -523.0156183242798,
+            "fold_front_apron_depth_mm": -283.44353288412094,
+            "sole_ground_mm": -7.568678483949043e-05
+          },
+          {
+            "frame": 57,
+            "floor_mm": -8.19096328541491e-05,
+            "load_angle_deg": 0.9074061058835323,
+            "fold_apron_min_gap_mm": 11.791981756687164,
+            "hand_height.L": -528.6660194396973,
+            "hand_height.R": -530.5450558662415,
+            "fold_front_apron_depth_mm": -283.34952145814896,
+            "sole_ground_mm": -8.19096328541491e-05
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.00011380191722309974,
+            "load_angle_deg": 0.6737632102631145,
+            "fold_apron_min_gap_mm": 11.78343128412962,
+            "hand_height.L": -532.9846143722534,
+            "hand_height.R": -534.0474247932434,
+            "fold_front_apron_depth_mm": -283.2489535212517,
+            "sole_ground_mm": -0.00011380191722309974
+          },
+          {
+            "frame": 59,
+            "floor_mm": 4.9437005600339035e-06,
+            "load_angle_deg": 0.47146794808614617,
+            "fold_apron_min_gap_mm": 11.775408871471882,
+            "hand_height.L": -534.9441766738892,
+            "hand_height.R": -535.5650186538696,
+            "fold_front_apron_depth_mm": -283.14249962568283,
+            "sole_ground_mm": 4.9437005600339035e-06
+          },
+          {
+            "frame": 60,
+            "floor_mm": -8.446326660305203e-05,
+            "load_angle_deg": 0.3039021701262829,
+            "fold_apron_min_gap_mm": 11.767862364649773,
+            "hand_height.L": -535.7352495193481,
+            "hand_height.R": -536.1379981040955,
+            "fold_front_apron_depth_mm": -283.0306440591812,
+            "sole_ground_mm": -8.446326660305203e-05
+          },
+          {
+            "frame": 61,
+            "floor_mm": -3.6645360523834825e-05,
+            "load_angle_deg": 0.17245846124184028,
+            "fold_apron_min_gap_mm": 11.760716326534748,
+            "hand_height.L": -536.1796021461487,
+            "hand_height.R": -536.4416241645813,
+            "fold_front_apron_depth_mm": -282.9141169786453,
+            "sole_ground_mm": -3.6645360523834825e-05
+          },
+          {
+            "frame": 62,
+            "floor_mm": -5.340461939340457e-05,
+            "load_angle_deg": 0.07912936237050427,
+            "fold_apron_min_gap_mm": 11.753949336707592,
+            "hand_height.L": -536.5482568740845,
+            "hand_height.R": -536.6988778114319,
+            "fold_front_apron_depth_mm": -282.7933803200722,
+            "sole_ground_mm": -5.340461939340457e-05
+          },
+          {
+            "frame": 63,
+            "floor_mm": -1.8368382370681502e-05,
+            "load_angle_deg": 0.0,
+            "fold_apron_min_gap_mm": 11.74754835665226,
+            "hand_height.L": -536.8437767028809,
+            "hand_height.R": -536.9086265563965,
+            "fold_front_apron_depth_mm": -282.66918659210205,
+            "sole_ground_mm": -1.8368382370681502e-05
+          },
+          {
+            "frame": 64,
+            "floor_mm": -2.3008936977930716e-05,
+            "load_angle_deg": 0.0,
+            "fold_apron_min_gap_mm": 11.74145843833685,
+            "hand_height.L": -537.0697975158691,
+            "hand_height.R": -537.0696783065796,
+            "fold_front_apron_depth_mm": -282.54207223653793,
+            "sole_ground_mm": -2.3008936977930716e-05
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "White-tipped tail/Striped apron and tail opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped tail/Clove skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Open cherry fold/Striped apron and tail opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped tail/shoe and sole": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00024,
+            2e-05
+          ],
+          "load_angle_deg": [
+            0.0,
+            0.0
+          ],
+          "fold_apron_min_gap_mm": [
+            11.67488,
+            11.79723
+          ],
+          "hand_height.L": [
+            -538.67042,
+            -534.7327
+          ],
+          "hand_height.R": [
+            -538.91015,
+            -536.00395
+          ],
+          "fold_front_apron_depth_mm": [
+            -283.54602,
+            -280.84545
+          ],
+          "sole_ground_mm": [
+            -0.00024,
+            2e-05
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "White-tipped tail/Striped apron and tail opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped tail/Clove skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Open cherry fold/Striped apron and tail opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped tail/shoe and sole": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00057,
+            9.16303
+          ],
+          "load_angle_deg": [
+            0.0,
+            0.0
+          ],
+          "fold_apron_min_gap_mm": [
+            12.51796,
+            12.87055
+          ],
+          "hand_height.L": [
+            -497.1692,
+            -403.69654
+          ],
+          "hand_height.R": [
+            -497.55007,
+            -397.83585
+          ],
+          "fold_front_apron_depth_mm": [
+            -299.08548,
+            -294.07838
+          ],
+          "sole_ground_mm": [
+            -0.00057,
+            9.16303
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "White-tipped tail/Striped apron and tail opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped tail/Clove skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Open cherry fold/Striped apron and tail opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped tail/shoe and sole": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00029,
+            1e-05
+          ],
+          "load_angle_deg": [
+            0.0,
+            0.0
+          ],
+          "fold_apron_min_gap_mm": [
+            11.74146,
+            12.32284
+          ],
+          "hand_height.L": [
+            -538.66726,
+            -534.74021
+          ],
+          "hand_height.R": [
+            -538.90938,
+            -536.00425
+          ],
+          "fold_front_apron_depth_mm": [
+            -291.72318,
+            -282.54205
+          ],
+          "sole_ground_mm": [
+            -0.00029,
+            1e-05
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "White-tipped tail/Striped apron and tail opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped tail/Clove skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Open cherry fold/Striped apron and tail opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped tail/shoe and sole": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00027,
+            5e-05
+          ],
+          "load_angle_deg": [
+            0.0,
+            0.0
+          ],
+          "fold_apron_min_gap_mm": [
+            12.04731,
+            12.54412
+          ],
+          "hand_height.L": [
+            -513.3034,
+            -476.48031
+          ],
+          "hand_height.R": [
+            -513.42553,
+            -472.27204
+          ],
+          "fold_front_apron_depth_mm": [
+            -294.98416,
+            -286.96001
+          ],
+          "sole_ground_mm": [
+            -0.00027,
+            5e-05
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; load articulation, fold/apron gap, hand height, and sole ground contact; not a live solver"
+  },
+  "40m": {
+    "sha256": "8eb9318208c3f081fba210143a00c628ec3ec73ea231c1f49d5c30f8800c3726",
+    "triangles_by_section": {
+      "shoe and sole": 227,
+      "Open cherry fold": 320,
+      "Striped apron and tail opening": 589,
+      "White-tipped tail": 284,
+      "Clove skirt": 360
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_731_pick": {
+        "frames": 65,
+        "contact": {
+          "White-tipped tail/Striped apron and tail opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped tail/Clove skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Open cherry fold/Striped apron and tail opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped tail/shoe and sole": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -1.99826,
+            -1.99801
+          ],
+          "load_angle_deg": [
+            0.0,
+            7.99996
+          ],
+          "fold_apron_min_gap_mm": [
+            13.53556,
+            13.99445
+          ],
+          "hand_height.L": [
+            -537.37003,
+            252.9819
+          ],
+          "hand_height.R": [
+            -537.23884,
+            249.56465
+          ],
+          "fold_front_apron_depth_mm": [
+            -283.60169,
+            -280.39462
+          ],
+          "sole_ground_mm": [
+            -1.99826,
+            -1.99801
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -1.9980552606284618,
+            "load_angle_deg": 0.0,
+            "fold_apron_min_gap_mm": 13.639855198562145,
+            "hand_height.L": -537.0696187019348,
+            "hand_height.R": -537.0694994926453,
+            "fold_front_apron_depth_mm": -282.2418138384819,
+            "sole_ground_mm": -1.9980552606284618
+          },
+          {
+            "frame": 1,
+            "floor_mm": -1.9981677178293467,
+            "load_angle_deg": 0.0,
+            "fold_apron_min_gap_mm": 13.626066967844963,
+            "hand_height.L": -537.2298955917358,
+            "hand_height.R": -537.1797680854797,
+            "fold_front_apron_depth_mm": -282.108336687088,
+            "sole_ground_mm": -1.9981677178293467
+          },
+          {
+            "frame": 2,
+            "floor_mm": -1.9980550277978182,
+            "load_angle_deg": 0.07912936237050427,
+            "fold_apron_min_gap_mm": 13.612710870802402,
+            "hand_height.L": -537.3286604881287,
+            "hand_height.R": -537.2369885444641,
+            "fold_front_apron_depth_mm": -281.97309374809265,
+            "sole_ground_mm": -1.9980550277978182
+          },
+          {
+            "frame": 3,
+            "floor_mm": -1.9980561919510365,
+            "load_angle_deg": 0.17245846124184028,
+            "fold_apron_min_gap_mm": 13.599935919046402,
+            "hand_height.L": -537.3700261116028,
+            "hand_height.R": -537.2388362884521,
+            "fold_front_apron_depth_mm": -281.8368077278137,
+            "sole_ground_mm": -1.9980561919510365
+          },
+          {
+            "frame": 4,
+            "floor_mm": -1.998113701120019,
+            "load_angle_deg": 0.3039021701262829,
+            "fold_apron_min_gap_mm": 13.58779240399599,
+            "hand_height.L": -537.3582243919373,
+            "hand_height.R": -537.182629108429,
+            "fold_front_apron_depth_mm": -281.7003056406975,
+            "sole_ground_mm": -1.998113701120019
+          },
+          {
+            "frame": 5,
+            "floor_mm": -1.9980808719992638,
+            "load_angle_deg": 0.47146794808614617,
+            "fold_apron_min_gap_mm": 13.576535508036613,
+            "hand_height.L": -537.120521068573,
+            "hand_height.R": -536.8446111679077,
+            "fold_front_apron_depth_mm": -281.5644294023514,
+            "sole_ground_mm": -1.9980808719992638
+          },
+          {
+            "frame": 6,
+            "floor_mm": -1.9981216173619032,
+            "load_angle_deg": 0.6737632102631145,
+            "fold_apron_min_gap_mm": 13.566248118877411,
+            "hand_height.L": -536.1411571502686,
+            "hand_height.R": -535.5561971664429,
+            "fold_front_apron_depth_mm": -281.4302518963814,
+            "sole_ground_mm": -1.9981216173619032
+          },
+          {
+            "frame": 7,
+            "floor_mm": -1.9981213845312595,
+            "load_angle_deg": 0.9074061058835323,
+            "fold_apron_min_gap_mm": 13.557115569710732,
+            "hand_height.L": -533.5402488708496,
+            "hand_height.R": -532.2802662849426,
+            "fold_front_apron_depth_mm": -281.2986150383949,
+            "sole_ground_mm": -1.9981213845312595
+          },
+          {
+            "frame": 8,
+            "floor_mm": -1.9980787765234709,
+            "load_angle_deg": 1.1716809591884292,
+            "fold_apron_min_gap_mm": 13.549378141760826,
+            "hand_height.L": -527.4361371994019,
+            "hand_height.R": -524.9698758125305,
+            "fold_front_apron_depth_mm": -281.17068856954575,
+            "sole_ground_mm": -1.9980787765234709
+          },
+          {
+            "frame": 9,
+            "floor_mm": -1.9980869255959988,
+            "load_angle_deg": 1.4622982512964786,
+            "fold_apron_min_gap_mm": 13.543124310672283,
+            "hand_height.L": -514.5738124847412,
+            "hand_height.R": -510.23733615875244,
+            "fold_front_apron_depth_mm": -281.04761242866516,
+            "sole_ground_mm": -1.9980869255959988
+          },
+          {
+            "frame": 10,
+            "floor_mm": -1.9980608485639095,
+            "load_angle_deg": 1.777788957927599,
+            "fold_apron_min_gap_mm": 13.538639061152935,
+            "hand_height.L": -490.384578704834,
+            "hand_height.R": -483.4677577018738,
+            "fold_front_apron_depth_mm": -280.93064576387405,
+            "sole_ground_mm": -1.9980608485639095
+          },
+          {
+            "frame": 11,
+            "floor_mm": -1.9981577061116695,
+            "load_angle_deg": 2.114428278106606,
+            "fold_apron_min_gap_mm": 13.53603694587946,
+            "hand_height.L": -449.8051404953003,
+            "hand_height.R": -439.7021532058716,
+            "fold_front_apron_depth_mm": -280.82113713026047,
+            "sole_ground_mm": -1.9981577061116695
+          },
+          {
+            "frame": 12,
+            "floor_mm": -1.998160732910037,
+            "load_angle_deg": 2.4689599191466955,
+            "fold_apron_min_gap_mm": 13.53556104004383,
+            "hand_height.L": -388.97228240966797,
+            "hand_height.R": -375.37920475006104,
+            "fold_front_apron_depth_mm": -280.7205766439438,
+            "sole_ground_mm": -1.998160732910037
+          },
+          {
+            "frame": 13,
+            "floor_mm": -1.9981199875473976,
+            "load_angle_deg": 2.8385455105609054,
+            "fold_apron_min_gap_mm": 13.537334278225899,
+            "hand_height.L": -307.3842525482178,
+            "hand_height.R": -290.48407077789307,
+            "fold_front_apron_depth_mm": -280.6304916739464,
+            "sole_ground_mm": -1.9981199875473976
+          },
+          {
+            "frame": 14,
+            "floor_mm": -1.9981791265308857,
+            "load_angle_deg": 3.219465374015928,
+            "fold_apron_min_gap_mm": 13.54154385626316,
+            "hand_height.L": -209.50424671173096,
+            "hand_height.R": -190.04583358764648,
+            "fold_front_apron_depth_mm": -280.5524468421936,
+            "sole_ground_mm": -1.9981791265308857
+          },
+          {
+            "frame": 15,
+            "floor_mm": -1.9981756340712309,
+            "load_angle_deg": 3.607918509238652,
+            "fold_apron_min_gap_mm": 13.548312708735466,
+            "hand_height.L": -104.57301139831543,
+            "hand_height.R": -83.76920223236084,
+            "fold_front_apron_depth_mm": -280.48813343048096,
+            "sole_ground_mm": -1.9981756340712309
+          },
+          {
+            "frame": 16,
+            "floor_mm": -1.9980971701443195,
+            "load_angle_deg": 3.999760058619936,
+            "fold_apron_min_gap_mm": 13.557745143771172,
+            "hand_height.L": -4.180431365966797,
+            "hand_height.R": 16.572237014770508,
+            "fold_front_apron_depth_mm": -280.4393917322159,
+            "sole_ground_mm": -1.9980971701443195
+          },
+          {
+            "frame": 17,
+            "floor_mm": -1.9981153309345245,
+            "load_angle_deg": 4.391948666988422,
+            "fold_apron_min_gap_mm": 13.569903559982777,
+            "hand_height.L": 81.4521312713623,
+            "hand_height.R": 100.92556476593018,
+            "fold_front_apron_depth_mm": -280.40768951177597,
+            "sole_ground_mm": -1.9981153309345245
+          },
+          {
+            "frame": 18,
+            "floor_mm": -1.998086692765355,
+            "load_angle_deg": 4.780310234987585,
+            "fold_apron_min_gap_mm": 13.584829866886139,
+            "hand_height.L": 146.52526378631592,
+            "hand_height.R": 163.94054889678955,
+            "fold_front_apron_depth_mm": -280.39462119340897,
+            "sole_ground_mm": -1.998086692765355
+          },
+          {
+            "frame": 19,
+            "floor_mm": -1.9981472287327051,
+            "load_angle_deg": 5.161011745832579,
+            "fold_apron_min_gap_mm": 13.602469116449356,
+            "hand_height.L": 190.52743911743164,
+            "hand_height.R": 205.65521717071533,
+            "fold_front_apron_depth_mm": -280.40143102407455,
+            "sole_ground_mm": -1.9981472287327051
+          },
+          {
+            "frame": 20,
+            "floor_mm": -1.9980799406766891,
+            "load_angle_deg": 5.5306829280548255,
+            "fold_apron_min_gap_mm": 13.622710481286049,
+            "hand_height.L": 216.83001518249512,
+            "hand_height.R": 229.913592338562,
+            "fold_front_apron_depth_mm": -280.4291322827339,
+            "sole_ground_mm": -1.9980799406766891
+          },
+          {
+            "frame": 21,
+            "floor_mm": -1.9980892539024353,
+            "load_angle_deg": 5.8856854252608235,
+            "fold_apron_min_gap_mm": 13.64540122449398,
+            "hand_height.L": 230.1616668701172,
+            "hand_height.R": 241.7309284210205,
+            "fold_front_apron_depth_mm": -280.47826141119003,
+            "sole_ground_mm": -1.9980892539024353
+          },
+          {
+            "frame": 22,
+            "floor_mm": -1.9980431534349918,
+            "load_angle_deg": 6.222365513131439,
+            "fold_apron_min_gap_mm": 13.670198619365692,
+            "hand_height.L": 234.47895050048828,
+            "hand_height.R": 245.12839317321777,
+            "fold_front_apron_depth_mm": -280.5488258600235,
+            "sole_ground_mm": -1.9980431534349918
+          },
+          {
+            "frame": 23,
+            "floor_mm": -1.9980741199105978,
+            "load_angle_deg": 6.537565936722833,
+            "fold_apron_min_gap_mm": 13.696794398128986,
+            "hand_height.L": 236.23991012573242,
+            "hand_height.R": 246.09732627868652,
+            "fold_front_apron_depth_mm": -280.6401401758194,
+            "sole_ground_mm": -1.9980741199105978
+          },
+          {
+            "frame": 24,
+            "floor_mm": -1.9981230143457651,
+            "load_angle_deg": 6.828411613281255,
+            "fold_apron_min_gap_mm": 13.724816963076591,
+            "hand_height.L": 237.97869682312012,
+            "hand_height.R": 246.9571828842163,
+            "fold_front_apron_depth_mm": -280.75119107961655,
+            "sole_ground_mm": -1.9981230143457651
+          },
+          {
+            "frame": 25,
+            "floor_mm": -1.9980587530881166,
+            "load_angle_deg": 7.092155952986713,
+            "fold_apron_min_gap_mm": 13.753672130405903,
+            "hand_height.L": 239.68052864074707,
+            "hand_height.R": 247.7024793624878,
+            "fold_front_apron_depth_mm": -280.8801457285881,
+            "sole_ground_mm": -1.9980587530881166
+          },
+          {
+            "frame": 26,
+            "floor_mm": -1.998021500185132,
+            "load_angle_deg": 7.325951620728956,
+            "fold_apron_min_gap_mm": 13.782803900539875,
+            "hand_height.L": 241.32966995239258,
+            "hand_height.R": 248.3278512954712,
+            "fold_front_apron_depth_mm": -281.024806201458,
+            "sole_ground_mm": -1.998021500185132
+          },
+          {
+            "frame": 27,
+            "floor_mm": -1.9981169607490301,
+            "load_angle_deg": 7.527799932402112,
+            "fold_apron_min_gap_mm": 13.811739161610603,
+            "hand_height.L": 242.9128885269165,
+            "hand_height.R": 248.82936477661133,
+            "fold_front_apron_depth_mm": -281.1826393008232,
+            "sole_ground_mm": -1.9981169607490301
+          },
+          {
+            "frame": 28,
+            "floor_mm": -1.9981043878942728,
+            "load_angle_deg": 7.695632194461312,
+            "fold_apron_min_gap_mm": 13.83992563933134,
+            "hand_height.L": 244.4162368774414,
+            "hand_height.R": 249.20332431793213,
+            "fold_front_apron_depth_mm": -281.3508212566376,
+            "sole_ground_mm": -1.9981043878942728
+          },
+          {
+            "frame": 29,
+            "floor_mm": -1.9980594515800476,
+            "load_angle_deg": 7.82773232187759,
+            "fold_apron_min_gap_mm": 13.86682502925396,
+            "hand_height.L": 245.8282709121704,
+            "hand_height.R": 249.4487762451172,
+            "fold_front_apron_depth_mm": -281.5266326069832,
+            "sole_ground_mm": -1.9980594515800476
+          },
+          {
+            "frame": 30,
+            "floor_mm": -1.9981241784989834,
+            "load_angle_deg": 7.923214097606136,
+            "fold_apron_min_gap_mm": 13.891940005123615,
+            "hand_height.L": 247.1376657485962,
+            "hand_height.R": 249.56464767456055,
+            "fold_front_apron_depth_mm": -281.7070037126541,
+            "sole_ground_mm": -1.9981241784989834
+          },
+          {
+            "frame": 31,
+            "floor_mm": -1.9980818033218384,
+            "load_angle_deg": 7.980839549859888,
+            "fold_apron_min_gap_mm": 13.914820738136768,
+            "hand_height.L": 248.33452701568604,
+            "hand_height.R": 249.5511770248413,
+            "fold_front_apron_depth_mm": -281.88907355070114,
+            "sole_ground_mm": -1.9980818033218384
+          },
+          {
+            "frame": 32,
+            "floor_mm": -1.9981174264103174,
+            "load_angle_deg": 7.999955541799461,
+            "fold_apron_min_gap_mm": 13.935226947069168,
+            "hand_height.L": 249.40967559814453,
+            "hand_height.R": 249.40967559814453,
+            "fold_front_apron_depth_mm": -282.0703312754631,
+            "sole_ground_mm": -1.9981174264103174
+          },
+          {
+            "frame": 33,
+            "floor_mm": -1.9980273209512234,
+            "load_angle_deg": 7.980839549859888,
+            "fold_apron_min_gap_mm": 13.952773995697498,
+            "hand_height.L": 250.35512447357178,
+            "hand_height.R": 249.14193153381348,
+            "fold_front_apron_depth_mm": -282.248318195343,
+            "sole_ground_mm": -1.9980273209512234
+          },
+          {
+            "frame": 34,
+            "floor_mm": -1.9980736542493105,
+            "load_angle_deg": 7.923214097606136,
+            "fold_apron_min_gap_mm": 13.967401348054409,
+            "hand_height.L": 251.16431713104248,
+            "hand_height.R": 248.7509250640869,
+            "fold_front_apron_depth_mm": -282.42070972919464,
+            "sole_ground_mm": -1.9980736542493105
+          },
+          {
+            "frame": 35,
+            "floor_mm": -1.9981598015874624,
+            "load_angle_deg": 7.82773232187759,
+            "fold_apron_min_gap_mm": 13.978828676044941,
+            "hand_height.L": 251.83045864105225,
+            "hand_height.R": 248.24047088623047,
+            "fold_front_apron_depth_mm": -282.58565813302994,
+            "sole_ground_mm": -1.9981598015874624
+          },
+          {
+            "frame": 36,
+            "floor_mm": -1.9980135839432478,
+            "load_angle_deg": 7.695632194461312,
+            "fold_apron_min_gap_mm": 13.987140730023384,
+            "hand_height.L": 252.34925746917725,
+            "hand_height.R": 247.61486053466797,
+            "fold_front_apron_depth_mm": -282.7414199709892,
+            "sole_ground_mm": -1.9980135839432478
+          },
+          {
+            "frame": 37,
+            "floor_mm": -1.9981027580797672,
+            "load_angle_deg": 7.527799932402112,
+            "fold_apron_min_gap_mm": 13.992313295602798,
+            "hand_height.L": 252.71594524383545,
+            "hand_height.R": 246.87933921813965,
+            "fold_front_apron_depth_mm": -282.8866019845009,
+            "sole_ground_mm": -1.9981027580797672
+          },
+          {
+            "frame": 38,
+            "floor_mm": -1.998205902054906,
+            "load_angle_deg": 7.325951620728956,
+            "fold_apron_min_gap_mm": 13.994448818266392,
+            "hand_height.L": 252.92766094207764,
+            "hand_height.R": 246.0395097732544,
+            "fold_front_apron_depth_mm": -283.0198332667351,
+            "sole_ground_mm": -1.998205902054906
+          },
+          {
+            "frame": 39,
+            "floor_mm": -1.9982554949820042,
+            "load_angle_deg": 7.092155952986713,
+            "fold_apron_min_gap_mm": 13.993656262755394,
+            "hand_height.L": 252.98190116882324,
+            "hand_height.R": 245.10228633880615,
+            "fold_front_apron_depth_mm": -283.1404507160187,
+            "sole_ground_mm": -1.9982554949820042
+          },
+          {
+            "frame": 40,
+            "floor_mm": -1.9982140511274338,
+            "load_angle_deg": 6.828411613281255,
+            "fold_apron_min_gap_mm": 13.990124687552452,
+            "hand_height.L": 252.87771224975586,
+            "hand_height.R": 244.07494068145752,
+            "fold_front_apron_depth_mm": -283.24754536151886,
+            "sole_ground_mm": -1.9982140511274338
+          },
+          {
+            "frame": 41,
+            "floor_mm": -1.9982096273452044,
+            "load_angle_deg": 6.537565936722833,
+            "fold_apron_min_gap_mm": 13.984117656946182,
+            "hand_height.L": 252.6150941848755,
+            "hand_height.R": 242.9656982421875,
+            "fold_front_apron_depth_mm": -283.34076702594757,
+            "sole_ground_mm": -1.9982096273452044
+          },
+          {
+            "frame": 42,
+            "floor_mm": -1.9981344230473042,
+            "load_angle_deg": 6.222365513131439,
+            "fold_apron_min_gap_mm": 13.975840061903,
+            "hand_height.L": 252.19440460205078,
+            "hand_height.R": 241.78314208984375,
+            "fold_front_apron_depth_mm": -283.4197133779526,
+            "sole_ground_mm": -1.9981344230473042
+          },
+          {
+            "frame": 43,
+            "floor_mm": -1.9980401266366243,
+            "load_angle_deg": 5.8856854252608235,
+            "fold_apron_min_gap_mm": 13.965604826807976,
+            "hand_height.L": 249.55523014068604,
+            "hand_height.R": 238.24620246887207,
+            "fold_front_apron_depth_mm": -283.4842652082443,
+            "sole_ground_mm": -1.9980401266366243
+          },
+          {
+            "frame": 44,
+            "floor_mm": -1.9980473443865776,
+            "load_angle_deg": 5.5306829280548255,
+            "fold_apron_min_gap_mm": 13.953668996691704,
+            "hand_height.L": 239.2873764038086,
+            "hand_height.R": 226.46033763885498,
+            "fold_front_apron_depth_mm": -283.5345044732094,
+            "sole_ground_mm": -1.9980473443865776
+          },
+          {
+            "frame": 45,
+            "floor_mm": -1.9980526994913816,
+            "load_angle_deg": 5.161011745832579,
+            "fold_apron_min_gap_mm": 13.940304517745972,
+            "hand_height.L": 217.35382080078125,
+            "hand_height.R": 202.44193077087402,
+            "fold_front_apron_depth_mm": -283.57065469026566,
+            "sole_ground_mm": -1.9980526994913816
+          },
+          {
+            "frame": 46,
+            "floor_mm": -1.998074585571885,
+            "load_angle_deg": 4.780310234987585,
+            "fold_apron_min_gap_mm": 13.925747014582157,
+            "hand_height.L": 178.49278450012207,
+            "hand_height.R": 161.20433807373047,
+            "fold_front_apron_depth_mm": -283.5928872227669,
+            "sole_ground_mm": -1.998074585571885
+          },
+          {
+            "frame": 47,
+            "floor_mm": -1.9980231299996376,
+            "load_angle_deg": 4.391948666988422,
+            "fold_apron_min_gap_mm": 13.910297304391861,
+            "hand_height.L": 118.39425563812256,
+            "hand_height.R": 98.90270233154297,
+            "fold_front_apron_depth_mm": -283.60169380903244,
+            "sole_ground_mm": -1.9980231299996376
+          },
+          {
+            "frame": 48,
+            "floor_mm": -1.9981844816356897,
+            "load_angle_deg": 3.999760058619936,
+            "fold_apron_min_gap_mm": 13.894238509237766,
+            "hand_height.L": 36.412715911865234,
+            "hand_height.R": 15.445828437805176,
+            "fold_front_apron_depth_mm": -283.5973724722862,
+            "sole_ground_mm": -1.9981844816356897
+          },
+          {
+            "frame": 49,
+            "floor_mm": -1.998083433136344,
+            "load_angle_deg": 3.607918509238652,
+            "fold_apron_min_gap_mm": 13.87763861566782,
+            "hand_height.L": -62.67344951629639,
+            "hand_height.R": -83.91904830932617,
+            "fold_front_apron_depth_mm": -283.58063846826553,
+            "sole_ground_mm": -1.998083433136344
+          },
+          {
+            "frame": 50,
+            "floor_mm": -1.9980859942734241,
+            "load_angle_deg": 3.219465374015928,
+            "fold_apron_min_gap_mm": 13.860822655260563,
+            "hand_height.L": -169.15035247802734,
+            "hand_height.R": -189.27443027496338,
+            "fold_front_apron_depth_mm": -283.551886677742,
+            "sole_ground_mm": -1.9980859942734241
+          },
+          {
+            "frame": 51,
+            "floor_mm": -1.9981225486844778,
+            "load_angle_deg": 2.8385455105609054,
+            "fold_apron_min_gap_mm": 13.84386420249939,
+            "hand_height.L": -271.2206840515137,
+            "hand_height.R": -288.97035121917725,
+            "fold_front_apron_depth_mm": -283.51185470819473,
+            "sole_ground_mm": -1.9981225486844778
+          },
+          {
+            "frame": 52,
+            "floor_mm": -1.9981837831437588,
+            "load_angle_deg": 2.4689599191466955,
+            "fold_apron_min_gap_mm": 13.826947659254074,
+            "hand_height.L": -358.81567001342773,
+            "hand_height.R": -373.37470054626465,
+            "fold_front_apron_depth_mm": -283.4610641002655,
+            "sole_ground_mm": -1.9981837831437588
+          },
+          {
+            "frame": 53,
+            "floor_mm": -1.9980906508862972,
+            "load_angle_deg": 2.114428278106606,
+            "fold_apron_min_gap_mm": 13.810117729008198,
+            "hand_height.L": -426.3572692871094,
+            "hand_height.R": -437.4645948410034,
+            "fold_front_apron_depth_mm": -283.4002152085304,
+            "sole_ground_mm": -1.9980906508862972
+          },
+          {
+            "frame": 54,
+            "floor_mm": -1.9981288351118565,
+            "load_angle_deg": 1.777788957927599,
+            "fold_apron_min_gap_mm": 13.793467544019222,
+            "hand_height.L": -473.3196496963501,
+            "hand_height.R": -481.2067151069641,
+            "fold_front_apron_depth_mm": -283.3298444747925,
+            "sole_ground_mm": -1.9981288351118565
+          },
+          {
+            "frame": 55,
+            "floor_mm": -1.9981844816356897,
+            "load_angle_deg": 1.4622982512964786,
+            "fold_apron_min_gap_mm": 13.777000829577446,
+            "hand_height.L": -502.87503004074097,
+            "hand_height.R": -508.09264183044434,
+            "fold_front_apron_depth_mm": -283.25069695711136,
+            "sole_ground_mm": -1.9981844816356897
+          },
+          {
+            "frame": 56,
+            "floor_mm": -1.9981525838375092,
+            "load_angle_deg": 1.1716809591884292,
+            "fold_apron_min_gap_mm": 13.760796748101711,
+            "hand_height.L": -519.7911858558655,
+            "hand_height.R": -523.0153203010559,
+            "fold_front_apron_depth_mm": -283.1632047891617,
+            "sole_ground_mm": -1.9981525838375092
+          },
+          {
+            "frame": 57,
+            "floor_mm": -1.9981060177087784,
+            "load_angle_deg": 0.9074061058835323,
+            "fold_apron_min_gap_mm": 13.744809664785862,
+            "hand_height.L": -528.6659598350525,
+            "hand_height.R": -530.5448174476624,
+            "fold_front_apron_depth_mm": -283.0681800842285,
+            "sole_ground_mm": -1.9981060177087784
+          },
+          {
+            "frame": 58,
+            "floor_mm": -1.9981376826763153,
+            "load_angle_deg": 0.6737632102631145,
+            "fold_apron_min_gap_mm": 13.729089871048927,
+            "hand_height.L": -532.9845547676086,
+            "hand_height.R": -534.0473055839539,
+            "fold_front_apron_depth_mm": -282.9661965370178,
+            "sole_ground_mm": -1.9981376826763153
+          },
+          {
+            "frame": 59,
+            "floor_mm": -1.9980354700237513,
+            "load_angle_deg": 0.47146794808614617,
+            "fold_apron_min_gap_mm": 13.713587075471878,
+            "hand_height.L": -534.9440574645996,
+            "hand_height.R": -535.5647802352905,
+            "fold_front_apron_depth_mm": -282.85781294107437,
+            "sole_ground_mm": -1.9980354700237513
+          },
+          {
+            "frame": 60,
+            "floor_mm": -1.9980729557573795,
+            "load_angle_deg": 0.3039021701262829,
+            "fold_apron_min_gap_mm": 13.698370195925236,
+            "hand_height.L": -535.7352495193481,
+            "hand_height.R": -536.1377596855164,
+            "fold_front_apron_depth_mm": -282.7436551451683,
+            "sole_ground_mm": -1.9980729557573795
+          },
+          {
+            "frame": 61,
+            "floor_mm": -1.9981178920716047,
+            "load_angle_deg": 0.17245846124184028,
+            "fold_apron_min_gap_mm": 13.683333061635494,
+            "hand_height.L": -536.1794829368591,
+            "hand_height.R": -536.4413857460022,
+            "fold_front_apron_depth_mm": -282.624289393425,
+            "sole_ground_mm": -1.9981178920716047
+          },
+          {
+            "frame": 62,
+            "floor_mm": -1.998125109821558,
+            "load_angle_deg": 0.07912936237050427,
+            "fold_apron_min_gap_mm": 13.668579049408436,
+            "hand_height.L": -536.5480184555054,
+            "hand_height.R": -536.6986393928528,
+            "fold_front_apron_depth_mm": -282.5004607439041,
+            "sole_ground_mm": -1.998125109821558
+          },
+          {
+            "frame": 63,
+            "floor_mm": -1.998112304136157,
+            "load_angle_deg": 0.0,
+            "fold_apron_min_gap_mm": 13.65406159311533,
+            "hand_height.L": -536.8435978889465,
+            "hand_height.R": -536.9086265563965,
+            "fold_front_apron_depth_mm": -282.37277269363403,
+            "sole_ground_mm": -1.998112304136157
+          },
+          {
+            "frame": 64,
+            "floor_mm": -1.9980552606284618,
+            "load_angle_deg": 0.0,
+            "fold_apron_min_gap_mm": 13.639855198562145,
+            "hand_height.L": -537.0696187019348,
+            "hand_height.R": -537.0694994926453,
+            "fold_front_apron_depth_mm": -282.2418138384819,
+            "sole_ground_mm": -1.9980552606284618
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "White-tipped tail/Striped apron and tail opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped tail/Clove skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Open cherry fold/Striped apron and tail opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped tail/shoe and sole": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -1.99827,
+            -1.99796
+          ],
+          "load_angle_deg": [
+            0.0,
+            0.0
+          ],
+          "fold_apron_min_gap_mm": [
+            13.51838,
+            13.82411
+          ],
+          "hand_height.L": [
+            -538.67054,
+            -534.73264
+          ],
+          "hand_height.R": [
+            -538.91015,
+            -536.00383
+          ],
+          "fold_front_apron_depth_mm": [
+            -283.26212,
+            -280.47058
+          ],
+          "sole_ground_mm": [
+            -1.99827,
+            -1.99796
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "White-tipped tail/Striped apron and tail opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped tail/Clove skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Open cherry fold/Striped apron and tail opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped tail/shoe and sole": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -1.99848,
+            8.55466
+          ],
+          "load_angle_deg": [
+            0.0,
+            0.0
+          ],
+          "fold_apron_min_gap_mm": [
+            15.79016,
+            16.79479
+          ],
+          "hand_height.L": [
+            -497.1692,
+            -403.69654
+          ],
+          "hand_height.R": [
+            -497.55019,
+            -397.83609
+          ],
+          "fold_front_apron_depth_mm": [
+            -298.79613,
+            -293.73306
+          ],
+          "sole_ground_mm": [
+            -1.99848,
+            8.55466
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "White-tipped tail/Striped apron and tail opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped tail/Clove skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Open cherry fold/Striped apron and tail opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped tail/shoe and sole": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -1.99829,
+            -0.6085
+          ],
+          "load_angle_deg": [
+            0.0,
+            0.0
+          ],
+          "fold_apron_min_gap_mm": [
+            13.63986,
+            15.27469
+          ],
+          "hand_height.L": [
+            -538.66702,
+            -534.74003
+          ],
+          "hand_height.R": [
+            -538.90938,
+            -536.00401
+          ],
+          "fold_front_apron_depth_mm": [
+            -291.4384,
+            -282.24181
+          ],
+          "sole_ground_mm": [
+            -1.99829,
+            -0.6085
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "White-tipped tail/Striped apron and tail opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped tail/Clove skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Open cherry fold/Striped apron and tail opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped tail/shoe and sole": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -1.99827,
+            -0.60835
+          ],
+          "load_angle_deg": [
+            0.0,
+            0.0
+          ],
+          "fold_apron_min_gap_mm": [
+            14.5456,
+            15.86357
+          ],
+          "hand_height.L": [
+            -513.3037,
+            -476.48036
+          ],
+          "hand_height.R": [
+            -513.42523,
+            -472.27186
+          ],
+          "fold_front_apron_depth_mm": [
+            -294.70415,
+            -286.6099
+          ],
+          "sole_ground_mm": [
+            -1.99827,
+            -0.60835
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; load articulation, fold/apron gap, hand height, and sole ground contact; not a live solver"
+  },
+  "120m": {
+    "sha256": "b914416a3ba6919a4adaa707de0a80d45f0ea4ddfb6141020d4020c4e3fc850d",
+    "triangles_by_section": {
+      "shoe and sole": 72,
+      "Open cherry fold": 36,
+      "Striped apron and tail opening": 72,
+      "White-tipped tail": 66,
+      "Clove skirt": 80
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_731_pick": {
+        "frames": 65,
+        "contact": {
+          "White-tipped tail/Striped apron and tail opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped tail/Clove skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Open cherry fold/Striped apron and tail opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped tail/shoe and sole": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -4e-05,
+            0.00017
+          ],
+          "load_angle_deg": [
+            0.0,
+            7.99996
+          ],
+          "fold_apron_min_gap_mm": [
+            4.11746,
+            5.27973
+          ],
+          "hand_height.L": [
+            -537.37003,
+            252.9819
+          ],
+          "hand_height.R": [
+            -537.23884,
+            249.56465
+          ],
+          "fold_front_apron_depth_mm": [
+            -277.51398,
+            -274.9065
+          ],
+          "sole_ground_mm": [
+            -4e-05,
+            0.00017
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 0.00013398728526681225,
+            "load_angle_deg": 0.0,
+            "fold_apron_min_gap_mm": 4.138384014368057,
+            "hand_height.L": -537.0696187019348,
+            "hand_height.R": -537.0694994926453,
+            "fold_front_apron_depth_mm": -276.0465443134308,
+            "sole_ground_mm": 0.00013398728526681225
+          },
+          {
+            "frame": 1,
+            "floor_mm": 2.3484290068154223e-06,
+            "load_angle_deg": 0.0,
+            "fold_apron_min_gap_mm": 4.1268570348620415,
+            "hand_height.L": -537.2298955917358,
+            "hand_height.R": -537.1797680854797,
+            "fold_front_apron_depth_mm": -275.8743539452553,
+            "sole_ground_mm": 2.3484290068154223e-06
+          },
+          {
+            "frame": 2,
+            "floor_mm": 0.00013570469548085384,
+            "load_angle_deg": 0.07912936237050427,
+            "fold_apron_min_gap_mm": 4.1198693215847015,
+            "hand_height.L": -537.3286604881287,
+            "hand_height.R": -537.2369885444641,
+            "fold_front_apron_depth_mm": -275.69808810949326,
+            "sole_ground_mm": 0.00013570469548085384
+          },
+          {
+            "frame": 3,
+            "floor_mm": 0.00016524104751169943,
+            "load_angle_deg": 0.17245846124184028,
+            "fold_apron_min_gap_mm": 4.1174632497131824,
+            "hand_height.L": -537.3700261116028,
+            "hand_height.R": -537.2388362884521,
+            "fold_front_apron_depth_mm": -275.51884204149246,
+            "sole_ground_mm": 0.00016524104751169943
+          },
+          {
+            "frame": 4,
+            "floor_mm": 8.893067615645123e-05,
+            "load_angle_deg": 0.3039021701262829,
+            "fold_apron_min_gap_mm": 4.119675140827894,
+            "hand_height.L": -537.3582243919373,
+            "hand_height.R": -537.182629108429,
+            "fold_front_apron_depth_mm": -275.337852537632,
+            "sole_ground_mm": 8.893067615645123e-05
+          },
+          {
+            "frame": 5,
+            "floor_mm": 8.0053780493472e-05,
+            "load_angle_deg": 0.47146794808614617,
+            "fold_apron_min_gap_mm": 4.126530606299639,
+            "hand_height.L": -537.120521068573,
+            "hand_height.R": -536.8446111679077,
+            "fold_front_apron_depth_mm": -275.1564458012581,
+            "sole_ground_mm": 8.0053780493472e-05
+          },
+          {
+            "frame": 6,
+            "floor_mm": 8.174238530500588e-05,
+            "load_angle_deg": 0.6737632102631145,
+            "fold_apron_min_gap_mm": 4.137969575822353,
+            "hand_height.L": -536.1411571502686,
+            "hand_height.R": -535.5561971664429,
+            "fold_front_apron_depth_mm": -274.97607469558716,
+            "sole_ground_mm": 8.174238530500588e-05
+          },
+          {
+            "frame": 7,
+            "floor_mm": 7.676021596125793e-05,
+            "load_angle_deg": 0.9074061058835323,
+            "fold_apron_min_gap_mm": 4.154030233621597,
+            "hand_height.L": -533.5402488708496,
+            "hand_height.R": -532.2802662849426,
+            "fold_front_apron_depth_mm": -274.9065011739731,
+            "sole_ground_mm": 7.676021596125793e-05
+          },
+          {
+            "frame": 8,
+            "floor_mm": 0.00010882810386192432,
+            "load_angle_deg": 1.1716809591884292,
+            "fold_apron_min_gap_mm": 4.174589179456234,
+            "hand_height.L": -527.4361371994019,
+            "hand_height.R": -524.9698758125305,
+            "fold_front_apron_depth_mm": -274.9173864722252,
+            "sole_ground_mm": 0.00010882810386192432
+          },
+          {
+            "frame": 9,
+            "floor_mm": 0.00014541856785399432,
+            "load_angle_deg": 1.4622982512964786,
+            "fold_apron_min_gap_mm": 4.199595656245947,
+            "hand_height.L": -514.5738124847412,
+            "hand_height.R": -510.23733615875244,
+            "fold_front_apron_depth_mm": -274.930976331234,
+            "sole_ground_mm": 0.00014541856785399432
+          },
+          {
+            "frame": 10,
+            "floor_mm": 0.00014568666983905132,
+            "load_angle_deg": 1.777788957927599,
+            "fold_apron_min_gap_mm": 4.228867590427399,
+            "hand_height.L": -490.384578704834,
+            "hand_height.R": -483.4677577018738,
+            "fold_front_apron_depth_mm": -274.9472185969353,
+            "sole_ground_mm": 0.00014568666983905132
+          },
+          {
+            "frame": 11,
+            "floor_mm": 3.317737196084636e-05,
+            "load_angle_deg": 2.114428278106606,
+            "fold_apron_min_gap_mm": 4.262350033968687,
+            "hand_height.L": -449.8051404953003,
+            "hand_height.R": -439.7021532058716,
+            "fold_front_apron_depth_mm": -274.9662473797798,
+            "sole_ground_mm": 3.317737196084636e-05
+          },
+          {
+            "frame": 12,
+            "floor_mm": 3.543979687492538e-05,
+            "load_angle_deg": 2.4689599191466955,
+            "fold_apron_min_gap_mm": 4.299746360629797,
+            "hand_height.L": -388.97228240966797,
+            "hand_height.R": -375.37920475006104,
+            "fold_front_apron_depth_mm": -274.98818188905716,
+            "sole_ground_mm": 3.543979687492538e-05
+          },
+          {
+            "frame": 13,
+            "floor_mm": 7.185798267528298e-05,
+            "load_angle_deg": 2.8385455105609054,
+            "fold_apron_min_gap_mm": 4.340892657637596,
+            "hand_height.L": -307.3842525482178,
+            "hand_height.R": -290.48407077789307,
+            "fold_front_apron_depth_mm": -275.0134915113449,
+            "sole_ground_mm": 7.185798267528298e-05
+          },
+          {
+            "frame": 14,
+            "floor_mm": 2.7397959456720855e-05,
+            "load_angle_deg": 3.219465374015928,
+            "fold_apron_min_gap_mm": 4.385551903396845,
+            "hand_height.L": -209.50424671173096,
+            "hand_height.R": -190.04583358764648,
+            "fold_front_apron_depth_mm": -275.0425562262535,
+            "sole_ground_mm": 2.7397959456720855e-05
+          },
+          {
+            "frame": 15,
+            "floor_mm": -5.456456619867822e-06,
+            "load_angle_deg": 3.607918509238652,
+            "fold_apron_min_gap_mm": 4.433434456586838,
+            "hand_height.L": -104.57301139831543,
+            "hand_height.R": -83.76920223236084,
+            "fold_front_apron_depth_mm": -275.0760689377785,
+            "sole_ground_mm": -5.456456619867822e-06
+          },
+          {
+            "frame": 16,
+            "floor_mm": 0.0001242287481773019,
+            "load_angle_deg": 3.999760058619936,
+            "fold_apron_min_gap_mm": 4.484130069613457,
+            "hand_height.L": -4.180431365966797,
+            "hand_height.R": 16.572237014770508,
+            "fold_front_apron_depth_mm": -275.11490881443024,
+            "sole_ground_mm": 0.0001242287481773019
+          },
+          {
+            "frame": 17,
+            "floor_mm": 9.384503130149824e-05,
+            "load_angle_deg": 4.391948666988422,
+            "fold_apron_min_gap_mm": 4.5373705215752125,
+            "hand_height.L": 81.4521312713623,
+            "hand_height.R": 100.92556476593018,
+            "fold_front_apron_depth_mm": -275.1597687602043,
+            "sole_ground_mm": 9.384503130149824e-05
+          },
+          {
+            "frame": 18,
+            "floor_mm": 0.0001185350697596732,
+            "load_angle_deg": 4.780310234987585,
+            "fold_apron_min_gap_mm": 4.592733457684517,
+            "hand_height.L": 146.52526378631592,
+            "hand_height.R": 163.94054889678955,
+            "fold_front_apron_depth_mm": -275.211401283741,
+            "sole_ground_mm": 0.0001185350697596732
+          },
+          {
+            "frame": 19,
+            "floor_mm": 3.3121523301815614e-05,
+            "load_angle_deg": 5.161011745832579,
+            "fold_apron_min_gap_mm": 4.649706184864044,
+            "hand_height.L": 190.52743911743164,
+            "hand_height.R": 205.65521717071533,
+            "fold_front_apron_depth_mm": -275.2705290913582,
+            "sole_ground_mm": 3.3121523301815614e-05
+          },
+          {
+            "frame": 20,
+            "floor_mm": 0.00011606057626067923,
+            "load_angle_deg": 5.5306829280548255,
+            "fold_apron_min_gap_mm": 4.7078123316168785,
+            "hand_height.L": 216.83001518249512,
+            "hand_height.R": 229.913592338562,
+            "fold_front_apron_depth_mm": -275.33767372369766,
+            "sole_ground_mm": 0.00011606057626067923
+          },
+          {
+            "frame": 21,
+            "floor_mm": 0.0001027131730779729,
+            "load_angle_deg": 5.8856854252608235,
+            "fold_apron_min_gap_mm": 4.766452591866255,
+            "hand_height.L": 230.1616668701172,
+            "hand_height.R": 241.7309284210205,
+            "fold_front_apron_depth_mm": -275.4128649830818,
+            "sole_ground_mm": 0.0001027131730779729
+          },
+          {
+            "frame": 22,
+            "floor_mm": 0.00013499602857791615,
+            "load_angle_deg": 6.222365513131439,
+            "fold_apron_min_gap_mm": 4.825112409889698,
+            "hand_height.L": 234.47895050048828,
+            "hand_height.R": 245.12839317321777,
+            "fold_front_apron_depth_mm": -275.4959836602211,
+            "sole_ground_mm": 0.00013499602857791615
+          },
+          {
+            "frame": 23,
+            "floor_mm": 8.34166371532774e-05,
+            "load_angle_deg": 6.537565936722833,
+            "fold_apron_min_gap_mm": 4.883019719272852,
+            "hand_height.L": 236.23991012573242,
+            "hand_height.R": 246.09732627868652,
+            "fold_front_apron_depth_mm": -275.58620274066925,
+            "sole_ground_mm": 8.34166371532774e-05
+          },
+          {
+            "frame": 24,
+            "floor_mm": 6.0844527638437285e-05,
+            "load_angle_deg": 6.828411613281255,
+            "fold_apron_min_gap_mm": 4.939522128552198,
+            "hand_height.L": 237.97869682312012,
+            "hand_height.R": 246.9571828842163,
+            "fold_front_apron_depth_mm": -275.68239718675613,
+            "sole_ground_mm": 6.0844527638437285e-05
+          },
+          {
+            "frame": 25,
+            "floor_mm": 0.0001291445101969657,
+            "load_angle_deg": 7.092155952986713,
+            "fold_apron_min_gap_mm": 4.9938601441681385,
+            "hand_height.L": 239.68052864074707,
+            "hand_height.R": 247.7024793624878,
+            "fold_front_apron_depth_mm": -275.78309178352356,
+            "sole_ground_mm": 0.0001291445101969657
+          },
+          {
+            "frame": 26,
+            "floor_mm": 0.00014922490265689703,
+            "load_angle_deg": 7.325951620728956,
+            "fold_apron_min_gap_mm": 5.0453185103833675,
+            "hand_height.L": 241.32966995239258,
+            "hand_height.R": 248.3278512954712,
+            "fold_front_apron_depth_mm": -275.8861631155014,
+            "sole_ground_mm": 0.00014922490265689703
+          },
+          {
+            "frame": 27,
+            "floor_mm": 5.006853598388261e-05,
+            "load_angle_deg": 7.527799932402112,
+            "fold_apron_min_gap_mm": 5.0931666046381,
+            "hand_height.L": 242.9128885269165,
+            "hand_height.R": 248.82936477661133,
+            "fold_front_apron_depth_mm": -275.9895250201225,
+            "sole_ground_mm": 5.006853598388261e-05
+          },
+          {
+            "frame": 28,
+            "floor_mm": 4.5943380655444344e-05,
+            "load_angle_deg": 7.695632194461312,
+            "fold_apron_min_gap_mm": 5.136733874678612,
+            "hand_height.L": 244.4162368774414,
+            "hand_height.R": 249.20332431793213,
+            "fold_front_apron_depth_mm": -276.09100192785263,
+            "sole_ground_mm": 4.5943380655444344e-05
+          },
+          {
+            "frame": 29,
+            "floor_mm": 0.00011286239498531359,
+            "load_angle_deg": 7.82773232187759,
+            "fold_apron_min_gap_mm": 5.17537584528327,
+            "hand_height.L": 245.8282709121704,
+            "hand_height.R": 249.4487762451172,
+            "fold_front_apron_depth_mm": -276.1883810162544,
+            "sole_ground_mm": 0.00011286239498531359
+          },
+          {
+            "frame": 30,
+            "floor_mm": 8.60820250636607e-05,
+            "load_angle_deg": 7.923214097606136,
+            "fold_apron_min_gap_mm": 5.208534188568592,
+            "hand_height.L": 247.1376657485962,
+            "hand_height.R": 249.56464767456055,
+            "fold_front_apron_depth_mm": -276.27938240766525,
+            "sole_ground_mm": 8.60820250636607e-05
+          },
+          {
+            "frame": 31,
+            "floor_mm": 0.0001068484607458231,
+            "load_angle_deg": 7.980839549859888,
+            "fold_apron_min_gap_mm": 5.23581774905324,
+            "hand_height.L": 248.33452701568604,
+            "hand_height.R": 249.5511770248413,
+            "fold_front_apron_depth_mm": -276.3620391488075,
+            "sole_ground_mm": 0.0001068484607458231
+          },
+          {
+            "frame": 32,
+            "floor_mm": 8.19604935031748e-05,
+            "load_angle_deg": 7.999955541799461,
+            "fold_apron_min_gap_mm": 5.256774369627237,
+            "hand_height.L": 249.40967559814453,
+            "hand_height.R": 249.40967559814453,
+            "fold_front_apron_depth_mm": -276.4347568154335,
+            "sole_ground_mm": 8.19604935031748e-05
+          },
+          {
+            "frame": 33,
+            "floor_mm": 0.00015690257271216979,
+            "load_angle_deg": 7.980839549859888,
+            "fold_apron_min_gap_mm": 5.2711539901793,
+            "hand_height.L": 250.35512447357178,
+            "hand_height.R": 249.14193153381348,
+            "fold_front_apron_depth_mm": -276.496060192585,
+            "sole_ground_mm": 0.00015690257271216979
+          },
+          {
+            "frame": 34,
+            "floor_mm": 9.38816384632446e-05,
+            "load_angle_deg": 7.923214097606136,
+            "fold_apron_min_gap_mm": 5.278826225548983,
+            "hand_height.L": 251.16431713104248,
+            "hand_height.R": 248.7509250640869,
+            "fold_front_apron_depth_mm": -276.54489129781723,
+            "sole_ground_mm": 9.38816384632446e-05
+          },
+          {
+            "frame": 35,
+            "floor_mm": 4.199995373710408e-05,
+            "load_angle_deg": 7.82773232187759,
+            "fold_apron_min_gap_mm": 5.279726814478636,
+            "hand_height.L": 251.83045864105225,
+            "hand_height.R": 248.24047088623047,
+            "fold_front_apron_depth_mm": -276.58045291900635,
+            "sole_ground_mm": 4.199995373710408e-05
+          },
+          {
+            "frame": 36,
+            "floor_mm": 0.00013844892521319707,
+            "load_angle_deg": 7.695632194461312,
+            "fold_apron_min_gap_mm": 5.273891147226095,
+            "hand_height.L": 252.34925746917725,
+            "hand_height.R": 247.61486053466797,
+            "fold_front_apron_depth_mm": -276.6023427248001,
+            "sole_ground_mm": 0.00013844892521319707
+          },
+          {
+            "frame": 37,
+            "floor_mm": 7.765380871660454e-05,
+            "load_angle_deg": 7.527799932402112,
+            "fold_apron_min_gap_mm": 5.261468235403299,
+            "hand_height.L": 252.71594524383545,
+            "hand_height.R": 246.87933921813965,
+            "fold_front_apron_depth_mm": -276.6103744506836,
+            "sole_ground_mm": 7.765380871660454e-05
+          },
+          {
+            "frame": 38,
+            "floor_mm": 1.0652854598447448e-05,
+            "load_angle_deg": 7.325951620728956,
+            "fold_apron_min_gap_mm": 5.242702085524797,
+            "hand_height.L": 252.92766094207764,
+            "hand_height.R": 246.0395097732544,
+            "fold_front_apron_depth_mm": -276.6045928001404,
+            "sole_ground_mm": 1.0652854598447448e-05
+          },
+          {
+            "frame": 39,
+            "floor_mm": -4.042789214508957e-05,
+            "load_angle_deg": 7.092155952986713,
+            "fold_apron_min_gap_mm": 5.217895843088627,
+            "hand_height.L": 252.98190116882324,
+            "hand_height.R": 245.10228633880615,
+            "fold_front_apron_depth_mm": -276.6939476132393,
+            "sole_ground_mm": -4.042789214508957e-05
+          },
+          {
+            "frame": 40,
+            "floor_mm": -1.5024312460809597e-05,
+            "load_angle_deg": 6.828411613281255,
+            "fold_apron_min_gap_mm": 5.18745556473732,
+            "hand_height.L": 252.87771224975586,
+            "hand_height.R": 244.07494068145752,
+            "fold_front_apron_depth_mm": -276.8471762537956,
+            "sole_ground_mm": -1.5024312460809597e-05
+          },
+          {
+            "frame": 41,
+            "floor_mm": -2.6654333851183765e-05,
+            "load_angle_deg": 6.537565936722833,
+            "fold_apron_min_gap_mm": 5.151839926838875,
+            "hand_height.L": 252.6150941848755,
+            "hand_height.R": 242.9656982421875,
+            "fold_front_apron_depth_mm": -276.985801756382,
+            "sole_ground_mm": -2.6654333851183765e-05
+          },
+          {
+            "frame": 42,
+            "floor_mm": 1.0099057590196026e-05,
+            "load_angle_deg": 6.222365513131439,
+            "fold_apron_min_gap_mm": 5.1115211099386215,
+            "hand_height.L": 252.19440460205078,
+            "hand_height.R": 241.78314208984375,
+            "fold_front_apron_depth_mm": -277.10897475481033,
+            "sole_ground_mm": 1.0099057590196026e-05
+          },
+          {
+            "frame": 43,
+            "floor_mm": 0.00014923388391707704,
+            "load_angle_deg": 5.8856854252608235,
+            "fold_apron_min_gap_mm": 5.067088175565004,
+            "hand_height.L": 249.55523014068604,
+            "hand_height.R": 238.24620246887207,
+            "fold_front_apron_depth_mm": -277.21618860960007,
+            "sole_ground_mm": 0.00014923388391707704
+          },
+          {
+            "frame": 44,
+            "floor_mm": 0.00012505593360856437,
+            "load_angle_deg": 5.5306829280548255,
+            "fold_apron_min_gap_mm": 5.01914182677865,
+            "hand_height.L": 239.2873764038086,
+            "hand_height.R": 226.46033763885498,
+            "fold_front_apron_depth_mm": -277.30708569288254,
+            "sole_ground_mm": 0.00012505593360856437
+          },
+          {
+            "frame": 45,
+            "floor_mm": 0.00016131028246491042,
+            "load_angle_deg": 5.161011745832579,
+            "fold_apron_min_gap_mm": 4.968227352946997,
+            "hand_height.L": 217.35382080078125,
+            "hand_height.R": 202.44193077087402,
+            "fold_front_apron_depth_mm": -277.3815542459488,
+            "sole_ground_mm": 0.00016131028246491042
+          },
+          {
+            "frame": 46,
+            "floor_mm": 9.202921091855387e-05,
+            "load_angle_deg": 4.780310234987585,
+            "fold_apron_min_gap_mm": 4.914986435323954,
+            "hand_height.L": 178.49278450012207,
+            "hand_height.R": 161.20433807373047,
+            "fold_front_apron_depth_mm": -277.43933349847794,
+            "sole_ground_mm": 9.202921091855387e-05
+          },
+          {
+            "frame": 47,
+            "floor_mm": 0.00016050059059580235,
+            "load_angle_deg": 4.391948666988422,
+            "fold_apron_min_gap_mm": 4.860033746808767,
+            "hand_height.L": 118.39425563812256,
+            "hand_height.R": 98.90270233154297,
+            "fold_front_apron_depth_mm": -277.4805799126625,
+            "sole_ground_mm": 0.00016050059059580235
+          },
+          {
+            "frame": 48,
+            "floor_mm": 8.118036021187436e-06,
+            "load_angle_deg": 3.999760058619936,
+            "fold_apron_min_gap_mm": 4.803979769349098,
+            "hand_height.L": 36.412715911865234,
+            "hand_height.R": 15.445828437805176,
+            "fold_front_apron_depth_mm": -277.5053381919861,
+            "sole_ground_mm": 8.118036021187436e-06
+          },
+          {
+            "frame": 49,
+            "floor_mm": 9.379074583648617e-05,
+            "load_angle_deg": 3.607918509238652,
+            "fold_apron_min_gap_mm": 4.747398663312197,
+            "hand_height.L": -62.67344951629639,
+            "hand_height.R": -83.91904830932617,
+            "fold_front_apron_depth_mm": -277.5139808654785,
+            "sole_ground_mm": 9.379074583648617e-05
+          },
+          {
+            "frame": 50,
+            "floor_mm": -2.1375342384999385e-05,
+            "load_angle_deg": 3.219465374015928,
+            "fold_apron_min_gap_mm": 4.690878558903933,
+            "hand_height.L": -169.15035247802734,
+            "hand_height.R": -189.27443027496338,
+            "fold_front_apron_depth_mm": -277.5067314505577,
+            "sole_ground_mm": -2.1375342384999385e-05
+          },
+          {
+            "frame": 51,
+            "floor_mm": 3.857468300338951e-05,
+            "load_angle_deg": 2.8385455105609054,
+            "fold_apron_min_gap_mm": 4.634896293282509,
+            "hand_height.L": -271.2206840515137,
+            "hand_height.R": -288.97035121917725,
+            "fold_front_apron_depth_mm": -277.4840369820595,
+            "sole_ground_mm": 3.857468300338951e-05
+          },
+          {
+            "frame": 52,
+            "floor_mm": -4.831690603168681e-09,
+            "load_angle_deg": 2.4689599191466955,
+            "fold_apron_min_gap_mm": 4.580054897814989,
+            "hand_height.L": -358.81567001342773,
+            "hand_height.R": -373.37470054626465,
+            "fold_front_apron_depth_mm": -277.44628489017487,
+            "sole_ground_mm": -4.831690603168681e-09
+          },
+          {
+            "frame": 53,
+            "floor_mm": 0.0001027131730779729,
+            "load_angle_deg": 2.114428278106606,
+            "fold_apron_min_gap_mm": 4.526738543063402,
+            "hand_height.L": -426.3572692871094,
+            "hand_height.R": -437.4645948410034,
+            "fold_front_apron_depth_mm": -277.3940786719322,
+            "sole_ground_mm": 0.0001027131730779729
+          },
+          {
+            "frame": 54,
+            "floor_mm": 4.749711024487624e-05,
+            "load_angle_deg": 1.777788957927599,
+            "fold_apron_min_gap_mm": 4.475380294024944,
+            "hand_height.L": -473.3196496963501,
+            "hand_height.R": -481.2067151069641,
+            "fold_front_apron_depth_mm": -277.32788026332855,
+            "sole_ground_mm": 4.749711024487624e-05
+          },
+          {
+            "frame": 55,
+            "floor_mm": 1.1625161278061569e-05,
+            "load_angle_deg": 1.4622982512964786,
+            "fold_apron_min_gap_mm": 4.426390398293734,
+            "hand_height.L": -502.87503004074097,
+            "hand_height.R": -508.09264183044434,
+            "fold_front_apron_depth_mm": -277.2483602166176,
+            "sole_ground_mm": 1.1625161278061569e-05
+          },
+          {
+            "frame": 56,
+            "floor_mm": 5.9299750887475966e-05,
+            "load_angle_deg": 1.1716809591884292,
+            "fold_apron_min_gap_mm": 4.380134399980307,
+            "hand_height.L": -519.7911858558655,
+            "hand_height.R": -523.0153203010559,
+            "fold_front_apron_depth_mm": -277.15595066547394,
+            "sole_ground_mm": 5.9299750887475966e-05
+          },
+          {
+            "frame": 57,
+            "floor_mm": 8.852067878706293e-05,
+            "load_angle_deg": 0.9074061058835323,
+            "fold_apron_min_gap_mm": 4.336899146437645,
+            "hand_height.L": -528.6659598350525,
+            "hand_height.R": -530.5448174476624,
+            "fold_front_apron_depth_mm": -277.05156803131104,
+            "sole_ground_mm": 8.852067878706293e-05
+          },
+          {
+            "frame": 58,
+            "floor_mm": 3.0460796551778913e-05,
+            "load_angle_deg": 0.6737632102631145,
+            "fold_apron_min_gap_mm": 4.296948201954365,
+            "hand_height.L": -532.9845547676086,
+            "hand_height.R": -534.0473055839539,
+            "fold_front_apron_depth_mm": -276.93578600883484,
+            "sole_ground_mm": 3.0460796551778913e-05
+          },
+          {
+            "frame": 59,
+            "floor_mm": 0.00016040969796904392,
+            "load_angle_deg": 0.47146794808614617,
+            "fold_apron_min_gap_mm": 4.260575398802757,
+            "hand_height.L": -534.9440574645996,
+            "hand_height.R": -535.5647802352905,
+            "fold_front_apron_depth_mm": -276.80932730436325,
+            "sole_ground_mm": 0.00016040969796904392
+          },
+          {
+            "frame": 60,
+            "floor_mm": 0.00010701093344778201,
+            "load_angle_deg": 0.3039021701262829,
+            "fold_apron_min_gap_mm": 4.227916244417429,
+            "hand_height.L": -535.7352495193481,
+            "hand_height.R": -536.1377596855164,
+            "fold_front_apron_depth_mm": -276.6730561852455,
+            "sole_ground_mm": 0.00010701093344778201
+          },
+          {
+            "frame": 61,
+            "floor_mm": 9.735221340179123e-05,
+            "load_angle_deg": 0.17245846124184028,
+            "fold_apron_min_gap_mm": 4.199248738586903,
+            "hand_height.L": -536.1794829368591,
+            "hand_height.R": -536.4413857460022,
+            "fold_front_apron_depth_mm": -276.52767300605774,
+            "sole_ground_mm": 9.735221340179123e-05
+          },
+          {
+            "frame": 62,
+            "floor_mm": 8.995729672278685e-05,
+            "load_angle_deg": 0.07912936237050427,
+            "fold_apron_min_gap_mm": 4.1746944189071655,
+            "hand_height.L": -536.5480184555054,
+            "hand_height.R": -536.6986393928528,
+            "fold_front_apron_depth_mm": -276.3742208480835,
+            "sole_ground_mm": 8.995729672278685e-05
+          },
+          {
+            "frame": 63,
+            "floor_mm": 5.800070823624992e-05,
+            "load_angle_deg": 0.0,
+            "fold_apron_min_gap_mm": 4.154329188168049,
+            "hand_height.L": -536.8435978889465,
+            "hand_height.R": -536.9086265563965,
+            "fold_front_apron_depth_mm": -276.21353417634964,
+            "sole_ground_mm": 5.800070823624992e-05
+          },
+          {
+            "frame": 64,
+            "floor_mm": 0.00013398728526681225,
+            "load_angle_deg": 0.0,
+            "fold_apron_min_gap_mm": 4.138384014368057,
+            "hand_height.L": -537.0696187019348,
+            "hand_height.R": -537.0694994926453,
+            "fold_front_apron_depth_mm": -276.0465443134308,
+            "sole_ground_mm": 0.00013398728526681225
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "White-tipped tail/Striped apron and tail opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped tail/Clove skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Open cherry fold/Striped apron and tail opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped tail/shoe and sole": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00012,
+            0.00021
+          ],
+          "load_angle_deg": [
+            0.0,
+            0.0
+          ],
+          "fold_apron_min_gap_mm": [
+            3.98494,
+            4.26967
+          ],
+          "hand_height.L": [
+            -538.67054,
+            -534.73264
+          ],
+          "hand_height.R": [
+            -538.91015,
+            -536.00383
+          ],
+          "fold_front_apron_depth_mm": [
+            -277.23358,
+            -274.88862
+          ],
+          "sole_ground_mm": [
+            -0.00012,
+            0.00021
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "White-tipped tail/Striped apron and tail opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped tail/Clove skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Open cherry fold/Striped apron and tail opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped tail/shoe and sole": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00038,
+            9.16324
+          ],
+          "load_angle_deg": [
+            0.0,
+            0.0
+          ],
+          "fold_apron_min_gap_mm": [
+            6.1771,
+            7.24585
+          ],
+          "hand_height.L": [
+            -497.1692,
+            -403.69654
+          ],
+          "hand_height.R": [
+            -497.55019,
+            -397.83609
+          ],
+          "fold_front_apron_depth_mm": [
+            -292.70412,
+            -287.7014
+          ],
+          "sole_ground_mm": [
+            -0.00038,
+            9.16324
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "White-tipped tail/Striped apron and tail opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped tail/Clove skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Open cherry fold/Striped apron and tail opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped tail/shoe and sole": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.0001,
+            0.00016
+          ],
+          "load_angle_deg": [
+            0.0,
+            0.0
+          ],
+          "fold_apron_min_gap_mm": [
+            4.13838,
+            5.62254
+          ],
+          "hand_height.L": [
+            -538.66702,
+            -534.74003
+          ],
+          "hand_height.R": [
+            -538.90938,
+            -536.00401
+          ],
+          "fold_front_apron_depth_mm": [
+            -285.38877,
+            -276.04654
+          ],
+          "sole_ground_mm": [
+            -0.0001,
+            0.00016
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "White-tipped tail/Striped apron and tail opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped tail/Clove skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Open cherry fold/Striped apron and tail opening": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped tail/shoe and sole": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.0001,
+            0.00019
+          ],
+          "load_angle_deg": [
+            0.0,
+            0.0
+          ],
+          "fold_apron_min_gap_mm": [
+            4.88739,
+            6.2556
+          ],
+          "hand_height.L": [
+            -513.3037,
+            -476.48036
+          ],
+          "hand_height.R": [
+            -513.42523,
+            -472.27186
+          ],
+          "fold_front_apron_depth_mm": [
+            -288.7,
+            -280.71271
+          ],
+          "sole_ground_mm": [
+            -0.0001,
+            0.00019
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; load articulation, fold/apron gap, hand height, and sole ground contact; not a live solver"
+  }
+}
