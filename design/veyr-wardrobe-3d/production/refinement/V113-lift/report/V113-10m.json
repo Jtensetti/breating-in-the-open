@@ -1,0 +1,459 @@
+{
+  "sha256": "321d8bb7c3402d9fe0f375b06df11f49831b3b00e738ca2f1bb189c059314e9d",
+  "pairs": [
+    "Left cuff/Left battery pocket",
+    "Left hand/Left battery pocket",
+    "Left gauntlet scales/Left battery pocket",
+    "Left wrist pivot/Left battery pocket",
+    "Left horn/Left arm",
+    "Left side plait/Left cuff",
+    "Left hand/Left leg",
+    "Left battery pocket/Left knee guard",
+    "Right cuff/Right battery pocket",
+    "Right hand/Right battery pocket",
+    "Right gauntlet scales/Right battery pocket",
+    "Right wrist pivot/Right battery pocket",
+    "Right horn/Right arm",
+    "Right side plait/Right cuff",
+    "Right hand/Right leg",
+    "Right battery pocket/Right knee guard",
+    "Left hand/Right hand",
+    "Left shoe/Right shoe",
+    "Long central plait/Left cuff",
+    "Long central plait/Right cuff",
+    "Striped work vest/Left hand",
+    "Striped work vest/Right hand",
+    "Left horn/Striped work vest",
+    "Left cuff/Striped work vest",
+    "Right horn/Striped work vest",
+    "Right cuff/Striped work vest",
+    "Left hand/Left knee guard",
+    "Left cuff/Left knee guard",
+    "Left gauntlet scales/Left leg",
+    "Left cuff/Left leg",
+    "Left wrist pivot/Left leg",
+    "Left gauntlet scales/Left knee guard",
+    "Left wrist pivot/Left knee guard",
+    "Left arm/Left battery pocket",
+    "Left arm/Left leg",
+    "Left hand/Long central plait",
+    "Left hand/Left side plait",
+    "Right hand/Right knee guard",
+    "Right cuff/Right knee guard",
+    "Right gauntlet scales/Right leg",
+    "Right cuff/Right leg",
+    "Right wrist pivot/Right leg",
+    "Right gauntlet scales/Right knee guard",
+    "Right wrist pivot/Right knee guard",
+    "Right arm/Right battery pocket",
+    "Right arm/Right leg",
+    "Right hand/Long central plait",
+    "Right hand/Right side plait"
+  ],
+  "baseline": {
+    "action_V113_rail_lift": {
+      "frames": 167,
+      "contact": {
+        "Left hand/Left leg": {
+          "overlap_frames": [
+            11,
+            11.25,
+            11.5,
+            11.75,
+            12,
+            12.25,
+            12.5,
+            12.75,
+            13,
+            13.25,
+            13.5,
+            13.75,
+            14,
+            14.25,
+            14.5,
+            14.75,
+            15,
+            15.25,
+            15.5,
+            15.75,
+            16,
+            16.25,
+            16.5,
+            16.75,
+            17,
+            17.25,
+            17.5,
+            17.75,
+            18,
+            18.25,
+            18.5,
+            18.75,
+            19,
+            19.25,
+            19.5,
+            19.75,
+            20,
+            20.25,
+            20.5,
+            20.75,
+            21,
+            21.25,
+            21.5,
+            21.75,
+            22,
+            22.25,
+            22.5,
+            22.75,
+            23,
+            23.25,
+            23.5,
+            23.75,
+            24,
+            24.25,
+            24.5,
+            24.75,
+            25,
+            25.25,
+            25.5,
+            25.75,
+            26,
+            26.25,
+            26.5,
+            26.75,
+            27,
+            27.25,
+            27.5,
+            27.75,
+            28,
+            28.25,
+            28.5,
+            28.75,
+            29
+          ],
+          "overlap_max_pairs": 118
+        },
+        "Right hand/Right leg": {
+          "overlap_frames": [
+            11.5,
+            11.75,
+            12,
+            12.25,
+            12.5,
+            12.75,
+            13,
+            13.25,
+            13.5,
+            13.75,
+            14,
+            14.25,
+            14.5,
+            14.75,
+            15,
+            15.25,
+            15.5,
+            15.75,
+            16,
+            16.25,
+            16.5,
+            16.75,
+            17,
+            17.25,
+            17.5,
+            17.75,
+            18,
+            18.25,
+            18.5,
+            18.75,
+            19,
+            19.25,
+            19.5,
+            19.75,
+            20,
+            20.25,
+            20.5,
+            20.75,
+            21,
+            21.25,
+            21.5,
+            21.75,
+            22,
+            22.25,
+            22.5,
+            22.75,
+            23,
+            23.25,
+            23.5,
+            23.75,
+            24,
+            24.25,
+            24.5,
+            24.75,
+            25,
+            25.25,
+            25.5,
+            25.75,
+            26,
+            26.25,
+            26.5,
+            26.75,
+            27,
+            27.25,
+            27.5,
+            27.75,
+            28,
+            28.25,
+            28.5,
+            28.75
+          ],
+          "overlap_max_pairs": 123
+        },
+        "Left gauntlet scales/Left leg": {
+          "overlap_frames": [
+            16.5,
+            16.75,
+            17,
+            17.25,
+            17.5,
+            17.75,
+            18,
+            18.25,
+            18.5,
+            18.75,
+            19,
+            19.25,
+            19.5,
+            19.75,
+            20,
+            20.25,
+            20.5,
+            20.75,
+            21,
+            21.25,
+            21.5,
+            21.75,
+            22,
+            22.25,
+            22.5
+          ],
+          "overlap_max_pairs": 30
+        },
+        "Right gauntlet scales/Right leg": {
+          "overlap_frames": [
+            17,
+            18,
+            18.25,
+            18.5,
+            18.75,
+            19,
+            19.25,
+            19.5,
+            19.75,
+            20,
+            20.25,
+            20.5,
+            20.75
+          ],
+          "overlap_max_pairs": 12
+        }
+      },
+      "max_rail_span_error_mm": 0.000444,
+      "rise_mm": 613.64287,
+      "controls": {
+        "Left cuff_case_gap_mm": [
+          52.92836949,
+          334.49244499
+        ],
+        "Left hand_case_gap_mm": [
+          39.67407346,
+          498.75760078
+        ],
+        "Left leg_gap_mm": [
+          0.01056067,
+          490.85605145
+        ],
+        "Left pivot_transverse_midpoint_mm": [
+          1.419e-05,
+          0.00019898
+        ],
+        "Left wrist pivot_case_gap_mm": [
+          79.98451591,
+          516.93212986
+        ],
+        "Left wrist_origin_error_mm": [
+          2.98e-05,
+          0.00014901
+        ],
+        "Right cuff_case_gap_mm": [
+          57.73552135,
+          329.0746212
+        ],
+        "Right hand_case_gap_mm": [
+          55.25356159,
+          489.21450973
+        ],
+        "Right leg_gap_mm": [
+          0.00313336,
+          474.18016195
+        ],
+        "Right pivot_transverse_midpoint_mm": [
+          2.608e-05,
+          0.0002382
+        ],
+        "Right wrist pivot_case_gap_mm": [
+          87.19146252,
+          506.7935586
+        ],
+        "Right wrist_origin_error_mm": [
+          2.98e-05,
+          0.00014901
+        ],
+        "floor_mm": [
+          -0.17138509,
+          4.76e-06
+        ],
+        "grip_height_mm": [
+          741.46217108,
+          1360.42761803
+        ],
+        "grip_level_error_mm": [
+          0.0,
+          5.92285395
+        ],
+        "grip_span_mm": [
+          542.08355561,
+          927.42661127
+        ],
+        "hands_gap_mm": [
+          617.72304138,
+          974.41924286
+        ],
+        "socket_basis_error": [
+          0.0,
+          0.0
+        ],
+        "socket_error_mm": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "idle-loop": {
+      "frames": 73,
+      "contact": {}
+    },
+    "run-loop": {
+      "frames": 21,
+      "contact": {}
+    },
+    "turn": {
+      "frames": 37,
+      "contact": {}
+    },
+    "walk-loop": {
+      "frames": 31,
+      "contact": {}
+    }
+  },
+  "preview": {
+    "action_V113_rail_lift": {
+      "frames": 167,
+      "contact": {},
+      "max_rail_span_error_mm": 0.000444,
+      "rise_mm": 613.64284,
+      "controls": {
+        "Left cuff_case_gap_mm": [
+          80.05854487,
+          334.49244499
+        ],
+        "Left hand_case_gap_mm": [
+          65.95267355,
+          498.75760078
+        ],
+        "Left leg_gap_mm": [
+          16.02571271,
+          490.85605145
+        ],
+        "Left pivot_transverse_midpoint_mm": [
+          5.89e-06,
+          0.00019898
+        ],
+        "Left wrist pivot_case_gap_mm": [
+          144.09857988,
+          516.93212986
+        ],
+        "Left wrist_origin_error_mm": [
+          2.98e-05,
+          0.00014901
+        ],
+        "Right cuff_case_gap_mm": [
+          87.34060824,
+          329.0746212
+        ],
+        "Right hand_case_gap_mm": [
+          77.69264281,
+          489.21450973
+        ],
+        "Right leg_gap_mm": [
+          27.08109096,
+          474.18016195
+        ],
+        "Right pivot_transverse_midpoint_mm": [
+          2.608e-05,
+          0.0002382
+        ],
+        "Right wrist pivot_case_gap_mm": [
+          155.70947528,
+          506.7935586
+        ],
+        "Right wrist_origin_error_mm": [
+          2.98e-05,
+          0.00014901
+        ],
+        "floor_mm": [
+          -0.17138509,
+          4.76e-06
+        ],
+        "grip_height_mm": [
+          741.46211147,
+          1360.42761803
+        ],
+        "grip_level_error_mm": [
+          0.0,
+          5.92273474
+        ],
+        "grip_span_mm": [
+          542.08355561,
+          927.42661127
+        ],
+        "hands_gap_mm": [
+          617.72304138,
+          974.41924286
+        ],
+        "socket_basis_error": [
+          0.0,
+          5e-07
+        ],
+        "socket_error_mm": [
+          0.0,
+          0.00028097
+        ]
+      }
+    },
+    "idle-loop": {
+      "frames": 73,
+      "contact": {}
+    },
+    "run-loop": {
+      "frames": 21,
+      "contact": {}
+    },
+    "turn": {
+      "frames": 37,
+      "contact": {}
+    },
+    "walk-loop": {
+      "frames": 31,
+      "contact": {}
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "V407",
+  "close_sha256": "0cd466af5fb9f07a919922d4c1f9c4e91b2493acc0a96c0442eb341a613938be",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "e7dde46b4ab2d76f448099ac19429af1869545064c01d1166febb386d80f2d12",
+      "triangles": 4999,
+      "bytes": 663396
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "015ddaa576c99115d1b1dd67385766d5486e5ad3a6694c5c1f930a3260a8b6d9",
+      "triangles": 900,
+      "bytes": 355744
+    }
+  },
+  "validation": "lod/evidence/V407-validation.json",
+  "silhouette": "lod/evidence/V407-silhouettes.json",
+  "render": "lod/evidence/V407-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V407-silhouettes.json",
+  "switch_measurements": "lod/evidence/V407-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for Host of the Winter Regatta. 3,859 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V407-validation.json": "74d516b350905481c61b5a5ab487a0d7d3945259db58df0aae33efd68b80334a",
+    "lod/evidence/V407-silhouettes.json": "856cd327e5dfa50d468a08d0511534797db79ba628f70e38d3dffa410664b9eb",
+    "lod/evidence/V407-silhouettes.jpg": "0288e5e90c0d2f02b612243cd76aa3ce1a0f078ba87a7796c103d88f1c6e4b86"
+  }
+}

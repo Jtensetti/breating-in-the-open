@@ -97,7 +97,7 @@ func select_clip(name: String) -> void:
 # Godot disambiguates the close mesh named Seat and its attachment bone;
 # consolidated LOD imports no longer have that duplicate node name.
 func canonical(name: String) -> String:
-    return "Seat" if name=="Seat_2" else name
+    return name.trim_suffix("_2") if name=="Seat_2" or name.match("Spoon cloth ??_2") else name
 
 func desired(d: float) -> int:
     if active==0:

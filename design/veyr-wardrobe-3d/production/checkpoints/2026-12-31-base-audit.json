@@ -1,0 +1,59 @@
+{
+  "design_commit": "8d271e3303734f16ccf50f87a6668a3785687ebe",
+  "scope": "Original character production and additive calibration. Excludes distance meshes and solver approvals.",
+  "audit": [
+    "Checked 213 files. Failures: 0",
+    "final audit 213 of 213 bases verified. No plates pending."
+  ],
+  "finishing": {
+    "anatomy": 213,
+    "geometry": 213,
+    "rig": 213,
+    "animation": 213,
+    "cloth": 213,
+    "engine": 213
+  },
+  "sha256_manifest_references": 643,
+  "unique_sha256_manifest_files": 641,
+  "delivery": {
+    "characters": 213,
+    "clips": 1065,
+    "lowest_flat_sample_mm": [
+      -0.232,
+      "V121",
+      "action_V121_switch_lead"
+    ],
+    "materials": {
+      "1": 17,
+      "2": 160,
+      "3": 34,
+      "4": 2
+    },
+    "triangles": [
+      12150,
+      17988
+    ]
+  },
+  "calibration": "Live export calibration: 213/213 models, 12780 clip poses, 12649 poses with additive movement, 0 failed",
+  "roster_differences_stored_then_measured": {
+    "212": {
+      "min_clip_peak_deg": [
+        3.995,
+        3.998
+      ]
+    },
+    "222": {
+      "min_clip_peak_deg": [
+        4.008,
+        4.012
+      ]
+    }
+  },
+  "log_sha256": {
+    "actual-audit.log": "955c00c5be1d548c5cf00343272ad2e52126350d9a1c38c37dcd72e84090dc38",
+    "final-check_delivery.log": "d72873654f0f28c9b91fb99041b0b3b8a24300d466cd5d9b4d9e8ee8daa87e94",
+    "calibration-check.log": "72a84512618ae95ccf2bdd9c69e6786c6be31467187aa7d5cdd2f94a60f3e6be",
+    "calibration-repeat-1.log": "a4d045a123e4fcf0a587d30831f74eab85ca389ac5df50cabb9893ff80cd9a6d",
+    "calibration-repeat-2.log": "a4d045a123e4fcf0a587d30831f74eab85ca389ac5df50cabb9893ff80cd9a6d"
+  }
+}

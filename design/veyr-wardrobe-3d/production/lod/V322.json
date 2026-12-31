@@ -1,0 +1,30 @@
+{
+  "id": "V322",
+  "close_sha256": "8f0d6aec7547f878a541414be192dcad35dea103a44d6ce00c30b7af95040c2b",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "c6362a6fa4781d39c2d8d3726c8b23a538b25a953be37f6e2bbf5749c22c1fa6",
+      "triangles": 4999,
+      "bytes": 784136
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "7b4668255ded34a3fba60bdcf3906368e862614f5c6867cbfb69e62b84313824",
+      "triangles": 900,
+      "bytes": 475708
+    }
+  },
+  "validation": "lod/evidence/V322-validation.json",
+  "silhouette": "lod/evidence/V322-silhouettes.json",
+  "render": "lod/evidence/V322-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V322-silhouettes.json",
+  "switch_measurements": "lod/evidence/V322-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Weaver of Mushroom Baskets. 4,994 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V322-validation.json": "da7d179cbd881ad6a4d37ddb774bf5ab61b0b010e4f17bb58100ab9b13c6b4aa",
+    "lod/evidence/V322-silhouettes.json": "f9c321f2401d7d70d8e81b1fba4834565e525b4379ec69d48baca72ad3f87133",
+    "lod/evidence/V322-silhouettes.jpg": "d490f2b81a8d350a76f11aa012da4b024d9dfc67a6370dd49b8a6667f1bc58db"
+  }
+}

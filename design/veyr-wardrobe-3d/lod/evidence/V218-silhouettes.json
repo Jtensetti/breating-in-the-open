@@ -1,0 +1,283 @@
+{
+ "10m": {
+  "sha256": "7aeb7e00ea70e65a85696657f4dc7c6aa7bcfffc6db6dbc49f461246e9904238",
+  "contact_source": "production/poses/V218.json",
+  "section_triangles": {
+   "Bodice edge": 312,
+   "Jacket body": 780,
+   "Left train": 750,
+   "Navy fan": 1920,
+   "Pendant brush": 180,
+   "Plait": 1104,
+   "Plait clasp": 120,
+   "Riding belt": 314,
+   "Right train": 750,
+   "Shoulder cape": 684,
+   "Waist yoke": 284,
+   "garnets": 712,
+   "hand": 752,
+   "leg": 1504,
+   "leg embroidery": 388,
+   "long ear": 448,
+   "shoe": 496,
+   "train": 1500
+  },
+  "clips": {
+   "action_V218_gallop": {
+    "frames": 65,
+    "pairs": 15,
+    "lowest_mm": [
+     28.8421,
+     28.8426
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 15,
+    "lowest_mm": [
+     -0.0001,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 15,
+    "lowest_mm": [
+     -0.0002,
+     2.7434
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 15,
+    "lowest_mm": [
+     -0.0002,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 15,
+    "lowest_mm": [
+     -0.0002,
+     -0.0
+    ],
+    "crossing_frames": {}
+   }
+  }
+ },
+ "40m": {
+  "sha256": "bb82e455ef4d07f29d0c753de7caea35abdcfadee33a273c3c4cd4187affe686",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Bodice edge": 18,
+   "Jacket body": 296,
+   "Left train": 197,
+   "Navy fan": 426,
+   "Pendant brush": 50,
+   "Plait": 706,
+   "Plait clasp": 56,
+   "Riding belt": 100,
+   "Right train": 197,
+   "Shoulder cape": 172,
+   "Waist yoke": 172,
+   "garnets": 40,
+   "hand": 184,
+   "leg": 588,
+   "leg embroidery": 32,
+   "long ear": 32,
+   "shoe": 208,
+   "train": 394
+  },
+  "clips": {
+   "action_V218_gallop": {
+    "frames": 65,
+    "pairs": 15,
+    "lowest_mm": [
+     28.8421,
+     28.8426
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 15,
+    "lowest_mm": [
+     -0.0001,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 15,
+    "lowest_mm": [
+     -0.0002,
+     2.7434
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 15,
+    "lowest_mm": [
+     -0.0002,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 15,
+    "lowest_mm": [
+     -0.0002,
+     -0.0
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.963255,
+   "mean": 0.979944,
+   "views": {
+    "action_V218_gallop@16:0": 0.979724,
+    "action_V218_gallop@16:90": 0.973868,
+    "action_V218_gallop@16:180": 0.979724,
+    "action_V218_gallop@16:270": 0.973868,
+    "action_V218_gallop@32:0": 0.983051,
+    "action_V218_gallop@32:90": 0.972067,
+    "action_V218_gallop@32:180": 0.983051,
+    "action_V218_gallop@32:270": 0.972067,
+    "action_V218_gallop@48:0": 0.978763,
+    "action_V218_gallop@48:90": 0.963255,
+    "action_V218_gallop@48:180": 0.978763,
+    "action_V218_gallop@48:270": 0.963255,
+    "idle-loop@18:0": 0.981918,
+    "idle-loop@18:90": 0.982398,
+    "idle-loop@18:180": 0.981918,
+    "idle-loop@18:270": 0.982398,
+    "run-loop@7:0": 0.98505,
+    "run-loop@7:90": 0.977817,
+    "run-loop@7:180": 0.98505,
+    "run-loop@7:270": 0.977817,
+    "turn@15:0": 0.98527,
+    "turn@15:90": 0.980104,
+    "turn@15:180": 0.98527,
+    "turn@15:270": 0.980104,
+    "walk-loop@15:0": 0.987241,
+    "walk-loop@15:90": 0.988695,
+    "walk-loop@15:180": 0.987241,
+    "walk-loop@15:270": 0.988695
+   }
+  }
+ },
+ "120m": {
+  "sha256": "de0b4769e03068978a4187da1630a4a2cfed6618a013086c3e1326cff54d839a",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Bodice edge": 4,
+   "Jacket body": 72,
+   "Left train": 41,
+   "Navy fan": 25,
+   "Pendant brush": 4,
+   "Plait": 160,
+   "Plait clasp": 4,
+   "Riding belt": 22,
+   "Right train": 41,
+   "Shoulder cape": 48,
+   "Waist yoke": 52,
+   "garnets": 8,
+   "hand": 16,
+   "leg": 136,
+   "leg embroidery": 8,
+   "long ear": 8,
+   "shoe": 44,
+   "train": 82
+  },
+  "clips": {
+   "action_V218_gallop": {
+    "frames": 65,
+    "pairs": 15,
+    "lowest_mm": [
+     29.3658,
+     29.3662
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 15,
+    "lowest_mm": [
+     -0.0001,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 15,
+    "lowest_mm": [
+     -0.0002,
+     2.7434
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 15,
+    "lowest_mm": [
+     -0.0002,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 15,
+    "lowest_mm": [
+     -0.0002,
+     -0.0
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.844961,
+   "mean": 0.899944,
+   "views": {
+    "action_V218_gallop@16:0": 0.867188,
+    "action_V218_gallop@16:90": 0.867188,
+    "action_V218_gallop@16:180": 0.867188,
+    "action_V218_gallop@16:270": 0.867188,
+    "action_V218_gallop@32:0": 0.907563,
+    "action_V218_gallop@32:90": 0.854167,
+    "action_V218_gallop@32:180": 0.907563,
+    "action_V218_gallop@32:270": 0.854167,
+    "action_V218_gallop@48:0": 0.858268,
+    "action_V218_gallop@48:90": 0.844961,
+    "action_V218_gallop@48:180": 0.858268,
+    "action_V218_gallop@48:270": 0.844961,
+    "idle-loop@18:0": 0.924658,
+    "idle-loop@18:90": 0.948454,
+    "idle-loop@18:180": 0.924658,
+    "idle-loop@18:270": 0.948454,
+    "run-loop@7:0": 0.931818,
+    "run-loop@7:90": 0.918699,
+    "run-loop@7:180": 0.931818,
+    "run-loop@7:270": 0.918699,
+    "turn@15:0": 0.926471,
+    "turn@15:90": 0.916031,
+    "turn@15:180": 0.926471,
+    "turn@15:270": 0.916031,
+    "walk-loop@15:0": 0.92029,
+    "walk-loop@15:90": 0.913462,
+    "walk-loop@15:180": 0.92029,
+    "walk-loop@15:270": 0.913462
+   }
+  }
+ }
+}

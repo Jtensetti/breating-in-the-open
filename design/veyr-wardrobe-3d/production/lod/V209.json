@@ -1,0 +1,30 @@
+{
+  "id": "V209",
+  "close_sha256": "69369281709bb8c418d0e250244f5c61b8893559b8870f80a7f5bd2668d36b32",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "a6bf9e45ea800a0e8ab0112251f6d03589e9a3af405af77417275bd4267825b0",
+      "triangles": 4999,
+      "bytes": 750536
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "74683bf78727ade47f3160c9e27d80830c8adf03ebda2150a2f0a9b0679bc106",
+      "triangles": 883,
+      "bytes": 461600
+    }
+  },
+  "validation": "lod/evidence/V209-validation.json",
+  "silhouette": "lod/evidence/V209-silhouettes.json",
+  "render": "lod/evidence/V209-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V209-silhouettes.json",
+  "switch_measurements": "lod/evidence/V209-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Card Player in the Tent. 2,724 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V209-validation.json": "2aea20be1baf1ff5742fd7ad30ddfa97f11f5215e774145f8a4c26e184a4d150",
+    "lod/evidence/V209-silhouettes.json": "56f5555f59d8b5951f00938ba1198925457465a0cfd357acb2da3da5861e0d2f",
+    "lod/evidence/V209-silhouettes.jpg": "7ec1185ad45e0d289759c4858524e2b989bf14b8a89ce6609946c4b7b6cb85a1"
+  }
+}

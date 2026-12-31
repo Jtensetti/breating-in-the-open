@@ -1,0 +1,289 @@
+{
+ "10m": {
+  "sha256": "93b0d5eb984427867b9146ae98aaa35cf245d53c2372942c96b0dcee9a8baced",
+  "contact_source": "production/poses/V420.json",
+  "section_triangles": {
+   "Blonde bob": 1360,
+   "Brass rose": 432,
+   "Fitted jacket": 1084,
+   "Left copper flounces": 392,
+   "Left copper tiers": 1720,
+   "Left hand": 336,
+   "Left shoe": 508,
+   "Right copper flounces": 392,
+   "Right copper tiers": 1720,
+   "Right hand": 336,
+   "Right shoe": 508,
+   "copper flounces": 784,
+   "copper tiers": 3440,
+   "hand": 672,
+   "heel": 152,
+   "horn": 1252,
+   "leg": 1272,
+   "shoe": 1016,
+   "silk loop": 252,
+   "sleeve": 1016
+  },
+  "clips": {
+   "action_V420_theatre": {
+    "frames": 65,
+    "pairs": 26,
+    "lowest_mm": [
+     -0.0008,
+     0.0
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 18,
+    "lowest_mm": [
+     -0.0001,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 18,
+    "lowest_mm": [
+     -0.0006,
+     2.341
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 18,
+    "lowest_mm": [
+     -0.0002,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 18,
+    "lowest_mm": [
+     -0.0002,
+     0.0001
+    ],
+    "crossing_frames": {}
+   }
+  }
+ },
+ "40m": {
+  "sha256": "d835433ff40808269ef9bea8bcd069c61275bb2f3797b7f3c36edf52fc575678",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Blonde bob": 864,
+   "Brass rose": 4,
+   "Fitted jacket": 296,
+   "Left copper flounces": 134,
+   "Left copper tiers": 457,
+   "Left hand": 30,
+   "Left shoe": 162,
+   "Right copper flounces": 134,
+   "Right copper tiers": 455,
+   "Right hand": 28,
+   "Right shoe": 150,
+   "copper flounces": 268,
+   "copper tiers": 912,
+   "hand": 58,
+   "heel": 28,
+   "horn": 462,
+   "leg": 450,
+   "shoe": 312,
+   "silk loop": 50,
+   "sleeve": 332
+  },
+  "clips": {
+   "action_V420_theatre": {
+    "frames": 65,
+    "pairs": 26,
+    "lowest_mm": [
+     -0.0008,
+     0.0
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 18,
+    "lowest_mm": [
+     -0.0001,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 18,
+    "lowest_mm": [
+     -0.0006,
+     2.341
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 18,
+    "lowest_mm": [
+     -0.0002,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 18,
+    "lowest_mm": [
+     -0.0002,
+     0.0001
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.956204,
+   "mean": 0.971737,
+   "views": {
+    "action_V420_theatre@16:0": 0.967816,
+    "action_V420_theatre@16:90": 0.969163,
+    "action_V420_theatre@16:180": 0.967816,
+    "action_V420_theatre@16:270": 0.969163,
+    "action_V420_theatre@32:0": 0.963118,
+    "action_V420_theatre@32:90": 0.960486,
+    "action_V420_theatre@32:180": 0.963118,
+    "action_V420_theatre@32:270": 0.960486,
+    "action_V420_theatre@48:0": 0.967007,
+    "action_V420_theatre@48:90": 0.956204,
+    "action_V420_theatre@48:180": 0.967007,
+    "action_V420_theatre@48:270": 0.956204,
+    "idle-loop@18:0": 0.975983,
+    "idle-loop@18:90": 0.979123,
+    "idle-loop@18:180": 0.975983,
+    "idle-loop@18:270": 0.979123,
+    "run-loop@7:0": 0.969321,
+    "run-loop@7:90": 0.977314,
+    "run-loop@7:180": 0.969321,
+    "run-loop@7:270": 0.977314,
+    "turn@15:0": 0.981673,
+    "turn@15:90": 0.979625,
+    "turn@15:180": 0.981673,
+    "turn@15:270": 0.979625,
+    "walk-loop@15:0": 0.978261,
+    "walk-loop@15:90": 0.979226,
+    "walk-loop@15:180": 0.978261,
+    "walk-loop@15:270": 0.979226
+   }
+  }
+ },
+ "120m": {
+  "sha256": "f28713d2317b019a78ea04af88d6456958ab1e008171ab44f06186f86e4d7f85",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Blonde bob": 16,
+   "Brass rose": 1,
+   "Fitted jacket": 100,
+   "Left copper flounces": 33,
+   "Left copper tiers": 61,
+   "Left hand": 10,
+   "Left shoe": 40,
+   "Right copper flounces": 33,
+   "Right copper tiers": 61,
+   "Right hand": 6,
+   "Right shoe": 42,
+   "copper flounces": 66,
+   "copper tiers": 122,
+   "hand": 16,
+   "heel": 12,
+   "horn": 110,
+   "leg": 118,
+   "shoe": 82,
+   "silk loop": 14,
+   "sleeve": 100
+  },
+  "clips": {
+   "action_V420_theatre": {
+    "frames": 65,
+    "pairs": 26,
+    "lowest_mm": [
+     -0.0008,
+     0.0
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 18,
+    "lowest_mm": [
+     -0.0001,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 18,
+    "lowest_mm": [
+     -0.0005,
+     2.341
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 18,
+    "lowest_mm": [
+     -0.0002,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 18,
+    "lowest_mm": [
+     -0.0002,
+     0.0001
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.860759,
+   "mean": 0.919049,
+   "views": {
+    "action_V420_theatre@16:0": 0.967742,
+    "action_V420_theatre@16:90": 0.860759,
+    "action_V420_theatre@16:180": 0.967742,
+    "action_V420_theatre@16:270": 0.860759,
+    "action_V420_theatre@32:0": 0.886525,
+    "action_V420_theatre@32:90": 0.873239,
+    "action_V420_theatre@32:180": 0.886525,
+    "action_V420_theatre@32:270": 0.873239,
+    "action_V420_theatre@48:0": 0.927152,
+    "action_V420_theatre@48:90": 0.87013,
+    "action_V420_theatre@48:180": 0.927152,
+    "action_V420_theatre@48:270": 0.87013,
+    "idle-loop@18:0": 0.916129,
+    "idle-loop@18:90": 0.942857,
+    "idle-loop@18:180": 0.916129,
+    "idle-loop@18:270": 0.942857,
+    "run-loop@7:0": 0.879518,
+    "run-loop@7:90": 0.950413,
+    "run-loop@7:180": 0.879518,
+    "run-loop@7:270": 0.950413,
+    "turn@15:0": 0.935714,
+    "turn@15:90": 0.954198,
+    "turn@15:180": 0.935714,
+    "turn@15:270": 0.954198,
+    "walk-loop@15:0": 0.919255,
+    "walk-loop@15:90": 0.983051,
+    "walk-loop@15:180": 0.919255,
+    "walk-loop@15:270": 0.983051
+   }
+  }
+ }
+}

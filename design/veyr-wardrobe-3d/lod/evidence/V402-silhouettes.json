@@ -1,0 +1,262 @@
+{
+ "10m": {
+  "sha256": "64a31476e66cda5d29143bc730a2d8b28f8796a73f56792cdb61a028ffa6ccce",
+  "contact_source": "production/poses/V402.json",
+  "section_triangles": {
+   "Grasping tail": 716,
+   "Ivory tassel": 400,
+   "Overlapping skirts": 1728,
+   "Skull": 828,
+   "Tassel setting": 100,
+   "Wire funnel": 320,
+   "eye": 1580,
+   "hand": 1128,
+   "organza": 576,
+   "platform": 652,
+   "shoe": 504
+  },
+  "clips": {
+   "action_V402_three_steps": {
+    "frames": 65,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 11,
+    "lowest_mm": [
+     0.0,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0001,
+     0.6778
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0001,
+     0.0002
+    ],
+    "crossing_frames": {}
+   }
+  }
+ },
+ "40m": {
+  "sha256": "1b08afe102f7fdc876f6a8e7c5a5028d11a5279e761bfcf25e29f2357c05797a",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Grasping tail": 190,
+   "Ivory tassel": 306,
+   "Overlapping skirts": 859,
+   "Skull": 226,
+   "Tassel setting": 44,
+   "Wire funnel": 75,
+   "eye": 228,
+   "hand": 196,
+   "organza": 408,
+   "platform": 148,
+   "shoe": 190
+  },
+  "clips": {
+   "action_V402_three_steps": {
+    "frames": 65,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 11,
+    "lowest_mm": [
+     0.0,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0001,
+     0.6778
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0001,
+     0.0002
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.970297,
+   "mean": 0.988998,
+   "views": {
+    "action_V402_three_steps@16:0": 0.996571,
+    "action_V402_three_steps@16:90": 0.985549,
+    "action_V402_three_steps@16:180": 0.996571,
+    "action_V402_three_steps@16:270": 0.985549,
+    "action_V402_three_steps@32:0": 0.993557,
+    "action_V402_three_steps@32:90": 0.994911,
+    "action_V402_three_steps@32:180": 0.993557,
+    "action_V402_three_steps@32:270": 0.994911,
+    "action_V402_three_steps@48:0": 0.984058,
+    "action_V402_three_steps@48:90": 0.98627,
+    "action_V402_three_steps@48:180": 0.984058,
+    "action_V402_three_steps@48:270": 0.98627,
+    "idle-loop@18:0": 0.994505,
+    "idle-loop@18:90": 0.970297,
+    "idle-loop@18:180": 0.994505,
+    "idle-loop@18:270": 0.970297,
+    "run-loop@7:0": 0.997812,
+    "run-loop@7:90": 0.973988,
+    "run-loop@7:180": 0.997812,
+    "run-loop@7:270": 0.973988,
+    "turn@15:0": 0.997546,
+    "turn@15:90": 0.988079,
+    "turn@15:180": 0.997546,
+    "turn@15:270": 0.988079,
+    "walk-loop@15:0": 0.997797,
+    "walk-loop@15:90": 0.98503,
+    "walk-loop@15:180": 0.997797,
+    "walk-loop@15:270": 0.98503
+   }
+  }
+ },
+ "120m": {
+  "sha256": "d3297bd24434a5794cbe9183af769d50f4d96617795d2432cd421aa8ad8dd866",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Grasping tail": 40,
+   "Ivory tassel": 6,
+   "Overlapping skirts": 80,
+   "Skull": 56,
+   "Tassel setting": 4,
+   "Wire funnel": 19,
+   "eye": 16,
+   "hand": 10,
+   "organza": 70,
+   "platform": 32,
+   "shoe": 38
+  },
+  "clips": {
+   "action_V402_three_steps": {
+    "frames": 65,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 11,
+    "lowest_mm": [
+     0.0,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0001,
+     0.6778
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0001,
+     0.0002
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.881579,
+   "mean": 0.953426,
+   "views": {
+    "action_V402_three_steps@16:0": 0.969072,
+    "action_V402_three_steps@16:90": 0.936709,
+    "action_V402_three_steps@16:180": 0.969072,
+    "action_V402_three_steps@16:270": 0.936709,
+    "action_V402_three_steps@32:0": 0.977011,
+    "action_V402_three_steps@32:90": 0.977528,
+    "action_V402_three_steps@32:180": 0.977011,
+    "action_V402_three_steps@32:270": 0.977528,
+    "action_V402_three_steps@48:0": 0.935065,
+    "action_V402_three_steps@48:90": 0.978723,
+    "action_V402_three_steps@48:180": 0.935065,
+    "action_V402_three_steps@48:270": 0.978723,
+    "idle-loop@18:0": 1.0,
+    "idle-loop@18:90": 0.907692,
+    "idle-loop@18:180": 1.0,
+    "idle-loop@18:270": 0.907692,
+    "run-loop@7:0": 0.979592,
+    "run-loop@7:90": 0.884615,
+    "run-loop@7:180": 0.979592,
+    "run-loop@7:270": 0.884615,
+    "turn@15:0": 0.956522,
+    "turn@15:90": 0.963855,
+    "turn@15:180": 0.956522,
+    "turn@15:270": 0.963855,
+    "walk-loop@15:0": 1.0,
+    "walk-loop@15:90": 0.881579,
+    "walk-loop@15:180": 1.0,
+    "walk-loop@15:270": 0.881579
+   }
+  }
+ }
+}

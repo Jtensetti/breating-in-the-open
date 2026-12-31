@@ -1,0 +1,280 @@
+{
+ "10m": {
+  "sha256": "4445cfbad1447f638276f88e4debe99a006ea39c8d9a66092a71da24a95b4ebb",
+  "contact_source": "production/poses/V304.json",
+  "section_triangles": {
+   "Double fluted collar": 1368,
+   "Flowered apron": 1344,
+   "Folded nape and cowl": 762,
+   "Gilt scalloped hem": 1136,
+   "Gold apron stripe": 96,
+   "Head and ears": 688,
+   "Ivory mask": 1530,
+   "Left removable ankle braid": 548,
+   "Left shoe": 744,
+   "Raised hood and vine stitch": 2092,
+   "Right removable ankle braid": 548,
+   "Right shoe": 744,
+   "gathered trouser leg": 1432,
+   "hand and forearm": 1512,
+   "removable ankle braid": 1096,
+   "shoe": 1488,
+   "slashed sleeve": 1808
+  },
+  "clips": {
+   "action_V304_replace": {
+    "frames": 65,
+    "pairs": 19,
+    "lowest_mm": [
+     -0.0003,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 19,
+    "lowest_mm": [
+     -0.0,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 19,
+    "lowest_mm": [
+     -0.0004,
+     2.4976
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 19,
+    "lowest_mm": [
+     -0.0002,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 19,
+    "lowest_mm": [
+     -0.0001,
+     0.0001
+    ],
+    "crossing_frames": {}
+   }
+  }
+ },
+ "40m": {
+  "sha256": "e11128e239aa05a3a2a9ae660cf3be1dc7790fe849adb59612281e2e471690db",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Double fluted collar": 436,
+   "Flowered apron": 117,
+   "Folded nape and cowl": 304,
+   "Gilt scalloped hem": 157,
+   "Gold apron stripe": 12,
+   "Head and ears": 414,
+   "Ivory mask": 38,
+   "Left removable ankle braid": 92,
+   "Left shoe": 194,
+   "Raised hood and vine stitch": 1246,
+   "Right removable ankle braid": 92,
+   "Right shoe": 194,
+   "gathered trouser leg": 582,
+   "hand and forearm": 204,
+   "removable ankle braid": 184,
+   "shoe": 388,
+   "slashed sleeve": 334
+  },
+  "clips": {
+   "action_V304_replace": {
+    "frames": 65,
+    "pairs": 19,
+    "lowest_mm": [
+     -0.0003,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 19,
+    "lowest_mm": [
+     -0.0,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 19,
+    "lowest_mm": [
+     -0.0004,
+     2.4976
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 19,
+    "lowest_mm": [
+     -0.0002,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 19,
+    "lowest_mm": [
+     -0.0001,
+     0.0001
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.971067,
+   "mean": 0.979529,
+   "views": {
+    "action_V304_replace@16:0": 0.97561,
+    "action_V304_replace@16:90": 0.973494,
+    "action_V304_replace@16:180": 0.97561,
+    "action_V304_replace@16:270": 0.973494,
+    "action_V304_replace@32:0": 0.981079,
+    "action_V304_replace@32:90": 0.971951,
+    "action_V304_replace@32:180": 0.981079,
+    "action_V304_replace@32:270": 0.971951,
+    "action_V304_replace@48:0": 0.982987,
+    "action_V304_replace@48:90": 0.979419,
+    "action_V304_replace@48:180": 0.982987,
+    "action_V304_replace@48:270": 0.979419,
+    "idle-loop@18:0": 0.98323,
+    "idle-loop@18:90": 0.986318,
+    "idle-loop@18:180": 0.98323,
+    "idle-loop@18:270": 0.986318,
+    "run-loop@7:0": 0.971067,
+    "run-loop@7:90": 0.97641,
+    "run-loop@7:180": 0.971067,
+    "run-loop@7:270": 0.97641,
+    "turn@15:0": 0.983493,
+    "turn@15:90": 0.98989,
+    "turn@15:180": 0.983493,
+    "turn@15:270": 0.98989,
+    "walk-loop@15:0": 0.975111,
+    "walk-loop@15:90": 0.983352,
+    "walk-loop@15:180": 0.975111,
+    "walk-loop@15:270": 0.983352
+   }
+  }
+ },
+ "120m": {
+  "sha256": "db5f0701aebbadc5f520e39f1c6828aefc68d04e516445425a4c386d01b6be02",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Double fluted collar": 85,
+   "Flowered apron": 19,
+   "Folded nape and cowl": 11,
+   "Gilt scalloped hem": 11,
+   "Gold apron stripe": 5,
+   "Head and ears": 74,
+   "Ivory mask": 8,
+   "Left removable ankle braid": 16,
+   "Left shoe": 34,
+   "Raised hood and vine stitch": 243,
+   "Right removable ankle braid": 16,
+   "Right shoe": 34,
+   "gathered trouser leg": 142,
+   "hand and forearm": 36,
+   "removable ankle braid": 32,
+   "shoe": 68,
+   "slashed sleeve": 56
+  },
+  "clips": {
+   "action_V304_replace": {
+    "frames": 65,
+    "pairs": 19,
+    "lowest_mm": [
+     3.5872,
+     3.5877
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 19,
+    "lowest_mm": [
+     3.5874,
+     3.5877
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 19,
+    "lowest_mm": [
+     3.5871,
+     6.0849
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 19,
+    "lowest_mm": [
+     3.5873,
+     3.5877
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 19,
+    "lowest_mm": [
+     3.5873,
+     3.5875
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.879699,
+   "mean": 0.917057,
+   "views": {
+    "action_V304_replace@16:0": 0.926829,
+    "action_V304_replace@16:90": 0.924731,
+    "action_V304_replace@16:180": 0.926829,
+    "action_V304_replace@16:270": 0.924731,
+    "action_V304_replace@32:0": 0.89916,
+    "action_V304_replace@32:90": 0.912088,
+    "action_V304_replace@32:180": 0.89916,
+    "action_V304_replace@32:270": 0.912088,
+    "action_V304_replace@48:0": 0.918699,
+    "action_V304_replace@48:90": 0.933333,
+    "action_V304_replace@48:180": 0.918699,
+    "action_V304_replace@48:270": 0.933333,
+    "idle-loop@18:0": 0.879699,
+    "idle-loop@18:90": 0.920455,
+    "idle-loop@18:180": 0.879699,
+    "idle-loop@18:270": 0.920455,
+    "run-loop@7:0": 0.891473,
+    "run-loop@7:90": 0.898148,
+    "run-loop@7:180": 0.891473,
+    "run-loop@7:270": 0.898148,
+    "turn@15:0": 0.952756,
+    "turn@15:90": 0.95,
+    "turn@15:180": 0.952756,
+    "turn@15:270": 0.95,
+    "walk-loop@15:0": 0.884615,
+    "walk-loop@15:90": 0.946809,
+    "walk-loop@15:180": 0.884615,
+    "walk-loop@15:270": 0.946809
+   }
+  }
+ }
+}

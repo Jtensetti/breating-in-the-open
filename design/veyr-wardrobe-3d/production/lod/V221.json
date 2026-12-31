@@ -1,0 +1,30 @@
+{
+  "id": "V221",
+  "close_sha256": "69d3aae0021c635e78e96d9bdf74711a6a1696ff98e5c8bd11fc97301ed5c19e",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "b0be3403f78a56184625a2c913ac3fbd75790ac7677b63e8e54af6e5c94d5ff0",
+      "triangles": 4999,
+      "bytes": 547708
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "a6625db13b420bef2e22bf00af9508c382264e4f9669151a3030b0ba88e02488",
+      "triangles": 900,
+      "bytes": 236676
+    }
+  },
+  "validation": "lod/evidence/V221-validation.json",
+  "silhouette": "lod/evidence/V221-silhouettes.json",
+  "render": "lod/evidence/V221-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V221-silhouettes.json",
+  "switch_measurements": "lod/evidence/V221-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Master Tentmaker. 9,307 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V221-validation.json": "e017ab7ba0f95160e577996b8b1c89486c64009d24ad6472181e65cdd0f6e60e",
+    "lod/evidence/V221-silhouettes.json": "b074082de26ed134d3297034746494d136e89baaaa2ac62b2b9b4382c4dd5cdc",
+    "lod/evidence/V221-silhouettes.jpg": "a584726bd2a41c6b8229c7c54f4ec845c7123f07750879f9c9594965f975d8c5"
+  }
+}

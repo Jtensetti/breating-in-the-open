@@ -1,0 +1,30 @@
+{
+  "id": "V310",
+  "close_sha256": "4ee7eb242cdfa3a3234eed2c974b7615376fcb6fb8e3e70c2cebd8c2c6585fd8",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "5c75ef615d926b01f25e291a2b154c3bde61f183f591c09b77ed9e5384ded1f9",
+      "triangles": 5000,
+      "bytes": 683116
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "fbead7dadc4a9f08b3e638ca127cfd5fe11d0404ba538961c613d33b2dc65dfb",
+      "triangles": 899,
+      "bytes": 382608
+    }
+  },
+  "validation": "lod/evidence/V310-validation.json",
+  "silhouette": "lod/evidence/V310-silhouettes.json",
+  "render": "lod/evidence/V310-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V310-silhouettes.json",
+  "switch_measurements": "lod/evidence/V310-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Button Caster on His Day Off. 3,178 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V310-validation.json": "2123bd54b7ad21862644deea938243252a4ff21dacd4662072fc1d8448bac94a",
+    "lod/evidence/V310-silhouettes.json": "3dfc366b045f9a113c80274a0a3a1e7cf32d4e10261c7a2f28cf8822d5b2ae9b",
+    "lod/evidence/V310-silhouettes.jpg": "b301ed9592a394d175030bf7bd48f659bdcb829d1da5bebf6d26498d0c111d50"
+  }
+}

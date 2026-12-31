@@ -1,0 +1,30 @@
+{
+  "id": "V314",
+  "close_sha256": "1d91712c2209df4e4c56c3f3e72597e48838a990fe6e71ec49c1f326bee961e9",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "6be031f1b818f347665b892d490e66cc57fafef3df424976bd9eada73291f666",
+      "triangles": 5000,
+      "bytes": 786564
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "f7fd6f4c892f9ae7f302d126d0ef812af8b06beab3cb6b309f6318e7953f9729",
+      "triangles": 899,
+      "bytes": 439632
+    }
+  },
+  "validation": "lod/evidence/V314-validation.json",
+  "silhouette": "lod/evidence/V314-silhouettes.json",
+  "render": "lod/evidence/V314-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V314-silhouettes.json",
+  "switch_measurements": "lod/evidence/V314-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Chimney Sweep on His Way Home. 13,166 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V314-validation.json": "869c3603244c64c60b477a1e8d837637257a7647ff361ad6775bae280f3adcd4",
+    "lod/evidence/V314-silhouettes.json": "6593cbcce45130dec5f4fa2023650b09a6c2348d3c4aaa6466406762d0d74c9a",
+    "lod/evidence/V314-silhouettes.jpg": "4304156dc89f6788db18cd5ce421041ef760e8bc57929d930832cbe76526439d"
+  }
+}

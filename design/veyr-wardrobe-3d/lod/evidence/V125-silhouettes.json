@@ -1,0 +1,277 @@
+{
+ "10m": {
+  "sha256": "911c5b79b2016d0c7ac14c3a8f80f870bf38cc6d1eba7e4201b39b591c938456",
+  "contact_source": "production/poses/V125.json",
+  "section_triangles": {
+   "Left carbon socket": 156,
+   "Left inner arm": 356,
+   "Left racing panel": 978,
+   "Left shoe": 284,
+   "Left sleeve": 476,
+   "Left spring leaves": 104,
+   "Nape": 176,
+   "Raised collar": 120,
+   "Right leg": 676,
+   "Right racing panel": 978,
+   "Right shoe": 284,
+   "Right sleeve": 476,
+   "hand": 752,
+   "horn": 1272,
+   "leg": 1072,
+   "racing panel": 1956
+  },
+  "clips": {
+   "action_V125_launch": {
+    "frames": 65,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0025,
+     5.8919
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0004,
+     -0.0
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0016,
+     2.7265
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0005,
+     0.0
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0012,
+     0.0003
+    ],
+    "crossing_frames": {}
+   }
+  }
+ },
+ "40m": {
+  "sha256": "d036799623e34c705aa073f6ff46a2f230236d18851b3d3b8f54a588b3db19e0",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Left carbon socket": 66,
+   "Left inner arm": 184,
+   "Left racing panel": 348,
+   "Left shoe": 98,
+   "Left sleeve": 386,
+   "Left spring leaves": 100,
+   "Nape": 78,
+   "Raised collar": 44,
+   "Right leg": 312,
+   "Right racing panel": 348,
+   "Right shoe": 102,
+   "Right sleeve": 282,
+   "hand": 242,
+   "horn": 498,
+   "leg": 514,
+   "racing panel": 696
+  },
+  "clips": {
+   "action_V125_launch": {
+    "frames": 65,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0024,
+     6.28
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0004,
+     -0.0
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0016,
+     5.8682
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0005,
+     0.0
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0012,
+     1.6059
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.97651,
+   "mean": 0.986369,
+   "views": {
+    "action_V125_launch@16:0": 0.97651,
+    "action_V125_launch@16:90": 0.988189,
+    "action_V125_launch@16:180": 0.97651,
+    "action_V125_launch@16:270": 0.988189,
+    "action_V125_launch@32:0": 0.988056,
+    "action_V125_launch@32:90": 0.984906,
+    "action_V125_launch@32:180": 0.988056,
+    "action_V125_launch@32:270": 0.984906,
+    "action_V125_launch@48:0": 0.988248,
+    "action_V125_launch@48:90": 0.988957,
+    "action_V125_launch@48:180": 0.988248,
+    "action_V125_launch@48:270": 0.988957,
+    "idle-loop@18:0": 0.987805,
+    "idle-loop@18:90": 0.985759,
+    "idle-loop@18:180": 0.987805,
+    "idle-loop@18:270": 0.985759,
+    "run-loop@7:0": 0.985325,
+    "run-loop@7:90": 0.98263,
+    "run-loop@7:180": 0.985325,
+    "run-loop@7:270": 0.98263,
+    "turn@15:0": 0.989372,
+    "turn@15:90": 0.989775,
+    "turn@15:180": 0.989372,
+    "turn@15:270": 0.989775,
+    "walk-loop@15:0": 0.990826,
+    "walk-loop@15:90": 0.982804,
+    "walk-loop@15:180": 0.990826,
+    "walk-loop@15:270": 0.982804
+   }
+  }
+ },
+ "120m": {
+  "sha256": "0ef45aab2b95ac0c0654f1b9cc26e0ff94364211ac56e6c71c7c5eb97ed7dc7a",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Left carbon socket": 14,
+   "Left inner arm": 54,
+   "Left racing panel": 41,
+   "Left shoe": 20,
+   "Left sleeve": 162,
+   "Left spring leaves": 28,
+   "Nape": 14,
+   "Raised collar": 10,
+   "Right leg": 62,
+   "Right racing panel": 41,
+   "Right shoe": 26,
+   "Right sleeve": 50,
+   "hand": 14,
+   "horn": 94,
+   "leg": 112,
+   "racing panel": 82
+  },
+  "clips": {
+   "action_V125_launch": {
+    "frames": 65,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0024,
+     6.28
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0004,
+     -0.0
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0016,
+     5.8685
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0005,
+     0.0
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0012,
+     1.6061
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.879518,
+   "mean": 0.909733,
+   "views": {
+    "action_V125_launch@16:0": 0.891089,
+    "action_V125_launch@16:90": 0.879518,
+    "action_V125_launch@16:180": 0.891089,
+    "action_V125_launch@16:270": 0.879518,
+    "action_V125_launch@32:0": 0.917431,
+    "action_V125_launch@32:90": 0.901099,
+    "action_V125_launch@32:180": 0.917431,
+    "action_V125_launch@32:270": 0.901099,
+    "action_V125_launch@48:0": 0.908257,
+    "action_V125_launch@48:90": 0.905263,
+    "action_V125_launch@48:180": 0.908257,
+    "action_V125_launch@48:270": 0.905263,
+    "idle-loop@18:0": 0.907407,
+    "idle-loop@18:90": 0.942029,
+    "idle-loop@18:180": 0.907407,
+    "idle-loop@18:270": 0.942029,
+    "run-loop@7:0": 0.914286,
+    "run-loop@7:90": 0.911111,
+    "run-loop@7:180": 0.914286,
+    "run-loop@7:270": 0.911111,
+    "turn@15:0": 0.912281,
+    "turn@15:90": 0.916667,
+    "turn@15:180": 0.912281,
+    "turn@15:270": 0.916667,
+    "walk-loop@15:0": 0.929825,
+    "walk-loop@15:90": 0.9,
+    "walk-loop@15:180": 0.929825,
+    "walk-loop@15:270": 0.9
+   }
+  }
+ }
+}

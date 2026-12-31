@@ -1,0 +1,30 @@
+{
+  "id": "V218",
+  "close_sha256": "7aeb7e00ea70e65a85696657f4dc7c6aa7bcfffc6db6dbc49f461246e9904238",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "bb82e455ef4d07f29d0c753de7caea35abdcfadee33a273c3c4cd4187affe686",
+      "triangles": 4999,
+      "bytes": 689912
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "de0b4769e03068978a4187da1630a4a2cfed6618a013086c3e1326cff54d839a",
+      "triangles": 899,
+      "bytes": 404368
+    }
+  },
+  "validation": "lod/evidence/V218-validation.json",
+  "silhouette": "lod/evidence/V218-silhouettes.json",
+  "render": "lod/evidence/V218-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V218-silhouettes.json",
+  "switch_measurements": "lod/evidence/V218-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Moonlight Ride. 3,405 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V218-validation.json": "e33f7b0ebfeacbfb37ddfe4fd2403101110a1a4051b10b873e6edd5134045e26",
+    "lod/evidence/V218-silhouettes.json": "c3a543420dca2f57943af74e34e9c4096294601e524ae4a8c3ae4ce3925eab25",
+    "lod/evidence/V218-silhouettes.jpg": "32edb7e80b822e45b439901a955066d1ad4b629f5e48ecab2a79865799fa92f4"
+  }
+}

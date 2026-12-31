@@ -1,0 +1,30 @@
+{
+  "id": "V408",
+  "close_sha256": "362846831f109be7ca535180b9d3e43f93b2c3147b78964aae91ca364f40e249",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "831907df612c84285fc5dc54abeb1358783793a54ed14c567af25cea8af39c83",
+      "triangles": 5000,
+      "bytes": 603192
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "362b30acfbd135f2eaf180ba8c4f722b429447ef2f92d06207a69511c67c9b2f",
+      "triangles": 900,
+      "bytes": 308340
+    }
+  },
+  "validation": "lod/evidence/V408-validation.json",
+  "silhouette": "lod/evidence/V408-silhouettes.json",
+  "render": "lod/evidence/V408-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V408-silhouettes.json",
+  "switch_measurements": "lod/evidence/V408-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Banker at the Spring Auction. 2,724 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V408-validation.json": "2e75d08e357a457c2419f074b7d2ff00136de52ffe70cea9394f8077c63f6013",
+    "lod/evidence/V408-silhouettes.json": "7cc0a78f817fdb3addea1b618cb09336f05f334149d585a1d569a5cec60f481f",
+    "lod/evidence/V408-silhouettes.jpg": "27bc772832b4168d4bc811c5b2471f05f01bfd9c8684fc95b9aab6fe3c855b23"
+  }
+}

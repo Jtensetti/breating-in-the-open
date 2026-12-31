@@ -1,0 +1,30 @@
+{
+  "id": "V404",
+  "close_sha256": "9f70978ccd43e2e8c3d6c13d036d09183c0802ac0a3e62e640664fd47261de5b",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "3028e22e730a43016132078ea9bc16fdbac352f1d8f9d68e3335181048ec8e65",
+      "triangles": 4999,
+      "bytes": 583956
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "a6cbd30abd42ad68943be9502ff09685dbf854c543a5a3344893a6f44593002d",
+      "triangles": 899,
+      "bytes": 294008
+    }
+  },
+  "validation": "lod/evidence/V404-validation.json",
+  "silhouette": "lod/evidence/V404-silhouettes.json",
+  "render": "lod/evidence/V404-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V404-silhouettes.json",
+  "switch_measurements": "lod/evidence/V404-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for Owner of the Lock Stair. 5,221 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V404-validation.json": "25203e366a4a1c986ef0636b71550acab2a022ffa67aa9d5cd101bc92b5d5c4c",
+    "lod/evidence/V404-silhouettes.json": "9319f4091dea2acdf6964e5a19badba07ee4fe8874424e91237490d7843d20db",
+    "lod/evidence/V404-silhouettes.jpg": "40d040a5754ca8dfa064ed3eba938c6b0978b152e070c418f04312f1a58b0941"
+  }
+}

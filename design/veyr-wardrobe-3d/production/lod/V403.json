@@ -1,0 +1,30 @@
+{
+  "id": "V403",
+  "close_sha256": "acbd8e2c517d124548d4198e125fdf2c27b472d836ddae408a9c1cc486f97313",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "60e7072526026da1b77a1b0aa62ce8a959dc89cce5c320c90373b80fba22733f",
+      "triangles": 5000,
+      "bytes": 896792
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "5d54c45612913ff81ba332d87606f2f4b1ff16361ddaa12e70b96c57690ddef3",
+      "triangles": 900,
+      "bytes": 525180
+    }
+  },
+  "validation": "lod/evidence/V403-validation.json",
+  "silhouette": "lod/evidence/V403-silhouettes.json",
+  "render": "lod/evidence/V403-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V403-silhouettes.json",
+  "switch_measurements": "lod/evidence/V403-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Silk Weavers’ Best Customer. 12,258 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V403-validation.json": "9049a83b1aacfc1e2edf1a13125c8332ef36b28aacfe2f0be1fba9e623d91805",
+    "lod/evidence/V403-silhouettes.json": "77b5398e09a5f795df6efd6a2018a1ca92ccf21f66cf47acc16957a581dd90b6",
+    "lod/evidence/V403-silhouettes.jpg": "bf368ef16978fde26d11927fe97bc263eea31902b3b692a9c1eaa6462e6f0b59"
+  }
+}

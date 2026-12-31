@@ -1,0 +1,30 @@
+{
+  "id": "V220",
+  "close_sha256": "885ee51372c13782f5e7bc93cf8c0276611135143ede2b3566e7f6863e4eb3df",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "0bfadac12a5347328d6af3b5b28281056442cadfa20054f371ebefe7fab19708",
+      "triangles": 4999,
+      "bytes": 588548
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "637c2079d0c571d1ffdfe9ebb7c031dc52173921671670647121a2239d344e8f",
+      "triangles": 885,
+      "bytes": 300200
+    }
+  },
+  "validation": "lod/evidence/V220-validation.json",
+  "silhouette": "lod/evidence/V220-silhouettes.json",
+  "render": "lod/evidence/V220-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V220-silhouettes.json",
+  "switch_measurements": "lod/evidence/V220-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Ice Race. 3,632 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V220-validation.json": "2f18709372ed161496a5e999484186bc1c64be1fb9d64d5b55ef995d39344552",
+    "lod/evidence/V220-silhouettes.json": "42830bcbcef44364c4407de99d8529a5281af4fa48e831553da8731ad1423735",
+    "lod/evidence/V220-silhouettes.jpg": "efaf06abdc5431ddcf683053979bdb6c5d9f14e9e2bd7dce744f9de11248fab8"
+  }
+}

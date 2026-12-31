@@ -1,0 +1,286 @@
+{
+ "10m": {
+  "sha256": "d83bfe9fcbe488773a2ea4d127c282b695a491b19ddeed10456489d9738c1b54",
+  "contact_source": "production/poses/V412.json",
+  "section_triangles": {
+   "Left crescent hand": 445,
+   "Left folded lapel": 657,
+   "Left half stole": 771,
+   "Left layered sleeve": 1899,
+   "Left lily lining": 561,
+   "Left mourning boot": 596,
+   "Left outer fall": 262,
+   "Midnight cascade": 479,
+   "Oval mask with two tactile crests": 1215,
+   "Right crescent hand": 447,
+   "Right folded lapel": 657,
+   "Right half stole": 772,
+   "Right layered sleeve": 1899,
+   "Right lily lining": 561,
+   "Right mourning boot": 596,
+   "Right outer fall": 262,
+   "Train": 1576,
+   "folded lapel": 1314,
+   "mourning boot": 1192
+  },
+  "clips": {
+   "action_V412_memorial": {
+    "frames": 65,
+    "pairs": 21,
+    "lowest_mm": [
+     -0.0,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 21,
+    "lowest_mm": [
+     -0.0001,
+     0.0003
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 21,
+    "lowest_mm": [
+     -0.0002,
+     0.2149
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 21,
+    "lowest_mm": [
+     -0.0,
+     0.0003
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 21,
+    "lowest_mm": [
+     -0.0001,
+     0.0003
+    ],
+    "crossing_frames": {}
+   }
+  }
+ },
+ "40m": {
+  "sha256": "3cbfad9ba18342b64467a80331927cc5fcb7972f027f110675372810aeaf84f6",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Left crescent hand": 46,
+   "Left folded lapel": 213,
+   "Left half stole": 286,
+   "Left layered sleeve": 749,
+   "Left lily lining": 95,
+   "Left mourning boot": 102,
+   "Left outer fall": 118,
+   "Midnight cascade": 61,
+   "Oval mask with two tactile crests": 36,
+   "Right crescent hand": 44,
+   "Right folded lapel": 208,
+   "Right half stole": 266,
+   "Right layered sleeve": 769,
+   "Right lily lining": 89,
+   "Right mourning boot": 98,
+   "Right outer fall": 125,
+   "Train": 582,
+   "folded lapel": 421,
+   "mourning boot": 200
+  },
+  "clips": {
+   "action_V412_memorial": {
+    "frames": 65,
+    "pairs": 21,
+    "lowest_mm": [
+     -0.0,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 21,
+    "lowest_mm": [
+     -0.0001,
+     0.0003
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 21,
+    "lowest_mm": [
+     -0.0,
+     0.2158
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 21,
+    "lowest_mm": [
+     -0.0,
+     0.0003
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 21,
+    "lowest_mm": [
+     -0.0001,
+     0.0016
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.98082,
+   "mean": 0.987641,
+   "views": {
+    "action_V412_memorial@16:0": 0.988675,
+    "action_V412_memorial@16:90": 0.983633,
+    "action_V412_memorial@16:180": 0.988675,
+    "action_V412_memorial@16:270": 0.983633,
+    "action_V412_memorial@32:0": 0.989127,
+    "action_V412_memorial@32:90": 0.983871,
+    "action_V412_memorial@32:180": 0.989127,
+    "action_V412_memorial@32:270": 0.983871,
+    "action_V412_memorial@48:0": 0.983916,
+    "action_V412_memorial@48:90": 0.98082,
+    "action_V412_memorial@48:180": 0.983916,
+    "action_V412_memorial@48:270": 0.98082,
+    "idle-loop@18:0": 0.992811,
+    "idle-loop@18:90": 0.988751,
+    "idle-loop@18:180": 0.992811,
+    "idle-loop@18:270": 0.988751,
+    "run-loop@7:0": 0.990335,
+    "run-loop@7:90": 0.986041,
+    "run-loop@7:180": 0.990335,
+    "run-loop@7:270": 0.986041,
+    "turn@15:0": 0.989865,
+    "turn@15:90": 0.992796,
+    "turn@15:180": 0.989865,
+    "turn@15:270": 0.992796,
+    "walk-loop@15:0": 0.991047,
+    "walk-loop@15:90": 0.985286,
+    "walk-loop@15:180": 0.991047,
+    "walk-loop@15:270": 0.985286
+   }
+  }
+ },
+ "120m": {
+  "sha256": "0b9474f81b9eefd224266b78b81017b4c2bfdf62f8fd4adcec99f5d1ee09cc07",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Left crescent hand": 6,
+   "Left folded lapel": 26,
+   "Left half stole": 68,
+   "Left layered sleeve": 38,
+   "Left lily lining": 16,
+   "Left mourning boot": 44,
+   "Left outer fall": 38,
+   "Midnight cascade": 10,
+   "Oval mask with two tactile crests": 5,
+   "Right crescent hand": 6,
+   "Right folded lapel": 25,
+   "Right half stole": 52,
+   "Right layered sleeve": 38,
+   "Right lily lining": 18,
+   "Right mourning boot": 42,
+   "Right outer fall": 37,
+   "Train": 190,
+   "folded lapel": 51,
+   "mourning boot": 86
+  },
+  "clips": {
+   "action_V412_memorial": {
+    "frames": 65,
+    "pairs": 21,
+    "lowest_mm": [
+     0.0012,
+     0.0016
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 21,
+    "lowest_mm": [
+     0.0013,
+     0.0016
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 21,
+    "lowest_mm": [
+     0.001,
+     0.6469
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 21,
+    "lowest_mm": [
+     0.0014,
+     0.0016
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 21,
+    "lowest_mm": [
+     0.0013,
+     0.4322
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.939024,
+   "mean": 0.959735,
+   "views": {
+    "action_V412_memorial@16:0": 0.939024,
+    "action_V412_memorial@16:90": 0.957143,
+    "action_V412_memorial@16:180": 0.939024,
+    "action_V412_memorial@16:270": 0.957143,
+    "action_V412_memorial@32:0": 0.950464,
+    "action_V412_memorial@32:90": 0.968326,
+    "action_V412_memorial@32:180": 0.950464,
+    "action_V412_memorial@32:270": 0.968326,
+    "action_V412_memorial@48:0": 0.952681,
+    "action_V412_memorial@48:90": 0.965854,
+    "action_V412_memorial@48:180": 0.952681,
+    "action_V412_memorial@48:270": 0.965854,
+    "idle-loop@18:0": 0.962733,
+    "idle-loop@18:90": 0.97,
+    "idle-loop@18:180": 0.962733,
+    "idle-loop@18:270": 0.97,
+    "run-loop@7:0": 0.959877,
+    "run-loop@7:90": 0.959391,
+    "run-loop@7:180": 0.959877,
+    "run-loop@7:270": 0.959391,
+    "turn@15:0": 0.962329,
+    "turn@15:90": 0.967611,
+    "turn@15:180": 0.962329,
+    "turn@15:270": 0.967611,
+    "walk-loop@15:0": 0.959877,
+    "walk-loop@15:90": 0.960976,
+    "walk-loop@15:180": 0.959877,
+    "walk-loop@15:270": 0.960976
+   }
+  }
+ }
+}

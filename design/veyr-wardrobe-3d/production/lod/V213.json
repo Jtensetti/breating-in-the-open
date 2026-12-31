@@ -1,0 +1,30 @@
+{
+  "id": "V213",
+  "close_sha256": "ec774fd2cab9b39f7279a834c78cce8c9d911a1d51325752e82d75e231d1c995",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "119c861a8f431b304af88bd05133cd8f90ecdfe55f7943c5be1089e8825a5c77",
+      "triangles": 5000,
+      "bytes": 611176
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "3d608c2a4793ae4be10a4386ca75619cbbece88f8bd80d9cb8fa403775771120",
+      "triangles": 893,
+      "bytes": 316220
+    }
+  },
+  "validation": "lod/evidence/V213-validation.json",
+  "silhouette": "lod/evidence/V213-silhouettes.json",
+  "render": "lod/evidence/V213-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V213-silhouettes.json",
+  "switch_measurements": "lod/evidence/V213-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Bareback Rider. 2,724 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V213-validation.json": "5c73c6e8bc54bc0b604c8e8f6d8388ca9e2832c61b704ac76657a29fbf85a118",
+    "lod/evidence/V213-silhouettes.json": "731721c60ecf933dd2aef2655efe469620be9a182aa95566008831a8bde02a4b",
+    "lod/evidence/V213-silhouettes.jpg": "cfbd853420df0f6bcea7a6a36db53f464edc58cd23ebd97973484f3c5c1199ef"
+  }
+}

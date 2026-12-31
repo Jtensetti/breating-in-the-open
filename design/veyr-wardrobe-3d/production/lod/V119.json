@@ -1,0 +1,30 @@
+{
+  "id": "V119",
+  "close_sha256": "93ba4e767a4924a0a116f919ce04b02cbcc9ae6e8a47985bd90a17e0b443ae50",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "a6b4691d9f2563cca09f212d9f816613d02af6bdf7683e37b95c7fb5c9ed1bab",
+      "triangles": 5000,
+      "bytes": 800600
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "1b7196488fb1307cb79067f05d1dc45a12bfede95e7a150195fe61158c5e7cc0",
+      "triangles": 899,
+      "bytes": 522212
+    }
+  },
+  "validation": "lod/evidence/V119-validation.json",
+  "silhouette": "lod/evidence/V119-silhouettes.json",
+  "render": "lod/evidence/V119-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V119-silhouettes.json",
+  "switch_measurements": "lod/evidence/V119-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for Free Fall. 9,307 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V119-validation.json": "68dfb6504dffe01ce4d5e68a1ad28c4d16b51fdb5a8f31db613ada9223298670",
+    "lod/evidence/V119-silhouettes.json": "b953168b995736a7da893e63b993c2fba28496c57ff2f3ae66b1259a57d79483",
+    "lod/evidence/V119-silhouettes.jpg": "f2f3f2387e59d09f55007c0c694df1622e6447fa97c66a50c45682cdc169cfc6"
+  }
+}

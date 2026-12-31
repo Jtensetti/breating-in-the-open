@@ -1,0 +1,30 @@
+{
+  "id": "V215",
+  "close_sha256": "26450ef512a2f71eb02fb4732e6d0d4a588f83cb9a121474f98f8bba41279c6b",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "4801ef9c11815405fe9e1ddff0e4974d383c5d35f91e417cee2d40ef12ab2b22",
+      "triangles": 4999,
+      "bytes": 648556
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "a4aa3505577ebdd823139789296c6fcd8ead75e3010857f62959de0466938248",
+      "triangles": 900,
+      "bytes": 338408
+    }
+  },
+  "validation": "lod/evidence/V215-validation.json",
+  "silhouette": "lod/evidence/V215-silhouettes.json",
+  "render": "lod/evidence/V215-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V215-silhouettes.json",
+  "switch_measurements": "lod/evidence/V215-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Head Coachman. 908 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V215-validation.json": "1567492d83e7313e5b55e4258f12af13f625aa37dee26dbb6d99f491cf08d270",
+    "lod/evidence/V215-silhouettes.json": "4a72c7530e6d9fbbc77ace046c40455a1a5d15b38cf1723da91fbed4fec58e44",
+    "lod/evidence/V215-silhouettes.jpg": "c1871ab4a3318705536d65677e672372abd692dcdf72753ae623d7cb6d936a86"
+  }
+}

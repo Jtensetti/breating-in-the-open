@@ -1,0 +1,30 @@
+{
+  "id": "V414",
+  "close_sha256": "d40287ebf5f0fb3fa106fd58051d3c02cab3aca91d010cb3f15daacacf5a4927",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "2a3fcad91191cca5bb0442f11c24725d875982906caa708815744d410a831641",
+      "triangles": 4999,
+      "bytes": 737312
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "1d3758f37aa88b1b620ff1d23b979dcc6127fd8fb98af756964e0ca74823ffae",
+      "triangles": 900,
+      "bytes": 419712
+    }
+  },
+  "validation": "lod/evidence/V414-validation.json",
+  "silhouette": "lod/evidence/V414-silhouettes.json",
+  "render": "lod/evidence/V414-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V414-silhouettes.json",
+  "switch_measurements": "lod/evidence/V414-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for Honorary Admiral of the Fleet. 16,117 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V414-validation.json": "fd96c9c0c92ea3bee0e6ccd2c0c51803ea838e2ff12a0374a9d2e20bde820a44",
+    "lod/evidence/V414-silhouettes.json": "71e9afd40264067e5f60d7a6ba90830ead3b6caa11eccbbd506dccf49114f7bf",
+    "lod/evidence/V414-silhouettes.jpg": "2fdf2a70de60f3d14de0325bfaef8e7042dfa6f2d5f634f19da6894561344cef"
+  }
+}

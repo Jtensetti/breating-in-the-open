@@ -1,0 +1,30 @@
+{
+  "id": "V304",
+  "close_sha256": "4445cfbad1447f638276f88e4debe99a006ea39c8d9a66092a71da24a95b4ebb",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "e11128e239aa05a3a2a9ae660cf3be1dc7790fe849adb59612281e2e471690db",
+      "triangles": 5000,
+      "bytes": 593908
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "db5f0701aebbadc5f520e39f1c6828aefc68d04e516445425a4c386d01b6be02",
+      "triangles": 900,
+      "bytes": 315736
+    }
+  },
+  "validation": "lod/evidence/V304-validation.json",
+  "silhouette": "lod/evidence/V304-silhouettes.json",
+  "render": "lod/evidence/V304-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V304-silhouettes.json",
+  "switch_measurements": "lod/evidence/V304-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Candle Maker. 4,313 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V304-validation.json": "3d8282bfe0efacd094291b0818055b5a82c2db060a3883de230975fae89ee597",
+    "lod/evidence/V304-silhouettes.json": "3eb076a5f0c31ed159d0bc9e69e5537b8a0b0b62652f4ab1f23ceca5e5896fda",
+    "lod/evidence/V304-silhouettes.jpg": "804f1fd94be2c5b6e945acd649529e3d16eb427944c9b91ce8fad730860b89a5"
+  }
+}

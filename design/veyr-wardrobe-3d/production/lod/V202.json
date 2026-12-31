@@ -1,0 +1,30 @@
+{
+  "id": "V202",
+  "close_sha256": "dcf0f2db81cdce50846a1efa97d489b9aaa6058130ac204dafa1c7cf96608346",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "7c7dcafc619fe28c4291f76160349c30cbd39b55dc2ae3e8f9e7415ab2ace31c",
+      "triangles": 5000,
+      "bytes": 662180
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "9bccec7f23d6962731cc0d559d7e7f564c6cf8f396a03b4c8741101f9f13e66d",
+      "triangles": 870,
+      "bytes": 384480
+    }
+  },
+  "validation": "lod/evidence/V202-validation.json",
+  "silhouette": "lod/evidence/V202-silhouettes.json",
+  "render": "lod/evidence/V202-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V202-silhouettes.json",
+  "switch_measurements": "lod/evidence/V202-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Wedding on the Plain. 2,497 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V202-validation.json": "0e5d20603eaafe9cca847afc554506cb8bd4175b729ff72d4458fd8dcabecf98",
+    "lod/evidence/V202-silhouettes.json": "a22423d1d5ab84af9bdba5d9a211ff4cc80207166b1117fde6354b5d9b6a7861",
+    "lod/evidence/V202-silhouettes.jpg": "30a0a34ef50ceec786b8ccb851d778e3ba6c293eb6bbce539e90b4e94d204f35"
+  }
+}

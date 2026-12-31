@@ -1,0 +1,30 @@
+{
+  "id": "V424",
+  "close_sha256": "75a2039cf4a48e7082e8ab22ef42880033e1bddcd2a0d78f77e21719441933bb",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "ea0d149c83696a8240a095c9039d47bfa1fd207587c8acfbc059d0774e7957c1",
+      "triangles": 4996,
+      "bytes": 643240
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "6b0ab309f838635c8be2125fd3a8d26df383d93d330356459eac0bcc958992c7",
+      "triangles": 899,
+      "bytes": 346752
+    }
+  },
+  "validation": "lod/evidence/V424-validation.json",
+  "silhouette": "lod/evidence/V424-silhouettes.json",
+  "render": "lod/evidence/V424-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V424-silhouettes.json",
+  "switch_measurements": "lod/evidence/V424-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Lock Baron’s Wedding Morning. 2,724 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V424-validation.json": "ca44569b7c66904523549a0fe38da192f2ef9054fad93f4f569d930aaee8e1a5",
+    "lod/evidence/V424-silhouettes.json": "4a6ec924ead252e164b5dcb5b404b44af33c0655c4b3e9847da80d666a4ac3a6",
+    "lod/evidence/V424-silhouettes.jpg": "b76d9066df413f0507483593cac43af7611c6973c2a8ef8d9332b8c556ff7215"
+  }
+}

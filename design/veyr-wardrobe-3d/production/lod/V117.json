@@ -1,0 +1,30 @@
+{
+  "id": "V117",
+  "close_sha256": "dcd7ab47647b955d1d64ca6f0e1a5ab2e530e46abd08d3c53cfabf06581f3e81",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "ff3082efeb7d92805241d4ee049713d76183115b4223c3d6fcaa7bd8d2ff237f",
+      "triangles": 4999,
+      "bytes": 699480
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "8ad4403e180cb3306e3dcc0993e5e95436e16ce10146fb12781653c50c721c21",
+      "triangles": 900,
+      "bytes": 403544
+    }
+  },
+  "validation": "lod/evidence/V117-validation.json",
+  "silhouette": "lod/evidence/V117-silhouettes.json",
+  "render": "lod/evidence/V117-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V117-silhouettes.json",
+  "switch_measurements": "lod/evidence/V117-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Mycelium Seeker. 4,022 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V117-validation.json": "bcb8414b0b268675329fec99ea8167fbef2093af90bd5e5ed87deb8577697e19",
+    "lod/evidence/V117-silhouettes.json": "a7a256ae80b4aceb30dca1a1b2c15aa391dc22630123c7842b3c2f6538ef0fb1",
+    "lod/evidence/V117-silhouettes.jpg": "0f8db0b68b32171f6721964c3d8541bc0b3b89502144e5ebdcce9cd3801cc925"
+  }
+}

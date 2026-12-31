@@ -1,0 +1,30 @@
+{
+  "id": "V120",
+  "close_sha256": "f16d746e7d05b8d2ca303214a6fd0ed6b411eabe491ab8c2d2a2eac007384287",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "5ca85eb5d9831f9ea6f9c09733d8f1d0c265a78b37978780a9965e3824d2b9f7",
+      "triangles": 4999,
+      "bytes": 631360
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "6ea5878a419c2e90c060debbeb0a26d398d9ba05ad07373253d5cf7e0a3723cf",
+      "triangles": 896,
+      "bytes": 338004
+    }
+  },
+  "validation": "lod/evidence/V120-validation.json",
+  "silhouette": "lod/evidence/V120-silhouettes.json",
+  "render": "lod/evidence/V120-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V120-silhouettes.json",
+  "switch_measurements": "lod/evidence/V120-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for Soot and Snow. 4,313 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V120-validation.json": "b37552f25b4b29c4a46953086784f640bb966ded565c309217caea1bfc9a690f",
+    "lod/evidence/V120-silhouettes.json": "fe32557a7b64a6408a85970911a43af0484a1a244ff6c4535a3acf877073f883",
+    "lod/evidence/V120-silhouettes.jpg": "a96cb00dd99c3d514f8fa1e7224063867b9b4a895ddbbd4247838b24609f38be"
+  }
+}

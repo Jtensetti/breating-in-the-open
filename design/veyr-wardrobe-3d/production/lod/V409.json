@@ -1,0 +1,30 @@
+{
+  "id": "V409",
+  "close_sha256": "2102a7a225c6b00fadabad77e028ed2d0949beaf9110fa8033a7c0f8ccafcd69",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "b4a6257177e37ff688f2dcf79cecf95e80287f5b0e7b7e208db6be9e942a64f5",
+      "triangles": 4999,
+      "bytes": 634768
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "b46ec806ea3005cbf3caa0e86d3299a8fbf510439bef29b9560534b49ee02f2b",
+      "triangles": 900,
+      "bytes": 331784
+    }
+  },
+  "validation": "lod/evidence/V409-validation.json",
+  "silhouette": "lod/evidence/V409-silhouettes.json",
+  "render": "lod/evidence/V409-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V409-silhouettes.json",
+  "switch_measurements": "lod/evidence/V409-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for Master of the Canal Pageant. 2,951 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V409-validation.json": "83843697478ab099cf8961b11d53cacd2f73f73c2d1d5f256a46e564b9781623",
+    "lod/evidence/V409-silhouettes.json": "bcd231ce3c83f994d03f03d5d376c2cc50945f4f2d9a8cd7ea3dbc555486a6e1",
+    "lod/evidence/V409-silhouettes.jpg": "b5b047b184bca09bbb5fe4ed7973f12798464ea37edd993e9fe1d559e0dbef7e"
+  }
+}

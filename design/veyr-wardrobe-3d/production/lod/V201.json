@@ -1,0 +1,30 @@
+{
+  "id": "V201",
+  "close_sha256": "30b1661620963890721179f429e2124362ebaa8abe201de0cea55db8f53dd74c",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "d2fb80b084beb9b5017a974d5c4f8e936ae338f8c6bdcab5e0f325aef131bf40",
+      "triangles": 5000,
+      "bytes": 572460
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "93a40f83495659be065d95f614ab36c0efea9fa136c398413e609ccdb0cf3dc9",
+      "triangles": 899,
+      "bytes": 282504
+    }
+  },
+  "validation": "lod/evidence/V201-validation.json",
+  "silhouette": "lod/evidence/V201-silhouettes.json",
+  "render": "lod/evidence/V201-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V201-silhouettes.json",
+  "switch_measurements": "lod/evidence/V201-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Race in Oruun. 2,270 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V201-validation.json": "2d925f5a5070723f954ad3cc2e3b74d934b77193d26e7f4271524bf8c853d65e",
+    "lod/evidence/V201-silhouettes.json": "6d9d013950672e8d0e38def3360c52c6899c8effe5e71b0de229e088034a2783",
+    "lod/evidence/V201-silhouettes.jpg": "745e0fc7cbb265f7dfc3d66a462318080f07173e69ab868a1e4b597615226be7"
+  }
+}

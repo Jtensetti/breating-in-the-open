@@ -1,0 +1,30 @@
+{
+  "id": "V405",
+  "close_sha256": "c902cace03c12e7dacb5c49d5f28d3c1d14dfa9b74b9124d630edd6dcd1628f5",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "7d3d303387a4af867cdcc63a2b16a890e04852a42a56a1935ea8e374c9abae2a",
+      "triangles": 5000,
+      "bytes": 601464
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "be4102d1d7d8536ea3757d9d95408cc4386cbcf9640c30786e83186ecffe68de",
+      "triangles": 900,
+      "bytes": 317536
+    }
+  },
+  "validation": "lod/evidence/V405-validation.json",
+  "silhouette": "lod/evidence/V405-silhouettes.json",
+  "render": "lod/evidence/V405-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V405-silhouettes.json",
+  "switch_measurements": "lod/evidence/V405-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Copper Heiress. 2,497 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V405-validation.json": "b3f5acf1fe78f73416a4798439a673417e8f55fefc024d4bca81acc56f34092b",
+    "lod/evidence/V405-silhouettes.json": "7d964b39c9cc1655da4967a24ca6e715886b32aef0517bd581ea95943c008992",
+    "lod/evidence/V405-silhouettes.jpg": "c3723fbe8d048bf0838065e008cce69a3918221b189785c57745ab76d9c61389"
+  }
+}

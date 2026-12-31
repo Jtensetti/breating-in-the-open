@@ -1,0 +1,30 @@
+{
+  "id": "V225",
+  "close_sha256": "df27ddb58ee7b1a6afeab7a3bd87659a99024df4d5316eb93244c88ab09accfe",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "df86fd4d07d162ac1d65569040fccc8e16221f39e0fd25136614131a3c680659",
+      "triangles": 5000,
+      "bytes": 590748
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "ce498a168ce11b599f7c1855d38140e8778e1253b6721f230e697084c7aa9dbf",
+      "triangles": 900,
+      "bytes": 302164
+    }
+  },
+  "validation": "lod/evidence/V225-validation.json",
+  "silhouette": "lod/evidence/V225-silhouettes.json",
+  "render": "lod/evidence/V225-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V225-silhouettes.json",
+  "switch_measurements": "lod/evidence/V225-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for Before the Last Race. 2,497 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V225-validation.json": "62e1fa16f169dec0e7c8d84b305269bd728213739d13a28f6b5339efa733e724",
+    "lod/evidence/V225-silhouettes.json": "0761e311bd147819d7c9db72818997186163a8b84db16b73528052a016f19e22",
+    "lod/evidence/V225-silhouettes.jpg": "9582420a608dc941d66f5b3e2375553d3215c295709d07cac305f2df91c4fbee"
+  }
+}

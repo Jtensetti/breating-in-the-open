@@ -1,0 +1,310 @@
+{
+ "10m": {
+  "sha256": "1d91712c2209df4e4c56c3f3e72597e48838a990fe6e71ec49c1f326bee961e9",
+  "contact_source": "production/poses/V314.json",
+  "section_triangles": {
+   "Back tuck": 234,
+   "Bill": 332,
+   "Floral apron": 568,
+   "Joined legs and scaled ankles": 1842,
+   "Left checked lining": 570,
+   "Left coat corner": 546,
+   "Left hallux": 154,
+   "Left toe": 154,
+   "Left toe_inner": 154,
+   "Left toe_outer": 154,
+   "Right checked lining": 570,
+   "Right coat corner": 546,
+   "Right hallux": 154,
+   "Right toe": 154,
+   "Right toe_inner": 154,
+   "Right toe_outer": 154,
+   "Shield collar": 960,
+   "Tail fan -1": 384,
+   "Tail fan 0": 384,
+   "Tail fan 1": 384,
+   "checked lining": 1140,
+   "coat corner": 1092,
+   "fan 0": 192,
+   "fan 1": 192,
+   "fan 2": 192,
+   "fan 3": 192,
+   "fan 4": 192
+  },
+  "clips": {
+   "action_V314_hitch_lining": {
+    "frames": 65,
+    "pairs": 58,
+    "lowest_mm": [
+     0.0,
+     0.0005
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 58,
+    "lowest_mm": [
+     0.0,
+     0.0005
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 58,
+    "lowest_mm": [
+     -0.0004,
+     0.7573
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 58,
+    "lowest_mm": [
+     -0.0003,
+     0.0006
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 58,
+    "lowest_mm": [
+     -0.0004,
+     0.0002
+    ],
+    "crossing_frames": {}
+   }
+  }
+ },
+ "40m": {
+  "sha256": "6be031f1b818f347665b892d490e66cc57fafef3df424976bd9eada73291f666",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Back tuck": 12,
+   "Bill": 44,
+   "Floral apron": 32,
+   "Joined legs and scaled ankles": 754,
+   "Left checked lining": 90,
+   "Left coat corner": 111,
+   "Left hallux": 28,
+   "Left toe": 28,
+   "Left toe_inner": 26,
+   "Left toe_outer": 26,
+   "Right checked lining": 90,
+   "Right coat corner": 109,
+   "Right hallux": 28,
+   "Right toe": 28,
+   "Right toe_inner": 26,
+   "Right toe_outer": 26,
+   "Shield collar": 126,
+   "Tail fan -1": 183,
+   "Tail fan 0": 200,
+   "Tail fan 1": 192,
+   "checked lining": 180,
+   "coat corner": 220,
+   "fan 0": 96,
+   "fan 1": 100,
+   "fan 2": 103,
+   "fan 3": 112,
+   "fan 4": 118
+  },
+  "clips": {
+   "action_V314_hitch_lining": {
+    "frames": 65,
+    "pairs": 58,
+    "lowest_mm": [
+     -0.0,
+     0.0005
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 58,
+    "lowest_mm": [
+     -0.0,
+     0.0005
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 58,
+    "lowest_mm": [
+     -0.0005,
+     0.955
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 58,
+    "lowest_mm": [
+     -0.0002,
+     0.0005
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 58,
+    "lowest_mm": [
+     -0.0005,
+     0.0002
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.941667,
+   "mean": 0.97178,
+   "views": {
+    "action_V314_hitch_lining@16:0": 0.967895,
+    "action_V314_hitch_lining@16:90": 0.963279,
+    "action_V314_hitch_lining@16:180": 0.967895,
+    "action_V314_hitch_lining@16:270": 0.963279,
+    "action_V314_hitch_lining@32:0": 0.965198,
+    "action_V314_hitch_lining@32:90": 0.941667,
+    "action_V314_hitch_lining@32:180": 0.965198,
+    "action_V314_hitch_lining@32:270": 0.941667,
+    "action_V314_hitch_lining@48:0": 0.964755,
+    "action_V314_hitch_lining@48:90": 0.966408,
+    "action_V314_hitch_lining@48:180": 0.964755,
+    "action_V314_hitch_lining@48:270": 0.966408,
+    "idle-loop@18:0": 0.983817,
+    "idle-loop@18:90": 0.968131,
+    "idle-loop@18:180": 0.983817,
+    "idle-loop@18:270": 0.968131,
+    "run-loop@7:0": 0.987852,
+    "run-loop@7:90": 0.969004,
+    "run-loop@7:180": 0.987852,
+    "run-loop@7:270": 0.969004,
+    "turn@15:0": 0.987445,
+    "turn@15:90": 0.982371,
+    "turn@15:180": 0.987445,
+    "turn@15:270": 0.982371,
+    "walk-loop@15:0": 0.986134,
+    "walk-loop@15:90": 0.970968,
+    "walk-loop@15:180": 0.986134,
+    "walk-loop@15:270": 0.970968
+   }
+  }
+ },
+ "120m": {
+  "sha256": "f7fd6f4c892f9ae7f302d126d0ef812af8b06beab3cb6b309f6318e7953f9729",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Back tuck": 3,
+   "Bill": 10,
+   "Floral apron": 6,
+   "Joined legs and scaled ankles": 230,
+   "Left checked lining": 26,
+   "Left coat corner": 10,
+   "Left hallux": 4,
+   "Left toe": 4,
+   "Left toe_inner": 4,
+   "Left toe_outer": 4,
+   "Right checked lining": 26,
+   "Right coat corner": 10,
+   "Right hallux": 4,
+   "Right toe": 4,
+   "Right toe_inner": 4,
+   "Right toe_outer": 4,
+   "Shield collar": 10,
+   "Tail fan -1": 93,
+   "Tail fan 0": 101,
+   "Tail fan 1": 93,
+   "checked lining": 52,
+   "coat corner": 20,
+   "fan 0": 7,
+   "fan 1": 8,
+   "fan 2": 8,
+   "fan 3": 12,
+   "fan 4": 9
+  },
+  "clips": {
+   "action_V314_hitch_lining": {
+    "frames": 65,
+    "pairs": 58,
+    "lowest_mm": [
+     -0.0,
+     0.0005
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 58,
+    "lowest_mm": [
+     -0.0,
+     0.0005
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 58,
+    "lowest_mm": [
+     -0.0005,
+     0.955
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 58,
+    "lowest_mm": [
+     -0.0002,
+     0.0005
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 58,
+    "lowest_mm": [
+     -0.0005,
+     0.0002
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.795455,
+   "mean": 0.85084,
+   "views": {
+    "action_V314_hitch_lining@16:0": 0.833333,
+    "action_V314_hitch_lining@16:90": 0.829457,
+    "action_V314_hitch_lining@16:180": 0.833333,
+    "action_V314_hitch_lining@16:270": 0.829457,
+    "action_V314_hitch_lining@32:0": 0.866995,
+    "action_V314_hitch_lining@32:90": 0.818966,
+    "action_V314_hitch_lining@32:180": 0.866995,
+    "action_V314_hitch_lining@32:270": 0.818966,
+    "action_V314_hitch_lining@48:0": 0.843602,
+    "action_V314_hitch_lining@48:90": 0.795455,
+    "action_V314_hitch_lining@48:180": 0.843602,
+    "action_V314_hitch_lining@48:270": 0.795455,
+    "idle-loop@18:0": 0.894472,
+    "idle-loop@18:90": 0.857143,
+    "idle-loop@18:180": 0.894472,
+    "idle-loop@18:270": 0.857143,
+    "run-loop@7:0": 0.881773,
+    "run-loop@7:90": 0.837662,
+    "run-loop@7:180": 0.881773,
+    "run-loop@7:270": 0.837662,
+    "turn@15:0": 0.873171,
+    "turn@15:90": 0.863388,
+    "turn@15:180": 0.873171,
+    "turn@15:270": 0.863388,
+    "walk-loop@15:0": 0.866337,
+    "walk-loop@15:90": 0.85,
+    "walk-loop@15:180": 0.866337,
+    "walk-loop@15:270": 0.85
+   }
+  }
+ }
+}

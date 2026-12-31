@@ -1,0 +1,30 @@
+{
+  "id": "V315",
+  "close_sha256": "cd3db00914dda60d21e6d12176e0c06d5858cb705a5755284f077f3b3a03810b",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "6409a4fd0d05e675c9b986bf99ab30d9be84f1e5ffeba9f41afdc3d4fd6c11cf",
+      "triangles": 5000,
+      "bytes": 674916
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "44878d0a206cf27396dac382dc795873fa7f41a899beadf58ab5be6c708dc189",
+      "triangles": 900,
+      "bytes": 365500
+    }
+  },
+  "validation": "lod/evidence/V315-validation.json",
+  "silhouette": "lod/evidence/V315-silhouettes.json",
+  "render": "lod/evidence/V315-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V315-silhouettes.json",
+  "switch_measurements": "lod/evidence/V315-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Banquet Speaker at the Long Table. 1,589 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V315-validation.json": "7ac4eed56d7e211604a9f9ab2540f9417a503d11b3301a6e5a313f950d35a54d",
+    "lod/evidence/V315-silhouettes.json": "16de157cc7b142a943f61900c65f90720c002ff91944be8ac4004212c6ce7239",
+    "lod/evidence/V315-silhouettes.jpg": "6edf881a5b42a1ceaedb36402bddd2611b30331ce4021c84abd6af0397fc5616"
+  }
+}

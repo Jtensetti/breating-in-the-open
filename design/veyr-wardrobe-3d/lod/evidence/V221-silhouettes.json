@@ -1,0 +1,295 @@
+{
+ "10m": {
+  "sha256": "69d3aae0021c635e78e96d9bdf74711a6a1696ff98e5c8bd11fc97301ed5c19e",
+  "contact_source": "production/poses/V221.json",
+  "section_triangles": {
+   "Breeches": 262,
+   "Brow ridges": 92,
+   "Canvas peak": 158,
+   "Face lining": 106,
+   "Gathered shirt": 1224,
+   "Inner folds": 234,
+   "Left hand": 142,
+   "Left riding boot": 338,
+   "Market hood": 2065,
+   "Neck wrap": 1080,
+   "Night crown": 108,
+   "Porcelain": 162,
+   "Ridge pins": 450,
+   "Right hand": 142,
+   "Right riding boot": 338,
+   "Waistband": 414,
+   "Wound roll": 66,
+   "full sleeve": 2028,
+   "hand": 284,
+   "lens": 114,
+   "small ear": 112,
+   "turned cuff": 504
+  },
+  "clips": {
+   "action_V221_saddle": {
+    "frames": 65,
+    "pairs": 41,
+    "lowest_mm": [
+     -0.0002,
+     102.9068
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 41,
+    "lowest_mm": [
+     -0.0003,
+     0.0
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 41,
+    "lowest_mm": [
+     -0.0005,
+     6.887
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 41,
+    "lowest_mm": [
+     -0.0003,
+     -0.0
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 41,
+    "lowest_mm": [
+     -0.0002,
+     0.0001
+    ],
+    "crossing_frames": {}
+   }
+  }
+ },
+ "40m": {
+  "sha256": "b0be3403f78a56184625a2c913ac3fbd75790ac7677b63e8e54af6e5c94d5ff0",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Breeches": 226,
+   "Brow ridges": 8,
+   "Canvas peak": 110,
+   "Face lining": 50,
+   "Gathered shirt": 468,
+   "Inner folds": 218,
+   "Left hand": 16,
+   "Left riding boot": 146,
+   "Market hood": 648,
+   "Neck wrap": 682,
+   "Night crown": 82,
+   "Porcelain": 42,
+   "Ridge pins": 10,
+   "Right hand": 22,
+   "Right riding boot": 144,
+   "Waistband": 236,
+   "Wound roll": 36,
+   "full sleeve": 520,
+   "hand": 38,
+   "lens": 8,
+   "small ear": 16,
+   "turned cuff": 254
+  },
+  "clips": {
+   "action_V221_saddle": {
+    "frames": 65,
+    "pairs": 41,
+    "lowest_mm": [
+     -0.0002,
+     102.9068
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 41,
+    "lowest_mm": [
+     -0.0003,
+     0.0
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 41,
+    "lowest_mm": [
+     -0.0005,
+     6.887
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 41,
+    "lowest_mm": [
+     -0.0003,
+     -0.0
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 41,
+    "lowest_mm": [
+     -0.0002,
+     0.0001
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.96614,
+   "mean": 0.976339,
+   "views": {
+    "action_V221_saddle@16:0": 0.980168,
+    "action_V221_saddle@16:90": 0.96614,
+    "action_V221_saddle@16:180": 0.980168,
+    "action_V221_saddle@16:270": 0.96614,
+    "action_V221_saddle@32:0": 0.981595,
+    "action_V221_saddle@32:90": 0.971264,
+    "action_V221_saddle@32:180": 0.981595,
+    "action_V221_saddle@32:270": 0.971264,
+    "action_V221_saddle@48:0": 0.979514,
+    "action_V221_saddle@48:90": 0.969213,
+    "action_V221_saddle@48:180": 0.979514,
+    "action_V221_saddle@48:270": 0.969213,
+    "idle-loop@18:0": 0.981198,
+    "idle-loop@18:90": 0.974828,
+    "idle-loop@18:180": 0.981198,
+    "idle-loop@18:270": 0.974828,
+    "run-loop@7:0": 0.97756,
+    "run-loop@7:90": 0.966881,
+    "run-loop@7:180": 0.97756,
+    "run-loop@7:270": 0.966881,
+    "turn@15:0": 0.978308,
+    "turn@15:90": 0.978383,
+    "turn@15:180": 0.978308,
+    "turn@15:270": 0.978383,
+    "walk-loop@15:0": 0.983848,
+    "walk-loop@15:90": 0.979846,
+    "walk-loop@15:180": 0.983848,
+    "walk-loop@15:270": 0.979846
+   }
+  }
+ },
+ "120m": {
+  "sha256": "a6625db13b420bef2e22bf00af9508c382264e4f9669151a3030b0ba88e02488",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Breeches": 62,
+   "Brow ridges": 4,
+   "Canvas peak": 28,
+   "Face lining": 10,
+   "Gathered shirt": 74,
+   "Inner folds": 12,
+   "Left hand": 4,
+   "Left riding boot": 30,
+   "Market hood": 113,
+   "Neck wrap": 90,
+   "Night crown": 20,
+   "Porcelain": 10,
+   "Ridge pins": 4,
+   "Right hand": 4,
+   "Right riding boot": 28,
+   "Waistband": 20,
+   "Wound roll": 16,
+   "full sleeve": 90,
+   "hand": 8,
+   "lens": 8,
+   "small ear": 8,
+   "turned cuff": 24
+  },
+  "clips": {
+   "action_V221_saddle": {
+    "frames": 65,
+    "pairs": 41,
+    "lowest_mm": [
+     -0.0002,
+     102.9068
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 41,
+    "lowest_mm": [
+     -0.0003,
+     0.0
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 41,
+    "lowest_mm": [
+     -0.0005,
+     6.887
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 41,
+    "lowest_mm": [
+     -0.0003,
+     -0.0
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 41,
+    "lowest_mm": [
+     -0.0002,
+     0.0001
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.878788,
+   "mean": 0.915336,
+   "views": {
+    "action_V221_saddle@16:0": 0.88,
+    "action_V221_saddle@16:90": 0.918367,
+    "action_V221_saddle@16:180": 0.88,
+    "action_V221_saddle@16:270": 0.918367,
+    "action_V221_saddle@32:0": 0.931973,
+    "action_V221_saddle@32:90": 0.878788,
+    "action_V221_saddle@32:180": 0.931973,
+    "action_V221_saddle@32:270": 0.878788,
+    "action_V221_saddle@48:0": 0.89404,
+    "action_V221_saddle@48:90": 0.94898,
+    "action_V221_saddle@48:180": 0.89404,
+    "action_V221_saddle@48:270": 0.94898,
+    "idle-loop@18:0": 0.919753,
+    "idle-loop@18:90": 0.917526,
+    "idle-loop@18:180": 0.919753,
+    "idle-loop@18:270": 0.917526,
+    "run-loop@7:0": 0.911392,
+    "run-loop@7:90": 0.900826,
+    "run-loop@7:180": 0.911392,
+    "run-loop@7:270": 0.900826,
+    "turn@15:0": 0.925,
+    "turn@15:90": 0.934307,
+    "turn@15:180": 0.925,
+    "turn@15:270": 0.934307,
+    "walk-loop@15:0": 0.943038,
+    "walk-loop@15:90": 0.910714,
+    "walk-loop@15:180": 0.943038,
+    "walk-loop@15:270": 0.910714
+   }
+  }
+ }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "V219",
+  "close_sha256": "712288ee891123ec76b0821604c7a28a6fcf341cc304b88d9f509e6b7491e243",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "da9dd5ae21b119af850a401819e1abd7a65b8cbe13cd66d0910011131dd159aa",
+      "triangles": 4998,
+      "bytes": 793988
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "ec86eb60273e7e3e8753ae92bd97645cd49d77304b6a747e7e29013812f48ee3",
+      "triangles": 858,
+      "bytes": 504088
+    }
+  },
+  "validation": "lod/evidence/V219-validation.json",
+  "silhouette": "lod/evidence/V219-silhouettes.json",
+  "render": "lod/evidence/V219-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V219-silhouettes.json",
+  "switch_measurements": "lod/evidence/V219-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Noonday Ride. 9,988 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V219-validation.json": "0e2de7503ae6166abb42a1639eb0e82ee9502a18936c343351ca685ec99f80f9",
+    "lod/evidence/V219-silhouettes.json": "8f4f527824b998f80f59eb38bc8ef82eaedea802d43861282837256748d1ff69",
+    "lod/evidence/V219-silhouettes.jpg": "d1c9deabe0390079488463b5065a1dff0cf53b0d893848214c498f56dae7f3b9"
+  }
+}

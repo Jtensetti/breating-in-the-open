@@ -1,0 +1,30 @@
+{
+  "id": "V406",
+  "close_sha256": "34b6e1bc0eed7eab438b1ad17d1190964ca5328c9ed34b0614a1a58a3529e5f0",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "09b22cc808e50de0860c0c9d7601f7eed200f7b36644185722f338f9d0d9c86c",
+      "triangles": 5000,
+      "bytes": 701076
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "d53845fd2751e93c6d4299d7ceeacc9e9fb8d600781c12a9c3e77a613b4c66d3",
+      "triangles": 897,
+      "bytes": 396648
+    }
+  },
+  "validation": "lod/evidence/V406-validation.json",
+  "silhouette": "lod/evidence/V406-silhouettes.json",
+  "render": "lod/evidence/V406-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V406-silhouettes.json",
+  "switch_measurements": "lod/evidence/V406-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for First Voice of the Opera. 11,123 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V406-validation.json": "9bf80b0dbcfc0ef7450d3d9931a7adb8cbe98b588c66da309b2b04d1de27786e",
+    "lod/evidence/V406-silhouettes.json": "72714dee0e426be0cc83b5d1b56828b68e35223582662b40bf882986433d6d27",
+    "lod/evidence/V406-silhouettes.jpg": "b81a306c03f6b43256e5ea5c78d9387d45654f7d59ad97a45e02d448edd32f93"
+  }
+}

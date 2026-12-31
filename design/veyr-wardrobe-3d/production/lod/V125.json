@@ -1,0 +1,30 @@
+{
+  "id": "V125",
+  "close_sha256": "911c5b79b2016d0c7ac14c3a8f80f870bf38cc6d1eba7e4201b39b591c938456",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "d036799623e34c705aa073f6ff46a2f230236d18851b3d3b8f54a588b3db19e0",
+      "triangles": 4999,
+      "bytes": 630612
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "0ef45aab2b95ac0c0654f1b9cc26e0ff94364211ac56e6c71c7c5eb97ed7dc7a",
+      "triangles": 900,
+      "bytes": 341896
+    }
+  },
+  "validation": "lod/evidence/V125-validation.json",
+  "silhouette": "lod/evidence/V125-silhouettes.json",
+  "render": "lod/evidence/V125-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V125-silhouettes.json",
+  "switch_measurements": "lod/evidence/V125-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Starting Signal. 2,497 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V125-validation.json": "59c07bf1812636fab07afd438de34a48fe86d70a3cafc6873a03c77df7774113",
+    "lod/evidence/V125-silhouettes.json": "594a92f29251a32e283f1adc988b655dfbbe875f4978a76d62f44fe3ed6255e9",
+    "lod/evidence/V125-silhouettes.jpg": "d74e33adab81fbba5a60c2ad6e35386014ed7ff9762e6cfc9360ab479d8c35c1"
+  }
+}

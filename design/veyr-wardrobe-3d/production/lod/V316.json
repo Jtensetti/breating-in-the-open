@@ -1,0 +1,30 @@
+{
+  "id": "V316",
+  "close_sha256": "1216e5f56134ce60875bdabdbe37210b2aeb332ec960ded1fdfbd27e329eb5d2",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "0db421bb93edfae0518e5956ea5884da41bba796ade7789a377c88af0f8e8070",
+      "triangles": 4999,
+      "bytes": 681284
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "3a1a797fd480812a3a8e2fd144b7d6282dfbfb4b3d30d67627079d1cd681219f",
+      "triangles": 899,
+      "bytes": 339148
+    }
+  },
+  "validation": "lod/evidence/V316-validation.json",
+  "silhouette": "lod/evidence/V316-silhouettes.json",
+  "render": "lod/evidence/V316-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V316-silhouettes.json",
+  "switch_measurements": "lod/evidence/V316-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Master Pleater. 2,043 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V316-validation.json": "f339c8296f2d2c1995316f9ab47fae86b0ce83bc62f304b3123636d42106002b",
+    "lod/evidence/V316-silhouettes.json": "c5e6cceea583b5056bfcc5bc2371c0fcf45820c35b31da4d8f596c3b2e12a7cb",
+    "lod/evidence/V316-silhouettes.jpg": "7c2ca24d4e8c9c805688da55f7175c111adecc9330df6dc1b6b5c1a8c8b86d4f"
+  }
+}

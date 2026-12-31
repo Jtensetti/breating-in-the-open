@@ -1,0 +1,30 @@
+{
+  "id": "V311",
+  "close_sha256": "5749d8277e07105150bd76aa93d101a95a9b6200b6aca4ea3664a5cceb76ad43",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "47cbc6d9367e14f62e0a3160a0980453886c9d2a69053c56b4bb8fb36fd57fb5",
+      "triangles": 5000,
+      "bytes": 815920
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "684cfac09a19261b977f8dd28368a7c0caf0b0b848e966c95e8b7d2a25faea89",
+      "triangles": 899,
+      "bytes": 518404
+    }
+  },
+  "validation": "lod/evidence/V311-validation.json",
+  "silhouette": "lod/evidence/V311-silhouettes.json",
+  "render": "lod/evidence/V311-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V311-silhouettes.json",
+  "switch_measurements": "lod/evidence/V311-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for After the Hop Harvest. 7,945 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V311-validation.json": "7f3a4fb3da5d038c457a112737c260d885dcfa4ebcc5fc7c6bc62a088554c9a2",
+    "lod/evidence/V311-silhouettes.json": "36d3daaac346fc9aeb0ccd358a3ddbce9000c654b864588839296ad6610382c4",
+    "lod/evidence/V311-silhouettes.jpg": "7f764e764ca85dad87896d27a8f1b6eb7a993a52a2ad1c73a86bc57c97dda1a5"
+  }
+}

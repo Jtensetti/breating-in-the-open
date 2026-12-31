@@ -1,0 +1,30 @@
+{
+  "id": "V318",
+  "close_sha256": "48c91b66ca1090fbd93a7e960befc9ee86d5f9535db02304d49692f8d1b3d931",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "e380cd5fcdd7cfaf083fba2ac53613d04ecf6824a1e7c8addecb5516fe5d5448",
+      "triangles": 4999,
+      "bytes": 724572
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "3f47fa1a35a35ae4fda093e3a9def7f0f3f077ae51afd960f418b3efa28a77c4",
+      "triangles": 899,
+      "bytes": 427092
+    }
+  },
+  "validation": "lod/evidence/V318-validation.json",
+  "silhouette": "lod/evidence/V318-silhouettes.json",
+  "render": "lod/evidence/V318-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V318-silhouettes.json",
+  "switch_measurements": "lod/evidence/V318-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for A Summer Guest at the Hot Spring. 3,405 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V318-validation.json": "e0cb42b451475e2fcf748595f7efdf55853cc74103a2654ac3ec9042dfd90603",
+    "lod/evidence/V318-silhouettes.json": "ad5491918e7932ca0735de674af4af2b050c7cf3441cb9cfd571a1af62339f03",
+    "lod/evidence/V318-silhouettes.jpg": "df18b669e95053cb9ee38b4763703ec71cb49e0f86f9ea5d79cbece0315833b0"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "V321",
+  "close_sha256": "83263b2ceb0d3acfcf7a58f5c65518f5e9ab28b46b4e05283a3d0b756e633272",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "16e3de824df4f8c14413c0adcb3ac4a7745b5a7a05dd1da68c0362e8dc82feb7",
+      "triangles": 4961,
+      "bytes": 669016
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "68b62b081ce6c2a5a13e6042118af0d8bd5a221132562107321f83a7570e14e4",
+      "triangles": 900,
+      "bytes": 306952
+    }
+  },
+  "validation": "lod/evidence/V321-validation.json",
+  "silhouette": "lod/evidence/V321-silhouettes.json",
+  "render": "lod/evidence/V321-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V321-silhouettes.json",
+  "switch_measurements": "lod/evidence/V321-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Glassblower’s Break. 6,810 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V321-validation.json": "f880275f3705b3d66887b8be50984f15a36b2743f57f343ccd1b571f2dfd1b26",
+    "lod/evidence/V321-silhouettes.json": "87687d1af215bf9ff5547a4346ff51cf467068e6126383b1d5244e8b74f823f2",
+    "lod/evidence/V321-silhouettes.jpg": "99d3022144d8b68ecbad6a48845260e26136b4eee71c29bee3ed3c6169435e57"
+  }
+}

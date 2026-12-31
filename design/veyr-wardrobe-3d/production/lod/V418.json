@@ -1,0 +1,30 @@
+{
+  "id": "V418",
+  "close_sha256": "cf518841ab3490317d918de8020ee097cb5f2730cd653f780d9364ee43e3bf56",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "911b409e5d307c31437cf0646fa99e668208ae33c4a8cadb66e515ac774eb98f",
+      "triangles": 4999,
+      "bytes": 682440
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "e57288877190f9fd01597edf5f8eea9a3c4feb52d019cf00465c8989b579c142",
+      "triangles": 899,
+      "bytes": 392000
+    }
+  },
+  "validation": "lod/evidence/V418-validation.json",
+  "silhouette": "lod/evidence/V418-silhouettes.json",
+  "render": "lod/evidence/V418-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V418-silhouettes.json",
+  "switch_measurements": "lod/evidence/V418-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Widow in the Market Square. 4,767 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V418-validation.json": "12e2e3acef086fec69762fe1e749ddf6c42f4c33d89fa305ffa1212f8e3840c7",
+    "lod/evidence/V418-silhouettes.json": "dbf016d439ca359b0f9e63c5326d5933918fba2c971827f35a0f4e8724f195ba",
+    "lod/evidence/V418-silhouettes.jpg": "127c811ef5ce17cb69a2ad6e1ed7d61546ccb68fe128c4e52672e209f341a2c1"
+  }
+}

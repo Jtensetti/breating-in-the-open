@@ -1,0 +1,285 @@
+{
+ "10m": {
+  "sha256": "6d79b573df2398a7cb9e0da8210cd6836e34294562e59b0a9271375b137f747d",
+  "contact_source": "production/poses/V312.json",
+  "section_triangles": {
+   "Gathered hood": 1765,
+   "Horn mask seat": 1202,
+   "Ivory mask": 1436,
+   "Left checked tail": 1291,
+   "Left leggings": 254,
+   "Left soft shoe": 476,
+   "Right checked tail": 1290,
+   "Right leggings": 254,
+   "Right soft shoe": 476,
+   "Wild rose cheeks": 209,
+   "checked tail": 2581,
+   "crescent hand": 1181,
+   "leggings": 508,
+   "open ear": 284,
+   "pointed lapel": 861,
+   "soft shoe": 952
+  },
+  "clips": {
+   "action_V312_tread_bellows": {
+    "frames": 65,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0686,
+     -0.0389
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0688,
+     -0.0685
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0688,
+     -0.039
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0687,
+     -0.039
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0688,
+     -0.039
+    ],
+    "crossing_frames": {}
+   }
+  }
+ },
+ "40m": {
+  "sha256": "10fa79c01ce94b6da8d35405cc2125e3ee1484d5078fdbcd08cdd7ae3e702d0a",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Gathered hood": 988,
+   "Horn mask seat": 221,
+   "Ivory mask": 56,
+   "Left checked tail": 335,
+   "Left leggings": 140,
+   "Left soft shoe": 294,
+   "Right checked tail": 337,
+   "Right leggings": 142,
+   "Right soft shoe": 286,
+   "Wild rose cheeks": 4,
+   "checked tail": 672,
+   "crescent hand": 130,
+   "leggings": 282,
+   "open ear": 14,
+   "pointed lapel": 15,
+   "soft shoe": 580
+  },
+  "clips": {
+   "action_V312_tread_bellows": {
+    "frames": 65,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0686,
+     -0.0389
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0688,
+     -0.0685
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0688,
+     -0.039
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0687,
+     -0.039
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0688,
+     -0.039
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.961563,
+   "mean": 0.972576,
+   "views": {
+    "action_V312_tread_bellows@16:0": 0.971759,
+    "action_V312_tread_bellows@16:90": 0.974107,
+    "action_V312_tread_bellows@16:180": 0.971759,
+    "action_V312_tread_bellows@16:270": 0.974107,
+    "action_V312_tread_bellows@29:0": 0.967846,
+    "action_V312_tread_bellows@29:90": 0.97331,
+    "action_V312_tread_bellows@29:180": 0.967846,
+    "action_V312_tread_bellows@29:270": 0.97331,
+    "action_V312_tread_bellows@32:0": 0.963034,
+    "action_V312_tread_bellows@32:90": 0.969081,
+    "action_V312_tread_bellows@32:180": 0.963034,
+    "action_V312_tread_bellows@32:270": 0.969081,
+    "action_V312_tread_bellows@48:0": 0.961563,
+    "action_V312_tread_bellows@48:90": 0.977457,
+    "action_V312_tread_bellows@48:180": 0.961563,
+    "action_V312_tread_bellows@48:270": 0.977457,
+    "idle-loop@18:0": 0.968632,
+    "idle-loop@18:90": 0.981048,
+    "idle-loop@18:180": 0.968632,
+    "idle-loop@18:270": 0.981048,
+    "run-loop@7:0": 0.965256,
+    "run-loop@7:90": 0.981949,
+    "run-loop@7:180": 0.965256,
+    "run-loop@7:270": 0.981949,
+    "turn@15:0": 0.981687,
+    "turn@15:90": 0.97631,
+    "turn@15:180": 0.981687,
+    "turn@15:270": 0.97631,
+    "walk-loop@15:0": 0.96924,
+    "walk-loop@15:90": 0.978938,
+    "walk-loop@15:180": 0.96924,
+    "walk-loop@15:270": 0.978938
+   }
+  }
+ },
+ "120m": {
+  "sha256": "85f0c0f386319ecc1a9379718b5a4cf858e064c8cea0e63c3385083fbbed1cc0",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Gathered hood": 292,
+   "Horn mask seat": 18,
+   "Ivory mask": 3,
+   "Left checked tail": 54,
+   "Left leggings": 40,
+   "Left soft shoe": 24,
+   "Right checked tail": 52,
+   "Right leggings": 50,
+   "Right soft shoe": 24,
+   "Wild rose cheeks": 4,
+   "checked tail": 106,
+   "crescent hand": 22,
+   "leggings": 90,
+   "open ear": 8,
+   "pointed lapel": 5,
+   "soft shoe": 48
+  },
+  "clips": {
+   "action_V312_tread_bellows": {
+    "frames": 65,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0686,
+     -0.0389
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0688,
+     -0.0685
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0688,
+     -0.039
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0687,
+     -0.039
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0688,
+     -0.039
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.880682,
+   "mean": 0.910544,
+   "views": {
+    "action_V312_tread_bellows@16:0": 0.89881,
+    "action_V312_tread_bellows@16:90": 0.92562,
+    "action_V312_tread_bellows@16:180": 0.89881,
+    "action_V312_tread_bellows@16:270": 0.92562,
+    "action_V312_tread_bellows@29:0": 0.889535,
+    "action_V312_tread_bellows@29:90": 0.896,
+    "action_V312_tread_bellows@29:180": 0.889535,
+    "action_V312_tread_bellows@29:270": 0.896,
+    "action_V312_tread_bellows@32:0": 0.906977,
+    "action_V312_tread_bellows@32:90": 0.904,
+    "action_V312_tread_bellows@32:180": 0.906977,
+    "action_V312_tread_bellows@32:270": 0.904,
+    "action_V312_tread_bellows@48:0": 0.901734,
+    "action_V312_tread_bellows@48:90": 0.940678,
+    "action_V312_tread_bellows@48:180": 0.901734,
+    "action_V312_tread_bellows@48:270": 0.940678,
+    "idle-loop@18:0": 0.927711,
+    "idle-loop@18:90": 0.887755,
+    "idle-loop@18:180": 0.927711,
+    "idle-loop@18:270": 0.887755,
+    "run-loop@7:0": 0.880682,
+    "run-loop@7:90": 0.942149,
+    "run-loop@7:180": 0.880682,
+    "run-loop@7:270": 0.942149,
+    "turn@15:0": 0.888889,
+    "turn@15:90": 0.940789,
+    "turn@15:180": 0.888889,
+    "turn@15:270": 0.940789,
+    "walk-loop@15:0": 0.897727,
+    "walk-loop@15:90": 0.939655,
+    "walk-loop@15:180": 0.897727,
+    "walk-loop@15:270": 0.939655
+   }
+  }
+ }
+}

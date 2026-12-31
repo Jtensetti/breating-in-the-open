@@ -1,0 +1,30 @@
+{
+  "id": "V222",
+  "close_sha256": "1ac3d72eb70bb56d48fbf3f721f6d208e78c4650e5acb72746cc4b71ba13b95b",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "4f1831b5525b25057edae66d12a3915ee8b96a115b970e15aaaaec89288ff5c8",
+      "triangles": 4999,
+      "bytes": 705996
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "182bc28448a11bb298f1d5940546f1c658800f50aadd32ca5bca56fb4ea9ec8a",
+      "triangles": 892,
+      "bytes": 428228
+    }
+  },
+  "validation": "lod/evidence/V222-validation.json",
+  "silhouette": "lod/evidence/V222-silhouettes.json",
+  "render": "lod/evidence/V222-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V222-silhouettes.json",
+  "switch_measurements": "lod/evidence/V222-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for While the Herd Rests. 4,086 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V222-validation.json": "927263b745d9ce5f4217f4d0ae602a3e1c2cbea92b39846aa59fe742cc3cec0c",
+    "lod/evidence/V222-silhouettes.json": "427c2d049148f819a06461bd7ca2b9ee313687ab270c890aa7aeba8ff885b2f5",
+    "lod/evidence/V222-silhouettes.jpg": "63a826e9f779d879973342269d161766c1f4d95e9d01c4e92fc1bc86dd359920"
+  }
+}

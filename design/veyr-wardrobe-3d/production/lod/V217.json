@@ -1,0 +1,30 @@
+{
+  "id": "V217",
+  "close_sha256": "bf83a54cc58eb15d9a7e2e450baaa7526c98b0b9b66564cdfb3f45f7ce393bf6",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "b61ce5f3f3482865eb80dab136dd002c9b94056e630dff28be296fe5f3212550",
+      "triangles": 5000,
+      "bytes": 704424
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "19b71b147c84e5c3773c71b176bdcc881178fb845e708e4fdded42bd2c95fa35",
+      "triangles": 900,
+      "bytes": 421084
+    }
+  },
+  "validation": "lod/evidence/V217-validation.json",
+  "silhouette": "lod/evidence/V217-silhouettes.json",
+  "render": "lod/evidence/V217-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V217-silhouettes.json",
+  "switch_measurements": "lod/evidence/V217-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Green Guest. 4,767 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V217-validation.json": "6c82fa2c9ade4787cc7a96ac67e756d60f2d9c284786fcbb45fb22e21c9d8910",
+    "lod/evidence/V217-silhouettes.json": "729326aba5b18ba7c0ebbb0841763c304f99d7f9b9f2a612c6fbff96d1b0260c",
+    "lod/evidence/V217-silhouettes.jpg": "8db49fbdf4e381ccc1bed23f4a7cb8da03030243992996d9c9c8a31230623d8f"
+  }
+}

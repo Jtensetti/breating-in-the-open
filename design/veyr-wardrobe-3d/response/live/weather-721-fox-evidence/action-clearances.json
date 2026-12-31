@@ -1,0 +1,468 @@
+{
+  "id": "721",
+  "sha256": "321f5f2580a76fa0cdde08dbfd102f8a4f42ac447650b508b9f612ca89283544",
+  "hz": 60,
+  "columns": [
+    "authored",
+    "live"
+  ],
+  "method": "Each ear vertex to nearest triangle on the named surface. Local angles use inverse bind and captured parent rotation. Full rear pose means both authored ears exceed 179.99 degrees.",
+  "scenarios": {
+    "gust": {
+      "frames": 129,
+      "both_ears_back_frames": [
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70
+      ],
+      "max_local_degrees": {
+        "ear.L": [
+          179.999995,
+          179.997858
+        ],
+        "ear.R": [
+          179.999999,
+          179.972145
+        ],
+        "head": [
+          1e-06,
+          1e-06
+        ]
+      },
+      "minimum_degrees_both_back": {
+        "ear.L": [
+          179.999993,
+          179.941399
+        ],
+        "ear.R": [
+          179.999996,
+          179.94467
+        ]
+      },
+      "gaps_mm": {
+        "Left cupped fox ear / Perforated straw crown": {
+          "minimum": [
+            5.59507,
+            5.60852
+          ],
+          "minimum_frame": [
+            87,
+            87
+          ],
+          "minimum_both_back": [
+            11.91315,
+            11.93053
+          ]
+        },
+        "Right cupped fox ear / Perforated straw crown": {
+          "minimum": [
+            4.20378,
+            4.13299
+          ],
+          "minimum_frame": [
+            45,
+            104
+          ],
+          "minimum_both_back": [
+            15.2744,
+            15.18432
+          ]
+        },
+        "Left cupped fox ear / Wide woven brim": {
+          "minimum": [
+            17.51265,
+            17.53223
+          ],
+          "minimum_frame": [
+            28,
+            85
+          ],
+          "minimum_both_back": [
+            19.30485,
+            19.16895
+          ]
+        },
+        "Right cupped fox ear / Wide woven brim": {
+          "minimum": [
+            15.64339,
+            15.74048
+          ],
+          "minimum_frame": [
+            60,
+            60
+          ],
+          "minimum_both_back": [
+            15.64757,
+            15.77591
+          ]
+        },
+        "Left cupped fox ear / Sea blue twisted hatband": {
+          "minimum": [
+            9.81763,
+            9.68766
+          ],
+          "minimum_frame": [
+            30,
+            30
+          ],
+          "minimum_both_back": [
+            17.77606,
+            17.77886
+          ]
+        },
+        "Right cupped fox ear / Sea blue twisted hatband": {
+          "minimum": [
+            11.00394,
+            10.91912
+          ],
+          "minimum_frame": [
+            100,
+            100
+          ],
+          "minimum_both_back": [
+            19.53652,
+            19.4647
+          ]
+        },
+        "Left cupped fox ear / Knotted scarf and silk ends": {
+          "minimum": [
+            120.30372,
+            120.30729
+          ],
+          "minimum_frame": [
+            88,
+            88
+          ],
+          "minimum_both_back": [
+            124.96372,
+            124.9827
+          ]
+        },
+        "Right cupped fox ear / Knotted scarf and silk ends": {
+          "minimum": [
+            122.13133,
+            122.13915
+          ],
+          "minimum_frame": [
+            43,
+            43
+          ],
+          "minimum_both_back": [
+            126.1175,
+            126.11865
+          ]
+        }
+      }
+    },
+    "reverse": {
+      "frames": 129,
+      "both_ears_back_frames": [
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70
+      ],
+      "max_local_degrees": {
+        "ear.L": [
+          179.999995,
+          179.996041
+        ],
+        "ear.R": [
+          179.999999,
+          179.981622
+        ],
+        "head": [
+          1e-06,
+          1e-06
+        ]
+      },
+      "minimum_degrees_both_back": {
+        "ear.L": [
+          179.999993,
+          179.945773
+        ],
+        "ear.R": [
+          179.999996,
+          179.951073
+        ]
+      },
+      "gaps_mm": {
+        "Left cupped fox ear / Perforated straw crown": {
+          "minimum": [
+            5.59507,
+            5.57931
+          ],
+          "minimum_frame": [
+            87,
+            87
+          ],
+          "minimum_both_back": [
+            11.91315,
+            11.86107
+          ]
+        },
+        "Right cupped fox ear / Perforated straw crown": {
+          "minimum": [
+            4.20378,
+            4.17691
+          ],
+          "minimum_frame": [
+            45,
+            45
+          ],
+          "minimum_both_back": [
+            15.2744,
+            15.33124
+          ]
+        },
+        "Left cupped fox ear / Wide woven brim": {
+          "minimum": [
+            17.51265,
+            17.47342
+          ],
+          "minimum_frame": [
+            28,
+            28
+          ],
+          "minimum_both_back": [
+            19.30485,
+            19.37579
+          ]
+        },
+        "Right cupped fox ear / Wide woven brim": {
+          "minimum": [
+            15.64339,
+            15.45919
+          ],
+          "minimum_frame": [
+            60,
+            90
+          ],
+          "minimum_both_back": [
+            15.64757,
+            15.46387
+          ]
+        },
+        "Left cupped fox ear / Sea blue twisted hatband": {
+          "minimum": [
+            9.81763,
+            9.83494
+          ],
+          "minimum_frame": [
+            30,
+            82
+          ],
+          "minimum_both_back": [
+            17.77606,
+            17.75829
+          ]
+        },
+        "Right cupped fox ear / Sea blue twisted hatband": {
+          "minimum": [
+            11.00394,
+            10.9934
+          ],
+          "minimum_frame": [
+            100,
+            50
+          ],
+          "minimum_both_back": [
+            19.53652,
+            19.5834
+          ]
+        },
+        "Left cupped fox ear / Knotted scarf and silk ends": {
+          "minimum": [
+            120.30372,
+            120.29993
+          ],
+          "minimum_frame": [
+            88,
+            88
+          ],
+          "minimum_both_back": [
+            124.96372,
+            124.93291
+          ]
+        },
+        "Right cupped fox ear / Knotted scarf and silk ends": {
+          "minimum": [
+            122.13133,
+            122.12512
+          ],
+          "minimum_frame": [
+            43,
+            43
+          ],
+          "minimum_both_back": [
+            126.1175,
+            126.1121
+          ]
+        }
+      }
+    },
+    "still": {
+      "frames": 129,
+      "both_ears_back_frames": [
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70
+      ],
+      "max_local_degrees": {
+        "ear.L": [
+          179.999995,
+          179.999995
+        ],
+        "ear.R": [
+          179.999999,
+          179.999999
+        ],
+        "head": [
+          1e-06,
+          1e-06
+        ]
+      },
+      "minimum_degrees_both_back": {
+        "ear.L": [
+          179.999993,
+          179.999992
+        ],
+        "ear.R": [
+          179.999996,
+          179.999996
+        ]
+      },
+      "gaps_mm": {
+        "Left cupped fox ear / Perforated straw crown": {
+          "minimum": [
+            5.59507,
+            5.59507
+          ],
+          "minimum_frame": [
+            87,
+            87
+          ],
+          "minimum_both_back": [
+            11.91315,
+            11.91316
+          ]
+        },
+        "Right cupped fox ear / Perforated straw crown": {
+          "minimum": [
+            4.20378,
+            4.20378
+          ],
+          "minimum_frame": [
+            45,
+            45
+          ],
+          "minimum_both_back": [
+            15.2744,
+            15.27441
+          ]
+        },
+        "Left cupped fox ear / Wide woven brim": {
+          "minimum": [
+            17.51265,
+            17.51265
+          ],
+          "minimum_frame": [
+            28,
+            28
+          ],
+          "minimum_both_back": [
+            19.30485,
+            19.30485
+          ]
+        },
+        "Right cupped fox ear / Wide woven brim": {
+          "minimum": [
+            15.64339,
+            15.64339
+          ],
+          "minimum_frame": [
+            60,
+            60
+          ],
+          "minimum_both_back": [
+            15.64757,
+            15.64757
+          ]
+        },
+        "Left cupped fox ear / Sea blue twisted hatband": {
+          "minimum": [
+            9.81763,
+            9.81762
+          ],
+          "minimum_frame": [
+            30,
+            30
+          ],
+          "minimum_both_back": [
+            17.77606,
+            17.77606
+          ]
+        },
+        "Right cupped fox ear / Sea blue twisted hatband": {
+          "minimum": [
+            11.00394,
+            11.00392
+          ],
+          "minimum_frame": [
+            100,
+            100
+          ],
+          "minimum_both_back": [
+            19.53652,
+            19.53653
+          ]
+        },
+        "Left cupped fox ear / Knotted scarf and silk ends": {
+          "minimum": [
+            120.30372,
+            120.30372
+          ],
+          "minimum_frame": [
+            88,
+            88
+          ],
+          "minimum_both_back": [
+            124.96372,
+            124.96373
+          ]
+        },
+        "Right cupped fox ear / Knotted scarf and silk ends": {
+          "minimum": [
+            122.13133,
+            122.13133
+          ],
+          "minimum_frame": [
+            43,
+            43
+          ],
+          "minimum_both_back": [
+            126.1175,
+            126.1175
+          ]
+        }
+      }
+    }
+  }
+}

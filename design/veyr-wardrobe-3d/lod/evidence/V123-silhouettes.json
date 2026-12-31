@@ -1,0 +1,283 @@
+{
+ "10m": {
+  "sha256": "6f6109d752cf3fb1f6ad486b520a77f4dc5bdcecb9e7533d4c749fa5c427dbca",
+  "contact_source": "production/poses/V123.json",
+  "section_triangles": {
+   "Air tank": 444,
+   "Breathing tube": 880,
+   "Goggles": 824,
+   "Grasping tail": 716,
+   "Jacket body": 524,
+   "Left guard": 120,
+   "Left hand": 564,
+   "Right guard": 120,
+   "Right hand": 564,
+   "Skull": 828,
+   "Tank harness": 300,
+   "Thigh plate": 68,
+   "Tool pouch": 370,
+   "Tube ribs": 1920,
+   "eye": 1580,
+   "guard": 240,
+   "hand": 1128,
+   "shoe": 384
+  },
+  "clips": {
+   "action_V123_seal": {
+    "frames": 65,
+    "pairs": 17,
+    "lowest_mm": [
+     -0.0001,
+     -0.0
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 17,
+    "lowest_mm": [
+     -0.0001,
+     0.0
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 17,
+    "lowest_mm": [
+     -0.0001,
+     0.6778
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 17,
+    "lowest_mm": [
+     -0.0001,
+     0.0
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 17,
+    "lowest_mm": [
+     -0.0001,
+     0.0001
+    ],
+    "crossing_frames": {}
+   }
+  }
+ },
+ "40m": {
+  "sha256": "90a3c8a56ada242bdcc17c562ab36cf7509659cee4d92ad3dbe5182196088b07",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Air tank": 256,
+   "Breathing tube": 316,
+   "Goggles": 220,
+   "Grasping tail": 206,
+   "Jacket body": 352,
+   "Left guard": 44,
+   "Left hand": 106,
+   "Right guard": 44,
+   "Right hand": 114,
+   "Skull": 236,
+   "Tank harness": 180,
+   "Thigh plate": 50,
+   "Tool pouch": 68,
+   "Tube ribs": 912,
+   "eye": 428,
+   "guard": 88,
+   "hand": 220,
+   "shoe": 196
+  },
+  "clips": {
+   "action_V123_seal": {
+    "frames": 65,
+    "pairs": 17,
+    "lowest_mm": [
+     -0.0001,
+     -0.0
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 17,
+    "lowest_mm": [
+     -0.0001,
+     0.0
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 17,
+    "lowest_mm": [
+     -0.0001,
+     0.6778
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 17,
+    "lowest_mm": [
+     -0.0001,
+     0.0
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 17,
+    "lowest_mm": [
+     -0.0001,
+     0.0001
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.946512,
+   "mean": 0.973904,
+   "views": {
+    "action_V123_seal@16:0": 0.976445,
+    "action_V123_seal@16:90": 0.967517,
+    "action_V123_seal@16:180": 0.976445,
+    "action_V123_seal@16:270": 0.967517,
+    "action_V123_seal@32:0": 0.979684,
+    "action_V123_seal@32:90": 0.946512,
+    "action_V123_seal@32:180": 0.979684,
+    "action_V123_seal@32:270": 0.946512,
+    "action_V123_seal@48:0": 0.974886,
+    "action_V123_seal@48:90": 0.96614,
+    "action_V123_seal@48:180": 0.974886,
+    "action_V123_seal@48:270": 0.96614,
+    "idle-loop@18:0": 0.97996,
+    "idle-loop@18:90": 0.969925,
+    "idle-loop@18:180": 0.97996,
+    "idle-loop@18:270": 0.969925,
+    "run-loop@7:0": 0.971074,
+    "run-loop@7:90": 0.978118,
+    "run-loop@7:180": 0.971074,
+    "run-loop@7:270": 0.978118,
+    "turn@15:0": 0.988,
+    "turn@15:90": 0.979339,
+    "turn@15:180": 0.988,
+    "turn@15:270": 0.979339,
+    "walk-loop@15:0": 0.975155,
+    "walk-loop@15:90": 0.9819,
+    "walk-loop@15:180": 0.975155,
+    "walk-loop@15:270": 0.9819
+   }
+  }
+ },
+ "120m": {
+  "sha256": "a51292661769240854c9b24f3d2fc779e4132cd188622eddd145ad5b991fe536",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Air tank": 34,
+   "Breathing tube": 72,
+   "Goggles": 96,
+   "Grasping tail": 38,
+   "Jacket body": 74,
+   "Left guard": 10,
+   "Left hand": 6,
+   "Right guard": 8,
+   "Right hand": 4,
+   "Skull": 54,
+   "Tank harness": 22,
+   "Thigh plate": 8,
+   "Tool pouch": 12,
+   "Tube ribs": 20,
+   "eye": 198,
+   "guard": 18,
+   "hand": 10,
+   "shoe": 44
+  },
+  "clips": {
+   "action_V123_seal": {
+    "frames": 65,
+    "pairs": 17,
+    "lowest_mm": [
+     -0.0001,
+     -0.0
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 17,
+    "lowest_mm": [
+     -0.0001,
+     0.0
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 17,
+    "lowest_mm": [
+     -0.0001,
+     0.6778
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 17,
+    "lowest_mm": [
+     -0.0001,
+     0.0
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 17,
+    "lowest_mm": [
+     -0.0001,
+     0.0001
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.82,
+   "mean": 0.902762,
+   "views": {
+    "action_V123_seal@16:0": 0.918367,
+    "action_V123_seal@16:90": 0.957447,
+    "action_V123_seal@16:180": 0.918367,
+    "action_V123_seal@16:270": 0.957447,
+    "action_V123_seal@32:0": 0.851064,
+    "action_V123_seal@32:90": 0.893617,
+    "action_V123_seal@32:180": 0.851064,
+    "action_V123_seal@32:270": 0.893617,
+    "action_V123_seal@48:0": 0.888889,
+    "action_V123_seal@48:90": 0.934783,
+    "action_V123_seal@48:180": 0.888889,
+    "action_V123_seal@48:270": 0.934783,
+    "idle-loop@18:0": 0.90566,
+    "idle-loop@18:90": 0.952381,
+    "idle-loop@18:180": 0.90566,
+    "idle-loop@18:270": 0.952381,
+    "run-loop@7:0": 0.877551,
+    "run-loop@7:90": 0.82,
+    "run-loop@7:180": 0.877551,
+    "run-loop@7:270": 0.82,
+    "turn@15:0": 0.88,
+    "turn@15:90": 0.923077,
+    "turn@15:180": 0.88,
+    "turn@15:270": 0.923077,
+    "walk-loop@15:0": 0.94,
+    "walk-loop@15:90": 0.895833,
+    "walk-loop@15:180": 0.94,
+    "walk-loop@15:270": 0.895833
+   }
+  }
+ }
+}

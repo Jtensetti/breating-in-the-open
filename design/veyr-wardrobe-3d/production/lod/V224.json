@@ -1,0 +1,30 @@
+{
+  "id": "V224",
+  "close_sha256": "050ec3b507379361c7fdb2754ac20221b239976ce9080e58cbb930b90d316429",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "9fbfa221bf194d5edece1e993654b82b0992cb633d36cecac4752545c69c7462",
+      "triangles": 5000,
+      "bytes": 611548
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "698958f9dcd6cff1a5147da00ebb6625338c95b3058447eebdc51ca1d6078d58",
+      "triangles": 895,
+      "bytes": 329772
+    }
+  },
+  "validation": "lod/evidence/V224-validation.json",
+  "silhouette": "lod/evidence/V224-silhouettes.json",
+  "render": "lod/evidence/V224-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V224-silhouettes.json",
+  "switch_measurements": "lod/evidence/V224-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Saddle Auction. 2,497 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V224-validation.json": "704b8f4be8d42cfd88760add8b57ccc7b3a9ac77797802da93430863b5fef53d",
+    "lod/evidence/V224-silhouettes.json": "dcc235014075ddbb3d12c3cf4706f93d4b62757fd61496558922e22663774f06",
+    "lod/evidence/V224-silhouettes.jpg": "5e47237d67532d2c1bb7bf6d6b48dc9cc2549dbacfdb399b26703e0abd1c2d38"
+  }
+}

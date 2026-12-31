@@ -1,0 +1,30 @@
+{
+  "id": "V325",
+  "close_sha256": "2d40914711b3f9cc055f98e8c585933454010ceb8b625779d90f7e8d16472926",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "92976d4cd369e3ce837c3aab55e365cda1a604f2aa6d2d331d66532d25e3e598",
+      "triangles": 5000,
+      "bytes": 637620
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "fd19b82bd463b2c1f652db533e02c6aac2af3ebba7c495731c7837503b5925e3",
+      "triangles": 899,
+      "bytes": 343128
+    }
+  },
+  "validation": "lod/evidence/V325-validation.json",
+  "silhouette": "lod/evidence/V325-silhouettes.json",
+  "render": "lod/evidence/V325-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V325-silhouettes.json",
+  "switch_measurements": "lod/evidence/V325-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Taster at the Cooking Pots. 9,307 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V325-validation.json": "713f279006274ddac3e1687c6644a998eeb25c6f776a4f2e1bc11a2592b9b3f4",
+    "lod/evidence/V325-silhouettes.json": "187ae7c31dc072c1b42df0b218b1162485d20f36f56fff66689fecea4d887ee7",
+    "lod/evidence/V325-silhouettes.jpg": "09c9b0f0f5b5d41eb5a3c7aae726f41f7783a91281391289bee9ceb5170ac113"
+  }
+}

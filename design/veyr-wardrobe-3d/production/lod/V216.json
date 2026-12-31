@@ -1,0 +1,30 @@
+{
+  "id": "V216",
+  "close_sha256": "4959aeb37846570791fcd62f6790ff7d13b18fe7b9f754b5d2ebdf49dc8f51de",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "d1c8fa0cdbe6a89bbbf5446d8b8689ce3a36dcdf0f1856d878dfd360993930c8",
+      "triangles": 4999,
+      "bytes": 632612
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "a0e812c1f0e84bc203b914766f117eda3b6d1785fa54da4d794cb10d148f2f5f",
+      "triangles": 900,
+      "bytes": 351820
+    }
+  },
+  "validation": "lod/evidence/V216-validation.json",
+  "silhouette": "lod/evidence/V216-silhouettes.json",
+  "render": "lod/evidence/V216-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V216-silhouettes.json",
+  "switch_measurements": "lod/evidence/V216-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Golden Hoof. 1,362 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V216-validation.json": "c51ddebefdd346964e536e48a80c7f2b389ad84780ddfa305771e7f00580a9c8",
+    "lod/evidence/V216-silhouettes.json": "61c498bc77b261be901922a8847f698329567d64f34a4d7586f2467ae394efd7",
+    "lod/evidence/V216-silhouettes.jpg": "095203e66c19040c78de013226bc84706833d399c4478b5236619949883a6078"
+  }
+}

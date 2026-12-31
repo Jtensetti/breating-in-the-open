@@ -1,0 +1,30 @@
+{
+  "id": "V118",
+  "close_sha256": "ed6798914af44dd7c76b5416a92cc39a6c564e494a007b065a79313ac91edfcd",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "c2160bc30dc17ddb9fb98619963a7ac9c705e69607bb6d5aa1343ab1e55b8d0c",
+      "triangles": 4999,
+      "bytes": 609588
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "5196e4ebc8579a5f3d33d75b18ca0eaba6036cea5d83eb79e66d24f545b4af0e",
+      "triangles": 900,
+      "bytes": 345848
+    }
+  },
+  "validation": "lod/evidence/V118-validation.json",
+  "silhouette": "lod/evidence/V118-silhouettes.json",
+  "render": "lod/evidence/V118-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V118-silhouettes.json",
+  "switch_measurements": "lod/evidence/V118-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for Afterparty in Haldren. 3,632 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V118-validation.json": "5912d3bf1da06f4d89d8cf9b0aa592ac04138e437896ff3772c51841723985bc",
+    "lod/evidence/V118-silhouettes.json": "9010be3e39403bf49a16ed7915f860c34ce4fff325395681235118746340d37c",
+    "lod/evidence/V118-silhouettes.jpg": "93408ea71be06e5cc92d20ce77426ef473ff69295c1f039bf373c1c221442f7d"
+  }
+}
