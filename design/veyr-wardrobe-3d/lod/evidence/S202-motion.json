@@ -1,0 +1,4364 @@
+{
+  "10m": {
+    "sha256": "bdb27bef4cae18f5248694a7e658fd789dd55e9e1ac82ba7754b3ae0338c255a",
+    "triangles_by_section": {
+      "Belt": 328,
+      "Left drop 1": 124,
+      "Grasping tail": 716,
+      "drop 2": 248,
+      "coat point": 1808,
+      "eye": 1580,
+      "Left drop 0": 124,
+      "sleeve": 824,
+      "Right drop 1": 124,
+      "Right drop 2": 124,
+      "Right drop 0": 124,
+      "ribbon": 864,
+      "Left drop 2": 124
+    },
+    "method": "exact named close sections",
+    "clips": {
+      "action_S202_reach_below_ribbons": {
+        "frames": 65,
+        "contact": {
+          "Grasping tail/ribbon": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/coat point": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Belt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left drop 0/Left drop 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left drop 1/Left drop 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right drop 0/Right drop 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right drop 1/Right drop 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "drop 2/eye": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "drop 2/sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00017,
+            -2e-05
+          ],
+          "drop1.R_flex_deg": [
+            0.99857,
+            15.99928
+          ],
+          "drop2.R_flex_deg": [
+            0.99622,
+            15.98759
+          ],
+          "drop2.L_flex_deg": [
+            1.13985,
+            16.00757
+          ],
+          "drop0.L_flex_deg": [
+            1.02716,
+            15.94599
+          ],
+          "drop0.R_flex_deg": [
+            1.02716,
+            15.94599
+          ],
+          "tail_tip_height_mm": [
+            364.86205,
+            390.71649
+          ],
+          "ribbon_tail_clearance_mm": [
+            102.72934,
+            200.34093
+          ],
+          "coat_tail_clearance_mm": [
+            58.79369,
+            59.10344
+          ],
+          "tail_tip_reach_mm": [
+            207.36427,
+            445.14976
+          ],
+          "drop1.L_flex_deg": [
+            1.01644,
+            15.99324
+          ],
+          "ribbon_L_flex_deg": [
+            7.63268,
+            17.24162
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.00012503200252922397,
+            "tail_tip_reach_mm": 207.61052519083023,
+            "tail_tip_height_mm": 370.98708748817444,
+            "ribbon_tail_clearance_mm": 104.52530533075333,
+            "coat_tail_clearance_mm": 59.04629826545715,
+            "drop0.L_flex_deg": 1.2783805735767817,
+            "drop1.L_flex_deg": 2.1485794374000813,
+            "drop2.L_flex_deg": 2.8088841334296557,
+            "drop0.R_flex_deg": 1.2783805735767817,
+            "drop1.R_flex_deg": 1.0943092166007595,
+            "drop2.R_flex_deg": 1.907761908304241,
+            "ribbon_L_flex_deg": 8.1624150063028
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.0001574092465261856,
+            "tail_tip_reach_mm": 207.69209414720535,
+            "tail_tip_height_mm": 371.1700141429901,
+            "ribbon_tail_clearance_mm": 103.57014834880829,
+            "coat_tail_clearance_mm": 59.05616283416748,
+            "drop0.L_flex_deg": 1.0271623739223046,
+            "drop1.L_flex_deg": 1.7658615266460524,
+            "drop2.L_flex_deg": 2.5699314594206406,
+            "drop0.R_flex_deg": 1.6508621651990767,
+            "drop1.R_flex_deg": 0.9985705617263966,
+            "drop2.R_flex_deg": 1.515911607743082,
+            "ribbon_L_flex_deg": 8.336568608438846
+          },
+          {
+            "frame": 2,
+            "floor_mm": -8.034248111243869e-05,
+            "tail_tip_reach_mm": 207.77172595262527,
+            "tail_tip_height_mm": 371.3512718677521,
+            "ribbon_tail_clearance_mm": 102.96353697776794,
+            "coat_tail_clearance_mm": 59.066832065582275,
+            "drop0.L_flex_deg": 1.0377754206754466,
+            "drop1.L_flex_deg": 1.3796759075060674,
+            "drop2.L_flex_deg": 2.2527923293220202,
+            "drop0.R_flex_deg": 2.0401992763107883,
+            "drop1.R_flex_deg": 1.1849658905675156,
+            "drop2.R_flex_deg": 1.1703441631018108,
+            "ribbon_L_flex_deg": 8.520965786782618
+          },
+          {
+            "frame": 3,
+            "floor_mm": -8.289549668916152e-05,
+            "tail_tip_reach_mm": 207.84855633974075,
+            "tail_tip_height_mm": 371.52910232543945,
+            "ribbon_tail_clearance_mm": 102.72934287786484,
+            "coat_tail_clearance_mm": 59.07818302512169,
+            "drop0.L_flex_deg": 1.3020397085314712,
+            "drop1.L_flex_deg": 1.0791846164574126,
+            "drop2.L_flex_deg": 1.87965589331305,
+            "drop0.R_flex_deg": 2.3929708629791304,
+            "drop1.R_flex_deg": 1.536935143451793,
+            "drop2.R_flex_deg": 0.9962163876185636,
+            "ribbon_L_flex_deg": 8.713699211008393
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.00014105373224992945,
+            "tail_tip_reach_mm": 208.67250114679337,
+            "tail_tip_height_mm": 371.6309666633606,
+            "ribbon_tail_clearance_mm": 102.91238874197006,
+            "coat_tail_clearance_mm": 59.090301394462585,
+            "drop0.L_flex_deg": 1.7008368450870617,
+            "drop1.L_flex_deg": 1.0164384433168556,
+            "drop2.L_flex_deg": 1.5091844050191485,
+            "drop0.R_flex_deg": 2.716518204623104,
+            "drop1.R_flex_deg": 1.9547751675784966,
+            "drop2.R_flex_deg": 1.1218568636273019,
+            "ribbon_L_flex_deg": 8.93179142007513
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.00013707678192531603,
+            "tail_tip_reach_mm": 211.73886209726334,
+            "tail_tip_height_mm": 371.52647972106934,
+            "ribbon_tail_clearance_mm": 102.92448848485947,
+            "coat_tail_clearance_mm": 59.10344049334526,
+            "drop0.L_flex_deg": 2.204678128930923,
+            "drop1.L_flex_deg": 1.2844885769637715,
+            "drop2.L_flex_deg": 1.2245950750187526,
+            "drop0.R_flex_deg": 3.0767393932418146,
+            "drop1.R_flex_deg": 2.4505030404620287,
+            "drop2.R_flex_deg": 1.5200366151149467,
+            "ribbon_L_flex_deg": 9.209155156985593
+          },
+          {
+            "frame": 6,
+            "floor_mm": -2.2714004899171414e-05,
+            "tail_tip_reach_mm": 217.02376753091812,
+            "tail_tip_height_mm": 371.2490499019623,
+            "ribbon_tail_clearance_mm": 103.1295657157898,
+            "coat_tail_clearance_mm": 59.09313261508942,
+            "drop0.L_flex_deg": 2.7971554179642744,
+            "drop1.L_flex_deg": 1.8061799198732262,
+            "drop2.L_flex_deg": 1.139852170934464,
+            "drop0.R_flex_deg": 3.4619849008755708,
+            "drop1.R_flex_deg": 3.0173967887420394,
+            "drop2.R_flex_deg": 2.098823003400419,
+            "ribbon_L_flex_deg": 9.54022381756622
+          },
+          {
+            "frame": 7,
+            "floor_mm": -9.079907670184184e-05,
+            "tail_tip_reach_mm": 224.47539120912552,
+            "tail_tip_height_mm": 370.8486258983612,
+            "ribbon_tail_clearance_mm": 104.2613610625267,
+            "coat_tail_clearance_mm": 59.07634645700455,
+            "drop0.L_flex_deg": 3.461306364270212,
+            "drop1.L_flex_deg": 2.5035908992293643,
+            "drop2.L_flex_deg": 1.4254363606761544,
+            "drop0.R_flex_deg": 3.8404002193393145,
+            "drop1.R_flex_deg": 3.6370919547310687,
+            "drop2.R_flex_deg": 2.813339337759208,
+            "ribbon_L_flex_deg": 9.917975967350237
+          },
+          {
+            "frame": 8,
+            "floor_mm": -7.316603500839847e-05,
+            "tail_tip_reach_mm": 234.03019458055496,
+            "tail_tip_height_mm": 370.3867197036743,
+            "ribbon_tail_clearance_mm": 106.51381313800812,
+            "coat_tail_clearance_mm": 59.05872583389282,
+            "drop0.L_flex_deg": 4.162237879256669,
+            "drop1.L_flex_deg": 3.3320179269144528,
+            "drop2.L_flex_deg": 2.0691513809854145,
+            "drop0.R_flex_deg": 4.162237879256669,
+            "drop1.R_flex_deg": 4.2712173894456305,
+            "drop2.R_flex_deg": 3.6280406734203323,
+            "ribbon_L_flex_deg": 10.33587170020736
+          },
+          {
+            "frame": 9,
+            "floor_mm": -9.87072752423046e-05,
+            "tail_tip_reach_mm": 245.58470398187637,
+            "tail_tip_height_mm": 369.93324756622314,
+            "ribbon_tail_clearance_mm": 109.99693721532822,
+            "coat_tail_clearance_mm": 59.04030799865723,
+            "drop0.L_flex_deg": 4.849739534787588,
+            "drop1.L_flex_deg": 4.247692083509991,
+            "drop2.L_flex_deg": 2.967697771020088,
+            "drop0.R_flex_deg": 4.368714497866154,
+            "drop1.R_flex_deg": 4.865534347243242,
+            "drop2.R_flex_deg": 4.499021273738481,
+            "ribbon_L_flex_deg": 10.786573685421699
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.000104542579038025,
+            "tail_tip_reach_mm": 258.97184759378433,
+            "tail_tip_height_mm": 369.56295371055603,
+            "ribbon_tail_clearance_mm": 114.64230716228485,
+            "coat_tail_clearance_mm": 59.021372348070145,
+            "drop0.L_flex_deg": 5.457143561921768,
+            "drop1.L_flex_deg": 5.193073507570265,
+            "drop2.L_flex_deg": 4.036000188582378,
+            "drop0.R_flex_deg": 4.400140625124206,
+            "drop1.R_flex_deg": 5.352844011974734,
+            "drop2.R_flex_deg": 5.366575680414222,
+            "ribbon_L_flex_deg": 11.263448955535527
+          },
+          {
+            "frame": 11,
+            "floor_mm": -7.871403795434162e-05,
+            "tail_tip_reach_mm": 273.94620329141617,
+            "tail_tip_height_mm": 369.3505525588989,
+            "ribbon_tail_clearance_mm": 118.84874850511551,
+            "coat_tail_clearance_mm": 59.00208279490471,
+            "drop0.L_flex_deg": 5.910114023714197,
+            "drop1.L_flex_deg": 6.095606166759287,
+            "drop2.L_flex_deg": 5.201960864340921,
+            "drop0.R_flex_deg": 4.212714684770356,
+            "drop1.R_flex_deg": 5.661229614321749,
+            "drop2.R_flex_deg": 6.155941923453065,
+            "ribbon_L_flex_deg": 11.759666467605184
+          },
+          {
+            "frame": 12,
+            "floor_mm": -7.513052935337328e-05,
+            "tail_tip_reach_mm": 290.17970710992813,
+            "tail_tip_height_mm": 369.36432123184204,
+            "ribbon_tail_clearance_mm": 124.27297979593277,
+            "coat_tail_clearance_mm": 58.982666581869125,
+            "drop0.L_flex_deg": 6.135683155487984,
+            "drop1.L_flex_deg": 6.871627500820395,
+            "drop2.L_flex_deg": 6.38375050350097,
+            "drop0.R_flex_deg": 3.79632202041746,
+            "drop1.R_flex_deg": 5.724772144830847,
+            "drop2.R_flex_deg": 6.784689864856711,
+            "ribbon_L_flex_deg": 12.268548857943337
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.00012942024341100478,
+            "tail_tip_reach_mm": 307.26969987154007,
+            "tail_tip_height_mm": 369.6601390838623,
+            "ribbon_tail_clearance_mm": 130.62144815921783,
+            "coat_tail_clearance_mm": 58.96323919296265,
+            "drop0.L_flex_deg": 6.073470804319745,
+            "drop1.L_flex_deg": 7.434305741722039,
+            "drop2.L_flex_deg": 7.488785038089353,
+            "drop0.R_flex_deg": 3.225538052518304,
+            "drop1.R_flex_deg": 5.496458557671184,
+            "drop2.R_flex_deg": 7.170569939753044,
+            "ribbon_L_flex_deg": 12.783324847761566
+          },
+          {
+            "frame": 14,
+            "floor_mm": -9.974175441129773e-05,
+            "tail_tip_reach_mm": 324.7576132416725,
+            "tail_tip_height_mm": 370.2761232852936,
+            "ribbon_tail_clearance_mm": 137.77124881744385,
+            "coat_tail_clearance_mm": 58.944012969732285,
+            "drop0.L_flex_deg": 5.6896500314581715,
+            "drop1.L_flex_deg": 7.702753520444696,
+            "drop2.L_flex_deg": 8.418296944499925,
+            "drop0.R_flex_deg": 2.7772155344560683,
+            "drop1.R_flex_deg": 4.968081099894522,
+            "drop2.R_flex_deg": 7.242082020363077,
+            "ribbon_L_flex_deg": 13.297542469615145
+          },
+          {
+            "frame": 15,
+            "floor_mm": -5.251235180026015e-05,
+            "tail_tip_reach_mm": 342.1585336327553,
+            "tail_tip_height_mm": 371.2286949157715,
+            "ribbon_tail_clearance_mm": 145.49404382705688,
+            "coat_tail_clearance_mm": 58.92523750662804,
+            "drop0.L_flex_deg": 5.004196152017787,
+            "drop1.L_flex_deg": 7.613772377258709,
+            "drop2.L_flex_deg": 9.074165005776754,
+            "drop0.R_flex_deg": 3.005960704193911,
+            "drop1.R_flex_deg": 4.212714684770356,
+            "drop2.R_flex_deg": 6.952413270776013,
+            "ribbon_L_flex_deg": 13.804738657001952
+          },
+          {
+            "frame": 16,
+            "floor_mm": -7.378856281547996e-05,
+            "tail_tip_reach_mm": 358.99410396814346,
+            "tail_tip_height_mm": 372.51198291778564,
+            "ribbon_tail_clearance_mm": 153.52529287338257,
+            "coat_tail_clearance_mm": 58.907024562358856,
+            "drop0.L_flex_deg": 4.148862234427669,
+            "drop1.L_flex_deg": 7.1357521966852575,
+            "drop2.L_flex_deg": 9.370253706296806,
+            "drop0.R_flex_deg": 4.148862234427669,
+            "drop1.R_flex_deg": 3.4905831163738257,
+            "drop2.R_flex_deg": 6.2956807636823555,
+            "ribbon_L_flex_deg": 14.298753433064281
+          },
+          {
+            "frame": 17,
+            "floor_mm": -5.251235180026015e-05,
+            "tail_tip_reach_mm": 374.828077852726,
+            "tail_tip_height_mm": 374.09693002700806,
+            "ribbon_tail_clearance_mm": 161.25842928886414,
+            "coat_tail_clearance_mm": 58.88963118195534,
+            "drop0.L_flex_deg": 3.5142744812836613,
+            "drop1.L_flex_deg": 6.290827914277061,
+            "drop2.L_flex_deg": 9.242616253729485,
+            "drop0.R_flex_deg": 5.86529517615422,
+            "drop1.R_flex_deg": 3.402457667824794,
+            "drop2.R_flex_deg": 5.343474273093946,
+            "ribbon_L_flex_deg": 14.773263750177993
+          },
+          {
+            "frame": 18,
+            "floor_mm": -9.974175441129773e-05,
+            "tail_tip_reach_mm": 389.2960920929909,
+            "tail_tip_height_mm": 375.93573331832886,
+            "ribbon_tail_clearance_mm": 168.62156987190247,
+            "coat_tail_clearance_mm": 58.87313932180405,
+            "drop0.L_flex_deg": 3.795290661852788,
+            "drop1.L_flex_deg": 5.203917286651307,
+            "drop2.L_flex_deg": 8.662932976228626,
+            "drop0.R_flex_deg": 7.8258301141937405,
+            "drop1.R_flex_deg": 4.4164788645057,
+            "drop2.R_flex_deg": 4.334352243038643,
+            "ribbon_L_flex_deg": 15.222357225842792
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.00012942024341100478,
+            "tail_tip_reach_mm": 402.1286740899086,
+            "tail_tip_height_mm": 377.96345353126526,
+            "ribbon_tail_clearance_mm": 175.64207315444946,
+            "coat_tail_clearance_mm": 58.85786935687065,
+            "drop0.L_flex_deg": 5.177521166830147,
+            "drop1.L_flex_deg": 4.229961766198284,
+            "drop2.L_flex_deg": 7.65726702189335,
+            "drop0.R_flex_deg": 9.807852827362122,
+            "drop1.R_flex_deg": 6.20535321945623,
+            "drop2.R_flex_deg": 3.8578910531432475,
+            "ribbon_L_flex_deg": 15.640236737000636
+          },
+          {
+            "frame": 20,
+            "floor_mm": -7.513052935337328e-05,
+            "tail_tip_reach_mm": 413.1644740700722,
+            "tail_tip_height_mm": 380.10305166244507,
+            "ribbon_tail_clearance_mm": 182.11330473423004,
+            "coat_tail_clearance_mm": 58.843884617090225,
+            "drop0.L_flex_deg": 7.166308755484602,
+            "drop1.L_flex_deg": 4.1065688493133035,
+            "drop2.L_flex_deg": 6.344374889822669,
+            "drop0.R_flex_deg": 11.635264817157156,
+            "drop1.R_flex_deg": 8.310969913203284,
+            "drop2.R_flex_deg": 4.601223955610321,
+            "ribbon_L_flex_deg": 16.02115297191766
+          },
+          {
+            "frame": 21,
+            "floor_mm": -7.871403795434162e-05,
+            "tail_tip_reach_mm": 422.35008627176285,
+            "tail_tip_height_mm": 382.26911425590515,
+            "ribbon_tail_clearance_mm": 187.84824013710022,
+            "coat_tail_clearance_mm": 58.8313452899456,
+            "drop0.L_flex_deg": 9.345553180937102,
+            "drop1.L_flex_deg": 5.290757592419318,
+            "drop2.L_flex_deg": 5.0405182442502685,
+            "drop0.R_flex_deg": 13.154250223470155,
+            "drop1.R_flex_deg": 10.44201710877759,
+            "drop2.R_flex_deg": 6.363601018562608,
+            "ribbon_L_flex_deg": 16.359850100027547
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.000104542579038025,
+            "tail_tip_reach_mm": 429.7316446900368,
+            "tail_tip_height_mm": 384.3705654144287,
+            "ribbon_tail_clearance_mm": 192.67888367176056,
+            "coat_tail_clearance_mm": 58.82040783762932,
+            "drop0.L_flex_deg": 11.451408931305107,
+            "drop1.L_flex_deg": 7.290371457795067,
+            "drop2.L_flex_deg": 4.453196680823219,
+            "drop0.R_flex_deg": 14.233462801014483,
+            "drop1.R_flex_deg": 12.389589201546071,
+            "drop2.R_flex_deg": 8.55216779845853,
+            "ribbon_L_flex_deg": 16.65092373414952
+          },
+          {
+            "frame": 23,
+            "floor_mm": -9.87072752423046e-05,
+            "tail_tip_reach_mm": 435.4349747300148,
+            "tail_tip_height_mm": 386.31492853164673,
+            "ribbon_tail_clearance_mm": 196.45509123802185,
+            "coat_tail_clearance_mm": 58.811262249946594,
+            "drop0.L_flex_deg": 13.28798191232442,
+            "drop1.L_flex_deg": 9.54720256335068,
+            "drop2.L_flex_deg": 5.290905722146943,
+            "drop0.R_flex_deg": 14.769864023518618,
+            "drop1.R_flex_deg": 13.985318613373336,
+            "drop2.R_flex_deg": 10.780903774636942,
+            "ribbon_L_flex_deg": 16.889469798459505
+          },
+          {
+            "frame": 24,
+            "floor_mm": -7.316603500839847e-05,
+            "tail_tip_reach_mm": 439.63924795389175,
+            "tail_tip_height_mm": 388.00913095474243,
+            "ribbon_tail_clearance_mm": 199.04610514640808,
+            "coat_tail_clearance_mm": 58.80384519696236,
+            "drop0.L_flex_deg": 14.69752378247172,
+            "drop1.L_flex_deg": 11.7267500784476,
+            "drop2.L_flex_deg": 7.191509592201011,
+            "drop0.R_flex_deg": 14.69752378247172,
+            "drop1.R_flex_deg": 15.09231725423492,
+            "drop2.R_flex_deg": 12.80134971698123,
+            "ribbon_L_flex_deg": 17.070452735991918
+          },
+          {
+            "frame": 25,
+            "floor_mm": -9.079907670184184e-05,
+            "tail_tip_reach_mm": 442.54467636346817,
+            "tail_tip_height_mm": 389.3626630306244,
+            "ribbon_tail_clearance_mm": 200.34092664718628,
+            "coat_tail_clearance_mm": 58.7984174489975,
+            "drop0.L_flex_deg": 15.557543636719291,
+            "drop1.L_flex_deg": 13.6041991803285,
+            "drop2.L_flex_deg": 9.448780391184444,
+            "drop0.R_flex_deg": 13.996030057539206,
+            "drop1.R_flex_deg": 15.609535036681429,
+            "drop2.R_flex_deg": 14.429215168853402,
+            "ribbon_L_flex_deg": 17.18932534830682
+          },
+          {
+            "frame": 26,
+            "floor_mm": -2.2714004899171414e-05,
+            "tail_tip_reach_mm": 444.3371072411537,
+            "tail_tip_height_mm": 390.2909755706787,
+            "ribbon_tail_clearance_mm": 200.2488225698471,
+            "coat_tail_clearance_mm": 58.79507213830948,
+            "drop0.L_flex_deg": 15.785941747469932,
+            "drop1.L_flex_deg": 15.012113757906045,
+            "drop2.L_flex_deg": 11.634590335976618,
+            "drop0.R_flex_deg": 12.698436695435708,
+            "drop1.R_flex_deg": 15.47856957444102,
+            "drop2.R_flex_deg": 15.523594181449743,
+            "ribbon_L_flex_deg": 17.241624106781607
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.00013707678192531603,
+            "tail_tip_reach_mm": 445.1497569680214,
+            "tail_tip_height_mm": 390.7164931297302,
+            "ribbon_tail_clearance_mm": 198.7040489912033,
+            "coat_tail_clearance_mm": 58.79369378089905,
+            "drop0.L_flex_deg": 15.347926838638893,
+            "drop1.L_flex_deg": 15.8280635240814,
+            "drop2.L_flex_deg": 13.489129275834003,
+            "drop0.R_flex_deg": 10.899563797313927,
+            "drop1.R_flex_deg": 14.690794338591965,
+            "drop2.R_flex_deg": 15.987592837430803,
+            "ribbon_L_flex_deg": 17.223158690360478
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.00014105373224992945,
+            "tail_tip_reach_mm": 445.1317563652992,
+            "tail_tip_height_mm": 390.6417191028595,
+            "ribbon_tail_clearance_mm": 195.81127166748047,
+            "coat_tail_clearance_mm": 58.79445746541023,
+            "drop0.L_flex_deg": 14.275465903089122,
+            "drop1.L_flex_deg": 15.993239696327112,
+            "drop2.L_flex_deg": 14.84861951974345,
+            "drop0.R_flex_deg": 8.784173102864584,
+            "drop1.R_flex_deg": 13.30526741356643,
+            "drop2.R_flex_deg": 15.78827937971337,
+            "ribbon_L_flex_deg": 17.13668508037353
+          },
+          {
+            "frame": 29,
+            "floor_mm": -8.289549668916152e-05,
+            "tail_tip_reach_mm": 444.9634328484535,
+            "tail_tip_height_mm": 390.4716968536377,
+            "ribbon_tail_clearance_mm": 192.5031840801239,
+            "coat_tail_clearance_mm": 58.79700928926468,
+            "drop0.L_flex_deg": 12.722501159428957,
+            "drop1.L_flex_deg": 15.58602894065283,
+            "drop2.L_flex_deg": 15.698059410966671,
+            "drop0.R_flex_deg": 6.701067431961421,
+            "drop1.R_flex_deg": 11.498277689389734,
+            "drop2.R_flex_deg": 15.02685159858764,
+            "ribbon_L_flex_deg": 17.02483219497811
+          },
+          {
+            "frame": 30,
+            "floor_mm": -8.034248111243869e-05,
+            "tail_tip_reach_mm": 444.7670951485634,
+            "tail_tip_height_mm": 390.28510451316833,
+            "ribbon_tail_clearance_mm": 188.98963928222656,
+            "coat_tail_clearance_mm": 58.80141258239746,
+            "drop0.L_flex_deg": 10.802258361076987,
+            "drop1.L_flex_deg": 14.644511269228667,
+            "drop2.L_flex_deg": 16.0075694332058,
+            "drop0.R_flex_deg": 5.214438339294065,
+            "drop1.R_flex_deg": 9.415634336916018,
+            "drop2.R_flex_deg": 13.76062246515284,
+            "ribbon_L_flex_deg": 16.896305110271395
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.0001574092465261856,
+            "tail_tip_reach_mm": 444.541372358799,
+            "tail_tip_height_mm": 390.0830149650574,
+            "ribbon_tail_clearance_mm": 185.31806766986847,
+            "coat_tail_clearance_mm": 58.80757048726082,
+            "drop0.L_flex_deg": 8.66862850022277,
+            "drop1.L_flex_deg": 13.2187331856506,
+            "drop2.L_flex_deg": 15.761501623072334,
+            "drop0.R_flex_deg": 5.168742666199387,
+            "drop1.R_flex_deg": 7.279835037226676,
+            "drop2.R_flex_deg": 12.061049418505643,
+            "ribbon_L_flex_deg": 16.752270081054167
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.00012503200252922397,
+            "tail_tip_reach_mm": 444.2856088280678,
+            "tail_tip_height_mm": 389.8670971393585,
+            "ribbon_tail_clearance_mm": 181.53716623783112,
+            "coat_tail_clearance_mm": 58.81548672914505,
+            "drop0.L_flex_deg": 6.599442327961271,
+            "drop1.L_flex_deg": 11.393068016735796,
+            "drop2.L_flex_deg": 14.972061528613091,
+            "drop0.R_flex_deg": 6.599442327961271,
+            "drop1.R_flex_deg": 5.536201720904196,
+            "drop2.R_flex_deg": 10.041498230942626,
+            "ribbon_L_flex_deg": 16.59403338100519
+          },
+          {
+            "frame": 33,
+            "floor_mm": -5.5207152627190226e-05,
+            "tail_tip_reach_mm": 443.99944692850113,
+            "tail_tip_height_mm": 389.63884115219116,
+            "ribbon_tail_clearance_mm": 177.69549787044525,
+            "coat_tail_clearance_mm": 58.82509797811508,
+            "drop0.L_flex_deg": 5.168742666199387,
+            "drop1.L_flex_deg": 9.300589191857261,
+            "drop2.L_flex_deg": 13.680683638654303,
+            "drop0.R_flex_deg": 8.66862850022277,
+            "drop1.R_flex_deg": 5.001692033913331,
+            "drop2.R_flex_deg": 7.888834340418877,
+            "ribbon_L_flex_deg": 16.42300032154619
+          },
+          {
+            "frame": 34,
+            "floor_mm": -9.871364170521701e-05,
+            "tail_tip_reach_mm": 443.683423101902,
+            "tail_tip_height_mm": 389.3999457359314,
+            "ribbon_tail_clearance_mm": 173.84004592895508,
+            "coat_tail_clearance_mm": 58.836229145526886,
+            "drop0.L_flex_deg": 5.214438339294065,
+            "drop1.L_flex_deg": 7.171115501112999,
+            "drop2.L_flex_deg": 11.960576482041109,
+            "drop0.R_flex_deg": 10.802258361076987,
+            "drop1.R_flex_deg": 6.079012222170742,
+            "drop2.R_flex_deg": 5.962349176052339,
+            "ribbon_L_flex_deg": 16.240608657497464
+          },
+          {
+            "frame": 35,
+            "floor_mm": -7.411772173782083e-05,
+            "tail_tip_reach_mm": 443.33866983652115,
+            "tail_tip_height_mm": 389.15202021598816,
+            "ribbon_tail_clearance_mm": 170.01719772815704,
+            "coat_tail_clearance_mm": 58.84883180260658,
+            "drop0.L_flex_deg": 6.701067431961421,
+            "drop1.L_flex_deg": 5.468753175963497,
+            "drop2.L_flex_deg": 9.928006100146401,
+            "drop0.R_flex_deg": 12.722501159428957,
+            "drop1.R_flex_deg": 8.040390261685937,
+            "drop2.R_flex_deg": 4.983186917017651,
+            "ribbon_L_flex_deg": 16.0487725493739
+          },
+          {
+            "frame": 36,
+            "floor_mm": -8.761419678648963e-05,
+            "tail_tip_reach_mm": 442.9672136902809,
+            "tail_tip_height_mm": 388.8970911502838,
+            "ribbon_tail_clearance_mm": 166.0788655281067,
+            "coat_tail_clearance_mm": 58.862846344709396,
+            "drop0.L_flex_deg": 8.784173102864584,
+            "drop1.L_flex_deg": 5.021532452791749,
+            "drop2.L_flex_deg": 7.7758262992800775,
+            "drop0.R_flex_deg": 14.275465903089122,
+            "drop1.R_flex_deg": 10.192628972933852,
+            "drop2.R_flex_deg": 5.631275392829835,
+            "ribbon_L_flex_deg": 15.84923028031927
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.00010810295947294435,
+            "tail_tip_reach_mm": 442.57209450006485,
+            "tail_tip_height_mm": 388.63682746887207,
+            "ribbon_tail_clearance_mm": 162.11757063865662,
+            "coat_tail_clearance_mm": 58.87805297970772,
+            "drop0.L_flex_deg": 10.911423567034008,
+            "drop1.L_flex_deg": 6.169410629609507,
+            "drop2.L_flex_deg": 5.877431141648863,
+            "drop0.R_flex_deg": 15.364846924760306,
+            "drop1.R_flex_deg": 12.19462998942452,
+            "drop2.R_flex_deg": 7.425978887350147,
+            "ribbon_L_flex_deg": 15.64380038820009
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.00014759368127670314,
+            "tail_tip_reach_mm": 442.15694814920425,
+            "tail_tip_height_mm": 388.37316632270813,
+            "ribbon_tail_clearance_mm": 158.3055555820465,
+            "coat_tail_clearance_mm": 58.894332498312,
+            "drop0.L_flex_deg": 12.815127916084437,
+            "drop1.L_flex_deg": 8.15444502931504,
+            "drop2.L_flex_deg": 4.975167848045233,
+            "drop0.R_flex_deg": 15.931306956028022,
+            "drop1.R_flex_deg": 13.86672006239888,
+            "drop2.R_flex_deg": 9.56925553663336,
+            "ribbon_L_flex_deg": 15.434533637314654
+          },
+          {
+            "frame": 39,
+            "floor_mm": -9.742578299665183e-05,
+            "tail_tip_reach_mm": 441.72660261392593,
+            "tail_tip_height_mm": 388.10843229293823,
+            "ribbon_tail_clearance_mm": 154.67506647109985,
+            "coat_tail_clearance_mm": 58.911487460136414,
+            "drop0.L_flex_deg": 14.345326785467305,
+            "drop1.L_flex_deg": 10.305039372520275,
+            "drop2.L_flex_deg": 5.706826249673461,
+            "drop0.R_flex_deg": 15.945988447648963,
+            "drop1.R_flex_deg": 15.098920339615029,
+            "drop2.R_flex_deg": 11.638296567374995,
+            "ribbon_L_flex_deg": 15.22343981082624
+          },
+          {
+            "frame": 40,
+            "floor_mm": -2.5025300942616013e-05,
+            "tail_tip_reach_mm": 441.2861242890358,
+            "tail_tip_height_mm": 387.8445327281952,
+            "ribbon_tail_clearance_mm": 151.25302970409393,
+            "coat_tail_clearance_mm": 58.92933905124664,
+            "drop0.L_flex_deg": 15.408112758057753,
+            "drop1.L_flex_deg": 12.292813958743453,
+            "drop2.L_flex_deg": 7.536742357572951,
+            "drop0.R_flex_deg": 15.408112758057753,
+            "drop1.R_flex_deg": 15.822307382158373,
+            "drop2.R_flex_deg": 13.420211813334928,
+            "ribbon_L_flex_deg": 15.012689201343619
+          },
+          {
+            "frame": 41,
+            "floor_mm": -8.504655824026486e-05,
+            "tail_tip_reach_mm": 440.8416524529457,
+            "tail_tip_height_mm": 387.58397102355957,
+            "ribbon_tail_clearance_mm": 148.06051552295685,
+            "coat_tail_clearance_mm": 58.94768610596657,
+            "drop0.L_flex_deg": 15.945988447648963,
+            "drop1.L_flex_deg": 13.943683487740229,
+            "drop2.L_flex_deg": 9.683785856183425,
+            "drop0.R_flex_deg": 14.345326785467305,
+            "drop1.R_flex_deg": 15.999277583553404,
+            "drop2.R_flex_deg": 14.789458128700092,
+            "ribbon_L_flex_deg": 14.804363309016352
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.00011778739406054228,
+            "tail_tip_reach_mm": 440.26873260736465,
+            "tail_tip_height_mm": 387.2497081756592,
+            "ribbon_tail_clearance_mm": 145.00263333320618,
+            "coat_tail_clearance_mm": 58.96640568971634,
+            "drop0.L_flex_deg": 15.91468910577738,
+            "drop1.L_flex_deg": 15.134439030846389,
+            "drop2.L_flex_deg": 11.729290908818845,
+            "drop0.R_flex_deg": 12.801839783054177,
+            "drop1.R_flex_deg": 15.604806838228487,
+            "drop2.R_flex_deg": 15.650172954695712,
+            "ribbon_L_flex_deg": 14.593242161771258
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.00017164283860893192,
+            "tail_tip_reach_mm": 438.3554831147194,
+            "tail_tip_height_mm": 386.1485719680786,
+            "ribbon_tail_clearance_mm": 141.13730192184448,
+            "coat_tail_clearance_mm": 58.98556113243103,
+            "drop0.L_flex_deg": 15.175356986616643,
+            "drop1.L_flex_deg": 15.650121728276936,
+            "drop2.L_flex_deg": 13.337655316836985,
+            "drop0.R_flex_deg": 10.777340977211134,
+            "drop1.R_flex_deg": 14.525756477676948,
+            "drop2.R_flex_deg": 15.80781030564502,
+            "ribbon_L_flex_deg": 14.315647052202662
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.00010830893160118649,
+            "tail_tip_reach_mm": 434.67263132333755,
+            "tail_tip_height_mm": 384.2354714870453,
+            "ribbon_tail_clearance_mm": 136.56973838806152,
+            "coat_tail_clearance_mm": 59.00486931204796,
+            "drop0.L_flex_deg": 13.777260805970991,
+            "drop1.L_flex_deg": 15.434839288280012,
+            "drop2.L_flex_deg": 14.330549671197984,
+            "drop0.R_flex_deg": 8.478938779045883,
+            "drop1.R_flex_deg": 12.841356696270934,
+            "drop2.R_flex_deg": 15.237098481618974,
+            "ribbon_L_flex_deg": 13.96606174878213
+          },
+          {
+            "frame": 45,
+            "floor_mm": -3.231564704719858e-05,
+            "tail_tip_reach_mm": 428.9119020104408,
+            "tail_tip_height_mm": 381.6962242126465,
+            "ribbon_tail_clearance_mm": 131.73604011535645,
+            "coat_tail_clearance_mm": 59.024203568696976,
+            "drop0.L_flex_deg": 11.865667588429197,
+            "drop1.L_flex_deg": 14.53536996893374,
+            "drop2.L_flex_deg": 14.640063108531695,
+            "drop0.R_flex_deg": 6.253122281850829,
+            "drop1.R_flex_deg": 10.724847558345001,
+            "drop2.R_flex_deg": 14.014350332440474,
+            "ribbon_L_flex_deg": 13.555730450430797
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.00011770858066029177,
+            "tail_tip_reach_mm": 420.71644216775894,
+            "tail_tip_height_mm": 378.7514269351959,
+            "ribbon_tail_clearance_mm": 127.0645260810852,
+            "coat_tail_clearance_mm": 59.043318033218384,
+            "drop0.L_flex_deg": 9.632915461018817,
+            "drop1.L_flex_deg": 13.056570834376156,
+            "drop2.L_flex_deg": 14.271617091491821,
+            "drop0.R_flex_deg": 4.656698752049164,
+            "drop1.R_flex_deg": 8.398545744967542,
+            "drop2.R_flex_deg": 12.269698891044838,
+            "ribbon_L_flex_deg": 13.096520610831561
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.00010743936229573592,
+            "tail_tip_reach_mm": 409.8052754998207,
+            "tail_tip_height_mm": 375.64435601234436,
+            "ribbon_tail_clearance_mm": 122.96765297651291,
+            "coat_tail_clearance_mm": 59.06197428703308,
+            "drop0.L_flex_deg": 7.3157882992439776,
+            "drop1.L_flex_deg": 11.149284051106056,
+            "drop2.L_flex_deg": 13.292349818298643,
+            "drop0.R_flex_deg": 4.3701475569313875,
+            "drop1.R_flex_deg": 6.147413151613835,
+            "drop2.R_flex_deg": 10.175005377327926,
+            "ribbon_L_flex_deg": 12.599542386443094
+          },
+          {
+            "frame": 48,
+            "floor_mm": -6.56026770684548e-05,
+            "tail_tip_reach_mm": 396.0752561688423,
+            "tail_tip_height_mm": 372.62070178985596,
+            "ribbon_tail_clearance_mm": 119.80414390563965,
+            "coat_tail_clearance_mm": 59.07998979091644,
+            "drop0.L_flex_deg": 5.219991283089286,
+            "drop1.L_flex_deg": 8.996642358697109,
+            "drop2.L_flex_deg": 11.818790292608107,
+            "drop0.R_flex_deg": 5.219991283089286,
+            "drop1.R_flex_deg": 4.384633961274162,
+            "drop2.R_flex_deg": 7.93309396624056,
+            "ribbon_L_flex_deg": 12.076122792230214
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.00010743936229573592,
+            "tail_tip_reach_mm": 379.66886907815933,
+            "tail_tip_height_mm": 369.90848183631897,
+            "ribbon_tail_clearance_mm": 117.83067137002945,
+            "coat_tail_clearance_mm": 59.097226709127426,
+            "drop0.L_flex_deg": 3.797352525208486,
+            "drop1.L_flex_deg": 6.8057806352400645,
+            "drop2.L_flex_deg": 10.00169444978073,
+            "drop0.R_flex_deg": 6.344868797877026,
+            "drop1.R_flex_deg": 3.6762682122629693,
+            "drop2.R_flex_deg": 5.778952620421973,
+            "ribbon_L_flex_deg": 11.5375529846646
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.00011770858066029177,
+            "tail_tip_reach_mm": 360.99714785814285,
+            "tail_tip_height_mm": 367.69208312034607,
+            "ribbon_tail_clearance_mm": 115.34833163022995,
+            "coat_tail_clearance_mm": 59.08626690506935,
+            "drop0.L_flex_deg": 3.515610637040045,
+            "drop1.L_flex_deg": 4.815881860185012,
+            "drop2.L_flex_deg": 8.012283179477688,
+            "drop0.R_flex_deg": 7.238729251254248,
+            "drop1.R_flex_deg": 4.0888013928479845,
+            "drop2.R_flex_deg": 4.013046910989726,
+            "ribbon_L_flex_deg": 10.994656252259784
+          },
+          {
+            "frame": 51,
+            "floor_mm": -3.231564704719858e-05,
+            "tail_tip_reach_mm": 340.71312099695206,
+            "tail_tip_height_mm": 366.0937249660492,
+            "ribbon_tail_clearance_mm": 113.93466591835022,
+            "coat_tail_clearance_mm": 59.07176807522774,
+            "drop0.L_flex_deg": 4.0859284445283475,
+            "drop1.L_flex_deg": 3.342104835658092,
+            "drop2.L_flex_deg": 6.030124716299552,
+            "drop0.R_flex_deg": 7.719513950894261,
+            "drop1.R_flex_deg": 4.890412030634545,
+            "drop2.R_flex_deg": 3.051704615499602,
+            "ribbon_L_flex_deg": 10.458442006184177
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.00010830893160118649,
+            "tail_tip_reach_mm": 319.63837891817093,
+            "tail_tip_height_mm": 365.1597201824188,
+            "ribbon_tail_clearance_mm": 112.38253861665726,
+            "coat_tail_clearance_mm": 59.0582974255085,
+            "drop0.L_flex_deg": 4.78832887707318,
+            "drop1.L_flex_deg": 2.7619536901990864,
+            "drop2.L_flex_deg": 4.240682601874266,
+            "drop0.R_flex_deg": 7.754744066633187,
+            "drop1.R_flex_deg": 5.54566921686748,
+            "drop2.R_flex_deg": 3.087152870405145,
+            "ribbon_L_flex_deg": 9.939366412283425
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.00017164283860893192,
+            "tail_tip_reach_mm": 298.664815723896,
+            "tail_tip_height_mm": 364.8620545864105,
+            "ribbon_tail_clearance_mm": 111.51868849992752,
+            "coat_tail_clearance_mm": 59.04614180326462,
+            "drop0.L_flex_deg": 5.260183958147048,
+            "drop1.L_flex_deg": 2.9986602991882254,
+            "drop2.L_flex_deg": 2.8572358963378224,
+            "drop0.R_flex_deg": 7.3883351535132675,
+            "drop1.R_flex_deg": 5.869832556197224,
+            "drop2.R_flex_deg": 3.592262861887336,
+            "ribbon_L_flex_deg": 9.448282641148678
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.00011778739406054228,
+            "tail_tip_reach_mm": 278.6491587758064,
+            "tail_tip_height_mm": 365.10977149009705,
+            "ribbon_tail_clearance_mm": 111.28804832696915,
+            "coat_tail_clearance_mm": 59.03557315468788,
+            "drop0.L_flex_deg": 5.405389937920112,
+            "drop1.L_flex_deg": 3.458365114058876,
+            "drop2.L_flex_deg": 2.1387206996634025,
+            "drop0.R_flex_deg": 6.707959092833964,
+            "drop1.R_flex_deg": 5.84188598343447,
+            "drop2.R_flex_deg": 4.043944979247572,
+            "ribbon_L_flex_deg": 8.995161915194508
+          },
+          {
+            "frame": 55,
+            "floor_mm": -8.504655824026486e-05,
+            "tail_tip_reach_mm": 260.32737642526627,
+            "tail_tip_height_mm": 365.7693862915039,
+            "ribbon_tail_clearance_mm": 110.91971397399902,
+            "coat_tail_clearance_mm": 59.02691185474396,
+            "drop0.L_flex_deg": 5.2436361173354005,
+            "drop1.L_flex_deg": 3.7810317881867403,
+            "drop2.L_flex_deg": 2.125872900391197,
+            "drop0.R_flex_deg": 5.823090583499065,
+            "drop1.R_flex_deg": 5.514094532994981,
+            "drop2.R_flex_deg": 4.258735645624255,
+            "ribbon_L_flex_deg": 8.590463815361145
+          },
+          {
+            "frame": 56,
+            "floor_mm": -2.5025300942616013e-05,
+            "tail_tip_reach_mm": 244.26380544900894,
+            "tail_tip_height_mm": 366.68863892555237,
+            "ribbon_tail_clearance_mm": 110.85745692253113,
+            "coat_tail_clearance_mm": 59.0202771127224,
+            "drop0.L_flex_deg": 4.847963685603385,
+            "drop1.L_flex_deg": 3.8783312480081573,
+            "drop2.L_flex_deg": 2.403089574791093,
+            "drop0.R_flex_deg": 4.847963685603385,
+            "drop1.R_flex_deg": 4.975324942396143,
+            "drop2.R_flex_deg": 4.224776798844598,
+            "ribbon_L_flex_deg": 8.24368059704761
+          },
+          {
+            "frame": 57,
+            "floor_mm": -9.742578299665183e-05,
+            "tail_tip_reach_mm": 230.84235936403275,
+            "tail_tip_height_mm": 367.7154779434204,
+            "ribbon_tail_clearance_mm": 110.83625257015228,
+            "coat_tail_clearance_mm": 59.015870094299316,
+            "drop0.L_flex_deg": 4.31189714236858,
+            "drop1.L_flex_deg": 3.777924905888031,
+            "drop2.L_flex_deg": 2.641723364343233,
+            "drop0.R_flex_deg": 3.885187904161204,
+            "drop1.R_flex_deg": 4.326216633963512,
+            "drop2.R_flex_deg": 4.000542542166726,
+            "ribbon_L_flex_deg": 7.965218053454422
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.00014759368127670314,
+            "tail_tip_reach_mm": 220.2979400753975,
+            "tail_tip_height_mm": 368.7114119529724,
+            "ribbon_tail_clearance_mm": 110.62835156917572,
+            "coat_tail_clearance_mm": 59.01382490992546,
+            "drop0.L_flex_deg": 3.732689843675506,
+            "drop1.L_flex_deg": 3.5537028154846175,
+            "drop2.L_flex_deg": 2.767333317944118,
+            "drop0.R_flex_deg": 3.014801530300846,
+            "drop1.R_flex_deg": 3.662187350402165,
+            "drop2.R_flex_deg": 3.6707276481856197,
+            "ribbon_L_flex_deg": 7.764132161647369
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.00010810295947294435,
+            "tail_tip_reach_mm": 212.77720481157303,
+            "tail_tip_height_mm": 369.5579767227173,
+            "ribbon_tail_clearance_mm": 110.07143557071686,
+            "coat_tail_clearance_mm": 59.0142160654068,
+            "drop0.L_flex_deg": 3.1901551112966993,
+            "drop1.L_flex_deg": 3.2904105489248505,
+            "drop2.L_flex_deg": 2.813339337759208,
+            "drop0.R_flex_deg": 2.2852192927368904,
+            "drop1.R_flex_deg": 3.0586223164683557,
+            "drop2.R_flex_deg": 3.322371992259102,
+            "ribbon_L_flex_deg": 7.650206313838849
+          },
+          {
+            "frame": 60,
+            "floor_mm": -8.761419678648963e-05,
+            "tail_tip_reach_mm": 208.41801911592484,
+            "tail_tip_height_mm": 370.15822529792786,
+            "ribbon_tail_clearance_mm": 109.09323394298553,
+            "coat_tail_clearance_mm": 59.01709571480751,
+            "drop0.L_flex_deg": 2.7386157875787993,
+            "drop1.L_flex_deg": 3.064502895900325,
+            "drop2.L_flex_deg": 2.8506533015252224,
+            "drop0.R_flex_deg": 1.7145869763816495,
+            "drop1.R_flex_deg": 2.560166423341638,
+            "drop2.R_flex_deg": 3.0264627976481737,
+            "ribbon_L_flex_deg": 7.632678340881304
+          },
+          {
+            "frame": 61,
+            "floor_mm": -7.411772173782083e-05,
+            "tail_tip_reach_mm": 207.3642686009407,
+            "tail_tip_height_mm": 370.44528126716614,
+            "ribbon_tail_clearance_mm": 107.75483399629593,
+            "coat_tail_clearance_mm": 59.0224452316761,
+            "drop0.L_flex_deg": 2.3929708629791304,
+            "drop1.L_flex_deg": 2.9225141486697495,
+            "drop2.L_flex_deg": 2.945458461639115,
+            "drop0.R_flex_deg": 1.3020397085314712,
+            "drop1.R_flex_deg": 2.1739309651650527,
+            "drop2.R_flex_deg": 2.8222286155205683,
+            "ribbon_L_flex_deg": 7.7189052102844835
+          },
+          {
+            "frame": 62,
+            "floor_mm": -9.871364170521701e-05,
+            "tail_tip_reach_mm": 207.44571834802628,
+            "tail_tip_height_mm": 370.6229627132416,
+            "ribbon_tail_clearance_mm": 106.45896196365356,
+            "coat_tail_clearance_mm": 59.02937799692154,
+            "drop0.L_flex_deg": 2.0401992763107883,
+            "drop1.L_flex_deg": 2.74774689672546,
+            "drop2.L_flex_deg": 3.0015304727435117,
+            "drop0.R_flex_deg": 1.0377754206754466,
+            "drop1.R_flex_deg": 1.793568829344444,
+            "drop2.R_flex_deg": 2.589653417205641,
+            "ribbon_L_flex_deg": 7.851910337765788
+          },
+          {
+            "frame": 63,
+            "floor_mm": -5.5207152627190226e-05,
+            "tail_tip_reach_mm": 207.52815157175064,
+            "tail_tip_height_mm": 370.8042502403259,
+            "ribbon_tail_clearance_mm": 105.40150105953217,
+            "coat_tail_clearance_mm": 59.03732031583786,
+            "drop0.L_flex_deg": 1.6508621651990767,
+            "drop1.L_flex_deg": 2.484761134904697,
+            "drop2.L_flex_deg": 2.9552749375803042,
+            "drop0.R_flex_deg": 1.0271623739223046,
+            "drop1.R_flex_deg": 1.40608664820092,
+            "drop2.R_flex_deg": 2.2773278629245866,
+            "ribbon_L_flex_deg": 8.00024923993377
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.00012503200252922397,
+            "tail_tip_reach_mm": 207.61052519083023,
+            "tail_tip_height_mm": 370.98708748817444,
+            "ribbon_tail_clearance_mm": 104.52530533075333,
+            "coat_tail_clearance_mm": 59.04629826545715,
+            "drop0.L_flex_deg": 1.2783805735767817,
+            "drop1.L_flex_deg": 2.1485794374000813,
+            "drop2.L_flex_deg": 2.8088841334296557,
+            "drop0.R_flex_deg": 1.2783805735767817,
+            "drop1.R_flex_deg": 1.0943092166007595,
+            "drop2.R_flex_deg": 1.907761908304241,
+            "ribbon_L_flex_deg": 8.1624150063028
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Grasping tail/ribbon": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/coat point": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Belt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left drop 0/Left drop 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left drop 1/Left drop 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right drop 0/Right drop 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right drop 1/Right drop 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "drop 2/eye": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "drop 2/sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.0002,
+            -3e-05
+          ],
+          "drop1.R_flex_deg": [
+            0.99464,
+            3.00153
+          ],
+          "drop2.R_flex_deg": [
+            1.02335,
+            2.99187
+          ],
+          "drop2.L_flex_deg": [
+            0.99779,
+            3.00023
+          ],
+          "drop0.L_flex_deg": [
+            1.00948,
+            2.99657
+          ],
+          "drop0.R_flex_deg": [
+            1.00948,
+            2.99657
+          ],
+          "tail_tip_height_mm": [
+            369.12045,
+            372.85379
+          ],
+          "ribbon_tail_clearance_mm": [
+            101.0353,
+            120.53068
+          ],
+          "coat_tail_clearance_mm": [
+            58.82551,
+            59.10456
+          ],
+          "tail_tip_reach_mm": [
+            206.68963,
+            208.28319
+          ],
+          "drop1.L_flex_deg": [
+            1.00014,
+            2.9997
+          ],
+          "ribbon_L_flex_deg": [
+            7.32349,
+            11.65728
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Grasping tail/ribbon": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/coat point": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Belt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left drop 0/Left drop 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left drop 1/Left drop 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right drop 0/Right drop 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right drop 1/Right drop 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "drop 2/eye": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "drop 2/sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00021,
+            0.67761
+          ],
+          "drop1.R_flex_deg": [
+            1.09431,
+            2.97112
+          ],
+          "drop2.R_flex_deg": [
+            0.99464,
+            2.88423
+          ],
+          "drop2.L_flex_deg": [
+            1.01335,
+            2.92198
+          ],
+          "drop0.L_flex_deg": [
+            1.27838,
+            3.00075
+          ],
+          "drop0.R_flex_deg": [
+            1.27838,
+            3.00075
+          ],
+          "tail_tip_height_mm": [
+            338.63142,
+            352.94256
+          ],
+          "ribbon_tail_clearance_mm": [
+            101.28485,
+            123.32559
+          ],
+          "coat_tail_clearance_mm": [
+            60.05445,
+            60.38
+          ],
+          "tail_tip_reach_mm": [
+            206.69768,
+            208.28158
+          ],
+          "drop1.L_flex_deg": [
+            1.04004,
+            2.94599
+          ],
+          "ribbon_L_flex_deg": [
+            7.32649,
+            11.64954
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Grasping tail/ribbon": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/coat point": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Belt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left drop 0/Left drop 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left drop 1/Left drop 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right drop 0/Right drop 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right drop 1/Right drop 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "drop 2/eye": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "drop 2/sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00017,
+            -4e-05
+          ],
+          "drop1.R_flex_deg": [
+            1.09431,
+            3.00153
+          ],
+          "drop2.R_flex_deg": [
+            1.02335,
+            2.99134
+          ],
+          "drop2.L_flex_deg": [
+            1.07045,
+            3.00023
+          ],
+          "drop0.L_flex_deg": [
+            1.00948,
+            2.98479
+          ],
+          "drop0.R_flex_deg": [
+            1.00948,
+            2.98479
+          ],
+          "tail_tip_height_mm": [
+            349.83155,
+            371.94237
+          ],
+          "ribbon_tail_clearance_mm": [
+            101.0353,
+            120.53065
+          ],
+          "coat_tail_clearance_mm": [
+            60.05394,
+            60.38132
+          ],
+          "tail_tip_reach_mm": [
+            8.56303,
+            208.04282
+          ],
+          "drop1.L_flex_deg": [
+            1.00014,
+            2.97744
+          ],
+          "ribbon_L_flex_deg": [
+            7.32349,
+            11.65728
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Grasping tail/ribbon": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/coat point": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Belt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left drop 0/Left drop 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left drop 1/Left drop 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right drop 0/Right drop 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right drop 1/Right drop 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "drop 2/eye": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "drop 2/sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00023,
+            -0.0001
+          ],
+          "drop1.R_flex_deg": [
+            1.00326,
+            2.99735
+          ],
+          "drop2.R_flex_deg": [
+            0.99464,
+            2.99108
+          ],
+          "drop2.L_flex_deg": [
+            1.01335,
+            2.99997
+          ],
+          "drop0.L_flex_deg": [
+            1.01875,
+            3.00075
+          ],
+          "drop0.R_flex_deg": [
+            1.01875,
+            3.00075
+          ],
+          "tail_tip_height_mm": [
+            349.83143,
+            361.53468
+          ],
+          "ribbon_tail_clearance_mm": [
+            97.30969,
+            121.05031
+          ],
+          "coat_tail_clearance_mm": [
+            60.05444,
+            60.38173
+          ],
+          "tail_tip_reach_mm": [
+            206.69056,
+            208.28161
+          ],
+          "drop1.L_flex_deg": [
+            1.03324,
+            3.00179
+          ],
+          "ribbon_L_flex_deg": [
+            7.32638,
+            11.65721
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; tail reach below ribbons, coat opening and independently hinged fan drops; not a live solver"
+  },
+  "40m": {
+    "sha256": "ec3c67cd1c59fe44f08f017592fe4eb2bb81e6d4c94439d0f1b489c76e40ee68",
+    "triangles_by_section": {
+      "Belt": 154,
+      "Left drop 1": 46,
+      "Grasping tail": 350,
+      "drop 2": 92,
+      "coat point": 478,
+      "eye": 318,
+      "Left drop 0": 46,
+      "sleeve": 360,
+      "Right drop 1": 46,
+      "Right drop 2": 46,
+      "Right drop 0": 46,
+      "ribbon": 224,
+      "Left drop 2": 46
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_S202_reach_below_ribbons": {
+        "frames": 65,
+        "contact": {
+          "Grasping tail/ribbon": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/coat point": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Belt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left drop 0/Left drop 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left drop 1/Left drop 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right drop 0/Right drop 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right drop 1/Right drop 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "drop 2/eye": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "drop 2/sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00028,
+            -0.00012
+          ],
+          "drop1.R_flex_deg": [
+            0.99857,
+            15.99928
+          ],
+          "drop2.R_flex_deg": [
+            0.99622,
+            15.98759
+          ],
+          "drop2.L_flex_deg": [
+            1.13985,
+            16.00757
+          ],
+          "drop0.L_flex_deg": [
+            1.02716,
+            15.94599
+          ],
+          "drop0.R_flex_deg": [
+            1.02716,
+            15.94599
+          ],
+          "tail_tip_height_mm": [
+            364.86217,
+            390.71673
+          ],
+          "ribbon_tail_clearance_mm": [
+            102.90676,
+            201.48803
+          ],
+          "coat_tail_clearance_mm": [
+            59.3314,
+            59.59032
+          ],
+          "tail_tip_reach_mm": [
+            207.3643,
+            445.14982
+          ],
+          "drop1.L_flex_deg": [
+            1.01644,
+            15.99324
+          ],
+          "ribbon_L_flex_deg": [
+            7.63268,
+            17.24162
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.00023119913805658143,
+            "tail_tip_reach_mm": 207.6106145977974,
+            "tail_tip_height_mm": 370.98708748817444,
+            "ribbon_tail_clearance_mm": 104.51194643974304,
+            "coat_tail_clearance_mm": 59.36138704419136,
+            "drop0.L_flex_deg": 1.2783805735767817,
+            "drop1.L_flex_deg": 2.1485794374000813,
+            "drop2.L_flex_deg": 2.8088841334296557,
+            "drop0.R_flex_deg": 1.2783805735767817,
+            "drop1.R_flex_deg": 1.0943092166007595,
+            "drop2.R_flex_deg": 1.907761908304241,
+            "ribbon_L_flex_deg": 8.162222907232392
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.0002364238156360443,
+            "tail_tip_reach_mm": 207.69218355417252,
+            "tail_tip_height_mm": 371.1700737476349,
+            "ribbon_tail_clearance_mm": 103.61764580011368,
+            "coat_tail_clearance_mm": 59.36823412775993,
+            "drop0.L_flex_deg": 1.0271623739223046,
+            "drop1.L_flex_deg": 1.7658615266460524,
+            "drop2.L_flex_deg": 2.5699314594206406,
+            "drop0.R_flex_deg": 1.6508621651990767,
+            "drop1.R_flex_deg": 0.9985705617263966,
+            "drop2.R_flex_deg": 1.515911607743082,
+            "ribbon_L_flex_deg": 8.336568608438846
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.00018914539623438031,
+            "tail_tip_reach_mm": 207.77184516191483,
+            "tail_tip_height_mm": 371.35130167007446,
+            "ribbon_tail_clearance_mm": 103.07486355304718,
+            "coat_tail_clearance_mm": 59.376876801252365,
+            "drop0.L_flex_deg": 1.0377754206754466,
+            "drop1.L_flex_deg": 1.3796759075060674,
+            "drop2.L_flex_deg": 2.2527923293220202,
+            "drop0.R_flex_deg": 2.0401992763107883,
+            "drop1.R_flex_deg": 1.1849658905675156,
+            "drop2.R_flex_deg": 1.1703441631018108,
+            "ribbon_L_flex_deg": 8.520965786782618
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.00019084282598669233,
+            "tail_tip_reach_mm": 207.8486755490303,
+            "tail_tip_height_mm": 371.52913212776184,
+            "ribbon_tail_clearance_mm": 102.90675610303879,
+            "coat_tail_clearance_mm": 59.38727408647537,
+            "drop0.L_flex_deg": 1.3020397085314712,
+            "drop1.L_flex_deg": 1.0791846164574126,
+            "drop2.L_flex_deg": 1.87965589331305,
+            "drop0.R_flex_deg": 2.3929708629791304,
+            "drop1.R_flex_deg": 1.536935143451793,
+            "drop2.R_flex_deg": 0.9962163876185636,
+            "ribbon_L_flex_deg": 8.713699211008393
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.0002456466461353557,
+            "tail_tip_reach_mm": 208.67262035608292,
+            "tail_tip_height_mm": 371.6309368610382,
+            "ribbon_tail_clearance_mm": 103.16134989261627,
+            "coat_tail_clearance_mm": 59.39946323633194,
+            "drop0.L_flex_deg": 1.7008368450870617,
+            "drop1.L_flex_deg": 1.0164384433168556,
+            "drop2.L_flex_deg": 1.5091844050191485,
+            "drop0.R_flex_deg": 2.716518204623104,
+            "drop1.R_flex_deg": 1.9547751675784966,
+            "drop2.R_flex_deg": 1.1218568636273019,
+            "ribbon_L_flex_deg": 8.931703481389567
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.0002332713791020069,
+            "tail_tip_reach_mm": 211.7389813065529,
+            "tail_tip_height_mm": 371.5265095233917,
+            "ribbon_tail_clearance_mm": 103.01031917333603,
+            "coat_tail_clearance_mm": 59.41357836127281,
+            "drop0.L_flex_deg": 2.204678128930923,
+            "drop1.L_flex_deg": 1.2844885769637715,
+            "drop2.L_flex_deg": 1.2245950750187526,
+            "drop0.R_flex_deg": 3.0767393932418146,
+            "drop1.R_flex_deg": 2.4505030404620287,
+            "drop2.R_flex_deg": 1.5200366151149467,
+            "ribbon_L_flex_deg": 9.209069779620968
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.00012072590038769704,
+            "tail_tip_reach_mm": 217.02385693788528,
+            "tail_tip_height_mm": 371.2490499019623,
+            "ribbon_tail_clearance_mm": 103.31710427999496,
+            "coat_tail_clearance_mm": 59.429433196783066,
+            "drop0.L_flex_deg": 2.7971554179642744,
+            "drop1.L_flex_deg": 1.8061799198732262,
+            "drop2.L_flex_deg": 1.139852170934464,
+            "drop0.R_flex_deg": 3.4619849008755708,
+            "drop1.R_flex_deg": 3.0173967887420394,
+            "drop2.R_flex_deg": 2.098823003400419,
+            "ribbon_L_flex_deg": 9.54022381756622
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.00017511314354123897,
+            "tail_tip_reach_mm": 224.47536140680313,
+            "tail_tip_height_mm": 370.8486557006836,
+            "ribbon_tail_clearance_mm": 104.55992072820663,
+            "coat_tail_clearance_mm": 59.446800500154495,
+            "drop0.L_flex_deg": 3.461306364270212,
+            "drop1.L_flex_deg": 2.5035908992293643,
+            "drop2.L_flex_deg": 1.4254363606761544,
+            "drop0.R_flex_deg": 3.8404002193393145,
+            "drop1.R_flex_deg": 3.6370919547310687,
+            "drop2.R_flex_deg": 2.813339337759208,
+            "ribbon_L_flex_deg": 9.918055368299338
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.0001651777239430885,
+            "tail_tip_reach_mm": 234.03022438287735,
+            "tail_tip_height_mm": 370.3867197036743,
+            "ribbon_tail_clearance_mm": 106.92740231752396,
+            "coat_tail_clearance_mm": 59.46556106209755,
+            "drop0.L_flex_deg": 4.162237879256669,
+            "drop1.L_flex_deg": 3.3320179269144528,
+            "drop2.L_flex_deg": 2.0691513809854145,
+            "drop0.R_flex_deg": 4.162237879256669,
+            "drop1.R_flex_deg": 4.2712173894456305,
+            "drop2.R_flex_deg": 3.6280406734203323,
+            "ribbon_L_flex_deg": 10.335719728498326
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.0002052452856560194,
+            "tail_tip_reach_mm": 245.58467417955399,
+            "tail_tip_height_mm": 369.93327736854553,
+            "ribbon_tail_clearance_mm": 110.52335798740387,
+            "coat_tail_clearance_mm": 59.485435485839844,
+            "drop0.L_flex_deg": 4.849739534787588,
+            "drop1.L_flex_deg": 4.247692083509991,
+            "drop2.L_flex_deg": 2.967697771020088,
+            "drop0.R_flex_deg": 4.368714497866154,
+            "drop1.R_flex_deg": 4.865534347243242,
+            "drop2.R_flex_deg": 4.499021273738481,
+            "ribbon_L_flex_deg": 10.786573685421699
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.00019030308351375425,
+            "tail_tip_reach_mm": 258.9719071984291,
+            "tail_tip_height_mm": 369.5629835128784,
+            "ribbon_tail_clearance_mm": 115.06693810224533,
+            "coat_tail_clearance_mm": 59.50630456209183,
+            "drop0.L_flex_deg": 5.457143561921768,
+            "drop1.L_flex_deg": 5.193073507570265,
+            "drop2.L_flex_deg": 4.036000188582378,
+            "drop0.R_flex_deg": 4.400140625124206,
+            "drop1.R_flex_deg": 5.352844011974734,
+            "drop2.R_flex_deg": 5.366575680414222,
+            "ribbon_L_flex_deg": 11.263448955535527
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.0001646796761178848,
+            "tail_tip_reach_mm": 273.9461734890938,
+            "tail_tip_height_mm": 369.35073137283325,
+            "ribbon_tail_clearance_mm": 119.39080059528351,
+            "coat_tail_clearance_mm": 59.52795594930649,
+            "drop0.L_flex_deg": 5.910114023714197,
+            "drop1.L_flex_deg": 6.095606166759287,
+            "drop2.L_flex_deg": 5.201960864340921,
+            "drop0.R_flex_deg": 4.212714684770356,
+            "drop1.R_flex_deg": 5.661229614321749,
+            "drop2.R_flex_deg": 6.155941923453065,
+            "ribbon_L_flex_deg": 11.759666467605184
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.00018099413523486874,
+            "tail_tip_reach_mm": 290.1798263192177,
+            "tail_tip_height_mm": 369.364470243454,
+            "ribbon_tail_clearance_mm": 124.92160499095917,
+            "coat_tail_clearance_mm": 59.53001603484154,
+            "drop0.L_flex_deg": 6.135683155487984,
+            "drop1.L_flex_deg": 6.871627500820395,
+            "drop2.L_flex_deg": 6.38375050350097,
+            "drop0.R_flex_deg": 3.79632202041746,
+            "drop1.R_flex_deg": 5.724772144830847,
+            "drop2.R_flex_deg": 6.784689864856711,
+            "ribbon_L_flex_deg": 12.268548857943337
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.00017122295048466185,
+            "tail_tip_reach_mm": 307.2696402668953,
+            "tail_tip_height_mm": 369.66028809547424,
+            "ribbon_tail_clearance_mm": 131.48070871829987,
+            "coat_tail_clearance_mm": 59.50964242219925,
+            "drop0.L_flex_deg": 6.073470804319745,
+            "drop1.L_flex_deg": 7.434305741722039,
+            "drop2.L_flex_deg": 7.488785038089353,
+            "drop0.R_flex_deg": 3.225538052518304,
+            "drop1.R_flex_deg": 5.496458557671184,
+            "drop2.R_flex_deg": 7.170569939753044,
+            "ribbon_L_flex_deg": 12.783324847761566
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.00019100772874480754,
+            "tail_tip_reach_mm": 324.7576430439949,
+            "tail_tip_height_mm": 370.27618288993835,
+            "ribbon_tail_clearance_mm": 138.80151510238647,
+            "coat_tail_clearance_mm": 59.48946624994278,
+            "drop0.L_flex_deg": 5.6896500314581715,
+            "drop1.L_flex_deg": 7.702753520444696,
+            "drop2.L_flex_deg": 8.418296944499925,
+            "drop0.R_flex_deg": 2.7772155344560683,
+            "drop1.R_flex_deg": 4.968081099894522,
+            "drop2.R_flex_deg": 7.242082020363077,
+            "ribbon_L_flex_deg": 13.297542469615145
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.0001482082723214262,
+            "tail_tip_reach_mm": 342.1585038304329,
+            "tail_tip_height_mm": 371.2287247180939,
+            "ribbon_tail_clearance_mm": 146.53313159942627,
+            "coat_tail_clearance_mm": 59.46975201368332,
+            "drop0.L_flex_deg": 5.004196152017787,
+            "drop1.L_flex_deg": 7.613772377258709,
+            "drop2.L_flex_deg": 9.074165005776754,
+            "drop0.R_flex_deg": 3.005960704193911,
+            "drop1.R_flex_deg": 4.212714684770356,
+            "drop2.R_flex_deg": 6.952413270776013,
+            "ribbon_L_flex_deg": 13.804795006062605
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.00016592410645444033,
+            "tail_tip_reach_mm": 358.99416357278824,
+            "tail_tip_height_mm": 372.5120425224304,
+            "ribbon_tail_clearance_mm": 154.57060933113098,
+            "coat_tail_clearance_mm": 59.45060774683952,
+            "drop0.L_flex_deg": 4.148862234427669,
+            "drop1.L_flex_deg": 7.1357521966852575,
+            "drop2.L_flex_deg": 9.370253706296806,
+            "drop0.R_flex_deg": 4.148862234427669,
+            "drop1.R_flex_deg": 3.4905831163738257,
+            "drop2.R_flex_deg": 6.2956807636823555,
+            "ribbon_L_flex_deg": 14.29864415003756
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.0001482082723214262,
+            "tail_tip_reach_mm": 374.82813745737076,
+            "tail_tip_height_mm": 374.09707903862,
+            "ribbon_tail_clearance_mm": 162.38267719745636,
+            "coat_tail_clearance_mm": 59.43233519792557,
+            "drop0.L_flex_deg": 3.5142744812836613,
+            "drop1.L_flex_deg": 6.290827914277061,
+            "drop2.L_flex_deg": 9.242616253729485,
+            "drop0.R_flex_deg": 5.86529517615422,
+            "drop1.R_flex_deg": 3.402457667824794,
+            "drop2.R_flex_deg": 5.343474273093946,
+            "ribbon_L_flex_deg": 14.773210816211924
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.00019100772874480754,
+            "tail_tip_reach_mm": 389.29618149995804,
+            "tail_tip_height_mm": 375.9359121322632,
+            "ribbon_tail_clearance_mm": 169.7465181350708,
+            "coat_tail_clearance_mm": 59.415046125650406,
+            "drop0.L_flex_deg": 3.795290661852788,
+            "drop1.L_flex_deg": 5.203917286651307,
+            "drop2.L_flex_deg": 8.662932976228626,
+            "drop0.R_flex_deg": 7.8258301141937405,
+            "drop1.R_flex_deg": 4.4164788645057,
+            "drop2.R_flex_deg": 4.334352243038643,
+            "ribbon_L_flex_deg": 15.222357225842792
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.00017122295048466185,
+            "tail_tip_reach_mm": 402.12876349687576,
+            "tail_tip_height_mm": 377.9636323451996,
+            "ribbon_tail_clearance_mm": 176.7677664756775,
+            "coat_tail_clearance_mm": 59.39893797039986,
+            "drop0.L_flex_deg": 5.177521166830147,
+            "drop1.L_flex_deg": 4.229961766198284,
+            "drop2.L_flex_deg": 7.65726702189335,
+            "drop0.R_flex_deg": 9.807852827362122,
+            "drop1.R_flex_deg": 6.20535321945623,
+            "drop2.R_flex_deg": 3.8578910531432475,
+            "ribbon_L_flex_deg": 15.640236737000636
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.00018099413523486874,
+            "tail_tip_reach_mm": 413.1644740700722,
+            "tail_tip_height_mm": 380.1032304763794,
+            "ribbon_tail_clearance_mm": 183.24008584022522,
+            "coat_tail_clearance_mm": 59.384241700172424,
+            "drop0.L_flex_deg": 7.166308755484602,
+            "drop1.L_flex_deg": 4.1065688493133035,
+            "drop2.L_flex_deg": 6.344374889822669,
+            "drop0.R_flex_deg": 11.635264817157156,
+            "drop1.R_flex_deg": 8.310969913203284,
+            "drop2.R_flex_deg": 4.601223955610321,
+            "ribbon_L_flex_deg": 16.021200783241852
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.0001646796761178848,
+            "tail_tip_reach_mm": 422.35008627176285,
+            "tail_tip_height_mm": 382.2692930698395,
+            "ribbon_tail_clearance_mm": 188.97709250450134,
+            "coat_tail_clearance_mm": 59.37107279896736,
+            "drop0.L_flex_deg": 9.345553180937102,
+            "drop1.L_flex_deg": 5.290757592419318,
+            "drop2.L_flex_deg": 5.0405182442502685,
+            "drop0.R_flex_deg": 13.154250223470155,
+            "drop1.R_flex_deg": 10.44201710877759,
+            "drop2.R_flex_deg": 6.363601018562608,
+            "ribbon_L_flex_deg": 16.359850100027547
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.00019030308351375425,
+            "tail_tip_reach_mm": 429.7317638993263,
+            "tail_tip_height_mm": 384.3708038330078,
+            "ribbon_tail_clearance_mm": 193.81046295166016,
+            "coat_tail_clearance_mm": 59.359584003686905,
+            "drop0.L_flex_deg": 11.451408931305107,
+            "drop1.L_flex_deg": 7.290371457795067,
+            "drop2.L_flex_deg": 4.453196680823219,
+            "drop0.R_flex_deg": 14.233462801014483,
+            "drop1.R_flex_deg": 12.389589201546071,
+            "drop2.R_flex_deg": 8.55216779845853,
+            "ribbon_L_flex_deg": 16.650969837926414
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.0002052452856560194,
+            "tail_tip_reach_mm": 435.4350343346596,
+            "tail_tip_height_mm": 386.31510734558105,
+            "ribbon_tail_clearance_mm": 197.59054481983185,
+            "coat_tail_clearance_mm": 59.349894523620605,
+            "drop0.L_flex_deg": 13.28798191232442,
+            "drop1.L_flex_deg": 9.54720256335068,
+            "drop2.L_flex_deg": 5.290905722146943,
+            "drop0.R_flex_deg": 14.769864023518618,
+            "drop1.R_flex_deg": 13.985318613373336,
+            "drop2.R_flex_deg": 10.780903774636942,
+            "ribbon_L_flex_deg": 16.889469798459505
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.0001651777239430885,
+            "tail_tip_reach_mm": 439.63924795389175,
+            "tail_tip_height_mm": 388.0093991756439,
+            "ribbon_tail_clearance_mm": 200.18669962882996,
+            "coat_tail_clearance_mm": 59.342119842767715,
+            "drop0.L_flex_deg": 14.69752378247172,
+            "drop1.L_flex_deg": 11.7267500784476,
+            "drop2.L_flex_deg": 7.191509592201011,
+            "drop0.R_flex_deg": 14.69752378247172,
+            "drop1.R_flex_deg": 15.09231725423492,
+            "drop2.R_flex_deg": 12.80134971698123,
+            "ribbon_L_flex_deg": 17.070406632215022
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.00017511314354123897,
+            "tail_tip_reach_mm": 442.5446167588234,
+            "tail_tip_height_mm": 389.3628716468811,
+            "ribbon_tail_clearance_mm": 201.48803293704987,
+            "coat_tail_clearance_mm": 59.33644250035286,
+            "drop0.L_flex_deg": 15.557543636719291,
+            "drop1.L_flex_deg": 13.6041991803285,
+            "drop2.L_flex_deg": 9.448780391184444,
+            "drop0.R_flex_deg": 13.996030057539206,
+            "drop1.R_flex_deg": 15.609535036681429,
+            "drop2.R_flex_deg": 14.429215168853402,
+            "ribbon_L_flex_deg": 17.18927924452992
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.00012072590038769704,
+            "tail_tip_reach_mm": 444.33722645044327,
+            "tail_tip_height_mm": 390.2911841869354,
+            "ribbon_tail_clearance_mm": 201.4039158821106,
+            "coat_tail_clearance_mm": 59.33285504579544,
+            "drop0.L_flex_deg": 15.785941747469932,
+            "drop1.L_flex_deg": 15.012113757906045,
+            "drop2.L_flex_deg": 11.634590335976618,
+            "drop0.R_flex_deg": 12.698436695435708,
+            "drop1.R_flex_deg": 15.47856957444102,
+            "drop2.R_flex_deg": 15.523594181449743,
+            "ribbon_L_flex_deg": 17.241624106781607
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.0002332713791020069,
+            "tail_tip_reach_mm": 445.14981657266617,
+            "tail_tip_height_mm": 390.7167315483093,
+            "ribbon_tail_clearance_mm": 199.86866414546967,
+            "coat_tail_clearance_mm": 59.33139845728874,
+            "drop0.L_flex_deg": 15.347926838638893,
+            "drop1.L_flex_deg": 15.8280635240814,
+            "drop2.L_flex_deg": 13.489129275834003,
+            "drop0.R_flex_deg": 10.899563797313927,
+            "drop1.R_flex_deg": 14.690794338591965,
+            "drop2.R_flex_deg": 15.987592837430803,
+            "ribbon_L_flex_deg": 17.223114294130873
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.0002456466461353557,
+            "tail_tip_reach_mm": 445.131815969944,
+            "tail_tip_height_mm": 390.6419277191162,
+            "ribbon_tail_clearance_mm": 196.98697328567505,
+            "coat_tail_clearance_mm": 59.33214724063873,
+            "drop0.L_flex_deg": 14.275465903089122,
+            "drop1.L_flex_deg": 15.993239696327112,
+            "drop2.L_flex_deg": 14.84861951974345,
+            "drop0.R_flex_deg": 8.784173102864584,
+            "drop1.R_flex_deg": 13.30526741356643,
+            "drop2.R_flex_deg": 15.78827937971337,
+            "ribbon_L_flex_deg": 17.136640684143927
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.00019084282598669233,
+            "tail_tip_reach_mm": 444.96337324380875,
+            "tail_tip_height_mm": 390.4719352722168,
+            "ribbon_tail_clearance_mm": 193.69010627269745,
+            "coat_tail_clearance_mm": 59.33479592204094,
+            "drop0.L_flex_deg": 12.722501159428957,
+            "drop1.L_flex_deg": 15.58602894065283,
+            "drop2.L_flex_deg": 15.698059410966671,
+            "drop0.R_flex_deg": 6.701067431961421,
+            "drop1.R_flex_deg": 11.498277689389734,
+            "drop2.R_flex_deg": 15.02685159858764,
+            "ribbon_L_flex_deg": 17.024786091201214
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.00018914539623438031,
+            "tail_tip_reach_mm": 444.7670355439186,
+            "tail_tip_height_mm": 390.28534293174744,
+            "ribbon_tail_clearance_mm": 190.1877224445343,
+            "coat_tail_clearance_mm": 59.33937802910805,
+            "drop0.L_flex_deg": 10.802258361076987,
+            "drop1.L_flex_deg": 14.644511269228667,
+            "drop2.L_flex_deg": 16.0075694332058,
+            "drop0.R_flex_deg": 5.214438339294065,
+            "drop1.R_flex_deg": 9.415634336916018,
+            "drop2.R_flex_deg": 13.76062246515284,
+            "ribbon_L_flex_deg": 16.89621119517031
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.0002364238156360443,
+            "tail_tip_reach_mm": 444.5413127541542,
+            "tail_tip_height_mm": 390.0832235813141,
+            "ribbon_tail_clearance_mm": 186.52711808681488,
+            "coat_tail_clearance_mm": 59.345752000808716,
+            "drop0.L_flex_deg": 8.66862850022277,
+            "drop1.L_flex_deg": 13.2187331856506,
+            "drop2.L_flex_deg": 15.761501623072334,
+            "drop0.R_flex_deg": 5.168742666199387,
+            "drop1.R_flex_deg": 7.279835037226676,
+            "drop2.R_flex_deg": 12.061049418505643,
+            "ribbon_L_flex_deg": 16.752270081054167
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.00023119913805658143,
+            "tail_tip_reach_mm": 444.285549223423,
+            "tail_tip_height_mm": 389.86727595329285,
+            "ribbon_tail_clearance_mm": 182.75627493858337,
+            "coat_tail_clearance_mm": 59.35394763946533,
+            "drop0.L_flex_deg": 6.599442327961271,
+            "drop1.L_flex_deg": 11.393068016735796,
+            "drop2.L_flex_deg": 14.972061528613091,
+            "drop0.R_flex_deg": 6.599442327961271,
+            "drop1.R_flex_deg": 5.536201720904196,
+            "drop2.R_flex_deg": 10.041498230942626,
+            "ribbon_L_flex_deg": 16.59403338100519
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.0001649346756948944,
+            "tail_tip_reach_mm": 443.9995065331459,
+            "tail_tip_height_mm": 389.63910937309265,
+            "ribbon_tail_clearance_mm": 178.92394959926605,
+            "coat_tail_clearance_mm": 59.363868087530136,
+            "drop0.L_flex_deg": 5.168742666199387,
+            "drop1.L_flex_deg": 9.300589191857261,
+            "drop2.L_flex_deg": 13.680683638654303,
+            "drop0.R_flex_deg": 8.66862850022277,
+            "drop1.R_flex_deg": 5.001692033913331,
+            "drop2.R_flex_deg": 7.888834340418877,
+            "ribbon_L_flex_deg": 16.422904698897813
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.0001600848378302544,
+            "tail_tip_reach_mm": 443.6834827065468,
+            "tail_tip_height_mm": 389.4001543521881,
+            "ribbon_tail_clearance_mm": 175.07685720920563,
+            "coat_tail_clearance_mm": 59.37542766332626,
+            "drop0.L_flex_deg": 5.214438339294065,
+            "drop1.L_flex_deg": 7.171115501112999,
+            "drop2.L_flex_deg": 11.960576482041109,
+            "drop0.R_flex_deg": 10.802258361076987,
+            "drop1.R_flex_deg": 6.079012222170742,
+            "drop2.R_flex_deg": 5.962349176052339,
+            "ribbon_L_flex_deg": 16.240656468821655
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.00015487141524772596,
+            "tail_tip_reach_mm": 443.3386102318764,
+            "tail_tip_height_mm": 389.15225863456726,
+            "ribbon_tail_clearance_mm": 171.2118685245514,
+            "coat_tail_clearance_mm": 59.38848480582237,
+            "drop0.L_flex_deg": 6.701067431961421,
+            "drop1.L_flex_deg": 5.468753175963497,
+            "drop2.L_flex_deg": 9.928006100146401,
+            "drop0.R_flex_deg": 12.722501159428957,
+            "drop1.R_flex_deg": 8.040390261685937,
+            "drop2.R_flex_deg": 4.983186917017651,
+            "ribbon_L_flex_deg": 16.04882036069809
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.00020992689542254084,
+            "tail_tip_reach_mm": 442.9672732949257,
+            "tail_tip_height_mm": 388.89726996421814,
+            "ribbon_tail_clearance_mm": 167.27600991725922,
+            "coat_tail_clearance_mm": 59.402965009212494,
+            "drop0.L_flex_deg": 8.784173102864584,
+            "drop1.L_flex_deg": 5.021532452791749,
+            "drop2.L_flex_deg": 7.7758262992800775,
+            "drop0.R_flex_deg": 14.275465903089122,
+            "drop1.R_flex_deg": 10.192628972933852,
+            "drop2.R_flex_deg": 5.631275392829835,
+            "ribbon_L_flex_deg": 15.84923028031927
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.00019742383017273823,
+            "tail_tip_reach_mm": 442.57209450006485,
+            "tail_tip_height_mm": 388.6369466781616,
+            "ribbon_tail_clearance_mm": 163.31879794597626,
+            "coat_tail_clearance_mm": 59.418730437755585,
+            "drop0.L_flex_deg": 10.911423567034008,
+            "drop1.L_flex_deg": 6.169410629609507,
+            "drop2.L_flex_deg": 5.877431141648863,
+            "drop0.R_flex_deg": 15.364846924760306,
+            "drop1.R_flex_deg": 12.19462998942452,
+            "drop2.R_flex_deg": 7.425978887350147,
+            "ribbon_L_flex_deg": 15.643699642909832
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.0002303746100551507,
+            "tail_tip_reach_mm": 442.15694814920425,
+            "tail_tip_height_mm": 388.37337493896484,
+            "ribbon_tail_clearance_mm": 159.45324301719666,
+            "coat_tail_clearance_mm": 59.43556874990463,
+            "drop0.L_flex_deg": 12.815127916084437,
+            "drop1.L_flex_deg": 8.15444502931504,
+            "drop2.L_flex_deg": 4.975167848045233,
+            "drop0.R_flex_deg": 15.931306956028022,
+            "drop1.R_flex_deg": 13.86672006239888,
+            "drop2.R_flex_deg": 9.56925553663336,
+            "ribbon_L_flex_deg": 15.434431184477104
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.00015264220110111637,
+            "tail_tip_reach_mm": 441.72660261392593,
+            "tail_tip_height_mm": 388.10867071151733,
+            "ribbon_tail_clearance_mm": 155.74394166469574,
+            "coat_tail_clearance_mm": 59.453334659338,
+            "drop0.L_flex_deg": 14.345326785467305,
+            "drop1.L_flex_deg": 10.305039372520275,
+            "drop2.L_flex_deg": 5.706826249673461,
+            "drop0.R_flex_deg": 15.945988447648963,
+            "drop1.R_flex_deg": 15.098920339615029,
+            "drop2.R_flex_deg": 11.638296567374995,
+            "ribbon_L_flex_deg": 15.22343981082624
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.0001225842396479493,
+            "tail_tip_reach_mm": 441.286064684391,
+            "tail_tip_height_mm": 387.8447413444519,
+            "ribbon_tail_clearance_mm": 152.2427499294281,
+            "coat_tail_clearance_mm": 59.47182700037956,
+            "drop0.L_flex_deg": 15.408112758057753,
+            "drop1.L_flex_deg": 12.292813958743453,
+            "drop2.L_flex_deg": 7.536742357572951,
+            "drop0.R_flex_deg": 15.408112758057753,
+            "drop1.R_flex_deg": 15.822307382158373,
+            "drop2.R_flex_deg": 13.420211813334928,
+            "ribbon_L_flex_deg": 15.012585040958776
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.00017151171505247476,
+            "tail_tip_reach_mm": 440.8416524529457,
+            "tail_tip_height_mm": 387.5841200351715,
+            "ribbon_tail_clearance_mm": 148.97193014621735,
+            "coat_tail_clearance_mm": 59.49082598090172,
+            "drop0.L_flex_deg": 15.945988447648963,
+            "drop1.L_flex_deg": 13.943683487740229,
+            "drop2.L_flex_deg": 9.683785856183425,
+            "drop0.R_flex_deg": 14.345326785467305,
+            "drop1.R_flex_deg": 15.999277583553404,
+            "drop2.R_flex_deg": 14.789458128700092,
+            "ribbon_L_flex_deg": 14.804310375050285
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.000200362336499893,
+            "tail_tip_reach_mm": 440.26873260736465,
+            "tail_tip_height_mm": 387.2498869895935,
+            "ribbon_tail_clearance_mm": 145.8345651626587,
+            "coat_tail_clearance_mm": 59.510234743356705,
+            "drop0.L_flex_deg": 15.91468910577738,
+            "drop1.L_flex_deg": 15.134439030846389,
+            "drop2.L_flex_deg": 11.729290908818845,
+            "drop0.R_flex_deg": 12.801839783054177,
+            "drop1.R_flex_deg": 15.604806838228487,
+            "drop2.R_flex_deg": 15.650172954695712,
+            "ribbon_L_flex_deg": 14.593242161771258
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.0002780159320536768,
+            "tail_tip_reach_mm": 438.35554271936417,
+            "tail_tip_height_mm": 386.14869117736816,
+            "ribbon_tail_clearance_mm": 141.90280437469482,
+            "coat_tail_clearance_mm": 59.530071914196014,
+            "drop0.L_flex_deg": 15.175356986616643,
+            "drop1.L_flex_deg": 15.650121728276936,
+            "drop2.L_flex_deg": 13.337655316836985,
+            "drop0.R_flex_deg": 10.777340977211134,
+            "drop1.R_flex_deg": 14.525756477676948,
+            "drop2.R_flex_deg": 15.80781030564502,
+            "ribbon_L_flex_deg": 14.315647052202662
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.00019916296878363937,
+            "tail_tip_reach_mm": 434.67269092798233,
+            "tail_tip_height_mm": 384.2356503009796,
+            "ribbon_tail_clearance_mm": 137.2775435447693,
+            "coat_tail_clearance_mm": 59.55024063587189,
+            "drop0.L_flex_deg": 13.777260805970991,
+            "drop1.L_flex_deg": 15.434839288280012,
+            "drop2.L_flex_deg": 14.330549671197984,
+            "drop0.R_flex_deg": 8.478938779045883,
+            "drop1.R_flex_deg": 12.841356696270934,
+            "drop2.R_flex_deg": 15.237098481618974,
+            "ribbon_L_flex_deg": 13.966005399721478
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.0001260664816982171,
+            "tail_tip_reach_mm": 428.9119020104408,
+            "tail_tip_height_mm": 381.6964328289032,
+            "ribbon_tail_clearance_mm": 132.3695182800293,
+            "coat_tail_clearance_mm": 59.57036837935448,
+            "drop0.L_flex_deg": 11.865667588429197,
+            "drop1.L_flex_deg": 14.53536996893374,
+            "drop2.L_flex_deg": 14.640063108531695,
+            "drop0.R_flex_deg": 6.253122281850829,
+            "drop1.R_flex_deg": 10.724847558345001,
+            "drop2.R_flex_deg": 14.014350332440474,
+            "ribbon_L_flex_deg": 13.555788507038743
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.00023116137981560314,
+            "tail_tip_reach_mm": 420.7165017724037,
+            "tail_tip_height_mm": 378.751665353775,
+            "ribbon_tail_clearance_mm": 127.60676443576813,
+            "coat_tail_clearance_mm": 59.59032103419304,
+            "drop0.L_flex_deg": 9.632915461018817,
+            "drop1.L_flex_deg": 13.056570834376156,
+            "drop2.L_flex_deg": 14.271617091491821,
+            "drop0.R_flex_deg": 4.656698752049164,
+            "drop1.R_flex_deg": 8.398545744967542,
+            "drop2.R_flex_deg": 12.269698891044838,
+            "ribbon_L_flex_deg": 13.096520610831561
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.0001886506879600347,
+            "tail_tip_reach_mm": 409.8053351044655,
+            "tail_tip_height_mm": 375.6444454193115,
+            "ribbon_tail_clearance_mm": 123.40208142995834,
+            "coat_tail_clearance_mm": 59.58101898431778,
+            "drop0.L_flex_deg": 7.3157882992439776,
+            "drop1.L_flex_deg": 11.149284051106056,
+            "drop2.L_flex_deg": 13.292349818298643,
+            "drop0.R_flex_deg": 4.3701475569313875,
+            "drop1.R_flex_deg": 6.147413151613835,
+            "drop2.R_flex_deg": 10.175005377327926,
+            "ribbon_L_flex_deg": 12.599542386443094
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.00015880731041306717,
+            "tail_tip_reach_mm": 396.0753157734871,
+            "tail_tip_height_mm": 372.6208806037903,
+            "ribbon_tail_clearance_mm": 120.11636793613434,
+            "coat_tail_clearance_mm": 59.55539643764496,
+            "drop0.L_flex_deg": 5.219991283089286,
+            "drop1.L_flex_deg": 8.996642358697109,
+            "drop2.L_flex_deg": 11.818790292608107,
+            "drop0.R_flex_deg": 5.219991283089286,
+            "drop1.R_flex_deg": 4.384633961274162,
+            "drop2.R_flex_deg": 7.93309396624056,
+            "ribbon_L_flex_deg": 12.076122792230214
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.0001886506879600347,
+            "tail_tip_reach_mm": 379.6688988804817,
+            "tail_tip_height_mm": 369.9086010456085,
+            "ribbon_tail_clearance_mm": 118.01164597272873,
+            "coat_tail_clearance_mm": 59.52989682555199,
+            "drop0.L_flex_deg": 3.797352525208486,
+            "drop1.L_flex_deg": 6.8057806352400645,
+            "drop2.L_flex_deg": 10.00169444978073,
+            "drop0.R_flex_deg": 6.344868797877026,
+            "drop1.R_flex_deg": 3.6762682122629693,
+            "drop2.R_flex_deg": 5.778952620421973,
+            "ribbon_L_flex_deg": 11.537485536546546
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.00023116137981560314,
+            "tail_tip_reach_mm": 360.99723726511,
+            "tail_tip_height_mm": 367.6922619342804,
+            "ribbon_tail_clearance_mm": 115.59582501649857,
+            "coat_tail_clearance_mm": 59.50482562184334,
+            "drop0.L_flex_deg": 3.515610637040045,
+            "drop1.L_flex_deg": 4.815881860185012,
+            "drop2.L_flex_deg": 8.012283179477688,
+            "drop0.R_flex_deg": 7.238729251254248,
+            "drop1.R_flex_deg": 4.0888013928479845,
+            "drop2.R_flex_deg": 4.013046910989726,
+            "ribbon_L_flex_deg": 10.994656252259784
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.0001260664816982171,
+            "tail_tip_reach_mm": 340.7132104039192,
+            "tail_tip_height_mm": 366.09384417533875,
+            "ribbon_tail_clearance_mm": 114.05889689922333,
+            "coat_tail_clearance_mm": 59.4806894659996,
+            "drop0.L_flex_deg": 4.0859284445283475,
+            "drop1.L_flex_deg": 3.342104835658092,
+            "drop2.L_flex_deg": 6.030124716299552,
+            "drop0.R_flex_deg": 7.719513950894261,
+            "drop1.R_flex_deg": 4.890412030634545,
+            "drop2.R_flex_deg": 3.051704615499602,
+            "ribbon_L_flex_deg": 10.458442006184177
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.00019916296878363937,
+            "tail_tip_reach_mm": 319.6384087204933,
+            "tail_tip_height_mm": 365.159809589386,
+            "ribbon_tail_clearance_mm": 112.60147392749786,
+            "coat_tail_clearance_mm": 59.45781245827675,
+            "drop0.L_flex_deg": 4.78832887707318,
+            "drop1.L_flex_deg": 2.7619536901990864,
+            "drop2.L_flex_deg": 4.240682601874266,
+            "drop0.R_flex_deg": 7.754744066633187,
+            "drop1.R_flex_deg": 5.54566921686748,
+            "drop2.R_flex_deg": 3.087152870405145,
+            "ribbon_L_flex_deg": 9.93944495945888
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.0002780159320536768,
+            "tail_tip_reach_mm": 298.66478592157364,
+            "tail_tip_height_mm": 364.8621737957001,
+            "ribbon_tail_clearance_mm": 111.63309961557388,
+            "coat_tail_clearance_mm": 59.43655967712402,
+            "drop0.L_flex_deg": 5.260183958147048,
+            "drop1.L_flex_deg": 2.9986602991882254,
+            "drop2.L_flex_deg": 2.8572358963378224,
+            "drop0.R_flex_deg": 7.3883351535132675,
+            "drop1.R_flex_deg": 5.869832556197224,
+            "drop2.R_flex_deg": 3.592262861887336,
+            "ribbon_L_flex_deg": 9.448282641148678
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.000200362336499893,
+            "tail_tip_reach_mm": 278.6492183804512,
+            "tail_tip_height_mm": 365.1098906993866,
+            "ribbon_tail_clearance_mm": 111.36682331562042,
+            "coat_tail_clearance_mm": 59.41721424460411,
+            "drop0.L_flex_deg": 5.405389937920112,
+            "drop1.L_flex_deg": 3.458365114058876,
+            "drop2.L_flex_deg": 2.1387206996634025,
+            "drop0.R_flex_deg": 6.707959092833964,
+            "drop1.R_flex_deg": 5.84188598343447,
+            "drop2.R_flex_deg": 4.043944979247572,
+            "ribbon_L_flex_deg": 8.995161915194508
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.00017151171505247476,
+            "tail_tip_reach_mm": 260.32740622758865,
+            "tail_tip_height_mm": 365.7694160938263,
+            "ribbon_tail_clearance_mm": 110.91381311416626,
+            "coat_tail_clearance_mm": 59.40007045865059,
+            "drop0.L_flex_deg": 5.2436361173354005,
+            "drop1.L_flex_deg": 3.7810317881867403,
+            "drop2.L_flex_deg": 2.125872900391197,
+            "drop0.R_flex_deg": 5.823090583499065,
+            "drop1.R_flex_deg": 5.514094532994981,
+            "drop2.R_flex_deg": 4.258735645624255,
+            "ribbon_L_flex_deg": 8.590281961574494
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.0001225842396479493,
+            "tail_tip_reach_mm": 244.26377564668655,
+            "tail_tip_height_mm": 366.68866872787476,
+            "ribbon_tail_clearance_mm": 110.78304797410965,
+            "coat_tail_clearance_mm": 59.38528850674629,
+            "drop0.L_flex_deg": 4.847963685603385,
+            "drop1.L_flex_deg": 3.8783312480081573,
+            "drop2.L_flex_deg": 2.403089574791093,
+            "drop0.R_flex_deg": 4.847963685603385,
+            "drop1.R_flex_deg": 4.975324942396143,
+            "drop2.R_flex_deg": 4.224776798844598,
+            "ribbon_L_flex_deg": 8.243776219695992
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.00015264220110111637,
+            "tail_tip_reach_mm": 230.84235936403275,
+            "tail_tip_height_mm": 367.71541833877563,
+            "ribbon_tail_clearance_mm": 110.71090400218964,
+            "coat_tail_clearance_mm": 59.37311425805092,
+            "drop0.L_flex_deg": 4.31189714236858,
+            "drop1.L_flex_deg": 3.777924905888031,
+            "drop2.L_flex_deg": 2.641723364343233,
+            "drop0.R_flex_deg": 3.885187904161204,
+            "drop1.R_flex_deg": 4.326216633963512,
+            "drop2.R_flex_deg": 4.000542542166726,
+            "ribbon_L_flex_deg": 7.965119869485103
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.0002303746100551507,
+            "tail_tip_reach_mm": 220.29802948236465,
+            "tail_tip_height_mm": 368.7114119529724,
+            "ribbon_tail_clearance_mm": 110.47133058309555,
+            "coat_tail_clearance_mm": 59.36365947127342,
+            "drop0.L_flex_deg": 3.732689843675506,
+            "drop1.L_flex_deg": 3.5537028154846175,
+            "drop2.L_flex_deg": 2.767333317944118,
+            "drop0.R_flex_deg": 3.014801530300846,
+            "drop1.R_flex_deg": 3.662187350402165,
+            "drop2.R_flex_deg": 3.6707276481856197,
+            "ribbon_L_flex_deg": 7.764132161647369
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.00019742383017273823,
+            "tail_tip_reach_mm": 212.7772942185402,
+            "tail_tip_height_mm": 369.5580065250397,
+            "ribbon_tail_clearance_mm": 109.90332067012787,
+            "coat_tail_clearance_mm": 59.356916695833206,
+            "drop0.L_flex_deg": 3.1901551112966993,
+            "drop1.L_flex_deg": 3.2904105489248505,
+            "drop2.L_flex_deg": 2.813339337759208,
+            "drop0.R_flex_deg": 2.2852192927368904,
+            "drop1.R_flex_deg": 3.0586223164683557,
+            "drop2.R_flex_deg": 3.322371992259102,
+            "ribbon_L_flex_deg": 7.650206313838849
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.00020992689542254084,
+            "tail_tip_reach_mm": 208.4180787205696,
+            "tail_tip_height_mm": 370.15828490257263,
+            "ribbon_tail_clearance_mm": 108.93632471561432,
+            "coat_tail_clearance_mm": 59.35308709740639,
+            "drop0.L_flex_deg": 2.7386157875787993,
+            "drop1.L_flex_deg": 3.064502895900325,
+            "drop2.L_flex_deg": 2.8506533015252224,
+            "drop0.R_flex_deg": 1.7145869763816495,
+            "drop1.R_flex_deg": 2.560166423341638,
+            "drop2.R_flex_deg": 3.0264627976481737,
+            "ribbon_L_flex_deg": 7.632678340881304
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.00015487141524772596,
+            "tail_tip_reach_mm": 207.3642984032631,
+            "tail_tip_height_mm": 370.4453110694885,
+            "ribbon_tail_clearance_mm": 107.63407498598099,
+            "coat_tail_clearance_mm": 59.3520849943161,
+            "drop0.L_flex_deg": 2.3929708629791304,
+            "drop1.L_flex_deg": 2.9225141486697495,
+            "drop2.L_flex_deg": 2.945458461639115,
+            "drop0.R_flex_deg": 1.3020397085314712,
+            "drop1.R_flex_deg": 2.1739309651650527,
+            "drop2.R_flex_deg": 2.8222286155205683,
+            "ribbon_L_flex_deg": 7.7189052102844835
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.0001600848378302544,
+            "tail_tip_reach_mm": 207.44574815034866,
+            "tail_tip_height_mm": 370.62299251556396,
+            "ribbon_tail_clearance_mm": 106.3869521021843,
+            "coat_tail_clearance_mm": 59.3532994389534,
+            "drop0.L_flex_deg": 2.0401992763107883,
+            "drop1.L_flex_deg": 2.74774689672546,
+            "drop2.L_flex_deg": 3.0015304727435117,
+            "drop0.R_flex_deg": 1.0377754206754466,
+            "drop1.R_flex_deg": 1.793568829344444,
+            "drop2.R_flex_deg": 2.589653417205641,
+            "ribbon_L_flex_deg": 7.851811300022823
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.0001649346756948944,
+            "tail_tip_reach_mm": 207.52818137407303,
+            "tail_tip_height_mm": 370.8042800426483,
+            "ribbon_tail_clearance_mm": 105.38389533758163,
+            "coat_tail_clearance_mm": 59.356383979320526,
+            "drop0.L_flex_deg": 1.6508621651990767,
+            "drop1.L_flex_deg": 2.484761134904697,
+            "drop2.L_flex_deg": 2.9552749375803042,
+            "drop0.R_flex_deg": 1.0271623739223046,
+            "drop1.R_flex_deg": 1.40608664820092,
+            "drop2.R_flex_deg": 2.2773278629245866,
+            "ribbon_L_flex_deg": 8.00024923993377
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.00023119913805658143,
+            "tail_tip_reach_mm": 207.6106145977974,
+            "tail_tip_height_mm": 370.98708748817444,
+            "ribbon_tail_clearance_mm": 104.51194643974304,
+            "coat_tail_clearance_mm": 59.36138704419136,
+            "drop0.L_flex_deg": 1.2783805735767817,
+            "drop1.L_flex_deg": 2.1485794374000813,
+            "drop2.L_flex_deg": 2.8088841334296557,
+            "drop0.R_flex_deg": 1.2783805735767817,
+            "drop1.R_flex_deg": 1.0943092166007595,
+            "drop2.R_flex_deg": 1.907761908304241,
+            "ribbon_L_flex_deg": 8.162222907232392
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Grasping tail/ribbon": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/coat point": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Belt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left drop 0/Left drop 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left drop 1/Left drop 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right drop 0/Right drop 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right drop 1/Right drop 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "drop 2/eye": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "drop 2/sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.0003,
+            -0.00011
+          ],
+          "drop1.R_flex_deg": [
+            0.99464,
+            3.00153
+          ],
+          "drop2.R_flex_deg": [
+            1.02335,
+            2.99187
+          ],
+          "drop2.L_flex_deg": [
+            0.99779,
+            3.00023
+          ],
+          "drop0.L_flex_deg": [
+            1.00948,
+            2.99657
+          ],
+          "drop0.R_flex_deg": [
+            1.00948,
+            2.99657
+          ],
+          "tail_tip_height_mm": [
+            369.12048,
+            372.85385
+          ],
+          "ribbon_tail_clearance_mm": [
+            100.99206,
+            120.79868
+          ],
+          "coat_tail_clearance_mm": [
+            59.35224,
+            59.5631
+          ],
+          "tail_tip_reach_mm": [
+            206.6896,
+            208.28319
+          ],
+          "drop1.L_flex_deg": [
+            1.00014,
+            2.9997
+          ],
+          "ribbon_L_flex_deg": [
+            7.32349,
+            11.65721
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Grasping tail/ribbon": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/coat point": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Belt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left drop 0/Left drop 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left drop 1/Left drop 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right drop 0/Right drop 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right drop 1/Right drop 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "drop 2/eye": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "drop 2/sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00034,
+            0.67756
+          ],
+          "drop1.R_flex_deg": [
+            1.09431,
+            2.97112
+          ],
+          "drop2.R_flex_deg": [
+            0.99464,
+            2.88423
+          ],
+          "drop2.L_flex_deg": [
+            1.01335,
+            2.92198
+          ],
+          "drop0.L_flex_deg": [
+            1.27838,
+            3.00075
+          ],
+          "drop0.R_flex_deg": [
+            1.27838,
+            3.00075
+          ],
+          "tail_tip_height_mm": [
+            338.63142,
+            352.94256
+          ],
+          "ribbon_tail_clearance_mm": [
+            101.26637,
+            123.73567
+          ],
+          "coat_tail_clearance_mm": [
+            60.83586,
+            61.17632
+          ],
+          "tail_tip_reach_mm": [
+            206.6978,
+            208.28161
+          ],
+          "drop1.L_flex_deg": [
+            1.04004,
+            2.94599
+          ],
+          "ribbon_L_flex_deg": [
+            7.32649,
+            11.64961
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Grasping tail/ribbon": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/coat point": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Belt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left drop 0/Left drop 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left drop 1/Left drop 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right drop 0/Right drop 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right drop 1/Right drop 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "drop 2/eye": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "drop 2/sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00026,
+            -6e-05
+          ],
+          "drop1.R_flex_deg": [
+            1.09431,
+            3.00153
+          ],
+          "drop2.R_flex_deg": [
+            1.02335,
+            2.99134
+          ],
+          "drop2.L_flex_deg": [
+            1.07045,
+            3.00023
+          ],
+          "drop0.L_flex_deg": [
+            1.00948,
+            2.98479
+          ],
+          "drop0.R_flex_deg": [
+            1.00948,
+            2.98479
+          ],
+          "tail_tip_height_mm": [
+            349.83158,
+            371.94237
+          ],
+          "ribbon_tail_clearance_mm": [
+            100.99211,
+            120.68167
+          ],
+          "coat_tail_clearance_mm": [
+            60.83545,
+            61.17765
+          ],
+          "tail_tip_reach_mm": [
+            8.56304,
+            208.04285
+          ],
+          "drop1.L_flex_deg": [
+            1.00014,
+            2.97744
+          ],
+          "ribbon_L_flex_deg": [
+            7.32349,
+            11.65721
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Grasping tail/ribbon": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/coat point": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Belt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left drop 0/Left drop 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left drop 1/Left drop 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right drop 0/Right drop 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right drop 1/Right drop 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "drop 2/eye": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "drop 2/sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00034,
+            -0.00016
+          ],
+          "drop1.R_flex_deg": [
+            1.00326,
+            2.99735
+          ],
+          "drop2.R_flex_deg": [
+            0.99464,
+            2.99108
+          ],
+          "drop2.L_flex_deg": [
+            1.01335,
+            2.99997
+          ],
+          "drop0.L_flex_deg": [
+            1.01875,
+            3.00075
+          ],
+          "drop0.R_flex_deg": [
+            1.01875,
+            3.00075
+          ],
+          "tail_tip_height_mm": [
+            349.83146,
+            361.53471
+          ],
+          "ribbon_tail_clearance_mm": [
+            97.28536,
+            121.42333
+          ],
+          "coat_tail_clearance_mm": [
+            60.83586,
+            61.1778
+          ],
+          "tail_tip_reach_mm": [
+            206.69068,
+            208.28161
+          ],
+          "drop1.L_flex_deg": [
+            1.03324,
+            3.00179
+          ],
+          "ribbon_L_flex_deg": [
+            7.32638,
+            11.65728
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; tail reach below ribbons, coat opening and independently hinged fan drops; not a live solver"
+  },
+  "120m": {
+    "sha256": "afa052a8020af867662975d7d693c4cf07542fee86b1be5c4f7f9222687ef8ab",
+    "triangles_by_section": {
+      "Belt": 12,
+      "Left drop 1": 22,
+      "Grasping tail": 108,
+      "drop 2": 44,
+      "coat point": 108,
+      "eye": 24,
+      "Left drop 0": 22,
+      "sleeve": 60,
+      "Right drop 1": 22,
+      "Right drop 2": 22,
+      "Right drop 0": 22,
+      "ribbon": 12,
+      "Left drop 2": 22
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_S202_reach_below_ribbons": {
+        "frames": 65,
+        "contact": {
+          "Grasping tail/ribbon": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/coat point": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Belt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left drop 0/Left drop 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left drop 1/Left drop 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right drop 0/Right drop 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right drop 1/Right drop 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "drop 2/eye": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "drop 2/sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00028,
+            -0.00012
+          ],
+          "drop1.R_flex_deg": [
+            0.99857,
+            15.99928
+          ],
+          "drop2.R_flex_deg": [
+            0.99622,
+            15.98759
+          ],
+          "drop2.L_flex_deg": [
+            1.13985,
+            16.00757
+          ],
+          "drop0.L_flex_deg": [
+            1.02716,
+            15.94599
+          ],
+          "drop0.R_flex_deg": [
+            1.02716,
+            15.94599
+          ],
+          "tail_tip_height_mm": [
+            364.86217,
+            390.71673
+          ],
+          "ribbon_tail_clearance_mm": [
+            103.03184,
+            201.08953
+          ],
+          "coat_tail_clearance_mm": [
+            56.46902,
+            56.93376
+          ],
+          "tail_tip_reach_mm": [
+            207.3643,
+            445.14982
+          ],
+          "drop1.L_flex_deg": [
+            1.01644,
+            15.99324
+          ],
+          "ribbon_L_flex_deg": [
+            7.63268,
+            17.24162
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.00023119913805658143,
+            "tail_tip_reach_mm": 207.6106145977974,
+            "tail_tip_height_mm": 370.98708748817444,
+            "ribbon_tail_clearance_mm": 107.88144171237946,
+            "coat_tail_clearance_mm": 56.48304522037506,
+            "drop0.L_flex_deg": 1.2783805735767817,
+            "drop1.L_flex_deg": 2.1485794374000813,
+            "drop2.L_flex_deg": 2.8088841334296557,
+            "drop0.R_flex_deg": 1.2783805735767817,
+            "drop1.R_flex_deg": 1.0943092166007595,
+            "drop2.R_flex_deg": 1.907761908304241,
+            "ribbon_L_flex_deg": 8.162222907232392
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.0002364238156360443,
+            "tail_tip_reach_mm": 207.69218355417252,
+            "tail_tip_height_mm": 371.1700737476349,
+            "ribbon_tail_clearance_mm": 106.22979700565338,
+            "coat_tail_clearance_mm": 56.49082735180855,
+            "drop0.L_flex_deg": 1.0271623739223046,
+            "drop1.L_flex_deg": 1.7658615266460524,
+            "drop2.L_flex_deg": 2.5699314594206406,
+            "drop0.R_flex_deg": 1.6508621651990767,
+            "drop1.R_flex_deg": 0.9985705617263966,
+            "drop2.R_flex_deg": 1.515911607743082,
+            "ribbon_L_flex_deg": 8.336568608438846
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.00018914539623438031,
+            "tail_tip_reach_mm": 207.77184516191483,
+            "tail_tip_height_mm": 371.35130167007446,
+            "ribbon_tail_clearance_mm": 104.88346964120865,
+            "coat_tail_clearance_mm": 56.5001480281353,
+            "drop0.L_flex_deg": 1.0377754206754466,
+            "drop1.L_flex_deg": 1.3796759075060674,
+            "drop2.L_flex_deg": 2.2527923293220202,
+            "drop0.R_flex_deg": 2.0401992763107883,
+            "drop1.R_flex_deg": 1.1849658905675156,
+            "drop2.R_flex_deg": 1.1703441631018108,
+            "ribbon_L_flex_deg": 8.520965786782618
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.00019084282598669233,
+            "tail_tip_reach_mm": 207.8486755490303,
+            "tail_tip_height_mm": 371.52913212776184,
+            "ribbon_tail_clearance_mm": 103.87962311506271,
+            "coat_tail_clearance_mm": 56.510962545871735,
+            "drop0.L_flex_deg": 1.3020397085314712,
+            "drop1.L_flex_deg": 1.0791846164574126,
+            "drop2.L_flex_deg": 1.87965589331305,
+            "drop0.R_flex_deg": 2.3929708629791304,
+            "drop1.R_flex_deg": 1.536935143451793,
+            "drop2.R_flex_deg": 0.9962163876185636,
+            "ribbon_L_flex_deg": 8.713699211008393
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.0002456466461353557,
+            "tail_tip_reach_mm": 208.67262035608292,
+            "tail_tip_height_mm": 371.6309368610382,
+            "ribbon_tail_clearance_mm": 103.22423279285431,
+            "coat_tail_clearance_mm": 56.52337521314621,
+            "drop0.L_flex_deg": 1.7008368450870617,
+            "drop1.L_flex_deg": 1.0164384433168556,
+            "drop2.L_flex_deg": 1.5091844050191485,
+            "drop0.R_flex_deg": 2.716518204623104,
+            "drop1.R_flex_deg": 1.9547751675784966,
+            "drop2.R_flex_deg": 1.1218568636273019,
+            "ribbon_L_flex_deg": 8.931703481389567
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.0002332713791020069,
+            "tail_tip_reach_mm": 211.7389813065529,
+            "tail_tip_height_mm": 371.5265095233917,
+            "ribbon_tail_clearance_mm": 103.03183645009995,
+            "coat_tail_clearance_mm": 56.53776600956917,
+            "drop0.L_flex_deg": 2.204678128930923,
+            "drop1.L_flex_deg": 1.2844885769637715,
+            "drop2.L_flex_deg": 1.2245950750187526,
+            "drop0.R_flex_deg": 3.0767393932418146,
+            "drop1.R_flex_deg": 2.4505030404620287,
+            "drop2.R_flex_deg": 1.5200366151149467,
+            "ribbon_L_flex_deg": 9.209069779620968
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.00012072590038769704,
+            "tail_tip_reach_mm": 217.02385693788528,
+            "tail_tip_height_mm": 371.2490499019623,
+            "ribbon_tail_clearance_mm": 103.5696342587471,
+            "coat_tail_clearance_mm": 56.55389651656151,
+            "drop0.L_flex_deg": 2.7971554179642744,
+            "drop1.L_flex_deg": 1.8061799198732262,
+            "drop2.L_flex_deg": 1.139852170934464,
+            "drop0.R_flex_deg": 3.4619849008755708,
+            "drop1.R_flex_deg": 3.0173967887420394,
+            "drop2.R_flex_deg": 2.098823003400419,
+            "ribbon_L_flex_deg": 9.54022381756622
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.00017511314354123897,
+            "tail_tip_reach_mm": 224.47536140680313,
+            "tail_tip_height_mm": 370.8486557006836,
+            "ribbon_tail_clearance_mm": 105.08154332637787,
+            "coat_tail_clearance_mm": 56.57154694199562,
+            "drop0.L_flex_deg": 3.461306364270212,
+            "drop1.L_flex_deg": 2.5035908992293643,
+            "drop2.L_flex_deg": 1.4254363606761544,
+            "drop0.R_flex_deg": 3.8404002193393145,
+            "drop1.R_flex_deg": 3.6370919547310687,
+            "drop2.R_flex_deg": 2.813339337759208,
+            "ribbon_L_flex_deg": 9.918055368299338
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.0001651777239430885,
+            "tail_tip_reach_mm": 234.03022438287735,
+            "tail_tip_height_mm": 370.3867197036743,
+            "ribbon_tail_clearance_mm": 107.7498272061348,
+            "coat_tail_clearance_mm": 56.59051239490509,
+            "drop0.L_flex_deg": 4.162237879256669,
+            "drop1.L_flex_deg": 3.3320179269144528,
+            "drop2.L_flex_deg": 2.0691513809854145,
+            "drop0.R_flex_deg": 4.162237879256669,
+            "drop1.R_flex_deg": 4.2712173894456305,
+            "drop2.R_flex_deg": 3.6280406734203323,
+            "ribbon_L_flex_deg": 10.335719728498326
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.0002052452856560194,
+            "tail_tip_reach_mm": 245.58467417955399,
+            "tail_tip_height_mm": 369.93327736854553,
+            "ribbon_tail_clearance_mm": 111.66836321353912,
+            "coat_tail_clearance_mm": 56.6105842590332,
+            "drop0.L_flex_deg": 4.849739534787588,
+            "drop1.L_flex_deg": 4.247692083509991,
+            "drop2.L_flex_deg": 2.967697771020088,
+            "drop0.R_flex_deg": 4.368714497866154,
+            "drop1.R_flex_deg": 4.865534347243242,
+            "drop2.R_flex_deg": 4.499021273738481,
+            "ribbon_L_flex_deg": 10.786573685421699
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.00019030308351375425,
+            "tail_tip_reach_mm": 258.9719071984291,
+            "tail_tip_height_mm": 369.5629835128784,
+            "ribbon_tail_clearance_mm": 116.83231592178345,
+            "coat_tail_clearance_mm": 56.631557643413544,
+            "drop0.L_flex_deg": 5.457143561921768,
+            "drop1.L_flex_deg": 5.193073507570265,
+            "drop2.L_flex_deg": 4.036000188582378,
+            "drop0.R_flex_deg": 4.400140625124206,
+            "drop1.R_flex_deg": 5.352844011974734,
+            "drop2.R_flex_deg": 5.366575680414222,
+            "ribbon_L_flex_deg": 11.263448955535527
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.0001646796761178848,
+            "tail_tip_reach_mm": 273.9461734890938,
+            "tail_tip_height_mm": 369.35073137283325,
+            "ribbon_tail_clearance_mm": 123.14560264348984,
+            "coat_tail_clearance_mm": 56.653231382369995,
+            "drop0.L_flex_deg": 5.910114023714197,
+            "drop1.L_flex_deg": 6.095606166759287,
+            "drop2.L_flex_deg": 5.201960864340921,
+            "drop0.R_flex_deg": 4.212714684770356,
+            "drop1.R_flex_deg": 5.661229614321749,
+            "drop2.R_flex_deg": 6.155941923453065,
+            "ribbon_L_flex_deg": 11.759666467605184
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.00018099413523486874,
+            "tail_tip_reach_mm": 290.1798263192177,
+            "tail_tip_height_mm": 369.364470243454,
+            "ribbon_tail_clearance_mm": 129.29275631904602,
+            "coat_tail_clearance_mm": 56.67540803551674,
+            "drop0.L_flex_deg": 6.135683155487984,
+            "drop1.L_flex_deg": 6.871627500820395,
+            "drop2.L_flex_deg": 6.38375050350097,
+            "drop0.R_flex_deg": 3.79632202041746,
+            "drop1.R_flex_deg": 5.724772144830847,
+            "drop2.R_flex_deg": 6.784689864856711,
+            "ribbon_L_flex_deg": 12.268548857943337
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.00017122295048466185,
+            "tail_tip_reach_mm": 307.2696402668953,
+            "tail_tip_height_mm": 369.66028809547424,
+            "ribbon_tail_clearance_mm": 134.0574026107788,
+            "coat_tail_clearance_mm": 56.69789016246796,
+            "drop0.L_flex_deg": 6.073470804319745,
+            "drop1.L_flex_deg": 7.434305741722039,
+            "drop2.L_flex_deg": 7.488785038089353,
+            "drop0.R_flex_deg": 3.225538052518304,
+            "drop1.R_flex_deg": 5.496458557671184,
+            "drop2.R_flex_deg": 7.170569939753044,
+            "ribbon_L_flex_deg": 12.783324847761566
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.00019100772874480754,
+            "tail_tip_reach_mm": 324.7576430439949,
+            "tail_tip_height_mm": 370.27618288993835,
+            "ribbon_tail_clearance_mm": 139.87292349338531,
+            "coat_tail_clearance_mm": 56.720513850450516,
+            "drop0.L_flex_deg": 5.6896500314581715,
+            "drop1.L_flex_deg": 7.702753520444696,
+            "drop2.L_flex_deg": 8.418296944499925,
+            "drop0.R_flex_deg": 2.7772155344560683,
+            "drop1.R_flex_deg": 4.968081099894522,
+            "drop2.R_flex_deg": 7.242082020363077,
+            "ribbon_L_flex_deg": 13.297542469615145
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.0001482082723214262,
+            "tail_tip_reach_mm": 342.1585038304329,
+            "tail_tip_height_mm": 371.2287247180939,
+            "ribbon_tail_clearance_mm": 146.50097489356995,
+            "coat_tail_clearance_mm": 56.74305185675621,
+            "drop0.L_flex_deg": 5.004196152017787,
+            "drop1.L_flex_deg": 7.613772377258709,
+            "drop2.L_flex_deg": 9.074165005776754,
+            "drop0.R_flex_deg": 3.005960704193911,
+            "drop1.R_flex_deg": 4.212714684770356,
+            "drop2.R_flex_deg": 6.952413270776013,
+            "ribbon_L_flex_deg": 13.804795006062605
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.00016592410645444033,
+            "tail_tip_reach_mm": 358.99416357278824,
+            "tail_tip_height_mm": 372.5120425224304,
+            "ribbon_tail_clearance_mm": 153.67159247398376,
+            "coat_tail_clearance_mm": 56.76532909274101,
+            "drop0.L_flex_deg": 4.148862234427669,
+            "drop1.L_flex_deg": 7.1357521966852575,
+            "drop2.L_flex_deg": 9.370253706296806,
+            "drop0.R_flex_deg": 4.148862234427669,
+            "drop1.R_flex_deg": 3.4905831163738257,
+            "drop2.R_flex_deg": 6.2956807636823555,
+            "ribbon_L_flex_deg": 14.29864415003756
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.0001482082723214262,
+            "tail_tip_reach_mm": 374.82813745737076,
+            "tail_tip_height_mm": 374.09707903862,
+            "ribbon_tail_clearance_mm": 161.10683977603912,
+            "coat_tail_clearance_mm": 56.78709223866463,
+            "drop0.L_flex_deg": 3.5142744812836613,
+            "drop1.L_flex_deg": 6.290827914277061,
+            "drop2.L_flex_deg": 9.242616253729485,
+            "drop0.R_flex_deg": 5.86529517615422,
+            "drop1.R_flex_deg": 3.402457667824794,
+            "drop2.R_flex_deg": 5.343474273093946,
+            "ribbon_L_flex_deg": 14.773210816211924
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.00019100772874480754,
+            "tail_tip_reach_mm": 389.29618149995804,
+            "tail_tip_height_mm": 375.9359121322632,
+            "ribbon_tail_clearance_mm": 168.53442788124084,
+            "coat_tail_clearance_mm": 56.808244436979294,
+            "drop0.L_flex_deg": 3.795290661852788,
+            "drop1.L_flex_deg": 5.203917286651307,
+            "drop2.L_flex_deg": 8.662932976228626,
+            "drop0.R_flex_deg": 7.8258301141937405,
+            "drop1.R_flex_deg": 4.4164788645057,
+            "drop2.R_flex_deg": 4.334352243038643,
+            "ribbon_L_flex_deg": 15.222357225842792
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.00017122295048466185,
+            "tail_tip_reach_mm": 402.12876349687576,
+            "tail_tip_height_mm": 377.9636323451996,
+            "ribbon_tail_clearance_mm": 175.6986379623413,
+            "coat_tail_clearance_mm": 56.82843178510666,
+            "drop0.L_flex_deg": 5.177521166830147,
+            "drop1.L_flex_deg": 4.229961766198284,
+            "drop2.L_flex_deg": 7.65726702189335,
+            "drop0.R_flex_deg": 9.807852827362122,
+            "drop1.R_flex_deg": 6.20535321945623,
+            "drop2.R_flex_deg": 3.8578910531432475,
+            "ribbon_L_flex_deg": 15.640236737000636
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.00018099413523486874,
+            "tail_tip_reach_mm": 413.1644740700722,
+            "tail_tip_height_mm": 380.1032304763794,
+            "ribbon_tail_clearance_mm": 182.36225843429565,
+            "coat_tail_clearance_mm": 56.847549974918365,
+            "drop0.L_flex_deg": 7.166308755484602,
+            "drop1.L_flex_deg": 4.1065688493133035,
+            "drop2.L_flex_deg": 6.344374889822669,
+            "drop0.R_flex_deg": 11.635264817157156,
+            "drop1.R_flex_deg": 8.310969913203284,
+            "drop2.R_flex_deg": 4.601223955610321,
+            "ribbon_L_flex_deg": 16.021200783241852
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.0001646796761178848,
+            "tail_tip_reach_mm": 422.35008627176285,
+            "tail_tip_height_mm": 382.2692930698395,
+            "ribbon_tail_clearance_mm": 188.28698992729187,
+            "coat_tail_clearance_mm": 56.86535686254501,
+            "drop0.L_flex_deg": 9.345553180937102,
+            "drop1.L_flex_deg": 5.290757592419318,
+            "drop2.L_flex_deg": 5.0405182442502685,
+            "drop0.R_flex_deg": 13.154250223470155,
+            "drop1.R_flex_deg": 10.44201710877759,
+            "drop2.R_flex_deg": 6.363601018562608,
+            "ribbon_L_flex_deg": 16.359850100027547
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.00019030308351375425,
+            "tail_tip_reach_mm": 429.7317638993263,
+            "tail_tip_height_mm": 384.3708038330078,
+            "ribbon_tail_clearance_mm": 193.22915375232697,
+            "coat_tail_clearance_mm": 56.88154324889183,
+            "drop0.L_flex_deg": 11.451408931305107,
+            "drop1.L_flex_deg": 7.290371457795067,
+            "drop2.L_flex_deg": 4.453196680823219,
+            "drop0.R_flex_deg": 14.233462801014483,
+            "drop1.R_flex_deg": 12.389589201546071,
+            "drop2.R_flex_deg": 8.55216779845853,
+            "ribbon_L_flex_deg": 16.650969837926414
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.0002052452856560194,
+            "tail_tip_reach_mm": 435.4350343346596,
+            "tail_tip_height_mm": 386.31510734558105,
+            "ribbon_tail_clearance_mm": 197.07606732845306,
+            "coat_tail_clearance_mm": 56.89600110054016,
+            "drop0.L_flex_deg": 13.28798191232442,
+            "drop1.L_flex_deg": 9.54720256335068,
+            "drop2.L_flex_deg": 5.290905722146943,
+            "drop0.R_flex_deg": 14.769864023518618,
+            "drop1.R_flex_deg": 13.985318613373336,
+            "drop2.R_flex_deg": 10.780903774636942,
+            "ribbon_L_flex_deg": 16.889469798459505
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.0001651777239430885,
+            "tail_tip_reach_mm": 439.63924795389175,
+            "tail_tip_height_mm": 388.0093991756439,
+            "ribbon_tail_clearance_mm": 199.7283697128296,
+            "coat_tail_clearance_mm": 56.908395141363144,
+            "drop0.L_flex_deg": 14.69752378247172,
+            "drop1.L_flex_deg": 11.7267500784476,
+            "drop2.L_flex_deg": 7.191509592201011,
+            "drop0.R_flex_deg": 14.69752378247172,
+            "drop1.R_flex_deg": 15.09231725423492,
+            "drop2.R_flex_deg": 12.80134971698123,
+            "ribbon_L_flex_deg": 17.070406632215022
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.00017511314354123897,
+            "tail_tip_reach_mm": 442.5446167588234,
+            "tail_tip_height_mm": 389.3628716468811,
+            "ribbon_tail_clearance_mm": 201.0895311832428,
+            "coat_tail_clearance_mm": 56.918565183877945,
+            "drop0.L_flex_deg": 15.557543636719291,
+            "drop1.L_flex_deg": 13.6041991803285,
+            "drop2.L_flex_deg": 9.448780391184444,
+            "drop0.R_flex_deg": 13.996030057539206,
+            "drop1.R_flex_deg": 15.609535036681429,
+            "drop2.R_flex_deg": 14.429215168853402,
+            "ribbon_L_flex_deg": 17.18927924452992
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.00012072590038769704,
+            "tail_tip_reach_mm": 444.33722645044327,
+            "tail_tip_height_mm": 390.2911841869354,
+            "ribbon_tail_clearance_mm": 201.0643631219864,
+            "coat_tail_clearance_mm": 56.926220655441284,
+            "drop0.L_flex_deg": 15.785941747469932,
+            "drop1.L_flex_deg": 15.012113757906045,
+            "drop2.L_flex_deg": 11.634590335976618,
+            "drop0.R_flex_deg": 12.698436695435708,
+            "drop1.R_flex_deg": 15.47856957444102,
+            "drop2.R_flex_deg": 15.523594181449743,
+            "ribbon_L_flex_deg": 17.241624106781607
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.0002332713791020069,
+            "tail_tip_reach_mm": 445.14981657266617,
+            "tail_tip_height_mm": 390.7167315483093,
+            "ribbon_tail_clearance_mm": 199.56059753894806,
+            "coat_tail_clearance_mm": 56.93115293979645,
+            "drop0.L_flex_deg": 15.347926838638893,
+            "drop1.L_flex_deg": 15.8280635240814,
+            "drop2.L_flex_deg": 13.489129275834003,
+            "drop0.R_flex_deg": 10.899563797313927,
+            "drop1.R_flex_deg": 14.690794338591965,
+            "drop2.R_flex_deg": 15.987592837430803,
+            "ribbon_L_flex_deg": 17.223114294130873
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.0002456466461353557,
+            "tail_tip_reach_mm": 445.131815969944,
+            "tail_tip_height_mm": 390.6419277191162,
+            "ribbon_tail_clearance_mm": 196.6363489627838,
+            "coat_tail_clearance_mm": 56.93335086107254,
+            "drop0.L_flex_deg": 14.275465903089122,
+            "drop1.L_flex_deg": 15.993239696327112,
+            "drop2.L_flex_deg": 14.84861951974345,
+            "drop0.R_flex_deg": 8.784173102864584,
+            "drop1.R_flex_deg": 13.30526741356643,
+            "drop2.R_flex_deg": 15.78827937971337,
+            "ribbon_L_flex_deg": 17.136640684143927
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.00019084282598669233,
+            "tail_tip_reach_mm": 444.96337324380875,
+            "tail_tip_height_mm": 390.4719352722168,
+            "ribbon_tail_clearance_mm": 193.2164877653122,
+            "coat_tail_clearance_mm": 56.93375691771507,
+            "drop0.L_flex_deg": 12.722501159428957,
+            "drop1.L_flex_deg": 15.58602894065283,
+            "drop2.L_flex_deg": 15.698059410966671,
+            "drop0.R_flex_deg": 6.701067431961421,
+            "drop1.R_flex_deg": 11.498277689389734,
+            "drop2.R_flex_deg": 15.02685159858764,
+            "ribbon_L_flex_deg": 17.024786091201214
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.00018914539623438031,
+            "tail_tip_reach_mm": 444.7670355439186,
+            "tail_tip_height_mm": 390.28534293174744,
+            "ribbon_tail_clearance_mm": 189.54600393772125,
+            "coat_tail_clearance_mm": 56.93257600069046,
+            "drop0.L_flex_deg": 10.802258361076987,
+            "drop1.L_flex_deg": 14.644511269228667,
+            "drop2.L_flex_deg": 16.0075694332058,
+            "drop0.R_flex_deg": 5.214438339294065,
+            "drop1.R_flex_deg": 9.415634336916018,
+            "drop2.R_flex_deg": 13.76062246515284,
+            "ribbon_L_flex_deg": 16.89621119517031
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.0002364238156360443,
+            "tail_tip_reach_mm": 444.5413127541542,
+            "tail_tip_height_mm": 390.0832235813141,
+            "ribbon_tail_clearance_mm": 185.7224553823471,
+            "coat_tail_clearance_mm": 56.9298192858696,
+            "drop0.L_flex_deg": 8.66862850022277,
+            "drop1.L_flex_deg": 13.2187331856506,
+            "drop2.L_flex_deg": 15.761501623072334,
+            "drop0.R_flex_deg": 5.168742666199387,
+            "drop1.R_flex_deg": 7.279835037226676,
+            "drop2.R_flex_deg": 12.061049418505643,
+            "ribbon_L_flex_deg": 16.752270081054167
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.00023119913805658143,
+            "tail_tip_reach_mm": 444.285549223423,
+            "tail_tip_height_mm": 389.86727595329285,
+            "ribbon_tail_clearance_mm": 181.79593980312347,
+            "coat_tail_clearance_mm": 56.92563205957413,
+            "drop0.L_flex_deg": 6.599442327961271,
+            "drop1.L_flex_deg": 11.393068016735796,
+            "drop2.L_flex_deg": 14.972061528613091,
+            "drop0.R_flex_deg": 6.599442327961271,
+            "drop1.R_flex_deg": 5.536201720904196,
+            "drop2.R_flex_deg": 10.041498230942626,
+            "ribbon_L_flex_deg": 16.59403338100519
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.0001649346756948944,
+            "tail_tip_reach_mm": 443.9995065331459,
+            "tail_tip_height_mm": 389.63910937309265,
+            "ribbon_tail_clearance_mm": 177.81764268875122,
+            "coat_tail_clearance_mm": 56.91991001367569,
+            "drop0.L_flex_deg": 5.168742666199387,
+            "drop1.L_flex_deg": 9.300589191857261,
+            "drop2.L_flex_deg": 13.680683638654303,
+            "drop0.R_flex_deg": 8.66862850022277,
+            "drop1.R_flex_deg": 5.001692033913331,
+            "drop2.R_flex_deg": 7.888834340418877,
+            "ribbon_L_flex_deg": 16.422904698897813
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.0001600848378302544,
+            "tail_tip_reach_mm": 443.6834827065468,
+            "tail_tip_height_mm": 389.4001543521881,
+            "ribbon_tail_clearance_mm": 173.8365888595581,
+            "coat_tail_clearance_mm": 56.91282078623772,
+            "drop0.L_flex_deg": 5.214438339294065,
+            "drop1.L_flex_deg": 7.171115501112999,
+            "drop2.L_flex_deg": 11.960576482041109,
+            "drop0.R_flex_deg": 10.802258361076987,
+            "drop1.R_flex_deg": 6.079012222170742,
+            "drop2.R_flex_deg": 5.962349176052339,
+            "ribbon_L_flex_deg": 16.240656468821655
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.00015487141524772596,
+            "tail_tip_reach_mm": 443.3386102318764,
+            "tail_tip_height_mm": 389.15225863456726,
+            "ribbon_tail_clearance_mm": 169.90120708942413,
+            "coat_tail_clearance_mm": 56.90445005893707,
+            "drop0.L_flex_deg": 6.701067431961421,
+            "drop1.L_flex_deg": 5.468753175963497,
+            "drop2.L_flex_deg": 9.928006100146401,
+            "drop0.R_flex_deg": 12.722501159428957,
+            "drop1.R_flex_deg": 8.040390261685937,
+            "drop2.R_flex_deg": 4.983186917017651,
+            "ribbon_L_flex_deg": 16.04882036069809
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.00020992689542254084,
+            "tail_tip_reach_mm": 442.9672732949257,
+            "tail_tip_height_mm": 388.89726996421814,
+            "ribbon_tail_clearance_mm": 166.05545580387115,
+            "coat_tail_clearance_mm": 56.894779205322266,
+            "drop0.L_flex_deg": 8.784173102864584,
+            "drop1.L_flex_deg": 5.021532452791749,
+            "drop2.L_flex_deg": 7.7758262992800775,
+            "drop0.R_flex_deg": 14.275465903089122,
+            "drop1.R_flex_deg": 10.192628972933852,
+            "drop2.R_flex_deg": 5.631275392829835,
+            "ribbon_L_flex_deg": 15.84923028031927
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.00019742383017273823,
+            "tail_tip_reach_mm": 442.57209450006485,
+            "tail_tip_height_mm": 388.6369466781616,
+            "ribbon_tail_clearance_mm": 162.33940422534943,
+            "coat_tail_clearance_mm": 56.88394606113434,
+            "drop0.L_flex_deg": 10.911423567034008,
+            "drop1.L_flex_deg": 6.169410629609507,
+            "drop2.L_flex_deg": 5.877431141648863,
+            "drop0.R_flex_deg": 15.364846924760306,
+            "drop1.R_flex_deg": 12.19462998942452,
+            "drop2.R_flex_deg": 7.425978887350147,
+            "ribbon_L_flex_deg": 15.643699642909832
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.0002303746100551507,
+            "tail_tip_reach_mm": 442.15694814920425,
+            "tail_tip_height_mm": 388.37337493896484,
+            "ribbon_tail_clearance_mm": 158.78932178020477,
+            "coat_tail_clearance_mm": 56.87207356095314,
+            "drop0.L_flex_deg": 12.815127916084437,
+            "drop1.L_flex_deg": 8.15444502931504,
+            "drop2.L_flex_deg": 4.975167848045233,
+            "drop0.R_flex_deg": 15.931306956028022,
+            "drop1.R_flex_deg": 13.86672006239888,
+            "drop2.R_flex_deg": 9.56925553663336,
+            "ribbon_L_flex_deg": 15.434431184477104
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.00015264220110111637,
+            "tail_tip_reach_mm": 441.72660261392593,
+            "tail_tip_height_mm": 388.10867071151733,
+            "ribbon_tail_clearance_mm": 155.43442964553833,
+            "coat_tail_clearance_mm": 56.85923993587494,
+            "drop0.L_flex_deg": 14.345326785467305,
+            "drop1.L_flex_deg": 10.305039372520275,
+            "drop2.L_flex_deg": 5.706826249673461,
+            "drop0.R_flex_deg": 15.945988447648963,
+            "drop1.R_flex_deg": 15.098920339615029,
+            "drop2.R_flex_deg": 11.638296567374995,
+            "ribbon_L_flex_deg": 15.22343981082624
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.0001225842396479493,
+            "tail_tip_reach_mm": 441.286064684391,
+            "tail_tip_height_mm": 387.8447413444519,
+            "ribbon_tail_clearance_mm": 152.29851007461548,
+            "coat_tail_clearance_mm": 56.8455271422863,
+            "drop0.L_flex_deg": 15.408112758057753,
+            "drop1.L_flex_deg": 12.292813958743453,
+            "drop2.L_flex_deg": 7.536742357572951,
+            "drop0.R_flex_deg": 15.408112758057753,
+            "drop1.R_flex_deg": 15.822307382158373,
+            "drop2.R_flex_deg": 13.420211813334928,
+            "ribbon_L_flex_deg": 15.012585040958776
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.00017151171505247476,
+            "tail_tip_reach_mm": 440.8416524529457,
+            "tail_tip_height_mm": 387.5841200351715,
+            "ribbon_tail_clearance_mm": 149.39860999584198,
+            "coat_tail_clearance_mm": 56.83107674121857,
+            "drop0.L_flex_deg": 15.945988447648963,
+            "drop1.L_flex_deg": 13.943683487740229,
+            "drop2.L_flex_deg": 9.683785856183425,
+            "drop0.R_flex_deg": 14.345326785467305,
+            "drop1.R_flex_deg": 15.999277583553404,
+            "drop2.R_flex_deg": 14.789458128700092,
+            "ribbon_L_flex_deg": 14.804310375050285
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.000200362336499893,
+            "tail_tip_reach_mm": 440.26873260736465,
+            "tail_tip_height_mm": 387.2498869895935,
+            "ribbon_tail_clearance_mm": 146.64609730243683,
+            "coat_tail_clearance_mm": 56.81578069925308,
+            "drop0.L_flex_deg": 15.91468910577738,
+            "drop1.L_flex_deg": 15.134439030846389,
+            "drop2.L_flex_deg": 11.729290908818845,
+            "drop0.R_flex_deg": 12.801839783054177,
+            "drop1.R_flex_deg": 15.604806838228487,
+            "drop2.R_flex_deg": 15.650172954695712,
+            "ribbon_L_flex_deg": 14.593242161771258
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.0002780159320536768,
+            "tail_tip_reach_mm": 438.35554271936417,
+            "tail_tip_height_mm": 386.14869117736816,
+            "ribbon_tail_clearance_mm": 143.24356615543365,
+            "coat_tail_clearance_mm": 56.79783597588539,
+            "drop0.L_flex_deg": 15.175356986616643,
+            "drop1.L_flex_deg": 15.650121728276936,
+            "drop2.L_flex_deg": 13.337655316836985,
+            "drop0.R_flex_deg": 10.777340977211134,
+            "drop1.R_flex_deg": 14.525756477676948,
+            "drop2.R_flex_deg": 15.80781030564502,
+            "ribbon_L_flex_deg": 14.315647052202662
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.00019916296878363937,
+            "tail_tip_reach_mm": 434.67269092798233,
+            "tail_tip_height_mm": 384.2356503009796,
+            "ribbon_tail_clearance_mm": 139.34741914272308,
+            "coat_tail_clearance_mm": 56.777119636535645,
+            "drop0.L_flex_deg": 13.777260805970991,
+            "drop1.L_flex_deg": 15.434839288280012,
+            "drop2.L_flex_deg": 14.330549671197984,
+            "drop0.R_flex_deg": 8.478938779045883,
+            "drop1.R_flex_deg": 12.841356696270934,
+            "drop2.R_flex_deg": 15.237098481618974,
+            "ribbon_L_flex_deg": 13.966005399721478
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.0001260664816982171,
+            "tail_tip_reach_mm": 428.9119020104408,
+            "tail_tip_height_mm": 381.6964328289032,
+            "ribbon_tail_clearance_mm": 135.39870083332062,
+            "coat_tail_clearance_mm": 56.754130870103836,
+            "drop0.L_flex_deg": 11.865667588429197,
+            "drop1.L_flex_deg": 14.53536996893374,
+            "drop2.L_flex_deg": 14.640063108531695,
+            "drop0.R_flex_deg": 6.253122281850829,
+            "drop1.R_flex_deg": 10.724847558345001,
+            "drop2.R_flex_deg": 14.014350332440474,
+            "ribbon_L_flex_deg": 13.555788507038743
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.00023116137981560314,
+            "tail_tip_reach_mm": 420.7165017724037,
+            "tail_tip_height_mm": 378.751665353775,
+            "ribbon_tail_clearance_mm": 131.84939324855804,
+            "coat_tail_clearance_mm": 56.72936886548996,
+            "drop0.L_flex_deg": 9.632915461018817,
+            "drop1.L_flex_deg": 13.056570834376156,
+            "drop2.L_flex_deg": 14.271617091491821,
+            "drop0.R_flex_deg": 4.656698752049164,
+            "drop1.R_flex_deg": 8.398545744967542,
+            "drop2.R_flex_deg": 12.269698891044838,
+            "ribbon_L_flex_deg": 13.096520610831561
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.0001886506879600347,
+            "tail_tip_reach_mm": 409.8053351044655,
+            "tail_tip_height_mm": 375.6444454193115,
+            "ribbon_tail_clearance_mm": 127.87552177906036,
+            "coat_tail_clearance_mm": 56.70342966914177,
+            "drop0.L_flex_deg": 7.3157882992439776,
+            "drop1.L_flex_deg": 11.149284051106056,
+            "drop2.L_flex_deg": 13.292349818298643,
+            "drop0.R_flex_deg": 4.3701475569313875,
+            "drop1.R_flex_deg": 6.147413151613835,
+            "drop2.R_flex_deg": 10.175005377327926,
+            "ribbon_L_flex_deg": 12.599542386443094
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.00015880731041306717,
+            "tail_tip_reach_mm": 396.0753157734871,
+            "tail_tip_height_mm": 372.6208806037903,
+            "ribbon_tail_clearance_mm": 122.7552592754364,
+            "coat_tail_clearance_mm": 56.67680501937866,
+            "drop0.L_flex_deg": 5.219991283089286,
+            "drop1.L_flex_deg": 8.996642358697109,
+            "drop2.L_flex_deg": 11.818790292608107,
+            "drop0.R_flex_deg": 5.219991283089286,
+            "drop1.R_flex_deg": 4.384633961274162,
+            "drop2.R_flex_deg": 7.93309396624056,
+            "ribbon_L_flex_deg": 12.076122792230214
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.0001886506879600347,
+            "tail_tip_reach_mm": 379.6688988804817,
+            "tail_tip_height_mm": 369.9086010456085,
+            "ribbon_tail_clearance_mm": 118.5387596487999,
+            "coat_tail_clearance_mm": 56.65008723735809,
+            "drop0.L_flex_deg": 3.797352525208486,
+            "drop1.L_flex_deg": 6.8057806352400645,
+            "drop2.L_flex_deg": 10.00169444978073,
+            "drop0.R_flex_deg": 6.344868797877026,
+            "drop1.R_flex_deg": 3.6762682122629693,
+            "drop2.R_flex_deg": 5.778952620421973,
+            "ribbon_L_flex_deg": 11.537485536546546
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.00023116137981560314,
+            "tail_tip_reach_mm": 360.99723726511,
+            "tail_tip_height_mm": 367.6922619342804,
+            "ribbon_tail_clearance_mm": 115.4346689581871,
+            "coat_tail_clearance_mm": 56.62371218204498,
+            "drop0.L_flex_deg": 3.515610637040045,
+            "drop1.L_flex_deg": 4.815881860185012,
+            "drop2.L_flex_deg": 8.012283179477688,
+            "drop0.R_flex_deg": 7.238729251254248,
+            "drop1.R_flex_deg": 4.0888013928479845,
+            "drop2.R_flex_deg": 4.013046910989726,
+            "ribbon_L_flex_deg": 10.994656252259784
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.0001260664816982171,
+            "tail_tip_reach_mm": 340.7132104039192,
+            "tail_tip_height_mm": 366.09384417533875,
+            "ribbon_tail_clearance_mm": 113.52542042732239,
+            "coat_tail_clearance_mm": 56.598275899887085,
+            "drop0.L_flex_deg": 4.0859284445283475,
+            "drop1.L_flex_deg": 3.342104835658092,
+            "drop2.L_flex_deg": 6.030124716299552,
+            "drop0.R_flex_deg": 7.719513950894261,
+            "drop1.R_flex_deg": 4.890412030634545,
+            "drop2.R_flex_deg": 3.051704615499602,
+            "ribbon_L_flex_deg": 10.458442006184177
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.00019916296878363937,
+            "tail_tip_reach_mm": 319.6384087204933,
+            "tail_tip_height_mm": 365.159809589386,
+            "ribbon_tail_clearance_mm": 112.75729537010193,
+            "coat_tail_clearance_mm": 56.57418072223663,
+            "drop0.L_flex_deg": 4.78832887707318,
+            "drop1.L_flex_deg": 2.7619536901990864,
+            "drop2.L_flex_deg": 4.240682601874266,
+            "drop0.R_flex_deg": 7.754744066633187,
+            "drop1.R_flex_deg": 5.54566921686748,
+            "drop2.R_flex_deg": 3.087152870405145,
+            "ribbon_L_flex_deg": 9.93944495945888
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.0002780159320536768,
+            "tail_tip_reach_mm": 298.66478592157364,
+            "tail_tip_height_mm": 364.8621737957001,
+            "ribbon_tail_clearance_mm": 112.9479855298996,
+            "coat_tail_clearance_mm": 56.55187740921974,
+            "drop0.L_flex_deg": 5.260183958147048,
+            "drop1.L_flex_deg": 2.9986602991882254,
+            "drop2.L_flex_deg": 2.8572358963378224,
+            "drop0.R_flex_deg": 7.3883351535132675,
+            "drop1.R_flex_deg": 5.869832556197224,
+            "drop2.R_flex_deg": 3.592262861887336,
+            "ribbon_L_flex_deg": 9.448282641148678
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.000200362336499893,
+            "tail_tip_reach_mm": 278.6492183804512,
+            "tail_tip_height_mm": 365.1098906993866,
+            "ribbon_tail_clearance_mm": 113.82206529378891,
+            "coat_tail_clearance_mm": 56.53167888522148,
+            "drop0.L_flex_deg": 5.405389937920112,
+            "drop1.L_flex_deg": 3.458365114058876,
+            "drop2.L_flex_deg": 2.1387206996634025,
+            "drop0.R_flex_deg": 6.707959092833964,
+            "drop1.R_flex_deg": 5.84188598343447,
+            "drop2.R_flex_deg": 4.043944979247572,
+            "ribbon_L_flex_deg": 8.995161915194508
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.00017151171505247476,
+            "tail_tip_reach_mm": 260.32740622758865,
+            "tail_tip_height_mm": 365.7694160938263,
+            "ribbon_tail_clearance_mm": 115.0546669960022,
+            "coat_tail_clearance_mm": 56.513916701078415,
+            "drop0.L_flex_deg": 5.2436361173354005,
+            "drop1.L_flex_deg": 3.7810317881867403,
+            "drop2.L_flex_deg": 2.125872900391197,
+            "drop0.R_flex_deg": 5.823090583499065,
+            "drop1.R_flex_deg": 5.514094532994981,
+            "drop2.R_flex_deg": 4.258735645624255,
+            "ribbon_L_flex_deg": 8.590281961574494
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.0001225842396479493,
+            "tail_tip_reach_mm": 244.26377564668655,
+            "tail_tip_height_mm": 366.68866872787476,
+            "ribbon_tail_clearance_mm": 115.44936895370483,
+            "coat_tail_clearance_mm": 56.49888142943382,
+            "drop0.L_flex_deg": 4.847963685603385,
+            "drop1.L_flex_deg": 3.8783312480081573,
+            "drop2.L_flex_deg": 2.403089574791093,
+            "drop0.R_flex_deg": 4.847963685603385,
+            "drop1.R_flex_deg": 4.975324942396143,
+            "drop2.R_flex_deg": 4.224776798844598,
+            "ribbon_L_flex_deg": 8.243776219695992
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.00015264220110111637,
+            "tail_tip_reach_mm": 230.84235936403275,
+            "tail_tip_height_mm": 367.71541833877563,
+            "ribbon_tail_clearance_mm": 115.25782197713852,
+            "coat_tail_clearance_mm": 56.48672208189964,
+            "drop0.L_flex_deg": 4.31189714236858,
+            "drop1.L_flex_deg": 3.777924905888031,
+            "drop2.L_flex_deg": 2.641723364343233,
+            "drop0.R_flex_deg": 3.885187904161204,
+            "drop1.R_flex_deg": 4.326216633963512,
+            "drop2.R_flex_deg": 4.000542542166726,
+            "ribbon_L_flex_deg": 7.965119869485103
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.0002303746100551507,
+            "tail_tip_reach_mm": 220.29802948236465,
+            "tail_tip_height_mm": 368.7114119529724,
+            "ribbon_tail_clearance_mm": 114.9521917104721,
+            "coat_tail_clearance_mm": 56.477636098861694,
+            "drop0.L_flex_deg": 3.732689843675506,
+            "drop1.L_flex_deg": 3.5537028154846175,
+            "drop2.L_flex_deg": 2.767333317944118,
+            "drop0.R_flex_deg": 3.014801530300846,
+            "drop1.R_flex_deg": 3.662187350402165,
+            "drop2.R_flex_deg": 3.6707276481856197,
+            "ribbon_L_flex_deg": 7.764132161647369
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.00019742383017273823,
+            "tail_tip_reach_mm": 212.7772942185402,
+            "tail_tip_height_mm": 369.5580065250397,
+            "ribbon_tail_clearance_mm": 114.37734961509705,
+            "coat_tail_clearance_mm": 56.47169426083565,
+            "drop0.L_flex_deg": 3.1901551112966993,
+            "drop1.L_flex_deg": 3.2904105489248505,
+            "drop2.L_flex_deg": 2.813339337759208,
+            "drop0.R_flex_deg": 2.2852192927368904,
+            "drop1.R_flex_deg": 3.0586223164683557,
+            "drop2.R_flex_deg": 3.322371992259102,
+            "ribbon_L_flex_deg": 7.650206313838849
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.00020992689542254084,
+            "tail_tip_reach_mm": 208.4180787205696,
+            "tail_tip_height_mm": 370.15828490257263,
+            "ribbon_tail_clearance_mm": 113.46816271543503,
+            "coat_tail_clearance_mm": 56.46902322769165,
+            "drop0.L_flex_deg": 2.7386157875787993,
+            "drop1.L_flex_deg": 3.064502895900325,
+            "drop2.L_flex_deg": 2.8506533015252224,
+            "drop0.R_flex_deg": 1.7145869763816495,
+            "drop1.R_flex_deg": 2.560166423341638,
+            "drop2.R_flex_deg": 3.0264627976481737,
+            "ribbon_L_flex_deg": 7.632678340881304
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.00015487141524772596,
+            "tail_tip_reach_mm": 207.3642984032631,
+            "tail_tip_height_mm": 370.4453110694885,
+            "ribbon_tail_clearance_mm": 112.29204386472702,
+            "coat_tail_clearance_mm": 56.46958947181702,
+            "drop0.L_flex_deg": 2.3929708629791304,
+            "drop1.L_flex_deg": 2.9225141486697495,
+            "drop2.L_flex_deg": 2.945458461639115,
+            "drop0.R_flex_deg": 1.3020397085314712,
+            "drop1.R_flex_deg": 2.1739309651650527,
+            "drop2.R_flex_deg": 2.8222286155205683,
+            "ribbon_L_flex_deg": 7.7189052102844835
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.0001600848378302544,
+            "tail_tip_reach_mm": 207.44574815034866,
+            "tail_tip_height_mm": 370.62299251556396,
+            "ribbon_tail_clearance_mm": 111.19456589221954,
+            "coat_tail_clearance_mm": 56.47239834070206,
+            "drop0.L_flex_deg": 2.0401992763107883,
+            "drop1.L_flex_deg": 2.74774689672546,
+            "drop2.L_flex_deg": 3.0015304727435117,
+            "drop0.R_flex_deg": 1.0377754206754466,
+            "drop1.R_flex_deg": 1.793568829344444,
+            "drop2.R_flex_deg": 2.589653417205641,
+            "ribbon_L_flex_deg": 7.851811300022823
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.0001649346756948944,
+            "tail_tip_reach_mm": 207.52818137407303,
+            "tail_tip_height_mm": 370.8042800426483,
+            "ribbon_tail_clearance_mm": 109.7896546125412,
+            "coat_tail_clearance_mm": 56.47687986493111,
+            "drop0.L_flex_deg": 1.6508621651990767,
+            "drop1.L_flex_deg": 2.484761134904697,
+            "drop2.L_flex_deg": 2.9552749375803042,
+            "drop0.R_flex_deg": 1.0271623739223046,
+            "drop1.R_flex_deg": 1.40608664820092,
+            "drop2.R_flex_deg": 2.2773278629245866,
+            "ribbon_L_flex_deg": 8.00024923993377
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.00023119913805658143,
+            "tail_tip_reach_mm": 207.6106145977974,
+            "tail_tip_height_mm": 370.98708748817444,
+            "ribbon_tail_clearance_mm": 107.88144171237946,
+            "coat_tail_clearance_mm": 56.48304522037506,
+            "drop0.L_flex_deg": 1.2783805735767817,
+            "drop1.L_flex_deg": 2.1485794374000813,
+            "drop2.L_flex_deg": 2.8088841334296557,
+            "drop0.R_flex_deg": 1.2783805735767817,
+            "drop1.R_flex_deg": 1.0943092166007595,
+            "drop2.R_flex_deg": 1.907761908304241,
+            "ribbon_L_flex_deg": 8.162222907232392
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Grasping tail/ribbon": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/coat point": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Belt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left drop 0/Left drop 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left drop 1/Left drop 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right drop 0/Right drop 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right drop 1/Right drop 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "drop 2/eye": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "drop 2/sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.0003,
+            -0.00011
+          ],
+          "drop1.R_flex_deg": [
+            0.99464,
+            3.00153
+          ],
+          "drop2.R_flex_deg": [
+            1.02335,
+            2.99187
+          ],
+          "drop2.L_flex_deg": [
+            0.99779,
+            3.00023
+          ],
+          "drop0.L_flex_deg": [
+            1.00948,
+            2.99657
+          ],
+          "drop0.R_flex_deg": [
+            1.00948,
+            2.99657
+          ],
+          "tail_tip_height_mm": [
+            369.12048,
+            372.85385
+          ],
+          "ribbon_tail_clearance_mm": [
+            102.9819,
+            120.99134
+          ],
+          "coat_tail_clearance_mm": [
+            56.46855,
+            56.81283
+          ],
+          "tail_tip_reach_mm": [
+            206.6896,
+            208.28319
+          ],
+          "drop1.L_flex_deg": [
+            1.00014,
+            2.9997
+          ],
+          "ribbon_L_flex_deg": [
+            7.32349,
+            11.65721
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Grasping tail/ribbon": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/coat point": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Belt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left drop 0/Left drop 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left drop 1/Left drop 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right drop 0/Right drop 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right drop 1/Right drop 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "drop 2/eye": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "drop 2/sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00034,
+            0.67756
+          ],
+          "drop1.R_flex_deg": [
+            1.09431,
+            2.97112
+          ],
+          "drop2.R_flex_deg": [
+            0.99464,
+            2.88423
+          ],
+          "drop2.L_flex_deg": [
+            1.01335,
+            2.92198
+          ],
+          "drop0.L_flex_deg": [
+            1.27838,
+            3.00075
+          ],
+          "drop0.R_flex_deg": [
+            1.27838,
+            3.00075
+          ],
+          "tail_tip_height_mm": [
+            338.63142,
+            352.94256
+          ],
+          "ribbon_tail_clearance_mm": [
+            106.76998,
+            126.50169
+          ],
+          "coat_tail_clearance_mm": [
+            59.0779,
+            59.65208
+          ],
+          "tail_tip_reach_mm": [
+            206.6978,
+            208.28161
+          ],
+          "drop1.L_flex_deg": [
+            1.04004,
+            2.94599
+          ],
+          "ribbon_L_flex_deg": [
+            7.32649,
+            11.64961
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Grasping tail/ribbon": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/coat point": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Belt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left drop 0/Left drop 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left drop 1/Left drop 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right drop 0/Right drop 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right drop 1/Right drop 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "drop 2/eye": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "drop 2/sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00026,
+            -6e-05
+          ],
+          "drop1.R_flex_deg": [
+            1.09431,
+            3.00153
+          ],
+          "drop2.R_flex_deg": [
+            1.02335,
+            2.99134
+          ],
+          "drop2.L_flex_deg": [
+            1.07045,
+            3.00023
+          ],
+          "drop0.L_flex_deg": [
+            1.00948,
+            2.98479
+          ],
+          "drop0.R_flex_deg": [
+            1.00948,
+            2.98479
+          ],
+          "tail_tip_height_mm": [
+            349.83158,
+            371.94237
+          ],
+          "ribbon_tail_clearance_mm": [
+            102.9819,
+            120.89323
+          ],
+          "coat_tail_clearance_mm": [
+            59.07764,
+            59.65278
+          ],
+          "tail_tip_reach_mm": [
+            8.56304,
+            208.04285
+          ],
+          "drop1.L_flex_deg": [
+            1.00014,
+            2.97744
+          ],
+          "ribbon_L_flex_deg": [
+            7.32349,
+            11.65721
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Grasping tail/ribbon": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/coat point": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Belt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left drop 0/Left drop 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left drop 1/Left drop 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right drop 0/Right drop 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right drop 1/Right drop 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "drop 2/eye": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "drop 2/sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00034,
+            -0.00016
+          ],
+          "drop1.R_flex_deg": [
+            1.00326,
+            2.99735
+          ],
+          "drop2.R_flex_deg": [
+            0.99464,
+            2.99108
+          ],
+          "drop2.L_flex_deg": [
+            1.01335,
+            2.99997
+          ],
+          "drop0.L_flex_deg": [
+            1.01875,
+            3.00075
+          ],
+          "drop0.R_flex_deg": [
+            1.01875,
+            3.00075
+          ],
+          "tail_tip_height_mm": [
+            349.83146,
+            361.53471
+          ],
+          "ribbon_tail_clearance_mm": [
+            103.04736,
+            123.71761
+          ],
+          "coat_tail_clearance_mm": [
+            59.07815,
+            59.65324
+          ],
+          "tail_tip_reach_mm": [
+            206.69068,
+            208.28161
+          ],
+          "drop1.L_flex_deg": [
+            1.03324,
+            3.00179
+          ],
+          "ribbon_L_flex_deg": [
+            7.32638,
+            11.65728
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; tail reach below ribbons, coat opening and independently hinged fan drops; not a live solver"
+  }
+}

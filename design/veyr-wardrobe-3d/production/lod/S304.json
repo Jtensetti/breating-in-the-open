@@ -1,0 +1,32 @@
+{
+  "id": "S304",
+  "close_sha256": "5e06b2121c26f47518008c26deeb71e2555cc7bd49fadbcfac439b1593624ed5",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "2d21ca477ee30fcb446671f47ccae3bd6432d2426eac7cbe219ae59fd064384a",
+      "triangles": 4802,
+      "bytes": 737036
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "90a227aa16da5dbe3d4f0969c306fc94fc56a3baf9ec2e053bb60000f846a616",
+      "triangles": 889,
+      "bytes": 397036
+    }
+  },
+  "validation": "lod/evidence/S304-validation.json",
+  "silhouette": "lod/evidence/S304-silhouettes.json",
+  "render": "lod/evidence/S304-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/S304-motion.json",
+  "switch_measurements": "lod/evidence/S304-switch.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone individually fitted Hearthbound adult female Shadowfolk Night Watch. Pointed cap, pale mask and dark lenses, bell skirt, stripes and embroidered cape, gold medallion and chains, striped sash and rosette. Thirteen named contact pairs across 227 integer frames per tier; exact 720 animation channels, 48 joints, five clips and sixteen switches. Actual pendant damping measured; no continuous/live solver, weather, close-art, client or hardware performance acceptance.",
+  "evidence_sha256": {
+    "lod/evidence/S304-validation.json": "6bed75e1bdcc7ada38098a490a6aad929d20b7fda1b61981870a8e9e6340e315",
+    "lod/evidence/S304-silhouettes.json": "85deb9b62bdfd57addaaa887b14f300c4c8579bd5bf30282df92dfae61b314f5",
+    "lod/evidence/S304-silhouettes.jpg": "7c11b9dc37b5f882c2e9ca2cf7c5e4918b6d178db06f73ed2e7ac96bc569a284",
+    "lod/evidence/S304-motion.json": "3ca80551599f93e81e7fd5e57dc47521c63ea3cb310d8d5d386785c753631b7f",
+    "lod/evidence/S304-switch.json": "3a3c061d473ebfdcbe984d44e96acfcd46e9e7f137c065ffe81e53ca01d90fe4"
+  }
+}
