@@ -1,0 +1,32 @@
+{
+  "id": "V107",
+  "close_sha256": "c693c8e4f464bb1428d18ab5cc4e55cd76095020ca6bfd78e97a849523f568f5",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "847ca8bc8e4211ebab879b7068e7df73410bec688658802bf96d56acd0a8fb27",
+      "triangles": 4973,
+      "bytes": 883712
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "f173fa9804210fbcd4e791bab4f3b69b16e252942b444cb11381d39f96f0ec7a",
+      "triangles": 859,
+      "bytes": 482044
+    }
+  },
+  "validation": "lod/evidence/V107-validation.json",
+  "silhouette": "lod/evidence/V107-silhouettes.json",
+  "render": "lod/evidence/V107-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V107-motion.json",
+  "switch_measurements": "lod/evidence/V107-switch.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone individually fitted adult Skeld Watch Foxfolk woman: plum fitted jacket, independently weighted cream pleats, orange hinge plates, white-tipped tapered brush, otherwise asymmetric working outfit and articulated retractable-stud boot geometry. 22 named BVH pairs with zero overlaps over 227 frames per tier; 65-frame banked support-plane test preserves both stored/extended contact counts. Exact 885 animation channels, 59 joints, five clips, zero invalid UV triangles and 16 switches. No live solver/weather, close-art, hardware performance or client acceptance.",
+  "evidence_sha256": {
+    "lod/evidence/V107-validation.json": "99e243843cd0824af4569278d9909cea817ff50c8e6d7f22a823975e2e655218",
+    "lod/evidence/V107-silhouettes.json": "23b7ec77730a86f5ff34f6552996b8f1bb34d1be185389e32c521c0c99c9c90a",
+    "lod/evidence/V107-silhouettes.jpg": "3f601fe51650e5ccdad1557e54fa7476746d2540705bd0ad0eec637e2412b70c",
+    "lod/evidence/V107-motion.json": "304c24fbca7c90d7e4356b5358ea2fafe414ee577a453fda9d2178398ff7565b",
+    "lod/evidence/V107-switch.json": "6fbbde4cde4f9e73a36ffc42721ece8709f276925bbefb7e01066b9bc2337164"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "V406",
+  "source_sha256": "34b6e1bc0eed7eab438b1ad17d1190964ca5328c9ed34b0614a1a58a3529e5f0",
+  "candidate_sha256": "9c3e8075e8209aabce149437fa1c4807a5f4229c89ad693f31f5fe219ec9c590",
+  "sections": {
+    "Joined legs and scaled ankles": {
+      "triangle_dyes": {
+        "ac8769": 214,
+        "b58764": 960,
+        "987254": 924
+      },
+      "source_triangles": 2098,
+      "source_vertices": 2511,
+      "groups": [
+        {
+          "slot": 0,
+          "name": "trouser yoke textile",
+          "family": "linen",
+          "dyes": [
+            "ac8769"
+          ],
+          "triangles": 214,
+          "vertices": 164
+        },
+        {
+          "slot": 1,
+          "name": "scaled tarsus",
+          "family": "scale",
+          "dyes": [
+            "b58764",
+            "987254"
+          ],
+          "triangles": 1884,
+          "vertices": 2347
+        }
+      ],
+      "compact_vertices": 2511,
+      "exact_corner_attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "provenance": "bird_women.lower(3): pants dye on the upper yoke, alternating scale/shade on all k=3 leg rows; anklets remain separate; no change to ankle silhouette."
+    }
+  },
+  "exact_triangle_partition": true,
+  "other_fields_unchanged": true,
+  "unchanged_original_bin_bytes": 1504876,
+  "animation_and_skin_data_unchanged": true,
+  "scope": "New independently bindable surfaces with original appearance/geometry. Model and atlas approval remain separate; no laboratory material identification.",
+  "intermediate_sha256": "275227a04a39d4d32249187e32d995890ca8432c379c098d90063870f5202cfa",
+  "preserved_torso_partition": "275227a04a39d4d32249187e32d995890ca8432c379c098d90063870f5202cfa"
+}
