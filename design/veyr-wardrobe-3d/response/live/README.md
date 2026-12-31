@@ -151,3 +151,17 @@ exact-hash resources, retain actual pose-matched whole-character visual
 proxies and lifecycle/negative-control evidence, and do not replace the
 approved close rigs. These are bounded CPU-skinned secondary response
 tests, not complete live or hardware approval.
+
+## 631 pear pocket and 632 foundry sash
+
+[631 Pear Picker](weather-631-fit.md) covers both hip ties and the three
+tail fans while the loaded apron opens. Initial tests found new named
+tie/apron and tail/waist contacts, so four local triangle patches were
+fitted. [632 Bell Founder](weather-632-fit.md) covers the distal sash end
+and three tail fans during mould bending while retaining the authored
+apron, side laces and wing fold. The final six 60 Hz traces contain
+876,147 sampled named-pair comparisons with no newly intersecting named
+pairs. Inherited attachment intersections remain. Actual Godot lifecycle
+checks, failed controls for 631, and matched central-action visual
+evidence accompany the independently fitted resources. No full live,
+shader, hardware or client approval.

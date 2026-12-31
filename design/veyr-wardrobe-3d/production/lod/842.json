@@ -1,0 +1,32 @@
+{
+  "id": "842",
+  "close_sha256": "7d321b7674aa0a6ceddd362211e9c85c58a1a26ba35991c468e35a55ab89ad74",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "b245dc3fc84ba4160431b9251e47f7fa40847f4a2373f513e2d8df109f927cb4",
+      "triangles": 4879,
+      "bytes": 748916
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "3d71bb1ee64306ea505ecdee4487c8534ff6e1b7db952ac93b72ee63ea0483bb",
+      "triangles": 893,
+      "bytes": 371980
+    }
+  },
+  "validation": "lod/evidence/842-validation.json",
+  "silhouette": "lod/evidence/842-silhouettes.json",
+  "render": "lod/evidence/842-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/842-motion.json",
+  "switch_measurements": "lod/evidence/842-switch.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone individually fitted adult Bearfolk Merefolk lock keeper. Asymmetric ochre shoulder mantle, crossover navy jacket, independent skirt vents and pale gussets, woven belt and articulated paws/boots; eight named contact groups across 227 integer frames per tier; lever grip trajectory, elbow-to-belt contact and tail-to-skirt distance. 29 projected silhouette comparisons, seven visual rows, 45 joints and 675 exact channels; Blender 5.3.1 and actual Godot 4.8 five clips and sixteen error-free distance switches. Continuous contact/live weather, close-art and device performance excluded.",
+  "evidence_sha256": {
+    "lod/evidence/842-validation.json": "98e9fbf3c8c8bff8e8f069f3eabc041c568370341847b6d03a29b31662e66f1d",
+    "lod/evidence/842-silhouettes.json": "71ff628cea3dba4215072f6b6734e22a1c90a39311c63b0b1fb8db44c26ffa1f",
+    "lod/evidence/842-silhouettes.jpg": "9fede9af343c5132b9fc98963440013afe854cfed392134762c2af154f90934b",
+    "lod/evidence/842-motion.json": "92109f8c07f0b59e09908aa21593ad761d06ebf92c6b32c70f49524e024fee53",
+    "lod/evidence/842-switch.json": "c54f960e2d0871d490a9804629818e81feb95e5e16f3316e27f7407e2ee041cf"
+  }
+}

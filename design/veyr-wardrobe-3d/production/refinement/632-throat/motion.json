@@ -1,0 +1,79 @@
+{
+  "source_sha256": "eb530e8e1c556b01cafd007acfb7ab70e689f0ac9b25e488370b9696660ea735",
+  "candidate_sha256": "c11f214e3dfe160ec17fd945b610cfd6497cd98c5405be84b502587de7f48cb6",
+  "exact_unchanged_sections_per_pose": 43,
+  "poses": {
+    "action_632_bend_mould": 65,
+    "idle-loop": 73,
+    "run-loop": 21,
+    "turn": 37,
+    "walk-loop": 31
+  },
+  "unchanged_section_pose_matches": 227,
+  "joint_matrix_max_abs_delta": 0.0,
+  "named_pair_pose_comparisons": 9761,
+  "equal_named_pair_counts": 9534,
+  "new_named_pair_poses": [],
+  "observed_contacts": {
+    "action_632_bend_mould / Bill": {
+      "source_frames": 65,
+      "candidate_frames": 65,
+      "source_peak": 23,
+      "candidate_peak": 23
+    },
+    "action_632_bend_mould / Throat and head": {
+      "source_frames": 65,
+      "candidate_frames": 65,
+      "source_peak": 216,
+      "candidate_peak": 215
+    },
+    "idle-loop / Bill": {
+      "source_frames": 73,
+      "candidate_frames": 73,
+      "source_peak": 23,
+      "candidate_peak": 23
+    },
+    "idle-loop / Throat and head": {
+      "source_frames": 73,
+      "candidate_frames": 73,
+      "source_peak": 216,
+      "candidate_peak": 215
+    },
+    "run-loop / Bill": {
+      "source_frames": 21,
+      "candidate_frames": 21,
+      "source_peak": 23,
+      "candidate_peak": 23
+    },
+    "run-loop / Throat and head": {
+      "source_frames": 21,
+      "candidate_frames": 21,
+      "source_peak": 216,
+      "candidate_peak": 215
+    },
+    "turn / Bill": {
+      "source_frames": 37,
+      "candidate_frames": 37,
+      "source_peak": 23,
+      "candidate_peak": 23
+    },
+    "turn / Throat and head": {
+      "source_frames": 37,
+      "candidate_frames": 37,
+      "source_peak": 216,
+      "candidate_peak": 215
+    },
+    "walk-loop / Bill": {
+      "source_frames": 31,
+      "candidate_frames": 31,
+      "source_peak": 23,
+      "candidate_peak": 23
+    },
+    "walk-loop / Throat and head": {
+      "source_frames": 31,
+      "candidate_frames": 31,
+      "source_peak": 216,
+      "candidate_peak": 215
+    }
+  }
+}

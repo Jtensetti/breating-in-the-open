@@ -99,6 +99,9 @@ Distance meshes are separate from the individual high-detail Blender studies and
 | [831](831.md) | 17,153 | 4,344 | 841 | [Acceptance](../production/lod/831.json) |
 | [832 · The Coppersmith](832.md) | 15,538 | 4,815 | 879 | [Acceptance](../production/lod/832.json) |
 | [833](833.md) | 17,930 | 4,952 | 877 | [Acceptance](../production/lod/833.json) |
+| [841](841.md) | 17,318 | 4,524 | 898 | [Acceptance](../production/lod/841.json) |
+| [842 · Lyrhaven Lock Keeper](842.md) | 15,604 | 4,879 | 893 | [Acceptance](../production/lod/842.json) |
+| [843](843.md) | 16,206 | 4,462 | 898 | [Acceptance](../production/lod/843.json) |
 | [V121 · Signal Light Operator](V121.md) | 16,993 | 4,606 | 883 | [Acceptance](../production/lod/V121.json) |
 
 The per-plate pages document the actual fitted geometry, authoring source, visually reviewed render, projection comparison, five imported animation clips, checksums and measured engine checks. The [standalone Godot preview](preview_lod.gd) implements hysteresis and animation-time continuity; the [nine-character preview reset regression](evidence/preview-reset-regression.json) checks clip selection and 16 switches per character. Headless checks do not establish rendered crowd performance. Live collision-aware secondary motion, physical response and mixed-crowd profiling remain separate gates.
