@@ -1,0 +1,1481 @@
+{
+  "id": "733",
+  "scenario": "still",
+  "sha256": "acb7990ad0bc26ba183364f9f7ead65d2b17312161174170a37ab9acbf8f7134",
+  "hz": 60,
+  "profile": {
+    "cloth": {
+      "absorbency": 0.7,
+      "char_affinity": 0.85,
+      "contact_cue": "cloth",
+      "corrosion_affinity": 0.0,
+      "damping": 0.56,
+      "dye_variation": 0.24,
+      "flexibility": 0.78,
+      "frost_affinity": 0.68,
+      "map": "weave",
+      "metallic": 0.0,
+      "normal_strength": 0.52,
+      "roughness": 0.84,
+      "tile_m": 0.08,
+      "water_film": 0.27
+    },
+    "garment": {
+      "absorbency": 0.88,
+      "char_affinity": 0.8,
+      "contact_cue": "cloth",
+      "corrosion_affinity": 0.0,
+      "damping": 0.75,
+      "dye_variation": 0.29,
+      "flexibility": 0.72,
+      "frost_affinity": 0.93,
+      "map": "wool",
+      "metallic": 0.0,
+      "normal_strength": 0.66,
+      "roughness": 0.89,
+      "tile_m": 0.075,
+      "water_film": 0.18
+    },
+    "tail_fur": {
+      "absorbency": 0.72,
+      "char_affinity": 0.77,
+      "contact_cue": "fur",
+      "corrosion_affinity": 0.0,
+      "damping": 0.62,
+      "dye_variation": 0.29,
+      "flexibility": 0.78,
+      "frost_affinity": 0.8,
+      "map": "fur",
+      "metallic": 0.0,
+      "normal_strength": 0.72,
+      "roughness": 0.88,
+      "tile_m": 0.075,
+      "water_film": 0.24
+    }
+  },
+  "poses": 809,
+  "clip_frames": {
+    "action_733_cross": 129,
+    "idle-loop": 145,
+    "run-loop": 41,
+    "turn": 73,
+    "walk-loop": 61,
+    "crossfade": 360
+  },
+  "flags": {
+    "0": 809
+  },
+  "backoffs": 0,
+  "unsafe_base": 0,
+  "moving_sections": {
+    "Left tufted ear": {
+      "peak_mm": 0.00023842585505917668,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.00023842585505917668
+      }
+    },
+    "Right tufted ear": {
+      "peak_mm": 0.00023934808268677443,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.00023934808268677443
+      }
+    },
+    "Blue striped apron": {
+      "peak_mm": 0.00018852324865292758,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.00018852324865292758
+      }
+    },
+    "Indigo sash": {
+      "peak_mm": 0.00013328004570212215,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.00013328004570212215
+      }
+    }
+  },
+  "pairs": {
+    "Left tufted ear / Right tufted ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left tufted ear / Blue striped apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left tufted ear / Indigo sash": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right tufted ear / Blue striped apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right tufted ear / Indigo sash": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Blue striped apron / Indigo sash": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_733_cross",
+            0,
+            0
+          ],
+          "triangle_pair_count": 168
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            1,
+            0
+          ],
+          "triangle_pair_count": 166
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            2,
+            0
+          ],
+          "triangle_pair_count": 166
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            3,
+            0
+          ],
+          "triangle_pair_count": 164
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left tufted ear / White-tipped brush": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left tufted ear / Amber eyes": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left tufted ear / Crown and nape": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_733_cross",
+            0,
+            0
+          ],
+          "triangle_pair_count": 198
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            1,
+            0
+          ],
+          "triangle_pair_count": 198
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            2,
+            0
+          ],
+          "triangle_pair_count": 198
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            3,
+            0
+          ],
+          "triangle_pair_count": 198
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left tufted ear / Fox cub": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_733_cross",
+            0,
+            0
+          ],
+          "triangle_pair_count": 144
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            1,
+            0
+          ],
+          "triangle_pair_count": 144
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            2,
+            0
+          ],
+          "triangle_pair_count": 144
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            3,
+            0
+          ],
+          "triangle_pair_count": 144
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left tufted ear / Left bell sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left tufted ear / Left breeches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left tufted ear / Left jacket facing and skirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left tufted ear / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left tufted ear / Left shirt sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left tufted ear / Left shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left tufted ear / Left wool sock": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left tufted ear / Neck and cheek ruff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left tufted ear / Right bell sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left tufted ear / Right breeches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left tufted ear / Right jacket facing and skirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left tufted ear / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left tufted ear / Right shirt sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left tufted ear / Right shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left tufted ear / Right wool sock": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left tufted ear / Ruffled linen shirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left tufted ear / Seat and waistband": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left tufted ear / Split back and cream binding": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right tufted ear / White-tipped brush": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right tufted ear / Amber eyes": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right tufted ear / Crown and nape": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_733_cross",
+            0,
+            0
+          ],
+          "triangle_pair_count": 199
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            1,
+            0
+          ],
+          "triangle_pair_count": 199
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            2,
+            0
+          ],
+          "triangle_pair_count": 199
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            3,
+            0
+          ],
+          "triangle_pair_count": 199
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right tufted ear / Fox cub": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_733_cross",
+            0,
+            0
+          ],
+          "triangle_pair_count": 150
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            1,
+            0
+          ],
+          "triangle_pair_count": 150
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            2,
+            0
+          ],
+          "triangle_pair_count": 150
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            3,
+            0
+          ],
+          "triangle_pair_count": 150
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right tufted ear / Left bell sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right tufted ear / Left breeches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right tufted ear / Left jacket facing and skirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right tufted ear / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right tufted ear / Left shirt sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right tufted ear / Left shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right tufted ear / Left wool sock": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right tufted ear / Neck and cheek ruff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right tufted ear / Right bell sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right tufted ear / Right breeches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right tufted ear / Right jacket facing and skirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right tufted ear / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right tufted ear / Right shirt sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right tufted ear / Right shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right tufted ear / Right wool sock": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right tufted ear / Ruffled linen shirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right tufted ear / Seat and waistband": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right tufted ear / Split back and cream binding": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Blue striped apron / White-tipped brush": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Blue striped apron / Amber eyes": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Blue striped apron / Crown and nape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Blue striped apron / Fox cub": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Blue striped apron / Left bell sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Blue striped apron / Left breeches": {
+      "authored": 72,
+      "candidate": 72,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_733_cross",
+            41,
+            0
+          ],
+          "triangle_pair_count": 100
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            42,
+            0
+          ],
+          "triangle_pair_count": 83
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            43,
+            0
+          ],
+          "triangle_pair_count": 147
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            44,
+            0
+          ],
+          "triangle_pair_count": 155
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Blue striped apron / Left jacket facing and skirt": {
+      "authored": 84,
+      "candidate": 84,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_733_cross",
+            37,
+            0
+          ],
+          "triangle_pair_count": 8
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            38,
+            0
+          ],
+          "triangle_pair_count": 18
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            39,
+            0
+          ],
+          "triangle_pair_count": 43
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            40,
+            0
+          ],
+          "triangle_pair_count": 49
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Blue striped apron / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Blue striped apron / Left shirt sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Blue striped apron / Left shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Blue striped apron / Left wool sock": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Blue striped apron / Neck and cheek ruff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Blue striped apron / Right bell sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Blue striped apron / Right breeches": {
+      "authored": 117,
+      "candidate": 117,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_733_cross",
+            27,
+            0
+          ],
+          "triangle_pair_count": 8
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            28,
+            0
+          ],
+          "triangle_pair_count": 8
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            29,
+            0
+          ],
+          "triangle_pair_count": 9
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            30,
+            0
+          ],
+          "triangle_pair_count": 11
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Blue striped apron / Right jacket facing and skirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Blue striped apron / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Blue striped apron / Right shirt sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Blue striped apron / Right shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Blue striped apron / Right wool sock": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Blue striped apron / Ruffled linen shirt": {
+      "authored": 44,
+      "candidate": 44,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_733_cross",
+            49,
+            0
+          ],
+          "triangle_pair_count": 4
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            50,
+            0
+          ],
+          "triangle_pair_count": 5
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            51,
+            0
+          ],
+          "triangle_pair_count": 8
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            52,
+            0
+          ],
+          "triangle_pair_count": 12
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Blue striped apron / Seat and waistband": {
+      "authored": 80,
+      "candidate": 80,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_733_cross",
+            39,
+            0
+          ],
+          "triangle_pair_count": 8
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            40,
+            0
+          ],
+          "triangle_pair_count": 8
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            41,
+            0
+          ],
+          "triangle_pair_count": 9
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            42,
+            0
+          ],
+          "triangle_pair_count": 11
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Blue striped apron / Split back and cream binding": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Indigo sash / White-tipped brush": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_733_cross",
+            0,
+            0
+          ],
+          "triangle_pair_count": 34
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            1,
+            0
+          ],
+          "triangle_pair_count": 34
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            2,
+            0
+          ],
+          "triangle_pair_count": 34
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            3,
+            0
+          ],
+          "triangle_pair_count": 34
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Indigo sash / Amber eyes": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Indigo sash / Crown and nape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Indigo sash / Fox cub": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Indigo sash / Left bell sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Indigo sash / Left breeches": {
+      "authored": 362,
+      "candidate": 362,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_733_cross",
+            18,
+            0
+          ],
+          "triangle_pair_count": 7
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            19,
+            0
+          ],
+          "triangle_pair_count": 9
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            20,
+            0
+          ],
+          "triangle_pair_count": 9
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            21,
+            0
+          ],
+          "triangle_pair_count": 11
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Indigo sash / Left jacket facing and skirt": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_733_cross",
+            0,
+            0
+          ],
+          "triangle_pair_count": 26
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            1,
+            0
+          ],
+          "triangle_pair_count": 26
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            2,
+            0
+          ],
+          "triangle_pair_count": 26
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            3,
+            0
+          ],
+          "triangle_pair_count": 26
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Indigo sash / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Indigo sash / Left shirt sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Indigo sash / Left shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Indigo sash / Left wool sock": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Indigo sash / Neck and cheek ruff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Indigo sash / Right bell sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Indigo sash / Right breeches": {
+      "authored": 392,
+      "candidate": 392,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_733_cross",
+            15,
+            0
+          ],
+          "triangle_pair_count": 8
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            16,
+            0
+          ],
+          "triangle_pair_count": 14
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            17,
+            0
+          ],
+          "triangle_pair_count": 16
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            18,
+            0
+          ],
+          "triangle_pair_count": 18
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Indigo sash / Right jacket facing and skirt": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_733_cross",
+            0,
+            0
+          ],
+          "triangle_pair_count": 34
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            1,
+            0
+          ],
+          "triangle_pair_count": 32
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            2,
+            0
+          ],
+          "triangle_pair_count": 28
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            3,
+            0
+          ],
+          "triangle_pair_count": 28
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Indigo sash / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Indigo sash / Right shirt sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Indigo sash / Right shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Indigo sash / Right wool sock": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Indigo sash / Ruffled linen shirt": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_733_cross",
+            0,
+            0
+          ],
+          "triangle_pair_count": 112
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            1,
+            0
+          ],
+          "triangle_pair_count": 112
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            2,
+            0
+          ],
+          "triangle_pair_count": 112
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            3,
+            0
+          ],
+          "triangle_pair_count": 112
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Indigo sash / Seat and waistband": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_733_cross",
+            0,
+            0
+          ],
+          "triangle_pair_count": 236
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            1,
+            0
+          ],
+          "triangle_pair_count": 236
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            2,
+            0
+          ],
+          "triangle_pair_count": 236
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            3,
+            0
+          ],
+          "triangle_pair_count": 234
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Indigo sash / Split back and cream binding": {
+      "authored": 117,
+      "candidate": 117,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_733_cross",
+            26,
+            0
+          ],
+          "triangle_pair_count": 8
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            27,
+            0
+          ],
+          "triangle_pair_count": 8
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            28,
+            0
+          ],
+          "triangle_pair_count": 8
+        },
+        {
+          "sample": [
+            "action_733_cross",
+            29,
+            0
+          ],
+          "triangle_pair_count": 8
+        }
+      ],
+      "introduced_samples": []
+    }
+  },
+  "local_patch": {
+    "action_733_cross": {
+      "baseline_hits": 6524,
+      "candidate_checks": 1768116,
+      "rejections": 0
+    },
+    "crossfade": {
+      "baseline_hits": 14225,
+      "candidate_checks": 3934875,
+      "rejections": 0
+    },
+    "idle-loop": {
+      "baseline_hits": 5053,
+      "candidate_checks": 1960287,
+      "rejections": 0
+    },
+    "run-loop": {
+      "baseline_hits": 4787,
+      "candidate_checks": 917553,
+      "rejections": 0
+    },
+    "turn": {
+      "baseline_hits": 3874,
+      "candidate_checks": 1259286,
+      "rejections": 0
+    },
+    "walk-loop": {
+      "baseline_hits": 3944,
+      "candidate_checks": 1136856,
+      "rejections": 0
+    }
+  },
+  "pair_pose_count": 76046
+}
