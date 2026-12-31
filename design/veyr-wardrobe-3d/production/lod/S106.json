@@ -1,0 +1,32 @@
+{
+  "id": "S106",
+  "close_sha256": "01f3c4bad652654507ec13b8903eeb46d5fce18a81f94beb58a5bf30fb00ccb3",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "f0a4cfbb415b706300c3f2a0d2087b8fdffb4b886da552069058a964c7e95cec",
+      "triangles": 4875,
+      "bytes": 795420
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "7cb76b84d94688ec094d899b8ae3383ab21c75931873e2aa2f75a1d5262def28",
+      "triangles": 886,
+      "bytes": 423860
+    }
+  },
+  "validation": "lod/evidence/S106-validation.json",
+  "silhouette": "lod/evidence/S106-silhouettes.json",
+  "render": "lod/evidence/S106-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/S106-motion.json",
+  "switch_measurements": "lod/evidence/S106-switch.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone individually fitted Skeld Watch adult female Birdfolk Alarm over Haldren. Individual pale dark-tipped wings and tail vanes, red paired hip cases, cyan shoulder beacons, rear Y, long bill and swept crown. Twenty-one named contact pairs over 227 integer frames per tier; exact 690 animation channels, 46 joints, five clips and sixteen switches. Actual overhead/rear beacon centroid rays; no photometry, continuous/live solver, weather, close-art, client or hardware performance acceptance.",
+  "evidence_sha256": {
+    "lod/evidence/S106-validation.json": "89343dcc42e56a1aed83b4921ed831cc6cf915b5b00d3734ff599bf5a86f59ca",
+    "lod/evidence/S106-silhouettes.json": "d7e3776624de21ccd4300c2b8b8b5ec429bba77b51468bc0527b2f51af45589e",
+    "lod/evidence/S106-silhouettes.jpg": "5edb4e66084d87790fa40ed435e40a1aec68d4378416dbdcc0cfbaadea69c17f",
+    "lod/evidence/S106-motion.json": "96faae4a531ed283294d705bbb74ca52581e77cdcc788edba35c19cefb866496",
+    "lod/evidence/S106-switch.json": "201f8309552fcfa0c0c700c1ad75ecf8c729908dc2875440ab65cef970ac0d37"
+  }
+}

@@ -1,0 +1,2630 @@
+{
+  "10m": {
+    "sha256": "5b2d30dbdd70117aa53dd58ba69ce1ed43845485ee76d471ea237b89ec72f926",
+    "triangles_by_section": {
+      "front case": 236,
+      "White tipped brush": 1154,
+      "side case": 236,
+      "working paw": 992,
+      "rear case": 236
+    },
+    "method": "exact named close sections",
+    "clips": {
+      "action_S107_cutback": {
+        "frames": 65,
+        "contact": {
+          "White tipped brush/rear case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/side case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/front case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00209,
+            17.29819
+          ],
+          "tail_tip_height_mm": [
+            180.39823,
+            348.15231
+          ],
+          "front_latch_flex_deg": [
+            0.0,
+            43.92787
+          ],
+          "hips_turn_deg": [
+            0.0,
+            135.00003
+          ],
+          "rear_case_clearance_mm": [
+            67.73138,
+            69.9855
+          ],
+          "tail_tip_lateral_mm": [
+            2.24387,
+            302.53366
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.0015716707366664195,
+            "tail_tip_lateral_mm": 208.5813581943512,
+            "tail_tip_height_mm": 193.74683499336243,
+            "rear_case_clearance_mm": 69.5820078253746,
+            "front_latch_flex_deg": 27.272918035104233,
+            "hips_turn_deg": 0.0
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.001745911390571564,
+            "tail_tip_lateral_mm": 194.4437325000763,
+            "tail_tip_height_mm": 193.797305226326,
+            "rear_case_clearance_mm": 69.37287747859955,
+            "front_latch_flex_deg": 27.680649592702732,
+            "hips_turn_deg": 0.0
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.0016286464870063355,
+            "tail_tip_lateral_mm": 180.0745576620102,
+            "tail_tip_height_mm": 199.03725385665894,
+            "rear_case_clearance_mm": 69.1857561469078,
+            "front_latch_flex_deg": 24.64067411955533,
+            "hips_turn_deg": 0.0
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.001220756985276239,
+            "tail_tip_lateral_mm": 165.22753238677979,
+            "tail_tip_height_mm": 206.8355679512024,
+            "rear_case_clearance_mm": 69.02136653661728,
+            "front_latch_flex_deg": 19.671026771906764,
+            "hips_turn_deg": 0.0
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.0008423439794569276,
+            "tail_tip_lateral_mm": 150.24003386497498,
+            "tail_tip_height_mm": 213.7807011604309,
+            "rear_case_clearance_mm": 68.88020783662796,
+            "front_latch_flex_deg": 13.580650395617589,
+            "hips_turn_deg": 0.0
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.0003550027258825139,
+            "tail_tip_lateral_mm": 135.26031374931335,
+            "tail_tip_height_mm": 216.8465256690979,
+            "rear_case_clearance_mm": 68.7623843550682,
+            "front_latch_flex_deg": 6.900288255238238,
+            "hips_turn_deg": 0.0
+          },
+          {
+            "frame": 6,
+            "floor_mm": 9.241954046501633e-05,
+            "tail_tip_lateral_mm": 120.43831497430801,
+            "tail_tip_height_mm": 214.43021297454834,
+            "rear_case_clearance_mm": 68.66780668497086,
+            "front_latch_flex_deg": 0.0,
+            "hips_turn_deg": 0.0
+          },
+          {
+            "frame": 7,
+            "floor_mm": 0.0003647721484867361,
+            "tail_tip_lateral_mm": 105.92395812273026,
+            "tail_tip_height_mm": 206.90369606018066,
+            "rear_case_clearance_mm": 68.59610974788666,
+            "front_latch_flex_deg": 0.0,
+            "hips_turn_deg": 0.0
+          },
+          {
+            "frame": 8,
+            "floor_mm": 1.0266635799780488,
+            "tail_tip_lateral_mm": 92.17023104429245,
+            "tail_tip_height_mm": 196.49124145507812,
+            "rear_case_clearance_mm": 68.54671239852905,
+            "front_latch_flex_deg": 0.0,
+            "hips_turn_deg": 0.0
+          },
+          {
+            "frame": 9,
+            "floor_mm": 16.9665589928627,
+            "tail_tip_lateral_mm": 78.71141284704208,
+            "tail_tip_height_mm": 186.55532598495483,
+            "rear_case_clearance_mm": 68.51891428232193,
+            "front_latch_flex_deg": 0.0,
+            "hips_turn_deg": 0.0
+          },
+          {
+            "frame": 10,
+            "floor_mm": 4.426639527082443,
+            "tail_tip_lateral_mm": 65.98930805921555,
+            "tail_tip_height_mm": 180.4482340812683,
+            "rear_case_clearance_mm": 68.51185858249664,
+            "front_latch_flex_deg": 5.523883474736078,
+            "hips_turn_deg": 0.0
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.0018083932218360133,
+            "tail_tip_lateral_mm": 54.132938385009766,
+            "tail_tip_height_mm": 180.39822578430176,
+            "rear_case_clearance_mm": 68.52453947067261,
+            "front_latch_flex_deg": 14.419748526663765,
+            "hips_turn_deg": 0.0
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.0020904658413201105,
+            "tail_tip_lateral_mm": 43.26187074184418,
+            "tail_tip_height_mm": 186.76608800888062,
+            "rear_case_clearance_mm": 68.55591386556625,
+            "front_latch_flex_deg": 22.9580092061985,
+            "hips_turn_deg": 0.06852804166478502
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.001760573468345683,
+            "tail_tip_lateral_mm": 33.8793583214283,
+            "tail_tip_height_mm": 197.92267680168152,
+            "rear_case_clearance_mm": 68.60484927892685,
+            "front_latch_flex_deg": 30.856069424638775,
+            "hips_turn_deg": 0.6477026234849308
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.0013017584024055395,
+            "tail_tip_lateral_mm": 25.287050753831863,
+            "tail_tip_height_mm": 210.82696318626404,
+            "rear_case_clearance_mm": 68.67030262947083,
+            "front_latch_flex_deg": 37.48678633503589,
+            "hips_turn_deg": 1.786572687921941
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.0008951810741564259,
+            "tail_tip_lateral_mm": 17.959052696824074,
+            "tail_tip_height_mm": 222.03999757766724,
+            "rear_case_clearance_mm": 68.75111907720566,
+            "front_latch_flex_deg": 42.027386812233644,
+            "hips_turn_deg": 3.4511142279246725
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.0004770517989527434,
+            "tail_tip_lateral_mm": 11.956359259784222,
+            "tail_tip_height_mm": 228.89363765716553,
+            "rear_case_clearance_mm": 68.84634494781494,
+            "front_latch_flex_deg": 43.90819209831796,
+            "hips_turn_deg": 5.607727888779393
+          },
+          {
+            "frame": 17,
+            "floor_mm": -6.752497938578017e-05,
+            "tail_tip_lateral_mm": 7.322564255446196,
+            "tail_tip_height_mm": 230.39624094963074,
+            "rear_case_clearance_mm": 68.95502656698227,
+            "front_latch_flex_deg": 43.12981008012497,
+            "hips_turn_deg": 8.223797062600058
+          },
+          {
+            "frame": 18,
+            "floor_mm": 0.00012156803563811991,
+            "tail_tip_lateral_mm": 4.08186623826623,
+            "tail_tip_height_mm": 227.57309675216675,
+            "rear_case_clearance_mm": 69.07637417316437,
+            "front_latch_flex_deg": 40.17365981111384,
+            "hips_turn_deg": 11.265676450978596
+          },
+          {
+            "frame": 19,
+            "floor_mm": 4.254561383277178,
+            "tail_tip_lateral_mm": 2.7031786739826202,
+            "tail_tip_height_mm": 223.11046719551086,
+            "rear_case_clearance_mm": 69.20981407165527,
+            "front_latch_flex_deg": 35.77385343837214,
+            "hips_turn_deg": 14.699873367546205
+          },
+          {
+            "frame": 20,
+            "floor_mm": 17.29818619787693,
+            "tail_tip_lateral_mm": 2.2438671439886093,
+            "tail_tip_height_mm": 220.47489881515503,
+            "rear_case_clearance_mm": 69.35478001832962,
+            "front_latch_flex_deg": 30.936173883224683,
+            "hips_turn_deg": 18.493039413680297
+          },
+          {
+            "frame": 21,
+            "floor_mm": 1.1121447896584868,
+            "tail_tip_lateral_mm": 3.1340280547738075,
+            "tail_tip_height_mm": 222.71257638931274,
+            "rear_case_clearance_mm": 69.51101869344711,
+            "front_latch_flex_deg": 27.550578885243592,
+            "hips_turn_deg": 22.611984992656485
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.0016671101548126899,
+            "tail_tip_lateral_mm": 5.323186982423067,
+            "tail_tip_height_mm": 231.4184308052063,
+            "rear_case_clearance_mm": 69.67829167842865,
+            "front_latch_flex_deg": 28.055254732826665,
+            "hips_turn_deg": 27.023197781312106
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.0017992898619922926,
+            "tail_tip_lateral_mm": 8.745195344090462,
+            "tail_tip_height_mm": 246.17862701416016,
+            "rear_case_clearance_mm": 69.85653936862946,
+            "front_latch_flex_deg": 25.918624711379522,
+            "hips_turn_deg": 31.69340963574732
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.0015114652569536702,
+            "tail_tip_lateral_mm": 13.32431472837925,
+            "tail_tip_height_mm": 264.6832764148712,
+            "rear_case_clearance_mm": 69.6963369846344,
+            "front_latch_flex_deg": 21.485879751365434,
+            "hips_turn_deg": 36.58914921393447
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.0009440678923056112,
+            "tail_tip_lateral_mm": 18.976159393787384,
+            "tail_tip_height_mm": 283.4658622741699,
+            "rear_case_clearance_mm": 69.478839635849,
+            "front_latch_flex_deg": 15.696908524091524,
+            "hips_turn_deg": 41.67714495687915
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.0004077013784353767,
+            "tail_tip_lateral_mm": 25.614695623517036,
+            "tail_tip_height_mm": 299.0299463272095,
+            "rear_case_clearance_mm": 69.26833838224411,
+            "front_latch_flex_deg": 9.172325923207238,
+            "hips_turn_deg": 46.923922107459106
+          },
+          {
+            "frame": 27,
+            "floor_mm": -3.478400856238295e-05,
+            "tail_tip_lateral_mm": 33.15620869398117,
+            "tail_tip_height_mm": 308.97045135498047,
+            "rear_case_clearance_mm": 69.06718760728836,
+            "front_latch_flex_deg": 2.2269328062375284,
+            "hips_turn_deg": 52.296214229321805
+          },
+          {
+            "frame": 28,
+            "floor_mm": 0.00044239126850698085,
+            "tail_tip_lateral_mm": 41.52398928999901,
+            "tail_tip_height_mm": 312.7279281616211,
+            "rear_case_clearance_mm": 68.87727230787277,
+            "front_latch_flex_deg": 0.0,
+            "hips_turn_deg": 57.76060803704754
+          },
+          {
+            "frame": 29,
+            "floor_mm": 0.00010841009157047665,
+            "tail_tip_lateral_mm": 50.652116537094116,
+            "tail_tip_height_mm": 311.7097020149231,
+            "rear_case_clearance_mm": 68.7001496553421,
+            "front_latch_flex_deg": 0.0,
+            "hips_turn_deg": 63.28368341502744
+          },
+          {
+            "frame": 30,
+            "floor_mm": 9.609880857169628,
+            "tail_tip_lateral_mm": 60.48677861690521,
+            "tail_tip_height_mm": 308.75012278556824,
+            "rear_case_clearance_mm": 68.53698939085007,
+            "front_latch_flex_deg": 0.0,
+            "hips_turn_deg": 68.83216709671979
+          },
+          {
+            "frame": 31,
+            "floor_mm": 9.864598512649536,
+            "tail_tip_lateral_mm": 70.9880068898201,
+            "tail_tip_height_mm": 307.0874214172363,
+            "rear_case_clearance_mm": 68.3884546160698,
+            "front_latch_flex_deg": 2.492309988041442,
+            "hips_turn_deg": 74.37262530613738
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.0015785910818522098,
+            "tail_tip_lateral_mm": 82.12639391422272,
+            "tail_tip_height_mm": 309.2104494571686,
+            "rear_case_clearance_mm": 68.25508177280426,
+            "front_latch_flex_deg": 11.488387575471556,
+            "hips_turn_deg": 79.87169256918467
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.001998002744585392,
+            "tail_tip_lateral_mm": 93.88084709644318,
+            "tail_tip_height_mm": 315.9659802913666,
+            "rear_case_clearance_mm": 68.13707947731018,
+            "front_latch_flex_deg": 20.16259548647258,
+            "hips_turn_deg": 85.2960717136579
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.0017652243968768744,
+            "tail_tip_lateral_mm": 106.23034089803696,
+            "tail_tip_height_mm": 326.2271583080292,
+            "rear_case_clearance_mm": 68.03453713655472,
+            "front_latch_flex_deg": 28.32603758247182,
+            "hips_turn_deg": 90.61226749186729
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.001437244009139249,
+            "tail_tip_lateral_mm": 119.1500797867775,
+            "tail_tip_height_mm": 337.2437655925751,
+            "rear_case_clearance_mm": 67.94731318950653,
+            "front_latch_flex_deg": 35.46846543529712,
+            "hips_turn_deg": 95.78697590141985
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.000980954609985929,
+            "tail_tip_lateral_mm": 132.60114192962646,
+            "tail_tip_height_mm": 345.5542027950287,
+            "rear_case_clearance_mm": 67.87523627281189,
+            "front_latch_flex_deg": 40.79167923287869,
+            "hips_turn_deg": 100.78685878897677
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.00046914217932680913,
+            "tail_tip_lateral_mm": 146.52450382709503,
+            "tail_tip_height_mm": 348.1523096561432,
+            "rear_case_clearance_mm": 67.81809031963348,
+            "front_latch_flex_deg": 43.589003698024925,
+            "hips_turn_deg": 105.57852335968586
+          },
+          {
+            "frame": 38,
+            "floor_mm": -1.6237251543316233e-05,
+            "tail_tip_lateral_mm": 160.83471477031708,
+            "tail_tip_height_mm": 343.5211181640625,
+            "rear_case_clearance_mm": 67.77545809745789,
+            "front_latch_flex_deg": 43.66201842025236,
+            "hips_turn_deg": 110.12857681869491
+          },
+          {
+            "frame": 39,
+            "floor_mm": 0.00017912694261212891,
+            "tail_tip_lateral_mm": 175.41466653347015,
+            "tail_tip_height_mm": 332.1751058101654,
+            "rear_case_clearance_mm": 67.74710863828659,
+            "front_latch_flex_deg": 41.35933625479845,
+            "hips_turn_deg": 114.40364003153009
+          },
+          {
+            "frame": 40,
+            "floor_mm": 1.0264525189995766,
+            "tail_tip_lateral_mm": 190.11619687080383,
+            "tail_tip_height_mm": 316.5380358695984,
+            "rear_case_clearance_mm": 67.73257255554199,
+            "front_latch_flex_deg": 37.34775783448028,
+            "hips_turn_deg": 118.37038850523088
+          },
+          {
+            "frame": 41,
+            "floor_mm": 16.96639321744442,
+            "tail_tip_lateral_mm": 204.2638063430786,
+            "tail_tip_height_mm": 300.18308758735657,
+            "rear_case_clearance_mm": 67.73138046264648,
+            "front_latch_flex_deg": 32.510904732222386,
+            "hips_turn_deg": 121.99544310532345
+          },
+          {
+            "frame": 42,
+            "floor_mm": 4.426850937306881,
+            "tail_tip_lateral_mm": 218.64667534828186,
+            "tail_tip_height_mm": 286.687970161438,
+            "rear_case_clearance_mm": 67.7431970834732,
+            "front_latch_flex_deg": 28.334355045333602,
+            "hips_turn_deg": 125.2454110369556
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.001661308260736405,
+            "tail_tip_lateral_mm": 232.54558444023132,
+            "tail_tip_height_mm": 278.5243093967438,
+            "rear_case_clearance_mm": 67.767433822155,
+            "front_latch_flex_deg": 27.97678268945239,
+            "hips_turn_deg": 128.08694731659932
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.0019484477888909169,
+            "tail_tip_lateral_mm": 245.7299381494522,
+            "tail_tip_height_mm": 276.269793510437,
+            "rear_case_clearance_mm": 67.8035318851471,
+            "front_latch_flex_deg": 26.94758417210548,
+            "hips_turn_deg": 130.4866659795916
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.001633241026866017,
+            "tail_tip_lateral_mm": 257.9726576805115,
+            "tail_tip_height_mm": 278.48881483078003,
+            "rear_case_clearance_mm": 67.85107403993607,
+            "front_latch_flex_deg": 23.152143672977775,
+            "hips_turn_deg": 132.41122204240443
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.0010893875241890782,
+            "tail_tip_lateral_mm": 269.06099915504456,
+            "tail_tip_height_mm": 282.27514028549194,
+            "rear_case_clearance_mm": 67.9093524813652,
+            "front_latch_flex_deg": 17.733701670440592,
+            "hips_turn_deg": 133.82718855923977
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.0007926790885903756,
+            "tail_tip_lateral_mm": 278.36906909942627,
+            "tail_tip_height_mm": 284.278929233551,
+            "rear_case_clearance_mm": 67.97794997692108,
+            "front_latch_flex_deg": 11.40159721546185,
+            "hips_turn_deg": 134.70123420694796
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.00031810952805244597,
+            "tail_tip_lateral_mm": 286.62094473838806,
+            "tail_tip_height_mm": 281.8583548069,
+            "rear_case_clearance_mm": 68.05627793073654,
+            "front_latch_flex_deg": 4.587421423958194,
+            "hips_turn_deg": 135.00002766237935
+          },
+          {
+            "frame": 49,
+            "floor_mm": 4.9907967536455544e-05,
+            "tail_tip_lateral_mm": 293.2562530040741,
+            "tail_tip_height_mm": 274.0328013896942,
+            "rear_case_clearance_mm": 68.14378499984741,
+            "front_latch_flex_deg": 0.0,
+            "hips_turn_deg": 135.00002766237935
+          },
+          {
+            "frame": 50,
+            "floor_mm": 0.00022078992856222612,
+            "tail_tip_lateral_mm": 298.19583892822266,
+            "tail_tip_height_mm": 261.7819309234619,
+            "rear_case_clearance_mm": 68.24006885290146,
+            "front_latch_flex_deg": 0.0,
+            "hips_turn_deg": 135.00002766237935
+          },
+          {
+            "frame": 51,
+            "floor_mm": 4.25468385219574,
+            "tail_tip_lateral_mm": 301.40015482902527,
+            "tail_tip_height_mm": 247.72986769676208,
+            "rear_case_clearance_mm": 68.34477931261063,
+            "front_latch_flex_deg": 0.0,
+            "hips_turn_deg": 135.00002766237935
+          },
+          {
+            "frame": 52,
+            "floor_mm": 17.29798875749111,
+            "tail_tip_lateral_mm": 302.5336563587189,
+            "tail_tip_height_mm": 235.2345585823059,
+            "rear_case_clearance_mm": 68.45757365226746,
+            "front_latch_flex_deg": 0.0,
+            "hips_turn_deg": 135.00002766237935
+          },
+          {
+            "frame": 53,
+            "floor_mm": 1.1119869304820895,
+            "tail_tip_lateral_mm": 302.29106545448303,
+            "tail_tip_height_mm": 227.27519273757935,
+            "rear_case_clearance_mm": 68.57819855213165,
+            "front_latch_flex_deg": 8.52243683877511,
+            "hips_turn_deg": 135.00002766237935
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.0019084277482761536,
+            "tail_tip_lateral_mm": 300.3842532634735,
+            "tail_tip_height_mm": 225.38718581199646,
+            "rear_case_clearance_mm": 68.70650500059128,
+            "front_latch_flex_deg": 17.313289866647967,
+            "hips_turn_deg": 135.00002766237935
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.0019250942386861425,
+            "tail_tip_lateral_mm": 296.8820035457611,
+            "tail_tip_height_mm": 229.13137078285217,
+            "rear_case_clearance_mm": 68.84238868951797,
+            "front_latch_flex_deg": 25.685421562547777,
+            "hips_turn_deg": 135.00002766237935
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.001593841943758889,
+            "tail_tip_lateral_mm": 291.65878891944885,
+            "tail_tip_height_mm": 236.2142652273178,
+            "rear_case_clearance_mm": 68.9857006072998,
+            "front_latch_flex_deg": 33.247325483249405,
+            "hips_turn_deg": 135.00002766237935
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.0011185607036168221,
+            "tail_tip_lateral_mm": 285.2203845977783,
+            "tail_tip_height_mm": 243.24023723602295,
+            "rear_case_clearance_mm": 69.13630664348602,
+            "front_latch_flex_deg": 39.270640500946456,
+            "hips_turn_deg": 135.00002766237935
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.0006222015258572355,
+            "tail_tip_lateral_mm": 277.4500548839569,
+            "tail_tip_height_mm": 246.84889614582062,
+            "rear_case_clearance_mm": 69.29406523704529,
+            "front_latch_flex_deg": 42.962238219027874,
+            "hips_turn_deg": 135.00002766237935
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.0002983468334605277,
+            "tail_tip_lateral_mm": 268.44534277915955,
+            "tail_tip_height_mm": 244.81850862503052,
+            "rear_case_clearance_mm": 69.4584771990776,
+            "front_latch_flex_deg": 43.927866458222184,
+            "hips_turn_deg": 135.00002766237935
+          },
+          {
+            "frame": 60,
+            "floor_mm": 0.0001692842204192857,
+            "tail_tip_lateral_mm": 258.30742716789246,
+            "tail_tip_height_mm": 236.81633174419403,
+            "rear_case_clearance_mm": 69.62913274765015,
+            "front_latch_flex_deg": 42.353828873425236,
+            "hips_turn_deg": 135.00002766237935
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.00011653222031782207,
+            "tail_tip_lateral_mm": 247.14043736457825,
+            "tail_tip_height_mm": 224.51063990592957,
+            "rear_case_clearance_mm": 69.80516016483307,
+            "front_latch_flex_deg": 38.82596786522195,
+            "hips_turn_deg": 135.00002766237935
+          },
+          {
+            "frame": 62,
+            "floor_mm": 9.60974209010601,
+            "tail_tip_lateral_mm": 235.05328595638275,
+            "tail_tip_height_mm": 211.01394295692444,
+            "rear_case_clearance_mm": 69.98550146818161,
+            "front_latch_flex_deg": 34.14497284963458,
+            "hips_turn_deg": 135.00002766237935
+          },
+          {
+            "frame": 63,
+            "floor_mm": 9.864806197583675,
+            "tail_tip_lateral_mm": 222.16014564037323,
+            "tail_tip_height_mm": 199.84272122383118,
+            "rear_case_clearance_mm": 69.81202214956284,
+            "front_latch_flex_deg": 29.506669931454375,
+            "hips_turn_deg": 135.00002766237935
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.001640206733100058,
+            "tail_tip_lateral_mm": 208.58134329319,
+            "tail_tip_height_mm": 193.74671578407288,
+            "rear_case_clearance_mm": 69.58203762769699,
+            "front_latch_flex_deg": 27.272918035104233,
+            "hips_turn_deg": 135.00002766237935
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "White tipped brush/rear case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/side case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/front case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00055,
+            -8e-05
+          ],
+          "tail_tip_height_mm": [
+            197.04898,
+            218.02476
+          ],
+          "front_latch_flex_deg": [
+            4.35561,
+            8.6024
+          ],
+          "hips_turn_deg": [
+            0.0,
+            0.0
+          ],
+          "rear_case_clearance_mm": [
+            69.23174,
+            69.94719
+          ],
+          "tail_tip_lateral_mm": [
+            -101.87548,
+            109.65485
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "White tipped brush/rear case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/side case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/front case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00202,
+            11.19678
+          ],
+          "tail_tip_height_mm": [
+            194.08426,
+            209.3567
+          ],
+          "front_latch_flex_deg": [
+            0.0,
+            43.90819
+          ],
+          "hips_turn_deg": [
+            0.0,
+            0.0
+          ],
+          "rear_case_clearance_mm": [
+            69.20733,
+            69.79774
+          ],
+          "tail_tip_lateral_mm": [
+            -101.11213,
+            108.88567
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "White tipped brush/rear case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/side case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/front case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00079,
+            -0.00019
+          ],
+          "tail_tip_height_mm": [
+            180.43649,
+            217.87429
+          ],
+          "front_latch_flex_deg": [
+            6.68797,
+            20.42645
+          ],
+          "hips_turn_deg": [
+            0.0,
+            90.00001
+          ],
+          "rear_case_clearance_mm": [
+            69.23433,
+            69.9472
+          ],
+          "tail_tip_lateral_mm": [
+            -101.87536,
+            109.6549
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "White tipped brush/rear case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/side case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/front case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00158,
+            -0.00039
+          ],
+          "tail_tip_height_mm": [
+            182.86012,
+            193.19496
+          ],
+          "front_latch_flex_deg": [
+            0.0,
+            31.92257
+          ],
+          "hips_turn_deg": [
+            0.0,
+            0.0
+          ],
+          "rear_case_clearance_mm": [
+            69.23276,
+            69.92183
+          ],
+          "tail_tip_lateral_mm": [
+            -101.40407,
+            109.17695
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; pouch and paw clearance during sharp turn and brush excursion; not a live solver"
+  },
+  "40m": {
+    "sha256": "4f75e38e0b6eabfc3c19556f65cb4f86bb789d1ecc5f9f3a60d14e77b4f1f8a1",
+    "triangles_by_section": {
+      "front case": 104,
+      "White tipped brush": 356,
+      "side case": 104,
+      "working paw": 210,
+      "rear case": 104
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_S107_cutback": {
+        "frames": 65,
+        "contact": {
+          "White tipped brush/rear case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/side case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/front case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00207,
+            17.29808
+          ],
+          "tail_tip_height_mm": [
+            180.41289,
+            348.19132
+          ],
+          "front_latch_flex_deg": [
+            0.0,
+            43.92777
+          ],
+          "hips_turn_deg": [
+            0.0,
+            135.00001
+          ],
+          "rear_case_clearance_mm": [
+            69.0832,
+            71.70504
+          ],
+          "tail_tip_lateral_mm": [
+            1.77858,
+            302.53363
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.0016069320736278314,
+            "tail_tip_lateral_mm": 208.7734192609787,
+            "tail_tip_height_mm": 193.75552237033844,
+            "rear_case_clearance_mm": 71.49582356214523,
+            "front_latch_flex_deg": 27.272889006800263,
+            "hips_turn_deg": 0.0
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.0019194303604308516,
+            "tail_tip_lateral_mm": 194.63643431663513,
+            "tail_tip_height_mm": 193.79927217960358,
+            "rear_case_clearance_mm": 71.4259073138237,
+            "front_latch_flex_deg": 27.680591536094784,
+            "hips_turn_deg": 0.0
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.0017989395928452723,
+            "tail_tip_lateral_mm": 180.074542760849,
+            "tail_tip_height_mm": 199.03743267059326,
+            "rear_case_clearance_mm": 71.22176885604858,
+            "front_latch_flex_deg": 24.64061094030551,
+            "hips_turn_deg": 0.0
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.0013763603874394903,
+            "tail_tip_lateral_mm": 165.2275174856186,
+            "tail_tip_height_mm": 206.83571696281433,
+            "rear_case_clearance_mm": 71.04218751192093,
+            "front_latch_flex_deg": 19.671026771906764,
+            "hips_turn_deg": 0.0
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.001017569275063579,
+            "tail_tip_lateral_mm": 150.2399891614914,
+            "tail_tip_height_mm": 213.78085017204285,
+            "rear_case_clearance_mm": 70.88776677846909,
+            "front_latch_flex_deg": 13.5804770795674,
+            "hips_turn_deg": 0.0
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.0004784858447237639,
+            "tail_tip_lateral_mm": 135.26028394699097,
+            "tail_tip_height_mm": 216.84658527374268,
+            "rear_case_clearance_mm": 70.75890153646469,
+            "front_latch_flex_deg": 6.900401380246366,
+            "hips_turn_deg": 0.0
+          },
+          {
+            "frame": 6,
+            "floor_mm": 1.7908377003550413e-06,
+            "tail_tip_lateral_mm": 120.43828517198563,
+            "tail_tip_height_mm": 214.43027257919312,
+            "rear_case_clearance_mm": 70.6557109951973,
+            "front_latch_flex_deg": 0.0,
+            "hips_turn_deg": 0.0
+          },
+          {
+            "frame": 7,
+            "floor_mm": 0.0002086044048610347,
+            "tail_tip_lateral_mm": 105.92394322156906,
+            "tail_tip_height_mm": 206.90378546714783,
+            "rear_case_clearance_mm": 70.57809084653854,
+            "front_latch_flex_deg": 0.0,
+            "hips_turn_deg": 0.0
+          },
+          {
+            "frame": 8,
+            "floor_mm": 1.0268245823681355,
+            "tail_tip_lateral_mm": 91.86522662639618,
+            "tail_tip_height_mm": 196.50200009346008,
+            "rear_case_clearance_mm": 70.52566856145859,
+            "front_latch_flex_deg": 0.0,
+            "hips_turn_deg": 0.0
+          },
+          {
+            "frame": 9,
+            "floor_mm": 16.966471448540688,
+            "tail_tip_lateral_mm": 78.40578258037567,
+            "tail_tip_height_mm": 186.57785654067993,
+            "rear_case_clearance_mm": 70.49795985221863,
+            "front_latch_flex_deg": 0.0,
+            "hips_turn_deg": 0.0
+          },
+          {
+            "frame": 10,
+            "floor_mm": 4.4265384785830975,
+            "tail_tip_lateral_mm": 66.38315320014954,
+            "tail_tip_height_mm": 180.47469854354858,
+            "rear_case_clearance_mm": 70.49427181482315,
+            "front_latch_flex_deg": 5.5237417483108,
+            "hips_turn_deg": 0.0
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.0019415231236052932,
+            "tail_tip_lateral_mm": 54.52761426568031,
+            "tail_tip_height_mm": 180.4128885269165,
+            "rear_case_clearance_mm": 70.51372528076172,
+            "front_latch_flex_deg": 14.419693885150405,
+            "hips_turn_deg": 0.0
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.0020663485429395223,
+            "tail_tip_lateral_mm": 43.65726560354233,
+            "tail_tip_height_mm": 186.76882982254028,
+            "rear_case_clearance_mm": 70.55522501468658,
+            "front_latch_flex_deg": 22.957940904306803,
+            "hips_turn_deg": 0.06852804166478502
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.00183012696197693,
+            "tail_tip_lateral_mm": 33.87928009033203,
+            "tail_tip_height_mm": 197.92261719703674,
+            "rear_case_clearance_mm": 70.61763852834702,
+            "front_latch_flex_deg": 30.85599087746332,
+            "hips_turn_deg": 0.6477026234849308
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.001268900291506725,
+            "tail_tip_lateral_mm": 25.28701350092888,
+            "tail_tip_height_mm": 210.8270823955536,
+            "rear_case_clearance_mm": 70.69965451955795,
+            "front_latch_flex_deg": 37.48670437276585,
+            "hips_turn_deg": 1.786572687921941
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.000994516540231416,
+            "tail_tip_lateral_mm": 17.95898750424385,
+            "tail_tip_height_mm": 222.040057182312,
+            "rear_case_clearance_mm": 70.7998275756836,
+            "front_latch_flex_deg": 42.027332170720285,
+            "hips_turn_deg": 3.4511142279246725
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.0005876413524674717,
+            "tail_tip_lateral_mm": 11.95631269365549,
+            "tail_tip_height_mm": 228.8937270641327,
+            "rear_case_clearance_mm": 70.9168091416359,
+            "front_latch_flex_deg": 43.90815794737211,
+            "hips_turn_deg": 5.607727888779393
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.00014897092626142694,
+            "tail_tip_lateral_mm": 7.322520948946476,
+            "tail_tip_height_mm": 230.39638996124268,
+            "rear_case_clearance_mm": 71.04907184839249,
+            "front_latch_flex_deg": 43.12971787257117,
+            "hips_turn_deg": 8.223797062600058
+          },
+          {
+            "frame": 18,
+            "floor_mm": 0.00018353279074290185,
+            "tail_tip_lateral_mm": 4.08179359510541,
+            "tail_tip_height_mm": 227.57309675216675,
+            "rear_case_clearance_mm": 71.19527459144592,
+            "front_latch_flex_deg": 40.173601754505896,
+            "hips_turn_deg": 11.265676450978596
+          },
+          {
+            "frame": 19,
+            "floor_mm": 4.254678264260292,
+            "tail_tip_lateral_mm": 2.2388300858438015,
+            "tail_tip_height_mm": 223.11994433403015,
+            "rear_case_clearance_mm": 71.35406136512756,
+            "front_latch_flex_deg": 35.77378855157503,
+            "hips_turn_deg": 14.699873367546205
+          },
+          {
+            "frame": 20,
+            "floor_mm": 17.298076301813126,
+            "tail_tip_lateral_mm": 1.7785814125090837,
+            "tail_tip_height_mm": 220.49403190612793,
+            "rear_case_clearance_mm": 71.52432203292847,
+            "front_latch_flex_deg": 30.936098751143813,
+            "hips_turn_deg": 18.493039413680297
+          },
+          {
+            "frame": 21,
+            "floor_mm": 1.1120192939415574,
+            "tail_tip_lateral_mm": 2.667790511623025,
+            "tail_tip_height_mm": 222.74112701416016,
+            "rear_case_clearance_mm": 71.70503586530685,
+            "front_latch_flex_deg": 27.550464479574995,
+            "hips_turn_deg": 22.611984992656485
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.0019349165540916147,
+            "tail_tip_lateral_mm": 4.855715669691563,
+            "tail_tip_height_mm": 231.45568370819092,
+            "rear_case_clearance_mm": 71.68321311473846,
+            "front_latch_flex_deg": 28.05516935546204,
+            "hips_turn_deg": 27.023197781312106
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.0019469741801003693,
+            "tail_tip_lateral_mm": 9.24784503877163,
+            "tail_tip_height_mm": 246.21525406837463,
+            "rear_case_clearance_mm": 71.613609790802,
+            "front_latch_flex_deg": 25.918532503825727,
+            "hips_turn_deg": 31.69340963574732
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.0015189871191978455,
+            "tail_tip_lateral_mm": 13.827919960021973,
+            "tail_tip_height_mm": 264.71537351608276,
+            "rear_case_clearance_mm": 71.55147939920425,
+            "front_latch_flex_deg": 21.48580632683186,
+            "hips_turn_deg": 36.58914921393447
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.001101443899642618,
+            "tail_tip_lateral_mm": 19.480690360069275,
+            "tail_tip_height_mm": 283.4939658641815,
+            "rear_case_clearance_mm": 71.498341858387,
+            "front_latch_flex_deg": 15.696809486348558,
+            "hips_turn_deg": 41.67712446631163
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.0005695276854567055,
+            "tail_tip_lateral_mm": 26.12021006643772,
+            "tail_tip_height_mm": 299.055278301239,
+            "rear_case_clearance_mm": 71.45538181066513,
+            "front_latch_flex_deg": 9.172240545842612,
+            "hips_turn_deg": 46.923922107459106
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.00020724942828564963,
+            "tail_tip_lateral_mm": 33.66273269057274,
+            "tail_tip_height_mm": 308.9938759803772,
+            "rear_case_clearance_mm": 71.39356434345245,
+            "front_latch_flex_deg": 2.2265812649386847,
+            "hips_turn_deg": 52.29620056894346
+          },
+          {
+            "frame": 28,
+            "floor_mm": 0.0002471746824994625,
+            "tail_tip_lateral_mm": 42.03149676322937,
+            "tail_tip_height_mm": 312.750905752182,
+            "rear_case_clearance_mm": 71.21927291154861,
+            "front_latch_flex_deg": 0.0,
+            "hips_turn_deg": 57.76058071629086
+          },
+          {
+            "frame": 29,
+            "floor_mm": 0.00041328269162477227,
+            "tail_tip_lateral_mm": 51.160458475351334,
+            "tail_tip_height_mm": 311.7331266403198,
+            "rear_case_clearance_mm": 71.05659693479538,
+            "front_latch_flex_deg": 0.0,
+            "hips_turn_deg": 63.28368341502744
+          },
+          {
+            "frame": 30,
+            "floor_mm": 9.60986316204071,
+            "tail_tip_lateral_mm": 60.9959252178669,
+            "tail_tip_height_mm": 308.77530574798584,
+            "rear_case_clearance_mm": 70.90609520673752,
+            "front_latch_flex_deg": 0.0,
+            "hips_turn_deg": 68.83216709671979
+          },
+          {
+            "frame": 31,
+            "floor_mm": 9.86459944397211,
+            "tail_tip_lateral_mm": 71.49789482355118,
+            "tail_tip_height_mm": 307.1150481700897,
+            "rear_case_clearance_mm": 70.76802104711533,
+            "front_latch_flex_deg": 2.492309988041442,
+            "hips_turn_deg": 74.37262530613738
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.001704705255178851,
+            "tail_tip_lateral_mm": 82.6367735862732,
+            "tail_tip_height_mm": 309.24201011657715,
+            "rear_case_clearance_mm": 70.64192742109299,
+            "front_latch_flex_deg": 11.488250971688156,
+            "hips_turn_deg": 79.87169256918467
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.0020268421394575853,
+            "tail_tip_lateral_mm": 94.39153969287872,
+            "tail_tip_height_mm": 316.0022795200348,
+            "rear_case_clearance_mm": 70.52773237228394,
+            "front_latch_flex_deg": 20.1624776657094,
+            "hips_turn_deg": 85.2960717136579
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.0018618270587467123,
+            "tail_tip_lateral_mm": 106.74116015434265,
+            "tail_tip_height_mm": 326.26911997795105,
+            "rear_case_clearance_mm": 70.42493671178818,
+            "front_latch_flex_deg": 28.32601026171514,
+            "hips_turn_deg": 90.61226749186729
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.0014786683095735498,
+            "tail_tip_lateral_mm": 119.66079473495483,
+            "tail_tip_height_mm": 337.2921347618103,
+            "rear_case_clearance_mm": 70.33306360244751,
+            "front_latch_flex_deg": 35.46837664283791,
+            "hips_turn_deg": 95.78697590141985
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.0011207115448996774,
+            "tail_tip_lateral_mm": 132.10579752922058,
+            "tail_tip_height_mm": 345.60146927833557,
+            "rear_case_clearance_mm": 70.25179266929626,
+            "front_latch_flex_deg": 40.79160068570324,
+            "hips_turn_deg": 100.78685878897677
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.0004913687803309585,
+            "tail_tip_lateral_mm": 146.0280418395996,
+            "tail_tip_height_mm": 348.1913208961487,
+            "rear_case_clearance_mm": 70.18085569143295,
+            "front_latch_flex_deg": 43.58893198103864,
+            "hips_turn_deg": 105.57852335968586
+          },
+          {
+            "frame": 38,
+            "floor_mm": -8.867478129559458e-05,
+            "tail_tip_lateral_mm": 160.3374481201172,
+            "tail_tip_height_mm": 343.55103969573975,
+            "rear_case_clearance_mm": 70.12007385492325,
+            "front_latch_flex_deg": 43.66194328817149,
+            "hips_turn_deg": 110.12857681869491
+          },
+          {
+            "frame": 39,
+            "floor_mm": 0.00015889477822383924,
+            "tail_tip_lateral_mm": 174.91720616817474,
+            "tail_tip_height_mm": 332.1952223777771,
+            "rear_case_clearance_mm": 70.01882791519165,
+            "front_latch_flex_deg": 41.35924063215007,
+            "hips_turn_deg": 114.40364003153009
+          },
+          {
+            "frame": 40,
+            "floor_mm": 1.0267090983688831,
+            "tail_tip_lateral_mm": 189.6190047264099,
+            "tail_tip_height_mm": 316.54760241508484,
+            "rear_case_clearance_mm": 69.79767233133316,
+            "front_latch_flex_deg": 37.34769636277775,
+            "hips_turn_deg": 118.37038850523088
+          },
+          {
+            "frame": 41,
+            "floor_mm": 16.96636714041233,
+            "tail_tip_lateral_mm": 204.2638659477234,
+            "tail_tip_height_mm": 300.182968378067,
+            "rear_case_clearance_mm": 69.60181146860123,
+            "front_latch_flex_deg": 32.51082960014152,
+            "hips_turn_deg": 121.99544310532345
+          },
+          {
+            "frame": 42,
+            "floor_mm": 4.426622297614813,
+            "tail_tip_lateral_mm": 218.64667534828186,
+            "tail_tip_height_mm": 286.6877615451813,
+            "rear_case_clearance_mm": 69.43375617265701,
+            "front_latch_flex_deg": 28.334300403820244,
+            "hips_turn_deg": 125.2454110369556
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.0017808215488912538,
+            "tail_tip_lateral_mm": 232.54559934139252,
+            "tail_tip_height_mm": 278.5241901874542,
+            "rear_case_clearance_mm": 69.29590553045273,
+            "front_latch_flex_deg": 27.976697312087765,
+            "hips_turn_deg": 128.086933656221
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.0019079959656664869,
+            "tail_tip_lateral_mm": 245.7299679517746,
+            "tail_tip_height_mm": 276.26970410346985,
+            "rear_case_clearance_mm": 69.1903680562973,
+            "front_latch_flex_deg": 26.947466351342296,
+            "hips_turn_deg": 130.4866659795916
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.0016442982087028213,
+            "tail_tip_lateral_mm": 257.9726576805115,
+            "tail_tip_height_mm": 278.4886360168457,
+            "rear_case_clearance_mm": 69.1189169883728,
+            "front_latch_flex_deg": 23.152075371086074,
+            "hips_turn_deg": 132.4112083820261
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.0011220861324545695,
+            "tail_tip_lateral_mm": 269.06096935272217,
+            "tail_tip_height_mm": 282.27484226226807,
+            "rear_case_clearance_mm": 69.08319890499115,
+            "front_latch_flex_deg": 17.73357018929907,
+            "hips_turn_deg": 133.82717489886144
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.0009886398402159102,
+            "tail_tip_lateral_mm": 278.80629897117615,
+            "tail_tip_height_mm": 284.2795252799988,
+            "rear_case_clearance_mm": 69.08414512872696,
+            "front_latch_flex_deg": 11.40152891357015,
+            "hips_turn_deg": 134.70122054656963
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.0004750031621369999,
+            "tail_tip_lateral_mm": 287.05281019210815,
+            "tail_tip_height_mm": 281.8756103515625,
+            "rear_case_clearance_mm": 69.12246346473694,
+            "front_latch_flex_deg": 4.587250669228943,
+            "hips_turn_deg": 135.000014002001
+          },
+          {
+            "frame": 49,
+            "floor_mm": -7.53110640516752e-05,
+            "tail_tip_lateral_mm": 293.6824858188629,
+            "tail_tip_height_mm": 274.06617999076843,
+            "rear_case_clearance_mm": 69.1983699798584,
+            "front_latch_flex_deg": 0.0,
+            "hips_turn_deg": 135.000014002001
+          },
+          {
+            "frame": 50,
+            "floor_mm": 0.00031133725997278816,
+            "tail_tip_lateral_mm": 297.85117506980896,
+            "tail_tip_height_mm": 261.8013024330139,
+            "rear_case_clearance_mm": 69.3117305636406,
+            "front_latch_flex_deg": 0.0,
+            "hips_turn_deg": 135.000014002001
+          },
+          {
+            "frame": 51,
+            "floor_mm": 4.254734609276056,
+            "tail_tip_lateral_mm": 301.0622560977936,
+            "tail_tip_height_mm": 247.73162603378296,
+            "rear_case_clearance_mm": 69.46191191673279,
+            "front_latch_flex_deg": 0.0,
+            "hips_turn_deg": 135.000014002001
+          },
+          {
+            "frame": 52,
+            "floor_mm": 17.297960817813873,
+            "tail_tip_lateral_mm": 302.5336265563965,
+            "tail_tip_height_mm": 235.23464798927307,
+            "rear_case_clearance_mm": 69.6481242775917,
+            "front_latch_flex_deg": 0.0,
+            "hips_turn_deg": 135.000014002001
+          },
+          {
+            "frame": 53,
+            "floor_mm": 1.111833960749209,
+            "tail_tip_lateral_mm": 302.29100584983826,
+            "tail_tip_height_mm": 227.2753119468689,
+            "rear_case_clearance_mm": 69.8690339922905,
+            "front_latch_flex_deg": 8.52243683877511,
+            "hips_turn_deg": 135.000014002001
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.002013521225308068,
+            "tail_tip_lateral_mm": 300.38419365882874,
+            "tail_tip_height_mm": 225.38751363754272,
+            "rear_case_clearance_mm": 70.12322545051575,
+            "front_latch_flex_deg": 17.313197659094172,
+            "hips_turn_deg": 135.000014002001
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.00193254413716204,
+            "tail_tip_lateral_mm": 296.88194394111633,
+            "tail_tip_height_mm": 229.1315644979477,
+            "rear_case_clearance_mm": 70.4089105129242,
+            "front_latch_flex_deg": 25.685360090845247,
+            "hips_turn_deg": 135.000014002001
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.001647150043027068,
+            "tail_tip_lateral_mm": 291.86466336250305,
+            "tail_tip_height_mm": 236.21682822704315,
+            "rear_case_clearance_mm": 70.7240104675293,
+            "front_latch_flex_deg": 33.247205954938934,
+            "hips_turn_deg": 135.000014002001
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.001218188231177919,
+            "tail_tip_lateral_mm": 285.4219079017639,
+            "tail_tip_height_mm": 243.25072765350342,
+            "rear_case_clearance_mm": 71.06614112854004,
+            "front_latch_flex_deg": 39.27055853867642,
+            "hips_turn_deg": 135.000014002001
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.0007413806315526017,
+            "tail_tip_lateral_mm": 277.6479721069336,
+            "tail_tip_height_mm": 246.8651980161667,
+            "rear_case_clearance_mm": 71.27047330141068,
+            "front_latch_flex_deg": 42.962180162419926,
+            "hips_turn_deg": 135.000014002001
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.0003504359256112366,
+            "tail_tip_lateral_mm": 268.6406075954437,
+            "tail_tip_height_mm": 244.83849108219147,
+            "rear_case_clearance_mm": 71.44176959991455,
+            "front_latch_flex_deg": 43.927774250668385,
+            "hips_turn_deg": 135.000014002001
+          },
+          {
+            "frame": 60,
+            "floor_mm": 0.00014401408066078147,
+            "tail_tip_lateral_mm": 258.50072503089905,
+            "tail_tip_height_mm": 236.83783411979675,
+            "rear_case_clearance_mm": 71.62048667669296,
+            "front_latch_flex_deg": 42.35375374134436,
+            "hips_turn_deg": 135.000014002001
+          },
+          {
+            "frame": 61,
+            "floor_mm": 0.00012099101809326385,
+            "tail_tip_lateral_mm": 247.3326027393341,
+            "tail_tip_height_mm": 224.53157603740692,
+            "rear_case_clearance_mm": 71.68818265199661,
+            "front_latch_flex_deg": 38.82590639351942,
+            "hips_turn_deg": 135.000014002001
+          },
+          {
+            "frame": 62,
+            "floor_mm": 9.609723463654518,
+            "tail_tip_lateral_mm": 235.2449744939804,
+            "tail_tip_height_mm": 211.03250980377197,
+            "rear_case_clearance_mm": 71.61202281713486,
+            "front_latch_flex_deg": 34.14490113264829,
+            "hips_turn_deg": 135.000014002001
+          },
+          {
+            "frame": 63,
+            "floor_mm": 9.86462738364935,
+            "tail_tip_lateral_mm": 222.35175967216492,
+            "tail_tip_height_mm": 199.85729455947876,
+            "rear_case_clearance_mm": 71.54788076877594,
+            "front_latch_flex_deg": 29.506615289941013,
+            "hips_turn_deg": 135.000014002001
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.0016250326098088408,
+            "tail_tip_lateral_mm": 208.7734043598175,
+            "tail_tip_height_mm": 193.75550746917725,
+            "rear_case_clearance_mm": 71.49587571620941,
+            "front_latch_flex_deg": 27.272889006800263,
+            "hips_turn_deg": 135.000014002001
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "White tipped brush/rear case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/side case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/front case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00076,
+            -0.00024
+          ],
+          "tail_tip_height_mm": [
+            197.05315,
+            218.03868
+          ],
+          "front_latch_flex_deg": [
+            4.35561,
+            8.60231
+          ],
+          "hips_turn_deg": [
+            0.0,
+            0.0
+          ],
+          "rear_case_clearance_mm": [
+            71.13368,
+            71.75819
+          ],
+          "tail_tip_lateral_mm": [
+            -101.87548,
+            109.65484
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "White tipped brush/rear case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/side case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/front case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00202,
+            11.19654
+          ],
+          "tail_tip_height_mm": [
+            194.08423,
+            209.35676
+          ],
+          "front_latch_flex_deg": [
+            0.0,
+            43.90816
+          ],
+          "hips_turn_deg": [
+            0.0,
+            0.0
+          ],
+          "rear_case_clearance_mm": [
+            71.24416,
+            71.71025
+          ],
+          "tail_tip_lateral_mm": [
+            -101.11217,
+            108.88568
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "White tipped brush/rear case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/side case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/front case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00089,
+            -0.00039
+          ],
+          "tail_tip_height_mm": [
+            180.44469,
+            217.88257
+          ],
+          "front_latch_flex_deg": [
+            6.68785,
+            20.42638
+          ],
+          "hips_turn_deg": [
+            0.0,
+            90.00001
+          ],
+          "rear_case_clearance_mm": [
+            71.13367,
+            71.73819
+          ],
+          "tail_tip_lateral_mm": [
+            -101.87554,
+            109.65486
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "White tipped brush/rear case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/side case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/front case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00172,
+            -0.00045
+          ],
+          "tail_tip_height_mm": [
+            182.86839,
+            193.19628
+          ],
+          "front_latch_flex_deg": [
+            0.0,
+            31.9225
+          ],
+          "hips_turn_deg": [
+            0.0,
+            0.0
+          ],
+          "rear_case_clearance_mm": [
+            71.13816,
+            71.75408
+          ],
+          "tail_tip_lateral_mm": [
+            -101.40409,
+            109.17693
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; pouch and paw clearance during sharp turn and brush excursion; not a live solver"
+  },
+  "120m": {
+    "sha256": "c66c332b4538acf0cf8ba5e2ec97d1a1379f4dff6cf532eebdc81375f592d4d7",
+    "triangles_by_section": {
+      "front case": 32,
+      "White tipped brush": 66,
+      "side case": 32,
+      "working paw": 22,
+      "rear case": 32
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_S107_cutback": {
+        "frames": 65,
+        "contact": {
+          "White tipped brush/rear case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/side case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/front case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00207,
+            17.29808
+          ],
+          "tail_tip_height_mm": [
+            180.45279,
+            348.78907
+          ],
+          "front_latch_flex_deg": [
+            0.0,
+            43.92777
+          ],
+          "hips_turn_deg": [
+            0.0,
+            135.00001
+          ],
+          "rear_case_clearance_mm": [
+            75.02828,
+            77.91723
+          ],
+          "tail_tip_lateral_mm": [
+            2.9065,
+            304.34215
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.0016069320736278314,
+            "tail_tip_lateral_mm": 210.6282263994217,
+            "tail_tip_height_mm": 193.8731074333191,
+            "rear_case_clearance_mm": 77.61915773153305,
+            "front_latch_flex_deg": 27.272889006800263,
+            "hips_turn_deg": 0.0
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.0019194303604308516,
+            "tail_tip_lateral_mm": 196.49124145507812,
+            "tail_tip_height_mm": 193.9118653535843,
+            "rear_case_clearance_mm": 77.3916095495224,
+            "front_latch_flex_deg": 27.680591536094784,
+            "hips_turn_deg": 0.0
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.0017989395928452723,
+            "tail_tip_lateral_mm": 181.92920088768005,
+            "tail_tip_height_mm": 199.14397597312927,
+            "rear_case_clearance_mm": 77.18583941459656,
+            "front_latch_flex_deg": 24.64061094030551,
+            "hips_turn_deg": 0.0
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.0013763603874394903,
+            "tail_tip_lateral_mm": 167.08192229270935,
+            "tail_tip_height_mm": 206.93516731262207,
+            "rear_case_clearance_mm": 77.00278609991074,
+            "front_latch_flex_deg": 19.671026771906764,
+            "hips_turn_deg": 0.0
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.001017569275063579,
+            "tail_tip_lateral_mm": 152.09408104419708,
+            "tail_tip_height_mm": 213.87207508087158,
+            "rear_case_clearance_mm": 76.84309780597687,
+            "front_latch_flex_deg": 13.5804770795674,
+            "hips_turn_deg": 0.0
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.0004784858447237639,
+            "tail_tip_lateral_mm": 137.114018201828,
+            "tail_tip_height_mm": 216.92848205566406,
+            "rear_case_clearance_mm": 76.70712471008301,
+            "front_latch_flex_deg": 6.900401380246366,
+            "hips_turn_deg": 0.0
+          },
+          {
+            "frame": 6,
+            "floor_mm": 1.7908377003550413e-06,
+            "tail_tip_lateral_mm": 122.29164689779282,
+            "tail_tip_height_mm": 214.50179815292358,
+            "rear_case_clearance_mm": 76.59488171339035,
+            "front_latch_flex_deg": 0.0,
+            "hips_turn_deg": 0.0
+          },
+          {
+            "frame": 7,
+            "floor_mm": 0.0002086044048610347,
+            "tail_tip_lateral_mm": 107.77690261602402,
+            "tail_tip_height_mm": 206.9638967514038,
+            "rear_case_clearance_mm": 76.50616019964218,
+            "front_latch_flex_deg": 0.0,
+            "hips_turn_deg": 0.0
+          },
+          {
+            "frame": 8,
+            "floor_mm": 1.0268415790051222,
+            "tail_tip_lateral_mm": 93.71773153543472,
+            "tail_tip_height_mm": 196.54986262321472,
+            "rear_case_clearance_mm": 76.4404684305191,
+            "front_latch_flex_deg": 0.0,
+            "hips_turn_deg": 0.0
+          },
+          {
+            "frame": 9,
+            "floor_mm": 16.966471448540688,
+            "tail_tip_lateral_mm": 80.25777339935303,
+            "tail_tip_height_mm": 186.6127848625183,
+            "rear_case_clearance_mm": 76.39726251363754,
+            "front_latch_flex_deg": 0.0,
+            "hips_turn_deg": 0.0
+          },
+          {
+            "frame": 10,
+            "floor_mm": 4.4265384785830975,
+            "tail_tip_lateral_mm": 67.53464788198471,
+            "tail_tip_height_mm": 180.5044710636139,
+            "rear_case_clearance_mm": 76.37577503919601,
+            "front_latch_flex_deg": 5.5237417483108,
+            "hips_turn_deg": 0.0
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.0019415231236052932,
+            "tail_tip_lateral_mm": 55.67729100584984,
+            "tail_tip_height_mm": 180.45279383659363,
+            "rear_case_clearance_mm": 76.3750821352005,
+            "front_latch_flex_deg": 14.419693885150405,
+            "hips_turn_deg": 0.0
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.0020663485429395223,
+            "tail_tip_lateral_mm": 44.80527713894844,
+            "tail_tip_height_mm": 186.81910634040833,
+            "rear_case_clearance_mm": 76.39429718255997,
+            "front_latch_flex_deg": 22.957940904306803,
+            "hips_turn_deg": 0.06852804166478502
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.00183012696197693,
+            "tail_tip_lateral_mm": 35.02571955323219,
+            "tail_tip_height_mm": 197.9837715625763,
+            "rear_case_clearance_mm": 76.43254101276398,
+            "front_latch_flex_deg": 30.85599087746332,
+            "hips_turn_deg": 0.6477026234849308
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.001268900291506725,
+            "tail_tip_lateral_mm": 26.431860402226448,
+            "tail_tip_height_mm": 210.8999490737915,
+            "rear_case_clearance_mm": 76.4889046549797,
+            "front_latch_flex_deg": 37.48670437276585,
+            "hips_turn_deg": 1.786572687921941
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.000994516540231416,
+            "tail_tip_lateral_mm": 19.102120772004128,
+            "tail_tip_height_mm": 222.1257984638214,
+            "rear_case_clearance_mm": 76.56256854534149,
+            "front_latch_flex_deg": 42.027332170720285,
+            "hips_turn_deg": 3.4511142279246725
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.0005876413524674717,
+            "tail_tip_lateral_mm": 13.097469694912434,
+            "tail_tip_height_mm": 228.99389266967773,
+            "rear_case_clearance_mm": 76.65292173624039,
+            "front_latch_flex_deg": 43.90815794737211,
+            "hips_turn_deg": 5.607727888779393
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.00014897092626142694,
+            "tail_tip_lateral_mm": 8.461319841444492,
+            "tail_tip_height_mm": 230.5128276348114,
+            "rear_case_clearance_mm": 76.75935328006744,
+            "front_latch_flex_deg": 43.12971787257117,
+            "hips_turn_deg": 8.223797062600058
+          },
+          {
+            "frame": 18,
+            "floor_mm": 0.00019167848108736507,
+            "tail_tip_lateral_mm": 5.2177091129124165,
+            "tail_tip_height_mm": 227.70795226097107,
+            "rear_case_clearance_mm": 76.88146829605103,
+            "front_latch_flex_deg": 40.173601754505896,
+            "hips_turn_deg": 11.265676450978596
+          },
+          {
+            "frame": 19,
+            "floor_mm": 4.254692699760199,
+            "tail_tip_lateral_mm": 3.371161874383688,
+            "tail_tip_height_mm": 223.2755720615387,
+            "rear_case_clearance_mm": 77.01905816793442,
+            "front_latch_flex_deg": 35.77378855157503,
+            "hips_turn_deg": 14.699873367546205
+          },
+          {
+            "frame": 20,
+            "floor_mm": 17.298080027103424,
+            "tail_tip_lateral_mm": 2.9064950067549944,
+            "tail_tip_height_mm": 220.6728756427765,
+            "rear_case_clearance_mm": 77.1719291806221,
+            "front_latch_flex_deg": 30.936098751143813,
+            "hips_turn_deg": 18.493039413680297
+          },
+          {
+            "frame": 21,
+            "floor_mm": 1.1120192939415574,
+            "tail_tip_lateral_mm": 3.790280083194375,
+            "tail_tip_height_mm": 222.94577956199646,
+            "rear_case_clearance_mm": 77.34013348817825,
+            "front_latch_flex_deg": 27.550464479574995,
+            "hips_turn_deg": 22.611984992656485
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.0019349165540916147,
+            "tail_tip_lateral_mm": 5.971559323370457,
+            "tail_tip_height_mm": 231.68861865997314,
+            "rear_case_clearance_mm": 77.52358913421631,
+            "front_latch_flex_deg": 28.05516935546204,
+            "hips_turn_deg": 27.023197781312106
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.0019469741801003693,
+            "tail_tip_lateral_mm": 9.384429082274437,
+            "tail_tip_height_mm": 246.48752808570862,
+            "rear_case_clearance_mm": 77.72236317396164,
+            "front_latch_flex_deg": 25.918532503825727,
+            "hips_turn_deg": 31.69340963574732
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.0015189871191978455,
+            "tail_tip_lateral_mm": 13.95261287689209,
+            "tail_tip_height_mm": 265.03223180770874,
+            "rear_case_clearance_mm": 77.6141881942749,
+            "front_latch_flex_deg": 21.48580632683186,
+            "hips_turn_deg": 36.58914921393447
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.001101443899642618,
+            "tail_tip_lateral_mm": 19.59170401096344,
+            "tail_tip_height_mm": 283.85505080223083,
+            "rear_case_clearance_mm": 77.3499459028244,
+            "front_latch_flex_deg": 15.696809486348558,
+            "hips_turn_deg": 41.67712446631163
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.0005695276854567055,
+            "tail_tip_lateral_mm": 26.215696707367897,
+            "tail_tip_height_mm": 299.4595468044281,
+            "rear_case_clearance_mm": 77.0893320441246,
+            "front_latch_flex_deg": 9.172240545842612,
+            "hips_turn_deg": 46.923922107459106
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.00020724942828564963,
+            "tail_tip_lateral_mm": 33.74090418219566,
+            "tail_tip_height_mm": 309.43936109542847,
+            "rear_case_clearance_mm": 76.83541625738144,
+            "front_latch_flex_deg": 2.2265812649386847,
+            "hips_turn_deg": 52.29620056894346
+          },
+          {
+            "frame": 28,
+            "floor_mm": 0.0002471746824994625,
+            "tail_tip_lateral_mm": 42.09071397781372,
+            "tail_tip_height_mm": 313.2347762584686,
+            "rear_case_clearance_mm": 76.59097015857697,
+            "front_latch_flex_deg": 0.0,
+            "hips_turn_deg": 57.76058071629086
+          },
+          {
+            "frame": 29,
+            "floor_mm": 0.00043636413238345995,
+            "tail_tip_lateral_mm": 51.199231296777725,
+            "tail_tip_height_mm": 312.2516870498657,
+            "rear_case_clearance_mm": 76.35851204395294,
+            "front_latch_flex_deg": 0.0,
+            "hips_turn_deg": 63.28368341502744
+          },
+          {
+            "frame": 30,
+            "floor_mm": 9.609865956008434,
+            "tail_tip_lateral_mm": 61.01309135556221,
+            "tail_tip_height_mm": 309.32390689849854,
+            "rear_case_clearance_mm": 76.14031434059143,
+            "front_latch_flex_deg": 0.0,
+            "hips_turn_deg": 68.83216709671979
+          },
+          {
+            "frame": 31,
+            "floor_mm": 9.86459944397211,
+            "tail_tip_lateral_mm": 71.49270921945572,
+            "tail_tip_height_mm": 307.68829584121704,
+            "rear_case_clearance_mm": 75.938381254673,
+            "front_latch_flex_deg": 2.492309988041442,
+            "hips_turn_deg": 74.37262530613738
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.001704705255178851,
+            "tail_tip_lateral_mm": 82.60908722877502,
+            "tail_tip_height_mm": 309.83370542526245,
+            "rear_case_clearance_mm": 75.75424015522003,
+            "front_latch_flex_deg": 11.488250971688156,
+            "hips_turn_deg": 79.87169256918467
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.0020268421394575853,
+            "tail_tip_lateral_mm": 94.3417102098465,
+            "tail_tip_height_mm": 316.6055977344513,
+            "rear_case_clearance_mm": 75.58934390544891,
+            "front_latch_flex_deg": 20.1624776657094,
+            "hips_turn_deg": 85.2960717136579
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.0018618270587467123,
+            "tail_tip_lateral_mm": 106.67017102241516,
+            "tail_tip_height_mm": 326.87684893608093,
+            "rear_case_clearance_mm": 75.44474303722382,
+            "front_latch_flex_deg": 28.32601026171514,
+            "hips_turn_deg": 90.61226749186729
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.0014786683095735498,
+            "tail_tip_lateral_mm": 119.57037448883057,
+            "tail_tip_height_mm": 337.89652585983276,
+            "rear_case_clearance_mm": 75.32122731208801,
+            "front_latch_flex_deg": 35.46837664283791,
+            "hips_turn_deg": 95.78697590141985
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.0011207115448996774,
+            "tail_tip_lateral_mm": 133.00399482250214,
+            "tail_tip_height_mm": 346.20270133018494,
+            "rear_case_clearance_mm": 75.21934807300568,
+            "front_latch_flex_deg": 40.79160068570324,
+            "hips_turn_deg": 100.78685878897677
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.0004913687803309585,
+            "tail_tip_lateral_mm": 146.91269397735596,
+            "tail_tip_height_mm": 348.7890660762787,
+            "rear_case_clearance_mm": 75.13929158449173,
+            "front_latch_flex_deg": 43.58893198103864,
+            "hips_turn_deg": 105.57852335968586
+          },
+          {
+            "frame": 38,
+            "floor_mm": -8.867478129559458e-05,
+            "tail_tip_lateral_mm": 161.2115204334259,
+            "tail_tip_height_mm": 344.1386818885803,
+            "rear_case_clearance_mm": 75.08104294538498,
+            "front_latch_flex_deg": 43.66194328817149,
+            "hips_turn_deg": 110.12857681869491
+          },
+          {
+            "frame": 39,
+            "floor_mm": 0.00015889477822383924,
+            "tail_tip_lateral_mm": 175.7841408252716,
+            "tail_tip_height_mm": 332.76620507240295,
+            "rear_case_clearance_mm": 75.04419982433319,
+            "front_latch_flex_deg": 41.35924063215007,
+            "hips_turn_deg": 114.40364003153009
+          },
+          {
+            "frame": 40,
+            "floor_mm": 1.0267301695421338,
+            "tail_tip_lateral_mm": 190.48263132572174,
+            "tail_tip_height_mm": 317.09563732147217,
+            "rear_case_clearance_mm": 75.02827793359756,
+            "front_latch_flex_deg": 37.34769636277775,
+            "hips_turn_deg": 118.37038850523088
+          },
+          {
+            "frame": 41,
+            "floor_mm": 16.96636714041233,
+            "tail_tip_lateral_mm": 205.1282674074173,
+            "tail_tip_height_mm": 300.70212483406067,
+            "rear_case_clearance_mm": 75.03243535757065,
+            "front_latch_flex_deg": 32.51082960014152,
+            "hips_turn_deg": 121.99544310532345
+          },
+          {
+            "frame": 42,
+            "floor_mm": 4.426622297614813,
+            "tail_tip_lateral_mm": 219.51617300510406,
+            "tail_tip_height_mm": 287.1727645397186,
+            "rear_case_clearance_mm": 75.0555545091629,
+            "front_latch_flex_deg": 28.334300403820244,
+            "hips_turn_deg": 125.2454110369556
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.0017808215488912538,
+            "tail_tip_lateral_mm": 233.42424631118774,
+            "tail_tip_height_mm": 278.9705693721771,
+            "rear_case_clearance_mm": 75.09659230709076,
+            "front_latch_flex_deg": 27.976697312087765,
+            "hips_turn_deg": 128.086933656221
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.0019079959656664869,
+            "tail_tip_lateral_mm": 246.62157893180847,
+            "tail_tip_height_mm": 276.6737639904022,
+            "rear_case_clearance_mm": 75.15422254800797,
+            "front_latch_flex_deg": 26.947466351342296,
+            "hips_turn_deg": 130.4866659795916
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.0016442982087028213,
+            "tail_tip_lateral_mm": 258.8808238506317,
+            "tail_tip_height_mm": 278.8478136062622,
+            "rear_case_clearance_mm": 75.22696256637573,
+            "front_latch_flex_deg": 23.152075371086074,
+            "hips_turn_deg": 132.4112083820261
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.0011220861324545695,
+            "tail_tip_lateral_mm": 269.98868584632874,
+            "tail_tip_height_mm": 282.58752822875977,
+            "rear_case_clearance_mm": 75.31368732452393,
+            "front_latch_flex_deg": 17.73357018929907,
+            "hips_turn_deg": 133.82717489886144
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.0009886398402159102,
+            "tail_tip_lateral_mm": 279.75594997406006,
+            "tail_tip_height_mm": 284.5451831817627,
+            "rear_case_clearance_mm": 75.41293650865555,
+            "front_latch_flex_deg": 11.40152891357015,
+            "hips_turn_deg": 134.70122054656963
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.0004750031621369999,
+            "tail_tip_lateral_mm": 288.02597522735596,
+            "tail_tip_height_mm": 282.0948362350464,
+            "rear_case_clearance_mm": 75.52352547645569,
+            "front_latch_flex_deg": 4.587250669228943,
+            "hips_turn_deg": 135.000014002001
+          },
+          {
+            "frame": 49,
+            "floor_mm": -7.53110640516752e-05,
+            "tail_tip_lateral_mm": 294.68005895614624,
+            "tail_tip_height_mm": 274.2404043674469,
+            "rear_case_clearance_mm": 75.64439624547958,
+            "front_latch_flex_deg": 0.0,
+            "hips_turn_deg": 135.000014002001
+          },
+          {
+            "frame": 50,
+            "floor_mm": 0.0003207120471415692,
+            "tail_tip_lateral_mm": 299.6383607387543,
+            "tail_tip_height_mm": 261.96277141571045,
+            "rear_case_clearance_mm": 75.774647295475,
+            "front_latch_flex_deg": 0.0,
+            "hips_turn_deg": 135.000014002001
+          },
+          {
+            "frame": 51,
+            "floor_mm": 4.254752770066261,
+            "tail_tip_lateral_mm": 302.8605580329895,
+            "tail_tip_height_mm": 247.88570404052734,
+            "rear_case_clearance_mm": 75.91354101896286,
+            "front_latch_flex_deg": 0.0,
+            "hips_turn_deg": 135.000014002001
+          },
+          {
+            "frame": 52,
+            "floor_mm": 17.297960817813873,
+            "tail_tip_lateral_mm": 304.3421506881714,
+            "tail_tip_height_mm": 235.38267612457275,
+            "rear_case_clearance_mm": 76.06052607297897,
+            "front_latch_flex_deg": 0.0,
+            "hips_turn_deg": 135.000014002001
+          },
+          {
+            "frame": 53,
+            "floor_mm": 1.111833960749209,
+            "tail_tip_lateral_mm": 304.10876870155334,
+            "tail_tip_height_mm": 227.41857171058655,
+            "rear_case_clearance_mm": 76.21520012617111,
+            "front_latch_flex_deg": 8.52243683877511,
+            "hips_turn_deg": 135.000014002001
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.002013521225308068,
+            "tail_tip_lateral_mm": 302.2099435329437,
+            "tail_tip_height_mm": 225.52719712257385,
+            "rear_case_clearance_mm": 76.37736201286316,
+            "front_latch_flex_deg": 17.313197659094172,
+            "hips_turn_deg": 135.000014002001
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.00193254413716204,
+            "tail_tip_lateral_mm": 298.7145185470581,
+            "tail_tip_height_mm": 229.26858067512512,
+            "rear_case_clearance_mm": 76.54685527086258,
+            "front_latch_flex_deg": 25.685360090845247,
+            "hips_turn_deg": 135.000014002001
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.001647150043027068,
+            "tail_tip_lateral_mm": 293.70298981666565,
+            "tail_tip_height_mm": 236.351877450943,
+            "rear_case_clearance_mm": 76.72357559204102,
+            "front_latch_flex_deg": 33.247205954938934,
+            "hips_turn_deg": 135.000014002001
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.001218188231177919,
+            "tail_tip_lateral_mm": 287.2649133205414,
+            "tail_tip_height_mm": 243.38428676128387,
+            "rear_case_clearance_mm": 76.90732926130295,
+            "front_latch_flex_deg": 39.27055853867642,
+            "hips_turn_deg": 135.000014002001
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.0007413806315526017,
+            "tail_tip_lateral_mm": 279.49464321136475,
+            "tail_tip_height_mm": 246.99744582176208,
+            "rear_case_clearance_mm": 77.09802687168121,
+            "front_latch_flex_deg": 42.962180162419926,
+            "hips_turn_deg": 135.000014002001
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.0003504359256112366,
+            "tail_tip_lateral_mm": 270.4901397228241,
+            "tail_tip_height_mm": 244.9694275856018,
+            "rear_case_clearance_mm": 77.2951990365982,
+            "front_latch_flex_deg": 43.927774250668385,
+            "hips_turn_deg": 135.000014002001
+          },
+          {
+            "frame": 60,
+            "floor_mm": 0.00014401408066078147,
+            "tail_tip_lateral_mm": 260.35237312316895,
+            "tail_tip_height_mm": 236.96722090244293,
+            "rear_case_clearance_mm": 77.49810814857483,
+            "front_latch_flex_deg": 42.35375374134436,
+            "hips_turn_deg": 135.000014002001
+          },
+          {
+            "frame": 61,
+            "floor_mm": 0.00014485479482573282,
+            "tail_tip_lateral_mm": 249.185711145401,
+            "tail_tip_height_mm": 224.6590256690979,
+            "rear_case_clearance_mm": 77.70590484142303,
+            "front_latch_flex_deg": 38.82590639351942,
+            "hips_turn_deg": 135.000014002001
+          },
+          {
+            "frame": 62,
+            "floor_mm": 9.609723463654518,
+            "tail_tip_lateral_mm": 237.09900677204132,
+            "tail_tip_height_mm": 211.15742623806,
+            "rear_case_clearance_mm": 77.91723310947418,
+            "front_latch_flex_deg": 34.14490113264829,
+            "hips_turn_deg": 135.000014002001
+          },
+          {
+            "frame": 63,
+            "floor_mm": 9.86462738364935,
+            "tail_tip_lateral_mm": 224.2063581943512,
+            "tail_tip_height_mm": 199.97897744178772,
+            "rear_case_clearance_mm": 77.86713540554047,
+            "front_latch_flex_deg": 29.506615289941013,
+            "hips_turn_deg": 135.000014002001
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.0016250326098088408,
+            "tail_tip_lateral_mm": 210.6282263994217,
+            "tail_tip_height_mm": 193.8731074333191,
+            "rear_case_clearance_mm": 77.61918008327484,
+            "front_latch_flex_deg": 27.272889006800263,
+            "hips_turn_deg": 135.000014002001
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "White tipped brush/rear case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/side case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/front case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00076,
+            -0.00024
+          ],
+          "tail_tip_height_mm": [
+            196.51344,
+            217.68844
+          ],
+          "front_latch_flex_deg": [
+            4.35561,
+            8.60231
+          ],
+          "hips_turn_deg": [
+            0.0,
+            0.0
+          ],
+          "rear_case_clearance_mm": [
+            77.21335,
+            77.93348
+          ],
+          "tail_tip_lateral_mm": [
+            -103.688,
+            111.46735
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "White tipped brush/rear case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/side case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/front case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00202,
+            11.19654
+          ],
+          "tail_tip_height_mm": [
+            194.00808,
+            209.23588
+          ],
+          "front_latch_flex_deg": [
+            0.0,
+            43.90816
+          ],
+          "hips_turn_deg": [
+            0.0,
+            0.0
+          ],
+          "rear_case_clearance_mm": [
+            77.12095,
+            77.76545
+          ],
+          "tail_tip_lateral_mm": [
+            -102.17103,
+            109.94455
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "White tipped brush/rear case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/side case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/front case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00089,
+            -0.00039
+          ],
+          "tail_tip_height_mm": [
+            179.96648,
+            217.5374
+          ],
+          "front_latch_flex_deg": [
+            6.68785,
+            20.42638
+          ],
+          "hips_turn_deg": [
+            0.0,
+            90.00001
+          ],
+          "rear_case_clearance_mm": [
+            77.21332,
+            77.93351
+          ],
+          "tail_tip_lateral_mm": [
+            -103.68806,
+            111.46737
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "White tipped brush/rear case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/side case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/front case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear case/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00172,
+            -0.00045
+          ],
+          "tail_tip_height_mm": [
+            182.52321,
+            192.68648
+          ],
+          "front_latch_flex_deg": [
+            0.0,
+            31.9225
+          ],
+          "hips_turn_deg": [
+            0.0,
+            0.0
+          ],
+          "rear_case_clearance_mm": [
+            77.21647,
+            77.90434
+          ],
+          "tail_tip_lateral_mm": [
+            -103.21856,
+            110.99142
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; pouch and paw clearance during sharp turn and brush excursion; not a live solver"
+  }
+}

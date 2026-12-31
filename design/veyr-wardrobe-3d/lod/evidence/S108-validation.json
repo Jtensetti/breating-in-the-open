@@ -1,0 +1,331 @@
+{
+  "10m": {
+    "path": "rigged/S108.glb",
+    "sha256": "b2ef14d2d88323b1a02150f7dbce3017808f0508bf7bd52ddfb7dd921af990d7",
+    "triangles": 17824,
+    "vertices": 18797,
+    "bytes": 1608140,
+    "materials": 3,
+    "mesh_nodes": 39,
+    "primitives": 39,
+    "clips": {
+      "action_S108_snow": 2.133333444595337,
+      "idle-loop": 2.4000000953674316,
+      "run-loop": 0.6666666865348816,
+      "turn": 1.2000000476837158,
+      "walk-loop": 1.0
+    },
+    "joints": 40,
+    "joint_names": [
+      "root",
+      "hips",
+      "Seat",
+      "skirt_front",
+      "skirt_rear",
+      "spine",
+      "chest",
+      "neck",
+      "head",
+      "ear.L",
+      "ear.R",
+      "shoulder.L",
+      "upper_arm.L",
+      "forearm.L",
+      "forearm_twist1.L",
+      "forearm_twist2.L",
+      "hand.L",
+      "GripL",
+      "upper_arm_twist1.L",
+      "upper_arm_twist2.L",
+      "shoulder.R",
+      "upper_arm.R",
+      "forearm.R",
+      "forearm_twist1.R",
+      "forearm_twist2.R",
+      "hand.R",
+      "GripR",
+      "upper_arm_twist1.R",
+      "upper_arm_twist2.R",
+      "tail",
+      "thigh.L",
+      "shin.L",
+      "foot.L",
+      "Sole.L",
+      "toe.L",
+      "thigh.R",
+      "shin.R",
+      "foot.R",
+      "Sole.R",
+      "toe.R"
+    ],
+    "channel_count": 600,
+    "channel_accessors_sha256": "cdf2cb0f124c168b7be79ef819c32440663b18acf71c30b03e371c5eb86f8497",
+    "max_weight_sum_error": 8.475035429000854e-08,
+    "max_influences": 3,
+    "zero_uv_area_triangles": 0,
+    "emissive_materials": {
+      "Amber strips": [
+        1,
+        0.3400000035762787,
+        0.035999998450279236
+      ],
+      "Cyan guidance": [
+        0.03999999910593033,
+        0.8100000023841858,
+        1
+      ]
+    }
+  },
+  "40m": {
+    "path": "lod/40m/S108.glb",
+    "sha256": "3436c08827ef683938b982d2ed4addeebf367e6265af96b5c64ee96504873570",
+    "triangles": 4976,
+    "vertices": 6318,
+    "bytes": 713464,
+    "materials": 3,
+    "mesh_nodes": 1,
+    "primitives": 3,
+    "clips": {
+      "action_S108_snow": 2.133333444595337,
+      "idle-loop": 2.4000000953674316,
+      "run-loop": 0.6666666865348816,
+      "turn": 1.2000000476837158,
+      "walk-loop": 1.0
+    },
+    "joints": 40,
+    "joint_names": [
+      "root",
+      "hips",
+      "Seat",
+      "skirt_front",
+      "skirt_rear",
+      "spine",
+      "chest",
+      "neck",
+      "head",
+      "ear.L",
+      "ear.R",
+      "shoulder.L",
+      "upper_arm.L",
+      "forearm.L",
+      "forearm_twist1.L",
+      "forearm_twist2.L",
+      "hand.L",
+      "GripL",
+      "upper_arm_twist1.L",
+      "upper_arm_twist2.L",
+      "shoulder.R",
+      "upper_arm.R",
+      "forearm.R",
+      "forearm_twist1.R",
+      "forearm_twist2.R",
+      "hand.R",
+      "GripR",
+      "upper_arm_twist1.R",
+      "upper_arm_twist2.R",
+      "tail",
+      "thigh.L",
+      "shin.L",
+      "foot.L",
+      "Sole.L",
+      "toe.L",
+      "thigh.R",
+      "shin.R",
+      "foot.R",
+      "Sole.R",
+      "toe.R"
+    ],
+    "channel_count": 600,
+    "channel_accessors_sha256": "cdf2cb0f124c168b7be79ef819c32440663b18acf71c30b03e371c5eb86f8497",
+    "max_weight_sum_error": 1.1827796697616577e-07,
+    "max_influences": 4,
+    "zero_uv_area_triangles": 0,
+    "emissive_materials": {
+      "Amber strips": [
+        1,
+        0.3400000035762787,
+        0.035999998450279236
+      ],
+      "Cyan guidance": [
+        0.03999999910593033,
+        0.8100000023841858,
+        1
+      ]
+    },
+    "reduction_pct": 72.08258527827648,
+    "python_command_output": [
+      "PASS S108 | 40 joints | 6318 vertices | 5 clips measured",
+      "1 passed, 0 failed"
+    ],
+    "validator": {
+      "plate": "S108",
+      "file": "lod/40m/S108.glb",
+      "errors": [],
+      "warnings": [],
+      "joints": 40,
+      "weighted_joints": 32,
+      "meshes": 1,
+      "vertices": 6318,
+      "clips": {
+        "action_S108_snow": {
+          "seconds": 2.133,
+          "deform_m": 0.8372,
+          "shift_m": 1.3088
+        },
+        "idle-loop": {
+          "seconds": 2.4,
+          "deform_m": 0.0363,
+          "shift_m": 0.0616
+        },
+        "run-loop": {
+          "seconds": 0.667,
+          "deform_m": 0.3209,
+          "shift_m": 0.4662
+        },
+        "turn": {
+          "seconds": 1.2,
+          "deform_m": 0.2565,
+          "shift_m": 0.9242,
+          "yaw_deg": 90.0
+        },
+        "walk-loop": {
+          "seconds": 1.0,
+          "deform_m": 0.2158,
+          "shift_m": 0.2675
+        }
+      }
+    },
+    "godot": [
+      "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org",
+      "",
+      "S108.glb  40 bones  1 meshes  action_S108_snow 82\u00b0, idle-loop 5\u00b0 loop, run-loop 36\u00b0 loop, turn 90\u00b0, walk-loop 22\u00b0 loop",
+      "Checked 1 files. Failures: 0"
+    ]
+  },
+  "120m": {
+    "path": "lod/120m/S108.glb",
+    "sha256": "f1a5d72bc8ef7f2115fe09d90dfc49548e76b778bb29bc3d0fe78a78187f1a30",
+    "triangles": 895,
+    "vertices": 1377,
+    "bytes": 352816,
+    "materials": 3,
+    "mesh_nodes": 1,
+    "primitives": 3,
+    "clips": {
+      "action_S108_snow": 2.133333444595337,
+      "idle-loop": 2.4000000953674316,
+      "run-loop": 0.6666666865348816,
+      "turn": 1.2000000476837158,
+      "walk-loop": 1.0
+    },
+    "joints": 40,
+    "joint_names": [
+      "root",
+      "hips",
+      "Seat",
+      "skirt_front",
+      "skirt_rear",
+      "spine",
+      "chest",
+      "neck",
+      "head",
+      "ear.L",
+      "ear.R",
+      "shoulder.L",
+      "upper_arm.L",
+      "forearm.L",
+      "forearm_twist1.L",
+      "forearm_twist2.L",
+      "hand.L",
+      "GripL",
+      "upper_arm_twist1.L",
+      "upper_arm_twist2.L",
+      "shoulder.R",
+      "upper_arm.R",
+      "forearm.R",
+      "forearm_twist1.R",
+      "forearm_twist2.R",
+      "hand.R",
+      "GripR",
+      "upper_arm_twist1.R",
+      "upper_arm_twist2.R",
+      "tail",
+      "thigh.L",
+      "shin.L",
+      "foot.L",
+      "Sole.L",
+      "toe.L",
+      "thigh.R",
+      "shin.R",
+      "foot.R",
+      "Sole.R",
+      "toe.R"
+    ],
+    "channel_count": 600,
+    "channel_accessors_sha256": "cdf2cb0f124c168b7be79ef819c32440663b18acf71c30b03e371c5eb86f8497",
+    "max_weight_sum_error": 1.0058283805847168e-07,
+    "max_influences": 4,
+    "zero_uv_area_triangles": 0,
+    "emissive_materials": {
+      "Amber strips": [
+        1,
+        0.3400000035762787,
+        0.035999998450279236
+      ],
+      "Cyan guidance": [
+        0.03999999910593033,
+        0.8100000023841858,
+        1
+      ]
+    },
+    "reduction_pct": 94.97868043087972,
+    "python_command_output": [
+      "PASS S108 | 40 joints | 1377 vertices | 5 clips measured",
+      "1 passed, 0 failed"
+    ],
+    "validator": {
+      "plate": "S108",
+      "file": "lod/120m/S108.glb",
+      "errors": [],
+      "warnings": [],
+      "joints": 40,
+      "weighted_joints": 32,
+      "meshes": 1,
+      "vertices": 1377,
+      "clips": {
+        "action_S108_snow": {
+          "seconds": 2.133,
+          "deform_m": 0.841,
+          "shift_m": 1.2984
+        },
+        "idle-loop": {
+          "seconds": 2.4,
+          "deform_m": 0.0401,
+          "shift_m": 0.0616
+        },
+        "run-loop": {
+          "seconds": 0.667,
+          "deform_m": 0.4783,
+          "shift_m": 0.4658
+        },
+        "turn": {
+          "seconds": 1.2,
+          "deform_m": 0.2808,
+          "shift_m": 0.9218,
+          "yaw_deg": 90.0
+        },
+        "walk-loop": {
+          "seconds": 1.0,
+          "deform_m": 0.3087,
+          "shift_m": 0.2671
+        }
+      }
+    },
+    "godot": [
+      "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org",
+      "",
+      "S108.glb  40 bones  1 meshes  action_S108_snow 82\u00b0, idle-loop 5\u00b0 loop, run-loop 36\u00b0 loop, turn 90\u00b0, walk-loop 22\u00b0 loop",
+      "Checked 1 files. Failures: 0"
+    ]
+  }
+}

@@ -109,6 +109,9 @@ Distance meshes are separate from the individual high-detail Blender studies and
 | [S101](S101.md) | 16,576 | 4,942 | 881 | [Acceptance](../production/lod/S101.json) |
 | [S102](S102.md) | 14,296 | 4,855 | 863 | [Acceptance](../production/lod/S102.json) |
 | [S103](S103.md) | 14,996 | 4,950 | 854 | [Acceptance](../production/lod/S103.json) |
+| [S106](S106.md) | 16,044 | 4,875 | 886 | [Acceptance](../production/lod/S106.json) |
+| [S107](S107.md) | 15,950 | 4,797 | 849 | [Acceptance](../production/lod/S107.json) |
+| [S108](S108.md) | 17,824 | 4,976 | 895 | [Acceptance](../production/lod/S108.json) |
 | [V121 · Signal Light Operator](V121.md) | 16,993 | 4,606 | 883 | [Acceptance](../production/lod/V121.json) |
 
 The per-plate pages document the actual fitted geometry, authoring source, visually reviewed render, projection comparison, five imported animation clips, checksums and measured engine checks. The [standalone Godot preview](preview_lod.gd) implements hysteresis and animation-time continuity; the [nine-character preview reset regression](evidence/preview-reset-regression.json) checks clip selection and 16 switches per character. Headless checks do not establish rendered crowd performance. Live collision-aware secondary motion, physical response and mixed-crowd profiling remain separate gates.
