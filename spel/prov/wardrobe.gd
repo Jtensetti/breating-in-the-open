@@ -108,7 +108,8 @@ func _inspect(i: int) -> void:
 			# The shader lays trains and long cloaks on the floor. V416 has the
 			# longest, 0.49 m. Anything beyond that is a broken pose.
 			if clip == "sit" and low < -0.5: say.call("sits %.2f m through the floor" % -low)
-	print("CLOTH %s %.2f %.2f" % [m.id, cloth[0], cloth[1]])
+	# V108 wears one sealed suit whose colours all reach its hood and gloves.
+	if cloth[0] < 0.05 and m.id != "V108": say.call("has no cloth marked for dye")
 	if tris[1] >= tris[0]: say.call("is no lighter from afar")
 	var near := m.near.get_aabb()
 	var far := m.far.get_aabb()

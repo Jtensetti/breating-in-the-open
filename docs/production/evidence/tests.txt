@@ -749,35 +749,35 @@ klient exit 0
 CLIENT DONE: 1225 of 1225 checks
 
 == Godot scenes
-arrivals exit 0 25s errors 0 | Arrival checks · 2970 checks, 0 failures
-atlas exit 0 29s errors 0 | Atlas · 12382 checks, 0 failures
-bridge_sight exit 0 2s errors 0 | Bridge sight · 173 triangles · 4 planks · 196 checks, 0 failures
+arrivals exit 0 24s errors 0 | Arrival checks · 2970 checks, 0 failures
+atlas exit 0 27s errors 0 | Atlas · 12382 checks, 0 failures
+bridge_sight exit 0 1s errors 0 | Bridge sight · 173 triangles · 4 planks · 196 checks, 0 failures
 clothworks exit 0 1s errors 0 | CLOTHWORKS DONE · 49 checks · 0 failures
-crew_gate exit 0 32s errors 0 |    at: cleanup (core/object/object.cpp:2609)
-draught exit 0 7s errors 0 |    at: cleanup (core/object/object.cpp:2609)
-estates exit 1 2s errors 6 | ESTATES FAILED · 3350 checks · 6 failures · 118 doors · 12 hall profiles
-groves exit 0 2s errors 0 | Vegetation survey [1868, 967, 2039] · failures 0
-hoists exit 0 1s errors 0 | Leth hoists · 84 checks, 0 failures
+crew_gate exit 0 31s errors 0 | Crew gate · 2825 checks, 0 failures
+draught exit 0 6s errors 0 |    at: cleanup (core/object/object.cpp:2609)
+estates exit 1 1s errors 6 | ESTATES FAILED · 3350 checks · 6 failures · 118 doors · 12 hall profiles
+groves exit 0 2s errors 0 | Vegetation survey [1966, 967, 2039] · failures 0
+hoists exit 0 0s errors 0 | Leth hoists · 84 checks, 0 failures
 mixed_origins exit 0 1s errors 0 | 125 body, craft and starting point combinations. Failures: 0
 neighbours exit 0 35s errors 0 |    at: cleanup (core/object/object.cpp:2609)
-orange_line exit 0 2s errors 0 | ORANGE LINE DONE · 8217 checks · 0 failures
+orange_line exit 0 1s errors 0 | ORANGE LINE DONE · 8217 checks · 0 failures
 party exit 0 2s errors 0 | Party HUD · 1959 checks, 0 failures
 people exit 0 2s errors 0 | Journal contacts: 140/140
-recovery_probe exit 0 2s errors 0 | Observed falls 3 after 11 samples
+recovery_probe exit 0 1s errors 0 | Observed falls 3 after 11 samples
 relief exit 0 2s errors 0 | Geography survey failures: 0
 rescue_lines exit 0 1s errors 0 | Rescue lines: 108 checks, 0 failures
 rigging exit 0 2s errors 0 | MasterYard at 170 m, 864 triangles, crest 32.5 m, minimum ground clearance 1.733 m
 river_shoal exit 0 0s errors 0 | River shoal: 131 checks, 0 failures
 roll_call exit 0 2s errors 0 | ROLL CALL DONE · 9536 checks · 0 failures
-soundings exit 0 2s errors 0 | Water survey [65, 40, 32] · failures 0
-towns exit 0 1s errors 0 |    at: cleanup (core/object/object.cpp:2609)
-wardrobe exit 0 6s errors 0 | WARDROBE DONE · 213 characters · 0 failures
+soundings exit 0 1s errors 0 | Water survey [65, 40, 32] · failures 0
+towns exit 0 1s errors 0 | Settlement survey · 76 places · 40162 structures · failures 0
+wardrobe exit 0 4s errors 0 | WARDROBE DONE · 213 characters · 0 failures
 waterline exit 0 2s errors 0 | WATERLINE DONE 467 checks, 0 failures
 workshops exit 1 1s errors 1 | WORKSHOPS FAILED · 780 checks · 1 failures · 16 local trades · 89 blade signs
 
 == text and tools
 English game copy · 849 labels · 57 paired names · 55 jobs · 180 island stories · 0 errors
-Ran 8 tests in 0.041s
+Ran 8 tests in 0.037s
 
 OK
 
