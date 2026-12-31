@@ -6,6 +6,10 @@
 
 **Illustrations** in `spel/bilder/` were created for the game with OpenAI's image generator. The loading image, the portraits of the peoples, the item icons and the field guide are used by Godot through `spel/skript/menyer.gd` and `bilder.gd`.
 
+**Painted textures** `spel/bilder/paint.png` and `clouds.png` are drawn from fixed seeds by `tools/paint/make_textures.gd`. They contain no outside or AI-generated imagery.
+
+**Townsfolk** in `spel/residents/` are baked by `tools/residents/bake.gd` from the 213 Veyr characters in `design/veyr-wardrobe-3d/` on the branch `design/veyr-kit-1.5.1`.
+
 **Fonts**
 
 | File | Author | Licence |

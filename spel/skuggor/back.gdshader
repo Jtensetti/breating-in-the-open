@@ -5,6 +5,8 @@ uniform bool plunge = false;
 global uniform float rorelse;
 global uniform vec3 spelare;
 global uniform vec2 vind;
+global uniform vec4 molnskugga;
+global uniform sampler2D penslar : filter_linear_mipmap, repeat_enable;
 varying vec3 p;
 varying float distance_to_lip;
 varying float stream_phase;
@@ -117,15 +119,21 @@ void fragment() {
 		vec3 normal = normalize(vec3(slope.x,1.0,slope.y));
 		NORMAL = normalize((VIEW_MATRIX*vec4(normal,0.0)).xyz);
 		float fresnel = pow(1.0-clamp(dot(NORMAL,VIEW),0.0,1.0),3.0);
-		float glint = smoothstep(0.79,0.90,b+0.1*a)*near_detail;
-		vec3 c = mix(vec3(0.02,0.235,0.32),vec3(0.13,0.66,0.64),smoothstep(0.17,0.82,n));
+		// Thin painted strokes ride the same current as the foam.
+		float stroke = texture(penslar,q*vec2(0.21,0.46)).r;
+		float strand = texture(penslar,q*vec2(0.42,0.30)+0.31).b;
+		float glint = smoothstep(0.74,0.86,stroke)*smoothstep(0.42,0.66,strand)*near_detail*0.8;
+		foam *= mix(0.35,1.0,smoothstep(0.34,0.60,strand));
+		vec3 c = mix(vec3(0.018,0.20,0.27),vec3(0.10,0.60,0.54),smoothstep(0.20,0.80,0.55*n+0.45*stroke));
+		// Pale bed under the shallows.
+		c = mix(c,vec3(0.34,0.66,0.46),shore*0.34);
 		c = mix(c,vec3(0.43,0.76,0.88),0.52*fresnel);
 		c *= 1.0-0.24*shore;
 		c = mix(c,vec3(0.035,0.75,0.72),vent*0.7);
 		c += caustic*vec3(0.21,0.28,0.17)*(0.4+0.6*a);
 		float white = clamp(foam+glint,0.0,1.0);
-		ALBEDO = mix(c,vec3(0.88,0.99,1.0),white);
-		EMISSION = ALBEDO*0.09+vec3(0.16)*white;
+		ALBEDO = mix(c,vec3(0.80,0.95,0.94),white*0.88);
+		EMISSION = (ALBEDO*0.09+vec3(0.10)*white)*(1.0-0.85*molnskugga.w);
 		ALPHA = min(0.96,0.48+0.20*fresnel+0.44*white+0.14*caustic)
 			*smoothstep(0.0,0.075,edge);
 	}

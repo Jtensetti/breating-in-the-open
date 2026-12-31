@@ -33,6 +33,7 @@ func _ready() -> void:
 		"aterbesok": aterbesok.call_deferred()
 		"market_return": market_return.call_deferred()
 		"resa": resa.call_deferred()
+		"resident": resident.call_deferred()
 		"genomspelning": genomspelning.call_deferred()
 # macOS can keep ticking process_frame while an obscured window receives
 # no frame_post_draw. Never leave the pilot waiting with controls held.
@@ -129,6 +130,10 @@ func meny() -> void:
 func bilder() -> void:
 	spel.menyer.stang_allt()
 	spel.menyer.visible = false
+	# quality=0 calm=1 shows the lowest setting with reduced motion. Never saved.
+	if val.has("quality"): Val.v.grafik = int(val.quality)
+	if val.has("calm"): Val.v.mindre_rorelse = val.calm == "1"
+	spel._val()
 	var rum := -2
 	for r in FileAccess.get_file_as_string(val.lista).split("\n", false):
 		var d := r.split(" ", false)   # namn x y z  mx my mz  klocka
@@ -148,9 +153,115 @@ func bilder() -> void:
 		if d.size() > 8 and motiv < 0:   # y relativt marken
 			fr.y += maxf(spel.varld.hojd(f[0], f[2]), 0); ti.y += maxf(spel.varld.hojd(f[3], f[5]), 0)
 		spel.fast_kamera = [fr, ti]
+		# kind=17 on a line stands that creature where the camera looks.
+		if d.size() > 9 and d[9].begins_with("kind="):
+			spel.varld.review_kind(int(d[9].trim_prefix("kind=")), Vector3(ti.x, spel.varld.hojd(ti.x, ti.z), ti.z), PI)
 		await vanta(float(val.get("t", "8")))
+		# folk=4 walks up to the nearest four townsfolk.
+		if val.has("folk"):
+			await bild(d[0])
+			print("TOWNSFOLK ", d[0], " ", spel.residents.count())
+			var figures: Array = spel.residents.get_children()
+			figures.sort_custom(func(a, b): return a.position.distance_to(fr) < b.position.distance_to(fr))
+			for i in mini(int(val.folk), figures.size()):
+				if not is_instance_valid(figures[i]): continue
+				var at: Vector3 = figures[i].position
+				var look: Vector3 = Vector3.FORWARD.rotated(Vector3.UP, figures[i].rotation.y + PI + 0.5)
+				spel.fast_kamera = [at + look * 3.4 + Vector3(0, 1.7, 0), at + Vector3(0, 0.95, 0)]
+				await vanta(0.8)
+				await bild("%s_%d_%s" % [d[0], i, figures[i].model.id if is_instance_valid(figures[i]) else "gone"])
+			continue
+		# wild=6 walks up to the nearest animal of up to six species in view.
+		if val.has("wild"):
+			await _wildlife(d[0], fr, int(val.wild))
+			continue
+		# perf=3 times real frames at each view. Run with --disable-vsync --max-fps 0.
+		if val.has("perf"):
+			RenderingServer.render_loop_enabled = true
+			await get_tree().create_timer(1.0).timeout
+			_mat_borja()
+			await get_tree().create_timer(float(val.perf)).timeout
+			_mat_slut(d[0])
 		await bild(d[0])
 	spel.avsluta()
+
+## Join the world where the save stands, walk up to somebody, greet them three
+## times with the use key, then watch the same person for follow=1440 seconds.
+func resident() -> void:
+	await borja(val.get("name", "Reader"))
+	var deadline := Time.get_ticks_msec() + 60000
+	while (spel.varld.anvand_nu() + [""])[0] != "greet":
+		if Time.get_ticks_msec() > deadline: await fel("nobody within reach of a greeting"); return
+		var me: Vector3 = spel.varld.jag().pos
+		var goal := Vector3.INF
+		for f: ResidentFigure in spel.residents._figures.values():
+			if f.basis.y.y > 0.9 and absf(f.position.y - me.y) < 1.6 and f.position.distance_to(me) < goal.distance_to(me): goal = f.position
+		if goal != Vector3.INF:
+			var d := goal - me
+			styr({yaw=atan2(d.x, d.z), pitch=0.0, dir=Vector2(d.x, d.z).normalized(), knappar=0})
+		await get_tree().process_frame
+	slapp()
+	var who: Dictionary = spel.varld.greet()
+	var said := {}
+	for i in 3:
+		tryck("anvand", true); await vanta(0.15); tryck("anvand", false); await vanta(0.4)
+		print("GREETED ", who.id, " ", spel.hud.pratare)
+		if not spel.hud.pratare.is_empty(): said[spel.hud.pratare[1]] = true
+		if i == 0: await bild("greeting")
+	if said.size() != 3: await fel("three greetings gave %d different answers" % said.size()); return
+	# Watch from a few steps away. The traveller stays behind.
+	var length := float(val.get("follow", "60"))
+	var t0 := Time.get_ticks_msec()
+	var last: Dictionary = spel.varld.resident(who.id)
+	var before := t0
+	var fastest := 0.0
+	var walked := 0.0
+	var unseen := 0.0
+	var round := []
+	var shot := 0.0
+	while Time.get_ticks_msec() - t0 < length * 1000.0:
+		var now: Dictionary = spel.varld.resident(who.id)
+		var tick := Time.get_ticks_msec()
+		if now.is_empty() or now.name != who.name: await fel("lost sight of %s after %d s" % [who.name, (tick - t0) / 1000]); return
+		var step: float = now.at.distance_to(last.at)
+		walked += step
+		# The same slack as the test in people.rs, and one frame of clock.
+		if step > 1.5 * (tick - before + 40) / 1000.0 + 0.07: await fel("%s jumped %.2f m in %d ms" % [who.name, step, tick - before]); return
+		if tick > before: fastest = maxf(fastest, step * 1000.0 / maxf(tick - before, 16.0))
+		var shown := false
+		for f: ResidentFigure in spel.residents._figures.values(): shown = shown or f.position.distance_to(now.at) < 1.2
+		if not shown: unseen += (tick - before) / 1000.0
+		if now.doing != last.doing or round.is_empty(): round.append("%d:%s" % [(tick - t0) / 1000, now.doing])
+		spel.fast_kamera = [now.at + (Vector3(1.9, 1.75, 1.9) if now.indoors else Vector3(3.2, 2.3, 3.2)), now.at + Vector3(0, 0.9, 0)]
+		if (tick - t0) / 1000.0 >= shot:
+			shot += maxf(length / 12.0, 5.0)
+			await bild("follow_%04d_%s" % [(tick - t0) / 1000, now.doing])
+			tick = Time.get_ticks_msec()
+			now = spel.varld.resident(who.id)
+		last = now
+		before = tick
+		await get_tree().process_frame
+	print("FOLLOWED ", who.id, " ", who.name, " for ", int(length), " s · walked %.0f m · fastest %.2f m/s · undrawn %.1f s · " % [walked, fastest, unseen], round)
+	spel.avsluta()
+
+## Frame each species found near a view from standing height.
+func _wildlife(view: String, eye: Vector3, limit: int) -> void:
+	var count := {}
+	var first := {}
+	for a: Array in spel.varld.wildlife_seen(eye):
+		count[a[0]] = count.get(a[0], 0) + 1
+		if not first.has(a[0]): first[a[0]] = a[1]
+	print("WILDLIFE ", view, " ", count)
+	for species: String in first.keys().slice(0, limit):
+		var at: Vector3 = first[species]
+		for i in 2:   # the animal walks while the camera moves over
+			var from := at + Vector3(4.6, 0, 3.4)
+			from.y = maxf(at.y + 1.3, spel.varld.hojd(from.x, from.z) + 1.0) if absf(at.y) < 150 else at.y + 1.3
+			spel.fast_kamera = [from, at + Vector3(0, 0.6, 0)]
+			await vanta(1.2 if i == 0 else 0.25)
+			for a: Array in spel.varld.wildlife_seen(at):
+				if a[0] == species: at = a[1]; break
+		await bild("%s_%s" % [view, species])
 
 ## Fotografera ett pågående slag eller en bas på en server som redan kör (server robot scen).
 func titta() -> void:

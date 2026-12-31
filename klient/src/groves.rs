@@ -107,7 +107,9 @@ impl Varldsvy {
     }
 
     pub(super) fn groves(&mut self, root: &mut Gd<Node3D>, plants: &[Plant], lod: u8) {
-        let mut stands = BTreeMap::<(u32, Kind), Vec<&Plant>>::new();
+        // Near tiles are cut into quarters. The camera and the short shadow
+        // distance can then leave most of a wood out.
+        let mut stands = BTreeMap::<(u32, Kind, i32, bool), Vec<&Plant>>::new();
         for p in plants {
             let layer = if karna::varld::ar_under(p.pos.y) {
                 2
@@ -116,14 +118,28 @@ impl Varldsvy {
             } else {
                 0
             };
-            stands.entry((layer, p.kind)).or_default().push(p);
+            let half = |v: f32| (v / (terrang::RUTA * 0.5)).floor() as i32 & 1;
+            let quarter = if lod == 0 { half(p.pos.x) + 2 * half(p.pos.z) } else { 0 };
+            // Two herbs in five stay to the edge of the near tiles.
+            let kept = hash((p.pos.x * 8.) as i32, (p.pos.z * 8.) as i32);
+            stands.entry((layer, p.kind, quarter, lod == 0 && kept >= 0.4)).or_default().push(p);
         }
-        for ((layer, kind), batch) in stands {
+        for ((layer, kind, _, fill), mut batch) in stands {
             // Reserve the high bit for vegetation, separate from legacy object meshes.
             let mesh = self
                 .obj_mesh
                 .entry((128 + kind as u8, lod))
                 .or_insert_with(|| rita::nat(&modeller::ecology::mesh(kind, lod)));
+            // Herbs and flowers below the knee are a few pixels tall past the
+            // near tiles. Keep enough for the colour of the ground.
+            let low = mesh.get_aabb().size.y < 0.9;
+            if low && lod > 0 {
+                let keep = if lod == 1 { 0.4 } else { 0.12 };
+                batch.retain(|p| hash((p.pos.x * 8.) as i32, (p.pos.z * 8.) as i32) < keep);
+                if batch.is_empty() {
+                    continue;
+                }
+            }
             let mut mm = godot::classes::MultiMesh::new_gd();
             mm.set_transform_format(godot::classes::multi_mesh::TransformFormat::TRANSFORM_3D);
             mm.set_use_colors(true);
@@ -155,10 +171,13 @@ impl Varldsvy {
             node.set_material_override(self.figur_mat.as_ref().unwrap());
             node.set_position(v3(origin));
             node.set_layer_mask(1 | (1 << (10 + layer)));
-            if lod > 0 {
+            if lod > 0 || low {
                 node.set_cast_shadows_setting(
                     godot::classes::geometry_instance_3d::ShadowCastingSetting::OFF,
                 );
+            }
+            if low && fill {
+                node.set_visibility_range_end(92.);
             }
             root.add_child(&node);
         }

@@ -1,0 +1,25 @@
+class_name ResidentModel
+extends Resource
+## One dressed character of the wardrobe, made by tools/residents/bake.gd.
+## The bone matrices of four clips lie as rows in `bones`. The mesh keeps
+## its joints and weights in CUSTOM0 and CUSTOM1 for skuggor/resident.gdshader.
+
+@export var id := ""
+@export var title := ""
+@export var people := ""
+## 0 Kharoven, 1 Merrowen, 2 Skeld, 3 Tavara, in the order of the home regions.
+@export var region := 0
+## 0 woman, 1 man, 2 child.
+@export var body := 0
+@export var height := 1.7
+## Metres per second at which the feet of the walk stay put.
+@export var pace := 1.2
+@export var near: ArrayMesh
+@export var far: ArrayMesh
+## Rows of RGBA half floats. Three texels hold one joint.
+@export var bones: Image
+## First row, row count and seconds of idle, walk, the figure's own craft and sitting.
+@export var idle := Vector3.ZERO
+@export var walk := Vector3.ZERO
+@export var craft := Vector3.ZERO
+@export var sit := Vector3.ZERO

@@ -5,6 +5,7 @@ pub mod architecture;
 pub mod errands;
 pub mod fields;
 pub mod infill;
+pub mod people;
 mod places;
 pub mod spans;
 pub use architecture::*;

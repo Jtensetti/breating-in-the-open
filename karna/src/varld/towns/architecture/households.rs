@@ -57,6 +57,13 @@ pub fn stations(b: &Building, mut emit: impl FnMut(Station)) {
     }
 }
 
+/// The furniture of one floor, for whoever lives or works there.
+pub fn fittings(b: &Building, floor: u8, mut emit: impl FnMut(Part)) {
+    if applies(b) {
+        layout(b, floor, &mut emit, &mut |_| {});
+    }
+}
+
 /// The activity visible from an open window on a new lease.
 pub fn room_use(b: &Building, floor: u8) -> RoomUse {
     use RoomUse::*;

@@ -218,7 +218,7 @@ impl<'a> Modell<'a> {
 const SJAL: f32 = 6.0;
 pub(super) const BRONS: f32 = 7.0;
 pub(super) const VAV: f32 = 8.0;
-const PALS: f32 = 9.0;
+pub(super) const PALS: f32 = 9.0;
 struct Del {
     ben: i32,
     pivot: Vec3,
@@ -747,6 +747,59 @@ fn djur(fil: &[u8], sort: Sort) -> Nat {
             // These joints turn about X. Carry the actual knee depth in
             // the unused X component so the lower leg stays on its hinge.
             if crate::gait::hoofed(sort) { d.pivot.x = knee.z; }
+        }
+        Some(d)
+    });
+    n
+}
+
+/// The unridden studies keep their sculpted size and joints. Joint names are
+/// the sculptor's; anything unnamed here rides on the body.
+pub fn wild(file: &[u8]) -> Nat {
+    let m = Modell::ny(file);
+    let has = |name: &str| m.json["nodes"].as_array().unwrap().iter().any(|v| v["name"] == name);
+    let mut n = Nat::default();
+    m.bygg(&mut n, |name, p| {
+        let mut d = Del::ny(40, p, M4::ETT);
+        d.yta = PALS;
+        let left = name.contains('L') && !name.ends_with('R');
+        let bone = |l: i32| if left { l } else { l + 1 };
+        // Six-legged climbers carry their weight on alternating tripods.
+        let row = name.bytes().find(u8::is_ascii_digit).map_or(1, |c| c - b'0');
+        let side = if left { "L" } else { "R" };
+        let (ben, root) = if name.starts_with("Fore") {
+            (bone(41), format!("Fore{side}"))
+        } else if name.starts_with("Hind") {
+            (bone(43), format!("Hind{side}"))
+        } else if ["Hip", "Knee", "Palm"].iter().any(|k| name.starts_with(k)) {
+            let tripod = if row == 2 { 43 } else { 41 };
+            let digit = name.bytes().any(|c| c.is_ascii_digit());
+            let left = name.contains(&format!("L{row}"));
+            let side = if left { "L" } else { "R" };
+            let root = if digit { format!("Hip{side}{row}") } else { name.to_owned() };
+            (if left { tripod } else { tripod + 1 }, root)
+        } else if name.starts_with("Wing") || name.starts_with("Wrist") || name.starts_with("Fin") {
+            (bone(47), format!("{}{side}", if name.starts_with("Fin") { "Fin" } else { "Wing" }))
+        } else if name.starts_with("Flipper") {
+            (bone(41), name.to_owned())
+        } else if ["Head", "Ear", "Feeler", "Jaw", "Horn"].iter().any(|k| name.starts_with(k)) {
+            (45, if has("Head") { "Head".to_owned() } else { name.to_owned() })
+        } else if name.starts_with("Tail") || name.starts_with("Streamer") {
+            (46, name.to_owned())
+        } else {
+            (40, name.to_owned())
+        };
+        d.ben = ben;
+        if has(&root) {
+            d.pivot = m.led(&root);
+        }
+        if (41..=44).contains(&ben) && name != root {
+            let knee = [root.replace("Hip", "Knee"), format!("{}Knee{side}", &root[..4.min(root.len())])]
+                .into_iter()
+                .find(|k| *k != root && has(k));
+            if let Some(k) = knee {
+                d.kna = m.led(&k).y;
+            }
         }
         Some(d)
     });

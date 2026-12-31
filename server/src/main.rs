@@ -25,6 +25,10 @@ fn local_world() -> bool {
     matches!(std::env::args().nth(1).as_deref(), None | Some("world" | "varld"))
         && tal("--noder", 1) == 1 && !flagga("--publik")
 }
+/// Your own world listens to this computer only. Players elsewhere need --public.
+pub fn player_side() -> &'static str {
+    if local_world() { "127.0.0.1" } else { "0.0.0.0" }
+}
 fn import_tillaten() -> bool {
     !flagga("--ingen-import") && (local_world() || flagga("--import"))
 }
@@ -44,7 +48,13 @@ fn main() {
             let mut h = match hjarta::Hjarta::ny(val(port, fil)) { Ok(h) => h, Err(e) => { eprintln!("Could not start world: {e}"); std::process::exit(2) } };
             let s = evigt.clone();
             let publik = arg("--publik").unwrap_or_default();
-            std::thread::spawn(move || nod::Nod::ny(&format!("127.0.0.1:{}", tal("--nodport", port)), port.wrapping_add(1), &publik, "127.0.0.1").kor(s));
+            std::thread::spawn(move || {
+                // Without its worker the world is empty. Save and close instead.
+                struct Close(Arc<AtomicBool>);
+                impl Drop for Close { fn drop(&mut self) { self.0.store(true, std::sync::atomic::Ordering::Relaxed); } }
+                let _close = Close(s.clone());
+                nod::Nod::ny(&format!("127.0.0.1:{}", tal("--nodport", port)), port.wrapping_add(1), &publik, "127.0.0.1").kor(s)
+            });
             h.kor(evigt, Some(port));
         }
         // Hjärtat och flera processer på samma maskin. Dör en process startas en ny.

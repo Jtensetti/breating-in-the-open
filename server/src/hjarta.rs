@@ -126,10 +126,36 @@ fn bastid(nu: f64, sparad: Option<f64>, start: Option<f64>, privat: bool) -> f64
     }
 }
 
+/// Own offers first, then the cheapest of every ware before the second cheapest
+/// of any, so a flood of one ware cannot hide the others.
+fn shortlist(mut v: Vec<Bud>) -> Vec<Bud> {
+    v.sort_by_key(|b| (!b.egen, b.sak, b.pris));
+    let mut seen: HashMap<u16, u32> = HashMap::new();
+    let mut ranked: Vec<_> = v
+        .into_iter()
+        .map(|b| {
+            let n = seen.entry(b.sak).or_default();
+            *n += 1;
+            (if b.egen { 0 } else { *n }, b)
+        })
+        .collect();
+    ranked.sort_by_key(|r| r.0);
+    ranked.truncate(300);
+    let mut v: Vec<Bud> = ranked.into_iter().map(|r| r.1).collect();
+    v.sort_by_key(|b| (!b.egen, b.sak, b.pris));
+    v
+}
+
+/// A key that was never saved starts empty. One that cannot be read stops the
+/// world, before an empty record is written over it.
+fn saved<T: Default + serde::de::DeserializeOwned>(bok: &Bok, key: &str) -> std::io::Result<T> {
+    bok.las(key).map_or(Ok(T::default()), |s| serde_json::from_str(&s).map_err(|e| std::io::Error::other(format!("saved record {key} cannot be read: {e}"))))
+}
+
 impl Hjarta {
     pub fn ny(val: Val) -> std::io::Result<Self> {
         let l = TcpListener::bind((val.intern.as_str(), val.nodport))?;
-        let udp = UdpSocket::bind(("0.0.0.0", val.port))?;
+        let udp = UdpSocket::bind((crate::player_side(), val.port))?;
         let (tx, ko) = channel();
         let (t, las) = (tx.clone(), udp.try_clone()?);
         std::thread::spawn(move || { let mut b = [0u8; 2048]; loop { match las.recv_from(&mut b) { Ok((n, a)) => if t.send(H::Udp(a, b[..n].to_vec())).is_err() { break }, Err(_) => std::thread::sleep(Duration::from_millis(1)) } } });
@@ -142,18 +168,17 @@ impl Hjarta {
         let sparad = j("tid").and_then(|s| s.parse::<f64>().ok()).filter(|t| t.is_finite() && *t >= 0.);
         let privat = crate::flagga("--med-foralder") && crate::local_world();
         let bas = bastid(nu, sparad, val.starttid, privat);
-        let strand = j("strand_v1").map(|s| serde_json::from_str(&s))
-            .transpose().map_err(std::io::Error::other)?.unwrap_or_default();
+        let strand = saved(&bok, "strand_v1")?;
         let mut h = Hjarta {
             cuts: coppice::restore(&bok, bas)?,
             back: crate::strand::Backplats::ny(strand, bas),
-            saml: j("samhalle").and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default(), klaner: j("klaner").and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default(), baser: j("baser").and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default(), bud: j("bud").and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default(),
-            vagnar: j("vagnar").and_then(|s| serde_json::from_str::<Vec<Vagn0>>(&s).ok()).unwrap_or_default().into_iter().map(|v| (v.id, (v, Instant::now()))).collect(),
+            saml: saved(&bok, "samhalle")?, klaner: saved(&bok, "klaner")?, baser: saved(&bok, "baser")?, bud: saved(&bok, "bud")?,
+            vagnar: saved::<Vec<Vagn0>>(&bok, "vagnar")?.into_iter().map(|v| (v.id, (v, Instant::now()))).collect(),
             val, bok, _las: las, kar: HashMap::new(), namn: HashMap::new(), noder: BTreeMap::new(), agare: vec![], version: 0, inst: HashMap::new(), rumnr: (slump64() as u32 & 0x3fff_ffff) | 1, ko, udp, lankar: HashMap::new(), ut: vec![], start: Instant::now(), bas, nr: 0, grupper: HashMap::new(), andrat: HashSet::new(), baser_nya: false, karta_ny: false, ops: 0,
         };
         let mut v: Vec<(u64, String)> = vec![];
-        { let mut q = h.bok.db.prepare("SELECT id, data FROM kar").map_err(std::io::Error::other)?; let r = q.query_map([], |r| Ok((r.get::<_, i64>(0)? as u64, r.get::<_, String>(1)?))).map_err(std::io::Error::other)?; for x in r.flatten() { v.push(x); } }
-        for (id, s) in v { let mut d = las_kar(&s).unwrap_or_default(); d.mer.gruppid = 0; d.mer.grupp.clear(); d.mer.duell = 0; h.namn.insert(d.mer.namn.to_lowercase(), id); h.lagg_kar(id, d); }
+        { let mut q = h.bok.db.prepare("SELECT id, data FROM kar").map_err(std::io::Error::other)?; let r = q.query_map([], |r| Ok((r.get::<_, i64>(0)? as u64, r.get::<_, String>(1)?))).map_err(std::io::Error::other)?; for x in r { v.push(x.map_err(std::io::Error::other)?); } }
+        for (id, s) in v { let mut d = las_kar(&s).map_err(|e| std::io::Error::other(format!("saved traveller {id} cannot be read: {e}")))?; d.mer.gruppid = 0; d.mer.grupp.clear(); d.mer.duell = 0; h.namn.insert(d.mer.namn.to_lowercase(), id); h.lagg_kar(id, d); }
         Ok(h)
     }
     fn lagg_kar(&mut self, id: u64, d: Data) { self.kar.insert(id, Kar { d, rum: 0, epok: 0, nod: None, inne: false, ver: 1, andrad: false, smutsig: false, bjud_grupp: 0, bjud_klan: 0, bjud_byt: 0, bjud_duell: 0, byt: None, sedd: Instant::now() }); }
@@ -330,7 +355,10 @@ impl Hjarta {
                 let bort: Vec<u32> = self.inst.iter().filter(|(r, i)| i.nod == n && i.skapad.elapsed().as_secs() > 8 && !rum.iter().any(|x| x.0 == **r)).map(|i| *i.0).collect();
                 if !bort.is_empty() { for r in bort { self.inst.remove(&r); } self.karta_ny = true; }
             }
-            TillHjarta::Framme { id, epok } => { if let Some(k) = self.kar.get_mut(&id) { if k.epok == epok { k.nod = Some(n); k.inne = true; k.sedd = Instant::now(); let j = k.d.journal.clone(); self.till(id, TillKlient::Journal(j)); } else { let e = k.epok; self.ut.push((n, FranHjarta::Kasta { id, epok: e })); } } }
+            TillHjarta::Framme { id, epok } => { if let Some(k) = self.kar.get_mut(&id) {
+                // A restarted coordinator has forgotten the count. The worker has not.
+                if !k.inne { k.epok = k.epok.max(epok); }
+                if k.epok == epok { k.nod = Some(n); k.inne = true; k.sedd = Instant::now(); let j = k.d.journal.clone(); self.till(id, TillKlient::Journal(j)); } else { let e = k.epok; self.ut.push((n, FranHjarta::Kasta { id, epok: e })); } } }
             TillHjarta::Punkt { id, epok, rum, pos, refuge } => { if let Some(k) = self.kar.get_mut(&id) && k.epok == epok { k.rum = rum; k.sedd = Instant::now(); if pos.is_finite() { if k.d.pos.distance(pos) > 1.0 || k.d.refuge != refuge { k.smutsig = true; }
                 k.d.refuge = refuge;
                 k.d.pos = pos; } } }
@@ -493,8 +521,9 @@ impl Hjarta {
                 let Some(b) = self.baser.iter_mut().find(|b| b.klan == klan) else { return false };
                 let Some(g) = b.byggen.iter_mut().find(|g| g.id == id) else { return false };
                 g.hp = hp; let sort = g.sort;
+                self.baser_nya = true;
                 self.andrat.insert("baser");
-                if hp <= 0.0 { let namn = b.namn.clone(); if sort == Sort::Hjartsten { self.baser.retain(|b| b.klan != klan); let a = self.kar.get(&(av as u64)).map_or(String::new(), |k| k.d.mer.klannamn.clone()); self.sag_alla("bas_fallen", &[&namn, &a]); } else { b.byggen.retain(|g| g.id != id); } self.baser_nya = true; }
+                if hp <= 0.0 { let namn = b.namn.clone(); if sort == Sort::Hjartsten { self.baser.retain(|b| b.klan != klan); let a = self.kar.get(&(av as u64)).map_or(String::new(), |k| k.d.mer.klannamn.clone()); self.sag_alla("bas_fallen", &[&namn, &a]); } else { b.byggen.retain(|g| g.id != id); } }
                 true
             }
         }
@@ -731,7 +760,7 @@ impl Hjarta {
     fn sluta_duell(&mut self, id: u64) { let d = std::mem::take(&mut self.kar.get_mut(&id).unwrap().d.mer.duell); if d != 0 { self.andra(id); if let Some(k) = self.kar.get_mut(&d) { k.d.mer.duell = 0; k.andrad = true; } } }
     fn avbryt_byt(&mut self, id: u64) { if let Some(b) = self.kar.get_mut(&id).and_then(|k| k.byt.take()) { if let Some(k) = self.kar.get_mut(&b.med) { k.byt = None; } for i in [id, b.med] { self.till(i, TillKlient::Byte(None)); self.sag(i, "byte_avbrutet", &[]); } } }
     fn visa_byt(&mut self, id: u64) { let Some(med) = self.kar[&id].byt.as_ref().map(|b| b.med) else { return }; for (a, b) in [(id, med), (med, id)] { let (Some(x), Some(y)) = (self.kar[&a].byt.as_ref(), self.kar[&b].byt.as_ref()) else { return }; let l = BytLage { med: self.namn(b), mitt: x.ger.clone(), ditt: y.ger.clone(), jag_klar: x.klar, du_klar: y.klar }; self.till(a, TillKlient::Byte(Some(l))); } }
-    fn marknad(&mut self, id: u64) { let mut v: Vec<Bud> = self.bud.values().map(|b| Bud { id: b.id, sak: b.sak.0, antal: b.antal, pris: b.pris, saljare: self.namn(b.saljare), egen: b.saljare == id }).collect(); v.sort_by_key(|b| (!b.egen, b.sak, b.pris)); v.truncate(300); self.till(id, TillKlient::Marknad(v)); }
+    fn marknad(&mut self, id: u64) { let mut v: Vec<Bud> = self.bud.values().map(|b| Bud { id: b.id, sak: b.sak.0, antal: b.antal, pris: b.pris, saljare: self.namn(b.saljare), egen: b.saljare == id }).collect(); v = shortlist(v); self.till(id, TillKlient::Marknad(v)); }
     fn chatt(&mut self, id: u64, kanal: Kanal, till: &str, text: &str) {
         let text: String = text.chars().filter(|c| !c.is_control()).take(240).collect(); if text.trim().is_empty() { return; }
         let fran = self.namn(id); let m = &self.kar[&id].d.mer; let (folk, grupp, klan, valt) = (m.folk, m.gruppid, m.klan, m.valt);
@@ -804,6 +833,46 @@ fn ohex<const N: usize>(s: &str) -> Option<[u8; N]> { if s.len() != N * 2 || !s.
 #[cfg(test)]
 mod test {
     use super::*;
+    #[test]
+    fn a_flood_of_one_ware_leaves_the_others_on_the_market() {
+        let offer = |id, sak, pris, egen| Bud { id, sak, antal: 1, pris, saljare: String::new(), egen };
+        let mut v: Vec<_> = (0..900).map(|i| offer(i, 3, 5 + i as u32, false)).collect();
+        v.extend([offer(1000, 90, 7, false), offer(1001, 91, 8, false), offer(1002, 3, 9999, true)]);
+        let v = shortlist(v);
+        assert_eq!(v.len(), 300);
+        assert_eq!(v[0].id, 1002);
+        assert!([0, 1, 1000, 1001].iter().all(|id| v.iter().any(|b| b.id == *id)));
+    }
+    #[test]
+    fn unreadable_records_stop_the_world_and_stay_on_disk() {
+        let file = std::env::temp_dir().join(format!("veyr-unreadable-{}.varld", std::process::id()));
+        let path = file.to_str().unwrap().to_string();
+        let open = || Hjarta::ny(crate::val(0, path.clone()));
+        for key in ["samhalle", "klaner", "baser", "bud", "vagnar"] {
+            let mut bok = Bok::oppna(&path).unwrap();
+            bok.spara(key, "{broken");
+            bok.klar();
+            drop(bok);
+            let error = open().err().map(|e| e.to_string()).unwrap_or_default();
+            assert!(error.contains(key), "{key}: {error}");
+            let bok = Bok::oppna(&path).unwrap();
+            assert_eq!(bok.las(key).as_deref(), Some("{broken"));
+            bok.db.execute("DELETE FROM kv WHERE nyckel = ?1", [key]).unwrap();
+        }
+        Bok::oppna(&path).unwrap().db.execute("INSERT INTO kar (id, namn, data) VALUES (7, 'perry', '{broken')", []).unwrap();
+        assert!(open().err().is_some_and(|e| e.to_string().contains("traveller 7")));
+        for end in ["", ".las", "-wal", "-shm"] { let _ = std::fs::remove_file(format!("{path}{end}")); }
+    }
+    #[test]
+    fn a_worker_keeps_its_traveller_when_the_coordinator_restarts() {
+        let mut h = Hjarta::ny(crate::val(0, ":memory:".into())).unwrap();
+        h.lagg_kar(7, Data::default());
+        h.fran_nod(1, TillHjarta::Framme { id: 7, epok: 4 });
+        assert!(h.kar[&7].inne && h.kar[&7].epok == 4);
+        // A late report from an earlier connection must not take over.
+        h.fran_nod(2, TillHjarta::Framme { id: 7, epok: 3 });
+        assert_eq!(h.kar[&7].nod, Some(1));
+    }
     #[test]
     fn regional_travel_does_not_unlock_the_final_raid() {
         let mut world = Samhalle::default();

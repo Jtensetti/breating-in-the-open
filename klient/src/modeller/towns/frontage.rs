@@ -1,5 +1,5 @@
 //! Openings are measured from the simulation. No panel crosses a door
-//! or fills a window through which the player can see another street.
+//! or fills a window by day. Blinds come down at dusk where a lamp is lit.
 use super::*;
 
 pub(super) fn opening(b: &mut B, h: &Building, p: &Pigment, part: Part, lod: u8) {
@@ -9,6 +9,10 @@ pub(super) fn opening(b: &mut B, h: &Building, p: &Pigment, part: Part, lod: u8)
     let quiet = part.centre.z < 0. || part.centre.y > STOREY;
     if lod != 0 {
         if door && !entry {
+            return;
+        }
+        if !door {
+            glaze(b, h, part, lod, 0x382d33);
             return;
         }
         let at = Z * (z + 0.07);
@@ -48,6 +52,7 @@ pub(super) fn opening(b: &mut B, h: &Building, p: &Pigment, part: Part, lod: u8)
     if entry {
         b.vid(Z * z, |b| gate(b, h, p, x, y, quiet));
     } else if !door {
+        glaze(b, h, part, lod, 0);
         b.vid(Z * z, |b| light(b, h, p, part));
         // The rebate inside is visible even in a late afternoon silhouette.
         let sill = -Z * (z + 0.045);

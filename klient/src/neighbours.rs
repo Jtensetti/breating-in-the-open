@@ -1,0 +1,256 @@
+//! The people of the outer districts, drawn from karna's register. Everyone
+//! here has a bed, a family and a day of their own (`towns::people`). This
+//! file only decides who is near enough to be worked out and shown.
+use crate::residents::{CRAFT, IDLE, Stance, WALK};
+use karna::varld::Varld;
+use karna::varld::towns::people::{self, District, Doing, Life};
+use karna::varld::towns::{self, Building, Layer};
+use godot::prelude::*;
+use karna::{Vec2, Vec3, vec2};
+use std::collections::HashMap;
+use std::sync::mpsc::{Receiver, Sender, channel};
+
+const SIT: f32 = 3.;
+const LIE: f32 = 4.;
+/// The longest walk from home plus the farthest view.
+const NEAR: f32 = 340.;
+const FAR: f32 = 400.;
+/// Walls hide whoever is indoors farther away than this.
+const INSIDE: f32 = 32.;
+/// Clear of the serials of the crowd in the older towns.
+const SERIAL: u32 = 0x80_0000;
+
+struct Shown {
+    life: Life,
+    serial: u32,
+    model: usize,
+    /// When this person can next be in view.
+    due: f64,
+    stance: Stance,
+}
+#[derive(Default)]
+pub struct Neighbours {
+    /// Outfits by race, faction and body.
+    wardrobe: HashMap<(u8, u8, u8), Vec<usize>>,
+    pace: Vec<f32>,
+    lives: HashMap<u64, Shown>,
+    line: Option<(Sender<(Layer, Vec2, f64)>, Receiver<Vec<Life>>)>,
+    asked: Option<(Layer, Vec2)>,
+    /// Whoever stands within reach of a greeting.
+    close: Option<u64>,
+    serial: u32,
+}
+
+fn flat(p: Vec3) -> Vec2 {
+    vec2(p.x, p.z)
+}
+/// Builds districts and homes ahead of the traveller, away from the frame.
+fn register(ask: Receiver<(Layer, Vec2, f64)>, tell: Sender<Vec<Life>>) {
+    const BLOCK: f32 = 128.;
+    let key = |l: Layer, p: Vec2| (l.id(), (p.x / BLOCK).floor() as i32, (p.y / BLOCK).floor() as i32);
+    let mut blocks: HashMap<_, Vec<(usize, &'static Building)>> = HashMap::new();
+    for (i, t) in towns::outer().iter().enumerate() {
+        for b in &t.buildings {
+            blocks.entry(key(t.layer, flat(b.pos))).or_default().push((i, b));
+        }
+    }
+    let mut sent: HashMap<u32, Vec3> = HashMap::new();
+    let mut layer = None;
+    while let Ok(mut now) = ask.recv() {
+        while let Ok(newer) = ask.try_recv() {
+            now = newer;
+        }
+        let (l, at, clock) = now;
+        if layer.replace(l) != Some(l) {
+            sent.clear();
+        }
+        sent.retain(|_, p| flat(*p).distance(at) < FAR);
+        let (_, x, z) = key(l, at);
+        let ring = (NEAR / BLOCK).ceil() as i32;
+        let mut homes: Vec<_> = (-ring..=ring)
+            .flat_map(|i| (-ring..=ring).map(move |j| (l.id(), x + i, z + j)))
+            .filter_map(|k| blocks.get(&k))
+            .flatten()
+            .filter(|(_, b)| flat(b.pos).distance(at) < NEAR && !sent.contains_key(&b.seed))
+            .collect();
+        homes.sort_by(|a, b| flat(a.1.pos).distance(at).total_cmp(&flat(b.1.pos).distance(at)));
+        for street in homes.chunks(24) {
+            let mut lives = vec![];
+            for &&(i, b) in street {
+                let d: &District = people::district(i);
+                lives.extend((0..b.floors).flat_map(|floor| d.family(b, floor)));
+                sent.insert(b.seed, b.pos);
+            }
+            for life in &mut lives {
+                life.at(clock);
+            }
+            if tell.send(lives).is_err() {
+                return;
+            }
+        }
+    }
+}
+
+impl Neighbours {
+    /// Region, body, pace and race of each baked character, in index order.
+    pub fn cast(&mut self, rows: impl Iterator<Item = [f32; 4]>) {
+        self.wardrobe.clear();
+        self.pace.clear();
+        for (i, [region, body, pace, race]) in rows.enumerate() {
+            self.wardrobe.entry((race as u8, region as u8, body as u8)).or_default().push(i);
+            self.pace.push(pace);
+        }
+    }
+    fn outfit(&self, p: &people::Person) -> Option<usize> {
+        let fits = self.wardrobe.get(&(p.race as u8, p.faction, p.body as u8))?;
+        Some(fits[p.look as usize % fits.len()])
+    }
+
+    /// Adds rows of serial, model, x, y, z, facing, clip and clip rate.
+    #[allow(clippy::too_many_arguments)]
+    pub fn step(&mut self, world: &Varld, t: f64, eye: Vec3, me: Option<Vec3>, dt: f32, limit: usize, reach: f32, out: &mut Vec<f32>) {
+        if self.pace.is_empty() {
+            return;
+        }
+        let l = Layer::at(eye);
+        let at = flat(eye);
+        let (ask, got) = self.line.get_or_insert_with(|| {
+            let (ask, asked) = channel();
+            let (tell, told) = channel();
+            std::thread::Builder::new().name("veyr-register".into()).spawn(|| register(asked, tell)).expect("The register needs a thread");
+            (ask, told)
+        });
+        if self.asked.is_none_or(|(k, p)| k != l || p.distance(at) > 24.) {
+            if self.asked.is_some_and(|a| a.0 != l) {
+                self.lives.clear();
+            }
+            self.lives.retain(|_, s| flat(s.life.home().pos).distance(at) < FAR);
+            self.asked = Some((l, at));
+            let _ = ask.send((l, at, t));
+        }
+        let arrived: Vec<Life> = got.try_iter().flatten().collect();
+        for life in arrived {
+            let Some(model) = self.outfit(&life.person) else { continue };
+            if Layer::at(life.home().pos) != l {
+                continue;
+            }
+            self.serial = (self.serial + 1) % SERIAL;
+            let serial = SERIAL + self.serial;
+            self.lives.entry(life.person.id()).or_insert(Shown { life, serial, model, due: 0., stance: Stance::default() });
+        }
+
+        self.close = None;
+        let mut close = 2.6;
+        let mut near = vec![];
+        for s in self.lives.values_mut() {
+            if t < s.due && s.due - t < 60. {
+                continue;
+            }
+            let now = s.life.at(t);
+            let d = now.at.at.distance(eye);
+            if d > reach || now.indoors && d > INSIDE {
+                // Nobody walks faster than 1.5 m/s. Leave room for a glider.
+                s.due = t + ((d - reach) / 40.).clamp(0.1, 6.) as f64;
+                s.stance = Stance::default();
+                continue;
+            }
+            near.push((d, now, s));
+        }
+        near.sort_by(|a, b| a.0.total_cmp(&b.0));
+        for (i, (d, now, s)) in near.into_iter().enumerate() {
+            if i >= limit {
+                s.stance = Stance::default();
+                continue;
+            }
+            if let Some(gap) = me.map(|me| me.distance(now.at.at)).filter(|&g| g < close && now.doing != Doing::Sleep) {
+                close = gap;
+                self.close = Some(s.life.person.id());
+            }
+            let mut goal = now.at.at;
+            if !now.indoors && l != Layer::Drift {
+                let ground = if d < 45. { world.hojd(goal.x, goal.z, l == Layer::Under) } else { goal.y };
+                if (ground - goal.y).abs() < 1.2 {
+                    goal.y = ground;
+                }
+            }
+            let clip = match now.doing {
+                Doing::Walk => WALK,
+                Doing::Sleep => LIE,
+                Doing::Eat | Doing::Rest => SIT,
+                Doing::Work | Doing::Cook => CRAFT,
+                // A game has its pauses.
+                Doing::Play if (t * 0.11 + s.serial as f64 * 0.37).fract() < 0.6 => CRAFT,
+                _ => IDLE,
+            };
+            let face = now.at.facing.x.atan2(now.at.facing.y);
+            let yielding = me.filter(|_| clip != LIE && clip != SIT);
+            let (pos, yaw, clip) = s.stance.ease(goal, face, clip, yielding, dt);
+            let rate = if clip == WALK { s.life.person.speed() / self.pace[s.model] } else { 1. };
+            out.extend([s.serial as f32, s.model as f32, pos.x, pos.y, pos.z, yaw, clip, rate]);
+        }
+    }
+
+    /// The person beside the traveller, unless they sleep.
+    pub fn close(&self) -> Option<&Life> {
+        self.close.and_then(|id| self.lives.get(&id)).map(|s| &s.life)
+    }
+    pub fn greet(&mut self, t: f64) -> VarDictionary {
+        self.close.map_or(VarDictionary::new(), |id| self.about(id, t))
+    }
+    /// One resident by their lasting id, while their home is in the register.
+    pub fn about(&mut self, id: u64, t: f64) -> VarDictionary {
+        let Some(s) = self.lives.get_mut(&id) else { return VarDictionary::new() };
+        let now = s.life.at(t);
+        let p = &s.life.person;
+        let family: PackedStringArray = people::find_household(p.home).iter().filter(|q| q.home != p.home).map(|q| GString::from(q.given)).collect();
+        vdict! {
+            "id" => p.id() as i64,
+            "name" => format!("{} {}", p.given, p.family).as_str(),
+            "given" => p.given,
+            "age" => p.age as i32,
+            "doing" => format!("{:?}", now.doing).to_lowercase().as_str(),
+            "plan" => format!("{:?}", now.plan).to_lowercase().as_str(),
+            "trade" => s.life.work.map_or(String::new(), |w| format!("{:?}", w.1).to_lowercase()).as_str(),
+            "kin" => format!("{:?}", p.kin).to_lowercase().as_str(),
+            "family" => &family,
+            "at" => Vector3::new(now.at.at.x, now.at.at.y, now.at.at.z),
+            "indoors" => now.indoors,
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use people::Body;
+    use std::collections::HashSet;
+
+    /// Walk into a district, out of it and back. The same people are home.
+    #[test]
+    fn people_survive_the_traveller() {
+        let world = Varld::default();
+        let mut n = Neighbours::default();
+        n.cast((0..96).map(|i| [(i / 3 % 4) as f32, (i % 3) as f32, 0.5, (i / 12) as f32]));
+        let town = &towns::outer()[1];
+        let door = town.buildings[town.buildings.len() / 2].pos + Vec3::Y * 1.7;
+        let clock = 1440. * 3. + 90.;
+        let look = |n: &mut Neighbours, eye: Vec3, t: f64| {
+            let mut rows = vec![];
+            for _ in 0..200 {
+                rows.clear();
+                n.step(&world, t, eye, None, 0.1, 60, 120., &mut rows);
+                std::thread::sleep(std::time::Duration::from_millis(5));
+            }
+            rows.len() / 8
+        };
+        assert!(look(&mut n, door, clock) > 0, "an empty street");
+        let ids = |n: &Neighbours| n.lives.iter().filter(|(_, s)| s.life.home().pos.distance(door) < 200.).map(|(id, s)| (*id, s.model)).collect::<HashSet<_>>();
+        let before = ids(&n);
+        assert!(before.len() > 50, "{}", before.len());
+        look(&mut n, door + Vec3::X * 5000., clock + 50.);
+        assert!(ids(&n).is_empty());
+        look(&mut n, door, clock + 100.);
+        assert_eq!(before, ids(&n));
+        assert!(before.iter().all(|&(id, _)| people::find(id).is_some_and(|l| (l.person.age < 15) == (l.person.body == Body::Child))));
+    }
+}

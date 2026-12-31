@@ -1,6 +1,6 @@
 //! The street, the courtyard and the skyline share their dimensions with the host.
 //! Coordinates stay local to the plot until the caller batches the mesh.
-use crate::bygg::{B, GLOD, M4};
+use crate::bygg::{B, BLIND, GLOD, LAMP_PANE, M4, PANE};
 use crate::kit::{BRONS, VAV};
 use karna::varld::towns::{
     Building, Front, Part, Roof, RoofKind, STOREY, Style, Tag, Use, parts, roofs,
@@ -103,6 +103,50 @@ fn line(b: &mut B, a: Vec3, z: Vec3, radius: f32) {
 
 fn slab(b: &mut B, c: Vec3, e: Vec3) {
     b.lada(c, e.x, e.y, e.z);
+}
+
+/// Someone lives behind roughly two windows in five. The choice belongs to
+/// the house, so a lamp seen from the ridge is still there at the doorstep.
+fn lamp(h: &Building, part: Part) -> Option<u32> {
+    if !matches!(h.kind, Use::House | Use::Shop | Use::Hall | Use::Palace) {
+        return None;
+    }
+    let c = part.centre * 7.3;
+    let q = h
+        .seed
+        .wrapping_add((c.x as i32 as u32).wrapping_mul(0x9e37_79b9))
+        .wrapping_add((c.y as i32 as u32).wrapping_mul(0x85eb_ca6b))
+        .wrapping_add((c.z as i32 as u32).wrapping_mul(0xc2b2_ae35));
+    let q = (q ^ (q >> 15)).wrapping_mul(0x2c1b_3c6d);
+    let q = q ^ (q >> 13);
+    (q % 5 < 2).then(|| [0xffb45a, 0xffc677, 0xf79a48, 0xffd592][(q >> 8) as usize & 3])
+}
+
+/// Far off the opening is a sheet of glass. Up close it stays open by day,
+/// with a rolled blind at its head. Cloth never blocks the simulation.
+fn glaze(b: &mut B, h: &Building, part: Part, lod: u8, dark: u32) {
+    let (x, y) = (part.half.x, part.half.y);
+    let lit = lamp(h, part);
+    if lod != 0 {
+        let at = Z * (part.half.z + 0.07);
+        let mask = if lit.is_some() { LAMP_PANE } else { PANE };
+        b.f(lit.unwrap_or(dark)).mask(mask).fyr(
+            at - X * x - Y * y,
+            at + X * x - Y * y,
+            at + X * x + Y * y,
+            at - X * x + Y * y,
+        );
+    } else if let Some(colour) = lit {
+        let led = b.led;
+        b.led[1] = b.m.p(Y * (y - 0.12)).y;
+        b.f(colour).mask(BLIND).duk(
+            X * -x - Y * y,
+            X * x - Y * y,
+            X * x + Y * y,
+            X * -x + Y * y,
+        );
+        b.led = led;
+    }
 }
 
 pub fn draw(b: &mut B, h: &Building, lod: u8) {

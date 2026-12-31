@@ -67,7 +67,7 @@ void fragment() {
     EMISSION = ALBEDO * bright;
 }
 void light() {
-    DIFFUSE_LIGHT += mjukt(dot(NORMAL, LIGHT)) * ATTENUATION * LIGHT_COLOR / PI;
+    DIFFUSE_LIGHT += malat(NORMAL, LIGHT, ATTENUATION, LIGHT_COLOR, LIGHT_IS_DIRECTIONAL, VIEW_MATRIX);
     if (kind > 0.5 && kind < 3.5) {
         float s = pow(max(0.0, dot(NORMAL, normalize(LIGHT + VIEW))), 42.0);
         SPECULAR_LIGHT += ATTENUATION * LIGHT_COLOR * 0.26 * s;

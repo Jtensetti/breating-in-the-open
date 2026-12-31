@@ -12,6 +12,7 @@ mod island_neighbours;
 pub(crate) mod islands;
 mod households;
 mod drovers;
+pub(crate) mod reach;
 
 pub(crate) fn casting_voice(id: u64, clapper: Option<bool>) -> Option<(String, &'static str)> {
     households::resident(id).or_else(|| drovers::speaker(id)).map(|(who, line)| (who.to_owned(), line))
@@ -75,6 +76,7 @@ pub fn befolkning(c: Cell) -> Vec<Bo> {
         roads::wild::populate(c, &mut homes);
         roads::commons::keep_streets_safe(c, &mut homes);
         island_neighbours::populate(c, &mut homes);
+        reach::populate(c, &mut homes);
     } else if c.rum == 0 && c.under {
         firebox::populate(c, &mut homes);
         drovers::below(c, &mut homes);
@@ -207,7 +209,7 @@ pub fn ny_bo(s: &Sim, b: &Bo) -> Varelse {
     e.yaw = (b.id % 628) as f32 / 100.0;
     islands::resume(&mut e, s.tid);
     roads::resume(s, &mut e);
-    if e.id == firebox::WIDOW { firebox::resume(s, &mut e); }
+    if firebox::lone(e.id) { firebox::resume(s, &mut e); }
     e
 }
 #[cfg(test)]

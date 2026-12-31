@@ -56,6 +56,9 @@ pub(super) fn draw(b: &mut B, h: &Building, lod: u8) {
                     let (x, y, z) = (d.x, d.y, d.z);
                     let street = c.z > h.hz - 0.25;
                     let door = part.tag == Door;
+                    if !door {
+                        glaze(b, h, part, lod, 0x221f2b);
+                    }
                     if lod == 0 {
                         // Four jambs and reveals bridge the thickness of the two plaster faces.
                         for s in [-1., 1.] {
@@ -72,7 +75,9 @@ pub(super) fn draw(b: &mut B, h: &Building, lod: u8) {
                             }
                         }
                     } else {
-                        plate(b.f(0x221f2b), Z * (z + 0.043), x, y);
+                        if door {
+                            plate(b.f(0x221f2b), Z * (z + 0.043), x, y);
+                        }
                     }
                     if !street {
                         if !door && lod == 0 {

@@ -1,0 +1,106 @@
+extends Node3D
+## Residents and passers-by. The client library says who is near and where
+## (klient/src/neighbours.rs and residents.rs). This node dresses them, loading each character
+## in the background the first time someone wears it.
+
+const FOLDER := "res://residents/"
+const CLOSE := [11.0, 20.0, 32.0]
+const LIMIT := [14, 28, 48]
+const REACH := [70.0, 105.0, 150.0]
+## Characters kept in memory after the last wearer has left.
+const SPARE := 40
+## Row value for somebody asleep. The others follow ResidentFigure.Clip.
+const LIE := 4
+
+var _files := PackedStringArray()
+var _models := {}      # index: [ResidentModel, Texture2D]
+var _loading := {}     # index: path
+var _figures := {}     # id: ResidentFigure
+var _leaving: Array[ResidentFigure] = []
+
+func setup(varld: Node) -> void:
+	var index: Array = JSON.parse_string(FileAccess.get_file_as_string(FOLDER + "index.json"))
+	var rows := PackedVector4Array()
+	for m: Array in index:
+		_files.append(FOLDER + m[0] + ".res")
+		rows.append(Vector4(m[1], m[2], m[3], m[4]))
+	varld.resident_cast(rows)
+
+func _ready_model(i: int) -> Array:
+	if not _models.has(i) and not _loading.has(i) and _loading.size() < 3:
+		ResourceLoader.load_threaded_request(_files[i], "", false, ResourceLoader.CACHE_MODE_IGNORE)
+		_loading[i] = true
+	return _models.get(i, [])
+
+## Finish every load, also when the wearer has walked away meanwhile.
+func _collect() -> void:
+	for i: int in _loading.keys():
+		if ResourceLoader.load_threaded_get_status(_files[i]) == ResourceLoader.THREAD_LOAD_IN_PROGRESS: continue
+		var model: ResidentModel = ResourceLoader.load_threaded_get(_files[i])
+		_loading.erase(i)
+		if model: _models[i] = [model, ImageTexture.create_from_image(model.bones)]
+
+func step(varld: Node, hour: float, eye: Vector3, delta: float, quality: int) -> void:
+	_collect()
+	var rows: PackedFloat32Array = varld.residents(hour, eye, delta, LIMIT[quality], REACH[quality])
+	var seen := {}
+	for r in range(0, rows.size(), 8):
+		var id := int(rows[r])
+		var at := Vector3(rows[r + 2], rows[r + 3], rows[r + 4])
+		var figure: ResidentFigure = _figures.get(id)
+		if figure == null:
+			var got := _ready_model(int(rows[r + 1]))
+			if got.is_empty(): continue
+			figure = ResidentFigure.new()
+			add_child(figure)
+			figure.dress(got[0], got[1], fposmod(id * 0.731, 7.0))
+			figure.set_meta("model", int(rows[r + 1]))
+			_figures[id] = figure
+		seen[id] = true
+		var clip := int(rows[r + 6])
+		if clip == LIE:
+			# On their back with the head by the wall.
+			var head := Vector3(sin(rows[r + 5]), 0.0, cos(rows[r + 5]))
+			figure.transform = Transform3D(Basis(head.cross(Vector3.UP), head, Vector3.UP), at - head * figure.model.height * 0.5 + Vector3.UP * 0.12)
+			clip = 0
+		else:
+			figure.transform = Transform3D(Basis(Vector3.UP, rows[r + 5]), at)
+		figure.step(delta, clip, rows[r + 7], at.distance_to(eye) < CLOSE[quality], false)
+	for id: int in _figures.keys():
+		if not seen.has(id):
+			_leaving.append(_figures[id])
+			_figures.erase(id)
+	for figure in _leaving.duplicate():
+		figure.step(delta, 0, 1.0, false, true)
+		if figure.gone():
+			_leaving.erase(figure)
+			figure.queue_free()
+	if _models.size() > SPARE + _figures.size(): _forget()
+
+func _forget() -> void:
+	var worn := {}
+	for f: ResidentFigure in _figures.values() + _leaving: worn[f.get_meta("model")] = true
+	for i: int in _models.keys():
+		if not worn.has(i):
+			_models.erase(i)
+			return
+
+## Ask once for what they are doing, then for their trade, then for home.
+var _heard := {}
+func greet(who: Dictionary, hud: Node) -> void:
+	if who.is_empty(): return
+	var n: int = _heard.get(who.id, 0)
+	_heard[who.id] = n + 1
+	var line := ""
+	match n % 3:
+		0: line = Text.t("folk_%s" % (("to_" + who.plan) if who.doing == "walk" else who.doing))
+		1:
+			if who.trade != "": line = Text.t("folk_trade_" + who.trade)
+			else: line = Text.t("folk_child" if who.age < 15 else "folk_elder" if who.age >= 70 else "folk_idle")
+		2:
+			if who.family.is_empty(): line = Text.t("folk_alone")
+			else: line = Text.t("folk_home_%d" % (int(who.id >> 16) % 3), [who.family[int(who.id >> 16) % who.family.size()]])
+	hud.tal(who.name, line)
+
+func count() -> int:
+	return _figures.size()

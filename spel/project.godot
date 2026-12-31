@@ -42,10 +42,16 @@ renderer/rendering_method.mobile="gl_compatibility"
 textures/vram_compression/import_etc2_astc=false
 lights_and_shadows/directional_shadow/size=2048
 anti_aliasing/quality/msaa_3d=1
-limits/opengl/max_lights_per_object=8
+limits/opengl/max_lights_per_object=12
 
 [shader_globals]
 vind={"type": "vec2", "value": Vector2(1, 0)}
 andning={"type": "float", "value": 0.0}
 spelare={"type": "vec3", "value": Vector3(0, 0, 0)}
 rorelse={"type": "float", "value": 1.0}
+himmelsken={"type": "vec3", "value": Vector3(0, 0, 0)}
+markstuds={"type": "vec3", "value": Vector3(0, 0, 0)}
+nollpunkt={"type": "vec2", "value": Vector2(0, 0)}
+horisont={"type": "vec4", "value": Vector4(0, 0, 0, 0)}
+molnskugga={"type": "vec4", "value": Vector4(0, 0, 0, 0)}
+penslar={"type": "sampler2D", "value": "res://bilder/paint.png"}

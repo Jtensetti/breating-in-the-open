@@ -5,18 +5,20 @@ global uniform vec2 vind;
 global uniform float rorelse;
 uniform vec3 himmel : source_color = vec3(0.55, 0.78, 0.92);
 varying vec3 varld;
+varying vec3 nar;   // the same surface, counted from a nearby mark
 varying vec3 stream;
 float h2(vec2 p) { p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
 float brus(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y); }
 void vertex() {
 	varld = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	nar.xz = nara_plats(MODEL_MATRIX, VERTEX); nar.y = varld.y;
 	// Decode before interpolation so tidal water blends into a still
 	// estuary instead of picking up the sea's unused colour channels.
 	float flowing = step(0.09, COLOR.g) * (1.0 - step(0.96, COLOR.g));
 	float river = flowing * step(0.25, COLOR.g);
 	stream = vec3((COLOR.ba - vec2(0.5)) * 4.0, 1.0) * flowing;
 	float t = TIME * rorelse;
-	float lift = (sin(varld.x * 0.35 + t * 1.1) + sin(varld.z * 0.27 - t * 0.9));
+	float lift = (sin(nar.x * 0.35 + t * 1.1) + sin(nar.z * 0.27 - t * 0.9));
 	VERTEX.y += lift * mix(0.05, 0.018, COLOR.g) * (1.0 - river) * rorelse;
 }
 
@@ -31,12 +33,12 @@ void fragment() {
 	// In the flooded workings, only faint ripples reach the pump.
 	float below = step(0.75, COLOR.g);
 	float t = TIME * rorelse;
-	vec2 p = varld.xz; vec2 v = mix(vind * 0.25, vec2(0.032, 0.017), below) * (1.0 - stream.z * step(0.25, COLOR.g));
+	vec2 p = nar.xz; vec2 v = mix(vind * 0.25, vec2(0.032, 0.017), below) * (1.0 - stream.z * step(0.25, COLOR.g));
 	float e = 0.25;
 	float a = brus(p * 0.5 + v * t) + brus(p * 1.3 - v.yx * t * 1.4) * 0.5;
 	float ax = brus((p + vec2(e, 0)) * 0.5 + v * t) + brus((p + vec2(e, 0)) * 1.3 - v.yx * t * 1.4) * 0.5;
 	float az = brus((p + vec2(0, e)) * 0.5 + v * t) + brus((p + vec2(0, e)) * 1.3 - v.yx * t * 1.4) * 0.5;
-	vec3 slope = cross(dFdx(varld), dFdy(varld));
+	vec3 slope = cross(dFdx(nar), dFdy(nar));
 	vec2 tilt = slope.xz * sign(slope.y) / max(abs(slope.y), 0.000001);
 	vec3 n = normalize(vec3((a - ax) * 0.55, 1.0, (a - az) * 0.55)
 		+ vec3(tilt.x, 0.0, tilt.y) * stream.z);
@@ -44,7 +46,10 @@ void fragment() {
 	float fres = pow(1.0 - clamp(dot(n, titt), 0.0, 1.0), 3.0);
 	vec3 grund = lin(vec3(0.33, 0.74, 0.72)), djupt = lin(vec3(0.06, 0.31, 0.44));
 	vec3 f = mix(grund, djupt, smoothstep(0.0, 0.75, djup));
-	float skum = (1.0 - smoothstep(0.02, 0.13, djup + (a - 0.75) * 0.06 + sin(t * 0.8 + varld.x * 0.2 + varld.z * 0.13) * 0.012)) * step(0.0001, djup);
+	// Long strokes of colour lie across the swell and travel with it.
+	vec3 strokes = texture(penslar, p * vec2(0.055, 0.085) + v * t * 0.10).rgb - 0.5;
+	f *= 1.0 + (strokes.r * 0.24 + strokes.b * 0.16) * (1.0 - below);
+	float skum = (1.0 - smoothstep(0.02, 0.13, djup + (a - 0.75) * 0.06 + sin(t * 0.8 + nar.x * 0.2 + nar.z * 0.13) * 0.012)) * step(0.0001, djup);
 	if (stream.z > 0.001) {
 		float speed = length(stream.xy);
 		vec2 forward = stream.xy / max(speed, 0.01);
@@ -68,12 +73,12 @@ void fragment() {
 	f = mix(f, lin(vec3(0.33, 0.35, 0.18)), fen * (0.7 + 0.15 * a));
 	skum = mix(skum, 0.7 + 0.14 * a, fall * smoothstep(0.15, 1.40, length(tilt)));
 	f = mix(f, lin(vec3(0.31, 0.88, 0.73)), vent * (0.43 + 0.17 * a));
-	f = mix(f, mix(lin(himmel), lin(vec3(0.11,0.24,0.28)), below), fres * 0.65);
+	f = mix(f, mix(lin(himmel), lin(vec3(0.11,0.24,0.28)), below), clamp(fres * 0.72 * (1.0 + strokes.r * 0.5), 0.0, 1.0));
 	EMISSION = mineral * below * (0.17 + 0.04 * a) + vent * vec3(0.014, 0.07, 0.04);
 	f = mix(f, vec3(0.9), skum * 0.75);
 	// Solglitter
-	float g = smoothstep(1.12, 1.3, a) * (1.0 - smoothstep(60.0, 260.0, length(varld - CAMERA_POSITION_WORLD)));
-	ALBEDO = f + g * mix(0.22, 0.035, below);
+	float g = smoothstep(1.10, 1.24, a + strokes.b * 0.25) * (1.0 - smoothstep(60.0, 260.0, length(varld - CAMERA_POSITION_WORLD)));
+	ALBEDO = f * mix(0.80, 1.0, below) + g * mix(0.22, 0.035, below);
 	NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);
 	// Looking down into the Inkwell opens a window onto the fry.
 	// Keep the distant surface and the white lip of the ford intact.

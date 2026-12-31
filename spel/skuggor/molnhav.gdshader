@@ -5,32 +5,33 @@ uniform vec3 kant : source_color;
 uniform vec3 sol : source_color;
 uniform float dag;
 uniform vec2 drift;
+uniform float gryn = 0.0;
+global uniform vec2 nollpunkt;
+global uniform sampler2D penslar : filter_linear_mipmap, repeat_enable;
 varying vec3 p;
-
-float brus(vec2 q) {
-	vec2 i=floor(q), a=fract(q);
-	a=a*a*(3.-2.*a);
-	vec4 s=dot(i,vec2(1.,157.))+vec4(0.,1.,157.,158.);
-	vec4 n=fract(sin(s)*43758.5453);
-	return mix(mix(n.x,n.y,a.x),mix(n.z,n.w,a.x),a.y);
-}
 
 // Mellan skären. Världskoordinater gör att öppningarna ligger kvar
 // när man cirklar över dem. Fallande höjd öppnar sikten mot landningen.
 void vertex() {
 	p = (MODEL_MATRIX * vec4(VERTEX,1.)).xyz;
 }
+float heap(vec2 q) {
+	return 0.66*texture(penslar,q).g + 0.24*texture(penslar,q*3.1+0.37).g + 0.10*texture(penslar,q*8.3).g;
+}
 void fragment() {
-	vec2 q = p.xz*0.009 + drift;
-	float grov = brus(q);
+	vec2 q = (p.xz - nollpunkt)*0.00095 + drift*0.23;
 	float d = distance(p.xz,CAMERA_POSITION_WORLD.xz);
-	float nara = 1.-smoothstep(220.,770.,d);
-	float detalj = 0.53*brus(q*3.3) + 0.27*brus(q*7.7) + 0.13*brus(q*16.5) + 0.07*brus(q*30.4);
-	float fylld = 0.56*grov + 0.44*detalj;
-	float ljust = smoothstep(0.28,0.7,fylld + 0.36*(grov-brus(q+vec2(0.19,0.1))));
-	vec3 skugga = mix(kant*0.58,vec3(0.55,0.73,0.91),dag);
-	vec3 ljus = mix(kant*0.87, mix(vec3(1.,0.99,0.98),sol,0.25),dag);
-	ALBEDO = mix(kant*vec3(0.86,0.9,0.96),mix(skugga,ljus,ljust),0.38 + 0.62*nara);
-	float tacke = smoothstep(0.26,0.47,fylld);
+	float nara = 1.-smoothstep(260.,900.,d);
+	float fylld = heap(q);
+	// Compare with the cloud toward the sun to find lit shoulders and folds.
+	float slope = fylld - heap(q+vec2(0.021,0.012));
+	float brush = texture(penslar,q*vec2(4.6,7.0)).r - 0.5;
+	float lit = smoothstep(-0.16,0.13,slope + (fylld-0.5)*0.34 + brush*0.07);
+	vec3 skugga = mix(kant*0.50,mix(vec3(0.40,0.52,0.78),vec3(0.55,0.42,0.62),gryn),dag);
+	vec3 mitt = mix(kant*0.68,mix(vec3(0.70,0.80,0.93),vec3(0.95,0.64,0.58),gryn),dag);
+	vec3 ljus = mix(kant*0.95,mix(vec3(0.97,0.975,0.97),vec3(1.0,0.86,0.62),gryn),dag);
+	vec3 c = mix(mix(skugga,mitt,smoothstep(0.0,0.5,lit)),ljus,smoothstep(0.5,0.95,lit));
+	ALBEDO = mix(mix(kant,mitt,0.55),c,0.30 + 0.70*nara);
+	float tacke = smoothstep(0.34,0.52,fylld + brush*0.05);
 	ALPHA = mix(1.,tacke,nara)*smoothstep(208.,294.,CAMERA_POSITION_WORLD.y)*(1.-smoothstep(1450.,2210.,d));
 }

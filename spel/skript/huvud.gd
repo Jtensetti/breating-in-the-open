@@ -32,6 +32,8 @@ var miljo := Environment.new()
 var himmel := ShaderMaterial.new()
 var hav := MeshInstance3D.new()
 var molnmat := ShaderMaterial.new()
+var atmosphere := preload("res://skript/atmosphere.gd").new()
+var residents := preload("res://skript/residents.gd").new()
 var hud: Control
 var menyer: Control
 var tabeller: Dictionary
@@ -114,6 +116,8 @@ func _ready() -> void:
 	sol.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	sol.directional_shadow_max_distance = 90.0
 	sol.shadow_blur = 1.4
+	add_child(atmosphere)
+	atmosphere.setup(miljo, himmel)
 	add_child(sol)
 	kam.far = 3200.0
 	kam.near = 0.12
@@ -121,8 +125,11 @@ func _ready() -> void:
 	kam.make_current()
 	add_child(gard)
 	gard.bygg(varld)
+	atmosphere.windows = gard.windows
 	add_child(fyrar)
 	add_child(worksites)
+	add_child(residents)
+	residents.setup(varld)
 	add_child(picnic)
 	add_child(commons_wildlife)
 	for site in [wind_sails, shade, orange_line, waterline, crossings, wards, rescue_lines, yards, yard_family, river_shoal]:
@@ -156,20 +163,21 @@ func _ready() -> void:
 		add_child(auto)
 
 func _grasmesh() -> ArrayMesh:
-	# En tuva: tre långa böjda strån, tre korta och en blomkrona som gras.gdshader
-	# fäller ihop där ingen blomma växer. 47 hörn. UV och NORMAL förklaras i skuggan.
+	# Three long arched blades, three short ones, a skirt of seven low blades that
+	# knits neighbouring tufts together, and one flower head. gras.gdshader folds the
+	# head away where nothing blooms and explains UV and NORMAL. 82 vertices.
 	var v := PackedVector3Array(); var u := PackedVector2Array(); var c := PackedColorArray(); var n := PackedVector3Array()
 	var ix := PackedInt32Array()
-	var hojder := PackedFloat32Array([0.66, 0.56, 0.48, 0.36, 0.31, 0.27])
-	for i in 6:
+	var hojder := PackedFloat32Array([0.66, 0.56, 0.48, 0.36, 0.31, 0.27, 0.25, 0.21, 0.27, 0.19, 0.24, 0.22, 0.18])
+	for i in 13:
 		var lang := i < 3
 		var a := i * 2.4
 		var r := Vector3(cos(a), 0, sin(a))
 		var s := Vector3(-sin(a), 0, cos(a))
-		var b := r * (0.03 + 0.025 * i)
+		var b := r * (0.03 + 0.025 * i if i < 6 else 0.17 + 0.045 * ((i * 3) % 7))
 		var h := hojder[i]
 		var fall := h * (0.5 if lang else 0.62)
-		var halv := 0.024 if lang else 0.028
+		var halv := 0.024 if lang else (0.028 if i < 6 else 0.034)
 		# Varje nivå: höjd, hur långt strået lutat ut, bredd
 		var nivaer := PackedVector3Array([Vector3(0, 0, 1), Vector3(0.4, 0.1, 0.92), Vector3(0.78, 0.46, 0.6)]) if lang else PackedVector3Array([Vector3(0, 0, 1), Vector3(0.5, 0.25, 0.85)])
 		var bas := v.size()
@@ -211,6 +219,7 @@ func _val() -> void:
 	get_viewport().msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X][g]
 	get_viewport().scaling_3d_scale = [0.75, 1.0, 1.0][g]
 	sol.shadow_enabled = g > 0
+	atmosphere.quality(g)
 	RenderingServer.global_shader_parameter_set("rorelse", 0.35 if Val.v.mindre_rorelse else 1.0)
 
 # ---- Den egna servern ----
@@ -351,6 +360,7 @@ func _process(dt: float) -> void:
 			if auto: auto.handelse(h)
 	_kamera(dt)
 	_ljussatt(dt)
+	residents.step(varld, _day_fraction(varld.tid()), kam.position, dt, varld.kvalitet)
 	var tid := varld.tid()
 	RenderingServer.global_shader_parameter_set("andning", varld.andning())
 	var a := varld.andning()
@@ -443,6 +453,8 @@ func _knappar(s: Vector2) -> int:
 			if Input.is_action_just_pressed("anvand"):
 				if handling == "ward_trade": kmd({"Barter": int(g[2])})
 				else: menyer.visa_flikar("tillverka")
+		elif handling == "greet":
+			if Input.is_action_just_pressed("anvand"): residents.greet(varld.greet(), hud)
 		elif handling in ["ga_in", "valj_folk"]:
 			if Input.is_action_just_pressed("anvand"):
 				if handling == "valj_folk": menyer.visa_valj_folk()
@@ -585,6 +597,9 @@ func _kamera(dt: float) -> void:
 func _day_fraction(tid: float) -> float:
 	return fposmod(tid / 1440.0 + 0.36, 1.0) if klocka < 0.0 else klocka
 
+func _blanda(w: Vector4, a: Color, b: Color, c: Color, d: Color) -> Color:
+	return a * w.x + b * w.y + c * w.z + d * w.w
+
 func _ljussatt(dt: float) -> void:
 	var tid := varld.tid()
 	var kl := _day_fraction(tid)   # 0 = midnatt, 0.5 = mitt på dagen
@@ -610,6 +625,27 @@ func _ljussatt(dt: float) -> void:
 	elif region == 1: kant = kant.lerp(Color(0.72, 0.93, 0.88) * lerpf(0.3, 1.0, dag), 0.4)
 	elif region == 2: kant = kant.lerp(Color(0.84, 0.91, 0.98) * lerpf(0.3, 1.0, dag), 0.6); moln = 0.6; dis = 0.0014
 	elif region == 3: kant = kant.lerp(Color(0.62, 0.58, 0.78) * lerpf(0.3, 1.0, dag), 0.5); topp = topp.lerp(Color(0.24, 0.24, 0.48), 0.4 * dag); moln = 0.85
+	# Past the home waters the air follows the ground: frost, dry salt, soot, damp.
+	var land: Vector4 = varld.climate(p) if mall < 0 else Vector4.ZERO
+	var fjarr := clampf(land.x + land.y + land.z + land.w, 0.0, 1.0)
+	if fjarr > 0.0:
+		var ljust := lerpf(0.26, 1.0, dag)
+		var luft := _blanda(land, Color("dbe8f6"), Color("f6dcae"), Color("c48f78"), Color("bfe3d2"))
+		var valv := _blanda(land, Color("4f86c4"), Color("2f7fc4"), Color("566a94"), Color("3c86bd"))
+		var stral := _blanda(land, Color("f3f6ff"), Color("ffe9c4"), Color("ffd2a4"), Color("fff6dc"))
+		kant = kant.lerp(luft * ljust, 0.72 * fjarr * (1.0 - 0.45 * gryn))
+		topp = topp.lerp(valv, 0.65 * fjarr * dag * (1.0 - 0.6 * gryn))
+		sf = sf.lerp(stral, 0.7 * fjarr * dag * (1.0 - gryn))
+		dis = lerpf(dis, land.dot(Vector4(0.0015, 0.0016, 0.0024, 0.0019)), fjarr)
+		moln = lerpf(moln, land.dot(Vector4(0.62, 0.34, 0.86, 0.66)), fjarr)
+		# Snow and salt throw the sun back. Turn it down before they burn out.
+		ens *= lerpf(1.0, land.dot(Vector4(0.82, 0.80, 0.96, 1.0)), fjarr * dag)
+		# Pale ground under the moon is silver before it is blue.
+		var silver := clampf(land.x + land.y, 0.0, 1.0) * (1.0 - dag)
+		sf = sf.lerp(Color(0.56, 0.62, 0.74), 0.65 * silver)
+		amb = amb.lerp(Color(0.46, 0.52, 0.66), 0.65 * silver)
+	# After dark every horizon belongs to the same night, whatever the day's dust.
+	kant = kant.lerp(Color(0.085, 0.135, 0.27), 0.72 * (1.0 - dag) * (1.0 - gryn))
 	if p.y > 125.0 and mall < 0:
 		dis = 0.00165
 		topp = Color("10192e").lerp(Color("115da9"), dag)
@@ -623,6 +659,9 @@ func _ljussatt(dt: float) -> void:
 		sf = sf.lerp(Color("ffb365"),gryn*0.68)
 		amb = amb.lerp(Color("b6baff"),gryn*0.35)
 		miljo.adjustment_contrast = lerpf(1.02,1.075,gryn)
+		# The painted shade in ljus.gdshaderinc carries part of the old flat fill.
+		ae *= lerpf(0.86, 0.74, dag)
+		ens *= lerpf(1.0, 1.30, dag)
 	else: miljo.adjustment_contrast = 1.02
 	if varldmer.get("utandning", false): kant = kant.lerp(Color(1.0, 0.93, 0.7), 0.4); ens *= 1.12
 	if under:
@@ -645,6 +684,7 @@ func _ljussatt(dt: float) -> void:
 		hav.position = Vector3(kam.position.x,195.,kam.position.z)
 		molnmat.set_shader_parameter("kant",kant)
 		molnmat.set_shader_parameter("dag",dag)
+		molnmat.set_shader_parameter("gryn",gryn)
 		molnmat.set_shader_parameter("sol",sf)
 		molnmat.set_shader_parameter("drift",Vector2(0.81,0.38)*cos(fposmod(tid,60.)*TAU/60.))
 	himmel.set_shader_parameter("hojd", kam.position.y)
@@ -652,3 +692,6 @@ func _ljussatt(dt: float) -> void:
 	himmel.set_shader_parameter("soldir", Vector3(cos(v) * 0.85, sin(v), 0.42)); himmel.set_shader_parameter("natt", 1.0 - dag); himmel.set_shader_parameter("moln", moln)
 	himmel.set_shader_parameter("under", 1.0 if under or mall >= 0 else 0.0); himmel.set_shader_parameter("t", fposmod(tid, 20000.0))
 	varld.vatten_mat.set_shader_parameter("himmel", kant)
+	var air := miljo.fog_light_color.srgb_to_linear()
+	RenderingServer.global_shader_parameter_set("horisont", Vector4(air.r, air.g, air.b, miljo.fog_density))
+	atmosphere.step(k, tid, dag, gryn, moln, region, land, Vector3(cos(v) * 0.85, sin(v), 0.42).normalized(), varld.vind_vid(p) if inne else Vector2(0.55, 0.26), not under and mall < 0, kam)

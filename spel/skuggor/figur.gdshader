@@ -8,6 +8,7 @@ global uniform vec2 vind; global uniform float rorelse;
 global uniform vec3 spelare;
 // Orörda modellkoordinater håller tygstrukturen stilla mot den rörliga kroppen.
 varying vec3 pensel;
+varying vec2 plats;
 varying float materialtyp;
 varying vec3 farg; varying float glod; varying float blixt; varying float is_;
 mat2 r2(float a) { float s = sin(a), c = cos(a); return mat2(vec2(c, s), vec2(-s, c)); }
@@ -48,8 +49,20 @@ void fauna(inout vec3 p, inout vec3 n, int ben, vec3 led, float kna,
 		float fas, float amp, float pose, float t, float varsel) {
 	float fart = min(amp, 1.3);
 	float andas = sin(1.7 * t) * rorelse;
-	bool flyg = pose > 1.5 && pose < 2.5;
+	// 12 flutters, 14 soars, 13 swims. All three tuck the legs.
+	bool fladder = pose == 12.0, glid = pose == 14.0;
+	bool flyg = (pose > 1.5 && pose < 2.5) || fladder || glid;
 	bool hoof = pose == 11.0;
+	if (ben == 40 && kna > 0.0) {
+		// Swimmers and worms bend along the body. `kna` is their length.
+		float along = 0.5 - p.z / kna;
+		float wave = sin(t * mix(5.2, 1.5, smoothstep(0.5, 6.0, kna)) - along * 5.0 + fas);
+		float reach = (0.03 + 0.10 * along * along) * kna * rorelse;
+		p.x += wave * reach;
+		n.z += wave * 0.25 * n.x;
+		n = normalize(n);
+		return;
+	}
 	float run = hoof ? smoothstep(1.0,1.45,amp) : 0.0;
 	if (hoof && ben >= 41 && ben <= 44) {
 		hoof_stride(p,n,ben,led,kna,fas,amp,run);
@@ -69,7 +82,21 @@ void fauna(inout vec3 p, inout vec3 n, int ben, vec3 led, float kna,
 		vridy(p,n,led,0.12*andas+0.12*sin(fas)*fart);
 	} else if (ben == 47 || ben == 48) {
 		float sida = ben == 47 ? 1.0 : -1.0;
-		vridz(p,n,led,sida*(flyg ? 0.63+0.18*sin(t*5.2) : 0.055*andas+0.11*sin(fas)*fart));
+		if (fladder) {
+			// Fast wings beat in bursts and glide between them.
+			float burst = smoothstep(-0.5, 0.1, sin(t * 1.3));
+			vridz(p,n,led,sida*(0.22 + (0.10 + 0.78*burst)*sin(t*15.0)*rorelse));
+		} else if (glid) {
+			// The outer wing follows the root a moment later.
+			float ut = length(p.xz - led.xz);
+			vridz(p,n,led,sida*(0.10 + 0.24*sin(t*1.5 - ut*0.42)*rorelse));
+		} else if (kna > 0.0 && !flyg) {
+			// Folded along the flank. `kna` is the angle back from the shoulder.
+			vridz(p,n,led,-sida*0.16 + sida*0.03*andas);
+			vridy(p,n,led,sida*kna);
+		} else {
+			vridz(p,n,led,sida*(flyg ? 0.63+0.18*sin(t*5.2) : 0.055*andas+0.11*sin(fas)*fart));
+		}
 	} else if (ben == 49 || ben == 50) {
 		vridy(p,n,led,(ben == 49 ? 1.0 : -1.0)*(0.07*andas+varsel*0.31));
 	} else if (ben == 51) {
@@ -79,7 +106,7 @@ void fauna(inout vec3 p, inout vec3 n, int ben, vec3 led, float kna,
 	float kropp = smoothstep(0.0,0.95,p.y);
 	if (hoof) {
 		p.y += kropp * seat_rise(fas,amp,run);
-	} else {
+	} else if (!flyg) {
 		p.y += kropp * (0.008*andas + 0.032*abs(cos(fas))*fart - varsel*0.06);
 	}
 }
@@ -330,7 +357,13 @@ void vertex() {
 		} else if (yta == 5) { vec3 v = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz; float h = max(VERTEX.y - 0.5, 0.0); p.xz += (vind * (0.5 + 0.5 * sin(TIME * 1.3 + v.x * 0.2 + VERTEX.y * 0.4)) + vec2(sin(TIME * 2.7 + VERTEX.x * 2.0 + v.z), cos(TIME * 2.3 + VERTEX.z * 2.0)) * 0.35) * 0.018 * h * rorelse; }
 		if (yta == 1 && ben == 6) { p.z += sin(TIME * 3.0) * 0.1; }
 	}
+	if (yta == 17) {
+		// Each household draws its blind at its own moment.
+		float when = fract(sin(led.y * 78.2) * 437.5) * 0.35;
+		p.y = mix(led.y, p.y, smoothstep(0.30 + when, 0.62 + when, molnskugga.w));
+	}
 	pensel = VERTEX;
+	plats = nara_plats(MODEL_MATRIX, p);
 	VERTEX = p; NORMAL = n;
 	vec3 f = CUSTOM1.rgb; glod = 0.0;
 	if (yta == 1) { f *= COLOR.rgb * 1.12 + 0.03; }
@@ -366,6 +399,9 @@ void fragment() {
 		float ton = sin(strimma+sin(q.x*20.0))*vikt;
 		f *= 1.0 + 0.041*ton;
 	}
+	// Paint sits on the object and follows it. Skin and small tools keep a lighter touch.
+	f = penslat(f, vec2(pensel.x + pensel.z * 0.7, pensel.y + pensel.z * 0.3) * 0.45, 0.20);
+	f = ute(f, plats);
 	ALBEDO = f; ROUGHNESS = mix(0.95, 0.15, is_); SPECULAR = is_ * 0.6;
 	if (abs(materialtyp-7.0) < 0.5) {
 		ROUGHNESS = 0.31;
@@ -378,6 +414,27 @@ void fragment() {
 		ALBEDO = farg * 0.23;
 		EMISSION = farg * 1.45;
 	}
+	if (materialtyp > 14.5 && materialtyp < 17.5) {
+		vec3 n = NORMAL;
+		if (materialtyp < 16.5) {
+			// Old glass, uneven in the frame, holding a piece of the sky.
+			vec3 ray = mat3(INV_VIEW_MATRIX) * reflect(-VIEW, n);
+			float edge = pow(1.0 - clamp(dot(n, VIEW), 0.0, 1.0), 3.0);
+			float wave = texture(penslar, plats * 0.21 + pensel.y * 0.33).g - 0.5;
+			float sky = smoothstep(-0.25, 0.75, ray.y + wave * 0.5);
+			float day = 1.0 - molnskugga.w;
+			ALBEDO = mix(vec3(0.030, 0.032, 0.045), vec3(0.20, 0.32, 0.42), sky * 0.6) * (0.35 + 0.65 * day);
+			EMISSION = mix(vec3(0.05, 0.075, 0.10), vec3(0.34, 0.47, 0.56), sky) * (0.22 + 0.7 * edge) * day;
+			ROUGHNESS = 0.2; SPECULAR = 0.6;
+		}
+		if (materialtyp > 15.5) {
+			// Lamplight gathers low on the paper and fades toward the head.
+			float lamp = smoothstep(0.35, 0.8, molnskugga.w);
+			float paper = 0.80 + 0.45 * (texture(penslar, vec2(pensel.x + pensel.z, pensel.y) * 0.37).b - 0.2);
+			ALBEDO = mix(ALBEDO, farg * 0.30, lamp);
+			EMISSION = mix(materialtyp > 16.5 ? vec3(0.0) : EMISSION, farg * paper * 1.05, lamp);
+		}
+	}
 	if (abs(materialtyp - 14.0) < 0.5) {
 		ROUGHNESS = 0.27;
 		SPECULAR = 0.71;
@@ -386,7 +443,7 @@ void fragment() {
 	}
 }
 void light() {
-	DIFFUSE_LIGHT += mjukt(dot(NORMAL, LIGHT)) * ATTENUATION * LIGHT_COLOR / PI;
+	DIFFUSE_LIGHT += malat(NORMAL, LIGHT, ATTENUATION, LIGHT_COLOR, LIGHT_IS_DIRECTIONAL, VIEW_MATRIX);
 	if (abs(materialtyp-14.0) < 0.5) {
 		float sheen = pow(max(0.0,dot(NORMAL,normalize(LIGHT+VIEW))),60.0);
 		SPECULAR_LIGHT += vec3(0.84,0.94,1.0)*sheen*ATTENUATION*LIGHT_COLOR*0.52;

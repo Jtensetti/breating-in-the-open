@@ -9,6 +9,11 @@ pub const HUD: f32 = 2.0;
 pub const HAR: f32 = 3.0;
 pub const GLOD: f32 = 4.0;
 pub const BLAD: f32 = 5.0;
+/// Window glass seen from the street. The second kind has a lamp behind it.
+pub const PANE: f32 = 15.0;
+pub const LAMP_PANE: f32 = 16.0;
+/// An oiled paper blind that rolls down from the head of the window at dusk.
+pub const BLIND: f32 = 17.0;
 
 #[derive(Clone, Default)]
 pub struct Nat { pub p: Vec<Vec3>, pub n: Vec<Vec3>, pub f: Vec<[f32; 4]>, pub uv: Vec<[f32; 2]>, pub led: Vec<[f32; 4]> }

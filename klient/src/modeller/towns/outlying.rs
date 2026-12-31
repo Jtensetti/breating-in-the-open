@@ -269,9 +269,10 @@ fn window(b: &mut B, h: &Building, p: &Pigment, part: Part, lod: u8) {
     let d = part.half;
     let face = Z * (d.z + 0.056);
     if lod != 0 {
-        plate(b.f(0x392c32), face, d.x, d.y);
+        glaze(b, h, part, lod, 0x392c32);
         return;
     }
+    glaze(b, h, part, lod, 0);
     let (a, t, u) = (X * d.x, Z * d.z, Y * d.y);
     for s in [-1., 1.] {
         let q = a * s;

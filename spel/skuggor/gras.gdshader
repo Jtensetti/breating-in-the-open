@@ -14,19 +14,23 @@ float h2(vec2 p) { p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33
 float brus(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y); }
 float gronska(vec3 c) { return smoothstep(-0.05, 0.0, c.g - c.r) * smoothstep(0.14, 0.24, c.g - c.b); }
 vec3 angsfarg(float f) {
-	vec3 c = mix(vec3(0.30, 0.37, 0.17), vec3(0.46, 0.50, 0.21), smoothstep(0.22, 0.46, f));
-	return mix(c, vec3(0.66, 0.58, 0.26), smoothstep(0.50, 0.76, f));
+	vec3 c = mix(vec3(0.33, 0.44, 0.16), vec3(0.50, 0.58, 0.20), smoothstep(0.22, 0.46, f));
+	return mix(c, vec3(0.70, 0.64, 0.25), smoothstep(0.50, 0.76, f));
 }
 
 void vertex() {
 	hojd = UV.y; sida = UV.x;
 	bool krona = UV.x > 1.5;
-	bool blommar = COLOR.a > 0.1;
+	// The client marks the tufts that only fill the near meadow with a negative alpha.
+	bool nara = COLOR.a < -0.5;
+	float blom = nara ? -1.0 - COLOR.a : COLOR.a;
+	bool blommar = blom > 0.1;
 	vec3 rot = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+	vec2 jord = MODEL_MATRIX[3].xz - nollpunkt;
 	float avst = length(rot - CAMERA_POSITION_WORLD);
-	float slump = h2(rot.xz * 3.7);
-	float liten = brus(rot.xz * 0.17 + 3.0);
-	float f = brus(rot.xz * 0.045 + 11.0) * 0.65 + liten * 0.35;
+	float slump = h2(jord * 3.7);
+	float liten = brus(jord * 0.17 + 3.0);
+	float f = brus(jord * 0.045 + 11.0) * 0.65 + liten * 0.35;
 	float torr = smoothstep(0.40, 0.72, f);
 	gront = gronska(COLOR.rgb);
 
@@ -50,16 +54,16 @@ void vertex() {
 
 	vec3 v = (MODEL_MATRIX * vec4(lokal, 1.0)).xyz;
 	// Sjunker ner mjukt långt bort i stället för att försvinna
-	v.y -= smoothstep(65.0, 110.0, avst) * 1.25;
-	float vag = sin(TIME * 1.7 - dot(rot.xz, normalize(vind + vec2(0.001))) * 0.32) * 0.5 + 0.6 + sin(TIME * 4.3 + rot.x * 1.3 + rot.z) * 0.16;
+	v.y -= (nara ? smoothstep(34.0, 56.0, avst) : smoothstep(65.0, 110.0, avst)) * 1.25;
+	float vag = sin(TIME * 1.7 - dot(jord, normalize(vind + vec2(0.001))) * 0.32) * 0.5 + 0.6 + sin(TIME * 4.3 + jord.x * 1.3 + jord.y) * 0.16;
 	v.xz += vind * vag * 0.13 * hojd * hojd * rorelse;
 	vec3 d = v - spelare; float n = 1.0 - smoothstep(0.2, 1.1, length(d.xz)); n *= 1.0 - smoothstep(0.5, 2.0, abs(d.y));
 	v.xz += normalize(d.xz + vec2(0.001)) * n * 0.5 * hojd; v.y -= n * 0.35 * hojd;
 
 	// Färgen räknas per hörn. Ljung och mossa behåller sin egen ton.
 	if (krona) {
-		if (COLOR.a < 0.4) { farg = slump > 0.5 ? vec3(1.0, 0.76, 0.22) : vec3(0.94, 0.40, 0.24); }
-		else if (COLOR.a < 0.6) { farg = vec3(1.0, 0.96, 0.87); }
+		if (blom < 0.4) { farg = slump > 0.5 ? vec3(1.0, 0.76, 0.22) : vec3(0.94, 0.40, 0.24); }
+		else if (blom < 0.6) { farg = vec3(1.0, 0.96, 0.87); }
 		else { farg = vec3(0.70, 0.56, 0.88); }
 	} else {
 		float ton = fract(NORMAL.x * 5.7 + slump);
@@ -68,6 +72,7 @@ void vertex() {
 		farg = mix(bas * 0.74, topp, hojd) * (0.9 + 0.2 * ton);
 		farg = mix(farg, vec3(0.82, 0.64, 0.36), ax * 0.8);
 	}
+	farg = ute(farg, jord);
 
 	VERTEX = (VIEW_MATRIX * vec4(v, 1.0)).xyz;
 	NORMAL = normalize((VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz);
@@ -85,5 +90,6 @@ void fragment() {
 void light() {
 	// Topparna släpper igenom ljus när man ser mot solen
 	float mot = clamp(dot(-VIEW, LIGHT), 0.0, 1.0);
-	DIFFUSE_LIGHT += ((0.72 + 0.4 * mot * mot * mot * hojd) * ATTENUATION) * LIGHT_COLOR / PI;
+	DIFFUSE_LIGHT += ((0.76 + 0.7 * mot * mot * mot * hojd) * ATTENUATION) * LIGHT_COLOR / PI;
+	if (LIGHT_IS_DIRECTIONAL) { DIFFUSE_LIGHT += (1.0 - ATTENUATION) * mix(markstuds, himmelsken, 0.45 + 0.5 * hojd); }
 }

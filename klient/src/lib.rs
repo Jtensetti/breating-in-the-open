@@ -15,6 +15,10 @@ mod smedja;
 mod warning;
 mod verktyg;
 mod groves;
+mod fauna;
+mod critters;
+mod neighbours;
+mod residents;
 mod streets;
 mod bygg; mod effekter; mod modeller; mod rita; mod terrang;
 use crate::effekter::{Moln, elfarg};
@@ -96,6 +100,10 @@ pub struct Varldsvy {
     /// 0 låg, 1 mellan, 2 hög
     #[export] kvalitet: i32,
     #[export] reduced_motion: bool,
+    herds: critters::Herds,
+    streets_folk: residents::Streets,
+    neighbours: neighbours::Neighbours,
+    review: Option<(u32, Vec3, f32)>,
     #[export] sjal: i32,
     // "calling" is the original wire silhouette. A craft pack is local,
     // like the scarf. Neither of these fields records a pledge.
@@ -115,7 +123,7 @@ fn json_heltal(v: serde_json::Value) -> serde_json::Value { use serde_json::Valu
 #[godot_api]
 impl INode3D for Varldsvy {
     fn init(base: Base<Node3D>) -> Self {
-        Varldsvy { base, s: None, skyline: Default::default(), varld: Rc::new(Varld::ny()), fabrik: None, brickor: HashMap::new(), bestallda: HashMap::new(), forest: Default::default(), removed: Default::default(), mark_mat: None, vatten_mat: None, spring_mat: None, gras_mat: None, court_glass: None, figur_mat: None, moln_mat: None, ljus_mat: None, varning_mat: None, is_mat: None, gras_mesh: None, kvalitet: 1, reduced_motion: false, sjal: 0, calling: -1, craft: -1, pibble_steg: None, rackvidd: 1700.0,
+        Varldsvy { base, s: None, skyline: Default::default(), varld: Rc::new(Varld::ny()), fabrik: None, brickor: HashMap::new(), bestallda: HashMap::new(), forest: Default::default(), removed: Default::default(), mark_mat: None, vatten_mat: None, spring_mat: None, gras_mat: None, court_glass: None, figur_mat: None, moln_mat: None, ljus_mat: None, varning_mat: None, is_mat: None, gras_mesh: None, kvalitet: 1, reduced_motion: false, herds: Default::default(), streets_folk: Default::default(), neighbours: Default::default(), review: None, sjal: 0, calling: -1, craft: -1, pibble_steg: None, rackvidd: 1700.0,
             grupper: HashMap::new(), obj_mesh: HashMap::new(), visade: HashMap::new(), moln: Moln::default(), partiklar: None, lampor: vec![], varning: None, faltyta: None, isyta: None, falt_sum: 0, rainfall: 0., cover: Default::default(), rumsrot: None, rumsmall: -1, vaggar: vec![], statiska: vec![],
             ack: 0.0, forra: START, nu: START, mjukfel: Vec3::ZERO, jag: Default::default(), sista_yaw: 0.0, hander: VarArray::new(), mer_json: GString::new(), varld_json: GString::new(), mer_ny: false, varld_ny: false, varld_forra: None, hjarna: None, tid: 0.0, steg_ljud: 0.0, antal_figurer: 0, sista_ind: Default::default(), forra_lage: Lage::Mark }
     }
@@ -180,6 +188,12 @@ impl Varldsvy {
             let mut lights = vec![];
             streets::spill(p, &mut lights);
             self.near_lights(&mut lights, false);
+            self.wildlife(self.tid as f64, p, None, dt);
+            if let Some((key, at, yaw)) = self.review {
+                let f = farg(FOLKFARG[0]);
+                self.grupp(key).lagg(at, yaw, 1., [f[0], f[1], f[2], 0.4], [0.; 4]);
+            }
+            for g in self.grupper.values_mut() { g.skicka(); }
             self.partikelsteg(dt);
             return
         };
@@ -435,7 +449,21 @@ impl Varldsvy {
             }
         }
         if b.is_none() { if let Some(m) = self.ingang(p) { return varray!["ga_in", MALLAR[m].namn[0], m as i32]; } if matches!(s.rum, Rum::Instans(_)) { return VarArray::new(); } }
+        if b.is_none() && let Some(near) = self.neighbours.close() {
+            return varray!["greet", near.person.given, -1];
+        }
         b.map_or(VarArray::new(), |b| varray![b.1.as_str(), b.2.as_str(), b.3])
+    }
+    /// What the resident within reach could tell a traveller. Names and
+    /// numbers only: the words are in `text.gd`.
+    #[func] fn greet(&mut self) -> VarDictionary {
+        let Some(t) = self.s.as_ref().map(|s| s.tid()) else { return VarDictionary::new() };
+        self.neighbours.greet(t)
+    }
+    /// The same words about one resident, wherever they are in the district.
+    #[func] fn resident(&mut self, id: i64) -> VarDictionary {
+        let Some(t) = self.s.as_ref().map(|s| s.tid()) else { return VarDictionary::new() };
+        self.neighbours.about(id as u64, t)
     }
     fn ingang(&self, p: Vec3) -> Option<usize> { let s = self.s.as_ref()?; if s.mall.is_some() { return None; } let q = vec2(p.x, p.z); if ar_under(p.y) { let m = REGION[2].mitt; return (q.distance(m - m.normalize() * 30.0) < 10.0).then_some(URANDAN); } if p.y > hojd(p.x, p.z) + 4.0 { return None; } (0..4).find(|&i| q.distance(dungeon(i)) < 6.0).or_else(|| (0..4).find(|&i| q.distance(REGION[i].mitt - REGION[i].mitt.normalize() * 9.0) < 6.0).map(|i| i + 4)) }
     #[func] fn skyltar(&self, kam: Vector3, max: i32) -> VarArray {
@@ -482,6 +510,51 @@ impl Varldsvy {
         for i in 5..Sort::ANTAL { let s = Sort::fran(i as u8); let r = s.def().r.max(1.2); if x + r > 46.0 { x = 0.0; z -= 16.0; } x += r + 0.8; self.grupp(300 + i as u32).lagg(p + vec3(x, 0.0, z), 0.4, 1.0, [f[0], f[1], f[2], 0.5], [1.0, 0.5, 0.0, 0.0]); x += r + 0.8; }
         for g in self.grupper.values_mut() { g.skicka(); }
     }
+    /// One server creature on the spot, for visual review without a session.
+    #[func] fn review_kind(&mut self, kind: i32, p: Vector3, yaw: f32) {
+        if self.s.is_some() { return; }
+        self.rensa_rum();
+        self.review = Some((300 + kind as u32, g3(p), yaw));
+    }
+    /// A plate of every wild species for docs and visual review.
+    #[func] fn wild_gallery(&mut self, p: Vector3, only: i32, phase: f32, pose: f32) {
+        if self.s.is_some() { return; }
+        self.rensa_rum();
+        for (i, w) in fauna::Wild::ALL.iter().enumerate() {
+            if only >= 0 && only as usize != i { continue; }
+            let q = g3(p) + if only >= 0 { Vec3::ZERO } else { vec3((i % 8) as f32 * 3., 0., -((i / 8) as f32) * 4.) };
+            self.grupp(w.key(true)).lagg(q, 0.55, 1., [1., 1., 1., 0.4], [phase, if phase > 0. { 0.9 } else { 0. }, pose, 0.]);
+        }
+        for g in self.grupper.values_mut() { g.skicka(); }
+    }
+    /// Region, body, pace and race of every baked character, in index order.
+    #[func] fn resident_cast(&mut self, rows: PackedVector4Array) {
+        let row = |v: &Vector4| [v.x, v.y, v.z, v.w];
+        self.streets_folk.cast(rows.as_slice().iter().map(row));
+        self.neighbours.cast(rows.as_slice().iter().map(row));
+    }
+    /// The townsfolk in view. See `residents::Streets::step` for the rows.
+    #[func] fn residents(&mut self, hour: f32, eye: Vector3, dt: f32, limit: i32, reach: f32) -> PackedFloat32Array {
+        let outside = self.rumsmall < 0 && self.s.as_ref().is_none_or(|s| matches!(s.rum, Rum::Varld));
+        if !outside { return PackedFloat32Array::new(); }
+        let (t, me) = match self.s.as_ref() { Some(s) => (s.tid(), Some(self.min_pos())), // Photographs choose an hour. Let everybody be where that hour finds them.
+            None => ((hour as f64 - 0.36 + 40.) * towns::people::DAY + self.tid as f64, None) };
+        let world = self.varld.clone();
+        let limit = limit.max(0) as usize;
+        let mut rows = vec![];
+        self.neighbours.step(&world, t, g3(eye), me, dt, limit, reach, &mut rows);
+        rows.extend(self.streets_folk.step(&world, t, hour, g3(eye), me, dt, limit - rows.len() / 8, reach));
+        rows.into_iter().collect()
+    }
+    /// The animals drawn last frame as `[name, position]`, nearest first.
+    #[func] fn wildlife_seen(&self, eye: Vector3) -> VarArray {
+        let mut seen = self.herds.seen.clone();
+        seen.sort_by(|a, b| a.1.distance_squared(g3(eye)).total_cmp(&b.1.distance_squared(g3(eye))));
+        seen.iter().map(|(w, p)| varray![&GString::from(format!("{w:?}").as_str()), v3(*p)].to_variant()).collect()
+    }
+    #[func] fn wild_names() -> PackedStringArray {
+        fauna::Wild::ALL.iter().map(|w| GString::from(format!("{w:?}").as_str())).collect()
+    }
     /// Stillastående jämförelse med K1 och L4. Använd aldrig i en spelsession.
     #[func] fn gallerirum(&mut self, mall: i32) {
         if self.s.is_some() { return; }
@@ -494,6 +567,14 @@ impl Varldsvy {
         for g in self.grupper.values_mut() { g.skicka(); }
     }
     #[func] fn region_vid(&self, p: Vector3) -> i32 { if p.y > 125.0 || ar_under(p.y) { return -1; } region_vid(vec2(p.x, p.z)).map_or(-1, |r| r as i32) }
+    /// Frost, dry salt, soot and damp at a place in the outer world, 0 to 1.
+    /// The same field that lays the ground decides the air above it.
+    #[func] fn climate(&self, p: Vector3) -> Vector4 {
+        let q = vec2(p.x, p.z);
+        if ar_under(p.y) || q.abs().max_element() <= LOCAL_HALF { return Vector4::ZERO; }
+        let w = expanse::reach::climate(q);
+        Vector4::new(w.x, w.y, w.z, w.w)
+    }
     #[func] fn rain_cover(&mut self) -> Option<Gd<Image>> {
         if !self.cover.dirty { return None; }
         self.cover.dirty = false;
@@ -686,13 +767,19 @@ impl Varldsvy {
         }
         if !k.vp.is_empty() { let mut m = MeshInstance3D::new_alloc(); m.set_mesh(&rita::yta(&k.vp, None, &k.vf, None)); m.set_layer_mask(1 | if k.nyckel.0 { 1 << 15 } else { 1 << 13 }); m.set_material_override(self.vatten_mat.as_ref().unwrap()); m.set_cast_shadows_setting(godot::classes::geometry_instance_3d::ShadowCastingSetting::OFF); rot.add_child(&m); }
         if let (Some(gm), Some(mat)) = (&self.gras_mesh, &self.gras_mat) { for (n, g) in k.gras.iter().enumerate() {
-            let g: Vec<_> = if self.kvalitet == 0 { g.iter().step_by(3).collect() } else { g.iter().collect() };
-            if g.is_empty() { continue; }
-            let mut mm = godot::classes::MultiMesh::new_gd(); mm.set_transform_format(godot::classes::multi_mesh::TransformFormat::TRANSFORM_3D); mm.set_use_colors(true); mm.set_mesh(gm); mm.set_instance_count(g.len() as i32);
-            let mitt = vec3((k.nyckel.1 as f32 + ((n % 4) as f32 + 0.5) / 4.0) * terrang::RUTA, 0.0, (k.nyckel.2 as f32 + ((n / 4) as f32 + 0.5) / 4.0) * terrang::RUTA); let mitt = vec3(mitt.x, g[0].0.y, mitt.z);
-            let mut b = Vec::with_capacity(g.len() * 16); for (p, f, s) in g { plats(&mut b, *p - mitt, p.x * 7.0 + p.z * 3.0, *s); b.extend(f); }
-            mm.set_buffer(&PackedFloat32Array::from(b.as_slice()));
-            let mut nod = MultiMeshInstance3D::new_alloc(); nod.set_multimesh(&mm); nod.set_material_override(mat); nod.set_position(v3(mitt)); nod.set_cast_shadows_setting(godot::classes::geometry_instance_3d::ShadowCastingSetting::OFF); nod.set_visibility_range_end(118.0); rot.add_child(&nod);
+            // One tuft in three carries the meadow to its far edge. The other two
+            // fill it close by. A negative alpha tells gras.gdshader to sink them early.
+            let sparse: Vec<_> = g.iter().step_by(3).collect();
+            let fill: Vec<_> = if self.kvalitet == 0 { vec![] } else { g.iter().enumerate().filter(|(i, _)| i % 3 != 0).map(|(_, x)| x).collect() };
+            for (tufts, reach, near) in [(sparse, 118., false), (fill, 78., true)] {
+                if tufts.is_empty() { continue; }
+                let mut mm = godot::classes::MultiMesh::new_gd(); mm.set_transform_format(godot::classes::multi_mesh::TransformFormat::TRANSFORM_3D); mm.set_use_colors(true); mm.set_mesh(gm); mm.set_instance_count(tufts.len() as i32);
+                let mitt = vec3((k.nyckel.1 as f32 + ((n % 4) as f32 + 0.5) / 4.0) * terrang::RUTA, tufts[0].0.y, (k.nyckel.2 as f32 + ((n / 4) as f32 + 0.5) / 4.0) * terrang::RUTA);
+                let mut b = Vec::with_capacity(tufts.len() * 16);
+                for (p, f, s) in tufts { plats(&mut b, *p - mitt, p.x * 7.0 + p.z * 3.0, *s); b.extend([f[0], f[1], f[2], if near { -1. - f[3] } else { f[3] }]); }
+                mm.set_buffer(&PackedFloat32Array::from(b.as_slice()));
+                let mut nod = MultiMeshInstance3D::new_alloc(); nod.set_multimesh(&mm); nod.set_material_override(mat); nod.set_position(v3(mitt)); nod.set_cast_shadows_setting(godot::classes::geometry_instance_3d::ShadowCastingSetting::OFF); nod.set_visibility_range_end(reach); rot.add_child(&nod);
+            }
         } }
         let (timber, mut ground): (Vec<_>, Vec<_>) = k.vegetation.into_iter().partition(|p| p.yield_item().is_some());
         ground.extend(k.accents);
@@ -844,7 +931,7 @@ impl Varldsvy {
     // ---- Figurer ----
     fn grupp(&mut self, nyckel: u32) -> &mut Grupp {
         if !self.grupper.contains_key(&nyckel) {
-            let n = kit::nat(nyckel).or_else(|| verktyg::nat(nyckel)).or_else(|| smedja::nat(nyckel)).unwrap_or_else(|| {
+            let n = fauna::nat(nyckel).or_else(|| kit::nat(nyckel)).or_else(|| verktyg::nat(nyckel)).or_else(|| smedja::nat(nyckel)).unwrap_or_else(|| {
                 let niva = nyckel / 1000;
                 let nyckel = nyckel % 1000;
                 match nyckel { 0..=99 => modeller::manniska(nyckel as usize / 3, nyckel as usize % 3), 100..=199 => modeller::vapen((nyckel - 100) as usize / 3, (nyckel - 100) as usize % 3), 200 => modeller::vinge(niva), 201 => modeller::surfskold(), 202 => modeller::berg(), 203 => modeller::rocka(), _ => modeller::varelse(Sort::fran((nyckel - 300) as u8)) }
@@ -923,7 +1010,15 @@ impl Varldsvy {
         }
     }
 
+    fn wildlife(&mut self, t: f64, eye: Vec3, me: Option<Vec3>, dt: f32) {
+        if self.rumsmall >= 0 { return; }
+        let mut shown = vec![];
+        let world = self.varld.clone();
+        self.herds.step(&world, t, eye, me, dt, self.kvalitet, self.reduced_motion, &mut shown);
+        for w in shown { self.grupp(w.key).lagg(w.pos, w.yaw, w.size, w.tint, w.pose); }
+    }
     fn figurer(&mut self, s: &Session, dt: f32) {
+        if matches!(s.rum, Rum::Varld) { let p = self.min_pos(); self.wildlife(s.tid(), p, Some(p), dt); }
         if let Some(m) = s.mote.as_ref() { self.motet(m, dt); }
         let mitt = self.min_pos(); let mut n = 0;
         if let Some(b) = s.back.as_ref().filter(|b| matches!(s.rum, Rum::Varld) && b.pibble.distance_squared(mitt) < 70. * 70.) {

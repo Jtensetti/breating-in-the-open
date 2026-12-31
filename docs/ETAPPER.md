@@ -63,7 +63,7 @@ Prioritise the foundation for more places over a large empty radius. A place tha
 
 1. Compare the 72 visual references with movement in the game, including rain, dawn, everyday work and night. Document deviations place by place. Prioritise silhouettes, materials, faces, wind and signs of use.
 2. Give the world's clockwork, sails, metal, weather glasses and local workshops a shared design language. Judge whether people recognise Veyr without a logo or text. Remove anything too reminiscent of the reference works.
-3. Refine models, rigs, light, water and atmosphere. Measure the cost of reflections, glow, volumetric light and colour correction on the same routes. Maintain readability at lower graphics settings and with reduced motion.
+3. Refine models, rigs, light, water and atmosphere. Measure the cost of reflections, glow, volumetric light and colour correction on the same routes. Maintain readability at lower graphics settings and with reduced motion. Light, climate air, wildlife, townsfolk and outer mobs are described in [painted light and a living world](STAGE4_LIGHT.md) with measurements and open work.
 4. Bring together sound, language, gamepad support, accessibility and a few skippable cinematics. Test locally and together on macOS, Windows and Linux. Carry out the remaining GOAL A–Q and document whatever does not hold up. Steam and official operation require separate decisions.
 
 ## Stage 5 · Release readiness and ownership

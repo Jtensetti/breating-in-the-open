@@ -1,0 +1,116 @@
+# Painted light and a living world · Stage 4
+
+31 December 2026 · working branch `development/veyr-stage-4-light` · [Production order](ETAPPER.md) · [Art direction](ART_DIRECTION.md) · [Streaming and graphics](STREAMING.md)
+
+![Kite's End in low sun](stage4/sunpath.jpg)
+
+Light, sky, surfaces and drifting particles, followed by climate air, town windows, wildlife, townsfolk and mobs across the whole continent. It brings the running game closer to the [concept art](art) and keeps the renderer. The rules of play are unchanged. The outer reaches gain new server creatures.
+
+## What to look for
+
+| Where | What changed |
+|---|---|
+| Sky | Painted cloud banks with a lit side and a violet side. Cumulus over the lowlands, mountains and heaped banks around the High Drift. Peach and violet at dawn and dusk. Round stars and a moon with a halo after dark. |
+| Shade | Sunlight falls in two tones with a short warm passage. Shade takes blue-violet from the sky above and warmth from the ground below. |
+| Ground, stone, plaster, bark | Broken brushwork that varies tone within the pigment. It settles to flat colour with distance. |
+| Meadow | A skirt of low blades joins the tufts. Blades glow when the sun is behind them. |
+| Water | Thin painted strokes and sun glints replace much of the white foam. |
+| Low sun | Shafts of light where the sun stands between leaves and roofs. |
+| Air | Seed fluff that shows against the sun, a few slow insects over the grass at night. Ash tones near Old Kettle, frost tones in the north. |
+| Night | Moonlit surfaces lose hue and keep shape. Windows glow and the four nearest doorways spill light onto the path. |
+
+![The previous look on the left, this pass on the right](stage4/before-after.jpg)
+
+Every light has a source in the world: sun, moon, sky, ground, a window or an insect. No particle marks an item, and the dust leaves no trail.
+
+## The world beyond home
+
+![Bearfolk in snow, Hornfolk and Foxfolk in salt, Birdfolk on soot, a Foxfolk walker in damp woods](stage4/townsfolk.jpg)
+
+| Part | What is there now |
+|---|---|
+| Climate | Frost, dry salt, soot and damp each set their own horizon, sky, sunlight, haze, cloud cover and drifting matter. The field that lays the ground also decides the air. Far ridges carry real ground colours. |
+| Windows | Town houses have glass by day. Some are lit after dark. |
+| Wildlife | All 39 species in the [bestiary](BESTIARY.md) have a body and a gait. Their herds follow climate, ground, water and layer. Every client works out the same herd from the shared clock, so crossing a border never duplicates one. |
+| Townsfolk | The 213 wardrobe characters walk the lanes, stand in doorways and talk in pairs. They dress for the climate, and most go home at night. |
+| Mobs and mounts | Every outer surface cell can wake with mounts to win over, or with a hunting pack far from any door. The server owns them. |
+| Great creatures | One boss in each climate, at least 130 m from a lane or house: Old Nine Winters in the frost, The Glasswright on the salt, The Slag Reeve in the soot and Mother Verdigris in the damp. They keep the Bellows Widow's rules, with a 40 m yard and a 30 minute absence after a defeat. |
+
+![Old Nine Winters, The Glasswright, The Slag Reeve and Mother Verdigris](stage4/great-creatures.jpg)
+
+These are screenshots from the running client. The review tool stood the great creatures at their real server positions. We have not yet photographed them in a live session.
+
+**What the crowd cannot do.** Wildlife and townsfolk are drawn by the client. They have no dialogue, collision, drops or saved state, and nobody follows them home. The great creatures share one body in four materials and use the attacks of the existing raid bosses.
+
+## Where it lives
+
+- [atmosphere.gd](../spel/skript/atmosphere.gd) turns the hour, weather and region into fill light, cloud shade, glow, colour grade, dust, sun shafts and window light. [huvud.gd](../spel/skript/huvud.gd) still decides the hour and the weather.
+- [ljus.gdshaderinc](../spel/skuggor/ljus.gdshaderinc) holds the shared treatment. `malat` lights a surface, `ute` adds cloud shade and night, `penslat` adds brushwork. Use these in new materials instead of a local lighting model.
+- [make_textures.gd](../tools/paint/make_textures.gd) paints `paint.png` and `clouds.png` from fixed seeds. No outside image is involved. Repaint them with `godot --headless --path spel --script "$PWD/tools/paint/make_textures.gd"`.
+- [critters.rs](../klient/src/critters.rs) places the herds and [fauna.rs](../klient/src/fauna.rs) builds the bodies. [ranges.rs](../klient/src/horizon/ranges.rs) colours the far ridges.
+- [residents.rs](../klient/src/residents.rs) decides who is out and where. [residents.gd](../spel/skript/residents.gd) loads and draws them.
+- [bake.gd](../tools/residents/bake.gd) turns the wardrobe GLB files into the 26 MB in `spel/residents/`. Run it again when the design branch changes a character, then once with `index`.
+- [reach.rs](../server/src/innehall/reach.rs) places outer mobs, mounts and great creatures.
+- `max_lights_per_object` rises from 8 to 12 to leave room for the window lights.
+
+Caves, halls and flooded workings opt out of the outdoor fill, cloud shade, dust and shafts. Rooms own their light there.
+
+## Settings
+
+| Setting | Effect on this pass |
+|---|---|
+| Low | No glow, dust or sun shafts. Painted sky, shade, brushwork and window light remain. Up to 14 townsfolk. |
+| Medium | Glow, sun shafts and 380 motes. Up to 28 townsfolk. |
+| High | Glow, sun shafts and 700 motes. Up to 48 townsfolk. |
+| Reduced motion | No dust or insects at any level. |
+
+The interface has its own layer. Glow and shafts do not touch it.
+
+## Technical results
+
+MacBook with Apple A18 Pro and 8 GB memory, macOS, Compatibility renderer, 1280 × 720, no VSync or frame cap, current client, two seconds per view, one run. Other programs were running.
+
+| View | Medium, median | Medium, slowest 5% | Low with reduced motion, median |
+|---|---:|---:|---:|
+| Kite's End, morning | 24.5 ms | 24.8 ms | 14.8 ms |
+| Kite's End, warm light | 30.7 ms | 35.6 ms | 14.4 ms |
+| Kite's End, into low sun | 33.5 ms | 38.0 ms | 9.9 ms |
+| Calipers, salt town | 25.5 ms | 39.3 ms | 11.4 ms |
+| Shipbreakers, damp town in woods | 30.9 ms | 31.4 ms | 16.4 ms |
+| Frost shore | 23.3 ms | 27.7 ms | 11.4 ms |
+
+**Medium runs at about 30 to 45 frames a second here and does not reach 60. Low stays near or above 60.** Repeated medium runs in the same place differed by up to 4 ms.
+
+Shipbreakers first took 54.4 ms. Distant grass and herbs now thin out, herbs cast no shadow, and near woods are cut into quarters. That took the view from 7.1 to 3.4 million triangles. Hiding the townsfolk changed the two towns by 1.0 ms or less. The shadowed sun is the largest remaining cost. Switching it off roughly halved both views before this change.
+
+### Tests, 31 December 2026
+
+| Check | Result |
+|---|---|
+| Rust tests, whole workspace | 682 passed, 0 failed, 33 opt-in tests not run |
+| Client run against a local server | 1,225 of 1,225 checks |
+| Server scenarios | 7 of 8 passed side by side. The combat scenario missed one timed blow there and passed 14 of 14 in three runs on its own. |
+| Godot test scenes | 23 of 25 passed |
+| Shader files | 22 compiled without errors |
+| Game text and player cap | 0 errors, 0 unclassified limits |
+
+Two scenes fail: `estates` reports six duplicated lots or services, and `workshops` expects 72 shop signs where the map has 89. Both read the town map in `karna`, which this pass leaves alone.
+
+`tools/verify.sh` needs Linux and has **not** been run. The packaged playthrough, the thousand-player load test, the dungeon and raid runs and the Windows build remain untested here.
+
+### Earlier comparison with an older client
+
+The first light pass was compared with the previous look on the prebuilt client of revision `a383312`, 28 December 2026. It cost **about 3 ms per frame** in the morning and at night, and 1 to 2 ms into low sun. The before-and-after picture above comes from that comparison.
+
+## Still open
+
+- Run `tools/verify.sh` on Linux from a clean clone.
+- Bring the medium setting to 60 frames a second. Start with the cost of the shadowed sun.
+- Fix the two failing scenes together with the town map.
+- Give each great creature its own body and attacks.
+- Turn townsfolk into persistent people with a home, work and a day that can be followed.
+- Wildlife in The Underfold, swimmers and rain have not been reviewed in pictures. Sails, kites and court glass keep their own lighting.
+- Check fights and warnings against the new light, particularly at night and into low sun.
+- Measure memory, a long ride, Windows and Linux.
+- Planar reflections and light in the steam of The Bellfoundry remain [untested proposals](SENARE.md).
+- No player has tested this pass. The concept images were a visual reference and are not evidence of how the game looks.

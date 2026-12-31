@@ -7,7 +7,7 @@ use godot::classes::{
 use godot::prelude::*;
 use karna::{
     Vec2, Vec3,
-    varld::{HALF_WORLD, LOCAL_HALF, hojd},
+    varld::{HALF_WORLD, LOCAL_HALF, expanse, hojd, mark_typ},
     vec2, vec3,
 };
 use std::thread::JoinHandle;
@@ -19,9 +19,13 @@ const REFRESH: f32 = STEP * 5.;
 const SHADER: &str = r#"
 shader_type spatial;
 render_mode fog_disabled, shadows_disabled, specular_disabled;
+#include "res://skuggor/ljus.gdshaderinc"
+// Colour of the air at eye level and its fog density.
+global uniform vec4 horisont;
 uniform float local_range;
 varying float distance_xz;
 varying float elevation;
+varying vec2 place;
 void vertex(){
     vec3 ray=(MODELVIEW_MATRIX*vec4(VERTEX,1.)).xyz;
     distance_xz=length((MODEL_MATRIX * vec4(VERTEX,1.)).xz - CAMERA_POSITION_WORLD.xz);
@@ -33,6 +37,7 @@ void vertex(){
     float radius=min(d,2600.)+540.*excess/(540.+excess);
     POSITION=PROJECTION_MATRIX*vec4(ray*(radius/max(d,0.001)),1.);
     elevation=VERTEX.y;
+    place=nara_plats(MODEL_MATRIX,VERTEX);
 }
 void fragment(){
     if(distance_xz<local_range-64. || distance_xz>12000.) { discard; }
@@ -43,8 +48,18 @@ void fragment(){
         EMISSION=vec3(mix(light,0.82,air));
     } else {
         if(elevation<0.) { discard; }
-        ALBEDO=mix(vec3(0.27,0.36,0.40)*light,vec3(0.51,0.65,0.73),air);
+        // The first ridge carries on from the fogged edge of the last tile.
+        // Further ones keep a trace of their own colour under the haze.
+        float haze=min(1.-exp(-distance_xz*horisont.w),mix(0.66,0.86,air));
+        // This renderer adds the shadowed sun to the tiles as a second pass,
+        // after tone conversion. The ridges have one pass and need the lift.
+        float lift=mix(1.65,1.05,smoothstep(0.,0.55,air));
+        ALBEDO=lin(ute(penslat(COLOR.rgb,place*0.0021,0.5),place))*(1.-haze)*lift;
+        EMISSION=horisont.rgb*haze*lift;
     }
+}
+void light(){
+    DIFFUSE_LIGHT+=malat(NORMAL,LIGHT,1.,LIGHT_COLOR,LIGHT_IS_DIRECTIONAL,VIEW_MATRIX);
 }
 "#;
 
@@ -59,6 +74,8 @@ pub(super) struct Ranges {
 struct Patch {
     centre: Vec2,
     vertices: Vec<Vec3>,
+    normals: Vec<Vec3>,
+    colours: Vec<[f32; 4]>,
     indices: Vec<i32>,
 }
 
@@ -85,9 +102,32 @@ impl Patch {
                 indices.extend([a, a + 1, c, c + 1, c, a + 1]);
             }
         }
+        // The ground shows the material it has up close, lakes included.
+        let mut normals = Vec::with_capacity(vertices.len());
+        let mut colours = Vec::with_capacity(vertices.len());
+        for (i, v) in vertices.iter().enumerate() {
+            let (x, z) = (i % WIDTH, i / WIDTH);
+            let h = |x: usize, z: usize| vertices[z.min(WIDTH - 1) * WIDTH + x.min(WIDTH - 1)].y;
+            let slope = vec3(
+                h(x.saturating_sub(1), z) - h(x + 1, z),
+                STEP * 2.,
+                h(x, z.saturating_sub(1)) - h(x, z + 1),
+            );
+            let n = slope.normalize();
+            normals.push(n);
+            let p = centre + vec2(v.x, v.z);
+            let wet = expanse::reach::contact(p).is_some_and(|s| !s.lava && v.y < s.level);
+            colours.push(if wet {
+                [0.33, 0.55, 0.62, 0.]
+            } else {
+                crate::terrang::markfarg(mark_typ(p.x, p.y, v.y, n.y), p.x, p.y)
+            });
+        }
         Self {
             centre,
             vertices,
+            normals,
+            colours,
             indices,
         }
     }
@@ -133,8 +173,8 @@ impl Ranges {
                 node.set_position(rita::v3(vec3(p.x, 0., p.y)));
                 node.set_mesh(&rita::yta(
                     &patch.vertices,
-                    None,
-                    &vec![[1.; 4]; patch.vertices.len()],
+                    Some(&patch.normals),
+                    &patch.colours,
                     Some(&patch.indices),
                 ));
                 self.centre = Some(p);

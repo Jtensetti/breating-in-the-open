@@ -9,6 +9,12 @@ pub(crate) const WIDOW: u64 = (1 << 63) | (1 << 53) | 1;
 pub(crate) const COOLDOWN: f64 = 30. * 60.;
 const NAME: &str = "The Bellows Widow";
 
+/// The Widow and the great creatures of the outer reaches keep one beat,
+/// one yard and one long absence after a defeat.
+pub(crate) fn lone(id: u64) -> bool {
+    id == WIDOW || super::reach::named(id).is_some()
+}
+
 pub(super) fn populate(c: Cell, homes: &mut Vec<Bo>) {
     let pos = cell_west_firebox();
     if c == Cell::vid(0, pos) {
@@ -23,11 +29,11 @@ fn beat(e: &Varelse) -> Round {
 
 pub(super) fn resume(s: &Sim, e: &mut Varelse) {
     let stat = Arc::make_mut(&mut e.stat);
-    stat.namn = NAME.into();
+    stat.namn = super::reach::named(e.id).map_or(NAME, |g| g.name).into();
     stat.ver = 1;
     e.sparr = Some(crate::sim::bossparr(e.sort));
     let p = beat(e).at(s.tid, e.id);
-    e.k.pos = vec3(p.x, s.varld.hojd(p.x, p.y, true), p.y);
+    e.k.pos = vec3(p.x, s.varld.hojd(p.x, p.y, karna::varld::ar_under(e.hem.y)), p.y);
 }
 
 // Keep the pursuit on the furnace floor even when a hit extends sight.

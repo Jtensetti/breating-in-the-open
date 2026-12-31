@@ -52,7 +52,7 @@ pub fn mesh_lyssna(tx: Sender<H>, host: &str) -> String {
 impl Nod {
     pub fn ny(hjarta: &str, port: u16, publik: &str, intern: &str) -> Self {
         let (tx, ko) = channel();
-        let udp = UdpSocket::bind(("0.0.0.0", port)).unwrap_or_else(|_| UdpSocket::bind(("0.0.0.0", 0)).unwrap());
+        let udp = UdpSocket::bind((crate::player_side(), port)).unwrap_or_else(|_| UdpSocket::bind((crate::player_side(), 0)).unwrap());
         let p = udp.local_addr().unwrap().port();
         let las = udp.try_clone().unwrap();
         let t = tx.clone();

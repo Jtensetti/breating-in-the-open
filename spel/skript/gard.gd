@@ -22,6 +22,8 @@ var stenar: Array[MeshInstance3D] = []
 var slag := -1
 var blad := CPUParticles3D.new()
 var sken := OmniLight3D.new()
+# In front of each open doorway, for the light that spills onto the path at night.
+var windows := PackedVector3Array()
 
 # Ett veck längs mittnerven ger två olika reflexer när lövet vänder i vinden.
 # Samma sex trianglar används i kronan, på stigen och av lövregnet.
@@ -213,6 +215,7 @@ func hus() -> void:
 	if not former.has("tegeltak"): former["tegeltak"] = _tegeltak()
 	var accent := Color("ae4238").lerp(Color("e3923b"),f(0.0,0.94))
 	var fog := Color("9a7962")
+	windows.append(ort*Vector3(0,1.9,3.5))
 	var puts := STONE.lerp(IVORY,f(0.0,0.86))
 	# Match the 20-sided shell in karna/src/gard.rs. Keep the three
 	# street-facing facets open between the jambs and below the lintel.

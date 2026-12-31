@@ -1041,7 +1041,7 @@ impl Sim {
         self.med(e.rum, k.pos, |o| kropp::steg(&mut k, &fy, &ind, o, last, dt));
         // The slow first step after a grazing stop is not a blocked path.
         if ind.dir != Vec2::ZERO && k.pos.distance(fore) < dt * 0.6 && (self.tick + e.id) % 12 == 0
-            && e.id != firebox::WIDOW && !crate::innehall::islands::on_round(e) { e.ind.knappar ^= knapp::HOPP; }
+            && !firebox::lone(e.id) && !crate::innehall::islands::on_round(e) { e.ind.knappar ^= knapp::HOPP; }
         e.k = k;
         if ind.dir != Vec2::ZERO && e.attack.is_none() { e.yaw = k.yaw; }
         if k.pos.y < -80.0 && !ar_under(k.pos.y) { e.k.pos = e.hem; }
@@ -1124,7 +1124,7 @@ impl Sim {
                 if x.s.id == e.id || x.s.hp <= 0.0 || x.s.sort.def().fast { return; }
                 let dd = x.s.pos.distance(p);
                 if dd > syn || quays::sheltered(x.s.rum, x.s.pos) { return; }
-                if e.id == firebox::WIDOW && !firebox::in_range(e, x.s.pos) { return; }
+                if firebox::lone(e.id) && !firebox::in_range(e, x.s.pos) { return; }
                 let ok = match (e.stat.lag, x.s.stat.lag) {
                     (Lag::Kvav, Lag::Folk(_)) => x.s.sort != Sort::Ledare
                         && (!scout || self.scout_notices(e, &x.s)),
@@ -1166,7 +1166,7 @@ impl Sim {
                 _ => { mal = kand.first().map(|k| (k.1.distance(p), k.1, k.2)); }
             }
         }
-        if e.id == firebox::WIDOW && firebox::watch(self, e, mal.is_some()) { return; }
+        if firebox::lone(e.id) && firebox::watch(self, e, mal.is_some()) { return; }
         if e.st.brand > 0.0 && d.hjarna == Hjarna::Skygg { e.vakt = 4.0; }
         if larm { e.vakt = 14.0; let (_, q, id) = mal.unwrap(); let mut v = vec![]; self.nara(e.rum, p, 26.0, |x| if x.s.sort == Sort::Skuggvakt { v.push(x.s.id); }); for m in v { let mut f = Effekt::ny(m, e); f.hopp = 8; f.knuff = q; f.kraft = -1.0; self.eff.push(f); } self.till.push((id, TillKlient::Sag { nyckel: "upptackt".into(), arg: vec![] })); }
         // Långt hemifrån: vänd om
@@ -1585,7 +1585,7 @@ impl Sim {
         if e.vagn() { self.op.push(Op::VagnSlut { vagn: e.id, av: Some(av.unwrap_or(0)) }); return; }
         if e.sort.bygge() { return; }
         if e.rum == 0 && e.id >> 63 == 1 {
-            let delay = if e.id == firebox::WIDOW { firebox::COOLDOWN }
+            let delay = if firebox::lone(e.id) { firebox::COOLDOWN }
                 else if e.maxhp > 300.0 { 240.0 } else { 90.0 };
             self.dod_till.insert(e.id, self.tid + delay);
         }

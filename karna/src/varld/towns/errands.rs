@@ -5,14 +5,14 @@ use super::*;
 use std::cmp::Reverse;
 use std::collections::{BinaryHeap, HashMap};
 
-#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
 pub struct Address {
     pub seed: u32,
     pub floor: u8,
     pub slot: u8,
 }
 
-type Links = Vec<Vec<(usize, u32)>>;
+pub(super) type Links = Vec<Vec<(usize, u32)>>;
 fn mm(m: f32) -> u32 {
     (1000. * m).round() as u32
 }
@@ -85,11 +85,11 @@ impl Marks {
     }
 }
 
-type Source = (u32, Address, usize);
+pub(super) type Source = (u32, Address, usize);
 
 // Each node retains only one nearest work address. A tie always goes
 // to the same deed, even after the order of the plots in memory changes.
-fn nearest(graph: &Links, sources: Vec<Source>) -> Vec<Option<(u32, Address)>> {
+pub(super) fn nearest(graph: &Links, sources: Vec<Source>) -> Vec<Option<(u32, Address)>> {
     let mut found = vec![None; graph.len()];
     let mut queue: BinaryHeap<_> = sources.into_iter().map(Reverse).collect();
     while let Some(Reverse((cost, work, i))) = queue.pop() {
@@ -106,7 +106,19 @@ fn nearest(graph: &Links, sources: Vec<Source>) -> Vec<Option<(u32, Address)>> {
     found
 }
 
-fn survey(town: &Town) -> Result<(Links, Vec<Source>, Vec<Source>), u32> {
+/// The walkable network of one district. The first nodes are the surveyed
+/// marks in `points`, then one node for each floor in `floors`.
+pub(super) struct Network {
+    pub graph: Links,
+    pub points: Vec<Vec3>,
+    /// Index of the building and its storey.
+    pub floors: Vec<(usize, u8)>,
+    pub beds: Vec<Source>,
+    pub jobs: Vec<Source>,
+    pub visits: Vec<Source>,
+}
+
+pub(super) fn survey(town: &Town) -> Result<Network, u32> {
     let old = all()
         .iter()
         .find(|t| t.layer == town.layer && t.centre == town.centre);
@@ -136,7 +148,10 @@ fn survey(town: &Town) -> Result<(Links, Vec<Source>, Vec<Source>), u32> {
 
     let mut beds = vec![];
     let mut jobs = vec![];
-    for b in &town.buildings {
+    let mut visits = vec![];
+    let mut floors = vec![];
+    for (index, b) in town.buildings.iter().enumerate() {
+        floors.extend((0..b.floors).map(|f| (index, f)));
         let door = marks.door(b).filter(|&i| connected[i]).ok_or(b.seed)?;
         let base = graph.len();
         graph.resize_with(base + b.floors as usize, Vec::new);
@@ -157,11 +172,11 @@ fn survey(town: &Town) -> Result<(Links, Vec<Source>, Vec<Source>), u32> {
             match s.kind {
                 StationKind::Bed => beds.push(at),
                 StationKind::Work => jobs.push(at),
-                StationKind::Service => {}
+                StationKind::Service => visits.push(at),
             }
         });
     }
-    Ok((graph, beds, jobs))
+    Ok(Network { graph, points: marks.points, floors, beds, jobs, visits })
 }
 
 /// Give one group from outer(). Err(seed) identifies the first entrance
@@ -172,7 +187,7 @@ pub fn commutes(
     town: &Town,
     mut emit: impl FnMut(Address, Option<(Address, f32)>),
 ) -> Result<(), u32> {
-    let (graph, beds, jobs) = survey(town)?;
+    let Network { graph, beds, jobs, .. } = survey(town)?;
     let work = nearest(&graph, jobs);
     for (approach, home, i) in beds {
         emit(
@@ -273,12 +288,22 @@ fn candidates(graph: &Links, beds: &[Source], jobs: &[Source]) -> Options {
 /// No resident identities, occupations or schedule state are mutated.
 pub fn pair_workplaces(
     town: &Town,
-    mut emit: impl FnMut(Address, Option<(Address, f32)>),
+    emit: impl FnMut(Address, Option<(Address, f32)>),
 ) -> Result<(), u32> {
-    let (graph, mut beds, mut jobs) = survey(town)?;
+    let Network { graph, beds, jobs, .. } = survey(town)?;
+    assign(&graph, beds, jobs, emit);
+    Ok(())
+}
+
+pub(super) fn assign(
+    graph: &Links,
+    mut beds: Vec<Source>,
+    mut jobs: Vec<Source>,
+    mut emit: impl FnMut(Address, Option<(Address, f32)>),
+) {
     beds.sort_unstable_by_key(|s| s.1);
     jobs.sort_unstable_by_key(|s| s.1);
-    let choices = candidates(&graph, &beds, &jobs);
+    let choices = candidates(graph, &beds, &jobs);
     let options: Vec<_> = beds
         .iter()
         .map(|&(walk, _, floor)| {
@@ -338,7 +363,6 @@ pub fn pair_workplaces(
             slot.map(|(j, d)| (jobs[j as usize].1, d as f32 / 1000.)),
         );
     }
-    Ok(())
 }
 
 #[test]

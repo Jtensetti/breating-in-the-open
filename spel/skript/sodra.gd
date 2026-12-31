@@ -131,7 +131,7 @@ void fragment() {
 }
 void light() {
 	float metall = abs(egen.x - 2.0) < 0.5 ? 1.0 : 0.0;
-	DIFFUSE_LIGHT += mjukt(dot(NORMAL, LIGHT)) * ATTENUATION * LIGHT_COLOR / PI;
+	DIFFUSE_LIGHT += malat(NORMAL, LIGHT, ATTENUATION, LIGHT_COLOR, LIGHT_IS_DIRECTIONAL, VIEW_MATRIX);
 	vec3 h = normalize(LIGHT + VIEW);
 	float a2 = pow(ROUGHNESS, 4.0);
 	float nh = max(dot(NORMAL, h), 0.0);

@@ -1,0 +1,790 @@
+Test log, 2026-12-31. macOS on an A18 Pro with 8 GB. One line per test, trimmed from the raw output.
+
+== karna
+test adress::tests::fyra_kanter_delar_horn_men_diagonaler_och_lager_delar_ingen_kant ... ok
+test adress::tests::lokala_flyttal_behaller_millimetern ... ok
+test adress::tests::granser_avvisas ... ok
+test adress::tests::inlasning_avvisar_ogiltig_adress ... ok
+test adress::tests::delsteg_forsvinner_inte ... ok
+test adress::tests::rutornas_index_och_nycklar ... ok
+test adress::tests::tabellen_i_t01 ... ok
+test back::prov::lasten_styr_och_den_gar_att_ta_tillbaka ... ok
+test adress::tests::delad_kant_ar_lika_fran_bada_hall ... ok
+test back::prov::samtidiga_grepp_agande_och_aterhamtning ... ok
+test back::prov::stoten_maste_traffa_och_den_kan_blockeras ... ok
+test data::test::allt_som_ror_sig_gar_att_rida ... ok
+test data::test::tabellen_stammer ... ok
+test data::test::varje_attack_forvarnas ... ok
+test data::test::veteranen_ar_starkare_men_inte_oslagbar ... ok
+test data::test::veyr_namn_foljer_id_och_inte_sprak ... ok
+test gard::tests::stigen_och_bron ... ok
+test hjarna::test::farden_foljer_vagarna ... ok
+test back::prov::both_arms_run_from_the_eye_to_the_curved_island_edge ... ok
+test horisont::tests::delar_kanter_men_inte_lager ... ok
+test horisont::tests::sista_adressen_bevarar_senaste_underlag ... ok
+test instans::test::kartorna_ar_hela_och_gar_att_losa ... ok
+test instans::test::varje_knut_har_sin_losning_inom_rackhall ... ok
+test island_life::layout::every_story_has_a_physical_trace_and_the_bridge_stays_clear ... ok
+test island_life::stories_match_the_chart_and_every_named_stop ... ok
+test kemi::test::brand_gor_skada_och_slocknar ... ok
+test kemi::test::kolosser_fryser_aldrig_fast ... ok
+test kemi::test::marken_foljer_kemin ... ok
+test kemi::test::one_measure_drains_before_the_next_surface_and_never_charges_a_tool ... ok
+test kemi::test::samma_regler_for_alla ... ok
+test kemi::test::spelare_kan_inte_frysas_om_och_om_igen ... ok
+test kemi::test::varje_sparr_har_minst_tva_losningar ... ok
+test hjarna::test::stangd_port_hindrar_fienden_fran_att_avbryta_arbetet ... ok
+test hjarna::test::wait_for_the_vent_grip_before_chasing_another_handle ... ok
+test hjarna::test::orrek_jump_timing_by_client_phase ... ok
+test hjarna::test::vanta_pa_flaskan_aven_med_forsenat_besked ... ok
+test kropp::ground::tests::a_supported_deck_and_a_hard_lane_carry_weight_over_soft_ground ... ok
+test kropp::ground::tests::a_rain_band_has_a_dry_side_and_cannot_reach_roofed_cells ... ok
+test kropp::ground::tests::passing_front_respects_western_fens_and_the_salt_shadow ... ok
+test kropp::ground::tests::braking_on_eight_dry_and_wet_beds_with_boots_and_hooves ... ok
+test kropp::ground::tests::releasing_the_controls_keeps_the_downhill_braking_penalty ... ok
+test kropp::ground::tests::the_eight_ward_spans_keep_their_own_grip_above_ice ... ok
+test kropp::current::tests::the_brook_divides_but_does_not_drag_a_walker_off_the_island ... ok
+test kropp::current::tests::wading_swimming_and_crossing_the_same_reach ... ok
+test kropp::himlaoar::fast_descent_lands_on_tolley_and_the_quarry_bridge_with_full_impact ... ok
+test kropp::himlaoar::klattrar_fran_kolen_utan_att_sla_i_ett_osynligt_tak ... ok
+test kropp::himlaoar::tolley_blocks_a_late_side_entry_and_an_ascent_from_below ... ok
+test hjarna::test::man_kan_ga_overallt ... ok
+test kropp::himlaoar::topp_klippa_och_luftstrom_ar_skilda ... ok
+test kropp::test::gallery_wear_only_spares_dry_ash_below ... ok
+test kropp::himlaoar::far_island_has_its_own_surface_and_stops_an_ascent_at_the_keel ... ok
+test kropp::ground::tests::the_same_wet_peat_catches_boots_and_hooves_on_three_different_floors ... ok
+test kropp::test::distant_gaits_integrate_at_the_same_speed_in_all_quadrants ... ok
+test kropp::test::gar_springer_och_hoppar ... ok
+test kropp::test::gapet_leder_ner ... ok
+test kropp::test::klattrar_upp_pa_en_pelare_och_orken_tar_slut ... ok
+test kropp::test::rounding_is_local_to_each_body_and_not_part_of_the_wire_format ... ok
+test kropp::test::is_bar_och_eld_lyfter ... ok
+test kropp::ground::tests::wet_duff_loses_grip_and_fern_brakes_slow_the_feet_below_a_deck ... ok
+test kropp::current::tests::in_the_reach_ice_holds_and_the_stream_takes_an_idle_traveller ... ok
+test kropp::test::nearby_mountain_vines_block_only_their_actual_footprint ... ok
+test kropp::test::glider_langt_fran_himlen ... ok
+test kust::tests::fast_kust_och_sjoled_i_version_ett ... ok
+test kust::tests::gemensam_lodlinje_och_inga_omslag ... ok
+test kropp::test::simmar_och_blir_trott ... ok
+test mote::test::eld_branner_linan_och_vatten_raddar_den ... ok
+test mote::test::narvaro_racker_inte_men_felet_gar_att_laga ... ok
+test mote::test::okyld_axel_ger_kilad_vagn ... ok
+test mote::test::pelaren_kraver_luft_for_varje_gruppstorlek ... ok
+test mote::test::tva_bromsar_och_kyla_ger_mjuk_landning ... ok
+test kropp::test::the_world_edge_preserves_fall_and_tangential_motion ... ok
+test nat::test::skrap_kraschar_inte ... ok
+test proto::test::appearance_is_a_separate_optional_v7_message ... ok
+test proto::test::indata_gar_inte_att_blasa_upp ... ok
+test proto::test::lagen_overlever_resan ... ok
+test proto::test::protokollet_har_inget_tak_for_antalet_spelare ... ok
+test samhalle::test::balansregeln_galler_bara_den_starkaste ... ok
+test kust::tests::samma_kust_over_alla_sommar ... ok
+test samhalle::test::belagring_kan_inte_overrumpla ... ok
+test samhalle::test::erovring_kraver_overtag ... ok
+test samhalle::test::falangmataren_gar_inte_att_mata ... ok
+test samhalle::test::ran_ar_aldrig_en_pengamaskin ... ok
+test samhalle::test::skottpengar_kan_inte_skapa_pengar ... ok
+test samhalle::test::varldens_cykel ... ok
+test session::tests::death_ends_only_the_matching_windup_before_visibility_removal ... ok
+test nat::test::allt_kommer_fram_i_ordning ... ok
+test strid::test::himlen_ar_trygg_och_underlandet_farligt ... ok
+test strid::test::nyborjarskydd ... ok
+test strid::test::ringen_gar_att_hoppa_over ... ok
+test kropp::test::surfar_nerfor_fjallet_snabbare_an_man_springer ... ok
+test strid::test::vem_far_skada_vem ... ok
+test uppdrag::saddle::each_pass_uses_the_gap_between_its_cloths ... ok
+test uppdrag::tests::deep_excursions_require_a_visit_to_the_right_layer ... ok
+test uppdrag::tests::diversions_depend_on_landing_and_observation ... ok
+test samhalle::test::baser_har_inget_tak_men_kraver_plats ... ok
+test uppdrag::tests::millstone_job_accepts_prior_evidence_from_all_three_layers ... ok
+test uppdrag::tests::names_references_and_delivery_costs_are_consistent ... ok
+test uppdrag::tests::practice_before_meeting_orla_counts_by_either_route ... ok
+test uppdrag::tests::the_counterweight_job_accepts_prior_visits_to_all_three_layers ... ok
+test kropp::test::vandrande_berg_bar_den_som_star_pa_det ... ok
+test session::tests::only_the_current_worker_can_replace_the_stand_after_handoff ... ok
+test varld::ecology::coppice::tests::travellers_share_the_same_chunk_but_different_cut_windows ... ok
+test kropp::test::vingen_bar_hela_vagen_ner ... ok
+test varld::ecology::mosaic::tests::reassembling_split_patches_keeps_each_root_once ... ok
+test varld::ecology::roots::tests::chambers_and_haul_roads_keep_both_approaches_clear ... ok
+test varld::ecology::roots::tests::colonies_have_a_single_owner_across_negative_cell_boundaries ... ok
+test varld::ecology::roots::tests::lower_banks_respect_their_source_and_chamber ... ok
+test varld::ecology::roots::tests::mineral_filaments_are_low_and_dry_salt_stays_bare ... ok
+test varld::ecology::roots::tests::shaft_timbers_leave_the_ladder_and_winding_gallery_clear ... ok
+test varld::ecology::coppice::tests::a_cut_has_one_address_across_the_rim_and_all_three_layers ... ok
+test varld::ecology::tests::fallen_timber_stops_the_body_along_its_rendered_axis ... ok
+test varld::ecology::tests::fresh_water_draws_palms_and_reeds_to_the_dry_basin ... ok
+test varld::every_cliff_narrows_below_its_original_shore ... ok
+test varld::expanse::deep::substrate::tests::chambers_keep_the_junction_bare_and_traffic_marks_at_the_working_end ... ok
+test varld::expanse::deep::substrate::tests::dry_travel_crosses_other_beds_without_turning_into_a_seep ... ok
+test varld::expanse::deep::substrate::tests::only_damp_sheltered_beds_support_a_fuel_layer ... ok
+test varld::expanse::deep::tests::both_seams_are_level_and_continuous ... ok
+test varld::expanse::deep::tests::every_stop_has_two_approaches_and_a_distinct_chamber ... ok
+test varld::expanse::deep::tests::mountains_sink_and_drainage_rises_across_the_continent ... ok
+test varld::ecology::mosaic::tests::colonies_follow_the_bed_outside_the_swept_galleries ... ok
+test varld::ecology::drift::tests::clipped_cells_reassemble_each_island_including_overhangs ... ok
+test varld::expanse::deep::tests::through_passages_have_walkable_grades_at_two_metre_spacing ... ok
+test varld::expanse::deep::trunk::tests::road_tiles_include_both_verges_and_leave_the_fold_alone ... ok
+test varld::ecology::mosaic::tests::outer_landings_and_inland_water_support_different_communities ... ok
+test varld::ecology::tests::the_twenty_landfalls_share_a_bed_but_not_a_forest ... ok
+test varld::expanse::deep::trails::tests::both_ways_through_the_lower_gallery ... ok
+test varld::expanse::deep::waters::tests::source_pool_and_banks_are_tile_independent ... ok
+test varld::expanse::landings::ovenbird::tests::ovenbird_rack_to_roost_and_back ... ok
+test varld::expanse::landings::ovenbird::tests::ovenbird_wisps_trace_the_same_bounded_current_as_the_wing ... ok
+test varld::expanse::landings::tests::missed_crossing_swim_to_either_bank_then_rejoin_the_track ... ok
+test varld::expanse::landings::tests::ovenbird_drying_run_changes_sides_and_carries_a_glider ... ok
+test varld::expanse::deep::waters::tests::wet_courses_have_continuous_downhill_arms_and_protected_galleries ... ok
+test varld::expanse::landings::tests::split_quay_supports_both_flanks_in_oncoming_traffic ... ok
+test varld::expanse::landings::tests::work_stands_fit_their_foundations_and_leave_the_path_clear ... ok
+test varld::expanse::landings::wear::tests::both_render_vertices_and_physical_cells_intersect_every_work_site ... ok
+test varld::expanse::landings::wear::tests::stranded_buoys_and_the_new_repair_stands_leave_different_ground ... ok
+test varld::expanse::landings::wear::tests::the_dry_crust_survives_the_quiet_phase_and_the_channel_stays_open ... ok
+test varld::expanse::landings::wear::tests::wind_piles_tinder_against_the_front_of_the_sail ... ok
+test varld::expanse::deep::waters::tests::both_banks_meet_the_rendered_water_triangle_and_only_hot_water_thaws ... ok
+test varld::expanse::prospect::tests::packed_trails_follow_the_low_route_and_leave_the_crest_bare ... ok
+test varld::expanse::deep::vistas::tests::each_gallery_hides_two_shelves_until_a_climb_or_a_detour ... ok
+test varld::expanse::prospect::tests::the_dry_cart_pan_and_the_timber_switchback_offer_different_tradeoffs ... ok
+test varld::expanse::prospect::tests::the_four_harbour_outcrops_differ_even_without_scale_or_bearing ... ok
+test varld::expanse::prospect::tests::the_low_way_enters_the_frame_before_it_rounds_the_shoulder ... ok
+test varld::expanse::deep::trunk::tests::all_roads_follow_the_old_grade_between_bare_junctions ... ok
+test varld::expanse::landings::tests::port_work_routes_join_the_pass_and_keep_both_travellers_dry ... ok
+test varld::expanse::reach::ground::tests::climate_reaches_all_twenty_shelters_and_respects_the_bank ... ok
+test varld::expanse::reach::tests::four_sea_lanes_reach_dry_quays ... ok
+test varld::expanse::reach::tests::land_and_deep_water_in_each_quadrant ... ok
+test varld::expanse::reach::tests::old_square_and_outer_boundary_meet_open_sea ... ok
+test varld::expanse::reach::tests::sights_have_walkable_ground_and_local_relief ... ok
+test varld::expanse::prospect::tests::branches_frame_both_reveals_and_the_return_marker ... ok
+test varld::expanse::reach::waters::tests::a_traveller_can_exit_each_channel_before_the_drop ... ok
+test varld::expanse::reach::waters::tests::continental_waterlines ... ignored, Full continental transit, including the vertex of every confluence
+test varld::expanse::reach::waters::tests::every_headwater_has_a_finite_descent_and_a_receiving_basin ... ok
+test varld::expanse::reach::waters::tests::channels_hold_water_across_tile_boundaries ... ok
+test varld::expanse::reach::waters::tests::surveyed_stops_have_distinct_ice_springs_peat_and_fissures ... ok
+test varld::expanse::prospect::tests::two_routes_reach_the_same_hollow_on_foot ... ok
+test varld::expanse::sky::tests::every_outer_island_on_foot ... ignored, Human climb and low-way round trips on foot and mounted on every outer island
+test varld::expanse::sky::tests::harbour_work_leaves_distinct_traces_in_the_drift ... ok
+test varld::expanse::sky::tests::low_ways_have_walking_room_and_clear_crests ... ok
+test varld::expanse::sky::tests::outlines_and_heights_vary_after_removing_radius_and_rotation ... ok
+test varld::ecology::drift::tests::each_train_respects_its_landings_ice_and_water ... ok
+test varld::expanse::sky::tests::survey_bearings_look_across_walkable_landings ... ok
+test varld::expanse::prospect::tests::silhouette_hides_the_foot_and_flanks_across_the_approach ... ok
+test varld::expanse::sky::waters::tests::wading_and_freezing_on_the_outer_landings ... ok
+test varld::expanse::sky::weather::tests::a_mounted_sprint_costs_less_on_the_cleared_approaches ... ok
+test varld::expanse::sky::weather::tests::cargo_marks_follow_the_last_turn_of_each_port_track ... ok
+test varld::expanse::sky::weather::tests::windward_rock_and_sheltered_deposits_on_every_train ... ok
+test varld::expanse::sky::weather::tests::working_routes_are_clear_across_all_four_climates ... ok
+test varld::expanse::tests::addresses_match_on_the_render_grid_and_saved_floors ... ok
+test varld::expanse::tests::distant_islands_do_not_clip_each_other_or_the_boundary ... ok
+test varld::expanse::tests::one_square_with_an_unbroken_home_seam ... ok
+test varld::expanse::sky::tests::direct_climb_and_low_way_round_trip_with_player_physics ... ok
+test varld::expanse::traverse::cup_to_shelf ... ignored, Both directions on foot and Copperjaw
+test varld::expanse::traverse::curtain_to_pith ... ignored, Both directions on foot and Copperjaw
+test varld::expanse::prospect::ways::tests::carry_a_load_from_each_approach_to_the_last_shelf_and_back ... ok
+test varld::expanse::traverse::copperjaw_can_ride_both_ways_on_the_pass_trails ... ok
+test varld::expanse::traverse::home_to_keels ... ignored, Both directions on foot and Copperjaw
+test varld::expanse::traverse::home_to_kiln ... ignored, Both directions on foot and Copperjaw
+test varld::expanse::traverse::home_to_knife ... ignored, Both directions on foot and Copperjaw
+test varld::expanse::traverse::home_to_wick ... ignored, Both directions on foot and Copperjaw
+test varld::expanse::traverse::long_gallery_cold_kiln_to_clinker_ring ... ignored, Full return journeys on foot and Copperjaw
+test varld::expanse::traverse::long_gallery_joined_keels_to_larkwoods_roots ... ignored, Full return journeys on foot and Copperjaw
+test varld::expanse::traverse::long_gallery_salt_knife_to_inverted_cup ... ignored, Full return journeys on foot and Copperjaw
+test varld::expanse::traverse::long_gallery_snuffed_wick_to_broken_strings ... ignored, Full return journeys on foot and Copperjaw
+test varld::expanse::traverse::pith_to_pool ... ignored, Both directions on foot and Copperjaw
+test varld::expanse::traverse::pool_to_scar ... ignored, Both directions on foot and Copperjaw
+test varld::expanse::traverse::prongs_to_shelf ... ignored, Both directions on foot and Copperjaw
+test varld::expanse::traverse::rift_to_curtain ... ignored, Both directions on foot and Copperjaw
+test varld::expanse::traverse::ring_to_curtain ... ignored, Both directions on foot and Copperjaw
+test varld::expanse::traverse::roots_to_pool ... ignored, Both directions on foot and Copperjaw
+test varld::expanse::traverse::scar_to_steps ... ignored, Both directions on foot and Copperjaw
+test varld::expanse::traverse::shelf_to_rift ... ignored, Both directions on foot and Copperjaw
+test varld::expanse::traverse::steps_to_prongs ... ignored, Both directions on foot and Copperjaw
+test varld::expanse::traverse::strings_to_steps ... ignored, Both directions on foot and Copperjaw
+test varld::expanse::traverse::walk_from_each_lift_to_its_first_port_and_back ... ignored, Four long walks using the walk button throughout
+test varld::homeland::tests::four_distinct_cross_sections ... ok
+test varld::homeland::tests::original_approaches_and_landings_keep_their_level ... ok
+test varld::rescue::tests::a_reading_needs_reach_and_a_clear_view_on_the_right_layer ... ok
+test varld::rescue::tests::every_subset_survives_a_journal_round_trip_in_reverse_order ... ok
+test varld::rivers::plunge::tests::both_curtains_land_in_swimmable_water_even_in_crosswinds ... ok
+test varld::rivers::tests::current_fades_across_banks_and_beyond_the_spring_and_mouth ... ok
+test varld::expanse::reach::waters::tests::ice_shoulders_confluences_and_tidal_fans_have_no_steps ... ok
+test varld::expanse::traverse::home_passages_are_walkable_in_both_directions ... ok
+test varld::expanse::sky::waters::tests::trace_all_perched_springs_and_contain_their_pools ... ok
+test varld::rivers::tests::halfway_to_the_sea_both_swimmers_and_waders_get_a_downstream_current ... ok
+test varld::rivers::tests::drift_follows_the_swimming_current_from_source_to_open_sea ... ok
+test varld::roadside::tests::production_chains_have_clear_lanes_and_solid_workbenches ... ok
+test varld::school::the_torn_roof_admits_a_line_only_inside_the_hole ... ok
+test varld::skargard::downs::white_fleece_roads_connect_and_stay_inside_the_shore ... ok
+test varld::expanse::sky::tests::shoulder_hides_a_basin_then_opens_two_routes ... ok
+test varld::rivers::tests::rivers_run_unbroken_from_the_eye_to_the_sea ... ok
+test varld::skargard::journeys::cloth_courier_round_trip_from_the_downs_to_the_three_yards ... ok
+test varld::skargard::journeys::crooked_loom_split_haul_roads_reach_the_same_stone ... ok
+test varld::skargard::journeys::drovers_cross_the_lee_shelf_and_enter_the_lit_pen ... ok
+test varld::rivers::tests::follow_the_floodplain_on_foot_from_every_spring ... ok
+test varld::skargard::journeys::last_fold_over_the_springhead_and_back_by_the_bridge ... ok
+test varld::skargard::journeys::miss_high_island_divert_to_lower_neighbour_and_carry_on ... ok
+test varld::skargard::journeys::old_wick_to_the_shepherds_west_pass_and_back ... ok
+test varld::skargard::journeys::watch_hearth_can_lift_a_wing_to_the_lost_loom ... ok
+test varld::expanse::traverse::from_four_working_shaft_landings_across_the_old_world_rim_and_back ... ok
+test varld::skargard::landforms::tests::each_shore_closes_and_the_southern_approach_stays_open ... ok
+test varld::skargard::loom::tally_road_connects_press_to_landing_with_room_to_walk ... ok
+test varld::skargard::journeys::tally_rest_is_a_walkable_return_road_from_the_southern_landing ... ok
+test varld::skargard::journeys::white_fleece_is_a_two_way_walk_between_the_drove_and_the_old_fold ... ok
+test varld::roadside::freight::return_routes_keep_work_or_a_break_in_the_causeway_in_sight ... ok
+test varld::skargard::prov::fran_kites_end_nar_man_varje_o_och_tolv_skilda_kusthamnar ... ok
+test varld::skargard::journeys::coast_watch_and_northern_ridge_round_trip_through_ten_doors ... ok
+test varld::skargard::prov::reedwake_pot_can_lift_an_open_wing_but_never_a_walker ... ok
+test varld::skargard::prov::brunnar_och_bud_star_fritt_pa_marken ... ok
+test varld::skargard::prov::uppdragsgivare_pa_oarna_har_fast_mark_och_plats ... ok
+test varld::skargard::springs::tests::running_water_can_be_gathered_and_frozen ... ok
+test varld::skargard::springs::tests::sawtooth_walkers_pass_and_turn_beside_the_first_forge_offcut ... ok
+test varld::skargard::springs::tests::wading_feels_the_current_but_ice_does_not ... ok
+test varld::skargard::springs::tests::walk_every_span_in_both_directions_without_wading ... ok
+test varld::skargard::prov::arbetsplatserna_ger_ratt_ravara_och_fynden_har_egna_nummer ... ok
+test varld::sky_houses::tests::nine_cairnfall_workrooms_have_open_doors_and_closed_walls ... ok
+test varld::soil::tests::a_single_cell_can_have_both_a_dry_lip_and_a_submerged_foot ... ok
+test varld::skargard::prov::island_cooking_fires_give_local_lift_when_vents_are_quiet ... ok
+test varld::skargard::prov::tomter_och_brunnar_ryms_pa_oarna ... ok
+test varld::soil::tests::springs_leave_shingle_above_and_mud_below_the_bridge ... ok
+test varld::soil::tests::walk_across_eight_distinct_home_beds ... ok
+test varld::soil::tests::the_same_address_samples_separate_rock_and_soil_on_each_level ... ok
+test varld::soil::tests::fast_rivers_have_more_shingle_than_mud_on_walkable_banks ... ok
+test varld::soil::tests::wet_beds_follow_the_collision_diagonal_at_river_and_ocean_edges ... ok
+test varld::test::skalens_ring_foregar_vindens_vandning ... ok
+test varld::test::underlandet_ar_ytan_upp_och_ner ... ok
+test varld::test::varlden_ar_deterministisk_och_farbar ... ok
+test varld::towns::architecture::households::leases_have_distinct_approaches_at_both_ends_of_the_size_range ... ok
+test varld::towns::architecture::tests::approach_every_fixture ... ignored, Check every furnished storey on a one-sixth metre grid
+test varld::strand::tests::land_from_either_beach_walk_over_and_swim_clear ... ok
+test varld::test::alla_marktyper_finns ... ok
+test varld::skargard::prov::alla_leder_bar_at_bada_hall_med_vanlig_vinge ... ok
+test varld::towns::architecture::tests::the_rear_yards_are_dry_and_level_with_no_drop_or_neighbour_in_the_way ... ok
+test varld::towns::architecture::tests::the_silhouette_has_a_matching_solid_at_every_crown_and_pane ... ok
+test varld::towns::architecture::tests::the_survey_matches_the_cut_list ... ok
+test varld::towns::architecture::tests::tower_decks_allow_an_uninterrupted_glider_approach ... ok
+test varld::towns::architecture::tests::walk_all_outer_thresholds ... ignored, Walk every outer threshold to the top floor and back with real collision
+test varld::sky_houses::tests::every_high_drift_building_has_a_clear_way_in_and_out ... ok
+test varld::towns::architecture::tests::walk_every_surveyed_threshold ... ignored, Walk every threshold and every flight with the full movement controller
+test varld::towns::errands::a_shift_has_individual_beds_and_benches ... ignored, Pair distinct work and sleep stations across the entire outer survey
+test varld::towns::errands::each_new_home_can_reach_a_trade ... ignored, Check access to original paving and nearest work from every new bed
+test varld::towns::errands::the_two_market_spurs_share_a_short_walk ... ok
+test varld::towns::fields::tests::dry_beds_leave_the_barn_doors_and_original_sled_paths_open ... ok
+test varld::towns::infill::old_passages_still_clear_the_cart_and_meet_both_walls ... ok
+test varld::towns::architecture::tests::every_new_room_has_measured_approaches_and_a_unique_address ... ok
+test varld::towns::people::tests::every_bed_is_somebody ... ok
+test varld::towns::places::survey::growth::write_growth ... ignored, Regenerate the second survey book after changing the outer districts
+test varld::towns::places::survey::quarters::continuous_party_walls_and_facing_doors ... ok
+test varld::towns::architecture::tests::enter_each_trade_and_walk_the_upper_floors_both_ways ... ok
+test varld::towns::places::survey::write_town_survey ... ignored, Regenerate surveyed settlement addresses after editing districts or relief
+test varld::towns::places::tests::every_foundation_and_stair_meets_the_collision_surface ... ok
+test varld::towns::places::tests::survey_book_has_unique_plots_and_open_frontages ... ok
+test varld::towns::places::tests::the_four_main_streets_and_eight_haul_stops_take_a_bellowram_both_ways ... ok
+test varld::towns::spans::tests::through_both_staircases_and_along_the_lane_below ... ok
+test varld::underfold::basins::tests::both_exits_from_each_basin_are_connected_on_walkable_ground ... ok
+test varld::underfold::basins::tests::macro_height_stays_continuous_across_district_seams ... ok
+test varld::underfold::basins::tests::outer_workplaces_overlie_the_floor_and_inner_relief_keeps_its_sign ... ok
+test varld::towns::places::survey::quarters::walk_the_shopping_streets_and_their_approaches ... ok
+test varld::underfold::basins::tests::shafts_and_workings_stay_in_old_rock ... ok
+test varld::underfold::basins::tests::pinch_can_be_walked_both_ways ... ok
+test varld::underfold::basins::tests::undersea_divide_has_a_saddle_and_two_slopes_at_every_port ... ok
+test varld::underfold::buried_mill::west_tests::west_roads_rejoin_and_keep_the_centre_clear ... ok
+test varld::underfold::inkwell::tests::east_rim_has_dry_recoverable_routes_and_unique_objects ... ok
+test varld::underfold::green_lid::tests::crown_walk_and_pickers_lane_stay_on_the_pillowbank_floor ... ok
+test varld::underfold::inkwell::tests::inkwell_rim_seals_the_water_and_the_shoal_can_freeze ... ok
+test varld::underfold::inkwell::tests::inkwell_walk_the_gallery_wade_to_the_intake_and_swim_back ... ok
+test varld::underfold::inkwell::tests::orange_line_clears_the_swim_lane_and_marks_the_wade ... ok
+test varld::underfold::silent_span::tests::both_yards_and_all_three_roads_share_the_underfold ... ok
+test varld::underfold::inkwell::tests::retrace_dry_gauge_rim_cut_and_spur ... ok
+test varld::underfold::silent_span::workers_can_retrace_the_rim_the_bowl_and_the_saddle ... ok
+test varld::underfold::tests::firebox_is_reachable_without_blocking_the_rescue_roads ... ok
+test varld::underfold::tests::new_excursions_keep_the_old_objects_and_leave_a_corridor ... ok
+test varld::underfold::tests::long_cell_west_routes_use_the_same_floor_and_clearance ... ok
+test varld::underfold::tests::regional_lifts_share_addresses_and_keep_old_ids ... ok
+test varld::underfold::tests::rib_quarry_routes_stay_on_the_underfold_floor ... ok
+test varld::underfold::tests::southern_relief_has_macro_variation_and_keeps_central_lane ... ok
+test varld::underfold::tests::southern_routes_can_be_walked_and_retraced ... ok
+test varld::vaults::tests::both_mouths_open_stone_overhead_and_solid_landings ... ok
+test varld::wards::tests::a_salt_pan_woodland_and_mountain_have_different_relief ... ok
+test varld::wards::tests::each_load_breaks_sight_but_leaves_both_ends_open ... ok
+test varld::underfold::tests::retrace_long_cell_rim_haul_road_and_crossing ... ok
+test varld::wards::tests::graft_court_connects_pearwood_without_moving_old_doors ... ok
+test varld::wards::tests::high_moor_keeps_old_door_ids_and_two_approaches ... ok
+test varld::wards::tests::salt_steps_two_approaches_and_nine_new_doors_keep_the_old_ids ... ok
+test varld::wards::tests::every_threshold_is_dry_and_opens_to_a_real_room ... ok
+test varld::ytter::cairnfall::cairnfall_addresses_cover_workrooms_and_do_not_shadow_existing_landings ... ok
+test varld::ytter::cairnfall::cairnfall_flood_line_and_footings ... ok
+test varld::ytter::landforms::tests::coastal_cliffs_sandbars_and_glacial_sill_flank_deep_water ... ok
+test varld::ytter::landforms::tests::neighbouring_profiles_blend_along_the_whole_district_seam ... ok
+test varld::ytter::landforms::tests::protected_routes_keep_their_grades ... ok
+test varld::ytter::landforms::tests::relief_extends_across_all_districts ... ok
+test varld::ytter::landforms::tests::transects_cross_salt_pan_hills_and_mountain_chains ... ok
+test varld::woodland::tests::survey_sees_stands_glades_peat_rock_and_real_deadwood ... ok
+test varld::ytter::prov::cairnfall_hostel_spur_connects_both_sides_of_the_pass ... ok
+test varld::towns::people::tests::a_day_has_no_gaps ... ok
+test varld::ytter::prov::cairnfall_quarry_routes_work_in_both_directions_on_foot_and_mounted ... ok
+test varld::ytter::prov::cairnfall_drovers_and_walkers_can_reach_both_banks_and_the_ferry_house ... ok
+test varld::ytter::prov::guests_can_walk_in_from_the_cart_road_and_return ... ok
+test varld::ytter::prov::hamnarna_ar_bebyggda_och_har_unika_fynd ... ok
+test varld::towns::architecture::tests::fixtures_have_their_own_space ... ok
+test varld::ytter::prov::fran_torget_till_vattnet_vid_varje_kaj ... ok
+test varld::ytter::prov::fran_old_kettle_forbi_the_bellfoundry_till_greasewater ... ok
+test varld::ytter::prov::kartlagd_mark_och_fria_byggplatser ... ok
+test varld::ytter::prov::wedge_house_has_two_open_workrooms_and_a_cut_below_the_rail_ends ... ok
+test varld::ytter::prov::weighing_shelf_returns_to_the_drovers_road_in_both_directions ... ok
+test varld::ytter::prov::ward_paths_and_crossings_support_carts_on_both_banks ... ok
+test verktyg::tests::fall_ar_oberoende_av_bildfrekvens ... ok
+test verktyg::tests::flaskan_och_tangen_delar_inte_innehall ... ok
+test verktyg::tests::tomt_ar_tomt_och_balg_kraver_ett_nytt_slag ... ok
+test varld::ytter::prov::yard_spurs_can_be_walked_and_ridden_home ... ok
+test varld::skargard::journeys::twelve_harbour_round_trips_with_one_traveller ... ok
+test varld::ytter::prov::till_fots_over_sundet_och_tillbaka_i_alla_vaderstreck ... ok
+test varld::ytter::prov::till_fots_runt_alla_hamnar_och_gardar ... ok
+test varld::towns::architecture::tests::walk_each_new_kind_of_home_and_trade ... ok
+test result: ok. 306 passed; 0 failed; 30 ignored; 0 measured; 0 filtered out; finished in 8.57s
+test both_sides_of_the_lip_agree_on_wading_and_bottle_contact ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+test the_bronze_run_descends_from_mould_to_bell ... ok
+test cart_mould_and_bell_have_solid_unobstructed_footings ... ok
+test climb_the_unmarked_haul_line_and_rejoin_the_cart_road ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test the_water_tag_meets_the_collision_surface_at_both_sides_of_the_bank ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+test bonding_unlocks_cruise_without_changing_reach_or_top_speed ... ok
+test a_full_gallop_can_stop_at_a_thin_rail_and_pull_away_again ... ok
+test fast_flight_cannot_cross_a_narrow_lintel_in_one_tick ... ok
+test tucking_in_a_live_updraft_releases_lift_gradually ... ok
+test ash_costs_more_off_the_cart_road_and_a_deck_spares_the_mount ... ok
+test actual_ground_speeds_include_every_mount ... ok
+test flight_uses_gear_gravity_and_a_following_wave ... ok
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+== klient
+test critters::tests::every_species_has_somewhere_to_live ... ok
+test bygg::tests::hjulets_utsidor_vander_utat ... ok
+test effekter::river::tests::bounded_spray_steam_and_sparks_keep_reduced_motion_still ... ok
+test arbete::tests::river_notes_grow_upstream_and_bearings_distinguish_deck_from_water ... ok
+test arbete::tests::saddle_bearings_and_returning_visitors_use_their_own_records ... ok
+test effekter::river::tests::misses_are_cached_and_vents_stay_on_the_rock ... ok
+test effekter::tests::kast_borjar_i_hand_och_foljer_serverns_bana ... ok
+test effekter::tests::showers_leave_room_for_tool_effects_and_stop_when_sheltered ... ok
+test effekter::tests::tidigt_stopp_galler_bara_ratt_kast_och_ratt_person ... ok
+test effekter::tests::sparks_clear_the_hanging_pot_and_stay_inside_the_thermal ... ok
+test arbete::tests::rescue_notes_reveal_only_inspected_evidence_until_the_last_piece ... ok
+test folkval_vid_avfard_och_inte_vid_vindbrunnen ... ok
+test foreshore::one_tile_owns_each_rig_and_the_gangway_matches_its_support ... ok
+test fauna::tests::a_distant_animal_costs_less_than_the_one_beside_you ... ok
+test foreshore::tests::foreshore_meshes_are_grounded_and_fit_their_sites ... ok
+test gait::tests::longer_reach_and_quicker_beat_without_sliding_at_mid_stance ... ok
+test gait::tests::dry_beds_have_individual_steps_and_wet_beds_never_puff_dust ... ok
+test gait::tests::two_diagonals_then_four_feet_even_across_phase_wrap ... ok
+test groves::distant_roots_share_the_cut_but_the_island_above_does_not ... ok
+test horizon::tests::every_train_is_reachable_by_following_distant_bearings ... ok
+test horizon::tests::home_is_visible_on_return_and_streaming_hands_off_both_ways ... ok
+test fauna::tests::every_species_stands_on_the_ground_with_finite_parts ... ok
+test horizon::tests::hulls_are_closed_and_preserve_the_real_rim_and_keel ... ok
+test kit::callings::tests::a_different_trade_changes_the_pack_and_never_the_head ... ok
+test kit::callings::tests::four_callings_keep_personal_silhouettes_with_any_armour ... ok
+test kit::callings::tests::distant_profiles_keep_their_outline_without_adding_triangles ... ok
+test kit::hantverkare::tests::alla_nya_arbeten_har_en_egen_figur ... ok
+test kit::hantverkare::tests::all_figures_share_the_grips ... ok
+test kit::hantverkare::tests::civilian_faces_change_without_changing_their_kit ... ok
+test kit::hantverkare::tests::only_ettas_signal_lamp_glows_at_both_distances ... ok
+test kit::hantverkare::tests::underfold_tools_stay_in_the_right_hands_at_both_distances ... ok
+test kit::hantverkare::wards::tests::crews_match_their_home_and_port_at_street_level_only ... ok
+test kit::hantverkare::wards::tests::each_starting_square_has_all_five_profiles ... ok
+test kit::hantverkare::wards::tests::road_neighbours_keep_their_faces_when_their_tools_change ... ok
+test effekter::river::tests::cues_start_at_actual_reach_and_underfold_sources ... ok
+test kit::tests::hantverkare_delar_dockans_grepp ... ok
+test kit::tests::arkivets_nara_figurer ... ok
+test horizon::ranges::tests::stable_outer_grid_with_no_cells_beyond_the_coast ... ok
+test kit::tests::utrustning_a_07 ... ok
+test modeller::ecology::tests::growth_keeps_attachments_still_and_pads_above_water ... ok
+test ljud::river::tests::four_distinct_spatial_loops_with_a_continuous_seam ... ok
+test modeller::ember_tree::tests::ember_tree_footprint_canopy_and_budget ... ok
+test modeller::ecology::tests::growth_retains_scale_and_sheds_triangles ... ok
+test modeller::hearth::tests::both_cooking_pots_hang_above_the_fire_and_hold_a_meal ... ok
+test modeller::hamnhus::yttre_prov::hamnhus_har_fasta_vaggar_och_tva_detaljnivaer ... ok
+test modeller::inkwell::the_drive_wheel_keeps_its_open_profile_at_both_distances ... ok
+test modeller::island_trades::dumpling::tests::both_crowns_leave_a_clear_vent_to_the_green_liner ... ok
+test modeller::island_trades::hem::tests::mim_keeps_the_rook_on_both_faces_and_the_nest_empty ... ok
+test modeller::island_trades::reedwake::tests::daylight_through_four_burns_but_neither_patch ... ok
+test kit::hantverkare::tests::hantverkarnas_geometri ... ok
+test modeller::island_trades::tests::first_landings_show_the_workers_own_history ... ok
+test modeller::island_trades::tests::scenes_fit_their_footprint_budget_and_collision ... ok
+test modeller::lodges::old_ferry_materials_keep_the_small_house_budget ... ok
+test modeller::luftgard::facade::tests::exterior_detail_is_bounded_at_both_distances ... ok
+test modeller::luftgard::sail::tests::crown_stays_in_bounds_and_keeps_its_outline_at_a_distance ... ok
+test modeller::luftgard::tests::both_meshes_have_a_passable_entrance_floor_and_roof ... ok
+test modeller::island_trades::tests::jacks_blue_hawser_can_be_traced_in_either_direction ... ok
+test modeller::road_rig::tests::both_distances_keep_the_route_colour_and_leave_the_bench_clear ... ok
+test modeller::school::school_roof_is_open_above_the_bell_rope_at_both_distances ... ok
+test modeller::spill::tests::both_distances_fit_the_roadside_and_keep_the_same_stamp ... ok
+test modeller::threshold::tests::bell_gate_preserves_a_clear_view_beneath_the_bell ... ok
+test modeller::hometowns::tests::four_squares_face_the_fire_and_stay_under_the_vertex_budget ... ok
+test modeller::towns::outlying::fittings_stay_out_of_openings ... ok
+test modeller::vindgaller_ligger_lagt_och_bar_bade_nara_och_pa_hall ... ok
+test modeller::wick::tests::form_stays_inside_tower_collision_and_keeps_emissive_crown ... ok
+test modeller::woodland::forest_meshes_stay_light_and_keep_their_silhouettes ... ok
+test critters::tests::the_same_cell_always_holds_the_same_animals ... ok
+test residents::tests::every_client_sees_the_same_street ... ok
+test residents::tests::the_streets_empty_at_night ... ok
+test residents::tests::townsfolk_keep_out_of_walls_and_water ... ok
+test rita::tests::crossing_two_beds_never_paints_a_third ... ok
+test rita::tests::culling_follows_live_instances_on_remote_tiles_and_back ... ok
+test sightlines::fine_engraving_does_not_outweigh_a_wide_face ... ok
+test sightlines::front_face_yaw_scale_and_translation ... ok
+test sightlines::full_partial_hidden_on_native_terrain ... ok
+test sightlines::narrow_centre_opening_survives_hidden_corners ... ok
+test modeller::luftgard::tests::uploaded_godot_basis_faces_the_physical_door ... ok
+test sightlines::old_kettle_to_bellfoundry ... ok
+test sightlines::viewport::wall_covers_half_the_frame_and_repeated_faces_count_once ... ok
+test critters::tests::walkers_keep_to_dry_open_ground_all_day ... ok
+test sightlines::viewport::replay_measured_approaches_from_both_directions ... ok
+test skargard::far::tests::faces_match_remote_footing ... ok
+test skargard::far::tests::named_landings_keep_visible_wear_on_the_supporting_mesh ... ok
+test skargard::cliffs::tests::both_distances_hold_the_same_climbable_profile ... ok
+test skargard::prov::inga_oar_under_jord_och_varje_o_tillhor_en_enda_ruta ... ok
+test skargard::prov::silhuett_och_kropp_ar_lika_hoga_pa_alla_avstand ... ok
+test skargard::prov::spring_shores_carry_the_deposits_of_the_playable_banks ... ok
+test skargard::far::tests::outer_spring_faces_meet_the_waders_waterline ... ok
+test skargard::springs::tests::both_spring_meshes_carry_the_current_and_rest_in_the_end_pools ... ok
+test skargard::highlands::large_island_terrain_tracks_the_footing ... ok
+test smedja::charge::tests::charge_closes_in_at_release_height_without_aiming_a_lane ... ok
+test smedja::crucible::tests::every_ground_shock_covers_contact_and_the_full_player_radius ... ok
+test smedja::crucible::tests::hatch_calls_follow_the_real_quorum_and_pistons_follow_air_loss ... ok
+test smedja::crucible::tests::orrek_floor_covers_the_actual_hit_including_contact_and_outer_edge ... ok
+test smedja::crucible::tests::orrek_spray_grows_inside_the_correct_strike_and_shows_its_clearance ... ok
+test smedja::crucible::tests::raid_details_have_valid_glowing_surfaces ... ok
+test smedja::sparks::tests::both_crowns_stay_within_the_hit_and_rise_to_its_height ... ok
+test smedja::sparks::tests::projectiles_and_unrelated_creatures_leave_no_crown ... ok
+test smedja::tells::tests::raid_silhouettes_track_the_real_damage_volume ... ok
+test smedja::tests::vagn_och_golv ... ok
+test streaming::tests::fast_flight_advances_detail_without_expanding_residency ... ok
+test streaming::tests::harvesting_while_a_tile_is_queued_and_regrowing_on_another_tile ... ok
+test streaming::tests::reversing_or_leaving_does_not_restore_stale_detail ... ok
+test streets::checks::only_panes_leave_the_opaque_batch ... ok
+test streets::fields::tests::planted_beds_stream_with_their_own_barn ... ok
+test streets::paving::the_two_paving_bonds_follow_grade_and_have_one_scraper_per_door ... ok
+test streets::spans::tests::upper_doors_have_no_shop_fascia_or_wires_across_the_path ... ok
+test streets::squares::every_square_has_one_owner_and_follows_the_collision_bed ... ok
+test surface::tests::deck_over_ice_keeps_the_plank_step_and_the_sky_outside_stays_wet ... ok
+test surface::tests::frozen_banks_follow_the_floor_at_each_corner ... ok
+test skargard::springs::tests::bounded_spring_mesh_matches_bed_surface_and_walkway ... ok
+test terrang::distant_tiles_and_collision_share_the_same_world_addresses ... ok
+test terrang::every_arm_of_a_junction_reaches_the_rendered_floor ... ok
+test terrang::growth_tests::home_objects_keep_their_ids_and_transforms_without_double_planting ... ok
+test terrang::growth_tests::streamed_roots_match_the_host_across_layers_seams_and_detail_changes ... ok
+test terrang::inkwell_water_matches_physics_and_stays_in_local_tiles ... ok
+test skargard::prov::vardagsmark_och_fjarrvy_foljer_klippan ... ok
+test terrang::freight_and_rescue_roads_render_over_the_same_bends_as_the_controller ... ok
+test terrang::split_quay_preserves_water_below_the_deck_at_every_detail ... ok
+test terrang::split_quay_trail_crosses_the_tile_seam_without_marking_the_cave ... ok
+test terrang::strandline::glass_rides_real_shore_triangles_only_in_the_near_mesh ... ok
+test terrang::lower_gallery_wear_survives_tile_changes_on_the_collision_floor ... ok
+test terrang::the_sunken_crown_keeps_its_second_shelf_at_low_detail ... ok
+test terrang::the_contact_mesh_tracks_eight_beds_and_both_depths ... ok
+test terrang::underwater::tests::clipped_faces_match_the_bed_at_each_detail_and_leave_the_fault_exposed ... ok
+test terrang::yttre_prov::casting_crew_left_short_stubble_and_the_meadow_survives ... ok
+test terrang::vault_floor_survives_all_three_streaming_distances ... ok
+test terrang::the_pass_approach_has_worn_ground_in_the_foreground ... ok
+test ljud::test::alla_ljud_hors_och_skaver_inte ... ok
+test terrang::yttre_prov::karta_visar_samma_sund_och_torg_som_terrangen ... ok
+test terrang::yttre_prov::molten_bearings_follow_both_fissures_after_byte_packing ... ok
+test terrang::yttre_prov::shuttle_beck_matches_swimming_height_and_flow_across_both_banks ... ok
+test terrang::yttre_prov::synlig_skarv_och_kollision_stammer_overens_i_yttre_leden ... ok
+test warning::tests::actual_raid_triangles_match_standing_hits_in_all_five_arenas ... ok
+test warning::tests::ice_restores_only_the_frozen_part_of_a_pools_shock_warning ... ok
+test verktyg::tests::fem_spetsar_i_serverns_grepp_och_inom_a07 ... ok
+test warning::tests::shock_spares_the_wall_but_tall_strikes_hit_its_top ... ok
+test terrang::yttre_prov::runoff_matches_collision_and_flow_at_every_detail ... ok
+test terrang::yttre_prov::hemkartan_visar_gapet_och_byarna_i_flera_skalor ... ok
+test neighbours::tests::people_survive_the_traveller ... ok
+test modeller::towns::tests::streets_have_open_thresholds_and_stable_silhouettes ... ok
+test result: ok. 141 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.27s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+== server
+test bok::test::inget_skapas_dubbelt_eller_ur_intet ... ok
+test bok::test::meal_receipts_are_bound_to_the_original_food_player_and_decision ... ok
+test hjarta::arbete::prov::aldre_sparning_och_en_av_tva_vagar ... ok
+test hjarta::arbete::prov::school_evidence_survives_reload_and_both_witnesses_are_paid_once ... ok
+test hjarta::arbete::prov::tva_resenarer_ett_ljus_varsin_betalning ... ok
+test hjarta::arbete::prov::saddle_pay_survives_abandonment_reload_and_a_second_rider ... ok
+test hjarta::arbete::prov::shoal_visitors_keep_their_evidence_and_share_one_light ... ok
+test hjarta::arbete::prov::pearwood_shares_the_net_and_preserves_a_late_swimmers_own_pay ... ok
+test hjarta::test::a_flood_of_one_ware_leaves_the_others_on_the_market ... ok
+test hjarta::test::a_worker_keeps_its_traveller_when_the_coordinator_restarts ... ok
+test hjarta::test::egen_tid_for_den_lokala_varlden ... ok
+test hjarta::test::early_login_retries_without_creating_a_stranded_character ... ok
+test hjarta::test::birthplace_is_bounded_and_only_applied_on_first_login ... ok
+test hjarta::test::gjuteriets_verkan_sparas_en_gang_och_bestaar_cykeln_ut ... ok
+test hjarta::coppice::tests::harvest_survives_a_world_restart_and_ignores_shorter_replays ... ok
+test hjarta::test::en_varld_kan_bara_oppnas_pa_ett_stalle ... ok
+test hjarta::test::meal_replay_refreshes_the_new_owner_after_one_debit ... ok
+test hjarta::test::loaded_yards_and_quarry_recover_only_obstructed_saves ... ok
+test hjarta::test::previous_cliff_and_travel_prediction_cannot_join_new_physics ... ok
+test hjarta::test::inkwell_saves_respect_swimming_and_the_raised_banks ... ok
+test hjarta::test::canopy_and_orchard_saves_restore_buried_travellers_and_leave_flight_alone ... ok
+test hjarta::test::raised_riverbeds_keep_swimmers_under_the_bridge ... ok
+test hjarta::test::regional_travel_does_not_unlock_the_final_raid ... ok
+test hjarta::test::relief_recovery_distinguishes_floor_roof_and_open_air ... ok
+test hjarta::test::raised_beaches_restore_only_buried_travellers ... ok
+test hjarta::test::yttre_agare_vid_inloggning_och_vid_spel ... ok
+test hjarta::test::unreadable_records_stop_the_world_and_stay_on_disk ... ok
+test hjarta::ward_trade::ward_barter_resolves_each_counter_and_moves_goods_only_on_payment ... ok
+test hjarta::test::yttre_djupet_ger_stod_at_gamla_positioner ... ok
+test innehall::firebox::tests::emberborn_attacks_in_the_yard_and_drops_pursuit_on_retreat ... ok
+test innehall::firebox::tests::quenching_the_widow_opens_one_loot_window_and_cell_sleep_cannot_reset_it ... ok
+test hjarta::test::island_barter_balances_once_and_refuses_a_stale_location ... ok
+test innehall::firebox::tests::one_firebox_guard_preserves_existing_homes_and_resumes_the_beat ... ok
+test innehall::households::the_same_household_speaks_from_either_side_of_a_cell_border ... ok
+test hjarta::test::reach_saves_restore_swimming_depth_without_disturbing_flight_or_shallows ... ok
+test hjarta::test::distant_saves_keep_their_layer_and_stop_at_the_square ... ok
+test innehall::islands::loom_hamlets_keep_their_own_work_rounds ... ok
+test innehall::islands::tests::drovers_follow_the_lamps_to_two_brindlehorns_on_the_lee_side ... ok
+test innehall::islands::tests::island_offer_requires_a_live_conversation_near_the_right_worker ... ok
+test innehall::islands::tests::island_quarry_brindlehorn_needs_a_quiet_hand_and_a_first_ride ... ok
+test innehall::islands::tests::island_rounds_have_safe_footing_and_one_cell_owner ... ok
+test innehall::island_neighbours::tests::island_neighbour_clearings_keep_doors_paths_and_edges_free ... ok
+test innehall::island_neighbours::tests::island_neighbours_have_one_owner_and_leave_quiet_islands ... ok
+test hjarta::test::old_walls_release_travellers_and_new_landings_are_stable ... ok
+test innehall::island_neighbours::tests::island_neighbours_are_part_of_the_live_population ... ok
+test innehall::islands::tests::island_spring_extinguishes_a_burning_animal ... ok
+test innehall::islands::tests::white_fleece_has_its_own_speaker_and_two_live_brindlehorns ... ok
+test innehall::islands::tests::island_trade_survives_a_cell_boundary_but_requires_recent_sight ... ok
+test innehall::reach::tests::every_climate_has_its_great_creature_away_from_doors ... ok
+test innehall::reach::tests::wild_cells_are_stable_unique_and_leave_towns_in_peace ... ok
+test innehall::roads::commons::every_yard_has_a_speaker_and_local_grazers_on_separate_rounds ... ok
+test innehall::roads::commons::starting_villages_have_an_open_square_and_two_different_rounds ... ok
+test innehall::roads::commons::survey::export_ward_survey ... ignored, Offline developer export. Set VEYR_SURVEY to the destination JSON file.
+test innehall::roads::commons::off_road_hunters_leave_the_verge_clear_and_resume_their_beats ... ok
+test innehall::reach::tests::outer_animals_keep_their_footing ... ok
+test innehall::roads::tests::a_scout_chases_the_runner_without_exposing_a_nearer_walker ... ok
+test innehall::roads::tests::cairnfall_residents_and_copperjaws_share_the_detour ... ok
+test innehall::roads::lanes::quay_pairs_keep_their_names_when_visited_in_reverse ... ok
+test innehall::island_neighbours::tests::island_neighbours_wander_without_leaving_their_clearing ... ok
+test innehall::roads::tests::count_post_filter_population ... ignored, surveys all open-world cells and both depth bands
+test innehall::roads::tests::casting_crew_can_be_heard_backwards_without_accepting_work ... ok
+test innehall::roads::tests::count_encounters ... ok
+test innehall::roads::tests::low_ferry_patrols_leave_the_register_and_clerk_clear ... ok
+test innehall::roads::tests::quiet_approach_to_roaming_grazers_allows_a_real_mount ... ok
+test innehall::roads::tests::scouts_notice_close_steps_and_noise_but_cannot_see_through_cover ... ok
+test innehall::roads::tests::walks_have_shorter_gaps_between_people_or_wildlife ... ok
+test innehall::roads::commons::commons_speak_to_the_visitor_and_leave_room_for_the_herd ... ok
+test innehall::roads::tests::each_round_has_feet_on_the_ground_and_one_owner ... ok
+test innehall::roads::tests::scouts_leave_the_far_verge_passable_but_fight_on_approach ... ok
+test innehall::test::deep_residents_only_appear_below_their_ports ... ok
+test innehall::islands::tests::island_simulation_walks_and_grazes_without_leaving_the_ground ... ok
+test innehall::test::varlden_ar_befolkad_och_byarna_trygga ... ok
+test nod::coppice::tests::a_peer_restores_local_cuts_and_a_late_viewer_gets_the_current_stand ... ok
+test nod::coppice::tests::reconnect_resends_unexpired_cuts_in_bounded_frames ... ok
+test nod::meal_tests::early_meal_receipt_waits_for_the_animation ... ok
+test nod::meal_tests::first_bite_handoff_keeps_the_receipt_even_after_the_animation ... ok
+test nod::meal_tests::interrupted_meal_cannot_pay_for_a_later_attempt ... ok
+test nod::silhouette_survives_equipment_refresh_and_worker_transfer ... ok
+test nod::travelling_keeps_live_terrain_on_both_sides_of_zero_and_below ... ok
+test nod::ward_services::doors_open_from_both_sides_and_a_remote_occupant_delays_closing ... ok
+test nod::ward_services::stable_rest_requires_peace_and_grants_no_mount ... ok
+test nod::ward_services::workshop_services_and_body_checks_use_the_live_player ... ok
+test robot::g07::tests::both_coolants_reach_the_axle_before_the_cart_or_rope ... ok
+test robot::g07::tests::only_a_players_own_server_events_count ... ok
+test robot::g07::tests::room_success_cannot_mask_an_unused_or_leaking_trial ... ok
+test sim::coppice::tests::actual_swing_combo_pays_once_then_waits_for_the_rider_to_clear ... ok
+test sim::coppice::tests::harvest_requires_an_owned_reachable_root_and_a_recent_combo ... ok
+test sim::coppice::tests::island_growth_ignores_the_fire_below ... ok
+test innehall::roads::wild::live_wildlife_keeps_its_footing_on_active_cells ... ok
+test sim::ground::tests::a_body_arc_cannot_bypass_the_wall_that_stops_a_ground_arc ... ok
+test sim::coppice::tests::log_tip_and_cave_stem_can_be_cut_and_do_not_return_in_fire ... ok
+test sim::ground::tests::a_puddle_requires_foot_contact_and_steam_reaches_only_the_plume ... ok
+test sim::ground::tests::current_stops_at_a_dry_gap_ice_wall_or_jump ... ok
+test sim::ground::tests::a_walled_patch_cannot_ignite_grass_on_the_far_side ... ok
+test sim::ground::tests::ground_discharge_spends_its_budget_only_on_connected_feet ... ok
+test sim::ground::tests::river_water_extinguishes_creatures_above_sea_level ... ok
+test sim::ground::tests::neighbouring_fire_stops_at_the_first_solid_face ... ok
+test sim::moten::prov::foljaren_gar_fram_tar_en_lucka_och_slapper ... ok
+test sim::moten::prov::enorm_skada_befriar_aldrig_en_kvavd_pelare ... ok
+test sim::moten::prov::sakrat_lager_kraver_besok_och_fri_avdelning ... ok
+test sim::moten::prov::skoldens_vinkel_styr_stralen_till_linan ... ok
+test sim::moten::prov::tva_hallna_luckor_ger_luft_och_ett_slag_tappar_greppet ... ok
+test sim::moten::prov::vagnen_ar_skydd_och_vaggen_stoppar_stralen ... ok
+test sim::nature::tests::a_surface_spring_and_a_fissure_obey_the_same_tool_rules_as_the_underfold ... ok
+test sim::nature::tests::exposed_lava_burns_creatures_but_a_low_walkway_and_a_jump_are_safe ... ok
+test sim::nature::tests::in_the_clinker_ring_a_crust_stops_the_burn_and_cannot_supply_embers ... ok
+test sim::nature::tests::in_the_cold_kiln_only_immersion_thaws_and_the_ice_fails_early ... ok
+test sim::nature::tests::moving_the_plume_leaves_a_cooling_patch_without_copying_steam ... ok
+test sim::nature::tests::one_ember_melts_one_patch_of_skeld_and_the_water_can_refreeze ... ok
+test sim::nature::tests::water_raises_steam_then_a_crust_before_heat_returns ... ok
+test sim::nature::tests::wet_lava_at_the_edge_of_a_cell_keeps_its_crust_after_the_plume ... ok
+test sim::quays::tests::crowded_unloading_reserves_the_return_lane_and_checks_existing_bodies ... ok
+test ipc::prov::anmalan_kommer_alltid_forst ... ok
+test sim::quays::tests::returning_to_the_ring_stops_late_hits_but_leaving_restores_combat ... ok
+test sim::quays::tests::neither_tool_fire_nor_a_ground_trap_can_be_used_at_a_freight_lever ... ok
+test sim::quays::tests::simultaneous_up_down_and_reverse_keep_the_return_lane_open ... ok
+test sim::riding::tests::a_dive_a_missed_pass_and_a_hop_are_not_a_glide_catch ... ok
+test sim::riding::tests::a_rushed_copperjaw_turns_and_needs_time_to_settle ... ok
+test sim::riding::tests::a_partition_hides_runners_but_not_a_second_runner_in_the_open ... ok
+test sim::riding::tests::a_trimmed_descent_can_clear_the_horns_but_never_skips_helpers_or_training ... ok
+test sim::riding::tests::approach_on_the_south_road ... ok
+test sim::riding::tests::bellowram_requires_five_hands_then_a_run_and_stop ... ok
+test sim::riding::tests::dropping_the_wing_early_loses_progress ... ok
+test sim::riding::tests::handlers_must_reach_from_opposite_sides_and_stay_in_contact ... ok
+test sim::riding::tests::idle_or_fighting_never_earns_a_mount ... ok
+test sim::quays::tests::idle_arrivals_lose_neither_health_nor_the_return_lever ... ok
+test sim::riding::tests::owned_and_temporary_rides_keep_their_rules ... ok
+test sim::riding::tests::partition_blocks_a_hand_and_remote_helpers_still_count ... ok
+test sim::riding::tests::skerrick_needs_a_steered_glide_and_a_gentle_landing ... ok
+test sim::riding::tests::rare_herds_need_a_rear_hand_and_react_to_another_runner ... ok
+test sim::riding::tests::stalking_through_a_partition_cannot_slow_a_skerrick ... ok
+test sim::test::anga_laker_van_som_fiende ... ok
+test sim::test::blixten_kedjar_aven_till_den_som_kastade_den ... ok
+test sim::test::blixten_traffar_var_och_en_hogst_en_gang ... ok
+test sim::test::branden_ar_oberoende_av_insattningsordning ... ok
+test sim::test::inkwell_extinguishes_creatures_only_in_the_water ... ok
+test sim::test::skord_kraver_att_slaget_nar_stammen_i_tre_dimensioner ... ok
+test sim::test::surface_respawn_after_a_fatal_fall_keeps_an_unpledged_traveller_near_old_kettle ... ok
+test sim::test::surface_respawn_respects_pledges_and_other_layers ... ok
+test sim::test::varelsen_overlever_overlamningen ... ok
+test sim::test::varje_kemiregel_galler_varje_varelse ... ok
+test steg2::eld_vid_stenbrottet_sprids_pa_on_men_inte_pa_marken_under ... ok
+test steg2::en_luftpuff_i_simuleringen_ger_en_stot ... ok
+test steg2::freight::buried_mill_upper_yard_and_dry_race_join_the_old_lamp_road ... ok
+test steg2::freight::green_lid_hearth_carries_an_open_wing_over_the_caps ... ok
+test sim::test::elden_sprids_med_vinden_och_vatten_stoppar_den ... ok
+test steg2::freight::green_lid_salt_run_loops_past_the_seam_and_two_grazing_copperjaws ... ok
+test steg2::freight::green_lid_walk_the_low_loop_and_collect_deadwood_above_the_caps ... ok
+test steg2::freight::regional_deaths_cannot_skip_to_old_survey ... ok
+test steg2::freight::long_cell_orchard_returns_to_white_pippin_both_ways ... ok
+test steg2::freight::west_mill_roads_reach_both_workers_and_return_to_the_lamp_road ... ok
+test steg2::nodens_grepp_omprovas_och_overlever_omstart ... ok
+test steg2::freight::six_regional_freight_excursions_are_walkable_both_ways ... ok
+test steg2::passages_test::losses_on_the_haul_roads_recover_at_the_last_visited_stop ... ok
+test steg2::passages_test::the_64_m_boundary_does_not_change_the_journey ... ok
+test steg2::passages_test::the_drain_and_both_pits_can_be_walked_in_both_directions ... ok
+test steg2::passages_test::only_an_inside_release_opens_each_local_route_for_this_cycle ... ok
+test steg2::rescue::an_injured_traveller_takes_precedence_over_the_signal ... ok
+test steg2::rescue::three_stops_can_be_approached_read_and_left_on_foot ... ok
+test steg2::rescue::flying_past_a_post_or_dismounting_beside_it_cannot_count ... ok
+test steg2::saddle::saddle_keepers_can_be_met_at_the_real_doors_without_a_pledge ... ok
+test steg2::saddle::saddle_home_return_needs_a_moving_mount_on_both_legs ... ok
+test steg2::school::school_observations_require_feet_on_the_ground_and_precede_the_job ... ok
+test steg2::school::school_rail_keeps_the_old_bridge_approach_open_both_ways ... ok
+test steg2::school::school_register_has_a_real_clerk_reachable_from_the_slip ... ok
+test steg2::saddle::saddle_outer_passes_are_rideable_and_waiting_does_not_count ... ok
+test steg2::school::school_walk_the_flooded_aisle_from_the_gallery_and_return ... ok
+test steg2::school::shoal_keeper_can_be_met_on_the_dry_apron ... ok
+test steg2::school::shoal_credit_requires_swimming_or_standing_on_real_ice ... ok
+test steg2::school::shoal_one_scoop_charge_can_reach_the_fish_without_swim_credit ... ok
+test steg2::tryck_laker_inte_och_dod_ger_ingen_genvag ... ok
+test steg2::valvet_ar_slutet_tills_gapet_oppnar ... ok
+test steg2::vatten_pa_on_ar_vatten_utan_lackage_till_byn ... ok
+test sim::riding::tests::old_kettle_to_greasewater_by_road ... ok
+test steg2::waterline::hettie_is_in_pearwood_and_will_talk_without_a_promise ... ok
+test steg2::stationerna_stammer_med_terrangen_och_e_ar_en_handling ... ok
+test verktygsprov::balgen_flyttar_anga_en_ruta_och_isen_ger_kondens ... ok
+test verktygsprov::balgen_kan_inte_skriva_over_ett_upptaget_falt ... ok
+test steg2::waterline::the_pip_from_a_real_bottle_draw_to_the_apples_in_the_sea ... ok
+test verktygsprov::byt_gar_igenom_alla_verktyg_en_gang_per_tryck ... ok
+test verktygsprov::en_utslagen_skvatt_blir_aldrig_mer_vatten ... ok
+test verktygsprov::fire_lesson_requires_a_real_surface_change ... ok
+test verktygsprov::flaskan_fylls_i_backen_och_tar_slut_pa_riktigt ... ok
+test verktygsprov::full_flaska_lamnar_polen_och_spelar_inte_ny_fyllning ... ok
+test verktygsprov::glod_tander_rankan_utan_att_traffa_bakom_den ... ok
+test verktygsprov::fri_luft_fyller_inget_verktyg ... ok
+test verktygsprov::grannens_kopia_av_polen_kan_inte_tommas ... ok
+test verktygsprov::ground::distant_peat_and_the_floor_below_do_not_exchange_fields_between_layers ... ok
+test verktygsprov::ground::a_capacitor_needs_a_charge_a_conductor_and_contact ... ok
+test verktygsprov::ground::rain_can_stop_a_lit_bank_before_its_fuel_is_spent ... ok
+test verktygsprov::ground::wet_and_dry_peat_with_the_same_tongs_and_scoop ... ok
+test verktygsprov::ground::one_dose_each_to_wet_freeze_and_thaw_eight_real_beds ... ok
+test verktygsprov::isskopan_fryser_backen_sa_att_ytan_bar ... ok
+test verktygsprov::inkwell_shallows_put_out_fire_supply_the_flask_and_hold_ice ... ok
+test verktygsprov::skopa_vid_kristallens_yta_men_inte_genom_vaggen ... ok
+test verktygsprov::titta_ner_for_att_valja_vatten_vid_elden ... ok
+test steg2::waterline::each_river_distinguishes_the_deck_the_current_and_the_cove ... ok
+test verktygsprov::tomma_hander_kastar_ingenting_aven_med_fulla_verktyg ... ok
+test verktygsprov::tunn_vagg_stoppar_bade_hand_och_kort_flygsteg ... ok
+test verktygsprov::vatten_ur_backen_slacker_en_brand_pa_stranden ... ok
+test verktygsprov::luft_kommer_bara_ur_balgen ... ok
+test verktygsprov::worksites::brindlewick_credits_the_player_who_steers_a_friends_steam ... ok
+test verktygsprov::worksites::brindlewick_needs_a_plume_pushed_into_the_net ... ok
+test verktygsprov::worksites::crows_rest_needs_ice_on_the_rails ... ok
+test verktygsprov::worksites::old_kettle_needs_steam_in_the_tray ... ok
+test verktygsprov::worksites::reedle_needs_condensation_in_the_gauge ... ok
+test innehall::roads::tests::active_rounds_walk_between_real_landmarks ... ok
+test innehall::roads::visibility::sight_from_unmarked_ground_and_the_market_lanes ... ok
+test innehall::roads::visibility::old_kettle_via_bellfoundry_to_greasewater ... ok
+test result: ok. 207 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 11.73s
+
+== net-kites_end
+test klockan_ringer_med_bara_sten_och_lina ... ok
+test tva_flaskor_delar_en_skvatt ... ok
+test tva_spelare_ser_samma_sten_och_samma_slag ... ok
+test vatten_och_glod_fran_olika_spelare_ger_flyttbar_anga ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 32.74s
+
+== net-wayside
+test appearance::callings_follow_the_traveller_across_reconnect_and_legacy_viewers ... ok
+test expanse::two_players_share_the_felled_birch_and_only_one_keeps_the_wood_after_reload ... ok
+test expanse::hooked_rift_cinder_road_survives_a_restart_in_both_directions ... ok
+test expanse::three_floors_at_one_distant_address_survive_a_real_walk_and_restart ... ok
+test expanse::split_quay_save_on_the_gangway_and_finish_on_the_far_bank ... ok
+test expanse::save_beside_a_bed_at_thimble_wood_and_walk_back_to_the_farm_lane_after_restart ... ok
+test joby_wren_remembers_discoveries_and_lights_turnspit_once ... ok
+test quays::freight_crowd_survives_unloading_and_restart ... ignored, real one-minute idle load per layout with independent client sockets
+test menu_close_keeps_sub_metre_movement ... ok
+test a_pre_journal_character_can_keep_two_jobs_through_restart ... ok
+test menu_close_keeps_the_last_walk_between_checkpoints ... ok
+test quays::shell_drain_releases_for_a_companion_and_remembers_the_lower_refuge ... ok
+test relay::rescue_marks_follow_the_reader_across_layers_and_a_restored_host ... ok
+test strait::swimmer_returns_on_dry_land_without_changing_the_previous_world ... ok
+test strait::the_previous_salt_pan_reopens_on_the_load_and_can_roll_back ... ok
+test windfall::the_net_is_shared_but_hettie_pays_only_the_witness ... ok
+test saddle::the_return_ride_can_finish_on_a_restored_host ... ok
+test inkwell::the_orange_line_survives_trade_and_host_restore ... ok
+test lost_receipt_recovers_once_and_a_late_neighbour_can_help ... ok
+test result: ok. 18 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 64.90s
+
+== client test
+klient exit 0
+CLIENT DONE: 1225 of 1225 checks
+
+== Godot scenes
+arrivals exit 0 24s errors 0 | Arrival checks · 2970 checks, 0 failures
+atlas exit 0 29s errors 0 | Atlas · 12382 checks, 0 failures
+bridge_sight exit 0 1s errors 0 | Bridge sight · 173 triangles · 4 planks · 196 checks, 0 failures
+clothworks exit 0 1s errors 0 | CLOTHWORKS DONE · 49 checks · 0 failures
+crew_gate exit 0 32s errors 0 | Crew gate · 2825 checks, 0 failures
+draught exit 0 7s errors 0 |    at: cleanup (core/object/object.cpp:2609)
+estates exit 1 1s errors 6 | ESTATES FAILED · 3350 checks · 6 failures · 118 doors · 12 hall profiles
+groves exit 0 2s errors 0 | Vegetation survey [1868, 967, 2039] · failures 0
+hoists exit 0 0s errors 0 | Leth hoists · 84 checks, 0 failures
+mixed_origins exit 0 1s errors 0 | 125 body, craft and starting point combinations. Failures: 0
+neighbours exit 0 35s errors 0 |    at: cleanup (core/object/object.cpp:2609)
+orange_line exit 0 2s errors 0 | ORANGE LINE DONE · 8217 checks · 0 failures
+party exit 0 2s errors 0 | Party HUD · 1959 checks, 0 failures
+people exit 0 2s errors 0 | Journal contacts: 140/140
+recovery_probe exit 0 1s errors 0 | Observed falls 3 after 11 samples
+relief exit 0 2s errors 0 | Geography survey failures: 0
+rescue_lines exit 0 1s errors 0 | Rescue lines: 108 checks, 0 failures
+rigging exit 0 2s errors 0 | MasterYard at 170 m, 864 triangles, crest 32.5 m, minimum ground clearance 1.733 m
+river_shoal exit 0 1s errors 0 | River shoal: 131 checks, 0 failures
+roll_call exit 0 1s errors 0 | ROLL CALL DONE · 9536 checks · 0 failures
+soundings exit 0 1s errors 0 | Water survey [65, 40, 32] · failures 0
+towns exit 0 2s errors 0 | Settlement survey · 76 places · 40162 structures · failures 0
+waterline exit 0 2s errors 0 | WATERLINE DONE 467 checks, 0 failures
+workshops exit 1 1s errors 1 | WORKSHOPS FAILED · 780 checks · 1 failures · 16 local trades · 89 blade signs
+
+== text and tools
+English game copy · 849 labels · 57 paired names · 55 jobs · 180 island stories · 0 errors
+Ran 8 tests in 0.037s
+
+OK
+
+== residents in the running client
+Joined as 1
+GREETED 235995306459141 ["Corin Weatherward", "You’re standing on the finish line.", 5.55124000000002]
+GREETED 235995306459141 ["Corin Weatherward", "I’m not allowed past the well. That’s why I know everything this side of it.", 7.89579166666662]
+GREETED 235995306459141 ["Corin Weatherward", "If you see Petra, say supper won’t wait.", 5.84959300000002]
+FOLLOWED 235995306459141 Corin Weatherward for 20 s · walked 0 m · fastest 0.00 m/s · undrawn 0.0 s · ["0:play"]
+Joined as 1
+GREETED 235995306459141 ["", "", -3.23414288888888]
+GREETED 235995306459141 ["Corin Weatherward", "You’re standing on the finish line.", 5.449701]
+GREETED 235995306459141 ["Corin Weatherward", "I’m not allowed past the well. That’s why I know everything this side of it.", 8.00968200000001]
