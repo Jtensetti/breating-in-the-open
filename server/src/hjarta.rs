@@ -3,6 +3,7 @@
 use crate::bok::*;
 use karna::uppdrag::{Journal, Spar};
 mod arbete;
+use crate::innehall::kettle::Hold;
 use crate::ipc::*;
 use crate::nod::{RAND, agarfack, slump64};
 use karna::data::*;
@@ -103,6 +104,8 @@ enum H { Nod(u32, Option<TillHjarta>), NyNod(u32, Ror), Udp(SocketAddr, Vec<u8>)
 
 pub struct Val { pub port: u16, pub nodport: u16, pub fil: String, pub tempo: f64, pub importera: bool, pub tak: Option<u32>, pub intern: String, pub starttid: Option<f64>, pub matt: Option<String> }
 pub struct Hjarta {
+    /// Interruptions on the residents' walks through Old Kettle.
+    kettle: Vec<Hold>,
     back: crate::strand::Backplats,
     val: Val, bok: Bok, _las: Option<std::fs::File>, kar: HashMap<u64, Kar>, namn: HashMap<String, u64>, noder: BTreeMap<u32, NodI>, agare: Vec<(Cell, u32)>, version: u32, inst: HashMap<u32, Inst>, rumnr: u32,
     saml: Samhalle, klaner: BTreeMap<u32, Klan>, baser: Vec<Bas>, bud: BTreeMap<u64, Bud0>, vagnar: HashMap<u64, (Vagn0, Instant)>,
@@ -141,7 +144,10 @@ impl Hjarta {
         let bas = bastid(nu, sparad, val.starttid, privat);
         let strand = j("strand_v1").map(|s| serde_json::from_str(&s))
             .transpose().map_err(std::io::Error::other)?.unwrap_or_default();
+        let mut kettle: Vec<Hold> = vec![];
+        for h in j("kettle_v1").and_then(|s| serde_json::from_str::<Vec<Hold>>(&s).ok()).unwrap_or_default() { crate::innehall::kettle::note(&mut kettle, h); }
         let mut h = Hjarta {
+            kettle,
             back: crate::strand::Backplats::ny(strand, bas),
             saml: j("samhalle").and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default(), klaner: j("klaner").and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default(), baser: j("baser").and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default(), bud: j("bud").and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default(),
             vagnar: j("vagnar").and_then(|s| serde_json::from_str::<Vec<Vagn0>>(&s).ok()).unwrap_or_default().into_iter().map(|v| (v.id, (v, Instant::now()))).collect(),
@@ -217,7 +223,7 @@ impl Hjarta {
             if smutsig || andrad { let mut d = k.d.clone(); d.mer.saker.clear(); let s = serde_json::to_string(&d).unwrap(); self.bok.spara_kar(id, &s); }
             if andrad && let Some(n) = k.nod { let ver = k.ver; let mer = self.mer(id); self.ut.push((n, FranHjarta::Mer { id, ver, mer: Box::new(mer) })); }
         }
-        for a in std::mem::take(&mut self.andrat) { let s = match a { "strand_v1" => serde_json::to_string(&self.back.strand), "samhalle" => serde_json::to_string(&Samhalle { nyss: HashMap::new(), ..self.saml.clone() }), "klaner" => serde_json::to_string(&self.klaner), "baser" => serde_json::to_string(&self.baser), "bud" => serde_json::to_string(&self.bud), _ => serde_json::to_string(&self.vagnar.values().map(|v| &v.0).collect::<Vec<_>>()) }.unwrap(); self.bok.spara(a, &s); }
+        for a in std::mem::take(&mut self.andrat) { let s = match a { "kettle_v1" => serde_json::to_string(&self.kettle), "strand_v1" => serde_json::to_string(&self.back.strand), "samhalle" => serde_json::to_string(&Samhalle { nyss: HashMap::new(), ..self.saml.clone() }), "klaner" => serde_json::to_string(&self.klaner), "baser" => serde_json::to_string(&self.baser), "bud" => serde_json::to_string(&self.bud), _ => serde_json::to_string(&self.vagnar.values().map(|v| &v.0).collect::<Vec<_>>()) }.unwrap(); self.bok.spara(a, &s); }
         self.bok.klar();
         if self.karta_ny { self.karta_ny = false; self.version += 1; let k = self.karta(); for n in self.noder.values() { n.ror.skicka(&FranHjarta::Karta(k.clone())); } }
         if self.baser_nya { self.baser_nya = false; for n in self.noder.values() { n.ror.skicka(&FranHjarta::Baser(self.baser.clone())); } self.sag_varlden(); }
@@ -301,12 +307,23 @@ impl Hjarta {
                 if let Beroring::Hand(id, ..) = b && !self.kar.get(&id).is_some_and(|k| k.inne && k.nod == Some(n) && k.rum == 0) { continue; }
                 if self.back.beror(b) { self.andrat.insert("strand_v1"); }
             },
+            TillHjarta::Kettle(hold) => {
+                let tid = self.tid();
+                crate::innehall::kettle::forget(&mut self.kettle, tid);
+                // A walk stops for seconds. Refuse anything that would strand a resident.
+                if hold.to - hold.from <= crate::innehall::kettle::CHAT_CAP && (hold.from - tid).abs() < 60. {
+                    crate::innehall::kettle::note(&mut self.kettle, hold);
+                    self.andrat.insert("kettle_v1");
+                    for &nr in self.noder.keys() { self.ut.push((nr, FranHjarta::Kettle(vec![hold]))); }
+                }
+            }
             TillHjarta::Nod { udp, mesh, .. } => {
                 let tid = self.tid();
                 let Some(i) = self.noder.get_mut(&n) else { return };
                 i.udp = udp; i.mesh = mesh;
                 i.ror.skicka(&FranHjarta::Du { nod: n }); i.ror.skicka(&FranHjarta::Klocka { tid, tempo: self.val.tempo });
                 i.ror.skicka(&FranHjarta::Baser(self.baser.clone()));
+                i.ror.skicka(&FranHjarta::Kettle(self.kettle.clone()));
                 self.balansera(true); self.sag_varlden();
             }
             TillHjarta::Laddning { ms, maxms, efter, byten, varelser, celler, narvaro, vagnar, rum, spelare } => {

@@ -327,20 +327,22 @@ func _old_kettle() -> void:
 			_skorsten(Vector3(0, 4.4, -0.9), 0.5, 5.2, Color("6f6260"), 9.0)
 			_puff(_ram * Vector3(0, 9.9, -0.9), Color(0.36, 0.33, 0.35, 0.5), 9, 17.0, 3.6, 15.0, 0.5)
 			continue
+		var hog := 5.2 + float((n * 3) % 5) * 0.85
+		var smoke := Color(0.55, 0.5, 0.5, 0.42) if n % 2 == 0 else Color(0.8, 0.77, 0.74, 0.4)
+		if n in OPEN_HOMES:
+			_open_home(n, a, p, hog, sten, smoke)
+			_pennants(n, a, p, m)
+			continue
 		_lager = NARA
 		_murade_vaggar(sten.lerp(Color("a38b78"), _s.randf()), 0.35, true)
 		_taktegel(3.36, 2.36, 1.72, 3.38, 4, Color("bd452d"))
 		_taktegel(1.78, 3.34, 0.3, 4.72, 4, Color("a93b2a"))
 		_ugn()
-		var hog := 5.2 + float((n * 3) % 5) * 0.85
 		_skorsten(Vector3(1.3, 2.6, 0), 0.82, hog, sten, 12.0)
-		_puff(_ram * Vector3(1.3, 3.1 + hog, 0), Color(0.55, 0.5, 0.5, 0.42) if n % 2 == 0 else Color(0.8, 0.77, 0.74, 0.4), 8, 15.0 + n, 3.4, 15.0, 0.35)
+		_puff(_ram * Vector3(1.3, 3.1 + hog, 0), smoke, 8, 15.0 + n, 3.4, 15.0, 0.35)
 		_lager = NARA
 		_klatterblom(n)
-		# Linor från taken till grytans stativ, högt över gården
-		_ram = Transform3D.IDENTITY
-		_lager = NARA
-		_vimpellina(p + Vector3.UP * 5.2, m + Vector3(cos(a) * 0.4, 7.7, sin(a) * 0.4), 1.4, 17, [Color("c54227"), Color("efc070"), Color("68283a")], n % 2 == 0)
+		_pennants(n, a, p, m)
 	_ram = Transform3D(Basis.IDENTITY, m)
 	_grytan()
 	_akvedukt()
@@ -356,14 +358,31 @@ func _old_kettle() -> void:
 		if t < 2.0: f = f.lerp(Color("f0e6d2"), (1.0 - t / 2.0) * 0.75)
 		return f
 	_stenlaggning(KETTLE, 2.6, 22.6, 1.35, hallfarg)
-	for d: Array in [["LongTable", 1, 21.6, 0.0], ["FlourSack", 8, 23.6, 0.32], ["FlourSack", 8, 23.9, 0.36], ["FlourSack", 7, 23.8, -0.05], ["BrokenCart", 4, 33.0, 0.12]]:
+	for d: Array in [["LongTable", 1, 21.6, 0.36], ["FlourSack", 8, 23.6, 0.32], ["FlourSack", 8, 23.9, 0.36], ["FlourSack", 7, 24.4, 0.22], ["BrokenCart", 4, 33.0, 0.12]]:
 		var a := float(d[1]) / 9.0 * TAU + 0.35 + float(d[3]) * 0.5
 		_rekvisita(d[0], _mark(KETTLE + Vector2(cos(a), sin(a)) * float(d[2])), PI * 0.5 - a, false)
 	for n in [2, 5, 8]:
 		var a: float = n / 9.0 * TAU + 0.35
 		var p := _mark(KETTLE + Vector2(cos(a), sin(a)) * 27.0)
+		if n in OPEN_HOMES: a = -a
 		_rekvisita("RedLantern", Transform3D(Basis(Vector3.UP, a), p) * Vector3(-2.95, 2.36, 1.0), a, true)
 	_ut(210.0)
+
+# Lines from the roofs to the stand of the kettle, high above the yard.
+func _pennants(n: int, a: float, p: Vector3, m: Vector3) -> void:
+	_ram = Transform3D.IDENTITY
+	_lager = NARA
+	_vimpellina(p + Vector3.UP * 5.2, m + Vector3(cos(a) * 0.4, 7.7, sin(a) * 0.4), 1.4, 17, [Color("c54227"), Color("efc070"), Color("68283a")], n % 2 == 0)
+
+## Six homes are open. The client library draws their walls and roof around the
+## shared floor plan. Local +X points away from the fire, so the door is at -X.
+const OPEN_HOMES := [1, 2, 3, 5, 6, 7]   # karna::varld::kettle::HOMES
+func _open_home(n: int, a: float, p: Vector3, hog: float, sten: Color, smoke: Color) -> void:
+	_ram = Transform3D(Basis(Vector3.UP, -a), p)
+	_skorsten(Vector3(1.5, 3.0, 0), 0.55, hog - 0.4, sten, 10.0)
+	_puff(_ram * Vector3(1.5, 3.1 + hog, 0), smoke, 8, 15.0 + n, 3.0, 15.0, 0.35)
+	_lager = NARA
+	_klatterblom(n)
 
 ## Hyddans runda vägg får stenskift. Dörr, lykta, fönster och ugnslucka lämnas fria.
 func _murade_vaggar(farg: Color, sot: float, ugn: bool) -> void:

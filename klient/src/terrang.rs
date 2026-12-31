@@ -405,6 +405,12 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
                     Some(Skerry)=>continue,
                     _=>{}
                 }
+                if !under {
+                    let left = karna::varld::kettle::grass(p);
+                    if left == 0. { continue; }
+                    size *= left;
+                    if left < 0.6 { f[3] = 0.; }
+                }
                 if !under && foundry::nearby(p) {
                     // The corners of a 2 m grid square can miss a slag edge.
                     if foundry::slag(p) { continue; }

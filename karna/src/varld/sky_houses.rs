@@ -13,6 +13,7 @@ pub const CEILING: f32 = 2.76;
 
 pub(crate) fn is_house(o: &Obj) -> bool {
     super::cairnfall::is_lodge(o)
+        || super::kettle::home(o).is_some()
         || o.pos.y > 150.
             && matches!(
                 o.sort,
@@ -163,6 +164,7 @@ pub(crate) fn obstacles(o: &Obj, p: Vec3, r: f32, out: &mut Vec<Hinder>) {
         disk(1.75, CEILING + 0.16, 3.17);
         disk(0.78, 3.17, 3.4);
     }
+    super::kettle::furnish(o, add);
 }
 
 #[derive(Clone, Copy)]

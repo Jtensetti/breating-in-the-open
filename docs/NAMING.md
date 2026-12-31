@@ -56,6 +56,10 @@ We need names on the same scale as a lost boot. The following smaller places can
 | Leth | Bea Still · The Weather Office | Pays for a weather forecast that turns out to be wrong, if you can show why. |
 | The Underfold | Nym Orr · The Second Ceiling | Chalk lines on the pillar mark how far up you can climb before the mountain seems to turn over. |
 
+### Residents of Old Kettle
+
+Twelve people with a permanent name, home and day. See [their timetable](STAGE2_RESIDENTS.md): Pask Harrow, Tolly Harrow, Marl Cotter, Corin Thatch, Tansy Fallow, Dun Tarrow, Cass Garrow, Sib Rowe, Jem Gorse, Posy Tull, Hask Kerrin and Greta Marrable.
+
 ### Small names for big stories
 
 | Kind | Suggestions and how they are earned |

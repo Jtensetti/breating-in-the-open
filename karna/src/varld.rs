@@ -51,6 +51,7 @@ pub use underfold::{DeepSite, deep_sites, deep_yard, orchard_path, RegionalLift,
 pub mod roadside;
 pub mod rescue;
 pub mod foundry;
+pub mod kettle;
 pub mod school;
 pub use ytter::{Ort, STIG as INLAND_TRAIL, YTTRE, bygd, jordbygd};
 
@@ -270,6 +271,7 @@ impl Obj {
     pub fn hinder(&self) -> Option<Hinder> {
         use Objekt::*;
         if let Some(part) = school::remnant(self) { return Some(school::bounds(self, part)); }
+        if let Some(k) = kettle::station(self) { return Some(kettle::bounds(self, k)); }
         let (p, s) = (self.pos, self.s);
         let surface = match self.sort {
             Sten | Pelare | Vindpelare | Obelisk | Mur | Torn => Mark::Sten,
@@ -473,6 +475,8 @@ impl Varld {
         underfold::add_stations(&mut objekt);
         inkwell::works(&mut objekt);
         school::place(&mut objekt);
+        // Append only. Earlier objects take their number from this list.
+        kettle::place(&mut objekt);
         for (i, (under, mut o)) in objekt.into_iter().enumerate() {
             if o.id == 0 { o.id = 0x8000_0000 | i as u32; }
             platser.entry((under, (o.pos.x / BIT).floor() as i32, (o.pos.z / BIT).floor() as i32)).or_default().push(o);
@@ -680,7 +684,8 @@ fn platsobjekt() -> Vec<(bool, Obj)> {
     let ring = |m: Vec2, n: usize, r: f32, fas: f32| (0..n).map(move |i| { let a = i as f32 / n as f32 * 6.2832 + fas; (m + vec2(a.cos(), a.sin()) * r, a) });
     for i in 0..4 {
         let b = by(i);
-        for (n, (p, a)) in ring(b, 9, 27.0, 0.35).enumerate() { yta(if n == 0 { Objekt::Smedja } else if n == 4 { Objekt::Stall } else { Objekt::Hydda }, p, 1.0, -a); }
+        for (n, (p, a)) in ring(b, 9, 27.0, 0.35).enumerate() { yta(if n == 0 { Objekt::Smedja } else if n == 4 { Objekt::Stall } else { Objekt::Hydda }, p, 1.0,
+            if i == 0 && kettle::HOMES.contains(&(n as u32)) { kettle::door(n as u32) } else { -a }); }
         for (p, a) in ring(b, 14, 41.0, 0.22) { if VAGAR.with(|v| v.iter().all(|&(x, y)| segavst(p, x, y) > 6.0)) { yta(Objekt::Torn, p, 0.45, a); } }
         yta(Objekt::Lager, b, 1.0, 0.0);
         let m = REGION[i].mitt;

@@ -3,6 +3,7 @@ mod threshold;
 pub(crate) mod wick;
 pub(crate) mod inkwell;
 pub(crate) mod school;
+pub mod kettle;
 mod spill;
 mod ember_tree;
 mod woodland;
@@ -436,6 +437,7 @@ pub fn objekt(o: Objekt, detalj: u32) -> Nat {
             let story = karna::island_life::island_story(d as usize);
             island_trades::build(&mut b, story.scene, story.accent, d as usize);
         }
+        Hydda | Mur if (kettle::HOME as u32..=kettle::LAST as u32).contains(&d) => kettle::build(&mut b, d as u8),
         Hydda | Stall | Smedja if (d & !1) == lodges::STYLE as u32 => luftgard::bygg(&mut b, o, d % 2 == 1, true),
         Mur if (school::FIRST..=school::LAST).contains(&(d as u8)) => school::build(&mut b,d as u8),
         Torn if (d & !1) == inkwell::STYLE as u32 => inkwell::build(&mut b, d % 2 == 1),

@@ -7,7 +7,7 @@ use glam::{Vec2, Vec3, vec2, vec3};
 use serde::{Deserialize, Serialize};
 
 // Both peers must agree on substrate, weather, traction and field responses.
-pub const VERSION: u16 = 9;
+pub const VERSION: u16 = 10;
 
 /// An optional visual profile. The server keeps armour, names and pledges
 /// separate. Wire tags are stable even if the order in a menu changes.
@@ -118,7 +118,14 @@ pub struct Bud { pub id: u64, pub sak: u16, pub antal: u32, pub pris: u32, pub s
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct BytLage { pub med: String, pub mitt: Vec<(Sak, u32)>, pub ditt: Vec<(Sak, u32)>, pub jag_klar: bool, pub du_klar: bool }
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-pub struct Ser { pub alias: u32, pub id: u64, pub sort: Sort, pub namn: String, pub lag: Lag, pub drakt: u16, pub vapen: u16, pub rider: Option<Sort>, pub klan: String, pub grupp: u32, pub markt: bool, pub fientlig: bool, pub pos: Vec3 }
+pub struct Ser { pub alias: u32, pub id: u64, pub sort: Sort, pub namn: String, pub lag: Lag, pub drakt: u16, pub vapen: u16, pub rider: Option<Sort>, pub klan: String, pub grupp: u32, pub markt: bool, pub fientlig: bool, pub pos: Vec3, pub bo: Option<Boende> }
+/// A resident with a permanent place in the world. The seed never changes.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Boende { pub seed: u32, pub syssla: Syssla }
+/// What a resident is doing right now, by world time.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[repr(u8)]
+pub enum Syssla { #[default] Walk, Sleep, Cook, Guard, Talk, Eat, Hammer, Chop, Weave, Wash, Feed, Saw, Carve, Store }
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub enum Hande {
     Stopp { alias: u32, nr: u32, pos: Vec3 },

@@ -12,6 +12,7 @@ mod island_neighbours;
 pub(crate) mod islands;
 mod households;
 mod drovers;
+pub(crate) mod kettle;
 
 pub(crate) fn casting_voice(id: u64, clapper: Option<bool>) -> Option<(String, &'static str)> {
     households::resident(id).or_else(|| drovers::speaker(id)).map(|(who, line)| (who.to_owned(), line))
@@ -202,7 +203,7 @@ pub fn ny_bo(s: &Sim, b: &Bo) -> Varelse {
             else if let Some((who, _)) = households::resident(b.id).or_else(|| drovers::speaker(b.id)) { who }
             else if b.sort == Sort::Folk { FOLKNAMN[(b.id % 97) as usize % 16] } else { "" };
         // Vakterna i Lä skyddar alla mot Kvavet, men tar aldrig parti
-        e.stat = Arc::new(Stat { look: Default::default(), namn: roads::name(b.id).unwrap_or_else(||namn.into()), drakt: 0, vapen: 0, rider: None, klan: String::new(), klanid: 0, part, lag: Lag::Folk(b.folk.unwrap_or(4)), ver: 1 });
+        e.stat = Arc::new(Stat { look: Default::default(), namn: roads::name(b.id).unwrap_or_else(||namn.into()), drakt: 0, vapen: 0, rider: None, klan: String::new(), klanid: 0, part, lag: Lag::Folk(b.folk.unwrap_or(4)), ver: 1, bo: None });
     }
     e.yaw = (b.id % 628) as f32 / 100.0;
     islands::resume(&mut e, s.tid);

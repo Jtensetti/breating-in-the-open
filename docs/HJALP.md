@@ -122,6 +122,8 @@ In the menu under **Esc → Choose your people** you can read about the four peo
 
 Talk to villagers with **E**. There are four Breath Pillars to wake. If an enemy is too strong, try changing the ground beneath it.
 
+**A day in Old Kettle.** Twelve people here keep their own hours. Follow Sib Rowe from bed to loom, or wait by the bell at 16:50 to see the watch change. Their doors are open. Marl’s stove is yours while Marl is out or asleep. Bring something to cook.
+
 **Three layers at Old Kettle.** If you land on Little Kettle, a lift goes down to the village. The western station in the village goes up to the island. The eastern station goes down to The Flour Vault, where you need to have chosen a people. Use **E** at the station at either end. The dock in the depths is sheltered within 12 metres. Beyond that, other players can attack you. The pressure seals the hearts marked with a slash. When you return you regain the room for those hearts. You have to heal the life you have lost yourself.
 
 **Travelling together.** Under **Play together** you can join a server or open your own world. Open **I → People and group** to invite others. At the entrance to a dungeon or raid you can choose whether companions should fill empty places. When a new group goes in, group members within 70 metres come along if there is room. In The Bellfoundry and The Crucible of Kharoven you can whistle with **V** to ask for help when the button is shown. Press **E** once to take hold and once more to let go.

@@ -255,7 +255,7 @@ mod tests {
             let pos = Vec3::new(8., 1., 3.);
             let ser = Ser {
                 alias, id, sort, namn: String::new(), lag: sort.def().lag, drakt: 0, vapen: 0,
-                rider: None, klan: String::new(), grupp: 0, markt: false, fientlig: true, pos,
+                rider: None, klan: String::new(), grupp: 0, markt: false, fientlig: true, pos, bo: None,
             };
             let r = Rorelse {
                 alias, pos, hp: 1., flaggor: (2 << bitar::ATTACK) | (1 << bitar::SPARR),

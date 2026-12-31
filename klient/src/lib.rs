@@ -255,6 +255,13 @@ impl Varldsvy {
     /// Send an intent in the same JSON format as the protocol.
     #[func] fn kmd(&mut self, j: GString) -> bool { let Ok(v) = serde_json::from_str::<serde_json::Value>(&j.to_string()) else { return false }; match serde_json::from_value::<Kmd>(json_heltal(v)) { Ok(k) => { if let Some(s) = &mut self.s { s.kmd(k); } true } Err(e) => { godot_error!("unrecognised command {j}: {e}"); false } } }
 
+    /// Residents in view, for pilot captures. The same facts the figures are drawn from.
+    #[func] fn residents(&self) -> VarArray {
+        self.s.as_ref().map_or(VarArray::new(), |s| s.andra.values().filter_map(|g| {
+            let b = g.ser.bo?;
+            Some(vdict! { "name" => &GString::from(g.ser.namn.as_str()), "at" => v3(g.r.pos), "yaw" => g.r.yaw, "seed" => b.seed as i64, "doing" => &GString::from(format!("{:?}", b.syssla).as_str()) }.to_variant())
+        }).collect())
+    }
     #[func] fn kamera_fri(&self, fran: Vector3, till: Vector3) -> f32 {
         let Some(s) = &self.s else { return 1.0 }; let (a, b) = (g3(fran), g3(till));
         let f = |_: i32, _: i32| None; let bo = |id: u32| s.borta.contains(&id); let o = s.omgivning(&[], &f, &bo); let mut h = vec![];
@@ -353,11 +360,16 @@ impl Varldsvy {
             }
         };
         for g in s.andra.values() { let d = g.r.pos.distance(p) - g.ser.sort.def().r; let n = || if g.ser.namn.is_empty() { String::new() } else { g.ser.namn.clone() }; let so = g.ser.sort; if g.r.hp <= 0.0 && g.r.lage() != Lage::Nere { continue; }
-            match so { Sort::Kista if d < 2.0 => prova(d, "oppna", n(), so as i32), Sort::Fro if d < 2.0 => prova(d, "ta_suck", n(), so as i32), Sort::Ledare | Sort::Folk if d < 2.4 => prova(d, "prata", n(), so as i32), Sort::Urandan if d < 3.6 && g.r.flaggor & flagga::STEL != 0 => prova(d, "klattra_upp", n(), so as i32), Sort::Spelare | Sort::Foljare if d < 2.4 && g.r.lage() == Lage::Nere => prova(d, "hjalp_upp", n(), so as i32), q if d < 2.6 && q.def().rid.is_some() && !matches!(q, Sort::Urandan) => prova(d, "rid", n(), so as i32), _ => {} } }
+            if g.ser.bo.is_some() && karna::varld::kettle::occupied_elsewhere(p, d) { continue; }
+            match so { Sort::Kista if d < 2.0 => prova(d, "oppna", n(), so as i32), Sort::Fro if d < 2.0 => prova(d, "ta_suck", n(), so as i32), Sort::Ledare | Sort::Folk if d < 2.4 => prova(d, "prata", n(), so as i32), Sort::Vakt if d < 2.4 && g.ser.bo.is_some() => prova(d, "prata", n(), so as i32), Sort::Urandan if d < 3.6 && g.r.flaggor & flagga::STEL != 0 => prova(d, "klattra_upp", n(), so as i32), Sort::Spelare | Sort::Foljare if d < 2.4 && g.r.lage() == Lage::Nere => prova(d, "hjalp_upp", n(), so as i32), q if d < 2.6 && q.def().rid.is_some() && !matches!(q, Sort::Urandan) => prova(d, "rid", n(), so as i32), _ => {} } }
         if s.mall.is_none() && self.jag.fast==0 {
             if self.jag.kropp.lage == Lage::Mark {
                 if let Some(lot)=wards::door_at(p) {
                     if !s.borta.contains(&lot.id) {return varray!["ward_open",lot.name(),-1];}
+                } else if b.is_none() && karna::varld::kettle::guest_bed(p) {
+                    return varray!["ward_rest","Guest bed",-1];
+                } else if b.is_none() && karna::varld::kettle::stove_near(p) {
+                    return varray!["ward_cook","Marl Cotter's stove",-1];
                 } else if let Some(lot)=wards::counter(p) {
                     if let Some((code,cost,count,item))=lot.trade() {
                         let price=format!("{} {} for 1 {}",count,cost.namn()[0],item.namn()[0]);
@@ -673,6 +685,7 @@ impl Varldsvy {
                 && vec2(o.pos.x, o.pos.z).distance_squared(REGION[0].mitt) < 380.*380. { 240 }
                 else if o.sort == Objekt::Spill { (o.id & 3) as u8 }
                 else if o.sort == Objekt::Waypost { karna::varld::roadside::cargo(o) as u8 } else if o.sort == Objekt::Trade { (o.id >> 8) as u8 } else if karna::varld::sky_houses::locked_beacon(o) { modeller::wick::STYLE }
+                else if let Some(d) = modeller::kettle::style(o) { d }
                 else if let Some(part) = karna::varld::school::remnant(o) { modeller::school::style(part) }
                 else if karna::varld::inkwell::is_pump(o) { modeller::inkwell::STYLE }
                 else if karna::varld::cairnfall::is_lodge(o) { modeller::lodges::STYLE }
@@ -697,6 +710,7 @@ impl Varldsvy {
                     Objekt::Torn if matches!(stil, modeller::wick::STYLE | modeller::inkwell::STYLE) => [1., 1., 1.],
                     Objekt::Mur if (modeller::school::FIRST..=modeller::school::LAST).contains(&stil) => [1., 1., 1.],
                     _ if stil == modeller::lodges::STYLE => [1., 1., 1.],
+                    Objekt::Hydda | Objekt::Mur if (modeller::kettle::HOME..=modeller::kettle::LAST).contains(&stil) => [1., 1., 1.],
                     _ if stil >= modeller::hometowns::FIRST => farg(FOLKFARG[modeller::hometowns::town(stil)]),
                     _ if stil >= 4 => farg(modeller::hamnhus::garn(p)),
                     Objekt::Lov if stil == 2 => [1., 0.8 + 0.25 * hash(o.id as i32, 5), 0.92],
@@ -855,7 +869,7 @@ impl Varldsvy {
         self.grupp(key).lagg(q, yaw, 1.0, farg, egen);
         if let Some((nr, fylld)) = grip {
             self.grupp(verktyg::nyckel(lod, nr, fylld)).lagg(q, yaw, 1., farg, egen);
-        } else if fri && lage != Lage::Sim && hand != 6 && (!tom || v > 0) {
+        } else if fri && lage != Lage::Sim && !matches!(hand, 6 | 14) && (!tom || v > 0) {
             let k = v * 3 + if lod == 2000 { 2100 } else { 100 + vn };
             self.grupp(if tom { k + 50 } else { k }).lagg(q, yaw, 1.0, farg, egen);
         }
@@ -915,7 +929,11 @@ impl Varldsvy {
             let fart = vec2(v.pos.x - forra.x, v.pos.z - forra.z).length() / dt.max(0.001);
             let (swing, cadence) = match g.ser.rider {
                 Some(r) => gait::mounted(fart, r, g.r.lage()),
-                None => stride(fart, so.def().h / 1.7),
+                None => {
+                    // Ground speed sets the clip. A longer leg or reach only trades cadence for length.
+                    let own = g.ser.bo.map_or(1., |b| { let b = kit::hantverkare::kettle::build(b.seed); b.height * b.reach });
+                    stride(fart, so.def().h / 1.7 * own)
+                }
             };
             v.gang += (swing - v.gang) * (1.0 - (-dt * 9.0).exp());
             v.fas = (v.fas + dt * cadence) % 6.2832; v.traffad -= dt; v.arbete -= dt;
@@ -944,6 +962,9 @@ impl Varldsvy {
                 v.sista_attack = Some(a);
             } else { v.sista_attack = None; }
             if g.r.flaggor & bitar::PARERAR != 0 { hand = 5.0; } else if g.r.flaggor & bitar::ATER != 0 { hand = 6.0; } else if v.arbete > 0.0 { hand = if v.bruk { 8.0 } else { 7.0 }; prog = 1.0 - v.arbete / verktyg::TID; }
+            if let Some(bo) = g.ser.bo {
+                (pose, hand, prog) = habit(id, bo, s.tid(), fart);
+            }
             let verktyg = if matches!(hand as i32, 7 | 8) { v.redskap } else { g.r.verktyg() };
             // Mängder hålls privata. Visa innehåll för andra enbart när de fyller redskapet.
             let val = matches!(so, Sort::Spelare | Sort::Foljare).then_some((verktyg, hand == 7.));
@@ -964,6 +985,15 @@ impl Varldsvy {
             let fl = if self.dra(s.mote.as_ref(), id, p, yaw) { 640. + fl % 64. } else { fl };
             match so {
                 Sort::Spelare | Sort::Foljare => self.person(id, p, yaw, folk, dr, va, egen, fas, gang, fl, lage, ri, Some((0, g.look.calling(), -1)), bar, val),
+                // The seed draws the outfit and the shade. Only the id tells the two watches apart.
+                Sort::Vakt if g.ser.bo.is_some() => { let b = g.ser.bo.unwrap(); self.person(b.seed as u64, p, yaw, folk, Sak::rustning(0, 0, 0).0, Sak::rustning(2, 1, 0).0, egen, fas, gang, fl, lage, None, Some((0, kit::species(b.seed as u64), -1)), false, None); }
+                Sort::Folk if g.ser.bo.is_some() => {
+                    let bo = g.ser.bo.unwrap();
+                    let b = kit::hantverkare::kettle::build(bo.seed);
+                    let f = farg(FOLKFARG[folk.min(4)]);
+                    let far = self.fjarr(p) == 2000;
+                    self.grupp(kit::hantverkare::kettle::key(bo.seed, bo.syssla, far)).lagg(p, yaw, b.height, [f[0], f[1], f[2], b.shade], [fas, gang, egen, fl]);
+                }
                 Sort::Vakt => self.person(id, p, yaw, folk, Sak::rustning(0, 0, 0).0, Sak::rustning(2, 1, 0).0, egen, fas, gang, fl, lage, None, Some((0, kit::species(id), -1)), false, None),
                 Sort::Ledare if let Some(key) = kit::invanare(&g.ser.namn) => {
                     self.grupp(key).lagg(p,yaw,1.,[1.,1.,1.,(id % 89) as f32 / 89.],[fas,gang,egen,fl]);
@@ -1377,6 +1407,33 @@ fn djupkarta(n: usize) -> Vec<u8> {
         }
     }
     bild
+}
+
+/// Pose, hand and progress for what a resident is doing. Rhythm and phase
+/// belong to the person, so two people at the same work never move as one.
+fn habit(id: u64, bo: karna::proto::Boende, tid: f64, speed: f32) -> (f32, f32, f32) {
+    use karna::proto::Syssla::*;
+    let own = |k: u64| ((id ^ (bo.seed as u64) << 8).wrapping_mul(0x9E3779B97F4A7C15).rotate_left(k as u32 * 11) >> 40) as f64 / 16777216.;
+    let phase = |seconds: f64| ((tid / (seconds * (0.88 + 0.24 * own(1))) + own(2)).rem_euclid(1.) * 0.96) as f32;
+    if speed > 0.35 && !matches!(bo.syssla, Sleep) { return (0., 0., 0.); }
+    match bo.syssla {
+        Sleep => (7., 14., 0.),
+        Eat => (0., 6., 0.),
+        // Take turns. Neighbouring ids are half a turn apart.
+        Talk => {
+            let turn = ((tid / 7.4 + (id & 1) as f64 * 0.5).rem_euclid(1.) * std::f64::consts::TAU).sin();
+            (0., 12., (0.5 + 1.6 * turn).clamp(0.02, 0.96) as f32)
+        }
+        Hammer => (0., 4., phase(1.5)),
+        Chop => (0., 4., phase(2.7)),
+        Carve => (0., 13., phase(0.8)),
+        Saw => (0., 13., phase(1.1)),
+        Wash => (0., 13., phase(1.4)),
+        Cook => (0., 13., phase(1.9)),
+        Weave => (0., 13., phase(2.2)),
+        Feed | Store => (0., 13., phase(3.1)),
+        Walk | Guard => (0., 0., 0.),
+    }
 }
 
 // Angular stride frequency, in radians/s. A five km/h walk takes just

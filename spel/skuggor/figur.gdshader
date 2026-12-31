@@ -162,7 +162,7 @@ void vertex() {
 		else if (pose < 4.5) { lut = 1.12; float f = t * 5.5 + (sida > 0.0 ? PI : 0.0); if (uben) { a = sin(f) * 0.42; k = 0.25; } if (arm) { a = 1.6 + sin(f) * 1.25; ut = 0.3; } sank = -0.35; }
 		else if (pose < 5.5) { vrid = 1.15; sank = -0.17; if (uben) { a = sida * 0.5; k = 0.65; } if (arm) { ut = 1.15; a = sin(t * 3.0) * 0.15; } }
 		else if (pose < 6.5) { if (uben) { a = 1.75; k = 1.9; } if (arm) { a = 1.35; k = 1.2; } }
-		else if (pose < 7.5) { if (uben) { a = sida * 0.14; k = 0.18; } if (arm) { ut = 0.85; a = 0.1; } }
+		else if (pose < 7.5) { if (uben) { a = sida * 0.14; k = 0.18; } if (arm) { ut = hand == 14 ? 0.1 : 0.85; a = hand == 14 ? 0.16 : 0.1; } }
 		else if (pose < 8.5) {
 			float run = in_saddle ? smoothstep(1.0,1.45,amp) : 0.0;
 			if (uben) { a = 1.15; ut = 0.42; k = 1.25 + 0.18 * run; }
@@ -180,6 +180,22 @@ void vertex() {
 		} else if (hand == 4) { float u = smoothstep(0.0, 0.75, pr), d = smoothstep(0.88, 0.97, pr); if (arm) { a = mix(mix(a, 2.75, u), 0.5, d); k = mix(0.8, 0.1, d); } hv = -0.22 * u + 0.55 * d; if (ben >= 7 && ben <= 10) { a = 0.0; } }
 		else if (hand == 5) { if (arm) { a = 1.35; k = 1.0; ut = -0.3; } sank -= 0.05; }
 		else if (hand == 6) { if (ben == 4) { a = 1.2 + sin(t * 7.0) * 0.12; k = 1.55; ut = -0.25; } }
+		// 14 = asleep, arms along the body.
+		// 12 = talking. The progress says how much this person is speaking now.
+		// 13 = low two-handed work. The progress is the phase of one stroke.
+		else if (hand == 12) {
+			float say = smoothstep(0.2, 0.8, pr);
+			float beat = sin(t * 2.3) + 0.6 * sin(t * 3.7 + fro * 9.0);
+			if (ben == 4) { a = mix(a, 0.72 + 0.16 * beat, say); k = mix(k, 1.25 + 0.22 * sin(t * 2.9), say); ut = mix(ut, 0.12 + 0.12 * beat, say); }
+			if (ben == 3) { a = mix(a, 0.4 + 0.1 * sin(t * 1.9), say); k = mix(k, 1.0, say); }
+			hv += (1.0 - say) * 0.10 * pow(max(0.0, sin(t * 1.1)), 6.0);
+		}
+		else if (hand == 13) {
+			float w = sin(pr * TAU);
+			lut = 0.16;
+			if (arm) { a = 0.82 + 0.24 * w * (ben == 4 ? 1.0 : 0.45); k = 0.95 - 0.22 * w; ut = -0.08; }
+			hv = 0.10 + 0.05 * w;
+		}
 		// 11 = redo. 7 = fyller och 8 = använder. Rörelsen börjar först
 		// vid serverbeskedet. Verktyget och högra handen delar ett fäste.
 		bool i_hand = ledad && (hand == 7 || hand == 8 || hand == 11);

@@ -7,7 +7,7 @@ use karna::{Vec3, vec3};
 use serde_json::Value;
 
 mod callings;
-mod hantverkare;
+pub(crate) mod hantverkare;
 pub use callings::{appearance_key, traveller_key};
 pub use hantverkare::{bybo, namngiven as hantverkare, species};
 
@@ -44,6 +44,9 @@ const DJUR: [&[u8]; 7] = [
 
 /// Build one mesh per group. Distant players keep the same rig and silhouette.
 pub fn nat(nyckel: u32) -> Option<Nat> {
+    if let Some(n) = hantverkare::kettle::nat(nyckel) {
+        return Some(n);
+    }
     let niva = nyckel / 1000;
     let k = nyckel % 1000;
     match k {

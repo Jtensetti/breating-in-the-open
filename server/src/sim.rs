@@ -59,7 +59,7 @@ pub fn lager(rum: u32, p: Vec3) -> Lager { (rum, rum == 0 && ar_under(p.y)) }
 
 /// Det som sällan ändras och som andra får se.
 #[derive(Clone, Debug, Serialize, Deserialize)]
-pub struct Stat { pub look: Silhouette, pub namn: String, pub drakt: u16, pub vapen: u16, pub rider: Option<Sort>, pub klan: String, pub klanid: u32, pub part: Option<Part>, pub lag: Lag, pub ver: u32 }
+pub struct Stat { pub look: Silhouette, pub namn: String, pub drakt: u16, pub vapen: u16, pub rider: Option<Sort>, pub klan: String, pub klanid: u32, pub part: Option<Part>, pub lag: Lag, pub ver: u32, pub bo: Option<Boende> }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Spoke { pub id: u64, pub sort: Sort, pub rum: u32, pub pos: Vec3, pub yaw: f32, pub hp: f32, pub flaggor: u16, pub fas: u8, pub stat: Arc<Stat>, pub blick: f32, pub quiet: bool }
 pub struct Syn { pub s: Spoke, pub egen: bool }
@@ -98,6 +98,7 @@ pub struct F { pub f: Falt, pub till: f64, pub av: Option<Part> }
 pub struct RumI { eldar: Vec<moten::Lagereld>, sista_eld: Option<usize>, pub rum: Rum, pub mall: usize, pub klar: bool, pub tom: f32, pub har_haft: bool, pub mote: Option<Mote>, pub order: HashMap<u64, Order>, deltagare: usize }
 
 pub struct Sim {
+    pub(crate) kettle: crate::innehall::kettle::Kettle,
     unloading: HashMap<[u32; 3], quays::Unloading>,
     // Live holds on this node's wild animals. Moving out of reach releases them.
     holds: HashMap<u64, Vec<u64>>,
@@ -151,13 +152,13 @@ impl Varelse {
 
     pub fn ny(id: u64, sort: Sort, rum: u32, pos: Vec3) -> Self {
         let d = sort.def();
-        let stat = Arc::new(Stat { look: Silhouette::Traveller, namn: String::new(), drakt: 0, vapen: 0, rider: None, klan: String::new(), klanid: 0, part: None, lag: d.lag, ver: 0 });
+        let stat = Arc::new(Stat { look: Silhouette::Traveller, namn: String::new(), drakt: 0, vapen: 0, rider: None, klan: String::new(), klanid: 0, part: None, lag: d.lag, ver: 0, bo: None });
         Varelse { id, sort, rum, kedjad: -9.0, k: Kropp { pos, ork: 100.0, ..Default::default() }, yaw: 0.0, hp: d.hp, maxhp: d.hp, st: Default::default(), stat, ind: Default::default(), attack: None, vila: 1.0, mal: 0, hem: pos, sparr: None, sparr_st: Default::default(), oppen: 0.0, skala: 1.0, bidrag: vec![], agare: 0, liv: f32::INFINITY, vakt: 0.0, sista: pos, strid: 0.0, knutar: 0, avd: 0, vag: vec![], till: 0, sp: None, nr: 0 }
     }
     pub fn nystat(&mut self, nu: f64) {
         let Some(sp) = &self.sp else { return };
         let m = &sp.mer;
-        let mut s = Stat { look: self.stat.look, namn: m.namn.clone(), drakt: m.drakt.map_or(0, |s| s.0), vapen: m.vapen.map_or(0, |s| s.0), rider: sp.rider.map(|r| r.0), klan: m.klannamn.clone(), klanid: m.klan, part: m.part(self.id, nu), lag: Lag::Folk(m.folk), ver: 0 };
+        let mut s = Stat { look: self.stat.look, namn: m.namn.clone(), drakt: m.drakt.map_or(0, |s| s.0), vapen: m.vapen.map_or(0, |s| s.0), rider: sp.rider.map(|r| r.0), klan: m.klannamn.clone(), klanid: m.klan, part: m.part(self.id, nu), lag: Lag::Folk(m.folk), ver: 0, bo: None };
         if self.sort == Sort::Foljare { s.part = Some(Part { folk: m.folk, grupp: m.gruppid, klan: 0, styrka: 6.0, markt: false, duell: 0, id: self.id }); }
         use std::hash::{Hash, Hasher};
         let mut h = std::collections::hash_map::DefaultHasher::new();
@@ -206,7 +207,7 @@ pub fn fiender(a: Lag, ap: Option<&Part>, b: Lag, bp: Option<&Part>, z: Zon, par
 
 impl Sim {
     pub fn ny(nod: u32) -> Self {
-        Sim { unloading: HashMap::new(), holds: HashMap::new(), agare: HashMap::new(), back: None, beror: vec![], spara_nu: vec![], nod, varld: Varld::ny(), utom: Rum::Varld, tid: 0.0, tick: 0, v: vec![], ix: HashMap::new(), spoken: HashMap::new(), syn: vec![], grid: HashMap::new(), hgrid: HashMap::new(), falt: HashMap::new(), falt_nytt: vec![], borta: HashMap::new(), borta_nytt: vec![], rum: HashMap::new(), puffar: vec![], eff: vec![], eff_ut: vec![], hande: vec![], op: vec![], till: vec![], saml: Samhalle::default(), par: Samhalle::default().par, slump: Slump(nod as u64 * 7919 + 3), tankar: HashMap::new(), baser: vec![], dod_till: HashMap::new(), nytt: vec![], nummer: 0 }
+        Sim { kettle: Default::default(), unloading: HashMap::new(), holds: HashMap::new(), agare: HashMap::new(), back: None, beror: vec![], spara_nu: vec![], nod, varld: Varld::ny(), utom: Rum::Varld, tid: 0.0, tick: 0, v: vec![], ix: HashMap::new(), spoken: HashMap::new(), syn: vec![], grid: HashMap::new(), hgrid: HashMap::new(), falt: HashMap::new(), falt_nytt: vec![], borta: HashMap::new(), borta_nytt: vec![], rum: HashMap::new(), puffar: vec![], eff: vec![], eff_ut: vec![], hande: vec![], op: vec![], till: vec![], saml: Samhalle::default(), par: Samhalle::default().par, slump: Slump(nod as u64 * 7919 + 3), tankar: HashMap::new(), baser: vec![], dod_till: HashMap::new(), nytt: vec![], nummer: 0 }
     }
     pub fn nytt_id(&mut self) -> u64 { self.nummer += 1; 1 << 62 | (self.nod as u64 & 0xffff) << 40 | (self.slump.nasta() & 0xff) << 32 | self.nummer & 0xffff_ffff }
     pub(crate) fn can_spawn(&self, id: u64) -> bool {
@@ -824,7 +825,8 @@ impl Sim {
             if x.s.id == e.id { return; }
             let d = x.s.pos.distance(p) - x.s.sort.def().r;
             let nere = x.s.flaggor >> bitar::LAGE & 7 == Lage::Nere as u16;
-            let ok = match x.s.sort { Sort::Kista | Sort::Fro => d < 2.0 && x.s.hp > 0.0, Sort::Ledare | Sort::Folk => d < 2.6, Sort::Urandan => d < 3.6 && x.s.flaggor & flagga::STEL != 0, Sort::Spelare | Sort::Foljare => d < 2.4 && (nere || x.s.stat.rider.is_some_and(|r| r.def().rid.is_some_and(|r| r.platser > 1))), q => d < 2.8 && q.def().rid.is_some() && x.s.hp > 0.0 };
+            if e.rum == 0 && crate::innehall::kettle::slot(x.s.id).is_some() && kettle::occupied_elsewhere(p, d) { return; }
+            let ok = match x.s.sort { Sort::Vakt if crate::innehall::kettle::slot(x.s.id).is_some() => d < 2.6, Sort::Kista | Sort::Fro => d < 2.0 && x.s.hp > 0.0, Sort::Ledare | Sort::Folk => d < 2.6, Sort::Urandan => d < 3.6 && x.s.flaggor & flagga::STEL != 0, Sort::Spelare | Sort::Foljare => d < 2.4 && (nere || x.s.stat.rider.is_some_and(|r| r.def().rid.is_some_and(|r| r.platser > 1))), q => d < 2.8 && q.def().rid.is_some() && x.s.hp > 0.0 };
             if ok && bast.is_none_or(|b| if nere == b.3 { d < b.0 } else { nere }) { bast = Some((d, x.s.id, x.s.sort, nere, x.s.flaggor)); }
         });
         if e.on_foot(s) && !bast.is_some_and(|b| b.3)
@@ -842,6 +844,17 @@ impl Sim {
             m.anvand(e.id, p, g);
             return;
         }
+        if bast.is_none() && e.rum == 0 && e.on_foot(s) && kettle::guest_bed(p) {
+            if e.strid > 0. {
+                self.till.push((e.id, TillKlient::Nej("i_strid".into())));
+                return;
+            }
+            e.hp = e.maxhp;
+            e.k.ork = av_fron(s.mer.fron).2;
+            e.k.trott = 0.;
+            self.till.push((e.id, TillKlient::Sag { nyckel: "kettle_rest".into(), arg: vec![] }));
+            return;
+        }
         let Some((_, id, sort, nere, _)) = bast else { return };
         // Open the conversation on the player's node, even when the worker
         // belongs to the neighbouring cell. Acceptance rechecks both bodies.
@@ -855,6 +868,10 @@ impl Sim {
         if sort == Sort::Folk && e.rum == 0
             && let Some((vem, key)) = crate::innehall::casting_voice(id, self.saml.klapp) {
             self.till.push((e.id, TillKlient::Tal { vem, nyckel: key.into() }));
+            return;
+        }
+        if crate::innehall::kettle::slot(id).is_some() {
+            let mut f = Effekt::ny(id, e); f.lyft = true; self.eff.push(f);
             return;
         }
         match sort {
@@ -996,6 +1013,7 @@ impl Sim {
 
     // ---- Alla andra ----
     fn mobsteg(&mut self, e: &mut Varelse, ordning: usize) {
+        if let Some(slot) = crate::innehall::kettle::slot(e.id) { self.resident_step(e, slot); return; }
         let dt = DT;
         let d = e.sort.def();
         e.liv -= dt;
@@ -1394,6 +1412,8 @@ impl Sim {
 
     // ---- När något träffar ----
     pub fn traffa(&mut self, e: &mut Varelse, f: &Effekt) {
+        // The pilot residents keep their appointments. They can be spoken to, not moved or hurt.
+        if crate::innehall::kettle::slot(e.id).is_some() && !f.lyft { return; }
         let d = e.sort.def();
         let p = e.k.pos;
         if f.hopp == 8 { e.sista = f.knuff; e.vakt = if f.kraft == -1.0 { 14.0 } else { e.vakt.max(5.0) }; return; }
@@ -1547,6 +1567,7 @@ impl Sim {
     }
     /// E-knappen från någon annan: res upp, prata, plocka eller rid.
     fn lyft(&mut self, e: &mut Varelse, f: &Effekt) {
+        if let Some(slot) = crate::innehall::kettle::slot(e.id) { self.resident_reply(e, slot, f.av); return; }
         match e.sort {
             Sort::Spelare | Sort::Foljare => { let mut s = e.sp.take().unwrap(); if s.nere > 0.0 { s.nere = 0.0; e.hp = e.maxhp * 0.4; e.k.lage = Lage::Mark; self.handelse(e.rum, e.k.pos, e.id, Hande::Traff { alias: 0, skada: 0, vad: Handelse::Anga, kritisk: false }); } e.sp = Some(s); }
             Sort::Ledare if e.rum == 0 && (e.nr as usize) < uppdrag::alla().len() => {

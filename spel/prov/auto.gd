@@ -29,6 +29,8 @@ func _ready() -> void:
 		"lek": lek.call_deferred()
 		"norr": norr.call_deferred()
 		"titta": titta.call_deferred()
+		"resident": resident.call_deferred()
+		"kettle_visit": kettle_visit.call_deferred()
 		"klient": klientprov.call_deferred()
 		"aterbesok": aterbesok.call_deferred()
 		"market_return": market_return.call_deferred()
@@ -156,7 +158,8 @@ func bilder() -> void:
 func titta() -> void:
 	var adress: String = val.adress
 	spel.menyer.stang_allt(); spel.menyer.visa_laddar()
-	spel.anslutning = [adress, "Kamera", 0]; spel.varld.anslut(adress, "Kamera", "hemlig-Kamera", 0, 1.0)
+	var origin := int(val.get("origin", "0"))
+	spel.anslutning = [adress, "Kamera", origin]; spel.varld.anslut(adress, "Kamera", "hemlig-Kamera", origin, 1.0)
 	while not spel.inne: await get_tree().process_frame
 	spel.klocka = 0.42; spel.hud.modulate.a = 1.0
 	await vanta(float(val.get("t", "6")))
@@ -167,6 +170,100 @@ func titta() -> void:
 		spel.fast_kamera = [Vector3(f[0], f[1], f[2]), Vector3(f[3], f[4], f[5])]
 		await vanta(1.5); await bild(d[0])
 	spel.avsluta()
+
+## Follow one Old Kettle resident through a day on a running server.
+## resident adress=… name=Sib_Rowe at=3.0,5.9,10.0,12.8 tempo=4 ut=<folder>
+func resident() -> void:
+	var adress: String = val.adress
+	var who: String = val.get("name", "Sib_Rowe").replace("_", " ")
+	var tempo := float(val.get("tempo", "1"))
+	spel.menyer.stang_allt(); spel.menyer.visa_laddar()
+	spel.anslutning = [adress, "Kamera", 1]
+	spel.varld.anslut(adress, "Kamera", "hemlig-Kamera", 1, tempo)
+	while not spel.inne: await get_tree().process_frame
+	spel.hud.modulate.a = 0.0
+	var seeds := {}
+	for hour in str(val.get("at", "3,5.8,10,12.8")).split(","):
+		var hours := float(hour)
+		while fposmod(spel._day_fraction(spel.varld.tid()) * 24.0 - hours, 24.0) > 0.4:
+			await get_tree().create_timer(0.05).timeout
+		RenderingServer.render_loop_enabled = true
+		var found := {}
+		for i in 12:
+			for r: Dictionary in spel.varld.residents():
+				if r.name == who: found = r
+			if found.is_empty():
+				await get_tree().process_frame
+				continue
+			spel.fast_kamera = _view(found, i)
+			await get_tree().process_frame
+		krav(who + " in view at " + hour, not found.is_empty())
+		if found.is_empty(): continue
+		seeds[found.seed] = true
+		await get_tree().process_frame
+		_spara_bild("%s_%05.2f_%s" % [who.replace(" ", "_").to_lower(), hours, str(found.doing).to_lower()])
+		logg("%s at %s · %s · %s" % [who, hour, found.doing, found.at])
+	krav("One appearance all day", seeds.size() == 1)
+	spel.avsluta()
+
+## Walk into the open home with ordinary controls. Start the server at 11:55.
+## Use the stove while the cook is out, rest on a bed and ask the watch a question.
+func kettle_visit() -> void:
+	var adress: String = val.adress
+	spel.menyer.stang_allt(); spel.menyer.visa_laddar()
+	spel.anslutning = [adress, "Visitor", 1]
+	spel.varld.anslut(adress, "Visitor", "secret-Visitor", 1, 1.0)
+	while not spel.inne: await get_tree().process_frame
+	resprov = true
+	var door := Vector3(0.499, 0.0, 0.866)   # from the village fire
+	var side := Vector3(-door.z, 0.0, door.x)
+	var home := Vector3(13.48, 10.0, 593.4)
+	await _walk_square(home - door * 6.5, 0.5, 40.0)
+	await _walk_square(home, 0.3, 20.0)
+	krav("Inside, on the raised floor", spel.varld.pos().y > 10.1)
+	# The cook leaves the stove at 12:10.
+	while spel._day_fraction(spel.varld.tid()) * 24.0 < 12.4: await vanta(0.5)
+	await _walk_square(home + door * 0.7, 0.3, 20.0)
+	krav("The stove is offered", str(spel.varld.anvand_nu()).contains("ward_cook"))
+	tryck("anvand", true); await vanta(0.2); tryck("anvand", false); await vanta(0.4)
+	krav("E opens the pot", spel.menyer.skarm == "flikar" or knapp(Text.t("tillverka")) != null)
+	await bild("kettle_stove")
+	spel.menyer.stang_allt()
+	await _walk_square(home, 0.3, 20.0)
+	await _walk_square(home - side * 1.1 - door * 0.3, 0.45, 20.0)
+	krav("The bed is offered", str(spel.varld.anvand_nu()).contains("ward_rest"))
+	hort.clear()
+	tryck("anvand", true); await vanta(0.3); tryck("anvand", false); await vanta(0.6)
+	krav("Rested", hort.has("kettle_rest"))
+	await _walk_square(home, 0.3, 20.0)
+	await _walk_square(home - door * 6.5, 0.6, 20.0)
+	await _walk_square(Vector3(0, 10, 529.5), 0.6, 90.0)
+	krav("The watch can be asked", str(spel.varld.anvand_nu()).contains("prata"))
+	hort.clear()
+	tryck("anvand", true); await vanta(0.3); tryck("anvand", false); await vanta(0.6)
+	krav("The watch answers", hort.keys().any(func(k: String) -> bool: return k.begins_with("kettle_0_")))
+	await bild("kettle_watch")
+	print("KETTLE VISIT DONE · %d checks · %d failed" % [antal_krav, antal_fel])
+	spel.avsluta(1 if antal_fel else 0)
+
+var _view_offset := Vector3.ZERO
+func _view(r: Dictionary, frame: int) -> Array:
+	var lying: bool = r.doing == "Sleep"
+	var target: Vector3 = r.at + Vector3.UP * (0.3 if lying else 1.05)
+	if frame % 6 == 0:
+		var best := -1.0
+		for far: float in ([2.6, 2.1, 1.6] if r.doing in ["Sleep", "Cook"] else [4.2, 3.2, 2.4, 1.8]):
+			for i in 16:
+				var side: float = PI / 5.0 + i * TAU / 16.0
+				var a: float = r.yaw + side
+				var lift := 1.6 if lying else 0.75
+				var o := Vector3(sin(a) * far, lift, cos(a) * far)
+				var clear: float = spel.varld.kamera_fri(target, target + o)
+				var score: float = (far if clear > 0.99 else 0.0) + 0.8 * cos(side)
+				if clear > 0.99 and score > best:
+					best = score
+					_view_offset = o
+	return [target + _view_offset, target]
 
 # ---- Riktiga inmatningar ----
 var nere := {}

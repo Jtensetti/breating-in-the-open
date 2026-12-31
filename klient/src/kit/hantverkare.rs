@@ -7,6 +7,7 @@ use crate::bygg::{B, GLOD, HAR, HUD, M4, Nat, RAK, TYG};
 use karna::{Vec3, vec3};
 use std::f32::consts::TAU;
 
+pub mod kettle;
 mod stables;
 mod underfold;
 mod wards;

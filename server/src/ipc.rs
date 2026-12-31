@@ -52,6 +52,8 @@ pub enum Beroring {
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub enum TillHjarta {
+    /// A resident of Old Kettle stopped to talk on the road.
+    Kettle(crate::innehall::kettle::Hold),
     Back(Vec<Beroring>),
     Nod { udp: String, mesh: String, id: Option<u32> },
     Laddning { ms: f32, maxms: f32, efter: u32, byten: u32, varelser: u32, celler: Vec<(Cell, u32)>, narvaro: [[u32; 4]; 5], vagnar: Vec<u64>, rum: Vec<(u32, u16)>, spelare: u32 },
@@ -63,6 +65,7 @@ pub enum TillHjarta {
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub enum FranHjarta {
+    Kettle(Vec<crate::innehall::kettle::Hold>),
     Back(karna::back::Back),
     Du { nod: u32 },
     Klocka { tid: f64, tempo: f64 },

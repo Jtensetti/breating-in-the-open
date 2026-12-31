@@ -1,5 +1,5 @@
 //! En process som äger en del av världen: spelarnas anslutningar, överlämningar och intressestyrning.
-use crate::innehall::{Bo, befolkning, ny_bo};
+use crate::innehall::{Bo, befolkning, kettle, ny_bo};
 use crate::ipc::*;
 use crate::sim::{Meal, Sim, Sp, Stat, Varelse};
 use karna::data::{Lag, Sort};
@@ -49,6 +49,7 @@ pub fn mesh_lyssna(tx: Sender<H>, host: &str) -> String {
 
 impl Nod {
     pub fn ny(hjarta: &str, port: u16, publik: &str, intern: &str) -> Self {
+        kettle::prepare();
         let (tx, ko) = channel();
         let udp = UdpSocket::bind(("0.0.0.0", port)).unwrap_or_else(|_| UdpSocket::bind(("0.0.0.0", 0)).unwrap());
         let p = udp.local_addr().unwrap().port();
@@ -112,6 +113,7 @@ impl Nod {
         } }
         if self.id == 0 { return; }
         self.indata();
+        self.sim.show_relayed();
         self.sim.steg();
         // Bekräfta ankomst till en ny station före eventuell
         // cellöverlämning. Vänta inte på nästa femsekundersprov.
@@ -122,11 +124,12 @@ impl Nod {
             let v = std::mem::take(&mut self.sim.beror);
             self.till_h(TillHjarta::Back(v));
         }
+        for h in std::mem::take(&mut self.sim.kettle.news) { self.till_h(TillHjarta::Kettle(h)); }
         let t = self.sim.tick;
         // Give any first bite its original ledger number before the body moves.
         self.submit_meals();
         self.lamna_over();
-        if t % 3 == 0 { self.dela_spoken(); }
+        self.dela_spoken(t % 3 == 0);
         self.till_grannar();
         if t % 15 == 0 { self.befolka(); }
         self.egna_op();
@@ -196,11 +199,12 @@ impl Nod {
                 if let Some(&i) = self.sim.ix.get(&id) { let e = &mut self.sim.v[i]; e.rum = rum; e.k.pos = pos; e.k.vel = Vec3::ZERO; e.k.lage = karna::kropp::Lage::Luft; let s = e.sp.as_mut().unwrap(); s.fast = 0; s.rider = None; if s.nere > 0.0 { s.nere = 0.0; e.hp = e.maxhp * 0.5; } let t = self.sim.tid; e.nystat(t); }
                 else { self.skicka_vidare(id, FranHjarta::Flytta { id, rum, pos }); }
             }
+            FranHjarta::Kettle(v) => for h in v { self.sim.kettle.learn(h); },
             FranHjarta::Baser(b) => { self.sim.baser = b; self.satt_ut_baser(); }
             FranHjarta::Vagn { id, agare, folk, fran, till, grupp, pos } => {
                 let _ = fran;
                 let mut e = Varelse::ny(id, Sort::Vagn, 0, pos); e.agare = agare; e.till = till;
-                e.stat = Arc::new(Stat { look: Silhouette::Traveller, namn: String::new(), drakt: 0, vapen: 0, rider: None, klan: String::new(), klanid: 0, part: Some(karna::strid::Part { folk, grupp, klan: 0, styrka: 6.0, markt: false, duell: 0, id }), lag: Lag::Folk(folk), ver: 1 });
+                e.stat = Arc::new(Stat { look: Silhouette::Traveller, namn: String::new(), drakt: 0, vapen: 0, rider: None, klan: String::new(), klanid: 0, part: Some(karna::strid::Part { folk, grupp, klan: 0, styrka: 6.0, markt: false, duell: 0, id }), lag: Lag::Folk(folk), ver: 1, bo: None });
                 self.sim.lagg_till(e);
             }
         }
@@ -229,7 +233,18 @@ impl Nod {
         match m {
             Mesh::Hej(_) => {}
             Mesh::Overlamna(e) => { if e.spelare() { self.ny_spelare(*e); } else { self.sim.lagg_till(*e); } }
-            Mesh::Spoken(v) => { let tid = self.sim.tid; for s in v { if !self.sim.ix.contains_key(&s.id) { self.sim.spoken.insert(s.id, (s, n, tid)); } } }
+            Mesh::Spoken(v) => { let tid = self.sim.tid; for s in v {
+                // Clocks can differ by a tick at a cell border. If both sides
+                // raised the same resident, the lower worker keeps the body.
+                if let Some(r) = kettle::slot(s.id) {
+                    if n < self.id && self.sim.ta_bort(s.id).is_some() {
+                        self.sim.spoken.insert(s.id, (s, n, tid)); // Never a moment without a body.
+                    } else {
+                        self.sim.relayed(r, s, n);
+                    }
+                    continue;
+                }
+                if !self.sim.ix.contains_key(&s.id) { self.sim.spoken.insert(s.id, (s, n, tid)); } } }
             Mesh::Effekter(v) => self.sim.eff.extend(v),
             Mesh::Falt(v) => for (l, x, z, f, av) in v { match f { Some((f, t)) => { self.sim.falt.insert((l.0, l.1, x, z), crate::sim::F { f, till: self.sim.tid + t as f64, av }); } None => { self.sim.falt.remove(&(l.0, l.1, x, z)); } } self.falt_ut(l, x, z, f.map(|f| f.0 as u8)); },
             Mesh::Fallda(v) => for (id, t) in v {
@@ -272,10 +287,13 @@ impl Nod {
             if let Some(s) = syn { self.sim.spoken.insert(id, (s, n, self.sim.tid)); }
         }
     }
-    fn dela_spoken(&mut self) {
+    /// Two workers sample at their own pace. Sent only every third tick, a steady
+    /// walk across the border would reach a viewer as a pause and a double step.
+    fn dela_spoken(&mut self, all: bool) {
         if self.roren.is_empty() { return; }
         let mut till: HashMap<u32, Vec<crate::sim::Spoke>> = HashMap::new();
-        for s in self.sim.syn.iter().filter(|s| s.egen && s.s.rum == 0) {
+        // A body handed over a moment ago is no longer ours to describe.
+        for s in self.sim.syn.iter().filter(|s| s.egen && s.s.rum == 0 && (all || kettle::slot(s.s.id).is_some()) && self.sim.ix.contains_key(&s.s.id)) {
             for n in self.grannar(s.s.pos) { till.entry(n).or_default().push(s.s.clone()); }
         }
         for (n, v) in till { if let Some(r) = self.roren.get(&n) { r.1.skicka(&Mesh::Spoken(v)); } }
@@ -322,6 +340,17 @@ impl Nod {
             for b in &f.0 { if self.sim.can_spawn(b.id) { nya.push(ny_bo(&self.sim, b)); } }
         }
         for e in nya { self.sim.lagg_till(e); }
+        // Permanent residents have no home cell. They belong where their day has taken them.
+        if vaken.iter().any(|c| kettle::near(*c)) {
+            for slot in 0..kettle::RESIDENTS {
+                if !self.sim.can_spawn(kettle::id(slot)) { continue; }
+                let c = Cell::vid(0, self.sim.resident_now(slot).k.pos);
+                if vaken.contains(&c) && self.agare(c) == Some(self.id) {
+                    let e = self.sim.resident_body(slot);
+                    self.sim.lagg_till(e);
+                }
+            }
+        }
         self.befolkad.retain(|c, _| vaken.contains(c));
         let bort: Vec<u64> = self.sim.v.iter().filter(|e| e.rum == 0 && !e.spelare() && !e.vagn() && !vaken.contains(&e.cell())).map(|e| e.id).collect();
         for id in bort { self.sim.ta_bort(id); }
@@ -340,7 +369,7 @@ impl Nod {
             let c = Cell::vid(0, g.pos);
             if self.agare(c) == Some(self.id) && self.vaken.contains(&c) && !self.sim.ix.contains_key(&g.id) {
                 let mut e = Varelse::ny(g.id, g.sort, 0, g.pos); e.yaw = g.rot; e.hp = g.hp;
-                e.stat = Arc::new(Stat { look: Silhouette::Traveller, namn: String::new(), drakt: 0, vapen: 0, rider: None, klan: b.namn.clone(), klanid: b.klan, part: None, lag: Lag::Ting, ver: b.klan });
+                e.stat = Arc::new(Stat { look: Silhouette::Traveller, namn: String::new(), drakt: 0, vapen: 0, rider: None, klan: b.namn.clone(), klanid: b.klan, part: None, lag: Lag::Ting, ver: b.klan, bo: None });
                 nya.push(e);
             }
         } }
@@ -443,6 +472,7 @@ impl Nod {
         let p = e.k.pos;
         let (mut smedja, mut lager) = (false, false);
         if e.rum == 0 { self.sim.varld.objekt_nara(p, 9.0, |o| { let d = o.pos.distance(p); if o.sort == Objekt::Smedja && d < 8.0 { smedja = true; } if o.sort == Objekt::Lager && d < 6.0 { lager = true; } }); }
+        lager |= e.rum == 0 && karna::varld::kettle::stove_near(p);
         if e.rum == 0 && let Some(lot) = wards::inside(p) {
             smedja |= lot.kind == 2;
             lager |= matches!(lot.kind, 5 | 6);
@@ -571,7 +601,7 @@ impl Nod {
                                 let a = match &c { Some(c) => c.alias, None => { *alias += 1; *alias } };
                                 let fientlig = match x.s.stat.lag { Lag::Kvav => true, Lag::Vild | Lag::Ting => false, _ => crate::sim::fiender(e.stat.lag, e.stat.part.as_ref(), x.s.stat.lag, x.s.stat.part.as_ref(), zz, par) };
                                 let t = &x.s.stat;
-                                let description = Box::new(Ser { alias: a, id: x.s.id, sort, namn: t.namn.clone(), lag: t.lag, drakt: t.drakt, vapen: t.vapen, rider: t.rider, klan: t.klan.clone(), grupp: t.part.map_or(0, |p| p.grupp), markt: t.part.is_some_and(|p| p.markt), fientlig, pos: x.s.pos });
+                                let description = Box::new(Ser { alias: a, id: x.s.id, sort, namn: t.namn.clone(), lag: t.lag, drakt: t.drakt, vapen: t.vapen, rider: t.rider, klan: t.klan.clone(), grupp: t.part.map_or(0, |p| p.grupp), markt: t.part.is_some_and(|p| p.markt), fientlig, pos: x.s.pos, bo: t.bo });
                                 ut.push(match look {
                                     Silhouette::Traveller => TillKlient::Ser(description),
                                     _ => TillKlient::Dressed(description, look),
@@ -642,6 +672,8 @@ fn prune_ground(world: &karna::varld::Varld, active: &HashSet<Cell>) {
     }));
 }
 
+#[cfg(test)]
+mod kettle_days;
 #[cfg(test)]
 mod meal_tests {
     use super::*;
