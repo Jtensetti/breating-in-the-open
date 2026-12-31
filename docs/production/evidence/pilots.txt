@@ -419,3 +419,83 @@ RIVER DONE: 3 of 3 checks
   ok  the water only runs down
   ok  the river ends in the sea
 RIVER DONE: 3 of 3 checks
+
+== a traveller stands at 24 places, player camera, 1353c44
+VISIT ash at (95030.0, 14.60807, 382060.0), climate (0.0, 0.0, 1.0, 0.0), 21 residents, walked 8.9 m, health 100
+VISIT city_wick at (-18190.0, 8.052017, -85247.0), climate (1.0, 0.0, 0.0, 0.0), 28 residents, walked 8.7 m, health 100
+VISIT coast at (-95740.33, -0.9, -14697.95), climate (0.0, 0.0, 0.0, 1.0), 4 residents, walked 13.5 m, health 100
+VISIT deep_lava at (58300.0, -678.5011, 235960.0), climate (0.0, 0.0, 0.0, 0.0), 0 residents, walked 8.9 m, health 40
+VISIT deep_roots at (-246000.0, -586.6532, -65945.0), climate (0.0, 0.0, 0.0, 0.0), 5 residents, walked 11.7 m, health 80
+VISIT deep_town at (-385395.0, -625.1216, -98370.0), climate (0.0, 0.0, 0.0, 0.0), 5 residents, walked 11.8 m, health 60
+VISIT desert at (383640.0, 8.230884, -99340.0), climate (0.0, 1.0, 0.0, 0.0), 19 residents, walked 7.6 m, health 100
+VISIT desert_dusk at (259975.0, 4.182215, 64930.0), climate (0.0, 1.0, 0.0, 0.0), 28 residents, walked 7.6 m, health 100
+VISIT desert_town at (259950.0, 3.827756, 64700.0), climate (0.0, 1.0, 0.0, 0.0), 28 residents, walked 7.5 m, health 100
+VISIT fall_wood at (-245592.0, 23.19341, -65783.0), climate (0.0, 0.0, 0.0, 1.0), 4 residents, walked 8.3 m, health 100
+VISIT fen_shore at (-385020.0, 13.78395, -98390.0), climate (0.0, 0.0, 0.0, 1.0), 2 residents, walked 9.1 m, health 100
+VISIT fen_town at (-385500.0, 6.798059, -98310.0), climate (0.0, 0.0, 0.0, 1.0), 28 residents, walked 11.6 m, health 100
+VISIT forest at (-245908.0, 19.47702, -65991.0), climate (0.0, 0.0, 0.0, 1.0), 5 residents, walked 8.6 m, health 100
+VISIT hot_spring at (350672.0, 44.42374, 339375.0), climate (0.0, 0.016514, 0.983486, 0.0), 0 residents, walked 8.7 m, health 100
+VISIT ice_spring at (-75190.0, 64.70597, -196520.0), climate (1.0, 0.0, 0.0, 0.0), 16 residents, walked 8.3 m, health 100
+VISIT mountain at (-350040.0, 95.50989, -340125.0), climate (1.0, 0.0, 0.0, 0.0), 3 residents, walked 9.0 m, health 100
+VISIT neon at (259956.0, 3.809293, 64855.0), climate (0.0, 1.0, 0.0, 0.0), 5 residents, walked 9.0 m, health 100
+VISIT neon_day at (259956.0, 3.809293, 64855.0), climate (0.0, 1.0, 0.0, 0.0), 28 residents, walked 8.8 m, health 100
+VISIT orchard at (-349999.0, 32.31702, 340043.0), climate (0.0, 0.0, 0.0, 1.0), 6 residents, walked 11.7 m, health 100
+VISIT sky_larch at (-245930.0, 427.4055, -65950.0), climate (0.0, 0.0, 0.0, 1.0), 6 residents, walked 5.3 m, health 100
+VISIT sky_salt at (383660.0, 323.8489, -99465.0), climate (0.0, 1.0, 0.0, 0.0), 6 residents, walked 12.9 m, health 100
+VISIT snow_night at (-75045.0, 87.13049, -195026.0), climate (1.0, 0.0, 0.0, 0.0), 0 residents, walked 8.9 m, health 100
+VISIT snow_town at (-75045.0, 87.13049, -195026.0), climate (1.0, 0.0, 0.0, 0.0), 5 residents, walked 8.9 m, health 100
+VISIT snow_wood at (95039.96, 47.64373, -381884.3), climate (1.0, 0.0, 0.0, 0.0), 1 residents, walked 8.9 m, health 100
+
+== the whole journey at tempo 2, leaders filmed, visible client, 996a6ab
+[ 162 s] cleared The Bellfoundry
+[ 275 s] cleared The Crucible of Kharoven
+[ 598 s] cleared The Sea That Swallowed Heaven
+[ 943 s] cleared The Court of Hollow Kings
+[1253 s] cleared The Mother of Thunder
+[1934 s] cleared The Last Exhalation
+REACTIONS { "plain": 1308, "pushed": 65, "ignited": 24, "chained": 15, "wetted": 77, "frozen": 4, "chilled": 16, "steamed": 5, "shattered": 7, "brittle": 5, "shocked": 47, "doused": 1, "slowed": 16 }
+PLAYTHROUGH COMPLETE
+
+== regressions on 4436a9a
+CLIENT DONE: 1226 of 1226 checks
+The shortest-tap check missed once in 1226 while five other pilots ran on the same computer. Alone it passed.
+TOOLS DONE: 9 of 9 checks
+JOURNEY DONE: 13 of 13 checks
+MOTION DONE: 3 of 3 checks
+[  84 s] cleared The Bellfoundry
+[ 317 s] cleared The House That Walks
+[ 503 s] cleared The Blind Menagerie
+
+== frame time before and after snow, 1280 x 720, medium, two interleaved runs
+old1 FRAME TIME city_ClothSteps_day (1280.0, 720.0) quality 1 view distance 1 · 75 frames · median 26.5 ms · p95 27.5 ms · 38.1 fps
+old1 FRAME TIME city_LanternCut_night (1280.0, 720.0) quality 1 view distance 1 · 84 frames · median 25.9 ms · p95 30.7 ms · 42.2 fps
+old1 FRAME TIME peak_HarpSpine_in (1280.0, 720.0) quality 1 view distance 1 · 73 frames · median 26.5 ms · p95 36.3 ms · 37.2 fps
+old1 FRAME TIME mount_WinterStair_out (1280.0, 720.0) quality 1 view distance 1 · 64 frames · median 29.2 ms · p95 37.1 ms · 32.9 fps
+old1 FRAME TIME Larkwood_Wetland_1 (1280.0, 720.0) quality 1 view distance 1 · 70 frames · median 28.2 ms · p95 29.1 ms · 35.6 fps
+old1 FRAME TIME deep_LanternPool (1280.0, 720.0) quality 1 view distance 1 · 109 frames · median 18.7 ms · p95 21.5 ms · 55.3 fps
+new1 FRAME TIME city_ClothSteps_day (1280.0, 720.0) quality 1 view distance 1 · 77 frames · median 25.4 ms · p95 27.6 ms · 39.4 fps
+new1 FRAME TIME city_LanternCut_night (1280.0, 720.0) quality 1 view distance 1 · 138 frames · median 14.1 ms · p95 21.0 ms · 69.2 fps
+new1 FRAME TIME peak_HarpSpine_in (1280.0, 720.0) quality 1 view distance 1 · 95 frames · median 21.0 ms · p95 23.2 ms · 48.1 fps
+new1 FRAME TIME mount_WinterStair_out (1280.0, 720.0) quality 1 view distance 1 · 79 frames · median 27.3 ms · p95 30.6 ms · 40.3 fps
+new1 FRAME TIME Larkwood_Wetland_1 (1280.0, 720.0) quality 1 view distance 1 · 68 frames · median 28.8 ms · p95 29.7 ms · 34.7 fps
+new1 FRAME TIME deep_LanternPool (1280.0, 720.0) quality 1 view distance 1 · 102 frames · median 19.4 ms · p95 22.1 ms · 51.3 fps
+old2 FRAME TIME city_ClothSteps_day (1280.0, 720.0) quality 1 view distance 1 · 78 frames · median 25.2 ms · p95 27.4 ms · 39.6 fps
+old2 FRAME TIME city_LanternCut_night (1280.0, 720.0) quality 1 view distance 1 · 109 frames · median 18.0 ms · p95 25.9 ms · 55.3 fps
+old2 FRAME TIME peak_HarpSpine_in (1280.0, 720.0) quality 1 view distance 1 · 99 frames · median 20.0 ms · p95 22.5 ms · 50.0 fps
+old2 FRAME TIME mount_WinterStair_out (1280.0, 720.0) quality 1 view distance 1 · 78 frames · median 25.4 ms · p95 31.7 ms · 40.0 fps
+old2 FRAME TIME Larkwood_Wetland_1 (1280.0, 720.0) quality 1 view distance 1 · 70 frames · median 28.2 ms · p95 28.9 ms · 35.5 fps
+old2 FRAME TIME deep_LanternPool (1280.0, 720.0) quality 1 view distance 1 · 106 frames · median 18.3 ms · p95 20.2 ms · 54.2 fps
+new2 FRAME TIME city_ClothSteps_day (1280.0, 720.0) quality 1 view distance 1 · 82 frames · median 24.1 ms · p95 26.9 ms · 41.1 fps
+new2 FRAME TIME city_LanternCut_night (1280.0, 720.0) quality 1 view distance 1 · 130 frames · median 15.0 ms · p95 21.3 ms · 65.2 fps
+new2 FRAME TIME peak_HarpSpine_in (1280.0, 720.0) quality 1 view distance 1 · 91 frames · median 21.5 ms · p95 25.7 ms · 45.8 fps
+new2 FRAME TIME mount_WinterStair_out (1280.0, 720.0) quality 1 view distance 1 · 72 frames · median 27.6 ms · p95 30.0 ms · 36.4 fps
+new2 FRAME TIME Larkwood_Wetland_1 (1280.0, 720.0) quality 1 view distance 1 · 70 frames · median 28.5 ms · p95 29.2 ms · 35.0 fps
+new2 FRAME TIME deep_LanternPool (1280.0, 720.0) quality 1 view distance 1 · 169 frames · median 11.3 ms · p95 13.6 ms · 84.8 fps
+
+== the four dungeon halls with the pilot that steps aside for a tame animal, headless, 4436a9a
+[  84 s] cleared The Bellfoundry
+[ 317 s] cleared The House That Walks
+[ 503 s] cleared The Blind Menagerie
+[ 677 s] cleared The Last Lantern
+REACTIONS { "plain": 302, "pushed": 34, "ignited": 23, "chained": 3, "frozen": 3, "wetted": 19, "steamed": 5, "shattered": 2, "chilled": 5, "brittle": 4, "slowed": 1 }
+HALLS COMPLETE · falls 2
