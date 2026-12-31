@@ -1,0 +1,420 @@
+{
+  "scope": "isolated candidate trial; not the approved registry",
+  "result": {
+    "cache": {
+      "shared_maps": 13,
+      "shared_materials": 58
+    },
+    "checks": 11309,
+    "failures": 0,
+    "models": 405,
+    "preserved": 244,
+    "replaced": 8403,
+    "review": 436,
+    "tiers": {
+      "120m": 96,
+      "40m": 96,
+      "close": 213
+    }
+  },
+  "binding_audit": {
+    "families": {
+      "canvas": 235,
+      "ceramic": 160,
+      "composite": 7,
+      "cordage": 76,
+      "embroidery": 222,
+      "emissive": 16,
+      "eye": 302,
+      "feather": 408,
+      "foliage": 49,
+      "fur_bear": 153,
+      "fur_fox": 143,
+      "fur_trim": 16,
+      "glass": 68,
+      "hair": 335,
+      "hard_shell": 121,
+      "jewel": 138,
+      "leather": 834,
+      "linen": 2087,
+      "membrane": 192,
+      "metal": 1202,
+      "neutral": 200,
+      "rubber": 13,
+      "scale": 413,
+      "silk": 96,
+      "skin": 956,
+      "wood": 80,
+      "wool": 125
+    },
+    "review": {
+      "120m:preserve-authored": 52,
+      "120m:unresolved-review": 96,
+      "40m:preserve-authored": 52,
+      "40m:unresolved-review": 96,
+      "close:preserve-authored": 140
+    },
+    "source": "actual GLB byte hashes; name/primitive semantic heuristic; not individually art approved",
+    "surface_policies": {
+      "preserve-authored": 244,
+      "semantic": 6737,
+      "source-reviewed": 272,
+      "standard-metal": 1202,
+      "unresolved-review": 192
+    },
+    "tiers": {
+      "120m": 96,
+      "40m": 96,
+      "close": 213
+    }
+  },
+  "assets": {
+    "941": {
+      "faction": "Merefolk",
+      "meshes": {
+        "Cheek and temple filaments": [
+          [
+            "Dyed surfaces",
+            "skin",
+            64,
+            "semantic"
+          ]
+        ],
+        "Cross grain overskirt": [
+          [
+            "Dyed surfaces",
+            "linen",
+            64,
+            "semantic"
+          ]
+        ],
+        "Crossover bodice": [
+          [
+            "Dyed surfaces",
+            "linen",
+            64,
+            "semantic"
+          ],
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ]
+        ],
+        "Hair": [
+          [
+            "Dyed surfaces",
+            "hair",
+            64,
+            "semantic"
+          ]
+        ],
+        "Left alder antler": [
+          [
+            "Dyed surfaces",
+            "wood",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left arm": [
+          [
+            "Dyed surfaces",
+            "skin",
+            64,
+            "semantic"
+          ]
+        ],
+        "Left autumn shoots": [
+          [
+            "Dyed surfaces",
+            "foliage",
+            64,
+            "semantic"
+          ],
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ]
+        ],
+        "Left hand": [
+          [
+            "Dyed surfaces",
+            "skin",
+            64,
+            "semantic"
+          ]
+        ],
+        "Left leg": [
+          [
+            "Dyed surfaces",
+            "skin",
+            64,
+            "semantic"
+          ]
+        ],
+        "Left pendant": [
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ],
+          [
+            "Dyed surfaces",
+            "jewel",
+            64,
+            "semantic"
+          ]
+        ],
+        "Left sandal": [
+          [
+            "Dyed surfaces",
+            "leather",
+            64,
+            "semantic"
+          ]
+        ],
+        "Mycelium and fruiting bodies": [
+          [
+            "Dyed surfaces",
+            "foliage",
+            64,
+            "semantic"
+          ],
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ]
+        ],
+        "Nape ropes": [
+          [
+            "Dyed surfaces",
+            "cordage",
+            64,
+            "semantic"
+          ]
+        ],
+        "Navy mantle": [
+          [
+            "Dyed surfaces",
+            "linen",
+            64,
+            "semantic"
+          ],
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ]
+        ],
+        "Portrait": [
+          [
+            "941 source skin freckles lids and lips",
+            "skin",
+            64,
+            "source-reviewed"
+          ],
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ],
+          [
+            "941 source brow hair",
+            "hair",
+            64,
+            "source-reviewed"
+          ],
+          [
+            "941 source sclera amber iris pupil catchlight",
+            "eye",
+            0,
+            "source-reviewed"
+          ]
+        ],
+        "Pressed maple wreath": [
+          [
+            "Dyed surfaces",
+            "wood",
+            32,
+            "semantic"
+          ]
+        ],
+        "Reed skirt": [
+          [
+            "Dyed surfaces",
+            "linen",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right alder antler": [
+          [
+            "Dyed surfaces",
+            "wood",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right arm": [
+          [
+            "Dyed surfaces",
+            "skin",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right autumn shoots": [
+          [
+            "Dyed surfaces",
+            "foliage",
+            64,
+            "semantic"
+          ],
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ]
+        ],
+        "Right hand": [
+          [
+            "Dyed surfaces",
+            "skin",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right leg": [
+          [
+            "Dyed surfaces",
+            "skin",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right pendant": [
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ],
+          [
+            "Dyed surfaces",
+            "jewel",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right sandal": [
+          [
+            "Dyed surfaces",
+            "leather",
+            64,
+            "semantic"
+          ]
+        ],
+        "Root embroidery": [
+          [
+            "Dyed surfaces",
+            "linen",
+            64,
+            "semantic"
+          ]
+        ],
+        "Rope fall": [
+          [
+            "Dyed surfaces",
+            "cordage",
+            64,
+            "semantic"
+          ],
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ]
+        ],
+        "Saffron lining": [
+          [
+            "Dyed surfaces",
+            "linen",
+            64,
+            "semantic"
+          ]
+        ],
+        "Shoulder ropes": [
+          [
+            "Dyed surfaces",
+            "cordage",
+            64,
+            "semantic"
+          ]
+        ],
+        "Sun pin": [
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ],
+          [
+            "Dyed surfaces",
+            "jewel",
+            64,
+            "semantic"
+          ]
+        ],
+        "Torso and clavicles": [
+          [
+            "Dyed surfaces",
+            "skin",
+            64,
+            "semantic"
+          ]
+        ],
+        "Waist knot": [
+          [
+            "Dyed surfaces",
+            "linen",
+            64,
+            "semantic"
+          ],
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ]
+        ],
+        "Wound girdle": [
+          [
+            "Dyed surfaces",
+            "linen",
+            64,
+            "semantic"
+          ],
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ]
+        ]
+      },
+      "people": "Hornfolk",
+      "sha256": "58459ef3687ff282b6b5ba326aab515b176a6b04f4716078f8cf01abb0fffc95"
+    }
+  }
+}
