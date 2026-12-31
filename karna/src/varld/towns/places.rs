@@ -111,3 +111,65 @@ pub(super) fn build() -> Vec<Town> {
 fn xz(p: Vec3) -> glam::Vec2 {
     vec2(p.x, p.z)
 }
+
+// An outer district has its own bounds in the survey viewer. Flying over
+// the town square should not move the camera a kilometre up into the clouds.
+pub(super) fn outer_book() -> Vec<Town> {
+    let bytes = include_bytes!("places/growth.bin");
+    assert_eq!(&bytes[..4], b"VYR1");
+    let mut data = &bytes[4..];
+    let mut result = Vec::new();
+    fn word(src: &mut &[u8]) -> u32 {
+        let (head, tail) = src.split_first_chunk::<4>().unwrap();
+        *src = tail;
+        u32::from_le_bytes(*head)
+    }
+    while let Some((&id, tail)) = data.split_first() {
+        data = tail;
+        let mut town = empty(id as usize);
+        town.name = match id {
+            0 => "The Ropewalks",
+            1 => "Sunseed Ward",
+            2 => "The Drying Hills",
+            3 => "The Shipbreakers",
+            8 => "Tuning Fork Vale",
+            9 => "The Calipers",
+            11 => "Thimble Wood",
+            12 => "The Last Switchback",
+            13 => "The White Scales",
+            14 => "Flue Country",
+            15 => "The Sedge Parishes",
+            19 => "The Graftlands",
+            _ => unreachable!("Unknown outer district"),
+        };
+        let houses = word(&mut data);
+        let lanes = word(&mut data);
+        town.buildings.reserve(houses as usize);
+        town.lanes.reserve(lanes as usize);
+        for _ in 0..houses {
+            let (&[use_id, style_id, floors], tail) = data.split_first_chunk::<3>().unwrap();
+            data = tail;
+            let seed = word(&mut data);
+            let mut n = || f32::from_bits(word(&mut data));
+            town.buildings.push(Building {
+                kind: USES[use_id as usize],
+                style: STYLES[style_id as usize],
+                floors,
+                seed,
+                pos: vec3(n(), n(), n()),
+                yaw: n(),
+                hx: n(),
+                hz: n(),
+                foundation: n(),
+                rise: n(),
+            });
+        }
+        let mut n = || f32::from_bits(word(&mut data));
+        for _ in 0..lanes {
+            town.lanes
+                .push((vec3(n(), n(), n()), vec3(n(), n(), n()), n()));
+        }
+        result.push(town);
+    }
+    result
+}

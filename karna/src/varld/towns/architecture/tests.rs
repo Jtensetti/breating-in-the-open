@@ -254,7 +254,7 @@ fn extent(part: &Part) -> Vec3 {
 
 #[test]
 fn fixtures_have_their_own_space() {
-    for b in all().iter().flat_map(|t| &t.buildings) {
+    for b in super::super::atlas().flat_map(|t| &t.buildings) {
         let mut list = Vec::new();
         parts(b, |p| {
             if p.solid {
@@ -506,4 +506,97 @@ fn the_silhouette_has_a_matching_solid_at_every_crown_and_pane() {
     eprintln!(
         "{shared} attached houses and shops, {contemporary} glazed buildings, {panes} solid panes and {lanterns} domes"
     );
+}
+
+#[test]
+fn every_new_room_has_measured_approaches_and_a_unique_address() {
+    use crate::varld::towns::{destination, outer, parcel};
+    let mut seeds: BTreeSet<_> = all()
+        .iter()
+        .flat_map(|t| t.buildings.iter().map(|b| b.seed))
+        .collect();
+    let mut total = [0usize; 3];
+    let mut homes = [0usize; 5];
+    let mut rooms = std::collections::BTreeMap::new();
+    for town in outer() {
+        for b in &town.buildings {
+            assert!(seeds.insert(b.seed), "Duplicate plot {b:?}");
+            assert!(parcel(b.pos).unwrap().houses().any(|h| h == b));
+            check_stations(b);
+            stations(b, |s| {
+                assert_eq!(destination(b.seed, s.floor, s.slot), Some((b, s)));
+                total[s.kind as usize] += 1;
+                if s.kind == StationKind::Bed {
+                    homes[(b.seed / 100_000_000 - 34) as usize] += 1;
+                }
+                if s.slot == 0 {
+                    *rooms.entry(s.room).or_insert(0usize) += 1;
+                }
+            });
+        }
+    }
+    assert!(destination(0, 0, 0).is_none());
+    assert!(total[0] >= 230_000 && total[1] >= 230_000 && total[2] > 0);
+    assert!(homes.iter().all(|n| *n > 0) && homes[3] < total[0] / 2);
+    eprintln!("Beds, work and visitors {total:?}. Beds by setting {homes:?}. Rooms {rooms:?}");
+}
+
+#[test]
+fn walk_each_new_kind_of_home_and_trade() {
+    use crate::varld::towns::outer;
+    let world = Varld::ny();
+    let env = Omgivning {
+        varld: &world,
+        rum: &Rum::Varld,
+        tid: 0.,
+        extra: &[],
+        falt: &|_, _| None,
+        borta: &|_| false,
+    };
+    let mut count = 0;
+    for town in outer() {
+        let mut seen = BTreeSet::new();
+        for b in &town.buildings {
+            if seen.insert((room_use(b, 0), b.floors)) {
+                walk(&env, b, &MANNISKA);
+                count += 1;
+            }
+        }
+    }
+    eprintln!("{count} sampled ground-to-top return walks");
+}
+
+#[test]
+#[ignore = "Walk every outer threshold to the top floor and back with real collision"]
+fn walk_all_outer_thresholds() {
+    let groups = super::super::outer();
+    // Bound the terrain cache on a full continental walk.
+    let index = std::sync::atomic::AtomicUsize::new(0);
+    std::thread::scope(|scope| {
+        for _ in 0..4 {
+            scope.spawn(|| {
+                loop {
+                    let i = index.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                    let Some(town) = groups.get(i) else {
+                        break;
+                    };
+                    for batch in town.buildings.chunks(256) {
+                        let world = Varld::ny();
+                        let env = Omgivning {
+                            varld: &world,
+                            rum: &Rum::Varld,
+                            tid: 0.,
+                            extra: &[],
+                            falt: &|_, _| None,
+                            borta: &|_| false,
+                        };
+                        for b in batch {
+                            walk(&env, b, &MANNISKA);
+                        }
+                    }
+                    eprintln!("{} • {} return walks", town.name, town.buildings.len());
+                }
+            });
+        }
+    });
 }

@@ -56,7 +56,11 @@ func _ready() -> void:
 	var source: Color = game.sol.light_color
 	press(KEY_B)
 	var tour: Array = game.varld.town_tour()
-	check(tour.size()==9,"Missing architectural stop")
+	check(tour.size()==18,"Missing architectural stop")
+	if tour.size() >= 18:
+		check(tour[0][2]=="Lantern Cut" and tour[8][2]=="The Azure Drum","Moved the original tour")
+		check(tour[11][0]>=20 and tour[14][0]>=20,"Missing settlements beyond the ports")
+		check(tour[15][2]=="Winter Grain" and tour[16][2]=="Water Above the Stalls","Missing joined plots")
 	for i in tour.size():
 		var entry: Array = tour[i]
 		press(KEY_J)

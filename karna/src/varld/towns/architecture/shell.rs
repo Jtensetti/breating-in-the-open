@@ -233,6 +233,7 @@ impl Plan<'_> {
             };
             if (level == 0 && (i == 0 || (i == 2 && through_stable(b))))
                 || (level == 1 && i == 0 && b.kind == Use::Palace)
+                || (i == 0 && crate::varld::towns::spans::door(b, level))
             {
                 face.lights(self, -span, -gate_x, level, 0);
                 face.lights(self, gate_x, span, level, 0);

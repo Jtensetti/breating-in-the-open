@@ -420,7 +420,11 @@ pub(super) fn street(b: &mut B, h: &Building, p: &Pigment, r: Roof, seed: u32, l
             }
         }
         // A wall-mounted fascia advertising the rooms above the store.
-        let y = if seed & 128 == 0 { 6.702 } else { top - 0.172 };
+        let y = if seed & 128 == 0 && !karna::varld::towns::spans::door(h, 2) {
+            6.702
+        } else {
+            top - 0.172
+        };
         let panel = vec3(-hanging * x * 0.109, y, 0.32);
         let half = x * 0.589;
         let hue = ink(key);
@@ -442,7 +446,9 @@ pub(super) fn street(b: &mut B, h: &Building, p: &Pigment, r: Roof, seed: u32, l
                     top * 0.5,
                 );
             }
-            wires(b, x, top, seed);
+            if !karna::varld::towns::spans::door(h, 2) {
+                wires(b, x, top, seed);
+            }
             if key & 8 != 0 {
                 // Pavement-level illustrated specials board.
                 let at = vec3(-hanging * (x - 0.59), 0.808, 0.491);

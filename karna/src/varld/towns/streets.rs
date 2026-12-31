@@ -31,11 +31,20 @@ fn chart() -> &'static Chart {
     static INDEX: OnceLock<Chart> = OnceLock::new();
     INDEX.get_or_init(|| {
         let mut map = Chart::default();
-        for t in all() {
+        for t in atlas() {
             for house in &t.buildings {
                 let p = house.pos;
                 // Include projecting steps, roofs and large crowns next door.
-                let d = house.hx.hypot(house.hz) + 10.;
+                let d = if fields::garden(house).is_some() {
+                    32.
+                } else {
+                    house.hx.hypot(house.hz)
+                        + if house.seed >= 3_400_000_000 {
+                            13.
+                        } else {
+                            10.
+                        }
+                };
                 let id = map.lots.len();
                 map.lots.push(Parcel {
                     house,
@@ -52,16 +61,28 @@ fn chart() -> &'static Chart {
                 }
             }
             for &(a, b, w) in &t.lanes {
-                let lo = a.min(b) - Vec3::splat(w + 6.);
-                let hi = a.max(b) + Vec3::splat(w + 6.);
-                for z in cell(lo.z)..=cell(hi.z) {
-                    for x in cell(lo.x)..=cell(hi.x) {
-                        map.blocks
-                            .entry((t.layer, x, z))
-                            .or_default()
-                            .lanes
-                            .push((a, b, w));
+                // Split long country lanes at the index boundary. This keeps
+                // the street paving and vegetation queries local to a block.
+                let count = (a.distance(b) / 12.).ceil().max(1.) as usize;
+                let mut start = a;
+                for step in 1..=count {
+                    let end = if step == count {
+                        b
+                    } else {
+                        a.lerp(b, step as f32 / count as f32)
+                    };
+                    let lo = start.min(end) - Vec3::splat(w + 6.);
+                    let hi = start.max(end) + Vec3::splat(w + 6.);
+                    for z in cell(lo.z)..=cell(hi.z) {
+                        for x in cell(lo.x)..=cell(hi.x) {
+                            map.blocks
+                                .entry((t.layer, x, z))
+                                .or_default()
+                                .lanes
+                                .push((start, end, w));
+                        }
                     }
+                    start = end;
                 }
             }
         }
@@ -98,7 +119,14 @@ impl LayerCell {
         self.houses().any(|b| {
             let v = b.local(p);
             let d = margin + 0.65;
-            (v.x.abs() < b.hx + d && v.z.abs() < b.hz + d)
+            fields::garden(b).is_some_and(|g| g.contains(q, d))
+                || (v.x.abs() < b.hx + d && v.z.abs() < b.hz + d)
+                || (v.x.abs() < b.hx + 8.85 + d
+                    && v.z.abs() < b.hz + d
+                    && infill::infill(b).is_some_and(|a| {
+                        let (x, w) = a.cut(v.z.clamp(a.back, a.front));
+                        v.z >= a.back - d && v.z <= a.front + d && (v.x - x).abs() <= w + d
+                    }))
                 || (v.x.abs() < 3.1 + margin && v.z > b.hz - d && v.z < b.hz + 3.6 + margin)
                 || (through_stable(b)
                     && v.x.abs() < 3.1 + margin
@@ -149,6 +177,14 @@ pub fn obstacle(b: &Building, part: Part) -> Option<Hinder> {
     Some(wall)
 }
 
+// A long journey must not keep the furniture of every farm in memory.
+// Each simulation thread retains only the recent outer street blocks.
+thread_local! {
+    static ROOMS: std::cell::RefCell<std::collections::VecDeque<(u32, Vec<Hinder>)>> = const {
+        std::cell::RefCell::new(std::collections::VecDeque::new())
+    };
+}
+
 pub fn obstacles(p: Vec3, r: f32, out: &mut Vec<Hinder>) {
     fields::obstacles(p, r, out);
     let layer = Layer::at(p);
@@ -156,15 +192,35 @@ pub fn obstacles(p: Vec3, r: f32, out: &mut Vec<Hinder>) {
         let lot = &chart().lots[id];
         let b = lot.house;
         let v = b.local(p);
-        if v.x.abs() > b.hx + 4. + r || v.z.abs() > b.hz + 4. + r {
+        if v.x.abs() > b.hx + 8.85 + r || v.z.abs() > b.hz + 5.65 + r {
             return;
         }
-        let solids = lot.solids.get_or_init(|| {
+        let build = || {
             let mut list = Vec::new();
             parts(b, |part| list.extend(obstacle(b, part)));
+            spans::solids(b, &mut list);
+            infill::solids(b, &mut list);
             list
-        });
-        out.extend(solids.iter().copied().filter(|h| h.avst(p.x, p.z).0 < r));
+        };
+        let mut collect = |solids: &[Hinder]| {
+            out.extend(solids.iter().copied().filter(|h| h.avst(p.x, p.z).0 < r))
+        };
+        if b.seed < 3_400_000_000 {
+            collect(lot.solids.get_or_init(build));
+        } else {
+            ROOMS.with_borrow_mut(|rooms| {
+                if let Some((_, solids)) = rooms.iter().rev().find(|(seed, _)| *seed == b.seed) {
+                    collect(solids);
+                } else {
+                    if rooms.len() >= 96 {
+                        rooms.pop_front();
+                    }
+                    let solids = build();
+                    collect(&solids);
+                    rooms.push_back((b.seed, solids));
+                }
+            });
+        }
     };
     if r <= 4. {
         if let Some(c) = parcel(p) {

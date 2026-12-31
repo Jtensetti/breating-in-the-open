@@ -5,6 +5,10 @@ use super::{Building, Front, Style, Use};
 use glam::{Vec2, Vec3, vec2, vec3};
 use std::f32::consts::{FRAC_PI_2, PI};
 
+mod households;
+#[cfg(test)]
+pub(crate) use households::check_stations;
+pub use households::{RoomUse, Station, StationKind, room_use, stations};
 mod profile;
 pub use profile::{ONION, apron_depth, glass_crown, italian, stepped_gable};
 mod roofs;

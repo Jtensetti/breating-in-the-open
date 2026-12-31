@@ -23,6 +23,10 @@ impl Plan<'_> {
     }
 
     pub(super) fn furnish(&mut self, level: u8, y: f32) {
+        if households::applies(self.b) {
+            households::layout(self.b, level, self.emit, &mut |_| {});
+            return;
+        }
         let b = self.b;
         let (x, z) = (b.hx - WALL, b.hz - WALL);
         let s = -side(b);

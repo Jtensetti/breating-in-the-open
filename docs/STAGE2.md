@@ -4,6 +4,10 @@
 
 ![Kite's End in the running Godot client on Mac](stage2/market-brook.png)
 
+## Current source
+
+[The second survey](STAGE2_SETTLEMENTS.md) adds twelve districts, kitchen gardens, joined courtyards, rural households and workplaces to the Reach. Rebuild the client, host and workers together for protocol 13. Press **F8**, **B**, then **J** for the 18 views. The Mac archives below predate these changes.
+
 ## Play on Mac
 
 The [settlement and architecture build](STAGE2_SETTLEMENTS.md) is `Veyr-2.7.1-Cityscapes-macOS.zip` (31 December 2026). At the title screen press **F8**, then **B**. **J** starts a nine-stop architecture tour at Lantern Cut. Use **N** to change the light. From the initial **B** view, **G** takes you to the keep at Candlewick Reach. Use **Right** for Pelican's Table and **Space** twice to reach the palace's second floor. **Up / Down** change buildings. Update client, host and workers together for protocol 12.

@@ -5,10 +5,16 @@ use towns::fields::{Crop::*, Plot, plots};
 const Y: Vec3 = Vec3::Y;
 
 pub(super) fn draw(b: &mut B, world: &Varld, origin: Vec3, house: &Building, lod: u8) {
-    if house.kind != Use::Barn || lod > 2 {
+    let garden = towns::fields::garden(house);
+    if (house.kind != Use::Barn && garden.is_none()) || lod > 2 {
         return;
     }
-    for &plot in plots().iter().filter(|p| p.barn == house.seed) {
+    for plot in plots()
+        .iter()
+        .filter(|p| p.barn == house.seed)
+        .copied()
+        .chain(garden)
+    {
         let middle = vec3(plot.centre.x, 0., plot.centre.y) - origin;
         let frame = M4::flytt(middle).mul(&M4::ry(house.yaw));
         let at = |x, z| {

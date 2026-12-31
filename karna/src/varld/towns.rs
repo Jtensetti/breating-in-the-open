@@ -2,8 +2,11 @@
 //! All local measurements are metres. Positive Z faces the street.
 use glam::{Vec2, Vec3, vec2, vec3};
 pub mod architecture;
+pub mod errands;
 pub mod fields;
+pub mod infill;
 mod places;
+pub mod spans;
 pub use architecture::*;
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum Use {
@@ -121,4 +124,36 @@ impl Building {
             _ => Front::Local,
         }
     }
+}
+
+/// Indexed after the original atlas so the original landing and island
+/// ordinals, local camera stops and saved property keys remain intact.
+pub fn outer() -> &'static [Town] {
+    static OUTER: std::sync::OnceLock<Vec<Town>> = std::sync::OnceLock::new();
+    OUTER.get_or_init(places::outer_book)
+}
+
+pub fn atlas() -> impl Iterator<Item = &'static Town> {
+    all().iter().chain(outer())
+}
+
+/// A family shares (seed, floor). Workbenches and beds have individual slots.
+pub fn destination(seed: u32, floor: u8, slot: u8) -> Option<(&'static Building, Station)> {
+    let district = seed / 1_000_000 % 100;
+    let town = outer().iter().find(|t| {
+        t.buildings
+            .first()
+            .is_some_and(|b| b.seed / 1_000_000 % 100 == district)
+    })?;
+    let b = town.buildings.get((seed % 1_000_000) as usize)?;
+    if b.seed != seed || floor >= b.floors {
+        return None;
+    }
+    let mut found = None;
+    stations(b, |s| {
+        if s.floor == floor && s.slot == slot {
+            found = Some((b, s));
+        }
+    });
+    found
 }

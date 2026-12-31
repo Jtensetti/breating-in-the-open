@@ -492,15 +492,51 @@ fn render_tile(order: Order, world: &Varld) -> Klar {
     tile
 }
 
-pub struct Fabrik { pub order: Sender<Order>, pub klara: Receiver<Klar>, pub vantar: usize }
+pub struct Fabrik {
+    pub order: Sender<Order>,
+    pub klara: Receiver<Klar>,
+    pub vantar: usize,
+    workers: Vec<std::thread::JoinHandle<()>>,
+}
+
 impl Fabrik {
     pub fn ny(tradar: usize) -> Self {
-        let (order, ro) = channel::<Order>(); let (tk, klara) = channel();
+        let (order, ro) = channel::<Order>();
+        let (tk, klara) = channel();
         let ro = Arc::new(Mutex::new(ro));
-        for _ in 0..tradar { let (ro, tk) = (ro.clone(), tk.clone()); std::thread::spawn(move || { let v = Varld::ny(); loop { let o = { ro.lock().unwrap().recv() }; let Ok(o) = o else { break }; let k = render_tile(o, &v); if v.antal_bitar() > 400 { v.glom(Vec3::new(0.0, 1e9, 0.0), 0.0); } if tk.send(k).is_err() { break; } } }); }
-        Fabrik { order, klara, vantar: 0 }
+        let mut workers = Vec::with_capacity(tradar);
+        for _ in 0..tradar {
+            let (ro, tk) = (ro.clone(), tk.clone());
+            workers.push(std::thread::spawn(move || {
+                let v = Varld::ny();
+                loop {
+                    let o = { ro.lock().unwrap().recv() };
+                    let Ok(o) = o else { break };
+                    let k = render_tile(o, &v);
+                    if v.antal_bitar() > 400 {
+                        v.glom(Vec3::new(0.0, 1e9, 0.0), 0.0);
+                    }
+                    if tk.send(k).is_err() { break; }
+                }
+            }));
+        }
+        Fabrik { order, klara, vantar: 0, workers }
     }
 }
+
+impl Drop for Fabrik {
+    fn drop(&mut self) {
+        // The last camera jump can leave several districts in flight. Wake
+        // idle receivers and discard outstanding results before joining.
+        // No worker may still be executing when Godot unloads the extension.
+        drop(std::mem::replace(&mut self.klara, channel().1));
+        drop(std::mem::replace(&mut self.order, channel().0));
+        for worker in self.workers.drain(..) {
+            let _ = worker.join();
+        }
+    }
+}
+
 /// The home map shows the terrain from above.
 pub fn karta(n: usize) -> Vec<u8> {
     let steg = 3000. / n as f32;

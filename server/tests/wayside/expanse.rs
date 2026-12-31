@@ -219,3 +219,44 @@ fn hooked_rift_cinder_road_survives_a_restart_in_both_directions() {
     }
     world.audit();
 }
+
+#[test]
+fn save_beside_a_bed_at_thimble_wood_and_walk_back_to_the_farm_lane_after_restart() {
+    use karna::varld::towns::{StationKind, destination, fields};
+    let (house, bed) = destination(3_511_000_143, 0, 0).unwrap();
+    assert_eq!(bed.kind, StationKind::Bed);
+    assert!(fields::garden(house).is_some());
+    let p = house.world(vec3(0., 0., house.hz + 2.86));
+    let lane = p.with_y(surface_floor(p.x, p.z));
+    let turn = house.world(bed.stand.with_x(0.));
+    let stop = house.world(bed.stand);
+    let mut world = Fixture::new();
+    let id = {
+        let server = world.start(None);
+        server.login(PLAYER).id
+    };
+    place_before_login(&world, lane);
+    let saved = {
+        let server = world.start(None);
+        let mut s = server.login(PLAYER);
+        assert!(s.jag.kropp.pos.distance(lane) < 0.1);
+        for at in [house.pos, turn, stop] {
+            walk(from_mut(&mut s), at);
+        }
+        wait(&mut s, "beside the bed", |s| {
+            s.jag.kropp.vel.length() < 0.001
+        });
+        assert!(s.jag.kropp.pos.distance(stop) < 0.65);
+        s.jag.kropp.pos
+    };
+    {
+        let server = world.start(None);
+        let mut s = server.login(PLAYER);
+        assert_eq!(s.id, id);
+        assert!(s.jag.kropp.pos.distance(saved) < 0.1);
+        for at in [turn, house.pos, lane] {
+            walk(from_mut(&mut s), at);
+        }
+    }
+    world.audit();
+}

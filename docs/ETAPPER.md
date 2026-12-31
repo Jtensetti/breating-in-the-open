@@ -32,7 +32,7 @@ Each pass covers all three layers of the playable world. Preserve existing journ
 
 **[2.5 Vegetation](STAGE2_VEGETATION.md) is in play on all three layers.** Test the turn at the timber road and the return view through the trees. The second pass adds flowering banks, fruit rows reclaimed by bramble, growth on deadwood and shared harvesting. Inspect crown density, wind, contact with undergrowth and distant transitions in a rendered client before closing the stage.
 
-**[2.6 and 2.7](STAGE2_SETTLEMENTS.md) are in the client and host.** The controller has walked the 1,277 enterable plots, the stairs and the two palace balconies. Check the market approach and the view from the forge in the rendered client. Doors remain open. Work, trade and occupancy are separate passes.
+**[2.6 and 2.7](STAGE2_SETTLEMENTS.md) are in the client and host.** The controller has walked 1,572 original entrances and 38,566 new ones, including the stairs and the two palace balconies. The second survey gives the population pass 262,151 individually addressable beds and 258,424 work positions. Check the market approach and the view from the forge in the rendered client. Doors remain open. Work, trade and occupancy are separate passes.
 
 ## Stage 2 · A world to travel in
 

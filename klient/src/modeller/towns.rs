@@ -11,8 +11,10 @@ use std::f32::consts::FRAC_PI_2;
 mod facade;
 mod frontage;
 mod furnishings;
+mod infill;
 mod monumental;
 mod neon;
+mod outlying;
 mod ports;
 mod rows;
 mod skyline;
@@ -104,6 +106,13 @@ fn slab(b: &mut B, c: Vec3, e: Vec3) {
 }
 
 pub fn draw(b: &mut B, h: &Building, lod: u8) {
+    if (3_400_000_000..4_000_000_000).contains(&h.seed)
+        && matches!(h.kind, Use::House | Use::Shop | Use::Hall)
+    {
+        outlying::draw(b, h, lod);
+        infill::draw(b, h, lod);
+        return;
+    }
     if matches!(h.front(), Front::Glass | Front::Court) {
         monumental::draw(b, h, lod);
         return;

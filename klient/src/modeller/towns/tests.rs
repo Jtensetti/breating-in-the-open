@@ -1,5 +1,5 @@
 use super::*;
-use karna::varld::towns::all;
+use karna::varld::towns::atlas;
 
 // Intersect a street-facing ray with the actual triangles, including
 // shutters, display signs, cloth and every other non-solid detail.
@@ -31,7 +31,7 @@ fn streets_have_open_thresholds_and_stable_silhouettes() {
     let mut count = 0;
     let mut total = [0; 3];
     let mut seen = std::collections::BTreeMap::new();
-    for h in all().iter().flat_map(|t| &t.buildings) {
+    for h in atlas().flat_map(|t| &t.buildings) {
         let mut high = [f32::NEG_INFINITY; 3];
         let mut tris = [0; 3];
         for lod in 0..3 {

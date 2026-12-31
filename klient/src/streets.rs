@@ -5,6 +5,7 @@ mod fields;
 mod lookouts;
 mod paving;
 pub(crate) use lookouts::tour;
+mod spans;
 mod squares;
 use bygg::{B, M4, Nat};
 use towns::{Building, Layer, Use};
@@ -48,7 +49,10 @@ pub fn build(order: Order, world: &Varld) -> Vec<Batch> {
                 for house in cell.houses().filter(|h| owns(x, z, h.pos)) {
                     let frame = M4::flytt(house.pos - origin).mul(&M4::ry(house.yaw));
                     let start = b.nat.p.len();
-                    b.med(frame, |b| modeller::towns::draw(b, house, order.lod));
+                    b.med(frame, |b| {
+                        modeller::towns::draw(b, house, order.lod);
+                        spans::draw(b, house, order.lod);
+                    });
                     if house.front() == towns::Front::Glass && order.lod == 0 {
                         separate_panes(&mut b.nat, start, &mut panes);
                     }
@@ -118,6 +122,14 @@ fn separate_panes(body: &mut Nat, start: usize, out: &mut Nat) {
 // The stone curb breaks around thin footpaths. Only the Drift carries a
 // full-width plank run, since its volcanic turf has much larger triangles.
 fn pavers(b: &mut B, world: &Varld, origin: Vec3, layer: Layer, a: Vec3, c: Vec3, w: f32) {
+    let parts = (a.distance(c) / 3.2).ceil() as usize;
+    if parts > 1 {
+        for i in 0..parts {
+            let at = |n: usize| a.lerp(c, n as f32 / parts as f32);
+            pavers(b, world, origin, layer, at(i), at(i + 1), w);
+        }
+        return;
+    }
     if layer == Layer::Reach && paving::draw(b, world, origin, a, c, w) {
         return;
     }
@@ -191,8 +203,7 @@ pub fn install(view: &Varldsvy, root: &mut Gd<Node3D>, batches: Vec<Batch>, lod:
 
 // One stop for each use, plus extra examples with different storey counts.
 pub fn visits(layer: i32) -> VarArray {
-    towns::all()
-        .iter()
+    towns::atlas()
         .filter(|t| t.layer.id() as i32 == layer && !t.buildings.is_empty())
         .map(|t| {
             let mut low = t.buildings[0].pos;
@@ -241,7 +252,26 @@ fn choices(
 }
 
 fn address(b: &Building) -> Variant {
-    let label = format!("{:?}", b.kind);
+    let label = if b.seed >= 3_400_000_000 {
+        match towns::room_use(b, 0) {
+            towns::RoomUse::Home => match b.seed / 100_000_000 {
+                34 => "Courtyard house",
+                35 => "Farmhouse",
+                36 => "Village house",
+                38 => "Croft",
+                _ => "Townhouse",
+            }
+            .to_owned(),
+            towns::RoomUse::NetLoft => "Net loft".to_owned(),
+            towns::RoomUse::CountingHouse => "Counting house".to_owned(),
+            towns::RoomUse::WoolHouse => "Wool house".to_owned(),
+            towns::RoomUse::SeedStore => "Seed store".to_owned(),
+            towns::RoomUse::CiderPress => "Cider press".to_owned(),
+            other => format!("{other:?}"),
+        }
+    } else {
+        format!("{:?}", b.kind)
+    };
     let door = b.world(vec3(0., 0., b.hz));
     let eye = b.world(vec3(0., -b.rise + 1.65, b.hz + 3.45));
     let inside = b.world(vec3(0., 1.65, b.hz - 1.05));

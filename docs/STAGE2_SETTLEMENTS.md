@@ -1,12 +1,47 @@
 # Veyr · Streets and thresholds
 
-31 December 2026 · Stages 2.6 and 2.7 · Cityscapes 2.7.1 · Protocol 12
+31 December 2026 · Stage 2.7.2 · The second survey · Protocol 13
+
+## From a winter loft to the last graft
+
+Press **F8**, **B**, then **J**. The first nine views keep their original order. Continue to Rescue Line and walk under the crossing. Stairs on both sides reach the passage. At Thimble Wood Gardens the drying frame faces the planted rows. At A Last Graft a pulley hangs from the roof above a kitchen plot. At Winter Grain the loading hatch spans two deeds. At Water Above the Stalls a copper outlet marks a shared reservoir. The Relay Loft closes the circuit at dusk. There are 18 views. **N** changes the light and **Space** visits the floors.
+
+Eleven individually built passages cut 22 upper doors into the original port streets. Seven have roofs. Look for the storm shutter left down on the lee side, the repairs where the boatyard reused a keel, and the conduit over the lamp shops. Away from the old streets there are 2,624 more structures above side alleys. Two facing walls determine the angle and taper of each addition. Old corbels support 1,084 granaries, 267 flues, 978 cisterns and 295 drying lofts. These are solid extensions with space to pass beneath. Only the eleven passages carry a route between staircases.
+
+## Land and work
+
+The 64 original sites retain their addresses. Twelve new surface districts extend from existing paving across 2,258 km of routes including approaches. Their 38,566 buildings bring the atlas to 40,162. The new survey follows turning lanes, side branches, returns to older paths, courts with unequal wings, scattered farmsteads and single roofs. Soil, grade, water, protected sightlines, existing fields and the space to enter a building all affect the result. The four local climate weights influence finishes, roofing and trades. The planted rows of 5,595 new kitchen plots follow the actual terrain.
+
+| New setting | Domestic floors | Beds |
+|---|---:|---:|
+| Market streets and rooms over shops | 20,113 | 100,441 |
+| Courtyard wings | 7,910 | 39,526 |
+| Farmsteads | 7,973 | 39,811 |
+| Hamlets | 15,012 | 75,028 |
+| Crofts | 1,465 | 7,345 |
+| **Total** | **52,473** | **262,151** |
+
+A household has a hearth, a table and three to six individual beds. The survey counts only the new furnished premises. A counting house, laundry, net loft, bakery, dairy, seed store or one of six other trades occupies each of the 32,303 working floors. The 258,424 work positions exclude 42,414 visitor positions. These are capacities. Population, ownership, daily schedules, user-operated tools and transactions still belong to later passes.
+
+Use [towns::atlas](../karna/src/varld/towns.rs) for streaming, or `outer()` for the new leases. The stable address is the building seed, floor and slot. The [station layout](../karna/src/varld/towns/architecture/households.rs) supplies both the actual piece of furniture and a place to stand beside it. From the centre of a floor, move along local Z first, then X. Resolve a saved key with `destination`. The client and host must be updated together. The original island and underground registers retain their ordinals.
+
+[The shift planner](../karna/src/varld/towns/errands.rs) operates on one district at a time. `commutes` finds the nearest job, which several neighbours may prefer. `pair_workplaces` reserves each station at most once in a proposed shift. The latter produced 235,522 distinct pairs, 118,849 within 100 m. Median distance was 99.1 m and the longest was just under 430 m. Distances include indoor approaches, stairs, entrances and surveyed route segments. This is a network calculation. Walking every commute with a simulated resident remains open.
+
+## Repeating the survey
+
+- Run `cargo test --frozen -p karna --lib varld::towns -- --nocapture` for the floor, approach, joining, capacity and original street checks.
+- Run `cargo test --frozen -p karna --lib -- --ignored --nocapture walk_all_outer_thresholds walk_every_surveyed_threshold approach_every_fixture errands` to take the controller to the top floor and back, check old fittings and measure both workplace policies.
+- Run `cargo test --frozen -p klient --lib modeller::towns -- --nocapture` to check rendered openings and three levels of detail. Exercise the survey with `godot --headless --path spel res://prov/towns.tscn`.
+- For survey edits only, `cargo test --frozen -p karna --lib write_growth -- --ignored --nocapture` runs the [offline generator](../karna/src/varld/towns/places/survey/growth.rs) and writes `growth.bin` and `gardens.bin` in the places directory. These little-endian files store accepted positions and sorted garden marks. Keep them together. A fresh survey can change addresses. Review the saved keys and camera marks before publishing.
+- Run `cargo test --frozen -p server --test wayside thimble_wood` to enter from the lane, walk to a specific bed, save there and walk back after the host restarts.
+
+## Cityscapes 2.7.1 · Original survey · Protocol 12
 
 ## A short walk at dusk
 
 From the title press **F8**, **B**, then **J**. At Lantern Cut, look across the narrow street to find the same merchant’s seal on a hanging cabinet and the shop below. Press **N** to see it in daylight. This changes only the preview. **J** again brings the camera up to the windows of the Cloth Steps. The next stop looks up at the Copper Exchange. Enter with **Space** and climb the stair past the glazed workrooms, or use **Space** again to go up one floor at a time.
 
-The [nine stops](../klient/src/streets/lookouts.rs) continue through the Court of Pearl, Chandler Row, the Lookout at The Split Quay, Needle Lane, Weighhouse Street and the Azure Drum. Each point uses the actual doorway and local axes of the selected building. The route wraps after the second court.
+The [first nine stops](../klient/src/streets/lookouts.rs) continue through the Court of Pearl, Chandler Row, the Lookout at The Split Quay, Needle Lane, Weighhouse Street and the Azure Drum. Each point uses the actual doorway and local axes of the selected building. The original 2.7.1 route wraps after the second court.
 
 ## An hour in the ports
 

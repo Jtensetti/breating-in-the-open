@@ -180,6 +180,16 @@ fn pcm(v: impl Iterator<Item = f32>) -> PackedByteArray { let b: Vec<u8> = v.fla
 #[derive(GodotClass)]
 #[class(init, base = RefCounted)]
 pub struct Ljudverk { gors: std::collections::HashMap<i32, Option<std::thread::JoinHandle<Vec<[f32; 2]>>>> }
+// Short visits to the survey may end while the first audio task is running.
+// Finish it before the native extension is unloaded.
+impl Drop for Ljudverk {
+    fn drop(&mut self) {
+        for worker in self.gors.values_mut().filter_map(Option::take) {
+            let _ = worker.join();
+        }
+    }
+}
+
 #[godot_api]
 impl Ljudverk {
     #[func] fn namn() -> VarArray { NAMN.iter().map(|n| n.to_variant()).collect() }

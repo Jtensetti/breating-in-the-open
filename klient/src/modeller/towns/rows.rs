@@ -85,6 +85,9 @@ pub(super) fn draw(b: &mut B, h: &Building, lod: u8) {
                         }
                         return;
                     }
+                    if entrance && c.y >= STOREY {
+                        return;
+                    }
                     b.vid(Z * z, |b| {
                         if entrance {
                             if lod == 0 {

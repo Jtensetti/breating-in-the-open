@@ -33,7 +33,7 @@ impl Plot {
     pub fn row(self, i: i32) -> f32 {
         self.half.x * ((i as f32 + 0.5) * 2. / self.rows as f32 - 1.)
     }
-    fn contains(self, point: Vec2, margin: f32) -> bool {
+    pub(super) fn contains(self, point: Vec2, margin: f32) -> bool {
         let d = point - self.centre;
         d.dot(self.x).abs() < self.half.x + margin
             && d.dot(self.x.perp()).abs() < self.half.y + margin
@@ -191,4 +191,41 @@ mod tests {
             plots().len()
         );
     }
+}
+
+/// Low crops, in arm's reach of the kitchen. The survey rejects any
+/// proposed bed that would block a passage, overlap a deed or flood.
+pub(crate) fn kitchen(b: &super::Building) -> Plot {
+    let pick = b.seed.wrapping_mul(0x9e3779b9).rotate_right(11);
+    let half = vec2(
+        3.35 + (pick % 5) as f32 * 0.53,
+        3.7 + ((pick >> 4) % 5) as f32 * 0.61,
+    );
+    let p = b.world(glam::vec3(0., 0., -b.hz - 2.7 - half.y));
+    let crop = match b.style {
+        super::Style::Frost | super::Style::Slate => [Roots, Rye, Roots],
+        super::Style::Cinder | super::Style::Ochre => [Herbs, Roots, Herbs],
+        _ => [Rye, Herbs, Roots],
+    }[(pick >> 11) as usize % 3];
+    Plot {
+        barn: b.seed,
+        centre: vec2(p.x, p.z),
+        x: Vec2::from_angle(-b.yaw),
+        half,
+        crop,
+        rows: (half.x / 0.86).floor() as i32,
+    }
+}
+
+pub fn garden(b: &super::Building) -> Option<Plot> {
+    if !matches!(b.seed / 100_000_000, 35 | 38) {
+        return None;
+    }
+    static SEEDS: LazyLock<Vec<u32>> = LazyLock::new(|| {
+        include_bytes!("places/gardens.bin")
+            .chunks_exact(4)
+            .map(|w| u32::from_le_bytes(w.try_into().unwrap()))
+            .collect()
+    });
+    SEEDS.binary_search(&b.seed).ok().map(|_| kitchen(b))
 }

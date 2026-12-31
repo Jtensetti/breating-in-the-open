@@ -93,6 +93,15 @@ impl Patch {
     }
 }
 
+impl Drop for Ranges {
+    fn drop(&mut self) {
+        // A pending horizon still runs extension code after the last view.
+        if let Some(job) = self.pending.take() {
+            let _ = job.join();
+        }
+    }
+}
+
 impl Ranges {
     pub(super) fn update(&mut self, mut root: Gd<Node3D>, eye: Vec3, radius: f32, hidden: bool) {
         let pos = vec2(eye.x, eye.z);
