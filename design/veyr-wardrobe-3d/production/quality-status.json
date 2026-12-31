@@ -35,15 +35,12 @@
   "calibrated_one_chain": 213,
   "close_budget_count": 213,
   "additive_calibrated_count": 213,
-  "distance_pair_count": 121,
+  "distance_pair_count": 124,
   "live_collision_count": 0,
   "crowd_verified_count": 0,
   "pending": {
     "close_over_budget": [],
     "distance_missing_or_unaccepted": [
-      "V108",
-      "V109",
-      "V110",
       "V111",
       "V112",
       "V113",
@@ -10682,7 +10679,44 @@
         ],
         "within_budget": true
       },
-      "distance": {},
+      "distance": {
+        "40m": {
+          "sha256": "bd571308e4bea191edaa7576852a0e9c1b2b4e43cf898711f72a37acdeb2d6e2",
+          "bytes": 1193576,
+          "triangles": 4967,
+          "vertices": 5310,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 48,
+          "clips": [
+            "action_v108_reach",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        },
+        "120m": {
+          "sha256": "e88d53ebadf13df47a2502db1520a1c641318e65c180c75e45f7770dadbfc846",
+          "bytes": 594772,
+          "triangles": 879,
+          "vertices": 1092,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 48,
+          "clips": [
+            "action_v108_reach",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        }
+      },
       "one_chain_calibration": {
         "chain": [
           "cape_a",
@@ -10727,7 +10761,44 @@
         ],
         "within_budget": true
       },
-      "distance": {},
+      "distance": {
+        "40m": {
+          "sha256": "8fa4540f274575045ccfa399a6d9a17ca827f56216534cc87a9672b158099d36",
+          "bytes": 736300,
+          "triangles": 4672,
+          "vertices": 5986,
+          "surfaces": 2,
+          "materials": 2,
+          "joints": 48,
+          "clips": [
+            "action_V109_cable_step",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        },
+        "120m": {
+          "sha256": "7791695f4f2c17f0cb2445c61849e2acf77581a7c3e78a40462f9317d4447995",
+          "bytes": 399816,
+          "triangles": 898,
+          "vertices": 1375,
+          "surfaces": 2,
+          "materials": 2,
+          "joints": 48,
+          "clips": [
+            "action_V109_cable_step",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        }
+      },
       "one_chain_calibration": {
         "chain": [
           "locks",
@@ -10772,7 +10843,44 @@
         ],
         "within_budget": true
       },
-      "distance": {},
+      "distance": {
+        "40m": {
+          "sha256": "80dce54f48381e43541236a6de000e7fc7f32af34c00c986d8c37b26b968bbfc",
+          "bytes": 804756,
+          "triangles": 4946,
+          "vertices": 8347,
+          "surfaces": 2,
+          "materials": 2,
+          "joints": 39,
+          "clips": [
+            "action_V110_land",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        },
+        "120m": {
+          "sha256": "ac5905cadd5078814d95777ef7219924707a3ab65cc50784a0fa70e9fa24185c",
+          "bytes": 333544,
+          "triangles": 885,
+          "vertices": 1366,
+          "surfaces": 2,
+          "materials": 2,
+          "joints": 39,
+          "clips": [
+            "action_V110_land",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        }
+      },
       "one_chain_calibration": {
         "chain": [
           "tail",

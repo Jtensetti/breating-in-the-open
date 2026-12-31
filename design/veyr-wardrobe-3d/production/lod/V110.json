@@ -1,0 +1,32 @@
+{
+  "id": "V110",
+  "close_sha256": "10dd2c987f918c8d8a709041153a8eea226fc5bc86f2b5efafff8498411cb30b",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "80dce54f48381e43541236a6de000e7fc7f32af34c00c986d8c37b26b968bbfc",
+      "triangles": 4946,
+      "bytes": 804756
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "ac5905cadd5078814d95777ef7219924707a3ab65cc50784a0fa70e9fa24185c",
+      "triangles": 885,
+      "bytes": 333544
+    }
+  },
+  "validation": "lod/evidence/V110-validation.json",
+  "silhouette": "lod/evidence/V110-silhouettes.json",
+  "render": "lod/evidence/V110-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V110-motion.json",
+  "switch_measurements": "lod/evidence/V110-switch.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone individually fitted adult Skeld Watch Knytling lift mechanic: twin articulated shock stacks, 5-turn spring fit with exact rod endpoints, asymmetric mechanical arm, red satchel, red-toe boots, closed green/cream muzzle and nine-link spiral tail. 14 named BVH pairs with zero overlaps across 227 integer frames each tier, minimum axial spring pitch clearance 13.33264 mm, end error <=0.00018 mm and fingertip/bag reach 2.30\u20134.00 mm across tiers. 39 joints, 585 exact animation channels, five clips, zero collapsed UV triangles, sixteen distance switches. No live solver/weather, close-art, hardware performance or client acceptance.",
+  "evidence_sha256": {
+    "lod/evidence/V110-validation.json": "46a3249a078be5fc135c1ed5dfd46ec7186aec516bc79e67d7a56fb08b9c2498",
+    "lod/evidence/V110-silhouettes.json": "4663d23b5be3d16a80849c2ed8897f837cb7d3f1b3f85e2f227627ed783f5ca5",
+    "lod/evidence/V110-silhouettes.jpg": "fb7467a23523a3fe61108e456a9a27885b34b4429e793db14e11d0018f8ccff6",
+    "lod/evidence/V110-motion.json": "b9420ee90c739b455f74ce5b540b9129ca56f96ea52c92f89e72296f116924da",
+    "lod/evidence/V110-switch.json": "e5b4ef4c785b8482392e8d91637a35a5bed30d7440c45432db7d0c1ab9dab2ea"
+  }
+}

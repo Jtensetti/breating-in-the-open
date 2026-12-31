@@ -1,0 +1,292 @@
+{
+  "10m": {
+    "path": "rigged/V110.glb",
+    "sha256": "10dd2c987f918c8d8a709041153a8eea226fc5bc86f2b5efafff8498411cb30b",
+    "triangles": 16739,
+    "vertices": 28777,
+    "bytes": 2234984,
+    "materials": 2,
+    "mesh_nodes": 33,
+    "primitives": 48,
+    "clips": {
+      "action_V110_land": 2.133333444595337,
+      "idle-loop": 2.4000000953674316,
+      "run-loop": 0.6666666865348816,
+      "turn": 1.2000000476837158,
+      "walk-loop": 1.0
+    },
+    "joints": 39,
+    "joint_names": [
+      "root",
+      "hips",
+      "capA.L",
+      "capA.R",
+      "capB.L",
+      "capB.R",
+      "satchel",
+      "shock.L",
+      "shock.R",
+      "spine",
+      "chest",
+      "neck",
+      "head",
+      "shoulder.L",
+      "upper_arm.L",
+      "forearm.L",
+      "hand.L",
+      "shoulder.R",
+      "upper_arm.R",
+      "forearm.R",
+      "hand.R",
+      "tail",
+      "curl",
+      "curl_02",
+      "curl_03",
+      "curl_04",
+      "curl_05",
+      "curl_06",
+      "curl_07",
+      "curl_08",
+      "TailGrip",
+      "thigh.L",
+      "shin.L",
+      "foot.L",
+      "toe.L",
+      "thigh.R",
+      "shin.R",
+      "foot.R",
+      "toe.R"
+    ],
+    "channel_count": 585,
+    "channel_accessors_sha256": "4e873b79b3878d176356464d728ef461051b1e031a2314c1634557bf8cb24bcb",
+    "max_weight_sum_error": 2.9802322387695312e-08,
+    "max_influences": 2,
+    "zero_uv_area_triangles": 0
+  },
+  "40m": {
+    "path": "lod/40m/V110.glb",
+    "sha256": "80dce54f48381e43541236a6de000e7fc7f32af34c00c986d8c37b26b968bbfc",
+    "triangles": 4946,
+    "vertices": 8347,
+    "bytes": 804756,
+    "materials": 2,
+    "mesh_nodes": 1,
+    "primitives": 2,
+    "clips": {
+      "action_V110_land": 2.133333444595337,
+      "idle-loop": 2.4000000953674316,
+      "run-loop": 0.6666666865348816,
+      "turn": 1.2000000476837158,
+      "walk-loop": 1.0
+    },
+    "joints": 39,
+    "joint_names": [
+      "root",
+      "hips",
+      "capA.L",
+      "capA.R",
+      "capB.L",
+      "capB.R",
+      "satchel",
+      "shock.L",
+      "shock.R",
+      "spine",
+      "chest",
+      "neck",
+      "head",
+      "shoulder.L",
+      "upper_arm.L",
+      "forearm.L",
+      "hand.L",
+      "shoulder.R",
+      "upper_arm.R",
+      "forearm.R",
+      "hand.R",
+      "tail",
+      "curl",
+      "curl_02",
+      "curl_03",
+      "curl_04",
+      "curl_05",
+      "curl_06",
+      "curl_07",
+      "curl_08",
+      "TailGrip",
+      "thigh.L",
+      "shin.L",
+      "foot.L",
+      "toe.L",
+      "thigh.R",
+      "shin.R",
+      "foot.R",
+      "toe.R"
+    ],
+    "channel_count": 585,
+    "channel_accessors_sha256": "4e873b79b3878d176356464d728ef461051b1e031a2314c1634557bf8cb24bcb",
+    "max_weight_sum_error": 5.960464477539063e-08,
+    "max_influences": 3,
+    "zero_uv_area_triangles": 0,
+    "reduction_pct": 70.4522372901607,
+    "python_command_output": [
+      "PASS V110 | 39 joints | 8347 vertices | 5 clips measured",
+      "1 passed, 0 failed"
+    ],
+    "validator": {
+      "plate": "V110",
+      "file": "lod/40m/V110.glb",
+      "errors": [],
+      "warnings": [],
+      "joints": 39,
+      "weighted_joints": 35,
+      "meshes": 1,
+      "vertices": 8347,
+      "clips": {
+        "action_V110_land": {
+          "seconds": 2.133,
+          "deform_m": 0.2699,
+          "shift_m": 0.2356
+        },
+        "idle-loop": {
+          "seconds": 2.4,
+          "deform_m": 0.0373,
+          "shift_m": 0.0373
+        },
+        "run-loop": {
+          "seconds": 0.667,
+          "deform_m": 0.1799,
+          "shift_m": 0.1635
+        },
+        "turn": {
+          "seconds": 1.2,
+          "deform_m": 0.1074,
+          "shift_m": 0.5061,
+          "yaw_deg": 90.0
+        },
+        "walk-loop": {
+          "seconds": 1.0,
+          "deform_m": 0.1379,
+          "shift_m": 0.1201
+        }
+      }
+    },
+    "godot": [
+      "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org",
+      "",
+      "V110.glb  39 bones  1 meshes  action_V110_land 64\u00b0, idle-loop 6\u00b0 loop, run-loop 60\u00b0 loop, turn 90\u00b0, walk-loop 48\u00b0 loop",
+      "Checked 1 files. Failures: 0"
+    ]
+  },
+  "120m": {
+    "path": "lod/120m/V110.glb",
+    "sha256": "ac5905cadd5078814d95777ef7219924707a3ab65cc50784a0fa70e9fa24185c",
+    "triangles": 885,
+    "vertices": 1366,
+    "bytes": 333544,
+    "materials": 2,
+    "mesh_nodes": 1,
+    "primitives": 2,
+    "clips": {
+      "action_V110_land": 2.133333444595337,
+      "idle-loop": 2.4000000953674316,
+      "run-loop": 0.6666666865348816,
+      "turn": 1.2000000476837158,
+      "walk-loop": 1.0
+    },
+    "joints": 39,
+    "joint_names": [
+      "root",
+      "hips",
+      "capA.L",
+      "capA.R",
+      "capB.L",
+      "capB.R",
+      "satchel",
+      "shock.L",
+      "shock.R",
+      "spine",
+      "chest",
+      "neck",
+      "head",
+      "shoulder.L",
+      "upper_arm.L",
+      "forearm.L",
+      "hand.L",
+      "shoulder.R",
+      "upper_arm.R",
+      "forearm.R",
+      "hand.R",
+      "tail",
+      "curl",
+      "curl_02",
+      "curl_03",
+      "curl_04",
+      "curl_05",
+      "curl_06",
+      "curl_07",
+      "curl_08",
+      "TailGrip",
+      "thigh.L",
+      "shin.L",
+      "foot.L",
+      "toe.L",
+      "thigh.R",
+      "shin.R",
+      "foot.R",
+      "toe.R"
+    ],
+    "channel_count": 585,
+    "channel_accessors_sha256": "4e873b79b3878d176356464d728ef461051b1e031a2314c1634557bf8cb24bcb",
+    "max_weight_sum_error": 7.543712854385376e-08,
+    "max_influences": 3,
+    "zero_uv_area_triangles": 0,
+    "reduction_pct": 94.7129458151622,
+    "python_command_output": [
+      "PASS V110 | 39 joints | 1366 vertices | 5 clips measured",
+      "1 passed, 0 failed"
+    ],
+    "validator": {
+      "plate": "V110",
+      "file": "lod/120m/V110.glb",
+      "errors": [],
+      "warnings": [],
+      "joints": 39,
+      "weighted_joints": 34,
+      "meshes": 1,
+      "vertices": 1366,
+      "clips": {
+        "action_V110_land": {
+          "seconds": 2.133,
+          "deform_m": 0.2421,
+          "shift_m": 0.2374
+        },
+        "idle-loop": {
+          "seconds": 2.4,
+          "deform_m": 0.0387,
+          "shift_m": 0.036
+        },
+        "run-loop": {
+          "seconds": 0.667,
+          "deform_m": 0.1633,
+          "shift_m": 0.1575
+        },
+        "turn": {
+          "seconds": 1.2,
+          "deform_m": 0.112,
+          "shift_m": 0.5165,
+          "yaw_deg": 90.0
+        },
+        "walk-loop": {
+          "seconds": 1.0,
+          "deform_m": 0.1264,
+          "shift_m": 0.1139
+        }
+      }
+    },
+    "godot": [
+      "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org",
+      "",
+      "V110.glb  39 bones  1 meshes  action_V110_land 64\u00b0, idle-loop 6\u00b0 loop, run-loop 60\u00b0 loop, turn 90\u00b0, walk-loop 48\u00b0 loop",
+      "Checked 1 files. Failures: 0"
+    ]
+  }
+}

@@ -1,0 +1,3461 @@
+{
+  "10m": {
+    "sha256": "b58114118f0135357f5fda2d690761d3d1f524e5240756b60e5b54e7cc800c54",
+    "triangles_by_section": {
+      "ankle bands": 112,
+      "Thigh straps": 208,
+      "Left shoe": 320,
+      "Nape": 176,
+      "Reed tattoos": 480,
+      "Left claws": 460,
+      "shoe": 640,
+      "claws": 920,
+      "Gather ties": 136,
+      "leg": 1720,
+      "long ear": 520,
+      "Neck band": 104,
+      "Harness": 650,
+      "Right shoe": 320,
+      "Cargo case": 136,
+      "Shoulder shell": 558,
+      "Right claws": 460,
+      "hand": 752,
+      "Red locks": 612
+    },
+    "method": "exact named close sections",
+    "clips": {
+      "action_V109_cable_step": {
+        "frames": 65,
+        "contact": {
+          "claws/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "claws/Gather ties": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "claws/ankle bands": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left claws/Right claws": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gather ties/shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/long ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Nape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Cargo case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Thigh straps": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Red locks": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Neck band": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Harness/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "hook_gap_mm": [
+            0.33968,
+            0.34027
+          ],
+          "strap_travel_mm": [
+            0.31937,
+            9.85007
+          ],
+          "upper_ink_drift_mm": [
+            0.00012,
+            0.00036
+          ],
+          "planted_foot_mm": [
+            -9e-05,
+            0.00021
+          ],
+          "wire_crossings": [
+            0,
+            0
+          ],
+          "under_wire_axis_mm": [
+            12.06001,
+            12.06036
+          ],
+          "upper_foot_mm": [
+            -3e-05,
+            83.35771
+          ],
+          "floor_mm": [
+            -28.47062,
+            -28.47026
+          ],
+          "sole_mm": [
+            -9e-05,
+            0.00021
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -28.47045660018921,
+            "sole_mm": 6.656840412233578e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33995183553694674,
+            "under_wire_axis_mm": 12.060200189932798,
+            "upper_ink_drift_mm": 0.00012013700229374392,
+            "strap_travel_mm": 1.6086792223217463,
+            "upper_foot_mm": 9.84503003564896e-05,
+            "planted_foot_mm": 6.656840412233578e-05
+          },
+          {
+            "frame": 1,
+            "floor_mm": -28.470531105995178,
+            "sole_mm": -1.2187442166577966e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.34004331606200466,
+            "under_wire_axis_mm": 12.060274695738768,
+            "upper_ink_drift_mm": 0.0002386512961692656,
+            "strap_travel_mm": 0.6478007854417042,
+            "upper_foot_mm": 5.148284998313102e-05,
+            "planted_foot_mm": -1.2187442166577966e-05
+          },
+          {
+            "frame": 2,
+            "floor_mm": -28.470605611801147,
+            "sole_mm": -5.987753581848665e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.34001043260427355,
+            "under_wire_axis_mm": 12.060349201544737,
+            "upper_ink_drift_mm": 0.00023992720526612725,
+            "strap_travel_mm": 0.3194117760437761,
+            "upper_foot_mm": 1.523447679119272e-05,
+            "planted_foot_mm": -5.987753581848665e-05
+          },
+          {
+            "frame": 3,
+            "floor_mm": -28.470531105995178,
+            "sole_mm": 1.679600813986326e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3399585438229741,
+            "under_wire_axis_mm": 12.060274695738768,
+            "upper_ink_drift_mm": 0.00012036781326982013,
+            "strap_travel_mm": 1.2835212391008501,
+            "upper_foot_mm": 4.575930745431833e-05,
+            "planted_foot_mm": 1.679600813986326e-05
+          },
+          {
+            "frame": 4,
+            "floor_mm": -28.47045660018921,
+            "sole_mm": 7.105427357601002e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33978690927257904,
+            "under_wire_axis_mm": 12.060200189932798,
+            "upper_ink_drift_mm": 0.0002403894931808364,
+            "strap_travel_mm": 2.2351990412283045,
+            "upper_foot_mm": 0.00012518488290425012,
+            "planted_foot_mm": 7.105427357601002e-05
+          },
+          {
+            "frame": 5,
+            "floor_mm": -28.470546007156372,
+            "sole_mm": -1.255703807601094e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.34003281716022893,
+            "under_wire_axis_mm": 12.060289596899961,
+            "upper_ink_drift_mm": 0.00023934808975769594,
+            "strap_travel_mm": 3.1653745351567597,
+            "upper_foot_mm": 1.4128147540759528e-06,
+            "planted_foot_mm": -1.255703807601094e-05
+          },
+          {
+            "frame": 6,
+            "floor_mm": -28.470441699028015,
+            "sole_mm": 9.273384193875245e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.339884270487787,
+            "under_wire_axis_mm": 12.060185288771605,
+            "upper_ink_drift_mm": 0.0001221986075256521,
+            "strap_travel_mm": 4.065057568859835,
+            "upper_foot_mm": 0.00012646225400203548,
+            "planted_foot_mm": 9.273384193875245e-05
+          },
+          {
+            "frame": 7,
+            "floor_mm": -28.47045660018921,
+            "sole_mm": 6.82435938870185e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3398431479086118,
+            "under_wire_axis_mm": 12.060200189932798,
+            "upper_ink_drift_mm": 0.0002403894931808364,
+            "strap_travel_mm": 4.92552854258473,
+            "upper_foot_mm": 0.00011317732173665718,
+            "planted_foot_mm": 6.82435938870185e-05
+          },
+          {
+            "frame": 8,
+            "floor_mm": -28.470516204833984,
+            "sole_mm": 8.46479508709308e-06,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33990692279012646,
+            "under_wire_axis_mm": 12.060259794577574,
+            "upper_ink_drift_mm": 0.0001301187962038292,
+            "strap_travel_mm": 5.738534595008782,
+            "upper_foot_mm": 8.537428186627949e-05,
+            "planted_foot_mm": 8.46479508709308e-06
+          },
+          {
+            "frame": 9,
+            "floor_mm": -28.470441699028015,
+            "sole_mm": 5.688635695833e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3400777306299778,
+            "under_wire_axis_mm": 12.060185288771605,
+            "upper_ink_drift_mm": 0.00023914506801521828,
+            "strap_travel_mm": 6.496296644060564,
+            "upper_foot_mm": 9.664791633667846e-05,
+            "planted_foot_mm": 5.688635695833e-05
+          },
+          {
+            "frame": 10,
+            "floor_mm": -28.47050130367279,
+            "sole_mm": 3.353959243668214e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3398909790129738,
+            "under_wire_axis_mm": 12.06024489341638,
+            "upper_ink_drift_mm": 0.0001251165242772301,
+            "strap_travel_mm": 7.191404610861214,
+            "upper_foot_mm": 8.644364157817108e-05,
+            "planted_foot_mm": 3.353959243668214e-05
+          },
+          {
+            "frame": 11,
+            "floor_mm": -28.470546007156372,
+            "sole_mm": -1.556207962494227e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3399321016337963,
+            "under_wire_axis_mm": 12.060289596899961,
+            "upper_ink_drift_mm": 0.00012888643065099562,
+            "strap_travel_mm": 7.817251825236257,
+            "upper_foot_mm": 0.00018575585158941976,
+            "planted_foot_mm": -1.556207962494227e-05
+          },
+          {
+            "frame": 12,
+            "floor_mm": -28.470516204833984,
+            "sole_mm": 1.1505804309308587e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33992412975247105,
+            "under_wire_axis_mm": 12.060259794577574,
+            "upper_ink_drift_mm": 0.00024131141216608354,
+            "strap_travel_mm": 8.36781564244272,
+            "upper_foot_mm": 0.744860852137208,
+            "planted_foot_mm": 1.1505804309308587e-05
+          },
+          {
+            "frame": 13,
+            "floor_mm": -28.470352292060852,
+            "sole_mm": 0.0001860668987774261,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3398043830477975,
+            "under_wire_axis_mm": 12.060095881804441,
+            "upper_ink_drift_mm": 0.00012753339684474238,
+            "strap_travel_mm": 8.837854164944916,
+            "upper_foot_mm": 6.904609501361847,
+            "planted_foot_mm": 0.0001860668987774261
+          },
+          {
+            "frame": 14,
+            "floor_mm": -28.470396995544434,
+            "sole_mm": 0.0001527488819874634,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3399908678168827,
+            "under_wire_axis_mm": 12.060140585288023,
+            "upper_ink_drift_mm": 0.000238999946897409,
+            "strap_travel_mm": 9.22271583955683,
+            "upper_foot_mm": 18.41507852077484,
+            "planted_foot_mm": 0.0001527488819874634
+          },
+          {
+            "frame": 15,
+            "floor_mm": -28.470396995544434,
+            "sole_mm": 0.00011388427623160169,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3399782782915022,
+            "under_wire_axis_mm": 12.060140585288023,
+            "upper_ink_drift_mm": 0.00013033193114799188,
+            "strap_travel_mm": 9.51877541704101,
+            "upper_foot_mm": 33.523887395858765,
+            "planted_foot_mm": 0.00011388427623160169
+          },
+          {
+            "frame": 16,
+            "floor_mm": -28.470352292060852,
+            "sole_mm": 0.0001565726108765375,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33990400500405127,
+            "under_wire_axis_mm": 12.060095881804441,
+            "upper_ink_drift_mm": 0.00024405627480386492,
+            "strap_travel_mm": 9.723123509029513,
+            "upper_foot_mm": 49.93089661002159,
+            "planted_foot_mm": 0.0001565726108765375
+          },
+          {
+            "frame": 17,
+            "floor_mm": -28.47045660018921,
+            "sole_mm": 8.408601104292757e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3397663479556348,
+            "under_wire_axis_mm": 12.060200189932798,
+            "upper_ink_drift_mm": 0.00024416997444888863,
+            "strap_travel_mm": 9.833949907696612,
+            "upper_foot_mm": 65.13834744691849,
+            "planted_foot_mm": 8.408601104292757e-05
+          },
+          {
+            "frame": 18,
+            "floor_mm": -28.47026288509369,
+            "sole_mm": 0.00021385211823599093,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3400483722466596,
+            "under_wire_axis_mm": 12.060006474837278,
+            "upper_ink_drift_mm": 0.0002403894931808364,
+            "strap_travel_mm": 9.850070374559442,
+            "upper_foot_mm": 76.83105021715164,
+            "planted_foot_mm": 0.00021385211823599093
+          },
+          {
+            "frame": 19,
+            "floor_mm": -28.470277786254883,
+            "sole_mm": 0.00021297078944826353,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3398343495376911,
+            "under_wire_axis_mm": 12.060021375998472,
+            "upper_ink_drift_mm": 0.00012953086682195746,
+            "strap_travel_mm": 9.771367534610015,
+            "upper_foot_mm": 83.2289457321167,
+            "planted_foot_mm": 0.00021297078944826353
+          },
+          {
+            "frame": 20,
+            "floor_mm": -28.470396995544434,
+            "sole_mm": 0.00010749666046194761,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3400114290703221,
+            "under_wire_axis_mm": 12.060140585288023,
+            "upper_ink_drift_mm": 0.000238999946897409,
+            "strap_travel_mm": 9.598582955222595,
+            "upper_foot_mm": 83.35770666599274,
+            "planted_foot_mm": 0.00010749666046194761
+          },
+          {
+            "frame": 21,
+            "floor_mm": -28.470471501350403,
+            "sole_mm": 5.792334434318036e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.34006849507181924,
+            "under_wire_axis_mm": 12.060215091093992,
+            "upper_ink_drift_mm": 0.00024073562653964027,
+            "strap_travel_mm": 9.333331822353419,
+            "upper_foot_mm": 77.19799876213074,
+            "planted_foot_mm": 5.792334434318036e-05
+          },
+          {
+            "frame": 22,
+            "floor_mm": -28.470471501350403,
+            "sole_mm": 4.213704585254163e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33982467753599505,
+            "under_wire_axis_mm": 12.060215091093992,
+            "upper_ink_drift_mm": 0.00024073562653964027,
+            "strap_travel_mm": 8.978326474833764,
+            "upper_foot_mm": 65.68760424852371,
+            "planted_foot_mm": 4.213704585254163e-05
+          },
+          {
+            "frame": 23,
+            "floor_mm": -28.470516204833984,
+            "sole_mm": 2.1823353790750843e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3400248453268411,
+            "under_wire_axis_mm": 12.060259794577574,
+            "upper_ink_drift_mm": 0.0002403894931808364,
+            "strap_travel_mm": 8.536809480754702,
+            "upper_foot_mm": 50.57881772518158,
+            "planted_foot_mm": 2.1823353790750843e-05
+          },
+          {
+            "frame": 24,
+            "floor_mm": -28.47045660018921,
+            "sole_mm": 6.0601507811952615e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.34004331606200466,
+            "under_wire_axis_mm": 12.060200189932798,
+            "upper_ink_drift_mm": 0.00024073562653964027,
+            "strap_travel_mm": 8.013045051034158,
+            "upper_foot_mm": 34.17183831334114,
+            "planted_foot_mm": 6.0601507811952615e-05
+          },
+          {
+            "frame": 25,
+            "floor_mm": -28.47038209438324,
+            "sole_mm": 0.00016385043011268863,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33981923248417245,
+            "under_wire_axis_mm": 12.06012568412683,
+            "upper_ink_drift_mm": 0.0002403894931808364,
+            "strap_travel_mm": 7.412111295907418,
+            "upper_foot_mm": 18.964208662509918,
+            "planted_foot_mm": 0.00016385043011268863
+          },
+          {
+            "frame": 26,
+            "floor_mm": -28.470516204833984,
+            "sole_mm": -6.414879294425191e-06,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.34005002425837105,
+            "under_wire_axis_mm": 12.060259794577574,
+            "upper_ink_drift_mm": 0.0002425733297482089,
+            "strap_travel_mm": 6.739847234754156,
+            "upper_foot_mm": 7.2715855203568935,
+            "planted_foot_mm": -6.414879294425191e-06
+          },
+          {
+            "frame": 27,
+            "floor_mm": -28.470516204833984,
+            "sole_mm": 2.2170475233451725e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33998707695799546,
+            "under_wire_axis_mm": 12.060259794577574,
+            "upper_ink_drift_mm": 0.00024050492631746788,
+            "strap_travel_mm": 6.002573443256221,
+            "upper_foot_mm": 0.8735887240618467,
+            "planted_foot_mm": 2.2170475233451725e-05
+          },
+          {
+            "frame": 28,
+            "floor_mm": -28.470396995544434,
+            "sole_mm": 7.418137215609022e-06,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33981923248417245,
+            "under_wire_axis_mm": 12.060140585288023,
+            "upper_ink_drift_mm": 0.0002396455136991358,
+            "strap_travel_mm": 5.207497458233315,
+            "upper_foot_mm": 0.00011176449277172651,
+            "planted_foot_mm": 7.418137215609022e-06
+          },
+          {
+            "frame": 29,
+            "floor_mm": -28.470441699028015,
+            "sole_mm": 8.963387188032357e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3396828395881707,
+            "under_wire_axis_mm": 12.060185288771605,
+            "upper_ink_drift_mm": 0.00012310379476739692,
+            "strap_travel_mm": 4.362217243312649,
+            "upper_foot_mm": 0.0001505304112470185,
+            "planted_foot_mm": 8.963387188032357e-05
+          },
+          {
+            "frame": 30,
+            "floor_mm": -28.47050130367279,
+            "sole_mm": -1.0715410780903767e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3398590915722165,
+            "under_wire_axis_mm": 12.06024489341638,
+            "upper_ink_drift_mm": 0.0002388837865275353,
+            "strap_travel_mm": 3.474910353070333,
+            "upper_foot_mm": 7.02766840277036e-05,
+            "planted_foot_mm": -1.0715410780903767e-05
+          },
+          {
+            "frame": 31,
+            "floor_mm": -28.47050130367279,
+            "sole_mm": 2.058472148291912e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3397273167432685,
+            "under_wire_axis_mm": 12.06024489341638,
+            "upper_ink_drift_mm": 0.00012313285516251052,
+            "strap_travel_mm": 2.5541166713000942,
+            "upper_foot_mm": 2.1792104121232114e-05,
+            "planted_foot_mm": 2.058472148291912e-05
+          },
+          {
+            "frame": 32,
+            "floor_mm": -28.470441699028015,
+            "sole_mm": 0.00010533031513659807,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33974940769234546,
+            "under_wire_axis_mm": 12.060185288771605,
+            "upper_ink_drift_mm": 0.0002388837865275353,
+            "strap_travel_mm": 1.6087046636511182,
+            "upper_foot_mm": 0.000131036728134859,
+            "planted_foot_mm": 0.00010533031513659807
+          },
+          {
+            "frame": 33,
+            "floor_mm": -28.470441699028015,
+            "sole_mm": 7.330794460358447e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3397331972220183,
+            "under_wire_axis_mm": 12.060185288771605,
+            "upper_ink_drift_mm": 0.0002386512961692656,
+            "strap_travel_mm": 0.6478018932630678,
+            "upper_foot_mm": 0.0001985290225547942,
+            "planted_foot_mm": 7.330794460358447e-05
+          },
+          {
+            "frame": 34,
+            "floor_mm": -28.470531105995178,
+            "sole_mm": -1.128505289216264e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3398313863501798,
+            "under_wire_axis_mm": 12.060274695738768,
+            "upper_ink_drift_mm": 0.0003601028315304092,
+            "strap_travel_mm": 0.31937195577207084,
+            "upper_foot_mm": 6.918760675489466e-05,
+            "planted_foot_mm": -1.128505289216264e-05
+          },
+          {
+            "frame": 35,
+            "floor_mm": -28.470546007156372,
+            "sole_mm": -1.446981912067713e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3398141795179187,
+            "under_wire_axis_mm": 12.060289596899961,
+            "upper_ink_drift_mm": 0.00023992720526612725,
+            "strap_travel_mm": 1.2835032970821716,
+            "upper_foot_mm": -1.3695554912374064e-05,
+            "planted_foot_mm": -1.446981912067713e-05
+          },
+          {
+            "frame": 36,
+            "floor_mm": -28.470605611801147,
+            "sole_mm": -7.403382085158228e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3398208887074837,
+            "under_wire_axis_mm": 12.060349201544737,
+            "upper_ink_drift_mm": 0.0001228781230931777,
+            "strap_travel_mm": 2.2351940154645797,
+            "upper_foot_mm": -3.488740674129076e-05,
+            "planted_foot_mm": -7.403382085158228e-05
+          },
+          {
+            "frame": 37,
+            "floor_mm": -28.470516204833984,
+            "sole_mm": -6.3670881900179666e-06,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33994930862329964,
+            "under_wire_axis_mm": 12.060259794577574,
+            "upper_ink_drift_mm": 0.00023992720526612725,
+            "strap_travel_mm": 3.165367971544491,
+            "upper_foot_mm": 0.8737672469578683,
+            "planted_foot_mm": -6.3670881900179666e-06
+          },
+          {
+            "frame": 38,
+            "floor_mm": -28.470516204833984,
+            "sole_mm": 1.8573487636786012e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3398234144209207,
+            "under_wire_axis_mm": 12.060259794577574,
+            "upper_ink_drift_mm": 0.000238999946897409,
+            "strap_travel_mm": 4.065036929248013,
+            "upper_foot_mm": 7.271543610841036,
+            "planted_foot_mm": 1.8573487636786012e-05
+          },
+          {
+            "frame": 39,
+            "floor_mm": -28.470486402511597,
+            "sole_mm": 4.1175653109348787e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3398578282741496,
+            "under_wire_axis_mm": 12.060229992255186,
+            "upper_ink_drift_mm": 0.00023919040030789926,
+            "strap_travel_mm": 4.9255655473137345,
+            "upper_foot_mm": 18.964223563671112,
+            "planted_foot_mm": 4.1175653109348787e-05
+          },
+          {
+            "frame": 40,
+            "floor_mm": -28.470605611801147,
+            "sole_mm": -5.851406115198188e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3397579420042103,
+            "under_wire_axis_mm": 12.060349201544737,
+            "upper_ink_drift_mm": 0.0002403894931808364,
+            "strap_travel_mm": 5.738546352919965,
+            "upper_foot_mm": 34.17164832353592,
+            "planted_foot_mm": -5.851406115198188e-05
+          },
+          {
+            "frame": 41,
+            "floor_mm": -28.470322489738464,
+            "sole_mm": 0.0001889979728275648,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33997157054362415,
+            "under_wire_axis_mm": 12.060066079482054,
+            "upper_ink_drift_mm": 0.00012867090135194764,
+            "strap_travel_mm": 6.496300634117123,
+            "upper_foot_mm": 50.57879909873009,
+            "planted_foot_mm": 0.0001889979728275648
+          },
+          {
+            "frame": 42,
+            "floor_mm": -28.470471501350403,
+            "sole_mm": 5.477993170188711e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3400592596146182,
+            "under_wire_axis_mm": 12.060215091093992,
+            "upper_ink_drift_mm": 0.0002386512961692656,
+            "strap_travel_mm": 7.191420593434914,
+            "upper_foot_mm": 65.68760424852371,
+            "planted_foot_mm": 5.477993170188711e-05
+          },
+          {
+            "frame": 43,
+            "floor_mm": -28.470471501350403,
+            "sole_mm": 7.744574759271927e-06,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.34003869834035516,
+            "under_wire_axis_mm": 12.060215091093992,
+            "upper_ink_drift_mm": 0.00012605580922729246,
+            "strap_travel_mm": 7.817293436483528,
+            "upper_foot_mm": 77.19806581735611,
+            "planted_foot_mm": 7.744574759271927e-06
+          },
+          {
+            "frame": 44,
+            "floor_mm": -28.470516204833984,
+            "sole_mm": 1.017880890685774e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3398794844631896,
+            "under_wire_axis_mm": 12.060259794577574,
+            "upper_ink_drift_mm": 0.0002388837865275353,
+            "strap_travel_mm": 8.367817802661904,
+            "upper_foot_mm": 83.35765451192856,
+            "planted_foot_mm": 1.017880890685774e-05
+          },
+          {
+            "frame": 45,
+            "floor_mm": -28.470560908317566,
+            "sole_mm": -3.4218018640785886e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33987250901125476,
+            "under_wire_axis_mm": 12.060304498061155,
+            "upper_ink_drift_mm": 0.00013348812510944095,
+            "strap_travel_mm": 8.837761829353052,
+            "upper_foot_mm": 83.22881907224655,
+            "planted_foot_mm": -3.4218018640785886e-05
+          },
+          {
+            "frame": 46,
+            "floor_mm": -28.47042679786682,
+            "sole_mm": 5.745609144014452e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.34006514110360153,
+            "under_wire_axis_mm": 12.06017038761041,
+            "upper_ink_drift_mm": 0.00024168493722839048,
+            "strap_travel_mm": 9.22273183976652,
+            "upper_foot_mm": 76.83104276657104,
+            "planted_foot_mm": 5.745609144014452e-05
+          },
+          {
+            "frame": 47,
+            "floor_mm": -28.470396995544434,
+            "sole_mm": 0.00011564121393803362,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33998625002774896,
+            "under_wire_axis_mm": 12.060140585288023,
+            "upper_ink_drift_mm": 0.0002457562461863554,
+            "strap_travel_mm": 9.518654847329458,
+            "upper_foot_mm": 65.13848900794983,
+            "planted_foot_mm": 0.00011564121393803362
+          },
+          {
+            "frame": 48,
+            "floor_mm": -28.470471501350403,
+            "sole_mm": 6.603533364568648e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.34005128783357735,
+            "under_wire_axis_mm": 12.060215091093992,
+            "upper_ink_drift_mm": 0.00014336318824361157,
+            "strap_travel_mm": 9.723088685973472,
+            "upper_foot_mm": 49.930959939956665,
+            "planted_foot_mm": 6.603533364568648e-05
+          },
+          {
+            "frame": 49,
+            "floor_mm": -28.470396995544434,
+            "sole_mm": 0.0001283826378539743,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.34000345734605875,
+            "under_wire_axis_mm": 12.060140585288023,
+            "upper_ink_drift_mm": 0.00012818463544611076,
+            "strap_travel_mm": 9.833973546292823,
+            "upper_foot_mm": 33.52397680282593,
+            "planted_foot_mm": 0.0001283826378539743
+          },
+          {
+            "frame": 50,
+            "floor_mm": -28.470441699028015,
+            "sole_mm": 5.761437193996244e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3401360604781377,
+            "under_wire_axis_mm": 12.060185288771605,
+            "upper_ink_drift_mm": 0.0002384185791015625,
+            "strap_travel_mm": 9.850063553361737,
+            "upper_foot_mm": 18.414907157421112,
+            "planted_foot_mm": 5.761437193996244e-05
+          },
+          {
+            "frame": 51,
+            "floor_mm": -28.470322489738464,
+            "sole_mm": 5.7517112850291596e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3401306170917537,
+            "under_wire_axis_mm": 12.060066079482054,
+            "upper_ink_drift_mm": 0.00014466410755327046,
+            "strap_travel_mm": 9.771314852600453,
+            "upper_foot_mm": 6.90452428534627,
+            "planted_foot_mm": 5.7517112850291596e-05
+          },
+          {
+            "frame": 52,
+            "floor_mm": -28.470471501350403,
+            "sole_mm": -2.453867864460335e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3402732814780582,
+            "under_wire_axis_mm": 12.060215091093992,
+            "upper_ink_drift_mm": 0.0002425733297482089,
+            "strap_travel_mm": 9.598602225598249,
+            "upper_foot_mm": 0.7448419346474111,
+            "planted_foot_mm": -2.453867864460335e-05
+          },
+          {
+            "frame": 53,
+            "floor_mm": -28.47038209438324,
+            "sole_mm": 0.00013037565338436252,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33994622136826125,
+            "under_wire_axis_mm": 12.06012568412683,
+            "upper_ink_drift_mm": 0.0002573418027038953,
+            "strap_travel_mm": 9.333376090047418,
+            "upper_foot_mm": 0.00013844524460182583,
+            "planted_foot_mm": 0.00013037565338436252
+          },
+          {
+            "frame": 54,
+            "floor_mm": -28.47042679786682,
+            "sole_mm": 0.00011351544060289598,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33994848149234563,
+            "under_wire_axis_mm": 12.06017038761041,
+            "upper_ink_drift_mm": 0.00024416997444888863,
+            "strap_travel_mm": 8.978329738508023,
+            "upper_foot_mm": 0.0001195061400949271,
+            "planted_foot_mm": 0.00011351544060289598
+          },
+          {
+            "frame": 55,
+            "floor_mm": -28.47042679786682,
+            "sole_mm": 9.053633220901247e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.339839624835421,
+            "under_wire_axis_mm": 12.06017038761041,
+            "upper_ink_drift_mm": 0.00013328003749250113,
+            "strap_travel_mm": 8.536799569384618,
+            "upper_foot_mm": 0.00020965191538380168,
+            "planted_foot_mm": 9.053633220901247e-05
+          },
+          {
+            "frame": 56,
+            "floor_mm": -28.47045660018921,
+            "sole_mm": 8.769873716119037e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3399165945322316,
+            "under_wire_axis_mm": 12.060200189932798,
+            "upper_ink_drift_mm": 0.0002414264045062609,
+            "strap_travel_mm": 8.013055989758637,
+            "upper_foot_mm": 0.00017842621957697702,
+            "planted_foot_mm": 8.769873716119037e-05
+          },
+          {
+            "frame": 57,
+            "floor_mm": -28.470531105995178,
+            "sole_mm": -1.4525369351758854e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.34003281716022893,
+            "under_wire_axis_mm": 12.060274695738768,
+            "upper_ink_drift_mm": 0.00024586915969848633,
+            "strap_travel_mm": 7.412109409335258,
+            "upper_foot_mm": 7.980693794706895e-05,
+            "planted_foot_mm": -1.4525369351758854e-05
+          },
+          {
+            "frame": 58,
+            "floor_mm": -28.470486402511597,
+            "sole_mm": 3.928751368675876e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.339841884529804,
+            "under_wire_axis_mm": 12.060229992255186,
+            "upper_ink_drift_mm": 0.00024202921794028262,
+            "strap_travel_mm": 6.739875960668157,
+            "upper_foot_mm": 8.214563251840445e-05,
+            "planted_foot_mm": 3.928751368675876e-05
+          },
+          {
+            "frame": 59,
+            "floor_mm": -28.47062051296234,
+            "sole_mm": -8.41745730895127e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3397835549165673,
+            "under_wire_axis_mm": 12.06036410270593,
+            "upper_ink_drift_mm": 0.0002388837865275353,
+            "strap_travel_mm": 6.002615702219496,
+            "upper_foot_mm": 9.958577606994368e-05,
+            "planted_foot_mm": -8.41745730895127e-05
+          },
+          {
+            "frame": 60,
+            "floor_mm": -28.470531105995178,
+            "sole_mm": 9.018080504574755e-06,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.34000763825585767,
+            "under_wire_axis_mm": 12.060274695738768,
+            "upper_ink_drift_mm": 0.0001228781230931777,
+            "strap_travel_mm": 5.207506758391407,
+            "upper_foot_mm": 5.603656916264299e-05,
+            "planted_foot_mm": 9.018080504574755e-06
+          },
+          {
+            "frame": 61,
+            "floor_mm": -28.47057580947876,
+            "sole_mm": -2.824840805715212e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33985530219472415,
+            "under_wire_axis_mm": 12.06031939922235,
+            "upper_ink_drift_mm": 0.0001251165242772301,
+            "strap_travel_mm": 4.362171954316755,
+            "upper_foot_mm": 4.015528531908785e-05,
+            "planted_foot_mm": -2.824840805715212e-05
+          },
+          {
+            "frame": 62,
+            "floor_mm": -28.47062051296234,
+            "sole_mm": -9.441852455438493e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33997993312044616,
+            "under_wire_axis_mm": 12.06036410270593,
+            "upper_ink_drift_mm": 0.0001257802770743827,
+            "strap_travel_mm": 3.4748896680457544,
+            "upper_foot_mm": 2.1823353790750843e-05,
+            "planted_foot_mm": -9.441852455438493e-05
+          },
+          {
+            "frame": 63,
+            "floor_mm": -28.47050130367279,
+            "sole_mm": 1.52669912267811e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3399140670830164,
+            "under_wire_axis_mm": 12.06024489341638,
+            "upper_ink_drift_mm": 0.0001273155770498146,
+            "strap_travel_mm": 2.554099932289709,
+            "upper_foot_mm": 6.654656203863851e-05,
+            "planted_foot_mm": 1.52669912267811e-05
+          },
+          {
+            "frame": 64,
+            "floor_mm": -28.470605611801147,
+            "sole_mm": -6.546247277583461e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33997196118234696,
+            "under_wire_axis_mm": 12.060349201544737,
+            "upper_ink_drift_mm": 0.00012036781326982013,
+            "strap_travel_mm": 1.6086884801163763,
+            "upper_foot_mm": -7.937401846902503e-06,
+            "planted_foot_mm": -6.546247277583461e-05
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "claws/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "claws/Gather ties": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "claws/ankle bands": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left claws/Right claws": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gather ties/shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/long ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Nape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Cargo case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Thigh straps": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Red locks": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Neck band": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Harness/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -3e-05,
+            0.00035
+          ],
+          "sole_mm": [
+            -3e-05,
+            0.00035
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "claws/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "claws/Gather ties": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "claws/ankle bands": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left claws/Right claws": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gather ties/shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/long ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Nape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Cargo case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Thigh straps": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Red locks": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Neck band": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Harness/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00029,
+            3.0066
+          ],
+          "sole_mm": [
+            -0.00029,
+            3.0066
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "claws/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "claws/Gather ties": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "claws/ankle bands": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left claws/Right claws": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gather ties/shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/long ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Nape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Cargo case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Thigh straps": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Red locks": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Neck band": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Harness/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            2e-05,
+            0.00033
+          ],
+          "sole_mm": [
+            2e-05,
+            0.00033
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "claws/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "claws/Gather ties": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "claws/ankle bands": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left claws/Right claws": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gather ties/shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/long ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Nape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Cargo case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Thigh straps": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Red locks": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Neck band": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Harness/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00022,
+            0.00028
+          ],
+          "sole_mm": [
+            -0.00022,
+            0.00028
+          ]
+        }
+      }
+    },
+    "scope": "named clearance and cable radius and sole support contacts in sampled exported skeletal clips, not a live solver"
+  },
+  "40m": {
+    "sha256": "8fa4540f274575045ccfa399a6d9a17ca827f56216534cc87a9672b158099d36",
+    "triangles_by_section": {
+      "ankle bands": 80,
+      "Thigh straps": 78,
+      "Left shoe": 110,
+      "Nape": 50,
+      "Reed tattoos": 150,
+      "Left claws": 220,
+      "shoe": 220,
+      "claws": 440,
+      "Gather ties": 80,
+      "leg": 620,
+      "long ear": 200,
+      "Neck band": 60,
+      "Harness": 201,
+      "Right shoe": 110,
+      "Cargo case": 72,
+      "Shoulder shell": 170,
+      "Right claws": 220,
+      "hand": 200,
+      "Red locks": 180
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_V109_cable_step": {
+        "frames": 65,
+        "contact": {
+          "claws/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "claws/Gather ties": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "claws/ankle bands": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left claws/Right claws": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gather ties/shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/long ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Nape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Cargo case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Thigh straps": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Red locks": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Neck band": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Harness/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "hook_gap_mm": [
+            0.33944,
+            0.33993
+          ],
+          "strap_travel_mm": [
+            0.39414,
+            12.15637
+          ],
+          "upper_ink_drift_mm": [
+            0.00012,
+            0.00036
+          ],
+          "planted_foot_mm": [
+            -0.00018,
+            0.00014
+          ],
+          "wire_crossings": [
+            0,
+            0
+          ],
+          "under_wire_axis_mm": [
+            12.06013,
+            12.06048
+          ],
+          "upper_foot_mm": [
+            -0.00012,
+            83.35763
+          ],
+          "floor_mm": [
+            -28.47074,
+            -28.47038
+          ],
+          "sole_mm": [
+            -0.00018,
+            0.00014
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -28.470560908317566,
+            "sole_mm": -2.2604140781368187e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33976090276554083,
+            "under_wire_axis_mm": 12.060304498061155,
+            "upper_ink_drift_mm": 0.00012013790476182584,
+            "strap_travel_mm": 1.985355243061414,
+            "upper_foot_mm": -2.282916966578341e-06,
+            "planted_foot_mm": -2.2604140781368187e-05
+          },
+          {
+            "frame": 1,
+            "floor_mm": -28.470709919929504,
+            "sole_mm": -0.00017376764560594893,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33981796898425315,
+            "under_wire_axis_mm": 12.060453509673094,
+            "upper_ink_drift_mm": 0.000238999946897409,
+            "strap_travel_mm": 0.7993706710582779,
+            "upper_foot_mm": -9.37838535719493e-05,
+            "planted_foot_mm": -0.00017376764560594893
+          },
+          {
+            "frame": 2,
+            "floor_mm": -28.470605611801147,
+            "sole_mm": -0.00014549479487868666,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3397839914125699,
+            "under_wire_axis_mm": 12.060349201544737,
+            "upper_ink_drift_mm": 0.000238999946897409,
+            "strap_travel_mm": 0.3941418421603238,
+            "upper_foot_mm": 6.1694720443483675e-06,
+            "planted_foot_mm": -0.00014549479487868666
+          },
+          {
+            "frame": 3,
+            "floor_mm": -28.470590710639954,
+            "sole_mm": -3.078248766996694e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3397197802016416,
+            "under_wire_axis_mm": 12.060334300383543,
+            "upper_ink_drift_mm": 0.00012036781326982013,
+            "strap_travel_mm": 1.583969443714618,
+            "upper_foot_mm": -1.2617064726327953e-05,
+            "planted_foot_mm": -3.078248766996694e-05
+          },
+          {
+            "frame": 4,
+            "floor_mm": -28.470560908317566,
+            "sole_mm": 2.209745275649766e-06,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3395619982297128,
+            "under_wire_axis_mm": 12.060304498061155,
+            "upper_ink_drift_mm": 0.0002394929999179457,
+            "strap_travel_mm": 2.7587328792855224,
+            "upper_foot_mm": 3.423886596465309e-05,
+            "planted_foot_mm": 2.209745275649766e-06
+          },
+          {
+            "frame": 5,
+            "floor_mm": -28.470709919929504,
+            "sole_mm": -0.00017257552542560006,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33977810993091395,
+            "under_wire_axis_mm": 12.060453509673094,
+            "upper_ink_drift_mm": 0.00023960886494645478,
+            "strap_travel_mm": 3.90659923036147,
+            "upper_foot_mm": -2.843799506990763e-05,
+            "planted_foot_mm": -0.00017257552542560006
+          },
+          {
+            "frame": 6,
+            "floor_mm": -28.470590710639954,
+            "sole_mm": -6.495612581147725e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33961906448977397,
+            "under_wire_axis_mm": 12.060334300383543,
+            "upper_ink_drift_mm": 0.00023995612435322874,
+            "strap_travel_mm": 5.016877865721872,
+            "upper_foot_mm": -1.7698042142910708e-05,
+            "planted_foot_mm": -6.495612581147725e-05
+          },
+          {
+            "frame": 7,
+            "floor_mm": -28.470635414123535,
+            "sole_mm": -9.126758016009262e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33966227826278533,
+            "under_wire_axis_mm": 12.060379003867125,
+            "upper_ink_drift_mm": 0.00024027400458748784,
+            "strap_travel_mm": 6.0788730767312575,
+            "upper_foot_mm": -8.230458092839399e-05,
+            "planted_foot_mm": -9.126758016009262e-05
+          },
+          {
+            "frame": 8,
+            "floor_mm": -28.470680117607117,
+            "sole_mm": -0.0001841384857925732,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3397147273644652,
+            "under_wire_axis_mm": 12.060423707350706,
+            "upper_ink_drift_mm": 0.0001273155770498146,
+            "strap_travel_mm": 7.082206872616289,
+            "upper_foot_mm": -7.583933836485812e-05,
+            "planted_foot_mm": -0.0001841384857925732
+          },
+          {
+            "frame": 9,
+            "floor_mm": -28.470605611801147,
+            "sole_mm": -9.824685776038677e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33987250901125476,
+            "under_wire_axis_mm": 12.060349201544737,
+            "upper_ink_drift_mm": 0.00023957990394254814,
+            "strap_travel_mm": 8.017344238153362,
+            "upper_foot_mm": -5.8518068613011565e-05,
+            "planted_foot_mm": -9.824685776038677e-05
+          },
+          {
+            "frame": 10,
+            "floor_mm": -28.470531105995178,
+            "sole_mm": -4.3280095951558906e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3395926223877313,
+            "under_wire_axis_mm": 12.060274695738768,
+            "upper_ink_drift_mm": 0.00012164370616715919,
+            "strap_travel_mm": 8.875182790845612,
+            "upper_foot_mm": 3.383611613116955e-05,
+            "planted_foot_mm": -4.3280095951558906e-05
+          },
+          {
+            "frame": 11,
+            "floor_mm": -28.470531105995178,
+            "sole_mm": 1.651727643547929e-07,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3396455068814877,
+            "under_wire_axis_mm": 12.060274695738768,
+            "upper_ink_drift_mm": 0.00012737006692050963,
+            "strap_travel_mm": 9.647697263672853,
+            "upper_foot_mm": 8.901196224542218e-06,
+            "planted_foot_mm": 1.651727643547929e-07
+          },
+          {
+            "frame": 12,
+            "floor_mm": -28.470590710639954,
+            "sole_mm": -5.229547639373777e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3397403414829546,
+            "under_wire_axis_mm": 12.060334300383543,
+            "upper_ink_drift_mm": 0.00023957990394254814,
+            "strap_travel_mm": 10.327129351316882,
+            "upper_foot_mm": 0.744799617677927,
+            "planted_foot_mm": -5.229547639373777e-05
+          },
+          {
+            "frame": 13,
+            "floor_mm": -28.470471501350403,
+            "sole_mm": 4.9048914263494225e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33965138830365293,
+            "under_wire_axis_mm": 12.060215091093992,
+            "upper_ink_drift_mm": 0.0001257802770743827,
+            "strap_travel_mm": 10.907171447355697,
+            "upper_foot_mm": 6.9044893607497215,
+            "planted_foot_mm": 4.9048914263494225e-05
+          },
+          {
+            "frame": 14,
+            "floor_mm": -28.47057580947876,
+            "sole_mm": -1.002861438337277e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3397953171448906,
+            "under_wire_axis_mm": 12.06031939922235,
+            "upper_ink_drift_mm": 0.000238999946897409,
+            "strap_travel_mm": 11.382150869666674,
+            "upper_foot_mm": 18.41500587761402,
+            "planted_foot_mm": -1.002861438337277e-05
+          },
+          {
+            "frame": 15,
+            "floor_mm": -28.470546007156372,
+            "sole_mm": -5.467015284921217e-06,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33973363334815,
+            "under_wire_axis_mm": 12.060289596899961,
+            "upper_ink_drift_mm": 0.00013333208984265686,
+            "strap_travel_mm": 11.747431456780735,
+            "upper_foot_mm": 33.52373465895653,
+            "planted_foot_mm": -5.467015284921217e-06
+          },
+          {
+            "frame": 16,
+            "floor_mm": -28.470396995544434,
+            "sole_mm": 0.00013555036559864675,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3396367088176998,
+            "under_wire_axis_mm": 12.060140585288023,
+            "upper_ink_drift_mm": 0.0002425733297482089,
+            "strap_travel_mm": 11.999672031740756,
+            "upper_foot_mm": 49.93081837892532,
+            "planted_foot_mm": 0.00013555036559864675
+          },
+          {
+            "frame": 17,
+            "floor_mm": -28.470605611801147,
+            "sole_mm": -6.463865531713964e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3395183490207294,
+            "under_wire_axis_mm": 12.060349201544737,
+            "upper_ink_drift_mm": 0.0002430305843099965,
+            "strap_travel_mm": 12.136519451553088,
+            "upper_foot_mm": 65.1383027434349,
+            "planted_foot_mm": -6.463865531713964e-05
+          },
+          {
+            "frame": 18,
+            "floor_mm": -28.470516204833984,
+            "sole_mm": 3.2834279295457236e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3398515569325092,
+            "under_wire_axis_mm": 12.060259794577574,
+            "upper_ink_drift_mm": 0.00024076444852436373,
+            "strap_travel_mm": 12.156374998085486,
+            "upper_foot_mm": 76.83096081018448,
+            "planted_foot_mm": 3.2834279295457236e-05
+          },
+          {
+            "frame": 19,
+            "floor_mm": -28.47045660018921,
+            "sole_mm": 0.00010905932157356801,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33970636423103284,
+            "under_wire_axis_mm": 12.060200189932798,
+            "upper_ink_drift_mm": 0.00012818463544611076,
+            "strap_travel_mm": 12.059226173702957,
+            "upper_foot_mm": 83.22888612747192,
+            "planted_foot_mm": 0.00010905932157356801
+          },
+          {
+            "frame": 20,
+            "floor_mm": -28.470590710639954,
+            "sole_mm": -6.141286235106236e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33977810993091395,
+            "under_wire_axis_mm": 12.060334300383543,
+            "upper_ink_drift_mm": 0.0001301187962038292,
+            "strap_travel_mm": 11.845995568419667,
+            "upper_foot_mm": 83.35752040147781,
+            "planted_foot_mm": -6.141286235106236e-05
+          },
+          {
+            "frame": 21,
+            "floor_mm": -28.470546007156372,
+            "sole_mm": -2.1317589471436804e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3398171421914765,
+            "under_wire_axis_mm": 12.060289596899961,
+            "upper_ink_drift_mm": 0.00023844768115587918,
+            "strap_travel_mm": 11.51863852255778,
+            "upper_foot_mm": 77.19793915748596,
+            "planted_foot_mm": -2.1317589471436804e-05
+          },
+          {
+            "frame": 22,
+            "floor_mm": -28.470739722251892,
+            "sole_mm": -0.00018120168476798426,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33970675540619805,
+            "under_wire_axis_mm": 12.060483311995482,
+            "upper_ink_drift_mm": 0.0002403894931808364,
+            "strap_travel_mm": 11.080610678506492,
+            "upper_foot_mm": 65.68759679794312,
+            "planted_foot_mm": -0.00018120168476798426
+          },
+          {
+            "frame": 23,
+            "floor_mm": -28.470590710639954,
+            "sole_mm": -5.6451327168360876e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33972775200788796,
+            "under_wire_axis_mm": 12.060334300383543,
+            "upper_ink_drift_mm": 0.00012489448945403258,
+            "strap_travel_mm": 10.535673319220823,
+            "upper_foot_mm": 50.57882145047188,
+            "planted_foot_mm": -5.6451327168360876e-05
+          },
+          {
+            "frame": 24,
+            "floor_mm": -28.470680117607117,
+            "sole_mm": -0.00013427420242351218,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3398762986632359,
+            "under_wire_axis_mm": 12.060423707350706,
+            "upper_ink_drift_mm": 0.00023914506801521828,
+            "strap_travel_mm": 9.889192673850896,
+            "upper_foot_mm": 34.17174518108368,
+            "planted_foot_mm": -0.00013427420242351218
+          },
+          {
+            "frame": 25,
+            "floor_mm": -28.47062051296234,
+            "sole_mm": -7.253389355810214e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3396933378343875,
+            "under_wire_axis_mm": 12.06036410270593,
+            "upper_ink_drift_mm": 0.00024073562653964027,
+            "strap_travel_mm": 9.147620181197967,
+            "upper_foot_mm": 18.964160233736038,
+            "planted_foot_mm": -7.253389355810214e-05
+          },
+          {
+            "frame": 26,
+            "floor_mm": -28.470531105995178,
+            "sole_mm": 1.3967564882477745e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.339804552668084,
+            "under_wire_axis_mm": 12.060274695738768,
+            "upper_ink_drift_mm": 0.0002430305843099965,
+            "strap_travel_mm": 8.317834218739552,
+            "upper_foot_mm": 7.271486800163984,
+            "planted_foot_mm": 1.3967564882477745e-05
+          },
+          {
+            "frame": 27,
+            "floor_mm": -28.470665216445923,
+            "sole_mm": -9.672037037944392e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3397424323022327,
+            "under_wire_axis_mm": 12.060408806189512,
+            "upper_ink_drift_mm": 0.00023992720526612725,
+            "strap_travel_mm": 7.408034542890073,
+            "upper_foot_mm": 0.8736351155675948,
+            "planted_foot_mm": -9.672037037944392e-05
+          },
+          {
+            "frame": 28,
+            "floor_mm": -28.470531105995178,
+            "sole_mm": -4.847034063004685e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3396589238553044,
+            "under_wire_axis_mm": 12.060274695738768,
+            "upper_ink_drift_mm": 0.0002388837865275353,
+            "strap_travel_mm": 6.426926552541317,
+            "upper_foot_mm": 5.2506706538224535e-05,
+            "planted_foot_mm": -4.847034063004685e-05
+          },
+          {
+            "frame": 29,
+            "floor_mm": -28.47050130367279,
+            "sole_mm": 2.8636719662245014e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33943610376755556,
+            "under_wire_axis_mm": 12.06024489341638,
+            "upper_ink_drift_mm": 0.00012310379476739692,
+            "strap_travel_mm": 5.383514661038081,
+            "upper_foot_mm": 3.682887950162694e-05,
+            "planted_foot_mm": 2.8636719662245014e-05
+          },
+          {
+            "frame": 30,
+            "floor_mm": -28.470560908317566,
+            "sole_mm": -5.156255156180123e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3396694223153571,
+            "under_wire_axis_mm": 12.060304498061155,
+            "upper_ink_drift_mm": 0.00023894913368392997,
+            "strap_travel_mm": 4.288565774508296,
+            "upper_foot_mm": -1.909359070850769e-05,
+            "planted_foot_mm": -5.156255156180123e-05
+          },
+          {
+            "frame": 31,
+            "floor_mm": -28.470680117607117,
+            "sole_mm": -0.00012463554810437927,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.339523795058555,
+            "under_wire_axis_mm": 12.060423707350706,
+            "upper_ink_drift_mm": 0.00012151529215499825,
+            "strap_travel_mm": 3.152227997210912,
+            "upper_foot_mm": -0.00011815785683211288,
+            "planted_foot_mm": -0.00012463554810437927
+          },
+          {
+            "frame": 32,
+            "floor_mm": -28.47050130367279,
+            "sole_mm": 1.4502717249342822e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3395355559845554,
+            "under_wire_axis_mm": 12.06024489341638,
+            "upper_ink_drift_mm": 0.00023868036984862906,
+            "strap_travel_mm": 1.9852892753700608,
+            "upper_foot_mm": 1.9814436313936312e-05,
+            "planted_foot_mm": 1.4502717249342822e-05
+          },
+          {
+            "frame": 33,
+            "floor_mm": -28.470531105995178,
+            "sole_mm": -6.729882784384245e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3396131837058274,
+            "under_wire_axis_mm": 12.060274695738768,
+            "upper_ink_drift_mm": 0.00012377834115800374,
+            "strap_travel_mm": 0.7994830172656893,
+            "upper_foot_mm": 2.0694898239526083e-05,
+            "planted_foot_mm": -6.729882784384245e-05
+          },
+          {
+            "frame": 34,
+            "floor_mm": -28.470560908317566,
+            "sole_mm": -8.655041483507375e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33951961225160354,
+            "under_wire_axis_mm": 12.060304498061155,
+            "upper_ink_drift_mm": 0.0003591767189858541,
+            "strap_travel_mm": 0.39426701466844755,
+            "upper_foot_mm": 4.149285359744681e-06,
+            "planted_foot_mm": -8.655041483507375e-05
+          },
+          {
+            "frame": 35,
+            "floor_mm": -28.470590710639954,
+            "sole_mm": -0.00012179691566416295,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3395569457691483,
+            "under_wire_axis_mm": 12.060334300383543,
+            "upper_ink_drift_mm": 0.0002388837865275353,
+            "strap_travel_mm": 1.5841059687393735,
+            "upper_foot_mm": -5.274014824863116e-05,
+            "planted_foot_mm": -0.00012179691566416295
+          },
+          {
+            "frame": 36,
+            "floor_mm": -28.47062051296234,
+            "sole_mm": -0.0001490970760187338,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3395342928344224,
+            "under_wire_axis_mm": 12.06036410270593,
+            "upper_ink_drift_mm": 0.00023914506801521828,
+            "strap_travel_mm": 2.75860829923897,
+            "upper_foot_mm": -6.976627275889768e-05,
+            "planted_foot_mm": -0.0001490970760187338
+          },
+          {
+            "frame": 37,
+            "floor_mm": -28.47062051296234,
+            "sole_mm": -0.00015105237594070786,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3397491410433058,
+            "under_wire_axis_mm": 12.06036410270593,
+            "upper_ink_drift_mm": 0.00035801570942205083,
+            "strap_travel_mm": 3.906443302866151,
+            "upper_foot_mm": 0.8736538584344089,
+            "planted_foot_mm": -0.00015105237594070786
+          },
+          {
+            "frame": 38,
+            "floor_mm": -28.47062051296234,
+            "sole_mm": -0.00011344420158820867,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33957541548252856,
+            "under_wire_axis_mm": 12.06036410270593,
+            "upper_ink_drift_mm": 0.00012128666487410445,
+            "strap_travel_mm": 5.0168715206786425,
+            "upper_foot_mm": 7.271478418260813,
+            "planted_foot_mm": -0.00011344420158820867
+          },
+          {
+            "frame": 39,
+            "floor_mm": -28.470546007156372,
+            "sole_mm": -7.742400498500501e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33960856621026436,
+            "under_wire_axis_mm": 12.060289596899961,
+            "upper_ink_drift_mm": 0.00024177105336767364,
+            "strap_travel_mm": 6.078769092942844,
+            "upper_foot_mm": 18.964137881994247,
+            "planted_foot_mm": -7.742400498500501e-05
+          },
+          {
+            "frame": 40,
+            "floor_mm": -28.470635414123535,
+            "sole_mm": -0.00014176228546602943,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33944699643844584,
+            "under_wire_axis_mm": 12.060379003867125,
+            "upper_ink_drift_mm": 0.0002384185791015625,
+            "strap_travel_mm": 7.082175024465387,
+            "upper_foot_mm": 34.17161479592323,
+            "planted_foot_mm": -0.00014176228546602943
+          },
+          {
+            "frame": 41,
+            "floor_mm": -28.47050130367279,
+            "sole_mm": -1.1271822586422786e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3397529309618133,
+            "under_wire_axis_mm": 12.06024489341638,
+            "upper_ink_drift_mm": 0.0001228781230931777,
+            "strap_travel_mm": 8.017315764441744,
+            "upper_foot_mm": 50.57875066995621,
+            "planted_foot_mm": -1.1271822586422786e-05
+          },
+          {
+            "frame": 42,
+            "floor_mm": -28.47050130367279,
+            "sole_mm": 1.0593481647447334e-06,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33977810993091395,
+            "under_wire_axis_mm": 12.06024489341638,
+            "upper_ink_drift_mm": 0.0001251165242772301,
+            "strap_travel_mm": 8.875192833504164,
+            "upper_foot_mm": 65.6873881816864,
+            "planted_foot_mm": 1.0593481647447334e-06
+          },
+          {
+            "frame": 43,
+            "floor_mm": -28.47050130367279,
+            "sole_mm": -7.268667445714527e-06,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33977349224219994,
+            "under_wire_axis_mm": 12.06024489341638,
+            "upper_ink_drift_mm": 0.0001349486089250442,
+            "strap_travel_mm": 9.647646168833198,
+            "upper_foot_mm": 77.19792425632477,
+            "planted_foot_mm": -7.268667445714527e-06
+          },
+          {
+            "frame": 44,
+            "floor_mm": -28.470546007156372,
+            "sole_mm": -5.337972197594354e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3396131837058274,
+            "under_wire_axis_mm": 12.060289596899961,
+            "upper_ink_drift_mm": 0.00012377834115800374,
+            "strap_travel_mm": 10.327063475872572,
+            "upper_foot_mm": 83.35763216018677,
+            "planted_foot_mm": -5.337972197594354e-05
+          },
+          {
+            "frame": 45,
+            "floor_mm": -28.47057580947876,
+            "sole_mm": -9.383734322909731e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3395833874105074,
+            "under_wire_axis_mm": 12.06031939922235,
+            "upper_ink_drift_mm": 0.00013328003749250113,
+            "strap_travel_mm": 10.90711591278128,
+            "upper_foot_mm": 83.2287073135376,
+            "planted_foot_mm": -9.383734322909731e-05
+          },
+          {
+            "frame": 46,
+            "floor_mm": -28.47050130367279,
+            "sole_mm": -1.804536964300496e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33982467753599505,
+            "under_wire_axis_mm": 12.06024489341638,
+            "upper_ink_drift_mm": 0.0002414264045062609,
+            "strap_travel_mm": 11.381966446634362,
+            "upper_foot_mm": 76.83088630437851,
+            "planted_foot_mm": -1.804536964300496e-05
+          },
+          {
+            "frame": 47,
+            "floor_mm": -28.47050130367279,
+            "sole_mm": -9.595964911568444e-06,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33968998360545816,
+            "under_wire_axis_mm": 12.06024489341638,
+            "upper_ink_drift_mm": 0.0002425733297482089,
+            "strap_travel_mm": 11.74749881262146,
+            "upper_foot_mm": 65.1383101940155,
+            "planted_foot_mm": -9.595964911568444e-06
+          },
+          {
+            "frame": 48,
+            "floor_mm": -28.470560908317566,
+            "sole_mm": -4.69534882086009e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3399107129910851,
+            "under_wire_axis_mm": 12.060304498061155,
+            "upper_ink_drift_mm": 0.00012489448945403258,
+            "strap_travel_mm": 11.999669303181767,
+            "upper_foot_mm": 49.930863082408905,
+            "planted_foot_mm": -4.69534882086009e-05
+          },
+          {
+            "frame": 49,
+            "floor_mm": -28.47050130367279,
+            "sole_mm": -1.1130794064229121e-06,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33980328891519,
+            "under_wire_axis_mm": 12.06024489341638,
+            "upper_ink_drift_mm": 0.00014062662488353902,
+            "strap_travel_mm": 12.13642367954927,
+            "upper_foot_mm": 33.52383151650429,
+            "planted_foot_mm": -1.1130794064229121e-06
+          },
+          {
+            "frame": 50,
+            "floor_mm": -28.47038209438324,
+            "sole_mm": 0.00010660014027052966,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3398616186850618,
+            "under_wire_axis_mm": 12.06012568412683,
+            "upper_ink_drift_mm": 0.00023957990394254814,
+            "strap_travel_mm": 12.156315593815254,
+            "upper_foot_mm": 18.41500587761402,
+            "planted_foot_mm": 0.00010660014027052966
+          },
+          {
+            "frame": 51,
+            "floor_mm": -28.470471501350403,
+            "sole_mm": -3.846821527986322e-06,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3399258302006561,
+            "under_wire_axis_mm": 12.060215091093992,
+            "upper_ink_drift_mm": 0.00012818463544611076,
+            "strap_travel_mm": 12.059264184818133,
+            "upper_foot_mm": 6.904290989041328,
+            "planted_foot_mm": -3.846821527986322e-06
+          },
+          {
+            "frame": 52,
+            "floor_mm": -28.470560908317566,
+            "sole_mm": -6.821065312578867e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.339921212353822,
+            "under_wire_axis_mm": 12.060304498061155,
+            "upper_ink_drift_mm": 0.00012786282258476627,
+            "strap_travel_mm": 11.846015069640945,
+            "upper_foot_mm": 0.7447963580489159,
+            "planted_foot_mm": -6.821065312578867e-05
+          },
+          {
+            "frame": 53,
+            "floor_mm": -28.47057580947876,
+            "sole_mm": -3.480045052128844e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33974957687738294,
+            "under_wire_axis_mm": 12.06031939922235,
+            "upper_ink_drift_mm": 0.0002477808169769628,
+            "strap_travel_mm": 11.518623362508693,
+            "upper_foot_mm": 1.9667410811052832e-05,
+            "planted_foot_mm": -3.480045052128844e-05
+          },
+          {
+            "frame": 54,
+            "floor_mm": -28.470560908317566,
+            "sole_mm": -4.5695202288698056e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3397369873827487,
+            "under_wire_axis_mm": 12.060304498061155,
+            "upper_ink_drift_mm": 0.0002430305843099965,
+            "strap_travel_mm": 11.080602962999269,
+            "upper_foot_mm": 9.660325872573594e-06,
+            "planted_foot_mm": -4.5695202288698056e-05
+          },
+          {
+            "frame": 55,
+            "floor_mm": -28.470590710639954,
+            "sole_mm": -0.00010694131447053223,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3396417169386733,
+            "under_wire_axis_mm": 12.060334300383543,
+            "upper_ink_drift_mm": 0.0001273155770498146,
+            "strap_travel_mm": 10.535610128940926,
+            "upper_foot_mm": 0.00010166115771426121,
+            "planted_foot_mm": -0.00010694131447053223
+          },
+          {
+            "frame": 56,
+            "floor_mm": -28.470546007156372,
+            "sole_mm": -1.860104248407879e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33972775200788796,
+            "under_wire_axis_mm": 12.060289596899961,
+            "upper_ink_drift_mm": 0.0001251165242772301,
+            "strap_travel_mm": 9.889133629857705,
+            "upper_foot_mm": 1.5090748206603166e-05,
+            "planted_foot_mm": -1.860104248407879e-05
+          },
+          {
+            "frame": 57,
+            "floor_mm": -28.47057580947876,
+            "sole_mm": -3.1263027722161496e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3397038366175359,
+            "under_wire_axis_mm": 12.06031939922235,
+            "upper_ink_drift_mm": 0.0002403894931808364,
+            "strap_travel_mm": 9.147467364945724,
+            "upper_foot_mm": 1.4231162026590027e-05,
+            "planted_foot_mm": -3.1263027722161496e-05
+          },
+          {
+            "frame": 58,
+            "floor_mm": -28.470605611801147,
+            "sole_mm": -8.128139938889944e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33960982934154105,
+            "under_wire_axis_mm": 12.060349201544737,
+            "upper_ink_drift_mm": 0.00012310379476739692,
+            "strap_travel_mm": 8.318006978458975,
+            "upper_foot_mm": 2.5572333584023e-05,
+            "planted_foot_mm": -8.128139938889944e-05
+          },
+          {
+            "frame": 59,
+            "floor_mm": -28.470516204833984,
+            "sole_mm": -3.395325620658696e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3394797530848169,
+            "under_wire_axis_mm": 12.060259794577574,
+            "upper_ink_drift_mm": 0.0002403894931808364,
+            "strap_travel_mm": 7.407998816325539,
+            "upper_foot_mm": 5.8039105965690396e-05,
+            "planted_foot_mm": -3.395325620658696e-05
+          },
+          {
+            "frame": 60,
+            "floor_mm": -28.470531105995178,
+            "sole_mm": 2.0423470914465724e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3397038366175359,
+            "under_wire_axis_mm": 12.060274695738768,
+            "upper_ink_drift_mm": 0.00012310379476739692,
+            "strap_travel_mm": 6.426709750706643,
+            "upper_foot_mm": 2.7872737007328396e-05,
+            "planted_foot_mm": 2.0423470914465724e-05
+          },
+          {
+            "frame": 61,
+            "floor_mm": -28.47065031528473,
+            "sole_mm": -0.00015812216247468314,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.3396761308205425,
+            "under_wire_axis_mm": 12.060393905028318,
+            "upper_ink_drift_mm": 0.00012489448945403258,
+            "strap_travel_mm": 5.383541438076606,
+            "upper_foot_mm": -8.601092815752054e-05,
+            "planted_foot_mm": -0.00015812216247468314
+          },
+          {
+            "frame": 62,
+            "floor_mm": -28.470665216445923,
+            "sole_mm": -0.00016768282762313902,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33970675540619805,
+            "under_wire_axis_mm": 12.060408806189512,
+            "upper_ink_drift_mm": 0.0001251165242772301,
+            "strap_travel_mm": 4.2885268586991385,
+            "upper_foot_mm": 1.7874555169328232e-06,
+            "planted_foot_mm": -0.00016768282762313902
+          },
+          {
+            "frame": 63,
+            "floor_mm": -28.470635414123535,
+            "sole_mm": -6.106535010985681e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33966354139000965,
+            "under_wire_axis_mm": 12.060379003867125,
+            "upper_ink_drift_mm": 0.00012310379476739692,
+            "strap_travel_mm": 3.152108654019043,
+            "upper_foot_mm": -2.4852411684150866e-05,
+            "planted_foot_mm": -6.106535010985681e-05
+          },
+          {
+            "frame": 64,
+            "floor_mm": -28.4707248210907,
+            "sole_mm": -0.00016619570430975728,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.33982467753599505,
+            "under_wire_axis_mm": 12.060468410834288,
+            "upper_ink_drift_mm": 0.0001213009667036305,
+            "strap_travel_mm": 1.985355243061414,
+            "upper_foot_mm": -0.00011201112215530884,
+            "planted_foot_mm": -0.00016619570430975728
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "claws/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "claws/Gather ties": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "claws/ankle bands": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left claws/Right claws": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gather ties/shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/long ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Nape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Cargo case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Thigh straps": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Red locks": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Neck band": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Harness/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            1e-05,
+            0.0003
+          ],
+          "sole_mm": [
+            1e-05,
+            0.0003
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "claws/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "claws/Gather ties": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "claws/ankle bands": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left claws/Right claws": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gather ties/shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/long ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Nape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Cargo case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Thigh straps": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Red locks": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Neck band": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Harness/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00029,
+            3.0065
+          ],
+          "sole_mm": [
+            -0.00029,
+            3.0065
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "claws/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "claws/Gather ties": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "claws/ankle bands": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left claws/Right claws": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gather ties/shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/long ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Nape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Cargo case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Thigh straps": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Red locks": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Neck band": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Harness/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -7e-05,
+            0.0003
+          ],
+          "sole_mm": [
+            -7e-05,
+            0.0003
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "claws/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "claws/Gather ties": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "claws/ankle bands": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left claws/Right claws": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gather ties/shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/long ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Nape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Cargo case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Thigh straps": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Red locks": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Neck band": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Harness/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.0002,
+            0.00023
+          ],
+          "sole_mm": [
+            -0.0002,
+            0.00023
+          ]
+        }
+      }
+    },
+    "scope": "named clearance and cable radius and sole support contacts in sampled exported skeletal clips, not a live solver"
+  },
+  "120m": {
+    "sha256": "7791695f4f2c17f0cb2445c61849e2acf77581a7c3e78a40462f9317d4447995",
+    "triangles_by_section": {
+      "ankle bands": 16,
+      "Thigh straps": 32,
+      "Left shoe": 32,
+      "Nape": 10,
+      "Reed tattoos": 15,
+      "Left claws": 96,
+      "shoe": 64,
+      "claws": 192,
+      "Gather ties": 12,
+      "leg": 140,
+      "long ear": 32,
+      "Neck band": 19,
+      "Harness": 40,
+      "Right shoe": 32,
+      "Cargo case": 9,
+      "Shoulder shell": 19,
+      "Right claws": 96,
+      "hand": 30,
+      "Red locks": 14
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_V109_cable_step": {
+        "frames": 65,
+        "contact": {
+          "claws/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "claws/Gather ties": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "claws/ankle bands": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left claws/Right claws": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gather ties/shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/long ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Nape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Cargo case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Thigh straps": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Red locks": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Neck band": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Harness/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "hook_gap_mm": [
+            0.83207,
+            0.83258
+          ],
+          "strap_travel_mm": [
+            0.46394,
+            14.31101
+          ],
+          "upper_ink_drift_mm": [
+            0.00012,
+            0.00036
+          ],
+          "planted_foot_mm": [
+            -0.00017,
+            0.00013
+          ],
+          "wire_crossings": [
+            0,
+            0
+          ],
+          "under_wire_axis_mm": [
+            12.06013,
+            12.06048
+          ],
+          "upper_foot_mm": [
+            -0.00011,
+            83.35763
+          ],
+          "floor_mm": [
+            -28.47074,
+            -28.47038
+          ],
+          "sole_mm": [
+            -0.00017,
+            0.00013
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -28.470560908317566,
+            "sole_mm": -1.596941956449882e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.832410145527384,
+            "under_wire_axis_mm": 12.060304498061155,
+            "upper_ink_drift_mm": 0.00012013700229374392,
+            "strap_travel_mm": 2.3372199454367406,
+            "upper_foot_mm": 6.614740755139792e-06,
+            "planted_foot_mm": -1.596941956449882e-05
+          },
+          {
+            "frame": 1,
+            "floor_mm": -28.470709919929504,
+            "sole_mm": -0.00016800535718175524,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.832467658198617,
+            "under_wire_axis_mm": 12.060453509673094,
+            "upper_ink_drift_mm": 0.00012036781326982013,
+            "strap_travel_mm": 0.9411104035444446,
+            "upper_foot_mm": -8.98179592923043e-05,
+            "planted_foot_mm": -0.00016800535718175524
+          },
+          {
+            "frame": 2,
+            "floor_mm": -28.470605611801147,
+            "sole_mm": -0.00013997974690482806,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8324323416525302,
+            "under_wire_axis_mm": 12.060349201544737,
+            "upper_ink_drift_mm": 0.0002388837865275353,
+            "strap_travel_mm": 0.4639440161700205,
+            "upper_foot_mm": 1.0046761644844082e-05,
+            "planted_foot_mm": -0.00013997974690482806
+          },
+          {
+            "frame": 3,
+            "floor_mm": -28.470590710639954,
+            "sole_mm": -2.9275312840582046e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8323850774374503,
+            "under_wire_axis_mm": 12.060334300383543,
+            "upper_ink_drift_mm": 0.00012036781326982013,
+            "strap_travel_mm": 1.8648140182006663,
+            "upper_foot_mm": -8.371031867682177e-06,
+            "planted_foot_mm": -2.9275312840582046e-05
+          },
+          {
+            "frame": 4,
+            "floor_mm": -28.470560908317566,
+            "sole_mm": 3.5675711274052446e-06,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8321990382277218,
+            "under_wire_axis_mm": 12.060304498061155,
+            "upper_ink_drift_mm": 0.00023871670696840242,
+            "strap_travel_mm": 3.2476132295786444,
+            "upper_foot_mm": 4.822699395390373e-05,
+            "planted_foot_mm": 3.5675711274052446e-06
+          },
+          {
+            "frame": 5,
+            "floor_mm": -28.470709919929504,
+            "sole_mm": -0.00016337915553776838,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.832414493135581,
+            "under_wire_axis_mm": 12.060453509673094,
+            "upper_ink_drift_mm": 0.000238999946897409,
+            "strap_travel_mm": 4.599021492791769,
+            "upper_foot_mm": -3.266502801579918e-05,
+            "planted_foot_mm": -0.00016337915553776838
+          },
+          {
+            "frame": 6,
+            "floor_mm": -28.470590710639954,
+            "sole_mm": -5.2773714287468465e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.832269034767661,
+            "under_wire_axis_mm": 12.060334300383543,
+            "upper_ink_drift_mm": 0.0001210576058124894,
+            "strap_travel_mm": 5.906046447144417,
+            "upper_foot_mm": -5.744226427850663e-06,
+            "planted_foot_mm": -5.2773714287468465e-05
+          },
+          {
+            "frame": 7,
+            "floor_mm": -28.470635414123535,
+            "sole_mm": -8.160463949025143e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8322965746556457,
+            "under_wire_axis_mm": 12.060379003867125,
+            "upper_ink_drift_mm": 0.00012310379476739692,
+            "strap_travel_mm": 7.15636025104578,
+            "upper_foot_mm": -7.050009287468129e-05,
+            "planted_foot_mm": -8.160463949025143e-05
+          },
+          {
+            "frame": 8,
+            "floor_mm": -28.470680117607117,
+            "sole_mm": -0.00016417821768754948,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8323541870639134,
+            "under_wire_axis_mm": 12.060423707350706,
+            "upper_ink_drift_mm": 0.00012435161866601198,
+            "strap_travel_mm": 8.337344650095135,
+            "upper_foot_mm": -6.977839461796975e-05,
+            "planted_foot_mm": -0.00016417821768754948
+          },
+          {
+            "frame": 9,
+            "floor_mm": -28.470605611801147,
+            "sole_mm": -9.805090428471885e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8325169344704058,
+            "under_wire_axis_mm": 12.060349201544737,
+            "upper_ink_drift_mm": 0.00012293457984924316,
+            "strap_travel_mm": 9.4383304192907,
+            "upper_foot_mm": -5.5275279464694904e-05,
+            "planted_foot_mm": -9.805090428471885e-05
+          },
+          {
+            "frame": 10,
+            "floor_mm": -28.470531105995178,
+            "sole_mm": -3.38271917144084e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.832231024738686,
+            "under_wire_axis_mm": 12.060274695738768,
+            "upper_ink_drift_mm": 0.00012151529215499825,
+            "strap_travel_mm": 10.44831183572448,
+            "upper_foot_mm": 3.0658725336252246e-05,
+            "planted_foot_mm": -3.38271917144084e-05
+          },
+          {
+            "frame": 11,
+            "floor_mm": -28.470531105995178,
+            "sole_mm": 4.3868908505828585e-08,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8322743993418625,
+            "under_wire_axis_mm": 12.060274695738768,
+            "upper_ink_drift_mm": 0.00012737006692050963,
+            "strap_travel_mm": 11.357696897138442,
+            "upper_foot_mm": 2.155022116312466e-05,
+            "planted_foot_mm": 4.3868908505828585e-08
+          },
+          {
+            "frame": 12,
+            "floor_mm": -28.470590710639954,
+            "sole_mm": -4.280040855064726e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8323774997930355,
+            "under_wire_axis_mm": 12.060334300383543,
+            "upper_ink_drift_mm": 0.00023914506801521828,
+            "strap_travel_mm": 12.157617632910828,
+            "upper_foot_mm": 0.7448175456374884,
+            "planted_foot_mm": -4.280040855064726e-05
+          },
+          {
+            "frame": 13,
+            "floor_mm": -28.470471501350403,
+            "sole_mm": 5.746142051066272e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8322793058876538,
+            "under_wire_axis_mm": 12.060215091093992,
+            "upper_ink_drift_mm": 0.00012310379476739692,
+            "strap_travel_mm": 12.840298761984062,
+            "upper_foot_mm": 6.904489826411009,
+            "planted_foot_mm": 5.746142051066272e-05
+          },
+          {
+            "frame": 14,
+            "floor_mm": -28.47057580947876,
+            "sole_mm": -5.218126375439169e-06,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8324361302377465,
+            "under_wire_axis_mm": 12.06031939922235,
+            "upper_ink_drift_mm": 0.0001210576058124894,
+            "strap_travel_mm": 13.399424838021723,
+            "upper_foot_mm": 18.41500587761402,
+            "planted_foot_mm": -5.218126375439169e-06
+          },
+          {
+            "frame": 15,
+            "floor_mm": -28.470546007156372,
+            "sole_mm": -2.877285965041665e-06,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8323824062450996,
+            "under_wire_axis_mm": 12.060289596899961,
+            "upper_ink_drift_mm": 0.00013333208984265686,
+            "strap_travel_mm": 13.829708683021574,
+            "upper_foot_mm": 33.52375701069832,
+            "planted_foot_mm": -2.877285965041665e-06
+          },
+          {
+            "frame": 16,
+            "floor_mm": -28.470396995544434,
+            "sole_mm": 0.00013423938582945993,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8322635927045414,
+            "under_wire_axis_mm": 12.060140585288023,
+            "upper_ink_drift_mm": 0.00012310379476739692,
+            "strap_travel_mm": 14.126634432881133,
+            "upper_foot_mm": 49.93083328008652,
+            "planted_foot_mm": 0.00013423938582945993
+          },
+          {
+            "frame": 17,
+            "floor_mm": -28.470605611801147,
+            "sole_mm": -4.732360991965834e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8321652755931344,
+            "under_wire_axis_mm": 12.060349201544737,
+            "upper_ink_drift_mm": 0.00024073562653964027,
+            "strap_travel_mm": 14.287629440301343,
+            "upper_foot_mm": 65.1383101940155,
+            "planted_foot_mm": -4.732360991965834e-05
+          },
+          {
+            "frame": 18,
+            "floor_mm": -28.470516204833984,
+            "sole_mm": 3.4677256621762353e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8324909725546461,
+            "under_wire_axis_mm": 12.060259794577574,
+            "upper_ink_drift_mm": 0.00012489448945403258,
+            "strap_travel_mm": 14.311014866019272,
+            "upper_foot_mm": 76.83096826076508,
+            "planted_foot_mm": 3.4677256621762353e-05
+          },
+          {
+            "frame": 19,
+            "floor_mm": -28.47045660018921,
+            "sole_mm": 0.00011073439765141302,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.832333589027491,
+            "under_wire_axis_mm": 12.060200189932798,
+            "upper_ink_drift_mm": 0.00012818463544611076,
+            "strap_travel_mm": 14.196632016324925,
+            "upper_foot_mm": 83.22889357805252,
+            "planted_foot_mm": 0.00011073439765141302
+          },
+          {
+            "frame": 20,
+            "floor_mm": -28.470590710639954,
+            "sole_mm": -5.393356161675911e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8324149512376061,
+            "under_wire_axis_mm": 12.060334300383543,
+            "upper_ink_drift_mm": 0.00012753339684474238,
+            "strap_travel_mm": 13.945642626519556,
+            "upper_foot_mm": 83.35752785205841,
+            "planted_foot_mm": -5.393356161675911e-05
+          },
+          {
+            "frame": 21,
+            "floor_mm": -28.470546007156372,
+            "sole_mm": -1.589114617672749e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8324573093792809,
+            "under_wire_axis_mm": 12.060289596899961,
+            "upper_ink_drift_mm": 0.00023844768115587918,
+            "strap_travel_mm": 13.560252682873216,
+            "upper_foot_mm": 77.19794660806656,
+            "planted_foot_mm": -1.589114617672749e-05
+          },
+          {
+            "frame": 22,
+            "floor_mm": -28.470739722251892,
+            "sole_mm": -0.0001679366903317714,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8323383730647234,
+            "under_wire_axis_mm": 12.060483311995482,
+            "upper_ink_drift_mm": 0.00023923934953593812,
+            "strap_travel_mm": 13.044551268383689,
+            "upper_foot_mm": 65.68759679794312,
+            "planted_foot_mm": -0.0001679366903317714
+          },
+          {
+            "frame": 23,
+            "floor_mm": -28.470590710639954,
+            "sole_mm": -5.1472937911967165e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8323650159858531,
+            "under_wire_axis_mm": 12.060334300383543,
+            "upper_ink_drift_mm": 0.00012310379476739692,
+            "strap_travel_mm": 12.402925151522535,
+            "upper_foot_mm": 50.57882517576218,
+            "planted_foot_mm": -5.1472937911967165e-05
+          },
+          {
+            "frame": 24,
+            "floor_mm": -28.470680117607117,
+            "sole_mm": -0.00012582461295096437,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8325137041693236,
+            "under_wire_axis_mm": 12.060423707350706,
+            "upper_ink_drift_mm": 0.00023914506801521828,
+            "strap_travel_mm": 11.642086546904787,
+            "upper_foot_mm": 34.17174890637398,
+            "planted_foot_mm": -0.00012582461295096437
+          },
+          {
+            "frame": 25,
+            "floor_mm": -28.47062051296234,
+            "sole_mm": -5.7029595268431876e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8323313534402653,
+            "under_wire_axis_mm": 12.06036410270593,
+            "upper_ink_drift_mm": 0.00023947126898407102,
+            "strap_travel_mm": 10.76916874341029,
+            "upper_foot_mm": 18.96415464580059,
+            "planted_foot_mm": -5.7029595268431876e-05
+          },
+          {
+            "frame": 26,
+            "floor_mm": -28.470531105995178,
+            "sole_mm": 1.9748355839510623e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8324404778635373,
+            "under_wire_axis_mm": 12.060274695738768,
+            "upper_ink_drift_mm": 0.0002414264045062609,
+            "strap_travel_mm": 9.792074134074323,
+            "upper_foot_mm": 7.271488197147846,
+            "planted_foot_mm": 1.9748355839510623e-05
+          },
+          {
+            "frame": 27,
+            "floor_mm": -28.470665216445923,
+            "sole_mm": -9.064088146715221e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8323725936615136,
+            "under_wire_axis_mm": 12.060408806189512,
+            "upper_ink_drift_mm": 0.00023934808975769594,
+            "strap_travel_mm": 8.721076883836611,
+            "upper_foot_mm": 0.8736341842450202,
+            "planted_foot_mm": -9.064088146715221e-05
+          },
+          {
+            "frame": 28,
+            "floor_mm": -28.470531105995178,
+            "sole_mm": -5.305173544911668e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8322972325113358,
+            "under_wire_axis_mm": 12.060274695738768,
+            "upper_ink_drift_mm": 0.0001210576058124894,
+            "strap_travel_mm": 7.566061964242756,
+            "upper_foot_mm": 4.339429438005027e-05,
+            "planted_foot_mm": -5.305173544911668e-05
+          },
+          {
+            "frame": 29,
+            "floor_mm": -28.47050130367279,
+            "sole_mm": 3.2266029847960453e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.832066522365723,
+            "under_wire_axis_mm": 12.06024489341638,
+            "upper_ink_drift_mm": 0.00012036781326982013,
+            "strap_travel_mm": 6.337846141090853,
+            "upper_foot_mm": 4.210669857229732e-05,
+            "planted_foot_mm": 3.2266029847960453e-05
+          },
+          {
+            "frame": 30,
+            "floor_mm": -28.470560908317566,
+            "sole_mm": -5.282205961520958e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8322988081869466,
+            "under_wire_axis_mm": 12.060304498061155,
+            "upper_ink_drift_mm": 0.00023894913368392997,
+            "strap_travel_mm": 5.0485216037093865,
+            "upper_foot_mm": -1.8482523955754004e-05,
+            "planted_foot_mm": -5.282205961520958e-05
+          },
+          {
+            "frame": 31,
+            "floor_mm": -28.470680117607117,
+            "sole_mm": -0.00011518083908867993,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8321641592567153,
+            "under_wire_axis_mm": 12.060423707350706,
+            "upper_ink_drift_mm": 0.00012036781326982013,
+            "strap_travel_mm": 3.7108050366107115,
+            "upper_foot_mm": -0.00011131491817195638,
+            "planted_foot_mm": -0.00011518083908867993
+          },
+          {
+            "frame": 32,
+            "floor_mm": -28.47050130367279,
+            "sole_mm": 1.8245046362608264e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8321816481891876,
+            "under_wire_axis_mm": 12.06024489341638,
+            "upper_ink_drift_mm": 0.0002388837865275353,
+            "strap_travel_mm": 2.3371878415568843,
+            "upper_foot_mm": 3.535583203984061e-05,
+            "planted_foot_mm": 1.8245046362608264e-05
+          },
+          {
+            "frame": 33,
+            "floor_mm": -28.470531105995178,
+            "sole_mm": -5.5046328384378285e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.832251644851234,
+            "under_wire_axis_mm": 12.060274695738768,
+            "upper_ink_drift_mm": 0.0001228781230931777,
+            "strap_travel_mm": 0.9412226056500194,
+            "upper_foot_mm": 2.8080506808692007e-05,
+            "planted_foot_mm": -5.5046328384378285e-05
+          },
+          {
+            "frame": 34,
+            "floor_mm": -28.470560908317566,
+            "sole_mm": -8.055020828123816e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8321576976718301,
+            "under_wire_axis_mm": 12.060304498061155,
+            "upper_ink_drift_mm": 0.00035898831043686786,
+            "strap_travel_mm": 0.46415342818533906,
+            "upper_foot_mm": 1.0564590979811328e-05,
+            "planted_foot_mm": -8.055020828123816e-05
+          },
+          {
+            "frame": 35,
+            "floor_mm": -28.470590710639954,
+            "sole_mm": -0.00010894702029418113,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8322092878719906,
+            "under_wire_axis_mm": 12.060334300383543,
+            "upper_ink_drift_mm": 0.00023844768115587918,
+            "strap_travel_mm": 1.864911162074803,
+            "upper_foot_mm": -4.505582751335169e-05,
+            "planted_foot_mm": -0.00010894702029418113
+          },
+          {
+            "frame": 36,
+            "floor_mm": -28.47062051296234,
+            "sole_mm": -0.00015255882601650228,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.832173411981673,
+            "under_wire_axis_mm": 12.06036410270593,
+            "upper_ink_drift_mm": 0.00012128666487410445,
+            "strap_travel_mm": 3.247588305010801,
+            "upper_foot_mm": -5.517664192211669e-05,
+            "planted_foot_mm": -0.00015255882601650228
+          },
+          {
+            "frame": 37,
+            "floor_mm": -28.47062051296234,
+            "sole_mm": -0.00014475345722075872,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.832387849310591,
+            "under_wire_axis_mm": 12.06036410270593,
+            "upper_ink_drift_mm": 0.00035801570942205083,
+            "strap_travel_mm": 4.598836090642013,
+            "upper_foot_mm": 0.8736620075069368,
+            "planted_foot_mm": -0.00014475345722075872
+          },
+          {
+            "frame": 38,
+            "floor_mm": -28.47062051296234,
+            "sole_mm": -0.00010335681110973383,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8322217715987512,
+            "under_wire_axis_mm": 12.06036410270593,
+            "upper_ink_drift_mm": 0.00012151529215499825,
+            "strap_travel_mm": 5.906032895672723,
+            "upper_foot_mm": 7.271486334502697,
+            "planted_foot_mm": -0.00010335681110973383
+          },
+          {
+            "frame": 39,
+            "floor_mm": -28.470546007156372,
+            "sole_mm": -6.860561541088828e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8322553343556027,
+            "under_wire_axis_mm": 12.060289596899961,
+            "upper_ink_drift_mm": 0.00012753339684474238,
+            "strap_travel_mm": 7.156266458745456,
+            "upper_foot_mm": 18.964147195219994,
+            "planted_foot_mm": -6.860561541088828e-05
+          },
+          {
+            "frame": 40,
+            "floor_mm": -28.470635414123535,
+            "sole_mm": -0.0001185172067152962,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8320962783839141,
+            "under_wire_axis_mm": 12.060379003867125,
+            "upper_ink_drift_mm": 0.00012310379476739692,
+            "strap_travel_mm": 8.337460499528643,
+            "upper_foot_mm": 34.171611070632935,
+            "planted_foot_mm": -0.0001185172067152962
+          },
+          {
+            "frame": 41,
+            "floor_mm": -28.47050130367279,
+            "sole_mm": -8.239140925070387e-06,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8323895254498531,
+            "under_wire_axis_mm": 12.06024489341638,
+            "upper_ink_drift_mm": 0.0001228781230931777,
+            "strap_travel_mm": 9.438242344175698,
+            "upper_foot_mm": 50.578754395246506,
+            "planted_foot_mm": -8.239140925070387e-06
+          },
+          {
+            "frame": 42,
+            "floor_mm": -28.47050130367279,
+            "sole_mm": 1.105959768210596e-06,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.832414493135581,
+            "under_wire_axis_mm": 12.06024489341638,
+            "upper_ink_drift_mm": 0.0001251165242772301,
+            "strap_travel_mm": 10.448270053054912,
+            "upper_foot_mm": 65.687395632267,
+            "planted_foot_mm": 1.105959768210596e-06
+          },
+          {
+            "frame": 43,
+            "floor_mm": -28.47050130367279,
+            "sole_mm": -4.702584988081071e-06,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8324181813253937,
+            "under_wire_axis_mm": 12.06024489341638,
+            "upper_ink_drift_mm": 0.00013328003749250113,
+            "strap_travel_mm": 11.357585428865256,
+            "upper_foot_mm": 77.19793170690536,
+            "planted_foot_mm": -4.702584988081071e-06
+          },
+          {
+            "frame": 44,
+            "floor_mm": -28.470546007156372,
+            "sole_mm": -3.905577727891796e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8322553343556027,
+            "under_wire_axis_mm": 12.060289596899961,
+            "upper_ink_drift_mm": 0.00012310379476739692,
+            "strap_travel_mm": 12.157534146192678,
+            "upper_foot_mm": 83.35763216018677,
+            "planted_foot_mm": -3.905577727891796e-05
+          },
+          {
+            "frame": 45,
+            "floor_mm": -28.47057580947876,
+            "sole_mm": -7.370915966475877e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8322303669545151,
+            "under_wire_axis_mm": 12.06031939922235,
+            "upper_ink_drift_mm": 0.00013033193114799188,
+            "strap_travel_mm": 12.840263912949721,
+            "upper_foot_mm": 83.2286924123764,
+            "planted_foot_mm": -7.370915966475877e-05
+          },
+          {
+            "frame": 46,
+            "floor_mm": -28.47050130367279,
+            "sole_mm": -1.2810460248147137e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8324644285531112,
+            "under_wire_axis_mm": 12.06024489341638,
+            "upper_ink_drift_mm": 0.0001301187962038292,
+            "strap_travel_mm": 13.399330354780394,
+            "upper_foot_mm": 76.83087885379791,
+            "planted_foot_mm": -1.2810460248147137e-05
+          },
+          {
+            "frame": 47,
+            "floor_mm": -28.47050130367279,
+            "sole_mm": -3.7451002299349057e-06,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8323307949619392,
+            "under_wire_axis_mm": 12.06024489341638,
+            "upper_ink_drift_mm": 0.0002388837865275353,
+            "strap_travel_mm": 13.829613982770617,
+            "upper_foot_mm": 65.1383176445961,
+            "planted_foot_mm": -3.7451002299349057e-06
+          },
+          {
+            "frame": 48,
+            "floor_mm": -28.470560908317566,
+            "sole_mm": -4.155066335442825e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8325512564715566,
+            "under_wire_axis_mm": 12.060304498061155,
+            "upper_ink_drift_mm": 0.0001251165242772301,
+            "strap_travel_mm": 14.1265638705198,
+            "upper_foot_mm": 49.9308668076992,
+            "planted_foot_mm": -4.155066335442825e-05
+          },
+          {
+            "frame": 49,
+            "floor_mm": -28.47050130367279,
+            "sole_mm": 1.0728484767241753e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8324458210668788,
+            "under_wire_axis_mm": 12.06024489341638,
+            "upper_ink_drift_mm": 0.00014062662488353902,
+            "strap_travel_mm": 14.287527844811974,
+            "upper_foot_mm": 33.523835241794586,
+            "planted_foot_mm": 1.0728484767241753e-05
+          },
+          {
+            "frame": 50,
+            "floor_mm": -28.47038209438324,
+            "sole_mm": 0.00010791575277835364,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8324992106177598,
+            "under_wire_axis_mm": 12.06012568412683,
+            "upper_ink_drift_mm": 0.0002445644037235158,
+            "strap_travel_mm": 14.310983598361515,
+            "upper_foot_mm": 18.415000289678574,
+            "planted_foot_mm": 0.00010791575277835364
+          },
+          {
+            "frame": 51,
+            "floor_mm": -28.470471501350403,
+            "sole_mm": -9.119304422711139e-06,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8325766821415531,
+            "under_wire_axis_mm": 12.060215091093992,
+            "upper_ink_drift_mm": 0.00013033193114799188,
+            "strap_travel_mm": 14.196508756427383,
+            "upper_foot_mm": 6.9043077528476715,
+            "planted_foot_mm": -9.119304422711139e-06
+          },
+          {
+            "frame": 52,
+            "floor_mm": -28.470560908317566,
+            "sole_mm": -6.736165403253835e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8325549443665148,
+            "under_wire_axis_mm": 12.060304498061155,
+            "upper_ink_drift_mm": 0.0001257802770743827,
+            "strap_travel_mm": 13.94564523520335,
+            "upper_foot_mm": 0.7448096293956041,
+            "planted_foot_mm": -6.736165403253835e-05
+          },
+          {
+            "frame": 53,
+            "floor_mm": -28.47057580947876,
+            "sole_mm": -2.717180791478313e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8323812885834627,
+            "under_wire_axis_mm": 12.06031939922235,
+            "upper_ink_drift_mm": 0.0002425733297482089,
+            "strap_travel_mm": 13.560191246035943,
+            "upper_foot_mm": 2.9138860213606677e-05,
+            "planted_foot_mm": -2.717180791478313e-05
+          },
+          {
+            "frame": 54,
+            "floor_mm": -28.470560908317566,
+            "sole_mm": -3.071821197409008e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.83236557481077,
+            "under_wire_axis_mm": 12.060304498061155,
+            "upper_ink_drift_mm": 0.00012489448945403258,
+            "strap_travel_mm": 13.044561029486925,
+            "upper_foot_mm": 1.1018151724329073e-05,
+            "planted_foot_mm": -3.071821197409008e-05
+          },
+          {
+            "frame": 55,
+            "floor_mm": -28.470590710639954,
+            "sole_mm": -8.085952174496924e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8322965746556457,
+            "under_wire_axis_mm": 12.060334300383543,
+            "upper_ink_drift_mm": 0.0001273155770498146,
+            "strap_travel_mm": 12.402955949684733,
+            "upper_foot_mm": 0.00010115257964571356,
+            "planted_foot_mm": -8.085952174496924e-05
+          },
+          {
+            "frame": 56,
+            "floor_mm": -28.470546007156372,
+            "sole_mm": -1.2432920470928366e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8323645577794809,
+            "under_wire_axis_mm": 12.060289596899961,
+            "upper_ink_drift_mm": 0.0001257802770743827,
+            "strap_travel_mm": 11.641971083073445,
+            "upper_foot_mm": 1.898658297250222e-05,
+            "planted_foot_mm": -1.2432920470928366e-05
+          },
+          {
+            "frame": 57,
+            "floor_mm": -28.47057580947876,
+            "sole_mm": -2.1880211420466367e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8323526329218727,
+            "under_wire_axis_mm": 12.06031939922235,
+            "upper_ink_drift_mm": 0.0002403894931808364,
+            "strap_travel_mm": 10.768741062060519,
+            "upper_foot_mm": 2.7621894105323008e-05,
+            "planted_foot_mm": -2.1880211420466367e-05
+          },
+          {
+            "frame": 58,
+            "floor_mm": -28.470605611801147,
+            "sole_mm": -6.48439026917913e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8322483144784163,
+            "under_wire_axis_mm": 12.060349201544737,
+            "upper_ink_drift_mm": 0.00012128666487410445,
+            "strap_travel_mm": 9.79226602372161,
+            "upper_foot_mm": 4.097883277154324e-05,
+            "planted_foot_mm": -6.48439026917913e-05
+          },
+          {
+            "frame": 59,
+            "floor_mm": -28.470516204833984,
+            "sole_mm": -2.640389595853776e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8321251523998007,
+            "under_wire_axis_mm": 12.060259794577574,
+            "upper_ink_drift_mm": 0.00012489448945403258,
+            "strap_travel_mm": 8.720949027069937,
+            "upper_foot_mm": 7.17892376655982e-05,
+            "planted_foot_mm": -2.640389595853776e-05
+          },
+          {
+            "frame": 60,
+            "floor_mm": -28.470531105995178,
+            "sole_mm": 2.424000911105395e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8323481846890801,
+            "under_wire_axis_mm": 12.060274695738768,
+            "upper_ink_drift_mm": 0.00012128666487410445,
+            "strap_travel_mm": 7.565881531164255,
+            "upper_foot_mm": 3.2216625811543054e-05,
+            "planted_foot_mm": 2.424000911105395e-05
+          },
+          {
+            "frame": 61,
+            "floor_mm": -28.47065031528473,
+            "sole_mm": -0.00013972957901842165,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8323210831963739,
+            "under_wire_axis_mm": 12.060393905028318,
+            "upper_ink_drift_mm": 0.00012151529215499825,
+            "strap_travel_mm": 6.337695175003917,
+            "upper_foot_mm": -7.476171504094964e-05,
+            "planted_foot_mm": -0.00013972957901842165
+          },
+          {
+            "frame": 62,
+            "floor_mm": -28.470665216445923,
+            "sole_mm": -0.00014803980263877747,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8323460506721447,
+            "under_wire_axis_mm": 12.060408806189512,
+            "upper_ink_drift_mm": 0.0001251165242772301,
+            "strap_travel_mm": 5.0484929596670725,
+            "upper_foot_mm": 2.3799771042831708e-06,
+            "planted_foot_mm": -0.00014803980263877747
+          },
+          {
+            "frame": 63,
+            "floor_mm": -28.470635414123535,
+            "sole_mm": -5.168253380816168e-05,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8323020384767774,
+            "under_wire_axis_mm": 12.060379003867125,
+            "upper_ink_drift_mm": 0.00012128666487410445,
+            "strap_travel_mm": 3.710732120533088,
+            "upper_foot_mm": -2.2790032971897745e-05,
+            "planted_foot_mm": -5.168253380816168e-05
+          },
+          {
+            "frame": 64,
+            "floor_mm": -28.4707248210907,
+            "sole_mm": -0.00015729804658803914,
+            "wire_crossings": 0,
+            "hook_gap_mm": 0.8324627519575369,
+            "under_wire_axis_mm": 12.060468410834288,
+            "upper_ink_drift_mm": 0.00012128666487410445,
+            "strap_travel_mm": 2.3372199454367104,
+            "upper_foot_mm": -0.00010537637251673004,
+            "planted_foot_mm": -0.00015729804658803914
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "claws/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "claws/Gather ties": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "claws/ankle bands": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left claws/Right claws": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gather ties/shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/long ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Nape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Cargo case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Thigh straps": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Red locks": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Neck band": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Harness/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            1e-05,
+            0.0003
+          ],
+          "sole_mm": [
+            1e-05,
+            0.0003
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "claws/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "claws/Gather ties": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "claws/ankle bands": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left claws/Right claws": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gather ties/shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/long ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Nape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Cargo case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Thigh straps": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Red locks": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Neck band": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Harness/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00027,
+            3.0065
+          ],
+          "sole_mm": [
+            -0.00027,
+            3.0065
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "claws/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "claws/Gather ties": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "claws/ankle bands": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left claws/Right claws": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gather ties/shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/long ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Nape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Cargo case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Thigh straps": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Red locks": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Neck band": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Harness/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -6e-05,
+            0.0003
+          ],
+          "sole_mm": [
+            -6e-05,
+            0.0003
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "claws/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "claws/Gather ties": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "claws/ankle bands": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left claws/Right claws": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gather ties/shoe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/long ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Nape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Cargo case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Thigh straps": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Red locks": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder shell/Neck band": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Harness/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.0002,
+            0.00023
+          ],
+          "sole_mm": [
+            -0.0002,
+            0.00023
+          ]
+        }
+      }
+    },
+    "scope": "named clearance and cable radius and sole support contacts in sampled exported skeletal clips, not a live solver"
+  }
+}
