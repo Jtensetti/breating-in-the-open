@@ -96,6 +96,9 @@ Distance meshes are separate from the individual high-detail Blender studies and
 | [821 · The Well Keeper of Oruun](821.md) | 17,100 | 4,754 | 900 | [Acceptance](../production/lod/821.json) |
 | [822 · Night Watch over the Herd](822.md) | 17,604 | 4,891 | 891 | [Acceptance](../production/lod/822.json) |
 | [823](823.md) | 17,506 | 4,755 | 895 | [Acceptance](../production/lod/823.json) |
+| [831](831.md) | 17,153 | 4,344 | 841 | [Acceptance](../production/lod/831.json) |
+| [832 · The Coppersmith](832.md) | 15,538 | 4,815 | 879 | [Acceptance](../production/lod/832.json) |
+| [833](833.md) | 17,930 | 4,952 | 877 | [Acceptance](../production/lod/833.json) |
 | [V121 · Signal Light Operator](V121.md) | 16,993 | 4,606 | 883 | [Acceptance](../production/lod/V121.json) |
 
 The per-plate pages document the actual fitted geometry, authoring source, visually reviewed render, projection comparison, five imported animation clips, checksums and measured engine checks. The [standalone Godot preview](preview_lod.gd) implements hysteresis and animation-time continuity; the [nine-character preview reset regression](evidence/preview-reset-regression.json) checks clip selection and 16 switches per character. Headless checks do not establish rendered crowd performance. Live collision-aware secondary motion, physical response and mixed-crowd profiling remain separate gates.

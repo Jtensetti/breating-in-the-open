@@ -1,0 +1,100 @@
+{
+  "id": "V314",
+  "source_sha256": "1d91712c2209df4e4c56c3f3e72597e48838a990fe6e71ec49c1f326bee961e9",
+  "candidate_sha256": "37cf800038a91cca825442c39bab2b90a2738853bdcb68c8d98b1ef34dc2e1af",
+  "sections": {
+    "Joined chest and wing roots": {
+      "triangle_dyes": {
+        "392628": 188,
+        "bb9d80": 368,
+        "ceb095": 64,
+        "b65629": 860
+      },
+      "source_triangles": 1480,
+      "source_vertices": 1108,
+      "groups": [
+        {
+          "name": "vest or coat textile",
+          "family": "linen",
+          "dyes": [
+            "392628",
+            "bb9d80"
+          ],
+          "triangles": 556,
+          "vertices": 421
+        },
+        {
+          "name": "armhole transition binding",
+          "family": "linen",
+          "dyes": [
+            "ceb095"
+          ],
+          "triangles": 64,
+          "vertices": 88
+        },
+        {
+          "name": "wing root plumage",
+          "family": "feather",
+          "dyes": [
+            "b65629"
+          ],
+          "triangles": 860,
+          "vertices": 599
+        }
+      ],
+      "compact_vertices": 1108,
+      "exact_corner_attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ]
+    },
+    "Joined legs and scaled ankles": {
+      "triangle_dyes": {
+        "5d6272": 918,
+        "94623d": 476,
+        "c58b58": 448
+      },
+      "source_triangles": 1842,
+      "source_vertices": 1866,
+      "groups": [
+        {
+          "name": "trouser textile",
+          "family": "linen",
+          "dyes": [
+            "5d6272"
+          ],
+          "triangles": 918,
+          "vertices": 714
+        },
+        {
+          "name": "scaled tarsus",
+          "family": "scale",
+          "dyes": [
+            "94623d",
+            "c58b58"
+          ],
+          "triangles": 924,
+          "vertices": 1152
+        }
+      ],
+      "compact_vertices": 1866,
+      "exact_corner_attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ]
+    }
+  },
+  "exact_triangle_partition": true,
+  "other_fields_unchanged": true,
+  "unchanged_original_bin_bytes": 1606980,
+  "animation_and_skin_data_unchanged": true,
+  "source_provenance": "bird_men.body/lower: the first ring is contrasting binding, remaining rings plumage, trouser shell versus alternating scales. V314 uses two authored torso dyes. Material profile names are conservative artistic proxies; not laboratory measurements."
+}

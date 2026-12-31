@@ -1,0 +1,98 @@
+{
+  "id": "V206",
+  "source_sha256": "82ebecce7bd648a6bd1d1ac17a3dc852f9864e97053b6cf67ab14a2312626e88",
+  "candidate_sha256": "d56deef71de00d7ceeaffec93c94add2bc7b8764ccff8ba94757bb761658d7b8",
+  "sections": {
+    "Joined chest and wing roots": {
+      "triangle_dyes": {
+        "232337": 556,
+        "e2ab52": 64,
+        "844121": 860
+      },
+      "source_triangles": 1480,
+      "source_vertices": 1105,
+      "groups": [
+        {
+          "name": "vest or coat textile",
+          "family": "wool",
+          "dyes": [
+            "232337"
+          ],
+          "triangles": 556,
+          "vertices": 417
+        },
+        {
+          "name": "armhole transition binding",
+          "family": "embroidery",
+          "dyes": [
+            "e2ab52"
+          ],
+          "triangles": 64,
+          "vertices": 90
+        },
+        {
+          "name": "wing root plumage",
+          "family": "feather",
+          "dyes": [
+            "844121"
+          ],
+          "triangles": 860,
+          "vertices": 598
+        }
+      ],
+      "compact_vertices": 1105,
+      "exact_corner_attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ]
+    },
+    "Joined legs and scaled ankles": {
+      "triangle_dyes": {
+        "794634": 1046,
+        "94623d": 348,
+        "c58b58": 320
+      },
+      "source_triangles": 1714,
+      "source_vertices": 1624,
+      "groups": [
+        {
+          "name": "trouser textile",
+          "family": "linen",
+          "dyes": [
+            "794634"
+          ],
+          "triangles": 1046,
+          "vertices": 792
+        },
+        {
+          "name": "scaled tarsus",
+          "family": "scale",
+          "dyes": [
+            "94623d",
+            "c58b58"
+          ],
+          "triangles": 668,
+          "vertices": 832
+        }
+      ],
+      "compact_vertices": 1624,
+      "exact_corner_attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ]
+    }
+  },
+  "exact_triangle_partition": true,
+  "other_fields_unchanged": true,
+  "unchanged_original_bin_bytes": 1282668,
+  "animation_and_skin_data_unchanged": true,
+  "source_provenance": "bird_women.body/lower: separate original jacket dye, first wing-root ring, remaining plumage, pants yoke or legs, alternating scales. V106 additionally has two explicitly leather-dyed cargo bands. Material profile names are conservative artistic proxies; not laboratory measurements."
+}

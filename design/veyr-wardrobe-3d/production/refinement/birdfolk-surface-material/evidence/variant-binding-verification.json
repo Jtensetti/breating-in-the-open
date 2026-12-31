@@ -1,0 +1,2851 @@
+{
+  "scope": "Isolated seven variant replacements; original approved registry unchanged",
+  "result": {
+    "cache": {
+      "shared_maps": 13,
+      "shared_materials": 58
+    },
+    "checks": 11158,
+    "failures": 0,
+    "models": 395,
+    "preserved": 236,
+    "replaced": 8322,
+    "review": 472,
+    "tiers": {
+      "120m": 91,
+      "40m": 91,
+      "close": 213
+    }
+  },
+  "bindings": {
+    "V106": {
+      "faction": "Skeld Watch",
+      "meshes": {
+        "Beak rim": [
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ]
+        ],
+        "Bill": [
+          [
+            "Dyed surfaces",
+            "ceramic",
+            32,
+            "semantic"
+          ]
+        ],
+        "Brow and gaze": [
+          [
+            "Dyed surfaces",
+            "eye",
+            0,
+            "semantic"
+          ]
+        ],
+        "Cropped vest": [
+          [
+            "Dyed surfaces",
+            "linen",
+            64,
+            "semantic"
+          ],
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ]
+        ],
+        "Downy throat": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Hip harness": [
+          [
+            "Dyed surfaces",
+            "leather",
+            32,
+            "semantic"
+          ],
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ]
+        ],
+        "Joined chest and wing roots": [
+          [
+            "V106 source vest or coat textile",
+            "canvas",
+            32,
+            "source-reviewed"
+          ],
+          [
+            "V106 source armhole transition binding",
+            "leather",
+            32,
+            "source-reviewed"
+          ],
+          [
+            "V106 source wing root plumage",
+            "feather",
+            32,
+            "source-reviewed"
+          ]
+        ],
+        "Joined legs and scaled ankles": [
+          [
+            "V106 source trouser textile",
+            "linen",
+            64,
+            "source-reviewed"
+          ],
+          [
+            "V106 source cargo leather bands",
+            "leather",
+            32,
+            "source-reviewed"
+          ],
+          [
+            "V106 source scaled tarsus",
+            "scale",
+            64,
+            "source-reviewed"
+          ]
+        ],
+        "Left ankle armour": [
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ],
+          [
+            "Dyed surfaces",
+            "hard_shell",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left cargo pocket": [
+          [
+            "Dyed surfaces",
+            "canvas",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left coverts": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left fan 0": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left fan 1": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left fan 2": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left fan 3": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left fan 4": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left hallux": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Left toe": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Left toe_inner": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Left toe_outer": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Nape feathers": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Plum storm collar": [
+          [
+            "Dyed surfaces",
+            "linen",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right ankle armour": [
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ],
+          [
+            "Dyed surfaces",
+            "hard_shell",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right cargo pocket": [
+          [
+            "Dyed surfaces",
+            "canvas",
+            32,
+            "semantic"
+          ],
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ]
+        ],
+        "Right coverts": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right fan 0": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right fan 1": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right fan 2": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right fan 3": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right fan 4": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right hallux": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right toe": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right toe_inner": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right toe_outer": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Swept copper crest": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Tail fan -1": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Tail fan 0": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Tail fan 1": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Thermal camera": [
+          [
+            "Hardware",
+            "metal",
+            16,
+            "standard-metal"
+          ],
+          [
+            "Dyed surfaces",
+            "hard_shell",
+            32,
+            "semantic"
+          ]
+        ],
+        "Throat and head": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ]
+      },
+      "people": "Birdfolk",
+      "sha256": "e0a5c3b123cb7f332f3f02456ddc4f7c38bcd1bbe5aa180225b6c4422ca97b44"
+    },
+    "V206": {
+      "faction": "Stormkin",
+      "meshes": {
+        "Bill": [
+          [
+            "Dyed surfaces",
+            "ceramic",
+            32,
+            "semantic"
+          ]
+        ],
+        "Brow and gaze": [
+          [
+            "Dyed surfaces",
+            "eye",
+            0,
+            "semantic"
+          ]
+        ],
+        "Crescent": [
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ]
+        ],
+        "Joined chest and wing roots": [
+          [
+            "V206 source vest or coat textile",
+            "wool",
+            64,
+            "source-reviewed"
+          ],
+          [
+            "V206 source armhole transition binding",
+            "embroidery",
+            64,
+            "source-reviewed"
+          ],
+          [
+            "V206 source wing root plumage",
+            "feather",
+            32,
+            "source-reviewed"
+          ]
+        ],
+        "Joined legs and scaled ankles": [
+          [
+            "V206 source trouser textile",
+            "linen",
+            64,
+            "source-reviewed"
+          ],
+          [
+            "V206 source scaled tarsus",
+            "scale",
+            64,
+            "source-reviewed"
+          ]
+        ],
+        "Left coverts": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left fan 0": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left fan 1": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left fan 2": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left fan 3": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left fan 4": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left hallux": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Left jacket vent": [
+          [
+            "Dyed surfaces",
+            "linen",
+            64,
+            "semantic"
+          ]
+        ],
+        "Left raised shoulder": [
+          [
+            "Dyed surfaces",
+            "linen",
+            64,
+            "semantic"
+          ]
+        ],
+        "Left riding skirt": [
+          [
+            "Dyed surfaces",
+            "linen",
+            64,
+            "semantic"
+          ]
+        ],
+        "Left ruby drop": [
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ],
+          [
+            "Dyed surfaces",
+            "jewel",
+            64,
+            "semantic"
+          ]
+        ],
+        "Left standing collar": [
+          [
+            "Dyed surfaces",
+            "linen",
+            64,
+            "semantic"
+          ]
+        ],
+        "Left toe": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Left toe_inner": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Left toe_outer": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Nape feathers": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Night jacket": [
+          [
+            "Dyed surfaces",
+            "linen",
+            64,
+            "semantic"
+          ],
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ]
+        ],
+        "Right coverts": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right fan 0": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right fan 1": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right fan 2": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right fan 3": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right fan 4": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right hallux": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right jacket vent": [
+          [
+            "Dyed surfaces",
+            "linen",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right raised shoulder": [
+          [
+            "Dyed surfaces",
+            "linen",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right riding skirt": [
+          [
+            "Dyed surfaces",
+            "linen",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right ruby drop": [
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ],
+          [
+            "Dyed surfaces",
+            "jewel",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right standing collar": [
+          [
+            "Dyed surfaces",
+            "linen",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right toe": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right toe_inner": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right toe_outer": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Signal yellow": [
+          [
+            "Dyed surfaces",
+            "embroidery",
+            64,
+            "semantic"
+          ],
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ]
+        ],
+        "Tail fan -1": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Tail fan 0": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Tail fan 1": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Throat and head": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Turquoise crown": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ],
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ]
+        ]
+      },
+      "people": "Birdfolk",
+      "sha256": "d56deef71de00d7ceeaffec93c94add2bc7b8764ccff8ba94757bb761658d7b8"
+    },
+    "V306": {
+      "faction": "Hearthbound",
+      "meshes": {
+        "Bill": [
+          [
+            "Dyed surfaces",
+            "ceramic",
+            32,
+            "semantic"
+          ]
+        ],
+        "Brow and gaze": [
+          [
+            "Dyed surfaces",
+            "eye",
+            0,
+            "semantic"
+          ]
+        ],
+        "Cheek rosettes": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Cream embroidered apron": [
+          [
+            "Dyed surfaces",
+            "canvas",
+            32,
+            "semantic"
+          ]
+        ],
+        "Flower border": [
+          [
+            "Dyed surfaces",
+            "embroidery",
+            64,
+            "semantic"
+          ]
+        ],
+        "Flowered bell skirt": [
+          [
+            "Dyed surfaces",
+            "linen",
+            32,
+            "semantic"
+          ]
+        ],
+        "Gold tassel 0": [
+          [
+            "Dyed surfaces",
+            "silk",
+            32,
+            "semantic"
+          ],
+          [
+            "Hardware",
+            "metal",
+            16,
+            "standard-metal"
+          ]
+        ],
+        "Gold tassel 1": [
+          [
+            "Dyed surfaces",
+            "silk",
+            32,
+            "semantic"
+          ],
+          [
+            "Hardware",
+            "metal",
+            16,
+            "standard-metal"
+          ]
+        ],
+        "Gold tassel 2": [
+          [
+            "Dyed surfaces",
+            "silk",
+            32,
+            "semantic"
+          ],
+          [
+            "Hardware",
+            "metal",
+            16,
+            "standard-metal"
+          ]
+        ],
+        "Golden crest": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Joined chest and wing roots": [
+          [
+            "V306 source vest or coat textile",
+            "linen",
+            32,
+            "source-reviewed"
+          ],
+          [
+            "V306 source armhole transition binding",
+            "linen",
+            64,
+            "source-reviewed"
+          ],
+          [
+            "V306 source wing root plumage",
+            "feather",
+            32,
+            "source-reviewed"
+          ]
+        ],
+        "Joined legs and scaled ankles": [
+          [
+            "V306 source trouser textile",
+            "linen",
+            32,
+            "source-reviewed"
+          ],
+          [
+            "V306 source scaled tarsus",
+            "scale",
+            64,
+            "source-reviewed"
+          ]
+        ],
+        "Lace collar": [
+          [
+            "Dyed surfaces",
+            "linen",
+            64,
+            "semantic"
+          ]
+        ],
+        "Laced bodice": [
+          [
+            "Dyed surfaces",
+            "linen",
+            64,
+            "semantic"
+          ]
+        ],
+        "Left coverts": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left fan 0": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left fan 1": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left fan 2": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left fan 3": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left fan 4": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left hair ribbon": [
+          [
+            "Dyed surfaces",
+            "linen",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left hallux": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Left toe": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Left toe_inner": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Left toe_outer": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Nape feathers": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right coverts": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right fan 0": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right fan 1": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right fan 2": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right fan 3": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right fan 4": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right hair ribbon": [
+          [
+            "Dyed surfaces",
+            "linen",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right hallux": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right toe": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right toe_inner": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right toe_outer": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Tail fan -1": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Tail fan 0": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Tail fan 1": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Throat and head": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ]
+      },
+      "people": "Birdfolk",
+      "sha256": "befa107cb81f70d6ad95fd36ed2dcf5ef684adf0dcfba491cb735f82be6366ad"
+    },
+    "V114": {
+      "faction": "Skeld Watch",
+      "meshes": {
+        "Back battery": [
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ],
+          [
+            "Dyed surfaces",
+            "hard_shell",
+            32,
+            "semantic"
+          ]
+        ],
+        "Battery straps": [
+          [
+            "Dyed surfaces",
+            "leather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Battery vent": [
+          [
+            "Dyed surfaces",
+            "hard_shell",
+            32,
+            "semantic"
+          ]
+        ],
+        "Bill": [
+          [
+            "Dyed surfaces",
+            "ceramic",
+            32,
+            "semantic"
+          ]
+        ],
+        "Brass sight": [
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ],
+          [
+            "Dyed surfaces",
+            "glass",
+            0,
+            "semantic"
+          ]
+        ],
+        "Brow and gaze": [
+          [
+            "Dyed surfaces",
+            "eye",
+            0,
+            "semantic"
+          ]
+        ],
+        "Coat belt": [
+          [
+            "Dyed surfaces",
+            "leather",
+            32,
+            "semantic"
+          ],
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ]
+        ],
+        "Joined chest and wing roots": [
+          [
+            "V114 source vest or coat textile",
+            "wool",
+            64,
+            "source-reviewed"
+          ],
+          [
+            "V114 source armhole transition binding",
+            "leather",
+            32,
+            "source-reviewed"
+          ],
+          [
+            "V114 source wing root plumage",
+            "feather",
+            32,
+            "source-reviewed"
+          ]
+        ],
+        "Joined legs and scaled ankles": [
+          [
+            "V114 source trouser textile",
+            "linen",
+            64,
+            "source-reviewed"
+          ],
+          [
+            "V114 source scaled tarsus",
+            "scale",
+            64,
+            "source-reviewed"
+          ]
+        ],
+        "Left belt pouch": [
+          [
+            "Dyed surfaces",
+            "leather",
+            32,
+            "semantic"
+          ],
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ]
+        ],
+        "Left coat corner": [
+          [
+            "Dyed surfaces",
+            "linen",
+            64,
+            "semantic"
+          ]
+        ],
+        "Left coverts": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left fan 0": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left fan 1": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left fan 2": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left fan 3": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left fan 4": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left gaiter": [
+          [
+            "Dyed surfaces",
+            "wool",
+            64,
+            "semantic"
+          ],
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ]
+        ],
+        "Left hallux": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Left toe": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Left toe_inner": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Left toe_outer": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Nape feathers": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Pointed front": [
+          [
+            "Dyed surfaces",
+            "linen",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right belt pouch": [
+          [
+            "Dyed surfaces",
+            "leather",
+            32,
+            "semantic"
+          ],
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ]
+        ],
+        "Right coat corner": [
+          [
+            "Dyed surfaces",
+            "linen",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right coverts": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right fan 0": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right fan 1": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right fan 2": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right fan 3": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right fan 4": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right gaiter": [
+          [
+            "Dyed surfaces",
+            "wool",
+            64,
+            "semantic"
+          ],
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ]
+        ],
+        "Right hallux": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right toe": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right toe_inner": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right toe_outer": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Shield collar": [
+          [
+            "Dyed surfaces",
+            "linen",
+            64,
+            "semantic"
+          ]
+        ],
+        "Storm flap": [
+          [
+            "Dyed surfaces",
+            "linen",
+            64,
+            "semantic"
+          ],
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ]
+        ],
+        "Swept crest": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Tail fan -1": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Tail fan 0": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Tail fan 1": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Throat and head": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ]
+      },
+      "people": "Birdfolk",
+      "sha256": "104ccd9dfcd2cfa42582bf5d64970482080ad099bdddc672c516f50544805c97"
+    },
+    "V314": {
+      "faction": "Hearthbound",
+      "meshes": {
+        "Apron tassel 0": [
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ],
+          [
+            "Dyed surfaces",
+            "canvas",
+            32,
+            "semantic"
+          ]
+        ],
+        "Apron tassel 1": [
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ],
+          [
+            "Dyed surfaces",
+            "canvas",
+            32,
+            "semantic"
+          ]
+        ],
+        "Apron tassel 2": [
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ],
+          [
+            "Dyed surfaces",
+            "canvas",
+            32,
+            "semantic"
+          ]
+        ],
+        "Back tuck": [
+          [
+            "Dyed surfaces",
+            "linen",
+            64,
+            "semantic"
+          ]
+        ],
+        "Bill": [
+          [
+            "Dyed surfaces",
+            "ceramic",
+            32,
+            "semantic"
+          ]
+        ],
+        "Brow and gaze": [
+          [
+            "Dyed surfaces",
+            "eye",
+            0,
+            "semantic"
+          ]
+        ],
+        "Floral apron": [
+          [
+            "Dyed surfaces",
+            "canvas",
+            32,
+            "semantic"
+          ]
+        ],
+        "Flowered waistcoat": [
+          [
+            "Dyed surfaces",
+            "linen",
+            64,
+            "semantic"
+          ],
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ]
+        ],
+        "Joined chest and wing roots": [
+          [
+            "V314 source vest or coat textile",
+            "linen",
+            64,
+            "source-reviewed"
+          ],
+          [
+            "V314 source armhole transition binding",
+            "linen",
+            64,
+            "source-reviewed"
+          ],
+          [
+            "V314 source wing root plumage",
+            "feather",
+            32,
+            "source-reviewed"
+          ]
+        ],
+        "Joined legs and scaled ankles": [
+          [
+            "V314 source trouser textile",
+            "linen",
+            64,
+            "source-reviewed"
+          ],
+          [
+            "V314 source scaled tarsus",
+            "scale",
+            64,
+            "source-reviewed"
+          ]
+        ],
+        "Left checked lining": [
+          [
+            "Dyed surfaces",
+            "linen",
+            64,
+            "semantic"
+          ]
+        ],
+        "Left coat corner": [
+          [
+            "Dyed surfaces",
+            "linen",
+            64,
+            "semantic"
+          ],
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ]
+        ],
+        "Left coverts": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left fan 0": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left fan 1": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left fan 2": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left fan 3": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left fan 4": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left gaiter": [
+          [
+            "Dyed surfaces",
+            "wool",
+            64,
+            "semantic"
+          ]
+        ],
+        "Left hallux": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Left toe": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Left toe_inner": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Left toe_outer": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Nape feathers": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right checked lining": [
+          [
+            "Dyed surfaces",
+            "linen",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right coat corner": [
+          [
+            "Dyed surfaces",
+            "linen",
+            64,
+            "semantic"
+          ],
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ]
+        ],
+        "Right coverts": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right fan 0": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right fan 1": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right fan 2": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right fan 3": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right fan 4": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right gaiter": [
+          [
+            "Dyed surfaces",
+            "wool",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right hallux": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right toe": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right toe_inner": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right toe_outer": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Shield collar": [
+          [
+            "Dyed surfaces",
+            "linen",
+            64,
+            "semantic"
+          ]
+        ],
+        "Soot and back flowers": [
+          [
+            "Dyed surfaces",
+            "embroidery",
+            64,
+            "semantic"
+          ]
+        ],
+        "Swept crest": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Tail fan -1": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Tail fan 0": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Tail fan 1": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Throat and head": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Woven sash": [
+          [
+            "Dyed surfaces",
+            "linen",
+            64,
+            "semantic"
+          ]
+        ]
+      },
+      "people": "Birdfolk",
+      "sha256": "37cf800038a91cca825442c39bab2b90a2738853bdcb68c8d98b1ef34dc2e1af"
+    },
+    "V414": {
+      "faction": "Merefolk",
+      "meshes": {
+        "Bill": [
+          [
+            "Dyed surfaces",
+            "ceramic",
+            32,
+            "semantic"
+          ]
+        ],
+        "Brow and gaze": [
+          [
+            "Dyed surfaces",
+            "eye",
+            0,
+            "semantic"
+          ]
+        ],
+        "Fringe": [
+          [
+            "Dyed surfaces",
+            "hair",
+            64,
+            "semantic"
+          ]
+        ],
+        "Insignia 0": [
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ],
+          [
+            "Dyed surfaces",
+            "embroidery",
+            64,
+            "semantic"
+          ]
+        ],
+        "Insignia 1": [
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ],
+          [
+            "Dyed surfaces",
+            "embroidery",
+            64,
+            "semantic"
+          ]
+        ],
+        "Insignia 2": [
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ],
+          [
+            "Dyed surfaces",
+            "embroidery",
+            64,
+            "semantic"
+          ]
+        ],
+        "Insignia 3": [
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ],
+          [
+            "Dyed surfaces",
+            "embroidery",
+            64,
+            "semantic"
+          ]
+        ],
+        "Joined chest and wing roots": [
+          [
+            "V414 source vest or coat textile",
+            "wool",
+            64,
+            "source-reviewed"
+          ],
+          [
+            "V414 source armhole transition binding",
+            "embroidery",
+            64,
+            "source-reviewed"
+          ],
+          [
+            "V414 source wing root plumage",
+            "feather",
+            32,
+            "source-reviewed"
+          ]
+        ],
+        "Joined legs and scaled ankles": [
+          [
+            "V414 source trouser textile",
+            "linen",
+            64,
+            "source-reviewed"
+          ],
+          [
+            "V414 source scaled tarsus",
+            "scale",
+            64,
+            "source-reviewed"
+          ]
+        ],
+        "Left anklet": [
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ],
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Left back fringe": [
+          [
+            "Dyed surfaces",
+            "hair",
+            64,
+            "semantic"
+          ]
+        ],
+        "Left coat corner": [
+          [
+            "Dyed surfaces",
+            "linen",
+            64,
+            "semantic"
+          ]
+        ],
+        "Left coverts": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left fan 0": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left fan 1": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left fan 2": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left fan 3": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left fan 4": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left hallux": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Left toe": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Left toe_inner": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Left toe_outer": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Nape feathers": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Naval bars": [
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ]
+        ],
+        "Officer braid": [
+          [
+            "Dyed surfaces",
+            "hair",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right anklet": [
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ],
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right back fringe": [
+          [
+            "Dyed surfaces",
+            "hair",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right coat corner": [
+          [
+            "Dyed surfaces",
+            "linen",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right coverts": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right fan 0": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right fan 1": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right fan 2": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right fan 3": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right fan 4": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right hallux": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right toe": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right toe_inner": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right toe_outer": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Shield collar": [
+          [
+            "Dyed surfaces",
+            "linen",
+            64,
+            "semantic"
+          ]
+        ],
+        "Swept crest": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Tail fan -1": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Tail fan 0": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Tail fan 1": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Throat and head": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Throat pouch": [
+          [
+            "Dyed surfaces",
+            "leather",
+            32,
+            "semantic"
+          ]
+        ]
+      },
+      "people": "Birdfolk",
+      "sha256": "6f2f2480fa7f32d9860a5b961faf6ef4165815c38f1ad2efd6796b93c8ea1555"
+    },
+    "S106": {
+      "faction": "Skeld Watch",
+      "meshes": {
+        "Bill": [
+          [
+            "Dyed surfaces",
+            "ceramic",
+            32,
+            "semantic"
+          ]
+        ],
+        "Brow and gaze": [
+          [
+            "Dyed surfaces",
+            "eye",
+            0,
+            "semantic"
+          ]
+        ],
+        "Case harness": [
+          [
+            "Dyed surfaces",
+            "leather",
+            32,
+            "semantic"
+          ],
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ]
+        ],
+        "Crown feathers": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Cyan rescue lights": [
+          [
+            "Cyan rescue lights",
+            "emissive",
+            0,
+            "preserve-authored"
+          ]
+        ],
+        "Flared collar": [
+          [
+            "Hardware",
+            "metal",
+            16,
+            "standard-metal"
+          ]
+        ],
+        "Joined chest and wing roots": [
+          [
+            "S106 source vest or coat textile",
+            "canvas",
+            32,
+            "source-reviewed"
+          ],
+          [
+            "S106 source exposed shoulder transition",
+            "skin",
+            32,
+            "source-reviewed"
+          ],
+          [
+            "S106 source wing root plumage",
+            "feather",
+            32,
+            "source-reviewed"
+          ]
+        ],
+        "Joined legs and scaled ankles": [
+          [
+            "S106 source trouser textile",
+            "linen",
+            64,
+            "source-reviewed"
+          ],
+          [
+            "S106 source scaled tarsus",
+            "scale",
+            64,
+            "source-reviewed"
+          ]
+        ],
+        "Left Braking guards": [
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ]
+        ],
+        "Left Cyan rescue lights": [
+          [
+            "Cyan rescue lights",
+            "emissive",
+            0,
+            "preserve-authored"
+          ]
+        ],
+        "Left coverts": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left fan 0": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left fan 1": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left fan 2": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left fan 3": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left fan 4": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left hallux": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Left rescue case": [
+          [
+            "Dyed surfaces",
+            "canvas",
+            32,
+            "semantic"
+          ],
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ]
+        ],
+        "Left shin shell": [
+          [
+            "Hardware",
+            "metal",
+            16,
+            "standard-metal"
+          ],
+          [
+            "Dyed surfaces",
+            "hard_shell",
+            32,
+            "semantic"
+          ]
+        ],
+        "Left toe": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Left toe_inner": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Left toe_outer": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Nape feathers": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right Braking guards": [
+          [
+            "Hardware",
+            "metal",
+            16,
+            "standard-metal"
+          ]
+        ],
+        "Right Cyan rescue lights": [
+          [
+            "Cyan rescue lights",
+            "emissive",
+            0,
+            "preserve-authored"
+          ]
+        ],
+        "Right coverts": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right fan 0": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right fan 1": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right fan 2": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right fan 3": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right fan 4": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right hallux": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right rescue case": [
+          [
+            "Dyed surfaces",
+            "canvas",
+            32,
+            "semantic"
+          ],
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ]
+        ],
+        "Right shin shell": [
+          [
+            "Hardware",
+            "metal",
+            16,
+            "standard-metal"
+          ],
+          [
+            "Dyed surfaces",
+            "hard_shell",
+            32,
+            "semantic"
+          ]
+        ],
+        "Right toe": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right toe_inner": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Right toe_outer": [
+          [
+            "Dyed surfaces",
+            "scale",
+            64,
+            "semantic"
+          ]
+        ],
+        "Tail fan -1": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Tail fan 0": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Tail fan 1": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Tail socket": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Throat and head": [
+          [
+            "Dyed surfaces",
+            "feather",
+            32,
+            "semantic"
+          ]
+        ],
+        "Webbing": [
+          [
+            "Dyed surfaces",
+            "canvas",
+            32,
+            "semantic"
+          ],
+          [
+            "Hardware",
+            "metal",
+            32,
+            "standard-metal"
+          ]
+        ]
+      },
+      "people": "Birdfolk",
+      "sha256": "fd159cbd18faed351e42f83a71171ddba63182281daa8dcfe5ee9d9eae27bc78"
+    }
+  }
+}

@@ -1,0 +1,3209 @@
+{
+  "10m": {
+    "sha256": "e8dac18dd680d8d2e3e4923c8d1ad902433112517d405779909c9591ee315114",
+    "triangles_by_section": {
+      "paw": 1156,
+      "Right paw": 578,
+      "Left boot": 380,
+      "Right coin pocket": 524,
+      "Long tie": 332,
+      "Market apron": 1568,
+      "Cream brush": 168,
+      "Right boot": 380,
+      "Rear apron": 1568,
+      "Short tie": 332,
+      "Left coin pocket": 524,
+      "Left paw": 578,
+      "Cropped apple jacket": 2032
+    },
+    "method": "exact named close sections",
+    "clips": {
+      "action_833_pockets": {
+        "frames": 65,
+        "contact": {
+          "Cream brush/Rear apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Right coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Left coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Left coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Right coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Long tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Market apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Rear apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Cream brush/Cropped apple jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00097,
+            -0.00028
+          ],
+          "right_opposite_pocket_gap_mm": [
+            9.41227,
+            411.30009
+          ],
+          "left_paw_x_mm": [
+            -132.03701,
+            354.70984
+          ],
+          "right_paw_x_mm": [
+            -353.90148,
+            132.11209
+          ],
+          "left_pocket_x_mm": [
+            -124.45546,
+            -124.45542
+          ],
+          "right_pocket_x_mm": [
+            125.75365,
+            125.75368
+          ],
+          "left_opposite_pocket_gap_mm": [
+            9.74172,
+            406.41069
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.0004147006507082551,
+            "left_opposite_pocket_gap_mm": 352.2588312625885,
+            "left_paw_x_mm": 349.64488754406085,
+            "left_pocket_x_mm": -124.4554637050649,
+            "right_opposite_pocket_gap_mm": 351.6353666782379,
+            "right_paw_x_mm": -349.5734221667142,
+            "right_pocket_x_mm": 125.75368307299948
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.0004035360348098038,
+            "left_opposite_pocket_gap_mm": 353.09430956840515,
+            "left_paw_x_mm": 350.15522009503525,
+            "left_pocket_x_mm": -124.45544376082364,
+            "right_opposite_pocket_gap_mm": 350.84983706474304,
+            "right_paw_x_mm": -349.02839416972046,
+            "right_pocket_x_mm": 125.75366124389222
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.0002759007315944473,
+            "left_opposite_pocket_gap_mm": 353.5333275794983,
+            "left_paw_x_mm": 350.335360100839,
+            "left_pocket_x_mm": -124.45543699448004,
+            "right_opposite_pocket_gap_mm": 350.2720296382904,
+            "right_paw_x_mm": -348.6113154688867,
+            "right_pocket_x_mm": 125.75366155990379
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.00047156220261967974,
+            "left_opposite_pocket_gap_mm": 352.09426283836365,
+            "left_paw_x_mm": 349.00645441361934,
+            "left_pocket_x_mm": -124.45543856569091,
+            "right_opposite_pocket_gap_mm": 350.42256116867065,
+            "right_paw_x_mm": -348.717372739931,
+            "right_pocket_x_mm": 125.75367505116719
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.0003255353249187465,
+            "left_opposite_pocket_gap_mm": 347.40790724754333,
+            "left_paw_x_mm": 344.85314549070546,
+            "left_pocket_x_mm": -124.45545130010161,
+            "right_opposite_pocket_gap_mm": 351.27153992652893,
+            "right_paw_x_mm": -349.3027148547506,
+            "right_pocket_x_mm": 125.75367421859823
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.00044895534756506095,
+            "left_opposite_pocket_gap_mm": 338.31489086151123,
+            "left_paw_x_mm": 336.6443730209429,
+            "left_pocket_x_mm": -124.45543290172913,
+            "right_opposite_pocket_gap_mm": 352.75718569755554,
+            "right_paw_x_mm": -350.23876530964685,
+            "right_pocket_x_mm": 125.75366862154706
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.0003186038952662784,
+            "left_opposite_pocket_gap_mm": 314.2646551132202,
+            "left_paw_x_mm": 322.60440048214963,
+            "left_pocket_x_mm": -124.45543874308568,
+            "right_opposite_pocket_gap_mm": 354.8153340816498,
+            "right_paw_x_mm": -351.3532624690366,
+            "right_pocket_x_mm": 125.75365963344862
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.00039408064367307816,
+            "left_opposite_pocket_gap_mm": 282.40182995796204,
+            "left_paw_x_mm": 299.8640149128472,
+            "left_pocket_x_mm": -124.4554267942804,
+            "right_opposite_pocket_gap_mm": 357.3800027370453,
+            "right_paw_x_mm": -352.44970304444206,
+            "right_pocket_x_mm": 125.75366517580547
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.0004218827029944805,
+            "left_opposite_pocket_gap_mm": 260.69605350494385,
+            "left_paw_x_mm": 275.35723813515494,
+            "left_pocket_x_mm": -124.4554338774004,
+            "right_opposite_pocket_gap_mm": 360.3819012641907,
+            "right_paw_x_mm": -353.3230848316001,
+            "right_pocket_x_mm": 125.75367091870814
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.0004380099198897369,
+            "left_opposite_pocket_gap_mm": 258.02621245384216,
+            "left_paw_x_mm": 266.1919683701521,
+            "left_pocket_x_mm": -124.45542953122838,
+            "right_opposite_pocket_gap_mm": 363.7487292289734,
+            "right_paw_x_mm": -353.7763180975494,
+            "right_pocket_x_mm": 125.75366544319988
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.000509517462887743,
+            "left_opposite_pocket_gap_mm": 250.4388988018036,
+            "left_paw_x_mm": 257.0562209263664,
+            "left_pocket_x_mm": -124.45544172711924,
+            "right_opposite_pocket_gap_mm": 367.4049377441406,
+            "right_paw_x_mm": -353.63317541438397,
+            "right_pocket_x_mm": 125.75367685000231
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.0005651889409818978,
+            "left_opposite_pocket_gap_mm": 209.39643681049347,
+            "left_paw_x_mm": 204.3131080217066,
+            "left_pocket_x_mm": -124.45542285358216,
+            "right_opposite_pocket_gap_mm": 371.27262353897095,
+            "right_paw_x_mm": -352.75147293657517,
+            "right_pocket_x_mm": 125.75365684403876
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.0004734996537081315,
+            "left_opposite_pocket_gap_mm": 163.50124776363373,
+            "left_paw_x_mm": 136.98484212335936,
+            "left_pocket_x_mm": -124.45543874308568,
+            "right_opposite_pocket_gap_mm": 375.2730190753937,
+            "right_paw_x_mm": -351.0327821988103,
+            "right_pocket_x_mm": 125.75365963344862
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.0005435171601675393,
+            "left_opposite_pocket_gap_mm": 140.3222531080246,
+            "left_paw_x_mm": 96.11268477805596,
+            "left_pocket_x_mm": -124.45543874308568,
+            "right_opposite_pocket_gap_mm": 379.32637333869934,
+            "right_paw_x_mm": -348.4299953766507,
+            "right_pocket_x_mm": 125.75365963344862
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.0006589899044229242,
+            "left_opposite_pocket_gap_mm": 115.80224335193634,
+            "left_paw_x_mm": 65.77576828741394,
+            "left_pocket_x_mm": -124.45544141034286,
+            "right_opposite_pocket_gap_mm": 383.3550214767456,
+            "right_paw_x_mm": -344.95275687301773,
+            "right_pocket_x_mm": 125.75366327365887
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.0006850423233117908,
+            "left_opposite_pocket_gap_mm": 44.9192151427269,
+            "left_paw_x_mm": -12.996098394766669,
+            "left_pocket_x_mm": -124.4554385403488,
+            "right_opposite_pocket_gap_mm": 387.2837424278259,
+            "right_paw_x_mm": -340.6688596792859,
+            "right_pocket_x_mm": 125.75367383573806
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.0007101506298567983,
+            "left_opposite_pocket_gap_mm": 11.183843947947025,
+            "left_paw_x_mm": -84.43373988951203,
+            "left_pocket_x_mm": -124.45545235813475,
+            "right_opposite_pocket_gap_mm": 391.04142785072327,
+            "right_paw_x_mm": -335.70374213272316,
+            "right_pocket_x_mm": 125.75367257169177
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.0006507875127681473,
+            "left_opposite_pocket_gap_mm": 10.481531731784344,
+            "left_paw_x_mm": -104.62996374628888,
+            "left_pocket_x_mm": -124.4554171706138,
+            "right_opposite_pocket_gap_mm": 394.56185698509216,
+            "right_paw_x_mm": -330.23603645501527,
+            "right_pocket_x_mm": 125.75365213425086
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.0007270161859196378,
+            "left_opposite_pocket_gap_mm": 21.010685712099075,
+            "left_paw_x_mm": -120.92090187083303,
+            "left_pocket_x_mm": -124.45543850233562,
+            "right_opposite_pocket_gap_mm": 397.7845013141632,
+            "right_paw_x_mm": -324.49121483372335,
+            "right_pocket_x_mm": 125.7536578893078
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.0007550822829216486,
+            "left_opposite_pocket_gap_mm": 33.49081426858902,
+            "left_paw_x_mm": -131.75454584106936,
+            "left_pocket_x_mm": -124.45543942732267,
+            "right_opposite_pocket_gap_mm": 400.65446496009827,
+            "right_paw_x_mm": -318.7326387612653,
+            "right_pocket_x_mm": 125.75366159636667
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.0007141018159018131,
+            "left_opposite_pocket_gap_mm": 30.362499877810478,
+            "left_paw_x_mm": -131.82607123897492,
+            "left_pocket_x_mm": -124.45544436269877,
+            "right_opposite_pocket_gap_mm": 403.1221270561218,
+            "right_paw_x_mm": -313.2505406452892,
+            "right_pocket_x_mm": 125.75366812929828
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.0007264700343512231,
+            "left_opposite_pocket_gap_mm": 12.914998456835747,
+            "left_paw_x_mm": -131.90496304130133,
+            "left_pocket_x_mm": -124.45544016224389,
+            "right_opposite_pocket_gap_mm": 405.14251589775085,
+            "right_paw_x_mm": -308.350898438674,
+            "right_pocket_x_mm": 125.75368476852313
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.0007585277899124776,
+            "left_opposite_pocket_gap_mm": 13.850822113454342,
+            "left_paw_x_mm": -132.0020619966639,
+            "left_pocket_x_mm": -124.45544410927766,
+            "right_opposite_pocket_gap_mm": 406.6730737686157,
+            "right_paw_x_mm": -304.34076705420995,
+            "right_pocket_x_mm": 125.75366329796746
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.0008136575502248888,
+            "left_opposite_pocket_gap_mm": 13.815315440297127,
+            "left_paw_x_mm": -132.03033165330382,
+            "left_pocket_x_mm": -124.45543189438023,
+            "right_opposite_pocket_gap_mm": 407.6727628707886,
+            "right_paw_x_mm": -301.5149330386275,
+            "right_pocket_x_mm": 125.75366924141593
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.0008181099246939993,
+            "left_opposite_pocket_gap_mm": 13.814286328852177,
+            "left_paw_x_mm": -132.02980747528835,
+            "left_pocket_x_mm": -124.45542550183275,
+            "right_opposite_pocket_gap_mm": 408.1307351589203,
+            "right_paw_x_mm": -300.0498906819654,
+            "right_pocket_x_mm": 125.75366347420469
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.0007796085128575214,
+            "left_opposite_pocket_gap_mm": 13.814524747431278,
+            "left_paw_x_mm": -132.03000119038387,
+            "left_pocket_x_mm": -124.45542550183275,
+            "right_opposite_pocket_gap_mm": 408.47092866897583,
+            "right_paw_x_mm": -298.85951522454667,
+            "right_pocket_x_mm": 125.75366347420469
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.0009137280017057492,
+            "left_opposite_pocket_gap_mm": 13.814345933496952,
+            "left_paw_x_mm": -132.03067736903475,
+            "left_pocket_x_mm": -124.45542550183275,
+            "right_opposite_pocket_gap_mm": 408.8331460952759,
+            "right_paw_x_mm": -297.564218607717,
+            "right_pocket_x_mm": 125.75366347420469
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.000918462433219247,
+            "left_opposite_pocket_gap_mm": 13.814524747431278,
+            "left_paw_x_mm": -132.03121161302633,
+            "left_pocket_x_mm": -124.45542550183275,
+            "right_opposite_pocket_gap_mm": 409.2128276824951,
+            "right_paw_x_mm": -296.1734517457637,
+            "right_pocket_x_mm": 125.75366347420469
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.0008928573151933961,
+            "left_opposite_pocket_gap_mm": 13.814331032335758,
+            "left_paw_x_mm": -132.03223939754267,
+            "left_pocket_x_mm": -124.45542550183275,
+            "right_opposite_pocket_gap_mm": 409.60559248924255,
+            "right_paw_x_mm": -294.6975329454909,
+            "right_pocket_x_mm": 125.75366347420469
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.0008712349313100276,
+            "left_opposite_pocket_gap_mm": 13.814450241625309,
+            "left_paw_x_mm": -132.03310054399975,
+            "left_pocket_x_mm": -124.45542550183275,
+            "right_opposite_pocket_gap_mm": 410.00688076019287,
+            "right_paw_x_mm": -293.1488333864415,
+            "right_pocket_x_mm": 125.75366347420469
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.0008958286343840882,
+            "left_opposite_pocket_gap_mm": 13.814406469464302,
+            "left_paw_x_mm": -132.03430485672655,
+            "left_pocket_x_mm": -124.45542550183275,
+            "right_opposite_pocket_gap_mm": 410.41213274002075,
+            "right_paw_x_mm": -291.5401948576278,
+            "right_pocket_x_mm": 125.75366347420469
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.0008677849905325274,
+            "left_opposite_pocket_gap_mm": 13.814509846270084,
+            "left_paw_x_mm": -132.03544174060005,
+            "left_pocket_x_mm": -124.45542550183275,
+            "right_opposite_pocket_gap_mm": 410.81705689430237,
+            "right_paw_x_mm": -289.88585127432657,
+            "right_pocket_x_mm": 125.75366347420469
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.0009415300610271515,
+            "left_opposite_pocket_gap_mm": 13.814376667141914,
+            "left_paw_x_mm": -132.0370055713133,
+            "left_pocket_x_mm": -124.45542550183275,
+            "right_opposite_pocket_gap_mm": 411.21751070022583,
+            "right_paw_x_mm": -288.2011629935456,
+            "right_pocket_x_mm": 125.75366347420469
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.0008404841764786397,
+            "left_opposite_pocket_gap_mm": 13.820475898683071,
+            "left_paw_x_mm": -132.0356324666721,
+            "left_pocket_x_mm": -124.45545486700372,
+            "right_opposite_pocket_gap_mm": 411.30009293556213,
+            "right_paw_x_mm": -287.52577846082875,
+            "right_pocket_x_mm": 125.75365997984592
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.000806945308795548,
+            "left_opposite_pocket_gap_mm": 31.97164088487625,
+            "left_paw_x_mm": -131.82901467985107,
+            "left_pocket_x_mm": -124.45542918277435,
+            "right_opposite_pocket_gap_mm": 407.92661905288696,
+            "right_paw_x_mm": -297.7102471340029,
+            "right_pocket_x_mm": 125.75366605699159
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.0007208141141745728,
+            "left_opposite_pocket_gap_mm": 9.74172167479992,
+            "left_paw_x_mm": -103.34049857559457,
+            "left_pocket_x_mm": -124.45542725677393,
+            "right_opposite_pocket_gap_mm": 401.00350975990295,
+            "right_paw_x_mm": -315.7221199350154,
+            "right_pocket_x_mm": 125.75366159636667
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.0006683958417852409,
+            "left_opposite_pocket_gap_mm": 122.69934266805649,
+            "left_paw_x_mm": 72.89110664772777,
+            "left_pocket_x_mm": -124.45544179047451,
+            "right_opposite_pocket_gap_mm": 391.452819108963,
+            "right_paw_x_mm": -334.2041640930263,
+            "right_pocket_x_mm": 125.7536637294448
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.0005778077820650651,
+            "left_opposite_pocket_gap_mm": 210.61228215694427,
+            "left_paw_x_mm": 206.81623345279414,
+            "left_pocket_x_mm": -124.45544898129847,
+            "right_opposite_pocket_gap_mm": 380.5350959300995,
+            "right_paw_x_mm": -347.51631002476876,
+            "right_pocket_x_mm": 125.75365317344277
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.0005509812126547331,
+            "left_opposite_pocket_gap_mm": 260.201096534729,
+            "left_paw_x_mm": 274.61380212619946,
+            "left_pocket_x_mm": -124.4554338774004,
+            "right_opposite_pocket_gap_mm": 369.9401915073395,
+            "right_paw_x_mm": -353.5173369577228,
+            "right_pocket_x_mm": 125.75367091870814
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.00040247971355711343,
+            "left_opposite_pocket_gap_mm": 321.21530175209045,
+            "left_paw_x_mm": 328.7239123498444,
+            "left_pocket_x_mm": -124.45544972889074,
+            "right_opposite_pocket_gap_mm": 361.6025745868683,
+            "right_paw_x_mm": -353.9014805595201,
+            "right_pocket_x_mm": 125.75367198828577
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.0004392943253606063,
+            "left_opposite_pocket_gap_mm": 342.23243594169617,
+            "left_paw_x_mm": 344.22143326748085,
+            "left_pocket_x_mm": -124.45544167009949,
+            "right_opposite_pocket_gap_mm": 357.4375808238983,
+            "right_paw_x_mm": -352.73409387985623,
+            "right_pocket_x_mm": 125.75366283002724
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.00034588228459142556,
+            "left_opposite_pocket_gap_mm": 343.8708186149597,
+            "left_paw_x_mm": 345.1631615119698,
+            "left_pocket_x_mm": -124.4554249633129,
+            "right_opposite_pocket_gap_mm": 355.7262718677521,
+            "right_paw_x_mm": -351.5822273257293,
+            "right_pocket_x_mm": 125.75365892242257
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.00044767989493266214,
+            "left_opposite_pocket_gap_mm": 350.00303387641907,
+            "left_paw_x_mm": 348.17773798222385,
+            "left_pocket_x_mm": -124.45543966807273,
+            "right_opposite_pocket_gap_mm": 339.87846970558167,
+            "right_paw_x_mm": -338.2864257484946,
+            "right_pocket_x_mm": 125.75365912296839
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.0005730823318117473,
+            "left_opposite_pocket_gap_mm": 356.1067581176758,
+            "left_paw_x_mm": 352.14899818805816,
+            "left_pocket_x_mm": -124.45543832494086,
+            "right_opposite_pocket_gap_mm": 277.179479598999,
+            "right_paw_x_mm": -295.247858939381,
+            "right_pocket_x_mm": 125.75365914119982
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.0006627264497183205,
+            "left_opposite_pocket_gap_mm": 364.04699087142944,
+            "left_paw_x_mm": 354.7098449373667,
+            "left_pocket_x_mm": -124.45544142301391,
+            "right_opposite_pocket_gap_mm": 257.4478089809418,
+            "right_paw_x_mm": -264.1954904359887,
+            "right_pocket_x_mm": 125.75366222838981
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.0006786210633435985,
+            "left_opposite_pocket_gap_mm": 372.9496896266937,
+            "left_paw_x_mm": 353.9233619132928,
+            "left_pocket_x_mm": -124.45543784977627,
+            "right_opposite_pocket_gap_mm": 182.75152146816254,
+            "right_paw_x_mm": -168.54055169233797,
+            "right_pocket_x_mm": 125.75365736059614
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.0007870950184951653,
+            "left_opposite_pocket_gap_mm": 381.9321393966675,
+            "left_paw_x_mm": 348.87211917072625,
+            "left_pocket_x_mm": -124.45543985180304,
+            "right_opposite_pocket_gap_mm": 128.2862424850464,
+            "right_paw_x_mm": -82.78067249204612,
+            "right_pocket_x_mm": 125.75367182420284
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.0008037189900278463,
+            "left_opposite_pocket_gap_mm": 390.1948928833008,
+            "left_paw_x_mm": 339.96201616472905,
+            "left_pocket_x_mm": -124.45544334901433,
+            "right_opposite_pocket_gap_mm": 10.761851444840431,
+            "right_paw_x_mm": 78.71443391027421,
+            "right_pocket_x_mm": 125.75366453770518
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.0008044932542361494,
+            "left_opposite_pocket_gap_mm": 397.0935046672821,
+            "left_paw_x_mm": 328.891088828928,
+            "left_pocket_x_mm": -124.45543257228168,
+            "right_opposite_pocket_gap_mm": 22.05681800842285,
+            "right_paw_x_mm": 122.24600176499608,
+            "right_pocket_x_mm": 125.75365647941001
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.0009718155524751637,
+            "left_opposite_pocket_gap_mm": 402.1542966365814,
+            "left_paw_x_mm": 318.31022094836277,
+            "left_pocket_x_mm": -124.4554390218489,
+            "right_opposite_pocket_gap_mm": 20.526468753814697,
+            "right_paw_x_mm": 131.78451621967247,
+            "right_pocket_x_mm": 125.7536589649626
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.0009591024081601063,
+            "left_opposite_pocket_gap_mm": 405.01752495765686,
+            "left_paw_x_mm": 311.2610906450446,
+            "left_pocket_x_mm": -124.45544143568496,
+            "right_opposite_pocket_gap_mm": 13.757174834609032,
+            "right_paw_x_mm": 131.87272054083803,
+            "right_pocket_x_mm": 125.75366208253833
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.000886158659341163,
+            "left_opposite_pocket_gap_mm": 405.6016504764557,
+            "left_paw_x_mm": 309.70984376461456,
+            "left_pocket_x_mm": -124.45542550183275,
+            "right_opposite_pocket_gap_mm": 13.485888950526714,
+            "right_paw_x_mm": 132.11209188841033,
+            "right_pocket_x_mm": 125.75366347420469
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.0008573406375944614,
+            "left_opposite_pocket_gap_mm": 405.81199526786804,
+            "left_paw_x_mm": 309.12109273197376,
+            "left_pocket_x_mm": -124.45542550183275,
+            "right_opposite_pocket_gap_mm": 13.486008159816265,
+            "right_paw_x_mm": 132.09336239697362,
+            "right_pocket_x_mm": 125.75366347420469
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.0009330681223218562,
+            "left_opposite_pocket_gap_mm": 406.08271956443787,
+            "left_paw_x_mm": 308.3475670367919,
+            "left_pocket_x_mm": -124.45542550183275,
+            "right_opposite_pocket_gap_mm": 13.48587404936552,
+            "right_paw_x_mm": 132.0792037574716,
+            "right_pocket_x_mm": 125.75366347420469
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.0009457497753828648,
+            "left_opposite_pocket_gap_mm": 406.41069412231445,
+            "left_paw_x_mm": 307.39304774982037,
+            "left_pocket_x_mm": -124.45542550183275,
+            "right_opposite_pocket_gap_mm": 13.486157171428204,
+            "right_paw_x_mm": 132.06647418009112,
+            "right_pocket_x_mm": 125.75366347420469
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.0008958196531239082,
+            "left_opposite_pocket_gap_mm": 406.15370869636536,
+            "left_paw_x_mm": 308.0314777154135,
+            "left_pocket_x_mm": -124.45542550183275,
+            "right_opposite_pocket_gap_mm": 13.532924465835094,
+            "right_paw_x_mm": 132.0307456794843,
+            "right_pocket_x_mm": 125.7536690651787
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.0008256055252786609,
+            "left_opposite_pocket_gap_mm": 402.96226739883423,
+            "left_paw_x_mm": 316.14638539717964,
+            "left_pocket_x_mm": -124.45542494430632,
+            "right_opposite_pocket_gap_mm": 31.857717782258987,
+            "right_paw_x_mm": 131.75228351336483,
+            "right_pocket_x_mm": 125.7536624107042
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.0008978333880804712,
+            "left_opposite_pocket_gap_mm": 397.0849812030792,
+            "left_paw_x_mm": 328.6172669369914,
+            "left_pocket_x_mm": -124.45541757608757,
+            "right_opposite_pocket_gap_mm": 9.412272833287716,
+            "right_paw_x_mm": 106.65168393527846,
+            "right_pocket_x_mm": 125.75365476565493
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.0006723740852976334,
+            "left_opposite_pocket_gap_mm": 389.0792727470398,
+            "left_paw_x_mm": 341.12212989358426,
+            "left_pocket_x_mm": -124.45542212499647,
+            "right_opposite_pocket_gap_mm": 65.34885615110397,
+            "right_paw_x_mm": -14.229739600039544,
+            "right_pocket_x_mm": 125.75367152034556
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.0006575087923010869,
+            "left_opposite_pocket_gap_mm": 379.71287965774536,
+            "left_paw_x_mm": 350.2361702795929,
+            "left_pocket_x_mm": -124.45542765591217,
+            "right_opposite_pocket_gap_mm": 155.0881564617157,
+            "right_paw_x_mm": -126.82221381497601,
+            "right_pocket_x_mm": 125.75367801073713
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.0004419655965648417,
+            "left_opposite_pocket_gap_mm": 370.0297176837921,
+            "left_paw_x_mm": 354.3285676072129,
+            "left_pocket_x_mm": -124.4554320274263,
+            "right_opposite_pocket_gap_mm": 256.9428086280823,
+            "right_paw_x_mm": -264.2993073468875,
+            "right_pocket_x_mm": 125.75365239556812
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.0005077947662357474,
+            "left_opposite_pocket_gap_mm": 361.2794578075409,
+            "left_paw_x_mm": 353.90216274774883,
+            "left_pocket_x_mm": -124.4554363229141,
+            "right_opposite_pocket_gap_mm": 275.5697965621948,
+            "right_paw_x_mm": -294.01178130353475,
+            "right_pocket_x_mm": 125.7536621311555
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.0004333114134169591,
+            "left_opposite_pocket_gap_mm": 354.7687828540802,
+            "left_paw_x_mm": 351.2282474378569,
+            "left_pocket_x_mm": -124.45543315515023,
+            "right_opposite_pocket_gap_mm": 339.04945850372314,
+            "right_paw_x_mm": -338.3066536445386,
+            "right_pocket_x_mm": 125.75365417009466
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.0004695933739640168,
+            "left_opposite_pocket_gap_mm": 351.7383635044098,
+            "left_paw_x_mm": 349.3155795740167,
+            "left_pocket_x_mm": -124.45543315515023,
+            "right_opposite_pocket_gap_mm": 351.77817940711975,
+            "right_paw_x_mm": -349.6064579504964,
+            "right_pocket_x_mm": 125.75365729982468
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.0004147006507082551,
+            "left_opposite_pocket_gap_mm": 352.2588312625885,
+            "left_paw_x_mm": 349.64488754406085,
+            "left_pocket_x_mm": -124.4554637050649,
+            "right_opposite_pocket_gap_mm": 351.6353666782379,
+            "right_paw_x_mm": -349.5734221667142,
+            "right_pocket_x_mm": 125.75368307299948
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Cream brush/Rear apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Right coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Left coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Left coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Right coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Long tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Market apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Rear apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Cream brush/Cropped apple jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00053,
+            -0.00022
+          ],
+          "right_opposite_pocket_gap_mm": [
+            341.44765,
+            361.0172
+          ],
+          "left_paw_x_mm": [
+            342.25569,
+            352.8656
+          ],
+          "right_paw_x_mm": [
+            -353.52511,
+            -342.8833
+          ],
+          "left_pocket_x_mm": [
+            -124.45546,
+            -124.45542
+          ],
+          "right_pocket_x_mm": [
+            125.75365,
+            125.75369
+          ],
+          "left_opposite_pocket_gap_mm": [
+            340.03177,
+            361.43628
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Cream brush/Rear apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Right coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Left coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Left coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Right coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Long tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Market apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Rear apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Cream brush/Cropped apple jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00223,
+            2.04326
+          ],
+          "right_opposite_pocket_gap_mm": [
+            316.52939,
+            393.40773
+          ],
+          "left_paw_x_mm": [
+            333.25816,
+            353.58599
+          ],
+          "right_paw_x_mm": [
+            -354.14098,
+            -333.31309
+          ],
+          "left_pocket_x_mm": [
+            -124.45539,
+            -124.45528
+          ],
+          "right_pocket_x_mm": [
+            125.75351,
+            125.75361
+          ],
+          "left_opposite_pocket_gap_mm": [
+            317.3798,
+            393.2406
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Cream brush/Rear apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Right coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Left coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Left coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Right coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Long tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Market apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Rear apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Cream brush/Cropped apple jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00048,
+            -0.00018
+          ],
+          "right_opposite_pocket_gap_mm": [
+            344.51213,
+            365.15847
+          ],
+          "left_paw_x_mm": [
+            342.2557,
+            352.86123
+          ],
+          "right_paw_x_mm": [
+            -353.52512,
+            -342.88342
+          ],
+          "left_pocket_x_mm": [
+            -124.45547,
+            -124.45538
+          ],
+          "right_pocket_x_mm": [
+            125.75361,
+            125.75368
+          ],
+          "left_opposite_pocket_gap_mm": [
+            344.72704,
+            366.98499
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Cream brush/Rear apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Right coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Left coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Left coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Right coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Long tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Market apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Rear apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Cream brush/Cropped apple jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00151,
+            -0.00013
+          ],
+          "right_opposite_pocket_gap_mm": [
+            338.50998,
+            379.81221
+          ],
+          "left_paw_x_mm": [
+            342.34771,
+            354.17929
+          ],
+          "right_paw_x_mm": [
+            -354.80259,
+            -342.55801
+          ],
+          "left_pocket_x_mm": [
+            -124.45542,
+            -124.45536
+          ],
+          "right_pocket_x_mm": [
+            125.75358,
+            125.75365
+          ],
+          "left_opposite_pocket_gap_mm": [
+            338.44054,
+            380.26211
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; opposite-pocket reach and named garment clearance; not a live solver"
+  },
+  "40m": {
+    "sha256": "e1aa1009b66540562055601a087116d74b97a24778a9f6b945e83798fe83a1b9",
+    "triangles_by_section": {
+      "paw": 214,
+      "Right paw": 107,
+      "Left boot": 166,
+      "Right coin pocket": 102,
+      "Long tie": 76,
+      "Market apron": 332,
+      "Cream brush": 82,
+      "Right boot": 166,
+      "Rear apron": 332,
+      "Short tie": 60,
+      "Left coin pocket": 102,
+      "Left paw": 107,
+      "Cropped apple jacket": 388
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_833_pockets": {
+        "frames": 65,
+        "contact": {
+          "Cream brush/Rear apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Right coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Left coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Left coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Right coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Long tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Market apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Rear apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Cream brush/Cropped apple jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.47411,
+            -0.47358
+          ],
+          "right_opposite_pocket_gap_mm": [
+            12.10786,
+            475.40462
+          ],
+          "left_paw_x_mm": [
+            -128.83966,
+            355.07443
+          ],
+          "right_paw_x_mm": [
+            -352.90903,
+            130.45191
+          ],
+          "left_pocket_x_mm": [
+            -124.59282,
+            -124.59278
+          ],
+          "right_pocket_x_mm": [
+            124.59288,
+            124.59291
+          ],
+          "left_opposite_pocket_gap_mm": [
+            10.04471,
+            463.11206
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.4736720002256334,
+            "left_opposite_pocket_gap_mm": 361.3636791706085,
+            "left_paw_x_mm": 349.91380073166835,
+            "left_pocket_x_mm": -124.59281435221192,
+            "right_opposite_pocket_gap_mm": 362.10206151008606,
+            "right_paw_x_mm": -348.51969241490826,
+            "right_pocket_x_mm": 124.59291124004659
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.4736994160339236,
+            "left_opposite_pocket_gap_mm": 363.0741536617279,
+            "left_paw_x_mm": 350.4266809360147,
+            "left_pocket_x_mm": -124.59281086921692,
+            "right_opposite_pocket_gap_mm": 360.6378436088562,
+            "right_paw_x_mm": -347.97407709402484,
+            "right_pocket_x_mm": 124.59289927671595
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.4737272101920098,
+            "left_opposite_pocket_gap_mm": 364.17490243911743,
+            "left_paw_x_mm": 350.6099499505142,
+            "left_pocket_x_mm": -124.59279757326212,
+            "right_opposite_pocket_gap_mm": 359.58361625671387,
+            "right_paw_x_mm": -347.55685940611784,
+            "right_pocket_x_mm": 124.5928872830984
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.4737357085105032,
+            "left_opposite_pocket_gap_mm": 362.6081049442291,
+            "left_paw_x_mm": 349.3015177437825,
+            "left_pocket_x_mm": -124.59279820928728,
+            "right_opposite_pocket_gap_mm": 359.96896028518677,
+            "right_paw_x_mm": -347.66351193340904,
+            "right_pocket_x_mm": 124.59289688404982
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.47358160372823477,
+            "left_opposite_pocket_gap_mm": 356.68760538101196,
+            "left_paw_x_mm": 345.24325534627945,
+            "left_pocket_x_mm": -124.59280193457758,
+            "right_opposite_pocket_gap_mm": 361.73149943351746,
+            "right_paw_x_mm": -348.2507010401808,
+            "right_pocket_x_mm": 124.59288592018733
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.47366967191919684,
+            "left_opposite_pocket_gap_mm": 343.7654376029968,
+            "left_paw_x_mm": 337.2640257398483,
+            "left_pocket_x_mm": -124.59280299461955,
+            "right_opposite_pocket_gap_mm": 364.7402226924896,
+            "right_paw_x_mm": -349.19175293844967,
+            "right_pocket_x_mm": 124.59287674325269
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.4736974951811135,
+            "left_opposite_pocket_gap_mm": 320.3064501285553,
+            "left_paw_x_mm": 323.61036216096926,
+            "left_pocket_x_mm": -124.59279339366812,
+            "right_opposite_pocket_gap_mm": 368.8566982746124,
+            "right_paw_x_mm": -350.3170517192879,
+            "right_pocket_x_mm": 124.59287713698255
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.4737919953186065,
+            "left_opposite_pocket_gap_mm": 287.5365614891052,
+            "left_paw_x_mm": 301.35986979665427,
+            "left_pocket_x_mm": -124.59278978952547,
+            "right_opposite_pocket_gap_mm": 373.93662333488464,
+            "right_paw_x_mm": -351.43317894887196,
+            "right_pocket_x_mm": 124.59288867629641
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.47373073175549507,
+            "left_opposite_pocket_gap_mm": 265.79585671424866,
+            "left_paw_x_mm": 277.1568567001174,
+            "left_pocket_x_mm": -124.5927989361732,
+            "right_opposite_pocket_gap_mm": 379.8304498195648,
+            "right_paw_x_mm": -352.33812722457844,
+            "right_pocket_x_mm": 124.59289909499448
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.4736532864626497,
+            "left_opposite_pocket_gap_mm": 266.6694223880768,
+            "left_paw_x_mm": 268.0337777719122,
+            "left_pocket_x_mm": -124.59280148027389,
+            "right_opposite_pocket_gap_mm": 386.38412952423096,
+            "right_paw_x_mm": -352.83757829424087,
+            "right_pocket_x_mm": 124.59288852486183
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.4737665003631264,
+            "left_opposite_pocket_gap_mm": 259.2339515686035,
+            "left_paw_x_mm": 259.022544757486,
+            "left_pocket_x_mm": -124.59279424170168,
+            "right_opposite_pocket_gap_mm": 393.44096183776855,
+            "right_paw_x_mm": -352.75768174737846,
+            "right_pocket_x_mm": 124.59289025121588
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.4738075949717313,
+            "left_opposite_pocket_gap_mm": 216.84704720973969,
+            "left_paw_x_mm": 206.571692022784,
+            "left_pocket_x_mm": -124.5928063867538,
+            "right_opposite_pocket_gap_mm": 400.8440971374512,
+            "right_paw_x_mm": -351.9578161578493,
+            "right_pocket_x_mm": 124.59288431498094
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.4737579438369721,
+            "left_opposite_pocket_gap_mm": 170.4072654247284,
+            "left_paw_x_mm": 139.35304172520566,
+            "left_pocket_x_mm": -124.59279787613124,
+            "right_opposite_pocket_gap_mm": 408.4383547306061,
+            "right_paw_x_mm": -350.339823416647,
+            "right_pocket_x_mm": 124.5928998521673
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.47374676796607673,
+            "left_opposite_pocket_gap_mm": 147.27069437503815,
+            "left_paw_x_mm": 98.62431472745435,
+            "left_pocket_x_mm": -124.59280048080576,
+            "right_opposite_pocket_gap_mm": 416.07290506362915,
+            "right_paw_x_mm": -347.8563955895187,
+            "right_pocket_x_mm": 124.59288810084506
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.4738599818665534,
+            "left_opposite_pocket_gap_mm": 122.5375384092331,
+            "left_paw_x_mm": 68.63342654739915,
+            "left_pocket_x_mm": -124.5928063867538,
+            "right_opposite_pocket_gap_mm": 423.60401153564453,
+            "right_paw_x_mm": -344.51521925514726,
+            "right_pocket_x_mm": 124.5928777124339
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.4738398129120469,
+            "left_opposite_pocket_gap_mm": 55.40113151073456,
+            "left_paw_x_mm": -9.73091688677508,
+            "left_pocket_x_mm": -124.5928159574183,
+            "right_opposite_pocket_gap_mm": 430.89717626571655,
+            "right_paw_x_mm": -340.3815363869449,
+            "right_pocket_x_mm": 124.59288080169902
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.47393955173902214,
+            "left_opposite_pocket_gap_mm": 16.448751091957092,
+            "left_paw_x_mm": -81.02062429884091,
+            "left_pocket_x_mm": -124.59282301426903,
+            "right_opposite_pocket_gap_mm": 437.82860040664673,
+            "right_paw_x_mm": -335.5767059749758,
+            "right_pocket_x_mm": 124.59288195260172
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.4738664720207453,
+            "left_opposite_pocket_gap_mm": 11.725758202373981,
+            "left_paw_x_mm": -101.18378693320481,
+            "left_pocket_x_mm": -124.59279654350708,
+            "right_opposite_pocket_gap_mm": 444.2862272262573,
+            "right_paw_x_mm": -330.2747820537102,
+            "right_pocket_x_mm": 124.59288903973936
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.473905325634405,
+            "left_opposite_pocket_gap_mm": 26.232721284031868,
+            "left_paw_x_mm": -117.48160827409458,
+            "left_pocket_x_mm": -124.59280787081254,
+            "right_opposite_pocket_gap_mm": 450.17024874687195,
+            "right_paw_x_mm": -324.6956056144637,
+            "right_pocket_x_mm": 124.5928935524894
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.47391222324222326,
+            "left_opposite_pocket_gap_mm": 38.76331076025963,
+            "left_paw_x_mm": -128.34656095416676,
+            "left_pocket_x_mm": -124.59280163170845,
+            "right_opposite_pocket_gap_mm": 455.3920030593872,
+            "right_paw_x_mm": -319.0963005051395,
+            "right_pocket_x_mm": 124.59288885801789
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.4739542491734028,
+            "left_opposite_pocket_gap_mm": 33.623166382312775,
+            "left_paw_x_mm": -128.44395039263617,
+            "left_pocket_x_mm": -124.59280953659275,
+            "right_opposite_pocket_gap_mm": 459.87293124198914,
+            "right_paw_x_mm": -313.7608294559614,
+            "right_pocket_x_mm": 124.59289297703805
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.47386993537656963,
+            "left_opposite_pocket_gap_mm": 10.443010367453098,
+            "left_paw_x_mm": -128.59503671600314,
+            "left_pocket_x_mm": -124.59281047548706,
+            "right_opposite_pocket_gap_mm": 463.541179895401,
+            "right_paw_x_mm": -308.98823305434985,
+            "right_pocket_x_mm": 124.59288449670241
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.4738646384794265,
+            "left_opposite_pocket_gap_mm": 10.302752256393433,
+            "left_paw_x_mm": -128.77631558132876,
+            "left_pocket_x_mm": -124.59281762319851,
+            "right_opposite_pocket_gap_mm": 466.328889131546,
+            "right_paw_x_mm": -305.07911204686627,
+            "right_pocket_x_mm": 124.59288682879472
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.4739189753308892,
+            "left_opposite_pocket_gap_mm": 10.052138939499855,
+            "left_paw_x_mm": -128.82842413457158,
+            "left_pocket_x_mm": -124.59278615509591,
+            "right_opposite_pocket_gap_mm": 468.16715598106384,
+            "right_paw_x_mm": -302.3221196256918,
+            "right_pocket_x_mm": 124.59288807055815
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.47396382433362305,
+            "left_opposite_pocket_gap_mm": 10.044707916676998,
+            "left_paw_x_mm": -128.82714131342365,
+            "left_pocket_x_mm": -124.59281438249883,
+            "right_opposite_pocket_gap_mm": 469.0389335155487,
+            "right_paw_x_mm": -300.8901357348195,
+            "right_pocket_x_mm": 124.59288195260172
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.4738649004139006,
+            "left_opposite_pocket_gap_mm": 10.044884867966175,
+            "left_paw_x_mm": -128.82761859101026,
+            "left_pocket_x_mm": -124.59281438249883,
+            "right_opposite_pocket_gap_mm": 469.7047472000122,
+            "right_paw_x_mm": -299.72512770425243,
+            "right_pocket_x_mm": 124.59288195260172
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.47404051292687654,
+            "left_opposite_pocket_gap_mm": 10.044826194643974,
+            "left_paw_x_mm": -128.82856712699524,
+            "left_pocket_x_mm": -124.59281438249883,
+            "right_opposite_pocket_gap_mm": 470.4160988330841,
+            "right_paw_x_mm": -298.4571290500273,
+            "right_pocket_x_mm": 124.59288195260172
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.47402860946021974,
+            "left_opposite_pocket_gap_mm": 10.044888593256474,
+            "left_paw_x_mm": -128.82968596196528,
+            "left_pocket_x_mm": -124.59281438249883,
+            "right_opposite_pocket_gap_mm": 471.1644947528839,
+            "right_paw_x_mm": -297.0952724442264,
+            "right_pocket_x_mm": 124.59288195260172
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.47407374950125813,
+            "left_opposite_pocket_gap_mm": 10.044707916676998,
+            "left_paw_x_mm": -128.83132332798294,
+            "left_pocket_x_mm": -124.59281438249883,
+            "right_opposite_pocket_gap_mm": 471.94191813468933,
+            "right_paw_x_mm": -295.64987841596457,
+            "right_pocket_x_mm": 124.59288195260172
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.47397578600794077,
+            "left_opposite_pocket_gap_mm": 10.044841095805168,
+            "left_paw_x_mm": -128.83291239368504,
+            "left_pocket_x_mm": -124.59281438249883,
+            "right_opposite_pocket_gap_mm": 472.73990511894226,
+            "right_paw_x_mm": -294.1327652501576,
+            "right_pocket_x_mm": 124.59288195260172
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.47398736933246255,
+            "left_opposite_pocket_gap_mm": 10.044782422482967,
+            "left_paw_x_mm": -128.83503540542912,
+            "left_pocket_x_mm": -124.59281438249883,
+            "right_opposite_pocket_gap_mm": 473.5499322414398,
+            "right_paw_x_mm": -292.55651716653466,
+            "right_pocket_x_mm": 124.59288195260172
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.474009255412966,
+            "left_opposite_pocket_gap_mm": 10.044923052191734,
+            "left_paw_x_mm": -128.8371170169027,
+            "left_pocket_x_mm": -124.59281438249883,
+            "right_opposite_pocket_gap_mm": 474.36365485191345,
+            "right_paw_x_mm": -290.9351828588447,
+            "right_pocket_x_mm": 124.59288195260172
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.4740277072414756,
+            "left_opposite_pocket_gap_mm": 10.044918395578861,
+            "left_paw_x_mm": -128.83965564625603,
+            "left_pocket_x_mm": -124.59281438249883,
+            "right_opposite_pocket_gap_mm": 475.1730263233185,
+            "right_paw_x_mm": -289.2838158280716,
+            "right_pocket_x_mm": 124.59288195260172
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.47404319047927856,
+            "left_opposite_pocket_gap_mm": 10.0882388651371,
+            "left_paw_x_mm": -128.8372579539938,
+            "left_pocket_x_mm": -124.59281286815317,
+            "right_opposite_pocket_gap_mm": 475.40462017059326,
+            "right_paw_x_mm": -288.61703606426414,
+            "right_pocket_x_mm": 124.59289779265721
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.4739074211101979,
+            "left_opposite_pocket_gap_mm": 37.21632435917854,
+            "left_paw_x_mm": -128.44616589434628,
+            "left_pocket_x_mm": -124.59280154084772,
+            "right_opposite_pocket_gap_mm": 469.28906440734863,
+            "right_paw_x_mm": -298.54624026317884,
+            "right_pocket_x_mm": 124.5928777124339
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.4739405994769186,
+            "left_opposite_pocket_gap_mm": 11.318272911012173,
+            "left_paw_x_mm": -99.89822767858435,
+            "left_pocket_x_mm": -124.59281323159614,
+            "right_opposite_pocket_gap_mm": 456.54749870300293,
+            "right_paw_x_mm": -316.0950517291345,
+            "right_pocket_x_mm": 124.59288283092219
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.473867345135659,
+            "left_opposite_pocket_gap_mm": 129.3298602104187,
+            "left_paw_x_mm": 75.73213754451187,
+            "left_pocket_x_mm": -124.59280771937797,
+            "right_opposite_pocket_gap_mm": 438.74552845954895,
+            "right_paw_x_mm": -334.06278188458555,
+            "right_pocket_x_mm": 124.59289561199948
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.4738743882626295,
+            "left_opposite_pocket_gap_mm": 218.15842390060425,
+            "left_paw_x_mm": 209.12274189770514,
+            "left_pocket_x_mm": -124.59280350949706,
+            "right_opposite_pocket_gap_mm": 418.1041121482849,
+            "right_paw_x_mm": -346.9413125575496,
+            "right_pocket_x_mm": 124.59289097810179
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.4738281713798642,
+            "left_opposite_pocket_gap_mm": 265.6823396682739,
+            "left_paw_x_mm": 276.52860502597736,
+            "left_pocket_x_mm": -124.5928063867538,
+            "right_opposite_pocket_gap_mm": 397.7445960044861,
+            "right_paw_x_mm": -352.65975282882073,
+            "right_pocket_x_mm": 124.59287522890703
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.4737020062748343,
+            "left_opposite_pocket_gap_mm": 327.5483548641205,
+            "left_paw_x_mm": 329.3368092605046,
+            "left_pocket_x_mm": -124.59280768909106,
+            "right_opposite_pocket_gap_mm": 381.45095109939575,
+            "right_paw_x_mm": -352.90903049677155,
+            "right_pocket_x_mm": 124.5928809834205
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.4737323906738311,
+            "left_opposite_pocket_gap_mm": 348.0251133441925,
+            "left_paw_x_mm": 344.49849912685715,
+            "left_pocket_x_mm": -124.59279687666312,
+            "right_opposite_pocket_gap_mm": 373.18527698516846,
+            "right_paw_x_mm": -351.7019255512257,
+            "right_pocket_x_mm": 124.5928872830984
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.47370290849357843,
+            "left_opposite_pocket_gap_mm": 349.5696187019348,
+            "left_paw_x_mm": 345.4390288573768,
+            "left_pocket_x_mm": -124.59280487240815,
+            "right_opposite_pocket_gap_mm": 370.6927001476288,
+            "right_paw_x_mm": -350.5577293749388,
+            "right_pocket_x_mm": 124.5928777124339
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.4737664421554655,
+            "left_opposite_pocket_gap_mm": 356.3835620880127,
+            "left_paw_x_mm": 348.4496817800212,
+            "left_pocket_x_mm": -124.59279945105072,
+            "right_opposite_pocket_gap_mm": 348.2086658477783,
+            "right_paw_x_mm": -337.5568022280175,
+            "right_pocket_x_mm": 124.59289688404982
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.47378012095578015,
+            "left_opposite_pocket_gap_mm": 368.30148100852966,
+            "left_paw_x_mm": 352.4389952567998,
+            "left_pocket_x_mm": -124.59279757326212,
+            "right_opposite_pocket_gap_mm": 283.8722765445709,
+            "right_paw_x_mm": -295.3124602282713,
+            "right_pocket_x_mm": 124.5929080296338
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.47386865480802953,
+            "left_opposite_pocket_gap_mm": 383.60804319381714,
+            "left_paw_x_mm": 355.07442651711074,
+            "left_pocket_x_mm": -124.59280865827228,
+            "right_opposite_pocket_gap_mm": 267.51697063446045,
+            "right_paw_x_mm": -264.5507607665764,
+            "right_pocket_x_mm": 124.59288504186685
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.473902648082003,
+            "left_opposite_pocket_gap_mm": 400.5495309829712,
+            "left_paw_x_mm": 354.4443008934923,
+            "left_pocket_x_mm": -124.59280514499036,
+            "right_opposite_pocket_gap_mm": 191.04015827178955,
+            "right_paw_x_mm": -169.309074654797,
+            "right_pocket_x_mm": 124.59289812581326
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.4739170544780791,
+            "left_opposite_pocket_gap_mm": 417.46193170547485,
+            "left_paw_x_mm": 349.6358372601382,
+            "left_pocket_x_mm": -124.59279524116981,
+            "right_opposite_pocket_gap_mm": 134.62015986442566,
+            "right_paw_x_mm": -83.86395727922469,
+            "right_pocket_x_mm": 124.59288289149602
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.47396752052009106,
+            "left_opposite_pocket_gap_mm": 432.90603160858154,
+            "left_paw_x_mm": 341.0335102398407,
+            "left_pocket_x_mm": -124.59280493298198,
+            "right_opposite_pocket_gap_mm": 18.089329823851585,
+            "right_paw_x_mm": 76.74139995260288,
+            "right_pocket_x_mm": 124.59288903973936
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.4740199074149132,
+            "left_opposite_pocket_gap_mm": 445.75080275535583,
+            "left_paw_x_mm": 330.2910716956472,
+            "left_pocket_x_mm": -124.59280693191823,
+            "right_opposite_pocket_gap_mm": 24.095162749290466,
+            "right_paw_x_mm": 120.20420502436343,
+            "right_pocket_x_mm": 124.59288903973936
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.4740704607684165,
+            "left_opposite_pocket_gap_mm": 455.16306161880493,
+            "left_paw_x_mm": 319.999025666655,
+            "left_pocket_x_mm": -124.5928085068377,
+            "right_opposite_pocket_gap_mm": 25.716524571180344,
+            "right_paw_x_mm": 129.82487882756945,
+            "right_pocket_x_mm": 124.59289494568739
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.47396469744853675,
+            "left_opposite_pocket_gap_mm": 460.4911506175995,
+            "left_paw_x_mm": 313.1338597224851,
+            "left_pocket_x_mm": -124.59280193457758,
+            "right_opposite_pocket_gap_mm": 12.637708336114883,
+            "right_paw_x_mm": 130.216151589367,
+            "right_pocket_x_mm": 124.59290278999786
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.4740123695228249,
+            "left_opposite_pocket_gap_mm": 461.58015727996826,
+            "left_paw_x_mm": 311.6223443611502,
+            "left_pocket_x_mm": -124.59281438249883,
+            "right_opposite_pocket_gap_mm": 12.292676605284214,
+            "right_paw_x_mm": 130.4519050541868,
+            "right_pocket_x_mm": 124.59288195260172
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.47398623428307474,
+            "left_opposite_pocket_gap_mm": 461.9766175746918,
+            "left_paw_x_mm": 311.0489478252204,
+            "left_pocket_x_mm": -124.59281438249883,
+            "right_opposite_pocket_gap_mm": 12.292898260056973,
+            "right_paw_x_mm": 130.41651698992337,
+            "right_pocket_x_mm": 124.59288195260172
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.4740971198771149,
+            "left_opposite_pocket_gap_mm": 462.4893069267273,
+            "left_paw_x_mm": 310.2959360688778,
+            "left_pocket_x_mm": -124.59281438249883,
+            "right_opposite_pocket_gap_mm": 12.292813509702682,
+            "right_paw_x_mm": 130.38963574897215,
+            "right_pocket_x_mm": 124.59288195260172
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.4741056472994387,
+            "left_opposite_pocket_gap_mm": 463.1120562553406,
+            "left_paw_x_mm": 309.36685718339066,
+            "left_pocket_x_mm": -124.59281438249883,
+            "right_opposite_pocket_gap_mm": 12.292975559830666,
+            "right_paw_x_mm": 130.36589721586498,
+            "right_pocket_x_mm": 124.59288195260172
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.47396833542734385,
+            "left_opposite_pocket_gap_mm": 462.64803409576416,
+            "left_paw_x_mm": 309.9905550479889,
+            "left_pocket_x_mm": -124.59280148027389,
+            "right_opposite_pocket_gap_mm": 12.4679459258914,
+            "right_paw_x_mm": 130.29804519439108,
+            "right_pocket_x_mm": 124.59288952432996
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.47404415090568364,
+            "left_opposite_pocket_gap_mm": 456.72476291656494,
+            "left_paw_x_mm": 317.8965367119888,
+            "left_pocket_x_mm": -124.59279690695003,
+            "right_opposite_pocket_gap_mm": 35.38234159350395,
+            "right_paw_x_mm": 129.75741226963586,
+            "right_pocket_x_mm": 124.59288440584167
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.47402625204995275,
+            "left_opposite_pocket_gap_mm": 445.81350684165955,
+            "left_paw_x_mm": 330.0283066744875,
+            "left_pocket_x_mm": -124.59279290907752,
+            "right_opposite_pocket_gap_mm": 12.107857502996922,
+            "right_paw_x_mm": 104.60624573421357,
+            "right_pocket_x_mm": 124.5928867985078
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.4738639108836651,
+            "left_opposite_pocket_gap_mm": 430.9327304363251,
+            "left_paw_x_mm": 342.1572681718272,
+            "left_pocket_x_mm": -124.5927809760338,
+            "right_opposite_pocket_gap_mm": 72.44809716939926,
+            "right_paw_x_mm": -15.943292988142764,
+            "right_pocket_x_mm": 124.592895430278
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.4739641153719276,
+            "left_opposite_pocket_gap_mm": 413.4497940540314,
+            "left_paw_x_mm": 350.9392753023232,
+            "left_pocket_x_mm": -124.5928073256481,
+            "right_opposite_pocket_gap_mm": 160.8080416917801,
+            "right_paw_x_mm": -127.7498630854079,
+            "right_pocket_x_mm": 124.59289043293735
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.4737772687803954,
+            "left_opposite_pocket_gap_mm": 395.2350318431854,
+            "left_paw_x_mm": 354.7939609717853,
+            "left_pocket_x_mm": -124.59280344892323,
+            "right_opposite_pocket_gap_mm": 266.89964532852173,
+            "right_paw_x_mm": -264.6339218779869,
+            "right_pocket_x_mm": 124.59288758596753
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.4737364943139255,
+            "left_opposite_pocket_gap_mm": 378.60196828842163,
+            "left_paw_x_mm": 354.23458606151524,
+            "left_pocket_x_mm": -124.59279948133764,
+            "right_opposite_pocket_gap_mm": 281.84568881988525,
+            "right_paw_x_mm": -294.13013114844483,
+            "right_pocket_x_mm": 124.5928991555683
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.4737356794066727,
+            "left_opposite_pocket_gap_mm": 366.0990297794342,
+            "left_paw_x_mm": 351.5082280624089,
+            "left_pocket_x_mm": -124.59280550843332,
+            "right_opposite_pocket_gap_mm": 345.5604314804077,
+            "right_paw_x_mm": -337.4842022578728,
+            "right_pocket_x_mm": 124.5929080296338
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.47374359564855695,
+            "left_opposite_pocket_gap_mm": 360.2684438228607,
+            "left_paw_x_mm": 349.58369582157417,
+            "left_pocket_x_mm": -124.5928026917504,
+            "right_opposite_pocket_gap_mm": 362.5996708869934,
+            "right_paw_x_mm": -348.5547222461797,
+            "right_pocket_x_mm": 124.59290530381163
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.4736720002256334,
+            "left_opposite_pocket_gap_mm": 361.3636791706085,
+            "left_paw_x_mm": 349.91380073166835,
+            "left_pocket_x_mm": -124.59281435221192,
+            "right_opposite_pocket_gap_mm": 362.10206151008606,
+            "right_paw_x_mm": -348.51969241490826,
+            "right_pocket_x_mm": 124.59291124004659
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Cream brush/Rear apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Right coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Left coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Left coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Right coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Long tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Market apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Rear apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Cream brush/Cropped apple jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.47377,
+            -0.47354
+          ],
+          "right_opposite_pocket_gap_mm": [
+            348.14748,
+            380.14731
+          ],
+          "left_paw_x_mm": [
+            342.55222,
+            353.21218
+          ],
+          "right_paw_x_mm": [
+            -352.50131,
+            -341.83648
+          ],
+          "left_pocket_x_mm": [
+            -124.59282,
+            -124.59278
+          ],
+          "right_pocket_x_mm": [
+            124.59288,
+            124.59292
+          ],
+          "left_opposite_pocket_gap_mm": [
+            346.01167,
+            380.24929
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Cream brush/Rear apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Right coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Left coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Left coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Right coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Long tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Market apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Rear apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Cream brush/Cropped apple jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.4752,
+            1.57527
+          ],
+          "right_opposite_pocket_gap_mm": [
+            326.35215,
+            428.99564
+          ],
+          "left_paw_x_mm": [
+            333.84303,
+            353.76247
+          ],
+          "right_paw_x_mm": [
+            -352.97195,
+            -332.54966
+          ],
+          "left_pocket_x_mm": [
+            -124.59277,
+            -124.59267
+          ],
+          "right_pocket_x_mm": [
+            124.59279,
+            124.59287
+          ],
+          "left_opposite_pocket_gap_mm": [
+            324.17265,
+            430.31749
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Cream brush/Rear apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Right coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Left coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Left coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Right coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Long tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Market apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Rear apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Cream brush/Cropped apple jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.47375,
+            -0.46817
+          ],
+          "right_opposite_pocket_gap_mm": [
+            353.84652,
+            387.14045
+          ],
+          "left_paw_x_mm": [
+            342.55221,
+            353.20861
+          ],
+          "right_paw_x_mm": [
+            -352.50133,
+            -341.83644
+          ],
+          "left_pocket_x_mm": [
+            -124.59283,
+            -124.59277
+          ],
+          "right_pocket_x_mm": [
+            124.59286,
+            124.59295
+          ],
+          "left_opposite_pocket_gap_mm": [
+            350.73617,
+            389.48125
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Cream brush/Rear apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Right coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Left coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Left coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Right coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Long tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Market apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Rear apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Cream brush/Cropped apple jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.47468,
+            -0.46812
+          ],
+          "right_opposite_pocket_gap_mm": [
+            346.40208,
+            414.05949
+          ],
+          "left_paw_x_mm": [
+            342.65387,
+            354.43398
+          ],
+          "right_paw_x_mm": [
+            -353.69883,
+            -341.53516
+          ],
+          "left_pocket_x_mm": [
+            -124.59281,
+            -124.59274
+          ],
+          "right_pocket_x_mm": [
+            124.59284,
+            124.59291
+          ],
+          "left_opposite_pocket_gap_mm": [
+            344.6393,
+            414.71481
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; opposite-pocket reach and named garment clearance; not a live solver"
+  },
+  "120m": {
+    "sha256": "f6152a667a99b804eddbcb61a1890067a0d1724e4283567e482cd8b98aa64657",
+    "triangles_by_section": {
+      "paw": 52,
+      "Right paw": 26,
+      "Left boot": 36,
+      "Right coin pocket": 28,
+      "Long tie": 8,
+      "Market apron": 32,
+      "Cream brush": 36,
+      "Right boot": 36,
+      "Rear apron": 32,
+      "Short tie": 8,
+      "Left coin pocket": 28,
+      "Left paw": 26,
+      "Cropped apple jacket": 48
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_833_pockets": {
+        "frames": 65,
+        "contact": {
+          "Cream brush/Rear apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Right coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Left coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Left coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Right coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Long tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Market apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Rear apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Cream brush/Cropped apple jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00074,
+            -6e-05
+          ],
+          "right_opposite_pocket_gap_mm": [
+            15.07419,
+            489.46041
+          ],
+          "left_paw_x_mm": [
+            -116.95597,
+            359.03478
+          ],
+          "right_paw_x_mm": [
+            -358.38635,
+            117.56384
+          ],
+          "left_pocket_x_mm": [
+            -124.59282,
+            -124.59278
+          ],
+          "right_pocket_x_mm": [
+            124.59288,
+            124.59292
+          ],
+          "left_opposite_pocket_gap_mm": [
+            13.2722,
+            479.4209
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.00017221243808762665,
+            "left_opposite_pocket_gap_mm": 381.1914622783661,
+            "left_paw_x_mm": 355.0686449617953,
+            "left_pocket_x_mm": -124.5928114423385,
+            "right_opposite_pocket_gap_mm": 381.19155168533325,
+            "right_paw_x_mm": -355.06872067580355,
+            "right_pocket_x_mm": 124.59292272344614
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.000161930685749212,
+            "left_opposite_pocket_gap_mm": 382.8946352005005,
+            "left_paw_x_mm": 355.49495590699684,
+            "left_pocket_x_mm": -124.59280466039975,
+            "right_opposite_pocket_gap_mm": 379.705011844635,
+            "right_paw_x_mm": -354.6103690121625,
+            "right_pocket_x_mm": 124.5929071536431
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.00014284779581430485,
+            "left_opposite_pocket_gap_mm": 383.9642107486725,
+            "left_paw_x_mm": 355.63967759544784,
+            "left_pocket_x_mm": -124.59279119204253,
+            "right_opposite_pocket_gap_mm": 378.6276876926422,
+            "right_paw_x_mm": -354.2581546950985,
+            "right_pocket_x_mm": 124.59289721953563
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.0002394214391188143,
+            "left_opposite_pocket_gap_mm": 382.28389620780945,
+            "left_paw_x_mm": 354.480439746702,
+            "left_pocket_x_mm": -124.59279491733282,
+            "right_opposite_pocket_gap_mm": 378.98728251457214,
+            "right_paw_x_mm": -354.3523372830571,
+            "right_pocket_x_mm": 124.59290514771754
+          },
+          {
+            "frame": 4,
+            "floor_mm": -5.568055883031775e-05,
+            "left_opposite_pocket_gap_mm": 376.164048910141,
+            "left_paw_x_mm": 350.8015742173066,
+            "left_pocket_x_mm": -124.5927968277381,
+            "right_opposite_pocket_gap_mm": 380.72189688682556,
+            "right_paw_x_mm": -354.85412301243963,
+            "right_pocket_x_mm": 124.59289263456296
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.0002065139028673002,
+            "left_opposite_pocket_gap_mm": 362.8900945186615,
+            "left_paw_x_mm": 343.40628901043453,
+            "left_pocket_x_mm": -124.59279692325836,
+            "right_opposite_pocket_gap_mm": 383.6999535560608,
+            "right_paw_x_mm": -355.6458909769316,
+            "right_pocket_x_mm": 124.59288441982025
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.00012054745468503825,
+            "left_opposite_pocket_gap_mm": 338.7839198112488,
+            "left_paw_x_mm": 330.4295096848462,
+            "left_pocket_x_mm": -124.59278842195486,
+            "right_opposite_pocket_gap_mm": 387.78212666511536,
+            "right_paw_x_mm": -356.5679780534796,
+            "right_pocket_x_mm": 124.59288461086078
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.0002635614464452374,
+            "left_opposite_pocket_gap_mm": 310.4497492313385,
+            "left_paw_x_mm": 308.85662178735475,
+            "left_pocket_x_mm": -124.59278240417822,
+            "right_opposite_pocket_gap_mm": 392.8234279155731,
+            "right_paw_x_mm": -357.437472085695,
+            "right_pocket_x_mm": 124.59289416288718
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.00024376680585191934,
+            "left_opposite_pocket_gap_mm": 293.7692701816559,
+            "left_paw_x_mm": 284.81683416946515,
+            "left_pocket_x_mm": -124.59279147860332,
+            "right_opposite_pocket_gap_mm": 398.67329597473145,
+            "right_paw_x_mm": -358.06310901770723,
+            "right_pocket_x_mm": 124.59290428803517
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.00022925011933239148,
+            "left_opposite_pocket_gap_mm": 291.4252579212189,
+            "left_paw_x_mm": 275.6689339876175,
+            "left_pocket_x_mm": -124.59279482181256,
+            "right_opposite_pocket_gap_mm": 405.1774740219116,
+            "right_paw_x_mm": -358.2613911177661,
+            "right_pocket_x_mm": 124.5928970284951
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.0003208731129689113,
+            "left_opposite_pocket_gap_mm": 283.33815932273865,
+            "left_paw_x_mm": 267.03163256516325,
+            "left_pocket_x_mm": -124.59278479218483,
+            "right_opposite_pocket_gap_mm": 412.17905282974243,
+            "right_paw_x_mm": -357.8688993647292,
+            "right_pocket_x_mm": 124.59289760161668
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.0003531221750563418,
+            "left_opposite_pocket_gap_mm": 241.81745946407318,
+            "left_paw_x_mm": 215.486112075883,
+            "left_pocket_x_mm": -124.59279835606233,
+            "right_opposite_pocket_gap_mm": 419.5217192173004,
+            "right_paw_x_mm": -356.75485875155476,
+            "right_pocket_x_mm": 124.59289273008322
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.0002934405927135231,
+            "left_opposite_pocket_gap_mm": 199.93549585342407,
+            "left_paw_x_mm": 148.61690112062402,
+            "left_pocket_x_mm": -124.59279338900859,
+            "right_opposite_pocket_gap_mm": 427.0508885383606,
+            "right_paw_x_mm": -354.8299831313056,
+            "right_pocket_x_mm": 124.5929092550889
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.0003228486207262904,
+            "left_opposite_pocket_gap_mm": 176.77493393421173,
+            "left_paw_x_mm": 108.32287048971331,
+            "left_pocket_x_mm": -124.59279529941388,
+            "right_opposite_pocket_gap_mm": 434.6170425415039,
+            "right_paw_x_mm": -352.05466038471945,
+            "right_pocket_x_mm": 124.59289616881273
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.0004397395514388336,
+            "left_opposite_pocket_gap_mm": 151.2124538421631,
+            "left_paw_x_mm": 79.37388403995617,
+            "left_pocket_x_mm": -124.59279835606233,
+            "right_opposite_pocket_gap_mm": 441.9739246368408,
+            "right_paw_x_mm": -348.44284363695095,
+            "right_pocket_x_mm": 124.59288547054315
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.0004383277314445877,
+            "left_opposite_pocket_gap_mm": 72.31155037879944,
+            "left_paw_x_mm": 2.2772613635941132,
+            "left_pocket_x_mm": -124.5928087677711,
+            "right_opposite_pocket_gap_mm": 448.4623968601227,
+            "right_paw_x_mm": -344.0643347598411,
+            "right_pocket_x_mm": 124.59288824063081
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.0005173505996936001,
+            "left_opposite_pocket_gap_mm": 26.305241510272026,
+            "left_paw_x_mm": -68.51834300402048,
+            "left_pocket_x_mm": -124.59281851083804,
+            "right_opposite_pocket_gap_mm": 454.6447992324829,
+            "right_paw_x_mm": -339.04348192988215,
+            "right_pocket_x_mm": 124.59288929135371
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.00044979060476180166,
+            "left_opposite_pocket_gap_mm": 17.69900694489479,
+            "left_paw_x_mm": -88.5423183239795,
+            "left_pocket_x_mm": -124.59279023683987,
+            "right_opposite_pocket_gap_mm": 460.4198634624481,
+            "right_paw_x_mm": -333.55551394256383,
+            "right_pocket_x_mm": 124.59289635985326
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.0005507449145625287,
+            "left_opposite_pocket_gap_mm": 13.27220443636179,
+            "left_paw_x_mm": -104.78154771231316,
+            "left_pocket_x_mm": -124.5928032275958,
+            "right_opposite_pocket_gap_mm": 465.69687128067017,
+            "right_paw_x_mm": -327.81995470459395,
+            "right_pocket_x_mm": 124.59290161346777
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.0005534657248063013,
+            "left_opposite_pocket_gap_mm": 38.73971104621887,
+            "left_paw_x_mm": -115.69366604089737,
+            "left_pocket_x_mm": -124.59279568149493,
+            "right_opposite_pocket_gap_mm": 470.39496898651123,
+            "right_paw_x_mm": -322.0922906656523,
+            "right_pocket_x_mm": 124.59289683745457
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.0004921340632790816,
+            "left_opposite_pocket_gap_mm": 33.8568352162838,
+            "left_paw_x_mm": -115.89199485811028,
+            "left_pocket_x_mm": -124.59279978886629,
+            "right_opposite_pocket_gap_mm": 474.4422137737274,
+            "right_paw_x_mm": -316.65380500458383,
+            "right_pocket_x_mm": 124.5929007537854
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.0004982398422725964,
+            "left_opposite_pocket_gap_mm": 26.017695665359497,
+            "left_paw_x_mm": -116.32170910770829,
+            "left_pocket_x_mm": -124.59280599768346,
+            "right_opposite_pocket_gap_mm": 477.77268290519714,
+            "right_paw_x_mm": -311.8003510140084,
+            "right_pocket_x_mm": 124.59289244352243
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.00045842983809052384,
+            "left_opposite_pocket_gap_mm": 21.758444607257843,
+            "left_paw_x_mm": -116.79953940816827,
+            "left_pocket_x_mm": -124.59281220650061,
+            "right_opposite_pocket_gap_mm": 480.32400012016296,
+            "right_paw_x_mm": -307.82911745277613,
+            "right_pocket_x_mm": 124.59289521361009
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.0005536275011763792,
+            "left_opposite_pocket_gap_mm": 20.788194611668587,
+            "left_paw_x_mm": -116.93149281514657,
+            "left_pocket_x_mm": -124.59277953857031,
+            "right_opposite_pocket_gap_mm": 482.0331633090973,
+            "right_paw_x_mm": -305.0260084706384,
+            "right_pocket_x_mm": 124.5928959777722
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.0006425888159355964,
+            "left_opposite_pocket_gap_mm": 20.765455439686775,
+            "left_paw_x_mm": -116.92681465599988,
+            "left_pocket_x_mm": -124.59280781256847,
+            "right_opposite_pocket_gap_mm": 482.88387060165405,
+            "right_paw_x_mm": -303.56130970490943,
+            "right_pocket_x_mm": 124.59288929135371
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.0005457312113321677,
+            "left_opposite_pocket_gap_mm": 20.765362307429314,
+            "left_paw_x_mm": -116.92784887713356,
+            "left_pocket_x_mm": -124.59280781256847,
+            "right_opposite_pocket_gap_mm": 483.55790972709656,
+            "right_paw_x_mm": -302.36417860598175,
+            "right_pocket_x_mm": 124.59288929135371
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.0006397418701453716,
+            "left_opposite_pocket_gap_mm": 20.76554484665394,
+            "left_paw_x_mm": -116.92974656014829,
+            "left_pocket_x_mm": -124.59280781256847,
+            "right_opposite_pocket_gap_mm": 484.2797815799713,
+            "right_paw_x_mm": -301.0609093550089,
+            "right_pocket_x_mm": 124.59288929135371
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.0006395447940121812,
+            "left_opposite_pocket_gap_mm": 20.76542191207409,
+            "left_paw_x_mm": -116.93229828331921,
+            "left_pocket_x_mm": -124.59280781256847,
+            "right_opposite_pocket_gap_mm": 485.041081905365,
+            "right_paw_x_mm": -299.66099519987364,
+            "right_pocket_x_mm": 124.59288929135371
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.0007390362952719443,
+            "left_opposite_pocket_gap_mm": 20.765699446201324,
+            "left_paw_x_mm": -116.93578032222953,
+            "left_pocket_x_mm": -124.59280781256847,
+            "right_opposite_pocket_gap_mm": 485.83388328552246,
+            "right_paw_x_mm": -298.1751883352125,
+            "right_pocket_x_mm": 124.59288929135371
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.0006418533189389564,
+            "left_opposite_pocket_gap_mm": 20.76529525220394,
+            "left_paw_x_mm": -116.93969650848491,
+            "left_pocket_x_mm": -124.59280781256847,
+            "right_opposite_pocket_gap_mm": 486.6492450237274,
+            "right_paw_x_mm": -296.61572301709975,
+            "right_pocket_x_mm": 124.59288929135371
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.000662811203255842,
+            "left_opposite_pocket_gap_mm": 20.765509456396103,
+            "left_paw_x_mm": -116.94459939325178,
+            "left_pocket_x_mm": -124.59280781256847,
+            "right_opposite_pocket_gap_mm": 487.47870326042175,
+            "right_paw_x_mm": -294.9955922526282,
+            "right_pocket_x_mm": 124.59288929135371
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.000649577998501627,
+            "left_opposite_pocket_gap_mm": 20.765360444784164,
+            "left_paw_x_mm": -116.94983976918297,
+            "left_pocket_x_mm": -124.59280781256847,
+            "right_opposite_pocket_gap_mm": 488.3136749267578,
+            "right_paw_x_mm": -293.32928721969193,
+            "right_pocket_x_mm": 124.59288929135371
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.0006982504032748693,
+            "left_opposite_pocket_gap_mm": 20.765604451298714,
+            "left_paw_x_mm": -116.95597018744495,
+            "left_pocket_x_mm": -124.59280781256847,
+            "right_opposite_pocket_gap_mm": 489.145964384079,
+            "right_paw_x_mm": -291.6322833782918,
+            "right_pocket_x_mm": 124.59288929135371
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.0007077887289597129,
+            "left_opposite_pocket_gap_mm": 20.93259058892727,
+            "left_paw_x_mm": -116.95093359496143,
+            "left_pocket_x_mm": -124.59280790808873,
+            "right_opposite_pocket_gap_mm": 489.46040868759155,
+            "right_paw_x_mm": -290.92651686152897,
+            "right_pocket_x_mm": 124.59290858644705
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.0005708037633667118,
+            "left_opposite_pocket_gap_mm": 36.18306294083595,
+            "left_paw_x_mm": -115.87879404022887,
+            "left_pocket_x_mm": -124.5927920517249,
+            "right_opposite_pocket_gap_mm": 484.08886790275574,
+            "right_paw_x_mm": -300.90926869495496,
+            "right_pocket_x_mm": 124.59288547054315
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.0005405065053309954,
+            "left_opposite_pocket_gap_mm": 18.587809056043625,
+            "left_paw_x_mm": -87.26508220708048,
+            "left_pocket_x_mm": -124.59280552008214,
+            "right_opposite_pocket_gap_mm": 472.80174493789673,
+            "right_paw_x_mm": -318.6893068455361,
+            "right_pocket_x_mm": 124.5928898644753
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.000483082544633362,
+            "left_opposite_pocket_gap_mm": 158.46672654151917,
+            "left_paw_x_mm": 86.41707736092644,
+            "left_pocket_x_mm": -124.5928002664676,
+            "right_opposite_pocket_gap_mm": 457.0283591747284,
+            "right_paw_x_mm": -337.14297494372806,
+            "right_pocket_x_mm": 124.59290199554883
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.00040808191670294036,
+            "left_opposite_pocket_gap_mm": 243.036150932312,
+            "left_paw_x_mm": 218.16617532356366,
+            "left_pocket_x_mm": -124.59279749637994,
+            "right_opposite_pocket_gap_mm": 437.05493211746216,
+            "right_paw_x_mm": -350.76169548807917,
+            "right_pocket_x_mm": 124.59289951202197
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.0003612826162679994,
+            "left_opposite_pocket_gap_mm": 293.2189404964447,
+            "left_paw_x_mm": 284.5024184600727,
+            "left_pocket_x_mm": -124.59279835606233,
+            "right_opposite_pocket_gap_mm": 416.85357689857483,
+            "right_paw_x_mm": -357.35425272503414,
+            "right_pocket_x_mm": 124.59288212733391
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.00023245007696459652,
+            "left_opposite_pocket_gap_mm": 346.5755879878998,
+            "left_paw_x_mm": 336.24173499442435,
+            "left_pocket_x_mm": -124.5928039917579,
+            "right_opposite_pocket_gap_mm": 400.6603956222534,
+            "right_paw_x_mm": -358.386349033665,
+            "right_pocket_x_mm": 124.59289005551582
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.00020562477232033416,
+            "left_opposite_pocket_gap_mm": 367.85706877708435,
+            "left_paw_x_mm": 350.38043518324156,
+            "left_pocket_x_mm": -124.59279109652226,
+            "right_opposite_pocket_gap_mm": 392.4422562122345,
+            "right_paw_x_mm": -357.5985117538555,
+            "right_pocket_x_mm": 124.59289721953563
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.00018443624583142082,
+            "left_opposite_pocket_gap_mm": 369.43385004997253,
+            "left_paw_x_mm": 351.2132844409427,
+            "left_pocket_x_mm": -124.59279596805573,
+            "right_opposite_pocket_gap_mm": 389.92711901664734,
+            "right_paw_x_mm": -356.6427448311368,
+            "right_pocket_x_mm": 124.59288547054315
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.00026720488222053973,
+            "left_opposite_pocket_gap_mm": 376.2165307998657,
+            "left_paw_x_mm": 353.84299626221525,
+            "left_pocket_x_mm": -124.59279319796806,
+            "right_opposite_pocket_gap_mm": 366.8586313724518,
+            "right_paw_x_mm": -344.8554486841769,
+            "right_pocket_x_mm": 124.59290514771754
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.00036814185477851424,
+            "left_opposite_pocket_gap_mm": 388.077050447464,
+            "left_paw_x_mm": 357.18722037366916,
+            "left_pocket_x_mm": -124.59279415317071,
+            "right_opposite_pocket_gap_mm": 306.81344866752625,
+            "right_paw_x_mm": -304.1958446438248,
+            "right_pocket_x_mm": 124.59291708775056
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.00041276030060544144,
+            "left_opposite_pocket_gap_mm": 403.30639481544495,
+            "left_paw_x_mm": 359.0347799094948,
+            "left_pocket_x_mm": -124.592802941035,
+            "right_opposite_pocket_gap_mm": 290.4292047023773,
+            "right_paw_x_mm": -273.70063195357454,
+            "right_pocket_x_mm": 124.59289320768454
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.00040636260223436693,
+            "left_opposite_pocket_gap_mm": 420.1620817184448,
+            "left_paw_x_mm": 357.5927276869078,
+            "left_pocket_x_mm": -124.59279978886629,
+            "right_opposite_pocket_gap_mm": 217.5893783569336,
+            "right_paw_x_mm": -179.66002749430166,
+            "right_pocket_x_mm": 124.5929089685281
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.000555800170332077,
+            "left_opposite_pocket_gap_mm": 436.9930624961853,
+            "left_paw_x_mm": 352.048191669825,
+            "left_pocket_x_mm": -124.59279004579935,
+            "right_opposite_pocket_gap_mm": 164.56526517868042,
+            "right_paw_x_mm": -95.09851682830501,
+            "right_pocket_x_mm": 124.5928909151982
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.0005954998414381407,
+            "left_opposite_pocket_gap_mm": 452.16792821884155,
+            "left_paw_x_mm": 342.8525787753028,
+            "left_pocket_x_mm": -124.59279854710286,
+            "right_opposite_pocket_gap_mm": 27.43147313594818,
+            "right_paw_x_mm": 63.03917888451267,
+            "right_pocket_x_mm": 124.59289635985326
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.0005932167255195964,
+            "left_opposite_pocket_gap_mm": 463.72467279434204,
+            "left_paw_x_mm": 331.68691477260074,
+            "left_pocket_x_mm": -124.59280246343369,
+            "right_opposite_pocket_gap_mm": 15.316418372094631,
+            "right_paw_x_mm": 106.19830219326792,
+            "right_pocket_x_mm": 124.59289635985326
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.0007337584406741371,
+            "left_opposite_pocket_gap_mm": 472.2205102443695,
+            "left_paw_x_mm": 321.13359989346685,
+            "left_pocket_x_mm": -124.59280313207553,
+            "right_opposite_pocket_gap_mm": 31.86693787574768,
+            "right_paw_x_mm": 116.02075176464545,
+            "right_pocket_x_mm": 124.59290266419069
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.0007226367415569257,
+            "left_opposite_pocket_gap_mm": 477.0423173904419,
+            "left_paw_x_mm": 314.1417221443073,
+            "left_pocket_x_mm": -124.5927968277381,
+            "right_opposite_pocket_gap_mm": 21.179702132940292,
+            "right_paw_x_mm": 117.34104116220732,
+            "right_pocket_x_mm": 124.59291154757524
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.0006515199970635877,
+            "left_opposite_pocket_gap_mm": 478.03205251693726,
+            "left_paw_x_mm": 312.60598833496505,
+            "left_pocket_x_mm": -124.59280781256847,
+            "right_opposite_pocket_gap_mm": 20.7653921097517,
+            "right_paw_x_mm": 117.56384090797322,
+            "right_pocket_x_mm": 124.59288929135371
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.0006631956921410165,
+            "left_opposite_pocket_gap_mm": 478.39346528053284,
+            "left_paw_x_mm": 312.0253368003948,
+            "left_pocket_x_mm": -124.59280781256847,
+            "right_opposite_pocket_gap_mm": 20.765550434589386,
+            "right_paw_x_mm": 117.4783799293879,
+            "right_pocket_x_mm": 124.59288929135371
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.0007187722985690925,
+            "left_opposite_pocket_gap_mm": 478.85823249816895,
+            "left_paw_x_mm": 311.26482180646946,
+            "left_pocket_x_mm": -124.59280781256847,
+            "right_opposite_pocket_gap_mm": 20.76554484665394,
+            "right_paw_x_mm": 117.41267789054561,
+            "right_pocket_x_mm": 124.59288929135371
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.0007417571055157168,
+            "left_opposite_pocket_gap_mm": 479.42090034484863,
+            "left_paw_x_mm": 310.3281887801918,
+            "left_pocket_x_mm": -124.59280781256847,
+            "right_opposite_pocket_gap_mm": 20.765455439686775,
+            "right_paw_x_mm": 117.35473653754673,
+            "right_pocket_x_mm": 124.59288929135371
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.0006402367489499738,
+            "left_opposite_pocket_gap_mm": 478.99797558784485,
+            "left_paw_x_mm": 310.96819043159485,
+            "left_pocket_x_mm": -124.59279482181256,
+            "right_opposite_pocket_gap_mm": 21.498430520296097,
+            "right_paw_x_mm": 117.19249349993629,
+            "right_pocket_x_mm": 124.5928986523396
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.0006196062258823076,
+            "left_opposite_pocket_gap_mm": 473.63901138305664,
+            "left_paw_x_mm": 319.01339582494785,
+            "left_pocket_x_mm": -124.59278985475882,
+            "right_opposite_pocket_gap_mm": 36.597542464733124,
+            "right_paw_x_mm": 115.82777769984426,
+            "right_pocket_x_mm": 124.5928922524819
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.0006474822384916479,
+            "left_opposite_pocket_gap_mm": 463.79661560058594,
+            "left_paw_x_mm": 331.4468884790266,
+            "left_pocket_x_mm": -124.59278775331302,
+            "right_opposite_pocket_gap_mm": 15.074186958372593,
+            "right_paw_x_mm": 90.65123395742597,
+            "right_pocket_x_mm": 124.59289339872507
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.00047990045004553394,
+            "left_opposite_pocket_gap_mm": 450.4026472568512,
+            "left_paw_x_mm": 344.074360422186,
+            "left_pocket_x_mm": -124.59277619536107,
+            "right_opposite_pocket_gap_mm": 96.52800858020782,
+            "right_paw_x_mm": -28.917045848494446,
+            "right_pocket_x_mm": 124.59290371491359
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.0005061026513430988,
+            "left_opposite_pocket_gap_mm": 432.99755454063416,
+            "left_paw_x_mm": 353.54691904944343,
+            "left_pocket_x_mm": -124.59280370519711,
+            "right_opposite_pocket_gap_mm": 192.31949746608734,
+            "right_paw_x_mm": -138.5491244696282,
+            "right_pocket_x_mm": 124.59289989410303
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.0003691767176405847,
+            "left_opposite_pocket_gap_mm": 414.87494111061096,
+            "left_paw_x_mm": 358.21802390588294,
+            "left_pocket_x_mm": -124.59279883366365,
+            "right_opposite_pocket_gap_mm": 288.9178991317749,
+            "right_paw_x_mm": -273.71563460375813,
+            "right_pocket_x_mm": 124.59289588225194
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.0002883933518660342,
+            "left_opposite_pocket_gap_mm": 398.33182096481323,
+            "left_paw_x_mm": 358.47507135288134,
+            "left_pocket_x_mm": -124.59279405765044,
+            "right_opposite_pocket_gap_mm": 305.60043454170227,
+            "right_paw_x_mm": -303.21344572144585,
+            "right_pocket_x_mm": 124.5929068670823
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.0001962754936357669,
+            "left_opposite_pocket_gap_mm": 385.89778542518616,
+            "left_paw_x_mm": 356.40102705440006,
+            "left_pocket_x_mm": -124.59280236791342,
+            "right_opposite_pocket_gap_mm": 364.2057478427887,
+            "right_paw_x_mm": -345.001720093392,
+            "right_pocket_x_mm": 124.59291708775056
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.0002146328341723347,
+            "left_opposite_pocket_gap_mm": 380.1000714302063,
+            "left_paw_x_mm": 354.7927648634524,
+            "left_pocket_x_mm": -124.59279730533942,
+            "right_opposite_pocket_gap_mm": 381.6975951194763,
+            "right_paw_x_mm": -355.08935515945024,
+            "right_pocket_x_mm": 124.59291527286554
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.00017221243808762665,
+            "left_opposite_pocket_gap_mm": 381.1914622783661,
+            "left_paw_x_mm": 355.0686449617953,
+            "left_pocket_x_mm": -124.5928114423385,
+            "right_opposite_pocket_gap_mm": 381.19155168533325,
+            "right_paw_x_mm": -355.06872067580355,
+            "right_pocket_x_mm": 124.59292272344614
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Cream brush/Rear apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Right coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Left coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Left coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Right coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Long tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Market apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Rear apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Cream brush/Cropped apple jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00031,
+            -1e-05
+          ],
+          "right_opposite_pocket_gap_mm": [
+            366.98854,
+            399.28302
+          ],
+          "left_paw_x_mm": [
+            348.64755,
+            357.55077
+          ],
+          "right_paw_x_mm": [
+            -358.1741,
+            -349.27245
+          ],
+          "left_pocket_x_mm": [
+            -124.59283,
+            -124.59278
+          ],
+          "right_pocket_x_mm": [
+            124.59289,
+            124.59295
+          ],
+          "left_opposite_pocket_gap_mm": [
+            365.69932,
+            399.847
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Cream brush/Rear apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Right coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Left coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Left coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Right coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Long tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Market apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Rear apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Cream brush/Cropped apple jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.002,
+            2.04332
+          ],
+          "right_opposite_pocket_gap_mm": [
+            343.83714,
+            442.78514
+          ],
+          "left_paw_x_mm": [
+            340.55051,
+            358.48903
+          ],
+          "right_paw_x_mm": [
+            -359.04028,
+            -340.66171
+          ],
+          "left_pocket_x_mm": [
+            -124.5928,
+            -124.59272
+          ],
+          "right_pocket_x_mm": [
+            124.59285,
+            124.59292
+          ],
+          "left_opposite_pocket_gap_mm": [
+            343.58746,
+            442.28175
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Cream brush/Rear apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Right coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Left coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Left coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Right coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Long tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Market apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Rear apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Cream brush/Cropped apple jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00028,
+            3e-05
+          ],
+          "right_opposite_pocket_gap_mm": [
+            372.38011,
+            405.57736
+          ],
+          "left_paw_x_mm": [
+            348.64754,
+            357.55074
+          ],
+          "right_paw_x_mm": [
+            -358.17301,
+            -349.27244
+          ],
+          "left_pocket_x_mm": [
+            -124.59284,
+            -124.59278
+          ],
+          "right_pocket_x_mm": [
+            124.5929,
+            124.59296
+          ],
+          "left_opposite_pocket_gap_mm": [
+            369.82843,
+            407.90263
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Cream brush/Rear apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Right coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Left coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Left coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Right coin pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Long tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Market apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Rear apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Cream brush/Cropped apple jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00135,
+            4e-05
+          ],
+          "right_opposite_pocket_gap_mm": [
+            363.90656,
+            427.91489
+          ],
+          "left_paw_x_mm": [
+            348.62941,
+            358.88932
+          ],
+          "right_paw_x_mm": [
+            -359.4894,
+            -348.88407
+          ],
+          "left_pocket_x_mm": [
+            -124.59283,
+            -124.59278
+          ],
+          "right_pocket_x_mm": [
+            124.5929,
+            124.59295
+          ],
+          "left_opposite_pocket_gap_mm": [
+            363.32029,
+            428.05448
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; opposite-pocket reach and named garment clearance; not a live solver"
+  }
+}
