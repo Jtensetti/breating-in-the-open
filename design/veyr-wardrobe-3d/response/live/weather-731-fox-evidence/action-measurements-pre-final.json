@@ -1,0 +1,570 @@
+{
+  "id": "731",
+  "sha256": "9c3db448694ba5595d598d9bdd468c4821a70669c2a7ce3416ad02429ec09970",
+  "hz": 60,
+  "columns": [
+    "authored",
+    "live"
+  ],
+  "metric_limits": "Discrete 60 Hz CPU-skinned samples. Rim and hand gaps are unsigned vertex metrics, not continuous signed surface clearance. See Blender BVH reports for triangle intersections.",
+  "scenarios": {
+    "gust": {
+      "scenario": "gust",
+      "action_frames": 129,
+      "both_hands_above_head": {
+        "frames": [
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96
+        ],
+        "ranges": [
+          [
+            33,
+            96
+          ]
+        ],
+        "count": 64,
+        "minimum_margin_mm": 15.445709228515625,
+        "peak_minimum_hand_margin_mm": 249.409912109375,
+        "live_equals_authored": true
+      },
+      "opening": {
+        "selector": "dominant panel.L/panel.R vertices with source-space Y >= 0.88 m",
+        "left_rim_vertices": 9,
+        "right_rim_vertices": 17,
+        "minimum_lateral_gap_mm": [
+          303.9640197753906,
+          303.67962646484375
+        ],
+        "minimum_nearest_rim_vertex_mm": [
+          303.96685004234314,
+          303.6837577819824
+        ],
+        "minimum_rim_centroid_span_mm": [
+          333.87945556640625,
+          333.6843566894531
+        ],
+        "reach_minimum_lateral_gap_mm": [
+          303.99169921875,
+          303.67962646484375
+        ],
+        "reach_minimum_nearest_rim_vertex_mm": [
+          303.99438738822937,
+          303.6837577819824
+        ],
+        "reach_minimum_rim_centroid_span_mm": [
+          333.8978271484375,
+          333.6843566894531
+        ],
+        "maximum_live_lateral_narrowing_mm": 0.34112548828125
+      },
+      "loaded_fold": {
+        "dominant_load_vertices": 420,
+        "peak_live_displacement_mm": 5.873660087585449,
+        "live_vertical_delta_mm": [
+          -0.4470348358154297,
+          2.6859045028686523
+        ]
+      },
+      "hand_to_fold_nearest_vertex_mm": {
+        "minimum_full_action": [
+          183.2483673095703,
+          183.0208282470703
+        ],
+        "minimum_while_both_above_head": [
+          633.035400390625,
+          632.9865112304688
+        ]
+      },
+      "independent_weighted_vertex_counts": {
+        "Open cherry fold": {
+          "load": 768,
+          "panel.L": 277,
+          "panel.R": 318
+        },
+        "Cherry pocket gussets": {
+          "load": 178,
+          "panel.L": 79,
+          "panel.R": 86
+        },
+        "Fringed sash knot": {
+          "knot": 834
+        },
+        "Left apron tie": {
+          "panel.L": 205,
+          "hem.L": 84,
+          "vent.L": 106
+        },
+        "Right apron tie": {
+          "panel.R": 218,
+          "hem.R": 104,
+          "vent.R": 114
+        },
+        "Striped apron and tail opening": {
+          "panel.L": 585,
+          "hem.L": 294,
+          "panel.R": 585,
+          "hem.R": 292,
+          "vent.L": 511,
+          "vent.R": 525
+        },
+        "Marigold hem": {
+          "hem.L": 1065,
+          "hem.R": 989,
+          "vent.L": 946,
+          "vent.R": 829
+        },
+        "White-tipped tail": {
+          "brush_00": 40,
+          "brush_01": 164,
+          "brush_02": 424,
+          "brush_03": 727,
+          "brush_04": 880,
+          "brush_05": 1000,
+          "brush_06": 802
+        },
+        "Left tufted ear": {
+          "ear.L": 495,
+          "ear_tip.L": 406
+        },
+        "Right tufted ear": {
+          "ear.R": 512,
+          "ear_tip.R": 436
+        }
+      }
+    },
+    "reverse": {
+      "scenario": "reverse",
+      "action_frames": 129,
+      "both_hands_above_head": {
+        "frames": [
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96
+        ],
+        "ranges": [
+          [
+            33,
+            96
+          ]
+        ],
+        "count": 64,
+        "minimum_margin_mm": 15.445709228515625,
+        "peak_minimum_hand_margin_mm": 249.409912109375,
+        "live_equals_authored": true
+      },
+      "opening": {
+        "selector": "dominant panel.L/panel.R vertices with source-space Y >= 0.88 m",
+        "left_rim_vertices": 9,
+        "right_rim_vertices": 17,
+        "minimum_lateral_gap_mm": [
+          303.9640197753906,
+          302.97320556640625
+        ],
+        "minimum_nearest_rim_vertex_mm": [
+          303.96685004234314,
+          302.97455191612244
+        ],
+        "minimum_rim_centroid_span_mm": [
+          333.87945556640625,
+          333.1207275390625
+        ],
+        "reach_minimum_lateral_gap_mm": [
+          303.99169921875,
+          303.9167785644531
+        ],
+        "reach_minimum_nearest_rim_vertex_mm": [
+          303.99438738822937,
+          303.92375588417053
+        ],
+        "reach_minimum_rim_centroid_span_mm": [
+          333.8978271484375,
+          333.8387756347656
+        ],
+        "maximum_live_lateral_narrowing_mm": 1.00677490234375
+      },
+      "loaded_fold": {
+        "dominant_load_vertices": 420,
+        "peak_live_displacement_mm": 5.853895664215088,
+        "live_vertical_delta_mm": [
+          -2.5690197944641113,
+          0.9735226631164551
+        ]
+      },
+      "hand_to_fold_nearest_vertex_mm": {
+        "minimum_full_action": [
+          183.2483673095703,
+          183.5417022705078
+        ],
+        "minimum_while_both_above_head": [
+          633.035400390625,
+          633.1595458984375
+        ]
+      },
+      "independent_weighted_vertex_counts": {
+        "Open cherry fold": {
+          "load": 768,
+          "panel.L": 277,
+          "panel.R": 318
+        },
+        "Cherry pocket gussets": {
+          "load": 178,
+          "panel.L": 79,
+          "panel.R": 86
+        },
+        "Fringed sash knot": {
+          "knot": 834
+        },
+        "Left apron tie": {
+          "panel.L": 205,
+          "hem.L": 84,
+          "vent.L": 106
+        },
+        "Right apron tie": {
+          "panel.R": 218,
+          "hem.R": 104,
+          "vent.R": 114
+        },
+        "Striped apron and tail opening": {
+          "panel.L": 585,
+          "hem.L": 294,
+          "panel.R": 585,
+          "hem.R": 292,
+          "vent.L": 511,
+          "vent.R": 525
+        },
+        "Marigold hem": {
+          "hem.L": 1065,
+          "hem.R": 989,
+          "vent.L": 946,
+          "vent.R": 829
+        },
+        "White-tipped tail": {
+          "brush_00": 40,
+          "brush_01": 164,
+          "brush_02": 424,
+          "brush_03": 727,
+          "brush_04": 880,
+          "brush_05": 1000,
+          "brush_06": 802
+        },
+        "Left tufted ear": {
+          "ear.L": 495,
+          "ear_tip.L": 406
+        },
+        "Right tufted ear": {
+          "ear.R": 512,
+          "ear_tip.R": 436
+        }
+      }
+    },
+    "still": {
+      "scenario": "still",
+      "action_frames": 129,
+      "both_hands_above_head": {
+        "frames": [
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96
+        ],
+        "ranges": [
+          [
+            33,
+            96
+          ]
+        ],
+        "count": 64,
+        "minimum_margin_mm": 15.445709228515625,
+        "peak_minimum_hand_margin_mm": 249.409912109375,
+        "live_equals_authored": true
+      },
+      "opening": {
+        "selector": "dominant panel.L/panel.R vertices with source-space Y >= 0.88 m",
+        "left_rim_vertices": 9,
+        "right_rim_vertices": 17,
+        "minimum_lateral_gap_mm": [
+          303.9640197753906,
+          303.9640197753906
+        ],
+        "minimum_nearest_rim_vertex_mm": [
+          303.96685004234314,
+          303.96685004234314
+        ],
+        "minimum_rim_centroid_span_mm": [
+          333.87945556640625,
+          333.87945556640625
+        ],
+        "reach_minimum_lateral_gap_mm": [
+          303.99169921875,
+          303.99169921875
+        ],
+        "reach_minimum_nearest_rim_vertex_mm": [
+          303.99438738822937,
+          303.99438738822937
+        ],
+        "reach_minimum_rim_centroid_span_mm": [
+          333.8978271484375,
+          333.8978271484375
+        ],
+        "maximum_live_lateral_narrowing_mm": 3.0517578125e-05
+      },
+      "loaded_fold": {
+        "dominant_load_vertices": 420,
+        "peak_live_displacement_mm": 0.0005364418029785156,
+        "live_vertical_delta_mm": [
+          -0.00011920928955078125,
+          0.0005364418029785156
+        ]
+      },
+      "hand_to_fold_nearest_vertex_mm": {
+        "minimum_full_action": [
+          183.2483673095703,
+          183.2483673095703
+        ],
+        "minimum_while_both_above_head": [
+          633.035400390625,
+          633.035400390625
+        ]
+      },
+      "independent_weighted_vertex_counts": {
+        "Open cherry fold": {
+          "load": 768,
+          "panel.L": 277,
+          "panel.R": 318
+        },
+        "Cherry pocket gussets": {
+          "load": 178,
+          "panel.L": 79,
+          "panel.R": 86
+        },
+        "Fringed sash knot": {
+          "knot": 834
+        },
+        "Left apron tie": {
+          "panel.L": 205,
+          "hem.L": 84,
+          "vent.L": 106
+        },
+        "Right apron tie": {
+          "panel.R": 218,
+          "hem.R": 104,
+          "vent.R": 114
+        },
+        "Striped apron and tail opening": {
+          "panel.L": 585,
+          "hem.L": 294,
+          "panel.R": 585,
+          "hem.R": 292,
+          "vent.L": 511,
+          "vent.R": 525
+        },
+        "Marigold hem": {
+          "hem.L": 1065,
+          "hem.R": 989,
+          "vent.L": 946,
+          "vent.R": 829
+        },
+        "White-tipped tail": {
+          "brush_00": 40,
+          "brush_01": 164,
+          "brush_02": 424,
+          "brush_03": 727,
+          "brush_04": 880,
+          "brush_05": 1000,
+          "brush_06": 802
+        },
+        "Left tufted ear": {
+          "ear.L": 495,
+          "ear_tip.L": 406
+        },
+        "Right tufted ear": {
+          "ear.R": 512,
+          "ear_tip.R": 436
+        }
+      }
+    }
+  }
+}
