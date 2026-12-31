@@ -55,7 +55,7 @@ The five great creatures gather and strike in eleven different ways, each with i
 - [make_textures.gd](../tools/paint/make_textures.gd) paints `paint.png` and `clouds.png` from fixed seeds. No outside image is involved. Repaint them with `godot --headless --path spel --script "$PWD/tools/paint/make_textures.gd"`.
 - [critters.rs](../klient/src/critters.rs) places the herds and [fauna.rs](../klient/src/fauna.rs) builds the bodies. [ranges.rs](../klient/src/horizon/ranges.rs) colours the far ridges.
 - [residents.rs](../klient/src/residents.rs) decides who is out and where. [residents.gd](../spel/skript/residents.gd) loads and draws them.
-- [bake.gd](../tools/residents/bake.gd) turns the wardrobe GLB files into the 36 MB in `spel/residents/`. Run it again when the design branch changes a character, then once with `index`.
+- [bake.gd](../tools/residents/bake.gd) turns the wardrobe GLB files into the 42 MB in `spel/residents/`. Run it again when the design branch changes a character, then once with `index`.
 - [reach.rs](../server/src/innehall/reach.rs) places outer mobs, mounts and great creatures.
 - `max_lights_per_object` rises from 8 to 12 to leave room for the window lights.
 
@@ -131,3 +131,9 @@ The dark smoke around choking creatures was thick enough to hide a leader. It is
 Three pilots play this in the client by ordinary input. `nature` wets, freezes, thaws, burns and steams ten kinds of ground around the home villages. `mounts` wins and rides three animals. `river` finds a spring and follows its water to the sea.
 
 A whistle used to add one more animal each time. An owner now has one mount in the world.
+
+## Films
+
+Add `film=<folder>` to any pilot and [film.gd](../spel/prov/film.gd) saves what the player sees at its true pace. [film.swift](../tools/film.swift) turns the pictures into an MP4 on macOS. The `motion` pilot goes through every ordinary movement from the side. `resident see=EAT` or `see=CARRY` waits for somebody at a meal or on the way home from a shop.
+
+Residents have eight clips. At a meal they hold a bowl. After a shop they carry a basket home.
