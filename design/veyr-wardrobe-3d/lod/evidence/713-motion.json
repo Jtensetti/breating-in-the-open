@@ -1,0 +1,2276 @@
+{
+  "10m": {
+    "sha256": "9967b79297ca809003ff928f25b0a8e6bf98c0518d226a11a6ca4ef425f357ce",
+    "triangles_by_section": {
+      "Left snow boot": 875,
+      "Right snow boot": 875,
+      "Left leg and cargo pocket": 568,
+      "stitched knee": 216,
+      "Tail vent button tab": 80,
+      "patterned mitten": 1216,
+      "White-tipped brush": 1368,
+      "Right stitched knee": 108,
+      "snow boot": 1750,
+      "paw": 1008,
+      "Left stitched knee": 108,
+      "Right leg and cargo pocket": 568
+    },
+    "method": "exact named close sections",
+    "clips": {
+      "action_713_kneel": {
+        "frames": 65,
+        "contact": {
+          "patterned mitten/stitched knee": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped brush/snow boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tail vent button tab/White-tipped brush": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/stitched knee": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00088,
+            -0.00015
+          ],
+          "Left coverage_mm": [
+            65.85918,
+            70.641
+          ],
+          "Left pad_floor_mm": [
+            254.88561,
+            293.94653
+          ],
+          "Right coverage_mm": [
+            65.72564,
+            65.72587
+          ],
+          "Right pad_floor_mm": [
+            0.80866,
+            280.76461
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.00019252088634402753,
+            "Left coverage_mm": 65.85931312110915,
+            "Left pad_floor_mm": 280.7961702346802,
+            "Right coverage_mm": 65.7257444690913,
+            "Right pad_floor_mm": 280.7646095752716
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.0001551130992538674,
+            "Left coverage_mm": 65.85931661902578,
+            "Left pad_floor_mm": 280.43392300605774,
+            "Right coverage_mm": 65.72574774963869,
+            "Right pad_floor_mm": 280.19627928733826
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.0001464212999735537,
+            "Left coverage_mm": 65.859336878475,
+            "Left pad_floor_mm": 279.0372371673584,
+            "Right coverage_mm": 65.72574290476041,
+            "Right pad_floor_mm": 278.3454954624176
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.0001528260185068575,
+            "Left coverage_mm": 65.8593494190427,
+            "Left pad_floor_mm": 276.8668234348297,
+            "Right coverage_mm": 65.72575184088691,
+            "Right pad_floor_mm": 275.5471467971802
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.00020394014654812054,
+            "Left coverage_mm": 65.85935853945557,
+            "Left pad_floor_mm": 274.2018699645996,
+            "Right coverage_mm": 65.72578361829073,
+            "Right pad_floor_mm": 272.0313370227814
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.00035042131685258937,
+            "Left coverage_mm": 65.85937445925083,
+            "Left pad_floor_mm": 271.2755799293518,
+            "Right coverage_mm": 65.72581996806548,
+            "Right pad_floor_mm": 267.89239048957825
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.0002855528578038502,
+            "Left coverage_mm": 65.85939374053851,
+            "Left pad_floor_mm": 268.27627420425415,
+            "Right coverage_mm": 65.72585508911288,
+            "Right pad_floor_mm": 263.1407380104065
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.00031976850323189865,
+            "Left coverage_mm": 65.85939659271389,
+            "Left pad_floor_mm": 265.3610408306122,
+            "Right coverage_mm": 65.72586615584441,
+            "Right pad_floor_mm": 257.74019956588745
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.00034326706099818693,
+            "Left coverage_mm": 65.85940482909791,
+            "Left pad_floor_mm": 262.6679837703705,
+            "Right coverage_mm": 65.72586285983562,
+            "Right pad_floor_mm": 251.57827138900757
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.0003806192694355559,
+            "Left coverage_mm": 65.85940287914127,
+            "Left pad_floor_mm": 260.3198289871216,
+            "Right coverage_mm": 65.72584699097206,
+            "Right pad_floor_mm": 244.3220019340515
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.00046654764673803584,
+            "Left coverage_mm": 65.85941067896783,
+            "Left pad_floor_mm": 258.42705368995667,
+            "Right coverage_mm": 65.72585280810017,
+            "Right pad_floor_mm": 235.81606149673462
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.0004123094186070375,
+            "Left coverage_mm": 65.85941178491339,
+            "Left pad_floor_mm": 257.08645582199097,
+            "Right coverage_mm": 65.72583247725561,
+            "Right pad_floor_mm": 226.06980800628662
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.000505096352299006,
+            "Left coverage_mm": 65.85937808267772,
+            "Left pad_floor_mm": 256.02397322654724,
+            "Right coverage_mm": 65.72582798617077,
+            "Right pad_floor_mm": 215.2734249830246
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.0005597286190095474,
+            "Left coverage_mm": 65.85939973592758,
+            "Left pad_floor_mm": 255.5241882801056,
+            "Right coverage_mm": 65.72579244129884,
+            "Right pad_floor_mm": 203.38216423988342
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.0005440762720354542,
+            "Left coverage_mm": 65.85936970077455,
+            "Left pad_floor_mm": 255.74812293052673,
+            "Right coverage_mm": 65.725806489354,
+            "Right pad_floor_mm": 190.38791954517365
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.0005103506737214047,
+            "Left coverage_mm": 65.85934048052877,
+            "Left pad_floor_mm": 256.7099332809448,
+            "Right coverage_mm": 65.72580773899972,
+            "Right pad_floor_mm": 176.33742094039917
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.0006748603595951863,
+            "Left coverage_mm": 65.85933396127075,
+            "Left pad_floor_mm": 258.38956236839294,
+            "Right coverage_mm": 65.7257280909107,
+            "Right pad_floor_mm": 161.35038435459137
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.0006407364594451792,
+            "Left coverage_mm": 65.85930031724274,
+            "Left pad_floor_mm": 260.7288360595703,
+            "Right coverage_mm": 65.72574326492031,
+            "Right pad_floor_mm": 145.6354409456253
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.0007062936333568359,
+            "Left coverage_mm": 65.85928122512996,
+            "Left pad_floor_mm": 263.6304497718811,
+            "Right coverage_mm": 65.72573380981339,
+            "Right pad_floor_mm": 129.49609756469727
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.0008379249720746884,
+            "Left coverage_mm": 65.85926376283169,
+            "Left pad_floor_mm": 266.9614255428314,
+            "Right coverage_mm": 65.72570349089801,
+            "Right pad_floor_mm": 113.32054436206818
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.0008239676958510245,
+            "Left coverage_mm": 65.85926632396877,
+            "Left pad_floor_mm": 270.5608308315277,
+            "Right coverage_mm": 65.7257098791888,
+            "Right pad_floor_mm": 97.55043685436249
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.0007226336720123072,
+            "Left coverage_mm": 65.85923745296896,
+            "Left pad_floor_mm": 274.2520570755005,
+            "Right coverage_mm": 65.72567302555399,
+            "Right pad_floor_mm": 82.38597214221954
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.000690697504523996,
+            "Left coverage_mm": 65.85920159704983,
+            "Left pad_floor_mm": 277.85971760749817,
+            "Right coverage_mm": 65.72569410491269,
+            "Right pad_floor_mm": 67.93580949306488
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.0006850337967989617,
+            "Left coverage_mm": 65.85920508950949,
+            "Left pad_floor_mm": 281.2260687351227,
+            "Right coverage_mm": 65.72565060923807,
+            "Right pad_floor_mm": 55.05746603012085
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.0005869893016097194,
+            "Left coverage_mm": 65.85917808115482,
+            "Left pad_floor_mm": 284.2274010181427,
+            "Right coverage_mm": 65.72567916009575,
+            "Right pad_floor_mm": 42.86298155784607
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.00047534075520161423,
+            "Left coverage_mm": 66.04338041506708,
+            "Left pad_floor_mm": 286.78393363952637,
+            "Right coverage_mm": 65.7256756676361,
+            "Right pad_floor_mm": 32.300204038619995
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.0005118003514326119,
+            "Left coverage_mm": 68.17114393925294,
+            "Left pad_floor_mm": 288.86377811431885,
+            "Right coverage_mm": 65.72567182593048,
+            "Right pad_floor_mm": 23.52568507194519
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.0005637515414491645,
+            "Left coverage_mm": 69.49898099992424,
+            "Left pad_floor_mm": 290.4813885688782,
+            "Right coverage_mm": 65.72564924135804,
+            "Right pad_floor_mm": 16.436636447906494
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.0005002715965929383,
+            "Left coverage_mm": 70.22890204098076,
+            "Left pad_floor_mm": 291.68662428855896,
+            "Right coverage_mm": 65.72567229159176,
+            "Right pad_floor_mm": 10.879278182983398
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.0004382391125545837,
+            "Left coverage_mm": 70.55342150852084,
+            "Left pad_floor_mm": 292.55208373069763,
+            "Right coverage_mm": 65.72565040551126,
+            "Right pad_floor_mm": 6.681650876998901
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.00034902257084468147,
+            "Left coverage_mm": 70.64099796116352,
+            "Left pad_floor_mm": 293.1554317474365,
+            "Right coverage_mm": 65.72566204704344,
+            "Right pad_floor_mm": 3.681868314743042
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.00045572295448437217,
+            "Left coverage_mm": 70.62302506528795,
+            "Left pad_floor_mm": 293.5650944709778,
+            "Right coverage_mm": 65.72567275725305,
+            "Right pad_floor_mm": 1.7506778240203857
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.0003906035885847814,
+            "Left coverage_mm": 70.58492512442172,
+            "Left pad_floor_mm": 293.8251495361328,
+            "Right coverage_mm": 65.72565319947898,
+            "Right pad_floor_mm": 0.8086562156677246
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.000450750576419523,
+            "Left coverage_mm": 70.55809861049056,
+            "Left pad_floor_mm": 293.9465343952179,
+            "Right coverage_mm": 65.725636202842,
+            "Right pad_floor_mm": 0.8357763290405273
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.00039690411313131335,
+            "Left coverage_mm": 70.5194640904665,
+            "Left pad_floor_mm": 293.9053773880005,
+            "Right coverage_mm": 65.72567811235785,
+            "Right pad_floor_mm": 1.8757879734039307
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.0004567629616758495,
+            "Left coverage_mm": 70.39265031926334,
+            "Left pad_floor_mm": 293.6452031135559,
+            "Right coverage_mm": 65.72566227987409,
+            "Right pad_floor_mm": 4.032224416732788
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.0005162127081348444,
+            "Left coverage_mm": 70.05509897135198,
+            "Left pad_floor_mm": 293.08775067329407,
+            "Right coverage_mm": 65.72566321119666,
+            "Right pad_floor_mm": 7.457345724105835
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.0005623586503133993,
+            "Left coverage_mm": 69.34733834350482,
+            "Left pad_floor_mm": 292.1466827392578,
+            "Right coverage_mm": 65.725656459108,
+            "Right pad_floor_mm": 12.334465980529785
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.000538807796601759,
+            "Left coverage_mm": 68.08495952282101,
+            "Left pad_floor_mm": 290.743350982666,
+            "Right coverage_mm": 65.72566786780953,
+            "Right pad_floor_mm": 18.85339617729187
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.0005988630391584593,
+            "Left coverage_mm": 66.07140903361142,
+            "Left pad_floor_mm": 288.8234555721283,
+            "Right coverage_mm": 65.72563527151942,
+            "Right pad_floor_mm": 27.18132734298706
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.0005017706712351355,
+            "Left coverage_mm": 65.85919088684022,
+            "Left pad_floor_mm": 286.37003898620605,
+            "Right coverage_mm": 65.7256591366604,
+            "Right pad_floor_mm": 37.42849826812744
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.000780138350364723,
+            "Left coverage_mm": 65.85922301746905,
+            "Left pad_floor_mm": 283.41156244277954,
+            "Right coverage_mm": 65.72567604598589,
+            "Right pad_floor_mm": 49.61332678794861
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.0007429973152284219,
+            "Left coverage_mm": 65.8592291874811,
+            "Left pad_floor_mm": 280.0282835960388,
+            "Right coverage_mm": 65.72566594695672,
+            "Right pad_floor_mm": 62.67443299293518
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.0008777315088082105,
+            "Left coverage_mm": 65.85928157437593,
+            "Left pad_floor_mm": 276.3444185256958,
+            "Right coverage_mm": 65.72567546754726,
+            "Right pad_floor_mm": 77.29263603687286
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.0008098150487967359,
+            "Left coverage_mm": 65.85927575360984,
+            "Left pad_floor_mm": 272.52158522605896,
+            "Right coverage_mm": 65.7257102739095,
+            "Right pad_floor_mm": 92.90707111358643
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.0007275099278558628,
+            "Left coverage_mm": 65.85926306433976,
+            "Left pad_floor_mm": 268.74083280563354,
+            "Right coverage_mm": 65.725675169233,
+            "Right pad_floor_mm": 109.01211202144623
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.0007613780894644151,
+            "Left coverage_mm": 65.85930532310158,
+            "Left pad_floor_mm": 265.18791913986206,
+            "Right coverage_mm": 65.72573292214656,
+            "Right pad_floor_mm": 125.55573880672455
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.0006761512736375153,
+            "Left coverage_mm": 65.85933058522642,
+            "Left pad_floor_mm": 262.03468441963196,
+            "Right coverage_mm": 65.72571444849018,
+            "Right pad_floor_mm": 142.06577837467194
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.0007813595175321097,
+            "Left coverage_mm": 65.85933454334736,
+            "Left pad_floor_mm": 259.4257593154907,
+            "Right coverage_mm": 65.72575790050905,
+            "Right pad_floor_mm": 158.13180804252625
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.0005747248223997303,
+            "Left coverage_mm": 65.85934275062755,
+            "Left pad_floor_mm": 257.46291875839233,
+            "Right coverage_mm": 65.72577131009893,
+            "Right pad_floor_mm": 173.43668639659882
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.0006471043434430612,
+            "Left coverage_mm": 65.8593833213672,
+            "Left pad_floor_mm": 255.84936141967773,
+            "Right coverage_mm": 65.7258184364764,
+            "Right pad_floor_mm": 187.7669095993042
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.0006202350277817459,
+            "Left coverage_mm": 65.85936120245606,
+            "Left pad_floor_mm": 254.9908459186554,
+            "Right coverage_mm": 65.7258194332826,
+            "Right pad_floor_mm": 201.00387930870056
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.000543435589861474,
+            "Left coverage_mm": 65.85939443903044,
+            "Left pad_floor_mm": 254.88561391830444,
+            "Right coverage_mm": 65.7258272767649,
+            "Right pad_floor_mm": 213.1056785583496
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.0004975464662493323,
+            "Left coverage_mm": 65.85939542856067,
+            "Left pad_floor_mm": 255.50201535224915,
+            "Right coverage_mm": 65.72582073567901,
+            "Right pad_floor_mm": 224.0866720676422
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.0004194080815977941,
+            "Left coverage_mm": 65.8594222040847,
+            "Left pad_floor_mm": 256.7824125289917,
+            "Right coverage_mm": 65.72587408300024,
+            "Right pad_floor_mm": 233.99753868579865
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.0004491127469918865,
+            "Left coverage_mm": 65.85941585944965,
+            "Left pad_floor_mm": 258.6486339569092,
+            "Right coverage_mm": 65.72587000118801,
+            "Right pad_floor_mm": 242.64580011367798
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.0002779203782665718,
+            "Left coverage_mm": 65.8594066335354,
+            "Left pad_floor_mm": 261.0055208206177,
+            "Right coverage_mm": 65.72585418325616,
+            "Right pad_floor_mm": 250.04661083221436
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.0003114749915766879,
+            "Left coverage_mm": 65.85940155491699,
+            "Left pad_floor_mm": 263.7439966201782,
+            "Right coverage_mm": 65.72585451067425,
+            "Right pad_floor_mm": 256.4469277858734
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.0003060605422433582,
+            "Left coverage_mm": 65.85940801596735,
+            "Left pad_floor_mm": 266.74196124076843,
+            "Right coverage_mm": 65.72582395165227,
+            "Right pad_floor_mm": 261.9786262512207
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.00028847995281466865,
+            "Left coverage_mm": 65.85938698844984,
+            "Left pad_floor_mm": 269.8637843132019,
+            "Right coverage_mm": 65.72582639273605,
+            "Right pad_floor_mm": 266.8628394603729
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.00021059582877569483,
+            "Left coverage_mm": 65.8593769203435,
+            "Left pad_floor_mm": 272.95559644699097,
+            "Right coverage_mm": 65.72580299689434,
+            "Right pad_floor_mm": 271.14057540893555
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.0002427769913992961,
+            "Left coverage_mm": 65.8593615545584,
+            "Left pad_floor_mm": 275.8365273475647,
+            "Right coverage_mm": 65.72577007318614,
+            "Right pad_floor_mm": 274.8105227947235
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.000177269484424869,
+            "Left coverage_mm": 65.85933858877979,
+            "Left pad_floor_mm": 278.2849669456482,
+            "Right coverage_mm": 65.72573912217194,
+            "Right pad_floor_mm": 277.7957022190094
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.00015739425407446106,
+            "Left coverage_mm": 65.8593323914829,
+            "Left pad_floor_mm": 280.0303101539612,
+            "Right coverage_mm": 65.72576291910082,
+            "Right pad_floor_mm": 279.89092469215393
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.00019252088634402753,
+            "Left coverage_mm": 65.85931312110915,
+            "Left pad_floor_mm": 280.7961702346802,
+            "Right coverage_mm": 65.7257444690913,
+            "Right pad_floor_mm": 280.7646095752716
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "patterned mitten/stitched knee": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped brush/snow boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tail vent button tab/White-tipped brush": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/stitched knee": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00026,
+            -8e-05
+          ],
+          "Left coverage_mm": [
+            65.85929,
+            65.85935
+          ],
+          "Left pad_floor_mm": [
+            278.75724,
+            283.00434
+          ],
+          "Right coverage_mm": [
+            65.7257,
+            65.72576
+          ],
+          "Right pad_floor_mm": [
+            279.21203,
+            282.49887
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "patterned mitten/stitched knee": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped brush/snow boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tail vent button tab/White-tipped brush": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/stitched knee": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00031,
+            5.44758
+          ],
+          "Left coverage_mm": [
+            65.85932,
+            65.85945
+          ],
+          "Left pad_floor_mm": [
+            234.6009,
+            322.9326
+          ],
+          "Right coverage_mm": [
+            65.72575,
+            65.72588
+          ],
+          "Right pad_floor_mm": [
+            235.28184,
+            322.91526
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "patterned mitten/stitched knee": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped brush/snow boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tail vent button tab/White-tipped brush": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/stitched knee": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00029,
+            -5e-05
+          ],
+          "Left coverage_mm": [
+            65.85931,
+            65.85945
+          ],
+          "Left pad_floor_mm": [
+            260.69313,
+            282.9023
+          ],
+          "Right coverage_mm": [
+            65.72572,
+            65.72586
+          ],
+          "Right pad_floor_mm": [
+            260.11387,
+            280.91067
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "patterned mitten/stitched knee": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped brush/snow boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tail vent button tab/White-tipped brush": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/stitched knee": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00034,
+            -6e-05
+          ],
+          "Left coverage_mm": [
+            65.85932,
+            65.85945
+          ],
+          "Left pad_floor_mm": [
+            248.84498,
+            298.68978
+          ],
+          "Right coverage_mm": [
+            65.72573,
+            65.72585
+          ],
+          "Right pad_floor_mm": [
+            248.83185,
+            298.66466
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; boot axial cuff overlap and kneeling pad floor contact; not a live solver"
+  },
+  "40m": {
+    "sha256": "2219557edbbec9a53f7c16cd4c36dc5c9c0b0e6b29af279b947eaf3e11dea94c",
+    "triangles_by_section": {
+      "Left snow boot": 222,
+      "Right snow boot": 223,
+      "Left leg and cargo pocket": 264,
+      "stitched knee": 152,
+      "Tail vent button tab": 40,
+      "patterned mitten": 176,
+      "White-tipped brush": 260,
+      "Right stitched knee": 76,
+      "snow boot": 445,
+      "paw": 228,
+      "Left stitched knee": 76,
+      "Right leg and cargo pocket": 264
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_713_kneel": {
+        "frames": 65,
+        "contact": {
+          "patterned mitten/stitched knee": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped brush/snow boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tail vent button tab/White-tipped brush": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/stitched knee": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.0075,
+            -0.00432
+          ],
+          "Left coverage_mm": [
+            65.00673,
+            65.00705
+          ],
+          "Left pad_floor_mm": [
+            255.52416,
+            293.94659
+          ],
+          "Right coverage_mm": [
+            68.03253,
+            68.03276
+          ],
+          "Right pad_floor_mm": [
+            0.80866,
+            280.76467
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.007502648713852977,
+            "Left coverage_mm": 65.00695114664268,
+            "Left pad_floor_mm": 282.328724861145,
+            "Right coverage_mm": 68.03252535246429,
+            "Right pad_floor_mm": 280.7646691799164
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.004332338903623167,
+            "Left coverage_mm": 65.00695271097356,
+            "Left pad_floor_mm": 281.97866678237915,
+            "Right coverage_mm": 68.03252731697285,
+            "Right pad_floor_mm": 280.1964581012726
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.004329040621087188,
+            "Left coverage_mm": 65.00697734190908,
+            "Left pad_floor_mm": 280.6084454059601,
+            "Right coverage_mm": 68.0325597004412,
+            "Right pad_floor_mm": 278.34561467170715
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.004436647486727452,
+            "Left coverage_mm": 65.00695568684023,
+            "Left pad_floor_mm": 278.4750163555145,
+            "Right coverage_mm": 68.03256753983078,
+            "Right pad_floor_mm": 275.5473256111145
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.004398012151796138,
+            "Left coverage_mm": 65.00700395554304,
+            "Left pad_floor_mm": 275.8014500141144,
+            "Right coverage_mm": 68.03259628213709,
+            "Right pad_floor_mm": 272.0315158367157
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.0045177489482739475,
+            "Left coverage_mm": 65.00700794276781,
+            "Left pad_floor_mm": 272.7528512477875,
+            "Right coverage_mm": 68.03261016466422,
+            "Right pad_floor_mm": 267.8925395011902
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.004394989446154796,
+            "Left coverage_mm": 65.00702269840986,
+            "Left pad_floor_mm": 269.63409781455994,
+            "Right coverage_mm": 68.03262244648067,
+            "Right pad_floor_mm": 263.14082741737366
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.004441394594323356,
+            "Left coverage_mm": 65.00704016070813,
+            "Left pad_floor_mm": 266.6079103946686,
+            "Right coverage_mm": 68.03265215421561,
+            "Right pad_floor_mm": 257.7403783798218
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.004455864655028563,
+            "Left coverage_mm": 65.00704272184521,
+            "Left pad_floor_mm": 263.81635665893555,
+            "Right coverage_mm": 68.0326644287561,
+            "Right pad_floor_mm": 251.57836079597473
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.004501768216869095,
+            "Left coverage_mm": 65.00703154597431,
+            "Left pad_floor_mm": 261.3145112991333,
+            "Right coverage_mm": 68.03267049690476,
+            "Right pad_floor_mm": 244.32218074798584
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.004645847184292506,
+            "Left coverage_mm": 65.00703108031303,
+            "Left pad_floor_mm": 258.99606943130493,
+            "Right coverage_mm": 68.0326769943349,
+            "Right pad_floor_mm": 236.18735373020172
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.004621611424227012,
+            "Left coverage_mm": 65.00702013727278,
+            "Left pad_floor_mm": 257.2038173675537,
+            "Right coverage_mm": 68.03272974502761,
+            "Right pad_floor_mm": 226.39575600624084
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.004679402081819717,
+            "Left coverage_mm": 65.00701268669218,
+            "Left pad_floor_mm": 256.02397322654724,
+            "Right coverage_mm": 68.03269801457645,
+            "Right pad_floor_mm": 215.52306413650513
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.004727184659714112,
+            "Left coverage_mm": 65.00700220931321,
+            "Left pad_floor_mm": 255.5241584777832,
+            "Right coverage_mm": 68.03275678976206,
+            "Right pad_floor_mm": 203.54917645454407
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.004709820586867863,
+            "Left coverage_mm": 65.00699929893017,
+            "Left pad_floor_mm": 255.74806332588196,
+            "Right coverage_mm": 68.03274493722711,
+            "Right pad_floor_mm": 190.46606123447418
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.00470176473754691,
+            "Left coverage_mm": 65.00695808790624,
+            "Left pad_floor_mm": 256.7099332809448,
+            "Right coverage_mm": 68.03272901379387,
+            "Right pad_floor_mm": 176.32035911083221
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.004806661763723241,
+            "Left coverage_mm": 65.00697205774486,
+            "Left pad_floor_mm": 258.38953256607056,
+            "Right coverage_mm": 68.03273229525075,
+            "Right pad_floor_mm": 161.2323820590973
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.004738391908176709,
+            "Left coverage_mm": 65.00692199915648,
+            "Left pad_floor_mm": 260.7288956642151,
+            "Right coverage_mm": 68.03274658159353,
+            "Right pad_floor_mm": 145.41153609752655
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.004787442321685376,
+            "Left coverage_mm": 65.0068991817534,
+            "Left pad_floor_mm": 263.6304199695587,
+            "Right coverage_mm": 68.0327602167381,
+            "Right pad_floor_mm": 129.16268408298492
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.0049509280870552175,
+            "Left coverage_mm": 65.00689871609211,
+            "Left pad_floor_mm": 266.96139574050903,
+            "Right coverage_mm": 68.03275838319678,
+            "Right pad_floor_mm": 112.87584900856018
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.004830500984098762,
+            "Left coverage_mm": 65.00685610808432,
+            "Left pad_floor_mm": 270.5608010292053,
+            "Right coverage_mm": 68.03275120910257,
+            "Right pad_floor_mm": 96.99487686157227
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.00485302507513552,
+            "Left coverage_mm": 65.00684190541506,
+            "Left pad_floor_mm": 274.25211668014526,
+            "Right coverage_mm": 68.03274486446753,
+            "Right pad_floor_mm": 81.9680392742157
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.004856706254940946,
+            "Left coverage_mm": 65.00686286017299,
+            "Left pad_floor_mm": 277.85971760749817,
+            "Right coverage_mm": 68.03273194236681,
+            "Right pad_floor_mm": 68.18993389606476
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.004824064490094315,
+            "Left coverage_mm": 65.00681466422975,
+            "Left pad_floor_mm": 281.2260389328003,
+            "Right coverage_mm": 68.03271936951205,
+            "Right pad_floor_mm": 55.23127317428589
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.004657820227293996,
+            "Left coverage_mm": 65.0067797396332,
+            "Left pad_floor_mm": 284.22752022743225,
+            "Right coverage_mm": 68.03271902026609,
+            "Right pad_floor_mm": 42.86301136016846
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.004477836682781344,
+            "Left coverage_mm": 65.0067477254197,
+            "Left pad_floor_mm": 286.78399324417114,
+            "Right coverage_mm": 68.03271020180546,
+            "Right pad_floor_mm": 32.300204038619995
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.004622340384230483,
+            "Left coverage_mm": 65.00678230077028,
+            "Left pad_floor_mm": 288.863867521286,
+            "Right coverage_mm": 68.03272222168744,
+            "Right pad_floor_mm": 23.525744676589966
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.00461381296190666,
+            "Left coverage_mm": 65.00677415169775,
+            "Left pad_floor_mm": 290.48141837120056,
+            "Right coverage_mm": 68.03270787349902,
+            "Right pad_floor_mm": 16.436725854873657
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.004617062131728744,
+            "Left coverage_mm": 65.00673166010529,
+            "Left pad_floor_mm": 291.68668389320374,
+            "Right coverage_mm": 68.0326957226498,
+            "Right pad_floor_mm": 10.879307985305786
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.00453790062238113,
+            "Left coverage_mm": 65.00674632843584,
+            "Left pad_floor_mm": 292.55208373069763,
+            "Right coverage_mm": 68.03269529154932,
+            "Right pad_floor_mm": 6.681680679321289
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.004428744432516396,
+            "Left coverage_mm": 65.00674621202052,
+            "Left pad_floor_mm": 293.1555211544037,
+            "Right coverage_mm": 68.03267559007509,
+            "Right pad_floor_mm": 3.6819279193878174
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.004499209808273008,
+            "Left coverage_mm": 65.00673084519804,
+            "Left pad_floor_mm": 293.56518387794495,
+            "Right coverage_mm": 68.03268833027687,
+            "Right pad_floor_mm": 1.7507374286651611
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.004418627213453874,
+            "Left coverage_mm": 65.00672805123031,
+            "Left pad_floor_mm": 293.8251495361328,
+            "Right coverage_mm": 68.03269613010343,
+            "Right pad_floor_mm": 0.8086562156677246
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.004593860012391815,
+            "Left coverage_mm": 65.00674155540764,
+            "Left pad_floor_mm": 293.94659399986267,
+            "Right coverage_mm": 68.03271207900252,
+            "Right pad_floor_mm": 0.835806131362915
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.00453847997050616,
+            "Left coverage_mm": 65.00675750430673,
+            "Left pad_floor_mm": 293.9054071903229,
+            "Right coverage_mm": 68.03268539079,
+            "Right pad_floor_mm": 1.875847578048706
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.004499880560615566,
+            "Left coverage_mm": 65.00673340633512,
+            "Left pad_floor_mm": 293.64535212516785,
+            "Right coverage_mm": 68.0327092341031,
+            "Right pad_floor_mm": 4.0322840213775635
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.004540684130915906,
+            "Left coverage_mm": 65.00674539711326,
+            "Left pad_floor_mm": 293.0878698825836,
+            "Right coverage_mm": 68.03271052194759,
+            "Right pad_floor_mm": 7.457375526428223
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.004568751137412619,
+            "Left coverage_mm": 65.00674632843584,
+            "Left pad_floor_mm": 292.1467125415802,
+            "Right coverage_mm": 68.03271427634172,
+            "Right pad_floor_mm": 12.334465980529785
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.004667012944992166,
+            "Left coverage_mm": 65.0067736278288,
+            "Left pad_floor_mm": 290.743350982666,
+            "Right coverage_mm": 68.03271008539014,
+            "Right pad_floor_mm": 18.853455781936646
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.004659791102312738,
+            "Left coverage_mm": 65.00680011231452,
+            "Left pad_floor_mm": 288.82354497909546,
+            "Right coverage_mm": 68.03271570242941,
+            "Right pad_floor_mm": 27.18135714530945
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.00460095225207624,
+            "Left coverage_mm": 65.006785094738,
+            "Left pad_floor_mm": 286.37003898620605,
+            "Right coverage_mm": 68.03270609816536,
+            "Right pad_floor_mm": 37.42852807044983
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.004855722181673627,
+            "Left coverage_mm": 65.00683608464897,
+            "Left pad_floor_mm": 283.41156244277954,
+            "Right coverage_mm": 68.03273310652003,
+            "Right pad_floor_mm": 49.613356590270996
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.004830671514355345,
+            "Left coverage_mm": 65.00685634091496,
+            "Left pad_floor_mm": 280.028373003006,
+            "Right coverage_mm": 68.03272297838703,
+            "Right pad_floor_mm": 63.08898329734802
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.004917449587082956,
+            "Left coverage_mm": 65.0068880058825,
+            "Left pad_floor_mm": 276.34456753730774,
+            "Right coverage_mm": 68.03272000979632,
+            "Right pad_floor_mm": 77.03469693660736
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.004832944341615075,
+            "Left coverage_mm": 65.00688497908413,
+            "Left pad_floor_mm": 272.52158522605896,
+            "Right coverage_mm": 68.03272999241017,
+            "Right pad_floor_mm": 92.3289805650711
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.00489120202473714,
+            "Left coverage_mm": 65.00691175460815,
+            "Left pad_floor_mm": 268.74080300331116,
+            "Right coverage_mm": 68.03272943943739,
+            "Right pad_floor_mm": 108.54472219944
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.00486794806420221,
+            "Left coverage_mm": 65.00695273280144,
+            "Left pad_floor_mm": 265.18794894218445,
+            "Right coverage_mm": 68.03273383411579,
+            "Right pad_floor_mm": 125.19986927509308
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.004803534466191195,
+            "Left coverage_mm": 65.00695273280144,
+            "Left pad_floor_mm": 262.03465461730957,
+            "Right coverage_mm": 68.03274185222108,
+            "Right pad_floor_mm": 141.81961119174957
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.004810674909094814,
+            "Left coverage_mm": 65.00697322189808,
+            "Left pad_floor_mm": 259.4257593154907,
+            "Right coverage_mm": 68.03275215497706,
+            "Right pad_floor_mm": 157.99176692962646
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.004709212589659728,
+            "Left coverage_mm": 65.00697555020452,
+            "Left pad_floor_mm": 257.47042894363403,
+            "Right coverage_mm": 68.03275375568774,
+            "Right pad_floor_mm": 173.3979880809784
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.004789539616467664,
+            "Left coverage_mm": 65.0070208357647,
+            "Left pad_floor_mm": 256.23753666877747,
+            "Right coverage_mm": 68.03273873811122,
+            "Right pad_floor_mm": 187.82386183738708
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.0048141064326046035,
+            "Left coverage_mm": 65.0070181582123,
+            "Left pad_floor_mm": 255.756676197052,
+            "Right coverage_mm": 68.03271584794857,
+            "Right pad_floor_mm": 201.15041732788086
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.004662723313231254,
+            "Left coverage_mm": 65.00704155769199,
+            "Left pad_floor_mm": 255.87445497512817,
+            "Right coverage_mm": 68.03269396186806,
+            "Right pad_floor_mm": 213.33566308021545
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.0046267173274827655,
+            "Left coverage_mm": 65.00703445635736,
+            "Left pad_floor_mm": 256.4992308616638,
+            "Right coverage_mm": 68.03270017553587,
+            "Right pad_floor_mm": 224.39375519752502
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.0045823385335097555,
+            "Left coverage_mm": 65.00703853089362,
+            "Left pad_floor_mm": 257.81193375587463,
+            "Right coverage_mm": 68.03269701777026,
+            "Right pad_floor_mm": 234.35840010643005
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.0045693573156313505,
+            "Left coverage_mm": 65.00705413054675,
+            "Left pad_floor_mm": 259.73260402679443,
+            "Right coverage_mm": 68.03269618831109,
+            "Right pad_floor_mm": 242.6459789276123
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.004424286544235656,
+            "Left coverage_mm": 65.00703463098034,
+            "Left pad_floor_mm": 262.1634900569916,
+            "Right coverage_mm": 68.03267762006726,
+            "Right pad_floor_mm": 250.04670023918152
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.004518415607890347,
+            "Left coverage_mm": 65.00704161589965,
+            "Left pad_floor_mm": 264.99277353286743,
+            "Right coverage_mm": 68.03263138863258,
+            "Right pad_floor_mm": 256.44710659980774
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.004455157977645285,
+            "Left coverage_mm": 65.00703017809428,
+            "Left pad_floor_mm": 268.0950164794922,
+            "Right coverage_mm": 68.03262641187757,
+            "Right pad_floor_mm": 261.97874546051025
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.004445231297722785,
+            "Left coverage_mm": 65.00702057383023,
+            "Left pad_floor_mm": 271.3306248188019,
+            "Right coverage_mm": 68.03259409207385,
+            "Right pad_floor_mm": 266.86301827430725
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.004414292106957873,
+            "Left coverage_mm": 65.00701024924638,
+            "Left pad_floor_mm": 274.5407223701477,
+            "Right coverage_mm": 68.03256907733157,
+            "Right pad_floor_mm": 271.1406946182251
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.004414967861521291,
+            "Left coverage_mm": 65.00699444887914,
+            "Left pad_floor_mm": 277.4161100387573,
+            "Right coverage_mm": 68.03256591956597,
+            "Right pad_floor_mm": 274.8106122016907
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.0043340810407244135,
+            "Left coverage_mm": 65.00697186856996,
+            "Left pad_floor_mm": 279.837965965271,
+            "Right coverage_mm": 68.03254263286362,
+            "Right pad_floor_mm": 277.79585123062134
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.0043239997467026114,
+            "Left coverage_mm": 65.00694416172337,
+            "Left pad_floor_mm": 281.5663814544678,
+            "Right coverage_mm": 68.03253095677064,
+            "Right pad_floor_mm": 279.8910439014435
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.007502648713852977,
+            "Left coverage_mm": 65.00695114664268,
+            "Left pad_floor_mm": 282.328724861145,
+            "Right coverage_mm": 68.03252535246429,
+            "Right pad_floor_mm": 280.7646691799164
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "patterned mitten/stitched knee": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped brush/snow boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tail vent button tab/White-tipped brush": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/stitched knee": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00757,
+            -0.00737
+          ],
+          "Left coverage_mm": [
+            65.00693,
+            65.00698
+          ],
+          "Left pad_floor_mm": [
+            280.24498,
+            284.57782
+          ],
+          "Right coverage_mm": [
+            68.03251,
+            68.03255
+          ],
+          "Right pad_floor_mm": [
+            279.21215,
+            282.49899
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "patterned mitten/stitched knee": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped brush/snow boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tail vent button tab/White-tipped brush": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/stitched knee": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00751,
+            5.44345
+          ],
+          "Left coverage_mm": [
+            65.00692,
+            65.00713
+          ],
+          "Left pad_floor_mm": [
+            235.11869,
+            323.97607
+          ],
+          "Right coverage_mm": [
+            68.03252,
+            68.03269
+          ],
+          "Right pad_floor_mm": [
+            235.28199,
+            322.91543
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "patterned mitten/stitched knee": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped brush/snow boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tail vent button tab/White-tipped brush": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/stitched knee": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00759,
+            -0.00429
+          ],
+          "Left coverage_mm": [
+            65.00695,
+            65.00708
+          ],
+          "Left pad_floor_mm": [
+            260.79133,
+            283.65383
+          ],
+          "Right coverage_mm": [
+            68.03253,
+            68.03264
+          ],
+          "Right pad_floor_mm": [
+            260.32126,
+            280.91073
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "patterned mitten/stitched knee": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped brush/snow boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tail vent button tab/White-tipped brush": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/stitched knee": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00756,
+            -0.0042
+          ],
+          "Left coverage_mm": [
+            65.00694,
+            65.0071
+          ],
+          "Left pad_floor_mm": [
+            249.36524,
+            300.06051
+          ],
+          "Right coverage_mm": [
+            68.0325,
+            68.03263
+          ],
+          "Right pad_floor_mm": [
+            248.83202,
+            298.66478
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; boot axial cuff overlap and kneeling pad floor contact; not a live solver"
+  },
+  "120m": {
+    "sha256": "50afd7c2d7b53a9220625cd14e71027a4481e63eafef196c1e677aa20dab71d2",
+    "triangles_by_section": {
+      "Left snow boot": 44,
+      "Right snow boot": 44,
+      "Left leg and cargo pocket": 58,
+      "stitched knee": 36,
+      "Tail vent button tab": 2,
+      "patterned mitten": 64,
+      "White-tipped brush": 68,
+      "Right stitched knee": 18,
+      "snow boot": 88,
+      "paw": 34,
+      "Left stitched knee": 18,
+      "Right leg and cargo pocket": 58
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_713_kneel": {
+        "frames": 65,
+        "contact": {
+          "patterned mitten/stitched knee": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped brush/snow boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tail vent button tab/White-tipped brush": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/stitched knee": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00091,
+            -0.00028
+          ],
+          "Left coverage_mm": [
+            63.90021,
+            63.90051
+          ],
+          "Left pad_floor_mm": [
+            258.05137,
+            297.72785
+          ],
+          "Right coverage_mm": [
+            63.90029,
+            63.90054
+          ],
+          "Right pad_floor_mm": [
+            1.35028,
+            281.88977
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.0003472418939054478,
+            "Left coverage_mm": 63.90037781454794,
+            "Left pad_floor_mm": 282.7773988246918,
+            "Right coverage_mm": 63.90038826401678,
+            "Right pad_floor_mm": 281.88976645469666
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.00029288997893672786,
+            "Left coverage_mm": 63.90040280840026,
+            "Left pad_floor_mm": 282.4394106864929,
+            "Right coverage_mm": 63.90036640652852,
+            "Right pad_floor_mm": 281.34408593177795
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.0002911493481860816,
+            "Left coverage_mm": 63.90041740002417,
+            "Left pad_floor_mm": 281.10188245773315,
+            "Right coverage_mm": 63.90039748518461,
+            "Right pad_floor_mm": 279.5807123184204
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.00039719810729366145,
+            "Left coverage_mm": 63.900404735363736,
+            "Left pad_floor_mm": 279.01655435562134,
+            "Right coverage_mm": 63.900429613718224,
+            "Right pad_floor_mm": 276.9061028957367
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.0003594788040572894,
+            "Left coverage_mm": 63.90043980900373,
+            "Left pad_floor_mm": 276.4538824558258,
+            "Right coverage_mm": 63.900454499048465,
+            "Right pad_floor_mm": 273.5272943973541
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.00047302984285124694,
+            "Left coverage_mm": 63.900473978719674,
+            "Left pad_floor_mm": 273.6414968967438,
+            "Right coverage_mm": 63.90044737509015,
+            "Right pad_floor_mm": 269.52439546585083
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.00034677228200052923,
+            "Left coverage_mm": 63.90047243075969,
+            "Left pad_floor_mm": 270.7647383213043,
+            "Right coverage_mm": 63.90049451988489,
+            "Right pad_floor_mm": 264.7772431373596
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.000395103711525735,
+            "Left coverage_mm": 63.900482728058705,
+            "Left pad_floor_mm": 267.97908544540405,
+            "Right coverage_mm": 63.90053718860145,
+            "Right pad_floor_mm": 258.735716342926
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.00040370946408074815,
+            "Left coverage_mm": 63.900475230184384,
+            "Left pad_floor_mm": 265.42147994041443,
+            "Right coverage_mm": 63.90052087181175,
+            "Right pad_floor_mm": 251.94180011749268
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.00044358091599860927,
+            "Left coverage_mm": 63.90048471803311,
+            "Left pad_floor_mm": 263.2141411304474,
+            "Right coverage_mm": 63.90050365234856,
+            "Right pad_floor_mm": 244.32390928268433
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.0005850778848071059,
+            "Left coverage_mm": 63.90047527384013,
+            "Left pad_floor_mm": 261.4668011665344,
+            "Right coverage_mm": 63.900504606408504,
+            "Right pad_floor_mm": 235.80312728881836
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.0005537997935789463,
+            "Left coverage_mm": 63.90046811429784,
+            "Left pad_floor_mm": 260.2754235267639,
+            "Right coverage_mm": 63.90050183858875,
+            "Right pad_floor_mm": 226.30174458026886
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.0006044872975508042,
+            "Left coverage_mm": 63.900455221300945,
+            "Left pad_floor_mm": 259.7194015979767,
+            "Right coverage_mm": 63.900480518896074,
+            "Right pad_floor_mm": 215.7517969608307
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.0006516979738080408,
+            "Left coverage_mm": 63.900449458742514,
+            "Left pad_floor_mm": 259.85845923423767,
+            "Right coverage_mm": 63.900480012307526,
+            "Right pad_floor_mm": 204.10743355751038
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.0006478840646195749,
+            "Left coverage_mm": 63.900443055899814,
+            "Left pad_floor_mm": 260.54710149765015,
+            "Right coverage_mm": 63.90046811105776,
+            "Right pad_floor_mm": 191.35943055152893
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.0006365266926877666,
+            "Left coverage_mm": 63.90042370185256,
+            "Left pad_floor_mm": 261.85107231140137,
+            "Right coverage_mm": 63.90042260579776,
+            "Right pad_floor_mm": 177.55278944969177
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.0007394500585178321,
+            "Left coverage_mm": 63.90040117548779,
+            "Left pad_floor_mm": 263.92391324043274,
+            "Right coverage_mm": 63.90040720100387,
+            "Right pad_floor_mm": 162.80561685562134
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.0006632584472754388,
+            "Left coverage_mm": 63.90038441168144,
+            "Left pad_floor_mm": 266.70241355895996,
+            "Right coverage_mm": 63.900401391947526,
+            "Right pad_floor_mm": 147.32438325881958
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.0007519529390265234,
+            "Left coverage_mm": 63.900358451064676,
+            "Left pad_floor_mm": 269.68446373939514,
+            "Right coverage_mm": 63.9003793203301,
+            "Right pad_floor_mm": 131.41000270843506
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.0009085029546440637,
+            "Left coverage_mm": 63.9003457617946,
+            "Left pad_floor_mm": 272.9167342185974,
+            "Right coverage_mm": 63.900345954607474,
+            "Right pad_floor_mm": 115.44786393642426
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.0007794957355145016,
+            "Left coverage_mm": 63.90030885813758,
+            "Left pad_floor_mm": 276.3804793357849,
+            "Right coverage_mm": 63.90034350624774,
+            "Right pad_floor_mm": 99.87661242485046
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.0007970685373948072,
+            "Left coverage_mm": 63.900305540300906,
+            "Left pad_floor_mm": 279.90126609802246,
+            "Right coverage_mm": 63.90033260686323,
+            "Right pad_floor_mm": 83.67522060871124
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.0008268467013294867,
+            "Left coverage_mm": 63.9003039104864,
+            "Left pad_floor_mm": 283.3074629306793,
+            "Right coverage_mm": 63.90032632043585,
+            "Right pad_floor_mm": 68.50925087928772
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.0007773617198836291,
+            "Left coverage_mm": 63.900276203639805,
+            "Left pad_floor_mm": 286.44755482673645,
+            "Right coverage_mm": 63.90031217597425,
+            "Right pad_floor_mm": 54.768651723861694
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.0005849980766470253,
+            "Left coverage_mm": 63.90026386361569,
+            "Left pad_floor_mm": 289.20596837997437,
+            "Right coverage_mm": 63.90031042974442,
+            "Right pad_floor_mm": 42.67764091491699
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.00037099488281455706,
+            "Left coverage_mm": 63.90023976564407,
+            "Left pad_floor_mm": 291.51248931884766,
+            "Right coverage_mm": 63.900300418026745,
+            "Right pad_floor_mm": 32.33405947685242
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.0005151691198079789,
+            "Left coverage_mm": 63.900290231686085,
+            "Left pad_floor_mm": 293.34622621536255,
+            "Right coverage_mm": 63.900315668433905,
+            "Right pad_floor_mm": 23.724853992462158
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.0005231631803326309,
+            "Left coverage_mm": 63.90025233849883,
+            "Left pad_floor_mm": 294.7330176830292,
+            "Right coverage_mm": 63.90031613409519,
+            "Right pad_floor_mm": 16.75465703010559
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.0005449170430438244,
+            "Left coverage_mm": 63.900248846039176,
+            "Left pad_floor_mm": 295.73410749435425,
+            "Right coverage_mm": 63.90032754279673,
+            "Right pad_floor_mm": 11.27922534942627
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.0004383468876767438,
+            "Left coverage_mm": 63.90025338623673,
+            "Left pad_floor_mm": 296.432226896286,
+            "Right coverage_mm": 63.900299137458205,
+            "Right pad_floor_mm": 7.136732339859009
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.00034074349741786136,
+            "Left coverage_mm": 63.900232780724764,
+            "Left pad_floor_mm": 296.9141900539398,
+            "Right coverage_mm": 63.90031171031296,
+            "Right pad_floor_mm": 4.174530506134033
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.0003903989522768825,
+            "Left coverage_mm": 63.90022917184979,
+            "Left pad_floor_mm": 297.25468158721924,
+            "Right coverage_mm": 63.90031799674034,
+            "Right pad_floor_mm": 2.2707581520080566
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.00030883131785230944,
+            "Left coverage_mm": 63.9002084499225,
+            "Left pad_floor_mm": 297.5020110607147,
+            "Right coverage_mm": 63.90031147748232,
+            "Right pad_floor_mm": 1.3502836227416992
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.0005098240194456594,
+            "Left coverage_mm": 63.9002425596118,
+            "Left pad_floor_mm": 297.66833782196045,
+            "Right coverage_mm": 63.90035059303045,
+            "Right pad_floor_mm": 1.3944506645202637
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.00047425947968804394,
+            "Left coverage_mm": 63.90023115091026,
+            "Left pad_floor_mm": 297.7278530597687,
+            "Right coverage_mm": 63.90031334012747,
+            "Right pad_floor_mm": 2.4445652961730957
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.0004052733402204467,
+            "Left coverage_mm": 63.900244305841625,
+            "Left pad_floor_mm": 297.61943221092224,
+            "Right coverage_mm": 63.900313107296824,
+            "Right pad_floor_mm": 4.598259925842285
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.00045036904339212924,
+            "Left coverage_mm": 63.900225213728845,
+            "Left pad_floor_mm": 297.2574830055237,
+            "Right coverage_mm": 63.90032637864351,
+            "Right pad_floor_mm": 7.99897313117981
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.0004840488827539957,
+            "Left coverage_mm": 63.9002503012307,
+            "Left pad_floor_mm": 296.5463399887085,
+            "Right coverage_mm": 63.900326611474156,
+            "Right pad_floor_mm": 12.819141149520874
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.0006216229166966514,
+            "Left coverage_mm": 63.900261477101594,
+            "Left pad_floor_mm": 295.39674520492554,
+            "Right coverage_mm": 63.900293316692114,
+            "Right pad_floor_mm": 19.23692226409912
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.0005866478431926225,
+            "Left coverage_mm": 63.9002631069161,
+            "Left pad_floor_mm": 293.7431037425995,
+            "Right coverage_mm": 63.90030088368803,
+            "Right pad_floor_mm": 27.4084210395813
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.0004917963565276295,
+            "Left coverage_mm": 63.900277367793024,
+            "Left pad_floor_mm": 291.5564477443695,
+            "Right coverage_mm": 63.90031357295811,
+            "Right pad_floor_mm": 37.43577003479004
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.0008409913903051347,
+            "Left coverage_mm": 63.9002937823534,
+            "Left pad_floor_mm": 288.8548672199249,
+            "Right coverage_mm": 63.900310022290796,
+            "Right pad_floor_mm": 49.33330416679382
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.0007740553655821714,
+            "Left coverage_mm": 63.90030519105494,
+            "Left pad_floor_mm": 285.7087254524231,
+            "Right coverage_mm": 63.90032451599836,
+            "Right pad_floor_mm": 62.998801469802856
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.0008813128715701168,
+            "Left coverage_mm": 63.900330918841064,
+            "Left pad_floor_mm": 282.2343111038208,
+            "Right coverage_mm": 63.90031863702461,
+            "Right pad_floor_mm": 78.19655537605286
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.0007624554996255029,
+            "Left coverage_mm": 63.90033301431686,
+            "Left pad_floor_mm": 278.5871922969818,
+            "Right coverage_mm": 63.90035817457829,
+            "Right pad_floor_mm": 94.56434845924377
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.0008606762094132137,
+            "Left coverage_mm": 63.90035603544675,
+            "Left pad_floor_mm": 274.3348181247711,
+            "Right coverage_mm": 63.900356348312926,
+            "Right pad_floor_mm": 111.21636629104614
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.0008185842261809739,
+            "Left coverage_mm": 63.90039762482047,
+            "Left pad_floor_mm": 270.28560638427734,
+            "Right coverage_mm": 63.900342567649204,
+            "Right pad_floor_mm": 127.5530755519867
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.0007376471558018238,
+            "Left coverage_mm": 63.90038176323287,
+            "Left pad_floor_mm": 266.6323482990265,
+            "Right coverage_mm": 63.90038525205455,
+            "Right pad_floor_mm": 143.84335279464722
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.00072529559247414,
+            "Left coverage_mm": 63.90038333483972,
+            "Left pad_floor_mm": 263.516366481781,
+            "Right coverage_mm": 63.90043552892166,
+            "Right pad_floor_mm": 159.67953205108643
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.0006433158432628261,
+            "Left coverage_mm": 63.90040452242829,
+            "Left pad_floor_mm": 261.04655861854553,
+            "Right coverage_mm": 63.90041536724311,
+            "Right pad_floor_mm": 174.74716901779175
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.0007127417234187305,
+            "Left coverage_mm": 63.900446562911384,
+            "Left pad_floor_mm": 259.2949569225311,
+            "Right coverage_mm": 63.9004470067448,
+            "Right pad_floor_mm": 188.83481621742249
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.0007307933742595196,
+            "Left coverage_mm": 63.90044248837512,
+            "Left pad_floor_mm": 258.2964301109314,
+            "Right coverage_mm": 63.90047864988446,
+            "Right pad_floor_mm": 201.8258571624756
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.0005961522901998251,
+            "Left coverage_mm": 63.90045590524096,
+            "Left pad_floor_mm": 258.0513656139374,
+            "Right coverage_mm": 63.90047603053972,
+            "Right pad_floor_mm": 213.67979049682617
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.0005558361522162159,
+            "Left coverage_mm": 63.900475070113316,
+            "Left pad_floor_mm": 258.5296332836151,
+            "Right coverage_mm": 63.90049914625706,
+            "Right pad_floor_mm": 224.4122475385666
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.0005207601816437091,
+            "Left coverage_mm": 63.900496817950625,
+            "Left pad_floor_mm": 259.67493653297424,
+            "Right coverage_mm": 63.90052172719152,
+            "Right pad_floor_mm": 234.07545685768127
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.0005114440000397735,
+            "Left coverage_mm": 63.90051112612127,
+            "Left pad_floor_mm": 261.41056418418884,
+            "Right coverage_mm": 63.90052456481499,
+            "Right pad_floor_mm": 242.74295568466187
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.00039238528870555456,
+            "Left coverage_mm": 63.90049127548991,
+            "Left pad_floor_mm": 263.64198327064514,
+            "Right coverage_mm": 63.90050801837788,
+            "Right pad_floor_mm": 250.49734115600586
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.00046739000936213415,
+            "Left coverage_mm": 63.9004944532644,
+            "Left pad_floor_mm": 266.26086235046387,
+            "Right coverage_mm": 63.90049116453156,
+            "Right pad_floor_mm": 257.421612739563
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.00040838000359144644,
+            "Left coverage_mm": 63.90046178785269,
+            "Left pad_floor_mm": 269.1456079483032,
+            "Right coverage_mm": 63.90048225694045,
+            "Right pad_floor_mm": 263.59057426452637
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.0004019628363494121,
+            "Left coverage_mm": 63.90046415162942,
+            "Left pad_floor_mm": 272.16142416000366,
+            "Right coverage_mm": 63.90047447894176,
+            "Right pad_floor_mm": 268.6152160167694
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.00037053570167699945,
+            "Left coverage_mm": 63.90044495589109,
+            "Left pad_floor_mm": 275.1556932926178,
+            "Right coverage_mm": 63.90047299737489,
+            "Right pad_floor_mm": 272.7396786212921
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.0003756725845960318,
+            "Left coverage_mm": 63.900418721028004,
+            "Left pad_floor_mm": 277.95013785362244,
+            "Right coverage_mm": 63.90044854583721,
+            "Right pad_floor_mm": 276.2531340122223
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.0002974871904370957,
+            "Left coverage_mm": 63.900410910576966,
+            "Left pad_floor_mm": 280.32776713371277,
+            "Right coverage_mm": 63.900411550662284,
+            "Right pad_floor_mm": 279.0917158126831
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.00028481150593506754,
+            "Left coverage_mm": 63.90039310537077,
+            "Left pad_floor_mm": 282.0258438587189,
+            "Right coverage_mm": 63.90038161686107,
+            "Right pad_floor_mm": 281.0714840888977
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.0003472418939054478,
+            "Left coverage_mm": 63.90037781454794,
+            "Left pad_floor_mm": 282.7773988246918,
+            "Right coverage_mm": 63.90038826401678,
+            "Right pad_floor_mm": 281.88976645469666
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "patterned mitten/stitched knee": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped brush/snow boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tail vent button tab/White-tipped brush": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/stitched knee": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00043,
+            -0.00028
+          ],
+          "Left coverage_mm": [
+            63.90036,
+            63.90042
+          ],
+          "Left pad_floor_mm": [
+            280.68662,
+            285.02873
+          ],
+          "Right coverage_mm": [
+            63.90036,
+            63.90041
+          ],
+          "Right pad_floor_mm": [
+            280.50435,
+            283.44351
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "patterned mitten/stitched knee": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped brush/snow boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tail vent button tab/White-tipped brush": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/stitched knee": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00039,
+            5.44766
+          ],
+          "Left coverage_mm": [
+            63.90039,
+            63.90053
+          ],
+          "Left pad_floor_mm": [
+            235.11869,
+            325.8045
+          ],
+          "Right coverage_mm": [
+            63.90039,
+            63.90054
+          ],
+          "Right pad_floor_mm": [
+            234.93893,
+            325.0916
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "patterned mitten/stitched knee": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped brush/snow boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tail vent button tab/White-tipped brush": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/stitched knee": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00036,
+            -1e-05
+          ],
+          "Left coverage_mm": [
+            63.90038,
+            63.9005
+          ],
+          "Left pad_floor_mm": [
+            262.94905,
+            285.41088
+          ],
+          "Right coverage_mm": [
+            63.90038,
+            63.90051
+          ],
+          "Right pad_floor_mm": [
+            260.9027,
+            282.50495
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "patterned mitten/stitched knee": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White-tipped brush/snow boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tail vent button tab/White-tipped brush": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/stitched knee": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00041,
+            -1e-05
+          ],
+          "Left coverage_mm": [
+            63.9004,
+            63.90053
+          ],
+          "Left pad_floor_mm": [
+            250.64072,
+            301.26664
+          ],
+          "Right coverage_mm": [
+            63.90039,
+            63.9005
+          ],
+          "Right pad_floor_mm": [
+            249.78022,
+            300.56173
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; boot axial cuff overlap and kneeling pad floor contact; not a live solver"
+  }
+}

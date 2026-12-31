@@ -35,15 +35,13 @@
   "calibrated_one_chain": 213,
   "close_budget_count": 213,
   "additive_calibrated_count": 213,
-  "distance_pair_count": 75,
+  "distance_pair_count": 77,
   "live_collision_count": 0,
   "crowd_verified_count": 0,
   "pending": {
     "close_over_budget": [],
     "distance_missing_or_unaccepted": [
-      "713",
       "721",
-      "722",
       "723",
       "731",
       "732",
@@ -6830,7 +6828,44 @@
         ],
         "within_budget": true
       },
-      "distance": {},
+      "distance": {
+        "40m": {
+          "sha256": "2219557edbbec9a53f7c16cd4c36dc5c9c0b0e6b29af279b947eaf3e11dea94c",
+          "bytes": 730620,
+          "triangles": 4320,
+          "vertices": 6657,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 42,
+          "clips": [
+            "action_713_kneel",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        },
+        "120m": {
+          "sha256": "50afd7c2d7b53a9220625cd14e71027a4481e63eafef196c1e677aa20dab71d2",
+          "bytes": 349736,
+          "triangles": 866,
+          "vertices": 1361,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 42,
+          "clips": [
+            "action_713_kneel",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        }
+      },
       "one_chain_calibration": {
         "chain": [
           "brush_00",
@@ -6940,7 +6975,44 @@
         ],
         "within_budget": true
       },
-      "distance": {},
+      "distance": {
+        "40m": {
+          "sha256": "981583431cfc5f549fe8607d97fb5aea9548e8933daedebabb9b9ed2a774bd93",
+          "bytes": 726696,
+          "triangles": 4646,
+          "vertices": 6280,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 45,
+          "clips": [
+            "action_722_mount",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        },
+        "120m": {
+          "sha256": "63c384f168f311c73c2a3b7b480ddb1c353946b1123f1503818a8716e73dd559",
+          "bytes": 373668,
+          "triangles": 883,
+          "vertices": 1422,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 45,
+          "clips": [
+            "action_722_mount",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        }
+      },
       "one_chain_calibration": {
         "chain": [
           "brush_00",

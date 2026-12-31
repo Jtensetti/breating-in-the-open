@@ -80,6 +80,8 @@ Distance meshes are separate from the individual high-detail Blender studies and
 | [643 · On the Way to Swimming Lessons](643.md) | 12,386 | 4,741 | 864 | [Acceptance](../production/lod/643.json) |
 | [711 · The Tracker in the Snow Pass](711.md) | 15,296 | 4,693 | 900 | [Acceptance](../production/lod/711.json) |
 | [712 · The Cliff Climber](712.md) | 17,206 | 4,708 | 858 | [Acceptance](../production/lod/712.json) |
+| [713 · In the First Snowdrift](713.md) | 17,345 | 4,320 | 866 | [Acceptance](../production/lod/713.json) |
+| [722 · The Winter Herdsman](722.md) | 17,522 | 4,646 | 883 | [Acceptance](../production/lod/722.json) |
 | [V121 · Signal Light Operator](V121.md) | 16,993 | 4,606 | 883 | [Acceptance](../production/lod/V121.json) |
 
 The per-plate pages document the actual fitted geometry, authoring source, visually reviewed render, projection comparison, five imported animation clips, checksums and measured engine checks. The [standalone Godot preview](preview_lod.gd) implements hysteresis and animation-time continuity; the [nine-character preview reset regression](evidence/preview-reset-regression.json) checks clip selection and 16 switches per character. Headless checks do not establish rendered crowd performance. Live collision-aware secondary motion, physical response and mixed-crowd profiling remain separate gates.
