@@ -96,3 +96,7 @@ Continue with Godot 4.8 and Rust. Unreal would allow experiments with Lumen for 
 The test Mac has an A18 Pro and 8 GB of memory. [Epic lists](https://dev.epicgames.com/documentation/en-us/unreal-engine/macos-development-requirements-for-unreal-engine) a minimum of 16 GB and recommends 32 GB for Mac development. Those figures cannot predict performance of a finished game. A fair comparison would run the same village, wind, shadows and gameplay camera in both engines on the target machine. Only Godot has been measured.
 
 A separate server can run world rules, load tests and builds. The local client still draws the grass, tree crowns, clouds and shadows. Measure both local frame intervals and the server's ability to maintain its tick rate. Preserve local play. Rent infrastructure only for a defined test after cost approval.
+
+## 31 December 2026 · A street shared by the client and the host
+
+Keep a reviewed survey of sites and dimensions. Run the siting tool when a plan or the ground changes. Each peer reads the same book and derives the same solid parts. Protocol 11 keeps an earlier client from walking through a wall that only the host knows about. The survey camera can move between examples without moving a saved traveller. The town register, limits and tests are in [Streets and thresholds](STAGE2_SETTLEMENTS.md).

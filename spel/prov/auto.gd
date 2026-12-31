@@ -218,26 +218,26 @@ func kettle_visit() -> void:
 	var door := Vector3(0.499, 0.0, 0.866)   # from the village fire
 	var side := Vector3(-door.z, 0.0, door.x)
 	var home := Vector3(13.48, 10.0, 593.4)
-	await _walk_square(home - door * 6.5, 0.5, 40.0)
-	await _walk_square(home, 0.3, 20.0)
+	await _hold_walk(home - door * 6.5, 0.5, 40.0)
+	await _hold_walk(home, 0.3, 20.0)
 	krav("Inside, on the raised floor", spel.varld.pos().y > 10.1)
 	# The cook leaves the stove at 12:10.
 	while spel._day_fraction(spel.varld.tid()) * 24.0 < 12.4: await vanta(0.5)
-	await _walk_square(home + door * 0.7, 0.3, 20.0)
+	await _hold_walk(home + door * 0.7, 0.3, 20.0)
 	krav("The stove is offered", str(spel.varld.anvand_nu()).contains("ward_cook"))
 	tryck("anvand", true); await vanta(0.2); tryck("anvand", false); await vanta(0.4)
 	krav("E opens the pot", spel.menyer.skarm == "flikar" or knapp(Text.t("tillverka")) != null)
 	await bild("kettle_stove")
 	spel.menyer.stang_allt()
-	await _walk_square(home, 0.3, 20.0)
-	await _walk_square(home - side * 1.1 - door * 0.3, 0.45, 20.0)
+	await _hold_walk(home, 0.3, 20.0)
+	await _hold_walk(home - side * 1.1 - door * 0.3, 0.45, 20.0)
 	krav("The bed is offered", str(spel.varld.anvand_nu()).contains("ward_rest"))
 	hort.clear()
 	tryck("anvand", true); await vanta(0.3); tryck("anvand", false); await vanta(0.6)
 	krav("Rested", hort.has("kettle_rest"))
-	await _walk_square(home, 0.3, 20.0)
-	await _walk_square(home - door * 6.5, 0.6, 20.0)
-	await _walk_square(Vector3(0, 10, 529.5), 0.6, 90.0)
+	await _hold_walk(home, 0.3, 20.0)
+	await _hold_walk(home - door * 6.5, 0.6, 20.0)
+	await _hold_walk(Vector3(0, 10, 529.5), 0.6, 90.0)
 	krav("The watch can be asked", str(spel.varld.anvand_nu()).contains("prata"))
 	hort.clear()
 	tryck("anvand", true); await vanta(0.3); tryck("anvand", false); await vanta(0.6)
@@ -245,6 +245,18 @@ func kettle_visit() -> void:
 	await bild("kettle_watch")
 	print("KETTLE VISIT DONE · %d checks · %d failed" % [antal_krav, antal_fel])
 	spel.avsluta(1 if antal_fel else 0)
+
+# Walk straight there, as a player holding the stick would. The travel brain
+# hops when a slow frame looks like an obstacle, which can end on a roof.
+func _hold_walk(point: Vector3, tolerance: float, max_s: float) -> void:
+	var deadline := Time.get_ticks_msec() + maxf(max_s, platt(spel.varld.pos(), point) + 5.0) * 2000.0
+	while spel.inne and platt(spel.varld.pos(), point) >= tolerance:
+		if Time.get_ticks_msec() > deadline: await fel("could not walk to " + str(point))
+		var d: Vector3 = point - spel.varld.pos()
+		styr({"dir": Vector2(d.x, d.z).normalized(), "yaw": atan2(d.x, d.z), "pitch": -0.15, "knappar": 4096})
+		await get_tree().process_frame
+	slapp()
+	await vanta(0.3)
 
 var _view_offset := Vector3.ZERO
 func _view(r: Dictionary, frame: int) -> Array:

@@ -10,7 +10,7 @@ use crate::{
 };
 use glam::{Vec2, Vec3Swizzles, vec2, vec3};
 
-fn swept(q: Vec2, hall: Option<usize>) -> bool {
+pub(super) fn swept(q: Vec2, hall: Option<usize>) -> bool {
     let edge = Vec2::splat(1.7);
     if deep::roads().iter().any(|r| r.overlaps(q - edge, q + edge)) {
         return true;
@@ -46,7 +46,7 @@ fn timber(q: Vec2, hall: Option<usize>) -> bool {
 
 // Read the same four vertices once for the material cell and the actual
 // triangle supporting the root. No tile generation inside the scatter pass.
-fn bed(q: Vec2) -> (f32, f32, Mark) {
+pub(super) fn bed(q: Vec2) -> (f32, f32, Mark) {
     let base = (q * 0.5).floor() * 2.;
     let uv = (q - base) * 0.5;
     let h = [

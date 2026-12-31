@@ -52,7 +52,7 @@ pub(crate) fn stand(p: Vec2, y: f32, m: Mark) -> Option<Stand> {
 
 // A clear fork and a view to the first crest. Keep the two paths around
 // the obstacle readable even before detailed terrain has streamed in.
-fn open(p: Vec2) -> bool {
+pub(super) fn open(p: Vec2) -> bool {
     if varld::vag_avst(p) < 6.5 || varld::passages::near_freight(p) {
         return true;
     }

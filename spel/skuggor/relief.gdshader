@@ -2,6 +2,7 @@ shader_type spatial;
 render_mode unshaded, fog_disabled;
 
 uniform bool survey_colours = false;
+uniform bool survey_twilight = false;
 
 // Keep the light fixed at every depth and time of day.
 void fragment() {
@@ -22,6 +23,7 @@ void fragment() {
         // Fade the last streamed tiles into the neutral horizon.
         float distance_fade = smoothstep(165.0, 970.0, length(VERTEX));
         rgb = mix(rgb, vec3(0.83, 0.86, 0.88), distance_fade * 0.95);
+        if (survey_twilight) rgb *= vec3(0.31,0.38,0.54);
         if (!OUTPUT_IS_SRGB) {
             rgb = mix(rgb / 12.92, pow((rgb + 0.055) / 1.055, vec3(2.4)),
                       step(vec3(0.04045), rgb));

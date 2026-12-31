@@ -2,8 +2,10 @@ shader_type spatial;
 render_mode cull_back;
 #include "ljus.gdshaderinc"
 // All animation räknas här, så att hundratals figurer kan röra sig samtidigt.
-// CUSTOM0 = ledens plats och knäets höjd. CUSTOM1 = färg. UV = (ben, yta).
+// CUSTOM0 stores joint coordinates and knee height, or a plant wind profile.
+// CUSTOM1 is colour. UV stores bone and surface type.
 global uniform vec2 vind; global uniform float rorelse;
+global uniform vec3 spelare;
 // Orörda modellkoordinater håller tygstrukturen stilla mot den rörliga kroppen.
 varying vec3 pensel;
 varying float materialtyp;
@@ -304,7 +306,44 @@ void vertex() {
 			vridx(p,n,vec3(0.0),lutning);
 		}
 		if (ben == 13) { vridy(p, n, led, t * 0.7); }
-		if (yta == 5) { vec3 v = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz; float h = max(VERTEX.y - 0.5, 0.0); p.xz += (vind * (0.5 + 0.5 * sin(TIME * 1.3 + v.x * 0.2 + VERTEX.y * 0.4)) + vec2(sin(TIME * 2.7 + VERTEX.x * 2.0 + v.z), cos(TIME * 2.3 + VERTEX.z * 2.0)) * 0.35) * 0.018 * h * rorelse; }
+		// Grove instances (34, 0, 200, 0) carry flex and rigid base in CUSTOM0.xy.
+		// Use one displacement per position, including stems, flowers and luminous tips.
+		if (ben == 0 && pose == 200.0 && fas == 34.0) {
+			bool tree = led.y > 0.0;
+			float h = tree ? max(0.0, VERTEX.y - led.y) : VERTEX.y;
+			if (led.x > 0.0 && h != 0.0) {
+				// Return the world wind to local space without scaling it twice.
+				vec3 breeze = vec3(vind.x, 0.0, vind.y) * mat3(MODEL_MATRIX);
+				breeze /= max(length(MODEL_MATRIX[0].xyz), 0.001);
+				float phase = dot(MODEL_MATRIX[3].xz, vec2(0.22, 0.13)) + fro * 1.6;
+				// A herb bends in one piece so the flowers stay on its stalk.
+				// The wider crown of a tree catches gusts at different times.
+				float gust = 0.62 + 0.29 * sin(TIME * 1.7 + phase - (tree ? h * 0.37 : 0.0));
+				gust += 0.09 * sin(TIME * 3.8 + phase + (tree ? VERTEX.x * 2.3 + h : 0.0));
+				vec2 lean = breeze.xz * (led.x * gust * rorelse);
+				// Soft plants part around the player. Derive pressure from the
+				// root so petals and leaves stay attached at the same bend.
+				if (!tree) {
+					vec3 gap = MODEL_MATRIX[3].xyz - spelare;
+					float range2 = dot(gap, gap);
+					if (range2 < 1.21) {
+						float pressure = (1.0 - smoothstep(0.06, 1.21, range2)) * rorelse;
+						vec3 local_push = vec3(gap.x, 0.0, gap.z) * mat3(MODEL_MATRIX);
+						lean += local_push.xz * (min(1.0, led.x * 10.0) * pressure)
+							/ max(length(local_push.xz), 0.26);
+						p.y -= 0.32 * pressure * h;
+					}
+				}
+				p.xz += lean * h;
+				n.y -= dot(n.xz, lean);
+				n = normalize(n);
+				// Vary crown spread and lean while leaving the trunk footprint in place.
+				if (tree) {
+					float shape = fro - 0.5;
+					p.xz += shape * (VERTEX.xz * vec2(0.24, -0.15) * smoothstep(0.0, 2.5, h) + vec2(0.055, 0.031) * h);
+				}
+			}
+		} else if (yta == 5) { vec3 v = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz; float h = max(VERTEX.y - 0.5, 0.0); p.xz += (vind * (0.5 + 0.5 * sin(TIME * 1.3 + v.x * 0.2 + VERTEX.y * 0.4)) + vec2(sin(TIME * 2.7 + VERTEX.x * 2.0 + v.z), cos(TIME * 2.3 + VERTEX.z * 2.0)) * 0.35) * 0.018 * h * rorelse; }
 		if (yta == 1 && ben == 6) { p.z += sin(TIME * 3.0) * 0.1; }
 	}
 	pensel = VERTEX;
@@ -335,7 +374,7 @@ void vertex() {
 }
 void fragment() {
 	vec3 f = mix(farg, vec3(0.45, 0.78, 0.95), is_ * 0.72);
-	if (materialtyp > 5.5) {
+	if (materialtyp > 5.5 && materialtyp < 11.5) {
 		// Ett streck följer vävens tvärtråd. Fasa ut före pixelgränsen.
 		vec2 q = vec2(pensel.x+pensel.z*0.82,pensel.y);
 		float strimma = (q.y*2.0+q.x*0.32)*95.0;
@@ -350,9 +389,24 @@ void fragment() {
 	}
 	float rim = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
 	EMISSION = farg * glod * 1.7 + vec3(1.0, 0.95, 0.85) * blixt * 0.55 + f * rim * 0.12;
+	if (abs(materialtyp - 13.0) < 0.5) {
+		// Gas tubes keep the saturated colour of the sign even in sunlight.
+		ALBEDO = farg * 0.23;
+		EMISSION = farg * 1.45;
+	}
+	if (abs(materialtyp - 14.0) < 0.5) {
+		ROUGHNESS = 0.27;
+		SPECULAR = 0.71;
+		METALLIC = 0.54;
+		EMISSION += f * rim * 0.22;
+	}
 }
 void light() {
 	DIFFUSE_LIGHT += mjukt(dot(NORMAL, LIGHT)) * ATTENUATION * LIGHT_COLOR / PI;
+	if (abs(materialtyp-14.0) < 0.5) {
+		float sheen = pow(max(0.0,dot(NORMAL,normalize(LIGHT+VIEW))),60.0);
+		SPECULAR_LIGHT += vec3(0.84,0.94,1.0)*sheen*ATTENUATION*LIGHT_COLOR*0.52;
+	}
 	if (abs(materialtyp-7.0) < 0.5) {
 		float glans = pow(max(0.0,dot(NORMAL,normalize(LIGHT+VIEW))),42.0);
 		SPECULAR_LIGHT += vec3(1.0,0.83,0.54)*glans*ATTENUATION*LIGHT_COLOR*0.26;

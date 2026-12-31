@@ -4,13 +4,19 @@
 
 ![Kite's End in the running Godot client on Mac](stage2/market-brook.png)
 
+## Current source
+
+[The second survey](STAGE2_SETTLEMENTS.md) adds twelve districts, kitchen gardens, joined courtyards, rural households and workplaces to the Reach. Rebuild the client, host and workers together for protocol 14. Press **F8**, **B**, then **J** for the 18 views. The Mac archives below predate these changes.
+
 ## Twelve days in Old Kettle
 
-The current source has [twelve residents who live a whole day each](STAGE2_RESIDENTS.md). Start at Old Kettle and follow one home. Build client and server together. They use protocol 10. The packaged Mac builds below predate this.
+The current source has [twelve residents who live a whole day each](STAGE2_RESIDENTS.md). Start at Old Kettle and follow one home. Build client and server together. They use protocol 14. The packaged Mac builds below predate this.
 
 ## Play on Mac
 
-The [vegetation build](STAGE2_VEGETATION.md) is `Veyr-2.5-Vegetation-macOS.zip` (30 December 2026). At the title screen press **F8**, **Tab**, then **V**. From Candlewick Reach go left once to The Last Orchard, or right eleven times to Larkwood. Use **1 / 2 / 3** to compare the same address above and below ground. Both the local host and the game client need this build to agree on trees and grip.
+The [settlement and architecture build](STAGE2_SETTLEMENTS.md) is `Veyr-2.7.1-Cityscapes-macOS.zip` (31 December 2026). At the title screen press **F8**, then **B**. **J** starts a nine-stop architecture tour at Lantern Cut. Use **N** to change the light. From the initial **B** view, **G** takes you to the keep at Candlewick Reach. Use **Right** for Pelican's Table and **Space** twice to reach the palace's second floor. **Up / Down** change buildings. Update client, host and workers together for protocol 12.
+
+The [vegetation build](STAGE2_VEGETATION.md) is `Veyr-2.5.1-Wildwood-macOS.zip` (31 December 2026). At the title screen press **F8**, **Tab**, then **V**. From Candlewick Reach go left once to The Last Orchard, or right eleven times to Larkwood. Use **1 / 2 / 3** to compare the same address above and below ground. Look for bramble in the old rows and shelf fungi on trunks. In play, a felled tree leaves the same opening for other travellers. Upgrade the host and client together for protocol 10.
 
 The [natural processes build](STAGE2_WATER.md) is `Veyr-2.4-Natural-Processes-macOS.zip` (30 December 2026). At the title screen press **F8**, then **Tab** and **R**. Follow Wickwater from the ice to the sea. Use **Right** twice to reach Ovenbird Harbour, then press **R** to visit The Scald and its neighbouring lava channel. In play, follow either arm of the brook at Kite’s End to the pool below the island.
 
@@ -34,7 +40,7 @@ Choose Old Kettle under **Appearance** with a fresh name, or travel there from t
 
 Choose **Appearance → Starting point** to begin at one of four villages or on neutral Kite’s End. The choice only matters on a new character’s first connection. Read the [player guide](HJALP.md), [map guide](ATLAS.md), [island registry notes](STAGE2_ISLES.md) and [stage goals](ETAPPER.md).
 
-Use a matching client and server. Current source uses protocol 10. Older worlds still load locally. For a first visit, try Brindlewick. Ask Edda about her sister’s net. Walk away if you like. Anything you discover at her workbench can still help you later.
+Use a matching client and server. Current source uses protocol 14. Older worlds still load locally. For a first visit, try Brindlewick. Ask Edda about her sister’s net. Walk away if you like. Anything you discover at her workbench can still help you later.
 
 [Four village arrivals, optional work and Mac results](STAGE2_HOMES.md) · [Earlier builds and measurements](STAGE2_ARCHIVE.md)
 

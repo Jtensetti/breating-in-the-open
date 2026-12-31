@@ -116,3 +116,17 @@ SHA-256 for the submitted originals. The five texts are rendered as reviewable r
 ## Stage 1.5 · what still needs to be proven
 
 [EC-01–14](EXPERIENCE_CONTRACTS.md) connect pictures and scripts with the earlier requirements. All the gaps above keep their status until a version-bound playtest says otherwise. The plan for Windows, Linux, macOS and Steam is added in [T-06](TEKNIK.md#t-06). Godot's export options, the absence of a Mac configuration and the separate local server must be reviewed together. In the report, distinguish between file check, launch test and actual play.
+
+## 31 December 2026 · Stage 2.7 · P and W
+
+The [street and threshold checks](STAGE2_SETTLEMENTS.md#checks) for protocol 11 cover the new port plans, farms, roadside stops, 1,277 round trips inside and 19 mounted stable visits. The Wispwater bog and the Ovenbird return flight passed after resiting. Evidence for the longer journeys and existing social tests stays separate. Recognition of each trade by sight, everyday use with inhabitants and a human visit across a restart remain open.
+
+## 31 December 2026 · Stage 2.7.1 · P and W
+
+The [Cityscapes checks](STAGE2_SETTLEMENTS.md#checks) for protocol 12 cover 1,596 structures, 241 shared boundaries, 1,572 walks, 19 stable visits and reload clearance over the high roofs. The nine architectural stops use the same streamed blocks as the game. The test environment denied network sockets. A complete host-backed visit and a visual walk at normal frame rate are still open.
+
+## 31 December 2026 · Stage 2.7.2 · P and W
+
+The [second survey](STAGE2_SETTLEMENTS.md#land-and-work) joins the original streets to twelve new districts. A session on the local server walked from a farm lane in Thimble Wood to a specific bed, saved, restarted and returned to the lane. The 235,522 distinct home and job pairs come from a planning test. Inhabitant identities, reservations across days, schedules and the cost of simulating a populated district remain open.
+
+All 40,162 plots passed the client geometry checks with mean triangle counts of 2,819, 244 and 20 across the three detail levels. A short visit originally let native workers outlive the extension. Shutdown now joins the terrain, horizon and pending audio workers. Five successive headless runs covering settlements, vegetation and geography exited normally. These Linux checks used Godot 4.8 and a temporary build with the subset of Rust engine bindings required by the client, due to memory limits. The repository retains its standard dependencies. A full desktop build, normal frame-rate inspection and a new Mac package remain open.

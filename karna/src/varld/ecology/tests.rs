@@ -111,11 +111,19 @@ fn fresh_water_draws_palms_and_reeds_to_the_dry_basin() {
 #[test]
 fn fallen_timber_stops_the_body_along_its_rendered_axis() {
     let mut candidates = vec![];
-    patch(reach::SIGHTS[11].1, 4, |p| {
-        if p.kind == Log {
-            candidates.push(p);
+    // Raw woodland samples include trees felled to clear the new lanes.
+    // Query the rendered cells and check every surviving log in the patch.
+    let at = (reach::SIGHTS[11].1 / BIT).floor().as_ivec2();
+    for x in at.x - 4..=at.x + 4 {
+        for z in at.y - 4..=at.y + 4 {
+            scatter_view(false, x, z, true, |p| {
+                if p.kind == Log && p.pos.y < 150. {
+                    assert!(!varld::towns::reserved(p.pos, p.scale * 2.6));
+                    candidates.push(p);
+                }
+            });
         }
-    });
+    }
     let world = varld::Varld::ny();
     let env = Omgivning {
         varld: &world,
@@ -125,9 +133,9 @@ fn fallen_timber_stops_the_body_along_its_rendered_axis() {
         falt: &|_, _| None,
         borta: &|_| false,
     };
-    assert!(!candidates.is_empty());
+    assert!(candidates.len() >= 6);
     let mut hit = vec![];
-    for p in candidates.into_iter().take(6) {
+    for p in candidates {
         let axis = Vec2::from_angle(-p.yaw);
         for x in [-2.2, 0., 2.2] {
             let q = p.pos.xz() + axis * x * p.scale;

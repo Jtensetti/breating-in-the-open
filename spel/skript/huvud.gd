@@ -81,6 +81,7 @@ func _ready() -> void:
 	ground.set_shader_parameter("surface_film", Vector3.ZERO)
 	ground.set_shader_parameter("rain_frame", Vector3.ZERO)
 	varld.mark_mat = ground
+	varld.court_glass = m.call("court_glass")
 	varld.vatten_mat = m.call("vatten"); varld.gras_mat = m.call("gras"); varld.figur_mat = m.call("figur")
 	varld.moln_mat = m.call("partikel_moln"); varld.ljus_mat = m.call("partikel_ljus"); varld.varning_mat = m.call("varning"); varld.is_mat = m.call("is")
 	varld.gras_mesh = _grasmesh()

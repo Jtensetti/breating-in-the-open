@@ -2,6 +2,8 @@
 
 **Created for the game, in code:** 3D characters, landscapes, effects, sound, music, text, the icon and the map. The code is in `klient/src/` and `spel/`. Nothing is taken from other games.
 
+**Settlement plans and architecture** were created for Veyr in `karna/src/varld/towns/`, `klient/src/streets/` and `klient/src/modeller/towns/`. The street lettering, glazing, palace ornaments, building meshes and paving are original procedural geometry and materials. The city reference photographs are not distributed with the game.
+
 **Illustrations** in `spel/bilder/` were created for the game with OpenAI's image generator. The loading image, the portraits of the peoples, the item icons and the field guide are used by Godot through `spel/skript/menyer.gd` and `bilder.gd`.
 
 **Fonts**

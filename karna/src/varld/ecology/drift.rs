@@ -48,7 +48,7 @@ static GROVES: LazyLock<Chart> = LazyLock::new(|| {
     chart
 });
 
-pub(super) fn scatter(lo: Vec2, size: f32, emit: &mut impl FnMut(Plant)) {
+fn groves(lo: Vec2, size: f32, mut visit: impl FnMut(&Grove)) {
     let hi = lo + Vec2::splat(size);
     // A ridge may reach across a streaming boundary before the island
     // centre comes into view. Search by extent and clip by the final root.
@@ -65,25 +65,36 @@ pub(super) fn scatter(lo: Vec2, size: f32, emit: &mut impl FnMut(Plant)) {
                 if centre.distance_squared(centre.clamp(lo, hi)) > g.island.radius.powi(2) {
                     continue;
                 }
-                for &plant in g.plants.get_or_init(|| grow(g.island)) {
-                    let p = vec2(plant.pos.x, plant.pos.z);
-                    if p.cmpge(lo).all() && p.cmplt(hi).all() {
-                        emit(plant);
-                    }
-                }
+                visit(g);
             }
         }
     }
 }
 
-struct Shelter {
+pub(super) fn islands(lo: Vec2, size: f32, mut visit: impl FnMut(Isle)) {
+    groves(lo, size, |g| visit(g.island));
+}
+
+pub(super) fn scatter(lo: Vec2, size: f32, emit: &mut impl FnMut(Plant)) {
+    let hi = lo + Vec2::splat(size);
+    groves(lo, size, |g| {
+        for &plant in g.plants.get_or_init(|| grow(g.island)) {
+            let p = vec2(plant.pos.x, plant.pos.z);
+            if p.cmpge(lo).all() && p.cmplt(hi).all() {
+                emit(plant);
+            }
+        }
+    });
+}
+
+pub(super) struct Shelter {
     wind: Vec2,
-    landing: Option<Landing>,
+    pub(super) landing: Option<Landing>,
     name: Option<usize>,
     radius: f32,
 }
 impl Shelter {
-    fn new(o: Isle) -> Self {
+    pub(super) fn new(o: Isle) -> Self {
         // The arrival bearing looks 0.2 across the wind to expose the crest.
         let view = sky::bearing(o.centre);
         Self {
@@ -96,7 +107,7 @@ impl Shelter {
     fn wind_frame(&self, q: Vec2) -> Vec2 {
         vec2(q.dot(self.wind), q.dot(self.wind.perp()))
     }
-    fn trail(&self, q: Vec2) -> f32 {
+    pub(super) fn trail(&self, q: Vec2) -> f32 {
         const SIDE: [Vec2; 5] = [
             vec2(0.48, 0.),
             vec2(0.34, -0.25),

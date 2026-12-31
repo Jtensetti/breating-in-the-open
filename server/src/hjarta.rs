@@ -4,6 +4,7 @@ use crate::bok::*;
 use karna::uppdrag::{Journal, Spar};
 mod arbete;
 use crate::innehall::kettle::Hold;
+mod coppice;
 use crate::ipc::*;
 use crate::nod::{RAND, agarfack, slump64};
 use karna::data::*;
@@ -87,6 +88,7 @@ fn las_kar(s: &str) -> serde_json::Result<Data> {
     if let Some(deck) = o_hojd(p) {
         d.pos.y = p.y.max(deck);
     }
+    if far { d.pos = towns::restore(d.pos); }
     Ok(d)
 }
 
@@ -106,6 +108,7 @@ pub struct Val { pub port: u16, pub nodport: u16, pub fil: String, pub tempo: f6
 pub struct Hjarta {
     /// Interruptions on the residents' walks through Old Kettle.
     kettle: Vec<Hold>,
+    cuts: coppice::Ledger,
     back: crate::strand::Backplats,
     val: Val, bok: Bok, _las: Option<std::fs::File>, kar: HashMap<u64, Kar>, namn: HashMap<String, u64>, noder: BTreeMap<u32, NodI>, agare: Vec<(Cell, u32)>, version: u32, inst: HashMap<u32, Inst>, rumnr: u32,
     saml: Samhalle, klaner: BTreeMap<u32, Klan>, baser: Vec<Bas>, bud: BTreeMap<u64, Bud0>, vagnar: HashMap<u64, (Vagn0, Instant)>,
@@ -148,6 +151,7 @@ impl Hjarta {
         for h in j("kettle_v1").and_then(|s| serde_json::from_str::<Vec<Hold>>(&s).ok()).unwrap_or_default() { crate::innehall::kettle::note(&mut kettle, h); }
         let mut h = Hjarta {
             kettle,
+            cuts: coppice::restore(&bok, bas)?,
             back: crate::strand::Backplats::ny(strand, bas),
             saml: j("samhalle").and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default(), klaner: j("klaner").and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default(), baser: j("baser").and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default(), bud: j("bud").and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default(),
             vagnar: j("vagnar").and_then(|s| serde_json::from_str::<Vec<Vagn0>>(&s).ok()).unwrap_or_default().into_iter().map(|v| (v.id, (v, Instant::now()))).collect(),
@@ -214,6 +218,12 @@ impl Hjarta {
     }
     /// Först disken, sedan svaren.
     fn spola(&mut self) {
+        if self.andrat.contains("strand_v1") {
+            let now = self.tid();
+            let previous = self.cuts.len();
+            self.cuts.retain(|_,until| *until > now);
+            if previous != self.cuts.len() { self.andrat.insert("coppice_v1"); }
+        }
         let ids: Vec<u64> = self.kar.iter().filter(|k| k.1.andrad || k.1.smutsig).map(|k| *k.0).collect();
         for id in ids {
             let k = self.kar.get_mut(&id).unwrap();
@@ -223,7 +233,7 @@ impl Hjarta {
             if smutsig || andrad { let mut d = k.d.clone(); d.mer.saker.clear(); let s = serde_json::to_string(&d).unwrap(); self.bok.spara_kar(id, &s); }
             if andrad && let Some(n) = k.nod { let ver = k.ver; let mer = self.mer(id); self.ut.push((n, FranHjarta::Mer { id, ver, mer: Box::new(mer) })); }
         }
-        for a in std::mem::take(&mut self.andrat) { let s = match a { "kettle_v1" => serde_json::to_string(&self.kettle), "strand_v1" => serde_json::to_string(&self.back.strand), "samhalle" => serde_json::to_string(&Samhalle { nyss: HashMap::new(), ..self.saml.clone() }), "klaner" => serde_json::to_string(&self.klaner), "baser" => serde_json::to_string(&self.baser), "bud" => serde_json::to_string(&self.bud), _ => serde_json::to_string(&self.vagnar.values().map(|v| &v.0).collect::<Vec<_>>()) }.unwrap(); self.bok.spara(a, &s); }
+        for a in std::mem::take(&mut self.andrat) { let s = match a { "kettle_v1" => serde_json::to_string(&self.kettle), "coppice_v1" => serde_json::to_string(&self.cuts), "strand_v1" => serde_json::to_string(&self.back.strand), "samhalle" => serde_json::to_string(&Samhalle { nyss: HashMap::new(), ..self.saml.clone() }), "klaner" => serde_json::to_string(&self.klaner), "baser" => serde_json::to_string(&self.baser), "bud" => serde_json::to_string(&self.bud), _ => serde_json::to_string(&self.vagnar.values().map(|v| &v.0).collect::<Vec<_>>()) }.unwrap(); self.bok.spara(a, &s); }
         self.bok.klar();
         if self.karta_ny { self.karta_ny = false; self.version += 1; let k = self.karta(); for n in self.noder.values() { n.ror.skicka(&FranHjarta::Karta(k.clone())); } }
         if self.baser_nya { self.baser_nya = false; for n in self.noder.values() { n.ror.skicka(&FranHjarta::Baser(self.baser.clone())); } self.sag_varlden(); }
@@ -303,6 +313,7 @@ impl Hjarta {
     fn noder_vantar(&mut self, k: u32, r: Ror) { self.noder.insert(k, NodI { ror: r, udp: String::new(), mesh: String::new(), spelare: 0, ms: 0.0, celler: vec![], narvaro: Default::default(), sedd: Instant::now() }); }
     fn fran_nod(&mut self, n: u32, m: TillHjarta) {
         match m {
+            TillHjarta::Coppice(v) => self.remember_cuts(n, v),
             TillHjarta::Back(v) => for b in v {
                 if let Beroring::Hand(id, ..) = b && !self.kar.get(&id).is_some_and(|k| k.inne && k.nod == Some(n) && k.rum == 0) { continue; }
                 if self.back.beror(b) { self.andrat.insert("strand_v1"); }
@@ -324,6 +335,8 @@ impl Hjarta {
                 i.ror.skicka(&FranHjarta::Du { nod: n }); i.ror.skicka(&FranHjarta::Klocka { tid, tempo: self.val.tempo });
                 i.ror.skicka(&FranHjarta::Baser(self.baser.clone()));
                 i.ror.skicka(&FranHjarta::Kettle(self.kettle.clone()));
+                let active: Vec<_> = self.cuts.iter().filter(|(_,end)| **end>tid).map(|(&id,&end)|(id,end)).collect();
+                for batch in active.chunks(512) { i.ror.skicka(&FranHjarta::Coppice(batch.to_vec())); }
                 self.balansera(true); self.sag_varlden();
             }
             TillHjarta::Laddning { ms, maxms, efter, byten, varelser, celler, narvaro, vagnar, rum, spelare } => {
@@ -959,6 +972,27 @@ mod test {
         let mut save = serde_json::to_value(Data { pos: p, ..Default::default() }).unwrap();
         if legacy { save.as_object_mut().unwrap().remove("journal"); }
         las_kar(&save.to_string()).unwrap().pos
+    }
+
+    #[test]
+    fn old_walls_release_travellers_and_new_landings_are_stable() {
+        for town in towns::all() {
+            for b in &town.buildings {
+                if matches!(b.kind, towns::Use::Monument | towns::Use::Ruin) { continue; }
+                let gate = b.world(vec3(0.,0.,b.hz-0.75));
+                assert_eq!(reload(gate,false),gate,"{b:?}");
+                let wall=b.world(vec3(b.hx-0.12,0.,0.));
+                let free=reload(wall,false);
+                assert_ne!(free,wall,"{b:?}");
+                assert_eq!(reload(free,false),free,"{b:?}");
+                let flight=b.pos+Vec3::Y*45.;
+                assert_eq!(reload(flight,false),flight);
+                if b.floors>1 {
+                    let landing=b.world(towns::stair(b).1);
+                    assert_eq!(reload(landing,false),landing,"{b:?}");
+                }
+            }
+        }
     }
 
     #[test]

@@ -1,4 +1,5 @@
 //! Alla figurer, djur, fiender och ting. En funktion per form.
+pub(crate) mod towns;
 mod threshold;
 pub(crate) mod wick;
 pub(crate) mod inkwell;

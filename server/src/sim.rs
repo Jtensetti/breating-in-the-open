@@ -7,6 +7,7 @@ mod riding;
 mod quays;
 mod ground;
 mod nature;
+mod coppice;
 use karna::mote::{Mote, Order, Nytt, SLAPPER};
 use crate::ipc::{Bas, Cell, Op};
 use crate::innehall::firebox;
@@ -77,6 +78,9 @@ pub(crate) enum Meal {
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Sp {
     pub refuge: Option<Vec3>,
+    // Partial blows expire locally. No handoff or save should award a stale strike.
+    #[serde(skip)]
+    chopping: Option<(u64, u8, f64)>,
     sedda: Vec<Spar>,
     pub mer: JagMer, pub merver: u32, pub epok: u32, pub token: u64, pub kit: Faltkit, pub matt: f32, pub ater: f32, pub atersak: u16, pub(crate) meal: Meal,
     pub nere: f32, pub rider: Option<(Sort, f32)>, pub ridork: f32, pub tamjer: f32, pub fast: u64, pub forra: u16, pub kombo: u8, pub slagvila: f32, pub slagkvar: f32, pub slagidag: f32,
@@ -103,6 +107,8 @@ pub struct Sim {
     // Live holds on this node's wild animals. Moving out of reach releases them.
     holds: HashMap<u64, Vec<u64>>,
     pub agare: HashMap<(i16, i16), u32>,
+    pub cut_until: HashMap<u64, f64>,
+    pub cut_news: Vec<(u64, f32)>,
     pub back: Option<karna::back::Back>, pub beror: Vec<crate::ipc::Beroring>, pub spara_nu: Vec<u64>,
     pub nod: u32, pub varld: Varld, pub utom: Rum, pub tid: f64, pub tick: u64, pub v: Vec<Varelse>, pub ix: HashMap<u64, usize>, pub spoken: HashMap<u64, (Spoke, u32, f64)>,
     pub syn: Vec<Syn>, pub grid: HashMap<(u32, bool, i16, i16), Vec<u32>>, hgrid: HashMap<(u32, bool, i16, i16), Vec<Hinder>>,
@@ -124,7 +130,7 @@ impl Sp {
 
     pub fn ny(mer: JagMer, merver: u32, epok: u32, token: u64) -> Self {
         let kit = Faltkit { kapacitet: 2 + av_fron(mer.fron).1 as u8, ..Default::default() };
-        Sp { refuge: None, sedda: Vec::new(), mer, merver, epok, token, kit, matt: 0.0, ater: 0.0, atersak: 0, meal: Meal::Idle, nere: 0.0, rider: None, ridork: 0.0, tamjer: 0.0, fast: 0, forra: 0, kombo: 0, slagvila: 0.0, slagkvar: 0.0, slagidag: 0.0, parera: 0.0, motslag: 0.0, ack: 0, utepos: START, morker: 0.0, roll: 1, lyft: 0.0, skord: (0, 0), varme: 0.0, svalka: 0.0 }
+        Sp { refuge: None, chopping: None, sedda: Vec::new(), mer, merver, epok, token, kit, matt: 0.0, ater: 0.0, atersak: 0, meal: Meal::Idle, nere: 0.0, rider: None, ridork: 0.0, tamjer: 0.0, fast: 0, forra: 0, kombo: 0, slagvila: 0.0, slagkvar: 0.0, slagidag: 0.0, parera: 0.0, motslag: 0.0, ack: 0, utepos: START, morker: 0.0, roll: 1, lyft: 0.0, skord: (0, 0), varme: 0.0, svalka: 0.0 }
     }
     pub fn eg(&self) -> Egenskaper { egenskaper(self.mer.drakt, self.mer.vapen) }
 }
@@ -207,7 +213,7 @@ pub fn fiender(a: Lag, ap: Option<&Part>, b: Lag, bp: Option<&Part>, z: Zon, par
 
 impl Sim {
     pub fn ny(nod: u32) -> Self {
-        Sim { kettle: Default::default(), unloading: HashMap::new(), holds: HashMap::new(), agare: HashMap::new(), back: None, beror: vec![], spara_nu: vec![], nod, varld: Varld::ny(), utom: Rum::Varld, tid: 0.0, tick: 0, v: vec![], ix: HashMap::new(), spoken: HashMap::new(), syn: vec![], grid: HashMap::new(), hgrid: HashMap::new(), falt: HashMap::new(), falt_nytt: vec![], borta: HashMap::new(), borta_nytt: vec![], rum: HashMap::new(), puffar: vec![], eff: vec![], eff_ut: vec![], hande: vec![], op: vec![], till: vec![], saml: Samhalle::default(), par: Samhalle::default().par, slump: Slump(nod as u64 * 7919 + 3), tankar: HashMap::new(), baser: vec![], dod_till: HashMap::new(), nytt: vec![], nummer: 0 }
+        Sim { kettle: Default::default(), unloading: HashMap::new(), holds: HashMap::new(), agare: HashMap::new(), cut_until: HashMap::new(), cut_news: vec![], back: None, beror: vec![], spara_nu: vec![], nod, varld: Varld::ny(), utom: Rum::Varld, tid: 0.0, tick: 0, v: vec![], ix: HashMap::new(), spoken: HashMap::new(), syn: vec![], grid: HashMap::new(), hgrid: HashMap::new(), falt: HashMap::new(), falt_nytt: vec![], borta: HashMap::new(), borta_nytt: vec![], rum: HashMap::new(), puffar: vec![], eff: vec![], eff_ut: vec![], hande: vec![], op: vec![], till: vec![], saml: Samhalle::default(), par: Samhalle::default().par, slump: Slump(nod as u64 * 7919 + 3), tankar: HashMap::new(), baser: vec![], dod_till: HashMap::new(), nytt: vec![], nummer: 0 }
     }
     pub fn nytt_id(&mut self) -> u64 { self.nummer += 1; 1 << 62 | (self.nod as u64 & 0xffff) << 40 | (self.slump.nasta() & 0xff) << 32 | self.nummer & 0xffff_ffff }
     pub(crate) fn can_spawn(&self, id: u64) -> bool {
@@ -364,6 +370,7 @@ impl Sim {
             }
         }
         self.maintain_doors();
+        if self.tick % 15 == 0 { self.regrow(); }
     }
 
     fn maintain_doors(&mut self) {
@@ -716,19 +723,18 @@ impl Sim {
         let luft = if !matches!(e.k.lage, Lage::Mark | Lage::Rulla) && e.k.vel.y < -3.0 { 1.5 } else { 1.0 };
         let traffade = !mal.is_empty();
         for (id, d) in mal { let mut f = Effekt::ny(id, e); f.skada = SLAGSKADA[i] * eg.skada * mot * luft; f.tyngd = if i == 2 || mot > 1.0 || luft > 1.0 { 2.0 } else { 1.0 }; f.knuff = vec3(d.x, 0.25, d.y) * if i == 2 { 7.0 } else { 2.0 }; self.eff.push(f); }
-        // Träd och sten ger material efter en hel slagserie.
+        // A full series against a reachable resource earns the material.
         if !traffade && e.rum == 0 && e.spelare() {
             let hand = verktyg::kroppsbas(p, s.rider.map(|r| r.0)) + Vec3::Y;
             let mut narmast: Option<(f32, Obj, Sak, Vec3)> = None;
-            // Sökningen delar X/Z-rutor mellan mark och öar. Mät från
-            // handen till närmaste punkt på den synliga delen av kroppen.
-            // Fem meter täcker också 1,9 m slaglängd plus största stenradien.
+            // The hand must reach a visible point on the correct level.
+            // Five metres includes the 1.9 m reach plus the largest rock radius.
             self.varld.objekt_nara(hand, 5.0, |b| {
                 if self.borta.contains_key(&b.id) { return; }
                 let (Some(sak), Some(h)) = (b.ger(), b.hinder()) else { return };
                 let (avst, ut) = h.avst(hand.x, hand.z);
                 if (-ut).dot(fram) <= 0.2 { return; }
-                // Kollisionskroppens nedre 1,5 m sitter under marken.
+                // The lower 1.5 m of the legacy collider lies underground.
                 let kant = hand.with_y(hand.y.clamp(b.pos.y, h.y1))
                     - vec3(ut.x, 0.0, ut.y) * avst.max(0.0);
                 let d2 = hand.distance_squared(kant);
@@ -736,6 +742,10 @@ impl Sim {
                     narmast = Some((d2, *b, sak, kant));
                 }
             });
+            if self.strike_wood(e, s, hand, fram, narmast.as_ref().map_or(1.9 * 1.9, |n| n.0)) {
+                return;
+            }
+            s.chopping = None;
             if let Some((_, b, sak, kant)) = narmast {
                 if s.skord.0 != b.id { s.skord = (b.id, 0); }
                 s.skord.1 += if i == 2 { 2 } else { 1 };

@@ -11,8 +11,18 @@ func roots_in_view(layer: int) -> int:
 		if not batch or not batch.mesh or batch.mesh.get_surface_count() == 0: continue
 		var count := batch.visible_instance_count
 		if count < 0: count = batch.instance_count
+		# The headless driver returns an identity transform and a default
+		# colour from the per-instance getters. Check the packed draw data.
+		var data := batch.buffer
+		if not batch.use_colors or not batch.use_custom_data or data.size() != batch.instance_count * 20:
+			check(false, "Invalid grove buffer layout")
+			return 0
 		for i in count:
-			var p := node.to_global(batch.get_instance_transform(i).origin)
+			var j := i * 20
+			if data[j + 16] != 34.0 or data[j + 18] != 200.0:
+				check(false, "Missing vegetation wind profile")
+				return 0
+			var p := node.to_global(Vector3(data[j + 3], data[j + 7], data[j + 11]))
 			if p.distance_to(camera.position) < 450. and camera.is_position_in_frustum(p):
 				total += 1
 	return total

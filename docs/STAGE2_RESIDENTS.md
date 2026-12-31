@@ -32,7 +32,7 @@ Press **E** to talk. Somebody on the road stops for eight seconds and turns to y
 - A loaded body walks for itself. It may lean on its pace by less than two percent to keep the appointment. It is never placed anew while somebody watches.
 - When two workers share the village, the viewer's worker shows relayed steps one per tick. Late, bunched steps no longer make a walk lurch.
 - The client draws hair, face paint, hat, coat, layers, height and shade from the seed, within the Hearthbound's clay, soot, brass and wool. Phase, stride and work rhythm belong to the person. Ground speed drives the walk clip. The clip never moves anyone.
-- Client, server and world nodes need protocol 10. Update them together.
+- Client, server and world nodes need protocol 14. Update them together.
 
 ## Limits
 

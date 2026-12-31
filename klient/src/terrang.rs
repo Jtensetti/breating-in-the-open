@@ -16,7 +16,7 @@ pub const RUTA: f32 = 128.0;
 pub type Nyckel = (bool, i32, i32);
 #[derive(Clone, Copy)]
 pub struct Order { pub nyckel: Nyckel, pub lod: u8 }
-pub struct Klar { pub vegetation: Vec<ecology::Plant>, land_indices: usize, pub ground: Vec<Mark>, pub nyckel: Nyckel, pub lod: u8, pub p: Vec<Vec3>, pub n: Vec<Vec3>, pub f: Vec<[f32; 4]>, pub trail: Option<Vec<f32>>, pub ix: Vec<i32>, pub vp: Vec<Vec3>, pub vf: Vec<[f32; 4]>, pub gras: Vec<Vec<(Vec3, [f32; 4], f32)>>, pub obj: Vec<Obj>, pub oar: Vec<crate::skargard::Himmelo> }
+pub struct Klar { pub blocks: Vec<crate::streets::Batch>, pub accents: Vec<ecology::Plant>, pub vegetation: Vec<ecology::Plant>, land_indices: usize, pub ground: Vec<Mark>, pub nyckel: Nyckel, pub lod: u8, pub p: Vec<Vec3>, pub n: Vec<Vec3>, pub f: Vec<[f32; 4]>, pub trail: Option<Vec<f32>>, pub ix: Vec<i32>, pub vp: Vec<Vec3>, pub vf: Vec<[f32; 4]>, pub gras: Vec<Vec<(Vec3, [f32; 4], f32)>>, pub obj: Vec<Obj>, pub oar: Vec<crate::skargard::Himmelo> }
 
 pub fn markfarg(m: Mark, x: f32, z: f32) -> [f32; 4] {
     let v = brus(x * 0.013 + 7.0, z * 0.013); let w = brus(x * 0.09, z * 0.09 + 40.0);
@@ -192,6 +192,7 @@ fn molten_alpha(p: Vec2, under: bool) -> f32 {
 fn bygg(o: Order, varld: &Varld) -> Klar {
     let (under, tx, tz) = o.nyckel;
     let (ox, oz) = (tx as f32 * RUTA, tz as f32 * RUTA);
+    let built = crate::streets::district(o.nyckel);
     let deep_channel = under && expanse::deep::waters::near_tile(vec2(ox,oz),RUTA);
     let far_channel = !under && expanse::reach::waters::near_tile(vec2(ox,oz),RUTA);
     let channel = !under && (far_channel || crosses_river(vec2(ox, oz)));
@@ -211,7 +212,7 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
     });
     let harbour = !under && expanse::landings::near_tile(vec2(ox, oz), RUTA);
     let pass = !under && expanse::prospect::near_tile(vec2(ox,oz), RUTA);
-    let steg = if cut || harbour || pass || deep_channel || far_channel { 2. } else if channel || shoulder { steg.min(4.) } else { steg };
+    let steg = if cut || harbour || pass || deep_channel || far_channel || (built && o.lod == 1) { 2. } else if channel || shoulder { steg.min(4.) } else { steg };
     // A single-file inspection path can disappear between two 8 m vertices.
     // Keep only the tiles touching an underground bypass on the collision grid.
     let gallery = if under {
@@ -233,7 +234,7 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
     let h: Vec<f32> = (0..w * w).map(|i| hit(under, ox + ((i % w) as f32 - 1.0) * steg, oz + ((i / w) as f32 - 1.0) * steg)).collect();
     let hh = |i: usize, j: usize| h[(j + 1) * w + i + 1];
     let k = n + 1;
-    let mut r = Klar { vegetation: Vec::new(), land_indices: 0, ground: Vec::new(), nyckel: o.nyckel, lod: o.lod, p: Vec::with_capacity(k * k), n: vec![], f: vec![], trail: None, ix: Vec::with_capacity(n * n * 6), vp: vec![], vf: vec![], gras: vec![], obj: vec![], oar: crate::skargard::bygg(o) };
+    let mut r = Klar { blocks: Vec::new(), accents: Vec::new(), vegetation: Vec::new(), land_indices: 0, ground: Vec::new(), nyckel: o.nyckel, lod: o.lod, p: Vec::with_capacity(k * k), n: vec![], f: vec![], trail: None, ix: Vec::with_capacity(n * n * 6), vp: vec![], vf: vec![], gras: vec![], obj: vec![], oar: crate::skargard::bygg(o) };
     let mut marker = vec![Mark::Sten; k * k];
     let mut vagar = vec![f32::INFINITY; k * k];
     let mut understory=vec![None;k*k];
@@ -384,6 +385,7 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
                     || trunks.iter().any(|road| road.wear(vec2(x, z)) > 0.12) { continue; }
                 let (u, v) = ((x - x0) / 2.0, (z - z0) / 2.0); let (a, b, c, d) = (hh(ci, cj), hh(ci + 1, cj), hh(ci, cj + 1), hh(ci + 1, cj + 1));
                 let y = if u + v < 1.0 { a + (b - a) * u + (c - a) * v } else { d + (c - d) * (1.0 - u) + (b - d) * (1.0 - v) };
+                if built && towns::reserved(vec3(x,y,z),0.18) { continue; }
                 let mut f = jordfarg(under, m, x, z);
                 let bloom = !under && m == Mark::Ljung && vec2(x,z).distance_squared(REGION[0].mitt) < 405.*405.;
                 if bloom { f[0] = (f[0]+0.18).min(1.); f[1] *= 0.92; }
@@ -429,6 +431,9 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
     // Keep roots on the rendered triangle even as the distant relief coarsens.
     // Sky islands have their own mesh and never project down to the sea bed.
     for cz in 0..4 { for cx in 0..4 {
+        if o.lod == 0 {
+            ecology::accents(under, tx*4+cx, tz*4+cz, |p| r.accents.push(p));
+        }
         ecology::scatter_view(under, tx*4+cx, tz*4+cz, o.lod == 0, |mut plant| {
             use ecology::Kind::*;
             if o.lod == 2 && (plant.obstacle().is_none() || matches!(plant.kind, Log | Stump)) {return;}
@@ -458,6 +463,19 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
 // Run after terrain generation, including the glass and skirt geometry.
 fn render_tile(order: Order, world: &Varld) -> Klar {
     let mut tile = bygg(order, world);
+    if crate::streets::district(order.nyckel){
+        tile.blocks = crate::streets::build(order,world);
+        // Tint the walk on the actual terrain triangles. Preserve the underlying
+        // mineral bed and any earlier cart-road survey data.
+        for (&p,colour) in tile.p.iter().zip(&mut tile.f){
+            let wear=towns::wear(p);
+            if wear>0. {
+                let stone=if order.nyckel.0 {0x978988}else{0xb49876};
+                let tint=wear*(0.78+0.16*brus(p.x*0.4,p.z*0.4));
+                for (v,c) in colour[..3].iter_mut().zip(rgb(stone)){*v=lerp(*v,c,tint);}
+            }
+        }
+    }
     if order.lod != 0 { return tile; }
     let mut duplicates = std::collections::HashMap::new();
     for cell in tile.ix[..tile.land_indices].chunks_exact_mut(6) {
@@ -480,15 +498,51 @@ fn render_tile(order: Order, world: &Varld) -> Klar {
     tile
 }
 
-pub struct Fabrik { pub order: Sender<Order>, pub klara: Receiver<Klar>, pub vantar: usize }
+pub struct Fabrik {
+    pub order: Sender<Order>,
+    pub klara: Receiver<Klar>,
+    pub vantar: usize,
+    workers: Vec<std::thread::JoinHandle<()>>,
+}
+
 impl Fabrik {
     pub fn ny(tradar: usize) -> Self {
-        let (order, ro) = channel::<Order>(); let (tk, klara) = channel();
+        let (order, ro) = channel::<Order>();
+        let (tk, klara) = channel();
         let ro = Arc::new(Mutex::new(ro));
-        for _ in 0..tradar { let (ro, tk) = (ro.clone(), tk.clone()); std::thread::spawn(move || { let v = Varld::ny(); loop { let o = { ro.lock().unwrap().recv() }; let Ok(o) = o else { break }; let k = render_tile(o, &v); if v.antal_bitar() > 400 { v.glom(Vec3::new(0.0, 1e9, 0.0), 0.0); } if tk.send(k).is_err() { break; } } }); }
-        Fabrik { order, klara, vantar: 0 }
+        let mut workers = Vec::with_capacity(tradar);
+        for _ in 0..tradar {
+            let (ro, tk) = (ro.clone(), tk.clone());
+            workers.push(std::thread::spawn(move || {
+                let v = Varld::ny();
+                loop {
+                    let o = { ro.lock().unwrap().recv() };
+                    let Ok(o) = o else { break };
+                    let k = render_tile(o, &v);
+                    if v.antal_bitar() > 400 {
+                        v.glom(Vec3::new(0.0, 1e9, 0.0), 0.0);
+                    }
+                    if tk.send(k).is_err() { break; }
+                }
+            }));
+        }
+        Fabrik { order, klara, vantar: 0, workers }
     }
 }
+
+impl Drop for Fabrik {
+    fn drop(&mut self) {
+        // The last camera jump can leave several districts in flight. Wake
+        // idle receivers and discard outstanding results before joining.
+        // No worker may still be executing when Godot unloads the extension.
+        drop(std::mem::replace(&mut self.klara, channel().1));
+        drop(std::mem::replace(&mut self.order, channel().0));
+        for worker in self.workers.drain(..) {
+            let _ = worker.join();
+        }
+    }
+}
+
 /// The home map shows the terrain from above.
 pub fn karta(n: usize) -> Vec<u8> {
     let steg = 3000. / n as f32;

@@ -1,8 +1,11 @@
-//! Stable growth across all outer cells. No world-sized array and no
-//! persistent object ids. The host and the client generate the same roots.
+//! Stable growth across the outer chart. The host and client share roots.
+//! Only active harvests need a persistent record.
 use super::{BIT, HALF_WORLD, Hinder, LOCAL_HALF};
 use glam::{Vec2, Vec3, vec2};
+mod coppice;
 mod drift;
+mod mosaic;
+pub use coppice::location;
 mod reach;
 pub(crate) use reach::stand;
 mod roots;
@@ -28,6 +31,21 @@ pub enum Kind {
     Thistle,
     Moss,
     Needle,
+    Willowherb,
+    Bluebell,
+    Bracken,
+    Bramble,
+    Sedge,
+    Lily,
+    Lotus,
+    Agave,
+    Heather,
+    CottonGrass,
+    Iceflower,
+    SulphurBloom,
+    ShelfFungus,
+    GlowFern,
+    CrystalFan,
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Plant {
@@ -83,11 +101,32 @@ pub fn scatter_view(
     if centre <= LOCAL_HALF || centre >= HALF_WORLD {
         return;
     }
+    let mut emit = |plant:Plant|{
+        let margin=match plant.kind {
+            Kind::Log=>plant.scale*2.6,
+            Kind::Stump=>0.7,
+            _ if plant.obstacle().is_some()=>plant.scale*2.8,
+            _=>0.35,
+        };
+        if !super::towns::reserved(plant.pos,margin){ emit(plant); }
+    };
     if below {
         roots::scatter(lo, BIT, &mut emit);
     } else {
         reach::scatter(lo, BIT, ground_cover, &mut emit);
         drift::scatter(lo, BIT, &mut emit);
+    }
+}
+
+/// Fine cover belongs to near terrain only. Never allocate its geometry or
+/// its samples in the server's movement and gathering cache.
+pub fn accents(below: bool, cx: i32, cz: i32, mut emit: impl FnMut(Plant)) {
+    let lo = vec2(cx as f32, cz as f32) * BIT;
+    let centre = (lo + Vec2::splat(BIT * 0.5)).abs().max_element();
+    if centre > LOCAL_HALF && centre < HALF_WORLD {
+        mosaic::scatter(below, lo, BIT, &mut |plant:Plant| {
+            if !super::towns::reserved(plant.pos,0.25) { emit(plant); }
+        });
     }
 }
 

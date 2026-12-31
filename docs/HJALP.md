@@ -6,6 +6,8 @@ Enter a name of 2–16 characters. Use letters, digits, hyphens and single space
 
 On the title screen, choose **Terrain** or press **F8**. This opens a free camera without connecting to a server or loading a traveller. The same terrain appears in plain grey with fixed light. Buildings, plants, people and water surfaces are hidden. The dry view lets you trace the bed beneath a lake.
 
+* **B** opens the settlement survey. **Left / Right** change places and **1 / 2 / 3** change layers. **G** takes you to the street or back to the skyline. Walk with **WASD** and look with the mouse. Use **Up / Down** to visit different buildings. **Space** takes you inside and cycles through the floors. Use **V** to hide trees, **H** to hide the caption or **B** to return to the terrain. **Esc** closes the survey.
+* In the settlement survey press **J** to step through nine street and rooftop views. Start at Lantern Cut after dark, visit the Cloth Steps, then look up at the Copper Exchange. **N** changes the local preview lighting. At the exchange, **Space** enters the lobby and twelve more presses reach the thirteenth floor. Press **G** to fly out over the market.
 * **C** switches between grey relief and the colours of the nearby ground. Compare the two rows of buoys at Candlewick or look for the double wheel marks at Ovenbird. The colour setting follows you between layers until you close the survey.
 * **Tab** switches between the home chart and the outer world. Pick one of twenty outer locations with **Left / Right**. Switch layers to look up or down at the same location.
 * **V** shows the vegetation and water at an outer location. At Larkwood, switch between the valley, Sky Larch and the roots below. Use **R** to follow the flow with the canopy in view. **Home** clears both overlays. The living world shows vegetation automatically.
@@ -157,6 +159,8 @@ On each of the eight rivers, draw water at the spring, stand in the middle of th
 For a high crossing, follow the drovers’ road from Half a Bridge up to the turn below the boarding houses. The spur that climbs away from the hostel crosses **The Adze** on the way to **High Trestle**.
 
 On soft peat you lose speed. A mount sinks deeper than a walker. Look for dry hummocks and causeways. To cut timber, stand close to a fallen trunk, face it and **left-click** for each strike until the wood breaks.
+
+Beyond the home country, keep striking the same trunk. Two light blows and the heavy follow-through yield two wood. A gap of two world seconds breaks the sequence. You can also cut deadwood and the thick stems of giant cave mushrooms. A low stump marks a fresh cut. The stand recovers in three to seven world minutes once people, animals and fire have moved clear.
 
 ### The first windfall
 
