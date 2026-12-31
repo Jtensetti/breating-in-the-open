@@ -132,3 +132,22 @@ source layout were retained; no plugin installer or external code was run.
 ## V406 pinned silk, linen train and white crest
 
 [First Voice of the Opera — individually fitted live response](opera-V406-fit.md) preserves the pin and drives silk/fringe, the linen gown/train and pleat, and crest feather offsets. Actual Godot 60 Hz gust, reverse and still traces, plus independent Blender BVH tests, cover 354,342 selected named pair/pose comparisons without new pair contacts. The final-note attachment test measures 58 exact cloth anchors, pin immobility, rigid metal fringe shape and silk-to-tail sampled gaps. Pose-matched visual proxy and 24,501 lifecycle checks accompany the work; inherited source contacts remain and full live quality approval is not added.
+
+## 611 rescue rope and 612 fleece lining — combined feather response
+
+[The individually fitted 611 Mountain Rescuer](weather-611-fit.md) covers the
+rope and three tail fans during landing flare. The point-only gust and
+reverse tests introduced one and six named intersections respectively.
+Three fitted local skin-weighted triangle patches eliminate those new
+named contacts in the repeat tests. The signed wind and still traces
+compare 393,174 named pairs/poses. Existing attachment overlaps remain.
+
+[The individually fitted 612 Shaft Guard](weather-612-fit.md) covers the
+two fleece openings and the three tail fans during the buckle release.
+Point-probe backoffs occur in signed wind; all 509,670 final named
+pair/pose comparisons have zero newly intersecting named pairs, and the
+unguarded trace also passes that criterion. Both use independently fitted
+exact-hash resources, retain actual pose-matched whole-character visual
+proxies and lifecycle/negative-control evidence, and do not replace the
+approved close rigs. These are bounded CPU-skinned secondary response
+tests, not complete live or hardware approval.
