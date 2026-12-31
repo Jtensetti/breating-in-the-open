@@ -428,7 +428,15 @@ impl Sim {
         if self.tick % 15 == 0 { self.rumsteg(); }
         let doda: Vec<u64> = self.v.iter().filter(|e| e.sp.is_none() && (e.hp <= 0.0 && !e.sort.def().fast || e.liv <= 0.0)).map(|e| e.id).collect();
         for id in doda { self.ta_bort(id); }
-        for e in std::mem::take(&mut self.nytt) { self.lagg_till(e); }
+        for e in std::mem::take(&mut self.nytt) {
+            // An owner has one mount in the world. A new one relieves the last.
+            // shortcut: only on this node, so one left across a border lives out its 45 s.
+            if e.agare != 0 && e.sort.def().rid.is_some() {
+                let old: Vec<u64> = self.v.iter().filter(|o| o.agare == e.agare && o.sort == e.sort).map(|o| o.id).collect();
+                for id in old { self.ta_bort(id); }
+            }
+            self.lagg_till(e);
+        }
     }
 
     fn handelse(&mut self, rum: u32, p: Vec3, id: u64, h: Hande) { self.hande.push((rum, p, id, h)); }

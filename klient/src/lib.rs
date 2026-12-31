@@ -602,6 +602,20 @@ impl Varldsvy {
         let Some(s) = &self.s else { return 0 };
         s.omgivning(&[], &|_,_| None, &|_| false).marktyp(self.nu) as i32
     }
+    /// Animals in sight that can be won, nearest first: [sort, position, yaw]. Read by the pilots.
+    #[func] fn mounts_near(&self) -> VarArray {
+        let Some(s) = &self.s else { return VarArray::new() };
+        let mut v: Vec<_> = s.andra.values().filter(|g| g.ser.sort.def().rid.is_some_and(|r| r.tam) && g.r.hp > 0.).collect();
+        v.sort_by(|a, b| a.r.pos.distance(self.nu).total_cmp(&b.r.pos.distance(self.nu)));
+        v.into_iter().map(|g| varray![g.ser.sort as i32, v3(g.r.pos), g.r.yaw].to_variant()).collect()
+    }
+    /// The bed at a point and the field lying on it, or -1. Read by the pilots.
+    #[func] fn ground_at(&self, p: Vector3) -> Vector2i {
+        let Some(s) = &self.s else { return Vector2i::new(-1, -1) };
+        let bed = s.omgivning(&[], &|_,_| None, &|_| false).marktyp(g3(p));
+        let field = s.falt.get(&((p.x / RUTA).floor() as i32, (p.z / RUTA).floor() as i32));
+        Vector2i::new(bed as i32, field.map_or(-1, |f| *f as i32))
+    }
     #[func] fn uppvind(&self) -> f32 { let Some(s) = &self.s else { return 0.0 }; let f = |x: i32, z: i32| s.falt.get(&(x, z)).copied(); let b = |_: u32| false; s.omgivning(&[], &f, &b).uppvind(self.nu) }
 }
 
@@ -1256,10 +1270,16 @@ impl Varldsvy {
             };
             let k = [h(0.0, 0.0), h(1.0, 0.0), h(1.0, 1.0), h(0.0, 1.0)];
             // Island meshes have a 3 cm visual offset above their relief.
-            let bias = Vec3::Y * if pa_o { 0.06 } else { 0.02 };
+            let bias = Vec3::Y * if pa_o { 0.06 } else if layer == 0 && streets::paved(vec2(mitt.x, mitt.z)) { 0.09 } else { 0.02 };
+            // Which sides run on into the same kind. The shader feathers the rest.
+            let beside = [(x, z - 1), (x + 1, z), (x, z + 1), (x - 1, z)].map(|c| s.falt.get(&c) == Some(&v));
+            let joined = surface::sides(beside);
+            // Ice on water is a slab to stand on. On land it is a skin of frost.
+            let film = v == Falt::Is && o.vatten(mitt) <= o.mark(mitt);
             match v {
-                Falt::Is => { let e = bias; for i in surface::FACE { ip.push(k[i] + e); inn.push(Vec3::Y); ic.push([0.72, 0.9, 1.0, 1.0]); } for i in 0..4 { let j = (i + 1) % 4; if s.falt.get(&[(x, z - 1), (x + 1, z), (x, z + 1), (x - 1, z)][i]) == Some(&Falt::Is) { continue; } let n = [vec3(0.0, 0.0, -1.0), Vec3::X, Vec3::Z, vec3(-1.0, 0.0, 0.0)][i]; let l = Vec3::Y * 0.25; for q in [k[i] + e, k[i] - l, k[j] - l, k[i] + e, k[j] - l, k[j] + e] { ip.push(q); inn.push(n); ic.push([0.55, 0.8, 0.95, 1.0]); } } }
-                Falt::Kol | Falt::Blott | Falt::Eld => { let t = match v { Falt::Kol if matches!(s.rum, Rum::Varld) && karna::kropp::ground::lava_cell(&self.varld, mitt) => 1.0, Falt::Kol => 0.5, Falt::Eld => 0.6, _ => 0.3 }; for i in surface::FACE { p.push(k[i] + bias); c.push([[0.0, 1.0, 1.0, 0.0][i], [0.0, 0.0, 1.0, 1.0][i], 1.0, t]); } }
+                Falt::Is if film => for i in surface::FACE { ip.push(k[i] + bias); inn.push(Vec3::Y); ic.push([surface::UV[i][0], surface::UV[i][1], joined, 0.]); }
+                Falt::Is => { let e = bias; for i in surface::FACE { ip.push(k[i] + e); inn.push(Vec3::Y); ic.push([0.72, 0.9, 1.0, 1.0]); } for i in 0..4 { let j = (i + 1) % 4; if beside[i] { continue; } let n = [vec3(0.0, 0.0, -1.0), Vec3::X, Vec3::Z, vec3(-1.0, 0.0, 0.0)][i]; let l = Vec3::Y * 0.25; for q in [k[i] + e, k[i] - l, k[j] - l, k[i] + e, k[j] - l, k[j] + e] { ip.push(q); inn.push(n); ic.push([0.55, 0.8, 0.95, 1.0]); } } }
+                Falt::Kol | Falt::Blott | Falt::Eld => { let t = match v { Falt::Kol if matches!(s.rum, Rum::Varld) && karna::kropp::ground::lava_cell(&self.varld, mitt) => 1.0, Falt::Kol => 0.5, Falt::Eld => 0.6, _ => 0.3 }; for i in surface::FACE { p.push(k[i] + bias); c.push([surface::UV[i][0], surface::UV[i][1], joined, t]); } }
                 _ => {}
             }
         }

@@ -38,6 +38,11 @@ fn courts() -> [Court; 5] {
     })
 }
 
+pub(super) fn laid(q: Vec2) -> bool {
+    // The wharf rule at the fourth court reaches furthest from its centre.
+    courts().iter().any(|c| c.centre.distance_squared(q) < 11. * 11.)
+}
+
 pub(super) fn draw(b: &mut B, world: &Varld, origin: Vec3, x: i32, z: i32) {
     for court in courts() {
         let q = court.centre;

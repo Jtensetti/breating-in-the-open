@@ -641,6 +641,19 @@ mod tests {
     }
 
     #[test]
+    fn an_owner_never_has_more_than_one_mount_in_the_world() {
+        let mut sim = herd(Sort::Ragbock, &[-Vec3::Z * 2.]);
+        sim.v[0].sp.as_mut().unwrap().mer.tam = Some(Sort::Ragbock);
+        let owned = |sim: &Sim| sim.v.iter().filter(|e| e.agare == 1).count();
+        for _ in 0..4 {
+            drive(&mut sim, 0, 2, Vec2::ZERO, knapp::VISSLA);
+            drive(&mut sim, 0, 2, Vec2::ZERO, 0);
+            assert_eq!(owned(&sim), 1);
+        }
+        assert!(sim.ix.contains_key(&100), "the wild one stays");
+    }
+
+    #[test]
     fn idle_or_fighting_never_earns_a_mount() {
         for sort in [Sort::Ragbock, Sort::Flotare, Sort::Stenbagge] {
             let mut sim = herd(sort, &[-Vec3::Z * 2.]);

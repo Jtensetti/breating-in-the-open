@@ -119,3 +119,15 @@ The first light pass was compared with the previous look on the prebuilt client 
 - Measure memory, a long ride, Windows and Linux.
 - Planar reflections and light in the steam of The Bellfoundry remain [untested proposals](SENARE.md).
 - No player has tested this pass. The concept images were a visual reference and are not evidence of how the game looks.
+
+## Ground that shows what happened to it
+
+Water, frost and fire leave a mark on the ground. The marks used to be hard two-metre squares, and on paved squares they lay hidden under the stones. They now sit on top of laid stone, run together with neighbours of their own kind and break up along every other side. Frost on land has a ragged rim. Ice on water stays a square slab, because its edge is what a traveller stands on.
+
+Paved ground is a rule in `streets::paved`, and the sides of a patch travel in one colour channel, see `surface::sides` and `skuggor/falt.gdshaderinc`.
+
+The dark smoke around choking creatures was thick enough to hide a leader. It is thinner and lighter now.
+
+Three pilots play this in the client by ordinary input. `nature` wets, freezes, thaws, burns and steams ten kinds of ground around the home villages. `mounts` wins and rides three animals. `river` finds a spring and follows its water to the sea.
+
+A whistle used to add one more animal each time. An owner now has one mount in the world.

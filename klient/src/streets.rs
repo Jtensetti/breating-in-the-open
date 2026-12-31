@@ -23,6 +23,23 @@ pub fn tile_layers((under, _, _): Nyckel) -> &'static [Layer] {
         &[Layer::Reach, Layer::Drift]
     }
 }
+/// Ground that carries laid stone, up to 8 cm above the bed. Water, ice and
+/// soot have to be drawn on top of it.
+pub fn paved(q: Vec2) -> bool {
+    (0..4).any(|i| karna::varld::by(i).distance_squared(q) < 25. * 25.)
+        || karna::varld::LA.distance_squared(q) < 36. * 36.
+        || towns::all()
+            .iter()
+            .filter(|t| t.layer == Layer::Reach && t.centre.distance_squared(q) < 500. * 500.)
+            .any(|t| {
+                t.lanes.iter().any(|&(a, c, w)| {
+                    let (a, d) = (vec2(a.x, a.z), vec2(c.x - a.x, c.z - a.z));
+                    let t = ((q - a).dot(d) / d.length_squared().max(0.01)).clamp(0., 1.);
+                    (a + d * t).distance_squared(q) < (w + 1.).powi(2)
+                })
+            })
+        || squares::laid(q)
+}
 fn owns(x: i32, z: i32, p: Vec3) -> bool {
     (p.x / BIT).floor() as i32 == x && (p.z / BIT).floor() as i32 == z
 }

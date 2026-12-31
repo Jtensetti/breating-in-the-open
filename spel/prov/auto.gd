@@ -5,7 +5,11 @@ var val := {}
 var resprov := false
 var flygbild := false
 var hort := {}   # nycklar servern sagt sedan sist
+# Blows seen since the start, by karna::kemi::Handelse.
+const REACTIONS := ["ignited", "thawed", "steamed", "wetted", "doused", "frozen", "slowed", "chilled", "chained", "shocked", "pushed", "fanned", "brittle", "guard broken", "shattered", "plain"]
+var reactions := {}
 func handelse(h: Dictionary) -> void:
+	if h.typ == "traff": reactions[REACTIONS[h.vad]] = reactions.get(REACTIONS[h.vad], 0) + 1
 	if h.typ == "sag": hort[h.nyckel] = true
 	elif h.typ == "tal" and resprov:
 		hort[h.nyckel] = true
@@ -28,6 +32,9 @@ func _ready() -> void:
 		"wool": wool.call_deferred()
 		"lek": lek.call_deferred()
 		"norr": norr.call_deferred()
+		"mounts": load("res://prov/mounts.gd").run.call_deferred(self)
+		"river": load("res://prov/river.gd").run.call_deferred(self)
+		"nature": load("res://prov/nature.gd").run.call_deferred(self)
 		"titta": titta.call_deferred()
 		"klient": klientprov.call_deferred()
 		"aterbesok": aterbesok.call_deferred()
@@ -1408,12 +1415,15 @@ func resa() -> void:
 	print("JOURNEY %s: %d of %d checks" % ["DONE" if antal_fel == 0 else "FAILED", antal_krav - antal_fel, antal_krav])
 	spel.avsluta(0 if antal_fel == 0 else 1)
 
+func _tally() -> void:
+	print("REACTIONS ", reactions)
+	print("VOICES ", Ljud.spelade)
 func genomspelning() -> void:
 	start_ms = Time.get_ticks_msec()
 	tempo = float(val.get("tempo", "4"))
-	seed(1)
 	spel.extra_server = ["--tempo", str(tempo)]
 	await borja("Vandrare")
+	seed(1)   # after the world has drawn its port, or two pilots would share one
 	await vanta(2); await bild("himlen")
 	# Gå fram till kanten och välj folk.
 	await spela_mot("ga", Vector3(108, 330, 271), func(): return spel.mer.get("valt", false), 60)
@@ -1425,7 +1435,7 @@ func genomspelning() -> void:
 	for i in 4 if val.has("halls") else 1:
 		await ga_till(hojd.call(spel.tabeller.dungeons[i]), spel.tabeller.mallar[i].namn[0], 4.5); await rensa(i)
 	if val.has("halls"):
-		print("HALLS COMPLETE · falls %d" % falls); spel.avsluta(0); return
+		_tally(); print("HALLS COMPLETE · falls %d" % falls); spel.avsluta(0); return
 	for k in [0, 1, 2, 3] if not val.has("snabb") else [0]:
 		var m: Vector2 = spel.tabeller.regioner[k].mitt
 		await ga_till(hojd.call(m - m.normalized() * 9.0), "Breath Pillar in " + spel.tabeller.regioner[k].namn[0], 4.5)
@@ -1453,6 +1463,7 @@ func genomspelning() -> void:
 	if not spel.varldmer.utandning: await fel("the world did not exhale")
 	await bild("utandning")
 	logg("THE FIRST BREATH IS FREE. Sighs %d, hearts %d. Network limited to 127.0.0.1" % [spel.mer.suckar.size(), int(spel.forut.maxhp / 20)])
+	_tally()
 	print("PLAYTHROUGH COMPLETE")
 	spel.avsluta(0)
 

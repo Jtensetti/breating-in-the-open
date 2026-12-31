@@ -143,6 +143,15 @@ pub fn tread(o: &Omgivning, at: Vec3) -> (&'static str, Disturbance) {
 // Reversing it makes the overlay disappear into saddles and float over rills.
 pub const FACE: [usize; 6] = [0, 1, 3, 2, 3, 1];
 
+pub const UV: [[f32; 2]; 4] = [[0., 0.], [1., 0.], [1., 1.], [0., 1.]];
+
+/// Four sides as one 8-bit colour channel, always above the 0.5 that marks a
+/// field in the shaders. North, east, south, west. See skuggor/falt.gdshaderinc.
+pub fn sides(same: [bool; 4]) -> f32 {
+    let n = (0..4).fold(0, |n, i| n | u8::from(same[i]) << i);
+    (140. + 7. * f32::from(n)) / 255.
+}
+
 pub fn top(bed: f32, water: f32, ice: bool) -> f32 {
     if ice && water > bed {
         water + 0.12
@@ -212,6 +221,16 @@ impl Cover {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn every_set_of_sides_survives_an_eight_bit_channel() {
+        for n in 0..16u8 {
+            let c = sides([0, 1, 2, 3].map(|i| n >> i & 1 == 1));
+            assert!(c > 0.5 && c <= 1.);
+            let stored = (c * 255.) as u8 as f32 / 255.;
+            assert_eq!(((stored * 255. - 140.) / 7.).round() as u8, n);
+        }
+    }
     use karna::{
         instans::Rum,
         kemi::Falt,
