@@ -379,7 +379,7 @@ func _process(dt: float) -> void:
 			varld.mark_mat.set_shader_parameter("rain_mask", rain_mask)
 			varld.mark_mat.set_shader_parameter("rain_frame", varld.rain_frame())
 	varld.mark_mat.set_shader_parameter("surface_film", varld.ground_film() if inne else Vector3.ZERO)
-	gard.visible = p.y > -1000.0 and forut.get("mall", -1)<0
+	gard.visible = p.y > -1000.0 and varld.hall() < 0
 	fyrar.visible = gard.visible
 	fyrar.steg(self,p)
 	worksites.visible = gard.visible
@@ -603,13 +603,26 @@ func _day_fraction(tid: float) -> float:
 func _blanda(w: Vector4, a: Color, b: Color, c: Color, d: Color) -> Color:
 	return a * w.x + b * w.y + c * w.z + d * w.w
 
+# sun, its strength, fill, its strength, horizon, zenith, haze, daylight
+const HALLS := [
+	["fff0d8", 0.80, "c4c4d4", 0.50, "f2c79a", "4f92d4", 0.003, 1.0],
+	["fff6e4", 0.80, "c4ccd8", 0.52, "c4e4ee", "4a97d6", 0.003, 1.0],
+	["d8cce0", 0.56, "b4a8b4", 0.80, "4a3c62", "1c1a38", 0.006, 0.0],
+	["e0dcb8", 0.62, "a8b8ac", 0.84, "8a9f96", "4a6060", 0.014, 0.75],
+	["ffd9b0", 0.78, "a898a8", 0.62, "d88a5c", "4a3448", 0.004, 0.7],
+	["fff6e0", 0.80, "c0d0d8", 0.52, "bce4ec", "3f93cc", 0.003, 1.0],
+	["f0f4ff", 0.56, "bcc8e0", 0.50, "c8d8ee", "6488c0", 0.005, 1.0],
+	["ffe8c4", 0.80, "a8a0c8", 0.55, "e8b0a0", "4c4684", 0.003, 0.85],
+	["a8d4e0", 0.60, "8c94bc", 0.86, "2c3c54", "181c38", 0.004, 0.3],
+]
+
 func _ljussatt(dt: float) -> void:
 	var tid := varld.tid()
 	var kl := _day_fraction(tid)   # 0 = midnatt, 0.5 = mitt på dagen
 	var j := forut
 	var p: Vector3 = varld.pos() if inne else (kam.position if fast_kamera.size() == 2 else Vector3(112, 333, 318))
 	var under: bool = p.y < -300.0 and j.get("mall", -1) < 0
-	var mall: int = j.get("mall", -1) if inne else -1
+	var mall: int = varld.hall()
 	var h := sin((kl - 0.25) * TAU)
 	var dag := smoothstep(-0.12, 0.25, h)
 	var gryn := exp(-pow(h / 0.48, 2.0)) * smoothstep(-0.25, 0.0, h)
@@ -670,9 +683,11 @@ func _ljussatt(dt: float) -> void:
 	if under:
 		amb = Color(0.42, 0.72, 0.82); ae = 1.15; ens = 0.3; sf = Color(0.4, 0.85, 0.95); kant = Color(0.04, 0.12, 0.15); topp = Color(0.02, 0.035, 0.08); dis = 0.0075; sd = Vector3(0.2, 1, 0.3).normalized()
 	elif mall >= 0:
-		var fm: Color = [Color(0.95, 0.8, 0.6), Color(0.7, 0.85, 0.65), Color(0.5, 0.52, 0.85), Color(0.35, 0.5, 0.42), Color(1.0, 0.62, 0.42), Color(0.55, 0.9, 0.95), Color(0.75, 0.88, 1.0), Color(0.82, 0.65, 1.0), Color(0.5, 0.75, 0.85)][mall]
-		amb = fm.lerp(Color.WHITE, 0.25); ae = [0.55, 0.55, 0.3, 0.1, 0.5, 0.5, 0.42, 0.45, 0.42][mall]; ens = [1.0, 0.85, 0.22, 0.04, 0.75, 0.75, 0.6, 0.65, 0.5][mall]
-		sf = fm.lerp(Color(1, 0.95, 0.85), 0.5); kant = fm * 0.42; kant.a = 1.0; topp = fm * 0.2; topp.a = 1.0; dis = [0.006, 0.007, 0.012, 0.02, 0.006, 0.006, 0.006, 0.006, 0.004][mall]; sd = Vector3(0.45, 0.85, -0.3).normalized()
+		# The nine halls. Light, fill, air at the horizon and overhead, from the plates.
+		var hall: Array = HALLS[mall]
+		sf = Color(hall[0]); ens = hall[1]; amb = Color(hall[2]); ae = hall[3]
+		kant = Color(hall[4]); topp = Color(hall[5]); dis = hall[6]; dag = hall[7]; moln = 0.6
+		sd = Vector3(0.45, 0.85, -0.3).normalized()
 	var k := 1.0 - exp(-dt * 1.6)
 	if skarm_ljus > 0.99: k = 1.0; skarm_ljus = 0.0
 	sol.light_color = sol.light_color.lerp(sf, k)
@@ -693,7 +708,7 @@ func _ljussatt(dt: float) -> void:
 	himmel.set_shader_parameter("hojd", kam.position.y)
 	himmel.set_shader_parameter("topp", topp); himmel.set_shader_parameter("kant", kant); himmel.set_shader_parameter("solf", sf)
 	himmel.set_shader_parameter("soldir", Vector3(cos(v) * 0.85, sin(v), 0.42)); himmel.set_shader_parameter("natt", 1.0 - dag); himmel.set_shader_parameter("moln", moln)
-	himmel.set_shader_parameter("under", 1.0 if under or mall >= 0 else 0.0); himmel.set_shader_parameter("t", fposmod(tid, 20000.0))
+	himmel.set_shader_parameter("under", 1.0 if under or mall == 8 else 0.0); himmel.set_shader_parameter("t", fposmod(tid, 20000.0))
 	varld.vatten_mat.set_shader_parameter("himmel", kant)
 	var air := miljo.fog_light_color.srgb_to_linear()
 	RenderingServer.global_shader_parameter_set("horisont", Vector4(air.r, air.g, air.b, miljo.fog_density))

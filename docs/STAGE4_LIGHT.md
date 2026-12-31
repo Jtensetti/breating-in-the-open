@@ -42,6 +42,12 @@ These are screenshots from the running client. The review tool stood the great c
 
 **What the crowd cannot do.** Wildlife and townsfolk are drawn by the client. They have no dialogue, collision, drops or saved state, and nobody follows them home. The great creatures share one body in four materials and use the attacks of the existing raid bosses.
 
+## Inside the nine halls
+
+Each dungeon and raid hall has its own stone, light and fittings, built in `klient/src/halls.rs` with its sky in `spel/skript/huvud.gd`. The dressing never collides and a test keeps it out of every doorway and walkway. The four dungeons carry the most detail. The raid arenas stay plainer so their warnings can be read.
+
+The five great creatures gather and strike in eleven different ways, each with its own voice. Four of them still share one body. A friend who steps in front of the lens disappears until the view is clear.
+
 ## Where it lives
 
 - [atmosphere.gd](../spel/skript/atmosphere.gd) turns the hour, weather and region into fill light, cloud shade, glow, colour grade, dust, sun shafts and window light. [huvud.gd](../spel/skript/huvud.gd) still decides the hour and the weather.
@@ -107,8 +113,7 @@ The first light pass was compared with the previous look on the prebuilt client 
 - Run `tools/verify.sh` on Linux from a clean clone.
 - Bring the medium setting to 60 frames a second. Start with the cost of the shadowed sun.
 - Fix the two failing scenes together with the town map.
-- Give each great creature its own body and attacks.
-- Turn townsfolk into persistent people with a home, work and a day that can be followed.
+- Give each great creature its own body.
 - Wildlife in The Underfold, swimmers and rain have not been reviewed in pictures. Sails, kites and court glass keep their own lighting.
 - Check fights and warnings against the new light, particularly at night and into low sun.
 - Measure memory, a long ride, Windows and Linux.

@@ -1,6 +1,7 @@
 //! Kopplingen till Godot: tar emot inmatning, kör samma regler som servern och ritar världen.
 mod ljud;
 mod gait;
+mod halls;
 mod surface;
 mod soundings;
 mod foreshore;
@@ -195,7 +196,8 @@ impl Varldsvy {
                 let f = farg(FOLKFARG[0]);
                 self.grupp(key).lagg(at, yaw, 1., [f[0], f[1], f[2], 0.4], [0.; 4]);
             }
-            for g in self.grupper.values_mut() { g.skicka(); }
+            // A hall on show keeps the figures gallerirum placed in it.
+            if self.rumsmall < 0 { for g in self.grupper.values_mut() { g.skicka(); } }
             self.partikelsteg(dt);
             return
         };
@@ -217,7 +219,7 @@ impl Varldsvy {
         self.landskap(if s.har { p } else { g3(kamera) }, i_rum, &s.borta);
         self.skyline(g3(kamera), i_rum);
         self.rum(&s);
-        self.figurer(&s, dt);
+        self.figurer(&s, dt, g3(kamera));
         self.falten(&s);
         self.omgivning(&s, p, g3(kamera), dt);
         self.partikelsteg(dt);
@@ -564,13 +566,15 @@ impl Varldsvy {
     #[func] fn gallerirum(&mut self, mall: i32) {
         if self.s.is_some() { return; }
         self.rensa_rum();
-        if matches!(mall, 0 | 4) {
+        if (0..MALLAR.len() as i32).contains(&mall) {
             let i = karna::instans::Instans::ny(mall as usize);
             self.rumsgolv(&i, 0.);
-            self.visa_grepp(&i);
+            if matches!(mall, 0 | 4) { self.visa_grepp(&i); }
         }
         for g in self.grupper.values_mut() { g.skicka(); }
     }
+    /// The hall the client has built, or -1 under open sky.
+    #[func] fn hall(&self) -> i32 { self.rumsmall }
     #[func] fn region_vid(&self, p: Vector3) -> i32 { if p.y > 125.0 || ar_under(p.y) { return -1; } region_vid(vec2(p.x, p.z)).map_or(-1, |r| r as i32) }
     /// Frost, dry salt, soot and damp at a place in the outer world, 0 to 1.
     /// The same field that lays the ground decides the air above it.
@@ -901,7 +905,7 @@ impl Varldsvy {
         if self.rumsmall != i.mall as i32 {
             self.rensa_rum(); self.rumsmall = i.mall as i32;
             let mut rot = Node3D::new_alloc(); let mall = i.mall;
-            let (vagg, topp, golv) = [(0x9a8a72, 0xb8a684, 0xb5a383), (0x7d8a72, 0x97a884, 0x9a9c86), (0x54506a, 0x6d6788, 0x68637c), (0x44504a, 0x586a58, 0x5a5f54), (0x4a3a38, 0x63504a, 0x57484a), (0x4f7f86, 0x74a8a6, 0x9fb8ae), (0x6d88a6, 0x9fb8cf, 0x7f95aa), (0x6d5a8a, 0x9478b4, 0x8a7ba0), (0x3a3852, 0x4f4c70, 0x47445f)][mall];
+            let (vagg, topp, golv) = halls::STONE[mall];
             let mut b = bygg::B::ny(); b.ton = 0.07; let (mut vp, mut vf) = (vec![], vec![]); let (mut gp, mut gn, mut gf) = (vec![], vec![], vec![]);
             for j in 0..i.h { for k in 0..i.w {
                 let c = i.ruta(k, j); let (x, z) = (k as f32 * T, j as f32 * T); let m = vec3(x + T / 2.0, 0.0, z + T / 2.0);
@@ -916,14 +920,15 @@ impl Varldsvy {
                 // Bara väggar som gränsar till golv byggs
                 if h > 0.0 && (-1..=1).any(|a| (-1..=1).any(|d| i.ruta(k + a, j + d) != b'#')) {
                     let u = hash(k * 31 + mall as i32, j * 17);
-                    if c == b'#' { let hh = 8.4 + u * 2.4; b.f(vagg).tapp(vec3(m.x, -3.2, m.z), (T / 2.0, T / 2.0), (T / 2.0, T / 2.0), 3.2 + hh * 0.55); b.tapp(vec3(m.x, hh * 0.55, m.z), (T / 2.0, T / 2.0), (T / 2.0 - 0.12, T / 2.0 - 0.12), hh * 0.45); b.f(topp).tapp(vec3(m.x, hh, m.z), (T / 2.0 + 0.06, T / 2.0 + 0.06), (T / 2.0 - 0.1, T / 2.0 - 0.1), 0.35 + u * 0.3);
-                        for (dx, dz) in [(1, 0), (-1, 0), (0, 1), (0, -1)] { let fri = i.ruta(k + dx, j + dz) != b'#'; if !fri { continue; } let e = m + vec3(dx as f32, 0.0, dz as f32) * (T / 2.0 + 0.02); let (hx, hz) = if dx != 0 { (0.1, T / 2.0) } else { (T / 2.0, 0.1) }; b.f(topp).lada(e + Vec3::Y * 0.75, hx, 0.25, hz).lada(e + Vec3::Y * 4.4, hx * 0.8, 0.12, hz); if hash(k * 7 + dx, j * 11 + dz) < 0.16 { b.f(0x7fe8d8).mask(bygg::GLOD); let (a, d) = if dx != 0 { (0.04, 0.4) } else { (0.4, 0.04) }; b.lada(e + Vec3::Y * 2.9, a * 1.6, 0.05, d * 1.6).lada(e + Vec3::Y * 2.9, a.min(0.05) + if dx == 0 { 0.03 } else { 0.0 }, 0.6, d.min(0.05) + if dx != 0 { 0.03 } else { 0.0 }); } if matches!(mall, 1 | 3) && hash(k * 3 + dx, j * 5 + dz) < 0.4 { b.f(0x5f8a4c).mask(bygg::BLAD); for v in 0..4 { let t = (v as f32 - 1.5) * 0.6; let l = 2.0 + hash(k + v, j) * 4.0; b.klot(e + vec3(if dx == 0 { t } else { 0.0 }, 9.0 - l, if dx != 0 { t } else { 0.0 }), vec3(0.3, l * 0.5, 0.3), 0, 0.15); } } }
+                    if c == b'#' { let hh = halls::height(mall, u); b.f(vagg).tapp(vec3(m.x, -3.2, m.z), (T / 2.0, T / 2.0), (T / 2.0, T / 2.0), 3.2 + hh * 0.55); b.tapp(vec3(m.x, hh * 0.55, m.z), (T / 2.0, T / 2.0), (T / 2.0 - 0.12, T / 2.0 - 0.12), hh * 0.45); b.f(topp).tapp(vec3(m.x, hh, m.z), (T / 2.0 + 0.06, T / 2.0 + 0.06), (T / 2.0 - 0.1, T / 2.0 - 0.1), 0.35 + u * 0.3);
+                        for (dx, dz) in [(1, 0), (-1, 0), (0, 1), (0, -1)] { let fri = i.ruta(k + dx, j + dz) != b'#'; if !fri { continue; } let e = m + vec3(dx as f32, 0.0, dz as f32) * (T / 2.0 + 0.02); let (hx, hz) = if dx != 0 { (0.1, T / 2.0) } else { (T / 2.0, 0.1) }; b.f(topp).lada(e + Vec3::Y * 0.75, hx, 0.25, hz).lada(e + Vec3::Y * 4.4, hx * 0.8, 0.12, hz); }
                     } else { b.f(topp).tapp(vec3(m.x, 0.4, m.z), (T / 2.0, T / 2.0), (T / 2.0 - 0.08, T / 2.0 - 0.08), h - 0.25).f(vagg).tapp(vec3(m.x, 0.15 + h, m.z), (T / 2.0 + 0.03, T / 2.0 + 0.03), (T / 2.0 - 0.02, T / 2.0 - 0.02), 0.35); }
                 }
                 if matches!(c, b'A' | b'B') { let mut v = bygg::B::ny(); v.f(topp).tapp(vec3(0.0, -6.0, 0.0), (T / 2.0 - 0.02, T / 2.0 - 0.02), (T / 2.0 - 0.02, T / 2.0 - 0.02), 6.0); v.f(0x7fe8d8).mask(bygg::GLOD); for r in 0..4 { v.med(bygg::M4::ry(r as f32 * 1.5708), |b| { b.lada(vec3(0.0, -0.8, T / 2.0), T / 2.0 - 0.3, 0.06, 0.03); }); }
                     let mut g = Grupp::ny(&mut rot, &rita::nat(&v.nat), self.figur_mat.as_ref().unwrap(), true); g.lagg(Vec3::ZERO, 0.0, 1.0, [1.0, 1.0, 1.0, 0.3], [0.0, 0.0, 200.0, 0.0]); g.skicka(); let mut n = g.nod.clone().upcast::<Node3D>(); n.set_position(v3(m)); self.vaggar.push((n, k, j, 0.0)); }
             } }
             smedja::inred(&mut b, i);
+            halls::dress(&mut b, i);
             for (el, p) in i.kallor() { let o = if el == El::Eld { Objekt::Lager } else { Objekt::Askvaxt }; let n = modeller::objekt(o, 1); for q in 0..n.p.len() { b.nat.p.push(n.p[q] * 0.85 + p); b.nat.n.push(n.n[q]); b.nat.f.push(n.f[q]); b.nat.uv.push(n.uv[q]); b.nat.led.push(n.led[q]); } }
             let mut g = Grupp::ny(&mut rot, &rita::nat(&b.nat), self.figur_mat.as_ref().unwrap(), true); g.lagg(Vec3::ZERO, 0.0, 1.0, [1.0, 1.0, 1.0, 0.3], [0.0, 0.0, 200.0, 0.0]); g.skicka();
             let mut m = MeshInstance3D::new_alloc(); m.set_mesh(&rita::yta(&gp, Some(&gn), &gf, None)); m.set_material_override(self.mark_mat.as_ref().unwrap()); rot.add_child(&m);
@@ -1038,7 +1043,7 @@ impl Varldsvy {
         self.herds.step(&world, t, eye, me, dt, self.kvalitet, self.reduced_motion, &mut shown);
         for w in shown { self.grupp(w.key).lagg(w.pos, w.yaw, w.size, w.tint, w.pose); }
     }
-    fn figurer(&mut self, s: &Session, dt: f32) {
+    fn figurer(&mut self, s: &Session, dt: f32, eye: Vec3) {
         if matches!(s.rum, Rum::Varld) { let p = self.min_pos(); self.wildlife(s.tid(), p, Some(p), dt); }
         if let Some(m) = s.mote.as_ref() { self.motet(m, dt); }
         let mitt = self.min_pos(); let mut n = 0;
@@ -1057,12 +1062,14 @@ impl Varldsvy {
         self.visade.retain(|i, _| *i == s.id || s.andra.contains_key(i));
         let ids: Vec<u64> = s.andra.keys().copied().collect();
         let mut varn: Vec<(Form, Vec3, f32, f32)> = vec![];
-        let mut raid = Vec::new();
+        let mut raid = Vec::new(); let mut calls: Vec<(&str, Vec3)> = vec![];
         for id in ids {
             let g = &s.andra[&id]; let so = g.ser.sort; let mal = g.r.pos + g.fart.clamp_length_max(if g.r.lage() == Lage::Glid { 54. } else { 26. }) * nu_ms(g);
             let v = self.visade.entry(id).or_insert(Visad { pos: g.r.pos, yaw: g.r.yaw, fas: (id % 628) as f32 / 100.0, gang: 0.0, traffad: -1.0, stor: g.ser.sort.boss(), arbete: 0., bruk: false, redskap: 0, slag: 0.0, sista_attack: None, dold: false, wardrobe: None });
             let forra = v.pos;
             if v.pos.distance(mal) > 7.0 { v.pos = mal; } else { v.pos += (mal - v.pos) * (1.0 - (-dt * 14.0).exp()); }
+            // Friends step out of the picture when the camera ends up inside them. Foes never do.
+            v.dold = matches!(so, Sort::Spelare | Sort::Foljare | Sort::Vakt | Sort::Folk) && !g.ser.fientlig && gait::fills_view(eye, v.pos, so.def().h, v.dold);
             // A nearby resident turns towards the traveller. This only changes the local pose.
             let toward = mitt - v.pos;
             let face = if so == Sort::Ledare && toward.length_squared() < 3.2 * 3.2 {
@@ -1082,7 +1089,8 @@ impl Varldsvy {
             if orrek { pose = 10.; }
             let boss_kna = so == Sort::Urandan && g.r.flaggor & flagga::STEL != 0; if boss_kna { pose = 9.0; fl -= 16.0; }
             let mut hand = 0.0; let mut prog = 0.0;
-            let mut raid_attack = None;
+            let mut raid_attack = None; let mut body = -1.;
+            let leader = so.boss().then(|| so as usize - Sort::Slaggfadern as usize);
             if let Some((a, kvar)) = g.r.attack() {
                 if so == Sort::Spelare || so == Sort::Foljare || so.def().attacker.is_empty() {
                     hand = 1.0 + (a % 3) as f32;
@@ -1091,6 +1099,10 @@ impl Varldsvy {
                 } else if let Some(at) = so.def().attacker.get(a) {
                     hand = 4.0;
                     prog = 1.0 - (kvar / at.sikta).clamp(0.0, 1.0);
+                    if let Some(b) = leader && !orrek && !boss_kna && g.r.hp > 0. {
+                        if v.sista_attack != Some(a) { calls.push((ljud::LEADERS[b], g.r.pos + Vec3::Y * so.def().h * 0.7)); }
+                        hand = (12 + b * 3 + a) as f32; v.slag = 1.;
+                    }
                     if g.ser.fientlig || matches!(so.def().lag, Lag::Vild) {
                         if so.boss() {
                             if !orrek && !boss_kna && g.r.hp > 0. { raid_attack = Some(at.form); }
@@ -1100,13 +1112,16 @@ impl Varldsvy {
                     }
                 }
                 v.sista_attack = Some(a);
+            } else if let (Some(b), Some(a), true) = (leader, v.sista_attack, v.slag > 0. && g.r.hp > 0. && !orrek && !boss_kna) {
+                // Half a second to draw the weapon arm back after the blow.
+                v.slag -= dt * 2.; hand = (12 + b * 3 + a) as f32; body = 1. - 0.2 * v.slag.max(0.);
             } else { v.sista_attack = None; }
             if g.r.flaggor & bitar::PARERAR != 0 { hand = 5.0; } else if g.r.flaggor & bitar::ATER != 0 { hand = 6.0; } else if v.arbete > 0.0 { hand = if v.bruk { 8.0 } else { 7.0 }; prog = 1.0 - v.arbete / verktyg::TID; }
             let verktyg = if matches!(hand as i32, 7 | 8) { v.redskap } else { g.r.verktyg() };
             // Mängder hålls privata. Visa innehåll för andra enbart när de fyller redskapet.
             let val = matches!(so, Sort::Spelare | Sort::Foljare).then_some((verktyg, hand == 7.));
             if g.ser.rider.is_some() { pose = 8.0; }
-            let (p, yaw, fas, gang, dold) = (v.pos, v.yaw, v.fas, v.gang, v.dold); let egen = pose + prog.clamp(0.0, 0.97); let fl = fl + 64.0 * hand; let hp = g.r.hp;
+            let (p, yaw, fas, gang, dold) = (v.pos, v.yaw, v.fas, v.gang, v.dold); let egen = pose + if hand < 12. { prog } else if body < 0. { prog * 0.8 } else { body }.clamp(0.0, 0.97); let fl = fl + 64.0 * hand; let hp = g.r.hp;
             let folk = match g.ser.lag { Lag::Folk(f) => f as usize, _ => 4 };
             // Sample a neutral road crew's district once, never mid-stride.
             let wardrobe = (so == Sort::Folk).then(|| *v.wardrobe.get_or_insert_with(|| kit::bybo(id, folk, g.r.pos)));
@@ -1142,6 +1157,7 @@ impl Varldsvy {
             // Det som brinner, fryser och kväver syns i luften omkring
             if p.distance(mitt) < 60.0 { let h = so.def().h; if g.r.flaggor & flagga::BRAND != 0 { self.moln.eld(p + Vec3::Y * h * 0.4, so.def().r * 0.8); } if g.r.flaggor & flagga::BLOT != 0 && self.moln.s.f() < dt * 6.0 { self.moln.small(p + Vec3::Y * h * 0.5, 0x6fcaf0, 1, 1.0, 4.0, 0.07); } if matches!(so.def().lag, Lag::Kvav) && !so.boss() && self.moln.s.f() < dt * 3.0 { self.moln.kvav(p); } if so == Sort::Fro && self.moln.s.f() < dt * 8.0 { self.moln.stoft(p + Vec3::Y, 0xc8fff0, 0.7); } }
         }
+        for (name, p) in calls { self.ljud(name, p); }
         // Jag själv
         if s.har {
             let j = self.jag; let p = mitt; let v = vec2(j.kropp.vel.x, j.kropp.vel.z).length(); let lage = j.kropp.lage;
@@ -1289,7 +1305,8 @@ impl Varldsvy {
         let mut eldar: Vec<(Vec3, f32)> = vec![]; let mut vind = vec![];
         let a = karna::varld::andning(s.tid());
         match &s.rum {
-            Rum::Instans(i) => for (el, q) in i.kallor() { if el == El::Eld { eldar.push((q, 0.4)); } else { ljus.push((q.distance(p), q + Vec3::Y * 1.6, 0xb08aff, 7.0)); } },
+            Rum::Instans(i) => { for (el, q) in i.kallor() { if el == El::Eld { eldar.push((q, 0.4)); } else { ljus.push((q.distance(p), q + Vec3::Y * 1.6, 0xb08aff, 7.0)); } }
+                for q in halls::lamps(i) { ljus.push((q.distance(p) + 2., q, 0xffc070, 9.0)); } }
             Rum::Varld => self.varld.objekt_nara(p, 70.0, |x| { let d = x.pos.distance(p); match x.sort {
                 Objekt::Lager => {
                     eldar.push((x.pos, 0.4 * x.s));

@@ -14,7 +14,7 @@ float formen() {
 	int f = int(form + 0.5); vec2 p = uv; float r = length(p);
 	if (f == 0) { return pow(max(1.0 - r, 0.0), 1.5); }
 	if (f == 1) { p.y += 0.25; p.x *= 1.0 + max(p.y, -0.3) * 1.3; return smoothstep(0.75, 0.35, length(p)); }
-	if (f == 2) { return smoothstep(1.0, 0.1, r + 0.16 * sin(atan(p.y, p.x) * 5.0 + ald * 3.0)) * 0.9; }
+	if (f == 2) { return smoothstep(1.0, 0.1, r * 1.16 + 0.16 * sin(atan(p.y, p.x) * 5.0 + ald * 3.0)) * 0.9; }
 	if (f == 3) { float a = atan(p.y, p.x) + ald * 2.0; float g = abs(cos(a * 3.0)); return smoothstep(0.9, 0.7, r) * smoothstep(0.8, 0.97, g) + smoothstep(0.35, 0.2, r); }
 	if (f == 4) { p.y -= 0.1; p.x *= 1.0 + max(p.y, 0.0) * 2.0; return smoothstep(0.72, 0.5, length(p)); }
 	if (f == 5) { float z = abs(p.x - 0.3 * sign(fract(p.y * 1.4 + 0.3) - 0.5) * (1.0 - abs(p.y))); return smoothstep(0.22, 0.04, z) * smoothstep(1.0, 0.8, abs(p.y)); }

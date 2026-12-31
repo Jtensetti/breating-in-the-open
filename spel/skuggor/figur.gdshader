@@ -45,6 +45,34 @@ void hoof_stride(inout vec3 p, inout vec3 n, int leg, vec3 hip, float knee,
 	p.y -= weight * hip.y * (1.0 - cos(angle)) * smoothstep(0.48,0.90,stance);
 }
 
+// The five raid leaders. One row per attack, three to a leader, in the order of
+// karna::data. Arms are right swing, right spread, left swing, left spread.
+// The body is lean, twist, lift and the raised right leg.
+const vec4 GATHER_ARMS[15] = {
+	vec4(2.9, 0.15, 2.9, 0.15), vec4(1.5, 1.2, 0.9, 0.2), vec4(0.0),
+	vec4(2.4, 0.9, 0.3, 0.8), vec4(0.2, 1.9, 0.2, 1.9), vec4(0.0),
+	vec4(-0.9, 0.5, -0.9, 0.5), vec4(0.6, 1.2, 0.6, 1.2), vec4(0.0),
+	vec4(0.8, 0.3, 2.9, 0.2), vec4(1.4, -0.7, 1.4, 1.3), vec4(0.0),
+	vec4(1.9, 0.7, 1.9, 0.7), vec4(2.6, 0.8, 0.4, 0.3), vec4(0.1, 0.1, 0.5, 0.6) };
+const vec4 GATHER_BODY[15] = {
+	vec4(-0.35, 0.0, 0.0, 0.0), vec4(-0.1, -0.8, 0.0, 0.0), vec4(0.0),
+	vec4(-0.15, -0.5, 0.0, 0.0), vec4(-0.1, 0.0, 0.7, 0.0), vec4(0.0),
+	vec4(-0.45, 0.0, 0.0, 0.0), vec4(-0.1, 0.2, 0.0, 1.2), vec4(0.0),
+	vec4(-0.2, 0.7, 0.0, 0.0), vec4(0.0, 0.9, 0.0, 0.0), vec4(0.0),
+	vec4(-0.3, 0.0, 0.0, 0.9), vec4(-0.2, -0.6, 0.0, 0.0), vec4(0.7, -0.2, 0.0, 0.0) };
+const vec4 STRIKE_ARMS[15] = {
+	vec4(0.55, -0.15, 0.55, -0.15), vec4(1.3, -0.5, 0.6, 0.5), vec4(0.0),
+	vec4(1.55, 0.0, -0.5, 0.5), vec4(1.5, -0.4, 1.5, -0.4), vec4(0.0),
+	vec4(1.5, 0.25, 1.5, 0.25), vec4(0.1, 0.6, 0.1, 0.6), vec4(0.0),
+	vec4(-0.4, 0.4, 0.9, -0.1), vec4(1.3, 1.2, 1.3, -0.6), vec4(0.0),
+	vec4(0.4, 0.2, 0.4, 0.2), vec4(0.5, -0.6, 0.2, 0.6), vec4(2.2, 0.0, 0.3, 0.5) };
+const vec4 STRIKE_BODY[15] = {
+	vec4(0.8, 0.0, 0.0, 0.0), vec4(0.25, 1.0, 0.0, 0.0), vec4(0.0),
+	vec4(0.2, 0.5, 0.0, 0.0), vec4(0.4, 0.0, 0.0, 0.0), vec4(0.0),
+	vec4(0.5, 0.0, 0.0, 0.0), vec4(0.3, 0.0, 0.0, 0.0), vec4(0.0),
+	vec4(0.35, -0.5, 0.0, 0.0), vec4(0.1, -1.1, 0.0, 0.0), vec4(0.0),
+	vec4(0.55, 0.0, 0.0, 0.0), vec4(0.5, 0.8, 0.0, 0.0), vec4(-0.25, 0.2, 0.0, 0.0) };
+
 void fauna(inout vec3 p, inout vec3 n, int ben, vec3 led, float kna,
 		float fas, float amp, float pose, float t, float varsel) {
 	float fart = min(amp, 1.3);
@@ -207,6 +235,15 @@ void vertex() {
 			if (hand == 2) { sv = (0.9 * up - 1.65 * ner) * (1.0 - till); if (ben == 4) { a = 1.45; ut = mix(-0.7, 0.85, ner); k = mix(0.7, 0.05, ner); } }
 			if (hand == 3) { hv = (-0.25 * up + 0.75 * ner) * (1.0 - till); if (arm) { a = mix(mix(a, 3.0, up), 0.75, ner); k = mix(0.9, 0.0, ner); ut = -0.12; } }
 		} else if (hand == 4) { float u = smoothstep(0.0, 0.75, pr), d = smoothstep(0.88, 0.97, pr); if (arm) { a = mix(mix(a, 2.75, u), 0.5, d); k = mix(0.8, 0.1, d); } hv = -0.22 * u + 0.55 * d; if (ben >= 7 && ben <= 10) { a = 0.0; } }
+		else if (hand >= 12) {
+			// The blow lands at 0.8, when the server deals it. The rest is recovery.
+			int row = min(hand - 12, 14);
+			float u = smoothstep(0.0, 0.5, pr), d = smoothstep(0.7, 0.8, pr), back = 1.0 - smoothstep(0.84, 0.97, pr);
+			vec4 swing = mix(GATHER_ARMS[row], STRIKE_ARMS[row], d), body = mix(GATHER_BODY[row], STRIKE_BODY[row], d) * u * back;
+			hv = body.x; sv = body.y; sank += body.z;
+			if (arm) { a = mix(a, ben == 4 ? swing.x : swing.z, u * back); ut = mix(ut, ben == 4 ? swing.y : swing.w, u * back); k = mix(k, mix(0.8, 0.1, d), u * back); }
+			if (ben == 2) { a += body.w; k += body.w * 1.1; }
+		}
 		else if (hand == 5) { if (arm) { a = 1.35; k = 1.0; ut = -0.3; } sank -= 0.05; }
 		else if (hand == 6) { if (ben == 4) { a = 1.2 + sin(t * 7.0) * 0.12; k = 1.55; ut = -0.25; } }
 		// 11 = redo. 7 = fyller och 8 = använder. Rörelsen börjar först
@@ -299,7 +336,7 @@ void vertex() {
 			p.y += fri*(0.012+min(0.02,length(vind)*0.004))*sin(6.7*t+p.x*4.8)*rorelse;
 		}
 		if (ben == 15) { vridy(p, n, led, t * 1.5); p.y += sin(t * 2.0) * 0.14; }
-		if (ovre || original == 20 || original == 28 || (!ledad && ben == 0 && VERTEX.y > 0.8 && VERTEX.y < 2.0)) { vridy(p, n, vec3(0.0), -sv); }
+		if (ovre || (hand >= 12 && !uben) || original == 20 || original == 28 || (!ledad && ben == 0 && VERTEX.y > 0.8 && VERTEX.y < 2.0)) { vridy(p, n, vec3(0.0), -sv); }
 		vridx(p, n, vec3(0.0, 0.9, 0.0), -(lut + hv * 0.6) * ((uben && pose < 1.5) ? 0.0 : 1.0));
 		p.y += sank;
 		if (vrid != 0.0) { vridy(p, n, vec3(0.0), vrid); }

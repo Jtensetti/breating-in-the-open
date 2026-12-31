@@ -126,10 +126,27 @@ pub fn step(m: Mark, field: Option<karna::kemi::Falt>, rain: f32) -> (&'static s
     (sound, trail)
 }
 
+/// True while a body stands so close to the camera that it covers the play.
+/// Once hidden it stays so for another hand's breadth, so nobody flickers at the edge.
+pub fn fills_view(eye: Vec3, foot: Vec3, height: f32, hidden: bool) -> bool {
+    let nearest = foot.with_y(eye.y.clamp(foot.y, foot.y + height));
+    eye.distance(nearest) < if hidden { 1.35 } else { 1.1 }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
 
+    #[test]
+    fn only_a_body_against_the_lens_leaves_the_picture() {
+        let foot = Vec3::new(4., 1., 4.);
+        assert!(fills_view(foot + Vec3::new(0.6, 1.5, 0.), foot, 1.7, false));
+        assert!(!fills_view(foot + Vec3::new(1.2, 1.5, 0.), foot, 1.7, false));
+        assert!(fills_view(foot + Vec3::new(1.2, 1.5, 0.), foot, 1.7, true));
+        assert!(!fills_view(foot + Vec3::new(1.4, 1.5, 0.), foot, 1.7, true));
+        // Looking down from above someone's head is not the same as standing in them.
+        assert!(!fills_view(foot + Vec3::Y * 3., foot, 1.7, false));
+    }
     #[test]
     fn dry_beds_have_individual_steps_and_wet_beds_never_puff_dust() {
         use karna::kemi::{Falt, Mark::*};

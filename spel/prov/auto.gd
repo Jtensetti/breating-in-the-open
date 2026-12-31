@@ -1421,8 +1421,11 @@ func genomspelning() -> void:
 	var hojd := func(p: Vector2) -> Vector3: return Vector3(p.x, spel.varld.hojd(p.x, p.y), p.y)
 	var by: Vector2 = spel.tabeller.byar[0]
 	await _till_hembyn(hojd.call(by + Vector2(9, -8))); await bild("hemby")
-	var d: Vector2 = spel.tabeller.dungeons[0]
-	await ga_till(hojd.call(d), "The Bellfoundry", 4.5); await rensa(0)
+	# With halls=1 the pilot plays the four dungeons and goes home.
+	for i in 4 if val.has("halls") else 1:
+		await ga_till(hojd.call(spel.tabeller.dungeons[i]), spel.tabeller.mallar[i].namn[0], 4.5); await rensa(i)
+	if val.has("halls"):
+		print("HALLS COMPLETE · falls %d" % falls); spel.avsluta(0); return
 	for k in [0, 1, 2, 3] if not val.has("snabb") else [0]:
 		var m: Vector2 = spel.tabeller.regioner[k].mitt
 		await ga_till(hojd.call(m - m.normalized() * 9.0), "Breath Pillar in " + spel.tabeller.regioner[k].namn[0], 4.5)

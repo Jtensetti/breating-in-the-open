@@ -59,6 +59,16 @@ fn recept(namn: &str) -> Vec<Lager> {
             }
             v
         }
+        // A chain takes the weight, then the yoke groans.
+        "lead_iron" => vec![klang(0., 0.5, 0.34, 146.), klang(0.11, 0.45, 0.3, 131.), klang(0.21, 0.6, 0.32, 110.), ton(0.1, 0.35, 0.4, 0.5, 62., 48., 0.6, 0.9), brus(0.1, 0.3, 0.35, 0.4, 340., 150., 0.4)],
+        // A charge climbs the crown a step at a time.
+        "lead_spark" => vec![gnister(0., 0.7, 0.7, 260.), ton(0., 0.2, 0.18, 0.28, 220., 330., 0.2, 0.8), ton(0.22, 0.12, 0.16, 0.28, 330., 494., 0.2, 0.8), ton(0.42, 0.1, 0.24, 0.3, 494., 880., 0.2, 0.8)],
+        // Lake ice under load.
+        "lead_ice" => vec![ton(0., 0.004, 0.5, 0.6, 760., 92., 0.16, 0.1), ton(0.16, 0.004, 0.6, 0.45, 980., 120., 0.14, 0.1), klang(0.05, 0.9, 0.2, 1240.), brus(0., 0.25, 0.4, 0.35, 5200., 2400., 0.4)],
+        // Coals shift and the draught takes hold.
+        "lead_ember" => vec![brus(0., 0.4, 0.3, 0.9, 160., 620., 0.45), gnister(0.05, 0.6, 0.6, 85.), ton(0.05, 0.3, 0.3, 0.34, 98., 147., 0.4, 0.6)],
+        // Bedrock moves far below.
+        "lead_stone" => vec![ton(0., 0.5, 0.7, 0.9, 41., 33., 1., 0.5), ton(0.1, 0.45, 0.7, 0.4, 61.5, 49., 1., 0.4), brus(0., 0.4, 0.8, 0.7, 210., 90., 0.5), gnister(0.35, 0.6, 0.3, 40.)],
         "ring" => vec![ton(0.0, 0.003, 0.5, 1.0, 95.0, 30.0, 0.25, 0.3), brus(0.0, 0.01, 0.6, 0.8, 900.0, 120.0, 0.5)],
         "jag_faller" => vec![ton(0.0, 0.03, 0.8, 0.6, 330.0, 110.0, 0.9, 0.2), ton(0.0, 0.03, 0.9, 0.5, 392.0, 130.0, 0.9, 0.2), brus(0.0, 0.1, 0.7, 0.4, 900.0, 200.0, 0.6)],
         "dog" => vec![brus(0.0, 0.05, 0.45, 0.7, 300.0, 2600.0, 0.6), klang(0.18, 0.7, 0.16, 880.0), klang(0.26, 0.7, 0.13, 1318.0)],
@@ -98,7 +108,9 @@ fn recept(namn: &str) -> Vec<Lager> {
         _ => vec![],
     }
 }
-pub const NAMN: [&str; 50] = ["sprucken", "gjuten", "klang", "puff_luft", "puff_eld", "puff_vatten", "puff_kold", "puff_blixt", "skott", "strale", "kross", "frys", "blixt", "anga", "knuff", "dov", "traff", "tung", "bruten", "fall", "ring", "jag_faller", "dog", "fyll", "bruka", "svep", "landar", "vinge", "steg", "nej", "klick", "stort", "fynd", "suck", "bjuden", "tal", "hoof_set", "hoof_push",
+/// The five raid leaders, heard as they gather for a blow. Iron, sparks, ice, embers and stone.
+pub const LEADERS: [&str; 5] = ["lead_iron", "lead_spark", "lead_ice", "lead_ember", "lead_stone"];
+pub const NAMN: [&str; 55] = ["lead_iron", "lead_spark", "lead_ice", "lead_ember", "lead_stone", "sprucken", "gjuten", "klang", "puff_luft", "puff_eld", "puff_vatten", "puff_kold", "puff_blixt", "skott", "strale", "kross", "frys", "blixt", "anga", "knuff", "dov", "traff", "tung", "bruten", "fall", "ring", "jag_faller", "dog", "fyll", "bruka", "svep", "landar", "vinge", "steg", "nej", "klick", "stort", "fynd", "suck", "bjuden", "tal", "hoof_set", "hoof_push",
     "step_stone", "step_ore", "step_gravel", "step_grass", "step_sand", "step_mud", "step_peat", "step_plank", "step_snow", "step_wade", "step_ice", "ore_arc"];
 
 fn synt(l: &[Lager]) -> Vec<f32> {
@@ -207,6 +219,29 @@ impl Ljudverk {
 #[cfg(test)]
 mod test {
     use super::*;
+    /// Each raid leader gathers and strikes in a way of its own, and has a voice.
+    #[test]
+    fn every_leader_attack_has_its_own_motion_and_voice() {
+        use karna::data::Sort as Kind;
+        let shader = include_str!("../../spel/skuggor/figur.gdshader");
+        let rows = |table: &str| -> Vec<String> {
+            let body = shader.split(&format!("const vec4 {table}[15] = {{")).nth(1).unwrap().split("};").next().unwrap();
+            body.split("vec4(").skip(1).map(|r| r.split(')').next().unwrap().to_string()).collect()
+        };
+        let tables = ["GATHER_ARMS", "GATHER_BODY", "STRIKE_ARMS", "STRIKE_BODY"].map(rows);
+        assert!(tables.iter().all(|t| t.len() == 15));
+        let mut seen = std::collections::HashSet::new();
+        for (b, kind) in [Kind::Slaggfadern, Kind::Gnistmodern, Kind::Isfadern, Kind::Glodfodd, Kind::Urandan].into_iter().enumerate() {
+            assert!(kind.boss() && kind as usize - Kind::Slaggfadern as usize == b);
+            let attacks = kind.def().attacker.len();
+            assert!(attacks <= 3, "{kind:?} needs more rows in the shader");
+            for a in 0..attacks {
+                assert_ne!(tables[0][b * 3 + a], "0.0", "{kind:?} {a} stands still");
+                assert!(seen.insert((tables[0][b * 3 + a].clone(), tables[2][b * 3 + a].clone())), "{kind:?} {a} borrows a motion");
+            }
+            assert!(NAMN.contains(&LEADERS[b]) && !recept(LEADERS[b]).is_empty());
+        }
+    }
     #[test]
     fn alla_ljud_hors_och_skaver_inte() {
         for n in NAMN { let v = synt(&recept(n)); assert!(v.iter().all(|x| x.is_finite()), "{n} har ogiltiga värden"); let m = v.iter().fold(0.0f32, |a, b| a.max(b.abs())); assert!(m > 0.1 && m <= 1.0, "{n}: {m}"); assert!(v.last().unwrap().abs() < 0.02, "{n} klipps av"); }
