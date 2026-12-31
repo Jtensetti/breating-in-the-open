@@ -1,0 +1,872 @@
+{
+  "source_commit": "e208bb7eb382d7eba325120c79f1d1ffccf4da6e",
+  "scope": "isolated trial only; approved material registry unchanged. Removed stale dependent distance entries for 321, 541, 941 in trial stage only.",
+  "result": {
+    "cache": {
+      "shared_maps": 13,
+      "shared_materials": 58
+    },
+    "checks": 11486,
+    "failures": 0,
+    "models": 435,
+    "preserved": 250,
+    "replaced": 8370,
+    "review": 516,
+    "tiers": {
+      "120m": 111,
+      "40m": 111,
+      "close": 213
+    }
+  },
+  "mixed_review_original": 68,
+  "mixed_review_trial": 44,
+  "bindings": {
+    "V109": {
+      "sha256": "697048d9e49c626389aed4ad02a144b1c0f2b254378e73017ec0068a2d77fd2e",
+      "sections": {
+        "Left leg": {
+          "0": [
+            "V109 source trouser weave",
+            "linen",
+            32,
+            "source-reviewed"
+          ],
+          "1": [
+            "V109 source exposed ankle",
+            "skin",
+            32,
+            "source-reviewed"
+          ]
+        },
+        "Right leg": {
+          "0": [
+            "V109 source trouser weave",
+            "linen",
+            32,
+            "source-reviewed"
+          ],
+          "1": [
+            "V109 source exposed ankle",
+            "skin",
+            32,
+            "source-reviewed"
+          ]
+        }
+      }
+    },
+    "V110": {
+      "sha256": "c4e4db35230a2bb1bef3a1d4068301954e7d892f0f81017efbc15675b1905a03",
+      "sections": {
+        "Twin inspection lenses": {
+          "0": [
+            "V110 source leather surrounds",
+            "leather",
+            32,
+            "source-reviewed"
+          ],
+          "2": [
+            "V110 source painted optical catchlights",
+            "glass",
+            0,
+            "source-reviewed"
+          ]
+        }
+      }
+    },
+    "V111": {
+      "sha256": "6ad3aae586084ec94385356c867ec0104cd0372d4f6896a20ddf4eea763e69a9",
+      "sections": {
+        "Profile": {
+          "0": [
+            "V111 source nose and skin profile",
+            "skin",
+            32,
+            "source-reviewed"
+          ],
+          "1": [
+            "V111 source silver moustache",
+            "hair",
+            32,
+            "source-reviewed"
+          ]
+        }
+      }
+    },
+    "V116": {
+      "sha256": "e65a18ef0cfad2ad451e83c3a933da0f1f57de94a8870e32157bbcd755cd426e",
+      "sections": {
+        "Amber visor": {
+          "0": [
+            "V116 source leather visor surround",
+            "leather",
+            32,
+            "source-reviewed"
+          ],
+          "2": [
+            "V116 source amber lens patch",
+            "glass",
+            0,
+            "source-reviewed"
+          ]
+        },
+        "Left vambrace": {
+          "0": [
+            "V116 source welt backing",
+            "leather",
+            32,
+            "source-reviewed"
+          ],
+          "2": [
+            "V116 source ivory guard",
+            "ceramic",
+            32,
+            "source-reviewed"
+          ]
+        },
+        "Left lamellar row 1": {
+          "0": [
+            "V116 source leather seam and first panel",
+            "leather",
+            32,
+            "source-reviewed"
+          ],
+          "2": [
+            "V116 source red and charcoal guard panels",
+            "composite",
+            0,
+            "source-reviewed"
+          ]
+        },
+        "Left lamellar row 2": {
+          "0": [
+            "V116 source leather seam and first panel",
+            "leather",
+            32,
+            "source-reviewed"
+          ],
+          "2": [
+            "V116 source red and charcoal guard panels",
+            "composite",
+            0,
+            "source-reviewed"
+          ]
+        },
+        "Left lamellar row 3": {
+          "0": [
+            "V116 source leather seam and first panel",
+            "leather",
+            32,
+            "source-reviewed"
+          ],
+          "2": [
+            "V116 source red and charcoal guard panels",
+            "composite",
+            0,
+            "source-reviewed"
+          ]
+        },
+        "Right vambrace": {
+          "0": [
+            "V116 source welt backing",
+            "leather",
+            32,
+            "source-reviewed"
+          ],
+          "2": [
+            "V116 source ivory guard",
+            "ceramic",
+            32,
+            "source-reviewed"
+          ]
+        },
+        "Right lamellar row 1": {
+          "0": [
+            "V116 source leather seams and first panel",
+            "leather",
+            32,
+            "source-reviewed"
+          ],
+          "2": [
+            "V116 source ivory guard panel",
+            "ceramic",
+            32,
+            "source-reviewed"
+          ],
+          "3": [
+            "V116 source charcoal guard panel",
+            "composite",
+            0,
+            "source-reviewed"
+          ]
+        },
+        "Right lamellar row 2": {
+          "0": [
+            "V116 source leather seams and first panel",
+            "leather",
+            32,
+            "source-reviewed"
+          ],
+          "2": [
+            "V116 source ivory guard panel",
+            "ceramic",
+            32,
+            "source-reviewed"
+          ],
+          "3": [
+            "V116 source charcoal guard panel",
+            "composite",
+            0,
+            "source-reviewed"
+          ]
+        },
+        "Right lamellar row 3": {
+          "0": [
+            "V116 source leather seams and first panel",
+            "leather",
+            32,
+            "source-reviewed"
+          ],
+          "2": [
+            "V116 source ivory guard panel",
+            "ceramic",
+            32,
+            "source-reviewed"
+          ],
+          "3": [
+            "V116 source charcoal guard panel",
+            "composite",
+            0,
+            "source-reviewed"
+          ]
+        }
+      }
+    },
+    "V125": {
+      "sha256": "184928f58e6e0ab0f18812ce5b7078440e6721c08da0d5be4d761b8caef46d82",
+      "sections": {
+        "Fitted torso": {
+          "0": [
+            "V125 source fitted textile",
+            "linen",
+            32,
+            "source-reviewed"
+          ],
+          "1": [
+            "V125 source exposed skin",
+            "skin",
+            32,
+            "source-reviewed"
+          ]
+        }
+      }
+    },
+    "V211": {
+      "sha256": "1135f2bcf5e7cd9285a55cd40082bfba3175b6c4c468c794943715b3d5209190",
+      "sections": {
+        "Profile": {
+          "0": [
+            "V211 source nose and skin profile",
+            "skin",
+            32,
+            "source-reviewed"
+          ],
+          "1": [
+            "V211 source silver moustache",
+            "hair",
+            32,
+            "source-reviewed"
+          ]
+        }
+      }
+    },
+    "V225": {
+      "sha256": "5948a69dfa6b23c3d9daf2abeee25ebd125dd26f0376ecd5baf7b5047515ff53",
+      "sections": {
+        "Fitted torso": {
+          "0": [
+            "V225 source fitted textile",
+            "linen",
+            32,
+            "source-reviewed"
+          ],
+          "1": [
+            "V225 source exposed skin",
+            "skin",
+            32,
+            "source-reviewed"
+          ]
+        }
+      }
+    },
+    "V302": {
+      "sha256": "d31cef2b671e0bae9dbcb215f279a67fad8fc608d019071a978a9e5242db8890",
+      "sections": {
+        "Left leg": {
+          "0": [
+            "V302 source trouser weave",
+            "linen",
+            32,
+            "source-reviewed"
+          ],
+          "1": [
+            "V302 source exposed ankle",
+            "scale",
+            32,
+            "source-reviewed"
+          ]
+        },
+        "Right leg": {
+          "0": [
+            "V302 source trouser weave",
+            "linen",
+            32,
+            "source-reviewed"
+          ],
+          "1": [
+            "V302 source exposed ankle",
+            "scale",
+            32,
+            "source-reviewed"
+          ]
+        }
+      }
+    },
+    "V311": {
+      "sha256": "64cbbbade451ae13c10d71cbe3d13d7965605f2be510522958b18936a7a7feb1",
+      "sections": {
+        "Profile": {
+          "0": [
+            "V311 source nose and skin profile",
+            "skin",
+            32,
+            "source-reviewed"
+          ],
+          "1": [
+            "V311 source silver moustache",
+            "hair",
+            32,
+            "source-reviewed"
+          ]
+        }
+      }
+    },
+    "V325": {
+      "sha256": "7a6c6cc5fb46be561d852eeac1d5f63195d057f93ff223a08c8ece24cedbfd75",
+      "sections": {
+        "Fitted torso": {
+          "0": [
+            "V325 source fitted textile",
+            "linen",
+            32,
+            "source-reviewed"
+          ],
+          "1": [
+            "V325 source exposed skin",
+            "skin",
+            32,
+            "source-reviewed"
+          ]
+        }
+      }
+    },
+    "321": {
+      "sha256": "904d8002d8afa21fa3e5f20710c422477839a736b661d01d4a03955219ec65e2",
+      "sections": {
+        "Portrait": {
+          "0": [
+            "321 source skin freckles lids and lips",
+            "skin",
+            32,
+            "source-reviewed"
+          ],
+          "1": [
+            "321 source brow hair",
+            "hair",
+            32,
+            "source-reviewed"
+          ],
+          "2": [
+            "321 source sclera iris pupil catchlight",
+            "eye",
+            0,
+            "source-reviewed"
+          ]
+        }
+      }
+    },
+    "541": {
+      "sha256": "a540c1efd84bbd5fc7baaea2a1eea8c1b228f2ccfbc398881e593642559a4540",
+      "sections": {
+        "Portrait": {
+          "0": [
+            "541 source skin lids and lips",
+            "skin",
+            32,
+            "source-reviewed"
+          ],
+          "2": [
+            "541 source brow hair",
+            "hair",
+            32,
+            "source-reviewed"
+          ],
+          "3": [
+            "541 source sclera iris pupil",
+            "eye",
+            0,
+            "source-reviewed"
+          ]
+        }
+      }
+    },
+    "941": {
+      "sha256": "9415c2b242a56c61362925847e0520b6d653035d44933c1113e64a79d1abe170",
+      "sections": {
+        "Portrait": {
+          "0": [
+            "941 source skin freckles lids and lips",
+            "skin",
+            64,
+            "source-reviewed"
+          ],
+          "2": [
+            "941 source brow hair",
+            "hair",
+            64,
+            "source-reviewed"
+          ],
+          "3": [
+            "941 source sclera amber iris pupil catchlight",
+            "eye",
+            0,
+            "source-reviewed"
+          ]
+        }
+      }
+    },
+    "V303": {
+      "sha256": "5b0b0d8ec3288830c8f83a0951f7b5f9ccfe940cabd9493d7f34df2aa43db553",
+      "sections": {
+        "Portrait": {
+          "0": [
+            "V303 source skin freckles lid brow and lips",
+            "skin",
+            32,
+            "source-reviewed"
+          ],
+          "1": [
+            "V303 source sclera hazel iris pupil catchlight",
+            "eye",
+            0,
+            "source-reviewed"
+          ]
+        }
+      }
+    }
+  },
+  "trial_overrides": {
+    "V109": {
+      "sha256": "697048d9e49c626389aed4ad02a144b1c0f2b254378e73017ec0068a2d77fd2e",
+      "surfaces": {
+        "Cargo case|0": {
+          "evidence": "src/v109.py:139 Box-shaped DUST case with MULBERRY band. Rigid case response. Most frequent vertex colour #976875.",
+          "family": "hard_shell",
+          "source": "Dyed surfaces"
+        },
+        "Left plug|1": {
+          "evidence": "src/elf_men.py:63 INK inset orb on separate iron plug. Most frequent vertex colour #312424.",
+          "family": "hard_shell",
+          "source": "Dyed surfaces"
+        },
+        "Right plug|1": {
+          "evidence": "src/elf_men.py:63 INK inset orb on separate iron plug. Most frequent vertex colour #312424.",
+          "family": "hard_shell",
+          "source": "Dyed surfaces"
+        },
+        "Left leg|0": {
+          "source": "V109 source trouser weave",
+          "family": "linen",
+          "evidence": "v109.py: leg shape assigns SKIN below the gathering and MULBERRY at trouser hem. Exact source pigment: 976875, 6b4751"
+        },
+        "Left leg|1": {
+          "source": "V109 source exposed ankle",
+          "family": "skin",
+          "evidence": "v109.py: leg shape assigns SKIN below the gathering and MULBERRY at trouser hem. Exact source pigment: c27f5d"
+        },
+        "Right leg|0": {
+          "source": "V109 source trouser weave",
+          "family": "linen",
+          "evidence": "v109.py: leg shape assigns SKIN below the gathering and MULBERRY at trouser hem. Exact source pigment: 976875, 6b4751"
+        },
+        "Right leg|1": {
+          "source": "V109 source exposed ankle",
+          "family": "skin",
+          "evidence": "v109.py: leg shape assigns SKIN below the gathering and MULBERRY at trouser hem. Exact source pigment: c27f5d"
+        }
+      }
+    },
+    "V110": {
+      "sha256": "c4e4db35230a2bb1bef3a1d4068301954e7d892f0f81017efbc15675b1905a03",
+      "surfaces": {
+        "Twin inspection lenses|0": {
+          "source": "V110 source leather surrounds",
+          "family": "leather",
+          "evidence": "v110.py: hide and worn-rim discs versus two surface catchlight shapes; leave actual original lens and metal primitive unchanged. Catchlights are authored geometry, glass is a rendering proxy. Exact source pigment: 4e362a, 73543a"
+        },
+        "Twin inspection lenses|2": {
+          "source": "V110 source painted optical catchlights",
+          "family": "glass",
+          "evidence": "v110.py: hide and worn-rim discs versus two surface catchlight shapes; leave actual original lens and metal primitive unchanged. Catchlights are authored geometry, glass is a rendering proxy. Exact source pigment: e1f3ea, fbe4b7"
+        }
+      }
+    },
+    "V111": {
+      "sha256": "6ad3aae586084ec94385356c867ec0104cd0372d4f6896a20ddf4eea763e69a9",
+      "surfaces": {
+        "Profile|0": {
+          "source": "V111 source nose and skin profile",
+          "family": "skin",
+          "evidence": "wing_men.portrait: nasal loft uses skin; both tapered moustache stripes use SILVER hair. Exact source pigment: ac613d"
+        },
+        "Profile|1": {
+          "source": "V111 source silver moustache",
+          "family": "hair",
+          "evidence": "wing_men.portrait: nasal loft uses skin; both tapered moustache stripes use SILVER hair. Exact source pigment: d5c6b7"
+        }
+      }
+    },
+    "V116": {
+      "sha256": "e65a18ef0cfad2ad451e83c3a933da0f1f57de94a8870e32157bbcd755cd426e",
+      "surfaces": {
+        "Left back defence|0": {
+          "evidence": "src/v116.py ivory plate; hard nonmetal profile, not metallic.",
+          "family": "ceramic",
+          "source": "Dyed surfaces"
+        },
+        "Left breastplate|0": {
+          "evidence": "src/v116.py ivory plate; hard nonmetal profile, not metallic.",
+          "family": "ceramic",
+          "source": "Dyed surfaces"
+        },
+        "Left shoulder case|0": {
+          "evidence": "src/v116.py leather shoulder case and separate bronze buckle.",
+          "family": "leather",
+          "source": "Dyed surfaces"
+        },
+        "Right back defence|0": {
+          "evidence": "src/v116.py ivory plate; hard nonmetal profile, not metallic.",
+          "family": "ceramic",
+          "source": "Dyed surfaces"
+        },
+        "Right breastplate|0": {
+          "evidence": "src/v116.py ivory plate; hard nonmetal profile, not metallic.",
+          "family": "ceramic",
+          "source": "Dyed surfaces"
+        },
+        "Amber visor|0": {
+          "source": "V116 source leather visor surround",
+          "family": "leather",
+          "evidence": "v116.py: amber patch inside leather surround; buckles remain in original hardware slot. Exact source pigment: 52362b"
+        },
+        "Amber visor|2": {
+          "source": "V116 source amber lens patch",
+          "family": "glass",
+          "evidence": "v116.py: amber patch inside leather surround; buckles remain in original hardware slot. Exact source pigment: cc6d16"
+        },
+        "Left vambrace|0": {
+          "source": "V116 source welt backing",
+          "family": "leather",
+          "evidence": "v116.py: round leather welt strips and five ivory pigments in plate; original bronze retained. Exact source pigment: 93683d"
+        },
+        "Left vambrace|2": {
+          "source": "V116 source ivory guard",
+          "family": "ceramic",
+          "evidence": "v116.py: round leather welt strips and five ivory pigments in plate; original bronze retained. Exact source pigment: ead0a7, f5dfbd, c8ac89, eee1c8, d6bea0"
+        },
+        "Left lamellar row 1|0": {
+          "source": "V116 source leather seam and first panel",
+          "family": "leather",
+          "evidence": "v116.py: each row contains three unequal overlapping plate pigments and rolled edge piping; bronze orbs retain hardware primitive. Composite and ceramic are conservative mechanical proxies, not known material chemistry. Exact source pigment: 714832, 52362b"
+        },
+        "Left lamellar row 1|2": {
+          "source": "V116 source red and charcoal guard panels",
+          "family": "composite",
+          "evidence": "v116.py: each row contains three unequal overlapping plate pigments and rolled edge piping; bronze orbs retain hardware primitive. Composite and ceramic are conservative mechanical proxies, not known material chemistry. Exact source pigment: b44f2c, 382d2a"
+        },
+        "Left lamellar row 2|0": {
+          "source": "V116 source leather seam and first panel",
+          "family": "leather",
+          "evidence": "v116.py: each row contains three unequal overlapping plate pigments and rolled edge piping; bronze orbs retain hardware primitive. Composite and ceramic are conservative mechanical proxies, not known material chemistry. Exact source pigment: 714832, 52362b"
+        },
+        "Left lamellar row 2|2": {
+          "source": "V116 source red and charcoal guard panels",
+          "family": "composite",
+          "evidence": "v116.py: each row contains three unequal overlapping plate pigments and rolled edge piping; bronze orbs retain hardware primitive. Composite and ceramic are conservative mechanical proxies, not known material chemistry. Exact source pigment: b44f2c, 382d2a"
+        },
+        "Left lamellar row 3|0": {
+          "source": "V116 source leather seam and first panel",
+          "family": "leather",
+          "evidence": "v116.py: each row contains three unequal overlapping plate pigments and rolled edge piping; bronze orbs retain hardware primitive. Composite and ceramic are conservative mechanical proxies, not known material chemistry. Exact source pigment: 714832, 52362b"
+        },
+        "Left lamellar row 3|2": {
+          "source": "V116 source red and charcoal guard panels",
+          "family": "composite",
+          "evidence": "v116.py: each row contains three unequal overlapping plate pigments and rolled edge piping; bronze orbs retain hardware primitive. Composite and ceramic are conservative mechanical proxies, not known material chemistry. Exact source pigment: b44f2c, 382d2a"
+        },
+        "Right vambrace|0": {
+          "source": "V116 source welt backing",
+          "family": "leather",
+          "evidence": "v116.py: round leather welt strips and five ivory pigments in plate; original bronze retained. Exact source pigment: 93683d"
+        },
+        "Right vambrace|2": {
+          "source": "V116 source ivory guard",
+          "family": "ceramic",
+          "evidence": "v116.py: round leather welt strips and five ivory pigments in plate; original bronze retained. Exact source pigment: ead0a7, f5dfbd, c8ac89, eee1c8, d6bea0"
+        },
+        "Right lamellar row 1|0": {
+          "source": "V116 source leather seams and first panel",
+          "family": "leather",
+          "evidence": "v116.py: each row contains three unequal overlapping plate pigments and rolled edge piping; bronze orbs retain hardware primitive. Composite and ceramic are conservative mechanical proxies, not known material chemistry. Exact source pigment: 714832, 52362b, a58265"
+        },
+        "Right lamellar row 1|2": {
+          "source": "V116 source ivory guard panel",
+          "family": "ceramic",
+          "evidence": "v116.py: each row contains three unequal overlapping plate pigments and rolled edge piping; bronze orbs retain hardware primitive. Composite and ceramic are conservative mechanical proxies, not known material chemistry. Exact source pigment: ead0a7"
+        },
+        "Right lamellar row 1|3": {
+          "source": "V116 source charcoal guard panel",
+          "family": "composite",
+          "evidence": "v116.py: each row contains three unequal overlapping plate pigments and rolled edge piping; bronze orbs retain hardware primitive. Composite and ceramic are conservative mechanical proxies, not known material chemistry. Exact source pigment: 382d2a"
+        },
+        "Right lamellar row 2|0": {
+          "source": "V116 source leather seams and first panel",
+          "family": "leather",
+          "evidence": "v116.py: each row contains three unequal overlapping plate pigments and rolled edge piping; bronze orbs retain hardware primitive. Composite and ceramic are conservative mechanical proxies, not known material chemistry. Exact source pigment: 714832, 52362b, a58265"
+        },
+        "Right lamellar row 2|2": {
+          "source": "V116 source ivory guard panel",
+          "family": "ceramic",
+          "evidence": "v116.py: each row contains three unequal overlapping plate pigments and rolled edge piping; bronze orbs retain hardware primitive. Composite and ceramic are conservative mechanical proxies, not known material chemistry. Exact source pigment: ead0a7"
+        },
+        "Right lamellar row 2|3": {
+          "source": "V116 source charcoal guard panel",
+          "family": "composite",
+          "evidence": "v116.py: each row contains three unequal overlapping plate pigments and rolled edge piping; bronze orbs retain hardware primitive. Composite and ceramic are conservative mechanical proxies, not known material chemistry. Exact source pigment: 382d2a"
+        },
+        "Right lamellar row 3|0": {
+          "source": "V116 source leather seams and first panel",
+          "family": "leather",
+          "evidence": "v116.py: each row contains three unequal overlapping plate pigments and rolled edge piping; bronze orbs retain hardware primitive. Composite and ceramic are conservative mechanical proxies, not known material chemistry. Exact source pigment: 714832, 52362b, a58265"
+        },
+        "Right lamellar row 3|2": {
+          "source": "V116 source ivory guard panel",
+          "family": "ceramic",
+          "evidence": "v116.py: each row contains three unequal overlapping plate pigments and rolled edge piping; bronze orbs retain hardware primitive. Composite and ceramic are conservative mechanical proxies, not known material chemistry. Exact source pigment: ead0a7"
+        },
+        "Right lamellar row 3|3": {
+          "source": "V116 source charcoal guard panel",
+          "family": "composite",
+          "evidence": "v116.py: each row contains three unequal overlapping plate pigments and rolled edge piping; bronze orbs retain hardware primitive. Composite and ceramic are conservative mechanical proxies, not known material chemistry. Exact source pigment: 382d2a"
+        }
+      }
+    },
+    "V125": {
+      "sha256": "184928f58e6e0ab0f18812ce5b7078440e6721c08da0d5be4d761b8caef46d82",
+      "surfaces": {
+        "Left curl|0": {
+          "evidence": "src/horn_women.py:80 Alternating hair pigment and deep brown temple curls. Most frequent vertex colour #442822.",
+          "family": "hair",
+          "source": "Dyed surfaces"
+        },
+        "Right curl|0": {
+          "evidence": "src/horn_women.py:80 Alternating hair pigment and deep brown temple curls. Most frequent vertex colour #442822.",
+          "family": "hair",
+          "source": "Dyed surfaces"
+        },
+        "Fitted torso|0": {
+          "source": "V125 source fitted textile",
+          "family": "linen",
+          "evidence": "horn_women.trunk: cut-specific front and ring-based SKIN selector; preserve neckline position and coverage. Exact source pigment: 221a1e"
+        },
+        "Fitted torso|1": {
+          "source": "V125 source exposed skin",
+          "family": "skin",
+          "evidence": "horn_women.trunk: cut-specific front and ring-based SKIN selector; preserve neckline position and coverage. Exact source pigment: 995434"
+        }
+      }
+    },
+    "V211": {
+      "sha256": "1135f2bcf5e7cd9285a55cd40082bfba3175b6c4c468c794943715b3d5209190",
+      "surfaces": {
+        "Profile|0": {
+          "source": "V211 source nose and skin profile",
+          "family": "skin",
+          "evidence": "wing_men.portrait: nasal loft uses skin; both tapered moustache stripes use SILVER hair. Exact source pigment: 87432a"
+        },
+        "Profile|1": {
+          "source": "V211 source silver moustache",
+          "family": "hair",
+          "evidence": "wing_men.portrait: nasal loft uses skin; both tapered moustache stripes use SILVER hair. Exact source pigment: d5c6b7"
+        }
+      }
+    },
+    "V225": {
+      "sha256": "5948a69dfa6b23c3d9daf2abeee25ebd125dd26f0376ecd5baf7b5047515ff53",
+      "surfaces": {
+        "Fitted torso|0": {
+          "source": "V225 source fitted textile",
+          "family": "linen",
+          "evidence": "horn_women.trunk: cut-specific front and ring-based SKIN selector; preserve neckline position and coverage. Exact source pigment: 221a1e"
+        },
+        "Fitted torso|1": {
+          "source": "V225 source exposed skin",
+          "family": "skin",
+          "evidence": "horn_women.trunk: cut-specific front and ring-based SKIN selector; preserve neckline position and coverage. Exact source pigment: ae7554"
+        }
+      }
+    },
+    "V302": {
+      "sha256": "d31cef2b671e0bae9dbcb215f279a67fad8fc608d019071a978a9e5242db8890",
+      "surfaces": {
+        "Left leg|0": {
+          "source": "V302 source trouser weave",
+          "family": "linen",
+          "evidence": "v302.py: GREEN on first two ankle rings; BRONZE/HONEY and alternating dark trouser pigments above. Exact source pigment: 2f2322, 3f3026, 9a6b3f, db9a3a"
+        },
+        "Left leg|1": {
+          "source": "V302 source exposed ankle",
+          "family": "scale",
+          "evidence": "v302.py: GREEN on first two ankle rings; BRONZE/HONEY and alternating dark trouser pigments above. Exact source pigment: 778f36"
+        },
+        "Right leg|0": {
+          "source": "V302 source trouser weave",
+          "family": "linen",
+          "evidence": "v302.py: GREEN on first two ankle rings; BRONZE/HONEY and alternating dark trouser pigments above. Exact source pigment: 2f2322, 3f3026, 9a6b3f, db9a3a"
+        },
+        "Right leg|1": {
+          "source": "V302 source exposed ankle",
+          "family": "scale",
+          "evidence": "v302.py: GREEN on first two ankle rings; BRONZE/HONEY and alternating dark trouser pigments above. Exact source pigment: 778f36"
+        }
+      }
+    },
+    "V311": {
+      "sha256": "64cbbbade451ae13c10d71cbe3d13d7965605f2be510522958b18936a7a7feb1",
+      "surfaces": {
+        "Profile|0": {
+          "source": "V311 source nose and skin profile",
+          "family": "skin",
+          "evidence": "wing_men.portrait: nasal loft uses skin; both tapered moustache stripes use SILVER hair. Exact source pigment: b77043"
+        },
+        "Profile|1": {
+          "source": "V311 source silver moustache",
+          "family": "hair",
+          "evidence": "wing_men.portrait: nasal loft uses skin; both tapered moustache stripes use SILVER hair. Exact source pigment: d5c6b7"
+        }
+      }
+    },
+    "V325": {
+      "sha256": "7a6c6cc5fb46be561d852eeac1d5f63195d057f93ff223a08c8ece24cedbfd75",
+      "surfaces": {
+        "Fitted torso|0": {
+          "source": "V325 source fitted textile",
+          "family": "linen",
+          "evidence": "horn_women.trunk: cut-specific front and ring-based SKIN selector; preserve neckline position and coverage. Exact source pigment: 25213b"
+        },
+        "Fitted torso|1": {
+          "source": "V325 source exposed skin",
+          "family": "skin",
+          "evidence": "horn_women.trunk: cut-specific front and ring-based SKIN selector; preserve neckline position and coverage. Exact source pigment: c58659"
+        }
+      }
+    },
+    "321": {
+      "sha256": "904d8002d8afa21fa3e5f20710c422477839a736b661d01d4a03955219ec65e2",
+      "surfaces": {
+        "Twin side buckles|0": {
+          "evidence": "src/m321.py:373 Leather grid forms the strap beneath the gold loops. Most frequent vertex colour #815039.",
+          "family": "leather",
+          "source": "Dyed surfaces"
+        },
+        "Portrait|0": {
+          "source": "321 source skin freckles lids and lips",
+          "family": "skin",
+          "evidence": "m321.portrait: explicitly different brow curve, eye patch and three iris/pupil balls, lip patch and pollen freckles. Upper eyelid kept skin. Exact source pigment: bb6d49, 8a4028, f6bc83, 321d20, 4a201c, 8c372b, 522a25"
+        },
+        "Portrait|1": {
+          "source": "321 source brow hair",
+          "family": "hair",
+          "evidence": "m321.portrait: explicitly different brow curve, eye patch and three iris/pupil balls, lip patch and pollen freckles. Upper eyelid kept skin. Exact source pigment: 29181b"
+        },
+        "Portrait|2": {
+          "source": "321 source sclera iris pupil catchlight",
+          "family": "eye",
+          "evidence": "m321.portrait: explicitly different brow curve, eye patch and three iris/pupil balls, lip patch and pollen freckles. Upper eyelid kept skin. Exact source pigment: 311f19, 626033, 231519, f9d8b7, fff8df"
+        }
+      }
+    },
+    "541": {
+      "sha256": "a540c1efd84bbd5fc7baaea2a1eea8c1b228f2ccfbc398881e593642559a4540",
+      "surfaces": {
+        "Portrait|0": {
+          "source": "541 source skin lids and lips",
+          "family": "skin",
+          "evidence": "m541 calls court.portrait(non-elf); actual retained eye dyes and brow curve; rose-gold ear hardware unchanged. Fine geometric catchlights omitted in source game reduction. Exact source pigment: c76c49, a44831, 321d20, 522a25, 9d372b"
+        },
+        "Portrait|2": {
+          "source": "541 source brow hair",
+          "family": "hair",
+          "evidence": "m541 calls court.portrait(non-elf); actual retained eye dyes and brow curve; rose-gold ear hardware unchanged. Fine geometric catchlights omitted in source game reduction. Exact source pigment: 311b1b"
+        },
+        "Portrait|3": {
+          "source": "541 source sclera iris pupil",
+          "family": "eye",
+          "evidence": "m541 calls court.portrait(non-elf); actual retained eye dyes and brow curve; rose-gold ear hardware unchanged. Fine geometric catchlights omitted in source game reduction. Exact source pigment: f9d8b7, 311f19, 854322, 231519"
+        }
+      }
+    },
+    "941": {
+      "sha256": "9415c2b242a56c61362925847e0520b6d653035d44933c1113e64a79d1abe170",
+      "surfaces": {
+        "Portrait|0": {
+          "source": "941 source skin freckles lids and lips",
+          "family": "skin",
+          "evidence": "m941 remaps court.portrait skin, lower lid and iris dyes, preserves non-elf brow and eye construction, separately authored temple filaments unchanged. Exact source pigment: 8f4931, 653725, 321d20, 4a201c, 813527, f5ba7a, 522a25"
+        },
+        "Portrait|2": {
+          "source": "941 source brow hair",
+          "family": "hair",
+          "evidence": "m941 remaps court.portrait skin, lower lid and iris dyes, preserves non-elf brow and eye construction, separately authored temple filaments unchanged. Exact source pigment: 311b1b"
+        },
+        "Portrait|3": {
+          "source": "941 source sclera amber iris pupil catchlight",
+          "family": "eye",
+          "evidence": "m941 remaps court.portrait skin, lower lid and iris dyes, preserves non-elf brow and eye construction, separately authored temple filaments unchanged. Exact source pigment: 311f19, b48136, f9d8b7, 231519, fff8df"
+        }
+      }
+    },
+    "V303": {
+      "sha256": "5b0b0d8ec3288830c8f83a0951f7b5f9ccfe940cabd9493d7f34df2aa43db553",
+      "surfaces": {
+        "Portrait|0": {
+          "source": "V303 source skin freckles lid brow and lips",
+          "family": "skin",
+          "evidence": "finish_v303.portrait: eye patch and three balls use unique colors; coffee shared between brow and eyelid so no guess at a finer split. Exact source pigment: bc7049, 3e2118, ffdfa8, a33c27, ca5834"
+        },
+        "Portrait|1": {
+          "source": "V303 source sclera hazel iris pupil catchlight",
+          "family": "eye",
+          "evidence": "finish_v303.portrait: eye patch and three balls use unique colors; coffee shared between brow and eyelid so no guess at a finer split. Exact source pigment: 542815, fff0cc, 1d1112, ffffff"
+        }
+      }
+    }
+  },
+  "dependency_hashes": {
+    "materials/build_library.py": "cd5c904a29a7ec39475c703c2bf990a3426e8ad88d4f98f1b614632eef31ddfe",
+    "materials/tests/verify_registry.py": "f8ab0f6832d52ca526960a21168f57421b1a343cffd78b0cef6442094538b2fb",
+    "materials/tests/test_all.gd": "3e086ad014781d7ef66bed3d77e9d5fb8575dd8b86212eb98f1ca99ad6ad0588",
+    "materials/profiles.json": "4e9f723e2d268c65372ad5f4afa74e5daac9536211447914942fe3dc337b8c16",
+    "materials/library.gd": "e92621fa32f8db16589533ad9880c6d2c2c5a13ad1ed99ad0d7f9e3c3ad27861",
+    "materials/wardrobe_semantics.py": "a892acffbd74909fdfb692314e35a7792dc34e7116bb75a00296bd4d76d5f89f"
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "id": "V302",
+  "source_sha256": "78b9e7b2f1941ba285a1cb065ec59e6b96d4391b2d189cea4bb0e9156e7351ec",
+  "candidate_sha256": "d31cef2b671e0bae9dbcb215f279a67fad8fc608d019071a978a9e5242db8890",
+  "sections": {
+    "Left leg": {
+      "triangle_dyes": {
+        "2f2322": 350,
+        "3f3026": 132,
+        "778f36": 108,
+        "9a6b3f": 88,
+        "db9a3a": 22
+      },
+      "source_triangles": 700,
+      "source_vertices": 753,
+      "groups": [
+        {
+          "slot": 0,
+          "name": "trouser weave",
+          "family": "linen",
+          "dyes": [
+            "2f2322",
+            "3f3026",
+            "9a6b3f",
+            "db9a3a"
+          ],
+          "triangles": 592,
+          "vertices": 653
+        },
+        {
+          "slot": 1,
+          "name": "exposed ankle",
+          "family": "scale",
+          "dyes": [
+            "778f36"
+          ],
+          "triangles": 108,
+          "vertices": 100
+        }
+      ],
+      "compact_vertices": 753,
+      "exact_corner_attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "provenance": "v302.py: GREEN on first two ankle rings; BRONZE/HONEY and alternating dark trouser pigments above."
+    },
+    "Right leg": {
+      "triangle_dyes": {
+        "2f2322": 350,
+        "3f3026": 132,
+        "778f36": 108,
+        "9a6b3f": 88,
+        "db9a3a": 22
+      },
+      "source_triangles": 700,
+      "source_vertices": 762,
+      "groups": [
+        {
+          "slot": 0,
+          "name": "trouser weave",
+          "family": "linen",
+          "dyes": [
+            "2f2322",
+            "3f3026",
+            "9a6b3f",
+            "db9a3a"
+          ],
+          "triangles": 592,
+          "vertices": 662
+        },
+        {
+          "slot": 1,
+          "name": "exposed ankle",
+          "family": "scale",
+          "dyes": [
+            "778f36"
+          ],
+          "triangles": 108,
+          "vertices": 100
+        }
+      ],
+      "compact_vertices": 762,
+      "exact_corner_attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "provenance": "v302.py: GREEN on first two ankle rings; BRONZE/HONEY and alternating dark trouser pigments above."
+    }
+  },
+  "exact_triangle_partition": true,
+  "other_fields_unchanged": true,
+  "unchanged_original_bin_bytes": 1439796,
+  "animation_and_skin_data_unchanged": true,
+  "scope": "New independently bindable surfaces with original appearance/geometry. Model and atlas approval remain separate; no laboratory material identification."
+}
