@@ -1,0 +1,32 @@
+{
+  "id": "S102",
+  "close_sha256": "d86b11dc4990e4da681cda2ce6e880548eac61e2ec146bbfcb693686a87dcb2b",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "c54113bb4af8bf42d0d2ab1b7adcd055ca2fad5030d46d7be35c7dd9a7247bba",
+      "triangles": 4855,
+      "bytes": 745544
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "7fe56ddb3b0a3ae6ddf3f744c9ab32e661efe2bd7dbe940d8adb375e879b917f",
+      "triangles": 863,
+      "bytes": 380844
+    }
+  },
+  "validation": "lod/evidence/S102-validation.json",
+  "silhouette": "lod/evidence/S102-silhouettes.json",
+  "render": "lod/evidence/S102-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/S102-motion.json",
+  "switch_measurements": "lod/evidence/S102-switch.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone individually fitted Skeld Watch adult Knytling Charge Master: amber goggles, high notched collar, ballooned jacket and trousers, pearly sleeve panels, cyan Y and raised battery above individually weighted prehensile tail. Five named BVH pairs across 227 integer frames per tier; exact 705 animation channels, 47 joints, five clips and sixteen switches. No continuous/live solver, weather, close-art, client or hardware performance acceptance.",
+  "evidence_sha256": {
+    "lod/evidence/S102-validation.json": "b03521116191d4d35a5d92ee21b619dc941b642984501343641b3e6f9e3e7b1e",
+    "lod/evidence/S102-silhouettes.json": "e3106d2648fc90dcac34cd98e634861d26a019b7306fc8763f286d78cda08464",
+    "lod/evidence/S102-silhouettes.jpg": "307316097953a7d0085cc716cf8c2100805055d512f47bbd5b0eba5667283f78",
+    "lod/evidence/S102-motion.json": "cdb2df3a913543aea3bc963ed7be26fb21fa586ffa3fbd9d86df1fe9d4a9192c",
+    "lod/evidence/S102-switch.json": "cedb31dcd0a86d48e039414e71fe976fc79d0e1e208f85afbfb7e3b83548fe97"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "S103",
+  "close_sha256": "6aaf3c49a0c2713320052fbe1f9420d300f14d7743972b01199d94ea76b2edb5",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "671751f9b16d33a69462c718a4d9c9499755ff08bbfb1e894cef329942d5d583",
+      "triangles": 4950,
+      "bytes": 892952
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "325b33f8a498bd7d443aab5c440584442c86e806d73405408b261197f479ccde",
+      "triangles": 854,
+      "bytes": 530748
+    }
+  },
+  "validation": "lod/evidence/S103-validation.json",
+  "silhouette": "lod/evidence/S103-silhouettes.json",
+  "render": "lod/evidence/S103-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/S103-motion.json",
+  "switch_measurements": "lod/evidence/S103-switch.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone individually fitted Skeld Watch adult Wingfolk controller, pearl fitted flight suit, cyan Y webbing, blue visor, antennae, side coil and four independent textured membranes. Twenty-three named BVH pairs over 227 integer frames per tier; exact 840 animation channels, 56 joints, five clips and sixteen switches. No continuous/live solver, weather, close-art, client or hardware performance acceptance.",
+  "evidence_sha256": {
+    "lod/evidence/S103-validation.json": "8357f8dc9d3563566514bed10d075b587b6d6a33dbbfa5f16b85c4411fa63ec8",
+    "lod/evidence/S103-silhouettes.json": "853da9019183462bf605f49d063f0dbf11efe8af22e748f3ab75b226081a8072",
+    "lod/evidence/S103-silhouettes.jpg": "2dccbd7bb88320d81d8040ae375d7de1f1bd5ee5fe6499f79bd4a13f8b4284f0",
+    "lod/evidence/S103-motion.json": "236a61b2c969a5d3cf2da65cf1e29e0ca0a775be11f9af4565a55f38373a7ab7",
+    "lod/evidence/S103-switch.json": "cd8bfa8fdbcb85d20181f5c819a02cd7a93ba15de3f39eb182d909efa7d2e9ed"
+  }
+}

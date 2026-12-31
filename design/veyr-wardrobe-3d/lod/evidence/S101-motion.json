@@ -1,0 +1,4172 @@
+{
+  "10m": {
+    "sha256": "388d715b3caff02b6b0efc22b5c8eaf0664496865ddaa542090c6a4320388dec",
+    "triangles_by_section": {
+      "Right inner pad": 140,
+      "Left gathered cuff": 396,
+      "Left inner pad": 140,
+      "Hinge": 424,
+      "Right outer pad": 140,
+      "Right gathered cuff": 396,
+      "Upper casing": 140,
+      "Forearm casing": 212,
+      "Left outer pad": 140
+    },
+    "method": "exact named close sections",
+    "clips": {
+      "action_S101_line_change": {
+        "frames": 65,
+        "contact": {
+          "Left inner pad/Left outer pad": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right inner pad/Right outer pad": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Hinge": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Forearm casing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Upper casing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right gathered cuff/Left gathered cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "Right_inner_floor_mm": [
+            -0.00066,
+            120.41023
+          ],
+          "Right_sole_contact_footprint_mm2": [
+            18303.03715,
+            18303.05739
+          ],
+          "cuff_to_hinge_mm": [
+            14.5827,
+            14.86842
+          ],
+          "Left_inner_floor_mm": [
+            -0.00062,
+            120.41052
+          ],
+          "Left_sole_contact_footprint_mm2": [
+            18303.03334,
+            18303.04984
+          ],
+          "Right_pad_separation_mm": [
+            69.08681,
+            69.08686
+          ],
+          "Left_pad_separation_mm": [
+            69.08676,
+            69.08681
+          ],
+          "hip_transfer_mm": [
+            -177.95098,
+            207.26055
+          ],
+          "elbow_bend_deg": [
+            7.07989,
+            19.01599
+          ],
+          "Left_outer_floor_mm": [
+            -0.00068,
+            120.41042
+          ],
+          "Right_outer_floor_mm": [
+            -0.00075,
+            120.41012
+          ],
+          "floor_mm": [
+            -0.00075,
+            0.00032
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.0006686270808131667,
+            "Left_inner_floor_mm": 96.30334377288818,
+            "Left_outer_floor_mm": 96.30323201417923,
+            "Left_pad_separation_mm": 69.08680591163206,
+            "Left_sole_contact_footprint_mm2": 18303.047130488027,
+            "Right_inner_floor_mm": -0.000579995116822829,
+            "Right_outer_floor_mm": -0.0006686270808131667,
+            "Right_pad_separation_mm": 69.08683624260655,
+            "Right_sole_contact_footprint_mm2": 18303.042919002753,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 13.001486212493651,
+            "cuff_to_hinge_mm": 14.663410373032093
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.0006966550358811219,
+            "Left_inner_floor_mm": 96.80764377117157,
+            "Left_outer_floor_mm": 96.80753201246262,
+            "Left_pad_separation_mm": 69.08680591163206,
+            "Left_sole_contact_footprint_mm2": 18303.049844555553,
+            "Right_inner_floor_mm": -0.0006082394747863873,
+            "Right_outer_floor_mm": -0.0006966550358811219,
+            "Right_pad_separation_mm": 69.08684972308319,
+            "Right_sole_contact_footprint_mm2": 18303.04089125079,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 14.170696777636651,
+            "cuff_to_hinge_mm": 14.650434255599976
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.0007140466209420993,
+            "Left_inner_floor_mm": 98.26303273439407,
+            "Left_outer_floor_mm": 98.26292842626572,
+            "Left_pad_separation_mm": 69.08680591162121,
+            "Left_sole_contact_footprint_mm2": 18303.040672876803,
+            "Right_inner_floor_mm": -0.0006143878863440477,
+            "Right_outer_floor_mm": -0.0007140466209420993,
+            "Right_pad_separation_mm": 69.08683624263095,
+            "Right_sole_contact_footprint_mm2": 18303.044790774158,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 15.296230844358359,
+            "cuff_to_hinge_mm": 14.638962224125862
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.0006437196589104133,
+            "Left_inner_floor_mm": 100.57122260332108,
+            "Left_outer_floor_mm": 100.57111084461212,
+            "Left_pad_separation_mm": 69.08680591160031,
+            "Left_sole_contact_footprint_mm2": 18303.04301259006,
+            "Right_inner_floor_mm": -0.0005438579364636098,
+            "Right_outer_floor_mm": -0.0006437196589104133,
+            "Right_pad_separation_mm": 69.08683624263095,
+            "Right_sole_contact_footprint_mm2": 18303.044946755053,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 16.3345322963216,
+            "cuff_to_hinge_mm": 14.629313722252846
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.0006744664347024809,
+            "Left_inner_floor_mm": 103.59792411327362,
+            "Left_outer_floor_mm": 103.59781980514526,
+            "Left_pad_separation_mm": 69.08681265183469,
+            "Left_sole_contact_footprint_mm2": 18303.04135919214,
+            "Right_inner_floor_mm": -0.0005797128892481851,
+            "Right_outer_floor_mm": -0.0006744664347024809,
+            "Right_pad_separation_mm": 69.08684972306874,
+            "Right_sole_contact_footprint_mm2": 18303.046444172243,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 17.245496824041005,
+            "cuff_to_hinge_mm": 14.621938578784466
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.0007042687570901762,
+            "Left_inner_floor_mm": 107.14671015739441,
+            "Left_outer_floor_mm": 107.14659839868546,
+            "Left_pad_separation_mm": 69.08679917142112,
+            "Left_sole_contact_footprint_mm2": 18303.04354292456,
+            "Right_inner_floor_mm": -0.0006095152116358804,
+            "Right_outer_floor_mm": -0.0007042687570901762,
+            "Right_pad_separation_mm": 69.08683624260655,
+            "Right_sole_contact_footprint_mm2": 18303.044946755053,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 17.994176057080907,
+            "cuff_to_hinge_mm": 14.61679395288229
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.0007508310773118865,
+            "Left_inner_floor_mm": 110.94119399785995,
+            "Left_outer_floor_mm": 110.941082239151,
+            "Left_pad_separation_mm": 69.08680591160031,
+            "Left_sole_contact_footprint_mm2": 18303.048409531784,
+            "Right_inner_floor_mm": -0.0006594359547307249,
+            "Right_outer_floor_mm": -0.0007508310773118865,
+            "Right_pad_separation_mm": 69.08683624263095,
+            "Right_sole_contact_footprint_mm2": 18303.04176474429,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 18.55169366317778,
+            "cuff_to_hinge_mm": 14.613858424127102
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.0006881797958158131,
+            "Left_inner_floor_mm": 114.61722105741501,
+            "Left_outer_floor_mm": 114.61712419986725,
+            "Left_pad_separation_mm": 69.08681265187968,
+            "Left_sole_contact_footprint_mm2": 18303.047130487583,
+            "Right_inner_floor_mm": -0.0005942823690929799,
+            "Right_outer_floor_mm": -0.0006881797958158131,
+            "Right_pad_separation_mm": 69.086836242621,
+            "Right_sole_contact_footprint_mm2": 18303.04313737674,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 18.896659197398446,
+            "cuff_to_hinge_mm": 14.613691717386246
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.0007497320098082128,
+            "Left_inner_floor_mm": 117.73867905139923,
+            "Left_outer_floor_mm": 117.73858964443207,
+            "Left_pad_separation_mm": 69.08681265186965,
+            "Left_sole_contact_footprint_mm2": 18303.047286468478,
+            "Right_inner_floor_mm": -0.0006421245757337601,
+            "Right_outer_floor_mm": -0.0007497320098082128,
+            "Right_pad_separation_mm": 69.08683624262726,
+            "Right_sole_contact_footprint_mm2": 18303.045165128486,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 19.01599113993503,
+            "cuff_to_hinge_mm": 14.616826549172401
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.0007061780706862919,
+            "Left_inner_floor_mm": 119.82672661542892,
+            "Left_outer_floor_mm": 119.82661485671997,
+            "Left_pad_separation_mm": 69.08681265186644,
+            "Left_sole_contact_footprint_mm2": 18303.042014313098,
+            "Right_inner_floor_mm": -0.0005985612574477273,
+            "Right_outer_floor_mm": -0.0007061780706862919,
+            "Right_pad_separation_mm": 69.086863203549,
+            "Right_sole_contact_footprint_mm2": 18303.051903505675,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 18.905186688577206,
+            "cuff_to_hinge_mm": 14.622800052165985
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.0006207129104041087,
+            "Left_inner_floor_mm": 120.41052430868149,
+            "Left_outer_floor_mm": 120.41042000055313,
+            "Left_pad_separation_mm": 69.08681265181701,
+            "Left_sole_contact_footprint_mm2": 18303.037522062194,
+            "Right_inner_floor_mm": -0.0005182052404961723,
+            "Right_outer_floor_mm": -0.0006207129104041087,
+            "Right_pad_separation_mm": 69.08683624264171,
+            "Right_sole_contact_footprint_mm2": 18303.047785608538,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 18.568634239866704,
+            "cuff_to_hinge_mm": 14.631115831434727
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.0005671622602676507,
+            "Left_inner_floor_mm": 119.0834566950798,
+            "Left_outer_floor_mm": 119.08334493637085,
+            "Left_pad_separation_mm": 69.08678906102232,
+            "Left_sole_contact_footprint_mm2": 18303.045040342302,
+            "Right_inner_floor_mm": -0.0004734073968393204,
+            "Right_outer_floor_mm": -0.0005671622602676507,
+            "Right_pad_separation_mm": 69.086836242621,
+            "Right_sole_contact_footprint_mm2": 18303.045820248888,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 18.019620219286494,
+            "cuff_to_hinge_mm": 14.6424425765872
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.0006772116876163636,
+            "Left_inner_floor_mm": 115.56264013051987,
+            "Left_outer_floor_mm": 115.56252092123032,
+            "Left_pad_separation_mm": 69.08679917140866,
+            "Left_sole_contact_footprint_mm2": 18303.0429190027,
+            "Right_inner_floor_mm": -0.0005855110316588252,
+            "Right_outer_floor_mm": -0.0006772116876163636,
+            "Right_pad_separation_mm": 69.086836242621,
+            "Right_sole_contact_footprint_mm2": 18303.044853166917,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 17.27940359062824,
+            "cuff_to_hinge_mm": 14.65679332613945
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.0006712771210004576,
+            "Left_inner_floor_mm": 109.7322478890419,
+            "Left_outer_floor_mm": 109.73212867975235,
+            "Left_pad_separation_mm": 69.08679917139702,
+            "Left_sole_contact_footprint_mm2": 18303.046974507186,
+            "Right_inner_floor_mm": -0.0005715169208997395,
+            "Right_outer_floor_mm": -0.0006712771210004576,
+            "Right_pad_separation_mm": 69.08683624263095,
+            "Right_sole_contact_footprint_mm2": 18303.04853431719,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 16.376548205000937,
+            "cuff_to_hinge_mm": 14.673964120447636
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.0005772056965724914,
+            "Left_inner_floor_mm": 101.6707569360733,
+            "Left_outer_floor_mm": 101.67066007852554,
+            "Left_pad_separation_mm": 69.08680591160031,
+            "Left_sole_contact_footprint_mm2": 18303.04120321147,
+            "Right_inner_floor_mm": -0.000475188528525905,
+            "Right_outer_floor_mm": -0.0005772056965724914,
+            "Right_pad_separation_mm": 69.08683624263095,
+            "Right_sole_contact_footprint_mm2": 18303.04628819146,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 15.346033168691505,
+            "cuff_to_hinge_mm": 14.693877659738064
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.0006650931254625903,
+            "Left_inner_floor_mm": 91.6493684053421,
+            "Left_outer_floor_mm": 91.64925664663315,
+            "Left_pad_separation_mm": 69.08680591160031,
+            "Left_sole_contact_footprint_mm2": 18303.045321108933,
+            "Right_inner_floor_mm": -0.0005804545253340621,
+            "Right_outer_floor_mm": -0.0006650931254625903,
+            "Right_pad_separation_mm": 69.08684972307405,
+            "Right_sole_contact_footprint_mm2": 18303.048159963088,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 14.227893635519983,
+            "cuff_to_hinge_mm": 14.716049656271935
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.0007365943019976839,
+            "Left_inner_floor_mm": 80.10639250278473,
+            "Left_outer_floor_mm": 80.10631799697876,
+            "Left_pad_separation_mm": 69.08678906100465,
+            "Left_sole_contact_footprint_mm2": 18303.03745966866,
+            "Right_inner_floor_mm": -0.0006417263307412213,
+            "Right_outer_floor_mm": -0.0007365943019976839,
+            "Right_pad_separation_mm": 69.0868193920672,
+            "Right_sole_contact_footprint_mm2": 18303.040142542137,
+            "hip_transfer_mm": -177.55955457687378,
+            "elbow_bend_deg": 13.065099179328564,
+            "cuff_to_hinge_mm": 14.739766716957092
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.000594723815083853,
+            "Left_inner_floor_mm": 67.60014593601227,
+            "Left_outer_floor_mm": 67.6000565290451,
+            "Left_pad_separation_mm": 69.08680591156336,
+            "Left_sole_contact_footprint_mm2": 18303.0377404354,
+            "Right_inner_floor_mm": -0.0004889459432888543,
+            "Right_outer_floor_mm": -0.000594723815083853,
+            "Right_pad_separation_mm": 69.08683624270438,
+            "Right_sole_contact_footprint_mm2": 18303.04725527332,
+            "hip_transfer_mm": -175.43098330497742,
+            "elbow_bend_deg": 11.90241742125845,
+            "cuff_to_hinge_mm": 14.76428471505642
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.00041511938775329327,
+            "Left_inner_floor_mm": 54.75187301635742,
+            "Left_outer_floor_mm": 54.75177988409996,
+            "Left_pad_separation_mm": 69.08678906099672,
+            "Left_sole_contact_footprint_mm2": 18303.046912114263,
+            "Right_inner_floor_mm": -0.0003036099656128499,
+            "Right_outer_floor_mm": -0.00041511938775329327,
+            "Right_pad_separation_mm": 69.08683624268028,
+            "Right_sole_contact_footprint_mm2": 18303.043137376408,
+            "hip_transfer_mm": -171.55097424983978,
+            "elbow_bend_deg": 10.784611713582612,
+            "cuff_to_hinge_mm": 14.788604341447353
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.0007236492365336744,
+            "Left_inner_floor_mm": 42.1874038875103,
+            "Left_outer_floor_mm": 42.18732938170433,
+            "Left_pad_separation_mm": 69.086805911551,
+            "Left_sole_contact_footprint_mm2": 18303.045945031514,
+            "Right_inner_floor_mm": -0.0006297789241216378,
+            "Right_outer_floor_mm": -0.0007236492365336744,
+            "Right_pad_separation_mm": 69.08683624265957,
+            "Right_sole_contact_footprint_mm2": 18303.050998816238,
+            "hip_transfer_mm": -166.03150963783264,
+            "elbow_bend_deg": 9.754173516901346,
+            "cuff_to_hinge_mm": 14.811549335718155
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.0005871995085726667,
+            "Left_inner_floor_mm": 30.490178614854813,
+            "Left_outer_floor_mm": 30.49011155962944,
+            "Left_pad_separation_mm": 69.08677558045692,
+            "Left_sole_contact_footprint_mm2": 18303.04525871651,
+            "Right_inner_floor_mm": -0.0004870426550951379,
+            "Right_outer_floor_mm": -0.0005871995085726667,
+            "Right_pad_separation_mm": 69.0868193921122,
+            "Right_sole_contact_footprint_mm2": 18303.04553948281,
+            "hip_transfer_mm": -158.98451209068298,
+            "elbow_bend_deg": 8.85028165006749,
+            "cuff_to_hinge_mm": 14.831858687102795
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.0005884387519472511,
+            "Left_inner_floor_mm": 20.168697461485863,
+            "Left_outer_floor_mm": 20.16863040626049,
+            "Left_pad_separation_mm": 69.08677558045692,
+            "Left_sole_contact_footprint_mm2": 18303.040017754847,
+            "Right_inner_floor_mm": -0.0004946657554683043,
+            "Right_outer_floor_mm": -0.0005884387519472511,
+            "Right_pad_separation_mm": 69.08683624263095,
+            "Right_sole_contact_footprint_mm2": 18303.044198046402,
+            "hip_transfer_mm": -150.52206814289093,
+            "elbow_bend_deg": 8.106947893826772,
+            "cuff_to_hinge_mm": 14.848554506897926
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.0004200840635348868,
+            "Left_inner_floor_mm": 11.645427905023098,
+            "Left_outer_floor_mm": 11.645352467894554,
+            "Left_pad_separation_mm": 69.08677558046338,
+            "Left_sole_contact_footprint_mm2": 18303.04129679794,
+            "Right_inner_floor_mm": -0.0003183518515470496,
+            "Right_outer_floor_mm": -0.0004200840635348868,
+            "Right_pad_separation_mm": 69.08683624268028,
+            "Right_sole_contact_footprint_mm2": 18303.047785608538,
+            "hip_transfer_mm": -140.75614511966705,
+            "elbow_bend_deg": 7.551692787892463,
+            "cuff_to_hinge_mm": 14.860660769045353
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.0005744384452555096,
+            "Left_inner_floor_mm": 5.261531565338373,
+            "Left_outer_floor_mm": 5.261457525193691,
+            "Left_pad_separation_mm": 69.08677558045487,
+            "Left_sole_contact_footprint_mm2": 18303.03745966866,
+            "Right_inner_floor_mm": -0.00046473732595586625,
+            "Right_outer_floor_mm": -0.0005744384452555096,
+            "Right_pad_separation_mm": 69.08683624270438,
+            "Right_sole_contact_footprint_mm2": 18303.04553948281,
+            "hip_transfer_mm": -129.79868054389954,
+            "elbow_bend_deg": 7.205001777132725,
+            "cuff_to_hinge_mm": 14.867418445646763
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.0004648048843591823,
+            "Left_inner_floor_mm": 1.2989784590899944,
+            "Left_outer_floor_mm": 1.2989022070541978,
+            "Left_pad_separation_mm": 69.08678906093718,
+            "Left_sole_contact_footprint_mm2": 18303.041421585232,
+            "Right_inner_floor_mm": -0.0003664775647393981,
+            "Right_outer_floor_mm": -0.0004648048843591823,
+            "Right_pad_separation_mm": 69.08683624266952,
+            "Right_sole_contact_footprint_mm2": 18303.050468480465,
+            "hip_transfer_mm": -117.76169389486313,
+            "elbow_bend_deg": 7.0798876525769,
+            "cuff_to_hinge_mm": 14.86841682344675
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.00045223305278341286,
+            "Left_inner_floor_mm": 0.0008538451652384538,
+            "Left_outer_floor_mm": 0.0007869253408898658,
+            "Left_pad_separation_mm": 69.08677558044778,
+            "Left_sole_contact_footprint_mm2": 18303.040922443837,
+            "Right_inner_floor_mm": -0.0003509811961066589,
+            "Right_outer_floor_mm": -0.00045223305278341286,
+            "Right_pad_separation_mm": 69.08681939208809,
+            "Right_sole_contact_footprint_mm2": 18303.04681852657,
+            "hip_transfer_mm": -104.7571450471878,
+            "elbow_bend_deg": 7.182356284939547,
+            "cuff_to_hinge_mm": 14.86352737993002
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.00028501062843133695,
+            "Left_inner_floor_mm": 0.0009156918849839712,
+            "Left_outer_floor_mm": 0.0008536106292922341,
+            "Left_pad_separation_mm": 69.08677558046057,
+            "Left_sole_contact_footprint_mm2": 18303.042170293436,
+            "Right_inner_floor_mm": -0.00017918539185757254,
+            "Right_outer_floor_mm": -0.00028501062843133695,
+            "Right_pad_separation_mm": 69.08681939212293,
+            "Right_sole_contact_footprint_mm2": 18303.042388667644,
+            "hip_transfer_mm": -90.89701622724533,
+            "elbow_bend_deg": 7.5094651433488595,
+            "cuff_to_hinge_mm": 14.852872118353844
+          },
+          {
+            "frame": 27,
+            "floor_mm": -7.004194912951789e-05,
+            "Left_inner_floor_mm": 0.0007699175057496177,
+            "Left_outer_floor_mm": 0.0007047231065371307,
+            "Left_pad_separation_mm": 69.08678906095555,
+            "Left_sole_contact_footprint_mm2": 18303.03334177108,
+            "Right_inner_floor_mm": 3.082709554291796e-05,
+            "Right_outer_floor_mm": -7.004194912951789e-05,
+            "Right_pad_separation_mm": 69.08683624269362,
+            "Right_sole_contact_footprint_mm2": 18303.05739403648,
+            "hip_transfer_mm": -76.29332691431046,
+            "elbow_bend_deg": 8.049834705760771,
+            "cuff_to_hinge_mm": 14.837099239230156
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.00017698610577099316,
+            "Left_inner_floor_mm": 0.0008160272955137771,
+            "Left_outer_floor_mm": 0.0007397118224616861,
+            "Left_pad_separation_mm": 69.08677558046313,
+            "Left_sole_contact_footprint_mm2": 18303.04360531776,
+            "Right_inner_floor_mm": -8.315016941651265e-05,
+            "Right_outer_floor_mm": -0.00017698610577099316,
+            "Right_pad_separation_mm": 69.08683624272095,
+            "Right_sole_contact_footprint_mm2": 18303.04426043905,
+            "hip_transfer_mm": -61.05804815888405,
+            "elbow_bend_deg": 8.78381622548045,
+            "cuff_to_hinge_mm": 14.817017130553722
+          },
+          {
+            "frame": 29,
+            "floor_mm": -5.2214375045878114e-05,
+            "Left_inner_floor_mm": 0.000649420371701126,
+            "Left_outer_floor_mm": 0.0005659463226947992,
+            "Left_pad_separation_mm": 69.08677558048248,
+            "Left_sole_contact_footprint_mm2": 18303.043230963656,
+            "Right_inner_floor_mm": 3.3537446597620146e-05,
+            "Right_outer_floor_mm": -5.2214375045878114e-05,
+            "Right_pad_separation_mm": 69.08681939203957,
+            "Right_sole_contact_footprint_mm2": 18303.04628819146,
+            "hip_transfer_mm": -45.30314356088638,
+            "elbow_bend_deg": 9.683138695759567,
+            "cuff_to_hinge_mm": 14.793535694479942
+          },
+          {
+            "frame": 30,
+            "floor_mm": 8.244937532708718e-05,
+            "Left_inner_floor_mm": 0.0006889893029438099,
+            "Left_outer_floor_mm": 0.0006097241680436127,
+            "Left_pad_separation_mm": 69.08678906094839,
+            "Left_sole_contact_footprint_mm2": 18303.040516896017,
+            "Right_inner_floor_mm": 0.0001762934402904648,
+            "Right_outer_floor_mm": 8.244937532708718e-05,
+            "Right_pad_separation_mm": 69.08683624268367,
+            "Right_sole_contact_footprint_mm2": 18303.049657379943,
+            "hip_transfer_mm": -29.140619561076164,
+            "elbow_bend_deg": 10.713220868830346,
+            "cuff_to_hinge_mm": 14.768095687031746
+          },
+          {
+            "frame": 31,
+            "floor_mm": 1.3005973187318887e-05,
+            "Left_inner_floor_mm": 0.00037435091826409916,
+            "Left_outer_floor_mm": 0.0003069237095587596,
+            "Left_pad_separation_mm": 69.08677558046706,
+            "Left_sole_contact_footprint_mm2": 18303.04054808973,
+            "Right_inner_floor_mm": 0.00010690348517528037,
+            "Right_outer_floor_mm": 1.3005973187318887e-05,
+            "Right_pad_separation_mm": 69.08681939207814,
+            "Right_sole_contact_footprint_mm2": 18303.03714770798,
+            "hip_transfer_mm": -12.682457454502583,
+            "elbow_bend_deg": 11.833774020099822,
+            "cuff_to_hinge_mm": 14.741689898073673
+          },
+          {
+            "frame": 32,
+            "floor_mm": 0.00014999808684024174,
+            "Left_inner_floor_mm": 0.00039272686080948915,
+            "Left_outer_floor_mm": 0.0003179505370098923,
+            "Left_pad_separation_mm": 69.08678906096286,
+            "Left_sole_contact_footprint_mm2": 18303.03926904664,
+            "Right_inner_floor_mm": 0.000244038318442108,
+            "Right_outer_floor_mm": 0.00014999808684024174,
+            "Right_pad_separation_mm": 69.08683624265957,
+            "Right_sole_contact_footprint_mm2": 18303.043199769054,
+            "hip_transfer_mm": 3.9593586698174477,
+            "elbow_bend_deg": 13.001486212493651,
+            "cuff_to_hinge_mm": 14.715610072016716
+          },
+          {
+            "frame": 33,
+            "floor_mm": 0.00019255951144714345,
+            "Left_inner_floor_mm": 0.00033950215083677904,
+            "Left_outer_floor_mm": 0.00024004498300200794,
+            "Left_pad_separation_mm": 69.08677558051556,
+            "Left_sole_contact_footprint_mm2": 18303.04338694466,
+            "Right_inner_floor_mm": 0.0002767081639376556,
+            "Right_outer_floor_mm": 0.00019255951144714345,
+            "Right_pad_separation_mm": 69.08683624265042,
+            "Right_sole_contact_footprint_mm2": 18303.04800398197,
+            "hip_transfer_mm": 20.67284658551216,
+            "elbow_bend_deg": 14.170696777636651,
+            "cuff_to_hinge_mm": 14.690865762531757
+          },
+          {
+            "frame": 34,
+            "floor_mm": 0.0003231961045457865,
+            "Left_inner_floor_mm": 0.00040810351720210747,
+            "Left_outer_floor_mm": 0.0003231961045457865,
+            "Left_pad_separation_mm": 69.08678906094526,
+            "Left_sole_contact_footprint_mm2": 18303.041421585232,
+            "Right_inner_floor_mm": 0.00047364989086418063,
+            "Right_outer_floor_mm": 0.00040653480937180575,
+            "Right_pad_separation_mm": 69.0868362426212,
+            "Right_sole_contact_footprint_mm2": 18303.05302656898,
+            "hip_transfer_mm": 37.346020340919495,
+            "elbow_bend_deg": 15.296230844358359,
+            "cuff_to_hinge_mm": 14.66793566942215
+          },
+          {
+            "frame": 35,
+            "floor_mm": 9.470848283399391e-05,
+            "Left_inner_floor_mm": 0.00018596483641886152,
+            "Left_outer_floor_mm": 9.470848283399391e-05,
+            "Left_pad_separation_mm": 69.08678906099755,
+            "Left_sole_contact_footprint_mm2": 18303.039113065854,
+            "Right_inner_floor_mm": 0.00042816827772185206,
+            "Right_outer_floor_mm": 0.000354323958617897,
+            "Right_pad_separation_mm": 69.08681939203976,
+            "Right_sole_contact_footprint_mm2": 18303.041327997427,
+            "hip_transfer_mm": 53.86689305305481,
+            "elbow_bend_deg": 16.3345322963216,
+            "cuff_to_hinge_mm": 14.647762291133404
+          },
+          {
+            "frame": 36,
+            "floor_mm": -6.433083399315365e-06,
+            "Left_inner_floor_mm": 9.302408443545573e-05,
+            "Left_outer_floor_mm": -6.433083399315365e-06,
+            "Left_pad_separation_mm": 69.08675872990487,
+            "Left_sole_contact_footprint_mm2": 18303.039425027422,
+            "Right_inner_floor_mm": 0.00040761517539067427,
+            "Right_outer_floor_mm": 0.0003272348862992658,
+            "Right_pad_separation_mm": 69.08683624263868,
+            "Right_sole_contact_footprint_mm2": 18303.048159963088,
+            "hip_transfer_mm": 70.12347877025604,
+            "elbow_bend_deg": 17.245496824041005,
+            "cuff_to_hinge_mm": 14.6306362003088
+          },
+          {
+            "frame": 37,
+            "floor_mm": -1.9741236201298307e-05,
+            "Left_inner_floor_mm": 7.333007090437604e-05,
+            "Left_outer_floor_mm": -1.9741236201298307e-05,
+            "Left_pad_separation_mm": 69.08678906097988,
+            "Left_sole_contact_footprint_mm2": 18303.047130487583,
+            "Right_inner_floor_mm": 0.0006231501288311847,
+            "Right_outer_floor_mm": 0.0005457566203403985,
+            "Right_pad_separation_mm": 69.08683624262954,
+            "Right_sole_contact_footprint_mm2": 18303.046132210344,
+            "hip_transfer_mm": 86.00380271673203,
+            "elbow_bend_deg": 17.994176057080907,
+            "cuff_to_hinge_mm": 14.616693370044231
+          },
+          {
+            "frame": 38,
+            "floor_mm": 7.492475617709715e-05,
+            "Left_inner_floor_mm": 0.0001592548244389036,
+            "Left_outer_floor_mm": 7.492475617709715e-05,
+            "Left_pad_separation_mm": 69.08678906095652,
+            "Left_sole_contact_footprint_mm2": 18303.04709929198,
+            "Right_inner_floor_mm": 0.0007114538789210201,
+            "Right_outer_floor_mm": 0.0006466104878199985,
+            "Right_pad_separation_mm": 69.0868362426212,
+            "Right_sole_contact_footprint_mm2": 18303.04276302208,
+            "hip_transfer_mm": 101.39588266611099,
+            "elbow_bend_deg": 18.55169366317778,
+            "cuff_to_hinge_mm": 14.604602940380573
+          },
+          {
+            "frame": 39,
+            "floor_mm": 1.5895835758783505e-05,
+            "Left_inner_floor_mm": 0.00011879677686010837,
+            "Left_outer_floor_mm": 1.5895835758783505e-05,
+            "Left_pad_separation_mm": 69.08677558053326,
+            "Left_sole_contact_footprint_mm2": 18303.035868663996,
+            "Right_inner_floor_mm": 0.00065011175820473,
+            "Right_outer_floor_mm": 0.0005855460472048435,
+            "Right_pad_separation_mm": 69.08684972306571,
+            "Right_sole_contact_footprint_mm2": 18303.046880919104,
+            "hip_transfer_mm": 116.18770658969879,
+            "elbow_bend_deg": 18.896701886080756,
+            "cuff_to_hinge_mm": 14.593714848160744
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.0002834296424225613,
+            "Left_inner_floor_mm": -0.00019152454910909,
+            "Left_outer_floor_mm": -0.0002834296424225613,
+            "Left_pad_separation_mm": 69.08678906097988,
+            "Left_sole_contact_footprint_mm2": 18303.042170293436,
+            "Right_inner_floor_mm": 1.2986207148060203,
+            "Right_outer_floor_mm": 1.2985615758225322,
+            "Right_pad_separation_mm": 69.08683624261371,
+            "Right_sole_contact_footprint_mm2": 18303.047473647304,
+            "hip_transfer_mm": 130.26730716228485,
+            "elbow_bend_deg": 19.01599113993503,
+            "cuff_to_hinge_mm": 14.586078003048897
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.0002564938199611788,
+            "Left_inner_floor_mm": -0.00015703660949384357,
+            "Left_outer_floor_mm": -0.0002564938199611788,
+            "Left_pad_separation_mm": 69.08677558050111,
+            "Left_sole_contact_footprint_mm2": 18303.046381779153,
+            "Right_inner_floor_mm": 5.261369980871677,
+            "Right_outer_floor_mm": 5.261303391307592,
+            "Right_pad_separation_mm": 69.08683624260347,
+            "Right_sole_contact_footprint_mm2": 18303.048159963088,
+            "hip_transfer_mm": 143.52267980575562,
+            "elbow_bend_deg": 18.905186688577206,
+            "cuff_to_hinge_mm": 14.582698233425617
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.00027628351517705596,
+            "Left_inner_floor_mm": -0.00017488599723947118,
+            "Left_outer_floor_mm": -0.00027628351517705596,
+            "Left_pad_separation_mm": 69.08677558051556,
+            "Left_sole_contact_footprint_mm2": 18303.03692933377,
+            "Right_inner_floor_mm": 11.645054444670677,
+            "Right_outer_floor_mm": 11.64498645812273,
+            "Right_pad_separation_mm": 69.08681939202202,
+            "Right_sole_contact_footprint_mm2": 18303.040891250454,
+            "hip_transfer_mm": 155.8419018983841,
+            "elbow_bend_deg": 18.56871961723133,
+            "cuff_to_hinge_mm": 14.583856798708439
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.00043849325948031037,
+            "Left_inner_floor_mm": -0.0003412346814002376,
+            "Left_outer_floor_mm": -0.00043849325948031037,
+            "Left_pad_separation_mm": 69.08677558050586,
+            "Left_sole_contact_footprint_mm2": 18303.04054808973,
+            "Right_inner_floor_mm": 20.16856148838997,
+            "Right_outer_floor_mm": 20.16851305961609,
+            "Right_pad_separation_mm": 69.08681939202624,
+            "Right_sole_contact_footprint_mm2": 18303.045383501692,
+            "hip_transfer_mm": 167.11290180683136,
+            "elbow_bend_deg": 18.0196646155161,
+            "cuff_to_hinge_mm": 14.589293859899044
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.0004945079581375467,
+            "Left_inner_floor_mm": -0.0004028699436275929,
+            "Left_outer_floor_mm": -0.0004945079581375467,
+            "Left_pad_separation_mm": 69.08678906095417,
+            "Left_sole_contact_footprint_mm2": 18303.040891250123,
+            "Right_inner_floor_mm": 30.490050092339516,
+            "Right_outer_floor_mm": 30.489979311823845,
+            "Right_pad_separation_mm": 69.08683624260446,
+            "Right_sole_contact_footprint_mm2": 18303.046631349407,
+            "hip_transfer_mm": 177.22375690937042,
+            "elbow_bend_deg": 17.279311383074447,
+            "cuff_to_hinge_mm": 14.597753994166851
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.00038153683590280707,
+            "Left_inner_floor_mm": -0.00029698082926188363,
+            "Left_outer_floor_mm": -0.00038153683590280707,
+            "Left_pad_separation_mm": 69.08677558048248,
+            "Left_sole_contact_footprint_mm2": 18303.039425027422,
+            "Right_inner_floor_mm": 42.187172919511795,
+            "Right_outer_floor_mm": 42.18711704015732,
+            "Right_pad_separation_mm": 69.0868362426145,
+            "Right_sole_contact_footprint_mm2": 18303.039768187813,
+            "hip_transfer_mm": 186.0624998807907,
+            "elbow_bend_deg": 16.376548205000937,
+            "cuff_to_hinge_mm": 14.607753604650497
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.00037358660165409674,
+            "Left_inner_floor_mm": -0.0002899698756664293,
+            "Left_outer_floor_mm": -0.00037358660165409674,
+            "Left_pad_separation_mm": 69.08678906094526,
+            "Left_sole_contact_footprint_mm2": 18303.040516896242,
+            "Right_inner_floor_mm": 54.751500487327576,
+            "Right_outer_floor_mm": 54.751429706811905,
+            "Right_pad_separation_mm": 69.08683624264303,
+            "Right_sole_contact_footprint_mm2": 18303.045913837133,
+            "hip_transfer_mm": 193.5170739889145,
+            "elbow_bend_deg": 15.346033168691505,
+            "cuff_to_hinge_mm": 14.618175104260445
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.00043209126943111187,
+            "Left_inner_floor_mm": -0.00032933303373283707,
+            "Left_outer_floor_mm": -0.00043209126943111187,
+            "Left_pad_separation_mm": 69.08678906096388,
+            "Left_sole_contact_footprint_mm2": 18303.03873871175,
+            "Right_inner_floor_mm": 67.599818110466,
+            "Right_outer_floor_mm": 67.59975105524063,
+            "Right_pad_separation_mm": 69.08682613234608,
+            "Right_sole_contact_footprint_mm2": 18303.046225798756,
+            "hip_transfer_mm": 199.47554171085358,
+            "elbow_bend_deg": 14.227893635519983,
+            "cuff_to_hinge_mm": 14.630562625825405
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.0004895028951068525,
+            "Left_inner_floor_mm": -0.0004051499331580999,
+            "Left_outer_floor_mm": -0.0004895028951068525,
+            "Left_pad_separation_mm": 69.08678906097097,
+            "Left_sole_contact_footprint_mm2": 18303.041140818597,
+            "Right_inner_floor_mm": 80.10612428188324,
+            "Right_outer_floor_mm": 80.10604232549667,
+            "Right_pad_separation_mm": 69.08681939209413,
+            "Right_sole_contact_footprint_mm2": 18303.051185993292,
+            "hip_transfer_mm": 203.82587611675262,
+            "elbow_bend_deg": 13.064978797244443,
+            "cuff_to_hinge_mm": 14.644576236605644
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.0005254283905742341,
+            "Left_inner_floor_mm": -0.00043828467255480064,
+            "Left_outer_floor_mm": -0.0005254283905742341,
+            "Left_pad_separation_mm": 69.08677558047123,
+            "Left_sole_contact_footprint_mm2": 18303.043012589114,
+            "Right_inner_floor_mm": 91.64907783269882,
+            "Right_outer_floor_mm": 91.64898842573166,
+            "Right_pad_separation_mm": 69.08683624266071,
+            "Right_sole_contact_footprint_mm2": 18303.048253551115,
+            "hip_transfer_mm": 206.45615458488464,
+            "elbow_bend_deg": 11.90241742125845,
+            "cuff_to_hinge_mm": 14.659945853054523
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.00046776017370575573,
+            "Left_inner_floor_mm": -0.00036830300587098463,
+            "Left_outer_floor_mm": -0.00046776017370575573,
+            "Left_pad_separation_mm": 69.08678906096388,
+            "Left_sole_contact_footprint_mm2": 18303.041140818597,
+            "Right_inner_floor_mm": 101.67049616575241,
+            "Right_outer_floor_mm": 101.67041420936584,
+            "Right_pad_separation_mm": 69.08682613233644,
+            "Right_sole_contact_footprint_mm2": 18303.046194603325,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 10.784538289049035,
+            "cuff_to_hinge_mm": 14.675868675112724
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.000562253376301669,
+            "Left_inner_floor_mm": -0.0004691819981417211,
+            "Left_outer_floor_mm": -0.000562253376301669,
+            "Left_pad_separation_mm": 69.08677558048014,
+            "Left_sole_contact_footprint_mm2": 18303.0382707704,
+            "Right_inner_floor_mm": 109.73206162452698,
+            "Right_outer_floor_mm": 109.73194241523743,
+            "Right_pad_separation_mm": 69.08683624271734,
+            "Right_sole_contact_footprint_mm2": 18303.047192880895,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 9.754173516901346,
+            "cuff_to_hinge_mm": 14.691688120365143
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.00040469279838362127,
+            "Left_inner_floor_mm": -0.00033574838198546786,
+            "Left_outer_floor_mm": -0.00040469279838362127,
+            "Left_pad_separation_mm": 69.08677558045581,
+            "Left_sole_contact_footprint_mm2": 18303.04338694466,
+            "Right_inner_floor_mm": 115.56239426136017,
+            "Right_outer_floor_mm": 115.5623123049736,
+            "Right_pad_separation_mm": 69.08681939213069,
+            "Right_sole_contact_footprint_mm2": 18303.04522752124,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 8.850369588753054,
+            "cuff_to_hinge_mm": 14.70625028014183
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.00047512696710327873,
+            "Left_inner_floor_mm": -0.00039923941130837193,
+            "Left_outer_floor_mm": -0.00047512696710327873,
+            "Left_pad_separation_mm": 69.08678906096286,
+            "Left_sole_contact_footprint_mm2": 18303.04404206573,
+            "Right_inner_floor_mm": 119.08315867185593,
+            "Right_outer_floor_mm": 119.08306926488876,
+            "Right_pad_separation_mm": 69.08681939213069,
+            "Right_sole_contact_footprint_mm2": 18303.04900225982,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 8.107044370248799,
+            "cuff_to_hinge_mm": 14.719144441187382
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.00041495380287415173,
+            "Left_inner_floor_mm": -0.0003199314733137726,
+            "Left_outer_floor_mm": -0.00041495380287415173,
+            "Left_pad_separation_mm": 69.08678906095417,
+            "Left_sole_contact_footprint_mm2": 18303.038145982886,
+            "Right_inner_floor_mm": 120.41022628545761,
+            "Right_outer_floor_mm": 120.41012197732925,
+            "Right_pad_separation_mm": 69.08681939214073,
+            "Right_sole_contact_footprint_mm2": 18303.042139098223,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 7.551692787892463,
+            "cuff_to_hinge_mm": 14.729379676282406
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.0005519741534953937,
+            "Left_inner_floor_mm": -0.00045261845116328914,
+            "Left_outer_floor_mm": -0.0005519741534953937,
+            "Left_pad_separation_mm": 69.08677558048986,
+            "Left_sole_contact_footprint_mm2": 18303.040922443837,
+            "Right_inner_floor_mm": 119.82637643814087,
+            "Right_outer_floor_mm": 119.8262944817543,
+            "Right_pad_separation_mm": 69.08681939213069,
+            "Right_sole_contact_footprint_mm2": 18303.0479103935,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 7.205001777132725,
+            "cuff_to_hinge_mm": 14.736415818333626
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.0005495256232279644,
+            "Left_inner_floor_mm": -0.00047313062623288715,
+            "Left_outer_floor_mm": -0.0005495256232279644,
+            "Left_pad_separation_mm": 69.08678906092912,
+            "Left_sole_contact_footprint_mm2": 18303.040173735742,
+            "Right_inner_floor_mm": 117.73843318223953,
+            "Right_outer_floor_mm": 117.73833632469177,
+            "Right_pad_separation_mm": 69.08682613241518,
+            "Right_sole_contact_footprint_mm2": 18303.04672493843,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 7.0798876525769,
+            "cuff_to_hinge_mm": 14.739815145730972
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.0005480807203639415,
+            "Left_inner_floor_mm": -0.00045597261078000884,
+            "Left_outer_floor_mm": -0.0005480807203639415,
+            "Left_pad_separation_mm": 69.0867755804721,
+            "Left_sole_contact_footprint_mm2": 18303.037771629115,
+            "Right_inner_floor_mm": 114.61720615625381,
+            "Right_outer_floor_mm": 114.61710184812546,
+            "Right_pad_separation_mm": 69.08681939215158,
+            "Right_sole_contact_footprint_mm2": 18303.049750968414,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 7.1824655679662675,
+            "cuff_to_hinge_mm": 14.739499427378178
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.000492875528834702,
+            "Left_inner_floor_mm": -0.00041484463508822955,
+            "Left_outer_floor_mm": -0.000492875528834702,
+            "Left_pad_separation_mm": 69.0867755804551,
+            "Left_sole_contact_footprint_mm2": 18303.036773353433,
+            "Right_inner_floor_mm": 110.94077676534653,
+            "Right_outer_floor_mm": 110.94067990779877,
+            "Right_pad_separation_mm": 69.0868261323738,
+            "Right_sole_contact_footprint_mm2": 18303.04950139916,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 7.5094651433488595,
+            "cuff_to_hinge_mm": 14.735430479049683
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.0006225930064829299,
+            "Left_inner_floor_mm": -0.0005282271899886837,
+            "Left_outer_floor_mm": -0.0006225930064829299,
+            "Left_pad_separation_mm": 69.08678906094613,
+            "Left_sole_contact_footprint_mm2": 18303.0420455077,
+            "Right_inner_floor_mm": 107.1464791893959,
+            "Right_outer_floor_mm": 107.14638233184814,
+            "Right_pad_separation_mm": 69.08681265186041,
+            "Right_sole_contact_footprint_mm2": 18303.051185993292,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 8.0497373755651,
+            "cuff_to_hinge_mm": 14.727966859936714
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.0005054309895058395,
+            "Left_inner_floor_mm": -0.00042903602093247173,
+            "Left_outer_floor_mm": -0.0005054309895058395,
+            "Left_pad_separation_mm": 69.08680591151794,
+            "Left_sole_contact_footprint_mm2": 18303.03739727468,
+            "Right_inner_floor_mm": 103.59764099121094,
+            "Right_outer_floor_mm": 103.59753668308258,
+            "Right_pad_separation_mm": 69.08681939214073,
+            "Right_sole_contact_footprint_mm2": 18303.046506564668,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 8.783727433021241,
+            "cuff_to_hinge_mm": 14.717652462422848
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.000517478440542618,
+            "Left_inner_floor_mm": -0.0004337343284532835,
+            "Left_outer_floor_mm": -0.000517478440542618,
+            "Left_pad_separation_mm": 69.08677558047123,
+            "Left_sole_contact_footprint_mm2": 18303.036929333994,
+            "Right_inner_floor_mm": 100.57079046964645,
+            "Right_outer_floor_mm": 100.57070106267929,
+            "Right_pad_separation_mm": 69.08683624274266,
+            "Right_sole_contact_footprint_mm2": 18303.048596709505,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 9.683057587263173,
+            "cuff_to_hinge_mm": 14.70529567450285
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.0006709797162329778,
+            "Left_inner_floor_mm": -0.0005870325594514725,
+            "Left_outer_floor_mm": -0.0006709797162329778,
+            "Left_pad_separation_mm": 69.08680591154534,
+            "Left_sole_contact_footprint_mm2": 18303.044291633872,
+            "Right_inner_floor_mm": 98.262719810009,
+            "Right_outer_floor_mm": 98.26262295246124,
+            "Right_pad_separation_mm": 69.08683624267557,
+            "Right_sole_contact_footprint_mm2": 18303.050936424148,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 10.713220868830346,
+            "cuff_to_hinge_mm": 14.691606163978577
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.00047137245928752236,
+            "Left_inner_floor_mm": -0.00040201007323048543,
+            "Left_outer_floor_mm": -0.00047137245928752236,
+            "Left_pad_separation_mm": 69.08678906092985,
+            "Left_sole_contact_footprint_mm2": 18303.04351173073,
+            "Right_inner_floor_mm": 96.80724143981934,
+            "Right_outer_floor_mm": 96.80714458227158,
+            "Right_pad_separation_mm": 69.08681939216123,
+            "Right_sole_contact_footprint_mm2": 18303.045913837133,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 11.83390635501499,
+            "cuff_to_hinge_mm": 14.677408151328564
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.0006752256354047859,
+            "Left_inner_floor_mm": -0.0006222786623766297,
+            "Left_outer_floor_mm": -0.0006752256354047859,
+            "Left_pad_separation_mm": 69.08680591156887,
+            "Left_sole_contact_footprint_mm2": 18303.042981395734,
+            "Right_inner_floor_mm": 96.30308300256729,
+            "Right_outer_floor_mm": 96.30299359560013,
+            "Right_pad_separation_mm": 69.08681939210337,
+            "Right_sole_contact_footprint_mm2": 18303.04628819146,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 13.001486212493651,
+            "cuff_to_hinge_mm": 14.663399197161198
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Left inner pad/Left outer pad": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right inner pad/Right outer pad": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Hinge": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Forearm casing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Upper casing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right gathered cuff/Left gathered cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "Right_inner_floor_mm": [
+            2e-05,
+            0.00035
+          ],
+          "Right_sole_contact_footprint_mm2": [
+            18303.03918,
+            18303.05066
+          ],
+          "cuff_to_hinge_mm": [
+            14.75609,
+            14.84937
+          ],
+          "Left_inner_floor_mm": [
+            3e-05,
+            0.00036
+          ],
+          "Left_sole_contact_footprint_mm2": [
+            18303.03927,
+            18303.049
+          ],
+          "Right_pad_separation_mm": [
+            69.08681,
+            69.08684
+          ],
+          "Left_pad_separation_mm": [
+            69.08681,
+            69.08684
+          ],
+          "hip_transfer_mm": [
+            0.0,
+            0.0
+          ],
+          "elbow_bend_deg": [
+            5.94433,
+            8.30305
+          ],
+          "Left_outer_floor_mm": [
+            -1e-05,
+            0.00034
+          ],
+          "Right_outer_floor_mm": [
+            -0.0,
+            0.00031
+          ],
+          "floor_mm": [
+            -1e-05,
+            0.00028
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Left inner pad/Left outer pad": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right inner pad/Right outer pad": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Hinge": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Forearm casing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Upper casing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right gathered cuff/Left gathered cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "Right_inner_floor_mm": [
+            -9e-05,
+            108.54524
+          ],
+          "Right_sole_contact_footprint_mm2": [
+            18303.03811,
+            18303.04997
+          ],
+          "cuff_to_hinge_mm": [
+            14.3509,
+            14.55534
+          ],
+          "Left_inner_floor_mm": [
+            0.00012,
+            108.54524
+          ],
+          "Left_sole_contact_footprint_mm2": [
+            18303.03737,
+            18303.04984
+          ],
+          "Right_pad_separation_mm": [
+            69.08678,
+            69.08681
+          ],
+          "Left_pad_separation_mm": [
+            69.08681,
+            69.08684
+          ],
+          "hip_transfer_mm": [
+            -18.84187,
+            18.84187
+          ],
+          "elbow_bend_deg": [
+            19.04438,
+            29.02871
+          ],
+          "Left_outer_floor_mm": [
+            7e-05,
+            108.54514
+          ],
+          "Right_outer_floor_mm": [
+            -0.00014,
+            108.54515
+          ],
+          "floor_mm": [
+            -0.00014,
+            2.84958
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Left inner pad/Left outer pad": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right inner pad/Right outer pad": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Hinge": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Forearm casing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Upper casing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right gathered cuff/Left gathered cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "Right_inner_floor_mm": [
+            5e-05,
+            33.38385
+          ],
+          "Right_sole_contact_footprint_mm2": [
+            18285.64049,
+            31431.08416
+          ],
+          "cuff_to_hinge_mm": [
+            14.75624,
+            14.84923
+          ],
+          "Left_inner_floor_mm": [
+            7e-05,
+            33.38374
+          ],
+          "Left_sole_contact_footprint_mm2": [
+            18285.6379,
+            31431.07992
+          ],
+          "Right_pad_separation_mm": [
+            69.08635,
+            69.08684
+          ],
+          "Left_pad_separation_mm": [
+            69.08633,
+            69.08684
+          ],
+          "hip_transfer_mm": [
+            -20.89999,
+            20.89999
+          ],
+          "elbow_bend_deg": [
+            5.94486,
+            8.30305
+          ],
+          "Left_outer_floor_mm": [
+            -7e-05,
+            33.38363
+          ],
+          "Right_outer_floor_mm": [
+            -1e-05,
+            33.38378
+          ],
+          "floor_mm": [
+            -7e-05,
+            0.00034
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Left inner pad/Left outer pad": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right inner pad/Right outer pad": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Hinge": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Forearm casing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Upper casing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right gathered cuff/Left gathered cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "Right_inner_floor_mm": [
+            -8e-05,
+            58.61917
+          ],
+          "Right_sole_contact_footprint_mm2": [
+            18303.03315,
+            18303.04997
+          ],
+          "cuff_to_hinge_mm": [
+            14.74771,
+            14.861
+          ],
+          "Left_inner_floor_mm": [
+            0.00017,
+            58.61951
+          ],
+          "Left_sole_contact_footprint_mm2": [
+            18303.03431,
+            18303.04953
+          ],
+          "Right_pad_separation_mm": [
+            69.08679,
+            69.08684
+          ],
+          "Left_pad_separation_mm": [
+            69.08682,
+            69.08684
+          ],
+          "hip_transfer_mm": [
+            -18.84187,
+            18.84187
+          ],
+          "elbow_bend_deg": [
+            2.39591,
+            12.04472
+          ],
+          "Left_outer_floor_mm": [
+            0.00011,
+            58.61944
+          ],
+          "Right_outer_floor_mm": [
+            -0.00012,
+            58.61908
+          ],
+          "floor_mm": [
+            -0.00012,
+            0.0003
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; split soles, weight transfer and elbow clearance; not a live solver"
+  },
+  "40m": {
+    "sha256": "7134e7b176206a29d9f570c0be70f025d37e7311e7fb4a0b114407f9b0039a94",
+    "triangles_by_section": {
+      "Right inner pad": 92,
+      "Left gathered cuff": 168,
+      "Left inner pad": 92,
+      "Hinge": 104,
+      "Right outer pad": 92,
+      "Right gathered cuff": 168,
+      "Upper casing": 90,
+      "Forearm casing": 110,
+      "Left outer pad": 92
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_S101_line_change": {
+        "frames": 65,
+        "contact": {
+          "Left inner pad/Left outer pad": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right inner pad/Right outer pad": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Hinge": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Forearm casing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Upper casing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right gathered cuff/Left gathered cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "Right_inner_floor_mm": [
+            -0.0002,
+            120.41003
+          ],
+          "Right_sole_contact_footprint_mm2": [
+            18302.84111,
+            18302.85521
+          ],
+          "cuff_to_hinge_mm": [
+            15.67364,
+            19.35137
+          ],
+          "Left_inner_floor_mm": [
+            8e-05,
+            120.40975
+          ],
+          "Left_sole_contact_footprint_mm2": [
+            18302.84613,
+            18302.86445
+          ],
+          "Right_pad_separation_mm": [
+            69.08682,
+            69.08686
+          ],
+          "Left_pad_separation_mm": [
+            69.08681,
+            69.08686
+          ],
+          "hip_transfer_mm": [
+            -177.95098,
+            207.26055
+          ],
+          "elbow_bend_deg": [
+            7.07989,
+            19.01599
+          ],
+          "Left_outer_floor_mm": [
+            0.00012,
+            120.40982
+          ],
+          "Right_outer_floor_mm": [
+            -0.00026,
+            120.40997
+          ],
+          "floor_mm": [
+            -0.00026,
+            0.00063
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -7.749287078695488e-05,
+            "Left_inner_floor_mm": 96.30309790372849,
+            "Left_outer_floor_mm": 96.30317240953445,
+            "Left_pad_separation_mm": 69.08683624257434,
+            "Left_sole_contact_footprint_mm2": 18302.85468111037,
+            "Right_inner_floor_mm": -1.529809878775268e-05,
+            "Right_outer_floor_mm": -7.749287078695488e-05,
+            "Right_pad_separation_mm": 69.08686320347606,
+            "Right_sole_contact_footprint_mm2": 18302.848535527104,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 13.001486212493651,
+            "cuff_to_hinge_mm": 17.74139702320099
+          },
+          {
+            "frame": 1,
+            "floor_mm": -8.86504949448863e-05,
+            "Left_inner_floor_mm": 96.8073159456253,
+            "Left_outer_floor_mm": 96.80736809968948,
+            "Left_pad_separation_mm": 69.08682613221953,
+            "Left_sole_contact_footprint_mm2": 18302.853433224354,
+            "Right_inner_floor_mm": -3.8957068682066165e-05,
+            "Right_outer_floor_mm": -8.86504949448863e-05,
+            "Right_pad_separation_mm": 69.08684972300092,
+            "Right_sole_contact_footprint_mm2": 18302.849565015378,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 14.170696777636651,
+            "cuff_to_hinge_mm": 17.344750463962555
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.0001529345468043175,
+            "Left_inner_floor_mm": 98.26267510652542,
+            "Left_outer_floor_mm": 98.26274961233139,
+            "Left_pad_separation_mm": 69.0868261322115,
+            "Left_sole_contact_footprint_mm2": 18302.855835330978,
+            "Right_inner_floor_mm": -8.57701820677903e-05,
+            "Right_outer_floor_mm": -0.0001529345468043175,
+            "Right_pad_separation_mm": 69.08683624255431,
+            "Right_sole_contact_footprint_mm2": 18302.84881631494,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 15.296230844358359,
+            "cuff_to_hinge_mm": 16.997510567307472
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.00011474577377157402,
+            "Left_inner_floor_mm": 100.57075321674347,
+            "Left_outer_floor_mm": 100.57082027196884,
+            "Left_pad_separation_mm": 69.08683624257434,
+            "Left_sole_contact_footprint_mm2": 18302.854493883024,
+            "Right_inner_floor_mm": -5.534394631467876e-05,
+            "Right_outer_floor_mm": -0.00011474577377157402,
+            "Right_pad_separation_mm": 69.0868362425421,
+            "Right_sole_contact_footprint_mm2": 18302.849128249974,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 16.3345322963216,
+            "cuff_to_hinge_mm": 16.71128161251545
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.00012126048432037351,
+            "Left_inner_floor_mm": 103.59746217727661,
+            "Left_outer_floor_mm": 103.59752178192139,
+            "Left_pad_separation_mm": 69.08683624260647,
+            "Left_sole_contact_footprint_mm2": 18302.854337903795,
+            "Right_inner_floor_mm": -5.472008979268139e-05,
+            "Right_outer_floor_mm": -0.00012126048432037351,
+            "Right_pad_separation_mm": 69.0868362425495,
+            "Right_sole_contact_footprint_mm2": 18302.848597918863,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 17.245450720264106,
+            "cuff_to_hinge_mm": 16.492417082190514
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.0001813330641198263,
+            "Left_inner_floor_mm": 107.14636743068695,
+            "Left_outer_floor_mm": 107.14640468358994,
+            "Left_pad_separation_mm": 69.0868261322372,
+            "Left_sole_contact_footprint_mm2": 18302.848940956796,
+            "Right_inner_floor_mm": -0.00012383634384605102,
+            "Right_outer_floor_mm": -0.0001813330641198263,
+            "Right_pad_separation_mm": 69.08683624254373,
+            "Right_sole_contact_footprint_mm2": 18302.84688212336,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 17.994176057080907,
+            "cuff_to_hinge_mm": 16.341734677553177
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.00018386100464340416,
+            "Left_inner_floor_mm": 110.94070971012115,
+            "Left_outer_floor_mm": 110.94080656766891,
+            "Left_pad_separation_mm": 69.08683624258397,
+            "Left_sole_contact_footprint_mm2": 18302.85536740617,
+            "Right_inner_floor_mm": -0.00011325818149998668,
+            "Right_outer_floor_mm": -0.00018386100464340416,
+            "Right_pad_separation_mm": 69.08684972302308,
+            "Right_sole_contact_footprint_mm2": 18302.847568432146,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 18.55169366317778,
+            "cuff_to_hinge_mm": 16.257822513580322
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.00011380984688003082,
+            "Left_inner_floor_mm": 114.61693048477173,
+            "Left_outer_floor_mm": 114.6169900894165,
+            "Left_pad_separation_mm": 69.08684298280214,
+            "Left_sole_contact_footprint_mm2": 18302.85018885669,
+            "Right_inner_floor_mm": -5.656039547830005e-05,
+            "Right_outer_floor_mm": -0.00011380984688003082,
+            "Right_pad_separation_mm": 69.08681939197513,
+            "Right_sole_contact_footprint_mm2": 18302.855211490554,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 18.896659197398446,
+            "cuff_to_hinge_mm": 16.23799279332161
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.00013850132063453202,
+            "Left_inner_floor_mm": 117.73812770843506,
+            "Left_outer_floor_mm": 117.73817986249924,
+            "Left_pad_separation_mm": 69.08683624258839,
+            "Left_sole_contact_footprint_mm2": 18302.848098709746,
+            "Right_inner_floor_mm": -7.70645556258387e-05,
+            "Right_outer_floor_mm": -0.00013850132063453202,
+            "Right_pad_separation_mm": 69.08684972302453,
+            "Right_sole_contact_footprint_mm2": 18302.845291158665,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 19.01599113993503,
+            "cuff_to_hinge_mm": 16.280462965369225
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.00016498393051733728,
+            "Left_inner_floor_mm": 119.82611566781998,
+            "Left_outer_floor_mm": 119.82619017362595,
+            "Left_pad_separation_mm": 69.08682613224363,
+            "Left_sole_contact_footprint_mm2": 18302.85396355369,
+            "Right_inner_floor_mm": -9.540679002384422e-05,
+            "Right_outer_floor_mm": -0.00016498393051733728,
+            "Right_pad_separation_mm": 69.08683624256894,
+            "Right_sole_contact_footprint_mm2": 18302.84260826698,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 18.905186688577206,
+            "cuff_to_hinge_mm": 16.386212781071663
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.00012036861107844743,
+            "Left_inner_floor_mm": 120.40974944829941,
+            "Left_outer_floor_mm": 120.40981650352478,
+            "Left_pad_separation_mm": 69.08682613224002,
+            "Left_sole_contact_footprint_mm2": 18302.85614726268,
+            "Right_inner_floor_mm": -4.231520733810612e-05,
+            "Right_outer_floor_mm": -0.00012036861107844743,
+            "Right_pad_separation_mm": 69.08683624258757,
+            "Right_sole_contact_footprint_mm2": 18302.847693240754,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 18.56871961723133,
+            "cuff_to_hinge_mm": 16.558995470404625
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.00013335397852642927,
+            "Left_inner_floor_mm": 119.08269673585892,
+            "Left_outer_floor_mm": 119.0827488899231,
+            "Left_pad_separation_mm": 69.08682613221953,
+            "Left_sole_contact_footprint_mm2": 18302.856116106213,
+            "Right_inner_floor_mm": -8.23387154014199e-05,
+            "Right_outer_floor_mm": -0.00013335397852642927,
+            "Right_pad_separation_mm": 69.08684972300092,
+            "Right_sole_contact_footprint_mm2": 18302.851748750458,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 18.0196646155161,
+            "cuff_to_hinge_mm": 16.80326834321022
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.00011845281733258162,
+            "Left_inner_floor_mm": 115.56173861026764,
+            "Left_outer_floor_mm": 115.56178331375122,
+            "Left_pad_separation_mm": 69.08680591151514,
+            "Left_sole_contact_footprint_mm2": 18302.85140546839,
+            "Right_inner_floor_mm": -6.0299100823613117e-05,
+            "Right_outer_floor_mm": -0.00011845281733258162,
+            "Right_pad_separation_mm": 69.08684972303,
+            "Right_sole_contact_footprint_mm2": 18302.855211488557,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 17.279357486851342,
+            "cuff_to_hinge_mm": 17.12312176823616
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.00013850132063453202,
+            "Left_inner_floor_mm": 109.73144322633743,
+            "Left_outer_floor_mm": 109.73150283098221,
+            "Left_pad_separation_mm": 69.08681939198647,
+            "Left_sole_contact_footprint_mm2": 18302.854431465064,
+            "Right_inner_floor_mm": -7.70645556258387e-05,
+            "Right_outer_floor_mm": -0.00013850132063453202,
+            "Right_pad_separation_mm": 69.08683624256234,
+            "Right_sole_contact_footprint_mm2": 18302.847412452804,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 16.376548205000937,
+            "cuff_to_hinge_mm": 17.520194873213768
+          },
+          {
+            "frame": 14,
+            "floor_mm": -7.749287078695488e-05,
+            "Left_inner_floor_mm": 101.66985541582108,
+            "Left_outer_floor_mm": 101.66991502046585,
+            "Left_pad_separation_mm": 69.08681939198647,
+            "Left_sole_contact_footprint_mm2": 18302.858923719745,
+            "Right_inner_floor_mm": -1.7779143490770366e-05,
+            "Right_outer_floor_mm": -7.749287078695488e-05,
+            "Right_pad_separation_mm": 69.08683624254373,
+            "Right_sole_contact_footprint_mm2": 18302.84919066516,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 15.346084395110282,
+            "cuff_to_hinge_mm": 17.98991486430168
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.00022369681573763955,
+            "Left_inner_floor_mm": 91.64828807115555,
+            "Left_outer_floor_mm": 91.64835512638092,
+            "Left_pad_separation_mm": 69.08681939200414,
+            "Left_sole_contact_footprint_mm2": 18302.85720792224,
+            "Right_inner_floor_mm": -0.00016523108570254408,
+            "Right_outer_floor_mm": -0.00022369681573763955,
+            "Right_pad_separation_mm": 69.08686320346547,
+            "Right_sole_contact_footprint_mm2": 18302.851374373262,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 14.227893635519983,
+            "cuff_to_hinge_mm": 18.521316349506378
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.00017528623175167013,
+            "Left_inner_floor_mm": 80.10541647672653,
+            "Left_outer_floor_mm": 80.1054909825325,
+            "Left_pad_separation_mm": 69.08680591152479,
+            "Left_sole_contact_footprint_mm2": 18302.846133371186,
+            "Right_inner_floor_mm": -0.00010035932973551098,
+            "Right_outer_floor_mm": -0.00017528623175167013,
+            "Right_pad_separation_mm": 69.08683624256894,
+            "Right_sole_contact_footprint_mm2": 18302.843263405142,
+            "hip_transfer_mm": -177.55955457687378,
+            "elbow_bend_deg": 13.064978797244443,
+            "cuff_to_hinge_mm": 19.097497686743736
+          },
+          {
+            "frame": 17,
+            "floor_mm": -8.765465508986381e-05,
+            "Left_inner_floor_mm": 67.59905070066452,
+            "Left_outer_floor_mm": 67.59911775588989,
+            "Left_pad_separation_mm": 69.08683624258558,
+            "Left_sole_contact_footprint_mm2": 18302.85156144773,
+            "Right_inner_floor_mm": -2.7689907255989965e-05,
+            "Right_outer_floor_mm": -8.765465508986381e-05,
+            "Right_pad_separation_mm": 69.08684972302453,
+            "Right_sole_contact_footprint_mm2": 18302.849876974058,
+            "hip_transfer_mm": -175.43098330497742,
+            "elbow_bend_deg": 11.90241742125845,
+            "cuff_to_hinge_mm": 19.283097237348557
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.00010124836080649402,
+            "Left_inner_floor_mm": 54.75082993507385,
+            "Left_outer_floor_mm": 54.75086718797684,
+            "Left_pad_separation_mm": 69.08680591151483,
+            "Left_sole_contact_footprint_mm2": 18302.849471299676,
+            "Right_inner_floor_mm": -3.5653386021294864e-05,
+            "Right_outer_floor_mm": -0.00010124836080649402,
+            "Right_pad_separation_mm": 69.08684972302453,
+            "Right_sole_contact_footprint_mm2": 18302.849876976168,
+            "hip_transfer_mm": -171.55097424983978,
+            "elbow_bend_deg": 10.784465718289104,
+            "cuff_to_hinge_mm": 19.305413588881493
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.0001370975155623455,
+            "Left_inner_floor_mm": 42.18640550971031,
+            "Left_outer_floor_mm": 42.186439037323,
+            "Left_pad_separation_mm": 69.08680591151483,
+            "Left_sole_contact_footprint_mm2": 18302.849471299676,
+            "Right_inner_floor_mm": -7.769568810545024e-05,
+            "Right_outer_floor_mm": -0.0001370975155623455,
+            "Right_pad_separation_mm": 69.08683624255657,
+            "Right_sole_contact_footprint_mm2": 18302.849253083452,
+            "hip_transfer_mm": -166.03150963783264,
+            "elbow_bend_deg": 9.754173516901346,
+            "cuff_to_hinge_mm": 19.3155724555254
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.00013105068319418933,
+            "Left_inner_floor_mm": 30.48919513821602,
+            "Left_outer_floor_mm": 30.489232391119003,
+            "Left_pad_separation_mm": 69.08681939198308,
+            "Left_sole_contact_footprint_mm2": 18302.85461869274,
+            "Right_inner_floor_mm": -6.373039695972693e-05,
+            "Right_outer_floor_mm": -0.00013105068319418933,
+            "Right_pad_separation_mm": 69.08684972302453,
+            "Right_sole_contact_footprint_mm2": 18302.84928422754,
+            "hip_transfer_mm": -158.98451209068298,
+            "elbow_bend_deg": 8.85028165006749,
+            "cuff_to_hinge_mm": 19.31683160364628
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.00025683942794785253,
+            "Left_inner_floor_mm": 20.16778104007244,
+            "Left_outer_floor_mm": 20.16781084239483,
+            "Left_pad_separation_mm": 69.08683624256452,
+            "Left_sole_contact_footprint_mm2": 18302.84697563278,
+            "Right_inner_floor_mm": -0.00020235120246070437,
+            "Right_outer_floor_mm": -0.00025683942794785253,
+            "Right_pad_separation_mm": 69.08683624254853,
+            "Right_sole_contact_footprint_mm2": 18302.845603093698,
+            "hip_transfer_mm": -150.52206814289093,
+            "elbow_bend_deg": 8.106947893826772,
+            "cuff_to_hinge_mm": 19.313625991344452
+          },
+          {
+            "frame": 22,
+            "floor_mm": -6.305958777375054e-05,
+            "Left_inner_floor_mm": 11.644410900771618,
+            "Left_outer_floor_mm": 11.644445359706879,
+            "Left_pad_separation_mm": 69.08683624256452,
+            "Left_sole_contact_footprint_mm2": 18302.854493883915,
+            "Right_inner_floor_mm": -3.189938979630824e-06,
+            "Right_outer_floor_mm": -6.305958777375054e-05,
+            "Right_pad_separation_mm": 69.08683624256781,
+            "Right_sole_contact_footprint_mm2": 18302.848223570312,
+            "hip_transfer_mm": -140.75614511966705,
+            "elbow_bend_deg": 7.551692787892463,
+            "cuff_to_hinge_mm": 19.310371950268745
+          },
+          {
+            "frame": 23,
+            "floor_mm": -5.560906402024557e-05,
+            "Left_inner_floor_mm": 5.260759964585304,
+            "Left_outer_floor_mm": 5.260794423520565,
+            "Left_pad_separation_mm": 69.08683624255005,
+            "Left_sole_contact_footprint_mm2": 18302.847880312,
+            "Right_inner_floor_mm": 1.1399322374927578e-05,
+            "Right_outer_floor_mm": -5.560906402024557e-05,
+            "Right_pad_separation_mm": 69.08683624256234,
+            "Right_sole_contact_footprint_mm2": 18302.846351792356,
+            "hip_transfer_mm": -129.79868054389954,
+            "elbow_bend_deg": 7.205001777132725,
+            "cuff_to_hinge_mm": 19.30949278175831
+          },
+          {
+            "frame": 24,
+            "floor_mm": -5.545871317735873e-05,
+            "Left_inner_floor_mm": 1.298184972256422,
+            "Left_outer_floor_mm": 1.2982272310182452,
+            "Left_pad_separation_mm": 69.08681939198307,
+            "Left_sole_contact_footprint_mm2": 18302.848940970453,
+            "Right_inner_floor_mm": -9.225971098203445e-06,
+            "Right_outer_floor_mm": -5.545871317735873e-05,
+            "Right_pad_separation_mm": 69.08684972300574,
+            "Right_sole_contact_footprint_mm2": 18302.846570188547,
+            "hip_transfer_mm": -117.76169389486313,
+            "elbow_bend_deg": 7.0798876525769,
+            "cuff_to_hinge_mm": 19.313354045152664
+          },
+          {
+            "frame": 25,
+            "floor_mm": -4.909429662802722e-05,
+            "Left_inner_floor_mm": 9.614791451895144e-05,
+            "Left_outer_floor_mm": 0.00013780930885332054,
+            "Left_pad_separation_mm": 69.08683624255004,
+            "Left_sole_contact_footprint_mm2": 18302.852965312977,
+            "Right_inner_floor_mm": 1.8225989606435178e-05,
+            "Right_outer_floor_mm": -4.909429662802722e-05,
+            "Right_pad_separation_mm": 69.08683624256234,
+            "Right_sole_contact_footprint_mm2": 18302.848597918863,
+            "hip_transfer_mm": -104.7571450471878,
+            "elbow_bend_deg": 7.182356284939547,
+            "cuff_to_hinge_mm": 19.322410225868225
+          },
+          {
+            "frame": 26,
+            "floor_mm": 9.621021490602288e-05,
+            "Left_inner_floor_mm": 0.0001325572611676762,
+            "Left_outer_floor_mm": 0.0001917227336889482,
+            "Left_pad_separation_mm": 69.08683624256729,
+            "Left_sole_contact_footprint_mm2": 18302.85215419558,
+            "Right_inner_floor_mm": 0.00015483198012589128,
+            "Right_outer_floor_mm": 9.621021490602288e-05,
+            "Right_pad_separation_mm": 69.08683624255657,
+            "Right_sole_contact_footprint_mm2": 18302.84245228775,
+            "hip_transfer_mm": -90.89701622724533,
+            "elbow_bend_deg": 7.5094651433488595,
+            "cuff_to_hinge_mm": 19.334053620696068
+          },
+          {
+            "frame": 27,
+            "floor_mm": 4.0780548715702025e-05,
+            "Left_inner_floor_mm": 8.020208497327985e-05,
+            "Left_outer_floor_mm": 0.0001213038558489643,
+            "Left_pad_separation_mm": 69.08681939198586,
+            "Left_sole_contact_footprint_mm2": 18302.85050078906,
+            "Right_inner_floor_mm": 0.00010794491345222923,
+            "Right_outer_floor_mm": 4.0780548715702025e-05,
+            "Right_pad_separation_mm": 69.08683624256234,
+            "Right_sole_contact_footprint_mm2": 18302.84875389987,
+            "hip_transfer_mm": -76.29332691431046,
+            "elbow_bend_deg": 8.049834705760771,
+            "cuff_to_hinge_mm": 19.345484673976898
+          },
+          {
+            "frame": 28,
+            "floor_mm": 0.00017769866644812282,
+            "Left_inner_floor_mm": 0.0001896083858810016,
+            "Left_outer_floor_mm": 0.00023894097012089333,
+            "Left_pad_separation_mm": 69.08683624258317,
+            "Left_sole_contact_footprint_mm2": 18302.84728759124,
+            "Right_inner_floor_mm": 0.00022933778609512956,
+            "Right_outer_floor_mm": 0.00017769866644812282,
+            "Right_pad_separation_mm": 69.08684972301378,
+            "Right_sole_contact_footprint_mm2": 18302.84875389809,
+            "hip_transfer_mm": -61.05804815888405,
+            "elbow_bend_deg": 8.78381622548045,
+            "cuff_to_hinge_mm": 19.35136690735817
+          },
+          {
+            "frame": 29,
+            "floor_mm": 8.130905371217523e-05,
+            "Left_inner_floor_mm": 0.00019732914324777084,
+            "Left_outer_floor_mm": 0.00023778699187460006,
+            "Left_pad_separation_mm": 69.08683624258218,
+            "Left_sole_contact_footprint_mm2": 18302.848847409736,
+            "Right_inner_floor_mm": 0.00013993081893204362,
+            "Right_outer_floor_mm": 8.130905371217523e-05,
+            "Right_pad_separation_mm": 69.08683624255657,
+            "Right_sole_contact_footprint_mm2": 18302.845384722932,
+            "hip_transfer_mm": -45.30314356088638,
+            "elbow_bend_deg": 9.683218950482315,
+            "cuff_to_hinge_mm": 19.34727653861046
+          },
+          {
+            "frame": 30,
+            "floor_mm": 0.00022474182514997665,
+            "Left_inner_floor_mm": 0.0002537626073717547,
+            "Left_outer_floor_mm": 0.0002969237584693474,
+            "Left_pad_separation_mm": 69.08680591150149,
+            "Left_sole_contact_footprint_mm2": 18302.85284047706,
+            "Right_inner_floor_mm": 0.00028175975330668734,
+            "Right_outer_floor_mm": 0.00022474182514997665,
+            "Right_pad_separation_mm": 69.08684972301876,
+            "Right_sole_contact_footprint_mm2": 18302.844698414145,
+            "hip_transfer_mm": -29.140619561076164,
+            "elbow_bend_deg": 10.713220868830346,
+            "cuff_to_hinge_mm": 19.328441470861435
+          },
+          {
+            "frame": 31,
+            "floor_mm": 0.00019470422785161645,
+            "Left_inner_floor_mm": 0.00019470422785161645,
+            "Left_outer_floor_mm": 0.00021940212491244893,
+            "Left_pad_separation_mm": 69.08683624256452,
+            "Left_sole_contact_footprint_mm2": 18302.849471299676,
+            "Right_inner_floor_mm": 0.0002839874468918424,
+            "Right_outer_floor_mm": 0.00022614563022216316,
+            "Right_pad_separation_mm": 69.08684972301876,
+            "Right_sole_contact_footprint_mm2": 18302.84335696719,
+            "hip_transfer_mm": -12.682457454502583,
+            "elbow_bend_deg": 11.83390635501499,
+            "cuff_to_hinge_mm": 19.057121127843857
+          },
+          {
+            "frame": 32,
+            "floor_mm": 0.0001735236310196342,
+            "Left_inner_floor_mm": 0.00025849556095636217,
+            "Left_outer_floor_mm": 0.0002820225972754997,
+            "Left_pad_separation_mm": 69.08681939198287,
+            "Left_sole_contact_footprint_mm2": 18302.851904654082,
+            "Right_inner_floor_mm": 0.0002237588319076167,
+            "Right_outer_floor_mm": 0.0001735236310196342,
+            "Right_pad_separation_mm": 69.08684972301378,
+            "Right_sole_contact_footprint_mm2": 18302.846507771475,
+            "hip_transfer_mm": 3.9593586698174477,
+            "elbow_bend_deg": 13.001486212493651,
+            "cuff_to_hinge_mm": 18.41813139617443
+          },
+          {
+            "frame": 33,
+            "floor_mm": 0.0002623935415613232,
+            "Left_inner_floor_mm": 0.0002623935415613232,
+            "Left_outer_floor_mm": 0.0003044962113563088,
+            "Left_pad_separation_mm": 69.08683624256452,
+            "Left_sole_contact_footprint_mm2": 18302.856490469698,
+            "Right_inner_floor_mm": 0.0003272024855505151,
+            "Right_outer_floor_mm": 0.00027407082825448015,
+            "Right_pad_separation_mm": 69.08684972301876,
+            "Right_sole_contact_footprint_mm2": 18302.851623916315,
+            "hip_transfer_mm": 20.67284658551216,
+            "elbow_bend_deg": 14.170696777636651,
+            "cuff_to_hinge_mm": 17.81683973968029
+          },
+          {
+            "frame": 34,
+            "floor_mm": 0.00032420629736407136,
+            "Left_inner_floor_mm": 0.0003823141696557286,
+            "Left_outer_floor_mm": 0.00043150214423803845,
+            "Left_pad_separation_mm": 69.0868362425655,
+            "Left_sole_contact_footprint_mm2": 18302.853495642423,
+            "Right_inner_floor_mm": 0.00036853055007668445,
+            "Right_outer_floor_mm": 0.00032420629736407136,
+            "Right_pad_separation_mm": 69.08683624256284,
+            "Right_sole_contact_footprint_mm2": 18302.846663752593,
+            "hip_transfer_mm": 37.346020340919495,
+            "elbow_bend_deg": 15.296230844358359,
+            "cuff_to_hinge_mm": 17.276694998145103
+          },
+          {
+            "frame": 35,
+            "floor_mm": 0.0002789292352645134,
+            "Left_inner_floor_mm": 0.00034571905871416675,
+            "Left_outer_floor_mm": 0.0003670348291962,
+            "Left_pad_separation_mm": 69.08683624254984,
+            "Left_sole_contact_footprint_mm2": 18302.85081274696,
+            "Right_inner_floor_mm": 0.0003247865834055119,
+            "Right_outer_floor_mm": 0.0002789292352645134,
+            "Right_pad_separation_mm": 69.08684972301378,
+            "Right_sole_contact_footprint_mm2": 18302.844230497994,
+            "hip_transfer_mm": 53.86689305305481,
+            "elbow_bend_deg": 16.3345322963216,
+            "cuff_to_hinge_mm": 16.813231632113457
+          },
+          {
+            "frame": 36,
+            "floor_mm": 0.00035908016116081853,
+            "Left_inner_floor_mm": 0.00035908016116081853,
+            "Left_outer_floor_mm": 0.00040727854866418056,
+            "Left_pad_separation_mm": 69.08681939198406,
+            "Left_sole_contact_footprint_mm2": 18302.85252854491,
+            "Right_inner_floor_mm": 0.0004726180122816004,
+            "Right_outer_floor_mm": 0.0004266834707777889,
+            "Right_pad_separation_mm": 69.08684972300574,
+            "Right_sole_contact_footprint_mm2": 18302.84753728495,
+            "hip_transfer_mm": 70.12347877025604,
+            "elbow_bend_deg": 17.2455429278179,
+            "cuff_to_hinge_mm": 16.434190794825554
+          },
+          {
+            "frame": 37,
+            "floor_mm": 0.0003005837925229571,
+            "Left_inner_floor_mm": 0.0003005837925229571,
+            "Left_outer_floor_mm": 0.00033230486451429897,
+            "Left_pad_separation_mm": 69.08683624255004,
+            "Left_sole_contact_footprint_mm2": 18302.85371401319,
+            "Right_inner_floor_mm": 0.0004511428528530814,
+            "Right_outer_floor_mm": 0.00041942919892790087,
+            "Right_pad_separation_mm": 69.08684972300624,
+            "Right_sole_contact_footprint_mm2": 18302.84753728495,
+            "hip_transfer_mm": 86.00380271673203,
+            "elbow_bend_deg": 17.994176057080907,
+            "cuff_to_hinge_mm": 16.139918938279152
+          },
+          {
+            "frame": 38,
+            "floor_mm": 0.0004675982268054213,
+            "Left_inner_floor_mm": 0.00048107716565937153,
+            "Left_outer_floor_mm": 0.0004997996825295559,
+            "Left_pad_separation_mm": 69.0868193919684,
+            "Left_sole_contact_footprint_mm2": 18302.854930651425,
+            "Right_inner_floor_mm": 0.0005118121180203161,
+            "Right_outer_floor_mm": 0.0004675982268054213,
+            "Right_pad_separation_mm": 69.08683624254355,
+            "Right_sole_contact_footprint_mm2": 18302.84111083891,
+            "hip_transfer_mm": 101.39588266611099,
+            "elbow_bend_deg": 18.55169366317778,
+            "cuff_to_hinge_mm": 15.924816951155663
+          },
+          {
+            "frame": 39,
+            "floor_mm": 0.0003603080926950497,
+            "Left_inner_floor_mm": 0.0003603080926950497,
+            "Left_outer_floor_mm": 0.0003751365511561744,
+            "Left_pad_separation_mm": 69.08681939196902,
+            "Left_sole_contact_footprint_mm2": 18302.853589203583,
+            "Right_inner_floor_mm": 0.0005015322699364333,
+            "Right_outer_floor_mm": 0.00045293865014173207,
+            "Right_pad_separation_mm": 69.08684972301378,
+            "Right_sole_contact_footprint_mm2": 18302.8493466445,
+            "hip_transfer_mm": 116.18770658969879,
+            "elbow_bend_deg": 18.896701886080756,
+            "cuff_to_hinge_mm": 15.780296176671982
+          },
+          {
+            "frame": 40,
+            "floor_mm": 0.0002764674036370707,
+            "Left_inner_floor_mm": 0.0002764674036370707,
+            "Left_outer_floor_mm": 0.00029875894824726856,
+            "Left_pad_separation_mm": 69.08683624254984,
+            "Left_sole_contact_footprint_mm2": 18302.853058874247,
+            "Right_inner_floor_mm": 1.2985473731532693,
+            "Right_outer_floor_mm": 1.2985172215849161,
+            "Right_pad_separation_mm": 69.08684972300621,
+            "Right_sole_contact_footprint_mm2": 18302.845384720822,
+            "hip_transfer_mm": 130.26730716228485,
+            "elbow_bend_deg": 19.01599113993503,
+            "cuff_to_hinge_mm": 15.698404982686043
+          },
+          {
+            "frame": 41,
+            "floor_mm": 0.00046695652144990163,
+            "Left_inner_floor_mm": 0.00046695652144990163,
+            "Left_outer_floor_mm": 0.0005010568884245004,
+            "Left_pad_separation_mm": 69.08683624256432,
+            "Left_sole_contact_footprint_mm2": 18302.850719186026,
+            "Right_inner_floor_mm": 5.2613066509366035,
+            "Right_outer_floor_mm": 5.261265207082033,
+            "Right_pad_separation_mm": 69.08683624254739,
+            "Right_sole_contact_footprint_mm2": 18302.843138594206,
+            "hip_transfer_mm": 143.52267980575562,
+            "elbow_bend_deg": 18.905186688577206,
+            "cuff_to_hinge_mm": 15.673641115427017
+          },
+          {
+            "frame": 42,
+            "floor_mm": 0.0004516142553256941,
+            "Left_inner_floor_mm": 0.0004516142553256941,
+            "Left_outer_floor_mm": 0.0004926137080474291,
+            "Left_pad_separation_mm": 69.08683624256452,
+            "Left_sole_contact_footprint_mm2": 18302.848629039083,
+            "Right_inner_floor_mm": 11.64487935602665,
+            "Right_outer_floor_mm": 11.64485514163971,
+            "Right_pad_separation_mm": 69.08683624252876,
+            "Right_sole_contact_footprint_mm2": 18302.84619583833,
+            "hip_transfer_mm": 155.8419018983841,
+            "elbow_bend_deg": 18.56871961723133,
+            "cuff_to_hinge_mm": 15.704771503806114
+          },
+          {
+            "frame": 43,
+            "floor_mm": 0.0003956894829570956,
+            "Left_inner_floor_mm": 0.0003956894829570956,
+            "Left_outer_floor_mm": 0.00040675297441339353,
+            "Left_pad_separation_mm": 69.0868362425826,
+            "Left_sole_contact_footprint_mm2": 18302.846694843167,
+            "Right_inner_floor_mm": 20.16831748187542,
+            "Right_outer_floor_mm": 20.168304443359375,
+            "Right_pad_separation_mm": 69.08683624253143,
+            "Right_sole_contact_footprint_mm2": 18302.84251470493,
+            "hip_transfer_mm": 167.11290180683136,
+            "elbow_bend_deg": 18.0196646155161,
+            "cuff_to_hinge_mm": 15.794003382325172
+          },
+          {
+            "frame": 44,
+            "floor_mm": 0.0004649986635740788,
+            "Left_inner_floor_mm": 0.0004649986635740788,
+            "Left_outer_floor_mm": 0.0004866523681812396,
+            "Left_pad_separation_mm": 69.08683624256452,
+            "Left_sole_contact_footprint_mm2": 18302.853589203583,
+            "Right_inner_floor_mm": 30.489804223179817,
+            "Right_outer_floor_mm": 30.48977628350258,
+            "Right_pad_separation_mm": 69.0868362425435,
+            "Right_sole_contact_footprint_mm2": 18302.84448004127,
+            "hip_transfer_mm": 177.22375690937042,
+            "elbow_bend_deg": 17.279311383074447,
+            "cuff_to_hinge_mm": 15.946440398693085
+          },
+          {
+            "frame": 45,
+            "floor_mm": 0.0004428841293702135,
+            "Left_inner_floor_mm": 0.0004428841293702135,
+            "Left_outer_floor_mm": 0.0004914444957648811,
+            "Left_pad_separation_mm": 69.08684972302768,
+            "Left_sole_contact_footprint_mm2": 18302.86032758488,
+            "Right_inner_floor_mm": 42.18687489628792,
+            "Right_outer_floor_mm": 42.186856269836426,
+            "Right_pad_separation_mm": 69.08683624253214,
+            "Right_sole_contact_footprint_mm2": 18302.84132923532,
+            "hip_transfer_mm": 186.0624998807907,
+            "elbow_bend_deg": 16.376548205000937,
+            "cuff_to_hinge_mm": 16.166498884558678
+          },
+          {
+            "frame": 46,
+            "floor_mm": 0.0005280446089273028,
+            "Left_inner_floor_mm": 0.0005280446089273028,
+            "Left_outer_floor_mm": 0.0005529189479602792,
+            "Left_pad_separation_mm": 69.08684972304437,
+            "Left_sole_contact_footprint_mm2": 18302.858954992727,
+            "Right_inner_floor_mm": 54.75115403532982,
+            "Right_outer_floor_mm": 54.75109443068504,
+            "Right_pad_separation_mm": 69.08684298280093,
+            "Right_sole_contact_footprint_mm2": 18302.848691492567,
+            "hip_transfer_mm": 193.5170739889145,
+            "elbow_bend_deg": 15.346033168691505,
+            "cuff_to_hinge_mm": 16.457125544548035
+          },
+          {
+            "frame": 47,
+            "floor_mm": 0.0005136508320902067,
+            "Left_inner_floor_mm": 0.0005136508320902067,
+            "Left_outer_floor_mm": 0.0005190007641431293,
+            "Left_pad_separation_mm": 69.08683624256633,
+            "Left_sole_contact_footprint_mm2": 18302.847786751063,
+            "Right_inner_floor_mm": 67.59966164827347,
+            "Right_outer_floor_mm": 67.59963184595108,
+            "Right_pad_separation_mm": 69.08684298277643,
+            "Right_sole_contact_footprint_mm2": 18302.8463518059,
+            "hip_transfer_mm": 199.47554171085358,
+            "elbow_bend_deg": 14.227893635519983,
+            "cuff_to_hinge_mm": 16.81540720164776
+          },
+          {
+            "frame": 48,
+            "floor_mm": 0.0005155225153430365,
+            "Left_inner_floor_mm": 0.0005155225153430365,
+            "Left_outer_floor_mm": 0.0005371775273488311,
+            "Left_pad_separation_mm": 69.0868632034716,
+            "Left_sole_contact_footprint_mm2": 18302.860701935097,
+            "Right_inner_floor_mm": 80.10581135749817,
+            "Right_outer_floor_mm": 80.1057517528534,
+            "Right_pad_separation_mm": 69.08684972303169,
+            "Right_sole_contact_footprint_mm2": 18302.846601334855,
+            "hip_transfer_mm": 203.82587611675262,
+            "elbow_bend_deg": 13.064978797244443,
+            "cuff_to_hinge_mm": 17.23168045282364
+          },
+          {
+            "frame": 49,
+            "floor_mm": 0.0004261156050233694,
+            "Left_inner_floor_mm": 0.0004261156050233694,
+            "Left_outer_floor_mm": 0.00043721706788346637,
+            "Left_pad_separation_mm": 69.08686320348667,
+            "Left_sole_contact_footprint_mm2": 18302.863384829892,
+            "Right_inner_floor_mm": 91.64868295192719,
+            "Right_outer_floor_mm": 91.6486382484436,
+            "Right_pad_separation_mm": 69.08683624254499,
+            "Right_sole_contact_footprint_mm2": 18302.849533768374,
+            "hip_transfer_mm": 206.45615458488464,
+            "elbow_bend_deg": 11.90241742125845,
+            "cuff_to_hinge_mm": 17.690200358629227
+          },
+          {
+            "frame": 50,
+            "floor_mm": 0.0005730266252612637,
+            "Left_inner_floor_mm": 0.0005741913469137216,
+            "Left_outer_floor_mm": 0.0005730266252612637,
+            "Left_pad_separation_mm": 69.08680591151902,
+            "Left_sole_contact_footprint_mm2": 18302.85081274774,
+            "Right_inner_floor_mm": 101.67023539543152,
+            "Right_outer_floor_mm": 101.67017579078674,
+            "Right_pad_separation_mm": 69.08684972304094,
+            "Right_sole_contact_footprint_mm2": 18302.847630847442,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 10.784538289049035,
+            "cuff_to_hinge_mm": 18.16917024552822
+          },
+          {
+            "frame": 51,
+            "floor_mm": 0.0004944186571265163,
+            "Left_inner_floor_mm": 0.0004944186571265163,
+            "Left_outer_floor_mm": 0.0005127155304762709,
+            "Left_pad_separation_mm": 69.08684972304417,
+            "Left_sole_contact_footprint_mm2": 18302.85702079859,
+            "Right_inner_floor_mm": 109.73178595304489,
+            "Right_outer_floor_mm": 109.73173379898071,
+            "Right_pad_separation_mm": 69.08684298278968,
+            "Right_sole_contact_footprint_mm2": 18302.84719408204,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 9.754093262178598,
+            "cuff_to_hinge_mm": 18.64314265549183
+          },
+          {
+            "frame": 52,
+            "floor_mm": 0.0005546472152673232,
+            "Left_inner_floor_mm": 0.0005546472152673232,
+            "Left_outer_floor_mm": 0.0005772380973212421,
+            "Left_pad_separation_mm": 69.08683624258198,
+            "Left_sole_contact_footprint_mm2": 18302.86198096509,
+            "Right_inner_floor_mm": 115.56214839220047,
+            "Right_outer_floor_mm": 115.56211113929749,
+            "Right_pad_separation_mm": 69.08684972304094,
+            "Right_sole_contact_footprint_mm2": 18302.855211488557,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 8.850458381212265,
+            "cuff_to_hinge_mm": 19.027654081583023
+          },
+          {
+            "frame": 53,
+            "floor_mm": 0.0005501977966559934,
+            "Left_inner_floor_mm": 0.0005501977966559934,
+            "Left_outer_floor_mm": 0.0005734947308155824,
+            "Left_pad_separation_mm": 69.08681939198287,
+            "Left_sole_contact_footprint_mm2": 18302.86444546336,
+            "Right_inner_floor_mm": 119.082972407341,
+            "Right_outer_floor_mm": 119.08291280269623,
+            "Right_pad_separation_mm": 69.08684972302648,
+            "Right_sole_contact_footprint_mm2": 18302.848597931465,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 8.107044370248799,
+            "cuff_to_hinge_mm": 19.05512437224388
+          },
+          {
+            "frame": 54,
+            "floor_mm": 0.0005418205546448007,
+            "Left_inner_floor_mm": 0.0005434533250081586,
+            "Left_outer_floor_mm": 0.0005418205546448007,
+            "Left_pad_separation_mm": 69.08681939197267,
+            "Left_sole_contact_footprint_mm2": 18302.854493883915,
+            "Right_inner_floor_mm": 120.41003257036209,
+            "Right_outer_floor_mm": 120.40997296571732,
+            "Right_pad_separation_mm": 69.0868497230124,
+            "Right_sole_contact_footprint_mm2": 18302.8449479552,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 7.551692787892463,
+            "cuff_to_hinge_mm": 19.07249353826046
+          },
+          {
+            "frame": 55,
+            "floor_mm": 0.00039932251638674643,
+            "Left_inner_floor_mm": 0.00039932251638674643,
+            "Left_outer_floor_mm": 0.0004242075419824687,
+            "Left_pad_separation_mm": 69.08684972302711,
+            "Left_sole_contact_footprint_mm2": 18302.857020799256,
+            "Right_inner_floor_mm": 119.82633918523788,
+            "Right_outer_floor_mm": 119.8263019323349,
+            "Right_pad_separation_mm": 69.08683624255985,
+            "Right_sole_contact_footprint_mm2": 18302.84454243325,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 7.205001777132725,
+            "cuff_to_hinge_mm": 19.081594422459602
+          },
+          {
+            "frame": 56,
+            "floor_mm": 0.00047379489842569456,
+            "Left_inner_floor_mm": 0.00047379489842569456,
+            "Left_outer_floor_mm": 0.0005008605512557551,
+            "Left_pad_separation_mm": 69.08683624256432,
+            "Left_sole_contact_footprint_mm2": 18302.858580616867,
+            "Right_inner_floor_mm": 117.73836612701416,
+            "Right_outer_floor_mm": 117.73829907178879,
+            "Right_pad_separation_mm": 69.08684298282142,
+            "Right_sole_contact_footprint_mm2": 18302.84919066516,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 7.0798876525769,
+            "cuff_to_hinge_mm": 19.08431388437748
+          },
+          {
+            "frame": 57,
+            "floor_mm": 0.0004676997491515067,
+            "Left_inner_floor_mm": 0.0004676997491515067,
+            "Left_outer_floor_mm": 0.00047289347548939986,
+            "Left_pad_separation_mm": 69.0868193919849,
+            "Left_sole_contact_footprint_mm2": 18302.85396355369,
+            "Right_inner_floor_mm": 114.61709439754486,
+            "Right_outer_floor_mm": 114.61705714464188,
+            "Right_pad_separation_mm": 69.0868429827957,
+            "Right_sole_contact_footprint_mm2": 18302.84784921843,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 7.1824655679662675,
+            "cuff_to_hinge_mm": 19.08145844936371
+          },
+          {
+            "frame": 58,
+            "floor_mm": 0.0004986392809769313,
+            "Left_inner_floor_mm": 0.0004986392809769313,
+            "Left_outer_floor_mm": 0.0005140115604262974,
+            "Left_pad_separation_mm": 69.08683624258198,
+            "Left_sole_contact_footprint_mm2": 18302.859360488143,
+            "Right_inner_floor_mm": 110.9408512711525,
+            "Right_outer_floor_mm": 110.94078421592712,
+            "Right_pad_separation_mm": 69.08684972305218,
+            "Right_sole_contact_footprint_mm2": 18302.84784921843,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 7.5094651433488595,
+            "cuff_to_hinge_mm": 19.073402509093285
+          },
+          {
+            "frame": 59,
+            "floor_mm": 0.00042778117403940996,
+            "Left_inner_floor_mm": 0.00043169450236746343,
+            "Left_outer_floor_mm": 0.00042778117403940996,
+            "Left_pad_separation_mm": 69.08683624256857,
+            "Left_sole_contact_footprint_mm2": 18302.85355803385,
+            "Right_inner_floor_mm": 107.1464866399765,
+            "Right_outer_floor_mm": 107.14644193649292,
+            "Right_pad_separation_mm": 69.08684972302648,
+            "Right_sole_contact_footprint_mm2": 18302.848753896316,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 8.0497373755651,
+            "cuff_to_hinge_mm": 19.059570506215096
+          },
+          {
+            "frame": 60,
+            "floor_mm": 0.00050315611588303,
+            "Left_inner_floor_mm": 0.00050315611588303,
+            "Left_outer_floor_mm": 0.0005297269467519072,
+            "Left_pad_separation_mm": 69.08683624256432,
+            "Left_sole_contact_footprint_mm2": 18302.863478392163,
+            "Right_inner_floor_mm": 103.59752178192139,
+            "Right_outer_floor_mm": 103.59746217727661,
+            "Right_pad_separation_mm": 69.08684972304616,
+            "Right_sole_contact_footprint_mm2": 18302.842514703043,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 8.783727433021241,
+            "cuff_to_hinge_mm": 19.039412960410118
+          },
+          {
+            "frame": 61,
+            "floor_mm": 0.0006344199050545285,
+            "Left_inner_floor_mm": 0.0006344199050545285,
+            "Left_outer_floor_mm": 0.0006559188818755501,
+            "Left_pad_separation_mm": 69.08683624254984,
+            "Left_sole_contact_footprint_mm2": 18302.858206266646,
+            "Right_inner_floor_mm": 100.57093948125839,
+            "Right_outer_floor_mm": 100.57088732719421,
+            "Right_pad_separation_mm": 69.08684972304094,
+            "Right_sole_contact_footprint_mm2": 18302.844386477,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 9.683057587263173,
+            "cuff_to_hinge_mm": 19.012009724974632
+          },
+          {
+            "frame": 62,
+            "floor_mm": 0.0005344087981029588,
+            "Left_inner_floor_mm": 0.0005344087981029588,
+            "Left_outer_floor_mm": 0.0005674478416040074,
+            "Left_pad_separation_mm": 69.08683624256432,
+            "Left_sole_contact_footprint_mm2": 18302.853058874247,
+            "Right_inner_floor_mm": 98.2627347111702,
+            "Right_outer_floor_mm": 98.26267510652542,
+            "Right_pad_separation_mm": 69.08684298280093,
+            "Right_sole_contact_footprint_mm2": 18302.847038100812,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 10.713220868830346,
+            "cuff_to_hinge_mm": 18.606550991535187
+          },
+          {
+            "frame": 63,
+            "floor_mm": 0.0005419296371655946,
+            "Left_inner_floor_mm": 0.0005419296371655946,
+            "Left_outer_floor_mm": 0.0005730631755795912,
+            "Left_pad_separation_mm": 69.0868497230267,
+            "Left_sole_contact_footprint_mm2": 18302.857707108265,
+            "Right_inner_floor_mm": 96.80730104446411,
+            "Right_outer_floor_mm": 96.80724143981934,
+            "Right_pad_separation_mm": 69.08684972303772,
+            "Right_sole_contact_footprint_mm2": 18302.852871799223,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 11.83390635501499,
+            "cuff_to_hinge_mm": 18.169501796364784
+          },
+          {
+            "frame": 64,
+            "floor_mm": 0.00036368351175042335,
+            "Left_inner_floor_mm": 0.00036368351175042335,
+            "Left_outer_floor_mm": 0.0004342183501648833,
+            "Left_pad_separation_mm": 69.08686320347078,
+            "Left_sole_contact_footprint_mm2": 18302.85861178793,
+            "Right_inner_floor_mm": 96.30309045314789,
+            "Right_outer_floor_mm": 96.30303829908371,
+            "Right_pad_separation_mm": 69.08683624255023,
+            "Right_sole_contact_footprint_mm2": 18302.8484731097,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 13.001486212493651,
+            "cuff_to_hinge_mm": 17.7413672208786
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Left inner pad/Left outer pad": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right inner pad/Right outer pad": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Hinge": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Forearm casing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Upper casing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right gathered cuff/Left gathered cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "Right_inner_floor_mm": [
+            0.00027,
+            0.00053
+          ],
+          "Right_sole_contact_footprint_mm2": [
+            18302.84336,
+            18302.85702
+          ],
+          "cuff_to_hinge_mm": [
+            19.10496,
+            19.34396
+          ],
+          "Left_inner_floor_mm": [
+            0.00039,
+            0.00061
+          ],
+          "Left_sole_contact_footprint_mm2": [
+            18302.85028,
+            18302.86909
+          ],
+          "Right_pad_separation_mm": [
+            69.08682,
+            69.08685
+          ],
+          "Left_pad_separation_mm": [
+            69.08684,
+            69.08686
+          ],
+          "hip_transfer_mm": [
+            -0.0,
+            -0.0
+          ],
+          "elbow_bend_deg": [
+            5.94433,
+            8.30305
+          ],
+          "Left_outer_floor_mm": [
+            0.00039,
+            0.00062
+          ],
+          "Right_outer_floor_mm": [
+            0.00025,
+            0.00053
+          ],
+          "floor_mm": [
+            0.00025,
+            0.00053
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Left inner pad/Left outer pad": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right inner pad/Right outer pad": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Hinge": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Forearm casing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Upper casing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right gathered cuff/Left gathered cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "Right_inner_floor_mm": [
+            0.00016,
+            108.54525
+          ],
+          "Right_sole_contact_footprint_mm2": [
+            18302.8432,
+            18302.85334
+          ],
+          "cuff_to_hinge_mm": [
+            15.07782,
+            15.63659
+          ],
+          "Left_inner_floor_mm": [
+            0.00029,
+            108.54524
+          ],
+          "Left_sole_contact_footprint_mm2": [
+            18302.84694,
+            18302.86061
+          ],
+          "Right_pad_separation_mm": [
+            69.08681,
+            69.08684
+          ],
+          "Left_pad_separation_mm": [
+            69.08682,
+            69.08685
+          ],
+          "hip_transfer_mm": [
+            -18.84187,
+            18.84187
+          ],
+          "elbow_bend_deg": [
+            19.04429,
+            29.02871
+          ],
+          "Left_outer_floor_mm": [
+            0.00031,
+            108.54529
+          ],
+          "Right_outer_floor_mm": [
+            0.00014,
+            108.54521
+          ],
+          "floor_mm": [
+            0.00014,
+            2.84975
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Left inner pad/Left outer pad": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right inner pad/Right outer pad": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Hinge": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Forearm casing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Upper casing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right gathered cuff/Left gathered cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "Right_inner_floor_mm": [
+            0.00021,
+            33.38382
+          ],
+          "Right_sole_contact_footprint_mm2": [
+            18059.94706,
+            23765.18689
+          ],
+          "cuff_to_hinge_mm": [
+            19.10521,
+            19.34369
+          ],
+          "Left_inner_floor_mm": [
+            0.00038,
+            33.38371
+          ],
+          "Left_sole_contact_footprint_mm2": [
+            18059.95542,
+            23765.19928
+          ],
+          "Right_pad_separation_mm": [
+            69.08662,
+            69.08687
+          ],
+          "Left_pad_separation_mm": [
+            69.08683,
+            69.08696
+          ],
+          "hip_transfer_mm": [
+            -20.89999,
+            20.89999
+          ],
+          "elbow_bend_deg": [
+            5.94486,
+            8.30305
+          ],
+          "Left_outer_floor_mm": [
+            0.00039,
+            33.38374
+          ],
+          "Right_outer_floor_mm": [
+            0.00019,
+            33.3838
+          ],
+          "floor_mm": [
+            0.00019,
+            0.00057
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Left inner pad/Left outer pad": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right inner pad/Right outer pad": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Hinge": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Forearm casing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Upper casing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right gathered cuff/Left gathered cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "Right_inner_floor_mm": [
+            0.00016,
+            58.61926
+          ],
+          "Right_sole_contact_footprint_mm2": [
+            18302.83915,
+            18302.85175
+          ],
+          "cuff_to_hinge_mm": [
+            19.12854,
+            19.3516
+          ],
+          "Left_inner_floor_mm": [
+            0.00036,
+            58.61958
+          ],
+          "Left_sole_contact_footprint_mm2": [
+            18302.84757,
+            18302.86011
+          ],
+          "Right_pad_separation_mm": [
+            69.08681,
+            69.08684
+          ],
+          "Left_pad_separation_mm": [
+            69.08682,
+            69.08685
+          ],
+          "hip_transfer_mm": [
+            -18.84187,
+            18.84187
+          ],
+          "elbow_bend_deg": [
+            2.39624,
+            12.04472
+          ],
+          "Left_outer_floor_mm": [
+            0.00036,
+            58.61962
+          ],
+          "Right_outer_floor_mm": [
+            0.0001,
+            58.61919
+          ],
+          "floor_mm": [
+            0.0001,
+            0.00053
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; split soles, weight transfer and elbow clearance; not a live solver"
+  },
+  "120m": {
+    "sha256": "8ac049d4f9d080008468272cafffba866f3318ba7563c20b6c6ea103f11306be",
+    "triangles_by_section": {
+      "Right inner pad": 20,
+      "Left gathered cuff": 42,
+      "Left inner pad": 20,
+      "Hinge": 14,
+      "Right outer pad": 20,
+      "Right gathered cuff": 42,
+      "Upper casing": 18,
+      "Forearm casing": 21,
+      "Left outer pad": 20
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_S101_line_change": {
+        "frames": 65,
+        "contact": {
+          "Left inner pad/Left outer pad": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right inner pad/Right outer pad": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Hinge": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Forearm casing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Upper casing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right gathered cuff/Left gathered cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "Right_inner_floor_mm": [
+            -0.00019,
+            120.41003
+          ],
+          "Right_sole_contact_footprint_mm2": [
+            16093.87076,
+            16093.88405
+          ],
+          "cuff_to_hinge_mm": [
+            37.06405,
+            39.13961
+          ],
+          "Left_inner_floor_mm": [
+            8e-05,
+            120.40975
+          ],
+          "Left_sole_contact_footprint_mm2": [
+            16093.87351,
+            16093.89219
+          ],
+          "Right_pad_separation_mm": [
+            69.08682,
+            69.08686
+          ],
+          "Left_pad_separation_mm": [
+            69.08681,
+            69.08686
+          ],
+          "hip_transfer_mm": [
+            -177.95098,
+            207.26055
+          ],
+          "elbow_bend_deg": [
+            7.07989,
+            19.01599
+          ],
+          "Left_outer_floor_mm": [
+            0.00012,
+            120.40982
+          ],
+          "Right_outer_floor_mm": [
+            -0.00025,
+            120.40997
+          ],
+          "floor_mm": [
+            -0.00025,
+            0.00063
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -7.749287078695488e-05,
+            "Left_inner_floor_mm": 96.30310535430908,
+            "Left_outer_floor_mm": 96.30317240953445,
+            "Left_pad_separation_mm": 69.08683624257434,
+            "Left_sole_contact_footprint_mm2": 16093.882647263192,
+            "Right_inner_floor_mm": -1.0640519576554652e-05,
+            "Right_outer_floor_mm": -7.749287078695488e-05,
+            "Right_pad_separation_mm": 69.08686320347606,
+            "Right_sole_contact_footprint_mm2": 16093.878279868522,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 13.001486212493651,
+            "cuff_to_hinge_mm": 37.806812673807144
+          },
+          {
+            "frame": 1,
+            "floor_mm": -8.86504949448863e-05,
+            "Left_inner_floor_mm": 96.8073159456253,
+            "Left_outer_floor_mm": 96.80736809968948,
+            "Left_pad_separation_mm": 69.08682613221953,
+            "Left_sole_contact_footprint_mm2": 16093.887295467679,
+            "Right_inner_floor_mm": -3.732333198058768e-05,
+            "Right_outer_floor_mm": -8.86504949448863e-05,
+            "Right_pad_separation_mm": 69.08684972300092,
+            "Right_sole_contact_footprint_mm2": 16093.877125624711,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 14.170696777636651,
+            "cuff_to_hinge_mm": 37.67770901322365
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.0001529345468043175,
+            "Left_inner_floor_mm": 98.26267510652542,
+            "Left_outer_floor_mm": 98.26275706291199,
+            "Left_pad_separation_mm": 69.0868261322115,
+            "Left_sole_contact_footprint_mm2": 16093.881087419382,
+            "Right_inner_floor_mm": -8.57701820677903e-05,
+            "Right_outer_floor_mm": -0.0001529345468043175,
+            "Right_pad_separation_mm": 69.08683624255431,
+            "Right_sole_contact_footprint_mm2": 16093.87381883931,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 15.296230844358359,
+            "cuff_to_hinge_mm": 37.55759447813034
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.00011474577377157402,
+            "Left_inner_floor_mm": 100.57075321674347,
+            "Left_outer_floor_mm": 100.57082027196884,
+            "Left_pad_separation_mm": 69.08683624257434,
+            "Left_sole_contact_footprint_mm2": 16093.881929706622,
+            "Right_inner_floor_mm": -5.534394631467876e-05,
+            "Right_outer_floor_mm": -0.00011474577377157402,
+            "Right_pad_separation_mm": 69.0868362425421,
+            "Right_sole_contact_footprint_mm2": 16093.878311066457,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 16.3345322963216,
+            "cuff_to_hinge_mm": 37.45133429765701
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.00012126048432037351,
+            "Left_inner_floor_mm": 103.59746217727661,
+            "Left_outer_floor_mm": 103.59752923250198,
+            "Left_pad_separation_mm": 69.08683624260647,
+            "Left_sole_contact_footprint_mm2": 16093.886016412373,
+            "Right_inner_floor_mm": -5.472008979268139e-05,
+            "Right_outer_floor_mm": -0.00012126048432037351,
+            "Right_pad_separation_mm": 69.0868362425495,
+            "Right_sole_contact_footprint_mm2": 16093.877967910508,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 17.245450720264106,
+            "cuff_to_hinge_mm": 37.3636893928051
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.0001813330641198263,
+            "Left_inner_floor_mm": 107.14636743068695,
+            "Left_outer_floor_mm": 107.14641213417053,
+            "Left_pad_separation_mm": 69.0868261322372,
+            "Left_sole_contact_footprint_mm2": 16093.879621174812,
+            "Right_inner_floor_mm": -0.00012208732869112282,
+            "Right_outer_floor_mm": -0.0001813330641198263,
+            "Right_pad_separation_mm": 69.08683624254373,
+            "Right_sole_contact_footprint_mm2": 16093.875846570294,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 17.994176057080907,
+            "cuff_to_hinge_mm": 37.29808330535889
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.00016830358617880847,
+            "Left_inner_floor_mm": 110.94070971012115,
+            "Left_outer_floor_mm": 110.94080656766891,
+            "Left_pad_separation_mm": 69.08683624258397,
+            "Left_sole_contact_footprint_mm2": 16093.88277203333,
+            "Right_inner_floor_mm": -9.807013157114852e-05,
+            "Right_outer_floor_mm": -0.00016830358617880847,
+            "Right_pad_separation_mm": 69.08684972302308,
+            "Right_sole_contact_footprint_mm2": 16093.876002549412,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 18.55169366317778,
+            "cuff_to_hinge_mm": 37.25755959749222
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.00011380984688003082,
+            "Left_inner_floor_mm": 114.61693048477173,
+            "Left_outer_floor_mm": 114.6169900894165,
+            "Left_pad_separation_mm": 69.08684298280214,
+            "Left_sole_contact_footprint_mm2": 16093.88052592009,
+            "Right_inner_floor_mm": -5.472008979268139e-05,
+            "Right_outer_floor_mm": -0.00011380984688003082,
+            "Right_pad_separation_mm": 69.08681939197513,
+            "Right_sole_contact_footprint_mm2": 16093.877687124335,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 18.896659197398446,
+            "cuff_to_hinge_mm": 37.24417835474014
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.00013850132063453202,
+            "Left_inner_floor_mm": 117.73812770843506,
+            "Left_outer_floor_mm": 117.73817986249924,
+            "Left_pad_separation_mm": 69.08683624258839,
+            "Left_sole_contact_footprint_mm2": 16093.880182766807,
+            "Right_inner_floor_mm": -7.118103440006962e-05,
+            "Right_outer_floor_mm": -0.00013850132063453202,
+            "Right_pad_separation_mm": 69.08684972302453,
+            "Right_sole_contact_footprint_mm2": 16093.875253872513,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 19.01599113993503,
+            "cuff_to_hinge_mm": 37.258997559547424
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.0001627248025215522,
+            "Left_inner_floor_mm": 119.82612311840057,
+            "Left_outer_floor_mm": 119.82619017362595,
+            "Left_pad_separation_mm": 69.08682613224363,
+            "Left_sole_contact_footprint_mm2": 16093.885673258312,
+            "Right_inner_floor_mm": -8.670599527249578e-05,
+            "Right_outer_floor_mm": -0.0001627248025215522,
+            "Right_pad_separation_mm": 69.08683624256894,
+            "Right_sole_contact_footprint_mm2": 16093.87693844977,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 18.905186688577206,
+            "cuff_to_hinge_mm": 37.3026579618454
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.00011708533520504716,
+            "Left_inner_floor_mm": 120.40974944829941,
+            "Left_outer_floor_mm": 120.40982395410538,
+            "Left_pad_separation_mm": 69.08682613224002,
+            "Left_sole_contact_footprint_mm2": 16093.881586552672,
+            "Right_inner_floor_mm": -3.455193109402899e-05,
+            "Right_outer_floor_mm": -0.00011708533520504716,
+            "Right_pad_separation_mm": 69.08683624258757,
+            "Right_sole_contact_footprint_mm2": 16093.881212329019,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 18.56871961723133,
+            "cuff_to_hinge_mm": 37.37461194396019
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.00013335397852642927,
+            "Left_inner_floor_mm": 119.08269673585892,
+            "Left_outer_floor_mm": 119.08275634050369,
+            "Left_pad_separation_mm": 69.08682613221953,
+            "Left_sole_contact_footprint_mm2": 16093.881025054157,
+            "Right_inner_floor_mm": -8.23387154014199e-05,
+            "Right_outer_floor_mm": -0.00013335397852642927,
+            "Right_pad_separation_mm": 69.08684972300092,
+            "Right_sole_contact_footprint_mm2": 16093.874473953607,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 18.0196646155161,
+            "cuff_to_hinge_mm": 37.4736450612545
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.00011845281733258162,
+            "Left_inner_floor_mm": 115.56174606084824,
+            "Left_outer_floor_mm": 115.56178331375122,
+            "Left_pad_separation_mm": 69.08680591151514,
+            "Left_sole_contact_footprint_mm2": 16093.881742532012,
+            "Right_inner_floor_mm": -6.0299100823613117e-05,
+            "Right_outer_floor_mm": -0.00011845281733258162,
+            "Right_pad_separation_mm": 69.08684972303,
+            "Right_sole_contact_footprint_mm2": 16093.881929806987,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 17.279357486851342,
+            "cuff_to_hinge_mm": 37.59760037064552
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.00013850132063453202,
+            "Left_inner_floor_mm": 109.73145067691803,
+            "Left_outer_floor_mm": 109.73150283098221,
+            "Left_pad_separation_mm": 69.08681939198647,
+            "Left_sole_contact_footprint_mm2": 16093.88196090189,
+            "Right_inner_floor_mm": -7.118103440006962e-05,
+            "Right_outer_floor_mm": -0.00013850132063453202,
+            "Right_pad_separation_mm": 69.08683624256234,
+            "Right_sole_contact_footprint_mm2": 16093.87210301938,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 16.376548205000937,
+            "cuff_to_hinge_mm": 37.74310648441315
+          },
+          {
+            "frame": 14,
+            "floor_mm": -7.749287078695488e-05,
+            "Left_inner_floor_mm": 101.66985541582108,
+            "Left_outer_floor_mm": 101.66991502046585,
+            "Left_pad_separation_mm": 69.08681939198647,
+            "Left_sole_contact_footprint_mm2": 16093.88196090189,
+            "Right_inner_floor_mm": -1.7779143490770366e-05,
+            "Right_outer_floor_mm": -7.749287078695488e-05,
+            "Right_pad_separation_mm": 69.08683624254373,
+            "Right_sole_contact_footprint_mm2": 16093.874161993594,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 15.346084395110282,
+            "cuff_to_hinge_mm": 37.90613263845444
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.00022369681573763955,
+            "Left_inner_floor_mm": 91.64829552173615,
+            "Left_outer_floor_mm": 91.64836257696152,
+            "Left_pad_separation_mm": 69.08681939200414,
+            "Left_sole_contact_footprint_mm2": 16093.885454860458,
+            "Right_inner_floor_mm": -0.00016523108570254408,
+            "Right_outer_floor_mm": -0.00022369681573763955,
+            "Right_pad_separation_mm": 69.08686320346547,
+            "Right_sole_contact_footprint_mm2": 16093.882553748774,
+            "hip_transfer_mm": -177.95097827911377,
+            "elbow_bend_deg": 14.227893635519983,
+            "cuff_to_hinge_mm": 38.08130696415901
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.00017528623175167013,
+            "Left_inner_floor_mm": 80.10541647672653,
+            "Left_outer_floor_mm": 80.1054984331131,
+            "Left_pad_separation_mm": 69.08680591152479,
+            "Left_sole_contact_footprint_mm2": 16093.879028520552,
+            "Right_inner_floor_mm": -0.00010035932973551098,
+            "Right_outer_floor_mm": -0.00017528623175167013,
+            "Right_pad_separation_mm": 69.08683624256894,
+            "Right_sole_contact_footprint_mm2": 16093.87706325771,
+            "hip_transfer_mm": -177.55955457687378,
+            "elbow_bend_deg": 13.064978797244443,
+            "cuff_to_hinge_mm": 38.262784481048584
+          },
+          {
+            "frame": 17,
+            "floor_mm": -8.634725645606522e-05,
+            "Left_inner_floor_mm": 67.59905070066452,
+            "Left_outer_floor_mm": 67.59912520647049,
+            "Left_pad_separation_mm": 69.08683624258558,
+            "Left_sole_contact_footprint_mm2": 16093.88043230675,
+            "Right_inner_floor_mm": -1.871501353889471e-05,
+            "Right_outer_floor_mm": -8.634725645606522e-05,
+            "Right_pad_separation_mm": 69.08684972302453,
+            "Right_sole_contact_footprint_mm2": 16093.879558923052,
+            "hip_transfer_mm": -175.43098330497742,
+            "elbow_bend_deg": 11.90241742125845,
+            "cuff_to_hinge_mm": 38.443922996520996
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.00010124836080649402,
+            "Left_inner_floor_mm": 54.75083366036415,
+            "Left_outer_floor_mm": 54.750874638557434,
+            "Left_pad_separation_mm": 69.08680591151483,
+            "Left_sole_contact_footprint_mm2": 16093.883551916211,
+            "Right_inner_floor_mm": -3.3616117889323505e-05,
+            "Right_outer_floor_mm": -0.00010124836080649402,
+            "Right_pad_separation_mm": 69.08684972302453,
+            "Right_sole_contact_footprint_mm2": 16093.883302475742,
+            "hip_transfer_mm": -171.55097424983978,
+            "elbow_bend_deg": 10.784465718289104,
+            "cuff_to_hinge_mm": 38.61789032816887
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.0001370975155623455,
+            "Left_inner_floor_mm": 42.18640923500061,
+            "Left_outer_floor_mm": 42.186439037323,
+            "Left_pad_separation_mm": 69.08680591151483,
+            "Left_sole_contact_footprint_mm2": 16093.883551916211,
+            "Right_inner_floor_mm": -7.769568810545024e-05,
+            "Right_outer_floor_mm": -0.0001370975155623455,
+            "Right_pad_separation_mm": 69.08683624255657,
+            "Right_sole_contact_footprint_mm2": 16093.872134266274,
+            "hip_transfer_mm": -166.03150963783264,
+            "elbow_bend_deg": 9.754173516901346,
+            "cuff_to_hinge_mm": 38.777705281972885
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.00013105068319418933,
+            "Left_inner_floor_mm": 30.489204451441765,
+            "Left_outer_floor_mm": 30.489232391119003,
+            "Left_pad_separation_mm": 69.08681939198308,
+            "Left_sole_contact_footprint_mm2": 16093.888418543202,
+            "Right_inner_floor_mm": -6.373039695972693e-05,
+            "Right_outer_floor_mm": -0.00013105068319418933,
+            "Right_pad_separation_mm": 69.08684972302453,
+            "Right_sole_contact_footprint_mm2": 16093.883208861515,
+            "hip_transfer_mm": -158.98451209068298,
+            "elbow_bend_deg": 8.85028165006749,
+            "cuff_to_hinge_mm": 38.91579061746597
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.00024604855752841104,
+            "Left_inner_floor_mm": 20.16778104007244,
+            "Left_outer_floor_mm": 20.16781084239483,
+            "Left_pad_separation_mm": 69.08683624256452,
+            "Left_sole_contact_footprint_mm2": 16093.881711362057,
+            "Right_inner_floor_mm": -0.00018758282749331556,
+            "Right_outer_floor_mm": -0.00024604855752841104,
+            "Right_pad_separation_mm": 69.08683624254853,
+            "Right_sole_contact_footprint_mm2": 16093.875846570294,
+            "hip_transfer_mm": -150.52206814289093,
+            "elbow_bend_deg": 8.106947893826772,
+            "cuff_to_hinge_mm": 39.02103006839752
+          },
+          {
+            "frame": 22,
+            "floor_mm": -6.305958777375054e-05,
+            "Left_inner_floor_mm": 11.644413694739342,
+            "Left_outer_floor_mm": 11.644445359706879,
+            "Left_pad_separation_mm": 69.08683624256452,
+            "Left_sole_contact_footprint_mm2": 16093.879808363632,
+            "Right_inner_floor_mm": -3.189938979630824e-06,
+            "Right_outer_floor_mm": -6.305958777375054e-05,
+            "Right_pad_separation_mm": 69.08683624256781,
+            "Right_sole_contact_footprint_mm2": 16093.881711462644,
+            "hip_transfer_mm": -140.75614511966705,
+            "elbow_bend_deg": 7.551692787892463,
+            "cuff_to_hinge_mm": 39.092905819416046
+          },
+          {
+            "frame": 23,
+            "floor_mm": -5.560906402024557e-05,
+            "Left_inner_floor_mm": 5.260763224214315,
+            "Left_outer_floor_mm": 5.260794423520565,
+            "Left_pad_separation_mm": 69.08683624255005,
+            "Left_sole_contact_footprint_mm2": 16093.882054516007,
+            "Right_inner_floor_mm": 1.1399322374927578e-05,
+            "Right_outer_floor_mm": -5.560906402024557e-05,
+            "Right_pad_separation_mm": 69.08683624256234,
+            "Right_sole_contact_footprint_mm2": 16093.87993327338,
+            "hip_transfer_mm": -129.79868054389954,
+            "elbow_bend_deg": 7.205001777132725,
+            "cuff_to_hinge_mm": 39.13213312625885
+          },
+          {
+            "frame": 24,
+            "floor_mm": -4.02400246457546e-05,
+            "Left_inner_floor_mm": 1.2981899781152606,
+            "Left_outer_floor_mm": 1.298232818953693,
+            "Left_pad_separation_mm": 69.08681939198307,
+            "Left_sole_contact_footprint_mm2": 16093.883052782809,
+            "Right_inner_floor_mm": 4.911953510600142e-06,
+            "Right_outer_floor_mm": -4.02400246457546e-05,
+            "Right_pad_separation_mm": 69.08684972300574,
+            "Right_sole_contact_footprint_mm2": 16093.884051149309,
+            "hip_transfer_mm": -117.76169389486313,
+            "elbow_bend_deg": 7.0798876525769,
+            "cuff_to_hinge_mm": 39.139606058597565
+          },
+          {
+            "frame": 25,
+            "floor_mm": -4.909429662802722e-05,
+            "Left_inner_floor_mm": 0.00010409314654680202,
+            "Left_outer_floor_mm": 0.00013812183397021727,
+            "Left_pad_separation_mm": 69.08683624255004,
+            "Left_sole_contact_footprint_mm2": 16093.886889947395,
+            "Right_inner_floor_mm": 1.8225989606435178e-05,
+            "Right_outer_floor_mm": -4.909429662802722e-05,
+            "Right_pad_separation_mm": 69.08683624256234,
+            "Right_sole_contact_footprint_mm2": 16093.88205461526,
+            "hip_transfer_mm": -104.7571450471878,
+            "elbow_bend_deg": 7.182356284939547,
+            "cuff_to_hinge_mm": 39.11508247256279
+          },
+          {
+            "frame": 26,
+            "floor_mm": 9.621021490602288e-05,
+            "Left_inner_floor_mm": 0.00013394719644566067,
+            "Left_outer_floor_mm": 0.00020240588582964847,
+            "Left_pad_separation_mm": 69.08683624256729,
+            "Left_sole_contact_footprint_mm2": 16093.876782369065,
+            "Right_inner_floor_mm": 0.00015483198012589128,
+            "Right_outer_floor_mm": 9.621021490602288e-05,
+            "Right_pad_separation_mm": 69.08683624255657,
+            "Right_sole_contact_footprint_mm2": 16093.876283337138,
+            "hip_transfer_mm": -90.89701622724533,
+            "elbow_bend_deg": 7.5094651433488595,
+            "cuff_to_hinge_mm": 39.05750811100006
+          },
+          {
+            "frame": 27,
+            "floor_mm": 4.0780548715702025e-05,
+            "Left_inner_floor_mm": 8.020208497327985e-05,
+            "Left_outer_floor_mm": 0.00012188979781058151,
+            "Left_pad_separation_mm": 69.08681939198586,
+            "Left_sole_contact_footprint_mm2": 16093.88664035505,
+            "Right_inner_floor_mm": 0.00010794491345222923,
+            "Right_outer_floor_mm": 4.0780548715702025e-05,
+            "Right_pad_separation_mm": 69.08683624256234,
+            "Right_sole_contact_footprint_mm2": 16093.880089254275,
+            "hip_transfer_mm": -76.29332691431046,
+            "elbow_bend_deg": 8.049834705760771,
+            "cuff_to_hinge_mm": 38.964398205280304
+          },
+          {
+            "frame": 28,
+            "floor_mm": 0.00017769866644812282,
+            "Left_inner_floor_mm": 0.00019458661881799344,
+            "Left_outer_floor_mm": 0.0002443017592668184,
+            "Left_pad_separation_mm": 69.08683624258317,
+            "Left_sole_contact_footprint_mm2": 16093.881524187558,
+            "Right_inner_floor_mm": 0.00022933778609512956,
+            "Right_outer_floor_mm": 0.00017769866644812282,
+            "Right_pad_separation_mm": 69.08684972301378,
+            "Right_sole_contact_footprint_mm2": 16093.882709728003,
+            "hip_transfer_mm": -61.05804815888405,
+            "elbow_bend_deg": 8.78381622548045,
+            "cuff_to_hinge_mm": 38.834791630506516
+          },
+          {
+            "frame": 29,
+            "floor_mm": 8.130905371217523e-05,
+            "Left_inner_floor_mm": 0.00020519343024716363,
+            "Left_outer_floor_mm": 0.00023778699187460006,
+            "Left_pad_separation_mm": 69.08683624258218,
+            "Left_sole_contact_footprint_mm2": 16093.882990417142,
+            "Right_inner_floor_mm": 0.00013993081893204362,
+            "Right_outer_floor_mm": 8.130905371217523e-05,
+            "Right_pad_separation_mm": 69.08683624255657,
+            "Right_sole_contact_footprint_mm2": 16093.87693844977,
+            "hip_transfer_mm": -45.30314356088638,
+            "elbow_bend_deg": 9.683218950482315,
+            "cuff_to_hinge_mm": 38.67784142494202
+          },
+          {
+            "frame": 30,
+            "floor_mm": 0.00022474182514997665,
+            "Left_inner_floor_mm": 0.00025849561779978103,
+            "Left_outer_floor_mm": 0.0002969237584693474,
+            "Left_pad_separation_mm": 69.08680591150149,
+            "Left_sole_contact_footprint_mm2": 16093.88246003518,
+            "Right_inner_floor_mm": 0.00028273962016100995,
+            "Right_outer_floor_mm": 0.00022474182514997665,
+            "Right_pad_separation_mm": 69.08684972301876,
+            "Right_sole_contact_footprint_mm2": 16093.876439316367,
+            "hip_transfer_mm": -29.140619561076164,
+            "elbow_bend_deg": 10.713220868830346,
+            "cuff_to_hinge_mm": 38.501691073179245
+          },
+          {
+            "frame": 31,
+            "floor_mm": 0.00020148110024820198,
+            "Left_inner_floor_mm": 0.00020148110024820198,
+            "Left_outer_floor_mm": 0.00022826753820481827,
+            "Left_pad_separation_mm": 69.08683624256452,
+            "Left_sole_contact_footprint_mm2": 16093.882709628859,
+            "Right_inner_floor_mm": 0.0002839874468918424,
+            "Right_outer_floor_mm": 0.00022614563022216316,
+            "Right_pad_separation_mm": 69.08684972301876,
+            "Right_sole_contact_footprint_mm2": 16093.875004282832,
+            "hip_transfer_mm": -12.682457454502583,
+            "elbow_bend_deg": 11.83390635501499,
+            "cuff_to_hinge_mm": 38.31294924020767
+          },
+          {
+            "frame": 32,
+            "floor_mm": 0.0001735236310196342,
+            "Left_inner_floor_mm": 0.00025849556095636217,
+            "Left_outer_floor_mm": 0.0002820225972754997,
+            "Left_pad_separation_mm": 69.08681939198287,
+            "Left_sole_contact_footprint_mm2": 16093.877905444477,
+            "Right_inner_floor_mm": 0.0002237588319076167,
+            "Right_outer_floor_mm": 0.0001735236310196342,
+            "Right_pad_separation_mm": 69.08684972301378,
+            "Right_sole_contact_footprint_mm2": 16093.877967910508,
+            "hip_transfer_mm": 3.9593586698174477,
+            "elbow_bend_deg": 13.001486212493651,
+            "cuff_to_hinge_mm": 38.119126111269
+          },
+          {
+            "frame": 33,
+            "floor_mm": 0.0002669711420821841,
+            "Left_inner_floor_mm": 0.0002669711420821841,
+            "Left_outer_floor_mm": 0.00031135687095229514,
+            "Left_pad_separation_mm": 69.08683624256452,
+            "Left_sole_contact_footprint_mm2": 16093.881711361502,
+            "Right_inner_floor_mm": 0.00034140839488827623,
+            "Right_outer_floor_mm": 0.0002824747298291186,
+            "Right_pad_separation_mm": 69.08684972301876,
+            "Right_sole_contact_footprint_mm2": 16093.881149887635,
+            "hip_transfer_mm": 20.67284658551216,
+            "elbow_bend_deg": 14.170696777636651,
+            "cuff_to_hinge_mm": 37.92700916528702
+          },
+          {
+            "frame": 34,
+            "floor_mm": 0.0003262788084157364,
+            "Left_inner_floor_mm": 0.0003893364919349551,
+            "Left_outer_floor_mm": 0.00043150214423803845,
+            "Left_pad_separation_mm": 69.0868362425655,
+            "Left_sole_contact_footprint_mm2": 16093.881025054157,
+            "Right_inner_floor_mm": 0.0003755779971470474,
+            "Right_outer_floor_mm": 0.0003262788084157364,
+            "Right_pad_separation_mm": 69.08683624256284,
+            "Right_sole_contact_footprint_mm2": 16093.878123891514,
+            "hip_transfer_mm": 37.346020340919495,
+            "elbow_bend_deg": 15.296230844358359,
+            "cuff_to_hinge_mm": 37.74275258183479
+          },
+          {
+            "frame": 35,
+            "floor_mm": 0.00027970355631623534,
+            "Left_inner_floor_mm": 0.00034571905871416675,
+            "Left_outer_floor_mm": 0.00036768614108950715,
+            "Left_pad_separation_mm": 69.08683624254984,
+            "Left_sole_contact_footprint_mm2": 16093.885673258312,
+            "Right_inner_floor_mm": 0.0003293147301519639,
+            "Right_outer_floor_mm": 0.00027970355631623534,
+            "Right_pad_separation_mm": 69.08684972301378,
+            "Right_sole_contact_footprint_mm2": 16093.873756472643,
+            "hip_transfer_mm": 53.86689305305481,
+            "elbow_bend_deg": 16.3345322963216,
+            "cuff_to_hinge_mm": 37.57292777299881
+          },
+          {
+            "frame": 36,
+            "floor_mm": 0.0003669848069876025,
+            "Left_inner_floor_mm": 0.0003669848069876025,
+            "Left_outer_floor_mm": 0.00040727854866418056,
+            "Left_pad_separation_mm": 69.08681939198406,
+            "Left_sole_contact_footprint_mm2": 16093.882210494792,
+            "Right_inner_floor_mm": 0.0004795741688212729,
+            "Right_outer_floor_mm": 0.0004301189733268984,
+            "Right_pad_separation_mm": 69.08684972300574,
+            "Right_sole_contact_footprint_mm2": 16093.873475687025,
+            "hip_transfer_mm": 70.12347877025604,
+            "elbow_bend_deg": 17.2455429278179,
+            "cuff_to_hinge_mm": 37.422336637973785
+          },
+          {
+            "frame": 37,
+            "floor_mm": 0.0003019513314939104,
+            "Left_inner_floor_mm": 0.0003019513314939104,
+            "Left_outer_floor_mm": 0.00033230486451429897,
+            "Left_pad_separation_mm": 69.08683624255004,
+            "Left_sole_contact_footprint_mm2": 16093.885454913081,
+            "Right_inner_floor_mm": 0.0004522673293649859,
+            "Right_outer_floor_mm": 0.00041942919892790087,
+            "Right_pad_separation_mm": 69.08684972300624,
+            "Right_sole_contact_footprint_mm2": 16093.87687608288,
+            "hip_transfer_mm": 86.00380271673203,
+            "elbow_bend_deg": 17.994176057080907,
+            "cuff_to_hinge_mm": 37.29495406150818
+          },
+          {
+            "frame": 38,
+            "floor_mm": 0.00046830780320306076,
+            "Left_inner_floor_mm": 0.00048107716565937153,
+            "Left_outer_floor_mm": 0.0005041361532676092,
+            "Left_pad_separation_mm": 69.0868193919684,
+            "Left_sole_contact_footprint_mm2": 16093.883208762261,
+            "Right_inner_floor_mm": 0.0005174509851713083,
+            "Right_outer_floor_mm": 0.00046830780320306076,
+            "Right_pad_separation_mm": 69.08683624254355,
+            "Right_sole_contact_footprint_mm2": 16093.870761599072,
+            "hip_transfer_mm": 101.39588266611099,
+            "elbow_bend_deg": 18.55169366317778,
+            "cuff_to_hinge_mm": 37.193842232227325
+          },
+          {
+            "frame": 39,
+            "floor_mm": 0.0003603080926950497,
+            "Left_inner_floor_mm": 0.0003603080926950497,
+            "Left_outer_floor_mm": 0.0003751365511561744,
+            "Left_pad_separation_mm": 69.08681939196902,
+            "Left_sole_contact_footprint_mm2": 16093.890415077694,
+            "Right_inner_floor_mm": 0.0005019259106120444,
+            "Right_outer_floor_mm": 0.00045293865014173207,
+            "Right_pad_separation_mm": 69.08684972301378,
+            "Right_sole_contact_footprint_mm2": 16093.878560658248,
+            "hip_transfer_mm": 116.18770658969879,
+            "elbow_bend_deg": 18.896701886080756,
+            "cuff_to_hinge_mm": 37.12107986211777
+          },
+          {
+            "frame": 40,
+            "floor_mm": 0.000277103936241474,
+            "Left_inner_floor_mm": 0.000277103936241474,
+            "Left_outer_floor_mm": 0.00029875894824726856,
+            "Left_pad_separation_mm": 69.08683624254984,
+            "Left_sole_contact_footprint_mm2": 16093.882709628082,
+            "Right_inner_floor_mm": 1.2985520297661424,
+            "Right_outer_floor_mm": 1.2985187349840999,
+            "Right_pad_separation_mm": 69.08684972300621,
+            "Right_sole_contact_footprint_mm2": 16093.874817107779,
+            "hip_transfer_mm": 130.26730716228485,
+            "elbow_bend_deg": 19.01599113993503,
+            "cuff_to_hinge_mm": 37.07759454846382
+          },
+          {
+            "frame": 41,
+            "floor_mm": 0.0004745010073747835,
+            "Left_inner_floor_mm": 0.0004745010073747835,
+            "Left_outer_floor_mm": 0.0005027322913520038,
+            "Left_pad_separation_mm": 69.08683624256432,
+            "Left_sole_contact_footprint_mm2": 16093.882647262526,
+            "Right_inner_floor_mm": 5.2613066509366035,
+            "Right_outer_floor_mm": 5.261265207082033,
+            "Right_pad_separation_mm": 69.08683624254739,
+            "Right_sole_contact_footprint_mm2": 16093.872695765787,
+            "hip_transfer_mm": 143.52267980575562,
+            "elbow_bend_deg": 18.905186688577206,
+            "cuff_to_hinge_mm": 37.06405311822891
+          },
+          {
+            "frame": 42,
+            "floor_mm": 0.00045959984618093586,
+            "Left_inner_floor_mm": 0.00045959984618093586,
+            "Left_outer_floor_mm": 0.0004938779056828935,
+            "Left_pad_separation_mm": 69.08683624256452,
+            "Left_sole_contact_footprint_mm2": 16093.8849245853,
+            "Right_inner_floor_mm": 11.64489146322012,
+            "Right_outer_floor_mm": 11.64486538618803,
+            "Right_pad_separation_mm": 69.08683624252876,
+            "Right_sole_contact_footprint_mm2": 16093.876439316367,
+            "hip_transfer_mm": 155.8419018983841,
+            "elbow_bend_deg": 18.56871961723133,
+            "cuff_to_hinge_mm": 37.07999363541603
+          },
+          {
+            "frame": 43,
+            "floor_mm": 0.0003956894829570956,
+            "Left_inner_floor_mm": 0.0003956894829570956,
+            "Left_outer_floor_mm": 0.0004095819576832582,
+            "Left_pad_separation_mm": 69.0868362425826,
+            "Left_sole_contact_footprint_mm2": 16093.88177372728,
+            "Right_inner_floor_mm": 20.16831934452057,
+            "Right_outer_floor_mm": 20.16831561923027,
+            "Right_pad_separation_mm": 69.08683624253143,
+            "Right_sole_contact_footprint_mm2": 16093.875534661684,
+            "hip_transfer_mm": 167.11290180683136,
+            "elbow_bend_deg": 18.0196646155161,
+            "cuff_to_hinge_mm": 37.12394833564758
+          },
+          {
+            "frame": 44,
+            "floor_mm": 0.0004714428882834909,
+            "Left_inner_floor_mm": 0.0004714428882834909,
+            "Left_outer_floor_mm": 0.0005003925593882741,
+            "Left_pad_separation_mm": 69.08683624256452,
+            "Left_sole_contact_footprint_mm2": 16093.889416810447,
+            "Right_inner_floor_mm": 30.489806085824966,
+            "Right_outer_floor_mm": 30.48977628350258,
+            "Right_pad_separation_mm": 69.0868362425435,
+            "Right_sole_contact_footprint_mm2": 16093.876096162196,
+            "hip_transfer_mm": 177.22375690937042,
+            "elbow_bend_deg": 17.279311383074447,
+            "cuff_to_hinge_mm": 37.19399869441986
+          },
+          {
+            "frame": 45,
+            "floor_mm": 0.00045002775550528895,
+            "Left_inner_floor_mm": 0.00045002775550528895,
+            "Left_outer_floor_mm": 0.0004943457838635368,
+            "Left_pad_separation_mm": 69.08684972302768,
+            "Left_sole_contact_footprint_mm2": 16093.88533010425,
+            "Right_inner_floor_mm": 42.186882346868515,
+            "Right_outer_floor_mm": 42.18686372041702,
+            "Right_pad_separation_mm": 69.08683624253214,
+            "Right_sole_contact_footprint_mm2": 16093.871853478437,
+            "hip_transfer_mm": 186.0624998807907,
+            "elbow_bend_deg": 16.376548205000937,
+            "cuff_to_hinge_mm": 37.28780895471573
+          },
+          {
+            "frame": 46,
+            "floor_mm": 0.0005316715601111355,
+            "Left_inner_floor_mm": 0.0005316715601111355,
+            "Left_outer_floor_mm": 0.0005609333015854645,
+            "Left_pad_separation_mm": 69.08684972304437,
+            "Left_sole_contact_footprint_mm2": 16093.88068189932,
+            "Right_inner_floor_mm": 54.75115403532982,
+            "Right_outer_floor_mm": 54.75109443068504,
+            "Right_pad_separation_mm": 69.08684298280093,
+            "Right_sole_contact_footprint_mm2": 16093.873662824553,
+            "hip_transfer_mm": 193.5170739889145,
+            "elbow_bend_deg": 15.346033168691505,
+            "cuff_to_hinge_mm": 37.40149363875389
+          },
+          {
+            "frame": 47,
+            "floor_mm": 0.0005136508320902067,
+            "Left_inner_floor_mm": 0.0005136508320902067,
+            "Left_outer_floor_mm": 0.0005190007641431293,
+            "Left_pad_separation_mm": 69.08683624256633,
+            "Left_sole_contact_footprint_mm2": 16093.873506781265,
+            "Right_inner_floor_mm": 67.59966164827347,
+            "Right_outer_floor_mm": 67.59963184595108,
+            "Right_pad_separation_mm": 69.08684298277643,
+            "Right_sole_contact_footprint_mm2": 16093.871479116784,
+            "hip_transfer_mm": 199.47554171085358,
+            "elbow_bend_deg": 14.227893635519983,
+            "cuff_to_hinge_mm": 37.53066807985306
+          },
+          {
+            "frame": 48,
+            "floor_mm": 0.0005155225153430365,
+            "Left_inner_floor_mm": 0.0005155225153430365,
+            "Left_outer_floor_mm": 0.0005371775273488311,
+            "Left_pad_separation_mm": 69.0868632034716,
+            "Left_sole_contact_footprint_mm2": 16093.88991594407,
+            "Right_inner_floor_mm": 80.10581135749817,
+            "Right_outer_floor_mm": 80.1057517528534,
+            "Right_pad_separation_mm": 69.08684972303169,
+            "Right_sole_contact_footprint_mm2": 16093.882272963156,
+            "hip_transfer_mm": 203.82587611675262,
+            "elbow_bend_deg": 13.064978797244443,
+            "cuff_to_hinge_mm": 37.670377641916275
+          },
+          {
+            "frame": 49,
+            "floor_mm": 0.0004261156050233694,
+            "Left_inner_floor_mm": 0.0004261156050233694,
+            "Left_outer_floor_mm": 0.0004403201501190779,
+            "Left_pad_separation_mm": 69.08686320348667,
+            "Left_sole_contact_footprint_mm2": 16093.88483097085,
+            "Right_inner_floor_mm": 91.64868295192719,
+            "Right_outer_floor_mm": 91.6486382484436,
+            "Right_pad_separation_mm": 69.08683624254499,
+            "Right_sole_contact_footprint_mm2": 16093.876220894199,
+            "hip_transfer_mm": 206.45615458488464,
+            "elbow_bend_deg": 11.90241742125845,
+            "cuff_to_hinge_mm": 37.815023213624954
+          },
+          {
+            "frame": 50,
+            "floor_mm": 0.0005730266252612637,
+            "Left_inner_floor_mm": 0.0005741913469137216,
+            "Left_outer_floor_mm": 0.0005730266252612637,
+            "Left_pad_separation_mm": 69.08680591151902,
+            "Left_sole_contact_footprint_mm2": 16093.878466943323,
+            "Right_inner_floor_mm": 101.67023539543152,
+            "Right_outer_floor_mm": 101.67017579078674,
+            "Right_pad_separation_mm": 69.08684972304094,
+            "Right_sole_contact_footprint_mm2": 16093.874817107779,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 10.784538289049035,
+            "cuff_to_hinge_mm": 37.95865178108215
+          },
+          {
+            "frame": 51,
+            "floor_mm": 0.0004944186571265163,
+            "Left_inner_floor_mm": 0.0004944186571265163,
+            "Left_outer_floor_mm": 0.0005162298180039215,
+            "Left_pad_separation_mm": 69.08684972304417,
+            "Left_sole_contact_footprint_mm2": 16093.885174124911,
+            "Right_inner_floor_mm": 109.73178595304489,
+            "Right_outer_floor_mm": 109.73173379898071,
+            "Right_pad_separation_mm": 69.08684298278968,
+            "Right_sole_contact_footprint_mm2": 16093.882241791534,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 9.754093262178598,
+            "cuff_to_hinge_mm": 38.09493035078049
+          },
+          {
+            "frame": 52,
+            "floor_mm": 0.0005546472152673232,
+            "Left_inner_floor_mm": 0.0005546472152673232,
+            "Left_outer_floor_mm": 0.0005772380973212421,
+            "Left_pad_separation_mm": 69.08683624258198,
+            "Left_sole_contact_footprint_mm2": 16093.888980042826,
+            "Right_inner_floor_mm": 115.56215584278107,
+            "Right_outer_floor_mm": 115.56211113929749,
+            "Right_pad_separation_mm": 69.08684972304094,
+            "Right_sole_contact_footprint_mm2": 16093.88277209467,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 8.850458381212265,
+            "cuff_to_hinge_mm": 38.218121975660324
+          },
+          {
+            "frame": 53,
+            "floor_mm": 0.0005521516186490771,
+            "Left_inner_floor_mm": 0.0005521516186490771,
+            "Left_outer_floor_mm": 0.0005734947308155824,
+            "Left_pad_separation_mm": 69.08681939198287,
+            "Left_sole_contact_footprint_mm2": 16093.887045874555,
+            "Right_inner_floor_mm": 119.082972407341,
+            "Right_outer_floor_mm": 119.08291280269623,
+            "Right_pad_separation_mm": 69.08684972302648,
+            "Right_sole_contact_footprint_mm2": 16093.875721799599,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 8.107044370248799,
+            "cuff_to_hinge_mm": 38.32251951098442
+          },
+          {
+            "frame": 54,
+            "floor_mm": 0.0005418205546448007,
+            "Left_inner_floor_mm": 0.0005434533250081586,
+            "Left_outer_floor_mm": 0.0005418205546448007,
+            "Left_pad_separation_mm": 69.08681939197267,
+            "Left_sole_contact_footprint_mm2": 16093.879808363632,
+            "Right_inner_floor_mm": 120.41003257036209,
+            "Right_outer_floor_mm": 120.40997296571732,
+            "Right_pad_separation_mm": 69.0868497230124,
+            "Right_sole_contact_footprint_mm2": 16093.877375216392,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 7.551692787892463,
+            "cuff_to_hinge_mm": 38.40360417962074
+          },
+          {
+            "frame": 55,
+            "floor_mm": 0.00040853240079741227,
+            "Left_inner_floor_mm": 0.00040853240079741227,
+            "Left_outer_floor_mm": 0.0004281901055946946,
+            "Left_pad_separation_mm": 69.08684972302711,
+            "Left_sole_contact_footprint_mm2": 16093.888574522764,
+            "Right_inner_floor_mm": 119.82635408639908,
+            "Right_outer_floor_mm": 119.82632428407669,
+            "Right_pad_separation_mm": 69.08683624255985,
+            "Right_sole_contact_footprint_mm2": 16093.872040653601,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 7.205001777132725,
+            "cuff_to_hinge_mm": 38.45783695578575
+          },
+          {
+            "frame": 56,
+            "floor_mm": 0.0004792055960933794,
+            "Left_inner_floor_mm": 0.0004792055960933794,
+            "Left_outer_floor_mm": 0.0005008605512557551,
+            "Left_pad_separation_mm": 69.08683624256432,
+            "Left_sole_contact_footprint_mm2": 16093.890040752012,
+            "Right_inner_floor_mm": 117.73837357759476,
+            "Right_outer_floor_mm": 117.73830652236938,
+            "Right_pad_separation_mm": 69.08684298282142,
+            "Right_sole_contact_footprint_mm2": 16093.879246964814,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 7.0798876525769,
+            "cuff_to_hinge_mm": 38.48280385136604
+          },
+          {
+            "frame": 57,
+            "floor_mm": 0.0004676997491515067,
+            "Left_inner_floor_mm": 0.0004676997491515067,
+            "Left_outer_floor_mm": 0.00047289347548939986,
+            "Left_pad_separation_mm": 69.0868193919849,
+            "Left_sole_contact_footprint_mm2": 16093.883551915433,
+            "Right_inner_floor_mm": 114.61710929870605,
+            "Right_outer_floor_mm": 114.61706459522247,
+            "Right_pad_separation_mm": 69.0868429827957,
+            "Right_sole_contact_footprint_mm2": 16093.880494775003,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 7.1824655679662675,
+            "cuff_to_hinge_mm": 38.47788646817207
+          },
+          {
+            "frame": 58,
+            "floor_mm": 0.0005003094543098996,
+            "Left_inner_floor_mm": 0.0005003094543098996,
+            "Left_outer_floor_mm": 0.0005213406097936968,
+            "Left_pad_separation_mm": 69.08683624258198,
+            "Left_sole_contact_footprint_mm2": 16093.88991594407,
+            "Right_inner_floor_mm": 110.94086617231369,
+            "Right_outer_floor_mm": 110.94079911708832,
+            "Right_pad_separation_mm": 69.08684972305218,
+            "Right_sole_contact_footprint_mm2": 16093.875846570294,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 7.5094651433488595,
+            "cuff_to_hinge_mm": 38.44347968697548
+          },
+          {
+            "frame": 59,
+            "floor_mm": 0.0004300618456909433,
+            "Left_inner_floor_mm": 0.00043169450236746343,
+            "Left_outer_floor_mm": 0.0004300618456909433,
+            "Left_pad_separation_mm": 69.08683624256857,
+            "Left_sole_contact_footprint_mm2": 16093.886141221203,
+            "Right_inner_floor_mm": 107.1465015411377,
+            "Right_outer_floor_mm": 107.14644938707352,
+            "Right_pad_separation_mm": 69.08684972302648,
+            "Right_sole_contact_footprint_mm2": 16093.8805883859,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 8.0497373755651,
+            "cuff_to_hinge_mm": 38.381513208150864
+          },
+          {
+            "frame": 60,
+            "floor_mm": 0.0005083840051156585,
+            "Left_inner_floor_mm": 0.0005083840051156585,
+            "Left_outer_floor_mm": 0.0005297269467519072,
+            "Left_pad_separation_mm": 69.08683624256432,
+            "Left_sole_contact_footprint_mm2": 16093.890415077694,
+            "Right_inner_floor_mm": 103.59752178192139,
+            "Right_outer_floor_mm": 103.59746217727661,
+            "Right_pad_separation_mm": 69.08684972304616,
+            "Right_sole_contact_footprint_mm2": 16093.874255607821,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 8.783727433021241,
+            "cuff_to_hinge_mm": 38.29533979296684
+          },
+          {
+            "frame": 61,
+            "floor_mm": 0.0006344199050545285,
+            "Left_inner_floor_mm": 0.0006344199050545285,
+            "Left_outer_floor_mm": 0.0006559188818755501,
+            "Left_pad_separation_mm": 69.08683624254984,
+            "Left_sole_contact_footprint_mm2": 16093.885454913081,
+            "Right_inner_floor_mm": 100.57093948125839,
+            "Right_outer_floor_mm": 100.57088732719421,
+            "Right_pad_separation_mm": 69.08684972304094,
+            "Right_sole_contact_footprint_mm2": 16093.87391245165,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 9.683057587263173,
+            "cuff_to_hinge_mm": 38.18931430578232
+          },
+          {
+            "frame": 62,
+            "floor_mm": 0.0005436774586087267,
+            "Left_inner_floor_mm": 0.0005436774586087267,
+            "Left_outer_floor_mm": 0.0005674478416040074,
+            "Left_pad_separation_mm": 69.08683624256432,
+            "Left_sole_contact_footprint_mm2": 16093.884830971627,
+            "Right_inner_floor_mm": 98.2627347111702,
+            "Right_outer_floor_mm": 98.26267510652542,
+            "Right_pad_separation_mm": 69.08684298280093,
+            "Right_sole_contact_footprint_mm2": 16093.876345703584,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 10.713220868830346,
+            "cuff_to_hinge_mm": 38.06865215301514
+          },
+          {
+            "frame": 63,
+            "floor_mm": 0.0005419296371655946,
+            "Left_inner_floor_mm": 0.0005419296371655946,
+            "Left_outer_floor_mm": 0.0005730631755795912,
+            "Left_pad_separation_mm": 69.0868497230267,
+            "Left_sole_contact_footprint_mm2": 16093.892193266624,
+            "Right_inner_floor_mm": 96.80730104446411,
+            "Right_outer_floor_mm": 96.80724143981934,
+            "Right_pad_separation_mm": 69.08684972303772,
+            "Right_sole_contact_footprint_mm2": 16093.879746098217,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 11.83390635501499,
+            "cuff_to_hinge_mm": 37.93918341398239
+          },
+          {
+            "frame": 64,
+            "floor_mm": 0.00036647793422162067,
+            "Left_inner_floor_mm": 0.00036647793422162067,
+            "Left_outer_floor_mm": 0.00044647038066614186,
+            "Left_pad_separation_mm": 69.08686320347078,
+            "Left_sole_contact_footprint_mm2": 16093.885829237654,
+            "Right_inner_floor_mm": 96.30309045314789,
+            "Right_outer_floor_mm": 96.30303829908371,
+            "Right_pad_separation_mm": 69.08683624255023,
+            "Right_sole_contact_footprint_mm2": 16093.87980846666,
+            "hip_transfer_mm": 207.26054906845093,
+            "elbow_bend_deg": 13.001486212493651,
+            "cuff_to_hinge_mm": 37.80684992671013
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Left inner pad/Left outer pad": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right inner pad/Right outer pad": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Hinge": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Forearm casing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Upper casing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right gathered cuff/Left gathered cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "Right_inner_floor_mm": [
+            0.00028,
+            0.00053
+          ],
+          "Right_sole_contact_footprint_mm2": [
+            16093.87472,
+            16093.88736
+          ],
+          "cuff_to_hinge_mm": [
+            38.60476,
+            39.02998
+          ],
+          "Left_inner_floor_mm": [
+            0.00039,
+            0.00062
+          ],
+          "Left_sole_contact_footprint_mm2": [
+            16093.8824,
+            16093.89628
+          ],
+          "Right_pad_separation_mm": [
+            69.08682,
+            69.08685
+          ],
+          "Left_pad_separation_mm": [
+            69.08684,
+            69.08686
+          ],
+          "hip_transfer_mm": [
+            -0.0,
+            -0.0
+          ],
+          "elbow_bend_deg": [
+            5.94433,
+            8.30305
+          ],
+          "Left_outer_floor_mm": [
+            0.00039,
+            0.00062
+          ],
+          "Right_outer_floor_mm": [
+            0.00026,
+            0.00053
+          ],
+          "floor_mm": [
+            0.00026,
+            0.00053
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Left inner pad/Left outer pad": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right inner pad/Right outer pad": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Hinge": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Forearm casing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Upper casing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right gathered cuff/Left gathered cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "Right_inner_floor_mm": [
+            0.00016,
+            108.54527
+          ],
+          "Right_sole_contact_footprint_mm2": [
+            16093.86898,
+            16093.8819
+          ],
+          "cuff_to_hinge_mm": [
+            36.22268,
+            36.92696
+          ],
+          "Left_inner_floor_mm": [
+            0.00029,
+            108.54525
+          ],
+          "Left_sole_contact_footprint_mm2": [
+            16093.87903,
+            16093.89101
+          ],
+          "Right_pad_separation_mm": [
+            69.08681,
+            69.08684
+          ],
+          "Left_pad_separation_mm": [
+            69.08682,
+            69.08685
+          ],
+          "hip_transfer_mm": [
+            -18.84187,
+            18.84187
+          ],
+          "elbow_bend_deg": [
+            19.04429,
+            29.02871
+          ],
+          "Left_outer_floor_mm": [
+            0.00031,
+            108.54529
+          ],
+          "Right_outer_floor_mm": [
+            0.00014,
+            108.54522
+          ],
+          "floor_mm": [
+            0.00014,
+            2.84975
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Left inner pad/Left outer pad": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right inner pad/Right outer pad": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Hinge": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Forearm casing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Upper casing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right gathered cuff/Left gathered cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "Right_inner_floor_mm": [
+            0.00022,
+            33.38383
+          ],
+          "Right_sole_contact_footprint_mm2": [
+            15111.17451,
+            20189.60199
+          ],
+          "cuff_to_hinge_mm": [
+            38.60479,
+            39.02992
+          ],
+          "Left_inner_floor_mm": [
+            0.00038,
+            33.38371
+          ],
+          "Left_sole_contact_footprint_mm2": [
+            15111.17311,
+            20189.59655
+          ],
+          "Right_pad_separation_mm": [
+            69.08662,
+            69.08687
+          ],
+          "Left_pad_separation_mm": [
+            69.08683,
+            69.08696
+          ],
+          "hip_transfer_mm": [
+            -20.89999,
+            20.89999
+          ],
+          "elbow_bend_deg": [
+            5.94486,
+            8.30305
+          ],
+          "Left_outer_floor_mm": [
+            0.0004,
+            33.38374
+          ],
+          "Right_outer_floor_mm": [
+            0.0002,
+            33.38381
+          ],
+          "floor_mm": [
+            0.0002,
+            0.00057
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Left inner pad/Left outer pad": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right inner pad/Right outer pad": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Hinge": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Forearm casing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left gathered cuff/Upper casing": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right gathered cuff/Left gathered cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "Right_inner_floor_mm": [
+            0.00016,
+            58.61926
+          ],
+          "Right_sole_contact_footprint_mm2": [
+            16093.86671,
+            16093.87971
+          ],
+          "cuff_to_hinge_mm": [
+            38.37484,
+            39.24883
+          ],
+          "Left_inner_floor_mm": [
+            0.00037,
+            58.61958
+          ],
+          "Left_sole_contact_footprint_mm2": [
+            16093.88068,
+            16093.89357
+          ],
+          "Right_pad_separation_mm": [
+            69.08681,
+            69.08684
+          ],
+          "Left_pad_separation_mm": [
+            69.08682,
+            69.08685
+          ],
+          "hip_transfer_mm": [
+            -18.84187,
+            18.84187
+          ],
+          "elbow_bend_deg": [
+            2.39624,
+            12.04472
+          ],
+          "Left_outer_floor_mm": [
+            0.00037,
+            58.61962
+          ],
+          "Right_outer_floor_mm": [
+            0.0001,
+            58.61919
+          ],
+          "floor_mm": [
+            0.0001,
+            0.00053
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; split soles, weight transfer and elbow clearance; not a live solver"
+  }
+}

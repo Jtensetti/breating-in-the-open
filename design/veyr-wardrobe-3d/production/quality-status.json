@@ -35,15 +35,12 @@
   "calibrated_one_chain": 213,
   "close_budget_count": 213,
   "additive_calibrated_count": 213,
-  "distance_pair_count": 101,
+  "distance_pair_count": 104,
   "live_collision_count": 0,
   "crowd_verified_count": 0,
   "pending": {
     "close_over_budget": [],
     "distance_missing_or_unaccepted": [
-      "S101",
-      "S102",
-      "S103",
       "S106",
       "S107",
       "S108",
@@ -9012,7 +9009,44 @@
         ],
         "within_budget": true
       },
-      "distance": {},
+      "distance": {
+        "40m": {
+          "sha256": "7134e7b176206a29d9f570c0be70f025d37e7311e7fb4a0b114407f9b0039a94",
+          "bytes": 814076,
+          "triangles": 4942,
+          "vertices": 6470,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 48,
+          "clips": [
+            "action_S101_line_change",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        },
+        "120m": {
+          "sha256": "8ac049d4f9d080008468272cafffba866f3318ba7563c20b6c6ea103f11306be",
+          "bytes": 407360,
+          "triangles": 881,
+          "vertices": 1442,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 48,
+          "clips": [
+            "action_S101_line_change",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        }
+      },
       "one_chain_calibration": {
         "chain": [
           "ear.L",
@@ -9057,7 +9091,44 @@
         ],
         "within_budget": true
       },
-      "distance": {},
+      "distance": {
+        "40m": {
+          "sha256": "c54113bb4af8bf42d0d2ab1b7adcd055ca2fad5030d46d7be35c7dd9a7247bba",
+          "bytes": 745544,
+          "triangles": 4855,
+          "vertices": 6291,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 47,
+          "clips": [
+            "action_S102_charge_coil",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        },
+        "120m": {
+          "sha256": "7fe56ddb3b0a3ae6ddf3f744c9ab32e661efe2bd7dbe940d8adb375e879b917f",
+          "bytes": 380844,
+          "triangles": 863,
+          "vertices": 1283,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 47,
+          "clips": [
+            "action_S102_charge_coil",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        }
+      },
       "one_chain_calibration": {
         "chain": [
           "tail_0",
@@ -9118,7 +9189,44 @@
         ],
         "within_budget": true
       },
-      "distance": {},
+      "distance": {
+        "40m": {
+          "sha256": "671751f9b16d33a69462c718a4d9c9499755ff08bbfb1e894cef329942d5d583",
+          "bytes": 892952,
+          "triangles": 4950,
+          "vertices": 6110,
+          "surfaces": 6,
+          "materials": 3,
+          "joints": 56,
+          "clips": [
+            "action_S103_check_harness",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        },
+        "120m": {
+          "sha256": "325b33f8a498bd7d443aab5c440584442c86e806d73405408b261197f479ccde",
+          "bytes": 530748,
+          "triangles": 854,
+          "vertices": 1105,
+          "surfaces": 6,
+          "materials": 3,
+          "joints": 56,
+          "clips": [
+            "action_S103_check_harness",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        }
+      },
       "one_chain_calibration": {
         "chain": [
           "fore_root.L",
