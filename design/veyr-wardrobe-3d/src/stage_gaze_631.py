@@ -1,0 +1,28 @@
+"""Rebind experimental gaze in an isolated checkout, withdrawing its stale LOD pair."""
+from pathlib import Path
+import sys,json,shutil
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'production'))
+from quality_gate import inspect
+src,trial,candidate=map(lambda x:Path(x).resolve(),sys.argv[1:])
+assert not trial.exists()
+trial.mkdir()
+(trial/'catalog.json').symlink_to((src/'catalog.json').resolve())
+for folder in ('rigged','lod/40m','lod/120m'):
+    dest=trial/folder;dest.mkdir(parents=True)
+    for p in (src/folder).glob('*.glb'):
+        if p.stem=='631':
+            if folder=='rigged':(dest/p.name).symlink_to(candidate)
+        else:(dest/p.name).symlink_to(p.resolve())
+shutil.copytree(src/'materials',trial/'materials')
+r=json.loads((src/'production/quality-status.json').read_text())
+row=r['models']['631'];old=row['close'];assert old['sha256']=='ca17af322bfa66174ca89d5ba71f846ebab60e43ba268fddbda24ec6d504de7e'
+p=inspect(candidate);p['within_budget']=p['triangles']<=r['budgets_triangles']['close'];assert p['within_budget'] and all(p[k]==old[k] for k in ('triangles','vertices','surfaces'))
+row['close']=p
+if row['distance']:
+    row['distance']={};r['distance_pair_count']-=1;r['pending']['distance_missing_or_unaccepted'].append('631')
+row['one_chain_calibration']=None;row['additive_calibration']=None
+overrides=json.loads((trial/'materials/overrides.json').read_text())
+assert '631' not in overrides['overrides'],'review any new exact-hash overrides before staging'
+(trial/'production').mkdir();(trial/'production/quality-status.json').write_text(json.dumps(r,indent=2)+'\n')
+(trial/'empty-tailored').mkdir()

@@ -1,0 +1,32 @@
+{
+  "id": "823",
+  "close_sha256": "ff093b3dcc52419c61073211da898122944eca615c1c19e0a4d49a19983ae8be",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "6593183f5a48eb7bff60ffa89e70d9f455a394259ddbe6b1087cff8f12f73b75",
+      "triangles": 4755,
+      "bytes": 691352
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "5e8a70f735d583cdb634c027593623b54f3a02026edd6d4a406633e946b68a78",
+      "triangles": 895,
+      "bytes": 353020
+    }
+  },
+  "validation": "lod/evidence/823-validation.json",
+  "silhouette": "lod/evidence/823-silhouettes.json",
+  "render": "lod/evidence/823-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/823-motion.json",
+  "switch_measurements": "lod/evidence/823-switch.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone individually fitted Stormkin Bearfolk child riding lesson distance cuts with recessed cap, explicit rear skirt slit, surface-projected mirrored horse motifs, weighted compression sash, separate offset knot and ties, and closed far body. Nine sampled named contact pairs clear at all 227 integer frames per distance tier, including both cap/ear pairs eliminated from close. Front belt spans shrink by 36.85% and 39.00% at mid/far during seated lean, rear spans stable, knot offset at least 78.76/91.53 mm with >=27.34/41.95 mm lower-toggle gap. 29 silhouettes, seven visually reviewed rows, 675 exact animation channels, 45 joints, Blender 5.3.1 and Godot 4.8 five clips and sixteen switches. Live/weather, continuous contact, close-art and hardware-rendering tests are not part of this acceptance.",
+  "evidence_sha256": {
+    "lod/evidence/823-validation.json": "8bbb8e80c9a67ac8c1173e6f4112d7c3e841e5eb30bee529e9f6c4ab8bbc9405",
+    "lod/evidence/823-silhouettes.json": "b9740bec5e8e8ec99d237663286eb496784da48173266999e74cb0f9f44719a5",
+    "lod/evidence/823-silhouettes.jpg": "144e5079fcb05937ff57ca36d88a1c65e1a63ef7e26d86c265ba405230396457",
+    "lod/evidence/823-motion.json": "5ea3e12e8d87d95b1da8419962b9e6b4ec1d8bc1fffc18697b4cce988a28bb6f",
+    "lod/evidence/823-switch.json": "33274d3a81dee0fc4e68c097473d6c5c2d79d5f46695483d1b12b440d4a80d74"
+  }
+}

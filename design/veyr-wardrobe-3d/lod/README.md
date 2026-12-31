@@ -92,6 +92,10 @@ Distance meshes are separate from the individual high-detail Blender studies and
 | [741 · Pilot of the Narrows](741.md) | 17,124 | 4,574 | 899 | [Acceptance](../production/lod/741.json) |
 | [812 · The Guide in the Spruce Forest](812.md) | 13,602 | 4,856 | 882 | [Acceptance](../production/lod/812.json) |
 | [813](813.md) | 17,088 | 4,619 | 876 | [Acceptance](../production/lod/813.json) |
+| [811 · The Ice Rescuer of Hullfast](811.md) | 17,347 | 4,207 | 870 | [Acceptance](../production/lod/811.json) |
+| [821 · The Well Keeper of Oruun](821.md) | 17,100 | 4,754 | 900 | [Acceptance](../production/lod/821.json) |
+| [822 · Night Watch over the Herd](822.md) | 17,604 | 4,891 | 891 | [Acceptance](../production/lod/822.json) |
+| [823](823.md) | 17,506 | 4,755 | 895 | [Acceptance](../production/lod/823.json) |
 | [V121 · Signal Light Operator](V121.md) | 16,993 | 4,606 | 883 | [Acceptance](../production/lod/V121.json) |
 
 The per-plate pages document the actual fitted geometry, authoring source, visually reviewed render, projection comparison, five imported animation clips, checksums and measured engine checks. The [standalone Godot preview](preview_lod.gd) implements hysteresis and animation-time continuity; the [nine-character preview reset regression](evidence/preview-reset-regression.json) checks clip selection and 16 switches per character. Headless checks do not establish rendered crowd performance. Live collision-aware secondary motion, physical response and mixed-crowd profiling remain separate gates.
