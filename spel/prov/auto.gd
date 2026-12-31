@@ -41,6 +41,7 @@ func _ready() -> void:
 		"mounts": load("res://prov/mounts.gd").run.call_deferred(self)
 		"motion": load("res://prov/motion.gd").run.call_deferred(self)
 		"river": load("res://prov/river.gd").run.call_deferred(self)
+		"visit": load("res://prov/visit.gd").run.call_deferred(self)
 		"nature": load("res://prov/nature.gd").run.call_deferred(self)
 		"titta": titta.call_deferred()
 		"klient": klientprov.call_deferred()
