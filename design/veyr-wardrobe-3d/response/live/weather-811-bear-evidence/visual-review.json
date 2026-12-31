@@ -1,0 +1,27 @@
+{
+  "id": "811",
+  "reviewed_image": "matched.jpg",
+  "reference": "atlas image git blob 13d283c9117fd70d7562ae7eead718e341203444",
+  "pose": "action_811_catch frame 44",
+  "matched_identity": [
+    "white Bearfolk head and paws",
+    "red padded weather shell",
+    "dark V-shaped shoulder webbing and load belt",
+    "large rear brass rescue ring",
+    "ochre side gores",
+    "dark snow trousers and studded boots"
+  ],
+  "observations": [
+    "The ring stays circular and centered in both authored and live rear views.",
+    "The rear harness detail shows no visible live displacement of ring, webbing, belt or padded torso.",
+    "The accepted live change is intentionally subtle at this load pose; the maximum measured moving-section delta is 2.024956 mm.",
+    "No obvious new harness, coat, limb or tail clipping is visible in the four shared-camera comparisons."
+  ],
+  "known_proxy_differences": [
+    "The atlas is a neutral four-view painting while the evidence uses the authored catch pose.",
+    "The GLB hood and padded coat are more faceted than the painted reference.",
+    "The proxy coat reads lighter and less weathered because it approximates vertex color and basic metallic/roughness without the Godot weather shader.",
+    "The image is an eight-sample undenoised Cycles proxy generated from actual Godot CPU-skinned vertices."
+  ],
+  "review_result": "accepted for geometry and response review; not a material or GPU-render approval"
+}

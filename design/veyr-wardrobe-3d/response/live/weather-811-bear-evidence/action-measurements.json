@@ -1,0 +1,35 @@
+{
+  "id": "811",
+  "source_sha256": "10f5ee00ae434cb87489f765bcfb732fef71ddfbbb45779d70614076b93b45ba",
+  "clip": "action_811_catch",
+  "frames": 129,
+  "load_pose": {
+    "frame": 44,
+    "selection": "minimum median shoulder-webbing to padded-body vertex separation"
+  },
+  "padded_cloth_beneath_webbing": {
+    "start_nearest_separation_mm": 32.501254137886086,
+    "minimum_nearest_separation_mm": 27.946738017741914,
+    "nearest_separation_reduction_at_load_mm": 4.5545161201441715,
+    "start_median_separation_mm": 69.77093856448222,
+    "minimum_median_separation_mm": 67.58035134860069,
+    "median_separation_reduction_at_load_mm": 2.1905872158815356,
+    "start_mean_separation_mm": 71.1320923663418,
+    "mean_separation_reduction_at_load_mm": 3.1374047470670945,
+    "webbing_vertices_per_pose": 558,
+    "padded_body_vertices_per_pose": 628
+  },
+  "brass_rescue_ring": {
+    "maximum_vertex_pair_diameter_at_start_mm": 190.36406139921544,
+    "minimum_diameter_over_action_mm": 190.36394457414664,
+    "maximum_diameter_over_action_mm": 190.36417161660117,
+    "diameter_range_over_action_mm": 0.00022704245452587202,
+    "diameter_change_at_load_from_start_mm": -5.562034877470978e-05,
+    "maximum_authored_to_live_vertex_delta_mm": 0.0
+  },
+  "limits": [
+    "Cloth flattening is a discrete 60 Hz vertex-separation proxy, not a pressure or soft-body simulation.",
+    "The ring diameter is the maximum sampled mesh-vertex pair distance; it is orientation independent.",
+    "The live controller intentionally leaves padded body, webbing, and brass ring authored-only."
+  ]
+}

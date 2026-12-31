@@ -1,0 +1,19 @@
+{
+  "id": "811",
+  "attempt": "single-process all-moving-mesh BVH audit",
+  "result": "rejected",
+  "reason": "The Blender process was killed under shared-run memory pressure before it could write a complete report.",
+  "last_completed_pair": 173,
+  "required_pair_count": 220,
+  "acceptance_use": false,
+  "replacement": "Eight exact moving-mesh partitions, each in a fresh Blender process, merged with full 220-pair and 177980-pair-pose assertions.",
+  "coverage_change": "none",
+  "other_rejected_attempts": [
+    {
+      "attempt": "Cycles proxy render with denoising enabled",
+      "result": "rejected",
+      "reason": "The worker Blender build has no OpenImageDenoise support and aborted before writing a review image.",
+      "replacement": "The same matched geometry, cameras and 8 Cycles samples were rendered with denoising disabled."
+    }
+  ]
+}
