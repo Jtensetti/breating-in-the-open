@@ -1,0 +1,1736 @@
+{
+  "id": "741",
+  "scenario": "gust",
+  "sha256": "a713f11f82d7c0154e4d46654729c0b3eda40b16402ca89bc2f6917b50c94c74",
+  "hz": 60,
+  "profile": {
+    "jacket_and_back_apron": {
+      "absorbency": 0.7,
+      "char_affinity": 0.85,
+      "contact_cue": "cloth",
+      "corrosion_affinity": 0.0,
+      "damping": 0.56,
+      "dye_variation": 0.24,
+      "flexibility": 0.78,
+      "frost_affinity": 0.68,
+      "map": "weave",
+      "metallic": 0.0,
+      "normal_strength": 0.52,
+      "roughness": 0.84,
+      "tile_m": 0.08,
+      "water_film": 0.27
+    },
+    "sash_ends": {
+      "absorbency": 0.42,
+      "char_affinity": 0.71,
+      "contact_cue": "cloth",
+      "corrosion_affinity": 0.0,
+      "damping": 0.33,
+      "dye_variation": 0.13,
+      "flexibility": 0.93,
+      "frost_affinity": 0.42,
+      "map": "silk",
+      "metallic": 0.0,
+      "normal_strength": 0.3,
+      "roughness": 0.42,
+      "tile_m": 0.1,
+      "water_film": 0.55
+    },
+    "split_apron": {
+      "absorbency": 0.7,
+      "char_affinity": 0.85,
+      "contact_cue": "cloth",
+      "corrosion_affinity": 0.0,
+      "damping": 0.56,
+      "dye_variation": 0.24,
+      "flexibility": 0.78,
+      "frost_affinity": 0.68,
+      "map": "weave",
+      "metallic": 0.0,
+      "normal_strength": 0.52,
+      "roughness": 0.84,
+      "tile_m": 0.08,
+      "water_film": 0.27
+    },
+    "tail_fur": {
+      "absorbency": 0.72,
+      "char_affinity": 0.77,
+      "contact_cue": "fur",
+      "corrosion_affinity": 0.0,
+      "damping": 0.62,
+      "dye_variation": 0.29,
+      "flexibility": 0.78,
+      "frost_affinity": 0.8,
+      "map": "fur",
+      "metallic": 0.0,
+      "normal_strength": 0.72,
+      "roughness": 0.88,
+      "tile_m": 0.075,
+      "water_film": 0.24
+    }
+  },
+  "poses": 809,
+  "clip_frames": {
+    "action_741_signal": 129,
+    "idle-loop": 145,
+    "run-loop": 41,
+    "turn": 73,
+    "walk-loop": 61,
+    "crossfade": 360
+  },
+  "flags": {
+    "0": 439,
+    "2": 193,
+    "6": 177
+  },
+  "backoffs": 24,
+  "unsafe_base": 0,
+  "moving_sections": {
+    "White-tipped brush": {
+      "peak_mm": 17.237346649169922,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 17.237346649169922,
+        "2": 15.542089462280273,
+        "6": 8.900026321411133
+      }
+    },
+    "Tufted ears": {
+      "peak_mm": 1.2734827995300293,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 1.2734827995300293,
+        "2": 1.224124789237976,
+        "6": 0.9000699520111084
+      }
+    },
+    "Woven sash ends": {
+      "peak_mm": 14.746065139770508,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 14.746065139770508,
+        "2": 14.594293594360352,
+        "6": 11.194489479064941
+      }
+    },
+    "Left pointed coat tail": {
+      "peak_mm": 5.925078868865967,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 5.925078868865967,
+        "2": 5.688022136688232,
+        "6": 4.090517520904541
+      }
+    },
+    "Right pointed coat tail": {
+      "peak_mm": 5.926572322845459,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 5.926572322845459,
+        "2": 5.57473087310791,
+        "6": 4.190114498138428
+      }
+    },
+    "Crossover fly": {
+      "peak_mm": 4.86293888092041,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 4.86293888092041,
+        "2": 4.725839138031006,
+        "6": 3.7997052669525146
+      }
+    }
+  },
+  "pairs": {
+    "White-tipped brush / Tufted ears": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Woven sash ends": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Left pointed coat tail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Right pointed coat tail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Crossover fly": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Woven sash ends": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Left pointed coat tail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Right pointed coat tail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Crossover fly": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash ends / Left pointed coat tail": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 27,
+      "peaks": [
+        {
+          "sample": [
+            "action_741_signal",
+            0,
+            0
+          ],
+          "triangle_pair_count": 33
+        },
+        {
+          "sample": [
+            "action_741_signal",
+            1,
+            0
+          ],
+          "triangle_pair_count": 33
+        },
+        {
+          "sample": [
+            "action_741_signal",
+            2,
+            0
+          ],
+          "triangle_pair_count": 33
+        },
+        {
+          "sample": [
+            "action_741_signal",
+            3,
+            0
+          ],
+          "triangle_pair_count": 33
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Woven sash ends / Right pointed coat tail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash ends / Crossover fly": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 52,
+      "peaks": [
+        {
+          "sample": [
+            "action_741_signal",
+            0,
+            0
+          ],
+          "triangle_pair_count": 93
+        },
+        {
+          "sample": [
+            "action_741_signal",
+            1,
+            0
+          ],
+          "triangle_pair_count": 93
+        },
+        {
+          "sample": [
+            "action_741_signal",
+            2,
+            0
+          ],
+          "triangle_pair_count": 93
+        },
+        {
+          "sample": [
+            "action_741_signal",
+            3,
+            0
+          ],
+          "triangle_pair_count": 93
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left pointed coat tail / Right pointed coat tail": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 189,
+      "peaks": [
+        {
+          "sample": [
+            "action_741_signal",
+            0,
+            0
+          ],
+          "triangle_pair_count": 14
+        },
+        {
+          "sample": [
+            "action_741_signal",
+            1,
+            0
+          ],
+          "triangle_pair_count": 14
+        },
+        {
+          "sample": [
+            "action_741_signal",
+            2,
+            0
+          ],
+          "triangle_pair_count": 14
+        },
+        {
+          "sample": [
+            "action_741_signal",
+            3,
+            0
+          ],
+          "triangle_pair_count": 14
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left pointed coat tail / Crossover fly": {
+      "authored": 220,
+      "candidate": 219,
+      "introduced": 0,
+      "changed_triangle_pairs": 121,
+      "peaks": [
+        {
+          "sample": [
+            "action_741_signal",
+            19,
+            0
+          ],
+          "triangle_pair_count": 5
+        },
+        {
+          "sample": [
+            "action_741_signal",
+            20,
+            0
+          ],
+          "triangle_pair_count": 16
+        },
+        {
+          "sample": [
+            "action_741_signal",
+            21,
+            0
+          ],
+          "triangle_pair_count": 49
+        },
+        {
+          "sample": [
+            "action_741_signal",
+            22,
+            0
+          ],
+          "triangle_pair_count": 71
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right pointed coat tail / Crossover fly": {
+      "authored": 144,
+      "candidate": 142,
+      "introduced": 0,
+      "changed_triangle_pairs": 84,
+      "peaks": [
+        {
+          "sample": [
+            "run-loop",
+            5,
+            0
+          ],
+          "triangle_pair_count": 83
+        },
+        {
+          "sample": [
+            "run-loop",
+            6,
+            0
+          ],
+          "triangle_pair_count": 116
+        },
+        {
+          "sample": [
+            "run-loop",
+            7,
+            0
+          ],
+          "triangle_pair_count": 88
+        },
+        {
+          "sample": [
+            "run-loop",
+            8,
+            0
+          ],
+          "triangle_pair_count": 69
+        }
+      ],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Bottle green coat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Brick red hip wrap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Four knotted frogs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / High split collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Left bunched sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Left dark forearm and paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Left deck boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Left salt-stained trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Left stacked heel and welt and sole": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Mask and ruff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Paired sailor leaves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Pale cheek tufts and throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Right bunched sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Right dark forearm and paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Right deck boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Right salt-stained trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Right stacked heel and welt and sole": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Seat": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 317,
+      "peaks": [
+        {
+          "sample": [
+            "action_741_signal",
+            0,
+            0
+          ],
+          "triangle_pair_count": 34
+        },
+        {
+          "sample": [
+            "action_741_signal",
+            1,
+            0
+          ],
+          "triangle_pair_count": 34
+        },
+        {
+          "sample": [
+            "action_741_signal",
+            2,
+            0
+          ],
+          "triangle_pair_count": 34
+        },
+        {
+          "sample": [
+            "action_741_signal",
+            3,
+            0
+          ],
+          "triangle_pair_count": 34
+        }
+      ],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Short pilot mantle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Star compass": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Bottle green coat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Brick red hip wrap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Four knotted frogs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / High split collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Left bunched sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Left dark forearm and paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Left deck boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Left salt-stained trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Left stacked heel and welt and sole": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Mask and ruff": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 402,
+      "peaks": [
+        {
+          "sample": [
+            "action_741_signal",
+            0,
+            0
+          ],
+          "triangle_pair_count": 122
+        },
+        {
+          "sample": [
+            "action_741_signal",
+            1,
+            0
+          ],
+          "triangle_pair_count": 122
+        },
+        {
+          "sample": [
+            "action_741_signal",
+            2,
+            0
+          ],
+          "triangle_pair_count": 122
+        },
+        {
+          "sample": [
+            "action_741_signal",
+            3,
+            0
+          ],
+          "triangle_pair_count": 122
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Tufted ears / Paired sailor leaves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Pale cheek tufts and throat": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 507,
+      "peaks": [
+        {
+          "sample": [
+            "action_741_signal",
+            0,
+            0
+          ],
+          "triangle_pair_count": 186
+        },
+        {
+          "sample": [
+            "action_741_signal",
+            1,
+            0
+          ],
+          "triangle_pair_count": 186
+        },
+        {
+          "sample": [
+            "action_741_signal",
+            2,
+            0
+          ],
+          "triangle_pair_count": 188
+        },
+        {
+          "sample": [
+            "action_741_signal",
+            3,
+            0
+          ],
+          "triangle_pair_count": 191
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Tufted ears / Right bunched sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Right dark forearm and paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Right deck boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Right salt-stained trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Right stacked heel and welt and sole": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Seat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Short pilot mantle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Star compass": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash ends / Bottle green coat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash ends / Brick red hip wrap": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 293,
+      "peaks": [
+        {
+          "sample": [
+            "action_741_signal",
+            0,
+            0
+          ],
+          "triangle_pair_count": 567
+        },
+        {
+          "sample": [
+            "action_741_signal",
+            1,
+            0
+          ],
+          "triangle_pair_count": 569
+        },
+        {
+          "sample": [
+            "action_741_signal",
+            2,
+            0
+          ],
+          "triangle_pair_count": 569
+        },
+        {
+          "sample": [
+            "action_741_signal",
+            3,
+            0
+          ],
+          "triangle_pair_count": 569
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Woven sash ends / Four knotted frogs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash ends / Gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash ends / High split collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash ends / Left bunched sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash ends / Left dark forearm and paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash ends / Left deck boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash ends / Left salt-stained trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash ends / Left stacked heel and welt and sole": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash ends / Mask and ruff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash ends / Paired sailor leaves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash ends / Pale cheek tufts and throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash ends / Right bunched sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash ends / Right dark forearm and paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash ends / Right deck boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash ends / Right salt-stained trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash ends / Right stacked heel and welt and sole": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash ends / Seat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash ends / Short pilot mantle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash ends / Star compass": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed coat tail / Bottle green coat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed coat tail / Brick red hip wrap": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 236,
+      "peaks": [
+        {
+          "sample": [
+            "action_741_signal",
+            0,
+            0
+          ],
+          "triangle_pair_count": 271
+        },
+        {
+          "sample": [
+            "action_741_signal",
+            1,
+            0
+          ],
+          "triangle_pair_count": 271
+        },
+        {
+          "sample": [
+            "action_741_signal",
+            2,
+            0
+          ],
+          "triangle_pair_count": 271
+        },
+        {
+          "sample": [
+            "action_741_signal",
+            3,
+            0
+          ],
+          "triangle_pair_count": 271
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left pointed coat tail / Four knotted frogs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed coat tail / Gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed coat tail / High split collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed coat tail / Left bunched sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed coat tail / Left dark forearm and paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed coat tail / Left deck boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed coat tail / Left salt-stained trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed coat tail / Left stacked heel and welt and sole": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed coat tail / Mask and ruff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed coat tail / Paired sailor leaves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed coat tail / Pale cheek tufts and throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed coat tail / Right bunched sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed coat tail / Right dark forearm and paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed coat tail / Right deck boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed coat tail / Right salt-stained trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed coat tail / Right stacked heel and welt and sole": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed coat tail / Seat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed coat tail / Short pilot mantle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed coat tail / Star compass": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed coat tail / Bottle green coat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed coat tail / Brick red hip wrap": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 41,
+      "peaks": [
+        {
+          "sample": [
+            "action_741_signal",
+            0,
+            0
+          ],
+          "triangle_pair_count": 115
+        },
+        {
+          "sample": [
+            "action_741_signal",
+            1,
+            0
+          ],
+          "triangle_pair_count": 115
+        },
+        {
+          "sample": [
+            "action_741_signal",
+            2,
+            0
+          ],
+          "triangle_pair_count": 115
+        },
+        {
+          "sample": [
+            "action_741_signal",
+            3,
+            0
+          ],
+          "triangle_pair_count": 115
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right pointed coat tail / Four knotted frogs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed coat tail / Gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed coat tail / High split collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed coat tail / Left bunched sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed coat tail / Left dark forearm and paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed coat tail / Left deck boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed coat tail / Left salt-stained trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed coat tail / Left stacked heel and welt and sole": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed coat tail / Mask and ruff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed coat tail / Paired sailor leaves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed coat tail / Pale cheek tufts and throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed coat tail / Right bunched sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed coat tail / Right dark forearm and paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed coat tail / Right deck boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed coat tail / Right salt-stained trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed coat tail / Right stacked heel and welt and sole": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed coat tail / Seat": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 2,
+      "peaks": [
+        {
+          "sample": [
+            "action_741_signal",
+            0,
+            0
+          ],
+          "triangle_pair_count": 34
+        },
+        {
+          "sample": [
+            "action_741_signal",
+            1,
+            0
+          ],
+          "triangle_pair_count": 34
+        },
+        {
+          "sample": [
+            "action_741_signal",
+            2,
+            0
+          ],
+          "triangle_pair_count": 34
+        },
+        {
+          "sample": [
+            "action_741_signal",
+            3,
+            0
+          ],
+          "triangle_pair_count": 34
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right pointed coat tail / Short pilot mantle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed coat tail / Star compass": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Crossover fly / Bottle green coat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Crossover fly / Brick red hip wrap": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 173,
+      "peaks": [
+        {
+          "sample": [
+            "action_741_signal",
+            0,
+            0
+          ],
+          "triangle_pair_count": 388
+        },
+        {
+          "sample": [
+            "action_741_signal",
+            1,
+            0
+          ],
+          "triangle_pair_count": 388
+        },
+        {
+          "sample": [
+            "action_741_signal",
+            2,
+            0
+          ],
+          "triangle_pair_count": 388
+        },
+        {
+          "sample": [
+            "action_741_signal",
+            3,
+            0
+          ],
+          "triangle_pair_count": 388
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Crossover fly / Four knotted frogs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Crossover fly / Gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Crossover fly / High split collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Crossover fly / Left bunched sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Crossover fly / Left dark forearm and paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Crossover fly / Left deck boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Crossover fly / Left salt-stained trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Crossover fly / Left stacked heel and welt and sole": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Crossover fly / Mask and ruff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Crossover fly / Paired sailor leaves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Crossover fly / Pale cheek tufts and throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Crossover fly / Right bunched sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Crossover fly / Right dark forearm and paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Crossover fly / Right deck boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Crossover fly / Right salt-stained trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Crossover fly / Right stacked heel and welt and sole": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Crossover fly / Seat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Crossover fly / Short pilot mantle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Crossover fly / Star compass": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    }
+  },
+  "local_patch": {
+    "action_741_signal": {
+      "baseline_hits": 147,
+      "candidate_checks": 181957,
+      "rejections": 4
+    },
+    "crossfade": {
+      "baseline_hits": 269,
+      "candidate_checks": 408118,
+      "rejections": 4
+    },
+    "idle-loop": {
+      "baseline_hits": 0,
+      "candidate_checks": 206640,
+      "rejections": 0
+    },
+    "run-loop": {
+      "baseline_hits": 141,
+      "candidate_checks": 93912,
+      "rejections": 0
+    },
+    "turn": {
+      "baseline_hits": 105,
+      "candidate_checks": 128053,
+      "rejections": 4
+    },
+    "walk-loop": {
+      "baseline_hits": 172,
+      "candidate_checks": 112311,
+      "rejections": 1
+    }
+  },
+  "pair_pose_count": 114069
+}
