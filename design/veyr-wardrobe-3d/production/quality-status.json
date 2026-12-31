@@ -35,13 +35,12 @@
   "calibrated_one_chain": 213,
   "close_budget_count": 213,
   "additive_calibrated_count": 213,
-  "distance_pair_count": 68,
+  "distance_pair_count": 69,
   "live_collision_count": 0,
   "crowd_verified_count": 0,
   "pending": {
     "close_over_budget": [],
     "distance_missing_or_unaccepted": [
-      "623",
       "633",
       "641",
       "642",
@@ -6093,7 +6092,44 @@
         ],
         "within_budget": true
       },
-      "distance": {},
+      "distance": {
+        "40m": {
+          "sha256": "2f7027637f57d76672a476ec9aeaa659422639b53456f6e76c79f4d425b16ca5",
+          "bytes": 850868,
+          "triangles": 4966,
+          "vertices": 7437,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 52,
+          "clips": [
+            "action_623_practice_lean",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        },
+        "120m": {
+          "sha256": "e2b5d1e25b99609f57bd2e462ba450aead7a12eca7324f3328295dd83a2f80b1",
+          "bytes": 444252,
+          "triangles": 899,
+          "vertices": 1819,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 52,
+          "clips": [
+            "action_623_practice_lean",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        }
+      },
       "one_chain_calibration": {
         "chain": [
           "fan4.L"

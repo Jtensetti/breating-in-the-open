@@ -1,0 +1,32 @@
+{
+  "id": "623",
+  "close_sha256": "15b40360d5661aec7d61271850ac3db93792ac3fd3cd366bb8f3c240b229985e",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "2f7027637f57d76672a476ec9aeaa659422639b53456f6e76c79f4d425b16ca5",
+      "triangles": 4966,
+      "bytes": 850868
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "e2b5d1e25b99609f57bd2e462ba450aead7a12eca7324f3328295dd83a2f80b1",
+      "triangles": 899,
+      "bytes": 444252
+    }
+  },
+  "validation": "lod/evidence/623-validation.json",
+  "silhouette": "lod/evidence/623-silhouettes.json",
+  "render": "lod/evidence/623-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/623-motion.json",
+  "switch_measurements": "lod/evidence/623-switch.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone individually fitted Stormkin Birdfolk juvenile riding kit. Original 68 named pairs at 227 integer frames per tier, three pommel pads, closure compression and tail socket, diagnostic rigid tail arc with baseline overlap. Twenty-eight projected silhouettes and seven rendered rows, 780 exact channels and 52 joints, Blender 5.3.1 and actual Godot 4.8 five clips and sixteen switches. Live/weather, continuous contact, close-art and hardware-rendering tests are not part of this acceptance.",
+  "evidence_sha256": {
+    "lod/evidence/623-validation.json": "aa7a6e72b230e0aca2b81750328db28d73ca8a6364229320780d39eb525b0cab",
+    "lod/evidence/623-silhouettes.json": "c91fed76bd3f61a0e54bd942c930a25d948bc4fe8a376bbb273faa8b219454e2",
+    "lod/evidence/623-silhouettes.jpg": "f49e5e4a3475945169c55352bc69b1b7c5a48271eeb746f94d5d7350cfee9d9c",
+    "lod/evidence/623-motion.json": "b04a2de1ea3e8409acc1a4841265f1548f2f86857630b58331b983985e3541e6",
+    "lod/evidence/623-switch.json": "2c803d184f9cc61ed461e5d4d32870fcd3c5f7f8cfb2fa3e41b8b56e2b148477"
+  }
+}

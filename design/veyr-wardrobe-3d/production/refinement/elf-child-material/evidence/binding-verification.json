@@ -1,0 +1,891 @@
+{
+  "scope": "Isolated candidate registry, accepted rigs NOT changed. Four old distance pairs withheld because their source hashes are no longer current.",
+  "registry_sha256": "1391e20bc7163ead0dc7c8f700d6479ef203b7d58be424a1efcfb821c7bf6936",
+  "verification": {
+    "cache": {
+      "shared_maps": 13,
+      "shared_materials": 58
+    },
+    "checks": 10673,
+    "failures": 0,
+    "models": 337,
+    "preserved": 236,
+    "replaced": 8243,
+    "review": 424,
+    "tiers": {
+      "120m": 62,
+      "40m": 62,
+      "close": 213
+    }
+  },
+  "assets": {
+    "113": {
+      "candidate_sha256": "55af1a1880d0d96735893acb8cbbec2ae0c8f8498dcdbdd81ea173e823825d76",
+      "exact_binding": {
+        "faction": "Skeld Watch",
+        "meshes": {
+          "Cheeks and nose bridge": [
+            [
+              "Dyed surfaces",
+              "skin",
+              32,
+              "semantic"
+            ]
+          ],
+          "Collar pendant": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Crown and temple locks": [
+            [
+              "Dyed surfaces",
+              "hair",
+              32,
+              "semantic"
+            ]
+          ],
+          "Hood with two open side gussets": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Joined seat and gathered legs": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Joined shoulders sleeves wrists and palms": [
+            [
+              "113 source shirt jacket and cuffs",
+              "linen",
+              32,
+              "source-reviewed"
+            ],
+            [
+              "113 source wrist and palm skin",
+              "skin",
+              32,
+              "source-reviewed"
+            ]
+          ],
+          "Left boot and bindings": [
+            [
+              "Dyed surfaces",
+              "leather",
+              16,
+              "semantic"
+            ]
+          ],
+          "Left fingers": [
+            [
+              "Dyed surfaces",
+              "skin",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left plait and tie": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left soft linen shirttail": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left split coat hem": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left tapered ear": [
+            [
+              "Dyed surfaces",
+              "skin",
+              32,
+              "semantic"
+            ]
+          ],
+          "Mittens and safety cords": [
+            [
+              "Hardware",
+              "metal",
+              16,
+              "standard-metal"
+            ],
+            [
+              "Dyed surfaces",
+              "wool",
+              32,
+              "semantic"
+            ]
+          ],
+          "Neck": [
+            [
+              "Dyed surfaces",
+              "skin",
+              32,
+              "semantic"
+            ]
+          ],
+          "Pointed school cape": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right boot and bindings": [
+            [
+              "Dyed surfaces",
+              "leather",
+              16,
+              "semantic"
+            ]
+          ],
+          "Right fingers": [
+            [
+              "Dyed surfaces",
+              "skin",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right plait and tie": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right soft linen shirttail": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right split coat hem": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right tapered ear": [
+            [
+              "Dyed surfaces",
+              "skin",
+              32,
+              "semantic"
+            ]
+          ],
+          "Smile and eyes": [
+            [
+              "Dyed surfaces",
+              "eye",
+              0,
+              "semantic"
+            ]
+          ],
+          "Y harness with paired falls": [
+            [
+              "Dyed surfaces",
+              "leather",
+              16,
+              "semantic"
+            ],
+            [
+              "Hardware",
+              "metal",
+              16,
+              "standard-metal"
+            ]
+          ]
+        },
+        "people": "Elves",
+        "sha256": "55af1a1880d0d96735893acb8cbbec2ae0c8f8498dcdbdd81ea173e823825d76"
+      },
+      "source_reviewed_overrides": {
+        "sha256": "55af1a1880d0d96735893acb8cbbec2ae0c8f8498dcdbdd81ea173e823825d76",
+        "surfaces": {
+          "Joined shoulders sleeves wrists and palms|0": {
+            "source": "113 source shirt jacket and cuffs",
+            "family": "linen",
+            "evidence": "Source shirt/jacket/cuff textile; exact authored dyes. Linen is a conservative proxy for mixed garment weaves, not new fibre identification."
+          },
+          "Joined shoulders sleeves wrists and palms|1": {
+            "source": "113 source wrist and palm skin",
+            "family": "skin",
+            "evidence": "Exact 284 unique skin-dyed triangles on distal arm rings and palm caps, from elf_children.upper()."
+          }
+        }
+      }
+    },
+    "123": {
+      "candidate_sha256": "29a197ce0a5c192a91984d84a62a6c3a05eb8e6e220c24ba4c44c043a8765486",
+      "exact_binding": {
+        "faction": "Stormkin",
+        "meshes": {
+          "Braided brim band and tassel": [
+            [
+              "Dyed surfaces",
+              "embroidery",
+              32,
+              "semantic"
+            ],
+            [
+              "Hardware",
+              "metal",
+              16,
+              "standard-metal"
+            ]
+          ],
+          "Cheeks and nose bridge": [
+            [
+              "Dyed surfaces",
+              "skin",
+              32,
+              "semantic"
+            ]
+          ],
+          "Crown and temple locks": [
+            [
+              "Dyed surfaces",
+              "hair",
+              32,
+              "semantic"
+            ]
+          ],
+          "Joined seat and gathered legs": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Joined shoulders sleeves wrists and palms": [
+            [
+              "123 source shirt jacket and cuffs",
+              "linen",
+              32,
+              "source-reviewed"
+            ],
+            [
+              "123 source wrist and palm skin",
+              "skin",
+              16,
+              "source-reviewed"
+            ]
+          ],
+          "Left boot and bindings": [
+            [
+              "Dyed surfaces",
+              "leather",
+              16,
+              "semantic"
+            ]
+          ],
+          "Left fingers": [
+            [
+              "Dyed surfaces",
+              "skin",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left plait and tie": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left poppy at vent": [
+            [
+              "Dyed surfaces",
+              "embroidery",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left soft linen shirttail": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left split coat hem": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left tapered ear": [
+            [
+              "Dyed surfaces",
+              "skin",
+              16,
+              "semantic"
+            ]
+          ],
+          "Loop fastenings": [
+            [
+              "Hardware",
+              "metal",
+              16,
+              "standard-metal"
+            ],
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Neck": [
+            [
+              "Dyed surfaces",
+              "skin",
+              16,
+              "semantic"
+            ]
+          ],
+          "Riding hat": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right boot and bindings": [
+            [
+              "Dyed surfaces",
+              "leather",
+              16,
+              "semantic"
+            ]
+          ],
+          "Right fingers": [
+            [
+              "Dyed surfaces",
+              "skin",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right plait and tie": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right poppy at vent": [
+            [
+              "Dyed surfaces",
+              "embroidery",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right soft linen shirttail": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right split coat hem": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right tapered ear": [
+            [
+              "Dyed surfaces",
+              "skin",
+              32,
+              "semantic"
+            ]
+          ],
+          "Smile and eyes": [
+            [
+              "Dyed surfaces",
+              "eye",
+              0,
+              "semantic"
+            ]
+          ],
+          "Stand collar and placket": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Tied sash": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ]
+        },
+        "people": "Elves",
+        "sha256": "29a197ce0a5c192a91984d84a62a6c3a05eb8e6e220c24ba4c44c043a8765486"
+      },
+      "source_reviewed_overrides": {
+        "sha256": "29a197ce0a5c192a91984d84a62a6c3a05eb8e6e220c24ba4c44c043a8765486",
+        "surfaces": {
+          "Joined shoulders sleeves wrists and palms|0": {
+            "source": "123 source shirt jacket and cuffs",
+            "family": "linen",
+            "evidence": "Source shirt/jacket/cuff textile; exact authored dyes. Linen is a conservative proxy for mixed garment weaves, not new fibre identification."
+          },
+          "Joined shoulders sleeves wrists and palms|1": {
+            "source": "123 source wrist and palm skin",
+            "family": "skin",
+            "evidence": "Exact 284 unique skin-dyed triangles on distal arm rings and palm caps, from elf_children.upper()."
+          }
+        }
+      }
+    },
+    "133": {
+      "candidate_sha256": "316607dfc7280084cb3034b06a60c866061c56acb5a34b4bd0115e547a13f70e",
+      "exact_binding": {
+        "faction": "Hearthbound",
+        "meshes": {
+          "Apron ties and jade": [
+            [
+              "Dyed surfaces",
+              "canvas",
+              16,
+              "semantic"
+            ]
+          ],
+          "Cheeks and nose bridge": [
+            [
+              "Dyed surfaces",
+              "skin",
+              16,
+              "semantic"
+            ]
+          ],
+          "Crown and temple locks": [
+            [
+              "Dyed surfaces",
+              "hair",
+              16,
+              "semantic"
+            ]
+          ],
+          "Front striped picking apron": [
+            [
+              "Dyed surfaces",
+              "canvas",
+              16,
+              "semantic"
+            ]
+          ],
+          "Joined seat and gathered legs": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Joined shoulders sleeves wrists and palms": [
+            [
+              "133 source shirt jacket and cuffs",
+              "linen",
+              32,
+              "source-reviewed"
+            ],
+            [
+              "133 source wrist and palm skin",
+              "skin",
+              16,
+              "source-reviewed"
+            ]
+          ],
+          "Left fingers": [
+            [
+              "Dyed surfaces",
+              "skin",
+              16,
+              "semantic"
+            ]
+          ],
+          "Left tapered ear": [
+            [
+              "Dyed surfaces",
+              "skin",
+              16,
+              "semantic"
+            ]
+          ],
+          "Left wooden clog and stocking": [
+            [
+              "Dyed surfaces",
+              "wood",
+              16,
+              "semantic"
+            ]
+          ],
+          "Neck": [
+            [
+              "Dyed surfaces",
+              "skin",
+              16,
+              "semantic"
+            ]
+          ],
+          "Rear striped picking apron": [
+            [
+              "Dyed surfaces",
+              "canvas",
+              16,
+              "semantic"
+            ]
+          ],
+          "Right fingers": [
+            [
+              "Dyed surfaces",
+              "skin",
+              16,
+              "semantic"
+            ]
+          ],
+          "Right tapered ear": [
+            [
+              "Dyed surfaces",
+              "skin",
+              16,
+              "semantic"
+            ]
+          ],
+          "Right wooden clog and stocking": [
+            [
+              "Dyed surfaces",
+              "wood",
+              16,
+              "semantic"
+            ]
+          ],
+          "Shirt and laced waistcoat": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ],
+            [
+              "Hardware",
+              "metal",
+              16,
+              "standard-metal"
+            ]
+          ],
+          "Smile and eyes": [
+            [
+              "Dyed surfaces",
+              "eye",
+              0,
+              "semantic"
+            ]
+          ]
+        },
+        "people": "Elves",
+        "sha256": "316607dfc7280084cb3034b06a60c866061c56acb5a34b4bd0115e547a13f70e"
+      },
+      "source_reviewed_overrides": {
+        "sha256": "316607dfc7280084cb3034b06a60c866061c56acb5a34b4bd0115e547a13f70e",
+        "surfaces": {
+          "Joined shoulders sleeves wrists and palms|0": {
+            "source": "133 source shirt jacket and cuffs",
+            "family": "linen",
+            "evidence": "Source shirt/jacket/cuff textile; exact authored dyes. Linen is a conservative proxy for mixed garment weaves, not new fibre identification."
+          },
+          "Joined shoulders sleeves wrists and palms|1": {
+            "source": "133 source wrist and palm skin",
+            "family": "skin",
+            "evidence": "Exact 284 unique skin-dyed triangles on distal arm rings and palm caps, from elf_children.upper()."
+          }
+        }
+      }
+    },
+    "143": {
+      "candidate_sha256": "473fee9705aa2d6afe3c437065997e267d391a79c06dc5f66ba3aefb4c7976fa",
+      "exact_binding": {
+        "faction": "Merefolk",
+        "meshes": {
+          "Cape pin": [
+            [
+              "Hardware",
+              "metal",
+              16,
+              "standard-metal"
+            ]
+          ],
+          "Cheeks and nose bridge": [
+            [
+              "Dyed surfaces",
+              "skin",
+              32,
+              "semantic"
+            ]
+          ],
+          "Crown and temple locks": [
+            [
+              "Dyed surfaces",
+              "hair",
+              32,
+              "semantic"
+            ]
+          ],
+          "Diagonal rain cape": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Hood with two open side gussets": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Joined seat and gathered legs": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Joined shoulders sleeves wrists and palms": [
+            [
+              "143 source shirt jacket and cuffs",
+              "linen",
+              32,
+              "source-reviewed"
+            ],
+            [
+              "143 source wrist and palm skin",
+              "skin",
+              32,
+              "source-reviewed"
+            ]
+          ],
+          "Left boot and bindings": [
+            [
+              "Dyed surfaces",
+              "leather",
+              16,
+              "semantic"
+            ],
+            [
+              "Hardware",
+              "metal",
+              16,
+              "standard-metal"
+            ]
+          ],
+          "Left fingers": [
+            [
+              "Dyed surfaces",
+              "skin",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left plait and tie": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left split coat hem": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left tapered ear": [
+            [
+              "Dyed surfaces",
+              "skin",
+              32,
+              "semantic"
+            ]
+          ],
+          "Loop fastenings": [
+            [
+              "Hardware",
+              "metal",
+              16,
+              "standard-metal"
+            ],
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Neck": [
+            [
+              "Dyed surfaces",
+              "skin",
+              32,
+              "semantic"
+            ]
+          ],
+          "Reed embroidery": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right boot and bindings": [
+            [
+              "Dyed surfaces",
+              "leather",
+              16,
+              "semantic"
+            ],
+            [
+              "Hardware",
+              "metal",
+              16,
+              "standard-metal"
+            ]
+          ],
+          "Right fingers": [
+            [
+              "Dyed surfaces",
+              "skin",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right plait and tie": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right split coat hem": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right tapered ear": [
+            [
+              "Dyed surfaces",
+              "skin",
+              32,
+              "semantic"
+            ]
+          ],
+          "Smile and eyes": [
+            [
+              "Dyed surfaces",
+              "eye",
+              0,
+              "semantic"
+            ]
+          ],
+          "Stand collar and placket": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Tied sash": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ]
+        },
+        "people": "Elves",
+        "sha256": "473fee9705aa2d6afe3c437065997e267d391a79c06dc5f66ba3aefb4c7976fa"
+      },
+      "source_reviewed_overrides": {
+        "sha256": "473fee9705aa2d6afe3c437065997e267d391a79c06dc5f66ba3aefb4c7976fa",
+        "surfaces": {
+          "Joined shoulders sleeves wrists and palms|0": {
+            "source": "143 source shirt jacket and cuffs",
+            "family": "linen",
+            "evidence": "Source shirt/jacket/cuff textile; exact authored dyes. Linen is a conservative proxy for mixed garment weaves, not new fibre identification."
+          },
+          "Joined shoulders sleeves wrists and palms|1": {
+            "source": "143 source wrist and palm skin",
+            "family": "skin",
+            "evidence": "Exact 284 unique skin-dyed triangles on distal arm rings and palm caps, from elf_children.upper()."
+          }
+        }
+      }
+    }
+  }
+}

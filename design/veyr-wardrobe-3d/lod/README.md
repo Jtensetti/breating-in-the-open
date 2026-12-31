@@ -73,6 +73,7 @@ Distance meshes are separate from the individual high-detail Blender studies and
 | [622 · The Winter Migration](622.md) | 15,558 | 4,953 | 898 | [Acceptance](../production/lod/622.json) |
 | [631 · The Pear Picker](631.md) | 14,116 | 4,542 | 900 | [Acceptance](../production/lod/631.json) |
 | [632 · The Bell Founder](632.md) | 13,432 | 4,775 | 900 | [Acceptance](../production/lod/632.json) |
+| [623 · The First Riding Lesson](623.md) | 16,302 | 4,966 | 899 | [Acceptance](../production/lod/623.json) |
 | [V121 · Signal Light Operator](V121.md) | 16,993 | 4,606 | 883 | [Acceptance](../production/lod/V121.json) |
 
 The per-plate pages document the actual fitted geometry, authoring source, visually reviewed render, projection comparison, five imported animation clips, checksums and measured engine checks. The [standalone Godot preview](preview_lod.gd) implements hysteresis and animation-time continuity; the [nine-character preview reset regression](evidence/preview-reset-regression.json) checks clip selection and 16 switches per character. Headless checks do not establish rendered crowd performance. Live collision-aware secondary motion, physical response and mixed-crowd profiling remain separate gates.
