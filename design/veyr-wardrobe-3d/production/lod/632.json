@@ -1,0 +1,32 @@
+{
+  "id": "632",
+  "close_sha256": "eb530e8e1c556b01cafd007acfb7ab70e689f0ac9b25e488370b9696660ea735",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "5ff5fe8282f4cb0235ed1858d90f8608032e3acdfe906e6daabe76a16a46dbf4",
+      "triangles": 4775,
+      "bytes": 806560
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "9e5bd18949d1c99324db18c0a881d565d4f7261b316a34ab47c6ccc120c687e1",
+      "triangles": 900,
+      "bytes": 440856
+    }
+  },
+  "validation": "lod/evidence/632-validation.json",
+  "silhouette": "lod/evidence/632-silhouettes.json",
+  "render": "lod/evidence/632-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/632-motion.json",
+  "switch_measurements": "lod/evidence/632-switch.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone individually fitted 632 Hearthbound Birdfolk Bell Founder distance cuts. Individually weighted dark plumage, rust waistcoat, sash, split apron, side laces, ties, gaiters and buckles. 77 named contact pairs clear at all 227 integer frames per tier; 38-degree founder action against external drum with no intersections; unrelated turn intersects fixture which is not present for that clip. 29 silhouette comparisons, seven visual rows, 780 exact channels, 52 joints, Blender 5.3.1 and Godot 4.8 five clips and sixteen switches. Live/weather, continuous contact, close-art and hardware-rendering tests are not part of this acceptance.",
+  "evidence_sha256": {
+    "lod/evidence/632-validation.json": "2411e1fc7f43dc523f0752ba6eb96c4eef23bded6eb94ba3fcbe8fea8a28a104",
+    "lod/evidence/632-silhouettes.json": "71d90db4a76a82058719a82a6d35e7e0e2e8c2c0b2d303d3dd8ee4c3610f21dd",
+    "lod/evidence/632-silhouettes.jpg": "22560015b238a11490cb5304cec27e1ee9f8698c8eeee3ce05744abaab80eee5",
+    "lod/evidence/632-motion.json": "db46f9184ab72a527d3132ad69c111d78f42159fa0f9b7561da96166c4d6483a",
+    "lod/evidence/632-switch.json": "90ea61ffcaa852bbb05e28acd453adf27c685a0d3d8f333e88964f942ab67662"
+  }
+}
