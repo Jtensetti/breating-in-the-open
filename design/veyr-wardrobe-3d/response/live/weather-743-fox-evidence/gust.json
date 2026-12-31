@@ -1,0 +1,1861 @@
+{
+  "id": "743",
+  "scenario": "gust",
+  "sha256": "8d8d224cee84feb977c282cd54049ef848b0e8feaafedef65793a0623b9886ca",
+  "hz": 60,
+  "profile": {
+    "coat": {
+      "absorbency": 0.88,
+      "char_affinity": 0.8,
+      "contact_cue": "cloth",
+      "corrosion_affinity": 0.0,
+      "damping": 0.75,
+      "dye_variation": 0.29,
+      "flexibility": 0.72,
+      "frost_affinity": 0.93,
+      "map": "wool",
+      "metallic": 0.0,
+      "normal_strength": 0.66,
+      "roughness": 0.89,
+      "tile_m": 0.075,
+      "water_film": 0.18
+    },
+    "sash": {
+      "absorbency": 0.42,
+      "char_affinity": 0.71,
+      "contact_cue": "cloth",
+      "corrosion_affinity": 0.0,
+      "damping": 0.33,
+      "dye_variation": 0.13,
+      "flexibility": 0.93,
+      "frost_affinity": 0.42,
+      "map": "silk",
+      "metallic": 0.0,
+      "normal_strength": 0.3,
+      "roughness": 0.42,
+      "tile_m": 0.1,
+      "water_film": 0.55
+    },
+    "tail_fur": {
+      "absorbency": 0.72,
+      "char_affinity": 0.77,
+      "contact_cue": "fur",
+      "corrosion_affinity": 0.0,
+      "damping": 0.62,
+      "dye_variation": 0.29,
+      "flexibility": 0.78,
+      "frost_affinity": 0.8,
+      "map": "fur",
+      "metallic": 0.0,
+      "normal_strength": 0.72,
+      "roughness": 0.88,
+      "tile_m": 0.075,
+      "water_film": 0.24
+    }
+  },
+  "poses": 809,
+  "clip_frames": {
+    "action_743_balance": 129,
+    "idle-loop": 145,
+    "run-loop": 41,
+    "turn": 73,
+    "walk-loop": 61,
+    "crossfade": 360
+  },
+  "flags": {
+    "0": 439,
+    "2": 193,
+    "6": 177
+  },
+  "backoffs": 131,
+  "unsafe_base": 0,
+  "moving_sections": {
+    "Brush through the centre vent": {
+      "peak_mm": 8.874643325805664,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 8.874643325805664,
+        "2": 8.267354011535645,
+        "6": 4.716749668121338
+      }
+    },
+    "Left upright ear": {
+      "peak_mm": 1.299233078956604,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 1.299233078956604,
+        "2": 1.2395106554031372,
+        "6": 0.9442691206932068
+      }
+    },
+    "Right upright ear": {
+      "peak_mm": 1.3056532144546509,
+      "over_0_1mm": 808,
+      "phase_peak_mm": {
+        "0": 1.3056532144546509,
+        "2": 1.2589867115020752,
+        "6": 0.9009819030761719
+      }
+    },
+    "Layered linen tunic": {
+      "peak_mm": 1.9084502458572388,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 1.9084502458572388,
+        "2": 1.8331605195999146,
+        "6": 1.338819980621338
+      }
+    },
+    "Saffron waist wraps": {
+      "peak_mm": 4.074487686157227,
+      "over_0_1mm": 789,
+      "phase_peak_mm": {
+        "0": 4.074487686157227,
+        "2": 3.6607606410980225,
+        "6": 2.7208471298217773
+      }
+    },
+    "Storm coat with open back skirts": {
+      "peak_mm": 2.0601634979248047,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 2.0601634979248047,
+        "2": 1.970151662826538,
+        "6": 1.428021788597107
+      }
+    }
+  },
+  "pairs": {
+    "Brush through the centre vent / Left upright ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Brush through the centre vent / Right upright ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Brush through the centre vent / Layered linen tunic": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 761,
+      "peaks": [
+        {
+          "sample": [
+            "action_743_balance",
+            0,
+            0
+          ],
+          "triangle_pair_count": 347
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            1,
+            0
+          ],
+          "triangle_pair_count": 336
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            2,
+            0
+          ],
+          "triangle_pair_count": 324
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            3,
+            0
+          ],
+          "triangle_pair_count": 319
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Brush through the centre vent / Saffron waist wraps": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Brush through the centre vent / Storm coat with open back skirts": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 635,
+      "peaks": [
+        {
+          "sample": [
+            "action_743_balance",
+            0,
+            0
+          ],
+          "triangle_pair_count": 114
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            1,
+            0
+          ],
+          "triangle_pair_count": 106
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            2,
+            0
+          ],
+          "triangle_pair_count": 100
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            3,
+            0
+          ],
+          "triangle_pair_count": 102
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left upright ear / Right upright ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left upright ear / Layered linen tunic": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left upright ear / Saffron waist wraps": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left upright ear / Storm coat with open back skirts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right upright ear / Layered linen tunic": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right upright ear / Saffron waist wraps": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right upright ear / Storm coat with open back skirts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Layered linen tunic / Saffron waist wraps": {
+      "authored": 609,
+      "candidate": 606,
+      "introduced": 0,
+      "changed_triangle_pairs": 148,
+      "peaks": [
+        {
+          "sample": [
+            "action_743_balance",
+            0,
+            0
+          ],
+          "triangle_pair_count": 26
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            1,
+            0
+          ],
+          "triangle_pair_count": 26
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            2,
+            0
+          ],
+          "triangle_pair_count": 26
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            3,
+            0
+          ],
+          "triangle_pair_count": 28
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Layered linen tunic / Storm coat with open back skirts": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_743_balance",
+            0,
+            0
+          ],
+          "triangle_pair_count": 46
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            1,
+            0
+          ],
+          "triangle_pair_count": 46
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            2,
+            0
+          ],
+          "triangle_pair_count": 46
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            3,
+            0
+          ],
+          "triangle_pair_count": 46
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Saffron waist wraps / Storm coat with open back skirts": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 403,
+      "peaks": [
+        {
+          "sample": [
+            "action_743_balance",
+            0,
+            0
+          ],
+          "triangle_pair_count": 71
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            1,
+            0
+          ],
+          "triangle_pair_count": 71
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            2,
+            0
+          ],
+          "triangle_pair_count": 71
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            3,
+            0
+          ],
+          "triangle_pair_count": 71
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Brush through the centre vent / Amber eyes": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Brush through the centre vent / Clasp and short cords": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Brush through the centre vent / Cub mask": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Brush through the centre vent / Gathered seat": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 207,
+      "peaks": [
+        {
+          "sample": [
+            "action_743_balance",
+            0,
+            0
+          ],
+          "triangle_pair_count": 37
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            1,
+            0
+          ],
+          "triangle_pair_count": 37
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            2,
+            0
+          ],
+          "triangle_pair_count": 37
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            3,
+            0
+          ],
+          "triangle_pair_count": 37
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Brush through the centre vent / Left bell sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Brush through the centre vent / Left dark paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Brush through the centre vent / Left gathered trouser leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Brush through the centre vent / Left storm boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Brush through the centre vent / Peaked rain hood": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Brush through the centre vent / Right bell sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Brush through the centre vent / Right dark paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Brush through the centre vent / Right gathered trouser leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Brush through the centre vent / Right storm boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Brush through the centre vent / Single shoulder mantle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Brush through the centre vent / Throat and pale bib": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left upright ear / Amber eyes": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left upright ear / Clasp and short cords": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left upright ear / Cub mask": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 128,
+      "peaks": [
+        {
+          "sample": [
+            "action_743_balance",
+            0,
+            0
+          ],
+          "triangle_pair_count": 98
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            1,
+            0
+          ],
+          "triangle_pair_count": 98
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            2,
+            0
+          ],
+          "triangle_pair_count": 96
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            3,
+            0
+          ],
+          "triangle_pair_count": 96
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left upright ear / Gathered seat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left upright ear / Left bell sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left upright ear / Left dark paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left upright ear / Left gathered trouser leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left upright ear / Left storm boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left upright ear / Peaked rain hood": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 722,
+      "peaks": [
+        {
+          "sample": [
+            "action_743_balance",
+            0,
+            0
+          ],
+          "triangle_pair_count": 343
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            1,
+            0
+          ],
+          "triangle_pair_count": 335
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            2,
+            0
+          ],
+          "triangle_pair_count": 333
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            3,
+            0
+          ],
+          "triangle_pair_count": 333
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left upright ear / Right bell sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left upright ear / Right dark paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left upright ear / Right gathered trouser leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left upright ear / Right storm boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left upright ear / Single shoulder mantle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left upright ear / Throat and pale bib": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right upright ear / Amber eyes": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right upright ear / Clasp and short cords": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right upright ear / Cub mask": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 147,
+      "peaks": [
+        {
+          "sample": [
+            "action_743_balance",
+            0,
+            0
+          ],
+          "triangle_pair_count": 100
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            1,
+            0
+          ],
+          "triangle_pair_count": 100
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            2,
+            0
+          ],
+          "triangle_pair_count": 100
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            3,
+            0
+          ],
+          "triangle_pair_count": 100
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right upright ear / Gathered seat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right upright ear / Left bell sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right upright ear / Left dark paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right upright ear / Left gathered trouser leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right upright ear / Left storm boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right upright ear / Peaked rain hood": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 759,
+      "peaks": [
+        {
+          "sample": [
+            "action_743_balance",
+            0,
+            0
+          ],
+          "triangle_pair_count": 339
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            1,
+            0
+          ],
+          "triangle_pair_count": 343
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            2,
+            0
+          ],
+          "triangle_pair_count": 347
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            3,
+            0
+          ],
+          "triangle_pair_count": 347
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right upright ear / Right bell sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right upright ear / Right dark paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right upright ear / Right gathered trouser leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right upright ear / Right storm boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right upright ear / Single shoulder mantle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right upright ear / Throat and pale bib": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Layered linen tunic / Amber eyes": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Layered linen tunic / Clasp and short cords": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Layered linen tunic / Cub mask": {
+      "authored": 497,
+      "candidate": 497,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_743_balance",
+            0,
+            0
+          ],
+          "triangle_pair_count": 11
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            1,
+            0
+          ],
+          "triangle_pair_count": 11
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            2,
+            0
+          ],
+          "triangle_pair_count": 11
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            3,
+            0
+          ],
+          "triangle_pair_count": 11
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Layered linen tunic / Gathered seat": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 569,
+      "peaks": [
+        {
+          "sample": [
+            "action_743_balance",
+            0,
+            0
+          ],
+          "triangle_pair_count": 159
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            1,
+            0
+          ],
+          "triangle_pair_count": 159
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            2,
+            0
+          ],
+          "triangle_pair_count": 163
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            3,
+            0
+          ],
+          "triangle_pair_count": 163
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Layered linen tunic / Left bell sleeve": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_743_balance",
+            0,
+            0
+          ],
+          "triangle_pair_count": 44
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            1,
+            0
+          ],
+          "triangle_pair_count": 44
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            2,
+            0
+          ],
+          "triangle_pair_count": 44
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            3,
+            0
+          ],
+          "triangle_pair_count": 44
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Layered linen tunic / Left dark paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Layered linen tunic / Left gathered trouser leg": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 710,
+      "peaks": [
+        {
+          "sample": [
+            "action_743_balance",
+            0,
+            0
+          ],
+          "triangle_pair_count": 176
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            1,
+            0
+          ],
+          "triangle_pair_count": 176
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            2,
+            0
+          ],
+          "triangle_pair_count": 176
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            3,
+            0
+          ],
+          "triangle_pair_count": 176
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Layered linen tunic / Left storm boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Layered linen tunic / Peaked rain hood": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_743_balance",
+            0,
+            0
+          ],
+          "triangle_pair_count": 209
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            1,
+            0
+          ],
+          "triangle_pair_count": 209
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            2,
+            0
+          ],
+          "triangle_pair_count": 209
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            3,
+            0
+          ],
+          "triangle_pair_count": 209
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Layered linen tunic / Right bell sleeve": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_743_balance",
+            0,
+            0
+          ],
+          "triangle_pair_count": 43
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            1,
+            0
+          ],
+          "triangle_pair_count": 43
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            2,
+            0
+          ],
+          "triangle_pair_count": 43
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            3,
+            0
+          ],
+          "triangle_pair_count": 43
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Layered linen tunic / Right dark paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Layered linen tunic / Right gathered trouser leg": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 678,
+      "peaks": [
+        {
+          "sample": [
+            "action_743_balance",
+            0,
+            0
+          ],
+          "triangle_pair_count": 183
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            1,
+            0
+          ],
+          "triangle_pair_count": 183
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            2,
+            0
+          ],
+          "triangle_pair_count": 183
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            3,
+            0
+          ],
+          "triangle_pair_count": 183
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Layered linen tunic / Right storm boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Layered linen tunic / Single shoulder mantle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Layered linen tunic / Throat and pale bib": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_743_balance",
+            0,
+            0
+          ],
+          "triangle_pair_count": 53
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            1,
+            0
+          ],
+          "triangle_pair_count": 53
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            2,
+            0
+          ],
+          "triangle_pair_count": 53
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            3,
+            0
+          ],
+          "triangle_pair_count": 53
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Saffron waist wraps / Amber eyes": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Saffron waist wraps / Clasp and short cords": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Saffron waist wraps / Cub mask": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Saffron waist wraps / Gathered seat": {
+      "authored": 332,
+      "candidate": 325,
+      "introduced": 0,
+      "changed_triangle_pairs": 46,
+      "peaks": [
+        {
+          "sample": [
+            "action_743_balance",
+            10,
+            0
+          ],
+          "triangle_pair_count": 4
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            11,
+            0
+          ],
+          "triangle_pair_count": 5
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            12,
+            0
+          ],
+          "triangle_pair_count": 5
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            13,
+            0
+          ],
+          "triangle_pair_count": 11
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Saffron waist wraps / Left bell sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Saffron waist wraps / Left dark paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Saffron waist wraps / Left gathered trouser leg": {
+      "authored": 16,
+      "candidate": 16,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "run-loop",
+            28,
+            6
+          ],
+          "triangle_pair_count": 2
+        },
+        {
+          "sample": [
+            "run-loop",
+            29,
+            6
+          ],
+          "triangle_pair_count": 2
+        },
+        {
+          "sample": [
+            "run-loop",
+            30,
+            6
+          ],
+          "triangle_pair_count": 2
+        },
+        {
+          "sample": [
+            "run-loop",
+            31,
+            6
+          ],
+          "triangle_pair_count": 2
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Saffron waist wraps / Left storm boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Saffron waist wraps / Peaked rain hood": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Saffron waist wraps / Right bell sleeve": {
+      "authored": 504,
+      "candidate": 504,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_743_balance",
+            0,
+            0
+          ],
+          "triangle_pair_count": 20
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            1,
+            0
+          ],
+          "triangle_pair_count": 20
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            2,
+            0
+          ],
+          "triangle_pair_count": 20
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            3,
+            0
+          ],
+          "triangle_pair_count": 14
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Saffron waist wraps / Right dark paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Saffron waist wraps / Right gathered trouser leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Saffron waist wraps / Right storm boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Saffron waist wraps / Single shoulder mantle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Saffron waist wraps / Throat and pale bib": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Storm coat with open back skirts / Amber eyes": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Storm coat with open back skirts / Clasp and short cords": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Storm coat with open back skirts / Cub mask": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Storm coat with open back skirts / Gathered seat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Storm coat with open back skirts / Left bell sleeve": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_743_balance",
+            0,
+            0
+          ],
+          "triangle_pair_count": 55
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            1,
+            0
+          ],
+          "triangle_pair_count": 55
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            2,
+            0
+          ],
+          "triangle_pair_count": 55
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            3,
+            0
+          ],
+          "triangle_pair_count": 55
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Storm coat with open back skirts / Left dark paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Storm coat with open back skirts / Left gathered trouser leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Storm coat with open back skirts / Left storm boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Storm coat with open back skirts / Peaked rain hood": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_743_balance",
+            0,
+            0
+          ],
+          "triangle_pair_count": 395
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            1,
+            0
+          ],
+          "triangle_pair_count": 395
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            2,
+            0
+          ],
+          "triangle_pair_count": 395
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            3,
+            0
+          ],
+          "triangle_pair_count": 395
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Storm coat with open back skirts / Right bell sleeve": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_743_balance",
+            0,
+            0
+          ],
+          "triangle_pair_count": 58
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            1,
+            0
+          ],
+          "triangle_pair_count": 58
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            2,
+            0
+          ],
+          "triangle_pair_count": 58
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            3,
+            0
+          ],
+          "triangle_pair_count": 58
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Storm coat with open back skirts / Right dark paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Storm coat with open back skirts / Right gathered trouser leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Storm coat with open back skirts / Right storm boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Storm coat with open back skirts / Single shoulder mantle": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_743_balance",
+            0,
+            0
+          ],
+          "triangle_pair_count": 31
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            1,
+            0
+          ],
+          "triangle_pair_count": 31
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            2,
+            0
+          ],
+          "triangle_pair_count": 31
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            3,
+            0
+          ],
+          "triangle_pair_count": 31
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Storm coat with open back skirts / Throat and pale bib": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_743_balance",
+            0,
+            0
+          ],
+          "triangle_pair_count": 44
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            1,
+            0
+          ],
+          "triangle_pair_count": 45
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            2,
+            0
+          ],
+          "triangle_pair_count": 45
+        },
+        {
+          "sample": [
+            "action_743_balance",
+            3,
+            0
+          ],
+          "triangle_pair_count": 45
+        }
+      ],
+      "introduced_samples": []
+    }
+  },
+  "local_patch": {
+    "action_743_balance": {
+      "baseline_hits": 3239,
+      "candidate_checks": 2293322,
+      "rejections": 73
+    },
+    "crossfade": {
+      "baseline_hits": 4637,
+      "candidate_checks": 5258420,
+      "rejections": 92
+    },
+    "idle-loop": {
+      "baseline_hits": 1609,
+      "candidate_checks": 2597367,
+      "rejections": 70
+    },
+    "run-loop": {
+      "baseline_hits": 2084,
+      "candidate_checks": 1213894,
+      "rejections": 19
+    },
+    "turn": {
+      "baseline_hits": 1582,
+      "candidate_checks": 1647497,
+      "rejections": 62
+    },
+    "walk-loop": {
+      "baseline_hits": 2203,
+      "candidate_checks": 1415825,
+      "rejections": 70
+    }
+  },
+  "pair_pose_count": 84945
+}
