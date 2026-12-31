@@ -102,6 +102,10 @@ Distance meshes are separate from the individual high-detail Blender studies and
 | [841](841.md) | 17,318 | 4,524 | 898 | [Acceptance](../production/lod/841.json) |
 | [842 · Lyrhaven Lock Keeper](842.md) | 15,604 | 4,879 | 893 | [Acceptance](../production/lod/842.json) |
 | [843](843.md) | 16,206 | 4,462 | 898 | [Acceptance](../production/lod/843.json) |
+| [921 · The Guardian at the Spring](921.md) | 17,191 | 4,254 | 885 | [Acceptance](../production/lod/921.json) |
+| [931](931.md) | 16,779 | 4,817 | 883 | [Acceptance](../production/lod/931.json) |
+| [941](941.md) | 16,696 | 4,932 | 857 | [Acceptance](../production/lod/941.json) |
+| [911](911.md) | 15,800 | 4,864 | 880 | [Acceptance](../production/lod/911.json) |
 | [V121 · Signal Light Operator](V121.md) | 16,993 | 4,606 | 883 | [Acceptance](../production/lod/V121.json) |
 
 The per-plate pages document the actual fitted geometry, authoring source, visually reviewed render, projection comparison, five imported animation clips, checksums and measured engine checks. The [standalone Godot preview](preview_lod.gd) implements hysteresis and animation-time continuity; the [nine-character preview reset regression](evidence/preview-reset-regression.json) checks clip selection and 16 switches per character. Headless checks do not establish rendered crowd performance. Live collision-aware secondary motion, physical response and mixed-crowd profiling remain separate gates.

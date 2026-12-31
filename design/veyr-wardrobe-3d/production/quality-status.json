@@ -35,16 +35,13 @@
   "calibrated_one_chain": 213,
   "close_budget_count": 213,
   "additive_calibrated_count": 213,
-  "distance_pair_count": 97,
+  "distance_pair_count": 100,
   "live_collision_count": 0,
   "crowd_verified_count": 0,
   "pending": {
     "close_over_budget": [],
     "distance_missing_or_unaccepted": [
       "911",
-      "921",
-      "931",
-      "941",
       "S101",
       "S102",
       "S103",
@@ -8733,7 +8730,44 @@
         ],
         "within_budget": true
       },
-      "distance": {},
+      "distance": {
+        "40m": {
+          "sha256": "e37b3f80947f8c17713c58e92930c3c089c1fb9d946e8f5d0b3043dd900fec9b",
+          "bytes": 723460,
+          "triangles": 4254,
+          "vertices": 6344,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 45,
+          "clips": [
+            "action_921_lookback",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        },
+        "120m": {
+          "sha256": "278173997f215d27a3e7b02c9a53ffd3eaa48d768e35544ab86c26eebdb7b0b3",
+          "bytes": 363212,
+          "triangles": 885,
+          "vertices": 1344,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 45,
+          "clips": [
+            "action_921_lookback",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        }
+      },
       "one_chain_calibration": {
         "chain": [
           "locks",
@@ -8778,7 +8812,44 @@
         ],
         "within_budget": true
       },
-      "distance": {},
+      "distance": {
+        "40m": {
+          "sha256": "b8cbd098e1d09da9ebf87dbd05ce13c2f8a185397f0f9e67134806eb4ec012ad",
+          "bytes": 756140,
+          "triangles": 4817,
+          "vertices": 6479,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 48,
+          "clips": [
+            "action_931_sow",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        },
+        "120m": {
+          "sha256": "9b1b03fa78195cdf59838839742738ea3bd6aa69b6925342fad13243ab6f4f68",
+          "bytes": 377908,
+          "triangles": 883,
+          "vertices": 1266,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 48,
+          "clips": [
+            "action_931_sow",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        }
+      },
       "one_chain_calibration": {
         "chain": [
           "locks",
@@ -8823,7 +8894,44 @@
         ],
         "within_budget": true
       },
-      "distance": {},
+      "distance": {
+        "40m": {
+          "sha256": "7b5deecc84bb1e222f6425fae6b92bb7760d3172967833afbdf1d4f6baef0129",
+          "bytes": 768472,
+          "triangles": 4932,
+          "vertices": 6968,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 45,
+          "clips": [
+            "action_941_wade",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        },
+        "120m": {
+          "sha256": "4eb8e6a75b474c4743f1181d99b8b03b2db72c889225d419f9cd77b7d1dc263d",
+          "bytes": 353592,
+          "triangles": 857,
+          "vertices": 1228,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 45,
+          "clips": [
+            "action_941_wade",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        }
+      },
       "one_chain_calibration": {
         "chain": [
           "locks",
