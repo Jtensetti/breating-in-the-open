@@ -1,0 +1,32 @@
+{
+  "id": "911",
+  "close_sha256": "e535b38eea05e588363b1550aed72967aa68a1854b129414cadcef0161571f42",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "60859b2c14556f390074f949de2e3b0866e3efd0999a59640015258b20123403",
+      "triangles": 4864,
+      "bytes": 790816
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "d15c64ed46f72f1ac8a98b66e8a3652592d8a1b6efdf25f2ac7284dab924b604",
+      "triangles": 880,
+      "bytes": 380276
+    }
+  },
+  "validation": "lod/evidence/911-validation.json",
+  "silhouette": "lod/evidence/911-silhouettes.json",
+  "render": "lod/evidence/911-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/911-motion.json",
+  "switch_measurements": "lod/evidence/911-switch.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone individually fitted Skeld Watch adult Forest guardian lookout. Split russet cloak with surface-projected trees, layered hood, waist wraps, pack and flap tree, living antlers and orange leaves, crown and flexing berry spray. Six named BVH pairs across 227 integer frames per tier; exact 735 animation channels, 49 joints, five clips and sixteen switches. No continuous/live solver, weather, close-art, client or hardware performance acceptance.",
+  "evidence_sha256": {
+    "lod/evidence/911-validation.json": "7f89811f3ba939e38ba5f7ac4dc5b8c7315210f2f34c06a74a4e8c83be6f4afd",
+    "lod/evidence/911-silhouettes.json": "709660fb762ec3ddeebe767086c95c418a45587411a5c39298711e35d22953cf",
+    "lod/evidence/911-silhouettes.jpg": "e051043168c7910e1571c22ca0dbe7c0d6cab053a20ec711e3c78d7570ba18ff",
+    "lod/evidence/911-motion.json": "0a78bf566a10c655733e1e6afc56c947d4edcdb430da54e7f29259fc3d165fdc",
+    "lod/evidence/911-switch.json": "02b7957041ff83964bf51c9e94d81d4acfcc3221c9743c83ecf899e266fd8727"
+  }
+}
