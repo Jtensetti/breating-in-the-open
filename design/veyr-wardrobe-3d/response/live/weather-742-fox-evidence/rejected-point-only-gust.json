@@ -1,0 +1,3358 @@
+{
+  "id": "742",
+  "scenario": "point-only",
+  "sha256": "f5656cb0c5c6761512480d295970846313869748e66e5746319448947fad1c3c",
+  "hz": 60,
+  "profile": {
+    "lower_tunic": {
+      "absorbency": 0.7,
+      "char_affinity": 0.85,
+      "contact_cue": "cloth",
+      "corrosion_affinity": 0.0,
+      "damping": 0.56,
+      "dye_variation": 0.24,
+      "flexibility": 0.78,
+      "frost_affinity": 0.68,
+      "map": "weave",
+      "metallic": 0.0,
+      "normal_strength": 0.52,
+      "roughness": 0.84,
+      "tile_m": 0.08,
+      "water_film": 0.27
+    },
+    "rain_shingle": {
+      "absorbency": 0.7,
+      "char_affinity": 0.85,
+      "contact_cue": "cloth",
+      "corrosion_affinity": 0.0,
+      "damping": 0.56,
+      "dye_variation": 0.24,
+      "flexibility": 0.78,
+      "frost_affinity": 0.68,
+      "map": "weave",
+      "metallic": 0.0,
+      "normal_strength": 0.52,
+      "roughness": 0.84,
+      "tile_m": 0.08,
+      "water_film": 0.27
+    },
+    "sash_ends": {
+      "absorbency": 0.42,
+      "char_affinity": 0.71,
+      "contact_cue": "cloth",
+      "corrosion_affinity": 0.0,
+      "damping": 0.33,
+      "dye_variation": 0.13,
+      "flexibility": 0.93,
+      "frost_affinity": 0.42,
+      "map": "silk",
+      "metallic": 0.0,
+      "normal_strength": 0.3,
+      "roughness": 0.42,
+      "tile_m": 0.1,
+      "water_film": 0.55
+    },
+    "tail_fur": {
+      "absorbency": 0.72,
+      "char_affinity": 0.77,
+      "contact_cue": "fur",
+      "corrosion_affinity": 0.0,
+      "damping": 0.62,
+      "dye_variation": 0.29,
+      "flexibility": 0.78,
+      "frost_affinity": 0.8,
+      "map": "fur",
+      "metallic": 0.0,
+      "normal_strength": 0.72,
+      "roughness": 0.88,
+      "tile_m": 0.075,
+      "water_film": 0.24
+    }
+  },
+  "poses": 809,
+  "clip_frames": {
+    "action_742_reap": 129,
+    "idle-loop": 145,
+    "run-loop": 41,
+    "turn": 73,
+    "walk-loop": 61,
+    "crossfade": 360
+  },
+  "flags": {
+    "0": 439,
+    "2": 193,
+    "6": 177
+  },
+  "backoffs": 11,
+  "unsafe_base": 0,
+  "moving_sections": {
+    "White tipped brush": {
+      "peak_mm": 14.1979398727417,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 14.1979398727417,
+        "2": 13.194464683532715,
+        "6": 7.683759689331055
+      }
+    },
+    "Left cupped ear": {
+      "peak_mm": 1.3688653707504272,
+      "over_0_1mm": 808,
+      "phase_peak_mm": {
+        "0": 1.3688653707504272,
+        "2": 1.3355321884155273,
+        "6": 0.986500084400177
+      }
+    },
+    "Right cupped ear": {
+      "peak_mm": 1.3802827596664429,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 1.3802827596664429,
+        "2": 1.3191614151000977,
+        "6": 0.937301516532898
+      }
+    },
+    "Knotted silk ends": {
+      "peak_mm": 12.310078620910645,
+      "over_0_1mm": 807,
+      "phase_peak_mm": {
+        "0": 12.310078620910645,
+        "2": 12.096874237060547,
+        "6": 8.850878715515137
+      }
+    },
+    "Left lower tunic": {
+      "peak_mm": 4.448040008544922,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 4.448040008544922,
+        "2": 4.308314323425293,
+        "6": 3.511030673980713
+      }
+    },
+    "Right lower tunic": {
+      "peak_mm": 4.428509712219238,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 4.428509712219238,
+        "2": 4.357273101806641,
+        "6": 3.5274627208709717
+      }
+    },
+    "Left rain shingle": {
+      "peak_mm": 3.4013919830322266,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 3.4013919830322266,
+        "2": 3.2909040451049805,
+        "6": 2.6849024295806885
+      }
+    },
+    "Right rain shingle": {
+      "peak_mm": 3.5070197582244873,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 3.5070197582244873,
+        "2": 3.459571123123169,
+        "6": 2.751585006713867
+      }
+    }
+  },
+  "pairs": {
+    "White tipped brush / Left cupped ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Right cupped ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Knotted silk ends": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Left lower tunic": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Right lower tunic": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Left rain shingle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Right rain shingle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Right cupped ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Knotted silk ends": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Left lower tunic": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Right lower tunic": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Left rain shingle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Right rain shingle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Knotted silk ends": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Left lower tunic": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Right lower tunic": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Left rain shingle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Right rain shingle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / Left lower tunic": {
+      "authored": 581,
+      "candidate": 553,
+      "introduced": 6,
+      "changed_triangle_pairs": 531,
+      "peaks": [
+        {
+          "sample": [
+            "action_742_reap",
+            12,
+            0
+          ],
+          "triangle_pair_count": 7
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            13,
+            0
+          ],
+          "triangle_pair_count": 20
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            14,
+            0
+          ],
+          "triangle_pair_count": 40
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            15,
+            0
+          ],
+          "triangle_pair_count": 54
+        }
+      ],
+      "introduced_samples": [
+        {
+          "sample": [
+            "action_742_reap",
+            108,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              188,
+              472
+            ],
+            [
+              188,
+              475
+            ],
+            [
+              200,
+              240
+            ],
+            [
+              200,
+              248
+            ],
+            [
+              200,
+              390
+            ],
+            [
+              200,
+              392
+            ],
+            [
+              200,
+              475
+            ],
+            [
+              200,
+              479
+            ],
+            [
+              200,
+              481
+            ],
+            [
+              201,
+              240
+            ],
+            [
+              201,
+              248
+            ],
+            [
+              201,
+              472
+            ],
+            [
+              201,
+              473
+            ],
+            [
+              201,
+              475
+            ],
+            [
+              201,
+              481
+            ],
+            [
+              202,
+              240
+            ],
+            [
+              202,
+              241
+            ],
+            [
+              202,
+              248
+            ],
+            [
+              244,
+              240
+            ],
+            [
+              244,
+              242
+            ],
+            [
+              244,
+              243
+            ],
+            [
+              246,
+              242
+            ],
+            [
+              246,
+              243
+            ],
+            [
+              248,
+              240
+            ],
+            [
+              248,
+              243
+            ],
+            [
+              249,
+              243
+            ],
+            [
+              252,
+              240
+            ],
+            [
+              252,
+              242
+            ],
+            [
+              253,
+              240
+            ],
+            [
+              253,
+              242
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            109,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              200,
+              240
+            ],
+            [
+              200,
+              248
+            ],
+            [
+              200,
+              390
+            ],
+            [
+              200,
+              392
+            ],
+            [
+              200,
+              472
+            ],
+            [
+              200,
+              473
+            ],
+            [
+              200,
+              475
+            ],
+            [
+              200,
+              479
+            ],
+            [
+              200,
+              481
+            ],
+            [
+              201,
+              240
+            ],
+            [
+              201,
+              248
+            ],
+            [
+              202,
+              240
+            ],
+            [
+              202,
+              241
+            ],
+            [
+              202,
+              248
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "turn",
+            51,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              177,
+              447
+            ],
+            [
+              177,
+              452
+            ],
+            [
+              177,
+              454
+            ],
+            [
+              177,
+              455
+            ],
+            [
+              178,
+              447
+            ],
+            [
+              178,
+              452
+            ],
+            [
+              178,
+              454
+            ],
+            [
+              178,
+              455
+            ],
+            [
+              206,
+              472
+            ],
+            [
+              206,
+              475
+            ],
+            [
+              280,
+              242
+            ],
+            [
+              280,
+              246
+            ],
+            [
+              280,
+              248
+            ],
+            [
+              280,
+              249
+            ],
+            [
+              280,
+              475
+            ],
+            [
+              280,
+              481
+            ],
+            [
+              281,
+              240
+            ],
+            [
+              281,
+              242
+            ],
+            [
+              281,
+              243
+            ],
+            [
+              281,
+              248
+            ],
+            [
+              281,
+              475
+            ],
+            [
+              281,
+              481
+            ],
+            [
+              282,
+              242
+            ],
+            [
+              282,
+              246
+            ],
+            [
+              282,
+              473
+            ],
+            [
+              282,
+              481
+            ],
+            [
+              283,
+              242
+            ],
+            [
+              283,
+              246
+            ],
+            [
+              283,
+              481
+            ],
+            [
+              284,
+              240
+            ],
+            [
+              284,
+              246
+            ],
+            [
+              284,
+              248
+            ],
+            [
+              284,
+              249
+            ],
+            [
+              284,
+              473
+            ],
+            [
+              284,
+              481
+            ],
+            [
+              285,
+              240
+            ],
+            [
+              285,
+              242
+            ],
+            [
+              285,
+              243
+            ],
+            [
+              285,
+              246
+            ],
+            [
+              285,
+              473
+            ],
+            [
+              285,
+              481
+            ],
+            [
+              286,
+              240
+            ],
+            [
+              286,
+              248
+            ],
+            [
+              286,
+              472
+            ],
+            [
+              286,
+              473
+            ],
+            [
+              286,
+              475
+            ],
+            [
+              286,
+              481
+            ],
+            [
+              287,
+              240
+            ],
+            [
+              287,
+              248
+            ],
+            [
+              287,
+              473
+            ],
+            [
+              287,
+              481
+            ],
+            [
+              288,
+              473
+            ],
+            [
+              289,
+              472
+            ],
+            [
+              289,
+              473
+            ],
+            [
+              289,
+              475
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "turn",
+            52,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              280,
+              240
+            ],
+            [
+              280,
+              248
+            ],
+            [
+              281,
+              240
+            ],
+            [
+              281,
+              241
+            ],
+            [
+              281,
+              248
+            ],
+            [
+              282,
+              240
+            ],
+            [
+              282,
+              248
+            ],
+            [
+              283,
+              240
+            ],
+            [
+              283,
+              248
+            ],
+            [
+              284,
+              241
+            ],
+            [
+              284,
+              248
+            ],
+            [
+              285,
+              240
+            ],
+            [
+              285,
+              241
+            ],
+            [
+              285,
+              248
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            130,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              160,
+              452
+            ],
+            [
+              172,
+              447
+            ],
+            [
+              172,
+              455
+            ],
+            [
+              172,
+              456
+            ],
+            [
+              172,
+              457
+            ],
+            [
+              172,
+              464
+            ],
+            [
+              173,
+              452
+            ],
+            [
+              173,
+              455
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            310,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              184,
+              462
+            ],
+            [
+              184,
+              465
+            ],
+            [
+              184,
+              474
+            ]
+          ]
+        }
+      ]
+    },
+    "Knotted silk ends / Right lower tunic": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / Left rain shingle": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 754,
+      "peaks": [
+        {
+          "sample": [
+            "action_742_reap",
+            0,
+            0
+          ],
+          "triangle_pair_count": 80
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            1,
+            0
+          ],
+          "triangle_pair_count": 78
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            2,
+            0
+          ],
+          "triangle_pair_count": 72
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            3,
+            0
+          ],
+          "triangle_pair_count": 72
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / Right rain shingle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left lower tunic / Right lower tunic": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 235,
+      "peaks": [
+        {
+          "sample": [
+            "action_742_reap",
+            0,
+            0
+          ],
+          "triangle_pair_count": 81
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            1,
+            0
+          ],
+          "triangle_pair_count": 81
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            2,
+            0
+          ],
+          "triangle_pair_count": 81
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            3,
+            0
+          ],
+          "triangle_pair_count": 81
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left lower tunic / Left rain shingle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left lower tunic / Right rain shingle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right lower tunic / Left rain shingle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right lower tunic / Right rain shingle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left rain shingle / Right rain shingle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Bias wrapped sash": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Cross wrap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Guard hair and throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Indigo waist wrap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Joined seat and folded trousers": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 144,
+      "peaks": [
+        {
+          "sample": [
+            "action_742_reap",
+            0,
+            0
+          ],
+          "triangle_pair_count": 60
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            1,
+            0
+          ],
+          "triangle_pair_count": 60
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            2,
+            0
+          ],
+          "triangle_pair_count": 60
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            3,
+            0
+          ],
+          "triangle_pair_count": 60
+        }
+      ],
+      "introduced_samples": []
+    },
+    "White tipped brush / Left amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Left heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Left working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Mantle clasp": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Right amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Right heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Right shoulder mantle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Right working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / White jaw and tapered muzzle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Bias wrapped sash": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Cross wrap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Guard hair and throat": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 629,
+      "peaks": [
+        {
+          "sample": [
+            "action_742_reap",
+            0,
+            0
+          ],
+          "triangle_pair_count": 271
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            1,
+            0
+          ],
+          "triangle_pair_count": 271
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            2,
+            0
+          ],
+          "triangle_pair_count": 271
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            3,
+            0
+          ],
+          "triangle_pair_count": 269
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Indigo waist wrap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Joined seat and folded trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Left amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Left heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Left working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Mantle clasp": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Right amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Right heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Right shoulder mantle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Right working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / White jaw and tapered muzzle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Bias wrapped sash": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Cross wrap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Guard hair and throat": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 693,
+      "peaks": [
+        {
+          "sample": [
+            "action_742_reap",
+            0,
+            0
+          ],
+          "triangle_pair_count": 294
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            1,
+            0
+          ],
+          "triangle_pair_count": 294
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            2,
+            0
+          ],
+          "triangle_pair_count": 294
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            3,
+            0
+          ],
+          "triangle_pair_count": 294
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Indigo waist wrap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Joined seat and folded trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Left amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Left heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Left working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Mantle clasp": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Right amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Right heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Right shoulder mantle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Right working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / White jaw and tapered muzzle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / Bias wrapped sash": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_742_reap",
+            0,
+            0
+          ],
+          "triangle_pair_count": 65
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            1,
+            0
+          ],
+          "triangle_pair_count": 65
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            2,
+            0
+          ],
+          "triangle_pair_count": 65
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            3,
+            0
+          ],
+          "triangle_pair_count": 65
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / Cross wrap": {
+      "authored": 179,
+      "candidate": 179,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_742_reap",
+            19,
+            0
+          ],
+          "triangle_pair_count": 5
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            20,
+            0
+          ],
+          "triangle_pair_count": 7
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            21,
+            0
+          ],
+          "triangle_pair_count": 8
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            22,
+            0
+          ],
+          "triangle_pair_count": 9
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / Guard hair and throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / Indigo waist wrap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / Joined seat and folded trousers": {
+      "authored": 137,
+      "candidate": 127,
+      "introduced": 7,
+      "changed_triangle_pairs": 108,
+      "peaks": [
+        {
+          "sample": [
+            "action_742_reap",
+            36,
+            0
+          ],
+          "triangle_pair_count": 15
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            37,
+            0
+          ],
+          "triangle_pair_count": 9
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            38,
+            0
+          ],
+          "triangle_pair_count": 9
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            39,
+            0
+          ],
+          "triangle_pair_count": 3
+        }
+      ],
+      "introduced_samples": [
+        {
+          "sample": [
+            "action_742_reap",
+            61,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              207,
+              660
+            ],
+            [
+              207,
+              692
+            ],
+            [
+              207,
+              693
+            ],
+            [
+              207,
+              723
+            ],
+            [
+              282,
+              722
+            ],
+            [
+              282,
+              723
+            ],
+            [
+              282,
+              755
+            ],
+            [
+              284,
+              722
+            ],
+            [
+              284,
+              723
+            ],
+            [
+              284,
+              755
+            ],
+            [
+              285,
+              755
+            ],
+            [
+              286,
+              723
+            ],
+            [
+              287,
+              723
+            ],
+            [
+              288,
+              723
+            ],
+            [
+              289,
+              723
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            62,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              207,
+              692
+            ],
+            [
+              207,
+              693
+            ],
+            [
+              207,
+              723
+            ],
+            [
+              282,
+              722
+            ],
+            [
+              282,
+              723
+            ],
+            [
+              284,
+              722
+            ],
+            [
+              284,
+              723
+            ],
+            [
+              285,
+              722
+            ],
+            [
+              288,
+              723
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            63,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              207,
+              692
+            ],
+            [
+              207,
+              723
+            ],
+            [
+              282,
+              723
+            ],
+            [
+              284,
+              723
+            ],
+            [
+              285,
+              723
+            ],
+            [
+              288,
+              723
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            113,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              201,
+              694
+            ],
+            [
+              201,
+              727
+            ],
+            [
+              202,
+              694
+            ],
+            [
+              202,
+              727
+            ],
+            [
+              207,
+              664
+            ],
+            [
+              207,
+              696
+            ],
+            [
+              207,
+              697
+            ],
+            [
+              207,
+              729
+            ],
+            [
+              244,
+              726
+            ],
+            [
+              244,
+              759
+            ],
+            [
+              246,
+              726
+            ],
+            [
+              247,
+              726
+            ],
+            [
+              247,
+              759
+            ],
+            [
+              248,
+              726
+            ],
+            [
+              249,
+              726
+            ],
+            [
+              252,
+              726
+            ],
+            [
+              253,
+              726
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            184,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              280,
+              694
+            ],
+            [
+              280,
+              726
+            ],
+            [
+              280,
+              727
+            ],
+            [
+              282,
+              694
+            ],
+            [
+              282,
+              726
+            ],
+            [
+              283,
+              694
+            ],
+            [
+              283,
+              726
+            ],
+            [
+              284,
+              694
+            ],
+            [
+              284,
+              727
+            ],
+            [
+              285,
+              726
+            ],
+            [
+              285,
+              727
+            ],
+            [
+              288,
+              694
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            300,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              207,
+              690
+            ],
+            [
+              207,
+              691
+            ],
+            [
+              207,
+              723
+            ],
+            [
+              282,
+              720
+            ],
+            [
+              282,
+              721
+            ],
+            [
+              282,
+              722
+            ],
+            [
+              282,
+              753
+            ],
+            [
+              283,
+              720
+            ],
+            [
+              283,
+              721
+            ],
+            [
+              284,
+              753
+            ],
+            [
+              285,
+              753
+            ],
+            [
+              286,
+              722
+            ],
+            [
+              287,
+              720
+            ],
+            [
+              287,
+              721
+            ],
+            [
+              287,
+              722
+            ],
+            [
+              287,
+              753
+            ],
+            [
+              288,
+              722
+            ],
+            [
+              289,
+              722
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            302,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              280,
+              692
+            ],
+            [
+              281,
+              692
+            ],
+            [
+              281,
+              724
+            ],
+            [
+              281,
+              725
+            ],
+            [
+              282,
+              692
+            ],
+            [
+              283,
+              692
+            ],
+            [
+              284,
+              692
+            ],
+            [
+              284,
+              724
+            ],
+            [
+              285,
+              692
+            ],
+            [
+              285,
+              724
+            ],
+            [
+              286,
+              692
+            ],
+            [
+              286,
+              725
+            ],
+            [
+              287,
+              692
+            ],
+            [
+              287,
+              724
+            ],
+            [
+              287,
+              725
+            ],
+            [
+              290,
+              724
+            ],
+            [
+              291,
+              724
+            ]
+          ]
+        }
+      ]
+    },
+    "Knotted silk ends / Left amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / Left heeled boot": {
+      "authored": 53,
+      "candidate": 46,
+      "introduced": 1,
+      "changed_triangle_pairs": 45,
+      "peaks": [
+        {
+          "sample": [
+            "run-loop",
+            2,
+            0
+          ],
+          "triangle_pair_count": 22
+        },
+        {
+          "sample": [
+            "run-loop",
+            3,
+            0
+          ],
+          "triangle_pair_count": 8
+        },
+        {
+          "sample": [
+            "run-loop",
+            25,
+            6
+          ],
+          "triangle_pair_count": 12
+        },
+        {
+          "sample": [
+            "run-loop",
+            26,
+            6
+          ],
+          "triangle_pair_count": 10
+        }
+      ],
+      "introduced_samples": [
+        {
+          "sample": [
+            "crossfade",
+            114,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              232,
+              669
+            ],
+            [
+              232,
+              700
+            ],
+            [
+              234,
+              700
+            ],
+            [
+              234,
+              701
+            ],
+            [
+              235,
+              669
+            ],
+            [
+              235,
+              700
+            ],
+            [
+              236,
+              669
+            ],
+            [
+              236,
+              700
+            ],
+            [
+              237,
+              669
+            ],
+            [
+              237,
+              700
+            ],
+            [
+              237,
+              701
+            ],
+            [
+              239,
+              669
+            ],
+            [
+              239,
+              700
+            ],
+            [
+              242,
+              669
+            ],
+            [
+              243,
+              669
+            ],
+            [
+              244,
+              731
+            ],
+            [
+              245,
+              731
+            ],
+            [
+              246,
+              730
+            ],
+            [
+              246,
+              731
+            ],
+            [
+              247,
+              731
+            ],
+            [
+              248,
+              730
+            ],
+            [
+              249,
+              730
+            ],
+            [
+              250,
+              731
+            ],
+            [
+              251,
+              730
+            ],
+            [
+              251,
+              731
+            ]
+          ]
+        }
+      ]
+    },
+    "Knotted silk ends / Left working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / Mantle clasp": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / Right amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / Right heeled boot": {
+      "authored": 9,
+      "candidate": 6,
+      "introduced": 0,
+      "changed_triangle_pairs": 6,
+      "peaks": [
+        {
+          "sample": [
+            "run-loop",
+            19,
+            2
+          ],
+          "triangle_pair_count": 9
+        },
+        {
+          "sample": [
+            "run-loop",
+            20,
+            2
+          ],
+          "triangle_pair_count": 10
+        },
+        {
+          "sample": [
+            "run-loop",
+            21,
+            2
+          ],
+          "triangle_pair_count": 10
+        },
+        {
+          "sample": [
+            "crossfade",
+            178,
+            2
+          ],
+          "triangle_pair_count": 9
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / Right shoulder mantle": {
+      "authored": 6,
+      "candidate": 6,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_742_reap",
+            43,
+            2
+          ],
+          "triangle_pair_count": 6
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            44,
+            2
+          ],
+          "triangle_pair_count": 4
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            45,
+            2
+          ],
+          "triangle_pair_count": 3
+        },
+        {
+          "sample": [
+            "crossfade",
+            282,
+            0
+          ],
+          "triangle_pair_count": 6
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / Right working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / Shoulders and continuous sleeves": {
+      "authored": 102,
+      "candidate": 102,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_742_reap",
+            31,
+            0
+          ],
+          "triangle_pair_count": 6
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            32,
+            0
+          ],
+          "triangle_pair_count": 14
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            33,
+            0
+          ],
+          "triangle_pair_count": 20
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            34,
+            0
+          ],
+          "triangle_pair_count": 20
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / White jaw and tapered muzzle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left lower tunic / Bias wrapped sash": {
+      "authored": 795,
+      "candidate": 795,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_742_reap",
+            0,
+            0
+          ],
+          "triangle_pair_count": 2
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            1,
+            0
+          ],
+          "triangle_pair_count": 2
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            2,
+            0
+          ],
+          "triangle_pair_count": 2
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            3,
+            0
+          ],
+          "triangle_pair_count": 2
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left lower tunic / Cross wrap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left lower tunic / Guard hair and throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left lower tunic / Indigo waist wrap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left lower tunic / Joined seat and folded trousers": {
+      "authored": 6,
+      "candidate": 6,
+      "introduced": 0,
+      "changed_triangle_pairs": 5,
+      "peaks": [
+        {
+          "sample": [
+            "run-loop",
+            14,
+            2
+          ],
+          "triangle_pair_count": 35
+        },
+        {
+          "sample": [
+            "run-loop",
+            15,
+            2
+          ],
+          "triangle_pair_count": 24
+        },
+        {
+          "sample": [
+            "crossfade",
+            133,
+            2
+          ],
+          "triangle_pair_count": 40
+        },
+        {
+          "sample": [
+            "crossfade",
+            134,
+            2
+          ],
+          "triangle_pair_count": 8
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left lower tunic / Left amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left lower tunic / Left heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left lower tunic / Left working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left lower tunic / Mantle clasp": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left lower tunic / Right amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left lower tunic / Right heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left lower tunic / Right shoulder mantle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left lower tunic / Right working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left lower tunic / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left lower tunic / White jaw and tapered muzzle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right lower tunic / Bias wrapped sash": {
+      "authored": 799,
+      "candidate": 800,
+      "introduced": 1,
+      "changed_triangle_pairs": 1,
+      "peaks": [
+        {
+          "sample": [
+            "action_742_reap",
+            0,
+            0
+          ],
+          "triangle_pair_count": 2
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            1,
+            0
+          ],
+          "triangle_pair_count": 2
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            2,
+            0
+          ],
+          "triangle_pair_count": 2
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            3,
+            0
+          ],
+          "triangle_pair_count": 2
+        }
+      ],
+      "introduced_samples": [
+        {
+          "sample": [
+            "run-loop",
+            13,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              18,
+              316
+            ],
+            [
+              19,
+              316
+            ]
+          ]
+        }
+      ]
+    },
+    "Right lower tunic / Cross wrap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right lower tunic / Guard hair and throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right lower tunic / Indigo waist wrap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right lower tunic / Joined seat and folded trousers": {
+      "authored": 4,
+      "candidate": 4,
+      "introduced": 0,
+      "changed_triangle_pairs": 4,
+      "peaks": [
+        {
+          "sample": [
+            "run-loop",
+            34,
+            0
+          ],
+          "triangle_pair_count": 44
+        },
+        {
+          "sample": [
+            "run-loop",
+            35,
+            0
+          ],
+          "triangle_pair_count": 18
+        },
+        {
+          "sample": [
+            "crossfade",
+            153,
+            2
+          ],
+          "triangle_pair_count": 44
+        },
+        {
+          "sample": [
+            "crossfade",
+            154,
+            2
+          ],
+          "triangle_pair_count": 18
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right lower tunic / Left amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right lower tunic / Left heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right lower tunic / Left working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right lower tunic / Mantle clasp": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right lower tunic / Right amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right lower tunic / Right heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right lower tunic / Right shoulder mantle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right lower tunic / Right working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right lower tunic / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right lower tunic / White jaw and tapered muzzle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left rain shingle / Bias wrapped sash": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_742_reap",
+            0,
+            0
+          ],
+          "triangle_pair_count": 184
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            1,
+            0
+          ],
+          "triangle_pair_count": 184
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            2,
+            0
+          ],
+          "triangle_pair_count": 184
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            3,
+            0
+          ],
+          "triangle_pair_count": 184
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left rain shingle / Cross wrap": {
+      "authored": 68,
+      "candidate": 68,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_742_reap",
+            42,
+            2
+          ],
+          "triangle_pair_count": 2
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            43,
+            2
+          ],
+          "triangle_pair_count": 3
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            44,
+            2
+          ],
+          "triangle_pair_count": 4
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            45,
+            2
+          ],
+          "triangle_pair_count": 4
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left rain shingle / Guard hair and throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left rain shingle / Indigo waist wrap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left rain shingle / Joined seat and folded trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left rain shingle / Left amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left rain shingle / Left heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left rain shingle / Left working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left rain shingle / Mantle clasp": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left rain shingle / Right amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left rain shingle / Right heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left rain shingle / Right shoulder mantle": {
+      "authored": 54,
+      "candidate": 54,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_742_reap",
+            46,
+            2
+          ],
+          "triangle_pair_count": 7
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            47,
+            2
+          ],
+          "triangle_pair_count": 13
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            48,
+            2
+          ],
+          "triangle_pair_count": 43
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            49,
+            2
+          ],
+          "triangle_pair_count": 56
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left rain shingle / Right working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left rain shingle / Shoulders and continuous sleeves": {
+      "authored": 86,
+      "candidate": 86,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_742_reap",
+            36,
+            0
+          ],
+          "triangle_pair_count": 15
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            37,
+            0
+          ],
+          "triangle_pair_count": 23
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            38,
+            0
+          ],
+          "triangle_pair_count": 26
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            39,
+            0
+          ],
+          "triangle_pair_count": 26
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left rain shingle / White jaw and tapered muzzle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right rain shingle / Bias wrapped sash": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_742_reap",
+            0,
+            0
+          ],
+          "triangle_pair_count": 150
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            1,
+            0
+          ],
+          "triangle_pair_count": 150
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            2,
+            0
+          ],
+          "triangle_pair_count": 150
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            3,
+            0
+          ],
+          "triangle_pair_count": 150
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right rain shingle / Cross wrap": {
+      "authored": 88,
+      "candidate": 88,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "idle-loop",
+            88,
+            6
+          ],
+          "triangle_pair_count": 4
+        },
+        {
+          "sample": [
+            "idle-loop",
+            89,
+            6
+          ],
+          "triangle_pair_count": 4
+        },
+        {
+          "sample": [
+            "idle-loop",
+            90,
+            6
+          ],
+          "triangle_pair_count": 4
+        },
+        {
+          "sample": [
+            "idle-loop",
+            91,
+            6
+          ],
+          "triangle_pair_count": 4
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right rain shingle / Guard hair and throat": {
+      "authored": 313,
+      "candidate": 313,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_742_reap",
+            6,
+            0
+          ],
+          "triangle_pair_count": 9
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            7,
+            0
+          ],
+          "triangle_pair_count": 16
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            8,
+            0
+          ],
+          "triangle_pair_count": 21
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            9,
+            0
+          ],
+          "triangle_pair_count": 15
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right rain shingle / Indigo waist wrap": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_742_reap",
+            0,
+            0
+          ],
+          "triangle_pair_count": 27
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            1,
+            0
+          ],
+          "triangle_pair_count": 27
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            2,
+            0
+          ],
+          "triangle_pair_count": 27
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            3,
+            0
+          ],
+          "triangle_pair_count": 27
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right rain shingle / Joined seat and folded trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right rain shingle / Left amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right rain shingle / Left heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right rain shingle / Left working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right rain shingle / Mantle clasp": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right rain shingle / Right amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right rain shingle / Right heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right rain shingle / Right shoulder mantle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right rain shingle / Right working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right rain shingle / Shoulders and continuous sleeves": {
+      "authored": 788,
+      "candidate": 788,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_742_reap",
+            0,
+            0
+          ],
+          "triangle_pair_count": 6
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            1,
+            0
+          ],
+          "triangle_pair_count": 6
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            2,
+            0
+          ],
+          "triangle_pair_count": 7
+        },
+        {
+          "sample": [
+            "action_742_reap",
+            3,
+            0
+          ],
+          "triangle_pair_count": 9
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right rain shingle / White jaw and tapered muzzle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    }
+  },
+  "local_patch": {
+    "action_742_reap": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "crossfade": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "idle-loop": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "run-loop": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "turn": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "walk-loop": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    }
+  },
+  "pair_pose_count": 119732
+}
