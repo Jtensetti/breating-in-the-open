@@ -1,0 +1,63 @@
+{
+  "source_sha256": "1d91712c2209df4e4c56c3f3e72597e48838a990fe6e71ec49c1f326bee961e9",
+  "clips": [
+    "action_V314_hitch_lining",
+    "idle-loop",
+    "run-loop",
+    "turn",
+    "walk-loop"
+  ],
+  "triangles": 17506,
+  "sections": {
+    "Swept crest": {
+      "parts": 55,
+      "positions_changed": 1155,
+      "colors_changed": 1214,
+      "span_xyz_mm_before": [
+        271.54998779296875,
+        211.05999755859375,
+        393.239990234375
+      ],
+      "span_xyz_mm_after": [
+        271.54998779296875,
+        235.25,
+        350.4800109863281
+      ],
+      "max_displacement_mm": 62.773345947265625
+    },
+    "Brow and gaze": {
+      "parts": 18,
+      "positions_changed": 912,
+      "colors_changed": 915,
+      "span_xyz_mm_before": [
+        269.54998779296875,
+        76.58999633789062,
+        94.18000030517578
+      ],
+      "span_xyz_mm_after": [
+        204.17999267578125,
+        65.0,
+        88.2300033569336
+      ],
+      "max_displacement_mm": 35.063751220703125
+    },
+    "Bill": {
+      "parts": 3,
+      "positions_changed": 314,
+      "colors_changed": 314,
+      "span_xyz_mm_before": [
+        70.12999725341797,
+        160.72999572753906,
+        265.260009765625
+      ],
+      "span_xyz_mm_after": [
+        60.310001373291016,
+        151.08999633789062,
+        253.85000610351562
+      ],
+      "max_displacement_mm": 13.954488754272461
+    }
+  },
+  "candidate_sha256": "5627720431b53113291516a6c00d82be3881fffa50599b32cea8c2a316947e06",
+  "binary_scope": "Only POSITION, NORMAL, COLOR_0 in the three sections and POSITION min/max changed. All other GLB fields and all other binary bytes verified equal."
+}
