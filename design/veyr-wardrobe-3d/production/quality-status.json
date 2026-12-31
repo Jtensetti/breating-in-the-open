@@ -35,16 +35,13 @@
   "calibrated_one_chain": 213,
   "close_budget_count": 213,
   "additive_calibrated_count": 213,
-  "distance_pair_count": 77,
+  "distance_pair_count": 80,
   "live_collision_count": 0,
   "crowd_verified_count": 0,
   "pending": {
     "close_over_budget": [],
     "distance_missing_or_unaccepted": [
-      "721",
-      "723",
       "731",
-      "732",
       "733",
       "741",
       "742",
@@ -6920,7 +6917,44 @@
         ],
         "within_budget": true
       },
-      "distance": {},
+      "distance": {
+        "40m": {
+          "sha256": "043c3f00e274fce3aa9915d020da83397f21dc38b0808a0847451d1f5825be6b",
+          "bytes": 761132,
+          "triangles": 4921,
+          "vertices": 7075,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 45,
+          "clips": [
+            "action_721_listen",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        },
+        "120m": {
+          "sha256": "8b17275dbb56deca55a255c3db17ca899f0c2dd479c1d5ebe28dc54ad3ce1ff5",
+          "bytes": 352448,
+          "triangles": 880,
+          "vertices": 1422,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 45,
+          "clips": [
+            "action_721_listen",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        }
+      },
       "one_chain_calibration": {
         "chain": [
           "brush_00",
@@ -7067,7 +7101,44 @@
         ],
         "within_budget": true
       },
-      "distance": {},
+      "distance": {
+        "40m": {
+          "sha256": "97fc8dde07f8ca66c5516353080a97812af95166a87df624ae303404bead72d5",
+          "bytes": 824996,
+          "triangles": 4915,
+          "vertices": 6532,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 63,
+          "clips": [
+            "action_723_highstep",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        },
+        "120m": {
+          "sha256": "e852c16d12ecfd479f30c789135cd1bbda2907d57c23076a631949e0f25ee50d",
+          "bytes": 439940,
+          "triangles": 884,
+          "vertices": 1226,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 63,
+          "clips": [
+            "action_723_highstep",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        }
+      },
       "one_chain_calibration": {
         "chain": [
           "brush_00",
@@ -7177,7 +7248,44 @@
         ],
         "within_budget": true
       },
-      "distance": {},
+      "distance": {
+        "40m": {
+          "sha256": "2604db1a997b15b358f7bb05fbc909aeb895871aafde293858f2b5ce5ee40785",
+          "bytes": 764692,
+          "triangles": 4800,
+          "vertices": 6744,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 45,
+          "clips": [
+            "action_732_wheel",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        },
+        "120m": {
+          "sha256": "72a3b203748118540a1123d4973e68fb40545a24493e57abe0cd2a4ade77be80",
+          "bytes": 385880,
+          "triangles": 885,
+          "vertices": 1519,
+          "surfaces": 1,
+          "materials": 1,
+          "joints": 45,
+          "clips": [
+            "action_732_wheel",
+            "idle-loop",
+            "run-loop",
+            "turn",
+            "walk-loop"
+          ],
+          "within_budget": true,
+          "accepted": true
+        }
+      },
       "one_chain_calibration": {
         "chain": [
           "brush_00",
