@@ -279,7 +279,7 @@ fn bunched_relays_never_show_a_lurch_and_the_backlog_drains() {
         if tick % 50 >= 5 {
             while sent < tick {
                 sent += 1;
-                r.steps.push_back((step(sent), 1));
+                r.push(step(sent), 1);
             }
         }
         shown.push(r.next().map_or(*shown.last().unwrap(), |s| s.0.pos.x));
@@ -289,4 +289,78 @@ fn bunched_relays_never_show_a_lurch_and_the_backlog_drains() {
         assert!((0. ..=4.).contains(&(w[3] - w[0])), "{w:?}");
     }
     assert!(*shown.last().unwrap() >= 895.);
+}
+
+#[test]
+fn a_body_that_arrives_with_steps_waiting_is_shown_in_order() {
+    use super::*;
+    let mut sim = Sim::ny(1);
+    sim.tid = 1_798_675_200.;
+    let mut body = sim.resident_body(7);
+    let start = body.k.pos;
+    // Four relayed steps are still waiting when the body itself crosses over.
+    for i in 1..=4 {
+        let mut s = body.spoke();
+        s.pos = start + Vec3::X * i as f32;
+        sim.relayed(7, s, 2);
+    }
+    body.k.pos = start + Vec3::X * 5.;
+    sim.lagg_till(body);
+    let mut shown = 0.;
+    for i in 0..60 {
+        sim.show_relayed();
+        let at = sim.ix[&id(7)];
+        sim.v[at].k.pos = start + Vec3::X * (5 + i) as f32;
+        sim.bygg_syn();
+        sim.ease_arrivals();
+        // Whole steps of one metre, less the rounding of a village coordinate.
+        let seen = (sim.syn.iter().find(|s| s.s.id == id(7)).unwrap().s.pos.x - start.x).round();
+        assert!((1. ..=2.).contains(&(seen - shown)), "step {i}: {shown} to {seen}");
+        shown = seen;
+    }
+    assert_eq!(shown, 64., "the backlog never drained");
+}
+
+#[test]
+fn a_clock_one_tick_ahead_still_shows_every_step() {
+    use super::*;
+    let one = kropp::WALK * DT;
+    let step = |i: f32| Spoke {
+        id: id(0), sort: Sort::Folk, rum: 0, pos: vec3(i * one, 0., 0.), yaw: 0., hp: 1., flaggor: 0, fas: 0,
+        stat: stat(0, Syssla::Walk), blick: 0., quiet: false,
+    };
+    let mut r = Relay::default();
+    for i in [1., 2., 4., 5.] {
+        r.push(step(i), 1);
+    }
+    let shown: Vec<_> = r.steps.iter().map(|s| (s.0.pos.x / one).round() as i32).collect();
+    assert_eq!(shown, [1, 2, 3, 4, 5]);
+    // Someone seen again after a long gap is shown where they are.
+    r.push(step(500.), 1);
+    assert_eq!(r.steps.len(), 6);
+}
+
+#[test]
+fn a_backlog_waits_until_the_stair_is_behind() {
+    use super::*;
+    let one = kropp::WALK * DT;
+    let step = |i: usize| Spoke {
+        id: id(0), sort: Sort::Folk, rum: 0, pos: vec3(i as f32 * one, if i < 20 { 0.12 } else { 0. }, 0.),
+        yaw: 0., hp: 1., flaggor: 0, fas: 0, stat: stat(0, Syssla::Walk), blick: 0., quiet: false,
+    };
+    // Whatever the phase of the drain, the drop comes with a single step.
+    for late in 2..12 {
+        let mut r = Relay::default();
+        for i in 0..late {
+            r.push(step(i), 1);
+        }
+        let mut shown = r.next().unwrap().0.pos;
+        for i in late..80 {
+            r.push(step(i), 1);
+            let next = r.next().unwrap().0.pos;
+            assert!(shown.distance(next) <= 0.13, "{shown} to {next}");
+            shown = next;
+        }
+        assert_eq!(r.steps.len(), 0, "the backlog never drained");
+    }
 }

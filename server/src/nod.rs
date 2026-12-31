@@ -130,6 +130,7 @@ impl Nod {
         self.submit_meals();
         self.lamna_over();
         self.dela_spoken(t % 3 == 0);
+        self.sim.ease_arrivals();
         self.till_grannar();
         if t % 15 == 0 { self.befolka(); }
         self.egna_op();
@@ -232,7 +233,12 @@ impl Nod {
     fn fran_mesh(&mut self, n: u32, m: Mesh) {
         match m {
             Mesh::Hej(_) => {}
-            Mesh::Overlamna(e) => { if e.spelare() { self.ny_spelare(*e); } else { self.sim.lagg_till(*e); } }
+            Mesh::Overlamna(e) => { if e.spelare() { self.ny_spelare(*e); } else {
+                // The old worker hands a body over before it relays that tick,
+                // so the last step it took is ours to show.
+                if let Some(r) = kettle::slot(e.id) { self.sim.relayed(r, e.spoke(), n); }
+                self.sim.lagg_till(*e);
+            } }
             Mesh::Spoken(v) => { let tid = self.sim.tid; for s in v {
                 // Clocks can differ by a tick at a cell border. If both sides
                 // raised the same resident, the lower worker keeps the body.

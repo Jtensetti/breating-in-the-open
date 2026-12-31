@@ -34,6 +34,10 @@ impl World {
         World { dir, child: None, port: 0 }
     }
     fn start(&mut self, args: &[&str]) {
+        // A child started by another test holds a copy of this probe's sockets
+        // until it has loaded, so only one world opens at a time.
+        static OPENING: std::sync::Mutex<()> = std::sync::Mutex::new(());
+        let _one = OPENING.lock().unwrap_or_else(|e| e.into_inner());
         static NEXT: AtomicU32 = AtomicU32::new(0);
         let port = (0..64)
             .map(|_| {
@@ -104,12 +108,12 @@ fn slot(id: u64) -> Option<usize> {
     let s = id ^ (1 << 63 | 1 << 55);
     (s < RESIDENTS as u64).then_some(s as usize)
 }
-/// Residents in the newest snapshot only.
+/// Residents in the newest snapshot only. A fresh description can arrive beside
+/// a snapshot that left the body out, so go by the tick of the position.
 fn seen(s: &Session) -> BTreeMap<usize, Seen> {
-    let newest = s.andra.values().map(|g| g.sedd_ms).max().unwrap_or(0);
     s.andra
         .iter()
-        .filter(|(_, g)| g.sedd_ms == newest)
+        .filter(|(_, g)| g.tick == s.tick)
         .filter_map(|(&id, g)| {
             let bo = g.ser.bo?;
             assert!(g.r.hp > 0.99);
@@ -214,7 +218,7 @@ fn full_day(name: &str, args: &[&str], tempo: f64) {
             let near = (0..=3).flat_map(|d| [tick + d, tick - d]).find_map(|t| Some((t, logs[1].get(&t)?.get(r)?)));
             if let Some((t, y)) = near {
                 let allowed = WALK * (t.abs_diff(*tick) as f32 / 30.) + 0.1;
-                assert!(x.pos.distance(y.pos) <= allowed, "clients place {} {:.2} m apart", x.name, x.pos.distance(y.pos));
+                assert!(x.pos.distance(y.pos) <= allowed, "clients place {} {:.2} m apart: {} at {tick}, {} at {t}", x.name, x.pos.distance(y.pos), x.pos, y.pos);
                 assert_eq!((&x.name, x.seed), (&y.name, y.seed));
                 shared += 1;
             }

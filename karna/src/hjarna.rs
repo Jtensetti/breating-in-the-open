@@ -395,6 +395,7 @@ impl Hjarna {
             }
         }
         i.dir = mot.normalize_or_zero();
+        if matches!(s.o.rum, Rum::Varld) && !kettle::indoors(m) && let Some(d) = kettle::detour(p, i.dir) { i.dir = d; }
         if matches!(s.o.rum, Rum::Varld) && matches!(s.jag.kropp.lage, Lage::Mark | Lage::Luft | Lage::Glid) {
             // Gå runt lava: vrid så lite som möjligt, och håll fast vid den sida du valt
             let het = |d: Vec2| [2.5f32, 5.0, 8.0].iter().any(|r| { let q = p + Vec3::new(d.x, 0.0, d.y) * *r; s.o.marktyp(q) == Mark::Lava });
@@ -682,6 +683,25 @@ mod test {
         for i in 0..4 { par.push((by(i), port(i))); par.push((by(i), dungeon(i))); par.push((LA, by(i))); par.push((port(i), port((i + 1) % 4))); par.push((port(i), vec2(0.0, 0.0))); }
         let fel: Vec<String> = std::thread::scope(|t| par.iter().map(|&(a, b)| t.spawn(move || vandra(a, b, 4.5))).collect::<Vec<_>>().into_iter().filter_map(|h| h.join().unwrap().err()).collect());
         assert!(fel.is_empty(), "{fel:#?}");
+    }
+    /// An open door is no way through. Walk past every home from every side,
+    /// and out of each one.
+    #[test]
+    fn long_walks_pass_the_open_homes_of_old_kettle() {
+        let out = |k: usize, r: f32| by(0) + Vec2::from_angle(k as f32 * std::f32::consts::TAU / 48.) * r;
+        let mut walks: Vec<(Vec2, Vec2)> = (0..48).map(|k| (out(k, 8.), out(k, 48.))).collect();
+        walks.extend((0..48).map(|k| (out(k, 48.), out(k + 21, 48.))));
+        for n in kettle::HOMES {
+            walks.extend([0, 16, 32].map(|k| (kettle::centre(n), out(k, 48.))));
+        }
+        let lost: Vec<String> = std::thread::scope(|t| {
+            walks.chunks(12).map(|c| t.spawn(move || c.iter().filter_map(|&(a, b)| match vandra(a, b, 4.5) {
+                Ok(s) if s < 60. => None,
+                Ok(s) => Some(format!("{a} -> {b} took {s} s")),
+                Err(e) => Some(e),
+            }).collect::<Vec<_>>())).collect::<Vec<_>>().into_iter().flat_map(|h| h.join().unwrap()).collect()
+        });
+        assert!(lost.is_empty(), "{lost:#?}");
     }
     #[test]
     fn farden_foljer_vagarna() {

@@ -17,7 +17,9 @@ use std::time::Instant;
 struct Vag { adr: SocketAddr, lank: Lank, alias: HashMap<u32, u64>, slut: Option<u64> }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Fas { Loggar, Kopplar, Inne, Nekad }
-pub struct Granne { pub ser: Ser, pub look: Silhouette, pub r: Rorelse, pub sedd_ms: u64, pub fart: Vec3 }
+pub struct Granne { pub ser: Ser, pub look: Silhouette, pub r: Rorelse, pub sedd_ms: u64, pub fart: Vec3,
+    /// The server tick `r` was sampled on. A new description refreshes `sedd_ms`, never this.
+    pub tick: u32 }
 
 // Visibility is sampled before combat. A killed attacker may have no further
 // movement record before Borta, but its final position still anchors the sound
@@ -131,7 +133,7 @@ impl Session {
         if self.jag.kropp.pos.distance_squared(crate::back::AXEL) > 70. * 70. { self.back = None; }
         for r in l.andra {
             let Some(id) = self.vag[vi].alias.get(&r.alias) else { continue };
-            if let Some(g) = self.andra.get_mut(id) { let dt = (nu - g.sedd_ms) as f32 / 1000.0; if dt > 0.02 { g.fart = (r.pos - g.r.pos) / dt; } g.r = r; g.sedd_ms = nu; }
+            if let Some(g) = self.andra.get_mut(id) { let dt = (nu - g.sedd_ms) as f32 / 1000.0; if dt > 0.02 { g.fart = (r.pos - g.r.pos) / dt; } g.r = r; g.tick = l.tick; g.sedd_ms = nu; }
         }
     }
     fn observe(&mut self, nu: u64, token: u64, ser: Ser, look: Silhouette) {
@@ -146,7 +148,7 @@ impl Session {
             g.sedd_ms = nu;
         } else {
             let r = Rorelse { alias: ser.alias, pos: ser.pos, hp: 1.0, ..Default::default() };
-            self.andra.insert(ser.id, Granne { ser, look, r, sedd_ms: nu, fart: Vec3::ZERO });
+            self.andra.insert(ser.id, Granne { ser, look, r, sedd_ms: nu, fart: Vec3::ZERO, tick: 0 });
         }
     }
     fn meddelande(&mut self, nu: u64, token: u64, m: TillKlient) {
@@ -261,7 +263,7 @@ mod tests {
                 alias, pos, hp: 1., flaggor: (2 << bitar::ATTACK) | (1 << bitar::SPARR),
                 fas: 12, ..Default::default()
             };
-            Granne { ser, look: Silhouette::Traveller, r, sedd_ms: 10, fart: Vec3::ZERO }
+            Granne { ser, look: Silhouette::Traveller, r, sedd_ms: 10, fart: Vec3::ZERO, tick: 0 }
         };
         let mut nearby = HashMap::from([(42, body(5, 42)), (43, body(6, 43))]);
         let alive = nearby[&42].r;

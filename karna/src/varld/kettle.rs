@@ -259,6 +259,35 @@ pub(crate) fn across(a: Vec3, b: Vec3) -> bool {
     })
 }
 
+/// Which way a long walk should turn by an open home it is only passing.
+/// Straight on would lead through the doorway and up to the back wall.
+/// `None` means the way is clear. Callers skip this for a goal inside.
+pub fn detour(p: Vec3, dir: Vec2) -> Option<Vec2> {
+    if (p.y - GROUND).abs() > 4. {
+        return None;
+    }
+    let at = vec2(p.x, p.z);
+    let (c, d) = HOMES.into_iter().map(|n| (centre(n), centre(n).distance(at))).min_by(|a, b| a.1.total_cmp(&b.1))?;
+    let front = (by(0) - c).normalize();
+    let (ahead, side) = ((at - c).dot(front), (at - c).perp_dot(front));
+    if d < 2.4 || ahead > 0. && ahead < 3.2 && side.abs() < 1. {
+        // Between the beds first, then out by the door.
+        let along = if side.abs() > 0.4 && ahead < 1.6 { ahead.clamp(0., 1.2) } else { 3.8 };
+        return Some((c + front * along - at).normalize_or_zero());
+    }
+    // Pass at 3.4 m. Only a home close ahead matters.
+    let (to, dir) = (c - at, dir.normalize_or_zero());
+    if d > 7. || to.dot(dir) <= 0. || to.perp_dot(dir).abs() >= 3.4 {
+        return None;
+    }
+    let turn = (3.4 / d).min(1.).asin() * if to.perp_dot(dir) >= 0. { 1. } else { -1. };
+    Some(Vec2::from_angle(turn).rotate(to / d))
+}
+/// Is this spot inside one of the open homes?
+pub fn indoors(p: Vec3) -> bool {
+    (p.y - GROUND).abs() < 4. && HOMES.into_iter().any(|n| centre(n).distance(vec2(p.x, p.z)) < 2.4)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

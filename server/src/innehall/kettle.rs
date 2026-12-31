@@ -461,17 +461,43 @@ pub struct Kettle {
 struct Relay {
     steps: VecDeque<(Spoke, u32)>,
     since: u8,
+    last: Option<Vec3>,
+    shown: Option<f32>,
 }
 /// A backlog shrinks by one step in this many ticks.
 const EASE: u8 = 6;
+/// Two workers' clocks can differ by a tick or so, and the body then covers
+/// that many steps at once as it changes hands. A longer gap is a new sighting.
+const MISSED: f32 = 4.;
 impl Relay {
+    fn push(&mut self, s: Spoke, node: u32) {
+        let step = kropp::WALK * DT;
+        if let Some(from) = self.last.replace(s.pos) {
+            let gap = flat(from).distance(flat(s.pos)) / step;
+            if gap > 1.5 && gap <= MISSED {
+                let n = gap.round() as u32;
+                for i in 1..n {
+                    let mut between = s.clone();
+                    between.pos = from.lerp(s.pos, i as f32 / n as f32);
+                    self.steps.push_back((between, node));
+                }
+            }
+        }
+        self.steps.push_back((s, node));
+    }
     fn next(&mut self) -> Option<(Spoke, u32)> {
         self.since = self.since.saturating_add(1);
-        if self.steps.len() > 1 && self.since >= EASE {
+        // Nobody hurries on a stair. The drop and two steps at once would show as a hop.
+        let level = |h: f32| self.steps.iter().take(2).all(|s| (s.0.pos.y - h).abs() < 0.02);
+        if self.steps.len() > 1 && self.since >= EASE && self.shown.is_none_or(level) {
             self.steps.pop_front();
             self.since = 0;
         }
-        self.steps.pop_front()
+        let next = self.steps.pop_front();
+        if let Some(s) = &next {
+            self.shown = Some(s.0.pos.y);
+        }
+        next
     }
 }
 impl Kettle {
@@ -571,15 +597,31 @@ fn turn(from: f32, to: f32, most: f32) -> f32 {
 impl Sim {
     /// A step reported by the worker that owns the body.
     pub fn relayed(&mut self, slot: usize, s: Spoke, node: u32) {
-        self.kettle.relay[slot].steps.push_back((s, node));
+        self.kettle.relay[slot].push(s, node);
     }
     /// Show the next relayed step of everyone who walks on another worker.
     pub fn show_relayed(&mut self) {
         for slot in 0..RESIDENTS {
-            if self.ix.contains_key(&id(slot)) {
-                self.kettle.relay[slot].steps.clear();
-            } else if let Some((s, node)) = self.kettle.relay[slot].next() {
+            if !self.ix.contains_key(&id(slot)) && let Some((s, node)) = self.kettle.relay[slot].next() {
                 self.spoken.insert(id(slot), (s, node, self.tid));
+            }
+        }
+    }
+    /// A body can cross to this worker while its last relayed steps still wait.
+    /// Viewers see those first, so arriving never skips a piece of the road.
+    /// Call this after telling the neighbours where the body really is.
+    pub fn ease_arrivals(&mut self) {
+        for slot in 0..RESIDENTS {
+            if self.kettle.relay[slot].steps.is_empty() || !self.ix.contains_key(&id(slot)) {
+                continue;
+            }
+            let node = self.nod;
+            if let Some(real) = self.syn.iter_mut().find(|s| s.egen && s.s.id == id(slot)) {
+                let relay = &mut self.kettle.relay[slot];
+                relay.push(real.s.clone(), node);
+                if let Some((shown, _)) = relay.next() {
+                    real.s = shown;
+                }
             }
         }
     }
