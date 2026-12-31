@@ -1,0 +1,64 @@
+{
+  "id": "732",
+  "source_sha256": "ac3994cd1cfdfc597ea63b4ea6b0912186566379374b17bc5570b11e563827a8",
+  "clip": "action_732_wheel",
+  "frames": 129,
+  "independent_panel_skin": {
+    "L": {
+      "mesh": "Left split apron",
+      "own_panel_chain_weight_share": 0.8476319022859593,
+      "opposite_panel_chain_weight_share": 0.0
+    },
+    "R": {
+      "mesh": "Right split apron",
+      "own_panel_chain_weight_share": 0.8472602595964268,
+      "opposite_panel_chain_weight_share": 0.0
+    }
+  },
+  "authored_panel_to_thigh_trajectory_correlation": {
+    "L": {
+      "own": 0.9670639713711059,
+      "opposite": 0.44650919341131307
+    },
+    "R": {
+      "own": 0.9621419500943412,
+      "opposite": 0.5351793341545289
+    }
+  },
+  "live_panel_centroid_separation_mm": {
+    "minimum": 254.34136962890625,
+    "maximum": 563.70703125
+  },
+  "live_distal_brush_clearance_mm": {
+    "Left back apron": {
+      "minimum_mm": 89.82543192573911,
+      "maximum_mm": 206.02035536073313,
+      "frames_below_1mm": 0
+    },
+    "Right back apron": {
+      "minimum_mm": 90.23066419357335,
+      "maximum_mm": 187.95614072102714,
+      "frames_below_1mm": 0
+    },
+    "Left vented jacket": {
+      "minimum_mm": 135.26171482650568,
+      "maximum_mm": 238.10379443420405,
+      "frames_below_1mm": 0
+    },
+    "Right vented jacket": {
+      "minimum_mm": 140.96808177320676,
+      "maximum_mm": 232.3022287790189,
+      "frames_below_1mm": 0
+    },
+    "Joined seat and folded trousers": {
+      "minimum_mm": 174.1284213745858,
+      "maximum_mm": 219.95866421482668,
+      "frames_below_1mm": 0
+    }
+  },
+  "limits": [
+    "The asset has no pottery-wheel mesh, so wheel-surface contact is not measurable.",
+    "Clearance uses the distal brush (brush_04 through brush_06); the brush root is intentionally attached at the body.",
+    "This is discrete 60 Hz vertex sampling, not continuous collision detection."
+  ]
+}
