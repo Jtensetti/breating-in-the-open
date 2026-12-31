@@ -1,0 +1,79 @@
+{
+  "source_sha256": "d831ebaf5e22548e005a92e25bfb5d207de67ec4afcc5c59a9548adadec0fa61",
+  "candidate_sha256": "be4b2aae290f67debf16a536ee86812e806643869bfd480d78a3d04158c81acd",
+  "exact_unchanged_sections_per_pose": 37,
+  "poses": {
+    "action_641_point_channel": 65,
+    "idle-loop": 73,
+    "run-loop": 21,
+    "turn": 37,
+    "walk-loop": 31
+  },
+  "unchanged_section_pose_matches": 227,
+  "joint_matrix_max_abs_delta": 0.0,
+  "named_pair_pose_comparisons": 8399,
+  "equal_named_pair_counts": 8172,
+  "new_named_pair_poses": [],
+  "observed_contacts": {
+    "action_641_point_channel / Crown feathers": {
+      "source_frames": 65,
+      "candidate_frames": 65,
+      "source_peak": 6,
+      "candidate_peak": 6
+    },
+    "action_641_point_channel / Throat and head": {
+      "source_frames": 65,
+      "candidate_frames": 65,
+      "source_peak": 245,
+      "candidate_peak": 274
+    },
+    "idle-loop / Crown feathers": {
+      "source_frames": 73,
+      "candidate_frames": 73,
+      "source_peak": 6,
+      "candidate_peak": 6
+    },
+    "idle-loop / Throat and head": {
+      "source_frames": 73,
+      "candidate_frames": 73,
+      "source_peak": 245,
+      "candidate_peak": 274
+    },
+    "run-loop / Crown feathers": {
+      "source_frames": 21,
+      "candidate_frames": 21,
+      "source_peak": 6,
+      "candidate_peak": 6
+    },
+    "run-loop / Throat and head": {
+      "source_frames": 21,
+      "candidate_frames": 21,
+      "source_peak": 245,
+      "candidate_peak": 274
+    },
+    "turn / Crown feathers": {
+      "source_frames": 37,
+      "candidate_frames": 37,
+      "source_peak": 6,
+      "candidate_peak": 6
+    },
+    "turn / Throat and head": {
+      "source_frames": 37,
+      "candidate_frames": 37,
+      "source_peak": 245,
+      "candidate_peak": 274
+    },
+    "walk-loop / Crown feathers": {
+      "source_frames": 31,
+      "candidate_frames": 31,
+      "source_peak": 6,
+      "candidate_peak": 6
+    },
+    "walk-loop / Throat and head": {
+      "source_frames": 31,
+      "candidate_frames": 31,
+      "source_peak": 245,
+      "candidate_peak": 274
+    }
+  }
+}

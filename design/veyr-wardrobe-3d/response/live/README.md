@@ -165,3 +165,18 @@ pairs. Inherited attachment intersections remain. Actual Godot lifecycle
 checks, failed controls for 631, and matched central-action visual
 evidence accompany the independently fitted resources. No full live,
 shader, hardware or client approval.
+
+## 641 pilot and 642 singer — additional individually fitted weather tests
+
+[641 Channel Pilot](weather-641-fit.md) and [642 Bell Singer](weather-642-fit.md)
+use the individually weighted distal sash ends and feather fans. Six final
+60 Hz traces compare 689,268 named pair/poses with zero newly intersecting
+named pairs. [642 combined vine fit](weather-642-vine-fit.md) additionally
+owns the two three-joint front/back silk falls; a failed reverse trace
+showed five new vine/hem contacts, corrected by a fitted 10-by-6 local
+triangle patch. The three final combined traces add 424,725 sampled
+comparisons with zero new named contacts. Atlas-specific active action
+audits, measured gust/reverse/still poses, lifecycle and actual pose-matched
+visuals accompany these exact-hash resources. Existing attachment overlaps,
+full actor coverage, continuous contact, weather shader and hardware
+validation remain open. Do not stack narrow and combined layers on 642.
