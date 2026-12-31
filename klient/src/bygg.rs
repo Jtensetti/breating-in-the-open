@@ -14,6 +14,8 @@ pub const PANE: f32 = 15.0;
 pub const LAMP_PANE: f32 = 16.0;
 /// An oiled paper blind that rolls down from the head of the window at dusk.
 pub const BLIND: f32 = 17.0;
+/// The upper side of a roof, where snow and ash settle. Otherwise plain.
+pub const ROOF: f32 = 18.0;
 
 #[derive(Clone, Default)]
 pub struct Nat { pub p: Vec<Vec3>, pub n: Vec<Vec3>, pub f: Vec<[f32; 4]>, pub uv: Vec<[f32; 2]>, pub led: Vec<[f32; 4]> }
@@ -41,6 +43,13 @@ impl B {
     pub fn mask(&mut self, m: f32) -> &mut Self { self.mask = m; self }
     /// Välj ben: vilket led allt efterföljande hänger i.
     pub fn ben(&mut self, b: i32, led: Vec3, kna: f32) -> &mut Self { self.ben = b as f32; self.led = [led.x, led.y, led.z, kna]; self }
+    /// Marks what `f` draws facing the sky as open to snow and ash.
+    pub fn under_sky(&mut self, f: impl FnOnce(&mut B)) -> &mut Self {
+        let from = self.nat.uv.len();
+        f(self);
+        for (uv, n) in self.nat.uv[from..].iter_mut().zip(&self.nat.n[from..]) { if uv[1] == RAK && n.y > 0.2 { uv[1] = ROOF; } }
+        self
+    }
     pub fn kropp(&mut self) -> &mut Self { self.ben(0, Vec3::ZERO, -99.0) }
     pub fn med(&mut self, m: M4, f: impl FnOnce(&mut B)) -> &mut Self { let g = self.m; self.m = g.mul(&m); f(self); self.m = g; self }
     pub fn vid(&mut self, o: Vec3, f: impl FnOnce(&mut B)) -> &mut Self { self.med(M4::flytt(o), f) }

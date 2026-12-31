@@ -199,11 +199,13 @@ pub(super) fn draw(b: &mut B, h: &Building, lod: u8) {
         });
     });
     roofs(h, |r| {
-        if electric {
-            neon::street(b, h, &p, r, seed, lod);
-        } else {
-            terrace::street(b, h, &p, r, seed, lod);
-        }
+        b.under_sky(|b| {
+            if electric {
+                neon::street(b, h, &p, r, seed, lod);
+            } else {
+                terrace::street(b, h, &p, r, seed, lod);
+            }
+        });
     });
     b.ton = ton;
 }

@@ -6,10 +6,14 @@ render_mode cull_back;
 // CUSTOM1 is colour. UV stores bone and surface type.
 global uniform vec2 vind; global uniform float rorelse;
 global uniform vec3 spelare;
+// Snow or ash lying on trees and roofs, set by skript/atmosphere.gd. Colour and strength.
+global uniform vec4 nedfall;
+global uniform float lampor;         // how far the lamps behind the windows are lit
 // Orörda modellkoordinater håller tygstrukturen stilla mot den rörliga kroppen.
 varying vec3 pensel;
 varying vec2 plats;
 varying float materialtyp;
+varying float bar;                  // 1 placed model, 2 plant, 0 town mesh or living figure
 varying vec3 farg; varying float glod; varying float blixt; varying float is_;
 mat2 r2(float a) { float s = sin(a), c = cos(a); return mat2(vec2(c, s), vec2(-s, c)); }
 void vridx(inout vec3 p, inout vec3 n, vec3 o, float a) { mat2 m = r2(-a); p.yz = m * (p.yz - o.yz) + o.yz; n.yz = m * n.yz; }  // positivt = framåt för det som hänger ner
@@ -401,8 +405,9 @@ void vertex() {
 	if (yta == 17) {
 		// Each household draws its blind at its own moment.
 		float when = fract(sin(led.y * 78.2) * 437.5) * 0.35;
-		p.y = mix(led.y, p.y, smoothstep(0.30 + when, 0.62 + when, molnskugga.w));
+		p.y = mix(led.y, p.y, smoothstep(0.30 + when, 0.62 + when, lampor));
 	}
+	bar = pose == 200.0 ? (fas == 34.0 ? 2.0 : 1.0) : 0.0;
 	pensel = VERTEX;
 	plats = nara_plats(MODEL_MATRIX, p);
 	VERTEX = p; NORMAL = n;
@@ -442,6 +447,15 @@ void fragment() {
 	}
 	// Paint sits on the object and follows it. Skin and small tools keep a lighter touch.
 	f = penslat(f, vec2(pensel.x + pensel.z * 0.7, pensel.y + pensel.z * 0.3) * 0.45, 0.20);
+	bool roof = materialtyp > 17.5;
+	if (nedfall.a > 0.0 && (roof || bar > 0.5 && materialtyp < 12.5)) {
+		// shortcut: a level face on a placed model may be a floor, so only pitched
+		// ones hold snow. Town roofs carry their own flag. Flag these too if it shows.
+		float up = (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).y;
+		float hold = roof || bar > 1.5 ? 1.0 : 1.0 - step(0.985, up);
+		float drift = texture(penslar, plats * 0.19).g + texture(penslar, plats * 0.61).b * 0.5 - 0.75;
+		f = mix(f, nedfall.rgb * (1.0 + drift * 0.35), smoothstep(0.24, 0.48, up + drift * 0.42) * hold * nedfall.a);
+	}
 	f = ute(f, plats);
 	ALBEDO = f; ROUGHNESS = mix(0.95, 0.15, is_); SPECULAR = is_ * 0.6;
 	if (abs(materialtyp-7.0) < 0.5) {
@@ -463,14 +477,14 @@ void fragment() {
 			float edge = pow(1.0 - clamp(dot(n, VIEW), 0.0, 1.0), 3.0);
 			float wave = texture(penslar, plats * 0.21 + pensel.y * 0.33).g - 0.5;
 			float sky = smoothstep(-0.25, 0.75, ray.y + wave * 0.5);
-			float day = 1.0 - molnskugga.w;
+			float day = 1.0 - lampor;
 			ALBEDO = mix(vec3(0.030, 0.032, 0.045), vec3(0.20, 0.32, 0.42), sky * 0.6) * (0.35 + 0.65 * day);
 			EMISSION = mix(vec3(0.05, 0.075, 0.10), vec3(0.34, 0.47, 0.56), sky) * (0.22 + 0.7 * edge) * day;
 			ROUGHNESS = 0.2; SPECULAR = 0.6;
 		}
 		if (materialtyp > 15.5) {
 			// Lamplight gathers low on the paper and fades toward the head.
-			float lamp = smoothstep(0.35, 0.8, molnskugga.w);
+			float lamp = smoothstep(0.35, 0.8, lampor);
 			float paper = 0.80 + 0.45 * (texture(penslar, vec2(pensel.x + pensel.z, pensel.y) * 0.37).b - 0.2);
 			ALBEDO = mix(ALBEDO, farg * 0.30, lamp);
 			EMISSION = mix(materialtyp > 16.5 ? vec3(0.0) : EMISSION, farg * paper * 1.05, lamp);

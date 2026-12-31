@@ -100,8 +100,10 @@ pub(super) fn draw(b: &mut B, h: &Building, lod: u8) {
         if let Some(at) = flue {
             skyline::chimney(b, h, &p, r, at, lod);
         }
-        b.vid(r.centre, |b| skyline::cover(b, h, &p, r, lod));
-        stead::draw(b, h, &p, r, lod);
+        b.under_sky(|b| {
+            b.vid(r.centre, |b| skyline::cover(b, h, &p, r, lod));
+            stead::draw(b, h, &p, r, lod);
+        });
     });
     b.ton = original;
 }

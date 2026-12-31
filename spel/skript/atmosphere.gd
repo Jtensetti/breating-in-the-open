@@ -11,6 +11,7 @@ var _sky: ShaderMaterial
 var _fill := Color.BLACK
 var _bounce := Color.BLACK
 var _shade := 0.0
+var _lamps := 0.0
 var _night := 0.0
 var _mark := Vector2.ZERO
 var _level := 1
@@ -97,6 +98,9 @@ func step(k: float, time: float, day: float, dawn: float, clouds: float, region:
 	_bounce = _bounce.lerp(bounce, k)
 	_shade = lerpf(_shade, clouds * 0.8 * day * (1.0 - 0.6 * dawn) if open else 0.0, k)
 	_night = lerpf(_night, 1.0 - day if open else 0.0, k)
+	# The Underfold never sees the sun, so its windows are always lit.
+	_lamps = _night if open else 1.0 if camera.global_position.y < -300.0 else 0.0
+	RenderingServer.global_shader_parameter_set("lampor", _lamps)
 	var eye := Vector2(camera.global_position.x, camera.global_position.z)
 	if eye.distance_to(_mark) > 35000.0:
 		_mark = (eye / 51200.0).round() * 51200.0
@@ -104,13 +108,16 @@ func step(k: float, time: float, day: float, dawn: float, clouds: float, region:
 	RenderingServer.global_shader_parameter_set("himmelsken", Vector3(_fill.r, _fill.g, _fill.b))
 	RenderingServer.global_shader_parameter_set("markstuds", Vector3(_bounce.r, _bounce.g, _bounce.b))
 	RenderingServer.global_shader_parameter_set("molnskugga", Vector4(fposmod(time * 0.0021, 1.0), fposmod(time * 0.0009, 1.0), _shade, _night))
+	# Snow and ash lie on trees and roofs. The home lands paint their own.
+	var fall := Color(0.62, 0.68, 0.76).lerp(Color(0.25, 0.22, 0.21), land.z / maxf(land.x + land.z, 0.001))
+	RenderingServer.global_shader_parameter_set("nedfall", Vector4(fall.r, fall.g, fall.b, smoothstep(0.35, 0.8, land.x) + 0.55 * smoothstep(0.45, 0.9, land.z) if open else 0.0))
 	_sky.set_shader_parameter("gryn", dawn if open else 0.0)
 	# Lamps and lit glass bloom into the dark. By day only the sun and wet glints do.
 	_env.glow_intensity = lerpf(0.32, 0.8, _night)
 	_env.glow_hdr_threshold = lerpf(0.90, 0.50, _night)
 	_step_motes(time, day, region, land, sun, wind, open, camera)
 	_step_rays(day, dawn, sun, open, camera)
-	_step_windows(camera.global_position, open)
+	_step_windows(camera.global_position)
 
 func _step_motes(time: float, day: float, region: int, land: Vector4, sun: Vector3, wind: Vector2, open: bool, camera: Camera3D) -> void:
 	_motes.visible = open and _level > 0 and not Val.v.mindre_rorelse
@@ -148,9 +155,9 @@ func _step_rays(day: float, dawn: float, sun: Vector3, open: bool, camera: Camer
 
 # The nearest lit windows spill onto the path. Distance fades them, so a
 # light changes hands only once it is dark.
-func _step_windows(eye: Vector3, open: bool) -> void:
+func _step_windows(eye: Vector3) -> void:
 	var near: Array[Vector2] = []
-	if open and _night > 0.02:
+	if _lamps > 0.02:
 		for i in windows.size():
 			var d := windows[i].distance_to(eye)
 			if d < WINDOW_REACH: near.append(Vector2(d, i))
@@ -161,4 +168,4 @@ func _step_windows(eye: Vector3, open: bool) -> void:
 		light.visible = i < near.size()
 		if not light.visible: continue
 		light.position = windows[int(near[i].y)]
-		light.light_energy = 4.6 * _night * clampf((edge - near[i].x) / 4.0, 0.0, 1.0)
+		light.light_energy = 4.6 * _lamps * clampf((edge - near[i].x) / 4.0, 0.0, 1.0)

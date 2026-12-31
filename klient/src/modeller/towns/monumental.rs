@@ -130,11 +130,13 @@ pub(super) fn draw(b: &mut B, h: &Building, lod: u8) {
             });
         }
     }
-    b.f(p.stone).lada(Y * (height + 0.11), h.hx, 0.11, h.hz);
+    b.under_sky(|b| {
+        b.f(p.stone).lada(Y * (height + 0.11), h.hx, 0.11, h.hz);
+    });
     if court {
         roofs(h, |r| {
             if r.kind == RoofKind::Spire {
-                lantern(b, &p, r, height, dry, lod);
+                b.under_sky(|b| lantern(b, &p, r, height, dry, lod));
             }
         });
         if lod < 2 {

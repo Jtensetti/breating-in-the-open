@@ -208,7 +208,7 @@ pub fn draw(b: &mut B, h: &Building, lod: u8) {
     roofs(h, |r| {
         let turret = r.centre.x != 0. || r.centre.z != 0.;
         if turret {
-            skyline::turret(b, h, &p, r, lod);
+            b.under_sky(|b| skyline::turret(b, h, &p, r, lod));
         } else {
             if lod != 0 && !broken {
                 let half = (r.centre.y + if lod == 2 { h.foundation } else { 0. }) * 0.5;
@@ -223,13 +223,13 @@ pub fn draw(b: &mut B, h: &Building, lod: u8) {
                 }
             }
         }
-        b.vid(r.centre, |b| {
+        b.under_sky(|b| { b.vid(r.centre, |b| {
             if ports::swept(h) && matches!(r.kind, RoofKind::Hip | RoofKind::Spire) {
                 ports::cover(b, &p, r, lod);
             } else {
                 skyline::cover(b, h, &p, r, lod);
             }
-        });
+        }); });
     });
     if !broken && h.kind != Use::Tent && lod < 2 {
         // The ends of the joists fall in a continuous shadow band. It

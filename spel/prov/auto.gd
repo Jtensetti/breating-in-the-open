@@ -25,6 +25,7 @@ func _ready() -> void:
 		var film: Node = load("res://prov/film.gd").new()
 		film.folder = val.film
 		film.gap = int(1000. / float(val.get("fps", "20")))
+		film.only_leaders = val.get("film_at", "") == "boss"
 		add_child(film)
 	match a[0]:
 		"bilder": bilder.call_deferred()
@@ -1212,7 +1213,11 @@ func ga_till(p: Vector3, namn: String, nara := 3.0) -> void:
 func rensa(mall: int) -> void:
 	var namn: String = spel.tabeller.mallar[mall].namn[0]
 	await bild("port_%d" % mall)
-	for f in 4:
+	for f in 8:
+		# A tame animal may stand before the gate. Step past it, as the prompt suggests.
+		if (spel.varld.anvand_nu() + [""])[0] == "rid":
+			styr({"dir": Vector2.RIGHT.rotated(f * 0.8), "yaw": 0.0, "pitch": 0.0, "knappar": 0}); await vanta(0.5); slapp()
+			continue
 		tryck("anvand", true); await vanta(0.12); tryck("anvand", false); await vanta(0.4)
 		if knapp(Text.t("med_foljare")): break
 	if not knapp(Text.t("med_foljare")): await fel("gate to %s is unresponsive" % namn)

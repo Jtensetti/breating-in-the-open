@@ -132,8 +132,14 @@ Three pilots play this in the client by ordinary input. `nature` wets, freezes, 
 
 A whistle used to add one more animal each time. An owner now has one mount in the world.
 
+## Snow, ash and lamps
+
+Snow lies on trees and roofs in the cold lands, and ash does the same in the volcanic ones. The climate at the camera sets how much, so a wide view across a border shares one amount. Town roofs carry their own surface, `ROOF` in [bygg.rs](../klient/src/bygg.rs), which keeps snow off every floor. Windows in the Underfold are always lit.
+
+Two interleaved runs of six views showed no added frame time.
+
 ## Films
 
-Add `film=<folder>` to any pilot and [film.gd](../spel/prov/film.gd) saves what the player sees at its true pace. [film.swift](../tools/film.swift) turns the pictures into an MP4 on macOS. The `motion` pilot goes through every ordinary movement from the side. `resident see=EAT` or `see=CARRY` waits for somebody at a meal or on the way home from a shop.
+Add `film=<folder>` to any pilot and [film.gd](../spel/prov/film.gd) saves what the player sees at its true pace. [film.swift](../tools/film.swift) turns the pictures into an MP4 on macOS. The `motion` pilot goes through every ordinary movement from the side. `resident see=EAT` or `see=CARRY` waits for somebody at a meal or on the way home from a shop. `film_at=boss` records only while a leader is in sight.
 
 Residents have eight clips. At a meal they hold a bowl. After a shop they carry a basket home.
