@@ -38,6 +38,7 @@ func _ready() -> void:
 		"lek": lek.call_deferred()
 		"norr": norr.call_deferred()
 		"mounts": load("res://prov/mounts.gd").run.call_deferred(self)
+		"motion": load("res://prov/motion.gd").run.call_deferred(self)
 		"river": load("res://prov/river.gd").run.call_deferred(self)
 		"nature": load("res://prov/nature.gd").run.call_deferred(self)
 		"titta": titta.call_deferred()
@@ -221,6 +222,8 @@ func resident() -> void:
 		if not spel.hud.pratare.is_empty(): said[spel.hud.pratare[1]] = true
 		if i == 0: await bild("greeting")
 	if said.size() != 3: await fel("three greetings gave %d different answers" % said.size()); return
+	# With see=EAT or see=CARRY the camera waits for that and stays with it.
+	if val.has("see"): await _see(val.see, float(val.get("follow", "20"))); return
 	# With trade=1 the traveller walks behind somebody in the house who has a
 	# trade, in their own footsteps. Otherwise only the camera follows.
 	var along := val.has("trade")
@@ -279,6 +282,25 @@ func resident() -> void:
 		print("WALKED ALONG with a ", who.trade, " · farthest behind %.1f m" % behind)
 		if not round.any(func(r: String) -> bool: return r.ends_with(":work")): await fel("no work seen"); return
 	print("FOLLOWED ", who.id, " ", who.name, " for ", int(length), " s · walked %.0f m · fastest %.2f m/s · undrawn %.1f s · " % [walked, fastest, unseen], round)
+	spel.avsluta()
+
+func _see(what: String, length: float) -> void:
+	var due := Time.get_ticks_msec() + 900000
+	var found: ResidentFigure = null
+	while found == null:
+		if Time.get_ticks_msec() > due: await fel("nobody seen with " + what); return
+		for f: ResidentFigure in spel.residents._figures.values():
+			if f._clip == ResidentFigure.Clip[what]: found = f; break
+		await get_tree().process_frame
+	print("SEEN ", what, " ", found.model.title, " after ", Time.get_ticks_msec() / 1000, " s")
+	due = Time.get_ticks_msec() + int(length * 1000)
+	while is_instance_valid(found) and Time.get_ticks_msec() < due:
+		var at := found.position
+		spel.fast_kamera = [at + found.basis.z.normalized() * 2.4 + Vector3(0.9, 1.7, 0.9), at + Vector3(0, 0.95, 0)]
+		if absf(Time.get_ticks_msec() - due + length * 500) < 9 and hort.get("shot") == null:
+			hort.shot = true
+			await bild("see_" + what.to_lower())
+		await get_tree().process_frame
 	spel.avsluta()
 
 ## Frame each species found near a view from standing height.

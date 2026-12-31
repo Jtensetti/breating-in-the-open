@@ -154,7 +154,7 @@ fn stycke(n: i32) -> Stycke {
         _ => s(174.6, JONISK, &[0, 4, 5, 3, 0, 4, 3, 0], 0.72, 0.8, 0.8, 0.8, 0, 0.5, 113),       // Menyn och utandningen
     }
 }
-pub const MUSIK: i32 = 11;
+#[cfg(test)] const MUSIK: i32 = 11;
 pub fn musik(nr: i32) -> Vec<[f32; 2]> {
     let s = stycke(nr); let takt = s.slag * 4.0; let langd = (takt * s.takter as f32 * HZ) as usize;
     let mut ut = vec![[0.0f32; 2]; langd]; let mut b = Brus(s.fro * 7919);

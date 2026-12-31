@@ -12,6 +12,8 @@ use std::sync::mpsc::{Receiver, Sender, channel};
 
 const SIT: f32 = 3.;
 const TALK: f32 = 4.;
+const EAT: f32 = 6.;
+const CARRY: f32 = 7.;
 const LIE: f32 = -1.;
 /// Seconds of answer to a greeting.
 const ANSWER: f64 = 4.6;
@@ -198,7 +200,8 @@ impl Neighbours {
             let clip = match now.doing {
                 Doing::Walk => WALK,
                 Doing::Sleep => LIE,
-                Doing::Eat | Doing::Rest => SIT,
+                Doing::Eat => EAT,
+                Doing::Rest => SIT,
                 Doing::Work | Doing::Cook => CRAFT,
                 // A game has its pauses.
                 Doing::Play if (t * 0.11 + s.serial as f64 * 0.37).fract() < 0.6 => CRAFT,
@@ -207,10 +210,12 @@ impl Neighbours {
                 _ => IDLE,
             };
             let face = now.at.facing.x.atan2(now.at.facing.y);
-            let yielding = me.filter(|_| clip != LIE && clip != SIT);
+            let yielding = me.filter(|_| ![LIE, SIT, EAT].contains(&clip));
             let (pos, yaw, clip) = s.stance.ease(goal, face, clip, yielding, dt);
             let clip = if clip == IDLE && (0. ..ANSWER).contains(&(t - s.greeted)) { TALK } else { clip };
-            let rate = if clip == WALK { s.life.person.speed() / self.pace[s.model] } else { 1. };
+            // Easing knows a walk, so the basket comes after it.
+            let clip = if clip == WALK && now.laden { CARRY } else { clip };
+            let rate = if clip == WALK || clip == CARRY { s.life.person.speed() / self.pace[s.model] } else { 1. };
             out.extend([s.serial as f32, s.model as f32, pos.x, pos.y, pos.z, yaw, clip, rate, s.life.person.own()]);
         }
     }

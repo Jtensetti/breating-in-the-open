@@ -233,6 +233,8 @@ pub struct Now {
     /// Where this person is headed or already is, and what for.
     pub goal: Spot,
     pub plan: Doing,
+    /// On the way back from a shop, with both arms full.
+    pub laden: bool,
 }
 
 /// Marks from the middle of one floor to the middle of another.
@@ -465,7 +467,8 @@ impl Life {
             self.today = Some((day, self.plan(day)));
         }
         let legs = &self.today.as_ref().unwrap().1;
-        let leg = &legs[legs.partition_point(|l| l.start <= t).max(1) - 1];
+        let i = legs.partition_point(|l| l.start <= t).max(1) - 1;
+        let leg = &legs[i];
         let s = (t - leg.start) * self.person.speed();
         let (at, indoors, doing) = if s < leg.path.length() {
             let (at, indoors) = leg.path.at(s);
@@ -473,7 +476,7 @@ impl Life {
         } else {
             (leg.spot, !leg.outside, leg.doing)
         };
-        Now { at, doing, indoors, goal: leg.spot, plan: leg.doing }
+        Now { at, doing, indoors, goal: leg.spot, plan: leg.doing, laden: doing == Doing::Walk && i > 0 && legs[i - 1].doing == Doing::Shop }
     }
     pub fn home(&self) -> &'static Building {
         self.home
@@ -817,7 +820,7 @@ mod tests {
     #[test]
     fn a_day_has_no_gaps() {
         let (mut days, mut seen, mut farthest) = (HashSet::new(), HashSet::new(), 0f32);
-        let (mut kinds, mut trades, mut off) = (HashSet::new(), HashSet::new(), 0);
+        let (mut kinds, mut trades, mut off, mut laden) = (HashSet::new(), HashSet::new(), 0, 0);
         let streets = (0..outer().len()).flat_map(|i| {
             let homes = &district(i).town.buildings;
             homes.iter().step_by(homes.len() / 24).map(move |b| (district(i), b))
@@ -849,6 +852,9 @@ mod tests {
                         assert_eq!(now.at, bench, "{:?} works away from the bench", life.person);
                         trades.insert(format!("{:?}", life.work.unwrap().1));
                     }
+                    // Arms are full on the way home from a shop, and only then.
+                    assert!(!now.laden || now.doing == Doing::Walk && now.plan != Doing::Shop, "{:?} {now:?}", life.person);
+                    laden += u32::from(now.laden && !last.laden);
                     seen.insert(now.doing);
                     last = now;
                 }
@@ -865,6 +871,7 @@ mod tests {
         assert!(days.len() > 150, "{} different days", days.len());
         assert_eq!(seen.len(), 10, "{seen:?}");
         assert_eq!(trades.len(), 12, "{trades:?}");
+        assert!(laden > 50, "{laden} baskets carried home");
         eprintln!("{} trades worked at the bench, {off} on a free day", trades.len());
         eprintln!("{} different days, up to {farthest:.0} m from the first spot", days.len());
     }

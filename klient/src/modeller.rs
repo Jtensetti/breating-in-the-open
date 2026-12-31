@@ -620,4 +620,3 @@ pub fn rocka() -> Nat {
     b.ben(6, vec3(0.0, -0.7, -3.6), UTAN); b.f(0x5f86b8).ror(vec3(0.0, -0.7, -3.4), vec3(0.0, -0.6, -9.5), 0.4, 0.04, 6);
     b.nat
 }
-pub const ALLA_OBJEKT: [Objekt; 27] = { use Objekt::*; [Lov, Gran, Sten, Dod, Svamptrad, Palm, Hydda, Pelare, Vindpelare, Port, Ring, Stubbe, Glodlok, Kristall, Askvaxt, Lager, Mur, Stall, Smedja, Andhal, Torn, Obelisk, Windfall, Alder, Fir, Rush, Litter] };

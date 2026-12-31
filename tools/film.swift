@@ -22,7 +22,7 @@ try? FileManager.default.removeItem(at: out)
 let writer = try AVAssetWriter(outputURL: out, fileType: .mp4)
 let input = AVAssetWriterInput(mediaType: .video, outputSettings: [
     AVVideoCodecKey: AVVideoCodecType.h264, AVVideoWidthKey: w, AVVideoHeightKey: h,
-    AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: 1_600_000]])
+    AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: 900_000]])
 let adaptor = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: input, sourcePixelBufferAttributes: [
     kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA,
     kCVPixelBufferWidthKey as String: w, kCVPixelBufferHeightKey as String: h])

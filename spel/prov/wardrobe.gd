@@ -5,7 +5,7 @@ extends Node3D
 ## while they look aside.
 
 const FOLDER := "res://residents/"
-const CLIPS := ["idle", "walk", "craft", "sit", "talk", "turn"]
+const CLIPS := ["idle", "walk", "craft", "sit", "talk", "turn", "eat", "carry"]
 var ids := PackedStringArray()
 var index: Array
 var found: Array[PackedStringArray] = []
@@ -100,7 +100,7 @@ func _inspect(i: int) -> void:
 				low = minf(low, lowest)
 				# How far the body rises or sinks at any moment.
 				# Some trades hop. Nobody sinks.
-				if clip in ["idle", "talk"] and absf(lowest) > 0.04 or clip in ["walk", "craft", "turn"] and (lowest < -0.09 or lowest > (0.6 if clip == "craft" else 0.09)): say.call("%s has its feet at %.2f m" % [clip, lowest]); break
+				if clip in ["idle", "talk"] and absf(lowest) > 0.04 or clip in ["walk", "carry", "craft", "turn"] and (lowest < -0.09 or lowest > (0.6 if clip == "craft" else 0.09)): say.call("%s has its feet at %.2f m" % [clip, lowest]); break
 				var stretch := PackedFloat32Array()
 				for e in range(0, edges.size(), 2):
 					stretch.append(pose[edges[e]].distance_to(pose[edges[e + 1]]) / at[edges[e]].distance_to(at[edges[e + 1]]))
@@ -111,7 +111,7 @@ func _inspect(i: int) -> void:
 			if worst > 6.0: say.call("%s stretches cloth %.1f times" % [clip, worst])
 			# The shader lays trains and long cloaks on the floor. V416 has the
 			# longest, 0.49 m. Anything beyond that is a broken pose.
-			if clip == "sit" and low < -0.5: say.call("sits %.2f m through the floor" % -low)
+			if clip in ["sit", "eat"] and low < -0.5: say.call("sits %.2f m through the floor" % -low)
 	# V108 wears one sealed suit whose colours all reach its hood and gloves.
 	if cloth[0] < 0.05 and m.id != "V108": say.call("has no cloth marked for dye")
 	if tris[1] >= tris[0]: say.call("is no lighter from afar")
@@ -174,7 +174,7 @@ func _sheets(folder: String) -> void:
 		for shot in CLIPS.size() + 1:
 			var clip: int = shot if shot < CLIPS.size() else ResidentFigure.Clip.WALK
 			for figure in figures:
-				figure.rotation.y = 0.5 if clip != ResidentFigure.Clip.WALK else 1.2
+				figure.rotation.y = 0.5 if clip not in [ResidentFigure.Clip.WALK, ResidentFigure.Clip.CARRY] else 1.2
 				if shot == CLIPS.size():
 					figure.material_override.set_shader_parameter("slope", Vector2(0.0, 0.45))
 					figure.material_override.set_shader_parameter("look", Vector2(0.9, -0.2))
