@@ -1,0 +1,19 @@
+{
+  "id": "813",
+  "attempts": [
+    {
+      "stage": "initial_bvh_audit",
+      "result": "rejected",
+      "reason": "The first implementation retained all 35 skinned mesh arrays for every pose and was killed near pose 700 by memory pressure.",
+      "resolution": "The final audit retains all five moving sections, skins each of the 30 static obstacles in turn, releases it, and still evaluates every 160 named pair across every pose.",
+      "acceptance_effect": "The killed attempt is not counted. Only the complete 809-pose reports are counted."
+    },
+    {
+      "stage": "initial_visual_render",
+      "result": "rejected",
+      "reason": "Cycles denoising was requested from a Blender build without OpenImageDenoise support.",
+      "resolution": "Denoising was disabled and all eight authored/live views were rendered again from scratch.",
+      "acceptance_effect": "No partial image from the failed render is included."
+    }
+  ]
+}

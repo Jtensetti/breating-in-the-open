@@ -1,0 +1,1715 @@
+{
+  "id": "813",
+  "scenario": "point-only",
+  "sha256": "6b53515525ddc0f723c578d7cb30c4a7bf1da16ea065ad5379700c9bc556a338",
+  "hz": 60,
+  "profile": {
+    "bear_fur": {
+      "absorbency": 0.82,
+      "char_affinity": 0.82,
+      "contact_cue": "fur",
+      "corrosion_affinity": 0.0,
+      "damping": 0.72,
+      "dye_variation": 0.32,
+      "flexibility": 0.57,
+      "frost_affinity": 0.9,
+      "map": "fur",
+      "metallic": 0.0,
+      "normal_strength": 0.78,
+      "roughness": 0.92,
+      "tile_m": 0.12,
+      "water_film": 0.18
+    },
+    "scarf": {
+      "absorbency": 0.88,
+      "char_affinity": 0.8,
+      "contact_cue": "cloth",
+      "corrosion_affinity": 0.0,
+      "damping": 0.75,
+      "dye_variation": 0.29,
+      "flexibility": 0.72,
+      "frost_affinity": 0.93,
+      "map": "wool",
+      "metallic": 0.0,
+      "normal_strength": 0.66,
+      "roughness": 0.89,
+      "tile_m": 0.075,
+      "water_film": 0.18
+    }
+  },
+  "poses": 809,
+  "clip_frames": {
+    "action_813_sled": 129,
+    "idle-loop": 145,
+    "run-loop": 41,
+    "turn": 73,
+    "walk-loop": 61,
+    "crossfade": 360
+  },
+  "flags": {
+    "0": 439,
+    "2": 193,
+    "6": 177
+  },
+  "backoffs": 2,
+  "unsafe_base": 0,
+  "moving_sections": {
+    "Sled tail": {
+      "peak_mm": 0.7348625659942627,
+      "over_0_1mm": 795,
+      "phase_peak_mm": {
+        "0": 0.7348625659942627,
+        "2": 0.7153489589691162,
+        "6": 0.4904232919216156
+      }
+    },
+    "Left cup ear": {
+      "peak_mm": 0.4774817228317261,
+      "over_0_1mm": 797,
+      "phase_peak_mm": {
+        "0": 0.4774817228317261,
+        "2": 0.4625866413116455,
+        "6": 0.31264692544937134
+      }
+    },
+    "Right cup ear": {
+      "peak_mm": 0.47917091846466064,
+      "over_0_1mm": 798,
+      "phase_peak_mm": {
+        "0": 0.47917091846466064,
+        "2": 0.45501506328582764,
+        "6": 0.29793891310691833
+      }
+    },
+    "Left scarf end": {
+      "peak_mm": 3.7007927894592285,
+      "over_0_1mm": 803,
+      "phase_peak_mm": {
+        "0": 3.7007927894592285,
+        "2": 3.511340379714966,
+        "6": 2.3031322956085205
+      }
+    },
+    "Right scarf end": {
+      "peak_mm": 3.718031644821167,
+      "over_0_1mm": 808,
+      "phase_peak_mm": {
+        "0": 3.718031644821167,
+        "2": 3.6178691387176514,
+        "6": 2.3566203117370605
+      }
+    }
+  },
+  "pairs": {
+    "Sled tail / Left cup ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sled tail / Right cup ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sled tail / Left scarf end": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sled tail / Right scarf end": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Right cup ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Left scarf end": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Right scarf end": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Left scarf end": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Right scarf end": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left scarf end / Right scarf end": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sled tail / Cheeks and crown": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sled tail / Gaze and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sled tail / Knitted scarf": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sled tail / Left boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sled tail / Left boot loop": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sled tail / Left brace": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sled tail / Left cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sled tail / Left elbow gusset": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sled tail / Left knee reinforcement": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sled tail / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sled tail / Left sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sled tail / Left trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sled tail / Muzzle and smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sled tail / Nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sled tail / Quilted suit": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 147,
+      "peaks": [
+        {
+          "sample": [
+            "action_813_sled",
+            0,
+            0
+          ],
+          "triangle_pair_count": 40
+        },
+        {
+          "sample": [
+            "action_813_sled",
+            1,
+            0
+          ],
+          "triangle_pair_count": 40
+        },
+        {
+          "sample": [
+            "action_813_sled",
+            2,
+            0
+          ],
+          "triangle_pair_count": 40
+        },
+        {
+          "sample": [
+            "action_813_sled",
+            3,
+            0
+          ],
+          "triangle_pair_count": 40
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Sled tail / Rear brace": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sled tail / Right boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sled tail / Right boot loop": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sled tail / Right brace": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sled tail / Right cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sled tail / Right elbow gusset": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sled tail / Right knee reinforcement": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sled tail / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sled tail / Right sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sled tail / Right trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sled tail / Seat reinforcement": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sled tail / Toggle placket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sled tail / Wood toggle 425": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sled tail / Wood toggle 517": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sled tail / Wood toggle 602": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Cheeks and crown": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 597,
+      "peaks": [
+        {
+          "sample": [
+            "action_813_sled",
+            0,
+            0
+          ],
+          "triangle_pair_count": 88
+        },
+        {
+          "sample": [
+            "action_813_sled",
+            1,
+            0
+          ],
+          "triangle_pair_count": 88
+        },
+        {
+          "sample": [
+            "action_813_sled",
+            2,
+            0
+          ],
+          "triangle_pair_count": 88
+        },
+        {
+          "sample": [
+            "action_813_sled",
+            3,
+            0
+          ],
+          "triangle_pair_count": 88
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left cup ear / Gaze and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Knitted scarf": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Left boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Left boot loop": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Left brace": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Left cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Left elbow gusset": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Left knee reinforcement": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Left sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Left trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Muzzle and smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Quilted suit": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Rear brace": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Right boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Right boot loop": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Right brace": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Right cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Right elbow gusset": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Right knee reinforcement": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Right sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Right trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Seat reinforcement": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Toggle placket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Wood toggle 425": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Wood toggle 517": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Wood toggle 602": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Cheeks and crown": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 549,
+      "peaks": [
+        {
+          "sample": [
+            "action_813_sled",
+            0,
+            0
+          ],
+          "triangle_pair_count": 88
+        },
+        {
+          "sample": [
+            "action_813_sled",
+            1,
+            0
+          ],
+          "triangle_pair_count": 88
+        },
+        {
+          "sample": [
+            "action_813_sled",
+            2,
+            0
+          ],
+          "triangle_pair_count": 88
+        },
+        {
+          "sample": [
+            "action_813_sled",
+            3,
+            0
+          ],
+          "triangle_pair_count": 88
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right cup ear / Gaze and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Knitted scarf": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Left boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Left boot loop": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Left brace": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Left cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Left elbow gusset": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Left knee reinforcement": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Left sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Left trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Muzzle and smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Quilted suit": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Rear brace": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Right boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Right boot loop": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Right brace": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Right cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Right elbow gusset": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Right knee reinforcement": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Right sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Right trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Seat reinforcement": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Toggle placket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Wood toggle 425": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Wood toggle 517": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Wood toggle 602": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left scarf end / Cheeks and crown": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left scarf end / Gaze and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left scarf end / Knitted scarf": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 267,
+      "peaks": [
+        {
+          "sample": [
+            "action_813_sled",
+            0,
+            0
+          ],
+          "triangle_pair_count": 16
+        },
+        {
+          "sample": [
+            "action_813_sled",
+            1,
+            0
+          ],
+          "triangle_pair_count": 16
+        },
+        {
+          "sample": [
+            "action_813_sled",
+            2,
+            0
+          ],
+          "triangle_pair_count": 16
+        },
+        {
+          "sample": [
+            "action_813_sled",
+            3,
+            0
+          ],
+          "triangle_pair_count": 16
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left scarf end / Left boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left scarf end / Left boot loop": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left scarf end / Left brace": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left scarf end / Left cuff": {
+      "authored": 83,
+      "candidate": 83,
+      "introduced": 0,
+      "changed_triangle_pairs": 24,
+      "peaks": [
+        {
+          "sample": [
+            "action_813_sled",
+            38,
+            0
+          ],
+          "triangle_pair_count": 17
+        },
+        {
+          "sample": [
+            "action_813_sled",
+            39,
+            0
+          ],
+          "triangle_pair_count": 63
+        },
+        {
+          "sample": [
+            "action_813_sled",
+            40,
+            0
+          ],
+          "triangle_pair_count": 56
+        },
+        {
+          "sample": [
+            "action_813_sled",
+            41,
+            0
+          ],
+          "triangle_pair_count": 27
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left scarf end / Left elbow gusset": {
+      "authored": 148,
+      "candidate": 148,
+      "introduced": 0,
+      "changed_triangle_pairs": 28,
+      "peaks": [
+        {
+          "sample": [
+            "action_813_sled",
+            17,
+            0
+          ],
+          "triangle_pair_count": 23
+        },
+        {
+          "sample": [
+            "action_813_sled",
+            18,
+            0
+          ],
+          "triangle_pair_count": 84
+        },
+        {
+          "sample": [
+            "action_813_sled",
+            19,
+            0
+          ],
+          "triangle_pair_count": 62
+        },
+        {
+          "sample": [
+            "action_813_sled",
+            20,
+            0
+          ],
+          "triangle_pair_count": 54
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left scarf end / Left knee reinforcement": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left scarf end / Left paw": {
+      "authored": 70,
+      "candidate": 70,
+      "introduced": 0,
+      "changed_triangle_pairs": 67,
+      "peaks": [
+        {
+          "sample": [
+            "action_813_sled",
+            42,
+            2
+          ],
+          "triangle_pair_count": 25
+        },
+        {
+          "sample": [
+            "action_813_sled",
+            43,
+            2
+          ],
+          "triangle_pair_count": 37
+        },
+        {
+          "sample": [
+            "action_813_sled",
+            44,
+            2
+          ],
+          "triangle_pair_count": 39
+        },
+        {
+          "sample": [
+            "action_813_sled",
+            45,
+            2
+          ],
+          "triangle_pair_count": 41
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left scarf end / Left sleeve": {
+      "authored": 130,
+      "candidate": 130,
+      "introduced": 0,
+      "changed_triangle_pairs": 119,
+      "peaks": [
+        {
+          "sample": [
+            "action_813_sled",
+            19,
+            0
+          ],
+          "triangle_pair_count": 12
+        },
+        {
+          "sample": [
+            "action_813_sled",
+            20,
+            0
+          ],
+          "triangle_pair_count": 14
+        },
+        {
+          "sample": [
+            "action_813_sled",
+            21,
+            0
+          ],
+          "triangle_pair_count": 35
+        },
+        {
+          "sample": [
+            "action_813_sled",
+            22,
+            0
+          ],
+          "triangle_pair_count": 48
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left scarf end / Left trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left scarf end / Muzzle and smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left scarf end / Nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left scarf end / Quilted suit": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left scarf end / Rear brace": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left scarf end / Right boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left scarf end / Right boot loop": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left scarf end / Right brace": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left scarf end / Right cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left scarf end / Right elbow gusset": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left scarf end / Right knee reinforcement": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left scarf end / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left scarf end / Right sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left scarf end / Right trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left scarf end / Seat reinforcement": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left scarf end / Toggle placket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left scarf end / Wood toggle 425": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left scarf end / Wood toggle 517": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left scarf end / Wood toggle 602": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right scarf end / Cheeks and crown": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right scarf end / Gaze and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right scarf end / Knitted scarf": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_813_sled",
+            0,
+            0
+          ],
+          "triangle_pair_count": 105
+        },
+        {
+          "sample": [
+            "action_813_sled",
+            1,
+            0
+          ],
+          "triangle_pair_count": 105
+        },
+        {
+          "sample": [
+            "action_813_sled",
+            2,
+            0
+          ],
+          "triangle_pair_count": 105
+        },
+        {
+          "sample": [
+            "action_813_sled",
+            3,
+            0
+          ],
+          "triangle_pair_count": 105
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right scarf end / Left boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right scarf end / Left boot loop": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right scarf end / Left brace": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right scarf end / Left cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right scarf end / Left elbow gusset": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right scarf end / Left knee reinforcement": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right scarf end / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right scarf end / Left sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right scarf end / Left trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right scarf end / Muzzle and smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right scarf end / Nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right scarf end / Quilted suit": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right scarf end / Rear brace": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right scarf end / Right boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right scarf end / Right boot loop": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right scarf end / Right brace": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right scarf end / Right cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right scarf end / Right elbow gusset": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right scarf end / Right knee reinforcement": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right scarf end / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right scarf end / Right sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right scarf end / Right trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right scarf end / Seat reinforcement": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right scarf end / Toggle placket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right scarf end / Wood toggle 425": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right scarf end / Wood toggle 517": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right scarf end / Wood toggle 602": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    }
+  },
+  "local_patch": {
+    "action_813_sled": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "crossfade": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "idle-loop": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "run-loop": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "turn": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "walk-loop": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    }
+  },
+  "pair_pose_count": 129440
+}
