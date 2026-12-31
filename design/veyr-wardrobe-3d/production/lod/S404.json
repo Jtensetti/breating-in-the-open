@@ -1,0 +1,32 @@
+{
+  "id": "S404",
+  "close_sha256": "90acda37e6acf44a127ea431a54d36bfaa311e75c6c99dbb3dbe5fa772ec5418",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "0d33fe1937c80d1d441ee206ba8c030ccf22d1650a64d3b97dbb4a56330a5c7c",
+      "triangles": 4763,
+      "bytes": 758704
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "f79445614aeadabaad55dfb86d6a89a100fe81f5ad740d53f1228660dca5e3b3",
+      "triangles": 820,
+      "bytes": 389052
+    }
+  },
+  "validation": "lod/evidence/S404-validation.json",
+  "silhouette": "lod/evidence/S404-silhouettes.json",
+  "render": "lod/evidence/S404-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/S404-motion.json",
+  "switch_measurements": "lod/evidence/S404-switch.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone individually fitted Merefolk adult female Shadowfolk Customs Court Judge. Fluted mask frame, folded iris sash, separate pearl trim, split coat panels, silver boughs and violet clasp. Thirteen named contact pairs across 227 integer frames per tier; exact 690 animation channels, 46 joints, five clips and sixteen switches. Actual independent sash and tail settling measured; no continuous/live solver, weather, close-art, client or hardware performance acceptance.",
+  "evidence_sha256": {
+    "lod/evidence/S404-validation.json": "c961722dc45c9e58af26e8ce63c7becf2d879db8902b69b61faad5049f9ee418",
+    "lod/evidence/S404-silhouettes.json": "a323287bf2e8350bde91679b731641504df438f6617630811625d4e2808d1c4a",
+    "lod/evidence/S404-silhouettes.jpg": "08e8a1723b76e9a0a970ac807bf3426976046c4cf1d02e0de970336780d7e38f",
+    "lod/evidence/S404-motion.json": "9126adac1387856cfa1ffa74a747a866fe1c27e4dc9c5876124487365bfe42bd",
+    "lod/evidence/S404-switch.json": "ea75492d874a54fe6356e6b750f696caa89f3d15fdd1727ead87ad5fa724a025"
+  }
+}
