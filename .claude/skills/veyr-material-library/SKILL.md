@@ -6,6 +6,8 @@ description: >-
 
 # Reuse material behaviour while preserving identity
 
+**Current cast.** For face and body work follow [Character acting 02](../../../design/veyr-wardrobe-3d/portrait/acting/README.md) first. Use `portrait/acting/ensemble.py` for current exports and the full acting checks for sign-off. The Living examples below are the comparison baseline. Keep the approved source rigs intact.
+
 Start with the project router. Follow the setup in `design/veyr-wardrobe-3d/portrait/living/README.md`. Commands below run from `design/veyr-wardrobe-3d` with a fresh `$target`.
 
 Read `materials/README.md`, `materials/profiles.json`, `materials/overrides.json` and the selected actor's `materials/bindings/close-*.json` entry. The shared finishing code is in `portrait/living/finish.py`.

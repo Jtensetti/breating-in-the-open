@@ -6,6 +6,8 @@ description: >-
 
 # Direct the whole character
 
+**Current cast.** For face and body work follow [Character acting 02](../../../design/veyr-wardrobe-3d/portrait/acting/README.md) first. Use `portrait/acting/ensemble.py` for current exports and the full acting checks for sign-off. The Living examples below are the comparison baseline. Keep the approved source rigs intact.
+
 Start with the project router. Follow the setup in `design/veyr-wardrobe-3d/portrait/living/README.md`. Commands below run from `design/veyr-wardrobe-3d` with a fresh `$target`.
 
 1. Read the matching ID in `../veyr-wardrobe/catalog.json` and its turnaround. Record the people, faction, age, silhouette, identifying equipment, stance and motion constraints. Keep these tied to the ID. An absent plate or a digest mismatch calls for finding the right source.
