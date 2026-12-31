@@ -21,6 +21,11 @@ func _ready() -> void:
 	for x in a.slice(1):
 		var d := x.split("=", true, 1)
 		val[d[0]] = d[1] if d.size() > 1 else "1"
+	if val.has("film") and DisplayServer.get_name() != "headless":
+		var film: Node = load("res://prov/film.gd").new()
+		film.folder = val.film
+		film.gap = int(1000. / float(val.get("fps", "20")))
+		add_child(film)
 	match a[0]:
 		"bilder": bilder.call_deferred()
 		"meny": meny.call_deferred()
