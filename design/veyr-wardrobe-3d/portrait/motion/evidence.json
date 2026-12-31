@@ -1,0 +1,80 @@
+{
+  "distinct_engine_motion": {
+    "greeting": 213,
+    "idle-loop": 213,
+    "run-loop": 213,
+    "turn": 213,
+    "walk-loop": 213
+  },
+  "distinct_offline_motion": {
+    "greeting": 213,
+    "idle-loop": 213,
+    "run-loop": 213,
+    "turn": 213,
+    "walk-loop": 213
+  },
+  "engine": "4.8-stable (official)",
+  "engine_counts": {
+    "active_clips": 1065,
+    "clips": 2130,
+    "loop_checks": 639,
+    "models": 213,
+    "pose_checks": 7103755,
+    "samples": 147011,
+    "switches": 1278,
+    "weight_checks": 1123698,
+    "wrap_checks": 639
+  },
+  "factions": {
+    "Hearthbound": 53,
+    "Merefolk": 53,
+    "Skeld Watch": 56,
+    "Stormkin": 51
+  },
+  "gaits": {
+    "bearing": 23,
+    "brisk": 20,
+    "buoyant": 16,
+    "careful": 12,
+    "climbing": 9,
+    "measured": 19,
+    "planted": 33,
+    "skimming": 27,
+    "spring": 16,
+    "stalking": 16,
+    "swagger": 10,
+    "trailing": 12
+  },
+  "hand_deformation": 190,
+  "key_samples": 122901,
+  "max_floor_penetration_mm": {
+    "idle-loop": 0.232401,
+    "run-loop": 0.397477,
+    "walk-loop": 0.224488
+  },
+  "midpoint_samples": 121836,
+  "models": 213,
+  "people": {
+    "Bearfolk": 21,
+    "Birdfolk": 21,
+    "Elves": 31,
+    "Foxfolk": 21,
+    "Hornfolk": 40,
+    "Knytlings": 27,
+    "Shadowfolk": 26,
+    "Wingfolk": 26
+  },
+  "responses": {
+    "beckon": 12,
+    "bow": 15,
+    "hand-heart": 24,
+    "nod": 43,
+    "offer": 24,
+    "salute": 21,
+    "startle": 11,
+    "sweep": 22,
+    "tilt": 24,
+    "wave": 17
+  },
+  "scope": "Isolated design GLBs. Geometric checks and headless playback exclude in-world contacts, crowds and LOD handover."
+}
