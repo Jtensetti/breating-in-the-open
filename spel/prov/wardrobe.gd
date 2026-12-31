@@ -1,10 +1,11 @@
 extends Node3D
 ## Every wardrobe character the client can dress somebody in: its mesh, joints,
 ## weights, colours, clips and distant copy. With a window, `sheet=<folder>`
-## also saves pictures of all of them standing, walking, working and sitting.
+## also saves pictures of all of them in every clip, and crossing a slope
+## while they look aside.
 
 const FOLDER := "res://residents/"
-const CLIPS := ["idle", "walk", "craft", "sit"]
+const CLIPS := ["idle", "walk", "craft", "sit", "talk", "turn"]
 var ids := PackedStringArray()
 var index: Array
 var found: Array[PackedStringArray] = []
@@ -50,6 +51,9 @@ func _inspect(i: int) -> void:
 	var tall := Vector2(0.75, 1.65) if m.body == 2 else Vector2(1.0 if m.people == "Knytlings" else 1.35, 2.6)
 	if m.height < tall.x or m.height > tall.y: say.call("stands %.2f m" % m.height)
 	var count := m.bones.get_width() / 3
+	# Thigh, shin and foot twice, neck and head: each is there and leads its own part.
+	for part in 8:
+		if m.joints.size() != 8 or roundi(m.bones.get_pixel(m.joints[part] * 3, m.bones.get_height() - 1).r) != part + 1: say.call("lacks part %d of legs and neck" % part)
 	var tris := []
 	var cloth := []
 	for a: Array in surfaces[i]:
@@ -96,7 +100,7 @@ func _inspect(i: int) -> void:
 				low = minf(low, lowest)
 				# How far the body rises or sinks at any moment.
 				# Some trades hop. Nobody sinks.
-				if clip == "idle" and absf(lowest) > 0.04 or clip in ["walk", "craft"] and (lowest < -0.09 or lowest > (0.6 if clip == "craft" else 0.09)): say.call("%s has its feet at %.2f m" % [clip, lowest]); break
+				if clip in ["idle", "talk"] and absf(lowest) > 0.04 or clip in ["walk", "craft", "turn"] and (lowest < -0.09 or lowest > (0.6 if clip == "craft" else 0.09)): say.call("%s has its feet at %.2f m" % [clip, lowest]); break
 				var stretch := PackedFloat32Array()
 				for e in range(0, edges.size(), 2):
 					stretch.append(pose[edges[e]].distance_to(pose[edges[e + 1]]) / at[edges[e]].distance_to(at[edges[e + 1]]))
@@ -167,12 +171,16 @@ func _sheets(folder: String) -> void:
 			label.position = figure.position + Vector3(0, -0.14, 0.5)
 			add_child(label)
 			labels.append(label)
-		for clip in 4:
+		for shot in CLIPS.size() + 1:
+			var clip: int = shot if shot < CLIPS.size() else ResidentFigure.Clip.WALK
 			for figure in figures:
 				figure.rotation.y = 0.5 if clip != ResidentFigure.Clip.WALK else 1.2
+				if shot == CLIPS.size():
+					figure.material_override.set_shader_parameter("slope", Vector2(0.0, 0.45))
+					figure.material_override.set_shader_parameter("look", Vector2(0.9, -0.2))
 				for k in 8: figure.step(0.09 if k else 0.3, clip, 1.0, true, false)
 			for k in 3: await RenderingServer.frame_post_draw
-			get_viewport().get_texture().get_image().save_jpg("%s/%s_%d.jpg" % [folder, CLIPS[clip], page], 0.86)
+			get_viewport().get_texture().get_image().save_jpg("%s/%s_%d.jpg" % [folder, (CLIPS + ["slope"])[shot], page], 0.86)
 		for n in figures: n.queue_free()
 		for n in labels: n.queue_free()
 	print("SHEETS saved")

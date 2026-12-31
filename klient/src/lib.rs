@@ -538,7 +538,7 @@ impl Varldsvy {
         self.streets_folk.cast(rows.as_slice().iter().map(row));
         self.neighbours.cast(rows.as_slice().iter().map(row));
     }
-    /// The townsfolk in view. See `residents::Streets::step` for the rows.
+    /// The townsfolk in view. See `residents::foot` for the rows.
     #[func] fn residents(&mut self, hour: f32, eye: Vector3, dt: f32, limit: i32, reach: f32) -> PackedFloat32Array {
         let outside = self.rumsmall < 0 && self.s.as_ref().is_none_or(|s| matches!(s.rum, Rum::Varld));
         if !outside { return PackedFloat32Array::new(); }
@@ -549,7 +549,7 @@ impl Varldsvy {
         let mut rows = vec![];
         self.neighbours.step(&world, t, g3(eye), me, dt, limit, reach, &mut rows);
         rows.extend(self.streets_folk.step(&world, t, hour, g3(eye), me, dt, limit - rows.len() / residents::ROW, reach));
-        rows.into_iter().collect()
+        residents::foot(&rows, g3(eye), |x, z| drawn_floor(&world, g3(eye), x, z)).into_iter().collect()
     }
     /// The animals drawn last frame as `[name, position]`, nearest first.
     #[func] fn wildlife_seen(&self, eye: Vector3) -> VarArray {
@@ -952,6 +952,11 @@ impl Varldsvy {
         let d = p.distance_squared(self.min_pos());
         if d > mellan * mellan { 2000 } else if d > nara * nara { 1000 } else { 0 }
     }
+    /// Slope for the feet of a figure in the open. Rooms have level floors.
+    fn slope(&self, p: Vec3, lage: Lage) -> Vec2 {
+        if self.rumsmall >= 0 || lage != Lage::Mark || self.fjarr(p) == 2000 { return Vec2::ZERO; }
+        residents::slope(p, |x, z| drawn_floor(&self.varld, p, x, z))
+    }
     #[allow(clippy::too_many_arguments)]
     fn person(&mut self, id: u64, p: Vec3, yaw: f32, folk: usize, drakt: u16, vapen: u16, pose: f32, fas: f32, gang: f32, fl: f32, lage: Lage, rider: Option<Sort>, appearance: Option<(i32, i32, i32)>, bar: bool, val: Option<(u8, bool)>) {
         let f = farg(FOLKFARG[folk.min(4)]); let slump = (id.wrapping_mul(0x9E3779B97F4A7C15) >> 40) as f32 / 16777216.0;
@@ -970,12 +975,15 @@ impl Varldsvy {
         let pose = if hoof { 11. + pose.fract() } else { pose };
         let egen = [fas + 8. * sjal.clamp(0, 3) as f32, gang, pose, fl % 64. + 64. * hand as f32];
         let (d, dn) = Sak(drakt).utr().map_or((0, 0), |u| (u.0 as u32 + 1, u.2 as u32)); let (v, vn) = Sak(vapen).utr().map_or((0, 0), |u| (u.0 as u32 + 1, u.2 as u32));
+        let slope = self.slope(p, lage);
         let mut q = p;
         if let Some(r) = rider {
             let mode = if hoof { 11. } else if lage == Lage::Glid { 2. } else { 0. };
             let mount = [fas, gang, mode, 0.];
-            if r == Sort::Jattebock { self.grupp(kit::SADEL).lagg(p, yaw, 1., farg, mount); }
-            self.grupp(300 + r as u32).lagg(p, yaw, 1.0, farg, mount);
+            if r == Sort::Jattebock { self.grupp(kit::SADEL).lagg(p, yaw, 1., farg, mount); self.grupp(kit::SADEL).on_slope(slope); }
+            let beast = self.grupp(300 + r as u32);
+            beast.lagg(p, yaw, 1.0, farg, mount);
+            beast.on_slope(slope);
             q += Vec3::Y * (r.def().rid.map_or(1.5, |r| r.sits) - 0.82);
         }
         // Keep the same silhouette across distance bands. The far rig
@@ -986,12 +994,20 @@ impl Varldsvy {
         } else {
             lod + kit::appearance_key(ancestry, outfit)
         };
-        self.grupp(key).lagg(q, yaw, 1.0, farg, egen);
+        // Somebody in the saddle leaves the slope to the mount.
+        let slope = if rider.is_some() { Vec2::ZERO } else { slope };
+        let body = self.grupp(key);
+        body.lagg(q, yaw, 1.0, farg, egen);
+        body.on_slope(slope);
         if let Some((nr, fylld)) = grip {
-            self.grupp(verktyg::nyckel(lod, nr, fylld)).lagg(q, yaw, 1., farg, egen);
+            let tool = self.grupp(verktyg::nyckel(lod, nr, fylld));
+            tool.lagg(q, yaw, 1., farg, egen);
+            tool.on_slope(slope);
         } else if fri && lage != Lage::Sim && hand != 6 && (!tom || v > 0) {
             let k = v * 3 + if lod == 2000 { 2100 } else { 100 + vn };
-            self.grupp(if tom { k + 50 } else { k }).lagg(q, yaw, 1.0, farg, egen);
+            let weapon = self.grupp(if tom { k + 50 } else { k });
+            weapon.lagg(q, yaw, 1.0, farg, egen);
+            weapon.on_slope(slope);
         }
         if lage == Lage::Glid && rider.is_none() { self.grupp(lod + 200).lagg(q, yaw, 1.0, farg, egen); }
         if lage == Lage::Surf { self.grupp(201).lagg(q, yaw, 1.0, farg, [0.0, 0.0, 200.0, 0.0]); }
@@ -1121,7 +1137,7 @@ impl Varldsvy {
                     let lod = if self.fjarr(p) == 2000 { 2000 } else { 0 };
                     self.grupp(lod + key).lagg(p, yaw, langd, [f[0], f[1], f[2], slump], [fas, gang, egen, fl]);
                 }
-                _ => { let f = if let Lag::Folk(f) = g.ser.lag { farg(FOLKFARG[f as usize % 5]) } else { farg(FOLKFARG[4]) }; let v = 0.92 + (id % 17) as f32 * 0.01; let c = if vild { [v, v, v, 0.5] } else { [f[0], f[1], f[2], 0.5] }; let yaw = if matches!(so, Sort::Byggmur | Sort::Byggport | Sort::Byggtorn | Sort::Byggsmedja | Sort::Hjartsten) { -g.r.yaw } else { yaw }; self.grupp(300 + so as u32).lagg(p, yaw, 1.0, c, [fas, gang, egen, fl]); }
+                _ => { let f = if let Lag::Folk(f) = g.ser.lag { farg(FOLKFARG[f as usize % 5]) } else { farg(FOLKFARG[4]) }; let v = 0.92 + (id % 17) as f32 * 0.01; let c = if vild { [v, v, v, 0.5] } else { [f[0], f[1], f[2], 0.5] }; let yaw = if matches!(so, Sort::Byggmur | Sort::Byggport | Sort::Byggtorn | Sort::Byggsmedja | Sort::Hjartsten) { -g.r.yaw } else { yaw }; let slope = self.slope(p, lage); let beast = self.grupp(300 + so as u32); beast.lagg(p, yaw, 1.0, c, [fas, gang, egen, fl]); beast.on_slope(slope); }
             }
             // Det som brinner, fryser och kväver syns i luften omkring
             if p.distance(mitt) < 60.0 { let h = so.def().h; if g.r.flaggor & flagga::BRAND != 0 { self.moln.eld(p + Vec3::Y * h * 0.4, so.def().r * 0.8); } if g.r.flaggor & flagga::BLOT != 0 && self.moln.s.f() < dt * 6.0 { self.moln.small(p + Vec3::Y * h * 0.5, 0x6fcaf0, 1, 1.0, 4.0, 0.07); } if matches!(so.def().lag, Lag::Kvav) && !so.boss() && self.moln.s.f() < dt * 3.0 { self.moln.kvav(p); } if so == Sort::Fro && self.moln.s.f() < dt * 8.0 { self.moln.stoft(p + Vec3::Y, 0xc8fff0, 0.7); } }
@@ -1553,6 +1569,14 @@ fn djupkarta(n: usize) -> Vec<u8> {
         }
     }
     bild
+}
+
+/// The ground as drawn, in the layer that `at` is in.
+fn drawn_floor(world: &Varld, at: Vec3, x: f32, z: f32) -> f32 {
+    match towns::Layer::at(at) {
+        towns::Layer::Drift => o_yta(x, z).unwrap_or(f32::MIN),
+        layer => world.hojd(x, z, layer == towns::Layer::Under),
+    }
 }
 
 // Angular stride frequency, in radians/s. A five km/h walk takes just

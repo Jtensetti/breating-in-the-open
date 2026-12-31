@@ -10,7 +10,9 @@ const REACH := [70.0, 105.0, 150.0]
 ## Characters kept in memory after the last wearer has left.
 const SPARE := 40
 ## Row value for somebody asleep. The others follow ResidentFigure.Clip.
-const LIE := 4
+const LIE := -1
+## Numbers per row. See residents::foot in the client library.
+const ROW := 11
 
 var _files := PackedStringArray()
 var _models := {}      # index: [ResidentModel, Texture2D]
@@ -44,7 +46,7 @@ func step(varld: Node, hour: float, eye: Vector3, delta: float, quality: int) ->
 	_collect()
 	var rows: PackedFloat32Array = varld.residents(hour, eye, delta, LIMIT[quality], REACH[quality])
 	var seen := {}
-	for r in range(0, rows.size(), 9):
+	for r in range(0, rows.size(), ROW):
 		var id := int(rows[r])
 		var at := Vector3(rows[r + 2], rows[r + 3], rows[r + 4])
 		var figure: ResidentFigure = _figures.get(id)
@@ -64,7 +66,7 @@ func step(varld: Node, hour: float, eye: Vector3, delta: float, quality: int) ->
 			figure.transform = Transform3D(Basis(head.cross(Vector3.UP), head, Vector3.UP), at - head * figure.model.height * 0.5 + Vector3.UP * 0.12).scaled_local(figure.build)
 			clip = 0
 		else:
-			figure.transform = Transform3D(Basis(Vector3.UP, rows[r + 5]), at).scaled_local(figure.build)
+			figure.stand(at, rows[r + 5], Vector2(rows[r + 9], rows[r + 10]), eye, delta)
 		figure.step(delta, clip, rows[r + 7], at.distance_to(eye) < CLOSE[quality], false)
 	for id: int in _figures.keys():
 		if not seen.has(id):

@@ -829,3 +829,25 @@ new1  v4_360840842 86 frames · median 22.5 ms · p95 25.7 ms · 43.6 fps
 new2  v4_360840842 88 frames · median 22.2 ms · p95 24.4 ms · 45.1 fps
 old1  v4_360840842 89 frames · median 21.9 ms · p95 25.3 ms · 44.8 fps
 old2  v4_360840842 89 frames · median 21.9 ms · p95 26.1 ms · 45.0 fps
+
+== people in motion, after the change to feet, gaze and gestures
+test residents::tests::feet_read_the_hill_but_not_the_ground_below_a_floor ... ok
+WARDROBE DONE · 213 characters · 0 failures
+CLIENT DONE: 1226 of 1226 checks
+karna 321 passed, 0 failed
+klient 143 passed, 0 failed
+server 208 passed, 0 failed
+
+== frame time in the busiest street, 1280 x 720, quality 1, old and new in turn
+first version:
+new  v3_3003000374 60 frames · median 32.4 ms · p95 34.9 ms · 30.5 fps
+new  v3_3003000374 60 frames · median 32.5 ms · p95 35.2 ms · 30.6 fps
+new  v3_3003000374 61 frames · median 32.3 ms · p95 33.9 ms · 31.0 fps
+new  v3_3003000374 75 frames · median 26.6 ms · p95 27.3 ms · 37.6 fps
+old  v3_3003000374 77 frames · median 25.8 ms · p95 26.2 ms · 38.7 fps
+old  v3_3003000374 77 frames · median 25.8 ms · p95 26.3 ms · 38.6 fps
+old  v3_3003000374 77 frames · median 25.9 ms · p95 26.4 ms · 38.5 fps
+old  v3_3003000374 77 frames · median 25.9 ms · p95 26.5 ms · 38.5 fps
+final version, three runs each:
+new v3_3003000374 median 26.2, 26.0, 26.0 ms
+old v3_3003000374 median 25.6, 25.7, 25.7 ms

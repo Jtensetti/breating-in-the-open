@@ -305,6 +305,10 @@ void vertex() {
 		if (vrid != 0.0) { vridy(p, n, vec3(0.0), vrid); }
 		if (pose > 5.5 && pose < 6.5) { p.y -= 0.22; vridx(p, n, vec3(0.0, 0.62, 0.0), -t * 12.5); }
 		if (pose > 6.5 && pose < 7.5) { vridx(p, n, vec3(0.0), PI * 0.5 - 0.04); p.y += 0.17; }
+		// The placement tilts everything level with the ground, see Grupp::on_slope.
+		// Undo that above the knees and bend them enough for the lower foot.
+		vec2 slope = vec2(MODEL_MATRIX[0].y, MODEL_MATRIX[2].y);
+		p.y -= dot(slope, p.xz) * smoothstep(0.12, 0.8, p.y) + (0.09 * abs(slope.x) + 0.05 * abs(slope.y)) * smoothstep(0.0, 0.5, p.y);
 		if (pose > 9.5) { p.y -= 1.15; }
 		else if (pose > 8.5) { p.y -= 3.1; }
 	} else {

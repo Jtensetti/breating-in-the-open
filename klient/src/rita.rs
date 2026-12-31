@@ -5,7 +5,7 @@ use godot::classes::multi_mesh::TransformFormat;
 use godot::classes::{ArrayMesh, Material, MultiMesh, MultiMeshInstance3D, Node3D};
 use godot::obj::EngineBitfield;
 use godot::prelude::*;
-use karna::Vec3;
+use karna::{Vec2, Vec3};
 
 pub fn v3(p: Vec3) -> Vector3 { Vector3::new(p.x, p.y, p.z) }
 pub fn g3(p: Vector3) -> Vec3 { Vec3::new(p.x, p.y, p.z) }
@@ -114,6 +114,14 @@ impl Grupp {
         Grupp { mm, nod, buf: vec![], tak: 0, bounds: (-LOCAL_BOX, LOCAL_BOX) }
     }
     pub fn lagg(&mut self, p: Vec3, yaw: f32, s: f32, farg: [f32; 4], egen: [f32; 4]) { plats(&mut self.buf, p, yaw, s); self.buf.extend(farg); self.buf.extend(egen); }
+    /// Set the figure last added on sloping ground. Uprights stay upright and
+    /// everything level follows the slope, given as rise per metre east and south.
+    pub fn on_slope(&mut self, slope: Vec2) {
+        let row = self.buf.len() - TAL;
+        for k in [0, 2] {
+            self.buf[row + 4 + k] += slope.x * self.buf[row + k] + slope.y * self.buf[row + 8 + k];
+        }
+    }
     /// Independent vertical scale keeps a strike's height correct over
     /// uneven ground without moving its horizontal boundaries.
     pub fn place_upright(&mut self, p: Vec3, yaw: f32, width: f32, height: f32, colour: [f32; 4], pose: [f32; 4]) {

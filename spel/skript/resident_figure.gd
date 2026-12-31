@@ -3,7 +3,9 @@ extends MeshInstance3D
 ## Shows one ResidentModel and moves it between its clips.
 
 const SHADER := preload("res://skuggor/resident.gdshader")
-enum Clip { IDLE, WALK, CRAFT, SIT }
+## Radians per second of the turn clip, a quarter turn in 1.2 seconds.
+const QUARTER := 1.31
+enum Clip { IDLE, WALK, CRAFT, SIT, TALK, TURN }
 
 var model: ResidentModel
 ## Width, height and depth against the model.
@@ -14,6 +16,15 @@ var _old_clip := Clip.IDLE
 var _old_time := 0.0
 var _blend := 1.0
 var _present := 0.0
+# How the body has moved: place, facing, speed, a slower copy of it and turns per second.
+var _at := Vector3.INF
+var _yaw := 0.0
+var _speed := 0.0
+var _drift := 0.0
+var _spin := 0.0
+var _look := Vector2.ZERO
+var _own := 0.0
+var _slope := Vector2.ZERO
 
 ## `own` is one number from 0 to 1. Each trait reads it at its own stride, so
 ## tall people are not all stout or dressed in red.
@@ -21,9 +32,17 @@ func dress(from: ResidentModel, bones: Texture2D, phase: float, own := -1.0) -> 
 	model = from
 	mesh = model.far
 	_time = phase
+	_own = absf(own)
 	var mat := ShaderMaterial.new()
 	mat.shader = SHADER
 	mat.set_shader_parameter("bones", bones)
+	mat.set_shader_parameter("parts_row", bones.get_height() - 1)
+	var j := model.joints
+	mat.set_shader_parameter("leg_left", Vector3i(j[0], j[1], j[2]))
+	mat.set_shader_parameter("leg_right", Vector3i(j[3], j[4], j[5]))
+	for part: Array in [["throat", j[6]], ["skull", j[7]]]:
+		var rest := model.bones.get_pixel(part[1] * 3 + 1, model.bones.get_height() - 1)
+		mat.set_shader_parameter(part[0], Vector3(rest.r, rest.g, rest.b))
 	if own >= 0.0:
 		var girth := lerpf(0.94, 1.09, fposmod(own * 17.3, 1.0))
 		build = Vector3(girth, lerpf(0.95, 1.05, fposmod(own * 7.7, 1.0)), girth)
@@ -35,12 +54,65 @@ func dress(from: ResidentModel, bones: Texture2D, phase: float, own := -1.0) -> 
 	extra_cull_margin = 1.0
 
 func rows(clip: Clip, time: float) -> Vector3:
-	var span: Vector3 = [model.idle, model.walk, model.craft, model.sit][clip]
+	var span: Vector3 = [model.idle, model.walk, model.craft, model.sit, model.talk, model.turn][clip]
 	var f := fposmod(time / span.z, 1.0) * span.y
 	return Vector3(span.x + floorf(f), span.x + fposmod(floorf(f) + 1.0, span.y), f - floorf(f))
 
+## Put the figure on the ground at `at`. `slope` is the rise per metre east and
+## south. The body leans into a start, back from a stop and into a bend, and the
+## eyes find a traveller who comes close.
+func stand(at: Vector3, yaw: float, slope: Vector2, eye: Vector3, delta: float) -> void:
+	if _at == Vector3.INF or delta <= 0.0:
+		_at = at
+		_yaw = yaw
+		_slope = slope
+	else:
+		var ease := 1.0 - exp(-10.0 * delta)
+		_speed = lerpf(_speed, minf(Vector2(at.x - _at.x, at.z - _at.z).length() / delta, 3.0), ease)
+		_spin = lerpf(_spin, clampf(angle_difference(_yaw, yaw) / delta, -4.0, 4.0), ease)
+		_drift = lerpf(_drift, _speed, 1.0 - exp(-3.0 * delta))
+		_slope = _slope.lerp(slope, ease)
+		_at = at
+		_yaw = yaw
+	var lean := Vector3(clampf((_speed - _drift) * 0.16, -0.09, 0.09), 0.0, clampf(-_spin * _speed * 0.045, -0.08, 0.08))
+	var facing := Basis(Vector3.UP, yaw)
+	transform = Transform3D(facing * Basis.from_euler(lean), at).scaled_local(build)
+	var mat: ShaderMaterial = material_override
+	# Nobody sees the soles or the gaze of the far mesh.
+	if mesh != model.near:
+		if _look != Vector2.ZERO:
+			_look = Vector2.ZERO
+			mat.set_shader_parameter("slope", Vector2.ZERO)
+			mat.set_shader_parameter("look", Vector2.ZERO)
+		return
+	var hill := Vector2(facing.x.x * _slope.x + facing.x.z * _slope.y, facing.z.x * _slope.x + facing.z.z * _slope.y)
+	mat.set_shader_parameter("slope", hill)
+	# Half a hip's width to the side. Ahead, half a stride.
+	mat.set_shader_parameter("sink", -(0.10 * absf(hill.x) + (0.04 + 0.13 * minf(_speed, 1.5)) * absf(hill.y)))
+	mat.set_shader_parameter("look", _gaze(facing.inverse() * (eye - at), delta))
+
+## Turn and nod of the head toward somebody within four metres. Otherwise the
+## gaze wanders, each at their own pace, and settles on the road while walking.
+func _gaze(eye: Vector3, delta: float) -> Vector2:
+	var flat := Vector2(eye.x, eye.z).length()
+	var turn := atan2(eye.x, eye.z)
+	var want := Vector2.ZERO
+	if flat < 4.0 and flat > 0.3 and absf(turn) < 1.9:
+		want = Vector2(clampf(turn, -1.1, 1.1), clampf(atan2(model.height * 0.92 - eye.y, flat), -0.35, 0.35))
+	else:
+		var beat := floorf(_time / (2.2 + 2.6 * _own) + _own * 40.0)
+		want = Vector2(fposmod(sin(beat * 12.9898 + _own * 78.0) * 43758.5, 1.0) - 0.5, fposmod(sin(beat * 39.35 + _own * 11.0) * 24634.6, 1.0) * 0.3 - 0.1)
+		want *= 0.35 if _clip == Clip.WALK or _clip == Clip.CRAFT else 1.2
+	_look = _look.lerp(want, 1.0 - exp(-5.0 * delta))
+	return _look
+
 ## `rate` is the speed of the clip. The walk follows the ground covered.
 func step(delta: float, clip: Clip, rate: float, close: bool, leaving: bool) -> void:
+	# Feet shuffle through a turn on the spot, and keep to the ground covered
+	# while a walk gathers and loses speed.
+	if clip == Clip.IDLE and absf(_spin) > (0.25 if _clip == Clip.TURN else 0.6): clip = Clip.TURN
+	if clip == Clip.TURN: rate = signf(_spin) * clampf(absf(_spin) / QUARTER, 0.5, 2.0)
+	if clip == Clip.WALK and _at != Vector3.INF: rate = clampf(_speed / (model.pace * build.y), 0.3 * rate, 1.4 * rate)
 	if clip != _clip:
 		_old_clip = _clip
 		_old_time = _time

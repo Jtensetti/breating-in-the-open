@@ -1,7 +1,7 @@
 class_name ResidentModel
 extends Resource
 ## One dressed character of the wardrobe, made by tools/residents/bake.gd.
-## The bone matrices of four clips lie as rows in `bones`. The mesh keeps
+## The bone matrices of six clips lie as rows in `bones`. The mesh keeps
 ## its joints and weights in CUSTOM0 and CUSTOM1 for skuggor/resident.gdshader.
 
 @export var id := ""
@@ -18,8 +18,12 @@ extends Resource
 @export var far: ArrayMesh
 ## Rows of RGBA half floats. Three texels hold one joint.
 @export var bones: Image
-## First row, row count and seconds of idle, walk, the figure's own craft and sitting.
+## First row, row count and seconds of idle, walk, the figure's own craft, sitting, a turn on the spot and talk.
 @export var idle := Vector3.ZERO
 @export var walk := Vector3.ZERO
 @export var craft := Vector3.ZERO
 @export var sit := Vector3.ZERO
+@export var turn := Vector3.ZERO
+@export var talk := Vector3.ZERO
+## Joints of thigh, shin and foot on the left and right, then neck and head.
+@export var joints := PackedInt32Array()

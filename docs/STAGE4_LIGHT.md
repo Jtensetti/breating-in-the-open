@@ -49,7 +49,7 @@ These are screenshots from the running client. The review tool stood the great c
 - [make_textures.gd](../tools/paint/make_textures.gd) paints `paint.png` and `clouds.png` from fixed seeds. No outside image is involved. Repaint them with `godot --headless --path spel --script "$PWD/tools/paint/make_textures.gd"`.
 - [critters.rs](../klient/src/critters.rs) places the herds and [fauna.rs](../klient/src/fauna.rs) builds the bodies. [ranges.rs](../klient/src/horizon/ranges.rs) colours the far ridges.
 - [residents.rs](../klient/src/residents.rs) decides who is out and where. [residents.gd](../spel/skript/residents.gd) loads and draws them.
-- [bake.gd](../tools/residents/bake.gd) turns the wardrobe GLB files into the 26 MB in `spel/residents/`. Run it again when the design branch changes a character, then once with `index`.
+- [bake.gd](../tools/residents/bake.gd) turns the wardrobe GLB files into the 36 MB in `spel/residents/`. Run it again when the design branch changes a character, then once with `index`.
 - [reach.rs](../server/src/innehall/reach.rs) places outer mobs, mounts and great creatures.
 - `max_lights_per_object` rises from 8 to 12 to leave room for the window lights.
 

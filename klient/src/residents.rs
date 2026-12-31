@@ -4,7 +4,7 @@
 //! as residents: those live in `neighbours.rs`.
 use crate::critters::{Rng, climate, floor, water};
 use karna::varld::{LOCAL_HALF, Varld, towns};
-use karna::{Vec3, vec2, vec3};
+use karna::{Vec2, Vec3, vec2, vec3};
 use std::collections::HashMap;
 use std::f32::consts::{PI, TAU};
 use std::sync::OnceLock;
@@ -79,6 +79,8 @@ pub struct Streets {
 
 /// Numbers per row handed to spel/skript/residents.gd.
 pub const ROW: usize = 9;
+/// The same row with the rise of the ground per metre east and south.
+pub const FOOTED: usize = 11;
 pub const IDLE: f32 = 0.;
 pub const WALK: f32 = 1.;
 pub const CRAFT: f32 = 2.;
@@ -111,6 +113,31 @@ impl Stance {
         self.0 = Some((pos, yaw));
         (pos, yaw, clip)
     }
+}
+
+/// Rise of the ground per metre east and south under somebody at `p`. It fades
+/// to level where they stand on anything else, such as a floor, deck or bed.
+pub fn slope(p: Vec3, height: impl Fn(f32, f32) -> f32) -> Vec2 {
+    const HALF: f32 = 0.2;
+    let on = 1. - ((height(p.x, p.z) - p.y).abs() - 0.05) / 0.2;
+    if on <= 0. {
+        return Vec2::ZERO;
+    }
+    let rise = vec2(height(p.x + HALF, p.z) - height(p.x - HALF, p.z), height(p.x, p.z + HALF) - height(p.x, p.z - HALF));
+    (rise / (2. * HALF)).clamp(Vec2::splat(-0.6), Vec2::splat(0.6)) * on.min(1.)
+}
+
+/// Rows as the client draws them, with the slope under everybody close enough
+/// to show their feet.
+pub fn foot(rows: &[f32], eye: Vec3, height: impl Fn(f32, f32) -> f32) -> Vec<f32> {
+    let mut out = Vec::with_capacity(rows.len() / ROW * FOOTED);
+    for r in rows.chunks_exact(ROW) {
+        let p = vec3(r[2], r[3], r[4]);
+        let s = if p.distance(eye) < 32. { slope(p, &height) } else { Vec2::ZERO };
+        out.extend(r);
+        out.extend([s.x, s.y]);
+    }
+    out
 }
 
 impl Person {
@@ -385,6 +412,18 @@ mod tests {
         let count = |hour| people.iter().filter(|p| p.awake(hour)).count();
         assert!(count(0.5) > 4 * count(0.02).max(1), "{} {}", count(0.5), count(0.02));
         assert!(count(0.02) > 0);
+    }
+
+    #[test]
+    fn feet_read_the_hill_but_not_the_ground_below_a_floor() {
+        let hill = |x: f32, z: f32| 0.3 * x - 0.1 * z;
+        let row = |x: f32, y: f32| [7., 0., x, y, 0., 0., IDLE, 1., 0.5];
+        let rows = [row(2., 0.6), row(3., 2.4), row(60., 18.)].concat();
+        let out = foot(&rows, Vec3::ZERO, hill);
+        let slopes: Vec<_> = out.chunks_exact(FOOTED).map(|r| (r[ROW], r[ROW + 1])).collect();
+        assert!((slopes[0].0 - 0.3).abs() < 0.01 && (slopes[0].1 + 0.1).abs() < 0.01, "{slopes:?}");
+        assert_eq!(slopes[1..], [(0., 0.); 2], "a floor above the ground, then somebody far away");
+        assert_eq!(out[..ROW], rows[..ROW]);
     }
 
     #[test]

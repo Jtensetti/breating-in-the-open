@@ -11,10 +11,13 @@ extends SceneTree
 ## matrices, so a crowd needs neither skeletons nor animation players.
 
 const REGIONS := ["Kharoven", "Merrowen", "Skeld", "Tavara"]
-const ROWS := {"idle-loop": 16, "walk-loop": 16, "craft": 24, "sit": 16}
+const ROWS := {"idle-loop": 16, "walk-loop": 16, "craft": 24, "sit": 16, "turn": 16, "talk": 32}
 # In the order of karna::varld::towns::people.
 const RACES := ["Elves", "Knytlings", "Wingfolk", "Shadowfolk", "Hornfolk", "Birdfolk", "Foxfolk", "Bearfolk"]
 const BODIES := ["Woman", "Man", "Child"]
+## Parts the shader moves on its own. Every character has these joints, and all
+## that hangs from one follows it. The order is that of resident.gdshader.
+const PARTS := ["thigh.L", "shin.L", "foot.L", "thigh.R", "shin.R", "foot.R", "neck", "head"]
 ## Height of the hip joint above the floor for somebody on a bench.
 const SEAT := 0.56
 const FLAGS := Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES \
@@ -167,10 +170,11 @@ func _clips(model: ResidentModel, scene: Node, skeleton: Skeleton3D, skin: Skin)
 	var width := skin.get_bind_count() * 3
 	var rows := 0
 	for n: int in ROWS.values(): rows += n
-	model.bones = Image.create_empty(width, rows, false, Image.FORMAT_RGBAH)
+	model.bones = Image.create_empty(width, rows + 1, false, Image.FORMAT_RGBAH)
+	_parts(model, skeleton, skin, rows)
 	var row := 0
 	for clip: String in ROWS:
-		var name := craft if clip == "craft" else "idle-loop" if clip == "sit" else clip
+		var name := craft if clip == "craft" else "idle-loop" if clip in ["sit", "talk"] else clip
 		var n: int = ROWS[clip]
 		var length := player.get_animation(name).length
 		player.play(name)
@@ -179,12 +183,16 @@ func _clips(model: ResidentModel, scene: Node, skeleton: Skeleton3D, skin: Skin)
 		for f in n:
 			# A loop's last row leads back to its first.
 			player.seek(length * f / n, true)
+			if clip == "talk": _talking(skeleton, TAU * f / n)
+			# The game turns the body. Keep the steps of the clip, not its quarter turn.
+			var ahead := skeleton.get_bone_global_pose(skeleton.find_bone("hips")).basis.z
+			var facing := Basis(Vector3.UP, -atan2(ahead.x, ahead.z)) if clip == "turn" else Basis.IDENTITY
 			for j in skin.get_bind_count():
 				var bone := skin.get_bind_bone(j)
 				if bone < 0: bone = skeleton.find_bone(skin.get_bind_name(j))
 				var pose := skeleton.get_bone_global_pose(bone)
 				if clip == "sit": pose = _seated(skeleton, bone) * pose
-				var m := skeleton.global_transform * pose * skin.get_bind_pose(j)
+				var m := Transform3D(facing) * skeleton.global_transform * pose * skin.get_bind_pose(j)
 				for k in 3:
 					model.bones.set_pixel(j * 3 + k, row, Color(m.basis.x[k], m.basis.y[k], m.basis.z[k], m.origin[k]))
 			var foot := skeleton.find_bone("foot.L")
@@ -203,6 +211,40 @@ func _clips(model: ResidentModel, scene: Node, skeleton: Skeleton3D, skin: Skin)
 				model.pace = clampf(2.0 * (high - low) / length, 0.25, 1.9)
 			"craft": model.craft = span
 			"sit": model.sit = span
+			"turn": model.turn = span
+			"talk": model.talk = Vector3(span.x, span.y, 4.6)
+
+## The last row tells the part of each joint, counted from one, and where the
+## part's own joint rests.
+func _parts(model: ResidentModel, skeleton: Skeleton3D, skin: Skin, row: int) -> void:
+	model.joints.resize(PARTS.size())
+	for j in skin.get_bind_count():
+		var bone := skin.get_bind_bone(j)
+		if bone < 0: bone = skeleton.find_bone(skin.get_bind_name(j))
+		var own := PARTS.find(skeleton.get_bone_name(bone))
+		if own >= 0: model.joints[own] = j
+		var rest := skin.get_bind_pose(j).affine_inverse().origin
+		while bone >= 0 and PARTS.find(skeleton.get_bone_name(bone)) < 0: bone = skeleton.get_bone_parent(bone)
+		var part := PARTS.find(skeleton.get_bone_name(bone)) if bone >= 0 else -1
+		model.bones.set_pixel(j * 3, row, Color(part + 1, 0.0, 0.0, 0.0))
+		model.bones.set_pixel(j * 3 + 1, row, Color(rest.x, rest.y, rest.z, 0.0))
+
+## Somebody making a point. The right hand beats time and the left joins in.
+func _talking(skeleton: Skeleton3D, at: float) -> void:
+	var left := maxf(0.0, sin(at - 1.9))
+	for bend: Array in [
+		["chest", Vector3.UP, 0.07 * sin(at)],
+		["head", Vector3.RIGHT, 0.07 * sin(at * 3.0)],
+		["upper_arm.R", Vector3.RIGHT, -0.30 - 0.10 * sin(at)],
+		["forearm.R", Vector3.RIGHT, -1.05 - 0.28 * sin(at * 3.0 + 0.6)],
+		["hand.R", Vector3.RIGHT, 0.25 * sin(at * 3.0)],
+		["upper_arm.L", Vector3.RIGHT, -0.22 * left],
+		["forearm.L", Vector3.RIGHT, -0.95 * left - 0.16 * left * sin(at * 4.0)],
+	]:
+		var bone := skeleton.find_bone(bend[0])
+		var pose := skeleton.get_bone_global_pose(bone)
+		pose.basis = Basis(bend[1], bend[2]) * pose.basis
+		skeleton.set_bone_global_pose(bone, pose)
 
 ## The idle clip with both knees bent and the hips on a bench. Skirts and
 ## aprons fold over the thighs.

@@ -11,7 +11,10 @@ use std::collections::HashMap;
 use std::sync::mpsc::{Receiver, Sender, channel};
 
 const SIT: f32 = 3.;
-const LIE: f32 = 4.;
+const TALK: f32 = 4.;
+const LIE: f32 = -1.;
+/// Seconds of answer to a greeting.
+const ANSWER: f64 = 4.6;
 /// The farthest view, with room for a step before the register answers.
 /// A home counts from there plus however far its people stray.
 const NEAR: f32 = 150.;
@@ -29,6 +32,8 @@ struct Shown {
     /// When this person can next be in view.
     due: f64,
     stance: Stance,
+    /// When the traveller last spoke with them.
+    greeted: f64,
 }
 #[derive(Default)]
 pub struct Neighbours {
@@ -143,7 +148,7 @@ impl Neighbours {
             }
             self.serial = (self.serial + 1) % SERIAL;
             let serial = SERIAL + self.serial;
-            self.lives.entry(life.person.id()).or_insert(Shown { life, serial, model, due: 0., stance: Stance::default() });
+            self.lives.entry(life.person.id()).or_insert(Shown { life, serial, model, due: 0., stance: Stance::default(), greeted: f64::MIN });
         }
 
         self.close = None;
@@ -197,11 +202,14 @@ impl Neighbours {
                 Doing::Work | Doing::Cook => CRAFT,
                 // A game has its pauses.
                 Doing::Play if (t * 0.11 + s.serial as f64 * 0.37).fract() < 0.6 => CRAFT,
+                // Speak a while, then listen. Some are better at one of them.
+                Doing::Talk if (t * 0.11 + s.serial as f64 * 0.37).fract() < 0.35 + 0.3 * s.life.person.own() as f64 => TALK,
                 _ => IDLE,
             };
             let face = now.at.facing.x.atan2(now.at.facing.y);
             let yielding = me.filter(|_| clip != LIE && clip != SIT);
             let (pos, yaw, clip) = s.stance.ease(goal, face, clip, yielding, dt);
+            let clip = if clip == IDLE && (0. ..ANSWER).contains(&(t - s.greeted)) { TALK } else { clip };
             let rate = if clip == WALK { s.life.person.speed() / self.pace[s.model] } else { 1. };
             out.extend([s.serial as f32, s.model as f32, pos.x, pos.y, pos.z, yaw, clip, rate, s.life.person.own()]);
         }
@@ -212,7 +220,11 @@ impl Neighbours {
         self.close.and_then(|id| self.lives.get(&id)).map(|s| &s.life)
     }
     pub fn greet(&mut self, t: f64) -> VarDictionary {
-        self.close.map_or(VarDictionary::new(), |id| self.about(id, t))
+        let Some(id) = self.close else { return VarDictionary::new() };
+        if let Some(s) = self.lives.get_mut(&id) {
+            s.greeted = t;
+        }
+        self.about(id, t)
     }
     /// One resident by their lasting id, while their home is in the register.
     pub fn about(&mut self, id: u64, t: f64) -> VarDictionary {
