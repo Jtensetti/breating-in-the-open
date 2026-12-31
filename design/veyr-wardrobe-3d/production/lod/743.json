@@ -1,0 +1,32 @@
+{
+  "id": "743",
+  "close_sha256": "8d8d224cee84feb977c282cd54049ef848b0e8feaafedef65793a0623b9886ca",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "8657852c65533e1138360d2cd094418f1a92287df37d7fc3dae0fce5c4b15f24",
+      "triangles": 4973,
+      "bytes": 709516
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "ed33982219a23676a2acf2cbbd1578c22c67010209ebd20008f500f3aadbc4d8",
+      "triangles": 897,
+      "bytes": 345736
+    }
+  },
+  "validation": "lod/evidence/743-validation.json",
+  "silhouette": "lod/evidence/743-silhouettes.json",
+  "render": "lod/evidence/743-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/743-motion.json",
+  "switch_measurements": "lod/evidence/743-switch.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone individually fitted Merefolk Foxfolk child wet gangway distance cuts. Individually moving ears, perforated hood, asymmetric mantle, closed fitted far body shells and widened rear tail port. Ear/hood and brush/coat contact eliminated in both tiers at all 227 integer frames per tier; inherited 8 turn boot/boot frames at mid (65 max intersecting triangle pairs vs 131 on close) remain. No new sampled contact frames compared with close. 29 silhouettes, seven visually reviewed rows, 645 exact channels, 43 joints, Blender 5.3.1 and Godot 4.8 five clips and sixteen switches. Live/weather, continuous contact, close-art and hardware-rendering tests are not part of this acceptance.",
+  "evidence_sha256": {
+    "lod/evidence/743-validation.json": "8845b8386b2bff594c5413abfb2fed47fae58df9df000e79ba35462eafcdf530",
+    "lod/evidence/743-silhouettes.json": "2b5c758d389d2067b9fc67ec519daa977c306917c7d3824b6f626ea05d3331c4",
+    "lod/evidence/743-silhouettes.jpg": "de5d106fd9416f88bf6c436db8f99cae4143a21142924604c5a91a3740d4c3c3",
+    "lod/evidence/743-motion.json": "06b3d4c99b217dfa199da733b3e5e52b41892551d20030d3deeeffef72504245",
+    "lod/evidence/743-switch.json": "c8bc52a477dfdf3ed69243248fe524dc2f91435e6e9e5d1bd331cbd3974fdd10"
+  }
+}

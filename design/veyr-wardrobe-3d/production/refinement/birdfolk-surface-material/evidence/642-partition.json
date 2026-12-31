@@ -1,0 +1,98 @@
+{
+  "id": "642",
+  "source_sha256": "a401767546c77e23d59194660554ffe18766d68e1562b7771e6559aa1320e379",
+  "candidate_sha256": "330f79df33ea4f0cd94752da55c3d49bbe75a59898f8d2ff8ed2e2e5a54dedf6",
+  "sections": {
+    "Joined chest and wing roots": {
+      "triangle_dyes": {
+        "e0c7a6": 556,
+        "bf7952": 64,
+        "deccc1": 860
+      },
+      "source_triangles": 1480,
+      "source_vertices": 1089,
+      "groups": [
+        {
+          "name": "vest or coat textile",
+          "family": "silk",
+          "dyes": [
+            "e0c7a6"
+          ],
+          "triangles": 556,
+          "vertices": 402
+        },
+        {
+          "name": "armhole transition binding",
+          "family": "silk",
+          "dyes": [
+            "bf7952"
+          ],
+          "triangles": 64,
+          "vertices": 88
+        },
+        {
+          "name": "wing root plumage",
+          "family": "feather",
+          "dyes": [
+            "deccc1"
+          ],
+          "triangles": 860,
+          "vertices": 599
+        }
+      ],
+      "compact_vertices": 1089,
+      "exact_corner_attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ]
+    },
+    "Joined legs and scaled ankles": {
+      "triangle_dyes": {
+        "ccab87": 918,
+        "8d654c": 476,
+        "bf9166": 448
+      },
+      "source_triangles": 1842,
+      "source_vertices": 1845,
+      "groups": [
+        {
+          "name": "trouser textile",
+          "family": "linen",
+          "dyes": [
+            "ccab87"
+          ],
+          "triangles": 918,
+          "vertices": 687
+        },
+        {
+          "name": "scaled tarsus",
+          "family": "scale",
+          "dyes": [
+            "8d654c",
+            "bf9166"
+          ],
+          "triangles": 924,
+          "vertices": 1158
+        }
+      ],
+      "compact_vertices": 1845,
+      "exact_corner_attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ]
+    }
+  },
+  "exact_triangle_partition": true,
+  "other_fields_unchanged": true,
+  "unchanged_original_bin_bytes": 1253780,
+  "animation_and_skin_data_unchanged": true,
+  "source_provenance": "bird_first.body/lower for women (from bird_women.body), bird_original_men.anatomy for men (from bird_men.body/lower): torso dye, first wing root ring (edge), remaining 13 rings and cap plumage, pants dye and paired alternating scale dyes. Material profiles are visual/mechanical proxies, not measured fibre composition."
+}
