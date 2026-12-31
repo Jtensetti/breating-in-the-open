@@ -47,3 +47,18 @@ Keep the window focused and at its starting resolution. Each row at 10, 40 and 1
 After 60 warm-up frames, the benchmark collects 300 frame intervals using a monotonic clock. It records median, nearest-rank p95 and maximum, engine process time, viewport CPU and GPU render times where reported, visible draw calls and primitives, shadow draws and memory monitors. Missing counters appear as null. Partial timing streams include their sample counts. The report records hardware, renderer, driver, resolution, scale, MSAA, actual VSync mode, model hashes, active surfaces and placements. The viewer requests disabled VSync. A driver or compositor can still limit presentation. Shared memory counters include engine resources and all resident cuts.
 
 The benchmark requires a rendered window. The headless smoke check only exercises scene setup, camera and playback. The mixed crowd measures shared frame cost. Per-character GPU time and full-game performance need separate measurements.
+
+## Full wardrobe crowd runs
+
+Run the [batch runner](../src/batch_motion_lod.py) from the wardrobe directory. Python 3 launches [Godot 4.8](../src/batch_motion_lod.gd) with the same camera, stage and measurement routine as the single crowd. Each command needs a fresh output folder.
+
+```sh
+python3 src/batch_motion_lod.py --smoke /tmp/veyr-placements
+python3 src/batch_motion_lod.py /tmp/veyr-device
+```
+
+Add `--godot /path/to/godot` to select the executable. The first command checks the cast, camera, playback and visible tier without collecting timings. The second runs 27 rendered windows in succession. Keep them focused and at 1280 × 720. Each window uses 60 warm-up frames and 300 measurement frames. Every report describes a whole crowd. The coverage index links each ID and distance to the associated reports.
+
+Nine casts of 24 include all eight peoples. Three guest slots repeat an actor from another cast. Within each cast every character rotates through 10, 40 and 120 m. Together the 648 placements cover 639 distinct actor and distance combinations.
+
+The [headless scene report](evidence/batch-smoke.json) covers all 27 casts. Rendered device measurements are still pending.

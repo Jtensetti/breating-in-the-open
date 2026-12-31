@@ -1,0 +1,124 @@
+{
+ "challenge_guarded": {
+  "actors": 78,
+  "authored": 35660,
+  "driven": 35416,
+  "introduced": 426,
+  "paired_checks": 463300,
+  "removed": 670,
+  "samples": 7800,
+  "with_new_contacts": 64
+ },
+ "challenge_regressions": [
+  "623"
+ ],
+ "challenge_unguarded": {
+  "actors": 78,
+  "authored": 35660,
+  "driven": 36742,
+  "introduced": 1875,
+  "paired_checks": 463300,
+  "removed": 793,
+  "samples": 7800,
+  "with_new_contacts": 76
+ },
+ "crosswind_guarded": {
+  "actors": 78,
+  "authored": 35660,
+  "driven": 35605,
+  "introduced": 118,
+  "paired_checks": 463300,
+  "removed": 173,
+  "samples": 7800,
+  "with_new_contacts": 27
+ },
+ "crosswind_regressions": [],
+ "crosswind_unguarded": {
+  "actors": 78,
+  "authored": 35660,
+  "driven": 35775,
+  "introduced": 302,
+  "paired_checks": 463300,
+  "removed": 187,
+  "samples": 7800,
+  "with_new_contacts": 39
+ },
+ "first_for_review": [
+  "513",
+  "V412",
+  "V305",
+  "541",
+  "V119",
+  "V120",
+  "133",
+  "232",
+  "V404",
+  "V221",
+  "622",
+  "V310"
+ ],
+ "fit_guarded": {
+  "actors": 78,
+  "authored": 35660,
+  "driven": 35286,
+  "introduced": 335,
+  "paired_checks": 463300,
+  "removed": 709,
+  "samples": 7800,
+  "with_new_contacts": 56
+ },
+ "fit_regressions": [],
+ "fit_unguarded": {
+  "actors": 78,
+  "authored": 35660,
+  "driven": 36740,
+  "introduced": 1981,
+  "paired_checks": 463300,
+  "removed": 901,
+  "samples": 7800,
+  "with_new_contacts": 78
+ },
+ "no_new_contacts_all_three": [
+  "123",
+  "221",
+  "413",
+  "931",
+  "V209",
+  "V220",
+  "V312",
+  "V314",
+  "V320",
+  "V413",
+  "V420"
+ ],
+ "no_new_contacts_both_traces": [
+  "123",
+  "221",
+  "413",
+  "931",
+  "V209",
+  "V220",
+  "V312",
+  "V314",
+  "V320",
+  "V413",
+  "V420"
+ ],
+ "roster": {
+  "actors": 213,
+  "authored": 70494,
+  "driven": 71494,
+  "introduced": 1981,
+  "paired_checks": 1080400,
+  "removed": 981,
+  "samples": 21300,
+  "with_new_contacts": 78
+ },
+ "runtime": {
+  "blocked": 7513,
+  "checked": 3607367,
+  "frames": 93444,
+  "pairs": 535,
+  "rejected": 7513
+ }
+}
