@@ -1582,3 +1582,132 @@ WARDROBE DONE · 213 characters · 0 failures
 test result: ok. 309 passed; 0 failed; 30 ignored; 0 measured; 0 filtered out; finished in 11.77s
 test result: ok. 147 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.82s
 test result: ok. 209 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 25.23s
+
+== karna, klient, server and the repetition survey with furnished rooms
+test result: ok. 310 passed; 0 failed; 30 ignored; 0 measured; 0 filtered out; finished in 6.95s
+test result: ok. 148 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.22s
+test result: ok. 209 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 11.36s
+test adress::tests::delad_kant_ar_lika_fran_bada_hall ... ok
+test adress::tests::delsteg_forsvinner_inte ... ok
+test adress::tests::fyra_kanter_delar_horn_men_diagonaler_och_lager_delar_ingen_kant ... ok
+test adress::tests::granser_avvisas ... ok
+test adress::tests::inlasning_avvisar_ogiltig_adress ... ok
+test adress::tests::lokala_flyttal_behaller_millimetern ... ok
+test adress::tests::rutornas_index_och_nycklar ... ok
+test adress::tests::tabellen_i_t01 ... ok
+test expanse::three_floors_at_one_distant_address_survive_a_real_walk_and_restart ... ok
+test halls::tests::dressing_never_stands_in_the_way ... ok
+test horisont::tests::sista_adressen_bevarar_senaste_underlag ... ok
+test innehall::reach::tests::wild_cells_are_stable_unique_and_leave_towns_in_peace ... ok
+test modeller::hometowns::tests::four_squares_face_the_fire_and_stay_under_the_vertex_budget ... ok
+test modeller::towns::dress::hangings_stay_on_the_wall_and_out_of_the_way ... ok
+test modeller::towns::outlying::fittings_stay_out_of_openings ... ok
+test modeller::towns::tests::streets_have_open_thresholds_and_stable_silhouettes ... ok
+test residents::tests::townsfolk_keep_out_of_walls_and_water ... ok
+test terrang::distant_tiles_and_collision_share_the_same_world_addresses ... ok
+test varld::ecology::coppice::tests::a_cut_has_one_address_across_the_rim_and_all_three_layers ... ok
+test varld::expanse::tests::addresses_match_on_the_render_grid_and_saved_floors ... ok
+test varld::soil::tests::the_same_address_samples_separate_rock_and_soil_on_each_level ... ok
+test varld::towns::architecture::households::leases_have_distinct_approaches_at_both_ends_of_the_size_range ... ok
+test varld::towns::architecture::tests::enter_each_trade_and_walk_the_upper_floors_both_ways ... ok
+test varld::towns::architecture::tests::every_new_room_has_measured_approaches_and_a_unique_address ... ok
+test varld::towns::architecture::tests::fixtures_have_their_own_space ... ok
+test varld::towns::architecture::tests::the_rear_yards_are_dry_and_level_with_no_drop_or_neighbour_in_the_way ... ok
+test varld::towns::architecture::tests::the_silhouette_has_a_matching_solid_at_every_crown_and_pane ... ok
+test varld::towns::architecture::tests::the_survey_matches_the_cut_list ... ok
+test varld::towns::architecture::tests::tower_decks_allow_an_uninterrupted_glider_approach ... ok
+test varld::towns::architecture::tests::walk_each_new_kind_of_home_and_trade ... ok
+test varld::towns::errands::the_two_market_spurs_share_a_short_walk ... ok
+test varld::towns::fields::tests::dry_beds_leave_the_barn_doors_and_original_sled_paths_open ... ok
+test varld::towns::infill::old_passages_still_clear_the_cart_and_meet_both_walls ... ok
+test varld::towns::people::tests::a_day_has_no_gaps ... ok
+test varld::towns::people::tests::a_family_can_be_told_apart ... ok
+test varld::towns::people::tests::a_free_day_can_be_spent_in_the_older_town ... ok
+test varld::towns::people::tests::every_bed_is_somebody ... ok
+test varld::towns::people::tests::every_trade_has_its_own_bench ... ok
+test varld::towns::places::survey::quarters::continuous_party_walls_and_facing_doors ... ok
+test varld::towns::places::survey::quarters::walk_the_shopping_streets_and_their_approaches ... ok
+test varld::towns::places::tests::every_foundation_and_stair_meets_the_collision_surface ... ok
+test varld::towns::places::tests::survey_book_has_unique_plots_and_open_frontages ... ok
+test varld::towns::places::tests::the_four_main_streets_and_eight_haul_stops_take_a_bellowram_both_ways ... ok
+test varld::towns::repetition::neighbours_differ_and_streets_leave_the_grid ... ok
+test varld::towns::spans::tests::through_both_staircases_and_along_the_lane_below ... ok
+test varld::underfold::tests::regional_lifts_share_addresses_and_keep_old_ids ... ok
+test varld::ytter::cairnfall::cairnfall_addresses_cover_workrooms_and_do_not_shadow_existing_landings ... ok
+REPETITION 40162 houses, 4322 shells, 383 beside a twin, 1 beside two, grid median 18% worst 67%, over the limit []
+A Cinder Adrift          Drift houses     3 twins    0 triplets   0 shells     3 grid  74% lanes 11
+Apple Pip                Drift houses     8 twins    0 triplets   0 shells     8 grid  27% lanes 24
+Bent Yoke                Under houses     4 twins    0 triplets   0 shells     4 grid 100% lanes 22
+Broken Strings           Under houses     4 twins    0 triplets   0 shells     4 grid  60% lanes 69
+Candlewick Reach         Reach houses   219 twins    6 triplets   0 shells   170 grid  20% lanes 1514
+Coal Petrel Rock         Reach houses     4 twins    0 triplets   0 shells     4 grid  69% lanes 54
+Coalwing                 Drift houses     3 twins    0 triplets   0 shells     3 grid 100% lanes 9
+Copper Basin             Reach houses   145 twins    4 triplets   0 shells   125 grid  25% lanes 875
+Flue Country             Reach houses  1802 twins   16 triplets   0 shells   453 grid  12% lanes 3928
+Harp Spine               Reach houses    27 twins    0 triplets   0 shells    26 grid  41% lanes 227
+Larkwood                 Reach houses    23 twins    2 triplets   0 shells    20 grid  37% lanes 219
+Larkwood's Roots         Under houses    10 twins    2 triplets   1 shells     7 grid  67% lanes 91
+Last Light               Drift houses     4 twins    2 triplets   0 shells     3 grid  75% lanes 11
+Ovenbird Harbour         Reach houses   251 twins    8 triplets   0 shells   201 grid  23% lanes 1774
+Ovenbird Roost           Drift houses     5 twins    0 triplets   0 shells     5 grid  38% lanes 19
+Pelican's Table          Reach houses   300 twins    6 triplets   0 shells   222 grid  24% lanes 2025
+Powder Scales            Under houses     4 twins    0 triplets   0 shells     4 grid 100% lanes 24
+Saltglass                Drift houses     6 twins    0 triplets   0 shells     6 grid  38% lanes 16
+Sky Larch                Drift houses    11 twins    0 triplets   0 shells    10 grid  30% lanes 32
+Sootveil                 Reach houses     6 twins    2 triplets   0 shells     5 grid  62% lanes 66
+Splice Yard              Under houses     5 twins    0 triplets   0 shells     5 grid 100% lanes 21
+Summer Steps             Under houses     4 twins    2 triplets   0 shells     3 grid  66% lanes 59
+Sunseed Ward             Reach houses  5200 twins   42 triplets   0 shells   871 grid  12% lanes 9065
+The Ash Crown            Drift houses     4 twins    0 triplets   0 shells     4 grid  72% lanes 18
+The Bellows              Drift houses     7 twins    0 triplets   0 shells     7 grid  50% lanes 25
+The Black Curtain        Under houses     3 twins    0 triplets   0 shells     3 grid  50% lanes 54
+The Calipers             Reach houses  3802 twins   32 triplets   0 shells   788 grid  12% lanes 6050
+The Cinder Hooks         Reach houses     5 twins    0 triplets   0 shells     5 grid  49% lanes 98
+The Clinker Ring         Under houses     4 twins    0 triplets   0 shells     4 grid  60% lanes 57
+The Cold Anvil           Reach houses     5 twins    0 triplets   0 shells     5 grid  64% lanes 99
+The Cold Kiln            Under houses     6 twins    0 triplets   0 shells     6 grid  64% lanes 74
+The Diver's Perch        Drift houses     9 twins    0 triplets   0 shells     8 grid  38% lanes 28
+The Drying Hills         Reach houses  4402 twins   45 triplets   0 shells   805 grid  12% lanes 7277
+The Ember Bowl           Reach houses     6 twins    0 triplets   0 shells     6 grid  41% lanes 94
+The Graftlands           Reach houses  2702 twins   28 triplets   0 shells   672 grid  12% lanes 5646
+The Hammer Scar          Under houses     6 twins    0 triplets   0 shells     6 grid  69% lanes 75
+The Hooked Rift          Under houses     3 twins    0 triplets   0 shells     3 grid  60% lanes 66
+The Inverted Cup         Under houses     4 twins    0 triplets   0 shells     4 grid  52% lanes 67
+The Joined Keels         Under houses     9 twins    0 triplets   0 shells     9 grid  62% lanes 75
+The Keel in the Clouds   Drift houses     9 twins    0 triplets   0 shells     9 grid  51% lanes 25
+The Lamplighter          Drift houses     3 twins    0 triplets   0 shells     3 grid  69% lanes 9
+The Lantern Pool         Under houses     7 twins    0 triplets   0 shells     7 grid 100% lanes 61
+The Lantern Reef         Reach houses     4 twins    0 triplets   0 shells     4 grid  64% lanes 57
+The Last Firebreak       Under houses     3 twins    0 triplets   0 shells     3 grid 100% lanes 16
+The Last Orchard         Reach houses    13 twins    0 triplets   0 shells    13 grid  24% lanes 174
+The Last Switchback      Reach houses    44 twins    0 triplets   0 shells    36 grid  18% lanes 205
+The Leeward Sail         Reach houses     9 twins    2 triplets   0 shells     8 grid  70% lanes 75
+The Pith                 Under houses     9 twins    0 triplets   0 shells     9 grid  52% lanes 94
+The Ropewalks            Reach houses  4901 twins   39 triplets   0 shells   612 grid  12% lanes 7856
+The Salt Knife           Under houses     7 twins    0 triplets   0 shells     7 grid  72% lanes 64
+The Salt Ledge           Reach houses    29 twins    0 triplets   0 shells    28 grid  35% lanes 167
+The Sedge Parishes       Reach houses  2601 twins   18 triplets   0 shells   650 grid  12% lanes 4737
+The Shipbreakers         Reach houses  4705 twins   34 triplets   0 shells   853 grid  12% lanes 7740
+The Sickle               Drift houses     4 twins    0 triplets   0 shells     4 grid  83% lanes 18
+The Singing Floes        Reach houses     6 twins    0 triplets   0 shells     6 grid  49% lanes 45
+The Snuffed Wick         Under houses     9 twins    0 triplets   0 shells     9 grid  57% lanes 71
+The Sounding Board       Drift houses     5 twins    0 triplets   0 shells     5 grid  83% lanes 18
+The Spare Runner         Under houses     4 twins    0 triplets   0 shells     4 grid 100% lanes 21
+The Spinnaker            Drift houses     7 twins    0 triplets   0 shells     6 grid  64% lanes 24
+The Split Quay           Reach houses   276 twins   13 triplets   0 shells   204 grid  27% lanes 2004
+The Split Splint         Under houses     4 twins    0 triplets   0 shells     4 grid 100% lanes 20
+The Sunken Crown         Reach houses     9 twins    0 triplets   0 shells     9 grid  37% lanes 101
+The Tarnished Cup        Drift houses     5 twins    0 triplets   0 shells     5 grid  59% lanes 22
+The Three Prongs         Under houses     3 twins    0 triplets   0 shells     3 grid  63% lanes 59
+The White Pennant        Drift houses     4 twins    0 triplets   0 shells     4 grid 100% lanes 17
+The White Scales         Reach houses  3055 twins   19 triplets   0 shells   733 grid  13% lanes 5249
+The White Shelf          Under houses     6 twins    0 triplets   0 shells     6 grid  53% lanes 75
+The Wick Above           Drift houses     9 twins    0 triplets   0 shells     9 grid  35% lanes 31
+The Wick Basket          Drift houses     6 twins    0 triplets   0 shells     5 grid  64% lanes 25
+The Wick Test            Under houses     3 twins    0 triplets   0 shells     3 grid 100% lanes 17
+The Winter Loft          Drift houses     5 twins    0 triplets   0 shells     5 grid  62% lanes 17
+The Winter Stair         Reach houses     7 twins    0 triplets   0 shells     7 grid  45% lanes 56
+Thimble Wood             Reach houses  3251 twins   49 triplets   0 shells   730 grid  13% lanes 5582
+Three Bobbins            Under houses     5 twins    0 triplets   0 shells     5 grid 100% lanes 32
+Tuning Fork Vale         Reach houses  2101 twins   12 triplets   0 shells   359 grid  12% lanes 4857
+Wispwater Fen            Reach houses     9 twins    0 triplets   0 shells     9 grid  45% lanes 113

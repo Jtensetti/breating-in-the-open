@@ -138,6 +138,12 @@ Snow lies on trees and roofs in the cold lands, and ash does the same in the vol
 
 Two interleaved runs of six views showed no added frame time.
 
+## Rooms
+
+Every room in a town now shows what it is for. Tools hang in a smithy, herbs and shelves in a market, banners in a palace, and coats and pictures in a home. [dress.rs](../klient/src/modeller/towns/dress.rs) hangs them on real wall between windows and furniture. They are thin and need no collision. Their mesh is separate and disappears 44 m from the middle of its block, so a street keeps its old triangle budget.
+
+The floors of the largest rooms are still bare.
+
 ## Films
 
 Add `film=<folder>` to any pilot and [film.gd](../spel/prov/film.gd) saves what the player sees at its true pace. [film.swift](../tools/film.swift) turns the pictures into an MP4 on macOS. The `motion` pilot goes through every ordinary movement from the side. `resident see=EAT` or `see=CARRY` waits for somebody at a meal or on the way home from a shop. `film_at=boss` records only while a leader is in sight.

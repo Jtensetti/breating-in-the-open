@@ -8,6 +8,8 @@ use karna::varld::towns::{
 use karna::{Vec3, vec3};
 use std::f32::consts::FRAC_PI_2;
 
+mod dress;
+pub use dress::draw as dress;
 mod facade;
 mod frontage;
 mod furnishings;

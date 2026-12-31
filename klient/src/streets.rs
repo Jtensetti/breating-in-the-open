@@ -10,11 +10,16 @@ mod squares;
 use bygg::{B, M4, Nat};
 use towns::{Building, Layer, Use};
 
+/// From the middle of a 32 m block: its far corner and a look through a window.
+const INDOORS: f32 = 44.;
+
 pub struct Batch {
     origin: Vec3,
     layer: Layer,
     mesh: Nat,
     transparent: bool,
+    /// What hangs on the walls indoors. Hidden once the block is out of reach.
+    inside: bool,
 }
 pub fn tile_layers((under, _, _): Nyckel) -> &'static [Layer] {
     if under {
@@ -63,6 +68,7 @@ pub fn build(order: Order, world: &Varld) -> Vec<Batch> {
                 let mut b = B::ny();
                 let origin = vec3(x as f32 * BIT, 0., z as f32 * BIT);
                 let mut panes = Nat::default();
+                let mut indoors = B::ny();
                 for house in cell.houses().filter(|h| owns(x, z, h.pos)) {
                     let frame = M4::flytt(house.pos - origin).mul(&M4::ry(house.yaw));
                     let start = b.nat.p.len();
@@ -70,6 +76,9 @@ pub fn build(order: Order, world: &Varld) -> Vec<Batch> {
                         modeller::towns::draw(b, house, order.lod);
                         spans::draw(b, house, order.lod);
                     });
+                    if order.lod == 0 {
+                        indoors.med(frame, |b| modeller::towns::dress(b, house));
+                    }
                     if house.front() == towns::Front::Glass && order.lod == 0 {
                         separate_panes(&mut b.nat, start, &mut panes);
                     }
@@ -91,6 +100,7 @@ pub fn build(order: Order, world: &Varld) -> Vec<Batch> {
                         layer,
                         mesh: panes,
                         transparent: true,
+                        inside: false,
                     });
                 }
                 if !b.nat.tom() {
@@ -99,6 +109,16 @@ pub fn build(order: Order, world: &Varld) -> Vec<Batch> {
                         layer,
                         mesh: b.nat,
                         transparent: false,
+                        inside: false,
+                    });
+                }
+                if !indoors.nat.tom() {
+                    batches.push(Batch {
+                        origin,
+                        layer,
+                        mesh: indoors.nat,
+                        transparent: false,
+                        inside: true,
                     });
                 }
             }
@@ -209,7 +229,10 @@ pub fn install(view: &Varldsvy, root: &mut Gd<Node3D>, batches: Vec<Batch>, lod:
         node.set_material_override(mat.unwrap());
         node.set_position(v3(batch.origin));
         node.set_layer_mask(1 | 1 << (7 + batch.layer.id()));
-        if lod > 0 || batch.transparent {
+        if batch.inside {
+            node.set_visibility_range_end(INDOORS);
+        }
+        if lod > 0 || batch.transparent || batch.inside {
             node.set_cast_shadows_setting(
                 godot::classes::geometry_instance_3d::ShadowCastingSetting::OFF,
             );

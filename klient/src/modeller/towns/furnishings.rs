@@ -314,7 +314,7 @@ fn shelf(b: &mut B, h: &Building, p: &Pigment, d: Vec3, seed: u32) {
     }
 }
 
-fn pendant(b: &mut B, p: &Pigment, above: Vec3) {
+pub(super) fn pendant(b: &mut B, p: &Pigment, above: Vec3) {
     b.f(IRON).ror(above, above - Y * 0.31, 0.028, 0.027, 4);
     b.f(p.trim)
         .mask(BRONS)

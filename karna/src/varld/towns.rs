@@ -6,6 +6,8 @@ pub mod errands;
 pub mod fields;
 pub mod infill;
 pub mod people;
+#[cfg(test)]
+mod repetition;
 mod places;
 pub mod spans;
 pub use architecture::*;
