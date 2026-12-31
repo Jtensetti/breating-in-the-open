@@ -100,3 +100,25 @@ impl Layer {
         }
     }
 }
+
+/// Frontage contracts shared by the architect, the street index and the client.
+/// The high part of a surveyed address reserves a family of construction details.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Ord, PartialOrd)]
+pub enum Front {
+    Local,
+    Terrace,
+    Neon,
+    Glass,
+    Court,
+}
+impl Building {
+    pub fn front(&self) -> Front {
+        match self.seed / 100_000_000 {
+            30 => Front::Terrace,
+            31 => Front::Neon,
+            32 => Front::Glass,
+            _ if self.kind == Use::Palace => Front::Court,
+            _ => Front::Local,
+        }
+    }
+}

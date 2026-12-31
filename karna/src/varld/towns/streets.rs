@@ -130,7 +130,8 @@ pub fn obstacle(b: &Building, part: Part) -> Option<Hinder> {
     use Tag::*;
     wall.surface = match part.tag {
         Base | Rubble | Plinth | Hearth | Forge => Mark::Sten,
-        Anvil => Mark::Mineral,
+        Anvil | Window => Mark::Mineral,
+        Wall | Post | Beam | Roof if b.front() == super::Front::Glass => Mark::Mineral,
         Floor | Wall | Step | Roof | Post
             if matches!(
                 b.kind,

@@ -365,3 +365,145 @@ fn distance(x: f32, z: f32, c: Vec3, half: Vec3) -> f32 {
         .max(0.)
         .hypot(((z - c.z).abs() - half.z).max(0.))
 }
+
+#[test]
+fn tower_decks_allow_an_uninterrupted_glider_approach() {
+    for b in all()
+        .iter()
+        .flat_map(|t| &t.buildings)
+        .filter(|b| b.front() == Front::Glass)
+    {
+        roofs(b, |roof| {
+            let deck = b.world(roof.centre + Vec3::Y * roof.rise);
+            // Reserve a landing with room for a second body next to it.
+            glass_crown(b, |part| {
+                let wall = obstacle(b, part).unwrap();
+                assert!(
+                    wall.avst(deck.x, deck.z).0 >= 2. * MANNISKA.r,
+                    "{b:?} {part:?}"
+                );
+            });
+            for step in 0..=24 {
+                let p = deck + Vec3::Y * (step as f32 * 0.5);
+                assert_eq!(super::super::restore(p), p, "{b:?}");
+            }
+        });
+    }
+}
+
+#[test]
+fn the_silhouette_has_a_matching_solid_at_every_crown_and_pane() {
+    let mut families = BTreeSet::new();
+    let mut profiles = BTreeSet::new();
+    let (mut panes, mut shared, mut contemporary, mut lanterns) = (0, 0, 0, 0);
+    for b in all()
+        .iter()
+        .flat_map(|t| &t.buildings)
+        .filter(|b| b.front() != Front::Local)
+    {
+        families.insert(b.front());
+        let y = STOREY * b.floors as f32;
+        let mut walls = vec![];
+        parts(b, |piece| walls.push(piece));
+        let reaches = |local: Vec3| {
+            let p = b.world(local);
+            walls
+                .iter()
+                .filter_map(|&part| obstacle(b, part))
+                .any(|h| h.y0 < p.y && p.y < h.y1 && h.avst(p.x, p.z).0 < 0.)
+        };
+        // Loading a location on a floor or landing may never move it to
+        // another storey. This uses the same repair path as a saved game.
+        for floor in 0..b.floors {
+            let at = Vec3::Y * (STOREY * floor as f32);
+            assert_eq!(super::super::restore(b.world(at)), b.world(at), "{b:?}");
+            if b.floors > 1 {
+                let (bot, top) = stair(b);
+                for landing in [bot, top.with_y(0.)] {
+                    let p = b.world(landing + at);
+                    assert_eq!(super::super::restore(p), p, "{b:?}");
+                }
+            }
+        }
+        let mut skyline = vec![];
+        roofs(b, |r| skyline.push(r));
+        assert_eq!(skyline[0].centre.y, y);
+        match b.front() {
+            Front::Terrace | Front::Neon => {
+                shared += 1;
+                assert_eq!(skyline[0].half.x, b.hx);
+                for p in &walls {
+                    assert!(
+                        p.centre.x.abs() + extent(p).x <= b.hx + 0.001,
+                        "party wall {b:?} {p:?}"
+                    );
+                    if p.tag == Tag::Window {
+                        assert!(p.yaw.sin().abs() < 0.01);
+                    }
+                    if p.tag == Tag::Step && p.centre.z > b.hz {
+                        assert!(p.centre.z + p.half.z <= b.hz + apron_depth(b) + 0.021);
+                    }
+                }
+                if b.front() == Front::Terrace {
+                    profiles.insert((stepped_gable(b), italian(b)));
+                    if stepped_gable(b) {
+                        assert_eq!(
+                            walls
+                                .iter()
+                                .filter(|p| p.tag == Tag::Wall
+                                    && p.centre.y > y
+                                    && p.centre.z > b.hz)
+                                .count(),
+                            7
+                        );
+                    }
+                } else {
+                    assert_eq!(skyline[0].kind, RoofKind::Flat);
+                }
+            }
+            Front::Glass => {
+                contemporary += 1;
+                let mut bands = BTreeSet::new();
+                for &p in walls.iter().filter(|p| p.tag == Tag::Window) {
+                    assert!(p.solid && obstacle(b, p).is_some());
+                    assert!(p.half.x > 0.8 && p.half.y > 1.2);
+                    bands.insert((p.centre.y / STOREY).floor() as u8);
+                    panes += 1;
+                }
+                assert_eq!(bands.len(), b.floors as usize);
+                let mut pieces = vec![];
+                glass_crown(b, |p| pieces.push(p));
+                assert!(!pieces.is_empty() && pieces.iter().all(|p| walls.contains(p) && p.solid));
+            }
+            Front::Court => {
+                assert_eq!(skyline.len(), 6);
+                for x in [-3.07, 3.07] {
+                    for floor in 0..b.floors {
+                        assert!(reaches(vec3(x, STOREY * floor as f32 + 1., b.hz + 0.34)));
+                    }
+                    for window in walls.iter().filter(|p| p.tag == Tag::Window && p.yaw == 0.) {
+                        assert!((window.centre.x - x).abs() >= window.half.x + 0.28);
+                    }
+                }
+                for r in &skyline[1..] {
+                    assert_eq!(r.kind, RoofKind::Spire);
+                    assert!(reaches(r.centre + Vec3::Y * (r.rise - 0.03)));
+                    assert!(reaches(
+                        r.centre + vec3(r.half.x * 0.93, r.rise * 0.285, 0.)
+                    ));
+                    assert!(!reaches(
+                        r.centre + vec3(r.half.x * 1.08, r.rise * 0.285, 0.)
+                    ));
+                    lanterns += 1;
+                }
+            }
+            Front::Local => unreachable!(),
+        }
+    }
+    assert_eq!(families.len(), 4);
+    assert_eq!(profiles.len(), 3);
+    assert_eq!(lanterns, 10);
+    eprintln!(
+        "{shared} attached houses and shops, {contemporary} glazed buildings, {panes} solid panes and {lanterns} domes"
+    );
+}

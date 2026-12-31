@@ -52,7 +52,28 @@ func _ready() -> void:
 		press(KEY_LEFT)
 	press(KEY_B)
 	check(view.town==-1 and not view.groves and camera.cull_mask==1<<18,"Survey layers")
+	var energy: float = game.sol.light_energy
+	var source: Color = game.sol.light_color
+	press(KEY_B)
+	var tour: Array = game.varld.town_tour()
+	check(tour.size()==9,"Missing architectural stop")
+	for i in tour.size():
+		var entry: Array = tour[i]
+		press(KEY_J)
+		check(view.stratum==0 and view.town==entry[0] and view.house==entry[1],"Mismatched street")
+		check(camera.position.distance_to(entry[3])<1. and camera.position.is_finite(),"Invalid eye")
+		check(view.twilight==entry[6] and view.walking==entry[5],"Incorrect view mode")
+		press(KEY_N)
+		check(view.twilight!=entry[6],"No light change")
+		press(KEY_SPACE)
+		check(view.level==0 and view.walking,"Inaccessible featured entrance")
+		if i==2:
+			for floor_index in 12: press(KEY_SPACE)
+			check(view.level==12,"Missing top of the exchange")
+	press(KEY_J)
+	check(view.twilight and view.lookout==0,"Lost the night street")
 	press(KEY_F8)
+	check(game.sol.light_color.is_equal_approx(source) and is_equal_approx(game.sol.light_energy,energy),"Sun changed")
 	check(not view.active and camera.cull_mask==mask and not game.inne,"Town survey joined a world")
 	print("Settlement survey · ",places," places · ",sites," structures · failures ",failures)
 	await get_tree().process_frame

@@ -2,14 +2,21 @@
 //! Coordinates stay local to the plot until the caller batches the mesh.
 use crate::bygg::{B, GLOD, M4};
 use crate::kit::{BRONS, VAV};
-use karna::varld::towns::{Building, Part, Roof, RoofKind, STOREY, Style, Tag, Use, parts, roofs};
+use karna::varld::towns::{
+    Building, Front, Part, Roof, RoofKind, STOREY, Style, Tag, Use, parts, roofs,
+};
 use karna::{Vec3, vec3};
 use std::f32::consts::FRAC_PI_2;
 
 mod facade;
 mod frontage;
 mod furnishings;
+mod monumental;
+mod neon;
+mod ports;
+mod rows;
 mod skyline;
+mod terrace;
 
 const X: Vec3 = Vec3::X;
 const Y: Vec3 = Vec3::Y;
@@ -97,7 +104,16 @@ fn slab(b: &mut B, c: Vec3, e: Vec3) {
 }
 
 pub fn draw(b: &mut B, h: &Building, lod: u8) {
-    let p = paints(h);
+    if matches!(h.front(), Front::Glass | Front::Court) {
+        monumental::draw(b, h, lod);
+        return;
+    }
+    if matches!(h.front(), Front::Terrace | Front::Neon) {
+        rows::draw(b, h, lod);
+        return;
+    }
+    let mut p = paints(h);
+    ports::paint(h, &mut p);
     let ton = b.ton;
     b.ton = 0.034;
     let broken = matches!(h.kind, Use::Ruin | Use::Monument);
@@ -148,12 +164,19 @@ pub fn draw(b: &mut B, h: &Building, lod: u8) {
             }
             if lod < 2 {
                 facade::exterior(b, h, &p, r, lod);
+                ports::facade(b, h, &p, r, lod);
                 if let Some(at) = flue {
                     skyline::chimney(b, h, &p, r, at, lod);
                 }
             }
         }
-        b.vid(r.centre, |b| skyline::cover(b, h, &p, r, lod));
+        b.vid(r.centre, |b| {
+            if ports::swept(h) && matches!(r.kind, RoofKind::Hip | RoofKind::Spire) {
+                ports::cover(b, &p, r, lod);
+            } else {
+                skyline::cover(b, h, &p, r, lod);
+            }
+        });
     });
     if !broken && h.kind != Use::Tent && lod < 2 {
         // The ends of the joists fall in a continuous shadow band. It
@@ -174,6 +197,17 @@ fn component(b: &mut B, h: &Building, p: &Pigment, part: Part, lod: u8) {
     use Tag::*;
     let d = part.half;
     let near = lod == 0;
+    if near
+        && h.floors > 1
+        && part.centre.z.abs() < h.hz
+        && (matches!(part.tag, Step | Rail) || part.tag == Post && d.x < 0.08)
+    {
+        rows::flight(b, h, p, part);
+        if part.tag == Step {
+            furnishings::finish(b, h, p, part);
+        }
+        return;
+    }
     let colour = match part.tag {
         Base | Plinth | Rubble => p.stone,
         Wall => p.lime,
@@ -302,3 +336,10 @@ fn component(b: &mut B, h: &Building, p: &Pigment, part: Part, lod: u8) {
 
 #[cfg(test)]
 mod tests;
+
+/// Sample below the fascia, clear of the rolling shutter and the upper floor.
+pub(crate) fn shop_light(h: &Building) -> (Vec3, u32) {
+    let seed = h.seed.wrapping_mul(0x9e37_79b9).rotate_left(11);
+    let at = h.world(vec3(0., 2.85, h.hz + 1.12));
+    (at, neon::paint(seed).dye)
+}

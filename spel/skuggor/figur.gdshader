@@ -358,7 +358,7 @@ void vertex() {
 }
 void fragment() {
 	vec3 f = mix(farg, vec3(0.45, 0.78, 0.95), is_ * 0.72);
-	if (materialtyp > 5.5) {
+	if (materialtyp > 5.5 && materialtyp < 11.5) {
 		// Ett streck följer vävens tvärtråd. Fasa ut före pixelgränsen.
 		vec2 q = vec2(pensel.x+pensel.z*0.82,pensel.y);
 		float strimma = (q.y*2.0+q.x*0.32)*95.0;
@@ -373,9 +373,24 @@ void fragment() {
 	}
 	float rim = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
 	EMISSION = farg * glod * 1.7 + vec3(1.0, 0.95, 0.85) * blixt * 0.55 + f * rim * 0.12;
+	if (abs(materialtyp - 13.0) < 0.5) {
+		// Gas tubes keep the saturated colour of the sign even in sunlight.
+		ALBEDO = farg * 0.23;
+		EMISSION = farg * 1.45;
+	}
+	if (abs(materialtyp - 14.0) < 0.5) {
+		ROUGHNESS = 0.27;
+		SPECULAR = 0.71;
+		METALLIC = 0.54;
+		EMISSION += f * rim * 0.22;
+	}
 }
 void light() {
 	DIFFUSE_LIGHT += mjukt(dot(NORMAL, LIGHT)) * ATTENUATION * LIGHT_COLOR / PI;
+	if (abs(materialtyp-14.0) < 0.5) {
+		float sheen = pow(max(0.0,dot(NORMAL,normalize(LIGHT+VIEW))),60.0);
+		SPECULAR_LIGHT += vec3(0.84,0.94,1.0)*sheen*ATTENUATION*LIGHT_COLOR*0.52;
+	}
 	if (abs(materialtyp-7.0) < 0.5) {
 		float glans = pow(max(0.0,dot(NORMAL,normalize(LIGHT+VIEW))),42.0);
 		SPECULAR_LIGHT += vec3(1.0,0.83,0.54)*glans*ATTENUATION*LIGHT_COLOR*0.26;

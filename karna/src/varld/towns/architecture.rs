@@ -1,10 +1,12 @@
 //! The surveyor's plan is both the collision shape and the carpenter's cutting list.
 //! All centres use the local frame of the finished floor. Street is positive Z.
-//! An aperture is a measurement for the joiner, never a solid panel.
-use super::{Building, Style, Use};
+//! Unfilled apertures guide the joiner. Glazed bays are also solid panels.
+use super::{Building, Front, Style, Use};
 use glam::{Vec2, Vec3, vec2, vec3};
 use std::f32::consts::{FRAC_PI_2, PI};
 
+mod profile;
+pub use profile::{ONION, apron_depth, glass_crown, italian, stepped_gable};
 mod roofs;
 mod rooms;
 mod shell;
@@ -91,7 +93,8 @@ impl Plan<'_> {
             centre,
             half,
             yaw,
-            solid: !matches!(tag, Tag::Door | Tag::Window),
+            solid: !matches!(tag, Tag::Door | Tag::Window)
+                || (tag == Tag::Window && self.b.front() == Front::Glass),
         });
     }
     /// Half spans in plan, full height from the specified foot.

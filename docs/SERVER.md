@@ -2,7 +2,7 @@
 
 The game includes the `server` executable. You can run it independently. The repository contains the full source code.
 
-Update the client, host and all workers together for protocol 11. Both ends must agree on walls, steps and roof heights. A traveller caught in new masonry on an older save is moved to a clear floor or the entrance. The host saves active cuts alongside the world clock. Earlier saves without a harvest record start with intact outer woods.
+Update the client, host and all workers together for protocol 12. Both ends must agree on party walls, glazed bays, stairs and the new tower roofs. A traveller caught in new masonry on an older save is moved to a clear floor or the entrance. The host saves active cuts alongside the world clock. Earlier saves without a harvest record start with intact outer woods.
 
 ## At home
 

@@ -1,6 +1,12 @@
 # Veyr · Streets and thresholds
 
-31 December 2026 · Stages 2.6 and 2.7 · Protocol 11
+31 December 2026 · Stages 2.6 and 2.7 · Cityscapes 2.7.1 · Protocol 12
+
+## A short walk at dusk
+
+From the title press **F8**, **B**, then **J**. At Lantern Cut, look across the narrow street to find the same merchant’s seal on a hanging cabinet and the shop below. Press **N** to see it in daylight. This changes only the preview. **J** again brings the camera up to the windows of the Cloth Steps. The next stop looks up at the Copper Exchange. Enter with **Space** and climb the stair past the glazed workrooms, or use **Space** again to go up one floor at a time.
+
+The [nine stops](../klient/src/streets/lookouts.rs) continue through the Court of Pearl, Chandler Row, the Lookout at The Split Quay, Needle Lane, Weighhouse Street and the Azure Drum. Each point uses the actual doorway and local axes of the selected building. The route wraps after the second court.
 
 ## An hour in the ports
 
@@ -8,10 +14,10 @@ Start at the title screen with **F8** and **B**. Use **G** to stand at the first
 
 | Place | Structures | What to follow |
 |---|---:|---|
-| Candlewick Reach | 184 | Follow the inside runner around the sled turn, past the winter stores, back to the keep. Look from the forge through the window at the opposing frontage. |
-| Pelican's Table | 219 | Start on the palace balcony and find the high point of the processional street. Follow the long point of the compass rose through the seed market. Compare the shop counter with the room above. |
-| Ovenbird Harbour | 226 | Walk from the cooling channels between the animal yards and furnaces to the old drying racks. The high return flight needs clear air beyond the roost. |
-| The Split Quay | 253 | Find the twenty-metre spar measure, then trace the two straight haul roads. Look for the crossings kept clear of new foundations. |
+| Candlewick Reach | 219 | Follow the inside runner around the sled turn, past the winter stores, back to the keep. Look from the forge through the window at the opposing frontage. |
+| Pelican's Table | 300 | Start on the palace balcony and find the high point of the processional street. Follow the long point of the compass rose through the seed market. Compare the shop counter with the room above. |
+| Ovenbird Harbour | 251 | Walk from the cooling channels between the animal yards and furnaces to the old drying racks. The high return flight needs clear air beyond the roost. |
+| The Split Quay | 276 | Find the twenty-metre spar measure, then trace the two straight haul roads. Look for the crossings kept clear of new foundations. |
 
 **Left** and **Right** change settlements. **1**, **2** and **3** open the Reach, High Drift and Underfold lists. **V** hides vegetation, **H** hides the caption, **B** returns to the terrain survey and **Esc** returns to the title. This survey never signs in or moves a saved character. For collision, riding, gliding or a saved visit, enter the world in normal play.
 
@@ -23,21 +29,35 @@ The survey covers 20 surface locations, 20 island sites and 24 underground stops
 
 | Use | Count | Use | Count |
 |---|---:|---|---:|
-| House | 727 | Shop | 170 |
+| House | 828 | Shop | 354 |
 | Barn | 78 | Forge | 24 |
 | Inn | 28 | Stable | 19 |
-| Hall | 10 | Tower | 25 |
+| Hall | 13 | Tower | 32 |
 | Castle | 5 | Palace | 2 |
 | Ruin | 41 | Monument | 24 |
 | Tent | 139 | Dungeon entrance and chambers | 9 |
 
-The 1,301 plots have 26.07 km of lane segments, including frontage approaches. The four ports account for 882 structures. The other 419 include villages, farms, isolated roofs, camps and ruined sites. They share architectural components. The same house does not get a fresh random layout on each visit.
+The 1,596 plots have 29.79 km of lane segments, including frontage approaches. The four ports account for 1,046 structures. The other 550 include villages, farms, isolated roofs, camps and ruined sites. They share architectural components. The same house does not get a fresh random layout on each visit.
 
 The [survey book](../karna/src/varld/towns/places/survey.txt) fixes the accepted positions for all clients and hosts. After editing a plan, run `cargo test -p karna --lib write_town_survey -- --ignored --nocapture` and inspect the resulting diff before rebuilding. Retain the tests for the original terrain and journeys. A changed position or use needs a review of its seed before attaching a permanent occupant.
+
+### The 22 new streets
+
+The [six plans](../karna/src/varld/towns/places/survey/quarters.rs) retain the original 1,301 addresses. Each street has two independently written sequences of tenancies and heights. The survey closes the last fraction of a metre between sites, including the small rounding errors near the edge of the continent. All 241 adjoining pairs meet. Party walls have no side windows. The 1.15 m entrance strips leave a clear route between the opposing doors. A full walk along the streets, junctions and tower approaches in both directions covers 6.59 km.
+
+| Address | New work | What changes at eye level |
+|---|---|---|
+| Candlewick Reach, The Split Quay, Pelican’s Table, Copper Basin and The Salt Ledge | 148 attached houses and shops on 12 streets | Stepped and curved parapets, half timber, pitched gables, low hips, striped canvas, shutters, trade signs and stone setts |
+| Ovenbird Harbour, Pelican’s Table and Copper Basin | 137 addresses on 10 lamp streets | Basalt paving, grates, lanterns and projecting signs with locally drawn glyphs. Colour spill uses the existing pool of eight lights. |
+| Copper Basin and Pelican’s Table | Seven towers of 8 to 13 storeys and three halls | Bracing, projecting metal bands and fins outside a continuous line of solid glass. Inside, desks and worktables leave a clear path to the next landing. |
 
 ## 2.7 · Buildings
 
 [Plans in metres](../karna/src/varld/towns/architecture.rs) describe each wall, opening, floor and flight in a frame facing the street. Normal floors are 3.4 m apart. Eight regional palettes and building traditions influence pitch, overhangs, roof forms, beams and signs. A palace has a porch with an upper doorway. A stable needs room for a mounted turn. A forge needs space around its anvil and hood. A counter divides the stock from the shop floor. The dungeon chambers have a vestibule and branching approaches.
+
+Both courts now have a large ribbed dome, four smaller corner crowns, arched vestibules, inlaid entrance piers and a balcony above the gate. Sandstone and blue-green tile distinguish the inland court from the pale stone at the port. The curved profiles use overlapping collision volumes. At The Split Quay and Ovenbird, selected local towers, halls and shops have lifted eaves.
+
+The visual study used the 72 plates in the design branch and the project’s local reference sheets. The Städer series informed the tower frames, palace proportions and adjoining gables (3831–39, 3847–50, 3855–63, 3870–77). The Asien series informed lantern height, narrow sign faces and eaves (3775–90). All geometry, lettering and materials are built for Veyr. No source photographs ship with the game.
 
 The client and host use the same positions and solid parts. A pitched roof uses stepped collision under its sloping mesh. The [street renderer](../klient/src/streets.rs) assigns each mesh to one 32 m block inside a streaming tile. Overlapping blocks can find the same wall for physics. Near the player, openings, stairs, furnishings and street surfaces are present. The two coarser views retain less detail. Floors and landings that are already clear survive reload. A save inside new masonry receives a clear floor or a way back to the street.
 
@@ -46,14 +66,25 @@ Doors stand open. The new shop stock, working tools and furnishings have no tran
 ## Checks
 
 - Run `cargo test --frozen --workspace --no-fail-fast` for standard geometry, terrain, material, save, client, server and multiplayer regressions.
-- Run `cargo test --frozen -p karna --lib -- --ignored walk_every_surveyed_threshold approach_every_fixture every_outer_island_on_foot --nocapture`. The controller visits 1,277 entrances, goes up to the highest floor and returns, including both palace balconies. The 24 monuments have no interior. A Bellowram visits all 19 stables, nine with a second exit. The separate reachability test checks 7,061 fixtures on a 1/6 m grid. It measures room to approach within 0.60 m.
-- The cut list records 14,617 window openings, 1,864 doorways including inner partitions and 467 stair flights. The client checks rays against the drawn triangles. The road test covers 4.1 km mounted on the four main streets and eight underground stops.
+- Run `cargo test --frozen -p karna --lib -- --ignored walk_every_surveyed_threshold approach_every_fixture every_outer_island_on_foot --nocapture`. The controller visits 1,572 entrances, goes up to the highest floor and returns, including both palace balconies. The 24 monuments have no interior. A Bellowram visits all 19 stables, nine with a second exit. The separate reachability test checks 10,792 fixtures on a 1/6 m grid. It measures room to approach within 0.60 m.
+- The cut list records 19,390 open window bays, 1,104 solid glazed bays, 2,541 doorways including inner partitions and 1,138 stair flights. The client checks rays against the drawn triangles. The road test covers 4.1 km mounted on the four main streets and eight underground stops.
 - Open `res://prov/towns.tscn` in Godot to exercise the index, streamed mesh bounds at street height on each layer, changing floors and restoring the previous camera. Repeat with `groves.tscn` and `relief.tscn` for earlier survey controls.
 - The first regression pass found a cottage on the Wispwater peat pocket and a forge in the departure path at Ovenbird Roost. Foundations now avoid the peat there and the return flight has a 15 m clear strip. Both historical tests passed again without changing their thresholds.
 
 These are automated checks. A rendered walk with a person is still needed to judge wayfinding, room lighting, visibility at each detail transition and frame pacing in a crowded port.
 
-## Mac test build · 31 December 2026
+## Mac test build · 2.7.1 · 31 December 2026
+
+`Veyr-2.7.1-Cityscapes-macOS.zip` contains the universal Godot 4.8 runtime, updated resource pack, client extension and server. SHA-256 `ddf8d47e8cf36ad0ddb6f5717c3b57b3d9165d4c7c640a7b684b23e4daefce92`.
+
+- The workspace returned 615 passes and 47 failures in tests that need a local socket. The sandbox denied local binds. A direct server launch returned OS error 1 on this archive and the previous 2.7 build. All 130 client library tests passed. Four opt-in sweeps ran separately and passed, including 1,468 island approaches and 8,245,854 bed contacts.
+- The highest two exchange buildings initially obstructed a saved flight 45 m above the ground floor. The rooftop plant now stands to one side. The original host reload test passed unchanged. The new glider check covers ten deck centres and 240 points overhead.
+- All buildings passed the three mesh budgets. The measured means were 3,038, 221 and 33 triangles. A separate test checks that each of the 1,104 panes contributes six transparent vertices and the frame stays opaque.
+- The unpacked app passed signature and two-architecture checks. The client launched headlessly on Apple Silicon. The client suite passed 264 checks before the local host timeout. The pace run also stopped at local login. Intel execution, a full session and real-time graphics remain unverified.
+- Godot 4.8 exercised the extracted pack and extension in the settlement, vegetation and relief scenes with zero assertion failures. A further camera pass found streamed buildings at all nine views, coloured lights at both lamp streets and transparent batches at the exchange. Visual studies used an independent rendering of the game meshes with separate lighting.
+- The environment reported a system certificate lookup warning. Import and export also logged snapshot directory and null editor image errors. The menu test forced to stop after 150 frames retained four object references at shutdown.
+
+## Previous Mac test build · 2.7 · 31 December 2026
 
 `Veyr-2.7-Settlements-macOS.zip` contains the universal Godot 4.8 runtime, a fresh resource pack, the rebuilt client extension and server. The local signature covers both architectures. The ZIP has SHA-256 `63241ebf75d8cae6d12ea117a57f160185b84dbe6d7edd1cf0c16057e16a13e3`.
 

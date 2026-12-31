@@ -13,6 +13,9 @@ pub(super) fn height(b: &Building) -> f32 {
 /// Clear half span and height. These dimensions also cut the wall, so a
 /// larger lintel in the survey really does let a bigger body through.
 fn gate(b: &Building) -> (f32, f32) {
+    if b.front() == Front::Glass {
+        return (1.40, 2.90);
+    }
     match b.kind {
         Use::Stable => (2.70, 4.25),
         Use::Barn => (1.90, 3.05),
@@ -43,7 +46,42 @@ impl Face {
             self.yaw,
         );
     }
+    /// The spandrel strips run continuously above and below the glazing.
+    /// This keeps the wall cost proportional to window bays, even on a tower.
+    fn bays(&self, p: &mut Plan, a: f32, z: f32, level: u8, aspect: u32) {
+        let b = p.b;
+        if matches!(b.front(), Front::Terrace | Front::Neon) && (aspect == 1 || aspect == 3) {
+            self.panel(p, Tag::Wall, a, z, 0., self.cap);
+            return;
+        }
+        let span = z - a;
+        let shop = level == 0 && aspect == 0 && b.kind == Use::Shop;
+        let (sill, head, pitch, jamb) = match b.front() {
+            Front::Glass => (0.62, 3.07, 4.80, 0.22),
+            Front::Terrace if shop => (0.60, 2.70, 4.7, 0.26),
+            Front::Terrace if italian(b) => (0.78, 2.82, 2.42, 0.57),
+            Front::Terrace => (0.78, 2.82, 2.78, 0.48),
+            Front::Neon if level == 0 => (0.60, 2.67, 4.80, 0.26),
+            Front::Neon => (0.89, 2.60, 3.85, 0.32),
+            _ => unreachable!(),
+        };
+        let count = (span / pitch).round().max(1.) as usize;
+        let bay = span / count as f32;
+        self.panel(p, Tag::Wall, a, z, 0., sill);
+        self.panel(p, Tag::Wall, a, z, head, self.cap);
+        let mut previous = a;
+        for i in 0..count {
+            let at = a + i as f32 * bay;
+            self.panel(p, Tag::Wall, previous, at + jamb, sill, head);
+            self.panel(p, Tag::Window, at + jamb, at + bay - jamb, sill, head);
+            previous = at + bay - jamb;
+        }
+        self.panel(p, Tag::Wall, previous, z, sill, head);
+    }
     fn lights(&self, p: &mut Plan, a: f32, z: f32, level: u8, aspect: u32) {
+        if matches!(p.b.front(), Front::Glass | Front::Terrace | Front::Neon) {
+            return self.bays(p, a, z, level, aspect);
+        }
         let b = p.b;
         let span = z - a;
         let blind = b.kind == Use::Tent
@@ -81,7 +119,12 @@ impl Face {
         };
         let mut cursor = a;
         for i in 0..lights {
-            let at = a + bay * (i as f32 + 0.5) + shift;
+            let mut at = a + bay * (i as f32 + 0.5) + shift;
+            if b.kind == Use::Palace && aspect == 0 && level < 2 {
+                // Leave a solid return between each arched light and
+                // the projecting piers around the audience chamber.
+                at = at.signum() * at.abs().max(3.64 + half);
+            }
             self.panel(p, self.tag, cursor, at - half, 0., self.cap);
             self.panel(p, self.tag, at - half, at + half, 0., sill);
             self.panel(p, Tag::Window, at - half, at + half, sill, head);
@@ -104,6 +147,15 @@ impl Plan<'_> {
         self.apron();
         if b.kind == Use::Palace {
             // The portico is also the balcony of the audience chamber.
+            for x in [-3.07, 3.07] {
+                self.block(
+                    Tag::Post,
+                    vec3(x, 0., b.hz + 0.34),
+                    0.28,
+                    0.31,
+                    STOREY * b.floors as f32 * 0.96,
+                );
+            }
             for x in [-b.hx * 0.63, -3., 3., b.hx * 0.63] {
                 let at = vec3(x, 0., b.hz + 1.35);
                 self.block(Tag::Plinth, at - Vec3::Y * depth, 0.31, 0.31, depth);
@@ -135,7 +187,7 @@ impl Plan<'_> {
     fn apron(&mut self) {
         let b = self.b;
         let n = (b.rise / 0.165).ceil().max(1.) as usize;
-        let tread = 2.40 / n as f32;
+        let tread = apron_depth(b) / n as f32;
         let bottom = -b.foundation.max(b.rise + 0.20);
         for i in 0..n {
             let t = i as f32 / n as f32;
@@ -191,7 +243,10 @@ impl Plan<'_> {
             }
         }
         // Exposed corner timbers and the standing poles of a sail pavilion.
-        if b.kind == Use::Tent || matches!(b.style, Style::Timber | Style::Sail | Style::Salt) {
+        if b.kind == Use::Tent
+            || b.front() == Front::Local
+                && matches!(b.style, Style::Timber | Style::Sail | Style::Salt)
+        {
             for x in [-1., 1.] {
                 for z in [-1., 1.] {
                     self.block(
@@ -215,11 +270,11 @@ impl Plan<'_> {
         let soffit = y + STOREY - SLAB;
         // A three-piece gallery around a real well. Overlap the last few
         // centimetres of the landings to avoid a lost support at a 400 km seam.
-        let main_half = (b.hx + s * edge) * 0.5;
+        let main_half = (b.hx + s * edge + 0.025) * 0.5;
         self.block(
             Tag::Floor,
             vec3(s * (main_half - b.hx), soffit, 0.),
-            main_half + 0.025,
+            main_half,
             b.hz,
             SLAB,
         );

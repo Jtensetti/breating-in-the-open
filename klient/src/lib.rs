@@ -92,7 +92,7 @@ pub struct Varldsvy {
     forest: groves::Forest,
     removed: streaming::Removed,
     spring_mat: Option<Gd<Material>>,
-    #[export] mark_mat: Option<Gd<Material>>, #[export] vatten_mat: Option<Gd<Material>>, #[export] gras_mat: Option<Gd<Material>>, #[export] figur_mat: Option<Gd<Material>>, #[export] moln_mat: Option<Gd<Material>>, #[export] ljus_mat: Option<Gd<Material>>, #[export] varning_mat: Option<Gd<Material>>, #[export] is_mat: Option<Gd<Material>>, #[export] gras_mesh: Option<Gd<ArrayMesh>>,
+    #[export] mark_mat: Option<Gd<Material>>, #[export] vatten_mat: Option<Gd<Material>>, #[export] gras_mat: Option<Gd<Material>>, #[export] court_glass: Option<Gd<Material>>, #[export] figur_mat: Option<Gd<Material>>, #[export] moln_mat: Option<Gd<Material>>, #[export] ljus_mat: Option<Gd<Material>>, #[export] varning_mat: Option<Gd<Material>>, #[export] is_mat: Option<Gd<Material>>, #[export] gras_mesh: Option<Gd<ArrayMesh>>,
     /// 0 låg, 1 mellan, 2 hög
     #[export] kvalitet: i32,
     #[export] reduced_motion: bool,
@@ -115,7 +115,7 @@ fn json_heltal(v: serde_json::Value) -> serde_json::Value { use serde_json::Valu
 #[godot_api]
 impl INode3D for Varldsvy {
     fn init(base: Base<Node3D>) -> Self {
-        Varldsvy { base, s: None, skyline: Default::default(), varld: Rc::new(Varld::ny()), fabrik: None, brickor: HashMap::new(), bestallda: HashMap::new(), forest: Default::default(), removed: Default::default(), mark_mat: None, vatten_mat: None, spring_mat: None, gras_mat: None, figur_mat: None, moln_mat: None, ljus_mat: None, varning_mat: None, is_mat: None, gras_mesh: None, kvalitet: 1, reduced_motion: false, sjal: 0, calling: -1, craft: -1, pibble_steg: None, rackvidd: 1700.0,
+        Varldsvy { base, s: None, skyline: Default::default(), varld: Rc::new(Varld::ny()), fabrik: None, brickor: HashMap::new(), bestallda: HashMap::new(), forest: Default::default(), removed: Default::default(), mark_mat: None, vatten_mat: None, spring_mat: None, gras_mat: None, court_glass: None, figur_mat: None, moln_mat: None, ljus_mat: None, varning_mat: None, is_mat: None, gras_mesh: None, kvalitet: 1, reduced_motion: false, sjal: 0, calling: -1, craft: -1, pibble_steg: None, rackvidd: 1700.0,
             grupper: HashMap::new(), obj_mesh: HashMap::new(), visade: HashMap::new(), moln: Moln::default(), partiklar: None, lampor: vec![], varning: None, faltyta: None, isyta: None, falt_sum: 0, rainfall: 0., cover: Default::default(), rumsrot: None, rumsmall: -1, vaggar: vec![], statiska: vec![],
             ack: 0.0, forra: START, nu: START, mjukfel: Vec3::ZERO, jag: Default::default(), sista_yaw: 0.0, hander: VarArray::new(), mer_json: GString::new(), varld_json: GString::new(), mer_ny: false, varld_ny: false, varld_forra: None, hjarna: None, tid: 0.0, steg_ljud: 0.0, antal_figurer: 0, sista_ind: Default::default(), forra_lage: Lage::Mark }
     }
@@ -173,7 +173,16 @@ impl Varldsvy {
     /// Ett bildsteg: läs nätet, räkna framåt i fasta steg, rita.
     #[func] fn bild(&mut self, dt: f32, dir: Vector2, yaw: f32, pitch: f32, knappar: i32, kamera: Vector3) {
         self.tid += dt;
-        let Some(mut s) = self.s.take() else { self.landskap(g3(kamera), self.rumsmall >= 0, &Default::default()); self.skyline(g3(kamera), self.rumsmall >= 0); self.partikelsteg(dt); return };
+        let Some(mut s) = self.s.take() else {
+            let p = g3(kamera);
+            self.landskap(p, self.rumsmall >= 0, &Default::default());
+            self.skyline(p, self.rumsmall >= 0);
+            let mut lights = vec![];
+            streets::spill(p, &mut lights);
+            self.near_lights(&mut lights, false);
+            self.partikelsteg(dt);
+            return
+        };
         s.show_calling(self.calling);
         s.las();
         let ind = Indata { dir: vec2(dir.x, dir.y), yaw, pitch, knappar: knappar as u16 }.tvatta();
@@ -275,6 +284,7 @@ impl Varldsvy {
     #[func] fn ward_door_open(&self, id: i64) -> bool {
         self.s.as_ref().is_some_and(|s| s.borta.contains(&(id as u32)))
     }
+    #[func] fn town_tour(&self) -> VarArray { streets::tour() }
     #[func] fn town_visits(&self, layer:i32) -> VarArray { streets::visits(layer) }
     #[func] fn town_step(&self, from:Vector3, to:Vector3) -> Vector3 {
         let p=g3(from)-Vec3::Y*1.65;
@@ -1123,6 +1133,28 @@ impl Varldsvy {
         }
         if let Some(n) = &mut self.faltyta { n.set_mesh(&rita::yta(&p, None, &c, None)); } if let Some(n) = &mut self.isyta { n.set_mesh(&rita::yta(&ip, Some(&inn), &ic, None)); }
     }
+    fn near_lights(&mut self, lights: &mut [(f32, Vec3, u32, f32)], enclosed: bool) {
+        use godot::classes::light_3d::Param;
+        lights.sort_by(|a, b| a.0.total_cmp(&b.0));
+        for (i, l) in self.lampor.iter_mut().enumerate() {
+            let Some(&(d, q, c, r)) = lights.get(i).filter(|light| light.0 < 60.) else {
+                l.set_visible(false);
+                continue;
+            };
+            let f = farg(c);
+            let power = if r == streets::SIGN_RANGE {
+                2.85 * ((14. - d) / 5.).clamp(0.,1.)
+            } else {
+                (2.2 + (self.tid * 9.0 + i as f32 * 2.0).sin() * 0.25) * if enclosed { 1.4 } else { 1.0 }
+            };
+            l.set_visible(true);
+            l.set_position(v3(q));
+            l.set_color(Color::from_rgb(f[0], f[1], f[2]));
+            l.set_param(Param::RANGE, r);
+            l.set_param(Param::ENERGY, power);
+        }
+    }
+
     /// Eldar, ångmoln, lampor, uppvindar och det som svävar i luften.
     fn omgivning(&mut self, s: &Session, p: Vec3, kam: Vec3, dt: f32) {
         let mut ljus: Vec<(f32, Vec3, u32, f32)> = vec![];
@@ -1159,8 +1191,8 @@ impl Varldsvy {
         let rutor: Vec<((i32, i32), Falt)> = s.falt.iter().map(|x| (*x.0, *x.1)).collect(); let tat = (240.0 / rutor.len().max(1) as f32).min(1.0);
         for ((x, z), v) in rutor { let m = vec3(x as f32 * RUTA + 1.0, p.y, z as f32 * RUTA + 1.0); let d = vec2(m.x - p.x, m.z - p.z).length(); if d > 65.0 || !matches!(v, Falt::Eld | Falt::Anga | Falt::Kvav) { continue; } let y = if sky { let Some(y)=o_yta(m.x,m.z) else {continue}; y } else {o.mark(m)}; let q = vec3(m.x, y.max(o.vatten(m)), m.z); let t = self.moln.s.f(); match v { Falt::Eld => { if t < dt * 22.0 * tat { self.moln.eld(q, 0.9); } ljus.push((d + 3.0, q + Vec3::Y, 0xff7a2a, 11.0)); } Falt::Anga => if t < dt * 7.0 * tat { self.moln.anga(q, 1.0); }, _ => if t < dt * 4.0 * tat { self.moln.kvav(q); } } }
 
-        ljus.sort_by(|a, b| a.0.total_cmp(&b.0));
-        for (i, l) in self.lampor.iter_mut().enumerate() { match ljus.get(i) { Some(&(d, q, c, r)) if d < 60.0 => { let f = farg(c); l.set_visible(true); l.set_position(v3(q)); l.set_color(Color::from_rgb(f[0], f[1], f[2])); l.set_param(godot::classes::light_3d::Param::RANGE, r); l.set_param(godot::classes::light_3d::Param::ENERGY, (2.2 + (self.tid * 9.0 + i as f32 * 2.0).sin() * 0.25) * if i_rum || under { 1.4 } else { 1.0 }); } _ => l.set_visible(false) } }
+        if !i_rum && !under { streets::spill(p, &mut ljus); }
+        self.near_lights(&mut ljus, i_rum || under);
         // Outside the eaves the rain stays visible even when the traveller
         // takes shelter. Share the local cover mask with the ground shader.
         self.rainfall = if s.har && !i_rum { karna::kropp::ground::rain(p, s.tid()) } else { 0. };

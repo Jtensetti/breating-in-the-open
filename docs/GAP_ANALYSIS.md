@@ -120,3 +120,7 @@ SHA-256 for the submitted originals. The five texts are rendered as reviewable r
 ## 31 December 2026 · Stage 2.7 · P and W
 
 The [street and threshold checks](STAGE2_SETTLEMENTS.md#checks) for protocol 11 cover the new port plans, farms, roadside stops, 1,277 round trips inside and 19 mounted stable visits. The Wispwater bog and the Ovenbird return flight passed after resiting. Evidence for the longer journeys and existing social tests stays separate. Recognition of each trade by sight, everyday use with inhabitants and a human visit across a restart remain open.
+
+## 31 December 2026 · Stage 2.7.1 · P and W
+
+The [Cityscapes checks](STAGE2_SETTLEMENTS.md#checks) for protocol 12 cover 1,596 structures, 241 shared boundaries, 1,572 walks, 19 stable visits and reload clearance over the high roofs. The nine architectural stops use the same streamed blocks as the game. The test environment denied network sockets. A complete host-backed visit and a visual walk at normal frame rate are still open.

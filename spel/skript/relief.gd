@@ -17,6 +17,10 @@ var groves := false
 var town := -1
 var house := -1
 var level := -1
+var lookout := -1
+var twilight := false
+var daylight := 0.
+var sun_colour := Color.WHITE
 var saved_colours := false
 var saved_groves := false
 # Sub-centimetre walking steps can round to zero near the edge of the map.
@@ -99,6 +103,7 @@ func close() -> void:
 	sounding = -1
 	sheet.hide()
 	hide()
+	ground.set_shader_parameter("survey_twilight", null)
 	ground.set_shader_parameter("survey_colours", null)
 	ground.shader = regular
 	ground.set_shader_parameter("pour_frame", previous.frame)
@@ -122,6 +127,8 @@ func district_view(which: int, n: int, doorway := -1, storey := -1) -> void:
 		last_home = index
 		last_layer = stratum
 	if town < 0:
+		daylight = game.sol.light_energy
+		sun_colour = game.sol.light_color
 		saved_colours = ground.get_shader_parameter("survey_colours")
 		saved_groves = groves
 		groves = true
@@ -170,8 +177,36 @@ func district_view(which: int, n: int, doorway := -1, storey := -1) -> void:
 			camera.look_at(target+Vector3.UP*1.9)
 	caption.text = "%s\n%s\n%s" % [title,Text.t("town_move"),Text.t("town_places")]
 
+# The preview never changes the world clock or the daylight used on exit.
+func street_light(late: bool) -> void:
+	twilight = late
+	ground.set_shader_parameter("survey_twilight",late)
+	camera.environment.background_color = Color("19233f" if late else "c6deea")
+	camera.environment.ambient_light_color = Color("8492bd" if late else "c2d4eb")
+	camera.environment.ambient_light_energy = 0.42 if late else 0.72
+	game.sol.light_color = Color("8ba3da") if late else sun_colour
+	game.sol.light_energy = 0.17 if late else daylight
+
+func next_lookout() -> void:
+	var tour: Array = game.varld.town_tour()
+	if tour.is_empty(): return
+	lookout = posmod(lookout+1,tour.size())
+	var frame: Array = tour[lookout]
+	district_view(0,frame[0],frame[1])
+	var at: Vector3 = frame[3]
+	walking = frame[5]
+	if walking: at.y = eye_height(Vector2(at.x,at.z))
+	camera.position = at
+	camera.look_at(frame[4])
+	street_light(frame[6])
+	var place: String = game.varld.town_visits(0)[town][0]
+	var title := "%s    /    %s    ·    %d of %d" % [place,frame[2],lookout+1,tour.size()]
+	caption.text = "%s\n%s\n%s" % [title,Text.t("town_move"),Text.t("town_places")]
+
 func leave_town() -> void:
 	if town < 0: return
+	street_light(false)
+	lookout = -1
 	town = -1
 	house = -1
 	level = -1
@@ -183,6 +218,8 @@ func leave_town() -> void:
 
 func street_key(code: Key) -> bool:
 	match code:
+		KEY_J: next_lookout()
+		KEY_N: street_light(not twilight)
 		KEY_B, KEY_TAB, KEY_HOME:
 			leave_town()
 			if code == KEY_TAB: jump(last_layer,last_home)
@@ -196,7 +233,7 @@ func street_key(code: Key) -> bool:
 			var next := 0 if house < 0 else posmod(house+(1 if code == KEY_DOWN else -1),count)
 			district_view(stratum,town,next)
 		KEY_G:
-			district_view(stratum,town,-1 if walking else 0)
+			district_view(stratum,town,-1 if walking else maxi(house,0))
 		KEY_SPACE:
 			district_view(stratum,town,maxi(house,0),level+1)
 		KEY_M, KEY_R: return true

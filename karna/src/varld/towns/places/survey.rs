@@ -2,6 +2,7 @@
 //! the terrain below it, inspect the diff and run all the approach tests.
 //! cargo test -p karna --lib write_town_survey -- --ignored --nocapture
 use super::*;
+use crate::varld::towns::{Front, apron_depth};
 use crate::{
     brus::hash,
     varld::{
@@ -12,6 +13,8 @@ use crate::{
 };
 use glam::Vec2;
 use std::{collections::HashMap, fmt::Write};
+
+mod quarters;
 
 pub(super) struct Street {
     pub path: Vec<Vec2>,
@@ -45,6 +48,13 @@ impl Space {
         }
     }
     fn lot(b: &Building) -> Self {
+        if b.front() == Front::Glass {
+            return Self {
+                p: xz(b.pos),
+                x: Vec2::from_angle(-b.yaw),
+                half: vec2(b.hx + 2.65, b.hz + 3.45),
+            };
+        }
         // Reserve room on three sides for eaves and traffic. The front
         // has its own stair landing, also for the stable's wider entrance.
         Self {
@@ -55,6 +65,17 @@ impl Space {
     }
 }
 pub(super) fn overlaps(a: &Building, b: &Building) -> bool {
+    if matches!(a.front(), Front::Terrace | Front::Neon) && a.seed / 10_000 == b.seed / 10_000 {
+        // Adjacent lots in a surveyed row meet along the party wall.
+        // Test the whole floor plate and entrance stoop with a tolerance
+        // of ten micrometres for projection into the local frame.
+        let row = |b: &Building| Space {
+            p: xz(b.pos),
+            x: Vec2::from_angle(-b.yaw),
+            half: vec2(b.hx - 0.00001, b.hz + apron_depth(b)),
+        };
+        return row(a).touches(row(b));
+    }
     Space::lot(a).touches(Space::lot(b))
 }
 
@@ -487,6 +508,7 @@ fn survey(id: usize) -> Town {
             }
         }
     }
+    quarters::extend(&mut t, id, &mut g, &mut spaces);
     t
 }
 

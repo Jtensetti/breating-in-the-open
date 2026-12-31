@@ -34,6 +34,14 @@ impl Plan<'_> {
         let against = |edge: f32| if s < 0. { (-x, edge) } else { (-edge, x) };
         use Tag::*;
 
+        // A work floor between the street shop and the sleeping quarters
+        // belongs to the trade below. Only the top storey gets the beds.
+        let workfloor =
+            matches!(b.front(), Front::Terrace | Front::Neon) && level > 0 && level + 1 < b.floors;
+        if workfloor || b.front() == Front::Glass {
+            self.workspace(level, y);
+            return;
+        }
         match b.kind {
             Use::Tent => {
                 self.block(Bed, bank(x - 0.64, -z + 1.27), 0.50, 1.05, 0.29);
@@ -234,6 +242,98 @@ impl Plan<'_> {
                 self.block(Plinth, vec3(0., y, -z + 1.17), 1.76, 0.82, 0.75);
             }
             Use::Ruin | Use::Monument => {}
+        }
+    }
+
+    fn workspace(&mut self, level: u8, y: f32) {
+        use Tag::*;
+        let b = self.b;
+        let (x, z) = (b.hx - WALL, b.hz - WALL);
+        let s = -side(b);
+        let wide = b.front() == Front::Glass;
+        let public = level == 0;
+        let top = level + 1 == b.floors;
+        let index = b.seed.wrapping_mul(0x9e37_79b9).rotate_left(17);
+        // Keep groups of workrooms near their records floor, with the
+        // dining space and the reading room towards the open view.
+        let schedule = if index & 1 == 0 {
+            [1, 2, 0, 3, 4, 0, 2, 3, 1, 3, 4, 2]
+        } else {
+            [0, 1, 3, 4, 2, 1, 2, 0, 4, 3, 2, 4]
+        };
+        let room = schedule[(index as usize / 4 + level as usize) % schedule.len()];
+        let offset = if wide {
+            ((level as f32 + 0.5) / b.floors as f32 - 0.5) * 0.26
+        } else {
+            0.
+        };
+        let along = |a: f32, c: f32| vec3(s * a, y, c + offset);
+        let core = x - width(b) - 0.25;
+        if public {
+            // The broad counter faces arrivals. Visitors can pass its
+            // inside end to reach the records, then leave by the same lobby.
+            self.block(Counter, along(x * 0.56, 0.50), x * 0.37, 0.54, 1.08);
+            self.block(Shelf, along(x * 0.56, -z + 0.58), x * 0.34, 0.39, 1.82);
+            self.block(Bench, along(x - 0.64, z * 0.63), 0.38, 1.14, 0.48);
+            self.block(Table, along(x * 0.51, -z * 0.44), 1.05, 0.48, 0.78);
+        } else if top {
+            // A reading gallery with a clear path to the windows.
+            self.block(Table, along(x * 0.54, 0.), 0.68, z * 0.35, 0.78);
+            for end in [-1., 1.] {
+                self.block(
+                    Bench,
+                    along(x * 0.54 + end * 1.14, 0.),
+                    0.23,
+                    z * 0.31,
+                    0.48,
+                );
+            }
+            self.block(Shelf, along(x * 0.54, -z + 0.64), x * 0.34, 0.35, 1.63);
+        } else {
+            // A counting room, a storeroom, an assembly bench, a pair of
+            // work desks and a canteen each put a different edge to the light.
+            match room {
+                0 => {
+                    let (l, r) = if s < 0. { (-x, core) } else { (-core, x) };
+                    self.cross_wall(y, -1.35, l, r, 0.95);
+                    self.block(Shelf, along(x * 0.56, -z + 0.51), x * 0.33, 0.34, 2.1);
+                    self.block(Table, along(x * 0.56, 0.83), x * 0.29, 0.46, 0.82);
+                    self.block(Seat, along(x * 0.56, 1.87), 0.32, 0.31, 0.52);
+                }
+                1 => {
+                    self.block(Shelf, along(x * 0.56, z - 0.58), x * 0.32, 0.39, 1.83);
+                    self.block(Crate, along(x - 0.89, -z * 0.55), 0.65, 0.58, 0.72);
+                    self.block(Crate, along(x - 1.22, 0.), 0.92, 0.79, 1.12);
+                }
+                2 => {
+                    self.block(Bench, along(x - 0.66, -z * 0.34), 0.44, z * 0.38, 0.93);
+                    self.block(Counter, along(x * 0.53, z * 0.48), x * 0.32, 0.47, 1.03);
+                }
+                3 => {
+                    for end in [-1., 1.] {
+                        let at = z * 0.49 * end;
+                        self.block(Table, along(x * 0.54, at), x * 0.32, 0.59, 0.79);
+                        self.block(Seat, along(x * 0.62, at + 1.06), 0.36, 0.34, 0.49);
+                    }
+                }
+                _ => {
+                    self.block(Table, along(x * 0.55, 0.), x * 0.34, 0.57, 0.77);
+                    for end in [-1., 1.] {
+                        self.block(Bench, along(x * 0.55, 1.07 * end), x * 0.3, 0.27, 0.46);
+                    }
+                    self.block(Counter, along(x * 0.55, -z + 0.79), x * 0.34, 0.42, 0.95);
+                }
+            }
+        }
+        // Keep the entire depth of each landing free on the stair side.
+        if wide && core > 2.60 {
+            self.block(
+                if public || top { Bench } else { Shelf },
+                along(-core * 0.54, 0.),
+                core * 0.24,
+                0.41,
+                if public || top { 0.47 } else { 1.65 },
+            );
         }
     }
 

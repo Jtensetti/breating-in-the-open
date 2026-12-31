@@ -5,6 +5,9 @@ use RoofKind::*;
 /// A roof's silhouette is set by the work below it and the weather. The
 /// region has more influence on pitch than neighbouring households do.
 pub fn roofs(b: &Building, mut emit: impl FnMut(Roof)) {
+    if b.front() != Front::Local {
+        return super::profile::profile_roofs(b, emit);
+    }
     use Use::*;
     let (x, z) = (b.hx, b.hz);
     let y = b.floors as f32 * height(b);
@@ -20,7 +23,6 @@ pub fn roofs(b: &Building, mut emit: impl FnMut(Roof)) {
     let (kind, rise) = match b.kind {
         Monument | Ruin => return,
         Castle | Dungeon => (Flat, 0.22),
-        Palace => (Hip, 2.50),
         Tent => (Pavilion, (x * 0.64).min(2.35)),
         Tower if matches!(b.style, Style::Ochre | Style::Vault) => (Flat, 0.27),
         Tower => (Spire, 3.76 + batch as f32 * 0.19),
@@ -46,20 +48,14 @@ pub fn roofs(b: &Building, mut emit: impl FnMut(Roof)) {
     });
 
     // A recognisable middle distance above the eaves. The offset keep
-    // leaves a defensible circuit on the wall-walk. The tall lantern sits
-    // over the audience chamber, and the broken lintel faces the road.
+    // leaves a defensible circuit on the wall-walk. A dungeon's broken
+    // lintel faces the road.
     match b.kind {
         Castle => emit(Roof {
             centre: vec3(-0.12 * x, y + 3.8, -0.22 * z),
             half: vec2(x * 0.32, z * 0.30) + Vec2::splat(EAVE),
             rise: 3.2,
             kind: Gable,
-        }),
-        Palace => emit(Roof {
-            centre: vec3(0., y + 4., -0.13 * z),
-            half: Vec2::splat(2.45 + EAVE),
-            rise: 3.85,
-            kind: Spire,
         }),
         Dungeon => {
             for s in [-1., 1.] {
@@ -79,34 +75,18 @@ pub fn roofs(b: &Building, mut emit: impl FnMut(Roof)) {
     }
 
     // A gatehouse carries a different pair of watch boxes on the town
-    // side and the road side. The two court lanterns sit further inboard.
-    if matches!(b.kind, Castle | Palace) {
-        let court = b.kind == Palace;
+    // side and the road side.
+    if b.kind == Castle {
         for sx in [-1., 1.] {
             for sz in [-1., 1.] {
-                if court && sz < 0. {
-                    continue;
-                }
-                let span = if court {
-                    1.70
-                } else if sz > 0. {
-                    1.42
-                } else {
-                    1.23
-                };
+                let span = if sz > 0. { 1.42 } else { 1.23 };
                 let foot = vec3(sx * (x - span), y, sz * (z - span));
-                let (lift, rise) = if court {
-                    (2.31, 2.58)
-                } else if sz > 0. {
-                    (1.45, 1.9)
-                } else {
-                    (1.06, 1.46)
-                };
+                let (lift, rise) = if sz > 0. { (1.45, 1.9) } else { (1.06, 1.46) };
                 emit(Roof {
                     centre: foot + Vec3::Y * lift,
                     half: Vec2::splat(span + EAVE),
                     rise,
-                    kind: if court { Pavilion } else { Spire },
+                    kind: Spire,
                 });
             }
         }
@@ -125,6 +105,9 @@ impl Plan<'_> {
                 b.hz - WALL * 0.7,
                 SLAB,
             );
+        }
+        if b.front() != Front::Local {
+            return roofs(b, |r| self.profile_crown(r));
         }
         roofs(b, |r| {
             if r.centre.y > y {
@@ -173,13 +156,16 @@ impl Plan<'_> {
 /// A step approximation of the *same* pitch used by the renderer. The host
 /// accepts oriented boxes. A single flat box would let a glider disappear
 /// through the ridge or hover a storey above the eaves.
-fn hull(p: &mut Plan, r: Roof) {
+pub(super) fn hull(p: &mut Plan, r: Roof) {
     let count = (r.rise / 0.28).ceil().max(1.) as usize;
     let dy = r.rise / count as f32;
     let (x, z) = (r.half.x, r.half.y);
     for i in 0..count {
         let u = (i as f32 + 0.5) / count as f32;
         let (shift, hx, hz) = match r.kind {
+            // A row's gable is flush with the party walls. The other
+            // gable ends sit 30 cm back from the edge of their own eaves.
+            Gable if p.b.front() == Front::Terrace => (0., x * (1. - u), p.b.hz),
             Gable => (0., x * (1. - u), z - 0.30),
             Hip if x > z => (0., x - 0.75 * z * u, z * (1. - u)),
             Hip => (0., x * (1. - u), z - 0.75 * x * u),

@@ -268,7 +268,7 @@ const T := {
 	"survey": "Terrain  ·  F8",
 	"survey_town": "B  Settlements",
 	"town_move": "WASD  Move     Mouse  Look     Shift  Fast     G  Street / Fly     ↑ / ↓  Buildings     Space  Inside / Next floor",
-	"town_places": "← / →  Settlements     1–3  Layers     V  Vegetation     H  Hide     B  Terrain     Esc  Return",
+	"town_places": "J  Architecture     N  Dusk     ← / →  Places     1–3  Layers     V  Trees     H  Hide     B  Terrain     Esc  Return",
 	"survey_groves": "V  Vegetation",
 	"survey_river": "R  Follow water",
 	"survey_stand": "G  Eye level",

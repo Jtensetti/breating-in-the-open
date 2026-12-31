@@ -44,6 +44,16 @@ fn streets_have_open_thresholds_and_stable_silhouettes() {
             assert_eq!(n.p.len(), n.led.len());
             assert_eq!(n.p.len(), n.f.len());
             assert!(n.p.iter().all(|v| v.is_finite()));
+            if matches!(h.front(), Front::Terrace | Front::Neon) {
+                // Both sides of the lane can carry a projecting sign. Keep
+                // the party walls clear and the cylinders of light apart.
+                for v in &n.p {
+                    assert!(
+                        v.x.abs() <= h.hx + 0.051 && v.z <= h.hz + 1.90 && v.z >= -h.hz - 0.4,
+                        "outside attached plot {h:?} at {lod}: {v:?}"
+                    );
+                }
+            }
             assert!(n.n.iter().all(|v| v.is_normalized()));
             if lod == 0 && !matches!(h.kind, Use::Ruin | Use::Monument) {
                 for y in [0.23, 1.63] {
