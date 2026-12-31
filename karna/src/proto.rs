@@ -7,7 +7,7 @@ use glam::{Vec2, Vec3, vec2, vec3};
 use serde::{Deserialize, Serialize};
 
 // Both peers must agree on substrate, weather, traction and field responses.
-pub const VERSION: u16 = 9;
+pub const VERSION: u16 = 10;
 
 /// An optional visual profile. The server keeps armour, names and pledges
 /// separate. Wire tags are stable even if the order in a menu changes.
@@ -112,6 +112,8 @@ pub enum TillKlient {
     Mote(Box<crate::mote::Mote>),
     /// Only sent to peers that announced Appearance on this connection.
     Dressed(Box<Ser>, Silhouette),
+    /// Nearby harvests. A reset begins a replacement after entry or handoff.
+    Coppice { reset: bool, changes: Vec<(u64,bool)> },
 }
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Bud { pub id: u64, pub sak: u16, pub antal: u32, pub pris: u32, pub saljare: String, pub egen: bool }

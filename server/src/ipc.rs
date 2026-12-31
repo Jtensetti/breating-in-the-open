@@ -60,6 +60,7 @@ pub enum TillHjarta {
     Loggade { id: u64, epok: u32 },
     Op(u64, Op),
     Kmd { id: u64, kmd: Kmd, plats: Plats },
+    Coppice(Vec<(u64, f64)>),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub enum FranHjarta {
@@ -76,6 +77,7 @@ pub enum FranHjarta {
     Flytta { id: u64, rum: u32, pos: Vec3 },
     Baser(Vec<Bas>),
     Vagn { id: u64, agare: u64, folk: u8, fran: u8, till: u8, grupp: u32, pos: Vec3 },
+    Coppice(Vec<(u64, f64)>),
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub enum Mesh {

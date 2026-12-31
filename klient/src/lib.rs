@@ -82,12 +82,13 @@ unsafe impl ExtensionLibrary for Tillagg {}
 
 pub const FOLKFARG: [u32; 5] = [0xd9502e, 0x2f93b8, 0x8fb4f0, 0x9a62d0, 0xc9a24a];
 struct Visad { pos: Vec3, yaw: f32, fas: f32, gang: f32, traffad: f32, stor: bool, arbete: f32, bruk: bool, redskap: u8, slag: f32, sista_attack: Option<usize>, dold: bool, wardrobe: Option<(u32, f32)> }
-struct Bricka { lod: u8, rot: Gd<Node3D>, obj: Vec<Obj>, dirty: bool }
+struct Bricka { timber: Vec<ecology::Plant>, lod: u8, rot: Gd<Node3D>, obj: Vec<Obj>, dirty: bool }
 #[derive(GodotClass)]
 #[class(base = Node3D)]
 pub struct Varldsvy {
     base: Base<Node3D>,
     s: Option<Session>, varld: Rc<Varld>, fabrik: Option<Fabrik>, brickor: HashMap<Nyckel, Bricka>, bestallda: HashMap<Nyckel, u8>,
+    forest: groves::Forest,
     removed: streaming::Removed,
     spring_mat: Option<Gd<Material>>,
     #[export] mark_mat: Option<Gd<Material>>, #[export] vatten_mat: Option<Gd<Material>>, #[export] gras_mat: Option<Gd<Material>>, #[export] figur_mat: Option<Gd<Material>>, #[export] moln_mat: Option<Gd<Material>>, #[export] ljus_mat: Option<Gd<Material>>, #[export] varning_mat: Option<Gd<Material>>, #[export] is_mat: Option<Gd<Material>>, #[export] gras_mesh: Option<Gd<ArrayMesh>>,
@@ -113,7 +114,7 @@ fn json_heltal(v: serde_json::Value) -> serde_json::Value { use serde_json::Valu
 #[godot_api]
 impl INode3D for Varldsvy {
     fn init(base: Base<Node3D>) -> Self {
-        Varldsvy { base, s: None, skyline: Default::default(), varld: Rc::new(Varld::ny()), fabrik: None, brickor: HashMap::new(), bestallda: HashMap::new(), removed: Default::default(), mark_mat: None, vatten_mat: None, spring_mat: None, gras_mat: None, figur_mat: None, moln_mat: None, ljus_mat: None, varning_mat: None, is_mat: None, gras_mesh: None, kvalitet: 1, reduced_motion: false, sjal: 0, calling: -1, craft: -1, pibble_steg: None, rackvidd: 1700.0,
+        Varldsvy { base, s: None, skyline: Default::default(), varld: Rc::new(Varld::ny()), fabrik: None, brickor: HashMap::new(), bestallda: HashMap::new(), forest: Default::default(), removed: Default::default(), mark_mat: None, vatten_mat: None, spring_mat: None, gras_mat: None, figur_mat: None, moln_mat: None, ljus_mat: None, varning_mat: None, is_mat: None, gras_mesh: None, kvalitet: 1, reduced_motion: false, sjal: 0, calling: -1, craft: -1, pibble_steg: None, rackvidd: 1700.0,
             grupper: HashMap::new(), obj_mesh: HashMap::new(), visade: HashMap::new(), moln: Moln::default(), partiklar: None, lampor: vec![], varning: None, faltyta: None, isyta: None, falt_sum: 0, rainfall: 0., cover: Default::default(), rumsrot: None, rumsmall: -1, vaggar: vec![], statiska: vec![],
             ack: 0.0, forra: START, nu: START, mjukfel: Vec3::ZERO, jag: Default::default(), sista_yaw: 0.0, hander: VarArray::new(), mer_json: GString::new(), varld_json: GString::new(), mer_ny: false, varld_ny: false, varld_forra: None, hjarna: None, tid: 0.0, steg_ljud: 0.0, antal_figurer: 0, sista_ind: Default::default(), forra_lage: Lage::Mark }
     }
@@ -139,6 +140,7 @@ impl Varldsvy {
         }
         // Never show an earlier refusal or a different traveller's last step.
         self.hander = VarArray::new();
+        self.varld.reset_cuts();
         self.varld.gap_oppet.set(false);
         self.visade.clear();
         self.varld_forra = None;
@@ -152,6 +154,7 @@ impl Varldsvy {
     }
     #[func] fn importera(&mut self, data: PackedByteArray) { if let Some(s) = &mut self.s { s.importera(data.to_vec()); } }
     #[func] fn koppla_fran(&mut self) {
+        self.varld.reset_cuts();
         self.s = None; self.rensa_rum(); self.visade.clear(); self.pibble_steg = None; self.moln = Moln::default();
         for g in self.grupper.values_mut() { g.skicka(); }
     }
@@ -293,6 +296,13 @@ impl Varldsvy {
         let p = self.jag.kropp.pos; let mut b: Option<Vec3> = None;
         let borta = self.s.as_ref().map(|s| &s.borta);
         self.varld.objekt_nara(p, 140.0, |o| { let ratt = if sak < 0 { o.sort == Objekt::Smedja } else { o.ger().is_some_and(|g| g.0 as i32 == sak) }; if ratt && o.pos.distance_squared(p) <= 140. * 140. && !borta.is_some_and(|x| x.contains(&o.id)) && b.is_none_or(|q| q.distance(p) > o.pos.distance(p)) { b = Some(o.pos); } });
+        if sak == karna::data::Sak::Tra.0 as i32 {
+            self.varld.plants_near(p, 140., |tree| {
+                let d = tree.pos.distance_squared(p);
+                if d <= 140. * 140. && tree.yield_item().is_some() && !self.varld.cut_down(tree.key())
+                    && b.is_none_or(|q| q.distance_squared(p) > d) { b = Some(tree.pos); }
+            });
+        }
         b.map_or(Vector3::ZERO, |b| Vector3::new(b.x, b.y, b.z))
     }
     #[func] fn gard(&self) -> VarArray {
@@ -562,6 +572,7 @@ impl Varldsvy {
         if dold || self.mark_mat.is_none() { return; }
         if self.fabrik.is_none() { self.fabrik = Some(Fabrik::ny(3)); self.fasta(); }
         let under = ar_under(p.y);
+        self.refresh_timber();
         // The live Session is borrowed by bild and is absent from self.s here.
         if let Some(changes) = self.removed.update(removed) {
             for b in self.brickor.values_mut() {
@@ -656,11 +667,14 @@ impl Varldsvy {
             mm.set_buffer(&PackedFloat32Array::from(b.as_slice()));
             let mut nod = MultiMeshInstance3D::new_alloc(); nod.set_multimesh(&mm); nod.set_material_override(mat); nod.set_position(v3(mitt)); nod.set_cast_shadows_setting(godot::classes::geometry_instance_3d::ShadowCastingSetting::OFF); nod.set_visibility_range_end(118.0); rot.add_child(&nod);
         } }
-        self.groves(&mut rot, &k.vegetation, k.lod);
+        let (timber, mut ground): (Vec<_>, Vec<_>) = k.vegetation.into_iter().partition(|p| p.yield_item().is_some());
+        ground.extend(k.accents);
+        self.groves(&mut rot, &ground, k.lod);
+        self.timber(&mut rot, &timber, k.lod);
         for o in k.oar { self.himmelo(&mut rot, o, k.lod); }
         self.ting(&mut rot, &k.obj, k.lod);
         self.rot().add_child(&rot);
-        if let Some(mut g) = self.brickor.insert(k.nyckel, Bricka { lod: k.lod, rot, obj: k.obj, dirty: false }) { g.rot.queue_free(); }
+        if let Some(mut g) = self.brickor.insert(k.nyckel, Bricka { timber, lod: k.lod, rot, obj: k.obj, dirty: false }) { g.rot.queue_free(); }
     }
     fn obj_mesh(&mut self, o: Objekt, detalj: u32) -> Gd<ArrayMesh> { self.obj_mesh.entry((o as u8, detalj as u8)).or_insert_with(|| rita::nat(&modeller::objekt(o, detalj))).clone() }
     fn ting(&mut self, rot: &mut Gd<Node3D>, obj: &[Obj], lod: u8) {

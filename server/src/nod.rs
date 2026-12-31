@@ -18,7 +18,9 @@ use std::time::{Duration, Instant};
 pub fn slump64() -> u64 { let mut b = [0u8; 8]; getrandom::fill(&mut b).unwrap(); u64::from_le_bytes(b) }
 
 struct K { alias: u32, ver: u32, look: Silhouette, prio: f32, sedd: u64 }
+mod coppice;
 struct Klient {
+    wood_centre: Vec3,
     // None until this viewer has opted in on the current worker.
     announced: Option<Silhouette>,
     offer: crate::innehall::islands::Offer,
@@ -70,6 +72,7 @@ impl Nod {
         let Ok(s) = TcpStream::connect(&self.hadr) else { return };
         self.hjarta = Some(koppla(s, self.tx.clone(), H::Hjarta));
         self.till_h(TillHjarta::Nod { udp: self.udpadr.clone(), mesh: self.meshadr.clone(), id: (self.id != 0).then_some(self.id) });
+        self.replay_cuts();
         for (n, o) in &self.ops { self.till_h(TillHjarta::Op(*n, o.clone())); }
         for e in self.sim.v.iter().filter(|e| e.spelare()) { let s = e.sp.as_ref().unwrap(); self.till_h(TillHjarta::Framme { id: e.id, epok: s.epok }); }
     }
@@ -128,6 +131,7 @@ impl Nod {
         self.lamna_over();
         if t % 3 == 0 { self.dela_spoken(); }
         self.till_grannar();
+        self.send_cuts();
         if t % 15 == 0 { self.befolka(); }
         self.egna_op();
         self.skicka(t);
@@ -138,6 +142,7 @@ impl Nod {
     // ---- Från hjärtat ----
     fn fran_hjarta(&mut self, m: FranHjarta) {
         match m {
+            FranHjarta::Coppice(changes) => self.receive_cuts(changes),
             FranHjarta::Back(b) => self.sim.back = Some(b),
             FranHjarta::Du { nod } => { if self.id != nod { self.id = nod; self.sim.nod = nod; } }
             FranHjarta::Klocka { tid, tempo } => { self.tempo = tempo; if (self.sim.tid - tid).abs() > 0.25 * tempo { self.sim.tid = tid; } }
@@ -211,7 +216,7 @@ impl Nod {
         if self.kasta.get(&id).is_some_and(|k| *k > s.epok) { return; }
         let nu = self.nu();
         if let Some(t) = self.token.remove(&id) { self.klienter.remove(&t); }
-        let mut k = Klient { announced: None, offer: Default::default(), lank: Lank::ny(s.token, nu), adr: None, id, ko: VecDeque::new(), sist: s.ack, kredit: 6.0, kand: HashMap::new(), alias: 0, bort: None, ut: vec![], mote: None, chatt: 5.0, faltplats: Vec3::splat(1e9), rum: None, merver: u32::MAX, vver: 0, ny: true, sedd_input: nu };
+        let mut k = Klient { wood_centre: Vec3::splat(1e9), announced: None, offer: Default::default(), lank: Lank::ny(s.token, nu), adr: None, id, ko: VecDeque::new(), sist: s.ack, kredit: 6.0, kand: HashMap::new(), alias: 0, bort: None, ut: vec![], mote: None, chatt: 5.0, faltplats: Vec3::splat(1e9), rum: None, merver: u32::MAX, vver: 0, ny: true, sedd_input: nu };
         k.ut.push(TillKlient::Har { id, tid: self.sim.tid });
         self.token.insert(id, s.token); self.klienter.insert(s.token, k); self.vidare.remove(&id);
         self.till_h(TillHjarta::Framme { id, epok: s.epok });
@@ -522,6 +527,9 @@ impl Nod {
                 let sp = e.sp.as_ref().unwrap();
                 let p = e.k.pos;
                 if k.rum != Some(e.rum) { k.mote = None; k.rum = Some(e.rum); k.kand.clear(); k.ut.push(TillKlient::Instans(self.sim.rum.get(&e.rum).map(|r| r.mall as u8))); k.faltplats = Vec3::splat(1e9); }
+                if k.ny || k.wood_centre.distance_squared(p) > 512. * 512. {
+                    coppice::refresh(k, p, &self.sim.cut_until);
+                }
                 if k.ny { k.ny = false; k.ut.push(TillKlient::Fallda(self.sim.borta.keys().map(|b| (*b, true)).collect())); }
                 if k.merver != sp.merver { k.merver = sp.merver; k.ut.push(TillKlient::Jag(Box::new(sp.mer.clone()))); }
                 if k.vver != baser_v { k.vver = baser_v; k.ut.push(TillKlient::Varlden(Box::new(self.vmer.clone()))); }

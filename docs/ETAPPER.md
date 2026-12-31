@@ -30,7 +30,7 @@ Each pass covers all three layers of the playable world. Preserve existing journ
 
 **[2.4 Natural processes](STAGE2_WATER.md) passed its gameplay checks on 30 December 2026.** The continental drainage, ice, geothermal contacts, waterfall landings and layer surveys are in the client and host. Keep the stream corridors, dry banks, island approaches and vent clearances open during 2.5. The visual review and listening pass remain open.
 
-**[2.5 Vegetation](STAGE2_VEGETATION.md) is in play on all three layers.** Test the turn at the timber road and the return view through the trees. The first pass covers habitat, collision, wet litter and undergrowth. Check canopy density, wind and distant transitions in a rendered client before closing the stage.
+**[2.5 Vegetation](STAGE2_VEGETATION.md) is in play on all three layers.** Test the turn at the timber road and the return view through the trees. The second pass adds flowering banks, fruit rows reclaimed by bramble, growth on deadwood and shared harvesting. Inspect crown density, wind, contact with undergrowth and distant transitions in a rendered client before closing the stage.
 
 ## Stage 2 · A world to travel in
 

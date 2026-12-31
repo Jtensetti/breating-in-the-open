@@ -36,9 +36,9 @@ pub(super) fn set_up(v: &mut Varld) {
     static STOPS: OnceLock<Vec<Obj>> = OnceLock::new();
     let stops = STOPS.get_or_init(|| survey(v));
     // The survey can visit terrain, but no traveller should inherit it.
-    v.bitar.get_mut().clear();
+    v.bitar.borrow_mut().clear();
     for &o in stops {
-        v.platser
+        std::rc::Rc::make_mut(&mut v.platser)
             .entry((
                 false,
                 (o.pos.x / BIT).floor() as i32,

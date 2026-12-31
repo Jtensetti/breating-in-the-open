@@ -2,9 +2,110 @@
 //! tile-local to preserve leaf placement near the edge of the chart.
 use super::*;
 use karna::varld::ecology::{Kind, Plant};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, HashSet};
+
+#[derive(Default)]
+pub(super) struct Forest {
+    revision: u64,
+    active: HashSet<u64>,
+    marks: HashSet<u64>,
+}
+
+// Distant tiles reproject the root onto coarser triangles. Preserve the
+// horizontal address and the chart level through that height adjustment.
+fn mark(id: u64) -> u64 {
+    let y = ecology::location(id).y;
+    let layer = if ar_under(y) { 2 } else { u64::from(y > 150.) };
+    (id & ((1 << 50) - 1)) | (layer << 50)
+}
+
+fn visible_stems(plants: &[Plant], marks: &HashSet<u64>, lod: u8) -> Vec<Plant> {
+    use Kind::*;
+    let mut visible = Vec::with_capacity(plants.len());
+    for &p in plants {
+        if marks.contains(&mark(p.key())) {
+            // A low saw cut is a visual trace only. Nobody should trip on
+            // the old cylinder while waiting for the host to return the tree.
+            if lod < 2 && !matches!(p.kind, Log | Cap) {
+                visible.push(Plant {
+                    kind: Stump,
+                    scale: p.scale * 0.46,
+                    ..p
+                });
+            }
+            continue;
+        }
+        visible.push(p);
+        if lod != 0 {
+            continue;
+        }
+        let (radius, chance) = match p.kind {
+            Snag => (0.25, 0.78),
+            Alder => (0.25, 0.37),
+            Oak => (0.34, 0.23),
+            Birch => (0.18, 0.15),
+            _ => continue,
+        };
+        let seed = hash(p.pos.z.floor() as i32, p.pos.x.floor() as i32);
+        if seed < chance {
+            let (s, c) = p.yaw.sin_cos();
+            visible.push(Plant {
+                kind: ShelfFungus,
+                pos: p.pos + vec3(c * radius, 0.55 + seed, -s * radius) * p.scale,
+                ..p
+            });
+        }
+    }
+    visible
+}
 
 impl Varldsvy {
+    pub(super) fn refresh_timber(&mut self) {
+        let revision = self.varld.cut_revision();
+        if self.forest.revision == revision {
+            return;
+        }
+        let active = self.varld.active_cuts();
+        let affected: HashSet<Nyckel> = active
+            .symmetric_difference(&self.forest.active)
+            .map(|&id| {
+                let p = ecology::location(id);
+                (
+                    ar_under(p.y),
+                    (p.x / terrang::RUTA).floor() as i32,
+                    (p.z / terrang::RUTA).floor() as i32,
+                )
+            })
+            .collect();
+        self.forest = Forest {
+            revision,
+            marks: active.iter().copied().map(mark).collect(),
+            active,
+        };
+        for key in affected {
+            let Some(b) = self.brickor.get(&key) else {
+                continue;
+            };
+            let (mut rot, timber, lod) = (b.rot.clone(), b.timber.clone(), b.lod);
+            if let Some(mut old) = rot.get_node_or_null("timber") {
+                rot.remove_child(&old);
+                old.queue_free();
+            }
+            self.timber(&mut rot, &timber, lod);
+        }
+    }
+
+    pub(super) fn timber(&mut self, root: &mut Gd<Node3D>, plants: &[Plant], lod: u8) {
+        if plants.is_empty() {
+            return;
+        }
+        let visible = visible_stems(plants, &self.forest.marks, lod);
+        let mut group = Node3D::new_alloc();
+        group.set_name("timber");
+        self.groves(&mut group, &visible, lod);
+        root.add_child(&group);
+    }
+
     pub(super) fn groves(&mut self, root: &mut Gd<Node3D>, plants: &[Plant], lod: u8) {
         let mut stands = BTreeMap::<(u32, Kind), Vec<&Plant>>::new();
         for p in plants {
@@ -32,7 +133,11 @@ impl Varldsvy {
             let origin = batch[0].pos;
             let mut data = Vec::with_capacity(batch.len() * 20);
             for p in batch {
-                let sink = if p.obstacle().is_some() { 0.09 } else { 0.012 };
+                let sink = match p.kind {
+                    Kind::Lily | Kind::Lotus | Kind::ShelfFungus => 0.,
+                    _ if p.obstacle().is_some() => 0.09,
+                    _ => 0.012,
+                };
                 plats(&mut data, p.pos - origin - Vec3::Y * sink, p.yaw, p.scale);
                 let seed = hash(p.pos.x.floor() as i32, p.pos.z.floor() as i32);
                 let light = 0.87 + seed * 0.24;
@@ -42,7 +147,7 @@ impl Varldsvy {
                     light * (1.09 - 0.18 * seed),
                     seed,
                 ]);
-                data.extend([0., 0., 200., 0.]);
+                data.extend([34., 0., 200., 0.]);
             }
             mm.set_buffer(&PackedFloat32Array::from(data.as_slice()));
             let mut node = MultiMeshInstance3D::new_alloc();
@@ -58,4 +163,31 @@ impl Varldsvy {
             root.add_child(&node);
         }
     }
+}
+
+#[test]
+fn distant_roots_share_the_cut_but_the_island_above_does_not() {
+    use Kind::*;
+    let p = Plant {
+        kind: Alder,
+        pos: vec3(-382911.25, 32., 22.),
+        yaw: 1.,
+        scale: 1.,
+    };
+    let other = Plant {
+        pos: p.pos + Vec3::Y * 300.,
+        ..p
+    };
+    let moved = Plant {
+        pos: p.pos - Vec3::Y * 1.25,
+        ..p
+    };
+    let marks = HashSet::from([mark(p.key())]);
+    let near = visible_stems(&[p], &marks, 0);
+    assert_eq!(near.len(), 1);
+    assert_eq!(near[0].kind, Stump);
+    assert_eq!(visible_stems(&[moved], &marks, 1)[0].kind, Stump);
+    assert_eq!(visible_stems(&[moved, other], &marks, 2), vec![other]);
+    assert!(visible_stems(&[Plant { kind: Log, ..p }], &marks, 0).is_empty());
+    assert_eq!(visible_stems(&[p], &HashSet::new(), 0)[0], p);
 }

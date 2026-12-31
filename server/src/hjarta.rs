@@ -3,6 +3,7 @@
 use crate::bok::*;
 use karna::uppdrag::{Journal, Spar};
 mod arbete;
+mod coppice;
 use crate::ipc::*;
 use crate::nod::{RAND, agarfack, slump64};
 use karna::data::*;
@@ -103,6 +104,7 @@ enum H { Nod(u32, Option<TillHjarta>), NyNod(u32, Ror), Udp(SocketAddr, Vec<u8>)
 
 pub struct Val { pub port: u16, pub nodport: u16, pub fil: String, pub tempo: f64, pub importera: bool, pub tak: Option<u32>, pub intern: String, pub starttid: Option<f64>, pub matt: Option<String> }
 pub struct Hjarta {
+    cuts: coppice::Ledger,
     back: crate::strand::Backplats,
     val: Val, bok: Bok, _las: Option<std::fs::File>, kar: HashMap<u64, Kar>, namn: HashMap<String, u64>, noder: BTreeMap<u32, NodI>, agare: Vec<(Cell, u32)>, version: u32, inst: HashMap<u32, Inst>, rumnr: u32,
     saml: Samhalle, klaner: BTreeMap<u32, Klan>, baser: Vec<Bas>, bud: BTreeMap<u64, Bud0>, vagnar: HashMap<u64, (Vagn0, Instant)>,
@@ -142,6 +144,7 @@ impl Hjarta {
         let strand = j("strand_v1").map(|s| serde_json::from_str(&s))
             .transpose().map_err(std::io::Error::other)?.unwrap_or_default();
         let mut h = Hjarta {
+            cuts: coppice::restore(&bok, bas)?,
             back: crate::strand::Backplats::ny(strand, bas),
             saml: j("samhalle").and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default(), klaner: j("klaner").and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default(), baser: j("baser").and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default(), bud: j("bud").and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default(),
             vagnar: j("vagnar").and_then(|s| serde_json::from_str::<Vec<Vagn0>>(&s).ok()).unwrap_or_default().into_iter().map(|v| (v.id, (v, Instant::now()))).collect(),
@@ -208,6 +211,12 @@ impl Hjarta {
     }
     /// Först disken, sedan svaren.
     fn spola(&mut self) {
+        if self.andrat.contains("strand_v1") {
+            let now = self.tid();
+            let previous = self.cuts.len();
+            self.cuts.retain(|_,until| *until > now);
+            if previous != self.cuts.len() { self.andrat.insert("coppice_v1"); }
+        }
         let ids: Vec<u64> = self.kar.iter().filter(|k| k.1.andrad || k.1.smutsig).map(|k| *k.0).collect();
         for id in ids {
             let k = self.kar.get_mut(&id).unwrap();
@@ -217,7 +226,7 @@ impl Hjarta {
             if smutsig || andrad { let mut d = k.d.clone(); d.mer.saker.clear(); let s = serde_json::to_string(&d).unwrap(); self.bok.spara_kar(id, &s); }
             if andrad && let Some(n) = k.nod { let ver = k.ver; let mer = self.mer(id); self.ut.push((n, FranHjarta::Mer { id, ver, mer: Box::new(mer) })); }
         }
-        for a in std::mem::take(&mut self.andrat) { let s = match a { "strand_v1" => serde_json::to_string(&self.back.strand), "samhalle" => serde_json::to_string(&Samhalle { nyss: HashMap::new(), ..self.saml.clone() }), "klaner" => serde_json::to_string(&self.klaner), "baser" => serde_json::to_string(&self.baser), "bud" => serde_json::to_string(&self.bud), _ => serde_json::to_string(&self.vagnar.values().map(|v| &v.0).collect::<Vec<_>>()) }.unwrap(); self.bok.spara(a, &s); }
+        for a in std::mem::take(&mut self.andrat) { let s = match a { "coppice_v1" => serde_json::to_string(&self.cuts), "strand_v1" => serde_json::to_string(&self.back.strand), "samhalle" => serde_json::to_string(&Samhalle { nyss: HashMap::new(), ..self.saml.clone() }), "klaner" => serde_json::to_string(&self.klaner), "baser" => serde_json::to_string(&self.baser), "bud" => serde_json::to_string(&self.bud), _ => serde_json::to_string(&self.vagnar.values().map(|v| &v.0).collect::<Vec<_>>()) }.unwrap(); self.bok.spara(a, &s); }
         self.bok.klar();
         if self.karta_ny { self.karta_ny = false; self.version += 1; let k = self.karta(); for n in self.noder.values() { n.ror.skicka(&FranHjarta::Karta(k.clone())); } }
         if self.baser_nya { self.baser_nya = false; for n in self.noder.values() { n.ror.skicka(&FranHjarta::Baser(self.baser.clone())); } self.sag_varlden(); }
@@ -297,6 +306,7 @@ impl Hjarta {
     fn noder_vantar(&mut self, k: u32, r: Ror) { self.noder.insert(k, NodI { ror: r, udp: String::new(), mesh: String::new(), spelare: 0, ms: 0.0, celler: vec![], narvaro: Default::default(), sedd: Instant::now() }); }
     fn fran_nod(&mut self, n: u32, m: TillHjarta) {
         match m {
+            TillHjarta::Coppice(v) => self.remember_cuts(n, v),
             TillHjarta::Back(v) => for b in v {
                 if let Beroring::Hand(id, ..) = b && !self.kar.get(&id).is_some_and(|k| k.inne && k.nod == Some(n) && k.rum == 0) { continue; }
                 if self.back.beror(b) { self.andrat.insert("strand_v1"); }
@@ -307,6 +317,8 @@ impl Hjarta {
                 i.udp = udp; i.mesh = mesh;
                 i.ror.skicka(&FranHjarta::Du { nod: n }); i.ror.skicka(&FranHjarta::Klocka { tid, tempo: self.val.tempo });
                 i.ror.skicka(&FranHjarta::Baser(self.baser.clone()));
+                let active: Vec<_> = self.cuts.iter().filter(|(_,end)| **end>tid).map(|(&id,&end)|(id,end)).collect();
+                for batch in active.chunks(512) { i.ror.skicka(&FranHjarta::Coppice(batch.to_vec())); }
                 self.balansera(true); self.sag_varlden();
             }
             TillHjarta::Laddning { ms, maxms, efter, byten, varelser, celler, narvaro, vagnar, rum, spelare } => {

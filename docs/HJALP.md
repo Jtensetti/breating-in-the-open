@@ -156,6 +156,8 @@ For a high crossing, follow the drovers’ road from Half a Bridge up to the tur
 
 On soft peat you lose speed. A mount sinks deeper than a walker. Look for dry hummocks and causeways. To cut timber, stand close to a fallen trunk, face it and **left-click** for each strike until the wood breaks.
 
+Beyond the home country, keep striking the same trunk. Two light blows and the heavy follow-through yield two wood. A gap of two world seconds breaks the sequence. You can also cut deadwood and the thick stems of giant cave mushrooms. A low stump marks a fresh cut. The stand recovers in three to seven world minutes once people, animals and fire have moved clear.
+
 ### The first windfall
 
 Visit **Pearwood** in Tern Orchard. Press **E** beside Hettie Purl and choose **Need a hand?** You can follow **The Pip** before you agree to help. Your earlier discoveries still count.

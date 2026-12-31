@@ -186,7 +186,7 @@ impl Omgivning<'_> {
                     ut.push(Hinder { klattra: false, ..Hinder::cyl(NEDRE.x, NEDRE.y, VALV_R, -590., -588.) });
                 }
                 self.varld.plants_near(p, r + 5., |plant| {
-                    if let Some(h) = plant.obstacle() && h.avst(p.x, p.z).0 < r {
+                    if let Some(h) = plant.obstacle() && h.avst(p.x, p.z).0 < r && !self.varld.cut_down(plant.key()) {
                         ut.push(h);
                     }
                 });

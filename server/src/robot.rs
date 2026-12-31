@@ -83,7 +83,7 @@ fn rumprov() -> bool {
     forbered(&f, &(0..n).map(|i| Figur { namn: namn(i), folk: (i % 4) as u8, pos: ingang + vec3((i % 4) as f32 * 0.8, 0.3, (i / 4) as f32 * 0.8), utr: Some(((i % 4) as u8, if mall >= 4 { 1 } else { 0 })), fron: 6, bris: 50, valt: true }).collect::<Vec<_>>());
     let _s = starta(&sv(&format!("varld --port {port} --fil {f} --med-foralder")));
     let varld = Rc::new(Varld::ny());
-    let mut rs: Vec<Robot> = (0..n).map(|i| { let mut r = Robot::ny(&format!("127.0.0.1:{port}"), &namn(i), varld.clone(), (i % 4) as u8); if ms > 0 { r.s.daligt_nat(ms / 2, forlust); } r }).collect();
+    let mut rs: Vec<Robot> = (0..n).map(|i| { let mut r = Robot::ny(&format!("127.0.0.1:{port}"), &namn(i), Rc::new(varld.traveller_view()), (i % 4) as u8); if ms > 0 { r.s.daligt_nat(ms / 2, forlust); } r }).collect();
     if !vanta(&mut rs, 10.0, |r| r.iter().all(|r| r.s.fas == Fas::Inne && r.s.mer.valt)) { println!("inloggning misslyckades: {:?} {}", rs.iter().map(|r| r.s.fas).collect::<Vec<_>>(), rs[0].s.nekad); return false; }
     // Samla gruppen genom inbjudan, sedan in genom porten.
     for i in 1..n { let namn = rs[i].s.namn.clone(); rs[0].s.kmd(Kmd::GruppBjud(namn)); }
@@ -159,7 +159,7 @@ fn cpu(pid: u32) -> f64 { std::fs::read_to_string(format!("/proc/{pid}/stat")).o
 fn skara() -> bool {
     let (fran, till, strid, port, sek): (usize, usize, usize, u16, f32) = (tal("--fran", 0), tal("--till", 100), tal("--strid", 200), tal("--port", 7777), tal("--tid", 30.0));
     let varld = Rc::new(Varld::ny());
-    let mut rs: Vec<Robot> = (fran..till).map(|i| Robot::ny(&format!("127.0.0.1:{port}"), &format!("Robot {i}"), varld.clone(), (i / 4 % 4) as u8)).collect();
+    let mut rs: Vec<Robot> = (fran..till).map(|i| Robot::ny(&format!("127.0.0.1:{port}"), &format!("Robot {i}"), Rc::new(varld.traveller_view()), (i / 4 % 4) as u8)).collect();
     let v = road_links(); let mut s = Slump(fran as u64 + 5);
     let sp = vindpelare(STRIDSPLATS);
     let start = Instant::now(); let mut nasta = Instant::now(); let mut sagd = 0;

@@ -1,8 +1,10 @@
 //! Reusable silhouettes in local metres. The same branch junctions carry
-//! all three distance bands. Only the exposed growth has a wind channel.
+//! all three distance bands. The same wind profile holds across materials.
 use crate::bygg::{B, BLAD, GLOD, Nat};
 use karna::{Vec3, varld::ecology::Kind, vec3};
 use std::f32::consts::TAU;
+
+mod flowers;
 
 const Y: Vec3 = Vec3::Y;
 const TURN: f32 = 2.399963;
@@ -80,15 +82,20 @@ fn pad(b: &mut B, centre: Vec3, size: Vec3, colours: [u32; 3], phase: f32, n: us
             }
     };
     b.ton = 0.11;
+    let material = if b.led[1] > 0. {
+        BLAD
+    } else {
+        crate::bygg::RAK
+    };
     for i in 0..n {
         let (a, z) = (ring(i, false), ring(i + 1, false));
-        b.f(colours[0]).tri(base, z, a);
+        b.f(colours[0]).mask(material).tri(base, z, a);
         if full {
             let (c, e) = (ring(i, true), ring(i + 1, true));
-            b.f(colours[1]).fyr(a, z, e, c);
-            b.f(colours[2]).tri(top, c, e);
+            b.f(colours[1]).mask(material).fyr(a, z, e, c);
+            b.f(colours[2]).mask(material).tri(top, c, e);
         } else {
-            b.f(colours[1 + i % 2]).tri(top, a, z);
+            b.f(colours[1 + i % 2]).mask(material).tri(top, a, z);
         }
     }
     b.ton = 0.06;
@@ -289,8 +296,8 @@ fn fir(b: &mut B, d: usize) {
         };
         for i in 0..n {
             let (a, z) = (rim(i), rim(i + 1));
-            b.f(green).tri(head, a, z);
-            b.f(0x173b38).tri(inside, z, a);
+            b.f(green).mask(BLAD).tri(head, a, z);
+            b.f(0x173b38).mask(BLAD).tri(inside, z, a);
             if d == 0 && i % 2 == 0 {
                 let u = a.with_y(0.).normalize();
                 let side = u.cross(Y);
@@ -379,6 +386,7 @@ fn palm(b: &mut B, d: usize) {
     }
 }
 
+// The grove attaches bracket fungi only while this snag stands.
 fn snag(b: &mut B, d: usize) {
     let fork = vec3(0.08, 3.55, -0.17);
     let snap = vec3(-0.54, 5.87, 0.19);
@@ -422,13 +430,6 @@ fn snag(b: &mut B, d: usize) {
                 0.,
                 4,
             );
-        }
-    }
-    if d == 0 {
-        for j in 0..5 {
-            let a = ray(0.12 + j as f32 * 0.39);
-            let p = fork * (0.28 + 0.05 * j as f32) + a * 0.38;
-            b.f(0xba7545).klot(p, vec3(0.18, 0.069, 0.23), 0, 0.13);
         }
     }
 }
@@ -625,6 +626,19 @@ pub(crate) fn mesh(kind: Kind, detail: u8) -> Nat {
     use Kind::*;
     let d = detail.min(2) as usize;
     let mut b = B::ny();
+    // In a grove, CUSTOM0.xy carries sway per metre and the height of
+    // the rigid base. Buds, stems and luminous tips move as one plant.
+    let (flex, base) = match kind {
+        Oak | Pine | Fir | Alder => (0.023, 1.4),
+        Birch | Palm => (0.035, 1.4),
+        Bluebell | CottonGrass | Willowherb => (0.155, 0.),
+        Reed | Rush | Sedge | Fern | Bracken | GlowFern => (0.105, 0.),
+        Thistle | Bramble | Heather | Heath | Iceflower | SulphurBloom => (0.069, 0.),
+        Agave => (0.022, 0.),
+        Snag | Stump | Log | Litter | Cap | Glow | Moss | Needle | Lily | Lotus | ShelfFungus
+        | CrystalFan => (0., 0.),
+    };
+    b.led = [flex, base, 0., -99.];
     match kind {
         Oak | Pine | Birch | Alder => grove(&mut b, kind, d),
         Fir => fir(&mut b, d),
@@ -667,6 +681,10 @@ pub(crate) fn mesh(kind: Kind, detail: u8) -> Nat {
         }
         Litter | Moss | Needle => duff(&mut b, kind, d),
         Fern | Heath | Rush | Reed | Thistle => understory(&mut b, kind, d),
+        Willowherb | Bluebell | Bracken | Bramble | Sedge | Lily | Lotus | Agave | Heather
+        | CottonGrass | Iceflower | SulphurBloom | ShelfFungus | GlowFern | CrystalFan => {
+            flowers::grow(&mut b, kind, d)
+        }
     }
     b.nat
 }
@@ -675,12 +693,53 @@ pub(crate) fn mesh(kind: Kind, detail: u8) -> Nat {
 mod tests {
     use super::*;
     #[test]
+    fn growth_keeps_attachments_still_and_pads_above_water() {
+        use Kind::*;
+        for d in 0..3 {
+            for k in [ShelfFungus, CrystalFan, Lily, Lotus] {
+                let m = mesh(k, d);
+                assert!(m.led.iter().all(|l| l[0] == 0.));
+                if matches!(k, Lily | Lotus) {
+                    assert!(m.p.iter().all(|p| p.y > 0.02));
+                }
+            }
+            for k in [Oak, Palm, Bracken, GlowFern, Sedge, Bluebell, CottonGrass] {
+                let m = mesh(k, d);
+                assert!(m.led[0][0] > 0.);
+                assert!(m.led.iter().all(|l| *l == m.led[0]));
+                assert!(m.uv.iter().all(|uv| uv[0] == 0.));
+                assert!(m.p.iter().any(|p| p.y <= m.led[0][1]));
+            }
+        }
+    }
+
+    #[test]
     fn growth_retains_scale_and_sheds_triangles() {
         use Kind::*;
+        let colonies = [
+            Willowherb,
+            Bluebell,
+            Bracken,
+            Bramble,
+            Sedge,
+            Lily,
+            Lotus,
+            Agave,
+            Heather,
+            CottonGrass,
+            Iceflower,
+            SulphurBloom,
+            ShelfFungus,
+            GlowFern,
+            CrystalFan,
+        ];
         for k in [
             Oak, Birch, Fir, Pine, Alder, Palm, Snag, Stump, Log, Rush, Fern, Heath, Litter, Cap,
             Glow, Reed, Thistle, Moss, Needle,
-        ] {
+        ]
+        .into_iter()
+        .chain(colonies)
+        {
             let mut last = usize::MAX;
             let mut peak = 0.;
             for d in 0..3 {
@@ -692,13 +751,17 @@ mod tests {
                 }
                 assert!(!m.p.is_empty() && m.p.len() % 3 == 0);
                 assert_eq!(m.p.len(), m.n.len());
-                if matches!(k, Cap | Glow) {
+                if matches!(k, Cap | Glow | CrystalFan | GlowFern) {
                     assert!(m.uv.iter().any(|uv| uv[1] == GLOD));
                 }
                 assert!(
                     triangles > 0 && triangles < last && triangles <= [1000, 260, 90][d as usize],
-                    "{k:?} at {d}"
+                    "{k:?} at {d}, {triangles} triangles"
                 );
+                if colonies.contains(&k) {
+                    // Dense, short-lived cover is instanced by the hundreds.
+                    assert!(triangles <= [336, 120, 60][d as usize], "{k:?} at {d}");
+                }
                 last = triangles;
                 assert!((h - peak).abs() <= 0.25 * peak + 0.14, "{k:?} at {d}");
                 assert!(m.p.iter().all(|p| p.is_finite()));

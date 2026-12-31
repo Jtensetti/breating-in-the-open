@@ -166,6 +166,10 @@ impl Session {
             TillKlient::Borta(a) => { if let Some(v) = self.vag.iter_mut().find(|v| v.lank.token == token) { for x in a { if let Some(id) = v.alias.remove(&x) && senast { self.andra.remove(&id); } } } }
             TillKlient::RensaFalt => if senast { self.falt.clear(); },
             TillKlient::Falt(f) => if senast { for (x, z, v) in f { match v { Some(n) => { self.falt.insert((x, z), Falt::fran(n)); } None => { self.falt.remove(&(x, z)); } } } }
+            TillKlient::Coppice { reset, changes } => if senast {
+                if reset { self.varld.reset_cuts(); }
+                for (id,removed) in changes { self.varld.cut(id,removed); }
+            },
             TillKlient::Fallda(f) => for (id, b) in f { if b { self.borta.insert(id); } else { self.borta.remove(&id); } }
             TillKlient::Instans(m) => if senast { self.mote = None; self.mall = m; self.rum = match m { Some(m) => Rum::Instans(Box::new(Instans::ny(m as usize))), None => Rum::Varld }; self.falt.clear(); self.andra.clear(); self.ut.push(TillKlient::Instans(m)); }
             TillKlient::Jag(j) => { self.mer = (*j).clone(); self.ut.push(TillKlient::Jag(j)); }
@@ -241,6 +245,25 @@ impl Session {
 mod tests {
     use super::*;
     use crate::data::Sort;
+
+    #[test]
+    fn only_the_current_worker_can_replace_the_stand_after_handoff() {
+        let w = Rc::new(Varld::ny());
+        let mut s = Session::ny("127.0.0.1:1234", "Oak", "forest", w.clone()).unwrap();
+        let delta = |reset, changes| TillKlient::Coppice { reset, changes };
+        s.anslut(":1235", 41);
+        s.meddelande(10, 41, delta(true, vec![(3, true)]));
+        assert!(w.cut_down(3));
+        s.anslut(":1236", 42);
+        s.meddelande(11, 42, delta(true, vec![(4, true)]));
+        let rev = w.cut_revision();
+        s.meddelande(12, 41, delta(true, vec![(3, true)]));
+        s.meddelande(13, 42, delta(false, vec![(4, true)]));
+        assert_eq!(rev, w.cut_revision());
+        assert!(!w.cut_down(3) && w.cut_down(4));
+        s.meddelande(14, 42, delta(false, vec![(4, false)]));
+        assert!(w.active_cuts().is_empty());
+    }
 
     #[test]
     fn death_ends_only_the_matching_windup_before_visibility_removal() {

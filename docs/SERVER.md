@@ -2,6 +2,8 @@
 
 The game includes the `server` executable. You can run it independently. The repository contains the full source code.
 
+Update the client, host and all workers together for protocol 10. The host now saves active cuts alongside the world clock. Earlier saves without a harvest record start with intact outer woods.
+
 ## At home
 
 Choose the solo option in the game menu. The game starts the server on your computer. It listens locally and needs no internet connection.

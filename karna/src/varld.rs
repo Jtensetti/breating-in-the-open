@@ -458,7 +458,14 @@ pub fn mark_typ(x: f32, z: f32, h: f32, ny: f32) -> Mark {
 }
 
 pub struct Bit { pub h: [f32; K * K], pub mark: [Mark; RAST * RAST], pub obj: Vec<Obj>, growth: std::cell::OnceCell<Vec<ecology::Plant>> }
-pub struct Varld { bitar: RefCell<HashMap<(bool, i32, i32), Rc<Bit>>>, platser: HashMap<(bool, i32, i32), Vec<Obj>>, pub gap_oppet: Cell<bool> }
+type Chunk = (bool, i32, i32);
+pub struct Varld {
+    bitar: Rc<RefCell<HashMap<Chunk, Rc<Bit>>>>,
+    platser: Rc<HashMap<Chunk, Vec<Obj>>>,
+    pub gap_oppet: Cell<bool>,
+    cuts: RefCell<std::collections::HashSet<u64>>,
+    cut_revision: Cell<u64>,
+}
 impl Default for Varld { fn default() -> Self { Self::ny() } }
 
 pub fn ar_under(y: f32) -> bool { y < UNDER + 260.0 }
@@ -477,9 +484,20 @@ impl Varld {
             if o.id == 0 { o.id = 0x8000_0000 | i as u32; }
             platser.entry((under, (o.pos.x / BIT).floor() as i32, (o.pos.z / BIT).floor() as i32)).or_default().push(o);
         }
-        let mut world = Varld { bitar: Default::default(), platser, gap_oppet: Cell::new(false) };
+        let mut world = Varld { bitar: Default::default(), platser: Rc::new(platser), gap_oppet: Cell::new(false), cuts: Default::default(), cut_revision: Cell::new(0) };
         roadside::set_up(&mut world);
         world
+    }
+    /// Load-test travellers can share immutable terrain and its lazy cache.
+    /// Each one receives different changes from the server at its own position.
+    pub fn traveller_view(&self) -> Self {
+        Self {
+            bitar: self.bitar.clone(),
+            platser: self.platser.clone(),
+            gap_oppet: Cell::new(self.gap_oppet.get()),
+            cuts: Default::default(),
+            cut_revision: Cell::new(0),
+        }
     }
     /// Glöm bitar långt bort. Klienten behåller bara det som är nära.
     pub fn glom(&self, mitt: Vec3, radie: f32) {

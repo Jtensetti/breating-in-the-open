@@ -98,12 +98,19 @@ fn streamed_roots_match_the_host_across_layers_seams_and_detail_changes() {
     let at = (expanse::reach::SIGHTS[11].1 / RUTA).floor().as_ivec2();
     let mut visible = [[0; 3]; 3];
     let mut moved = false;
+    let mut fine = [0; 3];
     for (x, z) in [(at.x - 1, at.y), (at.x, at.y), (at.x - 16, at.y + 16)] {
         for below in [false, true] {
             let key = (below, x, z);
             let host_plants = host_roots(&host, key);
             for lod in [2, 1, 0] {
                 let tile = stream(&worker, key, lod);
+                for plant in &tile.accents {
+                    assert_eq!(lod, 0);
+                    assert!(owns(key, plant.pos));
+                    assert!(plant.obstacle().is_none() && plant.yield_item().is_none());
+                    fine[layer(plant.pos)] += 1;
+                }
                 let mut drawn = BTreeMap::new();
                 for &plant in &tile.vegetation {
                     assert!(owns(key, plant.pos), "Crossed a seam {key:?} {plant:?}");
@@ -157,6 +164,7 @@ fn streamed_roots_match_the_host_across_layers_seams_and_detail_changes() {
         }
     }
     assert!(visible.iter().flatten().all(|&n| n > 0), "{visible:?}");
+    assert!(fine.into_iter().all(|n| n > 0), "{fine:?}");
     assert!(moved, "No coarse-ground reprojection exercised");
 }
 

@@ -6,7 +6,7 @@
 
 ## Play on Mac
 
-The [vegetation build](STAGE2_VEGETATION.md) is `Veyr-2.5-Vegetation-macOS.zip` (30 December 2026). At the title screen press **F8**, **Tab**, then **V**. From Candlewick Reach go left once to The Last Orchard, or right eleven times to Larkwood. Use **1 / 2 / 3** to compare the same address above and below ground. Both the local host and the game client need this build to agree on trees and grip.
+The [vegetation build](STAGE2_VEGETATION.md) is `Veyr-2.5.1-Wildwood-macOS.zip` (31 December 2026). At the title screen press **F8**, **Tab**, then **V**. From Candlewick Reach go left once to The Last Orchard, or right eleven times to Larkwood. Use **1 / 2 / 3** to compare the same address above and below ground. Look for bramble in the old rows and shelf fungi on trunks. In play, a felled tree leaves the same opening for other travellers. Upgrade the host and client together for protocol 10.
 
 The [natural processes build](STAGE2_WATER.md) is `Veyr-2.4-Natural-Processes-macOS.zip` (30 December 2026). At the title screen press **F8**, then **Tab** and **R**. Follow Wickwater from the ice to the sea. Use **Right** twice to reach Ovenbird Harbour, then press **R** to visit The Scald and its neighbouring lava channel. In play, follow either arm of the brook at Kite’s End to the pool below the island.
 

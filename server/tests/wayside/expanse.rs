@@ -45,15 +45,84 @@ fn three_floors_at_one_distant_address_survive_a_real_walk_and_restart() {
 }
 
 fn place_before_login(world: &Fixture, start: Vec3) {
+    place_character(world, PLAYER, start);
+}
+
+fn place_character(world: &Fixture, name: &str, start: Vec3) {
     let db = rusqlite::Connection::open(world.0.join("wayside.db")).unwrap();
     let position = serde_json::to_string(&start).unwrap();
     let changed = db
         .execute(
             "UPDATE kar SET data = json_set(data, '$.pos', json(?1)) WHERE namn = ?2",
-            [position.as_str(), PLAYER],
+            [position.as_str(), name],
         )
         .unwrap();
     assert_eq!(changed, 1);
+}
+
+#[test]
+fn two_players_share_the_felled_birch_and_only_one_keeps_the_wood_after_reload() {
+    use karna::varld::ecology::Kind;
+    let woods = Varld::ny();
+    let q = reach::SIGHTS[11].1;
+    let mut first = None;
+    woods.plants_near(vec3(q.x, 30., q.y), 128., |p| {
+        if first.is_none() && p.kind == Kind::Birch {
+            first = Some(*p);
+        }
+    });
+    let tree = first.unwrap();
+    let key = tree.key();
+    let at = tree.pos - Vec3::Z * (tree.obstacle().unwrap().r + 0.95);
+    let at = at.with_y(surface_floor(at.x, at.z));
+    let watch = at + Vec3::X * 5.;
+    let watch = watch.with_y(surface_floor(watch.x, watch.z));
+    let mut world = Fixture::new();
+    let other = "Fenn";
+    {
+        let server = world.start(None);
+        let _one = server.login(PLAYER);
+        let _two = server.login(other);
+    }
+    place_character(&world, PLAYER, at);
+    place_character(&world, other, watch);
+
+    let wood = |s: &Session| s.mer.antal(Sak::Tra);
+    let balance;
+    {
+        let server = world.start(None);
+        let mut pair = [server.login(PLAYER), server.login(other)];
+        assert!(pair[0].jag.kropp.pos.distance(at) < 0.2);
+        balance = [wood(&pair[0]), wood(&pair[1])];
+        assert!(pair.iter().all(|s| !s.varld.cut_down(key)));
+        // Ordinary attack input over the socket, including releases.
+        for frame in 0..96 {
+            let press = frame % 16 == 0;
+            tick(
+                &mut pair,
+                Indata {
+                    knappar: if press { knapp::SLAG } else { 0 },
+                    ..Default::default()
+                },
+            );
+            if pair[0].varld.cut_down(key) {
+                break;
+            }
+        }
+        until(&mut pair, "shared cut and wood", |c| {
+            c.iter().all(|s| s.varld.cut_down(key)) && wood(&c[0]) == balance[0] + 2
+        });
+        assert_eq!(wood(&pair[1]), balance[1]);
+    }
+    {
+        let server = world.start(None);
+        for (name, expected) in [(other, balance[1]), (PLAYER, balance[0] + 2)] {
+            let mut s = server.login(name);
+            wait(&mut s, "harvest after restart", |s| s.varld.cut_down(key));
+            assert_eq!(wood(&s), expected);
+        }
+    }
+    world.audit();
 }
 
 #[test]
