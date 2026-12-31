@@ -51,6 +51,7 @@ func _inspect(i: int) -> void:
 	if m.height < tall.x or m.height > tall.y: say.call("stands %.2f m" % m.height)
 	var count := m.bones.get_width() / 3
 	var tris := []
+	var cloth := []
 	for a: Array in surfaces[i]:
 		var at: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
 		var joints: PackedByteArray = a[Mesh.ARRAY_CUSTOM0]
@@ -58,7 +59,11 @@ func _inspect(i: int) -> void:
 		var tri: PackedInt32Array = a[Mesh.ARRAY_INDEX]
 		tris.append(tri.size() / 3)
 		var hues := {}
-		for c: Color in a[Mesh.ARRAY_COLOR]: hues[c.to_rgba32() & 0xf0f0f000] = true
+		var dyed := 0.0
+		for c: Color in a[Mesh.ARRAY_COLOR]:
+			hues[c.to_rgba32() & 0xf0f0f000] = true
+			if c.a > 0.497: dyed += 1.0
+		cloth.append(dyed / at.size())
 		if hues.size() < 4: say.call("has only %d colours" % hues.size())
 		for v in at.size():
 			var sum := 0
@@ -103,6 +108,7 @@ func _inspect(i: int) -> void:
 			# The shader lays trains and long cloaks on the floor. V416 has the
 			# longest, 0.49 m. Anything beyond that is a broken pose.
 			if clip == "sit" and low < -0.5: say.call("sits %.2f m through the floor" % -low)
+	print("CLOTH %s %.2f %.2f" % [m.id, cloth[0], cloth[1]])
 	if tris[1] >= tris[0]: say.call("is no lighter from afar")
 	var near := m.near.get_aabb()
 	var far := m.far.get_aabb()

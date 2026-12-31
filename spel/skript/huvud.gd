@@ -116,6 +116,8 @@ func _ready() -> void:
 	sol.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
 	sol.directional_shadow_max_distance = 90.0
 	sol.shadow_blur = 1.4
+	# Low sun draws the shadow map's own grid on open sand with less.
+	sol.shadow_normal_bias = 5.0
 	add_child(atmosphere)
 	atmosphere.setup(miljo, himmel)
 	add_child(sol)

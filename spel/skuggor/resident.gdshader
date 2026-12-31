@@ -10,6 +10,9 @@ uniform vec3 from_rows;
 uniform vec3 to_rows;
 uniform float blend = 1.0;
 uniform float present = 1.0;
+// Turn in radians, strength and brightness of the cloth. Then skin, fur and hair.
+uniform vec3 dye = vec3(0.0, 1.0, 1.0);
+uniform float tone = 1.0;
 varying vec3 rest;
 varying flat float shine;
 
@@ -32,7 +35,18 @@ mat4 posed(ivec4 j, vec4 w, vec3 rows) {
 
 void vertex() {
 	rest = VERTEX;
-	shine = COLOR.a;
+	// The bake marks cloth in the top half of alpha, metal below it.
+	float cloth = step(0.497, COLOR.a);
+	shine = (COLOR.a - 0.5 * cloth) * 2.0;
+	if (cloth > 0.5) {
+		vec3 c = COLOR.rgb;
+		vec3 axis = vec3(0.57735);
+		float grey = dot(c, vec3(0.333));
+		c = c * cos(dye.x) + cross(axis, c) * sin(dye.x) + axis * dot(axis, c) * (1.0 - cos(dye.x));
+		COLOR.rgb = clamp(mix(vec3(grey), c, dye.y) * dye.z, 0.0, 1.0);
+	} else {
+		COLOR.rgb = min(COLOR.rgb * tone, vec3(1.0));
+	}
 	ivec4 j = ivec4(CUSTOM0 * 255.0 + 0.5);
 	vec4 w = CUSTOM1 / max(0.01, dot(CUSTOM1, vec4(1.0)));
 	mat4 m = posed(j, w, to_rows);

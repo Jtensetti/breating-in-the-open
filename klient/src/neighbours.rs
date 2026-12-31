@@ -108,7 +108,7 @@ impl Neighbours {
         Some(fits[p.look as usize % fits.len()])
     }
 
-    /// Adds rows of serial, model, x, y, z, facing, clip and clip rate.
+    /// Adds rows of serial, model, x, y, z, facing, clip, clip rate and `Person::own`.
     #[allow(clippy::too_many_arguments)]
     pub fn step(&mut self, world: &Varld, t: f64, eye: Vec3, me: Option<Vec3>, dt: f32, limit: usize, reach: f32, out: &mut Vec<f32>) {
         if self.pace.is_empty() {
@@ -198,7 +198,7 @@ impl Neighbours {
             let yielding = me.filter(|_| clip != LIE && clip != SIT);
             let (pos, yaw, clip) = s.stance.ease(goal, face, clip, yielding, dt);
             let rate = if clip == WALK { s.life.person.speed() / self.pace[s.model] } else { 1. };
-            out.extend([s.serial as f32, s.model as f32, pos.x, pos.y, pos.z, yaw, clip, rate]);
+            out.extend([s.serial as f32, s.model as f32, pos.x, pos.y, pos.z, yaw, clip, rate, s.life.person.own()]);
         }
     }
 
@@ -253,7 +253,7 @@ mod tests {
                 n.step(&world, t, eye, None, 0.1, 60, 120., &mut rows);
                 std::thread::sleep(std::time::Duration::from_millis(5));
             }
-            rows.len() / 8
+            rows.len() / crate::residents::ROW
         };
         assert!(look(&mut n, door, clock) > 0, "an empty street");
         let ids = |n: &Neighbours| n.lives.iter().filter(|(_, s)| s.life.home().pos.distance(door) < 200.).map(|(id, s)| (*id, s.model)).collect::<HashSet<_>>();

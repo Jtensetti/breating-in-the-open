@@ -90,6 +90,11 @@ impl Person {
         };
         (1.18 + 0.22 * self.temper[1]) * age
     }
+    /// One number from 0 to 1 that sets their build and dyes. Golden steps keep
+    /// a family apart even when they wear the same cut.
+    pub fn own(&self) -> f32 {
+        (self.look as f64 * 0.618_034).fract() as f32
+    }
     fn works(&self) -> bool {
         (15..70).contains(&self.age)
     }
@@ -716,6 +721,17 @@ mod tests {
     }
 
     /// A trade is one bench for one person, in the district where they live.
+    #[test]
+    fn a_family_can_be_told_apart() {
+        for d in outer() {
+            for b in d.buildings.iter().step_by(40) {
+                let own: Vec<f32> = household(d, b, 0).iter().map(Person::own).collect();
+                for (i, a) in own.iter().enumerate() {
+                    assert!((0. ..=1.).contains(a) && own[..i].iter().all(|b| (a - b).abs() > 0.05), "{own:?}");
+                }
+            }
+        }
+    }
     #[test]
     fn every_trade_has_its_own_bench() {
         let (mut benches, mut hands, mut grown) = (0, 0, 0);

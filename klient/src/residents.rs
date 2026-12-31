@@ -77,6 +77,8 @@ pub struct Streets {
     serial: u32,
 }
 
+/// Numbers per row handed to spel/skript/residents.gd.
+pub const ROW: usize = 9;
 pub const IDLE: f32 = 0.;
 pub const WALK: f32 = 1.;
 pub const CRAFT: f32 = 2.;
@@ -276,7 +278,8 @@ impl Streets {
         out
     }
 
-    /// Rows of id, model, x, y, z, facing, clip and clip rate, nearest first.
+    /// Rows of id, model, x, y, z, facing, clip, clip rate and what sets
+    /// their build and dyes, nearest first.
     #[allow(clippy::too_many_arguments)]
     pub fn step(&mut self, world: &Varld, t: f64, hour: f32, eye: Vec3, me: Option<Vec3>, dt: f32, limit: usize, reach: f32) -> Vec<f32> {
         if self.cast.is_empty() || self.ready.as_ref().is_some_and(|j| !j.is_finished()) {
@@ -319,7 +322,7 @@ impl Streets {
             };
             let (pos, yaw, clip) = p.now.ease(goal, face, clip, me, dt);
             let rate = if clip == WALK { p.speed / self.cast[p.model].pace } else { 1. };
-            out.extend([p.id as f32, p.model as f32, pos.x, pos.y, pos.z, yaw, clip, rate]);
+            out.extend([p.id as f32, p.model as f32, pos.x, pos.y, pos.z, yaw, clip, rate, p.phase / TAU]);
         }
         out
     }

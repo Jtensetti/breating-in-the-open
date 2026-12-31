@@ -544,7 +544,7 @@ impl Varldsvy {
         let limit = limit.max(0) as usize;
         let mut rows = vec![];
         self.neighbours.step(&world, t, g3(eye), me, dt, limit, reach, &mut rows);
-        rows.extend(self.streets_folk.step(&world, t, hour, g3(eye), me, dt, limit - rows.len() / 8, reach));
+        rows.extend(self.streets_folk.step(&world, t, hour, g3(eye), me, dt, limit - rows.len() / residents::ROW, reach));
         rows.into_iter().collect()
     }
     /// The animals drawn last frame as `[name, position]`, nearest first.

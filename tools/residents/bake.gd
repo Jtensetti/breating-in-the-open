@@ -56,6 +56,7 @@ func _bake(plate: Dictionary, from: String) -> bool:
 	model.people = plate.people
 	model.region = REGIONS.find(plate.region)
 	model.body = BODIES.find(plate.role)
+	var body_colours := {}
 	for tier in ["40m", "120m"]:
 		var got := _open("%s/lod/%s/%s.glb" % [from, tier, plate.id])
 		if got.is_empty():
@@ -64,7 +65,7 @@ func _bake(plate: Dictionary, from: String) -> bool:
 		var scene: Node = got[1]
 		var body: Node = scene.find_children("*", "MeshInstance3D", true, false)[0]
 		var skeleton: Skeleton3D = scene.find_children("*", "Skeleton3D", true, false)[0]
-		var mesh := _mesh((got[0] as GLTFState).meshes)
+		var mesh := _mesh((got[0] as GLTFState).meshes, _bare(skeleton, body.skin), body_colours)
 		if tier == "40m":
 			model.near = mesh
 			model.height = mesh.get_aabb().end.y
@@ -78,7 +79,10 @@ func _bake(plate: Dictionary, from: String) -> bool:
 	return error == OK
 
 ## Wings, hoods and coats can be meshes of their own. All follow one skin.
-func _mesh(sources: Array[GLTFMesh]) -> ArrayMesh:
+## `bare` marks the joints of head, hands, wings and tail. Colours found there
+## are skin, fur, hair or a hat and keep their hue. All others are cloth. The far mesh reuses the
+## `body` colours of the near one, so nobody changes clothes with distance.
+func _mesh(sources: Array[GLTFMesh], bare: Array[bool], body: Dictionary) -> ArrayMesh:
 	var out := []
 	out.resize(Mesh.ARRAY_MAX)
 	var at := PackedVector3Array()
@@ -128,6 +132,15 @@ func _mesh(sources: Array[GLTFMesh]) -> ArrayMesh:
 					weights.append(v)
 					left -= v
 				weights[weights.size() - 4] += left
+	for i in at.size():
+		var lead := 0
+		for k in 4:
+			if weights[i * 4 + k] > weights[i * 4 + lead]: lead = k
+		if bare[joints[i * 4 + lead]]: body[colour[i].to_rgba32() & 0xf8f8f800] = true
+	for i in at.size():
+		var c := colour[i]
+		var cloth := c.a < 0.3 and not body.has(c.to_rgba32() & 0xf8f8f800)
+		colour[i].a = c.a * 0.49 + (0.5 if cloth else 0.0)
 	out[Mesh.ARRAY_VERTEX] = at
 	out[Mesh.ARRAY_NORMAL] = normal
 	out[Mesh.ARRAY_COLOR] = colour
@@ -137,6 +150,14 @@ func _mesh(sources: Array[GLTFMesh]) -> ArrayMesh:
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, out, [], {}, FLAGS)
 	return mesh
+
+func _bare(skeleton: Skeleton3D, skin: Skin) -> Array[bool]:
+	var bare: Array[bool] = []
+	for j in skin.get_bind_count():
+		var bone := skin.get_bind_bone(j)
+		var name := String(skin.get_bind_name(j)) if bone < 0 else skeleton.get_bone_name(bone)
+		bare.append(["head", "hand", "ear", "crest", "feel", "fan", "fore_", "hind_", "tail"].any(func(p: String) -> bool: return name.begins_with(p)))
+	return bare
 
 func _clips(model: ResidentModel, scene: Node, skeleton: Skeleton3D, skin: Skin) -> void:
 	var player: AnimationPlayer = scene.find_children("*", "AnimationPlayer", true, false)[0]

@@ -44,7 +44,7 @@ func step(varld: Node, hour: float, eye: Vector3, delta: float, quality: int) ->
 	_collect()
 	var rows: PackedFloat32Array = varld.residents(hour, eye, delta, LIMIT[quality], REACH[quality])
 	var seen := {}
-	for r in range(0, rows.size(), 8):
+	for r in range(0, rows.size(), 9):
 		var id := int(rows[r])
 		var at := Vector3(rows[r + 2], rows[r + 3], rows[r + 4])
 		var figure: ResidentFigure = _figures.get(id)
@@ -53,7 +53,7 @@ func step(varld: Node, hour: float, eye: Vector3, delta: float, quality: int) ->
 			if got.is_empty(): continue
 			figure = ResidentFigure.new()
 			add_child(figure)
-			figure.dress(got[0], got[1], fposmod(id * 0.731, 7.0))
+			figure.dress(got[0], got[1], fposmod(id * 0.731, 7.0), rows[r + 8])
 			figure.set_meta("model", int(rows[r + 1]))
 			_figures[id] = figure
 		seen[id] = true
@@ -61,10 +61,10 @@ func step(varld: Node, hour: float, eye: Vector3, delta: float, quality: int) ->
 		if clip == LIE:
 			# On their back with the head by the wall.
 			var head := Vector3(sin(rows[r + 5]), 0.0, cos(rows[r + 5]))
-			figure.transform = Transform3D(Basis(head.cross(Vector3.UP), head, Vector3.UP), at - head * figure.model.height * 0.5 + Vector3.UP * 0.12)
+			figure.transform = Transform3D(Basis(head.cross(Vector3.UP), head, Vector3.UP), at - head * figure.model.height * 0.5 + Vector3.UP * 0.12).scaled_local(figure.build)
 			clip = 0
 		else:
-			figure.transform = Transform3D(Basis(Vector3.UP, rows[r + 5]), at)
+			figure.transform = Transform3D(Basis(Vector3.UP, rows[r + 5]), at).scaled_local(figure.build)
 		figure.step(delta, clip, rows[r + 7], at.distance_to(eye) < CLOSE[quality], false)
 	for id: int in _figures.keys():
 		if not seen.has(id):
