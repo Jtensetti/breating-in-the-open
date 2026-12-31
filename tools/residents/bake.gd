@@ -64,7 +64,7 @@ func _bake(plate: Dictionary, from: String) -> bool:
 		var scene: Node = got[1]
 		var body: Node = scene.find_children("*", "MeshInstance3D", true, false)[0]
 		var skeleton: Skeleton3D = scene.find_children("*", "Skeleton3D", true, false)[0]
-		var mesh := _mesh((got[0] as GLTFState).meshes[0].mesh)
+		var mesh := _mesh((got[0] as GLTFState).meshes)
 		if tier == "40m":
 			model.near = mesh
 			model.height = mesh.get_aabb().end.y
@@ -77,7 +77,8 @@ func _bake(plate: Dictionary, from: String) -> bool:
 	print("%s %s · %s · %.2f m · %.2f m/s" % [model.id, model.people, model.title, model.height, model.pace])
 	return error == OK
 
-func _mesh(source: ImporterMesh) -> ArrayMesh:
+## Wings, hoods and coats can be meshes of their own. All follow one skin.
+func _mesh(sources: Array[GLTFMesh]) -> ArrayMesh:
 	var out := []
 	out.resize(Mesh.ARRAY_MAX)
 	var at := PackedVector3Array()
@@ -86,45 +87,47 @@ func _mesh(source: ImporterMesh) -> ArrayMesh:
 	var joints := PackedByteArray()
 	var weights := PackedByteArray()
 	var index := PackedInt32Array()
-	for s in source.get_surface_count():
-		var a := source.get_surface_arrays(s)
-		var mat := source.get_surface_material(s) as BaseMaterial3D
-		var base := at.size()
-		var p: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
-		at.append_array(p)
-		normal.append_array(a[Mesh.ARRAY_NORMAL])
-		for i: int in a[Mesh.ARRAY_INDEX]: index.append(base + i)
-		var vertex_colour = a[Mesh.ARRAY_COLOR]
-		var uv = a[Mesh.ARRAY_TEX_UV]
-		var image: Image = null
-		if mat and mat.albedo_texture:
-			image = mat.albedo_texture.get_image()
-			if image.is_compressed(): image.decompress()
-			# A texel of a small mip stands for the cloth around the vertex.
-			image.convert(Image.FORMAT_RGBA8)
-			while image.get_width() > 256: image.shrink_x2()
-		var shine := 0.0 if not mat else mat.metallic
-		for i in p.size():
-			# Vertex colours of glTF are linear, textures and factors are not.
-			var c := Color.WHITE
-			if vertex_colour: c = (vertex_colour[i] as Color).linear_to_srgb()
-			if mat: c *= mat.albedo_color
-			if image:
-				var q := Vector2(fposmod(uv[i].x, 1.0), fposmod(uv[i].y, 1.0)) * Vector2(image.get_size() - Vector2i.ONE)
-				c *= image.get_pixelv(q)
-			c.a = shine
-			colour.append(c)
-		var b: PackedInt32Array = a[Mesh.ARRAY_BONES]
-		var w: PackedFloat32Array = a[Mesh.ARRAY_WEIGHTS]
-		var per := b.size() / p.size()
-		for i in p.size():
-			var left := 255
-			for k in 4:
-				joints.append(b[i * per + k])
-				var v := clampi(roundi(w[i * per + k] * 255.0), 0, left)
-				weights.append(v)
-				left -= v
-			weights[weights.size() - 4] += left
+	for part in sources:
+		var source := part.mesh
+		for s in source.get_surface_count():
+			var a := source.get_surface_arrays(s)
+			var mat := source.get_surface_material(s) as BaseMaterial3D
+			var base := at.size()
+			var p: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+			at.append_array(p)
+			normal.append_array(a[Mesh.ARRAY_NORMAL])
+			for i: int in a[Mesh.ARRAY_INDEX]: index.append(base + i)
+			var vertex_colour = a[Mesh.ARRAY_COLOR]
+			var uv = a[Mesh.ARRAY_TEX_UV]
+			var image: Image = null
+			if mat and mat.albedo_texture:
+				image = mat.albedo_texture.get_image()
+				if image.is_compressed(): image.decompress()
+				# A texel of a small mip stands for the cloth around the vertex.
+				image.convert(Image.FORMAT_RGBA8)
+				while image.get_width() > 256: image.shrink_x2()
+			var shine := 0.0 if not mat else mat.metallic
+			for i in p.size():
+				# Vertex colours of glTF are linear, textures and factors are not.
+				var c := Color.WHITE
+				if vertex_colour: c = (vertex_colour[i] as Color).linear_to_srgb()
+				if mat: c *= mat.albedo_color
+				if image:
+					var q := Vector2(fposmod(uv[i].x, 1.0), fposmod(uv[i].y, 1.0)) * Vector2(image.get_size() - Vector2i.ONE)
+					c *= image.get_pixelv(q)
+				c.a = shine
+				colour.append(c)
+			var b: PackedInt32Array = a[Mesh.ARRAY_BONES]
+			var w: PackedFloat32Array = a[Mesh.ARRAY_WEIGHTS]
+			var per := b.size() / p.size()
+			for i in p.size():
+				var left := 255
+				for k in 4:
+					joints.append(b[i * per + k])
+					var v := clampi(roundi(w[i * per + k] * 255.0), 0, left)
+					weights.append(v)
+					left -= v
+				weights[weights.size() - 4] += left
 	out[Mesh.ARRAY_VERTEX] = at
 	out[Mesh.ARRAY_NORMAL] = normal
 	out[Mesh.ARRAY_COLOR] = colour

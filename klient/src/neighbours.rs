@@ -38,6 +38,8 @@ pub struct Neighbours {
     asked: Option<(Layer, Vec2)>,
     /// Whoever stands within reach of a greeting.
     close: Option<u64>,
+    /// Hearths with somebody awake beside them, for the lights.
+    pub hearths: Vec<Vec3>,
     serial: u32,
 }
 
@@ -140,6 +142,9 @@ impl Neighbours {
         }
 
         self.close = None;
+        self.hearths.clear();
+        let hour = (t / people::DAY + 0.36).fract();
+        let dark = !(0.27..0.75).contains(&hour);
         let mut close = 2.6;
         let mut near = vec![];
         for s in self.lives.values_mut() {
@@ -153,6 +158,13 @@ impl Neighbours {
                 s.due = t + ((d - reach) / 40.).clamp(0.1, 6.) as f64;
                 s.stance = Stance::default();
                 continue;
+            }
+            // Lit for cooking, and for company after dark.
+            let fire = s.life.hearth;
+            if now.doing == Doing::Cook || dark && now.indoors && now.doing != Doing::Sleep && fire.distance(now.at.at) < 7. {
+                if !self.hearths.contains(&fire) {
+                    self.hearths.push(fire);
+                }
             }
             near.push((d, now, s));
         }

@@ -187,6 +187,7 @@ impl Varldsvy {
             self.skyline(p, self.rumsmall >= 0);
             let mut lights = vec![];
             streets::spill(p, &mut lights);
+            self.hearthlight(p, dt, &mut lights);
             self.near_lights(&mut lights, false);
             self.wildlife(self.tid as f64, p, None, dt);
             if let Some((key, at, yaw)) = self.review {
@@ -1250,6 +1251,17 @@ impl Varldsvy {
         }
     }
 
+    /// Flames and light from every hearth that somebody keeps.
+    fn hearthlight(&mut self, eye: Vec3, dt: f32, lights: &mut Vec<(f32, Vec3, u32, f32)>) {
+        for &at in &self.neighbours.hearths {
+            let d = at.distance(eye);
+            // shortcut: no shadows, so the glow reaches a neighbour's wall. Give it a room box when rooms get reflection probes
+            lights.push((d, at + Vec3::Y * 0.9, 0xff9a4a, 13.));
+            if d < 20. && self.moln.s.f() < dt * 14. {
+                self.moln.eld(at - Vec3::Y * 0.2, 0.14);
+            }
+        }
+    }
     /// Eldar, ångmoln, lampor, uppvindar och det som svävar i luften.
     fn omgivning(&mut self, s: &Session, p: Vec3, kam: Vec3, dt: f32) {
         let mut ljus: Vec<(f32, Vec3, u32, f32)> = vec![];
@@ -1287,6 +1299,7 @@ impl Varldsvy {
         for ((x, z), v) in rutor { let m = vec3(x as f32 * RUTA + 1.0, p.y, z as f32 * RUTA + 1.0); let d = vec2(m.x - p.x, m.z - p.z).length(); if d > 65.0 || !matches!(v, Falt::Eld | Falt::Anga | Falt::Kvav) { continue; } let y = if sky { let Some(y)=o_yta(m.x,m.z) else {continue}; y } else {o.mark(m)}; let q = vec3(m.x, y.max(o.vatten(m)), m.z); let t = self.moln.s.f(); match v { Falt::Eld => { if t < dt * 22.0 * tat { self.moln.eld(q, 0.9); } ljus.push((d + 3.0, q + Vec3::Y, 0xff7a2a, 11.0)); } Falt::Anga => if t < dt * 7.0 * tat { self.moln.anga(q, 1.0); }, _ => if t < dt * 4.0 * tat { self.moln.kvav(q); } } }
 
         if !i_rum && !under { streets::spill(p, &mut ljus); }
+        if !i_rum { self.hearthlight(kam, dt, &mut ljus); }
         self.near_lights(&mut ljus, i_rum || under);
         // Outside the eaves the rain stays visible even when the traveller
         // takes shelter. Share the local cover mask with the ground shader.

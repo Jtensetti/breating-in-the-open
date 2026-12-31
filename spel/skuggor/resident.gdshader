@@ -38,6 +38,8 @@ void vertex() {
 	mat4 m = posed(j, w, to_rows);
 	if (blend < 0.99) { m = posed(j, w, from_rows) * (1.0 - blend) + m * blend; }
 	VERTEX = (m * vec4(VERTEX, 1.0)).xyz;
+	// A long skirt settles on the floor around a bench.
+	VERTEX.y = max(VERTEX.y, 0.008);
 	NORMAL = normalize(mat3(m) * NORMAL);
 }
 

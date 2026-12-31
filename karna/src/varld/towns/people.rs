@@ -298,6 +298,8 @@ pub struct Life {
     pub work: Option<(Address, RoomUse)>,
     /// A shop counter for a grown person, the neighbours for everyone else.
     pub outing: Option<Address>,
+    /// Mouth of the hearth on their floor.
+    pub hearth: Vec3,
     home: &'static Building,
     /// Bed, bedside, table, hearth, gate, bench and outing.
     spots: [Option<(&'static Building, Spot)>; 7],
@@ -601,6 +603,7 @@ impl District {
         let q = seat(slot);
         put(Place::Table, b, q, q.with_z(table.centre.z));
         let side = -hearth.centre.x.signum();
+        let mouth = b.world(hearth.centre + vec3(side * (hearth.half.z + 0.08), 0., 0.));
         put(Place::Hearth, b, vec3(hearth.centre.x + side * (hearth.half.z + 0.45), y, hearth.centre.z), hearth.centre);
         let gate = |slot: u8, floor: u8| vec3((slot as f32 - 2.5) * 0.75, -b.rise, b.hz + 2.35 + 0.65 * floor as f32);
         put(Place::Gate, b, gate(slot, floor), gate(slot, floor) + vec3(2.5 - slot as f32, 0., 0.7));
@@ -653,7 +656,7 @@ impl District {
                 routes[2].is_some().then_some(to)
             })
         };
-        Life { person, work, outing, home: b, spots, routes, today: None }
+        Life { person, work, outing, hearth: mouth, home: b, spots, routes, today: None }
     }
 }
 
@@ -710,6 +713,37 @@ mod tests {
         assert_eq!(mix.len(), 8 * 4 * 3);
         assert!(mix.values().all(|&n| n > 300), "{mix:?}");
         eprintln!("{} residents, least common kind {}", ids.len(), mix.values().min().unwrap());
+    }
+
+    /// A trade is one bench for one person, in the district where they live.
+    #[test]
+    fn every_trade_has_its_own_bench() {
+        let (mut benches, mut hands, mut grown) = (0, 0, 0);
+        for i in 0..outer().len() {
+            let d = district(i);
+            let mut free = HashSet::new();
+            for b in &d.town.buildings {
+                stations(b, |s| {
+                    if s.kind == StationKind::Work {
+                        assert!(free.insert((b.seed, s.floor, s.slot)));
+                    }
+                });
+                for floor in 0..b.floors {
+                    grown += household(d.town, b, floor).iter().filter(|p| p.works()).count();
+                }
+            }
+            benches += free.len();
+            hands += d.work.len();
+            for (home, job) in &d.work {
+                assert!(free.remove(&(job.seed, job.floor, job.slot)), "{home:?} shares or lacks a bench at {job:?}");
+                let p = find_household(*home).into_iter().find(|p| p.home == *home).unwrap();
+                assert!(p.works(), "{p:?}");
+            }
+        }
+        assert!(hands <= grown && hands <= benches);
+        // Most who could work have somewhere to go.
+        assert!(hands * 10 > grown * 6, "{hands} of {grown} at {benches} benches");
+        eprintln!("{hands} of {grown} grown residents hold one of {benches} benches");
     }
 
     /// Follow people for a whole day and across midnight. They may only walk.
