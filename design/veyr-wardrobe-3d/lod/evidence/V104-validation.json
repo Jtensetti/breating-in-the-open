@@ -1,0 +1,403 @@
+{
+  "10m": {
+    "shell_alpha_factors": [
+      0.36,
+      0.36,
+      0.36,
+      0.36
+    ],
+    "channel_count": 660,
+    "channel_digest": "6030e573de0e52dd0027d4b4bf159656c92930ebd88ce1fff71836e0e008748c",
+    "path": "rigged/V104.glb",
+    "sha256": "077b3750d2900c73f576044292c9f5f1fec306b83e87b9a82507725c7a9a0be3",
+    "triangles": 12766,
+    "vertices": 13728,
+    "bytes": 1283696,
+    "materials": 3,
+    "mesh_nodes": 50,
+    "primitives": 58,
+    "clips": {
+      "action_V104_signal": 2.133333444595337,
+      "idle-loop": 2.4000000953674316,
+      "run-loop": 0.6666666865348816,
+      "turn": 1.2000000476837158,
+      "walk-loop": 1.0
+    },
+    "joints": 44,
+    "joint_names": [
+      "root",
+      "hips",
+      "panel.L",
+      "hem.L",
+      "panel.R",
+      "hem.R",
+      "rear.L",
+      "edge.L",
+      "rear.R",
+      "edge.R",
+      "Seat",
+      "spine",
+      "chest",
+      "collar",
+      "neck",
+      "head",
+      "shoulder.L",
+      "upper_arm.L",
+      "forearm.L",
+      "forearm_twist1.L",
+      "forearm_twist2.L",
+      "hand.L",
+      "GripL",
+      "upper_arm_twist1.L",
+      "upper_arm_twist2.L",
+      "shoulder.R",
+      "upper_arm.R",
+      "forearm.R",
+      "forearm_twist1.R",
+      "forearm_twist2.R",
+      "hand.R",
+      "GripR",
+      "upper_arm_twist1.R",
+      "upper_arm_twist2.R",
+      "thigh.L",
+      "shin.L",
+      "foot.L",
+      "Sole.L",
+      "toe.L",
+      "thigh.R",
+      "shin.R",
+      "foot.R",
+      "Sole.R",
+      "toe.R"
+    ],
+    "max_weight_sum_error": 6.705522537231445e-08,
+    "max_influences": 4,
+    "zero_uv_area_triangles": 0,
+    "godot_shells": [
+      {
+        "alpha": 4,
+        "cull_mode": 2,
+        "factor": 0.360000014305115,
+        "name": "Left storm sleeve"
+      },
+      {
+        "alpha": 4,
+        "cull_mode": 2,
+        "factor": 0.360000014305115,
+        "name": "Left translucent shell"
+      },
+      {
+        "alpha": 4,
+        "cull_mode": 2,
+        "factor": 0.360000014305115,
+        "name": "Right storm sleeve"
+      },
+      {
+        "alpha": 4,
+        "cull_mode": 2,
+        "factor": 0.360000014305115,
+        "name": "Right translucent shell"
+      }
+    ]
+  },
+  "40m": {
+    "shell_alpha_factors": [
+      0.36,
+      0.36,
+      0.36,
+      0.36
+    ],
+    "channel_count": 660,
+    "channel_digest": "6030e573de0e52dd0027d4b4bf159656c92930ebd88ce1fff71836e0e008748c",
+    "path": "lod/40m/V104.glb",
+    "sha256": "9f180e7e68a955e53a9728a4feaee1cc8c4bfe6e2b7517af516a3539c1c8ccab",
+    "triangles": 4927,
+    "vertices": 5988,
+    "bytes": 709252,
+    "materials": 3,
+    "mesh_nodes": 5,
+    "primitives": 6,
+    "clips": {
+      "action_V104_signal": 2.133333444595337,
+      "idle-loop": 2.4000000953674316,
+      "run-loop": 0.6666666865348816,
+      "turn": 1.2000000476837158,
+      "walk-loop": 1.0
+    },
+    "joints": 44,
+    "joint_names": [
+      "root",
+      "hips",
+      "panel.L",
+      "hem.L",
+      "panel.R",
+      "hem.R",
+      "rear.L",
+      "edge.L",
+      "rear.R",
+      "edge.R",
+      "Seat",
+      "spine",
+      "chest",
+      "collar",
+      "neck",
+      "head",
+      "shoulder.L",
+      "upper_arm.L",
+      "forearm.L",
+      "forearm_twist1.L",
+      "forearm_twist2.L",
+      "hand.L",
+      "GripL",
+      "upper_arm_twist1.L",
+      "upper_arm_twist2.L",
+      "shoulder.R",
+      "upper_arm.R",
+      "forearm.R",
+      "forearm_twist1.R",
+      "forearm_twist2.R",
+      "hand.R",
+      "GripR",
+      "upper_arm_twist1.R",
+      "upper_arm_twist2.R",
+      "thigh.L",
+      "shin.L",
+      "foot.L",
+      "Sole.L",
+      "toe.L",
+      "thigh.R",
+      "shin.R",
+      "foot.R",
+      "Sole.R",
+      "toe.R"
+    ],
+    "max_weight_sum_error": 8.312053978443146e-08,
+    "max_influences": 4,
+    "zero_uv_area_triangles": 0,
+    "reduction_pct": 61.40529531568228,
+    "python_command_output": [
+      "PASS V104 | 44 joints | 5988 vertices | 5 clips measured",
+      "1 passed, 0 failed"
+    ],
+    "validator": {
+      "plate": "V104",
+      "file": "lod/40m/V104.glb",
+      "errors": [],
+      "warnings": [],
+      "joints": 44,
+      "weighted_joints": 34,
+      "meshes": 5,
+      "vertices": 5988,
+      "clips": {
+        "action_V104_signal": {
+          "seconds": 2.133,
+          "deform_m": 0.0904,
+          "shift_m": 0.1216
+        },
+        "idle-loop": {
+          "seconds": 2.4,
+          "deform_m": 0.0904,
+          "shift_m": 0.0704
+        },
+        "run-loop": {
+          "seconds": 0.667,
+          "deform_m": 0.3769,
+          "shift_m": 0.3714
+        },
+        "turn": {
+          "seconds": 1.2,
+          "deform_m": 0.2863,
+          "shift_m": 0.7874,
+          "yaw_deg": 90.0
+        },
+        "walk-loop": {
+          "seconds": 1.0,
+          "deform_m": 0.2733,
+          "shift_m": 0.2714
+        }
+      }
+    },
+    "godot_shells": [
+      {
+        "alpha": 4,
+        "cull_mode": 2,
+        "factor": 0.360000014305115,
+        "name": "Left storm sleeve"
+      },
+      {
+        "alpha": 4,
+        "cull_mode": 2,
+        "factor": 0.360000014305115,
+        "name": "Left translucent shell"
+      },
+      {
+        "alpha": 4,
+        "cull_mode": 2,
+        "factor": 0.360000014305115,
+        "name": "Right storm sleeve"
+      },
+      {
+        "alpha": 4,
+        "cull_mode": 2,
+        "factor": 0.360000014305115,
+        "name": "Right translucent shell"
+      }
+    ],
+    "godot": [
+      "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org",
+      "",
+      "V104.glb  44 bones  5 meshes  action_V104_signal 13\u00b0, idle-loop 4\u00b0 loop, run-loop 35\u00b0 loop, turn 90\u00b0, walk-loop 24\u00b0 loop",
+      "Checked 1 files. Failures: 0"
+    ]
+  },
+  "120m": {
+    "shell_alpha_factors": [
+      0.36,
+      0.36,
+      0.36,
+      0.36
+    ],
+    "channel_count": 660,
+    "channel_digest": "6030e573de0e52dd0027d4b4bf159656c92930ebd88ce1fff71836e0e008748c",
+    "path": "lod/120m/V104.glb",
+    "sha256": "efd09d96347d97888339e18bb53f5e3e5e7994074a55ef8d7be35baceb91e1a8",
+    "triangles": 894,
+    "vertices": 1297,
+    "bytes": 367124,
+    "materials": 3,
+    "mesh_nodes": 5,
+    "primitives": 6,
+    "clips": {
+      "action_V104_signal": 2.133333444595337,
+      "idle-loop": 2.4000000953674316,
+      "run-loop": 0.6666666865348816,
+      "turn": 1.2000000476837158,
+      "walk-loop": 1.0
+    },
+    "joints": 44,
+    "joint_names": [
+      "root",
+      "hips",
+      "panel.L",
+      "hem.L",
+      "panel.R",
+      "hem.R",
+      "rear.L",
+      "edge.L",
+      "rear.R",
+      "edge.R",
+      "Seat",
+      "spine",
+      "chest",
+      "collar",
+      "neck",
+      "head",
+      "shoulder.L",
+      "upper_arm.L",
+      "forearm.L",
+      "forearm_twist1.L",
+      "forearm_twist2.L",
+      "hand.L",
+      "GripL",
+      "upper_arm_twist1.L",
+      "upper_arm_twist2.L",
+      "shoulder.R",
+      "upper_arm.R",
+      "forearm.R",
+      "forearm_twist1.R",
+      "forearm_twist2.R",
+      "hand.R",
+      "GripR",
+      "upper_arm_twist1.R",
+      "upper_arm_twist2.R",
+      "thigh.L",
+      "shin.L",
+      "foot.L",
+      "Sole.L",
+      "toe.L",
+      "thigh.R",
+      "shin.R",
+      "foot.R",
+      "Sole.R",
+      "toe.R"
+    ],
+    "max_weight_sum_error": 7.82310962677002e-08,
+    "max_influences": 4,
+    "zero_uv_area_triangles": 0,
+    "reduction_pct": 92.99702334325552,
+    "python_command_output": [
+      "PASS V104 | 44 joints | 1297 vertices | 5 clips measured",
+      "1 passed, 0 failed"
+    ],
+    "validator": {
+      "plate": "V104",
+      "file": "lod/120m/V104.glb",
+      "errors": [],
+      "warnings": [],
+      "joints": 44,
+      "weighted_joints": 33,
+      "meshes": 5,
+      "vertices": 1297,
+      "clips": {
+        "action_V104_signal": {
+          "seconds": 2.133,
+          "deform_m": 0.0912,
+          "shift_m": 0.12
+        },
+        "idle-loop": {
+          "seconds": 2.4,
+          "deform_m": 0.0912,
+          "shift_m": 0.0707
+        },
+        "run-loop": {
+          "seconds": 0.667,
+          "deform_m": 0.4039,
+          "shift_m": 0.372
+        },
+        "turn": {
+          "seconds": 1.2,
+          "deform_m": 0.302,
+          "shift_m": 0.7838,
+          "yaw_deg": 90.0
+        },
+        "walk-loop": {
+          "seconds": 1.0,
+          "deform_m": 0.2782,
+          "shift_m": 0.2719
+        }
+      }
+    },
+    "godot_shells": [
+      {
+        "alpha": 4,
+        "cull_mode": 2,
+        "factor": 0.360000014305115,
+        "name": "Left storm sleeve"
+      },
+      {
+        "alpha": 4,
+        "cull_mode": 2,
+        "factor": 0.360000014305115,
+        "name": "Left translucent shell_001"
+      },
+      {
+        "alpha": 4,
+        "cull_mode": 2,
+        "factor": 0.360000014305115,
+        "name": "Right storm sleeve"
+      },
+      {
+        "alpha": 4,
+        "cull_mode": 2,
+        "factor": 0.360000014305115,
+        "name": "Right translucent shell_001"
+      }
+    ],
+    "godot": [
+      "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org",
+      "",
+      "V104.glb  44 bones  5 meshes  action_V104_signal 13\u00b0, idle-loop 4\u00b0 loop, run-loop 35\u00b0 loop, turn 90\u00b0, walk-loop 24\u00b0 loop",
+      "Checked 1 files. Failures: 0"
+    ]
+  }
+}

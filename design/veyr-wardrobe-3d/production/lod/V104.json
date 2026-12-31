@@ -1,0 +1,32 @@
+{
+  "id": "V104",
+  "close_sha256": "077b3750d2900c73f576044292c9f5f1fec306b83e87b9a82507725c7a9a0be3",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "9f180e7e68a955e53a9728a4feaee1cc8c4bfe6e2b7517af516a3539c1c8ccab",
+      "triangles": 4927,
+      "bytes": 709252
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "efd09d96347d97888339e18bb53f5e3e5e7994074a55ef8d7be35baceb91e1a8",
+      "triangles": 894,
+      "bytes": 367124
+    }
+  },
+  "validation": "lod/evidence/V104-validation.json",
+  "silhouette": "lod/evidence/V104-silhouettes.json",
+  "render": "lod/evidence/V104-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V104-motion.json",
+  "switch_measurements": "lod/evidence/V104-switch.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone individually fitted adult Skeld Watch Shadowfolk fog signal worker, pale mask, red marks, headset, folding collar, translucent shell with independent 0.36-alpha pieces and cerise dress, silver tall boots. 21 BVH pairs and both unobstructed sightline rays over 227 integer frames per tier; exact 660 animation channels, 44 joints, five clips, four imported shell portions and sixteen switches. No continuous/live solver, weather, close-art, client or hardware performance acceptance.",
+  "evidence_sha256": {
+    "lod/evidence/V104-validation.json": "ad4e30cecc74638ede58bf1385e324488eff3ffe14342d3d647f88f5f7890401",
+    "lod/evidence/V104-silhouettes.json": "240649363d440b915fa44a8c924df02ab70c251ac30a8503c146afa8f962943e",
+    "lod/evidence/V104-silhouettes.jpg": "6e3909bbd825b875816fdfe29a06d29f2f8085f72fbb009b031dd1fa1e4996bd",
+    "lod/evidence/V104-motion.json": "68b0ffb788a384ceadd69267da1ab578eecc67b49ac68dd94ea8a458a811e21a",
+    "lod/evidence/V104-switch.json": "80589bcd585cd37360f8b039e8ee0c8ae583fdcf2e3c142a1e155829946e9257"
+  }
+}
