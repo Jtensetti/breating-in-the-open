@@ -128,6 +128,8 @@ Talk to villagers with **E**. There are four Breath Pillars to wake. If an enemy
 
 **Travelling together.** Under **Play together** you can join a server or open your own world. Open **I → People and group** to invite others. At the entrance to a dungeon or raid you can choose whether companions should fill empty places. When a new group goes in, group members within 70 metres come along if there is room. In The Bellfoundry and The Crucible of Kharoven you can whistle with **V** to ask for help when the button is shown. Press **E** once to take hold and once more to let go.
 
+**A copy of your world.** Each time your world opens without errors, the game saves a copy beside it with **.bak** added to the file name. If the world is ever damaged, close the game, move the damaged file and any files ending in **-wal** or **-shm** out of the folder, then rename the copy to the original name. Anyone running a world that stays open can make the same copy at any time with `server backup --file FILE`.
+
 | If you want to … | Try … |
 | --- | --- |
 | Heal a friend | Pour water from the bottle onto a fire. Step into the steam together. Enemies inside it are healed too. |

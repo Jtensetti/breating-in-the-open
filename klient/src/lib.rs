@@ -115,7 +115,7 @@ pub struct Varldsvy {
     grupper: HashMap<u32, Grupp>, obj_mesh: HashMap<(u8, u8), Gd<ArrayMesh>>, visade: HashMap<u64, Visad>, moln: Moln, partiklar: Option<(Grupp, Grupp)>, lampor: Vec<Gd<OmniLight3D>>,
     varning: Option<Gd<MeshInstance3D>>, faltyta: Option<Gd<MeshInstance3D>>, isyta: Option<Gd<MeshInstance3D>>, falt_sum: u64, rainfall: f32, cover: surface::Cover, rumsrot: Option<Gd<Node3D>>, rumsmall: i32, vaggar: Vec<(Gd<Node3D>, i32, i32, f32)>, statiska: Vec<Gd<Node3D>>,
     ack: f32, forra: Vec3, nu: Vec3, mjukfel: Vec3, jag: JagLage, sista_yaw: f32, hander: VarArray, mer_json: GString, varld_json: GString, mer_ny: bool, varld_ny: bool, varld_forra: Option<VarldMer>,
-    hjarna: Option<Hjarna>, tid: f32, steg_ljud: f32, antal_figurer: i32, sista_ind: Indata, forra_lage: Lage,
+    hjarna: Option<Hjarna>, tid: f32, steg_ljud: f32, antal_figurer: i32, sista_ind: Indata, tapped: u16, forra_lage: Lage,
 }
 fn farg(h: u32) -> [f32; 3] { bygg::rgb(h) }
 fn json_heltal(v: serde_json::Value) -> serde_json::Value { use serde_json::Value::*; match v { Number(n) => match n.as_f64() { Some(f) if n.is_f64() && f.fract() == 0.0 && f.abs() < 9e15 => Number((f as i64).into()), _ => Number(n) }, Array(a) => Array(a.into_iter().map(json_heltal).collect()), Object(o) => Object(o.into_iter().map(|(k, v)| (k, json_heltal(v))).collect()), x => x } }
@@ -125,7 +125,7 @@ impl INode3D for Varldsvy {
     fn init(base: Base<Node3D>) -> Self {
         Varldsvy { base, s: None, skyline: Default::default(), varld: Rc::new(Varld::ny()), fabrik: None, brickor: HashMap::new(), bestallda: HashMap::new(), forest: Default::default(), removed: Default::default(), mark_mat: None, vatten_mat: None, spring_mat: None, gras_mat: None, court_glass: None, figur_mat: None, moln_mat: None, ljus_mat: None, varning_mat: None, is_mat: None, gras_mesh: None, kvalitet: 1, reduced_motion: false, herds: Default::default(), streets_folk: Default::default(), neighbours: Default::default(), review: None, sjal: 0, calling: -1, craft: -1, pibble_steg: None, rackvidd: 1700.0,
             grupper: HashMap::new(), obj_mesh: HashMap::new(), visade: HashMap::new(), moln: Moln::default(), partiklar: None, lampor: vec![], varning: None, faltyta: None, isyta: None, falt_sum: 0, rainfall: 0., cover: Default::default(), rumsrot: None, rumsmall: -1, vaggar: vec![], statiska: vec![],
-            ack: 0.0, forra: START, nu: START, mjukfel: Vec3::ZERO, jag: Default::default(), sista_yaw: 0.0, hander: VarArray::new(), mer_json: GString::new(), varld_json: GString::new(), mer_ny: false, varld_ny: false, varld_forra: None, hjarna: None, tid: 0.0, steg_ljud: 0.0, antal_figurer: 0, sista_ind: Default::default(), forra_lage: Lage::Mark }
+            ack: 0.0, forra: START, nu: START, mjukfel: Vec3::ZERO, jag: Default::default(), sista_yaw: 0.0, hander: VarArray::new(), mer_json: GString::new(), varld_json: GString::new(), mer_ny: false, varld_ny: false, varld_forra: None, hjarna: None, tid: 0.0, steg_ljud: 0.0, antal_figurer: 0, sista_ind: Default::default(), tapped: 0, forra_lage: Lage::Mark }
     }
     fn ready(&mut self) {
         let mut rot = self.base().clone().upcast::<Node3D>();
@@ -158,6 +158,7 @@ impl Varldsvy {
         self.mjukfel = Vec3::ZERO;
         self.forra = START;
         self.nu = START;
+        self.tapped = 0;
         self.s = Some(s);
         true
     }
@@ -200,11 +201,14 @@ impl Varldsvy {
         };
         s.show_calling(self.calling);
         s.las();
-        let ind = Indata { dir: vec2(dir.x, dir.y), yaw, pitch, knappar: knappar as u16 }.tvatta();
-        self.sista_ind = ind;
+        let held = Indata { dir: vec2(dir.x, dir.y), yaw, pitch, knappar: knappar as u16 }.tvatta();
+        self.sista_ind = held;
+        // A tap between two steps waits here for the next one.
+        self.tapped |= held.knappar;
+        let mut ind = Indata { knappar: self.tapped, ..held };
         self.ack += dt * s.tempo as f32;
         let mut n = 0;
-        while self.ack >= karna::DT { self.ack -= karna::DT; n += 1; if n > 12 { self.ack = 0.0; break; } s.steg(ind); let j = s.forutsag(); self.forra = self.nu; self.nu = j.kropp.pos; self.jag = j; if self.forra.distance(self.nu) > 6.0 { self.forra = self.nu; } }
+        while self.ack >= karna::DT { self.ack -= karna::DT; n += 1; if n > 12 { self.ack = 0.0; break; } s.steg(ind); (ind, self.tapped) = (held, 0); let j = s.forutsag(); self.forra = self.nu; self.nu = j.kropp.pos; self.jag = j; if self.forra.distance(self.nu) > 6.0 { self.forra = self.nu; } }
         let ut: Vec<TillKlient> = s.ut.drain(..).collect();
         for m in ut { self.meddelande(&s, m); }
         if self.varld_forra.as_ref() != Some(&s.vmer) { self.varld_forra = Some(s.vmer.clone()); self.varld_json = GString::from(serde_json::to_string(&s.vmer).unwrap_or_default().as_str()); self.varld_ny = true; }

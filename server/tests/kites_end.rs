@@ -12,6 +12,10 @@ use std::rc::Rc;
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::time::{Duration, Instant};
 
+/// One start at a time. macOS marks a new pipe private in a second step, and a
+/// server started in between would keep a neighbour's input open past its end.
+static STARTING: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 struct Varv {
     server: Child,
     par: [Session; 2],
@@ -68,9 +72,11 @@ impl Varv {
     fn ny(fil: &Path) -> Self {
         let (p, lease) = reserve_ports();
         let adress = format!("127.0.0.1:{p}");
+        let one = STARTING.lock().unwrap_or_else(|e| e.into_inner());
         let server = Command::new(env!("CARGO_BIN_EXE_server"))
             .args(["varld", "--med-foralder", "--port", &p.to_string(), "--fil"])
             .arg(fil).stdin(Stdio::piped()).spawn().unwrap();
+        drop(one);
         let par = ["Aster", "Briar"].map(|namn| Session::ny(
             &adress, namn, "provvarld", Rc::new(Varld::ny())).unwrap());
         let mut v = Self { server, par };

@@ -66,6 +66,10 @@ fn reserve_port() -> (u16, UdpSocket) {
     panic!("No free ports for the local test server");
 }
 
+/// One start at a time. macOS marks a new pipe private in a second step, and a
+/// server started in between would keep a neighbour's input open past its end.
+static STARTING: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 struct Fixture(PathBuf);
 
 // An archive rehearsal can opt into the unpacked server for both play and audit.
@@ -121,6 +125,7 @@ impl Fixture {
             assert_eq!(rows, 1);
         }
         let (port, lease) = reserve_port();
+        let one = STARTING.lock().unwrap_or_else(|e| e.into_inner());
         let child = Command::new(binary)
             .current_dir(&self.0)
             .args(["world", "--with-parent", "--port", &port.to_string(), "--file"])
@@ -129,6 +134,7 @@ impl Fixture {
             .stdout(Stdio::piped())
             .spawn()
             .unwrap();
+        drop(one);
         let mut server = Server {
             child,
             port,

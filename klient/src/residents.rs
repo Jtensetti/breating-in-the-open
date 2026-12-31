@@ -84,7 +84,7 @@ pub const WALK: f32 = 1.;
 pub const CRAFT: f32 = 2.;
 
 /// Where a figure was drawn last. Turns and side steps ease in.
-#[derive(Default)]
+#[derive(Default, PartialEq)]
 pub struct Stance(Option<(Vec3, f32)>);
 impl Stance {
     pub fn ease(&mut self, mut goal: Vec3, mut face: f32, mut clip: f32, me: Option<Vec3>, dt: f32) -> (Vec3, f32, f32) {

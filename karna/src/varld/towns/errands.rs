@@ -116,6 +116,8 @@ pub(super) struct Network {
     pub beds: Vec<Source>,
     pub jobs: Vec<Source>,
     pub visits: Vec<Source>,
+    /// Doors of shops, inns and halls in the older place the district grew around.
+    pub old: Vec<Source>,
 }
 
 pub(super) fn survey(town: &Town) -> Result<Network, u32> {
@@ -146,6 +148,10 @@ pub(super) fn survey(town: &Town) -> Result<Network, u32> {
         todo.extend(graph[i].iter().map(|&(j, _)| j));
     }
 
+    let old = old.into_iter().flat_map(|t| &t.buildings)
+        .filter(|b| matches!(b.kind, Use::Shop | Use::Inn | Use::Hall | Use::Tent))
+        .filter_map(|b| Some((0, Address { seed: b.seed, floor: 0, slot: 0 }, marks.door(b)?)))
+        .collect();
     let mut beds = vec![];
     let mut jobs = vec![];
     let mut visits = vec![];
@@ -176,7 +182,7 @@ pub(super) fn survey(town: &Town) -> Result<Network, u32> {
             }
         });
     }
-    Ok(Network { graph, points: marks.points, floors, beds, jobs, visits })
+    Ok(Network { graph, points: marks.points, floors, beds, jobs, visits, old })
 }
 
 /// Give one group from outer(). Err(seed) identifies the first entrance

@@ -12,9 +12,11 @@ use std::sync::mpsc::{Receiver, Sender, channel};
 
 const SIT: f32 = 3.;
 const LIE: f32 = 4.;
-/// The longest walk from home plus the farthest view.
-const NEAR: f32 = 340.;
-const FAR: f32 = 400.;
+/// The farthest view, with room for a step before the register answers.
+/// A home counts from there plus however far its people stray.
+const NEAR: f32 = 150.;
+/// Kept a little longer, so that nobody comes and goes at the edge.
+const FAR: f32 = NEAR + 60.;
 /// Walls hide whoever is indoors farther away than this.
 const INSIDE: f32 = 32.;
 /// Clear of the serials of the crowd in the older towns.
@@ -56,7 +58,7 @@ fn register(ask: Receiver<(Layer, Vec2, f64)>, tell: Sender<Vec<Life>>) {
             blocks.entry(key(t.layer, flat(b.pos))).or_default().push((i, b));
         }
     }
-    let mut sent: HashMap<u32, Vec3> = HashMap::new();
+    let mut sent: HashMap<u32, (Vec3, f32)> = HashMap::new();
     let mut layer = None;
     while let Ok(mut now) = ask.recv() {
         while let Ok(newer) = ask.try_recv() {
@@ -66,14 +68,17 @@ fn register(ask: Receiver<(Layer, Vec2, f64)>, tell: Sender<Vec<Life>>) {
         if layer.replace(l) != Some(l) {
             sent.clear();
         }
-        sent.retain(|_, p| flat(*p).distance(at) < FAR);
+        sent.retain(|_, (p, reach)| flat(*p).distance(at) < *reach + FAR);
         let (_, x, z) = key(l, at);
-        let ring = (NEAR / BLOCK).ceil() as i32;
+        let ring = ((people::STRAY + NEAR) / BLOCK).ceil() as i32;
         let mut homes: Vec<_> = (-ring..=ring)
             .flat_map(|i| (-ring..=ring).map(move |j| (l.id(), x + i, z + j)))
             .filter_map(|k| blocks.get(&k))
             .flatten()
-            .filter(|(_, b)| flat(b.pos).distance(at) < NEAR && !sent.contains_key(&b.seed))
+            .filter(|(i, b)| {
+                let gap = flat(b.pos).distance(at) - NEAR;
+                gap < people::STRAY && !sent.contains_key(&b.seed) && gap < people::district(*i).reach(b)
+            })
             .collect();
         homes.sort_by(|a, b| flat(a.1.pos).distance(at).total_cmp(&flat(b.1.pos).distance(at)));
         for street in homes.chunks(24) {
@@ -81,7 +86,7 @@ fn register(ask: Receiver<(Layer, Vec2, f64)>, tell: Sender<Vec<Life>>) {
             for &&(i, b) in street {
                 let d: &District = people::district(i);
                 lives.extend((0..b.floors).flat_map(|floor| d.family(b, floor)));
-                sent.insert(b.seed, b.pos);
+                sent.insert(b.seed, (b.pos, d.reach(b)));
             }
             for life in &mut lives {
                 life.at(clock);
@@ -126,7 +131,7 @@ impl Neighbours {
             if self.asked.is_some_and(|a| a.0 != l) {
                 self.lives.clear();
             }
-            self.lives.retain(|_, s| flat(s.life.home().pos).distance(at) < FAR);
+            self.lives.retain(|_, s| flat(s.life.home().pos).distance(at) < s.life.reach + FAR);
             self.asked = Some((l, at));
             let _ = ask.send((l, at, t));
         }
@@ -264,5 +269,33 @@ mod tests {
         look(&mut n, door, clock + 100.);
         assert_eq!(before, ids(&n));
         assert!(before.iter().all(|&(id, _)| people::find(id).is_some_and(|l| (l.person.age < 15) == (l.person.body == Body::Child))));
+    }
+
+    /// Stand in the older town. Whoever walked in from far away is there too.
+    #[test]
+    fn visitors_from_the_far_streets_are_seen_in_the_older_town() {
+        let d = people::district(4);
+        let clock = 1440. * 6.;
+        let (id, at, t) = d.town.buildings.iter().filter(|b| d.reach(b) > 300.).flat_map(|b| d.family(b, 0)).filter(|l| l.abroad.is_some())
+            .find_map(|mut life| {
+                let home = life.home().pos;
+                (0..1440).step_by(20).map(|k| clock + k as f64).find_map(|t| {
+                    let now = life.at(t);
+                    (now.doing == Doing::Shop && now.at.at.distance(home) > 230.).then_some((life.person.id(), now.at.at, t))
+                })
+            })
+            .expect("a visitor far from home");
+        // Look back from the far side, at the edge of the view.
+        let home = people::find(id).unwrap().home().pos;
+        let eye = at + (at - home).with_y(0.).normalize() * 100. + Vec3::Y * 1.7;
+        let world = Varld::default();
+        let mut n = Neighbours::default();
+        n.cast((0..96).map(|i| [(i / 3 % 4) as f32, (i % 3) as f32, 0.5, (i / 12) as f32]));
+        for _ in 0..200 {
+            // Nobody is left out for being the farthest of a crowd.
+            n.step(&world, t, eye, None, 0.1, usize::MAX, 120., &mut vec![]);
+            std::thread::sleep(std::time::Duration::from_millis(5));
+        }
+        assert!(home.distance(eye) > 330. && n.lives.get(&id).is_some_and(|s| s.stance != Stance::default()), "{} m, known {}, {} people", home.distance(eye), n.lives.contains_key(&id), n.lives.len());
     }
 }

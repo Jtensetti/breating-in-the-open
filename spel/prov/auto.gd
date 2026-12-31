@@ -209,7 +209,18 @@ func resident() -> void:
 		if not spel.hud.pratare.is_empty(): said[spel.hud.pratare[1]] = true
 		if i == 0: await bild("greeting")
 	if said.size() != 3: await fel("three greetings gave %d different answers" % said.size()); return
-	# Watch from a few steps away. The traveller stays behind.
+	# With trade=1 the traveller walks behind somebody in the house who has a
+	# trade, in their own footsteps. Otherwise only the camera follows.
+	var along := val.has("trade")
+	if along:
+		var house: int = who.id & ~0xff
+		who = {}
+		for slot in 8:
+			var p: Dictionary = spel.varld.resident(house | slot)
+			if who.is_empty() and p.get("trade", "") != "": who = p
+		if who.is_empty(): await fel("nobody in the house has a trade"); return
+	var trail: Array[Vector3] = []
+	var behind := 0.0
 	var length := float(val.get("follow", "60"))
 	var t0 := Time.get_ticks_msec()
 	var last: Dictionary = spel.varld.resident(who.id)
@@ -232,7 +243,17 @@ func resident() -> void:
 		for f: ResidentFigure in spel.residents._figures.values(): shown = shown or f.position.distance_to(now.at) < 1.2
 		if not shown: unseen += (tick - before) / 1000.0
 		if now.doing != last.doing or round.is_empty(): round.append("%d:%s" % [(tick - t0) / 1000, now.doing])
-		spel.fast_kamera = [now.at + (Vector3(1.9, 1.75, 1.9) if now.indoors else Vector3(3.2, 2.3, 3.2)), now.at + Vector3(0, 0.9, 0)]
+		if along:
+			var me: Vector3 = spel.varld.jag().pos
+			behind = maxf(behind, me.distance_to(now.at))
+			if trail.is_empty() or trail[-1].distance_to(now.at) > 0.6: trail.append(now.at)
+			while not trail.is_empty() and Vector2(trail[0].x - me.x, trail[0].z - me.z).length() < 0.7: trail.pop_front()
+			# The traveller's own camera, turned towards whoever they follow.
+			var arrived := trail.is_empty() or me.distance_to(now.at) < 2.0
+			var look: Vector3 = now.at - me
+			var d := Vector3.ZERO if arrived else trail[0] - me
+			styr({yaw=atan2(look.x, look.z), pitch=-0.12, dir=Vector2(d.x, d.z).normalized(), knappar=0})
+		else: spel.fast_kamera = [now.at + (Vector3(1.9, 1.75, 1.9) if now.indoors else Vector3(3.2, 2.3, 3.2)), now.at + Vector3(0, 0.9, 0)]
 		if (tick - t0) / 1000.0 >= shot:
 			shot += maxf(length / 12.0, 5.0)
 			await bild("follow_%04d_%s" % [(tick - t0) / 1000, now.doing])
@@ -241,6 +262,10 @@ func resident() -> void:
 		last = now
 		before = tick
 		await get_tree().process_frame
+	slapp()
+	if along:
+		print("WALKED ALONG with a ", who.trade, " · farthest behind %.1f m" % behind)
+		if not round.any(func(r: String) -> bool: return r.ends_with(":work")): await fel("no work seen"); return
 	print("FOLLOWED ", who.id, " ", who.name, " for ", int(length), " s · walked %.0f m · fastest %.2f m/s · undrawn %.1f s · " % [walked, fastest, unseen], round)
 	spel.avsluta()
 
@@ -437,6 +462,13 @@ func _handprov() -> void:
 			var ljud: int = Ljud.spelade.get("bruka", 0)
 			await _verktygstryck("bruka")
 			krav("empty tongs stay empty", spel.forut.mangd == tomt and spel.forut.vila <= 0 and ljud == int(Ljud.spelade.get("bruka", 0)))
+	# Down and up again inside a single frame, as with a quick tap at a low frame rate.
+	await get_tree().process_frame   # before the game reads its keys, like a real press
+	tryck("byt", true); tryck("byt", false)
+	Input.flush_buffered_events()
+	await vanta(0.4)
+	krav("the shortest tap still counts", spel.forut.verktyg == 1)
+	while spel.forut.verktyg != 0: await _verktygstryck("byt")
 
 # Bara ett återbesök i en separat provvärld skapad av klientprovet.
 func aterbesok() -> void:

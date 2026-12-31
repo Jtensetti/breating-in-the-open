@@ -179,6 +179,12 @@ impl Hjarta {
         let mut v: Vec<(u64, String)> = vec![];
         { let mut q = h.bok.db.prepare("SELECT id, data FROM kar").map_err(std::io::Error::other)?; let r = q.query_map([], |r| Ok((r.get::<_, i64>(0)? as u64, r.get::<_, String>(1)?))).map_err(std::io::Error::other)?; for x in r { v.push(x.map_err(std::io::Error::other)?); } }
         for (id, s) in v { let mut d = las_kar(&s).map_err(|e| std::io::Error::other(format!("saved traveller {id} cannot be read: {e}")))?; d.mer.gruppid = 0; d.mer.grupp.clear(); d.mer.duell = 0; h.namn.insert(d.mer.namn.to_lowercase(), id); h.lagg_kar(id, d); }
+        // Everything was readable and nothing has been written yet, so this
+        // copy also undoes an upgrade. An empty world leaves the old copy alone.
+        // shortcut: one generation, taken on opening. Schedule `server backup` for a world that never closes.
+        if h.val.fil != ":memory:" && !h.kar.is_empty() && let Err(e) = Bok::backup(&h.bok.db, &format!("{}.bak", h.val.fil)) {
+            eprintln!("No backup of this world was made: {e}");
+        }
         Ok(h)
     }
     fn lagg_kar(&mut self, id: u64, d: Data) { self.kar.insert(id, Kar { d, rum: 0, epok: 0, nod: None, inne: false, ver: 1, andrad: false, smutsig: false, bjud_grupp: 0, bjud_klan: 0, bjud_byt: 0, bjud_duell: 0, byt: None, sedd: Instant::now() }); }
@@ -862,6 +868,49 @@ mod test {
         Bok::oppna(&path).unwrap().db.execute("INSERT INTO kar (id, namn, data) VALUES (7, 'perry', '{broken')", []).unwrap();
         assert!(open().err().is_some_and(|e| e.to_string().contains("traveller 7")));
         for end in ["", ".las", "-wal", "-shm"] { let _ = std::fs::remove_file(format!("{path}{end}")); }
+    }
+    #[test]
+    fn a_ruined_world_comes_back_from_its_backup() {
+        let file = std::env::temp_dir().join(format!("veyr-backup-{}.varld", std::process::id()));
+        let path = file.to_str().unwrap().to_string();
+        let copy = format!("{path}.bak");
+        let wipe = || for end in ["", "-wal", "-shm"] { let _ = std::fs::remove_file(format!("{path}{end}")); };
+        let open = || Hjarta::ny(crate::val(0, path.clone()));
+        let travellers = || Bok::oppna(&path).unwrap().db.query_row("SELECT COUNT(*) FROM kar", [], |r| r.get::<_, i64>(0)).unwrap();
+        wipe();
+        let _ = std::fs::remove_file(&copy);
+        drop(open().unwrap());
+        assert!(!std::path::Path::new(&copy).exists(), "nobody has lived here yet");
+        {
+            let mut bok = Bok::oppna(&path).unwrap();
+            let data = serde_json::to_string(&Data::default()).unwrap();
+            bok.db.execute("INSERT INTO kar (id, namn, data) VALUES (7, 'perry', ?1)", [data]).unwrap();
+            assert!(bok.flytta(1, "stock", &[(0, Sak::Tra, -3), (7, Sak::Tra, 3)]));
+            bok.klar();
+        }
+        drop(open().unwrap());
+        let good = std::fs::read(&copy).unwrap();
+        // A ledger that no longer balances, a ruined file and a new world all leave the copy alone.
+        Bok::oppna(&path).unwrap().db.execute("UPDATE saldo SET antal = 9 WHERE konto = 7", []).unwrap();
+        drop(open().unwrap());
+        assert_eq!(std::fs::read(&copy).unwrap(), good);
+        wipe();
+        std::fs::write(&path, b"not a world at all, just some bytes").unwrap();
+        assert!(open().is_err());
+        wipe();
+        drop(open().unwrap());
+        assert_eq!((travellers(), std::fs::read(&copy).unwrap()), (0, good));
+        wipe();
+        std::fs::copy(&copy, &path).unwrap();
+        let world = open().unwrap();
+        assert!(world.kar.contains_key(&7));
+        assert_eq!(world.bok.har(7, Sak::Tra), 3);
+        // The same copy can be taken while the world is open.
+        let other = rusqlite::Connection::open(&path).unwrap();
+        Bok::backup(&other, &copy).unwrap();
+        drop((world, other));
+        wipe();
+        for end in [".las", ".bak"] { let _ = std::fs::remove_file(format!("{path}{end}")); }
     }
     #[test]
     fn a_worker_keeps_its_traveller_when_the_coordinator_restarts() {

@@ -17,6 +17,10 @@ pub const HOUR: f32 = 60.;
 const START: f64 = 0.36 * DAY;
 /// Longest walk to a workbench or a neighbour, in seconds.
 const LONGEST: f32 = 200.;
+/// Longest walk to the older town on a free day, in metres. There and back fits before supper.
+const EXCURSION: f32 = 340.;
+/// Nobody is ever farther from home than this, in metres.
+pub const STRAY: f32 = EXCURSION + 10.;
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug, PartialOrd, Ord)]
 pub enum Race {
@@ -285,6 +289,8 @@ enum Place {
     Gate,
     Bench,
     Outing,
+    /// Outside a shop or an inn in the older town.
+    Abroad,
 }
 /// Walk the path, then stay until the given second after getting up.
 #[derive(Clone, Debug)]
@@ -303,12 +309,16 @@ pub struct Life {
     pub work: Option<(Address, RoomUse)>,
     /// A shop counter for a grown person, the neighbours for everyone else.
     pub outing: Option<Address>,
+    /// A shop or an inn in the older town, for grown people on a free day.
+    pub abroad: Option<Address>,
+    /// Nobody in this house is ever farther from it, in metres.
+    pub reach: f32,
     /// Mouth of the hearth on their floor.
     pub hearth: Vec3,
     home: &'static Building,
-    /// Bed, bedside, table, hearth, gate, bench and outing.
-    spots: [Option<(&'static Building, Spot)>; 7],
-    routes: [Option<Route>; 3],
+    /// In the order of `Place`. Routes begin with the gate.
+    spots: [Option<(&'static Building, Spot)>; 8],
+    routes: [Option<Route>; 4],
     today: Option<(i64, Vec<Leg>)>,
 }
 
@@ -369,12 +379,13 @@ impl Life {
             street = points.len() - street.end..points.len() - street.start;
         }
         let mut whole = vec![self.spot(from).1.at];
-        if from != Place::Gate {
+        let open = |p| matches!(p, Place::Gate | Place::Abroad);
+        if !open(from) {
             whole.push(across(from)[0]);
         }
         let shift = whole.len();
         whole.extend(points);
-        if to != Place::Gate {
+        if !open(to) {
             whole.push(across(to)[0]);
         }
         whole.push(self.spot(to).1.at);
@@ -387,12 +398,13 @@ impl Life {
         let mut legs: Vec<Leg> = vec![];
         let (mut now, mut here) = (0., Place::Bed);
         let trip = self.outing.map_or(0., |_| 2. * self.path(Place::Table, Place::Outing).length() / p.speed());
+        let away = self.abroad.map(|_| 2. * self.path(Place::Table, Place::Abroad).length() / p.speed());
         let mut go = |stay: f32, doing, to: Place| {
             let path = self.path(here, to);
             let start = now;
             now += path.length() / p.speed() + stay;
             here = to;
-            legs.push(Leg { start, path, spot: self.spot(to).1, doing, outside: to == Place::Gate });
+            legs.push(Leg { start, path, spot: self.spot(to).1, doing, outside: matches!(to, Place::Gate | Place::Abroad) });
             now
         };
         // Whoever has the first bed keeps the fire.
@@ -401,7 +413,7 @@ impl Life {
         if cooks {
             go(r.mellan(18., 30.), Cook, Place::Hearth);
         }
-        go(r.mellan(25., 45.), Eat, Place::Table);
+        let fed = go(r.mellan(25., 45.), Eat, Place::Table);
         let free = (day + p.look as i64).rem_euclid(6) == 0;
         let grown = p.age >= 15;
         let errand = if p.works() { Shop } else { Talk };
@@ -413,6 +425,12 @@ impl Life {
             go(shift, Work, Place::Bench);
         } else {
             let mut spent = 0.;
+            // Off to the older town, if there is time to be home for supper.
+            if free && away.is_some_and(|w| fed + w + 130. + 45. + 130. < bedtime) {
+                go(r.mellan(40., 70.), Shop, Place::Abroad);
+                go(r.mellan(30., 60.), Talk, Place::Abroad);
+                spent = go(r.mellan(25., 45.), Eat, Place::Table);
+            }
             // The longest round below, then supper and the walk to bed.
             while spent == 0. || spent + trip + 330. + 130. < bedtime {
                 if self.outing.is_some() {
@@ -472,6 +490,7 @@ pub struct District {
     first: Vec<usize>,
     work: HashMap<Address, Address>,
     shops: Vec<Option<(u32, Address)>>,
+    older: Vec<Option<(u32, Address)>>,
 }
 impl District {
     fn new(town: &'static Town) -> Self {
@@ -497,7 +516,8 @@ impl District {
             }
         });
         let shops = nearest(&net.graph, std::mem::take(&mut net.visits));
-        District { town, net, first, work, shops }
+        let older = nearest(&net.graph, std::mem::take(&mut net.old));
+        District { town, net, first, work, shops, older }
     }
     fn building(&self, seed: u32) -> Option<&'static Building> {
         self.town.buildings.get(seed as usize % 1_000_000).filter(|b| b.seed == seed)
@@ -508,8 +528,16 @@ impl District {
     fn node(&self, a: Address) -> usize {
         self.first[a.seed as usize % 1_000_000] + a.floor as usize
     }
-    fn route(&self, from: usize, to: usize) -> Option<Route> {
-        let limit = (LONGEST * 1000.) as u32;
+    /// The shop or inn in the older town that this house can walk to.
+    fn older(&self, b: &Building) -> Option<Address> {
+        self.older[self.first[b.seed as usize % 1_000_000]].filter(|o| o.0 < (EXCURSION * 1000.) as u32).map(|o| o.1)
+    }
+    /// How far anybody in this house strays from it, in metres.
+    pub fn reach(&self, b: &Building) -> f32 {
+        if self.older(b).is_some() { STRAY } else { LONGEST }
+    }
+    fn route(&self, from: usize, to: usize, limit: f32) -> Option<Route> {
+        let limit = (limit * 1000.) as u32;
         let mut came: HashMap<usize, usize> = HashMap::new();
         let mut best = HashMap::from([(from, 0u32)]);
         let mut queue = BinaryHeap::from([Reverse((0u32, from))]);
@@ -578,7 +606,7 @@ impl District {
     }
     fn life(&self, b: &'static Building, person: Person) -> Life {
         let Address { floor, slot, .. } = person.home;
-        let (mut spots, mut routes) = ([None; 7], [const { None }; 3]);
+        let (mut spots, mut routes) = ([None; 8], [const { None }; 4]);
         let mut put = |p: Place, b: &'static Building, at: Vec3, toward: Vec3| {
             let d = b.world(toward) - b.world(at);
             spots[p as usize] = Some((b, Spot { at: b.world(at), facing: vec2(d.x, d.z).normalize_or(Vec2::Y) }));
@@ -618,7 +646,7 @@ impl District {
             let i = self.first[b.seed as usize % 1_000_000];
             self.net.graph[i].iter().map(|n| n.0).find(|&n| n < self.net.points.len()).unwrap()
         };
-        routes[0] = self.route(from, door(b));
+        routes[0] = self.route(from, door(b), LONGEST);
         let work = self.work.get(&person.home).and_then(|&job| {
             let at = self.building(job.seed)?;
             let mut room = None;
@@ -628,7 +656,7 @@ impl District {
                     room = Some(s.room);
                 }
             });
-            routes[1] = self.route(from, self.node(job));
+            routes[1] = self.route(from, self.node(job), LONGEST);
             routes[1].is_some().then_some((job, room?))
         });
         let outing = if person.works() {
@@ -642,7 +670,7 @@ impl District {
                         put(Place::Outing, at, q, s.fixture.centre);
                     }
                 });
-                routes[2] = self.route(from, self.node(shop));
+                routes[2] = self.route(from, self.node(shop), LONGEST);
                 routes[2].is_some().then_some(shop)
             })
         } else {
@@ -655,13 +683,36 @@ impl District {
                 let q = vec3(t.centre.x.signum() * 0.55, 0., (slot as f32 - 2.5) * 0.6);
                 put(Place::Outing, o, q, t.centre);
                 let to = Address { seed: o.seed, floor: 0, slot: 0 };
-                routes[2] = self.route(from, self.node(to)).filter(|r| {
+                routes[2] = self.route(from, self.node(to), LONGEST).filter(|r| {
                     r.points.windows(2).map(|w| w[0].distance(w[1])).sum::<f32>() < LONGEST * 0.45
                 });
                 routes[2].is_some().then_some(to)
             })
         };
-        Life { person, work, outing, hearth: mouth, home: b, spots, routes, today: None }
+        let abroad = self.older(b).filter(|_| person.age >= 15).and_then(|shop| {
+            let old = all().iter().find(|t| t.layer == self.town.layer && t.centre == self.town.centre)?;
+            let at = old.buildings.iter().find(|o| o.seed == shop.seed)?;
+            // Room for a small crowd on this side of the street, clear of stalls and walls.
+            let mut r = Slump(person.id() ^ 0x01d);
+            let clear = |q: Vec3| {
+                let (p, mut near) = (at.world(q), vec![]);
+                obstacles(p, 1.2, &mut near);
+                near.iter().all(|h| h.avst(p.x, p.z).0 > 0.4 || h.y1 < p.y + 0.25 || h.y0 > p.y + 2.3)
+            };
+            let q = (0..12)
+                .map(|_| vec3(r.mellan(-5., 5.), -at.rise, at.hz + r.mellan(2.2, 4.2)))
+                .find(|&q| clear(q) && clear(q.lerp(vec3(0., q.y, at.hz + 2.35), 0.5)))
+                .unwrap_or(vec3(0., -at.rise, at.hz + 2.35));
+            put(Place::Abroad, at, q, vec3(0., 0., at.hz));
+            let mark = self.net.points.iter().position(|p| {
+                let door = at.world(vec3(0., 0., at.hz + 2.35));
+                vec2(p.x - door.x, p.z - door.z).length() < 0.06
+            })?;
+            routes[3] = self.route(from, mark, EXCURSION + 60.);
+            routes[3].is_some().then_some(shop)
+        });
+        let reach = self.reach(b);
+        Life { person, work, outing, abroad, reach, hearth: mouth, home: b, spots, routes, today: None }
     }
 }
 
@@ -720,7 +771,6 @@ mod tests {
         eprintln!("{} residents, least common kind {}", ids.len(), mix.values().min().unwrap());
     }
 
-    /// A trade is one bench for one person, in the district where they live.
     #[test]
     fn a_family_can_be_told_apart() {
         for d in outer() {
@@ -732,6 +782,7 @@ mod tests {
             }
         }
     }
+    /// A trade is one bench for one person, in the district where they live.
     #[test]
     fn every_trade_has_its_own_bench() {
         let (mut benches, mut hands, mut grown) = (0, 0, 0);
@@ -766,7 +817,7 @@ mod tests {
     #[test]
     fn a_day_has_no_gaps() {
         let (mut days, mut seen, mut farthest) = (HashSet::new(), HashSet::new(), 0f32);
-        let mut kinds = HashSet::new();
+        let (mut kinds, mut trades, mut off) = (HashSet::new(), HashSet::new(), 0);
         let streets = (0..outer().len()).flat_map(|i| {
             let homes = &district(i).town.buildings;
             homes.iter().step_by(homes.len() / 24).map(move |b| (district(i), b))
@@ -790,10 +841,20 @@ mod tests {
                     if now.doing != last.doing {
                         round.push((k / 25, now.doing));
                     }
+                    if now.doing != Doing::Walk {
+                        assert_eq!(now.at, now.goal, "{:?} stopped on the way", life.person);
+                    }
+                    if now.doing == Doing::Work {
+                        let bench = life.spots[Place::Bench as usize].unwrap().1;
+                        assert_eq!(now.at, bench, "{:?} works away from the bench", life.person);
+                        trades.insert(format!("{:?}", life.work.unwrap().1));
+                    }
                     seen.insert(now.doing);
                     last = now;
                 }
                 assert!(asleep > 330 * 5, "{:?} slept {} s: {round:?}", life.person, asleep / 5);
+                // One day in six is free. Every other day a trade is worked.
+                off += u32::from(life.work.is_some() && !round.iter().any(|r| r.1 == Doing::Work));
                 days.insert(round);
                 // Somebody who arrives later finds the same person at the same spot.
                 assert_eq!(find(life.person.id()).unwrap().at(clock + 900.), life.at(clock + 900.));
@@ -803,6 +864,52 @@ mod tests {
         assert_eq!(kinds.len(), 8 + 4 + 3);
         assert!(days.len() > 150, "{} different days", days.len());
         assert_eq!(seen.len(), 10, "{seen:?}");
+        assert_eq!(trades.len(), 12, "{trades:?}");
+        eprintln!("{} trades worked at the bench, {off} on a free day", trades.len());
         eprintln!("{} different days, up to {farthest:.0} m from the first spot", days.len());
+    }
+
+    /// Some walk to the older town on a free day and are home for supper.
+    #[test]
+    fn a_free_day_can_be_spent_in_the_older_town() {
+        let (mut towns, mut walks, mut farthest) = (0, 0, 0f32);
+        for d in (0..outer().len()).map(district) {
+            let homes: Vec<_> = d.town.buildings.iter().filter(|b| d.older(b).is_some()).collect();
+            towns += usize::from(!homes.is_empty());
+            for b in homes.iter().step_by((homes.len() / 8).max(1)) {
+                for mut life in d.family(b, 0) {
+                    let Some(shop) = life.abroad else { continue };
+                    assert!(life.person.age >= 15 && d.building(shop.seed).is_none(), "{shop:?} is in the home district");
+                    // The first day in six when this person is free.
+                    let free = (0..6).find(|k| (k + life.person.look as i64).rem_euclid(6) == 0).unwrap();
+                    let wake = life.wake() as f64 - START;
+                    let start = (600 + free) as f64 * DAY + wake;
+                    let mut last = life.at(start);
+                    let spot = life.spots[Place::Abroad as usize].unwrap().1.at;
+                    let mut near = vec![];
+                    obstacles(spot, 1.2, &mut near);
+                    assert!(near.iter().all(|h| h.avst(spot.x, spot.z).0 > 0.3 || h.y1 < spot.y + 0.25 || h.y0 > spot.y + 2.3), "{:?} stands in a wall", life.person);
+                    let (mut there, mut slept) = (0, 0);
+                    for k in 1..(DAY * 5.) as i64 {
+                        let t = start + k as f64 * 0.2;
+                        let now = life.at(t);
+                        let step = now.at.at.distance(last.at.at);
+                        assert!(step <= life.person.speed() * 0.2 + 0.07, "{:?} moved {step}: {last:?} {now:?}", life.person);
+                        let far = now.at.at.distance(b.pos);
+                        assert!(far < d.reach(b), "{:?} is {far} m from home", life.person);
+                        farthest = farthest.max(far);
+                        there += i32::from(now.at == life.spots[Place::Abroad as usize].unwrap().1);
+                        slept += i32::from(now.doing == Doing::Sleep);
+                        last = now;
+                    }
+                    assert!(slept > 330 * 5, "{:?} slept {} s", life.person, slept / 5);
+                    assert!(there == 0 || there > 60 * 5, "{:?} turned at the door", life.person);
+                    walks += i32::from(there > 0);
+                }
+            }
+        }
+        assert_eq!(towns, 10);
+        assert!(walks > 100, "{walks}");
+        eprintln!("{walks} visits to {towns} older towns, up to {farthest:.0} m from home");
     }
 }

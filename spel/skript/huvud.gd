@@ -440,7 +440,8 @@ func _knappar(s: Vector2) -> int:
 	else:
 		parera_lage = Input.is_action_pressed("parera")
 	for p in [["hopp", 1], ["slag", 4], ["hamta", 8], ["bruka", 16], ["rulla", 32], ["surf", 128], ["vissla", 512], ["ata", 1024], ["byt", 2048]]:
-		if Input.is_action_pressed(p[0]):
+		# Pressed and let go within one frame is still a press.
+		if Input.is_action_pressed(p[0]) or Input.is_action_just_pressed(p[0]):
 			k |= p[1]
 	if Input.is_action_just_pressed("walk"):
 		walking = not walking
@@ -448,7 +449,7 @@ func _knappar(s: Vector2) -> int:
 	if spring_lage: k |= 2
 	elif walking: k |= 4096
 	if parera_lage: k |= 256
-	if Input.is_action_pressed("anvand"):
+	if Input.is_action_pressed("anvand") or Input.is_action_just_pressed("anvand"):
 		var g: Array = varld.anvand_nu()
 		var handling := str(g[0]).trim_prefix("g_") if not g.is_empty() else ""
 		if handling in ["ward_trade", "ward_forge", "ward_cook"]:

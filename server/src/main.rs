@@ -73,7 +73,12 @@ fn main() {
         "coordinator" | "hjarta" => { let mut h = hjarta::Hjarta::ny(val(port, fil)).expect("coordinator failed to start"); println!("READY {port}"); h.kor(evigt, None); }
         "node" | "nod" => nod::Nod::ny(&arg("--hjarta").expect("--coordinator address:port"), tal("--port", 0), &arg("--publik").unwrap_or_default(), &arg("--intern").unwrap_or("127.0.0.1".into())).kor(evigt),
         "audit" | "revision" => { let db = rusqlite::Connection::open(&fil).unwrap(); match bok::Bok::revision(&db) { Ok((n, k)) => println!("Ledger balanced: {n} events, {k} accounts"), Err(e) => { println!("ERROR: {e}"); std::process::exit(1) } } }
+        "backup" => {
+            let copy = format!("{fil}.bak");
+            let open = rusqlite::Connection::open_with_flags(&fil, rusqlite::OpenFlags::SQLITE_OPEN_READ_WRITE).map_err(|e| e.to_string());
+            match open.and_then(|db| bok::Bok::backup(&db, &copy)) { Ok(()) => println!("Saved {copy}"), Err(e) => { eprintln!("ERROR: {e}"); std::process::exit(1) } }
+        }
         "robot" => robot::huvud(),
-        _ => { eprintln!("server world [--port 7777] [--file FILE] [--nodes 1] [--public ADDRESS] [--limit N] [--import | --no-import]\nserver coordinator | node --coordinator ADDRESS:PORT | audit --file FILE | robot ..."); std::process::exit(2) }
+        _ => { eprintln!("server world [--port 7777] [--file FILE] [--nodes 1] [--public ADDRESS] [--limit N] [--import | --no-import]\nserver coordinator | node --coordinator ADDRESS:PORT | audit --file FILE | backup --file FILE | robot ..."); std::process::exit(2) }
     }
 }

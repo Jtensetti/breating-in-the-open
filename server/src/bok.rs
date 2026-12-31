@@ -68,14 +68,23 @@ impl Bok {
     pub fn spara_kar(&mut self, id: u64, data: &str) { self.borja(); self.db.prepare_cached("UPDATE kar SET data=? WHERE id=?").unwrap().execute(params![data, id as i64]).unwrap(); }
     pub fn spara(&mut self, nyckel: &str, data: &str) { self.borja(); self.db.prepare_cached("INSERT INTO kv VALUES(?,?) ON CONFLICT(nyckel) DO UPDATE SET data=excluded.data").unwrap().execute(params![nyckel, data]).unwrap(); }
     pub fn las(&self, nyckel: &str) -> Option<String> { self.db.query_row("SELECT data FROM kv WHERE nyckel=?", [nyckel], |r| r.get(0)).ok() }
-    /// Revision: stämmer varje saldo med sina rader, går allt jämnt ut och är ingen skyldig något?
+    /// Does every balance match its entries, does everything add up, and is nobody in debt?
     pub fn revision(db: &Connection) -> Result<(u64, u64), String> {
-        let q = |s: &str| db.query_row(s, [], |r| r.get::<_, i64>(0)).unwrap();
-        let fel = q("SELECT COUNT(*) FROM (SELECT sak FROM saldo GROUP BY sak HAVING SUM(antal)<>0)"); if fel > 0 { return Err(format!("{fel} saker går inte jämnt ut")); }
-        let fel = q("SELECT COUNT(*) FROM saldo WHERE konto<>0 AND antal<0"); if fel > 0 { return Err(format!("{fel} konton är minus")); }
-        let fel = q("SELECT COUNT(*) FROM (SELECT konto k, sak s, antal a FROM saldo) LEFT JOIN (SELECT konto k2, sak s2, SUM(antal) b FROM bok GROUP BY konto, sak) ON k=k2 AND s=s2 WHERE a<>COALESCE(b,0)"); if fel > 0 { return Err(format!("{fel} saldon stämmer inte med raderna")); }
-        let fel = q("SELECT COUNT(*) FROM (SELECT op FROM bok GROUP BY op, sak HAVING SUM(antal)<>0)"); if fel > 0 { return Err(format!("{fel} händelser går inte jämnt ut")); }
-        Ok((q("SELECT COUNT(*) FROM op") as u64, q("SELECT COUNT(DISTINCT konto) FROM saldo") as u64))
+        let q = |s: &str| db.query_row(s, [], |r| r.get::<_, i64>(0)).map_err(|e| e.to_string());
+        let fel = q("SELECT COUNT(*) FROM (SELECT sak FROM saldo GROUP BY sak HAVING SUM(antal)<>0)")?; if fel > 0 { return Err(format!("{fel} kinds of item do not balance")); }
+        let fel = q("SELECT COUNT(*) FROM saldo WHERE konto<>0 AND antal<0")?; if fel > 0 { return Err(format!("{fel} accounts are below zero")); }
+        let fel = q("SELECT COUNT(*) FROM (SELECT konto k, sak s, antal a FROM saldo) LEFT JOIN (SELECT konto k2, sak s2, SUM(antal) b FROM bok GROUP BY konto, sak) ON k=k2 AND s=s2 WHERE a<>COALESCE(b,0)")?; if fel > 0 { return Err(format!("{fel} balances disagree with their entries")); }
+        let fel = q("SELECT COUNT(*) FROM (SELECT op FROM bok GROUP BY op, sak HAVING SUM(antal)<>0)")?; if fel > 0 { return Err(format!("{fel} events do not balance")); }
+        Ok((q("SELECT COUNT(*) FROM op")? as u64, q("SELECT COUNT(DISTINCT konto) FROM saldo")? as u64))
+    }
+    /// A whole and balanced copy, even of a world somebody is playing in.
+    /// A damaged world never replaces an earlier good copy.
+    pub fn backup(db: &Connection, to: &str) -> Result<(), String> {
+        Self::revision(db)?;
+        let new = format!("{to}.new");
+        let _ = std::fs::remove_file(&new);
+        db.execute("VACUUM INTO ?1", [&new]).map_err(|e| e.to_string())?;
+        std::fs::rename(&new, to).map_err(|e| e.to_string())
     }
 }
 #[cfg(test)]
