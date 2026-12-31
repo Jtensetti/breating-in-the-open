@@ -15,6 +15,7 @@ mod smedja;
 mod warning;
 mod verktyg;
 mod groves;
+mod streets;
 mod bygg; mod effekter; mod modeller; mod rita; mod terrang;
 use crate::effekter::{Moln, elfarg};
 use crate::rita::*;
@@ -273,6 +274,20 @@ impl Varldsvy {
     }
     #[func] fn ward_door_open(&self, id: i64) -> bool {
         self.s.as_ref().is_some_and(|s| s.borta.contains(&(id as u32)))
+    }
+    #[func] fn town_visits(&self, layer:i32) -> VarArray { streets::visits(layer) }
+    #[func] fn town_step(&self, from:Vector3, to:Vector3) -> Vector3 {
+        let p=g3(from)-Vec3::Y*1.65;
+        let mut next=g3(to)-Vec3::Y*1.65;
+        let mut nearby=vec![];
+        towns::obstacles(next,0.22,&mut nearby);
+        for block in &nearby {
+            if block.y1 <= p.y+0.5 && block.avst(next.x,next.z).0<=0. {
+                next.y=next.y.max(block.y1);
+            }
+        }
+        if nearby.iter().any(|h|h.y1>next.y+0.5 && h.y0<next.y+1.75) {return from;}
+        v3(next+Vec3::Y*1.65)
     }
     #[func] fn survey_floor(&self, x: f32, z: f32) -> f32 {
         let deck = expanse::landings::gangway();
@@ -581,7 +596,9 @@ impl Varldsvy {
         }
         let r = if under { self.rackvidd.min(520.0) } else { self.rackvidd };
         let nr = (r / terrang::RUTA).ceil() as i32; let (cx, cz) = ((p.x / terrang::RUTA).floor() as i32, (p.z / terrang::RUTA).floor() as i32);
-        let hog = if p.y > hojd(p.x, p.z) + 90.0 && !under { 0.0 } else { [150.0, 200.0, 290.0][self.kvalitet.clamp(0, 2) as usize] };
+        // A walker on an island needs the doorway mesh even high above the valley.
+        let on_island = p.y > 150. && o_yta(p.x,p.z).is_some_and(|deck| (p.y-deck).abs() < 45.);
+        let hog = if p.y > hojd(p.x, p.z) + 90.0 && !under && !on_island { 0.0 } else { [150.0, 200.0, 290.0][self.kvalitet.clamp(0, 2) as usize] };
         let horizon = streaming::Horizon::new(p, self.jag.kropp.vel, hog);
         let mut requests = Vec::new();
         let mut wanted = HashMap::with_capacity(self.brickor.len());
@@ -669,6 +686,7 @@ impl Varldsvy {
         } }
         let (timber, mut ground): (Vec<_>, Vec<_>) = k.vegetation.into_iter().partition(|p| p.yield_item().is_some());
         ground.extend(k.accents);
+        streets::install(self, &mut rot, k.blocks, k.lod);
         self.groves(&mut rot, &ground, k.lod);
         self.timber(&mut rot, &timber, k.lod);
         for o in k.oar { self.himmelo(&mut rot, o, k.lod); }

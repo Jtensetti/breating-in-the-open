@@ -101,6 +101,15 @@ pub fn scatter_view(
     if centre <= LOCAL_HALF || centre >= HALF_WORLD {
         return;
     }
+    let mut emit = |plant:Plant|{
+        let margin=match plant.kind {
+            Kind::Log=>plant.scale*2.6,
+            Kind::Stump=>0.7,
+            _ if plant.obstacle().is_some()=>plant.scale*2.8,
+            _=>0.35,
+        };
+        if !super::towns::reserved(plant.pos,margin){ emit(plant); }
+    };
     if below {
         roots::scatter(lo, BIT, &mut emit);
     } else {
@@ -115,7 +124,9 @@ pub fn accents(below: bool, cx: i32, cz: i32, mut emit: impl FnMut(Plant)) {
     let lo = vec2(cx as f32, cz as f32) * BIT;
     let centre = (lo + Vec2::splat(BIT * 0.5)).abs().max_element();
     if centre > LOCAL_HALF && centre < HALF_WORLD {
-        mosaic::scatter(below, lo, BIT, &mut emit);
+        mosaic::scatter(below, lo, BIT, &mut |plant:Plant| {
+            if !super::towns::reserved(plant.pos,0.25) { emit(plant); }
+        });
     }
 }
 

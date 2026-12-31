@@ -22,6 +22,7 @@ pub const HALF_WORLD: f32 = 400_000.;
 pub const LOCAL_HALF: f32 = 4_000.;
 pub mod expanse;
 pub mod ecology;
+pub mod towns;
 pub mod passages;
 pub use passages::{outer_lifts, freight_quay};
 mod ytter;

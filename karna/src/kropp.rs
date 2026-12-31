@@ -175,6 +175,7 @@ impl Omgivning<'_> {
                 vaults::obstacles(p, r, ut);
                 passages::obstacles(p, r, ut);
                 expanse::landings::obstacles(p, r, ut);
+                towns::obstacles(p, r, ut);
                 for site in rescue::sites() {
                     let q = site.pos;
                     if (p - q).with_y(0.).length_squared() < (r + site.radius).powi(2) {
@@ -302,7 +303,7 @@ impl Omgivning<'_> {
     pub fn fri_sikt(&self, a: Vec3, b: Vec3) -> bool {
         // A timber partition can be thinner than the old outdoor ray step.
         let step = if matches!(self.rum, Rum::Varld)
-            && (a.y.max(b.y) > 150. || wards::across(a,b) || cairnfall::crosses_lodges(a, b) || school::crosses_hall(a, b)) { 0.12 } else { 1.2 };
+            && (a.y.max(b.y) > 150. || towns::across(a,b) || wards::across(a,b) || cairnfall::crosses_lodges(a, b) || school::crosses_hall(a, b)) { 0.12 } else { 1.2 };
         let n = (a.distance(b) / step).ceil().max(1.0);
         let mut buf = vec![];
         for i in 1..n as i32 {

@@ -19,8 +19,8 @@ Each pass covers all three layers of the playable world. Preserve existing journ
 | [2.3 Ground](STAGE2_GROUND.md) | Place stone, sand, clay, soil, gravel, peat, grass and mineral seams. Give each physical and chemical properties. | Compare footing, slopes, weather and tool effects on all eight surfaces. Check both rider and walker on all three layers. |
 | [2.4 Natural processes](STAGE2_WATER.md) | Connect seas, lakes, rivers, streams, waterfalls, wetlands, snow, glaciers, lava and hot springs to their basins. | Follow each stream from a visible source to a real outlet. Check banks, ice, snow and vents. |
 | [2.5 Vegetation](STAGE2_VEGETATION.md) | Connect ecosystems, forest types, glades, understory, fallen trees, stumps and ground cover. | Check habitat edges, sight lines and movement at walking and riding speed. |
-| 2.6 Building volumes | Block out towns, villages, farms, castles, palaces, monuments, ruins, camps and dungeons at full scale. | Check streets, door clearances and approaches with the largest intended body. |
-| 2.7 Architecture | Build floors, stairs, roofs, doors, windows, interiors, shops, forges and stables. | Enter, use and leave each space, then reload. |
+| [2.6 Building volumes](STAGE2_SETTLEMENTS.md#26--plans) | Block out towns, villages, farms, castles, palaces, monuments, ruins, camps and dungeons at full scale. | Check streets, door clearances and approaches with the largest intended body. |
+| [2.7 Architecture](STAGE2_SETTLEMENTS.md#27--buildings) | Build floors, stairs, roofs, doors, windows, interiors, shops, forges and stables. | Enter, use and leave each space, then reload. |
 | 2.8 Population | Anchor mixed communities, merchants, patrols, wild animals, mounts, critters, monsters, camps and bosses. | Verify routes, density, habitat, group behaviour and persistent identities. |
 | 2.9 Living world | Connect dialogue, local stories, quests, trade, daily routines, conflict and shared game systems. | Revisit events out of order, with a second traveller and after a restart. |
 
@@ -31,6 +31,8 @@ Each pass covers all three layers of the playable world. Preserve existing journ
 **[2.4 Natural processes](STAGE2_WATER.md) passed its gameplay checks on 30 December 2026.** The continental drainage, ice, geothermal contacts, waterfall landings and layer surveys are in the client and host. Keep the stream corridors, dry banks, island approaches and vent clearances open during 2.5. The visual review and listening pass remain open.
 
 **[2.5 Vegetation](STAGE2_VEGETATION.md) is in play on all three layers.** Test the turn at the timber road and the return view through the trees. The second pass adds flowering banks, fruit rows reclaimed by bramble, growth on deadwood and shared harvesting. Inspect crown density, wind, contact with undergrowth and distant transitions in a rendered client before closing the stage.
+
+**[2.6 and 2.7](STAGE2_SETTLEMENTS.md) are in the client and host.** The controller has walked the 1,277 enterable plots, the stairs and the two palace balconies. Check the market approach and the view from the forge in the rendered client. Doors remain open. Work, trade and occupancy are separate passes.
 
 ## Stage 2 · A world to travel in
 

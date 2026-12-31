@@ -14,6 +14,13 @@ var distant := false
 var walking := false
 var sounding := -1
 var groves := false
+var town := -1
+var house := -1
+var level := -1
+var saved_colours := false
+var saved_groves := false
+# Sub-centimetre walking steps can round to zero near the edge of the map.
+var remainder := Vector2.ZERO
 var focus := Vector2.ZERO
 var last_home := 0
 var last_layer := 0
@@ -87,6 +94,7 @@ func open() -> void:
 func close() -> void:
 	if not active: return
 	active = false
+	leave_town()
 	groves = false
 	sounding = -1
 	sheet.hide()
@@ -105,8 +113,98 @@ func close() -> void:
 	Input.mouse_mode = previous.mouse
 	if is_instance_valid(normal_focus): normal_focus.grab_focus()
 
+# The street index is read lazily. Opening an ordinary terrain survey does
+# not instantiate houses or ask the server to move the traveller.
+func district_view(which: int, n: int, doorway := -1, storey := -1) -> void:
+	var book: Array = game.varld.town_visits(which)
+	if book.is_empty(): return
+	if not distant:
+		last_home = index
+		last_layer = stratum
+	if town < 0:
+		saved_colours = ground.get_shader_parameter("survey_colours")
+		saved_groves = groves
+		groves = true
+		ground.set_shader_parameter("survey_colours", true)
+		camera.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+		camera.environment.ambient_light_color = Color("c2d4eb")
+		camera.environment.ambient_light_energy = 0.72
+		camera.environment.background_color = Color("c6deea")
+	distant = true
+	sounding = -1
+	stratum = which
+	town = posmod(n,book.size())
+	if town < sheet.pins.size(): last_far = town
+	remainder = Vector2.ZERO
+	var row: Array = book[town]
+	var centre: Vector3 = row[1]
+	var span: float = row[2]
+	var stops_here: Array = row[4]
+	walking = doorway >= 0
+	house = posmod(doorway,stops_here.size()) if walking else -1
+	level = -1
+	apply_layers()
+	var title := "%s    /    %s    ·    %d of %d" % [layers[stratum],row[0],town+1,book.size()]
+	if not walking:
+		var offset := Vector3(-0.44,1.18,0.55)*span
+		if stratum == 2: offset.y = minf(offset.y,125.)
+		camera.position = centre + offset
+		camera.look_at(centre)
+		title += "     ·     %d buildings" % row[3]
+	else:
+		var site: Array = stops_here[house]
+		var floor_count: int = site[5]
+		var target: Vector3 = site[4]
+		var outside: Vector3 = site[2]
+		var inside: Vector3 = site[3]
+		title += "     ·     %s" % site[0]
+		if storey >= 0 and site[0] != "Monument":
+			level = posmod(storey,floor_count)
+			var lift := Vector3.UP*float(site[6])*level
+			camera.position = inside + lift
+			camera.look_at(target+lift+Vector3.UP*1.35)
+			title += "     ·     Floor %d of %d" % [level+1,floor_count]
+		else:
+			var at := Vector2(outside.x,outside.z)
+			camera.position = Vector3(outside.x,eye_height(at),outside.z)
+			camera.look_at(target+Vector3.UP*1.9)
+	caption.text = "%s\n%s\n%s" % [title,Text.t("town_move"),Text.t("town_places")]
+
+func leave_town() -> void:
+	if town < 0: return
+	town = -1
+	house = -1
+	level = -1
+	walking = false
+	groves = saved_groves
+	ground.set_shader_parameter("survey_colours", saved_colours)
+	camera.environment.ambient_light_source = Environment.AMBIENT_SOURCE_BG
+	camera.environment.background_color = Color("f2f2f2")
+
+func street_key(code: Key) -> bool:
+	match code:
+		KEY_B, KEY_TAB, KEY_HOME:
+			leave_town()
+			if code == KEY_TAB: jump(last_layer,last_home)
+			else: travel(stratum,last_far)
+		KEY_LEFT, KEY_RIGHT:
+			district_view(stratum,town+(1 if code == KEY_RIGHT else -1))
+		KEY_1, KEY_2, KEY_3:
+			district_view(code-KEY_1,town)
+		KEY_UP, KEY_DOWN:
+			var count: int = game.varld.town_visits(stratum)[town][4].size()
+			var next := 0 if house < 0 else posmod(house+(1 if code == KEY_DOWN else -1),count)
+			district_view(stratum,town,next)
+		KEY_G:
+			district_view(stratum,town,-1 if walking else 0)
+		KEY_SPACE:
+			district_view(stratum,town,maxi(house,0),level+1)
+		KEY_M, KEY_R: return true
+		_: return false
+	return true
+
 func survey_controls() -> String:
-	return Text.t("survey_jump") + ("     " + Text.t("survey_groves") if distant else "")
+	return Text.t("survey_jump") + "     " + Text.t("survey_town") + ("     " + Text.t("survey_groves") if distant else "")
 
 # V compares the same view with and without growth. A sounding always keeps
 # its water, even when vegetation is switched off mid-stream.
@@ -116,6 +214,8 @@ func apply_layers() -> void:
 		mask |= 1 << (13 + stratum)
 	if distant and groves:
 		mask |= 1 << (10 + stratum)
+	if town >= 0:
+		mask |= 1 << (7 + stratum) | 1 << (13 + stratum)
 	camera.cull_mask = mask
 
 func jump(which: int, n: int) -> void:
@@ -232,7 +332,11 @@ func _input(e: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 	if e is InputEventKey and e.pressed and not e.echo:
+		if town >= 0 and street_key(e.keycode):
+			get_viewport().set_input_as_handled()
+			return
 		match e.keycode:
+			KEY_B: district_view(stratum,maxi(index,0) if distant else 0)
 			KEY_ESCAPE, KEY_F8: close()
 			KEY_M:
 				var p := camera.position
@@ -283,11 +387,20 @@ func fly(dt: float) -> void:
 		heading.y = 0.
 		velocity = camera.basis.x*right + heading.normalized()*ahead
 		speed = 6.5 if Input.is_key_pressed(KEY_SHIFT) else 1.55
-	var p := old + velocity.limit_length(1.)*speed*minf(dt,0.07)
+	var delta := velocity.limit_length(1.)*speed*minf(dt,0.07)
+	if walking and town >= 0:
+		delta += Vector3(remainder.x,0.,remainder.y)
+	var p := old + delta
+	if walking and town >= 0:
+		remainder = Vector2(delta.x-(p.x-old.x),delta.z-(p.z-old.z))
 	p.x = clampf(p.x,-sheet.half_span,sheet.half_span)
 	p.z = clampf(p.z,-sheet.half_span,sheet.half_span)
 	if walking:
 		p.y = eye_height(Vector2(p.x,p.z))
+		if town >= 0:
+			var intended := p
+			p = game.varld.town_step(old,intended)
+			if p.x != intended.x or p.z != intended.z: remainder = Vector2.ZERO
 		# Stay on this island when the next step would leave its rim.
 		if stratum == 1 and p.y < 150.: p = old
 	elif stratum == 2:

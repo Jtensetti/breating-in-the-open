@@ -87,6 +87,7 @@ fn las_kar(s: &str) -> serde_json::Result<Data> {
     if let Some(deck) = o_hojd(p) {
         d.pos.y = p.y.max(deck);
     }
+    if far { d.pos = towns::restore(d.pos); }
     Ok(d)
 }
 
@@ -954,6 +955,27 @@ mod test {
         let mut save = serde_json::to_value(Data { pos: p, ..Default::default() }).unwrap();
         if legacy { save.as_object_mut().unwrap().remove("journal"); }
         las_kar(&save.to_string()).unwrap().pos
+    }
+
+    #[test]
+    fn old_walls_release_travellers_and_new_landings_are_stable() {
+        for town in towns::all() {
+            for b in &town.buildings {
+                if matches!(b.kind, towns::Use::Monument | towns::Use::Ruin) { continue; }
+                let gate = b.world(vec3(0.,0.,b.hz-0.75));
+                assert_eq!(reload(gate,false),gate,"{b:?}");
+                let wall=b.world(vec3(b.hx-0.12,0.,0.));
+                let free=reload(wall,false);
+                assert_ne!(free,wall,"{b:?}");
+                assert_eq!(reload(free,false),free,"{b:?}");
+                let flight=b.pos+Vec3::Y*45.;
+                assert_eq!(reload(flight,false),flight);
+                if b.floors>1 {
+                    let landing=b.world(towns::stair(b).1);
+                    assert_eq!(reload(landing,false),landing,"{b:?}");
+                }
+            }
+        }
     }
 
     #[test]

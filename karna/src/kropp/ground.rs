@@ -231,6 +231,7 @@ impl Contact {
 }
 
 fn on_road(p: Vec3) -> bool {
+    if crate::varld::towns::wear(p) > 0.5 { return true; }
     let q = vec2(p.x, p.z);
     if ar_under(p.y) {
         return crate::varld::home_haul(q) || expanse::deep::packed(q);

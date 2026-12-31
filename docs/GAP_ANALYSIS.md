@@ -116,3 +116,7 @@ SHA-256 for the submitted originals. The five texts are rendered as reviewable r
 ## Stage 1.5 · what still needs to be proven
 
 [EC-01–14](EXPERIENCE_CONTRACTS.md) connect pictures and scripts with the earlier requirements. All the gaps above keep their status until a version-bound playtest says otherwise. The plan for Windows, Linux, macOS and Steam is added in [T-06](TEKNIK.md#t-06). Godot's export options, the absence of a Mac configuration and the separate local server must be reviewed together. In the report, distinguish between file check, launch test and actual play.
+
+## 31 December 2026 · Stage 2.7 · P and W
+
+The [street and threshold checks](STAGE2_SETTLEMENTS.md#checks) for protocol 11 cover the new port plans, farms, roadside stops, 1,277 round trips inside and 19 mounted stable visits. The Wispwater bog and the Ovenbird return flight passed after resiting. Evidence for the longer journeys and existing social tests stays separate. Recognition of each trade by sight, everyday use with inhabitants and a human visit across a restart remain open.

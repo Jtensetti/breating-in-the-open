@@ -6,6 +6,8 @@
 
 ## Play on Mac
 
+The [settlement and architecture build](STAGE2_SETTLEMENTS.md) is `Veyr-2.7-Settlements-macOS.zip` (31 December 2026). At the title screen press **F8**, then **B**. **G** takes you to the keep at Candlewick Reach. Use **Right** for Pelican's Table and **Space** twice to reach the palace's second floor. **Up / Down** change buildings. Update client, host and workers together for protocol 11.
+
 The [vegetation build](STAGE2_VEGETATION.md) is `Veyr-2.5.1-Wildwood-macOS.zip` (31 December 2026). At the title screen press **F8**, **Tab**, then **V**. From Candlewick Reach go left once to The Last Orchard, or right eleven times to Larkwood. Use **1 / 2 / 3** to compare the same address above and below ground. Look for bramble in the old rows and shelf fungi on trunks. In play, a felled tree leaves the same opening for other travellers. Upgrade the host and client together for protocol 10.
 
 The [natural processes build](STAGE2_WATER.md) is `Veyr-2.4-Natural-Processes-macOS.zip` (30 December 2026). At the title screen press **F8**, then **Tab** and **R**. Follow Wickwater from the ice to the sea. Use **Right** twice to reach Ovenbird Harbour, then press **R** to visit The Scald and its neighbouring lava channel. In play, follow either arm of the brook at Kite’s End to the pool below the island.
