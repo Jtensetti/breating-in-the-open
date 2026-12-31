@@ -1,0 +1,23 @@
+socket(): Operation not permitted
+socket(): Operation not permitted
+Traceback (most recent call last):
+  File "/workspace/scratch/6848b09c7c2a/studio/response/live/audit_weather_812_bear.py", line 49, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/workspace/scratch/6848b09c7c2a/studio/response/live/audit_weather_812_bear.py", line 11, in main
+    src,dst=map(Path,sys.argv[sys.argv.index('--')+1:]);d=json.loads(src.read_text());samples=d['samples'];ids={b['index']:i for i,b in enumerate(d['bones'])}
+                                                          ~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d0fec59c636f/work/blender-5.3.1-linux-x64/5.3/python/lib/python3.13/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/workspace/scratch/d0fec59c636f/work/blender-5.3.1-linux-x64/5.3/python/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/d0fec59c636f/work/blender-5.3.1-linux-x64/5.3/python/lib/python3.13/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+Error: script failed, file: '/workspace/scratch/6848b09c7c2a/studio/response/live/audit_weather_812_bear.py', exiting.
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+
+Blender quit

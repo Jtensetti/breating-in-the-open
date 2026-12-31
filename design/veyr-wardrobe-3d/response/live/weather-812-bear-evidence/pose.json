@@ -1,0 +1,41 @@
+{
+  "id": "812",
+  "source_sha256": "2f9b205858b9342c91e85c780a10ca82574a729b3ec6748b844bfe9921038e1e",
+  "sample": [
+    "action_812_runoff",
+    128,
+    0,
+    0,
+    0
+  ],
+  "reason": "worst measured authored/live runoff-point horizontal clearance to a map-case XZ AABB",
+  "camera": "shared orthographic pose-matched framing",
+  "actual_lowest_cape_points_m": {
+    "Authored": {
+      "L": [
+        0.04407799243927002,
+        0.8420607447624207,
+        0.4728146493434906
+      ],
+      "R": [
+        0.023731648921966553,
+        0.8477436304092407,
+        0.4750846028327942
+      ]
+    },
+    "Live": {
+      "L": [
+        0.044886618852615356,
+        0.8415525555610657,
+        0.47258639335632324
+      ],
+      "R": [
+        0.024455592036247253,
+        0.8476641178131104,
+        0.47457021474838257
+      ]
+    }
+  },
+  "annotation_note": "Colored spheres and vertical lines are derived lowest-point/gravity-ray annotations, not model geometry or simulated water.",
+  "material_note": "Blender approximated source albedo/metallic/roughness with vertex color; no Godot weather shader."
+}
