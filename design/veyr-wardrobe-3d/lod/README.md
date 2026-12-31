@@ -89,6 +89,9 @@ Distance meshes are separate from the individual high-detail Blender studies and
 | [731 · The Cherry Picker](731.md) | 16,994 | 4,467 | 889 | [Acceptance](../production/lod/731.json) |
 | [742 · Cutting Reeds at the Waterline](742.md) | 15,942 | 4,628 | 890 | [Acceptance](../production/lod/742.json) |
 | [743](743.md) | 17,331 | 4,973 | 897 | [Acceptance](../production/lod/743.json) |
+| [741 · Pilot of the Narrows](741.md) | 17,124 | 4,574 | 899 | [Acceptance](../production/lod/741.json) |
+| [812 · The Guide in the Spruce Forest](812.md) | 13,602 | 4,856 | 882 | [Acceptance](../production/lod/812.json) |
+| [813](813.md) | 17,088 | 4,619 | 876 | [Acceptance](../production/lod/813.json) |
 | [V121 · Signal Light Operator](V121.md) | 16,993 | 4,606 | 883 | [Acceptance](../production/lod/V121.json) |
 
 The per-plate pages document the actual fitted geometry, authoring source, visually reviewed render, projection comparison, five imported animation clips, checksums and measured engine checks. The [standalone Godot preview](preview_lod.gd) implements hysteresis and animation-time continuity; the [nine-character preview reset regression](evidence/preview-reset-regression.json) checks clip selection and 16 switches per character. Headless checks do not establish rendered crowd performance. Live collision-aware secondary motion, physical response and mixed-crowd profiling remain separate gates.

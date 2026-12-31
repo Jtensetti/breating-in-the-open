@@ -1,0 +1,3099 @@
+{
+  "10m": {
+    "sha256": "6b53515525ddc0f723c578d7cb30c4a7bf1da16ea065ad5379700c9bc556a338",
+    "triangles_by_section": {
+      "Seat reinforcement": 1368,
+      "Right boot": 412,
+      "Wood toggle 602": 544,
+      "Wood toggle 425": 544,
+      "Wood toggle 517": 544,
+      "Left paw": 578,
+      "Sled tail": 196,
+      "Left boot": 412
+    },
+    "method": "exact named close sections",
+    "clips": {
+      "action_813_sled": {
+        "frames": 65,
+        "contact": {
+          "Sled tail/Seat reinforcement": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 517": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 602": {
+            "overlap_frames": [
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30
+            ],
+            "overlap_max_pairs": 26
+          },
+          "Left paw/Wood toggle 425": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "left_paw_toggle_425_gap_mm": [
+            63.6932,
+            223.67896
+          ],
+          "boot_separation_mm": [
+            287.74399,
+            287.74539
+          ],
+          "Right arm_deg": [
+            7.00001,
+            28.95119
+          ],
+          "Left arm_deg": [
+            6.892,
+            76.80708
+          ],
+          "floor_mm": [
+            -0.00088,
+            -2e-05
+          ],
+          "seat_compression": [
+            0.73,
+            1.0
+          ],
+          "left_paw_toggle_517_gap_mm": [
+            4.02529,
+            253.29351
+          ],
+          "left_paw_toggle_602_gap_mm": [
+            0.12547,
+            322.17824
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -2.7011822112399386e-05,
+            "Left arm_deg": 7.0000124322150095,
+            "Right arm_deg": 7.0000124322150095,
+            "boot_separation_mm": 287.7453617398253,
+            "seat_compression": 1.0,
+            "left_paw_toggle_425_gap_mm": 216.27363562583923,
+            "left_paw_toggle_517_gap_mm": 248.9423006772995,
+            "left_paw_toggle_602_gap_mm": 321.0817873477936
+          },
+          {
+            "frame": 1,
+            "floor_mm": -7.960966286191251e-05,
+            "Left arm_deg": 7.002585279097988,
+            "Right arm_deg": 7.002697123445647,
+            "boot_separation_mm": 287.74532290037314,
+            "seat_compression": 1.0,
+            "left_paw_toggle_425_gap_mm": 218.2469516992569,
+            "left_paw_toggle_517_gap_mm": 250.11777877807617,
+            "left_paw_toggle_602_gap_mm": 321.4098811149597
+          },
+          {
+            "frame": 2,
+            "floor_mm": -9.2006899876651e-05,
+            "Left arm_deg": 7.01085621129605,
+            "Right arm_deg": 7.01085621129605,
+            "boot_separation_mm": 287.7453876327892,
+            "seat_compression": 1.0,
+            "left_paw_toggle_425_gap_mm": 220.2146351337433,
+            "left_paw_toggle_517_gap_mm": 251.28892064094543,
+            "left_paw_toggle_602_gap_mm": 321.7349350452423
+          },
+          {
+            "frame": 3,
+            "floor_mm": -9.715193982628989e-05,
+            "Left arm_deg": 7.024025669789482,
+            "Right arm_deg": 7.02380283486781,
+            "boot_separation_mm": 287.74538763278724,
+            "seat_compression": 1.0,
+            "left_paw_toggle_425_gap_mm": 222.1570461988449,
+            "left_paw_toggle_517_gap_mm": 252.44426727294922,
+            "left_paw_toggle_602_gap_mm": 322.0539093017578
+          },
+          {
+            "frame": 4,
+            "floor_mm": -4.259314323462604e-05,
+            "Left arm_deg": 7.034832736603734,
+            "Right arm_deg": 7.074575899836746,
+            "boot_separation_mm": 287.74538763278895,
+            "seat_compression": 0.9988671541213989,
+            "left_paw_toggle_425_gap_mm": 223.67896139621735,
+            "left_paw_toggle_517_gap_mm": 253.29351425170898,
+            "left_paw_toggle_602_gap_mm": 322.1782445907593
+          },
+          {
+            "frame": 5,
+            "floor_mm": -8.067769385888823e-05,
+            "Left arm_deg": 6.918763063169476,
+            "Right arm_deg": 7.25029703038731,
+            "boot_separation_mm": 287.74529700740516,
+            "seat_compression": 0.994450569152832,
+            "left_paw_toggle_425_gap_mm": 223.1476753950119,
+            "left_paw_toggle_517_gap_mm": 252.5714635848999,
+            "left_paw_toggle_602_gap_mm": 321.2608993053436
+          },
+          {
+            "frame": 6,
+            "floor_mm": -7.176222993621195e-05,
+            "Left arm_deg": 6.891998113133135,
+            "Right arm_deg": 7.60018115458403,
+            "boot_separation_mm": 287.7451416495361,
+            "seat_compression": 0.9870215058326721,
+            "left_paw_toggle_425_gap_mm": 217.78984367847443,
+            "left_paw_toggle_517_gap_mm": 247.9529231786728,
+            "left_paw_toggle_602_gap_mm": 317.55220890045166
+          },
+          {
+            "frame": 7,
+            "floor_mm": -6.263934437811258e-05,
+            "Left arm_deg": 10.599655313500545,
+            "Right arm_deg": 8.169705379468141,
+            "boot_separation_mm": 287.74508986356324,
+            "seat_compression": 0.976923406124115,
+            "left_paw_toggle_425_gap_mm": 203.08934152126312,
+            "left_paw_toggle_517_gap_mm": 235.04921793937683,
+            "left_paw_toggle_602_gap_mm": 306.73372745513916
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.00020337768091849284,
+            "Left arm_deg": 22.881002238401194,
+            "Right arm_deg": 8.983396060575515,
+            "boot_separation_mm": 287.7449345055842,
+            "seat_compression": 0.964500367641449,
+            "left_paw_toggle_425_gap_mm": 175.12942850589752,
+            "left_paw_toggle_517_gap_mm": 207.8201323747635,
+            "left_paw_toggle_602_gap_mm": 280.176043510437
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.0002694497709399002,
+            "Left arm_deg": 41.40428231463172,
+            "Right arm_deg": 10.037907258986491,
+            "boot_separation_mm": 287.74481798704977,
+            "seat_compression": 0.9500963687896729,
+            "left_paw_toggle_425_gap_mm": 139.65925574302673,
+            "left_paw_toggle_517_gap_mm": 168.55715215206146,
+            "left_paw_toggle_602_gap_mm": 233.32558572292328
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.0002264528404793964,
+            "Left arm_deg": 54.15766617439289,
+            "Right arm_deg": 11.306658439772319,
+            "boot_separation_mm": 287.744675575438,
+            "seat_compression": 0.9340552091598511,
+            "left_paw_toggle_425_gap_mm": 135.5600655078888,
+            "left_paw_toggle_517_gap_mm": 149.5181769132614,
+            "left_paw_toggle_602_gap_mm": 194.7380006313324
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.00025003308223858767,
+            "Left arm_deg": 56.658618486168514,
+            "Right arm_deg": 12.750519449177995,
+            "boot_separation_mm": 287.744468431146,
+            "seat_compression": 0.916720986366272,
+            "left_paw_toggle_425_gap_mm": 162.3065620660782,
+            "left_paw_toggle_517_gap_mm": 154.5344442129135,
+            "left_paw_toggle_602_gap_mm": 185.9012097120285
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.00035529004094314587,
+            "Left arm_deg": 55.59150729628615,
+            "Right arm_deg": 14.325346774597726,
+            "boot_separation_mm": 287.74440369852357,
+            "seat_compression": 0.8984376192092896,
+            "left_paw_toggle_425_gap_mm": 175.88138580322266,
+            "left_paw_toggle_517_gap_mm": 161.4380031824112,
+            "left_paw_toggle_602_gap_mm": 185.6425255537033
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.00038596729723394674,
+            "Left arm_deg": 60.62342718614502,
+            "Right arm_deg": 15.986708327933288,
+            "boot_separation_mm": 287.7442483401779,
+            "seat_compression": 0.8795486688613892,
+            "left_paw_toggle_425_gap_mm": 173.20233583450317,
+            "left_paw_toggle_517_gap_mm": 161.46038472652435,
+            "left_paw_toggle_602_gap_mm": 179.69177663326263
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.0004348902677975275,
+            "Left arm_deg": 66.18790034068438,
+            "Right arm_deg": 17.691733573085447,
+            "boot_separation_mm": 287.74417066096623,
+            "seat_compression": 0.8603984713554382,
+            "left_paw_toggle_425_gap_mm": 155.23670613765717,
+            "left_paw_toggle_517_gap_mm": 147.38459885120392,
+            "left_paw_toggle_602_gap_mm": 155.74702620506287
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.000440341949570211,
+            "Left arm_deg": 70.35370101736684,
+            "Right arm_deg": 19.399919488276034,
+            "boot_separation_mm": 287.74410592827786,
+            "seat_compression": 0.841330885887146,
+            "left_paw_toggle_425_gap_mm": 138.98296654224396,
+            "left_paw_toggle_517_gap_mm": 127.72755324840546,
+            "left_paw_toggle_602_gap_mm": 127.23736464977264
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.00045867793119214184,
+            "Left arm_deg": 73.48718007270443,
+            "Right arm_deg": 21.072361315992648,
+            "boot_separation_mm": 287.74410592827945,
+            "seat_compression": 0.8226896524429321,
+            "left_paw_toggle_425_gap_mm": 136.17441058158875,
+            "left_paw_toggle_517_gap_mm": 110.9783723950386,
+            "left_paw_toggle_602_gap_mm": 102.96512395143509
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.0005004479817216634,
+            "Left arm_deg": 75.61229781030552,
+            "Right arm_deg": 22.672109440372815,
+            "boot_separation_mm": 287.74408003520017,
+            "seat_compression": 0.8048189878463745,
+            "left_paw_toggle_425_gap_mm": 139.60863649845123,
+            "left_paw_toggle_517_gap_mm": 107.71354287862778,
+            "left_paw_toggle_602_gap_mm": 90.60931950807571
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.0005385617214415106,
+            "Left arm_deg": 76.29612951981802,
+            "Right arm_deg": 24.163237066382273,
+            "boot_separation_mm": 287.7441059282784,
+            "seat_compression": 0.7880623936653137,
+            "left_paw_toggle_425_gap_mm": 136.97083294391632,
+            "left_paw_toggle_517_gap_mm": 104.5684665441513,
+            "left_paw_toggle_602_gap_mm": 87.59918063879013
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.0006174039981488022,
+            "Left arm_deg": 76.73440226829022,
+            "Right arm_deg": 25.51137980475939,
+            "boot_separation_mm": 287.74410592827905,
+            "seat_compression": 0.7727642059326172,
+            "left_paw_toggle_425_gap_mm": 113.37503790855408,
+            "left_paw_toggle_517_gap_mm": 77.5083526968956,
+            "left_paw_toggle_602_gap_mm": 64.99828398227692
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.0005991356601953157,
+            "Left arm_deg": 76.80707548105917,
+            "Right arm_deg": 26.68271285118697,
+            "boot_separation_mm": 287.7441059282837,
+            "seat_compression": 0.7592681050300598,
+            "left_paw_toggle_425_gap_mm": 87.54459023475647,
+            "left_paw_toggle_517_gap_mm": 43.881092220544815,
+            "left_paw_toggle_602_gap_mm": 35.75154021382332
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.0005792777528768056,
+            "Left arm_deg": 76.74888909951983,
+            "Right arm_deg": 27.644307863676385,
+            "boot_separation_mm": 287.74404119557664,
+            "seat_compression": 0.7479182481765747,
+            "left_paw_toggle_425_gap_mm": 72.73115962743759,
+            "left_paw_toggle_517_gap_mm": 21.070552989840508,
+            "left_paw_toggle_602_gap_mm": 13.584122061729431
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.0007659534730919404,
+            "Left arm_deg": 76.704663624644,
+            "Right arm_deg": 28.363921226703297,
+            "boot_separation_mm": 287.7440153024909,
+            "seat_compression": 0.739058256149292,
+            "left_paw_toggle_425_gap_mm": 66.56792014837265,
+            "left_paw_toggle_517_gap_mm": 11.992809362709522,
+            "left_paw_toggle_602_gap_mm": 2.4348373990505934
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.0006836922921138466,
+            "Left arm_deg": 76.63353403462749,
+            "Right arm_deg": 28.80991208893762,
+            "boot_separation_mm": 287.74417066096714,
+            "seat_compression": 0.7330322861671448,
+            "left_paw_toggle_425_gap_mm": 64.00696933269501,
+            "left_paw_toggle_517_gap_mm": 8.524002507328987,
+            "left_paw_toggle_602_gap_mm": 0.9371552150696516
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.0007077621830831049,
+            "Left arm_deg": 76.51692221492786,
+            "Right arm_deg": 28.95118772173016,
+            "boot_separation_mm": 287.7440411955767,
+            "seat_compression": 0.7301841378211975,
+            "left_paw_toggle_425_gap_mm": 63.69466334581375,
+            "left_paw_toggle_517_gap_mm": 7.857917807996273,
+            "left_paw_toggle_602_gap_mm": 0.8608286152593791
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.0006083007519919192,
+            "Left arm_deg": 76.36225258117291,
+            "Right arm_deg": 28.836010241756238,
+            "boot_separation_mm": 287.7441059282775,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 63.69350850582123,
+            "left_paw_toggle_517_gap_mm": 7.841305807232857,
+            "left_paw_toggle_602_gap_mm": 0.12546626385301352
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.0007556541277153883,
+            "Left arm_deg": 76.18998154992686,
+            "Right arm_deg": 28.69302023148202,
+            "boot_separation_mm": 287.74408003519824,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 63.69327008724213,
+            "left_paw_toggle_517_gap_mm": 7.82303512096405,
+            "left_paw_toggle_602_gap_mm": 1.0515189496800303
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.000681630240251252,
+            "Left arm_deg": 76.00349006482882,
+            "Right arm_deg": 28.540464541275202,
+            "boot_separation_mm": 287.74404119557664,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 63.693396747112274,
+            "left_paw_toggle_517_gap_mm": 7.801900152117014,
+            "left_paw_toggle_602_gap_mm": 2.343520987778902
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.0006350196599669289,
+            "Left arm_deg": 75.80471789960312,
+            "Right arm_deg": 28.379891916530077,
+            "boot_separation_mm": 287.74413182135527,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 63.693419098854065,
+            "left_paw_toggle_517_gap_mm": 7.69230118021369,
+            "left_paw_toggle_602_gap_mm": 3.743092529475689
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.000731268983145128,
+            "Left arm_deg": 75.59566629967654,
+            "Right arm_deg": 28.212789630938424,
+            "boot_separation_mm": 287.7441059282799,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 63.69326263666153,
+            "left_paw_toggle_517_gap_mm": 7.326093036681414,
+            "left_paw_toggle_602_gap_mm": 4.999080672860146
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.0006511144192700158,
+            "Left arm_deg": 75.37868485012358,
+            "Right arm_deg": 28.040936948779027,
+            "boot_separation_mm": 287.7441059282796,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 63.6933371424675,
+            "left_paw_toggle_517_gap_mm": 6.957315839827061,
+            "left_paw_toggle_602_gap_mm": 5.927448160946369
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.0005867806294190814,
+            "Left arm_deg": 75.15587724920859,
+            "Right arm_deg": 27.865945794696007,
+            "boot_separation_mm": 287.7441318213612,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 63.69341164827347,
+            "left_paw_toggle_517_gap_mm": 6.591428071260452,
+            "left_paw_toggle_602_gap_mm": 7.1064019575715065
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.0007145112022044486,
+            "Left arm_deg": 74.92952478011436,
+            "Right arm_deg": 27.689470782015803,
+            "boot_separation_mm": 287.7440411955815,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 63.69337439537048,
+            "left_paw_toggle_517_gap_mm": 6.234204862266779,
+            "left_paw_toggle_602_gap_mm": 8.389784954488277
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.0006362434987750021,
+            "Left arm_deg": 74.70190189583452,
+            "Right arm_deg": 27.51320750519987,
+            "boot_separation_mm": 287.74404119557676,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 63.693247735500336,
+            "left_paw_toggle_517_gap_mm": 5.891675595194101,
+            "left_paw_toggle_602_gap_mm": 9.507495909929276
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.0007993409099071869,
+            "Left arm_deg": 74.47518059652512,
+            "Right arm_deg": 27.338979624756597,
+            "boot_separation_mm": 287.74404119557664,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 63.69321793317795,
+            "left_paw_toggle_517_gap_mm": 5.569831933826208,
+            "left_paw_toggle_602_gap_mm": 9.884065017104149
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.0008841794851832674,
+            "Left arm_deg": 74.25159435404474,
+            "Right arm_deg": 27.16833930117488,
+            "boot_separation_mm": 287.7441059282842,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 63.69352340698242,
+            "left_paw_toggle_517_gap_mm": 5.274414084851742,
+            "left_paw_toggle_602_gap_mm": 10.161451995372772
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.0007644018751307158,
+            "Left arm_deg": 74.0331512440094,
+            "Right arm_deg": 27.00298895910533,
+            "boot_separation_mm": 287.7440411955778,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 63.69342654943466,
+            "left_paw_toggle_517_gap_mm": 5.009775515645742,
+            "left_paw_toggle_602_gap_mm": 10.485013015568256
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.0007845432037356659,
+            "Left arm_deg": 73.82190032317007,
+            "Right arm_deg": 26.844468806205796,
+            "boot_separation_mm": 287.7441059282799,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 63.69345635175705,
+            "left_paw_toggle_517_gap_mm": 4.775250796228647,
+            "left_paw_toggle_602_gap_mm": 10.844864882528782
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.0006456239134422503,
+            "Left arm_deg": 73.61969257279185,
+            "Right arm_deg": 26.694284899188265,
+            "boot_separation_mm": 287.7440411955767,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 63.69344890117645,
+            "left_paw_toggle_517_gap_mm": 4.553489852696657,
+            "left_paw_toggle_602_gap_mm": 11.231073178350925
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.0008188193305613822,
+            "Left arm_deg": 73.42828335149142,
+            "Right arm_deg": 26.55382718154883,
+            "boot_separation_mm": 287.7441059282842,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 63.693344593048096,
+            "left_paw_toggle_517_gap_mm": 4.3442086316645145,
+            "left_paw_toggle_602_gap_mm": 11.632132343947887
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.0006582483820238849,
+            "Left arm_deg": 73.24925726315621,
+            "Right arm_deg": 26.42438314394604,
+            "boot_separation_mm": 287.7441059282799,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 63.693203032016754,
+            "left_paw_toggle_517_gap_mm": 4.1499994695186615,
+            "left_paw_toggle_602_gap_mm": 12.037341482937336
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.0006402067356248153,
+            "Left arm_deg": 73.07368042035186,
+            "Right arm_deg": 26.232832196220325,
+            "boot_separation_mm": 287.7441059282802,
+            "seat_compression": 0.7308216094970703,
+            "left_paw_toggle_425_gap_mm": 63.71661275625229,
+            "left_paw_toggle_517_gap_mm": 4.025289788842201,
+            "left_paw_toggle_602_gap_mm": 12.542244978249073
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.0006323248271655757,
+            "Left arm_deg": 72.87716221755225,
+            "Right arm_deg": 25.764366596522077,
+            "boot_separation_mm": 287.74401530249236,
+            "seat_compression": 0.7348534464836121,
+            "left_paw_toggle_425_gap_mm": 64.49931859970093,
+            "left_paw_toggle_517_gap_mm": 4.910717718303204,
+            "left_paw_toggle_602_gap_mm": 13.982401229441166
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.0006549310000991682,
+            "Left arm_deg": 72.69132643061454,
+            "Right arm_deg": 25.035539308304816,
+            "boot_separation_mm": 287.74398940940966,
+            "seat_compression": 0.7419393658638,
+            "left_paw_toggle_425_gap_mm": 68.71312111616135,
+            "left_paw_toggle_517_gap_mm": 9.36855748295784,
+            "left_paw_toggle_602_gap_mm": 19.28294450044632
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.0005863714704901213,
+            "Left arm_deg": 72.61903570843913,
+            "Right arm_deg": 24.080209286831597,
+            "boot_separation_mm": 287.743989409409,
+            "seat_compression": 0.7517353296279907,
+            "left_paw_toggle_425_gap_mm": 76.38382166624069,
+            "left_paw_toggle_517_gap_mm": 25.788025930523872,
+            "left_paw_toggle_602_gap_mm": 35.6316938996315
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.0007632555707459687,
+            "Left arm_deg": 72.72407035749559,
+            "Right arm_deg": 22.932942411944556,
+            "boot_separation_mm": 287.7440153024918,
+            "seat_compression": 0.7638974785804749,
+            "left_paw_toggle_425_gap_mm": 96.73596173524857,
+            "left_paw_toggle_517_gap_mm": 56.25343322753906,
+            "left_paw_toggle_602_gap_mm": 63.565485179424286
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.0007458353366018855,
+            "Left arm_deg": 72.65369891847695,
+            "Right arm_deg": 21.628427506890894,
+            "boot_separation_mm": 287.74410592827917,
+            "seat_compression": 0.7780819535255432,
+            "left_paw_toggle_425_gap_mm": 123.27775359153748,
+            "left_paw_toggle_517_gap_mm": 89.47648108005524,
+            "left_paw_toggle_602_gap_mm": 97.6037085056305
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.0006999608785918099,
+            "Left arm_deg": 72.12345084264135,
+            "Right arm_deg": 20.202512819529428,
+            "boot_separation_mm": 287.74398940940887,
+            "seat_compression": 0.793944776058197,
+            "left_paw_toggle_425_gap_mm": 140.05818963050842,
+            "left_paw_toggle_517_gap_mm": 108.5682362318039,
+            "left_paw_toggle_602_gap_mm": 113.49806189537048
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.0006049828016330139,
+            "Left arm_deg": 70.97111596739015,
+            "Right arm_deg": 18.69130272981284,
+            "boot_separation_mm": 287.74413182135606,
+            "seat_compression": 0.8111420273780823,
+            "left_paw_toggle_425_gap_mm": 138.25638592243195,
+            "left_paw_toggle_517_gap_mm": 110.14018952846527,
+            "left_paw_toggle_602_gap_mm": 118.49765479564667
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.0005574440820055315,
+            "Left arm_deg": 68.83907924815985,
+            "Right arm_deg": 17.13242133478415,
+            "boot_separation_mm": 287.74410592827905,
+            "seat_compression": 0.8293297290802002,
+            "left_paw_toggle_425_gap_mm": 135.7658952474594,
+            "left_paw_toggle_517_gap_mm": 120.69207429885864,
+            "left_paw_toggle_602_gap_mm": 138.08228075504303
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.0005218925025474164,
+            "Left arm_deg": 66.09545373026825,
+            "Right arm_deg": 15.564556533449602,
+            "boot_separation_mm": 287.74417066097396,
+            "seat_compression": 0.8481640219688416,
+            "left_paw_toggle_425_gap_mm": 143.72198283672333,
+            "left_paw_toggle_517_gap_mm": 142.64950156211853,
+            "left_paw_toggle_602_gap_mm": 166.54084622859955
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.0004697203337400424,
+            "Left arm_deg": 62.34261995118308,
+            "Right arm_deg": 14.02845211175561,
+            "boot_separation_mm": 287.7441965540381,
+            "seat_compression": 0.8673010468482971,
+            "left_paw_toggle_425_gap_mm": 162.33284771442413,
+            "left_paw_toggle_517_gap_mm": 164.8988574743271,
+            "left_paw_toggle_602_gap_mm": 194.7220116853714
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.00041679433593344584,
+            "Left arm_deg": 58.3384010596956,
+            "Right arm_deg": 12.566135077438915,
+            "boot_separation_mm": 287.74433896588965,
+            "seat_compression": 0.8863967657089233,
+            "left_paw_toggle_425_gap_mm": 176.81972682476044,
+            "left_paw_toggle_517_gap_mm": 175.6323277950287,
+            "left_paw_toggle_602_gap_mm": 211.45279705524445
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.0003842517060093087,
+            "Left arm_deg": 56.54748789327782,
+            "Right arm_deg": 11.220843089266634,
+            "boot_separation_mm": 287.74442959157363,
+            "seat_compression": 0.9051072597503662,
+            "left_paw_toggle_425_gap_mm": 173.2216775417328,
+            "left_paw_toggle_517_gap_mm": 171.86304926872253,
+            "left_paw_toggle_602_gap_mm": 210.58376133441925
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.00032243175951407466,
+            "Left arm_deg": 54.51007661480887,
+            "Right arm_deg": 10.03540911729756,
+            "boot_separation_mm": 287.74454611026874,
+            "seat_compression": 0.9230886101722717,
+            "left_paw_toggle_425_gap_mm": 152.53230929374695,
+            "left_paw_toggle_517_gap_mm": 163.96498680114746,
+            "left_paw_toggle_602_gap_mm": 212.09187805652618
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.00024797293463052483,
+            "Left arm_deg": 48.70400600894783,
+            "Right arm_deg": 9.046665810404637,
+            "boot_separation_mm": 287.7446367358883,
+            "seat_compression": 0.9399969577789307,
+            "left_paw_toggle_425_gap_mm": 130.17825782299042,
+            "left_paw_toggle_517_gap_mm": 162.46432065963745,
+            "left_paw_toggle_602_gap_mm": 225.9860783815384
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.00018357684439251898,
+            "Left arm_deg": 32.71934161512367,
+            "Right arm_deg": 8.278576887290852,
+            "boot_separation_mm": 287.74476620101217,
+            "seat_compression": 0.9554882645606995,
+            "left_paw_toggle_425_gap_mm": 148.07966351509094,
+            "left_paw_toggle_517_gap_mm": 185.9922856092453,
+            "left_paw_toggle_602_gap_mm": 264.37053084373474
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.00023145548766478896,
+            "Left arm_deg": 17.39726533494598,
+            "Right arm_deg": 7.73309834337977,
+            "boot_separation_mm": 287.7449345055888,
+            "seat_compression": 0.9692188501358032,
+            "left_paw_toggle_425_gap_mm": 175.1755326986313,
+            "left_paw_toggle_517_gap_mm": 216.3955122232437,
+            "left_paw_toggle_602_gap_mm": 298.00763726234436
+          },
+          {
+            "frame": 58,
+            "floor_mm": -7.529092727054376e-05,
+            "Left arm_deg": 9.320786915006636,
+            "Right arm_deg": 7.384412063608742,
+            "boot_separation_mm": 287.7450639705713,
+            "seat_compression": 0.9808443784713745,
+            "left_paw_toggle_425_gap_mm": 192.33451783657074,
+            "left_paw_toggle_517_gap_mm": 232.12532699108124,
+            "left_paw_toggle_602_gap_mm": 312.0739758014679
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.00014449653917836258,
+            "Left arm_deg": 7.204457923320062,
+            "Right arm_deg": 7.184754535111868,
+            "boot_separation_mm": 287.74523227497144,
+            "seat_compression": 0.9900214076042175,
+            "left_paw_toggle_425_gap_mm": 201.94263756275177,
+            "left_paw_toggle_517_gap_mm": 239.60305750370026,
+            "left_paw_toggle_602_gap_mm": 317.0885443687439
+          },
+          {
+            "frame": 60,
+            "floor_mm": -7.425720127685054e-05,
+            "Left arm_deg": 7.029709667839402,
+            "Right arm_deg": 7.079777088889711,
+            "boot_separation_mm": 287.745297007405,
+            "seat_compression": 0.9964055418968201,
+            "left_paw_toggle_425_gap_mm": 207.34639465808868,
+            "left_paw_toggle_517_gap_mm": 243.41703951358795,
+            "left_paw_toggle_602_gap_mm": 319.1533386707306
+          },
+          {
+            "frame": 61,
+            "floor_mm": -2.274538246638258e-05,
+            "Left arm_deg": 7.023579573059315,
+            "Right arm_deg": 7.027704153544357,
+            "boot_separation_mm": 287.7453876327892,
+            "seat_compression": 0.9996533393859863,
+            "left_paw_toggle_425_gap_mm": 210.40862798690796,
+            "left_paw_toggle_517_gap_mm": 245.42748928070068,
+            "left_paw_toggle_602_gap_mm": 320.0608789920807
+          },
+          {
+            "frame": 62,
+            "floor_mm": -4.004223796982842e-05,
+            "Left arm_deg": 7.01085621129605,
+            "Right arm_deg": 7.01085621129605,
+            "boot_separation_mm": 287.74538763278946,
+            "seat_compression": 1.0,
+            "left_paw_toggle_425_gap_mm": 212.387815117836,
+            "left_paw_toggle_517_gap_mm": 246.624156832695,
+            "left_paw_toggle_602_gap_mm": 320.42938470840454
+          },
+          {
+            "frame": 63,
+            "floor_mm": -3.396633019292494e-05,
+            "Left arm_deg": 7.002697123445647,
+            "Right arm_deg": 7.002585279097988,
+            "boot_separation_mm": 287.74538763278946,
+            "seat_compression": 1.0,
+            "left_paw_toggle_425_gap_mm": 214.31425213813782,
+            "left_paw_toggle_517_gap_mm": 247.77409434318542,
+            "left_paw_toggle_602_gap_mm": 320.7539916038513
+          },
+          {
+            "frame": 64,
+            "floor_mm": -2.7011822112399386e-05,
+            "Left arm_deg": 7.0000124322150095,
+            "Right arm_deg": 7.0000124322150095,
+            "boot_separation_mm": 287.7453617398253,
+            "seat_compression": 1.0,
+            "left_paw_toggle_425_gap_mm": 216.27363562583923,
+            "left_paw_toggle_517_gap_mm": 248.9423006772995,
+            "left_paw_toggle_602_gap_mm": 321.0817873477936
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Sled tail/Seat reinforcement": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 517": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 602": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 425": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "left_paw_toggle_425_gap_mm": [
+            197.23012,
+            237.32108
+          ],
+          "boot_separation_mm": [
+            287.74532,
+            287.74548
+          ],
+          "Right arm_deg": [
+            7.00001,
+            7.27973
+          ],
+          "Left arm_deg": [
+            7.00001,
+            7.27973
+          ],
+          "floor_mm": [
+            -0.00016,
+            5e-05
+          ],
+          "seat_compression": [
+            1.0,
+            1.0
+          ],
+          "left_paw_toggle_517_gap_mm": [
+            237.61007,
+            261.51344
+          ],
+          "left_paw_toggle_602_gap_mm": [
+            317.74598,
+            324.43663
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Sled tail/Seat reinforcement": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 517": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 602": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 425": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "left_paw_toggle_425_gap_mm": [
+            175.71329,
+            273.7667
+          ],
+          "boot_separation_mm": [
+            298.18838,
+            397.91413
+          ],
+          "Right arm_deg": [
+            6.9999,
+            20.23734
+          ],
+          "Left arm_deg": [
+            7.00001,
+            20.23734
+          ],
+          "floor_mm": [
+            -0.00044,
+            2.01891
+          ],
+          "seat_compression": [
+            1.0,
+            1.0
+          ],
+          "left_paw_toggle_517_gap_mm": [
+            202.29204,
+            291.62169
+          ],
+          "left_paw_toggle_602_gap_mm": [
+            257.43923,
+            350.18492
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Sled tail/Seat reinforcement": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 517": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 602": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 425": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "left_paw_toggle_425_gap_mm": [
+            197.23004,
+            237.32105
+          ],
+          "boot_separation_mm": [
+            203.46616,
+            287.74536
+          ],
+          "Right arm_deg": [
+            7.00001,
+            7.27973
+          ],
+          "Left arm_deg": [
+            6.9999,
+            7.27973
+          ],
+          "floor_mm": [
+            -0.00021,
+            7e-05
+          ],
+          "seat_compression": [
+            1.0,
+            1.0
+          ],
+          "left_paw_toggle_517_gap_mm": [
+            237.61007,
+            261.51344
+          ],
+          "left_paw_toggle_602_gap_mm": [
+            317.74598,
+            324.43663
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Sled tail/Seat reinforcement": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 517": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 602": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 425": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "left_paw_toggle_425_gap_mm": [
+            192.18771,
+            260.76642
+          ],
+          "boot_separation_mm": [
+            291.786,
+            333.59295
+          ],
+          "Right arm_deg": [
+            7.09359,
+            13.03264
+          ],
+          "Left arm_deg": [
+            7.0937,
+            13.03264
+          ],
+          "floor_mm": [
+            -0.00032,
+            6e-05
+          ],
+          "seat_compression": [
+            1.0,
+            1.0
+          ],
+          "left_paw_toggle_517_gap_mm": [
+            224.67647,
+            282.82323
+          ],
+          "left_paw_toggle_602_gap_mm": [
+            292.80251,
+            349.73416
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; seat padding compression and toggle grip proximity; not a live solver"
+  },
+  "40m": {
+    "sha256": "8306ddb743cff11384fd34444b8dcb3005c2e018cfe9bf006978f3bf3cb13b1a",
+    "triangles_by_section": {
+      "Seat reinforcement": 168,
+      "Right boot": 150,
+      "Wood toggle 602": 120,
+      "Wood toggle 425": 119,
+      "Wood toggle 517": 120,
+      "Left paw": 95,
+      "Sled tail": 84,
+      "Left boot": 150
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_813_sled": {
+        "frames": 65,
+        "contact": {
+          "Sled tail/Seat reinforcement": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 517": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 602": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 425": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "left_paw_toggle_425_gap_mm": [
+            65.99008,
+            225.75557
+          ],
+          "boot_separation_mm": [
+            287.74374,
+            287.74541
+          ],
+          "Right arm_deg": [
+            6.9999,
+            28.95119
+          ],
+          "Left arm_deg": [
+            6.892,
+            76.80708
+          ],
+          "floor_mm": [
+            -0.63405,
+            -0.63314
+          ],
+          "seat_compression": [
+            0.73,
+            1.0
+          ],
+          "left_paw_toggle_517_gap_mm": [
+            15.98909,
+            253.11181
+          ],
+          "left_paw_toggle_602_gap_mm": [
+            13.94027,
+            323.47465
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.6332033663056791,
+            "Left arm_deg": 6.999900587867351,
+            "Right arm_deg": 6.999900587867351,
+            "boot_separation_mm": 287.74538763278775,
+            "seat_compression": 1.0,
+            "left_paw_toggle_425_gap_mm": 218.48106384277344,
+            "left_paw_toggle_517_gap_mm": 248.94779920578003,
+            "left_paw_toggle_602_gap_mm": 322.4879205226898
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.6332059274427593,
+            "Left arm_deg": 7.002585279097988,
+            "Right arm_deg": 7.002697123445647,
+            "boot_separation_mm": 287.74536173982364,
+            "seat_compression": 1.0,
+            "left_paw_toggle_425_gap_mm": 220.41957080364227,
+            "left_paw_toggle_517_gap_mm": 250.075101852417,
+            "left_paw_toggle_602_gap_mm": 322.78692722320557
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.6332207703962922,
+            "Left arm_deg": 7.010744793835215,
+            "Right arm_deg": 7.01085621129605,
+            "boot_separation_mm": 287.7454135257504,
+            "seat_compression": 1.0,
+            "left_paw_toggle_425_gap_mm": 222.35378623008728,
+            "left_paw_toggle_517_gap_mm": 251.19879841804504,
+            "left_paw_toggle_602_gap_mm": 323.0833113193512
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.6332529010251164,
+            "Left arm_deg": 7.024025669789482,
+            "Right arm_deg": 7.02380283486781,
+            "boot_separation_mm": 287.74541352574863,
+            "seat_compression": 1.0,
+            "left_paw_toggle_425_gap_mm": 224.26438331604004,
+            "left_paw_toggle_517_gap_mm": 252.3079216480255,
+            "left_paw_toggle_602_gap_mm": 323.37406277656555
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.6331432377919555,
+            "Left arm_deg": 7.034832736603734,
+            "Right arm_deg": 7.074575899836746,
+            "boot_separation_mm": 287.7454135257501,
+            "seat_compression": 0.9988671541213989,
+            "left_paw_toggle_425_gap_mm": 225.75557231903076,
+            "left_paw_toggle_517_gap_mm": 253.1118094921112,
+            "left_paw_toggle_602_gap_mm": 323.474645614624
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.6332697812467813,
+            "Left arm_deg": 6.918763063169476,
+            "Right arm_deg": 7.25029703038731,
+            "boot_separation_mm": 287.7452970074048,
+            "seat_compression": 0.994450569152832,
+            "left_paw_toggle_425_gap_mm": 225.21977126598358,
+            "left_paw_toggle_517_gap_mm": 252.3879110813141,
+            "left_paw_toggle_602_gap_mm": 322.60391116142273
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.6332533084787428,
+            "Left arm_deg": 6.891998113133135,
+            "Right arm_deg": 7.60018115458403,
+            "boot_separation_mm": 287.74518048903235,
+            "seat_compression": 0.9870215058326721,
+            "left_paw_toggle_425_gap_mm": 219.99290585517883,
+            "left_paw_toggle_517_gap_mm": 247.97873198986053,
+            "left_paw_toggle_602_gap_mm": 319.2119300365448
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.6332591874524951,
+            "Left arm_deg": 10.59958103519332,
+            "Right arm_deg": 8.169801002116522,
+            "boot_separation_mm": 287.74511575655055,
+            "seat_compression": 0.976923406124115,
+            "left_paw_toggle_425_gap_mm": 205.8456540107727,
+            "left_paw_toggle_517_gap_mm": 235.85069179534912,
+            "left_paw_toggle_602_gap_mm": 309.28897857666016
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.6332381744869053,
+            "Left arm_deg": 22.881038096894336,
+            "Right arm_deg": 8.983396060575515,
+            "boot_separation_mm": 287.74493450558725,
+            "seat_compression": 0.964500367641449,
+            "left_paw_toggle_425_gap_mm": 179.32751774787903,
+            "left_paw_toggle_517_gap_mm": 210.40283143520355,
+            "left_paw_toggle_602_gap_mm": 282.9398810863495
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.6332813063636422,
+            "Left arm_deg": 41.40428231463172,
+            "Right arm_deg": 10.037907258986491,
+            "boot_separation_mm": 287.7448179870447,
+            "seat_compression": 0.9500963687896729,
+            "left_paw_toggle_425_gap_mm": 151.28330886363983,
+            "left_paw_toggle_517_gap_mm": 170.60042917728424,
+            "left_paw_toggle_602_gap_mm": 234.56178605556488
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.6332987686619163,
+            "Left arm_deg": 54.15766617439289,
+            "Right arm_deg": 11.306658439772319,
+            "boot_separation_mm": 287.7446367358882,
+            "seat_compression": 0.9340552091598511,
+            "left_paw_toggle_425_gap_mm": 145.95800638198853,
+            "left_paw_toggle_517_gap_mm": 151.60518884658813,
+            "left_paw_toggle_602_gap_mm": 195.8189755678177
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.6334521458484232,
+            "Left arm_deg": 56.658618486168514,
+            "Right arm_deg": 12.750519449177995,
+            "boot_separation_mm": 287.7444684311445,
+            "seat_compression": 0.916720986366272,
+            "left_paw_toggle_425_gap_mm": 167.88014769554138,
+            "left_paw_toggle_517_gap_mm": 154.92108464241028,
+            "left_paw_toggle_602_gap_mm": 186.8634670972824
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.6334398640319705,
+            "Left arm_deg": 55.59150729628615,
+            "Right arm_deg": 14.325346774597726,
+            "boot_separation_mm": 287.7444036985253,
+            "seat_compression": 0.8984376192092896,
+            "left_paw_toggle_425_gap_mm": 179.3944239616394,
+            "left_paw_toggle_517_gap_mm": 161.8683934211731,
+            "left_paw_toggle_602_gap_mm": 187.96953558921814
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.6334828212857246,
+            "Left arm_deg": 60.623440846523366,
+            "Right arm_deg": 15.986708327933288,
+            "boot_separation_mm": 287.74422244710684,
+            "seat_compression": 0.8795486688613892,
+            "left_paw_toggle_425_gap_mm": 176.57247185707092,
+            "left_paw_toggle_517_gap_mm": 162.37731277942657,
+            "left_paw_toggle_602_gap_mm": 181.07835948467255
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.6335719372145832,
+            "Left arm_deg": 66.18790034068438,
+            "Right arm_deg": 17.69182236554466,
+            "boot_separation_mm": 287.74410592828417,
+            "seat_compression": 0.8603984713554382,
+            "left_paw_toggle_425_gap_mm": 158.15581381320953,
+            "left_paw_toggle_517_gap_mm": 150.13866126537323,
+            "left_paw_toggle_602_gap_mm": 156.3754826784134
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.6335169891826808,
+            "Left arm_deg": 70.35370784755602,
+            "Right arm_deg": 19.399919488276034,
+            "boot_separation_mm": 287.7440153024901,
+            "seat_compression": 0.841330885887146,
+            "left_paw_toggle_425_gap_mm": 140.0592476129532,
+            "left_paw_toggle_517_gap_mm": 130.18108904361725,
+            "left_paw_toggle_602_gap_mm": 127.27271020412445
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.6335280486382544,
+            "Left arm_deg": 73.48718007270443,
+            "Right arm_deg": 21.072361315992648,
+            "boot_separation_mm": 287.74404119557704,
+            "seat_compression": 0.8226896524429321,
+            "left_paw_toggle_425_gap_mm": 136.02779805660248,
+            "left_paw_toggle_517_gap_mm": 111.47742718458176,
+            "left_paw_toggle_602_gap_mm": 102.66008973121643
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.6335979560390115,
+            "Left arm_deg": 75.61232513106219,
+            "Right arm_deg": 22.672039430933822,
+            "boot_separation_mm": 287.74392467667866,
+            "seat_compression": 0.8048189878463745,
+            "left_paw_toggle_425_gap_mm": 140.06300270557404,
+            "left_paw_toggle_517_gap_mm": 107.74169117212296,
+            "left_paw_toggle_602_gap_mm": 91.62676334381104
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.6336271180771291,
+            "Left arm_deg": 76.29613635000719,
+            "Right arm_deg": 24.16326950978083,
+            "boot_separation_mm": 287.74398940940534,
+            "seat_compression": 0.7880623936653137,
+            "left_paw_toggle_425_gap_mm": 137.70927488803864,
+            "left_paw_toggle_517_gap_mm": 104.34022545814514,
+            "left_paw_toggle_602_gap_mm": 89.26934003829956
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.6337347440421581,
+            "Left arm_deg": 76.73440226829022,
+            "Right arm_deg": 25.51137980475939,
+            "boot_separation_mm": 287.7439894094033,
+            "seat_compression": 0.7727642059326172,
+            "left_paw_toggle_425_gap_mm": 115.62617123126984,
+            "left_paw_toggle_517_gap_mm": 79.49387282133102,
+            "left_paw_toggle_602_gap_mm": 70.2083632349968
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.6337514496408403,
+            "Left arm_deg": 76.80707548105917,
+            "Right arm_deg": 26.68271285118697,
+            "boot_separation_mm": 287.7439246766804,
+            "seat_compression": 0.7592681050300598,
+            "left_paw_toggle_425_gap_mm": 90.75121581554413,
+            "left_paw_toggle_517_gap_mm": 56.241996586322784,
+            "left_paw_toggle_602_gap_mm": 46.178024262189865
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.6337004015222192,
+            "Left arm_deg": 76.74888909951983,
+            "Right arm_deg": 27.644335184433064,
+            "boot_separation_mm": 287.74380815772616,
+            "seat_compression": 0.7479182481765747,
+            "left_paw_toggle_425_gap_mm": 76.26208662986755,
+            "left_paw_toggle_517_gap_mm": 32.867107540369034,
+            "left_paw_toggle_602_gap_mm": 27.32638642191887
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.6340316031128168,
+            "Left arm_deg": 76.70464313407649,
+            "Right arm_deg": 28.363921226703297,
+            "boot_separation_mm": 287.7437822646296,
+            "seat_compression": 0.739058256149292,
+            "left_paw_toggle_425_gap_mm": 69.23990696668625,
+            "left_paw_toggle_517_gap_mm": 21.925995126366615,
+            "left_paw_toggle_602_gap_mm": 16.45887829363346
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.6338576786220074,
+            "Left arm_deg": 76.63356135538416,
+            "Right arm_deg": 28.80988476818094,
+            "boot_separation_mm": 287.74387289048155,
+            "seat_compression": 0.7330322861671448,
+            "left_paw_toggle_425_gap_mm": 66.35407358407974,
+            "left_paw_toggle_517_gap_mm": 18.23652908205986,
+            "left_paw_toggle_602_gap_mm": 13.940268196165562
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.6338490056805313,
+            "Left arm_deg": 76.51692221492786,
+            "Right arm_deg": 28.95118772173016,
+            "boot_separation_mm": 287.74387289048315,
+            "seat_compression": 0.7301841378211975,
+            "left_paw_toggle_425_gap_mm": 65.99176675081253,
+            "left_paw_toggle_517_gap_mm": 17.589762806892395,
+            "left_paw_toggle_602_gap_mm": 14.460453763604164
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.6337575032375753,
+            "Left arm_deg": 76.36227307174043,
+            "Right arm_deg": 28.836010241756238,
+            "boot_separation_mm": 287.7437434249563,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 65.9906193614006,
+            "left_paw_toggle_517_gap_mm": 17.50539056956768,
+            "left_paw_toggle_602_gap_mm": 15.450989827513695
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.6338998791761696,
+            "Left arm_deg": 76.19000204049436,
+            "Right arm_deg": 28.69302023148202,
+            "boot_separation_mm": 287.743808157735,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 65.99012762308121,
+            "left_paw_toggle_517_gap_mm": 17.423246055841446,
+            "left_paw_toggle_602_gap_mm": 16.55220426619053
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.6337619270198047,
+            "Left arm_deg": 76.00350372520717,
+            "Right arm_deg": 28.540464541275202,
+            "boot_separation_mm": 287.7437434249576,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 65.99028408527374,
+            "left_paw_toggle_517_gap_mm": 17.333613708615303,
+            "left_paw_toggle_602_gap_mm": 17.758848145604134
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.6338640232570469,
+            "Left arm_deg": 75.80472472979228,
+            "Right arm_deg": 28.379862888226107,
+            "boot_separation_mm": 287.74387289048053,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 65.99041819572449,
+            "left_paw_toggle_517_gap_mm": 17.237717285752296,
+            "left_paw_toggle_602_gap_mm": 19.05790902674198
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.6339530227705836,
+            "Left arm_deg": 75.59567996005488,
+            "Right arm_deg": 28.212789630938424,
+            "boot_separation_mm": 287.74380815772946,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 65.99008291959763,
+            "left_paw_toggle_517_gap_mm": 17.13552325963974,
+            "left_paw_toggle_602_gap_mm": 20.434273406863213
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.633752322755754,
+            "Left arm_deg": 75.37868485012358,
+            "Right arm_deg": 28.040936948779027,
+            "boot_separation_mm": 287.7438728904858,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 65.99020212888718,
+            "left_paw_toggle_517_gap_mm": 17.028190195560455,
+            "left_paw_toggle_602_gap_mm": 21.87182754278183
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.6337195518426597,
+            "Left arm_deg": 75.15587724920859,
+            "Right arm_deg": 27.865887738088063,
+            "boot_separation_mm": 287.74383405082966,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 65.99047034978867,
+            "left_paw_toggle_517_gap_mm": 16.91655069589615,
+            "left_paw_toggle_602_gap_mm": 22.761885076761246
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.6339630926959217,
+            "Left arm_deg": 74.92952478011436,
+            "Right arm_deg": 27.68944175371183,
+            "boot_separation_mm": 287.74374342495804,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 65.99032133817673,
+            "left_paw_toggle_517_gap_mm": 16.801301389932632,
+            "left_paw_toggle_602_gap_mm": 23.598138242959976
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.6337963859550655,
+            "Left arm_deg": 74.70191555621285,
+            "Right arm_deg": 27.51320750519987,
+            "boot_separation_mm": 287.74380815772827,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 65.99031388759613,
+            "left_paw_toggle_517_gap_mm": 16.683852300047874,
+            "left_paw_toggle_602_gap_mm": 24.518342688679695
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.6339355022646487,
+            "Left arm_deg": 74.47520108709263,
+            "Right arm_deg": 27.338979624756597,
+            "boot_separation_mm": 287.7437822646197,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 65.99025428295135,
+            "left_paw_toggle_517_gap_mm": 16.565104946494102,
+            "left_paw_toggle_602_gap_mm": 25.504009798169136
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.6340316031128168,
+            "Left arm_deg": 74.25160801442308,
+            "Right arm_deg": 27.16836832947885,
+            "boot_separation_mm": 287.7438340508346,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 65.99042564630508,
+            "left_paw_toggle_517_gap_mm": 16.44674316048622,
+            "left_paw_toggle_602_gap_mm": 26.534684002399445
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.633884163107723,
+            "Left arm_deg": 74.0331512440094,
+            "Right arm_deg": 27.00298895910533,
+            "boot_separation_mm": 287.7438081577282,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 65.99028408527374,
+            "left_paw_toggle_517_gap_mm": 16.33535511791706,
+            "left_paw_toggle_602_gap_mm": 27.589546516537666
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.6339018582366407,
+            "Left arm_deg": 73.82192081373759,
+            "Right arm_deg": 26.844468806205796,
+            "boot_separation_mm": 287.74389878358,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 65.99046289920807,
+            "left_paw_toggle_517_gap_mm": 16.233470290899277,
+            "left_paw_toggle_602_gap_mm": 28.6472886800766
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.6338370149023831,
+            "Left arm_deg": 73.6196789124135,
+            "Right arm_deg": 26.694225135033026,
+            "boot_separation_mm": 287.7437434249615,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 65.99035114049911,
+            "left_paw_toggle_517_gap_mm": 16.141872853040695,
+            "left_paw_toggle_602_gap_mm": 29.687395319342613
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.6340486579574645,
+            "Left arm_deg": 73.42828335149142,
+            "Right arm_deg": 26.553796445697564,
+            "boot_separation_mm": 287.74387289048383,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 65.99035114049911,
+            "left_paw_toggle_517_gap_mm": 16.060275956988335,
+            "left_paw_toggle_602_gap_mm": 30.690213665366173
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.6337420199997723,
+            "Left arm_deg": 73.24925726315621,
+            "Right arm_deg": 26.42438314394604,
+            "boot_separation_mm": 287.74380815772855,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 65.99011272192001,
+            "left_paw_toggle_517_gap_mm": 15.989085659384727,
+            "left_paw_toggle_602_gap_mm": 31.637705862522125
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.6337873637676239,
+            "Left arm_deg": 73.07368042035186,
+            "Right arm_deg": 26.23280316791635,
+            "boot_separation_mm": 287.743924676674,
+            "seat_compression": 0.7308216094970703,
+            "left_paw_toggle_425_gap_mm": 66.01743400096893,
+            "left_paw_toggle_517_gap_mm": 16.00126177072525,
+            "left_paw_toggle_602_gap_mm": 32.39675611257553
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.6337233353406191,
+            "Left arm_deg": 72.8771758779306,
+            "Right arm_deg": 25.764366596522077,
+            "boot_separation_mm": 287.74374342495827,
+            "seat_compression": 0.7348534464836121,
+            "left_paw_toggle_425_gap_mm": 66.91756844520569,
+            "left_paw_toggle_517_gap_mm": 17.154473811388016,
+            "left_paw_toggle_602_gap_mm": 33.977143466472626
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.6337276427075267,
+            "Left arm_deg": 72.69131277023621,
+            "Right arm_deg": 25.035539308304816,
+            "boot_separation_mm": 287.7437822646219,
+            "seat_compression": 0.7419393658638,
+            "left_paw_toggle_425_gap_mm": 70.87725400924683,
+            "left_paw_toggle_517_gap_mm": 22.861285135149956,
+            "left_paw_toggle_602_gap_mm": 40.74541479349136
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.6337017985060811,
+            "Left arm_deg": 72.61905619900664,
+            "Right arm_deg": 24.080241730230153,
+            "boot_separation_mm": 287.7438081577282,
+            "seat_compression": 0.7517353296279907,
+            "left_paw_toggle_425_gap_mm": 80.91428875923157,
+            "left_paw_toggle_517_gap_mm": 41.82983562350273,
+            "left_paw_toggle_602_gap_mm": 56.47725239396095
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.633884163107723,
+            "Left arm_deg": 72.72407035749559,
+            "Right arm_deg": 22.932872402505563,
+            "boot_separation_mm": 287.7438081577314,
+            "seat_compression": 0.7638974785804749,
+            "left_paw_toggle_425_gap_mm": 98.70368242263794,
+            "left_paw_toggle_517_gap_mm": 58.512184768915176,
+            "left_paw_toggle_602_gap_mm": 80.20884543657303
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.6336657679639757,
+            "Left arm_deg": 72.65371940904446,
+            "Right arm_deg": 21.62849922387718,
+            "boot_separation_mm": 287.743898783581,
+            "seat_compression": 0.7780819535255432,
+            "left_paw_toggle_425_gap_mm": 124.67178702354431,
+            "left_paw_toggle_517_gap_mm": 89.15109932422638,
+            "left_paw_toggle_602_gap_mm": 105.10534048080444
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.6337937666103244,
+            "Left arm_deg": 72.12345084264135,
+            "Right arm_deg": 20.202512819529428,
+            "boot_separation_mm": 287.7438987835809,
+            "seat_compression": 0.793944776058197,
+            "left_paw_toggle_425_gap_mm": 140.71545004844666,
+            "left_paw_toggle_517_gap_mm": 108.52380096912384,
+            "left_paw_toggle_602_gap_mm": 117.47641861438751
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.6338627426885068,
+            "Left arm_deg": 70.97109547682264,
+            "Right arm_deg": 18.69130272981284,
+            "boot_separation_mm": 287.74401530249156,
+            "seat_compression": 0.8111420273780823,
+            "left_paw_toggle_425_gap_mm": 139.14571702480316,
+            "left_paw_toggle_517_gap_mm": 110.3135496377945,
+            "left_paw_toggle_602_gap_mm": 121.40078097581863
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.6335590151138604,
+            "Left arm_deg": 68.83907924815985,
+            "Right arm_deg": 17.132375231007252,
+            "boot_separation_mm": 287.74398940940927,
+            "seat_compression": 0.8293297290802002,
+            "left_paw_toggle_425_gap_mm": 135.73619723320007,
+            "left_paw_toggle_517_gap_mm": 122.38273024559021,
+            "left_paw_toggle_602_gap_mm": 138.3311152458191
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.6336725782603025,
+            "Left arm_deg": 66.0954400698899,
+            "Right arm_deg": 15.564556533449602,
+            "boot_separation_mm": 287.74408003520057,
+            "seat_compression": 0.8481640219688416,
+            "left_paw_toggle_425_gap_mm": 145.45604586601257,
+            "left_paw_toggle_517_gap_mm": 145.89504897594452,
+            "left_paw_toggle_602_gap_mm": 164.91514444351196
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.6336295045912266,
+            "Left arm_deg": 62.34261995118308,
+            "Right arm_deg": 14.02845211175561,
+            "boot_separation_mm": 287.7441059282775,
+            "seat_compression": 0.8673010468482971,
+            "left_paw_toggle_425_gap_mm": 165.47560691833496,
+            "left_paw_toggle_517_gap_mm": 167.20104217529297,
+            "left_paw_toggle_602_gap_mm": 193.53215396404266
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.633498071692884,
+            "Left arm_deg": 58.33837373893892,
+            "Right arm_deg": 12.566009572712916,
+            "boot_separation_mm": 287.74428717976684,
+            "seat_compression": 0.8863967657089233,
+            "left_paw_toggle_425_gap_mm": 180.24826049804688,
+            "left_paw_toggle_517_gap_mm": 176.72386765480042,
+            "left_paw_toggle_602_gap_mm": 210.80456674098969
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.6335086072795093,
+            "Left arm_deg": 56.54748789327782,
+            "Right arm_deg": 11.220843089266634,
+            "boot_separation_mm": 287.7444036985243,
+            "seat_compression": 0.9051072597503662,
+            "left_paw_toggle_425_gap_mm": 176.75751447677612,
+            "left_paw_toggle_517_gap_mm": 172.37520217895508,
+            "left_paw_toggle_602_gap_mm": 210.26448905467987
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.6334951031021774,
+            "Left arm_deg": 54.510045878957605,
+            "Right arm_deg": 10.035252876720296,
+            "boot_separation_mm": 287.7445461102695,
+            "seat_compression": 0.9230886101722717,
+            "left_paw_toggle_425_gap_mm": 158.9704155921936,
+            "left_paw_toggle_517_gap_mm": 163.85053098201752,
+            "left_paw_toggle_602_gap_mm": 212.0295912027359
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.6334033096209168,
+            "Left arm_deg": 48.70400600894783,
+            "Right arm_deg": 9.046665810404637,
+            "boot_separation_mm": 287.74467557543267,
+            "seat_compression": 0.9399969577789307,
+            "left_paw_toggle_425_gap_mm": 143.29731464385986,
+            "left_paw_toggle_517_gap_mm": 163.78816962242126,
+            "left_paw_toggle_602_gap_mm": 226.37906670570374
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.6332507473416626,
+            "Left arm_deg": 32.71934161512367,
+            "Right arm_deg": 8.278576887290852,
+            "boot_separation_mm": 287.7447920940296,
+            "seat_compression": 0.9554882645606995,
+            "left_paw_toggle_425_gap_mm": 158.16856920719147,
+            "left_paw_toggle_517_gap_mm": 188.33333253860474,
+            "left_paw_toggle_602_gap_mm": 268.7910795211792
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.633294868748635,
+            "Left arm_deg": 17.39726533494598,
+            "Right arm_deg": 7.73309834337977,
+            "boot_separation_mm": 287.7449992380869,
+            "seat_compression": 0.9692188501358032,
+            "left_paw_toggle_425_gap_mm": 179.1035234928131,
+            "left_paw_toggle_517_gap_mm": 218.95122528076172,
+            "left_paw_toggle_602_gap_mm": 302.0162284374237
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.6332657067105174,
+            "Left arm_deg": 9.320870584823968,
+            "Right arm_deg": 7.384412063608742,
+            "boot_separation_mm": 287.74511575655515,
+            "seat_compression": 0.9808443784713745,
+            "left_paw_toggle_425_gap_mm": 195.21185755729675,
+            "left_paw_toggle_517_gap_mm": 233.1814169883728,
+            "left_paw_toggle_602_gap_mm": 314.61888551712036
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.6333277560770512,
+            "Left arm_deg": 7.204457923320062,
+            "Right arm_deg": 7.184754535111868,
+            "boot_separation_mm": 287.74523227497343,
+            "seat_compression": 0.9900214076042175,
+            "left_paw_toggle_425_gap_mm": 204.42959666252136,
+            "left_paw_toggle_517_gap_mm": 240.0214672088623,
+            "left_paw_toggle_602_gap_mm": 318.8977539539337
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.6332714692689478,
+            "Left arm_deg": 7.029709667839402,
+            "Right arm_deg": 7.079777088889711,
+            "boot_separation_mm": 287.74529700740493,
+            "seat_compression": 0.9964055418968201,
+            "left_paw_toggle_425_gap_mm": 209.70968902111053,
+            "left_paw_toggle_517_gap_mm": 243.62988770008087,
+            "left_paw_toggle_602_gap_mm": 320.70818543434143
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.6331803160719573,
+            "Left arm_deg": 7.023579573059315,
+            "Right arm_deg": 7.027815571005193,
+            "boot_separation_mm": 287.7454135257491,
+            "seat_compression": 0.9996533393859863,
+            "left_paw_toggle_425_gap_mm": 212.72507309913635,
+            "left_paw_toggle_517_gap_mm": 245.5764263868332,
+            "left_paw_toggle_602_gap_mm": 321.55346870422363
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.63326332019642,
+            "Left arm_deg": 7.010632949487556,
+            "Right arm_deg": 7.01085621129605,
+            "boot_separation_mm": 287.74541352575494,
+            "seat_compression": 1.0,
+            "left_paw_toggle_425_gap_mm": 214.66755867004395,
+            "left_paw_toggle_517_gap_mm": 246.7261105775833,
+            "left_paw_toggle_602_gap_mm": 321.89327478408813
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.633186602499336,
+            "Left arm_deg": 7.002697123445647,
+            "Right arm_deg": 7.002585279097988,
+            "boot_separation_mm": 287.74541352575017,
+            "seat_compression": 1.0,
+            "left_paw_toggle_425_gap_mm": 216.55751764774323,
+            "left_paw_toggle_517_gap_mm": 247.82796204090118,
+            "left_paw_toggle_602_gap_mm": 322.1891522407532
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.6332033663056791,
+            "Left arm_deg": 6.999900587867351,
+            "Right arm_deg": 6.999900587867351,
+            "boot_separation_mm": 287.74538763278775,
+            "seat_compression": 1.0,
+            "left_paw_toggle_425_gap_mm": 218.48106384277344,
+            "left_paw_toggle_517_gap_mm": 248.94779920578003,
+            "left_paw_toggle_602_gap_mm": 322.4879205226898
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Sled tail/Seat reinforcement": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 517": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 602": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 425": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "left_paw_toggle_425_gap_mm": [
+            199.83602,
+            239.20858
+          ],
+          "boot_separation_mm": [
+            287.74532,
+            287.74548
+          ],
+          "Right arm_deg": [
+            6.9999,
+            7.27973
+          ],
+          "Left arm_deg": [
+            6.9999,
+            7.27973
+          ],
+          "floor_mm": [
+            -0.63335,
+            -0.6331
+          ],
+          "seat_compression": [
+            1.0,
+            1.0
+          ],
+          "left_paw_toggle_517_gap_mm": [
+            238.11001,
+            261.03199
+          ],
+          "left_paw_toggle_602_gap_mm": [
+            319.44788,
+            325.54623
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Sled tail/Seat reinforcement": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 517": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 602": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 425": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "left_paw_toggle_425_gap_mm": [
+            184.377,
+            273.69756
+          ],
+          "boot_separation_mm": [
+            298.18842,
+            397.91401
+          ],
+          "Right arm_deg": [
+            6.9999,
+            20.23734
+          ],
+          "Left arm_deg": [
+            6.9999,
+            20.23734
+          ],
+          "floor_mm": [
+            -0.63332,
+            1.51254
+          ],
+          "seat_compression": [
+            1.0,
+            1.0
+          ],
+          "left_paw_toggle_517_gap_mm": [
+            204.93215,
+            289.73469
+          ],
+          "left_paw_toggle_602_gap_mm": [
+            256.60276,
+            350.24828
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Sled tail/Seat reinforcement": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 517": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 602": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 425": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "left_paw_toggle_425_gap_mm": [
+            199.83591,
+            239.20853
+          ],
+          "boot_separation_mm": [
+            203.46679,
+            287.74539
+          ],
+          "Right arm_deg": [
+            6.9999,
+            7.27973
+          ],
+          "Left arm_deg": [
+            6.9999,
+            7.27973
+          ],
+          "floor_mm": [
+            -0.63333,
+            -0.50592
+          ],
+          "seat_compression": [
+            1.0,
+            1.0
+          ],
+          "left_paw_toggle_517_gap_mm": [
+            238.10996,
+            261.03196
+          ],
+          "left_paw_toggle_602_gap_mm": [
+            319.44782,
+            325.54629
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Sled tail/Seat reinforcement": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 517": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 602": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 425": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "left_paw_toggle_425_gap_mm": [
+            195.89859,
+            261.5729
+          ],
+          "boot_separation_mm": [
+            291.7861,
+            333.59291
+          ],
+          "Right arm_deg": [
+            7.09359,
+            13.03264
+          ],
+          "Left arm_deg": [
+            7.09359,
+            13.03264
+          ],
+          "floor_mm": [
+            -0.63346,
+            -0.50601
+          ],
+          "seat_compression": [
+            1.0,
+            1.0
+          ],
+          "left_paw_toggle_517_gap_mm": [
+            225.96598,
+            281.79505
+          ],
+          "left_paw_toggle_602_gap_mm": [
+            294.46274,
+            350.90071
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; seat padding compression and toggle grip proximity; not a live solver"
+  },
+  "120m": {
+    "sha256": "ceb9c42017a7c9b3efc49c2b09b5958df181109cef61910c69687fa96a3b2686",
+    "triangles_by_section": {
+      "Seat reinforcement": 24,
+      "Right boot": 46,
+      "Wood toggle 602": 8,
+      "Wood toggle 425": 8,
+      "Wood toggle 517": 8,
+      "Left paw": 28,
+      "Sled tail": 36,
+      "Left boot": 46
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_813_sled": {
+        "frames": 65,
+        "contact": {
+          "Sled tail/Seat reinforcement": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 517": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 602": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 425": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "left_paw_toggle_425_gap_mm": [
+            72.76873,
+            267.71781
+          ],
+          "boot_separation_mm": [
+            287.74374,
+            287.74541
+          ],
+          "Right arm_deg": [
+            6.9999,
+            28.95119
+          ],
+          "Left arm_deg": [
+            6.892,
+            76.80708
+          ],
+          "floor_mm": [
+            -0.0011,
+            -0.00042
+          ],
+          "seat_compression": [
+            0.73,
+            1.0
+          ],
+          "left_paw_toggle_517_gap_mm": [
+            21.27695,
+            282.84311
+          ],
+          "left_paw_toggle_602_gap_mm": [
+            30.01948,
+            348.60939
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.0004848038201998861,
+            "Left arm_deg": 6.999900587867351,
+            "Right arm_deg": 6.999900587867351,
+            "boot_separation_mm": 287.74538763278775,
+            "seat_compression": 1.0,
+            "left_paw_toggle_425_gap_mm": 259.8929703235626,
+            "left_paw_toggle_517_gap_mm": 278.0550718307495,
+            "left_paw_toggle_602_gap_mm": 347.2568392753601
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.0004784000680047029,
+            "Left arm_deg": 7.002585279097988,
+            "Right arm_deg": 7.002697123445647,
+            "boot_separation_mm": 287.74536173982364,
+            "seat_compression": 1.0,
+            "left_paw_toggle_425_gap_mm": 261.9839310646057,
+            "left_paw_toggle_517_gap_mm": 279.3470323085785,
+            "left_paw_toggle_602_gap_mm": 347.656786441803
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.0004432550895216991,
+            "Left arm_deg": 7.010744793835215,
+            "Right arm_deg": 7.01085621129605,
+            "boot_separation_mm": 287.7454135257504,
+            "seat_compression": 1.0,
+            "left_paw_toggle_425_gap_mm": 264.061838388443,
+            "left_paw_toggle_517_gap_mm": 280.631959438324,
+            "left_paw_toggle_602_gap_mm": 348.05160760879517
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.0005337292918738967,
+            "Left arm_deg": 7.024025669789482,
+            "Right arm_deg": 7.02380283486781,
+            "boot_separation_mm": 287.74541352574863,
+            "seat_compression": 1.0,
+            "left_paw_toggle_425_gap_mm": 266.1064863204956,
+            "left_paw_toggle_517_gap_mm": 281.8973660469055,
+            "left_paw_toggle_602_gap_mm": 348.43748807907104
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.00045956068106534076,
+            "Left arm_deg": 7.034832736603734,
+            "Right arm_deg": 7.074575899836746,
+            "boot_separation_mm": 287.7454135257501,
+            "seat_compression": 0.9988671541213989,
+            "left_paw_toggle_425_gap_mm": 267.7178084850311,
+            "left_paw_toggle_517_gap_mm": 282.84311294555664,
+            "left_paw_toggle_602_gap_mm": 348.60938787460327
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.0005199138399802905,
+            "Left arm_deg": 6.918763063169476,
+            "Right arm_deg": 7.25029703038731,
+            "boot_separation_mm": 287.7452970074048,
+            "seat_compression": 0.994450569152832,
+            "left_paw_toggle_425_gap_mm": 267.19221472740173,
+            "left_paw_toggle_517_gap_mm": 282.0998728275299,
+            "left_paw_toggle_602_gap_mm": 347.574919462204
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.0004964643380844791,
+            "Left arm_deg": 6.891998113133135,
+            "Right arm_deg": 7.60018115458403,
+            "boot_separation_mm": 287.74518048903235,
+            "seat_compression": 0.9870215058326721,
+            "left_paw_toggle_425_gap_mm": 261.4718973636627,
+            "left_paw_toggle_517_gap_mm": 277.0143449306488,
+            "left_paw_toggle_602_gap_mm": 343.11559796333313
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.0005922046852901985,
+            "Left arm_deg": 10.59958103519332,
+            "Right arm_deg": 8.169801002116522,
+            "boot_separation_mm": 287.74511575655055,
+            "seat_compression": 0.976923406124115,
+            "left_paw_toggle_425_gap_mm": 245.27381360530853,
+            "left_paw_toggle_517_gap_mm": 262.50019669532776,
+            "left_paw_toggle_602_gap_mm": 329.67081665992737
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.0005135207175044343,
+            "Left arm_deg": 22.881038096894336,
+            "Right arm_deg": 8.983396060575515,
+            "boot_separation_mm": 287.74493450558725,
+            "seat_compression": 0.964500367641449,
+            "left_paw_toggle_425_gap_mm": 212.5752717256546,
+            "left_paw_toggle_517_gap_mm": 231.34048283100128,
+            "left_paw_toggle_602_gap_mm": 297.2757816314697
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.0005892836725251982,
+            "Left arm_deg": 41.40428231463172,
+            "Right arm_deg": 10.037907258986491,
+            "boot_separation_mm": 287.7448179870447,
+            "seat_compression": 0.9500963687896729,
+            "left_paw_toggle_425_gap_mm": 175.6906509399414,
+            "left_paw_toggle_517_gap_mm": 188.29333782196045,
+            "left_paw_toggle_602_gap_mm": 243.69175732135773
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.0006424982643693511,
+            "Left arm_deg": 54.15766617439289,
+            "Right arm_deg": 11.306658439772319,
+            "boot_separation_mm": 287.7446367358882,
+            "seat_compression": 0.9340552091598511,
+            "left_paw_toggle_425_gap_mm": 165.65421223640442,
+            "left_paw_toggle_517_gap_mm": 167.96158254146576,
+            "left_paw_toggle_602_gap_mm": 203.91403138637543
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.0007756844411233033,
+            "Left arm_deg": 56.658618486168514,
+            "Right arm_deg": 12.750519449177995,
+            "boot_separation_mm": 287.7444684311445,
+            "seat_compression": 0.916720986366272,
+            "left_paw_toggle_425_gap_mm": 179.49065566062927,
+            "left_paw_toggle_517_gap_mm": 170.96267640590668,
+            "left_paw_toggle_602_gap_mm": 194.4761872291565
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.0007482724413421238,
+            "Left arm_deg": 55.59150729628615,
+            "Right arm_deg": 14.325346774597726,
+            "boot_separation_mm": 287.7444036985253,
+            "seat_compression": 0.8984376192092896,
+            "left_paw_toggle_425_gap_mm": 193.5429871082306,
+            "left_paw_toggle_517_gap_mm": 175.50501227378845,
+            "left_paw_toggle_602_gap_mm": 194.26476955413818
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.0008309191912303504,
+            "Left arm_deg": 60.623440846523366,
+            "Right arm_deg": 15.986708327933288,
+            "boot_separation_mm": 287.74422244710684,
+            "seat_compression": 0.8795486688613892,
+            "left_paw_toggle_425_gap_mm": 191.56436622142792,
+            "left_paw_toggle_517_gap_mm": 176.9786775112152,
+            "left_paw_toggle_602_gap_mm": 189.2445832490921
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.0008891306038094626,
+            "Left arm_deg": 66.18790034068438,
+            "Right arm_deg": 17.69182236554466,
+            "boot_separation_mm": 287.74410592828417,
+            "seat_compression": 0.8603984713554382,
+            "left_paw_toggle_425_gap_mm": 175.98673701286316,
+            "left_paw_toggle_517_gap_mm": 164.1726940870285,
+            "left_paw_toggle_602_gap_mm": 165.82873463630676
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.0007962909762682102,
+            "Left arm_deg": 70.35370784755602,
+            "Right arm_deg": 19.399919488276034,
+            "boot_separation_mm": 287.7440153024901,
+            "seat_compression": 0.841330885887146,
+            "left_paw_toggle_425_gap_mm": 159.62016582489014,
+            "left_paw_toggle_517_gap_mm": 149.40662682056427,
+            "left_paw_toggle_602_gap_mm": 137.60706782341003
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.0008492191341247235,
+            "Left arm_deg": 73.48718007270443,
+            "Right arm_deg": 21.072361315992648,
+            "boot_separation_mm": 287.74404119557704,
+            "seat_compression": 0.8226896524429321,
+            "left_paw_toggle_425_gap_mm": 146.3918685913086,
+            "left_paw_toggle_517_gap_mm": 126.26311182975769,
+            "left_paw_toggle_602_gap_mm": 117.07525700330734
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.0008192656082428584,
+            "Left arm_deg": 75.61232513106219,
+            "Right arm_deg": 22.672039430933822,
+            "boot_separation_mm": 287.74392467667866,
+            "seat_compression": 0.8048189878463745,
+            "left_paw_toggle_425_gap_mm": 144.7792500257492,
+            "left_paw_toggle_517_gap_mm": 118.01011860370636,
+            "left_paw_toggle_602_gap_mm": 108.67120325565338
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.000877770105489617,
+            "Left arm_deg": 76.29613635000719,
+            "Right arm_deg": 24.16326950978083,
+            "boot_separation_mm": 287.74398940940534,
+            "seat_compression": 0.7880623936653137,
+            "left_paw_toggle_425_gap_mm": 142.0193910598755,
+            "left_paw_toggle_517_gap_mm": 113.50197345018387,
+            "left_paw_toggle_602_gap_mm": 106.60737752914429
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.0009466555184189929,
+            "Left arm_deg": 76.73440226829022,
+            "Right arm_deg": 25.51137980475939,
+            "boot_separation_mm": 287.7439894094033,
+            "seat_compression": 0.7727642059326172,
+            "left_paw_toggle_425_gap_mm": 119.92880702018738,
+            "left_paw_toggle_517_gap_mm": 84.88088846206665,
+            "left_paw_toggle_602_gap_mm": 87.24742382764816
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.0008760520699979679,
+            "Left arm_deg": 76.80707548105917,
+            "Right arm_deg": 26.68271285118697,
+            "boot_separation_mm": 287.7439246766804,
+            "seat_compression": 0.7592681050300598,
+            "left_paw_toggle_425_gap_mm": 99.48129951953888,
+            "left_paw_toggle_517_gap_mm": 53.36076766252518,
+            "left_paw_toggle_602_gap_mm": 62.37180903553963
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.000857436361911823,
+            "Left arm_deg": 76.74888909951983,
+            "Right arm_deg": 27.644335184433064,
+            "boot_separation_mm": 287.74380815772616,
+            "seat_compression": 0.7479182481765747,
+            "left_paw_toggle_425_gap_mm": 83.71156454086304,
+            "left_paw_toggle_517_gap_mm": 38.50383684039116,
+            "left_paw_toggle_602_gap_mm": 42.27053001523018
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.0010790064379762043,
+            "Left arm_deg": 76.70464313407649,
+            "Right arm_deg": 28.363921226703297,
+            "boot_separation_mm": 287.7437822646296,
+            "seat_compression": 0.739058256149292,
+            "left_paw_toggle_425_gap_mm": 75.5821168422699,
+            "left_paw_toggle_517_gap_mm": 26.171045377850533,
+            "left_paw_toggle_602_gap_mm": 32.38662704825401
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.0009163595677819103,
+            "Left arm_deg": 76.63356135538416,
+            "Right arm_deg": 28.80988476818094,
+            "boot_separation_mm": 287.74387289048155,
+            "seat_compression": 0.7330322861671448,
+            "left_paw_toggle_425_gap_mm": 73.09162616729736,
+            "left_paw_toggle_517_gap_mm": 21.861331537365913,
+            "left_paw_toggle_602_gap_mm": 30.019482597708702
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.0009518959132037708,
+            "Left arm_deg": 76.51692221492786,
+            "Right arm_deg": 28.95118772173016,
+            "boot_separation_mm": 287.74387289048315,
+            "seat_compression": 0.7301841378211975,
+            "left_paw_toggle_425_gap_mm": 72.77026027441025,
+            "left_paw_toggle_517_gap_mm": 21.276947110891342,
+            "left_paw_toggle_602_gap_mm": 30.342603102326393
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.0009058430237018911,
+            "Left arm_deg": 76.36227307174043,
+            "Right arm_deg": 28.836010241756238,
+            "boot_separation_mm": 287.7437434249563,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 72.76926934719086,
+            "left_paw_toggle_517_gap_mm": 21.336784586310387,
+            "left_paw_toggle_602_gap_mm": 31.192053109407425
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.0010876942724280525,
+            "Left arm_deg": 76.19000204049436,
+            "Right arm_deg": 28.69302023148202,
+            "boot_separation_mm": 287.743808157735,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 72.76879251003265,
+            "left_paw_toggle_517_gap_mm": 21.413259208202362,
+            "left_paw_toggle_602_gap_mm": 32.15278685092926
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.000917448005566257,
+            "Left arm_deg": 76.00350372520717,
+            "Right arm_deg": 28.540464541275202,
+            "boot_separation_mm": 287.7437434249576,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 72.7689191699028,
+            "left_paw_toggle_517_gap_mm": 21.498996764421463,
+            "left_paw_toggle_602_gap_mm": 33.213816583156586
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.0009729269550007302,
+            "Left arm_deg": 75.80472472979228,
+            "Right arm_deg": 28.379862888226107,
+            "boot_separation_mm": 287.74387289048053,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 72.76907563209534,
+            "left_paw_toggle_517_gap_mm": 21.594669669866562,
+            "left_paw_toggle_602_gap_mm": 34.36671569943428
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.0010071389624499716,
+            "Left arm_deg": 75.59567996005488,
+            "Right arm_deg": 28.212789630938424,
+            "boot_separation_mm": 287.74380815772946,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 72.76872545480728,
+            "left_paw_toggle_517_gap_mm": 21.69935218989849,
+            "left_paw_toggle_602_gap_mm": 35.6004573404789
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.0008581309884903021,
+            "Left arm_deg": 75.37868485012358,
+            "Right arm_deg": 28.040936948779027,
+            "boot_separation_mm": 287.7438728904858,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 72.76882231235504,
+            "left_paw_toggle_517_gap_mm": 21.812809631228447,
+            "left_paw_toggle_602_gap_mm": 36.454763263463974
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.0008598188401265361,
+            "Left arm_deg": 75.15587724920859,
+            "Right arm_deg": 27.865887738088063,
+            "boot_separation_mm": 287.74383405082966,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 72.76911288499832,
+            "left_paw_toggle_517_gap_mm": 21.93419076502323,
+            "left_paw_toggle_602_gap_mm": 37.14677691459656
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.0010158852319364087,
+            "Left arm_deg": 74.92952478011436,
+            "Right arm_deg": 27.68944175371183,
+            "boot_separation_mm": 287.74374342495804,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 72.76894897222519,
+            "left_paw_toggle_517_gap_mm": 22.06246182322502,
+            "left_paw_toggle_602_gap_mm": 37.89869323372841
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.0008708423706593749,
+            "Left arm_deg": 74.70191555621285,
+            "Right arm_deg": 27.51320750519987,
+            "boot_separation_mm": 287.74380815772827,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 72.76897132396698,
+            "left_paw_toggle_517_gap_mm": 22.19647541642189,
+            "left_paw_toggle_602_gap_mm": 38.70069980621338
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.0009981522453017533,
+            "Left arm_deg": 74.47520108709263,
+            "Right arm_deg": 27.338979624756597,
+            "boot_separation_mm": 287.7437822646197,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 72.76889681816101,
+            "left_paw_toggle_517_gap_mm": 22.334637120366096,
+            "left_paw_toggle_602_gap_mm": 39.54101353883743
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.0010972785275953356,
+            "Left arm_deg": 74.25160801442308,
+            "Right arm_deg": 27.16836832947885,
+            "boot_separation_mm": 287.7438340508346,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 72.76906818151474,
+            "left_paw_toggle_517_gap_mm": 22.47542142868042,
+            "left_paw_toggle_602_gap_mm": 40.40634632110596
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.001081918298950768,
+            "Left arm_deg": 74.0331512440094,
+            "Right arm_deg": 27.00298895910533,
+            "boot_separation_mm": 287.7438081577282,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 72.76894152164459,
+            "left_paw_toggle_517_gap_mm": 22.617178037762642,
+            "left_paw_toggle_602_gap_mm": 41.28272458910942
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.0010110381936101476,
+            "Left arm_deg": 73.82192081373759,
+            "Right arm_deg": 26.844468806205796,
+            "boot_separation_mm": 287.74389878358,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 72.76909798383713,
+            "left_paw_toggle_517_gap_mm": 22.757424041628838,
+            "left_paw_toggle_602_gap_mm": 42.155493050813675
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.000880848062934092,
+            "Left arm_deg": 73.6196789124135,
+            "Right arm_deg": 26.694225135033026,
+            "boot_separation_mm": 287.7437434249615,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 72.76900112628937,
+            "left_paw_toggle_517_gap_mm": 22.894853726029396,
+            "left_paw_toggle_602_gap_mm": 43.01011562347412
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.0010892832733588875,
+            "Left arm_deg": 73.42828335149142,
+            "Right arm_deg": 26.553796445697564,
+            "boot_separation_mm": 287.74387289048383,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 72.76897877454758,
+            "left_paw_toggle_517_gap_mm": 23.02665449678898,
+            "left_paw_toggle_602_gap_mm": 43.831974267959595
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.000902670763025526,
+            "Left arm_deg": 73.24925726315621,
+            "Right arm_deg": 26.42438314394604,
+            "boot_separation_mm": 287.74380815772855,
+            "seat_compression": 0.7300000190734863,
+            "left_paw_toggle_425_gap_mm": 72.76874780654907,
+            "left_paw_toggle_517_gap_mm": 23.151464760303497,
+            "left_paw_toggle_602_gap_mm": 44.60762441158295
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.0009587470231053885,
+            "Left arm_deg": 73.07368042035186,
+            "Right arm_deg": 26.23280316791635,
+            "boot_separation_mm": 287.743924676674,
+            "seat_compression": 0.7308216094970703,
+            "left_paw_toggle_425_gap_mm": 72.79308885335922,
+            "left_paw_toggle_517_gap_mm": 23.333484306931496,
+            "left_paw_toggle_602_gap_mm": 45.258983969688416
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.0009693698075352586,
+            "Left arm_deg": 72.8771758779306,
+            "Right arm_deg": 25.764366596522077,
+            "boot_separation_mm": 287.74374342495827,
+            "seat_compression": 0.7348534464836121,
+            "left_paw_toggle_425_gap_mm": 73.58714938163757,
+            "left_paw_toggle_517_gap_mm": 24.806125089526176,
+            "left_paw_toggle_602_gap_mm": 46.845074743032455
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.0008799916031421162,
+            "Left arm_deg": 72.69131277023621,
+            "Right arm_deg": 25.035539308304816,
+            "boot_separation_mm": 287.7437822646219,
+            "seat_compression": 0.7419393658638,
+            "left_paw_toggle_425_gap_mm": 77.64019817113876,
+            "left_paw_toggle_517_gap_mm": 28.695471584796906,
+            "left_paw_toggle_602_gap_mm": 53.55850234627724
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.0008684419867677207,
+            "Left arm_deg": 72.61905619900664,
+            "Right arm_deg": 24.080241730230153,
+            "boot_separation_mm": 287.7438081577282,
+            "seat_compression": 0.7517353296279907,
+            "left_paw_toggle_425_gap_mm": 88.79414200782776,
+            "left_paw_toggle_517_gap_mm": 36.038588732481,
+            "left_paw_toggle_602_gap_mm": 69.54634189605713
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.0010369051324232714,
+            "Left arm_deg": 72.72407035749559,
+            "Right arm_deg": 22.932872402505563,
+            "boot_separation_mm": 287.7438081577314,
+            "seat_compression": 0.7638974785804749,
+            "left_paw_toggle_425_gap_mm": 105.37166893482208,
+            "left_paw_toggle_517_gap_mm": 62.99745291471481,
+            "left_paw_toggle_602_gap_mm": 94.32299435138702
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.0009924473260980449,
+            "Left arm_deg": 72.65371940904446,
+            "Right arm_deg": 21.62849922387718,
+            "boot_separation_mm": 287.743898783581,
+            "seat_compression": 0.7780819535255432,
+            "left_paw_toggle_425_gap_mm": 128.9946883916855,
+            "left_paw_toggle_517_gap_mm": 99.5984897017479,
+            "left_paw_toggle_602_gap_mm": 120.38198113441467
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.001000885276880581,
+            "Left arm_deg": 72.12345084264135,
+            "Right arm_deg": 20.202512819529428,
+            "boot_separation_mm": 287.7438987835809,
+            "seat_compression": 0.793944776058197,
+            "left_paw_toggle_425_gap_mm": 145.01865208148956,
+            "left_paw_toggle_517_gap_mm": 120.46758830547333,
+            "left_paw_toggle_602_gap_mm": 133.05316865444183
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.001023656977849896,
+            "Left arm_deg": 70.97109547682264,
+            "Right arm_deg": 18.69130272981284,
+            "boot_separation_mm": 287.74401530249156,
+            "seat_compression": 0.8111420273780823,
+            "left_paw_toggle_425_gap_mm": 144.66312527656555,
+            "left_paw_toggle_517_gap_mm": 124.14522469043732,
+            "left_paw_toggle_602_gap_mm": 135.76026260852814
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.0008788261425252131,
+            "Left arm_deg": 68.83907924815985,
+            "Right arm_deg": 17.132375231007252,
+            "boot_separation_mm": 287.74398940940927,
+            "seat_compression": 0.8293297290802002,
+            "left_paw_toggle_425_gap_mm": 149.42167699337006,
+            "left_paw_toggle_517_gap_mm": 140.2919888496399,
+            "left_paw_toggle_602_gap_mm": 151.1920541524887
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.000900644351986557,
+            "Left arm_deg": 66.0954400698899,
+            "Right arm_deg": 15.564556533449602,
+            "boot_separation_mm": 287.74408003520057,
+            "seat_compression": 0.8481640219688416,
+            "left_paw_toggle_425_gap_mm": 166.92371666431427,
+            "left_paw_toggle_517_gap_mm": 161.26984357833862,
+            "left_paw_toggle_602_gap_mm": 177.2528439760208
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.0009392961715093406,
+            "Left arm_deg": 62.34261995118308,
+            "Right arm_deg": 14.02845211175561,
+            "boot_separation_mm": 287.7441059282775,
+            "seat_compression": 0.8673010468482971,
+            "left_paw_toggle_425_gap_mm": 182.07019567489624,
+            "left_paw_toggle_517_gap_mm": 183.91060829162598,
+            "left_paw_toggle_602_gap_mm": 205.28383553028107
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.0008575457854931301,
+            "Left arm_deg": 58.33837373893892,
+            "Right arm_deg": 12.566009572712916,
+            "boot_separation_mm": 287.74428717976684,
+            "seat_compression": 0.8863967657089233,
+            "left_paw_toggle_425_gap_mm": 194.76279616355896,
+            "left_paw_toggle_517_gap_mm": 194.05095279216766,
+            "left_paw_toggle_602_gap_mm": 221.7790186405182
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.0007890538995525276,
+            "Left arm_deg": 56.54748789327782,
+            "Right arm_deg": 11.220843089266634,
+            "boot_separation_mm": 287.7444036985243,
+            "seat_compression": 0.9051072597503662,
+            "left_paw_toggle_425_gap_mm": 190.15063345432281,
+            "left_paw_toggle_517_gap_mm": 189.88250195980072,
+            "left_paw_toggle_602_gap_mm": 220.72851657867432
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.0007950533813527727,
+            "Left arm_deg": 54.510045878957605,
+            "Right arm_deg": 10.035252876720296,
+            "boot_separation_mm": 287.7445461102695,
+            "seat_compression": 0.9230886101722717,
+            "left_paw_toggle_425_gap_mm": 173.4580099582672,
+            "left_paw_toggle_517_gap_mm": 182.47966468334198,
+            "left_paw_toggle_602_gap_mm": 222.4932760000229
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.0007631388712070475,
+            "Left arm_deg": 48.70400600894783,
+            "Right arm_deg": 9.046665810404637,
+            "boot_separation_mm": 287.74467557543267,
+            "seat_compression": 0.9399969577789307,
+            "left_paw_toggle_425_gap_mm": 165.40589928627014,
+            "left_paw_toggle_517_gap_mm": 181.54479563236237,
+            "left_paw_toggle_602_gap_mm": 236.62354052066803
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.0005722835680899152,
+            "Left arm_deg": 32.71934161512367,
+            "Right arm_deg": 8.278576887290852,
+            "boot_separation_mm": 287.7447920940296,
+            "seat_compression": 0.9554882645606995,
+            "left_paw_toggle_425_gap_mm": 182.5791746377945,
+            "left_paw_toggle_517_gap_mm": 207.84130692481995,
+            "left_paw_toggle_602_gap_mm": 279.5672416687012
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.0006896709123793698,
+            "Left arm_deg": 17.39726533494598,
+            "Right arm_deg": 7.73309834337977,
+            "boot_separation_mm": 287.7449992380869,
+            "seat_compression": 0.9692188501358032,
+            "left_paw_toggle_425_gap_mm": 213.20292353630066,
+            "left_paw_toggle_517_gap_mm": 240.13541638851166,
+            "left_paw_toggle_602_gap_mm": 317.46745109558105
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.0005443135364657792,
+            "Left arm_deg": 9.320870584823968,
+            "Right arm_deg": 7.384412063608742,
+            "boot_separation_mm": 287.74511575655515,
+            "seat_compression": 0.9808443784713745,
+            "left_paw_toggle_425_gap_mm": 233.80394279956818,
+            "left_paw_toggle_517_gap_mm": 258.93089175224304,
+            "left_paw_toggle_602_gap_mm": 335.5182409286499
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.0005871184498573712,
+            "Left arm_deg": 7.204457923320062,
+            "Right arm_deg": 7.184754535111868,
+            "boot_separation_mm": 287.74523227497343,
+            "seat_compression": 0.9900214076042175,
+            "left_paw_toggle_425_gap_mm": 244.58184838294983,
+            "left_paw_toggle_517_gap_mm": 267.70302653312683,
+            "left_paw_toggle_602_gap_mm": 342.26807951927185
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.0005130245313011983,
+            "Left arm_deg": 7.029709667839402,
+            "Right arm_deg": 7.079777088889711,
+            "boot_separation_mm": 287.74529700740493,
+            "seat_compression": 0.9964055418968201,
+            "left_paw_toggle_425_gap_mm": 250.3923773765564,
+            "left_paw_toggle_517_gap_mm": 271.9910442829132,
+            "left_paw_toggle_602_gap_mm": 344.9256420135498
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.00046058408997851075,
+            "Left arm_deg": 7.023579573059315,
+            "Right arm_deg": 7.027815571005193,
+            "boot_separation_mm": 287.7454135257491,
+            "seat_compression": 0.9996533393859863,
+            "left_paw_toggle_425_gap_mm": 253.6388337612152,
+            "left_paw_toggle_517_gap_mm": 274.1827070713043,
+            "left_paw_toggle_602_gap_mm": 346.0099399089813
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.000492349954583915,
+            "Left arm_deg": 7.010632949487556,
+            "Right arm_deg": 7.01085621129605,
+            "boot_separation_mm": 287.74541352575494,
+            "seat_compression": 1.0,
+            "left_paw_toggle_425_gap_mm": 255.7533085346222,
+            "left_paw_toggle_517_gap_mm": 275.4998207092285,
+            "left_paw_toggle_602_gap_mm": 346.4571535587311
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.0004172343892605568,
+            "Left arm_deg": 7.002697123445647,
+            "Right arm_deg": 7.002585279097988,
+            "boot_separation_mm": 287.74541352575017,
+            "seat_compression": 1.0,
+            "left_paw_toggle_425_gap_mm": 257.8093409538269,
+            "left_paw_toggle_517_gap_mm": 276.7685055732727,
+            "left_paw_toggle_602_gap_mm": 346.8557298183441
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.0004848038201998861,
+            "Left arm_deg": 6.999900587867351,
+            "Right arm_deg": 6.999900587867351,
+            "boot_separation_mm": 287.74538763278775,
+            "seat_compression": 1.0,
+            "left_paw_toggle_425_gap_mm": 259.8929703235626,
+            "left_paw_toggle_517_gap_mm": 278.0550718307495,
+            "left_paw_toggle_602_gap_mm": 347.2568392753601
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Sled tail/Seat reinforcement": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 517": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 602": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 425": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "left_paw_toggle_425_gap_mm": [
+            239.31389,
+            281.22944
+          ],
+          "boot_separation_mm": [
+            287.74532,
+            287.74548
+          ],
+          "Right arm_deg": [
+            6.9999,
+            7.27973
+          ],
+          "Left arm_deg": [
+            6.9999,
+            7.27973
+          ],
+          "floor_mm": [
+            -0.0006,
+            -0.00037
+          ],
+          "seat_compression": [
+            1.0,
+            1.0
+          ],
+          "left_paw_toggle_517_gap_mm": [
+            265.46162,
+            291.75499
+          ],
+          "left_paw_toggle_602_gap_mm": [
+            343.10728,
+            351.28033
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Sled tail/Seat reinforcement": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 517": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 602": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 425": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "left_paw_toggle_425_gap_mm": [
+            209.65163,
+            316.25658
+          ],
+          "boot_separation_mm": [
+            298.18842,
+            397.91401
+          ],
+          "Right arm_deg": [
+            6.9999,
+            20.23734
+          ],
+          "Left arm_deg": [
+            6.9999,
+            20.23734
+          ],
+          "floor_mm": [
+            -0.00078,
+            2.0183
+          ],
+          "seat_compression": [
+            1.0,
+            1.0
+          ],
+          "left_paw_toggle_517_gap_mm": [
+            223.31542,
+            324.72232
+          ],
+          "left_paw_toggle_602_gap_mm": [
+            273.82672,
+            379.75147
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Sled tail/Seat reinforcement": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 517": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 602": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 425": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "left_paw_toggle_425_gap_mm": [
+            239.31377,
+            281.22941
+          ],
+          "boot_separation_mm": [
+            203.46679,
+            287.74539
+          ],
+          "Right arm_deg": [
+            6.9999,
+            7.27973
+          ],
+          "Left arm_deg": [
+            6.9999,
+            7.27973
+          ],
+          "floor_mm": [
+            -0.00063,
+            -0.00038
+          ],
+          "seat_compression": [
+            1.0,
+            1.0
+          ],
+          "left_paw_toggle_517_gap_mm": [
+            265.46159,
+            291.75493
+          ],
+          "left_paw_toggle_602_gap_mm": [
+            343.10728,
+            351.28033
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Sled tail/Seat reinforcement": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 517": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 602": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Wood toggle 425": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "left_paw_toggle_425_gap_mm": [
+            230.23964,
+            300.84747
+          ],
+          "boot_separation_mm": [
+            291.7861,
+            333.59291
+          ],
+          "Right arm_deg": [
+            7.09359,
+            13.03264
+          ],
+          "Left arm_deg": [
+            7.09359,
+            13.03264
+          ],
+          "floor_mm": [
+            -0.00067,
+            -0.00035
+          ],
+          "seat_compression": [
+            1.0,
+            1.0
+          ],
+          "left_paw_toggle_517_gap_mm": [
+            250.46363,
+            314.45637
+          ],
+          "left_paw_toggle_602_gap_mm": [
+            314.47482,
+            377.56807
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; seat padding compression and toggle grip proximity; not a live solver"
+  }
+}
