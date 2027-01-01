@@ -515,7 +515,7 @@ fn every_new_room_has_measured_approaches_and_a_unique_address() {
         .iter()
         .flat_map(|t| t.buildings.iter().map(|b| b.seed))
         .collect();
-    let mut total = [0usize; 3];
+    let mut total = [0usize; 4];
     let mut homes = [0usize; 5];
     let mut rooms = std::collections::BTreeMap::new();
     for town in outer() {
@@ -536,9 +536,9 @@ fn every_new_room_has_measured_approaches_and_a_unique_address() {
         }
     }
     assert!(destination(0, 0, 0).is_none());
-    assert!(total[0] >= 230_000 && total[1] >= 230_000 && total[2] > 0);
+    assert!(total[0] >= 230_000 && total[1] >= 230_000 && total[2] > 0 && total[3] > 0);
     assert!(homes.iter().all(|n| *n > 0) && homes[3] < total[0] / 2);
-    eprintln!("Beds, work and visitors {total:?}. Beds by setting {homes:?}. Rooms {rooms:?}");
+    eprintln!("Beds, work, visitors and pupils {total:?}. Beds by setting {homes:?}. Rooms {rooms:?}");
 }
 
 #[test]

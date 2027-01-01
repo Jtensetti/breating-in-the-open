@@ -21,11 +21,27 @@ The 64 original sites retain their addresses. Twelve new surface districts exten
 | Crofts | 1,453 | 7,334 |
 | **Total** | **52,670** | **263,395** |
 
-A household has a hearth, a table and three to six individual beds. The survey counts only the new furnished premises. A counting house, laundry, net loft, bakery, dairy, seed store or one of six other trades occupies each of the 31,971 working floors. The 255,768 work positions exclude 42,182 visitor positions. These are capacities. Population, ownership, daily schedules, user-operated tools and transactions still belong to later passes.
+A household has a hearth, a table and three to six individual beds. The survey counts only the new furnished premises. A counting house, laundry, net loft, bakery, dairy, seed store or one of six other trades occupied each of the 31,971 working floors at the time of the survey. Those counts are capacities.
+
+### Houses for the street
+
+About one hall in five now gives its ground floor to everybody nearby. Each has one large object opposite the door, so a traveller can tell what it is from the threshold: a slate, a range with two cauldrons, a wall of shields, a pipe organ or a wall of name boards.
+
+| Use | Floors | Who is there |
+|---|---:|---|
+| School | 350 | Two teachers and up to six pupils aged 6 to 14 |
+| Watch house | 357 | The watch, with barracks upstairs |
+| Common kitchen | 367 | Cooks, and soup across the counter |
+| Song house | 405 | Players and instrument makers |
+| Wake house | 377 | Those who keep the names of the dead |
+| Dormitory | 240 | Six lodgers a floor, over a school |
+| Barracks | 260 | Six beds a floor, over a watch house |
+
+One in twelve halls with more than two floors keeps a single trade on every floor and carries the sign Works. The outer towns now hold 266,395 beds, 249,668 work positions, 42,182 visitor positions and 2,100 school seats. Of 197,459 grown residents, 145,989 have a bench of their own, and 1,376 pupils have a seat. The [room test](../karna/src/varld/towns/architecture/tests.rs) counts them and the [households](../karna/src/varld/towns/architecture/households.rs) decide which hall is which. The older towns have none of these houses yet.
 
 Use [towns::atlas](../karna/src/varld/towns.rs) for streaming, or `outer()` for the new leases. The stable address is the building seed, floor and slot. The [station layout](../karna/src/varld/towns/architecture/households.rs) supplies both the actual piece of furniture and a place to stand beside it. From the centre of a floor, move along local Z first, then X. Resolve a saved key with `destination`. The client and host must be updated together. The original island and underground registers retain their ordinals.
 
-[The shift planner](../karna/src/varld/towns/errands.rs) operates on one district at a time. `commutes` finds the nearest job, which several neighbours may prefer. `pair_workplaces` reserves each station at most once in a proposed shift. The latter produced 232,500 distinct pairs, 123,155 within 100 m. Median distance was 93.7 m and the longest was just under 430 m. Distances include indoor approaches, stairs, entrances and surveyed route segments. This is a network calculation. Walking every commute with a simulated resident remains open.
+[The shift planner](../karna/src/varld/towns/errands.rs) operates on one district at a time. `commutes` finds the nearest job, which several neighbours may prefer. `pair_workplaces` reserves each station at most once in a proposed shift. The latter produces 230,691 distinct pairs, 123,926 within 100 m. Median distance is 91.8 m and the longest is just under 430 m. Distances include indoor approaches, stairs, entrances and surveyed route segments. This is a network calculation. Walking every commute with a simulated resident remains open.
 
 ## Repeating the survey
 

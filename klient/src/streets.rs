@@ -294,6 +294,7 @@ fn choices(
 fn address(b: &Building) -> Variant {
     let label = if b.seed >= 3_400_000_000 {
         match towns::room_use(b, 0) {
+            _ if towns::works(b) => "Works".to_owned(),
             towns::RoomUse::Home => match b.seed / 100_000_000 {
                 34 => "Courtyard house",
                 35 => "Farmhouse",
@@ -307,6 +308,10 @@ fn address(b: &Building) -> Variant {
             towns::RoomUse::WoolHouse => "Wool house".to_owned(),
             towns::RoomUse::SeedStore => "Seed store".to_owned(),
             towns::RoomUse::CiderPress => "Cider press".to_owned(),
+            towns::RoomUse::Kitchen => "Common kitchen".to_owned(),
+            towns::RoomUse::Watch => "Watch house".to_owned(),
+            towns::RoomUse::SongHouse => "Song house".to_owned(),
+            towns::RoomUse::WakeHouse => "Wake house".to_owned(),
             other => format!("{other:?}"),
         }
     } else {

@@ -43,6 +43,7 @@ func _ready() -> void:
 		"river": load("res://prov/river.gd").run.call_deferred(self)
 		"story": load("res://prov/story.gd").run.call_deferred(self)
 		"trade": load("res://prov/trade.gd").run.call_deferred(self)
+		"rooms": load("res://prov/rooms.gd").run.call_deferred(self)
 		"visit": load("res://prov/visit.gd").run.call_deferred(self)
 		"nature": load("res://prov/nature.gd").run.call_deferred(self)
 		"titta": titta.call_deferred()
@@ -224,7 +225,7 @@ func resident() -> void:
 	for i in 3:
 		tryck("anvand", true); await vanta(0.15); tryck("anvand", false); await vanta(0.4)
 		print("GREETED ", who.id, " ", spel.hud.pratare)
-		if not spel.hud.pratare.is_empty(): said[spel.hud.pratare[1]] = true
+		if spel.hud.pratare[2] > 0.0: said[spel.hud.pratare[1]] = true
 		elif spel.menyer.skarm == "counter": said[spel.menyer._keeper.line] = true
 		spel.menyer.stang_allt()
 		if i == 0: await bild("greeting")

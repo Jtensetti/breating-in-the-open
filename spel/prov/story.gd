@@ -110,7 +110,7 @@ static func errands(pilot: Node, i: int, home: Vector3, elder: Vector3) -> void:
 		p.spel.menyer.stang_allt()
 	if i != 0: return
 	# The Bellfoundry pays in the next people's reed, so Nella's errand can be run.
-	var trust: float = p.spel.varldmer.par[0]
+	var trust := _trust()
 	await _meet(0)
 	await _open(70)
 	await p._val(Text.t("ar_ta"))
@@ -121,7 +121,13 @@ static func errands(pilot: Node, i: int, home: Vector3, elder: Vector3) -> void:
 	await p.ga_till(elder, "home", 4.0)
 	await _pay(0, 70, false)
 	await p.vanta(0.5)
-	p.krav("the two homes trust each other a little more", p.spel.varldmer.par[0] > trust + 0.3)
+	p.krav("the two homes trust each other a little more", _trust() > trust + 0.5)
+
+## Read from the save. Players are only shown whole steps of trust.
+static func _trust() -> float:
+	var out := []
+	OS.execute("sqlite3", [ProjectSettings.globalize_path("user://min.varld"), "SELECT json_extract(data,'$.par[0]') FROM kv WHERE nyckel='samhalle'"], out)
+	return float(out[0])
 
 static func _job(nr: int) -> Dictionary: return p._jobb(nr)
 static func _glass() -> int:

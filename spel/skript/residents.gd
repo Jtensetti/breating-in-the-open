@@ -97,6 +97,10 @@ func _forget() -> void:
 var _heard := {}
 func greet(who: Dictionary, hud: Node) -> String:
 	if who.is_empty(): return ""
+	if who.trade == "school" and who.age < 15:
+		who.trade = "pupil"
+		if who.doing == "work": who.doing = "learn"
+		if who.plan == "work": who.plan = "learn"
 	var n: int = _heard.get(who.id, 0)
 	_heard[who.id] = n + 1
 	var line := ""

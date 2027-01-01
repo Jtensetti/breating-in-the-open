@@ -48,6 +48,13 @@ fn things(h: &Building, floor: u8) -> &'static [Thing] {
     }
     match room_use(h, floor) {
         RoomUse::Home => home,
+        RoomUse::Dormitory => &[Pegs, Cloth, Picture],
+        RoomUse::Barracks => &[Pegs, Tools, Cloth],
+        RoomUse::School => &[Picture, Shelf, Pegs],
+        RoomUse::Watch => &[Tools, Banner, Pegs],
+        RoomUse::Kitchen => &[Herbs, Shelf, Herbs],
+        RoomUse::SongHouse => &[Banner, Cloth, Picture],
+        RoomUse::WakeHouse => &[Banner, Banner, Shelf],
         RoomUse::Smithy | RoomUse::Cooperage | RoomUse::NetLoft => &[Tools, Tools, Pegs, Shelf],
         RoomUse::Laundry | RoomUse::WoolHouse => &[Cloth, Cloth, Pegs, Shelf],
         RoomUse::Archive | RoomUse::CountingHouse => &[Picture, Shelf, Picture],

@@ -262,7 +262,136 @@ fn maker(b: &mut B, job: RoomUse, p: &Pigment) {
                 );
             }
         }
-        Home => unreachable!(),
+        // An open book, a lantern, a bowl, three pipes and a flame.
+        School => {
+            for s in [-1., 1.] {
+                let (spine, edge) = (at - Y * 0.42, at + vec3(s * 0.68, -0.2, 0.));
+                b.fyr(spine, edge, edge + Y * 0.94, spine + Y * 0.94);
+            }
+            line(b.f(p.beam), at - Y * 0.46, at + Y * 0.56, 0.05);
+        }
+        Watch => {
+            plate(b, at - Y * 0.1, 0.34, 0.46);
+            plate(b, at + Y * 0.53, 0.48, 0.1);
+            plate(b, at - Y * 0.68, 0.48, 0.1);
+            line(b, at + Y * 0.62, at + Y * 1.04, 0.06);
+            plate(b.f(p.dye), at - Y * 0.1 + Z * 0.036, 0.17, 0.3);
+        }
+        Kitchen => {
+            b.fyr(
+                at - vec3(0.34, 0.72, 0.),
+                at + vec3(0.34, -0.72, 0.),
+                at + vec3(0.72, -0.02, 0.),
+                at + vec3(-0.72, -0.02, 0.),
+            );
+            for n in [-0.36, 0., 0.36] {
+                let v = at + vec3(n, 0.18, 0.);
+                line(b, v, v + vec3(0.13, 0.3, 0.), 0.07);
+                line(b, v + vec3(0.13, 0.3, 0.), v + Y * 0.6, 0.07);
+            }
+        }
+        SongHouse => {
+            for (n, tall) in [(-0.46, 0.92), (0., 0.62), (0.46, 0.34)] {
+                line(b, at + vec3(n, -0.74, 0.), at + vec3(n, tall, 0.), 0.17);
+            }
+            plate(b, at - Y * 0.3, 0.72, 0.08);
+        }
+        WakeHouse => {
+            b.tri(at + Y * 0.95, at - vec3(0.44, 0.12, 0.), at + vec3(0.44, -0.12, 0.));
+            b.tri(at - Y * 0.52, at + vec3(0.44, -0.12, 0.), at - vec3(0.44, 0.12, 0.));
+            plate(b, at - Y * 0.74, 0.66, 0.09);
+        }
+        Home | Dormitory | Barracks => unreachable!(),
+    }
+}
+
+// One thing in each house for the street, large enough to know it by from the door.
+fn landmark(b: &mut B, work: RoomUse, p: &Pigment, d: Vec3) {
+    let face = Z * (d.z + 0.02);
+    match work {
+        RoomUse::School => {
+            slab(b.f(p.beam), Vec3::ZERO, d);
+            plate(b.f(0x24443f), face + Y * 0.12, d.x - 0.11, d.y - 0.25);
+            // Sums in chalk. The last one has been rubbed out twice.
+            for (row, marks) in [(0.62, 5), (0.24, 7), (-0.14, 4)] {
+                for k in 0..marks {
+                    let at = face + vec3(-1. + k as f32 * 0.27, row + 0.12, 0.02);
+                    let lean = if (k * 3 + marks) % 4 == 0 { 0.1 } else { 0.02 };
+                    line(b.f(LINEN), at - Y * 0.1, at + vec3(lean, 0.1, 0.), 0.028);
+                }
+            }
+            plate(b.f(0x3b5a53), face + vec3(0.52, -0.12, 0.018), 0.34, 0.13);
+            b.f(p.trim).lada(Z * (d.z + 0.07) - Y * (d.y - 0.1), d.x - 0.11, 0.03, 0.07);
+        }
+        RoomUse::SongHouse => {
+            b.f(p.board).lada(-Y * (d.y * 0.62), d.x, d.y * 0.38, d.z);
+            for k in -5..=5i32 {
+                let tall = 0.72 + 0.11 * (k.abs() as f32);
+                let at = vec3(k as f32 * 0.22, -0.28, 0.05);
+                b.f(p.trim).mask(BRONS).tapp(at, (0.085, 0.085), (0.1, 0.1), tall);
+                plate(b.f(IRON), at + Z * 0.1 + Y * 0.2, 0.05, 0.035);
+            }
+            for k in -7..=7 {
+                let at = face + vec3(k as f32 * 0.13, -d.y * 0.42, 0.06);
+                plate(b.f(if k % 2 == 0 { LINEN } else { IRON }), at, 0.055, 0.07);
+            }
+        }
+        RoomUse::WakeHouse => {
+            slab(b.f(p.beam), Vec3::ZERO, d);
+            // Name boards, some of them still blank.
+            for row in 0..4 {
+                for k in -2..=2i32 {
+                    let at = face + vec3(k as f32 * 0.5, 0.7 - row as f32 * 0.37, 0.015);
+                    plate(b.f(p.board), at, 0.22, 0.14);
+                    if (row * 5 + k + 2) % 7 != 6 {
+                        for j in [-0.045, 0.035] {
+                            plate(b.f(p.trim).mask(BRONS), at + vec3(j * 0.6, j, 0.012), 0.15, 0.014);
+                        }
+                    }
+                }
+            }
+            for s in [-1., 1.] {
+                let at = Z * (d.z + 0.12) + vec3(s * (d.x - 0.14), -d.y, 0.);
+                b.f(IRON).tapp(at, (0.1, 0.1), (0.05, 0.05), 0.92);
+                b.f(LINEN).tapp(at + Y * 0.92, (0.045, 0.045), (0.04, 0.04), 0.2);
+                b.f(0xffc35c).tapp(at + Y * 1.12, (0.035, 0.035), (0.004, 0.004), 0.12);
+            }
+        }
+        RoomUse::Watch => {
+            slab(b.f(p.board), Vec3::ZERO, d);
+            for (k, dye) in [(-0.84, p.dye), (0., p.trim), (0.84, p.dye)] {
+                let at = face + vec3(k, 0.24, 0.05);
+                plate(b.f(IRON), at, 0.36, 0.5);
+                plate(b.f(dye), at + Z * 0.02, 0.3, 0.44);
+                plate(b.f(p.trim).mask(BRONS), at + Z * 0.05, 0.1, 0.1);
+            }
+            // Lamps for the night round hang under the shields.
+            for k in [-1.05, -0.42, 0.42, 1.05] {
+                let at = face + vec3(k, -0.78, 0.08);
+                b.f(IRON).lada(at, 0.09, 0.14, 0.07);
+                plate(b.f(0xffd682), at + Z * 0.08, 0.06, 0.09);
+            }
+        }
+        _ => {
+            // A cauldron for the whole street on a low brick range.
+            b.f(p.stone).lada(-Y * (d.y * 0.66), d.x, d.y * 0.34, d.z);
+            b.f(p.stone).lada(vec3(0., d.y * 0.2, -d.z * 0.7), d.x, d.y * 0.8, d.z * 0.3);
+            for k in [-0.72, 0.72] {
+                let at = vec3(k, -d.y * 0.32, 0.03);
+                b.f(IRON).tapp(at, (0.34, 0.2), (0.46, 0.24), 0.52);
+                let top = at + Y * 0.522;
+                b.f(if k < 0. { 0xb5632f } else { 0xc9a24a }).lada(top, 0.4, 0.006, 0.2);
+                for j in -2..=2 {
+                    let foot = face + vec3(k + j as f32 * 0.12, -d.y * 0.86, 0.02);
+                    line(b.f(0xd9722f), foot, foot + vec3(0.03, 0.2, 0.), 0.06);
+                }
+            }
+            line(b.f(p.beam), vec3(-1.2, 0.72, 0.14), vec3(1.2, 0.72, 0.14), 0.06);
+            for k in [-1., -0.3, 0.1, 0.4, 1.05] {
+                line(b.f(IRON), vec3(k, 0.7, 0.14), vec3(k, 0.42, 0.14), 0.035);
+                plate(b.f(IRON), vec3(k, 0.38, 0.16), 0.07, 0.07);
+            }
+        }
     }
 }
 
@@ -401,6 +530,7 @@ fn fixture(b: &mut B, h: &Building, p: &Pigment, part: Part) {
             let (a, v, m) = (X * (d.x - 0.086), Z * (d.z - 0.073), top + Y * 0.023);
             b.f(fill).fyr(m - a + v, m + a + v, m + a - v, m - a - v);
         }
+        Shelf if work.serves() && d.x > 1. => landmark(b, work, p, d),
         Crate | Shelf => {
             slab(b.f(p.board), Vec3::ZERO, d);
             if part.tag == Shelf {

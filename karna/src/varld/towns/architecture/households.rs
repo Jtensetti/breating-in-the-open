@@ -9,6 +9,8 @@ pub enum StationKind {
     Work,
     /// The visitor's position on the public side of a counter.
     Service,
+    /// A pupil's place in a school.
+    Seat,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
@@ -26,6 +28,32 @@ pub enum RoomUse {
     SeedStore,
     CiderPress,
     WoolHouse,
+    School,
+    Watch,
+    Kitchen,
+    SongHouse,
+    /// Where a street reads out the names of its dead.
+    WakeHouse,
+    Dormitory,
+    Barracks,
+}
+impl RoomUse {
+    /// Somebody has a bed here, whether or not they are family.
+    pub fn sleeps(self) -> bool {
+        matches!(self, RoomUse::Home | RoomUse::Dormitory | RoomUse::Barracks)
+    }
+    /// A house for the whole street.
+    pub fn serves(self) -> bool {
+        use RoomUse::*;
+        matches!(self, School | Watch | Kitchen | SongHouse | WakeHouse)
+    }
+}
+/// A tall hall with one trade on every floor.
+pub fn works(b: &Building) -> bool {
+    b.kind == Use::Hall && b.floors > 2 && matches!(calling(b), 5 | 6)
+}
+fn calling(b: &Building) -> u32 {
+    (b.seed.wrapping_mul(0x9e37_79b9) >> 11) % 24
 }
 
 /// Address by (building seed, floor, slot). Both positions are local.
@@ -70,6 +98,24 @@ pub fn room_use(b: &Building, floor: u8) -> RoomUse {
     if b.kind == Use::House || b.kind == Use::Shop && floor > 0 {
         return Home;
     }
+    if b.kind == Use::Hall {
+        // A few halls serve the street before they serve a trade.
+        let (ground, above) = match calling(b) {
+            0 => (School, Some(Dormitory)),
+            1 => (Watch, Some(Barracks)),
+            2 => (Kitchen, None),
+            3 => (SongHouse, None),
+            4 => (WakeHouse, None),
+            _ => (Home, None),
+        };
+        if floor == 0 && ground != Home {
+            return ground;
+        }
+        if let Some(above) = above.filter(|_| floor == 1) {
+            return above;
+        }
+    }
+    let floor = if works(b) { 0 } else { floor };
     // A ground-floor trade tends to reflect the local harvest. The upper
     // rooms of a hall handle drying, packing, accounts and records.
     let index = b.seed.wrapping_mul(0x9e37_79b9).rotate_left(7);
@@ -138,9 +184,10 @@ pub(super) fn layout(
     // storey cottage both sleeping bays face the garden behind the hearth.
     let cottage = b.floors == 1;
     let edge = if cottage { x } else { x - width(b) - 0.10 };
-    if room == RoomUse::Home {
+    if room.sleeps() {
         let salt = b.seed.wrapping_mul(0x85eb_ca6b) ^ (floor as u32).wrapping_mul(0xc2b2_ae35);
         let count = [3u8, 4, 4, 5, 5, 5, 6, 6, 6, 6][(salt.rotate_left(13) % 10) as usize];
+        let count = if room == RoomUse::Home { count } else { 6 };
         let first = (count + (salt & 1) as u8) / 2;
         for (start, beds, sign, end) in [
             (0, first, s, -1.),
@@ -216,7 +263,12 @@ pub(super) fn layout(
     // Work in sequence from the receiving end towards the public counter.
     // The pair of stations across the aisle take the clean or finished goods.
     let tags = match room {
-        RoomUse::Home => unreachable!(),
+        RoomUse::Home | RoomUse::Dormitory | RoomUse::Barracks => unreachable!(),
+        RoomUse::School => [Shelf, Bench, Bench, Bench, Table, Bench],
+        RoomUse::Watch => [Crate, Shelf, Bench, Anvil, Table, Bench],
+        RoomUse::Kitchen => [Crate, Hearth, Hearth, Trough, Table, Table],
+        RoomUse::SongHouse => [Bench, Bench, Bench, Shelf, Bench, Bench],
+        RoomUse::WakeHouse => [Shelf, Shelf, Bench, Shelf, Table, Bench],
         RoomUse::Bakery => [Crate, Table, Bench, Hearth, Table, Bench],
         RoomUse::Laundry => [Trough, Trough, Bench, Table, Bench, Crate],
         RoomUse::Smithy => [Forge, Anvil, Trough, Bench, Anvil, Bench],
@@ -230,6 +282,7 @@ pub(super) fn layout(
         RoomUse::CiderPress => [Crate, Trough, Trough, Bench, Crate, Table],
         RoomUse::WoolHouse => [Trough, Bench, Bench, Crate, Trough, Bench],
     };
+    let bench = if room == RoomUse::School { StationKind::Seat } else { Work };
     for (i, tag) in tags.into_iter().enumerate() {
         let (sign, bound, v) = if i < 4 {
             (s, x, z * (-0.80 + 0.30 * i as f32))
@@ -253,7 +306,7 @@ pub(super) fn layout(
             let front = -z + 1.66;
             let v = front - half.z;
             let fixture = place(tag, at, v, half, 0., 0.);
-            reserve(i as u8, Work, at, front + 0.53, fixture);
+            reserve(i as u8, bench, at, front + 0.53, fixture);
             if i == 1 && room == RoomUse::CiderPress {
                 // A screw descends between the two uprights. Keep the
                 // press board raised above the collecting trough.
@@ -268,7 +321,11 @@ pub(super) fn layout(
         }
         let u = sign * (bound - half.z - 0.17);
         let fixture = place(tag, u, v, half, -sign * FRAC_PI_2, 0.);
-        reserve(i as u8, Work, u - sign * (half.z + 0.53), v, fixture);
+        reserve(i as u8, bench, u - sign * (half.z + 0.53), v, fixture);
+    }
+    if room.serves() {
+        // What the house is for stands where everybody sees it from the door.
+        place(Shelf, 0., -z + 0.34, vec3(1.25, 1.02, 0.22), 0., 0.);
     }
     let u = s * (x * 0.59);
     let v = z - 2.04;
@@ -352,13 +409,17 @@ pub(crate) fn check_stations(b: &Building) {
                 .filter(|s| s.floor == floor && s.kind == kind)
                 .count()
         };
-        let domestic = b.kind == Use::House || b.kind == Use::Shop && floor > 0;
+        let room = room_use(b, floor);
+        let domestic = room.sleeps();
+        assert!(domestic || b.kind != Use::House && (floor == 0 || b.kind == Use::Hall));
         if domestic {
             assert!((3..=6).contains(&count(StationKind::Bed)));
         } else {
             assert_eq!(count(StationKind::Bed), 0);
         }
-        assert_eq!(count(StationKind::Work), if domestic { 0 } else { 8 });
+        let seats = if room == RoomUse::School { 6 } else { 0 };
+        assert_eq!(count(StationKind::Seat), seats);
+        assert_eq!(count(StationKind::Work), if domestic { 0 } else { 8 - seats });
         assert_eq!(
             count(StationKind::Service),
             if !domestic && floor == 0 { 2 } else { 0 }
@@ -402,5 +463,5 @@ fn leases_have_distinct_approaches_at_both_ends_of_the_size_range() {
             }
         }
     }
-    assert_eq!(rooms.len(), 13);
+    assert_eq!(rooms.len(), 20);
 }

@@ -60,13 +60,13 @@ static func _open() -> String:
 	return p.spel.menyer._keeper.who.name
 
 ## Beside the bench, facing whoever works there.
-static func _at(bench: Vector3, facing: Vector2, sql := "") -> void:
+static func _at(bench: Vector3, facing: Vector2, sql := "", clock := CLOCK) -> void:
 	p.spel.menyer.stang_allt()
 	p.spel.lamna_varlden()
 	await p.vanta(1.5)
 	var at := bench - Vector3(facing.x, 0, facing.y) * 1.3 + Vector3.UP * 0.2
 	var out := []
-	sql += "UPDATE kar SET data=json_set(data,'$.pos',json('[%f,%f,%f]')); UPDATE kv SET data='%f' WHERE nyckel='tid';" % [at.x, at.y, at.z, CLOCK]
+	sql += "UPDATE kar SET data=json_set(data,'$.pos',json('[%f,%f,%f]')); UPDATE kv SET data='%f' WHERE nyckel='tid';" % [at.x, at.y, at.z, clock]
 	if OS.execute("sqlite3", [ProjectSettings.globalize_path("user://min.varld"), sql], out, true) != 0: await p.fel("could not edit the save: %s" % str(out))
 	await p.borja("Trader")
 	await p.vanta(1.5)

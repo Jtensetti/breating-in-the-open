@@ -462,7 +462,7 @@ func _knappar(s: Vector2) -> int:
 				var who: Dictionary = varld.greet()
 				var line := residents.greet(who, hud)
 				if who.get("bench", []).size() == 2:
-					hud.pratare.clear() # The panel carries the same words.
+					hud.pratare[2] = 0.0 # The panel carries the same words.
 					menyer.ask_counter(who, line)
 		elif handling in ["ga_in", "valj_folk"]:
 			if Input.is_action_just_pressed("anvand"):

@@ -8,7 +8,7 @@ use super::*;
 use crate::brus::Slump;
 use crate::kropp::ground::rain;
 use std::cmp::Reverse;
-use std::collections::{BinaryHeap, HashMap};
+use std::collections::{BinaryHeap, HashMap, HashSet};
 use std::sync::OnceLock;
 
 /// Seconds of the shared clock in a day, and in one of its hours.
@@ -139,7 +139,7 @@ const BACK: [&str; 32] = [
 
 fn beds(b: &Building, floor: u8) -> usize {
     let mut n = 0;
-    if room_use(b, floor) == RoomUse::Home {
+    if room_use(b, floor).sleeps() {
         stations(b, |s| n += usize::from(s.floor == floor && s.kind == StationKind::Bed));
     }
     n
@@ -158,7 +158,8 @@ pub fn household(town: &Town, b: &Building, floor: u8) -> Vec<Person> {
     let faction = |r: &mut Slump| if r.f() < 0.72 { near } else { r.n(4) as u8 };
     let kinship = faction(&mut r);
     let head_age = 22 + r.n(42) as u8;
-    let couple = r.f() < 0.78;
+    let family_floor = room_use(b, floor) == RoomUse::Home;
+    let couple = r.f() < 0.78 && family_floor;
     let mut races = [RACES[r.n(8)]; 2];
     if couple && r.f() < 0.15 {
         races[1] = RACES[r.n(8)];
@@ -170,6 +171,7 @@ pub fn household(town: &Town, b: &Building, floor: u8) -> Vec<Person> {
         .map(|slot| {
             let roll = r.f();
             let kin = match slot {
+                _ if !family_floor => Kin::Lodger,
                 0 => Kin::Head,
                 1 if couple => Kin::Partner,
                 _ if roll < 0.62 && head_age < 58 => Kin::Child,
@@ -339,12 +341,12 @@ impl Life {
     pub fn toil(&self) -> f32 {
         use RoomUse::*;
         match self.work.map(|w| w.1) {
-            Some(CountingHouse | Archive) => 0.1,
-            Some(Market) => 0.3,
-            Some(Bakery | Dairy | SeedStore | WoolHouse) => 0.5,
+            Some(CountingHouse | Archive | School | SongHouse | WakeHouse) => 0.1,
+            Some(Market | Watch) => 0.3,
+            Some(Bakery | Dairy | SeedStore | WoolHouse | Kitchen) => 0.5,
             Some(Laundry | CiderPress | NetLoft) => 0.7,
             Some(Smithy | Cooperage) => 0.9,
-            Some(Home) | None => 0.45,
+            Some(Home | Dormitory | Barracks) | None => 0.45,
         }
     }
     /// Second of the day at which this person gets up.
@@ -355,10 +357,11 @@ impl Life {
         let usual = r.mellan(5., 7.2) + custom;
         let odd = r.f();
         let hour = match self.work {
+            Some((_, RoomUse::School)) => usual,
             // Lamps, ovens and ledgers need hands while the street sleeps.
             Some(_) if odd < 0.09 => r.mellan(15., 18.),
             Some(_) if odd < 0.20 => r.mellan(9., 12.),
-            Some((_, RoomUse::Bakery | RoomUse::Dairy)) => usual - 2.,
+            Some((_, RoomUse::Bakery | RoomUse::Dairy | RoomUse::Kitchen)) => usual - 2.,
             Some(_) => usual,
             None => usual + r.mellan(0.5, 2.),
         };
@@ -515,7 +518,7 @@ impl Life {
     }
     /// The bench they stand at just now, for whoever wants to trade.
     pub fn bench(&self, now: &Now) -> Option<Address> {
-        self.work.filter(|_| now.indoors && matches!(now.doing, Doing::Work | Doing::Talk)).map(|w| w.0)
+        self.work.filter(|w| !super::trade::deals(w.1).is_empty() && now.indoors && matches!(now.doing, Doing::Work | Doing::Talk)).map(|w| w.0)
     }
     pub fn home(&self) -> &'static Building {
         self.home
@@ -543,14 +546,23 @@ impl District {
                 first[b] = net.points.len() + i;
             }
         }
-        let mut works = HashMap::new();
+        let (mut works, mut pupils) = (HashMap::new(), HashSet::new());
         for (b, floor) in net.floors.iter().map(|&(b, f)| (&town.buildings[b], f)) {
             for p in household(town, b, floor) {
                 works.insert(p.home, p.works());
+                if (6..15).contains(&p.age) {
+                    pupils.insert(p.home);
+                }
             }
         }
-        let grown = net.beds.iter().filter(|s| works[&s.1]).copied().collect();
+        let (grown, small): (Vec<_>, _) = std::mem::take(&mut net.beds).into_iter().partition(|s| works[&s.1]);
         let mut work = HashMap::new();
+        let small = small.into_iter().filter(|s| pupils.contains(&s.1)).collect();
+        assign(&net.graph, small, std::mem::take(&mut net.seats), |home, seat| {
+            if let Some((seat, _)) = seat.filter(|s| s.1 < LONGEST * 0.94) {
+                work.insert(home, seat);
+            }
+        });
         assign(&net.graph, grown, std::mem::take(&mut net.jobs), |home, job| {
             // The slowest walker covers 0.94 metres in a second.
             if let Some((job, _)) = job.filter(|j| j.1 < LONGEST * 0.94) {
@@ -784,7 +796,7 @@ pub fn find(id: u64) -> Option<Life> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::collections::{BTreeMap, HashSet};
+    use std::collections::BTreeMap;
 
     fn everyone(mut f: impl FnMut(&'static Town, Person)) {
         for town in outer() {
@@ -827,14 +839,17 @@ mod tests {
     /// A trade is one bench for one person, in the district where they live.
     #[test]
     fn every_trade_has_its_own_bench() {
-        let (mut benches, mut hands, mut grown) = (0, 0, 0);
+        let (mut benches, mut hands, mut grown, mut pupils) = (0, 0, 0, 0);
         for i in 0..outer().len() {
             let d = district(i);
-            let mut free = HashSet::new();
+            let (mut free, mut seats) = (HashSet::new(), HashSet::new());
             for b in &d.town.buildings {
                 stations(b, |s| {
                     if s.kind == StationKind::Work {
                         assert!(free.insert((b.seed, s.floor, s.slot)));
+                    }
+                    if s.kind == StationKind::Seat {
+                        seats.insert((b.seed, s.floor, s.slot));
                     }
                 });
                 for floor in 0..b.floors {
@@ -842,17 +857,22 @@ mod tests {
                 }
             }
             benches += free.len();
-            hands += d.work.len();
             for (home, job) in &d.work {
-                assert!(free.remove(&(job.seed, job.floor, job.slot)), "{home:?} shares or lacks a bench at {job:?}");
                 let p = find_household(*home).into_iter().find(|p| p.home == *home).unwrap();
-                assert!(p.works(), "{p:?}");
+                if !p.works() {
+                    assert!((6..15).contains(&p.age) && seats.remove(&(job.seed, job.floor, job.slot)), "{p:?} at {job:?}");
+                    pupils += 1;
+                    continue;
+                }
+                hands += 1;
+                assert!(free.remove(&(job.seed, job.floor, job.slot)), "{home:?} shares or lacks a bench at {job:?}");
             }
         }
         assert!(hands <= grown && hands <= benches);
         // Most who could work have somewhere to go.
         assert!(hands * 10 > grown * 6, "{hands} of {grown} at {benches} benches");
-        eprintln!("{hands} of {grown} grown residents hold one of {benches} benches");
+        assert!(pupils > 1000, "{pupils}");
+        eprintln!("{hands} of {grown} grown residents hold one of {benches} benches, {pupils} pupils have a seat");
     }
 
     /// Follow people for a whole day and across midnight. They may only walk.
@@ -862,7 +882,7 @@ mod tests {
         let (mut kinds, mut trades, mut off, mut laden) = (HashSet::new(), HashSet::new(), 0, 0);
         let streets = (0..outer().len()).flat_map(|i| {
             let homes = &district(i).town.buildings;
-            homes.iter().step_by(homes.len() / 24).map(move |b| (district(i), b))
+            homes.iter().step_by(homes.len() / 30).map(move |b| (district(i), b))
         });
         for (d, b) in streets {
             for mut life in d.family(b, b.floors - 1) {
@@ -909,7 +929,7 @@ mod tests {
         assert_eq!(kinds.len(), 8 + 4 + 3);
         assert!(days.len() > 150, "{} different days", days.len());
         assert_eq!(seen.len(), 10, "{seen:?}");
-        assert_eq!(trades.len(), 12, "{trades:?}");
+        assert_eq!(trades.len(), 17, "{trades:?}");
         assert!(laden > 50, "{laden} baskets carried home");
         eprintln!("{} trades worked at the bench, {off} on a free day", trades.len());
         eprintln!("{} different days, up to {farthest:.0} m from the first spot", days.len());

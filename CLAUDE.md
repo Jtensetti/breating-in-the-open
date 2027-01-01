@@ -34,7 +34,7 @@ Read the [stage plan](docs/ETAPPER.md) for priorities and [STAGE2](docs/STAGE2.m
 - Let home stories call on skills such as cooking, climbing, gliding, reading the wind and using tools. Give players something to notice and work out. Avoid spelling out the answer in the opening line or journal title. A failed guess needs a readable consequence and a way to continue.
 - Allow different solutions where the world supports them. Recognise relevant actions done before the conversation. Give bearings only on request.
 - The server decides what happened and what is owed. Preserve existing job numbers and saved journals. Never let a repeated hand-in pay twice.
-- The current catalogue in `karna/src/uppdrag.rs` holds 31 short requests. The hand-in at each lights a shared lantern. Three live at distant forks in the High Drift. Check the physical proof in the simulation and the visible change in the client. Longer branching stories are still ahead.
+- The catalogue in `karna/src/uppdrag.rs` holds the short requests. Most light a shared lantern when handed in. Three live at distant forks in the High Drift. Chapters, the long story with its choice, and requests tied to weather or night are in `karna/src/uppdrag/story.rs`. Check the physical proof in the simulation and the visible change in the client.
 
 ## Stage 1.5 · read before the next gameplay change
 

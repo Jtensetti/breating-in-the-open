@@ -116,6 +116,7 @@ pub(super) struct Network {
     pub beds: Vec<Source>,
     pub jobs: Vec<Source>,
     pub visits: Vec<Source>,
+    pub seats: Vec<Source>,
     /// Doors of shops, inns and halls in the older place the district grew around.
     pub old: Vec<Source>,
 }
@@ -155,6 +156,7 @@ pub(super) fn survey(town: &Town) -> Result<Network, u32> {
     let mut beds = vec![];
     let mut jobs = vec![];
     let mut visits = vec![];
+    let mut seats = vec![];
     let mut floors = vec![];
     for (index, b) in town.buildings.iter().enumerate() {
         floors.extend((0..b.floors).map(|f| (index, f)));
@@ -179,10 +181,11 @@ pub(super) fn survey(town: &Town) -> Result<Network, u32> {
                 StationKind::Bed => beds.push(at),
                 StationKind::Work => jobs.push(at),
                 StationKind::Service => visits.push(at),
+                StationKind::Seat => seats.push(at),
             }
         });
     }
-    Ok(Network { graph, points: marks.points, floors, beds, jobs, visits, old })
+    Ok(Network { graph, points: marks.points, floors, beds, jobs, visits, seats, old })
 }
 
 /// Give one group from outer(). Err(seed) identifies the first entrance
@@ -392,7 +395,7 @@ fn a_shift_has_individual_beds_and_benches() {
                 match s.kind {
                     StationKind::Bed => assert!(homes.insert(address)),
                     StationKind::Work => assert!(available.insert(address)),
-                    StationKind::Service => {}
+                    StationKind::Service | StationKind::Seat => {}
                 }
             });
         }

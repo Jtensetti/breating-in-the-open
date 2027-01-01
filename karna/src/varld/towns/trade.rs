@@ -36,7 +36,8 @@ fn bench(room: RoomUse) -> &'static [(usize, f32)] {
         NetLoft => &[(REED, -4.)],
         Laundry => &[(TIMBER, -1.)],
         WoolHouse | CountingHouse | Archive => &[(REED, -1.)],
-        Market | Home => &[],
+        Kitchen => &[(BERRY, -6.), (TIMBER, -1.), (SOUP, 4.)],
+        Market | Home | Dormitory | Barracks | School | Watch | SongHouse | WakeHouse => &[],
     }
 }
 /// What the land around a town yields beside its benches.
@@ -97,10 +98,10 @@ fn count(t: &Town) -> Book {
         stations(b, |s| match s.kind {
             StationKind::Bed => book.people += 1,
             StationKind::Work => for &(g, n) in bench(s.room) { if n > 0. { book.made[g] += n } else { book.used[g] -= n } },
-            StationKind::Service => {}
+            StationKind::Service | StationKind::Seat => {}
         });
         // A hearth on every floor somebody lives on, and the roof over it.
-        let homes = (0..b.floors).filter(|&f| room_use(b, f) == RoomUse::Home).count() as f32;
+        let homes = (0..b.floors).filter(|&f| room_use(b, f).sleeps()).count() as f32;
         for (g, n) in [(TIMBER, 0.3 * homes), (STONE, 0.1), (GLASS, 0.05), (THUNDER, 0.03)] { book.used[g] += n; }
     }
     book.used[SOUP] += 0.4 * book.people as f32;
