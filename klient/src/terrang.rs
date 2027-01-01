@@ -61,7 +61,7 @@ fn jordfarg(under: bool, m: Mark, x: f32, z: f32) -> [f32; 4] {
         let (a, b, t) = (rgb(0x4a3a3e), rgb(0x76574c), brus(x * 0.03, z * 0.03));
         return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t), 0.];
     }
-    // Silt and moss on the banks of the mere at Brindlewick.
+    // Silt and moss on the banks of the mere at Brindlewick and the harbour of Leth.
     if !under && matches!(m, Mark::Sten | Mark::Grus | Mark::Sand | Mark::Lera) && villages::sheltered(p) {
         let (a, b, t) = (rgb(0x6f6a3e), rgb(0x8f8a52), brus(x * 0.2, z * 0.2));
         return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t), 0.];
@@ -312,7 +312,7 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
             }
             // Worn earth on roads and market squares
             let v = vagar[j * k + i] + (brus(x * 0.3, z * 0.3) - 0.5) * 2.2;
-            let torg = (villages::off_street(p) * 2.5).min(p.distance(LA) - 34.0) + (brus(x * 0.2, z * 0.2) - 0.5) * 8.0;
+            let torg = villages::off_street(p) * 2.5 + (brus(x * 0.2, z * 0.2) - 0.5) * 8.0;
             if y > 0.4 && !matches!(m, Mark::Lava | Mark::Vatten) {
                 let road = mjuk(3.6, 1.6, v);
                 if road > 0. {
@@ -422,7 +422,7 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
                 // Only test individual blades in cells close enough to touch a road.
                 let track = if !under && vagar[cj*k+ci] < 9. { vag_avst(vec2(x, z)) } else { 9. };
                 // Tufts creep in over the shoulder of a road, thinner toward the ruts.
-                if !under && (track < 2.1 + 1.6 * s(7) || villages::off_street(vec2(x, z)) < 0.9 || LA.distance(vec2(x, z)) < 36.0) { continue; }
+                if !under && (track < 2.1 + 1.6 * s(7) || villages::off_street(vec2(x, z)) < 0.9) { continue; }
                 if harbour && expanse::landings::fixtures().iter().any(|s| s.solid.avst(x,z).0 < 0.25) { continue; }
                 if gallery.is_some_and(|track| track.wear(vec2(x, z)) > 0.12)
                     || apron.is_some_and(|a| a.wear(vec2(x,z)) > 0.12)

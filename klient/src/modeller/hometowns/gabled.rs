@@ -1,6 +1,6 @@
 //! Houses with corners: Brindlewick in plaster and mossed tile against plate
-//! E1, Crow's Rest in tarred logs under snow against F1, and Reedle in pale
-//! sandstone against G1 and G2. Measures are metres, the door faces +Z, and
+//! E1, Crow's Rest in tarred logs under snow against F1, Reedle in pale
+//! sandstone against G1 and G2, and Leth in limewash under red tile against J1. Measures are metres, the door faces +Z, and
 //! the outline comes from `villages::form`.
 use super::kettle::{arch, casement, door, flames, panel, pick, window};
 use crate::bygg::{B, GLOD, HEARTH_PANE, M4, ROOF, rgb};
@@ -12,21 +12,24 @@ use std::f32::consts::{FRAC_PI_2, PI, TAU};
 
 const CROW: usize = 2;
 const REEDLE: usize = 3;
+const LETH: usize = villages::TRADE;
 /// Dressed stone of each village, warm where the sun comes from.
-pub(crate) const STONE: [[u32; 6]; 4] = [
+pub(crate) const STONE: [[u32; 6]; 5] = [
     [0x75675a, 0x83725f, 0x66584f, 0x594b45, 0x8b7661, 0x6f5d52],
     [0xb3a684, 0xa39a7c, 0xc2b28c, 0x8f8d70, 0xb5a078, 0x9c9473],
     [0x6d6a72, 0x7b7780, 0x5d5b66, 0x86808a, 0x737079, 0x66636d],
     [0xe6cba0, 0xd9ba8c, 0xefdab4, 0xcfac7e, 0xe2c496, 0xdcbf94],
+    [0xcdbfa9, 0xbcae9b, 0xddd0b8, 0xaba095, 0xc6b598, 0xb4a89c],
 ];
-pub(crate) const JOINT: [u32; 4] = [0x54464c, 0x5f5a48, 0x3d3b46, 0xa07c5c];
-const TILE: [[u32; 5]; 4] = [
+pub(crate) const JOINT: [u32; 5] = [0x54464c, 0x5f5a48, 0x3d3b46, 0xa07c5c, 0x7d7274];
+const TILE: [[u32; 5]; 5] = [
     [0x8e3b2f; 5],
     [0xa98559, 0x9a774e, 0x9c8350, 0xb49163, 0x8c7248],
     [0x554640, 0x625148, 0x4b3f3c, 0x6b594d, 0x5b4b45],
     [0xbf6440, 0xd07a4c, 0xb0583a, 0xc86c44, 0xa95236],
+    [0xbc5638, 0xcb6a43, 0xa84830, 0xd47a4e, 0x9c4430],
 ];
-const TIMBER: [u32; 4] = [0x6b4630, 0x6a4a33, 0x4b3530, 0x8a5f40];
+const TIMBER: [u32; 5] = [0x6b4630, 0x6a4a33, 0x4b3530, 0x8a5f40, 0x6e4a32];
 const SNOW: u32 = 0xe9f1fb;
 const RED: u32 = 0xb5352c;
 
@@ -296,6 +299,7 @@ pub(super) fn build(b: &mut B, home: usize, house: House, near: bool) {
     match home {
         CROW => crow(b, house, (hx, hz), (eave, ridge), near),
         REEDLE => reedle(b, house, (hx, hz), (eave, ridge), near),
+        LETH => leth(b, house, (hx, hz), (eave, ridge), near),
         _ => brindle(b, house, (hx, hz), (eave, ridge), near),
     }
 }
@@ -522,9 +526,132 @@ fn reedle(b: &mut B, house: House, (hx, hz): (f32, f32), (eave, top): (f32, f32)
     }
 }
 
+/// One face of limewash, stained where rain runs off the sills, with dressed corners.
+fn limewash(b: &mut B, (w, z): (f32, f32), (y0, y1): (f32, f32), salt: i32, near: bool) {
+    let (n, rows) = (if near { (w * 2. / 1.5).round() as i32 } else { 2 }, if near { ((y1 - y0) / 1.3).round().max(2.) as i32 } else { 2 });
+    for r in 0..rows { for k in 0..n {
+        let (x, y) = (|k: i32| -w + 2. * w * k as f32 / n as f32, |r: i32| y0 + (y1 - y0) * r as f32 / rows as f32);
+        // Pale at the top, warm and damp at the foot.
+        let c = if r == 0 { pick([0xcdb48c, 0xc4aa82, 0xd4bd98], k, salt) } else { pick([0xeddcba, 0xe6d3ae, 0xf1e3c6, 0xe0cba4], k * 3 + r, salt) };
+        b.f(c).fyr(vec3(x(k), y(r), z), vec3(x(k + 1), y(r), z), vec3(x(k + 1), y(r + 1), z), vec3(x(k), y(r + 1), z));
+    } }
+    if !near { return; }
+    let n = ((y1 - y0) / 0.46) as i32;
+    for k in 0..n { for s in [-1., 1.] {
+        let (half, h) = (if k % 2 == 0 { 0.34 } else { 0.22 }, (y1 - y0) / n as f32);
+        b.f(pick(STONE[LETH], k * 3 + s as i32, salt)).lada(vec3(s * (w - half + 0.04), y0 + h * (k as f32 + 0.5), z + 0.01), half, h * 0.47, 0.05);
+    } }
+}
+
+/// Merchants' houses: a stone ground floor for the goods, white rooms over it
+/// and a low roof of red tile.
+fn leth(b: &mut B, house: House, (hx, hz): (f32, f32), (eave, ridge): (f32, f32), near: bool) {
+    let of = &STONE[LETH];
+    for k in 0..4 {
+        let (w, z) = if k % 2 == 0 { (hx, hz) } else { (hz, hx) };
+        quarter(b, k, |b| {
+            blocks(b, LETH, (w + 0.08, z + 0.08), (-1.6, 0.7), 0.95, near, &|_, _| false);
+            limewash(b, (w, z), (0.7, eave), k as i32 + (hx * 9.) as i32, near);
+            // A string course under every row of windows.
+            for y in [2.95, 5.75] { if y + 1.5 < eave { b.f(of[2]).lada(vec3(0., y, z + 0.06), w + 0.08, 0.09, 0.08); } }
+            b.f(of[0]).lada(vec3(0., eave - 0.1, z + 0.1), w + 0.14, 0.12, 0.12);
+        });
+    }
+    // The wall goes on into the gable and has a round light there.
+    for k in [0, 2] { quarter(b, k, |b| {
+        b.f(0xe9d8b6);
+        for s in [-1., 1.] { let (p, q, t) = (vec3(s * hx, eave, hz), vec3(0., eave, hz), vec3(0., ridge - 0.12, hz)); if s > 0. { b.tri(q, p, t) } else { b.tri(p, q, t) }; }
+        b.f(of[1]).hjul(vec3(0., eave + (ridge - eave) * 0.38, hz + 0.05), 0.34, 0.1, 0.06, if near { 12 } else { 7 });
+        b.f(0x4a3a44).ror(vec3(0., eave + (ridge - eave) * 0.38, hz), vec3(0., eave + (ridge - eave) * 0.38, hz + 0.04), 0.3, 0.3, 8);
+    }); }
+    roof(b, LETH, (hx, hz), (eave, ridge), near);
+    let side = |b: &mut B, k: usize, x: f32, y: f32| quarter(b, k, |b| { b.med(M4::flytt(vec3(x, y, 0.)), |b| if k == 0 && y > 0. && y < 3. { window(b, hz + 0.02, near, of) } else { casement(b, if k % 2 == 0 { hz } else { hx } + 0.02, near && (k == 0 && y < 3. || y < 1.), of) }); });
+    // Two leaves of plank under an arch. The goods go in here.
+    let store = |b: &mut B, x: f32, w: f32, y: f32| { b.med(M4::flytt(vec3(x, 0., 0.)), |b| {
+        arch(b, w, 0., y, hz + 0.1, 0.24, near, of);
+        b.f(0x7a5236);
+        panel(b, w, 0., y, hz + 0.13, 8);
+        if !near { return; }
+        b.f(0x4a3028).lada(vec3(0., (y + w) * 0.5, hz + 0.14), 0.02, (y + w) * 0.5, 0.012);
+        for s in [-1., 1.] { for h in [0.5, y] { b.lada(vec3(s * w * 0.5, h, hz + 0.15), w * 0.42, 0.04, 0.012); } for m in 1..3 { b.lada(vec3(s * w * 0.33 * m as f32, y * 0.5, hz + 0.14), 0.01, y * 0.5, 0.008); } }
+    }); };
+    match house {
+        House::Forge => {
+            arch(b, 1.25, 0., 1.5, hz + 0.1, 0.3, near, of);
+            b.f(0x33222a);
+            panel(b, 1.25, 0., 1.5, hz + 0.12, 8);
+            b.f(0x7a2a16);
+            panel(b, 0.66, 0.7, 1.15, hz + 0.16, 6);
+            flames(b, 0.74, hz + 0.04, 0.75, near);
+            b.f(of[3]).lada(vec3(0., 0.4, hz + 0.22), 0.75, 0.36, 0.14);
+            for (k, x) in [(0, -2.7), (0, 2.7), (1, 0.), (3, 0.)] { side(b, k, x, 0.5); }
+        }
+        House::Barn => {
+            store(b, 0., 1.45, 1.6);
+            for (k, x) in [(1, -2.), (1, 1.6), (3, 0.)] { side(b, k, x, 0.9); }
+        }
+        House::Cottage => {
+            b.med(M4::flytt(vec3(-1.3, 0., 0.)), |b| door(b, hz + 0.05, near, of));
+            side(b, 0, 1.3, 0.);
+            for x in [-1.5, 1.5] { side(b, 0, x, 2.6); }
+            for (k, x) in [(1, -1.6), (1, 1.5), (3, 0.), (2, 0.9)] { side(b, k, x, 0.1); side(b, k, -x, 2.6); }
+        }
+        _ => {
+            let inn = house == House::Inn;
+            store(b, if inn { -2.9 } else { -2.3 }, 1.05, 1.5);
+            b.med(M4::flytt(vec3(0.6, 0., 0.)), |b| door(b, hz + 0.05, near, of));
+            side(b, 0, if inn { 3.4 } else { 2.9 }, 0.);
+            let rows: &[f32] = if inn { &[2.7, 5.5] } else { &[2.7] };
+            for &y in rows { for x in [-0.62, 0., 0.62] { side(b, 0, x * hx, y); } for (k, w) in [(1, hz), (2, hx), (3, hz)] { for x in [-0.55, 0.05, 0.6] { side(b, k, x * w, y); } } }
+            // A hoist beam over the store.
+            let (x, y) = (if inn { -2.9 } else { -2.3 }, eave - 0.5);
+            b.f(TIMBER[LETH]).lada(vec3(x, y, hz + 0.5), 0.1, 0.12, 0.6).ror(vec3(x, y - 0.7, hz), vec3(x, y - 0.1, hz + 0.9), 0.07, 0.07, 4);
+            b.f(0xcbb487).ror(vec3(x, y, hz + 0.95), vec3(x, y - 1.3, hz + 0.95), 0.025, 0.025, 3);
+            b.f(0xe4d6b4).klot(vec3(x, y - 1.65, hz + 0.95), vec3(0.4, 0.34, 0.25), 0, 0.1);
+            if inn {
+                // The sign of the exchange: a pair of pans.
+                b.f(0xd9a05a).mask(BRONS).lada(vec3(0.6, 4.1, hz + 0.16), 0.85, 0.05, 0.05);
+                for s in [-1., 1.] { b.kon(vec3(0.6 + s * 0.8, 3.5, hz + 0.2), 0.1, 0.3, 0.1, 8).ror(vec3(0.6 + s * 0.8, 4.1, hz + 0.18), vec3(0.6 + s * 0.8, 3.6, hz + 0.2), 0.015, 0.015, 3); }
+            }
+        }
+    }
+    if house != House::Barn && house != House::Forge {
+        // Cloth over the door in the colours of the four roads.
+        let c = [0xb9503a, 0x3d7f83, 0xc98f3a][(hx * 10.) as usize % 3];
+        b.med(M4::flytt(vec3(if house == House::Cottage { -1.3 } else { 0.6 }, 0., hz + 0.5)), |b| shade(b, (1.2, 0.5), (2.85, 2.45), c, near));
+    }
+    if near { climber(b, hx - 0.6, hz + 0.06, eave * 0.8, VINE, 22); }
+}
+
+/// A white bell tower with a tiled cap, 17 m. The harbour reads the wind from its vane.
+fn campanile(b: &mut B, near: bool) {
+    let of = &STONE[LETH];
+    for k in 0..4 { quarter(b, k, |b| {
+        blocks(b, LETH, (2.7, 2.7), (-3., 1.6), 1.2, near, &|_, _| false);
+        limewash(b, (2.5, 2.5), (1.6, 11.), k as i32, near);
+        for y in [1.6, 6.2, 11.] { b.f(of[2]).lada(vec3(0., y, 2.6), 2.72, 0.14, 0.2); }
+        for y in [1.4, 5.6] { b.med(M4::flytt(vec3(0., y, 0.)), |b| casement(b, 2.52, near, of)); }
+        for s in [-1., 1.] { b.f(pick(STONE[LETH], k as i32, 3)).lada(vec3(s * 1.95, 12.5, 2.05), 0.5, 1.5, 0.45); }
+        arch(b, 1.3, 11., 12.7, 2.1, 0.36, near, of);
+        b.f(0xe9d8b6).lada(vec3(0., 14.35, 2.1), 2.45, 0.22, 0.4);
+        for i in 0..(if near { 4 } else { 1 }) {
+            let n = if near { 4. } else { 1. };
+            let (r, y) = (|t: f32| 2.85 * (1. - t) + 0.02, |t: f32| 14.45 + 2. * t);
+            let (t0, t1) = (i as f32 / n, (i + 1) as f32 / n);
+            let lift = if near { 0.12 } else { 0. };
+            b.f(pick(TILE[LETH], i, k as i32)).mask(ROOF).fyr(vec3(-r(t0), y(t0) + lift, r(t0)), vec3(r(t0), y(t0) + lift, r(t0)), vec3(r(t1), y(t1), r(t1)), vec3(-r(t1), y(t1), r(t1)));
+            b.f(0x6c2f26).fyr(vec3(-r(t0), y(t0), r(t0)), vec3(r(t0), y(t0), r(t0)), vec3(r(t0), y(t0) + lift, r(t0)), vec3(-r(t0), y(t0) + lift, r(t0)));
+        }
+    }); }
+    b.f(0x6e4a32).lada(vec3(0., 13.9, 0.), 2., 0.12, 0.12);
+    let n = if near { 12 } else { 7 };
+    for (y, r0, r1, t) in [(12., 0.8, 0.6, 0.6), (12.6, 0.6, 0.25, 0.7), (13.3, 0.1, 0.1, 0.6)] { b.f(0xe0a63c).mask(BRONS).kon(Vec3::Y * y, r0, r1, t, n); }
+    b.f(0xe0a63c).mask(BRONS).ror(vec3(0., 16.3, 0.), vec3(0., 17.05, 0.), 0.04, 0.03, 4);
+}
+
 /// The landmark of a village, at the size its collision has.
 pub(super) fn landmark(b: &mut B, home: usize, near: bool) {
-    match home { CROW => watch(b, near), REEDLE => keep(b, near), _ => belfry(b, near) }
+    match home { CROW => watch(b, near), REEDLE => keep(b, near), LETH => campanile(b, near), _ => belfry(b, near) }
 }
 
 /// The bell of Brindlewick, 18 m. It counts the boats in through the fog.
@@ -660,6 +787,11 @@ pub(super) fn post(b: &mut B, home: usize, near: bool) {
                 if near { b.f(0xb84a30).klot(p - Vec3::Y * (l + 0.24), vec3(0.05, 0.13, 0.03), 0, 0.); }
             }
             lamp(b, vec3(0., 1.55, -0.24));
+        }
+        LETH => {
+            b.f(pick(STONE[LETH], 1, 1)).kon(-Vec3::Y * 0.5, 0.34, 0.26, 0.85, n);
+            b.f(0x3b3238).ror(Vec3::Y * 0.3, Vec3::Y * 1.75, 0.07, 0.05, 6);
+            lamp(b, vec3(0., 1.76, 0.));
         }
         _ => {
             for (x, z, h) in [(0., 0., 1.5), (0.24, 0.08, 1.15), (-0.1, 0.24, 1.)] { b.f(pick([0x6a4a33, 0x7a5840, 0x5b4030], (h * 9.) as i32, 1)).ror(vec3(x * 1.3, -2.6, z * 1.3), vec3(x, h, z), 0.17, 0.15, n); }

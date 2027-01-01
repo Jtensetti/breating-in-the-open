@@ -374,8 +374,8 @@ fn surface(x: f32, z: f32, shaped: bool) -> f32 {
     let platt = |h: f32, m: Vec2, r: f32, y: f32| lerp(h, y, rf(p.distance(m), r + 26.0, r));
     for i in 0..4 { h = platt(h, by(i), 44.0, 10.0); h = platt(h, dungeon(i), 20.0, 12.0); }
     h = lerp(h, 10., mjuk(36., 6., wards::home_lane(p)));
-    if shaped { h = villages::relief(p, h); }
     h = platt(h, LA, 62.0, 11.0);
+    if shaped { h = villages::relief(p, h); }
     for i in 0..VINDPELARE { h = platt(h, vindpelare(i), 16.0, 12.0); }
     h = lerp(h, 13.0, rf(r0, 90.0, GAP_R + 6.0));
     h = foundry::relief(p, h, vag);
@@ -736,8 +736,8 @@ fn platsobjekt() -> Vec<(bool, Obj)> {
         // All you need is near, but never right in front of your nose
         for (p, _) in ring(d, 2, 15.0, 1.0) { yta(Objekt::Lager, p, 0.7, 0.0); }
     }
-    for (n, (p, a)) in ring(LA, 12, 40.0, 0.13).enumerate() { yta([Objekt::Hydda, Objekt::Hydda, Objekt::Smedja, Objekt::Stall][n % 4], p, 1.25, -a); }
-    for (p, _) in ring(LA, 3, 14.0, 0.6) { yta(Objekt::Lager, p, 1.0, 0.0); }
+    for (n, h) in villages::houses(villages::TRADE).iter().take(12).enumerate() { yta([Objekt::Hydda, Objekt::Hydda, Objekt::Smedja, Objekt::Stall][n % 4], h.at, h.s, -h.yaw); }
+    for p in [vec2(10.6, 9.6), vec2(-11.4, 3.), vec2(-8.6, -5.4)] { yta(Objekt::Lager, LA + p, 1.0, 0.0); }
     yta(Objekt::Andhal, LA + vec2(0.0, 24.0), 1.0, 0.0);
     for i in 0..VINDPELARE { let p = vindpelare(i); yta(Objekt::Vindpelare, p, 1.0, 0.0); for (q, a) in ring(p, 5, 12.0, 0.2) { yta(Objekt::Mur, q, 0.7, a + 1.57); } }
     for (p, _) in ring(Vec2::ZERO, 8, 62.0, 0.39) { yta(Objekt::Andhal, p, 1.2, 0.0); }

@@ -1,6 +1,6 @@
-//! The four plans. Each village takes its shape from its own ground: ovens on a
-//! hillside, a market among lagoon channels, a crag climbed in zigzag and a
-//! bowl of sandstone terraces. All numbers are metres from `by(i)`.
+//! The five plans. Each place takes its shape from its own ground: ovens on a
+//! hillside, a market among lagoon channels, a crag climbed in zigzag, a bowl of
+//! sandstone terraces and a harbour with two quays. All numbers are metres from `home(i)`.
 use super::*;
 
 pub(super) const KETTLE: Plan = Plan {
@@ -22,7 +22,7 @@ pub(super) const KETTLE: Plan = Plan {
     ground: |q| 10. + (4.4 * mjuk(13., 44., q.y) + 2.8 * mjuk(44., 92., q.y)) * mjuk(-50., -25., q.x) - 2.6 * mjuk(-13., -46., q.y),
     hold: |q| mjuk(84., 56., q.length()) * mjuk(-58., -34., q.x),
     tree: Objekt::Lov,
-    houses: [
+    houses: &[
         (House::Forge, (-23., -3.)),
         (House::Oven, (13.5, 13.5)),
         (House::Oven, (17.5, 25.5)),
@@ -67,7 +67,7 @@ pub(super) const KETTLE: Plan = Plan {
         (Kind::Logs, (-10.4, 36.6), 1.5), (Kind::Logs, (23.1, 24.2), 1.4),
         (Kind::Cart, (-10.6, 11.), -0.6), (Kind::Cart, (23.5, 4.3), -0.15),
     ],
-    folk: [(8.9, 5.9), (6.9, 17.9), (-8.6, 9.9), (-10.6, -17.2), (-13.4, -5.2), (14.6, 3.1), (19.4, -6.1), (1.2, -24.4)],
+    folk: &[(8.9, 5.9), (6.9, 17.9), (-8.6, 9.9), (-10.6, -17.2), (-13.4, -5.2), (14.6, 3.1), (19.4, -6.1), (1.2, -24.4)],
     trees: &[
         ((-29., -22.), 1.5), ((-31., -33.), 1.2), ((-16., -37.), 1.1), ((-13., -50.), 1.5), ((8., -42.), 1.1),
         ((17., -27.), 1.5), ((28., -24.), 1.3), ((34., -19.), 1.1), ((43., -12.), 1.5), ((34., 15.), 1.1),
@@ -114,7 +114,7 @@ pub(super) const BRINDLEWICK: Plan = Plan {
     square: ((0., -1.), (13., 13.)),
     ground: |q| lerp(1.9 + 8.1 * mjuk(46., 84., q.y), -2.3, mjuk(0.6, -2.8, lagoon(q))),
     hold: |q| mjuk(84., 66., q.length()),
-    houses: [
+    houses: &[
         (House::Forge, (-23., 7.6)),
         (House::Oven, (-27., -9.9)),
         (House::Cottage, (-36., 6.4)),
@@ -159,7 +159,7 @@ pub(super) const BRINDLEWICK: Plan = Plan {
         (Kind::Reeds, (-47., -15.), 1.7), (Kind::Reeds, (-58., -12.6), 0.1), (Kind::Reeds, (-58., 10.), 0.6), (Kind::Reeds, (-38., -31.), 1.2), (Kind::Reeds, (-66., 12.), 2.1), (Kind::Reeds, (3.6, 27.4), 0.3),
         (Kind::Lilies, (16., 25.), 0.), (Kind::Lilies, (-22., 27.), 1.), (Kind::Lilies, (-39., 19.), 2.), (Kind::Lilies, (-21., -23.5), 0.7), (Kind::Lilies, (-45., -26.), 1.6), (Kind::Lilies, (0.6, 24.5), 2.2), (Kind::Lilies, (-60., 20.), 0.4),
     ],
-    folk: [(7.4, 7.2), (-7.6, 5.4), (-9., -6.6), (8.2, -5.4), (-18.8, -3.4), (17., 7.8), (-4.6, 12.), (3.6, -22.8)],
+    folk: &[(7.4, 7.2), (-7.6, 5.4), (-9., -6.6), (8.2, -5.4), (-18.8, -3.4), (17., 7.8), (-4.6, 12.), (3.6, -22.8)],
     tree: Objekt::Alder,
     trees: &[
         ((-18., -27.5), 1.2), ((-13., -40.), 1.4), ((15., -32.), 1.3), ((-20., -44.), 1.5), ((28., -19.), 1.4), ((40., -12.), 1.3), ((48., 9.), 1.5), ((33., 42.), 1.4), ((45., 34.), 1.5),
@@ -193,7 +193,7 @@ pub(super) const CROWS_REST: Plan = Plan {
         lerp(crag, 4.4, mjuk(15.6, 19.4, q.y + 1.6 * (q.x * 0.31).sin()) * mjuk(7., 11., (q.x - 1.).abs()) * mjuk(72., 58., q.y))
     },
     hold: |q| mjuk(84., 62., q.length()),
-    houses: [
+    houses: &[
         (House::Forge, (-22., -5.6)),
         (House::Oven, (-19.5, 12.6)),
         (House::Cottage, (26.5, -3.2)),
@@ -228,7 +228,7 @@ pub(super) const CROWS_REST: Plan = Plan {
         // Cold stone that the snow does not cover.
         (Kind::Crag, (14.6, 20.6), 0.4), (Kind::Crag, (38.6, 14.6), 1.2), (Kind::Crag, (-9.6, 19.8), 2.), (Kind::Crag, (11.6, 27.6), 0.9), (Kind::Crag, (-34.6, 19.4), 0.2), (Kind::Crag, (25.8, -46.6), 1.4), (Kind::Crag, (12.6, -27.6), 0.6), (Kind::Crag, (41.4, -20.4), 1.9), (Kind::Crag, (53.4, -24.6), 0.3), (Kind::Crag, (16.6, -46.8), 1.1),
     ],
-    folk: [(8., 7.), (-10.2, -3.8), (-8.6, 6.6), (17.6, 12.4), (-16.2, -2.), (9.4, -6.6), (22.4, -5.8), (-7.8, -14.2)],
+    folk: &[(8., 7.), (-10.2, -3.8), (-8.6, 6.6), (17.6, 12.4), (-16.2, -2.), (9.4, -6.6), (22.4, -5.8), (-7.8, -14.2)],
     tree: Objekt::Gran,
     trees: &[
         ((-28., -20.), 1.2), ((-36., -24.), 1.5), ((-45., -20.), 1.3), ((-30., -46.), 1.6), ((-24., -62.), 1.4), ((8., -40.), 1.3), ((6., -60.), 1.6), ((14., -58.), 1.4), ((24., -60.), 1.5), ((30., -66.), 1.2),
@@ -269,7 +269,7 @@ pub(super) const REEDLE: Plan = Plan {
         plain + RISERS.iter().map(|&(at, tall)| tall * mjuk(at - 0.9, at + 0.9, r)).sum::<f32>() * bench(q)
     },
     hold: |q| mjuk(84., 64., q.length()),
-    houses: [
+    houses: &[
         (House::Forge, (-21., -11.3)),
         (House::Oven, (-20.5, 3.6)),
         (House::Cottage, (-8.4, -21.6)),
@@ -301,10 +301,121 @@ pub(super) const REEDLE: Plan = Plan {
         (Kind::Cart, (-41., -4.), 0.1), (Kind::Logs, (-26.6, -12.4), 1.6), (Kind::Rack, (-34.6, 10.), 0.3), (Kind::Rack, (-18.4, 24.6), 1.2),
         (Kind::Ring, (59., -62.), 0.82),
     ],
-    folk: [(8., 6.6), (-6.2, 6.2), (-12.2, -9.6), (8., -7.), (-11.4, 2.6), (17.4, 8.6), (-4.4, -18.6), (6.8, 9.4)],
+    folk: &[(8., 6.6), (-6.2, 6.2), (-12.2, -9.6), (8., -7.), (-11.4, 2.6), (17.4, 8.6), (-4.4, -18.6), (6.8, 9.4)],
     tree: Objekt::Gran,
     trees: &[
         ((-15., -18.), 1.1), ((-28., -24.), 1.3), ((6., -23.), 1.2), ((22.6, -27.2), 1.), ((37., -33.), 1.2), ((39.6, -47.6), 1.3), ((52., -46.), 1.2), ((26., -44.), 1.3), ((17., -42.), 1.2), ((30., 15.), 1.2), ((34., 18.), 1.), ((36., 36.), 1.3),
         ((40., 44.), 1.2), ((21., 46.), 1.1), ((4., 34.), 1.2), ((2., 48.), 1.3), ((-26., 24.), 1.2), ((-34., 30.), 1.1), ((-10., 54.), 1.3), ((54., 10.), 1.2), ((56., -12.), 1.3), ((-45., -16.), 1.1), ((-14., -42.), 1.3), ((-12., -52.), 1.2), ((11., -52.), 1.3), ((52., 20.), 1.1),
+    ],
+};
+
+/// The harbour of Leth as capsules, dug from the head under the bridge to the
+/// reeds in the south.
+pub(super) const CUT: &[(P, P, f32)] = &[((-36., -12.), (-38., 40.), 10.), ((-38., 40.), (-28., 76.), 10.5), ((-24., 84.), (-10., 97.), 13.)];
+/// Metres from the edge of the harbour. Negative in the water.
+pub(super) fn cut(q: Vec2) -> f32 {
+    // The bridge closes the head with a straight wall.
+    CUT.iter().map(|&(a, b, r)| segavst(q, v(a), v(b)) - r).fold(f32::INFINITY, f32::min).max(2.2 - q.y)
+}
+
+/// A trading city on a shelf between the hill and the wetland. Cargo comes in on
+/// the low quay, is lifted to the high one and leaves by three roads.
+pub(super) const LETH: Plan = Plan {
+    streets: &[
+        // North, up through the city to the road for Tavara.
+        (3., &[(0., -2.), (2., -14.), (8., -27.), (-3., -40.), (6., -55.), (24., -66.), (34., -88.)]),
+        // West, over the head of the harbour.
+        (3.2, &[(-3., -1.), (-17., -2.), (-28., -4.), (-46., -4.), (-62., -8.)]),
+        // East to the paddocks.
+        (2.8, &[(3., 0.), (16., -1.), (30., -3.), (46., 1.), (58., 3.)]),
+        // The carters' ramp, round the garden and down to the low quay.
+        (2.6, &[(4., 3.), (10., 14.), (16., 28.), (8., 44.), (-4., 58.), (-16., 68.)]),
+        // The low quay.
+        (2., &[(-16., 68.), (-20.6, 54.), (-24., 40.), (-23.2, 22.), (-22.9, 7.)]),
+        // The high quay.
+        (3.4, &[(-10.6, 2.), (-11.3, 16.), (-12.6, 34.)]),
+        // The wool lane on the far bank.
+        (1.8, &[(-62., -8.), (-65., 8.), (-58., 22.), (-54., 36.), (-50., 52.)]),
+        // The porters' lane behind the western houses.
+        (1.5, &[(-3., -40.), (-18., -36.), (-34., -32.), (-48., -22.), (-50., -5.)]),
+    ],
+    grades: &[
+        &[11., 11., 11.6, 13.5, 16.6, 19.6, 23.2], &[11., 11., 11., 11., 10.6], &[11., 11., 11., 10.8, 10.4], &[11., 11., 10.2, 7.6, 4.7, 1.9], &[1.9; 5], &[11.; 3],
+        &[10.6, 8.4, 5.4, 3.2, 1.9], &[13.5, 13.9, 13.8, 12.4, 11.],
+    ],
+    gates: 2,
+    square: ((0., -1.), (17., 14.)),
+    ground: |q| {
+        let c = cut(q);
+        let hill = 11. + 15. * mjuk(-26., -84., q.y) * mjuk(-112., -30., q.x);
+        let dry = if q.x > -36. {
+            // The quay wall. South of the garden the shelf runs down to the reeds.
+            let shelf = lerp(hill, 1.9, mjuk(36., 76., q.y));
+            lerp(1.9, shelf, mjuk(7.7, 9.3, c))
+        } else {
+            lerp(1.9 + 6.1 * mjuk(6., 30., c) * mjuk(80., 50., q.y), hill, mjuk(5., -3., q.y))
+        };
+        lerp(dry, -2.3, mjuk(1.45, -0.9, c))
+    },
+    hold: |q| mjuk(98., 76., q.length()).max(mjuk(26., 12., cut(q))) * mjuk(129., 116., q.length()),
+    houses: &[
+        (House::Oven, (19., -17.5)),
+        (House::Inn, (-10., -22.6)),
+        (House::Forge, (27., 6.6)),
+        (House::Barn, (39., -10.)),
+        (House::Cottage, (16.5, -29.)),
+        (House::Cottage, (-11.2, -47.6)),
+        (House::Forge, (-26., -13.)),
+        (House::Barn, (44., 10.3)),
+        (House::Cottage, (-40., -12.6)),
+        (House::Oven, (9., -43.)),
+        (House::Forge, (-63., 31.)),
+        (House::Barn, (-60., 46.)),
+    ],
+    more: &[
+        (House::Cottage, (-3.6, -54.6), 15.6), (House::Inn, (10.1, -68.5), 17.4), (House::Cottage, (19., -53.9), 17.), (House::Cottage, (36.1, -73.8), 20.), (House::Oven, (21.2, -80.5), 21.),
+        (House::Oven, (-22.5, -43.4), 13.8), (House::Cottage, (-36., -39.4), 13.6), (House::Cottage, (-31.4, -24.6), 13.6), (House::Cottage, (-54.6, -27.), 12.),
+        (House::Oven, (20.6, 18.), 11.), (House::Cottage, (19.4, 39.8), 9.), (House::Oven, (9.4, 57.6), 6.), (House::Cottage, (52.4, -8.), 10.6),
+        // White houses on the hill, seen from every quay.
+        (House::Cottage, (-12., -88.), 25.), (House::Oven, (-31., -85.), 25.), (House::Cottage, (4., -92.), 24.),
+        // Wool merchants above the far bank.
+        (House::Cottage, (-55.4, 9.6), 6.6), (House::Oven, (-72.6, 15.), 8.2),
+    ],
+    spring: None,
+    towers: &[((-14., -66.), 1.9), ((-55., -66.), 1.9), ((14.6, 5.), SMALL), ((-17.4, 4.6), SMALL), ((-5.4, 13.4), SMALL), ((5.9, -15.6), SMALL), ((-26.9, 10.), SMALL), ((-27.2, 24.), SMALL), ((-27.4, 42.), SMALL), ((-24., 57.), SMALL), ((-32., -0.2), SMALL), ((-44., -7.9), SMALL), ((-1.2, 48.2), SMALL)],
+    walls: &[
+        // Parapets along the high quay and the bridge.
+        &[(-16.2, 16.), (-16.8, 26.), (-18.2, 38.)], &[(-20.6, -0.4), (-51., -0.4)], &[(-31., -7.7), (-35., -7.7)], &[(-44.6, -8.), (-48., -8.)],
+        // The garden over the ramp, and yards on the hill.
+        &[(-8., 36.8), (-2., 38.), (6., 36.6)], &[(-4., 20.), (-8., 23.), (-9., 29.)],
+        &[(23.6, -33.), (27., -29.), (25., -23.)], &[(14.6, -48.6), (20., -45.), (21., -38.)], &[(34., 12.), (36., 17.), (48., 18.), (51., 13.)], &[(-69., 36.), (-71., 42.), (-68., 50.)], &[(-17., -28.), (-20., -21.)],
+    ],
+    things: &[
+        // Masts carry the public scale and the cloth over the square. `sodra.gd` ties its ropes to them.
+        (Kind::Mast, (16.6, 7.6), 0.), (Kind::Mast, (-1.5, 15.4), 0.), (Kind::Mast, (-15.3, 8.8), 0.), (Kind::Mast, (-15.6, -9.6), 0.), (Kind::Mast, (-5.4, -16.), 0.), (Kind::Mast, (13.6, -11.6), 0.),
+        (Kind::Crane, (-15., 13.), 0.), (Kind::Crane, (-26.3, 33.), 0.),
+        // Wool, grain and copper change hands round the square and along the low quay.
+        (Kind::Table, (-5.9, 11.), -0.3), (Kind::Awning, (-6., 11.4), -0.3), (Kind::Table, (-12.4, -5.6), 1.3), (Kind::Awning, (-12.7, -5.7), 1.3), (Kind::Table, (11.4, -8.4), -0.8), (Kind::Awning, (11.7, -8.7), -0.8),
+        (Kind::Table, (12.8, 3.8), 1.3), (Kind::Table, (-20.5, 14.), 1.57), (Kind::Awning, (-20.3, 14.), 1.57), (Kind::Table, (-21.1, 29.), 1.57), (Kind::Awning, (-20.9, 29.), 1.57),
+        (Kind::Sacks, (-3.2, 12.4), 0.4), (Kind::Sacks, (-26.2, 20.), 1.5), (Kind::Sacks, (-26.6, 37.4), 1.5), (Kind::Sacks, (14.4, -4.8), 1.4), (Kind::Sacks, (-22., 60.), 0.6), (Kind::Sacks, (-16.2, 20.), 1.5),
+        (Kind::Barrel, (-20.6, 18.), 0.), (Kind::Barrel, (-20.7, 19.2), 0.), (Kind::Barrel, (-20.9, 25.4), 0.), (Kind::Barrel, (-4.8, -14.), 0.), (Kind::Barrel, (19.6, 2.8), 0.), (Kind::Barrel, (-15.4, 17.4), 0.),
+        (Kind::Cart, (-8.6, -9.2), 0.5), (Kind::Cart, (-58.4, 4.), 1.9), (Kind::Cart, (34.4, 3.6), 0.1), (Kind::Rack, (-57.4, 16.4), 1.1), (Kind::Logs, (23.2, 1.9), 0.2), (Kind::Logs, (-31.8, -9.), 0.),
+        (Kind::Jetty, (-30.6, 46.6), 0.25), (Kind::Jetty, (-42.4, 30.), 0.), (Kind::Jetty, (-38., 60.), 0.3),
+        (Kind::Boat, (-29.6, 31.), 1.5), (Kind::Boat, (-29.4, 15.), 1.6), (Kind::Boat, (-41., 12.), 1.4), (Kind::Boat, (-42.6, 33.), 0.3), (Kind::Boat, (-33.8, 49.6), 0.4), (Kind::Boat, (-28., 74.), 0.9), (Kind::Boat, (-14., 92.), 0.5),
+        (Kind::Line, (30., -19.), 0.5), (Kind::Line, (-31., -47.6), 0.2), (Kind::Line, (-50.4, 27.), 1.3),
+        (Kind::Banner, (-17.6, -5.8), 0.), (Kind::Banner, (-17.6, 1.9), 0.), (Kind::Banner, (-19.6, 9.4), 1.4), (Kind::Banner, (-20.9, 35.), 1.5),
+        (Kind::Reeds, (-44., 66.), 0.6), (Kind::Reeds, (-41., 76.), 0.9), (Kind::Reeds, (-34., 86.), 0.9), (Kind::Reeds, (-24., 97.), 0.7), (Kind::Reeds, (-15., 76.), 0.9), (Kind::Reeds, (-5., 84.), 0.9), (Kind::Reeds, (2., 92.), 1.3), (Kind::Reeds, (3., 101.), 1.9), (Kind::Reeds, (-6., 108.), 0.1), (Kind::Reeds, (-18., 105.), 0.5),
+        (Kind::Lilies, (-36., 72.), 0.), (Kind::Lilies, (-20., 92.), 1.), (Kind::Lilies, (-4., 98.), 2.), (Kind::Lilies, (-46., 44.), 0.6),
+    ],
+    folk: &[
+        (8.6, 5.2), (-7.6, 6.2), (-10.6, -4.6), (9.6, -6.6), (13., -2.4), (-13.6, 1.4), (-22.4, 14.6), (-22.8, 29.4), (-21., 50.), (-19.4, 60.6), (-57.2, 19.4), (1.6, -11.),
+        (-58., -4.2), (-59.4, -10.6), (29.6, -84.4), (36., -84.), (55., -0.4), (55., 6.), (-10.4, 66.6), (-51.4, 50.),
+        (40., 24.), (47., 27.), (55., 22.), (60., 14.),
+    ],
+    tree: Objekt::Gran,
+    trees: &[
+        ((-3., 30.), 1.2), ((3., 33.6), 1.), ((-6., 32.), 1.1), ((-7., 42.), 1.2), ((-10., 50.), 1.1), ((26., 27.), 1.2), ((28., 36.), 1.3), ((15., 48.6), 1.1), ((17., 64.), 1.2),
+        ((27., -20.), 1.2), ((30., -30.), 1.3), ((26.6, -42.), 1.2), ((29., -50.), 1.3), ((31., -60.), 1.1), ((43., -66.), 1.3), ((-3., -73.), 1.3), ((-1., -66.), 1.), ((1., -81.), 1.2), ((-22., -74.), 1.3), ((-30., -58.), 1.2), ((-20., -56.), 1.1), ((-42., -76.), 1.3), ((-44., -50.), 1.2),
+        ((-29., -52.), 1.), ((-46.4, -34.), 1.1), ((-61., -20.), 1.2), ((-66., -30.), 1.3), ((-20., -96.), 1.2), ((12., -97.), 1.3), ((30., -98.), 1.2), ((46., -20.), 1.2), ((60., -14.), 1.3), ((62., 30.), 1.2), ((-70., 22.), 1.2), ((-72., 56.), 1.3), ((-54., 60.), 1.1), ((-76., 0.), 1.3),
     ],
 };

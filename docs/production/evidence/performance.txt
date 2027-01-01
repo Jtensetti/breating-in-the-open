@@ -127,3 +127,15 @@ Not proved: the clock itself cannot be read without administrator rights, and ma
 pressure level, 1, throughout. Two attempts to start the game anew on a hot computer gave no answer,
 because another window covered the game.
 A player on this computer meets the same limit. Graphics Low draws at 75 % and has no shadows.
+
+Villages and Leth, 1 January 2027, MacBook A18 Pro, 1280 x 720, no frame cap, game window covered.
+Cool, full detail, median / p95 ms:
+  Brindlewick  entry 21.0 / 23.7   street 18.7 / 21.4   door 21.8 / 23.8
+  Crow's Rest  entry 16.0 / 20.5   street 21.2 / 25.0   door 14.6 / 32.2
+  Reedle       entry 19.5 / 31.0   street 14.0 / 19.4   door 21.0 / 26.9
+  Leth         entry 23.6 / 25.4   street 22.9 / 35.3   door 23.6 / 25.9   quay 23.1 / 36.5
+Hot, minute 15 to 17 of play, detail chosen by the game (step 0 is full, step 4 is lowest):
+  Old Kettle entry 17.6 / 21.5 and door 9.2 / 22.4 at step 4
+  Brindlewick door 7.9 / 15.3, Crow's Rest street 10.6 / 17.6, Reedle entry 10.5 / 17.2 at step 4
+  Reedle door 9.8 / 12.4, Kite's End entry 24.8 / 27.7 and door 23.6 / 37.2 at step 3
+  The last six come from 69 frames each. Leth has no hot run yet.

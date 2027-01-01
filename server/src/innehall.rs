@@ -60,9 +60,9 @@ fn vakter(v: &mut Vec<(Sort, Vec2, Option<u8>, u16)>) {
         for k in 0..4 { let a = k as f32 * 1.57 + 0.9; v.push(([Sort::Stenbagge, Sort::Flotare, Sort::Vindlopare, Sort::Ragbock][i as usize], b + vec2(a.cos(), a.sin()) * 62.0, None, 0)); }
     }
     v.push((Sort::Ledare, LA + vec2(3.0, 4.0), None, 4));
-    for k in 0..12 { let a = k as f32 * 0.5236; v.push((Sort::Folk, LA + vec2(a.cos(), a.sin()) * (12.0 + (k % 4) as f32 * 5.0), None, 4)); }
-    for k in 0..8 { let a = k as f32 * 0.785 + 0.2; v.push((Sort::Vakt, LA + vec2(a.cos(), a.sin()) * 66.0, None, 0)); }
-    for k in 0..4 { let a = k as f32 * 1.57 + 0.3; v.push((Sort::Ragbock, LA + vec2(a.cos(), a.sin()) * 74.0, None, 0)); }
+    for (sort, slots, line) in [(Sort::Folk, 0..12, 4), (Sort::Vakt, 12..20, 0), (Sort::Ragbock, 20..24, 0)] {
+        for k in slots { v.push((sort, karna::varld::villages::neighbour(karna::varld::villages::TRADE, k), None, line)); }
+    }
 }
 
 fn resident_id(c: Cell, n: usize) -> u64 {

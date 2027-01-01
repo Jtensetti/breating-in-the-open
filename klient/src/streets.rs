@@ -33,7 +33,6 @@ pub fn tile_layers((under, _, _): Nyckel) -> &'static [Layer] {
 /// soot have to be drawn on top of it.
 pub fn paved(q: Vec2) -> bool {
     karna::varld::villages::off_street(q) < 0.4
-        || karna::varld::LA.distance_squared(q) < 36. * 36.
         || towns::all()
             .iter()
             .filter(|t| t.layer == Layer::Reach && t.centre.distance_squared(q) < 500. * 500.)

@@ -23,6 +23,8 @@ const GOLV := 2    # details without a shadow
 
 const KETTLE := Vector2(0.0, 570.0)
 const LETH := Vector2(400.0, 400.0)
+# The masts of the square, as in `karna/src/varld/villages/plans.rs`.
+const MASTS: Array[Vector2] = [Vector2(16.6, 7.6), Vector2(-1.5, 15.4), Vector2(-15.3, 8.8), Vector2(-15.6, -9.6), Vector2(-5.4, -16.0), Vector2(13.6, -11.6)]
 const FOUNDRY := Vector2(-300.0, 760.0)
 const ORREK := Vector2(0.0, 950.0)
 
@@ -343,9 +345,9 @@ func _smoke(tops: PackedVector3Array, r: float) -> void:
 		var soot := Color(0.5, 0.46, 0.5, 0.42) if n % 3 == 0 else Color(0.86, 0.82, 0.78, 0.42)
 		_puff(tops[n], soot, 9, 15.0 + n % 4 * 2.0, r, 15.0, 0.35)
 
-## Smoke over the hearths of Brindlewick, Crow's Rest and Reedle.
+## Smoke over the hearths of Brindlewick, Crow's Rest, Reedle and Leth.
 func _hearths() -> void:
-	for i in range(1, 4):
+	for i in range(1, 5):
 		_borja("Hearths%d" % i)
 		_smoke(_v.village_flows(i)[0], 2.2)
 		_ut(210.0)
@@ -364,35 +366,6 @@ func _vattenled(led: PackedVector3Array) -> void:
 	_lagg("lada", Transform3D(Basis(side * 0.85, edge - pool + ut * 0.5, ut * 0.12), (edge + pool) * 0.5 + ut * 0.1), Color.WHITE, VATTEN)
 	_lagg("rund", Transform3D(Basis.from_scale(Vector3(1.5, 0.08, 1.5)), pool), Color.WHITE, VATTEN)
 	_puff(pool + Vector3.UP * 0.2, Color(0.9, 0.97, 0.98, 0.35), 6, 1.6, 1.5, 5.0, 0.0)
-
-## The round wall of the hut gets courses of stone. Door, lantern, windows and oven hatch are left clear.
-func _murade_vaggar(farg: Color, sot: float) -> void:
-	for rad in 4:
-		for k in 16:
-			var w := (k + 0.5 * (rad % 2)) * TAU / 16.0
-			if absf(angle_difference(w, PI)) < 0.54: continue
-			if rad >= 2 and (absf(angle_difference(w, 0.67)) < 0.34 or absf(angle_difference(w, 2.47)) < 0.34): continue
-			var ljus := farg.lightened(_s.randf() * 0.1).darkened(_s.randf() * 0.12)
-			_lagg("lada", _radial(w, 2.47 + _s.randf() * 0.05, 0.28 + rad * 0.5, Vector3(0.22, 0.47, 0.9 + _s.randf() * 0.06)), ljus, STEN, 0.0, sot * _s.randf())
-
-func _taktegel(r0: float, y0: float, r1: float, y1: float, rader: int, farg: Color) -> void:
-	var dr := r0 - r1
-	var dy := y1 - y0
-	var langd := sqrt(dr * dr + dy * dy) / rader
-	for i in rader:
-		var t := (i + 0.5) / rader
-		var r := lerpf(r0, r1, t)
-		var antal := maxi(6, int(TAU * r / 0.6))
-		for k in antal:
-			var w := (k + 0.5 * (i % 2)) * TAU / antal
-			var ut := Vector3(cos(w), 0, sin(w))
-			var normal := (ut * dy + Vector3.UP * dr).normalized()
-			# The lower edge lies over the row below, so that the tiles never share a plane
-			var upp := ((-ut * dr + Vector3.UP * dy).normalized() - normal * 0.13).normalized()
-			var x := Vector3(sin(w), 0, -cos(w))
-			var z := x.cross(upp)
-			var bredd := TAU * r / antal * 0.95
-			_lagg("lada", Transform3D(Basis(x * bredd, upp * langd * 1.28, z * 0.075), ut * r + Vector3.UP * lerpf(y0, y1, t) + normal * 0.07), farg, TEGEL)
 
 func _skorsten(p: Vector3, r: float, h: float, farg: Color, varv: float) -> void:
 	var forra := _lager
@@ -549,79 +522,38 @@ func _square_alarm() -> void:
 func _leth() -> void:
 	_borja("Leth")
 	var m := _mark(LETH)
-	var kalk := Color("e9d8b6")
-	var hus: Array[Vector3] = []
-	for n in 12:
-		var a := n / 12.0 * TAU + 0.13
-		var p := _mark(LETH + Vector2(cos(a), sin(a)) * 40.0)
-		hus.append(p)
-		_ram = Transform3D(Basis(Vector3.UP, a).scaled(Vector3.ONE * 1.25), p)
-		_lager = NARA
-		if n % 4 < 2:
-			var farg := Color("b9543a") if n % 4 == 0 else Color("3d7f83")
-			_murade_vaggar(kalk, 0.0)
-			_taktegel(3.36, 2.36, 1.72, 3.38, 4, farg)
-			_taktegel(1.78, 3.34, 0.3, 4.72, 4, farg.darkened(0.12))
-			_markis(farg.lerp(Color("c98f3a"), 0.4))
-		elif n % 4 == 2:
-			_taktegel(3.12, 2.82, 0.75, 4.05, 6, Color("a8703a"))
-			_puff(_ram * Vector3(0, 5.0, -0.9), Color(0.6, 0.57, 0.57, 0.38), 7, 12.0, 2.8, 15.0, 0.3)
 	_ram = Transform3D.IDENTITY
-	# Keep the centre of the square and the southern updraft open.
+	# Houses, quays and paving stand in Rust. This is what hangs over them:
+	# ropes from the six masts in the plan, the public scale and the cloth.
 	var nav := m + Vector3.UP * 11.2
 	var ringr := 8.0
 	_lager = FJARR
 	_lagg("tunnring", Transform3D(Basis.from_scale(Vector3(ringr, ringr * 1.3, ringr)), nav), Color("cf9a55"), BRONS)
-	for n in [0, 1, 2, 4, 5, 6, 8, 9, 10]:
-		var p: Vector3 = hus[n]
-		var a: float = n / 12.0 * TAU + 0.13
-		var topp := p + Vector3.UP * 14.2
-		var kran: bool = n == 1 or n == 8
+	var heads: Array[Vector3] = []
+	var angles: Array[float] = []
+	for q: Vector2 in MASTS:
+		heads.append(_mark(LETH + q) + Vector3.UP * 13.3)
+		angles.append(q.angle())
+	for n in MASTS.size():
+		var out := Vector3(cos(angles[n]), 0, sin(angles[n]))
 		_lager = FJARR
-		if not kran:
-			_stang(p + Vector3.UP * 4.7, topp + Vector3.UP * 0.9, 0.17, Color("6d4c34"), TRA)
-			_lagg("klot", Transform3D(Basis.from_scale(Vector3(0.28, 0.36, 0.28)), topp + Vector3.UP * 1.1), Color("e2ac5f"), BRONS)
-			_vimpel(topp + Vector3.UP * 0.7, Vector3(-sin(a), 0, cos(a)), 1.0, 2.1, [Color("c54227"), Color("2f7f86"), Color("e0a63f")][n % 3])
+		_vimpel(heads[n], out.cross(Vector3.UP), 1.0, 2.1, [Color("c54227"), Color("2f7f86"), Color("e0a63f")][n % 3])
 		_lager = NARA
-		_vimpellina(topp, nav + Vector3(cos(a), 0, sin(a)) * ringr, 1.7, 0, [], true)
-	for d: Array in [[0, 1, "c9542f"], [1, 2, "e2b25a"], [4, 5, "2e7d86"], [5, 6, "e6c98d"], [8, 9, "7a3a58"], [9, 10, "cf6a34"]]:
-		_segel(hus[d[0]] + Vector3.UP * 14.0, hus[d[1]] + Vector3.UP * 14.0, nav, ringr, float(d[0]) / 12.0 * TAU + 0.13, float(d[1]) / 12.0 * TAU + 0.13, Color(str(d[2])))
-	_kran(hus[8], 8.0 / 12.0 * TAU + 0.13 + 0.55, true)
-	_kran(hus[1], 1.0 / 12.0 * TAU + 0.13 - 0.55, false)
+		_vimpellina(heads[n], nav + out * ringr, 0.6, 0, [], true)
+	for d: Array in [[0, 1, "c9542f"], [2, 3, "e2b25a"], [4, 5, "2e7d86"]]:
+		_segel(heads[d[0]], heads[d[1]], nav, ringr, angles[d[0]], angles[d[1]], Color(str(d[2])))
+	# One crane on each quay, both with their arm out over the boats.
+	_kran(_mark(LETH + Vector2(-15, 13)), PI - 0.12, true)
+	_kran(_mark(LETH + Vector2(-26.3, 33)), PI + 0.2, false)
 	_vagen(nav, ringr)
-	# The paving traces the trade routes in four colours.
 	_ram = Transform3D.IDENTITY
-	_lager = GOLV
-	var hallfarg := func(p: Vector2, r: float) -> Color:
-		var o := p - LETH
-		if p.distance_to(LETH + Vector2(0, 24)) < 3.8: return Color(0, 0, 0, 0)
-		for k in 3:
-			var w := k / 3.0 * TAU + 0.6
-			if p.distance_to(LETH + Vector2(cos(w), sin(w)) * 14.0) < 1.7: return Color(0, 0, 0, 0)
-		var f := Color("cdbb9b").lerp(Color("ab9a86"), _s.randf())
-		var strale := absf(angle_difference(fposmod(o.angle(), TAU / 8.0), TAU / 16.0))
-		if r < 21.0 and strale < 0.3 * (1.0 - r / 23.0): f = [Color("b5553b"), Color("3f7f85"), Color("d0a04c"), Color("76506a")][int(fposmod(o.angle(), TAU) / (TAU / 8.0)) % 4]
-		elif absf(r - 21.8) < 0.9: f = Color("6f6a70")
-		return f
-	_stenlaggning(LETH, 2.2, 33.0, 1.6, hallfarg)
-	for d: Array in [["AppleStall", 0, 35.0, 0.0], ["SealedCrate", 4, 36.2, 0.09], ["SealedCrate", 4, 36.0, 0.13], ["SealedCrate", 9, 36.2, -0.1], ["FlourSack", 8, 36.0, 0.1], ["LongTable", 5, 34.4, 0.16], ["SurveyPipes", 9, 35.8, 0.12]]:
-		var a := float(d[1]) / 12.0 * TAU + 0.13 + float(d[3])
-		_rekvisita(d[0], _mark(LETH + Vector2(cos(a), sin(a)) * float(d[2])), PI * 0.5 - a, false)
+	for d: Array in [["AppleStall", -7.4, 14.2, -0.2], ["SealedCrate", -25.9, 27.2, 0.2], ["SealedCrate", -26.1, 28.6, 0.5], ["SealedCrate", -17.4, 6.6, -0.3], ["SurveyPipes", 15.8, 2.2, 1.2]]:
+		_rekvisita(d[0], _mark(LETH + Vector2(d[1], d[2])), d[3], false)
 	_ut(220.0)
 	# Moving parts must not reseed the next district's procedural details.
 	var state := _s.state
 	for rig in _hoists: _rig_load(rig)
 	_s.state = state
-
-func _markis(farg: Color) -> void:
-	var ram := _ram
-	var form := func(u: float, w: float) -> Vector3:
-		var v := PI * 0.5 + (w - 0.5) * 1.7
-		var r := lerpf(2.45, 4.0, u)
-		return ram * Vector3(cos(v) * r, 2.2 - 0.34 * u - 0.12 * sin(u * PI) - 0.05 * absf(sin(w * PI * 6.0)) * u, sin(v) * r)
-	_duk(form, 5, 18, farg, _tyg_mat, 0.12, 170.0)
-	for w: float in [PI * 0.5 - 0.84, PI * 0.5 + 0.84]:
-		_stang(Vector3(cos(w) * 2.5, 1.35, sin(w) * 2.5), Vector3(cos(w) * 3.95, 1.86, sin(w) * 3.95), 0.045, Color("6b4a33"), TRA)
 
 func _segel(a: Vector3, b: Vector3, nav: Vector3, r: float, va: float, vb: float, farg: Color) -> void:
 	var ra := nav + Vector3(cos(va), 0, sin(va)) * r

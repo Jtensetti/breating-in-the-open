@@ -1,11 +1,17 @@
-//! Ground plans of the home villages. Streets come first and follow the land,
+//! Ground plans of the home villages and of Leth, which comes last as number four. Streets come first and follow the land,
 //! houses crowd them, and yards fill what is left. Server, movement and client
-//! read the same plan. All numbers are metres from the village centre `by(i)`,
+//! read the same plan. All numbers are metres from the village centre `home(i)`,
 //! x to the east and z to the south.
 use super::*;
 use std::sync::OnceLock;
 mod plans;
-use plans::{BRINDLEWICK, CROWS_REST, KETTLE, REEDLE, RISERS, lagoon};
+use plans::{BRINDLEWICK, CROWS_REST, CUT, KETTLE, LETH, REEDLE, RISERS, cut, lagoon};
+
+/// The home villages and the trading city.
+pub const COUNT: usize = 5;
+/// The trading city.
+pub const TRADE: usize = 4;
+pub fn home(i: usize) -> Vec2 { if i == TRADE { LA } else { by(i) } }
 
 /// What a house is for. The client draws each one differently.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -13,7 +19,7 @@ pub enum House { Oven, Cottage, Inn, Forge, Barn }
 
 /// Small things. Their footprint is their collision.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum Kind { Chimney, Wall, Table, Barrel, Logs, Cart, Basin, Deck, Sacks, Roof, Quay, Arcade, Jetty, Stage, Awning, Boat, Drowned, Rack, Mast, Well, Ring, Crag, Banner, Line, Reeds, Lilies }
+pub enum Kind { Chimney, Wall, Table, Barrel, Logs, Cart, Basin, Deck, Sacks, Roof, Quay, Arcade, Jetty, Stage, Awning, Boat, Drowned, Rack, Mast, Crane, Well, Ring, Crag, Banner, Line, Reeds, Lilies }
 
 /// Half width, half depth, eave and ridge of a house with corners. The door
 /// is in the gable. Old Kettle builds round instead.
@@ -26,6 +32,9 @@ pub fn form(i: usize, house: House) -> Option<[f32; 4]> {
         // Flat roofs. The ridge is the top of the parapet.
         (3, House::Cottage) => [3.4, 3.2, 3.5, 4.1], (3, House::Inn) => [5., 4.6, 6.9, 7.6], (3, House::Oven) => [4.4, 3.8, 4.2, 4.8],
         (3, House::Forge) => [4., 3.8, 4., 4.6], (3, House::Barn) => [4.4, 4.2, 4.2, 4.8],
+        // Limewash on two floors, and three for the exchange.
+        (4, House::Cottage) => [3.3, 3.8, 5.5, 7.5], (4, House::Inn) => [5., 5.4, 8.5, 11.2], (4, House::Oven) => [4.3, 4.6, 5.7, 8.1],
+        (4, House::Forge) => [4., 4.3, 4.1, 6.4], (4, House::Barn) => [4.2, 5.2, 4.3, 6.8],
         _ => return None,
     })
 }
@@ -74,8 +83,8 @@ pub struct Plan {
     /// Open ground: centre and the two radii.
     square: (P, P),
     /// In the order of the old ring, so that every object keeps its id:
-    /// forge, three houses, barn, four houses.
-    houses: [(House, P); 9],
+    /// forge, three houses, barn, four houses. Leth has two houses, a forge and a barn three times.
+    houses: &'static [(House, P)],
     /// The level of the ground before streets and plots, and how far the plan holds.
     ground: fn(Vec2) -> f32,
     hold: fn(Vec2) -> f32,
@@ -88,34 +97,35 @@ pub struct Plan {
     /// Low yard walls as chains of points.
     walls: &'static [&'static [P]],
     things: &'static [(Kind, P, f32)],
-    /// Where the eight neighbours work.
-    folk: [P; 8],
+    /// Where the eight neighbours work. In Leth twelve, then eight guards and four mounts.
+    folk: &'static [P],
     tree: Objekt,
     trees: &'static [(P, f32)],
 }
 
-fn plan(i: usize) -> &'static Plan { [&KETTLE, &BRINDLEWICK, &CROWS_REST, &REEDLE][i] }
+fn plan(i: usize) -> &'static Plan { [&KETTLE, &BRINDLEWICK, &CROWS_REST, &REEDLE, &LETH][i] }
 
 fn v(p: P) -> Vec2 { vec2(p.0, p.1) }
 
 /// Metres outside the paving. Negative on it.
 pub fn off_street(p: Vec2) -> f32 {
-    let Some((q, plan)) = near(p, 78.) else { return f32::INFINITY };
+    let Some((_, q, plan)) = near(p, 78.) else { return f32::INFINITY };
     let ((x, z), (a, b)) = plan.square;
     let d = q - vec2(x, z);
     let square = ((d / vec2(a, b)).length() - 1.) * a.min(b);
     plan.streets.iter().flat_map(|(w, line)| line.windows(2).map(move |s| segavst(q, v(s[0]), v(s[1])) - w)).fold(square, f32::min)
 }
-fn near(p: Vec2, reach: f32) -> Option<(Vec2, &'static Plan)> {
-    (0..4).find_map(|i| { let q = p - by(i); (q.length_squared() < reach * reach).then(|| (q, plan(i))) })
+fn near(p: Vec2, reach: f32) -> Option<(usize, Vec2, &'static Plan)> {
+    // The city reaches further than a village.
+    (0..COUNT).find_map(|i| { let (q, r) = (p - home(i), if i == TRADE { reach + 22. } else { reach }); (q.length_squared() < r * r).then(|| (i, q, plan(i))) })
 }
 
 /// Ground that wild plants leave to the village.
 pub(super) fn taken(p: Vec2) -> bool {
-    off_street(p) < 3. || (0..4).any(|i| p.distance(by(i)) < 150. && towers(i).any(|(q, _)| p.distance(q) < 5.))
+    off_street(p) < 3. || p.distance_squared(LA) < 130. * 130. && cut(p - LA) < 9. || (0..COUNT).any(|i| p.distance(home(i)) < 150. && towers(i).any(|(q, _)| p.distance(q) < 5.))
 }
-/// The arms of the mere inside Brindlewick. No swell reaches them.
-pub fn sheltered(p: Vec2) -> bool { p.distance_squared(by(1)) < 84. * 84. }
+/// The arms of the mere inside Brindlewick and the harbour of Leth. No swell reaches them.
+pub fn sheltered(p: Vec2) -> bool { p.distance_squared(by(1)) < 84. * 84. || p.distance_squared(LA) < 130. * 130. }
 /// Snow lies on the crag of Crow's Rest all year. Feet keep the streets bare.
 pub(super) fn snow(p: Vec2) -> bool {
     let d = p.distance(by(2));
@@ -124,18 +134,19 @@ pub(super) fn snow(p: Vec2) -> bool {
 
 /// Terraces and yards that somebody waters. Turf grows here where the land is bare.
 pub(super) fn garden(p: Vec2) -> bool {
-    near(p, 130.).is_some_and(|(q, _)| off_street(p) > 1.6 && brus(p.x * 0.09, p.y * 0.09 + 40.) > mjuk(70., 130., q.length()) * 0.7 + 0.22)
+    near(p, 130.).is_some_and(|(_, q, _)| off_street(p) > 1.6 && brus(p.x * 0.09, p.y * 0.09 + 40.) > mjuk(70., 130., q.length()) * 0.7 + 0.22)
 }
 
 /// The ground under the plan: the lie of the land first, then the streets cut
 /// into it, then a level plot under every house.
 pub(super) fn relief(p: Vec2, land: f32) -> f32 {
-    let Some((q, plan)) = near(p, 130.) else { return land };
+    let Some((i, q, plan)) = near(p, 130.) else { return land };
     let mut y = lerp(land, (plan.ground)(q), (plan.hold)(q));
     if let Some((off, level)) = grade(plan, q) {
+        // The bank of a paved quay stops at its stones.
+        let off = if i == TRADE { off.max(2.9 * mjuk(1.5, 0.2, cut(q))) } else { off };
         y = lerp(y, lerp(land, level, (plan.hold)(q)), mjuk(2.9, 0.5, off));
     }
-    let i = (0..4).find(|&i| p.distance_squared(by(i)) < 130. * 130.).unwrap();
     for h in houses(i) {
         let r = 2.6 * h.s;
         let d = p.distance(h.at);
@@ -159,7 +170,7 @@ fn grade(plan: &Plan, q: Vec2) -> Option<(f32, f32)> {
 
 /// The street out of village `i` whose gate lies nearest the line to `far`.
 pub fn way_out(i: usize, far: Vec2) -> impl Iterator<Item = Vec2> {
-    let (plan, home) = (plan(i), by(i));
+    let (plan, home) = (plan(i), home(i));
     let gate = |l: &[P]| { let g = home + v(l[l.len() - 1]); g.distance(home.lerp(far, (g.distance(home) / far.distance(home)).min(1.))) };
     let line = plan.streets[..plan.gates].iter().map(|s| s.1).min_by(|s, t| gate(s).total_cmp(&gate(t))).unwrap();
     line[1..].iter().map(move |&q| home + v(q))
@@ -167,8 +178,8 @@ pub fn way_out(i: usize, far: Vec2) -> impl Iterator<Item = Vec2> {
 
 /// The thoroughfares bend with the streets. Everything beyond the gates keeps its line.
 pub(super) fn bend(links: &mut Vec<(Vec2, Vec2)>) {
-    for i in 0..4 {
-        let home = by(i);
+    for i in 0..COUNT {
+        let home = home(i);
         let old = std::mem::take(links);
         for (a, b) in old {
             let Some(far) = (if a == home { Some(b) } else if b == home { Some(a) } else { None }) else { links.push((a, b)); continue };
@@ -183,7 +194,7 @@ pub(super) fn bend(links: &mut Vec<(Vec2, Vec2)>) {
 pub struct Spot { pub house: House, pub at: Vec2, pub s: f32, pub yaw: f32, pub level: f32 }
 /// The houses of a village, each turned to the nearest street. The nine old ones come first.
 pub fn houses(i: usize) -> &'static [Spot] {
-    static ALL: OnceLock<[Vec<Spot>; 4]> = OnceLock::new();
+    static ALL: OnceLock<[Vec<Spot>; COUNT]> = OnceLock::new();
     &ALL.get_or_init(|| std::array::from_fn(|i| {
         let plan = plan(i);
         // Old Kettle's ovens never open on the bakers' step.
@@ -197,12 +208,12 @@ pub fn houses(i: usize) -> &'static [Spot] {
                 (a.lerp(b, t), plan.grades.get(k).map(|g| lerp(g[j], g[j + 1], t)))
             }).min_by(|a, b| a.0.distance(q).total_cmp(&b.0.distance(q))).unwrap();
             let d = street - q;
-            Spot { house, at: by(i) + q, s: scale(i, house), yaw: d.x.atan2(d.y), level: step.or(level).unwrap_or_else(|| (plan.ground)(q)) }
+            Spot { house, at: home(i) + q, s: scale(i, house), yaw: d.x.atan2(d.y), level: step.or(level).unwrap_or_else(|| (plan.ground)(q)) }
         }).collect()
     }))[i]
 }
 pub fn house(p: Vec2) -> Option<(usize, &'static Spot)> {
-    let i = (0..4).find(|&i| p.distance_squared(by(i)) < 150. * 150.)?;
+    let i = (0..COUNT).find(|&i| p.distance_squared(home(i)) < 150. * 150.)?;
     houses(i).iter().find(|h| h.at.distance_squared(p) < 0.25).map(|h| (i, h))
 }
 /// The walls of a house with corners, up to the lower part of its roof.
@@ -213,9 +224,9 @@ pub(super) fn body(o: &Obj) -> Option<Hinder> {
     Some(Hinder { id: o.id, surface: if i == 3 { Mark::Sten } else { Mark::Tra }, ..Hinder::lada(o.pos.x, o.pos.z, x, z, -h.yaw, o.pos.y - 1.5, o.pos.y + top) })
 }
 /// The tower objects of a village and their scale.
-pub fn towers(i: usize) -> impl Iterator<Item = (Vec2, f32)> { plan(i).towers.iter().map(move |&(p, s)| (by(i) + v(p), s)) }
+pub fn towers(i: usize) -> impl Iterator<Item = (Vec2, f32)> { plan(i).towers.iter().map(move |&(p, s)| (home(i) + v(p), s)) }
 /// Where neighbour `k` of village `i` works.
-pub fn neighbour(i: usize, k: usize) -> Vec2 { by(i) + v(plan(i).folk[k]) }
+pub fn neighbour(i: usize, k: usize) -> Vec2 { home(i) + v(plan(i).folk[k]) }
 /// Where somebody passes by, between house `j` and the next.
 pub fn errand(i: usize, j: usize) -> (Vec2, Vec2) {
     let line = plan(i).streets[j % 4].1;
@@ -237,15 +248,15 @@ pub fn pieces() -> &'static [Piece] {
     static ALL: OnceLock<Vec<Piece>> = OnceLock::new();
     ALL.get_or_init(|| {
         let mut out = vec![];
-        for i in 0..4 {
+        for i in 0..COUNT {
             let plan = plan(i);
             let piece = |kind, at, rot, half, tall| Piece { kind, home: i, at, rot, half, tall };
-            let seat = |q: Vec2| { let p = by(i) + q; vec3(p.x, surface_floor(p.x, p.y), p.y) };
+            let seat = |q: Vec2| { let p = home(i) + q; vec3(p.x, surface_floor(p.x, p.y), p.y) };
             for h in houses(i) {
                 let out_ = vec2(h.yaw.sin(), h.yaw.cos());
                 if let Some([x, z, eave, ridge]) = form(i, h.house) {
                     let side = vec2(out_.y, -out_.x);
-                    let base = seat(h.at - by(i));
+                    let base = seat(h.at - home(i));
                     // The upper half of a pitched roof.
                     if i != 3 { out.push(piece(Kind::Roof, base + Vec3::Y * lerp(eave, ridge, 0.3), -h.yaw, vec2(x * 0.42, z), (ridge - eave) * 0.6)); }
                     if h.house == House::Barn || i == 3 && h.house != House::Forge && h.house != House::Inn { continue; }
@@ -258,7 +269,7 @@ pub fn pieces() -> &'static [Piece] {
                     House::Oven => (1.95, 10.9, 0.), House::Forge => (1.8, 11.4, 0.),
                     House::Inn => (1.05, 10.4, 0.9), House::Cottage => (0.8, 7.6, 0.7), House::Barn => continue,
                 };
-                let q = h.at - by(i) - out_ * away * h.s;
+                let q = h.at - home(i) - out_ * away * h.s;
                 out.push(piece(Kind::Chimney, seat(q), 0., vec2(r, 0.), tall));
             }
             for line in plan.walls {
@@ -280,7 +291,7 @@ pub fn pieces() -> &'static [Piece] {
                     Logs => (vec2(1.2, 0.42), 1.25), Cart => (vec2(1.35, 0.78), 1.15),
                     Jetty => (vec2(3.4, 1.), 0.3), Stage => (vec2(4.8, 2.5), 0.3), Awning => (vec2(1.9, 1.5), 2.85),
                     Boat => (vec2(2.2, 0.72), 0.75), Drowned => (vec2(3.1, 3.9), 2.7), Rack => (vec2(1.5, 0.3), 1.7),
-                    Mast => (vec2(0.4, 0.), 13.5), Well => (vec2(1.9, 0.), 0.95), Ring => (vec2(6.6, 1.3), 1.6), Crag => (vec2(1.9, 1.3), 1.7),
+                    Mast => (vec2(if i == TRADE { 0.22 } else { 0.4 }, 0.), 13.5), Crane => (vec2(0.85, 0.), 5.), Well => (vec2(1.9, 0.), 0.95), Ring => (vec2(6.6, 1.3), 1.6), Crag => (vec2(1.9, 1.3), 1.7),
                     Banner => (vec2(0.55, 0.1), 4.2), Line => (vec2(5., 0.1), 4.4), Reeds => (vec2(2.2, 0.9), 1.9), Lilies => (vec2(2.4, 1.6), 0.05),
                     _ => (vec2(0.85, 0.42), 0.75),
                 };
@@ -316,6 +327,10 @@ pub fn pieces() -> &'static [Piece] {
                     out.push(piece(Kind::Arcade, seat(d * (r - 0.6)).with_y(low.y), a + std::f32::consts::FRAC_PI_2, vec2(2.14, 1.6), high.y - low.y + 0.14));
                 }
             } }
+            if i == TRADE { harbour(&mut |kind, at: Vec2, rot, half, low: f32, top: f32| {
+                let at = seat(at);
+                out.push(piece(kind, vec3(at.x, low, at.z), rot, half, top - low));
+            }); }
             // One level channel from the hill to the square.
             let Some(spring) = plan.spring else { continue };
             let level = 10. + CHANNEL;
@@ -328,6 +343,37 @@ pub fn pieces() -> &'static [Piece] {
         }
         out
     })
+}
+/// The two quays of Leth: a low one along the water, and above it the wall that
+/// carries the city. The western road crosses the head of the harbour on arches.
+fn harbour(add: &mut dyn FnMut(Kind, Vec2, f32, Vec2, f32, f32)) {
+    let floor = |q: Vec2| surface_floor(LA.x + q.x, LA.y + q.y);
+    for &(a, b, r) in CUT {
+        let (a, b) = (v(a), v(b));
+        let (d, n) = (b - a, ((b - a).length() / 2.6).ceil());
+        for side in [-1., 1.] { for k in 0..n as usize {
+            // East is to the left of the line as it runs south.
+            let (at, out) = (a.lerp(b, (k as f32 + 0.5) / n), -d.normalize().perp() * side);
+            let q = at + out * (r + 0.75);
+            if (-0.1..0.9).contains(&cut(q)) && (2.6..72.).contains(&q.y) { add(Kind::Quay, q, d.y.atan2(d.x), vec2(d.length() / n * 0.5 + 0.06, 0.8), -1.6, 1.96); }
+        } }
+        let n = (d.length() / 4.2).round();
+        for k in 0..n as usize {
+            let (at, out) = (a.lerp(b, (k as f32 + 0.5) / n), -d.normalize().perp());
+            let q = at + out * (r + 7.9);
+            let (low, high) = (floor(at + out * (r + 4.6)), floor(at + out * (r + 10.4)));
+            let clear = [-2., 0., 2.].into_iter().all(|t| off_street(LA + q + d.normalize() * t) > 1.4);
+            if q.y > 3.4 && clear && high - low > 1.9 { add(Kind::Arcade, q, out.x.atan2(-out.y), vec2(d.length() / n * 0.5 + 0.04, 2.), low, high + 0.1); }
+        }
+    }
+    for (x, w, low) in [(-49.2, 2.7, 1.9), (-43., 3.5, -1.6), (-36., 3.5, -1.6), (-29., 3.5, -1.6), (-22.9, 2.6, 1.9)] { add(Kind::Arcade, vec2(x, 0.6), 0., vec2(w, 1.5), low, 11.05); }
+    // A viaduct between the two towers brings water down from the hill.
+    let (a, b, level) = (vec2(-51., -66.), vec2(-17.2, -66.), 32.);
+    for k in 0..4 {
+        let at = a.lerp(b, (k as f32 + 0.5) / 4.);
+        add(Kind::Deck, at, 0., vec2(4.85, 1.1), level - 1.2, level);
+        if k > 0 { let q = a.lerp(b, k as f32 / 4.); add(Kind::Arcade, q, 0., vec2(1.2, 1.5), floor(q) - 0.6, level - 1.2); }
+    }
 }
 /// Dressed stone wherever the market island or a causeway meets the water.
 fn quays(plan: &Plan, add: &mut dyn FnMut(Kind, Vec2, f32, Vec2, f32)) {
@@ -358,30 +404,33 @@ pub fn obstacles(p: Vec3, r: f32, out: &mut Vec<Hinder>) {
 
 fn orchard(i: usize) -> impl Iterator<Item = Obj> {
     plan(i).trees.iter().enumerate().map(move |(k, &(q, s))| {
-        let p = by(i) + v(q);
+        let p = home(i) + v(q);
         Obj { sort: plan(i).tree, pos: vec3(p.x, hojd(p.x, p.y) - 0.15, p.y), s, rot: k as f32 * 2.4, id: 0xd500_0000 + (i * 64 + k) as u32 }
     })
 }
 /// A tree somebody planted for its blossom.
 pub fn blossom(o: &Obj) -> bool { o.sort == Objekt::Lov && o.id & 0xfff0_0000 == 0xd500_0000 }
-/// A cypress on the terraces of Reedle.
-pub fn cypress(o: &Obj) -> bool { o.sort == Objekt::Gran && o.id & 0xffff_ffc0 == 0xd500_00c0 }
+/// A cypress on the terraces of Reedle or the hill of Leth.
+pub fn cypress(o: &Obj) -> bool { o.sort == Objekt::Gran && matches!(o.id & 0xffff_ffc0, 0xd500_00c0 | 0xd500_0100) }
 /// Trees in the yards. They come after every older object.
 pub(super) fn add_to(objects: &mut Vec<(bool, Obj)>) {
-    for i in 0..4 {
+    for i in 0..COUNT {
         objects.extend(orchard(i).map(|o| (false, o)));
-        for (k, h) in houses(i).iter().enumerate().skip(9) {
+        for (k, h) in houses(i).iter().enumerate().skip(plan(i).houses.len()) {
             let pos = vec3(h.at.x, hojd(h.at.x, h.at.y), h.at.y);
             objects.push((false, Obj { sort: Objekt::Hydda, pos, s: h.s, rot: -h.yaw, id: 0xd500_0800 + (i * 64 + k) as u32 }));
         }
     }
+    // The old city had none. Theirs come after everything else.
+    for (k, (q, s)) in towers(TRADE).enumerate() { objects.push((false, Obj { sort: Objekt::Torn, pos: vec3(q.x, hojd(q.x, q.y), q.y), s, rot: 0., id: 0xd500_0a00 + k as u32 })); }
 }
 
 /// Whoever logged out on the old lawn must not wake inside a wall.
 /// Moves to the nearest open ground, and leaves everybody else alone.
 pub fn restore(p: Vec3) -> Vec3 {
     if ar_under(p.y) || p.y > 125. { return p; }
-    let Some(i) = (0..4).find(|&i| by(i).distance(vec2(p.x, p.z)) < 150.) else { return p };
+    let Some(i) = (0..COUNT).find(|&i| home(i).distance(vec2(p.x, p.z)) < 150.) else { return p };
+    let lawn = if i == TRADE { 11. } else { 10. };
     let cyl = |q: Vec2, r: f32, y: f32, tall: f32| Hinder::cyl(q.x, q.y, r, y - 0.8, y + tall);
     let solid: Vec<Hinder> = pieces().iter().filter_map(Piece::solid)
         .chain(houses(i).iter().filter_map(|h| {
@@ -392,10 +441,10 @@ pub fn restore(p: Vec3) -> Vec3 {
         .chain(orchard(i).filter_map(|o| o.hinder())).collect();
     let man = crate::kropp::MANNISKA;
     let free = |q: Vec3| !solid.iter().any(|h| h.y0 < q.y + man.h && h.y1 > q.y && h.avst(q.x, q.z).0 < man.r);
-    // The old lawn lay level at ten metres. Stand on today's ground, unless something carries you.
+    // The old lawn lay level at ten metres, and at eleven in Leth. Stand on today's ground, unless something carries you.
     let on = solid.iter().find(|h| h.avst(p.x, p.z).0 < man.r && (h.y1 - p.y).abs() < 0.4);
     let p = on.map_or(p, |h| p.with_y(h.y1.max(p.y)));
-    let fallen = on.is_none() && (p.y - 10.).abs() < 0.9 && by(i).distance(vec2(p.x, p.z)) < 80.;
+    let fallen = on.is_none() && (p.y - lawn).abs() < 0.9 && home(i).distance(vec2(p.x, p.z)) < 80.;
     let p = if fallen { p.with_y(surface_floor(p.x, p.z)) } else { p };
     if free(p) && !(fallen && p.y < 0.2) { return p; }
     (1..40).flat_map(|n| (0..16).map(move |k| {
@@ -429,8 +478,8 @@ mod test {
     fn every_street_is_open_and_every_house_stands_beside_one() {
         let world = Varld::ny();
         let mut faults = Faults(vec![]);
-        for i in 0..4 {
-            let (plan, home) = (plan(i), by(i));
+        for i in 0..COUNT {
+            let (plan, home) = (plan(i), home(i));
             for (w, line) in plan.streets {
                 for s in line.windows(2) {
                     let (a, b) = (home + v(s[0]), home + v(s[1]));
@@ -470,6 +519,10 @@ mod test {
             let blocked = solids(&world, vec3(q.x, world.hojd(q.x, q.y, false), q.y), r);
             faults.check(blocked.iter().all(|h| h.y1 - h.y0 < 2.), || format!("{what} {q} {}", brief(&blocked)));
         };
+        for k in 0..plan(TRADE).folk.len() { clear(neighbour(TRADE, k), 0.4, &format!("Leth {k}")); }
+        clear(LA + vec2(3., 4.), 0.4, "Bram Oakes");
+        clear(LA + vec2(5., 6.), 1.2, "shelter");
+        assert!((world.hojd(LA.x, LA.y, false) - 11.).abs() < 0.1);
         for i in 0..4 {
             for k in 0..8 { clear(neighbour(i, k), 0.4, &format!("{i} neighbour {k}")); }
             for j in 0..9 { clear(errand(i, j).0, 0.5, &format!("{i} errand {j}")); }
@@ -492,12 +545,13 @@ mod test {
     fn an_old_position_in_the_village_is_still_a_place_to_stand() {
         let world = Varld::ny();
         let mut faults = Faults(vec![]);
-        for i in 0..4 {
+        for i in 0..COUNT {
+            let lawn = if i == TRADE { 11. } else { 10. };
             for (x, z) in (-44..=44).step_by(4).flat_map(|x| (-44..=44).step_by(4).map(move |z| (x as f32, z as f32))) {
-                let q = by(i) + vec2(x, z);
-                let p = restore(vec3(q.x, 10., q.y));
+                let q = home(i) + vec2(x, z);
+                let p = restore(vec3(q.x, lawn, q.y));
                 let floor = world.hojd(p.x, p.z, false).max(0.);
-                faults.check(p.y >= floor - 0.05 && (p.y < floor + 0.3 || p.y < 10.9 && p.y > 9.1), || format!("{i} {x} {z} {p} {floor}"));
+                faults.check(p.y >= floor - 0.05 && (p.y < floor + 0.3 || (p.y - lawn).abs() < 0.9), || format!("{i} {x} {z} {p} {floor}"));
                 faults.check(solids(&world, p, 0.35).is_empty(), || format!("{i} {x} {z} wakes in {:?}", solids(&world, p, 0.35)));
                 assert!(p.distance(vec3(q.x, p.y, q.y)) < 20.);
             }

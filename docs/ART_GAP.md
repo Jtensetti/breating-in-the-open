@@ -27,11 +27,11 @@ AG-08 to AG-14 cover the whole world. One good place does not finish them. Show 
 
 | ID | Status | What the pictures show | What the code says | Done when |
 |---|---|---|---|---|
-| AG-01 | OPEN | [All four home villages](production/critique/home-villages.jpg) are one round stone plate with houses set like the hours on a clock | Confirmed. `platsobjekt` in `karna/src/varld.rs` puts nine houses on a 27 m circle and towers on a 41 m circle, then flattens 44 m of ground. Leth has twelve houses on a 40 m circle | Streets come first and follow the land. Each village has its own plan: a road, a shore, a hillside, a crossing |
-| AG-02 | OPEN | Squares the size of playing fields. The whole village shows at once | Follows from AG-01 | A street is one to two times as wide as its houses are high. A bend or a corner hides what comes next |
-| AG-03 | OPEN | Houses stand straight on the lawn | Home villages have no plots | Walls, fences, gates, garden beds, woodpiles and sheds fill the space between houses, grouped against walls |
-| AG-04 | OPEN | The same hearth and bunting in all four, in new colours | Each village has one landmark of its own, lost on the same plan | The trade shapes the place: ovens and aqueduct, boats and water, cliff and watch, bells and market |
-| AG-05 | OPEN | Straight cones and prisms, chimneys like pipes | Home houses are eight-sided drums with a cone roof | Roof ridges sag, eaves flare and show thick tiles, chimneys taper, openings have arch stones |
+| AG-01 | READY_FOR_REVIEW | [All four home villages](production/critique/home-villages.jpg) are one round stone plate with houses set like the hours on a clock | Confirmed. `platsobjekt` in `karna/src/varld.rs` puts nine houses on a 27 m circle and towers on a 41 m circle, then flattens 44 m of ground. Leth has twelve houses on a 40 m circle | Streets come first and follow the land. Each village has its own plan: a road, a shore, a hillside, a crossing |
+| AG-02 | READY_FOR_REVIEW | Squares the size of playing fields. The whole village shows at once | Follows from AG-01 | A street is one to two times as wide as its houses are high. A bend or a corner hides what comes next |
+| AG-03 | READY_FOR_REVIEW | Houses stand straight on the lawn | Home villages have no plots | Walls, fences, gates, garden beds, woodpiles and sheds fill the space between houses, grouped against walls |
+| AG-04 | READY_FOR_REVIEW | The same hearth and bunting in all four, in new colours | Each village has one landmark of its own, lost on the same plan | The trade shapes the place: ovens and aqueduct, boats and water, cliff and watch, bells and market |
+| AG-05 | READY_FOR_REVIEW | Straight cones and prisms, chimneys like pipes | Home houses are eight-sided drums with a cone roof | Roof ridges sag, eaves flare and show thick tiles, chimneys taper, openings have arch stones |
 | AG-06 | OPEN | Town houses are flat boxes with painted timber, set on bare ground | Walls are straight panels. Streets and plans are varied, the fronts are not | Timber, sills, plinths and eaves stand out and cast shade. No long flat wall at street level |
 | AG-07 | OPEN | [Wide doors](production/critique/people-snow-town.jpg) open on large bare rooms | Ordinary doors are 2.35 m high, 1.3 times a person, and about 2 m wide. Shops are 2.67 m high and 2.5 m wide. Many rooms are furnished, the largest are bare | Doors suit the people who use them. What shows through an open door is furnished and lit, or the door is shut |
 | AG-08 | READY_FOR_REVIEW | Flat midtones, and bright things that are only yellow | Tone mapping is linear. Glow is on and weak by day | Highlights roll off, fire and molten metal glow and light what is near them |
@@ -61,10 +61,13 @@ A row that names several places stays `OPEN` in the table above until the last o
 | Place | Rows | Status | Pictures | What still differs from the target |
 |---|---|---|---|---|
 | Whole world, light and water | AG-08 to AG-14 | READY_FOR_REVIEW | [Before and after in seven landscapes](production/evidence/light-before-after.jpg) | The ash land is one flat red. Halls keep their old light until their own batch |
-| Old Kettle | AG-01 to AG-05, AG-07, AG-19, AG-20 | READY_FOR_REVIEW | [Beside D1 and D2](production/evidence/kettle-beside-d1.jpg) | Residents wear the same dark red apron. The underside of the eaves is plain. The waterfall is a flat sheet. No mule carts pass |
+| Old Kettle | AG-01 to AG-05. Its part of AG-07, AG-19 and AG-20 | READY_FOR_REVIEW | [Beside D1 and D2](production/evidence/kettle-beside-d1.jpg) | Residents wear the same dark red apron. The underside of the eaves is plain. The waterfall is a flat sheet. No mule carts pass |
 | Kite's End | AG-26, AG-12 to AG-14 close up | READY_FOR_REVIEW | [Beside its image, by day, at dusk, at night and in rain](production/evidence/kites-end-beside-target.jpg) | The brook spills a hand's height into the pool where the image has a small fall. Houses stand all round, so the far islands show only in gaps. Little frames the first view from close by |
 | Residents, everywhere | AG-15 to AG-17 | READY_FOR_REVIEW | [Beside the review's picture](production/evidence/people-beside-critique.jpg) | Folds are still flat planes up close. The far background softens in talk, the near wall does not. Reduced motion turns both the framing and the softness off. The villages' own craftspeople use an older body |
-| Brindlewick, Crow's Rest, Reedle and Leth | AG-01 to AG-05, AG-07, AG-19 | OPEN | | Still rings of houses on a flat plate |
+| Brindlewick | AG-01 to AG-05 | READY_FOR_REVIEW | [Beside E1, by day, at dusk, at night and in rain](production/evidence/brindlewick-beside-e1.jpg) | The entry view has a wide plain bank in front, and the low sun flares in it. The many far keels look alike |
+| Crow's Rest | AG-01 to AG-05 | READY_FOR_REVIEW | [Beside F1](production/evidence/crows-rest-beside-f1.jpg) | The mountain behind is rounder and lower than the plate's, no cloud lies below the cliff, and the hall stands out less |
+| Reedle | AG-01 to AG-05 | READY_FOR_REVIEW | [Beside G1 and G2](production/evidence/reedle-beside-g1-g2.jpg) | The paving of the square is large and open. Few people and no herd are in the first view |
+| Leth | AG-01 to AG-05 | READY_FOR_REVIEW | [Beside J1](production/evidence/leth-beside-j1.jpg) | The hill and its viaduct are lower than the plate's. The quay has fewer traders, and their goods stand further from the water |
 
 ## Where the reviews are wrong
 

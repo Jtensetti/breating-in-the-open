@@ -104,9 +104,10 @@ mod tests {
     #[test]
     fn original_approaches_and_landings_keep_their_level() {
         let check = |p: Vec2| {
-            // A planned village has terraces in place of the level disc. Its own
-            // test holds the grade of every street.
-            if (0..4).any(|i| p.distance(by(i)) < 84.) {
+            // A planned village, and since the harbour was dug also Leth, has
+            // terraces in place of the level disc. Its own test holds the grade
+            // of every street.
+            if (0..4).any(|i| p.distance(by(i)) < 84.) || p.distance(LA) < 100. {
                 return;
             }
             let previous = surface(p.x, p.y, false);

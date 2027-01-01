@@ -9,7 +9,7 @@ Use a row before placing anything new. A prop should belong to one of its three 
 | Place | Built as | What changed, and what shows it | Used now as |
 |---|---|---|---|
 | Kite's End | A school meadow with a ferry landing for the children | The ground lifted in year 0. The railing and the gap where the school stood remain. | A first landing with a wind lift, fruit trees and Mara Finch's repair yard |
-| Leth | A work camp between two harbours, 92 years before the Accord | The water level split the harbours. Two quays at two heights use the same bronze fittings. | A neutral trading city |
+| Leth | A work camp between two harbours, 92 years before the Accord | The water level split the harbours. Two quays at two heights use the same bronze fittings, and a crane on each passes the cargo up. | A neutral trading city |
 | Kharoven | Hearths along a warm animal trail on the rim of a volcano | Forges followed the heat. Small vents were bricked up in a different red. | Homeland of The Hearthbound |
 | Merrowen | Fishing streets on a low shore | The streets went under in year 0. Doors open at three heights. | Homeland of The Merefolk |
 | Skeld | Hostels a day's walk apart across the snow | Landslides cut the trail. Ropes with old scars mark the way home. | Homeland of The Skeld Watch |

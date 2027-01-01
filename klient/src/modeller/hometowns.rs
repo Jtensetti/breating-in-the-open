@@ -1,17 +1,18 @@
 //! W-04 through W-07. The same village objects and collision bounds
 //! are used by the server, the local world and both rendering distances.
-//! Styles 0–9 belong to ordinary buildings, the islands and outer ports.
+//! Styles 0–9 belong to ordinary buildings, the islands and outer ports, and
+//! 34–45 to single landmarks.
 use crate::bygg::{B, M4};
 use karna::varld::villages::{self, House, SMALL};
-use karna::varld::{Obj, Objekt, by};
+use karna::varld::{Obj, Objekt};
 use karna::{Vec3, vec2};
 
 pub(crate) mod gabled;
 pub(crate) mod kettle;
 
-pub(crate) const FIRST: u8 = 10;
-/// The styles of the four villages. Cypresses and the schools come after them.
-pub(crate) const ALL: std::ops::Range<u8> = FIRST..FIRST + 4 * STRIDE;
+pub(crate) const FIRST: u8 = 46;
+/// The styles of the four villages and of Leth.
+pub(crate) const ALL: std::ops::Range<u8> = FIRST..FIRST + villages::COUNT as u8 * STRIDE;
 const STRIDE: u8 = 6; // Workshop or post, cottage, inn or landmark. Two LODs each.
 
 pub(crate) fn style(o: &Obj) -> Option<u8> {
@@ -22,7 +23,7 @@ pub(crate) fn style(o: &Obj) -> Option<u8> {
     }
     let p = vec2(o.pos.x, o.pos.z);
     if o.sort == Objekt::Torn {
-        let town = (0..4).find(|&i| p.distance_squared(by(i)) < 160. * 160.)?;
+        let town = (0..villages::COUNT).find(|&i| p.distance_squared(villages::home(i)) < 160. * 160.)?;
         let (_, s) = villages::towers(town).find(|(q, _)| q.distance_squared(p) < 0.25)?;
         return Some(FIRST + town as u8 * STRIDE + if s > 1. { 4 } else { 0 });
     }
@@ -76,8 +77,8 @@ mod tests {
     fn houses_open_on_their_street_and_keep_their_outline() {
         let world = Varld::ny();
         let mut faults = vec![];
-        for home in 0..4 {
-            let at = by(home);
+        for home in 0..villages::COUNT {
+            let at = villages::home(home);
             let mut seen = [0; 2];
             let mut all = vec![];
             world.objekt_nara(vec3(at.x, 10., at.y), 150., |o| all.push(*o));
@@ -113,11 +114,5 @@ mod tests {
         faults.sort();
         faults.dedup();
         assert!(faults.is_empty(), "\n{}", faults.join("\n"));
-    }
-
-    #[test]
-    fn leth_keeps_its_own_houses() {
-        let leth = vec3(karna::varld::LA.x, 11., karna::varld::LA.y);
-        Varld::ny().objekt_nara(leth, 44., |o| assert!(style(o).is_none()));
     }
 }

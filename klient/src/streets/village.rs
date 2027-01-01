@@ -6,11 +6,12 @@ use modeller::hometowns::gabled::{self, STONE as WALLS, blocks, climber, streame
 use modeller::hometowns::kettle::{arch, loaf, masonry, panel};
 use std::f32::consts::{PI, TAU};
 
-const FLAG: [[u32; 7]; 4] = [
+const FLAG: [[u32; 7]; villages::COUNT] = [
     [0xa8927a, 0x98826f, 0xb39f86, 0x8b7768, 0x9f8c78, 0x80706a, 0xab9b84],
     [0xa89c7e, 0x98906f, 0xb8a985, 0x8b8a68, 0xa3946f, 0x868366, 0xb0a47e],
     [0x85828c, 0x74727d, 0x94919a, 0x696772, 0x7f7c87, 0x62606b, 0xa3a3ae],
     [0xdcc098, 0xcfae82, 0xe6cda6, 0xc4a277, 0xd8b98e, 0xbf9d76, 0xe0c69c],
+    [0xd3c4a8, 0xc4b399, 0xddcfb4, 0xb7a794, 0xcbb99c, 0xaf9f90, 0xd8c8a8],
 ];
 const STONE: [u32; 5] = [0x85756c, 0x786a65, 0x948375, 0x675b5f, 0x9d8c7c];
 const WOOD: [u32; 3] = [0x7a5136, 0x8a5f3f, 0x6b4630];
@@ -20,7 +21,7 @@ fn pick<const N: usize>(of: [u32; N], a: i32, b: i32) -> u32 { of[((hash(a, b) *
 /// Whether any part of a planned village reaches this 32 m block.
 pub(super) fn here(x: i32, z: i32) -> bool {
     let p = (vec2(x as f32, z as f32) + Vec2::splat(0.5)) * BIT;
-    (0..4).any(|i| karna::varld::by(i).distance_squared(p) < 176. * 176.)
+    (0..villages::COUNT).any(|i| villages::home(i).distance_squared(p) < 176. * 176.)
 }
 
 pub(super) fn draw(b: &mut B, world: &Varld, origin: Vec3, x: i32, z: i32, lod: u8) {
@@ -36,7 +37,7 @@ pub(super) fn draw(b: &mut B, world: &Varld, origin: Vec3, x: i32, z: i32, lod: 
 fn flags(b: &mut B, world: &Varld, origin: Vec3, near: bool) {
     const SIDE: f32 = 16. / 15.;
     let n = (BIT / SIDE).round() as i32;
-    let home = (0..4).min_by(|&a, &c| { let d = |i: usize| karna::varld::by(i).distance_squared(vec2(origin.x, origin.z)); d(a).total_cmp(&d(c)) }).unwrap();
+    let home = (0..villages::COUNT).min_by(|&a, &c| { let d = |i: usize| villages::home(i).distance_squared(vec2(origin.x, origin.z)); d(a).total_cmp(&d(c)) }).unwrap();
     let (ox, oz) = ((origin.x / SIDE).round() as i32, (origin.z / SIDE).round() as i32);
     // Neighbouring stones share their corners, and the joint is cut from both.
     let corner = |i: i32, j: i32| {
@@ -58,7 +59,11 @@ fn flags(b: &mut B, world: &Varld, origin: Vec3, near: bool) {
             let (a, c) = (vec2(12.5, 577.5), vec2(12., 562.));
             let t = ((mid - a).dot(c - a) / (c - a).length_squared()).clamp(0., 1.);
             let flour = a.lerp(c, t).distance(mid) < 1.3;
-            b.f(if flour { 0xc8baa2 } else { pick(FLAG[home], i * 5, j * 3) }).fyr(top[0], top[1], top[2], top[3]);
+            // The square of Leth has a band of colour for each road that meets there.
+            let from = mid - karna::varld::LA;
+            let band = from.y.atan2(from.x).rem_euclid(TAU) / TAU * 8.;
+            let road = from.length() < 15. && from.length() > 3. && (band.fract() - 0.5).abs() < 0.34 * (1. - from.length() / 17.);
+            b.f(if flour { 0xc8baa2 } else if road { [0xb9654a, 0x5b8a8c, 0xcfa255, 0x84667a][band as usize % 4] } else { pick(FLAG[home], i * 5, j * 3) }).fyr(top[0], top[1], top[2], top[3]);
             if near {
                 // A worn rim, cool where the light does not reach.
                 b.f(0x7b6a70);
@@ -101,6 +106,44 @@ fn stand(b: &mut B, world: &Varld, piece: &Piece, near: bool) {
             }
             for k in 0..n { b.f(pick(stone, salt + k, 8)).lada(vec3(-w + 2. * w * (k as f32 + 0.5) / n as f32, h - 0.08, 0.), w / n as f32 * 0.98, 0.1, d + 0.08); }
         }
+        Kind::Arcade if home == villages::TRADE && w < 1.5 => {
+            for k in 0..4 { b.med(M4::ry(k as f32 * PI * 0.5), |b| { let (w, d) = if k % 2 == 0 { (w, d) } else { (d, w) }; blocks(b, home, (w, d), (-1.5, h), 1.2, near, &|_, _| false); }); }
+            for y in [0.5, h - 2.9] { b.f(stone[2]).lada(Vec3::Y * y, w + 0.18, 0.2, d + 0.18); }
+        }
+        Kind::Arcade if home == villages::TRADE => {
+            // The high quay: vaults for the cargo below, or a mouth of the bridge.
+            let bridge = w > 3.;
+            let (span, y) = if bridge { (2.55, h - 5.) } else { (1.2, 2.1_f32.min(h * 0.4)) };
+            blocks(b, home, (w, d), (-0.8, h - 0.3), 1.15, near, &|x, at| x.abs() < span + 0.2 && at < y + span * 0.9);
+            arch(b, span, -0.8, y, d + 0.02, 0.34, near, &stone);
+            b.f(if bridge { 0x2c2c38 } else { 0x6b4630 });
+            panel(b, span, -0.8, y, d + 0.01, 9);
+            if !bridge {
+                b.f(0x33232b).lada(vec3(0., (y + span) * 0.5, d + 0.03), 0.03, (y + span) * 0.5, 0.02);
+                for k in [0.6, y] { b.lada(vec3(0., k, d + 0.03), span * 0.92, 0.05, 0.02); }
+                // A lit room over the vault.
+                if h > 7.4 && salt & 1 == 0 { b.med(M4::flytt(vec3(0., 4.1, 0.)), |b| {
+                    arch(b, 0.42, 1.2, 1.95, d + 0.03, 0.16, near, &stone);
+                    b.f(0xffc878).mask(crate::bygg::LAMP_PANE);
+                    panel(b, 0.42, 1.2, 1.95, d + 0.05, 6);
+                }); }
+                b.f(stone[0]).lada(vec3(0., 4.25_f32.min(h * 0.6), d + 0.05), w, 0.12, 0.1);
+            }
+            b.f(stone[2]).lada(vec3(0., h - 0.16, 0.06), w + 0.01, 0.17, d + 0.12);
+            for s in [-1., 1.] { b.f(pick(stone, salt + 2, 1)).fyr(vec3(s * w, -0.8, -d * s), vec3(s * w, -0.8, d * s), vec3(s * w, h, d * s), vec3(s * w, h, -d * s)); }
+            if near && !bridge && salt % 3 == 0 { climber(b, w * 0.72, d + 0.05, h * 0.9, [0x5f7f45, 0x71904f, 0x86a04c, 0x4f6f3e, 0x9fb05a], 18); }
+        }
+        Kind::Crane => {
+            // Frame, platform and winch. The jib and its load belong to `sodra.gd`, which moves them.
+            let n = if near { 7 } else { 4 };
+            for s in [-1., 1.] { for t in [-1., 1.] {
+                b.f(WOOD[2]).ror(vec3(s * 1.5, -0.4, t * 1.5), vec3(s * 0.34, h + 3.2, t * 0.34), 0.2, 0.15, n);
+                b.f(WOOD[0]).lada(vec3(s * 1.45, 0.12, 0.), 0.18, 0.18, 1.7).lada(vec3(0., 0.12, t * 1.45), 1.7, 0.18, 0.18);
+            } }
+            for y in [1.6, 3.4, h] { let r = 1.4 - 0.14 * y; b.f(WOOD[1]); for s in [-1., 1.] { b.lada(vec3(s * r, y, 0.), 0.1, 0.12, r).lada(vec3(0., y, s * r), r, 0.12, 0.1); } }
+            b.f(0x5d4232).ror(-Vec3::Y * 0.4, Vec3::Y * (h + 0.2), 0.38, 0.34, n);
+            b.f(0xd9a05a).mask(crate::kit::BRONS).kon(Vec3::Y * (h - 0.1), 0.46, 0.46, 0.22, n + 3);
+        }
         Kind::Arcade => {
             // A terrace is carried on a blind arch with a cool room behind it.
             blocks(b, home, (w, d - 0.1), (-0.6, h - 0.15), 0.85, near, &|x, y| x.abs() < 1.15 && y < h * 0.8);
@@ -135,7 +178,7 @@ fn stand(b: &mut B, world: &Varld, piece: &Piece, near: bool) {
             } }
         }
         Kind::Awning => {
-            let c = [0xa8403a, 0xd9a24a, 0xa8403a, 0xd4552f][home];
+            let c = if home == villages::TRADE { [0xa8403a, 0xe9dcc0, 0xd9a24a][(salt & 15) as usize % 3] } else { [0xa8403a, 0xd9a24a, 0xa8403a, 0xd4552f][home] };
             for s in [-1., 1.] { for (z, y) in [(-d, h + 0.05), (d, h - 0.35)] { b.f(WOOD[1]).ror(vec3(s * w, -0.4, z), vec3(s * w * 0.98, y, z), 0.07, 0.055, 5); } }
             gabled::shade(b, (w, d), (h, h - 0.38), c, near);
         }
@@ -164,6 +207,14 @@ fn stand(b: &mut B, world: &Varld, piece: &Piece, near: bool) {
             if salt & 1 == 0 {
                 b.f(0x9a7048).lada(vec3(w * 0.02, h * 0.6, 0.), 0.5, 0.16, d * 0.6);
                 for k in 0..(if near { 9 } else { 3 }) { b.f([0x6f9a3c, 0x8fb04a, 0xd98a3a, 0x5f8436][k % 4]).klot(vec3(w * 0.02 - 0.34 + 0.34 * (k % 3) as f32, h * 0.84, -0.26 + 0.26 * (k / 3) as f32), vec3(0.19, 0.14, 0.16), 0, 0.15); }
+            }
+            // Wool in canvas bales, roped down for the crane.
+            if home == villages::TRADE && salt % 4 != 0 {
+                for (x, y, z) in [(-0.42, 0., 0.3), (-0.42, 0., -0.3), (0., 0., 0.3), (0., 0., -0.3), (0.4, 0., 0.), (-0.2, 1., 0.), (0.18, 1., 0.02)].into_iter().take(if near { 7 } else { 5 }) {
+                    let at = vec3(x * w * 1.05, h * 0.62 + y * 0.56, z * d * 1.5);
+                    b.f(pick([0xeadcbc, 0xdcc8a0, 0xf1e6cc], (x * 10.) as i32, salt)).klot(at, vec3(w * 0.21, 0.33, 0.4), near as u32, 0.06);
+                    if near { b.f(0x8a5f40); for s in [-0.45, 0.45] { b.lada(at + Vec3::X * s * w * 0.21, 0.025, 0.325, 0.38); } }
+                }
             }
         }
         Kind::Drowned => {
@@ -195,6 +246,14 @@ fn stand(b: &mut B, world: &Varld, piece: &Piece, near: bool) {
                     _ => b.hung(|b| { let c = if home == 2 { [0x8a7262, 0xb7a48e, 0x5e5050] } else { [0xc9492e, 0xe0a23c, 0x2f7f86] }; b.f(c[k % 3]).duk(vec3(x - 0.15, h - 0.95 - 0.15 * (k % 2) as f32, 0.05), vec3(x + 0.15, h - 0.9, 0.05), vec3(x + 0.17, h, 0.), vec3(x - 0.17, h, 0.)); }).f(0),
                 };
             }
+        }
+        Kind::Mast if home == villages::TRADE => {
+            // A painted pole. Ropes run from its head to the public scale.
+            let n = if near { 9 } else { 5 };
+            b.f(0x6d4c34).ror(-Vec3::Y * 0.6, Vec3::Y * h, w, w * 0.6, n);
+            for (y, c) in [(0.9, 0xb9503a), (1.5, 0xcfa255), (2.1, 0x3d7f83)] { b.f(c).kon(Vec3::Y * y, w * 1.06, w * 1.05, 0.34, n); }
+            b.f(0xe2ac5f).mask(crate::kit::BRONS).klot(Vec3::Y * (h + 0.2), vec3(0.24, 0.32, 0.24), 0, 0.);
+            b.f(pick(stone, 1, 1)).kon(-Vec3::Y * 0.3, 0.55, 0.46, 0.62, n);
         }
         Kind::Mast => {
             // A ship's mast set in the rock. The long streamer shows the wind to the valley.
@@ -364,7 +423,7 @@ fn stand(b: &mut B, world: &Varld, piece: &Piece, near: bool) {
                     if near { for k in 0..8 { let a = k as f32 * 0.785; b.ror(Vec3::ZERO, vec3(a.cos(), a.sin(), 0.) * 0.5, 0.03, 0.026, 4); } }
                 });
             }
-            if near && home > 0 { for k in 0..7 { b.f([[0x6f9a3c, 0xc8693a], [0x8a7262, 0xb7a48e], [0xc36a39, 0xe0a23c]][home - 1][k % 2]).klot(vec3(-w * 0.7 + 0.45 * (k % 4) as f32, bed + 0.2, -0.3 + 0.5 * (k / 4) as f32), vec3(0.24, 0.2, 0.22), 0, 0.2); } }
+            if near && home > 0 { for k in 0..7 { b.f([[0x6f9a3c, 0xc8693a], [0x8a7262, 0xb7a48e], [0xc36a39, 0xe0a23c], [0xf1e6cc, 0x9c3346]][home - 1][k % 2]).klot(vec3(-w * 0.7 + 0.45 * (k % 4) as f32, bed + 0.2, -0.3 + 0.5 * (k / 4) as f32), vec3(0.24, 0.2, 0.22), 0, 0.2); } }
             else if near { for k in 0..9 { loaf(b, vec3(-w * 0.7 + 0.4 * (k % 4) as f32, bed + 0.05 + 0.15 * (k / 8) as f32, -0.38 + 0.36 * (k / 4) as f32), 0.21, salt + k); } }
         }
         Kind::Basin => {
@@ -389,6 +448,8 @@ fn goods(b: &mut B, home: usize, (w, d, h): (f32, f32, f32), salt: i32, near: bo
         let j = |m: i32| hash(salt + k * 3 + m, k + m * 13) - 0.5;
         let p = vec3(-w * 0.84 + 1.68 * w * k as f32 / (n - 1) as f32, h, d * 0.9 * j(1));
         match home {
+            // Wool, dyed yarn and grain.
+            villages::TRADE => { b.f([0xf1e6cc, 0x9c3346, 0xe0b552, 0xeadcbc, 0x3d7f83][k as usize % 5]).klot(p + Vec3::Y * 0.14, Vec3::splat(0.19), near as u32, 0.12); }
             1 if k % 3 == 2 => { b.f(0x9a7048).lada(p + Vec3::Y * 0.09, 0.2, 0.09, 0.2); for m in 0..3 { b.f([0x6f9a3c, 0xd98a3a, 0x8fb04a][m]).klot(p + vec3(0.1 * m as f32 - 0.1, 0.2, 0.), Vec3::splat(0.1), 0, 0.1); } }
             1 => { b.f([0xa9b6b0, 0xc7a27a, 0x8ba3a6][k as usize % 3]).klot(p + Vec3::Y * 0.05, vec3(0.06, 0.05, 0.26), 0, 0.); }
             2 if k % 2 == 0 => { b.f([0xb5352c, 0xe4d6c0, 0x5f7188][k as usize / 2 % 3]).lada(p + Vec3::Y * 0.07, 0.15, 0.07, 0.17); }
@@ -403,24 +464,26 @@ fn goods(b: &mut B, home: usize, (w, d, h): (f32, f32, f32), salt: i32, near: bo
 fn aqueduct(b: &mut B, piece: &Piece, near: bool) {
     let (w, d, h) = (piece.half.x, piece.half.y, piece.tall);
     let salt = (piece.at.x * 3.) as i32;
+    let trade = piece.home == villages::TRADE;
+    let stone: [u32; 5] = if trade { std::array::from_fn(|k| WALLS[piece.home][k]) } else { STONE };
     // The pier takes the first metre on each side.
-    let (span, rise) = (w - 1.55, 2.5_f32.min(w * 0.55));
+    let (span, rise) = (w - 1.55, if trade { w * 0.75 } else { 2.5_f32.min(w * 0.55) });
     let n = if near { 13 } else { 7 };
     let curve = |k: usize, r: f32| { let a = PI * k as f32 / n as f32; vec3(-a.cos() * (span + r), a.sin() * (rise + r) - rise - 0.12, 0.) };
     for k in 0..n {
         let (p, q) = (curve(k, 0.), curve(k + 1, 0.));
         let (pp, qq) = (curve(k, 0.42), curve(k + 1, 0.42));
-        b.f(pick(STONE, k as i32, salt));
+        b.f(pick(stone, k as i32, salt));
         for s in [-1., 1.] {
             let z = Vec3::Z * s * (d + 0.05);
             let wall = Vec3::Z * s * d * 0.96;
             let up = |v: Vec3| v.with_y(0.);
             if s > 0. {
-                b.f(pick(STONE, k as i32, salt)).fyr(p + z, q + z, qq + z, pp + z);
-                b.f(pick(STONE, k as i32 * 3, salt + 1)).fyr(pp + wall, qq + wall, up(qq) + wall, up(pp) + wall);
+                b.f(pick(stone, k as i32, salt)).fyr(p + z, q + z, qq + z, pp + z);
+                b.f(pick(stone, k as i32 * 3, salt + 1)).fyr(pp + wall, qq + wall, up(qq) + wall, up(pp) + wall);
             } else {
-                b.f(pick(STONE, k as i32, salt)).fyr(q + z, p + z, pp + z, qq + z);
-                b.f(pick(STONE, k as i32 * 3, salt + 1)).fyr(qq + wall, pp + wall, up(pp) + wall, up(qq) + wall);
+                b.f(pick(stone, k as i32, salt)).fyr(q + z, p + z, pp + z, qq + z);
+                b.f(pick(stone, k as i32 * 3, salt + 1)).fyr(qq + wall, pp + wall, up(pp) + wall, up(qq) + wall);
             }
         }
         let z = Vec3::Z * (d + 0.05);
@@ -430,9 +493,9 @@ fn aqueduct(b: &mut B, piece: &Piece, near: bool) {
     let blocks = (w * 2. / if near { 1.1 } else { 3. }).round().max(1.) as i32;
     for k in 0..blocks {
         let (x, half) = (-w + 2. * w * (k as f32 + 0.5) / blocks as f32, w / blocks as f32 * 0.985);
-        b.f(pick(STONE, k + 9, salt)).lada(vec3(x, 0.12, 0.), half, 0.14, d + 0.14);
-        b.f(pick(STONE, k, salt + 4)).lada(vec3(x, 0.45, 0.), half, 0.2, d * 0.98);
-        for s in [-1., 1.] { b.f(pick(STONE, k * 2 + s as i32, salt + 6)).lada(vec3(x, h - 0.28, s * (d - 0.14)), half, 0.28, 0.15 + 0.01 * (k % 2) as f32); }
+        b.f(pick(stone, k + 9, salt)).lada(vec3(x, 0.12, 0.), half, 0.14, d + 0.14);
+        b.f(pick(stone, k, salt + 4)).lada(vec3(x, 0.45, 0.), half, 0.2, d * 0.98);
+        for s in [-1., 1.] { b.f(pick(stone, k * 2 + s as i32, salt + 6)).lada(vec3(x, h - 0.28, s * (d - 0.14)), half, 0.28, 0.15 + 0.01 * (k % 2) as f32); }
     }
     if !near { return; }
     for k in 0..46 {
@@ -448,12 +511,12 @@ fn aqueduct(b: &mut B, piece: &Piece, near: bool) {
 
 /// After dark the door lanterns light the step and the paving before them.
 pub fn lanterns(p: Vec3, lights: &mut Vec<(f32, Vec3, u32, f32)>) {
-    for (i, h) in (0..4).flat_map(|i| villages::houses(i).iter().map(move |h| (i, h))) {
+    for (i, h) in (0..villages::COUNT).flat_map(|i| villages::houses(i).iter().map(move |h| (i, h))) {
         if h.at.distance_squared(vec2(p.x, p.z)) > 30. * 30. { continue; }
         // With corners the door is in the gable and the lantern to the right of it.
         let (a, r, side) = if let Some([_, z, ..]) = villages::form(i, h.house) {
             if matches!(h.house, House::Forge) || h.house == House::Barn && i != 2 { continue; }
-            (0., z, if i == 2 { 1. } else if i == 3 && h.house == House::Cottage { -0.04 } else { 0.86 })
+            (0., z, if i == 2 { 1. } else if i == 3 && h.house == House::Cottage { -0.04 } else if i == villages::TRADE { if h.house == House::Cottage { -0.44 } else { 1.46 } } else { 0.86 })
         } else if let Some((a, r)) = crate::modeller::hometowns::kettle::lantern(h.house) { (a, r, 0.86) } else { continue };
         let (s, c) = (a + h.yaw).sin_cos();
         let q = h.at + vec2(s, c) * (r + 1.) + vec2(c, -s) * side;
@@ -461,9 +524,9 @@ pub fn lanterns(p: Vec3, lights: &mut Vec<(f32, Vec3, u32, f32)>) {
         lights.push((p.distance(at), at, 0xffb35e, super::LAMP_RANGE));
     }
     // Lanterns on mooring piles, cairns and chime poles.
-    for (i, (q, s)) in (1..4).flat_map(|i| villages::towers(i).map(move |t| (i, t))) {
+    for (i, (q, s)) in (1..villages::COUNT).flat_map(|i| villages::towers(i).map(move |t| (i, t))) {
         if s > 1. || q.distance_squared(vec2(p.x, p.z)) > 30. * 30. { continue; }
-        let at = vec3(q.x, karna::varld::surface_floor(q.x, q.y).max(0.) + [0., 1.9, 1.7, 1.9][i], q.y);
+        let at = vec3(q.x, karna::varld::surface_floor(q.x, q.y).max(0.) + [0., 1.9, 1.7, 1.9, 2.1][i], q.y);
         lights.push((p.distance(at), at, 0xffb35e, super::LAMP_RANGE));
     }
 }
@@ -471,7 +534,7 @@ pub fn lanterns(p: Vec3, lights: &mut Vec<(f32, Vec3, u32, f32)>) {
 /// The fire in every oven and forge near the traveller, and the point in
 /// front of the arch from which it lights the street.
 pub fn ovens(p: Vec3) -> impl Iterator<Item = (Vec3, Vec3)> {
-    (0..4).flat_map(|i| villages::houses(i).iter().map(move |h| (i, h)))
+    (0..villages::COUNT).flat_map(|i| villages::houses(i).iter().map(move |h| (i, h)))
         .filter(move |(i, h)| (h.house == House::Forge || *i == 0 && h.house == House::Oven) && h.at.distance_squared(vec2(p.x, p.z)) < 45. * 45.)
         .map(|(i, h)| {
             let out = vec2(h.yaw.sin(), h.yaw.cos());
@@ -485,7 +548,7 @@ pub fn ovens(p: Vec3) -> impl Iterator<Item = (Vec3, Vec3)> {
 pub fn flows(i: usize) -> VarArray {
     let mut smoke = PackedVector3Array::new();
     let mut water = PackedVector3Array::new();
-    let home = karna::varld::by(i.min(3));
+    let home = villages::home(i.min(villages::TRADE));
     for p in villages::pieces().iter().filter(|p| home.distance_squared(vec2(p.at.x, p.at.z)) < 160. * 160.) {
         match p.kind {
             Kind::Chimney => smoke.push(v3(p.at + Vec3::Y * p.tall)),
