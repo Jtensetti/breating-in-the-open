@@ -1,0 +1,125 @@
+{
+  "id": "931",
+  "source_sha256": "778f6697dd94a66b1a82a5f778439dbee54d6a864d3a4c51135a3f1ecc7e6fe9",
+  "clip": "action_931_sow",
+  "frames": 129,
+  "sample_rate_hz": 60,
+  "bend": {
+    "lowest_portrait_centroid": {
+      "value_mm": 1522.4320068359375,
+      "frame": 78
+    },
+    "highest_portrait_centroid": {
+      "value_mm": 1685.2579345703125,
+      "frame": 6
+    },
+    "portrait_centroid_vertical_excursion_mm": 162.825927734375
+  },
+  "pocket_tilt": {
+    "pale": {
+      "mesh": "Pale seed pocket",
+      "peak_authored_to_live_plane_tilt": {
+        "value_degrees": 0.12194656246489412,
+        "frame": 6
+      },
+      "peak_centroid_displacement_mm": 0.20309694111347198
+    },
+    "dark": {
+      "mesh": "Dark seed pocket",
+      "peak_authored_to_live_plane_tilt": {
+        "value_degrees": 0.1370561110185936,
+        "frame": 7
+      },
+      "peak_centroid_displacement_mm": 0.34105679392814636
+    },
+    "amber": {
+      "mesh": "Amber seed pocket",
+      "peak_authored_to_live_plane_tilt": {
+        "value_degrees": 0.12194656246489412,
+        "frame": 7
+      },
+      "peak_centroid_displacement_mm": 0.20539142191410065
+    }
+  },
+  "seed_group_containment_proxy": {
+    "pale": {
+      "seed_mesh": "Pale seeds",
+      "pocket_mesh": "Pale seed pocket",
+      "authored_minimum_vertex_gap_mm": 7.164945919457413,
+      "live_minimum_vertex_gap_mm": 7.1649606330067375,
+      "maximum_authored_to_live_gap_change_mm": 5.211631413981621e-05,
+      "seed_centroid_inside_pocket_aabb_plus_2mm_frames": 129,
+      "sampled_frames": 129,
+      "maximum_seed_to_pocket_centroid_distance_mm": 44.74943161010742
+    },
+    "dark": {
+      "seed_mesh": "Dark seeds",
+      "pocket_mesh": "Dark seed pocket",
+      "authored_minimum_vertex_gap_mm": 9.494326759851837,
+      "live_minimum_vertex_gap_mm": 9.494339844723891,
+      "maximum_authored_to_live_gap_change_mm": 9.255776952343808e-05,
+      "seed_centroid_inside_pocket_aabb_plus_2mm_frames": 129,
+      "sampled_frames": 129,
+      "maximum_seed_to_pocket_centroid_distance_mm": 42.465824127197266
+    },
+    "amber": {
+      "seed_mesh": "Amber seeds",
+      "pocket_mesh": "Amber seed pocket",
+      "authored_minimum_vertex_gap_mm": 7.840443535711705,
+      "live_minimum_vertex_gap_mm": 7.840451555666452,
+      "maximum_authored_to_live_gap_change_mm": 5.694286519197789e-05,
+      "seed_centroid_inside_pocket_aabb_plus_2mm_frames": 129,
+      "sampled_frames": 129,
+      "maximum_seed_to_pocket_centroid_distance_mm": 45.25780487060547
+    }
+  },
+  "pocket_to_apron_relationship": {
+    "pale": {
+      "authored_minimum_vertex_gap_mm": 11.978200439465994,
+      "live_minimum_vertex_gap_mm": 11.979655861468268,
+      "maximum_authored_to_live_gap_change_mm": 0.010635722176822071,
+      "maximum_relative_centroid_change_mm": 0.38580456376075745
+    },
+    "dark": {
+      "authored_minimum_vertex_gap_mm": 6.78241829158349,
+      "live_minimum_vertex_gap_mm": 6.8266768312716755,
+      "maximum_authored_to_live_gap_change_mm": 0.04575819959706884,
+      "maximum_relative_centroid_change_mm": 0.28123438358306885
+    },
+    "amber": {
+      "authored_minimum_vertex_gap_mm": 17.260603137495302,
+      "live_minimum_vertex_gap_mm": 17.215244636581275,
+      "maximum_authored_to_live_gap_change_mm": 0.04571817416955781,
+      "maximum_relative_centroid_change_mm": 0.38312411308288574
+    }
+  },
+  "seed_group_separation": {
+    "pale_to_dark": {
+      "minimum_live_vertex_gap_mm": 44.318015298994055,
+      "frame": 28
+    },
+    "pale_to_amber": {
+      "minimum_live_vertex_gap_mm": 150.2132862753896,
+      "frame": 16
+    },
+    "dark_to_amber": {
+      "minimum_live_vertex_gap_mm": 42.014459508469336,
+      "frame": 84
+    }
+  },
+  "independent_pocket_response": {
+    "maximum_pairwise_centroid_offset_divergence_mm": {
+      "pale_to_dark": 0.13928404450416565,
+      "pale_to_amber": 0.03628917783498764,
+      "dark_to_amber": 0.13819164037704468
+    },
+    "all_three_pockets_have_nonzero_tilt": true
+  },
+  "limits": [
+    "The three seed colours are separate exported rigid meshes; no individual loose-seed simulation is present.",
+    "Pocket plane tilt is an unsigned PCA plane-normal proxy, not a semantic hinge angle.",
+    "Pocket AABB inclusion and nearest-vertex gaps are transparent containment proxies, not volumetric proof.",
+    "Measurements are discrete at 60 Hz; a separate full named-mesh-pair BVH audit checks sampled intersections.",
+    "Source anatomy, garments, seed geometry and authored animations remain unchanged in this isolated additive trial."
+  ]
+}
