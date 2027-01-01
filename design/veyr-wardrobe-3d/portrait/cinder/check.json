@@ -1,0 +1,692 @@
+{
+  "ok": true,
+  "files": 1,
+  "checked": 1,
+  "summary": {
+    "idle-loop": {
+      "unique": 1,
+      "duplicates": [],
+      "keys": 121,
+      "midpoints": 120,
+      "arm_peaks_deg": {
+        "upper_arm": [
+          45.901461,
+          "V417",
+          "L"
+        ],
+        "elbow": [
+          63.561064,
+          "V417",
+          "L"
+        ],
+        "wrist": [
+          23.3618,
+          "V417",
+          "L"
+        ]
+      },
+      "worst_feet": {
+        "min_key_mm": [
+          -0.00102,
+          "V417",
+          "L"
+        ],
+        "min_mid_mm": [
+          -0.001321,
+          "V417",
+          "L"
+        ],
+        "peak_clearance_mm": [
+          0.000155,
+          "V417",
+          "L"
+        ],
+        "penetration_mm": [
+          0.001321,
+          "V417",
+          "L"
+        ],
+        "contact_vs_source_mm": [
+          0.001203,
+          "V417",
+          "L"
+        ],
+        "floor_vs_source_mm": [
+          0.00109,
+          "V417",
+          "L"
+        ],
+        "foot_origin_vs_source_mm": [
+          0.00115,
+          "V417",
+          "L"
+        ]
+      }
+    },
+    "walk-loop": {
+      "unique": 1,
+      "duplicates": [],
+      "keys": 101,
+      "midpoints": 100,
+      "arm_peaks_deg": {
+        "upper_arm": [
+          31.925032,
+          "V417",
+          "L"
+        ],
+        "elbow": [
+          32.970891,
+          "V417",
+          "L"
+        ],
+        "wrist": [
+          25.090221,
+          "V417",
+          "R"
+        ]
+      },
+      "worst_feet": {
+        "min_key_mm": [
+          -9.9e-05,
+          "V417",
+          "R"
+        ],
+        "min_mid_mm": [
+          -0.085891,
+          "V417",
+          "L"
+        ],
+        "peak_clearance_mm": [
+          58.567745,
+          "V417",
+          "L"
+        ],
+        "penetration_mm": [
+          0.085891,
+          "V417",
+          "L"
+        ],
+        "max_stance_gap_mm": [
+          9.8e-05,
+          "V417",
+          "L"
+        ],
+        "max_stance_error_mm": [
+          0.085891,
+          "V417",
+          "L"
+        ],
+        "flat_drift_mm": [
+          0.00748,
+          "V417",
+          "R"
+        ],
+        "roll_inclusive_slip_mm": [
+          0.599082,
+          "V417",
+          "L"
+        ],
+        "peak_interval_slip_mm": [
+          0.010811,
+          "V417",
+          "L"
+        ]
+      }
+    },
+    "run-loop": {
+      "unique": 1,
+      "duplicates": [],
+      "keys": 101,
+      "midpoints": 100,
+      "arm_peaks_deg": {
+        "upper_arm": [
+          39.788612,
+          "V417",
+          "L"
+        ],
+        "elbow": [
+          72.522785,
+          "V417",
+          "L"
+        ],
+        "wrist": [
+          29.440929,
+          "V417",
+          "R"
+        ]
+      },
+      "worst_feet": {
+        "min_key_mm": [
+          -6.3e-05,
+          "V417",
+          "L"
+        ],
+        "min_mid_mm": [
+          -0.076001,
+          "V417",
+          "R"
+        ],
+        "peak_clearance_mm": [
+          203.269632,
+          "V417",
+          "L"
+        ],
+        "penetration_mm": [
+          0.076001,
+          "V417",
+          "R"
+        ],
+        "max_stance_gap_mm": [
+          0.000125,
+          "V417",
+          "R"
+        ],
+        "max_stance_error_mm": [
+          0.076001,
+          "V417",
+          "R"
+        ],
+        "flat_drift_mm": [
+          0.020773,
+          "V417",
+          "L"
+        ],
+        "roll_inclusive_slip_mm": [
+          1.204298,
+          "V417",
+          "L"
+        ],
+        "peak_interval_slip_mm": [
+          0.03623,
+          "V417",
+          "L"
+        ]
+      }
+    },
+    "turn": {
+      "unique": 1,
+      "duplicates": [],
+      "keys": 73,
+      "midpoints": 72,
+      "arm_peaks_deg": {
+        "upper_arm": [
+          30.773943,
+          "V417",
+          "L"
+        ],
+        "elbow": [
+          29.341463,
+          "V417",
+          "L"
+        ],
+        "wrist": [
+          24.659696,
+          "V417",
+          "R"
+        ]
+      }
+    },
+    "greeting": {
+      "unique": 1,
+      "duplicates": [],
+      "keys": 181,
+      "midpoints": 180,
+      "arm_peaks_deg": {
+        "upper_arm": [
+          50.838696,
+          "V417",
+          "L"
+        ],
+        "elbow": [
+          63.875956,
+          "V417",
+          "L"
+        ],
+        "wrist": [
+          24.445477,
+          "V417",
+          "L"
+        ]
+      }
+    }
+  },
+  "errors": {},
+  "review": {},
+  "inherited": {},
+  "actors": {
+    "V417": {
+      "id": "V417",
+      "stride_m": 0.833592,
+      "clips": {
+        "idle-loop": {
+          "keys": 121,
+          "midpoints": 120,
+          "seconds": 3.225848,
+          "angles_deg": {
+            "L": {
+              "upper_arm": [
+                44.509621,
+                45.901461
+              ],
+              "elbow": [
+                59.270908,
+                63.561064
+              ],
+              "wrist": [
+                20.580504,
+                23.3618
+              ]
+            },
+            "R": {
+              "upper_arm": [
+                20.871147,
+                25.193031
+              ],
+              "elbow": [
+                55.41125,
+                59.741247
+              ],
+              "wrist": [
+                20.173669,
+                22.620784
+              ]
+            }
+          },
+          "signature": "d7584f50c3aa977e8175aaf187122eeb8ecc85075f52f8bf43f946bd3190c8ae",
+          "max_motion_deg": 8.541414,
+          "feet": {
+            "L": {
+              "min_key_mm": -0.00102,
+              "min_mid_mm": -0.001321,
+              "peak_clearance_mm": 0.000155,
+              "penetration_mm": 0.001321,
+              "min_key_or_half_index": 7.5,
+              "source": {
+                "min_key_mm": -0.001018,
+                "min_mid_mm": -0.001014,
+                "peak_clearance_mm": 0.000175,
+                "penetration_mm": 0.001018,
+                "min_key_or_half_index": 9.0
+              },
+              "contact_vs_source_mm": 0.001203,
+              "floor_vs_source_mm": 0.00109,
+              "foot_origin_vs_source_mm": 0.00115
+            },
+            "R": {
+              "min_key_mm": -0.000381,
+              "min_mid_mm": -0.000508,
+              "peak_clearance_mm": 0.000143,
+              "penetration_mm": 0.000508,
+              "min_key_or_half_index": 7.5,
+              "source": {
+                "min_key_mm": -0.000372,
+                "min_mid_mm": -0.000358,
+                "peak_clearance_mm": 0.000175,
+                "penetration_mm": 0.000372,
+                "min_key_or_half_index": 9.0
+              },
+              "contact_vs_source_mm": 0.000435,
+              "floor_vs_source_mm": 0.000367,
+              "foot_origin_vs_source_mm": 0.0004
+            }
+          }
+        },
+        "walk-loop": {
+          "keys": 101,
+          "midpoints": 100,
+          "seconds": 1.225209,
+          "angles_deg": {
+            "L": {
+              "upper_arm": [
+                24.186847,
+                31.925032
+              ],
+              "elbow": [
+                21.069803,
+                32.970891
+              ],
+              "wrist": [
+                10.489357,
+                24.918314
+              ]
+            },
+            "R": {
+              "upper_arm": [
+                15.950396,
+                24.754588
+              ],
+              "elbow": [
+                20.856149,
+                31.454823
+              ],
+              "wrist": [
+                10.492616,
+                25.090221
+              ]
+            }
+          },
+          "signature": "76e62e7e9c70aa75d5a30659c553c0ac7dc7fbacae88171f68b9fdc3433a2898",
+          "max_motion_deg": 42.876247,
+          "travel_m": 0.833592,
+          "feet": {
+            "L": {
+              "min_key_mm": -8.6e-05,
+              "min_mid_mm": -0.085891,
+              "peak_clearance_mm": 58.567745,
+              "penetration_mm": 0.085891,
+              "min_key_or_half_index": 48.5,
+              "max_stance_gap_mm": 9.8e-05,
+              "max_stance_error_mm": 0.085891,
+              "stance_samples": 117,
+              "flat_drift_mm": 0.006937,
+              "roll_inclusive_slip_mm": 0.599082,
+              "peak_interval_slip_mm": 0.010811
+            },
+            "R": {
+              "min_key_mm": -9.9e-05,
+              "min_mid_mm": -0.072596,
+              "peak_clearance_mm": 55.920389,
+              "penetration_mm": 0.072596,
+              "min_key_or_half_index": 99.5,
+              "max_stance_gap_mm": 8.3e-05,
+              "max_stance_error_mm": 0.072596,
+              "stance_samples": 117,
+              "flat_drift_mm": 0.00748,
+              "roll_inclusive_slip_mm": 0.571031,
+              "peak_interval_slip_mm": 0.008539
+            }
+          }
+        },
+        "run-loop": {
+          "keys": 101,
+          "midpoints": 100,
+          "seconds": 0.754946,
+          "angles_deg": {
+            "L": {
+              "upper_arm": [
+                23.536363,
+                39.788612
+              ],
+              "elbow": [
+                58.674719,
+                72.522785
+              ],
+              "wrist": [
+                11.579541,
+                29.267716
+              ]
+            },
+            "R": {
+              "upper_arm": [
+                15.215884,
+                32.901829
+              ],
+              "elbow": [
+                58.747305,
+                70.835729
+              ],
+              "wrist": [
+                11.482219,
+                29.440929
+              ]
+            }
+          },
+          "signature": "2fc3a443374538a074ac625ce5dbc7917fb0a2020307245c28ac1b9e2ae70a83",
+          "max_motion_deg": 79.115534,
+          "travel_m": 1.383763,
+          "feet": {
+            "L": {
+              "min_key_mm": -6.3e-05,
+              "min_mid_mm": -0.070559,
+              "peak_clearance_mm": 203.269632,
+              "penetration_mm": 0.070559,
+              "min_key_or_half_index": 0.5,
+              "max_stance_gap_mm": 0.000104,
+              "max_stance_error_mm": 0.070559,
+              "stance_samples": 73,
+              "flat_drift_mm": 0.020773,
+              "roll_inclusive_slip_mm": 1.204298,
+              "peak_interval_slip_mm": 0.03623
+            },
+            "R": {
+              "min_key_mm": -5.1e-05,
+              "min_mid_mm": -0.076001,
+              "peak_clearance_mm": 189.872747,
+              "penetration_mm": 0.076001,
+              "min_key_or_half_index": 50.5,
+              "max_stance_gap_mm": 0.000125,
+              "max_stance_error_mm": 0.076001,
+              "stance_samples": 73,
+              "flat_drift_mm": 0.020637,
+              "roll_inclusive_slip_mm": 1.199346,
+              "peak_interval_slip_mm": 0.034285
+            }
+          }
+        },
+        "turn": {
+          "keys": 73,
+          "midpoints": 72,
+          "seconds": 1.423504,
+          "angles_deg": {
+            "L": {
+              "upper_arm": [
+                25.392825,
+                30.773943
+              ],
+              "elbow": [
+                23.200502,
+                29.341463
+              ],
+              "wrist": [
+                10.794905,
+                24.477342
+              ]
+            },
+            "R": {
+              "upper_arm": [
+                16.808147,
+                22.39235
+              ],
+              "elbow": [
+                22.727385,
+                28.262301
+              ],
+              "wrist": [
+                10.743824,
+                24.659696
+              ]
+            }
+          },
+          "signature": "f78a6949c688f1ea03f0f1108e6b0d6e5ce2e12ae3e3f0515d9d59caa4236677",
+          "max_motion_deg": 90.00001
+        },
+        "greeting": {
+          "keys": 181,
+          "midpoints": 180,
+          "seconds": 5.379949,
+          "angles_deg": {
+            "L": {
+              "upper_arm": [
+                42.378271,
+                50.838696
+              ],
+              "elbow": [
+                58.717955,
+                63.875956
+              ],
+              "wrist": [
+                20.807876,
+                24.445477
+              ]
+            },
+            "R": {
+              "upper_arm": [
+                19.185567,
+                30.773624
+              ],
+              "elbow": [
+                54.766214,
+                61.535473
+              ],
+              "wrist": [
+                19.317126,
+                24.375246
+              ]
+            }
+          },
+          "signature": "37391dfbbe74e309615d168b80b42e175ef8b7890e6da414d6dc0f8683891177",
+          "max_motion_deg": 16.913419
+        }
+      },
+      "review": [],
+      "inherited": [],
+      "foot_vertices": {
+        "L": 620,
+        "R": 623
+      },
+      "source_angles_deg": {
+        "source-idle": {
+          "L": {
+            "upper_arm": [
+              44.230766,
+              46.183327
+            ],
+            "elbow": [
+              59.27091,
+              63.565018
+            ],
+            "wrist": [
+              21.129417,
+              22.569686
+            ]
+          },
+          "R": {
+            "upper_arm": [
+              21.319267,
+              25.697326
+            ],
+            "elbow": [
+              55.41111,
+              59.742519
+            ],
+            "wrist": [
+              19.980161,
+              22.849234
+            ]
+          }
+        },
+        "source-walk": {
+          "L": {
+            "upper_arm": [
+              27.27261,
+              29.354345
+            ],
+            "elbow": [
+              13.693509,
+              22.8702
+            ],
+            "wrist": [
+              16.57474,
+              19.803654
+            ]
+          },
+          "R": {
+            "upper_arm": [
+              27.272655,
+              29.354382
+            ],
+            "elbow": [
+              13.693516,
+              22.870215
+            ],
+            "wrist": [
+              16.574742,
+              19.803647
+            ]
+          }
+        },
+        "source-run": {
+          "L": {
+            "upper_arm": [
+              27.272643,
+              33.097892
+            ],
+            "elbow": [
+              29.402528,
+              38.703225
+            ],
+            "wrist": [
+              16.581899,
+              19.803639
+            ]
+          },
+          "R": {
+            "upper_arm": [
+              27.272678,
+              33.097919
+            ],
+            "elbow": [
+              29.402511,
+              38.703211
+            ],
+            "wrist": [
+              16.581879,
+              19.803624
+            ]
+          }
+        },
+        "source-turn": {
+          "L": {
+            "upper_arm": [
+              27.272643,
+              27.318334
+            ],
+            "elbow": [
+              17.340841,
+              19.188301
+            ],
+            "wrist": [
+              16.57472,
+              19.801489
+            ]
+          },
+          "R": {
+            "upper_arm": [
+              27.272639,
+              27.318335
+            ],
+            "elbow": [
+              17.340839,
+              19.188304
+            ],
+            "wrist": [
+              16.57472,
+              19.801491
+            ]
+          }
+        }
+      }
+    }
+  },
+  "method": {
+    "sampling": "All skeleton keys and interval midpoints. Rotation interpolation uses shortest-arc normalized linear blends. Headless player checked separately.",
+    "geometry": "Four-weight linear skinning of vertices assigned to distal foot joints and their footwear cuffs. Negative Y penetrates the floor at zero. No scene collider or physics.",
+    "gait": "Left strike 0, right 0.5. Stance through .58 walk and .36 run. Root travel from exported stride times hip height, x1.66 for run. Flat drift uses the lowest bind vertices. Roll-inclusive slip sums support-point horizontal motion across adjacent intervals.",
+    "idle": "Compared with the archived idle at matched normalized phase. Contact vertices are within 2 mm of the lowest bind vertex. Foot-origin and floor offsets are also measured separately.",
+    "arm_angles": "Unsigned geometric bends. Upper arm relative to torso down, elbow along upper arm to forearm, wrist along forearm to palm. Review heuristics in degrees, not automatic failures.",
+    "review_above": {
+      "angles_deg": {
+        "upper_arm": 165.0,
+        "elbow": 155.0,
+        "wrist": 85.0
+      },
+      "penetration_mm": 1,
+      "stance_gap_mm": 3,
+      "flat_drift_mm": 1,
+      "roll_inclusive_slip_mm": 10,
+      "idle_floor_change_mm": 1
+    },
+    "signature": "32 phase-normalized local rotation vectors relative to the first pose for 21 shared joints. No scale, translation or duration. Hash quantized at 0.01 degree. Nearest RMS uses unrounded rotation vectors and is not a perceptual score.",
+    "ok": "Computed all records, finite transforms, active motion and distinct sampled signatures. Review flags and inherited source deviations are reported separately."
+  }
+}
