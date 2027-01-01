@@ -5,6 +5,8 @@ global uniform vec2 vind;
 global uniform float rorelse;
 uniform float high_water = 0.0; // metres, from ground::high_water
 uniform vec3 himmel : source_color = vec3(0.55, 0.78, 0.92);
+uniform vec3 zenit : source_color = vec3(0.2, 0.47, 0.82);
+uniform sampler2D bed_depth : hint_depth_texture, filter_nearest, repeat_disable;
 varying vec3 varld;
 varying vec3 nar;   // the same surface, counted from a nearby mark
 varying vec3 stream;
@@ -33,7 +35,14 @@ float foam(vec2 p, vec2 direction) {
 }
 
 void fragment() {
-	float djup = COLOR.r;
+	// The drawn bed gives the true water column, so clarity and foam follow every
+	// stone, post and hull. Far off the surveyed depth in the mesh takes over.
+	vec4 under_pixel = INV_PROJECTION_MATRIX * vec4(vec3(SCREEN_UV, texture(bed_depth, SCREEN_UV).r) * 2.0 - 1.0, 1.0);
+	vec3 bed = (INV_VIEW_MATRIX * vec4(under_pixel.xyz / under_pixel.w, 1.0)).xyz;
+	float far = smoothstep(90.0, 220.0, length(CAMERA_POSITION_WORLD - varld));
+	float column = mix(max(varld.y - bed.y, 0.0), COLOR.r * 7.0, far);
+	float path = mix(length(bed - varld), COLOR.r * 14.0, far);
+	float djup = min(column / 7.0, 1.0);
 	// In the flooded workings, only faint ripples reach the pump.
 	float below = step(0.75, COLOR.g);
 	float t = TIME * rorelse;
@@ -44,16 +53,24 @@ void fragment() {
 	float az = brus((p + vec2(0, e)) * 0.5 + v * t) + brus((p + vec2(0, e)) * 1.3 - v.yx * t * 1.4) * 0.5;
 	vec3 slope = cross(dFdx(nar), dFdy(nar));
 	vec2 tilt = slope.xz * sign(slope.y) / max(abs(slope.y), 0.000001);
-	vec3 n = normalize(vec3((a - ax) * 0.55, 1.0, (a - az) * 0.55)
+	// Small chop for the eye at the bank. It melts into the swell further out.
+	float close = 1.0 - smoothstep(8.0, 45.0, length(CAMERA_POSITION_WORLD - varld));
+	vec2 chop = (texture(penslar, p * 0.31 + v * t * 0.35).rb + texture(penslar, p.yx * 0.47 - v * t * 0.27).br - 1.0) * close * (1.0 - below * 0.7);
+	vec3 n = normalize(vec3((a - ax) * 0.55 + chop.x * 0.15, 1.0, (a - az) * 0.55 + chop.y * 0.15)
 		+ vec3(tilt.x, 0.0, tilt.y) * stream.z);
 	vec3 titt = normalize(CAMERA_POSITION_WORLD - varld);
 	float fres = pow(1.0 - clamp(dot(n, titt), 0.0, 1.0), 3.0);
-	vec3 grund = lin(vec3(0.33, 0.74, 0.72)), djupt = lin(vec3(0.06, 0.31, 0.44));
-	vec3 f = mix(grund, djupt, smoothstep(0.0, 0.75, djup));
+	vec3 grund = lin(vec3(0.36, 0.80, 0.74)), djupt = lin(vec3(0.05, 0.30, 0.47));
+	vec3 f = mix(grund, djupt, 1.0 - exp(-column * 0.42));
 	// Long strokes of colour lie across the swell and travel with it.
 	vec3 strokes = texture(penslar, p * vec2(0.055, 0.085) + v * t * 0.10).rgb - 0.5;
 	f *= 1.0 + (strokes.r * 0.24 + strokes.b * 0.16) * (1.0 - below);
-	float skum = (1.0 - smoothstep(0.02, 0.13, djup + (a - 0.75) * 0.06 + sin(t * 0.8 + nar.x * 0.2 + nar.z * 0.13) * 0.012)) * step(0.0001, djup);
+	// One broken line where the water meets land, and a second that washes in.
+	float lace = texture(penslar, p * 0.43 + v * t * 0.12).b + a * 0.35 - 0.76;
+	float wash = fract(t * 0.11 + lace * 0.25 + nar.x * 0.013 + nar.z * 0.009);
+	float skum = 1.0 - smoothstep(0.03, 0.15, column + lace * 0.22);
+	skum = max(skum, (1.0 - smoothstep(0.0, 0.11, abs(column - (1.0 - wash) * 0.62))) * wash * (1.0 - wash) * 2.4 * smoothstep(-0.12, 0.10, lace));
+	skum *= step(0.0001, COLOR.r) * (1.0 - below);
 	if (stream.z > 0.001) {
 		float speed = length(stream.xy);
 		vec2 forward = stream.xy / max(speed, 0.01);
@@ -77,16 +94,20 @@ void fragment() {
 	f = mix(f, lin(vec3(0.33, 0.35, 0.18)), fen * (0.7 + 0.15 * a));
 	skum = mix(skum, 0.7 + 0.14 * a, fall * smoothstep(0.15, 1.40, length(tilt)));
 	f = mix(f, lin(vec3(0.31, 0.88, 0.73)), vent * (0.43 + 0.17 * a));
-	f = mix(f, mix(lin(himmel), lin(vec3(0.11,0.24,0.28)), below), clamp(fres * 0.72 * (1.0 + strokes.r * 0.5), 0.0, 1.0));
+	// Level water mirrors the pale horizon, tilted faces the blue above it.
+	float up = clamp(reflect(-titt, n).y, 0.0, 1.0);
+	vec3 mirrored = mix(lin(himmel) * 0.82, lin(zenit), pow(up, 0.55));
+	f = mix(f, mix(mirrored, lin(vec3(0.11,0.24,0.28)), below), clamp(0.10 + fres * 0.74 * (1.0 + strokes.r * 0.4), 0.0, 1.0));
 	EMISSION = mineral * below * (0.17 + 0.04 * a) + vent * vec3(0.014, 0.07, 0.04);
 	f = mix(f, vec3(0.9), skum * 0.75);
 	// Solglitter
-	float g = smoothstep(1.10, 1.24, a + strokes.b * 0.25) * (1.0 - smoothstep(60.0, 260.0, length(varld - CAMERA_POSITION_WORLD)));
-	ALBEDO = f * mix(0.80, 1.0, below) + g * mix(0.22, 0.035, below);
+	float g = smoothstep(0.16, 0.34, chop.x * chop.y * 4.0) * smoothstep(0.75, 1.15, a) * (1.0 - smoothstep(60.0, 260.0, length(varld - CAMERA_POSITION_WORLD)));
+	ALBEDO = f * mix(0.80, 1.0, below) + g * mix(0.12, 0.035, below);
 	NORMAL = normalize((VIEW_MATRIX * vec4(n, 0.0)).xyz);
 	// Looking down into the Inkwell opens a window onto the fry.
 	// Keep the distant surface and the white lip of the ford intact.
-	float opacity = clamp(0.5 + djup * 0.6 + fres * 0.4 + skum, 0.0, 0.96);
+	// Look down through a few metres of clear water. A slanting look meets the sky.
+	float opacity = clamp(1.0 - exp(-path * 0.26) * (1.0 - fres * 0.85) + skum + 0.06, 0.0, 0.985) * smoothstep(0.0, 0.04, column + skum);
 	float near_pool = below * (1.0 - smoothstep(25.0, 68.0, length(CAMERA_POSITION_WORLD - varld)));
 	ALPHA = mix(opacity, min(opacity, 0.40 + 0.48 * fres + skum), near_pool);
 	ROUGHNESS = 0.12; SPECULAR = 0.6;

@@ -9,6 +9,8 @@ pub const HUD: f32 = 2.0;
 pub const HAR: f32 = 3.0;
 pub const GLOD: f32 = 4.0;
 pub const BLAD: f32 = 5.0;
+/// Foliage that belongs to one rounded crown. Still 5 when rounded, see tree.gdshader.
+pub const CROWN: f32 = 5.25;
 /// Window glass seen from the street. The second kind has a lamp behind it.
 pub const PANE: f32 = 15.0;
 pub const LAMP_PANE: f32 = 16.0;
@@ -19,7 +21,36 @@ pub const ROOF: f32 = 18.0;
 
 #[derive(Clone, Default)]
 pub struct Nat { pub p: Vec<Vec3>, pub n: Vec<Vec3>, pub f: Vec<[f32; 4]>, pub uv: Vec<[f32; 2]>, pub led: Vec<[f32; 4]> }
-impl Nat { pub fn tom(&self) -> bool { self.p.is_empty() } }
+impl Nat {
+    pub fn tom(&self) -> bool { self.p.is_empty() }
+    /// Turns the facets of a tree's foliage into one soft mass. Corners that meet
+    /// share a normal and a tone, every normal leans out from the heart of the
+    /// crown, and the underside sinks into shade.
+    pub fn soften(mut self) -> Self {
+        let leaves: Vec<usize> = (0..self.p.len()).filter(|&i| self.uv[i][1] == BLAD).collect();
+        if leaves.is_empty() { return self; }
+        let (mut lo, mut hi) = (Vec3::splat(f32::MAX), Vec3::splat(f32::MIN));
+        let mut shared: std::collections::HashMap<[i32; 3], (Vec3, [f32; 3], f32)> = Default::default();
+        let key = |p: Vec3| (p * 200.0).round().as_ivec3().to_array();
+        for &i in &leaves {
+            (lo, hi) = (lo.min(self.p[i]), hi.max(self.p[i]));
+            let s = shared.entry(key(self.p[i])).or_default();
+            s.0 += self.n[i];
+            for c in 0..3 { s.1[c] += self.f[i][c]; }
+            s.2 += 1.0;
+        }
+        let (heart, half) = ((lo + hi) * 0.5, ((hi - lo) * 0.5).max(Vec3::splat(0.01)));
+        for i in leaves {
+            let (n, f, count) = shared[&key(self.p[i])];
+            let out = ((self.p[i] - heart) / half).normalize_or(Vec3::Y);
+            self.n[i] = (n.normalize_or_zero() * 0.9 + out + Vec3::Y * 0.15).normalize_or(Vec3::Y);
+            let shade = 0.66 + 0.40 * ((self.p[i].y - lo.y) / (half.y * 2.0)).clamp(0.0, 1.0);
+            for c in 0..3 { self.f[i][c] = (f[c] / count * shade).min(1.0); }
+            self.uv[i][1] = CROWN;
+        }
+        self
+    }
+}
 
 #[derive(Clone, Copy)]
 pub struct M4 { pub x: Vec3, pub y: Vec3, pub z: Vec3, pub o: Vec3 }
@@ -137,4 +168,25 @@ mod tests {
             assert!(sida > 0., "Felvänd yta vid {p}");
         }
     }
+}
+
+#[test]
+fn a_softened_crown_is_one_mass_and_the_trunk_is_left_alone() {
+    let raw = crate::modeller::ecology::mesh(karna::varld::ecology::Kind::Oak, 0);
+    let soft = raw.clone().soften();
+    assert_eq!(raw.p, soft.p);
+    let mut tone = std::collections::HashMap::new();
+    let mut crown = 0;
+    for i in 0..soft.p.len() {
+        if raw.uv[i][1] != BLAD {
+            assert_eq!((raw.n[i], raw.f[i], raw.uv[i]), (soft.n[i], soft.f[i], soft.uv[i]));
+            continue;
+        }
+        crown += 1;
+        assert!(soft.uv[i][1] == CROWN && (soft.n[i].length() - 1.0).abs() < 1e-3);
+        let here = (soft.n[i], soft.f[i]);
+        let key = (soft.p[i] * 200.0).round().as_ivec3().to_array();
+        assert_eq!(*tone.entry(key).or_insert(here), here, "a crown corner shows its facets");
+    }
+    assert!(crown > 100);
 }

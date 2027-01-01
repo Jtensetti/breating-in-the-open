@@ -13,18 +13,44 @@ fn pv(p: &[Vec3]) -> PackedVector3Array { p.iter().map(|&p| v3(p)).collect() }
 fn pf(f: &[[f32; 4]]) -> PackedColorArray { f.iter().map(|c| Color::from_rgba(c[0], c[1], c[2], c[3])).collect() }
 fn tom() -> VarArray { let mut a = VarArray::new(); a.resize(ArrayType::MAX.ord() as usize, &Variant::nil()); a }
 
-pub fn nat(n: &Nat) -> Gd<ArrayMesh> {
+pub fn nat(n: &Nat) -> Gd<ArrayMesh> { nat_far(n, None) }
+/// `far` is drawn instead of `n` beyond some forty metres. Loose leaves need it,
+/// since thinning them leaves a bare tree.
+pub fn nat_far(n: &Nat, far: Option<&Nat>) -> Gd<ArrayMesh> {
+    let (near, mut both) = (n.p.len(), n.clone());
+    if let Some(f) = far {
+        both.p.extend(&f.p); both.n.extend(&f.n); both.f.extend(&f.f); both.uv.extend(&f.uv); both.led.extend(&f.led);
+    }
+    let n = &both;
+    // Corners that agree on everything are drawn once.
+    let mut seen = std::collections::HashMap::with_capacity(n.p.len());
+    let mut keep = Vec::with_capacity(n.p.len());
+    let ix: Vec<i32> = (0..n.p.len()).map(|i| {
+        let all = [&n.p[i].to_array()[..], &n.n[i].to_array(), &n.f[i], &n.uv[i], &n.led[i]];
+        let key: Vec<u32> = all.into_iter().flatten().map(|v| v.to_bits()).collect();
+        *seen.entry(key).or_insert_with(|| { keep.push(i); keep.len() as i32 - 1 })
+    }).collect();
+    let pick = |v: &[Vec3]| keep.iter().map(|&i| v3(v[i])).collect::<PackedVector3Array>();
     let mut a = tom();
-    a.set(ArrayType::VERTEX.ord() as usize, &pv(&n.p).to_variant());
-    a.set(ArrayType::NORMAL.ord() as usize, &pv(&n.n).to_variant());
+    a.set(ArrayType::VERTEX.ord() as usize, &pick(&n.p).to_variant());
+    a.set(ArrayType::NORMAL.ord() as usize, &pick(&n.n).to_variant());
+    a.set(ArrayType::INDEX.ord() as usize, &PackedInt32Array::from(&ix[..near]).to_variant());
     // The colour lies in CUSTOM1, because COLOR is multiplied by each figure's own colour before the shader sees it
-    a.set(ArrayType::CUSTOM1.ord() as usize, &n.f.iter().flatten().map(|c| (c * 255.0) as u8).collect::<PackedByteArray>().to_variant());
-    a.set(ArrayType::TEX_UV.ord() as usize, &n.uv.iter().map(|u| Vector2::new(u[0], u[1])).collect::<PackedVector2Array>().to_variant());
-    a.set(ArrayType::CUSTOM0.ord() as usize, &n.led.iter().flatten().copied().collect::<PackedFloat32Array>().to_variant());
-    let mut m = ArrayMesh::new_gd();
+    a.set(ArrayType::CUSTOM1.ord() as usize, &keep.iter().flat_map(|&i| n.f[i]).map(|c| (c * 255.0) as u8).collect::<PackedByteArray>().to_variant());
+    a.set(ArrayType::TEX_UV.ord() as usize, &keep.iter().map(|&i| Vector2::new(n.uv[i][0], n.uv[i][1])).collect::<PackedVector2Array>().to_variant());
+    a.set(ArrayType::CUSTOM0.ord() as usize, &keep.iter().flat_map(|&i| n.led[i]).collect::<PackedFloat32Array>().to_variant());
+    // The engine thins the mesh by what a pixel can show at its distance, and
+    // by more when huvud.gd raises the viewport's threshold on a slow machine.
     // CUSTOM0 as four floats: format 7 at position 13
-    m.add_surface_from_arrays_ex(PrimitiveType::TRIANGLES, &a).flags(ArrayFormat::from_ord(7 << 13)).done();
-    m
+    let mut m = godot::classes::ImporterMesh::new_gd();
+    if ix.len() > near && ix.len() - near < near {
+        let lods = vdict! { 0.06: &PackedInt32Array::from(&ix[near..]) };
+        m.add_surface_ex(PrimitiveType::TRIANGLES, &a).lods(&lods).flags(7 << 13).done();
+    } else {
+        m.add_surface_ex(PrimitiveType::TRIANGLES, &a).flags(7 << 13).done();
+        m.generate_lods(25.0, 60.0, &VarArray::new());
+    }
+    m.get_mesh().unwrap()
 }
 pub fn yta(p: &[Vec3], n: Option<&[Vec3]>, f: &[[f32; 4]], ix: Option<&[i32]>) -> Gd<ArrayMesh> {
     yta_med_stig(p, n, f, ix, None)

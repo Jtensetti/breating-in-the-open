@@ -66,6 +66,7 @@ func _form(namn: String) -> Mesh:
 		_:
 			var m := CylinderMesh.new()
 			m.radial_segments = 20 if namn == "rund" else 8
+			m.rings = 0   # straight sides; thousands of these stand in the shadow map
 			m.top_radius = 0.0 if namn == "spets" else (0.62 if namn == "gren" else 1.0)
 			m.bottom_radius = 1.0
 			m.height = 1.0
@@ -103,7 +104,8 @@ func bygg_del(namn: String, avst := 230.0, skugga := true) -> void:
 		nod.multimesh = mm
 		nod.material_override = material
 		nod.visibility_range_end = avst
-		if not skugga: nod.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		# Loose leaves and paving lie flat. Their shadows cost more than they show.
+		if not skugga or n in ["lov", "gatsten"] or namn == "Vad" and n == "sten": nod.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(nod)
 	rader.clear()
 

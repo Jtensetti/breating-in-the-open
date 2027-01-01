@@ -156,6 +156,7 @@ func bilder() -> void:
 	# quality=0 calm=1 shows the lowest setting with reduced motion. Never saved.
 	if val.has("quality"): Val.v.grafik = int(val.quality)
 	if val.has("calm"): Val.v.mindre_rorelse = val.calm == "1"
+	spel.hold_detail = not val.has("scale")
 	spel._val()
 	var rum := -2
 	for r in FileAccess.get_file_as_string(val.lista).split("\n", false):
@@ -200,10 +201,12 @@ func bilder() -> void:
 			continue
 		# perf=3 times real frames at each view. Run with --disable-vsync --max-fps 0.
 		if val.has("perf"):
+			get_window().size = Vector2i(1280, 720)   # the limit holds at this size, whatever the desktop did
 			RenderingServer.render_loop_enabled = true
 			await get_tree().create_timer(1.0).timeout
 			_mat_borja()
 			await get_tree().create_timer(float(val.perf)).timeout
+			if tider.is_empty(): await _draw_hidden()
 			_mat_slut(d[0])
 		await bild(d[0])
 	spel.avsluta()
@@ -614,6 +617,15 @@ func _mat_borja() -> void:
 	RenderingServer.render_loop_enabled = true
 	RenderingServer.frame_post_draw.connect(_efter_bild)
 
+## macOS presents no frames for a covered window, so draw them without presenting.
+## The GPU queue still holds the loop back. A presented frame costs a little more.
+func _draw_hidden() -> void:
+	print("HIDDEN WINDOW: the next times are drawn without presenting")
+	for i in 90:
+		await get_tree().process_frame
+		RenderingServer.force_draw(false)
+	tider = tider.slice(20)
+
 func _mat_slut(plats: String) -> void:
 	if not RenderingServer.frame_post_draw.is_connected(_efter_bild): return
 	RenderingServer.frame_post_draw.disconnect(_efter_bild)
@@ -622,9 +634,11 @@ func _mat_slut(plats: String) -> void:
 	var antal := tider.size()
 	var p95 := tider[ceili(0.95 * antal) - 1]
 	var medel: float = tider.reduce(func(a,b): return a+b,0.0) / float(antal)
-	print("FRAME TIME %s %s quality %s view distance %s · %d frames · median %.1f ms · p95 %.1f ms · %.1f fps" % [
+	print("FRAME TIME step ", spel.detail.step, " ",  "%s %s quality %s view distance %s · %d frames · median %.1f ms · p95 %.1f ms · %.1f fps" % [
 		plats, get_viewport().get_texture().get_size(), Val.v.grafik, Val.v.sikt,
-		antal, tider[antal/2], p95, 1000.0/medel])
+		antal, tider[antal/2], p95, 1000.0/medel], " · %d draws %d k triangles" % [
+		RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
+		RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME) / 1000])
 	if val.has("foundry"):
 		print("FRAME TAIL %s p99 %.1f ms worst %.1f ms" % [plats,tider[ceili(0.99*antal)-1],tider[-1]])
 
@@ -1578,6 +1592,7 @@ func filer(mapp: String, slut: String) -> PackedStringArray:
 		if f.ends_with(slut): ut.append(mapp.path_join(f))
 	return ut
 func klientprov() -> void:
+	_detail_steps()
 	krav("English on every system", TranslationServer.get_locale().get_slice("_",0) == "en" and not Val.v.has("sprak"))
 	krav("English controls", Val.bindnamn(["m",2]) == "Right mouse" and Val.bindnamn(["t",KEY_SPACE]) == "Space")
 	krav("English start and journal", Text.t("spela_ensam") == "Play on this computer" and Text.t("journal") == "Journal")
@@ -1708,3 +1723,19 @@ func klientprov() -> void:
 
 func _islander() -> void:
 	await load("res://prov/islander.gd").visit(self)
+
+func _detail_steps() -> void:
+	var d = load("res://skript/detail.gd").new()
+	var run := func(ms: float, seconds: float) -> void: for i in int(seconds * 1000.0 / ms): d.feed(ms / 1000.0)
+	run.call(25.0, 30.0)
+	krav("steady 25 ms frames keep full detail", d.step == 0)
+	for i in 45: d.feed(0.2 if i < 20 else 0.016)
+	krav("a loading hitch does not cost detail", d.step == 0)
+	run.call(40.0, 4.0)   # two full looks at the slow frames
+	krav("slow frames give up one step at a time", d.step == 1)
+	run.call(40.0, 60.0)
+	krav("detail stops at the last step", d.step == d.STEPS.size() - 1)
+	run.call(12.0, 60.0)
+	krav("detail does not hurry back after setbacks", d.step == d.STEPS.size() - 1)
+	run.call(12.0, 1200.0)
+	krav("a cool computer gets full detail again", d.step == 0)

@@ -20,7 +20,7 @@ mod fauna;
 mod critters;
 mod neighbours;
 mod residents;
-mod streets;
+mod streets; mod contact;
 mod bygg; mod effekter; mod modeller; mod rita; mod terrang;
 use crate::effekter::{Moln, elfarg};
 use crate::rita::*;
@@ -112,7 +112,10 @@ pub struct Varldsvy {
     /// Metres to the nearest ground tile still missing, and still too coarse. Below zero for none.
     behind: [f32; 2],
     spring_mat: Option<Gd<Material>>,
-    #[export] mark_mat: Option<Gd<Material>>, #[export] vatten_mat: Option<Gd<Material>>, #[export] gras_mat: Option<Gd<Material>>, #[export] court_glass: Option<Gd<Material>>, #[export] figur_mat: Option<Gd<Material>>, #[export] moln_mat: Option<Gd<Material>>, #[export] ljus_mat: Option<Gd<Material>>, #[export] varning_mat: Option<Gd<Material>>, #[export] is_mat: Option<Gd<Material>>, #[export] gras_mesh: Option<Gd<ArrayMesh>>,
+    #[export] mark_mat: Option<Gd<Material>>, #[export] vatten_mat: Option<Gd<Material>>, #[export] gras_mat: Option<Gd<Material>>, #[export] court_glass: Option<Gd<Material>>, #[export] figur_mat: Option<Gd<Material>>, #[export] tree_mat: Option<Gd<Material>>,
+    /// The same three for tiles past the reach of the shadows, drawn in one pass.
+    #[export] mark_far: Option<Gd<Material>>, #[export] figur_far: Option<Gd<Material>>, #[export] tree_far: Option<Gd<Material>>,
+    #[export] moln_mat: Option<Gd<Material>>, #[export] ljus_mat: Option<Gd<Material>>, #[export] varning_mat: Option<Gd<Material>>, #[export] is_mat: Option<Gd<Material>>, #[export] gras_mesh: Option<Gd<ArrayMesh>>,
     /// 0 low, 1 medium, 2 high
     #[export] kvalitet: i32,
     #[export] reduced_motion: bool,
@@ -131,15 +134,27 @@ pub struct Varldsvy {
     grupper: HashMap<u32, Grupp>, obj_mesh: HashMap<(u8, u8), Gd<ArrayMesh>>, visade: HashMap<u64, Visad>, moln: Moln, partiklar: Option<(Grupp, Grupp)>, lampor: Vec<Gd<OmniLight3D>>,
     varning: Option<Gd<MeshInstance3D>>, faltyta: Option<Gd<MeshInstance3D>>, isyta: Option<Gd<MeshInstance3D>>, falt_sum: u64, rainfall: f32, cover: surface::Cover, rumsrot: Option<Gd<Node3D>>, rumsmall: i32, vaggar: Vec<(Gd<Node3D>, i32, i32, f32)>, statiska: Vec<Gd<Node3D>>,
     ack: f32, forra: Vec3, nu: Vec3, mjukfel: Vec3, jag: JagLage, sista_yaw: f32, hander: VarArray, mer_json: GString, varld_json: GString, mer_ny: bool, varld_ny: bool, varld_forra: Option<VarldMer>,
+    feet: contact::Feet,
     hjarna: Option<Hjarna>, tid: f32, steg_ljud: f32, antal_figurer: i32, sista_ind: Indata, tapped: u16, forra_lage: Lage,
 }
+impl Varldsvy {
+    /// The material of something that stands in a tile at this level of detail.
+    fn standing(&self, tree: bool, lod: u8) -> &Gd<Material> {
+        match (tree, lod > 0) {
+            (true, false) => &self.tree_mat, (true, true) => &self.tree_far,
+            (false, false) => &self.figur_mat, (false, true) => &self.figur_far,
+        }.as_ref().unwrap()
+    }
+}
+/// Placed objects that are living trees and use tree.gdshader.
+fn tree(o: Objekt) -> bool { matches!(o, Objekt::Lov | Objekt::Gran | Objekt::Alder | Objekt::Fir | Objekt::Palm) }
 fn farg(h: u32) -> [f32; 3] { bygg::rgb(h) }
 fn json_heltal(v: serde_json::Value) -> serde_json::Value { use serde_json::Value::*; match v { Number(n) => match n.as_f64() { Some(f) if n.is_f64() && f.fract() == 0.0 && f.abs() < 9e15 => Number((f as i64).into()), _ => Number(n) }, Array(a) => Array(a.into_iter().map(json_heltal).collect()), Object(o) => Object(o.into_iter().map(|(k, v)| (k, json_heltal(v))).collect()), x => x } }
 
 #[godot_api]
 impl INode3D for Varldsvy {
     fn init(base: Base<Node3D>) -> Self {
-        Varldsvy { base, s: None, skyline: Default::default(), varld: Rc::new(Varld::ny()), fabrik: None, brickor: HashMap::new(), bestallda: HashMap::new(), forest: Default::default(), removed: Default::default(), behind: [-1.; 2], mark_mat: None, vatten_mat: None, spring_mat: None, gras_mat: None, court_glass: None, figur_mat: None, moln_mat: None, ljus_mat: None, varning_mat: None, is_mat: None, gras_mesh: None, kvalitet: 1, reduced_motion: false, herds: Default::default(), streets_folk: Default::default(), neighbours: Default::default(), review: None, sjal: 0, calling: -1, craft: -1, pibble_steg: None, rackvidd: 1700.0,
+        Varldsvy { base, feet: Default::default(), s: None, skyline: Default::default(), varld: Rc::new(Varld::ny()), fabrik: None, brickor: HashMap::new(), bestallda: HashMap::new(), forest: Default::default(), removed: Default::default(), behind: [-1.; 2], mark_mat: None, vatten_mat: None, spring_mat: None, gras_mat: None, court_glass: None, figur_mat: None, tree_mat: None, mark_far: None, figur_far: None, tree_far: None, moln_mat: None, ljus_mat: None, varning_mat: None, is_mat: None, gras_mesh: None, kvalitet: 1, reduced_motion: false, herds: Default::default(), streets_folk: Default::default(), neighbours: Default::default(), review: None, sjal: 0, calling: -1, craft: -1, pibble_steg: None, rackvidd: 1700.0,
             grupper: HashMap::new(), obj_mesh: HashMap::new(), visade: HashMap::new(), moln: Moln::default(), partiklar: None, lampor: vec![], varning: None, faltyta: None, isyta: None, falt_sum: 0, rainfall: 0., cover: Default::default(), rumsrot: None, rumsmall: -1, vaggar: vec![], statiska: vec![],
             ack: 0.0, forra: START, nu: START, mjukfel: Vec3::ZERO, jag: Default::default(), sista_yaw: 0.0, hander: VarArray::new(), mer_json: GString::new(), varld_json: GString::new(), mer_ny: false, varld_ny: false, varld_forra: None, hjarna: None, tid: 0.0, steg_ljud: 0.0, antal_figurer: 0, sista_ind: Default::default(), tapped: 0, forra_lage: Lage::Mark }
     }
@@ -612,6 +627,23 @@ impl Varldsvy {
     /// The hall the client has built, or -1 under open sky.
     #[func] fn hall(&self) -> i32 { self.rumsmall }
     #[func] fn region_vid(&self, p: Vector3) -> i32 { if p.y > 125.0 || ar_under(p.y) { return -1; } region_vid(vec2(p.x, p.z)).map_or(-1, |r| r as i32) }
+    /// Everything that stands on the ground near the eye, for skript/contact.gd.
+    /// `people` are the townsfolk, whose figures live in the scene.
+    #[func] fn contacts(&mut self, eye: Vector3, dt: f32, people: PackedVector3Array) -> PackedFloat32Array {
+        let mut walkers: Vec<(Vec3, f32)> = people.as_slice().iter().map(|&p| (g3(p), 0.34)).collect();
+        walkers.extend(self.herds.seen.iter().map(|w| (w.1, 0.30)));
+        walkers.extend(self.visade.values().filter(|v| !v.dold).map(|v| (v.pos, if v.stor { 1.5 } else { 0.38 })));
+        let field = |_: i32, _: i32| None;
+        let rows = if let Some(s) = &self.s {
+            if s.har { walkers.push((self.nu, 0.34)); }
+            let gone = |id: u32| s.borta.contains(&id);
+            self.feet.buffer(&s.omgivning(&[], &field, &gone), g3(eye), dt, &walkers)
+        } else if self.rumsmall < 0 {
+            let o = karna::kropp::Omgivning { varld: &self.varld, rum: &Rum::Varld, tid: self.tid as f64, extra: &[], falt: &field, borta: &|_| false };
+            self.feet.buffer(&o, g3(eye), dt, &walkers)
+        } else { vec![] };
+        PackedFloat32Array::from(rows.as_slice())
+    }
     /// Frost, dry salt, soot and damp at a place in the outer world, 0 to 1.
     /// The same field that lays the ground decides the air above it.
     #[func] fn climate(&self, p: Vector3) -> Vector4 {
@@ -837,7 +869,7 @@ impl Varldsvy {
     }
     fn bricka(&mut self, k: terrang::Klar) {
         let mut rot = Node3D::new_alloc();
-        let mut m = MeshInstance3D::new_alloc(); m.set_mesh(&rita::terrain(&k.p, Some(&k.n), &k.f, Some(&k.ix), k.trail.as_deref(), Some(&k.ground), (!k.soaks.is_empty()).then_some(&k.soaks[..]))); m.set_material_override(self.mark_mat.as_ref().unwrap());
+        let mut m = MeshInstance3D::new_alloc(); m.set_mesh(&rita::terrain(&k.p, Some(&k.n), &k.f, Some(&k.ix), k.trail.as_deref(), Some(&k.ground), (!k.soaks.is_empty()).then_some(&k.soaks[..]))); m.set_material_override(if k.lod > 0 { &self.mark_far } else { &self.mark_mat }.as_ref().unwrap());
         // The title camera can isolate the terrain without hiding gameplay objects.
         m.set_layer_mask(1 | if k.nyckel.0 { 1 << 18 } else { 1 << 16 });
         if k.lod > 0 { m.set_cast_shadows_setting(godot::classes::geometry_instance_3d::ShadowCastingSetting::OFF); } rot.add_child(&m);
@@ -881,7 +913,14 @@ impl Varldsvy {
         self.rot().add_child(&rot);
         if let Some(mut g) = self.brickor.insert(k.nyckel, Bricka { timber, lod: k.lod, rot, obj: k.obj, dirty: false }) { g.rot.queue_free(); }
     }
-    fn obj_mesh(&mut self, o: Objekt, detalj: u32) -> Gd<ArrayMesh> { self.obj_mesh.entry((o as u8, detalj as u8)).or_insert_with(|| rita::nat(&modeller::objekt(o, detalj))).clone() }
+    fn obj_mesh(&mut self, o: Objekt, detalj: u32) -> Gd<ArrayMesh> { self.obj_mesh.entry((o as u8, detalj as u8)).or_insert_with(|| {
+        let n = modeller::objekt(o, detalj);
+        // A palm is a few single fronds. Every other tree carries a closed crown.
+        if !tree(o) || o == Objekt::Palm { return rita::nat(&n); }
+        // The islands' and Kharoven's trees hang separate leaves. Even styles are the far model.
+        let far = (o == Objekt::Lov && detalj >= 2).then(|| modeller::objekt(o, detalj & !1).soften());
+        rita::nat_far(&n.soften(), far.as_ref())
+    }).clone() }
     fn ting(&mut self, rot: &mut Gd<Node3D>, obj: &[Obj], lod: u8) {
         let mut hall = Node3D::new_alloc(); hall.set_name("obj");
         let mut per: HashMap<(u8, u8), Vec<&Obj>> = HashMap::new();
@@ -925,7 +964,7 @@ impl Varldsvy {
                 b.extend([f[0], f[1], f[2], hash(o.id as i32, 9)]); b.extend([0.0, 0.0, 200.0, 0.0]);
             }
             mm.set_buffer(&PackedFloat32Array::from(b.as_slice()));
-            let mut nod = MultiMeshInstance3D::new_alloc(); nod.set_multimesh(&mm); nod.set_material_override(self.figur_mat.as_ref().unwrap()); nod.set_position(v3(mitt)); if lod > 0 { nod.set_cast_shadows_setting(godot::classes::geometry_instance_3d::ShadowCastingSetting::OFF); }
+            let mut nod = MultiMeshInstance3D::new_alloc(); nod.set_multimesh(&mm); nod.set_material_override(self.standing(tree(sort), lod)); nod.set_position(v3(mitt)); if lod > 0 { nod.set_cast_shadows_setting(godot::classes::geometry_instance_3d::ShadowCastingSetting::OFF); }
             hall.add_child(&nod);
         }
         rot.add_child(&hall);

@@ -26,6 +26,16 @@ vec3 malat(vec3 n, vec3 l, float open, vec3 colour, bool sun, mat4 view) {
 	return lit * warm * colour / PI + (1.0 - lit) * mix(markstuds, himmelsken, up);
 }
 
+// The renderer draws everything twice when the sun casts shadows. Land past
+// their reach is drawn once by a copy of its shader with FAR defined, which
+// lights itself from these three. huvud.gd makes the copy and sets the values.
+#ifdef FAR
+render_mode unshaded;
+global uniform vec3 sunward;        // toward the sun, in world space
+global uniform vec3 sunlight;       // linear colour times energy
+global uniform vec3 skylight;       // the flat ambient, linear
+#endif
+
 // Passing clouds dim the land in wide, soft patches. After dark the eye keeps
 // shape and loses hue, so moonlit leaves go grey while a lamp still reads warm.
 vec3 ute(vec3 f, vec2 xz) {

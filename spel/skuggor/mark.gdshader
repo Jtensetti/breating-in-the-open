@@ -1,5 +1,5 @@
 shader_type spatial;
-#include "ljus.gdshaderinc"
+#include "res://skuggor/ljus.gdshaderinc"
 varying vec3 varld;
 varying vec2 jord;   // the same ground, counted from a nearby mark
 global uniform float rorelse;
@@ -19,8 +19,8 @@ float gronska(vec3 c) { return smoothstep(-0.05, 0.0, c.g - c.r) * smoothstep(0.
 global uniform float season; // +1 in the wet half of the year, -1 in the dry
 vec3 angsfarg(float f) {
 	f -= 0.1 * season;
-	vec3 c = mix(vec3(0.33, 0.44, 0.16), vec3(0.50, 0.58, 0.20), smoothstep(0.22, 0.46, f));
-	return mix(c, vec3(0.70, 0.64, 0.25), smoothstep(0.50, 0.76, f));
+	vec3 c = mix(vec3(0.27, 0.40, 0.17), vec3(0.43, 0.53, 0.20), smoothstep(0.22, 0.50, f));
+	return mix(c, vec3(0.66, 0.58, 0.27), smoothstep(0.56, 0.82, f));
 }
 // X runs downhill from the broken mould. Y is signed distance across
 // the pour. Affine coordinates stay continuous across tile and LOD seams.
@@ -162,7 +162,7 @@ void fragment() {
 		float falt = brus(jord * 0.045 + 11.0) * 0.65 + brus(jord * 0.17 + 3.0) * 0.35;
 		// Long brush strokes break the edges of the fields near the camera
 		float drag = 0.5;
-		if (nara > 0.0) { drag = brus(vec2(dot(jord, vec2(0.8, 0.6)) * 0.8 + stor * 4.0, dot(jord, vec2(-0.6, 0.8)) * 3.4)); }
+		if (nara > 0.0) { drag = brus(vec2(dot(jord, vec2(0.8, 0.6)) * 1.5 + stor * 4.0, dot(jord, vec2(-0.6, 0.8)) * 2.3)); }
 		vec3 a = angsfarg(falt + (drag - 0.5) * 0.24 * nara);
 		// Warm umber in the hollows instead of blue-green shade
 		a *= mix(vec3(0.86, 0.77, 0.68), vec3(1.0), smoothstep(0.2, 0.5, stor));
@@ -204,7 +204,12 @@ void fragment() {
 	// Brush across the beds on a cliff and along the wind on level ground.
 	vec2 level = vec2(dot(jord, vec2(0.94, 0.34)), dot(jord, vec2(-0.34, 0.94)));
 	vec2 cliff = vec2(jord.x + jord.y * 0.8, varld.y * 1.3);
-	float stroke = mix(0.17, 0.34, gront) * (1.0 - 0.5 * smoothstep(12.0, 70.0, d));
+	float stroke = 0.10 * (1.0 - 0.5 * smoothstep(12.0, 70.0, d));
+	// Turf is short dabs laid every way, dark at the roots and light at the tips.
+	// Long strokes alone smear into a blur when the camera stands low.
+	float dab = texture(penslar, jord * 0.37).b + texture(penslar, jord.yx * 0.93 + 0.31).b - 1.0;
+	f *= 1.0 + dab * mix(0.24, 0.50, gront) * (1.0 - brant);
+	f = mix(f, f * vec3(1.16, 1.04, 0.70), smoothstep(0.10, 0.45, dab) * 0.6 * gront);
 	f = mix(penslat(f, level * 0.19, stroke), penslat(f, cliff * 0.11, 0.52), brant);
 	// Snow and salt keep their brushwork at noon instead of burning to paper.
 	f *= 1.0 - 0.17 * smoothstep(0.62, 0.95, dot(f, vec3(0.3, 0.59, 0.11)));
@@ -226,7 +231,12 @@ void fragment() {
 		EMISSION = glod * lin(mix(vec3(0.35, 0.07, 0.03), vec3(1.0, 0.5, 0.1), smoothstep(0.35, 0.7, brus(jord * 0.7 + TIME * 0.12)))) * 1.5 * puls;
 	}
 	ROUGHNESS = 1.0 - 0.67 * shine; SPECULAR = 0.48 * shine;
+#ifdef FAR
+	ALBEDO = ALBEDO * (malat(NORMAL, mat3(VIEW_MATRIX) * sunward, 1.0, sunlight * PI, true, VIEW_MATRIX) + skylight) + EMISSION;
+	EMISSION = vec3(0.0);
+#endif
 }
+#ifndef FAR
 void light() {
 	DIFFUSE_LIGHT += malat(NORMAL, LIGHT, ATTENUATION, LIGHT_COLOR, LIGHT_IS_DIRECTIONAL, VIEW_MATRIX);
 	if (ROUGHNESS < 1.0) {
@@ -236,3 +246,4 @@ void light() {
 		SPECULAR_LIGHT += vec3(1.0, 0.79, 0.53) * lobe * face * (1.0 - ROUGHNESS) * ATTENUATION * LIGHT_COLOR * 0.35;
 	}
 }
+#endif

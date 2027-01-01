@@ -18,7 +18,7 @@ func press(key: Key) -> void:
 
 func streamed(mask: int) -> bool:
 	for mesh in game.varld.find_children("*","MeshInstance3D",true,false):
-		if mesh.layers & mask and mesh.get_parent() != game.varld and mesh.material_override == game.varld.mark_mat:
+		if mesh.layers & mask and mesh.get_parent() != game.varld and mesh.material_override in [game.varld.mark_mat, game.varld.mark_far]:
 			if mesh.get_aabb().get_center().distance_to(mesh.to_local(game.kam.position)) < 680.:
 				if mesh.mesh == null or mesh.mesh.get_surface_count() == 0: continue
 				var arrays: Array = mesh.mesh.surface_get_arrays(0)
@@ -72,6 +72,7 @@ func _ready() -> void:
 	var view = game.survey
 	var mask: int = game.kam.cull_mask
 	var original: Shader = game.varld.mark_mat.shader
+	var original_far: Shader = game.varld.mark_far.shader
 	check(game.varld.rain_cover() == null, "Offline survey sampled live weather")
 	check(game.varld.mark_mat.get_shader_parameter("rain_frame") == Vector3.ZERO, "Rain mask is not idle")
 	check(game.varld.ground_film(false) == Vector4.ZERO and game.varld.ground_film(true) == Vector4.ZERO, "Weather persisted into the offline survey")
@@ -170,6 +171,7 @@ func _ready() -> void:
 	check(game.varld.mark_mat.get_shader_parameter("survey_colours") == true, "Navigation lost terrain colours")
 	press(KEY_ESCAPE)
 	check(not view.active and game.menyer.visible and game.kam.cull_mask==mask, "Camera or UI leaked")
+	check(game.varld.mark_far.shader == original_far, "Far ground kept the relief")
 	check(game.varld.mark_mat.shader == original and game.varld.mark_mat.get_shader_parameter("pour_frame")==frame, "Ground changed")
 	press(KEY_F8)
 	check(view.active, "F8 did not reopen")

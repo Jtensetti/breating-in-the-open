@@ -204,7 +204,7 @@ impl Varldsvy {
         m.set_mesh(&rita::terrain(
             &o.p, Some(&o.n), &o.f, Some(&o.ix), o.trail.as_deref(), Some(&o.ground), None,
         ));
-        m.set_material_override(self.mark_mat.as_ref().unwrap());
+        m.set_material_override(if lod > 0 { &self.mark_far } else { &self.mark_mat }.as_ref().unwrap());
         m.set_layer_mask(1 | (1 << 17));
         m.set_position(v3(p));
         if lod == 2 {

@@ -222,11 +222,11 @@ pub fn install(view: &Varldsvy, root: &mut Gd<Node3D>, batches: Vec<Batch>, lod:
         let mut node = MeshInstance3D::new_alloc();
         node.set_mesh(&rita::nat(&batch.mesh));
         let mat = if batch.transparent {
-            view.court_glass.as_ref().or(view.figur_mat.as_ref())
+            view.court_glass.as_ref().unwrap_or(view.standing(false, lod))
         } else {
-            view.figur_mat.as_ref()
+            view.standing(false, lod)
         };
-        node.set_material_override(mat.unwrap());
+        node.set_material_override(mat);
         node.set_position(v3(batch.origin));
         node.set_layer_mask(1 | 1 << (7 + batch.layer.id()));
         if batch.inside {

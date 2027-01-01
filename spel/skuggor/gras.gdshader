@@ -16,8 +16,8 @@ float gronska(vec3 c) { return smoothstep(-0.05, 0.0, c.g - c.r) * smoothstep(0.
 global uniform float season; // +1 in the wet half of the year, -1 in the dry
 vec3 angsfarg(float f) {
 	f -= 0.1 * season;
-	vec3 c = mix(vec3(0.33, 0.44, 0.16), vec3(0.50, 0.58, 0.20), smoothstep(0.22, 0.46, f));
-	return mix(c, vec3(0.70, 0.64, 0.25), smoothstep(0.50, 0.76, f));
+	vec3 c = mix(vec3(0.27, 0.40, 0.17), vec3(0.43, 0.53, 0.20), smoothstep(0.22, 0.50, f));
+	return mix(c, vec3(0.66, 0.58, 0.27), smoothstep(0.56, 0.82, f));
 }
 
 void vertex() {
@@ -38,8 +38,8 @@ void vertex() {
 
 	// Tufts of different height: low in some bands, bushy in others
 	vec3 lokal = VERTEX;
-	lokal.y *= mix(0.62, 1.12, smoothstep(0.25, 0.72, liten)) * (0.88 + 0.24 * slump);
-	lokal.xz *= mix(1.25, 0.85, slump);
+	lokal.y *= mix(0.72, 1.45, smoothstep(0.25, 0.72, liten)) * (0.88 + 0.24 * slump);
+	lokal.xz *= mix(1.55, 1.15, slump);
 	float ax = 0.0;
 	if (krona) {
 		// Tufts without a flower fold the head to a point
@@ -71,7 +71,7 @@ void vertex() {
 		float ton = fract(NORMAL.x * 5.7 + slump);
 		vec3 bas = mix(COLOR.rgb, angsfarg(f + (slump - 0.5) * 0.2), gront * 0.78);
 		vec3 topp = mix(bas * 1.22, vec3(0.86, 0.72, 0.34), gront * (0.25 + 0.4 * torr));
-		farg = mix(bas * 0.74, topp, hojd) * (0.9 + 0.2 * ton);
+		farg = mix(bas * 0.86, topp, hojd) * (0.9 + 0.2 * ton);
 		farg = mix(farg, vec3(0.82, 0.64, 0.36), ax * 0.8);
 	}
 	farg = ute(farg, jord);

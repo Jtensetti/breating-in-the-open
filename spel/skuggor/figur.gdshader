@@ -1,6 +1,6 @@
 shader_type spatial;
 render_mode cull_back;
-#include "ljus.gdshaderinc"
+#include "res://skuggor/ljus.gdshaderinc"
 // All animation is computed here, so that hundreds of figures can move at once.
 // CUSTOM0 stores joint coordinates and knee height, or a plant wind profile.
 // CUSTOM1 is colour. UV stores bone and surface type.
@@ -502,7 +502,12 @@ void fragment() {
 		METALLIC = 0.54;
 		EMISSION += f * rim * 0.22;
 	}
+#ifdef FAR
+	ALBEDO = ALBEDO * (malat(NORMAL, mat3(VIEW_MATRIX) * sunward, 1.0, sunlight * PI, true, VIEW_MATRIX) + skylight) + EMISSION;
+	EMISSION = vec3(0.0);
+#endif
 }
+#ifndef FAR
 void light() {
 	DIFFUSE_LIGHT += malat(NORMAL, LIGHT, ATTENUATION, LIGHT_COLOR, LIGHT_IS_DIRECTIONAL, VIEW_MATRIX);
 	if (abs(materialtyp-14.0) < 0.5) {
@@ -514,3 +519,4 @@ void light() {
 		SPECULAR_LIGHT += vec3(1.0,0.83,0.54)*glans*ATTENUATION*LIGHT_COLOR*0.26;
 	}
 }
+#endif

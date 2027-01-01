@@ -32,6 +32,8 @@ var last_far := 0
 var game: Node
 var camera: Camera3D
 var ground: ShaderMaterial
+var far_ground: ShaderMaterial   # the same land past the reach of the shadows
+var regular_far: Shader
 var regular: Shader
 var previous := {}
 var normal_focus: Control
@@ -40,6 +42,7 @@ func setup(host: Node) -> void:
 	game = host
 	camera = game.kam
 	ground = game.varld.mark_mat
+	far_ground = game.varld.mark_far
 	var atlas: Dictionary = game.tabeller.atlas
 	# Each stop stores a name, look target and camera offset in world metres.
 	for entry in [["Skeld",0,-950],["Merrowen",-950,0],["Kharoven",0,950],["Tavara",950,0],[Text.SLATT,0,0]]:
@@ -73,6 +76,10 @@ func setup(host: Node) -> void:
 	sheet.hide()
 	hide()
 
+func _tell(what: String, value: Variant) -> void:
+	ground.set_shader_parameter(what, value)
+	far_ground.set_shader_parameter(what, value)
+
 func open() -> void:
 	if active or game.inne or game.menyer.skarm != "huvud" or not game.anslutning.is_empty(): return
 	normal_focus = get_viewport().gui_get_focus_owner()
@@ -85,8 +92,10 @@ func open() -> void:
 	game.hud.hide()
 	game.fartfilter.hide()
 	regular = ground.shader
+	regular_far = far_ground.shader
 	ground.shader = CLAY
-	ground.set_shader_parameter("survey_colours", false)
+	far_ground.shader = CLAY
+	_tell("survey_colours", false)
 	camera.environment = Environment.new()
 	camera.environment.background_mode = Environment.BG_COLOR
 	camera.environment.background_color = Color("f2f2f2")
@@ -103,11 +112,12 @@ func close() -> void:
 	sounding = -1
 	sheet.hide()
 	hide()
-	ground.set_shader_parameter("survey_twilight", null)
-	ground.set_shader_parameter("survey_colours", null)
+	_tell("survey_twilight", null)
+	_tell("survey_colours", null)
 	ground.shader = regular
-	ground.set_shader_parameter("pour_frame", previous.frame)
-	ground.set_shader_parameter("pour_length", previous.length)
+	far_ground.shader = regular_far
+	_tell("pour_frame", previous.frame)
+	_tell("pour_length", previous.length)
 	camera.cull_mask = previous.mask
 	camera.environment = previous.environment
 	camera.transform = previous.pose
@@ -132,7 +142,7 @@ func district_view(which: int, n: int, doorway := -1, storey := -1) -> void:
 		saved_colours = ground.get_shader_parameter("survey_colours")
 		saved_groves = groves
 		groves = true
-		ground.set_shader_parameter("survey_colours", true)
+		_tell("survey_colours", true)
 		camera.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 		camera.environment.ambient_light_color = Color("c2d4eb")
 		camera.environment.ambient_light_energy = 0.72
@@ -180,7 +190,7 @@ func district_view(which: int, n: int, doorway := -1, storey := -1) -> void:
 # The preview never changes the world clock or the daylight used on exit.
 func street_light(late: bool) -> void:
 	twilight = late
-	ground.set_shader_parameter("survey_twilight",late)
+	_tell("survey_twilight",late)
 	camera.environment.background_color = Color("19233f" if late else "c6deea")
 	camera.environment.ambient_light_color = Color("8492bd" if late else "c2d4eb")
 	camera.environment.ambient_light_energy = 0.42 if late else 0.72
@@ -212,7 +222,7 @@ func leave_town() -> void:
 	level = -1
 	walking = false
 	groves = saved_groves
-	ground.set_shader_parameter("survey_colours", saved_colours)
+	_tell("survey_colours", saved_colours)
 	camera.environment.ambient_light_source = Environment.AMBIENT_SOURCE_BG
 	camera.environment.background_color = Color("f2f2f2")
 
@@ -402,7 +412,7 @@ func _input(e: InputEvent) -> void:
 					walking = not walking
 					travel(stratum,index)
 			KEY_C:
-				ground.set_shader_parameter("survey_colours", not ground.get_shader_parameter("survey_colours"))
+				_tell("survey_colours", not ground.get_shader_parameter("survey_colours"))
 			KEY_H: caption.visible = not caption.visible
 	elif e is InputEventMouseMotion:
 		camera.rotation.y -= 0.0026*e.relative.x

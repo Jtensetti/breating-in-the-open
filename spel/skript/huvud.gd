@@ -33,7 +33,10 @@ var himmel := ShaderMaterial.new()
 var hav := MeshInstance3D.new()
 var molnmat := ShaderMaterial.new()
 var atmosphere := preload("res://skript/atmosphere.gd").new()
+var detail := preload("res://skript/detail.gd").new()
+var hold_detail := false   # the pilot's pictures always show full detail
 var residents := preload("res://skript/residents.gd").new()
+var contact := preload("res://skript/contact.gd").new()
 var hud: Control
 var menyer: Control
 var tabeller: Dictionary
@@ -85,7 +88,13 @@ func _ready() -> void:
 	ground.set_shader_parameter("rain_frame", Vector3.ZERO)
 	varld.mark_mat = ground
 	varld.court_glass = m.call("court_glass")
-	varld.vatten_mat = m.call("vatten"); varld.gras_mat = m.call("gras"); varld.figur_mat = m.call("figur")
+	varld.vatten_mat = m.call("vatten"); varld.gras_mat = m.call("gras"); varld.figur_mat = m.call("figur"); varld.tree_mat = m.call("tree")
+	var far := func(near: ShaderMaterial) -> ShaderMaterial:
+		var s := ShaderMaterial.new()
+		s.shader = Shader.new()
+		s.shader.code = "#define FAR\n" + near.shader.code
+		return s
+	varld.mark_far = far.call(ground); varld.figur_far = far.call(varld.figur_mat); varld.tree_far = far.call(varld.tree_mat)
 	varld.moln_mat = m.call("partikel_moln"); varld.ljus_mat = m.call("partikel_ljus"); varld.varning_mat = m.call("varning"); varld.is_mat = m.call("is")
 	varld.gras_mesh = _grasmesh()
 	add_child(varld)
@@ -131,7 +140,7 @@ func _ready() -> void:
 	atmosphere.windows = gard.windows
 	add_child(fyrar)
 	add_child(worksites)
-	add_child(residents)
+	add_child(contact); add_child(residents)
 	residents.setup(varld)
 	add_child(picnic)
 	add_child(commons_wildlife)
@@ -210,18 +219,26 @@ func _grasmesh() -> ArrayMesh:
 	ar.resize(Mesh.ARRAY_MAX)
 	ar[Mesh.ARRAY_VERTEX] = v; ar[Mesh.ARRAY_TEX_UV] = u; ar[Mesh.ARRAY_COLOR] = c; ar[Mesh.ARRAY_NORMAL] = n
 	ar[Mesh.ARRAY_INDEX] = ix
+	# Each blade becomes one triangle a few metres out, and far off only six remain.
+	var one := PackedInt32Array()
+	var at := 0
+	for i in 13:
+		one.append_array(PackedInt32Array([at, at + (6 if i < 3 else 4), at + 1]))
+		at += 7 if i < 3 else 5
 	var m := ArrayMesh.new()
-	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, ar)
+	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, ar, [], {0.016: one, 0.055: one.slice(0, 18)})
 	return m
 
 func _val() -> void:
 	var g := int(Val.v.grafik)
 	varld.kvalitet = g
 	varld.rackvidd = [700.0, 1300.0, 2100.0][int(Val.v.sikt)]
-	sol.directional_shadow_max_distance = [45.0, 80.0, 140.0][g]
+	var give: Dictionary = detail.STEPS[detail.step]
+	sol.directional_shadow_max_distance = maxf([45.0, 80.0, 140.0][g] * give.reach, 1.0)
+	get_viewport().mesh_lod_threshold = give.shape
 	get_viewport().msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X][g]
-	get_viewport().scaling_3d_scale = [0.75, 1.0, 1.0][g]
-	sol.shadow_enabled = g > 0
+	get_viewport().scaling_3d_scale = [0.75, 1.0, 1.0][g] * give.scale
+	sol.shadow_enabled = g > 0 and give.reach > 0.0
 	atmosphere.quality(g)
 	RenderingServer.global_shader_parameter_set("rorelse", 0.35 if Val.v.mindre_rorelse else 1.0)
 
@@ -323,6 +340,7 @@ func _process(dt: float) -> void:
 	if survey.active:
 		survey.fly(dt)
 		return
+	if not hold_detail and detail.feed(dt): _val()
 	dt = minf(dt, 0.25)
 	var vill := Input.MOUSE_MODE_CAPTURED if fangad() and not Val.kontroll else (Input.MOUSE_MODE_HIDDEN if Val.kontroll else Input.MOUSE_MODE_VISIBLE)
 	mus_last = vill == Input.MOUSE_MODE_CAPTURED
@@ -370,6 +388,7 @@ func _process(dt: float) -> void:
 	var vind := varld.vind_vid(p) if inne else Vector2(0.55,0.26)
 	RenderingServer.global_shader_parameter_set("vind",vind)
 	residents.step(varld, _day_fraction(varld.tid()), kam.position, dt, varld.kvalitet, vind, atmosphere.snow)
+	contact.step(varld, kam.position, dt, residents.places())
 	if inne:
 		residents.overhear(varld, hud)
 		var cover: Image = varld.rain_cover()
@@ -648,19 +667,22 @@ func _ljussatt(dt: float) -> void:
 	var dag := smoothstep(-0.12, 0.25, h)
 	var gryn := exp(-pow(h / 0.48, 2.0)) * smoothstep(-0.25, 0.0, h)
 	var v := (kl - 0.25) * TAU
-	var sd := Vector3(cos(v) * 0.85, maxf(absf(sin(v)), 0.24), 0.42).normalized()   # the moon shines at night
+	# The sun keeps to the lower half of the sky, so every hour has raking light
+	# and a shaded side. The sky draws its disc from the same arc.
+	var arc := Vector3(cos(v) * 0.85, sin(v) * 0.66, 0.42)
+	var sd := Vector3(arc.x, maxf(absf(arc.y), 0.24), arc.z).normalized()   # the moon shines at night
 	var region := varld.region_vid(p)
 	var topp := Color(0.03, 0.05, 0.13).lerp(Color(0.2, 0.47, 0.82), dag)
 	var kant := Color(0.08, 0.12, 0.22).lerp(Color(0.74, 0.88, 0.94), dag).lerp(Color(0.98, 0.66, 0.44), gryn * 0.65)
-	var sf := Color(0.45, 0.57, 0.85).lerp(Color(1.0, 0.95, 0.83), dag).lerp(Color(1.0, 0.68, 0.42), gryn * 0.7)
+	var sf := Color(0.45, 0.57, 0.85).lerp(Color(1.0, 0.91, 0.74), dag).lerp(Color(1.0, 0.68, 0.42), gryn * 0.7)
 	var ens := lerpf(0.42, 0.68, dag)
 	var amb := Color(0.42, 0.52, 0.78).lerp(Color(0.66, 0.75, 0.87), dag).lerp(Color(0.78, 0.62, 0.62), gryn * 0.4)
 	var ae := lerpf(1.05, 0.56, dag)
-	var dis := 0.0012
+	var dis := 0.0017
 	var moln := 0.45
-	if region == 0: kant = kant.lerp(Color(0.72, 0.52, 0.44) * lerpf(0.3, 1.0, dag), 0.55); moln = 0.75; dis = 0.0016
+	if region == 0: kant = kant.lerp(Color(0.72, 0.52, 0.44) * lerpf(0.3, 1.0, dag), 0.55); moln = 0.75; dis = 0.0021
 	elif region == 1: kant = kant.lerp(Color(0.72, 0.93, 0.88) * lerpf(0.3, 1.0, dag), 0.4)
-	elif region == 2: kant = kant.lerp(Color(0.84, 0.91, 0.98) * lerpf(0.3, 1.0, dag), 0.6); moln = 0.6; dis = 0.0014
+	elif region == 2: kant = kant.lerp(Color(0.84, 0.91, 0.98) * lerpf(0.3, 1.0, dag), 0.6); moln = 0.6; dis = 0.0019
 	elif region == 3: kant = kant.lerp(Color(0.62, 0.58, 0.78) * lerpf(0.3, 1.0, dag), 0.5); topp = topp.lerp(Color(0.24, 0.24, 0.48), 0.4 * dag); moln = 0.85
 	# Past the home waters the air follows the ground: frost, dry salt, soot, damp.
 	var land: Vector4 = varld.climate(p) if mall < 0 else Vector4.ZERO
@@ -696,9 +718,9 @@ func _ljussatt(dt: float) -> void:
 		sf = sf.lerp(Color("ffb365"),gryn*0.68)
 		amb = amb.lerp(Color("b6baff"),gryn*0.35)
 		miljo.adjustment_contrast = lerpf(1.02,1.075,gryn)
-		# The painted shade in ljus.gdshaderinc carries part of the old flat fill.
-		ae *= lerpf(0.86, 0.74, dag)
-		ens *= lerpf(1.0, 1.30, dag)
+		# The painted shade in ljus.gdshaderinc carries most of the old flat fill.
+		ae *= lerpf(0.86, 0.56, dag)
+		ens *= lerpf(1.0, 1.48, dag)
 	else: miljo.adjustment_contrast = 1.02
 	# A shower takes the blue out of the sky and the edge off the sun.
 	var shower := varld.shower() if inne else 0.0
@@ -727,8 +749,20 @@ func _ljussatt(dt: float) -> void:
 	sol.look_at_from_position(Vector3.ZERO, -sd, Vector3.UP if absf(sd.y) < 0.98 else Vector3.RIGHT)
 	miljo.ambient_light_color = miljo.ambient_light_color.lerp(amb, k)
 	miljo.ambient_light_energy = lerpf(miljo.ambient_light_energy, ae, k)
-	miljo.fog_light_color = miljo.fog_light_color.lerp(kant, k)
+	# Land far off turns blue and violet before it meets the pale horizon.
+	var luft_f := kant.lerp(Color("a3b8ea"), (0.78 - 0.42 * fjarr) * dag * (1.0 - 0.5 * gryn) * (1.0 - shower)) if mall < 0 and not under else kant
+	miljo.fog_light_color = miljo.fog_light_color.lerp(luft_f, k)
+	# Low ground beyond the traveller fills with mist, most at dawn and dusk.
+	# Around the islands it is the cloud sea that swallows what hangs below.
+	miljo.fog_height = lerpf(miljo.fog_height, (p.y - 14.0) if p.y > 125.0 else (p.y - 6.0), k)
+	miljo.fog_height_density = lerpf(miljo.fog_height_density, 0.0 if under or mall >= 0 else 0.011 if p.y > 125.0 else 0.012 + 0.03 * gryn, k)
+	miljo.fog_sun_scatter = lerpf(miljo.fog_sun_scatter, 0.0 if under or mall >= 0 else (0.10 + 0.22 * gryn) * dag, k)
 	miljo.fog_density = lerpf(miljo.fog_density, dis, k)
+	var sky := miljo.ambient_light_color.srgb_to_linear() * miljo.ambient_light_energy
+	var beam := sol.light_color.srgb_to_linear() * sol.light_energy
+	RenderingServer.global_shader_parameter_set("sunward", sd)
+	RenderingServer.global_shader_parameter_set("sunlight", Vector3(beam.r, beam.g, beam.b))
+	RenderingServer.global_shader_parameter_set("skylight", Vector3(sky.r, sky.g, sky.b))
 	hav.visible = kam.position.y > 208. and not under and mall<0
 	if hav.visible:
 		hav.position = Vector3(kam.position.x,195.,kam.position.z)
@@ -739,9 +773,10 @@ func _ljussatt(dt: float) -> void:
 		molnmat.set_shader_parameter("drift",Vector2(0.81,0.38)*cos(fposmod(tid,60.)*TAU/60.))
 	himmel.set_shader_parameter("hojd", kam.position.y)
 	himmel.set_shader_parameter("topp", topp); himmel.set_shader_parameter("kant", kant); himmel.set_shader_parameter("solf", sf)
-	himmel.set_shader_parameter("soldir", Vector3(cos(v) * 0.85, sin(v), 0.42)); himmel.set_shader_parameter("natt", 1.0 - dag); himmel.set_shader_parameter("moln", moln); himmel.set_shader_parameter("skur", shower)
+	himmel.set_shader_parameter("soldir", arc); himmel.set_shader_parameter("natt", 1.0 - dag); himmel.set_shader_parameter("moln", moln); himmel.set_shader_parameter("skur", shower)
 	himmel.set_shader_parameter("under", 1.0 if under or mall == 8 else 0.0); himmel.set_shader_parameter("t", fposmod(tid, 20000.0))
 	varld.vatten_mat.set_shader_parameter("himmel", kant)
+	varld.vatten_mat.set_shader_parameter("zenit", topp)
 	var air := miljo.fog_light_color.srgb_to_linear()
 	RenderingServer.global_shader_parameter_set("horisont", Vector4(air.r, air.g, air.b, miljo.fog_density))
-	atmosphere.step(k, tid, dag, gryn, moln, shower, region, land, Vector3(cos(v) * 0.85, sin(v), 0.42).normalized(), varld.vind_vid(p) if inne else Vector2(0.55, 0.26), not under and mall < 0, kam)
+	atmosphere.step(k, tid, dag, gryn, moln, shower, region, land, arc.normalized(), varld.vind_vid(p) if inne else Vector2(0.55, 0.26), not under and mall < 0, kam)

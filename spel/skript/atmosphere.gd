@@ -106,8 +106,8 @@ func quality(level: int) -> void:
 
 ## `open` is false in caves, halls and flooded workings, where rooms own their light.
 func step(k: float, time: float, day: float, dawn: float, clouds: float, shower: float, region: int, land: Vector4, sun: Vector3, wind: Vector2, open: bool, camera: Camera3D) -> void:
-	var fill := Color(0.075, 0.095, 0.175).lerp(Color(0.135, 0.105, 0.185), day).lerp(Color(0.20, 0.115, 0.215), dawn * 0.8)
-	var bounce := Color(0.03, 0.036, 0.062).lerp(Color(0.20, 0.135, 0.075), day).lerp(Color(0.24, 0.12, 0.07), dawn * 0.8)
+	var fill := Color(0.075, 0.095, 0.175).lerp(Color(0.150, 0.155, 0.300), day).lerp(Color(0.215, 0.135, 0.285), dawn * 0.8)
+	var bounce := Color(0.03, 0.036, 0.062).lerp(Color(0.235, 0.155, 0.105), day).lerp(Color(0.24, 0.12, 0.07), dawn * 0.8)
 	# Pale ground sends more light back up, and in its own colour.
 	bounce = bounce.lerp(Color(0.16, 0.20, 0.27) * land.x + Color(0.31, 0.21, 0.11) * land.y + Color(0.15, 0.085, 0.07) * land.z + Color(0.15, 0.16, 0.085) * land.w, 0.8 * day * minf(1.0, land.x + land.y + land.z + land.w))
 	if not open:

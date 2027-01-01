@@ -125,11 +125,16 @@ impl Varldsvy {
             stands.entry((layer, p.kind, quarter, lod == 0 && kept >= 0.4)).or_default().push(p);
         }
         for ((layer, kind, _, fill), mut batch) in stands {
+            use Kind::*;
+            let rounded = matches!(kind, Oak | Pine | Fir | Birch | Alder | Fig);
             // Reserve the high bit for vegetation, separate from legacy object meshes.
             let mesh = self
                 .obj_mesh
                 .entry((128 + kind as u8, lod))
-                .or_insert_with(|| rita::nat(&modeller::ecology::mesh(kind, lod)));
+                .or_insert_with(|| {
+                    let n = modeller::ecology::mesh(kind, lod);
+                    rita::nat(&if rounded { n.soften() } else { n })
+                });
             // Herbs and flowers below the knee are a few pixels tall past the
             // near tiles. Keep enough for the colour of the ground.
             let low = mesh.get_aabb().size.y < 0.9;
@@ -168,7 +173,7 @@ impl Varldsvy {
             mm.set_buffer(&PackedFloat32Array::from(data.as_slice()));
             let mut node = MultiMeshInstance3D::new_alloc();
             node.set_multimesh(&mm);
-            node.set_material_override(self.figur_mat.as_ref().unwrap());
+            node.set_material_override(self.standing(rounded || matches!(kind, Palm | Snag), lod));
             node.set_position(v3(origin));
             node.set_layer_mask(1 | (1 << (10 + layer)));
             if lod > 0 || low {

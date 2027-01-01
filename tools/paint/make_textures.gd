@@ -1,11 +1,12 @@
 extends SceneTree
-## Paints the two shared textures behind Veyr's surfaces and sky.
+## Paints the three shared textures behind Veyr's surfaces and sky.
 ##   godot --headless --path spel --script "$PWD/tools/paint/make_textures.gd"
 ## Everything is drawn from the seeds below. No outside image is involved.
 ##
 ## bilder/paint.png   R long brush strokes, G soft tileable cloud shade, B short cross strokes
 ## bilder/clouds.png  RG the direction each puff faces, B height above the cloud's base, A cover
 ##                    Upper half: heaped banks for the horizon. Lower half: small loose clouds.
+## bilder/leaves.png  RG the way each leaf tilts, B its tone with a pale rib, A cover with gaps
 
 const PAINT := 512
 const CLOUD_W := 2048
@@ -17,6 +18,7 @@ func _initialize() -> void:
 	rng.seed = 20261231
 	_paint().save_png("res://bilder/paint.png")
 	_clouds().save_png("res://bilder/clouds.png")
+	_leaves().save_png("res://bilder/leaves.png")
 	quit(0)
 
 # ---- Brush strokes ----
@@ -205,3 +207,37 @@ func _finish() -> Image:
 			a = a / TAPS.size() * smoothstep(0.0, 0.26, high + (fray - 0.6) * 0.16)
 			image.set_pixel(px, y, Color(n.x * 0.5 + 0.5, -n.y * 0.5 + 0.5, high, a))
 	return image
+
+# ---- Leaves ----
+# Short pointed leaves in hanging clusters, painted from the back of the crown
+# to the front. The last ones carry the most light. Tiles on every side.
+func _leaves() -> Image:
+	rng.seed = 20270101
+	var image := Image.create_empty(PAINT, PAINT, false, Image.FORMAT_RGBA8)
+	image.fill(Color(0.5, 0.42, 0.18, 0.0))
+	for layer in 3:
+		for cluster in [70, 62, 48][layer]:
+			var heart := Vector2(rng.randf(), rng.randf()) * PAINT
+			var hang := rng.randf_range(0.0, TAU)
+			var tone: float = [0.20, 0.46, 0.74][layer] + rng.randf_range(-0.10, 0.10)
+			for i in rng.randi_range(7, 11):
+				var way := Vector2.from_angle(hang + (i - 4.5) * 0.52 + rng.randf_range(-0.2, 0.2))
+				_leaf(image, heart + way * rng.randf_range(5.0, 17.0), way, rng.randf_range(19.0, 31.0), rng.randf_range(6.5, 9.5), clampf(tone + rng.randf_range(-0.11, 0.11), 0.05, 0.97))
+	return image
+
+func _leaf(image: Image, foot: Vector2, way: Vector2, length: float, width: float, tone: float) -> void:
+	var side := way.orthogonal()
+	var lean := way * rng.randf_range(0.10, 0.34) + side * rng.randf_range(-0.2, 0.2)
+	var reach := int(length + width)
+	for y in range(-reach, reach + 1):
+		for x in range(-reach, reach + 1):
+			var d := Vector2(x, y)
+			var u := d.dot(way) / length
+			if u < 0.0 or u > 1.0: continue
+			var half := width * sin(PI * pow(u, 0.72)) + 0.01
+			var v := d.dot(side) / half
+			if absf(v) > 1.0: continue
+			var fold := lean + side * v * 0.24
+			var shade := tone * (0.82 + 0.22 * u) + 0.10 * (1.0 - smoothstep(0.0, 0.16, absf(v))) + 0.06 * v
+			image.set_pixel(posmod(int(foot.x) + x, PAINT), posmod(int(foot.y) + y, PAINT),
+				Color(0.5 + fold.x * 0.9, 0.5 - fold.y * 0.9, clampf(shade, 0.0, 1.0), 1.0))

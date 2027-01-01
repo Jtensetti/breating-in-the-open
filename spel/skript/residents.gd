@@ -135,5 +135,10 @@ func greet(who: Dictionary, hud: Node) -> String:
 	hud.tal(who.name, line)
 	return line
 
+func places() -> PackedVector3Array:
+	var at := PackedVector3Array()
+	for figure: ResidentFigure in _figures.values(): at.append(figure.position)
+	return at
+
 func count() -> int:
 	return _figures.size()
