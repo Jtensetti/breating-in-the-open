@@ -1,0 +1,29 @@
+{
+  "id": "S101",
+  "source_sha256": "388d715b3caff02b6b0efc22b5c8eaf0664496865ddaa542090c6a4320388dec",
+  "sample": [
+    "action_S101_line_change",
+    20,
+    0,
+    0,
+    0
+  ],
+  "selection": "maximum absolute authored left-vs-right lowest split-pad height during action_S101_line_change",
+  "left_minus_right_lowest_pad_mm": 120.40974426269531,
+  "selected_live_displacement_mm": 4.63286554440856,
+  "moving_sections": [
+    "Ear drops",
+    "Left gathered cuff",
+    "Left yellow tabs",
+    "Nape drop",
+    "Right gathered cuff",
+    "Right yellow tabs"
+  ],
+  "authored_only_systems": [
+    "Inner/Outer split-sole bones",
+    "Sole/foot/shin/thigh bones",
+    "shell and prosthetic arm bones"
+  ],
+  "camera": "shared orthographic pose-matched framing",
+  "material_note": "Blender approximated source albedo/metallic/roughness with vertex color; no Godot render or weather shader claim"
+}

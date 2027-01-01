@@ -1,0 +1,179 @@
+{
+  "id": "S101",
+  "source_sha256": "388d715b3caff02b6b0efc22b5c8eaf0664496865ddaa542090c6a4320388dec",
+  "clip": "action_S101_line_change",
+  "frames": 129,
+  "sample_rate_hz": 60,
+  "split_sole_contact_proxy": {
+    "left": {
+      "contact_area_meshes": [
+        "Left inner pad",
+        "Left outer pad"
+      ],
+      "horizontal_centroid_separation_mm": {
+        "minimum": 69.08697509765625,
+        "maximum": 69.08709716796875
+      },
+      "inner_minus_outer_lowest_vertex_mm": {
+        "minimum": {
+          "value_mm": -0.0001220703125,
+          "frame": 29
+        },
+        "maximum": {
+          "value_mm": 0.0007171630859375,
+          "frame": 15
+        },
+        "range_mm": 0.0008392333984375,
+        "sign_changes": 61,
+        "inner_lower_frames": 42,
+        "outer_lower_frames": 78
+      },
+      "vertical_excursion_mm": {
+        "inner": 120.45977783203125,
+        "outer": 120.45980072021484
+      }
+    },
+    "right": {
+      "contact_area_meshes": [
+        "Right inner pad",
+        "Right outer pad"
+      ],
+      "horizontal_centroid_separation_mm": {
+        "minimum": 69.08699035644531,
+        "maximum": 69.08708190917969
+      },
+      "inner_minus_outer_lowest_vertex_mm": {
+        "minimum": {
+          "value_mm": -0.0002288818359375,
+          "frame": 99
+        },
+        "maximum": {
+          "value_mm": 0.0009002685546875,
+          "frame": 113
+        },
+        "range_mm": 0.001129150390625,
+        "sign_changes": 64,
+        "inner_lower_frames": 43,
+        "outer_lower_frames": 81
+      },
+      "vertical_excursion_mm": {
+        "inner": 120.45939636230469,
+        "outer": 120.45940399169922
+      }
+    },
+    "between_feet_lowest_contact_proxy_mm": {
+      "minimum": {
+        "value_mm": -120.40958404541016,
+        "frame": 108
+      },
+      "maximum": {
+        "value_mm": 120.40974426269531,
+        "frame": 20
+      },
+      "range_mm": 240.8193359375,
+      "sign_changes": 17,
+      "left_lower_frames": 65,
+      "right_lower_frames": 64
+    }
+  },
+  "left_bunched_sleeve_to_metal_elbow": {
+    "Left gathered cuff": {
+      "Forearm casing": {
+        "authored_minimum": {
+          "value_mm": 9.95831614227295,
+          "frame": 110
+        },
+        "live_minimum": {
+          "value_mm": 9.766816508445958,
+          "frame": 110
+        },
+        "maximum_authored_to_live_gap_change_mm": 0.37637831608198447
+      },
+      "Hinge": {
+        "authored_minimum": {
+          "value_mm": 14.607475431721074,
+          "frame": 82
+        },
+        "live_minimum": {
+          "value_mm": 14.603401083438275,
+          "frame": 12
+        },
+        "maximum_authored_to_live_gap_change_mm": 0.02202147471806981
+      },
+      "Upper casing": {
+        "authored_minimum": {
+          "value_mm": 21.035201129463996,
+          "frame": 14
+        },
+        "live_minimum": {
+          "value_mm": 21.006097149063752,
+          "frame": 16
+        },
+        "maximum_authored_to_live_gap_change_mm": 0.030912538590612826
+      },
+      "Shoulder cup": {
+        "authored_minimum": {
+          "value_mm": 28.53457074841746,
+          "frame": 33
+        },
+        "live_minimum": {
+          "value_mm": 28.53457074841746,
+          "frame": 33
+        },
+        "maximum_authored_to_live_gap_change_mm": 0.0
+      }
+    },
+    "Left sleeve": {
+      "Forearm casing": {
+        "authored_minimum": {
+          "value_mm": 7.501759715848054,
+          "frame": 36
+        },
+        "live_minimum": {
+          "value_mm": 7.501759715848054,
+          "frame": 36
+        },
+        "maximum_authored_to_live_gap_change_mm": 0.0
+      },
+      "Hinge": {
+        "authored_minimum": {
+          "value_mm": 2.0062104326293713,
+          "frame": 16
+        },
+        "live_minimum": {
+          "value_mm": 2.0062104326293713,
+          "frame": 16
+        },
+        "maximum_authored_to_live_gap_change_mm": 0.0
+      },
+      "Upper casing": {
+        "authored_minimum": {
+          "value_mm": 3.0082642907444814,
+          "frame": 4
+        },
+        "live_minimum": {
+          "value_mm": 3.0082642907444814,
+          "frame": 4
+        },
+        "maximum_authored_to_live_gap_change_mm": 0.0
+      },
+      "Shoulder cup": {
+        "authored_minimum": {
+          "value_mm": 1.73997649631921,
+          "frame": 49
+        },
+        "live_minimum": {
+          "value_mm": 1.73997649631921,
+          "frame": 49
+        },
+        "maximum_authored_to_live_gap_change_mm": 0.0
+      }
+    }
+  },
+  "limits": [
+    "Inner and outer pads are distinct named meshes driven by authored Inner/Outer foot bones. Their lowest vertices and centroids are geometric contact proxies, not pressure, friction, balance, or line-contact simulation.",
+    "The response layer never owns Inner.L, Outer.L, Inner.R, Outer.R, Sole.L, Sole.R, foot, shin, thigh, shell, or prosthetic arm bones.",
+    "Nearest-vertex sleeve/elbow gaps at 60 Hz are diagnostics. The separate full named-mesh BVH audit checks sampled introduced triangle intersections.",
+    "No continuous collision, Godot GPU rendering, hardware performance, or global model result is claimed."
+  ]
+}
