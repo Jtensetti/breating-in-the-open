@@ -122,3 +122,7 @@ Twelve rafts cross between neighbouring ports on the outer coast. Their places f
 ## 1 January 2027 · Farm country and a jungle belt
 
 Open fields now lie in blocks around the towns of the wet west, with trees only in the hedges. Rain from the west meets ash soil from the south in a belt of tall figs and palms. Both use the existing growth rules, so the host and the client agree on every trunk.
+
+## 1 January 2027 · The weakest computer
+
+The owner's MacBook with an Apple A18 Pro, 8 GB of memory and no fan is the weakest computer the game has to run on. The proposed limit of 30 frames per second after 15 minutes is in the [next goal](production/GOAL_NEXT.md) and waits for the owner's yes. The recommended computer is not chosen yet.
