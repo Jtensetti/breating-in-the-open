@@ -1,0 +1,3953 @@
+{
+  "id": "911",
+  "scenario": "reverse",
+  "sha256": "e535b38eea05e588363b1550aed72967aa68a1854b129414cadcef0161571f42",
+  "hz": 60,
+  "profile": {
+    "cloak_wool": {
+      "absorbency": 0.88,
+      "char_affinity": 0.8,
+      "contact_cue": "cloth",
+      "corrosion_affinity": 0.0,
+      "damping": 0.75,
+      "dye_variation": 0.29,
+      "flexibility": 0.72,
+      "frost_affinity": 0.93,
+      "map": "wool",
+      "metallic": 0.0,
+      "normal_strength": 0.66,
+      "roughness": 0.89,
+      "tile_m": 0.075,
+      "water_film": 0.18
+    },
+    "foliage": {
+      "absorbency": 0.16,
+      "char_affinity": 0.67,
+      "contact_cue": "soft",
+      "corrosion_affinity": 0.0,
+      "damping": 0.47,
+      "dye_variation": 0.12,
+      "flexibility": 0.68,
+      "frost_affinity": 0.41,
+      "map": "skin",
+      "metallic": 0.0,
+      "normal_strength": 0.17,
+      "roughness": 0.53,
+      "tile_m": 0.13,
+      "water_film": 0.69
+    },
+    "hair": {
+      "absorbency": 0.58,
+      "char_affinity": 0.76,
+      "contact_cue": "hair",
+      "corrosion_affinity": 0.0,
+      "damping": 0.48,
+      "dye_variation": 0.25,
+      "flexibility": 0.86,
+      "frost_affinity": 0.72,
+      "map": "hair",
+      "metallic": 0.0,
+      "normal_strength": 0.62,
+      "roughness": 0.59,
+      "tile_m": 0.1,
+      "water_film": 0.48
+    },
+    "pack_canvas": {
+      "absorbency": 0.72,
+      "char_affinity": 0.87,
+      "contact_cue": "cloth",
+      "corrosion_affinity": 0.0,
+      "damping": 0.8,
+      "dye_variation": 0.29,
+      "flexibility": 0.37,
+      "frost_affinity": 0.74,
+      "map": "weave",
+      "metallic": 0.0,
+      "normal_strength": 0.64,
+      "roughness": 0.83,
+      "tile_m": 0.1,
+      "water_film": 0.22
+    }
+  },
+  "poses": 809,
+  "clip_frames": {
+    "action_911_lookout": 129,
+    "idle-loop": 145,
+    "run-loop": 41,
+    "turn": 73,
+    "walk-loop": 61,
+    "crossfade": 360
+  },
+  "flags": {
+    "0": 439,
+    "2": 193,
+    "6": 177
+  },
+  "backoffs": 32,
+  "unsafe_base": 0,
+  "moving_sections": {
+    "Berry stems": {
+      "peak_mm": 0.2610968351364136,
+      "over_0_1mm": 453,
+      "phase_peak_mm": {
+        "0": 0.2610968351364136,
+        "2": 0.2587448060512543,
+        "6": 0.24057987332344055
+      }
+    },
+    "Canvas pack": {
+      "peak_mm": 0.20434431731700897,
+      "over_0_1mm": 355,
+      "phase_peak_mm": {
+        "0": 0.20434431731700897,
+        "2": 0.20371748507022858,
+        "6": 0.18502606451511383
+      }
+    },
+    "Left autumn foliage": {
+      "peak_mm": 0.42508068680763245,
+      "over_0_1mm": 761,
+      "phase_peak_mm": {
+        "0": 0.42508068680763245,
+        "2": 0.41183409094810486,
+        "6": 0.38327014446258545
+      }
+    },
+    "Left long tabard": {
+      "peak_mm": 0.4474126994609833,
+      "over_0_1mm": 616,
+      "phase_peak_mm": {
+        "0": 0.4474126994609833,
+        "2": 0.435485303401947,
+        "6": 0.33056849241256714
+      }
+    },
+    "Pack flap with tree": {
+      "peak_mm": 0.11143513768911362,
+      "over_0_1mm": 208,
+      "phase_peak_mm": {
+        "0": 0.11143513768911362,
+        "2": 0.11104457080364227,
+        "6": 0.10205203294754028
+      }
+    },
+    "Pale ash tree on centre back": {
+      "peak_mm": 0.770873486995697,
+      "over_0_1mm": 709,
+      "phase_peak_mm": {
+        "0": 0.770873486995697,
+        "2": 0.7671552896499634,
+        "6": 0.6842986345291138
+      }
+    },
+    "Right autumn foliage": {
+      "peak_mm": 0.40358251333236694,
+      "over_0_1mm": 721,
+      "phase_peak_mm": {
+        "0": 0.40358251333236694,
+        "2": 0.3894319534301758,
+        "6": 0.3805692195892334
+      }
+    },
+    "Right long tabard": {
+      "peak_mm": 0.3503941297531128,
+      "over_0_1mm": 499,
+      "phase_peak_mm": {
+        "0": 0.3503941297531128,
+        "2": 0.33454421162605286,
+        "6": 0.2546590566635132
+      }
+    },
+    "Silver front plaits": {
+      "peak_mm": 0.8835830092430115,
+      "over_0_1mm": 788,
+      "phase_peak_mm": {
+        "0": 0.8835830092430115,
+        "2": 0.8680223822593689,
+        "6": 0.7602018117904663
+      }
+    },
+    "Silver nape plait": {
+      "peak_mm": 0.4536188840866089,
+      "over_0_1mm": 651,
+      "phase_peak_mm": {
+        "0": 0.4536188840866089,
+        "2": 0.44217005372047424,
+        "6": 0.33925795555114746
+      }
+    },
+    "Split russet cloak with side points": {
+      "peak_mm": 1.110025405883789,
+      "over_0_1mm": 800,
+      "phase_peak_mm": {
+        "0": 1.110025405883789,
+        "2": 1.0220061540603638,
+        "6": 0.9190703630447388
+      }
+    }
+  },
+  "pairs": {
+    "Berry stems / Canvas pack": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_911_lookout",
+            0,
+            0
+          ],
+          "triangle_pair_count": 17
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            1,
+            0
+          ],
+          "triangle_pair_count": 17
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            2,
+            0
+          ],
+          "triangle_pair_count": 17
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            3,
+            0
+          ],
+          "triangle_pair_count": 17
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Berry stems / Left autumn foliage": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Berry stems / Left long tabard": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Berry stems / Pack flap with tree": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 6,
+      "peaks": [
+        {
+          "sample": [
+            "action_911_lookout",
+            0,
+            0
+          ],
+          "triangle_pair_count": 23
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            1,
+            0
+          ],
+          "triangle_pair_count": 23
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            2,
+            0
+          ],
+          "triangle_pair_count": 23
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            3,
+            0
+          ],
+          "triangle_pair_count": 23
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Berry stems / Pale ash tree on centre back": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Berry stems / Right autumn foliage": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Berry stems / Right long tabard": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Berry stems / Silver front plaits": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Berry stems / Silver nape plait": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Berry stems / Split russet cloak with side points": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Canvas pack / Left autumn foliage": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Canvas pack / Left long tabard": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Canvas pack / Pack flap with tree": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_911_lookout",
+            0,
+            0
+          ],
+          "triangle_pair_count": 40
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            1,
+            0
+          ],
+          "triangle_pair_count": 40
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            2,
+            0
+          ],
+          "triangle_pair_count": 40
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            3,
+            0
+          ],
+          "triangle_pair_count": 40
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Canvas pack / Pale ash tree on centre back": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Canvas pack / Right autumn foliage": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Canvas pack / Right long tabard": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Canvas pack / Silver front plaits": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Canvas pack / Silver nape plait": {
+      "authored": 289,
+      "candidate": 289,
+      "introduced": 0,
+      "changed_triangle_pairs": 52,
+      "peaks": [
+        {
+          "sample": [
+            "action_911_lookout",
+            16,
+            0
+          ],
+          "triangle_pair_count": 6
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            17,
+            0
+          ],
+          "triangle_pair_count": 9
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            18,
+            0
+          ],
+          "triangle_pair_count": 20
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            19,
+            0
+          ],
+          "triangle_pair_count": 23
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Canvas pack / Split russet cloak with side points": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 18,
+      "peaks": [
+        {
+          "sample": [
+            "action_911_lookout",
+            0,
+            0
+          ],
+          "triangle_pair_count": 17
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            1,
+            0
+          ],
+          "triangle_pair_count": 17
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            2,
+            0
+          ],
+          "triangle_pair_count": 17
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            3,
+            0
+          ],
+          "triangle_pair_count": 17
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left autumn foliage / Left long tabard": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn foliage / Pack flap with tree": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn foliage / Pale ash tree on centre back": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn foliage / Right autumn foliage": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn foliage / Right long tabard": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn foliage / Silver front plaits": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn foliage / Silver nape plait": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn foliage / Split russet cloak with side points": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long tabard / Pack flap with tree": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long tabard / Pale ash tree on centre back": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long tabard / Right autumn foliage": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long tabard / Right long tabard": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long tabard / Silver front plaits": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long tabard / Silver nape plait": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long tabard / Split russet cloak with side points": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack flap with tree / Pale ash tree on centre back": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack flap with tree / Right autumn foliage": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack flap with tree / Right long tabard": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack flap with tree / Silver front plaits": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack flap with tree / Silver nape plait": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack flap with tree / Split russet cloak with side points": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale ash tree on centre back / Right autumn foliage": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale ash tree on centre back / Right long tabard": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale ash tree on centre back / Silver front plaits": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale ash tree on centre back / Silver nape plait": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale ash tree on centre back / Split russet cloak with side points": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_911_lookout",
+            0,
+            0
+          ],
+          "triangle_pair_count": 6
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            1,
+            0
+          ],
+          "triangle_pair_count": 6
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            2,
+            0
+          ],
+          "triangle_pair_count": 6
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            3,
+            0
+          ],
+          "triangle_pair_count": 6
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right autumn foliage / Right long tabard": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn foliage / Silver front plaits": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn foliage / Silver nape plait": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn foliage / Split russet cloak with side points": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long tabard / Silver front plaits": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long tabard / Silver nape plait": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long tabard / Split russet cloak with side points": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver front plaits / Silver nape plait": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver front plaits / Split russet cloak with side points": {
+      "authored": 410,
+      "candidate": 410,
+      "introduced": 0,
+      "changed_triangle_pairs": 22,
+      "peaks": [
+        {
+          "sample": [
+            "idle-loop",
+            49,
+            2
+          ],
+          "triangle_pair_count": 3
+        },
+        {
+          "sample": [
+            "idle-loop",
+            50,
+            2
+          ],
+          "triangle_pair_count": 3
+        },
+        {
+          "sample": [
+            "idle-loop",
+            51,
+            2
+          ],
+          "triangle_pair_count": 3
+        },
+        {
+          "sample": [
+            "idle-loop",
+            52,
+            2
+          ],
+          "triangle_pair_count": 3
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Silver nape plait / Split russet cloak with side points": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Berry stems / Amber eyes and painted cheek branches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Berry stems / Centre parted hair": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Berry stems / Cinched belt and gold ties": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Berry stems / Folded front opening hood": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Berry stems / Gold rescue harness": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Berry stems / Left cross stitched kneepad": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Berry stems / Left crossed puttees": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Berry stems / Left embroidered shoulder cape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Berry stems / Left laced boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Berry stems / Left living antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Berry stems / Left lower mantle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Berry stems / Left sleeve and glove": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Berry stems / Left voluminous trouser leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Berry stems / Mouth": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Berry stems / Neck and face": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Berry stems / Quilted undercoat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Berry stems / Right cross stitched kneepad": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Berry stems / Right crossed puttees": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Berry stems / Right embroidered shoulder cape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Berry stems / Right laced boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Berry stems / Right living antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Berry stems / Right lower mantle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Berry stems / Right sleeve and glove": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Berry stems / Right voluminous trouser leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Berry stems / Work trousers and fly": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Canvas pack / Amber eyes and painted cheek branches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Canvas pack / Centre parted hair": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Canvas pack / Cinched belt and gold ties": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Canvas pack / Folded front opening hood": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Canvas pack / Gold rescue harness": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_911_lookout",
+            0,
+            0
+          ],
+          "triangle_pair_count": 5
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            1,
+            0
+          ],
+          "triangle_pair_count": 5
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            2,
+            0
+          ],
+          "triangle_pair_count": 5
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            3,
+            0
+          ],
+          "triangle_pair_count": 5
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Canvas pack / Left cross stitched kneepad": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Canvas pack / Left crossed puttees": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Canvas pack / Left embroidered shoulder cape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Canvas pack / Left laced boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Canvas pack / Left living antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Canvas pack / Left lower mantle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Canvas pack / Left sleeve and glove": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Canvas pack / Left voluminous trouser leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Canvas pack / Mouth": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Canvas pack / Neck and face": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Canvas pack / Quilted undercoat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Canvas pack / Right cross stitched kneepad": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Canvas pack / Right crossed puttees": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Canvas pack / Right embroidered shoulder cape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Canvas pack / Right laced boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Canvas pack / Right living antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Canvas pack / Right lower mantle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Canvas pack / Right sleeve and glove": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Canvas pack / Right voluminous trouser leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Canvas pack / Work trousers and fly": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn foliage / Amber eyes and painted cheek branches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn foliage / Centre parted hair": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn foliage / Cinched belt and gold ties": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn foliage / Folded front opening hood": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn foliage / Gold rescue harness": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn foliage / Left cross stitched kneepad": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn foliage / Left crossed puttees": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn foliage / Left embroidered shoulder cape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn foliage / Left laced boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn foliage / Left living antler": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 668,
+      "peaks": [
+        {
+          "sample": [
+            "action_911_lookout",
+            0,
+            0
+          ],
+          "triangle_pair_count": 120
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            1,
+            0
+          ],
+          "triangle_pair_count": 126
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            2,
+            0
+          ],
+          "triangle_pair_count": 122
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            3,
+            0
+          ],
+          "triangle_pair_count": 137
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left autumn foliage / Left lower mantle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn foliage / Left sleeve and glove": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn foliage / Left voluminous trouser leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn foliage / Mouth": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn foliage / Neck and face": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn foliage / Quilted undercoat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn foliage / Right cross stitched kneepad": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn foliage / Right crossed puttees": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn foliage / Right embroidered shoulder cape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn foliage / Right laced boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn foliage / Right living antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn foliage / Right lower mantle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn foliage / Right sleeve and glove": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn foliage / Right voluminous trouser leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn foliage / Work trousers and fly": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long tabard / Amber eyes and painted cheek branches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long tabard / Centre parted hair": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long tabard / Cinched belt and gold ties": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 34,
+      "peaks": [
+        {
+          "sample": [
+            "action_911_lookout",
+            0,
+            0
+          ],
+          "triangle_pair_count": 87
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            1,
+            0
+          ],
+          "triangle_pair_count": 87
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            2,
+            0
+          ],
+          "triangle_pair_count": 87
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            3,
+            0
+          ],
+          "triangle_pair_count": 87
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left long tabard / Folded front opening hood": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long tabard / Gold rescue harness": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long tabard / Left cross stitched kneepad": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long tabard / Left crossed puttees": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long tabard / Left embroidered shoulder cape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long tabard / Left laced boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long tabard / Left living antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long tabard / Left lower mantle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long tabard / Left sleeve and glove": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long tabard / Left voluminous trouser leg": {
+      "authored": 16,
+      "candidate": 16,
+      "introduced": 0,
+      "changed_triangle_pairs": 1,
+      "peaks": [
+        {
+          "sample": [
+            "run-loop",
+            30,
+            6
+          ],
+          "triangle_pair_count": 17
+        },
+        {
+          "sample": [
+            "run-loop",
+            31,
+            6
+          ],
+          "triangle_pair_count": 19
+        },
+        {
+          "sample": [
+            "run-loop",
+            32,
+            0
+          ],
+          "triangle_pair_count": 17
+        },
+        {
+          "sample": [
+            "run-loop",
+            33,
+            0
+          ],
+          "triangle_pair_count": 16
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left long tabard / Mouth": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long tabard / Neck and face": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long tabard / Quilted undercoat": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_911_lookout",
+            0,
+            0
+          ],
+          "triangle_pair_count": 35
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            1,
+            0
+          ],
+          "triangle_pair_count": 35
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            2,
+            0
+          ],
+          "triangle_pair_count": 35
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            3,
+            0
+          ],
+          "triangle_pair_count": 35
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left long tabard / Right cross stitched kneepad": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long tabard / Right crossed puttees": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long tabard / Right embroidered shoulder cape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long tabard / Right laced boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long tabard / Right living antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long tabard / Right lower mantle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long tabard / Right sleeve and glove": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long tabard / Right voluminous trouser leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long tabard / Work trousers and fly": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_911_lookout",
+            0,
+            0
+          ],
+          "triangle_pair_count": 40
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            1,
+            0
+          ],
+          "triangle_pair_count": 40
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            2,
+            0
+          ],
+          "triangle_pair_count": 40
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            3,
+            0
+          ],
+          "triangle_pair_count": 40
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Pack flap with tree / Amber eyes and painted cheek branches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack flap with tree / Centre parted hair": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack flap with tree / Cinched belt and gold ties": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack flap with tree / Folded front opening hood": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack flap with tree / Gold rescue harness": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack flap with tree / Left cross stitched kneepad": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack flap with tree / Left crossed puttees": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack flap with tree / Left embroidered shoulder cape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack flap with tree / Left laced boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack flap with tree / Left living antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack flap with tree / Left lower mantle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack flap with tree / Left sleeve and glove": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack flap with tree / Left voluminous trouser leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack flap with tree / Mouth": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack flap with tree / Neck and face": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack flap with tree / Quilted undercoat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack flap with tree / Right cross stitched kneepad": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack flap with tree / Right crossed puttees": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack flap with tree / Right embroidered shoulder cape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack flap with tree / Right laced boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack flap with tree / Right living antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack flap with tree / Right lower mantle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack flap with tree / Right sleeve and glove": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack flap with tree / Right voluminous trouser leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack flap with tree / Work trousers and fly": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale ash tree on centre back / Amber eyes and painted cheek branches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale ash tree on centre back / Centre parted hair": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale ash tree on centre back / Cinched belt and gold ties": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale ash tree on centre back / Folded front opening hood": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale ash tree on centre back / Gold rescue harness": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale ash tree on centre back / Left cross stitched kneepad": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale ash tree on centre back / Left crossed puttees": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale ash tree on centre back / Left embroidered shoulder cape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale ash tree on centre back / Left laced boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale ash tree on centre back / Left living antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale ash tree on centre back / Left lower mantle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale ash tree on centre back / Left sleeve and glove": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale ash tree on centre back / Left voluminous trouser leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale ash tree on centre back / Mouth": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale ash tree on centre back / Neck and face": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale ash tree on centre back / Quilted undercoat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale ash tree on centre back / Right cross stitched kneepad": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale ash tree on centre back / Right crossed puttees": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale ash tree on centre back / Right embroidered shoulder cape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale ash tree on centre back / Right laced boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale ash tree on centre back / Right living antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale ash tree on centre back / Right lower mantle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale ash tree on centre back / Right sleeve and glove": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale ash tree on centre back / Right voluminous trouser leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale ash tree on centre back / Work trousers and fly": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn foliage / Amber eyes and painted cheek branches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn foliage / Centre parted hair": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn foliage / Cinched belt and gold ties": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn foliage / Folded front opening hood": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn foliage / Gold rescue harness": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn foliage / Left cross stitched kneepad": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn foliage / Left crossed puttees": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn foliage / Left embroidered shoulder cape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn foliage / Left laced boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn foliage / Left living antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn foliage / Left lower mantle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn foliage / Left sleeve and glove": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn foliage / Left voluminous trouser leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn foliage / Mouth": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn foliage / Neck and face": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn foliage / Quilted undercoat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn foliage / Right cross stitched kneepad": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn foliage / Right crossed puttees": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn foliage / Right embroidered shoulder cape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn foliage / Right laced boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn foliage / Right living antler": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 695,
+      "peaks": [
+        {
+          "sample": [
+            "action_911_lookout",
+            0,
+            0
+          ],
+          "triangle_pair_count": 103
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            1,
+            0
+          ],
+          "triangle_pair_count": 103
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            2,
+            0
+          ],
+          "triangle_pair_count": 103
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            3,
+            0
+          ],
+          "triangle_pair_count": 106
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right autumn foliage / Right lower mantle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn foliage / Right sleeve and glove": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn foliage / Right voluminous trouser leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn foliage / Work trousers and fly": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long tabard / Amber eyes and painted cheek branches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long tabard / Centre parted hair": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long tabard / Cinched belt and gold ties": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 1,
+      "peaks": [
+        {
+          "sample": [
+            "action_911_lookout",
+            0,
+            0
+          ],
+          "triangle_pair_count": 70
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            1,
+            0
+          ],
+          "triangle_pair_count": 70
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            2,
+            0
+          ],
+          "triangle_pair_count": 70
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            3,
+            0
+          ],
+          "triangle_pair_count": 70
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right long tabard / Folded front opening hood": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long tabard / Gold rescue harness": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long tabard / Left cross stitched kneepad": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long tabard / Left crossed puttees": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long tabard / Left embroidered shoulder cape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long tabard / Left laced boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long tabard / Left living antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long tabard / Left lower mantle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long tabard / Left sleeve and glove": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long tabard / Left voluminous trouser leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long tabard / Mouth": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long tabard / Neck and face": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long tabard / Quilted undercoat": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_911_lookout",
+            0,
+            0
+          ],
+          "triangle_pair_count": 23
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            1,
+            0
+          ],
+          "triangle_pair_count": 23
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            2,
+            0
+          ],
+          "triangle_pair_count": 23
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            3,
+            0
+          ],
+          "triangle_pair_count": 23
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right long tabard / Right cross stitched kneepad": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long tabard / Right crossed puttees": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long tabard / Right embroidered shoulder cape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long tabard / Right laced boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long tabard / Right living antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long tabard / Right lower mantle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long tabard / Right sleeve and glove": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long tabard / Right voluminous trouser leg": {
+      "authored": 11,
+      "candidate": 11,
+      "introduced": 0,
+      "changed_triangle_pairs": 3,
+      "peaks": [
+        {
+          "sample": [
+            "run-loop",
+            11,
+            0
+          ],
+          "triangle_pair_count": 6
+        },
+        {
+          "sample": [
+            "run-loop",
+            12,
+            0
+          ],
+          "triangle_pair_count": 10
+        },
+        {
+          "sample": [
+            "run-loop",
+            13,
+            0
+          ],
+          "triangle_pair_count": 9
+        },
+        {
+          "sample": [
+            "run-loop",
+            14,
+            2
+          ],
+          "triangle_pair_count": 4
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right long tabard / Work trousers and fly": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 2,
+      "peaks": [
+        {
+          "sample": [
+            "action_911_lookout",
+            0,
+            0
+          ],
+          "triangle_pair_count": 38
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            1,
+            0
+          ],
+          "triangle_pair_count": 38
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            2,
+            0
+          ],
+          "triangle_pair_count": 38
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            3,
+            0
+          ],
+          "triangle_pair_count": 38
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Silver front plaits / Amber eyes and painted cheek branches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver front plaits / Centre parted hair": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 222,
+      "peaks": [
+        {
+          "sample": [
+            "action_911_lookout",
+            0,
+            0
+          ],
+          "triangle_pair_count": 461
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            1,
+            0
+          ],
+          "triangle_pair_count": 461
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            2,
+            0
+          ],
+          "triangle_pair_count": 461
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            3,
+            0
+          ],
+          "triangle_pair_count": 461
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Silver front plaits / Cinched belt and gold ties": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver front plaits / Folded front opening hood": {
+      "authored": 691,
+      "candidate": 691,
+      "introduced": 0,
+      "changed_triangle_pairs": 64,
+      "peaks": [
+        {
+          "sample": [
+            "action_911_lookout",
+            0,
+            0
+          ],
+          "triangle_pair_count": 39
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            1,
+            0
+          ],
+          "triangle_pair_count": 39
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            2,
+            0
+          ],
+          "triangle_pair_count": 39
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            3,
+            0
+          ],
+          "triangle_pair_count": 39
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Silver front plaits / Gold rescue harness": {
+      "authored": 779,
+      "candidate": 779,
+      "introduced": 0,
+      "changed_triangle_pairs": 116,
+      "peaks": [
+        {
+          "sample": [
+            "action_911_lookout",
+            0,
+            0
+          ],
+          "triangle_pair_count": 33
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            1,
+            0
+          ],
+          "triangle_pair_count": 33
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            2,
+            0
+          ],
+          "triangle_pair_count": 33
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            3,
+            0
+          ],
+          "triangle_pair_count": 33
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Silver front plaits / Left cross stitched kneepad": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver front plaits / Left crossed puttees": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver front plaits / Left embroidered shoulder cape": {
+      "authored": 499,
+      "candidate": 499,
+      "introduced": 0,
+      "changed_triangle_pairs": 15,
+      "peaks": [
+        {
+          "sample": [
+            "action_911_lookout",
+            0,
+            0
+          ],
+          "triangle_pair_count": 8
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            1,
+            0
+          ],
+          "triangle_pair_count": 9
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            2,
+            0
+          ],
+          "triangle_pair_count": 9
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            3,
+            0
+          ],
+          "triangle_pair_count": 9
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Silver front plaits / Left laced boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver front plaits / Left living antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver front plaits / Left lower mantle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver front plaits / Left sleeve and glove": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver front plaits / Left voluminous trouser leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver front plaits / Mouth": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver front plaits / Neck and face": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 61,
+      "peaks": [
+        {
+          "sample": [
+            "action_911_lookout",
+            0,
+            0
+          ],
+          "triangle_pair_count": 51
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            1,
+            0
+          ],
+          "triangle_pair_count": 51
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            2,
+            0
+          ],
+          "triangle_pair_count": 51
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            3,
+            0
+          ],
+          "triangle_pair_count": 51
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Silver front plaits / Quilted undercoat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver front plaits / Right cross stitched kneepad": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver front plaits / Right crossed puttees": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver front plaits / Right embroidered shoulder cape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver front plaits / Right laced boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver front plaits / Right living antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver front plaits / Right lower mantle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver front plaits / Right sleeve and glove": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver front plaits / Right voluminous trouser leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver front plaits / Work trousers and fly": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver nape plait / Amber eyes and painted cheek branches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver nape plait / Centre parted hair": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 262,
+      "peaks": [
+        {
+          "sample": [
+            "action_911_lookout",
+            0,
+            0
+          ],
+          "triangle_pair_count": 798
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            1,
+            0
+          ],
+          "triangle_pair_count": 792
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            2,
+            0
+          ],
+          "triangle_pair_count": 789
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            3,
+            0
+          ],
+          "triangle_pair_count": 789
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Silver nape plait / Cinched belt and gold ties": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver nape plait / Folded front opening hood": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 501,
+      "peaks": [
+        {
+          "sample": [
+            "action_911_lookout",
+            0,
+            0
+          ],
+          "triangle_pair_count": 307
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            1,
+            0
+          ],
+          "triangle_pair_count": 305
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            2,
+            0
+          ],
+          "triangle_pair_count": 303
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            3,
+            0
+          ],
+          "triangle_pair_count": 307
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Silver nape plait / Gold rescue harness": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver nape plait / Left cross stitched kneepad": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver nape plait / Left crossed puttees": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver nape plait / Left embroidered shoulder cape": {
+      "authored": 29,
+      "candidate": 28,
+      "introduced": 0,
+      "changed_triangle_pairs": 4,
+      "peaks": [
+        {
+          "sample": [
+            "action_911_lookout",
+            68,
+            2
+          ],
+          "triangle_pair_count": 5
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            69,
+            2
+          ],
+          "triangle_pair_count": 7
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            70,
+            2
+          ],
+          "triangle_pair_count": 7
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            71,
+            2
+          ],
+          "triangle_pair_count": 8
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Silver nape plait / Left laced boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver nape plait / Left living antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver nape plait / Left lower mantle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver nape plait / Left sleeve and glove": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver nape plait / Left voluminous trouser leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver nape plait / Mouth": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver nape plait / Neck and face": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver nape plait / Quilted undercoat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver nape plait / Right cross stitched kneepad": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver nape plait / Right crossed puttees": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver nape plait / Right embroidered shoulder cape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver nape plait / Right laced boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver nape plait / Right living antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver nape plait / Right lower mantle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver nape plait / Right sleeve and glove": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver nape plait / Right voluminous trouser leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Silver nape plait / Work trousers and fly": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Split russet cloak with side points / Amber eyes and painted cheek branches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Split russet cloak with side points / Centre parted hair": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Split russet cloak with side points / Cinched belt and gold ties": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 20,
+      "peaks": [
+        {
+          "sample": [
+            "action_911_lookout",
+            0,
+            0
+          ],
+          "triangle_pair_count": 160
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            1,
+            0
+          ],
+          "triangle_pair_count": 160
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            2,
+            0
+          ],
+          "triangle_pair_count": 159
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            3,
+            0
+          ],
+          "triangle_pair_count": 159
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Split russet cloak with side points / Folded front opening hood": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Split russet cloak with side points / Gold rescue harness": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Split russet cloak with side points / Left cross stitched kneepad": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Split russet cloak with side points / Left crossed puttees": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Split russet cloak with side points / Left embroidered shoulder cape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Split russet cloak with side points / Left laced boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Split russet cloak with side points / Left living antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Split russet cloak with side points / Left lower mantle": {
+      "authored": 750,
+      "candidate": 750,
+      "introduced": 0,
+      "changed_triangle_pairs": 24,
+      "peaks": [
+        {
+          "sample": [
+            "action_911_lookout",
+            0,
+            0
+          ],
+          "triangle_pair_count": 3
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            1,
+            0
+          ],
+          "triangle_pair_count": 3
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            2,
+            0
+          ],
+          "triangle_pair_count": 3
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            3,
+            0
+          ],
+          "triangle_pair_count": 3
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Split russet cloak with side points / Left sleeve and glove": {
+      "authored": 184,
+      "candidate": 179,
+      "introduced": 0,
+      "changed_triangle_pairs": 23,
+      "peaks": [
+        {
+          "sample": [
+            "run-loop",
+            0,
+            0
+          ],
+          "triangle_pair_count": 138
+        },
+        {
+          "sample": [
+            "run-loop",
+            1,
+            0
+          ],
+          "triangle_pair_count": 137
+        },
+        {
+          "sample": [
+            "run-loop",
+            2,
+            0
+          ],
+          "triangle_pair_count": 121
+        },
+        {
+          "sample": [
+            "run-loop",
+            3,
+            0
+          ],
+          "triangle_pair_count": 94
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Split russet cloak with side points / Left voluminous trouser leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Split russet cloak with side points / Mouth": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Split russet cloak with side points / Neck and face": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Split russet cloak with side points / Quilted undercoat": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_911_lookout",
+            0,
+            0
+          ],
+          "triangle_pair_count": 12
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            1,
+            0
+          ],
+          "triangle_pair_count": 12
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            2,
+            0
+          ],
+          "triangle_pair_count": 12
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            3,
+            0
+          ],
+          "triangle_pair_count": 12
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Split russet cloak with side points / Right cross stitched kneepad": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Split russet cloak with side points / Right crossed puttees": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Split russet cloak with side points / Right embroidered shoulder cape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Split russet cloak with side points / Right laced boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Split russet cloak with side points / Right living antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Split russet cloak with side points / Right lower mantle": {
+      "authored": 739,
+      "candidate": 739,
+      "introduced": 0,
+      "changed_triangle_pairs": 6,
+      "peaks": [
+        {
+          "sample": [
+            "action_911_lookout",
+            0,
+            0
+          ],
+          "triangle_pair_count": 2
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            1,
+            0
+          ],
+          "triangle_pair_count": 2
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            2,
+            0
+          ],
+          "triangle_pair_count": 2
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            3,
+            0
+          ],
+          "triangle_pair_count": 2
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Split russet cloak with side points / Right sleeve and glove": {
+      "authored": 185,
+      "candidate": 183,
+      "introduced": 0,
+      "changed_triangle_pairs": 28,
+      "peaks": [
+        {
+          "sample": [
+            "run-loop",
+            9,
+            0
+          ],
+          "triangle_pair_count": 6
+        },
+        {
+          "sample": [
+            "run-loop",
+            10,
+            0
+          ],
+          "triangle_pair_count": 31
+        },
+        {
+          "sample": [
+            "run-loop",
+            11,
+            0
+          ],
+          "triangle_pair_count": 43
+        },
+        {
+          "sample": [
+            "run-loop",
+            12,
+            0
+          ],
+          "triangle_pair_count": 55
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Split russet cloak with side points / Right voluminous trouser leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Split russet cloak with side points / Work trousers and fly": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 9,
+      "peaks": [
+        {
+          "sample": [
+            "action_911_lookout",
+            0,
+            0
+          ],
+          "triangle_pair_count": 62
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            1,
+            0
+          ],
+          "triangle_pair_count": 62
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            2,
+            0
+          ],
+          "triangle_pair_count": 62
+        },
+        {
+          "sample": [
+            "action_911_lookout",
+            3,
+            0
+          ],
+          "triangle_pair_count": 62
+        }
+      ],
+      "introduced_samples": []
+    }
+  },
+  "local_patch": {
+    "action_911_lookout": {
+      "baseline_hits": 879,
+      "candidate_checks": 1093290,
+      "rejections": 3
+    },
+    "crossfade": {
+      "baseline_hits": 3857,
+      "candidate_checks": 2322504,
+      "rejections": 11
+    },
+    "idle-loop": {
+      "baseline_hits": 1465,
+      "candidate_checks": 1157065,
+      "rejections": 3
+    },
+    "run-loop": {
+      "baseline_hits": 1093,
+      "candidate_checks": 549283,
+      "rejections": 3
+    },
+    "turn": {
+      "baseline_hits": 1693,
+      "candidate_checks": 708424,
+      "rejections": 6
+    },
+    "walk-loop": {
+      "baseline_hits": 1516,
+      "candidate_checks": 646427,
+      "rejections": 5
+    }
+  },
+  "pair_pose_count": 266970
+}
