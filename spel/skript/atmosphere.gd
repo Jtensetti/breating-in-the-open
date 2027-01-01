@@ -13,10 +13,14 @@ var _bounce := Color.BLACK
 var _shade := 0.0
 var _lamps := 0.0
 var _night := 0.0
+## How deep this land lies in snow or ash, from 0 to 1.
+var snow := 0.0
 var _mark := Vector2.ZERO
 var _level := 1
 var _motes := MultiMeshInstance3D.new()
 var _mote_mat := ShaderMaterial.new()
+var _shower := MultiMeshInstance3D.new()
+var rain := ShaderMaterial.new()
 var _drift := Vector3.ZERO
 var _drift_time := 0.0
 var _rays := ColorRect.new()
@@ -79,6 +83,21 @@ func _build_motes() -> void:
 	_motes.custom_aabb = AABB(Vector3.ONE * -20.0, Vector3.ONE * 40.0)
 	_motes.hide()
 	add_child(_motes)
+	# The rain reuses the same seeded places, each with a faster fall.
+	_shower.multimesh = MultiMesh.new()
+	_shower.multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	_shower.multimesh.use_custom_data = true
+	_shower.multimesh.mesh = quad
+	_shower.multimesh.instance_count = 4200
+	for i in 4200:
+		_shower.multimesh.set_instance_transform(i, Transform3D.IDENTITY)
+		_shower.multimesh.set_instance_custom_data(i, Color(rng.randf(), rng.randf(), rng.randf(), rng.randf()))
+	rain.shader = preload("res://skuggor/rain.gdshader")
+	_shower.material_override = rain
+	_shower.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_shower.custom_aabb = _motes.custom_aabb
+	_shower.hide()
+	add_child(_shower)
 
 func quality(level: int) -> void:
 	_level = level
@@ -86,7 +105,7 @@ func quality(level: int) -> void:
 	_motes.multimesh.visible_instance_count = [0, 380, 700][level]
 
 ## `open` is false in caves, halls and flooded workings, where rooms own their light.
-func step(k: float, time: float, day: float, dawn: float, clouds: float, region: int, land: Vector4, sun: Vector3, wind: Vector2, open: bool, camera: Camera3D) -> void:
+func step(k: float, time: float, day: float, dawn: float, clouds: float, shower: float, region: int, land: Vector4, sun: Vector3, wind: Vector2, open: bool, camera: Camera3D) -> void:
 	var fill := Color(0.075, 0.095, 0.175).lerp(Color(0.135, 0.105, 0.185), day).lerp(Color(0.20, 0.115, 0.215), dawn * 0.8)
 	var bounce := Color(0.03, 0.036, 0.062).lerp(Color(0.20, 0.135, 0.075), day).lerp(Color(0.24, 0.12, 0.07), dawn * 0.8)
 	# Pale ground sends more light back up, and in its own colour.
@@ -96,7 +115,7 @@ func step(k: float, time: float, day: float, dawn: float, clouds: float, region:
 		bounce = Color.BLACK
 	_fill = _fill.lerp(fill, k)
 	_bounce = _bounce.lerp(bounce, k)
-	_shade = lerpf(_shade, clouds * 0.8 * day * (1.0 - 0.6 * dawn) if open else 0.0, k)
+	_shade = lerpf(_shade, clouds * 0.8 * day * (1.0 - 0.6 * dawn) * (1.0 - shower) if open else 0.0, k)
 	_night = lerpf(_night, 1.0 - day if open else 0.0, k)
 	# The Underfold never sees the sun, so its windows are always lit.
 	_lamps = _night if open else 1.0 if camera.global_position.y < -300.0 else 0.0
@@ -110,17 +129,21 @@ func step(k: float, time: float, day: float, dawn: float, clouds: float, region:
 	RenderingServer.global_shader_parameter_set("molnskugga", Vector4(fposmod(time * 0.0021, 1.0), fposmod(time * 0.0009, 1.0), _shade, _night))
 	# Snow and ash lie on trees and roofs. The home lands paint their own.
 	var fall := Color(0.62, 0.68, 0.76).lerp(Color(0.25, 0.22, 0.21), land.z / maxf(land.x + land.z, 0.001))
-	RenderingServer.global_shader_parameter_set("nedfall", Vector4(fall.r, fall.g, fall.b, smoothstep(0.35, 0.8, land.x) + 0.55 * smoothstep(0.45, 0.9, land.z) if open else 0.0))
+	snow = smoothstep(0.35, 0.8, land.x) + 0.55 * smoothstep(0.45, 0.9, land.z) if open else 0.0
+	RenderingServer.global_shader_parameter_set("nedfall", Vector4(fall.r, fall.g, fall.b, snow))
 	_sky.set_shader_parameter("gryn", dawn if open else 0.0)
 	# Lamps and lit glass bloom into the dark. By day only the sun and wet glints do.
 	_env.glow_intensity = lerpf(0.32, 0.8, _night)
 	_env.glow_hdr_threshold = lerpf(0.90, 0.50, _night)
-	_step_motes(time, day, region, land, sun, wind, open, camera)
-	_step_rays(day, dawn, sun, open, camera)
+	_step_motes(shower, time, day, region, land, sun, wind, open, camera)
+	_shower.visible = shower > 0.0
+	_shower.position = camera.global_position
+	rain.set_shader_parameter("amount", shower * [0.35, 0.7, 1.0][_level] * (0.4 if Val.v.mindre_rorelse else 1.0))
+	_step_rays(day * (1.0 - shower), dawn, sun, open, camera)
 	_step_windows(camera.global_position)
 
-func _step_motes(time: float, day: float, region: int, land: Vector4, sun: Vector3, wind: Vector2, open: bool, camera: Camera3D) -> void:
-	_motes.visible = open and _level > 0 and not Val.v.mindre_rorelse
+func _step_motes(shower: float, time: float, day: float, region: int, land: Vector4, sun: Vector3, wind: Vector2, open: bool, camera: Camera3D) -> void:
+	_motes.visible = open and _level > 0 and shower < 0.2 and not Val.v.mindre_rorelse
 	if not _motes.visible: return
 	_motes.position = camera.global_position
 	_mote_mat.set_shader_parameter("sun", sun)

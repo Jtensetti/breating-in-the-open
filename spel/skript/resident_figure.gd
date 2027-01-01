@@ -41,6 +41,12 @@ var _own := 0.0
 var _slope := Vector2.ZERO
 var _stoop := 0.0
 var _held: MeshInstance3D
+# Rain in the cloth and snow on it, from 0 to 1. Then the air against the cloth.
+var _wet := -1.0
+var _snow := 0.0
+var _bow := 0.0
+var outdoors := false
+var _air := Vector2.ZERO
 
 ## `own` is one number from 0 to 1. Each trait reads it at its own stride, so
 ## tall people are not all stout or dressed in red.
@@ -158,6 +164,28 @@ func _gaze(eye: Vector3, delta: float) -> Vector2:
 	_look = _look.lerp(want, 1.0 - exp(-5.0 * delta))
 	return _look
 
+## `rain` falls on them, or is negative under a roof. Cloth soaks in a quarter of a
+## minute, drips dry in two and dries faster indoors. Loose cloth and bags trail
+## the walk and lean with the wind.
+func weather(rain: float, wind: Vector2, snow: float, delta: float) -> void:
+	var out := rain >= 0.0
+	outdoors = out
+	if _wet < 0.0:
+		_wet = clampf(rain * 1.5, 0.0, 1.0)
+		_snow = snow if out else 0.0
+	_wet = move_toward(_wet, 1.0, rain * 0.1 * delta) if rain > 0.0 else move_toward(_wet, 0.0, delta * (0.01 if out else 0.03))
+	_snow = move_toward(_snow, snow * (1.0 - _wet) if out else 0.0, delta * (0.03 if out else 0.08))
+	_bow = move_toward(_bow, clampf(rain, 0.0, 1.0), delta * 0.5)
+	var facing := Vector2(sin(_yaw), cos(_yaw))
+	# A full breath of the world is 1 on the wind's scale, felt here as 5 m/s.
+	var push := (wind * 5.0 if out else Vector2.ZERO) - facing * _speed * 1.6
+	# Into the body's own sideways and ahead. Soaked cloth hangs heavier.
+	push = Vector2(push.x * facing.y - push.y * facing.x, push.dot(facing)) * (1.0 - 0.6 * _wet)
+	_air = _air.lerp(push.limit_length(7.0) / 7.0, 1.0 - exp(-4.0 * delta))
+	var mat: ShaderMaterial = material_override
+	mat.set_shader_parameter("air", _air)
+	mat.set_shader_parameter("damp", Vector2(_wet, _snow))
+
 ## `rate` is the speed of the clip. The walk follows the ground covered.
 func step(delta: float, clip: Clip, rate: float, close: bool, leaving: bool) -> void:
 	# Feet shuffle through a turn on the spot, and keep to the ground covered
@@ -187,7 +215,7 @@ func step(delta: float, clip: Clip, rate: float, close: bool, leaving: bool) -> 
 	if _blend < 1.0: mat.set_shader_parameter("from_rows", rows(_old_clip, _old_time))
 	mat.set_shader_parameter("present", _present)
 	# Full hands and a workbench need the arms where the clip has them.
-	if close: mat.set_shader_parameter("stoop", _stoop if clip in [Clip.IDLE, Clip.WALK, Clip.TALK, Clip.TURN] else 0.0)
+	if close: mat.set_shader_parameter("stoop", _stoop + 0.16 * _bow if clip in [Clip.IDLE, Clip.WALK, Clip.TALK, Clip.TURN] else 0.0)
 
 ## Put the thing that belongs to a clip in the hands, or take it away.
 func _hold(clip: Clip) -> void:

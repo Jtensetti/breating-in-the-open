@@ -7,6 +7,7 @@ var rymd: Array[AudioStreamPlayer3D] = []
 var platta: Array[AudioStreamPlayer] = []
 var nasta := 0
 var vind: AudioStreamPlayer
+var rain: AudioStreamPlayer
 # Stream, waterfall, hot spring and lava, in river_signs order.
 const RIVER_GAIN := [0.31, 0.54, 0.24, 0.42]
 var river_sources: Array[AudioStreamPlayer3D] = []
@@ -40,6 +41,8 @@ func _ready() -> void:
 		var p := AudioStreamPlayer.new(); p.bus = &"Musik"; p.volume_db = -60.0; add_child(p); musik.append(p)
 	vind = AudioStreamPlayer.new(); vind.bus = &"Ljud"; vind.volume_db = -60.0
 	vind.stream = _vag(Ljudverk.vind(), false, true); add_child(vind); vind.play()
+	rain = AudioStreamPlayer.new(); rain.bus = &"Ljud"; rain.volume_db = -60.0
+	rain.stream = _vag(Ljudverk.river(5), false, true); add_child(rain)
 	# Persistent loops never take a voice away from footsteps or combat.
 	for i in RIVER_GAIN.size():
 		var p := AudioStreamPlayer3D.new()
@@ -87,7 +90,7 @@ func _mix_river(dt: float) -> void:
 func stoppa() -> void:
 	stoppar = true
 	set_process(false)
-	for p in platta + musik + [vind]:
+	for p in platta + musik + [vind, rain]:
 		p.stop()
 		p.stream = null
 	for p in rymd + river_sources:
@@ -108,7 +111,7 @@ func _val() -> void:
 func spela(namn: String, pos = null, styrka := 1.0) -> void:
 	if stoppar or not ljud.has(namn): return
 	spelade[namn] = int(spelade.get(namn, 0)) + 1
-	var db := float(STYRKA.get(namn, -14.0 if namn.begins_with("step_") else 0.0)) + linear_to_db(maxf(styrka, 0.05)) - 4.0
+	var db := float(STYRKA.get(namn, -14.0 if namn.begins_with("step_") else -19.0 if namn.begins_with("worn_") else 0.0)) + linear_to_db(maxf(styrka, 0.05)) - 4.0
 	var p = null
 	if pos == null:
 		for q in platta: if not q.playing: p = q; break
@@ -143,6 +146,12 @@ func stamning(d: Dictionary) -> void:
 	var mal := clampf(0.05 + absf(d.andning) * 0.05 + (0.1 if d.himmel else 0.0) + (clampf(fart / 26.0, 0.0, 0.6) if luft else 0.0) - (0.05 if d.mall >= 0 else 0.0), 0.005, 0.75)
 	vind.volume_db = lerpf(vind.volume_db, linear_to_db(mal), 1.0 - exp(-dt * 2.0))
 	vind.pitch_scale = lerpf(vind.pitch_scale, 0.85 + clampf(fart / 40.0, 0.0, 0.6) if luft else 0.85, 1.0 - exp(-dt * 2.0))
+	# Under a roof the same rain is heard from further off, and duller.
+	var fall: float = d.rain * (0.20 if d.roof else 0.48)
+	if fall > 0.0 and not rain.playing: rain.play()
+	rain.volume_db = lerpf(rain.volume_db, linear_to_db(maxf(fall, 0.001)), 1.0 - exp(-dt * 2.5))
+	rain.pitch_scale = lerpf(rain.pitch_scale, 0.55 if d.roof else 1.0, 1.0 - exp(-dt * 4.0))
+	if fall == 0.0 and rain.volume_db < -55.0: rain.stop()
 func byt_musik(n: int) -> void:
 	onskad = n
 	if n == spelar: return

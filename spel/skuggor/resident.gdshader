@@ -53,6 +53,12 @@ uniform float wrinkles = 0.0;
 // 0 to 1, then the weave of the cloth: 0 plain, 1 twill, 2 check, 3 waxed.
 uniform float wear = 0.3;
 uniform int weave = 0;
+global uniform vec4 nedfall;
+global uniform float rorelse;
+// Wind and headway against loose cloth, sideways and ahead, at most 1 long.
+uniform vec2 air;
+// Rain in the cloth and snow on it.
+uniform vec2 damp;
 varying vec3 rest;
 varying flat float shine;
 // Cloth, head, skin of the body, and beard.
@@ -110,6 +116,33 @@ Leg plant(ivec3 j) {
 	l.shin = swing(l.foot - l.knee, l.new_foot - l.new_knee);
 	l.sole = swing(vec3(0.0, 1.0, 0.0), vec3(-slope.x, 1.0, -slope.y));
 	return l;
+}
+
+// Nearest point of a leg at rest, seen from `p`.
+vec3 limb(vec3 p, ivec3 j) {
+	vec3 a = texelFetch(bones, ivec2(j.x * 3 + 1, parts_row), 0).xyz;
+	vec3 b = texelFetch(bones, ivec2(j.y * 3 + 1, parts_row), 0).xyz;
+	vec3 c = texelFetch(bones, ivec2(j.z * 3 + 1, parts_row), 0).xyz;
+	vec3 m = a + (b - a) * clamp(dot(p - a, b - a) / dot(b - a, b - a), 0.0, 1.0);
+	vec3 n = b + (c - b) * clamp(dot(p - b, c - b) / dot(c - b, c - b), 0.0, 1.0);
+	return distance(p, m) < distance(p, n) ? m : n;
+}
+// Skirts, coat tails, cloaks and what hangs from a belt swing around the legs,
+// never through them: a push toward the body is turned along it.
+vec3 hanging(vec3 p, float cloth) {
+	vec3 hip = texelFetch(bones, ivec2(leg_left.x * 3 + 1, parts_row), 0).xyz;
+	vec3 l = limb(p, leg_left), r = limb(p, leg_right);
+	vec3 off = p - (distance(p, l) < distance(p, r) ? l : r);
+	float drop = smoothstep(0.02, 0.62 * hip.y, hip.y + 0.04 - p.y);
+	float cape = smoothstep(0.17, 0.30, -p.z) * smoothstep(0.0, 0.5, throat.y - p.y) * 0.5;
+	float free = max(drop * smoothstep(0.085, 0.20, length(off)), cape) * mix(0.35, 1.0, cloth);
+	if (free < 0.01) { return vec3(0.0); }
+	float beat = TIME * 5.2 + p.y * 9.0 + p.x * 5.0 + dye.x * 20.0;
+	float force = length(air);
+	vec2 push = air * (0.13 + 0.045 * sin(beat)) + vec2(-air.y, air.x) * 0.05 * sin(beat * 0.73 + p.z * 8.0);
+	vec2 out_way = normalize(abs(p.z) > 0.17 && cape > 0.0 ? vec2(0.0, -1.0) : off.xz + vec2(0.0001));
+	push -= out_way * min(0.0, dot(push, out_way));
+	return vec3(push.x, 0.35 * dot(push, push) / 0.13 + 0.02 * force * free, push.y) * free * rorelse;
 }
 
 // The body at rest with the wearer's own face and frame.
@@ -223,7 +256,7 @@ void vertex() {
 		at = hips + bow_down * (at - hips);
 		normal = bow_down * normal;
 	}
-	VERTEX = at;
+	VERTEX = at + (dot(air, air) > 0.0004 && kind.y < 0.5 ? hanging(rest, cloth) : vec3(0.0));
 	// A long skirt settles on the floor around a bench and on the slope it crosses.
 	VERTEX.y = max(VERTEX.y, dot(slope, at.xz) + 0.008);
 	NORMAL = normalize(normal);
@@ -297,12 +330,17 @@ void fragment() {
 	vec3 f = penslat(dressed, rest.xy * 0.62 + rest.z * 0.41, 0.30);
 	// Hems, cuffs and boots gather the dust of the road.
 	f *= mix(0.86, 1.0, smoothstep(0.0, 0.55, rest.y));
+	// Rain darkens cloth from the shoulders down and leaves skin shining.
+	float up = (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).y;
+	float soaked = damp.x * mix(0.35, 1.0, kind.x) * smoothstep(-0.4, 0.5, up + damp.x * 1.3 - 0.5 + 0.5 * blot(rest.xy * 14.0 + rest.z * 9.0));
+	f *= 1.0 - 0.42 * soaked * kind.x - 0.12 * soaked;
+	f = mix(f, nedfall.rgb, damp.y * smoothstep(0.45, 0.75, up + 0.3 * blot(rest.xz * 30.0) - 0.1) * step(0.35, rest.y));
 	vec3 world = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	f = ute(f, world.xz - nollpunkt);
 	ALBEDO = lin(f);
 	float rim = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
-	EMISSION = (himmelsken * (weave == 3 ? 0.55 + 0.9 * kind.x : 0.55) + shine * himmelsken * 0.8) * rim * (0.4 + ALBEDO);
-	ROUGHNESS = 1.0 - 0.5 * shine;
+	EMISSION = (himmelsken * (weave == 3 ? 0.55 + 0.9 * kind.x : 0.55) + shine * himmelsken * 0.8) * rim * (0.4 + ALBEDO) + himmelsken * soaked * 0.5 * (rim + 0.25 * smoothstep(0.6, 1.0, up));
+	ROUGHNESS = 1.0 - 0.5 * max(shine, soaked);
 }
 void light() {
 	DIFFUSE_LIGHT += malat(NORMAL, LIGHT, ATTENUATION, LIGHT_COLOR, LIGHT_IS_DIRECTIONAL, VIEW_MATRIX);

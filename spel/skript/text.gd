@@ -73,6 +73,7 @@ const T := {
 	"folk_talk": "We were just putting the street to rights.",
 	"folk_shop": "I came for one thing. I’ve forgotten which.",
 	"folk_play": "You’re standing on the finish line.",
+	"folk_rain": "That rain has opinions. I’ll wait until it has finished.",
 	"folk_rest": "Nothing needs doing until morning. I checked twice.",
 	"folk_trade_bakery": "I’m at the bakery. We light the ovens while you’re still dreaming.",
 	"folk_trade_laundry": "I wash for four streets. You learn who rolls in what.",

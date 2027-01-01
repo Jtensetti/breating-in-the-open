@@ -14,6 +14,7 @@ varying vec3 pensel;
 varying vec2 plats;
 varying float materialtyp;
 varying float bar;                  // 1 placed model, 2 plant, 0 town mesh or living figure
+varying float ute_i_det;            // 1 for somebody under open sky
 varying vec3 farg; varying float glod; varying float blixt; varying float is_;
 mat2 r2(float a) { float s = sin(a), c = cos(a); return mat2(vec2(c, s), vec2(-s, c)); }
 void vridx(inout vec3 p, inout vec3 n, vec3 o, float a) { mat2 m = r2(-a); p.yz = m * (p.yz - o.yz) + o.yz; n.yz = m * n.yz; }  // positivt = framåt för det som hänger ner
@@ -433,6 +434,7 @@ void vertex() {
 	blixt = (fl & 32) != 0 ? 1.0 : 0.0; is_ = frusen ? 1.0 : (fl & 8) != 0 ? 0.35 : 0.0;
 	if ((fl & 1) != 0) { f = mix(f, vec3(1.0, 0.45, 0.12), 0.25); }
 	if ((fl & 2) != 0) { f *= 0.72; }
+	ute_i_det = (fl & 16) != 0 && bar < 0.5 ? 1.0 : 0.0;
 	farg = lin(f);
 }
 void fragment() {
@@ -455,6 +457,10 @@ void fragment() {
 		float hold = roof || bar > 1.5 ? 1.0 : 1.0 - step(0.985, up);
 		float drift = texture(penslar, plats * 0.19).g + texture(penslar, plats * 0.61).b * 0.5 - 0.75;
 		f = mix(f, nedfall.rgb * (1.0 + drift * 0.35), smoothstep(0.24, 0.48, up + drift * 0.42) * hold * nedfall.a);
+	}
+	if (ute_i_det * nedfall.a > 0.0) {
+		float up = (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).y;
+		f = mix(f, nedfall.rgb, nedfall.a * smoothstep(0.50, 0.78, up + 0.35 * texture(penslar, pensel.xz * 1.9).g - 0.14));
 	}
 	f = ute(f, plats);
 	ALBEDO = f; ROUGHNESS = mix(0.95, 0.15, is_); SPECULAR = is_ * 0.6;

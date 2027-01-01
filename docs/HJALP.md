@@ -118,6 +118,8 @@ The four tools that can be filled hold three portions each from the start. A sma
 
 Try stopping on the Merrowen bank. Pour a little water on the sand, step back and run across it again. Damp sand packs down under your boots. A few strides away, wet clay lets you slide much farther. Leave room before the edge. For a long ride in the rain, take the firm cart track across the fen. A heavy mount sinks deeper into the peat.
 
+Most people in the outer settlements wait indoors until a shower has passed. If the yard is empty, look inside.
+
 Gravel dries quickly. Peat holds water long after the stones beside it have dried. Try embers on a dry patch of peat and on a soaked one. Watch for steam and check which way the wind blows before you light a fire.
 
 Follow the exposed mineral seam with your eye before you use the capacitor. A continuous seam or wet strip can carry the discharge along the ground. A dry gap, ice or a wall can break that path.

@@ -1,6 +1,6 @@
 //! Hoofed mounts use the same stride phase for their rig, saddle and local
 //! contacts. The phase is presentation only, never a second movement clock.
-use karna::{Vec3, brus::mjuk, data::Sort, kemi::Mark, kropp::Lage, vec3};
+use karna::{Vec3, brus::mjuk, data::{Sak, Sort}, kemi::Mark, kropp::Lage, vec3};
 use std::f32::consts::{PI, TAU};
 
 /// These two rigs share a fore/hind hoof chain. Keep the six-legged
@@ -88,6 +88,17 @@ pub enum Disturbance {
     Spray(u32),
 }
 
+/// What clothing sounds like follows from the ware it is made of.
+pub fn worn(dress: Sak) -> Option<&'static str> {
+    let (kind, ..) = dress.utr()?;
+    Some(match karna::data::VARA[kind as usize] {
+        Sak::Malm => "worn_ore",
+        Sak::Vass => "worn_reed",
+        Sak::Frostglas => "worn_glass",
+        _ => "worn_hide",
+    })
+}
+
 /// The tread comes from the bed. The surface film determines whether the
 /// heel lifts dust, shakes off drops, or skates on solid ice.
 pub fn step(m: Mark, field: Option<karna::kemi::Falt>, rain: f32) -> (&'static str, Disturbance) {
@@ -136,6 +147,14 @@ pub fn fills_view(eye: Vec3, foot: Vec3, height: f32, hidden: bool) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn clothing_sounds_of_its_own_ware() {
+        let heard: std::collections::HashSet<_> = (0..4).filter_map(|i| worn(Sak::rustning(i, 0, 2))).collect();
+        assert_eq!(heard.len(), 4);
+        assert!(heard.iter().all(|n| crate::ljud::NAMN.contains(n)), "{heard:?}");
+        assert_eq!(worn(Sak::Malm), None, "ore in a bag is not worn");
+    }
 
     #[test]
     fn only_a_body_against_the_lens_leaves_the_picture() {

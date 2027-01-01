@@ -6,6 +6,7 @@
 use super::errands::{Address, Network, assign, nearest, survey};
 use super::*;
 use crate::brus::Slump;
+use crate::kropp::ground::rain;
 use std::cmp::Reverse;
 use std::collections::{BinaryHeap, HashMap};
 use std::sync::OnceLock;
@@ -15,6 +16,8 @@ pub const DAY: f64 = 1440.;
 pub const HOUR: f32 = 60.;
 /// The clock starts at this part of a day, as the sky draws it.
 const START: f64 = 0.36 * DAY;
+/// Rain that sends people in, between a drizzle at 0 and a downpour at 1.
+pub const SHOWER: f32 = 0.25;
 /// Longest walk to a workbench or a neighbour, in seconds.
 const LONGEST: f32 = 200.;
 /// Longest walk to the older town on a free day, in metres. There and back fits before supper.
@@ -411,14 +414,31 @@ impl Life {
         let p = &self.person;
         let mut r = Slump(p.id().wrapping_mul(31) ^ day as u64);
         let mut legs: Vec<Leg> = vec![];
-        let (mut now, mut here) = (0., Place::Bed);
+        let (mut now, here) = (0., std::cell::Cell::new(Place::Bed));
         let trip = self.outing.map_or(0., |_| 2. * self.path(Place::Table, Place::Outing).length() / p.speed());
         let away = self.abroad.map(|_| 2. * self.path(Place::Table, Place::Abroad).length() / p.speed());
-        let mut go = |stay: f32, doing, to: Place| {
-            let path = self.path(here, to);
+        // The clock everybody shares, when this person's day began.
+        let dawn = day as f64 * DAY - START + self.wake() as f64;
+        let mut go = |mut stay: f32, mut doing, mut to: Place| {
+            let mut path = self.path(here.get(), to);
+            // Nobody stands about in a shower. They stay in when one is less than
+            // 70 seconds off, and go home when it finds them outside.
+            if matches!(to, Place::Gate | Place::Abroad) {
+                let there = dawn + (now + path.length() / p.speed()) as f64;
+                let at = self.spot(to).1.at;
+                let dry = (0..stay.max(70.) as u32).step_by(2).find(|&s| rain(at, there + s as f64) > SHOWER);
+                match dry {
+                    Some(s) if s < 70 && here.get() != to => {
+                        (doing, to) = (Rest, Place::Table);
+                        path = self.path(here.get(), to);
+                    }
+                    Some(s) => stay = stay.min(s as f32),
+                    None => {}
+                }
+            }
             let start = now;
             now += path.length() / p.speed() + stay;
-            here = to;
+            here.set(to);
             legs.push(Leg { start, path, spot: self.spot(to).1, doing, outside: matches!(to, Place::Gate | Place::Abroad) });
             now
         };
@@ -443,7 +463,7 @@ impl Life {
             // Off to the older town, if there is time to be home for supper.
             if free && away.is_some_and(|w| fed + w + 130. + 45. + 130. < bedtime) {
                 go(r.mellan(40., 70.), Shop, Place::Abroad);
-                go(r.mellan(30., 60.), Talk, Place::Abroad);
+                go(r.mellan(30., 60.), Talk, here.get());
                 spent = go(r.mellan(25., 45.), Eat, Place::Table);
             }
             // The longest round below, then supper and the walk to bed.
@@ -887,6 +907,71 @@ mod tests {
         assert!(laden > 50, "{laden} baskets carried home");
         eprintln!("{} trades worked at the bench, {off} on a free day", trades.len());
         eprintln!("{} different days, up to {farthest:.0} m from the first spot", days.len());
+    }
+
+    /// A month for eight families in every town, on a young world and on one that
+    /// has run for thirty years. Nobody drifts, leaps or is left on the way.
+    #[test]
+    fn a_month_ends_where_it_began() {
+        let (mut people, mut walks) = (0, 0);
+        for first in [0., 11_000.] {
+            let houses = |i| {
+                let d = district(i);
+                d.town.buildings.iter().step_by(d.town.buildings.len() / 8).map(move |b| (d, b))
+            };
+            for (d, b) in (0..outer().len()).flat_map(houses) {
+                for mut life in d.family(b, 0) {
+                    people += 1;
+                    let bed = life.spots[Place::Bed as usize].unwrap().1;
+                    let waking = first * DAY - START + life.wake() as f64;
+                    let (mut last, mut worked, mut walking) = (life.at(waking), 0, 0);
+                    for day in 0..30 {
+                        let mut shift = false;
+                        for k in 1..=DAY as i32 {
+                            let now = life.at(waking + day as f64 * DAY + k as f64);
+                            let step = now.at.at.distance(last.at.at);
+                            assert!(step <= life.person.speed() + 0.07, "{:?} moved {step} on day {day}", life.person);
+                            walking = if now.doing == Doing::Walk { walking + 1 } else { 0 };
+                            walks += i32::from(walking == 1);
+                            assert!(walking < 720, "{:?} has walked half a day", life.person);
+                            shift |= now.doing == Doing::Work;
+                            // The last hours of every night are spent in one's own bed.
+                            assert!(k < 1240 || (now.at, now.doing) == (bed, Doing::Sleep) || k == DAY as i32, "{:?} {now:?}", life.person);
+                            last = now;
+                        }
+                        worked += i32::from(shift);
+                    }
+                    assert_eq!(worked, if life.work.is_some() { 25 } else { 0 }, "{:?}", life.person);
+                }
+            }
+        }
+        eprintln!("{people} months, {walks} walks begun and ended");
+    }
+
+    /// Nobody stands about in a shower. Dry days bring them out again.
+    #[test]
+    fn a_shower_empties_the_gates() {
+        let (mut out, mut kept_in) = (0, 0);
+        for d in (0..outer().len()).map(district) {
+            for b in d.town.buildings.iter().step_by(d.town.buildings.len() / 8) {
+                for mut life in d.family(b, 0) {
+                    let gate = life.spots[Place::Gate as usize].unwrap().1.at;
+                    for k in 0..(4 * 1440 / 5) {
+                        let t = 300. * DAY + k as f64 * 5.;
+                        let now = life.at(t);
+                        let wet = rain(now.at.at, t);
+                        if !now.indoors && now.doing != Doing::Walk {
+                            // A shower takes a few seconds to gather.
+                            assert!(wet < SHOWER + 0.1, "{:?} stands in {wet}", life.person);
+                            out += 1;
+                        }
+                        kept_in += i32::from(now.indoors && now.doing == Doing::Rest && rain(gate, t) > SHOWER);
+                    }
+                }
+            }
+        }
+        assert!(out > 5000 && kept_in > 1000, "{out} {kept_in}");
+        eprintln!("{} s out of doors, {} s waiting for the rain to pass", out * 5, kept_in * 5);
     }
 
     /// Some walk to the older town on a free day and are home for supper.

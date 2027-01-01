@@ -48,6 +48,17 @@ Each dungeon and raid hall has its own stone, light and fittings, built in `klie
 
 The five great creatures gather and strike in eleven different ways, each with its own voice. Four of them still share one body. A friend who steps in front of the lens disappears until the view is clear.
 
+## Weather
+
+![Dry and wet, indoors and out, still air and wind, snow](production/evidence/weather.jpg)
+
+Rain falls where the shared rules say it does, in Godot and on the server alike. The sky turns slate, the sun loses its edge and the drops lean with the world's breath. [rain.gdshader](../spel/skuggor/rain.gdshader) keeps them in a box around the camera and out of every roof the traveller is under. Reduced motion and the low setting thin them out.
+
+- Residents finish their errand indoors while it rains and go out again when it has passed. Passers-by in the older towns keep walking.
+- Coats darken and shine when wet. Snow and ash settle on shoulders, hats and boots, on the traveller as well.
+- Skirts, coat tails, cloaks and bags on the 213 residents swing with the wind and with their own walk. The push is turned along the body so cloth never passes through a leg. It happens in the figure's shader, with no simulation per person.
+- Each of the four kinds of clothing has its own sound at every step: ore rings, reed rustles, frostglass chimes and the heavy coat creaks.
+
 ## Where it lives
 
 - [atmosphere.gd](../spel/skript/atmosphere.gd) turns the hour, weather and region into fill light, cloud shade, glow, colour grade, dust, sun shafts and window light. [huvud.gd](../spel/skript/huvud.gd) still decides the hour and the weather.
@@ -114,7 +125,7 @@ The first light pass was compared with the previous look on the prebuilt client 
 - Bring the medium setting to 60 frames a second. Start with the cost of the shadowed sun.
 - Fix the two failing scenes together with the town map.
 - Give each great creature its own body.
-- Wildlife in The Underfold, swimmers and rain have not been reviewed in pictures. Sails, kites and court glass keep their own lighting.
+- Wildlife in The Underfold and swimmers have not been reviewed in pictures. Sails, kites and court glass keep their own lighting.
 - Check fights and warnings against the new light, particularly at night and into low sun.
 - Measure memory, a long ride, Windows and Linux.
 - Planar reflections and light in the steam of The Bellfoundry remain [untested proposals](SENARE.md).

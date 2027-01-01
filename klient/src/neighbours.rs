@@ -3,7 +3,8 @@
 //! file only decides who is near enough to be worked out and shown.
 use crate::residents::{CRAFT, IDLE, Stance, WALK};
 use karna::varld::Varld;
-use karna::varld::towns::people::{self, District, Doing, Life};
+use karna::kropp::ground::rain;
+use karna::varld::towns::people::{self, District, Doing, Life, SHOWER};
 use karna::varld::towns::{self, Building, Layer};
 use godot::prelude::*;
 use karna::{Vec2, Vec3, vec2};
@@ -217,7 +218,7 @@ impl Neighbours {
             let clip = if clip == WALK && now.laden { CARRY } else { clip };
             let rate = if clip == WALK || clip == CARRY { s.life.person.speed() / self.pace[s.model] } else { 1. };
             let p = &s.life.person;
-            out.extend([s.serial as f32, s.model as f32, pos.x, pos.y, pos.z, yaw, clip, rate, p.own(), p.age as f32, s.life.toil()]);
+            out.extend([s.serial as f32, s.model as f32, pos.x, pos.y, pos.z, yaw, clip, rate, p.own(), p.age as f32, s.life.toil(), if now.indoors { -1. } else { rain(pos, t) }]);
         }
     }
 
@@ -250,6 +251,7 @@ impl Neighbours {
             "family" => &family,
             "at" => Vector3::new(now.at.at.x, now.at.at.y, now.at.at.z),
             "indoors" => now.indoors,
+            "rain" => rain(s.life.home().pos, t) > SHOWER,
         }
     }
 }

@@ -7,6 +7,7 @@ uniform vec3 soldir = vec3(0.4, 0.6, 0.3);
 uniform float natt = 0.0; uniform float moln = 0.5; uniform float under = 0.0; uniform float t = 0.0;
 uniform float gryn = 0.0;
 uniform float hojd;
+uniform float skur = 0.0;              // how hard it rains here
 // Painted by tools/paint/make_textures.gd. RG faces, B rises, A covers.
 uniform sampler2D clouds : filter_linear, repeat_enable;
 uniform sampler2D paint : filter_linear, repeat_enable;
@@ -57,10 +58,13 @@ vec3 ring(vec3 back, vec3 d, float y, float turns, float base, float phase, floa
 	shade = mix(shade, pigment(vec3(0.20, 0.25, 0.42)), natt);
 	body = mix(body, pigment(vec3(0.29, 0.36, 0.55)), natt);
 	light = mix(light, pigment(vec3(0.52, 0.60, 0.78)), natt);
+	// Rain clouds are lit from nowhere in particular.
+	vec3 slate = pigment(vec3(0.55, 0.60, 0.66)) * mix(1.0, 0.12, natt);
+	shade = mix(shade, slate * 0.72, skur * 0.9); body = mix(body, slate, skur * 0.9); light = mix(light, slate * 1.25, skur * 0.9);
 	vec3 colour = mix(mix(shade, body, smoothstep(0.0, 0.62, lit)), light, max(crest, smoothstep(0.62, 1.0, lit)));
 	// Thin rims catch the sun when it stands behind them.
 	float toward = max(dot(d, normalize(soldir)), 0.0);
-	colour += solf * pow(toward, 9.0) * (1.0 - smoothstep(0.35, 1.0, c.a * (0.45 + 0.55 * n.z))) * 0.5 * (1.0 - natt);
+	colour += (1.0 - skur) * solf * pow(toward, 9.0) * (1.0 - smoothstep(0.35, 1.0, c.a * (0.45 + 0.55 * n.z))) * 0.5 * (1.0 - natt);
 	// Air gathers around the foot of every bank.
 	float mist = clamp(haze + (1.0 - smoothstep(0.0, 0.55, c.b)) * 0.55, 0.0, 1.0);
 	colour = mix(colour, back, mist * 0.75);

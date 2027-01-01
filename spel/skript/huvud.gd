@@ -362,13 +362,13 @@ func _process(dt: float) -> void:
 			if auto: auto.handelse(h)
 	_kamera(dt)
 	_ljussatt(dt)
-	residents.step(varld, _day_fraction(varld.tid()), kam.position, dt, varld.kvalitet)
 	var tid := varld.tid()
 	RenderingServer.global_shader_parameter_set("andning", varld.andning())
 	var a := varld.andning()
 	var p := varld.pos() if inne else kam.position
 	var vind := varld.vind_vid(p) if inne else Vector2(0.55,0.26)
 	RenderingServer.global_shader_parameter_set("vind",vind)
+	residents.step(varld, _day_fraction(varld.tid()), kam.position, dt, varld.kvalitet, vind, atmosphere.snow)
 	if inne:
 		var cover: Image = varld.rain_cover()
 		if cover != null:
@@ -376,8 +376,9 @@ func _process(dt: float) -> void:
 				rain_mask = ImageTexture.create_from_image(cover)
 			else:
 				rain_mask.update(cover)
-			varld.mark_mat.set_shader_parameter("rain_mask", rain_mask)
-			varld.mark_mat.set_shader_parameter("rain_frame", varld.rain_frame())
+			for wet: ShaderMaterial in [varld.mark_mat, atmosphere.rain]:
+				wet.set_shader_parameter("rain_mask", rain_mask)
+				wet.set_shader_parameter("rain_frame", varld.rain_frame())
 	varld.mark_mat.set_shader_parameter("surface_film", varld.ground_film() if inne else Vector3.ZERO)
 	gard.visible = p.y > -1000.0 and varld.hall() < 0
 	fyrar.visible = gard.visible
@@ -424,7 +425,7 @@ func _process(dt: float) -> void:
 		fartmat.set_shader_parameter("run",flykt)
 	RenderingServer.global_shader_parameter_set("spelare", varld.pos() if inne else Vector3(0, -999, 0))
 	if inne:
-		Ljud.stamning({"pos": varld.pos(), "region": varld.region(), "strid": forut.get("strid", false), "mall": forut.get("mall", -1), "under": forut.pos.y < -300.0, "himmel": forut.pos.y > 125.0, "fart": forut.fart.length(), "lage": forut.lage, "andning": a, "kam": kam})
+		Ljud.stamning({"pos": varld.pos(), "region": varld.region(), "strid": forut.get("strid", false), "mall": forut.get("mall", -1), "under": forut.pos.y < -300.0, "himmel": forut.pos.y > 125.0, "fart": forut.fart.length(), "lage": forut.lage, "andning": a, "kam": kam, "rain": varld.shower(), "roof": varld.sheltered(varld.pos())})
 func _knappar(s: Vector2) -> int:
 	var k := 0
 	if Val.v.vaxla_spring:
@@ -679,6 +680,17 @@ func _ljussatt(dt: float) -> void:
 		ae *= lerpf(0.86, 0.74, dag)
 		ens *= lerpf(1.0, 1.30, dag)
 	else: miljo.adjustment_contrast = 1.02
+	# A shower takes the blue out of the sky and the edge off the sun.
+	var shower := varld.shower() if inne else 0.0
+	if shower > 0.0:
+		var slate := Color("8b96a3") * lerpf(0.16, 1.0, dag)
+		topp = topp.lerp(slate.darkened(0.25), 0.9 * shower)
+		kant = kant.lerp(slate, 0.85 * shower)
+		sf = sf.lerp(Color("cfd8e0"), 0.8 * shower)
+		ens *= 1.0 - 0.68 * shower
+		ae *= 1.0 + 0.35 * shower * dag
+		moln = lerpf(moln, 1.0, shower)
+		dis = lerpf(dis, 0.0042, shower)
 	if varldmer.get("utandning", false): kant = kant.lerp(Color(1.0, 0.93, 0.7), 0.4); ens *= 1.12
 	if under:
 		amb = Color(0.42, 0.72, 0.82); ae = 1.15; ens = 0.3; sf = Color(0.4, 0.85, 0.95); kant = Color(0.04, 0.12, 0.15); topp = Color(0.02, 0.035, 0.08); dis = 0.0075; sd = Vector3(0.2, 1, 0.3).normalized()
@@ -707,9 +719,9 @@ func _ljussatt(dt: float) -> void:
 		molnmat.set_shader_parameter("drift",Vector2(0.81,0.38)*cos(fposmod(tid,60.)*TAU/60.))
 	himmel.set_shader_parameter("hojd", kam.position.y)
 	himmel.set_shader_parameter("topp", topp); himmel.set_shader_parameter("kant", kant); himmel.set_shader_parameter("solf", sf)
-	himmel.set_shader_parameter("soldir", Vector3(cos(v) * 0.85, sin(v), 0.42)); himmel.set_shader_parameter("natt", 1.0 - dag); himmel.set_shader_parameter("moln", moln)
+	himmel.set_shader_parameter("soldir", Vector3(cos(v) * 0.85, sin(v), 0.42)); himmel.set_shader_parameter("natt", 1.0 - dag); himmel.set_shader_parameter("moln", moln); himmel.set_shader_parameter("skur", shower)
 	himmel.set_shader_parameter("under", 1.0 if under or mall == 8 else 0.0); himmel.set_shader_parameter("t", fposmod(tid, 20000.0))
 	varld.vatten_mat.set_shader_parameter("himmel", kant)
 	var air := miljo.fog_light_color.srgb_to_linear()
 	RenderingServer.global_shader_parameter_set("horisont", Vector4(air.r, air.g, air.b, miljo.fog_density))
-	atmosphere.step(k, tid, dag, gryn, moln, region, land, Vector3(cos(v) * 0.85, sin(v), 0.42).normalized(), varld.vind_vid(p) if inne else Vector2(0.55, 0.26), not under and mall < 0, kam)
+	atmosphere.step(k, tid, dag, gryn, moln, shower, region, land, Vector3(cos(v) * 0.85, sin(v), 0.42).normalized(), varld.vind_vid(p) if inne else Vector2(0.55, 0.26), not under and mall < 0, kam)

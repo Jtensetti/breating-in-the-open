@@ -152,21 +152,6 @@ impl Moln {
         }
     }
 
-    /// Keep a full-strength shower below 100 active streaks and leave
-    /// the remaining capacity for held tools and encounter effects.
-    pub fn shower(&mut self, origin: Vec3, wind: Vec3, rate: f32, dt: f32, exposed: impl Fn(Vec3) -> bool) {
-        let available = (self.tak / 2).saturating_sub(self.p.len());
-        let count = (rate * 160. * dt.min(0.1) + self.s.f()) as usize;
-        for _ in 0..count.min(available) {
-            let offset = self.sp(6.).with_y(self.s.mellan(4., 7.));
-            let v = (wind * 0.18).with_y(-self.s.mellan(12., 16.));
-            let life = -offset.y / v.y;
-            if !exposed(origin + offset) || !exposed(origin + offset + v * life) { continue; }
-            self.ny(P { pos: origin + offset, fart: v, t: 0., liv: life,
-                r0: 0.090, r1: 0.055, farg: c(0xbadce9, 0.58), form: 9., lyft: 0.,
-                broms: 0., ljus: false });
-        }
-    }
     pub fn damm(&mut self, p: Vec3, farg: u32) { let f = self.sp(0.7) + Vec3::Y * 0.6; self.ny(P { pos: p, fart: f, t: 0.0, liv: 0.55, r0: 0.12, r1: 0.42, farg: c(farg, 0.4), form: 2.0, lyft: 0.0, broms: 1.5, ljus: false }); }
     pub fn steg(&mut self, dt: f32, vind: Vec3) { for p in &mut self.p { p.t += dt; p.fart.y += p.lyft * dt; let b = (1.0 - p.broms * dt).max(0.0); p.fart *= b; if p.form == 2.0 || p.form == 1.0 || p.form == 7.0 { p.fart += vind * dt * 1.4; } p.pos += p.fart * dt; } self.p.retain(|p| p.t < p.liv); self.banor(dt); }
 }
@@ -176,24 +161,10 @@ mod tests {
     use super::*;
 
     #[test]
-    fn showers_leave_room_for_tool_effects_and_stop_when_sheltered() {
+    fn a_splash_falls_back_and_gives_no_light() {
         let mut pool = Moln::default();
-        for _ in 0..240 {
-            pool.shower(Vec3::ZERO, Vec3::X, 1., 1./60., |_| true);
-            pool.steg(1./60., Vec3::ZERO);
-            assert!(pool.p.len() < 100);
-        }
-        assert!(!pool.p.is_empty());
-        pool.shower(Vec3::ZERO, Vec3::X, 0., 1., |_| true);
-        pool.steg(0.65, Vec3::ZERO);
-        assert!(pool.p.is_empty());
-        pool.shower(Vec3::ZERO, Vec3::X, 1., 0.1, |_| false);
-        assert!(pool.p.is_empty());
-        pool.shower(Vec3::ZERO, Vec3::X, 1., 0.1, |q| q.x > 0.);
-        assert!(!pool.p.is_empty() && pool.p.iter().all(|p| p.pos.x > 0.));
-        pool.steg(0.65, Vec3::ZERO);
         pool.splash(Vec3::ZERO, 0x935e46, 3);
-        assert!(pool.p.iter().all(|p| !p.ljus && p.fart.y > 0. && p.lyft < 0.));
+        assert!(!pool.p.is_empty() && pool.p.iter().all(|p| !p.ljus && p.fart.y > 0. && p.lyft < 0.));
     }
 
     #[test]

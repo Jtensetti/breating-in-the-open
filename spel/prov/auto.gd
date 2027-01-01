@@ -298,18 +298,22 @@ func _portraits(count: int) -> void:
 		var me: Vector3 = spel.varld.jag().pos
 		var next: ResidentFigure = null
 		for f: ResidentFigure in spel.residents._figures.values():
-			if seen.has(f) or f.basis.y.y < 0.9 or f._present < 1.0 or f.position.distance_to(me) > 28.0: continue
+			if seen.has(f) or f.basis.y.y < 0.9 or f._present < 1.0 or f.position.distance_to(me) > 28.0 or val.has("outdoors") and not f.outdoors or val.has("calm") and f._air.length() > 0.04: continue
 			if next == null or f.position.distance_to(me) < next.position.distance_to(me): next = f
 		if next == null: await vanta(0.5); continue
 		seen[next] = true
 		for frame in 24:
 			if not is_instance_valid(next): break
-			var face := next.position + Vector3(0, next.model.height * next.build.y * 0.78, 0)
-			spel.fast_kamera = [face + next.basis.z.normalized().rotated(Vector3.UP, 0.35) * 2.0 + Vector3(0, 0.1, 0), face]
+			var back := float(val.get("back", "2.0"))
+			var face := next.position + Vector3(0, next.model.height * next.build.y * (0.78 if back < 2.5 else 0.5), 0)
+			spel.fast_kamera = [face + next.basis.z.normalized().rotated(Vector3.UP, 0.35 if back < 2.5 else 0.9) * back + Vector3(0, 0.1, 0), face]
 			await get_tree().process_frame
 		if is_instance_valid(next):
-			print("PORTRAIT ", seen.size(), " ", next.model.id, " ", next.model.people)
-			await bild("portrait_%02d_%s" % [seen.size(), next.model.id])
+			print("PORTRAIT ", seen.size(), " ", next.model.id, " ", next.model.people, " wet %.2f snow %.2f air %s" % [next._wet, next._snow, next._air])
+			for shot in int(val.get("shots", "1")):   # the same person again shows what the wind moves
+				await bild("portrait_%02d_%s%s" % [seen.size(), next.model.id, "_%d" % shot if shot else ""])
+				await vanta(0.35)
+				if not is_instance_valid(next): break
 	print("PORTRAITS DONE: ", seen.size())
 	spel.avsluta()
 

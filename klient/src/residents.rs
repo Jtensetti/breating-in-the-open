@@ -3,6 +3,7 @@
 //! and the same clock. They hold no work, goods or secrets and are not counted
 //! as residents: those live in `neighbours.rs`.
 use crate::critters::{Rng, climate, floor, water};
+use karna::kropp::ground::rain;
 use karna::varld::{LOCAL_HALF, Varld, towns};
 use karna::{Vec2, Vec3, vec2, vec3};
 use std::collections::HashMap;
@@ -77,10 +78,11 @@ pub struct Streets {
     serial: u32,
 }
 
-/// Numbers per row handed to spel/skript/residents.gd.
-pub const ROW: usize = 11;
+/// Numbers per row handed to spel/skript/residents.gd. The last is the rain
+/// that falls on them, or -1 under a roof.
+pub const ROW: usize = 12;
 /// The same row with the rise of the ground per metre east and south.
-pub const FOOTED: usize = 13;
+pub const FOOTED: usize = 14;
 pub const IDLE: f32 = 0.;
 pub const WALK: f32 = 1.;
 pub const CRAFT: f32 = 2.;
@@ -349,7 +351,7 @@ impl Streets {
             };
             let (pos, yaw, clip) = p.now.ease(goal, face, clip, me, dt);
             let rate = if clip == WALK { p.speed / self.cast[p.model].pace } else { 1. };
-            out.extend([p.id as f32, p.model as f32, pos.x, pos.y, pos.z, yaw, clip, rate, p.phase / TAU, 18. + 60. * (p.phase * 7.).fract(), 0.45]);
+            out.extend([p.id as f32, p.model as f32, pos.x, pos.y, pos.z, yaw, clip, rate, p.phase / TAU, 18. + 60. * (p.phase * 7.).fract(), 0.45, rain(pos, t)]);
         }
         out
     }
@@ -417,7 +419,7 @@ mod tests {
     #[test]
     fn feet_read_the_hill_but_not_the_ground_below_a_floor() {
         let hill = |x: f32, z: f32| 0.3 * x - 0.1 * z;
-        let row = |x: f32, y: f32| [7., 0., x, y, 0., 0., IDLE, 1., 0.5, 30., 0.4];
+        let row = |x: f32, y: f32| -> [f32; ROW] { [7., 0., x, y, 0., 0., IDLE, 1., 0.5, 30., 0.4, 0.] };
         let rows = [row(2., 0.6), row(3., 2.4), row(60., 18.)].concat();
         let out = foot(&rows, Vec3::ZERO, hill);
         let slopes: Vec<_> = out.chunks_exact(FOOTED).map(|r| (r[ROW], r[ROW + 1])).collect();

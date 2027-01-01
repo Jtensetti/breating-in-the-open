@@ -12,7 +12,7 @@ const SPARE := 40
 ## Row value for somebody asleep. The others follow ResidentFigure.Clip.
 const LIE := -1
 ## Numbers per row. See residents::foot in the client library.
-const ROW := 13
+const ROW := 14
 
 var _files := PackedStringArray()
 var _faces := []
@@ -46,7 +46,8 @@ func _collect() -> void:
 			model.face = _faces[i]
 			_models[i] = [model, model.texture()]
 
-func step(varld: Node, hour: float, eye: Vector3, delta: float, quality: int) -> void:
+## `snow` is how deep the land is in snow or ash, `wind` in metres per second.
+func step(varld: Node, hour: float, eye: Vector3, delta: float, quality: int, wind := Vector2.ZERO, snow := 0.0) -> void:
 	_collect()
 	var rows: PackedFloat32Array = varld.residents(hour, eye, delta, LIMIT[quality], REACH[quality])
 	var seen := {}
@@ -70,7 +71,8 @@ func step(varld: Node, hour: float, eye: Vector3, delta: float, quality: int) ->
 			figure.transform = Transform3D(Basis(head.cross(Vector3.UP), head, Vector3.UP), at - head * figure.model.height * 0.5 + Vector3.UP * 0.12).scaled_local(figure.build)
 			clip = 0
 		else:
-			figure.stand(at, rows[r + 5], Vector2(rows[r + 11], rows[r + 12]), eye, delta)
+			figure.stand(at, rows[r + 5], Vector2(rows[r + 12], rows[r + 13]), eye, delta)
+		figure.weather(rows[r + 11], wind, snow, delta)
 		figure.step(delta, clip, rows[r + 7], at.distance_to(eye) < CLOSE[quality], false)
 	for id: int in _figures.keys():
 		if not seen.has(id):
@@ -99,7 +101,7 @@ func greet(who: Dictionary, hud: Node) -> void:
 	_heard[who.id] = n + 1
 	var line := ""
 	match n % 3:
-		0: line = Text.t("folk_%s" % (("to_" + who.plan) if who.doing == "walk" else who.doing))
+		0: line = Text.t("folk_rain" if who.rain and who.doing in ["rest", "walk"] else "folk_%s" % (("to_" + who.plan) if who.doing == "walk" else who.doing))
 		1:
 			if who.trade != "": line = Text.t("folk_trade_" + who.trade)
 			else: line = Text.t("folk_child" if who.age < 15 else "folk_elder" if who.age >= 70 else "folk_idle")

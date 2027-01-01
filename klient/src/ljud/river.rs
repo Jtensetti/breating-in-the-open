@@ -1,4 +1,4 @@
-//! Mono loops for spatial sources. Synthesize once, never on a positional update.
+//! Mono loops for spatial sources, and the rain around the listener. Synthesize once, never on a positional update.
 use super::{Brus, Filter, HZ};
 
 pub(super) fn ambience(kind: i32) -> Vec<f32> {
@@ -8,6 +8,7 @@ pub(super) fn ambience(kind: i32) -> Vec<f32> {
         2 => (195., 1450., 0.23, 370., 0.38, 5., 0.18),    // plunge pool
         3 => (470., 4250., 0.64, 280., 1.90, 6., 0.075),   // steam and bubbles
         4 => (88., 240., 0.25, 1730., 0.37, 3., 0.014),    // rumble and cracking crust
+        5 => (1250., 4700., 0.55, 2900., 0.62, 150., 0.005), // rain, one tick a drop
         _ => return Vec::new(),
     };
     let mut noise = Brus(491 + kind as u32 * 319);
@@ -50,9 +51,9 @@ mod tests {
     use super::*;
 
     #[test]
-    fn four_distinct_spatial_loops_with_a_continuous_seam() {
+    fn five_distinct_loops_with_a_continuous_seam() {
         assert!(ambience(0).is_empty());
-        let [stream, falls, steam, lava] = [1, 2, 3, 4].map(|kind| {
+        let [stream, falls, steam, lava, rain] = [1, 2, 3, 4, 5].map(|kind| {
             let v = ambience(kind);
             assert_eq!(v.len(), 6 * HZ as usize);
             assert!(v.iter().all(|x| x.abs() < 0.83));
@@ -70,8 +71,8 @@ mod tests {
         });
         // Hiss is brighter than a brook, spray brighter than a low rumble.
         assert!(
-            steam > stream && stream > falls && falls > lava,
-            "stream {stream}, falls {falls}, steam {steam}, lava {lava}"
+            rain > stream && steam > stream && stream > falls && falls > lava,
+            "stream {stream}, falls {falls}, steam {steam}, lava {lava}, rain {rain}"
         );
     }
 }

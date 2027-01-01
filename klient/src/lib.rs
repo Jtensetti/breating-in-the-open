@@ -89,6 +89,16 @@ unsafe impl ExtensionLibrary for Tillagg {}
 pub const FOLKFARG: [u32; 5] = [0xd9502e, 0x2f93b8, 0x8fb4f0, 0x9a62d0, 0xc9a24a];
 struct Visad { pos: Vec3, yaw: f32, fas: f32, gang: f32, traffad: f32, stor: bool, arbete: f32, bruk: bool, redskap: u8, slag: f32, sista_attack: Option<usize>, dold: bool, wardrobe: Option<(u32, f32)> }
 struct Bricka { timber: Vec<ecology::Plant>, lod: u8, rot: Gd<Node3D>, obj: Vec<Obj>, dirty: bool }
+/// Bits for the figure shader: what the rules say, soaked by rain, and 16 for
+/// somebody under open sky, where snow and ash settle on the shoulders.
+// shortcut: both end at the doorstep instead of thawing. Ease them per figure
+// if travellers stand in doorways often enough for it to show.
+fn weathered(state: u16, p: Vec3, room: &Rum, cover: &surface::Cover, rain: f32) -> f32 {
+    let open = matches!(room, Rum::Varld) && !ar_under(p.y) && cover.open(p);
+    let soaked = if open && rain > 0.25 { flagga::BLOT } else { 0 };
+    (state & 15 | soaked | if open { 16 } else { 0 }) as f32
+}
+
 #[derive(GodotClass)]
 #[class(base = Node3D)]
 pub struct Varldsvy {
@@ -590,6 +600,9 @@ impl Varldsvy {
         let size = surface::SIDE as i32;
         Image::create_from_data(size, size, false, image::Format::R8, &PackedByteArray::from(self.cover.mask.as_slice()))
     }
+    /// How hard it rains on the traveller's part of the land, also seen from indoors.
+    #[func] fn shower(&self) -> f32 { self.rainfall }
+    #[func] fn sheltered(&self, p: Vector3) -> bool { !self.cover.open(vec3(p.x, p.y, p.z)) }
     #[func] fn rain_frame(&self) -> Vector3 {
         Vector3::new(self.cover.corner.x, self.cover.corner.y, surface::SIDE as f32)
     }
@@ -1038,6 +1051,7 @@ impl Varldsvy {
         let o = s.omgivning(&dynamic, &fields, &removed);
         let (sound, trail) = surface::tread(&o, at);
         self.ljud(sound, at);
+        if let Some(worn) = s.mer.drakt.and_then(gait::worn) { self.ljud(worn, at); }
         if self.kvalitet == 0 { return; }
         match trail {
             gait::Disturbance::Dust(colour) => {
@@ -1098,10 +1112,10 @@ impl Varldsvy {
             };
             v.gang += (swing - v.gang) * (1.0 - (-dt * 9.0).exp());
             v.fas = (v.fas + dt * cadence) % 6.2832; v.traffad -= dt; v.arbete -= dt;
-            let lage = g.r.lage(); let mut pose = lage as u8 as f32; let mut fl = (g.r.flaggor & 31) as f32 + if v.traffad > 0.0 { 32.0 } else { 0.0 };
+            let lage = g.r.lage(); let mut pose = lage as u8 as f32; let fl = weathered(g.r.flaggor, v.pos, &s.rum, &self.cover, self.rainfall) + if v.traffad > 0.0 { 32.0 } else { 0.0 };
             let orrek = so == Sort::Slaggfadern && s.mote.as_ref().is_some_and(|m| m.oppen());
             if orrek { pose = 10.; }
-            let boss_kna = so == Sort::Urandan && g.r.flaggor & flagga::STEL != 0; if boss_kna { pose = 9.0; fl -= 16.0; }
+            let boss_kna = so == Sort::Urandan && g.r.flaggor & flagga::STEL != 0; if boss_kna { pose = 9.0; }
             let mut hand = 0.0; let mut prog = 0.0;
             let mut raid_attack = None; let mut body = -1.;
             let leader = so.boss().then(|| so as usize - Sort::Slaggfadern as usize);
@@ -1191,7 +1205,7 @@ impl Varldsvy {
             if u.slag < -0.5 { u.sista_attack = None; }
             u.slag = u.slag.max(-1.0); if u.slag <= 0.0 { u.slag -= dt; }
             let (mut hand, mut prog) = (0.0, 0.0); if u.slag > 0.0 { let k = u.sista_attack.unwrap_or(0); hand = 1.0 + k as f32; prog = 1.0 - u.slag / karna::strid::SLAGTID[k]; } else if self.sista_ind.har(knapp::PARERA) { hand = 5.0; } else if j.ater > 0.0 { hand = 6.0; } else if u.arbete > 0.0 { hand = if u.bruk { 8.0 } else { 7.0 }; prog = 1.0 - u.arbete / verktyg::TID; }
-            let pose = if j.rider.is_some() { 8.0 } else { lage as u8 as f32 } + prog.clamp(0.0, 0.97); let fl = (j.st.flaggor() & 31) as f32 + if u.traffad > 0.0 { 32.0 } else { 0.0 } + 64.0 * hand;
+            let pose = if j.rider.is_some() { 8.0 } else { lage as u8 as f32 } + prog.clamp(0.0, 0.97); let fl = weathered(j.st.flaggor(), p, &s.rum, &self.cover, self.rainfall) + if u.traffad > 0.0 { 32.0 } else { 0.0 } + 64.0 * hand;
             let nr = if matches!(hand as i32, 7 | 8) { u.redskap } else { j.kit.valt };
             let fylld = nr.checked_sub(1).and_then(|i| j.kit.mangd.get(i as usize)).is_some_and(|&n| n > 0);
             let (yaw, fas, gang, dold) = (u.yaw, u.fas, u.gang, u.dold); self.sista_yaw = yaw;
@@ -1361,16 +1375,12 @@ impl Varldsvy {
         // Outside the eaves the rain stays visible even when the traveller
         // takes shelter. Share the local cover mask with the ground shader.
         self.rainfall = if s.har && !i_rum { karna::kropp::ground::rain(p, s.tid()) } else { 0. };
-        if self.rainfall > 0. {
+        // Snow and ash lie on travellers too, so their roofs count in any weather.
+        let land = if i_rum { Vector4::ZERO } else { self.climate(v3(p)) };
+        if self.rainfall > 0. || land.x.max(land.z) > 0.35 {
             let removed = |id| s.borta.contains(&id);
             let scene = s.omgivning(&[], &f, &removed);
             self.cover.update(&scene, p);
-            if self.kvalitet > 0 {
-                let gust = karna::varld::vind(p, s.tid());
-                let heading = (p - kam).with_y(0.).normalize_or_zero();
-                let cover = &self.cover;
-                self.moln.shower(p + heading * 2.5, vec3(gust.x, 0., gust.y), self.rainfall, dt, |at| cover.open(at));
-            }
         }
         // Windborne seeds, ash, snow and spores.
         let q = vec2(p.x, p.z); let w = pragel(q); let t = self.moln.s.f(); let nara = kam.lerp(p, 1.6);
