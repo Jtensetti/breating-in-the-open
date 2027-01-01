@@ -47,13 +47,20 @@ func _collect() -> void:
 			_models[i] = [model, model.texture()]
 
 ## `snow` is how deep the land is in snow or ash, `wind` in metres per second.
+## Middle of everybody awake within 35 metres, and how many voices they make.
+var voices := Vector4.ZERO
 func step(varld: Node, hour: float, eye: Vector3, delta: float, quality: int, wind := Vector2.ZERO, snow := 0.0) -> void:
 	_collect()
 	var rows: PackedFloat32Array = varld.residents(hour, eye, delta, LIMIT[quality], REACH[quality])
 	var seen := {}
+	var talk := Vector4.ZERO
 	for r in range(0, rows.size(), ROW):
 		var id := int(rows[r])
 		var at := Vector3(rows[r + 2], rows[r + 3], rows[r + 4])
+		var loud := clampf(1.0 - at.distance_to(eye) / 35.0, 0.0, 1.0)
+		if loud > 0.0 and int(rows[r + 6]) != LIE:
+			loud = 1.0 if int(rows[r + 6]) == ResidentFigure.Clip.TALK else 0.4
+			talk += Vector4(at.x * loud, at.y * loud, at.z * loud, loud)
 		var figure: ResidentFigure = _figures.get(id)
 		if figure == null:
 			var got := _ready_model(int(rows[r + 1]))
@@ -74,6 +81,7 @@ func step(varld: Node, hour: float, eye: Vector3, delta: float, quality: int, wi
 			figure.stand(at, rows[r + 5], Vector2(rows[r + 12], rows[r + 13]), eye, delta)
 		figure.weather(rows[r + 11], wind, snow, delta)
 		figure.step(delta, clip, rows[r + 7], at.distance_to(eye) < CLOSE[quality], false)
+	voices = Vector4(talk.x / talk.w, talk.y / talk.w + 1.5, talk.z / talk.w, talk.w) if talk.w > 0.0 else Vector4.ZERO
 	for id: int in _figures.keys():
 		if not seen.has(id):
 			_leaving.append(_figures[id])

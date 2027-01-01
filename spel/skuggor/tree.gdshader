@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode cull_back, skip_vertex_transform;
+stencil_mode write, 1;   // leaves ask the outline to pass them by
 #include "res://skuggor/ljus.gdshaderinc"
 // Every standing tree. Crowns come from bygg::Nat::soften with normals that
 // follow the whole mass, so light rolls round them. The leaves are painted on

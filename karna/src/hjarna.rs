@@ -612,7 +612,7 @@ mod test {
             h.mal = Mal::Rensa;
             let mut i = Indata::default();
             assert_eq!(h.losa(&s, &mut i, 0.1), antal == 3);
-            if antal == 3 { assert!(i.dir.y < 0., "ska lämna vattnet mot knuten"); }
+            if antal == 3 { assert!(i.dir.y < 0., "must leave the water towards the knot"); }
         }
     }
 
@@ -647,7 +647,7 @@ mod test {
                             if !tappat || byten > 1 { hand.byt(); }
                         }
                         if ind.knappar & knapp::BRUKA != 0 {
-                            assert_eq!(hand.bruka(1.), Some(El::Vatten), "rygg {ryggen}, dröjsmål {droj}, tappat {tappat}");
+                            assert_eq!(hand.bruka(1.), Some(El::Vatten), "back {ryggen}, delay {droj}, dropped {tappat}");
                             anvant = true;
                             break;
                         }
@@ -674,7 +674,7 @@ mod test {
             if o.marktyp(j.kropp.pos) == Mark::Lava && j.kropp.lage == Lage::Mark { lava += 1; if lava > 60 { return Err(format!("i lavan vid {}", j.kropp.pos)); } }
             if vec2(j.kropp.pos.x, j.kropp.pos.z).distance(b) < nog { return Ok(i as f32 / 30.0); }
         }
-        Err(format!("fastnade vid {} på väg {a} -> {b}", j.kropp.pos))
+        Err(format!("stuck at {} on the way {a} -> {b}", j.kropp.pos))
     }
     #[test]
     fn man_kan_ga_overallt() {

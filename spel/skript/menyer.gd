@@ -337,7 +337,8 @@ func visa_huvud() -> void:
 		var links := HFlowContainer.new()
 		links.alignment = FlowContainer.ALIGNMENT_CENTER
 		links.add_child(_arrival_button())
-		if spel.get("survey") != null:
+		# A tool for builders. An exported game has neither this button nor the key.
+		if spel.get("survey") != null and OS.has_feature("editor"):
 			var terrain := _knapp(Text.t("survey"), func(): spel.survey.open())
 			terrain.name = "TerrainSurvey"
 			terrain.flat = true

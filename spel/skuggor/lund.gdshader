@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode cull_disabled, skip_vertex_transform;
+stencil_mode write, 1;   // leaves ask the outline to pass them by
 global uniform vec2 vind;
 global uniform float rorelse;
 #include "ljus.gdshaderinc"

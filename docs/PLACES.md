@@ -99,6 +99,10 @@ Use a row before placing anything new. A prop should belong to one of its three 
 | The Cinder Hooks | Two cranes on a crater rim | The rim broke between them. Each crane still points at the other. | A watch at both ends of a broken rim |
 | The Last Orchard | Rows of fruit trees for the western ships | Most were sawn down in year 7 before the Accord for shoring. Birch grows in the gaps. | A graft nursery |
 
+## The floating islands at home
+
+The 180 islands of the High Drift at home have their own book, kept as data because the map, the scenery and the talk all read the same row: [north](../karna/src/island_life/north.txt), [east](../karna/src/island_life/east.txt), [south](../karna/src/island_life/south.txt), [west](../karna/src/island_life/west.txt) and the [inner ring](../karna/src/island_life/inner.txt). Each row holds the island's name, its witness, their trade, what happened there in one line, and the scene that still shows it. The test `stories_match_the_chart_and_every_named_stop` in [island_life.rs](../karna/src/island_life.rs) fails when an island has no row, and `every_story_has_a_physical_trace_and_the_bridge_stays_clear` when the trace is not built.
+
 ## How a place shows a change of people or custom
 
 - Kitchens and watch houses in the outer towns stand in rooms that began as homes. Their counters fill a wall where beds stood.

@@ -51,7 +51,9 @@ func step(dt: float, active: bool, p: Vector3, wind: Vector2, reduced: bool) -> 
 	if reduced:
 		vane.rotation.x = signf(drive) * 1.1 if absf(drive) >= 0.1 else 0.0
 	else:
+		var before := floorf(rotor.rotation.z * SPARS / TAU)
 		rotor.rotation.z += drive * 0.64 * dt
+		if floorf(rotor.rotation.z * SPARS / TAU) != before and distance < 70.0 * 70.0: Ljud.spela("sail", rotor.global_position, 0.6)
 		vane.rotation.x = atan(3.0 * drive)
 
 func _unload() -> void:

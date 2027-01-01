@@ -62,17 +62,33 @@ pub(super) fn cover(b: &mut B, h: &Building, p: &Pigment, r: Roof, lod: u8) {
         Shed => vec3(-x, rise, q.z),
         Flat => unreachable!(),
     };
+    // An ordinary roof runs on past the wall and lifts a little at its edge. It follows
+    // the host's plane until then, so feet on the tiles still meet them.
+    let reach = if everyday(h) && r.centre.x == 0. && r.centre.z == 0. { 0.62 } else { 0. };
+    let eave = |q: Vec3| {
+        let run = match r.kind {
+            Hip if x > z => 0.75 * z,
+            Hip => 0.75 * x,
+            Shed => 2. * x,
+            _ => x.min(z),
+        };
+        let fall = if r.kind == Shed && q.x < 0. { 0. } else { rise / run * reach * 0.55 };
+        vec3(q.x + q.x.signum() * reach, -fall, q.z + q.z.signum() * reach)
+    };
     for i in 0..4 {
-        let a = corners[i];
-        let c = corners[(i + 1) % 4];
-        let (u, v) = (crest(a), crest(c));
-        let out = (c - a).cross(Y).normalize();
+        let (foot, heel) = (corners[i], corners[(i + 1) % 4]);
+        let out = (heel - foot).cross(Y).normalize();
+        let verge = if r.kind == Gable || r.kind == Shed { Z * reach } else { Vec3::ZERO };
+        let (mut a, mut c) = (eave(foot), eave(heel));
+        let (mut u, mut v) = (crest(foot) + verge * foot.z.signum(), crest(heel) + verge * heel.z.signum());
         let cheek = match r.kind {
             Gable if out.z != 0. => true,
             Shed if out.x != 1. => true,
             _ => false,
         };
         if cheek {
+            // The gable wall stays where the host put it.
+            (a, c, u, v) = (foot, heel, crest(foot), crest(heel));
             // The dark underside and the beam across the gable sit in front
             // of lighter plaster. The windward edge stays out over the wall.
             let inset = out * 0.30;
@@ -167,7 +183,7 @@ pub(super) fn cover(b: &mut B, h: &Building, p: &Pigment, r: Roof, lod: u8) {
             );
         }
         if !far {
-            let lip = if tent { 0.07 } else { 0.15 };
+            let lip = if tent { 0.07 } else if reach > 0. { 0.2 } else { 0.15 };
             b.f(if tent { p.dye } else { p.beam })
                 .fyr(a - Y * lip, c - Y * lip, c, a);
             if near {
@@ -177,21 +193,30 @@ pub(super) fn cover(b: &mut B, h: &Building, p: &Pigment, r: Roof, lod: u8) {
                         .mask(BRONS)
                         .ror(a + out * 0.038, c + out * 0.038, 0.087, 0.087, 5);
                     if (h.seed & 1 == 0) == (out.x > 0.) {
-                        let corner = a.lerp(c, 0.056);
-                        let foot = corner - r.centre * 0.962 - out * 0.247;
-                        let elbow = corner - out * 0.247 - Y * 0.52;
+                        let corner = a.lerp(c, 0.1);
+                        let wall = foot.lerp(heel, 0.056) - out * 0.247;
+                        let foot = wall - r.centre * 0.962;
+                        let elbow = wall - Y * 0.72;
                         b.ror(corner, elbow, 0.078, 0.072, 5)
                             .ror(elbow, foot, 0.072, 0.079, 5);
                     }
                 }
                 b.f(mix(p.beam, p.roof, 84)).fyr(
                     a - Y * lip,
-                    a - Y * lip - out * 0.42,
-                    c - Y * lip - out * 0.42,
+                    a - Y * (lip - 0.05) - out * (0.42 + reach),
+                    c - Y * (lip - 0.05) - out * (0.42 + reach),
                     c - Y * lip,
                 );
                 if tent {
                     b.f(p.roof).mask(VAV).fyr(a, u, v, c);
+                }
+                // The boarded underside of the verge, back to the gable wall.
+                if r.kind == Gable && reach > 0. {
+                    let back = (c - a).normalize() * (reach + 0.34);
+                    let d = Y * 0.05;
+                    b.f(mix(p.beam, p.roof, 60));
+                    b.fyr(a - d, u - d, u + back - d, a + back - d);
+                    b.fyr(v - back - d, v - d, c - d, c - back - d);
                 }
                 // Clamp the canvas or join the copper sheets at each hip.
                 for (e, t) in [(a, u), (c, v)] {
@@ -259,7 +284,8 @@ pub(super) fn cover(b: &mut B, h: &Building, p: &Pigment, r: Roof, lod: u8) {
             }
         }
         Gable | Hip | Shed if !far => {
-            let (a, c) = (crest(corners[0]), crest(corners[2]));
+            let verge = if r.kind == Gable { Z * reach } else { Vec3::ZERO };
+            let (a, c) = (crest(corners[0]) + verge, crest(corners[2]) - verge);
             let ridge = (c - a).normalize();
             let cap = if h.style == Style::Frost || h.style == Style::Timber {
                 p.beam
@@ -284,11 +310,44 @@ pub(super) fn cover(b: &mut B, h: &Building, p: &Pigment, r: Roof, lod: u8) {
     }
 }
 
+/// Houses and workplaces with land around them, as opposed to civic towers, tents
+/// and ruins. A terrace shares its side walls, so nothing may reach past them.
+pub(super) fn everyday(h: &Building) -> bool {
+    use Use::*;
+    matches!(h.kind, House | Shop | Inn | Hall | Forge | Barn | Stable)
+        && !matches!(h.front(), Front::Terrace | Front::Neon)
+}
+
 /// A flue rises from the survey position of the grate, biased towards
 /// the high side of the roof. Only the exposed course needs a cap.
+fn clearance(h: &Building) -> f32 {
+    if h.kind == Use::Forge { 0.92 } else { 0.46 }
+}
+
+/// Where the smoke of a burning hearth leaves the house, in the world.
+pub(crate) fn smoke(h: &Building) -> Option<Vec3> {
+    if h.front() != Front::Local || matches!(h.kind, Use::Ruin | Use::Monument) {
+        return None;
+    }
+    let mut fire = None;
+    parts(h, |part| {
+        if matches!(part.tag, Tag::Hearth | Tag::Forge) {
+            fire = Some(part.centre);
+        }
+    });
+    let fire = fire?;
+    let mut top = None;
+    roofs(h, |r| {
+        if r.centre.x == 0. && r.centre.z == 0. {
+            top = Some(r.centre.y + r.rise + clearance(h));
+        }
+    });
+    Some(h.world(fire.with_y(top?)))
+}
+
 pub(super) fn chimney(b: &mut B, h: &Building, p: &Pigment, r: Roof, at: Vec3, lod: u8) {
     let forge = h.kind == Use::Forge;
-    let rise = if forge { 0.92 } else { 0.46 };
+    let rise = clearance(h);
     let shaft = if forge { 0.59 } else { 0.30 };
     let top = r.centre.y + r.rise + rise;
     let foot = at.with_y(r.centre.y - 0.06);

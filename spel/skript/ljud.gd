@@ -10,6 +10,13 @@ var vind: AudioStreamPlayer
 var rain: AudioStreamPlayer
 # Stream, waterfall, hot spring and lava, in river_signs order.
 const RIVER_GAIN := [0.31, 0.54, 0.24, 0.42]
+# Room size, damping and echo for the open, a house, a cave and a hall. Under water only the low notes carry.
+const ROOMS := {"open": [0.1, 0.9, 0.0, 16000.0], "house": [0.28, 0.75, 0.13, 16000.0], "cave": [0.82, 0.35, 0.26, 9000.0], "hall": [0.95, 0.25, 0.30, 16000.0], "water": [0.55, 0.9, 0.22, 420.0]}
+var echo := AudioEffectReverb.new()
+var muffle := AudioEffectLowPassFilter.new()
+var room := "open"
+var crowd: AudioStreamPlayer3D
+var crowd_gain := 0.0
 var river_sources: Array[AudioStreamPlayer3D] = []
 var river_index := -1
 var river_target := Vector3.ZERO
@@ -30,6 +37,11 @@ func _ready() -> void:
 		AudioServer.add_bus()
 		AudioServer.set_bus_name(AudioServer.bus_count - 1, b)
 	AudioServer.add_bus_effect(0, AudioEffectHardLimiter.new())
+	var fx := AudioServer.get_bus_index(&"Ljud")
+	echo.dry = 1.0; echo.wet = 0.0
+	muffle.cutoff_hz = 16000.0
+	AudioServer.add_bus_effect(fx, echo)
+	AudioServer.add_bus_effect(fx, muffle)
 	for n in Ljudverk.namn(): ljud[n] = _vag(Ljudverk.ljud(n), false, false)
 	for i in 28:
 		var p := AudioStreamPlayer3D.new()
@@ -54,6 +66,10 @@ func _ready() -> void:
 		p.stream = _vag(Ljudverk.river(i + 1), false, true)
 		add_child(p)
 		river_sources.append(p)
+	crowd = AudioStreamPlayer3D.new()
+	crowd.bus = &"Ljud"; crowd.unit_size = 12.0; crowd.max_distance = 70.0; crowd.volume_db = -80.0
+	crowd.stream = _vag(Ljudverk.crowd(), false, true)
+	add_child(crowd)
 	Val.andrat.connect(_val); _val()
 	byt_musik(10)
 
@@ -86,6 +102,29 @@ func _mix_river(dt: float) -> void:
 		if goal == 0.0 and gain < 0.001: p.stop()
 		else: p.volume_db = linear_to_db(maxf(gain, 0.0001))
 
+## The talk of everybody awake near `at`, as loud as `people` of them.
+func murmur(at: Vector3, people: float) -> void:
+	if stoppar: return
+	crowd_gain = clampf((people - 1.5) * 0.035, 0.0, 0.4)
+	if crowd_gain > 0.0:
+		crowd.position = at if not crowd.playing else crowd.position.lerp(at, 0.05)
+		if not crowd.playing: crowd.play()
+
+func _acoustics(dt: float) -> void:
+	var goal: Array = ROOMS[room]
+	var k := 1.0 - exp(-dt * 6.0)
+	echo.room_size = lerpf(echo.room_size, goal[0], k)
+	echo.damping = lerpf(echo.damping, goal[1], k)
+	echo.wet = lerpf(echo.wet, goal[2], k)
+	muffle.cutoff_hz = lerpf(muffle.cutoff_hz, goal[3], k)
+	var fx := AudioServer.get_bus_index(&"Ljud")
+	# The open air needs neither effect, and pays for neither.
+	AudioServer.set_bus_effect_enabled(fx, 0, echo.wet > 0.005)
+	AudioServer.set_bus_effect_enabled(fx, 1, muffle.cutoff_hz < 15000.0)
+	if crowd.playing:
+		crowd.volume_db = linear_to_db(maxf(lerpf(db_to_linear(crowd.volume_db), crowd_gain, 1.0 - exp(-dt * 1.5)), 0.0001))
+		if crowd_gain == 0.0 and crowd.volume_db < -62.0: crowd.stop()
+
 # Release loops while the audio thread can still finish mixing.
 func stoppa() -> void:
 	stoppar = true
@@ -93,7 +132,7 @@ func stoppa() -> void:
 	for p in platta + musik + [vind, rain]:
 		p.stop()
 		p.stream = null
-	for p in rymd + river_sources:
+	for p in rymd + river_sources + [crowd]:
 		p.stop()
 		p.stream = null
 	await get_tree().create_timer(0.10, true, false, true).timeout
@@ -111,7 +150,7 @@ func _val() -> void:
 func spela(namn: String, pos = null, styrka := 1.0) -> void:
 	if stoppar or not ljud.has(namn): return
 	spelade[namn] = int(spelade.get(namn, 0)) + 1
-	var db := float(STYRKA.get(namn, -14.0 if namn.begins_with("step_") else -19.0 if namn.begins_with("worn_") else 0.0)) + linear_to_db(maxf(styrka, 0.05)) - 4.0
+	var db := float(STYRKA.get(namn, -14.0 if namn.begins_with("step_") else -19.0 if namn.begins_with("worn_") else -5.0 if namn.begins_with("call_") or namn.begins_with("mob_") else -11.0 if namn.begins_with("work_") else 0.0)) + linear_to_db(maxf(styrka, 0.05)) - 4.0
 	var p = null
 	if pos == null:
 		for q in platta: if not q.playing: p = q; break
@@ -141,6 +180,7 @@ func stamning(d: Dictionary) -> void:
 	elif d.himmel: n = 5
 	elif d.region >= 0: n = d.region
 	byt_musik(n)
+	room = "water" if d.submerged > 0.05 else "hall" if d.mall >= 0 else "cave" if d.under else "house" if d.roof else "open"
 	var fart: float = d.fart
 	var luft: bool = d.lage in [1, 2]
 	var mal := clampf(0.05 + absf(d.andning) * 0.05 + (0.1 if d.himmel else 0.0) + (clampf(fart / 26.0, 0.0, 0.6) if luft else 0.0) - (0.05 if d.mall >= 0 else 0.0), 0.005, 0.75)
@@ -169,6 +209,7 @@ func byt_musik(n: int) -> void:
 	tw.tween_property(musik[1], "volume_db", -60.0, snabb * 1.3)
 func _process(dt: float) -> void:
 	_mix_river(dt)
+	_acoustics(dt)
 	for n: int in gors.keys():
 		var d := verk.musik(n)
 		if d.is_empty(): continue

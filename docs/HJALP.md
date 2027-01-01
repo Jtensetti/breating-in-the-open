@@ -2,24 +2,6 @@
 
 Enter a name of 2–16 characters. Use letters, digits, hyphens and single spaces. At least one character must be a letter. Choose **Appearance** to try a different scarf or pick a starting point for a new traveller. The colour belongs to the name on this computer. Choose **Play on this computer** to create a traveller or continue in your local world with the same name.
 
-## Fly over the terrain
-
-On the title screen, choose **Terrain** or press **F8**. This opens a free camera without connecting to a server or loading a traveller. The same terrain appears in plain grey with fixed light. Buildings, plants, people and water surfaces are hidden. The dry view lets you trace the bed beneath a lake.
-
-* **B** opens the settlement survey. **Left / Right** change places and **1 / 2 / 3** change layers. **G** takes you to the street or back to the skyline. Walk with **WASD** and look with the mouse. Use **Up / Down** to visit different buildings. **Space** takes you inside and cycles through the floors. Use **V** to hide trees, **H** to hide the caption or **B** to return to the terrain. **Esc** closes the survey.
-* In the settlement survey press **J** to step through nine street and rooftop views. Start at Lantern Cut after dark, visit the Cloth Steps, then look up at the Copper Exchange. **N** changes the local preview lighting. At the exchange, **Space** enters the lobby and twelve more presses reach the thirteenth floor. Press **G** to fly out over the market.
-* **C** switches between grey relief and the colours of the nearby ground. Compare the two rows of buoys at Candlewick or look for the double wheel marks at Ovenbird. The colour setting follows you between layers until you close the survey.
-* **Tab** switches between the home chart and the outer world. Pick one of twenty outer locations with **Left / Right**. Switch layers to look up or down at the same location.
-* **V** shows the vegetation and water at an outer location. At Larkwood, switch between the valley, Sky Larch and the roots below. Use **R** to follow the flow with the canopy in view. **Home** clears both overlays. The living world shows vegetation automatically.
-* At an outer landmark press **G** for eye level. Use **WASD** and the mouse, hold **Shift** to move faster. Go over the ridge or follow its lower end, then turn around to find the return landmark. **Home** resets the view. Press **G** again to fly. This camera follows the ground without simulating stamina or climbing.
-* **M** opens a relief of the 800 × 800 km world. Choose a dot to see all three layers there, or click anywhere to move the survey camera. A patch of open sky can be empty. Press **M** again to close the relief without moving.
-* **1** opens The Reach, **2** The High Drift and **3** The Underfold.
-* **Left / Right** cycle through places. On The Reach, start with **Left** to look along Split Shade beneath the rock. **Home** returns to the current viewpoint.
-* Look with the mouse. Fly with **WASD**, use **Q / E** to descend or rise and hold **Shift** to cross a valley quickly. **Ctrl** adds a second speed boost.
-* **H** hides or shows the controls. **Esc** returns to the title. Choose **Play on this computer** for walking, climbing and landing with normal collisions.
-
-During play, the **World** tab shows the same extent and lets you set a compass bearing. **Leth** marks the way home. Zoom in on the regional charts for roads and individual settlements. The normal map keeps your traveller in place.
-
 ## Finding the long roads
 
 A bolt with no handle opens from the other side. Once the four Breath Pillars wake, enter through Old Survey. At a lower station, dismount and press **E** to draw the bolt and climb out. The next traveller can use that way down for the rest of the cycle. You can always leave from below, even when the shutters close. The practice lift at Old Kettle still serves its enclosed flour store.

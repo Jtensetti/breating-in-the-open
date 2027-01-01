@@ -41,6 +41,29 @@ pub(super) fn append(o: &mut Himmelo, i: usize, far: bool) {
         b.f(0xd19c52).ror(tip - side * 0.06, tip + side * 0.06, 0.13, 0.13, 8);
         b.f(0xb9a47c).ror(hook, tip, 0.018, 0.018, 3);
         b.f(0xa98452).ror(hook - Vec3::Y * 0.45, hook, 0.2, 0.27, 7);
+        b.f(0x7a5138).ror(hook - out * 0.1 - Vec3::Y * 0.1, hook + out * 0.08 + Vec3::Y * 0.3, 0.06, 0.06, 5);
+        // The store that feeds it: split wood under boards, and the sledge
+        // that drags it round from the quay. Both follow the turf.
+        let turf = |inland: f32, across: f32, up: f32| {
+            let q = d * (strandradie(i, d) - inland) + vec2(side.x, side.z) * across;
+            vec3(q.x, o_relief(i, q) + up, q.y)
+        };
+        for row in 0..4 {
+            for n in 0..5 - row % 2 {
+                let (inland, up) = (2.2 + 0.24 * (n as f32 + 0.5 * (row % 2) as f32), 0.12 + 0.2 * row as f32);
+                b.f([0x8a5f41, 0x7a5138, 0x9a6b48][(n + row) % 3]).ror(turf(inland, 2.1, up), turf(inland, 3., up), 0.115, 0.115, 5);
+            }
+        }
+        for across in [2.05, 3.05] {
+            b.f(0x573b33).ror(turf(1.95, across, -0.1), turf(1.95, across, 1.3), 0.05, 0.05, 4).ror(turf(3.4, across, -0.1), turf(3.4, across, 1.05), 0.05, 0.05, 4);
+        }
+        b.f(0x6a4a3a).duk(turf(1.75, 1.85, 1.32), turf(1.75, 3.25, 1.32), turf(3.6, 3.25, 1.02), turf(3.6, 1.85, 1.02));
+        for across in [0.35, 0.95] {
+            b.f(0x65443a).ror(turf(2.6, across, 0.08), turf(4., across, 0.08), 0.04, 0.04, 4).ror(turf(4., across, 0.08), turf(4.25, across, 0.3), 0.04, 0.03, 4);
+        }
+        for (k, across) in [0.45, 0.65, 0.85].into_iter().enumerate() {
+            b.f([0x7a5138, 0x8a5f41, 0x6a4430][k]).ror(turf(2.75, across, 0.23), turf(3.75, across, 0.23), 0.1, 0.1, 5);
+        }
     }
     let base = o.p.len() as i32;
     o.p.extend(b.nat.p);

@@ -300,21 +300,21 @@ mod test {
         for (namn, m, person) in [("spelare", KOTT, true), ("folk", KOTT, false), ("djur", KOTT, false), ("fiende", KOTT, false), ("rustad", RUSTAD, false)] {
             let mut s = t();
             assert_eq!(paverka(&m, &mut s, El::Eld, person).vad, Handelse::Brand, "{namn}");
-            assert_eq!(paverka(&m, &mut s, El::Vatten, person).vad, Handelse::Anga, "{namn}: vatten på eld ger ånga");
+            assert_eq!(paverka(&m, &mut s, El::Vatten, person).vad, Handelse::Anga, "{namn}: water on fire gives steam");
             assert_eq!(s.brand, 0.0);
-            assert_eq!(paverka(&m, &mut s, El::Kold, person).vad, Handelse::Fryst, "{namn}: köld på blött fryser");
+            assert_eq!(paverka(&m, &mut s, El::Kold, person).vad, Handelse::Fryst, "{namn}: cold on wet freezes");
             assert!(s.frusen <= if person { 0.5 } else { 4.5 });
             let u = slag(&m, &mut s, 10.0, 2.0);
-            assert_eq!((u.skada, u.vad), (25.0, Handelse::Kross), "{namn}: krossas 2,5 gånger");
+            assert_eq!((u.skada, u.vad), (25.0, Handelse::Kross), "{namn}: shatters for 2.5 times");
             let mut s = t();
             paverka(&m, &mut s, El::Vatten, person);
             let u = paverka(&m, &mut s, El::Blixt, person);
-            assert_eq!(u.vad, Handelse::Kedja, "{namn}: blixt på blött kedjar");
+            assert_eq!(u.vad, Handelse::Kedja, "{namn}: lightning on wet chains");
             assert!(u.skada > paverka(&KOTT, &mut t(), El::Blixt, person).skada);
             let mut s = t();
             assert_eq!(paverka(&m, &mut s, El::Luft, person).vad, Handelse::Knuff);
             paverka(&m, &mut s, El::Eld, person);
-            assert_eq!(paverka(&m, &mut s, El::Luft, person).vad, Handelse::Flakt, "{namn}: luft fläktar eld");
+            assert_eq!(paverka(&m, &mut s, El::Luft, person).vad, Handelse::Flakt, "{namn}: air fans fire");
         }
     }
     #[test]
@@ -336,19 +336,19 @@ mod test {
     /// Every barrier can be solved in at least two ways.
     #[test]
     fn varje_sparr_har_minst_tva_losningar() {
-        for (namn, m) in [("is", IS), ("glöd", GLODKNUT), ("slagg", SLAGG), ("gnist", GNISTKNUT)] {
+        for (namn, m) in [("is", IS), ("embers", GLODKNUT), ("slagg", SLAGG), ("gnist", GNISTKNUT)] {
             let mut n = 0;
             for el in El::ALLA { let mut s = t(); if paverka(&m, &mut s, el, false).bruten { n += 1; } else if slag(&m, &mut s, 10.0, 1.0).bruten { n += 1; } }
             if slag(&m, &mut t(), 10.0, 10.0).bruten { n += 1; }
-            assert!(n >= 2, "{namn} har {n}");
+            assert!(n >= 2, "{namn} has {n}");
         }
     }
     #[test]
     fn marken_foljer_kemin() {
         assert_eq!(paverka_mark(Mark::Gras, None, El::Eld), Some(Some((Falt::Eld, 6.0))));
-        assert_eq!(paverka_mark(Mark::Gras, Some(Falt::Blott), El::Eld), Some(Some((Falt::Anga, 7.0))), "blött gräs brinner inte");
+        assert_eq!(paverka_mark(Mark::Gras, Some(Falt::Blott), El::Eld), Some(Some((Falt::Anga, 7.0))), "wet grass does not burn");
         assert!(matches!(paverka_mark(Mark::Gras, Some(Falt::Eld), El::Vatten), Some(Some((Falt::Anga, _)))));
-        assert!(matches!(paverka_mark(Mark::Vatten, None, El::Kold), Some(Some((Falt::Is, _)))), "sjöar fryser till is");
+        assert!(matches!(paverka_mark(Mark::Vatten, None, El::Kold), Some(Some((Falt::Is, _)))), "lakes freeze to ice");
         assert!(matches!(paverka_mark(Mark::Gras, Some(Falt::Blott), El::Kold), Some(Some((Falt::Is, _)))));
         assert_eq!(paverka_mark(Mark::Sten, None, El::Eld), None);
         assert_eq!(paverka_mark(Mark::Vatten, Some(Falt::Is), El::Eld), Some(None));
@@ -379,6 +379,23 @@ mod test {
         assert!(Vatten.conducts(None, 0.));
         assert!(!Vatten.conducts(Some(Falt::Is), 1.));
         assert!(!Lava.conducts(None, 1.));
+    }
+
+    #[test]
+    fn every_bed_has_values_of_its_own_and_a_boot_and_steam_feel_them() {
+        use Mark::*;
+        let beds = [Gras, Ljung, Sno, Aska, Sand, Sten, Vatten, Lava, Tra, Moss, Lera, Jord, Grus, Torv, Mineral];
+        for (i, a) in beds.iter().enumerate() {
+            let p = a.physics();
+            assert!(p.density > 0. && (0. ..=1.).contains(&p.drain) && p.conductivity > 0., "{a:?}");
+            for b in &beds[i + 1..] {
+                // Heather grows on the same turf as grass.
+                assert!(p != b.physics() || (*a, *b) == (Gras, Ljung), "{a:?} and {b:?}");
+            }
+        }
+        assert!([Torv, Lera, Sand, Grus].windows(2).all(|w| w[0].sink() > w[1].sink()));
+        assert!([Sten, Tra, Mineral, Gras].iter().all(|m| m.sink() == 0.));
+        assert!(Mineral.steam() < Jord.steam() && Jord.steam() < Torv.steam());
     }
 
     #[test]

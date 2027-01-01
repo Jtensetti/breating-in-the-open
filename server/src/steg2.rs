@@ -106,7 +106,7 @@ fn valvet_ar_slutet_tills_gapet_oppnar() {
             o.hinder(p, 1., &mut h);
             for j in 0..=17 {
                 let y = (o.mark(p) + j as f32).min(-590.);
-                assert!(h.iter().any(|m| !m.klattra && m.avst(p.x, p.z).0 < 0. && y >= m.y0 && y <= m.y1), "skarv {i} vid {p:?}, {y}");
+                assert!(h.iter().any(|m| !m.klattra && m.avst(p.x, p.z).0 < 0. && y >= m.y0 && y <= m.y1), "seam {i} at {p:?}, {y}");
             }
         });
     }

@@ -315,6 +315,10 @@ impl Varldsvy {
     #[func] fn picnic_spots(&self) -> VarArray {
         [117, 133].into_iter().map(|i| v3(karna::uppdrag::oplats(i)).to_variant()).collect()
     }
+    /// Chimney tops in the towns around a point. w is 1 above a smith's forge.
+    #[func] fn town_smoke(&self, p: Vector3) -> PackedVector4Array {
+        streets::smoke(vec3(p.x, p.y, p.z), 130.).into_iter().map(|(q, forge)| Vector4::new(q.x, q.y, q.z, f32::from(forge))).collect()
+    }
     #[func] fn village_flows(&self, i: i32) -> VarArray { streets::village::flows(i.max(0) as usize) }
     #[func] fn worksites(&self) -> VarArray {
         karna::uppdrag::worksites().iter().map(|row| {
@@ -343,6 +347,13 @@ impl Varldsvy {
         let n = (a.distance(b) / 0.35).ceil().max(1.0) as i32;
         for i in 1..=n { let t = i as f32 / n as f32; let p = a.lerp(b, t); let hinder = { o.hinder(p, 0.25, &mut h); h.iter().any(|h| p.y > h.y0 && p.y < h.y1 && (h.r > 0.26 || h.hx > 0.0)) }; if p.y < o.mark(p) + 0.25 || hinder { return ((i as f32 - 1.5) / n as f32).max(0.08); } }
         1.0
+    }
+    /// Metres of water over a point, or 0 in the open. The camera dips under a swimmer.
+    #[func] fn submerged(&self, p: Vector3) -> f32 {
+        let Some(s) = self.s.as_ref().filter(|s| s.har) else { return 0. };
+        let (bo, f) = (|id: u32| s.borta.contains(&id), |_: i32, _: i32| None);
+        let o = s.omgivning(&[], &f, &bo);
+        (o.vatten(g3(p)) - p.y).max(0.)
     }
     #[func] fn foundry_spill(&self) -> PackedVector2Array {
         PackedVector2Array::from(&foundry::SPILL.map(|p| Vector2::new(p.x,p.y))[..])
@@ -627,6 +638,7 @@ impl Varldsvy {
         let limit = limit.max(0) as usize;
         let mut rows = vec![];
         self.neighbours.step(&world, t, g3(eye), me, dt, limit, reach, &mut rows);
+        for (name, at, loud) in std::mem::take(&mut self.neighbours.sounds) { self.sound(name, at, loud); }
         rows.extend(self.streets_folk.step(&world, t, hour, g3(eye), me, dt, limit - rows.len() / residents::ROW, reach));
         residents::foot(&rows, g3(eye), |x, z| drawn_floor(&world, g3(eye), x, z)).into_iter().collect()
     }
@@ -762,7 +774,8 @@ impl Varldsvy {
             _ => {}
         }
     }
-    fn ljud(&mut self, namn: &str, p: Vec3) { self.hand(vdict! { "typ" => "ljud", "namn" => namn, "pos" => v3(p) }); }
+    fn ljud(&mut self, namn: &str, p: Vec3) { self.sound(namn, p, 1.); }
+    fn sound(&mut self, namn: &str, p: Vec3, loud: f32) { self.hand(vdict! { "typ" => "ljud", "namn" => namn, "pos" => v3(p), "loud" => loud }); }
     fn vem(&self, s: &Session, alias: u32) -> Option<(u64, Vec3, f32)> { if alias == 0 { return Some((s.id, self.min_pos(), 1.7)); } s.andra.iter().find(|g| g.1.r.alias == alias).map(|(i, g)| (*i, self.visade.get(i).map_or(g.r.pos, |v| v.pos), g.ser.sort.def().h)) }
     fn hande(&mut self, s: &Session, h: Hande) {
         match h {
@@ -1227,6 +1240,7 @@ impl Varldsvy {
         let world = self.varld.clone();
         self.herds.step(&world, t, eye, me, dt, self.kvalitet, self.reduced_motion, &mut shown);
         for w in shown { self.grupp(w.key).lagg(w.pos, w.yaw, w.size, w.tint, w.pose); }
+        for (name, at, loud) in std::mem::take(&mut self.herds.calls) { self.sound(name, at, loud); }
     }
     fn figurer(&mut self, s: &Session, dt: f32, eye: Vec3) {
         if matches!(s.rum, Rum::Varld) { let p = self.min_pos(); self.wildlife(s.tid(), p, Some(p), dt); }
@@ -1287,7 +1301,7 @@ impl Varldsvy {
                     if let Some(b) = leader && !orrek && !boss_kna && g.r.hp > 0. {
                         if v.sista_attack != Some(a) { calls.push((ljud::LEADERS[b], g.r.pos + Vec3::Y * so.def().h * 0.7)); }
                         hand = (12 + b * 3 + a) as f32; v.slag = 1.;
-                    }
+                    } else if let Some(name) = ljud::life::mob(so) && v.sista_attack != Some(a) && g.r.hp > 0. { calls.push((name, g.r.pos + Vec3::Y * so.def().h * 0.7)); }
                     if g.ser.fientlig || matches!(so.def().lag, Lag::Vild) {
                         if so.boss() {
                             if !orrek && !boss_kna && g.r.hp > 0. { raid_attack = Some(at.form); }
@@ -1300,7 +1314,13 @@ impl Varldsvy {
             } else if let (Some(b), Some(a), true) = (leader, v.sista_attack, v.slag > 0. && g.r.hp > 0. && !orrek && !boss_kna) {
                 // Half a second to draw the weapon arm back after the blow.
                 v.slag -= dt * 2.; hand = (12 + b * 3 + a) as f32; body = 1. - 0.2 * v.slag.max(0.);
-            } else { v.sista_attack = None; }
+            } else {
+                v.sista_attack = None;
+                // At peace they are heard now and then, each at its own time.
+                if let Some(name) = ljud::life::mob(so) && g.r.hp > 0. && g.ser.rider.is_none() && v.pos.distance(mitt) < 60. && ljud::life::beat(s.tid(), dt, id as f32 % 97. * 0.41, 19. + (id % 7) as f32 * 2., false) {
+                    calls.push((name, g.r.pos + Vec3::Y * so.def().h * 0.7));
+                }
+            }
             if g.r.flaggor & bitar::PARERAR != 0 { hand = 5.0; } else if g.r.flaggor & bitar::ATER != 0 { hand = 6.0; } else if v.arbete > 0.0 { hand = if v.bruk { 8.0 } else { 7.0 }; prog = 1.0 - v.arbete / verktyg::TID; }
             let verktyg = if matches!(hand as i32, 7 | 8) { v.redskap } else { g.r.verktyg() };
             // Amounts are kept private. Show the content to others only when it fills the tool.

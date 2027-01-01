@@ -60,7 +60,7 @@ impl Axel {
 impl TryFrom<(i64, u32)> for Axel {
     type Error = &'static str;
     fn try_from((omrade, mm): (i64, u32)) -> Result<Self, Self::Error> {
-        Self::ny(omrade, mm).ok_or("lokal position utanför området")
+        Self::ny(omrade, mm).ok_or("local position outside the area")
     }
 }
 impl From<Axel> for (i64, u32) {
@@ -251,7 +251,7 @@ impl<const MM: u32> TryFrom<RaRuta> for Ruta<MM> {
     type Error = &'static str;
     fn try_from((rum, lager, x, z): RaRuta) -> Result<Self, Self::Error> {
         if u32::from(x.1.max(z.1)) >= Self::ANTAL {
-            return Err("rutans index utanför området");
+            return Err("tile index outside the area");
         }
         Ok(Self { rum, lager, x, z })
     }

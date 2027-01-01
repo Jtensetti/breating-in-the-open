@@ -49,12 +49,12 @@ pub enum Hjarna {
     Medspelare,
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
-pub enum Form { Kon { r: f32, halv: f32 }, Cirkel { r: f32 }, /** Ring längs marken: hoppa över. */ Ring { r: f32 }, Skott { fart: f32 }, Strale { r: f32 } }
+pub enum Form { Kon { r: f32, halv: f32 }, Cirkel { r: f32 }, /** A ring along the ground: jump over it. */ Ring { r: f32 }, Skott { fart: f32 }, Strale { r: f32 } }
 /// An attack always gives warning for `sikta` seconds before it lands.
 #[derive(Clone, Copy, Debug)]
 pub struct Attack { pub form: Form, pub skada: f32, pub el: Option<El>, pub sikta: f32, pub vila: f32, pub rack: f32, pub knuff: f32 }
 #[derive(Clone, Copy, Debug)]
-pub struct Rid { pub tam: bool, /** Personer som måste hjälpas åt att tämja. */ pub hjalp: u8, pub ga: f32, pub spring: f32, pub hopp: f32, pub simmar: bool, pub glider: bool, pub ramm: f32, pub sits: f32, pub platser: u8, pub ork: f32 }
+pub struct Rid { pub tam: bool, /** How many people it takes to tame it. */ pub hjalp: u8, pub ga: f32, pub spring: f32, pub hopp: f32, pub simmar: bool, pub glider: bool, pub ramm: f32, pub sits: f32, pub platser: u8, pub ork: f32 }
 impl Rid {
     /// Until the animal trusts the rider, leave room for a measured stop.
     pub fn first_trot(self) -> f32 { self.ga.min(14. / 3.6) }

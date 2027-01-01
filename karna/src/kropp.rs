@@ -681,7 +681,7 @@ mod test {
         let mut k = Kropp { pos: vec3(60.0, 330.0, 420.0), ork: f.maxork, ..Default::default() };
         let mut varst: f32 = 0.0;
         for i in 0..30 * 200 { let ind = Indata { dir: glam::vec2(0.0, 1.0), knappar: if i > 10 { knapp::HOPP } else { 0 }, ..Default::default() }; steg(&mut k, &f, &ind, &Omgivning { varld: &v, rum: &Rum::Varld, tid: i as f64 / 30.0, extra: &[], falt: &|_, _| None, borta: &|_| false }, false, crate::DT); varst = varst.max(k.duns); if k.lage == Lage::Mark { break; } }
-        assert_eq!(k.lage, Lage::Mark, "kom aldrig ner: {k:?}");
+        assert_eq!(k.lage, Lage::Mark, "never came down: {k:?}");
         assert!(varst < 17.0, "landade i {varst} m/s");
     }
     fn spring(k: &mut Kropp, f: &Fysik, ind: Indata, rum: &Rum, v: &Varld, sek: f32, t0: f64) {
@@ -696,7 +696,7 @@ mod test {
         let o = Omgivning { varld: &v, rum: &Rum::Varld, tid: 0.0, extra: &[], falt: &f, borta: &b };
         let mut k = Kropp { pos: vec3(3.0, 13.5, 2.0), ..Default::default() };
         for _ in 0..600 { steg(&mut k, &MANNISKA, &Indata::default(), &o, false, crate::DT); if k.pos.y < -45.0 { return; } }
-        panic!("fastnade på {:?} {:?}", k.pos, k.lage);
+        panic!("stuck at {:?} {:?}", k.pos, k.lage);
     }
     #[test]
     fn gar_springer_och_hoppar() {
@@ -718,7 +718,7 @@ mod test {
         k.ork = 200.0;
         let mark = k.pos.y;
         spring(&mut k, &f, Indata { dir: vec2(1.0, 0.0), ..Default::default() }, &Rum::Varld, &v, 4.8, 0.0);
-        assert!(k.pos.y > mark + 10.0, "kom {} upp", k.pos.y - mark);
+        assert!(k.pos.y > mark + 10.0, "got {} up", k.pos.y - mark);
         let mut k = vid(&v, p + vec2(-3.0, 0.0));
         k.ork = 12.0;
         spring(&mut k, &MANNISKA, Indata { dir: vec2(1.0, 0.0), ..Default::default() }, &Rum::Varld, &v, 2.6, 0.0);
@@ -759,7 +759,7 @@ mod test {
         spring(&mut k, &MANNISKA, Indata::default(), &Rum::Varld, &v, 20.0, 100.0);
         let q = vandrare(120.0)[0].1;
         assert!((q - p).length() > 15.0);
-        assert!(k.pos.distance(q) < 2.5, "{} från", k.pos.distance(q));
+        assert!(k.pos.distance(q) < 2.5, "{} from", k.pos.distance(q));
     }
     /// Ice floes carry you on the lake, and fire in the grass gives lift to a glider.
     #[test]
@@ -771,7 +771,7 @@ mod test {
         let mut k = sjo; kor(&mut k, Indata::default(), &|_, _| None, 2.0); assert_eq!(k.lage, Lage::Sim);
         let y = v.hojd(330.0, 330.0, false); let luft = Kropp { pos: vec3(330.0, y + 8.0, 330.0), ork: 100.0, lage: Lage::Luft, ..Default::default() }; let ind = Indata { knappar: knapp::HOPP, ..Default::default() };
         let mut utan = luft; kor(&mut utan, ind, &|_, _| None, 1.5); let mut med = luft; kor(&mut med, ind, &|_, _| Some(Falt::Eld), 1.5);
-        assert!(med.pos.y > luft.pos.y && med.pos.y > utan.pos.y + 3.0, "med eld {}, utan {}", med.pos.y - y, utan.pos.y - y);
+        assert!(med.pos.y > luft.pos.y && med.pos.y > utan.pos.y + 3.0, "with fire {}, without {}", med.pos.y - y, utan.pos.y - y);
     }
 }
 
@@ -872,10 +872,10 @@ mod himlaoar {
         for _ in 0..330 {
             let start = k.pos;
             steg(&mut k, &MANNISKA, &ind, &o, false, crate::DT);
-            assert!(start.distance(k.pos) < 0.5, "språng genom klippan {k:?}");
+            assert!(start.distance(k.pos) < 0.5, "a leap through the cliff {k:?}");
             if k.lage == Lage::Mark && (k.pos.y-y).abs() < 0.01 { return; }
         }
-        panic!("fastnade på väg upp {k:?}");
+        panic!("stuck on the way up {k:?}");
     }
 
     #[test]

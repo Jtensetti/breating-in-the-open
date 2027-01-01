@@ -640,7 +640,9 @@ impl District {
                 Some(Some((_, last))) => {
                     let (foot, head) = stair(b);
                     let y = Vec3::Y * (last.min(level) as f32 * STOREY);
-                    let mut flight = [foot.with_x(0.), foot, head, head.with_x(0.)];
+                    // Level on the landings. Only the run between them climbs.
+                    let edge = |p: Vec3| p.with_z(p.z.signum() * RUN * 0.5);
+                    let mut flight = [foot.with_x(0.), foot, edge(foot), edge(head), head, head.with_x(0.)];
                     if level < last {
                         flight.reverse();
                     }

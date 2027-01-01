@@ -111,11 +111,11 @@ mod test {
     fn inget_skapas_dubbelt_eller_ur_intet() {
         let mut b = Bok::oppna(":memory:").unwrap();
         assert!(b.flytta(1, "fynd", &[(0, Sak::Tra, -5), (7, Sak::Tra, 5)]));
-        assert!(!b.flytta(1, "fynd", &[(0, Sak::Tra, -5), (7, Sak::Tra, 5)]), "samma händelse två gånger");
-        assert!(!b.flytta(2, "", &[(7, Sak::Tra, 5)]), "går inte jämnt ut");
-        assert!(!b.flytta(3, "", &[(7, Sak::Tra, -6), (8, Sak::Tra, 6)]), "har inte råd");
-        assert!(!b.flytta(4, "", &[(7, Sak(999), -1), (8, Sak(999), 1)]), "okänd sak");
-        assert!(!b.flytta(5, "", &[(7, Sak::Tra, -4), (7, Sak::Tra, -4), (8, Sak::Tra, 8)]), "samma sak två gånger");
+        assert!(!b.flytta(1, "fynd", &[(0, Sak::Tra, -5), (7, Sak::Tra, 5)]), "the same event twice");
+        assert!(!b.flytta(2, "", &[(7, Sak::Tra, 5)]), "does not balance");
+        assert!(!b.flytta(3, "", &[(7, Sak::Tra, -6), (8, Sak::Tra, 6)]), "cannot afford it");
+        assert!(!b.flytta(4, "", &[(7, Sak(999), -1), (8, Sak(999), 1)]), "unknown ware");
+        assert!(!b.flytta(5, "", &[(7, Sak::Tra, -4), (7, Sak::Tra, -4), (8, Sak::Tra, 8)]), "the same ware twice");
         assert!(b.flytta(6, "byte", &[(7, Sak::Tra, -2), (8, Sak::Tra, 2)]));
         assert_eq!((b.har(7, Sak::Tra), b.har(8, Sak::Tra), b.har(0, Sak::Tra)), (3, 2, -5));
         b.klar();

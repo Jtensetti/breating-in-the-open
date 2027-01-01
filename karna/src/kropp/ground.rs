@@ -187,7 +187,9 @@ pub fn lava_cell(world: &crate::varld::Varld, p: Vec3) -> bool {
 
 fn ground_ice(p:Vec3)->bool {
     if sky_field(p) {return expanse::sky::glacier(p)}
-    !ar_under(p.y) && expanse::reach::waters::sample(vec2(p.x,p.z)).is_some_and(|s|s.glacier)
+    let q = vec2(p.x, p.z);
+    if q.abs().max_element() <= LOCAL_HALF {return !ar_under(p.y) && crate::varld::floe(q)}
+    !ar_under(p.y) && expanse::reach::waters::sample(q).is_some_and(|s|s.glacier)
 }
 
 /// Rate of convergence on a new velocity (1/s), drag on a shield (1/s),

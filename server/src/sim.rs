@@ -90,10 +90,10 @@ pub struct Sp {
 pub struct Varelse {
     pub id: u64, pub sort: Sort, pub rum: u32, pub k: Kropp, pub yaw: f32, pub hp: f32, pub maxhp: f32, pub st: Tillstand, pub stat: Arc<Stat>, pub ind: Indata,
     pub attack: Option<(u8, f32)>, pub vila: f32, pub mal: u64, pub hem: Vec3, pub sparr: Option<u8>, pub sparr_st: Tillstand, pub oppen: f32, pub skala: f32,
-    pub bidrag: Vec<(u64, f32)>, pub agare: u64, pub liv: f32, pub vakt: f32, pub sista: Vec3, pub strid: f32, pub knutar: u8, pub avd: u8, pub vag: Vec<Vec2>, pub till: u8, pub sp: Option<Box<Sp>>, pub nr: u16, /** När senaste kedjeblixten träffade. */ pub kedjad: f64,
+    pub bidrag: Vec<(u64, f32)>, pub agare: u64, pub liv: f32, pub vakt: f32, pub sista: Vec3, pub strid: f32, pub knutar: u8, pub avd: u8, pub vag: Vec<Vec2>, pub till: u8, pub sp: Option<Box<Sp>>, pub nr: u16, /** When the latest chain lightning struck. */ pub kedjad: f64,
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
-pub struct Effekt { pub mal: u64, pub av: u64, pub part: Option<Part>, pub sort: Sort, pub skada: f32, pub tyngd: f32, pub el: Option<El>, pub knuff: Vec3, pub kraft: f32, pub knut: bool, pub hopp: u8, /** Lyft en fallen vän. */ pub lyft: bool }
+pub struct Effekt { pub mal: u64, pub av: u64, pub part: Option<Part>, pub sort: Sort, pub skada: f32, pub tyngd: f32, pub el: Option<El>, pub knuff: Vec3, pub kraft: f32, pub knut: bool, pub hopp: u8, /** Lifted a fallen friend. */ pub lyft: bool }
 impl Effekt { fn ny(mal: u64, av: &Varelse) -> Self { Effekt { mal, av: av.id, part: av.stat.part, sort: av.sort, skada: 0.0, tyngd: 1.0, el: None, knuff: Vec3::ZERO, kraft: 1.0, knut: false, hopp: 0, lyft: false } } }
 
 pub struct Puff { pub nr: u32, pub rum: u32, pub pos: Vec3, pub vel: Vec3, pub kvar: f32, pub el: Option<El>, pub av: u64, pub part: Option<Part>, pub sort: Sort, pub skada: f32, pub kraft: f32, pub lakning: f32, pub fien: bool }
@@ -1825,18 +1825,18 @@ mod test {
             // Fire lights, and what burns takes damage
             let mut e = ny(); s.traffa(&mut e, &f(Some(El::Eld), 0.0)); assert_eq!(e.st.brand > 0.0, brinner, "{n}: eld");
             // Air fans the fire
-            if brinner { let b = e.st.brand; s.traffa(&mut e, &f(Some(El::Luft), 0.0)); assert!(e.st.brand > b, "{n}: luft fläktar eld"); }
+            if brinner { let b = e.st.brand; s.traffa(&mut e, &f(Some(El::Luft), 0.0)); assert!(e.st.brand > b, "{n}: air fans fire"); }
             // Water puts it out
-            if brinner { s.traffa(&mut e, &f(Some(El::Vatten), 0.0)); assert_eq!(e.st.brand, 0.0, "{n}: vatten släcker"); }
+            if brinner { s.traffa(&mut e, &f(Some(El::Vatten), 0.0)); assert_eq!(e.st.brand, 0.0, "{n}: water quenches"); }
             // Cold puts it out too
-            let mut e = ny(); s.traffa(&mut e, &f(Some(El::Eld), 0.0)); s.traffa(&mut e, &f(Some(El::Kold), 0.0)); assert_eq!(e.st.brand, 0.0, "{n}: köld släcker");
+            let mut e = ny(); s.traffa(&mut e, &f(Some(El::Eld), 0.0)); s.traffa(&mut e, &f(Some(El::Kold), 0.0)); assert_eq!(e.st.brand, 0.0, "{n}: cold quenches");
             // Water makes things wet, and fire dries instead of lighting
-            let mut e = ny(); s.traffa(&mut e, &f(Some(El::Vatten), 0.0)); assert!(e.st.blot > 0.0, "{n}: blöt"); s.traffa(&mut e, &f(Some(El::Eld), 0.0)); assert!(e.st.blot == 0.0 && e.st.brand == 0.0, "{n}: eld på blött ger ånga");
+            let mut e = ny(); s.traffa(&mut e, &f(Some(El::Vatten), 0.0)); assert!(e.st.blot > 0.0, "{n}: wet"); s.traffa(&mut e, &f(Some(El::Eld), 0.0)); assert!(e.st.blot == 0.0 && e.st.brand == 0.0, "{n}: fire on wet gives steam");
             // Cold on wet freezes, but a colossus only slows down. A blow on something frozen shatters it.
             let mut e = ny(); s.traffa(&mut e, &f(Some(El::Vatten), 0.0)); s.traffa(&mut e, &f(Some(El::Kold), 0.0));
-            assert_eq!(e.st.frusen > 0.0, !koloss, "{n}: fryser"); if koloss { assert!(e.st.kyla > 0.0, "{n}: trög"); }
+            assert_eq!(e.st.frusen > 0.0, !koloss, "{n}: fryser"); if koloss { assert!(e.st.kyla > 0.0, "{n}: slow"); }
             if !koloss {
-                if sort == Sort::Spelare { assert!(e.st.frusen <= 0.5, "spelare får aldrig stå fast länge"); }
+                if sort == Sort::Spelare { assert!(e.st.frusen <= 0.5, "a player must never be stuck for long"); }
                 let hp = e.hp; s.traffa(&mut e, &f(None, 20.0)); let kross = hp - e.hp; let hp = e.hp; s.traffa(&mut e, &f(None, 20.0)); let vanlig = hp - e.hp;
                 assert!((kross / vanlig - 2.5).abs() < 0.01, "{n}: fruset krossas {kross} mot {vanlig}");
                 // Eld tinar
@@ -1844,7 +1844,7 @@ mod test {
             }
             // Lightning strikes harder at what is wet
             let skada = |s: &mut Sim, blot: bool| { let mut e = ny(); e.kedjad = -9.0; if blot { s.traffa(&mut e, &f(Some(El::Vatten), 0.0)); } let hp = e.hp; s.traffa(&mut e, &f(Some(El::Blixt), 0.0)); hp - e.hp };
-            let (torr, vat) = (skada(&mut s, false), skada(&mut s, true)); assert!(vat > torr && torr > 0.0, "{n}: blixt {torr} torr, {vat} blöt");
+            let (torr, vat) = (skada(&mut s, false), skada(&mut s, true)); assert!(vat > torr && torr > 0.0, "{n}: lightning {torr} dry, {vat} wet");
             // Luft knuffar allt utom kolosser
             let mut e = ny(); s.traffa(&mut e, &f(Some(El::Luft), 0.0)); assert_eq!(e.k.vel.x > 0.0, !koloss && !d.fast, "{n}: knuff");
         }
@@ -1892,7 +1892,7 @@ mod test {
                 for k in s.falt.keys() { driv[i] += (vec2((k.2 as f32 + 0.5) * RUTA, (k.3 as f32 + 0.5) * RUTA) - vec2(p.x, p.z)).dot(ut); }
             }
         }
-        assert!(driv[0] > 40.0 && driv[1] < -40.0, "elden följer vinden: {driv:?}");
+        assert!(driv[0] > 40.0 && driv[1] < -40.0, "the fire follows the wind: {driv:?}");
         // Wet grass does not catch fire
         let mut s = Sim::ny(0); s.tid = 6010.0; s.element_pa_mark(0, p, El::Vatten, 2, None, 1.0); s.element_pa_mark(0, p, El::Eld, 1, None, 1.0);
         assert!(s.falt.values().all(|f| f.f != Falt::Eld) && s.falt.values().any(|f| f.f == Falt::Anga));
@@ -1908,7 +1908,7 @@ mod test {
                 trad = Some(*b);
             }
         });
-        let trad = trad.expect("Kite's End har ett fällbart träd");
+        let trad = trad.expect("Kite's End has a tree that can be felled");
         let stam = trad.hinder().unwrap();
         let nara = trad.pos - Vec3::Z * (stam.r + 0.8);
         let mut e = person(7, 0, nara);
@@ -1920,7 +1920,7 @@ mod test {
                   nara.with_y(stam.y1 + 6.), trad.pos - Vec3::Z * (stam.r + 2.1)] {
             e.k.pos = p;
             sim.slagtraff(&mut e, &mut sp, &eg, &ind);
-            assert_eq!(sp.skord, (0, 0), "slag från {p:?}");
+            assert_eq!(sp.skord, (0, 0), "a blow from {p:?}");
             assert!(sim.hande.is_empty() && sim.op.is_empty());
         }
         // The same trunk can be hit high up and down by the ground.
@@ -1942,7 +1942,7 @@ mod test {
         s.element_pa_mark(0, p, El::Eld, 2, None, 1.0); s.element_pa_mark(0, p, El::Vatten, 2, None, 1.0);
         assert!(s.falt.values().all(|f| f.f == Falt::Anga));
         for _ in 0..60 { s.steg(); }
-        for e in &s.v { let fore = if e.id == 20 { 10.0 } else { 30.0 }; assert!(e.hp > fore + 5.0, "{} har {}", e.id, e.hp); }
+        for e in &s.v { let fore = if e.id == 20 { 10.0 } else { 30.0 }; assert!(e.hp > fore + 5.0, "{} has {}", e.id, e.hp); }
     }
     #[test]
     fn blixten_kedjar_aven_till_den_som_kastade_den() {
@@ -1954,7 +1954,7 @@ mod test {
         let fran = s.v.iter().find(|e| e.id == 10).unwrap().clone(); let hp = fran.hp;
         let mut f = Effekt::ny(20, &fran); f.part = part; f.el = Some(El::Blixt); s.eff.push(f);
         for _ in 0..3 { s.steg(); }
-        assert!(s.v.iter().find(|e| e.id == 21).unwrap().hp < 495.0, "nästa blöta mål");
-        assert!(s.v.iter().find(|e| e.id == 10).unwrap().hp < hp, "även du");
+        assert!(s.v.iter().find(|e| e.id == 21).unwrap().hp < 495.0, "the next wet target");
+        assert!(s.v.iter().find(|e| e.id == 10).unwrap().hp < hp, "you too");
     }
 }

@@ -26,7 +26,7 @@ pub fn starta(a: &[String]) -> Barn {
 pub fn sv(a: &str) -> Vec<String> { a.split_whitespace().map(String::from).collect() }
 pub fn provfil(n: &str) -> String { let f = std::env::temp_dir().join(format!("bio-prov-{}-{n}.varld", std::process::id())); for e in ["", "-wal", "-shm"] { let _ = std::fs::remove_file(format!("{}{e}", f.display())); } f.display().to_string() }
 
-pub struct Robot { trial: Option<g07::Trial>, pub s: Session, pub h: Hjarna, pub steg: u64, pub ind: karna::kropp::Indata, pub mottaget: Vec<TillKlient>, /** Styrs för hand i stället för av hjärnan. */ pub hand: Option<karna::kropp::Indata> }
+pub struct Robot { trial: Option<g07::Trial>, pub s: Session, pub h: Hjarna, pub steg: u64, pub ind: karna::kropp::Indata, pub mottaget: Vec<TillKlient>, /** Steered by hand instead of by the brain. */ pub hand: Option<karna::kropp::Indata> }
 impl Robot {
     pub fn ny(adr: &str, namn: &str, varld: Rc<Varld>, roll: u8) -> Self { let mut s = Session::ny(adr, namn, &format!("hemlig-{namn}"), varld).unwrap(); s.skicka_var = 2; Robot { trial: None, s, h: Hjarna::ny(roll, namn.bytes().fold(7, |a, b| a * 31 + b as u64)), steg: 0, ind: Default::default(), mottaget: vec![], hand: None } }
     /// One step of 1/30 second. Thinks ten times a second.
@@ -84,14 +84,14 @@ fn rumprov() -> bool {
     let _s = starta(&sv(&format!("varld --port {port} --fil {f} --med-foralder")));
     let varld = Rc::new(Varld::ny());
     let mut rs: Vec<Robot> = (0..n).map(|i| { let mut r = Robot::ny(&format!("127.0.0.1:{port}"), &namn(i), Rc::new(varld.traveller_view()), (i % 4) as u8); if ms > 0 { r.s.daligt_nat(ms / 2, forlust); } r }).collect();
-    if !vanta(&mut rs, 10.0, |r| r.iter().all(|r| r.s.fas == Fas::Inne && r.s.mer.valt)) { println!("inloggning misslyckades: {:?} {}", rs.iter().map(|r| r.s.fas).collect::<Vec<_>>(), rs[0].s.nekad); return false; }
+    if !vanta(&mut rs, 10.0, |r| r.iter().all(|r| r.s.fas == Fas::Inne && r.s.mer.valt)) { println!("login failed: {:?} {}", rs.iter().map(|r| r.s.fas).collect::<Vec<_>>(), rs[0].s.nekad); return false; }
     // Samla gruppen genom inbjudan, sedan in genom porten.
     for i in 1..n { let namn = rs[i].s.namn.clone(); rs[0].s.kmd(Kmd::GruppBjud(namn)); }
     vanta(&mut rs, 1.0, |_| false);
     for r in &mut rs[1..] { r.s.kmd(Kmd::GruppJa); }
-    if !vanta(&mut rs, 5.0, |r| r.iter().all(|r| r.s.mer.grupp.len() == n || n == 1)) { println!("gruppen blev inte hel"); return false; }
+    if !vanta(&mut rs, 5.0, |r| r.iter().all(|r| r.s.mer.grupp.len() == n || n == 1)) { println!("the group was never complete"); return false; }
     rs[0].s.kmd(Kmd::GaIn { fyll });
-    if !vanta(&mut rs, 8.0, |r| r.iter().all(|r| r.s.mall == Some(mall as u8))) { println!("kom inte in: {:?}", rs.iter().map(|r| (r.s.mall, r.s.jag.kropp.pos)).collect::<Vec<_>>()); return false; }
+    if !vanta(&mut rs, 8.0, |r| r.iter().all(|r| r.s.mall == Some(mall as u8))) { println!("could not enter: {:?}", rs.iter().map(|r| (r.s.mall, r.s.jag.kropp.pos)).collect::<Vec<_>>()); return false; }
     for r in &mut rs { r.h.mal = Mal::Rensa; r.mottaget.clear(); r.trial = trial.map(g07::Trial::new); }
     let t = Instant::now(); let mut sist = Instant::now(); let mut doda = 0; let mut nere = vec![false; n];
     let tyst = flagga("--tyst");
@@ -103,7 +103,7 @@ fn rumprov() -> bool {
             let kilad = matches!(m.vad, karna::mote::Vad::Vagn(v) if v.kilad);
             let ny = (m.hallna(), foljare, m.behov(), m.bunden(), kilad, m.klar);
             if arbete != Some(ny) {
-                println!("  {} s, {} grepp ({} av följe), behov {}, bunden {}, kilad {}, fri {}", t.elapsed().as_secs(), ny.0, ny.1, ny.2, ny.3, ny.4, ny.5);
+                println!("  {} s, {} grips ({} by companions), need {}, bound {}, wedged {}, free {}", t.elapsed().as_secs(), ny.0, ny.1, ny.2, ny.3, ny.4, ny.5);
                 arbete = Some(ny);
             }
         }
@@ -112,7 +112,7 @@ fn rumprov() -> bool {
             // When everything is solved: up to the chest and open it
             if let Some(k) = r.s.andra.values().find(|g| g.ser.sort == Sort::Kista && g.r.hp > 0.0) && k.r.pos.distance(r.s.jag.kropp.pos) < 2.6 && r.steg % 20 == 0 { r.ind.knappar |= karna::kropp::knapp::ANVAND; }
         }
-        if !tyst && sist.elapsed().as_secs() >= 10 { sist = Instant::now(); let r = &rs[0]; let kvar: HashMap<Sort, usize> = r.s.andra.values().filter(|g| g.r.hp > 0.0 && (g.ser.fientlig || g.ser.sort.knut() || g.ser.sort == Sort::Dorr)).fold(HashMap::new(), |mut m, g| { *m.entry(g.ser.sort).or_default() += 1; m }); if flagga("--mer") { for g in r.s.andra.values().filter(|g| g.ser.sort.boss()) { println!("    boss {:?} hp {:.2} flaggor {:b} sparr {:?} attack {:?}", g.r.pos, g.r.hp, g.r.flaggor & 63, g.r.sparr(), g.r.attack()); } for r in rs.iter() { println!("    {} dir {:?} knappar {:b} fast {} nere {} verktyg {} st {:?} mal {:?} {:?}", r.s.jag.kropp.pos, r.ind.dir, r.ind.knappar, r.s.jag.fast, r.s.jag.nere, r.s.jag.kit.valt, r.s.jag.st, r.h.mal, r.s.jag.kit.mangd); } } println!("  {:>3} s kvar {kvar:?} hp {:?} pos {:?} material {:?}", t.elapsed().as_secs(), rs.iter().map(|r| r.s.jag.hp as i32).collect::<Vec<_>>(), rs[0].s.jag.kropp.pos, rs.iter().map(|r| r.s.jag.kit.mangd).collect::<Vec<_>>()); }
+        if !tyst && sist.elapsed().as_secs() >= 10 { sist = Instant::now(); let r = &rs[0]; let kvar: HashMap<Sort, usize> = r.s.andra.values().filter(|g| g.r.hp > 0.0 && (g.ser.fientlig || g.ser.sort.knut() || g.ser.sort == Sort::Dorr)).fold(HashMap::new(), |mut m, g| { *m.entry(g.ser.sort).or_default() += 1; m }); if flagga("--mer") { for g in r.s.andra.values().filter(|g| g.ser.sort.boss()) { println!("    boss {:?} hp {:.2} flaggor {:b} sparr {:?} attack {:?}", g.r.pos, g.r.hp, g.r.flaggor & 63, g.r.sparr(), g.r.attack()); } for r in rs.iter() { println!("    {} dir {:?} knappar {:b} fast {} nere {} verktyg {} st {:?} mal {:?} {:?}", r.s.jag.kropp.pos, r.ind.dir, r.ind.knappar, r.s.jag.fast, r.s.jag.nere, r.s.jag.kit.valt, r.s.jag.st, r.h.mal, r.s.jag.kit.mangd); } } println!("  {:>3} s left {kvar:?} hp {:?} pos {:?} material {:?}", t.elapsed().as_secs(), rs.iter().map(|r| r.s.jag.hp as i32).collect::<Vec<_>>(), rs[0].s.jag.kropp.pos, rs.iter().map(|r| r.s.jag.kit.mangd).collect::<Vec<_>>()); }
         rs[0].mottaget.iter().any(|m| matches!(m, TillKlient::Sag { nyckel, .. } if nyckel == "starkare"))
     });
     if let Some(mode) = trial {
@@ -120,7 +120,7 @@ fn rumprov() -> bool {
             MALLAR[mall].namn[0], t.elapsed().as_secs(), rs[0].s.rtt(), forlust * 100.);
         return g07::report(mode, &rs, klar);
     }
-    println!("{} {} av {n} spelare (+{fyll}), {} s, {doda} fall, rtt {:.0} ms, förlust {:.0} %", if klar { "KLARAD" } else { "EJ KLARAD" }, MALLAR[mall].namn[0], t.elapsed().as_secs(), rs[0].s.rtt(), forlust * 100.0);
+    println!("{} {} by {n} players (+{fyll}), {} s, {doda} falls, rtt {:.0} ms, loss {:.0} %", if klar { "PASSED" } else { "FAILED" }, MALLAR[mall].namn[0], t.elapsed().as_secs(), rs[0].s.rtt(), forlust * 100.0);
     klar
 }
 /// Walk between two places in the living world. Writes down where it is slow.
@@ -133,9 +133,9 @@ fn resa() -> bool {
     if !vanta(&mut rs, 10.0, |r| r[0].s.fas == Fas::Inne && r[0].s.mer.valt) { return false; }
     rs[0].h.mal = Mal::Ga(hojdpunkt(b)); let t = Instant::now(); let mut n = 0; let mut forra = Vec3::ZERO; let mut trogt = 0;
     let ok = vanta(&mut rs, tal("--tid", 120.0), |rs| { n += 1; for _ in 1..tempo as usize { rs[0].varv(); } let r = &rs[0]; let p = r.s.jag.kropp.pos;
-        if n % 90 == 0 { if p.distance(forra) < 12.0 * tempo { trogt += 1; let mut v: Vec<_> = r.s.andra.values().map(|g| (g.r.pos.distance(p) as i32, g.ser.sort, g.ser.fientlig, g.r.hp)).collect(); v.sort_by_key(|x| x.0); v.truncate(5); println!("trögt vid {p} hp {} {:?} {v:?}", r.s.jag.hp, r.s.jag.kropp.lage); } forra = p; }
+        if n % 90 == 0 { if p.distance(forra) < 12.0 * tempo { trogt += 1; let mut v: Vec<_> = r.s.andra.values().map(|g| (g.r.pos.distance(p) as i32, g.ser.sort, g.ser.fientlig, g.r.hp)).collect(); v.sort_by_key(|x| x.0); v.truncate(5); println!("slow at {p} hp {} {:?} {v:?}", r.s.jag.hp, r.s.jag.kropp.lage); } forra = p; }
         vec2(p.x, p.z).distance(b) < 4.5 });
-    println!("{} {a} -> {b} på {:.0} s ({:.0} s speltid), trögt {trogt}", if ok { "KLARAD" } else { "EJ KLARAD" }, t.elapsed().as_secs_f32(), t.elapsed().as_secs_f32() * tempo); ok
+    println!("{} {a} -> {b} in {:.0} s ({:.0} s game time), slow {trogt}", if ok { "PASSED" } else { "FAILED" }, t.elapsed().as_secs_f32(), t.elapsed().as_secs_f32() * tempo); ok
 }
 // ---- Items D and E: many robots in the same world ----
 const STRIDSPLATS: usize = 0;
@@ -214,8 +214,8 @@ fn skara() -> bool {
     let slut = Instant::now(); while slut.elapsed().as_secs_f32() < 3.0 { for r in rs.iter_mut() { r.s.las(); r.s.steg(Default::default()); } std::thread::sleep(Duration::from_millis(33)); }
     for r in rs.iter().filter(|r| r.s.fas == Fas::Inne) { let mut v: Vec<String> = r.s.mer.saker.iter().filter(|x| x.1 > 0).map(|x| format!("{}:{}", x.0.0, x.1)).collect(); v.sort(); println!("I {} {}", r.s.id, v.join(",")); }
     println!("C {}", cpu(std::process::id()));
-    println!("R {} {} {} {} {} {:.0} {} {} {:.1} {} {:.2} {}", rs.len(), rs.iter().filter(|r| r.s.fas == Fas::Inne).count(), traffar, byten, kop, gang, rs.iter().map(|r| r.s.byten).sum::<u32>(), rs.iter().map(|r| r.s.omlogg).sum::<u32>(), hz, tyst, egen[0].0.as_secs_f64() * 1000.0 / egen[0].1 as f64, rs.iter().map(|r| r.s.bytes_in).sum::<u64>());
-    if slask > 0 { eprintln!("nej: {slask}"); }
+    println!("R {} {} {} {} {} {:.0} {} {} {:.1} {} {:.2} {} {}", rs.len(), rs.iter().filter(|r| r.s.fas == Fas::Inne).count(), traffar, byten, kop, gang, rs.iter().map(|r| r.s.byten).sum::<u32>(), rs.iter().map(|r| r.s.omlogg).sum::<u32>(), hz, tyst, egen[0].0.as_secs_f64() * 1000.0 / egen[0].1 as f64, rs.iter().map(|r| r.s.bytes_in).sum::<u64>(), rs.iter().map(|r| r.s.bytes_out).sum::<u64>());
+    if slask > 0 { eprintln!("refusals: {slask}"); }
     // Say goodbye: the heart must have time to finish booking before the test audits
     true
 }
@@ -233,10 +233,10 @@ fn lastprov() -> bool {
     let mut barn = vec![];
     for a in (0..n).step_by(per) { let c = Command::new(std::env::current_exe().unwrap()).args(sv(&format!("robot skara --fran {a} --till {} --strid {strid} --port {port} --tid {sek}", (a + per).min(n)))).stdout(Stdio::piped()).spawn().unwrap(); barn.push(c); }
     // Item E: kill processes in the middle of it all
-    for d in 0..doda { std::thread::sleep(Duration::from_secs_f32(sek / (doda as f32 + 1.0))); let i = d % noder; let _ = nn[i].0.kill(); let _ = nn[i].0.wait(); std::thread::sleep(Duration::from_millis(400)); nn[i] = nod(i); println!("  process {i} dödad och ersatt"); }
+    for d in 0..doda { std::thread::sleep(Duration::from_secs_f32(sek / (doda as f32 + 1.0))); let i = d % noder; let _ = nn[i].0.kill(); let _ = nn[i].0.wait(); std::thread::sleep(Duration::from_millis(400)); nn[i] = nod(i); println!("  process {i} killed and replaced"); }
     let ut: Vec<String> = barn.into_iter().map(|b| String::from_utf8_lossy(&b.wait_with_output().unwrap().stdout).into_owned()).collect();
-    let mut sekunder: HashMap<u64, (usize, usize)> = HashMap::new(); let mut r = [0f64; 12];
-    for u in &ut { for l in u.lines() { let v: Vec<&str> = l.split(' ').collect(); if v[0] == "S" { let e = sekunder.entry(v[1].parse().unwrap()).or_default(); e.0 += v[2].parse::<usize>().unwrap(); e.1 += v[3].parse::<usize>().unwrap(); } else if v[0] == "R" { for i in 0..12 { let x: f64 = v[i + 1].parse().unwrap(); if i == 9 || i == 10 { r[i] = r[i].max(x); } else { r[i] += x; } } } } }
+    let mut sekunder: HashMap<u64, (usize, usize)> = HashMap::new(); let mut r = [0f64; 13];
+    for u in &ut { for l in u.lines() { let v: Vec<&str> = l.split(' ').collect(); if v[0] == "S" { let e = sekunder.entry(v[1].parse().unwrap()).or_default(); e.0 += v[2].parse::<usize>().unwrap(); e.1 += v[3].parse::<usize>().unwrap(); } else if v[0] == "R" { for i in 0..13 { let x: f64 = v[i + 1].parse().unwrap(); if i == 9 || i == 10 { r[i] = r[i].max(x); } else { r[i] += x; } } } } }
     let varm = 8;
     // The battle is measured once both sides have had time to arrive
     let mut storst: Vec<usize> = sekunder.iter().filter(|s| *s.0 as f32 > sek * 0.4).map(|s| s.1.1).collect(); storst.sort();
@@ -251,28 +251,28 @@ fn lastprov() -> bool {
     for l in m.lines() { let (k, v) = l.split_once(' ').unwrap(); per.entry(k).or_default().push(v.split(' ').map(|x| x.parse().unwrap()).collect()); }
     let mut varsta: f32 = 0.0; let mut efter = 0.0;
     let mut nycklar: Vec<_> = per.keys().copied().collect(); nycklar.sort();
-    for k in nycklar { let v = &per[k]; let w = &v[v.len().min(varm as usize)..]; if w.is_empty() { continue; } let ms = w.iter().map(|x| x[0]).sum::<f32>() / w.len() as f32; let mx = w.iter().map(|x| x[1]).fold(0.0, f32::max); let e = w.last().unwrap()[2] - w[0][2]; varsta = varsta.max(ms); efter += e; println!("  process {k}: {ms:.1} ms per steg (högst {mx:.0}), tappade varv {e}, {} spelare, {} varelser", w.last().unwrap()[5], w.last().unwrap()[4]); }
+    for k in nycklar { let v = &per[k]; let w = &v[v.len().min(varm as usize)..]; if w.is_empty() { continue; } let ms = w.iter().map(|x| x[0]).sum::<f32>() / w.len() as f32; let mx = w.iter().map(|x| x[1]).fold(0.0, f32::max); let e = w.last().unwrap()[2] - w[0][2]; varsta = varsta.max(ms); efter += e; println!("  process {k}: {ms:.1} ms per step (at most {mx:.0}), dropped steps {e}, {} players, {} creatures", w.last().unwrap()[5], w.last().unwrap()[4]); }
     let db = rusqlite::Connection::open(&f).unwrap();
     let rev = crate::bok::Bok::revision(&db);
-    println!("  robotar inne {inne_min} av {n}; i samma strid {} (median), {} (minst)", storst.get(storst.len() / 2).unwrap_or(&0), storst.first().unwrap_or(&0));
-    println!("  {:.0} träffhändelser sedda av robotarna, {:.0} direktbyten, {:.0} torgbesök, {:.1} km gång, {:.0} cellbyten mellan processer, {:.0} ominloggningar, längsta tystnad {:.0} ms", r[2], r[3], r[4], r[5] / 1000.0, r[6], r[7], r[9]);
-    println!("  robotarnas egen tid {:.1} ms per varv, {:.0} kbit/s per robot", r[10], r[11] * 8.0 / 1000.0 / n as f64 / sek as f64);
+    println!("  robots online {inne_min} of {n}; in one battle {} (median), {} (fewest)", storst.get(storst.len() / 2).unwrap_or(&0), storst.first().unwrap_or(&0));
+    println!("  {:.0} hits seen by the robots, {:.0} direct trades, {:.0} market visits, {:.1} km walked, {:.0} handovers between processes, {:.0} new logins, longest silence {:.0} ms", r[2], r[3], r[4], r[5] / 1000.0, r[6], r[7], r[9]);
+    println!("  the robots' own time {:.1} ms per step, {:.0} kbit/s in and {:.0} out per robot", r[10], r[11] * 8.0 / 1000.0 / n as f64 / sek as f64, r[12] * 8.0 / 1000.0 / n as f64 / sek as f64);
     let (mut lika, mut olika) = (0, 0);
     for u in &ut { for l in u.lines().filter(|l| l.starts_with("I ")) {
         let mut d = l.split(' ').skip(1); let id: i64 = d.next().unwrap().parse().unwrap(); let tror = d.next().unwrap_or("");
         let mut q = db.prepare_cached("SELECT sak, antal FROM saldo WHERE konto=? AND antal>0").unwrap();
         let mut v: Vec<String> = q.query_map([id], |r| Ok(format!("{}:{}", r.get::<_, i64>(0)?, r.get::<_, i64>(1)?))).unwrap().map(|x| x.unwrap()).collect(); v.sort();
-        if v.join(",") == tror { lika += 1; } else { olika += 1; if olika < 4 { println!("  skillnad för {id}: spelaren ser {tror}, boken säger {}", v.join(",")); } }
+        if v.join(",") == tror { lika += 1; } else { olika += 1; if olika < 4 { println!("  difference for {id}: the player sees {tror}, the ledger says {}", v.join(",")); } }
     } }
-    println!("  väskor: {lika} spelare ser exakt det boken säger, {olika} ser något annat");
-    println!("  revision: {rev:?} (före: {fore:?})");
+    println!("  bags: {lika} players see exactly what the ledger says, {olika} see something else");
+    println!("  audit: {rev:?} (before: {fore:?})");
     let karnor = std::thread::available_parallelism().map_or(1, |x| x.get());
-    println!("  processorkärnor i snitt: världsprocesser {:.2}, hjärtat {:.2}, robotarna {:.2}, av {karnor} på maskinen", servercpu / sek as f64, hjartcpu / sek as f64, robotcpu / sek as f64);
+    println!("  processor cores on average: world processes {:.2}, heart {:.2}, robots {:.2}, of {karnor} in the machine", servercpu / sek as f64, hjartcpu / sek as f64, robotcpu / sek as f64);
     // Only the rate: used to find where the limit lies on this machine
-    if flagga("--kapacitet") { let ok = inne_min >= n * 99 / 100 && varsta < 25.0 && efter <= 2.0; println!("KAPACITET noder {noder} robotar {n} {} ms {varsta:.1} tappade {efter} server {:.2} robotar {:.2} hjarta {:.2} karnor {karnor}", if ok { "HINNER" } else { "HINNER_INTE" }, servercpu / sek as f64, robotcpu / sek as f64, hjartcpu / sek as f64); return ok; }
+    if flagga("--kapacitet") { let ok = inne_min >= n * 99 / 100 && varsta < 25.0 && efter <= 2.0; println!("CAPACITY processes {noder} robots {n} {} ms {varsta:.1} dropped {efter} server {:.2} robots {:.2} heart {:.2} cores {karnor}", if ok { "KEEPS_UP" } else { "FALLS_BEHIND" }, servercpu / sek as f64, robotcpu / sek as f64, hjartcpu / sek as f64); return ok; }
     let ok_bok = rev.as_ref().is_ok_and(|x| x.0 > fore.0 + 50) && olika == 0 && lika >= n * 97 / 100;
     let ok = if doda > 0 { ok_bok && r[1] as usize >= n * 98 / 100 && r[6] > 0.0 && r[3] > 0.0 && r[2] > 0.0 } else { ok_bok && inne_min >= n * 99 / 100 && storst.get(storst.len() / 2).copied().unwrap_or(0) >= 200.min(strid) && varsta < 25.0 && efter <= 2.0 && r[2] > 0.0 && r[3] > 0.0 };
-    println!("{} last: {n} robotar, {noder} processer, {strid} stridande, {doda} dödade processer", if ok { "KLARAD" } else { "EJ KLARAD" });
+    println!("{} load: {n} robots, {noder} processes, {strid} fighting, {doda} processes killed", if ok { "PASSED" } else { "FAILED" });
     ok
 }
 pub fn huvud() { let ok = match std::env::args().nth(2).as_deref() { Some("rum") => rumprov(), Some("resa") => resa(), Some("scen") => crate::prov::scen(&arg("--vad").unwrap_or_default(), tal("--port", 8100), tal("--tid", 60.0)), Some("prov") => crate::prov::kor(&arg("--del").unwrap_or_default(), tal("--port", 8100)), Some("skara") => skara(), Some("last") => lastprov(), _ => false }; std::process::exit(!ok as i32) }

@@ -173,12 +173,12 @@ fn classroom(b: &mut B, near: bool) {
             }
         }
         // Frayed remains of the pennant tied to the roof when the bell was taken.
-        b.f(0xd96e36).duk(
+        b.hung(|b| { b.f(0xd96e36).duk(
             vec3(0.57, 4.31, s * 1.03),
             vec3(0.65, 4.09, s * 1.02),
             vec3(-0.27, 3.83, s * 1.21),
             vec3(-0.71, 4.09, s * 1.31),
-        );
+        ); });
     }
     b.f(BRASS)
         .mask(BRONS)

@@ -180,21 +180,21 @@ mod test {
     #[test]
     fn vem_far_skada_vem() {
         let (a, b, c) = (p(1, 0, 1.0), p(2, 1, 1.0), p(3, 0, 1.0));
-        for z in [Zon::Fred, Zon::Ytan, Zon::Krig, Zon::Under, Zon::Instans] { assert!(!far_skada(&a, &c, z, &FI), "aldrig det egna folket: {z:?}"); }
+        for z in [Zon::Fred, Zon::Ytan, Zon::Krig, Zon::Under, Zon::Instans] { assert!(!far_skada(&a, &c, z, &FI), "never one's own people: {z:?}"); }
         assert!(far_skada(&a, &b, Zon::Ytan, &FI) && !far_skada(&a, &b, Zon::Ytan, &VA) && !far_skada(&a, &b, Zon::Krig, &AL));
         assert!(far_skada(&a, &b, Zon::Krig, &VA) && far_skada(&a, &b, Zon::Under, &VA));
         assert!(!far_skada(&a, &b, Zon::Fred, &FI));
         let g = |x: Part| Part { grupp: 9, ..x };
-        assert!(!far_skada(&g(a), &g(b), Zon::Under, &FI), "aldrig den egna gruppen");
+        assert!(!far_skada(&g(a), &g(b), Zon::Under, &FI), "never one's own group");
         let (d1, d2) = (Part { duell: 3, ..a }, Part { duell: 1, ..c });
-        assert!(far_skada(&d1, &d2, Zon::Ytan, &AL) && !far_skada(&d1, &c, Zon::Ytan, &AL), "duell kräver båda");
+        assert!(far_skada(&d1, &d2, Zon::Ytan, &AL) && !far_skada(&d1, &c, Zon::Ytan, &AL), "a duel needs both");
     }
     #[test]
     fn nyborjarskydd() {
         let (vet, ny, jamn) = (p(1, 0, 10.0), p(2, 1, 0.0), p(3, 1, 9.0));
         assert!(pvp_faktor(&vet, &ny) < pvp_faktor(&vet, &jamn) * 0.5);
         assert!(ar_overgrepp(&vet, &ny, Zon::Ytan) && !ar_overgrepp(&vet, &jamn, Zon::Ytan) && !ar_overgrepp(&ny, &vet, Zon::Ytan));
-        assert!(!ar_overgrepp(&vet, &Part { markt: true, ..ny }, Zon::Ytan), "att stoppa en märkt är inget övergrepp");
+        assert!(!ar_overgrepp(&vet, &Part { markt: true, ..ny }, Zon::Ytan), "stopping the marked is no assault");
         // The strongest cannot kill a new player in one blow, not even with a shatter
         let s = egenskaper(Some(Sak::rustning(0, 0, 2)), Some(Sak::rustning(0, 1, 2))).skada;
         assert!(22.0 * s * 2.5 * 1.15 * pvp_faktor(&vet, &ny) < 50.0);

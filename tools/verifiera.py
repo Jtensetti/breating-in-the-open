@@ -17,19 +17,19 @@ LABELS = {
     "prov-handel": "Trade", "prov-klan": "Clans", "prov-strid": "Combat", "prov-krig": "War",
     "prov-karavan": "Caravans", "prov-chatt": "Chat", "prov-fusk": "Client restrictions", "prov-delat": "Shared view",
 }
-BATTLE = r"(?<=samma strid )\d+(?= \(median\))"
-TRANSFERS = r"\d+(?= cellbyten mellan processer)"
+BATTLE = r"(?<=in one battle )\d+(?= \(median\))"
+TRANSFERS = r"\d+(?= handovers between processes)"
 
 def summary(test, line):
     if test == "last-1100-4": return f"{line} bots in one battle (median)"
     if test == "krasch":
         if line.isdigit(): return f"{line} transfers between workers"
-        if line.startswith("revision: "): return line.replace("revision:", "ledger audit:")
-        return re.sub(r"väskor: (\d+) spelare ser exakt det boken säger, (\d+) ser något annat",
+        if line.startswith("audit: "): return line.replace("audit:", "ledger audit:")
+        return re.sub(r"bags: (\d+) players see exactly what the ledger says, (\d+) see something else",
                       r"inventories matching the ledger: \1, mismatches: \2", line)
-    if test.startswith("prov-"): return re.sub(r"KLARAD (\d+) av (\d+) krav", r"\1 of \2 checks", line)
+    if test.startswith("prov-"): return re.sub(r"PASSED (\d+) of (\d+) checks", r"\1 of \2 checks", line)
     if test.startswith("rum-"):
-        return re.sub(r"KLARAD (.+) av (\d+) spelare (.+) fall, rtt (\d+) ms, förlust (\d+) %",
+        return re.sub(r"PASSED (.+) by (\d+) players (.+) falls, rtt (\d+) ms, loss (\d+) %",
                       r"\1 · \2 players \3 times downed, RTT \4 ms, \5% packet loss", line)
     return line
 
@@ -83,30 +83,31 @@ def exportlogg():
 exportlogg()
 
 # 2. Run load tests in isolation to avoid contention with other tests.
-kor("last-1100-4", [SV, "robot", "last", "--antal", "1100", "--strid", "560", "--noder", "4", "--tid", "35", "--port", "21000"], vikt=99, krav=[r"^KLARAD"], visa=BATTLE)
+kor("last-1100-4", [SV, "robot", "last", "--antal", "1100", "--strid", "560", "--noder", "4", "--tid", "35", "--port", "21000"], vikt=99, krav=[r"^PASSED"], visa=BATTLE)
 kapacitet = {}
 for noder, steg in ((1, (1000, 1400, 1800, 2200, 2600)), (2, (1800, 2400, 3000, 3600, 4200)), (4, (2500, 3000, 3500, 4000, 4500))):
     for i, n in enumerate(steg):
         namn = f"kapacitet-{noder}-{n}"
         k = subprocess.run([SV, "robot", "last", "--antal", str(n), "--strid", "300", "--noder", str(noder), "--tid", "22", "--port", str(21100 + noder * 100 + i * 20), "--kapacitet"], capture_output=True, text=True, timeout=300)
-        m = re.search(r"KAPACITET noder \d+ robotar (\d+) (\w+) ms ([\d.]+) tappade (\S+) server ([\d.]+) robotar ([\d.]+) hjarta ([\d.]+)", k.stdout); (UT / f"{namn}.txt").write_text(k.stdout + k.stderr)
+        m = re.search(r"CAPACITY processes \d+ robots (\d+) (\w+) ms ([\d.]+) dropped (\S+) server ([\d.]+) robots ([\d.]+) heart ([\d.]+)", k.stdout); (UT / f"{namn}.txt").write_text(k.stdout + k.stderr)
         if not m: break
-        print(f"[{time.time() - T0:5.0f} s]     Workers: {noder}, bots: {n}. {'Keeping up' if m[2] == 'HINNER' else 'Falling behind'}, {m[3]} ms per 33 ms tick, {m[4]} dropped ticks. CPU cores: world {m[5]}, coordinator {m[7]}, bots {m[6]}")
-        if m[2] != "HINNER": kapacitet[noder] = (*kapacitet.get(noder, (0,))[:1], m); break
+        print(f"[{time.time() - T0:5.0f} s]     Workers: {noder}, bots: {n}. {'Keeping up' if m[2] == 'KEEPS_UP' else 'Falling behind'}, {m[3]} ms per 33 ms tick, {m[4]} dropped ticks. CPU cores: world {m[5]}, coordinator {m[7]}, bots {m[6]}")
+        if m[2] != "KEEPS_UP": kapacitet[noder] = (*kapacitet.get(noder, (0,))[:1], m); break
         kapacitet[noder] = (n, None)
 
 # 3. Run all remaining independent tests in parallel.
 F = [(m, 5) for m in range(4)] + [(m, n) for m in range(4, 9) for n in (8, 16)]
 DELAR = ["handel", "klan", "strid", "krig", "karavan", "chatt", "fusk", "tak", "delat"]
 xvfb = ["xvfb-run", "-a", "-s", "-screen 0 1280x960x24"]; bygge = ROT / "build/linux"; bilder = UT / "bilder"; bilder.mkdir()
-jobb = [("genomspelning", ["bash", str(ROT / "tools/utan_nat.sh"), *xvfb, SPEL, "--resolution", "1280x720", "--rendering-driver", "opengl3", "--audio-driver", "Dummy", "--", "genomspelning", f"ut={bilder}", "tempo=4"], dict(vikt=1.5, tid=1700, cwd=bygge, krav=[r"Nätkort i provet: \['lo'\]", r"THE FIRST BREATH IS FREE", r"PLAYTHROUGH COMPLETE"], forbud=GODOTFEL, visa=r"THE FIRST BREATH IS FREE|entered The Underfold|cleared The .*")),
-        ("krasch", [SV, "robot", "last", "--antal", "600", "--strid", "260", "--noder", "3", "--tid", "45", "--doda", "5", "--port", "22000"], dict(vikt=1.0, krav=[r"^KLARAD", r" 0 ser något annat", r"revision: Ok"], visa=TRANSFERS + r"|väskor: .*|revision: Ok\S+ \S+")),
+jobb = [("genomspelning", ["bash", str(ROT / "tools/utan_nat.sh"), *xvfb, SPEL, "--resolution", "1280x720", "--rendering-driver", "opengl3", "--audio-driver", "Dummy", "--", "genomspelning", f"ut={bilder}", "tempo=4"], dict(vikt=1.5, tid=1700, cwd=bygge, krav=[r"Network cards in the test: \['lo'\]", r"THE FIRST BREATH IS FREE", r"PLAYTHROUGH COMPLETE"], forbud=GODOTFEL, visa=r"THE FIRST BREATH IS FREE|entered The Underfold|cleared The .*")),
+        ("krasch", [SV, "robot", "last", "--antal", "600", "--strid", "260", "--noder", "3", "--tid", "45", "--doda", "5", "--port", "22000"], dict(vikt=1.0, krav=[r"^PASSED", r" 0 see something else", r"audit: Ok"], visa=TRANSFERS + r"|bags: .*|audit: Ok\S+ \S+")),
         ("klient-bygget", [*xvfb, SPEL, "--rendering-driver", "opengl3", "--audio-driver", "Dummy", "--", "klient", "tyst=1"], dict(vikt=1.0, cwd=bygge, krav=[r"CLIENT DONE"], forbud=GODOTFEL, visa=r"CLIENT.*")),
         ("klient-kallan", [godot, "--headless", "--path", "spel", "--audio-driver", "Dummy", "--", "klient", "tyst=1"], dict(vikt=1.0, krav=[r"CLIENT DONE"], forbud=GODOTFEL, visa=r"CLIENT.*")),
+        ("assets", ["python3", "tools/assets.py", "--check"], dict(vikt=0.2, krav=[r"^assets: \d+ files match"], visa=r"^assets: .*")),
         ("texter", ["python3", "tools/textprov.py"], dict(vikt=0.2, krav=[r"^English game copy .* 0 errors$"], visa=r"English game copy .*")),
         ("inget-tak", ["python3", "tools/takprov.py"], dict(vikt=0.2, krav=[r" 0 unclassified limits"], visa=r".*unclassified limits.*"))]
-jobb += [(f"prov-{d}", [SV, "robot", "prov", "--del", d, "--port", str(23000 + i * 50)], dict(vikt=0.35, tid=900, krav=[r"^KLARAD"], forbud=[r"^\s+FEL", r"panicked"], visa=r"^KLARAD.*")) for i, d in enumerate(DELAR)]
-jobb += [(f"rum-{m}-{n}", [SV, "robot", "rum", "--mall", str(m), "--n", str(n), "--ms", "100", "--forlust", "0.02", "--tid", "600", "--port", str(24000 + i * 20), "--tyst"], dict(vikt=0.3 if n < 16 else 0.45, tid=700, krav=[r"^KLARAD"], visa=r"^KLARAD.*")) for i, (m, n) in enumerate(F)]
+jobb += [(f"prov-{d}", [SV, "robot", "prov", "--del", d, "--port", str(23000 + i * 50)], dict(vikt=0.35, tid=900, krav=[r"^PASSED"], forbud=[r"^\s+BAD", r"panicked"], visa=r"^PASSED.*")) for i, d in enumerate(DELAR)]
+jobb += [(f"rum-{m}-{n}", [SV, "robot", "rum", "--mall", str(m), "--n", str(n), "--ms", "100", "--forlust", "0.02", "--tid", "600", "--port", str(24000 + i * 20), "--tyst"], dict(vikt=0.3 if n < 16 else 0.45, tid=700, krav=[r"^PASSED"], visa=r"^PASSED.*")) for i, (m, n) in enumerate(F)]
 samtidigt(jobb)
 
 # 4. Report each goal separately.

@@ -126,7 +126,7 @@ mod test {
             for p in ba.ut(nu) { a.ta_emot(nu, &p).unwrap(); }
             if fick.len() == 300 && a.ko() == 0 { break; }
         }
-        assert_eq!(fick.len(), 300, "förlust {forlust}");
+        assert_eq!(fick.len(), 300, "loss {forlust}");
         for (i, m) in fick.iter().enumerate() { assert_eq!(m.len(), 1 + (i * 37) % 4000); assert!(m.iter().all(|&x| x == i as u8)); }
         assert_eq!(a.ko(), 0);
         if ms > 0 { assert!((a.rtt - 2.2 * ms as f32).abs() < ms as f32 * 1.2 + 40.0, "rtt {}", a.rtt); }

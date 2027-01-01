@@ -82,11 +82,15 @@ pub(super) fn draw(b: &mut B, h: &Building, lod: u8) {
             b.med(M4::ry(face as f32 * FRAC_PI_2), |b| {
                 for level in 1..=h.floors {
                     let mid = vec3(0., STOREY * level as f32 - 0.105, depth + 0.093);
-                    plate(b.f(p.beam), mid, w, 0.103);
+                    if lod == 0 && level < h.floors {
+                        b.f(p.beam).lada(mid + Z * 0.02, w + 0.24, 0.128, 0.16);
+                    } else {
+                        plate(b.f(p.beam), mid, w, 0.103);
+                    }
                     if lod == 0 && (face == 0 || level == h.floors) {
                         plate(
                             b.f(if h.kind == Use::Hall { p.trim } else { p.board }),
-                            mid + vec3(0., 0.055, 0.04),
+                            mid + vec3(0., 0.055, if level < h.floors { 0.19 } else { 0.04 }),
                             w,
                             0.038,
                         );
@@ -94,6 +98,7 @@ pub(super) fn draw(b: &mut B, h: &Building, lod: u8) {
                 }
             });
         }
+        relief::draw(b, h, &p, lod);
         fittings(b, h, &p, lod);
     }
     roofs(h, |r| {

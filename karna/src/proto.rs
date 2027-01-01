@@ -174,7 +174,7 @@ pub mod bitar {
     pub const VERKTYG: u8 = 128;
 }
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
-pub struct Rorelse { pub alias: u32, pub pos: Vec3, pub yaw: f32, pub hp: f32, pub flaggor: u16, /** Tid kvar till attacken träffar, i trettiondelar. */ pub fas: u8 }
+pub struct Rorelse { pub alias: u32, pub pos: Vec3, pub yaw: f32, pub hp: f32, pub flaggor: u16, /** Time until the attack lands, in thirtieths. */ pub fas: u8 }
 pub const KVAR_PAKET: usize = 1160;
 impl Rorelse {
     pub fn lage(&self) -> Lage { Lage::fran((self.flaggor >> bitar::LAGE & 7) as u8) }

@@ -409,6 +409,8 @@ void vertex() {
 		float drop = led.x / max(led.y, 0.01), at = dot((MODEL_MATRIX * vec4(VERTEX, 1.0)).xz, vec2(0.31, 0.23));
 		vec3 bris = vec3(vind.x, 0.0, vind.y) * mat3(MODEL_MATRIX);
 		float gust = 0.55 + 0.3 * sin(TIME * 1.7 + at) + 0.15 * sin(TIME * 4.3 + at * 3.0 - led.x * 2.5);
+		// Folds run across the sheet as well as down it.
+		gust *= 1.0 + 0.55 * sin((VERTEX.x + VERTEX.z) * 2.7 - TIME * 3.1 + at + led.x * 1.4);
 		vec2 push = bris.xz * 0.05 * gust;
 		p.xz += push / max(1.0, length(push) / 0.45) * led.x * drop * rorelse;
 	}
@@ -440,6 +442,12 @@ void vertex() {
 		glod = 0.18 + 0.25*amp + 0.35*amp*fas;
 	}
 	materialtyp = yta == 19 ? 16.3 : float(yta); // the hearth pane is a lamp pane that stays lit
+	if (yta == 0) {
+		// Bare faces tell timber from stone by their pigment: brown has a grain, grey has grit.
+		float top = max(f.r, max(f.g, f.b)), low = min(f.r, min(f.g, f.b));
+		if (f.r >= f.g && f.g >= f.b * 0.92 && top - low > 0.34 * top && top < 0.68) { materialtyp = 21.0; }
+		else if (top - low < 0.30 * top && top > 0.38) { materialtyp = 22.0; }
+	}
 	blixt = (fl & 32) != 0 ? 1.0 : 0.0; is_ = frusen ? 1.0 : (fl & 8) != 0 ? 0.35 : 0.0;
 	if ((fl & 1) != 0) { f = mix(f, vec3(1.0, 0.45, 0.12), 0.25); }
 	if ((fl & 2) != 0) { f *= 0.72; }
@@ -458,8 +466,31 @@ void fragment() {
 	}
 	// Paint sits on the object and follows it. Skin and small tools keep a lighter touch.
 	f = penslat(f, vec2(pensel.x + pensel.z * 0.7, pensel.y + pensel.z * 0.3) * 0.45, 0.20);
-	bool roof = materialtyp > 17.5;
-	if (nedfall.a > 0.0 && (roof || bar > 0.5 && materialtyp < 12.5)) {
+	bool roof = materialtyp > 17.5 && materialtyp < 18.5;
+	bool metal = abs(materialtyp - 7.0) < 0.5 || abs(materialtyp - 20.0) < 0.5;
+	if (metal) {
+		// A painter's metal: a pale sky, a dark line at the horizon and warm ground below.
+		vec3 ray = mat3(INV_VIEW_MATRIX) * reflect(-VIEW, NORMAL);
+		float h = ray.y + (texture(penslar, pensel.xz * 0.9 + pensel.y * 0.7).g - 0.5) * 0.7;
+		float line = 1.0 - smoothstep(0.0, 0.26, abs(h + 0.06));
+		vec3 sky = materialtyp > 10.0 ? vec3(0.62, 0.70, 0.82) : vec3(1.0, 0.88, 0.58);
+		f *= mix(0.62, 1.12, smoothstep(-0.7, 0.5, h)) * (1.0 - 0.52 * line);
+		f = mix(f, lin(sky), smoothstep(0.30, 0.85, h) * (materialtyp > 10.0 ? 0.34 : 0.42));
+	}
+	float near_eye = 1.0 - smoothstep(6.0, 26.0, -VERTEX.z);
+	if (materialtyp > 20.5 && near_eye > 0.0) {
+		vec2 q = vec2(pensel.x + pensel.z, pensel.y + pensel.z * 0.3);
+		if (materialtyp > 21.5) {
+			// Grit and pits in cut stone.
+			float grit = texture(penslar, q * 1.7).b + texture(penslar, q.yx * 3.1).r - 1.0;
+			f *= 1.0 + near_eye * (0.13 * grit - 0.05 * smoothstep(0.20, 0.34, -grit));
+		} else {
+			// Long fibres and a darker knot here and there.
+			float fibre = texture(penslar, q * vec2(2.9, 0.42)).r - 0.5;
+			f *= 1.0 + near_eye * (0.42 * fibre - 0.16 * smoothstep(0.66, 0.80, texture(penslar, q * 0.55).g));
+		}
+	}
+	if (nedfall.a > 0.0 && (roof || bar > 0.5 && (materialtyp < 12.5 || materialtyp > 19.5))) {
 		// shortcut: a level face on a placed model may be a floor, so only pitched
 		// ones hold snow. Town roofs carry their own flag. Flag these too if it shows.
 		float up = (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).y;
@@ -483,13 +514,16 @@ void fragment() {
 	if (abs(materialtyp-7.0) < 0.5) {
 		ROUGHNESS = 0.31;
 		SPECULAR = 0.46;
+	} else if (abs(materialtyp - 20.0) < 0.5) {
+		ROUGHNESS = 0.42;
+		SPECULAR = 0.40;
 	}
 	float rim = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
 	EMISSION = farg * glod * 1.7 + vec3(1.0, 0.95, 0.85) * blixt * 0.55 + f * rim * 0.12;
 	if (abs(materialtyp - 13.0) < 0.5) {
 		// Gas tubes keep the saturated colour of the sign even in sunlight.
 		ALBEDO = farg * 0.23;
-		EMISSION = farg * 1.45;
+		EMISSION = farg * 1.15;
 	}
 	if (materialtyp > 14.5 && materialtyp < 17.5) {
 		vec3 n = NORMAL;
@@ -533,7 +567,13 @@ void light() {
 	}
 	if (abs(materialtyp-7.0) < 0.5) {
 		float glans = pow(max(0.0,dot(NORMAL,normalize(LIGHT+VIEW))),42.0);
-		SPECULAR_LIGHT += vec3(1.0,0.83,0.54)*glans*ATTENUATION*LIGHT_COLOR*0.26;
+		SPECULAR_LIGHT += vec3(1.0,0.83,0.54)*glans*ATTENUATION*LIGHT_COLOR*0.55;
+	}
+	if (materialtyp > 19.5 && materialtyp < 21.5) {
+		// Forged iron takes a cold, small light. Oiled timber a wide and quiet one.
+		bool iron = materialtyp < 20.5;
+		float glans = pow(max(0.0, dot(NORMAL, normalize(LIGHT + VIEW))), iron ? 26.0 : 9.0);
+		SPECULAR_LIGHT += (iron ? vec3(0.78, 0.88, 1.0) * 0.34 : vec3(1.0, 0.86, 0.66) * 0.035) * glans * max(dot(NORMAL, LIGHT), 0.0) * ATTENUATION * LIGHT_COLOR;
 	}
 }
 #endif

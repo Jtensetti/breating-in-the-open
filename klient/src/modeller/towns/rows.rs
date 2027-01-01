@@ -3,7 +3,8 @@
 use super::*;
 
 pub(super) fn plate(b: &mut B, at: Vec3, x: f32, y: f32) {
-    line(b, at - X * x, at + X * x, y);
+    let (w, h) = (X * x, Y * y);
+    b.fyr(at - w - h, at + w - h, at + w + h, at - w + h);
 }
 
 pub(super) fn draw(b: &mut B, h: &Building, lod: u8) {
@@ -20,6 +21,9 @@ pub(super) fn draw(b: &mut B, h: &Building, lod: u8) {
     if lod != 0 {
         let half = (top + h.foundation) * 0.5;
         b.f(p.lime).lada(Y * (top - half), h.hx, half, h.hz);
+    }
+    if lod == 0 && !electric {
+        relief::gable_end(b, h, &p);
     }
     parts(h, |part| {
         use Tag::*;

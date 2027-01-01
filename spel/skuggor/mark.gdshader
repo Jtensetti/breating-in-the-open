@@ -1,5 +1,6 @@
 shader_type spatial;
 #include "res://skuggor/ljus.gdshaderinc"
+#include "res://skuggor/ice.gdshaderinc"
 varying vec3 varld;
 varying vec2 jord;   // the same ground, counted from a nearby mark
 global uniform float rorelse;
@@ -50,6 +51,36 @@ void vertex() {
 #endif
 }
 
+// The glazed slopes of the Porcelain Hills: cobalt flowers and trailing stems
+// under the glaze, and gold where the glaze has split.
+vec3 glaze(vec3 c, vec2 p, float px, float broad, float flat_part) {
+	float seen = 1.0 - smoothstep(0.06, 0.35, px);
+	c *= vec3(0.77, 0.75, 0.72) + 0.18 * broad;
+	// Moss finds the grit that gathers on the level ledges.
+	float tuft = brus(p * 11.0) - 0.5;
+	float moss = smoothstep(0.63, 0.67, brus(p * 0.31 + 40.0) + 0.16 * (brus(p * 2.7) - 0.5) + 0.14 * tuft * seen) * flat_part;
+	c = mix(c, vec3(0.40, 0.47, 0.19) * (0.75 + 0.5 * brus(p * 3.9) + 0.9 * tuft * seen), moss * 0.9);
+	if (seen <= 0.0) { return c; }
+	const vec3 COBALT = vec3(0.08, 0.17, 0.60);
+	vec2 cell = floor(p / 4.6), v = p / 4.6 - cell - 0.5 - 0.22 * (vec2(h2(cell), h2(cell + 3.0)) - 0.5);
+	float a = atan(v.y, v.x) + 6.28 * h2(cell + 8.0), r = length(v);
+	float petal = 0.30 * (0.62 + 0.38 * abs(cos(a * 3.0)));
+	float keep = step(h2(cell + 13.0), 0.55) * (1.0 - moss);
+	seen *= 1.0 - moss;
+	float body = (1.0 - smoothstep(petal - 0.02, petal, r)) * keep;
+	float veins = 0.5 + 0.5 * cos(a * 18.0) * smoothstep(0.05, 0.25, r);
+	float lines = smoothstep(petal - 0.045, petal - 0.02, r) + (1.0 - smoothstep(0.03, 0.05, r));
+	c = mix(c, mix(vec3(0.33, 0.45, 0.82), COBALT, clamp(lines + veins * 0.55, 0.0, 1.0)), body * 0.9 * seen);
+	// Distance to the stem in metres, so a brush keeps its width where the line runs slack.
+	vec2 at = p * 0.30 + 21.0;
+	float here = brus(at);
+	float stem = abs(here - 0.5) / max(length(vec2(brus(at + vec2(0.06, 0.0)), brus(at + vec2(0.0, 0.06))) - here) * 5.0, 0.04);
+	float leaf = 0.03 + 0.15 * smoothstep(0.55, 0.8, brus(p * 1.3));
+	c = mix(c, COBALT, (1.0 - smoothstep(leaf, leaf + 0.015 + px, stem)) * (1.0 - body) * 0.8 * seen);
+	float split = joint((p + vec2(brus(p * 0.5), brus(p.yx * 0.5)) * 1.4) * 0.115 + 4.0);
+	c = mix(c, c * vec3(0.55, 0.50, 0.48), (1.0 - smoothstep(0.006, 0.014 + px * 0.1, split)) * seen);
+	return mix(c, vec3(0.86, 0.60, 0.22), (1.0 - smoothstep(0.002, 0.006 + px * 0.08, split)) * seen);
+}
 // Same boundary as foundry::slag. Soften into the metal, never out over
 // the stubble. The last waves of the pour froze against the cooler edges.
 float cold_pour(inout vec3 earth, vec2 p, float grain, float broad, float px, float fade) {
@@ -179,7 +210,8 @@ vec3 verge(vec3 c, float wear, vec2 p, float broad) {
 	} }
 	float stone = (1.0 - smoothstep(0.78, 1.0, near)) * step(1.0 - 0.72 * edge, h2(vec2(lot * 91.0, lot * 7.0)));
 	float gap = smoothstep(0.78, 1.0, near) * (1.0 - smoothstep(1.0, 1.5, near)) * edge;
-	float turf = smoothstep(0.50, 0.68, brus(p * 2.6) * 0.6 + broad * 0.4) * (1.0 - smoothstep(0.35, 0.8, wear)) * edge;
+	float turf = smoothstep(0.50, 0.68, brus(p * 2.6) * 0.6 + broad * 0.4) * (1.0 - smoothstep(0.35, 0.8, wear)) * edge
+		* (1.0 - smoothstep(0.50, 0.68, c.r)); // nothing green comes up through snow or bright sand
 	c = mix(c, c * vec3(0.72, 0.78, 0.55), turf);
 	c *= 1.0 - 0.22 * gap;
 	vec3 chip = mix(c, vec3(0.60, 0.57, 0.53), 0.62) * (0.84 + 0.42 * lot);
@@ -262,8 +294,26 @@ void fragment() {
 	// Snow and salt keep their brushwork at noon instead of burning to paper.
 	f *= 1.0 - 0.17 * smoothstep(0.62, 0.95, dot(f, vec3(0.3, 0.59, 0.11)));
 	f *= mix(vec3(1.0), vec3(0.94, 1.0, 1.10), snow); // the sky lies in every crystal
+	// Smooth faces. Only ice is this blue on the ground, and only glaze carries a negative soak.
+	float ice = smoothstep(0.17, 0.25, COLOR.b - COLOR.r) * step(0.60, COLOR.b) * (1.0 - brant) * step(COLOR.a, 0.0);
+	float glazed = clamp(-UV2.y * 1.6 - 0.3, 0.0, 1.0);
+	float mirror = 0.0;
+	if (ice + glazed > 0.0) {
+		vec3 eye = mat3(INV_VIEW_MATRIX) * VIEW;
+		float px = max(world_pixel.x, world_pixel.y);
+		if (ice > 0.0) { f = mix(f, ice_look(jord, eye, px), ice); }
+		if (glazed > 0.0) {
+			// A steep face is painted along its height, a level one from above.
+			vec2 q = brant > 0.5 ? vec2(jord.x * 0.7 + jord.y * 0.7, varld.y * 1.25) : jord;
+			f = mix(f, glaze(f, q, px, stor, 1.0 - brant), glazed);
+			glazed *= 0.6 * (1.0 - smoothstep(0.08, 0.24, f.g - f.b)); // moss does not shine
+		}
+		mirror = sheen_of(NORMAL, VIEW) * max(ice, glazed * 0.5);
+		shine = max(shine, max(ice * 0.85, glazed * 0.6) * nara);
+	}
 	f = ute(f, jord);
 	ALBEDO = lin(f);
+	EMISSION = himmelsken * mirror;
 	float glod = COLOR.a;
 	if (molten.z > 0.0) {
 		// Lower motion settings hold the molten pattern still.

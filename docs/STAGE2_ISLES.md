@@ -20,7 +20,7 @@ Hold **Space** to jump and open the wing. Watch the centre of the little brass w
 
 ## Keel fires
 
-Lean over the edge of any island. Two to six fires burn on timber shelves 2.4 metres below the turf, spaced unevenly around the rim. Heat gathers under the overhang, where the rock narrows, and that warm air carries the island. Larger islands burn more fires. None sits under the middle. Soot darkens the stone above each one, a davit on the turf lowers the fuel, and a stack of split logs waits on the boards.
+Lean over the edge of any island. Two to six fires burn on timber shelves 2.4 metres below the turf, spaced unevenly around the rim. Heat gathers under the overhang, where the rock narrows, and that warm air carries the island. Larger islands burn more fires. None sits under the middle. Soot darkens the stone above each one, a davit on the turf lowers the fuel, and a stack of split logs waits on the boards. The wood comes up with the balloons that call at the quay. A sledge drags it round the rim to a roofed store beside each davit.
 
 A keel fire is an ordinary hearth. You can step down to it, light a staff there and climb back. Its column rises past the turf at 7.6 metres per second, so a wing that misses the landing can turn along the cliff and try again. The [rules](../karna/src/varld/skargard/keel.rs) and the [shelves](../klient/src/skargard/keel.rs) read the same positions.
 

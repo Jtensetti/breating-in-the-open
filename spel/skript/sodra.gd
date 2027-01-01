@@ -38,7 +38,7 @@ varying vec3 vp;
 varying vec3 wn;
 varying vec3 lp;
 varying vec3 ton;
-varying vec4 egen;   // material, stenar per varv, glöd eller sot, frö
+varying vec4 egen;   // material, stones per course, glow or soot, seed
 varying float varv;
 float h3(vec3 p) { p = fract(p * 0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
 float b3(vec3 p) {
@@ -50,7 +50,7 @@ void vertex() {
 	egen = INSTANCE_CUSTOM; ton = COLOR.rgb; varv = UV.x;
 	mat3 m = mat3(MODEL_MATRIX);
 	vec3 s2 = max(vec3(dot(m[0], m[0]), dot(m[1], m[1]), dot(m[2], m[2])), vec3(0.000001));
-	// Olika skala per axel: räkna normalen här i stället för att lita på instansmatrisen
+	// Scale differs per axis: work out the normal here instead of trusting the instance matrix
 	wn = normalize(m * (NORMAL / s2));
 	lp = VERTEX * sqrt(s2);
 	vp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -73,7 +73,7 @@ void fragment() {
 	float puls = 0.86 + 0.14 * sin(TIME * 1.7 + egen.w * 40.0) * rorelse;
 	vec3 f = ton; vec3 glod = vec3(0.0);
 	float ra = 0.92, bula = korn * 0.03, metall = 0.0, spegling = 0.0;
-	// Derivator tas utanför grenarna. Inne i dem är värdet odefinierat på en del grafikkort.
+	// Take derivatives outside the branches. Inside them some graphics cards leave the value undefined.
 	vec3 px = dFdx(vp), py = dFdy(vp);
 	float radbredd = fwidth(vp.y) / 0.46;
 	if (typ == 0) {
@@ -96,7 +96,7 @@ void fragment() {
 		float patina = smoothstep(0.5, 0.74, stor * 0.62 + korn * 0.38 + n.y * 0.1);
 		f = mix(f * (0.78 + korn * 0.44), vec3(0.27, 0.54, 0.47), patina * 0.62);
 		ra = mix(0.27, 0.72, patina) + (korn - 0.5) * 0.12; bula = korn * 0.012;
-		// Himlen speglas i blank brons. Ärgen är matt och leder inget ljus.
+		// Polished bronze mirrors the sky. Verdigris is matt and carries no light.
 		metall = 0.62 * (1.0 - 0.8 * patina); spegling = 0.5;
 	} else if (typ == 3) {
 		glod = lin(f) * egen.z * puls * (0.72 + 0.56 * korn); f *= 0.55;
@@ -201,7 +201,7 @@ void vertex() {
 	float hog = INSTANCE_CUSTOM.y;
 	ald = fract(TIME / INSTANCE_CUSTOM.z + INSTANCE_CUSTOM.x);
 	fro = INSTANCE_CUSTOM.x * 57.3; under = INSTANCE_CUSTOM.w; fa = COLOR; uv = VERTEX.xy;
-	// Samma vind som reglerna: ut från Gapet på utandning, in mot det på inandning
+	// The same wind as the rules: out from the Rift on the exhale, in towards it on the inhale
 	vec2 ut = normalize(m.xz + vec2(0.001));
 	m.xz += ut * andning * hog * 0.5 * pow(ald, 1.5) + vec2(0.2, -0.12) * hog * ald * ald;
 	m.xz += vec2(sin(fro + ald * 5.0), cos(fro * 1.7 + ald * 4.0)) * r * 0.25 * ald;
@@ -228,6 +228,8 @@ var _yta_mat: ShaderMaterial
 var _tyg_mat: ShaderMaterial
 var _brand_mat: ShaderMaterial
 var _rok_mat: ShaderMaterial
+var _town: Node3D
+var _smoked := Vector3.INF
 var _former := {}
 var _hog := {}               # "form:layer" -> [transforms, colours, own numbers]
 var _puffar: Array[Array] = []
@@ -291,7 +293,23 @@ func _alarm_tick(p: Vector3, clock: float, clapper: Variant, still: bool) -> boo
 		_alarm_mallet.basis = _alarm_axis * Basis(Vector3.RIGHT, angle)
 	return struck and source.distance_squared_to(p) <= 78.0 * 78.0
 
+## Smoke over the towns. Every column stands on a chimney with a hearth or forge below it.
+func _town_smoke(p: Vector3) -> void:
+	if p.distance_squared_to(_smoked) < 40.0 * 40.0: return
+	_smoked = p
+	if is_instance_valid(_town): _town.queue_free()
+	_borja("TownSmoke")
+	_town = _plats
+	_town.reparent(get_parent())   # this node hides in the Underfold
+	for top: Vector4 in _v.town_smoke(p):
+		var at := Vector3(top.x, top.y, top.z)
+		if top.w > 0.0: _puff(at, Color(0.36, 0.32, 0.34, 0.56), 16, 19.0, 3.2, 13.0, 0.9)
+		else: _puff(at, Color(0.84, 0.8, 0.78, 0.46), 12, 11.0 + fposmod(at.x, 5.0), 2.4, 14.0, 0.2)
+	_ut_rok()
+	_puffar = []
+
 func steg(p: Vector3, tid: float, klapp: Variant) -> void:
+	_town_smoke(p)
 	_quay_tick(p, tid, Val.v.mindre_rorelse)
 	if _alarm_tick(p, tid, klapp, Val.v.mindre_rorelse):
 		Ljud.spela("gjuten" if klapp else "sprucken", _resonans if klapp else _pan_source, 0.78)
@@ -626,6 +644,7 @@ class Hoist:
 	var load_root: Node3D
 	var spokes: Node3D
 	var _rise := INF
+	var _click := 0
 
 	func wind(rise: float) -> void:
 		if rise == _rise: return
@@ -708,7 +727,13 @@ func _quay_tick(p: Vector3, clock: float, still: bool) -> void:
 	for rig in _hoists:
 		var t := fposmod(clock + (15.0 if rig.water else 0.0), LIFT_PERIOD)
 		var lift := smoothstep(0, 10, t) - smoothstep(16, 29, t)
-		rig.wind((lift - 0.5) * (2.4 if rig.water else 4.0) * strength)
+		var rise := (lift - 0.5) * (2.4 if rig.water else 4.0) * strength
+		rig.wind(rise)
+		# The pawl falls once for every fifth of a metre of rope.
+		var tooth := int(floor(rise * 5.0))
+		if tooth != rig._click:
+			rig._click = tooth
+			if p.distance_squared_to(rig.spokes.global_position) < 60.0 * 60.0: Ljud.spela("hoist", rig.spokes.global_position, 0.5)
 
 func _vattenskal(p: Vector3, s: float, vatten: bool) -> void:
 	_lagg("skal", Transform3D(Basis.from_scale(Vector3.ONE * s), p), Color("c67a45"), BRONS)

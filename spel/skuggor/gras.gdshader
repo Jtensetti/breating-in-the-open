@@ -1,5 +1,6 @@
 shader_type spatial;
 render_mode cull_disabled, skip_vertex_transform;
+stencil_mode write, 1;   // leaves ask the outline to pass them by
 #include "ljus.gdshaderinc"
 // The mesh is built in huvud.gd, _grasmesh():
 //   UV.y   height along the blade, 0 at the root and 1 at the top

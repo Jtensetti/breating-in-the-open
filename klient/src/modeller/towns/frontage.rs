@@ -185,6 +185,26 @@ fn gate(b: &mut B, h: &Building, p: &Pigment, x: f32, y: f32, quiet: bool) {
         }
         return;
     }
+    // People's doors are cut for people. The host's opening is wider, and the
+    // posts that narrow it stand where nobody's shoulder reaches.
+    let slim = match h.kind {
+        Use::House => 0.27,
+        Use::Shop | Use::Inn => 0.2,
+        _ => 0.,
+    };
+    if slim > 0. {
+        for s in [-1., 1.] {
+            b.f(p.board).lada(X * s * (x - slim * 0.5) - Z * 0.02, slim * 0.5, y, 0.09);
+        }
+        // A pane over the door lets the day into the passage.
+        b.f(p.board).lada(Y * (y - 0.33) - Z * 0.02, x, 0.045, 0.09);
+        b.f(0xffc98a).mask(LAMP_PANE).fyr(
+            vec3(-x, y - 0.3, 0.), vec3(x, y - 0.3, 0.), vec3(x, y, 0.), vec3(-x, y, 0.),
+        );
+        for k in [-0.34, 0.34] {
+            b.f(p.beam).fyr(vec3(k * x - 0.03, y - 0.3, 0.02), vec3(k * x + 0.03, y - 0.3, 0.02), vec3(k * x + 0.03, y, 0.02), vec3(k * x - 0.03, y, 0.02));
+        }
+    }
     for s in [-1., 1.] {
         let jamb = X * s * (x + 0.072) + Z * 0.033;
         b.f(p.beam).lada(jamb, 0.088, y, 0.102);
@@ -196,7 +216,7 @@ fn gate(b: &mut B, h: &Building, p: &Pigment, x: f32, y: f32, quiet: bool) {
         // Folded leaves close against the outside of the jamb. The route
         // through a gate, including at the byre, retains its full width.
         let leaf = jamb + X * 0.154 * s + Z * 0.114;
-        let half = (x * 0.72).clamp(0.45, 0.93);
+        let half = if slim > 0. { (x - slim) * 0.5 } else { (x * 0.72).clamp(0.45, 0.93) };
         let timber = if matches!(h.kind, Use::Stable | Use::Barn) {
             p.board
         } else {

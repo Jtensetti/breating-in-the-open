@@ -404,7 +404,14 @@ fn ground(p: Vec2, r: f32, modern: bool) -> f32 {
     h = lerp(h, v, skuldra);
     let h = lerp(h, krona, mjuk(32. + bredd, 1., gard));
     let h = if i == 4 { cairnfall::relief(p,h,b,c) } else { h };
-    super::rivers::carve(p, super::wards::relief(i,p,h,b,c))
+    super::rivers::steps::carve(p, super::rivers::carve(p, super::wards::relief(i,p,h,b,c)))
+}
+
+/// Sheets of bare pack ice between the snowfields of Rimewake. As slippery as they look.
+pub fn floe(p: Vec2) -> bool {
+    p.length_squared() > HEM_R * HEM_R && p.abs().max_element() < super::LOCAL_HALF && jordbygd(p) == 0
+        && 0.7 * brus(p.x / 46., p.y / 46. + 3.) + 0.3 * brus(p.x / 15., p.y / 15.) > 0.56
+        && vag(p) > 11. && !super::wards::clear(0, p, 6.)
 }
 
 /// Soil follows the folds of the land across district boundaries.
@@ -460,7 +467,7 @@ pub(super) fn vaxt(p: Vec2, s: f32, t: f32, grove: Option<super::woodland::Stand
     use Objekt::*;
     let i = bygd(p);
     let (vag, _, torg) = leder(p, i);
-    if super::rivers::sample(p).is_some() || super::wards::clear(i,p,0.) || vag < 6. || torg < 3. || (i == 4 && cairnfall::clear(p)) {
+    if super::rivers::sample(p).is_some() || super::wards::clear(i,p,0.) || floe(p) || vag < 6. || torg < 3. || (i == 4 && cairnfall::clear(p)) {
         return None;
     }
     if let Some(a)=super::strand::at(p) {return super::strand::vegetation(a,p,s,t);}

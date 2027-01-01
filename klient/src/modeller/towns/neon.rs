@@ -7,8 +7,9 @@ pub(super) const NEON: f32 = 13.;
 const INK: u32 = 0x1b1729;
 const WARM: u32 = 0xffd686;
 const PAPER: u32 = 0xffecd3;
+// Lamp light through painted glass: warm first, and never a raw primary.
 const LIGHTS: [u32; 9] = [
-    0xff2444, 0x22f3ef, 0xff51a8, 0xff8726, 0xffcc34, 0x5ca7ff, 0x42ffc1, 0xef4bf1, 0xff4821,
+    0xe24a55, 0x5cc9c6, 0xe8789f, 0xf09a4c, 0xf5cd68, 0x7ea9dc, 0x77cfa6, 0xbd79c4, 0xe86c45,
 ];
 fn ink(seed: u32) -> u32 {
     LIGHTS[(seed as usize) % LIGHTS.len()]
@@ -18,9 +19,9 @@ pub(super) fn paint(seed: u32) -> Pigment {
         [0x675965, 0x35384e, 0x2b4d59, 0x624b56, 0x575778, 0x385065][(seed >> 13) as usize % 6];
     let dye = ink(seed);
     let trim = if dye == LIGHTS[1] || seed & 4 == 0 {
-        0xff483a
+        0xe86050
     } else {
-        0x3dedff
+        0x74cdd6
     };
     let stone = mix(lime, INK, 151);
     Pigment {

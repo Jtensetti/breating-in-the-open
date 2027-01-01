@@ -419,7 +419,7 @@ fn crow(b: &mut B, house: House, (hx, hz): (f32, f32), (eave, ridge): (f32, f32)
                     b.f(RED).lada(vec3(s * x, 3.1, hz + 0.3), 0.27, 0.16, 0.245);
                     if near { b.f(0xcf9a4c).mask(BRONS).lada(vec3(s * x, 2.88, hz + 0.3), 0.275, 0.035, 0.25).lada(vec3(s * x, 3.32, hz + 0.3), 0.275, 0.035, 0.25); }
                 }
-                b.hung(|b| { b.f(RED).duk(vec3(s * 4.5 - 0.7, 1.4, hz + 0.36), vec3(s * 4.5 + 0.7, 1.4, hz + 0.36), vec3(s * 4.5 + 0.7, 4.7, hz + 0.3), vec3(s * 4.5 - 0.7, 4.7, hz + 0.3)); });
+                b.folds(|b| { b.f(RED).duk(vec3(s * 4.5 - 0.7, 1.4, hz + 0.36), vec3(s * 4.5 + 0.7, 1.4, hz + 0.36), vec3(s * 4.5 + 0.7, 4.7, hz + 0.3), vec3(s * 4.5 - 0.7, 4.7, hz + 0.3)); });
             }
             for k in [1, 3] { for x in [-5.2, -1.8, 1.6, 5.] { side(b, k, x, 2.9, 0.65, 0.95); } }
         }
@@ -721,7 +721,7 @@ fn watch(b: &mut B, near: bool) {
 /// Red cloth that the wind carries out from a pole.
 pub(crate) fn streamer(b: &mut B, p: Vec3, long: f32, wide: f32, near: bool) {
     let n = if near { 9 } else { 4 };
-    b.hung(|b| {
+    b.folds(|b| {
         let q = |k: i32, low: f32| {
             let t = k as f32 / n as f32;
             // The tail sinks and splits.

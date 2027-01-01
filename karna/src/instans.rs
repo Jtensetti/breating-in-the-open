@@ -346,12 +346,12 @@ mod test {
     fn kartorna_ar_hela_och_gar_att_losa() {
         for m in 0..MALLAR.len() {
             let k = MALLAR[m].karta;
-            assert!(k.iter().all(|r| r.len() == k[0].len()), "{}: ojämna rader {:?}", MALLAR[m].namn[0], k.iter().map(|r| r.len()).collect::<Vec<_>>());
+            assert!(k.iter().all(|r| r.len() == k[0].len()), "{}: uneven rows {:?}", MALLAR[m].namn[0], k.iter().map(|r| r.len()).collect::<Vec<_>>());
             let i = Instans::ny(m);
             for f in i.fynd() {
                 // Reachable from the start in at least one of the two phases of the breath, with gates open
                 let v = [0.0, 40.0].iter().any(|&t| i.vag(i.start, f.pos, t, |_, _| false).is_some());
-                assert!(v, "{}: {:?} vid {:?} går inte att nå", MALLAR[m].namn[0], f.sort, i.vid(f.pos.x, f.pos.z));
+                assert!(v, "{}: {:?} at {:?} cannot be reached", MALLAR[m].namn[0], f.sort, i.vid(f.pos.x, f.pos.z));
             }
             assert!(i.fynd().iter().any(|f| f.sort == Sort::Kista));
         }

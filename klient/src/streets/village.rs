@@ -307,7 +307,7 @@ fn stand(b: &mut B, world: &Varld, piece: &Piece, near: bool) {
         }
         Kind::Banner => {
             b.f(WOOD[2]).ror(vec3(0., -0.4, 0.), vec3(0., h, 0.), 0.09, 0.07, 6).ror(vec3(-w - 0.15, h - 0.25, 0.1), vec3(w + 0.15, h - 0.25, 0.1), 0.05, 0.05, 5);
-            b.hung(|b| {
+            b.folds(|b| {
                 b.f(0xb5352c).duk(vec3(-w, h - 2.5, 0.14), vec3(w, h - 2.5, 0.14), vec3(w, h - 0.28, 0.12), vec3(-w, h - 0.28, 0.12));
                 for s in [-1., 1.] { let (p, q) = (vec3(0., h - 2.5, 0.14), vec3(s * w, h - 2.5, 0.14)); let t = vec3(s * w * 0.5, h - 3., 0.15); b.tri(p, q, t); b.tri(q, p, t); }
                 // Two wings and a beak in pale thread.

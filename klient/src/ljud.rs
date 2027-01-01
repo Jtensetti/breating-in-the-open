@@ -1,4 +1,5 @@
 //! Local synthesis of sound effects, ambience and music. No recorded samples.
+pub mod life;
 mod river;
 use godot::prelude::*;
 use std::f32::consts::TAU;
@@ -14,7 +15,7 @@ fn env(t: f32, a: f32, d: f32) -> f32 { if t < a { t / a } else { (-(t - a) / d)
 
 /// A sound is described by layers: noise through a sliding filter, and tones that slide.
 struct Lager { start: f32, a: f32, d: f32, styrka: f32, sort: Sort }
-enum Sort { /** från Hz, till Hz, q */ Brus(f32, f32, f32), /** från Hz, till Hz, tid för glid, övertoner */ Ton(f32, f32, f32, f32), /** Klang: grundton och oharmoniska deltoner */ Klang(f32), Gnister(f32) }
+enum Sort { /** from Hz, to Hz, q */ Brus(f32, f32, f32), /** from Hz, to Hz, time to glide, overtones */ Ton(f32, f32, f32, f32), /** Chime: a ground tone and inharmonic partials */ Klang(f32), Gnister(f32) }
 fn brus(start: f32, a: f32, d: f32, styrka: f32, f0: f32, f1: f32, q: f32) -> Lager { Lager { start, a, d, styrka, sort: Sort::Brus(f0, f1, q) } }
 fn ton(start: f32, a: f32, d: f32, styrka: f32, f0: f32, f1: f32, g: f32, o: f32) -> Lager { Lager { start, a, d, styrka, sort: Sort::Ton(f0, f1, g, o) } }
 fn klang(start: f32, d: f32, styrka: f32, f: f32) -> Lager { Lager { start, a: 0.002, d, styrka, sort: Sort::Klang(f) } }
@@ -110,7 +111,7 @@ fn recept(namn: &str) -> Vec<Lager> {
         "suck" => vec![brus(0.0, 0.5, 0.6, 0.4, 500.0, 1800.0, 0.5), klang(0.25, 1.4, 0.24, 587.0), klang(0.4, 1.4, 0.22, 740.0), klang(0.55, 1.6, 0.22, 880.0)],
         "bjuden" => vec![klang(0.0, 0.5, 0.3, 659.0), klang(0.14, 0.7, 0.3, 988.0)],
         "tal" => vec![ton(0.0, 0.01, 0.05, 0.25, 260.0, 320.0, 0.05, 0.4), ton(0.09, 0.01, 0.05, 0.22, 330.0, 270.0, 0.05, 0.4), ton(0.18, 0.01, 0.07, 0.2, 290.0, 230.0, 0.06, 0.4)],
-        _ => vec![],
+        _ => life::recipe(namn),
     }
 }
 /// The five raid leaders, heard as they gather for a blow. Iron, sparks, ice, embers and stone.
@@ -209,10 +210,11 @@ impl Drop for Ljudverk {
 
 #[godot_api]
 impl Ljudverk {
-    #[func] fn namn() -> VarArray { NAMN.iter().map(|n| n.to_variant()).collect() }
+    #[func] fn namn() -> VarArray { NAMN.iter().chain(&life::NAMES).chain(&life::MOBS).map(|n| n.to_variant()).collect() }
     /// Mono, 16 bitar, 32 kHz.
     #[func] fn ljud(namn: GString) -> PackedByteArray { pcm(synt(&recept(&namn.to_string())).into_iter()) }
     #[func] fn vind() -> PackedByteArray { pcm(vind().into_iter()) }
+    #[func] fn crowd() -> PackedByteArray { pcm(life::crowd().into_iter()) }
     #[func] fn river(kind: i32) -> PackedByteArray { pcm(river::ambience(kind).into_iter()) }
     /// Stereo, 16 bits, 32 kHz, seamless loop.
     /// Done in its own thread. Answers empty until the piece is ready.
@@ -249,7 +251,7 @@ mod test {
     }
     #[test]
     fn alla_ljud_hors_och_skaver_inte() {
-        for n in NAMN { let v = synt(&recept(n)); assert!(v.iter().all(|x| x.is_finite()), "{n} har ogiltiga värden"); let m = v.iter().fold(0.0f32, |a, b| a.max(b.abs())); assert!(m > 0.1 && m <= 1.0, "{n}: {m}"); assert!(v.last().unwrap().abs() < 0.02, "{n} klipps av"); }
+        for n in NAMN.into_iter().chain(life::NAMES).chain(life::MOBS) { let v = synt(&recept(n)); assert!(v.iter().all(|x| x.is_finite()), "{n} has invalid values"); let m = v.iter().fold(0.0f32, |a, b| a.max(b.abs())); assert!(m > 0.1 && m <= 1.0, "{n}: {m}"); assert!(v.last().unwrap().abs() < 0.02, "{n} is clipped"); }
         for i in 0..MUSIK { let v = musik(i); let m = v.iter().map(|x| x[0].abs()).fold(0.0f32, f32::max); assert!(m > 0.2 && m <= 1.0 && v.iter().all(|x| x[0].is_finite()), "musik {i}: {m}"); let hopp = (v[0][0] - v[v.len() - 1][0]).abs(); assert!(hopp < 0.25, "skarv i musik {i}: {hopp}"); }
     }
 }

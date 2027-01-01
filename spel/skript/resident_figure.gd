@@ -39,6 +39,10 @@ var _spin := 0.0
 var _look := Vector2.ZERO
 var _own := 0.0
 var _slope := Vector2.ZERO
+## Height of one step indoors, STOREY / TREADS in architecture.rs.
+const RISE := 3.4 / 22.0
+var _floor := 0.0
+var _stair := false
 var _stoop := 0.0
 var _held: MeshInstance3D
 # Rain in the cloth and snow on it, from 0 to 1. Then the air against the cloth.
@@ -129,6 +133,15 @@ func stand(at: Vector3, yaw: float, slope: Vector2, eye: Vector3, delta: float) 
 		_speed = lerpf(_speed, minf(Vector2(at.x - _at.x, at.z - _at.z).length() / delta, 3.0), ease)
 		_spin = lerpf(_spin, clampf(angle_difference(_yaw, yaw) / delta, -4.0, 4.0), ease)
 		_drift = lerpf(_drift, _speed, 1.0 - exp(-3.0 * delta))
+		# Outdoors `slope` is the ground. Indoors only a stair climbs this fast.
+		var way := Vector2(at.x - _at.x, at.z - _at.z)
+		var climb := (at.y - _at.y) / maxf(way.length(), 0.0001)
+		if slope != Vector2.ZERO or _speed > 0.3 and absf(climb) < 0.2: _stair = false
+		elif _speed > 0.3 and absf(climb) < 1.5:
+			if not _stair: _floor = _at.y
+			_stair = true
+			slope = way.normalized() * climb
+		elif _stair: slope = _slope
 		_slope = _slope.lerp(slope, ease)
 		_at = at
 		_yaw = yaw
@@ -145,6 +158,7 @@ func stand(at: Vector3, yaw: float, slope: Vector2, eye: Vector3, delta: float) 
 		return
 	var hill := Vector2(facing.x.x * _slope.x + facing.x.z * _slope.y, facing.z.x * _slope.x + facing.z.z * _slope.y)
 	mat.set_shader_parameter("slope", hill)
+	mat.set_shader_parameter("tread", Vector2(RISE, fposmod(at.y - _floor, RISE)) if _stair else Vector2.ZERO)
 	# Half a hip's width to the side. Ahead, half a stride.
 	mat.set_shader_parameter("sink", -(0.10 * absf(hill.x) + (0.04 + 0.13 * minf(_speed, 1.5)) * absf(hill.y)))
 	mat.set_shader_parameter("look", _gaze(facing.inverse() * (eye - at), delta))

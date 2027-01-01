@@ -40,7 +40,7 @@ pub struct Session {
     pub andra: HashMap<u64, Granne>, pub falt: HashMap<(i32, i32), Falt>, pub borta: HashSet<u32>,
     pub varld: Rc<Varld>, pub rum: Rum, pub mall: Option<u8>, tid0: f64, tidms: u64, pub tempo: f64,
     seq: u32, ack: u32, pub tick: u32, historik: VecDeque<Indata>, pub ut: Vec<TillKlient>, pub nekad: String,
-    pub dalig_in: Option<Dalignat>, pub dalig_ut: Option<Dalignat>, pub byten: u32, pub omlogg: u32, pub bytes_in: u64, pub max_tyst: u64,
+    pub dalig_in: Option<Dalignat>, pub dalig_ut: Option<Dalignat>, pub byten: u32, pub omlogg: u32, pub bytes_in: u64, pub bytes_out: u64, pub max_tyst: u64,
     pub skicka_var: u32, osant: u32,
 }
 fn slumpfro() -> u64 { use std::hash::{BuildHasher, Hasher}; std::collections::hash_map::RandomState::new().build_hasher().finish() }
@@ -50,13 +50,13 @@ impl Session {
         Self::with_origin(adress, namn, nyckel, varld, 0)
     }
     pub fn with_origin(adress: &str, namn: &str, nyckel: &str, varld: Rc<Varld>, origin: u8) -> std::io::Result<Self> {
-        let hjarta = adress.to_socket_addrs()?.find(|a| a.is_ipv4()).ok_or(std::io::Error::other("ingen adress"))?;
+        let hjarta = adress.to_socket_addrs()?.find(|a| a.is_ipv4()).ok_or(std::io::Error::other("no address"))?;
         let sock = UdpSocket::bind("0.0.0.0:0")?;
         sock.set_nonblocking(true)?;
         let mut s = Session {
             origin, look: None, sock, hjarta, namn: namn.into(), nyckel: nyckel.into(), start: Instant::now(), slump: Slump(slumpfro()), vag: vec![], fas: Fas::Loggar, senast_lage: 0, forsok: 0,
             journal: Default::default(), back: None, mote: None, id: 0, jag: Default::default(), har: false, mer: Default::default(), vmer: Default::default(), andra: HashMap::new(), falt: HashMap::new(), borta: HashSet::new(), varld, rum: Rum::Varld, mall: None,
-            tid0: 0.0, tidms: 0, tempo: 1.0, seq: 0, ack: 0, tick: 0, historik: VecDeque::new(), ut: vec![], nekad: String::new(), dalig_in: None, dalig_ut: None, byten: 0, omlogg: 0, bytes_in: 0, max_tyst: 0, skicka_var: 1, osant: 0,
+            tid0: 0.0, tidms: 0, tempo: 1.0, seq: 0, ack: 0, tick: 0, historik: VecDeque::new(), ut: vec![], nekad: String::new(), dalig_in: None, dalig_ut: None, byten: 0, omlogg: 0, bytes_in: 0, bytes_out: 0, max_tyst: 0, skicka_var: 1, osant: 0,
         };
         s.logga_in();
         Ok(s)
@@ -214,6 +214,7 @@ impl Session {
         if let Some(d) = &mut self.dalig_ut { for p in d.ut(nu) { let (a, q) = p.split_at(6); let adr = SocketAddr::from(([a[0], a[1], a[2], a[3]], u16::from_le_bytes([a[4], a[5]]))); let _ = self.sock.send_to(q, adr); } }
     }
     fn sand(&mut self, nu: u64, a: SocketAddr, p: Vec<u8>) {
+        self.bytes_out += p.len() as u64;
         if let (Some(d), SocketAddr::V4(v)) = (&mut self.dalig_ut, a) { let mut q = v.ip().octets().to_vec(); q.extend(v.port().to_le_bytes()); q.extend(p); d.in_(nu, q); } else { let _ = self.sock.send_to(&p, a); }
     }
     pub fn omgivning<'a>(&'a self, extra: &'a [Hinder], falt: &'a dyn Fn(i32, i32) -> Option<Falt>, borta: &'a dyn Fn(u32) -> bool) -> Omgivning<'a> { Omgivning { varld: &self.varld, rum: &self.rum, tid: self.tid(), extra, falt, borta } }

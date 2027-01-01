@@ -364,7 +364,7 @@ func eye_height(q: Vector2) -> float:
 
 func _input(e: InputEvent) -> void:
 	if not active:
-		if e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_F8:
+		if e is InputEventKey and e.pressed and not e.echo and e.keycode == KEY_F8 and OS.has_feature("editor"):
 			open()
 		if active: get_viewport().set_input_as_handled()
 		return

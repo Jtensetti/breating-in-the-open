@@ -249,3 +249,21 @@ The first 8 × 8 km home chart pass ran at `6a7d1aec05e05978aec5c86997f8b343cccf
 | Visual review | The native window could not open in the build session. Internal software renders used the two-metre surface, the actual roof dimensions and simplified lighting. Live GPU rendering and frame times remain unverified. |
 
 The export template disallows a scene override. The survey fixture ran against the exported pack in the Godot editor binary. A test-only change after packaging uses the normal game shutdown to stop audio playback before the fixture exits. That rerun passed with the exported extension and no leaked audio instances. The playable code is unchanged.
+
+## Terrain viewer for builders
+
+Run the project from the Godot editor or its command line. On the title screen, choose **Terrain** or press **F8**. An exported game has neither the button nor the key. This opens a free camera without connecting to a server or loading a traveller. The same terrain appears in plain grey with fixed light. Buildings, plants, people and water surfaces are hidden. The dry view lets you trace the bed beneath a lake.
+
+* **B** opens the settlement survey. **Left / Right** change places and **1 / 2 / 3** change layers. **G** takes you to the street or back to the skyline. Walk with **WASD** and look with the mouse. Use **Up / Down** to visit different buildings. **Space** takes you inside and cycles through the floors. Use **V** to hide trees, **H** to hide the caption or **B** to return to the terrain. **Esc** closes the survey.
+* In the settlement survey press **J** to step through nine street and rooftop views. Start at Lantern Cut after dark, visit the Cloth Steps, then look up at the Copper Exchange. **N** changes the local preview lighting. At the exchange, **Space** enters the lobby and twelve more presses reach the thirteenth floor. Press **G** to fly out over the market.
+* **C** switches between grey relief and the colours of the nearby ground. Compare the two rows of buoys at Candlewick or look for the double wheel marks at Ovenbird. The colour setting follows you between layers until you close the survey.
+* **Tab** switches between the home chart and the outer world. Pick one of twenty outer locations with **Left / Right**. Switch layers to look up or down at the same location.
+* **V** shows the vegetation and water at an outer location. At Larkwood, switch between the valley, Sky Larch and the roots below. Use **R** to follow the flow with the canopy in view. **Home** clears both overlays. The living world shows vegetation automatically.
+* At an outer landmark press **G** for eye level. Use **WASD** and the mouse, hold **Shift** to move faster. Go over the ridge or follow its lower end, then turn around to find the return landmark. **Home** resets the view. Press **G** again to fly. This camera follows the ground without simulating stamina or climbing.
+* **M** opens a relief of the 800 × 800 km world. Choose a dot to see all three layers there, or click anywhere to move the survey camera. A patch of open sky can be empty. Press **M** again to close the relief without moving.
+* **1** opens The Reach, **2** The High Drift and **3** The Underfold.
+* **Left / Right** cycle through places. On The Reach, start with **Left** to look along Split Shade beneath the rock. **Home** returns to the current viewpoint.
+* Look with the mouse. Fly with **WASD**, use **Q / E** to descend or rise and hold **Shift** to cross a valley quickly. **Ctrl** adds a second speed boost.
+* **H** hides or shows the controls. **Esc** returns to the title. Choose **Play on this computer** for walking, climbing and landing with normal collisions.
+
+During play, the **World** tab shows the same extent and lets you set a compass bearing. **Leth** marks the way home. Zoom in on the regional charts for roads and individual settlements. The normal map keeps your traveller in place.

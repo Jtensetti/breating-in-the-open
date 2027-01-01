@@ -4,6 +4,9 @@ use karna::{Vec3, vec3};
 
 /// What the surface is. The shader colours cloth by people and skin by person.
 pub const RAK: f32 = 0.0;
+/// Forged iron. Every smith's pigment gets it without asking, see `B::f`.
+pub const JARN: f32 = 20.0;
+const IRONS: [u32; 5] = [0x373245, 0x38434b, 0x3c3942, 0x3e3442, 0x4b5266];
 pub const TYG: f32 = 1.0;
 pub const HUD: f32 = 2.0;
 pub const HAR: f32 = 3.0;
@@ -28,6 +31,20 @@ pub const HUNG: f32 = 14.0;
 pub struct Nat { pub p: Vec<Vec3>, pub n: Vec<Vec3>, pub f: Vec<[f32; 4]>, pub uv: Vec<[f32; 2]>, pub led: Vec<[f32; 4]> }
 impl Nat {
     pub fn tom(&self) -> bool { self.p.is_empty() }
+    /// Cuts every triangle from `from` on with a side longer than `side` into four.
+    fn split(&mut self, from: usize, side: f32) {
+        for t in (from..self.p.len()).step_by(3) {
+            let p = [self.p[t], self.p[t + 1], self.p[t + 2]];
+            if (0..3).all(|i| p[i].distance(p[(i + 1) % 3]) <= side) { continue; }
+            let mid = [(p[0] + p[1]) * 0.5, (p[1] + p[2]) * 0.5, (p[2] + p[0]) * 0.5];
+            for q in [[mid[0], p[1], mid[1]], [mid[2], mid[1], p[2]], mid] {
+                for v in q {
+                    self.p.push(v); self.n.push(self.n[t]); self.f.push(self.f[t]); self.uv.push(self.uv[t]); self.led.push(self.led[t]);
+                }
+            }
+            (self.p[t + 1], self.p[t + 2]) = (mid[0], mid[2]);
+        }
+    }
     /// Turns the facets of a tree's foliage into one soft mass. Corners that meet
     /// share a normal and a tone, every normal leans out from the heart of the
     /// crown, and the underside sinks into shade.
@@ -75,7 +92,7 @@ pub struct B { pub nat: Nat, pub m: M4, pub farg: [f32; 3], pub ben: f32, pub ma
 impl Default for B { fn default() -> Self { B { nat: Nat::default(), m: M4::ETT, farg: [1.0; 3], ben: 0.0, mask: RAK, led: [0.0, 0.0, 0.0, -99.0], ton: 0.06 } } }
 impl B {
     pub fn ny() -> Self { Self::default() }
-    pub fn f(&mut self, h: u32) -> &mut Self { self.farg = rgb(h); self.mask = RAK; self }
+    pub fn f(&mut self, h: u32) -> &mut Self { self.farg = rgb(h); self.mask = if IRONS.contains(&h) { JARN } else { RAK }; self }
     pub fn mask(&mut self, m: f32) -> &mut Self { self.mask = m; self }
     /// Choose a bone: the joint that everything after this hangs from.
     pub fn ben(&mut self, b: i32, led: Vec3, kna: f32) -> &mut Self { self.ben = b as f32; self.led = [led.x, led.y, led.z, kna]; self }
@@ -164,6 +181,14 @@ impl B {
         }
         self
     }
+    /// Hung cloth with joints to bend at. For the large banners, which would swing like boards.
+    pub fn folds(&mut self, f: impl FnOnce(&mut B)) -> &mut Self {
+        self.hung(|b| {
+            let from = b.nat.p.len();
+            f(b);
+            for _ in 0..2 { b.nat.split(from, 0.85); }
+        })
+    }
     /// Thin cloth that shows from both sides.
     pub fn duk(&mut self, a: Vec3, b: Vec3, c: Vec3, d: Vec3) -> &mut Self { self.fyr(a, b, c, d); self.fyr(d, c, b, a); self }
 }
@@ -174,8 +199,13 @@ mod tests {
     #[test]
     fn hung_cloth_is_held_at_the_top() {
         let mut b = B::ny();
-        b.hung(|b| { b.duk(vec3(0., 3., 0.), vec3(1., 3., 0.), vec3(1., 1., 0.), vec3(0., 1., 0.)); });
+        b.folds(|b| { b.duk(vec3(0., 3., 0.), vec3(1., 3., 0.), vec3(1., 1., 0.), vec3(0., 1., 0.)); });
         for (p, led) in b.nat.p.iter().zip(&b.nat.led) { assert_eq!(led[..2], [3. - p.y, 2.]); }
+        // It bends in the middle, and no corner of the cut has turned over or gone missing.
+        assert!(b.nat.p.iter().any(|p| p.y == 2.));
+        let area: f32 = b.nat.p.chunks(3).map(|t| (t[1] - t[0]).cross(t[2] - t[0]).length() * 0.5).sum();
+        assert!((area - 4.).abs() < 1e-4, "{area}");
+        for (t, n) in b.nat.p.chunks(3).zip(b.nat.n.chunks(3)) { assert!((t[1] - t[0]).cross(t[2] - t[0]).dot(n[0]) < 0.); }
     }
     #[test]
     fn hjulets_utsidor_vander_utat() {
@@ -189,7 +219,7 @@ mod tests {
                 let v = vec3(p.x,p.y,0.);
                 n.dot(v) * (v.length()-0.9)
             };
-            assert!(sida > 0., "Felvänd yta vid {p}");
+            assert!(sida > 0., "Face turned the wrong way at {p}");
         }
     }
 }

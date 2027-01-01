@@ -136,7 +136,7 @@ pub fn ran_byte(varde: u32) -> u32 { (varde / 2).min(KARAVAN_INSATS * 3 / 4) }
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Belagring { pub av: u32, pub start: f64, pub slut: f64 }
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
-pub struct Basskydd { pub belagring: Option<Belagring>, pub fri_till: f64, /** Timmen på dygnet (UTC) då försvararna vill slåss. */ pub timme: u8 }
+pub struct Basskydd { pub belagring: Option<Belagring>, pub fri_till: f64, /** The hour (UTC) when the defenders want to fight. */ pub timme: u8 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Nej { EgenBas, RedanBelagrad, Skyddad, ForNybildad }
 impl Basskydd {
@@ -178,10 +178,10 @@ mod test {
         let mut s = Samhalle::default();
         let fore = s.par[par(0, 1)];
         for i in 0..1000 { s.samarbete((1, 0), (2, 1), Gemensamt::Handel, i as f64); }
-        assert!(s.par[par(0, 1)] - fore < 1.1, "två vänner flyttar den knappt");
-        assert!(!s.samarbete((1, 0), (3, 0), Gemensamt::Raid, 0.0), "samma folk räknas inte");
+        assert!(s.par[par(0, 1)] - fore < 1.1, "two friends hardly move it");
+        assert!(!s.samarbete((1, 0), (3, 0), Gemensamt::Raid, 0.0), "the same people does not count");
         for i in 0..200 { s.samarbete((10 + i, 0), (1000 + i, 1), Gemensamt::Dungeon, 0.0); }
-        assert_eq!(s.relation(0, 1, 0.0), Relation::Allierade, "många olika spelare gör skillnad");
+        assert_eq!(s.relation(0, 1, 0.0), Relation::Allierade, "many different players make a difference");
         for _ in 0..12 { s.svek(1, 0, Svek::Ran); }
         assert_eq!(s.relation(0, 1, 0.0), Relation::Fientliga);
     }
@@ -198,12 +198,12 @@ mod test {
         let mut s = Samhalle::default();
         for _ in 0..1000 { assert!(s.erovra(0, [3, 3, 0, 0], 1.0, 0.0).is_none()); }
         let t = (0..1000).position(|_| s.erovra(0, [1, 0, 0, 0], 1.0, 0.0).is_some()).unwrap();
-        assert!((40..60).contains(&t), "en ensam behöver {t} s");
+        assert!((40..60).contains(&t), "one alone needs {t} s");
         assert_eq!(s.vindpelare[0].agare, Some(0));
         let t = (0..1000).position(|_| s.erovra(0, [0, 500, 0, 0], 1.0, 0.0).is_some()).unwrap();
-        assert!(t >= 6, "en horde får inte ta den på en gång: {t}");
+        assert!(t >= 6, "a horde must not take it at once: {t}");
         let fore = s.par[par(0, 1)];
-        assert!(fore < Samhalle::default().par[par(0, 1)], "erövring sänker förtroendet");
+        assert!(fore < Samhalle::default().par[par(0, 1)], "conquest lowers trust");
         s.befria(0.0);
         assert!((0..1000).all(|_| s.erovra(0, [0, 0, 9, 0], 1.0, 5.0).is_none()), "vapenvila");
     }
@@ -223,7 +223,7 @@ mod test {
         for b in [0, 3, 100, 5000] { assert!(skottpengar(b) <= b); }
         let mut b = Brott::default();
         b.begatt(0.0); assert!(b.markt(1700.0) && !b.markt(1900.0));
-        b.begatt(0.0); assert!(b.markt_till > 3600.0, "upprepade brott straffas hårdare");
+        b.begatt(0.0); assert!(b.markt_till > 3600.0, "repeated crimes are punished harder");
     }
     #[test]
     fn belagring_kan_inte_overrumpla() {
@@ -234,7 +234,7 @@ mod test {
         assert!(g.start >= 30.0 * TIMME && (g.start / TIMME) % 24.0 == 19.0);
         assert_eq!(b.forklara(7, 5, -1e9, 11.0 * TIMME), Err(Nej::RedanBelagrad));
         assert!(!b.sarbar(6, g.start - 1.0) && b.sarbar(6, g.start + 1.0) && !b.sarbar(7, g.start + 1.0) && !b.sarbar(6, g.slut));
-        assert_eq!(b.forklara(7, 5, -1e9, g.slut + DYGN), Err(Nej::Skyddad), "vila efteråt");
+        assert_eq!(b.forklara(7, 5, -1e9, g.slut + DYGN), Err(Nej::Skyddad), "rest afterwards");
     }
     #[test]
     fn baser_har_inget_tak_men_kraver_plats() {
@@ -245,5 +245,5 @@ mod test {
         assert!(!far_bygga_bas(crate::varld::by(0), std::iter::empty()));
     }
     #[test]
-    fn ran_ar_aldrig_en_pengamaskin() { for d in [100.0, 800.0, 2000.0] { let v = karavan_varde(d); assert!(ran_byte(v) < v); assert!(ran_byte(v) < KARAVAN_INSATS, "vänner tjänar på att råna varandra"); } }
+    fn ran_ar_aldrig_en_pengamaskin() { for d in [100.0, 800.0, 2000.0] { let v = karavan_varde(d); assert!(ran_byte(v) < v); assert!(ran_byte(v) < KARAVAN_INSATS, "friends gain by robbing each other"); } }
 }

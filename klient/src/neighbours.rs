@@ -1,6 +1,7 @@
 //! The people of the outer districts, drawn from karna's register. Everyone
 //! here has a bed, a family and a day of their own (`towns::people`). This
 //! file only decides who is near enough to be worked out and shown.
+use crate::ljud::life;
 use crate::residents::{CRAFT, IDLE, Stance, WALK};
 use karna::varld::Varld;
 use karna::kropp::ground::rain;
@@ -42,6 +43,7 @@ struct Shown {
     stance: Stance,
     /// When the traveller last spoke with them.
     greeted: f64,
+    indoors: Option<bool>,
 }
 #[derive(Default)]
 pub struct Neighbours {
@@ -59,6 +61,8 @@ pub struct Neighbours {
     pub chat: Option<(u64, u64, u64)>,
     /// Hearths with somebody awake beside them, for the lights.
     pub hearths: Vec<Vec3>,
+    /// What their hands and doors sound like this frame.
+    pub sounds: Vec<(&'static str, Vec3, f32)>,
     serial: u32,
 }
 
@@ -170,11 +174,12 @@ impl Neighbours {
             }
             self.serial = (self.serial + 1) % SERIAL;
             let serial = SERIAL + self.serial;
-            self.lives.entry(life.person.id()).or_insert(Shown { life, serial, model, worn: model, due: 0., stance: Stance::default(), greeted: f64::MIN });
+            self.lives.entry(life.person.id()).or_insert(Shown { life, serial, model, worn: model, due: 0., stance: Stance::default(), greeted: f64::MIN, indoors: None });
         }
 
         self.close = None;
         self.hearths.clear();
+        self.sounds.clear();
         let dark = people::dark(t);
         let mut close = 2.6;
         let mut near = vec![];
@@ -188,6 +193,7 @@ impl Neighbours {
                 // Nobody walks faster than 1.5 m/s. Leave room for a glider.
                 s.due = t + ((d - reach) / 40.).clamp(0.1, 6.) as f64;
                 s.stance = Stance::default();
+                s.indoors = None;
                 continue;
             }
             // Lit for cooking, and for company after dark.
@@ -231,6 +237,21 @@ impl Neighbours {
                 let ground = if d < 45. { world.hojd(goal.x, goal.z, l == Layer::Under) } else { goal.y };
                 if (ground - goal.y).abs() < 1.2 {
                     goal.y = ground;
+                }
+            }
+            if d < INSIDE {
+                if s.indoors.replace(now.indoors).is_some_and(|was| was != now.indoors) && now.doing == Doing::Walk {
+                    self.sounds.push(("door", goal + Vec3::Y, 0.55));
+                }
+                let bench = match now.doing {
+                    Doing::Work => s.life.work.and_then(|w| life::bench(w.1)),
+                    Doing::Cook => Some(("work_pan", 2.3)),
+                    _ => None,
+                };
+                if let Some((name, every)) = bench
+                    && life::beat(t, dt, s.serial as f32 * 0.37, every, true)
+                {
+                    self.sounds.push((name, now.at.at + Vec3::Y, 0.6));
                 }
             }
             let id = s.life.person.id();
@@ -373,5 +394,36 @@ mod tests {
             std::thread::sleep(std::time::Duration::from_millis(5));
         }
         assert!(home.distance(eye) > 330. && n.lives.get(&id).is_some_and(|s| s.stance != Stance::default()), "{} m, known {}, {} people", home.distance(eye), n.lives.contains_key(&id), n.lives.len());
+    }
+
+    /// A measurement, printed for docs/production/evidence. Run it alone with `--ignored --nocapture`.
+    #[test]
+    #[ignore]
+    fn what_residents_cost() {
+        let world = Varld::default();
+        let sort = |mut v: Vec<f64>| { v.sort_by(f64::total_cmp); v };
+        for i in 0..6 {
+            let d = people::district(i);
+            let town = d.town;
+            let middle = town.buildings.iter().map(|b| b.pos).sum::<Vec3>() / town.buildings.len() as f32;
+            let eye = town.buildings.iter().min_by(|a, b| a.pos.distance(middle).total_cmp(&b.pos.distance(middle))).unwrap().pos + Vec3::Y * 1.7;
+            let clock = 1440. * 3. + 90.;
+            let mut lives: Vec<Life> = town.buildings.iter().filter(|b| b.pos.distance(eye) < 120.).flat_map(|b| d.family(b, 0)).collect();
+            let plans = sort(lives.iter_mut().map(|l| { let s = std::time::Instant::now(); l.at(clock); s.elapsed().as_secs_f64() * 1e6 }).collect());
+            let mut n = Neighbours::default();
+            n.cast((0..96).map(|i| [(i / 3 % 4) as f32, (i % 3) as f32, 0.5, (i / 12) as f32]));
+            let (mut rows, mut steps) = (vec![], vec![]);
+            for k in 0..500 {
+                rows.clear();
+                let s = std::time::Instant::now();
+                n.step(&world, clock + k as f64 / 30., eye, None, 1. / 30., 60, 120., &mut rows);
+                if k >= 200 { steps.push(s.elapsed().as_secs_f64() * 1e3); }
+                std::thread::sleep(std::time::Duration::from_millis(4));
+            }
+            let steps = sort(steps);
+            let at = |v: &[f64], q: f64| v.get((v.len() as f64 * q) as usize).copied().unwrap_or(0.);
+            println!("RESIDENTS {} · {} known, {} drawn · a frame costs {:.2} ms, p95 {:.2} · a day planned and its way found in {:.0} µs, p95 {:.0}",
+                town.name, n.lives.len(), rows.len() / crate::residents::ROW, at(&steps, 0.5), at(&steps, 0.95), at(&plans, 0.5), at(&plans, 0.95));
+        }
     }
 }

@@ -145,6 +145,7 @@ func _ready() -> void:
 	add_child(fyrar)
 	add_child(worksites)
 	add_child(contact); add_child(residents)
+	_screen_pass(preload("res://skuggor/outline.gdshader"), -1)   # before water and glass
 	residents.setup(varld)
 	add_child(picnic)
 	add_child(commons_wildlife)
@@ -394,6 +395,7 @@ func _process(dt: float) -> void:
 	var vind := varld.vind_vid(p) if inne else Vector2(0.55,0.26)
 	RenderingServer.global_shader_parameter_set("vind",vind)
 	residents.step(varld, _day_fraction(varld.tid()), kam.position, dt, varld.kvalitet, vind, atmosphere.snow)
+	Ljud.murmur(Vector3(residents.voices.x, residents.voices.y, residents.voices.z), residents.voices.w)
 	contact.step(varld, kam.position, dt, residents.places())
 	if inne:
 		residents.overhear(varld, hud)
@@ -455,7 +457,7 @@ func _process(dt: float) -> void:
 		fartmat.set_shader_parameter("run",flykt)
 	RenderingServer.global_shader_parameter_set("spelare", varld.pos() if inne else Vector3(0, -999, 0))
 	if inne:
-		Ljud.stamning({"pos": varld.pos(), "region": varld.region(), "strid": forut.get("strid", false), "mall": forut.get("mall", -1), "under": forut.pos.y < -300.0, "himmel": forut.pos.y > 125.0, "fart": forut.fart.length(), "lage": forut.lage, "andning": a, "kam": kam, "rain": varld.shower(), "roof": varld.sheltered(varld.pos())})
+		Ljud.stamning({"pos": varld.pos(), "region": varld.region(), "strid": forut.get("strid", false), "mall": forut.get("mall", -1), "under": forut.pos.y < -300.0, "himmel": forut.pos.y > 125.0, "fart": forut.fart.length(), "lage": forut.lage, "andning": a, "kam": kam, "rain": varld.shower(), "roof": varld.sheltered(varld.pos()), "submerged": varld.submerged(kam.position)})
 func _knappar(s: Vector2) -> int:
 	var k := 0
 	if Val.v.vaxla_spring:
@@ -521,6 +523,7 @@ func _forbindelse(dt: float) -> void:
 			# The path to the bridge with the bell to the right of the direction of travel.
 			yaw = 3.31
 			pitch = -0.121
+			if not auto: open_eyes()
 		menyer.stang_allt()
 		menyer.curtain()
 		hud.rensa()
@@ -542,7 +545,7 @@ func _forbindelse(dt: float) -> void:
 		hud.status = ""
 func _handelse(h: Dictionary) -> void:
 	match h.typ:
-		"ljud": Ljud.spela(h.namn, h.pos)
+		"ljud": Ljud.spela(h.namn, h.pos, h.loud)
 		"traff":
 			hud.traff(h)
 			if h.jag and h.skada > 0:
@@ -605,23 +608,46 @@ func _frame_speaker(p: Vector3, actor: Vector3) -> bool:
 		return true
 	return false
 
+## A quad over the whole picture, drawn in the world's own order.
+func _screen_pass(shader: Shader, priority: int) -> MeshInstance3D:
+	var quad := MeshInstance3D.new()
+	quad.mesh = QuadMesh.new()
+	quad.mesh.size = Vector2(2, 2)
+	quad.extra_cull_margin = 16384.0
+	quad.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var mat := ShaderMaterial.new()
+	mat.shader = shader
+	mat.render_priority = priority
+	quad.material_override = mat
+	kam.add_child(quad)
+	return quad
+
 ## Blur what lies well behind somebody `metres` away. Zero shows everything sharp.
 func soften(metres: float) -> void:
 	if _soft == null:
 		if metres <= 0.0: return
-		_soft = MeshInstance3D.new()
-		_soft.mesh = QuadMesh.new()
-		_soft.mesh.size = Vector2(2, 2)
-		_soft.extra_cull_margin = 16384.0
-		_soft.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		var mat := ShaderMaterial.new()
-		mat.shader = preload("res://skuggor/soft.gdshader")
-		mat.render_priority = Material.RENDER_PRIORITY_MAX
-		_soft.material_override = mat
-		kam.add_child(_soft)
+		_soft = _screen_pass(preload("res://skuggor/soft.gdshader"), Material.RENDER_PRIORITY_MAX)
 	_soft.visible = metres > 0.0
 	_soft.material_override.set_shader_parameter("focus", metres)
 
+## The one film moment (A1 to A3 in CINEMATOGRAPHY.md). A newcomer wakes in the
+## grass and stands up. Any key, button or look gives the camera back at once,
+## and the world runs on throughout.
+var _waking := 1.0
+var _woke := Vector2.ZERO
+func open_eyes() -> void:
+	if Val.v.mindre_rorelse: return
+	_waking = 0.0
+	_woke = Vector2(yaw, pitch)
+func _wake(dt: float, p: Vector3) -> void:
+	var busy := Input.is_anything_pressed() or _woke.distance_to(Vector2(yaw, pitch)) > 0.02
+	_waking = minf(_waking + dt / (0.25 if busy else 7.0), 1.0)
+	var ahead := Vector3(sin(yaw), 0, cos(yaw))
+	var low := p + ahead * 0.5 + Vector3(-ahead.z, 0, ahead.x) * 0.95
+	low.y = varld.sky_floor(low.x, low.z) + 0.18
+	var k := smoothstep(0.3, 1.0, _waking)
+	kam.position = low.lerp(kam.position, k)
+	kam.rotation.x += lerpf(0.30, 0.0, k)
 func _kamera(dt: float) -> void:
 	skak = maxf(skak - dt, 0.0)
 	if fast_kamera.size() == 2:
@@ -657,6 +683,7 @@ func _kamera(dt: float) -> void:
 	fri = f if f < fri else lerpf(fri, f, 1.0 - exp(-dt * 5.0))
 	kam.position = nav.lerp(bak, fri)
 	kam.look_at(kam.position + sikte * 10.0 + Vector3.UP * 0.001)
+	if _waking < 1.0: _wake(dt, p)
 	if skak > 0.0 and not Val.v.mindre_rorelse:
 		var s := skak * 0.35
 		kam.position += Vector3(randf_range(-s, s), randf_range(-s, s), randf_range(-s, s)) * 0.6
@@ -682,7 +709,12 @@ const HALLS := [
 	["ffeccc", 1.1, "90a2cc", 1.0, "4c6690", "1c2650", 0.0034, 0.3],
 ]
 
+# The air to return to when the camera comes up from under water.
+var _dry_air := []
 func _ljussatt(dt: float) -> void:
+	if not _dry_air.is_empty():
+		miljo.fog_light_color = _dry_air[0]; miljo.fog_density = _dry_air[1]
+		_dry_air = []
 	var tid := varld.tid()
 	var kl := _day_fraction(tid)   # 0 = midnight, 0.5 = the middle of the day
 	var j := forut
@@ -790,6 +822,12 @@ func _ljussatt(dt: float) -> void:
 	miljo.fog_height_density = lerpf(miljo.fog_height_density, 0.0 if under or mall >= 0 else 0.011 if p.y > 125.0 else 0.012 + 0.03 * gryn, k)
 	miljo.fog_sun_scatter = lerpf(miljo.fog_sun_scatter, 0.0 if under or mall >= 0 else (0.10 + 0.22 * gryn) * dag, k)
 	miljo.fog_density = lerpf(miljo.fog_density, dis, k)
+	var deep := varld.submerged(kam.position) if inne else 0.0
+	if deep > 0.05:
+		# Water takes the red first, and everything beyond a few metres.
+		_dry_air = [miljo.fog_light_color, miljo.fog_density]
+		miljo.fog_light_color = Color("2b7f86").lerp(Color("0d3a4a"), clampf(deep / 6.0, 0.0, 1.0)) * lerpf(0.25, 1.0, dag)
+		miljo.fog_density = 0.085
 	var sky := miljo.ambient_light_color.srgb_to_linear() * miljo.ambient_light_energy
 	var beam := sol.light_color.srgb_to_linear() * sol.light_energy
 	RenderingServer.global_shader_parameter_set("sunward", sd)

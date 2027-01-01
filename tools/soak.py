@@ -90,10 +90,10 @@ def main():
         both = [sum(r) for r in zip(*([r[4] for r in v] for v in rows.values()))]
         x, y, ok = creep(both, 1.25)
         check(ok and y > x * 0.75, f"creatures and travellers awake: {x:.0f} to {y:.0f}, most {max(both):.0f}")
-        bags = re.search(r"väskor: (\d+) .*?, (\d+) ser", out)
+        bags = re.search(r"bags: (\d+) .*?, (\d+) see", out)
         check(bool(bags) and int(bags[1]) >= a.bots * 0.97 and bags[2] == "0", f"bags match the ledger: {bags and bags[1]} of {a.bots}")
-        check("revision: Ok" in out, "the ledger balances after the run")
-        here = re.search(r"robotar inne (\d+) av", out)
+        check("audit: Ok" in out, "the ledger balances after the run")
+        here = re.search(r"robots online (\d+) of", out)
         check(bool(here) and int(here[1]) >= a.bots * 0.97, f"fewest bots online at any second: {here and here[1]} of {a.bots}")
 
         # The same world again, without the processes that wrote it.

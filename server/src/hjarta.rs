@@ -206,7 +206,7 @@ impl Hjarta {
     }
     fn op(&mut self) -> u64 { self.nr += 1; slump64() }
 
-    /// `redo`: write REDO only when a process has taken charge of the world. Before that there is nothing to log in to.
+    /// `redo`: write READY only when a process has taken charge of the world. Before that there is nothing to log in to.
     pub fn kor(&mut self, slut: Arc<AtomicBool>, mut redo: Option<u16>) {
         let embedded_worker = redo.is_some() && crate::tal("--noder", 1) == 1;
         let (mut sek, mut lang) = (Instant::now(), Instant::now());
@@ -1402,8 +1402,8 @@ mod test {
     fn en_varld_kan_bara_oppnas_pa_ett_stalle() {
         let fil = std::env::temp_dir().join(format!("bio-las-{}.varld", std::process::id())).display().to_string();
         let val = |port| crate::val(port, fil.clone());
-        let a = Hjarta::ny(val(28_801)); assert!(a.is_ok()); assert!(Hjarta::ny(val(28_803)).is_err(), "två servrar på samma värld");
-        drop(a); assert!(Hjarta::ny(val(28_805)).is_ok(), "ledig igen när den första har stängt");
+        let a = Hjarta::ny(val(28_801)); assert!(a.is_ok()); assert!(Hjarta::ny(val(28_803)).is_err(), "two servers on one world");
+        drop(a); assert!(Hjarta::ny(val(28_805)).is_ok(), "free again when the first has closed");
         for e in ["", "-wal", "-shm", ".las"] { let _ = std::fs::remove_file(format!("{fil}{e}")); }
     }
 }

@@ -273,3 +273,17 @@ coordinator: lost worker 4, 0 remaining
   revision: Ok((3369, 1279)) (före: (1100, 1101))
   processorkärnor i snitt: världsprocesser 0.00, hjärtat 0.00, robotarna 0.00, av 6 på maskinen
 KLARAD last: 1100 robotar, 4 processer, 560 stridande, 0 dödade processer
+
+== 1 January 2027, 1,100 robots on four processes, traffic counted both ways
+coordinator: lost worker 4, 0 remaining
+  process 1: 5.1 ms per step (at most 11), dropped steps 0, 257 players, 943 creatures
+  process 2: 7.7 ms per step (at most 14), dropped steps 0, 437 players, 695 creatures
+  process 3: 5.4 ms per step (at most 13), dropped steps 0, 203 players, 673 creatures
+  process 4: 6.3 ms per step (at most 13), dropped steps 0, 203 players, 569 creatures
+  robots online 1100 of 1100; in one battle 401 (median), 84 (fewest)
+  4543944 hits seen by the robots, 330 direct trades, 835 market visits, 94.2 km walked, 1760 handovers between processes, 0 new logins, longest silence 366 ms
+  the robots' own time 4.1 ms per step, 106 kbit/s in and 14 out per robot
+  bags: 1100 players see exactly what the ledger says, 0 see something else
+  audit: Ok((3433, 1285)) (before: (1100, 1101))
+  processor cores on average: world processes 0.00, heart 0.00, robots 0.00, of 6 in the machine
+PASSED load: 1100 robots, 4 processes, 560 fighting, 0 processes killed

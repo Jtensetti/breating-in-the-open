@@ -123,7 +123,7 @@ impl Kust {
         for i in 0..4 {
             let lucka = ((val >> (16 * i)) & 0xffff) as u32;
             let langs = i * 256_000 + 32_000 + lucka * 3;
-            let p = kant.punkt(langs, 0).expect("punkt innanför kanten");
+            let p = kant.punkt(langs, 0).expect("point inside the edge");
             let (x, z) = (mm(p.x), mm(p.z));
             let h = |d: i128| Self::y(fro, x + dx * d, z + dz * d, Hojdlager::Reach);
             let (vanster, mitt, hoger) = (h(-1), h(0), h(1));

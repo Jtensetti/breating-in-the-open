@@ -71,12 +71,12 @@ fn byt_gar_igenom_alla_verktyg_en_gang_per_tryck() {
         let efter = valt(&s);
         assert_ne!(efter, fore);
         hall(&mut s, 0, 1);
-        assert_eq!(valt(&s), efter, "ett hållet tryck byter bara en gång");
+        assert_eq!(valt(&s), efter, "a held press changes tool only once");
         sedda.push(efter);
     }
-    assert_eq!(valt(&s), TOM, "sex tryck går varvet runt");
+    assert_eq!(valt(&s), TOM, "six presses go all the way round");
     sedda.sort_unstable();
-    assert_eq!(sedda, [0, 1, 2, 3, 4, 5], "även tomma verktyg går att välja");
+    assert_eq!(sedda, [0, 1, 2, 3, 4, 5], "empty tools can be chosen too");
 }
 
 #[test]
@@ -97,7 +97,7 @@ fn fri_luft_fyller_inget_verktyg() {
             hall(&mut s, knapp::FYLL, 1);
             hall(&mut s, 0, 1);
             assert_eq!(mangd(&s), [0; 5], "verktyg {v}");
-            assert_eq!(valt(&s), v, "utan källa byts inget verktyg");
+            assert_eq!(valt(&s), v, "without a source no tool is changed");
         }
         inget_kastat(&s);
     }
@@ -112,7 +112,7 @@ fn luft_kommer_bara_ur_balgen() {
         let mut s = varld(TORRT, v, fore);
         tryck(&mut s, knapp::BRUKA);
         inget_kastat(&s);
-        assert_eq!(mangd(&s), fore, "verktyg {v} får inte låna bälgens luft");
+        assert_eq!(mangd(&s), fore, "tool {v} must not borrow the air of the bellows");
     }
     let mut s = varld(TORRT, BALG, fore);
     tryck(&mut s, knapp::BRUKA);
@@ -129,7 +129,7 @@ fn flaskan_fylls_i_backen_och_tar_slut_pa_riktigt() {
     assert_eq!(valt(&s), FLASKA);
     assert_eq!(vatten(&s), full);
     tryck(&mut s, knapp::FYLL);
-    assert_eq!(vatten(&s), full, "en full flaska rymmer inte mer");
+    assert_eq!(vatten(&s), full, "a full bottle holds no more");
 
     // A new press before the tool has rested costs nothing.
     hall(&mut s, knapp::BRUKA, 1);
@@ -203,12 +203,12 @@ fn en_utslagen_skvatt_blir_aldrig_mer_vatten() {
         let innan = vatten(&s);
         sikta(&mut s, i as f32 * PI / 4., 0.);
         tryck(&mut s, knapp::FYLL);
-        assert!(vatten(&s) <= 1, "tryck {i}: en skvätt blev {}", vatten(&s));
+        assert!(vatten(&s) <= 1, "press {i}: one splash became {}", vatten(&s));
         if vatten(&s) > innan {
-            assert_ne!(falt(&s, pol), Some(Falt::Blott), "pölen ska förbrukas");
+            assert_ne!(falt(&s, pol), Some(Falt::Blott), "the puddle must be used up");
         }
     }
-    assert_eq!(vatten(&s), 1, "hela skvätten går att ta tillbaka en gång");
+    assert_eq!(vatten(&s), 1, "the whole splash can be taken back once");
     assert!(s.falt.is_empty());
     assert_eq!(mangd(&s).iter().map(|&n| n as u32).sum::<u32>(), vatten(&s) as u32);
 }
@@ -326,7 +326,7 @@ fn glod_tander_rankan_utan_att_traffa_bakom_den() {
         s.lagg_till(ranka);
         s.lagg_till(Varelse::ny(9, Sort::Ranka, 0, p + Vec3::Z * 2.8));
         hall(&mut s, knapp::BRUKA, 11);
-        assert!(s.v[1].st.brand > 0., "avstånd {d}");
+        assert!(s.v[1].st.brand > 0., "distance {d}");
         assert_eq!(s.v[2].st.brand, 0.);
         assert_eq!(kast(&s), [El::Eld]);
     }

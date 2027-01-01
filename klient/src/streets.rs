@@ -356,6 +356,28 @@ pub fn spill(p: Vec3, lights: &mut Vec<(f32, Vec3, u32, f32)>) {
     }
 }
 
+/// Chimneys with a fire under them within sight of the traveller, nearest first.
+pub fn smoke(p: Vec3, reach: f32) -> Vec<(Vec3, bool)> {
+    let n = (reach / BIT).ceil() as i32;
+    let (x, z) = ((p.x / BIT).floor() as i32, (p.z / BIT).floor() as i32);
+    let mut met = std::collections::HashSet::new();
+    let mut out = vec![];
+    for i in -n..=n {
+        for k in -n..=n {
+            let Some(cell) = towns::district(towns::Layer::at(p), x + i, z + k) else { continue };
+            for h in cell.houses() {
+                if met.insert(h.seed) {
+                    out.extend(modeller::towns::smoke(h).map(|q| (q, h.kind == towns::Use::Forge)));
+                }
+            }
+        }
+    }
+    out.retain(|(q, _)| q.distance_squared(p) < reach * reach);
+    out.sort_by(|a, b| a.0.distance_squared(p).total_cmp(&b.0.distance_squared(p)));
+    out.truncate(40);
+    out
+}
+
 pub const LAMP_RANGE: f32 = 7.6;
 /// The town house the traveller stands in or beside, and how far off it is.
 pub fn room(p: Vec3) -> Option<&'static towns::Building> {
@@ -374,6 +396,25 @@ pub fn room(p: Vec3) -> Option<&'static towns::Building> {
 #[cfg(test)]
 mod checks {
     use super::*;
+    #[test]
+    fn smoke_rises_from_drawn_chimneys() {
+        let (mut fires, mut worst) = (0, 0.);
+        for t in towns::atlas() {
+            let Some(h) = t.buildings.iter().find(|h| modeller::towns::smoke(h).is_some()) else { continue };
+            let q = modeller::towns::smoke(h).unwrap();
+            let at = h.local(q);
+            let mut b = crate::bygg::B::ny();
+            modeller::towns::draw(&mut b, h, 0);
+            assert!(b.nat.p.iter().any(|v| v.distance(at) < 1.1), "no flue under {at} at {h:?}");
+            let clock = std::time::Instant::now();
+            let near = smoke(q, 130.);
+            worst = f32::max(worst, clock.elapsed().as_secs_f32() * 1000.);
+            assert!(near.iter().any(|(v, _)| v.distance(q) < 0.01) || near.len() == 40);
+            fires += 1;
+        }
+        println!("{fires} towns with fires, slowest survey {worst:.1} ms");
+        assert!(fires > 50);
+    }
     #[test]
     fn a_room_lamp_hangs_inside_the_house_it_lights() {
         let mut lit = 0;

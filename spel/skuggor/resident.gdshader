@@ -20,6 +20,8 @@ uniform vec3 throat;
 uniform vec3 skull;
 // Rise of the ground per metre to the side and ahead. Then the turn and nod of the head.
 uniform vec2 slope;
+// On a stair: the height of a step, and how far the body is above the last one.
+uniform vec2 tread;
 // How far the hips drop so the lower leg can reach.
 uniform float sink = 0.0;
 uniform vec2 look;
@@ -101,7 +103,13 @@ Leg plant(ivec3 j) {
 	Leg l;
 	l.hip = pivot(j.x); l.knee = pivot(j.y); l.foot = pivot(j.z);
 	l.new_hip = l.hip + vec3(0.0, sink, 0.0);
-	l.new_foot = l.foot + vec3(0.0, dot(slope, l.foot.xz), 0.0);
+	float up = dot(slope, l.foot.xz);
+	if (tread.x > 0.0) {
+		// The foot is lifted onto a step as it crosses the edge, and stays on it.
+		float steps = (tread.y + up) / tread.x;
+		up = (floor(steps) + smoothstep(0.0, 0.35, fract(steps))) * tread.x - tread.y;
+	}
+	l.new_foot = l.foot + vec3(0.0, up, 0.0);
 	float upper = length(l.knee - l.hip), lower = length(l.foot - l.knee);
 	vec3 way = l.new_foot - l.new_hip;
 	float reach = clamp(length(way), abs(upper - lower) + 0.01, (upper + lower) * 0.999);
@@ -114,7 +122,7 @@ Leg plant(ivec3 j) {
 	l.new_knee = l.new_hip + way * along + bent * sqrt(max(0.0, upper * upper - along * along));
 	l.thigh = swing(l.knee - l.hip, l.new_knee - l.new_hip);
 	l.shin = swing(l.foot - l.knee, l.new_foot - l.new_knee);
-	l.sole = swing(vec3(0.0, 1.0, 0.0), vec3(-slope.x, 1.0, -slope.y));
+	l.sole = tread.x > 0.0 ? mat3(1.0) : swing(vec3(0.0, 1.0, 0.0), vec3(-slope.x, 1.0, -slope.y));
 	return l;
 }
 

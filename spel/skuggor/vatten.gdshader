@@ -75,12 +75,13 @@ void fragment() {
 	float skum = 1.0 - smoothstep(0.03, 0.15, column + lace * 0.22);
 	skum = max(skum, (1.0 - smoothstep(0.0, 0.11, abs(column - (1.0 - wash) * 0.62))) * wash * (1.0 - wash) * 2.4 * (1.0 - step(0.25, COLOR.g)) * smoothstep(-0.12, 0.10, lace));
 	skum *= step(0.0001, COLOR.r) * (1.0 - below);
+	float streak = 0.5;
 	if (stream.z > 0.001) {
 		float speed = length(stream.xy);
 		vec2 forward = stream.xy / max(speed, 0.01);
 		float phase = fract(t * 0.25);
 		float alternate = fract(phase + 0.5);
-		float streak = mix(foam(p - stream.xy * (phase - 0.5) * 4.0, forward),
+		streak = mix(foam(p - stream.xy * (phase - 0.5) * 4.0, forward),
 			foam(p - stream.xy * (alternate - 0.5) * 4.0, forward),
 			smoothstep(0.25, 0.5, abs(phase - 0.5)));
 		float rapids = smoothstep(0.3, 1.55, speed + length(tilt) * 0.7);
@@ -95,8 +96,17 @@ void fragment() {
 	float fen = 1.0 - smoothstep(0.01, 0.065, abs(COLOR.g - 0.36));
 	float fall = 1.0 - smoothstep(0.01, 0.055, abs(COLOR.g - 0.60));
 	float vent = 1.0 - smoothstep(0.006, 0.05, min(abs(COLOR.g - 0.68), abs(COLOR.g - 0.90)));
+	// Water over white glaze stays as clear as a washed plate.
+	float glass = 1.0 - smoothstep(0.01, 0.05, abs(COLOR.g - 0.44));
+	f = mix(f, mix(lin(vec3(0.46, 0.74, 0.90)), lin(vec3(0.07, 0.34, 0.72)), 1.0 - exp(-column * 0.7)), glass);
 	f = mix(f, lin(vec3(0.33, 0.35, 0.18)), fen * (0.7 + 0.15 * a));
-	skum = mix(skum, 0.7 + 0.14 * a, fall * smoothstep(0.15, 1.40, length(tilt)));
+	if (fall > 0.0) {
+		// On a steep sheet the streaks hang down and run with the drop.
+		vec2 side = normalize(vec2(-stream.y, stream.x) + 1e-5);
+		streak = brus(vec2(dot(p, side) * 5.0, varld.y * 0.8 + t * 2.6)) * 0.6 + brus(vec2(dot(p, side) * 13.0, varld.y * 1.7 + t * 3.4)) * 0.4;
+		f = mix(f, lin(vec3(0.20, 0.50, 0.86)), fall);
+	}
+	skum = mix(skum, 0.25 + 0.95 * smoothstep(0.34, 0.66, streak), fall * smoothstep(0.15, 1.40, length(tilt)));
 	f = mix(f, lin(vec3(0.31, 0.88, 0.73)), vent * (0.43 + 0.17 * a));
 	// Level water mirrors the pale horizon, tilted faces the blue above it.
 	float up = clamp(reflect(-titt, n).y, 0.0, 1.0);
@@ -111,8 +121,9 @@ void fragment() {
 	// Looking down into the Inkwell opens a window onto the fry.
 	// Keep the distant surface and the white lip of the ford intact.
 	// Look down through a few metres of clear water. A slanting look meets the sky.
-	float opacity = clamp(1.0 - exp(-path * mix(0.26, 0.55, still)) * (1.0 - fres * 0.85) + skum + 0.06, 0.0, 0.985) * smoothstep(0.0, 0.04, column + skum);
+	float opacity = clamp(1.0 - exp(-path * mix(mix(0.26, 0.55, still), 0.20, glass)) * (1.0 - fres * 0.85) + skum + 0.06, 0.0, 0.985) * smoothstep(0.0, 0.04, column + skum);
 	float near_pool = below * (1.0 - smoothstep(25.0, 68.0, length(CAMERA_POSITION_WORLD - varld)));
 	ALPHA = mix(opacity, min(opacity, 0.40 + 0.48 * fres + skum), near_pool);
+	ALPHA *= mix(1.0, smoothstep(0.0, 0.045, COLOR.r + (streak - 0.5) * 0.03), fall * smoothstep(0.5, 1.2, length(tilt)));
 	ROUGHNESS = 0.12; SPECULAR = 0.6;
 }

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Hittar Godot 4.8 och dess exportmallar, eller hämtar dem från Godots egen utgåva. Sätter $GODOT.
+# Find Godot 4.8 and its export templates, or fetch them from the Godot release. Sets $GODOT.
 GODOT="${GODOT:-}"; V=4.8-stable; M="${XDG_DATA_HOME:-$HOME/.local/share}/godot/export_templates/4.8.stable"
 CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/breathing"; U="https://github.com/godotengine/godot/releases/download/$V"
 for g in "$GODOT" "$(command -v godot || true)" /opt/godot/godot "$CACHE/godot"; do

@@ -19,7 +19,8 @@ var step := 0
 var _times: Array[float] = []
 var _calm := 0.0
 var _rough := 0
-var _patience := 8.0
+var _patience := 64.0
+var _rose := false    # the last change was upwards
 
 ## Takes one frame in seconds. True when the step changed.
 func feed(dt: float) -> bool:
@@ -33,10 +34,14 @@ func feed(dt: float) -> bool:
 		step += 1
 		_rough = 0
 		_calm = 0.0
-		_patience = minf(_patience * 2.0, 240.0)   # each setback waits longer before trying again
+		# A rise that did not hold waits longer before the next try.
+		_patience = minf(_patience * 2.0, 240.0) if _rose else maxf(_patience, 64.0)
+		_rose = false
 		return true
 	_calm = _calm + usual * 45.0 if usual < FAST else 0.0
 	if step == 0 or _calm < _patience: return false
 	step -= 1
 	_calm = 0.0
+	if _rose: _patience = maxf(_patience * 0.5, 8.0)   # the last rise held, so the next one comes sooner
+	_rose = true
 	return true

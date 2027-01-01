@@ -38,6 +38,14 @@ pub fn markfarg(m: Mark, x: f32, z: f32) -> [f32; 4] {
         Mark::Torv => bl(0x3e382e, 0x716344, mjuk(0.24, 0.8, v)),
         Mark::Mineral => bl(0x557178, 0x98b9ad, w),
     };
+    // Wind sorts loose ash and clay into pale drifts with dark crust between them.
+    let drift = match m { Mark::Aska => Some((0xb09d98, 0x33292f)), Mark::Lera => Some((0xc99d7c, 0x4e3236)), _ => None };
+    if let Some((pale, crust)) = drift {
+        let t = brus(x * 0.021 + z * 0.009, z * 0.052 + 90.) * 0.72 + w * 0.28;
+        for (tone, k) in [(pale, mjuk(0.52, 0.74, t) * 0.72), (crust, mjuk(0.44, 0.24, t) * 0.6)] {
+            for (c, to) in f[..3].iter_mut().zip(rgb(tone)) { *c = lerp(*c, to, k); }
+        }
+    }
     for c in &mut f[..3] { *c *= 0.93 + w * 0.14; }
     f
 }
@@ -48,6 +56,11 @@ fn jordfarg(under: bool, m: Mark, x: f32, z: f32) -> [f32; 4] {
     let p = vec2(x, z);
     if !under && m == Mark::Aska && foundry::slag(p) {
         return [0.115, 0.085, 0.097, 0.0];
+    }
+    // Glaze over pale clay, the white the Porcelain Hills are named for.
+    if !under && porcelain(m, p) {
+        let t = brus(x * 0.11, z * 0.11);
+        return [lerp(0.90, 0.97, t), lerp(0.90, 0.95, t), lerp(0.89, 0.92, t), 0.];
     }
     if !under && m == Mark::Ljung && p.distance_squared(REGION[0].mitt) < 405.*405. {
         let dye = brus(x*0.079 + 6.,z*0.079) * 0.73 + brus(x*0.31,z*0.31)*0.27;
@@ -64,6 +77,11 @@ fn jordfarg(under: bool, m: Mark, x: f32, z: f32) -> [f32; 4] {
     // Silt and moss on the banks of the mere at Brindlewick and the harbour of Leth.
     if !under && matches!(m, Mark::Sten | Mark::Grus | Mark::Sand | Mark::Lera) && villages::sheltered(p) {
         let (a, b, t) = (rgb(0x6f6a3e), rgb(0x8f8a52), brus(x * 0.2, z * 0.2));
+        return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t), 0.];
+    }
+    // The colour alone tells mark.gdshader that this is ice, see `ice` there.
+    if !under && m == Mark::Sno && floe(p) {
+        let (a, b, t) = (rgb(0x76adce), rgb(0x93d4e4), brus(x * 0.1, z * 0.1));
         return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t), 0.];
     }
     // Dry grass and sandstone round Reedle.
@@ -84,7 +102,6 @@ fn jordfarg(under: bool, m: Mark, x: f32, z: f32) -> [f32; 4] {
         (2, Mark::Sten) => 0x526379, // blue-grey slate in the straits
         (3, Mark::Sand) => 0xd78142, // burnt ochre
         (4, Mark::Sten) => 0x655263, // sheer spires
-        (5, Mark::Sten) => 0x76add0, // glazed fractures
         (5, Mark::Ljung) => 0xcf85a0,
         (6, Mark::Aska) => 0x652f34,
         (7, Mark::Sand) => 0xffe6cc,
@@ -97,6 +114,10 @@ fn jordfarg(under: bool, m: Mark, x: f32, z: f32) -> [f32; 4] {
     let vikt = 0.22 + 0.45 * brus(x * 0.037, z * 0.037);
     for (a, b) in f[..3].iter_mut().zip(rgb(ton)) { *a = lerp(*a, b, vikt); }
     f
+}
+/// Glaze lies over the bare rock of the Porcelain Hills and round its stepped springs.
+fn porcelain(m: Mark, p: Vec2) -> bool {
+    (m == Mark::Sten || m == Mark::Vatten && rivers::steps::still(p).is_some()) && p.length_squared() > HEM_R * HEM_R && p.abs().max_element() < LOCAL_HALF && (jordbygd(p) == 5 || rivers::steps::glazed(p))
 }
 /// Bare rock on the northern side, from the gorges of Crow's Rest and up.
 fn slate(m: Mark, p: Vec2) -> bool {
@@ -128,7 +149,7 @@ fn crew_wear(p: Vec2) -> f32 {
 // A 16 m cell can straddle both banks. Keep an intermediate grid along
 // the channel, without raising the detail of the entire coastal shelf.
 fn crosses_river(origin: Vec2) -> bool {
-    if rivers::plunge::near_tile(origin, RUTA) { return true; }
+    if rivers::plunge::near_tile(origin, RUTA) || rivers::steps::near_tile(origin, RUTA) { return true; }
     let end = origin + Vec2::splat(RUTA);
     rivers::all().iter().any(|river| {
         if origin.cmpgt(river.high).any() || end.cmplt(river.low).any() {
@@ -160,6 +181,7 @@ fn surface_water(tile: &mut Klar, n: usize, channel: bool, far: bool, ground: &[
                     *cached[k].get_or_insert_with(|| {
                         let at = vec2(bed.x, bed.z);
                         if !far {
+                            if let Some(level) = rivers::steps::still(at) { return Some((level, 0.44, Vec2::ZERO)); }
                             return rivers::sample(at).map(|s| (s.level, 0.5, s.current));
                         }
                         let s = waters::sample(at).filter(|s| !s.lava)?;
@@ -195,6 +217,23 @@ fn surface_water(tile: &mut Klar, n: usize, channel: bool, far: bool, ground: &[
             for t in [0, 1, 2, 3, 2, 1] {
                 tile.vp.push(quad[t].0);
                 tile.vf.push(quad[t].1);
+            }
+        }
+    }
+    let (Some(&lo), Some(&hi)) = (tile.p.first(), tile.p.get(row * row - 1)) else { return };
+    if far { return; }
+    for fall in rivers::steps::ribbons() {
+        let (at, _) = fall[0][0];
+        if at.x < lo.x || at.z < lo.z || at.x >= hi.x || at.z >= hi.z { continue; }
+        for rows in fall.windows(2) {
+            for k in 0..rows[0].len() - 1 {
+                for (j, i) in [(0, k), (1, k), (0, k + 1), (1, k + 1), (0, k + 1), (1, k)] {
+                    let (p, v) = rows[j][i];
+                    let flow = v * 0.25 + Vec2::splat(0.5);
+                    tile.vp.push(p);
+                    // The outer edges thin out to nothing.
+                    tile.vf.push([if i % 4 == 0 { 0. } else { 0.06 }, 0.60, flow.x, flow.y]);
+                }
             }
         }
     }
@@ -430,7 +469,8 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
                 let (u, v) = ((x - x0) / 2.0, (z - z0) / 2.0); let (a, b, c, d) = (hh(ci, cj), hh(ci + 1, cj), hh(ci, cj + 1), hh(ci + 1, cj + 1));
                 let y = if u + v < 1.0 { a + (b - a) * u + (c - a) * v } else { d + (c - d) * (1.0 - u) + (b - d) * (1.0 - v) };
                 // A plough turns two paces short of a wall or a path.
-                if built && towns::reserved(vec3(x,y,z),if crop.is_some() { 2.2 } else { 0.18 }) { continue; }
+                if built && towns::reserved(vec3(x,y,z),if crop.is_some() { 2.2 } else { 0.55 }) { continue; }
+                let trodden = built && crop.is_none() && towns::reserved(vec3(x,y,z),2.);
                 let mut f = jordfarg(under, m, x, z);
                 let bloom = !under && m == Mark::Ljung && vec2(x,z).distance_squared(REGION[0].mitt) < 405.*405.;
                 if bloom { f[0] = (f[0]+0.18).min(1.); f[1] *= 0.92; }
@@ -440,6 +480,7 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
                 let mut size = if bloom { 1.07+s(6)*1.12 } else { 0.65 + s(6) * 0.75 } * if track < 3.6 { 0.62 } else { 1. };
                 // People and goats keep the yards short.
                 if !under && villages::off_street(vec2(x, z)) < 14. { size *= 0.4; }
+                if trodden { size *= 0.45; }
                 let p = vec2(x, z);
                 use woodland::Stand::*;
                 match understory[cj*k+ci] {
@@ -519,17 +560,33 @@ fn render_tile(order: Order, world: &Varld) -> Klar {
         tile.blocks = crate::streets::build(order,world);
         // Tint the walk on the actual terrain triangles. Preserve the underlying
         // mineral bed and any earlier cart-road survey data.
-        for (&p,colour) in tile.p.iter().zip(&mut tile.f){
+        let mut yards=vec![0f32;tile.p.len()];
+        for ((&p,colour),yard) in tile.p.iter().zip(&mut tile.f).zip(&mut yards){
             let wear=towns::wear(p);
+            if wear<1. {
+                // Feet, carts and drips from the eaves keep the ground bare along a wall.
+                // The weight also scatters shingle there, see `verge` in mark.gdshader.
+                *yard=if towns::reserved(p,0.3) {0.62} else if towns::reserved(p,1.9) {0.34} else {0.};
+                let trod=if order.nyckel.0 {0x6d6470}else{0x8a705c};
+                let tint=*yard*(1.-wear)*(0.9+0.5*brus(p.x*0.3,p.z*0.3));
+                for (v,c) in colour[..3].iter_mut().zip(rgb(trod)){*v=lerp(*v,c,tint);}
+            }
             if wear>0. {
                 let stone=if order.nyckel.0 {0x978988}else{0xb49876};
                 let tint=wear*(0.78+0.16*brus(p.x*0.4,p.z*0.4));
                 for (v,c) in colour[..3].iter_mut().zip(rgb(stone)){*v=lerp(*v,c,tint);}
             }
         }
+        if yards.iter().any(|&y|y>0.) {
+            let trail=tile.trail.get_or_insert_with(||vec![0.;yards.len()]);
+            for (w,y) in trail.iter_mut().zip(yards) {*w=w.max(y);}
+        }
     }
     if order.lod != 0 { return tile; }
-    tile.soaks = tile.ground.iter().map(|&m| crate::rita::soak(m)).collect();
+    // A negative soak marks glaze, which takes no water at all.
+    tile.soaks = tile.ground.iter().zip(&tile.p).map(|(&m, p)| {
+        if !order.nyckel.0 && porcelain(m, vec2(p.x, p.z)) { -1. } else { crate::rita::soak(m) }
+    }).collect();
     let mut duplicates = std::collections::HashMap::new();
     for cell in tile.ix[..tile.land_indices].chunks_exact_mut(6) {
         let origin = tile.p[cell[0] as usize];

@@ -19,7 +19,7 @@ pub use roofs::roofs;
 pub const STOREY: f32 = 3.4;
 const WALL: f32 = 0.26;
 const SLAB: f32 = 0.18;
-const RUN: f32 = 6.;
+pub const RUN: f32 = 6.;
 const TREADS: usize = 22;
 const EAVE: f32 = 0.36;
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]

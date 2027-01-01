@@ -440,3 +440,25 @@ fn the_year_has_a_wet_and_a_dry_half() {
     assert!(first > second * 11 / 10, "{first} {second}");
     assert_eq!(season(0.), 0.);
 }
+
+#[test]
+fn pack_ice_is_slippery_and_keeps_off_the_roads() {
+    use crate::varld::{HEM_R, YTTRE, floe, vag_avst};
+    let world = Varld::ny();
+    let (c, mut sheets, mut best) = (YTTRE[0].mitt, 0, (0, Vec2::ZERO));
+    for i in -40..40 {
+        for j in -40..40 {
+            let q = c + vec2(i as f32, j as f32) * 12.;
+            if !floe(q) { continue; }
+            assert!(q.length() > HEM_R && vag_avst(q) > 11., "{q:?}");
+            let p = vec3(q.x, world.hojd(q.x, q.y, false), q.y);
+            if world.mark(q.x, q.y, false) != Mark::Sno { continue; }
+            sheets += 1;
+            assert!(ground_ice(p) && !ground_ice(p.with_y(-600.)), "{q:?}");
+            let round = (0..120).filter(|k| floe(q + Vec2::from_angle(*k as f32 * 2.4) * (*k as f32 * 0.25))).count();
+            if round > best.0 { best = (round, q); }
+        }
+    }
+    assert!(sheets > 60, "{sheets}");
+    eprintln!("widest floe {best:?}, {sheets} samples");
+}

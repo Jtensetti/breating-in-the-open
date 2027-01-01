@@ -148,3 +148,60 @@ Each hall held only its leader. No other players or creatures were there. Median
   Court 12.5 / 19.3, 8.4 / 16.4   Mother of Thunder 8.3 / 8.9, 10.4 / 15.0
   First Breath 17.3 / 18.4, 16.1 / 20.1
 No hall has a hot run yet.
+
+Hot run, 1 January 2027, same computer, 1280 x 720, no frame cap, game window covered. The game played on
+without a pause for about 25 minutes. Round 2 is minute 13 to 25. The game chose the detail itself: step 0 is full, step 4 the lowest.
+One line per camera: place, step, frames, median ms, p95 ms, load.
+hot  kettle_street_r1               step 0   2390 frames   22.5 /  26.3 ms  877 draws 838 k triangles
+hot  reedle_street_r1               step 4   2745 frames   20.1 /  48.5 ms  779 draws 360 k triangles
+hot  jungle_r1                      step 4   3701 frames   13.4 /  21.4 ms  817 draws 427 k triangles
+hot  kite_start_r1                  step 4   2997 frames   15.6 /  27.2 ms  1136 draws 970 k triangles
+hot  kite_door_r1                   step 4   3575 frames   11.9 /  24.8 ms  1100 draws 826 k triangles
+hot  leth_street_r1                 step 4   3343 frames   13.7 /  25.4 ms  1107 draws 558 k triangles
+hot  hall_r14_a                     step 4   3741 frames   11.5 /  24.2 ms  1092 draws 471 k triangles
+hot  hall_r17_a                     step 4   3445 frames   12.9 /  25.2 ms  1104 draws 482 k triangles
+hot  lantern_street_r1              step 4   2837 frames   19.4 /  27.0 ms  851 draws 997 k triangles
+hot  town__r1Ochre_House1_440       step 4   5109 frames    9.6 /  16.7 ms  600 draws 639 k triangles
+hot  steps_low_r1                   step 4   5639 frames    9.3 /  13.3 ms  334 draws 150 k triangles
+hot  ice_floe_r1                    step 3   5379 frames    9.3 /  16.1 ms  399 draws 208 k triangles
+hot  kettle_street_r2               step 3   2370 frames   22.6 /  26.8 ms  859 draws 800 k triangles
+hot  reedle_street_r2               step 3   2331 frames   22.9 /  26.9 ms  840 draws 604 k triangles
+hot  jungle_r2                      step 3   2969 frames   16.3 /  25.4 ms  863 draws 493 k triangles
+hot  kite_start_r2                  step 4   2358 frames   23.7 /  28.9 ms  1137 draws 979 k triangles
+hot  kite_door_r2                   step 4   3602 frames   11.9 /  24.7 ms  1100 draws 834 k triangles
+hot  leth_street_r2                 step 4   3231 frames   14.2 /  26.0 ms  1107 draws 567 k triangles
+hot  hall_r24_a                     step 4   3614 frames   12.1 /  24.5 ms  1092 draws 480 k triangles
+hot  hall_r27_a                     step 4   3391 frames   13.4 /  25.2 ms  1104 draws 491 k triangles
+hot  lantern_street_r2              step 4   2794 frames   19.7 /  27.1 ms  850 draws 996 k triangles
+hot  town__r2Ochre_House1_440       step 4   5488 frames    9.0 /  16.1 ms  600 draws 639 k triangles
+hot  steps_low_r2                   step 4   5447 frames    9.7 /  13.8 ms  334 draws 158 k triangles
+hot  ice_floe_r2                    step 4   5388 frames    9.8 /  14.2 ms  375 draws 126 k triangles
+hot  slowest p95 in round 2: 28.9 ms. The limit is 33 ms.
+One value is above the limit: Reedle in round 1, 48.5 ms. Its cause is not proved. Hotter, in round 2, the same street gave 26.9 ms.
+
+Cool, full detail, by day and in rain or snowfall (rain 0.9). Median / p95 ms:
+rain  kettle_street     23.6 /  26.6 ms  876 draws 853 k triangles
+rain  crow_street       23.5 /  27.7 ms  927 draws 650 k triangles
+rain  reedle_street     22.4 /  26.9 ms  854 draws 745 k triangles
+rain  jungle            20.5 /  25.6 ms  890 draws 568 k triangles
+rain  lantern_street    25.4 /  28.3 ms  914 draws 1559 k triangles
+dry   kettle_street     24.1 /  27.0 ms  877 draws 845 k triangles
+dry   crow_hero         24.5 /  28.3 ms  923 draws 674 k triangles
+dry   crow_street       24.1 /  28.7 ms  927 draws 643 k triangles
+dry   wick_street       25.8 /  28.5 ms  1251 draws 1435 k triangles
+dry   lantern_street    25.2 /  28.1 ms  914 draws 1551 k triangles
+dry   pearl_court       20.8 /  24.8 ms  379 draws 766 k triangles
+dry   steps_hero        23.2 /  28.7 ms  328 draws 287 k triangles
+dry   steps_low         12.9 /  29.1 ms  355 draws 271 k triangles
+In Crow's Rest the same fall is snow.
+
+Residents, release build, one thread. "Known" live in the ward, "drawn" stand within reach of the eye:
+RESIDENTS The Ropewalks · 991 known, 28 drawn · a frame costs 0.05 ms, p95 0.12 · a day planned and its way found in 5 µs, p95 8
+RESIDENTS Sunseed Ward · 1760 known, 18 drawn · a frame costs 0.08 ms, p95 0.13 · a day planned and its way found in 2 µs, p95 8
+RESIDENTS The Drying Hills · 721 known, 9 drawn · a frame costs 0.02 ms, p95 0.08 · a day planned and its way found in 4 µs, p95 6
+RESIDENTS The Shipbreakers · 1248 known, 25 drawn · a frame costs 0.06 ms, p95 0.12 · a day planned and its way found in 2 µs, p95 7
+RESIDENTS The Calipers · 1663 known, 54 drawn · a frame costs 0.09 ms, p95 0.15 · a day planned and its way found in 2 µs, p95 5
+RESIDENTS Thimble Wood · 522 known, 13 drawn · a frame costs 0.03 ms, p95 0.04 · a day planned and its way found in 5 µs, p95 9
+
+STORAGE  the world file after 1,100 players fought, traded and walked for 35 s on four processes: 1.3 MB.
+STORAGE  a world with 100,000 saved characters: 73 MB, or about 0.7 kB each. One traveller at home is far below 1 MB.

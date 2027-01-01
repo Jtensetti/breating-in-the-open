@@ -11,6 +11,7 @@ use std::f32::consts::FRAC_PI_2;
 mod dress;
 pub(crate) use dress::lamplight;
 pub use dress::draw as dress;
+pub(crate) use skyline::smoke;
 mod facade;
 mod frontage;
 mod furnishings;
@@ -19,6 +20,7 @@ mod monumental;
 mod neon;
 mod outlying;
 mod ports;
+mod relief;
 mod rows;
 mod skyline;
 mod terrace;
@@ -98,10 +100,17 @@ fn paints(h: &Building) -> Pigment {
     }
 }
 
-/// A narrow strip in a local elevation, front facing +Z.
+/// A narrow strip in a local elevation, front facing +Z. A strip as wide as
+/// a timber has an adzed ridge, so its two sides take the light differently.
 fn line(b: &mut B, a: Vec3, z: Vec3, radius: f32) {
     let n = Z.cross(z - a).normalize_or_zero() * radius;
-    b.fyr(a - n, z - n, z + n, a + n);
+    if radius < 0.09 {
+        b.fyr(a - n, z - n, z + n, a + n);
+        return;
+    }
+    let m = Z * radius * 0.55;
+    b.fyr(a - n, z - n, z + m, a + m);
+    b.fyr(a + m, z + m, z + n, a + n);
 }
 
 fn slab(b: &mut B, c: Vec3, e: Vec3) {
@@ -219,6 +228,7 @@ pub fn draw(b: &mut B, h: &Building, lod: u8) {
                 b.f(colour).lada(r.centre - Y * half, h.hx, half, h.hz);
             }
             if lod < 2 {
+                relief::draw(b, h, &p, lod);
                 facade::exterior(b, h, &p, r, lod);
                 ports::facade(b, h, &p, r, lod);
                 if let Some(at) = flue {
@@ -241,8 +251,8 @@ pub fn draw(b: &mut B, h: &Building, lod: u8) {
             let at = Y * (i as f32 * STOREY - 0.10);
             for s in [-1., 1.] {
                 b.f(p.beam)
-                    .lada(at + Z * s * (h.hz + 0.03), h.hx + 0.13, 0.108, 0.08);
-                b.lada(at + X * s * (h.hx + 0.03), 0.08, 0.108, h.hz);
+                    .lada(at + Z * s * (h.hz + 0.1), h.hx + 0.24, 0.128, 0.16);
+                b.lada(at + X * s * (h.hx + 0.1), 0.16, 0.128, h.hz);
             }
         }
     }

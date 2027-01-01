@@ -4,7 +4,7 @@ In Veyr, air, heat and water move between the sky, the ground and the depths. By
 
 *Breathing in the Open* is an MMORPG in development. You can run the world on your own computer. The goal is a shared world with no fixed cap on the number of players.
 
-The [terrain pass](docs/STAGE2_GEOGRAPHY.md) spans a single 800 × 800 km world. From the title press **F8**, then **Tab** to visit the outer regions. **1 / 2 / 3** show the same spot on the ground, in the sky and below. Most people, quests and buildings are still on the central home chart.
+The [terrain pass](docs/STAGE2_GEOGRAPHY.md) spans a single 800 × 800 km world. Builders who run the project from Godot can fly over it with [F8 on the title screen](docs/STAGE2_GEOGRAPHY.md#terrain-viewer-for-builders). Most people, quests and buildings are still on the central home chart.
 
 [![Kite's End in the running Mac client](docs/stage2/market-brook.png)](docs/STAGE2.md)
 

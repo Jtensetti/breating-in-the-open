@@ -450,11 +450,11 @@ mod test {
         m.anvand(3, p, Grepp::Lossa);
         assert!(
             kor(&mut m, 60.0, false).contains(&Nytt::Kilad) && !m.klar,
-            "ingen håller: vagnen står"
+            "nobody holds: the cart stands still"
         );
         ta(&mut m, 0, 1);
         kor(&mut m, 30.0, false);
-        assert!(m.klar, "en hand vevar ner den");
+        assert!(m.klar, "one hand winds it down");
     }
     #[test]
     fn okyld_axel_ger_kilad_vagn() {
@@ -490,7 +490,7 @@ mod test {
             assert_eq!(
                 kor(&mut m, 30.0, false),
                 vec![Nytt::Reste],
-                "en lucka för lite"
+                "one hatch too few"
             );
             m.knaboj(n);
             ta(&mut m, behov - 1, 99);

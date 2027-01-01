@@ -55,7 +55,7 @@ pub mod rescue;
 pub mod ferry;
 pub mod foundry;
 pub mod school;
-pub use ytter::{Ort, STIG as INLAND_TRAIL, YTTRE, bygd, jordbygd};
+pub use ytter::{Ort, STIG as INLAND_TRAIL, YTTRE, bygd, floe, jordbygd};
 
 /// World-space centreline on the stretch from settlement i to the next.
 pub fn coast_road(i: usize, t: f32) -> Vec2 {
@@ -443,6 +443,7 @@ pub fn mark_typ(x: f32, z: f32, h: f32, ny: f32) -> Mark {
     if ny < 0.72 { return Mark::Sten; }
     if foundry::slag(p) { return Mark::Aska; }
     if let Some(m)=strand::material(p,h) {return m;}
+    if rivers::steps::glazed(p) { return Mark::Sten; }
     if let Some(bank) = river.and_then(|s| soil::alluvium(s,h,ny)) { return bank; }
     if p.length_squared() > HEM_R*HEM_R { return ytter::mark(p, h, ny); }
     if h < 1.5 { return Mark::Sand; }
@@ -900,7 +901,7 @@ mod test {
         // The roads must not be too steep to walk (except the broken causeway in the Merrowen lake)
         for (n, (a, b)) in vagar().into_iter().enumerate() {
             let steg = (a.distance(b) / 4.0) as i32;
-            for i in 0..steg { let p = a.lerp(b, i as f32 / steg as f32); let ny = v.normal(p.x, p.y, false).y; assert!(ny > 0.6 || region_vid(p) == Some(1), "väg {n} brant vid {p}: {ny}"); }
+            for i in 0..steg { let p = a.lerp(b, i as f32 / steg as f32); let ny = v.normal(p.x, p.y, false).y; assert!(ny > 0.6 || region_vid(p) == Some(1), "road {n} steep at {p}: {ny}"); }
         }
     }
     #[test]

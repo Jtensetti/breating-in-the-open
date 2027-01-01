@@ -202,18 +202,18 @@ fn signal(b: &mut B, accent: u32) {
     metal(b, BRASS).kon(vec3(x, 2.12, 0.), 0.12, 0.02, 0.1, 6);
     metal(b, COPPER).kon(vec3(x, 1.02, 0.), 0.125, 0.12, 0.12, 6);
     // Two code flags. The lower one has frayed to a point.
-    b.f(accent).mask(CANVAS).duk(
+    b.hung(|b| { b.f(accent).mask(CANVAS).duk(
         vec3(x - 0.07, 1.88, 0.02),
         vec3(x - 0.62, 1.82, 0.1),
         vec3(x - 0.58, 1.5, 0.08),
         vec3(x - 0.07, 1.54, 0.02),
-    );
-    b.f(CREAM).mask(CANVAS).duk(
+    ); });
+    b.hung(|b| { b.f(CREAM).mask(CANVAS).duk(
         vec3(x - 0.07, 1.46, 0.02),
         vec3(x - 0.42, 1.44, 0.09),
         vec3(x - 0.55, 1.23, 0.1),
         vec3(x - 0.07, 1.18, 0.02),
-    );
+    ); });
     // Lantern with a glowing core, brass cage and a weathered hood.
     let lamp = vec3(0.32, 0., 0.);
     metal(b, BRASS)

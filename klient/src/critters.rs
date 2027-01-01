@@ -7,6 +7,7 @@
 //! the same hare in the same place, and leaving and returning cannot double a
 //! herd (B-06). Only the step aside for a nearby traveller is local.
 use crate::fauna::Wild;
+use crate::ljud::life as voice;
 use karna::kemi::Mark;
 use karna::varld::towns::people::DAY;
 use karna::varld::{self, LOCAL_HALF, Objekt, Varld, ar_under, expanse, o_yta, towns};
@@ -357,6 +358,8 @@ type Cell = (Layer, i32, i32);
 pub struct Herds {
     /// Kind and place of every animal drawn last frame, for tests and photos.
     pub seen: Vec<(Wild, Vec3)>,
+    /// Voices raised this frame: name, place and loudness.
+    pub calls: Vec<(&'static str, Vec3, f32)>,
     cells: HashMap<Cell, Vec<Critter>>,
     eye: Vec3,
     speed: f32,
@@ -526,6 +529,7 @@ impl Herds {
         self.hunters.extend(self.seen.iter().filter(|(w, _)| !prey(*w).is_empty()));
         self.carrion.retain(|(_, until)| (t..t + 600.).contains(until));
         self.seen.clear();
+        self.calls.clear();
         let detail = [16., 26., 38.][quality.clamp(0, 2) as usize];
         let view = [0.55, 0.85, 1.][quality.clamp(0, 2) as usize];
         for c in self.cells.values_mut().flatten() {
@@ -600,6 +604,12 @@ impl Herds {
             n.swing += (swing - n.swing) * (1. - (-dt * 8.).exp());
             n.lie += (f32::from(!awake && startled == 0. && speed < 0.2) - n.lie) * (1. - (-dt * 1.4).exp());
             c.now = Some(n);
+            // Startled and sleeping animals are quiet.
+            if let Some(voice::Call(name, every, loud, far)) = voice::call(c.kind)
+                && d < far && awake && startled == 0. && voice::beat(t, dt, c.phase, every * (0.8 + 0.5 * c.tone), false)
+            {
+                self.calls.push((name, n.pos + Vec3::Y * leg, loud));
+            }
             // Legs folded under the body.
             let mut pos = n.pos - Vec3::Y * leg * 0.62 * n.lie;
             let mut pose = [n.stride, n.swing, 0., 0.];

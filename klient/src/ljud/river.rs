@@ -33,6 +33,12 @@ pub(super) fn ambience(kind: i32) -> Vec<f32> {
             .1;
         samples.push((flow + air_gain * spray) * (1.0 + surge) + burst_gain * envelope * transient);
     }
+    seal(samples, n)
+}
+
+/// Close a loop of `n` samples from a longer take, at one shared loudness.
+pub(super) fn seal(mut samples: Vec<f32>, n: usize) -> Vec<f32> {
+    let overlap = samples.len() - n;
     // Fade the tail over the start. The resulting seam is two adjacent samples.
     for i in 0..overlap {
         let t = i as f32 / overlap as f32;

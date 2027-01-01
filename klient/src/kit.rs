@@ -921,7 +921,7 @@ mod tests {
             let (min, max) =
                 n.p.iter()
                     .fold((f32::MAX, f32::MIN), |(a, b), p| (a.min(p.y), b.max(p.y)));
-            eprintln!("{k}: {} tris, höjd {min:.3}–{max:.3}", antal / 3);
+            eprintln!("{k}: {} tris, height {min:.3}–{max:.3}", antal / 3);
             if k < 15 {
                 assert!(min.abs() < 1e-3);
                 assert!((1.70..1.90).contains(&max));
@@ -962,10 +962,10 @@ mod tests {
             let antal = |k: u32| nat(lod + k).unwrap().p.len() / 3;
             let drakter: Vec<_> = (0..15).map(antal).collect();
             let verktyg: Vec<_> = (100..115).map(antal).collect();
-            eprintln!("{lod} dräkter {drakter:?}, verktyg {verktyg:?}");
+            eprintln!("{lod} outfits {drakter:?}, tools {verktyg:?}");
             let vinge = crate::modeller::vinge(lod / 1000).p.len() / 3;
             let surf = crate::modeller::surfskold().p.len() / 3;
-            eprintln!("Vinge {vinge}, surfsköld {surf}");
+            eprintln!("Wing {vinge}, surf shield {surf}");
             for d in &drakter {
                 assert!(d + vinge <= budget);
                 for v in &verktyg {
