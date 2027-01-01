@@ -1,0 +1,31 @@
+python3 tools/soak.py target/release/server, 1 January 2027, server as of 14978e96, on a Mac that was also building and playing the game
+The first verdict, EJ KLARAD, is the load test's own: it wants 26 bots in one fight and 16 stayed there. The soak's checks follow it.
+nej: 1576
+coordinator: lost worker 2, 1 remaining
+coordinator: lost worker 1, 0 remaining
+  process 1: 3.7 ms per steg (högst 69), tappade varv 0, 36 spelare, 882 varelser
+  process 2: 3.2 ms per steg (högst 68), tappade varv 0, 44 spelare, 624 varelser
+  robotar inne 80 av 80; i samma strid 16 (median), 5 (minst)
+  830232 träffhändelser sedda av robotarna, 2932 direktbyten, 6181 torgbesök, 659.4 km gång, 1528 cellbyten mellan processer, 0 ominloggningar, längsta tystnad 303 ms
+  robotarnas egen tid 1.8 ms per varv, 71 kbit/s per robot
+  väskor: 80 spelare ser exakt det boken säger, 0 ser något annat
+  revision: Ok((9620, 1335)) (före: (80, 81))
+  processorkärnor i snitt: världsprocesser 0.00, hjärtat 0.00, robotarna 0.00, av 6 på maskinen
+EJ KLARAD last: 80 robotar, 2 processer, 26 stridande, 0 dödade processer
+
+SOAK 2940 s, 2.0 game days, 80 bots
+  ok    memory coordinator: 4 to 5 MB, peak 5
+  ok    memory world 24101: 21 to 22 MB, peak 32
+  ok    memory world 24102: 22 to 22 MB, peak 32
+  ok    tick, world process 1: 2.88 to 3.79 ms, slowest 69 ms
+  ok    ticks lost, world process 1: 0 of 88320
+  ok    tick, world process 2: 2.64 to 3.13 ms, slowest 68 ms
+  ok    ticks lost, world process 2: 0 of 88320
+  ok    creatures and travellers awake: 1470 to 1455, most 1742
+  ok    bags match the ledger: 80 of 80
+  ok    the ledger balances after the run
+  ok    fewest bots online at any second: 80 of 80
+  ok    after a restart 80 of 80 bots are back with a bag
+  ok    farthest anyone was from where the world was left: 31 m
+  ok    Ledger balanced: 9626 events, 1335 accounts
+SOAK PASSED

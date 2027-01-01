@@ -66,9 +66,9 @@ static func run(pilot: Node) -> void:
 	p.krav("Nella has a pillar and a neighbour on her mind", _offers(66) and _offers(70) and not _offers(63))
 	await p.bild("nella")
 	# These two wait for the sky.
-	for wait in [[17, 74, "rain"], [26, 75, "night"]]:
-		for due in [false, true]:
-			await _at(wait[0], "'$.journal.klara', json('[17,26]')", float(p.val.get(wait[2] + ("" if due else "_off"), "0")))
+	for wait in [[17, 74, "rain", 1750.0, 2000.0], [26, 75, "night", 1641.6, 2217.6]]:
+		for due: bool in [false, true]:
+			await _at(wait[0], "'$.journal.klara', json('[17,26]')", wait[3 + int(due)])
 			await p.vanta(6.0)
 			await _meet(wait[0])
 			if not _job(wait[1]).aktiv:
