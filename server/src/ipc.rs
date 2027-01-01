@@ -91,6 +91,8 @@ pub enum Mesh {
     /// Hjärtat trodde att spelaren fanns hos mig, men den har gått vidare till dig.
     Vidare(u64, Box<FranHjarta>),
     Prat { rum: u32, pos: Vec3, fran: String, text: String },
+    /// These owners have a new mount with me. Retire the old ones.
+    Mounts(Vec<(u64, karna::data::Sort)>),
 }
 
 /// Skicka-sidan har en egen tråd, så att en långsam mottagare aldrig stannar simuleringen.

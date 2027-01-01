@@ -106,3 +106,20 @@ fn workshop_services_and_body_checks_use_the_live_player() {
         assert!(matches!(n.klienter[&11].ut.last(), Some(TillKlient::Nej(_))));
     }
 }
+
+#[test]
+fn a_mount_called_across_a_border_retires_the_one_left_behind() {
+    let at = vec3(455., karna::varld::hojd(455., 235.) + 0.1, 235.);
+    let (mut here, mut there) = (visitor(at), visitor(at));
+    let mut left = Varelse::ny(40, Sort::Ragbock, 0, at);
+    (left.agare, left.liv) = (7, 45.);
+    there.sim.lagg_till(left);
+    there.sim.lagg_till(Varelse::ny(41, Sort::Ragbock, 0, at));
+    here.sim.v[0].sp.as_mut().unwrap().mer.tam = Some(Sort::Ragbock);
+    here.sim.v[0].ind.knappar = knapp::VISSLA;
+    here.sim.steg();
+    there.fran_mesh(1, Mesh::Mounts(std::mem::take(&mut here.sim.mounts)));
+    assert_eq!(here.sim.v.iter().filter(|e| e.agare == 7).count(), 1);
+    assert!(!there.sim.ix.contains_key(&40), "two mounts for one owner");
+    assert!(there.sim.ix.contains_key(&41), "the wild one stays");
+}

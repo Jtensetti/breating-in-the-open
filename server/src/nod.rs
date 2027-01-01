@@ -136,7 +136,7 @@ impl Nod {
         self.egna_op();
         self.skicka(t);
         if t % 30 == 0 { self.varje_sekund(); }
-        self.sim.hande.clear(); self.sim.falt_nytt.clear(); self.sim.borta_nytt.clear();
+        self.sim.hande.clear(); self.sim.falt_nytt.clear(); self.sim.borta_nytt.clear(); self.sim.mounts.clear();
     }
 
     // ---- Från hjärtat ----
@@ -246,6 +246,7 @@ impl Nod {
                 for k in self.klienter.values_mut() { k.ut.push(TillKlient::Fallda(vec![(id, true)])); }
             },
             Mesh::Vidare(_, m) => self.fran_hjarta(*m),
+            Mesh::Mounts(v) => for (owner, sort) in v { self.sim.relieve(owner, sort); },
             Mesh::Prat { rum, pos, fran, text } => self.prat(rum, pos, &fran, &text),
         }
     }
@@ -295,6 +296,8 @@ impl Nod {
         let mut eff: HashMap<u32, Vec<_>> = HashMap::new();
         for (n, e) in self.sim.eff_ut.drain(..) { eff.entry(n).or_default().push(e); }
         for (n, v) in eff { if let Some(r) = self.roren.get(&n) { r.1.skicka(&Mesh::Effekter(v)); } }
+        let mounts = std::mem::take(&mut self.sim.mounts);
+        if !mounts.is_empty() { let m = Mesh::Mounts(mounts); for r in self.roren.values() { r.1.skicka(&m); } }
         let nytt = self.sim.falt_nytt.clone();
         if !self.roren.is_empty() {
             let mut t: HashMap<u32, Vec<_>> = HashMap::new();

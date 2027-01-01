@@ -111,7 +111,7 @@ pub struct Sim {
     pub back: Option<karna::back::Back>, pub beror: Vec<crate::ipc::Beroring>, pub spara_nu: Vec<u64>,
     pub nod: u32, pub varld: Varld, pub utom: Rum, pub tid: f64, pub tick: u64, pub v: Vec<Varelse>, pub ix: HashMap<u64, usize>, pub spoken: HashMap<u64, (Spoke, u32, f64)>,
     pub syn: Vec<Syn>, pub grid: HashMap<(u32, bool, i16, i16), Vec<u32>>, hgrid: HashMap<(u32, bool, i16, i16), Vec<Hinder>>,
-    pub falt: HashMap<(u32, u8, i32, i32), F>, pub falt_nytt: Vec<Faltdelta>, pub borta: HashMap<u32, f64>, pub borta_nytt: Vec<(u32, f32)>,
+    pub falt: HashMap<(u32, u8, i32, i32), F>, pub falt_nytt: Vec<Faltdelta>, pub borta: HashMap<u32, f64>, /** New mounts, for the other processes to retire the old. */ pub mounts: Vec<(u64, Sort)>, pub borta_nytt: Vec<(u32, f32)>,
     pub rum: HashMap<u32, RumI>, pub puffar: Vec<Puff>, pub eff: Vec<Effekt>, pub eff_ut: Vec<(u32, Effekt)>, pub hande: Vec<(u32, Vec3, u64, Hande)>, pub op: Vec<Op>, pub till: Vec<(u64, TillKlient)>,
     pub saml: Samhalle, pub par: [f32; 6], pub slump: Slump, pub tankar: HashMap<u64, Tanke>, pub baser: Vec<Bas>, pub dod_till: HashMap<u64, f64>, nytt: Vec<Varelse>, pub nummer: u64,
 }
@@ -212,7 +212,7 @@ pub fn fiender(a: Lag, ap: Option<&Part>, b: Lag, bp: Option<&Part>, z: Zon, par
 
 impl Sim {
     pub fn ny(nod: u32) -> Self {
-        Sim { unloading: HashMap::new(), holds: HashMap::new(), agare: HashMap::new(), cut_until: HashMap::new(), cut_news: vec![], back: None, beror: vec![], spara_nu: vec![], nod, varld: Varld::ny(), utom: Rum::Varld, tid: 0.0, tick: 0, v: vec![], ix: HashMap::new(), spoken: HashMap::new(), syn: vec![], grid: HashMap::new(), hgrid: HashMap::new(), falt: HashMap::new(), falt_nytt: vec![], borta: HashMap::new(), borta_nytt: vec![], rum: HashMap::new(), puffar: vec![], eff: vec![], eff_ut: vec![], hande: vec![], op: vec![], till: vec![], saml: Samhalle::default(), par: Samhalle::default().par, slump: Slump(nod as u64 * 7919 + 3), tankar: HashMap::new(), baser: vec![], dod_till: HashMap::new(), nytt: vec![], nummer: 0 }
+        Sim { mounts: vec![], unloading: HashMap::new(), holds: HashMap::new(), agare: HashMap::new(), cut_until: HashMap::new(), cut_news: vec![], back: None, beror: vec![], spara_nu: vec![], nod, varld: Varld::ny(), utom: Rum::Varld, tid: 0.0, tick: 0, v: vec![], ix: HashMap::new(), spoken: HashMap::new(), syn: vec![], grid: HashMap::new(), hgrid: HashMap::new(), falt: HashMap::new(), falt_nytt: vec![], borta: HashMap::new(), borta_nytt: vec![], rum: HashMap::new(), puffar: vec![], eff: vec![], eff_ut: vec![], hande: vec![], op: vec![], till: vec![], saml: Samhalle::default(), par: Samhalle::default().par, slump: Slump(nod as u64 * 7919 + 3), tankar: HashMap::new(), baser: vec![], dod_till: HashMap::new(), nytt: vec![], nummer: 0 }
     }
     pub fn nytt_id(&mut self) -> u64 { self.nummer += 1; 1 << 62 | (self.nod as u64 & 0xffff) << 40 | (self.slump.nasta() & 0xff) << 32 | self.nummer & 0xffff_ffff }
     pub(crate) fn can_spawn(&self, id: u64) -> bool {
@@ -430,10 +430,9 @@ impl Sim {
         for id in doda { self.ta_bort(id); }
         for e in std::mem::take(&mut self.nytt) {
             // An owner has one mount in the world. A new one relieves the last.
-            // shortcut: only on this node, so one left across a border lives out its 45 s.
             if e.agare != 0 && e.sort.def().rid.is_some() {
-                let old: Vec<u64> = self.v.iter().filter(|o| o.agare == e.agare && o.sort == e.sort).map(|o| o.id).collect();
-                for id in old { self.ta_bort(id); }
+                self.relieve(e.agare, e.sort);
+                self.mounts.push((e.agare, e.sort));
             }
             self.lagg_till(e);
         }
@@ -769,6 +768,10 @@ impl Sim {
         }
     }
 
+    pub fn relieve(&mut self, owner: u64, sort: Sort) {
+        let old: Vec<u64> = self.v.iter().filter(|o| o.agare == owner && o.sort == sort).map(|o| o.id).collect();
+        for id in old { self.ta_bort(id); }
+    }
     fn kliv_av(&mut self, e: &mut Varelse, s: &mut Sp, kastad: bool) {
         let Some((sort, hp)) = s.rider.take() else { return };
         s.tamjer = 0.0;

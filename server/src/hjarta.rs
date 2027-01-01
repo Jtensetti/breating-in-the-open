@@ -109,7 +109,7 @@ pub struct Hjarta {
     back: crate::strand::Backplats,
     val: Val, bok: Bok, _las: Option<std::fs::File>, kar: HashMap<u64, Kar>, namn: HashMap<String, u64>, noder: BTreeMap<u32, NodI>, agare: Vec<(Cell, u32)>, version: u32, inst: HashMap<u32, Inst>, rumnr: u32,
     saml: Samhalle, klaner: BTreeMap<u32, Klan>, baser: Vec<Bas>, bud: BTreeMap<u64, Bud0>, vagnar: HashMap<u64, (Vagn0, Instant)>,
-    ko: Receiver<H>, udp: UdpSocket, lankar: HashMap<u64, (Lank, SocketAddr, Option<u64>)>, ut: Vec<(u32, FranHjarta)>, start: Instant, bas: f64, nr: u64, grupper: HashMap<u32, Vec<u64>>, andrat: HashSet<&'static str>, baser_nya: bool, karta_ny: bool, pub ops: u64,
+    ko: Receiver<H>, udp: UdpSocket, lankar: HashMap<u64, (Lank, SocketAddr, Option<u64>)>, per_address: HashMap<std::net::IpAddr, u32>, ut: Vec<(u32, FranHjarta)>, start: Instant, bas: f64, nr: u64, grupper: HashMap<u32, Vec<u64>>, andrat: HashSet<&'static str>, baser_nya: bool, karta_ny: bool, pub ops: u64,
 }
 pub const KLANPRIS: u32 = 60;
 
@@ -181,7 +181,7 @@ impl Hjarta {
             back: crate::strand::Backplats::ny(strand, bas),
             saml: saved(&bok, "samhalle")?, klaner: saved(&bok, "klaner")?, baser: saved(&bok, "baser")?, bud: saved(&bok, "bud")?,
             vagnar: saved::<Vec<Vagn0>>(&bok, "vagnar")?.into_iter().map(|v| (v.id, (v, Instant::now()))).collect(),
-            val, bok, _las: las, kar: HashMap::new(), namn: HashMap::new(), noder: BTreeMap::new(), agare: vec![], version: 0, inst: HashMap::new(), rumnr: (slump64() as u32 & 0x3fff_ffff) | 1, ko, udp, lankar: HashMap::new(), ut: vec![], start: Instant::now(), bas, nr: 0, grupper: HashMap::new(), andrat: HashSet::new(), baser_nya: false, karta_ny: false, ops: 0,
+            val, bok, _las: las, kar: HashMap::new(), namn: HashMap::new(), noder: BTreeMap::new(), agare: vec![], version: 0, inst: HashMap::new(), rumnr: (slump64() as u32 & 0x3fff_ffff) | 1, ko, udp, lankar: HashMap::new(), per_address: HashMap::new(), ut: vec![], start: Instant::now(), bas, nr: 0, grupper: HashMap::new(), andrat: HashSet::new(), baser_nya: false, karta_ny: false, ops: 0,
         };
         let mut v: Vec<(u64, String)> = vec![];
         { let mut q = h.bok.db.prepare("SELECT id, data FROM kar").map_err(std::io::Error::other)?; let r = q.query_map([], |r| Ok((r.get::<_, i64>(0)? as u64, r.get::<_, String>(1)?))).map_err(std::io::Error::other)?; for x in r { v.push(x.map_err(std::io::Error::other)?); } }
@@ -392,6 +392,13 @@ impl Hjarta {
         // origin (or import) exactly once. Keep the error for a missing world.
         if self.agare.is_empty() && nu < 5_000 { return; }
         if !self.lankar.contains_key(&t) && self.lankar.len() > 20_000 { return; } // skydd mot översvämning av halvöppna inloggningar
+        if !self.lankar.contains_key(&t) {
+            // One address cannot fill the table for everyone. A shared home or school line stays far below.
+            // shortcut: forged sender addresses get past this. Answer with a cookie first once worlds are hosted publicly.
+            let n = self.per_address.entry(a.ip()).or_default();
+            if *n >= 256 && !a.ip().is_loopback() { return; }
+            *n += 1;
+        }
         let l = self.lankar.entry(t).or_insert_with(|| (Lank::ny(t, nu), a, None));
         l.1 = a;
         let Some(m) = l.0.ta_emot(nu, &p) else { return };
@@ -411,6 +418,8 @@ impl Hjarta {
         let nu = self.ms(); let mut v = vec![];
         for (l, a, _) in self.lankar.values_mut() { l.paket(nu, &[], &mut v); for p in v.drain(..) { let _ = self.udp.send_to(&p, *a); } }
         self.lankar.retain(|_, l| !l.0.dod(nu));
+        self.per_address.clear();
+        for (_, a, _) in self.lankar.values() { *self.per_address.entry(a.ip()).or_default() += 1; }
     }
     fn logga(&mut self, namn: &str, nyckel: &str, version: u16, import: Option<Vec<u8>>, origin: u8) -> Result<TillKlient, &'static str> {
         if version != VERSION { return Err("fel_version"); }
@@ -1022,6 +1031,29 @@ mod test {
         for packet in packets { h.udp_in(addr, packet); }
         assert_eq!(h.kar.len(), 1);
         assert_eq!(h.kar[&h.hitta("Amber").unwrap()].d.pos, karna::uppdrag::start(2).unwrap());
+    }
+
+    #[test]
+    fn one_address_cannot_keep_the_others_from_logging_in() {
+        let mut h = Hjarta::ny(crate::val(0, ":memory:".into())).unwrap();
+        h.start -= Duration::from_secs(6);
+        let hello = |token: u64, namn: &str| {
+            let mut l = Lank::ny(token, 1);
+            l.skicka(&pack(&FranKlient::Logga { namn: namn.into(), nyckel: "test-world".into(), version: VERSION }));
+            let mut out = vec![];
+            l.paket(20, &[], &mut out);
+            out
+        };
+        let junk = hello(1, "?");
+        for token in 1..3_000u64 {
+            for p in &junk { let mut p = p.clone(); p[..8].copy_from_slice(&token.to_le_bytes()); h.udp_in("192.0.2.1:9".parse().unwrap(), p); }
+        }
+        assert_eq!(h.lankar.len(), 256);
+        for p in hello(9_001, "Amber") { h.udp_in("192.0.2.2:9".parse().unwrap(), p); }
+        assert!(h.hitta("Amber").is_some());
+        h.start -= Duration::from_secs(60);
+        h.udp_ut();
+        assert!(h.lankar.is_empty() && h.per_address.is_empty(), "silent links are let go");
     }
 
     #[test]
