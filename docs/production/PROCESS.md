@@ -63,6 +63,35 @@ The catalogue at github.com/gamedev-skills/awesome-gamedev-agent-skills is insta
 
 How they were adapted: the client draws with Godot's Compatibility renderer, so advice that needs Forward+ (SDFGI, volumetric fog, screen-space reflections) was left out and the same look is made in the project's own shaders. No script from a skill has been run. No package was added because of a skill.
 
+## Systems and what they need
+
+Read from the `use` lines of the code on 1 January 2027. `karna` knows nothing about the server or the client. Both of those build on `karna`, and they meet only through `karna/src/proto.rs`.
+
+| System | Requirement areas | Where it lives | Depends on |
+| --- | --- | --- | --- |
+| Element and material rules | MAT, PHY, CHM | `karna/src/kemi.rs` | Nothing else in the game |
+| World shape, water, towns and roads | WRL, GEO, FLT, INF, HYD, NAT, ARC, SET, ENV | `karna/src/varld.rs`, `karna/src/varld/` | Element rules for the ground |
+| Bodies and movement | MOV | `karna/src/kropp.rs` | World shape, element rules, wind |
+| Combat | CMB, PGS | `karna/src/strid.rs`, `server/src/sim.rs` | Bodies, element rules, item data |
+| Creatures and their minds | CRT, ECO, SIM | `karna/src/hjarna.rs`, `server/src/innehall.rs`, `klient/src/critters.rs` | World shape, bodies, combat |
+| Halls and leaders | DNG, BOS | `karna/src/instans.rs`, `server/src/sim/` | Combat, creatures, element rules |
+| Townspeople, trade and acquaintance | NPC, LIF, OBS, SOC, FAC | `karna/src/varld/towns/`, `klient/src/neighbours.rs`, `server/src/hjarta/` | Town layout, clock, item data |
+| Jobs and story | QST | `karna/src/uppdrag.rs`, `server/src/hjarta/arbete.rs` | World shape, townspeople, item data |
+| Save and ledger | PST | `server/src/bok.rs`, `server/src/hjarta.rs` | Item data |
+| Network and prediction | NET | `karna/src/proto.rs`, `karna/src/session.rs`, `server/src/nod.rs` | Every rule above, save and ledger |
+| Character models and dress | CHR, VAR, ANM, CPH | `tools/residents/bake.gd`, `spel/residents/`, `spel/skript/resident_figure.gd` | The design branch's models, townspeople |
+| Streaming and detail | OPT, RPF | `klient/src/streaming.rs`, `klient/src/horizon.rs`, `spel/skript/detail.gd` | World shape, models |
+| Light, weather and surfaces | ART, REN, LGT, ATM, VFX, CMP | `spel/skuggor/`, `spel/skript/atmosphere.gd`, `spel/skript/huvud.gd` | Streaming, element fields, clock |
+| Sound | AUD | `klient/src/ljud.rs`, `spel/skript/ljud.gd` | Ground materials, events from the network |
+| Menus and HUD | UIX, CIN | `spel/skript/menyer.gd`, `spel/skript/hud.gd`, `spel/skript/text.gd` | Events from the network, settings |
+| Checks and record | VER, TST, REL, PRD | `tools/requirements.py`, `spel/prov/`, `server/src/prov.rs` | Everything above |
+
+Work goes down the table. A change in one row means its tests and every row that names it are run again.
+
+## Hosting rehearsal
+
+`python3 tools/host_rehearsal.py <server binary>` follows [SERVER.md](../SERVER.md) word for word: a public world with two processes, twenty bots, a backup while they play, a power cut and an audit. With `--old` the world is made by an earlier release, opened by the new one and rolled back. The run is in [tests](evidence/tests.txt).
+
 ## The loop
 
 Every batch ends with a commit and an updated `docs/production/record.json`. `git log --oneline` shows them in order. A row becomes VERIFIED only through `tools/requirements.py --set`, which refuses a missing method, result, commit or evidence file, and refuses concept art as evidence. Some examples of a failed check that led to a fix and a new run:

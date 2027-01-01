@@ -349,3 +349,37 @@ fn bonding_unlocks_cruise_without_changing_reach_or_top_speed() {
         assert_eq!(first.h, riding.h);
     }
 }
+
+/// How long a traveller jogs along the home roads before something new comes
+/// within sixty metres. Woods, stones and plain growth do not count.
+#[test]
+fn the_roads_keep_giving_a_jogging_traveller_something_new() {
+    use karna::varld::{Objekt::*, vagar};
+    const JOG: f32 = 2.5;
+    let v = Varld::ny();
+    let (mut waits, mut length, mut empty) = (vec![], 0., 0.);
+    let (mut last, mut met) = (Vec2::ZERO, std::collections::HashSet::new());
+    for (a, b) in vagar() {
+        // A bend goes on with the same wait, another road starts afresh.
+        if a != last { waits.push(empty / JOG); empty = 0.; met.clear(); }
+        last = b;
+        let steps = (a.distance(b) / 4.).ceil() as usize;
+        for i in 0..steps {
+            let p = a.lerp(b, i as f32 / steps as f32);
+            let at = vec3(p.x, v.hojd(p.x, p.y, false), p.y);
+            let before = met.len();
+            v.objekt_nara(at, 60., |o| {
+                if o.pos.distance(at) < 60. && !matches!(o.sort, Lov | Gran | Sten | Dod | Svamptrad | Palm | Stubbe | Windfall | Alder | Fir | Rush | Litter | Askvaxt) { met.insert(o.id); }
+            });
+            length += a.distance(b) / steps as f32;
+            empty += a.distance(b) / steps as f32;
+            if met.len() > before { waits.push(empty / JOG); empty = 0.; }
+        }
+        v.glom(vec3(b.x, 0., b.y), 200.);
+    }
+    waits.push(empty / JOG);
+    waits.sort_by(f32::total_cmp);
+    let at = |share: f32| waits[((waits.len() - 1) as f32 * share) as usize];
+    assert!(at(0.95) < 60. && at(1.) < 150., "{:.0} s at p95, {:.0} s at most", at(0.95), at(1.));
+    println!("{length:.0} m of road, a new sight after {:.0} s in the middle, {:.0} s at p95, {:.0} s at most", at(0.5), at(0.95), at(1.));
+}

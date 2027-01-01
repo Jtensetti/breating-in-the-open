@@ -92,12 +92,13 @@ func _ready() -> void:
 	varld.mark_mat = ground
 	varld.court_glass = m.call("court_glass")
 	varld.vatten_mat = m.call("vatten"); varld.gras_mat = m.call("gras"); varld.figur_mat = m.call("figur"); varld.tree_mat = m.call("tree")
-	var far := func(near: ShaderMaterial) -> ShaderMaterial:
+	var variant := func(near: ShaderMaterial, define: String) -> ShaderMaterial:
 		var s := ShaderMaterial.new()
 		s.shader = Shader.new()
-		s.shader.code = "#define FAR\n" + near.shader.code
+		s.shader.code = "#define %s\n" % define + near.shader.code
 		return s
-	varld.mark_far = far.call(ground); varld.figur_far = far.call(varld.figur_mat); varld.tree_far = far.call(varld.tree_mat)
+	varld.mark_far = variant.call(ground, "FAR"); varld.figur_far = variant.call(varld.figur_mat, "FAR"); varld.tree_far = variant.call(varld.tree_mat, "FAR")
+	varld.figur_body = variant.call(varld.figur_mat, "BODY")
 	varld.moln_mat = m.call("partikel_moln"); varld.ljus_mat = m.call("partikel_ljus"); varld.varning_mat = m.call("varning"); varld.is_mat = m.call("is"); varld.hall_air = m.call("hall_air")
 	varld.gras_mesh = _grasmesh()
 	add_child(varld)

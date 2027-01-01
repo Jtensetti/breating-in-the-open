@@ -26,6 +26,8 @@
 | SQLite (via `rusqlite`) | Public domain, `rusqlite` is MIT |
 | Other Rust libraries in `Cargo.lock` | MIT, Apache 2.0, BSD-3-Clause (`ed25519-dalek`), Zlib, Unlicense or Unicode-3.0 |
 
+The full texts ship with the game in `licenses/Godot.txt` and `licenses/Rust.txt`. After a change in `Cargo.lock`, run `python3 tools/licences.py`.
+
 **Development skills** in `.claude/skills/`: github.com/gamedev-skills/awesome-gamedev-agent-skills. They are not shipped with the game.
 
 ## Veyr · Illustration and model studies

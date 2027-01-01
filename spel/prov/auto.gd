@@ -557,6 +557,9 @@ func _handprov() -> void:
 	await vanta(0.4)
 	krav("the shortest tap still counts", spel.forut.verktyg == 1)
 	while spel.forut.verktyg != 0: await _verktygstryck("byt")
+	await _verktygstryck("slag")
+	await vanta(0.2)
+	krav("a strike with empty hands is heard", Ljud.spelade.has("svep"))
 
 # Only a return visit in a separate test world made by the client test.
 func aterbesok() -> void:

@@ -105,6 +105,7 @@ jobb = [("genomspelning", ["bash", str(ROT / "tools/utan_nat.sh"), *xvfb, SPEL, 
         ("klient-kallan", [godot, "--headless", "--path", "spel", "--audio-driver", "Dummy", "--", "klient", "tyst=1"], dict(vikt=1.0, krav=[r"CLIENT DONE"], forbud=GODOTFEL, visa=r"CLIENT.*")),
         ("assets", ["python3", "tools/assets.py", "--check"], dict(vikt=0.2, krav=[r"^assets: \d+ files match"], visa=r"^assets: .*")),
         ("texter", ["python3", "tools/textprov.py"], dict(vikt=0.2, krav=[r"^English game copy .* 0 errors$"], visa=r"English game copy .*")),
+        ("licences", ["python3", "tools/licences.py", "--check"], dict(vikt=0.2, krav=[r"^licences: \d+ libraries, 0 missing"], visa=r"^licences: .*")),
         ("inget-tak", ["python3", "tools/takprov.py"], dict(vikt=0.2, krav=[r" 0 unclassified limits"], visa=r".*unclassified limits.*"))]
 jobb += [(f"prov-{d}", [SV, "robot", "prov", "--del", d, "--port", str(23000 + i * 50)], dict(vikt=0.35, tid=900, krav=[r"^PASSED"], forbud=[r"^\s+BAD", r"panicked"], visa=r"^PASSED.*")) for i, d in enumerate(DELAR)]
 jobb += [(f"rum-{m}-{n}", [SV, "robot", "rum", "--mall", str(m), "--n", str(n), "--ms", "100", "--forlust", "0.02", "--tid", "600", "--port", str(24000 + i * 20), "--tyst"], dict(vikt=0.3 if n < 16 else 0.45, tid=700, krav=[r"^PASSED"], visa=r"^PASSED.*")) for i, (m, n) in enumerate(F)]

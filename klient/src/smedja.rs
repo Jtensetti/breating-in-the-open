@@ -494,12 +494,14 @@ impl crate::Varldsvy {
             let p = v.post + Vec3::Y * 1.6;
             self.grupp(KNUT).lagg(p, 0., 1., VIT, STILL);
             self.lina(REP, p, axel, v.rep_st.brand > 0.);
-            if v.rep_st.brand > 0. {
+            if v.rep_st.brand > 0. && self.moln.s.f() < dt * 18. {
                 self.moln.eld(p, 0.17);
             }
         }
         if brand {
-            self.moln.eld(axel, 0.63);
+            if self.moln.s.f() < dt * 40. {
+                self.moln.eld(axel, 0.63);
+            }
         } else if temp > 0.6 && self.moln.s.f() < dt * 11. {
             self.moln.anga(axel, 0.44);
         }

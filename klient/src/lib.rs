@@ -122,7 +122,7 @@ pub struct Varldsvy {
     spring_mat: Option<Gd<Material>>,
     #[export] mark_mat: Option<Gd<Material>>, #[export] vatten_mat: Option<Gd<Material>>, #[export] gras_mat: Option<Gd<Material>>, #[export] court_glass: Option<Gd<Material>>, #[export] figur_mat: Option<Gd<Material>>, #[export] tree_mat: Option<Gd<Material>>,
     /// The same three for tiles past the reach of the shadows, drawn in one pass.
-    #[export] mark_far: Option<Gd<Material>>, #[export] figur_far: Option<Gd<Material>>, #[export] tree_far: Option<Gd<Material>>,
+    #[export] mark_far: Option<Gd<Material>>, #[export] figur_far: Option<Gd<Material>>, #[export] figur_body: Option<Gd<Material>>, #[export] tree_far: Option<Gd<Material>>,
     #[export] moln_mat: Option<Gd<Material>>, #[export] ljus_mat: Option<Gd<Material>>, #[export] varning_mat: Option<Gd<Material>>, #[export] hall_air: Option<Gd<Material>>, #[export] is_mat: Option<Gd<Material>>, #[export] gras_mesh: Option<Gd<ArrayMesh>>,
     /// 0 low, 1 medium, 2 high
     #[export] kvalitet: i32,
@@ -162,7 +162,7 @@ fn json_heltal(v: serde_json::Value) -> serde_json::Value { use serde_json::Valu
 #[godot_api]
 impl INode3D for Varldsvy {
     fn init(base: Base<Node3D>) -> Self {
-        Varldsvy { base, feet: Default::default(), s: None, skyline: Default::default(), varld: Rc::new(Varld::ny()), fabrik: None, brickor: HashMap::new(), bestallda: HashMap::new(), forest: Default::default(), removed: Default::default(), behind: [-1.; 2], mark_mat: None, vatten_mat: None, spring_mat: None, gras_mat: None, court_glass: None, figur_mat: None, tree_mat: None, mark_far: None, figur_far: None, tree_far: None, moln_mat: None, ljus_mat: None, varning_mat: None, hall_air: None, is_mat: None, gras_mesh: None, kvalitet: 1, reduced_motion: false, herds: Default::default(), streets_folk: Default::default(), neighbours: Default::default(), review: None, sjal: 0, calling: -1, craft: -1, pibble_steg: None, rackvidd: 1700.0,
+        Varldsvy { base, feet: Default::default(), s: None, skyline: Default::default(), varld: Rc::new(Varld::ny()), fabrik: None, brickor: HashMap::new(), bestallda: HashMap::new(), forest: Default::default(), removed: Default::default(), behind: [-1.; 2], mark_mat: None, vatten_mat: None, spring_mat: None, gras_mat: None, court_glass: None, figur_mat: None, tree_mat: None, mark_far: None, figur_far: None, figur_body: None, tree_far: None, moln_mat: None, ljus_mat: None, varning_mat: None, hall_air: None, is_mat: None, gras_mesh: None, kvalitet: 1, reduced_motion: false, herds: Default::default(), streets_folk: Default::default(), neighbours: Default::default(), review: None, sjal: 0, calling: -1, craft: -1, pibble_steg: None, rackvidd: 1700.0,
             grupper: HashMap::new(), obj_mesh: HashMap::new(), visade: HashMap::new(), moln: Moln::default(), partiklar: None, lampor: vec![], room: (0, u8::MAX, None), varning: None, faltyta: None, isyta: None, falt_sum: 0, rainfall: 0., cover: Default::default(), rumsrot: None, rumsmall: -1, vaggar: vec![], statiska: vec![],
             ack: 0.0, forra: START, nu: START, mjukfel: Vec3::ZERO, jag: Default::default(), sista_yaw: 0.0, hander: VarArray::new(), mer_json: GString::new(), varld_json: GString::new(), mer_ny: false, varld_ny: false, varld_forra: None, hjarna: None, tid: 0.0, dark: false, steg_ljud: 0.0, antal_figurer: 0, sista_ind: Default::default(), tapped: 0, forra_lage: Lage::Mark }
     }
@@ -1118,7 +1118,9 @@ impl Varldsvy {
                 match nyckel { 0..=99 => modeller::manniska(nyckel as usize / 3, nyckel as usize % 3), 100..=199 => modeller::vapen((nyckel - 100) as usize / 3, (nyckel - 100) as usize % 3), 200 => modeller::vinge(niva), 201 => modeller::surfskold(), 202 => modeller::berg(), 203 => modeller::rocka(), 204 => modeller::ferry::raft(), 205 => modeller::ferry::stage(), 206 => modeller::ferry::rotor(), 340..=343 => modeller::leaders::hall(nyckel - 340), _ => modeller::varelse(Sort::fran((nyckel - 300) as u8)) }
             });
             let mut rot = self.rot(); let casts = !matches!(nyckel, 956..=957 | 960..=963 | 966..=972);
-            let g = Grupp::ny(&mut rot, &rita::nat(&n), self.figur_mat.as_ref().unwrap(), casts); self.grupper.insert(nyckel, g);
+            // Rafts and the great sky beasts are ground to stand on and stay whole.
+            let mat = if (201..=206).contains(&nyckel) { &self.figur_mat } else { &self.figur_body };
+            let g = Grupp::ny(&mut rot, &rita::nat(&n), mat.as_ref().unwrap(), casts); self.grupper.insert(nyckel, g);
         }
         self.grupper.get_mut(&nyckel).unwrap()
     }
@@ -1360,7 +1362,7 @@ impl Varldsvy {
                 _ => { let f = if let Lag::Folk(f) = g.ser.lag { farg(FOLKFARG[f as usize % 5]) } else { farg(FOLKFARG[4]) }; let v = 0.92 + (id % 17) as f32 * 0.01; let c = if vild { [v, v, v, 0.5] } else { [f[0], f[1], f[2], 0.5] }; let yaw = if matches!(so, Sort::Byggmur | Sort::Byggport | Sort::Byggtorn | Sort::Byggsmedja | Sort::Hjartsten) { -g.r.yaw } else { yaw }; let slope = self.slope(p, lage); let size = if named_foe(&g.ser) { 1.35 } else { 1. }; let beast = self.grupp(hall_leader(&g.ser).map_or(300 + so as u32, |k| 340 + k)); beast.lagg(p, yaw, size, c, [fas, gang, egen, fl]); beast.on_slope(slope); }
             }
             // What burns, freezes and chokes shows in the air around it
-            if p.distance(mitt) < 60.0 { let h = so.def().h; if g.r.flaggor & flagga::BRAND != 0 { self.moln.eld(p + Vec3::Y * h * 0.4, so.def().r * 0.8); } if g.r.flaggor & flagga::BLOT != 0 && self.moln.s.f() < dt * 6.0 { self.moln.small(p + Vec3::Y * h * 0.5, 0x6fcaf0, 1, 1.0, 4.0, 0.07); } if matches!(so.def().lag, Lag::Kvav) && !so.boss() && self.moln.s.f() < dt * 3.0 { self.moln.kvav(p); } if so == Sort::Fro && self.moln.s.f() < dt * 8.0 { self.moln.stoft(p + Vec3::Y, 0xc8fff0, 0.7); } }
+            if p.distance(mitt) < 60.0 { let h = so.def().h; if g.r.flaggor & flagga::BRAND != 0 && self.moln.s.f() < dt * 45. { self.moln.eld(p + Vec3::Y * h * 0.4, so.def().r * 0.8); } if g.r.flaggor & flagga::BLOT != 0 && self.moln.s.f() < dt * 6.0 { self.moln.small(p + Vec3::Y * h * 0.5, 0x6fcaf0, 1, 1.0, 4.0, 0.07); } if matches!(so.def().lag, Lag::Kvav) && !so.boss() && self.moln.s.f() < dt * 3.0 { self.moln.kvav(p); } if so == Sort::Fro && self.moln.s.f() < dt * 8.0 { self.moln.stoft(p + Vec3::Y, 0xc8fff0, 0.7); } }
         }
         for (name, p) in calls { self.ljud(name, p); }
         // Myself
@@ -1378,7 +1380,7 @@ impl Varldsvy {
             u.gang += (g - u.gang) * (1.0 - (-dt * 12.0).exp());
             u.fas = (u.fas + dt * cadence) % 6.2832; u.traffad -= dt; u.arbete -= dt;
             if u.slag > 0.0 { u.slag -= dt; }
-            if self.sista_ind.har(knapp::SLAG) && u.slag <= 0.0 && j.nere <= 0.0 && j.fast == 0 { let k = u.sista_attack.map_or(0, |k| (k + 1) % 3); u.sista_attack = Some(k); u.slag = karna::strid::SLAGTID[k]; self.hander.push(&vdict! { "typ" => "ljud", "namn" => "svep", "pos" => v3(p) }.to_variant()); }
+            if self.sista_ind.har(knapp::SLAG) && u.slag <= 0.0 && j.nere <= 0.0 && j.fast == 0 { let k = u.sista_attack.map_or(0, |k| (k + 1) % 3); u.sista_attack = Some(k); u.slag = karna::strid::SLAGTID[k]; self.hander.push(&vdict! { "typ" => "ljud", "namn" => "svep", "pos" => v3(p), "loud" => 1.0f32 }.to_variant()); }
             if u.slag < -0.5 { u.sista_attack = None; }
             u.slag = u.slag.max(-1.0); if u.slag <= 0.0 { u.slag -= dt; }
             let (mut hand, mut prog) = (0.0, 0.0); if u.slag > 0.0 { let k = u.sista_attack.unwrap_or(0); hand = 1.0 + k as f32; prog = 1.0 - u.slag / karna::strid::SLAGTID[k]; } else if self.sista_ind.har(knapp::PARERA) { hand = 5.0; } else if j.ater > 0.0 { hand = 6.0; } else if u.arbete > 0.0 { hand = if u.bruk { 8.0 } else { 7.0 }; prog = 1.0 - u.arbete / verktyg::TID; }
@@ -1389,7 +1391,8 @@ impl Varldsvy {
             let (dr, va) = (s.mer.drakt.map_or(0, |d| d.0), s.mer.vapen.map_or(0, |d| d.0)); let folk = if s.mer.valt { s.mer.folk as usize } else { 4 };
             let fl = if !dold && self.dra(s.mote.as_ref(), s.id, p, yaw) { 640. + fl % 64. } else { fl };
             if !dold { self.person(s.id, p, yaw, folk, dr, va, pose, fas, gang, fl, lage, j.rider, Some((self.sjal, self.calling, self.craft)), s.back.as_ref().is_some_and(|b| b.bar_sten(s.id)), Some((nr, fylld))); }
-            if j.st.brand > 0.0 { self.moln.eld(p + Vec3::Y * 0.8, 0.3); }
+            // By the second, not by the frame, or a fast computer hides the traveller in flames.
+            if j.st.brand > 0.0 && self.moln.s.f() < dt * 45. { self.moln.eld(p + Vec3::Y * 0.5, 0.3); }
             // Landings and steps use the same material as the controller.
             if j.kropp.duns > 7.0 && self.forra_lage != Lage::Mark { self.ljud("landar", p); self.footfall(s, p, 5); }
             if lage == Lage::Glid && self.forra_lage != Lage::Glid { self.ljud("vinge", p); }

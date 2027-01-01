@@ -454,6 +454,13 @@ void vertex() {
 	farg = lin(f);
 }
 void fragment() {
+#ifdef BODY
+	// A body pressed against the camera thins out, so it never hides the fight behind it.
+	if (!IN_SHADOW_PASS) {
+		vec2 cell = floor(mod(FRAGCOORD.xy, 4.0));
+		if (fract(dot(cell, vec2(0.4375, 0.6875)) + 0.03) > smoothstep(0.9, 2.3, -VERTEX.z)) { discard; }
+	}
+#endif
 	vec3 f = mix(farg, vec3(0.45, 0.78, 0.95), is_ * 0.72);
 	if (materialtyp > 5.5 && materialtyp < 11.5) {
 		// A line follows the cross thread of the weave. Fade it out before the pixel limit.
