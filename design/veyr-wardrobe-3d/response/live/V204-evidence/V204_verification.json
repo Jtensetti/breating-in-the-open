@@ -1,0 +1,37 @@
+{
+  "id": "V204",
+  "verified": false,
+  "decision": "PARTIAL_FRONT_OVERLAP_CONTACT",
+  "source_head": "6dbb8604877c4fd765c9135c92ee38d5dc2dfcfa",
+  "close_glb_sha256": "1037b8738b601c1aebe640803ca57303a0f11a2d49bb7a8c1558aac2c93439ba",
+  "owned_bones": 8,
+  "normal": {
+    "poses_each": 809,
+    "named_pairs_each": 280,
+    "pair_pose_checks_each": 226520,
+    "gust_peak_mm": 7.85778284072876,
+    "reverse_peak_mm": 7.891104698181152,
+    "still_peak_mm": 0.0006160148186609149,
+    "introduced_pair_poses": {
+      "gust": 63,
+      "reverse": 634,
+      "still": 7
+    },
+    "contact_pairs": [
+      "Left velvet / Right velvet",
+      "Right border / Setting sun"
+    ],
+    "boot_leg_buckle_introduced_contacts": 0
+  },
+  "negative_control": {
+    "degrees": 90,
+    "axis": "local X on all eight owned coat joints",
+    "introduced_pair_poses": 17660,
+    "left_leg_pair_poses": 809,
+    "right_leg_pair_poses": 809,
+    "same_runtime_guard_rejected": true
+  },
+  "lifecycle_checks": 26305,
+  "next_fix": "Fit an exact runtime triangle guard or alter the front-opening weights so signed reverse wind cannot deepen the intentional front overlap.",
+  "limits": "Discrete exact-mesh 60 Hz Blender BVH plus fitted Godot point/angle guards; no continuous cloth, GPU, LOD, crowd or hardware claim."
+}
