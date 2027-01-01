@@ -1,0 +1,52 @@
+{
+  "id": "S402",
+  "source_sha256": "e853de1866fdb4d0932986ff817d85f701f000b3d8bffd573baaf794827a7630",
+  "clip": "action_S402_procession",
+  "frames": 129,
+  "sample_rate_hz": 60,
+  "ownership": {
+    "live_owned_bones": [
+      "plume",
+      "plume_mid",
+      "plume_tip",
+      "silk",
+      "silk_rear",
+      "tail_0",
+      "tail_1",
+      "tail_2",
+      "tail_3",
+      "tail_4",
+      "tail_5",
+      "tail_6",
+      "tail_7",
+      "tail_8",
+      "tail_9"
+    ],
+    "animator_owned_landmarks": [
+      "Company ship",
+      "Pleated hat",
+      "Jacket body",
+      "Left shoe",
+      "Right shoe"
+    ]
+  },
+  "rear_procession": {
+    "minimum_sampled_plume_to_ship_vertex_gap_mm": 256.8507999136169,
+    "plume_ship_intersection_frames": [],
+    "minimum_sampled_tail_to_pearl_vertex_gap_mm": 204.98784783230133,
+    "tail_pearl_intersection_frames": []
+  },
+  "maximum_authored_to_live_vertex_displacement_mm": {
+    "White plume": 0.5213896632194519,
+    "Grasping tail": 0.1219908818602562,
+    "Front pearls": 0.7227973937988281,
+    "Rear pearls": 0.6534677147865295
+  },
+  "accepted": true,
+  "limits": [
+    "Rear readability is supported by three-dimensional vertex gaps and triangle BVH non-intersection, not a camera-space pixel-occlusion claim.",
+    "The pearl borders are skin-weighted to the silk carriers; this trial does not add independent bead-chain joints.",
+    "All results are discrete 60 Hz CPU-skinned samples, not continuous collision.",
+    "No GPU image, hardware-performance, crowd, global-system or game-client claim is made."
+  ]
+}
